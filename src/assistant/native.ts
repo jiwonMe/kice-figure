@@ -70,6 +70,7 @@ export const presets = {
   decisionFlow: "사상가의 입장, 판단 마름모와 예·아니요 분기, 물결 결론 상자",
   decisionKey: "판단 순서도용 범례",
   flowCycle: "순환 과정",
+  rainPlot: "월별 누적 강수량과 기온. 계열마다 1~12월 knots 12개, x는 누적 mm, y는 ℃. 확대도는 insets로 연결",
   deviationPlot: "편차와 비율 산점도, 세로축 최솟값에서 가로축 교차와 물결 생략",
   quadrantPlot: "사분면 산점도, 원점 양쪽의 차이와 음수",
   stepPlot: "계단 그래프",
@@ -139,6 +140,7 @@ const templateTerms: [keyof typeof presets, RegExp][] = [
   ["dice", /주사위/],
   ["roundSeats", /원탁|원순열/],
   ["foldingChairs", /의자/],
+  ["rainPlot", /누적(?:월별|월)?강수|누적강우|강수량?(?:을|의|을월별로|의월별)?누적|월별강수.*평균기온.*확대/],
   ["deviationPlot", /강수집중률|강수집중도|편차와비율|(?:산점도|기온편차).*교차위치|기온편차.*강수/],
   [
     "quadrantPlot",

@@ -1,7 +1,14 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { Maximize2, Plus, Trash2, Table2 } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog'
-import { address, clipboardField, display, parseClipboard, type Point, type Sheet } from '../../src/workspace/sheet'
+import {
+  address,
+  clipboardField,
+  display,
+  parseClipboard,
+  type Point,
+  type Sheet,
+} from '../../src/workspace/sheet'
 import type { Update } from '../model'
 import './sheet.css'
 
@@ -38,7 +45,7 @@ export function Spreadsheet(props: Props) {
   )
 }
 const origin = { row: 0, col: 0 }
-function Grid({ sheet, update, title }: Props) {
+export function Grid({ sheet, update, title }: Props) {
   const { rows, headers } = sheet
   const root = useRef<HTMLDivElement>(null)
   const [anchor, start] = useState(origin),

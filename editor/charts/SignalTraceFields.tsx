@@ -1,4 +1,5 @@
 import { pointProjection } from '../../src/charts/plot-points'
+import { monthLimits } from '../../src/charts/rainfall'
 import { Toggle } from '../properties/DialFields'
 import { Plus, Trash2 } from 'lucide-react'
 import type { SignalPlotMark, SampleTrace, SignalPointStyle } from '../../src/charts/signal-types'
@@ -148,6 +149,7 @@ export function SignalTraceFields(props: ScienceProps<SignalPlotMark> & { i: num
     )
   }
   if (s.kind === 'curve' && j !== undefined) {
+    const month = monthLimits(m, s, j)
     const a = [...p, 'knots', j],
       q = s.knots[j],
       end = j === s.knots.length - 1
@@ -162,8 +164,20 @@ export function SignalTraceFields(props: ScienceProps<SignalPlotMark> & { i: num
             다음 점
           </button>
         </div>
-        {num([...a, 'x'], 'X 값', q.x, -1000000, 1000000, 0.001)}
-        {num([...a, 'y'], 'Y 값', q.y, -1000000, 1000000, 0.001)}
+        {month && (
+          <p className="science-help">
+            {s.id} · {j + 1}월에 내린 강수량은 {+(q.x - month.min).toFixed(3)} mm입니다.
+          </p>
+        )}
+        {num(
+          [...a, 'x'],
+          month ? '누적 강수량' : 'X 값',
+          q.x,
+          month?.min ?? -1000000,
+          Math.min(month?.max ?? 1e6, 1e6),
+          0.001,
+        )}
+        {num([...a, 'y'], month ? '평균 기온' : 'Y 값', q.y, -1000000, 1000000, 0.001)}
         {num([...a, 'dot'], '점 반지름', s.dot ?? 0, 0, 40)}
         <OffsetFields
           fields={fields}

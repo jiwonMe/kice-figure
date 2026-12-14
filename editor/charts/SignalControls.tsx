@@ -1,7 +1,7 @@
 import { crossingValue } from '../../src/charts/signal-scales'
 import { fitPlane, symmetricPlane } from '../../src/charts/plot-table'
 import { Toggle } from '../properties/DialFields'
-import { Plus, Trash2, ScanSearch } from 'lucide-react'
+import { Plus, Trash2, ScanSearch, WandSparkles } from 'lucide-react'
 import { addSignalInset } from '../../src/charts/signal-window-edit'
 import { selectedPlotPoints } from '../../src/charts/plot-points'
 import type { SignalPlotMark, SignalTrace } from '../../src/charts/signal-types'
@@ -22,8 +22,11 @@ import { stepSheet } from '../../src/charts/signal-steps'
 import { StepFields } from './StepFields'
 import { SignalTraceFields } from './SignalTraceFields'
 import { Spreadsheet } from './Spreadsheet'
+import { RainfallFields } from './RainfallFields'
+import { arrangePlotLabels } from '../../src/charts/plot-label-layout'
 
 export function signalName(m: SignalPlotMark) {
+  if (m.dataView === 'monthlyRain') return '월별 누적 강수량과 기온'
   if (!m.series.length) return '좌표축'
   if (m.series.every((s) => s.kind === 'curve' && s.markersOnly))
     return symmetricPlane(m) ? '사분면 산점도' : '산점도'
@@ -86,6 +89,7 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
   const scatter = m.series.length > 0 && m.series.every((s) => s.kind === 'curve' && s.markersOnly)
   const extras = (
     <>
+      {m.dataView === 'monthlyRain' && <RainfallFields {...props} />}
       {scatter && symmetricPlane(m) && (
         <div className="science-row">
           <button
@@ -123,6 +127,15 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
         >
           <ScanSearch /> 확대도 추가
         </button>
+        {m.series.some((s) => s.label?.text || (s.kind === 'curve' && s.knots.some((q) => q.label?.text))) && (
+          <button
+            title="그래프의 점과 계열 표기가 덜 겹치도록 배치합니다"
+            onClick={() => fields.change(arrangePlotLabels(m))}
+          >
+            <WandSparkles />
+            표기 정돈
+          </button>
+        )}
       </div>
     </>
   )

@@ -179,6 +179,7 @@ export const signalPlot = object(
     yAxis: axis,
     aux: list(aux),
     series: list(series),
+    dataView: {const: "monthlyRain"},
     origin: offsetLabel,
     frame: flag,
     grid,

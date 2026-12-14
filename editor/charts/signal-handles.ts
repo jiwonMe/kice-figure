@@ -1,6 +1,7 @@
 import type { SignalPlotMark } from '../../src/charts/signal-types'
 import { crossingStops, dragCrossing } from '../../src/charts/signal-crossing'
 import { signalLayout } from '../../src/charts/signal-geometry'
+import { moveMonth, monthLimits } from '../../src/charts/rainfall'
 import { insetHandles } from './signal-inset-handles'
 import { directionOf } from '../../src/graphics/diagram-vector'
 import { offsetGrip } from '../properties/label-handles'
@@ -302,7 +303,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
         write: (j, q) => {
           const a = s.knots[j],
             v = invert(q)
-          const updated = { ...a, x: precise(v.x), y: precise(v.y) }
+          const updated = { ...a, x: moveMonth(m, s, j, precise(v.x)), y: precise(v.y) }
           if (q.in) updated.in = delta(q.in)
           if (q.out) updated.out = delta(q.out)
           return [[[...path, j], updated]]
@@ -310,6 +311,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
         drag: (x, y, shift) => {
           const u = delta({ x, y })
           if (shift) u.x = 0
+          if (monthLimits(m, s, 0)) u.x = Math.max(-s.knots[0].x, u.x)
           return [[path, s.knots.map((k) => ({ ...k, x: precise(k.x + u.x), y: precise(k.y + u.y) }))]]
         },
       })
@@ -366,7 +368,10 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
               horizontal,
               span: horizontal ? point.y - foot.y : point.x - foot.x,
             },
-            drag: (x, y) => [[[...a, axis], precise(k[axis] + delta({ x, y })[axis])]],
+            drag: (x, y) => {
+              const value = precise(k[axis] + delta({ x, y })[axis])
+              return [[[...a, axis], axis === 'x' ? moveMonth(m, s, j, value) : value]]
+            },
           })
           if (g.label)
             labels.push(

@@ -1,0 +1,79 @@
+.rainfall-dialog.sheet-dialog {
+  display: grid;
+  width: min(90vw, 920px);
+  max-height: 90dvh;
+  gap: 12px;
+  overflow-y: auto;
+}
+.rainfall-dialog.sheet-dialog .sheet-scroll {
+  max-height: min(51dvh, 510px);
+}
+.rainfall-dialog.sheet-dialog .sheet input {
+  height: clamp(24px, calc(4.1dvh - 4px), 36px);
+  font-variant-numeric: tabular-nums;
+}
+.rainfall-dialog :is(.rain-controls, .rain-summary, .rain-finish) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.rainfall-dialog .rain-controls [role='group'] {
+  display: flex;
+  gap: 2px;
+  border-radius: 8px;
+  padding: 3px;
+  background: #1b1b1b;
+  margin-right: auto;
+}
+.rainfall-dialog :is(.rain-controls, .rain-finish) button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: 6px;
+  height: 29px;
+  font-weight: 500;
+  color: #d6d6d6;
+}
+.rainfall-dialog :is(.rain-controls, .rain-finish) button:is(:hover, [aria-pressed='true']) {
+  background: #424242;
+  color: white;
+}
+.rainfall-dialog :is(.rain-controls, .rain-finish) svg {
+  width: 15px;
+  height: 15px;
+}
+.rainfall-dialog .rain-finish button.rain-close {
+  background: #087fd5;
+  color: white;
+  min-width: 64px;
+  justify-content: center;
+}
+.rainfall-dialog .rain-finish button.rain-close:hover {
+  background: #0d99ff;
+}
+.rainfall-dialog :is(.rain-summary, .rain-finish) small {
+  font-size: 12px;
+  color: #bebebe;
+  word-break: keep-all;
+}
+.rainfall-dialog .rain-finish small {
+  margin-right: auto;
+}
+.rainfall-dialog .rain-summary span {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  margin-right: 8px;
+}
+.rainfall-dialog .sheet tr th:first-child {
+  width: 43px;
+  min-width: 43px;
+}
+.rainfall-dialog .sheet tbody th:after {
+  content: '월';
+}
+.rainfall-dialog .sheet tr td {
+  min-width: 104px;
+}

@@ -167,6 +167,9 @@ export interface SignalPlotMark extends DiagramPoint {
   series: SignalTrace[];
   bands?: SignalBand[];
   insets?: SignalInset[];
+  /** Edit twelve monthly observations as rain increments and temperatures.
+   * Curve coordinates remain the single source of cumulative X and actual Y. */
+  dataView?: "monthlyRain";
   /** Measurement coordinates are local drawing units, as in a statePath. */
   guides?: DiagramGuide<DiagramPoint>[];
   fontSize?: number;

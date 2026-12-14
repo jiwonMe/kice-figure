@@ -183,6 +183,7 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   ],
   examCard: ['설명 카드', MessageSquareText, '번호 지시선 답란 빈칸 설명 상자 지도 자료 주석 텍스트 examCard'],
   symbolLegend: ['기호와 범례', ListTree, '점 십자 화살표 방향 표시 그래프 설명 symbolLegend'],
+  rainPlot: ['월별 누적 강수량과 기온', ChartNoAxesCombined, '누적 강수량 누적 강우량 월평균 기온 1월 12월 기후 그래프 산점도 지점 확대도 rainPlot signalPlot'],
   deviationPlot: ['편차와 비율 산점도', ChartScatter, '강수 집중률 강수량 최한월 평균 기온 편차 기후 지점 퍼센트 가로축 교차 위치 생략 기호 deviation scatter'],
   quadrantPlot: ['사분면 산점도', ChartScatter, '음수 양수 차이 기온차 강수량 편차 중앙 원점 점 좌표평면 사분면 기후 그래프 quadrant scatter'],
   stepPlot: ['계단형 그래프', ChartLine, '단계 계단형 상태 변화 구간 불연속 높이 힘 전류 steps'],

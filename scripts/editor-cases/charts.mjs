@@ -1,6 +1,73 @@
 import assert from "node:assert/strict";
 
 export default {
+  async rainfall({page, insert, wait, get, shot, h, drag}) {
+    await insert("월별 누적 강수량과 기온");
+    const dialog = page.getByRole("dialog", {name: "월별 강수량과 평균 기온"});
+    const button = (name) => page.getByRole("button", {name, exact: true}).first();
+    const field = (cell) => dialog.locator('input[data-cell="' + cell + '"]');
+    const paste = async (cell, value) => {
+      await field(cell).click();
+      await field(cell).evaluate((el, text) => {
+        const clipboardData = new DataTransfer();
+        clipboardData.setData("text/plain", text);
+        el.dispatchEvent(new ClipboardEvent("paste", {bubbles: true, cancelable: true, clipboardData}));
+      }, value);
+      await wait(250);
+    };
+    const m = await get();
+    assert.equal(m.dataView, "monthlyRain");
+    await shot("rain-new");
+    await drag(h("확대도 1 가 1번 점"), -38, -5);
+    assert.equal((await get()).series[0].knots[0].x, 0);
+    await page.keyboard.press("Control+z");
+    await wait(280);
+    assert.deepEqual(await get(), m);
+    await button("월별 자료 편집").click();
+    await dialog.waitFor();
+    await paste("A1", "90\t8\n-1\t-12");
+    await dialog.getByRole("alert").waitFor();
+    assert.equal(await field("A1").inputValue(), "26");
+    const data = [
+      "월\t가 강수량\t가 기온",
+      ...Array.from({length: 12}, (_, j) => [j + 1 + "월", 202, -12 + j * 3].join("\t")),
+    ].join("\n");
+    await paste("A1", data);
+    assert.equal(await field("A1").inputValue(), "202");
+    assert.equal(await field("B1").inputValue(), "-12");
+    await button("누적 강수량").click();
+    assert.equal(await field("A12").inputValue(), "2424");
+    await paste("A2", "120");
+    await dialog.getByRole("alert").waitFor();
+    assert.equal(await field("A2").inputValue(), "404");
+    await button("그달 강수량").click();
+    await button("마지막 지점 복제").click();
+    await field("F1").waitFor();
+    await paste("E1", "28\t4");
+    await button("축 범위 늘리기").click();
+    await wait(280);
+    await shot("rain-stations");
+    await button("완료").click();
+    await wait(290);
+    const p = await get();
+    assert.equal(p.series.length, 3);
+    assert(p.xAxis.max >= 2424 && p.yAxis.min <= -12);
+    assert.equal(p.series[0].knots[11].x, 2424);
+    assert.deepEqual(p.series[1], m.series[1]);
+    assert.equal(p.series[2].knots[0].x, 28);
+    assert.equal(p.series[2].knots[0].y, 4);
+    assert.equal(p.series[2].knots[1].x, 28 + 49);
+    assert(Math.abs(p.xAxis.max * p.xAxis.unit - m.xAxis.max * m.xAxis.unit) < 1e-3);
+    await shot("rain-adjusted");
+    await button("표기 정돈").click();
+    await wait(340);
+    const reorganized = await get();
+    const offsets = (s) => [s.label.dx, s.label.dy];
+    assert.notDeepEqual(offsets(reorganized.series[1]), offsets(reorganized.series[2]));
+    const values = (plot) => plot.series.map((s) => s.knots.map((k) => [k.x, k.y]));
+    assert.deepEqual(values(reorganized), values(p));
+    await shot("rain-tidy");
+  },
   async plotWindow({page, wait, shot, get, drag, h, pick, tap}) {
     await page.goto("http://figure.test/?figure=2027-CSAT-hangukji-Q15-F01");
     const black = h("확대도 1 라 1번 점"),

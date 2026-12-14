@@ -285,6 +285,10 @@ export function operationGuide(o: GuideOptions) {
     return verified(o, [...first, {op: "replace", path, value}], base)?.example;
   }
   if (o.geography) add(o.geography.hint);
+  if(o.presets.includes("rainPlot") || /누적\s*강[수우]|강수량.*누적/.test(o.task))
+    add("rainPlot creates an editable signalPlot (dataView monthlyRain). One kind=curve series per station, unique id and exactly 12 knots in calendar order. x is cumulative rainfall in mm through that month, nondecreasing. Sum monthly increments once. y is mean temperature in °C. Never infer precise observations from a schematic.");
+  if(/확대도|부분\s*확대|점.*확대|확대.*그래프/.test(o.task) && (!o.geography || /그래프|꺾은선|산점도/.test(o.task)))
+    add('For signalPlot detail use insets, not duplicate series. Example {"x":60,"y":-110,"width":92,"height":80,"xMin":0,"xMax":10,"yMin":-2,"yMax":5,"connector":"arrow"}. x,y are the local top left in drawing units. Min/Max are increasing primary-axis DATA coordinates. Curve symbols: dot is radius, marker is circle/square/triangle/diamond, markerFill and markerStroke are colors.');
   if (!blank) {
     const {types, paths, sheets} = currentPaths(o);
     for (const sheet of sheets.slice(0, 3)) {

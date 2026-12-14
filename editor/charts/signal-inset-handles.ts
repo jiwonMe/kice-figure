@@ -5,6 +5,7 @@ import { dragWindow, type WindowGesture } from '../../src/charts/signal-window-e
 import type { Handle } from '../canvas/gizmo'
 import type { Path } from '../model'
 import { precise } from './signal-wave'
+import { moveMonth } from '../../src/charts/rainfall'
 type Plot = ReturnType<typeof signalLayout>
 
 export type PlotInsetGrip = {
@@ -124,7 +125,12 @@ export function insetHandles(m: SignalPlotMark, l: Plot, base: Path) {
               else x = 0
             }
             const d = t.transform.delta({ x: x / w.kx, y: y / w.ky })
-            return [[[...base, 'series', si, 'knots', j], { ...k, x: precise(k.x + d.x), y: precise(k.y + d.y) }]]
+            return [
+              [
+                [...base, 'series', si, 'knots', j],
+                { ...k, x: moveMonth(m, s, j, precise(k.x + d.x)), y: precise(k.y + d.y) },
+              ],
+            ]
           },
         })
       }

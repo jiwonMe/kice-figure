@@ -53595,6 +53595,9 @@
           },
           "minItems": 0
         },
+        "dataView": {
+          "const": "monthlyRain"
+        },
         "origin": {
           "type": "object",
           "additionalProperties": false,
