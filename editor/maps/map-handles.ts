@@ -1,3 +1,4 @@
+import { cornerOf, radiusHandle, sourceIndicator } from '../../src/maps/enlargement-frame'
 import { detailItems, overviewItems } from './detail-items'
 import { detailMap, visibleSource } from '../../src/maps/world-enlargement'
 import { onGlobe } from '../../src/maps/world-projection'
@@ -13,7 +14,15 @@ import { koreaPaths } from '../../src/maps/korea-map'
 import { insetTitle } from '../../src/maps/korea-geography'
 import { routeGrip } from '../../src/maps/map-routes'
 import { mapProjection, worldPaths } from '../../src/maps/world-map'
-import { labelBox, mapBarLayout, legendBox, mapItems, pinIndex, type MapBox } from '../../src/maps/map-labels'
+import {
+  labelBox,
+  mapBarLayout,
+  legendBox,
+  mapItems,
+  pinIndex,
+  type MapItem,
+  type MapBox,
+} from '../../src/maps/map-labels'
 import { rowsOf, type MapPoint } from '../../src/maps/map-edit'
 import { dragMap, type MapPart } from '../../src/maps/map-drag'
 import { scaleMap } from '../../src/maps/map-size'
@@ -28,6 +37,8 @@ export type MapGripShape = {
   width: number
   height: number
   angle: number
+  rounding?: number
+  dot?: boolean
   value: string
   tip: string
   arms?: number[]
@@ -192,181 +203,189 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
     .map((r) => r.id)
   const paths = !rows.length ? [] : m.type === 'koreaMap' ? koreaPaths(m) : worldPaths(m, rows)
   const items = overviewItems(m, mapItems(m, paths))
-  for (const { id, x, y, pin } of items)
-    if (pin) {
-      const name = pin.label || '지점 ' + (pinIndex(id) + 1)
-      const pos =
-        f(Math.abs(pin.lat)) +
-        '°' +
-        (pin.lat < 0 ? 'S' : 'N') +
-        '  ' +
-        f(Math.abs(pin.lon)) +
-        '°' +
-        (pin.lon < 0 ? 'W' : 'E')
-      const area = pin.area
-      // A centred exam letter owns the middle of a highlighted ellipse.
-      // Place its movement grip on the opposite end from the long-axis grip.
-      const angle = ((area?.angle ?? 0) * Math.PI) / 180
-      const radius = area ? Math.max(16 / z, area.rx) : 0
-      const dx = radius * Math.cos(angle),
-        dy = radius * Math.sin(angle)
-      grip('point', id, { x: x - dx, y: y - dy }, name + ' 위치', '경위도 이동 · ' + pos, pos, {
-        dx,
-        dy,
-        width: area?.rx ?? pin.radius ?? 5,
-        height: area?.ry ?? 0,
-        angle: area?.angle ?? 0,
-      })
-      if (!area) continue
-      for (const axis of ['rx', 'ry', 'rotate'] as const) {
-        const deg = (area.angle ?? 0) + (axis === 'rx' ? 0 : axis === 'ry' ? 90 : -90)
-        const a = (deg * Math.PI) / 180
-        const d = Math.max(14 / z, axis === 'rx' ? area.rx : area.ry) + (axis === 'rotate' ? 23 / z : 0)
-        const at = { x: x + d * Math.cos(a), y: y + d * Math.sin(a) }
-        const twist = axis === 'rotate'
-        grip(
-          axis,
-          id,
-          at,
-          name + (twist ? ' 영역 회전' : axis === 'rx' ? ' 가로 반경' : ' 세로 반경'),
-          twist ? '범위 회전 · Shift로 15°씩' : '타원 축을 따라 크기 조절',
-          twist ? f(area.angle ?? 0) + '°' : 'R ' + f(area[axis]),
-          { angle: deg, width: d },
-          twist ? 'grab' : 'crosshair',
-        )
-      }
+  function itemHandles(items: MapItem[], detail?: number) {
+    const head = detail == null ? '' : '확대도 ' + (detail + 1) + ' · '
+    const put = (...params: Parameters<typeof grip>) => {
+      const [part, id, at, label, tip, value, shape, cursor, target] = params
+      grip(part, id, at, head + label, tip, value, shape, cursor, { ...target, detail })
     }
-  const first = uniqueJunctions(),
-    arms = junctionArms(items, paths)
-  for (const entry of items) {
-    if (!entry.pin && entry.row.leader) {
-      const shape = paths.find((p) => p.id === entry.id)?.d
-      if (shape)
-        visibleTips(entry.row, entry, shape, entry.size).forEach((p, tip) => {
-          grip(
-            'leaderTip',
-            entry.id,
-            p,
-            (entry.row.label ?? entry.id) + ' 지시선 끝점 ' + (tip + 1),
-            '구역 안에서 이동 · Shift 축 고정 · Alt 자동',
-            location(p),
-            {},
-            'crosshair',
-            { tip, shape },
-          )
+    for (const { id, x, y, pin } of items)
+      if (pin) {
+        const name = pin.label || '지점 ' + (pinIndex(id) + 1)
+        const pos =
+          f(Math.abs(pin.lat)) +
+          '°' +
+          (pin.lat < 0 ? 'S' : 'N') +
+          '  ' +
+          f(Math.abs(pin.lon)) +
+          '°' +
+          (pin.lon < 0 ? 'W' : 'E')
+        const area = pin.area
+        // A centred exam letter owns the middle of a highlighted ellipse.
+        // Place its movement grip on the opposite end from the long-axis grip.
+        const angle = ((area?.angle ?? 0) * Math.PI) / 180
+        const radius = area ? Math.max(16 / z, area.rx) : 0
+        const dx = radius * Math.cos(angle),
+          dy = radius * Math.sin(angle)
+        put('point', id, { x: x - dx, y: y - dy }, name + ' 위치', '경위도 이동 · ' + pos, pos, {
+          dx,
+          dy,
+          width: area?.rx ?? pin.radius ?? 5,
+          height: area?.ry ?? 0,
+          angle: area?.angle ?? 0,
         })
-    }
-    if (bareLeader(entry.row)) {
-      const caption = hubCaption(entry.row, entry.size)
-      if (caption?.label)
-        grip(
-          'hubLabel',
-          entry.id,
-          caption,
-          caption.label + ' 공통 기호',
-          '기호만 이동 · 더블클릭해 수정 · Shift 축 고정 · Alt 위치 초기화',
-          location(caption),
-          { width: caption.box.width, height: caption.box.height, dx: caption.dx, dy: caption.dy },
-        )
-      if (!first(entry)) continue
-      const joint = leaderJoint(entry.row, entry, entry.size)!
-      grip(
-        'leaderJoint',
-        entry.id,
-        joint.elbow,
-        entry.row.leaderHub ? '공통 연결점' : '갈래 연결점',
-        entry.row.leaderHub ? '함께 옮기기 · Shift 방향 고정 · Alt 한 갈래 분리' : '끌어서 이동 · Shift 축 고정',
-        location(joint.elbow),
-        { arms: arms(entry), fork: true, angle: (Math.atan2(joint.dir.y, joint.dir.x) * 180) / Math.PI },
-      )
-      continue
-    }
-    const valueBox = readoutBox(entry)
-    if (valueBox && entry.pin)
-      grip(
-        'readout',
-        entry.id,
-        center(valueBox),
-        (entry.pin.label || '지점 ' + (pinIndex(entry.id) + 1)) + ' 수치 상자',
-        '끌어서 이동 · Shift 방향 고정 · Alt 초기화 · 두 번 클릭해 수정',
-        readoutText(entry.pin),
-        { width: valueBox.width, height: valueBox.height },
-      )
-    if (!entry.row.label && !entry.row.card) continue
-    const text = entry.row.label ?? ''
-    const b = labelBox(entry)
-    grip(
-      'label',
-      entry.id,
-      center(b),
-      (text || '설명 카드') + ' 라벨',
-      '끌어서 이동 · 더블클릭해 수정 · Alt 자동 지시선 끄기',
-      '↔ ' + f(entry.dx) + '  ↕ ' + f(entry.dy),
-      {
-        width: b.width,
-        height: b.height,
-        dx: entry.dx,
-        dy: entry.dy,
-        fork: !!leaderJoint(entry.row, entry, entry.size),
-      },
-    )
-    const leader = leaderJoint(entry.row, entry, entry.size)
-    if (leader)
-      grip(
-        'leaderJoint',
-        entry.id,
-        leader.elbow,
-        text + ' 지시선 연결점',
-        '꺾이는 위치 · Shift ¼씩 · Alt 자동',
-        f(leader.run),
-        {
-          fork: entry.row.leaderStyle === 'fork',
-          angle: (Math.atan2(leader.dir.y, leader.dir.x) * 180) / Math.PI,
-        },
-        leader.horizontal ? 'ew-resize' : 'ns-resize',
-      )
-    if (entry.row.card) {
-      const tag = entry.row.card.badge || text.slice(0, 15)
-      const box = mapCardLayout(entry.row.card, text, entry.size, entry.pin)
-      const { badge } = box
-      const q = center(b)
-      grip(
-        'cardWidth',
-        entry.id,
-        { x: b.x + b.width, y: q.y },
-        tag + ' 카드 너비',
-        '상자 오른쪽을 끌어 줄 바꿈 · Alt 양쪽',
-        f(b.width),
-        {},
-        'ew-resize',
-      )
-      const tip = { x: -entry.dx, y: -entry.dy }
-      const dock = entry.row.leader !== false && cardDock(entry.row.card, box, tip)
-      if (dock) {
-        const { x, y, angle } = dockGrip(dock, tip, 13 / z)
-        grip(
-          'cardDock',
-          entry.id,
-          { x: q.x + x, y: q.y + y },
-          tag + ' 지시선 연결 위치',
-          '변을 따라 옮기기 · Shift ¼씩 · Alt 자동',
-          f(dock.at * 100) + '%',
-          { angle },
-          'grab',
-        )
+        if (!area) continue
+        for (const axis of ['rx', 'ry', 'rotate'] as const) {
+          const deg = (area.angle ?? 0) + (axis === 'rx' ? 0 : axis === 'ry' ? 90 : -90)
+          const a = (deg * Math.PI) / 180
+          const d = Math.max(14 / z, axis === 'rx' ? area.rx : area.ry) + (axis === 'rotate' ? 23 / z : 0)
+          const at = { x: x + d * Math.cos(a), y: y + d * Math.sin(a) }
+          const twist = axis === 'rotate'
+          put(
+            axis,
+            id,
+            at,
+            name + (twist ? ' 영역 회전' : axis === 'rx' ? ' 가로 반경' : ' 세로 반경'),
+            twist ? '범위 회전 · Shift로 15°씩' : '타원 축을 따라 크기 조절',
+            twist ? f(area.angle ?? 0) + '°' : 'R ' + f(area[axis]),
+            { angle: deg, width: d },
+            twist ? 'grab' : 'crosshair',
+          )
+        }
       }
-      if (badge)
-        grip(
-          'cardBadge',
+    const first = uniqueJunctions(),
+      arms = junctionArms(items, paths)
+    for (const entry of items) {
+      if (!entry.pin && entry.row.leader) {
+        const shape = paths.find((p) => p.id === entry.id)?.d
+        if (shape)
+          visibleTips(entry.row, entry, shape, entry.size).forEach((p, tip) => {
+            put(
+              'leaderTip',
+              entry.id,
+              p,
+              (entry.row.label ?? entry.id) + ' 지시선 끝점 ' + (tip + 1),
+              '구역 안에서 이동 · Shift 축 고정 · Alt 자동',
+              location(p),
+              {},
+              'crosshair',
+              { tip, shape },
+            )
+          })
+      }
+      if (bareLeader(entry.row)) {
+        const caption = hubCaption(entry.row, entry.size)
+        if (caption?.label)
+          put(
+            'hubLabel',
+            entry.id,
+            caption,
+            caption.label + ' 공통 기호',
+            '기호만 이동 · 더블클릭해 수정 · Shift 축 고정 · Alt 위치 초기화',
+            location(caption),
+            { width: caption.box.width, height: caption.box.height, dx: caption.dx, dy: caption.dy },
+          )
+        if (!first(entry)) continue
+        const joint = leaderJoint(entry.row, entry, entry.size)!
+        put(
+          'leaderJoint',
           entry.id,
-          { x: q.x + badge.x, y: q.y + badge.y },
-          tag + ' 카드 번호',
-          '번호 이동 · Shift 모서리 맞춤',
-          tag,
-          { width: badge.r },
+          joint.elbow,
+          entry.row.leaderHub ? '공통 연결점' : '갈래 연결점',
+          entry.row.leaderHub ? '함께 옮기기 · Shift 방향 고정 · Alt 한 갈래 분리' : '끌어서 이동 · Shift 축 고정',
+          location(joint.elbow),
+          { arms: arms(entry), fork: true, angle: (Math.atan2(joint.dir.y, joint.dir.x) * 180) / Math.PI },
         )
+        continue
+      }
+      const valueBox = readoutBox(entry)
+      if (valueBox && entry.pin)
+        put(
+          'readout',
+          entry.id,
+          center(valueBox),
+          (entry.pin.label || '지점 ' + (pinIndex(entry.id) + 1)) + ' 수치 상자',
+          '끌어서 이동 · Shift 방향 고정 · Alt 초기화 · 두 번 클릭해 수정',
+          readoutText(entry.pin),
+          { width: valueBox.width, height: valueBox.height },
+        )
+      if (!entry.row.label && !entry.row.card) continue
+      const text = entry.row.label ?? ''
+      const b = labelBox(entry)
+      put(
+        'label',
+        entry.id,
+        center(b),
+        (text || '설명 카드') + ' 라벨',
+        '끌어서 이동 · 더블클릭해 수정 · Alt 자동 지시선 끄기',
+        '↔ ' + f(entry.dx) + '  ↕ ' + f(entry.dy),
+        {
+          width: b.width,
+          height: b.height,
+          dx: entry.dx,
+          dy: entry.dy,
+          fork: !!leaderJoint(entry.row, entry, entry.size),
+        },
+      )
+      const leader = leaderJoint(entry.row, entry, entry.size)
+      if (leader)
+        put(
+          'leaderJoint',
+          entry.id,
+          leader.elbow,
+          text + ' 지시선 연결점',
+          '꺾이는 위치 · Shift ¼씩 · Alt 자동',
+          f(leader.run),
+          {
+            fork: entry.row.leaderStyle === 'fork',
+            angle: (Math.atan2(leader.dir.y, leader.dir.x) * 180) / Math.PI,
+          },
+          leader.horizontal ? 'ew-resize' : 'ns-resize',
+        )
+      if (entry.row.card) {
+        const tag = entry.row.card.badge || text.slice(0, 15)
+        const box = mapCardLayout(entry.row.card, text, entry.size, entry.pin)
+        const { badge } = box
+        const q = center(b)
+        put(
+          'cardWidth',
+          entry.id,
+          { x: b.x + b.width, y: q.y },
+          tag + ' 카드 너비',
+          '상자 오른쪽을 끌어 줄 바꿈 · Alt 양쪽',
+          f(b.width),
+          {},
+          'ew-resize',
+        )
+        const tip = { x: -entry.dx, y: -entry.dy }
+        const dock = entry.row.leader !== false && cardDock(entry.row.card, box, tip)
+        if (dock) {
+          const { x, y, angle } = dockGrip(dock, tip, 13 / z)
+          put(
+            'cardDock',
+            entry.id,
+            { x: q.x + x, y: q.y + y },
+            tag + ' 지시선 연결 위치',
+            '변을 따라 옮기기 · Shift ¼씩 · Alt 자동',
+            f(dock.at * 100) + '%',
+            { angle },
+            'grab',
+          )
+        }
+        if (badge)
+          put(
+            'cardBadge',
+            entry.id,
+            { x: q.x + badge.x, y: q.y + badge.y },
+            tag + ' 카드 번호',
+            '번호 이동 · Shift 모서리 맞춤',
+            tag,
+            { width: badge.r },
+          )
+      }
     }
   }
+  itemHandles(items)
   const boxes = [{ x, y, w: m.width, h: m.height }]
   if (m.type === 'worldMap' && !coordinateGrid(m))
     m.enlargements?.forEach((b, i) => {
@@ -382,8 +401,14 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           tag + (small ? ' 범위 이동' : ' 위치'),
           small ? '전도에서 확대 범위 이동 · Shift 방향 고정' : '테두리로 확대도 이동 · Shift 방향 고정',
           location(box),
-          { width: box.width, height: box.height },
+          {
+            width: box.width,
+            height: box.height,
+            rounding: small ? 0 : cornerOf(b),
+            dot: small && !!b.sourceDot && b.sourceFrame !== false,
+          },
         )
+        if (small && b.sourceDot && b.sourceFrame !== false) return
         grip(
           small ? 'detailZoom' : 'detailCorner',
           String(i),
@@ -395,34 +420,20 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           'nwse-resize',
         )
       }
-      if (source) frame(source, true)
+      if (source) frame(sourceIndicator(source, b), true)
       frame(b, false)
+      grip(
+        'detailRound',
+        String(i),
+        radiusHandle(b, 1 / z),
+        tag + ' 모서리 반경',
+        '모서리 반경 조절 · Shift 4단위 맞춤',
+        f(cornerOf(b)),
+        {},
+        'nwse-resize',
+      )
       if (b.scaleBar) scaleHandles(detailMap(m, b), b, i)
-      for (const item of detailItems(m, i)) {
-        const text = item.row.label || '지점 ' + (pinIndex(item.id) + 1)
-        grip(
-          'point',
-          item.id,
-          item,
-          tag + ' · ' + text + ' 위치',
-          '연결된 두 지도에서 지점 이동 · Shift 방향 고정',
-          text,
-          { width: item.pin?.radius ?? 5 },
-          'crosshair',
-          { detail: i },
-        )
-        if (!item.row.label && !item.row.card) continue
-        const label = labelBox(item)
-        grip(
-          'label',
-          item.id,
-          center(label),
-          tag + ' · ' + text + ' 라벨',
-          '끌어서 이동 · 더블클릭해 수정',
-          text,
-          { width: label.width, height: label.height, dx: item.dx, dy: item.dy },
-        )
-      }
+      itemHandles(detailItems(m, i), i)
     })
   grip(
     'frame',

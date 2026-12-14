@@ -70,6 +70,7 @@ export function dragMap(
     m.type === "worldMap" &&
     (part === "detailWindow" ||
       part === "detailCorner" ||
+      part === "detailRound" ||
       part === "detailSource" ||
       part === "detailZoom" ||
       part === "detailPan")
@@ -236,7 +237,13 @@ export function dragMap(
     return {...m, pins};
   }
   if (old.area && ["rotate", "rx", "ry"].includes(part)) {
-    const [x, y] = project([old.lon, old.lat])!;
+    const detail = m.type === "worldMap" && hit.detail != null ? m.enlargements?.[hit.detail] : undefined;
+    const [u, v] =
+      detail && m.type === "worldMap"
+        ? pinProjector(detailMap(m, detail))([old.lon, old.lat])!
+        : project([old.lon, old.lat])!;
+    const x = u + (detail?.x ?? 0),
+      y = v + (detail?.y ?? 0);
     const deg = (old.area.angle ?? 0) + (part === "ry" ? 90 : 0);
     const angle = (deg * Math.PI) / 180;
     const delta = dx * Math.cos(angle) + dy * Math.sin(angle);

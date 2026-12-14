@@ -4,6 +4,7 @@ import { RegionLeaders, JoinLeaders } from './RegionLeaders'
 import { useRef, useState } from 'react'
 import {
   Check,
+  ZoomIn,
   ChevronDown,
   AlignCenter,
   GripVertical,
@@ -438,6 +439,12 @@ export function MapInspector({ s }: { s: Studio }) {
                     <X />
                   </button>
                 </h3>
+                {m.type === 'worldMap' && !plane && (
+                  <button className="ms-field" onClick={s.enlargeSelection} disabled={!s.atlas.ready}>
+                    <ZoomIn />
+                    {s.enlargeLabel}
+                  </button>
+                )}
                 {s.canCompare && (
                   <button className="ms-field" disabled={!s.atlas.ready} onClick={() => s.choices(true)}>
                     <Columns3 />

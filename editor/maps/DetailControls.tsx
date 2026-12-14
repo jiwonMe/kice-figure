@@ -1,3 +1,4 @@
+import { cornerOf, nearestCorner } from '../../src/maps/enlargement-frame'
 import { fitMapWindows } from '../../src/maps/map-envelope'
 import { ZoomIn, Trash2, Scan, MoveRight, MoveDown, ScanSearch } from 'lucide-react'
 import {
@@ -77,6 +78,35 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               <MoveDown />
               아래
             </button>
+          </div>
+          <div className="ms-row">
+            <button
+              className="ms-field"
+              onClick={() =>
+                change({ ...nearestCorner(m, q), margin: q.margin ?? Math.min(q.width, q.height) * 0.09 })
+              }
+            >
+              <Scan />
+              가까운 모서리에 맞춤
+            </button>
+          </div>
+          <div className="ms-duo">
+            <Measure
+              name="모서리 반경"
+              value={cornerOf(q)}
+              min={0}
+              max={Math.min(q.width, q.height) / 2}
+              step={0.5}
+              onChange={(cornerRadius, k) => change({ cornerRadius }, k)}
+            />
+            <Measure
+              name="바깥 여백"
+              value={q.margin ?? 0}
+              min={0}
+              max={Math.max(m.width, m.height)}
+              step={0.5}
+              onChange={(margin, k) => change({ margin }, k)}
+            />
           </div>
           {fitted !== m && (
             <button className="ms-field" onClick={() => s.change(fitted)}>
@@ -181,6 +211,34 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
           <Toggle checked={q.sourceFrame !== false} change={(sourceFrame) => change({ sourceFrame })}>
             전도에 범위 표시
           </Toggle>
+          {q.sourceFrame !== false && (
+            <>
+              <Toggle
+                checked={!!q.sourceDot}
+                change={(on) => change({ sourceDot: on ? Math.min(3.5, (m.fontSize ?? 24) * 0.15) : undefined })}
+              >
+                작은 지역은 중심점으로 표시
+              </Toggle>
+              {q.sourceDot && (
+                <Measure
+                  name="중심점 반지름"
+                  value={q.sourceDot}
+                  min={0.1}
+                  max={150}
+                  onChange={(sourceDot, k) => change({ sourceDot }, k)}
+                />
+              )}
+            </>
+          )}
+          {q.links !== 'none' && (
+            <Measure
+              name="연결선 굵기"
+              min={0.1}
+              max={12}
+              value={q.linkWidth ?? q.strokeWidth ?? 0.9}
+              onChange={(linkWidth, k) => change({ linkWidth }, k)}
+            />
+          )}
           <details className="ms-accordion">
             <summary>정밀 조정</summary>
             <div className="ms-duo">

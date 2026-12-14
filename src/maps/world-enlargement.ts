@@ -2,18 +2,18 @@ import type {WorldMapMark, MapEnlargement, MapPin} from "./world-types.js";
 import {mapProjection, locationAt, onGlobe} from "./world-projection.js";
 import {coordinateGrid} from "./coordinate-grid.js";
 import {worldBarLayout} from "./world-distance.js";
+import {insideFrame, cornerOf, cornerSlope} from "./enlargement-frame.js";
+export {detailLinks} from "./enlargement-frame.js";
 import {withTextOrigin} from "../print/text-source.js";
 
 export type DetailBox = {x: number; y: number; width: number; height: number};
 export type DetailPoint = {x: number; y: number};
-export type InsetHandle = "detailWindow" | "detailCorner" | "detailSource" | "detailZoom" | "detailPan";
+export type InsetHandle = "detailWindow" | "detailCorner" | "detailSource" | "detailZoom" | "detailPan" | "detailRound";
 export const middle = ({x, y, width, height}: DetailBox) => ({x: x + width / 2, y: y + height / 2});
 const round = (x: number) => +x.toFixed(6);
 const limit = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
-const inside = (b: DetailBox, p: DetailPoint) =>
-  p.x >= b.x && p.y >= b.y && p.x <= b.x + b.width && p.y <= b.y + b.height;
 export const detailAt = (m: WorldMapMark, p: DetailPoint) =>
-  coordinateGrid(m) ? -1 : (m.enlargements?.findLastIndex((q) => onGlobe(m, q.lon, q.lat) && inside(q, p)) ?? -1);
+  coordinateGrid(m) ? -1 : (m.enlargements?.findLastIndex((q) => onGlobe(m, q.lon, q.lat) && insideFrame(q, p)) ?? -1);
 
 export function sourceBox(m: WorldMapMark, q: MapEnlargement) {
   const [u, v] = mapProjection(m)([q.lon, q.lat])!;
@@ -58,7 +58,7 @@ export function overviewMap(m: WorldMapMark): WorldMapMark {
   const parts = m.enlargements.filter((q) => onGlobe(m, q.lon, q.lat)).map((q) => ({q, b: sourceBox(m, q)}));
   const pins = m.pins?.map((p) => {
     const [x, y] = project([p.lon, p.lat])!;
-    const part = parts.find(({b}) => inside(b, {x, y}));
+    const part = parts.find(({q, b}) => insideFrame({...b, cornerRadius: cornerOf(q) / q.zoom}, {x, y}));
     if (!part) return p;
     const q = part.q;
     // Retain the original index, since routes reference pins by index.
@@ -96,47 +96,13 @@ export function detailMap(m: WorldMapMark, q: MapEnlargement): WorldMapMark {
   };
 }
 
-/** The external tangents bound both rectangles. They stay clear of the
- * small source window even if the enlargement is taller or offset. */
-export function detailLinks(source: DetailBox, rect: DetailBox) {
-  const corners = ({x, y, width: w, height: h}: DetailBox) => [
-    {x, y},
-    {x: x + w, y},
-    {x: x + w, y: y + h},
-    {x, y: y + h},
-  ];
-  const a = middle(source),
-    b = middle(rect);
-  if (
-    Math.abs(a.x - b.x) < (source.width + rect.width) / 2 + 0.01 &&
-    Math.abs(a.y - b.y) < (source.height + rect.height) / 2 + 0.01
-  )
-    return [];
-  const from = corners(source),
-    to = corners(rect),
-    both = [...from, ...to];
-  const result = [];
-  for (const sign of [1, -1]) {
-    let link;
-    let length = Infinity;
-    for (const p of from)
-      for (const q of to) {
-        const u = q.x - p.x,
-          v = q.y - p.y;
-        const d = u * u + v * v;
-        if (d >= length || !both.every((t) => sign * (u * (t.y - p.y) - v * (t.x - p.x)) >= -1e-7)) continue;
-        link = {x: p.x, y: p.y, x2: q.x, y2: q.y};
-        length = d;
-      }
-    if (link) result.push(link);
-  }
-  return result;
-}
-
 export function changeDetail(m: WorldMapMark, index: number, patch: Partial<MapEnlargement>): WorldMapMark {
   const q = m.enlargements?.[index];
   if (!q) return m;
   const next = {...q, ...patch};
+  if (q.cornerRadius && !("cornerRadius" in patch) && (q.width !== next.width || q.height !== next.height)) {
+    next.cornerRadius = round((q.cornerRadius * Math.min(next.width, next.height)) / Math.min(q.width, q.height));
+  }
   if (q.scaleBar && !("scaleBar" in patch) && (q.width !== next.width || q.height !== next.height)) {
     next.scaleBar = {
       ...q.scaleBar,
@@ -192,15 +158,15 @@ export function detailPlacement(m: WorldMapMark, q: DetailBox, place: "right" | 
   const p = corners.sort((a, b) => score(b) - score(a))[0];
   return {x: round(p.x), y: round(p.y)};
 }
-export function addDetail(m: WorldMapMark, b: DetailBox): WorldMapMark {
+export function addDetail(m: WorldMapMark, b: DetailBox, fitted = false): WorldMapMark {
   const n = m.enlargements?.length ?? 0;
   if (n >= 8 || coordinateGrid(m)) return m;
   const center = middle(b),
     ll = locationAt(m, center.x, center.y);
   if (!ll) return m;
-  const w = Math.max(Math.min(b.width, m.width * 0.8), m.width * 0.032);
-  const h = Math.max(Math.min(b.height, m.height * 0.8), m.height * 0.056);
-  const zoom = limit(Math.min((m.width * 0.42) / w, (m.height * 0.46) / h), 1.12, 32);
+  const w = Math.max(Math.min(b.width, m.width * 0.92), m.width * (fitted ? 0.0008 : 0.032));
+  const h = Math.max(Math.min(b.height, m.height * 0.92), m.height * (fitted ? 0.001 : 0.056));
+  const zoom = limit(Math.min((m.width * 0.42) / w, (m.height * 0.46) / h), 1.08, fitted ? 512 : 32);
   const width = round(w * zoom),
     height = round(h * zoom);
   const rect = {x: center.x - width / 2, y: center.y - height / 2, width, height};
@@ -213,6 +179,10 @@ export function addDetail(m: WorldMapMark, b: DetailBox): WorldMapMark {
       ? detailPlacement(m, rect, "right", n)
       : inside;
   const q: MapEnlargement = {...place, width, height, lon: round(ll[0]), lat: round(ll[1]), zoom: round(zoom)};
+  if (fitted && Math.max(w, h) < (m.fontSize ?? 24) * 0.6) {
+    q.sourceDot = Math.min(3.5, (m.fontSize ?? 24) * 0.15);
+    q.cornerRadius = round(Math.min(width, height) * 0.23);
+  }
   return {...m, enlargements: [...(m.enlargements ?? []), q]};
 }
 
@@ -232,6 +202,11 @@ export function zoomDetail(m: WorldMapMark, index: number, factor: number, at?: 
 export function dragDetail(m: WorldMapMark, index: number, part: InsetHandle, dx: number, dy: number, shift = false) {
   const q = m.enlargements?.[index];
   if (!q) return m;
+  if (part === "detailRound") {
+    const limitR = Math.min(q.width, q.height) / 2;
+    const r = limit(cornerOf(q) + (dx + dy) / (2 * cornerSlope), 0, limitR);
+    return changeDetail(m, index, {cornerRadius: round(shift ? Math.min(limitR, Math.round(r / 4) * 4) : r)});
+  }
   if (part === "detailCorner") {
     if (shift)
       return changeDetail(m, index, {

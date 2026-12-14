@@ -1,0 +1,137 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 320, "height": 267},
+  "description": "2025-CSAT-segyeji-Q17-F01 · 동남아시아·오세아니아 국가와 싱가포르 확대도 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 작은 섬의 해안과 지시선 끝점은 지형 자료에 맞춰 근사했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "동남아시아와 오세아니아의 다섯 국가",
+      "x": 8.54,
+      "y": 8.54,
+      "width": 303.12,
+      "height": 250.82,
+      "projection": "miller",
+      "centralMeridian": 129.20263,
+      "scale": 2.653464,
+      "equator": 111.9724,
+      "stretchY": 0.997973,
+      "fontSize": 25.81,
+      "strokeWidth": 0.91,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "countries": [
+        {
+          "id": "608",
+          "fill": "#b6b6b6",
+          "leaderStyle": "fork",
+          "leaderCount": 2,
+          "leaderRun": 0,
+          "label": "B",
+          "dx": 28.56,
+          "dy": -11.02,
+          "haloWidth": 2.47,
+          "leader": true,
+          "leaderWidth": 0.77,
+          "leaderTips": [{"x": 0.414934, "y": 0.484399}, {"x": 0.677134, "y": 0.221731}],
+          "leaderOnly": true,
+          "leaderHub": {"x": 154.57, "y": 70.74, "label": "B", "dx": 9.04, "dy": -1.48}
+        },
+        {
+          "id": "360",
+          "fill": "#b6b6b6",
+          "leaderStyle": "fork",
+          "leaderCount": 5,
+          "leaderRun": 0,
+          "label": "C",
+          "dx": -68.13,
+          "dy": 25.75,
+          "haloWidth": 2.47,
+          "leader": true,
+          "leaderWidth": 0.77,
+          "leaderTips": [
+            {"x": 0.493652, "y": 0.537852},
+            {"x": 0.713937, "y": 0.521154},
+            {"x": 0.581579, "y": 0.46988},
+            {"x": 0.206107, "y": 0.638037},
+            {"x": 0.304888, "y": 0.464567}
+          ],
+          "leaderOnly": true,
+          "leaderHub": {"x": 62.57, "y": 142.04, "label": "C", "dx": -11.38, "dy": 1.49}
+        },
+        {
+          "id": "036",
+          "fill": "#b6b6b6",
+          "leaderStyle": "fork",
+          "leaderCount": 2,
+          "leaderRun": 0,
+          "label": "D",
+          "dx": -18.79,
+          "dy": 42.4,
+          "haloWidth": 2.47,
+          "leader": true,
+          "leaderWidth": 0.77,
+          "leaderTips": [{"x": 0.503306, "y": 0.60485}, {"x": 0.323681, "y": 0.268499}],
+          "leaderOnly": true,
+          "leaderHub": {"x": 156.72, "y": 221.17, "label": "D", "dx": -9.74, "dy": 3.7}
+        },
+        {
+          "id": "554",
+          "fill": "#b6b6b6",
+          "leaderStyle": "fork",
+          "leaderCount": 2,
+          "leaderRun": 0,
+          "label": "E",
+          "dx": -27.21,
+          "dy": -23.17,
+          "haloWidth": 2.47,
+          "leader": true,
+          "leaderWidth": 0.77,
+          "leaderTips": [{"x": 0.394041, "y": 0.609114}, {"x": 0.475578, "y": 0.542664}],
+          "leaderOnly": true,
+          "leaderHub": {"x": 248.99, "y": 218.54, "label": "E", "dx": -9.57, "dy": -11.65}
+        },
+        {"id": "702", "fill": "#b6b6b6"}
+      ],
+      "borders": false,
+      "detail": 0.68,
+      "islandMinArea": 0.95,
+      "equatorLabel": true,
+      "equatorSide": "left",
+      "fillOnly": false,
+      "enlargements": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 104.64,
+          "height": 70.91,
+          "lon": 103.762968,
+          "lat": 1.435837,
+          "zoom": 49.673365,
+          "cornerRadius": 32.18,
+          "margin": 9.24,
+          "sourceDot": 2.41,
+          "linkWidth": 1.9,
+          "strokeWidth": 1.07,
+          "dash": [4.79, 2.81],
+          "overviewPins": false
+        }
+      ],
+      "pins": [
+        {
+          "lon": 103.747718,
+          "lat": 1.403268,
+          "label": "A",
+          "symbol": "none",
+          "dx": -27.85,
+          "dy": -22.78,
+          "haloWidth": 2.3,
+          "leader": true,
+          "leaderWidth": 0.79,
+          "leaderGap": 0.51
+        }
+      ]
+    }
+  ]
+}

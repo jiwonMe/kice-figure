@@ -80,9 +80,8 @@ export function MapCanvas({ s }: { s: Studio }) {
   const editingHub = s.editId.startsWith('hub:')
   const editingBadge = s.editId.startsWith('badge:')
   const axis = s.editId.startsWith('lat:') ? 'lat' : s.editId.startsWith('lon:') ? 'lon' : undefined
-  const edit = s.editId.startsWith('detail:')
-    ? detailLabel(m, s.editId)
-    : s.byId.get(editingBadge ? s.editId.slice(6) : axis || editingHub ? s.editId.slice(4) : s.editId)
+  const editKey = editingBadge ? s.editId.slice(6) : axis || editingHub ? s.editId.slice(4) : s.editId
+  const edit = editKey.startsWith('detail:') ? detailLabel(m, editKey) : s.byId.get(editKey)
   const scope = !print && !fast && !preview
   const box = g && spot ? marquee(g.at, spot) : undefined
   const hover = s.hover && s.byId.get(s.hover)
@@ -388,9 +387,24 @@ export function MapCanvas({ s }: { s: Studio }) {
                 onDoubleClick={(e) => {
                   if (print || tool !== 'select') return
                   const { id, part, detail } = hit(e.target)
-                  if (detail != null && (part === 'point' || part === 'label')) {
+                  if (
+                    detail != null &&
+                    (part === 'point' || part === 'label' || part === 'cardBadge' || part === 'readout')
+                  ) {
+                    const key = 'detail:' + detail + ':' + id,
+                      point = detailLabel(m, key)
+                    if (!point) return
                     s.select([id])
-                    s.edit('detail:' + detail + ':' + id)
+                    const a = part === 'label' ? coordinateLineAt(point, local(e.currentTarget, e).y) : undefined
+                    s.edit(
+                      part === 'readout'
+                        ? 'readout:' + key
+                        : part === 'cardBadge'
+                          ? 'badge:' + key
+                          : a
+                            ? a + ':' + key
+                            : key,
+                    )
                     return
                   }
                   if (part === 'readout') {

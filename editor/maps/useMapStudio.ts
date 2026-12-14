@@ -1,3 +1,4 @@
+import { pointWindow, regionWindow } from '../../src/maps/enlargement-selection'
 import { addDetail, mapPosition, type DetailBox } from '../../src/maps/world-enlargement'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { choiceGroups, validPanelCount } from '../../src/maps/map-choices'
@@ -305,9 +306,19 @@ export function useMapStudio(initial: MapMark, page: { width: number; height: nu
     change({ ...m, pins: [...pins, pin], routes }, ['pin:' + pins.length])
     if (tool === 'route') from(pins.length)
   }
-  function enlarge(box: DetailBox) {
+  const enlargeLabel = points.length ? '선택 지점 확대도 만들기' : '선택 지역 확대도 만들기'
+  function enlargeSelection() {
     if (m.type !== 'worldMap') return
-    const next = addDetail(m, box)
+    const box = points.length ? pointWindow(m, points, items) : regionWindow(m, regions, paths)
+    if (!box) {
+      notify('선택이 전도를 벗어나거나 너무 넓습니다. 지도 범위를 조정한 뒤 다시 시도하세요.')
+      return
+    }
+    enlarge(box, !points.length)
+  }
+  function enlarge(box: DetailBox, fitted = false) {
+    if (m.type !== 'worldMap') return
+    const next = addDetail(m, box, fitted)
     if (next === m) {
       notify(
         (m.enlargements?.length ?? 0) >= 8
@@ -414,6 +425,8 @@ export function useMapStudio(initial: MapMark, page: { width: number; height: nu
     tool,
     setTool,
     enlarge,
+    enlargeLabel,
+    enlargeSelection,
     detailIndex,
     focusDetail,
     detailMenu,

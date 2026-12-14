@@ -50,7 +50,15 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
     case 'detailWindow':
     case 'detailSource':
     case 'inset': {
-      const box = { x: -w / 2, y: -h / 2, width: w, height: h }
+      if (s.dot)
+        return (
+          <>
+            <circle className="handle-target" r={Math.max(10, w / 2 + 5)} />
+            <circle className="part-line" r={w / 2 + 3.5} />
+            <path d="M0 -11V-6M0 6V11M-11 0H-6M6 0H11" className="part-line" />
+          </>
+        )
+      const box = { x: -w / 2, y: -h / 2, width: w, height: h, rx: s.rounding ? s.rounding * z : undefined }
       const rim = s.part === 'inset' || s.part === 'detailSource' || s.part === 'detailWindow'
       return (
         <>
@@ -71,7 +79,7 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
               height={Math.max(h + 2, 14)}
             />
           )}
-          <rect {...box} className="part-detail part-outline" rx={1} />
+          <rect {...box} className="part-detail part-outline" rx={box.rx ?? 1} />
           {s.part === 'label' || s.part === 'graticuleLabel' || s.part === 'hubLabel' ? (
             <line x1={-w / 2} x2={w / 2} y1={h / 2} y2={h / 2} className="part-guide" />
           ) : (
@@ -158,6 +166,14 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
           <circle r={12} className="handle-target" />
           <circle r={5} className="control-surface" />
           <path d="M4 4L10 10M-2 0H2M0 -2V2" className="part-line" />
+        </>
+      )
+    case 'detailRound':
+      return (
+        <>
+          <circle className="handle-target" r={9} />
+          <path d="M-6 1Q-6 -6 1 -6" className="part-line" />
+          <NodeGrip r={3.4} />
         </>
       )
     case 'detailCorner':

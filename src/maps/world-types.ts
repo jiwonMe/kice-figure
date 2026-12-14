@@ -186,6 +186,12 @@ export interface MapEnlargement {
   zoom: number;
   links?: "dash" | "line" | "none";
   labels?: "detail" | "both" | "overview";
+  /** Rounded frame and optional white clearance, in print units. */
+  cornerRadius?: number;
+  margin?: number;
+  /** Mark a very small source by a filled dot instead of a box. */
+  sourceDot?: number;
+  linkWidth?: number;
   sourceFrame?: boolean;
   scaleBar?: WorldScaleBar;
   overviewPins?: boolean;

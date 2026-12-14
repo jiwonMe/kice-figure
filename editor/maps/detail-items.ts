@@ -1,3 +1,4 @@
+import { insideFrame } from '../../src/maps/enlargement-frame'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { detailMap, overviewMap } from '../../src/maps/world-enlargement'
 import { pinIndex, mapItems, type MapItem } from '../../src/maps/map-labels'
@@ -17,7 +18,9 @@ export function overviewItems(m: MapMark, original: MapItem[]) {
 export function detailItems(m: WorldMapMark, i: number) {
   const q = m.enlargements?.[i]
   if (!q || coordinateGrid(m) || !onGlobe(m, q.lon, q.lat)) return []
-  return mapItems(detailMap(m, q), []).map((t) => ({ ...t, x: t.x + q.x, y: t.y + q.y }))
+  return mapItems(detailMap(m, q), [])
+    .map((t) => ({ ...t, x: t.x + q.x, y: t.y + q.y }))
+    .filter((t) => insideFrame(q, t))
 }
 export function detailLabel(m: MapMark, key: string) {
   if (m.type !== 'worldMap') return

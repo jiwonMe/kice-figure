@@ -1,19 +1,53 @@
+import { cornerOf, radiusHandle } from '../../src/maps/enlargement-frame'
+import type { MapEnlargement } from '../../src/maps/world-types'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { onGlobe } from '../../src/maps/world-projection'
 import { ScaleOverlay } from './ScaleOverlay'
 import { detailMap, visibleSource, type DetailBox } from '../../src/maps/world-enlargement'
-import { labelBox } from '../../src/maps/map-labels'
+import { Markers } from './MapOverlay'
 import type { Studio } from './useMapStudio'
 import { detailItems } from './detail-items'
 
-function Edges({ box, index, source, u }: { box: DetailBox; index: number; source?: boolean; u: number }) {
+function Edges({
+  box,
+  index,
+  source,
+  u,
+  view,
+}: {
+  box: DetailBox
+  index: number
+  source?: boolean
+  u: number
+  view: MapEnlargement
+}) {
   const { x, y, width: w, height: h } = box
   const a = Math.min(7 * u, w / 3, h / 3)
   const b = source ? 'detailSource' : 'detailWindow'
+  if (source && view.sourceDot && view.sourceFrame !== false) {
+    return (
+      <g data-key={index} data-ms="detailSource" cursor="move" transform={`translate(${x + w / 2} ${y + h / 2})`}>
+        <title>확대 중심 이동 · Shift 방향 고정</title>
+        <circle r={Math.max(10 * u, view.sourceDot + 4 * u)} fill="transparent" />
+        <circle r={view.sourceDot + 3.5 * u} className="ms-ring" />
+        <path
+          stroke="#0d99ff"
+          fill="none"
+          strokeWidth={1.4}
+          transform={`scale(${u})`}
+          d="M0 -11V-6M0 11V6M-11 0H-6M11 0H6"
+          pointerEvents="none"
+        />
+      </g>
+    )
+  }
+  const radius = source ? 0 : cornerOf(view)
+  const grip = radiusHandle(view, u)
   return (
     <>
       <rect
         {...{ x, y, width: w, height: h }}
+        rx={radius}
         className="ms-edge"
         vectorEffect="non-scaling-stroke"
         data-key={index}
@@ -21,14 +55,31 @@ function Edges({ box, index, source, u }: { box: DetailBox; index: number; sourc
       >
         <title>{source ? '확대 범위 이동' : '확대도 위치 이동'} · Shift 방향 고정</title>
       </rect>
-      <path
-        pointerEvents="none"
-        d={`M${x} ${y + a}v${-a}h${a}M${x + w - a} ${y}h${a}v${a}M${x} ${y + h - a}v${a}h${a}M${x + w - a} ${y + h}h${a}v${-a}`}
-        fill="none"
-        stroke="var(--ms-accent,#0d99ff)"
-        strokeWidth="1.6"
-        vectorEffect="non-scaling-stroke"
-      />
+      {radius ? (
+        <rect x={x} y={y} width={w} height={h} rx={radius} className="ms-ring" />
+      ) : (
+        <path
+          pointerEvents="none"
+          d={`M${x} ${y + a}v${-a}h${a}M${x + w - a} ${y}h${a}v${a}M${x} ${y + h - a}v${a}h${a}M${x + w - a} ${y + h}h${a}v${-a}`}
+          fill="none"
+          stroke="var(--ms-accent,#0d99ff)"
+          strokeWidth="1.6"
+          vectorEffect="non-scaling-stroke"
+        />
+      )}
+      {!source && (
+        <g
+          transform={`translate(${grip.x} ${grip.y}) scale(${u})`}
+          data-key={index}
+          data-ms="detailRound"
+          cursor="nwse-resize"
+        >
+          <title>모서리 반경 · Shift 4단위 맞춤</title>
+          <circle r={9} fill="transparent" />
+          <path d="M-6 1Q-6 -6 1 -6" fill="none" stroke="#0d99ff" strokeWidth="1.7" />
+          <circle r={3.4} fill="white" stroke="#0d99ff" strokeWidth="1.6" />
+        </g>
+      )}
       <g
         transform={`translate(${x + w} ${y + h}) scale(${u})`}
         data-key={index}
@@ -56,7 +107,7 @@ export function DetailOverlay({ s, u }: { s: Studio; u: number }) {
     <>
       {m.enlargements.map((q, i) => {
         const box = visibleSource(m, q)
-        return box ? <Edges source key={i} box={box} index={i} u={u} /> : null
+        return box ? <Edges view={q} source key={i} box={box} index={i} u={u} /> : null
       })}
       {m.enlargements.map((q, i) => {
         if (!onGlobe(m, q.lon, q.lat)) return null
@@ -65,6 +116,7 @@ export function DetailOverlay({ s, u }: { s: Studio; u: number }) {
           <g data-detail={i} key={i} className="ms-detail-view">
             <rect
               {...{ x, y, width, height }}
+              rx={cornerOf(q)}
               data-ms="detailPan"
               data-key={i}
               fill="transparent"
@@ -72,37 +124,9 @@ export function DetailOverlay({ s, u }: { s: Studio; u: number }) {
             >
               <title>안쪽 드래그로 지역 이동 · 휠로 배율 조절</title>
             </rect>
-            {detailItems(m, i).map((t) => {
-              const active = s.ids.includes(t.id) || s.hover === t.id
-              return (
-                <g key={t.id}>
-                  <circle
-                    cx={t.x}
-                    cy={t.y}
-                    r={Math.max(7 * u, (t.pin?.radius ?? 5) + u * 3)}
-                    data-ms="point"
-                    data-key={t.id}
-                    className="ms-point"
-                    data-active={active || undefined}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                  {(t.row.label || t.row.card) && (
-                    <rect
-                      {...labelBox(t)}
-                      data-ms="label"
-                      data-key={t.id}
-                      className="ms-label-hit"
-                      data-active={active || undefined}
-                      vectorEffect="non-scaling-stroke"
-                    >
-                      <title>끌어서 기호 이동 · 두 번 클릭해 편집</title>
-                    </rect>
-                  )}
-                </g>
-              )
-            })}
+            <Markers s={s} items={detailItems(m, i)} u={u} />
             {q.scaleBar && <ScaleOverlay m={detailMap(m, q)} u={u} x={x} y={y} />}
-            <Edges index={i} box={q} u={u} />
+            <Edges view={q} index={i} box={q} u={u} />
           </g>
         )
       })}

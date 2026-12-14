@@ -1,3 +1,4 @@
+import { detailLabel } from './detail-items'
 import { RotateCcw } from 'lucide-react'
 import { readoutLayout, readoutText, showReadouts, withReadout } from '../../src/maps/pin-readout'
 import type { MapPin, PinReadout } from '../../src/maps/world-types'
@@ -104,8 +105,8 @@ export function ReadoutControls({ s, point, update }: { s: Studio; point: MapPin
 }
 
 export function InlineReadout({ s, z }: { s: Studio; z: number }) {
-  const id = s.editId.slice(8)
-  const q = s.byId.get(id)
+  const key = s.editId.slice(8)
+  const q = key.startsWith('detail:') ? detailLabel(s.m, key) : s.byId.get(key)
   const l = q?.pin && readoutLayout(q.pin, q.size)
   if (!q || !l) return null
   return (
@@ -120,7 +121,7 @@ export function InlineReadout({ s, z }: { s: Studio; z: number }) {
       finishEdit={(text, accept) => {
         if (accept && text !== l.text) {
           const pins = s.m.pins!.map((p, i) =>
-            i === pinIndex(id) ? { ...p, readout: { ...p.readout, text: text || undefined } } : p,
+            i === pinIndex(q.id) ? { ...p, readout: { ...p.readout, text: text || undefined } } : p,
           )
           s.change({ ...s.m, pins }, s.ids)
         }

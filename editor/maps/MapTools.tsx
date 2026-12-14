@@ -133,20 +133,8 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
             {item(Trash2, '확대도만 삭제', () => s.change(removeDetail(world, s.detailMenu)))}
             <ContextMenu.Separator />
           </>
-        ) : world && s.points.length > 0 ? (
-          item(ZoomIn, '선택 지점 확대도 만들기', () => {
-            const points = s.items.filter((q) => s.points.includes(q.id))
-            if (!points.length) return
-            const xs = points.map((p) => p.x),
-              ys = points.map((p) => p.y)
-            const x = Math.min(...xs),
-              y = Math.min(...ys),
-              w = Math.max(...xs) - x,
-              h = Math.max(...ys) - y
-            const a = Math.max(world.width * 0.044, w * 0.27),
-              b = Math.max(world.height * 0.074, h * 0.38)
-            s.enlarge({ x: x - a, y: y - b, width: w + 2 * a, height: h + 2 * b })
-          })
+        ) : world && s.ids.length > 0 ? (
+          item(ZoomIn, s.enlargeLabel, s.enlargeSelection)
         ) : null}
         {s.ids.length > 0 && (
           <>
@@ -163,7 +151,11 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
               item(Hash, readouts ? '수치 상자 숨기기' : '수치 상자 표시', () =>
                 s.change(showReadouts(s.m, s.points, !readouts), s.ids),
               )}
-            {readouts && id && item(PenLine, '수치 상자 편집', () => s.edit('readout:' + id))}
+            {readouts &&
+              id &&
+              item(PenLine, '수치 상자 편집', () =>
+                s.edit('readout:' + (panel ? 'detail:' + s.detailMenu + ':' : '') + id),
+              )}
             {s.ids.some((k) => s.byId.get(k) && !s.byId.get(k)?.row.card) &&
               item(MessageSquareText, '설명 카드 연결', () => s.change(linkCards(s.m, s.items, s.ids)))}
             {id &&

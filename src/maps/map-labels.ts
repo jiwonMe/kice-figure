@@ -1,3 +1,7 @@
+import {overviewMap, detailMap} from "./world-enlargement.js";
+import {cornerOf, insideFrame, windowMat} from "./enlargement-frame.js";
+import {onGlobe} from "./world-projection.js";
+import {coordinateGrid} from "./coordinate-grid.js";
 import {scaleRect} from "./map-scale.js";
 import {worldBarLayout} from "./world-distance.js";
 import {readoutBox} from "./pin-readout.js";
@@ -196,31 +200,60 @@ function outside(m: MapObject, b: MapBox) {
     Math.max(0, b.y + b.height - m.height)
   );
 }
-function reserved(m: MapObject) {
-  return [legendBox(m), scaleBox(m)].filter((b): b is MapBox => !!b);
+type Surface = {clipped: boolean; map: MapObject; items: MapItem[]; radius: number; windows: MapBox[]; keys: MapBox[]};
+function surface(map: MapObject, items: MapItem[], radius = 0, windows: MapBox[] = [], clipped = false): Surface {
+  return {map, items, radius, windows, clipped, keys: [legendBox(map), scaleBox(map)].filter((b): b is MapBox => !!b)};
 }
+// Check the ink the student will see. Projection changes the spacing
+// between pins but never scales a caption's paper offset.
+function labelViews(m: MapObject, items: MapItem[]): Surface[] {
+  if (m.type !== "worldMap" || !m.enlargements?.length || coordinateGrid(m)) return [surface(m, items)];
+  const overview = overviewMap(m);
+  const views: Surface[] = [];
+  const windows: MapBox[] = [];
+  for (const q of m.enlargements) {
+    if (!onGlobe(m, q.lon, q.lat)) continue;
+    const view = detailMap(m, q);
+    const local = mapItems(view, []).filter((p) => insideFrame({...q, x: 0, y: 0}, p));
+    views.push(surface(view, local, cornerOf(q), [], true));
+    windows.push(windowMat(m, q) ?? q);
+  }
+  return [surface(overview, [...items.filter((q) => !q.pin), ...mapItems(overview, [])], 0, windows), ...views];
+}
+function overflow(view: Surface, b: MapBox) {
+  const {map, radius: r} = view;
+  const edges = outside(map, b);
+  if (!r || edges) return edges;
+  const dx = Math.max(0, r - b.x, b.x + b.width + r - map.width);
+  const dy = Math.max(0, r - b.y, b.y + b.height + r - map.height);
+  return Math.max(0, Math.hypot(dx, dy) - r);
+}
+const printable = (q: MapItem) => !bareLeader(q.row) && !!(q.row.label || q.row.card || q.pin?.readout);
 export function labelIssues(m: MapObject, items: MapItem[]) {
-  const labels = items.filter((i) => !bareLeader(i.row) && (i.row.label || i.row.card || i.pin?.readout));
-  const boxes = labels.map(occupiedLabelBox);
-  const legends = reserved(m);
   const issues = new Map<string, string[]>();
   function add(id: string, kind: string) {
     const row = issues.get(id) ?? [];
-    if (!row.includes(kind)) issues.set(id, [...row, kind]);
+    if (!row.includes(kind)) row.push(kind);
+    issues.set(id, row);
   }
-  for (const [i, item] of labels.entries()) {
-    const b = boxes[i];
-    if (item.row.card && !item.pin?.card?.coordinates && !item.row.label?.trim()) add(item.id, "빈 설명 카드");
-    if (!item.row.card && outside(m, b) > item.size * 0.08) add(item.id, "도곽 밖");
-    if (legends.some((l) => overlap(l, b))) add(item.id, "범례·축척 겹침");
-    for (let j = 0; j < i; j++) {
-      if (overlap(b, boxes[j]) > item.size ** 2 * 0.015) {
-        add(item.id, "글자 겹침");
-        add(labels[j].id, "글자 겹침");
-      }
-      if (item.row.label && labels[j].row.label === item.row.label) {
-        add(item.id, "기호 중복");
-        add(labels[j].id, "기호 중복");
+  for (const view of labelViews(m, items)) {
+    const labels = view.items.filter(printable);
+    const boxes = labels.map(occupiedLabelBox);
+    for (const [i, item] of labels.entries()) {
+      const b = boxes[i];
+      if (item.row.card && !item.pin?.card?.coordinates && !item.row.label?.trim()) add(item.id, "빈 설명 카드");
+      if ((!item.row.card || view.clipped) && overflow(view, b) > item.size * 0.08) add(item.id, "도곽 밖");
+      if (view.windows.some((q) => overlap(q, b))) add(item.id, "확대도에 가림");
+      if (view.keys.some((l) => overlap(l, b))) add(item.id, "범례·축척 겹침");
+      for (let j = 0; j < i; j++) {
+        if (overlap(b, boxes[j]) > item.size ** 2 * 0.015) {
+          add(item.id, "글자 겹침");
+          add(labels[j].id, "글자 겹침");
+        }
+        if (item.row.label && labels[j].row.label === item.row.label) {
+          add(item.id, "기호 중복");
+          add(labels[j].id, "기호 중복");
+        }
       }
     }
   }
@@ -230,17 +263,23 @@ export function labelIssues(m: MapObject, items: MapItem[]) {
 // successively wider rings, accounting for the frame, fixed captions, dots,
 // the legend and scale. Unselected labels always stay where the author put them.
 export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[], options?: {cards?: boolean}) {
-  const moving = new Set(ids ?? items.map((q) => q.id));
-  const fixed = reserved(m);
-  const targets: MapItem[] = [];
-  for (const q of items) {
-    if ((q.row.label || q.row.card || q.pin?.readout) && !bareLeader(q.row)) {
-      if (moving.has(q.id) && (!q.row.card || options?.cards)) targets.push(q);
-      else fixed.push(occupiedLabelBox(q));
+  const moving = ids && new Set(ids);
+  const copies = new Map<string, {view: Surface; fixed: MapBox[]; q: MapItem}[]>();
+  for (const view of labelViews(m, items)) {
+    const fixed = [...view.keys, ...view.windows];
+    for (const q of view.items) {
+      if (printable(q)) {
+        if ((!moving || moving.has(q.id)) && (!q.row.card || options?.cards)) {
+          const list = copies.get(q.id) ?? [];
+          list.push({view, fixed, q});
+          copies.set(q.id, list);
+        } else fixed.push(occupiedLabelBox(q));
+      }
+      const r = q.pin?.area ? 0 : (q.row.radius ?? 0);
+      if (r > 0) fixed.push({x: q.x - r, y: q.y - r, width: r * 2, height: r * 2});
     }
-    const r = q.pin?.area ? 0 : (q.row.radius ?? 0);
-    if (r > 0) fixed.push({x: q.x - r, y: q.y - r, width: r * 2, height: r * 2});
   }
+  const targets = [...copies.values()].map(([a]) => a.q);
   const assigned = new Map<string, LabelChange>();
   // Schedule crowded areas first; resolve ties in authored order.
   const crowd = new Map(
@@ -249,6 +288,8 @@ export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[], op
   targets.sort((a, b) => crowd.get(b)! - crowd.get(a)!);
   for (const q of targets) {
     const {x, y, size: s} = q;
+    const placements = copies.get(q.id)!;
+    const translated = (b: MapBox, p: MapItem) => (p === q ? b : {...b, x: b.x + (p.x - x), y: b.y + (p.y - y)});
     let candidate = occupiedLabelBox(q);
     const {width, height} = candidate;
     const ax = q.pin?.readout ? candidate.x + width / 2 - x - q.dx : 0,
@@ -264,12 +305,16 @@ export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[], op
         dy = i ? (height * 0.5 + extra) * my : 0;
       const b = {x: x + dx - width * 0.5, y: y + dy - height * 0.5, width, height};
       if (q.row.card && Math.abs(dx) < width / 2 + s * 0.7 && Math.abs(dy) < height / 2 + s * 0.7) continue;
-      let penalty = (outside(m, b) * 50) / s + Math.hypot(dx, dy) / s;
-      if (penalty >= best) continue;
-      for (const other of fixed) {
-        const area = overlap(b, other);
-        if (area > 0) penalty += 8 + (area / (s * s)) * 50;
+      let penalty = Math.hypot(dx, dy) / s;
+      for (const copy of placements) {
+        const placed = translated(b, copy.q);
+        penalty += (overflow(copy.view, placed) * 50) / s;
         if (penalty >= best) break;
+        for (const other of copy.fixed) {
+          const area = overlap(placed, other);
+          if (area > 0) penalty += 8 + (area / (s * s)) * 50;
+          if (penalty >= best) break;
+        }
       }
       if (penalty < best) {
         best = penalty;
@@ -277,7 +322,7 @@ export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[], op
       }
       if (!best) break;
     }
-    fixed.push(candidate);
+    for (const copy of placements) copy.fixed.push(translated(candidate, copy.q));
     const dx = mapRound(candidate.x + width / 2 - x - ax),
       dy = mapRound(candidate.y + height / 2 - y - ay);
     assigned.set(q.id, {dx, dy, leader: q.row.card || Math.hypot(dx, dy) > s * 1.02 ? true : undefined});

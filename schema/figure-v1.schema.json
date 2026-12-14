@@ -85258,6 +85258,22 @@
                   "overview"
                 ]
               },
+              "cornerRadius": {
+                "type": "number",
+                "minimum": 0
+              },
+              "margin": {
+                "type": "number",
+                "minimum": 0
+              },
+              "sourceDot": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "linkWidth": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
               "sourceFrame": {
                 "type": "boolean"
               },

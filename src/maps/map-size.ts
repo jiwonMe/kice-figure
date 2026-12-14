@@ -76,6 +76,7 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     for (const q of m.enlargements ?? []) {
       place(q);
       scaleBar(q.scaleBar);
+      for (const k of ["sourceDot", "linkWidth", "margin", "cornerRadius"] as const) if (q[k] != null) q[k] = px(q[k]);
       q.width = px(q.width);
       q.height = px(q.height);
       if (q.overviewRadius !== undefined) q.overviewRadius = px(q.overviewRadius);

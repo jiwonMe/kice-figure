@@ -68,7 +68,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
   const labels = items.filter((q) => q.row.label || q.row.card || bareLeader(q.row))
   const arms = junctionArms(labels, s.paths)
   const scale = s.m.pinScale
-  const target = tool === 'select' && s.points.length === 1 ? s.byId.get(s.points[0]) : undefined
+  const target = tool === 'select' && s.points.length === 1 ? items.find((q) => q.id === s.points[0]) : undefined
   const circle = target?.pin && pinCircle(scale, target.pin)
   return (
     <g>

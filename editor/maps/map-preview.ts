@@ -73,7 +73,7 @@ export function paint(parent: SVGElement, marks: Mark[]) {
           continue
         }
       }
-      if (typeof d !== 'string' || !/^M[MLZ0-9., +e-]+$/i.test(d)) continue
+      if (typeof d !== 'string' || !/^M[MLZAHV0-9., +e-]+$/i.test(d)) continue
       gradients ??= document.createElementNS(ns, 'defs')
       const path = document.createElementNS(ns, 'path')
       attr(path, 'd', d)
