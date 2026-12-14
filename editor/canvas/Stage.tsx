@@ -883,11 +883,18 @@ export function Stage({
     }
     if (inBatch && (!e.shiftKey || t.ids.includes(picked))) {
       batchGesture(x, y)
-      if ((e.shiftKey || deep) && picked && gesture.current) {
+      if (picked && (e.shiftKey || deep || t.ids.includes(picked)) && gesture.current) {
         const g = gesture.current as Gesture,
-          finish = g.finish
+          finish = g.finish,
+          move = g.move
+        let dragged = false
+        g.move = (dx, dy, event) => {
+          if (!dragged && Math.hypot(dx, dy) * z < 3) return
+          dragged = true
+          move?.(dx, dy, event)
+        }
         g.finish = (dx, dy, event) => {
-          if (Math.hypot(dx, dy) * z < 3) {
+          if (!dragged && Math.hypot(dx, dy) * z < 3) {
             g.cancel?.()
             t.choose(e.shiftKey ? addLayer(t.ids, picked, true) : [picked])
           } else finish?.(dx, dy, event)
@@ -1088,7 +1095,8 @@ export function Stage({
         x,
         y,
         move: (dx, dy, e) => {
-          if (extend && !moved && Math.hypot(dx, dy) * z < 4) return
+          // Keep a group drag together, but let a click drill into a single handle.
+          if ((extend || join) && !moved && Math.hypot(dx, dy) * z < 4) return
           if (delayed) {
             // Shift distinguishes a click from a constrained drag. Publish
             // its target before the first change captures the undo frame.
@@ -1115,7 +1123,7 @@ export function Stage({
             t.select(togglePart({ id, focusPart, parts: t.parts }, press))
             return
           }
-          if (join && !extend && !moved && Math.hypot(dx, dy) * z < 4 && press?.visual?.kind === 'curveKnot') {
+          if (join && !moved && Math.hypot(dx, dy) * z < 4) {
             t.select(stepPick())
             return
           }

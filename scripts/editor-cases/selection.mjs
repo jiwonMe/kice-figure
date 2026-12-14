@@ -76,6 +76,17 @@ export default {
     await wait();
     assert.deepEqual(await first.boundingBox(), before);
     await frame.waitFor();
+    // Returning to the starting point is still a drag. A subsequent click
+    // on a member of the selection is how the author drills back into it.
+    await gesture(18, -9);
+    await page.mouse.move(x, y);
+    await page.mouse.up();
+    await wait();
+    assert.ok(await frame.isVisible());
+    assert.deepEqual(await first.boundingBox(), before);
+    await page.mouse.click(x, y);
+    await frame.waitFor({state: "hidden"});
+    assert.deepEqual(await first.boundingBox(), before);
   },
 
   async figma({page, fresh, wait, click, shot, attr, get, insert, handle, drag}) {
@@ -334,6 +345,9 @@ export default {
     assert(r[0].value < k.series[0].intervals[0].value && r[1].value < k.series[0].intervals[1].value);
     assert.equal(r[2].value, k.series[0].intervals[2].value);
     await shot("multi-steps");
+    await tap(h("F 구간 1 높이"));
+    assert.equal(await page.locator(".multi-inspector").count(), 0);
+    assert.deepEqual((await get()).series[0].intervals, r);
   },
   async inline({page, fresh, wait, click, shot, get, insert}) {
     const edit = page.getByRole("textbox", {name: "라벨 편집"});
