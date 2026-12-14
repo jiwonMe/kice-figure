@@ -152,6 +152,78 @@ M: MidPoint(P, Q)
   assert.equal(d.dsl.replace(/m=[0-9.]+, n=1, kind=internal/, "m=2, n=1, kind=internal"), a.dsl);
 });
 
+test("a projection whose horizontal slider cancels translates the whole segment, even on first drag", () => {
+  const dsl = readFileSync("test/math/fixtures/projected-slider.kicedraw", "utf8");
+  const a = view(dsl);
+  const motion = studyPoint(a.m, "T", a.inspection.frame!)!;
+  assert.deepEqual(
+    motion.drives.map((g) => g.name),
+    ["A · B", "A", "B"],
+  );
+  assert.equal(motion.drives[0].inputs[0].peer, "B");
+  near(Math.abs(motion.drives[0].axis!.y), 1);
+  for (const choice of [undefined, "P", "A · B"]) {
+    const b = view(a.solve(["T"], {x: 11, y: -24}, choice).dsl);
+    for (const id of ["A", "B", "P", "T"]) delta(a.points[id], b.points[id], 0, -24);
+    assert.match(b.dsl, /P: PointOnPath\(AB,t=0\.25\)/);
+    assert.match(b.dsl, /T: Projection\(P onto Axis\(y\)\)/);
+  }
+  const b = view(a.solve(["T"], {x: 0, y: 8}, "A").dsl);
+  delta(a.points.T, b.points.T, 0, 8);
+  delta(a.points.A, b.points.A, 0, 8 / 0.75);
+  delta(a.points.B, b.points.B, 0, 0);
+  const c = view(a.solve(["P"], {x: -14, y: 9}, "A · B").dsl);
+  for (const id of ["A", "B", "P"]) delta(a.points[id], c.points[id], -14, 9);
+  delta(a.points.T, c.points.T, 0, 9);
+  // A valid horizontal t must not switch to the support on a vertical drag.
+  assert.equal(a.solve(["P"], {x: 0, y: 13}).dsl, dsl);
+});
+
+test("the centre of a circle drives a chord midpoint after the common radius cancels", () => {
+  const a = view(
+    source(`
+C: FreePoint(1,0.5)
+c: Circle(center=C, radius=2)
+P: Intersect(c,Axis(x),index=1)
+Q: Intersect(c,Axis(x),index=0)
+M: MidPoint(P,Q)
+`),
+  );
+  const motion = studyPoint(a.m, "M", a.inspection.frame!)!;
+  assert.deepEqual(
+    motion.drives.map((g) => g.name),
+    ["C"],
+  );
+  const b = view(a.solve(["M"], {x: -18, y: 9}).dsl);
+  for (const k of ["P", "Q", "M", "C"]) delta(a.points[k], b.points[k], -18, 0);
+  assert.equal(b.dsl.replace(/^C: .*$/m, "C: FreePoint(1,0.5)"), a.dsl);
+});
+
+test("a symbolic path position can be preserved while changing the circle or its centre", () => {
+  const a = view(
+    source("@let: pos = 0.25\nC: FreePoint(1,1)\nc: Circle(center=C,radius=2)\nP: PointOnPath(c,t=${pos})"),
+  );
+  const motion = studyPoint(a.m, "P", a.inspection.frame!)!;
+  assert.deepEqual(
+    motion.drives.map((g) => g.name),
+    ["변수 pos", "c", "C"],
+  );
+  const b = view(a.solve(["P"], {x: 8, y: -11}, "C").dsl);
+  for (const k of ["P", "C"]) delta(a.points[k], b.points[k], 8, -11);
+  assert.equal(b.dsl.replace(/^C: .*$/m, "C: FreePoint(1,1)"), a.dsl);
+  const level = view(exam("2024-SEP-math_common-Q04"));
+  const fixed = studyPoint(level.m, "T", level.inspection.frame!)!;
+  assert(fixed.fixed);
+  assert.deepEqual(
+    fixed.constants?.map((item) => item.text),
+    ["2"],
+  );
+  const linked = view(connectConstant(level.dsl, fixed.constants![0]));
+  const higher = view(linked.solve(["T"], {x: 18, y: -13}).dsl);
+  for (const k of ["T", "F"]) delta(level.points[k], higher.points[k], 0, -13);
+  delta(level.points.E, higher.points.E, 0, 0);
+});
+
 test("the angular control keeps its geometric locus and rejects an ineffective centre", () => {
   const a = view(mathPresets.mathSemicircle.dsl);
   for (const anchor of ["A", "O"]) {

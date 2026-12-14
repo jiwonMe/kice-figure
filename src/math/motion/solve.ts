@@ -1,74 +1,13 @@
-import {exportSvgFromString} from "#kicedraw-engine";
-import {readSource, engineInput, pathKinds, type Source} from "../source.js";
-import {setFrame, parentsOf} from "../edit.js";
+import {readSource} from "../source.js";
+import {setFrame} from "../edit.js";
 import type {Frame, MathDiagramMark, Vec} from "../types.js";
-import {vectors} from "../vectors.js";
-import {choice, inputWriter, keyOf, pointMotions, type Input} from "./inputs.js";
+import {choice, inputWriter, keyOf, pointMotions} from "./inputs.js";
+import {measure} from "./measure.js";
+import {effectiveDrives} from "./study.js";
 import {closestMotion} from "./least-squares.js";
 
 export type MotionRequest = {ids: string[]; delta: Vec; frame: Frame; drive?: string};
 export type Response = {dsl: string; detail: string; error: number; distance: number};
-
-/** Inspect only construction geometry. The evaluator is the same public
- * ClassGeo exporter as for the final drawing. There are no printed labels,
- * fill seeds or remote formula requests during numerical trials. */
-export function measure(s: Source, width: number, ids: string[], inputs: Input[], full = false) {
-  const work = s.lines.slice();
-  const annotations = work.findIndex((q) => q.trim() === "---annotations---");
-  if (annotations !== -1) work.splice(annotations);
-  for (const [i, line] of work.entries()) {
-    if (/^\s*@axes\s*:/.test(line)) work[i] = "";
-  }
-  // Downstream intersections and graphs are expensive to render. A solve
-  // only needs its ancestors. Keep all constraints, including implicit
-  // engine-generated points, if pruning is unsafe.
-  const keep = new Set(ids);
-  const prune = !full && !work.some((k) => k.trim() === "---constraints---");
-  if (prune) {
-    for (const id of keep) for (const key of parentsOf(s, s.byId.get(id)!)) keep.add(key);
-    for (const q of s.rows) if (q.section === "objects" && !keep.has(q.id)) work[q.index] = "";
-  }
-  const tags = new Map<string, string>();
-  const notes = ids.map((id, i) => {
-    const color = 0x367400 + i;
-    tags.set("#" + color.toString(16), id);
-    let name = "_motion_" + i;
-    while (s.byId.has(name)) name += "_";
-    return name + ": Annotation(" + id + ", visible=true, pointSize=2, pointColor=" + color + ")";
-  });
-  if (!full)
-    for (const q of s.rows)
-      if (pathKinds.has(q.kind) && q.section === "objects" && work[q.index]) {
-        let name = "_motion_path_" + q.index;
-        while (s.byId.has(name)) name += "_";
-        notes.push(name + ": Annotation(" + q.id + ", visible=false)");
-      }
-  const write = inputWriter({...s, lines: work}, inputs);
-  const tail = "\n---annotations---\n" + notes.join("\n");
-  return (values: number[]) => {
-    try {
-      const source = readSource(write(values) + tail);
-      const text = engineInput(source, "mathjax").dsl;
-      const image = exportSvgFromString(text, {
-        outputWidthMm: s.mm,
-        printPreset: "default",
-        includeBackground: false,
-        hatchAsLines: true,
-      });
-      const points: Record<string, Vec> = Object.create(null);
-      vectors(image.svg, width, {
-        key: (k) => tags.get(k.toLowerCase()),
-        points,
-        paths: Object.create(null),
-        labelColors: [],
-      });
-      const coords = ids.flatMap((id) => [points[id]?.x, points[id]?.y]);
-      if (coords.every(Number.isFinite)) return coords;
-    } catch {
-      // The current trial may be outside a real-valued construction.
-    }
-  };
-}
 
 export function solveMotion(m: MathDiagramMark, request: MotionRequest): Response {
   const {ids, delta, frame, drive} = request;
@@ -105,8 +44,20 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
     (values) => (at && values.every((v, i) => initial[i] === v) ? at : probe(values)),
   );
   const {values, error, distance} = result;
+  // A drag may start before the hover probe returns. Only try a different
+  // default when the current inputs have no effect in *any* direction.
+  // Dragging perpendicular to a valid path must never reshape that path.
+  if (result.stationary && distance < 0.001 && ids.length === 1) {
+    const motion = map.get(ids[0])!;
+    const first = motion.drives[0].name;
+    if (motion.drives.length > 1 && (!drive || first === drive)) {
+      const next = effectiveDrives(s, m, motion).drives[0];
+      if (next && next.name !== first) return solveMotion(m, {...request, drive: next.name});
+    }
+  }
   const detail = inputs.flatMap((q, i) => {
     if (q.value === values[i]) return [];
+    if (q.peer) return [(q.field === "x" ? "Δx " : "Δy ") + Number((values[i] - q.value).toFixed(4))];
     const key = q.owner === "@" ? (q.title ?? q.field) : q.owner + "." + q.field;
     return [key + " " + Number(values[i].toFixed(4))];
   });

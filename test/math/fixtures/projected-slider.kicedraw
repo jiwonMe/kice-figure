@@ -1,0 +1,16 @@
+@version: "1.1.0"
+@printWidthMm: 65
+@frame: x=-1.5, y=-1.2, width=8, height=5.5
+@axes: xMin=-1, xMax=6, yMin=-0.8, yMax=3.8
+A: FreePoint(1,2)
+B: FreePoint(5,2)
+AB: Segment(A -> B)
+P: PointOnPath(AB,t=0.25)
+T: Projection(P onto Axis(y))
+TA: Segment(T -> A)
+---annotations---
+aa: Annotation(A, visible=true, label="$\mathrm{A}$", labelPosition="bottom", pointSize=2.5)
+ab: Annotation(B, visible=true, label="$\mathrm{B}$", labelPosition="bottom", pointSize=2.5)
+ap: Annotation(P, visible=true, label="$\mathrm{P}$", labelPosition="top", pointSize=2.5)
+at: Annotation(T, visible=true, label="$\mathrm{T}$", labelPosition="left", pointSize=2.5)
+line: Annotation(TA, visible=true, lineDash=[4,3])

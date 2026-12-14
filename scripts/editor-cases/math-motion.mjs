@@ -9,6 +9,48 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathSlider({page, get, drag, wait, shot}) {
+    await page.getByLabel("JSON 파일 열기").setInputFiles("test/math/fixtures/projected-slider.kicedraw");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const menu = (name) => page.getByRole("menuitem", {name, exact: true});
+    await h("T").waitFor();
+    const initial = (await get()).dsl;
+    const [a, b, p, t] = await Promise.all(["A", "B", "P", "T"].map((id) => position(h(id))));
+    await h("T").click({button: "right"});
+    await menu("A · B 평행이동").waitFor();
+    await wait(360);
+    assert.equal(await menu("P만").count(), 0);
+    await shot("math-slider-options");
+    await menu("A · B 평행이동").click();
+    for (const id of ["A", "B"]) await direct.locator('[data-motion-guide="T"] [data-drives="' + id + '"]').waitFor();
+    await shot("math-slider-translate");
+    await drag(h("T"), 10, -31);
+    await wait(350);
+    for (const [id, start] of Object.entries({A: a, B: b, P: p, T: t})) await moved(h(id), start, 0, -31);
+    assert((await get()).dsl.includes("P: PointOnPath(AB,t=0.25)"));
+    await h("T").click({button: "right"});
+    await menu("A 이동").click();
+    await drag(h("T"), -9, 18);
+    await wait(400);
+    await moved(h("T"), t, 0, -13);
+    await moved(h("A"), a, 0, -7);
+    await moved(h("B"), b, 0, -31);
+    await moved(h("P"), p, 0, -13);
+    await shot("math-slider-pin");
+    for (let i = 0; i < 2; i++) {
+      await page.keyboard.press("ControlOrMeta+z");
+      await wait(320);
+    }
+    assert.equal((await get()).dsl, initial);
+    await h("P").click({button: "right"});
+    await menu("A · B 평행이동").click();
+    await drag(h("P"), 28, 13);
+    await wait(320);
+    for (const [id, start] of Object.entries({A: a, B: b, P: p})) await moved(h(id), start, 28, 13);
+    await moved(h("T"), t, 0, 13);
+    assert((await get()).dsl.includes("P: PointOnPath(AB,t=0.25)"));
+  },
   async mathSupport({page, get, drag, wait, shot}) {
     await page.goto("http://figure.test/?math=mathSemicircle");
     const direct = page.locator(".mc-direct"),

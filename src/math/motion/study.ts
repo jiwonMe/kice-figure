@@ -1,4 +1,4 @@
-import {measure} from "./solve.js";
+import {measure} from "./measure.js";
 import {connectConstant, functionConstants} from "./constants.js";
 import {canChooseDrive, driveCaption, keyOf, pointMotions, type Drive, type Motion} from "./inputs.js";
 import {unit} from "./local.js";
@@ -10,9 +10,9 @@ import type {Frame, MathDiagramMark, Vec} from "../types.js";
  * y=2 cannot move its projection on the vertical axis. Similarly changing
  * the length of a direction vector does not rotate the associated line.
  * Test the actual selected point on demand, off the UI thread. */
-function sensitivity(s: Source, m: MathDiagramMark, id: string): Motion | undefined {
-  const motion = pointMotions(s).get(id);
-  if (!motion || !canChooseDrive(motion) || motion.fixed) return motion;
+export function effectiveDrives(s: Source, m: MathDiagramMark, motion: Motion): Motion {
+  const {id} = motion;
+  if (!canChooseDrive(motion) || motion.fixed) return motion;
   const inputs = [...new Map(motion.drives.flatMap((g) => g.inputs).map((q) => [keyOf(q), q])).values()];
   if (inputs.length > 20) return motion;
   const at = measure(s, m.width, [id], inputs);
@@ -64,8 +64,10 @@ function sensitivity(s: Source, m: MathDiagramMark, id: string): Motion | undefi
 export function studyPoint(m: MathDiagramMark, id: string, frame: Frame): Motion | undefined {
   const src = readSource(m.dsl);
   const s = src.frame ? src : readSource(setFrame(m.dsl, frame));
-  const motion = sensitivity(s, m, id);
-  if (!motion?.fixed) return motion;
+  const raw = pointMotions(s).get(id);
+  if (!raw) return;
+  const motion = effectiveDrives(s, m, raw);
+  if (!motion.fixed) return motion;
 
   // An intersection of two literal functions has no inputs yet. Probe each
   // candidate in a private copy. A coefficient that only changes the other

@@ -58,7 +58,7 @@ export function PointTrace({ q, motion, ins, z, drive }: Props) {
     !group?.support && (q.kind === 'RotatePoint' || q.kind === 'ArcEnd') ? points[centerId(q)] : undefined
   const ticks = (p: Vec, d: Vec) => [shiftBy(p, d, -65 / z), shiftBy(p, d, 65 / z)]
   const line = direction && !tracks.length && !ring ? ticks(p, direction) : undefined
-  const parentIds = new Set(group?.inputs.map((v) => v.owner))
+  const parentIds = new Set(group?.inputs.flatMap((v) => (v.peer ? [v.owner, v.peer] : [v.owner])))
   if (parentIds.has('@')) for (const id of motion.sources) if (points[id]) parentIds.add(id)
   return (
     <g

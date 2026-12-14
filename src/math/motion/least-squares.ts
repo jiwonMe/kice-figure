@@ -100,5 +100,6 @@ export function closestMotion(inputs: Input[], move: number[], probe: (values: n
     values: reached ? clean : values,
     error: Math.sqrt(error),
     distance: Math.sqrt(norm2(subtract(current, initial))),
+    stationary: inactive.size === inputs.length,
   };
 }

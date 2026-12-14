@@ -9,6 +9,8 @@ import type {Constant} from "./constants.js";
 export type Input = {
   owner: string;
   field: string;
+  /** Apply exactly the same coordinate change to a second free endpoint. */
+  peer?: string;
   title?: string;
   value: number;
   lo?: number;
@@ -35,7 +37,7 @@ export type Motion = {
 export type Motions = Map<string, Motion>;
 export const canChooseDrive = (m: Motion) => !m.local || m.fixed || m.drives.some((d) => d.support);
 export const choice = (m: Motion, name?: string) => m.drives.find((d) => d.name === name) ?? m.drives[0];
-export const keyOf = (v: Input) => v.owner + "." + v.field;
+export const keyOf = (v: Input) => (v.peer ? v.owner + "+" + v.peer : v.owner) + "." + v.field;
 const unique = (values: Input[]) => [...new Map(values.map((v) => [keyOf(v), v])).values()];
 const tokenNames = (v: string) => v.match(/\b[A-Za-z_]\w*\b(?!\s*\()/g) ?? [];
 const expressions = (text: string) => [...text.matchAll(/\$\{([^{}]+)\}/g)].flatMap((m) => tokenNames(m[1]));
@@ -141,6 +143,7 @@ function ownFields(s: Source, q: Declaration, variables: ReturnType<typeof param
 
 export function driveCaption(d: Drive) {
   const first = d.inputs[0];
+  if (first?.peer) return first.owner + " · " + first.peer;
   if (d.support && d.inputs.length === 1 && first.owner !== "@" && first.field === "radius")
     return first.owner + " 반지름";
   const linked = [...new Set(d.inputs.map((q) => (q.owner === "@" ? (q.title ?? q.field) : q.owner)))];
@@ -155,6 +158,14 @@ function groupInputs(raw: Input[]): Drive[] {
   }
   const drives = [...groups].map(([name, inputs]) => ({name, inputs}));
   return drives;
+}
+
+function lineTranslation(s: Source, path: Declaration, inputs: Input[]): Drive | undefined {
+  if (!["Line", "Segment", "Ray"].includes(path.kind) || inputs.length !== 4) return;
+  const [a, b] = parentsOf(s, path);
+  if (!a || !b || ![a, b].every((id) => localPoint(s.byId.get(id)!) === "free")) return;
+  const controls = inputs.filter((v) => v.owner === a).map((v) => ({...v, peer: b}));
+  if (controls.length === 2) return {name: a + " · " + b, inputs: controls};
 }
 
 /** Stop traversal at the closest independent controls. The default
@@ -241,23 +252,38 @@ export function pointMotions(s: Source): Motions {
     return values;
   }
   for (const q of s.rows) if (pointKinds.has(q.kind)) visit(q.id);
-  // These are explicit alternatives for a single selected point. Add them
-  // after traversal: the default drag of this point or any descendant must
-  // still change just the local parameter, never its supporting geometry.
+  // Keep supports out of the default drag of a descendant. A projection
+  // of a sliding point can be invariant to t, yet move if the segment
+  // moves. For a chord midpoint the radius cancels but its centre remains.
+  // Follow each branch to the next independent control, including paths
+  // shared by both parents. Test its effect only on the selected point.
   for (const m of result.values()) {
-    if (!m.local || m.local === "free") continue;
-    const supports = m.sources.flatMap((id) => {
-      const q = s.byId.get(id)!;
-      const inputs = visit(id);
-      // A circle defined by a radius has two separate controls: resize
-      // it, or keep the radius and translate the centre.
-      return q.kind === "Circle" && q.fields.center ? [...inputs, ...visit(q.fields.center)] : inputs;
-    });
-    for (const drive of groupInputs(supports)) {
-      if (m.drives.some((d) => d.name === drive.name)) continue;
+    if (m.local === "free" || !m.sources.length) continue;
+    const used = new Set(m.drives.flatMap((d) => d.inputs.map(keyOf)));
+    const candidates: Input[] = [];
+    const pending = new Set(m.sources);
+    const pairs: Drive[] = [];
+    for (const id of pending) {
+      const q = s.byId.get(id);
+      if (!q) continue;
+      const extra = visit(id).filter((v) => !used.has(keyOf(v)));
+      candidates.push(...extra);
+      // Move a supporting line without changing its slope. Keep the two
+      // individual endpoints selectable, including when one is inert.
+      const together = lineTranslation(s, q, extra);
+      if (together) pairs.push(together);
+      if (q.kind === "Circle" && q.fields.center) pending.add(q.fields.center);
+      if (extra.length || m.local) continue;
+      for (const parent of parentsOf(s, q)) if (s.byId.get(parent)?.section === "objects") pending.add(parent);
+    }
+    const append = (drive: Drive) => {
+      if (m.drives.some((d) => d.name === drive.name)) return;
       const option = {...drive, support: true};
       m.drives.push({...option, caption: driveCaption(option)});
-    }
+    };
+    for (const pair of pairs) append(pair);
+    for (const drive of groupInputs(candidates)) append(drive);
+    m.fixed = !m.local && !m.drives.length;
   }
   // Optional author hint for a projected construction. Select an existing
   // input only AFTER traversal so dependent points retain all their drives.
@@ -290,7 +316,15 @@ export function inputWriter(s: Source, inputs: Input[]) {
   return (values: number[]) => {
     const lines = s.lines.slice();
     const touched = new Map<string, {fields: Record<string, number>; p: string[]}>();
-    for (const [i, {owner, field, value}] of inputs.entries()) {
+    const row = (id: string) => {
+      let change = touched.get(id);
+      if (!change) {
+        change = {fields: {}, p: s.byId.get(id)!.positional.slice()};
+        touched.set(id, change);
+      }
+      return change;
+    };
+    for (const [i, {owner, field, value, peer}] of inputs.entries()) {
       if (values[i] === value) continue;
       if (owner === "@") {
         const decl = symbols.get(field)!;
@@ -298,10 +332,15 @@ export function inputWriter(s: Source, inputs: Input[]) {
         continue;
       }
       const q = s.byId.get(owner)!;
-      if (!touched.has(owner)) touched.set(owner, {fields: {}, p: q.positional.slice()});
-      const patch = touched.get(owner)!;
-      if (q.kind === "FreePoint") patch.p[field === "x" ? 0 : 1] = String(values[i]);
-      else patch.fields[field] = values[i];
+      const patch = row(owner);
+      if (q.kind === "FreePoint") {
+        const j = field === "x" ? 0 : 1;
+        patch.p[j] = String(values[i]);
+        if (peer) {
+          const p = row(peer).p;
+          p[j] = String(+(+p[j] + (values[i] - value)).toPrecision(14));
+        }
+      } else patch.fields[field] = values[i];
     }
     for (const [id, change] of touched) {
       const q = s.byId.get(id)!;

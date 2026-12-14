@@ -271,17 +271,20 @@ export function MotionPicker({
               <Check aria-hidden style={{ visibility: g.name === current?.name ? 'visible' : 'hidden' }} />
               <span>
                 {g.caption ?? g.name}
-                {g.support
-                  ? ins.points[g.inputs[0].owner]
-                    ? ' 이동'
-                    : ' 조절'
-                  : m.drives.length > 1
-                    ? g.inputs.some(
-                        (q) => q.owner !== g.inputs[0].owner || (q.owner === '@' && q.field !== g.inputs[0].field),
-                      )
-                      ? ' 함께'
-                      : '만'
-                    : ''}
+                {g.inputs[0].peer
+                  ? ' 평행이동'
+                  : g.support
+                    ? ins.points[g.inputs[0].owner]
+                      ? ' 이동'
+                      : ' 조절'
+                    : m.drives.length > 1
+                      ? g.inputs.some(
+                          (q) =>
+                            q.owner !== g.inputs[0].owner || (q.owner === '@' && q.field !== g.inputs[0].field),
+                        )
+                        ? ' 함께'
+                        : '만'
+                      : ''}
               </span>
               {g.inputs.length === 1 && g.inputs[0].owner === '@' && (
                 <small className="mc-variable" aria-hidden>
