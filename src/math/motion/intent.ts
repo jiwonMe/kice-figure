@@ -54,6 +54,6 @@ export function pointIntent(
       };
     }
   }
-  const next = moveHandle(origin, hit, ids, from, to, shift, step, samples, zoom);
+  const next = moveHandle(origin, hit, ids, from, to, shift, step, zoom);
   return next !== origin.dsl && frame && !src.frame ? setFrame(next, frame) : next;
 }

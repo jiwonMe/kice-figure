@@ -9,6 +9,28 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathGraphDrag({page, get, wait, drag, shot}) {
+    await page.goto("http://figure.test/?math=mathFunction");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("P").click();
+    await direct.locator('[data-motion-track="f"]').waitFor();
+    const dsl = (await get()).dsl;
+    const [p, x, y] = await Promise.all(["P", "H", "K"].map((id) => position(h(id))));
+    await drag(h("P"), 0, -48);
+    await wait(370);
+    const [px, py] = await position(h("P"));
+    assert(px > p[0] + 9 && py < p[1] - 23 && py > p[1] - 48, JSON.stringify({p, px, py}));
+    await moved(h("H"), x, px - p[0], 0);
+    await moved(h("K"), y, 0, py - p[1]);
+    const next = (await get()).dsl;
+    assert.equal(next.replace(/P: PointOnPath.*\n/, ""), dsl.replace(/P: PointOnPath.*\n/, ""));
+    await shot("math-graph-projection");
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(340);
+    assert.equal((await get()).dsl, dsl);
+    await moved(h("P"), p, 0, 0);
+  },
   async mathTargetPhone({page, wait, shot}) {
     await page.setViewportSize({width: 390, height: 844});
     await page.goto("http://figure.test/?math=mathSemicircle");

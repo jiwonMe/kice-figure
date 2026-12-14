@@ -9,7 +9,8 @@ import { labelPt, lineWidth, pointSize } from '../../src/math/dials'
 import { readSource, pointKinds, pathKinds, setFields, setAnnotation, unquote, quote } from '../../src/math/source'
 import { coordinates, length } from '../../src/math/coordinates'
 import { rowLabel, displayLabel, updateLabel, type Edit } from '../../src/math/edit'
-import { toggleIds, pointT, constrained, centerOf, type Handle } from '../../src/math/manipulate'
+import { pointT } from '../../src/math/motion/path'
+import { toggleIds, constrained, centerOf, type Handle } from '../../src/math/manipulate'
 import { canPick, type Tool, type Hit } from '../../src/math/construction'
 import { usePointMotions } from './usePointMotions'
 import { connectConstant } from '../../src/math/motion/constants'
@@ -249,7 +250,7 @@ export function MathPaper(props: Props) {
     const at = c?.world(p) ?? { x: 0, y: 0 }
     if (h && q && ins.points[h.id] && c) return { ...c.world(ins.points[h.id]), id: h.id }
     if (q && pathKinds.has(q.kind) && c) {
-      const t = pointT(q, ins.points, p, at, ins.parameters?.[q.id] ?? [], 0.5, c.scale)
+      const t = pointT(q, ins, c, p)
       return { ...at, id: q.id, t }
     }
     if (c && q?.kind === 'Text' && ins.labels[q.id]) return { ...c.world(centerOf(ins.labels[q.id])), id: q.id }

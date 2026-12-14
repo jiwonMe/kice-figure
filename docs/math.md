@@ -7,6 +7,8 @@
 - [직사각형의 꼭짓점 D](https://kice-figure.vercel.app/?figure=2026-JUN-math_geo-Q30-F01)를 대각선으로 끌면 반대편 B는 그대로 있고 가로와 세로 길이가 함께 바뀐다. 너비만 바꾸려면 D를 우클릭하고 **너비만**을 선택한다. [마름모](https://kice-figure.vercel.app/?figure=2027-JUN-math_geo-Q27-F01)에서는 A나 C를 끌어 변과 대각선의 길이를 조절한다.
 
 - [수선의 발 H](https://kice-figure.vercel.app/?math=mathTriangle)를 가리키면 이동 방향이 표시된다. H를 밑변을 따라 끌면 A가 같은 방향으로 움직이고 수선과 직각 표시가 유지된다. H를 우클릭하거나 **A 연동**을 눌러 밑변 끝점을 대신 움직일 수도 있다.
+- [포물선 위의 P](https://kice-figure.vercel.app/?math=mathFunction)를 위로 끌어 본다. 커서와 가장 가까운 곡선 위치로 이동하고, 두 축에 내린 발은 함께 움직인다. **Shift**로 경로의 5% 간격에 맞출 수 있다.
+- 좌표축이나 `@frame` 없이 만든 도면도 열어서 점을 끌 수 있다. 예를 들어 중심 하나와 반지름으로 그린 원에서 원 위 점을 움직이면 중심은 화면에 그대로 있고 처음 출력한 범위가 프레임으로 저장된다.
 - [두 곡선의 교점 Q](https://kice-figure.vercel.app/?math=mathArea)를 끌면 포물선의 x절편과 직선의 기울기가 함께 바뀐다. 포물선을 유지하려면 Q를 우클릭하고 **직선의 기울기만**을 고른다. 음영은 두 곡선 사이에 남는다.
 - [삼각형 확률밀도함수](https://kice-figure.vercel.app/?figure=2023-CSAT-math_prob-Q28-F01)의 꼭짓점을 움직여도 밑변과 높이의 곱은 2다. 점선 아래 발만 끌면 왼쪽 넓이를, 세로축의 발을 끌면 중앙값의 제곱을 조절한다.
 - [삼차함수의 두 근](https://kice-figure.vercel.app/?figure=2024-JUN-math_common-Q10-F01)에서 P 또는 Q를 움직이면 다른 근의 위치와 두 영역의 넓이 차를 유지하도록 계수가 바뀐다.

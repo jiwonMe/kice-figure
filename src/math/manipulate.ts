@@ -1,4 +1,5 @@
 import {moveLight, radialControl} from "./lighting.js";
+import {pointT} from "./motion/path.js";
 import {setInputs} from "./parameters.js";
 import {offsetOrigin, localPoint, divisionAt, distanceAt, cabinetMove, snap, shiftBy} from "./motion/local.js";
 import {labelPt, resizeLabel, lineWidth, pointSize} from "./dials.js";
@@ -37,51 +38,6 @@ export function constrained(p: Vec, ref: Vec, shift: boolean, step: number): Vec
   return {x: tidy(x), y: tidy(y)};
 }
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
-export function pointT(
-  q: Declaration,
-  points: Record<string, Vec>,
-  p: Vec,
-  world: Vec,
-  canvas: Vec[],
-  fallback = 0.5,
-  scale = 1,
-) {
-  const f = q.fields;
-  const [a, b] = (q.positional[0] ?? "").split(/\s*->\s*/).map((k) => points[k]);
-  if (a && b && ["Line", "Ray", "Segment", "Vector"].includes(q.kind)) {
-    const dx = b.x - a.x,
-      dy = b.y - a.y,
-      d = dx * dx + dy * dy;
-    if (d > 0) {
-      const t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / d;
-      return tidy(q.kind === "Line" ? t : q.kind === "Ray" ? Math.max(0, (t * Math.sqrt(d)) / scale) : clamp(t));
-    }
-  }
-  if (q.kind === "Circle" && points[f.center]) {
-    const c = points[f.center];
-    return tidy((Math.atan2(c.y - p.y, p.x - c.x) / (2 * Math.PI) + 1) % 1);
-  }
-  if (["Function", "FunctionGraph"].includes(q.kind) && +f.xMax > +f.xMin)
-    return tidy(clamp((world.x - Number(f.xMin)) / (Number(f.xMax) - Number(f.xMin))));
-  // Parameter samples are supplied by the solver for curves without a
-  // closed form inverse. Project onto adjacent chords, skipping gaps.
-  let best = Infinity,
-    t = fallback;
-  for (let i = 1; i < canvas.length; i++) {
-    const a = canvas[i - 1],
-      b = canvas[i];
-    if (!a || !b) continue;
-    const x = b.x - a.x,
-      y = b.y - a.y;
-    const u = clamp(((p.x - a.x) * x + (p.y - a.y) * y) / (x * x + y * y || 1));
-    const dist = length(p, {x: a.x + x * u, y: a.y + y * u});
-    if (dist < best) {
-      best = dist;
-      t = (i - 1 + u) / (canvas.length - 1);
-    }
-  }
-  return tidy(t);
-}
 export const centerOf = (r: Frame) => ({x: r.x + 0.5 * r.width, y: r.y + 0.5 * r.height});
 export function rangeKnob(q: Declaration, side: "xMin" | "xMax", x: number) {
   const b = side === "xMin" ? Math.min(x, +q.fields.xMax - 1e-4) : Math.max(x, +q.fields.xMin + 1e-4);
@@ -136,7 +92,6 @@ export function moveHandle(
   to: Vec,
   shift: boolean,
   step: number,
-  samples: Vec[] = [],
   zoom = 1,
 ) {
   const {inspection: ins, dsl} = v;
@@ -244,7 +199,7 @@ export function moveHandle(
   if (part === "point" && q.kind === "PointOnPath") {
     const parent = s.byId.get(q.positional[0]);
     if (!parent) return dsl;
-    const t = pointT(parent, pts, to, c.world(to), samples, +f.t, c.scale);
+    const t = pointT(parent, ins, c, to, +f.t);
     const by = parent.kind === "Circle" ? 1 / 24 : parent.kind === "Ray" ? 0.5 : 0.05;
     return setFields(dsl, id, {t: shift ? snap(t, by) : t});
   }

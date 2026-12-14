@@ -12,7 +12,7 @@ import {vectors} from "./vectors.js";
 type Options = Parameters<typeof exportSvgFromString>[1];
 type Report = ReturnType<typeof checkSuneungDsl>;
 type Svg = ReturnType<typeof exportSvgFromString>;
-export type MathResult = {scene: MathScene; svg: string; labels: Frame[]};
+export type MathResult = {scene: MathScene; svg: string; labels: Frame[]; autoFrame?: Frame};
 
 export class ConstructionError extends Error {
   constructor(readonly errors: Diagnostic[]) {
@@ -61,9 +61,20 @@ function result(
     /(?:start|end)Mark\s*=\s*["']?open/.test(m.dsl),
     regionLights(m.dsl),
   );
+  const v = out.viewport;
+  const autoFrame =
+    v && v.scale > 0 && !/^\s*@frame\s*:/m.test(m.dsl)
+      ? {
+          x: v.centerX - out.width / (2 * v.scale),
+          y: v.centerY - out.height / (2 * v.scale),
+          width: out.width / v.scale,
+          height: out.height / v.scale,
+        }
+      : undefined;
   return {
     svg,
     labels,
+    ...(autoFrame && {autoFrame}),
     scene: {
       width,
       height,

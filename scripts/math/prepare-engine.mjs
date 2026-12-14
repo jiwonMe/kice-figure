@@ -33,17 +33,31 @@ async function download(name, retry = true) {
     return download(name, false);
   }
 }
+// The public exporter computes the final viewport, then drops it from
+// its return value. Keep that same transform for editor hit testing. The
+// original print paths and DSL stay untouched. Pin BOTH sides of the
+// change so an upstream update cannot silently break coordinate mapping.
+const adaptedHash = "4abafc3666f84c99252d8a2371aab58204cc287726856c75fb256e3dfdce7a55";
+function withViewport(bytes) {
+  const before = "return{svg:V,width:x.outWidth";
+  const after = "return{svg:V,viewport:x.exportViewport,width:x.outWidth";
+  const patched = Buffer.from(Buffer.from(bytes).toString("utf8").replace(before, after));
+  if (hash(patched) !== adaptedHash) throw Error("Review KICEDraw viewport adapter for " + revision);
+  return patched;
+}
 async function prepare([name, expected]) {
   const path = resolve(target, name);
-  if (await local(path, expected)) return;
-  let bytes = await local(resolve(sibling, name), expected);
+  const engine = name === "classgeo.mjs";
+  if (await local(path, engine ? adaptedHash : expected)) return;
+  // Also accept a previously cached, verified upstream build offline.
+  let bytes = (engine && (await local(path, expected))) || (await local(resolve(sibling, name), expected));
   if (!bytes) {
     bytes = await download(name);
     if (hash(bytes) !== expected) throw Error("KICEDraw engine digest mismatch for " + name);
   }
   const temp = path + "." + randomUUID();
   try {
-    await writeFile(temp, bytes, {flag: "wx"});
+    await writeFile(temp, engine ? withViewport(bytes) : bytes, {flag: "wx"});
     await rename(temp, path);
   } finally {
     await rm(temp, {force: true});

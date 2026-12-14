@@ -448,3 +448,34 @@ test("unframed charts use the printed axes even under hatching and with a single
     }
   }
 });
+
+test("a lone center on an unframed sheet leaves its slider and projections editable at print scale", () => {
+  const dsl = [
+    '@version: "1.1.0"',
+    "@printWidthMm: 60",
+    "O: FreePoint(4, -3)",
+    "c: Circle(center=O, radius=3)",
+    "P: PointOnPath(c, t=0.125)",
+    "H: Projection(P onto Axis(x))",
+    "---annotations---",
+    "hide: Annotation(O, visible=false)",
+  ].join("\n");
+  const a = view(dsl);
+  const printed = renderMathSync(a.m, true);
+  assert(!readSource(a.dsl).frame);
+  near(a.world("P").x, 4 + 3 * Math.SQRT1_2);
+  near(a.world("P").y, -3 + 3 * Math.SQRT1_2);
+  const p = a.points.P;
+  const dot = printed.scene.items.find((q) => q.kind === "path" && q.d.includes("A"));
+  assert(dot?.kind === "path");
+  const ink = dot.d.match(/-?\d+(?:\.\d+)?/g)!.map(Number);
+  near(ink[0] + ink[2], a.points.O.x);
+  near(ink[1], a.points.O.y);
+  near(ink[2], Math.hypot(p.x - a.points.O.x, p.y - a.points.O.y));
+  const b = view(a.solve(["H"], {x: 12, y: 0}).dsl);
+  assert(readSource(b.dsl).frame);
+  delta(a.points.O, b.points.O, 0, 0);
+  delta(a.points.H, b.points.H, 12, 0);
+  near(b.world("P").x, b.world("H").x);
+  near(Math.hypot(b.world("P").x - 4, b.world("P").y + 3), 3);
+});

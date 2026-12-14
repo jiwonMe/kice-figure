@@ -4,7 +4,8 @@ import {renderMathSync} from "../../src/math/render.js";
 import {inspectMath} from "../../src/math/inspect.js";
 import {readSource} from "../../src/math/source.js";
 import {mathPresets} from "../../src/math/presets.js";
-import {pointT, moveHandle, liveIds, constrained, toggleIds} from "../../src/math/manipulate.js";
+import {pointT} from "../../src/math/motion/path.js";
+import {moveHandle, liveIds, constrained, toggleIds} from "../../src/math/manipulate.js";
 import {coordinates} from "../../src/math/coordinates.js";
 function output(dsl: string) {
   const m = {type: "mathDiagram" as const, x: 0, y: 0, width: 750, dsl};
@@ -41,23 +42,9 @@ test("a point follows ClassGeo path parameters including a ray and a nonuniform 
     ["f", 1, 1, 0.75],
     ["v", 2.25, 1.5, 0.75],
   ] as const) {
-    assert(
-      Math.abs(
-        t - pointT(s.byId.get(id)!, ins.points, c.canvas({x, y}), {x, y}, ins.parameters?.[id] ?? [], 0.5, c.scale),
-      ) < 1e-4,
-      id,
-    );
+    assert(Math.abs(t - pointT(s.byId.get(id)!, ins, c, c.canvas({x, y}))) < 1e-4, id);
   }
-  const d = moveHandle(
-    a,
-    {id: "P", part: "point"},
-    ["P"],
-    ins.points.P,
-    c.canvas({x: 2.25, y: 1.5}),
-    false,
-    0,
-    ins.parameters!.v,
-  );
+  const d = moveHandle(a, {id: "P", part: "point"}, ["P"], ins.points.P, c.canvas({x: 2.25, y: 1.5}), false, 0);
   assert(d.includes("P: PointOnPath(v, t=0.75)"));
   assert.equal(a.scene.count, s.rows.length);
   assert.deepEqual(Object.keys(ins.points).sort(), ["A", "B", "P"]);
@@ -76,4 +63,40 @@ test("rotate, label, axis-domain and spatial grips edit one quantity at a time",
   assert(moveHandle(x, {id: "f", part: "xMax"}, ["f"], {x: 3, y: 2}, {x: 490, y: 0}, false, 0) !== x.dsl);
   const label = moveHandle(a, {id: "P", part: "label"}, ["P"], from, {x: from.x - 140, y: from.y}, false, 0);
   assert(label.includes('labelPosition="left"'));
+});
+
+test("a purely vertical drag projects onto a steep function, including an invisible support", () => {
+  for (const suffix of ["", "\nann_f: Annotation(f, visible=false)"]) {
+    const a = output(mathPresets.mathFunction.dsl.trimEnd() + suffix);
+    const p = a.inspection.points.P;
+    const dx = 6,
+      dy = 2;
+    const dsl = moveHandle(
+      a,
+      {id: "P", part: "point"},
+      ["P"],
+      {x: p.x + dx, y: p.y + dy},
+      {x: p.x + dx, y: p.y + dy - 48},
+      false,
+      0,
+    );
+    const {points} = output(dsl).inspection;
+    assert(points.P.x > p.x + 12 && points.P.y < p.y - 30);
+    const world = coordinates(a.inspection.frame!, a.scene).world(points.P);
+    assert(Math.abs(world.y - (world.x ** 2 / 3 + 1)) < 0.00001);
+    // The cursor-to-point vector is normal to this graph.
+    assert(Math.abs(points.P.x - p.x - ((2 * world.x) / 3) * (points.P.y - p.y + 48)) < 0.9);
+    assert.equal(points.H.x, points.P.x);
+    assert.equal(points.K.y, points.P.y);
+    assert.equal(readSource(dsl).byId.get("P")?.kind, "PointOnPath");
+  }
+});
+test("the pointer never projects across path breaks and keeps its side at an ambiguous crossing", () => {
+  const f = readSource('f: Function("1/x", xMin=0, xMax=10)').byId.get("f")!;
+  const c = coordinates({x: 0, y: 0, width: 10, height: 10}, {width: 100, height: 100});
+  const ins = {points: {}, labels: {}, paths: {f: "M0 80H20M80 20H100"}};
+  assert.equal(pointT(f, ins, c, {x: 50, y: 50}, 0.1), 0.2);
+  assert.equal(pointT(f, ins, c, {x: 50, y: 50}, 0.9), 0.8);
+  assert.equal(pointT(f, ins, c, {x: 40, y: 19}, 0.1), 0.8);
+  assert.equal(pointT(f, ins, c, {x: -10, y: 82}), 0);
 });

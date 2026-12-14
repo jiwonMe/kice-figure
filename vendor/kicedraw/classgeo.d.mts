@@ -29,6 +29,8 @@ export function exportSvgFromString(
   options: Options,
 ): {
   svg: string;
+  /** Included by the verified local adapter. Omitted for an empty sheet. */
+  viewport?: {centerX: number; centerY: number; scale: number};
   width: number;
   height: number;
   widthMm: number;

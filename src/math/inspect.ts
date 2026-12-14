@@ -1,53 +1,9 @@
-import {axesInfo} from "./axes.js";
 import {setFrame} from "./edit.js";
 import {exportSvgFromString} from "#kicedraw-engine";
-import {
-  appendDeclarations,
-  engineInput,
-  formatRow,
-  pointKinds,
-  pathKinds,
-  readSource,
-  isFree,
-  type Source,
-} from "./source.js";
+import {appendDeclarations, engineInput, formatRow, pointKinds, pathKinds, readSource} from "./source.js";
 import type {Vec, Frame, MathDiagramMark, MathInspection} from "./types.js";
 import {vectors} from "./vectors.js";
 import type {MathResult} from "./render.js";
-
-/** Auto-fit uses the rendered paths and margins, not just @axes. Anchor
- * inspection to the two untrimmed starts of the printed axis shafts, so
- * adding hit markers cannot change the fit of a one-point drawing. */
-function axesFrame(source: Source, {items, width, height}: MathResult["scene"]) {
-  const bounds = axesInfo(source, [])?.bounds;
-  const axes = items.find(
-    (q) => q.kind === "path" && q.d.length < 240 && /^M[^A-Za-z]+L[^A-Za-z]+M[^A-Za-z]+L[^A-Za-z]+$/.test(q.d),
-  );
-  if (!bounds || axes?.kind !== "path") return;
-  const numbers = axes.d.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi)?.map(Number);
-  if (!numbers || numbers.length !== 8) return;
-  const [x0, oy, , y1, ox, y0, x1] = numbers;
-  if (ox !== x1 || oy !== y1) return;
-  const unit = bounds.xMin !== 0 ? (x0 - ox) / bounds.xMin : (oy - y0) / bounds.yMin;
-  if (!Number.isFinite(unit) || unit <= 0 || Math.abs(oy - y0 - unit * bounds.yMin) > 0.01) return;
-  return {x: -ox / unit, y: (oy - height) / unit, width: width / unit, height: height / unit};
-}
-function inferFrame(source: Source, points: Record<string, Vec>, w: number, h: number) {
-  if (source.frame) return source.frame;
-  const anchors = source.rows.flatMap((q) =>
-    isFree(q) && Object.hasOwn(points, q.id)
-      ? [{p: points[q.id], x: Number(q.positional[0]), y: Number(q.positional[1])}]
-      : [],
-  );
-  for (const a of anchors)
-    for (const b of anchors) {
-      const span = Math.hypot(a.x - b.x, a.y - b.y);
-      if (span < 1e-6) continue;
-      const s = Math.hypot(a.p.x - b.p.x, a.p.y - b.p.y) / span;
-      if (s > 0 && Number.isFinite(s))
-        return {x: a.x - a.p.x / s, y: a.y - (h - a.p.y) / s, width: w / s, height: h / s};
-    }
-}
 
 /** A second, non-printing pass uses the exporter's public annotation
  * attributes as an ID buffer. Let ClassGeo resolve the same intersections,
@@ -55,9 +11,11 @@ function inferFrame(source: Source, points: Record<string, Vec>, w: number, h: n
  * approximate reimplementation of those constructions in the UI. */
 export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true): MathInspection {
   const original = readSource(m.dsl);
-  const fixed = !original.frame && axesFrame(original, print.scene);
+  // Freeze the actual print viewport before revealing hidden anchors.
+  // Neither the extra points nor the probe's print margins may shift it.
+  const fixed = !original.frame && print.autoFrame;
   const source = fixed ? readSource(setFrame(m.dsl, fixed)) : original,
-    {width, height, renderer, widthMm} = print.scene;
+    {width, renderer, widthMm} = print.scene;
   const supports = new Set(source.rows.filter((r) => r.kind === "PointOnPath").map((r) => r.positional[0]));
   const guideIds = new Set<string>();
   const lines = source.lines.slice(),
@@ -157,7 +115,7 @@ export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true
     // A valid advanced construction should stay viewable and editable in
     // source form even if it does not support color annotations.
   }
-  const frame = inferFrame(source, points, width, height);
+  const frame = source.frame;
   const guides: Record<string, string> = Object.create(null);
   for (const id of guideIds)
     if (paths[id]) {
