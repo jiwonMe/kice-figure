@@ -1,0 +1,70 @@
+.ms-pies {
+  --selection: #0d99ff;
+  color: var(--selection);
+}
+.ms-pie-panel > .ms-row > small {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.ms-pie-panel .ms-pie-series {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 21px 26px minmax(34px, 1fr) minmax(72px, 0.96fr) 20px;
+  gap: 4px;
+}
+.ms-pie-panel .ms-pie-series :is(input, select, button, .ms-measure, .ms-color) {
+  min-width: 0;
+  width: 100%;
+}
+.ms-pie-panel .ms-pie-series .ms-color {
+  height: 21px;
+  border-radius: 5px;
+}
+.ms-pie-panel .ms-pie-series select {
+  appearance: none;
+  padding: 0;
+  text-align: center;
+  font-size: 15px;
+}
+.ms-pie-panel .ms-pie-series button {
+  height: 24px;
+  padding: 0 2px;
+  color: #b5b5b5;
+}
+.ms-pie-panel .ms-pie-series .ms-pie-reset {
+  grid-column: 2/-1;
+  height: auto;
+  padding: 3px 6px;
+  color: #9dd5ff;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.ms-pie-panel .ms-pie-series .num-handle {
+  max-width: 32px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.ms-pie-data textarea.ms-input {
+  height: auto;
+  width: 100%;
+  padding: 6px;
+  line-height: 1.45;
+  tab-size: 6;
+  resize: vertical;
+  font-variant-numeric: tabular-nums;
+}
+.ms-pie-data [role='alert'] {
+  color: #ffbf9c;
+}
+.ms-pie-data b {
+  word-break: break-word;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.ms-pie-data summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

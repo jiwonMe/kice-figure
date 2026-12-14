@@ -6,6 +6,8 @@ import { memo, useEffect, useRef, useLayoutEffect, useState, type PointerEvent, 
 import { ContextMenu } from 'radix-ui'
 import { koreaMap } from '../../src/maps/korea-map'
 import { InlineReadout } from './ReadoutControls'
+import { InlinePie, PieKeyOverlay } from './PieOverlay'
+import { pieTarget } from '../../src/maps/pie-controls'
 import { InlineGraticule } from './GraticuleOverlay'
 import { InlineCoordinate } from './CoordinateControls'
 import { coordinateLineAt } from '../../src/maps/coordinate-cards'
@@ -263,6 +265,7 @@ export function MapCanvas({ s }: { s: Studio }) {
         (part === 'leaderJoint' || part === 'hubLabel') && s.byId.get(id)?.row.leaderHub
           ? linkedLabels(map, [id])
           : (part === 'point' ||
+                pieTarget(part) ||
                 part === 'label' ||
                 part === 'readout' ||
                 part === 'leaderJoint' ||
@@ -297,6 +300,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       )
     } else if (
       part === 'region' ||
+      pieTarget(part) ||
       part === 'readout' ||
       part === 'label' ||
       part === 'point' ||
@@ -325,6 +329,7 @@ export function MapCanvas({ s }: { s: Studio }) {
     s.menuDetail(part.startsWith('detail') ? Number(id) : (detail ?? -1))
     if (
       part === 'point' ||
+      pieTarget(part) ||
       part === 'readout' ||
       part === 'label' ||
       part === 'region' ||
@@ -370,6 +375,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                     m.enlargements?.length ||
                     coordinateGrid(m) ||
                     m.graticules?.length ||
+                    m.pieStyle ||
                     s.items.some((q) => q.row.card || q.pin?.readout)
                       ? 'visible'
                       : 'hidden',
@@ -386,7 +392,18 @@ export function MapCanvas({ s }: { s: Studio }) {
                 }}
                 onDoubleClick={(e) => {
                   if (print || tool !== 'select') return
-                  const { id, part, detail } = hit(e.target)
+                  const { id, part, detail, tip } = hit(e.target)
+                  if (part === 'pieKey' && tip != null) {
+                    s.edit('pie:pieKey:' + tip)
+                    return
+                  }
+                  if (part === 'pie' || part === 'pieValue') {
+                    if (part === 'pie' && s.m.pieStyle?.hole === 0) return
+                    s.select([id])
+                    const key = detail == null ? id : 'detail:' + detail + ':' + id
+                    s.edit('pie:' + part + ':' + (tip ?? -1) + ':' + key)
+                    return
+                  }
                   if (
                     detail != null &&
                     (part === 'point' || part === 'label' || part === 'cardBadge' || part === 'readout')
@@ -455,6 +472,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                     {tool === 'select' && <RouteGrips m={m} u={1 / zf} />}
                     <Markers s={s} items={overviewItems(m, s.items)} u={1 / zf} />
                     <MapFurniture m={m} u={1 / zf} />
+                    <PieKeyOverlay s={s} />
                     <DetailOverlay s={s} u={1 / zf} />
                   </>
                 )}
@@ -483,6 +501,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                 )}
               </svg>
               {s.editId.startsWith('readout:') && <InlineReadout key={s.editId} s={s} z={zf} />}
+              {s.editId.startsWith('pie:') && <InlinePie key={s.editId} s={s} z={zf} />}
               {s.editId.startsWith('graticule:') && m.type === 'worldMap' && (
                 <InlineGraticule key={s.editId} s={s} m={m} i={Number(s.editId.slice(10))} z={zf} />
               )}

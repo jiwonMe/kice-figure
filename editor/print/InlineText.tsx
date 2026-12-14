@@ -1,4 +1,6 @@
 import { formatCardText } from '../../src/diagrams/card-text'
+import { renameSeries } from '../../src/maps/pie-edit'
+import type { MapObject } from '../../src/maps/map-places'
 import { formatSelection, nextOperand, type LabelStyle } from '../../src/print/label-format'
 import type { Alignment } from './LabelAlignment'
 import { LabelToolbar } from './LabelToolbar'
@@ -220,6 +222,9 @@ function edits(doc: Document, { id, path }: LabelBinding, raw: string) {
       : raw
   const changes: Change[] = [[path, value]]
   const m = node(doc, id)
+  if ((m.type === 'koreaMap' || m.type === 'worldMap') && path.at(-4) === 'pieStyle' && path.at(-3) === 'series') {
+    return [[markPath(id), renameSeries(m as MapObject, Number(path.at(-2)), raw)]] as Change[]
+  }
   if ((m.type === 'comboChart' || m.type === 'bubbleChart' || m.type === 'radarChart') && path.at(-2) === 'labels' && typeof path.at(-1) === 'string') {
     const target = path.slice(0, -1)
     return [[target, { ...at(doc, target), [String(path.at(-1))]: raw }]] as Change[]

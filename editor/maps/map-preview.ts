@@ -42,9 +42,9 @@ export function paint(parent: SVGElement, marks: Mark[]) {
   }
   for (const mark of marks) {
     if (mark.type === 'group') {
-      // DiagramPainter encodes a projected polygon as one JSON string.
-      // Accept that literal only, never arbitrary Vega expressions.
-      if (mark.clip === false) {
+      // DiagramPainter.group uses Vega's default (unclipped) for embedded
+      // charts and keys. Keep those local origins in the live layer too.
+      if (mark.clip === false || mark.clip == null) {
         const group = element('g')
         group.removeAttribute('clip-path')
         const at = mark.encode?.update as Record<string, { value: number }> | undefined
@@ -56,6 +56,7 @@ export function paint(parent: SVGElement, marks: Mark[]) {
         paint(group, mark.marks ?? [])
         continue
       }
+      // Accept a literal JSON path only, never a Vega expression.
       let d: unknown
       if (mark.clip === true) {
         const bounds = mark.encode?.update as Record<string, { value: number }>

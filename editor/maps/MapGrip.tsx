@@ -1,4 +1,5 @@
 import { LeaderGrip, LeaderTip } from './RegionLeaders'
+import { PieGrip } from './PieOverlay'
 import { ConnectionGrip } from '../diagrams/CardGrip'
 import type { MapGripShape } from './map-handles'
 import { FrameCorner, NodeGrip, TrackGrip } from '../canvas/GripPrimitives'
@@ -8,6 +9,14 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
     h = s.height * z,
     turn = 'rotate(' + s.angle + ')'
   switch (s.part) {
+    case 'pie':
+    case 'pieValue':
+    case 'pieRadius':
+    case 'pieAngle':
+    case 'pieHole':
+    case 'pieEdge':
+    case 'pieKey':
+      return <PieGrip part={s.part} w={w} h={h} angle={s.angle} />
     case 'graticule':
       return (
         <g transform={turn}>

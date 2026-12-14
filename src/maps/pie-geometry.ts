@@ -1,9 +1,11 @@
 import {radialPoint, radialLayout} from "../charts/radial-geometry.js";
+import {labelBox} from "../graphics/diagram-label.js";
 import type {RadialDiagramMark, RadialSlice, RadialLabel} from "../charts/radial-types.js";
 import {keyLayout} from "../diagrams/key-geometry.js";
 import type {SymbolLegendMark} from "../diagrams/key-types.js";
 import {withTextOrigin} from "../print/text-source.js";
 import {pieHole, pieFont, pieStroke, type PinPie, type PieStyle} from "./pin-pie.js";
+import type {MapBox} from "./map-labels.js";
 
 export function pieKey(s?: PieStyle) {
   const l = s?.legend;
@@ -39,6 +41,29 @@ export function pieKey(s?: PieStyle) {
 
 export function chartRadius(s: PieStyle, p: PinPie) {
   return p.radius ?? s.radius;
+}
+/** Include manually displaced slice labels outside the neatline. */
+export function pieBounds(s: PieStyle, p: PinPie, at: {x: number; y: number}) {
+  return pieFootprint(s, p, at).box;
+}
+export function pieFootprint(s: PieStyle, p: PinPie, at: {x: number; y: number}) {
+  const {arcs, center, fs, radius: r} = pieLayout(s, p, at.x, at.y);
+  const labels: MapBox[] = [];
+  let x = -r,
+    y = -r,
+    right = r,
+    bottom = r;
+  for (const q of arcs) {
+    if (!q.label?.text) continue;
+    const b = labelBox(q.label, q.anchor, fs);
+    labels.push({x: center.x + b.x - b.width / 2, y: center.y + b.y - b.height / 2, width: b.width, height: b.height});
+    x = Math.min(x, b.x - b.width / 2);
+    y = Math.min(y, b.y - b.height / 2);
+    right = Math.max(right, b.x + b.width / 2);
+    bottom = Math.max(bottom, b.y + b.height / 2);
+  }
+  const box = {x: center.x + x, y: center.y + y, width: right - x, height: bottom - y};
+  return {box, center, r, labels};
 }
 
 export function pieLayout(s: PieStyle, p: PinPie, x: number, y: number) {

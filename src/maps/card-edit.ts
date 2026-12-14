@@ -1,4 +1,5 @@
 import {mapEnvelope} from "./map-envelope.js";
+import {pieBounds, pieKey} from "./pie-geometry.js";
 import {graticuleLayout} from "./graticule-layout.js";
 import {mapCardLayout} from "./coordinate-label.js";
 import {mapRound} from "./map-edit.js";
@@ -58,7 +59,14 @@ export function patchCards(
 export function cardViewport(m: MapObject, items: MapItem[]) {
   let w = m.width,
     h = m.height;
+  function include(b: {x: number; y: number; width: number; height: number}) {
+    w = Math.max(w, m.width - 2 * b.x, 2 * (b.x + b.width) - m.width);
+    h = Math.max(h, m.height - 2 * b.y, 2 * (b.y + b.height) - m.height);
+  }
+  const key = pieKey(m.pieStyle);
+  if (key) include(key.box);
   for (const q of items) {
+    if (q.pin?.pie && m.pieStyle) include(pieBounds(m.pieStyle, q.pin.pie, q));
     if (!q.row.card && !q.pin?.readout) continue;
     const b = occupiedLabelBox(q);
     const badge = q.row.card && mapCardLayout(q.row.card, q.row.label ?? "", q.size, q.pin).badge;
@@ -67,8 +75,7 @@ export function cardViewport(m: MapObject, items: MapItem[]) {
       h = Math.max(h, 2 * (Math.abs(q.y + q.dy + badge.y - m.height / 2) + badge.r));
     }
     // Keep the projection centre fixed when the user drags a note outside.
-    w = Math.max(w, m.width - 2 * b.x, 2 * (b.x + b.width) - m.width);
-    h = Math.max(h, m.height - 2 * b.y, 2 * (b.y + b.height) - m.height);
+    include(b);
   }
   if (m.type === "worldMap")
     for (const {text, label} of graticuleLayout(m)) {

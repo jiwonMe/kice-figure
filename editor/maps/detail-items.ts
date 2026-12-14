@@ -11,7 +11,7 @@ export function overviewItems(m: MapMark, original: MapItem[]) {
   return [
     ...original.filter((q) => !q.pin),
     ...mapItems(overviewMap(m), []).filter(
-      ({ pin }) => pin?.symbol !== 'none' || pin.area || pin.label || pin.card || pin.readout,
+      ({ pin }) => pin?.symbol !== 'none' || pin.area || pin.label || pin.card || pin.readout || pin.pie,
     ),
   ]
 }

@@ -5,6 +5,7 @@ import {coordinateGrid} from "./coordinate-grid.js";
 import {scaleRect} from "./map-scale.js";
 import {worldBarLayout} from "./world-distance.js";
 import {readoutBox} from "./pin-readout.js";
+import {pieBounds, pieFootprint, pieKey} from "./pie-geometry.js";
 import {scaledPin} from "./pin-scale.js";
 import {mapCardLayout} from "./coordinate-label.js";
 import {bareLeader, extent, junctionKey} from "./map-leader.js";
@@ -189,7 +190,7 @@ export function mapBarLayout(m: MapObject) {
 export function scaleBox(m: MapObject): MapBox | undefined {
   return mapBarLayout(m)?.rect;
 }
-const overlap = (a: MapBox, b: MapBox) =>
+export const overlap = (a: MapBox, b: MapBox) =>
   Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x)) *
   Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y));
 function outside(m: MapObject, b: MapBox) {
@@ -202,7 +203,8 @@ function outside(m: MapObject, b: MapBox) {
 }
 type Surface = {clipped: boolean; map: MapObject; items: MapItem[]; radius: number; windows: MapBox[]; keys: MapBox[]};
 function surface(map: MapObject, items: MapItem[], radius = 0, windows: MapBox[] = [], clipped = false): Surface {
-  return {map, items, radius, windows, clipped, keys: [legendBox(map), scaleBox(map)].filter((b): b is MapBox => !!b)};
+  const keys = [legendBox(map), scaleBox(map), pieKey(map.pieStyle)?.box].filter((b): b is MapBox => !!b);
+  return {map, items, radius, windows, clipped, keys};
 }
 // Check the ink the student will see. Projection changes the spacing
 // between pins but never scales a caption's paper offset.
@@ -229,6 +231,24 @@ function overflow(view: Surface, b: MapBox) {
   return Math.max(0, Math.hypot(dx, dy) - r);
 }
 const printable = (q: MapItem) => !bareLeader(q.row) && !!(q.row.label || q.row.card || q.pin?.readout);
+type Chart = ReturnType<typeof pieFootprint>;
+// A percentage beside a small slice occupies only its own text box, not
+// the entire strip between two adjacent circles.
+function touches(a: Chart, b: MapBox) {
+  if (!overlap(a.box, b)) return false;
+  const {x, y} = a.center;
+  const dx = Math.max(b.x - x, 0, x - b.x - b.width),
+    dy = Math.max(b.y - y, 0, y - b.y - b.height);
+  return Math.hypot(dx, dy) < a.r || a.labels.some((t) => overlap(t, b) > 0);
+}
+function chartsTouch(a: Chart, b: Chart) {
+  return (
+    overlap(a.box, b.box) > 0 &&
+    (Math.hypot(a.center.x - b.center.x, a.center.y - b.center.y) < a.r + b.r ||
+      a.labels.some((t) => touches(b, t)) ||
+      b.labels.some((t) => touches(a, t)))
+  );
+}
 export function labelIssues(m: MapObject, items: MapItem[]) {
   const issues = new Map<string, string[]>();
   function add(id: string, kind: string) {
@@ -239,6 +259,23 @@ export function labelIssues(m: MapObject, items: MapItem[]) {
   for (const view of labelViews(m, items)) {
     const labels = view.items.filter(printable);
     const boxes = labels.map(occupiedLabelBox);
+    const style = view.map.pieStyle;
+    if (style) {
+      const charts = view.items.flatMap((q) => (q.pin?.pie ? [{q, b: pieFootprint(style, q.pin.pie, q)}] : []));
+      for (const [i, {q, b}] of charts.entries()) {
+        if (view.keys.some((k) => touches(b, k))) add(q.id, "범례·축척 겹침");
+        if (view.windows.some((k) => touches(b, k))) add(q.id, "확대도에 가림");
+        if (view.clipped && overflow(view, b.box) > q.size * 0.08) add(q.id, "도곽 밖");
+        for (let j = 0; j < i; j++)
+          if (chartsTouch(b, charts[j].b)) {
+            add(q.id, "원그래프 겹침");
+            add(charts[j].q.id, "원그래프 겹침");
+          }
+        boxes.forEach((box, j) => {
+          if (touches(b, box)) add(labels[j].id, "원그래프 겹침");
+        });
+      }
+    }
     for (const [i, item] of labels.entries()) {
       const b = boxes[i];
       if (item.row.card && !item.pin?.card?.coordinates && !item.row.label?.trim()) add(item.id, "빈 설명 카드");
@@ -268,6 +305,7 @@ export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[], op
   for (const view of labelViews(m, items)) {
     const fixed = [...view.keys, ...view.windows];
     for (const q of view.items) {
+      if (q.pin?.pie && view.map.pieStyle) fixed.push(pieBounds(view.map.pieStyle, q.pin.pie, q));
       if (printable(q)) {
         if ((!moving || moving.has(q.id)) && (!q.row.card || options?.cards)) {
           const list = copies.get(q.id) ?? [];

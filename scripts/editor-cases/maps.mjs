@@ -43,6 +43,122 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapPiePaper({page, get, h, wait, drag, shot}) {
+    await page.goto("http://figure.test/?figure=2027-CSAT-hangukji-Q09-F01");
+    const guide = (id, part) => h("지점 " + id + " " + part);
+    const edge = guide(1, "A · B 경계");
+    await edge.waitFor();
+    await wait(410);
+    const before = await get();
+    await shot("map-composition-grips");
+    await page.keyboard.down("Shift");
+    await drag(edge, -19, -20);
+    await page.keyboard.up("Shift");
+    await wait(300);
+    const after = await get();
+    const [a, b, c, d] = after.pins[0].pie.slices;
+    assert.notEqual(a.value, 60);
+    assert.equal(a.value % 5, 0);
+    assert.equal(a.value + b.value, 93.5);
+    assert.equal(c.value, 5.9);
+    assert.equal(d.value, 0.6);
+    assert.deepEqual(after.pins.slice(1), before.pins.slice(1));
+    await drag(guide(2, "원그래프 반경"), -11, -13);
+    assert((await get()).pins[1].pie.radius < before.pieStyle.radius);
+    await drag(guide(3, "공통 안쪽 비율"), 6, 0);
+    assert((await get()).pieStyle.hole > before.pieStyle.hole);
+    await drag(guide(1, "원그래프 회전"), 17, 0);
+    assert((await get()).pins[0].pie.start > 0);
+    await drag(guide(3, "원그래프"), -13, -7);
+    const moved = await get();
+    assert(moved.pins[2].pie.dx < before.pins[2].pie.dx);
+    assert.equal(moved.pins[2].lon, before.pins[2].lon);
+    await drag(h("구성비 범례"), -12, 6);
+    assert((await get()).pieStyle.legend.x < before.pieStyle.legend.x);
+    await shot("map-composition-changed");
+    await guide(1, "원그래프").dblclick();
+    const inline = page.getByRole("textbox", {name: "라벨 편집"});
+    await inline.fill("출항량");
+    await inline.press("Enter");
+    await wait(320);
+    assert.equal((await get()).pins[0].pie.center.text, "출항량");
+  },
+  async mapPieCreate({page, wait, get, drag, shot}) {
+    await startMap(page);
+    const st = studio(page),
+      b = await st.locator(".ms-sheet").boundingBox();
+    await choose(page, "지점 찍기");
+    for (const [x, y] of [
+      [0.36, 0.31],
+      [0.65, 0.53],
+      [0.4, 0.71],
+    ]) {
+      await page.mouse.click(b.x + b.width * x, b.y + b.height * y);
+      await wait(150);
+    }
+    await page.keyboard.press("Escape");
+    const site = (i) => st.locator('[data-ms="point"][data-key="pin:' + i + '"]').first();
+    await site(0).click();
+    await site(2).click({modifiers: ["Control"]});
+    await site(1).click({modifiers: ["Shift"]});
+    await site(2).click({button: "right"});
+    await page.getByRole("menuitem", {name: "구성비 원그래프 추가"}).click();
+    const ring = (i) => st.locator('[data-ms="pie"][data-key="pin:' + i + '"] .handle-target');
+    await ring(0).waitFor();
+    await wait(240);
+    const drawing = st.locator("[data-map-layer]");
+    assert.equal(await drawing.getByText("40.0", {exact: true}).count(), 3);
+    await shot("map-composition-new");
+    await st.locator(".ms-pie-data summary").click();
+    const table = input(page, "지점별 구성비 자료");
+    await table.fill("27\t72");
+    await table.press("Control+Enter");
+    await st.locator(".ms-pie-data [role=alert]").waitFor();
+    await table.fill("40\t10\t50\n60\t40\t0\n9\t11\t80");
+    await table.press("Control+Enter");
+    await wait(200);
+    await input(page, "공통 범례").check();
+    await wait(240);
+    const legend = st.locator('[data-ms="pieKey"][data-tip="1"]');
+    const right = async () => {
+      const r = await legend.boundingBox();
+      return r.x + r.width;
+    };
+    const edge = await right();
+    const move = (await ring(2).boundingBox()).x;
+    await drag(ring(0), 13, -2);
+    assert((await ring(2).boundingBox()).x > move + 4);
+    await ring(0).dblclick();
+    const field = input(page, "원그래프 가운데 문구");
+    await field.fill("250\n천 톤");
+    await field.press("Enter");
+    await wait(260);
+    await st.locator('[data-ms="pieKey"][data-tip="1"]').dblclick();
+    const key = input(page, "구성비 항목 이름");
+    await key.fill("원료");
+    await key.press("Enter");
+    await wait(230);
+    for (const word of ["원료", "250", "80.0", "60.0", "50.0"])
+      assert(await drawing.getByText(word, {exact: true}).count(), word);
+    assert(Math.abs((await right()) - edge) < 1);
+    await shot("map-composition-author");
+    await result(page);
+    const next = await get();
+    assert.equal(next.pieStyle.series[1].text, "원료");
+    assert.equal(next.pins[0].pie.center.text, "250\n천 톤");
+    assert.deepEqual(
+      next.pins.map((p) => p.pie.slices.map((s) => s.value)),
+      [
+        [40, 10, 50],
+        [9, 11, 80],
+        [60, 40, 0],
+      ],
+    );
+    await wait(800);
+    await page.reload();
+    await page.getByRole("button", {name: "지도 편집", exact: true}).first().waitFor();
+    assert.deepEqual(await get(), next);
+  },
   async mapJointLabel({page, shot, drag, get, wait, h}) {
     await startMap(page);
     await pickZone(page, "43");

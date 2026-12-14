@@ -6,6 +6,8 @@ import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { readoutBox, readoutText } from '../../src/maps/pin-readout'
 import { graticuleLayout, degreeText } from '../../src/maps/graticule-layout'
 import { pinLegendLayout } from '../../src/maps/pin-legend'
+import { pieKey } from '../../src/maps/pie-geometry'
+import { pieControls } from '../../src/maps/pie-controls'
 import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
 import { hubCaption, bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
@@ -98,7 +100,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       label,
       cursor,
       drag,
-      ...(part === 'frame' && { handlesAlt: true }),
+      ...((part === 'frame' || part === 'pieValue') && { handlesAlt: true }),
       ...(part === 'km' && {
         handlesAlt: true,
         nudge: (dx: number, dy: number) => drag(dx || -dy, 0, false, true),
@@ -131,6 +133,17 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           { width: label.w, height: label.h },
         )
     }
+  const key = pieKey(m.pieStyle)
+  if (key)
+    grip(
+      'pieKey',
+      '',
+      center(key.box),
+      '구성비 범례',
+      '끌어서 이동 · 두 번 클릭해 항목 이름 수정',
+      location(key.box),
+      { width: key.box.width, height: key.box.height },
+    )
   const scaleKey = pinLegendLayout(m)
   if (scaleKey)
     grip('pinLegend', '', center(scaleKey), '지점 범례', '범례 이동 · Shift 방향 고정', location(scaleKey), {
@@ -307,6 +320,21 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           { arms: arms(entry), fork: true, angle: (Math.atan2(joint.dir.y, joint.dir.x) * 180) / Math.PI },
         )
         continue
+      }
+      if (entry.pin?.pie && m.pieStyle) {
+        const name = entry.pin.label || '지점 ' + (pinIndex(entry.id) + 1)
+        for (const c of pieControls(m.pieStyle, entry.pin.pie, entry, z).grips)
+          put(
+            c.part,
+            entry.id,
+            c,
+            name + ' ' + c.title,
+            c.hint,
+            c.value,
+            { width: c.width ?? 0, height: c.height ?? 0, angle: c.angle },
+            c.cursor,
+            { tip: c.tip },
+          )
       }
       const valueBox = readoutBox(entry)
       if (valueBox && entry.pin)

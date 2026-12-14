@@ -6,7 +6,10 @@ import {compileFigureInput} from "../../src/compile.js";
 import type {TextSources} from "../../src/print/text-source.js";
 import type {KoreaMapMark} from "../../src/maps/korea-map.js";
 import type {WorldMapMark} from "../../src/maps/world-types.js";
-import {mapItems} from "../../src/maps/map-labels.js";
+import {dragMap} from "../../src/maps/map-drag.js";
+import {changeSeries, pastePies, pieData, renameSeries, setPies, withPieKey} from "../../src/maps/pie-edit.js";
+import {pieControls} from "../../src/maps/pie-controls.js";
+import {labelIssues, mapItems} from "../../src/maps/map-labels.js";
 import {scaleMap} from "../../src/maps/map-size.js";
 import {mapTerms} from "../../src/assistant/geography.js";
 import {pieKey, pieLayout} from "../../src/maps/pie-geometry.js";
@@ -107,4 +110,61 @@ test("hidden categories keep their index, small shares leave the ring, and missi
   assert.throws(() => validatePies(m), /양수/);
   p.slices[2].value = -2;
   assert.throws(() => assertFigureSchema(document(m)));
+});
+
+test("drag targets clear the 0.6% port label and collisions use printed circles and labels", () => {
+  const m = port(),
+    items = mapItems(m, []);
+  const grips = pieControls(m.pieStyle!, m.pins![0].pie!, items[0], 1.286).grips;
+  const tiny = grips.find((g) => g.part === "pieValue" && g.tip === 3)!;
+  assert.equal(tiny.value, "0.6");
+  for (const g of grips.filter((g) => g.part === "pieAngle" || g.part === "pieEdge"))
+    assert(Math.abs(tiny.x - g.x) > tiny.width! / 2 + 5 || Math.abs(tiny.y - g.y) > tiny.height! / 2 + 5, g.title);
+  assert.equal(labelIssues(m, items).size, 0);
+  const move = dragMap(m, {part: "pie", id: "pin:0"}, {x: 8, y: 9}, {x: 11, y: 48}, ["pin:0", "pin:2"], true);
+  for (const i of [0, 2]) {
+    const p = move.pins![i],
+      q = m.pins![i];
+    assert.equal(p.lon, q.lon);
+    assert.equal(p.lat, q.lat);
+    near(p.pie!.dx, q.pie!.dx);
+    near(p.pie!.dy, q.pie!.dy + 39);
+  }
+  assert.equal(move.pins![1], m.pins![1]);
+  assert(labelIssues(move, mapItems(move, [])).get("pin:1")?.includes("원그래프 겹침"));
+});
+
+test("composition tables follow selection order and reject incomplete, negative and all-zero rows atomically", () => {
+  const m = port(),
+    ids = ["pin:1", "pin:0"];
+  const old = pieData(m, ids);
+  assert.throws(() => pastePies(m, ids, "20,40,0,40"), /2행/);
+  assert.throws(() => pastePies(m, ids, "20,40,0\n0,0,0,0"), /4개/);
+  assert.throws(() => pastePies(m, ids, "20,40,0,40\n0,0,0,0"), /양수/);
+  assert.throws(() => pastePies(m, ids, "20,40,0,40\n1,-1,0,0"), /2행 2열/);
+  assert.equal(pieData(m, ids), old);
+  const a = pastePies(m, ids, "0\t5\t5\t2\n20%\t8.9%\t50%\t21.1%");
+  assert.equal(pieData(a, ids), "0\t5\t5\t2\n20\t8.9\t50\t21.1");
+  assert.equal(a.pins![2], m.pins![2]);
+  const changed = changeSeries(a);
+  assert(changed.pins!.every((q) => q.pie?.slices[4].value === 0));
+  assert.equal(pieData(changeSeries(changed, 4), ids), pieData(a, ids));
+  assert.equal(changeSeries(a, 0).pieStyle?.series[0].text, "B");
+});
+
+test("create, rename and remove charts without covering a site with the new key or moving geographic anchors", () => {
+  const keys = ["pin:0", "pin:1", "pin:2"];
+  const m = setPies(port(), keys, "remove");
+  assert.equal(m.pieStyle, undefined);
+  const charts = setPies(m, keys, "add");
+  const next = withPieKey(charts, true);
+  const key = pieKey(next.pieStyle)!.box;
+  assert(!labelIssues(next, mapItems(next, [])).size);
+  const edited = renameSeries(next, 1, "원료");
+  const after = pieKey(edited.pieStyle)!.box;
+  const side = key.x + key.width / 2 > m.width / 2 ? 1 : 0;
+  assert(Math.abs(key.x + key.width * side - after.x - after.width * side) < 0.003);
+  assert.equal(edited.pieStyle?.series[1].text, "원료");
+  assert.equal(setPies(edited, ["pin:1"], "remove").pins![1].pie, undefined);
+  assert.deepEqual(setPies(edited, keys, "remove"), m);
 });

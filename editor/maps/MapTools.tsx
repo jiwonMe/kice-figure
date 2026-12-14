@@ -1,6 +1,8 @@
 import { removeDetail, zoomDetail } from '../../src/maps/world-enlargement'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { showReadouts } from '../../src/maps/pin-readout'
+import { setPies } from '../../src/maps/pie-edit'
+import { togglePies } from './PiePanel'
 import { divisionCountries } from '../../src/maps/division-index'
 import { branches, setLeader, junctionAction } from './RegionLeaders'
 import { setBorders } from '../../src/maps/world-borders'
@@ -8,6 +10,7 @@ import { linkCards } from '../../src/maps/card-edit'
 import { ContextMenu } from 'radix-ui'
 import {
   ZoomIn,
+  ChartPie,
   Hash,
   GitFork,
   Columns3,
@@ -104,6 +107,7 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
   const world = s.m.type === 'worldMap' && !coordinateGrid(s.m) ? s.m : undefined
   const panel = world?.enlargements?.[s.detailMenu]
   const readouts = s.points.length > 0 && s.points.every((id) => s.byId.get(id)?.pin?.readout)
+  const pies = s.points.length > 0 && s.points.every((id) => s.byId.get(id)?.pin?.pie)
   function item(Icon: LucideIcon, title: string, fn: () => void, key?: string) {
     return (
       <ContextMenu.Item onSelect={fn}>
@@ -147,6 +151,10 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
                 () => s.edit(panel && s.points.length ? 'detail:' + s.detailMenu + ':' + id : id),
                 'Enter',
               )}
+            {!!s.points.length &&
+              item(ChartPie, pies ? '원그래프 제거' : '구성비 원그래프 추가', () => togglePies(s, pies))}
+            {pies &&
+              item(Scan, '원그래프 위치 정돈', () => s.change(setPies(s.m, s.points, 'fit', s.items), s.ids))}
             {!!s.points.length &&
               item(Hash, readouts ? '수치 상자 숨기기' : '수치 상자 표시', () =>
                 s.change(showReadouts(s.m, s.points, !readouts), s.ids),
