@@ -33,6 +33,8 @@ export type TableCell =
         | {
             text: string | number;
             justify?: boolean;
+            /** Preferred width of [[...]] answer boxes within this cell. */
+            blankWidth?: number;
             answerLine?: true | {inset?: number; dy?: number; strokeWidth?: number};
           }
         | {diagonal: TableDiagonal}

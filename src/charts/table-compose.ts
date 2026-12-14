@@ -1,3 +1,4 @@
+import {unformatCardText} from "../diagrams/card-text.js";
 import {diagonalText, readDiagonal} from "./table-diagonal.js";
 import {layoutColumns} from "./table.js";
 import type {TableMark, TableRow, TableCell, TableStyle} from "./table-types.js";
@@ -66,7 +67,7 @@ export function cellGrid(mark: TableMark) {
     fontSize: mark.fontSize,
     font: mark.font,
     fill: mark.fill,
-    lineHeight: mark.lineHeight,
+    lineHeight: mark.lineHeight ?? (mark.fontSize ?? 18) * 1.15,
     padding: mark.padding,
     dx: mark.dx,
     dy: mark.dy,
@@ -188,7 +189,10 @@ export function mergeCells(m: TableMark, cells: GridCell[]) {
   if (filled.length === 1 && filled[0].id !== top.id) {
     const value = objectCell(filled[0].cell);
     const target = objectCell(top.cell);
-    cell = "text" in value && "text" in target ? {...target, text: value.text} : value;
+    cell =
+      "text" in value && "text" in target
+        ? {...target, text: value.text, ...(value.blankWidth !== undefined && {blankWidth: value.blankWidth})}
+        : value;
   } else if (filled.length > 1) {
     const current = objectCell(top.cell);
     const text = filled.map((q) => cellValue(q.cell)).join("\n");
@@ -266,8 +270,8 @@ export function diagonalCells(m: TableMark, selection: GridCell[], direction: "d
       const {fraction, ...style} = spec;
       return {...style, diagonal: {top: fraction[0], bottom: fraction[1], direction}};
     }
-    const {text, justify, answerLine, ...style} = spec;
-    const content = String(text);
+    const {text, justify, answerLine, blankWidth, ...style} = spec;
+    const content = unformatCardText(String(text));
     const defaults = {top: "열", bottom: "행", direction};
     if (!content) return {...style, diagonal: defaults};
     if (content.includes(" \\ ")) return {...style, diagonal: readDiagonal(content, defaults)};
@@ -275,7 +279,7 @@ export function diagonalCells(m: TableMark, selection: GridCell[], direction: "d
     return {
       ...style,
       diagonal: {
-        top: index < 0 ? text : content.slice(0, index),
+        top: index < 0 ? (typeof text === "number" ? text : content) : content.slice(0, index),
         bottom: index < 0 ? "행" : content.slice(index + 1),
         direction,
       },
@@ -291,14 +295,15 @@ export function fractionCells(m: TableMark, selection: GridCell[], fraction: boo
       return fraction ? {...style, fraction: [diagonal.top, diagonal.bottom]} : cell;
     }
     if (fraction && "text" in spec) {
-      const {text, justify, answerLine, ...rest} = spec;
-      const slash = String(text).indexOf("/");
+      const {text, justify, answerLine, blankWidth, ...rest} = spec;
+      const content = unformatCardText(String(text));
+      const slash = content.indexOf("/");
       return {
         ...rest,
         fraction:
           slash < 0
-            ? [text === "" ? "분자" : text, "분모"]
-            : [String(text).slice(0, slash), String(text).slice(slash + 1)],
+            ? [typeof text === "number" ? text : content || "분자", "분모"]
+            : [content.slice(0, slash), content.slice(slash + 1)],
       };
     }
     if (fraction || "text" in spec) return cell;

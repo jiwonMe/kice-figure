@@ -205,3 +205,18 @@
   font-size: 12px;
   white-space: nowrap;
 }
+
+.table-host svg.cell-answer-grip {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  touch-action: none;
+}
+.cell-answer-grip [role='slider'] {
+  cursor: ew-resize;
+  pointer-events: all;
+  outline: none;
+}
+.cell-answer-grip [role='slider']:is(:hover, :focus-visible) rect:first-of-type {
+  fill: #0d99ff24;
+}

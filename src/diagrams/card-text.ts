@@ -1,6 +1,17 @@
 type Fragment = "blank" | "underline";
 const spans = /\[\[[^\]\n]*\]\]|__[^\n]+?__/gu;
 const words = (s: string) => s.match(/\s+|\S+/gu) ?? [];
+export function hasCardMarkup(text: string) {
+  return (text.includes("[[") || text.includes("__")) && text.search(spans) !== -1;
+}
+
+/** Paired cells have two plain fields. Drop only complete spans. */
+export function unformatCardText(text: string, kind?: Fragment) {
+  return text.replace(spans, (s) =>
+    !kind || (s.startsWith("[[") ? "blank" : "underline") === kind ? s.slice(2, -2) : s,
+  );
+}
+
 export function* cardTokens(line: string) {
   let i = 0;
   for (const match of line.matchAll(spans)) {
@@ -29,8 +40,14 @@ export function formatCardText(source: string, start: number, end: number, kind:
       remove = match[0].startsWith(left);
       break;
     }
+    // A selection can begin or end in the middle of an existing answer.
+    // Always include both of its delimiters to avoid orphaning one of them.
+    if (a < finish + 2 && b > match.index) {
+      a = Math.min(a, match.index);
+      b = Math.max(b, finish + 2);
+    }
   }
-  const selected = source.slice(a, b).replace(spans, (s) => s.slice(2, -2)) || placeholder;
+  const selected = unformatCardText(source.slice(a, b)) || placeholder;
   const data = remove
     ? selected
     : selected

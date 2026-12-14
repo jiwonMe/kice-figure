@@ -22,7 +22,8 @@ const tableCell = {
     object(
       {
         ...cellLayout,
-        text: cellText,
+        text: {...cellText, description: "문장 안의 [[(가)]]는 답란, __단서__는 밑줄이다. 줄바꿈으로 행을 나눈다."},
+        blankWidth: {...positive, description: "셀 안의 답란 너비. 글자와 셀 크기에 맞춰 조정한다."},
         justify: {type: "boolean", description: "마지막 줄을 제외한 문단의 어절 사이 간격을 셀 폭에 맞춘다."},
         answerLine: {oneOf: [{const: true}, object({inset: nonnegative, dy: number, strokeWidth: nonnegative})]},
       },

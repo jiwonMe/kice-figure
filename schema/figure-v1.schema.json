@@ -89659,7 +89659,13 @@
                             {
                               "type": "number"
                             }
-                          ]
+                          ],
+                          "description": "문장 안의 [[(가)]]는 답란, __단서__는 밑줄이다. 줄바꿈으로 행을 나눈다."
+                        },
+                        "blankWidth": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "description": "셀 안의 답란 너비. 글자와 셀 크기에 맞춰 조정한다."
                         },
                         "justify": {
                           "type": "boolean",

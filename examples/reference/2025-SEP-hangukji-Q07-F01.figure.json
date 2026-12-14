@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 770, "height": 318},
+  "description": "2025-SEP-hangukji-Q07-F01 · 북한의 자연환경 탐구 주제와 사례 지역 · 북쪽 지역과 주변국은 Natural Earth 1:10m, 남쪽은 2025년 1월 SGIS 경계를 사용한 개략도. 지점은 인쇄 도판에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "북한의 자연환경 탐구 자료지",
+      "x": 8.93,
+      "y": 9.21,
+      "width": 491.42,
+      "height": 292.72,
+      "binding": "plain",
+      "pages": 3,
+      "offset": 3.2,
+      "corner": 0,
+      "strokeWidth": 1.09,
+      "stroke": "#171717",
+      "pageFill": "#d7d7d7"
+    },
+    {
+      "type": "text",
+      "name": "〈북한의 자연환경〉",
+      "encode": {
+        "update": {
+          "x": {"value": 254.45},
+          "y": {"value": 31.7},
+          "text": {"value": "〈북한의 자연환경〉"},
+          "fontSize": {"value": 20.47},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "table",
+      "name": "지형과 기후 탐구 주제 · 사례 지역",
+      "x": 32.55,
+      "y": 45.54,
+      "columns": [{"width": 55.71}, {"width": 55.95}, {"width": 332.06}],
+      "rows": [
+        {
+          "height": 60.91,
+          "cells": [
+            {"text": "지형", "rowSpan": 2},
+            "탐구\n주제",
+            {"text": "산지의 형성", "fontSize": 20.42, "align": "left", "padding": 8.19, "dy": 0.45}
+          ]
+        },
+        {
+          "height": 60.63,
+          "cells": [
+            "사례\n지역",
+            {
+              "text": "한반도에서 가장 높은 산이 있는\n[[(가)]] 지역",
+              "fontSize": 20.54,
+              "align": "left",
+              "padding": 8.09,
+              "lineHeight": 28.4,
+              "blankWidth": 61.21,
+              "dy": -2.25,
+              "dx": -0.22
+            }
+          ]
+        },
+        {
+          "height": 60.67,
+          "cells": [
+            {"text": "기후", "rowSpan": 2},
+            "탐구\n주제",
+            {"text": "기후가 주민 생활에 미친 영향", "fontSize": 20.54, "align": "left", "padding": 8.19, "dy": 1.35, "dx": -0.28}
+          ]
+        },
+        {
+          "height": 60.39,
+          "cells": [
+            "사례\n지역",
+            {
+              "text": "한반도에서 기온의 연교차가 가장 큰\n[[(나)]] 지역",
+              "fontSize": 20.54,
+              "align": "left",
+              "padding": 7.53,
+              "lineHeight": 28.4,
+              "blankWidth": 61.21,
+              "dy": -2.03,
+              "dx": 0.5
+            }
+          ]
+        }
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0.98,
+      "fontSize": 20.24,
+      "padding": 3,
+      "fit": true,
+      "lineHeight": 23.69,
+      "dy": -0.45
+    },
+    {
+      "type": "koreaMap",
+      "name": "북한의 산지와 기후 탐구 지점",
+      "x": 531.47,
+      "y": 43.07,
+      "width": 230.87,
+      "height": 231.15,
+      "level": "province",
+      "view": {"east": 992606.32, "north": 2284380.88, "km": 646.92667, "rotation": 0.3396},
+      "strokeWidth": 0.76,
+      "stroke": "#111111",
+      "fontSize": 21.94,
+      "detail": 0.125,
+      "islandMinKm2": 3.3,
+      "frameWidth": 1.01,
+      "peninsula": {"border": "none", "neighbors": "adjacent"},
+      "boundaries": false,
+      "pins": [
+        {"lon": 126.964623, "lat": 41.779295, "label": "A", "fill": "#000000", "radius": 3.55, "dx": -0.12, "dy": -14.5},
+        {"lon": 128.06002, "lat": 42.034284, "label": "B", "fill": "#000000", "radius": 3.55, "dx": -0.13, "dy": -14.48},
+        {"lon": 130.348022, "lat": 42.317036, "label": "C", "fill": "#000000", "radius": 3.55, "dx": 0.68, "dy": 14.86}
+      ]
+    }
+  ]
+}

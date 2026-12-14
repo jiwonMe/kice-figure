@@ -1,3 +1,4 @@
+import { formatCardText } from '../../src/diagrams/card-text'
 import { formatSelection, nextOperand, type LabelStyle } from '../../src/print/label-format'
 import type { Alignment } from './LabelAlignment'
 import { LabelToolbar } from './LabelToolbar'
@@ -277,6 +278,11 @@ export function InlineText({
     !owner?.fill &&
     !owner?.font
   const mark = node(doc, id)
+  const inlineTools =
+    (mark.type === 'table' && path.includes('cells') && (path.at(-1) === 'text' || path.at(-2) === 'cells')) ||
+    (mark.type === 'examCard' && path.at(-1) === 'text') ||
+    (mark.type === 'examDialogue' && path.includes('turns') && path.at(-1) === 'text') ||
+    ((mark.type === 'worldMap' || mark.type === 'koreaMap') && path.at(-1) === 'label' && !!owner?.card)
   const nativeFace = mark.font === 'kice:gothic-native' || mark.encode?.update?.font?.value === 'kice:gothic-native'
   const print =
     !nativeFace &&
@@ -355,6 +361,16 @@ export function InlineText({
     if (move !== undefined) advance?.(move, applying)
   }
   const range = (input: HTMLTextAreaElement) => ({ start: input.selectionStart, end: input.selectionEnd })
+  function decorate(kind: 'blank' | 'underline') {
+    if (composing.current || !field.current) return
+    const input = field.current
+    const result = formatCardText(input.value, input.selectionStart, input.selectionEnd, kind)
+    input.value = result.text
+    change(result.text)
+    input.setSelectionRange(result.start, result.end)
+    warn('')
+    toggle(false)
+  }
   function format(k: LabelStyle) {
     if (composing.current || !field.current) return
     const input = field.current
@@ -384,6 +400,11 @@ export function InlineText({
     if (align && (e.metaKey || e.ctrlKey) && e.altKey && ['KeyL', 'KeyT', 'KeyR'].includes(e.code)) {
       e.preventDefault()
       changeAlign(e.code === 'KeyL' ? 'left' : e.code === 'KeyR' ? 'right' : 'center')
+      return
+    }
+    if (inlineTools && (e.metaKey || e.ctrlKey) && !e.altKey && e.code === 'KeyU') {
+      e.preventDefault()
+      decorate('underline')
       return
     }
     if (print && (e.metaKey || e.ctrlKey) && !e.altKey) {
@@ -485,6 +506,8 @@ export function InlineText({
       </div>
       <LabelToolbar
         typography={doc.typography}
+        decorate={inlineTools ? decorate : undefined}
+        table={mark.type === 'table'}
         {...{ host, field, value, math, print, format, put, finish, symbols, toggle, align, changeAlign }}
       />
       <div

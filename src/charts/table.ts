@@ -1,3 +1,4 @@
+import {drawTableText} from "./table-inline.js";
 import {drawDiagonal} from "./table-diagonal.js";
 import {bindText} from "../print/text-source.js";
 import {splitAccessPath, type Data, type EncodeEntry, type GroupMark, type Mark, type TextMark} from "vega";
@@ -73,7 +74,7 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
   for (const [r, row] of rows.entries()) {
     let c = 0;
     const {cells: contents, height: _height, ...rowStyle} = row;
-    for (const content of contents) {
+    for (const [index, content] of contents.entries()) {
       while (occupied[r].has(c)) c++;
       const cell = typeof content === "object" ? content : {text: content};
       const last = c + (cell.colSpan ?? 1),
@@ -98,7 +99,11 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
         left: c === 0,
         right: last === columns.length
       });
-      if ("justify" in cell && cell.justify) {
+      if ("text" in cell && drawTableText(answers, cells.at(-1)!, contents, index, mark.stroke, mark.strokeWidth)) {
+        const box = cells.at(-1)!;
+        box.text = "";
+        box.fit = false;
+      } else if ("justify" in cell && cell.justify) {
         const box = cells.at(-1)!;
         const {x,y,w,h,fontSize,font,lineHeight,padding,dx,dy} = box;
         const lines = String(cell.text).split("\n");

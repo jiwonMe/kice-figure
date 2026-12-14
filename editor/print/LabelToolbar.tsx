@@ -1,7 +1,7 @@
 import { LabelAlignment, type Alignment } from './LabelAlignment'
 import { createPortal } from 'react-dom'
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import { Check, Italic, Subscript, Superscript, X } from 'lucide-react'
+import { Check, Italic, Subscript, Superscript, X, Underline, TextSelect } from 'lucide-react'
 import type { LabelStyle } from '../../src/print/label-format'
 import type { TypographyPreset } from '../../src/types'
 import { PrintSample } from './PrintSample'
@@ -20,7 +20,9 @@ type Props = {
   typography?: TypographyPreset
   print: boolean
   math: boolean
+  table?: boolean
   format: (k: LabelStyle) => void
+  decorate?: (kind: 'blank' | 'underline') => void
   put: (s: string) => void
   finish: (save: boolean) => void
   align?: Alignment
@@ -36,6 +38,8 @@ export function LabelToolbar({
   typography,
   print,
   math,
+  table,
+  decorate,
   format,
   put,
   finish,
@@ -46,7 +50,9 @@ export function LabelToolbar({
 }: Props) {
   const toolbar = useRef<HTMLDivElement>(null)
   const [position, set] = useState({ left: 0, top: 0 })
-  const showSample = print && value.length <= 240 && value.trim() !== '' && (math || /[_^*]/.test(value))
+  const cellSample = !!decorate && (value.includes('[[') || value.includes('__'))
+  const showSample =
+    value.length <= 240 && value.trim() !== '' && (cellSample || (print && (math || /[_^*]/.test(value))))
   useLayoutEffect(() => {
     const bar = toolbar.current!,
       anchor = field.current!
@@ -94,11 +100,34 @@ export function LabelToolbar({
           ))}
         </div>
       )}
-      {showSample && !symbols && <PrintSample value={value} math={math} typography={typography} />}
+      {showSample && !symbols && (
+        <PrintSample value={value} math={math} typography={typography} cell={cellSample} table={table} />
+      )}
       <div className="format-actions">
         {align && (
           <>
             <LabelAlignment value={align} change={changeAlign} inline />
+            <i />
+          </>
+        )}
+        {decorate && (
+          <>
+            <button
+              type="button"
+              aria-label="선택한 글자 답란"
+              title="선택한 글자를 답란으로 · 다시 누르면 해제"
+              onClick={() => decorate('blank')}
+            >
+              <TextSelect />
+            </button>
+            <button
+              type="button"
+              aria-label="선택한 글자 밑줄"
+              title="밑줄 (⌘ / Ctrl U)"
+              onClick={() => decorate('underline')}
+            >
+              <Underline />
+            </button>
             <i />
           </>
         )}

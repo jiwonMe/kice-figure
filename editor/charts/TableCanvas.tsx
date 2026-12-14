@@ -16,6 +16,8 @@ import {
   FlipHorizontal2,
   Eraser,
   Check,
+  TextSelect,
+  Underline,
 } from 'lucide-react'
 import {
   DropdownMenu,
@@ -47,6 +49,13 @@ import {
 import { markPath, node, type Document, type Update } from '../model'
 import { InlineText, textOfLayer, type TextHit } from '../print/InlineText'
 import type { LabelMap } from '../print/text-bindings'
+import {
+  decorateCells,
+  hasCellDecoration,
+  sizeCellBlanks,
+  type CellDecoration,
+} from '../../src/charts/table-decoration'
+import { AnswerGrip } from './AnswerGrip'
 import { diagonalOf, diagonalHalf } from '../../src/charts/table-diagonal'
 import { FoldGlyph, DividerGrip, DiagonalGlyph, DiagonalTargets, diagonalEditor } from './DiagonalCell'
 import './table-canvas.css'
@@ -170,7 +179,7 @@ export function TableCanvas(props: Props) {
       const result = cellGrid(value)
       update([[markPath(id), value]])
       if (after) after(result)
-      focus()
+      if (!document.activeElement?.closest('.cell-answer-grip')) focus()
     } catch (error) {
       warn(error instanceof Error ? error.message : '표를 수정할 수 없습니다.')
     }
@@ -204,6 +213,9 @@ export function TableCanvas(props: Props) {
         },
       )
   }
+  function decorate(kind: CellDecoration) {
+    change(() => decorateCells(m, selected, kind))
+  }
   function paint(style: TableStyle) {
     change(() => styleCells(m, selected, style))
   }
@@ -225,6 +237,10 @@ export function TableCanvas(props: Props) {
       e.stopPropagation()
     }
     if (mod) {
+      if (e.code === 'KeyU' && !e.altKey && !paired(active)) {
+        stop()
+        decorate('underline')
+      }
       if (e.code === 'KeyA') {
         stop()
         choose(cells)
@@ -299,6 +315,7 @@ export function TableCanvas(props: Props) {
   const fraction = !!active && isFraction(active)
   const label = selected.length > 1 ? selected.length + '셀' : active?.id
   const cursor = site && active
+  const decorated = (kind: CellDecoration) => selected.every((c) => hasCellDecoration(c, kind))
   return (
     <>
       <div className="table-host" style={gridStyle}>
@@ -383,7 +400,9 @@ export function TableCanvas(props: Props) {
               aria-colspan={c.colSpan}
               aria-rowspan={c.rowSpan}
               style={cellStyle(c)}
-              title={c.id + ' · 더블클릭하여 입력 · Shift 범위 선택 · Ctrl/⌘ 추가 선택 · 우클릭으로 표 편집'}
+              title={
+                c.id + ' · 더블클릭으로 입력·답란·밑줄 · Shift 범위 선택 · Ctrl/⌘ 추가 선택 · 우클릭으로 표 편집'
+              }
             >
               {typeof c.cell === 'object' && 'diagonal' in c.cell && <DiagonalTargets value={c.cell.diagonal} />}
             </div>
@@ -392,6 +411,14 @@ export function TableCanvas(props: Props) {
             <div className="table-pick" key={'pick-' + q.id} data-current={q === active} style={cellStyle(q)} />
           ))}
         </div>
+        {!editing && !pan && active && hasCellDecoration(active, 'blank') && (
+          <AnswerGrip
+            key={active.id}
+            cell={active}
+            z={z}
+            apply={(width) => change(() => sizeCellBlanks(m, selected, width))}
+          />
+        )}
         {!editing && !pan && diagonal && active && folded && (
           <DividerGrip key={active.id} cell={active} d={diagonal} z={z} apply={bend} />
         )}
@@ -624,6 +651,19 @@ export function TableCanvas(props: Props) {
               <DropdownMenuItem onSelect={() => begin(cursor)}>
                 <TextCursorInput />셀 입력<DropdownMenuShortcut>Enter</DropdownMenuShortcut>
               </DropdownMenuItem>
+              {!paired(cursor) && (
+                <>
+                  <DropdownMenuItem onSelect={() => decorate('blank')}>
+                    <TextSelect />
+                    {decorated('blank') ? '답란 해제' : '답란 만들기'}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => decorate('underline')}>
+                    <Underline />
+                    {decorated('underline') ? '밑줄 해제' : '밑줄 넣기'}
+                    <DropdownMenuShortcut>Ctrl U</DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                </>
+              )}
               <DropdownMenuItem onSelect={toggleDivider}>
                 <DiagonalGlyph up={up} />
                 {diagonal ? '대각선 해제' : '대각선 머리글'}

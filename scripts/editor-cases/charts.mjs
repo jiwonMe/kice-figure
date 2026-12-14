@@ -608,6 +608,92 @@ export default {
     assert.deepEqual(chart.series[1].values, [null, 300, null]);
     assert.deepEqual(chart.series[0].values, [null, 2, 20]);
   },
+  async tableAnswers({page, wait, get, drag, shot}) {
+    const b = await page.locator(".drawing>svg").boundingBox();
+    const btn = (name) => page.getByRole("button", {name, exact: true});
+    const cell = (name) => page.getByRole("gridcell", {name, exact: true});
+    const edit = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    const g = page.getByRole("slider", {name: "답란 너비"});
+    const rendered = page.locator(".drawing text");
+    const texts = async () => (await rendered.allTextContents()).join("");
+    const popup = async (name, menu) => {
+      await cell(name).click({button: "right", position: {x: 8, y: 7}});
+      await page.getByRole("menuitem", {name: menu, exact: true}).click();
+      await wait(245);
+    };
+    await page.keyboard.press("q");
+    await btn("3행 3열").click();
+    await page.mouse.move(b.x + 66, b.y + 66);
+    await page.mouse.down();
+    await page.mouse.move(b.x + 615, b.y + 330, {steps: 7});
+    await page.mouse.up();
+    await cell("A1").dblclick();
+    await edit.fill("높은 산이 있는\n(가) 지역");
+    const select = async (word) =>
+      edit.evaluate((el, word) => {
+        const idx = el.value.indexOf(word);
+        el.setSelectionRange(idx, idx + word.length);
+      }, word);
+    await select("(가)");
+    await btn("선택한 글자 답란").click();
+    assert.equal(await edit.inputValue(), "높은 산이 있는\n[[(가)]] 지역");
+    await select("높은 산");
+    await edit.press("Control+u");
+    await page.locator('[aria-label="셀 미리보기"] svg').waitFor();
+    const raw = "__높은 산__이 있는\n[[(가)]] 지역";
+    assert.equal(await edit.inputValue(), raw);
+    await shot("table-answer-edit");
+    await edit.press("Enter");
+    await wait(280);
+    await g.waitFor();
+    const text = await texts();
+    assert.ok(text.includes("(가)") && !text.includes("__") && !text.includes("[["), text);
+    const before = +(await g.getAttribute("aria-valuenow"));
+    await page.keyboard.down("Shift");
+    await drag(g, 11, 0);
+    await page.keyboard.up("Shift");
+    const wider = (await get()).rows[0].cells[0];
+    assert.equal(wider.text, raw);
+    assert.ok(wider.blankWidth > before && wider.blankWidth % 5 === 0);
+    await shot("table-answer");
+    await cell("A1").dblclick({position: {x: 12, y: 10}});
+    assert.equal(await edit.inputValue(), raw);
+    await select("(가)");
+    await page.keyboard.insertText("(나)");
+    await edit.press("Enter");
+    await wait();
+    assert((await texts()).includes("(나)"));
+    assert.equal((await get()).rows[0].cells[0].blankWidth, wider.blankWidth);
+    await g.press("Shift+ArrowRight");
+    await wait();
+    assert.ok(await g.evaluate((el) => document.activeElement === el));
+    await page.keyboard.press("ArrowLeft");
+    await wait();
+    assert.equal((await get()).rows[0].cells[0].blankWidth, wider.blankWidth + 4);
+    await g.press("Home");
+    await wait();
+    assert.equal((await get()).rows[0].cells[0].blankWidth, undefined);
+    await cell("B2").click();
+    await cell("C2").click({modifiers: ["Shift"]});
+    await popup("C2", "답란 만들기");
+    assert.deepEqual((await get()).rows[1].cells.slice(1), ["[[(가)]]", "[[(나)]]"]);
+    await drag(g, 12, 0);
+    const two = (await get()).rows[1].cells.slice(1);
+    assert.ok(two[0].blankWidth > 0 && two[0].blankWidth === two[1].blankWidth);
+    await popup("C2", "답란 해제");
+    assert.deepEqual(
+      (await get()).rows[1].cells.slice(1).map((c) => c.text ?? c),
+      ["(가)", "(나)"],
+    );
+    await page.keyboard.press("Control+z");
+    await wait(210);
+    assert.deepEqual((await get()).rows[1].cells.slice(1), two);
+    await popup("C2", "셀 병합");
+    await wait(220);
+    assert.equal((await get()).rows[1].cells[1].colSpan, 2);
+    assert.equal((await get()).rows[1].cells[1].text, "[[(가)]]\n[[(나)]]");
+    await shot("table-answers-merged");
+  },
   async diagonalHeader({page, wait, shot, get, drag, h}) {
     const box = await page.locator(".drawing>svg").boundingBox();
     const btn = (name) => page.getByRole("button", {name, exact: true});

@@ -127,7 +127,17 @@ export default {
       const b=await page.locator(".drawing text").filter({hasText:word}).first().boundingBox();
       await page.mouse.dblclick(b.x+b.width/2,b.y+b.height/2);
       const editor=page.getByRole("textbox",{name:"라벨 편집"});
-      await editor.fill(value);
+      await editor.fill(value.replace("[[(나)]]", "(나)"));
+      const blank = page.getByRole("button",{name:"선택한 글자 답란"});
+      if(value.includes("[[")) {
+        await editor.evaluate(el => {
+          const i=el.value.indexOf("(나)");
+          el.setSelectionRange(i,i+3);
+        });
+        await blank.click();
+        assert.equal(await editor.inputValue(),value);
+        await page.locator('[aria-label="본문 미리보기"] svg').waitFor();
+      } else assert.equal(await blank.count(),0);
       await editor.press("Enter");
       await editor.waitFor({state:"hidden"});
       await wait();
@@ -234,6 +244,16 @@ export default {
       await wait();
     }
     await editAt("입력", "항구가 있는 도시");
+    const label = await page.locator(".drawing text").filter({hasText:"항구"}).first().boundingBox();
+    await page.mouse.dblclick(label.x+label.width/2,label.y+label.height/2);
+    await edit.evaluate(el=>el.setSelectionRange(0,2));
+    await edit.press("Control+u");
+    assert.equal(await edit.inputValue(),"__항구__가 있는 도시");
+    await page.locator('[aria-label="본문 미리보기"] svg').waitFor();
+    await shot("card-inline");
+    await edit.press("Escape");
+    await edit.waitFor({state:"hidden"});
+    assert.equal((await get()).text, "항구가 있는 도시");
     await editAt(/^1$/, "3");
     assert.equal((await get()).badge, "3");
     const area = page.getByRole("textbox", {name: "설명 카드 본문"});

@@ -26,6 +26,8 @@ test("card text reflows by width, preserves intentional breaks and keeps answer 
   );
 });
 test("formatting a phrase toggles in place, wraps the underline, and preserves math subscripts", async () => {
+  assert.equal(formatCardText("앞 [[정답]] 뒤", 0, 5, "underline").text, "__앞 정답__ 뒤");
+  assert.equal(formatCardText("앞 [[정답]] 뒤", 5, 10, "underline").text, "앞 __정답 뒤__");
   const first = formatCardText("㉠ 사건 다음 x_1", 0, 4, "underline");
   assert.equal(first.text, "__㉠ 사건__ 다음 x_1");
   assert.equal(formatCardText(first.text, first.start, first.end, "underline").text, "㉠ 사건 다음 x_1");

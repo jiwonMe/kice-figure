@@ -46,7 +46,7 @@ function cardPointer(
   );
 }
 
-/** Shared rich line for standalone cards, map labels and dialogue turns. */
+/** Shared rich line for standalone cards, map labels, table cells and dialogue turns. */
 export function paintCardLine(
   p: DiagramPainter,
   row: CardLine,
@@ -56,7 +56,7 @@ export function paintCardLine(
   sw: number,
   ink: string,
   color?: string,
-  font: CardStyle["font"] = "kice:gothic",
+  font: string = "kice:gothic",
 ) {
   let u = x;
   let wasUnderlined = false;

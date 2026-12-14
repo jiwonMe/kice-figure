@@ -197,7 +197,8 @@
 }
 .math-sample {
   display: flex;
-  width: 260px;
+  width: auto;
+  min-width: min(260px, 100%);
   max-width: 100%;
   overflow: hidden;
   border-radius: 6px;
