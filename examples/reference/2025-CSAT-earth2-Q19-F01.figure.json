@@ -1,0 +1,201 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 693,
+    "height": 303
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "terrainProfile",
+      "x": 76,
+      "y": 9.0768,
+      "width": 609,
+      "height": 269.3232,
+      "ceiling": 3.54,
+      "name": "산을 넘는 공기",
+      "fontSize": 27,
+      "strokeWidth": 2.9,
+      "guideWidth": 1.18,
+      "shade": false,
+      "fill": "none",
+      "dotRadius": 4.2,
+      "wind": {
+        "direction": "left",
+        "divide": true,
+        "gap": 10.7,
+        "strokeWidth": 1.6,
+        "headSize": 14
+      },
+      "axis": {
+        "title": {
+          "text": "높\n이",
+          "dx": -54,
+          "dy": 24,
+          "fontSize": 25,
+          "leading": 24
+        },
+        "zero": {
+          "text": "0",
+          "dx": -12,
+          "dy": 0
+        }
+      },
+      "levels": [
+        {
+          "elevation": 1,
+          "reach": "last",
+          "label": {
+            "text": "*h*",
+            "dy": 0
+          }
+        },
+        {
+          "elevation": 2,
+          "reach": "last",
+          "label": {
+            "text": "2*h*",
+            "dy": 0
+          }
+        },
+        {
+          "elevation": 3,
+          "reach": "last",
+          "label": {
+            "text": "3*h*",
+            "dy": 0
+          }
+        }
+      ],
+      "points": [
+        {
+          "id": "C",
+          "at": 0.09014778,
+          "elevation": 0,
+          "label": {
+            "text": "C",
+            "dx": -7,
+            "dy": -18
+          },
+          "outgoing": {
+            "run": 0.4513,
+            "rise": 0.173
+          },
+          "arrows": [
+            {
+              "start": 0.0668,
+              "end": 0.2975,
+              "gap": 9.66
+            },
+            {
+              "start": 0.3989,
+              "end": 0.6006,
+              "gap": 9.59
+            },
+            {
+              "start": 0.6934,
+              "end": 0.8947,
+              "gap": 9.53
+            },
+            {
+              "start": 0.9763,
+              "end": 0.4304,
+              "endSite": "D",
+              "gap": 10.24
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "at": 0.3727422,
+          "elevation": 3,
+          "incoming": {
+            "run": 0.2944,
+            "rise": 0
+          },
+          "outgoing": {
+            "run": 0.4197,
+            "rise": 0
+          },
+          "arrows": [
+            {
+              "start": 0.5797,
+              "end": 0.8808,
+              "gap": 9.51
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "at": 0.56157635,
+          "elevation": 1,
+          "label": {
+            "text": "B",
+            "dx": 0,
+            "dy": 18
+          },
+          "incoming": {
+            "run": 0.4551,
+            "rise": 0
+          },
+          "outgoing": {
+            "run": 0.4856,
+            "rise": 0
+          },
+          "arrows": [
+            {
+              "start": 0.1433,
+              "end": 0.5977,
+              "gap": 10.12
+            },
+            {
+              "start": 0.7548,
+              "end": 0.0977,
+              "endSite": "E",
+              "gap": 9.49
+            }
+          ]
+        },
+        {
+          "id": "E",
+          "at": 0.7137931,
+          "elevation": 2.35,
+          "incoming": {
+            "run": 0.3949,
+            "rise": 0
+          },
+          "outgoing": {
+            "run": 0.3377,
+            "rise": 0
+          },
+          "arrows": [
+            {
+              "start": 0.2272,
+              "end": 0.5317,
+              "gap": 7.46
+            },
+            {
+              "start": 0.645,
+              "end": 0.9513,
+              "gap": 8.7
+            }
+          ]
+        },
+        {
+          "id": "A",
+          "at": 0.908867,
+          "elevation": 0,
+          "label": {
+            "text": "A",
+            "dx": 8,
+            "dy": -18
+          },
+          "incoming": {
+            "run": 0.4733,
+            "rise": 0.1951
+          }
+        }
+      ]
+    }
+  ]
+}

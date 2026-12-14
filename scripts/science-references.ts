@@ -20,6 +20,15 @@ export function scienceInventory(root:string) {
 // Select entire families from the source inventory. Deleting a fixture cannot
 // remove it from the regression run.
 function requiredType({code,sub,subject,id}:Entry,legacy:ReadonlySet<string>):ScienceMark | undefined {
+  if(code==="map"&&sub==="대기 연직 단면"&&[
+    "2023-CSAT-earth2-Q15-F01",
+    "2023-CSAT-earth2-Q15-F02",
+    "2025-CSAT-earth2-Q19-F01",
+    "2025-JUN-earth2-Q18-F01",
+    "2026-JUN-earth2-Q19-F01",
+    "2027-CSAT-earth2-Q06-F01",
+    "2027-CSAT-earth2-Q20-F01"
+  ].includes(id))return "terrainProfile";
   if(["2024-SEP-earth2-Q11-F01","2023-CSAT-earth2-Q04-F01","2023-JUN-earth2-Q10-F01","2025-JUN-earth2-Q13-F01"].includes(id))return "seismicMap";
   if(["2024-JUN-earth2-Q18-F01","2024-JUN-earth2-Q18-F02"].includes(id))return "seismicSection";
   if(id==="2027-JUN-earth2-Q20-F01")return "signalPlot";

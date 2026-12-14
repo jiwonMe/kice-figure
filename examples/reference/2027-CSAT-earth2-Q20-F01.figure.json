@@ -1,0 +1,163 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 555,
+    "height": 210
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "terrainProfile",
+      "x": 7.7,
+      "y": 34.982,
+      "width": 438.3,
+      "height": 151.488,
+      "ceiling": 1600,
+      "name": "산을 넘는 공기",
+      "fontSize": 27,
+      "strokeWidth": 1.27,
+      "guideWidth": 1.25,
+      "shade": false,
+      "fill": "#e5e5e5",
+      "dotRadius": 4.36,
+      "groundDash": [
+        5.6,
+        2.05
+      ],
+      "groundLabel": {
+        "text": "고도 0 m",
+        "dx": 49,
+        "dy": -1,
+        "fontSize": 24.2
+      },
+      "wind": {
+        "direction": "right",
+        "strokeWidth": 1.45,
+        "gap": 8,
+        "headSize": 11.8
+      },
+      "points": [
+        {
+          "id": "A",
+          "at": 0.06194387,
+          "elevation": 0,
+          "label": {
+            "text": "A",
+            "dx": 0,
+            "dy": -17.9
+          },
+          "outgoing": {
+            "run": 0.3541,
+            "rise": 0
+          },
+          "arrows": [
+            {
+              "start": 0.191,
+              "end": 0.8709,
+              "gap": 8.41
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "at": 0.28610541,
+          "elevation": 1000,
+          "label": {
+            "text": "B",
+            "dx": 0,
+            "dy": -18.1
+          },
+          "incoming": {
+            "run": 0.2809,
+            "rise": 0
+          },
+          "outgoing": {
+            "run": 0.2811,
+            "rise": 0
+          },
+          "measure": {
+            "kind": "drop",
+            "label": {
+              "text": "{고도} m",
+              "dx": 2,
+              "dy": 5
+            },
+            "square": true,
+            "strokeWidth": 1.06
+          },
+          "arrows": [
+            {
+              "start": 0.1922,
+              "end": 0.7757,
+              "gap": 8.7
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "at": 0.4945243,
+          "elevation": 418,
+          "label": {
+            "text": "C",
+            "dx": 0,
+            "dy": -19
+          },
+          "incoming": {
+            "run": 0.2988,
+            "rise": 0
+          },
+          "outgoing": {
+            "run": 0.2954,
+            "rise": 0
+          },
+          "arrows": [
+            {
+              "start": 0.1897,
+              "end": 0.8747,
+              "gap": 8.43
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "at": 0.71444216,
+          "elevation": 1498,
+          "label": {
+            "text": "D",
+            "dx": 0,
+            "dy": -18
+          },
+          "incoming": {
+            "run": 0.2724,
+            "rise": 0
+          },
+          "outgoing": {
+            "run": 0.2858,
+            "rise": 0
+          },
+          "arrows": [
+            {
+              "start": 0.085,
+              "end": 0.8049,
+              "gap": 8.73
+            }
+          ]
+        },
+        {
+          "id": "E",
+          "at": 0.92584987,
+          "elevation": 0,
+          "label": {
+            "text": "E",
+            "dx": 0,
+            "dy": -18
+          },
+          "incoming": {
+            "run": 0.308,
+            "rise": 0
+          }
+        }
+      ]
+    }
+  ]
+}

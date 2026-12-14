@@ -18,7 +18,7 @@ export const sections: [string, Kind[]][] = [
   ['물리학', ['trajectory', 'motionTrack', 'pendulum', 'apparatusScene', 'pulleyExperiment', 'scaleExperiment', 'soundExperiment', 'rayDiagram', 'opticalBench', 'fringePattern', 'wavefronts', 'statePath', 'circuit', 'railCircuit', 'chargedBodies', 'magneticMoments', 'fieldLines', 'inductionLoop', 'inclineTrack', 'fieldDiagram']],
   ['화학', ['molecule', 'electronShell', 'orbitalBoxes', 'pointCloud', 'energyLevels', 'spectrum', 'vesselSystem', 'beakers', 'glassware', 'manometer', 'crystalCell', 'latticeNetwork', 'particleScene']],
   ['생명과학', ['pedigree', 'nerveDiagram', 'chromosomeSet', 'divisionTree', 'readingStrip', 'locusTrack', 'sarcomere', 'cladogram']],
-  ['지구과학', ['isolineMap', 'seismicStations', 'seismicMap', 'seismicPair', 'seismicCandidates', 'seismicSection', 'pressureMap', 'sedimentSurface', 'dishPair', 'crackSample', 'rippleSample', 'sedimentBlock', 'strata', 'windField', 'oceanWave', 'orbitSystem', 'periodChart', 'tetrahedralNet', 'naturalSymbols']],
+  ['지구과학', ['isolineMap', 'flatProfile', 'terrainProfile', 'profileLevels', 'seismicStations', 'seismicMap', 'seismicPair', 'seismicCandidates', 'seismicSection', 'pressureMap', 'sedimentSurface', 'dishPair', 'crackSample', 'rippleSample', 'sedimentBlock', 'strata', 'windField', 'oceanWave', 'orbitSystem', 'periodChart', 'tetrahedralNet', 'naturalSymbols']],
   ['지도', ['worldMap', 'koreaMap', 'windMap', 'gridMap', 'emptyGridMap', 'terrainMap', 'emptyField', 'studyAreas', 'coordinateGrid', 'mapLegend']],
 ]
 

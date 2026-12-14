@@ -15,7 +15,7 @@ const common = lengths(
   "x y x2 y2 dx dy width height corner radius fontSize mathSize emptyLineHeight leading circle haloWidth strokeWidth headLength headWidth headSize bend gap",
 );
 const guides = "baseline extension lead";
-const dashes = lengths("dash guideDash breakDash ropeDash gridDash zeroDash");
+const dashes = lengths("dash guideDash groundDash breakDash ropeDash gridDash zeroDash");
 const units: Record<string, [number, number | undefined, Set<string>]> = {
   examDialogue: [18,1,lengths("turnGap indent firstIndent paddingX paddingY blankWidth blankGap")],
   examPaper: [20,1,lengths("pitch margin offset size ringInset")],
@@ -26,6 +26,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
   bitmapPlate: [18, 1.2, lengths("size offset halo")],
   drawingGuide: [18, 1.1, lengths(guides)],
   contourDrawing: [23, 1.1, lengths("spacing size phase length dashOffset")],
+  terrainProfile: [21, 1.15, lengths("dotRadius guideWidth")],
   seismicMap: [21,1.3,lengths("kmScale dotRadius frameWidth lineWidth paddingX paddingRight paddingY badgeRadius badgeX badgeY blankWidth tailWidth")],
   seismicSection: [21,1.15,lengths("kmScale stationX angleRadius depthOffset houseSize sourceSize")],
   gridMap: [20, 1, lengths("cellWidth cellHeight titleSize titleGap unitSize keySize keyX keyGap legendGap dotRadius targetRadius hatchSpacing gridWidth offset length spacing")],

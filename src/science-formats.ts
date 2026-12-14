@@ -12,6 +12,7 @@ export const scienceFormats = {
   sedimentSurface: '퇴적 지표 관찰',
   inclineTrack: '빗면과 도르래',
   drawingGuide: '화살표·치수와 각도',
+  terrainProfile: '지형 단면과 바람',
   seismicMap: '진앙 관측도',
   seismicSection: '진원 단면',
   gridMap: '격자 지도',

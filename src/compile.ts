@@ -16,6 +16,7 @@ import {columnChart} from "./charts/column.js";
 import {inclineTrack} from "./physics/mechanics/incline.js";
 import {drawingGuide} from "./drawing/guide.js";
 import {indexTextOwners, collectTextSources, type TextSources} from "./print/text-source.js";
+import {terrainProfile} from "./earth/profile/render.js";
 import {seismicMap} from "./earth/seismic/render.js";
 import {seismicSection} from "./earth/seismic/section.js";
 import {gridMap} from "./maps/grid/render.js";
@@ -367,6 +368,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(naturalSymbols(mark), mark);
     } else if (mark.type === "glassware") {
       emit(glassware(mark), mark);
+    } else if (mark.type === "terrainProfile") {
+      emit(terrainProfile(mark),mark);
     } else if (mark.type === "seismicMap") {
       emit(seismicMap(mark),mark);
     } else if (mark.type === "seismicSection") {

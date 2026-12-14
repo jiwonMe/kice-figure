@@ -1,0 +1,115 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 471,
+    "height": 225
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "terrainProfile",
+      "x": 9.5,
+      "y": 31.0192,
+      "width": 450.86,
+      "height": 178.4808,
+      "ceiling": 2.16,
+      "name": "산을 넘는 공기",
+      "fontSize": 27,
+      "strokeWidth": 1,
+      "guideWidth": 0.96,
+      "shade": true,
+      "fill": "#d7d7d7",
+      "dotRadius": 4.5,
+      "wind": {
+        "direction": "right",
+        "strokeWidth": 1,
+        "gap": 14.3,
+        "headSize": 10.8
+      },
+      "points": [
+        {
+          "id": "A",
+          "at": 0.15681143,
+          "elevation": 0,
+          "label": {
+            "text": "A",
+            "dx": 0,
+            "dy": -19
+          },
+          "outgoing": {
+            "run": 0.5099,
+            "rise": 0.1308
+          },
+          "arrows": [
+            {
+              "start": 0.2413,
+              "end": 0.8892,
+              "gap": 15.24
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "at": 0.60440048,
+          "elevation": 2,
+          "label": {
+            "text": "B",
+            "dx": 0,
+            "dy": -19
+          },
+          "incoming": {
+            "run": 0.3002,
+            "rise": 0
+          },
+          "outgoing": {
+            "run": 0.4427,
+            "rise": 0
+          },
+          "arrows": [
+            {
+              "start": 0.2078,
+              "end": 0.7499,
+              "gap": 14.86
+            }
+          ],
+          "measure": {
+            "kind": "dimension",
+            "label": {
+              "text": "2*h*",
+              "dx": 0,
+              "dy": 0
+            }
+          }
+        },
+        {
+          "id": "C",
+          "at": 0.84593887,
+          "elevation": 1,
+          "label": {
+            "text": "C",
+            "dx": 0,
+            "dy": -19
+          },
+          "incoming": {
+            "run": 0.3474,
+            "rise": 0
+          },
+          "arrows": [],
+          "measure": {
+            "kind": "dimension",
+            "label": {
+              "text": "*h*",
+              "dx": 0,
+              "dy": 0
+            }
+          }
+        },
+        {
+          "id": "D",
+          "at": 1,
+          "elevation": 1
+        }
+      ]
+    }
+  ]
+}

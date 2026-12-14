@@ -1,0 +1,142 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 456,
+    "height": 240
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "terrainProfile",
+      "x": 104.26,
+      "y": 14.46004,
+      "width": 342.74,
+      "height": 179.91996,
+      "ceiling": 1.333333,
+      "name": "산을 넘는 공기",
+      "fontSize": 28,
+      "strokeWidth": 1,
+      "guideWidth": 0.96,
+      "shade": true,
+      "fill": "#d4d4d4",
+      "dotRadius": 3.1,
+      "wind": {
+        "direction": "right",
+        "strokeWidth": 1,
+        "gap": 8.3,
+        "headSize": 11.6
+      },
+      "axis": {
+        "title": {
+          "text": "고\n도\n(km)",
+          "dx": -65,
+          "dy": 35.8,
+          "fontSize": 28,
+          "leading": 25.6
+        }
+      },
+      "levels": [
+        {
+          "site": "H",
+          "label": {
+            "text": "H",
+            "dx": -15.35,
+            "dy": 0.7
+          }
+        },
+        {
+          "elevation": 0.352,
+          "label": {
+            "text": "h_{A}",
+            "dx": -17,
+            "dy": -2,
+            "fontSize": 26.4
+          },
+          "dash": [
+            5,
+            2.2
+          ]
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "at": 0.09260664,
+          "elevation": 0,
+          "label": {
+            "text": "A",
+            "dx": 0,
+            "dy": -22.3
+          },
+          "note": {
+            "text": "(T_{A}, t_{A})",
+            "dx": 6,
+            "dy": 17.9,
+            "fontSize": 28.1
+          },
+          "outgoing": {
+            "run": 0.4361,
+            "rise": 0
+          },
+          "arrows": [
+            {
+              "start": 0.4603,
+              "end": 0.8931,
+              "endSite": "U",
+              "gap": 8.49
+            }
+          ]
+        },
+        {
+          "id": "U",
+          "at": 0.32310206,
+          "elevation": 0.47365,
+          "incoming": {
+            "run": 0.3879,
+            "rise": 0.8779
+          },
+          "outgoing": {
+            "run": 0.20254,
+            "rise": 0.30649
+          },
+          "arrows": []
+        },
+        {
+          "id": "H",
+          "at": 0.49524421,
+          "elevation": 1,
+          "incoming": {
+            "run": 0.37916,
+            "rise": 0
+          },
+          "outgoing": {
+            "run": 0.3764,
+            "rise": 0
+          },
+          "arrows": [
+            {
+              "start": 0.0596,
+              "end": 0.7983,
+              "gap": 8.7
+            }
+          ]
+        },
+        {
+          "id": "A′",
+          "at": 0.86286981,
+          "elevation": 0,
+          "incoming": {
+            "run": 0.4352,
+            "rise": 0
+          },
+          "note": {
+            "text": "(T′_{A}, t′_{A})",
+            "dx": 0,
+            "dy": 17.9,
+            "fontSize": 26.5
+          }
+        }
+      ]
+    }
+  ]
+}

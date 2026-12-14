@@ -1,0 +1,267 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 387,
+    "height": 240
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "isolineMap",
+      "x": 11.25,
+      "y": 13.35,
+      "width": 366.75,
+      "height": 215,
+      "frameWidth": 1.32,
+      "strokeWidth": 1.5,
+      "fontSize": 26,
+      "lines": [
+        {
+          "id": "p1",
+          "smooth": false,
+          "labels": [],
+          "knots": [
+            {
+              "x": 0,
+              "y": 24.6,
+              "out": {
+                "x": 132,
+                "y": 3
+              }
+            },
+            {
+              "x": 186.25,
+              "y": 106.65,
+              "in": {
+                "x": -33.5,
+                "y": 1.37
+              },
+              "out": {
+                "x": 12.9,
+                "y": -11.3
+              }
+            },
+            {
+              "x": 366.75,
+              "y": 24.55,
+              "in": {
+                "x": -126.38,
+                "y": -1.49
+              }
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "smooth": false,
+          "labels": [],
+          "knots": [
+            {
+              "x": 0,
+              "y": 85.8,
+              "out": {
+                "x": 105,
+                "y": 1
+              }
+            },
+            {
+              "x": 186.25,
+              "y": 172.65,
+              "in": {
+                "x": -57,
+                "y": 0.82
+              },
+              "out": {
+                "x": 58.84,
+                "y": 1.16
+              }
+            },
+            {
+              "x": 366.75,
+              "y": 86.15,
+              "in": {
+                "x": -101.13,
+                "y": 1.83
+              }
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "smooth": false,
+          "labels": [],
+          "knots": [
+            {
+              "x": 0,
+              "y": 144.6,
+              "out": {
+                "x": 69,
+                "y": 0
+              }
+            },
+            {
+              "x": 186.25,
+              "y": 213,
+              "in": {
+                "x": -42,
+                "y": 20
+              },
+              "out": {
+                "x": 43,
+                "y": 21
+              }
+            },
+            {
+              "x": 366.75,
+              "y": 144.45,
+              "in": {
+                "x": -61,
+                "y": 1.71
+              }
+            }
+          ]
+        }
+      ],
+      "stations": [
+        {
+          "id": "A",
+          "position": {
+            "x": 246.5,
+            "y": 111.3
+          },
+          "radius": 4.36,
+          "label": {
+            "text": "A",
+            "dx": 14.3,
+            "dy": -1.2
+          }
+        },
+        {
+          "id": "B",
+          "position": {
+            "x": 309.8,
+            "y": 111.3
+          },
+          "radius": 4.36,
+          "label": {
+            "text": "B",
+            "dx": 15,
+            "dy": -1.2
+          }
+        }
+      ]
+    },
+    {
+      "type": "terrainProfile",
+      "x": 11.9,
+      "y": 36.68,
+      "width": 343.1,
+      "height": 191,
+      "ceiling": 191,
+      "name": "산을 넘는 공기",
+      "fontSize": 27,
+      "strokeWidth": 0,
+      "guideWidth": 0.96,
+      "shade": false,
+      "fill": "#b0b0b0",
+      "dotRadius": 4,
+      "ground": false,
+      "points": [
+        {
+          "id": "A",
+          "at": 0,
+          "elevation": 0,
+          "outgoing": {
+            "run": 0.62,
+            "rise": 0.72
+          }
+        },
+        {
+          "id": "B",
+          "at": 0.09618187,
+          "elevation": 25.8,
+          "incoming": {
+            "run": 0.31,
+            "rise": 0.118
+          },
+          "outgoing": {
+            "run": 0.41,
+            "rise": 0.21
+          }
+        },
+        {
+          "id": "C",
+          "at": 0.34829496,
+          "elevation": 105.5,
+          "incoming": {
+            "run": 0.32,
+            "rise": 0.08
+          },
+          "outgoing": {
+            "run": 0.41,
+            "rise": 0.064
+          }
+        },
+        {
+          "id": "D",
+          "at": 0.51734188,
+          "elevation": 154.7,
+          "incoming": {
+            "run": 0.396,
+            "rise": 0
+          },
+          "outgoing": {
+            "run": 0.3,
+            "rise": 0
+          }
+        },
+        {
+          "id": "E",
+          "at": 0.74060041,
+          "elevation": 90.3,
+          "incoming": {
+            "run": 0.428,
+            "rise": 0.072
+          },
+          "outgoing": {
+            "run": 0.25,
+            "rise": 0.041
+          }
+        },
+        {
+          "id": "F",
+          "at": 1,
+          "elevation": 0,
+          "incoming": {
+            "run": 0.33,
+            "rise": 0.53
+          }
+        }
+      ]
+    },
+    {
+      "type": "symbolLegend",
+      "x": 279.4,
+      "y": 210.65,
+      "fontSize": 23.3,
+      "separator": "",
+      "leading": 25,
+      "indent": 26,
+      "strokeWidth": 1.4,
+      "entries": [
+        {
+          "id": "line",
+          "symbol": "line",
+          "text": "등압선",
+          "size": 33
+        }
+      ],
+      "frame": {
+        "paddingX": 10,
+        "paddingY": 5.7,
+        "strokeWidth": 1.2,
+        "fill": "white"
+      }
+    }
+  ]
+}

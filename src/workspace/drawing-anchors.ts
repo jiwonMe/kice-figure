@@ -1,3 +1,4 @@
+import {sitePoint} from "../earth/profile/geometry.js";
 import {study,candidates,rim,section} from "../earth/seismic/geometry.js";
 import {gridLayout} from "../maps/grid/layout.js";
 import {fieldLayout} from "../earth/isoline/layout.js";
@@ -62,6 +63,10 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       }
       if (vertical) point(vertical.tip, "수직선 끝");
       if (arc) point(arc.mid, "원호 중점");
+      break;
+    }
+    case "terrainProfile": {
+      m.points.forEach((q,i)=>point(sitePoint(m,i),q.id+" 지점","site:"+q.id));
       break;
     }
     case "seismicMap": {

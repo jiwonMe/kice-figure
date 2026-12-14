@@ -153,6 +153,7 @@ const icons: Record<string, LucideIcon> = {
   examDialogue: MessagesSquare,
   mathDiagram: DraftingCompass,
   radarChart: Radar,
+  terrainProfile: Mountain,
   seismicMap: Radio,
   seismicSection: Triangle,
   gridMap: LayoutGrid,

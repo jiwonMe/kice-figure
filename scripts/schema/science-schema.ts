@@ -15,6 +15,7 @@ import {numberLine} from "./charts/number-line-schema.js";
 import {columnChart} from "./charts/column-schema.js";
 import {inclineTrack} from "./physics/mechanics/incline-schema.js";
 import {drawingGuide} from "./drawing/guide-schema.js";
+import {terrainProfile} from "./earth/profile-schema.js";
 import {seismicMap,seismicSection} from "./earth/seismic-schema.js";
 import {gridMap} from "./maps/grid-schema.js";
 import {isolineMap} from "./earth/isoline-schema.js";
@@ -108,6 +109,7 @@ const pedigree = object(
 );
 
 export const scienceDefinitions = {
+  terrainProfile,
   seismicMap,
   seismicSection,
   columnChart,
