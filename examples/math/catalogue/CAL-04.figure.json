@@ -12,7 +12,7 @@
       "x": 0,
       "y": 0,
       "width": 709,
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=3, yMin=-1, yMax=5, originLabel=\"\"\n# drag Q: slope\n# slider slope: 1.45, 2.22, 0.01\n# slope: 직선의 기울기\n@let: slope = 2\nf: Function(\"x^2\", xMin=-0.5, xMax=2.3)\ng: Function(\"${slope}*x\", xMin=-0.5, xMax=2.3)\nQ: Intersect(f, g, index=1)\n---annotations---\nfr: FillRegion(seedX=${slope/2}, seedY=${3*slope^2/8}, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternAngle=135, patternSpacing=5)\nt1: Text(x=1.05, y=4.4, text=\"$y=x^2$\", isLatex=true)\nt2: Text(x=2.7, y=${1.7*slope}, text=\"$y=${slope}x$\", isLatex=true)\nann_Q: Annotation(Q, visible=true, pointSize=0)\norg: Text(x=-0.29, y=0.49, text=\"$\\mathrm{O}$\", fontSize=13, isLatex=true)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=3, yMin=-1, yMax=5, originLabel=\"\"\n# drag Q: slope\n# slider slope: 1.45, 2.22, 0.005\n# slope: 직선의 기울기\n@let: slope = 2\nf: Function(\"x^2\", xMin=-0.5, xMax=2.3)\ng: Function(\"${slope}*x\", xMin=-0.5, xMax=2.3)\nQ: Intersect(f, g, index=1)\n---annotations---\nfr: FillRegion(seedX=${slope/2}, seedY=${3*slope^2/8}, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternAngle=135, patternSpacing=5)\nt1: Text(x=1.05, y=4.4, text=\"$y=x^2$\", isLatex=true)\nt2: Text(x=2.64, y=${1.66*slope}, fontSize=14, text=\"$y=${slope}x$\", isLatex=true)\nann_Q: Annotation(Q, visible=true, pointSize=0)\norg: Text(x=-0.29, y=0.49, text=\"$\\mathrm{O}$\", fontSize=13, isLatex=true)"
     }
   ]
 }

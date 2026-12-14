@@ -211,17 +211,36 @@ test("a symbolic path position can be preserved while changing the circle or its
   const b = view(a.solve(["P"], {x: 8, y: -11}, "C").dsl);
   for (const k of ["P", "C"]) delta(a.points[k], b.points[k], 8, -11);
   assert.equal(b.dsl.replace(/^C: .*$/m, "C: FreePoint(1,1)"), a.dsl);
-  const level = view(exam("2024-SEP-math_common-Q04"));
-  const fixed = studyPoint(level.m, "T", level.inspection.frame!)!;
+  const staticHeight = view(
+    source('g: Function("2", xMin=1, xMax=3)\nF: PointOnPath(g,t=0)\nT: Projection(F onto Axis(y))'),
+  );
+  const fixed = studyPoint(staticHeight.m, "T", staticHeight.inspection.frame!)!;
   assert(fixed.fixed);
   assert.deepEqual(
     fixed.constants?.map((item) => item.text),
     ["2"],
   );
-  const linked = view(connectConstant(level.dsl, fixed.constants![0]));
-  const higher = view(linked.solve(["T"], {x: 18, y: -13}).dsl);
-  for (const k of ["T", "F"]) delta(level.points[k], higher.points[k], 0, -13);
-  delta(level.points.E, higher.points.E, 0, 0);
+  const joined = view(connectConstant(staticHeight.dsl, fixed.constants![0]));
+  const higher = view(joined.solve(["T"], {x: 18, y: -13}).dsl);
+  for (const k of ["T", "F"]) delta(staticHeight.points[k], higher.points[k], 0, -13);
+});
+
+test("the endpoints of piecewise branches keep their intervals, heights and tick labels", () => {
+  const level = view(exam("2024-SEP-math_common-Q04"));
+  const rank = (id: string) => studyPoint(level.m, id, level.inspection.frame!)!.drives[0].inputs.map((v) => v.field);
+  assert.deepEqual(rank("T"), ["cap"]);
+  assert.deepEqual(rank("A"), ["span", "mid"]);
+  assert.deepEqual(rank("F"), ["stretch", "cap"]);
+  const raised = view(level.solve(["T"], {x: 18, y: -13}).dsl);
+  for (const k of ["T", "F"]) delta(level.points[k], raised.points[k], 0, -13, 0.55);
+  delta(level.points.E, raised.points.E, 0, 0);
+  const left = view(level.solve(["B"], {x: -17, y: 12}).dsl);
+  near(left.world("B").x, left.world("A").x);
+  near(left.world("B").y, left.world("C").y);
+  assert(left.world("B").x < -2 && left.world("B").y < -2);
+  near(left.world("A").y, 1);
+  near(left.world("C").x, 0);
+  assert.match(left.dsl, /tick6: Text\(.*text="\$-\$\{depth\}\$"/);
 });
 
 test("the angular control keeps its geometric locus and rejects an ineffective centre", () => {
@@ -340,15 +359,37 @@ test("solver probes distinguish true motion from values that cancel in construct
   const noBranch = view(source('f: Function("x^2-1",xMin=-3,xMax=3)\nQ: Intersect(Axis(x),f,index=1)'));
   assert(pointMotions(readSource(noBranch.dsl)).get("Q")!.fixed);
   assert.throws(() => noBranch.solve(["Q"], {x: 10, y: 18}));
+  // Changing an interval alone cannot move the common point of f
+  // and the axis if the value of f(0) is fixed.
+  const invariant = view(exam("2023-SEP-math_calc-Q29"));
+  assert(studyPoint(invariant.m, "I", invariant.inspection.frame!)!.fixed);
+});
+
+test("P and Q can re-anchor the log pair and R keeps the centroid on y=2x", () => {
   const exact = view(exam("2027-CSAT-math_common-Q14"));
-  for (const id of ["P", "Q"]) assert(studyPoint(exact.m, id, exact.inspection.frame!)!.fixed);
-  const active = studyPoint(exact.m, "R", exact.inspection.frame!)!;
-  assert(!active.fixed);
-  const r = view(exact.solve(["R"], {x: 5, y: -10}).dsl);
-  assert.match(r.dsl, /@solve: a = root\(1.01, 2;/);
-  assert.notEqual(r.dsl, exact.dsl);
-  for (const id of ["P", "Q"]) delta(exact.points[id], r.points[id], 0, 0, 0.00001);
-  assert.equal(r.dsl.replace(/^@let: q = .*$/m, "@let: q = -1"), exact.dsl);
+  near(exact.world("Q").x, -1);
+  near(exact.world("P").x, 5);
+  near(exact.world("R").x, 1.5);
+  near(exact.world("R").y, 8);
+  const sum = (v: ReturnType<typeof view>) => ["P", "Q", "R"].reduce((a, k) => a + v.world(k).y - 2 * v.world(k).x, 0);
+  for (const [id, changes, dx, dy] of [
+    ["P", ["px", "py"], 7, -6],
+    ["Q", ["qx", "qy"], -6, -6],
+    ["R", ["r"], 5, -10],
+  ] as const) {
+    const active = studyPoint(exact.m, id, exact.inspection.frame!)!;
+    assert.deepEqual(
+      active.drives[0].inputs.map((v) => v.field),
+      changes,
+    );
+    const after = view(exact.solve([id], {x: dx, y: dy}).dsl);
+    assert.match(after.dsl, /@solve: a = root\(1.01, 2;/);
+    assert.notEqual(after.dsl, exact.dsl);
+    near(sum(after), 0);
+    const strip = (t: string) => t.replace(new RegExp("^@let: (" + changes.join("|") + ") = .*$", "gm"), "");
+    assert.equal(strip(after.dsl), strip(exact.dsl));
+    for (const k of ["P", "Q"]) if (k !== id) delta(exact.points[k], after.points[k], 0, 0, 0.0001);
+  }
 });
 
 test("exact angles, dependent input chains and roots remain formulas; only independent variables change", () => {
@@ -378,6 +419,12 @@ test("exact angles, dependent input chains and roots remain formulas; only indep
   const nextExam = sample.solve(["P"], {x: -10, y: 77});
   assert.equal(nextExam.dsl.replace(/^@let: a = [\d.]+/m, "@let: a = 2"), sample.dsl);
   assert.notEqual(nextExam.dsl, sample.dsl);
+  const right = view(sample.solve(["R"], {x: 18, y: 2}).dsl);
+  near(right.world("R").y, 0);
+  assert(right.world("R").x > 2);
+  assert.equal(right.dsl.replace(/^@let: b = [\d.]+/m, "@let: b = 2"), sample.dsl);
+  delta(sample.points.P, right.points.P, 0, 0);
+  near(right.world("Q").y, 1 - right.world("Q").x / right.world("R").x);
   const edge = view(exam("2027-SEP-math_calc-Q26"));
   const changed = view(edge.solve(["P"], {x: 10, y: 13}).dsl);
   assert.equal(changed.dsl.replace(/^@let: a = [\d.]+/m, "@let: a = 1"), edge.dsl);

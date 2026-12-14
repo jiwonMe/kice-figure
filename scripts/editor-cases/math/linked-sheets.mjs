@@ -2,6 +2,33 @@ import assert from "node:assert/strict";
 import {handles, position, moved} from "./points.mjs";
 
 export default {
+  async mathPaperBoundaries({page, get, drag, wait, shot}) {
+    const h = handles(page.locator(".mc-direct"));
+    for (const [src, id, peer, varName, dx, dy] of [
+      ["2028-SAMPLE-math_sample-Q17-F01", "R", "P", "b", 17, 0],
+      ["2024-SEP-math_common-Q04-F01", "T", "F", "cap", 0, -14],
+    ]) {
+      await page.goto("http://figure.test/?figure=" + src);
+      await h(id).waitFor();
+      const start = (await get()).dsl;
+      const pos = await position(h(id)),
+        other = await position(h(peer));
+      await h(id).click();
+      await wait(260);
+      await drag(h(id), dx, dy);
+      await wait(380);
+      await moved(h(id), pos, dx, dy);
+      await moved(h(peer), other, 0, dy);
+      const now = (await get()).dsl;
+      const strip = (t) => t.replace(new RegExp("^@let: " + varName + " = .*$", "m"), "");
+      assert.notEqual(now, start);
+      assert.equal(strip(start), strip(now));
+      await shot("math-paper-boundary-" + id);
+      await page.keyboard.press("ControlOrMeta+z");
+      await wait(280);
+      assert.equal((await get()).dsl, start);
+    }
+  },
   async mathCubicControls({page, get, shot, drag, wait}) {
     await page.goto("http://figure.test/?math=CAL-07");
     const direct = page.locator(".mc-direct"),

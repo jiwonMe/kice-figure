@@ -12,7 +12,7 @@
       "x": 0,
       "y": 0,
       "width": 709,
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=4, yMin=-1, yMax=5\n# drag A B: stop\n# slider stop: 0.9, 2.18, 0.01\n# stop: 적분 상한\n@let: stop = 2\nf: Function(\"x^2\", xMin=-1, xMax=2.2)\nA: FreePoint(${stop}, ${0})\nB: FreePoint(${stop}, ${stop^2+0.5})\ns: Segment(A -> B)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$${stop}$\", labelPosition=\"bottom\", pointSize=0)\nfr: FillRegion(seedX=${0.75*stop}, seedY=${stop^2/8}, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\")\nt1: Text(x=1, y=4, text=\"$y=x^2$\", isLatex=true, visible=true)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=4, yMin=-1, yMax=5\n# drag A B: stop\n# slider stop: 0.9, 2.18, 0.005\n# stop: 적분 상한\n@let: stop = 2\nf: Function(\"x^2\", xMin=-1, xMax=2.2)\nA: FreePoint(${stop}, ${0})\nB: FreePoint(${stop}, ${stop^2+0.5})\ns: Segment(A -> B)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$${stop}$\", labelPosition=\"bottom\", pointSize=0)\nfr: FillRegion(seedX=${0.75*stop}, seedY=${stop^2/8}, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\")\nt1: Text(x=1, y=4, text=\"$y=x^2$\", isLatex=true, visible=true)"
     }
   ]
 }

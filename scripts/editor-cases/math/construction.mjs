@@ -149,7 +149,7 @@ ad: Annotation(D, visible=true, pointSize=3)`;
     const direct = page.locator(".mc-direct"),
       h = handles(direct);
     await h("P").click();
-    await direct.locator('[data-mid="P"][data-motion="fixed"]').waitFor();
+    await direct.locator('[data-mid="P"][data-motion="linked"]').waitFor();
     const p = await position(h("P"));
     const q = await position(h("Q"));
     const original = (await get()).dsl;
@@ -160,9 +160,26 @@ ad: Annotation(D, visible=true, pointSize=3)`;
     await wait(420);
     const dsl = (await get()).dsl;
     assert.notEqual(dsl, original);
-    assert.equal(dsl.replace(/^@let: q = .*$/m, "@let: q = -1"), original);
+    assert.equal(dsl.replace(/^@let: r = .*$/m, "@let: r = 1.5"), original);
     await moved(h("P"), p, 0, 0, 0.1);
     await moved(h("Q"), q, 0, 0, 0.1);
+    for (const [id, vars, dx, dy] of [
+      ["P", "px|py", 6, -4],
+      ["Q", "qx|qy", -6, -4],
+    ]) {
+      const x = await position(h(id));
+      const prior = (await get()).dsl;
+      await h(id).click();
+      await wait(240);
+      await drag(h(id), dx, dy);
+      await wait(460);
+      await moved(h(id), x, dx, dy);
+      const change = (await get()).dsl;
+      const strip = (t) => t.replace(new RegExp("^@let: (" + vars + ") = .*$", "gm"), "");
+      assert.notEqual(prior, change);
+      assert.equal(strip(prior), strip(change));
+    }
+    await shot("math-logged-controls");
   },
   async mathFoot({page, drag, get, wait, shot}) {
     await page.goto("http://figure.test/?math=mathTriangle");

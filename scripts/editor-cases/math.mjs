@@ -123,7 +123,9 @@ export default {
     const x = async () => (await marker.boundingBox()).x;
     await wait(350);
     const before = await x();
+    await page.keyboard.down("Shift");
     await drag(quick.locator('.numeric-field[data-chip="a"] .num-handle'), -20, 0);
+    await page.keyboard.up("Shift");
     await wait(400);
     assert((await x()) < before - 4);
     await shot("math-exam-parameter");

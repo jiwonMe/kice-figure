@@ -43,7 +43,7 @@
       "code": "CAL-01",
       "title": "포물선과 x축 사이 넓이 (정적분 빗금)",
       "summary": "포물선과 축을 경계로 잡고 수직선까지의 정적분을 표시한다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=4, yMin=-1, yMax=5\n# drag A B: stop\n# slider stop: 0.9, 2.18, 0.01\n# stop: 적분 상한\n@let: stop = 2\nf: Function(\"x^2\", xMin=-1, xMax=2.2)\nA: FreePoint(${stop}, ${0})\nB: FreePoint(${stop}, ${stop^2+0.5})\ns: Segment(A -> B)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$${stop}$\", labelPosition=\"bottom\", pointSize=0)\nfr: FillRegion(seedX=${0.75*stop}, seedY=${stop^2/8}, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\")\nt1: Text(x=1, y=4, text=\"$y=x^2$\", isLatex=true, visible=true)",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=4, yMin=-1, yMax=5\n# drag A B: stop\n# slider stop: 0.9, 2.18, 0.005\n# stop: 적분 상한\n@let: stop = 2\nf: Function(\"x^2\", xMin=-1, xMax=2.2)\nA: FreePoint(${stop}, ${0})\nB: FreePoint(${stop}, ${stop^2+0.5})\ns: Segment(A -> B)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$${stop}$\", labelPosition=\"bottom\", pointSize=0)\nfr: FillRegion(seedX=${0.75*stop}, seedY=${stop^2/8}, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\")\nt1: Text(x=1, y=4, text=\"$y=x^2$\", isLatex=true, visible=true)",
       "interactive": true
     },
     {
@@ -64,7 +64,7 @@
       "code": "CAL-04",
       "title": "두 곡선 사이 넓이",
       "summary": "두 그래프 사이 닫힌 면에 시드를 두어 적분 구간을 구분한다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=3, yMin=-1, yMax=5, originLabel=\"\"\n# drag Q: slope\n# slider slope: 1.45, 2.22, 0.01\n# slope: 직선의 기울기\n@let: slope = 2\nf: Function(\"x^2\", xMin=-0.5, xMax=2.3)\ng: Function(\"${slope}*x\", xMin=-0.5, xMax=2.3)\nQ: Intersect(f, g, index=1)\n---annotations---\nfr: FillRegion(seedX=${slope/2}, seedY=${3*slope^2/8}, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternAngle=135, patternSpacing=5)\nt1: Text(x=1.05, y=4.4, text=\"$y=x^2$\", isLatex=true)\nt2: Text(x=2.7, y=${1.7*slope}, text=\"$y=${slope}x$\", isLatex=true)\nann_Q: Annotation(Q, visible=true, pointSize=0)\norg: Text(x=-0.29, y=0.49, text=\"$\\mathrm{O}$\", fontSize=13, isLatex=true)",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=3, yMin=-1, yMax=5, originLabel=\"\"\n# drag Q: slope\n# slider slope: 1.45, 2.22, 0.005\n# slope: 직선의 기울기\n@let: slope = 2\nf: Function(\"x^2\", xMin=-0.5, xMax=2.3)\ng: Function(\"${slope}*x\", xMin=-0.5, xMax=2.3)\nQ: Intersect(f, g, index=1)\n---annotations---\nfr: FillRegion(seedX=${slope/2}, seedY=${3*slope^2/8}, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternAngle=135, patternSpacing=5)\nt1: Text(x=1.05, y=4.4, text=\"$y=x^2$\", isLatex=true)\nt2: Text(x=2.64, y=${1.66*slope}, fontSize=14, text=\"$y=${slope}x$\", isLatex=true)\nann_Q: Annotation(Q, visible=true, pointSize=0)\norg: Text(x=-0.29, y=0.49, text=\"$\\mathrm{O}$\", fontSize=13, isLatex=true)",
       "interactive": true
     },
     {
@@ -98,7 +98,7 @@
       "code": "CAL-09",
       "title": "도함수의 부호와 극값의 위치",
       "summary": "도함수의 두 영점을 지나며 원함수의 극점으로 이어지는 수선을 그린다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3.3, y=-3.8, width=6.8, height=8.2\n@axes: xMin=-3, xMax=3, yMin=-3.3, yMax=3.8\n# drag A B: gap, lift\n# drag H K: gap\n# slider gap: 0.78, 1.32, 0.01\n# gap: 극점의 가로 반폭\n@let: gap = 1\n# slider lift: -0.5, 0.5, 0.01\n# lift: 함수의 세로 이동\n@let: lift = 0\nf: Function(\"x^3/3-${gap^2}*x+(${lift})\", xMin=-2.4, xMax=2.4)\nd: Function(\"x^2-${gap^2}\", xMin=-2.1, xMax=2.1)\nU: FreePoint(0, 0)\nV: FreePoint(1, 0)\nA: FuncParallelTangent(U -> V, f, index=0)\nB: FuncParallelTangent(U -> V, f, index=1)\nH: Projection(A onto U -> V)\nK: Projection(B onto U -> V)\nAH: Segment(A -> H)\nBK: Segment(B -> K)\n---annotations---\nann_U: Annotation(U, visible=false)\nann_V: Annotation(V, visible=false)\nann_AH: Annotation(AH, visible=true, lineDash=[4,4])\nann_BK: Annotation(BK, visible=true, lineDash=[4,4])\nt: Text(x=-1, y=3.3, text=\"$y=f'(x)$\", isLatex=true)\nl: Text(x=1.8, y=${-2+lift-1.65*max(0,gap^2-1)}, text=\"$y=f(x)$\", isLatex=true)",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3.3, y=-3.8, width=6.8, height=8.2\n@axes: xMin=-3, xMax=3, yMin=-3.3, yMax=3.8\n# drag A B: gap, lift\n# drag H K: gap\n# slider gap: 0.78, 1.32, 0.01\n# gap: 극점의 가로 반폭\n@let: gap = 1\n# slider lift: -0.5, 0.5, 0.01\n# lift: 함수의 세로 이동\n@let: lift = 0\nf: Function(\"x^3/3-${gap^2}*x+(${lift})\", xMin=-2.4, xMax=2.4)\nd: Function(\"x^2-${gap^2}\", xMin=-2.1, xMax=2.1)\nU: FreePoint(0, 0)\nV: FreePoint(1, 0)\nA: FuncParallelTangent(U -> V, f, index=0)\nB: FuncParallelTangent(U -> V, f, index=1)\nH: Projection(A onto U -> V)\nK: Projection(B onto U -> V)\nAH: Segment(A -> H)\nBK: Segment(B -> K)\n---annotations---\nann_U: Annotation(U, visible=false)\nann_V: Annotation(V, visible=false)\nann_AH: Annotation(AH, visible=true, lineDash=[4,4])\nann_BK: Annotation(BK, visible=true, lineDash=[4,4])\nt: Text(x=-1, y=3.3, text=\"$y=f'(x)$\", isLatex=true)\nl: Text(x=1.8, y=${max(-3.36,-2+lift-1.65*max(0,gap^2-1))}, text=\"$y=f(x)$\", isLatex=true)",
       "interactive": true
     },
     {

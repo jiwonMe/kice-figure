@@ -116,6 +116,13 @@ function ownFields(s: Source, q: Declaration, variables: ReturnType<typeof param
     case "PointOnPath": {
       const path = s.byId.get(p[0]);
       if (path?.kind === "Circle" && numeric(f.t)) return [{owner, field: "t", value: +f.t, circular: true}];
+      // A symbolic t=${0} or t=${1} fixes the endpoint to its branch.
+      // Its coordinates depend on both the interval limit and the
+      // formula, even when a constant function only names its height.
+      if (path && ["Function", "FunctionGraph"].includes(path.kind) && /^\$\{\s*[01]\s*\}$/.test(f.t)) {
+        const limit = path.fields[f.t.includes("1") ? "xMax" : "xMin"];
+        return variables([limit ?? "", ...path.positional]);
+      }
       // When two functions share a named endpoint, a point at t=0/1
       // typically owns the tangent or a fill boundary. Move that input,
       // so both branches continue to meet at the selected point.
