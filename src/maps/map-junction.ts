@@ -82,6 +82,13 @@ export function unjoinLeaders(m: MapObject, ids: string[]) {
     leaderHub: undefined,
   }));
 }
+export function junctionOwner(items: ReadonlyMap<string, MapItem>, id: string) {
+  const row = items.get(id)?.row;
+  const key = row && junctionKey(row);
+  if (!key) return;
+  for (const q of items.values()) if (junctionKey(q.row) === key && q.row.leaderHub?.label) return q;
+  return items.get(id);
+}
 export function oneJunction(items: ReadonlyMap<string, MapItem>, ids: string[]) {
   const first = ids.length && items.get(ids[0]);
   const key = first && junctionKey(first.row);

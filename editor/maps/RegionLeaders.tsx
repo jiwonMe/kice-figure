@@ -1,5 +1,11 @@
-import { joinLeaders, unjoinLeaders, canJoinLeaders, oneJunction } from '../../src/maps/map-junction'
-import { GitFork, MoveUpRight, CornerUpRight } from 'lucide-react'
+import {
+  junctionOwner,
+  joinLeaders,
+  unjoinLeaders,
+  canJoinLeaders,
+  oneJunction,
+} from '../../src/maps/map-junction'
+import { Type, GitFork, MoveUpRight, CornerUpRight } from 'lucide-react'
 import { Toggle } from './MapInputs'
 import { bareLeader, extent, leaderJoint } from '../../src/maps/map-leader'
 import { landings } from '../../src/maps/map-landings'
@@ -68,20 +74,40 @@ export function junctionAction(s: Studio) {
     run: () => {
       s.change(joinLeaders(m, items, ids))
       s.setTool('select')
-      s.notify('연결점을 끌어 옮기세요. Shift는 방향 고정, Alt는 한 갈래만 분리합니다.')
+      s.notify('연결점을 더블클릭해 공통 기호를 넣으세요. Shift는 방향 고정, Alt는 한 갈래만 분리합니다.')
     },
   }
 }
 export function JoinLeaders({ s }: { s: Studio }) {
   const action = junctionAction(s)
-  if (!action) return null
+  const owner = s.ids.length && oneJunction(s.byId, s.ids) ? junctionOwner(s.byId, s.ids[0]) : undefined
+  if (!action && !owner) return null
   return (
-    <div className="ms-row">
-      <button type="button" className="ms-field" onClick={action.run}>
-        <GitFork />
-        {action.title}
-      </button>
-    </div>
+    <>
+      {owner && (
+        <div className="ms-row">
+          <button
+            type="button"
+            className="ms-field"
+            onClick={() => {
+              s.setTool('select')
+              s.edit('hub:' + owner.id)
+            }}
+          >
+            <Type />
+            {owner.row.leaderHub?.label ? '공통 기호 편집' : '공통 기호 넣기'}
+          </button>
+        </div>
+      )}
+      {action && (
+        <div className="ms-row">
+          <button type="button" className="ms-field" onClick={action.run}>
+            <GitFork />
+            {action.title}
+          </button>
+        </div>
+      )}
+    </>
   )
 }
 

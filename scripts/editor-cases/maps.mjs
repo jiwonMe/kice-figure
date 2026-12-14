@@ -43,6 +43,54 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapJointLabel({page, shot, drag, get, wait, h}) {
+    await startMap(page);
+    await pickZone(page, "43");
+    await pickZone(page, "47", "Shift");
+    await choose(page, "기호 넣기");
+    await choose(page, "지시선 한곳에 모으기");
+    const joint = studio(page).locator('g[data-ms="leaderJoint"] circle').first();
+    await joint.waitFor();
+    await joint.dblclick({force: true});
+    const edit = page.getByRole("textbox", {name: "공통 기호 편집"});
+    await edit.fill("(가)");
+    await edit.press("Enter");
+    await wait(260);
+    const label = studio(page).locator('rect[data-ms="hubLabel"]');
+    assert.equal(await label.count(), 1);
+    await drag(label, -25, -18);
+    await wait(240);
+    await label.dblclick({force: true});
+    await edit.fill("(나)");
+    await edit.press("Enter");
+    await wait(200);
+    await shot("map-group-label");
+    await result(page);
+    const row = async () => (await get()).regions.find((r) => r.leaderHub?.label);
+    const owner = (await row()).leaderHub;
+    assert.equal(owner.label, "(나)");
+    assert(owner.dx < 0 && owner.dy < 0);
+    await drag(h("공통 연결점"), -35, 5);
+    const together = (await row()).leaderHub;
+    assert(together.x < owner.x);
+    assert.equal(together.dx, owner.dx);
+    const name = h("(나) 공통 기호");
+    await page.keyboard.down("Shift");
+    await drag(name, 18, 5);
+    await page.keyboard.up("Shift");
+    const after = (await row()).leaderHub;
+    assert(after.dx > together.dx);
+    assert.equal(after.dy, together.dy);
+    assert.equal(after.x, together.x);
+    await name.dblclick({force: true});
+    const inline = page.getByRole("textbox", {name: "라벨 편집"});
+    await inline.fill("(다)");
+    await inline.press("Enter");
+    await wait(250);
+    assert.equal((await row()).leaderHub.label, "(다)");
+    assert((await get()).regions.every((r) => r.label && r.label !== "(다)"));
+    await shot("map-group-inline");
+  },
   async mapJunction({page, shot, drag, get, wait, h}) {
     await startMap(page);
     await pickZone(page, "43");

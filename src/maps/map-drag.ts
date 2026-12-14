@@ -3,7 +3,7 @@ import {resizePinScale} from "./pin-scale.js";
 import {type MapObject} from "./map-places.js";
 import {groundPoint, mapRound, moveMap, roundDistance, type MapPoint} from "./map-edit.js";
 import {moveTip} from "./map-landings.js";
-import {bareLeader, leaderJoint} from "./map-leader.js";
+import {bareLeader, hubCaption, leaderJoint} from "./map-leader.js";
 import {moveDock} from "../diagrams/card-dock.js";
 import {mapCardLayout} from "./coordinate-label.js";
 import {rowsOf, fontOf} from "./map-edit.js";
@@ -17,6 +17,7 @@ export type MapPart =
   | "label"
   | "leaderTip"
   | "leaderJoint"
+  | "hubLabel"
   | "cardDock"
   | "cardWidth"
   | "cardBadge"
@@ -83,6 +84,17 @@ export function dragMap(
       row.leaderStyle !== "fork" && !row.leaderTips?.[0] ? a : undefined,
     );
     return changeLabels(m, [id], () => ({leaderTips}));
+  }
+  if (part === "hubLabel") {
+    const row = rowsOf(m).find((q) => q.id === id);
+    const caption = row && hubCaption(row, fontOf(m));
+    if (!caption || !row?.leaderHub) return m;
+    const hub: typeof row.leaderHub = {...row.leaderHub, dx: mapRound(caption.dx + dx), dy: mapRound(caption.dy + dy)};
+    if (alt) {
+      delete hub.dx;
+      delete hub.dy;
+    }
+    return changeLabels(m, [id], () => ({leaderHub: hub}));
   }
   if (part === "leaderJoint") {
     const row = rowsOf(m).find((q) => q.id === id);

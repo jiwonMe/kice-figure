@@ -81538,6 +81538,15 @@
                   },
                   "y": {
                     "type": "number"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
                   }
                 },
                 "required": [
@@ -82792,6 +82801,15 @@
                   },
                   "y": {
                     "type": "number"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
                   }
                 },
                 "required": [
@@ -83195,6 +83213,15 @@
                         "type": "number"
                       },
                       "y": {
+                        "type": "number"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "dx": {
+                        "type": "number"
+                      },
+                      "dy": {
                         "type": "number"
                       }
                     },

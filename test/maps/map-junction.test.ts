@@ -7,7 +7,14 @@ import {changeLabels, linkedLabels, mapItems, nudgeLabels} from "../../src/maps/
 import {rowsOf, moveMap} from "../../src/maps/map-edit.js";
 import {dragMap} from "../../src/maps/map-drag.js";
 import {scaleMap} from "../../src/maps/map-size.js";
-import {joinLeaders, junctionArms, uniqueJunctions, oneJunction, unjoinLeaders} from "../../src/maps/map-junction.js";
+import {
+  junctionOwner,
+  joinLeaders,
+  junctionArms,
+  uniqueJunctions,
+  oneJunction,
+  unjoinLeaders,
+} from "../../src/maps/map-junction.js";
 import {leaderSegments} from "../../src/maps/map-leader.js";
 const map: KoreaMapMark = {
   type: "koreaMap",
@@ -89,4 +96,30 @@ test("replacing one caption detaches only that region, and hidden regions, point
   const both = joinLeaders(world, places, ["250", "276"]);
   assert.deepEqual(linkedLabels(both, ["250"]), ["250", "276"]);
   assert.deepEqual(both.pins, world.pins);
+});
+
+test("shared captions move with the junction, can move independently and keep both former names", async () => {
+  const named = changeLabels(joined, [ids[1]], () => ({leaderHub: {...a, label: "(가)", dx: 8, dy: -15}}));
+  const first = rowsOf(named)[1];
+  assert.equal(first.label, rowsOf(joined)[1].label);
+  const point = (id: string, part: "leaderJoint" | "hubLabel") => ({part, id});
+  const moved = dragMap(named, point(ids[0], "leaderJoint"), {x: 0, y: 0}, {x: 21, y: 1}, ids, true);
+  const hub = rowsOf(moved)[1].leaderHub!;
+  assert.equal(hub.label, "(가)");
+  assert.equal(hub.dx, 8);
+  assert.equal(hub.x, Number((a.x + 21).toFixed(3)));
+  const shifted = dragMap(moved, point(ids[1], "hubLabel"), {x: 0, y: 0}, {x: 7, y: 24}, ids, true);
+  assert.deepEqual(rowsOf(shifted)[1].leaderHub, {...hub, dy: 9});
+  const reset = dragMap(shifted, point(ids[1], "hubLabel"), {x: 0, y: 0}, {x: -13, y: 7}, ids, false, true);
+  assert.deepEqual(rowsOf(reset)[1].leaderHub, {x: hub.x, y: hub.y, label: "(가)"});
+  const large = rowsOf(scaleMap(shifted, 2))[1].leaderHub!;
+  assert.deepEqual([large.dx, large.dy, large.label], [16, 18, "(가)"]);
+  const items = mapItems(named, koreaPaths(joined));
+  const chosen = junctionOwner(new Map(items.map((q) => [q.id, q])), ids[0]);
+  assert.equal(chosen?.id, ids[1]);
+  const svg = await renderSVG(
+    compileFigure(assertFigureSchema({figureVersion: 1, width: 450, height: 320, marks: [named]})),
+  );
+  assert(svg.includes("(가)"));
+  assert.deepEqual(JSON.parse(JSON.stringify(unjoinLeaders(named, ids))), map);
 });

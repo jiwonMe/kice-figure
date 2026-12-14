@@ -3,6 +3,7 @@ import { ContextMenu } from 'radix-ui'
 import { koreaMap } from '../../src/maps/korea-map'
 import { InlineCoordinate } from './CoordinateControls'
 import { coordinateLineAt } from '../../src/maps/coordinate-cards'
+import { junctionOwner } from '../../src/maps/map-junction'
 import { cardViewport } from '../../src/maps/card-edit'
 import { pinLocation } from '../../src/maps/pin-coordinates'
 import { worldMap } from '../../src/maps/world-map'
@@ -68,9 +69,10 @@ export function MapCanvas({ s }: { s: Studio }) {
   const view = preview ?? m
   const fast = s.zooming || !!(preview && g?.target.part === 'pan')
   const multiple = (e: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean }) => modifier(e) || s.additive
+  const editingHub = s.editId.startsWith('hub:')
   const editingBadge = s.editId.startsWith('badge:')
   const axis = s.editId.startsWith('lat:') ? 'lat' : s.editId.startsWith('lon:') ? 'lon' : undefined
-  const edit = s.byId.get(editingBadge ? s.editId.slice(6) : axis ? s.editId.slice(4) : s.editId)
+  const edit = s.byId.get(editingBadge ? s.editId.slice(6) : axis || editingHub ? s.editId.slice(4) : s.editId)
   const scope = !print && !fast && !preview
   const box = g && spot ? marquee(g.at, spot) : undefined
   const hover = s.hover && s.byId.get(s.hover)
@@ -214,7 +216,7 @@ export function MapCanvas({ s }: { s: Studio }) {
     if (g.moved && g.action === 'move') {
       const map = dragMap(g.start, g.target, at, p, g.ids, e.shiftKey, e.altKey)
       const selected =
-        part === 'leaderJoint' && s.byId.get(id)?.row.leaderHub
+        (part === 'leaderJoint' || part === 'hubLabel') && s.byId.get(id)?.row.leaderHub
           ? linkedLabels(map, [id])
           : (part === 'point' || part === 'label' || part === 'leaderJoint' || part === 'leaderTip') &&
               !s.ids.includes(id)
@@ -236,7 +238,7 @@ export function MapCanvas({ s }: { s: Studio }) {
         ry: mapRound(e.shiftKey ? rx : ry),
       })
     } else if (g.action === 'place') s.addPoint(at)
-    else if (part === 'leaderJoint' && s.byId.get(id)?.row.leaderHub) {
+    else if ((part === 'leaderJoint' || part === 'hubLabel') && s.byId.get(id)?.row.leaderHub) {
       const members = linkedLabels(m, [id])
       s.select(
         !multiple(e)
@@ -275,10 +277,12 @@ export function MapCanvas({ s }: { s: Studio }) {
       part === 'point' ||
       part === 'label' ||
       part === 'region' ||
+      part === 'hubLabel' ||
       part === 'leaderJoint' ||
       part === 'leaderTip'
     ) {
-      if (part === 'leaderJoint' && s.byId.get(id)?.row.leaderHub) s.select(linkedLabels(m, [id]))
+      if ((part === 'leaderJoint' || part === 'hubLabel') && s.byId.get(id)?.row.leaderHub)
+        s.select(linkedLabels(m, [id]))
       else if (!s.ids.includes(id)) s.select(modifier(e) ? union(s.ids, [id]) : [id])
     }
   }
@@ -321,9 +325,13 @@ export function MapCanvas({ s }: { s: Studio }) {
                 onDoubleClick={(e) => {
                   if (print || tool !== 'select') return
                   const { id, part } = hit(e.target)
-                  if (part === 'leaderJoint' && s.byId.get(id)?.row.leaderHub) {
-                    s.select(linkedLabels(m, [id]))
-                    return
+                  if (part === 'leaderJoint' || part === 'hubLabel') {
+                    const owner = junctionOwner(s.byId, id)
+                    if (owner) {
+                      s.select(linkedLabels(m, [id]))
+                      s.edit('hub:' + owner.id)
+                      return
+                    }
                   }
                   if (
                     (part === 'label' ||
@@ -386,7 +394,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                 (axis ? (
                   <InlineCoordinate key={s.editId} item={edit} axis={axis} z={zf} s={s} />
                 ) : (
-                  <InlineLabel key={s.editId} badge={editingBadge} s={s} item={edit} z={zf} />
+                  <InlineLabel key={s.editId} hub={editingHub} badge={editingBadge} s={s} item={edit} z={zf} />
                 ))}
             </div>
           </ContextMenu.Trigger>

@@ -1,4 +1,4 @@
-import {bareLeader, leaderSegments, singleTip} from "./map-leader.js";
+import {bareLeader, hubCaption, leaderSegments, singleTip} from "./map-leader.js";
 import type {CardStyle} from "../diagrams/card-types.js";
 import type {InkPattern} from "../drawing/pattern-motifs.js";
 import {bindText} from "../print/text-source.js";
@@ -27,7 +27,7 @@ export interface MapRegion {
   /** A fork whose joint, rather than a caption, is the common endpoint. */
   leaderOnly?: boolean;
   /** Regions with the same junction in map-frame units move as one. Caption offsets remain independent. */
-  leaderHub?: {x: number; y: number};
+  leaderHub?: {x: number; y: number; label?: string; dx?: number; dy?: number};
   /** Connect beside a specific line of a multiline label, counted from 1. */
   leaderLine?: number;
   radius?: number;
@@ -89,7 +89,8 @@ export function regionLabel(r: MapRegion, x: number, y: number, defaultSize: num
       },
     });
   if ((!r.label && !bareLeader(r)) || r.card) return out;
-  const lines = (r.label ?? "").split("\n");
+  const hub = hubCaption(r, size);
+  const lines = (hub?.label ?? r.label ?? "").split("\n");
   const segments = leaderSegments(r, {x, y}, defaultSize, shape);
   if (segments) {
     for (const [a, b] of segments)
@@ -135,12 +136,12 @@ export function regionLabel(r: MapRegion, x: number, y: number, defaultSize: num
       });
     }
   }
-  if (bareLeader(r)) return out;
+  if (bareLeader(r) && !hub?.label) return out;
   const start = out.length;
   for (const [i, text] of lines.entries()) {
     const label = {
-      x: val(x + dx),
-      y: val(y + dy + (i - (lines.length - 1) / 2) * size * 1.12),
+      x: val(hub?.x ?? x + dx),
+      y: val((hub?.y ?? y + dy) + (i - (lines.length - 1) / 2) * size * 1.12),
       text: val(text),
       fontSize: val(size),
       align: val("center"),
@@ -155,7 +156,7 @@ export function regionLabel(r: MapRegion, x: number, y: number, defaultSize: num
       });
     out.push({type: "text", encode: {update: {...label, fill: val(r.labelFill ?? "#101010")}}});
   }
-  bindText(out, start, r, "label", "block");
+  bindText(out, start, hub ? r.leaderHub! : r, "label", "block");
   return out;
 }
 export function binLabel(breaks: number[], i: number) {

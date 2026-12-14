@@ -125,7 +125,7 @@ export function nudgeLabels(m: MapObject, ids: string[], x: number, y: number, a
     const pin = pinIndex(id) >= 0 ? m.pins?.[pinIndex(id)] : undefined;
     const row = origins.get(id);
     if (row?.leaderHub && bareLeader(row))
-      return {leaderHub: {x: mapRound(row.leaderHub.x + x), y: mapRound(row.leaderHub.y + y)}};
+      return {leaderHub: {...row.leaderHub, x: mapRound(row.leaderHub.x + x), y: mapRound(row.leaderHub.y + y)}};
     const dx = mapRound((pin?.dx ?? row?.dx ?? 0) + x),
       dy = mapRound((pin?.dy ?? row?.dy ?? (pin ? -18 : 0)) + y);
     return {

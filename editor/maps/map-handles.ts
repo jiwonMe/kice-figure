@@ -1,6 +1,6 @@
 import { pinLegendLayout } from '../../src/maps/pin-legend'
 import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
-import { bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
+import { hubCaption, bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
 import { mapCardLayout } from '../../src/maps/coordinate-label'
 import { koreaPaths, koreaLayout } from '../../src/maps/korea-map'
@@ -212,6 +212,17 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         })
     }
     if (bareLeader(entry.row)) {
+      const caption = hubCaption(entry.row, entry.size)
+      if (caption?.label)
+        grip(
+          'hubLabel',
+          entry.id,
+          caption,
+          caption.label + ' 공통 기호',
+          '기호만 이동 · 더블클릭해 수정 · Shift 축 고정 · Alt 위치 초기화',
+          location(caption),
+          { width: caption.box.width, height: caption.box.height, dx: caption.dx, dy: caption.dy },
+        )
       if (!first(entry)) continue
       const joint = leaderJoint(entry.row, entry, entry.size)!
       grip(

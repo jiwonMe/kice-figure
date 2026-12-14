@@ -56,6 +56,21 @@ export function bareLeader(row: MapRegion) {
   return !!row.leaderOnly && row.leader && row.leaderStyle === "fork" && !row.card;
 }
 
+/** Only one member owns the visible caption. Hidden per-region names are
+ * retained so detaching a group restores the original labels. */
+export function hubCaption(row: MapRegion, fs: number) {
+  const hub = bareLeader(row) && row.leaderHub;
+  if (!hub) return;
+  const label = hub.label ?? "",
+    size = row.fontSize ?? fs;
+  const dx = hub.dx ?? 0,
+    dy = hub.dy ?? -size * 0.85;
+  const x = hub.x + dx,
+    y = hub.y + dy;
+  const {width, height} = extent(label, size);
+  return {label, x, y, dx, dy, box: {x: x - width / 2, y: y - height / 2, width, height}};
+}
+
 export function junctionKey(row: MapRegion) {
   const p = bareLeader(row) && row.leaderHub;
   return p ? p.x + "," + p.y : undefined;

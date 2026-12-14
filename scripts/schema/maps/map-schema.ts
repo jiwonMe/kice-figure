@@ -81,7 +81,7 @@ export function mapDefinitions() {
         leaderWidth: positive,
         leaderStyle: {enum: ["straight", "elbow", "fork"]},
         leaderOnly: flag,
-        leaderHub: object({x: number, y: number}, ["x", "y"]),
+        leaderHub: object({x: number, y: number, label: {type: "string"}, dx: number, dy: number}, ["x", "y"]),
         leaderTips: {
           type: "array",
           maxItems: 6,

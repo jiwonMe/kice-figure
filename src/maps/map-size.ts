@@ -28,7 +28,10 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     : (m.regions ?? [])) {
     for (const key of ["dx", "dy", "radius", "fontSize", "haloWidth", "leaderWidth", "leaderRun"] as const)
       if (r[key] != null) r[key] = px(r[key]);
-    if (r.leaderHub) r.leaderHub = {x: px(r.leaderHub.x), y: px(r.leaderHub.y)};
+    if (r.leaderHub) {
+      place(r.leaderHub);
+      for (const key of ["dx", "dy"] as const) if (r.leaderHub[key] != null) r.leaderHub[key] = px(r.leaderHub[key]);
+    }
     if (r.card) r.card = scaledCard(r.card, px);
     if (r.pattern) {
       const pat = {...r.pattern};

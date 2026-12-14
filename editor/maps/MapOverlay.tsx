@@ -1,7 +1,7 @@
 import { pinLegendLayout } from '../../src/maps/pin-legend'
 import { pinCircle } from '../../src/maps/pin-scale'
 import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
-import { bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
+import { hubCaption, bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
 import { LeaderGrip, LeaderTip } from './RegionLeaders'
 import { memo, useEffect, useRef, useState } from 'react'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
@@ -111,6 +111,22 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
             )}
           </g>
         )
+      })}
+      {labels.map((q) => {
+        const c = hubCaption(q.row, q.size)
+        return c?.label ? (
+          <rect
+            key={'hub:' + q.id}
+            data-ms="hubLabel"
+            data-key={q.id}
+            aria-label={c.label + ' 공통 기호'}
+            {...c.box}
+            rx={1.4 * u}
+            className="ms-label-hit"
+            data-active={attention(q) || undefined}
+            vectorEffect="non-scaling-stroke"
+          />
+        ) : null
       })}
       {labels.filter(uniqueJunctions()).map((q) => {
         if (bareLeader(q.row))
@@ -376,12 +392,25 @@ export function MapFurniture({ m, u }: { m: MapMark; u: number }) {
     </g>
   )
 }
-export function InlineLabel({ s, item, z, badge }: { s: Studio; item: MapItem; z: number; badge: boolean }) {
+export function InlineLabel({
+  s,
+  item,
+  z,
+  badge,
+  hub,
+}: {
+  s: Studio
+  item: MapItem
+  z: number
+  badge: boolean
+  hub: boolean
+}) {
+  const common = hub ? hubCaption(item.row, item.size) : undefined
   const card = item.row.card
   const box = card && mapCardLayout(card, item.row.label ?? '', item.size, item.pin)
   const disc = badge ? box?.badge : undefined
   const textCenter = box && !box.onlyFooter ? -box.footerHeight / 2 : 0
-  const original = (badge ? card?.badge : item.row.label) ?? ''
+  const original = common?.label ?? (badge ? card?.badge : item.row.label) ?? ''
   const [text, draft] = useState(original)
   const input = useRef<HTMLTextAreaElement>(null)
   const done = useRef(false)
@@ -393,7 +422,13 @@ export function InlineLabel({ s, item, z, badge }: { s: Studio; item: MapItem; z
     if (done.current) return
     done.current = true
     const label = text
-    if (accept && (label !== original || (label && bareLeader(item.row))))
+    if (accept && common && item.row.leaderHub && label !== original) {
+      const leaderHub = { ...item.row.leaderHub, label: label || undefined }
+      s.change(
+        changeLabels(s.m, [item.id], () => ({ leaderHub })),
+        s.ids,
+      )
+    } else if (!common && accept && (label !== original || (label && bareLeader(item.row))))
       s.change(
         changeLabels(s.m, [item.id], () =>
           badge && card ? { card: { ...card, badge: label || undefined } } : { label },
@@ -411,14 +446,14 @@ export function InlineLabel({ s, item, z, badge }: { s: Studio; item: MapItem; z
   )
   return (
     <textarea
-      aria-label={badge ? '지도 카드 번호 편집' : '지도 기호 편집'}
+      aria-label={common ? '공통 기호 편집' : badge ? '지도 카드 번호 편집' : '지도 기호 편집'}
       className="ms-label-editor"
       ref={input}
       value={text}
       rows={Math.max(1, text.split('\n').length)}
       style={{
-        left: (item.x + item.dx + (disc?.x ?? 0)) * z,
-        top: (item.y + item.dy + (disc?.y ?? textCenter)) * z,
+        left: (common?.x ?? item.x + item.dx + (disc?.x ?? 0)) * z,
+        top: (common?.y ?? item.y + item.dy + (disc?.y ?? textCenter)) * z,
         width: w,
         fontSize: Math.max(13, item.size * z),
         lineHeight: 1.12,
