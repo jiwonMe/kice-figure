@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useActiveVariables } from './PointInspector'
 import { referencePoints } from './usePointMotions'
 import { dialsFor } from '../../src/math/dials'
 import { Numeric } from '../properties/PropertyControls'
@@ -20,9 +21,10 @@ export function MathDials({
   useLayoutEffect(() => {
     if (root.current) root.current.scrollLeft = 0
   }, [focus])
+  const variables = useActiveVariables(d.selected)
   if (!enabled) return children
   const ids = d.selected
-  const { numbers, switches, count } = dialsFor(d.mark.dsl, ids, referencePoints(d.source, d.result))
+  const { numbers, switches, count } = dialsFor(d.mark.dsl, ids, referencePoints(d.source, d.result), variables)
   if ((!numbers.length && !ids.length) || (!numbers.length && !switches.length)) return children
   function send(next: () => string, key?: string) {
     void d.edit(() => ({ dsl: next(), ids }), { merge: key })

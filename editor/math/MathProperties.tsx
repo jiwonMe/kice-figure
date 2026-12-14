@@ -1,3 +1,4 @@
+import { PointSlot } from './PointInspector'
 import { BranchField } from './branches/BranchField'
 import { ParameterRange } from './ParameterRange'
 import { referencePoints } from './usePointMotions'
@@ -270,6 +271,7 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
         </>
       ) : (
         <>
+          <PointSlot ids={ids} />
           <BranchField ids={ids} />
           {parents.length > 0 && (
             <div className="ms-quick">

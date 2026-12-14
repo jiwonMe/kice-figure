@@ -29,6 +29,15 @@
   white-space: nowrap;
   cursor: pointer;
 }
+.mc-paper .mc-motion-bar button.mc-drive-count {
+  width: 44px;
+  border-radius: 0;
+  padding: 0;
+  background: #ffffff08;
+  box-shadow: inset 1px 0 #ffffff18;
+  font-variant-numeric: tabular-nums;
+}
+.mc-paper .mc-motion-bar button.mc-drive-count svg { color: #c8a5ff; }
 .mc-paper .mc-motion-bar button.mc-position-button {
   width: 28px;
   border-radius: 0 7px 7px 0;

@@ -4,6 +4,10 @@ import type { ControlDisplay } from '../../src/math/motion/visibility'
 type BranchControl = { id: string; choices: import('../../src/math/branches/edit').Branches; open: () => void }
 
 export type PointView = {
+  inspector?: HTMLDivElement | null
+  bindInspector: (node: HTMLDivElement | null) => void
+  active?: { id: string; variables: string[] }
+  exposeInputs: (value?: PointView['active']) => void
   branch?: BranchControl
   exposeBranch: (value?: BranchControl) => void
   mode: ControlDisplay
@@ -21,6 +25,8 @@ export function usePointView() {
 // Keep these controls local to each open document. Hovering a search
 // result must not invalidate the editor, the print or the undo stack.
 export function PointViewProvider({ layer, children }: { layer?: string; children: ReactNode }) {
+  const [inspector, bindInspector] = useState<HTMLDivElement | null>(null)
+  const [active, exposeInputs] = useState<PointView['active']>()
   const [branch, exposeBranch] = useState<BranchControl>()
   const [mode, show] = useState<ControlDisplay>('auto')
   const [highlighted, highlight] = useState<string>()
@@ -29,7 +35,20 @@ export function PointViewProvider({ layer, children }: { layer?: string; childre
     highlight(undefined)
   }, [layer])
   return (
-    <Context.Provider value={{ mode, show, highlighted, highlight, branch, exposeBranch }}>
+    <Context.Provider
+      value={{
+        mode,
+        show,
+        highlighted,
+        highlight,
+        branch,
+        exposeBranch,
+        inspector,
+        bindInspector,
+        active,
+        exposeInputs,
+      }}
+    >
       {children}
     </Context.Provider>
   )

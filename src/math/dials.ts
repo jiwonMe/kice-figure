@@ -97,7 +97,7 @@ export function relationDial(s: Source, id: string, positions?: Positions): Dial
   };
 }
 
-export function dialsFor(dsl: string, ids: string[], positions?: Positions) {
+export function dialsFor(dsl: string, ids: string[], positions?: Positions, variablesInUse?: readonly string[]) {
   const s = readSource(dsl);
   const rows = ids.flatMap((id) => s.byId.get(id) ?? []);
   const q = rows[0];
@@ -247,8 +247,10 @@ export function dialsFor(dsl: string, ids: string[], positions?: Positions) {
   // Put the dimensions of the selected point in reach before appearance
   // controls or unrelated parameters, including on narrow artboards.
   if (rows.length === 1 && pointKinds.has(q.kind) && numbers.length > count) {
-    const active = pointMotions(s).get(q.id)?.drives[0]?.inputs ?? [];
-    const names = new Set(active.filter((v) => v.owner === "@").map((v) => "변수 " + v.field));
+    const active =
+      variablesInUse ??
+      (pointMotions(s).get(q.id)?.drives[0]?.inputs ?? []).filter((v) => v.owner === "@").map((v) => v.field);
+    const names = new Set(active.map((name) => "변수 " + name));
     if (names.size) numbers.sort((a, b) => Number(names.has(b.name)) - Number(names.has(a.name)));
   }
   if (rows.length === 1 && q.kind === "Circle") {

@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Scan,
 } from 'lucide-react'
+import { PointSlot, useActiveVariables } from './PointInspector'
 import { BranchField } from './branches/BranchField'
 import { expandFrame } from '../../src/math/edit'
 import { marginHint } from './frame-recovery'
@@ -51,7 +52,8 @@ export function MathControls(props: ScienceProps<Sheet>) {
   const status = ready?.scene
   const frame = ready?.inspection.frame
   const start = () => math.edit(m, base, math.selected[0])
-  const { numbers, switches, count } = dialsFor(dsl, math.selected, referencePoints(s, ready))
+  const variables = useActiveVariables(math.selected)
+  const { numbers, switches, count } = dialsFor(dsl, math.selected, referencePoints(s, ready), variables)
   function set(next: () => string, merge?: string) {
     try {
       update([[[...base, 'dsl'], next()]], merge)
@@ -96,6 +98,7 @@ export function MathControls(props: ScienceProps<Sheet>) {
       </Section>
       {!dataTab && (numbers.length > 0 || switches.length > 0) && (
         <Section name={count ? '작도 선택' : '작도 설정'}>
+          <PointSlot ids={math.selected} />
           <BranchField ids={math.selected} />
           {numbers.map((d) => (
             <Numeric

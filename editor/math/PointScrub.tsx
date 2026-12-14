@@ -15,6 +15,7 @@ import { useMathProposal } from './useMathProposal'
 import './point-scrub.css'
 
 type Props = {
+  inspector?: { highlight: (id?: string) => void }
   id: string
   mark: MathDiagramMark
   source: Source
@@ -39,8 +40,10 @@ function shortName(fields: ControlValue[], index: number) {
 
 /** The motion bar stays at the original location during the gesture. Only
  * the preview moves. Commit the release value once, even for a slow frame. */
-export function PointScrub({ id, mark, source, fields, preview, proposal, apply, edit }: Props) {
+export function PointScrub({ inspector, id, mark, source, fields, preview, proposal, apply, edit }: Props) {
   const gripHint = useGripHint()
+  const highlight = inspector?.highlight
+  useEffect(() => () => highlight?.(), [highlight])
   const gesture = useRef<Gesture | undefined>(undefined)
   const [trial, setTrial] = useState<Trial>()
   const next = useMemo(() => (trial?.dsl ? { dsl: trial.dsl, ids: [id] } : undefined), [trial, id])
@@ -79,7 +82,11 @@ export function PointScrub({ id, mark, source, fields, preview, proposal, apply,
     }
   }
   return (
-    <div {...gripHint.events} className="mc-point-values" style={{ width: scrubWidth(fields.length) }}>
+    <div
+      {...gripHint.events}
+      className={inspector ? 'mc-linked-values' : 'mc-point-values'}
+      style={inspector ? undefined : { width: scrubWidth(fields.length) }}
+    >
       {fields.map((field, index) => {
         const active = trial?.index === index
         const n = active ? trial.value : shown ? displayedControl(shown, field) : field.value
@@ -89,10 +96,17 @@ export function PointScrub({ id, mark, source, fields, preview, proposal, apply,
           <button
             key={keyOf(field.input)}
             type="button"
-            className="mc-point-value"
+            className={inspector ? 'mc-linked-value' : 'mc-point-value'}
+            title={
+              inspector ? field.name + ' · 좌우로 끌기 · 클릭해서 입력 · Shift 10배 · Alt 미세 조정' : undefined
+            }
+            onPointerEnter={() => {
+              if (highlight && field.input.owner !== '@' && field.input.owner !== id) highlight(field.input.owner)
+            }}
+            onPointerLeave={() => highlight?.()}
             data-active={active || undefined}
             data-invalid={!!problem || undefined}
-            aria-label={id + ' ' + field.name + ' 조절'}
+            aria-label={id + (inspector ? ' 연결값 · ' : ' ') + field.name + ' 조절'}
             aria-description={text + ' · 좌우로 끌기 · 클릭해서 입력 · Shift 10배 · Alt 미세 조정'}
             data-value={Number(n.toPrecision(9)) + (field.unit ?? '')}
             onPointerDown={(e) => {
@@ -121,7 +135,9 @@ export function PointScrub({ id, mark, source, fields, preview, proposal, apply,
               if (e.detail === 0) edit(index)
             }}
           >
-            {fields.length === 1 && !field.input.peer && !['x', 'y', 'z'].includes(field.input.field) ? (
+            {inspector ? (
+              <b data-wide={field.name.length > 5 || undefined}>{field.name}</b>
+            ) : fields.length === 1 && !field.input.peer && !['x', 'y', 'z'].includes(field.input.field) ? (
               <MoveHorizontal aria-hidden />
             ) : (
               <b>{shortName(fields, index)}</b>

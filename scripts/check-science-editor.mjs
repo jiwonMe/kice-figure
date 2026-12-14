@@ -11,6 +11,7 @@ import probability from "./editor-cases/probability.mjs";
 import pointSelection from "./editor-cases/math/point-selection.mjs";
 import mathBranches from "./editor-cases/math/branches.mjs";
 import mathRelations from "./editor-cases/math/relations.mjs";
+import pointInspector from "./editor-cases/math/point-inspector.mjs";
 import pointScrub from "./editor-cases/math/point-scrub.mjs";
 import pointControls from "./editor-cases/math/point-controls.mjs";
 import motion from "./editor-cases/math/point-motion.mjs";
@@ -41,6 +42,7 @@ const tests = {
   ...pointSelection,
   ...pointControls,
   ...pointScrub,
+  ...pointInspector,
   ...mathRelations,
   ...mathBranches,
   ...motion,

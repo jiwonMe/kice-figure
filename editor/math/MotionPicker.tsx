@@ -32,6 +32,7 @@ import { BranchPicker } from './branches/BranchPicker'
 import { useMotionPosition } from './motion-position'
 import { controlValues } from '../../src/math/motion/control-values'
 import { RelationAction, RelationIcon, useRelations } from './relations/RelationAction'
+import { PointInspector } from './PointInspector'
 import { PointScrub, scrubWidth } from './PointScrub'
 import { PointCoordinates, type InputMode } from './PointCoordinates'
 import type { Output } from './math-runtime'
@@ -152,12 +153,14 @@ export function MotionPicker({
     const q = readSource(proposal.dsl).byId.get(m.id)
     return q && dimension(m, q)?.join(' ')
   }, [proposal, !!local, m])
-  const fields = useMemo(() => {
-    if (!canAdjust || !current || current.inactive || current.inputs.length > 2) return []
-    const values = controlValues(source, m.id, current)
-    return values.length <= 2 || (values.length === 3 && m.local === 'space' && !current.support) ? values : []
-  }, [source, canAdjust, current, m.id, m.local])
-  const width = scrubWidth(fields.length)
+  const values = useMemo(
+    () => (canAdjust && current && !current.inactive ? controlValues(source, m.id, current) : []),
+    [source, canAdjust, current, m.id],
+  )
+  const fields =
+    values.length <= 2 || (values.length === 3 && m.local === 'space' && !current?.support) ? values : []
+  const grouped = values.length > 0 && !fields.length
+  const width = grouped ? 44 : scrubWidth(fields.length)
   const caption = width && local ? local[0] : (readout ?? compact)
   const nameWidth = Math.min(
     258 - width - rules.width - branchWidth,
@@ -186,6 +189,25 @@ export function MotionPicker({
       onDoubleClick={(e) => e.stopPropagation()}
       onClick={(e) => e.stopPropagation()}
     >
+      <PointInspector
+        motion={m}
+        row={row}
+        mark={mark}
+        output={output}
+        source={source}
+        direct={direct}
+        current={current}
+        canPosition={canPosition}
+        values={values}
+        canSetDrag={canSetDrag}
+        value={readout ?? value}
+        menu={() => expand(true)}
+        position={position}
+        preview={preview}
+        proposal={proposal}
+        apply={apply}
+        highlight={highlight}
+      />
       <DropdownMenu modal={false} open={open} onOpenChange={expand}>
         <DropdownMenuTrigger asChild>
           <button
@@ -389,6 +411,19 @@ export function MotionPicker({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+      {grouped && (
+        <button
+          type="button"
+          className="mc-drive-count"
+          aria-label={m.id + '의 연결값 ' + values.length + '개 조절'}
+          title={'연결값 조절 · ' + values.map((q) => q.name).join(', ')}
+          aria-expanded={mode === 'values' && !open}
+          onClick={() => position(mode === 'values' ? undefined : 'values')}
+        >
+          <SlidersHorizontal aria-hidden />
+          {values.length}
+        </button>
+      )}
       {fields.length > 0 && (
         <PointScrub
           key={fields.map((q) => keyOf(q.input)).join(',')}
