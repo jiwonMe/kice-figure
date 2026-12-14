@@ -1,6 +1,7 @@
 import {noteGrips} from "../illustration/bitmap-edit.js";
 import {dialogueLayout} from "../diagrams/exam-dialogue-layout.js";
 import {cardLayout} from "../diagrams/card-layout.js";
+import {sideView,surfaceLayout} from "../earth/sediment-surface-geometry.js";
 import {blockGeometry} from "../earth/sediment-block-geometry.js";
 import {strataLayout} from "../earth/strata-geometry.js";
 import {pendulumLayout} from "../physics/mechanics/pendulum-geometry.js";
@@ -57,6 +58,13 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       }
       if (vertical) point(vertical.tip, "수직선 끝");
       if (arc) point(arc.mid, "원호 중점");
+      break;
+    }
+    case "sedimentSurface": {
+      const g=surfaceLayout(m),side=sideView(m,g);
+      box({x:g.w/2,y:g.h/2},g.w*.5,g.h*.5,!g.dish);
+      if(g.dish)point(g.center,"퇴적물 중심","dish:center");
+      if(side)point({x:side.x+side.g.cx,y:side.y+side.g.surface},"옆면 시료 중심","dish:side");
       break;
     }
     case "sedimentBlock": {

@@ -24,6 +24,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
   bitmapPlate: [18, 1.2, lengths("size offset halo")],
   drawingGuide: [18, 1.1, lengths(guides)],
   contourDrawing: [23, 1.1, lengths("spacing size phase length dashOffset")],
+  sedimentSurface: [20, 1.15, lengths("size spacing phase rim")],
   sedimentBlock: [21, 1.28, lengths("depth rise spacing offset run relief rowGap size")],
   strata: [20, 1.18, lengths("endY amplitude wavelength phase startX endX throw center")],
   trajectory: [22, 1.15, lengths("rise sway center length dot")],
@@ -139,7 +140,7 @@ function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
   function visit(object: RecordNode, branch: string) {
     const data = (m.type === "bubbleChart" && branch === "points") || (m.type === "signalPlot" && branch === "series") || (m.type === "bitmapPlate" && branch === "notes");
     for (const [key, value] of Object.entries(object)) {
-      if (key === "colorStops") continue;
+      if (key === "colorStops" || (m.type==="sedimentSurface" && key==="sites")) continue;
       if (key === "pattern" && value && typeof value === "object") {
         const pattern = value as RecordNode;
         if (num(pattern.spacing)) {

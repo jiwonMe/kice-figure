@@ -6,6 +6,9 @@ export const presets = {
   ...scienceFormats,
   circuit: "전기 회로와 도선·소자",
   table: "표, 병합 셀",
+  dishPair: "같은 건열 시료를 위와 옆에서 본 두 원형 용기",
+  crackSample: "건열 관찰용 흑백 지표 모식도",
+  rippleSample: "연흔 관찰용 흑백 지표 모식도",
   shareChart: "행마다 원자료를 100% 누적으로 표시하는 구성비 막대와 비율 축",
   annualChart: "연도 간격을 반영한 시계열 꺾은선",
   groupedChart: "반복 범주별 제목이 있는 묶음 누적 막대",
@@ -52,6 +55,9 @@ The following keys are PRESET IDS, not arbitrary mark types or fields. Insert th
  * short Korean title alone does not describe the result. */
 const templateTerms: [keyof typeof presets, RegExp][] = [
   ["quadrantPlot", /사분면|원점중심|중앙원점|음수.*산점도|산점도.*음수|기후값차이|기온차이|강수량차이/],
+  ["dishPair", /건열.*(?:용기|위와옆|시료|샬레|옆면)|퇴적.*원형용기/],
+  ["crackSample", /건열(?:사진|지표|표면|관찰)/],
+  ["rippleSample", /연흔(?:사진|지표|표면|관찰)/],
   ["shareChart", /100%누적|구성비막대|띠그래프|막대.*구성비|가로누적|비율막대|백분율막대/],
   ["annualChart", /시계열|연도별(?:추이|변화|선|꺾은선)|연도간격|연도차이|연도에비례|가구수변화/],
   ["groupedChart", /묶음누적|범주묶기|묶은막대|남녀.*(?:막대|지역별)|지역별.*남녀|막대.*묶음/],

@@ -17,6 +17,7 @@ import {
   Bubbles,
   MessagesSquare,
   Radar,
+  ScanEye,
   ChartColumn,
   ChevronRight,
   ChartLine,
@@ -255,6 +256,10 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   examDialogue: ['대화문', MessagesSquare, '대화 글상자 토론 발언 갑 을 병 교사 학생 말풍선 보기 지문 수험 자료 지도 감싸기 examDialogue'],
   radarChart: ['방사형 그래프', Radar, '레이더 그래프 삼각형 그래프 마름모 다각형 거미줄 기온 강수량 구성 지표 비교 radar radarChart'],
   sedimentBlock: ['퇴적 구조 블록', Layers3, '지구과학 지층 평면 단면 입체 기둥 점이 층리 사층리 건열 연흔 이암 자갈 모래 sedimentBlock'],
+  dishPair: ['건열 시료 위·옆 비교', ScanEye, '한 시료를 위와 옆에서 관찰 건열 샬레 실험 점토 퇴적 dishPair sedimentSurface'],
+  crackSample: ['건열 지표', ScanEye, '건조 균열 명암 흑백 사진 모식도 퇴적 구조 crackSample sedimentSurface'],
+  rippleSample: ['연흔 지표', ScanEye, '물결 방향 명암 흑백 사진 모식도 퇴적 구조 rippleSample sedimentSurface'],
+  sedimentSurface: ['퇴적 지표 관찰', ScanEye, '연흔 건열 원형 용기 수조 점토 물결 지표 관찰 사진 명암 지질 건조 퇴적물 sedimentSurface'],
   inclineTrack: [
     '빗면과 도르래',
     Mountain,

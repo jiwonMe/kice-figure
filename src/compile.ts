@@ -1,3 +1,4 @@
+import {sedimentSurface} from "./earth/sediment-surface.js";
 import {sedimentBlock} from "./earth/sediment-block.js";
 import {radarChart} from "./charts/radar.js";
 import {examDialogue} from "./diagrams/exam-dialogue.js";
@@ -379,6 +380,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(radarChart(mark), mark);
     } else if (mark.type === "sedimentBlock") {
       emit(sedimentBlock(mark), mark);
+    } else if (mark.type === "sedimentSurface") {
+      emit(sedimentSurface(mark), mark);
     } else if (mark.type === "inclineTrack") {
       emit(inclineTrack(mark), mark);
     } else if (mark.type === "vesselSystem") {

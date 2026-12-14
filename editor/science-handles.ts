@@ -1,3 +1,6 @@
+import {sedimentSurfaceHandles} from './earth/sediment-surface-handles'
+import type { SedimentSurfaceMark } from '../src/earth/sediment-surface-types'
+import {sedimentSurfacePart,removeSedimentSurfacePart} from '../src/earth/sediment-surface-edit'
 import {sedimentBlockHandles} from './earth/sediment-block-handles'
 import type { SedimentBlockMark } from '../src/earth/sediment-block-types'
 import {sedimentBlockPart,removeSedimentBlockPart} from '../src/earth/sediment-block-edit'
@@ -219,6 +222,7 @@ export function hasSciencePart(mark: RecordNode, id: string) {
     case 'examDialogue': return !!examDialoguePart(mark as ExamDialogueMark,id)
     case 'radarChart': return !!radarPart(mark as RadarChartMark,id)
     case 'sedimentBlock': return !!sedimentBlockPart(mark as SedimentBlockMark,id)
+    case 'sedimentSurface': return !!sedimentSurfacePart(mark as SedimentSurfaceMark,id)
     case 'inclineTrack': return !!inclinePart(mark as InclineTrackMark,id)
     case 'fieldDiagram': return !!fieldPart(mark as FieldDiagramMark,id)
     case 'orbitSystem': return !!orbitPart(mark as OrbitSystemMark,id)
@@ -293,6 +297,7 @@ export function removeSciencePart(mark: RecordNode, id: string): FigureMark | un
     case 'examDialogue': return removeExamDialoguePart(mark as ExamDialogueMark,id)
     case 'radarChart': return removeRadarPart(mark as RadarChartMark,id)
     case 'sedimentBlock': return removeSedimentBlockPart(mark as SedimentBlockMark,id)
+    case 'sedimentSurface': return removeSedimentSurfacePart(mark as SedimentSurfaceMark,id)
     case 'inclineTrack': return removeInclinePart(mark as InclineTrackMark,id)
     case 'fieldDiagram': return removeFieldPart(mark as FieldDiagramMark,id)
     case 'orbitSystem': return removeOrbitPart(mark as OrbitSystemMark,id)
@@ -508,6 +513,7 @@ function objectHandles(mark:RecordNode, base:Path):Handle[]{
     case 'examDialogue': return examDialogueHandles(mark as ExamDialogueMark,base)
     case 'radarChart': return radarHandles(mark as RadarChartMark,base)
     case 'sedimentBlock': return sedimentBlockHandles(mark as SedimentBlockMark,base)
+    case 'sedimentSurface': return sedimentSurfaceHandles(mark as SedimentSurfaceMark,base)
     case 'inclineTrack': return inclineHandles(mark as InclineTrackMark,base)
     case 'fieldDiagram': return fieldHandles(mark as FieldDiagramMark,base)
     case 'orbitSystem': return orbitHandles(mark as OrbitSystemMark,base)

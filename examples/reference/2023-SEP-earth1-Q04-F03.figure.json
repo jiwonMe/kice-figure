@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 234, "height": 120},
+  "description": "2023-SEP-earth1-Q04-F03 · 용기에 담긴 퇴적물의 건열과 균열이 좁아지는 옆면",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "sedimentSurface",
+      "x": 15.43,
+      "y": 14.7,
+      "width": 204.04,
+      "height": 84.92,
+      "kind": "dish",
+      "spacing": 47.3,
+      "size": 1.34,
+      "opening": 0.28,
+      "fillLevel": 0.384,
+      "rim": 7.69,
+      "strokeWidth": 1.54,
+      "seed": 17,
+      "angle": -14.6,
+      "jitter": 0.6,
+      "stroke": "#222222",
+      "fill": "#e3e3e3",
+      "sites": [
+        {"x": 0.0096, "y": 0.0806},
+        {"x": 0.4264, "y": 0.1189},
+        {"x": 0.6083, "y": 0.2356},
+        {"x": 0.8256, "y": 0.1174},
+        {"x": 0.1221, "y": 0.5391},
+        {"x": 0.3037, "y": 0.7699},
+        {"x": 0.4898, "y": 0.8733},
+        {"x": 0.7864, "y": 0.777}
+      ]
+    }
+  ]
+}

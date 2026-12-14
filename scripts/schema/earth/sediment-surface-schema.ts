@@ -1,0 +1,47 @@
+import {
+  annotations,
+  base,
+  fraction,
+  id,
+  layout,
+  list,
+  number,
+  object,
+  offsetLabel,
+  position,
+  positive,
+} from "../diagram-schema.js";
+import {surfaceKinds} from "../../../src/earth/sediment-surface-types.js";
+
+export const sedimentSurface = object(
+  {
+    type: {const: "sedimentSurface"},
+    ...layout,
+    width: positive,
+    height: positive,
+    kind: {enum: surfaceKinds},
+    spacing: positive,
+    angle: number,
+    phase: number,
+    seed: {type: "integer"},
+    jitter: fraction,
+    size: positive,
+    opening: {...fraction, minimum: 0.05},
+    fillLevel: fraction,
+    rim: {...number, minimum: 0},
+    sites: {...list(object({...position, x: fraction, y: fraction}, ["x", "y"]), 2), maxItems: 144},
+    profile: object(
+      {gap: {...number, minimum: 0}, height: positive, opening: {...fraction, minimum: 0.05}, angle: number},
+      [],
+    ),
+    fill: id,
+    stroke: id,
+    relief: fraction,
+    azimuth: number,
+    grain: fraction,
+    tone: fraction,
+    caption: offsetLabel,
+    annotations,
+  },
+  [...base, "width", "height", "kind"],
+);

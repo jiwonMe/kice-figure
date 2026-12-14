@@ -1,6 +1,62 @@
 import assert from "node:assert/strict";
 
 export default {
+  async sedimentSurface({page, wait, insert, drag, h, tap, get, shot}) {
+    const button = async (name) => {
+      await page.getByRole("button", {name, exact: true}).first().click();
+      await wait(260);
+    };
+    await insert("건열 시료 위·옆 비교");
+    const m = await get();
+    assert.equal(m.type, "sedimentSurface");
+    assert.ok(m.profile);
+    await shot("sediment-pair");
+    const count = async () => await page.locator(".drawing>svg path").count();
+    const before = await count();
+    const one = h("5번 건열 조각"),
+      two = h("6번 건열 조각");
+    await tap(one);
+    await page.keyboard.down("Shift");
+    await tap(two);
+    await page.keyboard.up("Shift");
+    await drag(one, -9, 4);
+    const q = await get();
+    assert.ok(q.sites[4].x < 0.484 && q.sites[5].x < 0.721);
+    assert.ok(Math.abs(q.sites[4].x - q.sites[5].x + 0.237) < 0.002);
+    await tap(one);
+    await drag(h("퇴적물 높이"), 0, -9);
+    assert.ok((await get()).fillLevel > 0.44);
+    await drag(h("두 관찰면 사이 간격"), 17, 0);
+    assert.ok((await get()).profile.gap > m.profile.gap);
+    await button("위에서");
+    const top = await get();
+    assert.equal(top.profile, undefined);
+    assert.deepEqual(top.sites, q.sites);
+    assert.ok((await count()) < before);
+    await button("옆에서");
+    assert.deepEqual((await get()).sites, q.sites);
+    await button("조각 추가");
+    assert.equal((await get()).sites.length, q.sites.length + 1);
+    await button("조각 삭제");
+    assert.equal((await get()).sites.length, q.sites.length);
+    await button("연흔 지표");
+    const bands = page.locator(".drawing>svg path[fill^='#']");
+    const trace = () => bands.evaluateAll((items) => items.map((n) => n.getAttribute("d")?.length));
+    const src = await trace();
+    assert.ok(src.length >= 5);
+    assert.equal(await page.locator(".drawing>svg image").count(), 0);
+    await drag(h("연흔 간격"), -9, 5);
+    assert.notDeepEqual(await trace(), src);
+    await drag(h("빛이 오는 방향"), -17, 8);
+    const sun = await get();
+    assert.equal(sun.kind, "ripples");
+    assert.ok(sun.azimuth !== undefined);
+    await shot("sediment-light");
+    await button("건열 지표");
+    await drag(h("지표 방향"), 4, 14);
+    assert.ok((await get()).angle > 0);
+    await shot("sediment-material");
+  },
   async sediment({page, wait, insert, drag, h, tap, get, shot}) {
     const b = (name) => page.getByRole("button", {name, exact: true}).first();
     const click = async (name) => {

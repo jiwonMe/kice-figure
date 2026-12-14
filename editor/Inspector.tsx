@@ -1,3 +1,5 @@
+import { SedimentSurfaceControls } from './earth/SedimentSurfaceControls'
+import type { SedimentSurfaceMark } from '../src/earth/sediment-surface-types'
 import { SedimentBlockControls } from './earth/SedimentBlockControls'
 import type { SedimentBlockMark } from '../src/earth/sediment-block-types'
 import { RadarControls } from './charts/RadarControls'
@@ -683,6 +685,8 @@ function Controls({
     return <RadarControls mark={m as RadarChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'sedimentBlock')
     return <SedimentBlockControls mark={m as SedimentBlockMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'sedimentSurface')
+    return <SedimentSurfaceControls mark={m as SedimentSurfaceMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'inclineTrack')
     return <InclineControls mark={m as InclineTrackMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'fieldDiagram')

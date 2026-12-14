@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 198, "height": 183},
+  "description": "2023-SEP-earth1-Q04-F02 · 굳은 퇴적물 표면의 건열을 위에서 본 모습",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "sedimentSurface",
+      "x": 17.33,
+      "y": 15.6,
+      "width": 160.18,
+      "height": 157.59,
+      "kind": "dish",
+      "spacing": 47.3,
+      "size": 2.36,
+      "opening": 1,
+      "fillLevel": 0.384,
+      "rim": 13.68,
+      "strokeWidth": 1.54,
+      "seed": 17,
+      "angle": 0,
+      "jitter": 0.6,
+      "stroke": "#222222",
+      "fill": "#e3e3e3",
+      "sites": [
+        {"x": 0.0096, "y": 0.0806},
+        {"x": 0.4264, "y": 0.1189},
+        {"x": 0.6083, "y": 0.2356},
+        {"x": 0.8256, "y": 0.1174},
+        {"x": 0.1221, "y": 0.5391},
+        {"x": 0.3037, "y": 0.7699},
+        {"x": 0.4898, "y": 0.8733},
+        {"x": 0.7864, "y": 0.777}
+      ]
+    }
+  ]
+}

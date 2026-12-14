@@ -38,6 +38,10 @@ export function surfaceCells(w: number, h: number, spacing: number, phase: numbe
     x: phase + spacing * ((i % nx) - 1.5 + (rand() - 0.5) * 0.85 * jitter),
     y: spacing * (Math.floor(i / nx) - 0.85 + (rand() - 0.5) * 0.85 * jitter),
   }));
+  return cellEdges(w, h, sites, spacing);
+}
+
+export function cellEdges(w: number, h: number, sites: Point[], spacing = Math.max(w, h)) {
   const rectangle = [
     {x: 0, y: 0},
     {x: w, y: 0},
@@ -51,7 +55,12 @@ export function surfaceCells(w: number, h: number, spacing: number, phase: numbe
   for (const site of sites) {
     let cell = rectangle;
     for (const other of sites) {
-      if (other === site || Math.abs(site.x - other.x) > spacing * 3 || Math.abs(site.y - other.y) > spacing * 3)
+      if (
+        other === site ||
+        (other.x === site.x && other.y === site.y) ||
+        Math.abs(site.x - other.x) > spacing * 3 ||
+        Math.abs(site.y - other.y) > spacing * 3
+      )
         continue;
       cell = closer(cell, site, other);
       if (!cell.length) break;

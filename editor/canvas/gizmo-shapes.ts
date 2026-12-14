@@ -220,6 +220,8 @@ export type ParticleShape =
  | {kind:'sampleRadius';angle:number;r:number;shared:boolean}
  | {kind:'sampleSolo';angle:number}
  | {kind:'sampleOrbit';angle:number;r:number;satellite:boolean}
+export type SurfaceShape =
+ | {kind:'surfaceGrip';part:'site'|'angle'|'light'|'pitch'|'depth'|'opening'|'rim'|'gap'|'phase';x:number;y:number;d?:string;angle:number;value:number;unit?:string;hint:string}
 export type SedimentShape =
  | {kind:'bedEdge';width:number;depth:number;rise:number;thickness:number;last:boolean}
  | {kind:'blockFace';x:number;y:number;d:string;name:string;width:number;height:number}
@@ -368,6 +370,7 @@ export type GizmoShape =
   | CloudShape
   | SpinShape
   | ParticleShape
+  | SurfaceShape
   | SedimentShape
   | PeriodShape
   | NaturalShape

@@ -1,3 +1,4 @@
+import {makeSedimentSurface} from '../src/earth/sediment-surface-edit'
 import {makeSedimentBlock} from '../src/earth/sediment-block-edit'
 import {makeShareColumn} from '../src/charts/column-share'
 import {makeRadar} from '../src/charts/radar-edit'
@@ -52,6 +53,9 @@ export type ObjectKind =
   | 'koreaMap'
   | 'table'
   | 'crossTable'
+  | 'crackSample'
+  | 'rippleSample'
+  | 'dishPair'
   | 'shareChart'
   | 'annualChart'
   | 'groupedChart'
@@ -433,6 +437,11 @@ export function createObject(
       return makeRadar(cx,cy,unit)
     case 'sedimentBlock':
       return makeSedimentBlock(cx,cy,unit)
+    case 'crackSample': return makeSedimentSurface(cx,cy,unit,'cracks')
+    case 'rippleSample': return makeSedimentSurface(cx,cy,unit,'ripples')
+    case 'dishPair': return makeSedimentSurface(cx,cy,unit,'pair')
+    case 'sedimentSurface':
+      return makeSedimentSurface(cx,cy,unit)
     case 'inclineTrack':
       return makeIncline(cx,cy,unit)
     case 'fieldDiagram':
