@@ -1,8 +1,18 @@
 import { ChartPaste } from './ChartPaste'
 import { useEffect, useState, type PointerEvent } from 'react'
-import { ChartColumn, ChartColumnStacked, ChartBar, ClipboardPaste, Check, Columns2, Rows2 } from 'lucide-react'
+import {
+  ChartColumn,
+  ChartColumnStacked,
+  ChartBar,
+  Percent,
+  ClipboardPaste,
+  Check,
+  Columns2,
+  Rows2,
+} from 'lucide-react'
 import type { ColumnChartMark as Chart } from '../../src/charts/column-types'
 import type { DiagramPoint as Point } from '../../src/graphics/diagram-types'
+import { displayShare } from '../../src/charts/column-share'
 import { columnLayout } from '../../src/charts/column-geometry'
 import { addColumn, arrangeColumns, pickColumn, readColumnTable } from '../../src/charts/column-edit'
 import { useLayerOrigin } from '../canvas/useLayerOrigin'
@@ -26,8 +36,10 @@ function ColumnPreview({
 }) {
   const l = columnLayout(m),
     b = hover?.bar
-  const y = b ? l.p(0, b.high) : undefined,
-    other = b ? l.p(l.extent, b.high) : undefined
+  const last = m.mode === 'percent' && b?.j === m.series.length - 1
+  const dot = b && (last ? b.foot : b.at)
+  const y = b ? l.p(0, last ? b.low : b.high) : undefined,
+    other = b ? l.p(l.extent, last ? b.low : b.high) : undefined
   const bars = j === undefined ? l.bars : l.bars.filter((b) => b.j === j)
   const group = hover && m.groups[hover.i]
   const name =
@@ -61,19 +73,22 @@ function ColumnPreview({
             />
           )
         })}
-        {b && y && other && (
+        {b && dot && y && other && (
           <>
             <line x1={y.x} y1={y.y} x2={other.x} y2={other.y} strokeDasharray={4 / z + ' ' + 3 / z} />
             <path d={b.d} fill="currentColor" fillOpacity={0.23} strokeWidth={1.5 / z} />
-            <circle cx={b.at.x} cy={b.at.y} r={4.5 / z} fill="white" strokeWidth={1.7 / z} />
+            <circle cx={dot.x} cy={dot.y} r={4.5 / z} fill="white" strokeWidth={1.7 / z} />
           </>
         )}
       </g>
-      {b && hover && (
+      {b && dot && hover && (
         <Badge
-          x={(origin.x + b.at.x) * z}
-          y={(origin.y + b.at.y) * z - 21}
-          text={(name ? name + '  ' : '') + Number(hover.value.toPrecision(7))}
+          x={(origin.x + dot.x) * z}
+          y={(origin.y + dot.y) * z - 21}
+          text={
+            (name ? name + '  ' : '') +
+            (m.mode === 'percent' ? displayShare(b.end - b.start) : Number(hover.value.toPrecision(7)))
+          }
         />
       )}
     </g>
@@ -111,7 +126,7 @@ export function useColumnInk({
   const table = m && draft?.source === m ? draft.text : undefined
   const visible = !!m && !!origin
   const painting = visible && focusPart === 'paint' && table === undefined
-  const stacked = m?.mode === 'stacked'
+  const stacked = m?.mode === 'stacked' || m?.mode === 'percent'
   const j = stacked ? Math.min(series, m.series.length - 1) : undefined
   const active = painting || table !== undefined
   function leave() {
@@ -174,7 +189,8 @@ export function useColumnInk({
       finish: (_: number, __: number, event: Press) => {
         const q = sample(event, hit)
         leave()
-        if (q && q.value !== m!.groups[q.i].values[q.j].value) editPart('paint', q.mark)
+        if (q && q.mark.groups[q.i].values.some((c, j) => c.value !== m!.groups[q.i].values[j].value))
+          editPart('paint', q.mark)
       },
     }
   }
@@ -204,6 +220,7 @@ export function useColumnInk({
       warn(e instanceof Error ? e.message : String(e))
     }
   }
+  const hasNegative = m.groups.some((g) => g.values.some((c) => c.value < 0))
   const same = painting ? 'paint' : 'chart'
   const bar = (
     <div
@@ -240,11 +257,22 @@ export function useColumnInk({
               <button
                 aria-label="누적 막대"
                 title="누적 막대 전환"
-                aria-pressed={stacked}
-                onClick={() => editPart(same, arrangeColumns(m, stacked ? 'grouped' : 'stacked'))}
+                aria-pressed={m.mode === 'stacked'}
+                onClick={() => editPart(same, arrangeColumns(m, m.mode === 'stacked' ? 'grouped' : 'stacked'))}
               >
                 <ChartColumnStacked />
                 <span>누적</span>
+              </button>
+            )}
+            {m.series.length > 1 && (
+              <button
+                aria-label="100% 누적 막대"
+                title={hasNegative ? '음수는 구성비로 표시할 수 없습니다' : '합계를 100%로 맞춰 구성비 비교'}
+                aria-pressed={m.mode === 'percent'}
+                disabled={hasNegative}
+                onClick={() => editPart(same, arrangeColumns(m, m.mode === 'percent' ? 'grouped' : 'percent'))}
+              >
+                <Percent />
               </button>
             )}
             <button

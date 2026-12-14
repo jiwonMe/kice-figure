@@ -17,7 +17,10 @@ import {
 const zero = {...number, minimum: 0};
 const style = {fill: id, stroke: id, strokeWidth: zero, pattern: inkPattern};
 const series = object({id, label: offsetLabel, ...style}, ["id"]);
-const value = object({value: number, label: offsetLabel, showValue: flag, ...style}, ["value"]);
+const value = object(
+  {value: number, label: offsetLabel, labelSide: {enum: ["before", "after"]}, showValue: flag, ...style},
+  ["value"],
+);
 const group = object({label: offsetLabel, at: fraction, values: list(value, 1)}, ["values"]);
 const tick = object({at: number, label: offsetLabel, length: zero, side: {enum: ["both", "positive", "negative"]}}, [
   "at",
@@ -50,14 +53,14 @@ export const columnChart = object(
     max: number,
     baseline: number,
     horizontal: flag,
-    mode: {enum: ["grouped", "stacked"]},
+    mode: {enum: ["grouped", "stacked", "percent"]},
     series: list(series, 1),
     groups: list(group, 1),
     barWidth: positive,
     gap: zero,
     valueSize: positive,
     showValues: flag,
-    frame: {enum: ["axes", "box", "none"]},
+    frame: {enum: ["axes", "box", "none", "value"]},
     arrow: flag,
     headSize: positive,
     divisions: {type: "integer", minimum: 0, maximum: 100},

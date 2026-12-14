@@ -1,12 +1,15 @@
 import type {ColumnChartMark as Chart, ColumnSeries, ColumnValue} from "./column-types.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
+import {displayShare, percentage, rowTotal, liftShares} from "./column-share.js";
 import {labelBox} from "../graphics/diagram-label.js";
 import {printLabelWidth} from "../print/typography.js";
 import {axisRange, compact, cutBand} from "./axis-break.js";
 export {clamp, compact} from "./axis-break.js";
 
 export const columnInk = ["#c8c8c8", "#777777", "#e8e8e8", "#444444", "#aaaaaa"];
+export const stackedColumns = (m: Chart) => m.mode === "stacked" || m.mode === "percent";
 export function columnScale(m: Chart) {
+  if (m.mode === "percent") return axisRange(0, 100, m.horizontal ? m.width : m.height, 0, m.cut);
   return axisRange(m.min ?? 0, m.max, m.horizontal ? m.width : m.height, m.baseline, m.cut);
 }
 
@@ -15,11 +18,19 @@ export function columnScale(m: Chart) {
 export function columnValues(m: Chart) {
   const {base} = columnScale(m);
   return m.groups.map((group, i) => {
+    const total = m.mode === "percent" ? rowTotal(group.values) : undefined;
+    let cumulative = 0;
     let up = base,
       down = base;
     if (group.values.length !== m.series.length) throw Error("각 범주의 막대 수를 계열 수와 맞추세요.");
     return group.values.map((cell, j) => {
       if (!Number.isFinite(cell.value)) throw RangeError("막대 값을 숫자로 입력하세요.");
+      if (total !== undefined) {
+        const start = percentage(cumulative, total);
+        cumulative += cell.value;
+        const end = percentage(cumulative, total);
+        return {i, j, start, end, cell, group};
+      }
       const plus = cell.value >= 0;
       const start = m.mode === "stacked" ? (plus ? up : down) : base;
       const end = m.mode === "stacked" ? compact(start + cell.value) : cell.value;
@@ -86,7 +97,7 @@ export function columnLayout(m: Chart) {
   const p = (u: number, v: number): Point => (horizontal ? {x: v, y: -u} : {x: u, y: -v});
   const project = (dx: number, dy: number) => (horizontal ? {u: -dy, v: dx} : {u: dx, v: -dy});
   const pitch = extent / n,
-    sideBySide = m.mode === "stacked" ? 1 : count;
+    sideBySide = stackedColumns(m) ? 1 : count;
   const gap = sideBySide > 1 ? (m.gap ?? (0.12 * pitch) / sideBySide) : 0;
   const barWidth =
     m.barWidth ?? Math.max(pitch / (sideBySide * 20), (pitch * 0.68 - gap * (sideBySide - 1)) / sideBySide);
@@ -115,17 +126,25 @@ export function columnLayout(m: Chart) {
       const x = center.x - w / 2,
         y = center.y - h / 2;
       const style = swatch(cell, series, j, sw);
-      const show = cell.showValue ?? (m.showValues && (m.mode !== "stacked" || len > 0));
-      const value = cell.label?.text ?? String(cell.value).replace(/^-/, "−");
+      const show = cell.showValue ?? (m.showValues && (!stackedColumns(m) || len > 0));
+      const value =
+        cell.label?.text ?? (m.mode === "percent" ? displayShare(end - start) : String(cell.value).replace(/^-/, "−"));
       const size = cell.label?.fontSize ?? m.valueSize ?? fs;
       const side = end >= start ? 1 : -1;
-      const middle = m.mode === "stacked";
+      const middle = stackedColumns(m);
       const span = horizontal ? printLabelWidth(value, size) / 2 + fs * 0.2 : size * 0.65;
       const offset = p(0, middle ? 0 : side * span);
       let anchor = middle ? center : at;
       if (middle && m.cut && !cell.label && Math.min(low, high) < split && Math.max(low, high) > split) {
         const edge = Math.abs(high - split) > Math.abs(low - split) ? high : low;
         anchor = p(along, (split + edge) / 2);
+      }
+      if (cell.label && cell.labelSide) {
+        const direction = horizontal ? (center.x < m.width / 2 ? 1 : -1) : center.y < -m.height / 2 ? 1 : -1;
+        const s = cell.labelSide === "before" ? -1 : 1;
+        const {width, height} = labelBox(cell.label, anchor, size);
+        offset.x = horizontal ? direction * (width / 2 + size) : s * (barWidth / 2 + width / 2 + size * 0.85);
+        offset.y = horizontal ? s * (barWidth / 2 + height / 2 + size * 0.42) : direction * (height / 2 + size);
       }
       const label = {show: !!cell.label || !!show, value, anchor, size, offset};
       return {
@@ -150,6 +169,7 @@ export function columnLayout(m: Chart) {
         d: columnRect(x, y, w, h),
       };
     });
+    if (m.mode === "percent") liftShares(bars, horizontal, barWidth, range);
     return {group, i, u, anchor, dx, dy, bars};
   });
   const bars = groups.flatMap((g) => g.bars);

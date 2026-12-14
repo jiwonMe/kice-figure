@@ -18,6 +18,8 @@ export interface ColumnValue extends ColumnStyle {
   /** A grouped ordinate or a signed contribution to its stack. */
   value: number;
   label?: OffsetLabel;
+  /** Position a callout on the previous or next category side. Explicit offsets override the dock. */
+  labelSide?: "before" | "after";
   showValue?: boolean;
 }
 export interface ColumnGroup {
@@ -52,7 +54,8 @@ export interface ColumnChartMark extends DiagramPoint {
   max: number;
   baseline?: number;
   horizontal?: boolean;
-  mode?: "grouped" | "stacked";
+  /** In percent mode the source values remain in their original units. */
+  mode?: "grouped" | "stacked" | "percent";
   series: ColumnSeries[];
   groups: ColumnGroup[];
   barWidth?: number;
@@ -61,7 +64,7 @@ export interface ColumnChartMark extends DiagramPoint {
   fontSize?: number;
   valueSize?: number;
   showValues?: boolean;
-  frame?: "axes" | "box" | "none";
+  frame?: "axes" | "box" | "none" | "value";
   arrow?: boolean;
   headSize?: number;
   divisions?: number;

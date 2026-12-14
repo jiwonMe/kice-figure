@@ -1,6 +1,7 @@
+import {shiftShares, rowTotal} from "./column-share.js";
 import {suggestBreak} from "./axis-break.js";
 import type {ColumnChartMark as Chart, ColumnGroup, ColumnSeries} from "./column-types.js";
-import {clamp, compact, columnLayout, columnScale, columnValues, columnInk} from "./column-geometry.js";
+import {clamp, compact, stackedColumns, columnLayout, columnScale, columnValues, columnInk} from "./column-geometry.js";
 import {nextId} from "../science-edit.js";
 import {address, parseClipboard, type Sheet} from "../workspace/sheet.js";
 import type {Path} from "../workspace/figure-path.js";
@@ -99,7 +100,7 @@ export function removeColumnPart(m: Chart, key: string): Chart {
   const next = structuredClone(m);
   if (kind === "cell") {
     const c = next.groups[i].values[j];
-    c.value = m.mode === "stacked" ? 0 : columnScale(m).base;
+    c.value = stackedColumns(m) ? 0 : columnScale(m).base;
     delete c.label;
     c.showValue = false;
   } else if (kind === "group" && m.groups.length > 1) next.groups.splice(i, 1);
@@ -115,12 +116,12 @@ function increase(m: Chart, kind: "group" | "series") {
   if (kind === "series") {
     const id = nextId(m.series, "S");
     m.series.push({id, label: {text: "계열 " + id.slice(1)}, fill: columnInk[m.series.length % columnInk.length]});
-    for (const group of m.groups) group.values.push({value: m.mode === "stacked" ? 0 : columnScale(m).base});
+    for (const group of m.groups) group.values.push({value: stackedColumns(m) ? 0 : columnScale(m).base});
   } else {
     const names = new Set(m.groups.map((g) => g.label?.text));
     let i = m.groups.length;
     while (names.has(categoryName(i))) i++;
-    const value = m.mode === "stacked" ? 0 : columnScale(m).base;
+    const value = stackedColumns(m) ? 0 : columnScale(m).base;
     m.groups.push({label: {text: categoryName(i)}, values: m.series.map(() => ({value}))});
   }
 }
@@ -152,8 +153,12 @@ export function fitColumnDomain(m: Chart, shrink = false): Chart {
     s = columnScale(m);
   const min = Math.min(...vals),
     max = Math.max(...vals);
-  if (shrink || min < s.min) next.min = roundAway(min);
-  if (shrink || max > s.max) next.max = roundAway(max);
+  if (m.mode === "percent") {
+    next.min = 0;
+    next.max = 100;
+    next.baseline = 0;
+  } else if (shrink || min < s.min) next.min = roundAway(min);
+  if (m.mode !== "percent" && (shrink || max > s.max)) next.max = roundAway(max);
   if (next.max <= (next.min ?? 0)) next.max = (next.min ?? 0) + 1;
   if (next.cut && (next.cut.low <= (next.min ?? 0) || next.cut.high >= next.max || vals.some(s.omitted)))
     delete next.cut;
@@ -173,6 +178,49 @@ export function columnBreak(m: Chart) {
     .flatMap((b) => [b.start, b.end]);
   return suggestBreak(min, max, values);
 }
+/** Dragging one or more boundaries never alters a nonempty row's total.
+ * When the last section is selected, use its leading edge. */
+export function moveShareEdges(
+  m: Chart,
+  i: number,
+  js: number[],
+  delta: number,
+  shift = false,
+  free = false,
+  l = columnLayout(m),
+) {
+  const row = m.groups[i].values;
+  if (row.length < 2 || !js.length) return row;
+  const index = Math.min(js[0], row.length - 2);
+  const b = l.groups[i].bars[index];
+  const level = clamp(b.high + delta, 0, l.range);
+  let to = l.invert(level, b.end > 0);
+  if (shift && !free) {
+    const ticks = [{v: 0, at: 0}, ...l.ticks.map(({v, t}) => ({v, at: t.at})), {v: l.range, at: 100}];
+    to = ticks.reduce((a, b) => (Math.abs(a.v - level) < Math.abs(b.v - level) ? a : b)).at;
+  }
+  let diff = free || shift || to === 0 || to === 100 ? to - b.end : Math.round(to - b.end);
+  if (l.omitted(b.end + diff)) diff = (level > l.split ? m.cut!.high : m.cut!.low) - b.end;
+  if (!rowTotal(row)) {
+    const next = row.slice();
+    const value = clamp(compact(diff), 0, 100);
+    if (!value) return row;
+    next[index] = {...row[index], value};
+    next[index + 1] = {...row[index + 1], value: compact(100 - value)};
+    return next;
+  }
+  const values = shiftShares(row, js, diff);
+  if (m.cut) {
+    // A second selected edge may hit the gap even if the grabbed edge is clear.
+    const total = rowTotal(values);
+    let sum = 0;
+    for (const {value} of values) {
+      sum += value;
+      if (l.omitted(compact((sum / total) * 100))) return row;
+    }
+  }
+  return values;
+}
 /** Convert an absolute ordinate to a single contribution. The opposite stack
  * never changes sign just because a shared boundary is dragged past it. */
 export function columnInput(
@@ -186,6 +234,10 @@ export function columnInput(
   relative = false,
 ) {
   const b = l.groups[i].bars[j];
+  if (m.mode === "percent") {
+    const active = j === m.series.length - 1 ? b.low : b.high;
+    return moveShareEdges(m, i, [j], level - active, shift, free, l)[j].value;
+  }
   const raw = l.invert(level, b.end > l.base);
   const cut = m.cut;
   const [start, end] = !cut ? [l.min, l.max] : level <= l.split ? [l.min, cut.low] : [cut.high, l.max];
@@ -247,13 +299,19 @@ export function pickColumn(
     : l.bars
         .filter((b) => j === undefined || b.j === j)
         .reduce((prev, b) => (Math.abs(prev.along - u) <= Math.abs(b.along - u) ? prev : b));
-  const value = columnInput(m, b.i, b.j, v, shift, free, l);
-  const q = setColumnValue(m, b.i, b.j, value);
+  let q: Chart;
+  if (m.mode === "percent") {
+    const edge = b.j === m.series.length - 1 ? b.low : b.high;
+    const values = moveShareEdges(m, b.i, [b.j], v - edge, shift, free, l);
+    q = {...m, groups: m.groups.map((g, i) => (i === b.i ? {...g, values} : g))};
+  } else q = setColumnValue(m, b.i, b.j, columnInput(m, b.i, b.j, v, shift, free, l));
+  const value = q.groups[b.i].values[b.j].value;
   return {i: b.i, j: b.j, value, mark: q, bar: columnLayout(q).groups[b.i].bars[b.j]};
 }
 
-function cellNumber(text: string, row: number, col: number) {
-  const t = text
+function cellNumber(text: string, row: number, col: number, percent = false) {
+  const raw = percent && /\d\s*[%％]\s*$/.test(text) ? text.trimEnd().slice(0, -1) : text;
+  const t = raw
     .trim()
     .replaceAll("−", "-")
     .replace(/^(\+|-)?(\d{1,3}(?:,\d{3})+)(\.\d+)?$/, (s) => s.replaceAll(",", ""));
@@ -287,7 +345,7 @@ export function columnSheet(m: Chart, path: Path): Sheet {
             j = col + dj - 1;
           const g = next.groups[i];
           if (j < 0) g.label = {...g.label, text};
-          else g.values[j].value = cellNumber(text, i, j + 1);
+          else g.values[j].value = cellNumber(text, i, j + 1, m.mode === "percent");
         }),
       );
       return write(next);
@@ -303,7 +361,7 @@ export function readColumnTable(m: Chart, raw: string) {
   if (rows.some((r) => r.length !== cols)) throw Error("모든 행의 열 수를 맞추세요.");
   const numeric = (s: string) => {
     try {
-      cellNumber(s, 0, 0);
+      cellNumber(s, 0, 0, m.mode === "percent");
       return true;
     } catch {
       return false;
@@ -325,14 +383,31 @@ export function readColumnTable(m: Chart, raw: string) {
     if (category) g.label = {...g.label, text: rows[i][0]};
     g.values.forEach((cell, j) => {
       const c = j + (category ? 1 : 0);
-      cell.value = cellNumber(rows[i][c], i + Number(header), c);
+      cell.value = cellNumber(rows[i][c], i + Number(header), c, m.mode === "percent");
     });
   });
   return fitColumnDomain(next);
 }
 
-export function arrangeColumns(m: Chart, mode: "grouped" | "stacked", horizontal = !!m.horizontal) {
-  const next = packColumns({...m, mode, horizontal});
+export function arrangeColumns(m: Chart, mode: NonNullable<Chart["mode"]>, horizontal = !!m.horizontal) {
+  const keepStack = stackedColumns(m) && mode !== "grouped" && horizontal === !!m.horizontal;
+  const next = keepStack ? {...m, mode, horizontal} : packColumns({...m, mode, horizontal});
+  if (horizontal !== !!m.horizontal) {
+    for (const group of next.groups) {
+      for (const {label, labelSide} of group.values) {
+        if (labelSide && label && label.dx == null && label.dy == null)
+          label.leaderPath = horizontal ? "yFirst" : "xFirst";
+      }
+    }
+  }
+  if (mode !== m.mode && (mode === "percent" || m.mode === "percent")) {
+    delete next.cut;
+    delete next.ticks;
+    if (mode === "percent") {
+      next.divisions = 5;
+      next.valueTitle ??= {text: "(%)"};
+    } else if (next.valueTitle?.text === "(%)") delete next.valueTitle;
+  }
   return fitColumnDomain(next);
 }
 export function showColumnLegend(m: Chart) {

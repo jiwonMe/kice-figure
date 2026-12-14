@@ -1,3 +1,4 @@
+import {makeShareColumn} from '../src/charts/column-share'
 import {makeRadar} from '../src/charts/radar-edit'
 import {makeExamDialogue} from '../src/diagrams/exam-dialogue-edit'
 import {makeBubble} from '../src/charts/bubble-edit'
@@ -50,6 +51,7 @@ export type ObjectKind =
   | 'koreaMap'
   | 'table'
   | 'crossTable'
+  | 'shareChart'
   | 'annualChart'
   | 'groupedChart'
   | 'climateChart'
@@ -412,6 +414,7 @@ export function createObject(
       return makeTrajectory(cx,cy,unit)
     case 'strata':
       return makeStrata(cx,cy,unit)
+    case 'shareChart': return makeShareColumn(cx,cy,unit)
     case 'annualChart': return makeAnnual(cx,cy,unit)
     case 'groupedChart': return makeGrouped(cx,cy,unit)
     case 'climateChart': return makeClimate(cx,cy,unit)

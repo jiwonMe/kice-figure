@@ -128,7 +128,11 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
         <line y1={-r} y2={r} className="part-hit"/>
         <line y1={-r} y2={r} className="part-line"/>
         <path className="part-guide part-detail" d={`M0,${-r}H${base}V${r}H0M${base},0H0`}/>
-        <TrackGrip/>
+        {shape.share===undefined?<TrackGrip/>:<g>
+          <circle r={10} className="handle-target"/>
+          <rect x={-4} y={-8} width={8} height={16} rx={3} className="control-surface"/>
+          <path d="M-1,-4V4 M1,-4V4" className="glyph-line"/>
+        </g>}
         <path className="part-detail part-line" d="M-10,-3L-13,0L-10,3M10,-3L13,0L10,3"/>
       </g>
     }
@@ -656,12 +660,12 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'comboHeading':return label+' · 위아래로 끌어 묶음 제목을 함께 이동 · Shift 기본 간격'
     case 'comboNode':return label+' · '+formatSize(shape.value)+' · 세로로 끌기 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절'
     case 'comboLimit':return label+' · '+formatSize(shape.value)+' · 세로로 끌어 범위 조절'
-    case 'columnBody':return label+' · 끌어서 높이 변경 · Shift로 여러 막대 선택'
+    case 'columnBody':return shape.share!==undefined?label+' · 인접 구간과 비율 조절 · Shift로 여러 막대 선택':label+' · 끌어서 높이 변경 · Shift로 여러 막대 선택'
     case 'columnWidth':return '끌어서 막대 너비 변경 · Shift 자동 배치'
     case 'columnGroup':return label+' · 끌어서 범주 이동 · Shift로 원래 위치'
     case 'columnBreak':return '물결선을 끌어서 생략 위치 조절'
     case 'columnLegend':return '범례 이동'
-    case 'valueEdge':return label+' · 끌어서 값 변경'
+    case 'valueEdge':return shape.share!==undefined?label+' · 양옆 합계 유지 · Shift 눈금 맞춤 · Ctrl 미세 조절':label+' · 끌어서 값 변경'
     case 'strokeControl':return label+({bend:' · 가운데를 당겨 휘기 · Shift 직선',radius:' · 위아래로 끌어 폭 변경',coils:' · 좌우로 끌어 횟수 변경',lead:' · 안쪽으로 끌어 양쪽 여백 늘리기',head:' · 화살촉 끝에서 멀어지면 커집니다'}[shape.mode])
     case 'dimensionSlide':return label+' · 끌어서 치수선 간격 조절'
     case 'tableEdge':return label+' · '+formatSize(shape.value)
@@ -951,10 +955,10 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'comboNode':
     case 'comboLimit':
     case 'columnWidth':
-    case 'columnBody':
-    case 'valueEdge':
     case 'dimensionSlide':
     case 'tableEdge':return formatSize(s.value)
+    case 'columnBody':return s.share===undefined?formatSize(s.value):formatSize(s.share)+'% · '+formatSize(s.value)
+    case 'valueEdge':return s.share===undefined?formatSize(s.value):formatSize(s.share)+'%  ↔  '+formatSize(s.other??0)+'%'
     case 'frameCorner':return formatSize(s.w)+' × '+formatSize(s.h)
     case 'legendSort':return s.rank+'번'
     case 'stripBand':return formatSize(s.from)+' – '+formatSize(s.to)

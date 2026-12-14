@@ -1,0 +1,275 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 760, "height": 537},
+  "description": "2025-CSAT-hangukji-Q09-F01 · 지역군별 제조업 출하액 구성비 · 상위 세 업종은 도판에 인쇄된 순서대로 표시했다. 구성비는 막대 길이로 읽은 근삿값이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "columnChart",
+      "name": "지역별 제조업 출하액 상위 세 업종과 기타",
+      "x": 49.39,
+      "y": 432.66,
+      "width": 355.02,
+      "height": 430.85,
+      "mode": "percent",
+      "horizontal": true,
+      "frame": "value",
+      "arrow": false,
+      "max": 100,
+      "barWidth": 46.38,
+      "fontSize": 19.9,
+      "strokeWidth": 1.04,
+      "ticks": [
+        {"at": 0, "label": {"text": "0", "dy": 13.14}, "length": 7.2},
+        {"at": 20, "label": {"text": "20", "dy": 13.14}, "length": 7.2},
+        {"at": 40, "label": {"text": "40", "dy": 13.14}, "length": 7.2},
+        {"at": 60, "label": {"text": "60", "dy": 13.14}, "length": 7.2},
+        {"at": 80, "label": {"text": "80", "dy": 13.14}, "length": 7.2},
+        {"at": 100, "label": {"text": "100", "dy": 13.14}, "length": 7.2}
+      ],
+      "series": [
+        {"id": "S1", "label": {"text": "첫 번째 구간"}, "fill": "#ffffff"},
+        {"id": "S2", "label": {"text": "두 번째 구간"}, "fill": "#ffffff"},
+        {"id": "S3", "label": {"text": "세 번째 구간"}, "fill": "#ffffff"},
+        {"id": "S4", "label": {"text": "기타"}, "fill": "#ffffff"}
+      ],
+      "groups": [
+        {
+          "at": 0.120413,
+          "label": {"text": "(가)", "fontSize": 24.03, "dx": -23.8},
+          "values": [
+            {"value": 48.0, "label": {"text": "A", "fontSize": 24.6, "fill": "#111111", "haloWidth": 1.95}, "fill": "#e5e5e5"},
+            {"value": 16.8, "label": {"text": "B", "fontSize": 24.6, "fill": "#ffffff", "haloWidth": 0.42}, "fill": "#5c5c5c"},
+            {
+              "value": 8.4,
+              "label": {"text": "기타 기계 및 장비", "fontSize": 19.94, "leader": true, "leaderPath": "yFirst", "dx": -98.09, "dy": -39.05},
+              "fill": "#ffffff"
+            },
+            {"value": 26.8, "label": {"text": "기타", "fontSize": 20.03}, "fill": "#ffffff"}
+          ]
+        },
+        {
+          "at": 0.364791,
+          "label": {"text": "(나)", "fontSize": 24.03, "dx": -23.8},
+          "values": [
+            {"value": 48.3, "label": {"text": "C", "fontSize": 24.6, "fill": "#111111", "haloWidth": 1.95}, "fill": "#a6a6a6"},
+            {
+              "value": 2.9,
+              "label": {"text": "식료품", "fontSize": 19.94, "leader": true, "leaderPath": "yFirst", "dx": 47.97, "dy": 39.94},
+              "fill": "#ffffff"
+            },
+            {
+              "value": 1.5,
+              "label": {"text": "산업용 기계 및 장비 수리업", "fontSize": 19.04, "leader": true, "leaderPath": "yFirst", "dx": -0.96, "dy": -39.46},
+              "fill": "#ffffff"
+            },
+            {"value": 47.3, "label": {"text": "기타", "fontSize": 20.03}, "fill": "#ffffff"}
+          ]
+        },
+        {
+          "at": 0.60875,
+          "label": {"text": "(다)", "fontSize": 24.03, "dx": -23.8},
+          "values": [
+            {"value": 52.3, "label": {"text": "A", "fontSize": 24.6, "fill": "#111111", "haloWidth": 1.95}, "fill": "#e5e5e5"},
+            {
+              "value": 8.0,
+              "label": {"text": "전기 장비", "fontSize": 19.94, "leader": true, "leaderPath": "yFirst", "dx": -58.89, "dy": -38.28},
+              "fill": "#ffffff"
+            },
+            {
+              "value": 7.9,
+              "label": {"text": "화학 물질 및 화학 제품(의약품 제외)", "fontSize": 19.04, "leader": true, "leaderPath": "yFirst", "dx": -19.87, "dy": 40.18},
+              "fill": "#ffffff"
+            },
+            {"value": 31.8, "label": {"text": "기타", "fontSize": 20.03}, "fill": "#ffffff"}
+          ]
+        },
+        {
+          "at": 0.852965,
+          "label": {"text": "(라)", "fontSize": 24.03, "dx": -23.8},
+          "values": [
+            {
+              "value": 20.9,
+              "label": {"text": "D", "fontSize": 24.6, "fill": "#111111", "haloWidth": 1.95},
+              "fill": "#ffffff",
+              "pattern": {"kind": "hatch", "angle": 45, "spacing": 5.27, "size": 1.13}
+            },
+            {"value": 20.4, "label": {"text": "전기 장비", "fontSize": 17.1}, "fill": "#ffffff"},
+            {
+              "value": 16.9,
+              "label": {"text": "기타 기계 및 장비", "fontSize": 19.94, "leader": true, "leaderPath": "yFirst", "dx": -85.66, "dy": 39.37},
+              "fill": "#ffffff"
+            },
+            {"value": 41.8, "label": {"text": "기타", "fontSize": 20.03}, "fill": "#ffffff"}
+          ]
+        }
+      ],
+      "valueTitle": {"text": "(%)", "fontSize": 20.82, "dx": 32.19, "dy": 12.63}
+    },
+    {
+      "type": "koreaMap",
+      "name": "두 시군을 묶은 지역별 제조업 분포",
+      "x": 465.73,
+      "y": 26.59,
+      "width": 286.01,
+      "height": 405.92,
+      "level": "city",
+      "view": {"east": 1029393.82, "north": 1783005.02, "km": 403.82367, "rotation": 0.0162},
+      "strokeWidth": 0.72,
+      "stroke": "#333333",
+      "fontSize": 23.46,
+      "regions": [
+        {
+          "id": "41220",
+          "fill": "#adadad",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderOnly": true,
+          "leaderWidth": 0.94,
+          "leaderHub": {"x": 37.93, "y": 93.55, "label": "(가)", "dx": -17.01, "dy": -5.44}
+        },
+        {
+          "id": "41590",
+          "fill": "#adadad",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderOnly": true,
+          "leaderWidth": 0.94,
+          "leaderHub": {"x": 37.93, "y": 93.55}
+        },
+        {
+          "id": "51170",
+          "fill": "#adadad",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderOnly": true,
+          "leaderWidth": 0.94,
+          "leaderHub": {"x": 233.18, "y": 47.71, "label": "(나)", "dx": 0.14, "dy": -13.1}
+        },
+        {
+          "id": "51230",
+          "fill": "#adadad",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderOnly": true,
+          "leaderWidth": 0.94,
+          "leaderHub": {"x": 233.18, "y": 47.71}
+        },
+        {
+          "id": "47150",
+          "fill": "#adadad",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderOnly": true,
+          "leaderWidth": 0.94,
+          "leaderHub": {"x": 246.41, "y": 179.51, "label": "(다)", "dx": 18.76, "dy": -2.61}
+        },
+        {
+          "id": "47190",
+          "fill": "#adadad",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderOnly": true,
+          "leaderWidth": 0.94,
+          "leaderHub": {"x": 246.41, "y": 179.51}
+        },
+        {
+          "id": "48310",
+          "fill": "#adadad",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderOnly": true,
+          "leaderWidth": 0.94,
+          "leaderHub": {"x": 225.55, "y": 316.38, "label": "(라)", "dx": 4.71, "dy": 12.19}
+        },
+        {
+          "id": "48120",
+          "fill": "#adadad",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderOnly": true,
+          "leaderWidth": 0.94,
+          "leaderHub": {"x": 225.55, "y": 316.38}
+        }
+      ],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "26", "27", "31", "47", "48", "29", "46", "52", "50"],
+      "insets": [
+        {"area": "ulleung", "x": 267.04, "y": 49.37, "width": 18.96, "height": 18.96, "padding": 5.12},
+        {"area": "dokdo", "x": 275.19, "y": 68.33, "width": 10.81, "height": 10.81, "padding": 4.46},
+        {"area": "jeju", "x": 223.64, "y": 363.45, "width": 62.37, "height": 42.16, "mainIsland": true, "padding": 3.4}
+      ],
+      "detail": 0.21,
+      "islandMinKm2": 1.45,
+      "frameWidth": 1.1
+    },
+    {
+      "type": "text",
+      "name": "＊종사자 수 10인 이상 사업체를 대상으로 ",
+      "encode": {
+        "update": {
+          "x": {"value": 39.7},
+          "y": {"value": 472.9},
+          "text": {"value": "＊종사자 수 10인 이상 사업체를 대상으로 함."},
+          "fontSize": {"value": 16.04},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊＊각 지역군별 출하액 기준 상위 3개 제조",
+      "encode": {
+        "update": {
+          "x": {"value": 23.71},
+          "y": {"value": 496.05},
+          "text": {"value": "＊＊각 지역군별 출하액 기준 상위 3개 제조업만 표현함."},
+          "fontSize": {"value": 17},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2022)",
+      "encode": {
+        "update": {
+          "x": {"value": 21.1},
+          "y": {"value": 518.35},
+          "text": {"value": "(2022)"},
+          "fontSize": {"value": 17.89},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 450.21000000000004},
+          "y": {"value": 518.35},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.89},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

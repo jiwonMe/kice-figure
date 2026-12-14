@@ -6,6 +6,7 @@ export const presets = {
   ...scienceFormats,
   circuit: "전기 회로와 도선·소자",
   table: "표, 병합 셀",
+  shareChart: "행마다 원자료를 100% 누적으로 표시하는 구성비 막대와 비율 축",
   annualChart: "연도 간격을 반영한 시계열 꺾은선",
   groupedChart: "반복 범주별 제목이 있는 묶음 누적 막대",
   climateChart: "월별 기온과 강수량",
@@ -51,6 +52,7 @@ The following keys are PRESET IDS, not arbitrary mark types or fields. Insert th
  * short Korean title alone does not describe the result. */
 const templateTerms: [keyof typeof presets, RegExp][] = [
   ["quadrantPlot", /사분면|원점중심|중앙원점|음수.*산점도|산점도.*음수|기후값차이|기온차이|강수량차이/],
+  ["shareChart", /100%누적|구성비막대|띠그래프|막대.*구성비|가로누적|비율막대|백분율막대/],
   ["annualChart", /시계열|연도별(?:추이|변화|선|꺾은선)|연도간격|연도차이|연도에비례|가구수변화/],
   ["groupedChart", /묶음누적|범주묶기|묶은막대|남녀.*(?:막대|지역별)|지역별.*남녀|막대.*묶음/],
   ["climateChart", /기후그래프|기후도표|기온.*강수|강수.*기온|기온.*강우|강우.*기온|월별강수량/],

@@ -21,7 +21,12 @@ export function flowDiagram(m: FlowDiagramMark) {
     if (shape === "ellipse" && n.caption?.leader) {
       const dx = n.caption.dx ?? 0,
         dy = n.caption.dy ?? q.h + fs * 0.76;
-      surface = Math.hypot(dx, dy) / Math.max(0.0001, Math.hypot(dx / q.w, dy / q.h));
+      surface =
+        n.caption.leaderPath === "xFirst"
+          ? q.w
+          : n.caption.leaderPath === "yFirst"
+            ? q.h
+            : Math.hypot(dx, dy) / Math.max(0.0001, Math.hypot(dx / q.w, dy / q.h));
     }
     offsetLabel(p, n.caption, q, fs, 0, q.h + fs * 0.76, surface);
   }

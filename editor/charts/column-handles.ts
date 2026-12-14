@@ -1,7 +1,7 @@
 import type { ColumnChartMark as Chart } from '../../src/charts/column-types'
 import { labelBox } from '../../src/graphics/diagram-label'
-import { columnLayout, clamp, compact } from '../../src/charts/column-geometry'
-import { columnInput, resizeColumnPlot } from '../../src/charts/column-edit'
+import { columnLayout, clamp, compact, stackedColumns } from '../../src/charts/column-geometry'
+import { moveShareEdges, columnInput, resizeColumnPlot } from '../../src/charts/column-edit'
 import type { Drag, Handle } from '../canvas/gizmo'
 import { round, type Path } from '../model'
 import { offsetGrip } from '../properties/label-handles'
@@ -20,15 +20,25 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
     const name = group.label?.text || '범주 ' + (i + 1)
     const fraction = group.at ?? (i + 0.5) / l.groups.length
     const showFor = [g]
+    const percent = m.mode === 'percent'
+    const move =
+      (indices: number[]): Drag =>
+      (x, y, shift, free) => [
+        [[...path, 'values'], moveShareEdges(m, i, indices, project(x, y).v, shift, free, l)],
+      ]
     for (const b of bars) {
       const { j, cell, center, high, low, label, series } = b
       const c = [...path, 'values', j],
         focus = 'cell:' + i + ':' + j
       const text = name + (m.series.length === 1 ? '' : ' · ' + (series.label?.text || series.id))
-      const drag: Drag = (x, y, shift, free) => {
-        const value = columnInput(m, i, j, high + project(x, y).v, shift, free, l, true)
-        return [[[...c, 'value'], value]]
-      }
+      const share = percent ? compact(b.end - b.start) : undefined
+      const jointDrag = percent ? { group: g, index: j, move } : undefined
+      const drag: Drag = percent
+        ? move([j])
+        : (x, y, shift, free) => {
+            const value = columnInput(m, i, j, high + project(x, y).v, shift, free, l, true)
+            return [[[...c, 'value'], value]]
+          }
       showFor.push(focus)
       if (high !== low)
         bodies.push({
@@ -36,24 +46,29 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
           focus,
           label: text + ' 막대',
           cursor: across,
-          visual: { kind: 'columnBody', width: b.w, height: b.h, horizontal, value: cell.value },
+          visual: { kind: 'columnBody', width: b.w, height: b.h, horizontal, value: cell.value, share },
+          jointDrag,
           drag,
         })
-      controls.push({
-        ...b.at,
-        focus,
-        label: text + ' 값',
-        cursor: across,
-        visual: {
-          kind: 'valueEdge',
-          vertical: !horizontal,
-          span: barWidth,
-          value: cell.value,
-          baseline: (horizontal ? -1 : 1) * (high - low),
-        },
-        drag,
-      })
-      const k = m.mode === 'stacked' ? 0 : m.series.length - 1
+      if (!percent || j + 1 < bars.length)
+        controls.push({
+          ...b.at,
+          jointDrag,
+          focus,
+          label: text + (percent ? ' 비율 경계' : ' 값'),
+          cursor: across,
+          visual: {
+            kind: 'valueEdge',
+            vertical: !horizontal,
+            span: barWidth,
+            share,
+            other: percent ? compact(bars[j + 1].end - bars[j + 1].start) : undefined,
+            value: cell.value,
+            baseline: (horizontal ? -1 : 1) * (high - low),
+          },
+          drag,
+        })
+      const k = stackedColumns(m) ? 0 : m.series.length - 1
       // Choose the outside edge of a group. Width changes keep every group's centre fixed.
       const sign = j < k / 2 ? -1 : 1
       const factor = Math.abs(j - k / 2) + 0.5

@@ -23,6 +23,8 @@ export interface OffsetLabel {
   /** Circular enclosure for printed identifiers, independent of glyph support. */
   circle?: number;
   leader?: boolean;
+  /** First leg of an orthogonal leader. Falls back to the near edge if the label overlaps that leg. */
+  leaderPath?: "xFirst" | "yFirst";
   haloWidth?: number;
 }
 function parts(line: string, fs: number, mathSize?: number) {
@@ -123,6 +125,42 @@ export function labelBox(label: OffsetLabel, at: DiagramPoint, fs: number, dx = 
   return {x, y, width: Math.max(width, diameter), height: Math.max(height, diameter), size, dx: x - at.x, dy: y - at.y};
 }
 
+export function labelElbow(
+  at: DiagramPoint,
+  box: ReturnType<typeof labelBox>,
+  first: "xFirst" | "yFirst",
+  surface = 0,
+) {
+  const {x, y, width, height, dx, dy} = box;
+  const u = Math.abs(dx) - width / 2 - 2,
+    v = Math.abs(dy) - height / 2 - 2;
+  const canX = first === "xFirst" && v > 0 && Math.abs(dx) > surface;
+  const canY = first === "yFirst" && u > 0 && Math.abs(dy) > surface;
+  if (canX)
+    return [
+      {x: at.x + Math.sign(dx) * surface, y: at.y},
+      {x, y: at.y},
+      {x, y: at.y + Math.sign(dy) * v},
+    ];
+  if (canY)
+    return [
+      {x: at.x, y: at.y + Math.sign(dy) * surface},
+      {x: at.x, y},
+      {x: at.x + Math.sign(dx) * u, y},
+    ];
+  if (u > surface)
+    return [
+      {x: at.x + Math.sign(dx) * surface, y: at.y},
+      {x: at.x + Math.sign(dx) * u, y: at.y},
+    ];
+  if (v > surface)
+    return [
+      {x: at.x, y: at.y + Math.sign(dy) * surface},
+      {x: at.x, y: at.y + Math.sign(dy) * v},
+    ];
+  return [];
+}
+
 export function offsetLabel(
   p: DiagramPainter,
   text: OffsetLabel | undefined,
@@ -135,7 +173,10 @@ export function offsetLabel(
   if (!text?.text) return;
   const b = labelBox(text, at, fs, dx, dy);
   const {x, y, width: w, height: h, size} = b;
-  if (text.leader) {
+  if (text.leader && text.leaderPath) {
+    const pts = labelElbow(at, b, text.leaderPath, surface);
+    for (let i = 1; i < pts.length; i++) p.line(pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y, 0.9);
+  } else if (text.leader) {
     const t =
       1 - Math.min(1, (w / 2 + 2) / Math.max(0.001, Math.abs(b.dx)), (h / 2 + 2) / Math.max(0.001, Math.abs(b.dy)));
     if (surface !== undefined) {

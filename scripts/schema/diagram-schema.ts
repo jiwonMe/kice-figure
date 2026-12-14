@@ -48,6 +48,7 @@ export const offsetLabel = object(
     box: labelFrame,
     circle: positive,
     leader: flag,
+    leaderPath: {enum:["xFirst","yFirst"]},
     haloWidth: {...number, minimum: 0},
   },
   ["text"],

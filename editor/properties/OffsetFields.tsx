@@ -93,6 +93,14 @@ export function OffsetFields({
             </>
           )}
           {leader && toggle([...p, 'leader'], '지시선')}
+          {leader &&
+            value.leader &&
+            fields.optional(
+              [...p, 'leaderPath'],
+              '지시선 모양',
+              { xFirst: '가로 → 세로', yFirst: '세로 → 가로' },
+              '직선',
+            )}
         </details>
       )}
     </>

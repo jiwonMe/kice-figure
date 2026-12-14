@@ -1,6 +1,7 @@
 import {withTextOrigin} from "../print/text-source.js";
 import {DiagramPainter} from "../graphics/diagram.js";
 import {inkPattern} from "../graphics/diagram-pattern.js";
+import {printLabelWidth} from "../print/typography.js";
 import {offsetLabel} from "../graphics/diagram-label.js";
 import {columnLayout, columnRect} from "./column-geometry.js";
 import type {ColumnChartMark} from "./column-types.js";
@@ -33,7 +34,8 @@ export function columnChart(m: ColumnChartMark) {
       const h = m.headSize ?? fs * 0.6;
       ink.arrow(p(0, 0), p(0, range), sw, h, h * 0.65);
     } else line(p(0, 0), p(0, range));
-    if (!boxed || (level(base) > 0 && level(base) < range)) line(p(0, level(base)), p(extent, level(base)));
+    if (m.frame !== "value" && (!boxed || (level(base) > 0 && level(base) < range)))
+      line(p(0, level(base)), p(extent, level(base)));
   }
   for (const [i, {t, a, b, anchor, dx, dy, length}] of ticks.entries()) {
     if (!m.ticks && t.label) withTextOrigin(m, t.label, "ticks", i, "label");
@@ -49,8 +51,16 @@ export function columnChart(m: ColumnChartMark) {
     if (!label.show) continue;
     const {anchor, offset, size} = label;
     if (cell.label) offsetLabel(ink, cell.label, anchor, size, offset.x, offset.y);
-    else
-      ink.label(cell, "value", () => ink.text(anchor.x + offset.x, anchor.y + offset.y, label.value, {fontSize: size}));
+    else {
+      const x = anchor.x + offset.x,
+        y = anchor.y + offset.y;
+      if (m.mode === "percent" && (offset.x || offset.y)) {
+        const space = m.horizontal ? size * 0.65 : printLabelWidth(label.value, size) / 2 + 2;
+        if (Math.abs(m.horizontal ? offset.y : offset.x) > space)
+          ink.line(anchor.x, anchor.y, m.horizontal ? x : x - space, m.horizontal ? y + space : y, sw * 0.75);
+      }
+      ink.label(cell, "value", () => ink.text(x, y, label.value, {fontSize: size}));
+    }
   }
   for (const key of ["valueTitle", "groupTitle"] as const) {
     const {at, offset} = l[key];

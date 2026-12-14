@@ -2,7 +2,7 @@
 
 # 사회탐구 지도·공간 분포
 
-[과목 목록](../../README.md) · 165 / 371개 편집 가능
+[과목 목록](../../README.md) · 166 / 371개 편집 가능
 
 지도와 함께 쓰인 표와 그래프 등 보조 분류를 포함합니다. **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -28,6 +28,7 @@
 | 2026 6월 | 4번 F02 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2026-JUN-hangukji-Q04-F02) · [백지](https://kice-figure.vercel.app/?recreate=2026-JUN-hangukji-Q04-F02) | [JSON](../../reference/2026-JUN-hangukji-Q04-F02.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2026-JUN-hangukji-Q04-F02.png) |
 | 2025 수능 | 3번 F01 | 행정구역·국가 식별도 | 설명 카드 · 표 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-hangukji-Q03-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-hangukji-Q03-F01) | [JSON](../../reference/2025-CSAT-hangukji-Q03-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2025-CSAT-hangukji-Q03-F01.png) |
 | 2025 수능 | 5번 F01 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-hangukji-Q05-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-hangukji-Q05-F01) | [JSON](../../reference/2025-CSAT-hangukji-Q05-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2025-CSAT-hangukji-Q05-F01.png) |
+| 2025 수능 | 9번 F01 | 행정구역·국가 식별도 | 비교·누적 막대그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-hangukji-Q09-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-hangukji-Q09-F01) | [JSON](../../reference/2025-CSAT-hangukji-Q09-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2025-CSAT-hangukji-Q09-F01.png) |
 | 2025 수능 | 13번 F01 | 위치점도 | 파형과 구간별 그래프 · 한국 지도 · 설명 카드 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-hangukji-Q13-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-hangukji-Q13-F01) | [JSON](../../reference/2025-CSAT-hangukji-Q13-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_한국지리_2025-CSAT-hangukji-Q13-F01.png) |
 | 2025 수능 | 16번 F01 | 행정구역·국가 식별도 | 복합 그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-hangukji-Q16-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-hangukji-Q16-F01) | [JSON](../../reference/2025-CSAT-hangukji-Q16-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2025-CSAT-hangukji-Q16-F01.png) |
 | 2025 수능 | 18번 F01 | 행정구역·국가 식별도 | 복합 그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-hangukji-Q18-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-hangukji-Q18-F01) | [JSON](../../reference/2025-CSAT-hangukji-Q18-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2025-CSAT-hangukji-Q18-F01.png) |

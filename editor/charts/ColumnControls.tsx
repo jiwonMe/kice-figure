@@ -8,7 +8,8 @@ import { OffsetFields } from '../properties/OffsetFields'
 import { PatternFields } from '../drawing/PatternFields'
 import type { Path } from '../model'
 import type { ColumnChartMark as Chart, ColumnStyle } from '../../src/charts/column-types'
-import { columnLayout, columnInk } from '../../src/charts/column-geometry'
+import { displayShare, setPercent } from '../../src/charts/column-share'
+import { columnLayout, columnInk, stackedColumns } from '../../src/charts/column-geometry'
 import {
   columnSheet,
   columnPart,
@@ -49,7 +50,32 @@ export function ColumnControls(props: ScienceProps<Chart>) {
     for (const b of bars) options.push(['cell:' + i + ':' + b.j, groupName(i) + ' · ' + seriesName(b.j)])
   })
   m.ticks?.forEach((t, k) => options.push(['tick:' + k, '눈금 · ' + (t.label?.text || t.at)]))
-  const stacked = m.mode === 'stacked'
+  const stacked = stackedColumns(m)
+  const percent = m.mode === 'percent'
+  const allowPercent = !m.groups.some((g) => g.values.some((c) => c.value < 0))
+  const layoutOptions: [string, string][] = [
+    ['grouped', '나란히'],
+    ['stacked', '누적'],
+  ]
+  if (allowPercent) layoutOptions.push(['percent', '100% 누적'])
+  const placeLabel = (i: number, j: number, side: number) => {
+    const bar = groups[i].bars[j]
+    const cell = bar.cell
+    const label = { ...(cell.label ?? { text: seriesName(j) }) }
+    delete label.dx
+    delete label.dy
+    const next = { ...cell, label }
+    if (side) {
+      label.leader = true
+      label.leaderPath = horizontal ? 'yFirst' : 'xFirst'
+      next.labelSide = side < 0 ? 'before' : 'after'
+    } else {
+      delete label.leader
+      delete label.leaderPath
+      delete next.labelSide
+    }
+    set(['groups', i, 'values', j], next)
+  }
   const drop = (
     <div className="science-row">
       <button
@@ -65,9 +91,9 @@ export function ColumnControls(props: ScienceProps<Chart>) {
   const v = (i: number, j: number) => (
     <Numeric
       key={i + '-' + j}
-      name={kind === 'cell' ? '막대 값' : seriesName(j)}
+      name={kind === 'cell' ? (percent ? '원자료 값' : '막대 값') : seriesName(j)}
       value={m.groups[i].values[j].value}
-      bounds={[-1e12, 1e12, 0.1]}
+      bounds={[percent ? 0 : -1e12, 1e12, 0.1]}
       change={(n, k) => update([[base, setColumnValue(m, i, j, n)]], k)}
     />
   )
@@ -134,16 +160,36 @@ export function ColumnControls(props: ScienceProps<Chart>) {
         return (
           <Section name={groupName(i) + ' · ' + seriesName(j)}>
             {v(i, j)}
+            {percent && m.series.length > 1 && (
+              <>
+                <Numeric
+                  name="구성비 (%)"
+                  value={Number((bar.end - bar.start).toFixed(3))}
+                  bounds={[0, 100, 0.1]}
+                  change={(n, k) => update([[base, setPercent(m, i, j, n)]], k)}
+                />
+                <p className="science-help">
+                  합계 {Number(m.groups[i].values.reduce((s, c) => s + c.value, 0).toPrecision(8))} 중{' '}
+                  {displayShare(bar.end - bar.start)}입니다. 구성비를 입력하면 나머지 구간이 비례해서 바뀝니다.
+                </p>
+              </>
+            )}
             {!cell.label && toggle([...path, 'showValue'], '이 값 표시', !!m.showValues)}
             <OffsetFields
               fields={fields}
               p={[...path, 'label']}
               label="값 대신 쓸 글자"
+              leader
               value={cell.label}
               fs={label.size}
               dx={label.offset.x}
               dy={label.offset.y}
             />
+            <div className="science-row" role="group" aria-label="막대 이름 위치">
+              <button onClick={() => placeLabel(i, j, -1)}>{horizontal ? '위로 빼기' : '왼쪽으로 빼기'}</button>
+              <button onClick={() => placeLabel(i, j, 1)}>{horizontal ? '아래로 빼기' : '오른쪽으로 빼기'}</button>
+              {cell.label && <button onClick={() => placeLabel(i, j, 0)}>기본 위치</button>}
+            </div>
             {style(path, cell, j, series)}
             <div className="science-row">
               <button onClick={() => selectPart('series:' + j)}>계열 서식</button>
@@ -201,15 +247,26 @@ export function ColumnControls(props: ScienceProps<Chart>) {
         return (
           <>
             <Section name="수치축">
-              {num(['min'], '최솟값', 0, -1e12, l.max, 0.1)}
-              {num(['max'], '최댓값', 0, l.min, 1e12, 0.1)}
-              {num(['baseline'], '기준값', l.base, l.min, l.max, 0.1)}
-              <div className="science-row">
-                <button onClick={() => change(fitColumnDomain(m, true))}>값 범위에 맞추기</button>
-                {m.baseline != null && <button onClick={() => clear(['baseline'])}>기준값 자동</button>}
-              </div>
-              {choose(['frame'], '축 모양', { axes: '축', box: '사각 테두리', none: '축 없음' })}
-              {(!m.frame || m.frame === 'axes') && (
+              {percent ? (
+                <p className="science-help">100% 누적 막대는 모든 행에 0~100% 공통 축을 씁니다.</p>
+              ) : (
+                <>
+                  {num(['min'], '최솟값', 0, -1e12, l.max, 0.1)}
+                  {num(['max'], '최댓값', 0, l.min, 1e12, 0.1)}
+                  {num(['baseline'], '기준값', l.base, l.min, l.max, 0.1)}
+                  <div className="science-row">
+                    <button onClick={() => change(fitColumnDomain(m, true))}>값 범위에 맞추기</button>
+                    {m.baseline != null && <button onClick={() => clear(['baseline'])}>기준값 자동</button>}
+                  </div>
+                </>
+              )}
+              {choose(['frame'], '축 모양', {
+                axes: '축',
+                value: '수치축만',
+                box: '사각 테두리',
+                none: '축 없음',
+              })}
+              {(!m.frame || m.frame === 'axes' || m.frame === 'value') && (
                 <>
                   {toggle(['arrow'], '끝 화살표', true)}
                   {m.arrow !== false && num(['headSize'], '화살촉 길이', fs * 0.6, 0.1, 100)}
@@ -330,13 +387,19 @@ export function ColumnControls(props: ScienceProps<Chart>) {
             <Section name="막대 배치">
               <Pick
                 label="배치"
-                value={stacked ? 'stacked' : 'grouped'}
-                options={[
-                  ['grouped', '나란히'],
-                  ['stacked', '누적'],
-                ]}
-                change={(v) => change(arrangeColumns(m, v === 'stacked' ? 'stacked' : 'grouped'))}
+                value={m.mode ?? 'grouped'}
+                options={layoutOptions}
+                change={(v) => change(arrangeColumns(m, v as NonNullable<Chart['mode']>))}
               />
+              {!allowPercent && (
+                <p className="science-help">음수가 있는 데이터는 100% 누적을 사용할 수 없습니다.</p>
+              )}
+              {percent && (
+                <p className="science-help">
+                  표에는 원자료를 입력하세요. 구간 경계를 끌면 행 합계를 유지하며 양옆 값을 조절합니다. Shift로
+                  눈금에 맞추고 Ctrl로 미세 조절하세요.
+                </p>
+              )}
               <Toggle
                 label="가로 방향"
                 checked={horizontal}

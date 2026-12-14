@@ -19095,7 +19095,8 @@
         "mode": {
           "enum": [
             "grouped",
-            "stacked"
+            "stacked",
+            "percent"
           ]
         },
         "series": {
@@ -19180,6 +19181,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -19394,6 +19401,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -19490,6 +19503,12 @@
                         "leader": {
                           "type": "boolean"
                         },
+                        "leaderPath": {
+                          "enum": [
+                            "xFirst",
+                            "yFirst"
+                          ]
+                        },
                         "haloWidth": {
                           "type": "number",
                           "minimum": 0
@@ -19497,6 +19516,12 @@
                       },
                       "required": [
                         "text"
+                      ]
+                    },
+                    "labelSide": {
+                      "enum": [
+                        "before",
+                        "after"
                       ]
                     },
                     "showValue": {
@@ -19653,7 +19678,8 @@
           "enum": [
             "axes",
             "box",
-            "none"
+            "none",
+            "value"
           ]
         },
         "arrow": {
@@ -19749,6 +19775,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -19857,6 +19889,12 @@
             "leader": {
               "type": "boolean"
             },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -19938,6 +19976,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -20428,6 +20472,12 @@
             "leader": {
               "type": "boolean"
             },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -20509,6 +20559,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -20623,6 +20679,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -20762,6 +20824,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -21333,6 +21401,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -21439,6 +21513,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -22070,6 +22150,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -22383,6 +22469,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -22533,6 +22625,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -22614,6 +22712,12 @@
                 },
                 "leader": {
                   "type": "boolean"
+                },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
                 },
                 "haloWidth": {
                   "type": "number",
@@ -23179,6 +23283,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -23319,6 +23429,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -23454,6 +23570,12 @@
                 },
                 "leader": {
                   "type": "boolean"
+                },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
                 },
                 "haloWidth": {
                   "type": "number",
@@ -23730,6 +23852,12 @@
             "leader": {
               "type": "boolean"
             },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -23811,6 +23939,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -25528,6 +25662,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -25609,6 +25749,12 @@
                 },
                 "leader": {
                   "type": "boolean"
+                },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
                 },
                 "haloWidth": {
                   "type": "number",
@@ -25775,6 +25921,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -25856,6 +26008,12 @@
                 },
                 "leader": {
                   "type": "boolean"
+                },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
                 },
                 "haloWidth": {
                   "type": "number",
@@ -25997,6 +26155,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -26129,6 +26293,12 @@
                 },
                 "leader": {
                   "type": "boolean"
+                },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
                 },
                 "haloWidth": {
                   "type": "number",
@@ -26263,6 +26433,12 @@
             "leader": {
               "type": "boolean"
             },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -26344,6 +26520,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -27142,6 +27324,12 @@
               "leader": {
                 "type": "boolean"
               },
+              "leaderPath": {
+                "enum": [
+                  "xFirst",
+                  "yFirst"
+                ]
+              },
               "haloWidth": {
                 "type": "number",
                 "minimum": 0
@@ -27290,6 +27478,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -27440,6 +27634,12 @@
                 },
                 "leader": {
                   "type": "boolean"
+                },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
                 },
                 "haloWidth": {
                   "type": "number",
@@ -28104,6 +28304,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -28185,6 +28391,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -28294,6 +28506,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -28454,6 +28672,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -28638,6 +28862,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -28799,6 +29029,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -28903,6 +29139,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -29743,6 +29985,12 @@
             "leader": {
               "type": "boolean"
             },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -30249,6 +30497,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -30730,6 +30984,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -30832,6 +31092,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -30975,6 +31241,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -31057,6 +31329,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -31138,6 +31416,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -31275,6 +31559,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -31624,6 +31914,12 @@
                                     },
                                     "leader": {
                                       "type": "boolean"
+                                    },
+                                    "leaderPath": {
+                                      "enum": [
+                                        "xFirst",
+                                        "yFirst"
+                                      ]
                                     },
                                     "haloWidth": {
                                       "type": "number",
@@ -32038,6 +32334,12 @@
                                     "leader": {
                                       "type": "boolean"
                                     },
+                                    "leaderPath": {
+                                      "enum": [
+                                        "xFirst",
+                                        "yFirst"
+                                      ]
+                                    },
                                     "haloWidth": {
                                       "type": "number",
                                       "minimum": 0
@@ -32119,6 +32421,12 @@
                                     },
                                     "leader": {
                                       "type": "boolean"
+                                    },
+                                    "leaderPath": {
+                                      "enum": [
+                                        "xFirst",
+                                        "yFirst"
+                                      ]
                                     },
                                     "haloWidth": {
                                       "type": "number",
@@ -32326,6 +32634,12 @@
                                     },
                                     "leader": {
                                       "type": "boolean"
+                                    },
+                                    "leaderPath": {
+                                      "enum": [
+                                        "xFirst",
+                                        "yFirst"
+                                      ]
                                     },
                                     "haloWidth": {
                                       "type": "number",
@@ -32871,6 +33185,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -32953,6 +33273,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -33034,6 +33360,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -33160,6 +33492,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -33241,6 +33579,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -33815,6 +34159,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -34206,6 +34556,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -34423,6 +34779,12 @@
                         "leader": {
                           "type": "boolean"
                         },
+                        "leaderPath": {
+                          "enum": [
+                            "xFirst",
+                            "yFirst"
+                          ]
+                        },
                         "haloWidth": {
                           "type": "number",
                           "minimum": 0
@@ -34537,6 +34899,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -34755,6 +35123,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -34844,6 +35218,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -35248,6 +35628,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -35329,6 +35715,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -35536,6 +35928,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -36128,6 +36526,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -36236,6 +36640,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -36644,6 +37054,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -36783,6 +37199,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -36872,6 +37294,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -37376,6 +37804,12 @@
                         "leader": {
                           "type": "boolean"
                         },
+                        "leaderPath": {
+                          "enum": [
+                            "xFirst",
+                            "yFirst"
+                          ]
+                        },
                         "haloWidth": {
                           "type": "number",
                           "minimum": 0
@@ -37561,6 +37995,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -37652,6 +38092,12 @@
             "leader": {
               "type": "boolean"
             },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -37733,6 +38179,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -38228,6 +38680,12 @@
             "leader": {
               "type": "boolean"
             },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -38649,6 +39107,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -38840,6 +39304,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -39513,6 +39983,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -39605,6 +40081,12 @@
               },
               "leader": {
                 "type": "boolean"
+              },
+              "leaderPath": {
+                "enum": [
+                  "xFirst",
+                  "yFirst"
+                ]
               },
               "haloWidth": {
                 "type": "number",
@@ -40082,6 +40564,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -40163,6 +40651,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -40426,6 +40920,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -40518,6 +41018,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -40654,6 +41160,12 @@
                         },
                         "leader": {
                           "type": "boolean"
+                        },
+                        "leaderPath": {
+                          "enum": [
+                            "xFirst",
+                            "yFirst"
+                          ]
                         },
                         "haloWidth": {
                           "type": "number",
@@ -41070,6 +41582,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -41151,6 +41669,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -41306,6 +41830,12 @@
                         },
                         "leader": {
                           "type": "boolean"
+                        },
+                        "leaderPath": {
+                          "enum": [
+                            "xFirst",
+                            "yFirst"
+                          ]
                         },
                         "haloWidth": {
                           "type": "number",
@@ -41485,6 +42015,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -41655,6 +42191,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -41736,6 +42278,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -41927,6 +42475,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -42034,6 +42588,12 @@
                 },
                 "leader": {
                   "type": "boolean"
+                },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
                 },
                 "haloWidth": {
                   "type": "number",
@@ -42625,6 +43185,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -42752,6 +43318,12 @@
                                 },
                                 "leader": {
                                   "type": "boolean"
+                                },
+                                "leaderPath": {
+                                  "enum": [
+                                    "xFirst",
+                                    "yFirst"
+                                  ]
                                 },
                                 "haloWidth": {
                                   "type": "number",
@@ -42984,6 +43556,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -43099,6 +43677,12 @@
                             "leader": {
                               "type": "boolean"
                             },
+                            "leaderPath": {
+                              "enum": [
+                                "xFirst",
+                                "yFirst"
+                              ]
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -43180,6 +43764,12 @@
                             },
                             "leader": {
                               "type": "boolean"
+                            },
+                            "leaderPath": {
+                              "enum": [
+                                "xFirst",
+                                "yFirst"
+                              ]
                             },
                             "haloWidth": {
                               "type": "number",
@@ -43289,6 +43879,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -43684,6 +44280,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -43822,6 +44424,12 @@
                             "leader": {
                               "type": "boolean"
                             },
+                            "leaderPath": {
+                              "enum": [
+                                "xFirst",
+                                "yFirst"
+                              ]
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -43955,6 +44563,12 @@
                             "leader": {
                               "type": "boolean"
                             },
+                            "leaderPath": {
+                              "enum": [
+                                "xFirst",
+                                "yFirst"
+                              ]
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -44044,6 +44658,12 @@
                             },
                             "leader": {
                               "type": "boolean"
+                            },
+                            "leaderPath": {
+                              "enum": [
+                                "xFirst",
+                                "yFirst"
+                              ]
                             },
                             "haloWidth": {
                               "type": "number",
@@ -44252,6 +44872,12 @@
                             "leader": {
                               "type": "boolean"
                             },
+                            "leaderPath": {
+                              "enum": [
+                                "xFirst",
+                                "yFirst"
+                              ]
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -44385,6 +45011,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -44466,6 +45098,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -44585,6 +45223,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -44694,6 +45338,12 @@
                 },
                 "leader": {
                   "type": "boolean"
+                },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
                 },
                 "haloWidth": {
                   "type": "number",
@@ -45135,6 +45785,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -45216,6 +45872,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -45306,6 +45968,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -45416,6 +46084,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -45610,6 +46284,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -46079,6 +46759,12 @@
                     "leader": {
                       "type": "boolean"
                     },
+                    "leaderPath": {
+                      "enum": [
+                        "xFirst",
+                        "yFirst"
+                      ]
+                    },
                     "haloWidth": {
                       "type": "number",
                       "minimum": 0
@@ -46203,6 +46889,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -46302,6 +46994,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -46420,6 +47118,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -46514,6 +47218,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -46633,6 +47343,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -46760,6 +47476,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -46865,6 +47587,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -47237,6 +47965,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -47327,6 +48061,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -47492,6 +48232,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -47582,6 +48328,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -47749,6 +48501,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -47839,6 +48597,12 @@
                         },
                         "leader": {
                           "type": "boolean"
+                        },
+                        "leaderPath": {
+                          "enum": [
+                            "xFirst",
+                            "yFirst"
+                          ]
                         },
                         "haloWidth": {
                           "type": "number",
@@ -48015,6 +48779,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -48160,6 +48930,12 @@
                             "leader": {
                               "type": "boolean"
                             },
+                            "leaderPath": {
+                              "enum": [
+                                "xFirst",
+                                "yFirst"
+                              ]
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -48241,6 +49017,12 @@
                             },
                             "leader": {
                               "type": "boolean"
+                            },
+                            "leaderPath": {
+                              "enum": [
+                                "xFirst",
+                                "yFirst"
+                              ]
                             },
                             "haloWidth": {
                               "type": "number",
@@ -48370,6 +49152,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -48511,6 +49299,12 @@
                             "leader": {
                               "type": "boolean"
                             },
+                            "leaderPath": {
+                              "enum": [
+                                "xFirst",
+                                "yFirst"
+                              ]
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -48599,6 +49393,12 @@
                                 },
                                 "leader": {
                                   "type": "boolean"
+                                },
+                                "leaderPath": {
+                                  "enum": [
+                                    "xFirst",
+                                    "yFirst"
+                                  ]
                                 },
                                 "haloWidth": {
                                   "type": "number",
@@ -48705,6 +49505,12 @@
                                 },
                                 "leader": {
                                   "type": "boolean"
+                                },
+                                "leaderPath": {
+                                  "enum": [
+                                    "xFirst",
+                                    "yFirst"
+                                  ]
                                 },
                                 "haloWidth": {
                                   "type": "number",
@@ -48884,6 +49690,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -49024,6 +49836,12 @@
                             "leader": {
                               "type": "boolean"
                             },
+                            "leaderPath": {
+                              "enum": [
+                                "xFirst",
+                                "yFirst"
+                              ]
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -49112,6 +49930,12 @@
                                 },
                                 "leader": {
                                   "type": "boolean"
+                                },
+                                "leaderPath": {
+                                  "enum": [
+                                    "xFirst",
+                                    "yFirst"
+                                  ]
                                 },
                                 "haloWidth": {
                                   "type": "number",
@@ -49218,6 +50042,12 @@
                                 },
                                 "leader": {
                                   "type": "boolean"
+                                },
+                                "leaderPath": {
+                                  "enum": [
+                                    "xFirst",
+                                    "yFirst"
+                                  ]
                                 },
                                 "haloWidth": {
                                   "type": "number",
@@ -49395,6 +50225,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -49530,6 +50366,12 @@
                             "leader": {
                               "type": "boolean"
                             },
+                            "leaderPath": {
+                              "enum": [
+                                "xFirst",
+                                "yFirst"
+                              ]
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -49618,6 +50460,12 @@
                                 },
                                 "leader": {
                                   "type": "boolean"
+                                },
+                                "leaderPath": {
+                                  "enum": [
+                                    "xFirst",
+                                    "yFirst"
+                                  ]
                                 },
                                 "haloWidth": {
                                   "type": "number",
@@ -49724,6 +50572,12 @@
                                 },
                                 "leader": {
                                   "type": "boolean"
+                                },
+                                "leaderPath": {
+                                  "enum": [
+                                    "xFirst",
+                                    "yFirst"
+                                  ]
                                 },
                                 "haloWidth": {
                                   "type": "number",
@@ -49871,6 +50725,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -50034,6 +50894,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -51528,6 +52394,12 @@
                         "leader": {
                           "type": "boolean"
                         },
+                        "leaderPath": {
+                          "enum": [
+                            "xFirst",
+                            "yFirst"
+                          ]
+                        },
                         "haloWidth": {
                           "type": "number",
                           "minimum": 0
@@ -51726,6 +52598,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -51837,6 +52715,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -52019,6 +52903,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -52133,6 +53023,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -52254,6 +53150,12 @@
                         },
                         "leader": {
                           "type": "boolean"
+                        },
+                        "leaderPath": {
+                          "enum": [
+                            "xFirst",
+                            "yFirst"
+                          ]
                         },
                         "haloWidth": {
                           "type": "number",
@@ -52663,6 +53565,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -52754,6 +53662,12 @@
                 },
                 "leader": {
                   "type": "boolean"
+                },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
                 },
                 "haloWidth": {
                   "type": "number",
@@ -53444,6 +54358,12 @@
                           "leader": {
                             "type": "boolean"
                           },
+                          "leaderPath": {
+                            "enum": [
+                              "xFirst",
+                              "yFirst"
+                            ]
+                          },
                           "haloWidth": {
                             "type": "number",
                             "minimum": 0
@@ -53530,6 +54450,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -53685,6 +54611,12 @@
                           "leader": {
                             "type": "boolean"
                           },
+                          "leaderPath": {
+                            "enum": [
+                              "xFirst",
+                              "yFirst"
+                            ]
+                          },
                           "haloWidth": {
                             "type": "number",
                             "minimum": 0
@@ -53771,6 +54703,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -53873,6 +54811,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -54024,6 +54968,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -54105,6 +55055,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -54199,6 +55155,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -54340,6 +55302,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -55180,6 +56148,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -55682,6 +56656,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -55813,6 +56793,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -56095,6 +57081,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -56176,6 +57168,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -57508,6 +58506,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -57619,6 +58623,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -57729,6 +58739,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -57852,6 +58868,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -57937,6 +58959,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -58037,6 +59065,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -58216,6 +59250,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -58982,6 +60022,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -59099,6 +60145,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -59180,6 +60232,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -59338,6 +60396,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -59427,6 +60491,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -60142,6 +61212,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -60305,6 +61381,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -60610,6 +61692,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -61865,6 +62953,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -61984,6 +63078,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -62077,6 +63177,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -62492,6 +63598,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -62573,6 +63685,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -62772,6 +63890,12 @@
                           "leader": {
                             "type": "boolean"
                           },
+                          "leaderPath": {
+                            "enum": [
+                              "xFirst",
+                              "yFirst"
+                            ]
+                          },
                           "haloWidth": {
                             "type": "number",
                             "minimum": 0
@@ -62893,6 +64017,12 @@
                 },
                 "leader": {
                   "type": "boolean"
+                },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
                 },
                 "haloWidth": {
                   "type": "number",
@@ -63037,6 +64167,12 @@
                 },
                 "leader": {
                   "type": "boolean"
+                },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
                 },
                 "haloWidth": {
                   "type": "number",
@@ -63621,6 +64757,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -63756,6 +64898,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -64078,6 +65226,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -64209,6 +65363,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -65244,6 +66404,12 @@
                 "leader": {
                   "type": "boolean"
                 },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -65332,6 +66498,12 @@
             "leader": {
               "type": "boolean"
             },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -65413,6 +66585,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -65659,6 +66837,12 @@
                       "leader": {
                         "type": "boolean"
                       },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -65817,6 +67001,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -65898,6 +67088,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -66013,6 +67209,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -66136,6 +67338,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -66246,6 +67454,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -66358,6 +67572,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -67062,6 +68282,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -67190,6 +68416,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -67297,6 +68529,12 @@
                         "leader": {
                           "type": "boolean"
                         },
+                        "leaderPath": {
+                          "enum": [
+                            "xFirst",
+                            "yFirst"
+                          ]
+                        },
                         "haloWidth": {
                           "type": "number",
                           "minimum": 0
@@ -67389,6 +68627,12 @@
                             },
                             "leader": {
                               "type": "boolean"
+                            },
+                            "leaderPath": {
+                              "enum": [
+                                "xFirst",
+                                "yFirst"
+                              ]
                             },
                             "haloWidth": {
                               "type": "number",
@@ -67506,6 +68750,12 @@
                         },
                         "leader": {
                           "type": "boolean"
+                        },
+                        "leaderPath": {
+                          "enum": [
+                            "xFirst",
+                            "yFirst"
+                          ]
                         },
                         "haloWidth": {
                           "type": "number",
@@ -67625,6 +68875,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -67996,6 +69252,12 @@
             "leader": {
               "type": "boolean"
             },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -68077,6 +69339,12 @@
             },
             "leader": {
               "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
             },
             "haloWidth": {
               "type": "number",
@@ -68175,6 +69443,12 @@
                 },
                 "leader": {
                   "type": "boolean"
+                },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
                 },
                 "haloWidth": {
                   "type": "number",
@@ -68278,6 +69552,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -68359,6 +69639,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -68574,6 +69860,12 @@
                   "leader": {
                     "type": "boolean"
                   },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -68655,6 +69947,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -68779,6 +70077,12 @@
                       },
                       "leader": {
                         "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
                       },
                       "haloWidth": {
                         "type": "number",
@@ -68925,6 +70229,12 @@
                   },
                   "leader": {
                     "type": "boolean"
+                  },
+                  "leaderPath": {
+                    "enum": [
+                      "xFirst",
+                      "yFirst"
+                    ]
                   },
                   "haloWidth": {
                     "type": "number",
@@ -71558,6 +72868,12 @@
                     },
                     "leader": {
                       "type": "boolean"
+                    },
+                    "leaderPath": {
+                      "enum": [
+                        "xFirst",
+                        "yFirst"
+                      ]
                     },
                     "haloWidth": {
                       "type": "number",
@@ -86956,6 +88272,12 @@
                     },
                     "leader": {
                       "type": "boolean"
+                    },
+                    "leaderPath": {
+                      "enum": [
+                        "xFirst",
+                        "yFirst"
+                      ]
                     },
                     "haloWidth": {
                       "type": "number",

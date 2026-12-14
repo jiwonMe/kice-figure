@@ -313,7 +313,7 @@ export type ColumnShape =
   | {kind:'comboHeading';width:number}
   | {kind:'comboNode';axis:number;value:number;radius:number;dense:boolean}
   | {kind:'comboLimit';left:boolean;max:boolean;value:number;span:number}
-  | {kind:'columnBody';width:number;height:number;horizontal:boolean;value:number}
+  | {kind:'columnBody';share?:number;width:number;height:number;horizontal:boolean;value:number}
   | {kind:'columnWidth'|'columnGroup';horizontal:boolean;span:number;value:number}
   | {kind:'columnBreak';horizontal:boolean;value:number;d:string;x:number;y:number}
   | {kind:'columnLegend';width:number;height:number}
@@ -344,7 +344,7 @@ export type GizmoShape =
   | {kind:'bubbleTip';dx:number;dy:number;angle:number;active:boolean}
   | {kind:'bubbleBase';vertical:boolean;span:number;at:number}
   | {kind:'boxRound';radius:number;max:number}
-  | {kind:'valueEdge';vertical:boolean;span:number;value:number;baseline:number}
+  | {kind:'valueEdge';share?:number;other?:number;vertical:boolean;span:number;value:number;baseline:number}
   | {kind:'strokeControl';mode:'bend'|'radius'|'lead'|'coils'|'head';angle:number;value:number;span:number;lift?:number}
   | {kind:'dimensionSlide';angle:number;span:number;value:number}
   | {kind:'tableEdge';column:boolean;span:number;value:number}

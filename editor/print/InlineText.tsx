@@ -9,6 +9,7 @@ import { setRadarValue } from '../../src/charts/radar-data'
 import type { RadarChartMark } from '../../src/charts/radar-types'
 import { setComboValue } from '../../src/charts/combo-edit'
 import type { ComboChartMark } from '../../src/charts/combo-types'
+import { displayShare, setPercent } from '../../src/charts/column-share'
 import { columnLayout } from '../../src/charts/column-geometry'
 import { setColumnValue } from '../../src/charts/column-edit'
 import type { ColumnChartMark } from '../../src/charts/column-types'
@@ -212,6 +213,11 @@ function edits(doc: Document, { id, path }: LabelBinding, raw: string) {
     return [[[...markPath(id), 'ticks'], ticks]] as Change[]
   }
   if (m.type === 'columnChart' && path.at(-3) === 'values' && path.at(-1) === 'value') {
+    if (m.mode === 'percent') {
+      const input = raw.trim().replace(/[%％]$/, '').trim()
+      if (!input) throw Error('구성비를 입력하세요.')
+      return [[markPath(id), setPercent(m as ColumnChartMark, Number(path.at(-4)), Number(path.at(-2)), Number(input))]] as Change[]
+    }
     const n = Number(raw.trim().replace(/^−/, '-'))
     if (!raw.trim() || !Number.isFinite(n)) throw Error('막대 값에는 숫자를 입력하세요.')
     return [
@@ -243,7 +249,17 @@ export function InlineText({
   close: () => void
   advance?: (reverse: boolean, applying: boolean) => void
 }) {
-  const [value, change] = useState(hit.seed ?? hit.binding.value)
+  function initialText(){
+    const { id, path } = hit.binding
+    const m = node(doc,id)
+    if(m.type==='columnChart' && m.mode==='percent' && path.at(-3)==='values' && path.at(-1)==='value'){
+      const bar=columnLayout(m as ColumnChartMark).groups[Number(path.at(-4))].bars[Number(path.at(-2))]
+      return displayShare(bar.end-bar.start)
+    }
+    return hit.binding.value
+  }
+  const [originalText] = useState(initialText)
+  const [value, change] = useState(hit.seed ?? originalText)
   const [error, warn] = useState('')
   const [symbols, toggle] = useState(false)
   const host = hit.source.closest<HTMLElement>('.stage')!
@@ -305,12 +321,12 @@ export function InlineText({
   }, [value, layout])
   function finish(save: boolean, move?: boolean) {
     if (done.current) return
-    const applying = save && (value !== hit.binding.value || align !== initial)
+    const applying = save && (value !== originalText || align !== initial)
     if (applying) {
       let changes: Change[]
       try {
         if (layout.vertical && !value.trim()) throw Error('내용을 입력하세요.')
-        changes = value !== hit.binding.value ? edits(doc, hit.binding, value) : []
+        changes = value !== originalText ? edits(doc, hit.binding, value) : []
         if (align && align !== initial)
           changes.push(
             native

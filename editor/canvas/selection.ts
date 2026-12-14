@@ -155,10 +155,26 @@ export function manyParts(doc: Document, mark: RecordNode, handles: Handle[], ke
     }
     return true
   })
+  const merged = new Map<string, number[]>()
+  const drags: Drag[] = []
+  for (const h of subjects) {
+    if (!h.jointDrag) {
+      drags.push(keyboard ? (h.nudge ?? h.drag) : h.drag)
+      continue
+    }
+    const { group, index, move } = h.jointDrag
+    const indices = merged.get(group)
+    if (indices) indices.push(index)
+    else {
+      const list = [index]
+      merged.set(group, list)
+      drags.push(move(list))
+    }
+  }
   return (x, y, shift, precise) =>
     disjoint(
       doc,
-      subjects.map((h) => (keyboard ? (h.nudge ?? h.drag) : h.drag)(x, y, shift, precise)),
+      drags.map((drag) => drag(x, y, shift, precise)),
     )
 }
 export function canAlignParts(handles: Handle[]) {

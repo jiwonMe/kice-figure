@@ -704,6 +704,73 @@ export default {
       .waitFor();
     await shot("series-values");
   },
+  async shareColumn({page, wait, shot, h, get, drag, pick, tap, insert}) {
+    await insert("구성비 막대");
+    const row = async () => (await get()).groups[0].values.map((c) => c.value);
+    const first = h("(가) · A 비율 경계"),
+      second = h("(가) · B 비율 경계");
+    const undo = async () => {
+      await page.keyboard.press("Control+z");
+      await wait(250);
+    };
+    const a = await row();
+    assert.deepEqual(a, [47, 17, 10, 26]);
+    await drag(first, 23, 0);
+    const b = await row();
+    assert.ok(b[0] > a[0]);
+    assert.equal(b[0] + b[1], 64);
+    assert.deepEqual(b.slice(2), a.slice(2));
+    await undo();
+    assert.deepEqual(await row(), a);
+    await tap(first);
+    await page.keyboard.down("Shift");
+    await tap(second);
+    await page.keyboard.up("Shift");
+    await drag(second, -23, 0);
+    const c = await row();
+    assert.ok(c[0] < a[0], JSON.stringify(c));
+    assert.equal(c[1], 17);
+    assert.equal(c[0] + c[2], 57);
+    assert.equal(c[3], 26);
+    await undo();
+    await tap(h("(가) · C 비율 경계"));
+    await pick("편집할 부분", "cell:0:2");
+    await page.getByRole("button", {name: "위로 빼기", exact: true}).click();
+    await wait();
+    const out = (await get()).groups[0].values[2].label;
+    assert.equal(out.text, "C");
+    assert.equal(out.leaderPath, "yFirst");
+    assert.ok(out.leader);
+    assert.equal((await get()).groups[0].values[2].labelSide, "before");
+    await shot("share-column");
+    const box = await page.locator(".drawing text[data-label-index]").filter({hasText: /^47%$/}).first().boundingBox();
+    await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2);
+    const field = page.getByRole("textbox", {name: "라벨 편집"});
+    assert.equal(await field.inputValue(), "47%");
+    await field.fill("30%");
+    await field.press("Enter");
+    await wait(250);
+    const d = await row();
+    assert.equal(d[0], 30);
+    assert.ok(Math.abs(d.reduce((a, b) => a + b, 0) - 100) < 1e-7);
+    await undo();
+    assert.deepEqual(await row(), a);
+    const tool = (name) => page.locator(".column-ink").getByRole("button", {name, exact: true});
+    await tool("누적 막대").click();
+    await wait();
+    assert.equal((await get()).mode, "stacked");
+    await tool("100% 누적 막대").click();
+    await wait();
+    assert.equal((await get()).mode, "percent");
+    assert.deepEqual(await row(), a);
+    await tool("표 붙여넣기").click();
+    const input = page.locator(".column-ink textarea");
+    await input.fill("지역\tA\tB\tC\t기타\n서부\t1%\t2%\t71%\t26%\n동부\t20%\t29%\t48%\t3%");
+    await input.press("Control+Enter");
+    await wait(340);
+    assert.deepEqual(await row(), [1, 2, 71, 26]);
+    await shot("share-paste");
+  },
   async columns({page, wait, shot, h, get, drag, pick, tap}) {
     const b = await page.locator(".drawing>svg").boundingBox(),
       key = (k) => page.keyboard.press(k);
