@@ -51,3 +51,10 @@
 .selection-menu.mc-motion-menu [role='menuitem'] span {
   overflow-wrap: anywhere;
 }
+.mc-motion-menu .mc-variable {
+  margin-left: auto;
+  padding-left: 14px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}

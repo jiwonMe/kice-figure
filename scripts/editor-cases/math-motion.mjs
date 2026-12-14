@@ -9,6 +9,35 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathCorner({page, get, wait, drag, shot}) {
+    await page.goto("http://figure.test/?figure=2026-JUN-math_geo-Q30-F01");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("D").waitFor();
+    const [a, b, c, d] = await Promise.all(["A", "B", "C", "D"].map((id) => position(h(id))));
+    await drag(h("D"), -36, 24);
+    await wait(340);
+    await moved(h("D"), d, -36, 24);
+    await moved(h("A"), a, 0, 24);
+    await moved(h("C"), c, -36, 0);
+    await moved(h("B"), b, 0, 0);
+    const before = await get();
+    await h("D").click({button: "right"});
+    const base = page.getByRole("menuitem", {name: "너비만", exact: true});
+    await base.waitFor();
+    assert(Number(await base.locator(".mc-variable").textContent()) < 8);
+    await wait(230);
+    await shot("math-corner-inputs");
+    await base.click();
+    await wait(200);
+    await drag(h("D"), -27, -14);
+    await wait(280);
+    await moved(h("D"), d, -63, 24);
+    await moved(h("C"), c, -63, 0);
+    await moved(h("B"), b, 0, 0);
+    const sameExceptBase = (dsl) => dsl.replace(/^@let: base = .*$/m, "");
+    assert.equal(sameExceptBase(before.dsl), sameExceptBase((await get()).dsl));
+  },
   async mathPointKeys({page, get, wait, drag, shot}) {
     await page.goto("http://figure.test/?math=mathCentroid");
     const direct = page.locator(".mc-direct");

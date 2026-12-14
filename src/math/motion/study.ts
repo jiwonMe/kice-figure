@@ -1,5 +1,5 @@
 import {measure} from "./solve.js";
-import {keyOf, pointMotions, type Drive, type Motion} from "./inputs.js";
+import {driveCaption, keyOf, pointMotions, type Drive, type Motion} from "./inputs.js";
 import {unit} from "./local.js";
 import {readSource} from "../source.js";
 import {setFrame} from "../edit.js";
@@ -53,9 +53,11 @@ export function studyPoint(m: MathDiagramMark, id: string, frame: Frame): Motion
     used.add(identity);
     const vectors = active.map((q) => directions.get(keyOf(q))).filter((v): v is Vec => !!v);
     const dir = vectors[0];
-    const axis = dir && vectors.every((q) => Math.abs(dir.x * q.y - dir.y * q.x) < 0.025) ? dir : undefined;
-    const linked = [...new Set(active.map((q) => (q.owner === "@" ? q.field : q.owner)))];
-    drives.unshift({...d, axis, inputs: active, caption: linked.length > 1 ? linked.join(" · ") : d.name});
+    // null is a measured two-dimensional motion. An undefined direction
+    // may still use the geometric hint while the worker is running.
+    const axis = !dir ? undefined : vectors.every((q) => Math.abs(dir.x * q.y - dir.y * q.x) < 0.025) ? dir : null;
+    const candidate = {...d, axis, inputs: active};
+    drives.unshift({...candidate, caption: driveCaption(candidate)});
   }
   return {...motion, drives, fixed: !drives.length};
 }

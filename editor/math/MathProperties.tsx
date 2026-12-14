@@ -501,7 +501,7 @@ export function ScenePanel({ draft: d, source }: { draft: MathDraft; source: (i:
   const frame = s.frame ?? d.result?.inspection.frame ?? { x: -5, y: -3.5, width: 10, height: 7 }
   const axes = s.meta.get('axes')
   const fields = splitArguments(axes?.value ?? '').fields
-  const constants = Array.from(inputsOf(s), ([name, q]) => ({ name, value: q.value, i: q.index }))
+  const constants = Array.from(inputsOf(s), ([name, q]) => ({ name, title: q.title, value: q.value, i: q.index }))
   const edit = (next: () => string, key?: string) => void d.edit(() => ({ dsl: next(), ids }), { merge: key })
   const set = (k: string, v: string | number) => edit(() => setDirective(dsl, k, v), k)
   function toggleAxes(e: ChangeEvent<HTMLInputElement>) {
@@ -527,10 +527,10 @@ export function ScenePanel({ draft: d, source }: { draft: MathDraft; source: (i:
       {constants.length > 0 && (
         <details open={constants.length <= 4}>
           <summary>문제의 변수 · {constants.length}</summary>
-          {constants.map(({ i, name, value }) => (
+          {constants.map(({ i, name, title, value }) => (
             <MathField
               key={i}
-              name={name}
+              name={title}
               value={value}
               save={(v) => edit(() => setInputs(dsl, { [name]: +v }), 'let' + i)}
             />

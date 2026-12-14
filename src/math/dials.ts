@@ -13,6 +13,7 @@ import {
 } from "./source.js";
 import {rowLabel, setAxes} from "./edit.js";
 import {inputsOf, setInputs} from "./parameters.js";
+import {pointMotions} from "./motion/inputs.js";
 type Bounds = [number, number, number];
 export type Dial = {name: string; chip: string; value: number; bounds: Bounds; set: (value: number) => string};
 export type Switch = {name: string; active: boolean; set: (enabled: boolean) => string};
@@ -190,8 +191,15 @@ export function dialsFor(dsl: string, ids: string[]) {
       p.value,
       [-1e9, 1e9, Math.min(1, Math.max(1e-5, step))],
       (v) => setInputs(dsl, {[name]: tidy(v)}),
-      name,
+      p.title,
     );
+  }
+  // Put the dimensions of the selected point in reach before appearance
+  // controls or unrelated parameters, including on narrow artboards.
+  if (rows.length === 1 && pointKinds.has(q.kind) && numbers.length > count) {
+    const active = pointMotions(s).get(q.id)?.drives[0]?.inputs ?? [];
+    const names = new Set(active.filter((v) => v.owner === "@").map((v) => "변수 " + v.field));
+    if (names.size) numbers.sort((a, b) => Number(names.has(b.name)) - Number(names.has(a.name)));
   }
   if (!q) switches.push({name: "좌표축", active: s.meta.has("axes"), set: (v) => setAxes(dsl, v)});
   return {numbers, switches, count};

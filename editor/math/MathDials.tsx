@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { dialsFor } from '../../src/math/dials'
 import { Numeric } from '../properties/PropertyControls'
 import type { MathDraft } from './useMathDraft'
@@ -15,6 +15,10 @@ export function MathDials({
   children: ReactNode
 }) {
   const root = useRef<HTMLDivElement>(null)
+  const focus = d.selected.join(' ')
+  useLayoutEffect(() => {
+    if (root.current) root.current.scrollLeft = 0
+  }, [focus])
   if (!enabled) return children
   const ids = d.selected
   const { numbers, switches, count } = dialsFor(d.mark.dsl, ids)

@@ -7,6 +7,26 @@ import {inspectMath} from "../../src/math/inspect.js";
 import {readSource} from "../../src/math/source.js";
 import {moveHandle} from "../../src/math/manipulate.js";
 import {coordinates} from "../../src/math/coordinates.js";
+import {inputsOf, setInputs} from "../../src/math/parameters.js";
+
+test("dimension labels use only the preceding matching comment and survive numeric edits", () => {
+  const dsl = [
+    "# width: 가로 길이",
+    "@let: width = 8",
+    "# old: unrelated",
+    "@let: height = 3",
+    "# u: 길이",
+    "@let: u = 4",
+    "# v: 길이",
+    "@let: v = 9",
+  ].join("\n");
+  const values = inputsOf(readSource(dsl));
+  assert.deepEqual(
+    [...values.values()].map((q) => q.title),
+    ["가로 길이", "height", "u", "v"],
+  );
+  assert.equal(setInputs(dsl, {width: 2}), dsl.replace("= 8", "= 2"));
+});
 
 function output(dsl: string) {
   const m = {type: "mathDiagram" as const, x: 0, y: 0, width: 620, dsl};

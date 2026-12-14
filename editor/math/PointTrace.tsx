@@ -44,7 +44,7 @@ export function PointTrace({ q, motion, ins, z, drive }: Props) {
   if (!p || isFree(q) || motion.fixed) return null
   const { points, paths } = ins
   const group = choice(motion, drive)
-  const direction = group?.axis ?? pointAxis(q, points)
+  const direction = group?.axis === undefined ? pointAxis(q, points) : group.axis
   const track =
     q.kind === 'PointOnPath'
       ? q.positional[0]

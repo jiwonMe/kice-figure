@@ -122,7 +122,7 @@ export function MotionPicker({
         <DropdownMenuLabel>{m.id} 이동 기준</DropdownMenuLabel>
         {m.drives.map((g) => (
           <DropdownMenuItem key={g.name} onSelect={() => choose(g.name)}>
-            <Check aria-hidden style={{ visibility: g.name === value ? 'visible' : 'hidden' }} />
+            <Check aria-hidden style={{ visibility: g.name === current.name ? 'visible' : 'hidden' }} />
             <span>
               {g.caption ?? g.name}
               {m.drives.length > 1
@@ -133,6 +133,11 @@ export function MotionPicker({
                   : '만'
                 : ''}
             </span>
+            {g.inputs.length === 1 && g.inputs[0].owner === '@' && (
+              <small className="mc-variable" aria-hidden>
+                {+g.inputs[0].value.toPrecision(5)}
+              </small>
+            )}
           </DropdownMenuItem>
         ))}
         <DropdownMenuSeparator />

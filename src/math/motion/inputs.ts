@@ -8,11 +8,12 @@ import {external, localPoint, numeric, offsets, type Local} from "./local.js";
 export type Input = {
   owner: string;
   field: string;
+  title?: string;
   value: number;
   lo?: number;
   hi?: number;
 };
-export type Drive = {name: string; inputs: Input[]; axis?: import("../types.js").Vec; caption?: string};
+export type Drive = {name: string; inputs: Input[]; axis?: import("../types.js").Vec | null; caption?: string};
 export type Motion = {
   id: string;
   local?: Local;
@@ -40,7 +41,8 @@ function parameters(s: Source) {
       if (seen.has(name)) return;
       seen.add(name);
       const item = values.get(name);
-      if (item) controls.push({owner: "@", field: name, value: item.value});
+      if (item)
+        controls.push({owner: "@", field: name, value: item.value, ...(item.title !== name && {title: item.title})});
       else refs.get(name)?.forEach(visit);
     };
     for (const part of parts) expressions(part).forEach(visit);
@@ -56,8 +58,9 @@ function ownFields(s: Source, q: Declaration, variables: ReturnType<typeof param
   }
   const field = (key: string, lo?: number, hi?: number) => number(key, f[key], lo, hi);
   if (offsets.has(q.kind)) {
-    const v = field("offset");
-    return v.length ? v : variables([f.ux ?? "", f.uy ?? ""]);
+    // Named components can rotate the direction independently of its
+    // length. A literal (ux, uy) pair has a separate rotation handle.
+    return [...field("offset"), ...variables([f.ux ?? "", f.uy ?? ""])];
   }
   switch (q.kind) {
     case "FreePoint":
@@ -123,6 +126,10 @@ function ownFields(s: Source, q: Declaration, variables: ReturnType<typeof param
   return [];
 }
 
+export function driveCaption(d: Drive) {
+  const linked = [...new Set(d.inputs.map((q) => (q.owner === "@" ? (q.title ?? q.field) : q.owner)))];
+  return linked.length > 1 ? linked.join(" · ") : (d.inputs[0]?.title ?? d.name);
+}
 function groupInputs(raw: Input[]): Drive[] {
   const groups = new Map<string, Input[]>();
   for (const q of unique(raw)) {
@@ -171,16 +178,28 @@ export function pointMotions(s: Source): Motions {
         other = links.slice(1).flat();
       } else values = unique(links.flat());
     }
+    // A translated corner or an offset from another computed vertex
+    // can carry independent dimensions through different parents. Use
+    // them together by default, and offer each dimension separately.
+    // A point on a path still slides without reshaping its support.
+    if (!local && (q.kind === "TranslatePoint" || offsets.has(q.kind))) {
+      const symbols = unique([...values, ...sources.flatMap(visit)]).filter((v) => v.owner === "@");
+      if (symbols.length && (!own.length || own.every((v) => v.owner === "@"))) {
+        other = unique([...values, ...other]).filter((v) => v.owner !== "@");
+        values = symbols;
+      }
+    }
     if (pointKinds.has(q.kind)) {
       // Cabinet depth has a separate grip. The front face moves in X,Z.
       if (local === "space") values = values.filter((v) => v.field !== "y");
       const groups = groupInputs(values);
       const together = {name: groups.map((q) => q.name.replace(/^변수 /, "")).join(" · "), inputs: values};
-      const drives = groups.length > 1 && values.length <= 12 ? [together, ...groups] : groups;
+      const drives: Drive[] = groups.length > 1 && values.length <= 12 ? [together, ...groups] : groups;
       if (other.length) {
         const used = new Set(drives.map((d) => d.name));
         drives.push(...groupInputs(other).filter((d) => !used.has(d.name)));
       }
+      for (const drive of drives) drive.caption = driveCaption(drive);
       result.set(id, {id, local, sources, drives, fixed: !local && !drives.length});
       values = drives[0]?.inputs ?? [];
     }

@@ -69,6 +69,47 @@ test("midpoint and centroid can use shared or pinned parents without moving a co
   assert.match(both.dsl, /G: Centroid\(A, B, C\)/);
 });
 
+test("dragging a translated exam corner resizes both adjacent sides while holding the opposite vertex still", () => {
+  const a = view(exam("2026-JUN-math_geo-Q30"));
+  const studied = studyPoint(a.m, "D", a.inspection.frame!)!;
+  const all = studied.drives[0];
+  assert.equal(all.axis, null);
+  assert.deepEqual(all.inputs.map((v) => v.field).sort(), ["base", "height"]);
+  assert.deepEqual(
+    dialsFor(a.dsl, ["D"])
+      .numbers.slice(0, 2)
+      .map((q) => q.chip)
+      .sort(),
+    ["너비", "높이"],
+  );
+  const b = view(a.solve(["D"], {x: -35, y: 16}).dsl);
+  for (const [id, dx, dy] of [
+    ["D", -35, 16],
+    ["A", 0, 16],
+    ["C", -35, 0],
+    ["B", 0, 0],
+  ] as const) {
+    delta(a.points[id], b.points[id], dx, dy);
+  }
+  const c = view(a.solve(["D"], {x: -25, y: 8}, "변수 base").dsl);
+  delta(a.points.D, c.points.D, -25, 0);
+  assert.equal(c.dsl.replace(/^@let: base = .*$/m, "@let: base = 8"), a.dsl);
+});
+
+test("a linked vector keeps both the length and the independent direction of the rhombus", () => {
+  const a = view(exam("2027-JUN-math_geo-Q27"));
+  for (const id of ["A", "C"]) {
+    const studied = studyPoint(a.m, id, a.inspection.frame!)!;
+    assert.equal(studied.drives[0].axis, null);
+    assert.deepEqual(studied.drives[0].inputs.map((v) => v.field).sort(), ["diagonal", "side"]);
+    const next = view(a.solve([id], {x: 8, y: 16}).dsl);
+    delta(a.points[id], next.points[id], 8, 16);
+    delta(a.points.O, next.points.O, 0, 0);
+    delta(a.points.B, next.points.B, 0, 32);
+    assert.match(next.dsl, /C: TranslatePoint\(O by A -> B\)/);
+  }
+});
+
 test("solver probes distinguish true motion from values that cancel in constructions", () => {
   const flat = view(source('g: Function("2", xMin=1,xMax=3)\nF: PointOnPath(g,t=0)\nT: Projection(F onto Axis(y))'));
   assert.equal(studyPoint(flat.m, "T", flat.inspection.frame!)!.fixed, true);

@@ -107,7 +107,7 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
   const {values, error, distance} = result;
   const detail = inputs.flatMap((q, i) => {
     if (q.value === values[i]) return [];
-    const key = q.owner === "@" ? q.field : q.owner + "." + q.field;
+    const key = q.owner === "@" ? (q.title ?? q.field) : q.owner + "." + q.field;
     return [key + " " + Number(values[i].toFixed(4))];
   });
   const dsl = distance < 0.001 ? m.dsl : inputWriter(s, inputs)(values);

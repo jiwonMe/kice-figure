@@ -84,7 +84,7 @@ export function MathControls(props: ScienceProps<Sheet>) {
           {numbers.map((d) => (
             <Numeric
               key={d.name}
-              name={d.name}
+              name={d.name.startsWith('변수 ') ? '변수 ' + d.chip : d.name}
               value={d.value}
               bounds={d.bounds}
               change={(v, k) => set(() => d.set(v), k)}
