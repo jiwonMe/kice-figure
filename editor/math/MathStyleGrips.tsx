@@ -2,11 +2,23 @@ import { useMemo } from 'react'
 import { type Source } from '../../src/math/source'
 import { labelPt, lineWidth, pointSize } from '../../src/math/dials'
 import type { Vec } from '../../src/math/types'
+import { lightHandles } from '../../src/math/lighting'
+import { coordinates } from '../../src/math/coordinates'
 import { centerOf } from '../../src/math/manipulate'
 import type { Output } from './math-runtime'
 
 import { offsetAxis, localPoint } from '../../src/math/motion/local'
 const marks = {
+  lightFocus: {
+    cursor: 'move',
+    title: '명암 중심 · 밝은 곳 이동 · Shift 5%씩',
+    d: 'M3 0A3 3 0 1 0 -3 0A3 3 0 1 0 3 0M0 -4V-5M0 4V5M4 0H5M-4 0H-5M3 3L4 4M-3 -3L-4 -4M-3 3L-4 4M3 -3L4 -4',
+  },
+  lightRadius: {
+    cursor: 'ew-resize',
+    title: '명암 반경 · 끌어서 밝은 범위 변경 · Shift 5%씩',
+    d: 'M-5 0H5M-3 -2L-5 0 -3 2M3 -2L5 0 3 2',
+  },
   direction: {
     cursor: 'grab',
     title: '방향 회전 · 거리를 유지한 채 회전 · Shift 15°씩',
@@ -53,6 +65,15 @@ function grips(s: Source, v: Output, z: number, id: string) {
       return score
     }
     return choices.sort((a, b) => cost(a) - cost(b))[0]
+  }
+  if (q.kind === 'Circle' && v.inspection.frame) {
+    const g = lightHandles(s, q, points, coordinates(v.inspection.frame, v.scene).scale)
+    if (g) {
+      const { focus, reach } = g
+      list.push({ id, part: 'lightFocus', at: focus, to: focus })
+      if (reach.x >= 0 && reach.x <= v.scene.width) list.push({ id, part: 'lightRadius', at: focus, to: reach })
+      occupied.push(focus, reach)
+    }
   }
   if (l && Number.isFinite(labelPt(s, q))) {
     const corners = [

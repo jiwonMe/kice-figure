@@ -1,5 +1,6 @@
+import { radialControl } from '../../src/math/lighting'
 import { MathStyleGrips } from './MathStyleGrips'
-import { memo } from 'react'
+import { memo, useId, Fragment } from 'react'
 import { type Source } from '../../src/math/source'
 import { linkedPoints, kindTitle } from '../../src/math/edit'
 import { motionHint, PointTrace, PointGlyph } from './PointTrace'
@@ -10,41 +11,54 @@ import type { Vec, MathScene } from '../../src/math/types'
 import type { Hit, Tool } from '../../src/math/construction'
 import type { Output } from './math-runtime'
 
-export const MathInk = memo(({ scene }: { scene: MathScene }) => (
-  <g pointerEvents="none" aria-hidden>
-    {scene.items.map((q, i) =>
-      q.kind === 'path' ? (
-        <path
-          key={i}
-          d={q.d}
-          stroke={q.stroke ?? 'none'}
-          fill={q.fill ?? 'none'}
-          strokeWidth={q.sw}
-          strokeDasharray={q.dash?.join(' ')}
-          strokeOpacity={q.strokeOpacity}
-          fillOpacity={q.fillOpacity}
-        />
-      ) : (
-        <text
-          key={i}
-          x={q.x}
-          y={q.y}
-          fontFamily="Times New Roman, Times, Batang, serif"
-          fontSize={q.size}
-          fontStyle={q.italic ? 'italic' : undefined}
-          fill={q.fill ?? 'black'}
-          transform={q.angle ? 'rotate(' + [q.angle, q.x, q.y].join(' ') + ')' : undefined}
-          dominantBaseline={
-            q.baseline === 'bottom' ? 'text-after-edge' : q.baseline === 'top' ? 'hanging' : q.baseline
-          }
-          textAnchor={q.align === 'center' ? 'middle' : q.align === 'right' ? 'end' : 'start'}
-        >
-          {q.value}
-        </text>
-      ),
-    )}
-  </g>
-))
+export const MathInk = memo(({ scene }: { scene: MathScene }) => {
+  const tag = useId()
+  return (
+    <g pointerEvents="none" aria-hidden>
+      {scene.items.map((q, i) =>
+        q.kind === 'path' ? (
+          <Fragment key={i}>
+            {q.gradient && (
+              <defs>
+                <radialGradient id={tag + 'light' + i} cx={q.gradient.x2} cy={q.gradient.y2} r={q.gradient.r2}>
+                  {q.gradient.stops.map((v, j) => (
+                    <stop key={j} offset={v.offset} stopColor={v.color} />
+                  ))}
+                </radialGradient>
+              </defs>
+            )}
+            <path
+              d={q.d}
+              stroke={q.stroke ?? 'none'}
+              fill={q.gradient ? 'url(#' + tag + 'light' + i + ')' : (q.fill ?? 'none')}
+              strokeWidth={q.sw}
+              strokeDasharray={q.dash?.join(' ')}
+              strokeOpacity={q.strokeOpacity}
+              fillOpacity={q.fillOpacity}
+            />
+          </Fragment>
+        ) : (
+          <text
+            key={i}
+            x={q.x}
+            y={q.y}
+            fontFamily="Times New Roman, Times, Batang, serif"
+            fontSize={q.size}
+            fontStyle={q.italic ? 'italic' : undefined}
+            fill={q.fill ?? 'black'}
+            transform={q.angle ? 'rotate(' + [q.angle, q.x, q.y].join(' ') + ')' : undefined}
+            dominantBaseline={
+              q.baseline === 'bottom' ? 'text-after-edge' : q.baseline === 'top' ? 'hanging' : q.baseline
+            }
+            textAnchor={q.align === 'center' ? 'middle' : q.align === 'right' ? 'end' : 'start'}
+          >
+            {q.value}
+          </text>
+        ),
+      )}
+    </g>
+  )
+})
 
 export const blue = '#0d99ff',
   violet = '#9747ff'
@@ -111,9 +125,10 @@ function specialHandles(s: Source, result: Output, active: Set<string>, direct: 
       if (a.length === 3 && a.every(Number.isFinite))
         push('height', { x: scene.width * 0.91, y: scene.height * 0.57 - a[2] * c.scale }, '절단면 높이')
     }
-    if (q.kind === 'Circle' && pts[f.center] && +f.radius > 0) {
+    const radius = radialControl(s, q)
+    if (radius && pts[f.center]) {
       const p = pts[f.center]
-      push('radius', { x: p.x + c.scale * +f.radius, y: p.y }, '반지름', p)
+      push('radius', { x: p.x + c.scale * radius.value, y: p.y }, '반지름', p)
     }
     if (q.kind === 'AngleAnnotation' && (direct || active.has(id))) {
       const [a, b, d] = q.positional.map((k) => pts[k])

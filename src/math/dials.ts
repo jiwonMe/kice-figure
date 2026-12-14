@@ -11,6 +11,7 @@ import {
   type Source,
   type Fields,
 } from "./source.js";
+import {readLights, circleFill, setLight, defaultLight, radialControl} from "./lighting.js";
 import {rowLabel, setAxes} from "./edit.js";
 import {inputsOf, setInputs} from "./parameters.js";
 import {pointMotions} from "./motion/inputs.js";
@@ -84,6 +85,25 @@ export function dialsFor(dsl: string, ids: string[]) {
     const note = s.notes.get(q.id)?.fields ?? {};
     if (rows.length === 1) {
       const free = q.kind === "FreePoint";
+      const fill = q.kind === "Circle" ? circleFill(s, q.id) : q.kind === "FillRegion" ? q : undefined;
+      if (fill && unquote(fill.fields.pattern) !== "hatch") {
+        const light = readLights(s).get(fill.id);
+        switches.push({
+          name: "구형 명암",
+          active: !!light,
+          set: (on) => setLight(s, fill.id, on ? defaultLight : undefined),
+        });
+        if (light) {
+          for (const [k, title] of [
+            ["x", "명암 X"],
+            ["y", "명암 Y"],
+            ["radius", "명암 반경"],
+          ] as const)
+            add(title + " %", tidy(light[k] * 100), k === "radius" ? [3, 200, 1] : [0, 100, 1], (n) =>
+              setLight(s, fill.id, {...light, [k]: n / 100}),
+            );
+        }
+      }
       if (q.kind === "FreePoint" || q.kind === "Text")
         for (const [i, key] of ["x", "y"].entries()) {
           add(
@@ -200,6 +220,13 @@ export function dialsFor(dsl: string, ids: string[]) {
     const active = pointMotions(s).get(q.id)?.drives[0]?.inputs ?? [];
     const names = new Set(active.filter((v) => v.owner === "@").map((v) => "변수 " + v.field));
     if (names.size) numbers.sort((a, b) => Number(names.has(b.name)) - Number(names.has(a.name)));
+  }
+  if (rows.length === 1 && q.kind === "Circle") {
+    const radius = radialControl(s, q);
+    if (radius?.variable)
+      numbers.sort(
+        (a, b) => Number(b.name === "변수 " + radius.variable) - Number(a.name === "변수 " + radius.variable),
+      );
   }
   if (!q) switches.push({name: "좌표축", active: s.meta.has("axes"), set: (v) => setAxes(dsl, v)});
   return {numbers, switches, count};

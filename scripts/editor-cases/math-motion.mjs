@@ -9,6 +9,43 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathSphere({page, get, wait, drag, shot}) {
+    await page.goto("http://figure.test/?math=mathSphere");
+    const direct = page.locator(".mc-direct");
+    const tool = (part) => direct.locator('[data-mid="sphere"][data-part="' + part + '"]');
+    const radius = tool("radius");
+    await radius.waitFor();
+    const start = (await get()).dsl;
+    await drag(radius, -35, 0);
+    await wait(365);
+    const size = (await get()).dsl;
+    assert.notEqual(start, size);
+    assert.equal(size.replace(/^@let: radius = .*$/m, "@let: radius = 3"), start);
+    const focus = tool("lightFocus"),
+      reach = tool("lightRadius");
+    await focus.waitFor();
+    const f = await position(focus);
+    await drag(focus, -17, 19);
+    await wait(350);
+    await moved(focus, f, -17, 19);
+    const lit = (await get()).dsl;
+    assert.notEqual(size, lit);
+    assert.equal(lit.replace(/^# light glow: .*$/m, "# light glow: 0.35 0.4 0.51"), size);
+    await drag(reach, -40, 0);
+    await wait(370);
+    const narrow = (await get()).dsl;
+    assert.notEqual(narrow, lit);
+    await shot("math-sphere-light");
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(340);
+    assert.equal((await get()).dsl, lit);
+    const label = direct.locator('[data-mid="S"][data-part="label"]');
+    const a = await position(label);
+    await drag(label, 16, 5);
+    await wait(390);
+    await moved(label, a, 16, 5);
+    assert.match((await get()).dsl, /originX\+[\d.]+\*radius\+[\d.]+\+\(/);
+  },
   async mathCylinder({page, get, wait, drag, shot}) {
     await page.goto("http://figure.test/?math=mathCylinder");
     const direct = page.locator(".mc-direct"),

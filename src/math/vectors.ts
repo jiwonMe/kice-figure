@@ -1,4 +1,6 @@
 import {DOMParser, XMLSerializer, type Element as SvgNode} from "@xmldom/xmldom";
+import {lightRegions} from "./light-svg.js";
+import type {Light} from "./lighting.js";
 import svgpath from "svgpath";
 import type {VectorShape, Frame, Vec} from "./types.js";
 
@@ -117,17 +119,26 @@ function liftOpenEnds(root: SvgNode) {
   }
   return true;
 }
-export function vectors(svg: string, width: number, targets?: SvgTargets, openEnds = false) {
+export function vectors(
+  svg: string,
+  width: number,
+  targets?: SvgTargets,
+  openEnds = false,
+  lights?: (Light | undefined)[],
+) {
   if (svg.length > 7_500_000) throw Error("수학 도면이 너무 복잡합니다. 곡선이나 음영을 분리하세요.");
   const doc = new DOMParser().parseFromString(svg, "image/svg+xml"),
     root = doc.documentElement!;
-  if (openEnds && liftOpenEnds(root)) svg = new XMLSerializer().serializeToString(doc);
+  const lifted = openEnds && liftOpenEnds(root);
+  const gradients = lights && lightRegions(root, lights);
+  if (lifted || gradients?.size) svg = new XMLSerializer().serializeToString(doc);
   const k = width / numbers(root.getAttribute("viewBox")!)[2];
   const items: VectorShape[] = [],
     labels: Frame[] = [];
   function visit(e: SvgNode, parent: Matrix, style: Style) {
     let m = mul(parent, matrix(e.getAttribute("transform")));
-    const fill = paint(e.getAttribute("fill"), style.fill);
+    const gradient = gradients?.get(e);
+    const fill = gradient ? undefined : paint(e.getAttribute("fill"), style.fill);
     const stroke = paint(e.getAttribute("stroke"), style.stroke);
     const opacity = style.opacity * num(e, "opacity", 1),
       sw = num(e, "stroke-width", style.sw);
@@ -214,6 +225,7 @@ export function vectors(svg: string, width: number, targets?: SvgTargets, openEn
     items.push({
       kind: "path",
       d,
+      ...(gradient && {gradient}),
       fill,
       stroke,
       sw: sw * z,

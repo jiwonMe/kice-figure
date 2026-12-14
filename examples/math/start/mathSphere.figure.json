@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 803,
+    "height": 803
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "mathSphere",
+      "x": 0,
+      "y": 0,
+      "width": 803,
+      "dsl": "# 구의 중심 O와 반지름을 공유하는 대원. 위쪽 반원은 뒷면으로 투영되어 점선이 된다.\n@version: \"1.1.0\"\n@printWidthMm: 68\n@frame: x=-3.6, y=-3.6, width=7.2, height=7.2\n# radius: 구의 반지름\n@let: radius = 3\n# tilt: 적도 세로 비율\n@let: tilt = 0.4\n# originX: O 위치 X\n@let: originX = 0\n# originY: O 위치 Y\n@let: originY = 0\nO: FreePoint(${originX}, ${originY})\nsphere: Circle(center=O, radius=${radius})\nfront: ParametricCurve(\"${originX}+${radius}*cos(t)\", \"${originY}+${radius*tilt}*sin(t)\", tMin=${pi}, tMax=${2*pi})\nback: ParametricCurve(\"${originX}+${radius}*cos(t)\", \"${originY}+${radius*tilt}*sin(t)\", tMin=${0}, tMax=${pi})\n# turn: 지름 방향 °\n@let: turn = -36\n@let: phi = turn*pi/180\nU: FreePoint(${originX+radius*cos(phi)}, ${originY+radius*tilt*sin(phi)})\nV: ReflectPoint(U about O)\n# drag U V: turn along front back\nUV: Segment(U -> V)\n---annotations---\nann_O: Annotation(O, visible=true, pointSize=3.4, label=\"$\\mathrm{O}$\", labelPosition=\"bottom\", labelDistance=10.5, labelSize=34)\nann_sphere: Annotation(sphere, visible=true, lineWidth=1.6)\nglow: FillRegion(seedX=${originX}, seedY=${originY}, boundaries=\"sphere\", visible=true, fillColor=0, fillOpacity=0.075)\n# light glow: 0.35 0.4 0.51\nann_front: Annotation(front, visible=true, lineWidth=1.03)\nann_back: Annotation(back, visible=true, lineWidth=1.03, lineDash=[4.5,3])\nS: Text(x=${originX+0.655277*radius+0.194169}, y=${originY+0.755389*radius+0.223834}, text=\"$S$\", isLatex=true, fontSize=16)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_V: Annotation(V, visible=true, pointSize=0)\nann_UV: Annotation(UV, visible=true, lineWidth=1.03)"
+    }
+  ]
+}

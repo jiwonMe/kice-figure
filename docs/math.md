@@ -34,6 +34,8 @@
 - [정사각뿔대](https://kice-figure.vercel.app/?math=mathFrustum)는 윗면과 아랫면의 크기를 따로 조절한다. 높이가 √14인 경우 **높이 제곱**에 14를 입력한다.
 - [원기둥](https://kice-figure.vercel.app/?math=mathCylinder)의 A와 B는 지름의 양 끝이다. 한쪽을 파란 테두리를 따라 움직이면 지름이 회전한다. T로 높이를 조절한다. B를 우클릭하면 반지름도 바꿀 수 있다.
 
+- [구와 대원](https://kice-figure.vercel.app/?math=mathSphere)에서 오른쪽 테두리의 가로 화살표를 끌어 반지름을 바꾼다. 구를 선택하면 보이는 해 모양 손잡이는 명암의 중심, 옆 화살표는 밝은 범위다. **Shift**를 누르면 5%씩 조절한다. **구형 명암**을 끄면 단색으로 채운다. KICEDraw 단독 실행 시에는 기본 회색 음영으로 출력된다.
+
 작도 원문에서 `# drag A B: turn along nearRim farRim`은 A와 B를 끌 때 기본으로 `turn`을 조절하고 두 곡선을 안내선으로 보여 달라는 뜻이다. 안내선이 필요 없으면 `along`부터 생략한다. 해당 점에 이미 연결된 독립 변수만 지정할 수 있다. 이 주석은 계산이나 인쇄에는 영향을 주지 않는다.
 
 ## 미적분 입체도형

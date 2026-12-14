@@ -26,7 +26,7 @@ export function mathPrimitive(q: VectorShape): Mark {
     encode: {
       update: {
         path: v(q.d),
-        fill: v(q.fill ?? "transparent"),
+        fill: q.gradient ? v(q.gradient) : v(q.fill ?? "transparent"),
         ...(q.stroke && q.sw > 0 && {stroke: v(q.stroke), strokeWidth: v(q.sw)}),
         ...(q.dash && {strokeDash: v(q.dash)}),
         ...(q.fillOpacity !== undefined && {fillOpacity: v(q.fillOpacity)}),

@@ -17,6 +17,7 @@ export type VectorShape =
   | {
       kind: "path";
       d: string;
+      gradient?: import("vega").RadialGradient;
       stroke?: string;
       fill?: string;
       sw: number;

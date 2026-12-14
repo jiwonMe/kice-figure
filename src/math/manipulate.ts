@@ -1,3 +1,5 @@
+import {moveLight, radialControl} from "./lighting.js";
+import {setInputs} from "./parameters.js";
 import {offsetOrigin, localPoint, divisionAt, distanceAt, cabinetMove, snap, shiftBy} from "./motion/local.js";
 import {labelPt, resizeLabel, lineWidth, pointSize} from "./dials.js";
 import {coordinates, length} from "./coordinates.js";
@@ -95,6 +97,8 @@ export type Handle = {
     | "direction"
     | "point"
     | "label"
+    | "lightFocus"
+    | "lightRadius"
     | "radius"
     | "angle"
     | "azimuth"
@@ -217,8 +221,13 @@ export function moveHandle(
     );
     return setAnnotation(dsl, id, {labelPosition: quote(directions[i]), labelDistance: tidy(distance)});
   }
-  if (part === "radius" && pts[f.center])
-    return setFields(dsl, id, {radius: tidy(Math.max(0.001, length(pts[f.center], to) / c.scale))});
+  if (part === "lightFocus" || part === "lightRadius") return moveLight(s, q, pts, c.scale, part, delta, shift);
+  if (part === "radius" && pts[f.center]) {
+    const control = radialControl(s, q);
+    if (!control) return dsl;
+    const radius = tidy(Math.max(0.001, length(pts[f.center], to) / c.scale));
+    return control.variable ? setInputs(dsl, {[control.variable]: radius}) : setFields(dsl, id, {radius});
+  }
   if (part === "angle" && pts[q.positional[1]])
     return setFields(dsl, id, {radius: tidy(clamp(length(pts[q.positional[1]], to) / u, 4, 500))});
   if (part === "azimuth")

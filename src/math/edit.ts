@@ -194,6 +194,20 @@ export function removeRows(dsl: string, ids: string[]) {
   };
 }
 
+// Keep a symbolic label attached to its geometric anchor. Subsequent
+// moves accumulate one additive offset, without growing the expression.
+function translatedLabel(raw: string, d: number) {
+  if (!d) return raw;
+  if (Number.isFinite(+raw)) return String(tidy(+raw + d));
+  const expr = raw.match(/^\$\{([^{}]+)\}$/)?.[1];
+  if (!expr) return raw;
+  const suffix = expr.match(/\+\((-?[\d.]+)\)$/);
+  const rest = suffix ? expr.slice(0, suffix.index) : expr;
+  const offset = tidy(d + Number(suffix?.[1] ?? 0));
+  if (!Number.isFinite(offset)) return raw;
+  return "$" + "{" + rest + (offset ? "+(" + offset + ")" : "") + "}";
+}
+
 // Translate only independent coordinates. The solver updates connected points.
 export function translate(dsl: string, ids: string[], delta: Vec) {
   const s = readSource(dsl);
@@ -202,8 +216,13 @@ export function translate(dsl: string, ids: string[], delta: Vec) {
     if (!q) continue;
     const offset = (a: string, b: string) => [tidy(+a + delta.x), tidy(+b + delta.y)];
     if (isFree(q)) s.lines[q.index] = formatRow(q, {}, offset(q.positional[0], q.positional[1]).map(String));
-    else if (q.kind === "Text" || q.kind === "FillRegion") {
-      const [kx, ky] = q.kind === "Text" ? ["x", "y"] : ["seedX", "seedY"];
+    else if (q.kind === "Text" && q.fields.x && q.fields.y)
+      s.lines[q.index] = formatRow(q, {
+        x: translatedLabel(q.fields.x, delta.x),
+        y: translatedLabel(q.fields.y, delta.y),
+      });
+    else if (q.kind === "FillRegion") {
+      const [kx, ky] = ["seedX", "seedY"];
       const [x, y] = offset(q.fields[kx], q.fields[ky]);
       if (Number.isFinite(x + y)) s.lines[q.index] = formatRow(q, {[kx]: x, [ky]: y});
     }

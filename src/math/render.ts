@@ -7,6 +7,7 @@ import {
 } from "#kicedraw-engine";
 import type {MathDiagramMark, MathScene, Diagnostic, Frame} from "./types.js";
 import {checkWidth, engineInput, maxSourceLength, readSource, unquote} from "./source.js";
+import {regionLights} from "./lighting.js";
 import {vectors} from "./vectors.js";
 type Options = Parameters<typeof exportSvgFromString>[1];
 type Report = ReturnType<typeof checkSuneungDsl>;
@@ -53,7 +54,13 @@ function result(
   const height = (width * out.height) / out.width;
   if (!(height > 0 && Number.isFinite(height) && height / width <= 31))
     throw Error("프레임의 가로세로 비율을 확인하세요.");
-  const {items, labels, svg} = vectors(out.svg, width, undefined, /(?:start|end)Mark\s*=\s*["']?open/.test(m.dsl));
+  const {items, labels, svg} = vectors(
+    out.svg,
+    width,
+    undefined,
+    /(?:start|end)Mark\s*=\s*["']?open/.test(m.dsl),
+    regionLights(m.dsl),
+  );
   return {
     svg,
     labels,

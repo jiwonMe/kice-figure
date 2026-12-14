@@ -34,6 +34,9 @@ export class Projection {
   annotation(id: string, fields: string) {
     this.notes.push("ann_" + id + ": Annotation(" + id + ", visible=true, " + fields + ")");
   }
+  comment(line: string) {
+    this.notes.push(line);
+  }
   note(id: string, source: string) {
     this.notes.push(id + ": " + source);
   }

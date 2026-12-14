@@ -1,3 +1,4 @@
+import { radialControl, circleFill, readLights } from '../../src/math/lighting'
 import { useRef, useEffect, useState, useMemo, type PointerEvent as Pointer, type MouseEvent } from 'react'
 import { type Vec, type MathDiagramMark as Sheet, type Frame } from '../../src/math/types'
 import { useGripHint } from '../canvas/GripHint'
@@ -294,9 +295,17 @@ export function MathPaper(props: Props) {
         if (
           id &&
           a.handle &&
-          !['direction', 'depth', 'labelSize', 'pointSize', 'lineWidth', 'axisEnd', 'axisLabel'].includes(
-            a.handle.part,
-          )
+          ![
+            'lightFocus',
+            'lightRadius',
+            'direction',
+            'depth',
+            'labelSize',
+            'pointSize',
+            'lineWidth',
+            'axisEnd',
+            'axisLabel',
+          ].includes(a.handle.part)
         )
           select(toggleIds(a.prev, id, a.multi))
         stop()
@@ -397,7 +406,7 @@ export function MathPaper(props: Props) {
                         : h.part === 'lineWidth'
                           ? '선 굵기 ' + format(lineWidth(s, row))
                           : h.part === 'radius'
-                            ? 'r ' + format(+f.radius)
+                            ? 'r ' + format(radialControl(s, row)?.value ?? +f.radius)
                             : h.part === 'angle'
                               ? '각 표시 ' + format(+f.radius)
                               : h.part === 'azimuth'
@@ -409,7 +418,16 @@ export function MathPaper(props: Props) {
                                     : h.part === 'point' && q.kind === 'DilatePoint'
                                       ? '× ' + format(+f.factor)
                                       : ''
-      measure(size)
+      if (h.part === 'lightFocus' || h.part === 'lightRadius') {
+        const fill = circleFill(s, row.id)
+        const light = fill && readLights(s).get(fill.id)
+        if (light)
+          measure(
+            h.part === 'lightFocus'
+              ? '명암 위치 ' + format(light.x * 100) + '% · ' + format(light.y * 100) + '%'
+              : '명암 반경 ' + format(light.radius * 100) + '%',
+          )
+      } else measure(size)
     }
     point(p)
     if (finish) {
