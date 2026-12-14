@@ -10,6 +10,7 @@ type Commands = {
   scale: number
   active: boolean
   busy: boolean
+  accept?: () => void
   cancel?: () => void
   move: (ids: string[], delta: Vec) => void
   select: (ids: string[]) => void
@@ -24,6 +25,7 @@ export function usePointKeys({
   scale,
   active,
   busy,
+  accept,
   cancel,
   move,
   select,
@@ -50,7 +52,10 @@ export function usePointKeys({
         e.stopPropagation()
       }
       if (cancel) {
-        if (e.key === 'Escape') {
+        if (e.key === 'Enter' && accept && !target.closest('button')) {
+          take()
+          if (!busy) accept()
+        } else if (e.key === 'Escape') {
           take()
           cancel()
         }

@@ -69,6 +69,9 @@ export function traceLocus(input: Input, zoom: number, probe: (v: number) => Vec
           continue;
         }
       }
+      // Near an asymptote the input may grow without making visible
+      // progress. Do not offer an invisible tail as a clickable target.
+      if (covered > 5 && lastStep && span > lastStep * 2 && dist < 0.55 && span < remaining) break;
       if (dist < 0.02 && span === remaining) return {points, end: "limit"};
       if (dist < 0.3 && span < remaining && !lastStep && span < 100 * initial) {
         step *= Math.min(10, 9 / Math.max(dist, 0.01));

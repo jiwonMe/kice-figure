@@ -98,12 +98,19 @@
   color: inherit;
   cursor: pointer;
 }
-.mc-paper .mc-margin button:first-of-type {
+.mc-paper .mc-margin button.mc-confirm {
   padding-inline: 9px;
   background: #0879c9;
 }
-.mc-paper .mc-margin button:first-of-type:hover { background: #0b87dd; }
-.mc-paper .mc-margin button:last-of-type:hover { background: #ffffff17; }
+.mc-paper .mc-margin button.mc-confirm:hover { background: #0b87dd; }
+.mc-paper .mc-margin button:not(.mc-confirm):hover { background: #ffffff17; }
+.mc-paper .mc-margin button[aria-pressed='true'] { background: #0d99ff36; }
+.mc-paper .mc-margin button[aria-pressed='true'] svg { color: #8fceff; }
+@media (max-width: 500px) {
+  .mc-paper .mc-margin { gap: 4px; padding: 6px 5px 6px 9px; }
+  .mc-paper .mc-margin > svg { display: none; }
+  .mc-paper .mc-margin .mc-confirm { flex: none; }
+}
 .mc-paper .mc-margin button:focus-visible { outline: 2px solid #80caff; }
 .mc-paper input.mc-inline {
   position: absolute;

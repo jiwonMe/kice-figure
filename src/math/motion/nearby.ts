@@ -1,0 +1,94 @@
+import {checkSuneungDsl} from "#kicedraw-engine";
+import {setFrame} from "../edit.js";
+import {inputsOf} from "../parameters.js";
+import {readSource, engineInput, type Source} from "../source.js";
+import {inputWriter, keyOf, pointMotions, type Input} from "./inputs.js";
+
+export type PointAttempt = {ids: string[]; proposed: string};
+
+/** A released point may have dependent intersections or fills outside the
+ * domain of its movement. Only retrace the independent numeric controls
+ * the gesture actually changed. Never rewrite an expression or an index. */
+function transition(s: Source, target: Source, ids: string[]) {
+  const motions = pointMotions(s);
+  const values = inputsOf(target);
+  const items = new Map<string, Input>();
+  for (const id of ids) {
+    const motion = motions.get(id);
+    if (!motion) return;
+    for (const d of motion.drives)
+      for (const v of d.inputs) {
+        const input = {...v, peer: undefined};
+        items.set(keyOf(input), input);
+        if (v.peer) {
+          const q = s.byId.get(v.peer)!;
+          const endpoint = {...input, owner: v.peer, value: +q.positional[v.field === "x" ? 0 : 1]};
+          items.set(keyOf(endpoint), endpoint);
+        }
+      }
+    // A local division grip retains the sum, so both terms change.
+    if (motion.local === "division") {
+      const f = s.byId.get(id)!.fields;
+      for (const field of ["m", "n"]) items.set(id + "." + field, {owner: id, field, value: +f[field]});
+    }
+  }
+  const changes: Input[] = [],
+    delta: number[] = [];
+  for (const v of items.values()) {
+    const q = target.byId.get(v.owner);
+    const next =
+      v.owner === "@"
+        ? values.get(v.field)?.value
+        : q?.kind === "FreePoint"
+          ? +q.positional[v.field === "x" ? 0 : 1]
+          : q && +q.fields[v.field];
+    if (next === undefined || !Number.isFinite(next) || v.value === next) continue;
+    const diff = next - v.value;
+    changes.push(v);
+    delta.push(v.circular ? diff - Math.round(diff) : diff);
+  }
+  if (!changes.length) return;
+  const write = inputWriter(s, changes);
+  return (ratio: number) => write(changes.map((v, i) => Number((v.value + ratio * delta[i]).toPrecision(12))));
+}
+
+/** A bounded, local search only on release after an invalid edit.
+ * Validate the entire sheet, including fills and downstream constraints.
+ * No network requests, no new undo entries until the user accepts. */
+export function nearbyPointEdit(original: string, attempt: PointAttempt): string | undefined {
+  const target = readSource(attempt.proposed);
+  const before = readSource(original);
+  const src = !before.frame && target.frame ? readSource(setFrame(original, target.frame)) : before;
+  const candidate = transition(src, target, attempt.ids);
+  if (!candidate) return;
+  const printable = (ratio: number) => {
+    const dsl = candidate(ratio);
+    try {
+      const input = engineInput(readSource(dsl), "mathjax");
+      const report = checkSuneungDsl(input.dsl, {
+        printPreset: "suneung",
+        outputWidthMm: src.mm,
+        includeBackground: false,
+        hatchAsLines: true,
+      });
+      if (report.ok) return dsl;
+    } catch {
+      // The attempted construction may not have real roots.
+    }
+  };
+  // Near an asymptote a small pointer movement can imply a very large
+  // input change. Refine relative to the valid part of the interval.
+  let lo = 0,
+    hi = 1,
+    best: string | undefined;
+  for (let i = 0; i < 18 && hi - lo > lo / 128; i++) {
+    const t = (lo + hi) / 2;
+    const dsl = printable(t);
+    if (dsl) {
+      best = dsl;
+      lo = t;
+    } else hi = t;
+  }
+  // Back off slightly from a tangency so both roots stay pickable.
+  if (best) return printable(lo * 0.995) ?? best;
+}

@@ -1,3 +1,4 @@
+import { nearbyPointEdit, type PointAttempt } from '../../src/math/motion/nearby'
 import type { TraceRequest } from '../../src/math/motion/locus'
 import { studyPoint } from '../../src/math/motion/study'
 import { solveMotion, type MotionRequest } from '../../src/math/motion/solve'
@@ -18,6 +19,7 @@ export type Request = {
   local?: boolean
   arrange?: boolean
   motion?: MotionRequest
+  nearby?: PointAttempt
   study?: { id: string; frame: MotionRequest['frame']; trace?: TraceRequest }
 }
 export type Reply =
@@ -25,12 +27,17 @@ export type Reply =
   | { id: number; value: Output }
   | { id: number; error: string; issues?: Diagnostic[]; proposed?: string }
 
-self.onmessage = async ({ data: { id, mark, local, arrange, motion, study } }: MessageEvent<Request>) => {
+self.onmessage = async ({ data: { id, mark, local, arrange, motion, study, nearby } }: MessageEvent<Request>) => {
   let reply: Reply
   try {
     if (study) {
       self.postMessage({ id, studied: studyPoint(mark, study.id, study.frame, study.trace) } satisfies Reply)
       return
+    }
+    if (nearby) {
+      const dsl = nearbyPointEdit(mark.dsl, nearby)
+      if (!dsl) throw Error('작도 가능한 위치를 찾지 못했습니다.')
+      mark = { ...mark, dsl }
     }
     const moved = motion && solveMotion(mark, motion)
     if (moved) mark = { ...mark, dsl: moved.dsl }
@@ -50,7 +57,7 @@ self.onmessage = async ({ data: { id, mark, local, arrange, motion, study } }: M
       id,
       error: e instanceof Error ? e.message.slice(0, 1200) : '작도 오류가 발생했습니다.',
       issues: e instanceof ConstructionError ? e.errors : undefined,
-      proposed: motion && e instanceof ConstructionError ? mark.dsl : undefined,
+      proposed: motion && !nearby ? mark.dsl : undefined,
     }
   }
   self.postMessage(reply)

@@ -9,6 +9,47 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathNearby({page, get, shot, wait, drag}) {
+    await page.getByLabel("JSON 파일 열기").setInputFiles("test/math/fixtures/chord.kicedraw");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct),
+      panel = direct.locator('[data-slot="math-nearby"]');
+    const apply = panel.getByRole("button", {name: "가까운 위치 적용"});
+    await h("A").click();
+    await h("B").click({modifiers: ["Shift"]});
+    const before = (await get()).dsl;
+    const [a, b] = await Promise.all(["A", "B"].map((id) => position(h(id))));
+    await drag(h("A"), 0, -128);
+    await apply.waitFor();
+    assert.equal((await get()).dsl, before);
+    const preview = panel.getByRole("button", {name: "변경 미리보기"});
+    await preview.click();
+    await wait(150);
+    const p = await position(h("A"));
+    assert(p[1] < a[1] - 25 && p[1] > a[1] - 100);
+    await moved(h("B"), b, 0, p[1] - a[1]);
+    await shot("math-nearby-preview");
+    await preview.click();
+    await wait(110);
+    await moved(h("A"), a, 0, 0);
+    await page.keyboard.press("Escape");
+    await panel.waitFor({state: "hidden"});
+    await moved(h("A"), a, 0, 0);
+    assert.equal((await get()).dsl, before);
+    await drag(h("A"), 0, -128);
+    await apply.waitFor();
+    await apply.hover();
+    await page.keyboard.press("Enter");
+    await wait(360);
+    await moved(h("A"), p, 0, 0);
+    const after = (await get()).dsl;
+    assert.notEqual(after, before);
+    const clean = (t) => t.replace(/^[AB]: FreePoint.*$/gm, "");
+    assert.equal(clean(after), clean(before));
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(370);
+    assert.equal((await get()).dsl, before);
+  },
   async mathTrace({page, wait, get, shot}) {
     await page.goto("http://figure.test/?math=mathArea");
     const direct = page.locator(".mc-direct"),

@@ -86,8 +86,15 @@ function build() {
 export function peekMath(m: MathDiagramMark) {
   return cache.get(signature(m))
 }
-export function loadMath(m: MathDiagramMark, refresh = false, arrange = false, motion?: MotionRequest) {
-  const key = (motion ? JSON.stringify(motion) : arrange ? 'fit:' : '') + signature(m)
+export function loadMath(
+  m: MathDiagramMark,
+  refresh = false,
+  arrange = false,
+  edit?: MotionRequest | Request['nearby'],
+) {
+  const nearby = edit && 'proposed' in edit ? edit : undefined
+  const motion = edit && 'delta' in edit ? edit : undefined
+  const key = (edit ? JSON.stringify(edit) : arrange ? 'fit:' : '') + signature(m)
   const loaded = cache.get(key)
   if (loaded && !refresh) {
     cache.delete(key)
@@ -99,7 +106,8 @@ export function loadMath(m: MathDiagramMark, refresh = false, arrange = false, m
   const task = new Promise<Output>((resolve, reject) => {
     worker ??= build()
     const id = ++serial
-    const send = (local: boolean) => worker?.postMessage({ id, mark: m, local, arrange, motion } satisfies Request)
+    const send = (local: boolean) =>
+      worker?.postMessage({ id, mark: m, local, arrange, motion, nearby } satisfies Request)
     const job: Job = {
       resolve,
       reject,
