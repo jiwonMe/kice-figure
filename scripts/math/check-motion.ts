@@ -10,16 +10,21 @@ import {studyPoint} from "../../src/math/motion/study.js";
 import {renderMathSync} from "../../src/math/render.js";
 import {readSource} from "../../src/math/source.js";
 import type {MathDiagramMark} from "../../src/math/types.js";
+import {checkGuides, guides} from "./check-guides.js";
 import {mathInventory} from "../math-references.js";
 
-const {values} = parseArgs({options: {only: {type: "string"}, all: {type: "boolean"}}});
+const {values} = parseArgs({options: {only: {type: "string"}, all: {type: "boolean"}, guides: {type: "boolean"}}});
 const examples = [
-  ...mathLibrary,
+  ...mathLibrary.map((q) => ({...q, width: 709})),
   ...mathInventory(process.cwd()).flatMap(({id}) => {
     const file = JSON.parse(readFileSync("examples/reference/" + id + ".figure.json", "utf8"));
     return file.marks
       .filter((m: MathDiagramMark) => m.type === "mathDiagram")
-      .map((m: MathDiagramMark) => ({code: id, dsl: m.dsl})) as {code: string; dsl: string}[];
+      .map((m: MathDiagramMark) => ({code: id, dsl: m.dsl, width: m.width})) as {
+      code: string;
+      dsl: string;
+      width: number;
+    }[];
   }),
 ].filter((q) => !values.only || q.code === values.only);
 if (!examples.length) throw Error("검사할 수학 작도 예제가 없습니다.");
@@ -27,8 +32,8 @@ if (!examples.length) throw Error("검사할 수학 작도 예제가 없습니�
 // Use the editor's pointer-to-DSL conversion. Exercise the full printed
 // construction after each trial, including hidden points and other curves.
 // A short movement may be perpendicular to a locus or outside a valid branch.
-function open(dsl: string) {
-  const mark: MathDiagramMark = {type: "mathDiagram", x: 0, y: 0, width: 760, dsl};
+function open(dsl: string, width = 760) {
+  const mark: MathDiagramMark = {type: "mathDiagram", x: 0, y: 0, width, dsl};
   const print = renderMathSync(mark, true);
   const inspection = inspectMath(mark, print);
   const source = readSource(dsl);
@@ -79,8 +84,9 @@ function check(view: ReturnType<typeof open>, code: string, id: string, option?:
   counts.failed++;
 }
 
-for (const {code, dsl} of examples) {
+for (const {code, dsl, width} of examples) {
   const view = open(dsl);
+  const printed = values.guides ? open(dsl, width) : undefined;
   const {points, frame} = view.origin.inspection;
   for (const id of view.motions.keys()) {
     if (!frame || !points[id]) throw Error(code + " · " + id + "의 위치가 누락되었습니다.");
@@ -107,6 +113,7 @@ for (const {code, dsl} of examples) {
     }
     if (motion.local === "free") counts.free++;
     else counts.constrained++;
+    if (printed) checkGuides(code, printed.mark, printed.origin, motion);
     view.motions.set(id, motion);
     check(view, code, id, motion.drives[0]);
     if (values.all) for (const option of motion.drives.slice(1)) check(view, code, id, option);
@@ -124,4 +131,17 @@ console.log(
 );
 if (locked.length) console.log(locked.join(", "));
 console.log("이동 확인", counts.moves, "실패", counts.failed);
-if (counts.failed) process.exitCode = 1;
+if (values.guides)
+  console.log(
+    "안내선 · 바로 적용",
+    guides.direct,
+    "여백 조절",
+    guides.margin,
+    "가까운 위치",
+    guides.nearby,
+    "화면 밖 또는 3px 미만",
+    guides.skipped,
+    "실패",
+    guides.failed,
+  );
+if (counts.failed || guides.failed) process.exitCode = 1;
