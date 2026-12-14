@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1216,
+    "height": 769
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1216,
+      "dsl": "# 원문에는 쌍곡선과 두 초점만 제시되어 있다. 각의 조건과 타원의 거리합으로 c=2a를 얻는다.\n@version: \"1.1.0\"\n@printWidthMm: 102.87\n@frame: x=-22.11278736, y=-8.20545977, width=43.67816092, height=27.62212644\n@axes: xMin=-21.89727011, xMax=21.2420977, yMin=-7.95402299, yMax=18.51867816, lineWidth=1.1, showLabels=false\n@let: a = 4\n@let: c = 2*a\nF: FreePoint(${c}, ${0})\nG: FreePoint(${-c}, ${0})\nV: FreePoint(${a}, ${0})\nhyper: Hyperbola(focus1=G, focus2=F, through=V)\n---annotations---\nlx: Text(x=20.84698276, y=-0.9137931, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.68678161, y=18.0158046, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.88433908, y=-0.9137931, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_F: Annotation(F, visible=true, pointSize=3.5, label=\"$\\mathrm{F}$\", labelPosition=\"bottom\", labelDistance=10, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=3.5, label=\"$\\mathrm{F}'$\", labelPosition=\"bottom\", labelDistance=10.5, labelSize=34)\nann_V: Annotation(V, visible=true, pointSize=0)\nann_hyper: Annotation(hyper, visible=true, useGraphRange=true, graphXMin=-21.9691092, graphXMax=21.4216954, graphYMin=-7.6558908, graphYMax=17.80747126, lineWidth=2.08)\neq: Text(x=-14.78520115, y=15.14224138, text=\"$\\dfrac{x^2}{16}-\\dfrac{y^2}{b^2}=1$\", isLatex=true, fontSize=16)\n"
+    }
+  ]
+}

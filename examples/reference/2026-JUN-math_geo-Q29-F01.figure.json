@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1240,
+    "height": 834
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1240,
+      "dsl": "# Q는 F′P의 중점이다. 두 평행선에 의해 삼각형 PQR의 넓이는 c·OQ/2이므로 c=3이다. 원점을 지나는 평행선과 쌍곡선의 교점이 R이다.\n@version: \"1.1.0\"\n@printWidthMm: 104.99\n@frame: x=-7.35508383, y=-3.52056447, width=14.95597636, height=10.05910023\n@axes: xMin=-7.2827162, xMax=7.51646364, yMin=-3.43613557, yMax=6.23700398, lineWidth=1.1, showLabels=false\n@let: area = 3\n@let: h = 2\n@let: c = 2*area/h\nF: FreePoint(${c}, ${0})\nG: FreePoint(${-c}, ${0})\nO: FreePoint(${0}, ${0})\nP: FreePoint(${c}, ${2*h})\nhyper: Hyperbola(focus1=G, focus2=F, through=P)\nGP: Segment(G -> P)\nQ: MidPoint(G, P)\nalong: ParallelLine(O, G -> P)\nR: Intersect(along, hyper, index=1)\nPR: Segment(P -> R)\nQR: Segment(Q -> R)\n---annotations---\nlx: Text(x=7.35966711, y=-0.33035822, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.21481124, y=6.03196237, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=0.27970088, y=-0.30623568, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_F: Annotation(F, visible=true, pointSize=3.41, label=\"$\\mathrm{F}$\", labelPosition=\"bottom\", labelDistance=12.6, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=3.41, label=\"$\\mathrm{F}'$\", labelPosition=\"bottom\", labelDistance=12.3, labelSize=34)\nann_O: Annotation(O, visible=true, pointSize=0)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"top-left\", labelDistance=8.9, labelSize=34)\nann_hyper: Annotation(hyper, visible=true, useGraphRange=true, graphXMin=-7.30683874, graphXMax=7.55264745, graphYMin=-3.43613557, graphYMax=5.99698468, lineWidth=2.08)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{Q}$\", labelPosition=\"top-left\", labelDistance=9.5, labelSize=34)\nann_along: Annotation(along, visible=true, useGraphRange=true, graphXMin=-7.2827162, graphXMax=7.27523821, graphYMin=-3.44819684, graphYMax=4.86201906, lineWidth=2.08)\nann_R: Annotation(R, visible=true, pointSize=0, label=\"$\\mathrm{R}$\", labelPosition=\"bottom-right\", labelDistance=8, labelSize=34)\nann_GP: Annotation(GP, visible=true, lineWidth=2.08)\nann_PR: Annotation(PR, visible=true, lineWidth=2.08)\nann_QR: Annotation(QR, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

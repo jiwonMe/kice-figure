@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 926,
+    "height": 831
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 926,
+      "dsl": "# 닮음에서 (PF+a)(PF+2a)=2c²이다. 양의 해를 이용해 P를 정하고 F′P의 연장선에 PQ=PF인 Q를 놓는다.\n@version: \"1.1.0\"\n@printWidthMm: 78.32\n@frame: x=-8.568052, y=-4.38211542, width=18.23911759, height=16.36793382\n@axes: xMin=-8.44987197, xMax=9.51349222, yMin=-4.24423872, yMax=11.49340162, lineWidth=1.1, showLabels=false\n@let: a = 1\n@let: bSq = 35\n@let: c = sqrt(a^2+bSq)\n@let: r = (sqrt(a^2+8*c^2)-3*a)/2\n@let: u = a*(r+a)/c\n@let: v = sqrt(r^2-(c-u)^2)\nF: FreePoint(${c}, ${0})\nG: FreePoint(${-c}, ${0})\nP: FreePoint(${u}, ${v})\nhyper: Hyperbola(focus1=G, focus2=F, through=P)\nQ: DirectionalOffset(P, G -> P, offset=${r})\nGP: Segment(G -> P)\nPQ: Segment(P -> Q)\nQF: Segment(Q -> F)\nFP: Segment(F -> P)\n---annotations---\nlx: Text(x=9.25743549, y=-0.48217451, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.40378176, y=11.21764822, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.47272011, y=-0.54126453, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_F: Annotation(F, visible=true, pointSize=0, label=\"$\\mathrm{F}$\", labelPosition=\"bottom\", labelDistance=10.8, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=0, label=\"$\\mathrm{F}'$\", labelPosition=\"bottom\", labelDistance=9, labelSize=34)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"top-left\", labelDistance=6.8, labelSize=34)\nann_hyper: Annotation(hyper, visible=true, useGraphRange=true, graphXMin=-8.48926531, graphXMax=9.5922789, graphYMin=-3.92909198, graphYMax=11.14280087, lineWidth=2.08)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{Q}$\", labelPosition=\"top-right\", labelDistance=7.2, labelSize=34)\neq: Text(x=-4.49084105, y=8.44041757, text=\"$x^2-\\dfrac{y^2}{35}=1$\", isLatex=true, fontSize=16)\nann_GP: Annotation(GP, visible=true, lineWidth=2.08)\nann_PQ: Annotation(PQ, visible=true, lineWidth=2.08)\nann_QF: Annotation(QF, visible=true, lineWidth=2.08)\nann_FP: Annotation(FP, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

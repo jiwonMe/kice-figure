@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 963,
+    "height": 790
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 963,
+      "dsl": "# AF와 점근선이 평행하므로 AP/PP′=c/(2a), PF=b²/(2a)이다. 두 초점을 잇는 축에 평행한 선분 PP′의 양 끝을 교점으로 구한다.\n@version: \"1.1.0\"\n@printWidthMm: 81.49\n@frame: x=-2.72061358, y=-0.93565437, width=5.53257497, height=4.53866483\n@axes: xMin=-2.69188785, xMax=2.77749052, yMin=-0.9011835, yMax=3.51108813, lineWidth=1.1, showLabels=false\n@let: ratioAP = 5\n@let: ratioPP = 6\n@let: pf = 1\n@let: s = 2*ratioAP/ratioPP\n@let: a = 2*pf/(s^2-1)\n@let: c = s*a\n@let: b = sqrt(c^2-a^2)\nF: FreePoint(${c}, ${0})\nG: FreePoint(${-c}, ${0})\nV: FreePoint(${a}, ${0})\nhyper: Hyperbola(focus1=G, focus2=F, through=V)\nA: FreePoint(${0}, ${c*b/a})\nAF: Line(A -> F)\nAG: Segment(A -> G)\nP: Intersect(AF, hyper, index=0)\nQ: Intersect(AG, hyper, index=0)\nQP: Segment(Q -> P)\n---annotations---\nlx: Text(x=2.68556819, y=-0.13707917, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.12380788, y=3.4191658, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.14104332, y=-0.14856946, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_F: Annotation(F, visible=true, pointSize=0, label=\"$\\mathrm{F}$\", labelPosition=\"bottom-left\", labelDistance=6.8, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=0, label=\"$\\mathrm{F}'$\", labelPosition=\"bottom\", labelDistance=8.1, labelSize=34)\nann_V: Annotation(V, visible=true, pointSize=0)\nann_hyper: Annotation(hyper, visible=true, useGraphRange=true, graphXMin=-2.697633, graphXMax=2.78898081, graphYMin=-0.74951166, graphYMax=3.10088475, lineWidth=2.08)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top-right\", labelDistance=8.6, labelSize=34)\nann_AF: Annotation(AF, visible=true, useGraphRange=true, graphXMin=-2.69188785, graphXMax=2.74876479, graphYMin=-0.76042744, graphYMax=3.10318281, lineWidth=2.08)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"right\", labelDistance=13.6, labelSize=34)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{P}'$\", labelPosition=\"left\", labelDistance=7, labelSize=34)\nname: Text(x=2.39256578, y=2.40802022, text=\"$C$\", isLatex=true, fontSize=16)\nann_AG: Annotation(AG, visible=true, lineWidth=2.08)\nann_QP: Annotation(QP, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}
