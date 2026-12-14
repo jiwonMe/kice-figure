@@ -73,7 +73,7 @@ import { PendulumControls } from './physics/mechanics/PendulumControls'
 import type { PendulumMark } from '../src/physics/mechanics/pendulum-types'
 import { RailControls } from './physics/electricity/RailControls'
 import type { RailCircuitMark } from '../src/physics/electricity/rail-types'
-import { SignalControls } from './charts/SignalControls'
+import { SignalControls, signalName } from './charts/SignalControls'
 import type { SignalPlotMark } from '../src/charts/signal-types'
 import { KeyControls } from './diagrams/KeyControls'
 import { CardControls } from './diagrams/CardControls'
@@ -1166,7 +1166,8 @@ export function Inspector({
             <LayerIcon m={m} />
           </span>
           <b>
-            {['group','drawingGuide','contourDrawing'].includes(m.type) && !m.name
+            {m.type === 'signalPlot' ? signalName(m as SignalPlotMark)
+              : ['group','drawingGuide','contourDrawing'].includes(m.type) && !m.name
               ? label(m, Number(id.split('.').at(-1)))
               : (names[m.type] ?? m.type ?? '아트보드')}
           </b>

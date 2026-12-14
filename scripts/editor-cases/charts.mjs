@@ -71,6 +71,34 @@ export default {
     await wait(300);
     assert.equal((await get()).points.length, 3);
   },
+  async quadrantPlot({page, wait, shot, get, insert}) {
+    await insert("사분면 산점도");
+    const initial = await get();
+    assert.equal(initial.type,"signalPlot");
+    const panel=page.locator(".plot-ink");
+    const button = name => panel.getByRole("button",{name,exact:true});
+    await button("좌표 붙여넣기").click();
+    const area=panel.getByLabel("좌표 두 열");
+    await area.fill("이름\tX\tY\n서울\t−7\t19\n대전\t2.1\t-8");
+    await panel.getByLabel("기존 점 교체").check();
+    await panel.getByLabel("좌표에 축 맞춤").check();
+    await shot("quadrant-paste");
+    await area.press("ControlOrMeta+Enter");
+    await wait(240);
+    const m=await get();
+    assert.equal(m.series.length,1);
+    assert.equal(m.series[0].markersOnly,true);
+    assert.deepEqual(m.series[0].knots.map(k=>[k.label.text,k.x,k.y]),[["서울",-7,19],["대전",2.1,-8]]);
+    assert.equal(m.x,initial.x);
+    assert.equal(m.y,initial.y);
+    assert.equal(m.xAxis.min,-m.xAxis.max);
+    assert(m.xAxis.max>=7);
+    assert(Math.abs(m.xAxis.max*m.xAxis.unit-initial.xAxis.max*initial.xAxis.unit)<1e-6);
+    await shot("quadrant-result");
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(260);
+    assert.deepEqual(await get(),initial);
+  },
   async comboBreak({page, wait, shot, h, get, drag, insert}) {
     await insert("기후 그래프");
     const before = await get();

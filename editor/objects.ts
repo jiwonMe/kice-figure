@@ -29,6 +29,7 @@ import {makeLocus,makeSarcomere,makeClade} from '../src/biology/living-edit'
 import {makeNerveDiagram} from '../src/biology/nerve-edit'
 import {makePendulum} from '../src/physics/mechanics/pendulum-edit'
 import {makeRailCircuit} from '../src/physics/electricity/rail-edit'
+import {makeQuadrantPlot} from '../src/charts/plot-table'
 import {makeStepPlot} from '../src/charts/signal-steps'
 import {makeSignalPlot} from '../src/charts/signal-edit'
 import {makeInductionLoop} from '../src/physics/electricity/induction-edit'
@@ -54,6 +55,7 @@ export type ObjectKind =
   | 'divisionTree'
   | 'mapLegend'
   | 'flowCycle'
+  | 'quadrantPlot'
   | 'stepPlot'
   | 'beakers'
   | 'readingStrip'
@@ -336,6 +338,7 @@ export function createObject(
     case 'symbolLegend':
       return {type:kind,x:cx-137*unit,y:cy-16*unit,fontSize:18*unit,indent:29*unit,spacing:10*unit,
         entries:[{id:'K1',symbol:'dot',text:'종이면에서 나오는 방향'},{id:'K2',symbol:'cross',text:'종이면으로 들어가는 방향'}]}
+    case 'quadrantPlot':return makeQuadrantPlot(cx,cy,unit)
     case 'stepPlot':return makeStepPlot(cx,cy,unit)
     case 'signalPlot':
       return makeSignalPlot(cx,cy,unit)

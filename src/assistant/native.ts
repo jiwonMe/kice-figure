@@ -18,6 +18,7 @@ export const presets = {
   bars: "값 기반 막대",
   divisionTree: "분류도",
   flowCycle: "순환 과정",
+  quadrantPlot: "사분면 산점도, 원점 양쪽의 차이와 음수",
   stepPlot: "계단 그래프",
   beakers: "여러 비커",
   readingStrip: "판독 띠",
@@ -43,6 +44,7 @@ The following keys are PRESET IDS, not arbitrary mark types or fields. Insert th
 /** Extra keys whose underlying mark differs from the tool name or whose
  * short Korean title alone does not describe the result. */
 const templateTerms: [keyof typeof presets, RegExp][] = [
+  ["quadrantPlot", /사분면|원점중심|중앙원점|음수.*산점도|산점도.*음수|기후값차이|기온차이|강수량차이/],
   ["climateChart", /기후그래프|기후도표|기온.*강수|강수.*기온|기온.*강우|강우.*기온|월별강수량/],
   ["compositionChart", /연령층별인구비율|연령별인구구성비|누적막대.*점|인구비율.*아파트|막대와점/],
   ["demographicChart", /인구.*성비|성비.*인구|연령별인구|연령대별인구/],

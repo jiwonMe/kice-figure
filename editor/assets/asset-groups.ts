@@ -5,7 +5,7 @@ export const sections: [string, Kind[]][] = [
   ['기본 요소', ['bitmapPlate', 'examPaper', 'rect', 'circle', 'rule', 'text', 'examCard', 'drawingGuide', 'fraction', 'image']],
   ['장치 부품', devicePieces],
   ['유리 용기', glassPieces],
-  ['그래프와 표', ['bubbleChart', 'comboChart', 'climateChart', 'demographicChart', 'compositionChart', 'numberLine', 'columnChart', 'bars', 'lineChart', 'scatter', 'stepPlot', 'signalPlot', 'table', 'crossTable', 'radialDiagram', 'symbolLegend']],
+  ['그래프와 표', ['bubbleChart', 'comboChart', 'climateChart', 'demographicChart', 'compositionChart', 'numberLine', 'columnChart', 'bars', 'lineChart', 'scatter', 'quadrantPlot', 'stepPlot', 'signalPlot', 'table', 'crossTable', 'radialDiagram', 'symbolLegend']],
   ['도식과 과정', ['flowDiagram', 'flowCycle', 'setDiagram', 'intervalStrip', 'eventTimeline', 'contourDrawing']],
   ['물리학', ['trajectory', 'motionTrack', 'pendulum', 'apparatusScene', 'pulleyExperiment', 'scaleExperiment', 'soundExperiment', 'rayDiagram', 'opticalBench', 'fringePattern', 'wavefronts', 'statePath', 'circuit', 'railCircuit', 'chargedBodies', 'magneticMoments', 'fieldLines', 'inductionLoop', 'inclineTrack', 'fieldDiagram']],
   ['화학', ['molecule', 'electronShell', 'orbitalBoxes', 'pointCloud', 'energyLevels', 'spectrum', 'vesselSystem', 'beakers', 'glassware', 'manometer', 'crystalCell', 'latticeNetwork', 'particleScene']],

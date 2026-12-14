@@ -22,7 +22,8 @@ import {
 } from '../../src/charts/plot-points'
 import { signalAxes } from '../../src/charts/signal-scales'
 import { curvePath } from '../../src/graphics/cubic'
-import { addPlotSeries, plotKnots, readCoordinates, plotSnap, type PlotMethod } from '../../src/charts/plot-compose'
+import { onlyPoints, pastePlot, symmetricPlane } from '../../src/charts/plot-table'
+import { addPlotSeries, plotKnots, plotSnap, type PlotMethod } from '../../src/charts/plot-compose'
 import type { SignalPlotMark } from '../../src/charts/signal-types'
 import type { DiagramPoint as Point } from '../../src/graphics/diagram-types'
 import { node, type Document } from '../model'
@@ -41,6 +42,8 @@ type Draft = PointFormat & {
   dot: boolean
   dashed: boolean
   table?: string
+  replace?: boolean
+  fit?: boolean
 }
 type Press = PointerEvent<HTMLDivElement>
 const display = (x: number) => Number(x.toPrecision(5))
@@ -198,7 +201,15 @@ export function usePlotInk({
     last.current = 0
     report('')
     show(undefined)
-    write({ source: m, method, table, dot: method === 'line', dashed: false, points: [] })
+    write({
+      source: m,
+      method,
+      table,
+      dot: method === 'line',
+      dashed: false,
+      points: [],
+      fit: table !== undefined && symmetricPlane(m) && !m.series.length,
+    })
   }
   function undo() {
     if (!draft) return
@@ -209,8 +220,7 @@ export function usePlotInk({
     if (!draft || !m) return
     try {
       const { method, dot, dashed } = draft
-      const points = table === undefined ? draft.points : readCoordinates(table)
-      const { part, mark } = addPlotSeries(m, points, method, {
+      const style = {
         dot,
         dashed,
         names: draft.names,
@@ -220,7 +230,11 @@ export function usePlotInk({
         stroke: '#111111',
         width: m.strokeWidth ?? 2,
         radius: +((m.fontSize ?? 22) * 0.15).toFixed(3),
-      })
+      }
+      const { part, mark } =
+        table === undefined
+          ? addPlotSeries(m, draft.points, method, style)
+          : pastePlot(m, table, method, style, draft)
       editPart(part, mark)
       close()
     } catch (err) {
@@ -328,14 +342,14 @@ export function usePlotInk({
   )
   const done = (
     <button
-      aria-label="그래프에 추가"
+      aria-label={draft?.replace ? '기존 점 교체 적용' : '그래프에 추가'}
       className="plot-submit"
-      title={drawing ? '추가 (Enter)' : '추가 (Ctrl / ⌘ + Enter)'}
+      title={drawing ? '추가 (Enter)' : (draft?.replace ? '교체' : '추가') + ' (Ctrl / ⌘ + Enter)'}
       disabled={drawing && draft!.points.length < minimum(draft!.method)}
       onClick={finish}
     >
       <Check />
-      <span>추가</span>
+      <span>{draft?.replace ? '교체' : '추가'}</span>
     </button>
   )
   const onFormat = (f: PointFormat) => (draft ? write({ ...draft, ...f }) : format(f))
@@ -345,9 +359,12 @@ export function usePlotInk({
       <select
         aria-label="점 이름"
         title="점에 이름을 차례로 붙이기"
-        value={draft ? (draft.names ?? 'none') : ''}
-        onChange={(e) => onFormat({ names: e.target.value as PointNames })}
+        value={draft ? (draft.names ?? (table !== undefined ? 'table' : 'none')) : ''}
+        onChange={(e) =>
+          onFormat({ names: e.target.value === 'table' ? undefined : (e.target.value as PointNames) })
+        }
       >
+        {table !== undefined && <option value="table">표의 이름</option>}
         {!draft && (
           <option disabled value="">
             점 이름
@@ -423,7 +440,13 @@ export function usePlotInk({
             <b>그래프에 추가</b>
             {choices}
             <i />
-            <button title="좌표 붙여넣기" aria-label="좌표 붙여넣기" onClick={() => begin('line', '')}>
+            <button
+              title="좌표 붙여넣기"
+              aria-label="좌표 붙여넣기"
+              onClick={() =>
+                begin(onlyPoints(m) || (symmetricPlane(m) && !m.series.length) ? 'points' : 'line', '')
+              }
+            >
               <ClipboardPaste />
               <span>좌표 붙여넣기</span>
             </button>
@@ -436,11 +459,11 @@ export function usePlotInk({
             <strong>좌표 붙여넣기</strong>
             {cancel}
           </div>
-          <p>X와 Y 두 열을 복사해 붙여넣으세요. 탭, 공백, 쉼표로 구분할 수 있습니다.</p>
+          <p>X, Y 두 열 또는 이름, X, Y 세 열을 붙여넣으세요. 엑셀 표와 CSV를 사용할 수 있습니다.</p>
           <textarea
             autoFocus
             aria-label="좌표 두 열"
-            placeholder={'X\tY\n1\t3\n2\t6'}
+            placeholder={'이름\tX\tY\nA\t−2\t37\nB\t1.4\t63'}
             value={table}
             onChange={(e) => {
               write({ ...draft, table: e.target.value })
@@ -448,6 +471,30 @@ export function usePlotInk({
             }}
           />
           {error && <p role="alert">{error}</p>}
+          {(onlyPoints(m) || symmetricPlane(m)) && (
+            <div className="plot-table-options">
+              {onlyPoints(m) && (
+                <label title="기존 점을 지우고 붙여넣은 좌표로 교체합니다.">
+                  <input
+                    type="checkbox"
+                    checked={!!draft.replace}
+                    onChange={(e) => write({ ...draft, replace: e.target.checked })}
+                  />
+                  기존 점 교체
+                </label>
+              )}
+              {symmetricPlane(m) && (
+                <label title="원점과 크기를 유지하고 눈금을 다시 계산합니다.">
+                  <input
+                    type="checkbox"
+                    checked={!!draft.fit}
+                    onChange={(e) => write({ ...draft, fit: e.target.checked })}
+                  />
+                  좌표에 축 맞춤
+                </label>
+              )}
+            </div>
+          )}
           <div className="plot-ink-row">
             {choices}
             {toggles}

@@ -38,14 +38,20 @@ export function plotLabels(
   points: DiagramPoint[],
   map: (p: DiagramPoint, i: number) => DiagramPoint,
   fs: number,
-  mode: PointNames,
+  mode: PointNames | string[],
 ) {
   const positions = points.map(map);
   const placed: {x: number; y: number; width: number}[] = [];
   const round = (n: number) => +n.toFixed(3);
   return positions.map((p, i) => {
-    const text = pointName(mode, i, points[i]);
-    const width = Math.max(0.74, text.length * 0.55) * fs;
+    const text = Array.isArray(mode) ? mode[i] : pointName(mode, i, points[i]);
+    const width =
+      Math.max(
+        0.74,
+        Array.isArray(mode)
+          ? Array.from(text).reduce((n, c) => n + (/[가-힣]/.test(c) ? 1 : 0.55), 0)
+          : text.length * 0.55,
+      ) * fs;
     const dx = width / 2 + fs * 0.16,
       dy = fs * 0.54;
     let best = {dx, dy: -dy},

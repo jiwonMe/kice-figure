@@ -2,7 +2,7 @@
 
 # 한국지리
 
-[과목 목록](../../README.md) · 88 / 276개 편집 가능
+[과목 목록](../../README.md) · 89 / 276개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -44,6 +44,7 @@
 | 시험 | 문항 | 유형 | 주요 요소 | 에디터 | 파일 |
 | --- | --- | --- | --- | --- | --- |
 | 수능 | 5번 F01 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-hangukji-Q05-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-hangukji-Q05-F01) | [JSON](../../reference/2025-CSAT-hangukji-Q05-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2025-CSAT-hangukji-Q05-F01.png) |
+| 수능 | 13번 F01 | 위치점도 | 파형과 구간별 그래프 · 한국 지도 · 설명 카드 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-hangukji-Q13-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-hangukji-Q13-F01) | [JSON](../../reference/2025-CSAT-hangukji-Q13-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_한국지리_2025-CSAT-hangukji-Q13-F01.png) |
 | 수능 | 19번 F01 | 이동·항로도 | 한국 지도 · 표 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-hangukji-Q19-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-hangukji-Q19-F01) | [JSON](../../reference/2025-CSAT-hangukji-Q19-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/이동·항로도/대표_한국지리_2025-CSAT-hangukji-Q19-F01.png) |
 | 수능 | 20번 F01 | 행정구역·국가 식별도 | 한국 지도 · 집합 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-hangukji-Q20-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-hangukji-Q20-F01) | [JSON](../../reference/2025-CSAT-hangukji-Q20-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2025-CSAT-hangukji-Q20-F01.png) |
 | 9월 | 4번 F01 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-SEP-hangukji-Q04-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-SEP-hangukji-Q04-F01) | [JSON](../../reference/2025-SEP-hangukji-Q04-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2025-SEP-hangukji-Q04-F01.png) |

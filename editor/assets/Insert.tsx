@@ -157,6 +157,7 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   ],
   examCard: ['설명 카드', MessageSquareText, '번호 지시선 답란 빈칸 설명 상자 지도 자료 주석 텍스트 examCard'],
   symbolLegend: ['기호와 범례', ListTree, '점 십자 화살표 방향 표시 그래프 설명 symbolLegend'],
+  quadrantPlot: ['사분면 산점도', ChartScatter, '음수 양수 차이 기온차 강수량 편차 중앙 원점 점 좌표평면 사분면 기후 그래프 quadrant scatter'],
   stepPlot: ['계단형 그래프', ChartLine, '단계 계단형 상태 변화 구간 불연속 높이 힘 전류 steps'],
   signalPlot: [
     '파형과 구간별 그래프',

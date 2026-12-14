@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 762, "height": 422},
+  "description": "2025-CSAT-hangukji-Q13-F01 · 대전과의 기후 차이 산점도. 좌표와 차이는 인쇄본에서 읽은 근삿값이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "name": "대전과의 평균 기온 및 강수량 차이",
+      "x": 186.005,
+      "y": 216.5,
+      "xAxis": {
+        "min": -3,
+        "max": 3,
+        "unit": 50.7116667,
+        "strokeWidth": 1.11,
+        "tickLength": 10.82,
+        "ticks": [
+          {"at": -3, "label": {"text": "−3", "dx": -6.2, "dy": 19.6}},
+          {"at": -2, "label": {"text": "−2", "dx": -6.2, "dy": 19.6}},
+          {"at": -1, "label": {"text": "−1", "dx": -6.2, "dy": 19.6}},
+          {"at": 1, "label": {"text": "1", "dx": 0, "dy": 19.6}},
+          {"at": 2, "label": {"text": "2", "dx": 0, "dy": 19.6}},
+          {"at": 3, "label": {"text": "3", "dx": 0, "dy": 19.6}}
+        ],
+        "arrow": false,
+        "tickWidth": 0.95,
+        "title": {"text": "(℃)", "dx": 26.35, "dy": 19.57, "fontSize": 22.12}
+      },
+      "yAxis": {
+        "min": -150,
+        "max": 150,
+        "unit": 0.8967333,
+        "strokeWidth": 1.11,
+        "tickLength": 10.82,
+        "ticks": [
+          {"at": -150, "label": {"text": "−150", "dx": -32.64, "dy": 0}},
+          {"at": -100, "label": {"text": "−100", "dx": -32.64, "dy": 0}},
+          {"at": -50, "label": {"text": "−50", "dx": -27.43, "dy": 0}},
+          {"at": 50, "label": {"text": "50", "dx": -18.83, "dy": 0}},
+          {"at": 100, "label": {"text": "100", "dx": -24.04, "dy": 0}},
+          {"at": 150, "label": {"text": "150", "dx": -24.04, "dy": 0}}
+        ],
+        "arrow": false,
+        "tickWidth": 0.95,
+        "title": {"text": "(mm)", "dx": -22.45, "dy": -22.68, "fontSize": 22.13}
+      },
+      "fontSize": 21.97,
+      "strokeWidth": 1.11,
+      "series": [
+        {
+          "kind": "curve",
+          "id": "관측값",
+          "markersOnly": true,
+          "knots": [
+            {"x": -2.01, "y": 37.08, "label": {"text": "A", "dx": -15.96, "dy": 1.65, "fontSize": 25.6}},
+            {"x": -0.91, "y": 48.78, "label": {"text": "B", "dx": -16.17, "dy": 1.22, "fontSize": 25.2}},
+            {"x": 1.4, "y": 62.74, "label": {"text": "C", "dx": -16.9, "dy": 1.64, "fontSize": 25.28}},
+            {"x": -0.81, "y": -72.99, "label": {"text": "D", "dx": -19.14, "dy": 1.03, "fontSize": 25.76}}
+          ],
+          "dot": 3.52
+        }
+      ],
+      "origin": {"text": "0", "dx": -10.36, "dy": 19.57}
+    },
+    {
+      "type": "koreaMap",
+      "name": "대전과 기후를 비교한 네 지점",
+      "x": 457.42,
+      "y": 26.58,
+      "width": 295.50999999999993,
+      "height": 379.48,
+      "level": "province",
+      "view": {"east": 1012223.0, "north": 1815723.18, "km": 394.803},
+      "strokeWidth": 0.95,
+      "stroke": "#111111",
+      "fontSize": 22,
+      "regions": [],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "26", "27", "31", "47", "48", "29", "46", "52", "50"],
+      "insets": [
+        {"area": "ulleung", "x": 274.82, "y": 51.58, "width": 20.61, "height": 20.61, "padding": 5.56},
+        {"area": "dokdo", "x": 283.68, "y": 72.19, "width": 11.75, "height": 11.75, "padding": 4.84},
+        {"area": "jeju", "x": 226.68, "y": 333.82, "width": 68.83, "height": 45.64, "mainIsland": true, "padding": 4.95}
+      ],
+      "detail": 0.137,
+      "islandMinKm2": 1.42,
+      "frameWidth": 1.36,
+      "pins": [
+        {"lon": 126.964904, "lat": 37.574177, "label": "", "fill": "#000000", "radius": 4.57},
+        {"lon": 128.709346, "lat": 36.579561, "label": "", "fill": "#000000", "radius": 4.57},
+        {"lon": 127.515711, "lat": 35.658092, "label": "", "fill": "#000000", "radius": 4.57},
+        {"lon": 127.870599, "lat": 35.41359, "label": "", "fill": "#000000", "radius": 4.57}
+      ]
+    },
+    {
+      "type": "examCard",
+      "text": "(가) 시기 강수량 차이",
+      "x": 185.62,
+      "y": 25.06,
+      "width": 200.21,
+      "height": 33.32,
+      "paddingX": 0,
+      "paddingY": 0,
+      "align": "center",
+      "fontSize": 20.36,
+      "strokeWidth": 0.95
+    },
+    {
+      "type": "examCard",
+      "text": "(나)\n시기\n평균\n기온\n차이",
+      "x": 419.42,
+      "y": 216.28,
+      "width": 58.43,
+      "height": 131.82,
+      "paddingX": 0,
+      "paddingY": 0,
+      "align": "center",
+      "fontSize": 19.51,
+      "strokeWidth": 0.95,
+      "leading": 24.16
+    },
+    {
+      "type": "text",
+      "name": "＊기후 값 차이 = 각 지역의 기후 값 − ",
+      "encode": {
+        "update": {
+          "x": {"value": 26.06},
+          "y": {"value": 379.06},
+          "text": {"value": "＊기후 값 차이 = 각 지역의 기후 값 − 대전의 기후 값"},
+          "fontSize": {"value": 16.81},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊＊1991~2020년의 평년값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 10.7},
+          "y": {"value": 403.69},
+          "text": {"value": "＊＊1991~2020년의 평년값임."},
+          "fontSize": {"value": 16.69},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

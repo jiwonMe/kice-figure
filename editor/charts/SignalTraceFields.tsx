@@ -2,7 +2,14 @@ import { pointProjection } from '../../src/charts/plot-points'
 import { Toggle } from 'dialkit'
 import { Plus, Trash2 } from 'lucide-react'
 import type { SignalPlotMark, SampleTrace, SignalPointStyle } from '../../src/charts/signal-types'
-import { bindScale, appendSample, freezeWave, removeSignalPart, splitTrace, waveLimits } from '../../src/charts/signal-edit'
+import {
+  bindScale,
+  appendSample,
+  freezeWave,
+  removeSignalPart,
+  splitTrace,
+  waveLimits,
+} from '../../src/charts/signal-edit'
 import { waveGeometry } from '../../src/charts/signal-wave'
 import { between } from '../../src/graphics/diagram-vector'
 import { delta } from '../../src/graphics/geometry-clip'
@@ -19,6 +26,7 @@ export function SignalTraceFields(props: ScienceProps<SignalPlotMark> & { i: num
   const fields = controls(props),
     { clear, set, num, text, toggle } = fields
   const key = 'series:' + s.id
+  const markers = s.kind === 'curve' && !!s.markersOnly
   function stroke(a: Path, w: number, dash?: number[]) {
     return (
       <>
@@ -281,7 +289,7 @@ export function SignalTraceFields(props: ScienceProps<SignalPlotMark> & { i: num
             <button onClick={() => selectPart('knots:' + s.id + ':0')}>첫 점 선택</button>
             <button onClick={() => write(appendSample(s), s.knots.length)}>
               <Plus />
-              끝점 추가
+              {markers ? '점 추가' : '끝점 추가'}
             </button>
           </div>
           {(['x', 'y'] as const).map((k) => {
@@ -310,13 +318,15 @@ export function SignalTraceFields(props: ScienceProps<SignalPlotMark> & { i: num
           {num([...p, 'dot'], '점 반지름', 0, 0, 40)}
         </>
       )}
-      {stroke(p, m.strokeWidth ?? 2.55, s.dash)}
-      {text([...p, 'stroke'], '선 색', 'black')}
-      <Toggle
-        label="아래쪽 채우기"
-        checked={!!s.fill}
-        onChange={(on) => (on ? set([...p, 'fill'], '#ddd') : clear([...p, 'fill']))}
-      />
+      {!markers && stroke(p, m.strokeWidth ?? 2.55, s.dash)}
+      {text([...p, 'stroke'], markers ? '점 색' : '선 색', 'black')}
+      {(!markers || !!s.fill) && (
+        <Toggle
+          label="아래쪽 채우기"
+          checked={!!s.fill}
+          onChange={(on) => (on ? set([...p, 'fill'], '#ddd') : clear([...p, 'fill']))}
+        />
+      )}
       {s.fill && (
         <>
           {text([...p, 'fill'], '채움색')}

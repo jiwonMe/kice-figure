@@ -1,3 +1,4 @@
+import { fitPlane, symmetricPlane } from '../../src/charts/plot-table'
 import { Toggle } from 'dialkit'
 import { Plus, Trash2 } from 'lucide-react'
 import type { SignalPlotMark, SignalTrace } from '../../src/charts/signal-types'
@@ -18,6 +19,14 @@ import { stepSheet } from '../../src/charts/signal-steps'
 import { StepFields } from './StepFields'
 import { SignalTraceFields } from './SignalTraceFields'
 import { Spreadsheet } from './Spreadsheet'
+
+export function signalName(m: SignalPlotMark) {
+  if (!m.series.length) return '좌표축'
+  if (m.series.every((s) => s.kind === 'curve' && s.markersOnly))
+    return symmetricPlane(m) ? '사분면 산점도' : '산점도'
+  if (m.series.every((s) => s.kind === 'steps')) return '계단형 그래프'
+  return '파형과 구간별 그래프'
+}
 
 export function SignalControls(props: ScienceProps<SignalPlotMark>) {
   const { mark: m, base, selectPart, dataTab, focusPart, update } = props
@@ -42,7 +51,10 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
     a.ticks?.forEach((t, j) => options.push(['ticks:' + k + ':' + j, name + ' 눈금 ' + (t.label?.text ?? t.at)]))
   })
   m.series.forEach((s) => {
-    options.push(['series:' + s.id, (s.kind === 'wave' ? '파형 ' : s.kind === 'steps' ? '계단 ' : '곡선 ') + s.id])
+    options.push([
+      'series:' + s.id,
+      (s.kind === 'wave' ? '파형 ' : s.kind === 'steps' ? '계단 ' : s.markersOnly ? '점 계열 ' : '곡선 ') + s.id,
+    ])
     if (s.kind === 'steps')
       s.intervals.forEach((k, j) =>
         options.push([
@@ -67,21 +79,34 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
     const { next, key } = addTrace(m, kind)
     selectPart(key, next)
   }
+  const scatter = m.series.length > 0 && m.series.every((s) => s.kind === 'curve' && s.markersOnly)
   const extras = (
-    <div className="science-row">
-      <button onClick={() => add('curve')}>
-        <Plus />
-        꺾은선
-      </button>
-      <button onClick={() => add('wave')}>
-        <Plus />
-        주기 파형
-      </button>
-      <button onClick={() => add('steps')}>
-        <Plus />
-        계단
-      </button>
-    </div>
+    <>
+      {scatter && symmetricPlane(m) && (
+        <div className="science-row">
+          <button
+            title="원점과 그래프 크기를 유지하며 양쪽 눈금을 다시 계산합니다"
+            onClick={() => fields.change(fitPlane(m, []))}
+          >
+            좌표에 축 맞춤
+          </button>
+        </div>
+      )}
+      <div className="science-row">
+        <button onClick={() => add('curve')}>
+          <Plus />
+          꺾은선
+        </button>
+        <button onClick={() => add('wave')}>
+          <Plus />
+          주기 파형
+        </button>
+        <button onClick={() => add('steps')}>
+          <Plus />
+          계단
+        </button>
+      </div>
+    </>
   )
   if (dataTab)
     return (
@@ -129,7 +154,9 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
         return (
           <>
             <p className="science-help">
-              선을 선택해 제어점을 펼치거나 파형의 진폭과 주기를 조절하세요. 축을 선택하면 눈금이 나타납니다.
+              {scatter
+                ? '점을 끌어 위치를 바꾸고 이름은 더블클릭해 고칩니다. 위 도구로 새 점을 찍거나 이름과 좌표를 붙여넣으세요.'
+                : '선을 선택해 제어점을 펼치거나 파형의 진폭과 주기를 조절하세요. 축을 선택하면 눈금이 나타납니다.'}
             </p>
             <div className="science-row">
               {(['x', 'y'] as const).map((v) => (
@@ -411,7 +438,7 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
   }
   return (
     <>
-      <Section name="파형과 구간별 그래프">
+      <Section name={signalName(m)}>
         <Pick label="편집할 부분" options={options} value={key} change={(v) => selectPart(v)} />
         {extras}
       </Section>
