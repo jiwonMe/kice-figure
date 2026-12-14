@@ -7,6 +7,9 @@
 - [직사각형의 꼭짓점 D](https://kice-figure.vercel.app/?figure=2026-JUN-math_geo-Q30-F01)를 대각선으로 끌면 반대편 B는 그대로 있고 가로와 세로 길이가 함께 바뀐다. 너비만 바꾸려면 D를 우클릭하고 **너비만**을 선택한다. [마름모](https://kice-figure.vercel.app/?figure=2027-JUN-math_geo-Q27-F01)에서는 A나 C를 끌어 변과 대각선의 길이를 조절한다.
 
 - [수선의 발 H](https://kice-figure.vercel.app/?math=mathTriangle)를 가리키면 이동 방향이 표시된다. H를 밑변을 따라 끌면 A가 같은 방향으로 움직이고 수선과 직각 표시가 유지된다. H를 우클릭하거나 **A 연동**을 눌러 밑변 끝점을 대신 움직일 수도 있다.
+- [두 곡선의 교점 Q](https://kice-figure.vercel.app/?math=mathArea)를 끌면 포물선의 x절편과 직선의 기울기가 함께 바뀐다. 포물선을 유지하려면 Q를 우클릭하고 **직선의 기울기만**을 고른다. 음영은 두 곡선 사이에 남는다.
+- [삼각형 확률밀도함수](https://kice-figure.vercel.app/?figure=2023-CSAT-math_prob-Q28-F01)의 꼭짓점을 움직여도 밑변과 높이의 곱은 2다. 점선 아래 발만 끌면 왼쪽 넓이를, 세로축의 발을 끌면 중앙값의 제곱을 조절한다.
+- [삼차함수의 두 근](https://kice-figure.vercel.app/?figure=2024-JUN-math_common-Q10-F01)에서 P 또는 Q를 움직이면 다른 근의 위치와 두 영역의 넓이 차를 유지하도록 계수가 바뀐다.
 - [중점 M](https://kice-figure.vercel.app/?math=mathCentroid)은 기본으로 B와 C를 함께 이동한다. **B만**을 고르면 C가 고정되고 B가 M의 이동량의 두 배만큼 이동한다. 보라색 점선으로 어느 점이 바뀌는지 확인한다.
 - [예시 17번의 P](https://kice-figure.vercel.app/?figure=2028-SAMPLE-math_sample-Q17-F01)를 끌면 곡선 위에서 변수 a가 바뀐다. [예시 19번](https://kice-figure.vercel.app/?figure=2028-SAMPLE-math_sample-Q19-F01)은 회전각을 바꿀 수 있다. 수식이 들어 있는 좌표와 종속점은 원래 관계를 유지한다.
 - 파란 점은 끌 수 있다. 흰 바탕의 보라색 마름모는 현재 입력으로 위치가 고정된 점이다. 예를 들어 [2027학년도 수능 14번](https://kice-figure.vercel.app/?figure=2027-CSAT-math_common-Q14-F01)의 P와 Q는 그래프의 밑을 바꿔도 움직이지 않는다. 이때는 R을 조절한다.

@@ -12,7 +12,7 @@
       "x": 0,
       "y": 0,
       "width": 709,
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1.5, y=-1.1, width=7.7, height=6.2\n@axes: xMin=-1, xMax=5.5, yMin=-0.8, yMax=4.4\nf: Function(\"-x^2+4*x\", xMin=0, xMax=4.16)\ng: Function(\"x/2\", xMin=0, xMax=5)\nQ: Intersect(f, g, index=1)\n---annotations---\nshade: FillRegion(seedX=2, seedY=2.5, visible=true, fillColor=0, fillOpacity=0.16)\nann_Q: Annotation(Q, visible=true, label=\"$\\mathrm{Q}$\", labelPosition=\"top-right\", pointSize=0, labelDistance=39)\nlf: Text(x=3.85, y=3.87, text=\"$y=f(x)$\", visible=true, isLatex=true)\nlg: Text(x=4.96, y=1.61, text=\"$y=g(x)$\", visible=true, isLatex=true)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1.5, y=-1.1, width=7.7, height=6.2\n@axes: xMin=-1, xMax=5.5, yMin=-0.8, yMax=4.4\n# rootX: 포물선의 x절편\n@let: rootX = 4\n# slope: 직선의 기울기\n@let: slope = 0.5\n@let: midX = (rootX-slope)/2\nf: Function(\"-x^2+${rootX}*x\", xMin=0, xMax=4.16)\ng: Function(\"${slope}*x\", xMin=0, xMax=5)\nQ: Intersect(f, g, index=1)\n---annotations---\nshade: FillRegion(seedX=${midX}, seedY=${midX*(slope+midX/2)}, visible=true, fillColor=0, fillOpacity=0.16)\nann_Q: Annotation(Q, visible=true, label=\"$\\mathrm{Q}$\", labelPosition=\"top-right\", pointSize=0, labelDistance=39)\nlf: Text(x=3.85, y=3.87, text=\"$y=f(x)$\", visible=true, isLatex=true)\nlg: Text(x=4.96, y=1.61, text=\"$y=g(x)$\", visible=true, isLatex=true)"
     }
   ]
 }

@@ -38,6 +38,42 @@ const delta = (a: Vec, b: Vec, x: number, y: number, tol = 0.014) => {
   near(b.y - a.y, y, tol);
 };
 
+test("the two coordinates of the density peak jointly control the interval, area and both projections", () => {
+  const a = view(exam("2023-CSAT-math_prob-Q28"));
+  const b = view(a.solve(["P"], {x: 8, y: -5}).dsl);
+  delta(a.points.P, b.points.P, 8, -5);
+  near(b.world("A").x * b.world("P").y, 2);
+  near(b.world("B").x, b.world("P").x);
+  near(b.world("C").y, b.world("P").y);
+  near(b.world("A").y, 0);
+  const moved = view(a.solve(["B"], {x: -12, y: -4}).dsl);
+  near(moved.world("A").x * moved.world("B").x, 10);
+  for (const id of ["la", "lb", "lc"]) assert.notDeepEqual(moved.inspection.labels[id], a.inspection.labels[id]);
+});
+
+test("sliding either cubic root retains two distinct shaded regions and the signed integral", () => {
+  const a = view(exam("2024-JUN-math_common-Q10"));
+  for (const id of ["P", "Q"]) {
+    const b = view(a.solve([id], {x: 12, y: 13}).dsl);
+    delta(a.points[id], b.points[id], 12, 0);
+    const held = id === "P" ? "Q" : "P";
+    delta(a.points[held], b.points[held], 0, 0);
+    assert.equal(readSource(b.dsl).rows.filter((q) => q.kind === "FillRegion").length, 2);
+    assert(b.dsl.includes("k = 12*weight/(right^3*(2*left-right))"));
+  }
+});
+
+test("the shared area intersection can control both curves or just the line", () => {
+  const a = view(mathPresets.mathArea.dsl);
+  const b = view(a.solve(["Q"], {x: -23, y: 30}).dsl);
+  delta(a.points.Q, b.points.Q, -23, 30);
+  const c = view(a.solve(["Q"], {x: -12, y: -16}, "변수 slope").dsl);
+  const {x, y} = c.world("Q");
+  near(y, x * (4 - x));
+  assert.notEqual(c.dsl, a.dsl);
+  assert.equal(c.dsl.replace(/^@let: slope = .*$/m, "@let: slope = 0.5"), a.dsl);
+});
+
 test("sliding a foot translates only its source and preserves the perpendicular and the hit offset", () => {
   const a = view(mathPresets.mathTriangle.dsl);
   const result = a.solve(["H"], {x: 33, y: 12});

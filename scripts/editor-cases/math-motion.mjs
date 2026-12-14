@@ -9,6 +9,46 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathCoefficients({page, drag, get, wait, shot}) {
+    await page.goto("http://figure.test/?figure=2023-CSAT-math_prob-Q28-F01");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("P").waitFor();
+    const a = await get();
+    const [start, base, left] = await Promise.all(["P", "B", "C"].map((id) => position(h(id))));
+    await drag(h("P"), 17, -6);
+    await wait(490);
+    await moved(h("P"), start, 17, -6);
+    await moved(h("B"), base, 17, 0);
+    await moved(h("C"), left, 0, -6);
+    const b = await get();
+    assert.notEqual(a.dsl, b.dsl);
+    assert.match(b.dsl, /@let: c = 2\/a/);
+    await shot("math-density-peak");
+    await page.goto("http://figure.test/?math=mathArea");
+    await h("Q").waitFor();
+    const q = await position(h("Q"));
+    await drag(h("Q"), -19, 26);
+    await wait(420);
+    await moved(h("Q"), q, -19, 26);
+    const c = await get();
+    await h("Q").click({button: "right"});
+    const slope = page.getByRole("menuitem", {name: "직선의 기울기만", exact: true});
+    await slope.waitFor();
+    await wait(210);
+    await shot("math-area-drivers");
+    await slope.click();
+    await wait(180);
+    await drag(h("Q"), 8, 28);
+    await wait(420);
+    const d = await get();
+    assert.notEqual(c.dsl, d.dsl);
+    const fixed = (s) => s.replace(/^@let: slope = .*$/m, "");
+    assert.equal(fixed(c.dsl), fixed(d.dsl));
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(350);
+    assert.deepEqual(await get(), c);
+  },
   async mathMargins({page, get, wait, drag, shot}) {
     await page.goto("http://figure.test/?figure=2026-SEP-math_geo-Q28-F01");
     const sheet = page.locator(".mc-direct");

@@ -195,11 +195,16 @@ ${dash("PQ")}`,
       [-1.5, -1.1, 7.7, 6.2],
       `
 @axes: xMin=-1, xMax=5.5, yMin=-0.8, yMax=4.4
-f: Function("-x^2+4*x", xMin=0, xMax=4.16)
-g: Function("x/2", xMin=0, xMax=5)
+# rootX: 포물선의 x절편
+@let: rootX = 4
+# slope: 직선의 기울기
+@let: slope = 0.5
+@let: midX = (rootX-slope)/2
+f: Function("-x^2+\${rootX}*x", xMin=0, xMax=4.16)
+g: Function("\${slope}*x", xMin=0, xMax=5)
 Q: Intersect(f, g, index=1)
 ---annotations---
-shade: FillRegion(seedX=2, seedY=2.5, visible=true, fillColor=0, fillOpacity=0.16)
+shade: FillRegion(seedX=\${midX}, seedY=\${midX*(slope+midX/2)}, visible=true, fillColor=0, fillOpacity=0.16)
 ${label("Q", "top-right", 0, 39)}
 lf: Text(x=3.85, y=3.87, text="$y=f(x)$", visible=true, isLatex=true)
 lg: Text(x=4.96, y=1.61, text="$y=g(x)$", visible=true, isLatex=true)`,
