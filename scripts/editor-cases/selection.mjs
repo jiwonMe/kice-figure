@@ -1,9 +1,118 @@
 import assert from "node:assert/strict";
 
+const multiFrame = ".gizmo .layer-batch .multi-active";
+
+// Capture the last drag sample plus every painted position up to four
+// frames after the replacement SVG. A final DOM assertion misses a brief
+// return to the original coordinates, or a frame with an empty overlay.
+async function releaseBatch(page, layers, dx, dy) {
+  const selectors = [...layers.map((l) => l.selector), multiFrame, ".board"];
+  await page.evaluate((selectors) => {
+    const old = document.querySelector(".drawing > svg");
+    const read = () =>
+      selectors.map((sel) => {
+        const rect = document.querySelector(sel)?.getBoundingClientRect();
+        return rect && [rect.x, rect.y, rect.width, rect.height];
+      });
+    const frames = [read()];
+    window.dragFrames = new Promise((resolve) => {
+      let settled = 0;
+      const sample = () => {
+        frames.push(read());
+        if (!old.isConnected && ++settled >= 4) resolve(frames);
+        else if (frames.length > 120) resolve([]);
+        else requestAnimationFrame(sample);
+      };
+      window.addEventListener("pointerup", () => requestAnimationFrame(sample), {once: true, capture: true});
+    });
+  }, selectors);
+  await page.mouse.up();
+  const frames = await page.evaluate(() => window.dragFrames);
+  assert.ok(frames.length >= 5, "The dropped drawing must replace the preview");
+  const [target] = frames;
+  for (const [i, {before, fixed}] of layers.entries()) {
+    assert.ok(
+      Math.abs(target[i][0] - before.x - (fixed ? 0 : dx)) < 0.25 &&
+        Math.abs(target[i][1] - before.y - (fixed ? 0 : dy)) < 0.25,
+      JSON.stringify({dx, dy, layer: selectors[i], before, target: target[i]}),
+    );
+  }
+  for (const [j, frame] of frames.entries())
+    for (const [i, r] of frame.entries()) {
+      assert.ok(
+        r?.length === 4 && r.every((n, k) => Math.abs(n - target[i][k]) < 0.5),
+        JSON.stringify({frame: j, selector: selectors[i], target: target[i], actual: r}),
+      );
+    }
+}
+// Use the same bounding method before and after release. Browser automation
+// APIs can include the stroke around a Vega group, unlike the DOM rectangle.
+const bounds = async (page, selector) =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((el) => {
+      const {x, y, width, height} = el.getBoundingClientRect();
+      return {x, y, width, height};
+    });
+async function captureLayers(page, selectors, fixed = []) {
+  return Promise.all(
+    selectors.map(async (selector, i) => ({selector, before: await bounds(page, selector), fixed: fixed.includes(i)})),
+  );
+}
 export default {
+  async dropVectors({page, wait}) {
+    const board = await page.locator(".board").boundingBox();
+    const pt = (x, y) => [board.x + (x * board.width) / 660, board.y + (y * board.width) / 660];
+    const selectors = (keys) => keys.map((id) => '.drawing [data-layer="' + id + '"]');
+    for (const p of [
+      [119, 100],
+      [307, 188],
+      [429, 130],
+    ]) {
+      await page.keyboard.press("r");
+      await page.mouse.click(...pt(...p));
+      await wait();
+    }
+    await page.keyboard.down("Shift");
+    await page.mouse.click(...pt(144, 120));
+    await page.keyboard.up("Shift");
+    await page.locator(multiFrame).waitFor();
+    const layers = await captureLayers(page, selectors([0, 1, 2]), [1]);
+    const pull = async (items, dx, dy, lock = false) => {
+      const {before} = items[0],
+        x = before.x + before.width / 2,
+        y = before.y + before.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.keyboard.down("Control");
+      if (lock) await page.keyboard.down("Shift");
+      await page.mouse.move(x + dx, y + dy, {steps: 6});
+      await wait(60);
+      await releaseBatch(page, items, dx, lock ? 0 : dy);
+      if (lock) await page.keyboard.up("Shift");
+      await page.keyboard.up("Control");
+    };
+    // Shift selects separated rectangles, then constrains the drag while Ctrl bypasses snapping.
+    await pull(layers, 63, 17, true);
+    await page.keyboard.press("Control+g");
+    await page.locator('.drawing [data-layer="0.0"],.drawing [data-layer="1.0"]').first().waitFor();
+    await page.keyboard.press("Control+a");
+    await page.locator(multiFrame).waitFor();
+    // Zoom to a mixed selection of a group and a free rectangle.
+    await page.keyboard.press("Shift+Digit2");
+    await wait(220);
+    const zoomed = await page.locator(".board").boundingBox();
+    assert(Math.abs(zoomed.width - board.width) > 3);
+    const grouped = await captureLayers(page, selectors([0, 1]));
+    await pull(grouped, -36, 28);
+    await page.keyboard.press("Control+z");
+    await wait(250);
+    for (const {selector, before} of grouped) assert.deepEqual(await bounds(page, selector), before);
+  },
+
   async dropFrames({page, wait}) {
-    // Embedded images make the SVG update span multiple frames. Inspect every
-    // painted position, including the interval before the new SVG is mounted.
+    // Embedded images make the SVG update span several frames.
     await page.locator(".start-drawing").getByText("삽화·주석", {exact: true}).click();
     const studio = page.locator(".art-studio");
     await studio.getByRole("button", {name: "해안 침식 지형", exact: true}).click();
@@ -14,7 +123,7 @@ export default {
     await page.keyboard.press("Control+d");
     await page.locator('.drawing [data-layer="1"] image').waitFor();
     await page.keyboard.press("Control+a");
-    const frame = page.locator(".gizmo .layer-batch .multi-active");
+    const frame = page.locator(multiFrame);
     await frame.waitFor();
     const before = await first.boundingBox();
     const x = before.x + before.width / 2,
@@ -29,45 +138,9 @@ export default {
     await page.keyboard.press("Escape");
     await page.mouse.up();
     assert.deepEqual(await first.boundingBox(), before);
+    const layers = await captureLayers(page, ['.drawing [data-layer="0"] image', '.drawing [data-layer="1"] image']);
     await gesture(121, -68);
-    await page.evaluate(() => {
-      const old = document.querySelector(".drawing > svg");
-      const read = () =>
-        [
-          '.drawing [data-layer="0"] image',
-          '.drawing [data-layer="1"] image',
-          ".gizmo .layer-batch .multi-active",
-        ].flatMap((selector) => {
-          const r = document.querySelector(selector)?.getBoundingClientRect();
-          return r ? [r.x, r.y] : [];
-        });
-      const frames = [read()];
-      window.dragFrames = new Promise((resolve) => {
-        let settled = 0;
-        const sample = () => {
-          frames.push(read());
-          if (!old.isConnected && ++settled >= 4) resolve(frames);
-          else if (frames.length > 120) resolve([]);
-          else requestAnimationFrame(sample);
-        };
-        window.addEventListener("pointerup", () => requestAnimationFrame(sample), {once: true, capture: true});
-      });
-    });
-    await page.mouse.up();
-    const frames = await page.evaluate(() => window.dragFrames);
-    assert.ok(frames.length >= 5, "The dropped drawing must replace the preview");
-    const [target] = frames;
-    assert.ok(
-      Math.abs(target[0] - before.x - 121) < 0.2 && Math.abs(target[1] - before.y + 68) < 0.2,
-      JSON.stringify(target),
-    );
-    for (const positions of frames) {
-      assert.equal(positions.length, 6);
-      assert.ok(
-        positions.every((value, i) => Math.abs(value - target[i]) < 0.5),
-        JSON.stringify({target, positions}),
-      );
-    }
+    await releaseBatch(page, layers, 121, -68);
     assert.equal(
       await page.locator('.drawing [data-layer][style*="translate"], .gizmo .layer-batch[style*="translate"]').count(),
       0,
