@@ -1,0 +1,193 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 760, "height": 478},
+  "description": "2024-JUN-segyeji-Q20-F01 · 남아메리카 네 지점의 1월과 7월 기후 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "group",
+      "name": "네 지점의 기후",
+      "encode": {"update": {"x": {"value": 37.49}, "y": {"value": 42.25}}},
+      "marks": [
+        {
+          "type": "comboChart",
+          "name": "(가) 시기별 기후",
+          "x": 0.0,
+          "y": 156.28,
+          "width": 135.89,
+          "height": 156.28,
+          "fontSize": 17.65,
+          "strokeWidth": 0.94,
+          "categories": ["1", "7"],
+          "series": [
+            {"kind": "point", "name": "평균 기온", "values": [25.9, 24.8], "radius": 4.9, "strokeWidth": 0.96, "fill": "white"},
+            {"name": "강수량", "kind": "bar", "values": [391, 157], "fill": "#b3b3b3", "strokeWidth": 0.85, "axis": "right"}
+          ],
+          "left": {
+            "max": 40,
+            "step": 10,
+            "labelGap": 4.97,
+            "tickLength": 7.1,
+            "title": {"text": "(℃)", "dx": 2.17, "dy": 6.5, "fontSize": 18.1}
+          },
+          "barWidth": 21.36,
+          "categoryGap": 3.35,
+          "categorySize": 18.6,
+          "right": {
+            "max": 500,
+            "step": 100,
+            "labelGap": 4.17,
+            "tickLength": 7.14,
+            "title": {"text": "(mm)", "dx": 1.94, "dy": 6.5, "fontSize": 18.16}
+          },
+          "title": {"text": "(가)", "dx": -0.04, "dy": 5.11, "fontSize": 24.35},
+          "categoryTitle": {"text": "(월)", "dx": -26.11, "dy": 0.55, "fontSize": 15.87}
+        },
+        {
+          "type": "comboChart",
+          "name": "(나) 시기별 기후",
+          "x": 217.98,
+          "y": 156.28,
+          "width": 135.89,
+          "height": 156.28,
+          "fontSize": 17.65,
+          "strokeWidth": 0.94,
+          "categories": ["1", "7"],
+          "series": [
+            {"kind": "point", "name": "평균 기온", "values": [26.7, 26.8], "radius": 4.9, "strokeWidth": 0.96, "fill": "white"},
+            {"name": "강수량", "kind": "bar", "values": [26, 159], "fill": "#b3b3b3", "strokeWidth": 0.85, "axis": "right"}
+          ],
+          "left": {
+            "max": 40,
+            "step": 10,
+            "labelGap": 4.97,
+            "tickLength": 7.1,
+            "title": {"text": "(℃)", "dx": 2.17, "dy": 6.5, "fontSize": 18.1}
+          },
+          "barWidth": 21.36,
+          "categoryGap": 3.35,
+          "categorySize": 18.6,
+          "right": {
+            "max": 500,
+            "step": 100,
+            "labelGap": 4.17,
+            "tickLength": 7.14,
+            "title": {"text": "(mm)", "dx": 1.94, "dy": 6.5, "fontSize": 18.16}
+          },
+          "title": {"text": "(나)", "dx": -0.04, "dy": 5.11, "fontSize": 24.35},
+          "categoryTitle": {"text": "(월)", "dx": -26.12, "dy": 0.55, "fontSize": 15.87}
+        },
+        {
+          "type": "comboChart",
+          "name": "(다) 시기별 기후",
+          "x": 0.0,
+          "y": 375.26,
+          "width": 135.89,
+          "height": 156.28,
+          "fontSize": 17.65,
+          "strokeWidth": 0.94,
+          "categories": ["1", "7"],
+          "series": [
+            {"kind": "point", "name": "평균 기온", "values": [26, 24], "radius": 4.9, "strokeWidth": 0.96, "fill": "white"},
+            {"name": "강수량", "kind": "bar", "values": [281, 18], "fill": "#b3b3b3", "strokeWidth": 0.85, "axis": "right"}
+          ],
+          "left": {
+            "max": 40,
+            "step": 10,
+            "labelGap": 4.97,
+            "tickLength": 7.1,
+            "title": {"text": "(℃)", "dx": 2.17, "dy": 6.5, "fontSize": 18.1}
+          },
+          "barWidth": 21.36,
+          "categoryGap": 3.35,
+          "categorySize": 18.6,
+          "right": {
+            "max": 500,
+            "step": 100,
+            "labelGap": 4.17,
+            "tickLength": 7.14,
+            "title": {"text": "(mm)", "dx": 1.94, "dy": 6.5, "fontSize": 18.16}
+          },
+          "title": {"text": "(다)", "dx": -0.04, "dy": 5.11, "fontSize": 24.35},
+          "categoryTitle": {"text": "(월)", "dx": -26.11, "dy": 0.55, "fontSize": 15.87},
+          "legend": {
+            "x": 60.77,
+            "y": 29.08,
+            "padding": 2.2,
+            "strokeWidth": 0.8,
+            "fontSize": 15.83,
+            "width": 214.88,
+            "swatchWidth": 20.84,
+            "swatchHeight": 11.86,
+            "rowHeight": 19.53,
+            "gap": 4.32,
+            "columns": 2
+          }
+        },
+        {
+          "type": "comboChart",
+          "name": "(라) 시기별 기후",
+          "x": 217.98,
+          "y": 375.26,
+          "width": 135.89,
+          "height": 156.28,
+          "fontSize": 17.65,
+          "strokeWidth": 0.94,
+          "categories": ["1", "7"],
+          "series": [
+            {"kind": "point", "name": "평균 기온", "values": [17.3, 10.6], "radius": 4.9, "strokeWidth": 0.96, "fill": "white"},
+            {"name": "강수량", "kind": "bar", "values": [0, 16], "fill": "#b3b3b3", "strokeWidth": 0.85, "axis": "right"}
+          ],
+          "left": {
+            "max": 40,
+            "step": 10,
+            "labelGap": 4.97,
+            "tickLength": 7.1,
+            "title": {"text": "(℃)", "dx": 2.17, "dy": 6.5, "fontSize": 18.1}
+          },
+          "barWidth": 21.36,
+          "categoryGap": 3.35,
+          "categorySize": 18.6,
+          "right": {
+            "max": 500,
+            "step": 100,
+            "labelGap": 4.17,
+            "tickLength": 7.14,
+            "title": {"text": "(mm)", "dx": 1.94, "dy": 6.5, "fontSize": 18.16}
+          },
+          "title": {"text": "(라)", "dx": -0.04, "dy": 5.11, "fontSize": 24.35},
+          "categoryTitle": {"text": "(월)", "dx": -26.12, "dy": 0.55, "fontSize": 15.87}
+        }
+      ]
+    },
+    {
+      "type": "worldMap",
+      "name": "남아메리카 네 관측 지점",
+      "x": 445.6,
+      "y": 49.48,
+      "width": 305.77,
+      "height": 381.57,
+      "projection": "miller",
+      "centralMeridian": -60.08353,
+      "scale": 4.735969,
+      "equator": 77.1256,
+      "stretchY": 0.997034,
+      "fontSize": 22.5,
+      "strokeWidth": 0.81,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 3.19, "lon": -63.49466, "lat": 7.96242},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 3.19, "lon": -70.167, "lat": -4.14522},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 3.19, "lon": -67.18978, "lat": -10.26438},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 3.19, "lon": -71.22275, "lat": -29.4773}
+      ],
+      "borders": false,
+      "detail": 0.86,
+      "islandMinArea": 7.27,
+      "equatorLabel": true,
+      "equatorSide": "left"
+    }
+  ]
+}

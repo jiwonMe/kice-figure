@@ -207,6 +207,7 @@ export function columnLayout(m: Chart) {
       }
     } else breaks.push(cutBand(-sw, extent + sw, split, cut, fs, p));
   }
+  const title = {at: {x: m.width * 0.5, y: -m.height}, offset: {x: 0, y: -fs * 1.55}};
   const valueTitle = {at: p(0, range), offset: horizontal ? {x: fs * 1.8, y: fs * 0.8} : {x: -fs * 1.75, y: fs * 0.45}};
   const groupTitle = {at: p(extent, 0), offset: horizontal ? {x: -fs, y: -fs} : {x: fs, y: fs * 0.85}};
   return {
@@ -225,6 +226,7 @@ export function columnLayout(m: Chart) {
     bars,
     ticks,
     breaks,
+    title,
     valueTitle,
     groupTitle,
     legend: columnLegend(m, fs, sw),

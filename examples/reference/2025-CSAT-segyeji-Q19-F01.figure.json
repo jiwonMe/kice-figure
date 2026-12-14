@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 725, "height": 678},
+  "description": "2025-CSAT-segyeji-Q19-F01 · 네 지점의 기온과 강수량이 평균에서 벗어난 정도 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "group",
+      "name": "평균과의 차이",
+      "encode": {"update": {"x": {"value": 51.37}, "y": {"value": 67.35}}},
+      "marks": [
+        {
+          "type": "comboChart",
+          "name": "〈(가) 시기 평균 기온 차이〉",
+          "x": 0.0,
+          "y": 213.12,
+          "width": 256.8,
+          "height": 213.12,
+          "fontSize": 19.48,
+          "strokeWidth": 1,
+          "categories": ["A", "B", "C", "D"],
+          "series": [{"name": "기온 차이", "kind": "point", "values": [-11.6, 7.1, -1.3, 5.8], "fill": "#000000", "radius": 3.29}],
+          "left": {
+            "max": 12,
+            "step": 4,
+            "labelGap": 5.25,
+            "min": -12,
+            "tickLength": 0,
+            "title": {"text": "(℃)", "dx": -1.03, "dy": 5.8, "fontSize": 19.48}
+          },
+          "categoryGap": 2.3,
+          "categorySize": 25.7,
+          "grid": "left",
+          "gridDash": [4, 2.3],
+          "gridWidth": 0.94,
+          "title": {"text": "〈(가) 시기 평균 기온 차이〉", "dx": 0.0, "dy": -15.81, "fontSize": 22},
+          "zeroLine": "center"
+        },
+        {
+          "type": "comboChart",
+          "name": "〈(나) 시기 강수량 차이〉",
+          "x": 409.0,
+          "y": 213.12,
+          "width": 256.67,
+          "height": 213.12,
+          "fontSize": 19.48,
+          "strokeWidth": 1,
+          "categories": ["A", "B", "C", "D"],
+          "series": [{"name": "강수량 차이", "kind": "bar", "values": [-150, -171, 216, 105], "fill": "#a3a3a3", "strokeWidth": 0.94}],
+          "left": {
+            "max": 250,
+            "step": 50,
+            "labelGap": 5.25,
+            "min": -250,
+            "tickLength": 0,
+            "title": {"text": "(mm)", "dx": -1.03, "dy": 5.8, "fontSize": 19.48}
+          },
+          "categoryGap": 2.3,
+          "categorySize": 25.7,
+          "grid": "left",
+          "gridDash": [4, 2.3],
+          "gridWidth": 0.94,
+          "title": {"text": "〈(나) 시기 강수량 차이〉", "dx": -0.0, "dy": -15.81, "fontSize": 22},
+          "zeroLine": "center",
+          "barWidth": 20.36
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "* 강수량 차이 = 해당 지역 강수량 − (",
+      "encode": {
+        "update": {
+          "x": {"value": 259.64},
+          "y": {"value": 325.48},
+          "text": {"value": "* 강수량 차이 = 해당 지역 강수량 − (네 지역 강수량의 합 ÷ 4)"},
+          "fontSize": {"value": 16.91},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "** 평균 기온 차이 = 해당 지역 평균 기",
+      "encode": {
+        "update": {
+          "x": {"value": 281.64},
+          "y": {"value": 350.62},
+          "text": {"value": "** 평균 기온 차이 = 해당 지역 평균 기온 − (네 지역 평균 기온의 합 ÷ 4)"},
+          "fontSize": {"value": 16.91},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "유럽과 아시아, 오세아니아의 네 지점",
+      "x": 118.31,
+      "y": 383.41,
+      "width": 487.85,
+      "height": 284.36,
+      "projection": "miller",
+      "centralMeridian": 68.12382,
+      "scale": 2.801313,
+      "equator": 150.4064,
+      "stretchY": 1.001697,
+      "fontSize": 22.5,
+      "strokeWidth": 0.83,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.35, "lon": 1.84598, "lat": 41.8368},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.35, "lon": 88.11266, "lat": 21.57109},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.35, "lon": 117.00268, "lat": -1.31977},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.35, "lon": 131.12105, "lat": -12.40814}
+      ],
+      "borders": false,
+      "detail": 0.59,
+      "islandMinArea": 1.8,
+      "equatorLabel": true,
+      "equatorSide": "left"
+    }
+  ]
+}

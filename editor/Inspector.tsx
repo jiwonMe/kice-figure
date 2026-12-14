@@ -1,3 +1,5 @@
+import { chartPanels } from '../src/charts/comparison-sheet'
+import { ComparisonControls, RepeatChart } from './charts/ComparisonControls'
 import { SedimentSurfaceControls } from './earth/SedimentSurfaceControls'
 import type { SedimentSurfaceMark } from '../src/earth/sediment-surface-types'
 import { SedimentBlockControls } from './earth/SedimentBlockControls'
@@ -665,16 +667,21 @@ function Controls({
     return <WindControls mark={m as WindFieldMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'drawingGuide')
     return <GuideControls mark={m as DrawingGuideMark} {...{base,update,dataTab,focusPart,selectPart}} />
-  if (m.type === 'columnChart')
-    return <ColumnControls mark={m as ColumnChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (chartPanels(m)) return <ComparisonControls mark={m} {...{doc,id,base,update,dataTab}} />
+  if (m.type === 'columnChart' || m.type === 'comboChart') {
+    const mark=m as ColumnChartMark | ComboChartMark
+    const props={base,update,dataTab,focusPart,selectPart}
+    return <>
+      {!dataTab && (!focusPart || focusPart==='chart') && <RepeatChart {...{doc,id,mark,selectPart}}/>}
+      {mark.type==='columnChart'? <ColumnControls mark={mark} {...props} /> : <ComboControls mark={mark} {...props} />}
+    </>
+  }
   if (m.type === 'numberLine')
     return <NumberLineControls mark={m as NumberLineMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'trajectory')
     return <TrajectoryControls mark={m as TrajectoryMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'strata')
     return <StrataControls mark={m as StrataMark} {...{base,update,dataTab,focusPart,selectPart}} />
-  if (m.type === 'comboChart')
-    return <ComboControls mark={m as ComboChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'examPaper')
     return <ExamPaperControls mark={m as ExamPaperMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'bubbleChart')
@@ -1233,7 +1240,7 @@ export function Inspector({
         {science && !sizing?.single && <AnnotationControls mark={science} base={markPath(id)}
           center={{x:(doc.page?.width??(typeof doc.width==="number"?doc.width:660))/2,y:(doc.page?.height??(typeof doc.height==="number"?doc.height:353))/2}}
           {...{update,dataTab,focusPart,selectPart}}/>}
-        {!showNote&&(!sizing || dataTab)&&<Controls {...{ doc, id, update, fitPage, dataTab, focusPart, drawWire, selectPart, fitDialogue }} />}
+        {!showNote&&(!sizing || dataTab || chartPanels(m))&&<Controls {...{ doc, id, update, fitPage, dataTab, focusPart, drawWire, selectPart, fitDialogue }} />}
       </div>
     </aside>
   )

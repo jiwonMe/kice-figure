@@ -64,13 +64,17 @@ export interface ColumnChartMark extends DiagramPoint {
   fontSize?: number;
   valueSize?: number;
   showValues?: boolean;
-  frame?: "axes" | "box" | "none" | "value";
+  frame?: "axes" | "open" | "box" | "none" | "value";
   arrow?: boolean;
   headSize?: number;
   divisions?: number;
   ticks?: SignalTick[];
   tickLength?: number;
   grid?: boolean;
+  gridDash?: number[];
+  gridWidth?: number;
+  gridStroke?: string;
+  title?: OffsetLabel;
   valueTitle?: OffsetLabel;
   groupTitle?: OffsetLabel;
   legend?: ColumnLegend;

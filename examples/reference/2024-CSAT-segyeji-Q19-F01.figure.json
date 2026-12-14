@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 735},
+  "description": "2024-CSAT-segyeji-Q19-F01 · 태평양 주변 네 지점의 평균 기온과 강수량 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "group",
+      "name": "기온과 강수량",
+      "encode": {"update": {"x": {"value": 131.91}, "y": {"value": 63.13}}},
+      "marks": [
+        {
+          "type": "comboChart",
+          "name": "〈(가) 시기 평균 기온〉",
+          "x": 0.0,
+          "y": 247.17,
+          "width": 214.58,
+          "height": 247.17,
+          "fontSize": 21.7,
+          "strokeWidth": 1,
+          "categories": ["A", "B", "C", "D"],
+          "series": [{"name": "평균 기온", "kind": "point", "values": [16.8, 10.7, 9.2, 24.6], "fill": "#000000", "radius": 5.22}],
+          "left": {
+            "max": 25,
+            "step": 5,
+            "labelGap": 6.4,
+            "min": 0,
+            "tickLength": 0,
+            "title": {"text": "(℃)", "dx": 0.79, "dy": 8.79, "fontSize": 21.7}
+          },
+          "categoryGap": 2.3,
+          "categorySize": 25.7,
+          "grid": "left",
+          "gridDash": [4, 2.3],
+          "gridWidth": 0.94,
+          "title": {"text": "〈(가) 시기 평균 기온〉", "dx": 0.0, "dy": -12.37, "fontSize": 22},
+          "categoryTicks": "between"
+        },
+        {
+          "type": "comboChart",
+          "name": "〈(나) 시기 강수량〉",
+          "x": 329.54,
+          "y": 247.17,
+          "width": 215.06,
+          "height": 247.17,
+          "fontSize": 21.7,
+          "strokeWidth": 1,
+          "categories": ["A", "B", "C", "D"],
+          "series": [{"name": "강수량", "kind": "bar", "values": [67, 0, 217, 137], "fill": "#b3b3b3", "strokeWidth": 0.97}],
+          "left": {
+            "max": 250,
+            "step": 50,
+            "labelGap": 6.4,
+            "min": 0,
+            "tickLength": 0,
+            "title": {"text": "(mm)", "dx": 0.79, "dy": 8.79, "fontSize": 21.7}
+          },
+          "categoryGap": 2.3,
+          "categorySize": 25.7,
+          "grid": "left",
+          "gridDash": [4, 2.3],
+          "gridWidth": 0.94,
+          "title": {"text": "〈(나) 시기 강수량〉", "dx": 0.0, "dy": -12.37, "fontSize": 22},
+          "categoryTicks": "between",
+          "barWidth": 21.3
+        }
+      ]
+    },
+    {
+      "type": "worldMap",
+      "name": "태평양 연안 네 지점",
+      "x": 8.5,
+      "y": 353.49,
+      "width": 757.35,
+      "height": 372.36,
+      "projection": "miller",
+      "centralMeridian": -157.75119,
+      "scale": 2.987988,
+      "equator": 186.239,
+      "stretchY": 1.0053,
+      "fontSize": 22.5,
+      "strokeWidth": 0.84,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.02, "lon": 103.4616, "lat": 24.70873},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.02, "lon": 115.83782, "lat": -32.16881},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.02, "lon": 172.55157, "lat": -43.47755},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.02, "lon": -122.02313, "lat": 37.85742}
+      ],
+      "borders": false,
+      "detail": 0.55,
+      "islandMinArea": 1.24,
+      "equatorLabel": true,
+      "equatorSide": "right",
+      "millerFactor": 0.70433
+    }
+  ]
+}

@@ -49,7 +49,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
     18,
     1,
     lengths(
-      "length valueSize tickLength barWidth swatchWidth swatchHeight rowHeight padding paddingX amplitude wavelength spacing size phase",
+      "length valueSize tickLength gridWidth barWidth swatchWidth swatchHeight rowHeight padding paddingX amplitude wavelength spacing size phase",
     ),
   ],
   signalPlot: [26, 2.55, lengths("unit length tickLength tickWidth breakSize dot breakWidth guideWidth")],
@@ -196,6 +196,13 @@ function changeMark(m: RecordNode, sx: number, sy: number, offset: Point) {
     m.x = x;
     m.y = y;
   }
+}
+
+/** Apply the same scale as a uniform resize when arranging native chart panels. */
+export function scaleChart<T extends import("../charts/column-types.js").ColumnChartMark | import("../charts/combo-types.js").ComboChartMark>(m:T,s:number):T{
+ const copy=structuredClone(m);
+ if(s!==1)changeMark(copy,s,s,zero);
+ return copy;
 }
 
 export function parentOrigin(doc: unknown, id: string) {

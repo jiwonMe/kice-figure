@@ -5,6 +5,7 @@ import {makeRadar} from '../src/charts/radar-edit'
 import {makeExamDialogue} from '../src/diagrams/exam-dialogue-edit'
 import {makeBubble} from '../src/charts/bubble-edit'
 import {makeExamPaper} from '../src/diagrams/exam-paper-edit'
+import {rainPanels,siteClimates} from '../src/charts/comparison-presets'
 import {makeMonthly,makeClimateDelta,makeAnnual,makeGrouped,makeClimate,makeDemographic,makeComposition} from '../src/charts/combo-presets'
 import {makeCombo} from '../src/charts/combo-edit'
 import {makeExamCard} from '../src/diagrams/card-layout'
@@ -57,6 +58,8 @@ export type ObjectKind =
   | 'rippleSample'
   | 'dishPair'
   | 'shareChart'
+  | 'rainPanels'
+  | 'siteClimates'
   | 'monthlyChart'
   | 'climateDelta'
   | 'annualChart'
@@ -422,6 +425,8 @@ export function createObject(
     case 'strata':
       return makeStrata(cx,cy,unit)
     case 'shareChart': return makeShareColumn(cx,cy,unit)
+    case 'rainPanels': return rainPanels(cx,cy,unit)
+    case 'siteClimates': return siteClimates(cx,cy,unit)
     case 'monthlyChart': return makeMonthly(cx,cy,unit)
     case 'climateDelta': return makeClimateDelta(cx,cy,unit)
     case 'annualChart': return makeAnnual(cx,cy,unit)

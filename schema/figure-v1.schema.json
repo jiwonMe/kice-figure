@@ -19707,6 +19707,7 @@
         "frame": {
           "enum": [
             "axes",
+            "open",
             "box",
             "none",
             "value"
@@ -19845,6 +19846,111 @@
         },
         "grid": {
           "type": "boolean"
+        },
+        "gridDash": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "gridWidth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "gridStroke": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "title": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "font": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "dx": {
+              "type": "number"
+            },
+            "dy": {
+              "type": "number"
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "mathSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            },
+            "leading": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "emptyLineHeight": {
+              "type": "number",
+              "minimum": 0
+            },
+            "box": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "corner": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "width",
+                "height"
+              ]
+            },
+            "circle": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "leader": {
+              "type": "boolean"
+            },
+            "leaderPath": {
+              "enum": [
+                "xFirst",
+                "yFirst"
+              ]
+            },
+            "haloWidth": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "text"
+          ]
         },
         "valueTitle": {
           "type": "object",
@@ -23720,6 +23826,10 @@
             "center"
           ],
           "description": "0 기준선. center는 생략선 없는 좌우 축에서 음수와 양수를 대칭 배치한다."
+        },
+        "gridEvery": {
+          "type": "integer",
+          "minimum": 1
         },
         "gridDash": {
           "type": "array",

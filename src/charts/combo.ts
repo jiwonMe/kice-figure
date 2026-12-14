@@ -28,8 +28,15 @@ export function comboChart(m: Chart) {
   if (m.grid) {
     const axis = axes[m.grid];
     if (!axis) throw Error("격자선이 참조하는 축을 추가하세요.");
+    let major = 0;
     for (const t of axis.ticks)
-      if (t.y < -0.001 && t.y > -h + 0.001 && t.major && (l.zeroY === undefined || Math.abs(t.y - l.zeroY) > 0.001)) {
+      if (
+        t.major &&
+        major++ % (m.gridEvery ?? 1) === 0 &&
+        t.y < -0.001 &&
+        t.y > -h + 0.001 &&
+        (l.zeroY === undefined || Math.abs(t.y - l.zeroY) > 0.001)
+      ) {
         p.line(0, t.y, w, t.y, m.gridWidth ?? sw * 0.7, "#555555", m.gridDash ?? [4, 3]);
       }
   }

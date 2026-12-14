@@ -42,6 +42,7 @@ export function ColumnControls(props: ScienceProps<Chart>) {
   if (kind === 'paint') options.push(['paint', '막대 그리기'])
   if (m.legend) options.push(['legend', '범례'])
   if (m.cut) options.push(['cut', '축 생략선'])
+  if (m.title) options.push(['title', '그래프 제목'])
   if (m.valueTitle) options.push(['valueTitle', '수치축 제목'])
   if (m.groupTitle) options.push(['groupTitle', '범주축 제목'])
   m.series.forEach((_, k) => options.push(['series:' + k, '계열 · ' + seriesName(k)]))
@@ -111,11 +112,11 @@ export function ColumnControls(props: ScienceProps<Chart>) {
       />
     </>
   )
-  const titles = (name: 'valueTitle' | 'groupTitle') => (
+  const titles = (name: 'title' | 'valueTitle' | 'groupTitle') => (
     <OffsetFields
       fields={fields}
       p={[name]}
-      label={name === 'valueTitle' ? '수치축 제목' : '범주축 제목'}
+      label={name === 'title' ? '그래프 제목' : name === 'valueTitle' ? '수치축 제목' : '범주축 제목'}
       fs={fs}
       dx={l[name].offset.x}
       dy={l[name].offset.y}
@@ -242,6 +243,7 @@ export function ColumnControls(props: ScienceProps<Chart>) {
         )
       }
       case 'axes':
+      case 'title':
       case 'valueTitle':
       case 'groupTitle':
         return (
@@ -264,6 +266,7 @@ export function ColumnControls(props: ScienceProps<Chart>) {
                 axes: '축',
                 value: '수치축만',
                 box: '사각 테두리',
+                open: m.horizontal ? '오른쪽 열기' : '위쪽 열기',
                 none: '축 없음',
               })}
               {(!m.frame || m.frame === 'axes' || m.frame === 'value') && (
@@ -272,11 +275,33 @@ export function ColumnControls(props: ScienceProps<Chart>) {
                   {m.arrow !== false && num(['headSize'], '화살촉 길이', fs * 0.6, 0.1, 100)}
                 </>
               )}
+              {titles('title')}
               {titles('valueTitle')}
               {titles('groupTitle')}
             </Section>
             <Section name="눈금">
               {toggle(['grid'], '격자선')}
+              {m.grid && (
+                <>
+                  <Pick
+                    label="격자 모양"
+                    value={m.gridDash?.length ? 'dash' : 'solid'}
+                    options={[
+                      ['solid', '실선'],
+                      ['dash', '점선'],
+                    ]}
+                    change={(v) =>
+                      change({
+                        ...m,
+                        gridDash: v === 'dash' ? [4 * sw, 2.5 * sw] : [],
+                        gridStroke: m.gridStroke ?? (v === 'dash' ? '#555555' : '#cdcdcd'),
+                      })
+                    }
+                  />
+                  {text(['gridStroke'], '격자 색', '#cdcdcd')}
+                  {num(['gridWidth'], '격자 두께', sw * 0.7, 0, 10, 0.05)}
+                </>
+              )}
               {num(['tickLength'], '눈금 길이', fs * 0.35, 0, 100)}
               {!m.ticks ? (
                 <>

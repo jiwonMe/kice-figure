@@ -139,7 +139,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
       ],
     })
   }
-  for (const key of ['valueTitle', 'groupTitle'] as const) {
+  for (const key of ['title', 'valueTitle', 'groupTitle'] as const) {
     const { at, offset } = l[key]
     if (m[key])
       labels.push({
@@ -149,7 +149,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
           fs,
           [...base, key],
           key,
-          key === 'valueTitle' ? '수치축 제목' : '범주축 제목',
+          key === 'title' ? '그래프 제목' : key === 'valueTitle' ? '수치축 제목' : '범주축 제목',
           offset.x,
           offset.y,
         ),

@@ -88,6 +88,7 @@ export const comboChart = {
         enum: ["left", "right", "center"],
         description: "0 기준선. center는 생략선 없는 좌우 축에서 음수와 양수를 대칭 배치한다.",
       },
+      gridEvery: {type: "integer", minimum: 1},
       gridDash: dash,
       gridWidth: zero,
       categoryTicks: {enum: ["center", "between"]},

@@ -356,6 +356,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
         {optional(['grid'], '격자 기준', m.right ? axisNames : { left: '왼쪽 축' })}
         {m.grid && (
           <>
+            {num(['gridEvery'], '격자 간격 (칸)', 1, 1, 512, 1)}
             {num(['gridWidth'], '격자 두께', sw * 0.7, 0, 10, 0.05)}
             <Toggle
               label="격자 점선"

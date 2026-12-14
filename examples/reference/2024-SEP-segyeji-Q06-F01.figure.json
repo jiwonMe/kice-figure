@@ -1,0 +1,163 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 720, "height": 310},
+  "description": "2024-SEP-segyeji-Q06-F01 · 네 지점에서 관측한 1월과 7월의 강수량 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. ",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "group",
+      "name": "시기별 강수량",
+      "encode": {"update": {"x": {"value": 44.45}, "y": {"value": 43.13}}},
+      "marks": [
+        {
+          "type": "columnChart",
+          "name": "〈1월 강수량〉",
+          "x": 0.0,
+          "y": 230.32,
+          "width": 123.58,
+          "height": 230.32,
+          "max": 534,
+          "groups": [
+            {
+              "at": 0.120974,
+              "label": {"text": "(가)", "fontSize": 19.5, "dy": 16.87},
+              "values": [{"value": 74, "fill": "#ffffff", "strokeWidth": 1.01}]
+            },
+            {
+              "at": 0.373038,
+              "label": {"text": "(나)", "fontSize": 19.5, "dy": 16.87},
+              "values": [{"value": 449.6, "fill": "#cdcdcd", "strokeWidth": 1.01}]
+            },
+            {
+              "at": 0.6268,
+              "label": {"text": "(다)", "fontSize": 19.5, "dy": 16.87},
+              "values": [
+                {
+                  "value": 11.2,
+                  "fill": "#ffffff",
+                  "strokeWidth": 1.01,
+                  "pattern": {"kind": "hatch", "angle": -45, "spacing": 5.31, "size": 0.96}
+                }
+              ]
+            },
+            {
+              "at": 0.880563,
+              "label": {"text": "(라)", "fontSize": 19.5, "dy": 16.87},
+              "values": [{"value": 76.5, "fill": "#808080", "strokeWidth": 1.01}]
+            }
+          ],
+          "series": [{"id": "강수량"}],
+          "barWidth": 18.19,
+          "frame": "open",
+          "title": {"text": "〈1월 강수량〉", "dy": -25.1, "fontSize": 19.8},
+          "valueTitle": {"text": "(mm)", "dx": -19.0, "dy": -9.77, "fontSize": 18.0},
+          "showValues": true,
+          "ticks": [
+            {"at": 0, "label": {"text": "0", "dx": -7.11}},
+            {"at": 100, "label": {"text": "100", "dx": -16.71}},
+            {"at": 200, "label": {"text": "200", "dx": -16.71}},
+            {"at": 300, "label": {"text": "300", "dx": -16.71}},
+            {"at": 400, "label": {"text": "400", "dx": -16.71}},
+            {"at": 500, "label": {"text": "500", "dx": -16.71}}
+          ],
+          "tickLength": 5.3,
+          "grid": true,
+          "gridDash": [4.1, 2.25],
+          "gridStroke": "#434343",
+          "gridWidth": 0.94,
+          "strokeWidth": 1.11,
+          "fontSize": 20,
+          "valueSize": 16.1
+        },
+        {
+          "type": "columnChart",
+          "name": "〈7월 강수량〉",
+          "x": 163.8,
+          "y": 230.32,
+          "width": 123.69,
+          "height": 230.32,
+          "max": 534,
+          "groups": [
+            {
+              "at": 0.121513,
+              "label": {"text": "(가)", "fontSize": 19.5, "dy": 16.87},
+              "values": [{"value": 8.5, "fill": "#ffffff", "strokeWidth": 1.01}]
+            },
+            {
+              "at": 0.374323,
+              "label": {"text": "(나)", "fontSize": 19.5, "dy": 16.87},
+              "values": [{"value": 0.2, "fill": "#cdcdcd", "strokeWidth": 1.01}]
+            },
+            {
+              "at": 0.62786,
+              "label": {"text": "(다)", "fontSize": 19.5, "dy": 16.87},
+              "values": [
+                {
+                  "value": 149.7,
+                  "fill": "#ffffff",
+                  "strokeWidth": 1.01,
+                  "pattern": {"kind": "hatch", "angle": -45, "spacing": 5.31, "size": 0.96}
+                }
+              ]
+            },
+            {
+              "at": 0.879618,
+              "label": {"text": "(라)", "fontSize": 19.5, "dy": 16.87},
+              "values": [{"value": 73.6, "fill": "#808080", "strokeWidth": 1.01}]
+            }
+          ],
+          "series": [{"id": "강수량"}],
+          "barWidth": 18.2,
+          "frame": "open",
+          "title": {"text": "〈7월 강수량〉", "dy": -25.1, "fontSize": 19.8},
+          "valueTitle": {"text": "(mm)", "dx": -19.0, "dy": -9.77, "fontSize": 18.0},
+          "showValues": true,
+          "ticks": [
+            {"at": 0, "label": {"text": "0", "dx": -7.11}},
+            {"at": 100, "label": {"text": "100", "dx": -16.71}},
+            {"at": 200, "label": {"text": "200", "dx": -16.71}},
+            {"at": 300, "label": {"text": "300", "dx": -16.71}},
+            {"at": 400, "label": {"text": "400", "dx": -16.71}},
+            {"at": 500, "label": {"text": "500", "dx": -16.71}}
+          ],
+          "tickLength": 5.3,
+          "grid": true,
+          "gridDash": [4.1, 2.25],
+          "gridStroke": "#434343",
+          "gridWidth": 0.94,
+          "strokeWidth": 1.11,
+          "fontSize": 20,
+          "valueSize": 16.1
+        }
+      ]
+    },
+    {
+      "type": "worldMap",
+      "name": "유럽과 아시아, 오세아니아의 네 지점",
+      "x": 348.25,
+      "y": 32.76,
+      "width": 363.35,
+      "height": 259.69,
+      "projection": "miller",
+      "centralMeridian": 66.1287,
+      "scale": 1.913959,
+      "equator": 167.5684,
+      "fontSize": 20.1,
+      "strokeWidth": 0.68,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 3.79, "lon": 4.88132, "lat": 50.90537},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 3.79, "lon": 13.44994, "lat": 41.26651},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 3.79, "lon": 120.55775, "lat": 36.43387},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 3.79, "lon": 132.01568, "lat": -14.07297}
+      ],
+      "borders": false,
+      "detail": 0.58,
+      "islandMinArea": 1.06,
+      "equatorLabel": true,
+      "equatorSide": "left"
+    }
+  ]
+}

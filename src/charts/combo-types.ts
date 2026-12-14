@@ -56,6 +56,7 @@ export interface ComboChartMark extends DiagramPoint {
   grid?: "left" | "right";
   /** Draw a solid zero reference. "center" keeps unbroken scales symmetric around 0. */
   zeroLine?: ComboSide | "center";
+  gridEvery?: number;
   gridDash?: number[];
   gridWidth?: number;
   categoryAxis?: import("./category-axis.js").CategoryAxis;

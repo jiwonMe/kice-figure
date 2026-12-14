@@ -3,7 +3,7 @@ import {DiagramPainter} from "../graphics/diagram.js";
 import {inkPattern} from "../graphics/diagram-pattern.js";
 import {printLabelWidth} from "../print/typography.js";
 import {offsetLabel} from "../graphics/diagram-label.js";
-import {columnLayout, columnRect} from "./column-geometry.js";
+import {columnLayout, columnRect, stackedColumns} from "./column-geometry.js";
 import type {ColumnChartMark} from "./column-types.js";
 import type {DiagramPoint} from "../graphics/diagram-types.js";
 
@@ -24,13 +24,25 @@ export function columnChart(m: ColumnChartMark) {
   };
   if (m.grid)
     for (const {v} of ticks) {
-      if (v > 0 && v < range) ink.line(p(0, v).x, p(0, v).y, p(extent, v).x, p(extent, v).y, sw * 0.7, "#cdcdcd");
+      if (v > 0 && v < range)
+        ink.line(
+          p(0, v).x,
+          p(0, v).y,
+          p(extent, v).x,
+          p(extent, v).y,
+          m.gridWidth ?? sw * 0.7,
+          m.gridStroke ?? "#cdcdcd",
+          m.gridDash,
+        );
     }
   for (const b of bars) fill(b.x, b.y, b.w, b.h, b.style);
   const boxed = m.frame === "box";
   if (m.frame !== "none") {
     if (boxed) ink.path(columnRect(0, -m.height, m.width, m.height), sw);
-    else if (m.arrow !== false) {
+    else if (m.frame === "open") {
+      line(p(0, 0), p(0, range));
+      line(p(extent, 0), p(extent, range));
+    } else if (m.arrow !== false) {
       const h = m.headSize ?? fs * 0.6;
       ink.arrow(p(0, 0), p(0, range), sw, h, h * 0.65);
     } else line(p(0, 0), p(0, range));
@@ -59,10 +71,15 @@ export function columnChart(m: ColumnChartMark) {
         if (Math.abs(m.horizontal ? offset.y : offset.x) > space)
           ink.line(anchor.x, anchor.y, m.horizontal ? x : x - space, m.horizontal ? y + space : y, sw * 0.75);
       }
-      ink.label(cell, "value", () => ink.text(x, y, label.value, {fontSize: size}));
+      ink.label(cell, "value", () =>
+        ink.text(x, y, label.value, {
+          fontSize: size,
+          haloWidth: m.grid && m.gridDash?.length && !stackedColumns(m) ? Math.max(1, sw * 2) : undefined,
+        }),
+      );
     }
   }
-  for (const key of ["valueTitle", "groupTitle"] as const) {
+  for (const key of ["title", "valueTitle", "groupTitle"] as const) {
     const {at, offset} = l[key];
     offsetLabel(ink, m[key], at, fs, offset.x, offset.y);
   }

@@ -197,6 +197,97 @@ export default {
     await wait(260);
     assert.deepEqual(await get(),initial);
   },
+  async chartPanels({page, insert, get, wait, shot}) {
+    await insert("시기별 강수량");
+    const group = await get();
+    assert.equal(group.type, "group");
+    assert.equal(group.marks.length, 2);
+    const button = (name) => page.getByRole("button", {name, exact: true}).first();
+    const paste = async (cell, text) => {
+      const input = page.locator('.right input[data-cell="' + cell + '"]');
+      await input.click();
+      await input.evaluate((el, text) => {
+        const clipboardData = new DataTransfer();
+        clipboardData.setData("text/plain", text);
+        el.dispatchEvent(new ClipboardEvent("paste", {bubbles: true, cancelable: true, clipboardData}));
+      }, text);
+      await wait(320);
+    };
+    await shot("rain-pair");
+    await button("데이터").click();
+    await paste("A1", "서해\t83\t211\n남해\t25\t54\n동해\t10\t0.5");
+    const [a, b] = (await get()).marks;
+    assert.equal(a.groups[0].label.text, "서해");
+    assert.equal(b.groups[1].label.text, "남해");
+    assert.equal(a.groups[1].values[0].value, 25);
+    assert.equal(b.groups[2].values[0].value, 0.5);
+    assert.equal(a.max, b.max);
+    assert(a.max >= 211);
+    await shot("rain-table");
+    await paste("B1", "0\t오류");
+    assert.deepEqual((await get()).marks, [a, b]);
+    await button("속성").click();
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(310);
+    assert.deepEqual(await get(), group);
+    await button("세로").click();
+    await wait(260);
+    const [a1, b1] = (await get()).marks;
+    assert.equal(a1.x, b1.x);
+    assert(b1.y > a1.y + a1.height);
+    assert.equal(b1.groups[1].values[0].value, 0.1);
+    await shot("rain-vertical");
+    const name = await page
+      .locator(".drawing text[data-label-index]")
+      .filter({hasText: /7월 강수량/})
+      .first()
+      .boundingBox();
+    await page.mouse.dblclick(name.x + name.width / 2, name.y + name.height / 2);
+    const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    await edit.fill("여름철 강수량");
+    await edit.press("Enter");
+    await wait(280);
+    assert.equal((await get()).marks[1].title.text, "여름철 강수량");
+  },
+  async repeatChart({page, insert, get, wait, shot}) {
+    await insert("월별 기온 비교");
+    const m = await get();
+    await page.getByTitle("같은 크기와 축으로 네 칸에 배치").click();
+    await wait(340);
+    const q = await get();
+    assert.equal(q.type, "group");
+    assert.equal(q.marks.length, 4);
+    assert.equal(q.marks[0].x, q.marks[2].x);
+    assert.equal(q.marks[0].y, q.marks[1].y);
+    for (const panel of q.marks)
+      assert.deepEqual(
+        panel.series.map((s) => s.values),
+        m.series.map((s) => s.values),
+      );
+    await shot("repeat-grid");
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(310);
+    assert.deepEqual(await get(), m);
+  },
+  async siteClimates({page, insert, get, wait, shot}) {
+    await insert("지점별 기후 비교");
+    const group = await get();
+    assert.equal(group.marks.length, 4);
+    await shot("site-grid");
+    await page.getByRole("button", {name: "데이터", exact: true}).first().click();
+    await page.getByRole("button", {name: "시트 확대"}).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.locator('input[data-cell="I2"]').fill("671");
+    await dialog.locator('input[data-cell="I2"]').press("Enter");
+    await wait(330);
+    await shot("site-sheet");
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({state:"hidden"});
+    const q = await get();
+    assert.equal(q.marks[3].series[1].values[1], 671);
+    for (const row of q.marks) assert.equal(row.right.max, q.marks[3].right.max);
+    assert(q.marks[0].right.max >= 671);
+  },
   async monthlyChart({page, insert, get, shot, pick, h, drag, wait}) {
     await insert("월별 기온 비교");
     const m = await get();

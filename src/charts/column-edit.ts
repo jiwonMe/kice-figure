@@ -85,6 +85,7 @@ export function columnPart(m: Chart, key: string) {
   if (
     (kind === "legend" && m.legend) ||
     (kind === "cut" && m.cut) ||
+    (kind === "title" && m.title) ||
     (kind === "valueTitle" && m.valueTitle) ||
     (kind === "groupTitle" && m.groupTitle) ||
     kind === "axes" ||
@@ -108,7 +109,8 @@ export function removeColumnPart(m: Chart, key: string): Chart {
     next.series.splice(i, 1);
     next.groups.forEach((g) => g.values.splice(i, 1));
   } else if (kind === "tick") next.ticks!.splice(i, 1);
-  else if (kind === "legend" || kind === "cut" || kind === "valueTitle" || kind === "groupTitle") delete next[kind];
+  else if (kind === "legend" || kind === "cut" || kind === "title" || kind === "valueTitle" || kind === "groupTitle")
+    delete next[kind];
   else return m;
   return fitColumnDomain(next);
 }
