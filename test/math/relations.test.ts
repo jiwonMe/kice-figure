@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {mathPresets} from "../../src/math/presets.js";
 import {dialsFor} from "../../src/math/dials.js";
 import {coordinates, length} from "../../src/math/coordinates.js";
 import {inspectMath} from "../../src/math/inspect.js";
@@ -240,4 +241,24 @@ test("pick segment endpoints, infer a shared vertex in any direction and select 
   ]) {
     assert.deepEqual(expandSelection("EqualLength", editableOrder(ids)), ids);
   }
+});
+
+test("fit a constrained endpoint's default printed label without moving its point or changing an explicit label offset", () => {
+  const start = mathPresets.mathTriangle.dsl;
+  const dsl = addRelation(readSource(start), {kind: "FixedAngle", ids: ["B", "A", "C"], degrees: 90}).dsl;
+  const original = solvedSource(dsl);
+  const sheet = mark(dsl);
+  const print = renderMathSync(sheet, true);
+  assert(print.solvedDsl);
+  const after = inspectMath(sheet, print, false);
+  assert.deepEqual(after.frame, readSource(start).frame);
+  assert.equal(print.solvedDsl, original.replace('labelPosition="bottom-right"', 'labelPosition="bottom"'));
+  assert(after.labels.C.x + after.labels.C.width < print.scene.width);
+  const again = renderMathSync(mark(print.solvedDsl), true);
+  assert.equal(again.svg, print.svg);
+  assert.equal(again.solvedDsl, undefined);
+  const manual = original.replace('labelPosition="bottom-right"', 'labelPosition="bottom-right", labelDistance=10');
+  const other = renderMathSync(mark(manual), true);
+  assert.equal(other.solvedDsl, undefined);
+  assert.deepEqual(inspectMath(mark(manual), other, false).points, after.points);
 });

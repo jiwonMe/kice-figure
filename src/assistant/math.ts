@@ -1,3 +1,6 @@
+import {relationExample, editRelations, releaseRelations} from "./math-relations.js";
+import {relations, titles} from "../math/relations/spec.js";
+import type {Positions} from "../math/relations/locus.js";
 import {controlKey, editMathGrips, mathSelection} from "./math-controls.js";
 import {controlValues, type ControlValue} from "../math/motion/control-values.js";
 import {pointMotions} from "../math/motion/inputs.js";
@@ -31,11 +34,15 @@ import {declareVariables, editDefaults, linkPoints, unlinkPoints, constructionEx
 function applyRows(dsl: string, rows: string[]) {
   const s = readSource(dsl);
   const used = new Set<string>();
+  const bound = new Set(relations(s).map((r) => r.target));
   const objects: string[] = [],
     notes: string[] = [];
   for (const row of rows) {
     const q = declaration(row);
     if (!q || used.has(q.id)) throw Error("작도식을 확인하세요. 한 줄에 한 ID를 사용하세요. " + row.slice(0, 70));
+    if (Object.hasOwn(titles, q.kind)) throw Error("행 대신 relations에 작도 조건을 지정하세요.");
+    if (bound.has(q.id))
+      throw Error(q.id + "는 작도 조건을 따르는 점입니다. controls로 조절하거나 먼저 조건을 해제하세요.");
     used.add(q.id);
     const prev = s.byId.get(q.id);
     if (prev) {
@@ -81,12 +88,12 @@ function styleOf(raw: unknown) {
 export const mathInstructions = `KICEDraw. Use one native mathDiagram via a math preset. The stored dsl is text. To EDIT use op "replace" at its exact /dsl path with a compact JSON OBJECT value containing only changes. At insertion the same object goes in set.dsl. Never rewrite the whole source, type or IDs. World coordinates inside dsl are x right, y UP in frame [left,bottom,width,height]. Keep points and text inside that frame. No executable code. Preserve constraints. Use plain uppercase point labels, $...$ for formulas, escape each backslash twice in JSON.
 Optional recipe keys:
 For a selected point in mathControls, controls maps its ID to an object of numbers keyed exactly as in its inputs. Use only that drive and respect min/max. Values are absolute except unit delta. Angles use degrees. Do not write world.
-points maps new or numeric FreePoint IDs to [x,y]. Never override a dependent point. For other linked geometry, parameters maps existing numeric @let names to numbers. # drag names the preferred inputs. # slider gives min,max,step. Retain formulas, branches and @solve. functions maps IDs to formula strings (existing) or {"formula":"x^2/3","xMin":-3,"xMax":3}. Use x, *, ^, pi, sin, cos, exp, log, sqrt. No JS or TeX inside functions.
+points maps new or unconstrained numeric FreePoint IDs to [x,y]. Never override a dependent point. For other linked geometry, parameters maps existing numeric @let names to numbers. # drag names the preferred inputs. # slider gives min,max,step. Retain formulas, branches and @solve. functions maps IDs to formula strings (existing) or {"formula":"x^2/3","xMin":-3,"xMax":3}. Use x, *, ^, pi, sin, cos, exp, log, sqrt. No JS or TeX inside functions.
 rows is an array of ONE declaration per string, new unique ASCII IDs or same-kind updates. Examples "M: MidPoint(B, C)", "AM: Segment(A -> M)", "H: Projection(A onto B -> C)", "P: PointOnPath(f, t=0.6)" (t from 0 to 1), "J: Intersect(f, g, index=0)". Follow the supplied examples for other kinds. No section markers or directives in rows.
 labels maps point, angle and Text IDs to new display strings. style maps object IDs to any of {pointSize,lineWidth,lineDash,labelPosition,labelSize,labelDistance,visible}. Use "bottom-left", "top", "right" etc, lineDash [4,3] for a guide or [] for solid. axes takes true, false or {xMin,xMax,yMin,yMax}. frame takes four numbers in an array. remove is an array of IDs including dependents. Never remove an unrelated object.`;
 /** Compact JSON inside a /dsl replacement is an edit recipe. Resolve it
  * against the current source and store only the resulting KICEDraw string. */
-export function editMath(dsl: string, raw: unknown) {
+export function editMath(dsl: string, raw: unknown, positions?: Positions) {
   check(
     raw,
     [
@@ -94,6 +101,8 @@ export function editMath(dsl: string, raw: unknown) {
       "variables",
       "links",
       "unlink",
+      "relations",
+      "releaseRelations",
       "drag",
       "parameters",
       "controls",
@@ -120,17 +129,20 @@ export function editMath(dsl: string, raw: unknown) {
       dsl = setAxes(dsl, true, Object.fromEntries(entries(raw.axes).map(([k, v]) => [k, number(v)])));
     }
   }
+  if (raw.releaseRelations !== undefined) dsl = releaseRelations(dsl, raw.releaseRelations);
   if (raw.unlink !== undefined) dsl = unlinkPoints(dsl, raw.unlink);
   if (raw.variables !== undefined) dsl = declareVariables(dsl, raw.variables);
   if (raw.parameters !== undefined)
     dsl = setInputs(dsl, Object.fromEntries(entries(raw.parameters).map(([id, v]) => [id, number(v)])));
-  if (raw.controls !== undefined) dsl = editMathGrips(dsl, entries(raw.controls));
+  if (raw.controls !== undefined) dsl = editMathGrips(dsl, entries(raw.controls), positions);
   if (raw.rows !== undefined) dsl = applyRows(dsl, list(raw.rows));
   for (const [id, v] of entries(raw.points)) {
     if (!/^[a-zA-Z_]\w*$/.test(id) || !Array.isArray(v) || v.length !== 2) throw Error("점은 ID와 [x,y]로 지정하세요.");
     const source = readSource(dsl),
       q = source.byId.get(id);
     const coords = v.map((n) => String(number(n)));
+    if (q && relations(source).some((r) => r.target === id))
+      throw Error(id + "는 작도 조건을 따르는 점입니다. controls로 조절하거나 먼저 조건을 해제하세요.");
     if (q && !isFree(q)) {
       const parents = linkedPoints(source, [id]).filter((k) => isFree(source.byId.get(k)!));
       throw Error(
@@ -174,6 +186,7 @@ export function editMath(dsl: string, raw: unknown) {
     dsl = next.dsl;
   }
   if (raw.links !== undefined) dsl = linkPoints(dsl, raw.links);
+  if (raw.relations !== undefined) dsl = editRelations(dsl, raw.relations);
   if (raw.drag !== undefined) dsl = editDefaults(dsl, raw.drag);
   if (dsl.length > maxSourceLength) throw Error("수학 도면의 원문은 60,000자까지 지원합니다.");
   return dsl;
@@ -184,7 +197,7 @@ function sampleValue(v: number, min?: number, max?: number, step?: number) {
   const next = Math.max(min ?? -Infinity, Math.min(max ?? Infinity, v + sign * by));
   return +next.toPrecision(12);
 }
-export function mathExample(dsl: string, task: string, focus?: string, path?: string) {
+export function mathExample(dsl: string, task: string, focus?: string, path?: string, positions?: Positions) {
   const s = readSource(dsl);
   const {ids, grips} = path ? mathSelection(focus, path) : mathSelection();
   // A one-letter ID like 'a' must not match 'label' or 'math.CAL-07'.
@@ -197,6 +210,8 @@ export function mathExample(dsl: string, task: string, focus?: string, path?: st
   );
   if (caption && /이름|라벨|문자|표기|label/i.test(task))
     return {labels: {[caption.id]: caption.id === "P" ? "Q" : "P"}};
+  const condition = relationExample(s, task, ids);
+  if (condition) return condition;
   const edit = constructionExample(
     s,
     task,
@@ -219,7 +234,7 @@ export function mathExample(dsl: string, task: string, focus?: string, path?: st
     );
   };
   if (grips.length) {
-    const motions = pointMotions(s);
+    const motions = pointMotions(s, positions);
     for (const g of grips.sort((a, b) => priority(b.id) - priority(a.id))) {
       if (!g.inputs) continue;
       const keys = Object.keys(g.inputs);
@@ -239,7 +254,7 @@ export function mathExample(dsl: string, task: string, focus?: string, path?: st
   if (fixed) return {style: {[fixed.id]: {labelDistance: 18}}};
   const candidates = [...inputs];
   const selected = objects.find((q) => priority(q.id) > 0);
-  const drive = selected && pointMotions(s).get(selected.id)?.drives[0];
+  const drive = selected && pointMotions(s, positions).get(selected.id)?.drives[0];
   const rank = (id: string) =>
     preference(id, inputs.get(id)!.title) + Number(!!drive?.inputs.some((q) => q.owner === "@" && q.field === id)) * 2;
   const param = candidates.sort(([a], [b]) => rank(b) - rank(a))[0];
@@ -247,7 +262,8 @@ export function mathExample(dsl: string, task: string, focus?: string, path?: st
     const [id, {value, slider}] = param;
     return {parameters: {[id]: sampleValue(value, slider?.lo, slider?.hi, slider?.step)}};
   }
-  const point = objects.find(isFree);
+  const linked = new Set(relations(s).map((r) => r.target));
+  const point = objects.find((q) => isFree(q) && !linked.has(q.id));
   const fn = objects.find((q) => q.kind === "Function");
   if (point && (priority(point.id) || !fn))
     return {points: {[point.id]: [+(Number(point.positional[0]) + 0.2).toFixed(5), +point.positional[1]]}};

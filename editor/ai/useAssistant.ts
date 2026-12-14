@@ -21,7 +21,8 @@ import type { Reference } from '../assets/Reference'
 import { draw, type Drawing } from '../render'
 import { useConnection, modelName } from './connection'
 import { complete } from './transport'
-import { inspectRender, mathWarnings, sampleSelection } from './proof'
+import { mathPositions } from './mathFocus'
+import { inspectRender, mathWarnings, resolveProposedMath, sampleSelection } from './proof'
 import { factory, guidance, prepareExamples, relevant, type Source } from './sources'
 export type Option = Version<Drawing>
 export type Status = 'search' | 'snapshot' | ProgressEvent['stage'] | 'finished' | 'stopped' | 'error'
@@ -308,7 +309,7 @@ export function useAssistant({
       signal.throwIfAborted()
       stageOfFailure = 'snapshot'
       patch({ step: 'snapshot', missing: refs.missing.length })
-      const scope = { selected: scoped, hidden: source.hidden }
+      const scope = { selected: scoped, hidden: source.hidden, mathPositions }
       const before = start ?? (await inspectRender(source.drawing, source.hidden, signal))
       if (!start) before.notes.push(...mathWarnings(input, scope))
       signal.throwIfAborted()
@@ -325,6 +326,7 @@ export function useAssistant({
         const proof = await inspectRender(drawing, source.hidden, signal)
         if (doc.marks?.length && proof.notes.includes('표시되는 요소가 없습니다.'))
           throw Error('아트보드 안에 보이는 도형이 없습니다. 좌표와 크기를 확인해 주세요.')
+        resolveProposedMath(doc, versions.at(-1)?.doc ?? input, scope)
         proof.notes.push(...mathWarnings(doc, scope))
         return proof
       }

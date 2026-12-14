@@ -148,6 +148,7 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
   const { doc, drawing } = frame
   const boxes = layerBounds(doc, svg, 1)
   const regions: LayerBox[] = []
+  const references: LayerBox[] = []
   const layers = selected.ids.map((id, i) => {
     const path = '/' + markPath(id).join('/')
     const m = node(doc, id)
@@ -190,11 +191,16 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
       const inspection = peekMath(m as MathDiagramMark)?.inspection
       const b = boxes.get(id)
       if (inspection && b) {
-        for (const key of selected.math) {
+        const targets = new Set([...selected.math, ...(mathControls ?? []).flatMap((m) => m.endpoints ?? [])])
+        // A ratio cannot be judged from one magnified endpoint. Keep the
+        // comparison geometry in view without marking it as selected.
+        const anchors = new Set((mathControls ?? []).flatMap((m) => m.relations?.flatMap((r) => r.points) ?? []))
+        for (const key of new Set([...targets, ...anchors])) {
+          const target = targets.has(key) ? focusBoxes : references
           const point = inspection.points[key] ?? inspection.seeds?.[key],
             label = inspection.labels[key]
-          if (point) focusBoxes.push({ x: b.x + point.x - 6, y: b.y + point.y - 6, w: 12, h: 12 })
-          if (label) focusBoxes.push({ x: b.x + label.x, y: b.y + label.y, w: label.width, h: label.height })
+          if (point) target.push({ x: b.x + point.x - 6, y: b.y + point.y - 6, w: 12, h: 12 })
+          if (label) target.push({ x: b.x + label.x, y: b.y + label.y, w: label.width, h: label.height })
         }
       }
     }
@@ -226,9 +232,9 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
       wire,
     }
   })
-  const boxesOnPaper = regions.filter(
-    (b) => finite(b) && b.x < drawing.width && b.y < drawing.height && b.x + b.w >= 0 && b.y + b.h >= 0,
-  )
+  const onPaper = (b: LayerBox) =>
+    finite(b) && b.x < drawing.width && b.y < drawing.height && b.x + b.w >= 0 && b.y + b.h >= 0
+  const boxesOnPaper = regions.filter(onPaper)
   const all = boxesOnPaper.length ? unionBounds(boxesOnPaper) : undefined
   const summary = {
     artboard: { width: drawing.width, height: drawing.height },
@@ -245,7 +251,8 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
     })
   if (info.length > 15500)
     info = JSON.stringify({ ...summary, layers: layers.slice(0, 32).map((l) => l.path), partial: true })
-  return { info, boxes: boxesOnPaper, all }
+  const framing = all && references.length ? unionBounds([all, ...references.filter(onPaper)]) : all
+  return { info, boxes: boxesOnPaper, all, framing }
 }
 export function locateSelection(
   svg: SVGSVGElement,
@@ -263,7 +270,7 @@ export function locateSelection(
 /** Produce a separate annotated crop. The original print and model review
  * image always remain free of editor chrome and focus overlays. */
 export function focusCrop(svg: SVGSVGElement, area: ReturnType<typeof inspect>, frame: Frame, artwork?: string[]) {
-  const box = area.all
+  const box = artwork ? area.all : area.framing
   if (!box) return
   const span = Math.max(box.w, box.h)
   const pad = artwork ? Math.max(5, Math.min(24, span * 0.075)) : Math.max(42, Math.min(72, span * 0.18))

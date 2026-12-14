@@ -11,7 +11,7 @@ function gripSummary(g: MathGrip) {
   const fields = Object.values(g.inputs ?? {})
   const [one] = fields
   if (fields.length === 1) return one.label + ' ' + concise(one.value) + (one.unit === '°' ? '°' : '')
-  return g.via ?? ''
+  return g.via ?? g.relations?.[0]?.formula ?? ''
 }
 function GripDetails({ items }: { items: MathGrip[] }) {
   return (
@@ -22,6 +22,17 @@ function GripDetails({ items }: { items: MathGrip[] }) {
             {g.id}
             {g.world ? ' (' + g.world.map(concise).join(', ') + ')' : ''}
           </strong>
+          {g.endpoints && (
+            <span>
+              끝점 <b>{g.endpoints.join(' · ')}</b>
+            </span>
+          )}
+          {g.relations?.map((r) => (
+            <span key={r.id}>
+              <b>{r.formula}</b>
+              {r.target && <small>{r.target} 조절</small>}
+            </span>
+          ))}
           {g.fixed && <span>위치 고정</span>}
           {g.saved && <span>저장한 드래그 설정</span>}
           {Object.entries(g.linkedAxes ?? {}).map(([key, l]) => (

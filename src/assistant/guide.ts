@@ -1,5 +1,7 @@
 import {availableTerrain,denseField,surveyTargets} from "./terrain.js";
 import type {IsolineMapMark} from "../earth/isoline/types.js";
+import type {MathDiagramMark} from "../math/types.js";
+import {relationGuide} from "./math-relations.js";
 import {constructionTips} from "./math-authoring.js";
 import {mathExample, mathInstructions} from "./math.js";
 import {validLabelPath} from "./output.js";
@@ -119,7 +121,7 @@ function currentPaths({doc, scope, task, focus}: Pick<GuideOptions, "doc" | "sco
   const labels: string[] = [];
   let incomplete = false;
   const themes = pathThemes.filter(([test]) => test.test(task)).map(([, target]) => target);
-  const sheets: {path: string; dsl: string}[] = [];
+  const sheets: {path: string; dsl: string; mark?: MathDiagramMark}[] = [];
   const typeScores = new Map<string, number>();
 
   let walked = 0;
@@ -197,7 +199,7 @@ function currentPaths({doc, scope, task, focus}: Pick<GuideOptions, "doc" | "sco
       const path = "/" + markPath(id).join("/");
       if (mark.type === "mathDiagram") {
         incomplete = true;
-        const sheet = {path: path + "/dsl", dsl: mark.dsl};
+        const sheet = {path: path + "/dsl", dsl: mark.dsl, mark: mark as MathDiagramMark};
         if (priority(sheet.path)) sheets.unshift(sheet);
         else sheets.push(sheet);
       }
@@ -301,16 +303,17 @@ export function operationGuide(o: GuideOptions) {
   }
   const contract = new Set<string>();
   let math = false;
-  function showMath() {
+  function showMath(hasConstraints: boolean) {
     if (!math) {
       add(mathInstructions);
+      add(relationGuide(o.task,hasConstraints));
       add(constructionTips(o.task));
     }
     math = true;
   }
-  function showSheet({path, dsl}: {path: string; dsl: string}, first: StepChange[] = [], base?: string) {
-    showMath();
-    const value = mathExample(dsl, o.task, base || first.length ? undefined : o.focus, path);
+  function showSheet({path, dsl, mark}: {path: string; dsl: string; mark?: MathDiagramMark}, first: StepChange[] = [], base?: string) {
+    showMath(dsl.includes("---constraints---"));
+    const value = mathExample(dsl, o.task, base || first.length ? undefined : o.focus, path, mark && scope.mathPositions?.(mark));
     return verified(o, [...first, {op: "replace", path, value}], base)?.example;
   }
   const terrain = !scope.selected?.length && !review ? availableTerrain(o.task, o.bases).filter(t=>o.presets.includes(t.key)) : [];

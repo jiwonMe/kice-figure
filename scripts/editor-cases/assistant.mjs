@@ -168,6 +168,84 @@ export default {
     await wait();
     assert.equal((await json()).marks[0].dsl,first.dsl.replace("FreePoint(-0.5, 4)","FreePoint(0.5, 4)"));
   },
+  async aiMathRelations({page,wait,shot,json}){
+    await start(page);
+    const recipe={
+      axes:false, points:{A:[-2,-1],B:[2,-1],C:[-2,1],D:[1,1]},
+      rows:["AB: Segment(A -> B)","CD: Segment(C -> D)","M: MidPoint(A, B)"],
+      labels:{A:"A",B:"B",C:"C",D:"D",M:"M"},
+      relations:[{kind:"EqualLength",points:["A","B","C","D"]}]
+    };
+    const update=value=>replace("/marks/0/dsl",value);
+    const log=await service(page,i=>[
+      {summary:"두 선분의 길이를 같게 맞췄습니다.",patch:[add({preset:"mathAxes",set:{dsl:recipe}})]},
+      {summary:"CD를 AB의 절반으로 맞췄습니다.",patch:[update({relations:[{id:"rule",kind:"RatioLength",ratio:[2,1]}]})],done:true},
+      {summary:"C를 중심으로 D를 옮겼습니다.",patch:[update({controls:{D:{"D.bearing":45}}})],done:true},
+      {summary:"AB의 중점 M을 기준으로 길이를 맞췄습니다.",patch:[update({relations:[{id:"rule",kind:"EqualLength",points:["A","M","C","D"]}]})],done:true},
+      {summary:"CD를 수평으로 돌렸습니다.",patch:[update({controls:{D:{"D.bearing":0}}})],done:true},
+      {summary:"현재 위치에서 조건을 풀었습니다.",patch:[update({releaseRelations:["rule"]})],done:true}
+    ][i]??done);
+    const apply=async()=>{
+      await button(page,"적용");
+      await button(page,"도판 AI 닫기");
+      await wait(340);
+      return (await json()).marks[0].dsl;
+    };
+    await configure(page,{reviews:1,examples:0});
+    await type(page,"수학 작도에서 두 선분 AB와 CD를 같은 길이로 그린 후 그림을 확인해서 길이비를 2:1로 바꿔 줘.");
+    await received(page);
+    assert.equal(log.length,2);
+    assert(log[0].words.includes('"relations":['));
+    assert(log[1].words.includes("rule: EqualLength(A, B, C, D)"));
+    assert(log[1].words.includes("D: FreePoint(2, 1)"));
+    assert.notEqual(log[0].images[0],log[1].images[0]);
+    await shot("ai-math-relations-review");
+    const created=await apply();
+    assert.match(created,/D: FreePoint\(0, 1\)/);
+    assert.match(created,/rule: RatioLength\(A, B, C, D, n=2, m=1\)/);
+    const h=id=>page.locator('.mc-direct [data-part="point"][data-mid="'+id+'"]');
+    const select=async(id)=>{
+      if(!await h(id).isVisible())await page.getByRole("button",{name:/수학 작도.*mathDiagram/}).first().click();
+      await h(id).click();
+      await wait(200);
+      await page.keyboard.press("Control+k");
+      await page.locator(".ai-context-chip img").waitFor();
+    };
+    await select("D");
+    await button(page,"선택 영역 미리보기");
+    await page.locator(".ai-grip-details").getByText("AB ∶ CD = 2 ∶ 1",{exact:true}).waitFor();
+    await wait(210);
+    await shot("ai-math-relations-context");
+    await page.keyboard.press("Escape");
+    await page.locator(".ai-grip-details").waitFor({state:"hidden"});
+    await type(page,"선택한 D를 C 중심 방향각 45도로 옮겨 줘");
+    await received(page);
+    assert.equal(log.length,3);
+    assert(log[2].words.includes('"target":"D"') && log[2].words.includes('"D.bearing"'));
+    const turned=await apply();
+    assert.match(turned,/D: FreePoint\(-0\.58578.+, 2\.4142/);
+    await select("D");
+    await type(page,"D에 적용한 길이비를 바꿔서 CD와 AM을 같은 길이로 맞춰 줘");
+    await received(page);
+    const linked=await apply();
+    assert.match(linked,/rule: EqualLength\(A, M, C, D\)/);
+    await select("D");
+    await type(page,"선택한 점의 방향각을 0도로 바꿔 줘");
+    await received(page);
+    assert(log[4].words.includes('"D.bearing"'));
+    const flat=await apply();
+    assert.match(flat,/D: FreePoint\(0, 1\)/);
+    await select("D");
+    await type(page,"이 점의 조건을 해제해 줘.");
+    await received(page);
+    assert.equal(log.length,6);
+    assert(log[5].words.includes('"releaseRelations":["rule"]'));
+    const released=await apply();
+    assert.equal(released,flat.replace("---constraints---\nrule: EqualLength(A, M, C, D)\n",""));
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(290);
+    assert.equal((await json()).marks[0].dsl,flat);
+  },
   async aiMathFromBlank({page,shot,json,drag,wait}) {
     await start(page);
     const element=(id)=>page.locator('.mc-direct [data-mid="'+id+'"][data-part="point"]');

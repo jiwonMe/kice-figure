@@ -1,3 +1,7 @@
+import {describeConditions} from "./math-relations.js";
+import type {Positions} from "../math/relations/locus.js";
+import {parentsOf} from "../math/dependencies.js";
+import {pointKinds} from "../math/source.js";
 import {coordinateLinks} from "../math/coordinate-links.js";
 import {controlValues, writeControlValues, type ControlValue} from "../math/motion/control-values.js";
 import {choice, keyOf, pointMotions, type Input, type Motion} from "../math/motion/inputs.js";
@@ -17,6 +21,8 @@ export type MathGrip = {
   id: string;
   kind: string;
   world?: [number, number];
+  endpoints?: string[];
+  relations?: ReturnType<typeof describeConditions>;
   fixed?: true;
   saved?: true;
   linkedAxes?: Record<string, {axis: string; points: string[]}>;
@@ -36,6 +42,12 @@ export function describeMathGrip(
   const row = source.byId.get(id);
   if (!row) return;
   const info: MathGrip = {id, kind: row.kind};
+  if (["Segment", "Line", "Ray", "Vector"].includes(row.kind)) {
+    const ends = parentsOf(source, row);
+    if (ends.length === 2 && ends.every((k) => pointKinds.has(source.byId.get(k)!.kind))) info.endpoints = ends;
+  }
+  const related = describeConditions(source, info.endpoints ?? [id]);
+  if (related.length) info.relations = related.slice(0, 6);
   if (point) info.world = [point.x, point.y];
   if (!motion || motion.id !== id) return info;
   if (motion.fixed) return {...info, fixed: true};
@@ -70,10 +82,10 @@ const object = (v: unknown): v is Record<string, unknown> => typeof v === "objec
 /** Resolve controls again against the current DSL. Keys in the model's
  * reply are names from the editor, never direct paths into source rows.
  * Multiple selected points can share an input. Apply that input once. */
-export function editMathGrips(dsl: string, changes: [string, unknown][]) {
+export function editMathGrips(dsl: string, changes: [string, unknown][], positions?: Positions) {
   if (!changes.length) return dsl;
   const source = readSource(dsl),
-    motions = pointMotions(source);
+    motions = pointMotions(source, positions);
   const collected = new Map<string, Change>();
   const owners = new Map<string, string>();
   for (const [id, patch] of changes) {

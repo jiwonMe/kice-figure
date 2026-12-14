@@ -146,10 +146,7 @@ export async function sampleSelection(
     holder.remove()
   }
 }
-// Typeset labels are paths in the SVG. The construction engine also sees
-// their boxes and can identify an overlapping label by its source ID.
-export function mathWarnings(doc: Document, scope: EditScope) {
-  const notes: string[] = []
+function eachMath(doc: Document, scope: EditScope, read: (m: MathDiagramMark, id: string) => void) {
   const fixed = new Set([...(scope.hidden ?? []), ...layerLocks(doc)])
   function visit(marks: NonNullable<Document['marks']>, prefix = '') {
     for (const [i, m] of marks.entries()) {
@@ -161,15 +158,34 @@ export function mathWarnings(doc: Document, scope: EditScope) {
         (scope.selected?.length && !scope.selected.some((k) => containsLayer(k, id)))
       )
         continue
-      const result = peekMath(m)
-      const path = '/' + markPath(id).join('/') + '/dsl'
-      for (const w of result?.scene.warnings ?? []) {
-        if (notes.length >= 6) break
-        notes.push([path, w.code, w.objectId, w.message.slice(0, 150)].filter(Boolean).join(' '))
-      }
+      read(m, id)
     }
   }
   visit(doc.marks ?? [])
+}
+
+/** The engine owns this new draft. Retain the worker's solved coordinates
+ * in this version before visual review or any follow-up patch. */
+export function resolveProposedMath(doc: Document, before: Document, scope: EditScope) {
+  eachMath(doc, scope, (m, id) => {
+    if (!m.dsl.includes('---constraints---') || node(before, id)?.dsl === m.dsl) return
+    const out = peekMath(m)
+    if (out?.solvedDsl) m.dsl = out.dsl
+  })
+}
+
+// Typeset labels are paths in the SVG. The construction engine also sees
+// their boxes and can identify an overlapping label by its source ID.
+export function mathWarnings(doc: Document, scope: EditScope) {
+  const notes: string[] = []
+  eachMath(doc, scope, (m, id) => {
+    const result = peekMath(m)
+    const path = '/' + markPath(id).join('/') + '/dsl'
+    for (const w of result?.scene.warnings ?? []) {
+      if (notes.length >= 6) break
+      notes.push([path, w.code, w.objectId, w.message.slice(0, 150)].filter(Boolean).join(' '))
+    }
+  })
   return notes
 }
 /** Use the sanitized, evaluated scene at its print dimensions. The feedback

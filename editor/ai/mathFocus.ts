@@ -1,9 +1,18 @@
 import { describeMathGrip, type MathGrip } from '../../src/assistant/math-controls'
+import { referencePoints } from '../math/usePointMotions'
 import { coordinates } from '../../src/math/coordinates'
 import { readSource } from '../../src/math/source'
 import type { Frame, MathDiagramMark } from '../../src/math/types'
 import type { Motion } from '../../src/math/motion/inputs'
 import { peekMath, studyMath } from '../math/math-runtime'
+
+/** Only use geometry from an exact cached revision. A model cannot
+ * supply reference coordinates or inject the track for a drag input. */
+export function mathPositions(mark: MathDiagramMark) {
+  if (!mark.dsl.includes('---constraints---')) return
+  const out = peekMath(mark)
+  if (out) return referencePoints(readSource(out.dsl), out)
+}
 
 /** The worker also removes inputs that cancel out at this particular point.
  * A stopped worker should only cost a hint, never stall a generation. */
@@ -38,7 +47,7 @@ export async function mathFocus(
   if (!out || !frame || !ids.length) return
   signal.throwIfAborted()
   const view = coordinates(frame, out.scene)
-  const source = readSource(mark.dsl)
+  const source = readSource(out.dsl)
   const grips = await Promise.all(
     ids.slice(0, 8).map(async (id) => {
       const p = out.inspection.points[id]

@@ -7,6 +7,7 @@ import {
 } from "#kicedraw-engine";
 import type {MathDiagramMark, MathScene, Diagnostic, Frame} from "./types.js";
 import {checkWidth, engineInput, maxSourceLength, readSource, unquote} from "./source.js";
+import {fitRelationLabels} from "./relations/labels.js";
 import {resolveRelations} from "./relations/solve.js";
 import {regionLights} from "./lighting.js";
 import {vectors} from "./vectors.js";
@@ -123,6 +124,10 @@ function emptySheet(source: ReturnType<typeof readSource>, report: Report): Svg 
 /** For synchronous Vega compilation use the Upmath assets already shipped or
  * fetched by ClassGeo. The editor and CLI use renderMath for first use. */
 export function renderMathSync(m: MathDiagramMark, localFallback = false): MathResult {
+  return fitRelationLabels(m, renderPass(m, localFallback), renderPass);
+}
+
+function renderPass(m: MathDiagramMark, localFallback: boolean): MathResult {
   const {source, renderer, options, solvedDsl} = settings(m);
   const engine = localFallback ? "mathjax" : renderer;
   const {dsl, extra} = engineInput(source, engine);
@@ -139,7 +144,7 @@ export function renderMathSync(m: MathDiagramMark, localFallback = false): MathR
       localFallback,
     );
   } catch (e) {
-    if (engine === "upmath" && e instanceof MissingFormula) return renderMathSync(m, true);
+    if (engine === "upmath" && e instanceof MissingFormula) return renderPass(m, true);
     throw e;
   }
 }
@@ -152,7 +157,7 @@ export async function renderMath(m: MathDiagramMark): Promise<MathResult> {
     const report = await checkSuneungDslAsync(dsl, options);
     check(report, extra);
     const out = emptySheet(source, report) ?? (await exportSvgFromStringAsync(dsl, options));
-    return result(m, report, out, extra, "upmath", solvedDsl);
+    return fitRelationLabels(m, result(m, report, out, extra, "upmath", solvedDsl), renderPass);
   } catch (e) {
     // Invalid constructions are not typesetting failures. Keep the exact
     // object and line, never ask the model for an automatic second attempt.

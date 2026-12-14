@@ -4,6 +4,8 @@ import {writeGridSlot} from "./grid-cell.js";
 import type {GridMapMark} from "../maps/grid/types.js";
 import {applyGrid} from "../earth/isoline/grid.js";
 import type {IsolineMapMark} from "../earth/isoline/types.js";
+import type {Positions} from "../math/relations/locus.js";
+import type {MathDiagramMark} from "../math/types.js";
 import {editMath} from "./math.js";
 import {normalizeNative} from "./fields.js";
 import {canonicalPath, decodeAnswer} from "./decode.js";
@@ -12,7 +14,11 @@ import {node, markPath, type RecordNode} from "../workspace/figure-path.js";
 import {layerLocks} from "../workspace/layer-selection.js";
 import type {FigureSpec} from "../types.js";
 
-export type EditScope = {selected?: string[]; hidden?: Set<string>};
+export type EditScope = {
+  selected?: string[];
+  hidden?: Set<string>;
+  mathPositions?: (mark: MathDiagramMark) => Positions | undefined;
+};
 export type StepChange = {op: "add" | "replace" | "remove"; path: string; value?: unknown};
 export type Proposal = {doc: FigureSpec; summary: string; changes: StepChange[]; base?: string};
 export type Result = {summary: string; patch: StepChange[]; figure?: unknown; base?: string; done: boolean};
@@ -253,7 +259,7 @@ function applyStep(
   if (op !== "remove") {
     examine(value);
     if (key === "dsl" && cur.type === "mathDiagram" && typeof cur.dsl === "string" && object(value))
-      value = editMath(cur.dsl, value);
+      value = editMath(cur.dsl, value, scope.mathPositions?.(cur as MathDiagramMark));
     if (parts.at(-2) === "marks") value = expandMark(value, create, doc.page);
     if (key === "marks" && Array.isArray(value)) value = value.map((v) => expandMark(v, create, doc.page));
     if (key === "type" && value === "image") throw Error("새 도판은 벡터 도형으로 작성하세요.");
