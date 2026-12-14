@@ -40,6 +40,8 @@
     "coverage:social": "node dist/scripts/social-references.js",
     "precoverage:math": "npm run --silent build",
     "coverage:math": "node dist/scripts/math-references.js",
+    "precheck:math-motion": "npm run --silent build",
+    "check:math-motion": "node dist/scripts/math/check-motion.js",
     "coverage:science": "node dist/scripts/science-references.js",
     "precheck:references": "npm run --silent build",
     "check:references": "node dist/scripts/check-references.js",
