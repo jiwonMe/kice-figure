@@ -5,6 +5,7 @@ import {isMathAsset,placeMathAsset,type MathAsset} from '../src/math/library'
 import {isMathPreset,mathMark,mathPresets,type MathPreset} from '../src/math/presets'
 import {switchGrid} from '../src/maps/coordinate-grid'
 import {windMap} from '../src/maps/wind/preset'
+import {makeSeismicMap,makeSeismicSection} from '../src/earth/seismic/presets'
 import {makeGridMap} from '../src/maps/grid/presets'
 import {makeIsoline} from '../src/earth/isoline/presets'
 import {makeSedimentSurface} from '../src/earth/sediment-surface-edit'
@@ -76,6 +77,9 @@ export type ObjectKind =
   | 'pressureMap'
   | 'studyAreas'
   | 'windMap'
+  | 'seismicPair'
+  | 'seismicCandidates'
+  | 'seismicStations'
   | 'emptyGridMap'
   | 'emptyField'
   | 'crackSample'
@@ -478,6 +482,10 @@ export function createObject(
       return makeExamDialogue(cx,cy,unit)
     case 'radarChart':
       return makeRadar(cx,cy,unit)
+    case 'seismicMap': case 'seismicPair': case 'seismicCandidates': case 'seismicStations':
+      return makeSeismicMap(cx,cy,unit,kind)
+    case 'seismicSection':
+      return makeSeismicSection(cx,cy,unit)
     case 'gridMap': case 'emptyGridMap':
       return makeGridMap(cx,cy,unit,kind==='emptyGridMap')
     case 'studyAreas': case 'emptyField': case 'terrainMap': case 'pressureMap': case 'isolineMap':

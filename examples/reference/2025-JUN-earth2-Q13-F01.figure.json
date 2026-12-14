@@ -1,0 +1,130 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 795,
+    "height": 429
+  },
+  "description": "2025-JUN-earth2-Q13-F01 · P파와 S파의 최초 도달 시간과 관측소별 진원 거리",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "seismicMap",
+      "x": 10.5,
+      "y": 10.53,
+      "width": 773.33,
+      "height": 407.85,
+      "kmScale": 2.846,
+      "stations": [
+        {
+          "id": "A",
+          "x": 235.95,
+          "y": 227.09,
+          "label": {
+            "text": "A",
+            "dx": -17.7,
+            "dy": -10.42
+          },
+          "card": {
+            "dx": -45.6,
+            "dy": 114.62,
+            "width": 291.28,
+            "height": 78.12,
+            "paddingX": 12.27,
+            "paddingY": 6,
+            "fontSize": 24.54,
+            "leading": 32.5,
+            "align": "left",
+            "wrap": false,
+            "connector": "wedge",
+            "tailWidth": 11,
+            "text": "P파 최초 도달 시간: 16초\nPS시: 8초",
+            "attachment": {
+              "side": "top",
+              "at": 0.6565
+            }
+          }
+        },
+        {
+          "id": "B",
+          "x": 534.97,
+          "y": 128.22,
+          "label": {
+            "text": "B",
+            "dx": 17.77,
+            "dy": 7.8
+          },
+          "distance": 36,
+          "bearing": 90,
+          "measure": {
+            "bend": -18.2,
+            "label": {
+              "text": "{거리} km",
+              "dx": 19.64,
+              "dy": -0.76,
+              "fontSize": 27.64,
+              "knockout": true
+            }
+          },
+          "card": {
+            "dx": -222.05,
+            "dy": -63.64,
+            "width": 204.57,
+            "height": 78.12,
+            "paddingX": 9.4,
+            "paddingY": 6,
+            "fontSize": 24.54,
+            "leading": 32.5,
+            "align": "left",
+            "wrap": false,
+            "connector": "wedge",
+            "tailWidth": 14.4,
+            "text": "진원 거리: {거리} km\n진원 깊이: 10 km",
+            "attachment": {
+              "side": "right",
+              "at": 0.648
+            }
+          }
+        },
+        {
+          "id": "C",
+          "x": 523.85,
+          "y": 269.36,
+          "label": {
+            "text": "C",
+            "dx": 14.81,
+            "dy": -10.43
+          },
+          "card": {
+            "dx": 31.84,
+            "dy": 72.13,
+            "width": 337.84,
+            "height": 78.12,
+            "paddingX": 9.26,
+            "paddingY": 6,
+            "fontSize": 25.44,
+            "leading": 36.3,
+            "align": "left",
+            "wrap": false,
+            "connector": "wedge",
+            "tailWidth": 8,
+            "text": "P파 최초 도달 시간: 4^{h} 8^{m} 27^{s}\nS파 최초 도달 시간: 4^{h} 8^{m} 29^{s}",
+            "attachment": {
+              "side": "top",
+              "at": 0.4058
+            }
+          }
+        }
+      ],
+      "frameWidth": 1.14,
+      "fontSize": 27.3,
+      "strokeWidth": 1.12,
+      "dotRadius": 4.35,
+      "north": {
+        "x": 751.1,
+        "y": 53.51,
+        "height": 40.61
+      }
+    }
+  ]
+}

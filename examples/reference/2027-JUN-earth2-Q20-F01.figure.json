@@ -1,0 +1,220 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 369,
+    "height": 375
+  },
+  "description": "2027-JUN-earth2-Q20-F01 · 진원 거리에 따른 P파 최초 도달 시간",
+  "typography": {
+    "preset": "kice-print",
+    "gothicFont": "AppleGothic"
+  },
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": -43.22,
+      "y": 373.29,
+      "fontSize": 24.29,
+      "strokeWidth": 1.14,
+      "xAxis": {
+        "min": 20,
+        "max": 64.3,
+        "unit": 6.24,
+        "crossAt": "min",
+        "headSize": 14.7,
+        "tickLength": 0,
+        "title": {
+          "text": "진원 거리(km)",
+          "dx": -78,
+          "dy": 57.14,
+          "fontSize": 24.44,
+          "mathSize": 27.25
+        },
+        "ticks": [
+          {
+            "at": 20,
+            "label": {
+              "text": "20",
+              "dx": 1.83,
+              "dy": 21.86,
+              "fontSize": 26.85
+            }
+          },
+          {
+            "at": 30,
+            "label": {
+              "text": "30",
+              "dx": 0,
+              "dy": 21.86,
+              "fontSize": 26.85
+            }
+          },
+          {
+            "at": 40,
+            "label": {
+              "text": "40",
+              "dx": 0,
+              "dy": 21.86,
+              "fontSize": 26.85
+            }
+          },
+          {
+            "at": 50,
+            "label": {
+              "text": "50",
+              "dx": 0,
+              "dy": 21.86,
+              "fontSize": 26.85
+            }
+          },
+          {
+            "at": 60,
+            "label": {
+              "text": "60",
+              "dx": 0,
+              "dy": 21.86,
+              "fontSize": 26.85
+            }
+          }
+        ]
+      },
+      "yAxis": {
+        "min": 2,
+        "max": 8.63,
+        "unit": 41.36,
+        "crossAt": "min",
+        "headSize": 14.7,
+        "tickLength": 0,
+        "title": {
+          "text": "P\n파\n\n최\n초\n\n도\n달\n\n시\n간\n(초)",
+          "dx": -51.6,
+          "dy": 123.84,
+          "fontSize": 24.7,
+          "leading": 24.59,
+          "emptyLineHeight": 9.16,
+          "mathSize": 27
+        },
+        "ticks": [
+          {
+            "at": 2,
+            "label": {
+              "text": "2",
+              "dx": -12.34,
+              "dy": 0,
+              "fontSize": 26.85
+            }
+          },
+          {
+            "at": 3,
+            "length": 8.4,
+            "side": "positive",
+            "label": {
+              "text": "3",
+              "dx": -12.34,
+              "dy": 0,
+              "fontSize": 26.85
+            }
+          },
+          {
+            "at": 4,
+            "length": 8.4,
+            "side": "positive",
+            "label": {
+              "text": "4",
+              "dx": -12.34,
+              "dy": 0,
+              "fontSize": 26.85
+            }
+          },
+          {
+            "at": 5,
+            "length": 8.4,
+            "side": "positive",
+            "label": {
+              "text": "5",
+              "dx": -12.34,
+              "dy": 0,
+              "fontSize": 26.85
+            }
+          },
+          {
+            "at": 6,
+            "length": 8.4,
+            "side": "positive",
+            "label": {
+              "text": "6",
+              "dx": -12.34,
+              "dy": 0,
+              "fontSize": 26.85
+            }
+          },
+          {
+            "at": 7,
+            "length": 8.4,
+            "side": "positive",
+            "label": {
+              "text": "7",
+              "dx": -12.34,
+              "dy": 0,
+              "fontSize": 26.85
+            }
+          },
+          {
+            "at": 8,
+            "length": 8.4,
+            "side": "positive",
+            "label": {
+              "text": "8",
+              "dx": -12.34,
+              "dy": 0,
+              "fontSize": 26.85
+            }
+          }
+        ]
+      },
+      "grid": {
+        "left": 22.08,
+        "right": 64.1,
+        "bottom": 2,
+        "top": 8.62,
+        "columns": [
+          30,
+          40,
+          50,
+          60
+        ],
+        "rows": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "strokeWidth": 0.93,
+        "dash": [
+          4.51,
+          3.015
+        ]
+      },
+      "series": [
+        {
+          "id": "P",
+          "kind": "curve",
+          "knots": [
+            {
+              "x": 20,
+              "y": 2.66667
+            },
+            {
+              "x": 64.16,
+              "y": 8.55467
+            }
+          ],
+          "strokeWidth": 2.52
+        }
+      ]
+    }
+  ]
+}

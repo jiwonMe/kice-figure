@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 462,
+    "height": 345
+  },
+  "description": "2024-JUN-earth2-Q18-F02 · 관측소 Y의 관측 정보와 지진 B의 진원",
+  "typography": {
+    "preset": "kice-print",
+    "gothicFont": "AppleGothic"
+  },
+  "marks": [
+    {
+      "type": "seismicSection",
+      "x": 10.64,
+      "y": 182.94,
+      "width": 409.56,
+      "height": 151.03,
+      "stationX": 45.98,
+      "direction": "right",
+      "kmScale": 3.584,
+      "distance": 75,
+      "angle": 20,
+      "angleRadius": 68.91,
+      "fontSize": 22.9,
+      "strokeWidth": 1.1,
+      "sourceSize": 18.86,
+      "houseSize": 50.03,
+      "depthOffset": 21.17,
+      "fill": "#e4e4e4",
+      "stationLabel": {
+        "text": "관측소 Y",
+        "dx": 2.1,
+        "dy": -57.32,
+        "fontSize": 23.87,
+        "mathSize": 28.46
+      },
+      "sourceLabel": {
+        "text": "B의 진원",
+        "dx": 2.9,
+        "dy": 31.28,
+        "fontSize": 24.71,
+        "mathSize": 27.48
+      },
+      "groundLabel": {
+        "text": "지표면",
+        "dx": -34.8,
+        "dy": -17.42,
+        "fontSize": 23.8
+      },
+      "depthLabel": {
+        "text": "깊\n이",
+        "dx": 0,
+        "dy": 21.66,
+        "fontSize": 23.35,
+        "leading": 24.37
+      },
+      "angleLabel": {
+        "text": "{각도}°",
+        "dx": 41,
+        "dy": -34.42,
+        "fontSize": 27.5,
+        "leader": true
+      },
+      "measure": {
+        "bend": 26.35,
+        "label": {
+          "text": "{거리} km",
+          "dx": -21.28,
+          "dy": -7.96,
+          "fontSize": 27.34,
+          "knockout": true
+        }
+      }
+    },
+    {
+      "type": "table",
+      "x": 128.94,
+      "y": 9,
+      "width": 291.08,
+      "fontSize": 23.68,
+      "strokeWidth": 1.09,
+      "snap": false,
+      "rows": [
+        {
+          "height": 33.56,
+          "cells": [
+            "관측 정보"
+          ]
+        },
+        {
+          "height": 75.88,
+          "cells": [
+            {
+              "text": "• P파 최초 도달 시간: 15초\n• PS시: 10초",
+              "align": "left",
+              "padding": 2.4,
+              "dy": 1.47,
+              "lineHeight": 31.72,
+              "fontSize": 23.22
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

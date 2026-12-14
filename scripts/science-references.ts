@@ -20,6 +20,9 @@ export function scienceInventory(root:string) {
 // Select entire families from the source inventory. Deleting a fixture cannot
 // remove it from the regression run.
 function requiredType({code,sub,subject,id}:Entry,legacy:ReadonlySet<string>):ScienceMark | undefined {
+  if(["2024-SEP-earth2-Q11-F01","2023-CSAT-earth2-Q04-F01","2023-JUN-earth2-Q10-F01","2025-JUN-earth2-Q13-F01"].includes(id))return "seismicMap";
+  if(["2024-JUN-earth2-Q18-F01","2024-JUN-earth2-Q18-F02"].includes(id))return "seismicSection";
+  if(id==="2027-JUN-earth2-Q20-F01")return "signalPlot";
   if(code==="map"&&sub==="등치선·공간 편차"&&[
     "2023-CSAT-earth2-Q13-F01",
     "2024-CSAT-earth2-Q17-F01",

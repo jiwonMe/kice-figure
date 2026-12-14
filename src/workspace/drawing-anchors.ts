@@ -1,3 +1,4 @@
+import {study,candidates,rim,section} from "../earth/seismic/geometry.js";
 import {gridLayout} from "../maps/grid/layout.js";
 import {fieldLayout} from "../earth/isoline/layout.js";
 import {kitLayout} from "../probability/layout.js";
@@ -61,6 +62,26 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       }
       if (vertical) point(vertical.tip, "수직선 끝");
       if (arc) point(arc.mid, "원호 중점");
+      break;
+    }
+    case "seismicMap": {
+      const g=study(m);
+      for(const s of m.stations){
+        point(s,s.id+" 관측소","station:"+s.id);
+        if(s.distance)point(rim(s,m.kmScale),s.id+" 거리 원","distance:"+s.id);
+      }
+      if(g?.point){
+        point(g.point,g.stations.length===2?"교점":"진앙","epicentre");
+        if(g.stations.length===2)point(g.pair.foot,"수선의 발","foot");
+      }
+      candidates(m)?.ends.forEach((p,i)=>point(p,"후보 "+(i+1),"candidate:"+i));
+      break;
+    }
+    case "seismicSection": {
+      const g=section(m);
+      point(g.station,"관측소","station");
+      point(g.source,"진원","source");
+      point(g.foot,"진앙","epicentre");
       break;
     }
     case "gridMap": {

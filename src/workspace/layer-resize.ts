@@ -26,6 +26,8 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
   bitmapPlate: [18, 1.2, lengths("size offset halo")],
   drawingGuide: [18, 1.1, lengths(guides)],
   contourDrawing: [23, 1.1, lengths("spacing size phase length dashOffset")],
+  seismicMap: [21,1.3,lengths("kmScale dotRadius frameWidth lineWidth paddingX paddingRight paddingY badgeRadius badgeX badgeY blankWidth tailWidth")],
+  seismicSection: [21,1.15,lengths("kmScale stationX angleRadius depthOffset houseSize sourceSize")],
   gridMap: [20, 1, lengths("cellWidth cellHeight titleSize titleGap unitSize keySize keyX keyGap legendGap dotRadius targetRadius hatchSpacing gridWidth offset length spacing")],
   isolineMap: [20, 1.25, lengths("frameWidth spacing length paddingX rx ry hatchLength hatchSpacing")],
   sedimentSurface: [20, 1.15, lengths("size spacing phase rim")],

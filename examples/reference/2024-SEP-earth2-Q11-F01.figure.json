@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 321,
+    "height": 279
+  },
+  "description": "2024-SEP-earth2-Q11-F01 · 관측소 A, B, C와 진앙 후보 두 곳",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "seismicMap",
+      "x": 9.52,
+      "y": 10.82,
+      "width": 301.73,
+      "height": 257.8,
+      "kmScale": 3.465,
+      "stations": [
+        {
+          "id": "A",
+          "x": 51.78,
+          "y": 117.23,
+          "label": {
+            "text": "A",
+            "dx": -17,
+            "dy": 2.52
+          }
+        },
+        {
+          "id": "B",
+          "x": 209.99,
+          "y": 117.23,
+          "label": {
+            "text": "B",
+            "dx": 19.6,
+            "dy": -0.4
+          }
+        },
+        {
+          "id": "C",
+          "x": 109.25,
+          "y": 211.04,
+          "label": {
+            "text": "C",
+            "dx": -16.3,
+            "dy": 0.9
+          }
+        }
+      ],
+      "frameWidth": 1.34,
+      "fontSize": 26.5,
+      "strokeWidth": 1.23,
+      "dotRadius": 4.1,
+      "north": {
+        "x": 22.76,
+        "y": 49.74,
+        "height": 40.36
+      },
+      "scaleBar": {
+        "x": 15.05,
+        "y": 245.18,
+        "km": 10,
+        "fontSize": 18.62,
+        "strokeWidth": 1.55,
+        "compact": true
+      },
+      "candidates": {
+        "station": "B",
+        "distance": 20,
+        "radius": 6.45,
+        "labels": [
+          {
+            "text": "ㄱ",
+            "dx": 17.9,
+            "dy": -15.4,
+            "fontSize": 24.3,
+            "font": "kice:serif",
+            "circle": 13.2
+          },
+          {
+            "text": "ㄴ",
+            "dx": 20,
+            "dy": 14.62,
+            "fontSize": 24.3,
+            "font": "kice:serif",
+            "circle": 13.2
+          }
+        ],
+        "notes": [
+          {
+            "text": "{거리} km",
+            "dx": 38.4,
+            "dy": -3.45,
+            "fontSize": 27.15
+          },
+          {
+            "text": "{거리} km",
+            "dx": 38.4,
+            "dy": 0.2,
+            "fontSize": 27.15
+          }
+        ]
+      }
+    }
+  ]
+}

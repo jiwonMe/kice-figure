@@ -25,7 +25,7 @@ export function WorldScaleControls({
       s.notify('축척을 놓을 수 있는 지도가 보이지 않습니다. 지도 범위를 먼저 맞춰 주세요.')
       return
     }
-    update({ ...next, framed: bar?.framed })
+    update({ ...next, framed: bar?.framed, compact: bar?.compact })
   }
   const km = bar?.km ?? info?.bar.km
   const cramped =
@@ -93,6 +93,9 @@ export function WorldScaleControls({
               onChange={(strokeWidth, k) => change({ strokeWidth }, k)}
             />
           </div>
+          <Toggle checked={!!bar.compact} change={(compact) => change({ compact })}>
+            {title} 축척 거리만 표시
+          </Toggle>
           <Toggle checked={!!bar.framed} change={(framed) => change({ framed })}>
             {title} 축척 흰 상자
           </Toggle>

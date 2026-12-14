@@ -173,6 +173,7 @@ export interface WorldScaleBar {
   km?: number;
   fontSize?: number;
   strokeWidth?: number;
+  compact?: boolean;
   /** Opaque white key with a thin outline. */
   framed?: boolean;
 }

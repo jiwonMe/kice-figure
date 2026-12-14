@@ -6,6 +6,8 @@ export interface MapScaleBar {
   fontSize?: number;
   strokeWidth?: number;
   framed?: boolean;
+  /** One distance printed above the whole bar, for small diagrams. */
+  compact?: boolean;
 }
 
 const val = <const T>(value: T) => ({value});
@@ -17,7 +19,11 @@ export function roundDistance(km: number) {
     .toFixed(3);
 }
 
-export function scaleRect({x, y, km, fontSize: s = 15}: MapScaleBar, width: number) {
+export function scaleRect({x, y, km, compact, fontSize: s = 15}: MapScaleBar, width: number) {
+  if (compact) {
+    const w = Math.max(width + s * 0.24, s * (1.75 + String(km).length * 0.51));
+    return {x: x + (width - w) / 2, y: y - s * 1.27, width: w, height: 1.4 * s};
+  }
   return {x: x - 0.36 * s, y: y - 1.27 * s, width: width + s * (2.05 + 0.25 * String(km).length), height: 1.4 * s};
 }
 export function scaleMarks(bar: MapScaleBar, width: number): Mark[] {
@@ -51,9 +57,9 @@ export function scaleMarks(bar: MapScaleBar, width: number): Mark[] {
         },
       },
     },
-    text(x, "0"),
-    text(x2, String(km)),
-    text(x2 + s * (String(km).length * 0.25 + 0.13), "km", "left"),
+    ...(bar.compact
+      ? [text((x + x2) / 2, String(km) + " km")]
+      : [text(x, "0"), text(x2, String(km)), text(x2 + s * (String(km).length * 0.25 + 0.13), "km", "left")]),
   ];
   if (bar.framed) {
     const rect = scaleRect(bar, width);

@@ -249,7 +249,7 @@ export function mapDefinitions() {
         {stroke: nonempty, strokeWidth: positive, dash: {type: "array", items: positive, minItems: 1}},
         [],
       ),
-      scaleBar: object({x: number, y: number, km: positive, fontSize: positive, strokeWidth: positive, framed: flag}, [
+      scaleBar: object({x: number, y: number, km: positive, fontSize: positive, strokeWidth: positive, framed: flag, compact: flag}, [
         "x",
         "y",
         "km",
@@ -273,7 +273,7 @@ export function mapDefinitions() {
   });
   const interval = {type: "number", minimum: 0, maximum: 180, anyOf: [{const: 0}, {minimum: 1}]};
   const worldScaleBar = object(
-    {x: number, y: number, km: positive, fontSize: positive, strokeWidth: positive, framed: flag},
+    {x: number, y: number, km: positive, fontSize: positive, strokeWidth: positive, framed: flag, compact: flag},
     ["x", "y"],
   );
   defs.worldMap = object(
