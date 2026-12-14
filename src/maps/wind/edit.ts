@@ -1,11 +1,13 @@
-import {pinIndex} from "../map-labels.js";
+import {placeKey, placeStationCharts} from "../station-layout.js";
+import {windKey} from "./geometry.js";
+import {pinIndex, mapItems} from "../map-labels.js";
 import type {MapObject} from "../map-places.js";
 import {compass, windCaption, type WindStyle, type WindRose} from "./model.js";
 
 export const windIds = (m: MapObject) => m.pins?.flatMap((p, i) => (p.windRose ? ["pin:" + i] : [])) ?? [];
 const round = (n: number) => +n.toFixed(6);
 export const windTotal = (p: WindRose) => round(p.values.reduce((a, b) => a + b, 0));
-export function withWind(m: MapObject, ids: string[], on: boolean): MapObject {
+export function withWind(m: MapObject, ids: string[], on: boolean, points = mapItems(m, [])): MapObject {
   const selected = new Set(ids.map(pinIndex));
   const pins = m.pins?.map((p, i) => {
     if (!selected.has(i) || !!p.windRose === on) return p;
@@ -14,29 +16,39 @@ export function withWind(m: MapObject, ids: string[], on: boolean): MapObject {
       delete copy.windRose;
       return copy;
     }
-    const shifted = p.pie || p.area || p.label;
-    const r = m.windStyle?.radius ?? Math.min(m.width, m.height) * 0.089;
+
     return {
       ...p,
-      windRose: {values: [11, 7, 3, 3, 2, 2, 4, 5, 6, 7, 5, 3, 5, 7, 9, 15], ...(shifted && {dy: -r * 1.65})},
+      windRose: {values: [11, 7, 3, 3, 2, 2, 4, 5, 6, 7, 5, 3, 5, 7, 9, 15]},
     };
   });
   if (!pins?.some((p) => p.windRose)) return {...m, pins, windStyle: undefined};
-  return {...m, pins, windStyle: m.windStyle ?? {radius: round(Math.min(m.width, m.height) * 0.089)}};
+  const next = {...m, pins, windStyle: m.windStyle ?? {radius: round(Math.min(m.width, m.height) * 0.089)}};
+  if (!on) return next;
+  const targets = ids.filter((id) => {
+    const pin = m.pins?.[pinIndex(id)];
+    return pin && !pin.windRose && (pin.label || pin.pie || pin.card || pin.readout || pin.area);
+  });
+  return arrangeWind(next, targets, points);
+}
+export function arrangeWind(m: MapObject, ids: string[], points = mapItems(m, [])) {
+  if (!ids.length || !m.windStyle) return m;
+  const places = placeStationCharts(m, points, ids, "wind");
+  return changeWind(m, ids, (p, i) => ({...p, ...places.get(i)}));
 }
 export function styleWind(m: MapObject, change: Partial<WindStyle>): MapObject {
   if (!m.windStyle) return m;
   return {...m, windStyle: {...m.windStyle, ...change}};
 }
-export function toggleWindKey(m: MapObject, visible: boolean) {
+export function toggleWindKey(m: MapObject, visible: boolean, points = mapItems(m, [])) {
   const s = m.windStyle;
   if (!s) return m;
   const r = Math.min(s.radius, Math.min(m.width, m.height) * 0.069);
-  return styleWind(m, {
-    legend: visible
-      ? (s.legend ?? {x: round(m.width - 3.94 * r), y: round(0.4 * r), radius: round(r), label: windCaption})
-      : undefined,
-  });
+  if (!visible) return styleWind(m, {legend: undefined});
+  if (s.legend) return m;
+  const legend = {x: 0, y: 0, radius: round(r), label: windCaption};
+  const {box, fs} = windKey({...s, legend})!;
+  return styleWind(m, {legend: {...legend, ...placeKey(m, points, box, fs)}});
 }
 export function changeWind(m: MapObject, ids: string[], fn: (p: WindRose, index: number) => WindRose) {
   const users = new Set(ids.map(pinIndex));

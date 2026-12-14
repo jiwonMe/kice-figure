@@ -1,4 +1,5 @@
 import { readoutBox } from '../../src/maps/pin-readout'
+import { WindOverlay } from './wind/WindOverlay'
 import { PieOverlay } from './PieOverlay'
 import { pinLegendLayout } from '../../src/maps/pin-legend'
 import { pinCircle } from '../../src/maps/pin-scale'
@@ -73,6 +74,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
   const circle = target?.pin && pinCircle(scale, target.pin)
   return (
     <g>
+      <WindOverlay s={s} items={items} u={u} />
       <PieOverlay s={s} items={items} u={u} />
       {anchors.map((q) => {
         const pin = q.pin

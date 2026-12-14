@@ -6,6 +6,8 @@ import { memo, useEffect, useRef, useLayoutEffect, useState, type PointerEvent, 
 import { ContextMenu } from 'radix-ui'
 import { koreaMap } from '../../src/maps/korea-map'
 import { InlineReadout } from './ReadoutControls'
+import { InlineWind, WindLegendOverlay, WindFeedback } from './wind/WindOverlay'
+import { windTarget } from '../../src/maps/wind/drag'
 import { InlinePie, PieKeyOverlay } from './PieOverlay'
 import { pieTarget } from '../../src/maps/pie-controls'
 import { InlineGraticule } from './GraticuleOverlay'
@@ -265,6 +267,7 @@ export function MapCanvas({ s }: { s: Studio }) {
         (part === 'leaderJoint' || part === 'hubLabel') && s.byId.get(id)?.row.leaderHub
           ? linkedLabels(map, [id])
           : (part === 'point' ||
+                windTarget(part) ||
                 pieTarget(part) ||
                 part === 'label' ||
                 part === 'readout' ||
@@ -300,6 +303,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       )
     } else if (
       part === 'region' ||
+      windTarget(part) ||
       pieTarget(part) ||
       part === 'readout' ||
       part === 'label' ||
@@ -329,6 +333,7 @@ export function MapCanvas({ s }: { s: Studio }) {
     s.menuDetail(part.startsWith('detail') ? Number(id) : (detail ?? -1))
     if (
       part === 'point' ||
+      windTarget(part) ||
       pieTarget(part) ||
       part === 'readout' ||
       part === 'label' ||
@@ -376,6 +381,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                     coordinateGrid(m) ||
                     m.graticules?.length ||
                     m.pieStyle ||
+                    m.windStyle ||
                     s.items.some((q) => q.row.card || q.pin?.readout)
                       ? 'visible'
                       : 'hidden',
@@ -393,6 +399,16 @@ export function MapCanvas({ s }: { s: Studio }) {
                 onDoubleClick={(e) => {
                   if (print || tool !== 'select') return
                   const { id, part, detail, tip } = hit(e.target)
+                  if (part === 'windKey') {
+                    s.edit('wind:windKey')
+                    return
+                  }
+                  if (part === 'windValue' && tip != null) {
+                    s.select([id])
+                    const key = detail == null ? id : 'detail:' + detail + ':' + id
+                    s.edit('wind:value:' + tip + ':' + key)
+                    return
+                  }
                   if (part === 'pieKey' && tip != null) {
                     s.edit('pie:pieKey:' + tip)
                     return
@@ -473,8 +489,22 @@ export function MapCanvas({ s }: { s: Studio }) {
                     <Markers s={s} items={overviewItems(m, s.items)} u={1 / zf} />
                     <MapFurniture m={m} u={1 / zf} />
                     <PieKeyOverlay s={s} />
+                    <WindLegendOverlay s={s} />
                     <DetailOverlay s={s} u={1 / zf} />
                   </>
+                )}
+                {preview && g && windTarget(g.target.part) && s.byId.has(g.target.id) && (
+                  <WindFeedback
+                    m={preview}
+                    hit={g.target}
+                    at={
+                      g.target.detail == null
+                        ? s.byId.get(g.target.id)!
+                        : (detailLabel(m, 'detail:' + g.target.detail + ':' + g.target.id) ??
+                          s.byId.get(g.target.id)!)
+                    }
+                    u={1 / zf}
+                  />
                 )}
                 {box && (g?.action === 'box' || g?.action === 'detail') && (
                   <rect {...box} className="ms-marquee" vectorEffect="non-scaling-stroke" />
@@ -501,6 +531,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                 )}
               </svg>
               {s.editId.startsWith('readout:') && <InlineReadout key={s.editId} s={s} z={zf} />}
+              {s.editId.startsWith('wind:') && <InlineWind key={s.editId} s={s} z={zf} />}
               {s.editId.startsWith('pie:') && <InlinePie key={s.editId} s={s} z={zf} />}
               {s.editId.startsWith('graticule:') && m.type === 'worldMap' && (
                 <InlineGraticule key={s.editId} s={s} m={m} i={Number(s.editId.slice(10))} z={zf} />

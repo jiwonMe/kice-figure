@@ -6,6 +6,8 @@ import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { readoutBox, readoutText } from '../../src/maps/pin-readout'
 import { graticuleLayout, degreeText } from '../../src/maps/graticule-layout'
 import { pinLegendLayout } from '../../src/maps/pin-legend'
+import { windKey } from '../../src/maps/wind/geometry'
+import { windControls } from '../../src/maps/wind/controls'
 import { pieKey } from '../../src/maps/pie-geometry'
 import { pieControls } from '../../src/maps/pie-controls'
 import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
@@ -41,6 +43,7 @@ export type MapGripShape = {
   angle: number
   rounding?: number
   dot?: boolean
+  stem?: number
   value: string
   tip: string
   arms?: number[]
@@ -100,7 +103,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       label,
       cursor,
       drag,
-      ...((part === 'frame' || part === 'pieValue') && { handlesAlt: true }),
+      ...((part === 'frame' || part === 'pieValue' || part.startsWith('wind')) && { handlesAlt: true }),
       ...(part === 'km' && {
         handlesAlt: true,
         nudge: (dx: number, dy: number) => drag(dx || -dy, 0, false, true),
@@ -133,6 +136,17 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           { width: label.w, height: label.h },
         )
     }
+  const windLegend = windKey(m.windStyle)
+  if (windLegend)
+    grip(
+      'windKey',
+      '',
+      center(windLegend.box),
+      '풍향 범례',
+      '끌어서 이동 · 지도 편집에서 문구 수정',
+      location(windLegend.box),
+      { width: windLegend.box.width, height: windLegend.box.height },
+    )
   const key = pieKey(m.pieStyle)
   if (key)
     grip(
@@ -320,6 +334,24 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           { arms: arms(entry), fork: true, angle: (Math.atan2(joint.dir.y, joint.dir.x) * 180) / Math.PI },
         )
         continue
+      }
+      if (entry.pin?.windRose && m.windStyle) {
+        const name = entry.pin.label || '지점 ' + (pinIndex(entry.id) + 1)
+        const { g, grips } = windControls(m.windStyle, entry.pin.windRose, entry, z)
+        for (const c of grips) {
+          if ((c.part === 'windValue' || c.part === 'windZero') && g.r * z < 58) continue
+          put(
+            c.part,
+            entry.id,
+            c,
+            name + ' ' + c.title,
+            c.part === 'windValue' ? '드래그 · Shift 1%씩 · Alt 합계 유지' : c.hint,
+            c.value,
+            { width: c.size ?? 0, angle: c.angle, stem: c.stem },
+            c.cursor,
+            { tip: c.tip },
+          )
+        }
       }
       if (entry.pin?.pie && m.pieStyle) {
         const name = entry.pin.label || '지점 ' + (pinIndex(entry.id) + 1)

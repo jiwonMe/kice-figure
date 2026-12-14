@@ -1,5 +1,6 @@
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { PinScalePanel } from './PinScalePanel'
+import { WindPanel } from './wind/WindPanel'
 import { PiePanel } from './PiePanel'
 import { RegionLeaders, JoinLeaders } from './RegionLeaders'
 import { useRef, useState } from 'react'
@@ -456,6 +457,7 @@ export function MapInspector({ s }: { s: Studio }) {
                 {ids.length > 1 && <small>왼쪽 손잡이를 끌면 기호를 넣을 순서가 바뀝니다.</small>}
               </section>
               {s.regions.length > 0 && <RegionStyle s={s} />}
+              {s.points.length > 0 && <WindPanel s={s} />}
               {s.points.length > 0 && <PiePanel s={s} />}
               {s.points.length > 0 && <PinScalePanel s={s} />}
               {s.points.length > 0 && <PointStyle s={s} m={m} />}
@@ -506,6 +508,7 @@ export function MapInspector({ s }: { s: Studio }) {
           )}
           {!s.ids.length && !!m.pins?.length && (
             <>
+              <WindPanel s={s} />
               <PiePanel s={s} />
               <PinScalePanel s={s} />
             </>

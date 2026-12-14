@@ -1,4 +1,5 @@
 import { LeaderGrip, LeaderTip } from './RegionLeaders'
+import { WindGrip } from './wind/WindOverlay'
 import { PieGrip } from './PieOverlay'
 import { ConnectionGrip } from '../diagrams/CardGrip'
 import type { MapGripShape } from './map-handles'
@@ -9,6 +10,12 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
     h = s.height * z,
     turn = 'rotate(' + s.angle + ')'
   switch (s.part) {
+    case 'wind':
+    case 'windKey':
+    case 'windValue':
+    case 'windRadius':
+    case 'windZero':
+      return <WindGrip part={s.part} angle={s.angle} stem={s.stem} diameter={w} height={h} />
     case 'pie':
     case 'pieValue':
     case 'pieRadius':

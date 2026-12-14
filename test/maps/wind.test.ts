@@ -5,6 +5,7 @@ import {assertFigureSchema, compileFigure, renderSVG} from "../../src/index.js";
 import {mapTerms} from "../../src/assistant/geography.js";
 import type {KoreaMapMark} from "../../src/maps/korea-map.js";
 import type {WorldMapMark} from "../../src/maps/world-types.js";
+import {mapItems, occupiedLabelBox, overlap} from "../../src/maps/map-labels.js";
 import {dragMap} from "../../src/maps/map-drag.js";
 import {scaleMap} from "../../src/maps/map-size.js";
 import {validateWind} from "../../src/maps/wind/model.js";
@@ -135,6 +136,19 @@ test("tabular input is atomic and supports 8 or 16 bearings, headings and transp
   assert.throws(() => pasteWind(m, [ids[0]], "50 0 0 0 0 -3 1 9"), /6열/);
   near(windTotal(setWindValue(p, 0, 96, true)), windTotal(p));
 });
+test("station charts and the common key avoid existing site labels and one another", () => {
+  const m = sample();
+  const pins = m.pins!.map((p, i) => ({...p, windRose: undefined, label: ["A", "B", "C"][i]}));
+  const next = toggleWindKey(withWind({...m, pins}, ["pin:0", "pin:1", "pin:2"], true), true);
+  const points = mapItems(next, []);
+  const taken = [...points.map(occupiedLabelBox), windKey(next.windStyle)!.box];
+  for (const q of points) {
+    const b = windLayout(next.windStyle!, q.pin!.windRose!, q).box;
+    for (const box of taken) near(overlap(b, box), 0);
+    taken.push(b);
+  }
+});
+
 test("world-map stations share rose style and enlarged areas cannot duplicate the common legend", () => {
   const base: WorldMapMark = {
     type: "worldMap",

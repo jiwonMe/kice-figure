@@ -1,0 +1,60 @@
+.ms-wind,
+.ms-wind-panel {
+  --selection: #0d99ff;
+}
+.ms-wind-panel .ms-wind-fields {
+  display: grid;
+  gap: 4px 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ms-wind-fields .ms-measure .num-handle {
+  padding-inline: 5px;
+  min-width: 30px;
+}
+.ms-wind-fields .ms-measure .numeric-field input {
+  padding-right: 4px;
+}
+.ms-wind-fields .ms-measure {
+  gap: 2px;
+}
+.ms-wind-fields .ms-measure small {
+  color: #aaa;
+}
+.ms-wind-fields .ms-measure:focus-within {
+  outline: 1.2px solid var(--selection);
+}
+.ms-wind-total {
+  margin-left: auto;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: #c0c4cb;
+}
+.ms-wind-panel .ms-row select {
+  min-width: 66px;
+}
+.ms-wind-panel :is([role='alert'], [data-excess]) {
+  color: #ffb294;
+}
+.ms-wind-table textarea.ms-input {
+  width: 100%;
+  height: auto;
+  min-height: 64px;
+  resize: vertical;
+  font:
+    11px/1.65 ui-monospace,
+    monospace;
+  tab-size: 5;
+}
+.ms-wind-panel .ms-detail summary {
+  gap: 6px;
+}
+.ms-wind-panel .ms-detail summary svg:last-child {
+  margin-left: auto;
+}
+.ms-wind-panel > small,
+.ms-wind-table small {
+  line-height: 1.55;
+}
+.ms-wind-panel .ms-input.ms-symbol-input {
+  height: auto;
+}

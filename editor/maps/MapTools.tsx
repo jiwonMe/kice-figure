@@ -2,6 +2,8 @@ import { removeDetail, zoomDetail } from '../../src/maps/world-enlargement'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { showReadouts } from '../../src/maps/pin-readout'
 import { setPies } from '../../src/maps/pie-edit'
+import { arrangeWind } from '../../src/maps/wind/edit'
+import { toggleWind } from './wind/WindPanel'
 import { togglePies } from './PiePanel'
 import { divisionCountries } from '../../src/maps/division-index'
 import { branches, setLeader, junctionAction } from './RegionLeaders'
@@ -10,6 +12,7 @@ import { linkCards } from '../../src/maps/card-edit'
 import { ContextMenu } from 'radix-ui'
 import {
   ZoomIn,
+  Wind,
   ChartPie,
   Hash,
   GitFork,
@@ -107,6 +110,7 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
   const world = s.m.type === 'worldMap' && !coordinateGrid(s.m) ? s.m : undefined
   const panel = world?.enlargements?.[s.detailMenu]
   const readouts = s.points.length > 0 && s.points.every((id) => s.byId.get(id)?.pin?.readout)
+  const winds = s.points.length > 0 && s.points.every((id) => s.byId.get(id)?.pin?.windRose)
   const pies = s.points.length > 0 && s.points.every((id) => s.byId.get(id)?.pin?.pie)
   function item(Icon: LucideIcon, title: string, fn: () => void, key?: string) {
     return (
@@ -151,8 +155,10 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
                 () => s.edit(panel && s.points.length ? 'detail:' + s.detailMenu + ':' + id : id),
                 'Enter',
               )}
+            {!!s.points.length && item(Wind, winds ? '풍향도 제거' : '풍향도 추가', () => toggleWind(s, winds))}
             {!!s.points.length &&
               item(ChartPie, pies ? '원그래프 제거' : '구성비 원그래프 추가', () => togglePies(s, pies))}
+            {winds && item(Scan, '풍향도 위치 정돈', () => s.change(arrangeWind(s.m, s.points, s.items), s.ids))}
             {pies &&
               item(Scan, '원그래프 위치 정돈', () => s.change(setPies(s.m, s.points, 'fit', s.items), s.ids))}
             {!!s.points.length &&

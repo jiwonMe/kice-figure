@@ -43,6 +43,106 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapWindCreate({page, wait, get, drag, shot}) {
+    await startMap(page);
+    const st = studio(page),
+      box = await st.locator(".ms-sheet").boundingBox();
+    await choose(page, "지점 찍기");
+    for (const [x, y] of [
+      [0.32, 0.32],
+      [0.72, 0.67],
+    ]) {
+      await page.mouse.click(box.x + box.width * x, box.y + box.height * y);
+      await wait(210);
+    }
+    await page.keyboard.press("Escape");
+    const pin = (i) => st.locator('[data-ms="point"][data-key="pin:' + i + '"]').first();
+    await pin(0).click();
+    await pin(1).click({modifiers: ["Control"]});
+    await pin(1).click({button: "right"});
+    await page.getByRole("menuitem", {name: "풍향도 추가", exact: true}).click();
+    const panel = st.locator(".ms-wind-panel");
+    await panel.locator(".ms-wind-table summary").click();
+    const table = input(page, "풍향별 관측 비율 표");
+    await table.fill("15 0 0");
+    await table.press("Control+Enter");
+    await panel.getByRole("alert").waitFor();
+    const a = [12, 5, 6, 7, 16, 12, 10, 17],
+      b = [3, 3, 5, 8, 20, 16, 12, 9];
+    await table.fill([a, b].map((r) => r.join("\t")).join("\n"));
+    await table.press("Control+Enter");
+    await wait(230);
+    await input(page, "풍향 범례").check();
+    const leg = st.locator('[data-ms="windKey"]');
+    await leg.waitFor();
+    await leg.dblclick();
+    const caption = input(page, "풍향 범례 문구");
+    await caption.fill("봄철 관측\n빈도(%)");
+    await caption.press("Enter");
+    await wait(200);
+    const tip = (i) => st.locator('[data-ms="windValue"][data-key="pin:' + i + '"][data-tip="0"] .handle-target');
+    await tip(0).hover();
+    await shot("wind-multiple");
+    await page.keyboard.down("Shift");
+    await drag(tip(0), 3, -11);
+    await page.keyboard.up("Shift");
+    await result(page);
+    const next = await get();
+    assert.equal(next.windStyle.legend.label, "봄철 관측\n빈도(%)");
+    const [left, right] = next.pins.map((p) => p.windRose.values);
+    assert(left[0] > a[0] && Number.isInteger(left[0]));
+    assert.equal(left[0] - a[0], right[0] - b[0]);
+    assert.deepEqual(left.slice(1), a.slice(1));
+    assert.deepEqual(right.slice(1), b.slice(1));
+    await wait(800);
+    await page.reload();
+    await button(page, "지도 편집").first().waitFor();
+    assert.deepEqual(await get(), next);
+  },
+  async mapWindPanel({page, wait, shot, get, drag}) {
+    await page.goto("http://figure.test/?figure=2026-JUN-hangukji-Q02-F01");
+    await button(page, "지도 편집").first().click();
+    const st = studio(page),
+      pin = st.locator('[data-ms="point"][data-key="pin:0"]').first();
+    await pin.click();
+    const tip = (i) => st.locator('[data-ms="windValue"][data-key="pin:0"][data-tip="' + i + '"] .handle-target');
+    await tip(0).hover();
+    await wait(200);
+    await shot("wind-inspector");
+    await tip(0).dblclick();
+    const number = input(page, "북풍 관측 비율");
+    await number.fill("10.5%");
+    await number.press("Enter");
+    await wait(240);
+    const panel = st.locator(".ms-wind-panel");
+    const sum = await panel.locator(".ms-wind-total").innerText();
+    await page.keyboard.down("Alt");
+    await drag(tip(6), 11, 13);
+    await page.keyboard.up("Alt");
+    assert.equal(await panel.locator(".ms-wind-total").innerText(), sum);
+    await input(page, "풍향 방위 수").selectOption("8");
+    await wait(190);
+    assert.equal(await st.locator('[data-ms="windValue"]').count(), 8);
+    assert.equal(await panel.locator(".ms-wind-total").innerText(), sum);
+    await result(page, "적용");
+    assert.equal((await get()).pins[0].windRose.values.length, 8);
+  },
+  async mapWindPaper({page, get, shot, h, wait, drag, fresh, insert}) {
+    await fresh();
+    await insert("풍향 관측 지도");
+    await wait(320);
+    const before = await get();
+    assert.equal(before.pins[0].windRose.values.length, 16);
+    await shot("wind-preset");
+    const grip = h("지점 1 풍향도 반경");
+    await drag(grip, 15, 18);
+    assert((await get()).pins[0].windRose.radius > before.windStyle.radius);
+    await drag(h("풍향 범례"), -15, 8);
+    const next = await get();
+    assert(next.windStyle.legend.x < before.windStyle.legend.x);
+    assert.equal(next.pins[0].lon, before.pins[0].lon);
+    await shot("wind-plate");
+  },
   async mapPiePaper({page, get, h, wait, drag, shot}) {
     await page.goto("http://figure.test/?figure=2027-CSAT-hangukji-Q09-F01");
     const guide = (id, part) => h("지점 " + id + " " + part);
