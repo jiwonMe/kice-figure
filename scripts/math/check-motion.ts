@@ -10,10 +10,13 @@ import {studyPoint} from "../../src/math/motion/study.js";
 import {renderMathSync} from "../../src/math/render.js";
 import {readSource} from "../../src/math/source.js";
 import type {MathDiagramMark} from "../../src/math/types.js";
+import {checkControls, controls} from "./check-controls.js";
 import {checkGuides, guides} from "./check-guides.js";
 import {mathInventory} from "../math-references.js";
 
-const {values} = parseArgs({options: {only: {type: "string"}, all: {type: "boolean"}, guides: {type: "boolean"}}});
+const {values} = parseArgs({
+  options: {only: {type: "string"}, all: {type: "boolean"}, guides: {type: "boolean"}, controls: {type: "boolean"}},
+});
 const examples = [
   ...mathLibrary.map((q) => ({...q, width: 709})),
   ...mathInventory(process.cwd()).flatMap(({id}) => {
@@ -102,18 +105,25 @@ for (const {code, dsl, width} of examples) {
         const p = linked.origin.inspection.points[id];
         if (!p || Math.hypot(p.x - points[id].x, p.y - points[id].y) > 0.01)
           throw Error(code + " · " + id + "의 상수를 연결하면서 점이 바뀌었습니다.");
-        check(
-          linked,
-          code,
-          id,
-          linked.motions.get(id)?.drives.find((d) => d.name === "변수 " + item.variable),
-        );
+        const drive = linked.motions.get(id)?.drives.find((d) => d.name === "변수 " + item.variable);
+        if (!drive) throw Error(code + " " + id + "에 상수가 연결되지 않았습니다.");
+        check(linked, code, id, drive);
+        if (values.controls) checkControls(code, linked.mark, linked.source, id, p, [drive]);
       }
       continue;
     }
     if (motion.local === "free") counts.free++;
     else counts.constrained++;
     if (printed) checkGuides(code, printed.mark, printed.origin, motion);
+    if (values.controls && motion.local !== "free")
+      checkControls(
+        code,
+        view.mark,
+        view.source,
+        id,
+        points[id],
+        values.all ? motion.drives : motion.drives.slice(0, 1),
+      );
     view.motions.set(id, motion);
     check(view, code, id, motion.drives[0]);
     if (values.all) for (const option of motion.drives.slice(1)) check(view, code, id, option);
@@ -144,4 +154,6 @@ if (values.guides)
     "실패",
     guides.failed,
   );
-if (counts.failed || guides.failed) process.exitCode = 1;
+if (values.controls)
+  console.log("연결값 · 이동", controls.moved, "중복 제외", controls.repeated, "실패", controls.failed);
+if (counts.failed || guides.failed || controls.failed) process.exitCode = 1;
