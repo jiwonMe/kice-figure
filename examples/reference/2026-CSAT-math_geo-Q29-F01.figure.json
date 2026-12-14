@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1154,
+    "height": 881
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1154,
+      "dsl": "# 삼각형의 둘레는 4p이다. 넓이와 포물선 식으로 현 AH의 길이를 풀고, 현의 중점 바로 아래를 중심으로 F를 지나는 타원의 두 초점을 구한다.\n@version: \"1.1.0\"\n@printWidthMm: 97.58\n@frame: x=-18.07114203, y=-11.15980298, width=29.29975118, height=22.36835424\n@axes: xMin=-17.91880364, xMax=11.05088102, yMin=-9.99187529, yMax=10.54841822, lineWidth=1.1, showLabels=false\n@let: extra = 27\n@let: constArea = 12\n@let: d = extra/3\n@let: area = 2*d+constArea\n@solve: chord = root(d, 2*d; d*(chord-d)*chord^2-area^2)\n@let: h = 2*area/chord\n@let: a = 2*d-chord/2\n@let: center = chord/2-d\n@let: c = a*sqrt(1-h^2/(a^2-chord^2/4))\n@let: ylo = -9.78114051\n@let: yhi = 10.07997766\nF: FreePoint(${d}, ${0})\nL: FreePoint(${-d}, ${0})\nU: VectorOffset(L, ux=0, uy=1, offset=${10.0799777})\nV: VectorOffset(L, ux=0, uy=-1, offset=${9.7811405})\nUV: Segment(U -> V)\nparab: ParametricCurve(\"t^2/(4*${d})\", \"t\", tMin=${ylo}, tMax=${yhi})\nA: PointOnPath(parab, t=${(h-ylo)/(yhi-ylo)})\nH: Projection(A onto L -> U)\nB: FreePoint(${center+c}, ${0})\nG: FreePoint(${center-c}, ${0})\noval: Ellipse(focus1=G, focus2=B, through=A)\nHA: Segment(H -> A)\nAB: Segment(A -> B)\nBH: Segment(B -> H)\n---annotations---\nlx: Text(x=10.7969837, y=-0.69923323, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.43797288, y=10.1421825, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.60300614, y=-0.6738435, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_F: Annotation(F, visible=true, pointSize=0, label=\"$\\mathrm{F}$\", labelPosition=\"bottom-right\", labelDistance=6.1, labelSize=34)\nann_L: Annotation(L, visible=true, pointSize=0)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_V: Annotation(V, visible=true, pointSize=0)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top-right\", labelDistance=25, labelSize=34)\nann_H: Annotation(H, visible=true, pointSize=0, label=\"$\\mathrm{H}$\", labelPosition=\"top-left\", labelDistance=13, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"bottom\", labelDistance=6.6, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=0)\nrh: AngleAnnotation(U, H, A, visible=true, markKind=\"right\", radius=30.4, lineWidth=1.25)\nld: Text(x=-9.04255319, y=-10.588534, text=\"$x=-p$\", isLatex=true, fontSize=16)\nann_UV: Annotation(UV, visible=true, lineWidth=2.08)\nann_parab: Annotation(parab, visible=true, lineWidth=2.08)\nann_oval: Annotation(oval, visible=true, lineWidth=2.08)\nann_HA: Annotation(HA, visible=true, lineWidth=2.08)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_BH: Annotation(BH, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

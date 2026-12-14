@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 986,
+    "height": 903
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 986,
+      "dsl": "# AF와 AF′로 초점 사이의 거리를 정하고, y축 위 단축의 끝을 지나는 타원과 선분 AF′의 교점 P를 구한다.\n@version: \"1.1.0\"\n@printWidthMm: 83.4\n@frame: x=-3.5974187, y=-2.8456322, width=7.18973312, height=6.58451218\n@axes: xMin=-3.51720869, xMax=3.49752078, yMin=-2.75813038, yMax=3.52012542, lineWidth=0.93, showLabels=false\n@let: af = 3\n@let: dist = 5\n@let: minorSq = 5\n@let: c = sqrt(dist^2-af^2)/2\nF: FreePoint(${c}, ${0})\nG: FreePoint(${-c}, ${0})\nV: FreePoint(${0}, ${sqrt(minorSq)})\noval: Ellipse(focus1=G, focus2=F, through=V)\nA: VectorOffset(F, ux=0, uy=1, offset=${af})\nFA: Line(F -> A)\nGA: Segment(G -> A)\nP: Intersect(GA, oval, index=0)\nPF: Segment(P -> F)\nU: VectorOffset(F, ux=1, uy=0, offset=${1})\n---annotations---\nlx: Text(x=3.38085168, y=-0.19505615, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.12651305, y=3.38158087, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.17755578, y=-0.18411842, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_F: Annotation(F, visible=true, pointSize=0, label=\"$\\mathrm{F}$\", labelPosition=\"bottom-left\", labelDistance=7.5, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=0, label=\"$\\mathrm{F}'$\", labelPosition=\"bottom\", labelDistance=8, labelSize=34)\nann_V: Annotation(V, visible=true, pointSize=0)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"right\", labelDistance=6.2, labelSize=34)\nann_FA: Annotation(FA, visible=true, useGraphRange=true, graphXMin=-1.40987312, graphXMax=2.96521803, graphYMin=-2.74354674, graphYMax=3.5128336, lineWidth=1.39)\nann_GA: Annotation(GA, visible=true, lineWidth=1.48)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"top\", labelDistance=6.5, labelSize=34)\nann_PF: Annotation(PF, visible=true, lineWidth=1.48)\nann_U: Annotation(U, visible=true, pointSize=0)\nangleF: AngleAnnotation(U, F, A, visible=true, markKind=\"right\", radius=29.4, lineWidth=1.25)\nann_oval: Annotation(oval, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

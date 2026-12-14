@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 856,
+    "height": 994
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 856,
+      "dsl": "# P는 FG의 중점이며 GP+PF′는 첫 타원의 장축 길이와 같다. 그 장축의 끝을 지나는 둘째 타원과 F′P의 교점을 Q로 둔다.\n@version: \"1.1.0\"\n@printWidthMm: 72.39\n@frame: x=-2.64668529, y=-3.03600457, width=5.43561087, height=6.31191262\n@axes: xMin=-2.60858522, xMax=2.73812548, yMin=-2.99155448, yMax=3.11080772, lineWidth=1.1, showLabels=false\n@let: distance = 2\n@let: b = 1\n@let: a = distance*sqrt(2)/2\n@let: c = sqrt(a^2-b^2)\n@let: d = b*sqrt(4-(c/a)^2)\nF: FreePoint(${c}, ${0})\nJ: FreePoint(${-c}, ${0})\nG: FreePoint(${0}, ${d})\nK: FreePoint(${0}, ${-d})\nV: FreePoint(${0}, ${b})\nU: FreePoint(${a}, ${0})\novalX: Ellipse(focus1=J, focus2=F, through=V)\novalY: Ellipse(focus1=G, focus2=K, through=U)\nGF: Segment(G -> F)\nP: Intersect(GF, ovalX, index=0)\nQ: Intersect(Line(J -> P), ovalY, index=1)\nJQ: Segment(J -> Q)\nGQ: Segment(G -> Q)\nKQ: Segment(K -> Q)\n---annotations---\nlx: Text(x=2.66827534, y=-0.17214884, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.11303023, y=3.00920752, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.15430531, y=-0.17214884, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_F: Annotation(F, visible=true, pointSize=0, label=\"$\\mathrm{F}$\", labelPosition=\"bottom\", labelDistance=14, labelSize=34)\nann_J: Annotation(J, visible=true, pointSize=0, label=\"$\\mathrm{F}'$\", labelPosition=\"bottom\", labelDistance=13, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=0, label=\"$\\mathrm{G}$\", labelPosition=\"left\", labelDistance=6.7, labelSize=34)\nann_K: Annotation(K, visible=true, pointSize=0, label=\"$\\mathrm{G}'$\", labelPosition=\"left\", labelDistance=7.4, labelSize=34)\nann_V: Annotation(V, visible=true, pointSize=0)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"bottom\", labelDistance=14.3, labelSize=34)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{Q}$\", labelPosition=\"top-right\", labelDistance=8.6, labelSize=34)\nlx1: Text(x=-0.82423165, y=-1.04210058, text=\"$C_1$\", isLatex=true, fontSize=16)\nly2: Text(x=-1.26238252, y=-1.60725171, text=\"$C_2$\", isLatex=true, fontSize=16)\nann_ovalX: Annotation(ovalX, visible=true, lineWidth=2.08)\nann_ovalY: Annotation(ovalY, visible=true, lineWidth=2.08)\nann_GF: Annotation(GF, visible=true, lineWidth=2.08)\nann_JQ: Annotation(JQ, visible=true, lineWidth=2.08)\nann_GQ: Annotation(GQ, visible=true, lineWidth=2.08)\nann_KQ: Annotation(KQ, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

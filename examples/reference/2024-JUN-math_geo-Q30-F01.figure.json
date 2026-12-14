@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 818,
+    "height": 836
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 818,
+      "dsl": "# 원점을 지나는 기울기 −2의 직선과 두 반축으로 정한 타원 2x²+y²=3을 함께 표시한다.\n@version: \"1.1.0\"\n@printWidthMm: 69.22\n@frame: x=-4.24896672, y=-4.44594301, width=8.89710681, height=9.09288667\n@axes: xMin=-4.19458342, xMax=4.55025016, yMin=-4.38068305, yMax=4.37502719, lineWidth=1.1, showLabels=false\n@let: level = 3\n@let: coeff = 2\n@let: slope = -2\nO: FreePoint(${0}, ${0})\nV: VectorOffset(O, ux=0, uy=1, offset=${sqrt(level)})\nH: VectorOffset(O, ux=1, uy=0, offset=${sqrt(level/coeff)})\noval: Ellipse(center=O, major=V, minor=H)\nR: VectorOffset(O, ux=1, uy=${slope}, offset=${1})\nOR: Line(O -> R)\n---annotations---\nlx: Text(x=4.43060692, y=-0.29105939, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.19197303, y=4.18468566, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.25723298, y=-0.28018273, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_O: Annotation(O, visible=true, pointSize=0)\nann_V: Annotation(V, visible=true, pointSize=0)\nann_H: Annotation(H, visible=true, pointSize=0)\nann_R: Annotation(R, visible=true, pointSize=0)\nann_OR: Annotation(OR, visible=true, useGraphRange=true, graphXMin=-4.19458342, graphXMax=4.51762019, graphYMin=-4.38068305, graphYMax=4.16837068, lineWidth=2.08)\nann_oval: Annotation(oval, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

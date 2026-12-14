@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1173,
+    "height": 774
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1173,
+      "dsl": "# 두 거리비로 이심률은 √(2/3), 현 PQ의 기울기는 √5이다. 삼각형 FF′Q의 넓이가 4√5이므로 c=4이다.\n@version: \"1.1.0\"\n@printWidthMm: 99.27\n@frame: x=-6.23056126, y=-3.98702282, width=12.6851952, height=8.37028225\n@axes: xMin=-6.15486104, xMax=6.3140478, yMin=-3.90050827, yMax=4.10208716, lineWidth=1.1, showLabels=false\n@let: ratio = 2\n@let: areaFactor = 4\n@let: r = sqrt(6)/8\n@let: s = 2*r*ratio/(ratio+1)\n@let: ecc = (sqrt(s^2+4)-s)/2\n@let: u = (ratio-1)/((ratio+1)*ecc)\n@let: v = sqrt(1-u^2)\n@let: c = sqrt(areaFactor*sqrt(5)/(r*ratio*v))\n@let: b = c*sqrt(1/ecc^2-1)\nF: FreePoint(${c}, ${0})\nG: FreePoint(${-c}, ${0})\nV: FreePoint(${0}, ${b})\noval: Ellipse(focus1=G, focus2=F, through=V)\nR: VectorOffset(F, ux=${u}, uy=${v}, offset=${1})\nQ: Intersect(Line(F -> R), oval, index=0)\nP: Intersect(Line(F -> R), oval, index=1)\nGF: Segment(G -> F)\nPQ: Segment(P -> Q)\nGQ: Segment(G -> Q)\n---annotations---\nlx: Text(x=6.1950903, y=-0.27771169, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.22861469, y=3.96150103, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.26105764, y=0.30085433, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_F: Annotation(F, visible=true, pointSize=0, label=\"$\\mathrm{F}$\", labelPosition=\"bottom-right\", labelDistance=5.7, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=0, label=\"$\\mathrm{F}'$\", labelPosition=\"bottom-left\", labelDistance=8.3, labelSize=34)\nann_V: Annotation(V, visible=true, pointSize=0)\nann_R: Annotation(R, visible=true, pointSize=0)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{Q}$\", labelPosition=\"bottom-right\", labelDistance=7.2, labelSize=34)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"top-right\", labelDistance=6.4, labelSize=34)\nann_oval: Annotation(oval, visible=true, lineWidth=2.08)\nann_GF: Annotation(GF, visible=true, lineWidth=2.08)\nann_PQ: Annotation(PQ, visible=true, lineWidth=2.08)\nann_GQ: Annotation(GQ, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

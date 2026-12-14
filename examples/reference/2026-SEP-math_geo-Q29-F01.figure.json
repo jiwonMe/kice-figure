@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1076,
+    "height": 998
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1076,
+      "dsl": "# 두 타원의 장축 길이의 차는 F′R−PR이고 이는 FP와 같다. P는 F와 같은 높이에 두고, 두 교점 중 x축에 가까운 쪽을 R로 택한다.\n@version: \"1.1.0\"\n@printWidthMm: 91.02\n@frame: x=-20.71709461, y=-18.89582851, width=41.48353767, height=38.47636672\n@axes: xMin=-20.48577377, xMax=20.34235485, yMin=-18.6259542, yMax=18.61670136, lineWidth=1.1, showLabels=false\n@let: c = 6\n@let: difference = 7\n@let: span = difference*sqrt(2)\nF: FreePoint(${0}, ${c})\nH: FreePoint(${0}, ${-c})\nP: VectorOffset(F, ux=1, uy=0, offset=${span})\nouter: Ellipse(focus1=F, focus2=H, through=P)\nHP: Segment(H -> P)\nQ: Intersect(HP, Axis(x), index=0)\ninner: Ellipse(focus1=F, focus2=P, through=Q)\nR: Intersect(outer, inner, index=1)\n---annotations---\nlx: Text(x=19.95682011, y=-1.04557021, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.78494872, y=17.96129231, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.91988588, y=-0.98774, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_F: Annotation(F, visible=true, pointSize=3.58, label=\"$\\mathrm{F}$\", labelPosition=\"left\", labelDistance=5.7, labelSize=34)\nann_H: Annotation(H, visible=true, pointSize=3.58, label=\"$\\mathrm{F}'$\", labelPosition=\"left\", labelDistance=6.4, labelSize=34)\nann_P: Annotation(P, visible=true, pointSize=3.58, label=\"$\\mathrm{P}$\", labelPosition=\"top-right\", labelDistance=6.4, labelSize=34)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{Q}$\", labelPosition=\"bottom-right\", labelDistance=6.1, labelSize=34)\nann_R: Annotation(R, visible=true, pointSize=0, label=\"$\\mathrm{R}$\", labelPosition=\"bottom-right\", labelDistance=10.3, labelSize=34)\nlab1: Text(x=-9.15105251, y=10.03855347, text=\"$C_1$\", isLatex=true, fontSize=16)\nlab2: Text(x=12.90153443, y=10.09638368, text=\"$C_2$\", isLatex=true, fontSize=16)\nann_outer: Annotation(outer, visible=true, lineWidth=2.08)\nann_HP: Annotation(HP, visible=true, lineWidth=2.08)\nann_inner: Annotation(inner, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}
