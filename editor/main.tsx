@@ -105,7 +105,8 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const [left, toggleLeft] = useState(innerWidth >= 760),
     [right, toggleRight] = useState(innerWidth >= 950)
   const input = useRef<HTMLInputElement>(null),
-    version = useRef(0)
+    version = useRef(0),
+    latestEdit = useRef({ token: 0, key: '' })
   const undo = useRef<Frame[]>([]),
     redo = useRef<Frame[]>([]),
     merge = useRef({ key: '', time: 0 })
@@ -175,6 +176,25 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     if (tool === 'wire' || frame.focusWire) setTool('select')
     warn('')
   }
+  // Direct point edits re-render the document on each sample. Keep the
+  // two short history lists so Escape also restores redo and the oldest
+  // undo entry when the stack was already full.
+  function startPointEdit(key: string) {
+    const past = undo.current.slice(), future = redo.current.slice()
+    return () => {
+      if (latestEdit.current.key !== key || latestEdit.current.token !== version.current) return
+      version.current++
+      loading.current = undefined
+      if (merge.current.key === key) {
+        const frame = undo.current.at(-1)
+        undo.current = past
+        redo.current = future
+        merge.current.key = ''
+        if (frame) set(frame)
+      }
+      warn('')
+    }
+  }
   async function change(
     doc: Document,
     id = state!.id,
@@ -186,6 +206,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   ) {
     if (!state) return false
     const token = ++version.current
+    latestEdit.current = { token, key }
     try {
       const prepared = developSurveys(doc)
       if (prepared !== doc) {
@@ -841,6 +862,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                 help={() => showHelp(true)}
                 selectionTools={selectionTools}
                 batchUpdate={commit}
+                startPointEdit={startPointEdit}
                 editPart={(part, next, owner = state.id) =>
                   void change(
                     apply(state.doc, [[markPath(owner), next]]),

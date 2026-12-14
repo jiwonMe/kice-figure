@@ -47,6 +47,58 @@ function coords(m, ...keys) {
 }
 const close = (a, b, eps = 0.015) => assert(Math.hypot(...a.map((x, i) => x - b[i])) < eps, JSON.stringify({a, b}));
 export default {
+  async snapArrow(ctx) {
+    const {page, wait, h, get, shot} = ctx;
+    const doc = sheet();
+    doc.marks[0] = {
+      type: "drawingGuide",
+      x: 63,
+      y: 40,
+      strokeWidth: 1.2,
+      guides: [{kind: "arrow", from: {x: 0, y: 0}, to: {x: 125, y: 220}}],
+    };
+    const {move, at, drag, drop, cue} = await setup(ctx, doc);
+    const end = h("보조선 1 끝점");
+    if (!(await end.count())) await page.mouse.click(...at(125.5, 150));
+    await end.waitFor();
+    await drag(end);
+    await move(340, 160, 3, 3);
+    await cue("intersection").waitFor();
+    await wait(250);
+    await shot("snap-arrow");
+    await drop();
+    const m = await get();
+    assert.deepEqual(m.guides[0].to, {x: 277, y: 120});
+    assert.deepEqual(m.guides[0].from, {x: 0, y: 0});
+  },
+  async snapPlate(ctx) {
+    const {page, wait, h, get, shot} = ctx;
+    const bitmap = {
+      type: "bitmapPlate",
+      width: 400,
+      height: 300,
+      x: 67,
+      y: 34,
+      url: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+      notes: [
+        {kind: "ellipse", a: {x: 0.25, y: 0.1}, b: {x: 0.75, y: 0.9}},
+        {kind: "line", a: {x: 0.12, y: 0.5}, b: {x: 0.9, y: 0.5}, dash: [7, 8]},
+        {kind: "point", x: 0.25, y: 0.25, size: 5},
+      ],
+    };
+    const doc = {figureVersion: 1, page: {width: 640, height: 420}, marks: [bitmap, line(550, 90, 571, 370)]};
+    const {move, at, drag, drop, cue} = await setup(ctx, doc);
+    const target = h("점 · 점 위치");
+    if (!(await target.count())) await page.mouse.click(...at(167, 109));
+    await target.waitFor();
+    await drag(target);
+    await move(367, 184, 4, -2);
+    await cue("intersection").waitFor();
+    await wait(265);
+    await shot("snap-plate");
+    await drop();
+    assert.deepEqual((await get()).notes[2], {kind: "point", x: 0.75, y: 0.5, size: 5});
+  },
   async snapRule(ctx) {
     const {page, wait, h, get, shot} = ctx;
     const {move, at, cue, drag, drop} = await setup(ctx);
@@ -78,6 +130,37 @@ export default {
     await shot("snap-disk");
     await drop();
     assert.deepEqual(coords(await get(), "x2", "y2"), [509, 346]);
+  },
+  async snapEscape(ctx) {
+    const {page, wait, h, get} = ctx;
+    const {move, at, cue, drag, drop} = await setup(ctx);
+    const end = h("선 끝점");
+    await page.mouse.click(...at(123, 292.5));
+    await end.waitFor();
+    const coordsNow = async () => coords(await get(), "x2", "y2");
+    await drag(end);
+    await move(509, 346, 4, -3);
+    await drop();
+    assert.deepEqual(await coordsNow(), [509, 346]);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(250);
+    for (const delay of [310, 0]) {
+      await drag(end);
+      await move(340, 160, 3, -2);
+      await cue("intersection").waitFor();
+      if (delay) await wait(delay);
+      await page.keyboard.press("Escape");
+      await cue().waitFor({state: "hidden"});
+      await page.mouse.up();
+      await wait(280);
+      assert.deepEqual(await coordsNow(), [186, 315]);
+    }
+    await page.keyboard.press("ControlOrMeta+Shift+z");
+    await wait(260);
+    assert.deepEqual(await coordsNow(), [509, 346]);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(245);
+    assert.deepEqual(await coordsNow(), [186, 315]);
   },
   async snapNewLine(ctx) {
     const {page, wait, shot, last} = ctx;

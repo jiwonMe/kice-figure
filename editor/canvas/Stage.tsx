@@ -128,6 +128,7 @@ interface StageProps {
   warn: (text: string) => void
   hidden: Set<string>
   update: Update
+  startPointEdit: (key: string) => () => void
   mapDraft?: MapDraft
   placeMap: (id: string, x: number, y: number, key: string) => CommitResult
   tool: Tool
@@ -140,6 +141,7 @@ interface StageProps {
 }
 type Gesture = {
   modifiers?: (e: KeyboardEvent) => void
+  rollback?: () => void
   x: number
   y: number
   move?: (dx: number, dy: number, e: PointerEvent<HTMLDivElement>) => void
@@ -160,6 +162,7 @@ export function Stage({
   style,
   selectionTools: t,
   batchUpdate,
+  startPointEdit,
   doc,
   drawing,
   id,
@@ -670,7 +673,7 @@ export function Stage({
           return
         }
       }
-      if (gesture.current && e.key === 'Escape' && gesture.current.cancel) {
+      if (e.key === 'Escape' && (gesture.current?.cancel || gesture.current?.rollback)) {
         cancelGesture()
         e.preventDefault()
         e.stopPropagation()
@@ -716,6 +719,7 @@ export function Stage({
     setActiveHandle(undefined)
     setReadout(undefined)
     gesture.current?.cancel?.()
+    gesture.current?.rollback?.()
     gesture.current = null
     paintSweep(undefined)
   }
@@ -1189,7 +1193,8 @@ export function Stage({
           : undefined
       const anchor = grip && index !== null ? selection.handles[+index] : undefined
       const kind = node(doc, key)?.type
-      const magnet = magnetic && anchor && pointHandle(anchor, kind) && subjects.every((h) => pointHandle(h, kind))
+      const point = anchor && pointHandle(anchor, kind) && subjects.every((h) => pointHandle(h, kind))
+      const magnet = magnetic && point
         ? gripMagnet(anchor, subjects, z, (moving) =>
             boardBoundaries(svg, doc, z, { width, height, rulers: snapLines, skip: key, moving }))
         : undefined
@@ -1273,6 +1278,7 @@ export function Stage({
       gesture.current = {
         x,
         y,
+        rollback: point ? startPointEdit(token) : undefined,
         modifiers: (e) => {
           if (!latest) return
           const {dx, dy, event} = latest
