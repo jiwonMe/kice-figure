@@ -55,7 +55,7 @@ const browser = await chromium.launch();
 // Exercise the built application in isolated documents, including local fonts
 // and the compiled library. No external resources or development server.
 async function check(name) {
-  const context = await browser.newContext({viewport: {width: 1390, height: 935}, acceptDownloads: true});
+  const context = await browser.newContext({viewport: {width: 1390, height: 935}, acceptDownloads: true, hasTouch: name === "mathGroupPhone"});
   const page = await context.newPage();
   const errors = [];
   const expected = [];

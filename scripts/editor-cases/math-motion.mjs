@@ -9,6 +9,110 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathGroupPhone({page, wait, shot}) {
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto("http://figure.test/?math=mathCentroid");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const group = direct.getByRole("button", {name: "점 2개 이동 기준", exact: true});
+    const menu = direct.locator('[data-slot="point-motion"]');
+    const multiple = page.getByRole("menuitem", {name: "여러 점 선택", exact: true});
+    const picking = direct.locator('[data-slot="pick-points"]');
+    const entry = page.getByRole("menuitem", {name: /^M 이동 기준/});
+    await h("M").tap();
+    const before = await position(h("M"));
+    const original = await menu.innerText();
+    await menu.tap();
+    await multiple.tap();
+    await picking.waitFor();
+    await h("N").tap();
+    assert.match(await picking.innerText(), /점 2개/);
+    await wait(200);
+    await shot("math-tap-selection");
+    await picking.getByRole("button", {name: "선택 취소"}).tap();
+    assert.equal(await menu.innerText(), original);
+    await menu.tap();
+    await multiple.tap();
+    await h("N").tap();
+    await h("M").tap();
+    assert.match(await picking.innerText(), /점 1개/);
+    await h("M").tap();
+    await picking.getByRole("button", {name: "완료"}).tap();
+    await group.tap();
+    await entry.tap();
+    const option = page.getByRole("menuitem", {name: "B만", exact: true});
+    await option.waitFor();
+    await wait(190);
+    await shot("math-multi-phone");
+    const sub = await option.boundingBox();
+    assert(sub.x >= 0 && sub.x + sub.width <= 390 && sub.y > 0 && sub.y + sub.height <= 844, JSON.stringify(sub));
+    await option.tap();
+    await wait(160);
+    await group.tap();
+    assert.match(await entry.innerText(), /B$/);
+    await moved(h("M"), before, 0, 0, 0.1);
+  },
+  async mathPickKeys({page, wait}) {
+    await page.goto("http://figure.test/?math=mathCentroid");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const group = direct.getByRole("button", {name: "점 2개 이동 기준", exact: true});
+    const multiple = page.getByRole("menuitem", {name: "여러 점 선택", exact: true});
+    const picking = direct.locator('[data-slot="pick-points"]');
+    await h("M").click();
+    await page.keyboard.press("Shift+F10");
+    await multiple.click();
+    await picking.waitFor();
+    await h("N").focus();
+    await page.keyboard.press("Space");
+    assert.match(await picking.innerText(), /점 2개/);
+    await page.keyboard.press("Enter");
+    await group.waitFor();
+    await group.click();
+    await multiple.click();
+    await h("C").click();
+    assert.match(await picking.innerText(), /점 3개/);
+    await page.keyboard.press("Escape");
+    await group.waitFor();
+    await wait(100);
+    for (const id of ["M", "N", "C"])
+      assert.equal(await h(id).getAttribute("aria-pressed"), id === "C" ? "false" : "true");
+  },
+  async mathGroupDrives({page, get, wait, shot, drag}) {
+    await page.goto("http://figure.test/?math=mathCentroid");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("M").click();
+    await h("N").click({modifiers: ["Shift"]});
+    const group = direct.getByRole("button", {name: "점 2개 이동 기준", exact: true});
+    const entry = (id) => page.getByRole("menuitem", {name: new RegExp("^" + id + " 이동 기준")});
+    const item = (name) => page.getByRole("menuitem", {name, exact: true});
+    await group.click();
+    await entry("M").hover();
+    await item("B만").waitFor();
+    await wait(190);
+    await shot("math-multi-picker");
+    await item("B만").click();
+    await page.keyboard.press("Shift+F10");
+    await entry("N").hover();
+    await item("A만").click();
+    await h("M").click({button: "right"});
+    await entry("M").waitFor();
+    assert.match(await entry("M").innerText(), /B$/);
+    assert.match(await entry("N").innerText(), /A$/);
+    await shot("math-multi-chosen");
+    await item("기본 이동 기준으로").click();
+    await group.click();
+    assert.match(await entry("M").innerText(), /B · C/);
+    await page.keyboard.press("Escape");
+    const c = await position(h("C"));
+    const before = (await get()).dsl;
+    await drag(h("M"), 12, 7);
+    await wait(450);
+    const movedC = await position(h("C"));
+    assert(movedC[0] > c[0] + 5 && movedC[1] > c[1] + 3);
+    assert.notEqual((await get()).dsl, before);
+  },
   async mathChosenDrivers({page, get, wait, shot, drag}) {
     await page.goto("http://figure.test/?math=mathCentroid");
     const direct = page.locator(".mc-direct"),

@@ -22,7 +22,14 @@ export function useDriveChoices(layer?: string) {
   function prefer(id: string, name: string) {
     remember((previous) => new Map(previous).set(id, name))
   }
-  return { drivers, prefer }
+  function reset(ids: string[]) {
+    remember((previous) => {
+      const next = new Map(previous)
+      for (const id of ids) next.delete(id)
+      return next
+    })
+  }
+  return { drivers, prefer, reset }
 }
 export type DriveChoices = ReturnType<typeof useDriveChoices>
 type MathActions = {

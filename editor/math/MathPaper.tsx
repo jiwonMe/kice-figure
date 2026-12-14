@@ -20,6 +20,8 @@ import { choice } from '../../src/math/motion/inputs'
 import type { MotionRequest } from '../../src/math/motion/solve'
 import { usePointKeys } from './usePointKeys'
 import { pointIntent } from '../../src/math/motion/intent'
+import { PointSelection } from './PointSelection'
+import { GroupMotionPicker } from './GroupMotionPicker'
 import { MotionPicker } from './MotionPicker'
 import { MathInk, MathGizmos, Sketch } from './MathInk'
 import { DiagramError, loadMath, type Output } from './math-runtime'
@@ -92,11 +94,25 @@ export function MathPaper(props: Props) {
     drivers.get(selected[0]),
   )
   const [expanded, expand] = useState(false)
+  const [initial, picking] = useState<string[]>()
+  const addPoints = () => {
+    expand(false)
+    picking(selected)
+  }
+  const done = () => picking(undefined)
+  const cancelPick = () => {
+    if (initial) select(initial)
+    done()
+  }
   const selectedPoint = selected.length === 1 ? motions.get(selected[0]) : undefined
+  const group =
+    selected.length > 1 &&
+    selected.every((id) => ins.points[id] && motions.has(id)) &&
+    selected.some((id) => motions.get(id)!.drives.length > 1 || drivers.has(id))
   const drive = selectedPoint ? choice(selectedPoint, drivers.get(selectedPoint.id))?.name : undefined
   useEffect(() => {
-    if (!selectedPoint) expand(false)
-  }, [selectedPoint])
+    if (!selectedPoint && !group) expand(false)
+  }, [selectedPoint, group])
   const [draft, show] = useState<Output>()
   const [positionPreview, previewPosition] = useState<Output>()
   const [drill, dive] = useState(false)
@@ -145,6 +161,7 @@ export function MathPaper(props: Props) {
   }
   useEffect(() => {
     stop()
+    picking(undefined)
   }, [output, tool, props.escape])
   useEffect(
     () => () => {
@@ -224,8 +241,9 @@ export function MathPaper(props: Props) {
   }
   const accept = alternative ? () => void submitEdit(alternative.result.dsl, alternative.ids) : undefined
   usePointKeys({
-    accept,
+    accept: initial ? done : accept,
     cycle,
+    picking: !!initial,
     paper,
     motions,
     selected,
@@ -233,9 +251,10 @@ export function MathPaper(props: Props) {
     scale: c?.scale ?? 1,
     active: tool === 'select' && !renaming && !!c,
     busy: !!(skip || expanded),
-    cancel: action.current || alternative || pending ? stop : undefined,
+    cancel: initial ? cancelPick : action.current || alternative || pending ? stop : undefined,
     select,
     open: () => expand(true),
+    group,
     rename,
     move: (ids, delta) => {
       const id = ids[0],
@@ -308,6 +327,10 @@ export function MathPaper(props: Props) {
     e.preventDefault()
     e.stopPropagation()
     const p = pos(e.currentTarget, e)
+    if (initial) {
+      if (h?.part === 'point' && !h.locus) selectPoint(h.id, true)
+      return
+    }
     if (tool !== 'select') {
       if (!c) {
         props.warn('작도 영역을 먼저 설정하세요.')
@@ -512,6 +535,12 @@ export function MathPaper(props: Props) {
   }
   function menu(e: MouseEvent<SVGSVGElement>) {
     if (skip) return
+    if (initial) {
+      e.preventDefault()
+      e.stopPropagation()
+      cancelPick()
+      return
+    }
     if (alternative) stop()
     const h = handleAt(e),
       p = pos(e.currentTarget, e)
@@ -520,6 +549,10 @@ export function MathPaper(props: Props) {
     e.stopPropagation()
     const ids = h && !selected.includes(h.id) ? [h.id] : selected
     if (h) select(ids)
+    if (direct && group && ids.length > 1 && h?.part === 'point') {
+      expand(true)
+      return
+    }
     const motion = h && motions.get(h.id)
     if (
       h &&
@@ -537,7 +570,7 @@ export function MathPaper(props: Props) {
   }
   function startLabel(e: MouseEvent<SVGSVGElement>) {
     const h = handleAt(e, document.elementFromPoint(e.clientX, e.clientY) ?? e.target)
-    if (tool !== 'select' || !h || e.altKey || h.locus || skip) return
+    if (initial || tool !== 'select' || !h || e.altKey || h.locus || skip) return
     e.stopPropagation()
     e.preventDefault()
     if (h.part === 'axisLabel') {
@@ -635,7 +668,7 @@ export function MathPaper(props: Props) {
           <rect width={scene.width} height={scene.height} fill="white" fillOpacity={0.94} pointerEvents="none" />
         )}
         {(!direct || displayed) && <MathInk scene={visible.scene} />}
-        {tool === 'select' && src.meta.has('axes') && (
+        {!initial && tool === 'select' && src.meta.has('axes') && (
           <AxisGrips
             source={displayed ? readSource(visible.dsl) : src}
             output={visible}
@@ -654,6 +687,7 @@ export function MathPaper(props: Props) {
           drill={drill}
           motions={motions}
           drivers={drivers}
+          picking={!!initial}
           tool={tool}
         />
         {box && <rect {...box} fill="#0d99ff18" stroke="#0d99ff" strokeWidth={1 / z} pointerEvents="none" />}
@@ -662,10 +696,36 @@ export function MathPaper(props: Props) {
       {!skip && alternative && accept && (
         <EditProposal option={alternative} show={show} apply={accept} dismiss={stop} />
       )}
-      {!skip && !cursor && !alternative && tool === 'select' && selectedPoint && (
+      {initial && (
+        <PointSelection
+          initial={initial}
+          count={selected.length}
+          output={output}
+          source={src}
+          z={z}
+          done={done}
+          cancel={cancelPick}
+        />
+      )}
+      {!initial && !skip && !cursor && !alternative && tool === 'select' && group && (
+        <GroupMotionPicker
+          selected={selected}
+          choices={props.choices}
+          motions={motions}
+          source={src}
+          output={output}
+          z={z}
+          open={expanded}
+          expand={expand}
+          focus={aim}
+          more={addPoints}
+        />
+      )}
+      {!initial && !skip && !cursor && !alternative && tool === 'select' && selectedPoint && (
         <MotionPicker
           m={selectedPoint}
           pick={selectPoint}
+          more={addPoints}
           row={src.byId.get(selectedPoint.id)!}
           key={selectedPoint.id}
           source={src}
@@ -693,7 +753,7 @@ export function MathPaper(props: Props) {
           }}
         />
       )}
-      {!skip && !cursor && !alternative && !expanded && tool === 'select' && gripHint.hint}
+      {!initial && !skip && !cursor && !alternative && !expanded && tool === 'select' && gripHint.hint}
       {cursor && c && (
         <small
           className={'mc-coord' + (invalid ? ' mc-invalid' : '')}

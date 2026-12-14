@@ -4,6 +4,7 @@ import {
   ChevronDown,
   Link2,
   Layers2,
+  ListPlus,
   EyeOff,
   LockKeyhole,
   PanelRight,
@@ -17,7 +18,7 @@ import type { Constant } from '../../src/math/motion/constants'
 import { kindTitle } from '../../src/math/edit'
 import { pointStack } from '../../src/math/motion/stack'
 import { choice, type Motion } from '../../src/math/motion/inputs'
-import { external } from '../../src/math/motion/local'
+import { DriveOptions, dimension } from './DriveOptions'
 import { readSource, type Declaration, type Source } from '../../src/math/source'
 import type { MathDiagramMark } from '../../src/math/types'
 import { motionPosition } from './motion-position'
@@ -33,27 +34,6 @@ import {
 } from '../components/ui/dropdown-menu'
 import './point-motion.css'
 
-function dimension(m: Motion, q: Declaration) {
-  const f = q.fields
-  const number = (n: number) => String(+n.toFixed(3))
-  switch (m.local) {
-    case 'free':
-      return ['자유점', q.id]
-    case 'turn':
-      return ['회전각', number(q.kind === 'ArcEnd' ? (+f.angle * 180) / Math.PI : +f.angle) + '°']
-    case 'division':
-      return [external(q) ? '외분비' : '내분비', number(+f.m) + ' ∶ ' + number(+f.n)]
-    case 'path':
-      return ['경로 위치', 't = ' + number(+f.t)]
-    case 'dilate':
-      return ['배율', number(+f.factor) + '×']
-    case 'offset':
-      return ['거리', number(+f.offset)]
-    case 'space':
-      return ['공간 좌표', 'X · Z']
-  }
-}
-
 type Props = {
   m: Motion
   row: Declaration
@@ -67,6 +47,7 @@ type Props = {
   z: number
   open: boolean
   expand: (on: boolean) => void
+  more: () => void
   pick: (id: string, multi?: boolean) => void
   choose: (name: string) => void
   connect: (item: Constant) => void
@@ -89,6 +70,7 @@ export function MotionPicker({
   expand,
   choose,
   pick,
+  more,
   connect,
   edit,
   rename,
@@ -254,54 +236,7 @@ export function MotionPicker({
               </code>
             </DropdownMenuItem>
           ))}
-          {directValue &&
-            m.local !== 'free' &&
-            m.drives
-              .filter((g) => !g.support)
-              .map((g) => (
-                <DropdownMenuItem key={g.name} onSelect={() => choose(g.name)}>
-                  <Check aria-hidden style={{ visibility: g.name === current?.name ? 'visible' : 'hidden' }} />
-                  <span>{directValue[0]} 조절</span>
-                  <small className="mc-variable" aria-hidden>
-                    {directValue[1]}
-                  </small>
-                </DropdownMenuItem>
-              ))}
-          {directValue && m.drives.some((d) => d.support) && (
-            <>
-              <DropdownMenuSeparator />
-              <DropdownMenuLabel>{directValue.join(' ')} 유지</DropdownMenuLabel>
-            </>
-          )}
-          {m.drives
-            .filter((g) => !directValue || g.support)
-            .map((g) => (
-              <DropdownMenuItem key={g.name} onSelect={() => choose(g.name)}>
-                <Check aria-hidden style={{ visibility: g.name === current?.name ? 'visible' : 'hidden' }} />
-                <span>
-                  {g.caption ?? g.name}
-                  {g.inputs[0].peer
-                    ? ' 평행이동'
-                    : g.support
-                      ? ins.points[g.inputs[0].owner]
-                        ? ' 이동'
-                        : ' 조절'
-                      : m.drives.length > 1
-                        ? g.inputs.some(
-                            (q) =>
-                              q.owner !== g.inputs[0].owner || (q.owner === '@' && q.field !== g.inputs[0].field),
-                          )
-                          ? ' 함께'
-                          : '만'
-                        : ''}
-                </span>
-                {g.inputs.length === 1 && g.inputs[0].owner === '@' && (
-                  <small className="mc-variable" aria-hidden>
-                    {+g.inputs[0].value.toPrecision(5)}
-                  </small>
-                )}
-              </DropdownMenuItem>
-            ))}
+          <DriveOptions m={m} row={row} drive={drive} ins={ins} choose={choose} />
           <DropdownMenuSeparator />
           {canPosition && (
             <DropdownMenuItem onSelect={() => position(true)}>
@@ -309,6 +244,10 @@ export function MotionPicker({
               좌표로 이동
             </DropdownMenuItem>
           )}
+          <DropdownMenuItem onSelect={more}>
+            <ListPlus />
+            여러 점 선택
+          </DropdownMenuItem>
           <DropdownMenuItem onSelect={rename}>
             <TextCursorInput />
             라벨 편집

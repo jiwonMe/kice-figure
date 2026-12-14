@@ -1,5 +1,6 @@
 import { useEffect, type RefObject } from 'react'
 import type { Vec } from '../../src/math/types'
+import { toggleIds } from '../../src/math/manipulate'
 import type { Motions } from '../../src/math/motion/inputs'
 
 type Commands = {
@@ -9,12 +10,14 @@ type Commands = {
   direct?: boolean
   scale: number
   active: boolean
+  picking: boolean
   busy: boolean
   cycle: (id: string, direction: number, multi?: boolean) => boolean
   accept?: () => void
   cancel?: () => void
   move: (ids: string[], delta: Vec) => void
   select: (ids: string[]) => void
+  group: boolean
   open: () => void
   rename: (id: string) => void
 }
@@ -25,12 +28,14 @@ export function usePointKeys({
   direct,
   scale,
   active,
+  picking,
   busy,
   cycle,
   accept,
   cancel,
   move,
   select,
+  group,
   open,
   rename,
 }: Commands) {
@@ -53,6 +58,14 @@ export function usePointKeys({
         e.preventDefault()
         e.stopPropagation()
       }
+      const focus = paper.current.contains(target)
+        ? target.closest('[data-part=point]')?.getAttribute('data-mid')
+        : null
+      if (picking && e.key === ' ' && focus) {
+        take()
+        if (!busy) select(toggleIds(selected, focus, true))
+        return
+      }
       if (cancel) {
         if (e.key === 'Enter' && accept && !target.closest('button')) {
           take()
@@ -63,9 +76,6 @@ export function usePointKeys({
         }
         return
       }
-      const focus = paper.current.contains(target)
-        ? target.closest('[data-part=point]')?.getAttribute('data-mid')
-        : null
       if (focus && (e.key === 'Enter' || e.key === ' ')) {
         take()
         if (!busy) select(e.shiftKey ? [...new Set([...selected, focus])] : [focus])
@@ -82,7 +92,7 @@ export function usePointKeys({
         if (!busy) rename(ids[0])
         return
       }
-      if (e.key === 'F10' && e.shiftKey && ids.length === 1) {
+      if (e.key === 'F10' && e.shiftKey && (ids.length === 1 || group)) {
         take()
         select(ids)
         open()

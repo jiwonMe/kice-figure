@@ -1,0 +1,162 @@
+import { useMemo } from 'react'
+import { ChevronDown, Link2, RotateCcw, ListPlus } from 'lucide-react'
+import { kindTitle } from '../../src/math/edit'
+import { choice, type Motions } from '../../src/math/motion/inputs'
+import type { Source } from '../../src/math/source'
+import type { DriveChoices } from './MathProvider'
+import type { Output } from './math-runtime'
+import { motionPosition } from './motion-position'
+import { dimension, DriveOptions } from './DriveOptions'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuPortal,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from '../components/ui/dropdown-menu'
+
+type Props = {
+  selected: string[]
+  choices: DriveChoices
+  motions: Motions
+  source: Source
+  output: Output
+  z: number
+  open: boolean
+  expand: (v: boolean) => void
+  more: () => void
+  focus: (id?: string) => void
+}
+
+export function GroupMotionPicker({
+  selected,
+  choices,
+  motions,
+  source,
+  output,
+  z,
+  open,
+  expand,
+  focus,
+  more,
+}: Props) {
+  const { prefer, drivers, reset } = choices
+  const ins = output.inspection
+  const span = 146
+  const place = useMemo(() => {
+    const locations = selected.map((id) => ins.points[id])
+    const xs = locations.map((p) => p.x),
+      ys = locations.map((p) => p.y)
+    return motionPosition(
+      { x: (Math.max(...xs) + Math.min(...xs)) / 2, y: Math.min(...ys) },
+      source,
+      output,
+      z,
+      span,
+    )
+  }, [selected, source, output, z, span, ins])
+  const { left, top } = place
+  const name = '점 ' + selected.length + '개 이동 기준'
+  return (
+    <div
+      className="mc-motion-bar"
+      style={{ left, top, width: span }}
+      onPointerDown={(e) => e.stopPropagation()}
+      onDoubleClick={(e) => e.stopPropagation()}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <DropdownMenu
+        modal={false}
+        open={open}
+        onOpenChange={(value) => {
+          expand(value)
+          if (!value) focus()
+        }}
+      >
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            className="mc-motion"
+            style={{ width: span }}
+            aria-label={name}
+            title="선택한 점별로 이동 기준 설정 (Shift F10)"
+            data-slot="point-drivers"
+          >
+            <Link2 aria-hidden />
+            <span>{name}</span>
+            <ChevronDown aria-hidden />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          side={place.side}
+          sideOffset={5}
+          collisionPadding={9}
+          className="selection-menu mc-motion-menu"
+          onPointerDown={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.stopPropagation()}
+          onCloseAutoFocus={(e) => e.preventDefault()}
+        >
+          <DropdownMenuLabel>{name}</DropdownMenuLabel>
+          {selected.map((id) => {
+            const m = motions.get(id)!,
+              row = source.byId.get(id)!
+            const group = choice(m, drivers.get(id))
+            const local = group && !group.support && dimension(m, row)
+            const caption = local ? local[0] : (group?.caption ?? group?.name ?? '고정')
+            const label = (
+              <>
+                <span>{id}</span>
+                <small className="mc-variable">{caption}</small>
+              </>
+            )
+            if (m.drives.length < 2)
+              return (
+                <DropdownMenuItem key={id} disabled>
+                  {label}
+                </DropdownMenuItem>
+              )
+            return (
+              <DropdownMenuSub
+                key={id}
+                onOpenChange={(on) => {
+                  if (on) focus(id)
+                }}
+              >
+                <DropdownMenuSubTrigger aria-label={id + ' 이동 기준 · ' + caption}>
+                  {label}
+                </DropdownMenuSubTrigger>
+                <DropdownMenuPortal>
+                  <DropdownMenuSubContent className="selection-menu mc-motion-menu" collisionPadding={8}>
+                    <DropdownMenuLabel>
+                      {id} · {kindTitle(row)}
+                    </DropdownMenuLabel>
+                    <DriveOptions
+                      m={m}
+                      row={row}
+                      drive={group?.name}
+                      ins={ins}
+                      choose={(value) => prefer(id, value)}
+                    />
+                  </DropdownMenuSubContent>
+                </DropdownMenuPortal>
+              </DropdownMenuSub>
+            )
+          })}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={more}>
+            <ListPlus />
+            여러 점 선택
+          </DropdownMenuItem>
+          <DropdownMenuItem disabled={!selected.some((id) => drivers.has(id))} onSelect={() => reset(selected)}>
+            <RotateCcw aria-hidden /> 기본 이동 기준으로
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  )
+}

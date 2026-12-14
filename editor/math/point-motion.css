@@ -114,3 +114,26 @@
 .mc-paper button.mc-motion .mc-stack-badge svg:first-child { color: inherit; }
 .mc-motion-menu .mc-stack-row .mc-variable { white-space: nowrap; }
 .mc-motion-menu .mc-stack-row svg[aria-label] { opacity: .6; }
+.mc-paper .mc-select-points {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 3px 4px 3px 10px;
+  font: 500 12px/1.25 var(--font);
+  white-space: nowrap;
+}
+.mc-paper .mc-select-points > svg { width: 15px; color: #a9d9ff; }
+.mc-paper .mc-select-points span { min-width: 70px; }
+.mc-paper .mc-select-points button:first-of-type { background: #0879c9; padding-inline: 10px; }
+.mc-paper .mc-select-points button:first-of-type:hover { background: #0b87dd; }
+@media (pointer: coarse) {
+  .mc-paper .mc-motion-bar, .mc-paper .mc-motion-bar button { height: 36px; }
+  .mc-paper .mc-motion-bar button.mc-position-button { width: 36px; }
+  .mc-paper .mc-motion-bar button.mc-motion { flex: 1; min-width: 0; }
+  .mc-paper .mc-motion-bar button svg { width: 15px; height: 15px; }
+  .mc-paper .mc-select-points { min-height: 42px; }
+  .mc-paper .mc-select-points button { min-width: 36px; }
+  .mc-paper .mc-hit-point { r: 15px; }
+  .selection-menu.mc-motion-menu [role='menuitem'] { min-height: 38px; font-size: 13px; }
+}

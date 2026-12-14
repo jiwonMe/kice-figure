@@ -169,6 +169,7 @@ export function MathGizmos({
   drill,
   motions,
   drivers,
+  picking,
   tool,
 }: {
   source: Source
@@ -180,6 +181,7 @@ export function MathGizmos({
   direct: boolean
   drill: boolean
   motions: Motions
+  picking: boolean
   drivers: ReadonlyMap<string, string>
   tool: Tool
 }) {
@@ -203,7 +205,7 @@ export function MathGizmos({
       {Object.entries(paths).map(([id, d]) => {
         const row = s.byId.get(id)
         if (!row) return null
-        const enabled = (!direct || drill || active.has(id)) && allow(id)
+        const enabled = !picking && (!direct || drill || active.has(id)) && allow(id)
         return (
           <g key={id}>
             {on(id) && (
@@ -232,7 +234,7 @@ export function MathGizmos({
           </g>
         )
       })}
-      {trace && tool === 'select' && (
+      {!picking && trace && tool === 'select' && (
         <PointTrace
           q={s.byId.get(trace.id)!}
           motion={trace}
@@ -242,7 +244,8 @@ export function MathGizmos({
           drive={drivers.get(trace.id)}
         />
       )}
-      {tool === 'select' &&
+      {!picking &&
+        tool === 'select' &&
         Object.entries(labels).map(([id, b]) => (
           <rect
             key={id}
@@ -262,7 +265,8 @@ export function MathGizmos({
             aria-description="끌어서 이동 · 두 번 클릭해 편집"
           />
         ))}
-      {tool === 'select' &&
+      {!picking &&
+        tool === 'select' &&
         specialHandles(s, o, active, direct).map(({ x, y, part, id, title, link }) => {
           const ink = part === 'seed' || part === 'azimuth' || part === 'height' ? violet : blue
           return (
@@ -328,7 +332,7 @@ export function MathGizmos({
         const motion = motions.get(id)
         if (!motion) return null
         const drag = !motion.fixed,
-          picked = on(id),
+          picked = picking ? active.has(id) : on(id),
           ink = drag ? blue : violet
         const note = s.notes.get(id)?.fields
         if (direct && !drill && !picked && !related.has(id)) {
@@ -354,17 +358,19 @@ export function MathGizmos({
             aria-pressed={active.has(id)}
             transform={'translate(' + p.x + ' ' + p.y + ') scale(' + 1 / z + ')'}
             pointerEvents="all"
-            style={{ cursor: tool !== 'select' ? 'crosshair' : drag ? 'move' : 'pointer' }}
+            style={{ cursor: tool !== 'select' ? 'crosshair' : picking ? 'pointer' : drag ? 'move' : 'pointer' }}
             aria-label={id + ' · ' + name}
             aria-description={tip + (stacked ? ' · Alt 클릭으로 겹친 점 전환' : '')}
           >
-            <circle r={10} fill="transparent" />
+            <circle className="mc-hit-point" r={10} fill="transparent" />
             {(picked || related.has(id)) && <circle r={8} fill={ink} opacity={0.13} />}
             <PointGlyph motion={motion} active={picked} ink={ink} />
           </g>
         )
       })}
-      {tool === 'select' && [...targets].map((id) => id && <MathStyleGrips key={id} id={id} s={s} v={o} z={z} />)}
+      {!picking &&
+        tool === 'select' &&
+        [...targets].map((id) => id && <MathStyleGrips key={id} id={id} s={s} v={o} z={z} />)}
     </g>
   )
 }
