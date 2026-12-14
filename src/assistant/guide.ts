@@ -1,5 +1,6 @@
 import {availableTerrain,denseField,surveyTargets} from "./terrain.js";
 import type {IsolineMapMark} from "../earth/isoline/types.js";
+import {constructionTips} from "./math-authoring.js";
 import {mathExample, mathInstructions} from "./math.js";
 import {validLabelPath} from "./output.js";
 import {definitions, resolve} from "./fields.js";
@@ -301,7 +302,10 @@ export function operationGuide(o: GuideOptions) {
   const contract = new Set<string>();
   let math = false;
   function showMath() {
-    if (!math) add(mathInstructions);
+    if (!math) {
+      add(mathInstructions);
+      add(constructionTips(o.task));
+    }
     math = true;
   }
   function showSheet({path, dsl}: {path: string; dsl: string}, first: StepChange[] = [], base?: string) {

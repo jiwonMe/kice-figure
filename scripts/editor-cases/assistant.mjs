@@ -168,6 +168,66 @@ export default {
     await wait();
     assert.equal((await json()).marks[0].dsl,first.dsl.replace("FreePoint(-0.5, 4)","FreePoint(0.5, 4)"));
   },
+  async aiMathFromBlank({page,shot,json,drag,wait}) {
+    await start(page);
+    const element=(id)=>page.locator('.mc-direct [data-mid="'+id+'"][data-part="point"]');
+    const recipe={
+      axes:false,points:{B:[-2,-1],C:[2,-1]},
+      variables:{h:{value:1.5,title:"높이",min:0,max:2.5,step:0.05}},
+      rows:["A: FreePoint(0, ${h})","AB: Segment(A -> B)","BC: Segment(B -> C)","CA: Segment(C -> A)","G: Centroid(A, B, C)"],
+      labels:{A:"A",B:"B",C:"C",G:"G"},
+      links:[{points:["B","C"],axis:"y"}],
+      drag:{A:["h"],G:["B.y","C.y"]}
+    };
+    const log=await service(page,i=>[
+      {summary:"높이와 밑변을 각각 움직일 수 있는 삼각형입니다.",patch:[add({preset:"mathAxes",set:{dsl:recipe}})]},
+      done,
+      {summary:"B와 C의 세로 위치를 따로 조절할 수 있습니다.",patch:[replace("/marks/0/dsl",{unlink:["shiftY"]})],done:true}
+    ][i]??done);
+    await configure(page,{reviews:1,examples:0});
+    await type(page,"수학 작도에서 삼각형 ABC를 만들고, A는 높이 슬라이더로, 무게중심 G를 드래그하면 밑변의 양 끝이 세로로 함께 움직이게 해 줘");
+    await received(page);
+    assert.equal(log.length,2);
+    assert(log[0].words.includes('"variables":{'));
+    assert(log[0].words.includes('"links":['));
+    assert(log[0].words.includes('"drag":{'));
+    assert(log[1].words.includes("# slider h: 0, 2.5, 0.05"));
+    assert.notEqual(log[0].images[0],log[1].images[0]);
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    await wait(360);
+    const initial=(await json()).marks[0].dsl;
+    assert.match(initial,/# drag G: \[@shiftY\]/);
+    assert.match(initial,/# drag A: \[@h\]/);
+    if (!(await element("G").isVisible())) await page.getByRole("button",{name:/수학 작도.*mathDiagram/}).first().click();
+    await element("G").waitFor();
+    await drag(element("G"),21,-11);
+    await wait(450);
+    const changed=(await json()).marks[0].dsl;
+    assert.notEqual(changed,initial);
+    assert.equal(changed.replace(/^@let: shiftY = .+$/m,"@let: shiftY = 0"),initial);
+    await element("B").click();
+    await page.keyboard.press("Control+k");
+    await page.locator(".ai-context-chip img").waitFor();
+    await button(page,"선택 영역 미리보기");
+    await page.locator(".ai-grip-details").getByText(/Y 연결/).waitFor();
+    await wait(290);
+    await shot("ai-math-linked-axis");
+    await page.keyboard.press("Escape");
+    await page.locator(".ai-grip-details").waitFor({state:"hidden"});
+    await type(page,"선택한 B의 좌표 연결 해제");
+    await received(page);
+    assert.equal(log.length,3);
+    assert(log[2].words.includes('"linkedAxes":{"shiftY":{"axis":"y","points":["B","C"]}}'));
+    assert(log[2].words.includes('"unlink":["shiftY"]'));
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    await wait(340);
+    assert.doesNotMatch((await json()).marks[0].dsl,/shiftY/);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(300);
+    assert.equal((await json()).marks[0].dsl,changed);
+  },
   async aiMathControls({page, shot, json, wait}) {
     await page.goto("https://figure.test/?math=mathArea");
     await page.locator(".mc-direct").waitFor();

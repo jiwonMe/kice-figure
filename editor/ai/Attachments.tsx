@@ -23,6 +23,12 @@ function GripDetails({ items }: { items: MathGrip[] }) {
             {g.world ? ' (' + g.world.map(concise).join(', ') + ')' : ''}
           </strong>
           {g.fixed && <span>위치 고정</span>}
+          {g.saved && <span>저장한 드래그 설정</span>}
+          {Object.entries(g.linkedAxes ?? {}).map(([key, l]) => (
+            <span key={key}>
+              {l.points.join(' · ')} <b>{l.axis.toUpperCase()} 연결</b>
+            </span>
+          ))}
           {Object.entries(g.inputs ?? {}).map(([key, h]) => (
             <span key={key}>
               {h.label}{' '}

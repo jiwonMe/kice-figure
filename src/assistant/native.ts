@@ -130,7 +130,7 @@ const templateTerms: [keyof typeof presets, RegExp][] = [
     "mathFunction",
     /이차함수|일차함수|삼차함수|지수함수|로그함수|삼각함수|함수그래프|함수의그래프|포물선(?!운동|경로|궤적|발사|투사)|함수위의점|[fgy](?:\(x\))?=[\d+\-(a-z]/,
   ],
-  ["mathAxes", /좌표평면|수학작도|기하작도|kicedraw|classgeo|수학도판|원점o|수학그래프/],
+  ["mathAxes", /좌표평면|수학작도|기하작도|kicedraw|classgeo|수학도판|원점o|수학그래프|좌표연결|직사각형(?:abcd|의꼭짓점)|(?:점[abcd]|선분|직선|함수|좌표).*슬라이더|슬라이더.*(?:선분|함수|좌표|직선)/],
   ["normalTable", /정규분포표|정규분포확률|z값/],
   ["distributionTable", /이산확률변수|확률분포표/],
   ["probabilityKit", /카드배열|카드배치|행과열|행열카드|빈카드|자리카드/],

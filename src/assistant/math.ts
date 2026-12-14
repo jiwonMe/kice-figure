@@ -25,31 +25,9 @@ import {
   updateLabel,
 } from "../math/edit.js";
 import {inputsOf, setInputs} from "../math/parameters.js";
-import type {RecordNode} from "../workspace/figure-path.js";
+import {check, number, text, list, entries} from "./math-contract.js";
+import {declareVariables, editDefaults, linkPoints, unlinkPoints, constructionExample} from "./math-authoring.js";
 
-const dict = (v: unknown): v is RecordNode => !!v && typeof v === "object" && !Array.isArray(v);
-function check(v: unknown, keys: string[], what: string): asserts v is RecordNode {
-  if (!dict(v) || Object.keys(v).some((k) => !keys.includes(k)))
-    throw Error(what + "에 사용할 수 있는 항목은 " + keys.join(", ") + "입니다.");
-}
-function number(v: unknown) {
-  if (typeof v !== "number" || !Number.isFinite(v)) throw Error("수학 작도의 수치는 숫자로 입력하세요.");
-  return v;
-}
-function text(v: unknown) {
-  if (typeof v !== "string" || v.length > 1200 || /[\r\n]/.test(v))
-    throw Error("수학 작도 항목은 짧은 한 줄로 입력하세요.");
-  return v;
-}
-function list(v: unknown) {
-  if (!Array.isArray(v) || v.length > 200) throw Error("수학 작도에는 200개 이내의 배열을 사용하세요.");
-  return v.map(text);
-}
-function entries(v: unknown) {
-  if (v === undefined) return [];
-  if (!dict(v) || Object.keys(v).length > 200) throw Error("수학 작도에는 객체 ID와 값의 쌍을 지정하세요.");
-  return Object.entries(v);
-}
 function applyRows(dsl: string, rows: string[]) {
   const s = readSource(dsl);
   const used = new Set<string>();
@@ -111,7 +89,22 @@ labels maps point, angle and Text IDs to new display strings. style maps object 
 export function editMath(dsl: string, raw: unknown) {
   check(
     raw,
-    ["rows", "parameters", "controls", "points", "functions", "labels", "style", "frame", "axes", "remove"],
+    [
+      "rows",
+      "variables",
+      "links",
+      "unlink",
+      "drag",
+      "parameters",
+      "controls",
+      "points",
+      "functions",
+      "labels",
+      "style",
+      "frame",
+      "axes",
+      "remove",
+    ],
     "작도 수정",
   );
   if (raw.frame !== undefined) {
@@ -127,6 +120,8 @@ export function editMath(dsl: string, raw: unknown) {
       dsl = setAxes(dsl, true, Object.fromEntries(entries(raw.axes).map(([k, v]) => [k, number(v)])));
     }
   }
+  if (raw.unlink !== undefined) dsl = unlinkPoints(dsl, raw.unlink);
+  if (raw.variables !== undefined) dsl = declareVariables(dsl, raw.variables);
   if (raw.parameters !== undefined)
     dsl = setInputs(dsl, Object.fromEntries(entries(raw.parameters).map(([id, v]) => [id, number(v)])));
   if (raw.controls !== undefined) dsl = editMathGrips(dsl, entries(raw.controls));
@@ -178,6 +173,8 @@ export function editMath(dsl: string, raw: unknown) {
     if (next.affected.length) throw Error("함께 삭제할 종속 객체도 지정하세요. " + next.affected.join(", "));
     dsl = next.dsl;
   }
+  if (raw.links !== undefined) dsl = linkPoints(dsl, raw.links);
+  if (raw.drag !== undefined) dsl = editDefaults(dsl, raw.drag);
   if (dsl.length > maxSourceLength) throw Error("수학 도면의 원문은 60,000자까지 지원합니다.");
   return dsl;
 }
@@ -200,6 +197,12 @@ export function mathExample(dsl: string, task: string, focus?: string, path?: st
   );
   if (caption && /이름|라벨|문자|표기|label/i.test(task))
     return {labels: {[caption.id]: caption.id === "P" ? "Q" : "P"}};
+  const edit = constructionExample(
+    s,
+    task,
+    ids.length ? ids : objects.filter((q) => tokens.has(q.id) && pointKinds.has(q.kind)).map((q) => q.id),
+  );
+  if (edit) return edit;
   const inputs = inputsOf(s);
   const preference = (id: string, label: string) => {
     const vertical = /위로|아래로|높이|세로|y좌표/.test(task);

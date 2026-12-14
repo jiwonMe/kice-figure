@@ -1,3 +1,4 @@
+import {coordinateLinks} from "../math/coordinate-links.js";
 import {controlValues, writeControlValues, type ControlValue} from "../math/motion/control-values.js";
 import {choice, keyOf, pointMotions, type Input, type Motion} from "../math/motion/inputs.js";
 import {readSource, type Source} from "../math/source.js";
@@ -17,6 +18,8 @@ export type MathGrip = {
   kind: string;
   world?: [number, number];
   fixed?: true;
+  saved?: true;
+  linkedAxes?: Record<string, {axis: string; points: string[]}>;
   via?: string;
   inputs?: Record<string, Hint>;
 };
@@ -38,6 +41,11 @@ export function describeMathGrip(
   if (motion.fixed) return {...info, fixed: true};
   const drive = choice(motion, preferred);
   if (!drive) return info;
+  if (drive.saved) info.saved = true;
+  if (drive.inactive) return {...info, fixed: true};
+  const links = coordinateLinks(source).filter((l) => l.offsets.has(id));
+  if (links.length)
+    info.linkedAxes = Object.fromEntries(links.map((l) => [l.name, {axis: l.axis, points: [...l.offsets.keys()]}]));
   const fields = controlValues(source, id, drive);
   info.via = (drive.caption ?? drive.name).slice(0, 96);
   info.inputs = Object.fromEntries(
