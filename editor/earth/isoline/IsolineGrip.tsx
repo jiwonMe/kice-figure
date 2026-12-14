@@ -7,7 +7,7 @@ type PathGrip = Point & { d: string }
 type Symbol =
   | (PathGrip & { kind: 'isoTrace'; ink: string; nearest: CurveRuler['nearest'] })
   | (PathGrip & { kind: 'isoArea'; width: number; height: number; stroke: number })
-  | { kind: 'isoSite'; radius: number; attached: boolean }
+  | { kind: 'isoSite'; radius: number; attached: boolean; summit?: boolean }
   | { kind: 'isoLabel'; width: number; height: number; angle: number; from?: Point }
   | (PathGrip & { kind: 'isoKey' })
   | (PathGrip & { kind: 'isoDial'; part: 'rotate' | 'stretch' | 'width' | 'spacing' | 'attach'; angle: number })
@@ -57,7 +57,15 @@ export function IsolineGrip({ shape: s, z }: { shape: FieldGripShape; z: number 
       return (
         <>
           <circle r={Math.max(10, r + 2)} className="handle-target" />
-          <circle r={r} className="part-line iso-site" strokeDasharray={s.attached ? undefined : '3 2'} />
+          {s.summit ? (
+            <path
+              d={'M0,' + (-r - 2) + 'L' + (r + 1) + ',' + (r * 0.8 + 1) + 'H' + (-r - 1) + 'Z'}
+              className="part-line iso-site"
+              strokeLinejoin="round"
+            />
+          ) : (
+            <circle r={r} className="part-line iso-site" strokeDasharray={s.attached ? undefined : '3 2'} />
+          )}
           {s.attached && (
             <g className="part-detail" transform={'translate(0 ' + (r + 8) + ')'}>
               <rect x="-8" y="-5.5" width="16" height="11" rx="5.5" fill="currentColor" />

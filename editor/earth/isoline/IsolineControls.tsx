@@ -12,6 +12,8 @@ import {
   Type,
   Undo2,
 } from 'lucide-react'
+import { SurveySize, SurveyScaleBar } from './SurveyScale'
+import { SurveyPosition, SurveySource } from './SurveyPosition'
 import { AreaList, StudyAreaControls } from './StudyAreaControls'
 import { ObservationButton } from './ObservationDialog'
 import { controls, Pick, type ScienceProps } from '../../properties/ScienceFields'
@@ -20,7 +22,8 @@ import { Toggle } from '../../properties/DialFields'
 import { OffsetFields } from '../../properties/OffsetFields'
 import { Spreadsheet } from '../../charts/Spreadsheet'
 import type { IsolineMapMark as Field } from '../../../src/earth/isoline/types'
-import { fieldLayout, labelsOf } from '../../../src/earth/isoline/layout'
+import { fieldLayout } from './cachedLayout'
+import { labelsOf } from '../../../src/earth/isoline/layout'
 import {
   addContourSite,
   addContourValue,
@@ -69,6 +72,7 @@ export function IsolineControls(props: ScienceProps<Field>) {
       <div className="science-row">
         <ObservationButton m={m} save={open} />
       </div>
+      {m.grid?.geo && <SurveySource grid={m.grid} />}
       <div className="iso-list" role="group" aria-label="등치선 목록">
         {m.lines.map((l, k) => (
           <button
@@ -160,7 +164,7 @@ export function IsolineControls(props: ScienceProps<Field>) {
       return (
         <Section name="축척 막대">
           {text(['scaleBar', 'text'], '거리와 단위')}
-          {num(['scaleBar', 'width'], '막대 길이', 60, 1)}
+          {m.grid?.geo ? <SurveyScaleBar m={m} change={change} /> : num(['scaleBar', 'width'], '막대 길이', 60, 1)}
           {choose(['scaleBar', 'style'], '모양', { bar: '한 줄', split: '두 칸' })}
           {toggle(['scaleBar', 'below'], '숫자를 아래로')}
           {toggle(['scaleBar', 'hideZero'], '0 생략')}
@@ -196,6 +200,12 @@ export function IsolineControls(props: ScienceProps<Field>) {
               {num([...where, 'position', 'y'], '지점 Y', 0, -5000, 5000)}
             </>
           )}
+          <SurveyPosition
+            m={m}
+            point={g.sites[k]}
+            move={bound ? undefined : (p) => set([...where, 'position'], { x: p.x, y: p.y }, true)}
+          />
+          {choose([...where, 'symbol'], '지점 기호', { dot: '관측점', summit: '봉우리' })}
           {num([...where, 'radius'], '점 반지름', fs * 0.18, 0, 80)}
           <OffsetFields
             fields={fields}
@@ -238,6 +248,11 @@ export function IsolineControls(props: ScienceProps<Field>) {
           <Section name={i + 1 + '번 선 · ' + (j + 1) + '번 제어점'}>
             {num([...p, 'x'], '점 X', 0, -5000, 5000)}
             {num([...p, 'y'], '점 Y', 0, -5000, 5000)}
+            <SurveyPosition
+              m={m}
+              point={q.knots[j]}
+              move={(v) => set(p, { ...q.knots[j], x: v.x, y: v.y }, true)}
+            />
             <Toggle
               label="부드러운 접선"
               checked={!!current.knots[j].smooth}
@@ -264,6 +279,7 @@ export function IsolineControls(props: ScienceProps<Field>) {
             </div>
           )}
           {text([...l, 'value'], '수치')}
+          {num([...l, 'haloWidth'], '수치 흰 여백', 0, 0, 50)}
           {q.value && fraction != null && (
             <>
               {labels.length > 1 && (
@@ -385,11 +401,17 @@ export function IsolineControls(props: ScienceProps<Field>) {
         {toggle(['follow'], '기본 선 방향 맞춤', true)}
         {num(['gap'], '수치 여백', fs * 0.1, 0, 300)}
         {num(['frameWidth'], '테두리 굵기', Math.min(g.sw, fs * 0.058), 0, 50)}
-        {num(['width'], '틀 너비', 432, 1, 5000, 1)}
-        {num(['height'], '틀 높이', 266, 1, 5000, 1)}
-        <p className="science-help">
-          틀 크기는 선을 자르는 범위입니다. 전체 크기는 캔버스의 모서리를 끌어 조절하세요.
-        </p>
+        {m.grid?.geo ? (
+          <SurveySize m={m} change={change} />
+        ) : (
+          <>
+            {num(['width'], '틀 너비', 432, 1, 5000, 1)}
+            {num(['height'], '틀 높이', 266, 1, 5000, 1)}
+            <p className="science-help">
+              틀 크기는 선을 자르는 범위입니다. 전체 크기는 캔버스의 모서리를 끌어 조절하세요.
+            </p>
+          </>
+        )}
       </Section>
     </>
   )

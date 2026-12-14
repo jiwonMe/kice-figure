@@ -98,7 +98,7 @@ export function movement(doc: Document, id: string, focusPart?: string): Drag | 
   const m = node(doc, id),
     p = markPath(id)
   if (focusPart && scienceKind(m.type)) {
-    const part = scienceHandles(m, p).find((h) => h.focus === focusPart)
+    const part = scienceHandles(m, p, 1, [focusPart]).find((h) => h.focus === focusPart)
     return part?.nudge ?? part?.drag
   }
   if (m.type === 'circuit' && focusPart) {
@@ -114,6 +114,7 @@ export function gizmo(
   drawing: Drawing,
   svg: SVGSVGElement,
   z: number,
+  focused?: string[],
 ): { handles: Handle[]; boxes: Box[]; frame?: Box } {
   const base = svg.getBoundingClientRect(),
     p = markPath(id),
@@ -151,7 +152,7 @@ export function gizmo(
   if (id && m.type === 'verticalText')
     return { handles: verticalHandles(m as VerticalTextMark, p, box, ox, oy), boxes: [], frame: box }
   if (id && scienceKind(m.type)) {
-    for (const h of scienceHandles(m, p, z)) {
+    for (const h of scienceHandles(m, p, z, focused)) {
       handles.push({ ...h, x: ox + (m.x ?? 0) + h.x, y: oy + (m.y ?? 0) + h.y })
     }
     return { handles, boxes: [], frame: box }

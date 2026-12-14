@@ -382,3 +382,84 @@
     display: none;
   }
 }
+
+.ob-dialog .ob-terrain,
+.ob-dialog .ob-terrain label,
+.ob-dialog .ob-cursor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.ob-dialog .ob-terrain {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.ob-terrain svg {
+  width: 15px;
+  height: 15px;
+  color: #72bfff;
+}
+.ob-dialog .ob-terrain select {
+  min-width: 148px;
+  max-width: 100%;
+}
+.ob-terrain [role='alert'] {
+  color: #ffbb99;
+}
+.ob-dialog .ob-cursor {
+  color: var(--sub);
+  margin-top: 7px;
+  min-height: 22px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.ob-dialog .ob-cursor b {
+  background: #093e66;
+  color: #aeddff;
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.ob-dialog .ob-points {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.ob-dialog .survey-source button:not([data-slot='dialog-close']) {
+  width: 100%;
+  justify-content: flex-start;
+  height: auto;
+  min-height: 30px;
+  text-align: left;
+  white-space: normal;
+}
+.ob-dialog .ob-goto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.ob-dialog .ob-goto input {
+  width: 65px;
+  font-size: 12px;
+  height: 26px;
+  background: #ffffff0a;
+  border-radius: 5px;
+  padding: 0 7px;
+  color: var(--text);
+  text-transform: uppercase;
+}
+.ob-dialog .ob-goto input[aria-invalid='true'] {
+  outline: 1px solid #e78147;
+}
+.ob-dialog .ob-goto button:not([data-slot='dialog-close']) {
+  padding: 0 5px;
+  height: 26px;
+}
+.ob-dialog .ob-goto button:disabled {
+  display: none;
+}

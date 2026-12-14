@@ -1,0 +1,54 @@
+.survey-source,
+.survey-alt {
+  font-size: 11.5px;
+  color: var(--sub);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.survey-alt,
+.survey-source button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: flex-start;
+  background: #ffffff09;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+.survey-alt {
+  color: #acd8ff;
+}
+.survey-source button {
+  width: 100%;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  white-space: normal;
+  min-height: 30px;
+  height: auto;
+}
+.survey-source button:hover {
+  background: #ffffff13;
+}
+.survey-source svg,
+.survey-alt svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.survey-source button svg:last-child {
+  margin-left: auto;
+}
+.survey-source button[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.survey-source p {
+  margin: 7px 3px;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+  user-select: text;
+}
+.survey-source [lang='en'] {
+  font-size: 11px;
+}

@@ -499,6 +499,11 @@ export function Stage({
     if (m?.type === 'worldMap' || m?.type === 'koreaMap') return mapPreview(svg, id, m as MapMark)
   }, [svg, doc, id])
   useLayoutEffect(() => () => liveMap?.clear(), [liveMap])
+  // Large elevation sheets can have thousands of knots. Only materialize
+  // tangent controls for the curve(s) with an active sub-selection.
+  const contourKeys = node(doc, id)?.type === 'isolineMap'
+    ? (t.parts.length ? t.parts.map(p => p.focus) : [focusPart ?? '']).join('|')
+    : undefined
   useLayoutEffect(() => {
     if (mapDraft) liveMap?.show(node(mapDraft.doc, id) as MapMark, mapDraft.moveOnly)
     else liveMap?.clear()
@@ -508,12 +513,12 @@ export function Stage({
           t.bounds.current = layerBounds(doc, svg, z)
           if (id || bulk) t.readBounds(t.bounds.current)
         }
-        show(bulk ? { handles: [], boxes: [] } : gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z))
+        show(bulk ? { handles: [], boxes: [] } : gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z, contourKeys?.split('|')))
       })
     measure()
     document.fonts.addEventListener('loadingdone', measure)
     return () => document.fonts.removeEventListener('loadingdone', measure)
-  }, [doc, id, drawing, svg, z, liveMap, mapDraft, bulk, t.bounds])
+  }, [doc, id, drawing, svg, z, liveMap, mapDraft, bulk, t.bounds, contourKeys])
   useEffect(() => {
     const wheel = (e: WheelEvent) => {
       if ((e.target as Element).closest('.plot-ink[data-paste]')) return

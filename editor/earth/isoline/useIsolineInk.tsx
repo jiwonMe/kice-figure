@@ -3,7 +3,9 @@ import { Check, CircleDashed, Circle, CopyPlus, MapPin, Plus, Spline, Type, Undo
 import type { DiagramPoint as Point } from '../../../src/graphics/diagram-types'
 import { simplifyStroke } from '../../../src/drawing/free-drawing'
 import type { IsolineMapMark as Field } from '../../../src/earth/isoline/types'
-import { fieldLayout, fieldLine } from '../../../src/earth/isoline/layout'
+import { fieldLayout } from './cachedLayout'
+import { positionDescription } from './SurveyPosition'
+import { fieldLine } from '../../../src/earth/isoline/layout'
 import { addStudyArea } from '../../../src/earth/isoline/areas'
 import { contourRing } from '../../../src/earth/isoline/presets'
 import {
@@ -193,7 +195,7 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
     const valid = near && near.distance * z < (mode === 'site' ? 10 : 18) && !(mode === 'site' && e.altKey)
     if (!valid || !near) {
       return mode === 'site'
-        ? { point: p, text: '자유 지점', edit: () => addContourSite(m, p) }
+        ? { point: p, text: positionDescription(m, p) ?? '자유 지점', edit: () => addContourSite(m, p) }
         : { point: p, text: '가까운 선을 선택하세요' }
     }
     const { iLine: i, at: f } = near,
@@ -204,7 +206,7 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
       return {
         point,
         linked: i,
-        text: name + '에 연결',
+        text: name + '에 연결' + (m.grid?.geo ? ' · ' + positionDescription(m, point) : ''),
         edit: () => addContourSite(m, siteLocation(g, p, Infinity)),
       }
     if (mode === 'label') return { point, linked: i, text: name + ' 수치', edit: () => addContourValue(m, i, f) }

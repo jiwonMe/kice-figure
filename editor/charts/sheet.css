@@ -201,3 +201,25 @@
   font-size: 13px;
   padding: 2px 9px;
 }
+
+/* Reserved spacer rows and columns keep scroll offsets stable when a large
+   rectangular sheet changes its visible cells. */
+.sheet .sheet-window {
+  overflow-anchor: none;
+  scroll-padding-left: 40px;
+}
+.sheet .sheet-window table {
+  table-layout: fixed;
+}
+.sheet .sheet-window :is(td, th).sheet-spacer {
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  height: 0;
+  position: static;
+  pointer-events: none;
+  box-shadow: none;
+}
+.sheet .sheet-window tbody th {
+  height: 31px;
+}

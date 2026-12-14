@@ -380,6 +380,146 @@ export default {
     await page.getByRole("button", {name: "데이터", exact: true}).first().click();
     await page.getByRole("grid", {name: "등치선 자료"}).waitFor();
   },
+  async isoTerrain(a) {
+    const {page, wait, shot, last} = a;
+    const {btn, m} = await setup(a);
+    await btn("관측값으로 등치선 만들기").click();
+    const panel = page.locator(".ob-dialog");
+    const load = panel.getByLabel("실제 지형 불러오기");
+    await load.selectOption({label: "양구 · 해안분지"});
+    const virtual = panel.locator(".sheet-window");
+    await virtual.locator('table[aria-rowcount="147"]').waitFor();
+    assert((await virtual.locator("[data-cell]").count()) < 500);
+    await panel.locator(".survey-source button").click();
+    await panel.getByText(/produced using Copernicus/).waitFor();
+    await panel.locator(".survey-source button").click();
+    await wait(600);
+    await shot("iso-survey");
+    const address = panel.getByRole("textbox", {name: "셀로 이동"});
+    await address.fill("GD147");
+    assert.equal(await address.getAttribute("aria-invalid"), "true");
+    await address.fill("gc146");
+    await address.press("Enter");
+    await virtual.locator('[data-cell="GC146"]:focus').waitFor();
+    await page.keyboard.press("ArrowLeft");
+    await virtual.locator('[data-cell="GB146"]:focus').waitFor();
+    await page.keyboard.press("Shift+ArrowUp");
+    assert.equal(await virtual.locator('td[aria-selected="true"]').count(), 2);
+    await wait(180);
+    const preview = panel.locator(".ob-points");
+    const b = await preview.boundingBox();
+    await page.mouse.move(b.x + 0.634 * b.width, b.y + 0.601 * b.height);
+    const key = await panel.locator(".ob-cursor b").innerText();
+    assert(/^[A-Z]{2}\d\d$/.test(key));
+    await page.mouse.click(b.x + 0.634 * b.width, b.y + 0.601 * b.height);
+    const input = virtual.locator('[data-cell="' + key + '"]:focus');
+    await input.waitFor();
+    await wait();
+    await shot("iso-survey-jump");
+    assert(
+      await input.evaluate((el) => {
+        const rect = el.getBoundingClientRect(),
+          clip = el.closest(".sheet-window").getBoundingClientRect();
+        return (
+          rect.left >= clip.left &&
+          rect.right <= clip.right + 1 &&
+          rect.top >= clip.top &&
+          rect.bottom <= clip.bottom + 1
+        );
+      }),
+    );
+    const prior = Number(await input.inputValue());
+    await input.fill(String(prior + 1));
+    await input.press("Tab");
+    assert.notEqual(await virtual.locator("input:focus").getAttribute("data-cell"), key);
+    await wait(400);
+    await panel.getByRole("button", {name: "등치선 적용"}).click();
+    await panel.waitFor({state: "hidden"});
+    await wait(460);
+    await shot("iso-survey-applied");
+    const field = await last();
+    assert.equal(field.grid.values.length, 146);
+    assert.match(field.name, /해안분지/);
+    const [, letters, row] = key.match(/^([A-Z]+)(\d+)$/);
+    const col = [...letters].reduce((s, c) => s * 26 + c.charCodeAt(0) - 64, 0);
+    assert.equal(field.grid.values[Number(row) - 1][col - 1], prior + 1);
+    assert(field.lines.length > 10 && field.lines.every((l) => l.gridLevel !== undefined));
+    assert.equal(field.areas, undefined);
+    assert.equal(field.grid.generate, undefined);
+    assert.equal(field.scaleBar.text, "1 km");
+    assert(Math.abs(field.width + 2 * field.x - (m.width + 2 * m.x)) < 0.02);
+    assert(Math.abs(field.height + 2 * field.y - (m.height + 2 * m.y)) < 0.02);
+    await btn("관측값으로 등치선 만들기").click();
+    await load.selectOption({label: "제주 · 산굼부리"});
+    await panel.getByText(/적용하면 이 지도의/).waitFor();
+    await panel.getByRole("button", {name: "되돌리기"}).click();
+    await virtual.locator('table[aria-rowcount="147"]').waitFor();
+    await panel.getByRole("button", {name: "취소"}).click();
+    assert.deepEqual((await last()).grid, field.grid);
+    await page.keyboard.press("Control+z");
+    await wait(370);
+    assert.equal((await last()).lines.length, 0);
+  },
+  async isoGeo(a) {
+    const {page, get, wait, h, shot, drag} = a;
+    await page.goto("http://figure.test/?figure=2023-JUN-hangukji-Q16-F01");
+    await page.getByRole("group", {name: "등치선 도구"}).waitFor();
+    await wait(230);
+    const before = await get();
+    assert(before.lines.length && before.grid.geo);
+    await shot("iso-geo-raw");
+    await drag(h("A 비교 구역 이름표"), 22, -20);
+    const x = page.getByRole("spinbutton", {name: "경도", exact: true});
+    await x.waitFor();
+    assert.match(await page.locator(".survey-alt").first().textContent(), /표고 약/);
+    const lon = before.grid.geo.west + 0.44 * (before.grid.geo.east - before.grid.geo.west);
+    await x.fill(lon.toFixed(6));
+    await x.press("Enter");
+    await wait(400);
+    await shot("iso-geo-moved");
+    const after = await get();
+    assert(Math.abs(after.areas[0].x / after.width - 0.44) < 0.001);
+    assert.notEqual(after.areas[0].label.dx, before.areas[0].label.dx);
+    assert.deepEqual(after.areas[2], before.areas[2]);
+    assert.deepEqual(after.lines, before.lines);
+    await page.goto("http://figure.test/?figure=2027-SEP-hangukji-Q12-F01");
+    await page.getByRole("group", {name: "등치선 도구"}).waitFor();
+    await wait(180);
+    await shot("iso-geo-jeju");
+    const first = await get();
+    assert.equal(first.grid.values.length, 81);
+    const paper = await page.locator(".drawing > svg").boundingBox();
+    await page.mouse.click(paper.x + paper.width * 0.76, paper.y + paper.height * 0.51);
+    await page.getByRole("button", {name: "성인봉 관측점"}).waitFor();
+    assert((await page.locator("path.iso-site").count()) > 0);
+    await shot("iso-geo-summit");
+  },
+  async isoSurveySize(a) {
+    const {page, get, wait, h, drag, shot} = a;
+    await page.goto("http://figure.test/?figure=2023-JUN-hangukji-Q16-F01");
+    await page.getByRole("group", {name: "등치선 도구"}).waitFor();
+    const before = await get();
+    const width = page.getByRole("spinbutton", {name: "지도 너비", exact: true});
+    await width.fill(String(before.width * 0.9));
+    await width.press("Enter");
+    await wait(350);
+    const resized = await get();
+    assert(Math.abs(resized.height / before.height - 0.9) < 0.0001);
+    assert(Math.abs(resized.scaleBar.width / before.scaleBar.width - 0.9) < 0.0001);
+    assert.deepEqual(resized.grid.values, before.grid.values);
+    await page.getByRole("button", {name: "축척", exact: true}).click();
+    const metres = page.getByRole("spinbutton", {name: "실제 거리 (m)", exact: true});
+    await metres.fill("500");
+    await metres.press("Enter");
+    await wait(300);
+    assert.equal((await get()).scaleBar.text, "500 m");
+    await page.keyboard.down("Shift");
+    await drag(h("축척 막대 길이"), -46, 0);
+    await page.keyboard.up("Shift");
+    await shot("iso-survey-size");
+    const scale = (await get()).scaleBar;
+    assert(/^(250|200|100) m$/.test(scale.text), scale.text);
+  },
   async isoEarth(a) {
     const {page, wait, get, drag, h, shot} = a;
     await page.goto("http://figure.test/?figure=2026-JUN-earth2-Q09-F01");

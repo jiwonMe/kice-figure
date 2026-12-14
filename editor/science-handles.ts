@@ -465,8 +465,8 @@ function vesselHandles(m:VesselSystemMark,base:Path):Handle[]{
   return [...bodies,...grips]
 }
 
-export function scienceHandles(mark:RecordNode, base:Path, z=1):Handle[]{
-  const parts=mark.type==='isolineMap'?isolineHandles(mark as IsolineMapMark,base,z):objectHandles(mark,base)
+export function scienceHandles(mark:RecordNode, base:Path, z=1, focused?:string[]):Handle[]{
+  const parts=mark.type==='isolineMap'?isolineHandles(mark as IsolineMapMark,base,z,focused):objectHandles(mark,base)
   if(!scienceKind(mark.type)||!mark.annotations?.length)return parts
   const {items,ends}=annotationHandles(mark as ScienceMark,base)
   return [...items,...parts,...ends]

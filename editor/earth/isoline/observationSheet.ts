@@ -49,6 +49,7 @@ export const samples: Record<string, ObservationGrid> = {
 }
 
 export type Draft = {
+  survey?: Pick<ObservationGrid, 'geo' | 'minSpan' | 'tolerance' | 'majorWeight' | 'hatchLength' | 'hatchSpacing'>
   rows: string[][]
   raw?: string
   step: string
@@ -59,14 +60,15 @@ export type Draft = {
   hollows: boolean
   labels: NonNullable<ObservationGrid['labels']>
 }
-export const maxCells = 4096
+export const maxCells = 65536
 export const asText = (rows: string[][]) => rows.map((row) => row.join('\t')).join('\n')
 export const asRows = (values: number[][]) => values.map((r) => r.map(String))
 export function loadSheet(grid: ObservationGrid): Draft {
   const rows = asRows(grid.values)
+  const { geo, minSpan, tolerance, majorWeight, hatchLength, hatchSpacing } = grid
   return {
+    survey: { geo, minSpan, tolerance, majorWeight, hatchLength, hatchSpacing },
     rows,
-    raw: rows.length * rows[0].length > maxCells ? asText(rows) : undefined,
     step: String(grid.step),
     start: String(grid.start ?? ''),
     majorEvery: String(grid.majorEvery ?? 5),
@@ -90,6 +92,7 @@ export function parseSheet(draft: Draft): ObservationGrid {
           }),
         )
   return {
+    ...draft.survey,
     values,
     step: observationNumber(step),
     majorEvery: observationNumber(majorEvery),
@@ -108,7 +111,7 @@ export function observationSheet(matrix: string[][]): Sheet {
     w = matrix[0].length
   const change = (rows: string[][]): ReturnType<Sheet['write']> => [[['rows'], rows]]
   const resize = (rows: number, cols: number) => {
-    if (rows * cols > maxCells) throw Error('큰 표는 텍스트를 선택해 한 번에 붙여 넣으세요.')
+    if (rows * cols > maxCells) throw Error('관측표는 65,536칸까지 사용할 수 있습니다.')
     return Array.from({ length: rows }, (_, i) => Array.from({ length: cols }, (_, j) => matrix[i]?.[j] ?? ''))
   }
   return {

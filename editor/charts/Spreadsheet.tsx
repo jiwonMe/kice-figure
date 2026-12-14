@@ -10,6 +10,7 @@ import {
   type Sheet,
 } from '../../src/workspace/sheet'
 import type { Update } from '../model'
+import { useSheetWindow } from './useSheetWindow'
 import './sheet.css'
 
 type Props = { sheet: Sheet; update: Update; title: string }
@@ -51,11 +52,14 @@ export function Grid({
   title,
   minColumns = 1,
   maxCells = Infinity,
-}: Props & { minColumns?: number; maxCells?: number }) {
+  windowed = false,
+  jump,
+}: Props & { minColumns?: number; maxCells?: number; windowed?: boolean; jump?: Point }) {
   const { rows, headers } = sheet
   const root = useRef<HTMLDivElement>(null)
   const [anchor, start] = useState(origin),
     [focus, end] = useState(origin)
+  const viewport = useSheetWindow(rows.length, headers.length, anchor, jump, windowed)
   const [error, report] = useState('')
   const drag = useRef(false),
     editing = useRef(false)
@@ -78,6 +82,20 @@ export function Grid({
   }
   function go(p: Point, extend = false) {
     const target = root.current?.querySelector<HTMLInputElement>(`[data-cell="${address(p.row, p.col)}"]`)
+    if (!target && viewport.live) {
+      if (extend) end(p)
+      else {
+        root.current?.querySelector<HTMLInputElement>('input:focus')?.blur()
+        select(p)
+        requestAnimationFrame(() => {
+          const input = root.current?.querySelector<HTMLInputElement>(`[data-cell="${address(p.row, p.col)}"]`)
+          input?.focus({ preventScroll: true })
+          input?.select()
+        })
+      }
+      viewport.reveal(p)
+      return
+    }
     if (!target) return
     if (extend) {
       end(p)
@@ -206,16 +224,34 @@ export function Grid({
         )
       }}
     >
-      <div className="sheet-scroll">
-        <table aria-label={title} role="grid">
+      <div ref={viewport.scroll} className={'sheet-scroll' + (viewport.live ? ' sheet-window' : '')}>
+        <table
+          aria-label={title}
+          role="grid"
+          aria-rowcount={viewport.live ? rows.length + 1 : undefined}
+          aria-colcount={viewport.live ? headers.length + 1 : undefined}
+          style={viewport.live ? { width: viewport.header + viewport.dx * headers.length } : undefined}
+        >
+          {viewport.live && (
+            <colgroup>
+              <col style={{ width: viewport.header }} />
+              {viewport.across.map(({ start, skip }) => (
+                <col key={start} style={{ width: (skip ?? 1) * viewport.dx }} />
+              ))}
+            </colgroup>
+          )}
           <thead>
             <tr>
               <th aria-label="행 번호">#</th>
-              {headers.map((h, i) => (
-                <th key={i} title={h} className={i >= lo.col && i <= hi.col ? 'in-range' : ''}>
-                  {h}
-                </th>
-              ))}
+              {viewport.across.map(({ start: i, skip }) =>
+                skip ? (
+                  <th key={'gap' + i} className="sheet-spacer" aria-hidden />
+                ) : (
+                  <th key={i} title={headers[i]} className={i >= lo.col && i <= hi.col ? 'in-range' : ''}>
+                    {headers[i]}
+                  </th>
+                ),
+              )}
             </tr>
           </thead>
           <tbody>
@@ -228,69 +264,78 @@ export function Grid({
                 </td>
               </tr>
             )}
-            {rows.map((cells, row) => (
-              <tr key={row}>
-                <th className={row >= lo.row && row <= hi.row ? 'in-range' : ''}>{row + 1}</th>
-                {cells.map((cell, col) => {
-                  if (!cell) return null
-                  const p = { row, col },
-                    pos = address(row, col),
-                    value = display(cell.value)
-                  return (
-                    <td
-                      key={col}
-                      rowSpan={cell.rowSpan}
-                      colSpan={cell.colSpan}
-                      aria-selected={selected(p)}
-                      onMouseEnter={(e) => {
-                        if (drag.current && e.buttons === 1) end(p)
-                      }}
-                    >
-                      <input
-                        data-cell={pos}
-                        aria-label={pos + ' ' + headers[col]}
-                        title={cell.locked ? '복합 값 · 세부 설정에서 편집' : value}
-                        className={typeof cell.value === 'number' ? 'numeric' : ''}
-                        readOnly={cell.locked}
-                        value={draft?.pos === pos ? draft.text : value}
-                        onFocus={(e) => {
-                          select(p)
-                          e.target.select()
+            {viewport.down.map(({ start: row, skip }) =>
+              skip ? (
+                <tr key={'gap' + row} aria-hidden style={{ height: skip * viewport.dy }}>
+                  <td className="sheet-spacer" colSpan={viewport.across.length + 1} />
+                </tr>
+              ) : (
+                <tr key={row} aria-rowindex={viewport.live ? row + 2 : undefined}>
+                  <th className={row >= lo.row && row <= hi.row ? 'in-range' : ''}>{row + 1}</th>
+                  {viewport.across.map(({ start: col, skip }) => {
+                    if (skip) return <td aria-hidden key={'gap' + col} className="sheet-spacer" />
+                    const cell = rows[row][col]
+                    if (!cell) return null
+                    const p = { row, col },
+                      pos = address(row, col),
+                      value = display(cell.value)
+                    return (
+                      <td
+                        key={col}
+                        aria-colindex={viewport.live ? col + 2 : undefined}
+                        rowSpan={cell.rowSpan}
+                        colSpan={cell.colSpan}
+                        aria-selected={selected(p)}
+                        onMouseEnter={(e) => {
+                          if (drag.current && e.buttons === 1) end(p)
                         }}
-                        onMouseDown={(e) => {
-                          if (e.shiftKey && root.current?.contains(document.activeElement)) {
-                            e.preventDefault()
-                            end(p)
-                            return
-                          }
-                          if (e.currentTarget !== document.activeElement || range) {
-                            e.preventDefault()
-                            go(p)
-                            drag.current = true
-                          } else {
+                      >
+                        <input
+                          data-cell={pos}
+                          aria-label={pos + ' ' + headers[col]}
+                          title={cell.locked ? '복합 값 · 세부 설정에서 편집' : value}
+                          className={typeof cell.value === 'number' ? 'numeric' : ''}
+                          readOnly={cell.locked}
+                          value={draft?.pos === pos ? draft.text : value}
+                          onFocus={(e) => {
+                            select(p)
+                            e.target.select()
+                          }}
+                          onMouseDown={(e) => {
+                            if (e.shiftKey && root.current?.contains(document.activeElement)) {
+                              e.preventDefault()
+                              end(p)
+                              return
+                            }
+                            if (e.currentTarget !== document.activeElement || range) {
+                              e.preventDefault()
+                              go(p)
+                              drag.current = true
+                            } else {
+                              editing.current = true
+                              drag.current = false
+                            }
+                          }}
+                          onChange={(e) => {
+                            edit({ pos, text: e.target.value })
                             editing.current = true
+                            if (range) {
+                              start(p)
+                              end(p)
+                            }
+                          }}
+                          onBlur={() => {
                             drag.current = false
-                          }
-                        }}
-                        onChange={(e) => {
-                          edit({ pos, text: e.target.value })
-                          editing.current = true
-                          if (range) {
-                            start(p)
-                            end(p)
-                          }
-                        }}
-                        onBlur={() => {
-                          drag.current = false
-                          commit(p)
-                        }}
-                        onKeyDown={(e) => key(e, p)}
-                      />
-                    </td>
-                  )
-                })}
-              </tr>
-            ))}
+                            commit(p)
+                          }}
+                          onKeyDown={(e) => key(e, p)}
+                        />
+                      </td>
+                    )
+                  })}
+                </tr>
+              ),
+            )}
           </tbody>
         </table>
       </div>

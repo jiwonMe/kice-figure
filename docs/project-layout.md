@@ -21,6 +21,7 @@
 | AI 검색·편집·검증 | [생성 루프](../src/assistant/engine.ts) | [브라우저 연결과 UI](../editor/ai), [로컬 ChatGPT 연결](../scripts/chatgpt), [사용법](assistant.md) |
 | 제품 지표와 통계 제외 | [전송 정책](../src/workspace/product-events.ts) | [브라우저 집계](../editor/workspace/analytics.ts), [지표 읽기](analytics.md) |
 | 등치선·지형도 | [선·지점·빗금·축척](../src/earth/isoline) · [곡선 길이와 수치 배치](../src/graphics/curve-ruler.ts) | [캔버스 조작과 속성](../editor/earth/isoline) · [그리기 예시](isolines.md) |
+| 한국지리 표고 | [원자료·추출·재생성](../scripts/maps/terrain/README.md) · [관측표 좌표 변환](../src/earth/isoline/survey.ts) | [지역 선택](../editor/earth/isoline/ReliefLibrary.tsx) · [축척과 위치 검사](../test/earth/isoline-survey.test.ts) |
 | 퇴적층과 지표 | [블록 단면](../src/earth/sediment-block-geometry.ts) · [시료 투영](../src/earth/sediment-surface-geometry.ts) · [명암 등고선](../src/earth/sediment-relief.ts) | [지구과학 편집](../editor/earth) · [사용법](earth.md) · [검사](../test/earth) |
 | 기출 검색과 목차 | [과목별 기출](../examples/README.md) · [지도 모음](../examples/catalog/social/maps.md) | [원본 목록 읽기](../scripts/references/inventory.ts) · [목차 생성기](../scripts/references/catalog.ts) · [기출 열기](../editor/assets/library-data.ts) |
 | 원본 대조와 커버리지 | [기출 검사](../scripts/check-references.ts) | [수학](../scripts/math-references.ts), [과학탐구](../scripts/science-references.ts), [사회탐구](../scripts/social-references.ts), [회로](../scripts/circuit-references.ts) |

@@ -115,7 +115,7 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection) {
       try {
         if (m.type === 'circuit') focusBoxes = fromWire(svg, frame, picks)
         else {
-          const all = gizmo(doc, id, drawing, svg, 1).handles
+          const all = gizmo(doc, id, drawing, svg, 1, picks.map(p => p.focus)).handles
           handles = resolveParts(all, picks)
           focusBoxes = handles.map((h) => {
             const group = all.filter((s) => s.focus === h.focus)

@@ -11,6 +11,7 @@ import {
 import { isolinePart, removeIsolinePart } from '../../../src/earth/isoline/edit'
 import { controls, type ScienceProps } from '../../properties/ScienceFields'
 import { Section, Numeric } from '../../properties/PropertyControls'
+import { SurveyPosition } from './SurveyPosition'
 import { Toggle } from '../../properties/DialFields'
 
 export function AreaList({ mark: m, focusPart, selectPart }: ScienceProps<Field>) {
@@ -93,6 +94,7 @@ export function StudyAreaControls(props: ScienceProps<Field>) {
           ))}
         {num([...p, 'x'], '구역 중심 X', 0, -5000, 5000)}
         {num([...p, 'y'], '구역 중심 Y', 0, -5000, 5000)}
+        <SurveyPosition m={m} point={a} move={(v) => set(p, { ...a, x: v.x, y: v.y }, true)} />
         <div className="science-row">
           <button
             onClick={() => {

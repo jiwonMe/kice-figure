@@ -66,7 +66,7 @@ export function resolveParts(handles: Handle[], parts: PartPick[]) {
 export function partHandles(doc: Document, state: Selection) {
   const mark = node(doc, state.id)
   return state.focusPart && scienceKind(mark?.type)
-    ? resolveParts(scienceHandles(mark, markPath(state.id)), partIds(state))
+    ? resolveParts(scienceHandles(mark, markPath(state.id), 1, partIds(state).map(p => p.focus)), partIds(state))
     : []
 }
 export function gripBox(h: Handle): LayerBox {

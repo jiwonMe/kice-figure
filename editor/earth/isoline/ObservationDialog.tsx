@@ -1,5 +1,13 @@
 import { useMemo, useRef, useState } from 'react'
-import { AlertCircle, Check, ClipboardPaste, RotateCcw, Table2, TableProperties } from 'lucide-react'
+import {
+  CornerDownLeft,
+  AlertCircle,
+  Check,
+  ClipboardPaste,
+  RotateCcw,
+  Table2,
+  TableProperties,
+} from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../../components/ui/dialog'
 import { Grid } from '../../charts/Spreadsheet'
 import type { Document } from '../../model'
@@ -17,6 +25,9 @@ import {
   type Draft,
 } from './observationSheet'
 import { ObservationPreview } from './ObservationPreview'
+import { ReliefLibrary } from './ReliefLibrary'
+import { SurveySource } from './SurveyPosition'
+import { readAddress, type Point } from '../../../src/workspace/sheet'
 import './observation.css'
 
 type Props = { m: Field; typography?: Document['typography']; save: (edit: FieldEdit) => void }
@@ -45,10 +56,67 @@ export function ObservationButton({ compact, ...props }: Props & { compact?: boo
   )
 }
 
+/** Direct access for long matrices, including cells outside the rendered window. */
+function GoToCell({ rows, jump }: { rows: string[][]; jump: (p: Point) => void }) {
+  const [key, type] = useState('')
+  const pos = readAddress(key)
+  const valid = pos && rows[pos.row]?.[pos.col] != null
+  function open() {
+    if (valid) {
+      type('')
+      jump(pos)
+    }
+  }
+  return (
+    <label className="ob-goto">
+      셀로 이동
+      <input
+        aria-label="셀로 이동"
+        placeholder="A1"
+        value={key}
+        autoComplete="off"
+        maxLength={12}
+        spellCheck={false}
+        aria-invalid={!!key && !valid}
+        title={key && !valid ? '표 안의 셀 주소를 입력하세요' : '셀 주소를 쓰고 Enter'}
+        onChange={(e) => type(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+            e.preventDefault()
+            e.stopPropagation()
+            open()
+          } else if (e.key === 'Escape' && key) {
+            e.preventDefault()
+            e.stopPropagation()
+            type('')
+          }
+        }}
+      />
+      <button title="해당 셀 선택" aria-label="해당 셀 선택" disabled={!valid} onClick={open}>
+        <CornerDownLeft />
+      </button>
+    </label>
+  )
+}
+
 function ObservationDialog({ m, typography, save, close }: Props & Close) {
   const [sheet, set] = useState<Draft>(() => loadSheet(m.grid ?? samples.기온))
   const [mode, choose] = useState<GridMode>('revise')
   const [active, focus] = useState<string>()
+  const [jump, go] = useState<Point>()
+  const [loading, wait] = useState(false)
+  const [relief, pick] = useState<{ next: Field; id: string }>()
+  const [revision, revise] = useState(0)
+  const table = useMemo(() => observationSheet(sheet.rows), [sheet.rows])
+  function replace(draft: Draft, load?: { next: Field; id: string }) {
+    focus(undefined)
+    go(undefined)
+    wait(false)
+    pick(load)
+    revise((n) => n + 1)
+    choose('revise')
+    set(draft)
+  }
   const apply = useRef<HTMLButtonElement>(null)
   const raw = sheet.raw
   const changed = m.lines.filter((q) => q.gridLevel != null).length
@@ -57,17 +125,17 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
     try {
       const grid = parseSheet(sheet)
       size = gridRange(grid.values)
-      return { result: applyGrid(m, grid, mode), size }
+      return { result: applyGrid(relief?.next ?? m, grid, mode), size }
     } catch (e) {
       return { size, error: e instanceof Error ? e.message : '표를 확인하세요.' }
     }
-  }, [sheet, mode, m])
+  }, [sheet, mode, m, relief])
   const { result, size } = preview
   const patch = (next: Partial<Draft>) => set((old) => ({ ...old, ...next }))
   function finish() {
     if (!result) return
     close()
-    save({ next: result.next, key: isoLine(result.kept) })
+    save({ next: result.next, key: result.next.grid?.geo ? '' : isoLine(result.kept) })
   }
   const num = (key: 'step' | 'start' | 'majorEvery', title: string, min?: number) => (
     <label>
@@ -118,7 +186,7 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
             관측값으로 등치선 만들기
           </DialogTitle>
           <DialogDescription>
-            왼쪽 위가 A1입니다. 행은 아래로, 열은 오른쪽으로 같은 간격으로 배치합니다.
+            왼쪽 위가 A1입니다. 미리보기에서 위치를 누르면 해당 셀로 이동합니다.
           </DialogDescription>
         </div>
         <div className="ob-content">
@@ -131,7 +199,7 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
                   onClick={() => {
                     if (matrix) patch({ raw: undefined, rows: asRows(matrix) })
                   }}
-                  title={big ? '큰 자료는 텍스트로 편집하세요' : '개별 셀과 범위 편집'}
+                  title={big ? '관측표는 65,536칸까지 사용할 수 있습니다' : '개별 셀과 범위 편집'}
                 >
                   <Table2 />표
                 </button>
@@ -149,12 +217,19 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
               <div className="ob-sample" role="group" aria-label="예시 자료">
                 예시
                 {Object.keys(samples).map((name) => (
-                  <button onClick={() => set(loadSheet(samples[name]))} key={name}>
+                  <button onClick={() => replace(loadSheet(samples[name]))} key={name}>
                     {name}
                   </button>
                 ))}
               </div>
             </div>
+            <ReliefLibrary
+              loading={wait}
+              key={revision}
+              m={m}
+              selected={relief?.id}
+              choose={(next, id) => replace(loadSheet(next.grid!), { next, id })}
+            />
             {raw != null ? (
               <div className="ob-raw">
                 <textarea
@@ -172,7 +247,10 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
               <div onFocus={(e) => focus(e.target.dataset.cell)} onBlur={() => focus(undefined)}>
                 <Grid
                   title="관측값 표"
-                  sheet={observationSheet(sheet.rows)}
+                  windowed
+                  key={revision}
+                  jump={jump}
+                  sheet={table}
                   minColumns={2}
                   maxCells={maxCells}
                   update={(changes) => {
@@ -187,11 +265,11 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
                   ? size.rows + '행 × ' + size.cols + '열  ·  ' + size.min + ' ~ ' + size.max + sheet.unit
                   : '관측값'}
               </span>
+              {raw == null && <GoToCell key={revision} rows={sheet.rows} jump={go} />}
               <button
                 title="편집을 시작했을 때의 표와 설정으로 돌아갑니다"
                 onClick={() => {
-                  set(loadSheet(m.grid ?? samples.기온))
-                  choose('revise')
+                  replace(loadSheet(m.grid ?? samples.기온))
                 }}
               >
                 <RotateCcw />
@@ -220,6 +298,7 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
                     value={sheet.labels}
                     onChange={(e) => patch({ labels: e.target.value as Draft['labels'] })}
                   >
+                    {sheet.survey?.geo?.tags?.length ? <option value="tags">기출 위치</option> : null}
                     <option value="auto">여백에 맞춰</option>
                     <option value="major">굵은 선만</option>
                     <option value="none">표시 안 함</option>
@@ -250,6 +329,10 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
                 m={result.next}
                 count={result.curves.length}
                 active={active}
+                jump={(p) => {
+                  if (raw != null && matrix) patch({ raw: undefined, rows: asRows(matrix) })
+                  go(p)
+                }}
                 typography={typography}
               />
             ) : (
@@ -258,33 +341,50 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
                 {preview.error}
               </div>
             )}
-            {m.lines.length > 0 && (
+            {sheet.survey?.geo && <SurveySource grid={sheet.survey} />}
+            {relief &&
+            (m.lines.length ||
+              m.stations?.length ||
+              m.areas?.length ||
+              m.north ||
+              m.scaleBar ||
+              m.annotations?.length) ? (
               <div className="ob-route">
-                <label>
-                  기존 선 처리
-                  <select value={mode} onChange={(e) => choose(e.target.value as GridMode)}>
-                    <option value="revise">{changed ? '표에서 만든 선만 갱신' : '직접 그린 선 유지'}</option>
-                    {changed > 0 && <option value="add">모든 선을 유지하고 추가</option>}
-                    <option value="replace">모든 선 교체</option>
-                  </select>
-                </label>
-                <small data-warning={mode === 'replace'}>
-                  {mode === 'replace'
-                    ? m.lines.length + '개 선을 모두 교체합니다. 지점과 지도 표시는 유지됩니다.'
-                    : changed && mode === 'revise'
-                      ? '표에서 만든 ' +
-                        changed +
-                        '개 선은 이후 편집한 모양까지 다시 그립니다. 직접 그린 선은 유지합니다.'
-                      : '기존 ' + m.lines.length + '개 선과 관측점을 그대로 둡니다.'}
+                <small data-warning="true">
+                  적용하면 이 지도의 선, 지점, 구역과 주석이 선택한 지형과 축척으로 교체됩니다. 다른 레이어는
+                  유지됩니다.
                 </small>
               </div>
+            ) : (
+              !relief &&
+              m.lines.length > 0 && (
+                <div className="ob-route">
+                  <label>
+                    기존 선 처리
+                    <select value={mode} onChange={(e) => choose(e.target.value as GridMode)}>
+                      <option value="revise">{changed ? '표에서 만든 선만 갱신' : '직접 그린 선 유지'}</option>
+                      {changed > 0 && <option value="add">모든 선을 유지하고 추가</option>}
+                      <option value="replace">모든 선 교체</option>
+                    </select>
+                  </label>
+                  <small data-warning={mode === 'replace'}>
+                    {mode === 'replace'
+                      ? m.lines.length + '개 선을 모두 교체합니다. 지점과 지도 표시는 유지됩니다.'
+                      : changed && mode === 'revise'
+                        ? '표에서 만든 ' +
+                          changed +
+                          '개 선은 이후 편집한 모양까지 다시 그립니다. 직접 그린 선은 유지합니다.'
+                        : '기존 ' + m.lines.length + '개 선과 관측점을 그대로 둡니다.'}
+                  </small>
+                </div>
+              )
             )}
           </div>
         </div>
         <div className="ob-footer">
           <span>⌘ / Ctrl + Enter로 적용</span>
           <button onClick={close}>취소</button>
-          <button className="ob-primary" ref={apply} disabled={!result} onClick={finish}>
+          <button className="ob-primary" ref={apply} disabled={!result || loading} onClick={finish}>
             <Check />
             등치선 적용
           </button>

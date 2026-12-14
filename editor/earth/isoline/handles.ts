@@ -1,6 +1,9 @@
 import type { IsolineMapMark as Field } from '../../../src/earth/isoline/types'
-import { fieldLayout, labelsOf } from '../../../src/earth/isoline/layout'
+import { fieldLayout } from './cachedLayout'
+import { positionDescription } from './SurveyPosition'
+import { labelsOf } from '../../../src/earth/isoline/layout'
 import { areaHandles } from './area-handles'
+import { mapDistance } from '../../../src/earth/isoline/survey'
 import { barLayout } from '../../../src/earth/isoline/keys'
 import {
   isoLine,
@@ -51,8 +54,10 @@ const dial = (
   keepSelection: true,
   visual: { kind: 'isoDial', part, d, angle, x: p.x, y: p.y, tip, value },
 })
-export function isolineHandles(m: Field, base: Path, z = 1): Handle[] {
+export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]): Handle[] {
   const g = fieldLayout(m)
+  const details = focused && (focused.length > 1 && focused.every((f) => f.startsWith('iso:')) ? [] : focused)
+  const active = details && new Set(details.map((f) => /^iso(?:Node)?:(\d+)/.exec(f)?.[1]))
   const traces: Handle[] = [],
     labels: Handle[] = [],
     nodes: Handle[] = [],
@@ -95,23 +100,25 @@ export function isolineHandles(m: Field, base: Path, z = 1): Handle[] {
       move,
     )
     traces.push(trace)
-    const c = curveHandles(knots, [...base, ...where], 'isoNode:' + i, name, { parent: focus })
-    // Keep inferred controls adaptive until the author pulls a tangent.
-    for (const [j, h] of c.knots.entries()) {
-      h.drag = (u, v, shift) => {
-        const k = q.knots[j],
-          { x, y } = constrained(u, v, shift)
-        return write([...where, j], { ...k, x: round(k.x + x), y: round(k.y + y) })
+    if (!active || active.has(String(i))) {
+      const c = curveHandles(knots, [...base, ...where], 'isoNode:' + i, name, { parent: focus })
+      // Keep inferred controls adaptive until the author pulls a tangent.
+      for (const [j, h] of c.knots.entries()) {
+        h.drag = (u, v, shift) => {
+          const k = q.knots[j],
+            { x, y } = constrained(u, v, shift)
+          return write([...where, j], { ...k, x: round(k.x + x), y: round(k.y + y) })
+        }
+        if (h.visual?.kind === 'curveKnot') {
+          h.visual.dense = q.knots.length > 20
+          h.visual.smooth = !!(knots[j].smooth || knots[j].out || knots[j].in)
+        }
+        nodes.push(h)
       }
-      if (h.visual?.kind === 'curveKnot') {
-        h.visual.dense = q.knots.length > 20
-        h.visual.smooth = !!(knots[j].smooth || knots[j].out || knots[j].in)
+      for (const h of c.tangents) {
+        h.handlesAlt = true
+        extras.push(h)
       }
-      nodes.push(h)
-    }
-    for (const h of c.tangents) {
-      h.handlesAlt = true
-      extras.push(h)
     }
     for (const [j, v] of l.labels.entries()) {
       const k = isoValue(i, j),
@@ -263,10 +270,12 @@ export function isolineHandles(m: Field, base: Path, z = 1): Handle[] {
       title + ' 관측점',
       {
         kind: 'isoSite',
+        summit: s.symbol === 'summit',
         radius: r,
         attached: !!attached,
         tip: attached ? '선 위에서 이동 · Alt로 연결 해제' : '선에 가까이 끌어 연결 · Alt 자유 이동',
-        value: attached ? (attached.q.value ?? attached.q.id) + ' 선' : '자유 지점',
+        value:
+          positionDescription(m, site) ?? (attached ? (attached.q.value ?? attached.q.id) + ' 선' : '자유 지점'),
       },
       (dx, dy, shift, precise, alt) => {
         const { x, y } = constrained(dx, dy, shift && !attached),
@@ -419,16 +428,18 @@ export function isolineHandles(m: Field, base: Path, z = 1): Handle[] {
         f,
         end,
         '축척 막대 길이',
-        '길이 조절 · Shift 10씩',
-        round(s.width) + '',
+        m.grid?.geo ? '거리 조절 · Shift 표준 거리' : '길이 조절 · Shift 10씩',
+        m.grid?.geo ? s.text : round(s.width) + '',
         'stretch',
         0,
         '',
         (dx, _, shift) =>
-          write(
-            ['scaleBar', 'width'],
-            Math.max(1, shift ? Math.round((s.width + dx) / 10) * 10 : round(s.width + dx)),
-          ),
+          m.grid?.geo
+            ? write(['scaleBar'], { ...s, ...mapDistance(m, s.width + dx, shift) })
+            : write(
+                ['scaleBar', 'width'],
+                Math.max(1, shift ? Math.round((s.width + dx) / 10) * 10 : round(s.width + dx)),
+              ),
       ),
     )
   }

@@ -1,12 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
+import { type MouseEvent, useMemo, useEffect, useRef, useState } from 'react'
 import { Grid2x2 } from 'lucide-react'
 import { draw, drawingElement } from '../../render'
 import type { Document } from '../../model'
 import type { IsolineMapMark as Field } from '../../../src/earth/isoline/types'
-import { address } from '../../../src/workspace/sheet'
+import { positionDescription } from './SurveyPosition'
+import { address, readAddress, type Point } from '../../../src/workspace/sheet'
 
-type Props = { m: Field; typography?: Document['typography']; active?: string; count: number }
-export function ObservationPreview({ m, typography, active, count }: Props) {
+type Props = {
+  m: Field
+  typography?: Document['typography']
+  active?: string
+  count: number
+  jump: (p: Point) => void
+}
+export function ObservationPreview({ m, typography, active, count, jump }: Props) {
   const holder = useRef<HTMLDivElement>(null)
   const [show, toggle] = useState(false)
   const [failed, fail] = useState('')
@@ -39,14 +46,57 @@ export function ObservationPreview({ m, typography, active, count }: Props) {
       clearTimeout(timer)
     }
   }, [m, typography, pad, width, height])
-  const stride = Math.max(1, Math.ceil(Math.sqrt((nx * ny) / 2600)))
-  const grid = show || !!active
-  const r = Math.min(m.width / 63, m.height / 40, Math.max(m.width / (nx - 1), m.height / (ny - 1)) * 0.18)
+  const stride = Math.max(1, Math.ceil(Math.sqrt((nx * ny) / 950)))
+  const [hover, scan] = useState<Point>()
+  const stepX = m.width / (nx - 1),
+    stepY = m.height / (ny - 1)
+  const samples = useMemo(() => {
+    if (!show) return null
+    const r = Math.min(m.width / 120, m.height / 92, 0.21 * stride * Math.min(stepX, stepY))
+    let d = ''
+    for (let i = 0; i < ny; i += stride)
+      for (let j = 0; j < nx; j += stride) d += 'M' + (pad + j * stepX) + ',' + (pad + i * stepY) + 'h.001'
+    return <path d={d} stroke="#0d99ff" strokeWidth={2 * r} strokeLinecap="round" opacity=".68" />
+  }, [show, stride, nx, ny, pad, stepX, stepY, m.width, m.height])
+  function closest(e: MouseEvent<SVGSVGElement>) {
+    const matrix = e.currentTarget.getScreenCTM()
+    if (!matrix) return
+    const { x, y } = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse())
+    const i = Math.round((y - pad) / stepY),
+      j = Math.round((x - pad) / stepX)
+    if (x < pad - 1 || y < pad - 1 || x > pad + m.width + 1 || y > pad + m.height + 1) return
+    return { row: Math.max(0, Math.min(ny - 1, i)), col: Math.max(0, Math.min(nx - 1, j)) }
+  }
+  const cell = readAddress(active)
+  const here = hover ?? cell
+  const coord = (p: Point) => ({ x: p.col * stepX, y: p.row * stepY })
+  const name = here && values[here.row]?.[here.col] != null && address(here.row, here.col)
+  const readout =
+    here && name && (positionDescription(m, coord(here)) || values[here.row][here.col] + (m.grid?.unit ?? ''))
+  const marker = (p: Point | undefined, main: boolean) => {
+    if (!p || values[p.row]?.[p.col] == null) return null
+    const { x, y } = coord(p)
+    const r = Math.min(m.width, m.height) * 0.011
+    return (
+      <g
+        transform={'translate(' + (pad + x) + ' ' + (pad + y) + ')'}
+        data-sample={address(p.row, p.col)}
+        data-active={main}
+      >
+        <circle r={r} stroke="#fff" strokeWidth={r * 0.45} fill={main ? '#0d99ff' : '#fff9'} />
+        <circle r={1.4 * r} fill="none" stroke="#0d99ff" strokeWidth={r * 0.32} />
+      </g>
+    )
+  }
   return (
     <div className="ob-visual">
       <div className="ob-space">
         <b>인쇄 미리보기</b>
-        <button aria-pressed={show} onClick={() => toggle(!show)} title="파란 관측 위치는 인쇄되지 않습니다">
+        <button
+          aria-pressed={show}
+          onClick={() => toggle(!show)}
+          title={stride > 1 ? '관측 위치 일부를 생략합니다' : '파란 관측 위치는 인쇄되지 않습니다'}
+        >
           <Grid2x2 />
           관측 위치
         </button>
@@ -54,57 +104,56 @@ export function ObservationPreview({ m, typography, active, count }: Props) {
       <div className="ob-window">
         <div className="ob-paper" style={{ aspectRatio: width + '/' + height }}>
           <div className="ob-render" ref={holder} />
-          {grid && (
-            <svg
-              className="ob-points"
-              aria-label="인쇄에서 제외할 관측 위치"
-              viewBox={'0 0 ' + width + ' ' + height}
-            >
-              {values.map((row, i) =>
-                row.map((n, j) => {
-                  const focused = address(i, j) === active
-                  if (!focused && (!show || i % stride || j % stride)) return null
-                  const x = pad + (j * m.width) / (nx - 1),
-                    y = pad + (i * m.height) / (ny - 1)
-                  return (
-                    <g
-                      key={i + '-' + j}
-                      transform={'translate(' + x + ' ' + y + ')'}
-                      data-sample={address(i, j)}
-                      data-active={focused}
-                    >
-                      <circle
-                        r={focused ? r : r * 0.4}
-                        stroke="#fff"
-                        strokeWidth={r * 0.2}
-                        fill="#0d99ff"
-                        fillOpacity={focused ? 1 : 0.58}
-                      />
-                      {focused && <circle r={r * 1.45} stroke="#0d99ff" strokeWidth={r * 0.18} fill="none" />}
-                      <title>{address(i, j) + ' · ' + n}</title>
-                    </g>
-                  )
-                }),
-              )}
-            </svg>
-          )}
+          <svg
+            className="ob-points"
+            aria-label="인쇄에서 제외할 관측 위치"
+            viewBox={'0 0 ' + width + ' ' + height}
+            onMouseMove={(e) => {
+              const p = closest(e)
+              scan((old) => (old?.row === p?.row && old?.col === p?.col ? old : p))
+            }}
+            onMouseLeave={() => scan(undefined)}
+            onClick={(e) => {
+              const p = closest(e)
+              if (p) {
+                scan(undefined)
+                jump(p)
+              }
+            }}
+          >
+            {samples}
+            {marker(cell, true)}
+            {marker(hover, false)}
+          </svg>
         </div>
       </div>
       {failed ? (
         <span role="alert">{failed}</span>
       ) : (
-        <div className="ob-space ob-meta">
-          <span>
-            {count}개 선 생성 · {m.lines.length}개 표시
-          </span>
-          <small>
-            {grid
-              ? stride > 1
-                ? '관측 위치 일부는 생략합니다'
-                : '파란 위치는 인쇄되지 않습니다'
-              : '적용 후 선과 수치를 직접 조절할 수 있습니다'}
-          </small>
-        </div>
+        <>
+          <div className="ob-space ob-meta">
+            <span>
+              {count}개 선 생성 · {m.lines.length}개 표시
+            </span>
+            <small>
+              {show
+                ? stride > 1
+                  ? '관측 위치 일부는 생략합니다'
+                  : '파란 위치는 인쇄되지 않습니다'
+                : '적용 후 선과 수치를 직접 조절할 수 있습니다'}
+            </small>
+          </div>
+          <div className="ob-cursor">
+            {name ? (
+              <>
+                <b>{name}</b>
+                {readout}
+              </>
+            ) : (
+              <>위치를 누르면 해당 관측값을 편집합니다</>
+            )}
+          </div>
+        </>
       )}
     </div>
   )
