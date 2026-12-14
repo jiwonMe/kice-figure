@@ -1,0 +1,93 @@
+# AP와 OP, BQ와 OQ가 이루는 두 직각에서 구와 평면의 교선을 구한다. P와 Q는 각각의 교선 위를 움직인다.
+@version: "1.1.0"
+@printWidthMm: 88
+@frame: x=-16.75, y=-14.8, width=34.5, height=31.8
+# radius: 구의 반지름
+@let: radius = 10
+# cosine: 두 반지름의 코사인
+@let: cosine = 0.6
+@let: planeY = radius/sqrt(2)
+@let: planeX = sqrt(radius^2*(1+cosine)/2-planeY^2)
+@let: a = radius^2/planeX
+@let: b = radius^2/planeY
+# originX: O 위치 X
+@let: originX = 0
+# originY: O 위치 Y
+@let: originY = 0
+O: FreePoint(${originX}, ${originY})
+sphere: Circle(center=O, radius=${radius})
+front: ParametricCurve("${originX}+${radius}*cos(t)", "${originY}+${radius*0.376}*sin(t)", tMin=${pi}, tMax=${2*pi})
+back: ParametricCurve("${originX}+${radius}*cos(t)", "${originY}+${radius*0.376}*sin(t)", tMin=${0}, tMax=${pi})
+xStart: FreePoint(${originX+(-0.933688)*(-17)}, ${originY+(-0.358087)*(-17)})
+xTip: FreePoint(${originX+(-0.933688)*(17.45)}, ${originY+(-0.358087)*(17.45)})
+xBack: FreePoint(${originX+(-0.933688)*(-radius)}, ${originY+(-0.358087)*(-radius)})
+xFront: FreePoint(${originX+(-0.933688)*(radius*0.749793)}, ${originY+(-0.358087)*(radius*0.749793)})
+xStartxBack: Segment(xStart -> xBack)
+xBackO: Segment(xBack -> O)
+OxFront: Segment(O -> xFront)
+xAxis: Vector(xFront -> xTip)
+yStart: FreePoint(${originX+(0.970363)*(-16)}, ${originY+(-0.241652)*(-16)})
+yTip: FreePoint(${originX+(0.970363)*(17)}, ${originY+(-0.241652)*(17)})
+yBack: FreePoint(${originX+(0.970363)*(-radius)}, ${originY+(-0.241652)*(-radius)})
+yFront: FreePoint(${originX+(0.970363)*(radius*0.859183)}, ${originY+(-0.241652)*(radius*0.859183)})
+yStartyBack: Segment(yStart -> yBack)
+yBackO: Segment(yBack -> O)
+OyFront: Segment(O -> yFront)
+yAxis: Vector(yFront -> yTip)
+zStart: FreePoint(${originX+(0)*(-14)}, ${originY+(1)*(-14)})
+zTip: FreePoint(${originX+(0)*(16)}, ${originY+(1)*(16)})
+zBack: FreePoint(${originX+(0)*(-radius)}, ${originY+(1)*(-radius)})
+zFront: FreePoint(${originX+(0)*(radius)}, ${originY+(1)*(radius)})
+zStartzBack: Segment(zStart -> zBack)
+zBackO: Segment(zBack -> O)
+OzFront: Segment(O -> zFront)
+zAxis: Vector(zFront -> zTip)
+A: FreePoint(${originX+(-0.631)*a}, ${originY+(-0.242)*a})
+B: FreePoint(${originX+(0.775)*b}, ${originY+(-0.193)*b})
+# drag A: cosine
+@let: rP = sqrt(radius^2-planeX^2)
+locusP: ParametricCurve("${originX+(-0.631)*planeX}+${(0.775)*rP}*sin(t)", "${originY+(-0.242)*planeX}+${(-0.193)*rP}*sin(t)+${0.956*rP}*cos(t)", tMin=${-pi}, tMax=${pi})
+P: PointOnPath(locusP, t=0.5)
+@let: rQ = sqrt(radius^2-planeY^2)
+locusQ: ParametricCurve("${originX+(0.775)*planeY}+${(-0.631)*rQ}*sin(t)", "${originY+(-0.193)*planeY}+${(-0.242)*rQ}*sin(t)+${0.956*rQ}*cos(t)", tMin=${-pi}, tMax=${pi})
+Q: PointOnPath(locusQ, t=0.5)
+---annotations---
+ann_O: Annotation(O, visible=true, pointSize=0, label="$\mathrm{O}$", labelPosition="bottom-left", labelDistance=31, labelSize=34)
+ann_sphere: Annotation(sphere, visible=true, lineWidth=1.06)
+glow: FillRegion(seedX=${originX}, seedY=${originY}, boundaries="sphere", visible=true, fillColor=0, fillOpacity=0.075)
+# light glow: 0.35 0.4 0.51
+ann_front: Annotation(front, visible=true, lineWidth=1.03)
+ann_back: Annotation(back, visible=true, lineWidth=1.03, lineDash=[4.5,3])
+ann_xStart: Annotation(xStart, visible=true, pointSize=0)
+ann_xTip: Annotation(xTip, visible=true, pointSize=0)
+ann_xBack: Annotation(xBack, visible=true, pointSize=0)
+ann_xFront: Annotation(xFront, visible=true, pointSize=0)
+ann_xStartxBack: Annotation(xStartxBack, visible=true, lineWidth=1.06)
+ann_xBackO: Annotation(xBackO, visible=true, lineWidth=1.06, lineDash=[5,3])
+ann_OxFront: Annotation(OxFront, visible=true, lineWidth=1.06, lineDash=[5,3])
+ann_xAxis: Annotation(xAxis, visible=true, lineWidth=1.06)
+xLabel: Text(x=${originX+(-15.6)}, y=${originY+(-6.95)}, text="$x$", isLatex=true, fontSize=16)
+ann_yStart: Annotation(yStart, visible=true, pointSize=0)
+ann_yTip: Annotation(yTip, visible=true, pointSize=0)
+ann_yBack: Annotation(yBack, visible=true, pointSize=0)
+ann_yFront: Annotation(yFront, visible=true, pointSize=0)
+ann_yStartyBack: Annotation(yStartyBack, visible=true, lineWidth=1.06)
+ann_yBackO: Annotation(yBackO, visible=true, lineWidth=1.06, lineDash=[5,3])
+ann_OyFront: Annotation(OyFront, visible=true, lineWidth=1.06, lineDash=[5,3])
+ann_yAxis: Annotation(yAxis, visible=true, lineWidth=1.06)
+yLabel: Text(x=${originX+(16.3)}, y=${originY+(-5.2)}, text="$y$", isLatex=true, fontSize=16)
+ann_zStart: Annotation(zStart, visible=true, pointSize=0)
+ann_zTip: Annotation(zTip, visible=true, pointSize=0)
+ann_zBack: Annotation(zBack, visible=true, pointSize=0)
+ann_zFront: Annotation(zFront, visible=true, pointSize=0)
+ann_zStartzBack: Annotation(zStartzBack, visible=true, lineWidth=1.06)
+ann_zBackO: Annotation(zBackO, visible=true, lineWidth=1.06, lineDash=[5,3])
+ann_OzFront: Annotation(OzFront, visible=true, lineWidth=1.06, lineDash=[5,3])
+ann_zAxis: Annotation(zAxis, visible=true, lineWidth=1.06)
+zLabel: Text(x=${originX+(-0.75)}, y=${originY+(15.6)}, text="$z$", isLatex=true, fontSize=16)
+ann_A: Annotation(A, visible=true, pointSize=3.4, label="$\mathrm{A}$", labelPosition="top", labelDistance=17, labelSize=34)
+ann_B: Annotation(B, visible=true, pointSize=3.4, label="$\mathrm{B}$", labelPosition="top", labelDistance=17, labelSize=34)
+ann_locusP: Annotation(locusP, visible=true, isGuide=true)
+ann_P: Annotation(P, visible=true, pointSize=3.4, label="$\mathrm{P}$", labelPosition="top", labelDistance=17, labelSize=34)
+ann_locusQ: Annotation(locusQ, visible=true, isGuide=true)
+ann_Q: Annotation(Q, visible=true, pointSize=3.4, label="$\mathrm{Q}$", labelPosition="top", labelDistance=12, labelSize=34)

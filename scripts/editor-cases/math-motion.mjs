@@ -9,6 +9,35 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathLoci({page, get, wait, drag, shot}) {
+    await page.goto("http://figure.test/?math=mathLoci");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("P").waitFor();
+    await h("P").hover();
+    await direct.locator('[data-motion-track="locusP"]').waitFor();
+    assert.equal(await direct.locator('[data-mid="locusP"]').count(), 0);
+    const q = await position(h("Q")),
+      p = await position(h("P"));
+    const a = await get();
+    await drag(h("P"), 41, 12);
+    await wait(415);
+    const b = await get();
+    const withoutP = (s) => s.replace(/^P: PointOnPath.*$/m, "");
+    assert.notEqual(b.dsl, a.dsl);
+    assert.equal(withoutP(a.dsl), withoutP(b.dsl));
+    await moved(h("Q"), q, 0, 0);
+    const reached = await position(h("P"));
+    assert(reached[0] > p[0] + 25);
+    await shot("math-hidden-locus");
+    await h("Q").click();
+    await wait(215);
+    await direct.locator('[data-motion-track="locusQ"]').waitFor();
+    assert.equal(await direct.locator('[data-motion-track="locusP"]').count(), 0);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(325);
+    assert.equal((await get()).dsl, a.dsl);
+  },
   async mathSphere({page, get, wait, drag, shot}) {
     await page.goto("http://figure.test/?math=mathSphere");
     const direct = page.locator(".mc-direct");

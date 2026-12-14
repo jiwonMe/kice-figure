@@ -33,8 +33,9 @@
 - [정육각기둥](https://kice-figure.vercel.app/?math=mathHexPrism)에서는 M이 EF의 중점이다. I로 밑변과 높이를 조절하고 B를 움직여 단면을 포함한 입체 전체를 옮긴다.
 - [정사각뿔대](https://kice-figure.vercel.app/?math=mathFrustum)는 윗면과 아랫면의 크기를 따로 조절한다. 높이가 √14인 경우 **높이 제곱**에 14를 입력한다.
 - [원기둥](https://kice-figure.vercel.app/?math=mathCylinder)의 A와 B는 지름의 양 끝이다. 한쪽을 파란 테두리를 따라 움직이면 지름이 회전한다. T로 높이를 조절한다. B를 우클릭하면 반지름도 바꿀 수 있다.
-
 - [구와 대원](https://kice-figure.vercel.app/?math=mathSphere)에서 오른쪽 테두리의 가로 화살표를 끌어 반지름을 바꾼다. 구를 선택하면 보이는 해 모양 손잡이는 명암의 중심, 옆 화살표는 밝은 범위다. **Shift**를 누르면 5%씩 조절한다. **구형 명암**을 끄면 단색으로 채운다. KICEDraw 단독 실행 시에는 기본 회색 음영으로 출력된다.
+- [구 위의 점과 직각](https://kice-figure.vercel.app/?math=mathLoci)에서 P나 Q를 가리키면 움직일 수 있는 원이 파랗게 보인다. 표시된 곡선을 따라 점을 움직여도 직각 조건을 유지한다. 안내선은 인쇄되지 않는다.
+- [외접하는 두 구](https://kice-figure.vercel.app/?math=mathSpherePair)의 검은 중심점을 위아래로 끌면 두 구가 원점에서 만나는 관계를 유지하면서 해당 구의 반지름이 바뀐다.
 
 작도 원문에서 `# drag A B: turn along nearRim farRim`은 A와 B를 끌 때 기본으로 `turn`을 조절하고 두 곡선을 안내선으로 보여 달라는 뜻이다. 안내선이 필요 없으면 `along`부터 생략한다. 해당 점에 이미 연결된 독립 변수만 지정할 수 있다. 이 주석은 계산이나 인쇄에는 영향을 주지 않는다.
 

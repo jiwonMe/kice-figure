@@ -109,3 +109,36 @@ test("a chosen projected diameter still represents a true circle when the viewin
   near(diff(b.O, b.A), {x: r * Math.cos(Math.PI / 5), y: r * tilt * Math.sin(Math.PI / 5)});
   near(diff(b.B, b.O), diff(b.O, b.A));
 });
+
+test("a reference locus is available as an interactive track only, with exact ClassGeo parameters", () => {
+  const mark: MathDiagramMark = {type: "mathDiagram", x: 0, y: 0, width: 785, dsl: p.mathLoci.dsl};
+  const a = renderMathSync(mark, true);
+  const ins = inspectMath(mark, a);
+  for (const key of ["locusP", "locusQ"]) {
+    assert(ins.guides?.[key].startsWith("M"));
+    assert(!ins.paths[key]);
+    assert(!a.scene.items.some((s) => s.kind === "path" && s.d === ins.guides?.[key]));
+    assert.equal(ins.parameters?.[key].length, 49);
+  }
+  const next = view(mark.dsl.replace("P: PointOnPath(locusP, t=0.5)", "P: PointOnPath(locusP, t=0.625)"));
+  const base = view(mark.dsl);
+  near(base.points.Q, next.points.Q);
+  near(base.points.A, next.points.A);
+  assert(next.points.P.x - base.points.P.x > 60);
+  near(next.points.P, scale(ins.parameters!.locusP[30], 800 / 785));
+});
+
+test("moving the upper centre leaves the lower centre fixed and recalculates the hidden portions of the axes", () => {
+  const a = view(p.mathSpherePair.dsl);
+  const b = a.drag("A", 0, -12);
+  near(a.points.B, b.points.B);
+  near(diff(b.points.A, a.points.A), {x: 0, y: -12});
+  near(a.points.O, b.points.O);
+  assert.notDeepEqual(a.points.xBack, b.points.xBack);
+  const r = Math.hypot(b.points.zFront.y - b.points.A.y);
+  for (const id of ["xFront", "xBack", "yFront", "yBack"]) {
+    const v = diff(b.points[id], b.points.A);
+    assert(Math.abs(Math.hypot(v.x, v.y) - r) < 0.01);
+  }
+  assert.equal(b.items.filter((q) => q.kind === "path" && q.gradient).length, 2);
+});

@@ -1,4 +1,5 @@
 import {pointLabel, readSource, tidy, type directions} from "./source.js";
+import {orthogonalLoci, tangentSpheres} from "./spatial/xyz.js";
 import {globe} from "./spatial/globe.js";
 import {cylinder} from "./spatial/cylinder.js";
 import {cuboid, hexagonalPrism, squareFrustum} from "./spatial/prism.js";
@@ -322,6 +323,55 @@ ${dash("FG")}`,
     title: "구와 대원",
     keywords: "공간도형 기하 구 구면 적도 대원 지름 반지름 구형 명암 sphere great circle",
     dsl: globe({radius: 3, tilt: 0.4, diameter: -36, frame: [-3.6, -3.6, 7.2, 7.2], mm: 68, line: 1.6}),
+  },
+  mathLoci: {
+    title: "구 위의 점과 직각",
+    keywords: "공간좌표 xyz 좌표공간 구의 접선 대원 자취 원 위의 점 P Q 직각 수직 교선 locus sphere",
+    dsl: orthogonalLoci({
+      radius: 10,
+      cosine: 0.6,
+      tilt: 0.376,
+      rise: 0.956,
+      xAxis: [-0.631, -0.242],
+      yAxis: [0.775, -0.193],
+      limits: [
+        [-17, 17.45],
+        [-16, 17],
+        [-14, 16],
+      ],
+      captions: [
+        [-15.6, -6.95],
+        [16.3, -5.2],
+        [-0.75, 15.6],
+      ],
+      labels: {O: ["bottom-left", 31], Q: ["top", 12, 3.4]},
+      frame: [-16.75, -14.8, 34.5, 31.8],
+      mm: 88,
+    }),
+  },
+  mathSpherePair: {
+    title: "외접하는 두 구",
+    keywords: "공간좌표 xyz 좌표공간 두 구 접점 외접 구면 반지름 tangent spheres",
+    dsl: tangentSpheres({
+      lower: 7,
+      upper: 2,
+      tilt: 0.32,
+      rise: 0.932,
+      xAxis: [-0.882, -0.471],
+      yAxis: [0.961, -0.276],
+      limits: [
+        [-6, 12.6],
+        [-5.5, 13],
+        [-14.8, 9],
+      ],
+      captions: [
+        [-10.65, -6.53],
+        [12.2, -4.65],
+        [-0.63, 8.65],
+      ],
+      frame: [-12, -15.7, 25.5, 25.5],
+      mm: 78,
+    }),
   },
   mathSpace: {
     title: "구의 평면 단면",

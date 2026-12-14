@@ -51,7 +51,8 @@ export function PointTrace({ q, motion, ins, z, drive }: Props) {
       : q.kind === 'ClosestPointOnPath'
         ? q.positional[0].split(/\s+on\s+/)[1]
         : undefined
-  const tracks = (track ? [track] : (group?.tracks ?? [])).filter((k) => paths[k])
+  const curve = (id: string) => paths[id] || ins.guides?.[id]
+  const tracks = (track ? [track] : (group?.tracks ?? [])).filter(curve)
   const ring = q.kind === 'RotatePoint' || q.kind === 'ArcEnd' ? points[centerId(q)] : undefined
   const ticks = (p: Vec, d: Vec) => [shiftBy(p, d, -65 / z), shiftBy(p, d, 65 / z)]
   const line = direction && !tracks.length && !ring ? ticks(p, direction) : undefined
@@ -68,8 +69,8 @@ export function PointTrace({ q, motion, ins, z, drive }: Props) {
     >
       {tracks.map((k) => (
         <g key={k} data-motion-track={k}>
-          <path d={paths[k]} strokeWidth={5 / z} opacity={0.14} />
-          <path d={paths[k]} opacity={0.84} />
+          <path d={curve(k)} strokeWidth={5 / z} opacity={0.14} />
+          <path d={curve(k)} opacity={0.84} />
         </g>
       ))}
       {ring && (

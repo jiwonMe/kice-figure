@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 918,
+    "height": 924
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 918,
+      "dsl": "# H는 CD의 중점이고 ABH는 정삼각형이다. 무게중심 G에서 평면 ACD까지의 거리는 정삼각형 높이의 1/3이다.\n@version: \"1.1.0\"\n@printWidthMm: 77.68\n@frame: x=-2.174497, y=-2.59436216, width=4.87338748, height=4.90523969\n# side: 정삼각형 한 변\n@let: side = 4\n# edge: 모서리 CD\n@let: edge = 4\n@let: radius = side*sqrt(3)/6\n# gx: 중심 G의 X\n@let: gx = 0\n# gy: 중심 G의 Y\n@let: gy = 0\n@let: hx = gx+0.48434*side\n@let: hy = gy-0.31284*side\n# drag A B H: side\n# drag C D: edge\nA: FreePoint(${gx+0.00128*side}, ${gy+0.49766*side})\nB: FreePoint(${gx-0.48562*side}, ${gy-0.18482*side})\nC: FreePoint(${hx-0.11978*edge}, ${hy-0.2521*edge})\nH: FreePoint(${hx}, ${hy})\nD: ReflectPoint(C about H)\nG: Centroid(A, B, H)\nsphere: Circle(center=G, radius=${radius})\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCD: Segment(C -> D)\nDA: Segment(D -> A)\nAC: Segment(A -> C)\nAH: Segment(A -> H)\nBH: Segment(B -> H)\nBD: Segment(B -> D)\nX: Division(H, A, m=${1}, n=${28}, kind=internal)\nY: Division(H, D, m=${1}, n=${8}, kind=internal)\nZ: TranslatePoint(X by H -> Y)\nXZ: Segment(X -> Z)\nYZ: Segment(Y -> Z)\n---annotations---\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top\", labelDistance=9, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"left\", labelDistance=8.3, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"bottom\", labelDistance=10, labelSize=34)\nann_H: Annotation(H, visible=true, pointSize=0, label=\"$\\mathrm{H}$\", labelPosition=\"right\", labelDistance=13.4, labelSize=34)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"right\", labelDistance=11, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=3.4, label=\"$\\mathrm{G}$\", labelPosition=\"right\", labelDistance=15.3, labelSize=34)\nlight: FillRegion(seedX=${gx}, seedY=${gy}, boundaries=\"sphere\", visible=true, fillColor=0, fillOpacity=0.15)\n# light light: 0.5 0.5 0.51\nann_AH: Annotation(AH, visible=true, lineWidth=1.43)\nann_BH: Annotation(BH, visible=true, lineDash=[4.8,3.2], lineWidth=1.07)\nann_BD: Annotation(BD, visible=true, lineDash=[4.8,3.2], lineWidth=1.07)\nann_X: Annotation(X, visible=true, pointSize=0)\nann_Y: Annotation(Y, visible=true, pointSize=0)\nann_Z: Annotation(Z, visible=true, pointSize=0)\nann_XZ: Annotation(XZ, visible=true, lineWidth=1.11)\nann_YZ: Annotation(YZ, visible=true, lineWidth=1.11)\nann_sphere: Annotation(sphere, visible=true, lineWidth=2.08)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_CD: Annotation(CD, visible=true, lineWidth=2.08)\nann_DA: Annotation(DA, visible=true, lineWidth=2.08)\nann_AC: Annotation(AC, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

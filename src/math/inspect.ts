@@ -58,6 +58,8 @@ export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true
   const fixed = !original.frame && axesFrame(original, print.scene);
   const source = fixed ? readSource(setFrame(m.dsl, fixed)) : original,
     {width, height, renderer, widthMm} = print.scene;
+  const supports = new Set(source.rows.filter((r) => r.kind === "PointOnPath").map((r) => r.positional[0]));
+  const guideIds = new Set<string>();
   const lines = source.lines.slice(),
     extra: string[] = [];
   const keys = new Map<string, string>();
@@ -75,9 +77,17 @@ export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true
     if (r.section !== "objects" || (!pointKinds.has(r.kind) && !pathKinds.has(r.kind))) continue;
     keys.set(key, r.id);
     const note = source.notes.get(r.id);
+    // Request the actual curve during inspection, even when hidden.
+    // Keep it out of the printable scene and ordinary path hit targets.
+    if (supports.has(r.id) && note && (note.fields.isGuide === "true" || note.fields.visible === "false"))
+      guideIds.add(r.id);
     const f = pointKinds.has(r.kind)
       ? {visible: true, isGuide: false, pointSize: 3, pointColor: color, pointShape: '"circle"', labelColor: color}
-      : {lineColor: color, labelColor: color};
+      : {
+          lineColor: color,
+          labelColor: color,
+          ...(guideIds.has(r.id) && {visible: true, isGuide: false, label: undefined}),
+        };
     if (note) lines[note.index] = formatRow(note, {...f, ...(note.fields.visible === "false" && {label: undefined})});
     else {
       let id = "_figure_pick_" + r.index;
@@ -148,5 +158,11 @@ export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true
     // source form even if it does not support color annotations.
   }
   const frame = inferFrame(source, points, width, height);
-  return {points, paths, labels, frame, parameters};
+  const guides: Record<string, string> = Object.create(null);
+  for (const id of guideIds)
+    if (paths[id]) {
+      guides[id] = paths[id];
+      delete paths[id];
+    }
+  return {points, paths, labels, frame, parameters, ...(guideIds.size && {guides})};
 }
