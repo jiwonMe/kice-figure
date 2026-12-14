@@ -1,3 +1,4 @@
+import {suggestBreak} from "./axis-break.js";
 import type {ColumnChartMark as Chart, ColumnGroup, ColumnSeries} from "./column-types.js";
 import {clamp, compact, columnLayout, columnScale, columnValues, columnInk} from "./column-geometry.js";
 import {nextId} from "../science-edit.js";
@@ -167,23 +168,10 @@ export function setColumnValue(m: Chart, i: number, j: number, value: number) {
 }
 export function columnBreak(m: Chart) {
   const {min, max} = columnScale(m);
-  const values = [
-    min,
-    max,
-    ...columnValues(m)
-      .flat()
-      .flatMap((b) => [b.start, b.end]),
-  ].sort((a, b) => a - b);
-  let a = min,
-    b = min;
-  for (let i = 1; i < values.length; i++)
-    if (values[i] - values[i - 1] > b - a) {
-      a = values[i - 1];
-      b = values[i];
-    }
-  const low = compact(a + (b - a) * 0.2),
-    high = compact(b - (b - a) * 0.2);
-  return {low, high, at: clamp((low - min) / (low - min + max - high), 0.18, 0.82)};
+  const values = columnValues(m)
+    .flat()
+    .flatMap((b) => [b.start, b.end]);
+  return suggestBreak(min, max, values);
 }
 /** Convert an absolute ordinate to a single contribution. The opposite stack
  * never changes sign just because a shared boundary is dragged past it. */

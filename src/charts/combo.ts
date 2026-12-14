@@ -89,16 +89,22 @@ export function comboChart(m: Chart) {
       const d = comboCurve(samples, s.interpolation);
       if (d) p.path(d, style.strokeWidth, undefined, style.stroke, "round", s.dash);
     }
+  if (l.band) {
+    p.path(l.band.mask, 0, "white");
+    p.path(l.band.d, m.cut?.strokeWidth ?? sw * 0.83);
+  }
   for (const {s, samples, style} of traces) {
     let last;
     for (const q of samples)
       if (q) {
         if (s.kind !== "bar") marker(q.x, q.y, style, s);
         if (s.showValues) {
-          const offset =
-            m.stacked && s.kind === "bar"
-              ? (q.base - q.y) / 2
-              : (q.end < q.start ? 1 : -1) * (fs * 0.63 + style.radius);
+          const stacked = m.stacked && s.kind === "bar";
+          let offset = stacked ? (q.base - q.y) / 2 : (q.end < q.start ? 1 : -1) * (fs * 0.63 + style.radius);
+          if (stacked && l.band && (q.base - l.band.y) * (q.y - l.band.y) < 0) {
+            const far = Math.abs(q.y - l.band.y) > Math.abs(q.base - l.band.y) ? q.y : q.base;
+            offset = (far + l.band.y) / 2 - q.y;
+          }
           p.text(
             q.x,
             q.y + offset,

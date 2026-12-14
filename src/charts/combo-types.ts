@@ -1,3 +1,4 @@
+import type {AxisCut, WaveStyle, BreakInterval} from "./axis-break.js";
 import type {NumericAxis as ComboAxis} from "./numeric-axis.js";
 export type {ComboAxis};
 import type {DiagramAnnotation, DiagramPoint} from "../graphics/diagram-types.js";
@@ -37,6 +38,10 @@ export interface ComboLegend extends DiagramPoint {
   width?: number;
   strokeWidth?: number;
 }
+/** A single printed band. Each axis can omit a different interval in its own units. */
+export interface ComboBreak extends AxisCut, WaveStyle {
+  right?: BreakInterval;
+}
 export interface ComboChartMark extends DiagramPoint {
   type: "comboChart";
   name?: string;
@@ -47,6 +52,7 @@ export interface ComboChartMark extends DiagramPoint {
   series: ComboSeries[];
   left: ComboAxis;
   right?: ComboAxis;
+  cut?: ComboBreak;
   stacked?: boolean;
   barWidth?: number;
   barGap?: number;

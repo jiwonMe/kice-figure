@@ -19991,12 +19991,6 @@
               "exclusiveMinimum": 0,
               "exclusiveMaximum": 1
             },
-            "span": {
-              "enum": [
-                "plot",
-                "bars"
-              ]
-            },
             "gap": {
               "type": "number",
               "exclusiveMinimum": 0
@@ -20012,6 +20006,12 @@
             "strokeWidth": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "span": {
+              "enum": [
+                "plot",
+                "bars"
+              ]
             }
           },
           "required": [
@@ -23439,6 +23439,60 @@
             "max"
           ]
         },
+        "cut": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "low": {
+              "type": "number"
+            },
+            "high": {
+              "type": "number"
+            },
+            "at": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "gap": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "wavelength": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "amplitude": {
+              "type": "number",
+              "minimum": 0
+            },
+            "strokeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "right": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "low": {
+                  "type": "number"
+                },
+                "high": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ]
+            }
+          },
+          "required": [
+            "low",
+            "high",
+            "at"
+          ]
+        },
         "stacked": {
           "type": "boolean"
         },
@@ -23969,7 +24023,7 @@
         "series",
         "categories"
       ],
-      "description": "공통 범주를 따라 막대·선·점을 표시한다. 각 계열의 values 개수를 categories와 맞추고, 오른쪽 축에 놓는 계열에는 axis를 right로 지정하고 right.max를 제공한다. 결측은 null이다."
+      "description": "공통 범주를 따라 막대·선·점을 표시한다. 각 계열의 values 개수를 categories와 맞추고, 오른쪽 축에 놓는 계열에는 axis를 right로 지정하고 right.max를 제공한다. 결측은 null이다. 축 생략선 cut의 low,high는 왼쪽 축에서 비는 구간이고 at은 아래부터의 비율(0~1 사이), cut.right는 오른쪽 축의 low,high다. 값을 가릴 수 없다."
     },
     "bitmapPlate": {
       "type": "object",

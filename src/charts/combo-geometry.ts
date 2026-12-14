@@ -1,11 +1,13 @@
 import type {ComboChartMark as Chart, ComboAxis, ComboSeries, ComboSide} from "./combo-types.js";
+import {AxisBreakError, cutBand, type AxisCut} from "./axis-break.js";
 import {numericScale} from "./numeric-axis.js";
 import {compact, columnInk} from "./column-geometry.js";
 import {printLabelWidth} from "../print/typography.js";
 import type {DiagramPoint} from "../graphics/diagram-types.js";
 
-export function comboScale(axis: ComboAxis, height: number) {
-  const {position, ticks, ...scale} = numericScale(axis, height, -1);
+export function comboScale(axis: ComboAxis, height: number, cut?: AxisCut) {
+  const {position, ticks, ...scale} = numericScale(axis, height, -1, cut);
+  if (scale.omitted?.(scale.base)) throw new AxisBreakError("축의 기준값을 생략할 수 없습니다.");
   return {...scale, y: position, ticks: ticks.map(({position, ...t}) => ({...t, y: position}))};
 }
 
@@ -95,8 +97,15 @@ export function comboLayout(m: Chart) {
     throw Error("범주와 계열을 넣고 전체 자료를 65,536칸 이내로 맞추세요.");
   const step = width / (n === 1 ? 1 : n - 1 + 2 * inset);
   const center = (k: number) => (n === 1 ? width / 2 : step * (k + inset));
-  const left = comboScale(m.left, height);
-  const right = m.right ? comboScale(m.right, height) : undefined;
+  const {cut} = m;
+  if (cut && !!m.right !== !!cut.right)
+    throw new AxisBreakError("오른쪽 축이 있을 때만 그 축의 생략 구간도 함께 지정하세요.");
+  const left = comboScale(m.left, height, cut);
+  const right = m.right ? comboScale(m.right, height, cut?.right ? {...cut.right, at: cut.at} : undefined) : undefined;
+  const band = cut && {
+    y: -cut.at * height,
+    ...cutBand(-sw / 2, width + sw / 2, cut.at * height, cut, fs, (x, y) => ({x, y: -y})),
+  };
   const axes = {left, right};
   const sideOf = (s: ComboSeries) => s.axis ?? "left";
   if (m.stacked && series.some((s) => s.kind === "bar" && axes[sideOf(s)]?.base))
@@ -126,6 +135,18 @@ export function comboLayout(m: Chart) {
       const start = stacked ? acc[dir] : scale.base;
       const end = stacked ? compact(start + value) : value;
       if (stacked) acc[dir] = end;
+      if (scale.omitted?.(end))
+        throw new AxisBreakError(
+          i +
+            1 +
+            "번째 " +
+            s.name +
+            "의 " +
+            end +
+            "을 가리지 않도록 " +
+            (side === "left" ? "왼쪽" : "오른쪽") +
+            " 생략 구간을 바꾸세요.",
+        );
       if (end < scale.min - 1e-8 || end > scale.max + 1e-8)
         throw Error(
           i + 1 + "번째 " + s.name + " 값이 " + (side === "left" ? "왼쪽" : "오른쪽") + " 축의 범위를 벗어납니다.",
@@ -145,7 +166,24 @@ export function comboLayout(m: Chart) {
     title: {x: width / 2, y: -height - fs * 1.55},
     categoryTitle: {x: width + fs * 0.9, y: categoryY},
   };
-  return {width, height, axes, traces, spots, fs, sw, bar, gap, step, center, keys, categorySize, leading, titles};
+  return {
+    width,
+    height,
+    axes,
+    traces,
+    spots,
+    fs,
+    sw,
+    bar,
+    gap,
+    step,
+    center,
+    keys,
+    categorySize,
+    leading,
+    titles,
+    band,
+  };
 }
 
 /** Hermite interpolation with sign-limited slopes for evenly spaced categories.

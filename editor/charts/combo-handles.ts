@@ -1,6 +1,6 @@
 import { comboCurve, comboLayout, type ComboSample } from '../../src/charts/combo-geometry'
 import { moveComboValue, resizeCombo } from '../../src/charts/combo-edit'
-import { compact } from '../../src/charts/column-geometry'
+import { clamp, compact } from '../../src/charts/axis-break'
 import type { ComboChartMark as Chart } from '../../src/charts/combo-types'
 import type { Handle, Drag } from '../canvas/gizmo'
 import { round, type Path } from '../model'
@@ -120,6 +120,10 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
           .filter((t) => t.side === side)
           .flatMap((t) => t.samples.flatMap((p) => (p ? [p.end] : [])))
         if (m.stacked && traces.some((t) => t.side === side && t.s.kind === 'bar')) values.push(0)
+        if (scale.cut) {
+          const pad = Math.min(step, (max ? scale.max - scale.cut.high : scale.cut.low - scale.min) / 2)
+          values.push(max ? scale.cut.high + pad : scale.cut.low - pad)
+        }
         next = max ? Math.max(scale.min + step, ...values, next) : Math.min(scale.max - step, ...values, next)
         return [[[...base, side, max ? 'max' : 'min'], compact(next)]]
       }
@@ -147,6 +151,21 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
         ),
         showFor: undefined,
       })
+  if (m.cut && l.band) {
+    const x = width / 2,
+      { y, d } = l.band
+    corners.push({
+      x,
+      y,
+      focus: 'cut',
+      label: '생략선 위치',
+      cursor: 'ns-resize',
+      visual: { kind: 'columnBreak', horizontal: false, x, y, value: m.cut.at, d },
+      drag: (_, dy, shift) => [
+        [[...base, 'cut', 'at'], shift ? 0.5 : clamp(compact((-y - dy) / height), 0.01, 0.99)],
+      ],
+    })
+  }
   if (m.legend && l.keys) {
     const k = l.keys
     labels.push({

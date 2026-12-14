@@ -1,0 +1,128 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 747, "height": 400},
+  "description": "2024-JUN-hangukji-Q11-F01 · 북부 네 지점의 연 강수량과 기온의 연교차 · 남쪽은 2025년 1월 SGIS 행정 경계, 북쪽과 주변국은 Natural Earth 1:10m를 사용한 개략도. 지점과 그래프 수치는 인쇄본에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "북부 네 지점의 기온의 연교차와 연 강수량",
+      "x": 40.21,
+      "y": 296.47,
+      "width": 321.97,
+      "height": 254.8,
+      "fontSize": 20.71,
+      "strokeWidth": 1.0,
+      "categories": ["(가)", "(나)", "(다)", "(라)"],
+      "series": [
+        {
+          "name": "기온의 연교차",
+          "kind": "point",
+          "values": [30.67, 29.23, 26.79, 25.48],
+          "fill": "#000000",
+          "radius": 4.26,
+          "strokeWidth": 0
+        },
+        {
+          "name": "연 강수량",
+          "kind": "bar",
+          "values": [1021, 762, 616, 1350],
+          "fill": "#e4e4e4",
+          "strokeWidth": 0.74,
+          "axis": "right"
+        }
+      ],
+      "left": {"max": 35, "step": 5, "labelGap": 4.75, "title": {"text": "(℃)", "dx": 3.36, "dy": 5.22, "fontSize": 21.29}},
+      "right": {
+        "max": 1500,
+        "step": 300,
+        "labelGap": 4.54,
+        "labels": {"1000": "1,000", "1100": "1,100", "1200": "1,200", "1300": "1,300", "1400": "1,400", "1500": "1,500"},
+        "title": {"text": "(mm)", "dx": 7.29, "dy": 5.22, "fontSize": 21.75}
+      },
+      "barWidth": 28.54,
+      "categoryTicks": "between",
+      "categorySize": 25.38,
+      "tickSize": 21.46,
+      "categoryGap": 6.19,
+      "cut": {
+        "low": 2.5,
+        "high": 17.5,
+        "at": 0.125,
+        "right": {"low": 150, "high": 450},
+        "amplitude": 2.01,
+        "wavelength": 50.88,
+        "gap": 3.53,
+        "strokeWidth": 1.14
+      },
+      "legend": {
+        "x": 34.38,
+        "y": 39.9,
+        "padding": 4.12,
+        "strokeWidth": 0.96,
+        "fontSize": 17.48,
+        "width": 253.49,
+        "swatchWidth": 14.08,
+        "swatchHeight": 14.25,
+        "rowHeight": 19.73,
+        "gap": 4.58,
+        "columns": 2
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "연 강수량과 기온의 연교차를 비교한 북부 네 지점",
+      "x": 467.1,
+      "y": 31.02,
+      "width": 270.9,
+      "height": 265.40000000000003,
+      "level": "province",
+      "view": {"east": 997401.78, "north": 2269033.05, "km": 630.12767, "rotation": 0.2493},
+      "strokeWidth": 0.78,
+      "stroke": "#111111",
+      "fontSize": 22,
+      "detail": 0.15,
+      "islandMinKm2": 3.7,
+      "frameWidth": 1.18,
+      "peninsula": {"border": "none", "neighbors": "adjacent"},
+      "boundaries": false,
+      "pins": [
+        {"lon": 129.685045, "lat": 41.763892, "label": "", "fill": "#000000", "radius": 4.16},
+        {"lon": 124.463055, "lat": 40.104644, "label": "", "fill": "#000000", "radius": 4.16},
+        {"lon": 125.384765, "lat": 38.719375, "label": "", "fill": "#000000", "radius": 4.16},
+        {"lon": 127.357216, "lat": 39.205842, "label": "", "fill": "#000000", "radius": 4.16}
+      ]
+    },
+    {
+      "type": "text",
+      "name": "＊1991~2020년의 평년값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 9.42},
+          "y": {"value": 382.12},
+          "text": {"value": "＊1991~2020년의 평년값임."},
+          "fontSize": {"value": 16.79},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(기상청)",
+      "encode": {
+        "update": {
+          "x": {"value": 410.21000000000004},
+          "y": {"value": 382.12},
+          "text": {"value": "(기상청)"},
+          "fontSize": {"value": 16.79},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

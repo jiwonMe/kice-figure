@@ -1,3 +1,4 @@
+import {breakFields} from "./axis-break.js";
 import {
   annotations,
   base,
@@ -38,19 +39,7 @@ const legend = object(
   },
   ["x", "y"],
 );
-const cut = object(
-  {
-    low: number,
-    high: number,
-    at: {...positive, exclusiveMaximum: 1},
-    span: {enum: ["plot", "bars"]},
-    gap: positive,
-    wavelength: positive,
-    amplitude: zero,
-    strokeWidth: positive,
-  },
-  ["low", "high", "at"],
-);
+const cut = object({...breakFields, span: {enum: ["plot", "bars"]}}, ["low", "high", "at"]);
 export const columnChart = object(
   {
     type: {const: "columnChart"},

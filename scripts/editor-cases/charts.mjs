@@ -71,6 +71,30 @@ export default {
     await wait(300);
     assert.equal((await get()).points.length, 3);
   },
+  async comboBreak({page, wait, shot, h, get, drag, insert}) {
+    await insert("기후 그래프");
+    const before = await get();
+    const action = name => page.locator(".right .science-row").getByText(name, {exact:true}).first();
+    await action("축 생략").click();
+    await wait();
+    const m = await get();
+    assert(m.cut && m.cut.right);
+    await drag(h("생략선 위치", ".handle-target"), 0, -13);
+    const moved = await get();
+    assert(moved.cut.at > m.cut.at);
+    assert.deepEqual(moved.cut.right, m.cut.right);
+    assert.deepEqual(moved.series, before.series);
+    await shot("combo-break");
+    await action("빈 구간 다시 찾기").click();
+    await wait();
+    assert.deepEqual((await get()).cut, m.cut);
+    await action("생략선 삭제").click();
+    await wait();
+    assert.deepEqual(await get(), before);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait();
+    assert.deepEqual((await get()).cut, m.cut);
+  },
   async comboStack({page, wait, shot, h, get, drag, pick, insert}) {
     await insert("누적 막대와 점");
     const before = await get();

@@ -38,7 +38,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
     17,
     1,
     lengths(
-      "barWidth barGap tickLength labelGap minLabelInset categoryGap categoryLeading categorySize tickSize gridWidth swatchWidth swatchHeight rowHeight padding",
+      "barWidth barGap amplitude wavelength tickLength labelGap minLabelInset categoryGap categoryLeading categorySize tickSize gridWidth swatchWidth swatchHeight rowHeight padding",
     ),
   ],
   columnChart: [

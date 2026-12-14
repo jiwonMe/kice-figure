@@ -1,3 +1,4 @@
+import type {AxisCut, WaveStyle} from "./axis-break.js";
 import type {DiagramPoint, DiagramAnnotation} from "../graphics/diagram-types.js";
 import type {OffsetLabel} from "../graphics/diagram-label.js";
 import type {InkPattern} from "../graphics/diagram-pattern.js";
@@ -25,16 +26,8 @@ export interface ColumnGroup {
   label?: OffsetLabel;
   values: ColumnValue[];
 }
-export interface ColumnBreak {
-  low: number;
-  high: number;
-  /** Fraction of the value axis below the omitted interval. */
-  at: number;
+export interface ColumnBreak extends AxisCut, WaveStyle {
   span?: "plot" | "bars";
-  gap?: number;
-  wavelength?: number;
-  amplitude?: number;
-  strokeWidth?: number;
 }
 export interface ColumnLegend extends DiagramPoint {
   swatchWidth?: number;

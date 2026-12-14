@@ -1,3 +1,4 @@
+import {breakFields, intervalFields} from "./axis-break.js";
 import {numericAxis as axis} from "./numeric-axis.js";
 import {
   annotations,
@@ -63,6 +64,7 @@ export const comboChart = {
       series: list(series, 1),
       left: axis,
       right: axis,
+      cut: object({...breakFields, right: object(intervalFields, ["low", "high"])}, ["low", "high", "at"]),
       stacked: flag,
       barWidth: positive,
       barGap: zero,
@@ -84,5 +86,5 @@ export const comboChart = {
     [...base, "width", "height", "left", "series", "categories"],
   ),
   description:
-    "공통 범주를 따라 막대·선·점을 표시한다. 각 계열의 values 개수를 categories와 맞추고, 오른쪽 축에 놓는 계열에는 axis를 right로 지정하고 right.max를 제공한다. 결측은 null이다.",
+    "공통 범주를 따라 막대·선·점을 표시한다. 각 계열의 values 개수를 categories와 맞추고, 오른쪽 축에 놓는 계열에는 axis를 right로 지정하고 right.max를 제공한다. 결측은 null이다. 축 생략선 cut의 low,high는 왼쪽 축에서 비는 구간이고 at은 아래부터의 비율(0~1 사이), cut.right는 오른쪽 축의 low,high다. 값을 가릴 수 없다.",
 };

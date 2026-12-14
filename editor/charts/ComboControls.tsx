@@ -1,9 +1,11 @@
-import { Plus, Trash2, Scaling } from 'lucide-react'
+import { Plus, Trash2, Scaling, Waves } from 'lucide-react'
 import { Toggle } from 'dialkit'
 import { controls, Pick, type ScienceProps } from '../properties/ScienceFields'
 import { Numeric, Section } from '../properties/PropertyControls'
 import { OffsetFields } from '../properties/OffsetFields'
 import { PatternFields } from '../drawing/PatternFields'
+import { comboBreak, keepComboBreak } from '../../src/charts/combo-break'
+import { AxisBreakFields } from './AxisBreakFields'
 import { Spreadsheet } from './Spreadsheet'
 import type { ComboChartMark as Chart, ComboKind, ComboSide, ComboSeries } from '../../src/charts/combo-types'
 import {
@@ -47,6 +49,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
     ['left', '왼쪽 축'],
   ]
   if (m.right) options.push(['right', '오른쪽 축'])
+  if (m.cut) options.push(['cut', '축 생략선'])
   if (m.legend) options.push(['legend', '범례'])
   m.series.forEach((s, index) =>
     options.push(['series:' + index, index + 1 + ' · ' + s.name + ' (' + axisNames[s.axis ?? 'left'] + ')']),
@@ -111,7 +114,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
                 const next = { ...m }
                 delete next.right
                 if (next.grid === 'right') delete next.grid
-                selectPart('chart', next)
+                selectPart('chart', keepComboBreak(next))
               }}
             >
               <Trash2 />
@@ -198,7 +201,9 @@ export function ComboControls(props: ScienceProps<Chart>) {
           <button onClick={() => selectPart('left')}>왼쪽 축</button>
           <button
             onClick={() =>
-              m.right ? selectPart('right') : selectPart('right', { ...m, right: { max: 100, step: 20 } })
+              m.right
+                ? selectPart('right')
+                : selectPart('right', keepComboBreak({ ...m, right: { max: 100, step: 20 } }))
             }
           >
             {m.right ? '오른쪽 축' : '+ 오른쪽 축'}
@@ -206,6 +211,15 @@ export function ComboControls(props: ScienceProps<Chart>) {
           <button title="축을 자료 범위에 맞춤" onClick={() => change(fitCombo(m, true))}>
             <Scaling />
             맞춤
+          </button>
+        </div>
+        <div className="science-row">
+          <button
+            onClick={() => selectPart('cut', m.cut ? undefined : { ...m, cut: comboBreak(m) })}
+            title="자료가 없는 구간을 찾아 축을 줄입니다"
+          >
+            <Waves />
+            {m.cut ? '생략선 설정' : '축 생략'}
           </button>
         </div>
         {m.series.map((s, j) => (
@@ -277,6 +291,28 @@ export function ComboControls(props: ScienceProps<Chart>) {
       </>
     )
   }
+  const cutFields = () =>
+    m.cut && (
+      <>
+        <p className="science-help">
+          각 축에서 생략할 값의 범위를 정합니다. 물결선을 끌면 위치가 바뀌고 Shift를 누르면 중앙에 맞습니다. 생략
+          구간에 새 자료를 입력하면 전체 축을 표시합니다.
+        </p>
+        {num(['cut', 'low'], m.right ? '왼쪽 생략 시작' : '생략 시작', 0, axes.left.min, m.cut.high)}
+        {num(['cut', 'high'], m.right ? '왼쪽 생략 끝' : '생략 끝', 0, m.cut.low, axes.left.max)}
+        {m.cut.right && axes.right && (
+          <>
+            {num(['cut', 'right', 'low'], '오른쪽 생략 시작', 0, axes.right.min, m.cut.right.high)}
+            {num(['cut', 'right', 'high'], '오른쪽 생략 끝', 0, m.cut.right.low, axes.right.max)}
+          </>
+        )}
+        <div className="science-row">
+          <button onClick={() => change({ ...m, cut: { ...m.cut, ...comboBreak(m) } })}>빈 구간 다시 찾기</button>
+        </div>
+        <AxisBreakFields num={num} fs={fs} sw={sw} />
+        {remove('생략선')}
+      </>
+    )
   const legend = () => (
     <>
       {num(['legend', 'x'], '왼쪽 X')}
@@ -335,9 +371,11 @@ export function ComboControls(props: ScienceProps<Chart>) {
           ? axisFields(kind)
           : kind === 'legend'
             ? legend()
-            : kind === 'group'
-              ? null
-              : seriesFields()}
+            : kind === 'cut'
+              ? cutFields()
+              : kind === 'group'
+                ? null
+                : seriesFields()}
       <div className="science-row">
         <button
           onClick={() => {

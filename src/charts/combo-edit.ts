@@ -1,8 +1,9 @@
+import {keepComboBreak} from "./combo-break.js";
 import {niceStep} from "./numeric-axis.js";
 import {readChartNumber as read} from "./chart-cells.js";
 import {parseClipboard, type Sheet} from "../workspace/sheet.js";
 import type {Path} from "../workspace/figure-path.js";
-import {compact, clamp} from "./column-geometry.js";
+import {compact, clamp} from "./axis-break.js";
 import {comboLayout, type ComboSample} from "./combo-geometry.js";
 import type {ComboAxis, ComboChartMark as Chart, ComboKind, ComboSide} from "./combo-types.js";
 export {makeCombo} from "./combo-presets.js";
@@ -11,7 +12,13 @@ export function comboPart(m: Chart, key: string) {
   const [kind, a, b] = key.split(":"),
     j = +a,
     i = +b;
-  if (kind === "chart" || kind === "left" || (kind === "right" && m.right) || (kind === "legend" && m.legend))
+  if (
+    (kind === "cut" && m.cut) ||
+    kind === "chart" ||
+    kind === "left" ||
+    (kind === "right" && m.right) ||
+    (kind === "legend" && m.legend)
+  )
     return {kind, i: 0, j: 0} as const;
   if (kind === "group" && a !== "" && m.categories[j] !== undefined) return {kind, i: j, j: 0} as const;
   if (kind === "series" && m.series[j]) return {kind, j, i: 0} as const;
@@ -28,8 +35,9 @@ export function removeComboPart(m: Chart, key: string): Chart {
     for (const s of next.series) s.values.splice(i, 1);
   } else if (kind === "series" && m.series.length > 1) next.series.splice(j, 1);
   else if (kind === "legend") delete next.legend;
+  else if (kind === "cut") delete next.cut;
   else return m;
-  return next;
+  return keepComboBreak(next);
 }
 
 function domain(m: Chart, side: ComboSide, fit: boolean): ComboAxis | undefined {
@@ -64,7 +72,7 @@ export function fitCombo(m: Chart, fit = false): Chart {
   const next = {...m, left: domain(m, "left", fit) ?? m.left};
   const right = domain(m, "right", fit);
   if (right) next.right = right;
-  return next;
+  return keepComboBreak(next);
 }
 export function addComboSeries(m: Chart, kind: ComboKind = "line", side: ComboSide = "left"): Chart {
   const names = new Set(m.series.map((s) => s.name));
@@ -73,7 +81,7 @@ export function addComboSeries(m: Chart, kind: ComboKind = "line", side: ComboSi
   const next = structuredClone(m);
   if (side === "right" && !next.right) next.right = {max: 100, step: 20};
   next.series.push({name: "계열 " + j, axis: side, kind, values: Array(m.categories.length).fill(null)});
-  return next;
+  return keepComboBreak(next);
 }
 
 export function updateComboSeries(m: Chart, j: number, patch: Partial<Chart["series"][number]>): Chart {
@@ -119,9 +127,12 @@ export function moveComboValue(
 ): Chart {
   const {i, j} = q;
   const {s, scale, side} = layout.traces[j];
-  let pos = scale.invert(py);
+  const upper =
+    !!scale.cut && (py < -scale.cut.at * m.height || (py === -scale.cut.at * m.height && q.end >= scale.cut.high));
+  let pos = scale.invert(py, upper);
   const interval = shift ? scale.interval : scale.interval / 10;
   if (!free) pos = compact(scale.min + Math.round((pos - scale.min) / interval) * interval);
+  if (scale.cut) pos = upper ? Math.max(pos, scale.cut.high) : Math.min(pos, scale.cut.low);
   const next = structuredClone(m);
   const stacked = m.stacked && s.kind === "bar";
   if (!stacked) next.series[j].values[i] = clamp(pos, scale.min, scale.max);
