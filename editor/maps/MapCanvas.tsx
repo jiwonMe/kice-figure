@@ -12,6 +12,7 @@ import { coarse, paint, type MapMark } from './map-preview'
 import { RouteGrips } from './RouteControls'
 import { Areas, Markers, MapFurniture, InlineLabel } from './MapOverlay'
 import { Context, Tools, ZoomTools } from './MapTools'
+import { linkedLabels } from '../../src/maps/map-labels'
 import { modifier, union, type Studio } from './useMapStudio'
 
 type Gesture = {
@@ -213,10 +214,12 @@ export function MapCanvas({ s }: { s: Studio }) {
     if (g.moved && g.action === 'move') {
       const map = dragMap(g.start, g.target, at, p, g.ids, e.shiftKey, e.altKey)
       const selected =
-        (part === 'point' || part === 'label' || part === 'leaderJoint' || part === 'leaderTip') &&
-        !s.ids.includes(id)
-          ? [id]
-          : s.ids
+        part === 'leaderJoint' && s.byId.get(id)?.row.leaderHub
+          ? linkedLabels(map, [id])
+          : (part === 'point' || part === 'label' || part === 'leaderJoint' || part === 'leaderTip') &&
+              !s.ids.includes(id)
+            ? [id]
+            : s.ids
       s.change(map, selected)
       s.feature('drag')
     } else if (g.moved && g.action === 'box') {
@@ -233,7 +236,16 @@ export function MapCanvas({ s }: { s: Studio }) {
         ry: mapRound(e.shiftKey ? rx : ry),
       })
     } else if (g.action === 'place') s.addPoint(at)
-    else if (
+    else if (part === 'leaderJoint' && s.byId.get(id)?.row.leaderHub) {
+      const members = linkedLabels(m, [id])
+      s.select(
+        !multiple(e)
+          ? members
+          : members.every((k) => s.ids.includes(k))
+            ? s.ids.filter((k) => !members.includes(k))
+            : union(s.ids, members),
+      )
+    } else if (
       part === 'region' ||
       part === 'label' ||
       part === 'point' ||
@@ -266,7 +278,8 @@ export function MapCanvas({ s }: { s: Studio }) {
       part === 'leaderJoint' ||
       part === 'leaderTip'
     ) {
-      if (!s.ids.includes(id)) s.select(modifier(e) ? union(s.ids, [id]) : [id])
+      if (part === 'leaderJoint' && s.byId.get(id)?.row.leaderHub) s.select(linkedLabels(m, [id]))
+      else if (!s.ids.includes(id)) s.select(modifier(e) ? union(s.ids, [id]) : [id])
     }
   }
   const zf = Math.max(0.00001, z)
@@ -308,6 +321,10 @@ export function MapCanvas({ s }: { s: Studio }) {
                 onDoubleClick={(e) => {
                   if (print || tool !== 'select') return
                   const { id, part } = hit(e.target)
+                  if (part === 'leaderJoint' && s.byId.get(id)?.row.leaderHub) {
+                    s.select(linkedLabels(m, [id]))
+                    return
+                  }
                   if (
                     (part === 'label' ||
                       part === 'region' ||

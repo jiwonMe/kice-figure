@@ -2,7 +2,7 @@
 
 # 한국지리
 
-[과목 목록](../../README.md) · 92 / 276개 편집 가능
+[과목 목록](../../README.md) · 93 / 276개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -24,6 +24,7 @@
 | 6월 | 8번 F01 | 행정구역·국가 식별도 | 한국 지도 · 순서도와 분기 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q08-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q08-F01) | [JSON](../../reference/2027-JUN-hangukji-Q08-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-JUN-hangukji-Q08-F01.png) |
 | 6월 | 10번 F01 | 누적 막대·구성비 띠 | 막대그래프 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q10-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q10-F01) | [JSON](../../reference/2027-JUN-hangukji-Q10-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/누적%20막대·구성비%20띠/대표_한국지리_2027-JUN-hangukji-Q10-F01.png) · [SVG](../../reference/2027-JUN-hangukji-Q10-F01.svg) |
 | 6월 | 11번 F02 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q11-F02) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q11-F02) | [JSON](../../reference/2027-JUN-hangukji-Q11-F02.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-JUN-hangukji-Q11-F02.png) |
+| 6월 | 14번 F01 | 행정구역·국가 식별도 | 방사형 그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q14-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q14-F01) | [JSON](../../reference/2027-JUN-hangukji-Q14-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-JUN-hangukji-Q14-F01.png) |
 | 6월 | 15번 F01 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q15-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q15-F01) | [JSON](../../reference/2027-JUN-hangukji-Q15-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-JUN-hangukji-Q15-F01.png) |
 
 ## 2026학년도

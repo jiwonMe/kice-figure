@@ -1,3 +1,4 @@
+import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
 import { bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
 import { mapCardLayout } from '../../src/maps/coordinate-label'
@@ -22,6 +23,7 @@ export type MapGripShape = {
   angle: number
   value: string
   tip: string
+  arms?: number[]
   fork?: boolean
   dx: number
   dy: number
@@ -182,6 +184,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         )
       }
     }
+  const first = uniqueJunctions(),
+    arms = junctionArms(items, paths)
   for (const entry of items) {
     if (!entry.pin && entry.row.leader) {
       const shape = paths.find((p) => p.id === entry.id)?.d
@@ -201,15 +205,16 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         })
     }
     if (bareLeader(entry.row)) {
+      if (!first(entry)) continue
       const joint = leaderJoint(entry.row, entry, entry.size)!
       grip(
         'leaderJoint',
         entry.id,
         joint.elbow,
-        '갈래 연결점',
-        '끌어서 이동 · Shift 축 고정',
+        entry.row.leaderHub ? '공통 연결점' : '갈래 연결점',
+        entry.row.leaderHub ? '함께 옮기기 · Shift 방향 고정 · Alt 한 갈래 분리' : '끌어서 이동 · Shift 축 고정',
         location(joint.elbow),
-        { fork: true, angle: (Math.atan2(joint.dir.y, joint.dir.x) * 180) / Math.PI },
+        { arms: arms(entry), fork: true, angle: (Math.atan2(joint.dir.y, joint.dir.x) * 180) / Math.PI },
       )
       continue
     }

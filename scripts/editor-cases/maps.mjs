@@ -43,6 +43,62 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapJunction({page, shot, drag, get, wait, h}) {
+    await startMap(page);
+    await pickZone(page, "43");
+    await pickZone(page, "47", "Shift");
+    await pickZone(page, "51", "Control");
+    await choose(page, "음영 2");
+    await choose(page, "기호 넣기");
+    await pickZone(page, "43", undefined, "right");
+    await page.getByRole("menuitem", {name: "지시선 한곳에 모으기"}).click();
+    const tips = studio(page).locator('g[data-ms="leaderTip"]');
+    const joints = studio(page).locator('g[data-ms="leaderJoint"]');
+    const joint = joints.locator("circle").first();
+    await joint.waitFor();
+    assert.equal(await tips.count(), 3);
+    assert.equal(await joints.count(), 1);
+    assert.equal(await joints.locator("path").count(), 3);
+    await shot("map-junction");
+    await drag(joint, 54, 60);
+    await wait(300);
+    await result(page);
+    const m = await get();
+    const rows = m.regions.filter((q) => q.leaderHub);
+    assert.equal(rows.length, 3);
+    for (const r of rows) {
+      assert.equal(r.leaderCount, 1);
+      assert.equal(r.leaderOnly, true);
+      assert.deepEqual(r.leaderHub, rows[0].leaderHub);
+      assert(r.label && r.fill);
+    }
+    await page.keyboard.down("Shift");
+    await drag(h("공통 연결점"), 25, 7);
+    await page.keyboard.up("Shift");
+    const after = (await get()).regions.filter((r) => r.leaderHub);
+    assert.equal(after.length, 3);
+    assert(after[0].leaderHub.x > rows[0].leaderHub.x);
+    assert.equal(after[0].leaderHub.y, rows[0].leaderHub.y);
+    assert.deepEqual(after[0].leaderHub, after[1].leaderHub);
+    await page.keyboard.down("Alt");
+    await drag(h("공통 연결점"), -55, 17);
+    await page.keyboard.up("Alt");
+    assert.equal(new Set((await get()).regions.map((r) => JSON.stringify(r.leaderHub))).size, 2);
+    await page.keyboard.press("Control+z");
+    await wait(350);
+    await button(page, "지도 편집").first().click();
+    await studio(page).locator(".ms-sheet").waitFor();
+    await wait(350);
+    await studio(page).locator('circle[data-ms="leaderJoint"]').first().click({force: true});
+    await wait(220);
+    assert.equal(await tips.count(), 3);
+    await choose(page, "모은 지시선 해제");
+    await wait(250);
+    assert.equal(await joints.count(), 0);
+    await result(page, "적용");
+    const restored = (await get()).regions;
+    assert.ok(restored.every((q) => q.label && !q.leaderHub && !q.leaderOnly && q.fill));
+  },
   async mapJoinedArea({page, get, wait, shot}) {
     await startMap(page, "세계 지도");
     await input(page, "세계 지도 범위").selectOption({label: "아프리카"});

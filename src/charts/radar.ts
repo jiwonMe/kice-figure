@@ -43,7 +43,9 @@ export function radarChart(m: Chart) {
         if (t.value === scale.max && m.repeatMaximum)
           for (const q of spokes) {
             if (q.i === axisLine.i) continue;
-            const point = q.at(m.radius + (fs * 0.69) / q.len, -fs * 0.58);
+            // Opposite lower axes of triangular charts need mirrored number placement.
+            const side = Math.sign(q.unit.x) || 1;
+            const point = q.at(m.radius + (fs * 0.28) / q.len, side * fs * 0.85);
             p.text(point.x, point.y, t.label, style, labels, String(t.value));
           }
       }

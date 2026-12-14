@@ -26,6 +26,8 @@ export interface MapRegion {
   leaderTips?: ({x: number; y: number} | null)[];
   /** A fork whose joint, rather than a caption, is the common endpoint. */
   leaderOnly?: boolean;
+  /** Regions with the same junction in map-frame units move as one. Caption offsets remain independent. */
+  leaderHub?: {x: number; y: number};
   /** Connect beside a specific line of a multiline label, counted from 1. */
   leaderLine?: number;
   radius?: number;

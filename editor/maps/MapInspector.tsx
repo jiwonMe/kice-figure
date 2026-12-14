@@ -1,4 +1,4 @@
-import { RegionLeaders } from './RegionLeaders'
+import { RegionLeaders, JoinLeaders } from './RegionLeaders'
 import { useRef, useState } from 'react'
 import {
   Check,
@@ -257,6 +257,7 @@ function Labels({ s }: { s: Studio }) {
           change={(label) => s.change(changeLabels(m, ids, () => ({ label })))}
         />
       )}
+      <JoinLeaders s={s} />
       <MapCardPanel s={s} />
       <div className="ms-row">
         <SymbolChoice s={s} />

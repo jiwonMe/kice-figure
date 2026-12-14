@@ -1,3 +1,4 @@
+import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
 import { bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
 import { LeaderGrip, LeaderTip } from './RegionLeaders'
 import { memo, useEffect, useRef, useState } from 'react'
@@ -60,6 +61,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
   const attention = (q: MapItem) => selected.has(q.id) || hover === q.id
   const anchors = items.filter((q) => q.pin || (attention(q) && q.row.label))
   const labels = items.filter((q) => q.row.label || q.row.card || bareLeader(q.row))
+  const arms = junctionArms(labels, s.paths)
   return (
     <g>
       {anchors.map((q) => {
@@ -105,7 +107,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
           </g>
         )
       })}
-      {labels.map((q) => {
+      {labels.filter(uniqueJunctions()).map((q) => {
         if (bareLeader(q.row))
           return (
             <circle
@@ -157,82 +159,90 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
           )
         })}
       {tool === 'select' &&
-        labels.filter(attention).map((q) => {
-          const c = q.row.card
-          if (!c) {
-            const joint = leaderJoint(q.row, q, q.size)
-            if (!joint) return null
-            const { elbow, dir } = joint
-            return (
-              <g
-                key={'leader' + q.id}
-                data-ms="leaderJoint"
-                data-key={q.id}
-                cursor={bareLeader(q.row) ? 'move' : joint.horizontal ? 'ew-resize' : 'ns-resize'}
-                transform={'translate(' + elbow.x + ' ' + elbow.y + ') scale(' + u + ')'}
-              >
-                <title>
-                  {bareLeader(q.row) ? '갈래 연결점 이동 · Shift 축 고정' : '지시선 연결점 · Shift ¼씩 · Alt 자동'}
-                </title>
-                <LeaderGrip
-                  angle={(Math.atan2(dir.y, dir.x) * 180) / Math.PI}
-                  fork={q.row.leaderStyle === 'fork'}
-                  studio
-                />
-              </g>
-            )
-          }
-          const b = labelBox(q),
-            box = mapCardLayout(c, q.row.label ?? '', q.size, q.pin),
-            { badge } = box
-          const tip = { x: -q.dx, y: -q.dy }
-          const dock = q.row.leader !== false && cardDock(c, box, tip)
-          const grip = dock && dockGrip(dock, tip, 13 * u)
-          return (
-            <g key={'card' + q.id} className="ms-grips">
-              <rect
-                data-ms="cardWidth"
-                data-key={q.id}
-                cursor="ew-resize"
-                x={b.x + b.width - 3 * u}
-                y={b.y + b.height / 2 - 7 * u}
-                width={6 * u}
-                height={14 * u}
-                fill="white"
-                rx={3 * u}
-                stroke="var(--ms-blue)"
-                strokeWidth={1.5 * u}
-              >
-                <title>카드 너비 · Alt 양쪽</title>
-              </rect>
-              {grip && (
+        labels
+          .filter(attention)
+          .filter(uniqueJunctions())
+          .map((q) => {
+            const c = q.row.card
+            if (!c) {
+              const joint = leaderJoint(q.row, q, q.size)
+              if (!joint) return null
+              const { elbow, dir } = joint
+              return (
                 <g
-                  data-ms="cardDock"
+                  key={'leader' + q.id}
+                  data-ms="leaderJoint"
                   data-key={q.id}
-                  cursor="grab"
-                  transform={`translate(${q.x + q.dx + grip.x} ${q.y + q.dy + grip.y}) scale(${u})`}
+                  cursor={bareLeader(q.row) ? 'move' : joint.horizontal ? 'ew-resize' : 'ns-resize'}
+                  transform={'translate(' + elbow.x + ' ' + elbow.y + ') scale(' + u + ')'}
                 >
-                  <title>지시선 연결 위치 · Shift ¼씩 · Alt 자동</title>
-                  <ConnectionGrip angle={grip.angle} studio />
+                  <title>
+                    {q.row.leaderHub
+                      ? '함께 옮기기 · Shift 방향 고정 · Alt 한 갈래 분리'
+                      : bareLeader(q.row)
+                        ? '갈래 연결점 이동 · Shift 축 고정'
+                        : '지시선 연결점 · Shift ¼씩 · Alt 자동'}
+                  </title>
+                  <LeaderGrip
+                    arms={arms(q)}
+                    angle={(Math.atan2(dir.y, dir.x) * 180) / Math.PI}
+                    fork={q.row.leaderStyle === 'fork'}
+                    studio
+                  />
                 </g>
-              )}
-              {badge && (
-                <circle
-                  data-ms="cardBadge"
+              )
+            }
+            const b = labelBox(q),
+              box = mapCardLayout(c, q.row.label ?? '', q.size, q.pin),
+              { badge } = box
+            const tip = { x: -q.dx, y: -q.dy }
+            const dock = q.row.leader !== false && cardDock(c, box, tip)
+            const grip = dock && dockGrip(dock, tip, 13 * u)
+            return (
+              <g key={'card' + q.id} className="ms-grips">
+                <rect
+                  data-ms="cardWidth"
                   data-key={q.id}
-                  cursor="move"
-                  cx={q.x + q.dx + badge.x}
-                  cy={q.y + q.dy + badge.y}
-                  r={badge.r + 2 * u}
-                  style={{ fill: 'transparent', stroke: 'var(--ms-blue)' }}
+                  cursor="ew-resize"
+                  x={b.x + b.width - 3 * u}
+                  y={b.y + b.height / 2 - 7 * u}
+                  width={6 * u}
+                  height={14 * u}
+                  fill="white"
+                  rx={3 * u}
+                  stroke="var(--ms-blue)"
                   strokeWidth={1.5 * u}
                 >
-                  <title>번호 위치 · Shift 모서리 맞춤</title>
-                </circle>
-              )}
-            </g>
-          )
-        })}
+                  <title>카드 너비 · Alt 양쪽</title>
+                </rect>
+                {grip && (
+                  <g
+                    data-ms="cardDock"
+                    data-key={q.id}
+                    cursor="grab"
+                    transform={`translate(${q.x + q.dx + grip.x} ${q.y + q.dy + grip.y}) scale(${u})`}
+                  >
+                    <title>지시선 연결 위치 · Shift ¼씩 · Alt 자동</title>
+                    <ConnectionGrip angle={grip.angle} studio />
+                  </g>
+                )}
+                {badge && (
+                  <circle
+                    data-ms="cardBadge"
+                    data-key={q.id}
+                    cursor="move"
+                    cx={q.x + q.dx + badge.x}
+                    cy={q.y + q.dy + badge.y}
+                    r={badge.r + 2 * u}
+                    style={{ fill: 'transparent', stroke: 'var(--ms-blue)' }}
+                    strokeWidth={1.5 * u}
+                  >
+                    <title>번호 위치 · Shift 모서리 맞춤</title>
+                  </circle>
+                )}
+              </g>
+            )
+          })}
       {tool !== 'route' && anchors.filter(attention).map((q) => <AreaGrips key={q.id} q={q} u={u} />)}
       {mode === 'proof' &&
         labels

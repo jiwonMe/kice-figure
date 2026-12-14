@@ -1,5 +1,5 @@
 import { divisionCountries } from '../../src/maps/division-index'
-import { branches, setLeader } from './RegionLeaders'
+import { branches, setLeader, junctionAction } from './RegionLeaders'
 import { setBorders } from '../../src/maps/world-borders'
 import { linkCards } from '../../src/maps/card-edit'
 import { ContextMenu } from 'radix-ui'
@@ -91,6 +91,7 @@ export function ZoomTools({ s }: { s: Studio }) {
 export function Context({ s }: { s: Studio }) {
   const id = s.ids.length === 1 ? s.ids[0] : undefined
   const marked = s.ids.some((x) => s.label(x))
+  const join = junctionAction(s)
   function item(Icon: LucideIcon, title: string, fn: () => void, key?: string) {
     return (
       <ContextMenu.Item onSelect={fn}>
@@ -108,6 +109,7 @@ export function Context({ s }: { s: Studio }) {
         </ContextMenu.Label>
         {s.ids.length > 0 && (
           <>
+            {join && item(GitFork, join.title, join.run)}
             {id && s.byId.has(id) && item(PenLine, '기호 편집', () => s.edit(id), 'Enter')}
             {s.ids.some((k) => s.byId.get(k) && !s.byId.get(k)?.row.card) &&
               item(MessageSquareText, '설명 카드 연결', () => s.change(linkCards(s.m, s.items, s.ids)))}

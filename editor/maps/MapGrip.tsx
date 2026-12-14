@@ -49,7 +49,7 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
     case 'leaderTip':
       return <LeaderTip />
     case 'leaderJoint':
-      return <LeaderGrip angle={s.angle} fork={s.fork} />
+      return <LeaderGrip arms={s.arms} angle={s.angle} fork={s.fork} />
     case 'cardDock':
       return <ConnectionGrip angle={s.angle} />
     case 'bend':

@@ -1,3 +1,4 @@
+import { joinLeaders, unjoinLeaders, canJoinLeaders, oneJunction } from '../../src/maps/map-junction'
 import { GitFork, MoveUpRight, CornerUpRight } from 'lucide-react'
 import { Toggle } from './MapInputs'
 import { bareLeader, extent, leaderJoint } from '../../src/maps/map-leader'
@@ -57,6 +58,33 @@ export function branches(s: Studio, id: string) {
   const path = s.paths.find((p) => p.id === id)?.d
   return path ? landings(path).length : 0
 }
+
+export function junctionAction(s: Studio) {
+  const { byId, ids, m, items } = s
+  if (oneJunction(byId, ids)) return { title: '모은 지시선 해제', run: () => s.change(unjoinLeaders(m, ids)) }
+  if (!canJoinLeaders(byId, ids)) return
+  return {
+    title: '지시선 한곳에 모으기',
+    run: () => {
+      s.change(joinLeaders(m, items, ids))
+      s.setTool('select')
+      s.notify('연결점을 끌어 옮기세요. Shift는 방향 고정, Alt는 한 갈래만 분리합니다.')
+    },
+  }
+}
+export function JoinLeaders({ s }: { s: Studio }) {
+  const action = junctionAction(s)
+  if (!action) return null
+  return (
+    <div className="ms-row">
+      <button type="button" className="ms-field" onClick={action.run}>
+        <GitFork />
+        {action.title}
+      </button>
+    </div>
+  )
+}
+
 export function RegionLeaders({ s }: { s: Studio }) {
   const { m, regions: ids } = s
   const row = s.byId.get(ids[0])?.row
@@ -147,16 +175,16 @@ export function RegionLeaders({ s }: { s: Studio }) {
         <div className="ms-row">
           <select
             aria-label="지시선 갈래 수"
-            value={Math.min(Math.max(2, count), row.leaderCount ?? 2)}
-            disabled={count < 3}
+            value={Math.min(Math.max(1, count), row.leaderCount ?? 2)}
+            disabled={count < 2}
             onChange={(e) => {
               const n = +e.target.value
               s.change(changeLabels(m, ids, () => ({ leaderCount: n })))
             }}
           >
-            {Array.from({ length: Math.max(1, count - 1) }, (_, k) => (
-              <option key={k} value={k + 2}>
-                큰 구역 {k + 2}곳
+            {Array.from({ length: Math.max(1, count) }, (_, k) => (
+              <option key={k} value={k + 1}>
+                {k === 0 ? '가장 큰 구역 한 곳' : '큰 구역 ' + (k + 1) + '곳'}
               </option>
             ))}
           </select>
@@ -194,20 +222,27 @@ export function LeaderTip({ studio = false }: { studio?: boolean }) {
   )
 }
 export function LeaderGrip({
+  arms,
   angle = 0,
   studio = false,
   fork = false,
 }: {
   angle?: number
+  arms?: number[]
   studio?: boolean
   fork?: boolean
 }) {
   return (
-    <g transform={'rotate(' + angle + ')'}>
+    <g transform={'rotate(' + (arms ? 0 : angle) + ')'}>
       <circle className={studio ? undefined : 'handle-target'} r={10} fill="transparent" pointerEvents="all" />
       <g pointerEvents="none" stroke="#0d99ff" strokeWidth={1.5} fill="none" strokeLinecap="round">
-        <path d={fork ? 'M-9 0H0L7-5M0 0L7 5' : 'M-9 0H0L6-6'} />
-        <circle r={3.6} fill="white" />
+        {arms ? (
+          arms.map((a, k) => <path key={k} transform={'rotate(' + a + ')'} d="M0 0H12" />)
+        ) : (
+          <path d={fork ? 'M-9 0H0L7-5M0 0L7 5' : 'M-9 0H0L6-6'} />
+        )}
+        <circle r={arms ? 5 : 3.6} fill="white" />
+        {arms && <circle r={1.4} fill="#0d99ff" stroke="none" />}
       </g>
     </g>
   )

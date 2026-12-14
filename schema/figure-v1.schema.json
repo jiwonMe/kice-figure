@@ -81229,6 +81229,22 @@
               "leaderOnly": {
                 "type": "boolean"
               },
+              "leaderHub": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ]
+              },
               "leaderTips": {
                 "type": "array",
                 "maxItems": 6,
@@ -81262,7 +81278,7 @@
               },
               "leaderCount": {
                 "type": "integer",
-                "minimum": 2,
+                "minimum": 1,
                 "maximum": 6
               },
               "leaderRun": {
@@ -82280,6 +82296,22 @@
               "leaderOnly": {
                 "type": "boolean"
               },
+              "leaderHub": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ]
+              },
               "leaderTips": {
                 "type": "array",
                 "maxItems": 6,
@@ -82313,7 +82345,7 @@
               },
               "leaderCount": {
                 "type": "integer",
-                "minimum": 2,
+                "minimum": 1,
                 "maximum": 6
               },
               "leaderRun": {
@@ -82668,6 +82700,22 @@
                   "leaderOnly": {
                     "type": "boolean"
                   },
+                  "leaderHub": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
+                  },
                   "leaderTips": {
                     "type": "array",
                     "maxItems": 6,
@@ -82701,7 +82749,7 @@
                   },
                   "leaderCount": {
                     "type": "integer",
-                    "minimum": 2,
+                    "minimum": 1,
                     "maximum": 6
                   },
                   "leaderRun": {

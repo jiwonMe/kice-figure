@@ -1,0 +1,192 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 380},
+  "description": "2027-JUN-hangukji-Q14-F01 · 호남·영남 세 지역의 외국인 주민과 유소년 부양비 비교 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "radarChart",
+      "name": "외국인 주민 수와 성비, 유소년 부양비",
+      "x": 201.24,
+      "y": 204.83,
+      "radius": 159.42,
+      "aspect": 1,
+      "fontSize": 19.91,
+      "strokeWidth": 2.38,
+      "tickSize": 21.1,
+      "axis": {"min": 0, "max": 100, "step": 50, "tickLength": 12.74, "minLabelInset": -14.8, "labelGap": 12.38},
+      "spokes": [
+        {"text": "외국인 주민 수", "dx": -74.8, "dy": 8.97},
+        {"text": "외국인\n주민 성비", "dx": 0.18, "dy": -45.74, "leading": 22},
+        {"text": "유소년\n부양비", "dx": 3.74, "dy": -45.74, "leading": 22}
+      ],
+      "series": [
+        {
+          "name": "(가)",
+          "values": [100, 58.5, 100],
+          "strokeWidth": 1.06,
+          "stroke": "#000000",
+          "dash": [],
+          "edge": 0,
+          "at": 0.2,
+          "label": {"text": "(가)", "dx": 84.02, "dy": -51.97, "leader": true, "fontSize": 25.4}
+        },
+        {
+          "name": "(나)",
+          "values": [50, 100, 100],
+          "strokeWidth": 2.13,
+          "stroke": "#000000",
+          "dash": [2.1, 2.1],
+          "edge": 0,
+          "at": 0.165,
+          "label": {"text": "(나)", "dx": 77.39, "dy": -46.01, "leader": true, "fontSize": 25.7}
+        },
+        {
+          "name": "(다)",
+          "values": [7.6, 25, 72],
+          "strokeWidth": 0.97,
+          "stroke": "#000000",
+          "dash": [25, 2, 2, 2],
+          "edge": 0,
+          "at": 0.94,
+          "label": {"text": "(다)", "dx": 67.73, "dy": -41.86, "leader": true, "fontSize": 25.7}
+        }
+      ],
+      "grid": "none",
+      "arrow": true,
+      "extend": 36.39,
+      "headSize": 17.5,
+      "tickHalo": 0,
+      "repeatMaximum": true,
+      "tickOffsets": {"0": {"x": 17.36, "y": 0}}
+    },
+    {
+      "type": "koreaMap",
+      "name": "보성·장흥, 통영·거제, 김해·양산",
+      "x": 399,
+      "y": 28,
+      "width": 375,
+      "height": 263,
+      "level": "city",
+      "view": {"east": 1011400.31, "north": 1657886.08, "km": 347.27401, "rotation": 0.0602},
+      "strokeWidth": 0.93,
+      "stroke": "#111111",
+      "fontSize": 24,
+      "regions": [
+        {
+          "id": "46780",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderOnly": true,
+          "leaderCount": 1,
+          "leaderWidth": 0.85,
+          "leaderHub": {"x": 179.0, "y": 221.0}
+        },
+        {
+          "id": "46800",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderOnly": true,
+          "leaderCount": 1,
+          "leaderWidth": 0.85,
+          "leaderHub": {"x": 179.0, "y": 221.0}
+        },
+        {
+          "id": "48220",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderOnly": true,
+          "leaderCount": 1,
+          "leaderWidth": 0.85,
+          "leaderHub": {"x": 274.6, "y": 190.0}
+        },
+        {
+          "id": "48310",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderOnly": true,
+          "leaderCount": 1,
+          "leaderWidth": 0.85,
+          "leaderHub": {"x": 274.6, "y": 190.0}
+        },
+        {
+          "id": "48250",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderOnly": true,
+          "leaderCount": 1,
+          "leaderWidth": 0.85,
+          "leaderHub": {"x": 335.4, "y": 124.0}
+        },
+        {
+          "id": "48330",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderOnly": true,
+          "leaderCount": 1,
+          "leaderWidth": 0.85,
+          "leaderHub": {"x": 335.4, "y": 124.0}
+        }
+      ],
+      "provinces": ["46", "48", "26", "31", "29"],
+      "scaleBar": {"x": 275.25, "y": 250, "km": 50, "fontSize": 17, "strokeWidth": 1.69},
+      "detail": 0.13,
+      "islandMinKm2": 2.12
+    },
+    {
+      "type": "text",
+      "name": "＊세 지역 중 가장 높(많)은 지역의 값을 ",
+      "encode": {
+        "update": {
+          "x": {"value": 10.04},
+          "y": {"value": 336.05},
+          "text": {"value": "＊세 지역 중 가장 높(많)은 지역의 값을 100으로 했을 때 상댓값임."},
+          "fontSize": {"value": 16.71},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2024)",
+      "encode": {
+        "update": {
+          "x": {"value": 10.41},
+          "y": {"value": 361.46},
+          "text": {"value": "(2024)"},
+          "fontSize": {"value": 17.84},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(국가데이터처)",
+      "encode": {
+        "update": {
+          "x": {"value": 441.07000000000005},
+          "y": {"value": 361.46},
+          "text": {"value": "(국가데이터처)"},
+          "fontSize": {"value": 17.84},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

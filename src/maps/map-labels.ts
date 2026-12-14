@@ -1,5 +1,5 @@
 import {mapCardLayout} from "./coordinate-label.js";
-import {bareLeader, extent} from "./map-leader.js";
+import {bareLeader, extent, junctionKey} from "./map-leader.js";
 import {pinProjector} from "./pin-coordinates.js";
 import {type MapPin} from "./world-map.js";
 import {koreaLayout} from "./korea-map.js";
@@ -15,7 +15,16 @@ export function mapItems(m: MapObject, paths: (MapPoint & {id: string})[]) {
   const visible = ({x, y}: MapPoint) => x >= 0 && x <= m.width && y >= 0 && y <= m.height;
   const items: MapItem[] = paths.filter(visible).map(({id, x, y}) => {
     const row = rows.get(id) ?? {id};
-    return {id, x, y, row, size: row.fontSize ?? fontOf(m), dx: row.dx ?? 0, dy: row.dy ?? 0};
+    const hub = bareLeader(row) && row.leaderHub;
+    return {
+      id,
+      x,
+      y,
+      row,
+      size: row.fontSize ?? fontOf(m),
+      dx: hub ? hub.x - x : (row.dx ?? 0),
+      dy: hub ? hub.y - y : (row.dy ?? 0),
+    };
   });
   if (m.pins?.length) {
     const p = pinProjector(m);
@@ -61,6 +70,7 @@ export type LabelChange = Pick<
   | "fontSize"
   | "leaderStyle"
   | "leaderOnly"
+  | "leaderHub"
   | "leaderRun"
   | "leaderLine"
   | "leaderTips"
@@ -80,23 +90,40 @@ export function changeLabels(m: MapObject, ids: string[], set: (id: string, i: n
         change.card ||
         change.leader === false ||
         (change.leaderStyle && change.leaderStyle !== "fork");
-      return {...r, ...(r.leaderOnly && reveal && {leaderOnly: undefined}), ...change};
+      const next = {...r, ...(r.leaderOnly && reveal && {leaderOnly: undefined}), ...change};
+      if (next.leaderHub && !bareLeader(next)) delete next.leaderHub;
+      return next;
     },
   );
   if (!result.pins || !ids.some((id) => pinIndex(id) >= 0)) return result;
   const pins = result.pins.map((pin, i) => {
     const change = changes.get("pin:" + i);
     if (!change) return pin;
-    const {leaderOnly, leaderLine, leaderRun, leaderStyle, leaderCount, leaderTips, ...rest} = change;
+    const {leaderOnly, leaderHub, leaderLine, leaderRun, leaderStyle, leaderCount, leaderTips, ...rest} = change;
     return {...pin, ...rest, label: change.label ?? pin.label};
   });
   return {...result, pins};
 }
-export function nudgeLabels(m: MapObject, ids: string[], x: number, y: number, autoLeader = false) {
+export function linkedLabels(m: MapObject, ids: string[]) {
+  const set = new Set(ids);
+  const rows = rowsOf(m);
+  const joints = new Set(
+    rows
+      .filter((r) => set.has(r.id))
+      .map(junctionKey)
+      .filter(Boolean),
+  );
+  if (!joints.size) return ids;
+  for (const r of rows) if (joints.has(junctionKey(r))) set.add(r.id);
+  return [...set];
+}
+export function nudgeLabels(m: MapObject, ids: string[], x: number, y: number, autoLeader = false, separate = false) {
   const origins = new Map(rowsOf(m).map((r) => [r.id, r]));
-  return changeLabels(m, ids, (id) => {
+  return changeLabels(m, separate ? ids : linkedLabels(m, ids), (id) => {
     const pin = pinIndex(id) >= 0 ? m.pins?.[pinIndex(id)] : undefined;
     const row = origins.get(id);
+    if (row?.leaderHub && bareLeader(row))
+      return {leaderHub: {x: mapRound(row.leaderHub.x + x), y: mapRound(row.leaderHub.y + y)}};
     const dx = mapRound((pin?.dx ?? row?.dx ?? 0) + x),
       dy = mapRound((pin?.dy ?? row?.dy ?? (pin ? -18 : 0)) + y);
     return {

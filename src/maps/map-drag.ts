@@ -77,7 +77,7 @@ export function dragMap(
         if (Math.abs(dx) > Math.abs(dy)) dy = 0;
         else dx = 0;
       }
-      return nudgeLabels(m, [id], dx, dy);
+      return nudgeLabels(m, [id], dx, dy, false, alt);
     }
     const joint = row && leaderJoint(row, {x: 0, y: 0}, fontOf(m));
     if (!joint) return m;
