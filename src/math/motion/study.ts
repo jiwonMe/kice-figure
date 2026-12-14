@@ -1,7 +1,8 @@
 import {measure} from "./solve.js";
+import {connectConstant, functionConstants} from "./constants.js";
 import {driveCaption, keyOf, pointMotions, type Drive, type Motion} from "./inputs.js";
 import {unit} from "./local.js";
-import {readSource} from "../source.js";
+import {readSource, type Source} from "../source.js";
 import {setFrame} from "../edit.js";
 import type {Frame, MathDiagramMark, Vec} from "../types.js";
 
@@ -9,9 +10,7 @@ import type {Frame, MathDiagramMark, Vec} from "../types.js";
  * y=2 cannot move its projection on the vertical axis. Similarly changing
  * the length of a direction vector does not rotate the associated line.
  * Test the actual selected point on demand, off the UI thread. */
-export function studyPoint(m: MathDiagramMark, id: string, frame: Frame): Motion | undefined {
-  const src = readSource(m.dsl);
-  const s = src.frame ? src : readSource(setFrame(m.dsl, frame));
+function sensitivity(s: Source, m: MathDiagramMark, id: string): Motion | undefined {
   const motion = pointMotions(s).get(id);
   if (!motion || motion.local || motion.fixed) return motion;
   const inputs = [...new Map(motion.drives.flatMap((g) => g.inputs).map((q) => [keyOf(q), q])).values()];
@@ -60,4 +59,36 @@ export function studyPoint(m: MathDiagramMark, id: string, frame: Frame): Motion
     drives.unshift({...candidate, caption: driveCaption(candidate)});
   }
   return {...motion, drives, fixed: !drives.length};
+}
+
+export function studyPoint(m: MathDiagramMark, id: string, frame: Frame): Motion | undefined {
+  const src = readSource(m.dsl);
+  const s = src.frame ? src : readSource(setFrame(m.dsl, frame));
+  const motion = sensitivity(s, m, id);
+  if (!motion?.fixed) return motion;
+
+  // An intersection of two literal functions has no inputs yet. Probe each
+  // candidate in a private copy. A coefficient that only changes the other
+  // branch or cancels out must not be offered for this point.
+  const candidates = functionConstants(s, id);
+  if (!candidates.length) return motion;
+  const at = measure(s, m.width, [id], [])([]);
+  if (!at) return motion;
+  const constants = candidates.filter((item) => {
+    const next = readSource(connectConstant(s.lines.join("\n"), item));
+    const input = pointMotions(next)
+      .get(id)
+      ?.drives.flatMap((d) => d.inputs)
+      .find((q) => q.owner === "@" && q.field === item.variable);
+    if (!input) return false;
+    const probe = measure(next, m.width, [id], [input]);
+    const initial = probe([input.value]);
+    if (!initial || Math.hypot(initial[0] - at[0], initial[1] - at[1]) > 0.001) return false;
+    const step = 0.003 * Math.max(1, Math.abs(input.value));
+    return [step, -step].some((d) => {
+      const p = probe([input.value + d]);
+      return p && Math.hypot(p[0] - at[0], p[1] - at[1]) > Math.max(0.00001, m.width * 1e-7);
+    });
+  });
+  return constants.length ? {...motion, constants} : motion;
 }

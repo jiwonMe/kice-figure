@@ -58,3 +58,25 @@
   font-variant-numeric: tabular-nums;
   opacity: 0.75;
 }
+.mc-motion-menu .mc-constant-hint {
+  max-width: 230px;
+  color: #bdbdbd;
+  padding: 0 10px 7px;
+  font: 400 11.5px/1.5 var(--font);
+  white-space: normal;
+  word-break: keep-all;
+}
+.mc-motion-menu .mc-constant code {
+  margin-left: auto;
+  padding-left: 8px;
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.mc-motion-menu .mc-constant b {
+  padding: 1px 3px;
+  background: #d9c4ff;
+  color: #36145c;
+  border-radius: 3px;
+  font-weight: 600;
+}

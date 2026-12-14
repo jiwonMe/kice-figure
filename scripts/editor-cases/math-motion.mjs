@@ -9,6 +9,48 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathLink({page, get, drag, wait, shot}) {
+    await page.goto("http://figure.test/?math=TRI-05");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("A").waitFor();
+    const dsl = (await get()).dsl;
+    const [a, b] = await Promise.all(["A", "B"].map((id) => position(h(id))));
+    await h("A").click({button: "right"});
+    const link = page.getByRole("menuitem", {name: "g의 0.55 연결", exact: true});
+    await link.waitFor();
+    await wait(180);
+    await shot("math-link-coefficient");
+    await link.click();
+    await direct.locator('[data-mid="A"][data-motion="linked"]').waitFor();
+    await moved(h("A"), a, 0, 0, 0.1);
+    await moved(h("B"), b, 0, 0, 0.1);
+    const joined = (await get()).dsl;
+    assert(joined.includes("@let: coef_g = 0.55"));
+    await drag(h("A"), 14, -11);
+    await wait(410);
+    const [x, y] = await position(h("A"));
+    assert(x > a[0] + 6 && y < a[1] - 5);
+    await moved(h("B"), b, a[0] - x, y - a[1], 0.3);
+    const changed = (await get()).dsl;
+    assert.notEqual(changed, joined);
+    assert.equal(changed.replace(/^@let: coef_g = .*$/m, "@let: coef_g = 0.55"), joined);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(310);
+    assert.equal((await get()).dsl, joined);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(310);
+    assert.equal((await get()).dsl, dsl);
+    await page.locator(".mc-inspector .mc-primary").click();
+    const modal = page.locator(".ms-dialog");
+    await handles(modal)("B").click();
+    await page.keyboard.press("Shift+F10");
+    await link.click();
+    await modal.locator('[data-mid="B"][data-motion="linked"]').waitFor();
+    await modal.getByRole("button", {name: "적용", exact: true}).click();
+    await modal.waitFor({state: "hidden"});
+    assert.equal((await get()).dsl, joined);
+  },
   async mathCoefficients({page, drag, get, wait, shot}) {
     await page.goto("http://figure.test/?figure=2023-CSAT-math_prob-Q28-F01");
     const direct = page.locator(".mc-direct"),

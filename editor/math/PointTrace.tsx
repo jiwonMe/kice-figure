@@ -29,7 +29,13 @@ export function motionHint(motion: Motion, q: Declaration, name?: string) {
     case 'space':
       return ['공간의 점', '끌어서 X와 Z 조절 · 대각선 손잡이로 깊이 Y 조절']
   }
-  if (!drive) return [kindTitle(q), '고정된 작도 관계 · 두 번 클릭해 라벨 편집']
+  if (!drive)
+    return [
+      kindTitle(q),
+      motion.constants?.length
+        ? '우클릭으로 함수의 상수를 연결하면 점을 끌 수 있어요'
+        : '고정된 작도 관계 · 두 번 클릭해 라벨 편집',
+    ]
   return [
     kindTitle(q) + ' 이동',
     drive + ' 연동' + (motion.drives.length > 1 ? ' · 우클릭으로 이동 기준 선택' : '') + ' · Shift 방향 고정',

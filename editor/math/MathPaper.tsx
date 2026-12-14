@@ -12,6 +12,7 @@ import { rowLabel, displayLabel, updateLabel, type Edit } from '../../src/math/e
 import { toggleIds, pointT, constrained, centerOf, type Handle } from '../../src/math/manipulate'
 import { canPick, type Tool, type Hit } from '../../src/math/construction'
 import { usePointMotions } from './usePointMotions'
+import { connectConstant } from '../../src/math/motion/constants'
 import { choice } from './PointTrace'
 import type { MotionRequest } from '../../src/math/motion/solve'
 import { usePointKeys } from './usePointKeys'
@@ -87,7 +88,7 @@ export function MathPaper(props: Props) {
     ? choice(selectedPoint, driver?.id === selectedPoint.id ? driver.name : undefined)?.name
     : undefined
   useEffect(() => {
-    if (!selectedPoint || selectedPoint.fixed) expand(false)
+    if (!selectedPoint || selectedPoint.local) expand(false)
   }, [selectedPoint])
   const [draft, show] = useState<Output>()
   const [drill, dive] = useState(false)
@@ -337,6 +338,11 @@ export function MathPaper(props: Props) {
     const q = src.byId.get(h.id)
     if (h.part === 'point' && a.ids.length === 1 && motions.get(h.id)?.fixed) {
       if (finish) {
+        if (motions.get(h.id)?.constants?.length) {
+          stop()
+          expand(true)
+          return
+        }
         props.warn('이 점은 고정된 식과 조건으로 결정됩니다. 연결된 경로나 함수식을 편집하세요.')
         stop()
       }
@@ -456,7 +462,7 @@ export function MathPaper(props: Props) {
     const ids = h && !selected.includes(h.id) ? [h.id] : selected
     if (h) select(ids)
     const motion = h && motions.get(h.id)
-    if (h && h.part === 'point' && ids.length === 1 && motion && !motion.local && !motion.fixed) {
+    if (h && h.part === 'point' && ids.length === 1 && motion && !motion.local) {
       expand(true)
       return
     }
@@ -624,6 +630,10 @@ export function MathPaper(props: Props) {
           expand={expand}
           direct={!!direct}
           choose={(name) => setDriver({ id: selectedPoint.id, name })}
+          connect={(item) => {
+            setDriver({ id: selectedPoint.id, name: '변수 ' + item.variable })
+            void submitEdit(connectConstant(output.dsl, item), [selectedPoint.id])
+          }}
           rename={() => rename(selectedPoint.id)}
           edit={() => {
             const p = ins.points[selectedPoint.id]

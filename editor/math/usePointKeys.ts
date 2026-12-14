@@ -73,7 +73,7 @@ export function usePointKeys({
       }
       if (e.key === 'F10' && e.shiftKey && ids.length === 1) {
         const m = motions.get(ids[0])
-        if (m && !m.local && !m.fixed) {
+        if (m && !m.local) {
           take()
           select(ids)
           open()

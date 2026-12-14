@@ -2,6 +2,7 @@ import {parentsOf} from "../edit.js";
 import {inputsOf} from "../parameters.js";
 import {formatRow, pointKinds, type Source, type Declaration} from "../source.js";
 import {external, localPoint, numeric, offsets, type Local} from "./local.js";
+import type {Constant} from "./constants.js";
 
 /** An edit can only change a numeric literal or an independent @let. Never
  * replace an expression, an @solve root, a construction, or a branch index. */
@@ -27,6 +28,7 @@ export type Motion = {
   drives: Drive[];
   fixed: boolean;
   primary?: boolean;
+  constants?: Constant[];
 };
 export type Motions = Map<string, Motion>;
 export const keyOf = (v: Input) => v.owner + "." + v.field;

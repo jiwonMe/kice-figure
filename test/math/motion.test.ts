@@ -7,6 +7,7 @@ import {inspectMath} from "../../src/math/inspect.js";
 import {mathLibrary} from "../../src/math/library.js";
 import {moveHandle, type Handle} from "../../src/math/manipulate.js";
 import {pointMotions} from "../../src/math/motion/inputs.js";
+import {connectConstant, functionConstants} from "../../src/math/motion/constants.js";
 import {solveMotion} from "../../src/math/motion/solve.js";
 import {studyPoint} from "../../src/math/motion/study.js";
 import {mathPresets} from "../../src/math/presets.js";
@@ -144,6 +145,56 @@ test("a linked vector keeps both the length and the independent direction of the
     delta(a.points.B, next.points.B, 0, 32);
     assert.match(next.dsl, /C: TranslatePoint\(O by A -> B\)/);
   }
+});
+
+test("opting in to one literal keeps both intersection branches, midpoint and projection intact", () => {
+  const a = view(mathLibrary.find((q) => q.code === "TRI-05")!.dsl);
+  for (const id of ["A", "B", "M"]) {
+    const before = studyPoint(a.m, id, a.inspection.frame!)!;
+    assert(before.fixed);
+    assert.deepEqual(
+      before.constants?.map((q) => q.text),
+      ["0.55"],
+    );
+  }
+  const choice = studyPoint(a.m, "A", a.inspection.frame!)!.constants![0];
+  const b = view(connectConstant(a.dsl, choice));
+  assert.equal(studyPoint(b.m, "A", b.inspection.frame!)!.fixed, false);
+  for (const id of ["A", "B", "M", "H"]) delta(a.points[id], b.points[id], 0, 0);
+  const c = view(b.solve(["A"], {x: 12, y: -14}).dsl);
+  assert(c.world("A").y > a.world("A").y);
+  near(c.world("A").y, c.world("B").y);
+  near(c.world("A").x + c.world("B").x, Math.PI);
+  near(c.world("M").x, Math.PI / 2);
+  delta(a.points.H, c.points.H, 0, 0);
+  assert.equal(c.dsl.replace(/^@let: coef_g = .*$/m, "@let: coef_g = 0.55"), b.dsl);
+  assert.throws(() => connectConstant(c.dsl, choice), /함수식이 바뀌었/);
+});
+
+test("coefficient choices exclude powers, named inputs, branch indices, bounds and ineffective terms", () => {
+  const a = view(
+    source('f: Function("x^2-2*x", xMin=-1,xMax=3)\nP: Intersect(f,Axis(x),index=0)\nQ: Intersect(f,Axis(x),index=1)'),
+  );
+  assert(!studyPoint(a.m, "P", a.inspection.frame!)!.constants?.length);
+  const c = studyPoint(a.m, "Q", a.inspection.frame!)!.constants!;
+  assert.deepEqual(
+    c.map((q) => q.text),
+    ["2"],
+  );
+  assert.equal(c[0].start, 4);
+  const custom = readSource(
+    source(
+      '@let: coef_f = 1\nf: Function("x^2+${coef_f/2}*x+1e-2+1e-2", xMin=-3, xMax=5)\nI: Intersect(f,Axis(y),index=0)',
+    ),
+  );
+  const choices = functionConstants(custom, "I");
+  assert.deepEqual(
+    choices.map((q) => q.text),
+    ["1e-2", "1e-2"],
+  );
+  assert.equal(choices[0].variable, "coef_f2");
+  const dsl = connectConstant(custom.lines.join("\n"), choices[1]);
+  assert(dsl.includes("x^2+${coef_f/2}*x+1e-2+(${coef_f3})"));
 });
 
 test("solver probes distinguish true motion from values that cancel in constructions", () => {

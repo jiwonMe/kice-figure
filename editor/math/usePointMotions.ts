@@ -11,7 +11,7 @@ export function usePointMotions(mark: MathDiagramMark, output: Output, src: Sour
   useEffect(() => {
     const frame = output.inspection.frame
     const item = focus && raw.get(focus)
-    if (!frame || !item || item.local || item.fixed || motions.get(item.id) !== item) return
+    if (!frame || !item || item.local || motions.get(item.id) !== item) return
     let cancel: (() => void) | undefined
     const timer = setTimeout(() => {
       cancel = studyMath(mark, { frame, id: item.id }, (result) => {
