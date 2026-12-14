@@ -1,4 +1,5 @@
 import {pinScale} from "./pin-scale.js";
+import {windRose, windStyle} from "./pin-wind.js";
 import {pinPie, pieStyle} from "./pin-pie.js";
 import {cardStyle} from "../diagrams/card-schema.js";
 import {
@@ -21,6 +22,7 @@ export function mapDefinitions() {
       lon: longitude,
       lat: {type: "number", minimum: -90, maximum: 90},
       label: {type: "string"},
+      windRose,
       pie: pinPie,
       value: nonnegative,
       readout: object({
@@ -144,6 +146,7 @@ export function mapDefinitions() {
   };
   const pointLayers = {
     pinScale,
+    windStyle,
     pieStyle,
     pins: {type: "array", items: pin},
     routes: {
@@ -246,7 +249,7 @@ export function mapDefinitions() {
         {stroke: nonempty, strokeWidth: positive, dash: {type: "array", items: positive, minItems: 1}},
         [],
       ),
-      scaleBar: object({x: number, y: number, km: positive, fontSize: positive, strokeWidth: positive}, [
+      scaleBar: object({x: number, y: number, km: positive, fontSize: positive, strokeWidth: positive, framed: flag}, [
         "x",
         "y",
         "km",

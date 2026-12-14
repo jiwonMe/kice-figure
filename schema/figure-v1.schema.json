@@ -86880,6 +86880,92 @@
             }
           ]
         },
+        "windStyle": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "strokeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "step": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "zero": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.8
+            },
+            "rings": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "legend": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "radius": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "fontSize": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "label": {
+                  "type": "string"
+                },
+                "sample": {
+                  "enum": [
+                    "line",
+                    "fill"
+                  ]
+                },
+                "opening": {
+                  "enum": [
+                    "east",
+                    "west"
+                  ]
+                },
+                "frameWidth": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ]
+            }
+          },
+          "required": [
+            "radius"
+          ]
+        },
         "pieStyle": {
           "type": "object",
           "additionalProperties": false,
@@ -87089,6 +87175,49 @@
               },
               "label": {
                 "type": "string"
+              },
+              "windRose": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "values": {
+                    "oneOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "minItems": 8,
+                        "maxItems": 8
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "minItems": 16,
+                        "maxItems": 16
+                      }
+                    ]
+                  },
+                  "radius": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "values"
+                ]
               },
               "pie": {
                 "type": "object",
@@ -87809,6 +87938,9 @@
             "strokeWidth": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "framed": {
+              "type": "boolean"
             }
           },
           "required": [
@@ -89186,6 +89318,92 @@
             }
           ]
         },
+        "windStyle": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "strokeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "step": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "zero": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.8
+            },
+            "rings": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "legend": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "radius": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "fontSize": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "label": {
+                  "type": "string"
+                },
+                "sample": {
+                  "enum": [
+                    "line",
+                    "fill"
+                  ]
+                },
+                "opening": {
+                  "enum": [
+                    "east",
+                    "west"
+                  ]
+                },
+                "frameWidth": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ]
+            }
+          },
+          "required": [
+            "radius"
+          ]
+        },
         "pieStyle": {
           "type": "object",
           "additionalProperties": false,
@@ -89395,6 +89613,49 @@
               },
               "label": {
                 "type": "string"
+              },
+              "windRose": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "values": {
+                    "oneOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "minItems": 8,
+                        "maxItems": 8
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "minItems": 16,
+                        "maxItems": 16
+                      }
+                    ]
+                  },
+                  "radius": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "values"
+                ]
               },
               "pie": {
                 "type": "object",

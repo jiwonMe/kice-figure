@@ -121,25 +121,5 @@ export function dragWorldBar(m: WorldMapMark, part: "km" | "scale", dx: number, 
 export function worldBarMarks(m: WorldMapMark): Mark[] {
   const info = worldBarLayout(m);
   if (!info) return [];
-  const {bar, width, rect} = info;
-  const marks = scaleMarks(bar, width);
-  if (bar.framed) {
-    const val = <const T>(value: T) => ({value});
-    const gap = (bar.fontSize ?? 15) * 0.26;
-    marks.unshift({
-      type: "rect",
-      encode: {
-        update: {
-          x: val(rect.x - gap),
-          y: val(rect.y - gap),
-          width: val(rect.width + 2 * gap),
-          height: val(rect.height + 2 * gap),
-          stroke: val("#111111"),
-          strokeWidth: val((bar.strokeWidth ?? 1.15) * 0.63),
-          fill: val("#ffffff"),
-        },
-      },
-    });
-  }
-  return marks;
+  return scaleMarks(info.bar, info.width);
 }

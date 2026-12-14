@@ -75,6 +75,8 @@ export function mapTerms(marks: FigureMark[]) {
     if (m.pinScale)
       terms.add(m.pinScale.mode === "area" ? "비례원 지도 원의 넓이" : "도형표현도 구간별 원의 크기 명암 계급 원 기호");
     if (m.pins?.some((p) => p.readout)) terms.add("지점 수치 상자 관측값 규모");
+    if (m.windStyle)
+      terms.add("지점별 풍향도 풍배도 바람장미 풍향별 관측 횟수 백분율 빈도 기후 " + (m.windStyle.legend?.label ?? ""));
     if (m.pieStyle) terms.add("지점별 원그래프 도넛그래프 구성비 " + m.pieStyle.series.map((q) => q.text).join(" "));
     if (m.pins?.some((p) => p.card?.coordinates)) terms.add("위도 경도 도분초 좌표 카드");
     if (m.type === "koreaMap") {
@@ -159,8 +161,10 @@ export function mapGuidance(
   const current = maps(doc.marks ?? [], scope);
   if (!current.length && scope.selected?.length) return;
   const water = riverIntent(query);
+  const rose = /풍향도|풍배도|바람장미|풍향별관측|풍향관측지도|windrose/.test(query);
   const pie = /원그래프|도넛차트|도넛그래프|구성비|항만별|품목별비중|piechart/.test(query);
   const geographic =
+    rose ||
     (pie && /항만별|지점별|항구별|도시별/.test(query)) ||
     coordinateRequest.test(query) ||
     guideRequest.test(query) ||
@@ -326,6 +330,10 @@ export function mapGuidance(
   )
     notes.push(
       '원 기호는 지도 자체의 pinScale과 pins를 쓴다. 각 핀의 lon,lat,label은 필수다. 수치가 있으면 value(0 이상), 구간만 알려지면 band(1부터 순서대로) 중 하나만 넣는다. 수치를 지어내지 않는다. 넓이 비례는 pinScale:{"mode":"area","referenceValue":400,"referenceRadius":12,"legend":{"title":"인구","unit":"(만 명)"}}. 구간별 크기와 명암은 pinScale:{"mode":"bands","bands":[{"min":0,"radius":3,"fill":"#fff"},{"min":200,"radius":7,"fill":"#999"}],"legend":{}}. min은 오름차순, 시작값 포함. band는 bands 모드에서만 허용한다. 범례는 자동이다.',
+    );
+  if (selected?.windStyle || rose)
+    notes.push(
+      '풍향별 빈도에는 koreaMap 또는 worldMap을 쓴다. 지도에 "windStyle":{"radius":36,"step":10,"rings":2,"legend":{"x":18,"y":16}}를 한 번 지정한다. pins의 해당 지점에 {"lon":128.08,"lat":35.31,"symbol":"none","label":"","windRose":{"values":[6,4,5,9,20,15,4,7]}}처럼 넣는다. values는 북쪽부터 시계 방향으로 8개 또는 16개의 백분율이다. 무풍을 임의 배분하거나 합계를 100으로 정규화하지 않는다. 없는 관측값을 지어내지 않는다. 다른 기호·지점·경계는 유지한다.',
     );
   if (selected?.pieStyle || pie)
     notes.push(

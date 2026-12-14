@@ -189,7 +189,13 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
             value={bar.fontSize ?? 15}
             onChange={(fontSize, k) => change({ scaleBar: { ...bar, fontSize } }, k)}
           />
-          <button title="축척 크기 자동 맞춤" onClick={() => change({ scaleBar: defaultBar(m) })}>
+          <Toggle checked={!!bar.framed} change={(framed) => change({ scaleBar: { ...bar, framed } })}>
+            축척 흰 상자
+          </Toggle>
+          <button
+            title="축척 크기 자동 맞춤"
+            onClick={() => change({ scaleBar: { ...defaultBar(m), framed: bar.framed } })}
+          >
             <RotateCcw />
           </button>
         </div>

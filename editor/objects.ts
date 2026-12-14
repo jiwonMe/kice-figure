@@ -4,6 +4,7 @@ import {isKitPreset,makeKit,type KitPreset} from '../src/probability/presets'
 import {isMathAsset,placeMathAsset,type MathAsset} from '../src/math/library'
 import {isMathPreset,mathMark,mathPresets,type MathPreset} from '../src/math/presets'
 import {switchGrid} from '../src/maps/coordinate-grid'
+import {windMap} from '../src/maps/wind/preset'
 import {makeGridMap} from '../src/maps/grid/presets'
 import {makeIsoline} from '../src/earth/isoline/presets'
 import {makeSedimentSurface} from '../src/earth/sediment-surface-edit'
@@ -74,6 +75,7 @@ export type ObjectKind =
   | 'terrainMap'
   | 'pressureMap'
   | 'studyAreas'
+  | 'windMap'
   | 'emptyGridMap'
   | 'emptyField'
   | 'crackSample'
@@ -561,6 +563,8 @@ export function createObject(
         ? switchGrid({ ...map, name: '경위도 좌표망', centralMeridian: 0, equator: box.height / 2 }, true)
         : map
     }
+    case 'windMap':
+      return windMap(cx,cy,unit)
     case 'koreaMap':
       return { type: kind, ...frame(250, 238), level: 'province', fontSize: size(15), regions: [] }
     case 'normalTable':case 'distributionTable':return probabilityTable(kind,cx,cy,unit)

@@ -5,6 +5,7 @@ import {coordinateGrid} from "./coordinate-grid.js";
 import {scaleRect} from "./map-scale.js";
 import {worldBarLayout} from "./world-distance.js";
 import {readoutBox} from "./pin-readout.js";
+import {windKey, windLayout} from "./wind/geometry.js";
 import {pieBounds, pieFootprint, pieKey} from "./pie-geometry.js";
 import {scaledPin} from "./pin-scale.js";
 import {mapCardLayout} from "./coordinate-label.js";
@@ -203,7 +204,9 @@ function outside(m: MapObject, b: MapBox) {
 }
 type Surface = {clipped: boolean; map: MapObject; items: MapItem[]; radius: number; windows: MapBox[]; keys: MapBox[]};
 function surface(map: MapObject, items: MapItem[], radius = 0, windows: MapBox[] = [], clipped = false): Surface {
-  const keys = [legendBox(map), scaleBox(map), pieKey(map.pieStyle)?.box].filter((b): b is MapBox => !!b);
+  const keys = [legendBox(map), scaleBox(map), windKey(map.windStyle)?.box, pieKey(map.pieStyle)?.box].filter(
+    (b): b is MapBox => !!b,
+  );
   return {map, items, radius, windows, clipped, keys};
 }
 // Check the ink the student will see. Projection changes the spacing
@@ -305,6 +308,7 @@ export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[], op
   for (const view of labelViews(m, items)) {
     const fixed = [...view.keys, ...view.windows];
     for (const q of view.items) {
+      if (q.pin?.windRose && view.map.windStyle) fixed.push(windLayout(view.map.windStyle, q.pin.windRose, q).box);
       if (q.pin?.pie && view.map.pieStyle) fixed.push(pieBounds(view.map.pieStyle, q.pin.pie, q));
       if (printable(q)) {
         if ((!moving || moving.has(q.id)) && (!q.row.card || options?.cards)) {

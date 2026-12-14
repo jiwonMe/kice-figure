@@ -5,6 +5,7 @@ export interface MapScaleBar {
   km: number;
   fontSize?: number;
   strokeWidth?: number;
+  framed?: boolean;
 }
 
 const val = <const T>(value: T) => ({value});
@@ -19,7 +20,8 @@ export function roundDistance(km: number) {
 export function scaleRect({x, y, km, fontSize: s = 15}: MapScaleBar, width: number) {
   return {x: x - 0.36 * s, y: y - 1.27 * s, width: width + s * (2.05 + 0.25 * String(km).length), height: 1.4 * s};
 }
-export function scaleMarks({x, y, km, fontSize: s = 15, strokeWidth: sw = 1.15}: MapScaleBar, width: number): Mark[] {
+export function scaleMarks(bar: MapScaleBar, width: number): Mark[] {
+  const {x, y, km, fontSize: s = 15, strokeWidth: sw = 1.15} = bar;
   const x2 = x + width;
   const tick = s * 0.36;
   const text = (x: number, label: string, align: "center" | "left" = "center"): Mark => ({
@@ -37,7 +39,7 @@ export function scaleMarks({x, y, km, fontSize: s = 15, strokeWidth: sw = 1.15}:
       },
     },
   });
-  return [
+  const marks: Mark[] = [
     {
       type: "path",
       encode: {
@@ -53,4 +55,23 @@ export function scaleMarks({x, y, km, fontSize: s = 15, strokeWidth: sw = 1.15}:
     text(x2, String(km)),
     text(x2 + s * (String(km).length * 0.25 + 0.13), "km", "left"),
   ];
+  if (bar.framed) {
+    const rect = scaleRect(bar, width);
+    const gap = s * 0.26;
+    marks.unshift({
+      type: "rect",
+      encode: {
+        update: {
+          x: val(rect.x - gap),
+          y: val(rect.y - gap),
+          width: val(rect.width + gap * 2),
+          height: val(rect.height + gap * 2),
+          stroke: val("#111111"),
+          strokeWidth: val(sw * 0.63),
+          fill: val("#ffffff"),
+        },
+      },
+    });
+  }
+  return marks;
 }

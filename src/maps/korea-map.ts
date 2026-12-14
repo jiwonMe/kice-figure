@@ -57,6 +57,7 @@ export interface KoreaMapMark {
   fontSize?: number;
   /** Longitude / latitude in degrees. Independent of the administrative level. */
   pinScale?: import("./pin-scale.js").PinScale;
+  windStyle?: import("./wind/model.js").WindStyle;
   pieStyle?: import("./pin-pie.js").PieStyle;
   pins?: MapPin[];
   routes?: MapRoute[];

@@ -1,4 +1,6 @@
 import type {Mark} from "vega";
+import {validateWind} from "./wind/model.js";
+import {paintWind, windLegendMarks} from "./wind/paint.js";
 import {validatePies} from "./pin-pie.js";
 import {paintPie, pieLegendMarks} from "./pie-render.js";
 import type {MapObject} from "./map-places.js";
@@ -36,11 +38,13 @@ export function scaledCard(c: CardStyle, px: (n: number) => number) {
 export class MapCards {
   constructor(private readonly m: MapObject) {
     validatePies(m);
+    validateWind(m);
   }
   private wires = new DiagramPainter(1);
   private boxes = new DiagramPainter(1);
   add(q: MapPin | MapRegion, x: number, y: number, size: number) {
     if (!Number.isFinite(x + y)) return;
+    if ("lon" in q && q.windRose && this.m.windStyle) paintWind(this.m.windStyle, q, x, y, this.wires, this.boxes);
     if ("lon" in q && q.pie && this.m.pieStyle) paintPie(this.m.pieStyle, q, x, y, this.wires, this.boxes);
     if ("lon" in q && q.readout) paintReadout(this.boxes, q, x + (q.dx ?? 0), y + (q.dy ?? -18), q.fontSize ?? size);
     if (!q.card || q.label == null) return;
@@ -61,10 +65,15 @@ export class MapCards {
     );
   }
   get marks() {
-    return [...this.wires.marks, ...this.boxes.marks, ...pieLegendMarks(this.m.pieStyle)];
+    return [
+      ...this.wires.marks,
+      ...this.boxes.marks,
+      ...pieLegendMarks(this.m.pieStyle),
+      ...windLegendMarks(this.m.windStyle),
+    ];
   }
   get active() {
-    return this.boxes.marks.length > 0 || !!this.m.pieStyle?.legend;
+    return this.boxes.marks.length > 0 || !!this.m.pieStyle?.legend || !!this.m.windStyle?.legend;
   }
   world(marks: Mark[], width: number, height: number, localClip = false): Mark[] {
     if (!this.active && !localClip) return marks;

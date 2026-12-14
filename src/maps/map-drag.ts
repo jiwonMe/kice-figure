@@ -1,4 +1,5 @@
 import {dragWorldBar} from "./world-distance.js";
+import {dragWind, type WindPart} from "./wind/drag.js";
 import {dragPie} from "./pie-drag.js";
 import type {PiePart} from "./pie-controls.js";
 import {detailMap, changeDetail, dragDetail, type InsetHandle} from "./world-enlargement.js";
@@ -19,6 +20,7 @@ import {pinProjector} from "./pin-coordinates.js";
 import {koreaLayout} from "./korea-map.js";
 export type MapPart =
   | InsetHandle
+  | WindPart
   | PiePart
   | "readout"
   | "graticule"
@@ -65,6 +67,7 @@ export function dragMap(
   alt = false,
 ): MapObject {
   const {id, part} = hit;
+  if (part.startsWith("wind")) return dragWind(m, hit, a, b, ids, shift, alt);
   if (part.startsWith("pie")) return dragPie(m, hit, a, b, ids, shift, alt);
   if (m.type === "worldMap" && (part === "graticule" || part === "graticuleLabel"))
     return shiftGraticule(m, Number(id), part, a, b, shift, alt);

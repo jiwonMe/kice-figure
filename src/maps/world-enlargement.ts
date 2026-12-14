@@ -50,6 +50,7 @@ function dot(pin: MapPin, radius?: number): MapPin {
     card: undefined,
     readout: undefined,
     pie: undefined,
+    windRose: undefined,
     ...(radius != null && !pin.area && {radius}),
   });
 }
@@ -93,6 +94,7 @@ export function detailMap(m: WorldMapMark, q: MapEnlargement): WorldMapMark {
     frame: false,
     classes: m.classes ? {...m.classes, legend: undefined} : undefined,
     pinScale: m.pinScale ? {...m.pinScale, legend: undefined} : undefined,
+    windStyle: m.windStyle ? {...m.windStyle, legend: undefined} : undefined,
     pieStyle: m.pieStyle ? {...m.pieStyle, legend: undefined} : undefined,
     pins: q.labels === "overview" ? m.pins?.map((p) => dot(p)) : m.pins,
   };

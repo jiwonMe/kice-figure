@@ -1,4 +1,5 @@
 import {mapEnvelope} from "./map-envelope.js";
+import {windKey, windLayout} from "./wind/geometry.js";
 import {pieBounds, pieKey} from "./pie-geometry.js";
 import {graticuleLayout} from "./graticule-layout.js";
 import {mapCardLayout} from "./coordinate-label.js";
@@ -65,7 +66,10 @@ export function cardViewport(m: MapObject, items: MapItem[]) {
   }
   const key = pieKey(m.pieStyle);
   if (key) include(key.box);
+  const wind = windKey(m.windStyle);
+  if (wind) include(wind.box);
   for (const q of items) {
+    if (q.pin?.windRose && m.windStyle) include(windLayout(m.windStyle, q.pin.windRose, q).box);
     if (q.pin?.pie && m.pieStyle) include(pieBounds(m.pieStyle, q.pin.pie, q));
     if (!q.row.card && !q.pin?.readout) continue;
     const b = occupiedLabelBox(q);

@@ -1,4 +1,5 @@
 import {scalePinUnits} from "./pin-scale.js";
+import {scaleWind} from "./wind/model.js";
 import {scalePies} from "./pin-pie.js";
 import {scaledCard} from "./map-cards.js";
 import type {MapObject} from "./map-places.js";
@@ -20,6 +21,7 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
   m.fontSize = px(m.fontSize ?? (m.type === "worldMap" ? 24 : 18));
   if (m.pinScale) scalePinUnits(m.pinScale, px);
   scalePies(m, px);
+  scaleWind(m, px);
   const legend = m.classes?.legend;
   if (legend) {
     place(legend);
