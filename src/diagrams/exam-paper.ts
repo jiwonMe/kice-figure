@@ -96,7 +96,7 @@ function rulings(p: DiagramPainter, m: ExamPaperMark, q: PaperGeometry) {
     Math.max(pad, side === edge && (q.bindingRow || binding === "clip") ? size : 0, clear);
   const l = reserve("left"),
     r = w - reserve("right"),
-    t = reserve("top"),
+    t = Math.max(reserve("top"), q.header ? q.header.bottom + pad : 0),
     b = h - reserve("bottom");
   if (l >= r || t >= b) return;
   const sw = 0.52 * (m.strokeWidth ?? 1),
@@ -126,8 +126,34 @@ export function examPaper(m: ExamPaperMark) {
   hardware(p, q, false, ink);
   face(p, m, q);
   rulings(p, m, q);
+  if (q.header && m.title) {
+    const {left, right, top, bottom, height, corner: r} = q.header;
+    // The top corners follow the paper. The lower edge is a straight rule.
+    const path =
+      "M" +
+      left +
+      "," +
+      bottom +
+      "V" +
+      (top + r) +
+      (r ? "Q" + left + "," + top + " " + (left + r) + "," + top : "") +
+      "H" +
+      (right - r) +
+      (r ? "Q" + right + "," + top + " " + right + "," + (top + r) : "") +
+      "V" +
+      bottom +
+      "Z";
+    p.path(path, p.strokeWidth, m.header?.fill ?? "#e5e5e5", ink);
+    const spare = q.bindingRow || q.binding === "clip" ? q.size : 0;
+    const gap = Math.min((right - left) * 0.3, Math.max(r, spare, fs * 0.4));
+    const line = right - left - 2 * gap;
+    const width = Math.max(1, printLabelWidth(m.title, fs));
+    const size = Math.min(fs, height * 0.91, (fs * line) / width);
+    const x = left + gap + limitCenter(titleX - left - gap, (width * size) / fs, line);
+    p.text(x, (top + bottom) / 2, m.title, {fontSize: size, fill: ink}, m, "title");
+  }
   hardware(p, q, true, ink);
-  if (m.title) {
+  if (m.title && !q.header) {
     const gap = Math.min(w, Math.max(fs * 0.6, printLabelWidth(m.title, fs) + fs * 0.52));
     const x = limitCenter(titleX, gap, w);
     p.rect(x - gap / 2, -p.strokeWidth, gap, p.strokeWidth * 2, 0, m.fill ?? "#ffffff");

@@ -17,6 +17,15 @@ export function PaperGrip({ shape: s, z }: { shape: PaperGripShape; z: number })
       </g>
     )
   }
+  if (s.part === 'header')
+    return (
+      <g>
+        <path d="M-31 0H31" className="part-line" pointerEvents="none" />
+        <rect x={-26} y={-9} width="52" height="18" className="handle-target" />
+        <rect x={-13} y={-3} width="26" height="6" rx="3" className="control-surface" />
+        <path d="M-3 -5L0 -8L3 -5M-3 5L0 8L3 5" className="part-line part-detail" />
+      </g>
+    )
   if (s.part === 'edge')
     return (
       <g transform={'rotate(' + s.angle + ')'}>

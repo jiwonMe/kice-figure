@@ -32,7 +32,28 @@ export function paperLayout(m: ExamPaperMark) {
   const pitch = Math.max(m.pitch ?? 24, h / 180, m.ruling === "grid" ? w / 180 : 0);
   const margin = Math.min(m.margin ?? 12, w / 2, h / 2);
   const titleX = limit((m.titleAt ?? 0.5) * w, Math.min(w / 2, corner + fs), Math.max(w / 2, w - corner - fs));
+  // A header belongs inside the sheet. Reserve real hardware above it, and
+  // keep its divider out of the diagonal of a folded top corner.
+  const inner = binding === "board" ? Math.min(size * 1.28, w * 0.45, h * 0.45) : 0;
+  const foldedTop = binding === "fold" && (edge === "top" || edge === "left");
+  const top =
+    foldedTop || (edge === "top" && (bindingRow || binding === "clip"))
+      ? Math.min(h * 0.8, Math.max(corner, bindingRow ? diameter * 0.9 : size))
+      : inner;
+  const clear = binding === "fold" && !foldedTop ? size : Math.max(inner, corner);
+  const bandCorner = !top && binding !== "fold" ? corner : 0;
+  const available = Math.max(0, h - top - clear);
+  const bandHeight = limit(
+    m.header?.height ?? fs * 1.76,
+    Math.min(available, Math.max(bandCorner, fs * 1.1)),
+    available,
+  );
+  const header =
+    m.header && m.title && bandHeight > 0
+      ? {top, bottom: top + bandHeight, height: bandHeight, left: inner, right: w - inner, corner: bandCorner}
+      : undefined;
   return {
+    header,
     w,
     h,
     fs,

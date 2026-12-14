@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 753, "height": 365},
+  "description": "2025-CSAT-hangukji-Q16-F01 · 시도별 재생 에너지 발전량 구성 · 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "발전원별 발전량의 비율",
+      "x": 45.2,
+      "y": 227.48,
+      "width": 419.85,
+      "height": 184.91,
+      "fontSize": 20.28,
+      "strokeWidth": 0.98,
+      "categories": ["충북", "(가)", "(나)", "(다)"],
+      "series": [
+        {"name": "A", "kind": "bar", "values": [67.6, 57.9, 90.8, 65.3], "fill": "#e4e4e4", "strokeWidth": 0.87},
+        {"name": "B", "kind": "bar", "values": [0, 41.7, 8.2, 0], "fill": "#989898", "strokeWidth": 0.87},
+        {
+          "name": "C",
+          "kind": "bar",
+          "values": [32.4, 0, 1.0, 21.7],
+          "fill": "#ffffff",
+          "strokeWidth": 0.91,
+          "pattern": {"kind": "hatch", "angle": 45, "spacing": 5.3, "size": 0.96}
+        },
+        {"name": "D", "kind": "bar", "values": [0, 0.4, 0, 13], "fill": "#ffffff", "strokeWidth": 0.89}
+      ],
+      "left": {
+        "max": 100,
+        "step": 20,
+        "labelGap": 4.4,
+        "tickLength": 6.47,
+        "title": {"text": "(%)", "dx": -2.95, "dy": 3.85, "fontSize": 20.34}
+      },
+      "barWidth": 41.84,
+      "stacked": true,
+      "grid": "left",
+      "gridDash": [4, 2.11],
+      "gridWidth": 0.73,
+      "categorySize": 20.25,
+      "categoryGap": 6.51,
+      "tickSize": 21.33,
+      "legend": {
+        "x": 34.34,
+        "y": 42.65,
+        "padding": 7.08,
+        "strokeWidth": 1.23,
+        "fontSize": 21.15,
+        "width": 351.28,
+        "swatchWidth": 31.91,
+        "swatchHeight": 16.94,
+        "rowHeight": 17.08,
+        "gap": 5.42,
+        "columns": 4
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "발전량을 비교한 네 시도",
+      "x": 517.7,
+      "y": 9.14,
+      "width": 226.25,
+      "height": 345.96000000000004,
+      "level": "province",
+      "view": {"east": 1018384.97, "north": 1758603.91, "km": 407.45425, "rotation": -0.028},
+      "strokeWidth": 0.73,
+      "stroke": "#151515",
+      "fontSize": 24,
+      "regions": [
+        {"id": "41", "fill": "#b2b2b2"},
+        {"id": "43", "fill": "#b2b2b2"},
+        {"id": "46", "fill": "#b2b2b2"},
+        {"id": "50", "fill": "#b2b2b2"}
+      ],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "26", "27", "31", "47", "48", "29", "46", "52", "50"],
+      "insets": [
+        {"area": "ulleung", "x": 211.1, "y": 38.66, "width": 15, "height": 15, "padding": 4.05},
+        {"area": "dokdo", "x": 217.55, "y": 53.66, "width": 8.55, "height": 8.55, "padding": 3.52}
+      ],
+      "detail": 0.18,
+      "islandMinKm2": 2.34,
+      "frameWidth": 1.17
+    },
+    {
+      "type": "text",
+      "name": "＊수력(양수식 제외), 조력, 태양광, 풍력",
+      "encode": {
+        "update": {
+          "x": {"value": 8.26},
+          "y": {"value": 320.81},
+          "text": {"value": "＊수력(양수식 제외), 조력, 태양광, 풍력 발전량의 합을 100%로 함."},
+          "fontSize": {"value": 15.9},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2022)",
+      "encode": {
+        "update": {
+          "x": {"value": 8.87},
+          "y": {"value": 345.82},
+          "text": {"value": "(2022)"},
+          "fontSize": {"value": 17.07},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(한국에너지공단)",
+      "encode": {
+        "update": {
+          "x": {"value": 469.23},
+          "y": {"value": 345.82},
+          "text": {"value": "(한국에너지공단)"},
+          "fontSize": {"value": 17.07},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

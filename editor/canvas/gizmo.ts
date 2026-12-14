@@ -56,6 +56,8 @@ export type Handle = {
   linkDrop?: LinkDrop
   grab?: (dx: number, dy: number) => Drag
   centerDrag?: Drag
+  /** This part has its own Alt gesture, e.g. reset to automatic spacing. */
+  handlesAlt?: boolean
   showFor?: string[]
   nudge?: Drag
   visual?: GizmoShape

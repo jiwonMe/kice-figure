@@ -48,6 +48,34 @@ export default {
     await drag(h("종이 접기"), -10, -10);
     assert.ok((await get()).size > 36);
     await shot("paper-title");
+    await button("기본 자료지").click();
+    await button("제목 줄 넣기").click();
+    await wait();
+    const baseHeight = (await get()).fontSize * 1.76;
+    await page.keyboard.down("Shift");
+    await drag(h("자료지 제목 줄 높이"), 0, 27);
+    await page.keyboard.up("Shift");
+    const header = (await get()).header;
+    assert(header.height > baseHeight);
+    assert.equal(header.height % 5, 0);
+    const heading = await page.locator(".drawing text").filter({hasText: "재료"}).first().boundingBox();
+    await page.mouse.dblclick(heading.x + heading.width / 2, heading.y + heading.height / 2);
+    await edit.fill("〈답사 계획서〉");
+    await edit.press("Enter");
+    await wait();
+    assert.equal((await get()).title, "〈답사 계획서〉");
+    await shot("paper-header");
+    await page.keyboard.down("Alt");
+    await drag(h("자료지 제목 줄 높이"), 0, -10);
+    await page.keyboard.up("Alt");
+    assert.equal((await get()).header.height, undefined);
+    await page.keyboard.down("Alt");
+    await drag(h("자료지 제목 위치"), 20, 0);
+    await page.keyboard.up("Alt");
+    assert.equal((await get()).titleAt, 0.5);
+    await button("테두리에 쓰기").click();
+    await wait();
+    assert.equal((await get()).header, undefined);
   },
   async dialogueMap({page,json,wait,shot}) {
     await page.goto("http://figure.test/?figure=2024-SEP-hangukji-Q10-F01");

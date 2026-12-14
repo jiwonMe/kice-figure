@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 740, "height": 330},
+  "description": "2025-JUN-hangukji-Q09-F01 · 충청 지방 답사 계획서와 후보 지점 · 지도 속 지점은 인쇄된 위치에서 읽은 근사 좌표다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "충청 지방 답사 계획서",
+      "x": 8.31,
+      "y": 8.52,
+      "width": 714.62,
+      "height": 305.46,
+      "binding": "plain",
+      "pages": 3,
+      "offset": 4.15,
+      "strokeWidth": 1.01,
+      "stroke": "#111111",
+      "corner": 13.77,
+      "title": "〈충청 지방 답사 계획서〉",
+      "header": {"height": 41.97, "fill": "#e4e4e4"},
+      "fontSize": 23.95
+    },
+    {
+      "type": "table",
+      "name": "일정별 답사 내용",
+      "x": 25.47,
+      "y": 69.6,
+      "columns": [{"width": 100.81}, {"width": 308.45}],
+      "rows": [
+        {"height": 35.54, "cells": [{"text": "답사 일정", "fill": "#ebebeb"}, {"text": "답사 내용", "fill": "#ebebeb"}]},
+        {
+          "height": 64.34,
+          "cells": [
+            "1일 차",
+            {"text": "석회암을 원료로 하는 대규모 시멘트\n공장 방문", "align": "left", "padding": 14.92, "lineHeight": 27.66, "fontSize": 19.32}
+          ]
+        },
+        {
+          "height": 64.38,
+          "cells": [
+            "2일 차",
+            {
+              "text": "지식 기반형 산업의 육성을 위해 민간\n기업의 주도로 조성된 기업도시 방문",
+              "align": "left",
+              "padding": 14.92,
+              "lineHeight": 27.66,
+              "fontSize": 19.32
+            }
+          ]
+        },
+        {
+          "height": 63.75,
+          "cells": [
+            "3일 차",
+            {"text": "지식 첨단 산업을 이끄는 대덕 연구\n개발 특구 방문", "align": "left", "padding": 14.92, "lineHeight": 27.66, "fontSize": 19.32}
+          ]
+        }
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0.96,
+      "fontSize": 19.56,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "koreaMap",
+      "name": "충청 지방 답사 지점",
+      "x": 468,
+      "y": 54,
+      "width": 243,
+      "height": 258,
+      "level": "city",
+      "view": {"east": 1041555.93, "north": 1847315.14, "km": 142.03132, "rotation": 0.3762},
+      "strokeWidth": 0.56,
+      "stroke": "#333333",
+      "fontSize": 22.42,
+      "regions": [],
+      "provinces": ["30", "43"],
+      "scaleBar": {"x": 161.47000000000003, "y": 237.58999999999997, "km": 25, "fontSize": 19, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.72,
+      "outline": {"strokeWidth": 1.38, "dash": [4, 1, 2, 1], "mainland": true},
+      "pins": [
+        {
+          "lon": 128.319802,
+          "lat": 37.026689,
+          "label": "A",
+          "dx": 30.95,
+          "dy": -40.81,
+          "radius": 5.32,
+          "fill": "#000000",
+          "leader": true,
+          "leaderWidth": 0.82,
+          "leaderGap": 1.2,
+          "haloWidth": 1.8
+        },
+        {
+          "lon": 127.824317,
+          "lat": 37.012455,
+          "label": "B",
+          "dx": -32.24,
+          "dy": -44.89,
+          "radius": 5.32,
+          "fill": "#000000",
+          "leader": true,
+          "leaderWidth": 0.82,
+          "leaderGap": 1.2,
+          "haloWidth": 1.8
+        },
+        {
+          "lon": 127.562184,
+          "lat": 36.935016,
+          "label": "C",
+          "dx": -35.29,
+          "dy": -36.93,
+          "radius": 5.32,
+          "fill": "#000000",
+          "leader": true,
+          "leaderWidth": 0.82,
+          "leaderGap": 1.2,
+          "haloWidth": 1.8
+        },
+        {
+          "lon": 127.373369,
+          "lat": 36.385696,
+          "label": "D",
+          "dx": -31.27,
+          "dy": -26.03,
+          "radius": 5.32,
+          "fill": "#000000",
+          "leader": true,
+          "leaderWidth": 0.82,
+          "leaderGap": 1.2,
+          "haloWidth": 1.8
+        }
+      ]
+    }
+  ]
+}

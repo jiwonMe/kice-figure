@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 452},
+  "description": "2025-CSAT-hangukji-Q03-F01 · 논리 조건으로 충청남도의 군 선택하기 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examCard",
+      "name": "선택 조건",
+      "x": 387.34,
+      "y": 59.12,
+      "width": 757.48,
+      "height": 101.33,
+      "strokeWidth": 0.92,
+      "align": "left",
+      "paddingX": 9.13,
+      "paddingY": 0,
+      "fontSize": 19.24,
+      "leading": 32.16,
+      "wrap": false,
+      "text": "〈조건 1〉: [ (면적당 도로 연장 > 0.7 km/km²)  AND  (인구 밀도 > 150명/km²) ]\n〈조건 2〉: 〈조건 1〉을 만족하는 지역 중\n　　　　　　　　　[ (전통 시장 수 < 3개)  OR  (1인당 지역 내 총생산 > 7천만 원) ]인 군을 선택함."
+    },
+    {
+      "type": "text",
+      "name": "＊X AND Y: X 조건과 Y 조건을 모두",
+      "encode": {
+        "update": {
+          "x": {"value": 28.1},
+          "y": {"value": 127.09},
+          "text": {"value": "＊X AND Y: X 조건과 Y 조건을 모두 만족하는 것을 의미함."},
+          "fontSize": {"value": 17.79},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊＊X OR Y: X 조건과 Y 조건 중 하",
+      "encode": {
+        "update": {
+          "x": {"value": 11.97},
+          "y": {"value": 152.83},
+          "text": {"value": "＊＊X OR Y: X 조건과 Y 조건 중 하나만 만족해도 되는 것을 의미함."},
+          "fontSize": {"value": 17.79},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "table",
+      "name": "충남 다섯 시군의 도로·인구·시장·지역 내 총생산",
+      "x": 8.58,
+      "y": 180.88,
+      "columns": [{"width": 54.82}, {"width": 115.12}, {"width": 97.84}, {"width": 111.45}, {"width": 111.23}],
+      "rows": [
+        {
+          "height": 62.51,
+          "cells": [
+            {"text": "구분", "fontSize": 17.54, "lineHeight": 22.28, "fill": "#ebebeb"},
+            {"text": "면적당 도로\n연장(km/km²)", "fontSize": 17.54, "lineHeight": 22.28, "fill": "#ebebeb"},
+            {"text": "인구 밀도\n(명/km²)", "fontSize": 17.54, "lineHeight": 22.28, "fill": "#ebebeb"},
+            {"text": "전통 시장 수\n(개)", "fontSize": 17.54, "lineHeight": 22.28, "fill": "#ebebeb"},
+            {"text": "1인당 지역 내\n총생산(천만 원)", "fontSize": 17.54, "lineHeight": 22.28, "fill": "#ebebeb"}
+          ]
+        },
+        {"height": 35.33, "cells": ["A", "0.6", "236.8", "1", "7.7"]},
+        {"height": 35.66, "cells": ["B", "1.2", "238.0", "4", "11.1"]},
+        {"height": 34.39, "cells": ["C", "0.8", "222.4", "5", "3.9"]},
+        {"height": 35.36, "cells": ["D", "1.0", "167.7", "6", "3.8"]},
+        {"height": 35.47, "cells": ["E", "0.7", "119.4", "2", "3.9"]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 1,
+      "fontSize": 20.36,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "koreaMap",
+      "name": "충남 후보지 지표",
+      "x": 511,
+      "y": 177,
+      "width": 258,
+      "height": 261,
+      "level": "city",
+      "view": {"east": 944721.15, "north": 1826058.35, "km": 148.17539, "rotation": 0.0497},
+      "strokeWidth": 0.66,
+      "stroke": "#333333",
+      "fontSize": 23,
+      "regions": [
+        {"id": "44270", "fill": "#b2b2b2", "label": "A", "dx": -1.96, "dy": -1.03, "haloWidth": 1.8},
+        {"id": "44210", "fill": "#b2b2b2", "label": "B", "dx": 1.9, "dy": 1.48, "haloWidth": 1.8},
+        {"id": "44800", "fill": "#b2b2b2", "label": "C", "dx": 1.7, "dy": 0.53, "haloWidth": 1.8},
+        {"id": "44180", "fill": "#b2b2b2", "label": "D", "dx": -0.38, "dy": 17.87, "haloWidth": 1.8},
+        {"id": "44150", "fill": "#b2b2b2", "label": "E", "dx": 6.5, "dy": 13.74, "haloWidth": 1.8}
+      ],
+      "province": "44",
+      "scaleBar": {"x": 166.52999999999997, "y": 254.76, "km": 25, "fontSize": 17, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.7,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    },
+    {
+      "type": "text",
+      "name": "(2021)",
+      "encode": {
+        "update": {
+          "x": {"value": 9.96},
+          "y": {"value": 434.45},
+          "text": {"value": "(2021)"},
+          "fontSize": {"value": 17.65},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(충청남도)",
+      "encode": {
+        "update": {
+          "x": {"value": 500.35999999999996},
+          "y": {"value": 434.45},
+          "text": {"value": "(충청남도)"},
+          "fontSize": {"value": 17.65},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

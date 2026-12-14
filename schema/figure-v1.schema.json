@@ -25258,6 +25258,20 @@
           "minimum": 0,
           "maximum": 1
         },
+        "header": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
         "stroke": {
           "type": "string",
           "pattern": "\\S"

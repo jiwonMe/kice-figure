@@ -26,6 +26,8 @@ export interface ExamPaperMark {
   margin?: number;
   title?: string;
   titleAt?: number;
+  /** Set to move the title from the top rule into a shaded header row. */
+  header?: {height?: number; fill?: string};
   fontSize?: number;
   strokeWidth?: number;
   stroke?: string;

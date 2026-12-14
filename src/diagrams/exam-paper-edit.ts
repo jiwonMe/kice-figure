@@ -92,6 +92,7 @@ export function removeExamPaperPart(m: Paper, key: string): Paper {
     case "title":
       delete next.title;
       delete next.titleAt;
+      delete next.header;
       break;
     case "stack":
       delete next.pages;

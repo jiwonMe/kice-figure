@@ -904,7 +904,7 @@ export function Stage({
       return
     }
     const singleToggle = e.shiftKey && index === null && picked === id && !!id
-    const moveWhole = e.altKey && partPress && press?.visual?.kind !== 'curveTangent'
+    const moveWhole = e.altKey && partPress && !press?.handlesAlt && press?.visual?.kind !== 'curveTangent'
     const hit = index === null && !e.shiftKey ? wire.pick(e) : undefined
     if (index === null && !picked && !hit) {
       boxGesture(x, y, e.shiftKey, deep, e.altKey)

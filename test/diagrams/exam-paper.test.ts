@@ -25,6 +25,31 @@ const page = {width: 660, height: 353};
 const paper = makeExamPaper(330, 176);
 const doc = (marks: FigureMark[]): FigureSpec => ({figureVersion: 1, page, marks});
 
+test("a title row respects the binding, rules, and corner radius and leaves with the title", async () => {
+  const sheet = {
+    ...paper,
+    title: "〈충청 지방 답사 계획서〉",
+    header: {height: 42, fill: "#e4e4e4"},
+    ruling: "grid" as const,
+  };
+  for (const mode of ["plain", "wire", "clip", "fold", "board", "ring"] as const) {
+    const m = {...paperBinding(sheet, mode), edge: "top" as const};
+    const q = paperLayout(m);
+    const h = q.header!;
+    assert.equal(h.height, 42);
+    assert(h.left >= 0 && h.right <= m.width);
+    if (mode !== "plain") assert(h.top > 0);
+    assert(h.bottom <= m.height);
+    const svg = await renderSVG(compileFigure(assertFigureSchema(doc([m]))));
+    assert(!/NaN|Infinity/.test(svg));
+    assert.match(svg, /#e4e4e4/);
+  }
+  const tiny = paperLayout({...sheet, binding: "plain", corner: 40, height: 36}).header!;
+  assert.equal(tiny.bottom, 18);
+  assert.equal(removeExamPaperPart(sheet, "title").header, undefined);
+  assert(!paperLayout({...sheet, title: ""}).header);
+  assert.throws(() => assertFigureSchema(doc([{...sheet, header: {height: -1}}])));
+});
 test("last-ring margin is independent of wire size and bounded when paper is resized", () => {
   const binding = {...paperBinding(paper, "ring"), rings: 12, ringInset: 42, size: 21};
   const q = paperLayout(binding);

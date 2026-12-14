@@ -9,7 +9,7 @@ import {
   Rows3,
   RotateCcw,
 } from 'lucide-react'
-import { paperBinding } from '../../src/diagrams/exam-paper-edit'
+import { paperBinding, removeExamPaperPart } from '../../src/diagrams/exam-paper-edit'
 import { paperLayout } from '../../src/diagrams/exam-paper-geometry'
 import type { Binding, ExamPaperMark } from '../../src/diagrams/exam-paper-types'
 import { controls, type ScienceProps } from '../properties/ScienceFields'
@@ -36,17 +36,44 @@ export function ExamPaperControls(props: ScienceProps<ExamPaperMark>) {
   const title = (
     <Section name="테두리 제목">
       <div className="science-row">
-        <button onClick={() => change({ ...paperBinding(m, 'plain'), title: '〈보 기〉', titleAt: 0.5 })}>
+        <button
+          onClick={() =>
+            change({ ...paperBinding(m, 'plain'), title: '〈보 기〉', titleAt: 0.5, header: undefined })
+          }
+        >
           〈보 기〉
         </button>
         <button onClick={() => change({ ...m, title: '〈자료〉', titleAt: 0.5 })}>〈자료〉</button>
-        {m.title && <button onClick={() => clear(['title'])}>제목 빼기</button>}
+        {m.title && <button onClick={() => change(removeExamPaperPart(m, 'title'))}>제목 빼기</button>}
+      </div>
+      <div className="science-row">
+        <button
+          aria-pressed={!!m.title && !m.header}
+          onClick={() => change({ ...m, title: m.title || '〈자료〉', header: undefined })}
+        >
+          테두리에 쓰기
+        </button>
+        <button
+          aria-pressed={!!m.title && !!m.header}
+          onClick={() => change({ ...m, title: m.title || '〈자료〉', header: m.header ?? {} })}
+        >
+          제목 줄 넣기
+        </button>
       </div>
       {text(['title'], '제목')}
       {m.title && (
         <>
           {num(['fontSize'], '제목 크기', 20, 1, 240)}
           {num(['titleAt'], '제목 위치', 0.5, 0, 1, 0.01)}
+          {q.header && (
+            <>
+              {num(['header', 'height'], '제목 줄 높이', q.header.height, 1, q.h)}
+              {text(['header', 'fill'], '제목 줄 색', '#e5e5e5')}
+              <p className="science-help">
+                제목 아래 경계선을 끌어 줄 높이를 바꿉니다. Alt를 누르고 끌면 자동으로 맞춥니다.
+              </p>
+            </>
+          )}
           <p className="science-help">종이 위의 제목을 더블클릭해 고칩니다.</p>
         </>
       )}

@@ -21,6 +21,7 @@ export const examPaper = object(
     margin: distance,
     title: text,
     titleAt: fraction,
+    header: object({height: positive, fill: id}, []),
     stroke: id,
     fill: id,
     pageFill: id,

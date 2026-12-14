@@ -17,6 +17,7 @@ type Part =
   | 'board'
   | 'title'
   | 'rules'
+  | 'header'
 export type PaperGripShape = {
   kind: 'paperGrip'
   part: Part
@@ -51,7 +52,8 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
       label,
       drag,
       focus,
-      visual: { kind: 'paperGrip', part, tip, value, angle: tilt, w, h, title: !!m.title },
+      handlesAlt: ['header', 'title', 'inset', 'space'].includes(part),
+      visual: { kind: 'paperGrip', part, tip, value, angle: tilt, w, h, title: !!m.title && !q.header },
     })
   }
   add(
@@ -75,7 +77,10 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
     const horizontal = x === 0.5
     add(
       'edge',
-      { x: side === 'top' && m.title && Math.abs(q.titleX - w / 2) < w * 0.22 ? 0.78 * w : x * w, y: y * h },
+      {
+        x: side === 'top' && m.title && Math.abs(q.titleX - w / 2) < w * 0.22 ? 0.78 * w : x * w,
+        y: y * h,
+      },
       '자료지 ' + caption + ' 변',
       horizontal ? 'ns-resize' : 'ew-resize',
       '크기 조절 · Shift 비율 유지 · Alt 중심 고정',
@@ -205,10 +210,29 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
       (_dx, dy) => [[[...base, 'pitch'], round(limit(q.pitch + dy, 1, 480))]],
       'ruling',
     )
+  if (q.header) {
+    const band = q.header
+    add(
+      'header',
+      { x: w * 0.5, y: band.bottom },
+      '자료지 제목 줄 높이',
+      'ns-resize',
+      '제목 아래 경계선 · Shift 5씩 · Alt 자동',
+      pixels(band.height),
+      (_dx, dy, shift, _fine, alt) => {
+        const h = band.height + dy
+        const height = alt ? undefined : Math.max(1, shift ? Math.round(h / 5) * 5 : round(h))
+        const next = { ...m, header: { ...m.header, height } }
+        if (!alt) next.header.height = paperLayout(next).header?.height
+        return [[base, next]]
+      },
+      'title',
+    )
+  }
   if (m.title)
     add(
       'title',
-      { x: q.titleX, y: -q.fs * 0.6 - 6 },
+      { x: q.titleX, y: q.header ? -15 : -q.fs * 0.6 - 6 },
       '자료지 제목 위치',
       'ew-resize',
       '제목 위치 조절 · Shift ¼씩 · Alt 가운데',
