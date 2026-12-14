@@ -1,4 +1,4 @@
-import {DOMParser, type Element as SvgNode} from "@xmldom/xmldom";
+import {DOMParser, XMLSerializer, type Element as SvgNode} from "@xmldom/xmldom";
 import svgpath from "svgpath";
 import type {VectorShape, Frame, Vec} from "./types.js";
 
@@ -87,10 +87,41 @@ export type SvgTargets = {
   paths: Record<string, string>;
   labelColors: (string | undefined)[];
 };
-export function vectors(svg: string, width: number, targets?: SvgTargets) {
+// In ClassGeo the curve and its endpoint glyphs precede constructions that
+// depend on it. A later dashed projection can then run right through ○.
+// Lift just the exporter's white endpoint masks above the line work. Leave
+// nested formula glyphs, hollow construction points and filled dots alone.
+function liftOpenEnds(root: SvgNode) {
+  const nodes = Array.from(root.childNodes).filter((n): n is SvgNode => n.nodeType === 1);
+  const edge = nodes.findLastIndex((n) => ["path", "line", "polyline", "polygon"].includes(n.tagName));
+  if (edge < 1) return false;
+  const marks = nodes
+    .slice(0, edge)
+    .filter(
+      (n) =>
+        n.tagName === "circle" &&
+        n.getAttribute("fill") === "#ffffff" &&
+        n.hasAttribute("stroke-opacity") &&
+        n.hasAttribute("stroke-width"),
+    );
+  if (!marks.length) return false;
+  const closed = nodes.filter(
+    (n) => n.tagName === "circle" && n.hasAttribute("fill-opacity") && n.getAttribute("fill") !== "none",
+  );
+  const end = nodes[edge].nextSibling;
+  for (const n of marks) {
+    // A closed branch meeting an open one includes the common point.
+    const dot = closed.find((c) => Math.hypot(num(c, "cx") - num(n, "cx"), num(c, "cy") - num(n, "cy")) < 0.01);
+    root.insertBefore(n, end);
+    if (dot) root.insertBefore(dot, end);
+  }
+  return true;
+}
+export function vectors(svg: string, width: number, targets?: SvgTargets, openEnds = false) {
   if (svg.length > 7_500_000) throw Error("수학 도면이 너무 복잡합니다. 곡선이나 음영을 분리하세요.");
   const doc = new DOMParser().parseFromString(svg, "image/svg+xml"),
     root = doc.documentElement!;
+  if (openEnds && liftOpenEnds(root)) svg = new XMLSerializer().serializeToString(doc);
   const k = width / numbers(root.getAttribute("viewBox")!)[2];
   const items: VectorShape[] = [],
     labels: Frame[] = [];
@@ -192,5 +223,5 @@ export function vectors(svg: string, width: number, targets?: SvgTargets) {
     });
   }
   visit(root, [k, 0, 0, k, 0, 0], {fill: "#000000", sw: 1, opacity: 1});
-  return {items, labels};
+  return {items, labels, svg};
 }

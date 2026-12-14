@@ -21,6 +21,23 @@ const mark = (dsl: string): MathDiagramMark => ({type: "mathDiagram", x: 0, y: 0
 const doc = (m: MathDiagramMark) => ({figureVersion: 1 as const, page: {width: 480, height: 440}, marks: [m]});
 const tri = mathPresets.mathTriangle.dsl;
 
+test("open endpoints cover dependent guides in both the exported SVG and the editor vectors", () => {
+  const dsl =
+    mathPresets.mathBlank.dsl +
+    '\nf: Function("x+2", xMin=-1, xMax=0, endMark="open")\n' +
+    "P: PointOnPath(f,t=1)\nU: Projection(P onto Axis(x))\ng: Segment(P -> U)\n" +
+    "---annotations---\na: Annotation(P,visible=true,pointSize=0)\nb: Annotation(U,visible=true,pointSize=0)\n" +
+    "d: Annotation(g,visible=true,lineDash=[4,3])\n";
+  const output = renderMathSync(mark(dsl));
+  assert(output.svg.indexOf("<circle") > output.svg.lastIndexOf("<path"));
+  assert.equal(output.scene.items.at(-1)?.fill, "#ffffff");
+  const joined = renderMathSync(
+    mark(dsl.replace("P: Point", 'r: Function("x+2",xMin=0,xMax=1,startMark="closed")\nP: Point')),
+  );
+  assert.equal(joined.scene.items.at(-2)?.fill, "#ffffff");
+  assert.equal(joined.scene.items.at(-1)?.fill, "#000000");
+});
+
 test("every KICEDraw start, exam and catalogue source produces portable vector primitives offline", () => {
   assert.equal(new Set(mathLibrary.map((q) => q.code)).size, 61);
   assert.equal(mathEntry("ge27")?.category, "exam");

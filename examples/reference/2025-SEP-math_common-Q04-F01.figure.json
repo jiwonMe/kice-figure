@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 946,
+    "height": 893
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 946,
+      "dsl": "# 구간 경계의 열린 점과 닫힌 점, x=1과 x=2에서 따로 정의한 함숫값을 표시한다.\n@version: \"1.1.0\"\n@printWidthMm: 80.01\n@frame: x=-2.62279312, y=-2.45246718, width=5.35310095, height=5.05319149\n@axes: xMin=-2.5888411, xMax=2.68503848, yMin=-2.41851517, yMax=2.56111363, lineWidth=1.1, showLabels=false\nleft: Function(\"2*x+4\", xMin=-2.5803531, xMax=-2, endMark=\"open\")\nA: PointOnPath(left, t=1)\nparabola: Function(\"x^2-2\", xMin=-2, xMax=0, startMark=\"closed\", endMark=\"open\")\nB: PointOnPath(parabola, t=0)\nC: PointOnPath(parabola, t=1)\nrise: Function(\"x+1\", xMin=0, xMax=1, startMark=\"closed\", endMark=\"open\")\nD: PointOnPath(rise, t=0)\nE: PointOnPath(rise, t=1)\nslope: Function(\"2-x\", xMin=1, xMax=2, startMark=\"open\", endMark=\"open\")\nF: PointOnPath(slope, t=0)\nG: PointOnPath(slope, t=1)\nright: Function(\"x-2\", xMin=2, xMax=2.5718651)\nP: FreePoint(1, 0)\nQ: FreePoint(2, 1)\nAB: Segment(A -> B)\nBE: Segment(B -> E)\nEP: Segment(E -> P)\nDQ: Segment(D -> Q)\nQG: Segment(Q -> G)\n---annotations---\nlx: Text(x=2.62845179, y=-0.15504753, text=\"$x$\", isLatex=true, fontSize=16.4)\nly: Text(x=-0.11034405, y=2.45925758, text=\"$y$\", isLatex=true, fontSize=16.4)\nlo: Text(x=-0.12732005, y=-0.14938886, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16.4)\nlf: Text(x=1.94375283, y=1.96695337, text=\"$y=f(x)$\", isLatex=true, fontSize=16.4)\ntick1: Text(x=-2.35683567, y=-0.18334088, text=\"$-2$\", isLatex=true, fontSize=16.4)\ntick2: Text(x=1.01007243, y=-0.18334088, text=\"$1$\", isLatex=true, fontSize=16.4)\ntick3: Text(x=2.00599819, y=-0.18334088, text=\"$2$\", isLatex=true, fontSize=16.4)\ntick4: Text(x=-0.09902671, y=0.98234495, text=\"$1$\", isLatex=true, fontSize=16.4)\ntick5: Text(x=-0.09902671, y=1.85943866, text=\"$2$\", isLatex=true, fontSize=16.4)\ntick6: Text(x=-0.19522408, y=-2.15255772, text=\"$-2$\", isLatex=true, fontSize=16.4)\nann_A: Annotation(A, visible=true, pointSize=0)\nann_B: Annotation(B, visible=true, pointSize=0)\nann_C: Annotation(C, visible=true, pointSize=0)\nann_D: Annotation(D, visible=true, pointSize=0)\nann_E: Annotation(E, visible=true, pointSize=0)\nann_F: Annotation(F, visible=true, pointSize=0)\nann_G: Annotation(G, visible=true, pointSize=0)\nann_P: Annotation(P, visible=true, pointSize=3.6)\nann_Q: Annotation(Q, visible=true, pointSize=3.6)\nann_AB: Annotation(AB, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_BE: Annotation(BE, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_EP: Annotation(EP, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_DQ: Annotation(DQ, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_QG: Annotation(QG, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_left: Annotation(left, visible=true, lineWidth=2.08)\nann_parabola: Annotation(parabola, visible=true, lineWidth=2.08)\nann_rise: Annotation(rise, visible=true, lineWidth=2.08)\nann_slope: Annotation(slope, visible=true, lineWidth=2.08)\nann_right: Annotation(right, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

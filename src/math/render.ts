@@ -53,9 +53,9 @@ function result(
   const height = (width * out.height) / out.width;
   if (!(height > 0 && Number.isFinite(height) && height / width <= 31))
     throw Error("프레임의 가로세로 비율을 확인하세요.");
-  const {items, labels} = vectors(out.svg, width);
+  const {items, labels, svg} = vectors(out.svg, width, undefined, /(?:start|end)Mark\s*=\s*["']?open/.test(m.dsl));
   return {
-    svg: out.svg,
+    svg,
     labels,
     scene: {
       width,

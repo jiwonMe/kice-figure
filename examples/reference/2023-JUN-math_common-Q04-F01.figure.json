@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 703,
+    "height": 654
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 703,
+      "dsl": "# x=0, 1, 2에서 각 구간의 경계와 실제 함숫값을 구별한다.\n@version: \"1.1.0\"\n@printWidthMm: 59.48\n@frame: x=-3.17427007, y=-2.60538321, width=6.41423358, height=5.96715328\n@axes: xMin=-3.11952555, xMax=3.18521898, yMin=-2.55063869, yMax=3.13366788, lineWidth=1.1, showLabels=false\nleft: Function(\"-x-2\", xMin=-3.01916058, xMax=0, endMark=\"open\")\nA: PointOnPath(left, t=1)\nflat: Function(\"2\", xMin=0, xMax=1, startMark=\"closed\", endMark=\"open\")\nB: PointOnPath(flat, t=0)\nC: PointOnPath(flat, t=1)\nfall: Function(\"2-x\", xMin=1, xMax=2, startMark=\"open\", endMark=\"open\")\nD: PointOnPath(fall, t=0)\nE: PointOnPath(fall, t=1)\nright: Function(\"2-x\", xMin=2, xMax=3.03010949)\nP: FreePoint(1, -2)\nQ: FreePoint(2, 1)\nAP: Segment(A -> P)\nPC: Segment(P -> C)\nEQ: Segment(E -> Q)\nT: Projection(Q onto Axis(y))\nQT: Segment(Q -> T)\n---annotations---\nlx: Text(x=3.06660584, y=-0.21487226, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.18156934, y=2.99680657, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.21806569, y=-0.26961679, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nlf: Text(x=2.30930657, y=1.91104015, text=\"$y=f(x)$\", isLatex=true, fontSize=16)\ntick1: Text(x=-2.21624088, y=-0.24224453, text=\"$-2$\", isLatex=true, fontSize=16)\ntick2: Text(x=0.86770073, y=-0.25136861, text=\"$1$\", isLatex=true, fontSize=16)\ntick3: Text(x=1.90784672, y=-0.25136861, text=\"$2$\", isLatex=true, fontSize=16)\ntick4: Text(x=-0.17244526, y=2.00228102, text=\"$2$\", isLatex=true, fontSize=16)\ntick5: Text(x=-0.17244526, y=1.00775547, text=\"$1$\", isLatex=true, fontSize=16)\ntick6: Text(x=-0.31843066, y=-2.17655109, text=\"$-2$\", isLatex=true, fontSize=16)\nann_left: Annotation(left, visible=true, lineWidth=2.46)\nann_A: Annotation(A, visible=true, pointSize=0)\nann_flat: Annotation(flat, visible=true, lineWidth=2.46)\nann_B: Annotation(B, visible=true, pointSize=0)\nann_C: Annotation(C, visible=true, pointSize=0)\nann_fall: Annotation(fall, visible=true, lineWidth=2.46)\nann_D: Annotation(D, visible=true, pointSize=0)\nann_E: Annotation(E, visible=true, pointSize=0)\nann_right: Annotation(right, visible=true, lineWidth=2.46)\nann_P: Annotation(P, visible=true, pointSize=3.08)\nann_Q: Annotation(Q, visible=true, pointSize=3.08)\nann_AP: Annotation(AP, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_PC: Annotation(PC, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_EQ: Annotation(EQ, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_T: Annotation(T, visible=true, pointSize=0)\nann_QT: Annotation(QT, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 911,
+    "height": 834
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 911,
+      "dsl": "# 이차함수와 두 직선의 구간별 그래프에서 x=0과 x=1인 점의 포함 여부를 나타낸다.\n@version: \"1.1.0\"\n@printWidthMm: 77.05\n@frame: x=-3.84700008, y=-2.05170517, width=7.70923246, height=7.05762884\n@axes: xMin=-3.79622578, xMax=3.7945333, yMin=-2.00093086, yMax=4.79436405, lineWidth=1.1, showLabels=false\nleft: Function(\"x^2-1\", xMin=-2, xMax=0, startMark=\"closed\", endMark=\"open\")\nA: PointOnPath(left, t=0)\nB: PointOnPath(left, t=1)\nmiddle: Function(\"1-x\", xMin=0, xMax=1, startMark=\"open\", endMark=\"closed\")\nC: PointOnPath(middle, t=0)\nD: PointOnPath(middle, t=1)\nright: Function(\"x+1\", xMin=1, xMax=2, startMark=\"open\", endMark=\"closed\")\nE: PointOnPath(right, t=0)\nF: PointOnPath(right, t=1)\nP: FreePoint(0, 2)\nU: Projection(A onto Axis(x))\nAU: Segment(A -> U)\nV: Projection(F onto Axis(x))\nFV: Segment(F -> V)\nAF: Segment(A -> F)\nPE: Segment(P -> E)\nED: Segment(E -> D)\n---annotations---\nlx: Text(x=3.70990945, y=-0.23229246, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.16586274, y=4.64204113, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.19124989, y=-0.21536769, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nlf: Text(x=2.23745451, y=3.53346873, text=\"$y=f(x)$\", isLatex=true, fontSize=16)\ntick1: Text(x=-2.12913599, y=-0.27460438, text=\"$-2$\", isLatex=true, fontSize=16)\ntick2: Text(x=-1.21519844, y=-0.27460438, text=\"$-1$\", isLatex=true, fontSize=16)\ntick3: Text(x=1.01040873, y=-0.28306677, text=\"$1$\", isLatex=true, fontSize=16)\ntick4: Text(x=2.00897013, y=-0.27460438, text=\"$2$\", isLatex=true, fontSize=16)\ntick5: Text(x=-0.21663705, y=3.20343573, text=\"$3$\", isLatex=true, fontSize=16)\ntick6: Text(x=-0.20817466, y=2.0017771, text=\"$2$\", isLatex=true, fontSize=16)\ntick7: Text(x=-0.20817466, y=0.99475332, text=\"$1$\", isLatex=true, fontSize=16)\ntick8: Text(x=0.38419227, y=-1.01929424, text=\"$-1$\", isLatex=true, fontSize=16)\nann_A: Annotation(A, visible=true, pointSize=0)\nann_B: Annotation(B, visible=true, pointSize=0)\nann_C: Annotation(C, visible=true, pointSize=0)\nann_D: Annotation(D, visible=true, pointSize=0)\nann_E: Annotation(E, visible=true, pointSize=0)\nann_F: Annotation(F, visible=true, pointSize=0)\nann_P: Annotation(P, visible=true, pointSize=3.6)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_AU: Annotation(AU, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_V: Annotation(V, visible=true, pointSize=0)\nann_FV: Annotation(FV, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_AF: Annotation(AF, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_PE: Annotation(PE, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_ED: Annotation(ED, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_left: Annotation(left, visible=true, lineWidth=2.08)\nann_middle: Annotation(middle, visible=true, lineWidth=2.08)\nann_right: Annotation(right, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 856,
+    "height": 558
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 856,
+      "dsl": "# 세 경계에서 함수의 좌우 극한과 함숫값을 서로 다른 끝점으로 구별한다.\n@version: \"1.1.0\"\n@printWidthMm: 72.39\n@frame: x=-4.55852485, y=-1.04703367, width=9.15018707, height=5.96472475\n@axes: xMin=-4.49438803, xMax=4.49545697, yMin=-0.98289685, yMax=4.6504543, lineWidth=1.1, showLabels=false\nleft: Function(\"-x\", xMin=-4.01336184, xMax=-1, endMark=\"open\")\nA: PointOnPath(left, t=1)\narc: Function(\"2+sqrt(1-x^2)\", xMin=-1, xMax=0, startMark=\"closed\", endMark=\"open\")\nB: PointOnPath(arc, t=0)\nE: PointOnPath(arc, t=1)\nrise: Function(\"2*x\", xMin=0, xMax=1, startMark=\"closed\", endMark=\"open\")\nF: PointOnPath(rise, t=0)\nC: PointOnPath(rise, t=1)\nright: Function(\"x\", xMin=1, xMax=4.00374131, startMark=\"closed\")\nD: PointOnPath(right, t=0)\nU: Projection(B onto Axis(x))\nBU: Segment(B -> U)\nV: Projection(C onto Axis(x))\nCV: Segment(C -> V)\nAD: Segment(A -> D)\nBC: Segment(B -> C)\n---annotations---\nlx: Text(x=4.36718332, y=-0.29877071, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.20791021, y=4.52218065, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.23997862, y=-0.29877071, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nlf: Text(x=3.69374666, y=4.38321753, text=\"$y=f(x)$\", isLatex=true, fontSize=16)\ntick1: Text(x=-1.16996259, y=-0.25601283, text=\"$-1$\", isLatex=true, fontSize=16)\ntick2: Text(x=1.01068947, y=-0.29877071, text=\"$1$\", isLatex=true, fontSize=16)\ntick3: Text(x=-0.19722074, y=1.27258151, text=\"$1$\", isLatex=true, fontSize=16)\ntick4: Text(x=-0.19722074, y=2.2667023, text=\"$2$\", isLatex=true, fontSize=16)\ntick5: Text(x=-0.19722074, y=3.26082309, text=\"$3$\", isLatex=true, fontSize=16)\nann_A: Annotation(A, visible=true, pointSize=0)\nann_B: Annotation(B, visible=true, pointSize=0)\nann_E: Annotation(E, visible=true, pointSize=0)\nann_F: Annotation(F, visible=true, pointSize=0)\nann_C: Annotation(C, visible=true, pointSize=0)\nann_D: Annotation(D, visible=true, pointSize=0)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_BU: Annotation(BU, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_V: Annotation(V, visible=true, pointSize=0)\nann_CV: Annotation(CV, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_AD: Annotation(AD, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_BC: Annotation(BC, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_left: Annotation(left, visible=true, lineWidth=2.08)\nann_arc: Annotation(arc, visible=true, lineWidth=2.08)\nann_rise: Annotation(rise, visible=true, lineWidth=2.08)\nann_right: Annotation(right, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

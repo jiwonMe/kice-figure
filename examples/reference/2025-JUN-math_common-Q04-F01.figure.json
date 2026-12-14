@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 941,
+    "height": 656
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 941,
+      "dsl": "# 좌우 대칭인 두 직선과 바깥쪽 곡선을 잇고, x=0의 실제 함숫값은 독립된 점으로 표시한다. 바깥 곡선의 식은 원도를 따른 근사이다.\n@version: \"1.1.0\"\n@printWidthMm: 79.59\n@frame: x=-3.14509123, y=-0.68836463, width=6.28884582, height=4.38414756\n@axes: xMin=-3.10499231, xMax=3.10365568, yMin=-0.64826572, yMax=3.53538729, lineWidth=1.1, showLabels=false\nleft: Function(\"2-(x+1)^2/6\", xMin=-2.97801243, xMax=-1, endMark=\"closed\")\nA: PointOnPath(left, t=1)\nrise: Function(\"2+x\", xMin=-1, xMax=0, startMark=\"open\", endMark=\"open\")\nB: PointOnPath(rise, t=0)\nC: PointOnPath(rise, t=1)\nfall: Function(\"2-x\", xMin=0, xMax=1, endMark=\"closed\")\nD: PointOnPath(fall, t=1)\nright: Function(\"2+(x-1)^2/6\", xMin=1, xMax=2.9766758, startMark=\"open\")\nE: PointOnPath(right, t=0)\nP: FreePoint(0, 3)\nU: Projection(A onto Axis(x))\nAU: Segment(A -> U)\nV: Projection(E onto Axis(x))\nEV: Segment(E -> V)\nAE: Segment(A -> E)\nBD: Segment(B -> D)\n---annotations---\nlx: Text(x=3.02345786, y=-0.16039564, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.13098977, y=3.42845686, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.15772238, y=-0.18712825, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nlf: Text(x=2.14796498, y=2.66657756, text=\"$y=f(x)$\", isLatex=true, fontSize=16)\ntick1: Text(x=-1.10672993, y=-0.17376195, text=\"$-1$\", isLatex=true, fontSize=16)\ntick2: Text(x=1.01182918, y=-0.1804451, text=\"$1$\", isLatex=true, fontSize=16)\ntick3: Text(x=-0.15103923, y=2.99405199, text=\"$3$\", isLatex=true, fontSize=16)\ntick4: Text(x=-0.15103923, y=2.16534117, text=\"$2$\", isLatex=true, fontSize=16)\ntick5: Text(x=-0.15103923, y=0.83539397, text=\"$1$\", isLatex=true, fontSize=16)\nann_left: Annotation(left, visible=true, lineWidth=2.47)\nann_A: Annotation(A, visible=true, pointSize=0)\nann_rise: Annotation(rise, visible=true, lineWidth=2.47)\nann_B: Annotation(B, visible=true, pointSize=0)\nann_C: Annotation(C, visible=true, pointSize=0)\nann_fall: Annotation(fall, visible=true, lineWidth=2.47)\nann_D: Annotation(D, visible=true, pointSize=0)\nann_right: Annotation(right, visible=true, lineWidth=2.47)\nann_E: Annotation(E, visible=true, pointSize=0)\nann_P: Annotation(P, visible=true, pointSize=3.18)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_AU: Annotation(AU, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_V: Annotation(V, visible=true, pointSize=0)\nann_EV: Annotation(EV, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_AE: Annotation(AE, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\nann_BD: Annotation(BD, visible=true, lineDash=[3.9,2.68], lineWidth=1.03)\n"
+    }
+  ]
+}
