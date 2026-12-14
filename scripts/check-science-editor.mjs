@@ -9,6 +9,7 @@ import probability from "./editor-cases/probability.mjs";
 import pointSelection from "./editor-cases/math/point-selection.mjs";
 import pointControls from "./editor-cases/math/point-controls.mjs";
 import motion from "./editor-cases/math/point-motion.mjs";
+import mathAssets from "./editor-cases/math/assets.mjs";
 import pointBrowser from "./editor-cases/math/point-browser.mjs";
 import linkedSheets from "./editor-cases/math/linked-sheets.mjs";
 import sliders from "./editor-cases/math/sliders.mjs";
@@ -35,6 +36,7 @@ const tests = {
   ...pointSelection,
   ...pointControls,
   ...motion,
+  ...mathAssets,
   ...pointBrowser,
   ...linkedSheets,
   ...sliders,

@@ -1,6 +1,7 @@
 import {probabilityTable} from '../src/probability/distribution'
 import {isSectionPreset,makeSection,type SectionPreset} from '../src/math/sections/presets'
 import {isKitPreset,makeKit,type KitPreset} from '../src/probability/presets'
+import {isMathAsset,placeMathAsset,type MathAsset} from '../src/math/library'
 import {isMathPreset,mathMark,mathPresets,type MathPreset} from '../src/math/presets'
 import {switchGrid} from '../src/maps/coordinate-grid'
 import {makeIsoline} from '../src/earth/isoline/presets'
@@ -56,6 +57,7 @@ import { primitive, round, type PrimitiveTool } from './model'
 
 export type ObjectKind =
   | MathPreset
+  | MathAsset
   | SectionPreset
   | KitPreset
   | Piece
@@ -215,6 +217,7 @@ export function createObject(
   })
   if(isSectionPreset(kind))return makeSection(kind,cx,cy,unit)
   if(isKitPreset(kind))return makeKit(kind,cx,cy,unit)
+  if(isMathAsset(kind))return placeMathAsset(kind,cx,cy,unit)
   if(isMathPreset(kind))return mathMark(mathPresets[kind].dsl,cx,cy,unit)
   if(isPiece(kind))return makePiece(kind,cx,cy,unit)
   switch (kind) {

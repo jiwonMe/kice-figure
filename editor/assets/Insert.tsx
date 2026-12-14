@@ -90,6 +90,7 @@ import { Input } from '../components/ui/input'
 import type { Insert } from '../objects'
 import { sectionNames,sectionPresetIds,sectionPresets,type SectionPreset } from '../../src/math/sections/presets'
 import { kitPresets,kitPresetIds,type KitPreset } from '../../src/probability/presets'
+import { mathAssets, type MathAsset } from '../../src/math/library'
 import { mathPresets, mathPresetIds, type MathPreset } from '../../src/math/presets'
 
 type Kind = Parameters<Insert>[0]
@@ -101,6 +102,9 @@ const pieces = Object.fromEntries(
 ) as Record<Piece, [string, LucideIcon, string]>
 const items: Record<Kind, [string, LucideIcon, string]> = {
   ...pieces,
+  ...Object.fromEntries(mathAssets.map(({key,code,title,summary,category}) => [
+    key,[title,DraftingCompass,['수학 작도 예제',code,code.replace('-',''),category==='exam'?'기출 재현':'',summary].join(' ')]
+  ])) as Record<MathAsset,[string,LucideIcon,string]>,
   ...Object.fromEntries(sectionPresetIds.map(k => {
     const title=sectionNames[sectionPresets[k]]+' 단면'
     return [k,[title,Box,'수학 미적분 부피 입체도형 절단면 함수 그래프 '+title+' sectionSolid '+k]]
@@ -452,7 +456,7 @@ export function Assets({
                       <button
                         key={k}
                         data-asset={k}
-                        title={name}
+                        title={k.startsWith('math.') ? name+' · '+k.slice(5) : name}
                         draggable={k !== 'image'}
                         onClick={(e) => insert(k, undefined, e.altKey)}
                         onDragStart={(e) => {
@@ -602,7 +606,7 @@ export function InsertDialog({ insert, place, close }: { insert: Insert; place: 
                   return (
                     <button
                       key={kind}
-                      title={label}
+                      title={kind.startsWith('math.') ? label+' · '+kind.slice(5) : label}
                       data-asset={kind}
                       aria-current={choices[active] === kind}
                       onClick={(e) => insert(kind, undefined, e.altKey)}

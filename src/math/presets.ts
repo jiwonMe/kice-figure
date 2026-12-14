@@ -421,9 +421,9 @@ ann_O: Annotation(O, visible=true, pointSize=0)`,
 export type MathPreset = keyof typeof mathPresets;
 export const mathPresetIds = Object.keys(mathPresets) as MathPreset[];
 export const isMathPreset = (value: string): value is MathPreset => Object.hasOwn(mathPresets, value);
-export function mathMark(dsl: string, cx: number, cy: number, unit = 1): MathDiagramMark {
+export function mathMark(dsl: string, cx: number, cy: number, unit = 1, autoRatio = 0.7): MathDiagramMark {
   const {frame} = readSource(dsl);
-  const ratio = frame ? frame.height / frame.width : 0.7;
+  const ratio = frame ? frame.height / frame.width : autoRatio;
   const width = tidy(Math.min(378, 278 / ratio) * unit);
   return {type: "mathDiagram", x: tidy(cx - width / 2), y: tidy(cy - (width * ratio) / 2), width, dsl};
 }

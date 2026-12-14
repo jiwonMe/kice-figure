@@ -1,5 +1,4 @@
-import {mathLibrary, mathEntry} from "../math/library.js";
-import {mathMark} from "../math/presets.js";
+import {mathLibrary, mathEntry, isMathAsset, placeMathAsset} from "../math/library.js";
 
 // Offer compact, existing constructions only for distinctive math requests.
 // The title code resolves locally, so no generated copy of a long DSL is needed.
@@ -60,11 +59,11 @@ export function createConstruction(
   at: {x: number; y: number} | undefined,
   page: {width: number; height: number},
 ) {
-  if (!key.startsWith("math.")) return;
+  if (!isMathAsset(key)) return;
   const q = mathEntry(key.slice(5));
   if (q?.category !== "catalogue") return;
-  return mathMark(
-    q.dsl,
+  return placeMathAsset(
+    key,
     at?.x ?? page.width / 2,
     at?.y ?? page.height / 2,
     Math.min(page.width / 660, page.height / 353),

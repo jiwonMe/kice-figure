@@ -86,8 +86,8 @@ export function MathExamples({ draft: d, load }: { draft: MathDraft; load: (dsl:
       <div className="ms-list">
         {examples.map((e) => (
           <button disabled={d.busy} key={e.code} onClick={() => load(e.dsl)} title={e.summary}>
-            {isMathPreset(e.code) && e.code !== 'mathBlank' ? (
-              <img src={previewPath(e.code)} alt="" />
+            {e.code !== 'mathBlank' ? (
+              <img loading="lazy" src={previewPath(isMathPreset(e.code) ? e.code : `math.${e.code}`)} alt="" />
             ) : (
               <DraftingCompass />
             )}

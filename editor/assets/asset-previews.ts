@@ -57,7 +57,18 @@ async function thumbnail(kind: ObjectKind) {
   const pad = Math.max(6, Math.min(23, Math.round(Math.max(x2 - x1, y2 - y1) * 0.08)))
   const w = x2 - x1 + 2 * pad,
     h = y2 - y1 + 2 * pad
-  return svg.replace(
+  // A line at the real print weight can be thinner than 0.2 px in a
+  // tall graph thumbnail. Keep the prepared sheet and its output intact.
+  const unit = Math.max(w / 120, h / 84)
+  const ink =
+    mark.type === 'mathDiagram'
+      ? svg.replace(/stroke-width="([\d.]+)"/g, (raw, value) =>
+          +value > 0
+            ? 'stroke-width="' + Math.max(+value, 0.62 * unit + 0.35 * Number(value)).toFixed(3) + '"'
+            : raw,
+        )
+      : svg
+  return ink.replace(
     'width="660" height="353" viewBox="0 0 660 353"',
     'width="' + w + '" height="' + h + '" viewBox="' + [x1 - pad, y1 - pad, w, h].join(' ') + '"',
   )
