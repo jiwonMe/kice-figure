@@ -239,6 +239,17 @@ export function setFrame(dsl: string, frame: Frame) {
     throw Error("프레임 크기를 확인하세요.");
   return setDirective(dsl, "frame", formatFields({x: tidy(x), y: tidy(y), width: tidy(width), height: tidy(height)}));
 }
+/** Reveal more of the same construction, keeping its centre, aspect ratio
+ * and printed size. Do not change axis limits or the points themselves. */
+export function expandFrame(dsl: string, frame: Frame, factor = 1.2) {
+  const {x, y, width, height} = frame;
+  return setFrame(dsl, {
+    x: x - (width * (factor - 1)) / 2,
+    y: y - (height * (factor - 1)) / 2,
+    width: width * factor,
+    height: height * factor,
+  });
+}
 export function setAxes(dsl: string, enabled: boolean, update: Fields = {}) {
   const s = readSource(dsl),
     f = s.frame ?? {x: -5, y: -3.5, width: 10, height: 7};

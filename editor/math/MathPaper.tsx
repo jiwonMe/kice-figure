@@ -1,4 +1,5 @@
 import { radialControl, circleFill, readLights } from '../../src/math/lighting'
+import { Scan, X } from 'lucide-react'
 import { useRef, useEffect, useState, useMemo, type PointerEvent as Pointer, type MouseEvent } from 'react'
 import { type Vec, type MathDiagramMark as Sheet, type Frame } from '../../src/math/types'
 import { useGripHint } from '../canvas/GripHint'
@@ -18,6 +19,7 @@ import { pointIntent } from './point-intent'
 import { MotionPicker } from './MotionPicker'
 import { MathInk, MathGizmos, Sketch } from './MathInk'
 import { loadMath, type Output } from './math-runtime'
+import { frameOption, possiblyClipped, type FrameOption } from './frame-recovery'
 import './math-paper.css'
 
 export type MathMenu = { x: number; y: number; hit: Hit; ids: string[] }
@@ -114,7 +116,8 @@ export function MathPaper(props: Props) {
   const mod = (e: Pointer) => e.ctrlKey || e.metaKey
   const tick = (e: Pointer) => (mod(e) ? 0 : step)
   const allow = (id: string) => tool === 'select' || canPick(src, tool, hits, id)
-  const [invalid, alert] = useState(false)
+  const [invalid, alert] = useState('')
+  const [margin, offer] = useState<FrameOption>()
   const [pending, request] = useState(false)
   const skip = disabled || pending || !!renaming
   const queue = useRef<{ busy: boolean; next?: string | MotionRequest }>({ busy: false }).current
@@ -128,7 +131,8 @@ export function MathPaper(props: Props) {
     outline(undefined)
     point(undefined)
     measure('')
-    alert(false)
+    alert('')
+    offer(undefined)
   }
   useEffect(() => {
     stop()
@@ -158,11 +162,12 @@ export function MathPaper(props: Props) {
             show(r)
             if (typeof dsl !== 'string' && r.motion)
               measure(r.motion.distance < 0.001 ? '이 방향으로는 이동할 수 없어요' : r.motion.detail)
-            alert(false)
+            alert('')
           }
         },
-        () => {
-          if (seq === version.current) alert(true)
+        (e) => {
+          if (seq === version.current)
+            alert(possiblyClipped(e) ? '놓으면 필요한 여백을 확인합니다' : '이 위치에서는 작도할 수 없어요')
         },
       )
       .finally(() => {
@@ -172,35 +177,37 @@ export function MathPaper(props: Props) {
         if (next && action.current) preview(next)
       })
   }
-  async function finishMotion(value: MotionRequest, ids: string[]) {
+  async function submitEdit(value: string | MotionRequest, ids: string[]) {
     action.current = undefined
     queue.next = undefined
     const seq = ++version.current
+    const current = () => seq === version.current
+    let option: FrameOption | undefined
+    offer(undefined)
     request(true)
     try {
       const result = await compute(value)
-      if (seq !== version.current) return
+      if (!current()) return
       show(result)
       if (result.dsl !== mark.dsl) await commit({ dsl: result.dsl, ids })
       else if (result.motion?.distance !== undefined && result.motion.distance < 0.001)
         props.warn('이 방향으로는 움직이지 않습니다. 표시된 경로나 다른 이동 기준을 선택하세요.')
     } catch (e) {
-      if (seq === version.current) props.warn(e)
+      if (current() && frame && possiblyClipped(e)) {
+        const dsl = typeof value === 'string' ? value : e.proposed
+        if (dsl && dsl !== mark.dsl) option = await frameOption({ ...mark, dsl }, frame, ids, current)
+      }
+      if (current() && !option) props.warn(e)
     } finally {
       request(false)
-      if (seq === version.current) stop()
+      if (current()) {
+        stop()
+        offer(option)
+      }
     }
   }
-  async function apply(edit: Edit) {
-    request(true)
-    try {
-      await commit(edit)
-    } catch (e) {
-      props.warn(e)
-    } finally {
-      request(false)
-      stop()
-    }
+  function apply(edit: Edit) {
+    return submitEdit(edit.dsl, edit.ids)
   }
   usePointKeys({
     paper,
@@ -210,7 +217,7 @@ export function MathPaper(props: Props) {
     scale: c?.scale ?? 1,
     active: tool === 'select' && !renaming && !!c,
     busy: !!(skip || expanded),
-    cancel: action.current ? stop : undefined,
+    cancel: action.current || margin || pending ? stop : undefined,
     select,
     open: () => expand(true),
     rename,
@@ -231,8 +238,7 @@ export function MathPaper(props: Props) {
         0,
         z,
       )
-      if (typeof next !== 'string') void finishMotion(next, ids)
-      else if (next !== mark.dsl) void apply({ dsl: next, ids })
+      if (next !== mark.dsl) void submitEdit(next, ids)
     },
   })
   function worldPoint(e: Pointer | MouseEvent, p: Vec, h?: Handle): Hit {
@@ -255,6 +261,7 @@ export function MathPaper(props: Props) {
     if (skip || e.button !== 0) return
     const h = byEvent(e.target)
     if (direct && !h) return
+    if (margin) stop()
     e.preventDefault()
     e.stopPropagation()
     const p = pos(e.currentTarget, e)
@@ -377,7 +384,7 @@ export function MathPaper(props: Props) {
     const dsl = pointIntent(src, motions, a.origin, h, a.ids, drive, a.from, p, e.shiftKey, tick(e), z)
     if (typeof dsl !== 'string') {
       point(p)
-      if (finish) void finishMotion(dsl, a.ids)
+      if (finish) void submitEdit(dsl, a.ids)
       else preview(dsl)
       return
     }
@@ -440,6 +447,7 @@ export function MathPaper(props: Props) {
   }
   function menu(e: MouseEvent<SVGSVGElement>) {
     if (skip) return
+    if (margin) stop()
     const h = byEvent(e.target),
       p = pos(e.currentTarget, e)
     if (direct && !h) return
@@ -577,7 +585,34 @@ export function MathPaper(props: Props) {
         {box && <rect {...box} fill="#0d99ff18" stroke="#0d99ff" strokeWidth={1 / z} pointerEvents="none" />}
         <Sketch tool={tool} hits={hits} cursor={cursor} output={output} z={z} />
       </svg>
-      {!skip && !cursor && tool === 'select' && selectedPoint && (
+      {!skip && margin && (
+        <div
+          className="mc-margin"
+          data-slot="math-margin"
+          role="status"
+          onPointerDown={(e) => e.stopPropagation()}
+          onDoubleClick={(e) => e.stopPropagation()}
+        >
+          <Scan aria-hidden />
+          <span>
+            인쇄 영역을 벗어났어요<small>인쇄 크기 유지 · 작도 범위 +{margin.percent}%</small>
+          </span>
+          <button
+            type="button"
+            onMouseEnter={() => show(margin.result)}
+            onMouseLeave={() => show(undefined)}
+            onFocus={() => show(margin.result)}
+            onBlur={() => show(undefined)}
+            onClick={() => void submitEdit(margin.result.dsl, margin.ids)}
+          >
+            여백 늘리고 적용
+          </button>
+          <button type="button" aria-label="변경 취소" title="변경 취소 (Esc)" onClick={stop}>
+            <X />
+          </button>
+        </div>
+      )}
+      {!skip && !cursor && !margin && tool === 'select' && selectedPoint && (
         <MotionPicker
           m={selectedPoint}
           ins={ins}
@@ -598,15 +633,13 @@ export function MathPaper(props: Props) {
           }}
         />
       )}
-      {!skip && !cursor && !expanded && tool === 'select' && gripHint.hint}
+      {!skip && !cursor && !margin && !expanded && tool === 'select' && gripHint.hint}
       {cursor && c && (
         <small
           className={'mc-coord' + (invalid ? ' mc-invalid' : '')}
           style={{ left: Math.min(cursor.x * z + 13, scene.width * z - 72), top: cursor.y * z + 18 }}
         >
-          {invalid
-            ? '이 위치에서는 작도할 수 없어요'
-            : readout || [c.world(cursor).x, c.world(cursor).y].map((a) => +a.toFixed(2)).join(', ')}
+          {invalid || readout || [c.world(cursor).x, c.world(cursor).y].map((a) => +a.toFixed(2)).join(', ')}
         </small>
       )}
       {axis && frame && (

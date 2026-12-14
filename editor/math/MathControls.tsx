@@ -1,4 +1,15 @@
-import { DraftingCompass, Code2, FileDown, FileImage, ImageDown, LayoutGrid, ChevronRight } from 'lucide-react'
+import {
+  DraftingCompass,
+  Code2,
+  FileDown,
+  FileImage,
+  ImageDown,
+  LayoutGrid,
+  ChevronRight,
+  Scan,
+} from 'lucide-react'
+import { expandFrame } from '../../src/math/edit'
+import { marginHint } from './frame-recovery'
 import { useEffect, useState } from 'react'
 import type { MathDiagramMark as Sheet } from '../../src/math/types'
 import { readSource } from '../../src/math/source'
@@ -35,6 +46,7 @@ export function MathControls(props: ScienceProps<Sheet>) {
     }
   }, [m])
   const status = ready?.scene
+  const frame = ready?.inspection.frame
   const start = () => math.edit(m, base, math.selected[0])
   const { numbers, switches, count } = dialsFor(m.dsl, math.selected)
   function set(next: () => string, merge?: string) {
@@ -109,6 +121,12 @@ export function MathControls(props: ScienceProps<Sheet>) {
                 update([[[...base, 'width'], Number(((m.width * v) / status.height).toFixed(3))]], key)
               }
             />
+          )}
+          {frame && (
+            <button className="mc-file" title={marginHint} onClick={() => set(() => expandFrame(m.dsl, frame))}>
+              <Scan />
+              여백 늘리기<span>범위 +20%</span>
+            </button>
           )}
         </Section>
       )}

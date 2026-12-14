@@ -10,6 +10,7 @@ import {
   makeFunction,
   setAxes,
   setFrame,
+  expandFrame,
   displayLabel,
 } from "../../src/math/edit.js";
 import {readSource} from "../../src/math/source.js";
@@ -135,4 +136,18 @@ test("selection-driven projection, blank graph entry and constrained endpoints",
   const g = makeFunction(f.dsl, "f(x) = x / 2", [-2, 2], "f");
   assert.equal(readSource(g.dsl).byId.get("f")?.fields.endMark, '"open"');
   assert.equal(renderMathSync(mark(g.dsl)).scene.count, 1);
+});
+
+test("extra margin changes only the visible window, including when the frame was inferred", () => {
+  const original = {x: -2, y: -5, width: 10, height: 15};
+  const graph = setAxes(setFrame(p.mathBlank.dsl, original), true);
+  const dsl = makeFunction(graph, "x / 2", [-1, 3]).dsl;
+  const after = expandFrame(dsl, original);
+  assert.deepEqual(readSource(after).frame, {x: -3, y: -6.5, width: 12, height: 18});
+  assert.equal(setFrame(after, original), dsl);
+  const implicit = dsl.replace(/^@frame: .*\n/m, "");
+  const larger = readSource(expandFrame(implicit, original, 1.5));
+  assert.deepEqual(larger.frame, {x: -4.5, y: -8.75, width: 15, height: 22.5});
+  assert.equal(larger.mm, readSource(dsl).mm);
+  assert.equal(larger.meta.get("axes")?.value, readSource(dsl).meta.get("axes")?.value);
 });

@@ -47,6 +47,55 @@
 .mc-coord.mc-invalid {
   background: #c53e2d;
 }
+.mc-paper .mc-margin {
+  position: absolute;
+  z-index: 12;
+  bottom: min(10px, 5%);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  padding: 8px 6px 8px 12px;
+  color: #fff;
+  background: #292929;
+  box-shadow: inset 0 0 0 1px #ffffff14, 0 4px 16px #0003;
+  border-radius: 10px;
+  pointer-events: auto;
+  font: 500 12px/1.45 var(--font);
+  text-align: left;
+  word-break: keep-all;
+}
+.mc-paper .mc-margin svg {
+  height: 16px;
+  width: 16px;
+  flex: none;
+}
+.mc-paper .mc-margin small {
+  display: block;
+  color: #c6c6c6;
+  font-size: 10.5px;
+  font-weight: 400;
+}
+.mc-paper .mc-margin button {
+  display: grid;
+  place-items: center;
+  min-height: 28px;
+  padding: 5px;
+  border-radius: 5px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.mc-paper .mc-margin button:first-of-type {
+  padding-inline: 9px;
+  background: #0879c9;
+}
+.mc-paper .mc-margin button:first-of-type:hover { background: #0b87dd; }
+.mc-paper .mc-margin button:last-of-type:hover { background: #ffffff17; }
+.mc-paper .mc-margin button:focus-visible { outline: 2px solid #80caff; }
 .mc-paper input.mc-inline {
   position: absolute;
   z-index: 10;

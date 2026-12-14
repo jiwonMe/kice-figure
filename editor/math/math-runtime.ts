@@ -8,6 +8,7 @@ export class DiagramError extends Error {
   constructor(
     message: string,
     readonly issues?: Diagnostic[],
+    readonly proposed?: string,
   ) {
     super(message)
   }
@@ -61,7 +62,7 @@ function build() {
     if (!job) return
     clearTimeout(job.timer)
     pending.delete(data.id)
-    if ('error' in data) job.reject(new DiagramError(data.error, data.issues))
+    if ('error' in data) job.reject(new DiagramError(data.error, data.issues, data.proposed))
     else {
       const value = data.value
       const signatureKey = signature({ width: value.scene.width, dsl: value.dsl })

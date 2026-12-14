@@ -9,6 +9,56 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathMargins({page, get, wait, drag, shot}) {
+    await page.goto("http://figure.test/?figure=2026-SEP-math_geo-Q28-F01");
+    const sheet = page.locator(".mc-direct");
+    const o = handles(sheet)("O");
+    await o.waitFor();
+    const start = await position(o);
+    const before = await get();
+    const panel = sheet.locator('[data-slot="math-margin"]');
+    const apply = panel.getByRole("button", {name: "여백 늘리고 적용"});
+    await drag(o, 28, 20);
+    await apply.waitFor();
+    assert.deepEqual(await get(), before);
+    await apply.hover();
+    await wait(160);
+    assert((await position(o))[0] > start[0] + 13);
+    await shot("math-margin-preview");
+    await page.keyboard.press("Escape");
+    await panel.waitFor({state: "detached"});
+    await moved(o, start, 0, 0);
+    assert.deepEqual(await get(), before);
+    await drag(o, 28, 20);
+    await apply.click();
+    await wait(380);
+    const after = await get();
+    const unchanged = ({dsl, ...mark}) => ({...mark, dsl: dsl.replace(/^(@frame:|@let: origin[XY] =).*$/gm, "")});
+    assert.deepEqual(unchanged(after), unchanged(before));
+    const span = (dsl) => Number(dsl.match(/^@frame: .*?width=([\d.]+)/m)[1]);
+    assert(Math.abs(span(after.dsl) / span(before.dsl) - 1.2) < 1e-6);
+    await moved(o, start, 28 / 1.2, 20 / 1.2);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(360);
+    assert.deepEqual(await get(), before);
+    await page.locator(".mc-inspector .mc-primary").click();
+    const modal = page.locator(".ms-dialog");
+    const rim = modal.locator('[data-mid="sphere"][data-part="radius"]');
+    const p = await position(rim);
+    const undo = modal.getByRole("button", {name: "작도 실행 취소", exact: true});
+    await modal.getByRole("button", {name: "여백 늘리기", exact: true}).click();
+    await wait(350);
+    assert((await position(rim))[0] < p[0] - 15);
+    await undo.click();
+    await wait(320);
+    await moved(rim, p, 0, 0);
+    await drag(rim, 18, 0);
+    await modal.getByRole("button", {name: "여백 늘리고 적용"}).click();
+    await wait(320);
+    await undo.click();
+    await wait(320);
+    await moved(rim, p, 0, 0);
+  },
   async mathUnmarked({page, get, drag, wait, shot}) {
     await page.goto("http://figure.test/?figure=2023-CSAT-math_geo-Q30-F01");
     const direct = page.locator(".mc-direct"),

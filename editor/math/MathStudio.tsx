@@ -21,6 +21,7 @@ import {
   Maximize,
   LoaderCircle,
   Grid2X2,
+  Scan,
   MousePointer2,
   Trash,
   PenLine,
@@ -29,7 +30,8 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../compon
 import type { CommitResult } from '../canvas/useDropPreview'
 import type { MathDiagramMark as Sheet } from '../../src/math/types'
 import { pointKinds, tidy } from '../../src/math/source'
-import { setAxes } from '../../src/math/edit'
+import { setAxes, expandFrame } from '../../src/math/edit'
+import { marginHint } from './frame-recovery'
 import { tools, instruction, type Tool } from '../../src/math/construction'
 import { construct } from '../../src/math/construction'
 import type { Session } from './MathProvider'
@@ -289,6 +291,17 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               <span className="ms-space" />
               <button className="ms-mobile" aria-label="작도 속성 패널" onClick={() => s.show(!s.side)}>
                 <Settings2 />
+              </button>
+              <button
+                aria-label="여백 늘리기"
+                title={marginHint}
+                disabled={!frame || busy || s.changed || !!s.hits.length}
+                onClick={() => {
+                  if (frame) void d.edit(() => ({ dsl: expandFrame(mark.dsl, frame), ids }))
+                }}
+              >
+                <Scan />
+                <span>여백</span>
               </button>
               <button aria-label="작도 축소" onClick={() => v.scale(v.zoom / 1.2)}>
                 <Minus />

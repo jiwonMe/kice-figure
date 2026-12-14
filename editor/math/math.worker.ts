@@ -22,7 +22,7 @@ export type Request = {
 export type Reply =
   | { id: number; studied: ReturnType<typeof studyPoint> }
   | { id: number; value: Output }
-  | { id: number; error: string; issues?: Diagnostic[] }
+  | { id: number; error: string; issues?: Diagnostic[]; proposed?: string }
 
 self.onmessage = async ({ data: { id, mark, local, arrange, motion, study } }: MessageEvent<Request>) => {
   let reply: Reply
@@ -49,6 +49,7 @@ self.onmessage = async ({ data: { id, mark, local, arrange, motion, study } }: M
       id,
       error: e instanceof Error ? e.message.slice(0, 1200) : '작도 오류가 발생했습니다.',
       issues: e instanceof ConstructionError ? e.errors : undefined,
+      proposed: motion && e instanceof ConstructionError ? mark.dsl : undefined,
     }
   }
   self.postMessage(reply)
