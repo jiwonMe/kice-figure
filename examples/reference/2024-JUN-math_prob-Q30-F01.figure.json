@@ -1,0 +1,75 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 481,
+    "height": 501
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "probabilityKit",
+      "kind": "ball",
+      "x": 240.4,
+      "y": 250.5,
+      "size": 77,
+      "items": [
+        {
+          "text": "1",
+          "dx": -137.7,
+          "dy": 119,
+          "shade": "pale"
+        },
+        {
+          "text": "2",
+          "dx": -16.4,
+          "dy": -46.5,
+          "shade": "pale"
+        },
+        {
+          "text": "3",
+          "dx": 5.2,
+          "dy": 60.3,
+          "shade": "pale"
+        },
+        {
+          "text": "4",
+          "dx": -114.4,
+          "dy": 8.5,
+          "shade": "gray"
+        },
+        {
+          "text": "4",
+          "dx": 154.6,
+          "dy": 71.3,
+          "shade": "pale"
+        },
+        {
+          "text": "5",
+          "dx": -28.8,
+          "dy": 169,
+          "shade": "gray"
+        },
+        {
+          "text": "6",
+          "dx": 94,
+          "dy": -27.5,
+          "shade": "gray"
+        },
+        {
+          "text": "7",
+          "dx": 84.6,
+          "dy": 157.5,
+          "shade": "gray"
+        }
+      ],
+      "container": "bag",
+      "width": 467,
+      "height": 487,
+      "layout": "loose",
+      "offsetY": 0,
+      "strokeWidth": 2,
+      "tokenStroke": 1.65,
+      "fontSize": 46
+    }
+  ]
+}

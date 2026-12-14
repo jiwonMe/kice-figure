@@ -4,6 +4,17 @@ import {scienceFormats} from "../science-formats.js";
  * assets. Extra keys map to editor templates whose resulting type can differ. */
 export const presets = {
   ...scienceFormats,
+  probabilityKit: "행·열 이름이 붙은 카드 배열. items는 {text,shade?,back?}[], columns는 열 수",
+  numberCards: "숫자·문자 카드 나열, 분수는 text에 1/2 형식",
+  tileGrid: "정사각형 타일 배치와 색칠",
+  ballBag: "숫자 공이 든 주머니",
+  cardBag: "카드가 든 주머니",
+  ballBox: "공이 든 입체 상자",
+  looseBalls: "흰 공과 검은 공",
+  coinRow: "동전 앞면·뒷면",
+  dice: "주사위, faces는 위·왼쪽·오른쪽 눈 1~6",
+  roundSeats: "원탁과 좌석의 원순열",
+  foldingChairs: "접이식 의자 배치",
   circuit: "전기 회로와 도선·소자",
   table: "표, 병합 셀",
   dishPair: "같은 건열 시료를 위와 옆에서 본 두 원형 용기",
@@ -61,6 +72,17 @@ The following keys are PRESET IDS, not arbitrary mark types or fields. Insert th
 /** Extra keys whose underlying mark differs from the tool name or whose
  * short Korean title alone does not describe the result. */
 const templateTerms: [keyof typeof presets, RegExp][] = [
+  ["probabilityKit", /카드배열|카드배치|행과열|행열카드|빈카드|자리카드/],
+  ["tileGrid", /타일|바둑판|체스판|칸색칠/],
+  ["cardBag", /(?:카드|쪽지|번호표).*주머니|주머니.*(?:카드|쪽지|번호표)/],
+  ["ballBag", /주머니|공뽑기|복원추출/],
+  ["ballBox", /(?:구슬|공).*상자|상자.*(?:공|구슬)/],
+  ["numberCards", /카드|순열|뒷면으로/],
+  ["looseBalls", /흰공|검은공|번호공|구슬/],
+  ["coinRow", /동전|오백원|500원/],
+  ["dice", /주사위/],
+  ["roundSeats", /원탁|원순열/],
+  ["foldingChairs", /의자/],
   ["deviationPlot", /강수집중률|강수집중도|편차와비율|(?:산점도|기온편차).*교차위치|기온편차.*강수/],
   [
     "quadrantPlot",

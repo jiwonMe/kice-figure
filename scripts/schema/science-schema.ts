@@ -1,3 +1,4 @@
+import {probabilityKit} from "./math/probability-schema.js";
 import {mathDiagram} from "./math/math-schema.js";
 import {sedimentSurface} from "./earth/sediment-surface-schema.js";
 import {sedimentBlock} from "./earth/sediment-block-schema.js";
@@ -109,6 +110,7 @@ export const scienceDefinitions = {
   strata,
   comboChart,
   mathDiagram,
+  probabilityKit,
   bitmapPlate,
   examPaper,
   bubbleChart,

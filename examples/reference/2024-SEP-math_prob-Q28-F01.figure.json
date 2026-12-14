@@ -1,0 +1,101 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1198,
+    "height": 521
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "probabilityKit",
+      "kind": "die",
+      "x": 96.5,
+      "y": 322.8,
+      "size": 181,
+      "items": [
+        {}
+      ],
+      "strokeWidth": 2.1,
+      "faces": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "probabilityKit",
+      "kind": "ball",
+      "x": 471.5,
+      "y": 224,
+      "size": 89.5,
+      "items": [
+        {
+          "text": "1",
+          "dx": -7.5,
+          "dy": 5.7
+        },
+        {
+          "text": "2",
+          "dx": 82.7,
+          "dy": 77.7
+        },
+        {
+          "text": "3",
+          "dx": -49,
+          "dy": 115.9
+        }
+      ],
+      "container": "bag",
+      "width": 417.3,
+      "height": 434.3,
+      "layout": "loose",
+      "offsetY": 0,
+      "strokeWidth": 2,
+      "tokenStroke": 2.1,
+      "fontSize": 54,
+      "label": "A",
+      "labelY": 261.7,
+      "labelSize": 59
+    },
+    {
+      "type": "probabilityKit",
+      "kind": "ball",
+      "x": 982,
+      "y": 224,
+      "size": 89.5,
+      "items": [
+        {
+          "text": "1",
+          "dx": -27.9,
+          "dy": -3.3
+        },
+        {
+          "text": "2",
+          "dx": 107.7,
+          "dy": 16.6
+        },
+        {
+          "text": "3",
+          "dx": -93.9,
+          "dy": 111.5
+        },
+        {
+          "text": "4",
+          "dx": 47.5,
+          "dy": 129.2
+        }
+      ],
+      "container": "bag",
+      "width": 417.3,
+      "height": 434.3,
+      "layout": "loose",
+      "offsetY": 0,
+      "strokeWidth": 2,
+      "tokenStroke": 2.1,
+      "fontSize": 54,
+      "label": "B",
+      "labelY": 261.7,
+      "labelSize": 59
+    }
+  ]
+}

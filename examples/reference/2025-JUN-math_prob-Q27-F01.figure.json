@@ -1,0 +1,53 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 840,
+    "height": 753
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "probabilityKit",
+      "kind": "chair",
+      "x": 404,
+      "y": 388,
+      "size": 141,
+      "items": [
+        {
+          "text": "4",
+          "dx": 13,
+          "dy": -3
+        },
+        {
+          "text": "2",
+          "dx": -8,
+          "dy": -3
+        },
+        {
+          "text": "5",
+          "dx": 10
+        },
+        {
+          "text": "1",
+          "dx": 48,
+          "dy": 77
+        },
+        {
+          "text": "3",
+          "dx": -21,
+          "dy": 77
+        },
+        {
+          "text": "6",
+          "dx": 7
+        }
+      ],
+      "layout": "ring",
+      "radius": 251,
+      "start": -120,
+      "squash": 0.596,
+      "strokeWidth": 1.4,
+      "fontSize": 54.2
+    }
+  ]
+}

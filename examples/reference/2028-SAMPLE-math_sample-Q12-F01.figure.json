@@ -1,0 +1,59 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 613,
+    "height": 608
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "probabilityKit",
+      "kind": "card",
+      "x": 395.6,
+      "y": 240.8,
+      "size": 104.2,
+      "items": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "columns": 3,
+      "aspect": 1.304,
+      "gapX": 54,
+      "gapY": 30.2,
+      "strokeWidth": 2.15,
+      "indexSize": 37,
+      "arrowLength": 60,
+      "arrowGap": 14,
+      "leading": 44,
+      "rowLabels": [
+        {
+          "text": "제1행"
+        },
+        {
+          "text": "제2행"
+        },
+        {
+          "text": "제3행"
+        }
+      ],
+      "columnLabels": [
+        {
+          "text": "제1열"
+        },
+        {
+          "text": "제2열"
+        },
+        {
+          "text": "제3열"
+        }
+      ]
+    }
+  ]
+}

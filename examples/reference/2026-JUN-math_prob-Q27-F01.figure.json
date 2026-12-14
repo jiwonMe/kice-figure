@@ -1,0 +1,29 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 510,
+    "height": 488
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "probabilityKit",
+      "kind": "seat",
+      "x": 254.6,
+      "y": 264.8,
+      "size": 78,
+      "items": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "layout": "ring",
+      "container": "table",
+      "width": 301.5,
+      "radius": 218.4,
+      "strokeWidth": 3.35
+    }
+  ]
+}

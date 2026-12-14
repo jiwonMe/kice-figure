@@ -1,0 +1,67 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 901,
+    "height": 286
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "probabilityKit",
+      "kind": "card",
+      "x": 450.7,
+      "y": 70.7,
+      "size": 97.2,
+      "items": [
+        {
+          "text": "1"
+        },
+        {
+          "text": "2"
+        },
+        {
+          "text": "3"
+        },
+        {
+          "text": "4"
+        },
+        {
+          "text": "5"
+        },
+        {
+          "text": "6"
+        }
+      ],
+      "aspect": 1.315,
+      "corner": 2,
+      "border": "wave",
+      "fontSize": 58.1,
+      "strokeWidth": 1.5,
+      "gapX": 60.7,
+      "columnLabels": [
+        {
+          "text": "1번째\n자리"
+        },
+        {
+          "text": "2번째\n자리"
+        },
+        {
+          "text": "3번째\n자리"
+        },
+        {
+          "text": "4번째\n자리"
+        },
+        {
+          "text": "5번째\n자리"
+        },
+        {
+          "text": "6번째\n자리"
+        }
+      ],
+      "indexSize": 36.8,
+      "arrowLength": 34,
+      "arrowGap": 16,
+      "leading": 43
+    }
+  ]
+}

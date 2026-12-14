@@ -19,6 +19,7 @@ const dashes = lengths("dash guideDash breakDash ropeDash gridDash zeroDash");
 const units: Record<string, [number, number | undefined, Set<string>]> = {
   examDialogue: [18,1,lengths("turnGap indent firstIndent paddingX paddingY blankWidth blankGap")],
   examPaper: [20,1,lengths("pitch margin offset size ringInset")],
+  probabilityKit: [18, 1.15, lengths("size gapX gapY skew depthX depthY offsetX offsetY labelX labelY labelSize indexSize arrowLength arrowGap captionGap tokenStroke shadow")],
   examCard: [18, 1, lengths("paddingX paddingRight paddingY badgeRadius badgeX badgeY blankWidth tailWidth")],
   symbolLegend: [21, undefined, lengths("size spacing indent separatorAt paddingX paddingY")],
   bitmapPlate: [18, 1.2, lengths("size offset halo")],
@@ -127,7 +128,7 @@ function mode(m: RecordNode): SizeMode | undefined {
 // tangent vectors in data units, stop colours and normalized anchors unchanged.
 function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
   const [font, pen, extra] = units[m.type];
-  m.fontSize ??= font;
+  if(m.type !== "probabilityKit")m.fontSize ??= font;
   if (pen != null) m.strokeWidth ??= pen;
   if (m.type === "fraction") m.padding ??= 1;
   if (m.type === "signalPlot") {

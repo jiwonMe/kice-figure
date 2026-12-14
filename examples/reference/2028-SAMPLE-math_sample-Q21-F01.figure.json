@@ -1,0 +1,69 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1267,
+    "height": 320
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "probabilityKit",
+      "kind": "card",
+      "x": 632.5,
+      "y": 78.7,
+      "size": 109.6,
+      "items": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "columns": 10,
+      "aspect": 1.31,
+      "gapX": 17.35,
+      "strokeWidth": 2.15,
+      "indexSize": 36.5,
+      "arrowLength": 45,
+      "arrowGap": 14,
+      "leading": 49,
+      "columnLabels": [
+        {
+          "text": "1번째\n자리"
+        },
+        {
+          "text": "2번째\n자리"
+        },
+        {
+          "text": "3번째\n자리"
+        },
+        {
+          "text": "4번째\n자리"
+        },
+        {
+          "text": "5번째\n자리"
+        },
+        {
+          "text": "6번째\n자리"
+        },
+        {
+          "text": "7번째\n자리"
+        },
+        {
+          "text": "8번째\n자리"
+        },
+        {
+          "text": "9번째\n자리"
+        },
+        {
+          "text": "10번째\n자리"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 533,
+    "height": 521
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "probabilityKit",
+      "kind": "seat",
+      "x": 265.9,
+      "y": 271.1,
+      "size": 78,
+      "items": [
+        {
+          "shade": "silver"
+        },
+        {
+          "shade": "silver"
+        },
+        {
+          "shade": "silver"
+        },
+        {
+          "shade": "silver"
+        },
+        {
+          "shade": "silver"
+        },
+        {
+          "shade": "silver"
+        },
+        {
+          "shade": "silver"
+        }
+      ],
+      "layout": "ring",
+      "container": "table",
+      "width": 302.9,
+      "radius": 219,
+      "strokeWidth": 3.45
+    }
+  ]
+}

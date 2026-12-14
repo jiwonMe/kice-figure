@@ -1,0 +1,36 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 474,
+    "height": 338
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "probabilityKit",
+      "kind": "card",
+      "x": 236.8,
+      "y": 155.2,
+      "size": 168.1,
+      "items": [
+        {
+          "text": "A",
+          "caption": "앞면"
+        },
+        {
+          "text": "B",
+          "caption": "뒷면"
+        }
+      ],
+      "flip": true,
+      "aspect": 1.304,
+      "gapX": 122.8,
+      "strokeWidth": 2.1,
+      "fontSize": 65.2,
+      "corner": 6,
+      "indexSize": 48.6,
+      "captionGap": 13.8,
+      "frameFill": "#ccc"
+    }
+  ]
+}

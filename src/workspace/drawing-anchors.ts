@@ -1,3 +1,4 @@
+import {kitLayout} from "../probability/layout.js";
 import {noteGrips} from "../illustration/bitmap-edit.js";
 import {dialogueLayout} from "../diagrams/exam-dialogue-layout.js";
 import {cardLayout} from "../diagrams/card-layout.js";
@@ -151,6 +152,13 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
     case "examPaper":
       box({x:m.width/2,y:m.height/2},m.width/2,m.height/2,true);
       break;
+    case "probabilityKit": {
+      const l=kitLayout(m);
+      if(m.container && m.container!=="none") box({x:0,y:0},l.width/2,l.height/2,true);
+      for(const c of l.cells) point(c, (c.i+1)+"번째 중심");
+      if(m.label) point(l.label, "이름");
+      break;
+    }
     case "examCard": {
       const q = cardLayout(m, m.text, m.fontSize);
       box({x: 0, y: 0}, q.width / 2, q.height / 2, true);

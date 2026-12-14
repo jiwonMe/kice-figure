@@ -1,0 +1,67 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1073,
+    "height": 401
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "probabilityKit",
+      "kind": "coin",
+      "x": 536.2,
+      "y": 86.8,
+      "size": 159.8,
+      "items": [
+        {
+          "text": "오백원",
+          "caption": "앞면"
+        },
+        {
+          "text": "오백원",
+          "caption": "앞면"
+        },
+        {
+          "back": true,
+          "text": "500",
+          "caption": "뒷면"
+        },
+        {
+          "back": true,
+          "text": "500",
+          "caption": "뒷면"
+        },
+        {
+          "back": true,
+          "text": "500",
+          "caption": "뒷면"
+        }
+      ],
+      "year": "2025",
+      "gapX": 65.1,
+      "indexSize": 41,
+      "strokeWidth": 1.65,
+      "captionGap": 21,
+      "columnLabels": [
+        {
+          "text": "1번째\n자리"
+        },
+        {
+          "text": "2번째\n자리"
+        },
+        {
+          "text": "3번째\n자리"
+        },
+        {
+          "text": "4번째\n자리"
+        },
+        {
+          "text": "5번째\n자리"
+        }
+      ],
+      "arrowLength": 42,
+      "arrowGap": 13.5,
+      "leading": 49
+    }
+  ]
+}

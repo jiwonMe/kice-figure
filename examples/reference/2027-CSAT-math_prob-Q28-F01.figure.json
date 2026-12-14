@@ -1,0 +1,61 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1233,
+    "height": 141
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "probabilityKit",
+      "kind": "card",
+      "x": 620,
+      "y": 73,
+      "size": 95.7,
+      "items": [
+        {
+          "text": "1/2",
+          "angle": -6.1
+        },
+        {
+          "text": "1/2",
+          "angle": 5.8
+        },
+        {
+          "text": "1",
+          "angle": -6.1
+        },
+        {
+          "text": "1",
+          "angle": 5.8
+        },
+        {
+          "text": "1",
+          "angle": -6.1
+        },
+        {
+          "text": "2",
+          "angle": 5.8
+        },
+        {
+          "text": "2",
+          "angle": -6.1
+        },
+        {
+          "text": "2",
+          "angle": 5.8
+        },
+        {
+          "text": "4",
+          "angle": -6.1
+        }
+      ],
+      "gapX": 42.45,
+      "aspect": 1.296,
+      "strokeWidth": 2.06,
+      "fontSize": 50,
+      "corner": 6,
+      "frameFill": "#ccc"
+    }
+  ]
+}

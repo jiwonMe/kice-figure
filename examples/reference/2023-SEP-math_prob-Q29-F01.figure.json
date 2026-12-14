@@ -1,0 +1,51 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 493,
+    "height": 513
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "probabilityKit",
+      "kind": "card",
+      "x": 246.4,
+      "y": 256.6,
+      "size": 63.4,
+      "items": [
+        {
+          "text": "1"
+        },
+        {
+          "text": "2"
+        },
+        {
+          "text": "3"
+        },
+        {
+          "text": "4"
+        },
+        {
+          "text": "5"
+        },
+        {
+          "text": "6"
+        }
+      ],
+      "container": "bag",
+      "width": 466.8,
+      "height": 487,
+      "strokeWidth": 2,
+      "tokenStroke": 1.88,
+      "border": "stud",
+      "fontSize": 46,
+      "columns": 3,
+      "aspect": 1.305,
+      "corner": 5,
+      "gapX": 46.6,
+      "offsetX": 8.1,
+      "offsetY": 76.8,
+      "gapY": 34.3
+    }
+  ]
+}

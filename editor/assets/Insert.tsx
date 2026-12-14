@@ -81,12 +81,13 @@ import {
   Type,
   Blend,
   Waypoints,
-  DraftingCompass,
+  DraftingCompass, Grid3X3, CircleDot, Dices, Coins, Armchair, ShoppingBag, LayoutGrid,
   type LucideIcon,
 } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog'
 import { Input } from '../components/ui/input'
 import type { Insert } from '../objects'
+import { kitPresets,kitPresetIds,type KitPreset } from '../../src/probability/presets'
 import { mathPresets, mathPresetIds, type MathPreset } from '../../src/math/presets'
 
 type Kind = Parameters<Insert>[0]
@@ -98,6 +99,12 @@ const pieces = Object.fromEntries(
 ) as Record<Piece, [string, LucideIcon, string]>
 const items: Record<Kind, [string, LucideIcon, string]> = {
   ...pieces,
+  ...Object.fromEntries(kitPresetIds.map(k => {
+    const [title,topics] = kitPresets[k]
+    const icon = ({probabilityKit:Grid3X3, tileGrid:LayoutGrid, numberCards:Layers3, ballBag:ShoppingBag,
+      cardBag:ShoppingBag, ballBox:Box, looseBalls:CircleDot, coinRow:Coins, dice:Dices, roundSeats:Circle, foldingChairs:Armchair})[k]
+    return [k,[title,icon,'수학 확률과 통계 경우의 수 '+topics+' '+k+' probabilityKit']]
+  })) as Record<KitPreset,[string,LucideIcon,string]>,
   ...Object.fromEntries(mathPresetIds.map(k => {
     const q = mathPresets[k]
     return [k,[q.title,DraftingCompass,'수학 기하 작도 '+q.keywords+' '+k+' mathDiagram kicedraw']]

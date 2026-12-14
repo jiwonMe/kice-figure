@@ -1,3 +1,4 @@
+import {isKitPreset,makeKit,type KitPreset} from '../src/probability/presets'
 import {isMathPreset,mathMark,mathPresets,type MathPreset} from '../src/math/presets'
 import {switchGrid} from '../src/maps/coordinate-grid'
 import {makeSedimentSurface} from '../src/earth/sediment-surface-edit'
@@ -51,6 +52,7 @@ import { primitive, round, type PrimitiveTool } from './model'
 
 export type ObjectKind =
   | MathPreset
+  | KitPreset
   | Piece
   | Exclude<ScienceKind, 'bitmapPlate'>
   | PrimitiveTool
@@ -199,6 +201,7 @@ export function createObject(
     width: size(w),
     height: size(h),
   })
+  if(isKitPreset(kind))return makeKit(kind,cx,cy,unit)
   if(isMathPreset(kind))return mathMark(mathPresets[kind].dsl,cx,cy,unit)
   if(isPiece(kind))return makePiece(kind,cx,cy,unit)
   switch (kind) {
