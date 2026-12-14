@@ -343,6 +343,7 @@ export type GizmoShape =
   | import('../illustration/bitmap-handles').BitmapGripShape
   | import('../diagrams/exam-dialogue-handles').DialogueGripShape
   | import('../diagrams/exam-paper-handles').PaperGripShape
+  | import('../probability/kit-handles').KitGripShape
   | import('../diagrams/card-handles').CardGripShape
   | import('../maps/map-handles').MapGripShape
   | TrajectoryShape

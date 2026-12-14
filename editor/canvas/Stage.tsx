@@ -64,6 +64,7 @@ import { QuickInsert, assetKind, assetMime, draggedPiece } from '../assets/Inser
 import type { Insert } from '../objects'
 import { alignDrag, type DragReadout } from './gizmo-alignment'
 import { GuideLines, SelectionFrame } from './GripPrimitives'
+import {kitAt,kitCellText} from '../probability/kit-text'
 import { GizmoHandles } from './GizmoHandles'
 import { gizmo, movement, type Drag } from './gizmo'
 import { drawingElement, positionMaps, type Drawing } from '../render'
@@ -183,7 +184,7 @@ export function Stage({
   const [activeHandle, setActiveHandle] = useState<number>()
   const [selection, show] = useState<ReturnType<typeof gizmo>>({ boxes: [], handles: [] })
   const [editing, write] = useState<TextHit>()
-  const newText = useRef<{ source: Document; layer: string; flowIndex?: number; address?: string } | undefined>(
+  const newText = useRef<{ source: Document; layer: string; flowIndex?: number; address?: string; kitIndex?: number } | undefined>(
     undefined,
   )
   const [continuation, offerFlow] = useState<FlowOffer>()
@@ -326,6 +327,7 @@ export function Stage({
     pins.current = collectPins(svg, doc, tool)
   }, [svg, doc, tool])
   const typing = editing?.source === svg && !preview ? editing : undefined
+  const kitTyping=typing&&node(doc,typing.binding.id)?.type==='probabilityKit'&&typing.binding.path.at(-3)==='items'&&typing.binding.path.at(-1)==='text'?node(doc,typing.binding.id):undefined
   const editableLabels =
     typing &&
     ['verticalText', 'fraction', 'columnChart', 'comboChart', 'bubbleChart', 'radarChart', 'table', 'numberLine', 'signalPlot'].includes(
@@ -334,6 +336,13 @@ export function Stage({
       ? (drawing.text?.labels.filter((q) => q.id === typing.binding.id) ?? [])
       : []
   function advanceText(reverse: boolean, applying: boolean) {
+    if(typing&&kitTyping){
+      const n=kitTyping.items.length
+      const row=(Number(typing.binding.path.at(-2))+(reverse?-1:1)+n)%n
+      if(applying)newText.current={source:doc,layer:typing.binding.id,kitIndex:row}
+      else write(kitCellText(svg,doc,drawing.text,typing.binding.id,row,z))
+      return
+    }
     if (!typing || editableLabels.length < 2) return
     const i = editableLabels.indexOf(typing.binding),
       n = editableLabels.length
@@ -393,7 +402,8 @@ export function Stage({
       (e.target as Element).closest('button,[data-slot]')
     )
       return
-    const hit = textAt(svg, drawing.text, e.clientX, e.clientY)
+    const hit = textAt(svg, drawing.text, e.clientX, e.clientY) ??
+      kitAt(svg,doc,drawing.text,id,z,handleAt(e),selection.handles,e.clientX,e.clientY)
     if (hit) {
       e.preventDefault()
       beginText(hit)
@@ -454,7 +464,7 @@ export function Stage({
     if (!target || target.source === doc) return
     newText.current = undefined
     if (target.layer !== id) return
-    const hit = textOfLayer(svg, drawing.text, target.layer, target.flowIndex, target.address)
+    const hit = target.kitIndex!=null?kitCellText(svg,doc,drawing.text,id,target.kitIndex,z):textOfLayer(svg, drawing.text, target.layer, target.flowIndex, target.address)
     if (hit) write(hit)
   }, [doc, svg, drawing.text, editing, id])
   const liveMap = useMemo(() => {
@@ -722,6 +732,11 @@ export function Stage({
     const key = handleAt(e)
     const h = key ? selection.handles[+key] : undefined
     const text = tool === 'select' ? textAt(svg, drawing.text, e.clientX, e.clientY) : undefined
+    if(tool==='select'&&h?.visual?.kind==='kitGrip'&&h.focus&&h.visual.part==='cell'){
+      const cell=text??kitAt(svg,doc,drawing.text,id,z,key,selection.handles,e.clientX,e.clientY)
+      t.context(e,t.parts.some(p=>p.focus===h.focus)?undefined:partSelection(id,[pickHandle(h)]),underPointer(svg,e.clientX,e.clientY),cell?()=>beginText(cell):undefined)
+      return
+    }
     if (text) {
       const under = underPointer(svg, e.clientX, e.clientY)
       t.context(e, t.ids.includes(text.binding.id) ? undefined : { id: text.binding.id }, under, () =>
@@ -936,7 +951,7 @@ export function Stage({
       return
     }
     const join = !!isPicked && t.parts.length > 1 && !moveWhole
-    const extend = e.shiftKey && partPress && !moveWhole
+    const extend = (e.shiftKey || (deep && press?.visual?.kind === 'kitGrip')) && partPress && !moveWhole && !press?.keepSelection
     let delayed = extend && !join
     const subjects = join ? resolveParts(selection.handles, t.parts) : []
     let drag: Drag | undefined
@@ -958,6 +973,7 @@ export function Stage({
         if (
           !join &&
           !extend &&
+          !handle.keepSelection &&
           (handle.focus !== focusPart || t.parts.length > 1 || (partPress && t.parts[0]?.label !== handle.label))
         )
           t.select(stepPick())
@@ -1365,7 +1381,7 @@ export function Stage({
             doc={doc}
             update={batchUpdate}
             close={() => write(undefined)}
-            advance={editableLabels.length > 1 ? advanceText : undefined}
+            advance={editableLabels.length > 1 || kitTyping?.items.length>1 ? advanceText : undefined}
           />
         )}
         {!preview && !typing && (

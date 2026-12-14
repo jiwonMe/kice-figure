@@ -2,6 +2,7 @@ import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import path from "node:path";
 import fs from "node:fs";
+import probability from "./editor-cases/probability.mjs";
 import math from "./editor-cases/math.mjs";
 import illustration from "./editor-cases/illustration.mjs";
 import library from "./editor-cases/library.mjs";
@@ -20,6 +21,7 @@ import charts from "./editor-cases/charts.mjs";
 
 const tests = {
   ...math,
+  ...probability,
   ...illustration,
   ...library,
   ...maps,

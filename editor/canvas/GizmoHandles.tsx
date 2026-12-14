@@ -1,6 +1,7 @@
 import {BitmapGrip} from '../illustration/BitmapGrip'
 import {DialogueGrip} from '../diagrams/DialogueGrip'
 import {PaperGrip} from '../diagrams/PaperGrip'
+import {KitGrip} from '../probability/KitGrip'
 import {CardGrip} from '../diagrams/CardGrip'
 import {MapGrip} from '../maps/MapGrip'
 import {resolveParts,type PartPick} from './selection'
@@ -72,6 +73,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'bitmapGrip':return <BitmapGrip shape={shape} z={z}/>
     case 'dialogueGrip':return <DialogueGrip shape={shape} z={z}/>
     case 'paperGrip':return <PaperGrip shape={shape} z={z}/>
+    case 'kitGrip':return <KitGrip shape={shape} z={z}/>
     case 'cardGrip':return <CardGrip shape={shape} z={z}/>
     case 'mapGrip':return <MapGrip shape={shape} z={z}/>
     case 'bubbleTip':
@@ -639,6 +641,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'bitmapGrip':return shape.tip
     case 'dialogueGrip':return shape.tip
     case 'paperGrip':return shape.tip
+    case 'kitGrip':
     case 'cardGrip':return shape.tip
     case 'mapGrip':return shape.tip
     case 'bubbleTip':return shape.active?'말풍선 꼬리 끝 · 다른 변으로 끌어 방향 바꾸기':'상자 밖으로 끌어서 꼬리 표시'
@@ -937,6 +940,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'bitmapGrip':return s.value
     case 'dialogueGrip':return s.value
     case 'paperGrip':return s.value
+    case 'kitGrip':
     case 'cardGrip':return s.value
     case 'mapGrip':return s.value
     case 'bubbleTip':return '↔ '+formatSize(-s.dx)+'  ↕ '+formatSize(-s.dy)
@@ -1246,7 +1250,15 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
   const chosen=multi?new Set(resolveParts(handles,parts)):undefined
   const noteMode=!multi&&!!focusPart&&/^:*annotation:\d+$/.test(focusPart)&&handles.some(h=>h.focus===focusPart&&
     ((h.visual?.kind==='annotation'&&h.visual.note)||h.visual?.kind==='noteStroke'))
-  return <>{handles.map((handle,i)=>{
+  // Empty slots have their own hit area. Paint them below the spacing,
+  // repeat and resize controls without changing handle identities mid-drag.
+  const order = handles.map((_,i)=>i)
+  if(handles.some(h=>h.visual?.kind==='kitGrip')){
+    const cell=(i:number)=>{const v=handles[i].visual;return v?.kind==='kitGrip'&&v.part==='cell'?0:1}
+    order.sort((a,b)=>cell(a)-cell(b))
+  }
+  return <>{order.map(i=>{
+    const handle=handles[i]
     if(!multi&&handle.visual?.kind==='radarGrip'&&handle.visual.part==='point'){
       if(focusPart==='axis')return null
       if(focusPart?.startsWith('series:')&&!handle.focus?.startsWith('value:'+focusPart.slice(7)+':'))return null

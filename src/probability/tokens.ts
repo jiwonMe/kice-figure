@@ -41,7 +41,7 @@ export function drawCard(p: DiagramPainter, m: Kit, l: KitLayout, c: Cell) {
   const pen = m.tokenStroke ?? l.sw;
   const style = m.border ?? (m.kind === "tile" ? "plain" : "frame");
   const corner = Math.min(m.corner ?? w * (m.kind === "tile" ? 0.012 : 0.05), w / 2, h / 2);
-  const face = item.shade ? shades[item.shade] : item.back ? "#666" : "white";
+  const face = item.back ? "#666" : item.shade ? shades[item.shade] : "white";
   const rim = m.frameFill ?? "#d2d2d2";
   function rect(a: number, b: number, r: number) {
     const u = a / 2,
@@ -148,7 +148,7 @@ export function drawCard(p: DiagramPainter, m: Kit, l: KitLayout, c: Cell) {
       p.path(d, Math.min(0.24 * pen, 0.006 * w), undefined, "#686868");
     }
   }
-  label(p, m, c, l.fs, ["ink", "gray"].includes(item.shade ?? (item.back ? "gray" : "white")) ? "white" : "black");
+  label(p, m, c, l.fs, item.back || ["ink", "gray"].includes(item.shade ?? "white") ? "white" : "black");
 }
 export function drawBall(p: DiagramPainter, m: Kit, l: KitLayout, c: Cell) {
   const {item, x, y, width: w} = c;

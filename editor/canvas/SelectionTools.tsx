@@ -1,6 +1,7 @@
 import { useIllustrations, asPlate } from '../illustration/IllustrationProvider'
 import { ImageUp } from 'lucide-react'
 import { SelectionSize } from './LayerResize'
+import { KitMenu } from '../probability/KitMenu'
 import { PathMenu } from '../drawing/PathTools'
 import { printPage } from '../../src/workspace/artboard'
 import type { FitPage } from './Artboard'
@@ -219,6 +220,7 @@ export function SelectionMenu({
           </DropdownMenuItem>
         )}
         <PathMenu tools={t} />
+        {t.kit&&id&&(!inside||t.cells.length>0)&&<KitMenu m={t.kit} ids={t.cells} change={next=>update([[markPath(id),next]])}/>}
         {inside && (
           <>
             {item('parent', ChevronLeft, '도판 전체 선택', 'Esc')}
@@ -283,7 +285,7 @@ export function SelectionMenu({
             {t.canConnectPairs && item('pairConnect', ArrowLeftRight, '상호 비판 연결')}
             {t.canConnect && item('connect', ArrowRight, '선택한 두 도형 연결', mod + 'Enter')}
             {t.canReverse && item('reverse', ArrowLeftRight, '연결 방향 반전')}
-            {t.canCopyParts && item('partDuplicate', CopyPlus, t.flowNodes ? '도형 복제' : '주석 복제', mod + 'D')}
+            {t.canCopyParts && item('partDuplicate', CopyPlus, t.kit ? '선택한 항목 복제' : t.flowNodes ? '도형 복제' : '주석 복제', mod + 'D')}
             {item('partDelete', Trash2, '선택 요소 삭제', '⌫')}
             <DropdownMenuSeparator />
           </>

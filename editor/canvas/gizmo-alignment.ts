@@ -14,6 +14,8 @@ export function dragAngle(deg: number, shift = false) {
 // at every zoom. Only parts with the same freedom of motion can align.
 function axes(s?: GizmoShape): Axis[] {
   switch (s?.kind) {
+    case 'kitGrip':
+      return s.part==='cell'||s.part==='label'?['x','y']:[]
     case 'mapGrip':
       return ['label', 'legend', 'scale', 'inset'].includes(s.part) ? ['x', 'y'] : []
     case 'benchPart':

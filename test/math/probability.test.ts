@@ -4,6 +4,7 @@ import {assertFigureSchema, compileFigure} from "../../src/index.js";
 import {kitPresetIds, makeKit} from "../../src/probability/presets.js";
 import {kitLayout} from "../../src/probability/layout.js";
 import {changeItems, reshape, reflow, flipItem, arrange, setCount, deleteItem} from "../../src/probability/edit.js";
+import {applyKitAction, duplicateItems, kitText, pasteKit} from "../../src/probability/operations.js";
 import {relatedPresets} from "../../src/assistant/native.js";
 import type {Kit} from "../../src/probability/types.js";
 
@@ -68,4 +69,20 @@ test("flip a coin without overwriting a custom label", () => {
   assert.equal(flipItem("coin", {...q, caption: "나"}).caption, "나");
   assert.throws(() => assertFigureSchema(doc({...m, faces: [0, 2, 3]})));
   assert.throws(() => assertFigureSchema(doc({...m, items: [{shade: "bad" as never}]})));
+});
+
+test("spreadsheet input preserves blanks, typed fractions, positions and duplicate faces", () => {
+  const m = makeKit("probabilityKit", 0, 0, 1);
+  const t = pasteKit(m, "A\t\t1/2\n4\t4\t5\n");
+  assert.equal(t.columns, 3);
+  assert.equal(kitText(t), "A\t\t1/2\n4\t4\t5");
+  assert.throws(() => pasteKit(m, "x,".repeat(101)));
+  t.items[2].dx = 11;
+  const swapped = applyKitAction(t, [0, 2], "swap");
+  assert.deepEqual(swapped.items[0], {text: "1/2"});
+  assert.deepEqual(swapped.items[2], {dx: 11, text: "A"});
+  const copy = duplicateItems(swapped, [2, 1])!;
+  assert.deepEqual(copy.items.slice(-2), [{text: "A"}, {text: ""}]);
+  assert.equal(swapped.items.length, 6);
+  assertFigureSchema(doc(copy));
 });

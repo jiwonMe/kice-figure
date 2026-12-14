@@ -48,6 +48,9 @@ import {
   type LayerDrop,
   type LayerCommand,
 } from '../../src/workspace/layer-selection'
+import { itemId,itemIndex } from '../../src/probability/edit'
+import {duplicateItems} from '../../src/probability/operations'
+import type {Kit} from '../../src/probability/types'
 import { apply, markPath, node, parent, type Document, type Update } from '../model'
 import {
   alignParts,
@@ -247,7 +250,10 @@ export function useSelection({
   const canConnect = flowNodes && selectedNodes.length === 2
   const linkIndex =
     flow && parts.length === 1 ? (flow.links?.findIndex((e) => parts[0].focus === 'links:' + e.id) ?? -1) : -1
+  const kit = ids.length===1&&mark?.type==='probabilityKit' ? mark as Kit : undefined
+  const cells = kit?parts.map(q=>itemIndex(q.focus)).filter(i=>i>=0):[]
   const canCopyParts =
+    (kit&&cells.length>0&&cells.length===parts.length&&cells.length+kit.items.length<=100) ||
     flowNodes ||
     (inside && scienceKind(mark.type) && parts.every((q) => annotationIndex(mark as ScienceMark, q.focus) >= 0))
   function pasteFlow(target: FlowDiagramMark, fragment: FlowDiagramMark, delta: number) {
@@ -458,6 +464,13 @@ export function useSelection({
       return save(next, { id: state.id }, hidden)
     }
     if (cmd === 'partDuplicate') {
+      if(kit&&cells.length===parts.length){
+        const next=duplicateItems(kit,cells)
+        if(!next)return warn('한 배열에 100개까지 넣을 수 있습니다.')
+        return save(apply(doc,[[markPath(state.id),next]]),partSelection(state.id,cells.map((_,i)=>({
+          kind:'kitGrip',focus:itemId(kit.items.length+i)
+        }))),hidden)
+      }
       if (flow && flowNodes) return pasteFlow(flow, flowFragment(flow, selectedNodes), 12)
       const next = duplicateNotes(doc, state)
       if (next) return save(next.doc, next.pick, hidden)
@@ -608,6 +621,7 @@ export function useSelection({
     canFitDialogue: !!fitDialogue,
     canRelease,
     canCopyParts,
+    kit,cells,
     flowNodes,
     choices,
     comboAction,

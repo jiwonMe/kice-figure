@@ -400,3 +400,23 @@ svg.gizmo {
 .diagram-grip[data-gizmo='windArrow'].is-selected .part-detail {
   opacity: 1;
 }
+.diagram-grip[data-gizmo='kitGrip'] .kit-outline:not(.kit-face) {
+  stroke-opacity: 0;
+}
+.diagram-grip[data-gizmo='kitGrip']:is(:hover,:focus-visible,.is-active,.is-selected) .kit-outline {
+  stroke-opacity: 1;
+}
+.diagram-grip .kit-icon, .diagram-grip .kit-gap {
+  fill: none;
+  stroke: var(--node-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.diagram-grip .kit-gap { stroke: var(--alignment); }
+.diagram-grip .kit-rib {
+  fill: var(--alignment);
+  stroke: white;
+  stroke-width: 1;
+}

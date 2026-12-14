@@ -68,6 +68,11 @@ export function gripBox(h: Handle): LayerBox {
   const s = h.visual
   const size = (w: number, b: number) => ({ x: h.x - w / 2, y: h.y - b / 2, w, h: b })
   switch (s?.kind) {
+    case 'kitGrip': {
+      const a=(s.angle??0)*Math.PI/180, co=Math.abs(Math.cos(a)),si=Math.abs(Math.sin(a))
+      const w=s.width??0,b=s.height??0
+      return s.round?size(w,b):size(co*w+si*b,co*b+si*w)
+    }
     case 'valueEdge': {
       const v = s.baseline
       return s.vertical

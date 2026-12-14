@@ -60,6 +60,8 @@ export type Handle = {
   jointDrag?: { group: string; index: number; move: (indices: number[]) => Drag }
   /** This part has its own Alt gesture, e.g. reset to automatic spacing. */
   handlesAlt?: boolean
+  /** Adjust a selected part without making its resize grip the new selection. */
+  keepSelection?: boolean
   showFor?: string[]
   nudge?: Drag
   visual?: GizmoShape
