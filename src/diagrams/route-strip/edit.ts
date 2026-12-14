@@ -30,7 +30,16 @@ export function routeStripPart(m: Strip, key?: string) {
 export function patchRow(m: Strip, i: number, patch: Partial<RouteRow>): Strip {
   if (!m.rows[i]) return m;
   const row = {...m.rows[i], ...patch};
-  if (row.spacing === "distance" && !routeWeights(row)) delete row.spacing;
+  if (row.spacing === "distance" && !routeWeights(row)) {
+    // A new unit or a symbolic leg can no longer drive proportional
+    // positions. Retain the current drawing until a layout is chosen.
+    const before = m.rows[i];
+    if (before.stops.length === row.stops.length) {
+      const at = routePositions(before);
+      row.stops = row.stops.map((p, j) => (j && j < row.stops.length - 1 ? {...p, at: at[j]} : p));
+    }
+    delete row.spacing;
+  }
   return {...m, rows: m.rows.with(i, row)};
 }
 export function patchStop(m: Strip, i: number, j: number, patch: Partial<RouteStop>): Strip {

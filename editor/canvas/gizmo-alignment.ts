@@ -16,6 +16,7 @@ export function dragAngle(deg: number, shift = false) {
 function axes(s?: GizmoShape): Axis[] {
   switch (s?.kind) {
     case 'sectionGrip':return s.part==='label'?['x','y']:[]
+    case 'routeGrip':return s.part==='stop'?['x']:[]
     case 'profileGrip':return s.part==='site'?['y']:[]
     case 'seismicGrip':return ['station','epicentre','card'].includes(s.part)?['x','y']:[]
     case 'gridGrip':return ['dot','target','knot'].includes(s.part)?['x','y']:[]
@@ -127,6 +128,7 @@ export function alignDrag(
         const s = peer.visual
         if (!s || peer === current || s.kind !== shape.kind || exclude.includes(peer)) continue
         if (peer.showFor && !peer.showFor.includes(focusPart ?? '')) continue
+        if (s.kind === 'routeGrip' && shape.kind === 'routeGrip' && (s.part!==shape.part || shift)) continue
         if (s.kind === 'seismicGrip' && shape.kind === 'seismicGrip' && s.part!==shape.part) continue
         if (s.kind === 'gridGrip' && shape.kind === 'gridGrip' && s.part!==shape.part) continue
         if (s.kind === 'mapGrip' && shape.kind === 'mapGrip' && s.part !== shape.part) continue

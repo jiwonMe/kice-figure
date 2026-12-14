@@ -1,5 +1,6 @@
 import {routeStripPart,removeRouteStripPart} from '../src/diagrams/route-strip/edit'
 import type {RouteStripMark} from '../src/diagrams/route-strip/types'
+import {routeStripHandles} from './diagrams/route-strip/handles'
 import {profileHandles} from './earth/profile/handles'
 import {profilePart,removeProfilePart} from '../src/earth/profile/parts'
 import type {TerrainProfileMark} from '../src/earth/profile/types'
@@ -490,7 +491,8 @@ function vesselHandles(m:VesselSystemMark,base:Path):Handle[]{
 
 export function scienceHandles(mark:RecordNode, base:Path, z=1, focused?:string[]):Handle[]{
   if(mark.type==='worldMap'||mark.type==='koreaMap')return routeHandles(mark as MapObject,base,z)
-  const parts=mark.type==='terrainProfile'?profileHandles(mark as TerrainProfileMark,base,z):
+  const parts=mark.type==='routeStrip'?routeStripHandles(mark as RouteStripMark,base,z):
+    mark.type==='terrainProfile'?profileHandles(mark as TerrainProfileMark,base,z):
     mark.type==='seismicMap'||mark.type==='seismicSection'?seismicHandles(mark as SeismicPlate,base,z):
     mark.type==='gridMap'?gridHandles(mark as GridMapMark,base,z,focused):
     mark.type==='isolineMap'?isolineHandles(mark as IsolineMapMark,base,z,focused):objectHandles(mark,base)

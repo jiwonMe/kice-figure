@@ -102,6 +102,14 @@ test("distance labels move outside narrow lanes until fit to width and manual of
   const distance = (s: Strip) => routeLayout(s).rows[1].labels.find((t) => t.j === 1 && t.field === "distance")!;
   const g = routeLayout(m);
   assert.ok(distance(m).box.y > g.rows[1].y);
+  const [a, b] = g.rows[1].stops;
+  assert.ok(a.radius + b.radius < b.center.x - a.center.x);
+  near(b.at, 7.2 / 97.2);
+  const manual = patchStop(m, 1, 1, {distance: {text: "약 15분"}});
+  assert.equal(manual.rows[1].spacing, undefined);
+  assert.deepEqual(routePositions(manual.rows[1]), routePositions(m.rows[1]));
+  near(distance(m).origin.y, g.rows[1].y);
+  near(distance(m).box.y, distance(m).origin.y + distance(m).dy);
   const width = fitRouteWidth(m);
   assert.ok(width > m.width);
   near(distance({...m, width}).box.y, g.rows[1].y);

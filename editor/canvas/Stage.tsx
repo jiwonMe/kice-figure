@@ -10,6 +10,7 @@ import { copyDrag } from './copy-drag'
 import { PathBar } from '../drawing/PathTools'
 import { planPiece, PieceDrop, type DropPlan } from '../assets/PieceDrop'
 import { useVennInk } from '../diagrams/useVennInk'
+import { routeStripPart, insertStop } from '../../src/diagrams/route-strip/edit'
 import { profilePart } from '../../src/earth/profile/parts'
 import { useProfileInk } from '../earth/profile/useProfileInk'
 import { seismicPath } from '../../src/earth/seismic/parts'
@@ -459,7 +460,8 @@ export function Stage({
   function captionHitAt(key:string|null) {
     if(key===null)return
     const focus=selection.handles[+key]?.focus
-    const path=t.profile&&focus?.startsWith('pfText:') ? profilePart(t.profile,focus)?.path :
+    const path=t.journey&&focus?.startsWith('rsText:')?routeStripPart(t.journey,focus)?.path :
+      t.profile&&focus?.startsWith('pfText:') ? profilePart(t.profile,focus)?.path :
       t.quake&&(focus?.startsWith('quakeText:')||focus?.startsWith('quakeCard:')) ? seismicPath(t.quake,focus):undefined
     if(path)return textOfLayer(svg,drawing.text,id,undefined,JSON.stringify([...markPath(id),...path,'text']))
   }
@@ -486,6 +488,14 @@ export function Stage({
     // setPointerCapture on the stage can retarget dblclick to the container.
     const grip=handleAt(e,document.elementFromPoint(e.clientX,e.clientY))
     const routeHandle=grip!==null?selection.handles[+grip]:undefined
+    if(t.journey&&routeHandle?.visual?.kind==='routeGrip'&&routeHandle.visual.part==='leg'){
+      const part=routeStripPart(t.journey,routeHandle.focus)
+      if(part?.kind==='leg'){
+        e.preventDefault()
+        t.editJourney(insertStop(t.journey,part.i,part.j))
+        return
+      }
+    }
     if(t.road&&routeHandle?.visual?.kind==='mapGrip'&&(routeHandle.visual.part==='road'||routeHandle.visual.part==='waypoint')){
       e.preventDefault()
       const rect=guides.current!.getBoundingClientRect()
@@ -858,6 +868,10 @@ export function Stage({
         return
       }
     }
+    if(tool==='select'&&t.journey&&h?.focus?.startsWith('rs')){
+      t.context(e,t.parts.some(p=>p.focus===h.focus)?undefined:partSelection(id,[pickHandle(h)]),underPointer(svg,e.clientX,e.clientY),text?()=>beginText(text):undefined)
+      return
+    }
     if(tool==='select'&&h?.visual?.kind==='gridGrip'&&h.focus){
       const cell=text??gridHitAt(key)
       t.context(e,t.parts.some(p=>p.focus===h.focus)?undefined:partSelection(id,[pickHandle(h)]),underPointer(svg,e.clientX,e.clientY),cell?()=>beginText(cell):undefined)
@@ -1090,7 +1104,7 @@ export function Stage({
       return
     }
     const join = !!isPicked && t.parts.length > 1 && !moveWhole
-    const extend = (e.shiftKey || (deep && (press?.visual?.kind === 'mapGrip'||press?.visual?.kind === 'kitGrip'||press?.visual?.kind==='gridGrip'||press?.focus?.startsWith('quake')||press?.focus?.startsWith('pf')||press?.visual?.kind==='sectionGrip'||press?.visual?.kind==='curveKnot'||press?.visual?.kind==='plotInsetGrip'||press?.visual?.kind.startsWith('iso')))) && partPress && !moveWhole && !press?.keepSelection
+    const extend = (e.shiftKey || (deep && (press?.visual?.kind === 'mapGrip'||press?.visual?.kind === 'kitGrip'||press?.visual?.kind==='gridGrip'||press?.focus?.startsWith('quake')||press?.focus?.startsWith('rs')||press?.focus?.startsWith('pf')||press?.visual?.kind==='sectionGrip'||press?.visual?.kind==='curveKnot'||press?.visual?.kind==='plotInsetGrip'||press?.visual?.kind.startsWith('iso')))) && partPress && !moveWhole && !press?.keepSelection
     let delayed = extend && !join
     const subjects = join ? resolveParts(selection.handles, t.parts) : []
     let drag: Drag | undefined

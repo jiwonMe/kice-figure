@@ -5,6 +5,7 @@ import fs from "node:fs";
 import isolines from "./editor-cases/isolines.mjs";
 import canvasProperties from "./editor-cases/canvas-properties.mjs";
 import sections from "./editor-cases/sections.mjs";
+import routeStrip from "./editor-cases/route-strip.mjs";
 import profile from "./editor-cases/profile.mjs";
 import seismic from "./editor-cases/seismic.mjs";
 import gridMap from "./editor-cases/grid-map.mjs";
@@ -61,6 +62,7 @@ const tests = {
   ...construction,
   ...sections,
   ...probability,
+  ...routeStrip,
   ...profile,
   ...seismic,
   ...gridMap,

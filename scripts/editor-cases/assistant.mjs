@@ -133,6 +133,36 @@ export default {
     assert.deepEqual(m.pins,pins);
     assert.deepEqual(m.routes,[{...route,via:route.via.with(1,{lon:127.95,lat:37.6})}]);
   },
+  async aiRouteStrip({page,wait,shot,json}){
+    const log=await service(page,i=>[
+      {summary:"나들목과 휴게소를 지나는 세 경로입니다.",patch:[add({preset:"compareRoutes"})]},
+      {summary:"선택한 경유지까지의 거리를 고쳤습니다.",patch:[replace("/marks/0/rows/1/stops/2/distance/text","12 km")],done:true}
+    ][i] ?? done)
+    await start(page)
+    await configure(page,{reviews:0,examples:2})
+    await type(page,"고속 도로로 이동하는 세 경로 비교, 나들목과 휴게소 사이의 구간별 거리를 그려 줘")
+    await received(page)
+    assert(log[0].words.includes("compareRoutes →"))
+    await button(page,"적용")
+    await button(page,"도판 AI 닫기")
+    await wait(280)
+    await page.getByRole("button",{name:"경로 2 경유지 2",exact:true}).locator(".handle-target").click()
+    await wait()
+    await page.keyboard.press("Control+k")
+    await page.locator(".ai-context-chip img").waitFor()
+    await type(page,"선택한 경유지에 도착하는 구간의 거리만 12 km로 변경해 줘")
+    await received(page)
+    assert.equal(log.length,2)
+    assert(log[1].words.includes('"path":"/marks/0/rows/1/stops/2"'))
+    assert(log[1].words.includes("distance/text"))
+    assert.equal(log[1].images.length,2)
+    await shot("strip-ai")
+    await button(page,"적용")
+    await button(page,"도판 AI 닫기")
+    const [m]=(await json()).marks
+    assert.equal(m.rows[1].stops[2].distance.text,"12 km")
+    assert.equal(m.rows[0].stops[2].distance.text,"39 km")
+  },
   async aiProfile({page, wait, shot, json}) {
     const log = await service(page, i => [
       {summary:"두 산을 넘는 바람을 그렸습니다.",patch:[add({preset:"profileLevels"})]},

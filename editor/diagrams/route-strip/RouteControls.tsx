@@ -127,7 +127,11 @@ function Stop({ i, j, geometry: g, props }: { i: number; j: number; geometry: Ro
           <details className="science-detail">
             <summary>거리 글자 배치</summary>
             {num([...p, 'distance', 'dx'], '가로 이동', 0)}
-            {num([...p, 'distance', 'dy'], '세로 이동', 0)}
+            {num(
+              [...p, 'distance', 'dy'],
+              '세로 이동',
+              g.rows[i].labels.find((q) => q.j === j && q.field === 'distance')?.dy ?? 0,
+            )}
             {num([...p, 'distance', 'fontSize'], '거리 글자 크기', g.fs * 0.92, 1, 160)}
             {toggle([...p, 'distance', 'knockout'], '뒤쪽 선 가리기')}
           </details>

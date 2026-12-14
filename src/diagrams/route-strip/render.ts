@@ -13,7 +13,7 @@ export function routeStrip(m: RouteStripMark) {
       fill,
     } of stops)
       p.circle(x, y, radius, sw, fill);
-    for (const {text, origin, size} of labels) offsetLabel(p, text, origin, size);
+    for (const {text, origin, size, dy} of labels) offsetLabel(p, text, origin, size, 0, dy);
   }
   p.annotate(m.annotations);
   return p.group(m);

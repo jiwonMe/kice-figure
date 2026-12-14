@@ -1,5 +1,7 @@
 import {editRoutePart,routeSelectionOf} from '../../src/maps/routes/parts'
 import type {MapObject} from '../../src/maps/map-places'
+import type {RouteStripMark} from '../../src/diagrams/route-strip/types'
+import {addRoute,routeStripPart,type RouteChange} from '../../src/diagrams/route-strip/edit'
 import type {TerrainProfileMark} from '../../src/earth/profile/types'
 import type {ProfileEdit} from '../../src/earth/profile/parts'
 import {copyStations,stationOf,type SelectionEdit as QuakeEdit,type Plate as SeismicPlate} from '../../src/earth/seismic/parts'
@@ -275,6 +277,13 @@ export function useSelection({
     if(result.next===atlas)select(pick)
     else save(apply(doc,[[markPath(state.id),result.next]]),pick,hidden)
   }
+  const journey=ids.length===1&&mark?.type==='routeStrip'?mark as RouteStripMark:undefined
+  const editJourney=({next,key,keys}:RouteChange)=>{
+    if(!journey)return
+    const pick=keys?.length?partSelection(state.id,keys.map(focus=>({focus,kind:focus.startsWith('rsText:')?'annotation':'routeGrip'}))):{id:state.id,focusPart:key}
+    if(next===journey)select(pick)
+    else save(apply(doc,[[markPath(state.id),next]]),pick,hidden)
+  }
   const profile=ids.length===1&&mark?.type==='terrainProfile'?mark as TerrainProfileMark:undefined
   const editProfile=({next,key,keys}:ProfileEdit)=>{
     if(!profile)return
@@ -533,6 +542,10 @@ export function useSelection({
           kind:'kitGrip',focus:itemId(kit.items.length+i)
         }))),hidden)
       }
+      if(journey&&parts.length===1){
+        const part=routeStripPart(journey,parts[0].focus)
+        if(part?.kind==='row')return editJourney(addRoute(journey,part.i,true))
+      }
       if (flow && flowNodes) return pasteFlow(flow, flowFragment(flow, selectedNodes), 12)
       const next = duplicateNotes(doc, state)
       if (next) return save(next.doc, next.pick, hidden)
@@ -545,7 +558,7 @@ export function useSelection({
       const chosen = new Map<string, typeof ref>()
       for (const grip of allHandles(doc, state.id)) {
         if (!grip.focus || grip.visual?.kind !== ref.kind || chosen.has(grip.focus)) continue
-        if ((ref.kind==='gridGrip'||ref.focus.startsWith('pf')||ref.kind==='seismicGrip'||ref.focus.startsWith('quake')) && grip.focus.split(':')[0]!==ref.focus.split(':')[0]) continue
+        if ((ref.kind==='gridGrip'||ref.focus.startsWith('rs')||ref.focus.startsWith('pf')||ref.kind==='seismicGrip'||ref.focus.startsWith('quake')) && grip.focus.split(':')[0]!==ref.focus.split(':')[0]) continue
         chosen.set(grip.focus, { kind: ref.kind, focus: grip.focus, label: grip.label })
       }
       if (chosen.size) select(partSelection(state.id, [...chosen.values()]))
@@ -685,7 +698,7 @@ export function useSelection({
     canFitDialogue: !!fitDialogue,
     canRelease,
     canCopyParts,
-    atlas,road,editRoad,profile,editProfile,quake,editQuake,copyQuake,grid,editGrid,kit,cells,
+    atlas,road,editRoad,journey,editJourney,profile,editProfile,quake,editQuake,copyQuake,grid,editGrid,kit,cells,
     field,editField,
     flowNodes,
     choices,

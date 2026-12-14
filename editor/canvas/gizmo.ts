@@ -58,7 +58,7 @@ export type Handle = {
   grab?: (dx: number, dy: number) => Drag
   centerDrag?: Drag
   /** Connected boundaries in a row share one calculation when moved together. */
-  jointDrag?: { group: string; index: number; move: (indices: number[]) => Drag }
+  jointDrag?: { group: string; index: number; move: (indices: number[], keyboard?:boolean) => Drag }
   /** This part has its own Alt gesture, e.g. reset to automatic spacing. */
   handlesAlt?: boolean
   /** Adjust a selected part without making its resize grip the new selection. */
