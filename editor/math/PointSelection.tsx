@@ -1,8 +1,7 @@
-import { useMemo } from 'react'
 import { ListPlus, X } from 'lucide-react'
 import type { Source } from '../../src/math/source'
 import type { Output } from './math-runtime'
-import { motionPosition } from './motion-position'
+import { useMotionPosition } from './motion-position'
 
 type Props = {
   initial: string[]
@@ -16,13 +15,11 @@ type Props = {
 
 /** Stay in place while the author adds or removes points by tapping. */
 export function PointSelection({ initial, count, output, source, z, done, cancel }: Props) {
-  const placement = useMemo(() => {
-    const p = output.inspection.points[initial[0]]
-    return p && motionPosition(p, source, output, z, 200)
-  }, [initial, output, source, z])
+  const { bar, placement } = useMotionPosition(output.inspection.points[initial[0]], source, output, z, 200)
   if (!placement) return null
   return (
     <div
+      ref={bar}
       className="mc-motion-bar mc-select-points"
       data-slot="pick-points"
       style={{ left: placement.left, top: placement.top }}

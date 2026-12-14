@@ -5,7 +5,7 @@ import { choice, type Motions } from '../../src/math/motion/inputs'
 import type { Source } from '../../src/math/source'
 import type { DriveChoices } from './MathProvider'
 import type { Output } from './math-runtime'
-import { motionPosition } from './motion-position'
+import { useMotionPosition } from './motion-position'
 import { dimension, DriveOptions } from './DriveOptions'
 import {
   DropdownMenu,
@@ -48,22 +48,19 @@ export function GroupMotionPicker({
   const { prefer, drivers, reset } = choices
   const ins = output.inspection
   const span = 146
-  const place = useMemo(() => {
+  const anchor = useMemo(() => {
     const locations = selected.map((id) => ins.points[id])
     const xs = locations.map((p) => p.x),
       ys = locations.map((p) => p.y)
-    return motionPosition(
-      { x: (Math.max(...xs) + Math.min(...xs)) / 2, y: Math.min(...ys) },
-      source,
-      output,
-      z,
-      span,
-    )
-  }, [selected, source, output, z, span, ins])
+    return { x: (Math.max(...xs) + Math.min(...xs)) / 2, y: Math.min(...ys) }
+  }, [selected, ins])
+  const { bar, placement: place } = useMotionPosition(anchor, source, output, z, span)
+  if (!place) return null
   const { left, top } = place
   const name = '점 ' + selected.length + '개 이동 기준'
   return (
     <div
+      ref={bar}
       className="mc-motion-bar"
       style={{ left, top, width: span }}
       onPointerDown={(e) => e.stopPropagation()}

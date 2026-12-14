@@ -21,7 +21,7 @@ import { choice, type Motion } from '../../src/math/motion/inputs'
 import { DriveOptions, dimension } from './DriveOptions'
 import { readSource, type Declaration, type Source } from '../../src/math/source'
 import type { MathDiagramMark } from '../../src/math/types'
-import { motionPosition } from './motion-position'
+import { useMotionPosition } from './motion-position'
 import { PointCoordinates } from './PointCoordinates'
 import type { Output } from './math-runtime'
 import {
@@ -103,14 +103,12 @@ export function MotionPicker({
   }, [proposal, !!local, m])
   const nameWidth = (current ? Math.min(195, Math.max(96, 84 + compact.length * 10)) : 106) + (stacked ? 25 : 0)
   const span = nameWidth + (canPosition ? 28 : 0)
-  const placement = useMemo(
-    () => (p ? motionPosition(p, source, output, z, span) : undefined),
-    [p, source, output, z, span],
-  )
+  const { bar, placement } = useMotionPosition(p, source, output, z, span)
   if (!p || !placement) return null
   const { left, top } = placement
   return (
     <div
+      ref={bar}
       className="mc-motion-bar"
       style={{ left, top, width: span }}
       onPointerDown={(e) => e.stopPropagation()}

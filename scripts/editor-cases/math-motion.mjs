@@ -29,6 +29,23 @@ export default {
     assert.match(await picking.innerText(), /점 2개/);
     await wait(200);
     await shot("math-tap-selection");
+    const bar = await picking.boundingBox();
+    const badge = await page.locator(".stage .size-button").first().boundingBox();
+    assert(bar.height >= 36);
+    for (const id of ["A", "B", "C", "M", "N", "G"]) {
+      const [x, y] = await position(h(id));
+      assert(
+        bar.x > x + 14 || bar.x + bar.width < x - 14 || bar.y > y + 14 || bar.y + bar.height < y - 14,
+        JSON.stringify({id, bar, x, y}),
+      );
+    }
+    assert(
+      bar.x >= badge.x + badge.width ||
+        badge.x >= bar.x + bar.width ||
+        bar.y >= badge.y + badge.height ||
+        badge.y >= bar.y + bar.height,
+      JSON.stringify({bar, badge}),
+    );
     await picking.getByRole("button", {name: "선택 취소"}).tap();
     assert.equal(await menu.innerText(), original);
     await menu.tap();
@@ -51,6 +68,45 @@ export default {
     await group.tap();
     assert.match(await entry.innerText(), /B$/);
     await moved(h("M"), before, 0, 0, 0.1);
+  },
+  async mathClippedPicker({page, wait, shot}) {
+    await page.goto("http://figure.test/?math=mathCentroid");
+    const direct = page.locator(".mc-direct");
+    const anchor = handles(direct)("M");
+    await anchor.click();
+    const bar = direct.locator(".mc-motion-bar");
+    await bar.waitFor();
+    const viewport = await page.locator(".stage").boundingBox();
+    await page.mouse.move(...(await position(anchor)));
+    await page.mouse.wheel(0, -550);
+    await wait(270);
+    const verify = async (rx, ry) => {
+      const [x, y] = await position(anchor);
+      const px = viewport.x + rx,
+        py = viewport.y + ry;
+      await page.mouse.move(viewport.x + viewport.width * 0.4, viewport.y + viewport.height * 0.67);
+      await page.mouse.wheel(x - px, y - py);
+      await wait(240);
+      const [nx, ny] = await position(anchor);
+      const b = await bar.boundingBox();
+      assert(Math.abs(nx - px) < 2 && Math.abs(ny - py) < 2, JSON.stringify({px, py, nx, ny}));
+      assert(
+        b.x >= viewport.x &&
+          b.x + b.width <= viewport.x + viewport.width &&
+          b.y >= viewport.y &&
+          b.y + b.height <= viewport.y + viewport.height,
+        JSON.stringify({b, viewport}),
+      );
+      assert(
+        b.x > nx + 9 || b.x + b.width < nx - 9 || b.y > ny + 9 || b.y + b.height < ny - 9,
+        JSON.stringify({b, nx, ny}),
+      );
+    };
+    await verify(23, 22);
+    await verify(viewport.width - 18, viewport.height - 28);
+    await shot("math-clipped-picker");
+    await bar.getByRole("button", {name: "M 좌표로 이동"}).click();
+    await page.getByRole("dialog", {name: "M 위치 입력"}).waitFor();
   },
   async mathPickKeys({page, wait}) {
     await page.goto("http://figure.test/?math=mathCentroid");
