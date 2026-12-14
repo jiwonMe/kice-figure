@@ -1,7 +1,7 @@
 import { ImageUp } from 'lucide-react'
 import { useIllustrations } from '../illustration/IllustrationProvider'
 import { useMaps } from '../maps/MapProvider'
-import { ArrowRight, Component, Map, Globe2 } from 'lucide-react'
+import { ArrowRight, Component, Map, Globe2, Route } from 'lucide-react'
 import type { Tool } from '../model'
 import { definitions } from '../drawing/drawing-tools'
 
@@ -51,6 +51,9 @@ export function StartDrawing({
         </button>
         <button onClick={() => maps.start('worldMap')} title="국가와 지점을 검색하고 경로 그리기">
           <Globe2 />세계 지도
+        </button>
+        <button onClick={() => maps.start('koreaMap','track')} title="한국 지도에서 도로와 철도 노선 그리기">
+          <Route />노선도
         </button>
         <button onClick={() => images.start()} title="이미지를 생성하거나 불러와 보조선과 설명 넣기"><ImageUp />삽화·주석</button>
         {shortcuts.map(([key, label]) => {

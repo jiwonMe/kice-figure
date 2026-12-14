@@ -1,3 +1,6 @@
+import { useRoadPen } from './routes/useRoadPen'
+import { routeActions } from './routes/routeActions'
+import type { RouteSelection } from '../../src/maps/routes/edit'
 import { pointWindow, regionWindow } from '../../src/maps/enlargement-selection'
 import { addDetail, mapPosition, type DetailBox } from '../../src/maps/world-enlargement'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
@@ -47,8 +50,8 @@ export const sequences = [
   ['number', '1 · 2 · 3'],
 ]
 export type Mode = 'edit' | 'proof' | 'print'
-export type Tool = 'select' | 'stamp' | 'hand' | 'point' | 'area' | 'route' | 'detail'
-type Entry = { map: MapMark; ids: string[] }
+export type Tool = 'select' | 'stamp' | 'hand' | 'point' | 'area' | 'route' | 'track' | 'detail'
+type Entry = { map: MapMark; ids: string[]; road?: RouteSelection }
 type Timeline = { back: Entry[]; now: Entry; next: Entry[]; key?: string; time?: number }
 export const union = (a: string[], b: string[]) => [...new Set([...a, ...b])]
 export const toggle = (a: string[], id: string) => (a.includes(id) ? a.filter((k) => k !== id) : [...a, id])
@@ -56,7 +59,11 @@ export const modifier = (e: { shiftKey: boolean; ctrlKey: boolean; metaKey: bool
   e.shiftKey || e.ctrlKey || e.metaKey
 
 export type Studio = ReturnType<typeof useMapStudio>
-export function useMapStudio(initial: MapMark, page: { width: number; height: number }) {
+export function useMapStudio(
+  initial: MapMark,
+  page: { width: number; height: number },
+  initialTool: Tool = 'select',
+) {
   const seen = useRef(new Set<string>())
   const map = initial.type === 'koreaMap' ? 'korea' : 'world'
   function feature(feature: Dimensions<'Map Feature'>['feature']) {
@@ -70,7 +77,7 @@ export function useMapStudio(initial: MapMark, page: { width: number; height: nu
   const [hover, highlight] = useState('')
   const [detailIndex, focusDetail] = useState(-1)
   const [detailMenu, menuDetail] = useState(-1)
-  const [selectedTool, switchTool] = useState<Tool>('select')
+  const [selectedTool, switchTool] = useState<Tool>(initialTool)
   const tool =
     m.type === 'worldMap' && coordinateGrid(m)
       ? selectedTool === 'stamp'
@@ -125,6 +132,17 @@ export function useMapStudio(initial: MapMark, page: { width: number; height: nu
     const place = names.get(id)
     if (place) return full ? placeName(place) : shortName(place)
     const pin = m.pins?.[pinIndex(id)]
+    if (pin?.routeAnchor && pin.symbol === 'none' && !pin.label) {
+      const i = pinIndex(id)
+      const paths = (m.routes ?? []).flatMap((q, j) => (q.from === i || q.to === i ? [j + 1] : []))
+      if (paths.length) {
+        const name =
+          paths.length > 1
+            ? '분기점 ' + (i + 1)
+            : '노선 ' + paths[0] + (m.routes![paths[0] - 1].from === i ? ' 출발점' : ' 도착점')
+        return full ? name + ' · ' + pin.lon.toFixed(4) + '°, ' + pin.lat.toFixed(4) + '°' : name
+      }
+    }
     const city = pin && atCity(pin)
     if (city) return full ? city.name + ' · ' + city.country : city.name
     if (pin && full)
@@ -142,24 +160,40 @@ export function useMapStudio(initial: MapMark, page: { width: number; height: nu
   )
   const symbols = marked.filter((id) => !!label(id))
   const next = mapSymbols(m, kind, 1)[0]
-  function change(map: MapMark, selection = ids, key?: string) {
+  const road = routeActions({ m, selected: stack.now.road, change, select, notify })
+  const pen = useRoadPen(m, notify, (map) => {
+    feature('track')
+    switchTool('select')
+    change(map, [], undefined, { route: (map.routes?.length ?? 1) - 1, points: [] })
+  })
+  const penHistory = tool === 'track' && (!!pen.sites.length || pen.canRedo)
+  function change(
+    map: MapMark,
+    selection = ids,
+    key?: string,
+    road = map.routes === m.routes && !selection.length ? stack.now.road : undefined,
+  ) {
     const time = performance.now()
     history((old) => {
       const same = key && key === old.key && time - (old.time ?? 0) < 900
-      const now = { map, ids: selection }
+      const now = { map, ids: selection, road }
       if (JSON.stringify(map) === JSON.stringify(old.now.map))
-        return { ...old, now: { ...old.now, ids: selection } }
+        return { ...old, now: { ...old.now, ids: selection, road } }
       return { back: same ? old.back : [...old.back.slice(-79), old.now], now, next: [], time, key }
     })
     notify('')
   }
-  function select(selected: string[]) {
-    if (selected.length > 1) feature('multiple')
-    history((old) => ({ ...old, now: { ...old.now, ids: selected }, key: undefined }))
+  function select(selected: string[], road?: RouteSelection) {
+    if (selected.length > 1 || (road?.points.length ?? 0) > 1) feature('multiple')
+    history((old) => ({ ...old, now: { ...old.now, ids: selected, road }, key: undefined }))
     notify('')
   }
   function step(redo = false) {
     cancelDrag.current?.()
+    if (penHistory) {
+      pen.step(redo)
+      return
+    }
     history((old) => {
       const entries = redo ? old.next : old.back
       if (!entries.length) return old
@@ -180,14 +214,32 @@ export function useMapStudio(initial: MapMark, page: { width: number; height: nu
       notify('확대도는 여덟 개까지 놓을 수 있습니다.')
       return
     }
-    if (t === 'detail') select([])
+    if (tool === 'track' && t === 'track') return
+    if (tool === 'track' && pen.sites.length >= 2 && !pen.complete()) return
+    if (t === 'track') {
+      pen.begin(points.length === 1 ? pinIndex(points[0]) : undefined)
+      select([])
+    } else {
+      pen.begin()
+      if (t === 'detail' || (t !== 'select' && road.pick)) select([])
+    }
     switchTool(t)
     view('edit')
     from(undefined)
     edit('')
     notify('')
   }
+  function cancelPen() {
+    pen.begin()
+    switchTool('select')
+    notify('')
+  }
   function setMode(mode: Mode) {
+    if (mode !== 'edit' && tool === 'track') {
+      if (pen.sites.length >= 2) {
+        if (!pen.complete()) return
+      } else cancelPen()
+    }
     if (mode === 'proof' || mode === 'print') feature(mode)
     view(mode)
     hold(false)
@@ -415,6 +467,9 @@ export function useMapStudio(initial: MapMark, page: { width: number; height: nu
   return {
     m,
     page,
+    road,
+    pen,
+    cancelPen,
     feature,
     atlas,
     zooming,
@@ -487,8 +542,8 @@ export function useMapStudio(initial: MapMark, page: { width: number; height: nu
     addPoint,
     addCity,
     zoom,
-    canUndo: !!stack.back.length,
-    canRedo: !!stack.next.length,
-    dirty: m !== initial,
+    canUndo: penHistory ? !!pen.sites.length : !!stack.back.length,
+    canRedo: penHistory ? pen.canRedo : !!stack.next.length,
+    dirty: m !== initial || (tool === 'track' && !!pen.sites.length),
   }
 }

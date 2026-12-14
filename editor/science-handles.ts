@@ -4,6 +4,9 @@ import type {TerrainProfileMark} from '../src/earth/profile/types'
 import {seismicHandles} from './earth/seismic/handles'
 import {seismicPath,removeSeismicPart,type Plate as SeismicPlate} from '../src/earth/seismic/parts'
 import {gridHandles} from './maps/grid/handles'
+import {routeHandles} from './maps/routes/page-handles'
+import {routePartOf,removeRoutePart} from '../src/maps/routes/parts'
+import type {MapObject} from '../src/maps/map-places'
 import type {GridMapMark} from '../src/maps/grid/types'
 import {gridPart,removeGridPart} from '../src/maps/grid/edit'
 import {isolineHandles} from './earth/isoline/handles'
@@ -184,6 +187,7 @@ import { round, type Path, type RecordNode } from './model'
 import type { Handle } from './canvas/gizmo'
 
 export function hasSciencePart(mark: RecordNode, id: string) {
+  if(mark.type==='worldMap'||mark.type==='koreaMap')return !!routePartOf(mark as MapObject,id)
   if(scienceKind(mark.type)&&annotationIndex(mark as ScienceMark,id)>=0)return true
   switch (mark.type) {
     case 'molecule': return !!moleculePart(mark as MoleculeMark,id)
@@ -253,6 +257,7 @@ export function hasSciencePart(mark: RecordNode, id: string) {
   }
 }
 export function removeSciencePart(mark: RecordNode, id: string): FigureMark | undefined {
+  if(mark.type==='worldMap'||mark.type==='koreaMap')return removeRoutePart(mark as MapObject,id)
   if(scienceKind(mark.type)){
     const m=mark as ScienceMark
     const i=annotationIndex(m,id)
@@ -480,6 +485,7 @@ function vesselHandles(m:VesselSystemMark,base:Path):Handle[]{
 }
 
 export function scienceHandles(mark:RecordNode, base:Path, z=1, focused?:string[]):Handle[]{
+  if(mark.type==='worldMap'||mark.type==='koreaMap')return routeHandles(mark as MapObject,base,z)
   const parts=mark.type==='terrainProfile'?profileHandles(mark as TerrainProfileMark,base,z):
     mark.type==='seismicMap'||mark.type==='seismicSection'?seismicHandles(mark as SeismicPlate,base,z):
     mark.type==='gridMap'?gridHandles(mark as GridMapMark,base,z,focused):

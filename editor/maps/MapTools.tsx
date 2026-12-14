@@ -50,6 +50,7 @@ const tools: [Tool, string, string, LucideIcon][] = [
   ['point', '지점 찍기', 'P', MapPinPlus],
   ['area', '영역 표시', 'O', CircleDashed],
   ['route', '경로 그리기', 'R', Route],
+  ['track', '노선 그리기', 'Shift+R', PenLine],
   ['detail', '확대도 만들기', 'Z', ZoomIn],
 ]
 export function Tools({ s }: { s: Studio }) {
@@ -68,6 +69,7 @@ export function Tools({ s }: { s: Studio }) {
             title={name + ' · ' + key}
           >
             <Icon />
+            {id === 'track' && <span className="ms-pen-tool">노선</span>}
             {id === 'stamp' && <span>{tool === 'stamp' ? s.next : '기호 찍기'}</span>}
           </button>
         ),

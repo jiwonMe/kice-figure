@@ -93,6 +93,46 @@ async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
   await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
 }
 export default {
+  async aiRoad({page,wait,shot,json}) {
+    const route={from:0,to:1,track:"double",mode:"curve",strokeWidth:4.2,via:[{lon:127.1,lat:37.1},{lon:127.95,lat:37.33},{lon:128.45,lat:37.6}]};
+    const pins=[{lon:126.7,lat:37.44},{lon:128.9,lat:37.76}].map(p=>({...p,routeAnchor:true,label:"",symbol:"none"}));
+    const log=await service(page,i=>[
+      {summary:"세 경유점이 있는 이중선을 그렸습니다.",patch:[add({preset:"koreaMap",set:{pins,routes:[route]}})]},
+      {summary:"선택한 경유점만 북쪽으로 옮겼습니다.",patch:[replace("/marks/0/routes/0/via/1/lat",37.6)],done:true},
+    ][i]??done);
+    await start(page);
+    await configure(page,{reviews:0,examples:2});
+    await type(page,"한국 지도에 인천에서 원주를 거쳐 강릉까지 영동 고속 국도를 이중선으로 그려 줘");
+    await received(page);
+    assert(log[0].words.includes('"track":"double"'));
+    assert(log[0].words.includes('"via"'));
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    await wait(340);
+    const line=connected(page,"노선 1 경로").locator(".part-hit");
+    const p=await line.evaluate(el=>{
+      const p=el.getPointAtLength(el.getTotalLength()*.5).matrixTransform(el.getScreenCTM());
+      return [p.x,p.y];
+    });
+    await page.mouse.click(...p);
+    await connected(page,"노선 1 경유점 2").click();
+    await wait(200);
+    await page.keyboard.press("Control+k");
+    await page.locator(".ai-context-chip img").waitFor();
+    await type(page,"선택한 노선의 경유점만 북위 37.6도로 옮겨 줘");
+    await received(page);
+    assert.equal(log.length,2);
+    assert(log[1].words.includes('"path":"/marks/0/routes/0/via/1"'));
+    assert(log[1].words.includes('"viaCount":3'));
+    assert(log[1].words.includes('"site":{"lon":127.95'));
+    assert(log[1].images.length>=2);
+    await shot("road-ai");
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    const [m]=(await json()).marks;
+    assert.deepEqual(m.pins,pins);
+    assert.deepEqual(m.routes,[{...route,via:route.via.with(1,{lon:127.95,lat:37.6})}]);
+  },
   async aiProfile({page, wait, shot, json}) {
     const log = await service(page, i => [
       {summary:"두 산을 넘는 바람을 그렸습니다.",patch:[add({preset:"profileLevels"})]},

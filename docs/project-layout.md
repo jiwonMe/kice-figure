@@ -23,7 +23,7 @@
 | 지형 단면과 바람 | [지점·고도선·공기의 이동](../src/earth/profile) · [AI 선택 경로](../src/assistant/profile.ts) | [단면 도구와 속성](../editor/earth/profile) · [기출과 지점표](terrain-profile.md) |
 | 지진 관측과 진원 단면 | [거리와 공통현](../src/earth/seismic) | [지진 도구와 속성](../editor/earth/seismic) · [관측표](seismic.md) |
 | 등치선·지형도 | [선·지점·빗금·축척](../src/earth/isoline) · [곡선 길이와 수치 배치](../src/graphics/curve-ruler.ts) | [캔버스 조작과 속성](../editor/earth/isoline) · [그리기 예시](isolines.md) |
-| 도로·철도·항로 | [투영과 경유점](../src/maps/routes) · [지도·범례의 공통 선 모양](../src/graphics/route-stroke.ts) | [기출 예시](map-routes.md) · [좌표와 분기 검사](../test/maps/roads.test.ts) |
+| 도로·철도·항로 | [투영과 경유점](../src/maps/routes) · [지도·범례의 공통 선 모양](../src/graphics/route-stroke.ts) | [펜과 손잡이](../editor/maps/routes) · [기출 예시](map-routes.md) · [좌표와 분기 검사](../test/maps/roads.test.ts) · [편집 동작 검사](../scripts/editor-cases/map-routes.mjs) |
 | 격자 지도와 분포점 | [격자·도로 좌표와 인쇄](../src/maps/grid) · [편집 방법](grid-maps.md) | [칸 선택과 지도별 조작](../editor/maps/grid) · [백지에서 검증](../scripts/editor-cases/grid-map.mjs) |
 | 한국지리 표고 | [원자료·추출·재생성](../scripts/maps/terrain/README.md) · [관측표 좌표 변환](../src/earth/isoline/survey.ts) | [지역 선택](../editor/earth/isoline/ReliefLibrary.tsx) · [축척과 위치 검사](../test/earth/isoline-survey.test.ts) |
 | 퇴적층과 지표 | [블록 단면](../src/earth/sediment-block-geometry.ts) · [시료 투영](../src/earth/sediment-surface-geometry.ts) · [명암 등고선](../src/earth/sediment-relief.ts) | [지구과학 편집](../editor/earth) · [사용법](earth.md) · [검사](../test/earth) |

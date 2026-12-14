@@ -1,0 +1,235 @@
+.ms-canvas {
+  container: map-canvas / inline-size;
+}
+.ms-canvas[data-tool='track'] :is(.ms-sheet, .ms-sheet *) {
+  cursor: crosshair;
+}
+.ms-canvas[data-tool='track'] .ms-sheet > g {
+  pointer-events: none;
+}
+.ms-road-hit {
+  cursor: cell;
+}
+.ms-road-hover {
+  stroke: #0d99ff;
+  stroke-opacity: 0;
+  fill: none;
+  pointer-events: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ms-road-hit:hover .ms-road-hover {
+  stroke-opacity: 0.27;
+}
+.ms-road-hit[data-active] .ms-road-hover {
+  stroke-opacity: 0.18;
+}
+.ms-via,
+.ms-gauge {
+  cursor: move;
+  color: #0c8ce9;
+}
+.ms-route-nodes .handle-target {
+  fill: transparent;
+}
+.ms-via:hover,
+.ms-via[aria-pressed='true'],
+.ms-gauge:hover {
+  color: #0672cf;
+}
+.ms-gauge-label {
+  display: none;
+}
+.ms-gauge:hover .ms-gauge-label,
+.ms-gauge-label[data-show] {
+  display: inline;
+}
+.ms-pen-snap {
+  stroke: #0c8ce9;
+  stroke-width: 1.4;
+  fill: white;
+  vector-effect: non-scaling-stroke;
+}
+.ms-pen-snap[data-on] {
+  fill: #0c8ce922;
+  stroke-width: 1.8;
+}
+.ms-waypoint-value {
+  pointer-events: none;
+}
+.ms-waypoint-value text {
+  fill: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
+.ms-waypoint-value rect {
+  fill: #087ed1;
+}
+.ms-road-bar,
+.ms-stroke-kind,
+.ms-road-count {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.ms-road-bar {
+  padding: 4px;
+  border-radius: 10px;
+  background: #2c2c2c;
+  border: 1px solid #ffffff14;
+  color: #fff;
+  pointer-events: auto;
+  box-shadow: 0 1px 6px #0003;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+.ms-hud:has(.ms-road-bar) {
+  z-index: 4;
+  gap: 8px;
+}
+.ms-road-bar > *,
+.ms-hud .ms-zoom {
+  flex-shrink: 0;
+}
+.ms-road-bar > i {
+  height: 16px;
+  border-left: 1px solid #505050;
+  margin: 0 4px;
+}
+.ms-road-count,
+.ms-kind-text {
+  font-size: 11px;
+  padding: 0 6px;
+  color: #d2d2d2;
+  white-space: nowrap;
+}
+.map-studio .ms-stroke-kind {
+  border-radius: 6px;
+  background: #1e1e1e;
+  padding: 2px;
+  gap: 1px;
+  flex-shrink: 0;
+}
+.map-studio :is(.ms-stroke-kind, .ms-road-bar) button {
+  height: 26px;
+  min-width: 27px;
+  border-radius: 5px;
+  padding: 0 5px;
+}
+.map-studio .ms-stroke-kind button {
+  height: 23px;
+  min-width: 28px;
+  padding: 0 4px;
+}
+.map-studio .ms-stroke-kind svg {
+  width: 20px;
+  height: 17px;
+}
+.map-studio .ms-stroke-kind button[aria-pressed='true'] {
+  background: #484848;
+  box-shadow: 0 1px 2px #0002;
+  color: white;
+}
+.map-studio .ms-road-bar > button[aria-pressed='true'] {
+  background: #124d76;
+  color: #89d3ff;
+}
+.map-studio .ms-road-bar .ms-pen-done {
+  background: #0c8ce9;
+  color: white;
+  gap: 4px;
+  padding-inline: 8px;
+}
+.map-studio .ms-road-bar .ms-pen-done:enabled:hover {
+  background: #0d99ff;
+}
+.map-studio .ms-road-bar .ms-measure {
+  width: 81px;
+  margin-left: 3px;
+}
+.ms-road-bar .numeric-field {
+  height: 26px;
+}
+.ms-road-editor h3 button,
+.ms-road-editor h3 small {
+  margin-left: auto;
+}
+.ms-road-editor .ms-route {
+  padding-top: 0;
+  gap: 9px;
+}
+.ms-road-editor .ms-row {
+  min-width: 0;
+}
+.ms-site-select select {
+  min-width: 0;
+  flex: 1;
+}
+.ms-road-editor p {
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #b9b9b9;
+  margin: 3px 0;
+}
+.ms-road-dimensions,
+.ms-road-actions {
+  display: grid;
+  gap: 6px;
+}
+.ms-road-shortcuts {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #c7c7c7;
+  padding-block: 6px;
+}
+.ms-road-shortcuts kbd {
+  text-align: right;
+  font-size: 11px;
+  color: #aaa;
+  font-family: inherit;
+}
+.map-studio .ms-road-delete:hover {
+  color: #ffa5a2;
+}
+.ms-menu [role='menuitem'][data-disabled] {
+  opacity: 0.4;
+}
+@container map-canvas (max-width:585px) {
+  .ms-road-count,
+  .ms-pen-tool,
+  .ms-road-bar .ms-pen-done span {
+    display: none;
+  }
+  .ms-hud:has(.ms-road-bar) {
+    inset-inline: 6px;
+  }
+}
+@container map-canvas (max-width:445px) {
+  .ms-hud:has(.ms-road-bar) .ms-zoom {
+    display: none;
+  }
+  .ms-road-bar {
+    margin: auto;
+  }
+  .ms-tools button span {
+    display: none;
+  }
+  .map-studio .ms-tools {
+    max-width: calc(100% - 14px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+@media (pointer: coarse) {
+  .ms-via .handle-target {
+    r: 9;
+  }
+}

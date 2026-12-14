@@ -230,7 +230,9 @@ export function frameCountries(m: WorldMapMark, ids: string[]): WorldMapMark {
 export function frameKoreaPins(m: KoreaMapMark, indices: number[]) {
   const views = koreaLayout(m).insetViews;
   const pins = indices.flatMap((i) => m.pins?.[i] ?? []);
-  const via = (m.routes ?? []).flatMap((r) => indices.includes(r.from) && indices.includes(r.to) ? (r.via ?? []) : []);
+  const via = (m.routes ?? []).flatMap((r) =>
+    indices.includes(r.from) && indices.includes(r.to) ? (r.via ?? []) : [],
+  );
   const places = [...pins, ...via].flatMap((p) => {
     const coords = koreaMetres(p.lon, p.lat);
     return Number.isFinite(coords[0] + coords[1]) ? [coords] : [];
@@ -268,13 +270,7 @@ export function framePins(m: WorldMapMark, indices?: number[]) {
       b = m.pins?.[to];
     return !a || !b || (indices && (!indices.includes(from) || !indices.includes(to)))
       ? []
-      : [
-          [
-            [a.lon, a.lat],
-            ...(via ?? []).map(({lon, lat}) => [lon, lat]),
-            [b.lon, b.lat],
-          ],
-        ];
+      : [[[a.lon, a.lat], ...(via ?? []).map(({lon, lat}) => [lon, lat]), [b.lon, b.lat]]];
   });
   if (coordinateGrid(m)) return fitCoordinates(m, [...points, ...lines.flat()]);
   const bounds = geoBounds({
@@ -327,15 +323,48 @@ export function defaultBar(m: KoreaMapMark) {
   const km = roundDistance((m.width * 0.15) / scale);
   return {x: mapRound(m.width * 0.04), y: mapRound(m.height * 0.95), fontSize, km};
 }
+// A split may share an end pin with several routes. Only collect an
+// orphaned, unlabelled construction pin when the last incident edge goes.
+function emptyAnchor(p: MapPin) {
+  return (
+    p.routeAnchor &&
+    p.symbol === "none" &&
+    !p.label &&
+    !p.card &&
+    !p.area &&
+    !p.readout &&
+    !p.windRose &&
+    !p.pie &&
+    p.value == null &&
+    p.band == null
+  );
+}
 // Delete by original index, then re-index surviving route endpoints. Never
 // accidentally redirect a route to the next point in the array.
-export function removeMapItems(m: MapObject, ids: string[]): MapObject {
+export function removeMapItems(m: MapObject, ids: string[], dropRoute?: number): MapObject {
   const remove = new Set(ids);
-  const next = withRows(
-    m,
-    rowsOf(m).filter((r) => !remove.has(r.id)),
-  );
+  const next = ids.length
+    ? withRows(
+        m,
+        rowsOf(m).filter((r) => !remove.has(r.id)),
+      )
+    : m;
   if (!next.pins?.length) return next;
+  const orphaned = new Set<number>();
+  const retained = next.routes?.filter((r, i) => {
+    if (i !== dropRoute && !remove.has("pin:" + r.from) && !remove.has("pin:" + r.to)) return true;
+    orphaned.add(r.from);
+    orphaned.add(r.to);
+    return false;
+  });
+  for (const r of retained ?? []) {
+    orphaned.delete(r.from);
+    orphaned.delete(r.to);
+  }
+  for (const i of orphaned) {
+    const p = next.pins[i];
+    if (p && emptyAnchor(p)) remove.add("pin:" + i);
+  }
   const pins: MapPin[] = [],
     address = new Map<number, number>();
   next.pins.forEach((pin, i) => {
@@ -344,7 +373,7 @@ export function removeMapItems(m: MapObject, ids: string[]): MapObject {
       pins.push(pin);
     }
   });
-  const routes = next.routes?.flatMap((r) =>
+  const routes = retained?.flatMap((r) =>
     address.has(r.from) && address.has(r.to) ? [{...r, from: address.get(r.from)!, to: address.get(r.to)!}] : [],
   );
   return {...next, pins, routes};

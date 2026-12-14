@@ -81,6 +81,8 @@ export const products = {
       "inset",
       "point",
       "route",
+      "track",
+      "waypoint",
       "classes",
       "data",
       "sites",

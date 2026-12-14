@@ -11,6 +11,14 @@ export interface RouteStroke {
 export const trackWidth = (style: RouteStroke & {strokeWidth?: number}) =>
   style.strokeWidth ?? (style.track === "double" ? 4.2 : 1.5);
 
+/** Use readable defaults on first switch, retaining a custom size and the
+ * unselected settings so an author can quickly compare the three styles. */
+export function changeTrack(style: RouteStroke & {strokeWidth?: number}, track: RouteStroke["track"]) {
+  const current = trackWidth(style);
+  const width = track === "double" && current < 3 ? 4.2 : style.track === "double" && current === 4.2 ? 1.5 : current;
+  return {track, strokeWidth: style.track === track ? current : width};
+}
+
 /** The line sample in the legend and the mapped route use the same
  * paper dimensions. Rulers are split at the antimeridian and globe rim. */
 export function drawTrack(

@@ -35,7 +35,9 @@ export const pickHandle = (h: Handle): PartPick => ({ focus: h.focus!, kind: h.v
 export function togglePart(state: Selection, h: Handle) {
   const active = partIds(state)
   // The shape itself is the editing scope, not an extra anchor in the Shift selection.
-  const parts = h.focus?.startsWith('pf') ? active.filter(p=>p.focus.split(':')[0]===h.focus?.split(':')[0]) :
+  const parts = h.focus?.startsWith('via:') ? active.filter(p=>p.focus.startsWith('via:'+h.focus!.split(':')[1]+':')) :
+    h.focus?.startsWith('road:') ? [] :
+    h.focus?.startsWith('pf') ? active.filter(p=>p.focus.split(':')[0]===h.focus?.split(':')[0]) :
     h.focus?.startsWith('quake') ? active.filter(p=>p.focus.split(':')[0]===h.focus?.split(':')[0] && /^quake(Site|Rim|Card|Text):/.test(p.focus)) :
     h.visual?.kind==='gridGrip' ? active.filter(p=>p.focus.split(':')[0]===h.focus?.split(':')[0]) :
     h.focus?.startsWith('isoArea:') ? active.filter(p=>p.focus.startsWith('isoArea:')) :
@@ -70,7 +72,7 @@ export function resolveParts(handles: Handle[], parts: PartPick[]) {
 }
 export function partHandles(doc: Document, state: Selection) {
   const mark = node(doc, state.id)
-  return state.focusPart && scienceKind(mark?.type)
+  return state.focusPart && (scienceKind(mark?.type)|| mark?.type==='koreaMap'||mark?.type==='worldMap')
     ? resolveParts(scienceHandles(mark, markPath(state.id), 1, partIds(state).map(p => p.focus)), partIds(state))
     : []
 }

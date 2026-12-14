@@ -3,6 +3,7 @@ import { ImageUp } from 'lucide-react'
 import { SelectionSize } from './LayerResize'
 import { SectionMenu } from '../math/sections/SectionControls'
 import type { Solid } from '../../src/math/sections/types'
+import { RouteMenu } from '../maps/routes/PageRoutes'
 import { ProfileMenu } from '../earth/profile/ProfileMenu'
 import { SeismicMenu } from '../earth/seismic/SeismicMenu'
 import { IsolineMenu } from '../earth/isoline/IsolineMenu'
@@ -226,6 +227,7 @@ export function SelectionMenu({
           </DropdownMenuItem>
         )}
         <PathMenu tools={t} />
+        {t.road&&!site.locked&&<RouteMenu tools={t}/>}
         {t.profile&&!site.locked&&<ProfileMenu tools={t}/>}
         {t.quake&&!site.locked&&<SeismicMenu tools={t}/>}
         {t.field&&!site.locked&&<IsolineMenu tools={t}/>}

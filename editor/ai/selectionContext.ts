@@ -1,3 +1,5 @@
+import {routePartOf} from '../../src/maps/routes/parts'
+import type {MapObject} from '../../src/maps/map-places'
 import {profileSelection} from '../../src/assistant/profile'
 import {profilePart} from '../../src/earth/profile/parts'
 import type {TerrainProfileMark} from '../../src/earth/profile/types'
@@ -67,6 +69,10 @@ export function currentSelection(frame: Frame, mathIds: string[] = [], preferred
 export type CurrentSelection = NonNullable<ReturnType<typeof currentSelection>>
 function component(m: RecordNode, key: string) {
   const [field, value, child] = key.replace(/^:+/, '').split(':')
+  if(m.type==='koreaMap'||m.type==='worldMap'){
+    const p=routePartOf(m as MapObject,key)
+    if(p)return '/routes/'+p.route+(p.site==null?'':'/via/'+(p.site-1))
+  }
   if(m.type==='terrainProfile'){
     const part=profilePart(m as TerrainProfileMark,key)
     if(part)return '/'+part.path.join('/')
@@ -186,6 +192,11 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
           handles = resolveParts(all, picks)
           focusBoxes = handles.map((h) => {
             const group = all.filter((s) => s.focus === h.focus)
+            if(h.focus?.startsWith('road:')){
+              const prefix='via:'+h.focus.slice(5)+':'
+              const positions=all.filter(g=>g.focus?.startsWith(prefix))
+              if(positions.length)return unionBounds([outline(h),...positions.map(outline)])
+            }
             if (group.length < 2 || h.focus?.startsWith('knots:')) return outline(h)
             const box = gripBox(h)
             return box.w && box.h ? box : unionBounds(group.map(outline))
@@ -228,8 +239,10 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
     const parts = picks.map((q) => {
       const handle = handles.find((h) => h.focus === q.focus)
       const ref = component(m, q.focus)
+      const road=m.type==='koreaMap'||m.type==='worldMap'?routePartOf(m as MapObject,q.focus):undefined
       const grid = m.type==='gridMap'?gridPart(m as GridMapMark,q.focus):undefined
       return {
+        ...(road?{route:{from:road.r.from,to:road.r.to,viaCount:road.r.via?.length??0,track:road.r.track??'단선',site:road.site!=null?road.r.via?.[road.site-1]:undefined}}:{}),
         ...(m.type==='terrainProfile'?{profile:profileSelection(m as TerrainProfileMark,q.focus)}:{}),
         ...(grid?.kind==='cell'?{cell:{
           panel:grid.i,row:grid.r,column:grid.c,

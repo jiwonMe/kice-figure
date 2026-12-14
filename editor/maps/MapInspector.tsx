@@ -37,6 +37,7 @@ import { MapClassesPanel } from './MapData'
 import { AreaJoins } from './AreaJoins'
 import { BorderControls } from './BorderControls'
 import { DetailControls } from './DetailControls'
+import { RoutePanel } from './RouteControls'
 import { MapAppearance } from './MapAppearance'
 
 export function SymbolChoice({ s }: { s: Studio }) {
@@ -399,6 +400,7 @@ function Labels({ s }: { s: Studio }) {
 }
 export function MapInspector({ s }: { s: Studio }) {
   const { m, ids } = s
+  const routePanel = s.mode === 'edit' && (s.road.row || s.tool === 'track')
   const plane = m.type === 'worldMap' && !!coordinateGrid(m)
   return (
     <aside className="ms-right">
@@ -415,7 +417,8 @@ export function MapInspector({ s }: { s: Studio }) {
           </button>
         </section>
       )}
-      {s.mode !== 'print' && (
+      {routePanel && <RoutePanel s={s} />}
+      {!routePanel && s.mode !== 'print' && (
         <>
           {s.tool === 'stamp' && (
             <section className="ms-section ms-stamping">

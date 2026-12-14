@@ -31,11 +31,13 @@ import { MapChoices } from './MapChoices'
 import { DataImport } from './MapPaste'
 import './map-studio.css'
 import './map-canvas.css'
+import './routes/routes.css'
 
 type Props = {
   initial: MapMark
   page: { width: number; height: number }
   creating?: boolean
+  initialTool?: 'track'
   apply: (map: MapMark | FigureGroupMark) => void
   close: () => void
 }
@@ -53,8 +55,8 @@ const shortcuts: Record<string, Tool> = {
   r: 'route',
   z: 'detail',
 }
-export default function MapStudio({ initial, creating, page, apply, close }: Props) {
-  const s = useMapStudio(initial, page)
+export default function MapStudio({ initial, initialTool, creating, page, apply, close }: Props) {
+  const s = useMapStudio(initial, page, initialTool)
   const { m } = s
   const map = m.type === 'koreaMap' ? 'korea' : 'world'
   const [confirm, ask] = useState(false)
@@ -72,7 +74,13 @@ export default function MapStudio({ initial, creating, page, apply, close }: Pro
   }, [])
   function save(group?: FigureGroupMark) {
     if ((!group && s.dialogOpen) || confirm || !s.atlas.ready) return
-    const placed = creating && m.type === 'worldMap' ? fitMapWindows(m, page) : m
+    const drawing = s.tool === 'track' && s.pen.sites.length
+    const ready = drawing ? s.pen.preview() : m
+    if (drawing && ready === m) {
+      s.notify('노선을 끝내려면 서로 다른 두 지점을 찍으세요. Esc를 누르면 그리기를 취소합니다.')
+      return
+    }
+    const placed = creating && ready.type === 'worldMap' ? fitMapWindows(ready, page) : ready
     if (group || s.dirty || creating) apply(JSON.parse(JSON.stringify(group ?? placed)))
     metric('Map Studio', { map, action: 'apply' })
     close()
@@ -93,7 +101,9 @@ export default function MapStudio({ initial, creating, page, apply, close }: Pro
     else if (s.editId) s.edit('')
     else if (s.mode !== 'edit') s.setMode('edit')
     else if (s.panel !== 'canvas') s.side('canvas')
+    else if (s.tool === 'track') s.cancelPen()
     else if (s.tool !== 'select') s.setTool('select')
+    else if (s.road.pick) s.road.points.length ? s.road.focus(s.road.index) : s.select([])
     else if (s.ids.length) s.select([])
     else leave()
   }
@@ -112,14 +122,19 @@ export default function MapStudio({ initial, creating, page, apply, close }: Pro
     if (mod && k === 'z') s.step(e.shiftKey)
     else if (mod && k === 'y') s.step(true)
     else if (mod && k === 'enter') save()
+    else if (mod && k === 'a' && s.road.pick && s.mode === 'edit') s.road.selectAll()
     else if (mod && k === 'a') s.select(s.items.map((q) => q.id))
     else if (k === '/' || (mod && k === 'f')) {
       s.side('regions')
       requestAnimationFrame(() => s.search.current?.focus())
     } else if (mod || e.altKey) return
     else if (k === ' ' && !(e.target instanceof HTMLButtonElement)) s.hold(true)
+    else if (k === 'r' && e.shiftKey) s.setTool('track')
+    else if (k === 'enter' && s.tool === 'track' && !(e.target instanceof HTMLButtonElement)) s.pen.complete()
     else if (k === 'backspace' || k === 'delete') {
-      if (s.mode === 'edit' && s.ids.length) s.remove()
+      if (s.tool === 'track') s.pen.step()
+      else if (s.mode === 'edit' && s.road.pick) s.road.remove()
+      else if (s.mode === 'edit' && s.ids.length) s.remove()
     } else if (k === 'enter' && s.ids.length === 1 && !(e.target instanceof HTMLButtonElement)) {
       s.setMode('edit')
       s.edit(s.ids[0])
@@ -127,7 +142,13 @@ export default function MapStudio({ initial, creating, page, apply, close }: Pro
     else if (k === 'w') s.setMode(s.mode === 'print' ? 'edit' : 'print')
     else if (k === '+' || k === '=') s.zoom(1.24)
     else if (k === '-') s.zoom(1 / 1.24)
-    else if (k.startsWith('arrow') && s.ids.length && s.mode === 'edit') {
+    else if (k.startsWith('arrow') && s.road.points.length && s.mode === 'edit') {
+      const step = e.shiftKey ? 10 : 1
+      s.road.nudge(
+        k === 'arrowleft' ? -step : k === 'arrowright' ? step : 0,
+        k === 'arrowup' ? -step : k === 'arrowdown' ? step : 0,
+      )
+    } else if (k.startsWith('arrow') && s.ids.length && s.mode === 'edit') {
       const step = e.shiftKey ? 10 : 1
       s.move(
         k === 'arrowleft' ? -step : k === 'arrowright' ? step : 0,
@@ -151,21 +172,25 @@ export default function MapStudio({ initial, creating, page, apply, close }: Pro
         ? '파란 지명과 기호를 대조하세요. 지명 표시는 저장되지 않습니다.'
         : tools === 'detail'
           ? '확대할 범위를 드래그하세요. 한 번 누르면 그 지점을 중심으로 만듭니다.'
-          : tools === 'stamp'
-            ? '원하는 순서로 지역을 누르세요. 이미 있는 기호는 그대로 유지됩니다.'
-            : tools === 'hand' || s.space
-              ? '드래그해 지도 범위를 옮기세요. 휠로 커서 위치를 확대합니다.'
-              : tools === 'point'
-                ? '지도에 지점을 찍으세요. 점을 끌면 경위도가 함께 바뀝니다.'
-                : tools === 'area'
-                  ? '드래그로 타원 범위를 지정하세요. 클릭하면 기본 크기로 들어갑니다.'
-                  : tools === 'route'
-                    ? s.routeStart === undefined
-                      ? '출발 지점을 선택하거나 지도를 눌러 새 지점을 만드세요.'
-                      : '다음 지점을 누르세요. Esc로 경로를 끝냅니다.'
-                    : s.ids.length
-                      ? '기호를 드래그해 위치 조정 · 더블클릭해 수정 · 방향키로 미세 이동'
-                      : '클릭해 지역 선택 · Shift 또는 Ctrl/⌘로 추가 · 드래그로 여러 지역 선택'
+          : tools === 'track'
+            ? '클릭해 경유점 추가 · 드래그로 따라 그리기 · Shift로 방향 고정 · Enter나 더블클릭으로 완료'
+            : tools === 'select' && s.road.pick
+              ? '선 더블클릭으로 점 추가 · Shift 또는 Ctrl/⌘로 여러 점 선택 · Alt+클릭으로 모서리 전환'
+              : tools === 'stamp'
+                ? '원하는 순서로 지역을 누르세요. 이미 있는 기호는 그대로 유지됩니다.'
+                : tools === 'hand' || s.space
+                  ? '드래그해 지도 범위를 옮기세요. 휠로 커서 위치를 확대합니다.'
+                  : tools === 'point'
+                    ? '지도에 지점을 찍으세요. 점을 끌면 경위도가 함께 바뀝니다.'
+                    : tools === 'area'
+                      ? '드래그로 타원 범위를 지정하세요. 클릭하면 기본 크기로 들어갑니다.'
+                      : tools === 'route'
+                        ? s.routeStart === undefined
+                          ? '출발 지점을 선택하거나 지도를 눌러 새 지점을 만드세요.'
+                          : '다음 지점을 누르세요. Esc로 경로를 끝냅니다.'
+                        : s.ids.length
+                          ? '기호를 드래그해 위치 조정 · 더블클릭해 수정 · 방향키로 미세 이동'
+                          : '클릭해 지역 선택 · Shift 또는 Ctrl/⌘로 추가 · 드래그로 여러 지역 선택'
   return (
     <Dialog
       open

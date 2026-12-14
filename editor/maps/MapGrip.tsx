@@ -1,3 +1,4 @@
+import { GaugeGlyph, SiteGlyph } from './routes/RouteGlyphs'
 import { LeaderGrip, LeaderTip } from './RegionLeaders'
 import { WindGrip } from './wind/WindOverlay'
 import { PieGrip } from './PieOverlay'
@@ -114,6 +115,34 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
       return <LeaderGrip arms={s.arms} angle={s.angle} fork={s.fork} />
     case 'cardDock':
       return <ConnectionGrip angle={s.angle} />
+    case 'road':
+      return (
+        <g transform={'scale(' + z + ') translate(' + -s.dx + ' ' + -s.dy + ')'}>
+          <svg width={s.clip?.[0]} height={s.clip?.[1]} pointerEvents="none" overflow="hidden">
+            <path
+              className="part-hit"
+              style={{ strokeWidth: Math.max(11, w + 5) }}
+              vectorEffect="non-scaling-stroke"
+              d={s.d}
+            />
+            <path
+              className="part-detail road-outline"
+              pointerEvents="none"
+              stroke="currentColor"
+              strokeOpacity={0.32}
+              fill="none"
+              strokeWidth={w + 3}
+              vectorEffect="non-scaling-stroke"
+              d={s.d}
+            />
+          </svg>
+        </g>
+      )
+    case 'waypoint':
+      return <SiteGlyph corner={s.corner} />
+    case 'trackGap':
+    case 'routeWidth':
+      return <GaugeGlyph angle={s.angle} arm={(s.stem ?? 0) * z} gap={s.part === 'trackGap'} />
     case 'bend':
       return (
         <g transform={turn}>

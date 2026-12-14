@@ -1,3 +1,4 @@
+import { changeTrack, trackWidth, type RouteStroke } from '../../src/graphics/route-stroke'
 import { PatternFields } from '../drawing/PatternFields'
 import { Plus, ArrowUp, ArrowDown, Trash2 } from 'lucide-react'
 import { SelectControl, Toggle } from '../properties/DialFields'
@@ -92,8 +93,50 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
           )}
           {['swatch', 'diamond', 'choiceArrows', 'document'].includes(e.symbol) &&
             num([...p, 'height'], '견본 높이', rows[i].symbolHeight, 0.1, 160)}
+          {(e.symbol === 'line' || e.symbol === 'arrow') && (
+            <>
+              <SelectControl
+                label="노선 종류"
+                value={e.track ?? 'single'}
+                options={[
+                  { value: 'single', label: '단선' },
+                  { value: 'double', label: '이중선' },
+                  { value: 'rail', label: '철도' },
+                ]}
+                onChange={(v) =>
+                  set(p, {
+                    ...e,
+                    ...changeTrack(
+                      { ...e, strokeWidth: e.strokeWidth ?? m.strokeWidth },
+                      v === 'single' ? undefined : (v as RouteStroke['track']),
+                    ),
+                  })
+                }
+              />
+              {e.track === 'double' && num([...p, 'innerRatio'], '안쪽 폭 비율', 0.56, 0.05, 0.95, 0.01)}
+              {e.track === 'rail' &&
+                num(
+                  [...p, 'tieSpacing'],
+                  '침목 간격',
+                  (e.strokeWidth ?? m.strokeWidth ?? trackWidth(e)) * 4.4,
+                  0.2,
+                  400,
+                  0.1,
+                )}
+            </>
+          )}
           {e.symbol === 'arrow' && (
             <>
+              <SelectControl
+                label="화살표 방향"
+                value={e.arrow ?? 'end'}
+                options={[
+                  { value: 'end', label: '오른쪽' },
+                  { value: 'start', label: '왼쪽' },
+                  { value: 'both', label: '양쪽' },
+                ]}
+                onChange={(v) => set([...p, 'arrow'], v)}
+              />
               {num([...p, 'headSize'], '화살촉 길이', symbol * 0.38, 0.1, 120)}
               {num([...p, 'headWidth'], '화살촉 폭', symbol * 0.275, 0.1, 120)}
             </>
@@ -121,7 +164,7 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
             num(
               [...p, 'strokeWidth'],
               '선 굵기',
-              m.strokeWidth ?? (e.symbol === 'cross' ? symbol * 0.125 : 1.1),
+              m.strokeWidth ?? (e.symbol === 'cross' ? symbol * 0.125 : e.track ? trackWidth(e) : 1.1),
               0,
               20,
             )}

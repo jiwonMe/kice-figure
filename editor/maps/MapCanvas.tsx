@@ -1,3 +1,8 @@
+import { RouteContext, RouteBar } from './routes/RouteBar'
+import { RouteInk, RouteNodes, RoutePaths } from './routes/RouteOverlay'
+import { prepareRoute, clickRoute, routePart, selectSitesInBox } from './routes/gesture'
+import { gap, type RoutePoint } from '../../src/maps/routes/draw'
+import type { RouteSelection } from '../../src/maps/routes/edit'
 import { detailAt, mapPosition, zoomDetail } from '../../src/maps/world-enlargement'
 import { DetailOverlay } from './DetailOverlay'
 import { overviewItems, detailLabel } from './detail-items'
@@ -34,7 +39,9 @@ type Gesture = {
   ids: string[]
   add: boolean
   moved: boolean
-  action: 'move' | 'box' | 'area' | 'place' | 'detail'
+  road?: RouteSelection
+  samples?: RoutePoint[]
+  action: 'move' | 'box' | 'area' | 'place' | 'detail' | 'ink'
 }
 type Sample = { p: MapPoint; shift: boolean; alt: boolean }
 const Layer = memo(function Layer({ m, quick }: { m: MapMark; quick: boolean }) {
@@ -57,6 +64,7 @@ function hit(el: EventTarget | null): MapTarget {
     part: (item?.dataset.ms ?? 'background') as MapPart,
     id: item?.dataset.key ?? '',
     tip: item?.dataset.tip === undefined ? undefined : Number(item.dataset.tip),
+    normal: item?.dataset.x == null ? undefined : { x: Number(item.dataset.x), y: Number(item.dataset.y) },
   }
 }
 export function MapCanvas({ s }: { s: Studio }) {
@@ -69,6 +77,9 @@ export function MapCanvas({ s }: { s: Studio }) {
   const frame = useRef(0)
   const state = useRef(s)
   state.current = s
+  const [ink, trace] = useState<RoutePoint[]>([])
+  const [ghost, aim] = useState<RoutePoint>()
+  const [rightClick, setRightClick] = useState<{ point: MapPoint; part: MapPart }>()
   const [preview, show] = useState<MapMark>()
   const [spot, point] = useState<MapPoint>()
   const [z, fit] = useState(1)
@@ -110,6 +121,8 @@ export function MapCanvas({ s }: { s: Studio }) {
     drag(false)
     show(undefined)
     point(undefined)
+    trace([])
+    aim(undefined)
   }
   const { w: fitWidth, h: fitHeight, dx: shiftX, dy: shiftY } = cardViewport(m, overviewItems(m, s.items))
   useLayoutEffect(() => {
@@ -181,15 +194,17 @@ export function MapCanvas({ s }: { s: Studio }) {
     if (target.part === 'leaderTip') target.shape = s.paths.find((p) => p.id === target.id)?.d
     const draggable = target.part !== 'background' && target.part !== 'region'
     const action =
-      tool === 'detail' && e.button !== 1
-        ? 'detail'
-        : draggable
-          ? 'move'
-          : tool === 'area'
-            ? 'area'
-            : tool === 'point' || tool === 'route'
-              ? 'place'
-              : 'box'
+      tool === 'track' && e.button !== 1
+        ? 'ink'
+        : tool === 'detail' && e.button !== 1
+          ? 'detail'
+          : draggable
+            ? 'move'
+            : tool === 'area'
+              ? 'area'
+              : tool === 'point' || tool === 'route'
+                ? 'place'
+                : 'box'
     const start = {
       pointer: e.pointerId,
       at,
@@ -200,11 +215,16 @@ export function MapCanvas({ s }: { s: Studio }) {
       moved: false,
       action,
     } as Gesture
+    if (action === 'ink') {
+      const p = m.type === 'worldMap' ? mapPosition(m, at) : at
+      start.samples = [s.pen.snap(p, 1 / zf, e)]
+      aim(start.samples[0])
+    }
     gesture.current = start
     s.cancelDrag.current = cancel
     // Keep the original target for native double clicks. Capture only once
     // movement becomes a drag, so click and double-click remain distinct.
-    const node = e.target as SVGElement
+    const node = action === 'ink' ? e.currentTarget : (e.target as SVGElement)
     if (node.setPointerCapture) node.setPointerCapture(e.pointerId)
   }
   function update(g: Gesture, { p, shift, alt }: Sample) {
@@ -220,16 +240,31 @@ export function MapCanvas({ s }: { s: Studio }) {
     if (!g) {
       const target = hit(e.target)
       cursor(p)
-      if (s.hover !== target.id) s.highlight(target.id)
+      if (tool === 'track') aim(s.pen.snap(m.type === 'worldMap' ? mapPosition(m, p) : p, 1 / zf, e))
+      const hovered = routePart(target) ? '' : target.id
+      if (s.hover !== hovered) s.highlight(hovered)
       return
     }
     if (g.pointer !== e.pointerId || g.action === 'place') return
     if (!g.moved && Math.hypot(p.x - g.at.x, p.y - g.at.y) * z < 3) return
     if (!g.moved) {
+      if (g.action === 'move' && routePart(g.target) && !prepareRoute(s, g, zf)) return
       g.moved = true
       e.currentTarget.setPointerCapture(e.pointerId)
       drag(true)
       s.highlight('')
+    }
+    if (g.action === 'ink' && g.samples) {
+      const pos = m.type === 'worldMap' ? mapPosition(m, p) : p
+      if (gap(pos, g.samples.at(-1)!) * zf >= 1.8) {
+        g.samples.push(pos)
+        if (!frame.current)
+          frame.current = requestAnimationFrame(() => {
+            frame.current = 0
+            if (gesture.current === g) trace(g.samples!.slice())
+          })
+      }
+      return
     }
     next.current = {
       p,
@@ -249,6 +284,15 @@ export function MapCanvas({ s }: { s: Studio }) {
       p = local(e.currentTarget, e)
     const { part, id } = g.target
     cancel()
+    if (g.action === 'ink' && g.samples) {
+      if (g.moved) {
+        const q = m.type === 'worldMap' ? mapPosition(m, p) : p
+        const end = s.pen.snap(q, 1 / zf, e)
+        if (g.samples.length > 1 && gap(g.samples.at(-1)!, end) * zf < 2) g.samples.pop()
+        s.pen.stroke([...g.samples, end], 1 / zf)
+      } else s.pen.add(g.samples[0], 1 / zf)
+      return
+    }
     if (g.action === 'detail') {
       const w = m.width * 0.135,
         h = m.height * 0.15
@@ -263,6 +307,11 @@ export function MapCanvas({ s }: { s: Studio }) {
         e.shiftKey,
         e.altKey || (part === 'graticule' && (e.ctrlKey || e.metaKey)),
       )
+      if (g.road) {
+        s.change(map, [], undefined, g.road)
+        s.feature('waypoint')
+        return
+      }
       const selected =
         (part === 'leaderJoint' || part === 'hubLabel') && s.byId.get(id)?.row.leaderHub
           ? linkedLabels(map, [id])
@@ -280,6 +329,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       s.feature('drag')
     } else if (g.moved && g.action === 'box') {
       const b = marquee(at, p)
+      if (selectSitesInBox(s, b, g.add)) return
       const selected = s.items.filter((q) => inBox(q, b)).map((q) => q.id)
       s.select(g.add ? union(s.ids, selected) : selected)
     } else if (g.action === 'area') {
@@ -292,6 +342,7 @@ export function MapCanvas({ s }: { s: Studio }) {
         ry: mapRound(e.shiftKey ? rx : ry),
       })
     } else if (g.action === 'place') s.addPoint(at)
+    else if (routePart(g.target)) clickRoute(s, g.target, g.add, e.altKey)
     else if ((part === 'leaderJoint' || part === 'hubLabel') && s.byId.get(id)?.row.leaderHub) {
       const members = linkedLabels(m, [id])
       s.select(
@@ -329,7 +380,15 @@ export function MapCanvas({ s }: { s: Studio }) {
       e.timeStamp - press.time < 1500 &&
       Math.abs(press.x - e.clientX) < 1.1 &&
       Math.abs(press.y - e.clientY) < 1.1
-    const { part, id, detail } = same ? press.target : hit(e.target)
+    const target = same ? press.target : hit(e.target)
+    const { part, id, detail, tip } = target
+    if ((tool === 'track' || routePart(target)) && svg.current) {
+      setRightClick({ point: local(svg.current, e), part })
+      if (tool !== 'track' && (s.road.index !== Number(id) || (tip != null && !s.road.points.includes(tip))))
+        s.road.focus(Number(id), tip == null ? [] : [tip])
+      return
+    }
+    setRightClick(undefined)
     s.menuDetail(part.startsWith('detail') ? Number(id) : (detail ?? -1))
     if (
       part === 'point' ||
@@ -352,7 +411,11 @@ export function MapCanvas({ s }: { s: Studio }) {
     <div className="ms-canvas" data-mode={mode} data-tool={tool} data-moving={dragging || undefined}>
       {!print && (
         <div className="ms-hud">
-          <span>{hoverTip || coord || m.width.toFixed(0) + ' × ' + m.height.toFixed(0)}</span>
+          {tool === 'track' || s.road.row ? (
+            <RouteBar s={s} />
+          ) : (
+            <span>{hoverTip || coord || m.width.toFixed(0) + ' × ' + m.height.toFixed(0)}</span>
+          )}
           <ZoomTools s={s} />
         </div>
       )}
@@ -397,8 +460,22 @@ export function MapCanvas({ s }: { s: Studio }) {
                   if (!gesture.current) s.highlight('')
                 }}
                 onDoubleClick={(e) => {
-                  if (print || tool !== 'select') return
+                  if (print) return
+                  if (tool === 'track') {
+                    s.pen.complete()
+                    return
+                  }
+                  if (tool !== 'select') return
                   const { id, part, detail, tip } = hit(e.target)
+                  if (part === 'road') {
+                    s.road.insert(Number(id), local(e.currentTarget, e), e.altKey)
+                    s.feature('waypoint')
+                    return
+                  }
+                  if (part === 'waypoint') {
+                    s.road.toggleCorner()
+                    return
+                  }
                   if (part === 'windKey') {
                     s.edit('wind:windKey')
                     return
@@ -485,13 +562,24 @@ export function MapCanvas({ s }: { s: Studio }) {
                 {scope && (
                   <>
                     <Areas s={s} />
-                    {tool === 'select' && <RouteGrips m={m} u={1 / zf} />}
+                    {tool === 'select' && (
+                      <>
+                        <RoutePaths m={m} s={s} u={1 / zf} />
+                        <RouteGrips m={m} u={1 / zf} />
+                      </>
+                    )}
                     <Markers s={s} items={overviewItems(m, s.items)} u={1 / zf} />
                     <MapFurniture m={m} u={1 / zf} />
                     <PieKeyOverlay s={s} />
                     <WindLegendOverlay s={s} />
                     <DetailOverlay s={s} u={1 / zf} />
                   </>
+                )}
+                {!print && !fast && tool === 'select' && (!preview || g?.road) && (
+                  <RouteNodes s={s} m={view} u={1 / zf} moving={preview ? g?.target : undefined} />
+                )}
+                {!print && !fast && tool === 'track' && (
+                  <RouteInk s={s} m={view} u={1 / zf} ink={ink} ghost={over ? ghost : undefined} />
                 )}
                 {preview && g && windTarget(g.target.part) && s.byId.has(g.target.id) && (
                   <WindFeedback
@@ -544,16 +632,26 @@ export function MapCanvas({ s }: { s: Studio }) {
                 ))}
             </div>
           </ContextMenu.Trigger>
-          {!print && (
-            <Context
-              s={s}
-              restoreFocus={() => {
-                // Ignore focus transfers to the inline field or a sub-dialog.
-                const studio = state.current
-                if (!studio.editId && !studio.dialogOpen) svg.current?.focus({ preventScroll: true })
-              }}
-            />
-          )}
+          {!print &&
+            (rightClick && (tool === 'track' || s.road.row) ? (
+              <RouteContext
+                s={s}
+                hit={rightClick}
+                restore={() => {
+                  setRightClick(undefined)
+                  svg.current?.focus({ preventScroll: true })
+                }}
+              />
+            ) : (
+              <Context
+                s={s}
+                restoreFocus={() => {
+                  // Ignore focus transfers to the inline field or a sub-dialog.
+                  const studio = state.current
+                  if (!studio.editId && !studio.dialogOpen) svg.current?.focus({ preventScroll: true })
+                }}
+              />
+            ))}
         </ContextMenu.Root>
       </div>
       {!print && <Tools s={s} />}

@@ -120,10 +120,10 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
     return [k,[q.title,DraftingCompass,'수학 기하 작도 '+q.keywords+' '+k+' mathDiagram kicedraw']]
   })) as Record<MathPreset,[string,LucideIcon,string]>,
   coordinateGrid: ['경위도 좌표망', Grid2x2, '좌표 위도 경도 위경도 격자 위선 경선 지점 지도 coordinateGrid'],
-  worldMap: ['세계지도', Globe2, '지도 국가 지리 worldMap'],
+  worldMap: ['세계지도', Globe2, '지도 국가 지리 항로 대권 경유지 도로 철도 노선 worldMap'],
   mapLegend: ['지도 범례', ListTree, '기호 색상 채움 음영 무늬 범례 설명 상자 mapLegend'],
   windMap: ['풍향 관측 지도', Wind, '바람장미 풍배도 풍향도 16방위 8방위 관측 지점별 빈도 백분율 한국지리 기후 windRose windMap'],
-  koreaMap: ['한국지도', MapPinned, '한반도 군사분계선 북한 행정구역 시도 시군구 지리 koreaMap'],
+  koreaMap: ['한국지도', MapPinned, '한반도 군사분계선 북한 행정구역 시도 시군구 지리 노선도 도로 고속국도 철도 경유점 분기점 koreaMap'],
   bars: ['막대그래프', ChartColumn, '차트 barSeries'],
   lineChart: ['꺾은선그래프', ChartLine, '차트 선 그래프 plotSeries'],
   scatter: ['산점도', ChartScatter, '차트 점 그래프 scatter'],

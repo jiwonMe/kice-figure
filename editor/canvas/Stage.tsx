@@ -470,6 +470,13 @@ export function Stage({
     }
     // setPointerCapture on the stage can retarget dblclick to the container.
     const grip=handleAt(e,document.elementFromPoint(e.clientX,e.clientY))
+    const routeHandle=grip!==null?selection.handles[+grip]:undefined
+    if(t.road&&routeHandle?.visual?.kind==='mapGrip'&&(routeHandle.visual.part==='road'||routeHandle.visual.part==='waypoint')){
+      e.preventDefault()
+      const rect=guides.current!.getBoundingClientRect()
+      t.editRoad(routeHandle.visual.part==='road'?'insert':'corner',{x:(e.clientX-rect.left)/z-routeHandle.x+routeHandle.visual.dx,y:(e.clientY-rect.top)/z-routeHandle.y+routeHandle.visual.dy})
+      return
+    }
     if(grip!==null&&profileInk.split(e,selection.handles[+grip])){
       e.preventDefault()
       return
@@ -859,7 +866,11 @@ export function Stage({
     if (e.defaultPrevented) return
     const under = underPointer(svg, e.clientX, e.clientY)
     const picked = pickLayer(doc, under[0] ?? '', t.ids, e.ctrlKey || e.metaKey)
-    if (h?.focus && scienceKind(node(doc, id)?.type)) {
+    if(h?.focus&&h.visual?.kind==='mapGrip'){
+      const rect=guides.current!.getBoundingClientRect()
+      const p=h.visual.part==='road'?{x:(e.clientX-rect.left)/z-h.x+h.visual.dx,y:(e.clientY-rect.top)/z-h.y+h.visual.dy}:undefined
+      t.context(e,t.parts.some(q=>q.focus===h.focus)?undefined:partSelection(id,[pickHandle(h)]),under,undefined,p)
+    }else if (h?.focus && scienceKind(node(doc, id)?.type)) {
       t.context(
         e,
         t.parts.some((p) => p.focus === h.focus) ? undefined : partSelection(id, [pickHandle(h)]),
@@ -1002,7 +1013,7 @@ export function Stage({
       gesture.current=rangeGesture(e,t.grid,press,t,svg,z)??null
       return
     }
-    const partPress = !!press?.focus && !!press.visual && scienceKind(node(doc, id)?.type)
+    const partPress = !!press?.focus && !!press.visual && (press.visual.kind==='mapGrip'||scienceKind(node(doc, id)?.type))
     const isPicked = partPress && t.parts.some((p) => p.focus === press?.focus)
     const stepPick = () =>
       partPress && press ? partSelection(id, [pickHandle(press)]) : { id, focusPart: press?.focus }
@@ -1059,7 +1070,7 @@ export function Stage({
       return
     }
     const join = !!isPicked && t.parts.length > 1 && !moveWhole
-    const extend = (e.shiftKey || (deep && (press?.visual?.kind === 'kitGrip'||press?.visual?.kind==='gridGrip'||press?.focus?.startsWith('quake')||press?.focus?.startsWith('pf')||press?.visual?.kind==='sectionGrip'||press?.visual?.kind==='curveKnot'||press?.visual?.kind==='plotInsetGrip'||press?.visual?.kind.startsWith('iso')))) && partPress && !moveWhole && !press?.keepSelection
+    const extend = (e.shiftKey || (deep && (press?.visual?.kind === 'mapGrip'||press?.visual?.kind === 'kitGrip'||press?.visual?.kind==='gridGrip'||press?.focus?.startsWith('quake')||press?.focus?.startsWith('pf')||press?.visual?.kind==='sectionGrip'||press?.visual?.kind==='curveKnot'||press?.visual?.kind==='plotInsetGrip'||press?.visual?.kind.startsWith('iso')))) && partPress && !moveWhole && !press?.keepSelection
     let delayed = extend && !join
     const subjects = join ? resolveParts(selection.handles, t.parts) : []
     let drag: Drag | undefined

@@ -104,18 +104,24 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
                 vectorEffect="non-scaling-stroke"
               />
             )}
-            {pin && (
-              <circle
-                data-ms="point"
-                data-key={q.id}
-                cx={q.x}
-                cy={q.y}
-                r={r}
-                className="ms-point"
-                data-active={active || undefined}
-                vectorEffect="non-scaling-stroke"
-              />
-            )}
+            {pin &&
+              !(
+                pin.routeAnchor &&
+                s.tool === 'select' &&
+                s.road.pick &&
+                (s.road.row?.from === Number(q.id.slice(4)) || s.road.row?.to === Number(q.id.slice(4)))
+              ) && (
+                <circle
+                  data-ms="point"
+                  data-key={q.id}
+                  cx={q.x}
+                  cy={q.y}
+                  r={r}
+                  className="ms-point"
+                  data-active={active || undefined}
+                  vectorEffect="non-scaling-stroke"
+                />
+              )}
           </g>
         )
       })}

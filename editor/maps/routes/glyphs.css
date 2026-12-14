@@ -1,0 +1,43 @@
+.road-site,
+.road-terminal,
+.road-cap {
+  stroke: #0c8ce9;
+  fill: white;
+  stroke-width: 1.5;
+}
+.road-stem {
+  stroke: #0c8ce9;
+  stroke-width: 1;
+  fill: none;
+  stroke-dasharray: 2 2;
+  pointer-events: none;
+}
+.road-chevron {
+  stroke: #067ccb;
+  stroke-width: 1.45;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+:is(.ms-via:hover, .ms-via[aria-pressed='true'], .ms-pen-site, .diagram-grip:is(:hover, .is-active, .is-selected))
+  .road-site {
+  fill: #0c8ce9;
+  stroke: white;
+  stroke-width: 1.35;
+}
+.ms-via[aria-pressed='true'] .road-site {
+  filter: drop-shadow(0 0 1.3px #006cdb);
+}
+.road-cap {
+  stroke-width: 1.2;
+  filter: drop-shadow(0 1px 2px #00264836);
+}
+:is(.ms-gauge:hover, .diagram-grip:is(:hover, .is-active)) .road-cap {
+  fill: #0c8ce9;
+}
+:is(.ms-gauge:hover, .diagram-grip:is(:hover, .is-active)) .road-chevron {
+  stroke: white;
+}
+.diagram-grip.is-selected .road-outline {
+  opacity: 1;
+}

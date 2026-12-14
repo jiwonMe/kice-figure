@@ -8,6 +8,8 @@ import {mapProjection, onGlobe} from "../world-projection.js";
 import type {MapObject} from "../map-places.js";
 
 export const inSheet = (m: MapObject, p: Point) => p.x >= 0 && p.y >= 0 && p.x <= m.width && p.y <= m.height;
+export const visibleSite = (m: MapObject, site: RouteWaypoint, p: Point) =>
+  inSheet(m, p) && (m.type === "koreaMap" || onGlobe(m, site.lon, site.lat));
 export const pair = (p: RouteWaypoint): [number, number] => [p.lon, p.lat];
 const point = (v: number[]): Point => ({x: v[0], y: v[1]});
 export const routeMode = (m: MapObject, r: MapRoute) => r.mode ?? (m.type === "koreaMap" ? "straight" : "greatCircle");

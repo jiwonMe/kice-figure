@@ -1,0 +1,175 @@
+import {
+  ArrowLeftRight,
+  Check,
+  Circle,
+  CornerDownRight,
+  GitFork,
+  Plus,
+  Spline,
+  Trash2,
+  Undo2,
+  X,
+  type LucideIcon,
+} from 'lucide-react'
+import { ContextMenu } from 'radix-ui'
+import { trackWidth, changeTrack } from '../../../src/graphics/route-stroke'
+import type { MapPoint } from '../../../src/maps/map-edit'
+import type { MapPart } from '../../../src/maps/map-drag'
+import type { RouteStyle } from '../../../src/maps/routes/draw'
+import type { Studio } from '../useMapStudio'
+import { Measure } from '../MapInputs'
+
+const types = ['단선', '이중선', '철도'] as const
+const keys = [undefined, 'double', 'rail'] as const
+export function TrackChoice({ style, change }: { style: RouteStyle; change: (patch: RouteStyle) => void }) {
+  return (
+    <div className="ms-stroke-kind" role="group" aria-label="노선 종류">
+      {types.map((name, i) => (
+        <button
+          key={i}
+          type="button"
+          aria-label={name}
+          title={name}
+          aria-pressed={style.track === keys[i]}
+          onClick={() => change(changeTrack(style, keys[i]))}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 18" stroke="currentColor" strokeLinecap="round" fill="none">
+            <path d={i === 1 ? 'M3 7H21M3 11H21' : 'M3 9H21'} strokeWidth={i === 0 ? 2 : 1.35} />
+            {i === 2 && <path d="M5 5v8m4 -8v8m4 -8v8m4 -8v8" strokeWidth={1.2} />}
+          </svg>
+        </button>
+      ))}
+    </div>
+  )
+}
+export function RouteBar({ s }: { s: Studio }) {
+  const { tool, pen, road } = s
+  const drawing = tool === 'track'
+  const style = drawing ? pen.style : road.row!
+  const patch = drawing ? pen.patch : road.patch
+  return (
+    <div className="ms-road-bar" role="toolbar" aria-label={drawing ? '노선 그리기 도구' : '선택 노선 도구'}>
+      <span className="ms-road-count">
+        {drawing
+          ? pen.sites.length + '점'
+          : road.points.length
+            ? road.points.length + '점 선택'
+            : '노선 ' + (road.index + 1)}
+      </span>
+      <TrackChoice style={style} change={patch} />
+      <Measure name="굵기" value={trackWidth(style)} onChange={(strokeWidth, k) => patch({ strokeWidth }, k)} />
+      <i />
+      {drawing ? (
+        <>
+          <button
+            title="직전 점 지우기 · Backspace"
+            aria-label="직전 점 지우기"
+            onClick={() => pen.step()}
+            disabled={!pen.sites.length}
+          >
+            <Undo2 />
+          </button>
+          <button title="그리기 취소 · Esc" aria-label="노선 그리기 취소" onClick={s.cancelPen}>
+            <X />
+          </button>
+          <button
+            className="ms-pen-done"
+            title="노선 완료 · Enter"
+            aria-label="노선 완료"
+            onClick={() => pen.complete()}
+            disabled={pen.sites.length < 2}
+          >
+            <Check />
+            <span>완료</span>
+          </button>
+        </>
+      ) : (
+        <>
+          {road.inner.length > 0 && (
+            <button
+              title="부드러운 점과 모서리 전환 · Alt+클릭"
+              aria-label="경유점 모서리"
+              aria-pressed={road.corner}
+              onClick={road.toggleCorner}
+            >
+              {road.corner ? <CornerDownRight /> : <Spline />}
+            </button>
+          )}
+          {road.inner.length === 1 && (
+            <button aria-label="분기점으로 나누기" title="분기점으로 나누기" onClick={road.branch}>
+              <GitFork />
+            </button>
+          )}
+          <button aria-label="노선 방향 바꾸기" title="노선 방향 바꾸기" onClick={road.reverse}>
+            <ArrowLeftRight />
+          </button>
+          <button aria-label="노선 선택 해제" title="노선 선택 해제" onClick={() => s.select([])}>
+            <X />
+          </button>
+        </>
+      )}
+    </div>
+  )
+}
+
+export function RouteContext({
+  s,
+  hit,
+  restore,
+}: {
+  s: Studio
+  hit: { part: MapPart; point: MapPoint }
+  restore: () => void
+}) {
+  const { road, pen } = s
+  const drawing = s.tool === 'track'
+  function item(Icon: LucideIcon, title: string, fn: () => void, key?: string, disabled = false) {
+    return (
+      <ContextMenu.Item onSelect={fn} disabled={disabled}>
+        <Icon />
+        {title}
+        {key && <kbd>{key}</kbd>}
+      </ContextMenu.Item>
+    )
+  }
+  return (
+    <ContextMenu.Portal>
+      <ContextMenu.Content
+        className="ms-menu"
+        collisionPadding={8}
+        onCloseAutoFocus={(e) => {
+          e.preventDefault()
+          restore()
+        }}
+      >
+        <ContextMenu.Label>{drawing ? '노선 그리기' : '노선 ' + (road.index + 1)}</ContextMenu.Label>
+        {drawing ? (
+          <>
+            {item(Check, '노선 완료', () => pen.complete(), 'Enter', pen.sites.length < 2)}
+            {item(Undo2, '직전 점 지우기', () => pen.step(), '⌫', !pen.sites.length)}
+            {item(X, '그리기 취소', s.cancelPen, 'Esc')}
+          </>
+        ) : (
+          <>
+            {hit.part === 'road' && item(Plus, '여기에 경유점 추가', () => road.insert(road.index, hit.point))}
+            {road.inner.length > 0 && (
+              <>
+                {item(
+                  road.corner ? Spline : CornerDownRight,
+                  road.corner ? '부드러운 점으로' : '모서리로',
+                  road.toggleCorner,
+                )}
+                {road.inner.length === 1 && item(GitFork, '분기점으로 나누기', road.branch)}
+                {item(Trash2, '경유점 ' + road.inner.length + '개 삭제', () => road.remove(), '⌫')}
+                <ContextMenu.Separator />
+              </>
+            )}
+            {road.row?.via?.length ? item(Circle, '경유점 모두 선택', road.selectAll, '⌘A') : null}
+            {item(ArrowLeftRight, '방향 바꾸기', road.reverse)}
+            {item(Trash2, '노선 전체 삭제', () => road.remove(true))}
+          </>
+        )}
+      </ContextMenu.Content>
+    </ContextMenu.Portal>
+  )
+}

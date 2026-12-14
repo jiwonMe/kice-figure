@@ -5,12 +5,14 @@ import {assertFigureSchema, compileFigure, renderSVG} from "../../src/index.js";
 import {mapTerms} from "../../src/assistant/geography.js";
 import type {KoreaMapMark} from "../../src/maps/korea-map.js";
 import type {MapRoute, WorldMapMark} from "../../src/maps/world-types.js";
-import {frameKoreaPins, framePins, removeMapItems} from "../../src/maps/map-edit.js";
+import {frameKoreaPins, framePins, removeMapItems, moveMap} from "../../src/maps/map-edit.js";
 import {dragMap} from "../../src/maps/map-drag.js";
 import {scaleMap} from "../../src/maps/map-size.js";
 import {routeMarks, routeGrip} from "../../src/maps/map-routes.js";
 import {legendForMap} from "../../src/maps/map-key.js";
-import {appendRoute, gap, snapSite, traceRoute} from "../../src/maps/routes/draw.js";
+import {gaugePatch, routeGauges} from "../../src/maps/routes/stroke-control.js";
+import {editRoutePart, routePartOf, routeSelectionOf, removeRoutePart} from "../../src/maps/routes/parts.js";
+import {appendRoute, appendSites, captureSite, gap, snapSite, traceRoute} from "../../src/maps/routes/draw.js";
 import {routePath, projectSites, routeSites} from "../../src/maps/routes/path.js";
 import {
   branchRoute,
@@ -149,7 +151,79 @@ test("a branch has one shared pin. Removing it neither detaches a live junction 
   assert.equal(route(rest).from, route(rest, 1).from);
   const named = {...m, pins: [{...m.pins![0], label: "A"}, m.pins![1]]};
   assert.equal(removeRoute(named, 0).pins?.at(0)?.label, "A");
-  assert.equal(removeMapItems(moved, ["pin:" + pin]).routes!.length, 0);
+  const cleared = removeMapItems(moved, ["pin:" + pin]);
+  assert.equal(cleared.routes!.length, 0);
+  assert.equal(cleared.pins!.length, 0);
+  const observed = {...moved, pins: moved.pins!.with(0, {...moved.pins![0], value: 0})};
+  assert.deepEqual(removeMapItems(observed, ["pin:" + pin]).pins, [observed.pins[0]]);
+  const fromLeaf = removeMapItems(observed, ["pin:0"]);
+  assert.deepEqual(
+    fromLeaf.routes?.map((r) => [r.from, r.to]),
+    [
+      [1, 0],
+      [1, 2],
+    ],
+  );
+});
+test("draft nodes stay in geographic space through pan, zoom, undo and a stale pin", () => {
+  const pin = {lon: -15, lat: 18, label: "A"};
+  const m = {...world, pins: [pin]};
+  const first = captureSite(m, {x: 330, y: 144, pin: 0})!;
+  const mid = captureSite(m, {x: 350, y: 181, corner: true})!;
+  const next = moveMap(m, {x: 310, y: 159}, {x: 261, y: 98}, 1.35);
+  const end = captureSite(next, {x: 460, y: 126})!;
+  const added = appendSites(next, [first, mid, end]);
+  const path = routePath(added, route(added))!;
+  assert.deepEqual(added.pins![0], pin);
+  assert.deepEqual(route(added).via, [mid]);
+  assert(gap(path.anchors[1], {x: 350, y: 181}) > 30);
+  assert(gap(path.anchors[2], {x: 460, y: 126}) < 1e-5);
+  const stale = {...m, pins: [{...pin, lon: -12}]};
+  assert.equal(appendSites(stale, [first, mid, end]), stale);
+});
+test("page and studio agree on route addresses and keep the same pair of sites selected on reverse", () => {
+  const m = appendRoute(world, track);
+  const selected = routeSelectionOf(m, ["via:0:1", "via:0:2"])!;
+  assert.deepEqual(selected, {route: 0, points: [1, 2]});
+  assert.equal(routePartOf(m, "via:0:4"), undefined);
+  assert.equal(routePartOf(m, "via:1:1"), undefined);
+  const swapped = editRoutePart(m, selected, "reverse")!;
+  assert.deepEqual(swapped.keys, ["via:0:3", "via:0:2"]);
+  assert.deepEqual(route(swapped.next).via, [...route(m).via!].reverse());
+  const cut = editRoutePart(m, selected, "corner")!;
+  assert.deepEqual(
+    route(cut.next).via?.map((q) => !!q.corner),
+    [true, true, false],
+  );
+  assert.deepEqual(editRoutePart(m, selected, "select")?.keys, ["via:0:1", "via:0:2", "via:0:3"]);
+  assert.equal(editRoutePart(m, selected, "branch"), undefined);
+  assert.equal(editRoutePart(m, {route: 0, points: [2]}, "branch")?.next.routes?.length, 2);
+  const inserted = editRoutePart(m, selected, "insert", routePath(m, route(m))!.rulers[0].at(0.73))!;
+  assert.deepEqual(removeRoutePart(inserted.next, inserted.keys[0])?.routes?.[0].via, route(m).via);
+  assert.deepEqual(removeRoutePart(m, "road:0")?.pins, []);
+});
+test("width, divider ratio and tie pitch gauges track motion on the normal, with screen-scaled precision", () => {
+  const m = appendRoute(
+    world,
+    [
+      {x: 180, y: 140},
+      {x: 550, y: 140},
+    ],
+    {track: "double", strokeWidth: 4.2},
+  );
+  const r = route(m);
+  const [a, b] = routeGauges(m, r, 0.5);
+  assert.equal(a.part, "routeWidth");
+  assert.equal(b.part, "trackGap");
+  assert.equal(a.dir.y, -b.dir.y);
+  assert.deepEqual(gaugePatch(r, a.part, a.dir, {x: 13, y: 0}, 2), {strokeWidth: 4.2});
+  assert.deepEqual(gaugePatch(r, a.part, a.dir, {x: 0, y: a.dir.y * 4}, 2), {strokeWidth: 5});
+  assert.deepEqual(gaugePatch(r, a.part, a.dir, {x: 0, y: a.dir.y * 4}, 2, false, true), {strokeWidth: 4.36});
+  assert.deepEqual(gaugePatch(r, b.part, b.dir, {x: 0, y: b.dir.y * 4}, 2), {innerRatio: 0.64});
+  assert.deepEqual(gaugePatch({...r, track: "rail", tieSpacing: 12}, b.part, b.dir, {x: 0, y: b.dir.y * 4}, 2), {
+    tieSpacing: 14,
+  });
+  assert.equal(routeGauges(m, r, 16).length, 0);
 });
 test("paper bends preserve their apex when converted to a multi-stop road", () => {
   const m = appendRoute(
@@ -166,6 +240,33 @@ test("paper bends preserve their apex when converted to a multi-stop road", () =
   const add = insertSite(m, r, g.rulers[0].at(0.75))!;
   assert.equal(add.route.bend, undefined);
   assert(gap(routePath(m, add.route)!.anchors[1], routeGrip(m, r)!.mid) < 1e-4);
+});
+test("intermediate samples in a two-pin great circle all insert at the first geographic leg", () => {
+  for (const m of [world, korea]) {
+    const pins =
+      m.type === "worldMap"
+        ? [
+            {lon: -131, lat: 29, label: "A"},
+            {lon: -18, lat: 47, label: "B"},
+          ]
+        : [
+            {lon: 126.6, lat: 36.1, label: "서"},
+            {lon: 129.1, lat: 37.5, label: "동"},
+          ];
+    const r: MapRoute = {from: 0, to: 1, ...(m.type === "koreaMap" && {mode: "greatCircle"})};
+    const sheet = {...m, pins, routes: [r]};
+    const g = routePath(sheet, r)!;
+    for (const f of [0.28, 0.55, 0.94]) {
+      const p = g.rulers[0].at(f);
+      const hit = nearestRoute(sheet, r, p)!;
+      assert.equal(hit.leg, 0);
+      const q = insertSite(sheet, r, p)!;
+      assert.equal(q.index, 1);
+      assert.equal(q.route.via?.length, 1);
+      assert(gap(routePath(sheet, q.route)!.anchors[1], p) < 0.001);
+    }
+    assert.deepEqual(editRoutePart(sheet, {route: 0, points: []}, "insert", g.anchors[1])?.keys, ["road:0"]);
+  }
 });
 test("multi-stop geodesics split cleanly at the dateline and the hidden side of a globe", () => {
   const m = appendRoute(
@@ -196,6 +297,8 @@ test("multi-stop geodesics split cleanly at the dateline and the hidden side of 
   );
   const tilted = {...m, projection: "orthographic" as const, centralMeridian: 91};
   assert.equal(routeMarks(tilted, undefined, r).length, 2);
+  const far = projectSites(tilted, [tilted.pins![1]])[0];
+  assert.equal(snapSite(tilted, far, 1).pin, undefined);
   assert.equal(routePath(tilted, {...r, mode: "curve"}), undefined);
 });
 test("the rail and divided-road samples match the actual print style, direction and size", async () => {

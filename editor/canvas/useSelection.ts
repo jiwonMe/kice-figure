@@ -1,3 +1,5 @@
+import {editRoutePart,routeSelectionOf} from '../../src/maps/routes/parts'
+import type {MapObject} from '../../src/maps/map-places'
 import type {TerrainProfileMark} from '../../src/earth/profile/types'
 import type {ProfileEdit} from '../../src/earth/profile/parts'
 import {copyStations,stationOf,type SelectionEdit as QuakeEdit,type Plate as SeismicPlate} from '../../src/earth/seismic/parts'
@@ -263,6 +265,16 @@ export function useSelection({
   const canConnect = flowNodes && selectedNodes.length === 2
   const linkIndex =
     flow && parts.length === 1 ? (flow.links?.findIndex((e) => parts[0].focus === 'links:' + e.id) ?? -1) : -1
+  const atlas=ids.length===1&&(mark?.type==='worldMap'||mark?.type==='koreaMap')?mark as MapObject:undefined
+  const road=atlas&&routeSelectionOf(atlas,parts.map(q=>q.focus))
+  function editRoad(action:Parameters<typeof editRoutePart>[2],point?:MenuSite['local']){
+    if(!atlas||!road)return
+    const result=editRoutePart(atlas,road,action,point)
+    if(!result)return
+    const pick=partSelection(state.id,result.keys.map(focus=>({focus,kind:'mapGrip'})))
+    if(result.next===atlas)select(pick)
+    else save(apply(doc,[[markPath(state.id),result.next]]),pick,hidden)
+  }
   const profile=ids.length===1&&mark?.type==='terrainProfile'?mark as TerrainProfileMark:undefined
   const editProfile=({next,key,keys}:ProfileEdit)=>{
     if(!profile)return
@@ -529,6 +541,7 @@ export function useSelection({
     if (cmd === 'sameKind') {
       const ref = parts.at(-1)
       if (!ref?.kind) return
+      if(road)return editRoad('select')
       const chosen = new Map<string, typeof ref>()
       for (const grip of allHandles(doc, state.id)) {
         if (!grip.focus || grip.visual?.kind !== ref.kind || chosen.has(grip.focus)) continue
@@ -672,7 +685,7 @@ export function useSelection({
     canFitDialogue: !!fitDialogue,
     canRelease,
     canCopyParts,
-    profile,editProfile,quake,editQuake,copyQuake,grid,editGrid,kit,cells,
+    atlas,road,editRoad,profile,editProfile,quake,editQuake,copyQuake,grid,editGrid,kit,cells,
     field,editField,
     flowNodes,
     choices,

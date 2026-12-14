@@ -192,6 +192,7 @@ import {
 import { Button } from './components/ui/button'
 import { regionKey, worldRows } from '../src/maps/division-index'
 import { coordinateGrid, configureGrid, switchGrid } from '../src/maps/coordinate-grid'
+import { PageRoutes } from './maps/routes/PageRoutes'
 import { MapLaunch, MapRegions } from './maps/MapRegions'
 import type { KoreaMapMark } from '../src/maps/korea-map'
 import { groundPoint } from '../src/maps/map-edit'
@@ -869,6 +870,7 @@ function Controls({
   if (m.type === 'koreaMap')
     return (
       <>
+        <PageRoutes m={m as KoreaMapMark} {...{base,update,selectPart,focusPart}}/>
         <Section name="행정구역과 음영">
           <MapRegions map={m as KoreaMapMark} base={base} update={update} />
         </Section>
@@ -920,6 +922,7 @@ function Controls({
     }
     return (
       <>
+        <PageRoutes m={map} {...{base,update,selectPart,focusPart}}/>
         <Section name={grid ? '경위도 좌표망' : '지도 투영'}>
           <MapLaunch map={map} base={base} update={update} />
           <SelectControl label="배경" value={grid ? 'grid' : 'world'}

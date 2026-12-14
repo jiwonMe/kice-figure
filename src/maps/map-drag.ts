@@ -15,7 +15,8 @@ import {moveDock} from "../diagrams/card-dock.js";
 import {mapCardLayout} from "./coordinate-label.js";
 import {rowsOf, fontOf} from "./map-edit.js";
 import {changeLabels, nudgeLabels, pinIndex, type MapBox} from "./map-labels.js";
-import {moveSites} from "./routes/edit.js";
+import {gaugePatch, type RouteGauge} from "./routes/stroke-control.js";
+import {moveSites, setRoute} from "./routes/edit.js";
 import {routeGrip} from "./map-routes.js";
 import {pinProjector} from "./pin-coordinates.js";
 import {koreaLayout} from "./korea-map.js";
@@ -36,6 +37,7 @@ export type MapPart =
   | "cardWidth"
   | "cardBadge"
   | "bend"
+  | RouteGauge
   | "waypoint"
   | "point"
   | "rx"
@@ -48,8 +50,18 @@ export type MapPart =
   | "legend"
   | "pinLegend"
   | "pinRadius"
+  | "road"
   | "background";
-export type MapTarget = {part: MapPart; id: string; tip?: number; sites?: number[]; shape?: string; detail?: number};
+export type MapTarget = {
+  part: MapPart;
+  id: string;
+  tip?: number;
+  sites?: number[];
+  normal?: MapPoint;
+  scale?: number;
+  shape?: string;
+  detail?: number;
+};
 export function marquee(a: MapPoint, b: MapPoint): MapBox {
   return {x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y)};
 }
@@ -102,6 +114,14 @@ export function dragMap(
       if (pinScale.referenceRadius * Math.sqrt(Math.max(1, max / pinScale.referenceValue)) > 32768) return m;
     }
     return {...m, pinScale};
+  }
+  if (part === "routeWidth" || part === "trackGap") {
+    const r = m.routes?.[Number(id)];
+    if (!r || !hit.normal) return m;
+    return setRoute(m, Number(id), {
+      ...r,
+      ...gaugePatch(r, part, hit.normal, {x: dx, y: dy}, hit.scale ?? 1, shift, alt),
+    });
   }
   if (shift && !["corner", "rotate", "rx", "ry", "bend", "cardBadge", "cardDock", "leaderJoint"].includes(part)) {
     if (Math.abs(dx) > Math.abs(dy)) dy = 0;

@@ -97,7 +97,7 @@ export function movement(doc: Document, id: string, focusPart?: string): Drag | 
   if (!id) return
   const m = node(doc, id),
     p = markPath(id)
-  if (focusPart && scienceKind(m.type)) {
+  if (focusPart && (scienceKind(m.type) || m.type === 'koreaMap' || m.type === 'worldMap')) {
     const part = scienceHandles(m, p, 1, [focusPart]).find((h) => h.focus === focusPart)
     return part?.nudge ?? part?.drag
   }

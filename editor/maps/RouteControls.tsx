@@ -1,25 +1,151 @@
-import { Route, X, ArrowLeftRight } from 'lucide-react'
+import { useLayoutEffect, useRef } from 'react'
+import {
+  ArrowLeftRight,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  CornerDownRight,
+  GitFork,
+  PenLine,
+  Route,
+  Spline,
+  Trash2,
+  X,
+} from 'lucide-react'
 import { atCity } from '../../src/maps/world-cities'
 import { routeGrip } from '../../src/maps/map-routes'
+import { trackWidth } from '../../src/graphics/route-stroke'
+import { removeRoute, reverseRoute } from '../../src/maps/routes/edit'
+import type { RouteStyle } from '../../src/maps/routes/draw'
 import type { MapObject } from '../../src/maps/map-places'
 import { mapProjection, type MapRoute } from '../../src/maps/world-map'
 import { mapRound } from '../../src/maps/map-edit'
 import type { Studio } from './useMapStudio'
 import { Toggle, Swatch, Measure } from './MapInputs'
+import { TrackChoice } from './routes/RouteBar'
+
+function endName(m: MapObject, i: number) {
+  const pin = m.pins?.[i]
+  if (!pin) return ''
+  return pin.label || (!pin.routeAnchor && atCity(pin)?.name) || (pin.routeAnchor ? '끝점 ' : '지점 ') + (i + 1)
+}
+function LineFields({
+  m,
+  r,
+  edit,
+  title,
+  patch,
+  full = false,
+}: {
+  m: MapObject
+  r: RouteStyle
+  edit?: MapRoute
+  title: string
+  patch: (fields: RouteStyle, key?: string) => void
+  full?: boolean
+}) {
+  const w = trackWidth(r)
+  const bendable = !!edit && !edit.via?.length
+  return (
+    <>
+      {full && (
+        <div className="ms-row">
+          <Swatch
+            label={title + ' 색'}
+            color={r.stroke ?? m.stroke ?? '#111111'}
+            change={(stroke) => patch({ stroke }, 'line')}
+          />
+          <TrackChoice style={r} change={patch} />
+          <span className="ms-kind-text">
+            {r.track === 'double' ? '이중선' : r.track === 'rail' ? '철도' : '단선'}
+          </span>
+        </div>
+      )}
+      <div className="ms-row">
+        <select
+          aria-label={title + ' 모양'}
+          value={r.mode ?? (m.type === 'worldMap' ? 'greatCircle' : 'straight')}
+          onChange={(e) => {
+            const mode = e.target.value as MapRoute['mode']
+            patch({
+              mode,
+              bend:
+                mode === 'curve' && bendable
+                  ? (r.bend ?? mapRound(-0.16 * (routeGrip(m, edit!)?.length ?? 100)))
+                  : undefined,
+            })
+          }}
+        >
+          <option value="greatCircle">대권 경로</option>
+          <option value="straight">{edit?.via?.length ? '꺾은선' : '직선'}</option>
+          <option value="curve">곡선</option>
+        </select>
+        <select
+          aria-label={title + ' 화살표'}
+          value={r.arrow ?? ''}
+          onChange={(e) => patch({ arrow: (e.target.value as MapRoute['arrow']) || undefined })}
+        >
+          <option value="">화살표 없음</option>
+          <option value="end">→ 도착</option>
+          <option value="start">← 출발</option>
+          <option value="both">↔ 양쪽</option>
+        </select>
+      </div>
+      <div className="ms-row">
+        <Measure name="굵기" value={w} onChange={(strokeWidth, k) => patch({ strokeWidth }, k)} />
+        <Toggle checked={!!r.dash} change={(v) => patch({ dash: v ? [5, 3] : undefined })}>
+          {title + ' 점선'}
+        </Toggle>
+      </div>
+      {(r.arrow || (r.mode === 'curve' && bendable) || !!r.track) && (
+        <div className="ms-road-dimensions">
+          {r.track === 'rail' && (
+            <Measure
+              name="침목 간격"
+              value={r.tieSpacing ?? +(w * 4.4).toFixed(2)}
+              min={0.2}
+              max={400}
+              onChange={(tieSpacing, k) => patch({ tieSpacing }, k)}
+            />
+          )}
+          {r.track === 'double' && (
+            <Measure
+              name="안쪽 폭"
+              min={5}
+              max={95}
+              unit="%"
+              step={1}
+              value={Math.round((r.innerRatio ?? 0.56) * 100)}
+              onChange={(n, k) => patch({ innerRatio: n / 100 }, k)}
+            />
+          )}
+          {r.mode === 'curve' && bendable && (
+            <Measure
+              name="휨"
+              min={-2000}
+              max={2000}
+              value={r.bend ?? 0}
+              onChange={(bend, k) => patch({ bend }, k)}
+            />
+          )}
+          {r.arrow && (
+            <Measure name="화살촉" value={r.headSize ?? 8} onChange={(headSize, k) => patch({ headSize }, k)} />
+          )}
+        </div>
+      )}
+    </>
+  )
+}
 
 export function RouteControls({ s, m }: { s: Studio; m: MapObject }) {
   const routes = m.routes
   if (!routes?.length) return null
-  const name = (i: number) => {
-    const pin = m.pins?.[i]
-    return pin?.label || (pin && atCity(pin)?.name) || '지점 ' + (i + 1)
-  }
   return (
     <details className="ms-detail" open>
       <summary>
         <Route /> 경로 {routes.length}개
       </summary>
-      <small>지도에서 경로 가운데를 끌어 휘게 하거나 Alt를 누르고 끌어 직선으로 바꿉니다.</small>
+      <small>노선을 선택해 경유점을 고칩니다. 선을 더블클릭하면 점이 생깁니다.</small>
       {routes.map((r, i) => {
         const title = '경로 ' + (i + 1)
         const patch = (fields: Partial<MapRoute>, key?: string) =>
@@ -37,85 +163,190 @@ export function RouteControls({ s, m }: { s: Studio; m: MapObject }) {
                 title={title + ' 두 지점 선택'}
                 onClick={() => s.select(['pin:' + r.from, 'pin:' + r.to])}
               >
-                {name(r.from)} → {name(r.to)}
+                {endName(m, r.from)} → {endName(m, r.to)}
               </button>
-              <button
-                title={title + ' 방향 바꾸기'}
-                onClick={() => patch({ from: r.to, to: r.from, bend: r.bend === undefined ? undefined : -r.bend })}
-              >
+              <button title={title + ' 방향 바꾸기'} onClick={() => patch(reverseRoute(r))}>
                 <ArrowLeftRight />
               </button>
-              <button
-                title={title + ' 삭제'}
-                onClick={() => s.change({ ...m, routes: routes.filter((_, j) => j !== i) })}
-              >
+              <button title={title + ' 삭제'} onClick={() => s.change(removeRoute(m, i), [])}>
                 <X />
               </button>
             </div>
-            <div className="ms-row">
-              <select
-                aria-label={title + ' 모양'}
-                value={r.mode ?? (m.type === 'worldMap' ? 'greatCircle' : 'straight')}
-                onChange={(e) => {
-                  const mode = e.target.value as MapRoute['mode']
-                  patch({
-                    mode,
-                    bend:
-                      mode === 'curve'
-                        ? (r.bend ?? mapRound(-0.16 * (routeGrip(m, r)?.length ?? 100)))
-                        : undefined,
-                  })
-                }}
-              >
-                <option value="greatCircle">대권 경로</option>
-                <option value="straight">직선</option>
-                <option value="curve">곡선</option>
-              </select>
-              <select
-                aria-label={title + ' 화살표'}
-                value={r.arrow ?? ''}
-                onChange={(e) => patch({ arrow: (e.target.value as MapRoute['arrow']) || undefined })}
-              >
-                <option value="">화살표 없음</option>
-                <option value="end">→ 도착</option>
-                <option value="start">← 출발</option>
-                <option value="both">↔ 양쪽</option>
-              </select>
-            </div>
-            <div className="ms-row">
-              <Measure
-                name="굵기"
-                value={r.strokeWidth ?? 1.5}
-                onChange={(strokeWidth, k) => patch({ strokeWidth }, k)}
-              />
-              <Toggle checked={!!r.dash} change={(v) => patch({ dash: v ? [5, 3] : undefined })}>
-                {title + ' 점선'}
-              </Toggle>
-            </div>
-            {(r.mode === 'curve' || r.arrow) && (
-              <div className="ms-row">
-                {r.mode === 'curve' && (
-                  <Measure
-                    name="휨"
-                    min={-2000}
-                    max={2000}
-                    value={r.bend ?? 0}
-                    onChange={(bend, k) => patch({ bend }, k)}
-                  />
-                )}
-                {r.arrow && (
-                  <Measure
-                    name="화살촉"
-                    value={r.headSize ?? 8}
-                    onChange={(headSize, k) => patch({ headSize }, k)}
-                  />
-                )}
-              </div>
-            )}
+            <button
+              className="ms-field"
+              aria-label={'노선 ' + (i + 1) + ' 편집'}
+              onClick={() => {
+                s.setTool('select')
+                s.road.focus(i)
+              }}
+            >
+              <PenLine />
+              노선 편집 · 경유점 {r.via?.length ?? 0}개<ChevronRight />
+            </button>
+            {!r.via?.length && <LineFields r={r} edit={r} title={title} patch={patch} m={m} />}
           </div>
         )
       })}
     </details>
+  )
+}
+
+export function RoutePanel({ s }: { s: Studio }) {
+  const { m, road, pen } = s
+  const { sites, index, points, inner, row: r } = road
+  const top = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    top.current?.parentElement?.scrollTo({ top: 0 })
+  }, [index, s.tool])
+  if (s.tool === 'track')
+    return (
+      <section ref={top} className="ms-section ms-road-editor">
+        <h3>
+          <PenLine />
+          노선 그리기 <small>{pen.sites.length}점</small>
+        </h3>
+        <div className="ms-route">
+          <LineFields m={m} title="새 노선" r={pen.style} patch={pen.patch} full />
+        </div>
+        <p>지점을 차례로 누르거나 원본을 따라 한 획으로 그으세요. 기존 점에 가까이 가면 연결됩니다.</p>
+        <div className="ms-road-shortcuts">
+          <span>방향을 45° 단위로</span>
+          <kbd>Shift</kbd>
+          <span>한 점만 꺾기</span>
+          <kbd>Alt</kbd>
+          <span>자동 연결 끄기</span>
+          <kbd>Ctrl / ⌘</kbd>
+          <span>마지막 점 지우기</span>
+          <kbd>⌫</kbd>
+        </div>
+        <button className="ms-field" disabled={pen.sites.length < 2} onClick={() => pen.complete()}>
+          <Check />
+          노선 끝내기
+        </button>
+        <button className="ms-field" onClick={s.cancelPen}>
+          <X />
+          그리기 취소
+        </button>
+      </section>
+    )
+  if (!r) return null
+  const i = points.length === 1 ? points[0] : -1
+  const p = sites[i]
+  const endpoint = i === 0 || i === sites.length - 1
+  const pin = i === 0 ? r.from : r.to
+  const name = endpoint ? (i === 0 ? '출발점' : '도착점') : '경유점 ' + i
+  const count = r.via?.length ?? 0
+  const nav = (n: number) => road.focus(index, [n])
+  return (
+    <section ref={top} className="ms-section ms-road-editor">
+      <h3>
+        <Route />
+        노선 {index + 1}
+        <button aria-label="노선 속성 닫기" onClick={() => s.select([])}>
+          <X />
+        </button>
+      </h3>
+      <div className="ms-route">
+        {(m.routes?.length ?? 0) > 1 && (
+          <select aria-label="편집할 노선" value={index} onChange={(e) => road.focus(Number(e.target.value))}>
+            {m.routes!.map((r, i) => (
+              <option key={i} value={i}>
+                노선 {i + 1} · {endName(m, r.from)} → {endName(m, r.to)}
+              </option>
+            ))}
+          </select>
+        )}
+        <LineFields m={m} title={'경로 ' + (index + 1)} r={r} edit={r} patch={road.patch} full />
+        <button className="ms-field" onClick={road.reverse}>
+          <ArrowLeftRight />
+          방향 바꾸기
+        </button>
+      </div>
+      <div className="ms-row ms-site-select">
+        <button title="이전 점" disabled={i === 0} onClick={() => nav(i > 0 ? i - 1 : sites.length - 1)}>
+          <ChevronLeft />
+        </button>
+        <select
+          aria-label="편집할 지점"
+          value={i}
+          onChange={(e) => {
+            const n = Number(e.target.value)
+            if (n >= 0) nav(n)
+            else road.focus(index)
+          }}
+        >
+          <option value={-1}>{points.length > 1 ? points.length + '점 선택' : '경유점 ' + count + '개'}</option>
+          {sites.map((_, j) => (
+            <option key={j} value={j}>
+              {j === 0 ? '출발점' : j === sites.length - 1 ? '도착점' : '경유점 ' + j}
+            </option>
+          ))}
+        </select>
+        <button title="다음 점" disabled={i === sites.length - 1} onClick={() => nav(i + 1)}>
+          <ChevronRight />
+        </button>
+      </div>
+      {p && (
+        <>
+          <Measure
+            name={name + ' 경도'}
+            min={-180}
+            max={180}
+            step={0.0001}
+            unit="°"
+            value={p.lon}
+            onChange={(lon, k) => road.at(i, { lon }, k)}
+          />
+          <Measure
+            name={name + ' 위도'}
+            min={-90}
+            max={90}
+            step={0.0001}
+            unit="°"
+            value={p.lat}
+            onChange={(lat, k) => road.at(i, { lat }, k)}
+          />
+          {endpoint && (
+            <button className="ms-field" onClick={() => s.select(['pin:' + pin])}>
+              지점 기호와 글자 편집 <ChevronRight />
+            </button>
+          )}
+        </>
+      )}
+      {inner.length > 0 ? (
+        <div className="ms-road-actions">
+          <button className="ms-field" onClick={road.toggleCorner}>
+            {road.corner ? <Spline /> : <CornerDownRight />}
+            {road.corner ? '부드럽게 잇기' : '모서리로 바꾸기'}
+          </button>
+          {inner.length === 1 && (
+            <button className="ms-field" onClick={road.branch}>
+              <GitFork />
+              분기점으로 나누기
+            </button>
+          )}
+          <button className="ms-field" onClick={() => road.remove()}>
+            <Trash2 />
+            경유점 {inner.length}개 삭제
+          </button>
+        </div>
+      ) : (
+        <p>선을 더블클릭해 경유점을 추가하세요. 점을 감싸도록 드래그하면 여러 점을 함께 옮길 수 있습니다.</p>
+      )}
+      {count > 0 && (
+        <button className="ms-field" onClick={road.selectAll}>
+          경유점 모두 선택
+        </button>
+      )}
+      <button className="ms-field" onClick={() => s.setTool('track')}>
+        <PenLine />
+        노선 더 그리기
+      </button>
+      <button className="ms-field ms-road-delete" onClick={() => road.remove(true)}>
+        <Trash2 />
+        노선 전체 삭제
+      </button>
+    </section>
   )
 }
 

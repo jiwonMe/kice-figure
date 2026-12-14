@@ -46,32 +46,7 @@ export function withoutSites(r: MapRoute, points: number[]): MapRoute {
   return {...r, via: via.length ? via : undefined};
 }
 export function removeRoute(m: MapObject, index: number): MapObject {
-  const r = m.routes?.[index];
-  if (!r) return m;
-  const routes = m.routes!.filter((_, i) => i !== index);
-  const unused = [r.from, r.to].filter((i) => {
-    const p = m.pins?.[i];
-    return (
-      p?.routeAnchor &&
-      p.symbol === "none" &&
-      !p.label &&
-      !p.card &&
-      !p.area &&
-      !p.readout &&
-      !p.windRose &&
-      !p.pie &&
-      p.value == null &&
-      p.band == null &&
-      !routes.some((a) => a.from === i || a.to === i)
-    );
-  });
-  const next = {...m, routes};
-  return unused.length
-    ? removeMapItems(
-        next,
-        unused.map((i) => "pin:" + i),
-      )
-    : next;
+  return m.routes?.[index] ? removeMapItems(m, [], index) : m;
 }
 /** Apply one gesture atomically. A failed inverse for one member must not
  * distort the rest of a selection. Moving a shared pin updates every branch. */
@@ -110,7 +85,10 @@ export function moveSites<T extends MapObject>(m: T, selection: RouteSelection, 
  * at a globe rim. Recover the leg by projecting the individual arcs, never
  * by connecting the ends of two visible pieces across the page. */
 export function nearestRoute(m: MapObject, r: MapRoute, q: Point) {
-  const sites = routeMode(m, r) === "greatCircle" && r.via?.length ? routeSites(m, r) : undefined;
+  // A single great circle still has many renderer samples. Every one
+  // of those intervals belongs to geographic leg 0.
+  const geodesic = routeMode(m, r) === "greatCircle";
+  const sites = geodesic && r.via?.length ? routeSites(m, r) : undefined;
   let best: {leg: number; point: Point; distance: number; fraction: number} | undefined;
   const inspect = (view: MapObject, route: MapRoute, leg?: number) => {
     const g = routePath(view, route);
@@ -127,7 +105,7 @@ export function nearestRoute(m: MapObject, r: MapRoute, q: Point) {
       const pins = [sites[i], sites[i + 1]].map(routeAnchor);
       inspect({...m, pins}, {from: 0, to: 1, mode: "greatCircle"}, i);
     }
-  } else inspect(m, r);
+  } else inspect(m, r, geodesic ? 0 : undefined);
   return best;
 }
 export function insertSite(m: MapObject, r: MapRoute, q: Point, corner = false) {

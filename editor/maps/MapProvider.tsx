@@ -5,11 +5,16 @@ import type { MapMark } from './map-preview'
 import type { Path, Update } from '../model'
 
 const Studio = lazy(() => import('./MapStudio'))
-type Session = { initial: MapMark; apply: (map: MapMark | FigureGroupMark) => void; creating?: boolean }
+type Session = {
+  initial: MapMark
+  apply: (map: MapMark | FigureGroupMark) => void
+  creating?: boolean
+  initialTool?: 'track'
+}
 type MapActions = {
-  edit: (map: MapMark, path: Path, update: Update) => void
+  edit: (map: MapMark, path: Path, update: Update, initialTool?: 'track') => void
   legend: (map: MapMark) => void
-  start: (kind: MapMark['type']) => void
+  start: (kind: MapMark['type'], initialTool?: 'track') => void
 }
 const MapContext = createContext<MapActions | undefined>(undefined)
 export const useMaps = () => useContext(MapContext)!
@@ -31,12 +36,30 @@ export function MapProvider({
     <MapContext.Provider
       value={{
         legend,
-        edit: (initial, path, update) => set({ initial, apply: (map) => update([[path, map]]) }),
-        start: (kind) => {
+        edit: (initial, path, update, initialTool) =>
+          set({ initial, initialTool, apply: (map) => update([[path, map]]) }),
+        start: (kind, initialTool) => {
           const initial = create(kind)
           if (initial)
             set({
-              initial: initial.type === 'koreaMap' ? composeKorea(initial) : initial,
+              initialTool,
+              initial:
+                initial.type === 'koreaMap'
+                  ? composeKorea(
+                      initialTool === 'track'
+                        ? {
+                            ...initial,
+                            name: '교통 노선도',
+                            level: 'city',
+                            strokeWidth: 0.4,
+                            stroke: '#606060',
+                            detail: 0.21,
+                            islandMinKm2: 3.5,
+                            provinceLines: { stroke: '#222222', strokeWidth: 0.81, dash: [3, 1, 0.8, 1] },
+                          }
+                        : initial,
+                    )
+                  : initial,
               apply: add,
               creating: true,
             })

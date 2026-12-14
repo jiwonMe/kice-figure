@@ -3,7 +3,7 @@ import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 import type {MapObject} from "../map-places.js";
 import {pinLocation, pinProjector} from "../pin-coordinates.js";
 import {maxWaypoints, type MapRoute, type MapPin, type RouteWaypoint} from "../world-types.js";
-import {inSheet, pair} from "./path.js";
+import {inSheet, pair, visibleSite} from "./path.js";
 
 export type RoutePoint = Point & {pin?: number; corner?: boolean};
 export type RouteStyle = Omit<MapRoute, "from" | "to" | "via">;
@@ -34,7 +34,7 @@ export function snapSite(m: MapObject, q: Point, radius: number, origin?: Point,
   for (const [pin, p] of m.pins.entries()) {
     const [x, y] = project(pair(p));
     const d = gap(pos, {x, y});
-    if (d <= radius && inSheet(m, {x, y})) {
+    if (d <= radius && visibleSite(m, p, {x, y})) {
       hit = {x, y, pin};
       radius = d;
     }
@@ -56,23 +56,38 @@ export function traceRoute(points: RoutePoint[], unit: number) {
   return result;
 }
 
+export type DraftSite = RouteWaypoint & {pin?: number};
+export function captureSite(m: MapObject, q: RoutePoint): DraftSite | undefined {
+  const p = q.pin != null ? m.pins?.[q.pin] : groundSite(m, q);
+  if (!p) return;
+  return {lon: p.lon, lat: p.lat, ...(q.corner && {corner: true}), ...(q.pin != null && {pin: q.pin})};
+}
 export function appendRoute<T extends MapObject>(m: T, points: RoutePoint[], style: RouteStyle = {}): T {
   if (points.length < 2 || points.length > maxWaypoints + 2) return m;
+  const draft: DraftSite[] = [];
+  for (const p of points) {
+    const q = captureSite(m, p);
+    if (!q) return m;
+    draft.push(q);
+  }
+  return appendSites(m, draft, style);
+}
+/** A draft stays in degrees so panning the map during drawing never
+ * reinterprets the sites that were placed before the view changed. */
+export function appendSites<T extends MapObject>(m: T, points: DraftSite[], style: RouteStyle = {}): T {
+  if (points.length < 2 || points.length > maxWaypoints + 2) return m;
   const pins = [...(m.pins ?? [])];
-  const endpoint = (q: RoutePoint) => {
-    if (q.pin != null) return m.pins?.[q.pin] ? q.pin : undefined;
-    const p = groundSite(m, q);
-    if (p) return pins.push(routeAnchor(p)) - 1;
+  const endpoint = (q: DraftSite) => {
+    if (q.pin != null) {
+      const p = m.pins?.[q.pin];
+      return p && p.lon === q.lon && p.lat === q.lat ? q.pin : undefined;
+    }
+    return pins.push(routeAnchor(q)) - 1;
   };
   const from = endpoint(points[0]),
     to = endpoint(points.at(-1)!);
   if (from == null || to == null || from === to) return m;
-  const via: RouteWaypoint[] = [];
-  for (const q of points.slice(1, -1)) {
-    const p = groundSite(m, q);
-    if (!p) return m;
-    via.push(q.corner ? {...p, corner: true} : p);
-  }
+  const via: RouteWaypoint[] = points.slice(1, -1).map(({lon, lat, corner}) => ({lon, lat, ...(corner && {corner})}));
   const sites = [pins[from], ...via, pins[to]];
   if (sites.some((p, i) => i > 0 && p.lon === sites[i - 1].lon && p.lat === sites[i - 1].lat)) return m;
   const route: MapRoute = {mode: "curve", ...style, from, to, ...(via.length && {via})};
