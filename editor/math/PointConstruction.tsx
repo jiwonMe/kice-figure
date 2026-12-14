@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { PointPanelHeader } from './PointPanelHeader'
 import { Popover } from 'radix-ui'
+import { RelationIcon } from './relations/RelationIcon'
 import { CoordinateLinker } from './CoordinateLinker'
 import { ArrowRightLeft, Check, ChevronDown, DraftingCompass, Link2, X } from 'lucide-react'
 import { type Tool, tools } from '../../src/math/construction'
@@ -28,6 +29,7 @@ type Props = ConstructionProps & {
   align: 'start' | 'end' | 'center'
   compact: boolean
   startLink?: () => void
+  startRules?: () => void
   linking: boolean
   open: boolean
   expand: (value: boolean) => void
@@ -99,7 +101,18 @@ export function PointConstruction(props: Props) {
   )
 }
 
-function ConstructionForm({ selected, source, mark, output, labels, apply, preview, expand, startLink }: Props) {
+function ConstructionForm({
+  selected,
+  source,
+  mark,
+  output,
+  labels,
+  apply,
+  preview,
+  expand,
+  startLink,
+  startRules,
+}: Props) {
   const [ids, reorder] = useState(selected)
   const options = pointTools(ids.length)
   const [tool, choose] = useState<Tool>(options[0])
@@ -145,6 +158,17 @@ function ConstructionForm({ selected, source, mark, output, labels, apply, previ
     >
       <PointPanelHeader>
         <strong>선택한 점으로 작도</strong>
+        {startRules && (
+          <button
+            type="button"
+            className="mc-rel-switch"
+            aria-label="작도 조건"
+            title="작도 조건"
+            onClick={startRules}
+          >
+            <RelationIcon />
+          </button>
+        )}
         {startLink && (
           <button type="button" className="mc-link-switch" onClick={startLink}>
             <Link2 aria-hidden />

@@ -89,13 +89,17 @@ export function relations(s: Source): Relation[] {
   return plan;
 }
 
-export function describeRelation({kind, ids, value}: Relation) {
+export function describeRelation({kind, ids, value, row}: Relation) {
   const angle = (i: number) => "∠" + ids.slice(i, i + 3).join("");
   if (kind === "FixedAngle") return angle(0) + " = " + Number(((value * 180) / Math.PI).toFixed(4)) + "°";
   if (kind === "EqualAngle") return angle(0) + " = " + angle(3);
   const a = ids[0] + ids[1],
     b = ids[2] + ids[3];
-  if (kind === "RatioLength") return a + " / " + b + " = " + Number(value.toPrecision(6));
+  if (kind === "RatioLength") {
+    const {n, m, r} = row.fields;
+    const pair = r === undefined && n && m ? n + " ∶ " + m : Number(value.toPrecision(6)) + " ∶ 1";
+    return a + " ∶ " + b + " = " + pair;
+  }
   return a + {EqualLength: " = ", ParallelConstraint: " ∥ ", PerpendicularConstraint: " ⟂ "}[kind] + b;
 }
 

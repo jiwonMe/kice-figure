@@ -2,6 +2,7 @@ import { fillOffsets } from '../../src/math/fill-handles'
 import { pointStack } from '../../src/math/motion/stack'
 import { automaticPoints, type ControlDisplay } from '../../src/math/motion/visibility'
 import { radialControl } from '../../src/math/lighting'
+import { RelationGuides } from './relations/RelationGuides'
 import { MathStyleGrips } from './MathStyleGrips'
 import { memo, useId, useMemo, Fragment } from 'react'
 import { type Source } from '../../src/math/source'
@@ -261,6 +262,7 @@ export function MathGizmos({
           </g>
         )
       })}
+      {!picking && tool === 'select' && <RelationGuides view={o} basis={basis} z={z} selected={selected} />}
       {!picking && trace && tool === 'select' && (
         <PointTrace
           source={s}

@@ -13,8 +13,9 @@ export function useMathProposal(
   mark: MathDiagramMark,
   edit: Edit | undefined,
   preview: (value?: Output) => void,
-  message: string,
+  message: string | ((error: unknown) => string),
   arrange = false,
+  allowMargin = false,
 ) {
   const [trial, record] = useState<Trial>()
   const same = edit?.dsl === mark.dsl
@@ -32,8 +33,16 @@ export function useMathProposal(
         preview(result)
       },
       fail: (err) => {
-        const clipped = arrange && possiblyClipped(err)
-        record({ edit, clipped, problem: clipped ? '도판 여백을 늘려 작도를 확인할 수 있습니다.' : message })
+        const clipped = (arrange || allowMargin) && possiblyClipped(err)
+        record({
+          edit,
+          clipped,
+          problem: clipped
+            ? '도판 여백을 늘려 작도를 확인할 수 있습니다.'
+            : typeof message === 'function'
+              ? message(err)
+              : message,
+        })
       },
     }),
     arrange ? 100 : 0,

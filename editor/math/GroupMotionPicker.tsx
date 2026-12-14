@@ -8,6 +8,7 @@ import type { Source } from '../../src/math/source'
 import type { DriveChoices } from './MathProvider'
 import type { Output } from './math-runtime'
 import { useMotionPosition } from './motion-position'
+import { RelationAction, RelationIcon, useRelations } from './relations/RelationAction'
 import { PointConstruction, type ConstructionProps } from './PointConstruction'
 import { dimension, DriveOptions, type InspectDrive } from './DriveOptions'
 import {
@@ -57,7 +58,13 @@ export function GroupMotionPicker({
   const adjustable = selected.some((id) => motions.get(id)!.drives.length > 1 || drivers.has(id))
   const canLink = linkableAxes(source, selected).length > 0
   const [linking, connect] = useState(false)
-  const span = (adjustable ? 178 : 158) + (canLink ? 32 : 0)
+  const rules = useRelations(source, selected)
+  const editRules = () => {
+    showPanel(false)
+    expand(false)
+    rules.set(true)
+  }
+  const span = rules.width + (adjustable ? 178 : 158) + (canLink ? 32 : 0)
   const showPanel = (value: boolean) => {
     if (!value) connect(false)
     if (adjustable) create(value)
@@ -79,7 +86,8 @@ export function GroupMotionPicker({
     output,
     z,
     span,
-    adjustable ? 'compact' : 'construct',
+    rules.opened ? 'relations' : adjustable ? 'compact' : 'construct',
+    rules.opened ? 0 : rules.width + (canLink ? 32 : 0),
   )
   if (!place) return null
   const { left, top } = place
@@ -173,6 +181,12 @@ export function GroupMotionPicker({
               )
             })}
             <DropdownMenuSeparator />
+            {rules.visible && (
+              <DropdownMenuItem onSelect={editRules}>
+                <RelationIcon />
+                작도 조건
+              </DropdownMenuItem>
+            )}
             {canLink && (
               <DropdownMenuItem onSelect={startLink}>
                 <Link2 aria-hidden />
@@ -209,6 +223,7 @@ export function GroupMotionPicker({
         open={adjustable ? drawing : open}
         expand={showPanel}
         startLink={canLink ? startLink : undefined}
+        startRules={rules.visible ? editRules : undefined}
         linking={canLink && linking}
         apply={(edit) => {
           if (linking) reset(selected)
@@ -226,6 +241,21 @@ export function GroupMotionPicker({
           <ListPlus />
         </button>
       )}
+      <RelationAction
+        offset={place.offset}
+        output={output}
+        state={rules}
+        ids={selected}
+        source={source}
+        mark={construction.mark}
+        side={place.side}
+        align={place.align}
+        preview={construction.preview}
+        apply={(dsl, ids) => {
+          reset(ids)
+          construction.apply({ dsl, ids: selected })
+        }}
+      />
     </div>
   )
 }

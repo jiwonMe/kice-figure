@@ -29,6 +29,7 @@ import { readSource, type Declaration, type Source } from '../../src/math/source
 import type { MathDiagramMark } from '../../src/math/types'
 import { useMotionPosition } from './motion-position'
 import { controlValues } from '../../src/math/motion/control-values'
+import { RelationAction, RelationIcon, useRelations } from './relations/RelationAction'
 import { PointScrub, scrubWidth } from './PointScrub'
 import { PointCoordinates, type InputMode } from './PointCoordinates'
 import type { Output } from './math-runtime'
@@ -92,6 +93,7 @@ export function MotionPicker({
   rename,
   direct,
 }: Props) {
+  const rules = useRelations(source, [m.id])
   const [mode, setMode] = useState<InputMode>()
   const [fieldIndex, setIndex] = useState(0)
   const position = (next?: InputMode, index = 0) => {
@@ -151,12 +153,20 @@ export function MotionPicker({
   const width = scrubWidth(fields.length)
   const caption = width && local ? local[0] : (readout ?? compact)
   const nameWidth = Math.min(
-    258 - width,
+    258 - width - rules.width,
     (current || instant ? Math.min(195, Math.max(96, (width && local ? 53 : 84) + caption.length * 10)) : 106) +
       (stacked ? 25 : 0),
   )
-  const span = nameWidth + width + (editable ? 28 : 0)
-  const { bar, placement } = useMotionPosition(p, source, output, z, span)
+  const span = nameWidth + width + rules.width + (editable ? 28 : 0)
+  const { bar, placement } = useMotionPosition(
+    p,
+    source,
+    output,
+    z,
+    span,
+    rules.opened ? 'relation' : 'values',
+    rules.opened ? 0 : rules.width,
+  )
   if (!p || !placement) return null
   const { left, top } = placement
   return (
@@ -338,6 +348,12 @@ export function MotionPicker({
               apply(dsl)
             }}
           />
+          {rules.visible && (
+            <DropdownMenuItem onSelect={() => rules.set(true)}>
+              <RelationIcon />
+              작도 조건
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem onSelect={more}>
             <ListPlus />
             여러 점 선택
@@ -398,6 +414,21 @@ export function MotionPicker({
           apply={apply}
         />
       )}
+      <RelationAction
+        offset={placement.offset}
+        output={output}
+        state={rules}
+        ids={[m.id]}
+        source={source}
+        mark={mark}
+        side={placement.side}
+        align={placement.align}
+        preview={preview}
+        apply={(dsl, ids) => {
+          reset(ids)
+          apply(dsl)
+        }}
+      />
     </div>
   )
 }

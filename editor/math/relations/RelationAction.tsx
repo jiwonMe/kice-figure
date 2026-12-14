@@ -1,0 +1,130 @@
+import { useMemo, useState } from 'react'
+import { Popover } from 'radix-ui'
+import { Plus, X } from 'lucide-react'
+import { availableRelations } from '../../../src/math/relations/edit'
+import { describeRelation, relations } from '../../../src/math/relations/spec'
+import type { Source } from '../../../src/math/source'
+import type { MathDiagramMark } from '../../../src/math/types'
+import { PointPanelHeader } from '../PointPanelHeader'
+import type { Output } from '../math-runtime'
+import { RelationForm } from './RelationForm'
+import { RelationIcon } from './RelationIcon'
+import './relations.css'
+
+export { RelationIcon }
+
+export function useRelations(source: Source, ids: string[]) {
+  const [opened, set] = useState(false)
+  const existing = useMemo(
+    () => relations(source).filter((r) => ids.every((k) => r.ids.includes(k))),
+    [source, ids.join(',')],
+  )
+  const allow = availableRelations(ids.length).length > 0
+  const visible = !!existing.length || allow
+  return {
+    visible,
+    allow,
+    existing,
+    opened: visible && opened,
+    set,
+    width: !visible ? 0 : ids.length === 1 ? 28 : 56,
+  }
+}
+
+export type RelationProps = {
+  state: ReturnType<typeof useRelations>
+  ids: string[]
+  source: Source
+  output: Output
+  mark: MathDiagramMark
+  offset: number
+  side: 'top' | 'bottom' | 'left' | 'right'
+  align: 'start' | 'center' | 'end'
+  preview: (draft?: Output) => void
+  apply: (dsl: string, ids: string[]) => void
+}
+
+export function RelationAction(props: RelationProps) {
+  const { state, ids } = props
+  const caption = ids.length === 1 ? ids[0] + ' 작도 조건' : '점 ' + ids.length + '개 작도 조건'
+  if (!state.visible) return null
+  return (
+    <Popover.Root open={state.opened} onOpenChange={state.set}>
+      <Popover.Trigger asChild>
+        <button
+          type="button"
+          data-slot="point-relations"
+          className="mc-rel-trigger"
+          style={{ width: state.width }}
+          aria-label={caption}
+          title={
+            state.existing.length
+              ? state.existing.map(describeRelation).join(' · ') + ' · 조건 편집'
+              : '작도 조건 · 길이와 각도 유지'
+          }
+        >
+          <RelationIcon kind={state.existing[0]?.kind} />
+          {ids.length > 1 && '조건'}
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          className="mc-position-panel mc-construct-panel mc-rel-panel"
+          aria-label={caption}
+          side={props.side}
+          align={props.align}
+          sideOffset={props.offset}
+          collisionPadding={10}
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerMove={(e) => e.stopPropagation()}
+          onDoubleClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.stopPropagation()}
+          onEscapeKeyDown={(e) => {
+            e.preventDefault()
+            state.set(false)
+          }}
+          onCloseAutoFocus={(e) => e.preventDefault()}
+        >
+          <RelationPanel key={ids.join(',')} {...props} />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  )
+}
+
+function RelationPanel(props: RelationProps) {
+  const { state } = props
+  const [id, choose] = useState<string | undefined>(state.existing[0]?.row.id)
+  const current = state.existing.find((r) => r.row.id === id)
+  return (
+    <>
+      <PointPanelHeader>
+        <strong>작도 조건</strong>
+        {state.allow && state.existing.length > 0 && (
+          <button
+            type="button"
+            aria-label="다른 조건 추가"
+            title="다른 조건 추가"
+            onClick={() => choose(undefined)}
+          >
+            <Plus />
+          </button>
+        )}
+        <button type="button" aria-label="조건 편집 닫기" title="닫기 (Esc)" onClick={() => state.set(false)}>
+          <X />
+        </button>
+      </PointPanelHeader>
+      {!!state.existing.length && (
+        <div className="mc-rel-list" role="group" aria-label="적용한 조건">
+          {state.existing.map((r) => (
+            <button key={r.row.id} type="button" aria-pressed={r === current} onClick={() => choose(r.row.id)}>
+              <RelationIcon kind={r.kind} />
+              {describeRelation(r)}
+            </button>
+          ))}
+        </div>
+      )}
+      <RelationForm key={current?.row.id ?? 'new'} {...props} current={current} />
+    </>
+  )
+}

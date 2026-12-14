@@ -11,7 +11,8 @@ import {controlValues, writeControlValues} from "../../src/math/motion/control-v
 import {studyPoint} from "../../src/math/motion/study.js";
 import {solveMotion} from "../../src/math/motion/solve.js";
 import {solvedSource} from "../../src/math/relations/solve.js";
-import {relations} from "../../src/math/relations/spec.js";
+import {addRelation, availableRelations, expandSelection, removeRelation} from "../../src/math/relations/edit.js";
+import {relations, describeRelation} from "../../src/math/relations/spec.js";
 import type {MathDiagramMark, Vec} from "../../src/math/types.js";
 
 const input = readFileSync("test/math/fixtures/relations.kicedraw", "utf8");
@@ -153,4 +154,61 @@ test("intersect a constrained segment with a circle using the path's own paramet
   close(length(A, B), length(A, P));
   const outside = path.replace("Point(4, 0)", "Point(8, 0)");
   assert.throws(() => solvedSource(outside), /조건/);
+});
+
+test("insert, change and release equations without changing annotation order, other rows or comments", () => {
+  const clean = input.replace("---constraints---\n" + original + "\n", "");
+  const ids = ["A", "B", "C", "D"];
+  const {dsl, item} = addRelation(readSource(clean), {kind: "EqualLength", ids});
+  assert.equal(item.row.id, "rule");
+  assert.equal(item.target, "D");
+  assert.equal(dsl, input.replace("eq:", "rule:"));
+  const s = readSource(dsl.replace(original.slice(4), original.slice(4) + " # keep"));
+  const next = addRelation(s, {kind: "ParallelConstraint", ids});
+  assert.equal(next.item.row.id, "rule2");
+  const changed = addRelation(readSource(next.dsl), {kind: "RatioLength", ids, ratio: [3, 2]}, "rule");
+  assert.match(changed.dsl, /rule: RatioLength\(A, B, C, D, n=3, m=2\) # keep\nrule2: ParallelConstraint/);
+  assert.equal(describeRelation(changed.item), "AB ∶ CD = 3 ∶ 2");
+  const result = points(changed.dsl);
+  close(result.D.x, 8 / 3);
+  close(result.D.y, 3);
+  const once = removeRelation(readSource(changed.dsl), "rule2");
+  assert.match(once, /---constraints---\nrule:/);
+  assert.equal(removeRelation(readSource(once), "rule"), clean);
+  const noAnnotations = readSource("A: FreePoint(0,0)\nB: FreePoint(2,0)\nC: FreePoint(2,2)");
+  const q = addRelation(noAnnotations, {kind: "FixedAngle", ids: ["A", "B", "C"], degrees: 30});
+  assert.match(q.dsl, /---constraints---\nrule: FixedAngle\(A, B, C, deg=30\)$/);
+  assert.equal(removeRelation(readSource(q.dsl), "rule"), noAnnotations.lines.join("\n"));
+});
+test("create shared-vertex conditions from three picks and two angles from six picks", () => {
+  const clean = readSource(input.replace(original, ""));
+  const ids = ["B", "A", "C"];
+  assert.deepEqual(availableRelations(2), []);
+  assert.deepEqual(availableRelations(6), ["EqualAngle"]);
+  assert.deepEqual(expandSelection("FixedAngle", ids), ids);
+  const width = addRelation(clean, {kind: "EqualLength", ids});
+  assert.deepEqual(width.item.ids, ["A", "B", "A", "C"]);
+  assert.deepEqual(points(width.dsl).C, {x: 0, y: 4});
+  const ratio = addRelation(clean, {kind: "RatioLength", ids, ratio: [0.5, 1]});
+  assert.match(ratio.dsl, /r=0\.5\)/);
+  assert.deepEqual(points(ratio.dsl).C, {x: 0, y: 8});
+  const angles = addRelation(clean, {kind: "EqualAngle", ids: ["A", "B", "C", "B", "C", "D"]});
+  assert.equal(describeRelation(angles.item), "∠ABC = ∠BCD");
+  const {A, B, C, D} = points(angles.dsl);
+  close(angle(A, B, C), angle(B, C, D));
+});
+test("reject duplicates, invalid point ids and degenerate selections before producing an editable row", () => {
+  const s = readSource(input);
+  const ids = ["A", "B", "C", "D"];
+  assert.throws(() => addRelation(s, {kind: "ParallelConstraint", ids: ids.slice(1)}), /순서/);
+  assert.throws(() => addRelation(s, {kind: "EqualLength", ids}), /같은 조건/);
+  assert.throws(() => addRelation(s, {kind: "EqualLength", ids}, "AB"), /변경할/);
+  assert.throws(() => removeRelation(s, "A"), /해제할/);
+  assert.throws(() => addRelation(s, {kind: "RatioLength", ids, ratio: [0, 1]}), /양수/);
+  assert.throws(() => addRelation(s, {kind: "FixedAngle", ids: ids.slice(0, 3), degrees: 200}), /180/);
+  assert.throws(() => addRelation(s, {kind: "EqualLength", ids: ["A", "A", "C", "D"]}), /서로 다른 점/);
+  assert.throws(() => addRelation(s, {kind: "EqualLength", ids: ["A", "B", "C", "CD"]}), /점 CD/);
+  assert.throws(() => addRelation(s, {kind: "EqualLength", ids: ["A", "B", "C", "D)\nE: FreePoint(3,2"]}), /선언/);
+  assert.throws(() => addRelation(s, {kind: "FixedAngle", ids: ["A", "B", "B"], degrees: 90}), /서로 다른 세 점/);
+  assert.equal(s.lines.join("\n"), input);
 });

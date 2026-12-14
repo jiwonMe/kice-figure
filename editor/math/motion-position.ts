@@ -29,7 +29,7 @@ function pathSamples(ins: MathInspection, z: number) {
   return points
 }
 
-type Panel = 'values' | 'construct' | 'compact'
+type Panel = 'values' | 'construct' | 'compact' | 'relation' | 'relations'
 type View = {
   w: number
   h: number
@@ -38,6 +38,7 @@ type View = {
   right: number
   bottom: number
   avoid: Sample[]
+  window: Pick<DOMRect, 'left' | 'right' | 'top' | 'bottom'>
 }
 
 /** The board can be panned independently of its clipped viewport.
@@ -49,6 +50,7 @@ export function useMotionPosition(
   z: number,
   span: number,
   panel: Panel = 'values',
+  trailing = 0,
 ) {
   const bar = useRef<HTMLDivElement>(null)
   const [view, setView] = useState<View>()
@@ -78,6 +80,12 @@ export function useMotionPosition(
         right: Math.min(innerWidth, clip.right) - origin.left - 8,
         top: Math.max(0, clip.top) - origin.top + 8,
         bottom: Math.min(innerHeight, clip.bottom) - origin.top - 8,
+        window: {
+          left: 12 - origin.left,
+          right: innerWidth - 12 - origin.left,
+          top: 12 - origin.top,
+          bottom: innerHeight - 12 - origin.top,
+        },
         avoid,
       })
     }
@@ -95,8 +103,11 @@ export function useMotionPosition(
   const x = p?.x,
     y = p?.y
   const placement = useMemo(
-    () => (x == null || y == null ? undefined : motionPosition({ x, y }, source, output, z, span, view, panel)),
-    [x, y, source, output, z, span, view, panel],
+    () =>
+      x == null || y == null
+        ? undefined
+        : motionPosition({ x, y }, source, output, z, span, view, panel, trailing),
+    [x, y, source, output, z, span, view, panel, trailing],
   )
   return { bar, placement }
 }
@@ -112,6 +123,7 @@ function motionPosition(
   preferredSpan: number,
   view: View | undefined,
   panel: Panel,
+  trailing: number,
 ) {
   const span = view?.w || preferredSpan
   const ins = output.inspection
@@ -203,21 +215,43 @@ function motionPosition(
   // the side with room to see both the original and the proposed geometry.
   const preferred = best.top + h / 2 < y ? 'top' : 'bottom'
   const main = panel === 'construct'
-  const accessory = h > 30 ? 36 : 28
-  const buttonWidth = main ? span - accessory : accessory
-  const trigger = best.left + (main ? 0 : span - accessory)
+  const relations = panel === 'relation' || panel === 'relations'
+  const accessory = relations ? (panel === 'relation' ? 28 : 56) : h > 30 ? 36 : 28
+  const buttonWidth = main ? span - accessory - trailing : accessory
+  const trigger = best.left + (main ? 0 : span - accessory - trailing)
   const pw = panel === 'values' ? 258 : 268
   const narrow = view && view.right - view.left < 500
-  const ph = panel === 'values' ? (h > 30 ? 259 : 210) : narrow ? 352 : h > 30 ? 426 : 372
+  const ph = relations
+    ? narrow
+      ? 301
+      : h > 30
+        ? 354
+        : 304
+    : panel === 'values'
+      ? h > 30
+        ? 259
+        : 210
+      : narrow
+        ? 352
+        : h > 30
+          ? 426
+          : 372
+  // Conditions are edited in a portal. It can extend over a sidebar to
+  // keep the opposite endpoint and the proposed drawing in view.
+  const bounds = view && (relations ? { ...view, ...view.window } : view)
   const options = (['top', 'bottom', 'left', 'right'] as const).flatMap((side) => {
     const vertical = side === 'top' || side === 'bottom'
     // Popper can slide on the cross axis. There is no usable horizontal
     // side when even the larger gap cannot fit the panel.
-    if (!vertical && view && (side === 'left' ? best.left - view.left : view.right - best.left - span) < pw + 7)
+    if (
+      !vertical &&
+      bounds &&
+      (side === 'left' ? best.left - bounds.left : bounds.right - best.left - span) < pw + 7
+    )
       return []
     const padding = vertical ? 0 : side === 'left' ? trigger - best.left : best.left + span - trigger - buttonWidth
     return (['center', 'start', 'end'] as const).flatMap((align, i) =>
-      [7, 43, 79, 115, 151].map((gap) => {
+      (relations ? [7, 43, 79, 115, 151, 187, 223, 259] : [7, 43, 79, 115, 151]).map((gap) => {
         const lx = vertical
           ? trigger + [(buttonWidth - pw) / 2, 0, buttonWidth - pw][i]
           : side === 'left'
@@ -226,20 +260,20 @@ function motionPosition(
         const ty = vertical
           ? best.top + (side === 'top' ? -ph - gap : h + gap)
           : best.top + [(h - ph) / 2, 0, h - ph][i]
-        const left = view && vertical ? clamp(lx, view.left, view.right - pw) : lx
-        const top = view && !vertical ? clamp(ty, view.top, view.bottom - ph) : ty
-        const over = view
-          ? Math.max(0, view.left - left, left + pw - view.right, view.top - top, top + ph - view.bottom)
+        const left = bounds && vertical ? clamp(lx, bounds.left, bounds.right - pw) : lx
+        const top = bounds && !vertical ? clamp(ty, bounds.top, bounds.bottom - ph) : ty
+        const over = bounds
+          ? Math.max(0, bounds.left - left, left + pw - bounds.right, bounds.top - top, top + ph - bounds.bottom)
           : 0
         const overlaps = (q: Sample) => left < q.x + q.w && left + pw > q.x && top < q.y + q.h && top + ph > q.y
         const near = overlaps({ x: x - 20, y: y - 20, w: 40, h: 40 })
         const cost =
           overlap(left, top, pw, ph) +
-          over * 5000 +
+          over * (relations ? 70000 : 5000) +
           gap * 45 +
           (near ? 1e6 : 0) +
           points.filter(overlaps).length * 45000 +
-          (view?.avoid.filter(overlaps).length ?? 0) * 900 +
+          (bounds?.avoid.filter(overlaps).length ?? 0) * 900 +
           (side === preferred ? 0 : 100) +
           i * 16
         return { side, align, cost, offset: gap + padding }
