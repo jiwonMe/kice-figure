@@ -363,6 +363,17 @@ export function ComboControls(props: ScienceProps<Chart>) {
         {optional(['grid'], '격자 기준', m.right ? axisNames : { left: '왼쪽 축' })}
         {m.grid && (
           <>
+            <Toggle
+              label="보조 눈금에도 격자"
+              checked={!!m.gridMinor && (m[m.grid]?.subdivisions ?? 1) > 1}
+              onChange={(v) => {
+                const side = m.grid!
+                const axis = m[side]
+                if (v && axis && (axis.subdivisions ?? 1) < 2)
+                  change({ ...m, gridMinor: true, [side]: { ...axis, subdivisions: 2 } })
+                else set(['gridMinor'], v)
+              }}
+            />
             {num(['gridEvery'], '격자 간격 (칸)', 1, 1, 512, 1)}
             {num(['gridWidth'], '격자 두께', sw * 0.7, 0, 10, 0.05)}
             <Toggle

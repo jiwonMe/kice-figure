@@ -49,6 +49,7 @@ export const offsetLabel = object(
     circle: positive,
     leader: flag,
     leaderPath: {enum:["xFirst","yFirst"]},
+    knockout: flag,
     haloWidth: {...number, minimum: 0},
   },
   ["text"],

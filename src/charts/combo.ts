@@ -28,11 +28,11 @@ export function comboChart(m: Chart) {
   if (m.grid) {
     const axis = axes[m.grid];
     if (!axis) throw Error("격자선이 참조하는 축을 추가하세요.");
-    let major = 0;
+    let position = 0;
     for (const t of axis.ticks)
       if (
-        t.major &&
-        major++ % (m.gridEvery ?? 1) === 0 &&
+        (m.gridMinor || t.major) &&
+        position++ % (m.gridEvery ?? 1) === 0 &&
         t.y < -0.001 &&
         t.y > -h + 0.001 &&
         (l.zeroY === undefined || Math.abs(t.y - l.zeroY) > 0.001)

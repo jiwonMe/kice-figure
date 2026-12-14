@@ -19218,6 +19218,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -19437,6 +19440,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -19538,6 +19544,9 @@
                             "xFirst",
                             "yFirst"
                           ]
+                        },
+                        "knockout": {
+                          "type": "boolean"
                         },
                         "haloWidth": {
                           "type": "number",
@@ -19813,6 +19822,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -19943,6 +19955,9 @@
                 "yFirst"
               ]
             },
+            "knockout": {
+              "type": "boolean"
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -20031,6 +20046,9 @@
                 "yFirst"
               ]
             },
+            "knockout": {
+              "type": "boolean"
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -20118,6 +20136,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -20614,6 +20635,9 @@
                 "yFirst"
               ]
             },
+            "knockout": {
+              "type": "boolean"
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -20701,6 +20725,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -20821,6 +20848,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -20966,6 +20996,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -21543,6 +21576,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -21655,6 +21691,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -22292,6 +22331,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -22611,6 +22653,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -22767,6 +22812,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -22854,6 +22902,9 @@
                     "xFirst",
                     "yFirst"
                   ]
+                },
+                "knockout": {
+                  "type": "boolean"
                 },
                 "haloWidth": {
                   "type": "number",
@@ -23430,6 +23481,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -23581,6 +23635,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -23723,6 +23780,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -23835,6 +23895,9 @@
             "center"
           ],
           "description": "0 기준선. center는 생략선 없는 좌우 축에서 음수와 양수를 대칭 배치한다."
+        },
+        "gridMinor": {
+          "type": "boolean"
         },
         "gridEvery": {
           "type": "integer",
@@ -24025,6 +24088,9 @@
                 "yFirst"
               ]
             },
+            "knockout": {
+              "type": "boolean"
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -24112,6 +24178,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -25835,6 +25904,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -25922,6 +25994,9 @@
                     "xFirst",
                     "yFirst"
                   ]
+                },
+                "knockout": {
+                  "type": "boolean"
                 },
                 "haloWidth": {
                   "type": "number",
@@ -26094,6 +26169,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -26181,6 +26259,9 @@
                     "xFirst",
                     "yFirst"
                   ]
+                },
+                "knockout": {
+                  "type": "boolean"
                 },
                 "haloWidth": {
                   "type": "number",
@@ -26328,6 +26409,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -26466,6 +26550,9 @@
                     "xFirst",
                     "yFirst"
                   ]
+                },
+                "knockout": {
+                  "type": "boolean"
                 },
                 "haloWidth": {
                   "type": "number",
@@ -26606,6 +26693,9 @@
                 "yFirst"
               ]
             },
+            "knockout": {
+              "type": "boolean"
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -26693,6 +26783,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -27501,6 +27594,9 @@
                   "yFirst"
                 ]
               },
+              "knockout": {
+                "type": "boolean"
+              },
               "haloWidth": {
                 "type": "number",
                 "minimum": 0
@@ -27655,6 +27751,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -27811,6 +27910,9 @@
                     "xFirst",
                     "yFirst"
                   ]
+                },
+                "knockout": {
+                  "type": "boolean"
                 },
                 "haloWidth": {
                   "type": "number",
@@ -28551,6 +28653,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -28652,6 +28757,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -29135,6 +29243,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -29658,6 +29769,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -29745,6 +29859,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -29860,6 +29977,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -30026,6 +30146,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -30216,6 +30339,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -30383,6 +30509,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -30493,6 +30622,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -31339,6 +31471,9 @@
                 "yFirst"
               ]
             },
+            "knockout": {
+              "type": "boolean"
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -31851,6 +31986,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -32338,6 +32476,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -32446,6 +32587,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -32595,6 +32739,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -32683,6 +32830,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -32770,6 +32920,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -32913,6 +33066,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -33268,6 +33424,9 @@
                                         "xFirst",
                                         "yFirst"
                                       ]
+                                    },
+                                    "knockout": {
+                                      "type": "boolean"
                                     },
                                     "haloWidth": {
                                       "type": "number",
@@ -33688,6 +33847,9 @@
                                         "yFirst"
                                       ]
                                     },
+                                    "knockout": {
+                                      "type": "boolean"
+                                    },
                                     "haloWidth": {
                                       "type": "number",
                                       "minimum": 0
@@ -33775,6 +33937,9 @@
                                         "xFirst",
                                         "yFirst"
                                       ]
+                                    },
+                                    "knockout": {
+                                      "type": "boolean"
                                     },
                                     "haloWidth": {
                                       "type": "number",
@@ -33988,6 +34153,9 @@
                                         "xFirst",
                                         "yFirst"
                                       ]
+                                    },
+                                    "knockout": {
+                                      "type": "boolean"
                                     },
                                     "haloWidth": {
                                       "type": "number",
@@ -34539,6 +34707,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -34627,6 +34798,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -34714,6 +34888,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -34846,6 +35023,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -34933,6 +35113,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -35513,6 +35696,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -35910,6 +36096,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -36133,6 +36322,9 @@
                             "yFirst"
                           ]
                         },
+                        "knockout": {
+                          "type": "boolean"
+                        },
                         "haloWidth": {
                           "type": "number",
                           "minimum": 0
@@ -36253,6 +36445,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -36477,6 +36672,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -36572,6 +36770,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -36982,6 +37183,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -37069,6 +37273,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -37282,6 +37489,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -37880,6 +38090,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -37994,6 +38207,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -38408,6 +38624,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -38553,6 +38772,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -38648,6 +38870,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -39158,6 +39383,9 @@
                             "yFirst"
                           ]
                         },
+                        "knockout": {
+                          "type": "boolean"
+                        },
                         "haloWidth": {
                           "type": "number",
                           "minimum": 0
@@ -39349,6 +39577,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -39446,6 +39677,9 @@
                 "yFirst"
               ]
             },
+            "knockout": {
+              "type": "boolean"
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -39533,6 +39767,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -40034,6 +40271,9 @@
                 "yFirst"
               ]
             },
+            "knockout": {
+              "type": "boolean"
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -40461,6 +40701,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -40658,6 +40901,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -41337,6 +41583,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -41435,6 +41684,9 @@
                   "xFirst",
                   "yFirst"
                 ]
+              },
+              "knockout": {
+                "type": "boolean"
               },
               "haloWidth": {
                 "type": "number",
@@ -41918,6 +42170,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -42005,6 +42260,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -42274,6 +42532,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -42372,6 +42633,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -42514,6 +42778,9 @@
                             "xFirst",
                             "yFirst"
                           ]
+                        },
+                        "knockout": {
+                          "type": "boolean"
                         },
                         "haloWidth": {
                           "type": "number",
@@ -42936,6 +43203,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -43023,6 +43293,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -43184,6 +43457,9 @@
                             "xFirst",
                             "yFirst"
                           ]
+                        },
+                        "knockout": {
+                          "type": "boolean"
                         },
                         "haloWidth": {
                           "type": "number",
@@ -43369,6 +43645,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -43545,6 +43824,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -43632,6 +43914,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -43829,6 +44114,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -43942,6 +44230,9 @@
                     "xFirst",
                     "yFirst"
                   ]
+                },
+                "knockout": {
+                  "type": "boolean"
                 },
                 "haloWidth": {
                   "type": "number",
@@ -44539,6 +44830,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -44672,6 +44966,9 @@
                                     "xFirst",
                                     "yFirst"
                                   ]
+                                },
+                                "knockout": {
+                                  "type": "boolean"
                                 },
                                 "haloWidth": {
                                   "type": "number",
@@ -44910,6 +45207,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -45031,6 +45331,9 @@
                                 "yFirst"
                               ]
                             },
+                            "knockout": {
+                              "type": "boolean"
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -45118,6 +45421,9 @@
                                 "xFirst",
                                 "yFirst"
                               ]
+                            },
+                            "knockout": {
+                              "type": "boolean"
                             },
                             "haloWidth": {
                               "type": "number",
@@ -45233,6 +45539,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -45634,6 +45943,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -45778,6 +46090,9 @@
                                 "yFirst"
                               ]
                             },
+                            "knockout": {
+                              "type": "boolean"
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -45917,6 +46232,9 @@
                                 "yFirst"
                               ]
                             },
+                            "knockout": {
+                              "type": "boolean"
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -46012,6 +46330,9 @@
                                 "xFirst",
                                 "yFirst"
                               ]
+                            },
+                            "knockout": {
+                              "type": "boolean"
                             },
                             "haloWidth": {
                               "type": "number",
@@ -46226,6 +46547,9 @@
                                 "yFirst"
                               ]
                             },
+                            "knockout": {
+                              "type": "boolean"
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -46365,6 +46689,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -46452,6 +46779,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -46577,6 +46907,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -46692,6 +47025,9 @@
                     "xFirst",
                     "yFirst"
                   ]
+                },
+                "knockout": {
+                  "type": "boolean"
                 },
                 "haloWidth": {
                   "type": "number",
@@ -47139,6 +47475,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -47226,6 +47565,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -47322,6 +47664,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -47438,6 +47783,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -47638,6 +47986,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -48113,6 +48464,9 @@
                         "yFirst"
                       ]
                     },
+                    "knockout": {
+                      "type": "boolean"
+                    },
                     "haloWidth": {
                       "type": "number",
                       "minimum": 0
@@ -48243,6 +48597,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -48348,6 +48705,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -48472,6 +48832,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -48572,6 +48935,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -48697,6 +49063,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -48830,6 +49199,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -48941,6 +49313,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -49319,6 +49694,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -49415,6 +49793,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -49586,6 +49967,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -49682,6 +50066,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -49855,6 +50242,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -49951,6 +50341,9 @@
                             "xFirst",
                             "yFirst"
                           ]
+                        },
+                        "knockout": {
+                          "type": "boolean"
                         },
                         "haloWidth": {
                           "type": "number",
@@ -50133,6 +50526,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -50284,6 +50680,9 @@
                                 "yFirst"
                               ]
                             },
+                            "knockout": {
+                              "type": "boolean"
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -50371,6 +50770,9 @@
                                 "xFirst",
                                 "yFirst"
                               ]
+                            },
+                            "knockout": {
+                              "type": "boolean"
                             },
                             "haloWidth": {
                               "type": "number",
@@ -50506,6 +50908,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -50653,6 +51058,9 @@
                                 "yFirst"
                               ]
                             },
+                            "knockout": {
+                              "type": "boolean"
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -50747,6 +51155,9 @@
                                     "xFirst",
                                     "yFirst"
                                   ]
+                                },
+                                "knockout": {
+                                  "type": "boolean"
                                 },
                                 "haloWidth": {
                                   "type": "number",
@@ -50859,6 +51270,9 @@
                                     "xFirst",
                                     "yFirst"
                                   ]
+                                },
+                                "knockout": {
+                                  "type": "boolean"
                                 },
                                 "haloWidth": {
                                   "type": "number",
@@ -51044,6 +51458,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -51190,6 +51607,9 @@
                                 "yFirst"
                               ]
                             },
+                            "knockout": {
+                              "type": "boolean"
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -51284,6 +51704,9 @@
                                     "xFirst",
                                     "yFirst"
                                   ]
+                                },
+                                "knockout": {
+                                  "type": "boolean"
                                 },
                                 "haloWidth": {
                                   "type": "number",
@@ -51396,6 +51819,9 @@
                                     "xFirst",
                                     "yFirst"
                                   ]
+                                },
+                                "knockout": {
+                                  "type": "boolean"
                                 },
                                 "haloWidth": {
                                   "type": "number",
@@ -51579,6 +52005,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -51720,6 +52149,9 @@
                                 "yFirst"
                               ]
                             },
+                            "knockout": {
+                              "type": "boolean"
+                            },
                             "haloWidth": {
                               "type": "number",
                               "minimum": 0
@@ -51814,6 +52246,9 @@
                                     "xFirst",
                                     "yFirst"
                                   ]
+                                },
+                                "knockout": {
+                                  "type": "boolean"
                                 },
                                 "haloWidth": {
                                   "type": "number",
@@ -51926,6 +52361,9 @@
                                     "xFirst",
                                     "yFirst"
                                   ]
+                                },
+                                "knockout": {
+                                  "type": "boolean"
                                 },
                                 "haloWidth": {
                                   "type": "number",
@@ -52079,6 +52517,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -52248,6 +52689,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -53748,6 +54192,9 @@
                             "yFirst"
                           ]
                         },
+                        "knockout": {
+                          "type": "boolean"
+                        },
                         "haloWidth": {
                           "type": "number",
                           "minimum": 0
@@ -53952,6 +54399,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -54069,6 +54519,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -54257,6 +54710,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -54377,6 +54833,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -54504,6 +54963,9 @@
                             "xFirst",
                             "yFirst"
                           ]
+                        },
+                        "knockout": {
+                          "type": "boolean"
                         },
                         "haloWidth": {
                           "type": "number",
@@ -54919,6 +55381,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -55016,6 +55481,9 @@
                     "xFirst",
                     "yFirst"
                   ]
+                },
+                "knockout": {
+                  "type": "boolean"
                 },
                 "haloWidth": {
                   "type": "number",
@@ -55712,6 +56180,9 @@
                               "yFirst"
                             ]
                           },
+                          "knockout": {
+                            "type": "boolean"
+                          },
                           "haloWidth": {
                             "type": "number",
                             "minimum": 0
@@ -55804,6 +56275,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -55965,6 +56439,9 @@
                               "yFirst"
                             ]
                           },
+                          "knockout": {
+                            "type": "boolean"
+                          },
                           "haloWidth": {
                             "type": "number",
                             "minimum": 0
@@ -56057,6 +56534,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -56165,6 +56645,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -56322,6 +56805,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -56409,6 +56895,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -56509,6 +56998,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -56656,6 +57148,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -57502,6 +57997,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -58010,6 +58508,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -58147,6 +58648,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -58435,6 +58939,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -58522,6 +59029,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -59860,6 +60370,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -59977,6 +60490,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -60093,6 +60609,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -60222,6 +60741,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -60313,6 +60835,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -60419,6 +60944,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -60604,6 +61132,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -61376,6 +61907,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -61499,6 +62033,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -61586,6 +62123,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -61750,6 +62290,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -61845,6 +62388,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -62566,6 +63112,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -62735,6 +63284,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -63046,6 +63598,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -64307,6 +64862,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -64432,6 +64990,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -64531,6 +65092,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -64952,6 +65516,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -65039,6 +65606,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -65244,6 +65814,9 @@
                               "yFirst"
                             ]
                           },
+                          "knockout": {
+                            "type": "boolean"
+                          },
                           "haloWidth": {
                             "type": "number",
                             "minimum": 0
@@ -65371,6 +65944,9 @@
                     "xFirst",
                     "yFirst"
                   ]
+                },
+                "knockout": {
+                  "type": "boolean"
                 },
                 "haloWidth": {
                   "type": "number",
@@ -65521,6 +66097,9 @@
                     "xFirst",
                     "yFirst"
                   ]
+                },
+                "knockout": {
+                  "type": "boolean"
                 },
                 "haloWidth": {
                   "type": "number",
@@ -66111,6 +66690,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -66252,6 +66834,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -66580,6 +67165,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -66717,6 +67305,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -67758,6 +68349,9 @@
                     "yFirst"
                   ]
                 },
+                "knockout": {
+                  "type": "boolean"
+                },
                 "haloWidth": {
                   "type": "number",
                   "minimum": 0
@@ -67852,6 +68446,9 @@
                 "yFirst"
               ]
             },
+            "knockout": {
+              "type": "boolean"
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -67939,6 +68536,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -68191,6 +68791,9 @@
                           "yFirst"
                         ]
                       },
+                      "knockout": {
+                        "type": "boolean"
+                      },
                       "haloWidth": {
                         "type": "number",
                         "minimum": 0
@@ -68355,6 +68958,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -68442,6 +69048,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -68563,6 +69172,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -68692,6 +69304,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -68808,6 +69423,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -68926,6 +69544,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -69636,6 +70257,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -69770,6 +70394,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -69883,6 +70510,9 @@
                             "yFirst"
                           ]
                         },
+                        "knockout": {
+                          "type": "boolean"
+                        },
                         "haloWidth": {
                           "type": "number",
                           "minimum": 0
@@ -69981,6 +70611,9 @@
                                 "xFirst",
                                 "yFirst"
                               ]
+                            },
+                            "knockout": {
+                              "type": "boolean"
                             },
                             "haloWidth": {
                               "type": "number",
@@ -70104,6 +70737,9 @@
                             "xFirst",
                             "yFirst"
                           ]
+                        },
+                        "knockout": {
+                          "type": "boolean"
                         },
                         "haloWidth": {
                           "type": "number",
@@ -70229,6 +70865,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -70606,6 +71245,9 @@
                 "yFirst"
               ]
             },
+            "knockout": {
+              "type": "boolean"
+            },
             "haloWidth": {
               "type": "number",
               "minimum": 0
@@ -70693,6 +71335,9 @@
                 "xFirst",
                 "yFirst"
               ]
+            },
+            "knockout": {
+              "type": "boolean"
             },
             "haloWidth": {
               "type": "number",
@@ -70797,6 +71442,9 @@
                     "xFirst",
                     "yFirst"
                   ]
+                },
+                "knockout": {
+                  "type": "boolean"
                 },
                 "haloWidth": {
                   "type": "number",
@@ -70906,6 +71554,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -70993,6 +71644,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -71214,6 +71868,9 @@
                       "yFirst"
                     ]
                   },
+                  "knockout": {
+                    "type": "boolean"
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -71301,6 +71958,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -71431,6 +72091,9 @@
                           "xFirst",
                           "yFirst"
                         ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
                       },
                       "haloWidth": {
                         "type": "number",
@@ -71583,6 +72246,9 @@
                       "xFirst",
                       "yFirst"
                     ]
+                  },
+                  "knockout": {
+                    "type": "boolean"
                   },
                   "haloWidth": {
                     "type": "number",
@@ -74222,6 +74888,9 @@
                         "xFirst",
                         "yFirst"
                       ]
+                    },
+                    "knockout": {
+                      "type": "boolean"
                     },
                     "haloWidth": {
                       "type": "number",
@@ -89978,6 +90647,9 @@
                         "xFirst",
                         "yFirst"
                       ]
+                    },
+                    "knockout": {
+                      "type": "boolean"
                     },
                     "haloWidth": {
                       "type": "number",

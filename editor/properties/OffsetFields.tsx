@@ -65,6 +65,7 @@ export function OffsetFields({
           ) ||
             value.mathSize) &&
             num([...p, 'mathSize'], '영문·기호 크기', value.fontSize ?? fs, 1, 120)}
+          {!value.box && !value.circle && toggle([...p, 'knockout'], '글자 뒤 선 가리기')}
           {num([...p, 'haloWidth'], '흰 테두리', 0, 0, 16)}
           <Toggle
             label="라벨 테두리"

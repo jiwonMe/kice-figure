@@ -25,6 +25,8 @@ export interface OffsetLabel {
   leader?: boolean;
   /** First leg of an orthogonal leader. Falls back to the near edge if the label overlaps that leg. */
   leaderPath?: "xFirst" | "yFirst";
+  /** White backing over grid lines, measured from the editable text. */
+  knockout?: boolean;
   haloWidth?: number;
 }
 function parts(line: string, fs: number, mathSize?: number) {
@@ -186,6 +188,7 @@ export function offsetLabel(
     } else if (Math.abs(b.dx) > w / 2 + 3) p.line(at.x, at.y, x - Math.sign(b.dx) * (w / 2 + 3), y, 0.9);
     else if (t > 0) p.line(at.x, at.y, at.x + b.dx * t, at.y + b.dy * t, 0.9);
   }
+  if (text.knockout && !text.box && !text.circle) p.rect(x - w / 2, y - h / 2, w, h, 0, "white");
   if (text.box) p.frame(x, y, text.box);
   if (text.circle) p.circle(x, y, text.circle, 0.87, "white");
   const start = p.marks.length;

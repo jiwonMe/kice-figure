@@ -169,7 +169,7 @@ export default {
     await wait(300);
     assert.equal((await get()).points.length, 3);
   },
-  async quadrantPlot({page, wait, shot, get, insert}) {
+  async quadrantPlot({page, wait, shot, get, insert, pick}) {
     await insert("사분면 산점도");
     const initial = await get();
     assert.equal(initial.type,"signalPlot");
@@ -193,6 +193,14 @@ export default {
     assert(m.xAxis.max>=7);
     assert(Math.abs(m.xAxis.max*m.xAxis.unit-initial.xAxis.max*initial.xAxis.unit)<1e-6);
     await shot("quadrant-result");
+    await pick("편집할 부분", "knots:" + m.series[0].id + ":0");
+    await page.getByText("점 표기 배치", {exact: true}).click();
+    await page.getByText("글자 뒤 선 가리기", {exact: true}).locator("..").getByText("On", {exact: true}).click();
+    await wait();
+    assert.equal((await get()).series[0].knots[0].label.knockout, true);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait();
+    assert.deepEqual(await get(),m);
     await page.keyboard.press("ControlOrMeta+z");
     await wait(260);
     assert.deepEqual(await get(),initial);
@@ -361,6 +369,18 @@ export default {
     assert.equal(out.left.min, -out.left.max);
     assert.deepEqual(m.series, out.series);
     await shot("climate-axes");
+    await pick("편집 대상", "chart");
+    const minor = page.getByText("보조 눈금에도 격자", {exact: true});
+    await minor.locator("..").getByText("On", {exact: true}).click();
+    await wait();
+    const fine = await get();
+    assert.equal(fine.left.subdivisions, 2);
+    assert.equal(fine.left.step, out.left.step);
+    assert.equal(fine.gridMinor, true);
+    assert.deepEqual(fine.right, out.right);
+    await minor.locator("..").getByText("Off", {exact: true}).click();
+    await wait();
+    assert.equal((await get()).gridMinor, false);
   },
   async annualChart({page, insert, wait, shot, get, pick}) {
     await insert("연도별 추이");

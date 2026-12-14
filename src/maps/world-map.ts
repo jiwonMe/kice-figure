@@ -1,3 +1,4 @@
+import {rejoinDateLine} from "./date-line.js";
 import {divisionCountries, divisionBounds} from "./division-index.js";
 import {divisionPaths, divisionView, divisionLayer, divisionAttribution} from "./world-divisions.js";
 import {geoArea, geoBounds, geoPath, geoCentroid} from "d3-geo";
@@ -43,6 +44,7 @@ function shapes(source: WorldTopology) {
       const ring = polygon[0];
       if (geoArea({type: "Polygon", coordinates: [ring]}) > 2 * Math.PI) ring.reverse();
     }
+    geometry.coordinates = rejoinDateLine(geometry.coordinates, source.transform?.scale[1]);
   }
   return {land: continents, borders: mesh(source, countries, (a, b) => a !== b), countries: regions};
 }

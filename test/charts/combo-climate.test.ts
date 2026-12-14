@@ -87,3 +87,17 @@ test("the signed difference preset keeps a common zero even after fitting unbala
     assert(next.right!.min! <= -854);
   }
 });
+
+test("climate comparisons can draw minor grid lines without duplicating zero or printing minor labels", async () => {
+  const initial = makeClimateDelta(295, 236);
+  const left = {...initial.left, subdivisions: 2};
+  const chart = {...initial, left, gridDash: [3.82, 2.51]};
+  const svg = async (m: Chart) => renderSVG(compileFigureInput(assertFigureSchema(doc(m))));
+  const sparse = await svg(chart);
+  const dense = await svg({...chart, gridMinor: true});
+  const count = (a: string) => a.match(/stroke-dasharray="3\.82[ ,]2\.51"/g)?.length ?? 0;
+  assert.equal(count(sparse), 2);
+  assert.equal(count(dense), 6);
+  assert.equal(count(await svg({...chart, gridMinor: true, gridEvery: 2})), 2);
+  assert.deepEqual(dense.match(/>[^<>]+<\/text>/g), sparse.match(/>[^<>]+<\/text>/g));
+});

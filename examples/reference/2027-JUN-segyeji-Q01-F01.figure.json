@@ -1,0 +1,199 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 767, "height": 630},
+  "description": "2027-JUN-segyeji-Q01-F01 · 아프리카 다섯 국가의 평가 지표와 배점표 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. ",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "자료 테두리",
+      "x": 7.44,
+      "y": 8.49,
+      "width": 751.61,
+      "height": 612.65,
+      "binding": "plain",
+      "pages": 1,
+      "offset": 0,
+      "strokeWidth": 1.04,
+      "stroke": "#111111",
+      "corner": 0
+    },
+    {
+      "type": "text",
+      "name": "〈조건〉 항목별 배점 기준은 다음과 같으며,",
+      "encode": {
+        "update": {
+          "x": {"value": 382.15},
+          "y": {"value": 31.18},
+          "text": {"value": "〈조건〉 항목별 배점 기준은 다음과 같으며, 합계 점수가 가장 높은 국가를 선정함."},
+          "fontSize": {"value": 20.7},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "font": {"value": "kice:gothic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "〈배점 기준〉",
+      "encode": {
+        "update": {
+          "x": {"value": 16.12},
+          "y": {"value": 94.21},
+          "text": {"value": "〈배점 기준〉"},
+          "fontSize": {"value": 20.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "table",
+      "name": "국가 선정을 위한 배점 기준",
+      "x": 21.51,
+      "y": 111.61,
+      "columns": [{"width": 73.2}, {"width": 216.5}, {"width": 216.73}, {"width": 216.63}],
+      "rows": [
+        {
+          "height": 58.91,
+          "cells": [
+            {"text": "구분", "fill": "#d8d8d8"},
+            {"text": "고등 교육\n진학률(%)", "fill": "#d8d8d8"},
+            {"text": "국제 데이터\n전송 속도(Tbps)", "fill": "#d8d8d8"},
+            {"text": "신·재생 에너지\n발전 설비 용량(GW)", "fill": "#d8d8d8"}
+          ]
+        },
+        {"height": 35.33, "cells": ["1점", "15 미만", "4 미만", "5 미만"]},
+        {"height": 35.63, "cells": ["2점", "15 이상∼30 미만", "4 이상∼9 미만", "5 이상∼10 미만"]},
+        {"height": 35.61, "cells": ["3점", "30 이상", "9 이상", "10 이상"]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0.86,
+      "fontSize": 20.78,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "text",
+      "name": "〈국가별 정보〉",
+      "encode": {
+        "update": {
+          "x": {"value": 15.21},
+          "y": {"value": 303.91},
+          "text": {"value": "〈국가별 정보〉"},
+          "fontSize": {"value": 20.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "table",
+      "name": "국가별 교육·통신·에너지 자료",
+      "x": 21.54,
+      "y": 321.46,
+      "columns": [{"width": 54.97}, {"width": 109.58}, {"width": 132.51}, {"width": 172.29}],
+      "rows": [
+        {
+          "height": 86.6,
+          "cells": [
+            {"text": "구분", "fill": "#d8d8d8"},
+            {"text": "고등 교육\n진학률\n(%)", "fill": "#d8d8d8"},
+            {"text": "국제 데이터\n전송 속도\n(Tbps)", "fill": "#d8d8d8"},
+            {"text": "신·재생 에너지\n발전 설비 용량\n(GW)", "fill": "#d8d8d8"}
+          ]
+        },
+        {"height": 35.48, "cells": ["A", "37.9", "8.3", "6.7"]},
+        {"height": 35.57, "cells": ["B", "8.7", "9.9", "3.0"]},
+        {"height": 35.42, "cells": ["C", "6.2", "0.1", "0.3"]},
+        {"height": 35.57, "cells": ["D", "23.5", "2.0", "12.5"]},
+        {"height": 35.54, "cells": ["E", "10.1", "0.3", "4.1"]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0.82,
+      "fontSize": 20.89,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "text",
+      "name": "(2023)",
+      "encode": {
+        "update": {
+          "x": {"value": 490.35},
+          "y": {"value": 601.06},
+          "text": {"value": "(2023)"},
+          "fontSize": {"value": 18.28},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "고등 교육과 통신·에너지 지표 평가 대상국",
+      "x": 509.95,
+      "y": 321.49,
+      "width": 236.39,
+      "height": 264.11,
+      "projection": "miller",
+      "centralMeridian": 18.05371,
+      "scale": 3.256887,
+      "equator": 133.8394,
+      "stretchY": 1.001987,
+      "fontSize": 23.51,
+      "strokeWidth": 1.02,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "countries": [
+        {"id": "818", "fill": "#b1b1b1", "label": "A", "dx": -0.06, "dy": -0.09, "haloWidth": 3.87, "fontSize": 22.37},
+        {
+          "id": "404",
+          "fill": "#b1b1b1",
+          "label": "B",
+          "dx": 31.97,
+          "dy": 16.53,
+          "haloWidth": 3.87,
+          "leader": true,
+          "leaderWidth": 0.86,
+          "fontSize": 22.37
+        },
+        {
+          "id": "450",
+          "fill": "#b1b1b1",
+          "label": "C",
+          "dx": 6.93,
+          "dy": 38.65,
+          "haloWidth": 3.87,
+          "leader": true,
+          "leaderWidth": 0.86,
+          "fontSize": 22.37
+        },
+        {"id": "710", "fill": "#b1b1b1", "label": "D", "dx": -4.7, "dy": 5.72, "haloWidth": 3.87, "fontSize": 22.37},
+        {
+          "id": "024",
+          "fill": "#b1b1b1",
+          "label": "E",
+          "dx": -40.8,
+          "dy": -2.35,
+          "haloWidth": 3.87,
+          "leader": true,
+          "leaderWidth": 0.86,
+          "fontSize": 22.37
+        }
+      ],
+      "borders": true,
+      "fillOnly": true,
+      "borderStyle": {"strokeWidth": 0.76, "dash": [2.61, 1.75], "stroke": "#232323"},
+      "detail": 0.45,
+      "islandMinArea": 0.87,
+      "equatorLabel": true,
+      "equatorSide": "left"
+    }
+  ]
+}

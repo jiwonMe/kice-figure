@@ -57,6 +57,8 @@ export interface ComboChartMark extends DiagramPoint {
   /** Draw a solid zero reference. "center" keeps unbroken scales symmetric around 0. */
   zeroLine?: ComboSide | "center";
   zeroDash?: number[];
+  /** Count minor ticks too when placing horizontal grid lines. */
+  gridMinor?: boolean;
   gridEvery?: number;
   gridDash?: number[];
   gridWidth?: number;

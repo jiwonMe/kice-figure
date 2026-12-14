@@ -1,3 +1,4 @@
+import {rejoinDateLine} from "./date-line.js";
 import {merge, mesh} from "topojson-client";
 import {geoArea} from "d3-geo";
 import type {GeometryCollection, Topology, MultiPolygon, Polygon} from "topojson-specification";
@@ -31,6 +32,7 @@ function selectedLand(atlas: Atlas, ids: Set<string>) {
   // counter-clockwise exterior as a spherical complement.
   for (const [outer] of land.coordinates)
     if (geoArea({type: "Polygon", coordinates: [outer]}) > 2 * Math.PI) outer.reverse();
+  land.coordinates = rejoinDateLine(land.coordinates, atlas.transform?.scale[1]);
   if (entries.size >= 6) entries.delete(entries.keys().next().value!);
   entries.set(key, land);
   return land;

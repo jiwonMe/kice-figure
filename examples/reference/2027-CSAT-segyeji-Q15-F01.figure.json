@@ -1,0 +1,275 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 768, "height": 810},
+  "description": "2027-CSAT-segyeji-Q15-F01 · 세 지점의 월평균 기온과 강수량 차이 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "group",
+      "name": "세 지역의 기후 비교",
+      "encode": {"update": {"x": {"value": 55.07}, "y": {"value": 77.82}}},
+      "marks": [
+        {
+          "type": "comboChart",
+          "name": "두 달의 기온·강수량 차이 (가)",
+          "x": 0.0,
+          "y": 259.71,
+          "width": 147.46,
+          "height": 259.71,
+          "fontSize": 21.42,
+          "strokeWidth": 1.04,
+          "categories": ["㉠", "㉡"],
+          "series": [
+            {"name": "월평균 기온 차이", "kind": "point", "values": [-1.7, 4.8], "fill": "#000000", "radius": 4.21, "alignBar": 1},
+            {"name": "월 강수량 차이", "kind": "bar", "values": [12, -91], "fill": "#b0b0b0", "strokeWidth": 0.97, "axis": "right"}
+          ],
+          "left": {
+            "max": 12,
+            "step": 4,
+            "labelGap": 3.27,
+            "min": -12,
+            "tickLength": 6.9,
+            "subdivisions": 2,
+            "title": {"text": "(℃)", "dx": 4.08, "dy": 6.35, "fontSize": 21.56}
+          },
+          "grid": "left",
+          "gridMinor": true,
+          "gridWidth": 0.91,
+          "gridDash": [4, 2.53],
+          "zeroLine": "center",
+          "inset": 0.547,
+          "categorySize": 22.63,
+          "categoryGap": 10.48,
+          "barWidth": 27.43,
+          "right": {
+            "min": -120,
+            "max": 120,
+            "step": 40,
+            "subdivisions": 2,
+            "tickLength": 6.9,
+            "labelGap": 3.53,
+            "title": {"text": "(mm)", "dx": 0.65, "dy": 6.35, "fontSize": 21.56}
+          },
+          "title": {"text": "(가)", "dx": 0.11, "dy": -23.76, "fontSize": 24.07}
+        },
+        {
+          "type": "comboChart",
+          "name": "두 달의 기온·강수량 차이 (나)",
+          "x": 253.9,
+          "y": 259.71,
+          "width": 147.46,
+          "height": 259.71,
+          "fontSize": 21.42,
+          "strokeWidth": 1.04,
+          "categories": ["㉠", "㉡"],
+          "series": [
+            {"name": "월평균 기온 차이", "kind": "point", "values": [-9, 5.5], "fill": "#000000", "radius": 4.21, "alignBar": 1},
+            {"name": "월 강수량 차이", "kind": "bar", "values": [20, 49], "fill": "#b0b0b0", "strokeWidth": 0.97, "axis": "right"}
+          ],
+          "left": {
+            "max": 12,
+            "step": 4,
+            "labelGap": 3.27,
+            "min": -12,
+            "tickLength": 6.9,
+            "subdivisions": 2,
+            "title": {"text": "(℃)", "dx": 4.08, "dy": 6.35, "fontSize": 21.56}
+          },
+          "grid": "left",
+          "gridMinor": true,
+          "gridWidth": 0.91,
+          "gridDash": [4, 2.53],
+          "zeroLine": "center",
+          "inset": 0.547,
+          "categorySize": 22.63,
+          "categoryGap": 10.48,
+          "barWidth": 27.43,
+          "right": {
+            "min": -120,
+            "max": 120,
+            "step": 40,
+            "subdivisions": 2,
+            "tickLength": 6.9,
+            "labelGap": 3.53,
+            "title": {"text": "(mm)", "dx": 0.65, "dy": 6.35, "fontSize": 21.56}
+          },
+          "title": {"text": "(나)", "dx": 0.11, "dy": -23.76, "fontSize": 24.07},
+          "legend": {
+            "x": -110.86,
+            "y": 48.63,
+            "padding": 1.86,
+            "strokeWidth": 0.99,
+            "fontSize": 19.33,
+            "width": 368.85,
+            "swatchWidth": 27.41,
+            "swatchHeight": 11.05,
+            "rowHeight": 26.41,
+            "gap": 5.51,
+            "columns": 2
+          }
+        },
+        {
+          "type": "comboChart",
+          "name": "두 달의 기온·강수량 차이 (다)",
+          "x": 507.57,
+          "y": 259.71,
+          "width": 147.46,
+          "height": 259.71,
+          "fontSize": 21.42,
+          "strokeWidth": 1.04,
+          "categories": ["㉠", "㉡"],
+          "series": [
+            {"name": "월평균 기온 차이", "kind": "point", "values": [10.7, -10.3], "fill": "#000000", "radius": 4.21, "alignBar": 1},
+            {"name": "월 강수량 차이", "kind": "bar", "values": [-32, 42], "fill": "#b0b0b0", "strokeWidth": 0.97, "axis": "right"}
+          ],
+          "left": {
+            "max": 12,
+            "step": 4,
+            "labelGap": 3.27,
+            "min": -12,
+            "tickLength": 6.9,
+            "subdivisions": 2,
+            "title": {"text": "(℃)", "dx": 4.08, "dy": 6.35, "fontSize": 21.56}
+          },
+          "grid": "left",
+          "gridMinor": true,
+          "gridWidth": 0.91,
+          "gridDash": [4, 2.53],
+          "zeroLine": "center",
+          "inset": 0.547,
+          "categorySize": 22.63,
+          "categoryGap": 10.48,
+          "barWidth": 27.43,
+          "right": {
+            "min": -120,
+            "max": 120,
+            "step": 40,
+            "subdivisions": 2,
+            "tickLength": 6.9,
+            "labelGap": 3.53,
+            "title": {"text": "(mm)", "dx": 0.65, "dy": 6.35, "fontSize": 21.56}
+          },
+          "title": {"text": "(다)", "dx": 0.11, "dy": -23.76, "fontSize": 24.07}
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "* 월평균 기온 차이 = 각 지역의 월평균 ",
+      "encode": {
+        "update": {
+          "x": {"value": 25.32},
+          "y": {"value": 443.75},
+          "text": {"value": "* 월평균 기온 차이 = 각 지역의 월평균 기온 − (세 지역의 월평균 기온의 합÷3)"},
+          "fontSize": {"value": 17.96},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "** 월 강수량 차이 = 각 지역의 월 강수",
+      "encode": {
+        "update": {
+          "x": {"value": 17.68},
+          "y": {"value": 466.14},
+          "text": {"value": "** 월 강수량 차이 = 각 지역의 월 강수량 − (세 지역의 월 강수량의 합÷3)"},
+          "fontSize": {"value": 17.96},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "지중해 연안과 동아시아 및 오스트레일리아",
+      "x": 8.91,
+      "y": 509.67,
+      "width": 417.02,
+      "height": 291.32,
+      "projection": "miller",
+      "centralMeridian": 81.31678,
+      "scale": 1.921629,
+      "equator": 182.9823,
+      "fontSize": 23.45,
+      "strokeWidth": 0.94,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {
+          "label": "A",
+          "dx": -17.95,
+          "dy": 18.52,
+          "radius": 4.04,
+          "leader": true,
+          "leaderWidth": 0.72,
+          "leaderGap": 1.25,
+          "fontSize": 21.72,
+          "haloWidth": 2.72,
+          "lon": 10.39258,
+          "lat": 37.15867
+        },
+        {
+          "label": "B",
+          "dx": -13.65,
+          "dy": 5.24,
+          "radius": 4.04,
+          "fontSize": 21.72,
+          "haloWidth": 2.72,
+          "lon": 115.86039,
+          "lat": -32.39636
+        },
+        {
+          "label": "C",
+          "dx": 25.08,
+          "dy": 14.28,
+          "radius": 4.04,
+          "leader": true,
+          "leaderWidth": 0.72,
+          "leaderGap": 1.25,
+          "fontSize": 21.72,
+          "haloWidth": 2.72,
+          "lon": 121.20481,
+          "lat": 31.12992
+        }
+      ],
+      "borders": false,
+      "detail": 0.6,
+      "islandMinArea": 2.83,
+      "equatorLabel": true,
+      "equatorSide": "left"
+    },
+    {
+      "type": "table",
+      "name": "세 지점의 대응 관계",
+      "x": 457.31,
+      "y": 520.13,
+      "columns": [{"width": 36.2}, {"width": 92.18}, {"width": 92.26}, {"width": 92.17}],
+      "rows": [
+        {
+          "height": 46.79,
+          "cells": [
+            "",
+            {"text": "(가)", "answerLine": {"inset": 16.47, "dy": 16.69, "strokeWidth": 1}},
+            {"text": "(나)", "answerLine": {"inset": 16.47, "dy": 16.69, "strokeWidth": 1}},
+            {"text": "(다)", "answerLine": {"inset": 16.47, "dy": 16.69, "strokeWidth": 1}}
+          ]
+        },
+        {"height": 43.89, "cells": [{"text": "①", "fontSize": 25.68}, "A", "B", "C"]},
+        {"height": 42.5, "cells": [{"text": "②", "fontSize": 25.68}, "A", "C", "B"]},
+        {"height": 42.35, "cells": [{"text": "③", "fontSize": 25.68}, "B", "A", "C"]},
+        {"height": 43.18, "cells": [{"text": "④", "fontSize": 25.68}, "B", "C", "A"]},
+        {"height": 42.73, "cells": [{"text": "⑤", "fontSize": 25.68}, "C", "A", "B"]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0,
+      "fontSize": 28.07,
+      "padding": 1,
+      "fit": true
+    }
+  ]
+}
