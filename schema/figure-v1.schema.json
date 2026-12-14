@@ -32917,6 +32917,54 @@
           "type": "number",
           "minimum": 0
         },
+        "grid": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2
+              },
+              "minItems": 2
+            },
+            "step": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "start": {
+              "type": "number"
+            },
+            "majorEvery": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "smooth": {
+              "type": "boolean"
+            },
+            "hollows": {
+              "type": "boolean"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "labels": {
+              "enum": [
+                "auto",
+                "major",
+                "none"
+              ]
+            }
+          },
+          "required": [
+            "values",
+            "step"
+          ]
+        },
         "lines": {
           "type": "array",
           "items": {
@@ -32938,6 +32986,9 @@
                   "maximum": 1
                 },
                 "minItems": 0
+              },
+              "gridLevel": {
+                "type": "number"
               },
               "follow": {
                 "type": "boolean"

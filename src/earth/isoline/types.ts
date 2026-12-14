@@ -2,7 +2,21 @@ import type {CurveKnot} from "../../graphics/cubic.js";
 import type {DiagramPoint as Point, DiagramAnnotation} from "../../graphics/diagram-types.js";
 import type {OffsetLabel} from "../../graphics/diagram-label.js";
 
+/** Retained source sheet. Generated contours become ordinary editable curves.
+ * Regeneration is explicit and never happens while opening a file. */
+export interface ObservationGrid {
+  values: number[][];
+  step: number;
+  start?: number;
+  majorEvery?: number;
+  smooth?: boolean;
+  hollows?: boolean;
+  unit?: string;
+  labels?: "auto" | "major" | "none";
+}
 export interface ContourLine {
+  /** Present while this curve belongs to the retained grid. */
+  gridLevel?: number;
   id: string;
   /** An editable printed value, including sign, decimals or unit. */
   value?: string;
@@ -65,6 +79,7 @@ export interface IsolineMapMark extends Point {
   interval?: number;
   follow?: boolean;
   gap?: number;
+  grid?: ObservationGrid;
   lines: ContourLine[];
   stations?: ContourSite[];
   north?: FieldNorth;

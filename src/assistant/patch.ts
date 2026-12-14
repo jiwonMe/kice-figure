@@ -1,3 +1,5 @@
+import {applyGrid} from "../earth/isoline/grid.js";
+import type {IsolineMapMark} from "../earth/isoline/types.js";
 import {editMath} from "./math.js";
 import {normalizeNative} from "./fields.js";
 import {canonicalPath, decodeAnswer} from "./decode.js";
@@ -126,6 +128,12 @@ export function expandMark(raw: unknown, create?: PresetFactory, page?: FigureSp
     const value = create(preset, at, page);
     if (!object(value)) throw Error("에디터에 등록된 전용 요소를 선택하세요. " + preset);
     const mark = {...structuredClone(value), ...set};
+    if (value.type === "isolineMap" && object(set?.grid) && set?.lines == null) {
+      // Expand the compact observation matrix locally. Requiring a valid
+      // frame and sheet first also bounds work on model-generated inputs.
+      const checked = assertFigureSchema({figureVersion: 1, marks: [mark]}).marks![0] as IsolineMapMark;
+      return applyGrid(checked, checked.grid!, "replace").next;
+    }
     if (value.type === "mathDiagram" && object(set?.dsl)) mark.dsl = editMath(value.dsl, set.dsl);
     return mark;
   }
@@ -159,7 +167,13 @@ export function expandMark(raw: unknown, create?: PresetFactory, page?: FigureSp
   const update = Object.fromEntries(Object.entries({...attrs, ...fields}).map(([key, value]) => [key, {value}]));
   return {type: kind, ...(name ? {name} : {}), encode: {update}};
 }
-function applyStep(doc: FigureSpec, change: StepChange, scope: EditScope, create?: PresetFactory) {
+function applyStep(
+  doc: FigureSpec,
+  change: StepChange,
+  scope: EditScope,
+  sheets: Set<RecordNode>,
+  create?: PresetFactory,
+) {
   const {path, op} = change;
   const parts = pointer(path);
   const add = op === "add";
@@ -174,9 +188,11 @@ function applyStep(doc: FigureSpec, change: StepChange, scope: EditScope, create
   let cur: RecordNode = doc;
   for (const key of parts.slice(0, -1)) {
     if (!cur || typeof cur !== "object" || !Object.hasOwn(cur, key)) throw Error("상위 항목이 없습니다. " + path);
+    if (key === "grid" && cur.type === "isolineMap") sheets.add(cur);
     cur = cur[key];
   }
   let key = parts.at(-1)!;
+  if (key === "grid" && cur?.type === "isolineMap") sheets.add(cur);
   if (
     op === "replace" &&
     object(cur) &&
@@ -296,9 +312,10 @@ export function applyResult(
   }
   next.marks ??= [];
   const fixed = protectedNotes(next);
+  const sheets = new Set<RecordNode>();
   for (const [index, item] of changes.entries()) {
     try {
-      applyStep(next, item, scope, create);
+      applyStep(next, item, scope, sheets, create);
     } catch (e) {
       const message = e instanceof Error ? e.message : "변경할 수 없습니다.";
       throw Error(
@@ -309,6 +326,13 @@ export function applyResult(
           (message.includes(item.path) ? "" : " (" + item.path.slice(0, 110) + ")"),
       );
     }
+  }
+  // A patch can change many cells, including the shape of the matrix.
+  // Rebuild once from the completed sheet, preserving freehand contours.
+  for (const mark of sheets) {
+    if (mark.type !== "isolineMap" || !mark.grid) continue;
+    const field = assertFigureSchema({figureVersion: 1, marks: [mark]}).marks![0] as IsolineMapMark;
+    Object.assign(mark, applyGrid(field, field.grid!).next);
   }
   const out = validateDraft(next);
   const page = out.page;

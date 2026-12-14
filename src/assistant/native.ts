@@ -143,6 +143,7 @@ const templateTerms: [keyof typeof presets, RegExp][] = [
   ["dice", /주사위/],
   ["roundSeats", /원탁|원순열/],
   ["foldingChairs", /의자/],
+  ["emptyField", /(?:관측값|관측표|격자|행렬|측정값).*(?:등[온고치압]선|지형도)|(?:등[온고치압]선|지형도).*(?:관측값|관측표|격자|행렬|측정값)/],
   ["terrainMap", /등고선|지형도|봉우리|능선|함몰지/],
   ["pressureMap", /등압선|저기압|기압배치/],
   ["isolineMap", /등치선|등온선|등압선|등고선|중력이상|등수온선|일기도|등시간선/],

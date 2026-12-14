@@ -140,6 +140,7 @@ export function duplicateContours(m: Field, indices: number[], step = true) {
     const knots =
       step && old.closed ? scaleContour(old, factor) : translateContour(old, vertical ? gap : 0, vertical ? 0 : gap);
     const q = {...old, id: unused(lines), knots};
+    delete q.gridLevel;
     if (step && old.value) q.value = nextValue(old.value, m.interval);
     keys.push(isoLine(lines.length));
     lines.push(q);
