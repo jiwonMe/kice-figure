@@ -1,11 +1,19 @@
+import {comboAnchor} from "./combo-curve.js";
+export {comboCurve} from "./combo-curve.js";
 import {categoryLayout} from "./category-axis.js";
 import type {ComboChartMark as Chart, ComboAxis, ComboSeries, ComboSide} from "./combo-types.js";
 import {AxisBreakError, cutBand, type AxisCut} from "./axis-break.js";
-import {numericScale} from "./numeric-axis.js";
+import {niceStep, numericScale} from "./numeric-axis.js";
 import {compact, columnInk} from "./column-geometry.js";
 import {seriesKey} from "./series-key.js";
 import type {DiagramPoint} from "../graphics/diagram-types.js";
 
+export function symmetricAxis(axis: ComboAxis): ComboAxis {
+  const max = Math.max(Math.abs(axis.min ?? 0), Math.abs(axis.max)) || 1;
+  const tick = axis.step ?? max / 2;
+  const step = (2 * max * (axis.subdivisions ?? 1)) / tick >= 512 ? niceStep(max * 2) : tick;
+  return {...axis, min: -max, max, step};
+}
 export function comboScale(axis: ComboAxis, height: number, cut?: AxisCut) {
   const {position, ticks, ...scale} = numericScale(axis, height, -1, cut);
   if (scale.omitted?.(scale.base)) throw new AxisBreakError("축의 기준값을 생략할 수 없습니다.");
@@ -45,13 +53,22 @@ export function comboLayout(m: Chart) {
   const {cut} = m;
   if (cut && !!m.right !== !!cut.right)
     throw new AxisBreakError("오른쪽 축이 있을 때만 그 축의 생략 구간도 함께 지정하세요.");
-  const left = comboScale(m.left, height, cut);
-  const right = m.right ? comboScale(m.right, height, cut?.right ? {...cut.right, at: cut.at} : undefined) : undefined;
+  const centered = m.zeroLine === "center" && !cut;
+  const left = comboScale(centered ? symmetricAxis(m.left) : m.left, height, cut);
+  const right = m.right
+    ? comboScale(
+        centered ? symmetricAxis(m.right) : m.right,
+        height,
+        cut?.right ? {...cut.right, at: cut.at} : undefined,
+      )
+    : undefined;
   const band = cut && {
     y: -cut.at * height,
     ...cutBand(-sw / 2, width + sw / 2, cut.at * height, cut, fs, (x, y) => ({x, y: -y})),
   };
   const axes = {left, right};
+  const reference = m.zeroLine === "right" ? right : left;
+  const zeroY = m.zeroLine && reference && reference.min < 0 && reference.max > 0 ? reference.y(0) : undefined;
   const sideOf = (s: ComboSeries) => s.axis ?? "left";
   if (m.stacked && series.some((s) => s.kind === "bar" && axes[sideOf(s)]?.base))
     throw Error("누적 막대의 축 범위에 0을 포함하세요.");
@@ -69,7 +86,9 @@ export function comboLayout(m: Chart) {
       scale = axes[side];
     if (!scale) throw Error("오른쪽 축을 사용하는 계열에는 오른쪽 축의 범위가 필요합니다.");
     if (s.values.length !== n) throw Error(s.name + " 계열의 값 개수를 범주 " + n + "개와 맞추세요.");
-    const xOffset = s.kind === "bar" ? (slots.indexOf(slot(s, j)) - (count - 1) / 2) * (bar + gap) : 0;
+    const target = s.kind === "bar" ? j : s.alignBar;
+    const column = target === undefined ? undefined : series[target];
+    const xOffset = column?.kind === "bar" ? (slots.indexOf(slot(column, target!)) - (count - 1) / 2) * (bar + gap) : 0;
     const style = comboStyle(s, j, fs, sw);
     const samples = s.values.map((value, i): ComboSample | undefined => {
       if (value === null) return;
@@ -98,7 +117,8 @@ export function comboLayout(m: Chart) {
         );
       return {i, j, x: center(i) + xOffset, y: scale.y(end), value, side, start, end, base: scale.y(start)};
     });
-    return {s, j, scale, side, style, samples};
+    const anchor = s.label && comboAnchor(samples, s);
+    return {s, j, scale, side, style, samples, anchor, xOffset};
   });
   const keys = seriesKey(m, fs, sw, comboStyle);
   const categorySize = m.categorySize ?? fs,
@@ -130,40 +150,6 @@ export function comboLayout(m: Chart) {
     leading,
     titles,
     band,
+    zeroY,
   };
-}
-
-/** Hermite interpolation with sign-limited slopes in the actual x units.
- * A monthly maximum stays at its measured value. Nulls split the curve. */
-export function comboCurve(samples: (DiagramPoint | undefined)[], method: ComboSeries["interpolation"]) {
-  let path = "";
-  const slope = (i: number, dx: number) => {
-    const p = samples[i - 1],
-      q = samples[i]!,
-      r = samples[i + 1];
-    if (!p) return r ? r.y - q.y : 0;
-    if (!r) return q.y - p.y;
-    const a = q.y - p.y,
-      b = r.y - q.y;
-    if (a * b <= 0) return 0;
-    const left = q.x - p.x,
-      right = r.x - q.x;
-    if (Math.abs(left - right) < 1e-8) return (2 * a * b) / (a + b);
-    // The weighted harmonic mean limits both adjoining segments on irregular time axes.
-    return (dx * 3 * (left + right)) / (((2 * right + left) * left) / a + ((2 * left + right) * right) / b);
-  };
-  for (const [i, p] of samples.entries()) {
-    if (!p) continue;
-    const a = samples[i - 1];
-    if (!a) {
-      path += "M" + [p.x, p.y];
-      continue;
-    }
-    if (method === "step") path += "H" + p.x + "V" + p.y;
-    else if (method === "smooth") {
-      const u = (p.x - a.x) / 3;
-      path += "C" + [a.x + u, a.y + slope(i - 1, p.x - a.x) / 3, p.x - u, p.y - slope(i, p.x - a.x) / 3, p.x, p.y];
-    } else path += "L" + [p.x, p.y];
-  }
-  return path;
 }

@@ -12,6 +12,7 @@ import { Spreadsheet } from './Spreadsheet'
 import type { ComboChartMark as Chart, ComboKind, ComboSide, ComboSeries } from '../../src/charts/combo-types'
 import {
   updateComboSeries,
+  centerCombo,
   comboSheet,
   comboPart,
   addComboSeries,
@@ -20,6 +21,7 @@ import {
   removeComboPart,
   resizeCombo,
 } from '../../src/charts/combo-edit'
+import { nameComboSample } from '../../src/charts/combo-selection'
 import { comboLayout } from '../../src/charts/combo-geometry'
 import type { Path } from '../model'
 
@@ -45,7 +47,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
   const key = focusPart && comboPart(m, focusPart) ? focusPart : 'chart'
   const { kind, j, i } = comboPart(m, key)!
   const s = m.series[j]
-  const label = (i: number) => m.categories[i].replaceAll('\n', '') || String(i + 1)
+  const label = (i: number) => m.categories[i]?.replaceAll('\n', '') || String(i + 1)
   const options: [string, string][] = [
     ['chart', '그래프 전체'],
     ['left', '왼쪽 축'],
@@ -92,8 +94,19 @@ export function ComboControls(props: ScienceProps<Chart>) {
             .map((s) => s.name)
             .join(' · ') || '연결된 계열 없음'}
         </p>
-        {num([side, 'min'], '최솟값', 0, -1e9, scale.max - 0.0001)}
-        {num([side, 'max'], '최댓값', 100, scale.min + 0.0001, 1e9)}
+        {m.zeroLine === 'center' && !m.cut ? (
+          <Numeric
+            name="양쪽 범위 ±"
+            bounds={[0.0001, 1e9, 0.1]}
+            value={scale.max}
+            change={(max) => change(fitCombo({ ...m, [side]: { ...axis, min: -max, max } }))}
+          />
+        ) : (
+          <>
+            {num([side, 'min'], '최솟값', 0, -1e9, scale.max - 0.0001)}
+            {num([side, 'max'], '최댓값', 100, scale.min + 0.0001, 1e9)}
+          </>
+        )}
         {num([side, 'step'], '눈금 간격', scale.step, 0.00001, 1e9)}
         {num([side, 'subdivisions'], '눈금 사이 분할', 1, 1, 64, 1)}
         {(axis.subdivisions ?? 1) > 1 &&
@@ -117,6 +130,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
                 const next = { ...m }
                 delete next.right
                 if (next.grid === 'right') delete next.grid
+                if (next.zeroLine === 'right') delete next.zeroLine
                 selectPart('chart', keepComboBreak(next))
               }}
             >
@@ -131,6 +145,9 @@ export function ComboControls(props: ScienceProps<Chart>) {
   function seriesFields() {
     const p: Path = ['series', j],
       { style } = l.traces[j]
+    const alignments: [string, string][] = m.series.flatMap((row, k) =>
+      row.kind === 'bar' ? [[String(k), row.name]] : [],
+    )
     return (
       <>
         {text([...p, 'name'], '계열 이름')}
@@ -146,6 +163,14 @@ export function ComboControls(props: ScienceProps<Chart>) {
           value={s.axis ?? 'left'}
           change={(v) => editSeries({ axis: v as ComboSide })}
         />
+        {s.kind !== 'bar' && alignments.length > 0 && (
+          <Pick
+            label="가로 위치"
+            value={s.alignBar === undefined ? 'center' : String(s.alignBar)}
+            options={[['center', '범주 가운데'], ...alignments]}
+            change={(v) => (v === 'center' ? clear([...p, 'alignBar']) : editSeries({ alignBar: Number(v) }))}
+          />
+        )}
         {s.kind === 'line' && (
           <>
             {choose([...p, 'interpolation'], '연결', { linear: '직선', smooth: '곡선', step: '계단' })}
@@ -205,7 +230,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
         {toggle([...p, 'showValues'], '값 표시')}
         {m.legend && toggle([...p, 'hideLegend'], '범례에서 제외')}
         <OffsetFields
-          label="마지막 값 옆 이름"
+          label="계열 이름표"
           p={[...p, 'label']}
           fields={fields}
           value={s.label}
@@ -214,6 +239,32 @@ export function ComboControls(props: ScienceProps<Chart>) {
           dy={0}
           leader
         />
+        {s.label && (
+          <>
+            <Pick
+              label="가리킬 값"
+              value={s.labelAt === undefined ? 'last' : String(s.labelAt)}
+              options={[
+                ['last', '마지막 관측값'],
+                ...(s.labelAt !== undefined && !Number.isInteger(s.labelAt)
+                  ? [
+                      [
+                        String(s.labelAt),
+                        '선 위 · ' + label(Math.floor(s.labelAt)) + ' ~ ' + label(Math.ceil(s.labelAt)),
+                      ] as [string, string],
+                    ]
+                  : []),
+                ...s.values.flatMap((v, i): [string, string][] =>
+                  v === null ? [] : [[String(i), label(i) + ' · ' + v]],
+                ),
+              ]}
+              change={(v) => (v === 'last' ? clear([...p, 'labelAt']) : editSeries({ labelAt: Number(v) }))}
+            />
+            <p className="science-help">
+              이름표를 끌어 글자를 옮기고 연결 고리를 좌우로 끌어 가리킬 곳을 바꾸세요. Shift로 관측값에 맞춥니다.
+            </p>
+          </>
+        )}
         {remove('계열', m.series.length === 1)}
       </>
     )
@@ -243,7 +294,14 @@ export function ComboControls(props: ScienceProps<Chart>) {
         <div className="science-row">
           <button onClick={() => selectPart('categories')}>가로축·묶음</button>
           <button
-            onClick={() => selectPart('cut', m.cut ? undefined : { ...m, cut: comboBreak(m) })}
+            onClick={() =>
+              selectPart(
+                'cut',
+                m.cut
+                  ? undefined
+                  : { ...m, ...(m.zeroLine === 'center' && { zeroLine: 'left' as const }), cut: comboBreak(m) },
+              )
+            }
             title="자료가 없는 구간을 찾아 축을 줄입니다"
           >
             <Waves />
@@ -282,6 +340,19 @@ export function ComboControls(props: ScienceProps<Chart>) {
         )}
         {num(['inset'], '양끝 여백 (칸)', 0.5, 0, 5, 0.05)}
         {choose(['frame'], '테두리', { box: '상자', open: '위쪽 열기', axes: '축만' })}
+        <Pick
+          label="0 기준선"
+          value={m.zeroLine ?? 'off'}
+          options={[
+            ['off', '없음'],
+            ['left', '왼쪽 축'],
+            ...(m.right ? [['right', '오른쪽 축'] as [string, string]] : []),
+            ['center', m.cut ? '생략 해제 후 가운데 정렬' : m.right ? '두 축 가운데 맞춤' : '가운데 맞춤'],
+          ]}
+          change={(v) =>
+            v === 'off' ? clear(['zeroLine']) : v === 'center' ? change(centerCombo(m)) : set(['zeroLine'], v)
+          }
+        />
         {optional(['grid'], '격자 기준', m.right ? axisNames : { left: '왼쪽 축' })}
         {m.grid && (
           <>
@@ -372,6 +443,13 @@ export function ComboControls(props: ScienceProps<Chart>) {
             checked={s.values[i] === null}
             onChange={(v) => change(setComboValue(m, j, i, v ? null : 0))}
           />
+          {s.values[i] !== null && (
+            <div className="science-row">
+              <button onClick={() => selectPart('series:' + j, nameComboSample(m, j, i))}>
+                {s.label ? '이름표를 이 값에 연결' : '이 값에 계열 이름 붙이기'}
+              </button>
+            </div>
+          )}
           <button className="science-help" onClick={() => selectPart('group:' + i)}>
             이 범주 편집
           </button>

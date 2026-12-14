@@ -15,6 +15,7 @@ import { useTrajectory } from '../physics/mechanics/useTrajectory'
 import { useInclineTool } from '../physics/mechanics/useInclineTool'
 import { useBubbleInk } from '../charts/useBubbleInk'
 import { useRadarInk } from '../charts/useRadarInk'
+import { comboPointAt } from '../charts/combo-point-at'
 import { useComboInk } from '../charts/useComboInk'
 import { useColumnInk } from '../charts/useColumnInk'
 import { useNumberLine } from '../charts/useNumberLine'
@@ -686,6 +687,12 @@ export function Stage({
       },
     }
   }
+  function handleAt(e: React.MouseEvent<HTMLDivElement>) {
+    const key = (e.target as Element).closest('[data-handle]')?.getAttribute('data-handle') ?? null
+    if (key === null || selection.handles[+key]?.visual?.kind !== 'comboNode') return key
+    const r = guides.current!.getBoundingClientRect()
+    return String(comboPointAt(selection.handles, +key, focusPart, z, e.clientX - r.left, e.clientY - r.top))
+  }
   function context(e: React.MouseEvent<HTMLDivElement>) {
     if (preview || typing || (e.target as Element).closest('button,[data-slot]')) return
     const el = e.target as Element
@@ -701,7 +708,7 @@ export function Stage({
       plot.finish()
       return
     }
-    const key = el.closest('[data-handle]')?.getAttribute('data-handle')
+    const key = handleAt(e)
     const h = key ? selection.handles[+key] : undefined
     const text = tool === 'select' ? textAt(svg, drawing.text, e.clientX, e.clientY) : undefined
     if (text) {
@@ -853,7 +860,7 @@ export function Stage({
       gesture.current = wire.resize(e, edge) ?? null
       return
     }
-    const index = el.closest('[data-handle]')?.getAttribute('data-handle') ?? null
+    const index = handleAt(e)
     const deep = e.ctrlKey || e.metaKey
     const raw =
       el.closest('[data-layer]')?.getAttribute('data-layer') ??

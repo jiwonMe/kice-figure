@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 762, "height": 493},
+  "description": "2023-JUN-segyeji-Q16-F01 · 동아시아에서 오스트레일리아까지, 기준 지점과의 차이 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "기준 지점과의 월별 차이",
+      "x": 51.75,
+      "y": 398.86,
+      "width": 275.23,
+      "height": 360.89,
+      "fontSize": 21.6,
+      "strokeWidth": 1,
+      "categories": ["A", "B", "C"],
+      "series": [
+        {
+          "kind": "point",
+          "name": "1월 평균 기온 차이",
+          "values": [0.7, 1.6, -15.3],
+          "alignBar": 2,
+          "radius": 3.61,
+          "strokeWidth": 0.78,
+          "fill": "#ffffff"
+        },
+        {"name": "7월 평균 기온 차이", "kind": "point", "values": [1.4, -3.2, 1.3], "fill": "#000000", "radius": 3.78, "alignBar": 3},
+        {
+          "name": "1월 강수량 차이",
+          "kind": "bar",
+          "values": [-231, 203, -195],
+          "fill": "#e5e5e5",
+          "strokeWidth": 0.72,
+          "axis": "right"
+        },
+        {
+          "name": "7월 강수량 차이",
+          "kind": "bar",
+          "values": [15, -155, -31],
+          "fill": "#b3b3b3",
+          "strokeWidth": 0.72,
+          "axis": "right"
+        }
+      ],
+      "left": {
+        "max": 20,
+        "step": 10,
+        "labelGap": 6.25,
+        "min": -20,
+        "tickLength": 0,
+        "title": {"text": "(℃)", "dx": 0.76, "dy": 9.39, "fontSize": 21.7}
+      },
+      "categorySize": 25.6,
+      "categoryGap": 3.4,
+      "barGap": 2.42,
+      "barWidth": 28.1,
+      "zeroLine": "center",
+      "grid": "left",
+      "gridWidth": 0.83,
+      "gridDash": [4, 2.4],
+      "categoryAxis": {"grid": "between", "gridWidth": 0.84, "gridDash": []},
+      "right": {
+        "min": -300,
+        "max": 300,
+        "step": 150,
+        "labelGap": 7.24,
+        "tickLength": 0,
+        "title": {"text": "(mm)", "dx": 5.71, "dy": 9.19, "fontSize": 21.7}
+      },
+      "legend": {
+        "x": 147.5,
+        "y": -360.79,
+        "padding": 5.3,
+        "strokeWidth": 0.75,
+        "fontSize": 14.9,
+        "width": 127.73,
+        "swatchWidth": 10.2,
+        "swatchHeight": 11.1,
+        "rowHeight": 20.48,
+        "gap": 5.3,
+        "columns": 1
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "기온과 강수량의 기준 지점",
+      "x": 422.1,
+      "y": 37.48,
+      "width": 327.34,
+      "height": 368.08,
+      "projection": "miller",
+      "centralMeridian": 118.83372,
+      "scale": 4.596847,
+      "equator": 176.4277,
+      "fontSize": 22.5,
+      "strokeWidth": 0.99,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.92, "lon": 101.1107, "lat": 14.0175},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.92, "lon": 118.70973, "lat": 25.93028},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.92, "lon": 131.32707, "lat": -13.07348},
+        {
+          "label": "(가)",
+          "dx": 35.95,
+          "dy": -27.9,
+          "radius": 4.9,
+          "leader": true,
+          "leaderWidth": 0.72,
+          "leaderGap": 1.5,
+          "haloWidth": 4.5,
+          "fontSize": 23.5,
+          "lon": 103.5254,
+          "lat": 1.89534
+        }
+      ],
+      "borders": false,
+      "detail": 0.86,
+      "islandMinArea": 2.85,
+      "equatorLabel": true,
+      "equatorSide": "left"
+    },
+    {
+      "type": "text",
+      "name": "*  월평균 기온 차이 = 각 지역의 월평균",
+      "encode": {
+        "update": {
+          "x": {"value": 315.8},
+          "y": {"value": 448.9},
+          "text": {"value": "*  월평균 기온 차이 = 각 지역의 월평균 기온 − (가) 지역의 월평균 기온"},
+          "fontSize": {"value": 18.55},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "**  월 강수량 차이 = 각 지역의 월 강",
+      "encode": {
+        "update": {
+          "x": {"value": 282.65},
+          "y": {"value": 474.15},
+          "text": {"value": "**  월 강수량 차이 = 각 지역의 월 강수량 − (가) 지역의 월 강수량"},
+          "fontSize": {"value": 18.55},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

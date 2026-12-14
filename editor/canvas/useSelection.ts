@@ -1,3 +1,5 @@
+import { comboSelection } from '../../src/charts/combo-selection'
+import type { ComboChartMark } from '../../src/charts/combo-types'
 import { insertBed, sedimentBlockPart, formatBeds } from '../../src/earth/sediment-block-edit'
 import type { SedimentBlockMark } from '../../src/earth/sediment-block-types'
 import { dialogueAround, refitDialogue } from '../../src/workspace/dialogue-group'
@@ -88,6 +90,7 @@ export type Command =
   | 'partDuplicate'
   | 'sameKind'
   | 'splitBed' | 'copyBed' | 'evenBeds' | 'reverseBeds'
+  | 'comboAction'
   | 'pairConnect'
   | 'branchTest'
   | 'branchResult'
@@ -226,6 +229,9 @@ export function useSelection({
   const formatPoints = (format: PointFormat) => {
     if (plotPoints) update([[markPath(state.id), plotPoints.apply(format)]])
   }
+  const comboAction = inside && mark.type === 'comboChart'
+    ? comboSelection(mark as ComboChartMark,parts.map(p => p.focus))
+    : undefined
   const block = inside && mark.type === 'sedimentBlock' ? mark as SedimentBlockMark : undefined
   const beds = block ? [...new Set(parts.flatMap(p => {
     const b = sedimentBlockPart(block,p.focus)
@@ -404,6 +410,10 @@ export function useSelection({
     if(cmd==='reverseBeds' || cmd==='evenBeds'){
       if(!block || !beds.length) return
       return update([[markPath(state.id),formatBeds(block,beds,cmd==='evenBeds'?'equal':'reverse')]])
+    }
+    if (cmd === 'comboAction') {
+      if (comboAction) update([[markPath(state.id), comboAction.apply()]])
+      return
     }
     if (cmd === 'pairConnect') {
       if (!flow || !canConnectPairs) return
@@ -600,6 +610,7 @@ export function useSelection({
     canCopyParts,
     flowNodes,
     choices,
+    comboAction,
     singleBed, evenBeds: beds.length > 1, reverseBeds,
     canConnectPairs,
     canConnect,

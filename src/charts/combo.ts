@@ -24,11 +24,12 @@ export function comboChart(m: Chart) {
   }
   const marker = (x: number, y: number, style: Style, s: ComboSeries) =>
     seriesMarker(p, x, y, style, s.kind === "point" ? (s.strokeWidth ?? 0) : undefined);
+  if (l.zeroY !== undefined) p.line(0, l.zeroY, w, l.zeroY, sw * 0.92);
   if (m.grid) {
     const axis = axes[m.grid];
     if (!axis) throw Error("격자선이 참조하는 축을 추가하세요.");
     for (const t of axis.ticks)
-      if (t.y < -0.001 && t.y > -h + 0.001 && t.major) {
+      if (t.y < -0.001 && t.y > -h + 0.001 && t.major && (l.zeroY === undefined || Math.abs(t.y - l.zeroY) > 0.001)) {
         p.line(0, t.y, w, t.y, m.gridWidth ?? sw * 0.7, "#555555", m.gridDash ?? [4, 3]);
       }
   }
@@ -107,8 +108,7 @@ export function comboChart(m: Chart) {
     p.path(l.band.mask, 0, "white");
     p.path(l.band.d, m.cut?.strokeWidth ?? sw * 0.83);
   }
-  for (const {s, samples, style} of traces) {
-    let last;
+  for (const {s, samples, style, anchor} of traces) {
     for (const q of samples)
       if (q) {
         if (s.kind !== "bar") marker(q.x, q.y, style, s);
@@ -128,9 +128,8 @@ export function comboChart(m: Chart) {
             q.i,
           );
         }
-        last = q;
       }
-    if (last) offsetLabel(p, s.label, last, fs, fs * 1.4, 0);
+    if (anchor) offsetLabel(p, s.label, anchor, fs, fs * 1.4, 0, s.labelAt === undefined ? undefined : 0);
   }
   paintSeriesKey(p, l.keys, m.legend, sw, (s, style, x, y, w, h) => {
     if (s.kind === "bar") rectangle(x, y - h / 2, w, h, style);

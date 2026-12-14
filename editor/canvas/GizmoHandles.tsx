@@ -11,6 +11,7 @@ import {TrajectoryGrip} from '../physics/mechanics/TrajectoryGrip'
 import {NumberLineGrip} from '../charts/NumberLineGrip'
 import {RadarGrip} from '../charts/RadarGrip'
 import {BubbleGrip} from '../charts/BubbleGrip'
+import { comboPointAt } from '../charts/combo-point-at'
 import {ColumnGrip} from '../charts/ColumnGrip'
 import {StrokeGrip} from '../drawing/StrokeGrip'
 import {StripGrip} from '../diagrams/StripGrip'
@@ -116,6 +117,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'radarGrip':return <RadarGrip {...{shape,z}}/>
     case 'bubbleCenter':
     case 'bubbleRadius':return <BubbleGrip {...{shape,z}}/>
+    case 'comboAnchor':
     case 'comboHeading':
     case 'comboNode':
     case 'comboLimit':
@@ -661,6 +663,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'radarGrip':return label+' · '+shape.tip
     case 'bubbleCenter':return label+' · 좌표 이동 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절'
     case 'bubbleRadius':return shape.scale?'기준 반지름 · 모든 원과 범례를 함께 확대·축소':label+' · 둘레를 끌어 이 원의 크기 값 조절'
+    case 'comboAnchor':return label+' · 좌우로 끌기 · Shift 관측값에 맞춤 · Ctrl/⌘ 이름표 함께 이동'
     case 'comboHeading':return label+' · 위아래로 끌어 묶음 제목을 함께 이동 · Shift 기본 간격'
     case 'comboNode':return label+' · '+formatSize(shape.value)+' · 세로로 끌기 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절'
     case 'comboLimit':return label+' · '+formatSize(shape.value)+' · 세로로 끌어 범위 조절'
@@ -960,6 +963,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'radarGrip':return formatSize(s.value)+(s.part==='rotate'?'°':s.part==='edge'?'%':'')
     case 'bubbleCenter':return '('+formatSize(s.x)+', '+formatSize(s.y)+') · '+formatSize(s.value)
     case 'bubbleRadius':return (s.scale?'기준 반지름 ':'크기 값 ')+formatSize(s.value)
+    case 'comboAnchor':return Number.isInteger(s.at)?s.title:formatSize(s.at+1)+'번째'
     case 'comboNode':
     case 'comboLimit':
     case 'columnWidth':
@@ -1262,8 +1266,16 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
        onPointerEnter={e=>{
          if(e.buttons)return
          const b=e.currentTarget.ownerSVGElement!.getBoundingClientRect()
-         hoverAt({index:i,x:e.clientX-b.left,y:e.clientY-b.top,label})
+         const x=e.clientX-b.left,y=e.clientY-b.top
+         const index=comboPointAt(handles,i,focusPart,z,x,y)
+         hoverAt({index,x,y,label:handles[index].label})
        }}
+       onPointerMove={visual.kind==='comboNode'?e=>{
+         if(e.buttons)return
+         const b=e.currentTarget.ownerSVGElement!.getBoundingClientRect()
+         const x=e.clientX-b.left,y=e.clientY-b.top,index=comboPointAt(handles,i,focusPart,z,x,y)
+         if(index!==hover?.index)hoverAt({index,x,y,label:handles[index].label})
+       }:undefined}
        onPointerLeave={()=>hoverAt(undefined)}
        onFocus={e=>{if(e.currentTarget.matches(':focus-visible')){
          hoverAt({index:i,x:x*z,y:y*z,label})

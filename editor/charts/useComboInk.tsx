@@ -33,7 +33,7 @@ export function useComboInk(props: SeriesProps<Chart>) {
       if (!layout) return
       if (locked === undefined && (x < 0 || x > m.width || y > 0 || y < -m.height)) return
       const row = layout.traces[j]
-      const i = locked ?? layout.nearest(x)
+      const i = locked ?? layout.nearest(x - row.xOffset)
       const prior = row.samples[i]
       if (e.altKey) return prior ? { preview: prior, next: setComboValue(m, j, i, null), erase: true } : undefined
       const seeded = prior ? m : setComboValue(m, j, i, m.stacked && row.s.kind === 'bar' ? 0 : row.scale.base)

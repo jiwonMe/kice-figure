@@ -1,3 +1,4 @@
+import { slideComboAnchor } from '../../src/charts/combo-curve'
 import { comboCurve, comboLayout, type ComboSample } from '../../src/charts/combo-geometry'
 import { moveComboValue, resizeCombo } from '../../src/charts/combo-edit'
 import { clamp, compact } from '../../src/charts/axis-break'
@@ -23,7 +24,7 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
         return value === m.series[j].values[sample.i] ? [] : [[[...base, 'series', j, 'values', sample.i], value]]
       })
     }
-  for (const { j, s, side, samples, style } of traces) {
+  for (const { j, s, side, samples, style, anchor } of traces) {
     const seriesKey = 'series:' + j
     const axis = side === 'right' ? width : 0
     const first = samples.find((q) => q)
@@ -38,10 +39,8 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
         drag: () => [],
       })
     }
-    let last
     for (const q of samples)
       if (q) {
-        last = q
         const { i, x, y, value } = q
         const name = (m.categories[i].replaceAll('\n', '') || i + 1) + ' · ' + s.name
         const focus = 'value:' + j + ':' + i
@@ -84,20 +83,35 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
           })
         }
       }
-    if (s.label && last)
-      labels.push({
-        ...offsetGrip(
-          s.label,
-          last,
-          fs,
-          [...base, 'series', j, 'label'],
-          seriesKey,
-          s.name + ' 끝 라벨',
-          fs * 1.4,
-          0,
-        ),
-        showFor: undefined,
-      })
+    if (s.label && anchor) {
+      const path = [...base, 'series', j]
+      const name = offsetGrip(s.label, anchor, fs, [...path, 'label'], seriesKey, s.name + ' 이름표', fs * 1.4, 0)
+      const u = name.x - anchor.x,
+        v = name.y - anchor.y
+      labels.push(
+        { ...name, showFor: undefined },
+        {
+          x: anchor.x,
+          y: anchor.y,
+          focus: seriesKey,
+          showFor: [seriesKey],
+          label: s.name + ' 이름표 연결점',
+          cursor: 'ew-resize',
+          visual: { kind: 'comboAnchor', dx: u, dy: v, at: anchor.at, title: m.categories[Math.round(anchor.at)] },
+          drag: (dx, _dy, shift, free) => {
+            const a = slideComboAnchor(samples, s, anchor.x + dx, !!shift)
+            if (!a || a.at === anchor.at) return []
+            const changes: ReturnType<Drag> = [[[...path, 'labelAt'], a.at]]
+            if (!free)
+              changes.push(
+                [[...path, 'label', 'dx'], round(name.x - a.x)],
+                [[...path, 'label', 'dy'], round(name.y - a.y)],
+              )
+            return changes
+          },
+        },
+      )
+    }
   }
   for (const side of ['left', 'right'] as const) {
     const a = m[side],
@@ -120,6 +134,13 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
         const values = traces
           .filter((t) => t.side === side)
           .flatMap((t) => t.samples.flatMap((p) => (p ? [p.end] : [])))
+        if (m.zeroLine === 'center' && !m.cut) {
+          const edge = compact(Math.max(step, ...values.map((v) => Math.abs(v)), max ? next : -next))
+          return [
+            [[...base, side, 'min'], -edge],
+            [[...base, side, 'max'], edge],
+          ]
+        }
         if (m.stacked && traces.some((t) => t.side === side && t.s.kind === 'bar')) values.push(0)
         if (scale.cut) {
           const pad = Math.min(step, (max ? scale.max - scale.cut.high : scale.cut.low - scale.min) / 2)

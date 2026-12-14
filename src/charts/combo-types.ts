@@ -24,7 +24,11 @@ export interface ComboSeries {
   dash?: number[];
   showValues?: boolean;
   hideLegend?: boolean;
+  /** Zero-based bar series to align a line or point with, even on the opposite scale. */
+  alignBar?: number;
   label?: OffsetLabel;
+  /** Zero-based category position. Fractions follow line segments. Defaults to the last observation. */
+  labelAt?: number;
 }
 export type {SeriesLegend as ComboLegend} from "./series-key.js";
 import type {SeriesLegend as ComboLegend} from "./series-key.js";
@@ -50,6 +54,8 @@ export interface ComboChartMark extends DiagramPoint {
   inset?: number;
   frame?: "box" | "axes" | "open";
   grid?: "left" | "right";
+  /** Draw a solid zero reference. "center" keeps unbroken scales symmetric around 0. */
+  zeroLine?: ComboSide | "center";
   gridDash?: number[];
   gridWidth?: number;
   categoryAxis?: import("./category-axis.js").CategoryAxis;

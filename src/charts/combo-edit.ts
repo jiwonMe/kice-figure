@@ -5,7 +5,7 @@ import {readChartNumber as read, readSeriesTable} from "./chart-cells.js";
 import {type Sheet} from "../workspace/sheet.js";
 import type {Path} from "../workspace/figure-path.js";
 import {compact, clamp} from "./axis-break.js";
-import {comboLayout, type ComboSample} from "./combo-geometry.js";
+import {comboLayout, symmetricAxis, type ComboSample} from "./combo-geometry.js";
 import type {ComboAxis, ComboChartMark as Chart, ComboKind, ComboSide} from "./combo-types.js";
 export {makeCombo} from "./combo-presets.js";
 
@@ -34,9 +34,18 @@ export function removeComboPart(m: Chart, key: string): Chart {
   if (kind === "value") next.series[j].values[i] = null;
   else if (kind === "group" && m.categories.length > 1) {
     next.categories.splice(i, 1);
-    for (const s of next.series) s.values.splice(i, 1);
-  } else if (kind === "series" && m.series.length > 1) next.series.splice(j, 1);
-  else if (kind === "categories") delete next.categoryAxis;
+    for (const s of next.series) {
+      s.values.splice(i, 1);
+      if (s.labelAt !== undefined)
+        s.labelAt = Math.min(s.values.length - 1, s.labelAt > i ? Math.max(i, s.labelAt - 1) : s.labelAt);
+    }
+  } else if (kind === "series" && m.series.length > 1) {
+    next.series.splice(j, 1);
+    for (const s of next.series) {
+      if (s.alignBar === j) delete s.alignBar;
+      else if (s.alignBar !== undefined && s.alignBar > j) s.alignBar--;
+    }
+  } else if (kind === "categories") delete next.categoryAxis;
   else if (kind === "legend") delete next.legend;
   else if (kind === "cut") delete next.cut;
   else return m;
@@ -72,6 +81,12 @@ function domain(m: Chart, side: ComboSide, fit: boolean): ComboAxis | undefined 
   return {...original, min: compact(Math.floor(a / step + 1e-9) * step), max: maximum, step: compact(step)};
 }
 
+export function centerCombo(m: Chart): Chart {
+  const next: Chart = {...m, zeroLine: "center", left: symmetricAxis(m.left)};
+  if (m.right) next.right = symmetricAxis(m.right);
+  delete next.cut;
+  return next;
+}
 export function fitCombo(m: Chart, fit = false): Chart {
   const groups = m.categoryAxis?.groups;
   if (groups && groups.labels.length !== Math.ceil(m.categories.length / groups.span))
@@ -79,7 +94,7 @@ export function fitCombo(m: Chart, fit = false): Chart {
   const next = {...m, left: domain(m, "left", fit) ?? m.left};
   const right = domain(m, "right", fit);
   if (right) next.right = right;
-  return keepComboBreak(next);
+  return keepComboBreak(next.zeroLine === "center" && !next.cut ? centerCombo(next) : next);
 }
 export function addComboSeries(m: Chart, kind: ComboKind = "line", side: ComboSide = "left"): Chart {
   const names = new Set(m.series.map((s) => s.name));
@@ -96,6 +111,15 @@ export function updateComboSeries(m: Chart, j: number, patch: Partial<Chart["ser
   const next = {...m, series};
   const row = {...series[j], ...patch};
   series[j] = row;
+  if (row.kind === "bar") delete row.alignBar;
+  if (patch.kind && row.kind !== "bar" && m.series[j].kind === "bar") {
+    series.forEach((s, k) => {
+      if (s.alignBar === j) {
+        series[k] = {...s};
+        delete series[k].alignBar;
+      }
+    });
+  }
   if (patch.kind === "line" && row.strokeWidth === 0) delete row.strokeWidth;
   if (patch.kind === "point" && row.radius === 0) delete row.radius;
   if (patch.axis === "right" && !m.right) {
@@ -214,6 +238,15 @@ export function readComboTable(m: Chart, raw: string, transpose = false) {
     values,
     ...(old?.label?.text && old.label.text === old.name && {label: {...old.label, text: name}}),
   }));
+  const columns = new Map(data.map(({old}, j) => [old, j]));
+  for (const s of series) {
+    if (s.alignBar !== undefined) {
+      const target = columns.get(m.series[s.alignBar]);
+      if (target !== undefined && series[target].kind === "bar") s.alignBar = target;
+      else delete s.alignBar;
+    }
+    if (s.labelAt !== undefined) s.labelAt = Math.min(s.labelAt, categories.length - 1);
+  }
   const next = {...m, categories, series};
   if (next.categories.length !== m.categories.length) {
     delete next.barWidth;

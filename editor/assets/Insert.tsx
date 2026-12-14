@@ -248,6 +248,8 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   shareChart: ['구성비 막대', ChartColumn, '가로 세로 누적 막대 100% 비중 백분율 합계 비율 변화 산업 구성비 띠그래프 shareChart columnChart'],
   annualChart: ['연도별 추이', ChartLine, '시계열 연도 간격 시간 변화 선그래프 가구 수 인구 지수 꺾은선 annualChart'],
   groupedChart: ['묶음 누적 막대', ChartColumn, '지역별 남녀 성별 묶음 구분선 누적막대 비교 그래프 groupedChart'],
+  monthlyChart: ['월별 기온 비교', ChartLine, '기후 월평균 기온 선에 이름표 지시선 꺾은선 월별 기온 비교 monthlyChart'],
+  climateDelta: ['기온·강수량 차이', ChartNoAxesCombined, '기후 지점별 차이 기온과 강수량 차이 이중축 양수 음수 0 기준선 막대에 점 정렬 climateDelta'],
   climateChart: ['기후 그래프', ChartNoAxesCombined, '기온 강수량 월별 기후 그래프 이중축 기온과 강수량 climateChart'],
   compositionChart: ['누적 막대와 점', ChartNoAxesCombined, '구성비 연령층별 인구 비율 구성 비중 누적 막대와 점 아파트 비율 백분율 compositionChart'],
   demographicChart: ['인구와 성비', ChartNoAxesCombined, '연령별 연령대 인구와 성비 인구 구조 고령화 demographicChart'],

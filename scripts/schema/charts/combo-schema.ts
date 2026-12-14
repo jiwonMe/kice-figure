@@ -53,7 +53,16 @@ const series = object(
     dash,
     showValues: flag,
     hideLegend: flag,
+    alignBar: {
+      type: "integer",
+      minimum: 0,
+      description: "막대와 같은 가로 위치에 놓을 때 대상 막대 계열의 번호(0부터).",
+    },
     label: offsetLabel,
+    labelAt: {
+      ...zero,
+      description: "이름표가 가리킬 범주 번호(0부터). 선에서는 두 범주 사이의 소수도 가능. 기본은 마지막 값.",
+    },
   },
   ["name", "kind", "values"],
 );
@@ -75,6 +84,10 @@ export const comboChart = {
       inset: zero,
       frame: {enum: ["box", "axes", "open"]},
       grid: {enum: ["left", "right"]},
+      zeroLine: {
+        enum: ["left", "right", "center"],
+        description: "0 기준선. center는 생략선 없는 좌우 축에서 음수와 양수를 대칭 배치한다.",
+      },
       gridDash: dash,
       gridWidth: zero,
       categoryTicks: {enum: ["center", "between"]},

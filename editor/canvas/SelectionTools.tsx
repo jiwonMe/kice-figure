@@ -273,6 +273,7 @@ export function SelectionMenu({
               {item('splitBed', Scissors, '이 층을 둘로 나누기')}
               {item('copyBed', CopyPlus, '아래에 같은 층 복제')}
             </>}
+            {t.comboAction && item('comboAction', t.comboAction.icon === 'label' ? Type : AlignCenterHorizontal, t.comboAction.title)}
             {t.evenBeds && item('evenBeds', Equal, '선택한 층 두께 맞추기')}
             {t.reverseBeds && item('reverseBeds', ArrowLeftRight, '사층리 방향 뒤집기')}
             {t.choices.length > 0 && <>

@@ -12,6 +12,8 @@ export const presets = {
   shareChart: "행마다 원자료를 100% 누적으로 표시하는 구성비 막대와 비율 축",
   annualChart: "연도 간격을 반영한 시계열 꺾은선",
   groupedChart: "반복 범주별 제목이 있는 묶음 누적 막대",
+  monthlyChart: "여러 지역의 월평균 기온 세 선, 연결점과 이름표",
+  climateDelta: "기온과 강수량의 차이, 막대에 맞춘 점과 두 축의 공통 0선",
   climateChart: "월별 기온과 강수량",
   compositionChart: "연령층별 구성비, 누적 막대와 점",
   demographicChart: "연령별 인구와 성비",
@@ -54,13 +56,17 @@ The following keys are PRESET IDS, not arbitrary mark types or fields. Insert th
 /** Extra keys whose underlying mark differs from the tool name or whose
  * short Korean title alone does not describe the result. */
 const templateTerms: [keyof typeof presets, RegExp][] = [
-  ["quadrantPlot", /사분면|원점중심|중앙원점|음수.*산점도|산점도.*음수|기후값차이|기온차이|강수량차이/],
+  ["quadrantPlot", /사분면|원점중심|중앙원점|음수.*산점도|산점도.*음수|(?:기온|강수량).*산점도|산점도.*(?:기온|강수량)/],
+  ["climateDelta", /^(?=.*(?:두축|이중축|막대|기준선|\d+월))(?=.*(?:기온|강수량|강우량))(?=.*(?:차이|편차))/],
+  ["quadrantPlot", /기후값차이|기온차이|강수량차이/],
   ["dishPair", /건열.*(?:용기|위와옆|시료|샬레|옆면)|퇴적.*원형용기/],
   ["crackSample", /건열(?:사진|지표|표면|관찰)/],
   ["rippleSample", /연흔(?:사진|지표|표면|관찰)/],
   ["shareChart", /100%누적|구성비막대|띠그래프|막대.*구성비|가로누적|비율막대|백분율막대/],
   ["annualChart", /시계열|연도별(?:추이|변화|선|꺾은선)|연도간격|연도차이|연도에비례|가구수변화/],
   ["groupedChart", /묶음누적|범주묶기|묶은막대|남녀.*(?:막대|지역별)|지역별.*남녀|막대.*묶음/],
+  ["climateDelta", /(?:기온|강수량|강우량).*(?:차이|편차)|막대에점|이중축.*(?:음수|편차|기준선)/],
+  ["monthlyChart", /^(?!.*(?:강수|강우)).*(?:월(?:평균|별)기온|(?:기온|기후).*비교.*(?:선|꺾은선)|(?:세지역|여러지역).*기온)/],
   ["climateChart", /기후그래프|기후도표|기온.*강수|강수.*기온|기온.*강우|강우.*기온|월별강수량/],
   ["compositionChart", /연령층별인구비율|연령별인구구성비|누적막대.*점|인구비율.*아파트|막대와점/],
   ["demographicChart", /인구.*성비|성비.*인구|연령별인구|연령대별인구/],

@@ -197,6 +197,80 @@ export default {
     await wait(260);
     assert.deepEqual(await get(),initial);
   },
+  async monthlyChart({page, insert, get, shot, pick, h, drag, wait}) {
+    await insert("월별 기온 비교");
+    const m = await get();
+    assert.equal(m.categories.length, 12);
+    assert.equal(m.series[0].labelAt, 4.5);
+    await pick("편집 대상", "series:0");
+    const grip = h("(가) 이름표 연결점");
+    await shot("climate-start");
+    const first = await grip.boundingBox();
+    assert(first);
+    await drag(grip, 47, 0);
+    const p = await get();
+    assert(p.series[0].labelAt > 4.5);
+    assert.notEqual(p.series[0].label.dx, m.series[0].label.dx);
+    assert.deepEqual(p.series[0].values, m.series[0].values);
+    await page.keyboard.down("Shift");
+    await drag(grip, -29, 0);
+    await page.keyboard.up("Shift");
+    assert(Number.isInteger((await get()).series[0].labelAt));
+    const v = await h("2 · (나) 값").boundingBox();
+    await page.mouse.click(v.x + v.width / 2, v.y + v.height / 2, {button: "right"});
+    await page.getByRole("menuitem", {name: "이름표를 이 값에 연결"}).click();
+    await wait();
+    assert.equal((await get()).series[1].labelAt, 1);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait();
+    const name = await page
+      .locator(".drawing text[data-label-index]")
+      .filter({hasText: /^\(다\)$/})
+      .first()
+      .boundingBox();
+    await page.mouse.dblclick(name.x + name.width / 2, name.y + name.height / 2);
+    const field = page.getByRole("textbox", {name: "라벨 편집"});
+    assert.equal(await field.inputValue(), "(다)");
+    await field.fill("지점 C");
+    await field.press("Enter");
+    await wait(260);
+    assert.equal((await get()).series[2].label.text, "지점 C");
+    await shot("climate-label");
+  },
+  async climateDelta({page, get, insert, tap, wait, h, shot, drag, pick}) {
+    await insert("기온·강수량 차이");
+    const m = await get();
+    assert.equal(m.zeroLine, "center");
+    const dot = h("C · 1월 기온 차이 값");
+    const bar = h("C · 1월 강수량 차이 값", ".part-hit");
+    const mid = async (target) => {
+      const r = await target.boundingBox();
+      return r.x + r.width / 2;
+    };
+    assert(Math.abs((await mid(dot)) - (await mid(bar))) < 0.1);
+    await shot("climate-pair");
+    await pick("편집 대상", "series:0");
+    await pick("가로 위치", "center");
+    assert(Math.abs((await mid(dot)) - (await mid(bar))) > 4);
+    await tap(dot);
+    await page.keyboard.down("Shift");
+    await tap(bar);
+    await page.keyboard.up("Shift");
+    const b = await dot.boundingBox();
+    await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2, {button: "right"});
+    await page.getByRole("menuitem", {name: "선택한 막대에 점 맞추기"}).click();
+    await wait(215);
+    assert.equal((await get()).series[0].alignBar, 2);
+    assert(Math.abs((await mid(dot)) - (await mid(bar))) < 0.1);
+    await tap(h("A · 1월 기온 차이 값"));
+    await pick("편집 대상", "left");
+    await drag(h("왼쪽 축 최댓값"), 0, -31);
+    const out = await get();
+    assert(out.left.max > 20);
+    assert.equal(out.left.min, -out.left.max);
+    assert.deepEqual(m.series, out.series);
+    await shot("climate-axes");
+  },
   async annualChart({page, insert, wait, shot, get, pick}) {
     await insert("연도별 추이");
     const tools = page.locator(".column-ink");
