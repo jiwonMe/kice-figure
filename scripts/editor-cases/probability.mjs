@@ -3,6 +3,48 @@ const grip = (p, name) => p.locator('g[data-gizmo="kitGrip"][aria-label="' + nam
 const fields = (page) => page.getByRole("textbox", {name: "라벨 편집"});
 const click = (page, key) => page.getByRole("button", {name: key, exact: true}).first().click();
 export default {
+  async kitNormal({page, insert, shot, wait, last}) {
+    await insert("표준정규분포표");
+    const n = page.locator(".canvas-properties").getByLabel("캔버스 z 간격");
+    await n.waitFor({timeout: 16000});
+    await shot("kit-normal");
+    await n.fill("0.2");
+    await n.press("Enter");
+    await wait(270);
+    const first = await last();
+    assert.equal(first.rows[2].cells[0], "0.7");
+    assert.equal(first.rows[2].cells[1], "0.258");
+    await page.locator(".right").getByLabel("행별 z값").fill("0.1, 0.6, 1.5");
+    await page.getByRole("button", {name: "확률 다시 계산", exact: true}).click();
+    await wait(300);
+    const changed = await last();
+    assert.deepEqual(
+      changed.rows.slice(1).map((q) => q.cells[1]),
+      ["0.040", "0.226", "0.433"],
+    );
+    assert.equal(await page.locator(".drawing svg").getByText("$z$").count(), 0);
+    await shot("kit-normal-recalculated");
+  },
+  async kitFormula({page, insert, shot, last, wait}) {
+    await insert("숫자 카드");
+    const part = grip(page, "카드 1");
+    await part.dblclick();
+    await fields(page).fill("$\\sqrt{2}$");
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(
+      () => document.querySelectorAll(".drawing .mark-path path").length > 12,
+      {},
+      {timeout: 12000},
+    );
+    await wait(420);
+    const data = await last();
+    assert.equal(data.items[0].text, "$\\sqrt{2}$");
+    await shot("kit-formula");
+    await part.dblclick();
+    assert.equal(await fields(page).inputValue(), "$\\sqrt{2}$");
+    await page.keyboard.press("Escape");
+  },
+
   async kitMatrix({page, insert, shot, drag, last, wait, h}) {
     await insert("행·열 카드");
     await grip(page, "카드 1").waitFor();

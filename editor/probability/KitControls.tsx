@@ -61,7 +61,7 @@ function Matrix({ m, change }: { m: Kit; change: (m: Kit) => void }) {
         }}
       />
       <p className="science-help">
-        행은 줄바꿈, 칸은 쉼표나 탭으로 구분합니다. 스프레드시트에서 붙여넣거나 1/2로 분수를 입력하세요.
+        행은 줄바꿈, 칸은 쉼표나 탭으로 구분합니다. 스프레드시트에서 붙여넣거나 1/2로 분수를 입력하세요. 수식은 $a^2$처럼 입력합니다.
       </p>
       {error && (
         <p role="alert" className="text-red-300 text-xs">

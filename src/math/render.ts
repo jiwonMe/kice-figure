@@ -63,6 +63,7 @@ function result(
       widthMm: out.widthMm,
       heightMm: out.heightMm,
       count: report.objectCount,
+      ...(labels.length === 1 && {singleLabel: labels[0]}),
       items,
       warnings: issues(report.warnings, extra),
       renderer,

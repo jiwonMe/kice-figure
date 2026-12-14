@@ -1,0 +1,69 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 491,
+    "height": 466
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "table",
+      "name": "표준정규분포표",
+      "x": 9,
+      "y": 8.54,
+      "columns": [
+        {
+          "width": 141.9
+        },
+        {
+          "width": 331.05
+        }
+      ],
+      "fontSize": 46,
+      "font": "kice:math",
+      "digitSpacing": 1.84,
+      "rowHeight": 74.6933,
+      "padding": 2,
+      "strokeWidth": 1.56,
+      "rows": [
+        {
+          "fontSize": 46.4,
+          "cells": [
+            "$z$",
+            "$\\mathrm{P}(0\\leq Z\\leq z)$"
+          ]
+        },
+        {
+          "cells": [
+            "0.6",
+            "0.226"
+          ]
+        },
+        {
+          "cells": [
+            "0.8",
+            "0.288"
+          ]
+        },
+        {
+          "cells": [
+            "1.0",
+            "0.341"
+          ]
+        },
+        {
+          "cells": [
+            "1.2",
+            "0.385"
+          ]
+        },
+        {
+          "cells": [
+            "1.4",
+            "0.419"
+          ]
+        }
+      ]
+    }
+  ]
+}

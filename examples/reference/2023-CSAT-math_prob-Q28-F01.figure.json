@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1036,
+    "height": 376
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1036,
+      "dsl": "# 확률밀도함수의 넓이는 1이고 봉우리 왼쪽의 넓이는 5/8이다. 모수 a를 기준으로 b와 c를 계산한다.\n@version: \"1.1.0\"\n@printWidthMm: 87.63\n@frame: x=-0.51925963, y=-0.58529265, width=5.1825913, height=1.88094047\n@axes: xMin=-0.48924462, xMax=4.63331666, yMin=-0.55527764, yMax=1.1855928, lineWidth=1.1, showLabels=false\n@let: a = sqrt(10/(5/8))\n@let: b = a*5/8\n@let: c = 2/a\nO: FreePoint(0, 0)\nP: FreePoint(${b}, ${c})\nA: FreePoint(${a}, 0)\nB: Projection(P onto Axis(x))\nC: Projection(P onto Axis(y))\nCP: Segment(C -> P)\nBP: Segment(B -> P)\nOP: Segment(O -> P)\nPA: Segment(P -> A)\n---annotations---\nlx: Text(x=4.56328164, y=-0.12006003, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.09904952, y=1.11055528, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.11405703, y=-0.13506753, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_O: Annotation(O, visible=true, pointSize=0)\nann_P: Annotation(P, visible=true, pointSize=0)\nann_A: Annotation(A, visible=true, pointSize=0)\nann_B: Annotation(B, visible=true, pointSize=0)\nann_C: Annotation(C, visible=true, pointSize=0)\nann_CP: Annotation(CP, visible=true, lineDash=[3.9, 2.65], lineWidth=1.04)\nann_BP: Annotation(BP, visible=true, lineDash=[3.9, 2.65], lineWidth=1.04)\nla: Text(x=4.0130065, y=-0.10505253, text=\"$a$\", isLatex=true, fontSize=16)\nlb: Text(x=2.50225113, y=-0.13506753, text=\"$b$\", isLatex=true, fontSize=16)\nlc: Text(x=-0.07903952, y=0.51525763, text=\"$c$\", isLatex=true, fontSize=16)\nann_OP: Annotation(OP, visible=true, lineWidth=2.08)\nann_PA: Annotation(PA, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

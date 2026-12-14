@@ -1,3 +1,4 @@
+import type {FormulaLoader} from "../math/inline.js";
 import {printLabelWidth} from "../print/typography.js";
 import {DiagramPainter} from "../graphics/diagram.js";
 import type {Kit} from "./types.js";
@@ -6,7 +7,7 @@ import {drawBag, drawBin} from "./containers.js";
 import {drawCard, drawBall} from "./tokens.js";
 import {drawCoin, drawDie, drawChair} from "./pieces.js";
 
-export function probabilityKit(m: Kit) {
+export function probabilityKit(m: Kit, formulas?: FormulaLoader) {
   const l = kitLayout(m);
   const {width, indexSize, sw, cells, label, labelSize, captionGap} = l;
   const p = new DiagramPainter(sw);
@@ -48,7 +49,7 @@ export function probabilityKit(m: Kit) {
   }[m.kind];
   const ordered = m.layout === "ring" ? [...cells].sort((a, b) => a.y - b.y) : cells;
   for (const c of ordered) {
-    draw(p, m, l, c);
+    draw(p, m, l, c, formulas);
     if (c.item.caption)
       p.text(
         c.x,

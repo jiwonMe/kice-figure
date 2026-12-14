@@ -90514,6 +90514,10 @@
           "type": "number",
           "exclusiveMinimum": 0
         },
+        "digitSpacing": {
+          "type": "number",
+          "minimum": 0
+        },
         "fit": {
           "type": "boolean"
         },

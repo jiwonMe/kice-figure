@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 851,
+    "height": 371
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 851,
+      "dsl": "# 직사각형 도로망. 가로 4칸과 세로 2칸을 등분하고 두 도로의 교점 P를 표시한다.\n@version: \"1.1.0\"\n@printWidthMm: 71.97\n@frame: x=-0.34111842, y=-0.21743421, width=5.59868421, height=2.44078947\n@let: w = 1.2279605263157896\n@let: h = 1\nA: FreePoint(0, 0)\nC: FreePoint(${4*w}, 0)\nD: FreePoint(0, ${2*h})\nB: FreePoint(${4*w}, ${2*h})\nAC: Segment(A -> C)\nCB: Segment(C -> B)\nDB: Segment(D -> B)\nAD: Segment(A -> D)\nL1: PointOnPath(AC, t=0.25)\nU1: PointOnPath(DB, t=0.25)\nL1U1: Segment(L1 -> U1)\nL2: PointOnPath(AC, t=0.5)\nU2: PointOnPath(DB, t=0.5)\nL2U2: Segment(L2 -> U2)\nL3: PointOnPath(AC, t=0.75)\nU3: PointOnPath(DB, t=0.75)\nL3U3: Segment(L3 -> U3)\nM: PointOnPath(AD, t=0.5)\nN: PointOnPath(CB, t=0.5)\nMN: Segment(M -> N)\nP: Intersect(L3U3, MN, index=0)\n---annotations---\nann_A: Annotation(A, visible=true, pointSize=3.52, label=\"$\\mathrm{A}$\", labelPosition=\"left\", labelDistance=10, labelSize=39.1)\nann_C: Annotation(C, visible=true, pointSize=0)\nann_D: Annotation(D, visible=true, pointSize=0)\nann_B: Annotation(B, visible=true, pointSize=3.52, label=\"$\\mathrm{B}$\", labelPosition=\"right\", labelDistance=11.5, labelSize=39.1)\nann_L1: Annotation(L1, visible=true, pointSize=0)\nann_U1: Annotation(U1, visible=true, pointSize=0)\nann_L2: Annotation(L2, visible=true, pointSize=0)\nann_U2: Annotation(U2, visible=true, pointSize=0)\nann_L3: Annotation(L3, visible=true, pointSize=0)\nann_U3: Annotation(U3, visible=true, pointSize=0)\nann_M: Annotation(M, visible=true, pointSize=0)\nann_N: Annotation(N, visible=true, pointSize=0)\nann_P: Annotation(P, visible=true, pointSize=3.52, label=\"$\\mathrm{P}$\", labelPosition=\"bottom-right\", labelDistance=12, labelSize=39.1)\nann_AC: Annotation(AC, visible=true, lineWidth=2.08)\nann_CB: Annotation(CB, visible=true, lineWidth=2.08)\nann_DB: Annotation(DB, visible=true, lineWidth=2.08)\nann_AD: Annotation(AD, visible=true, lineWidth=2.08)\nann_L1U1: Annotation(L1U1, visible=true, lineWidth=2.08)\nann_L2U2: Annotation(L2U2, visible=true, lineWidth=2.08)\nann_L3U3: Annotation(L3U3, visible=true, lineWidth=2.08)\nann_MN: Annotation(MN, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {probabilityTable} from '../src/probability/distribution'
 import {isKitPreset,makeKit,type KitPreset} from '../src/probability/presets'
 import {isMathPreset,mathMark,mathPresets,type MathPreset} from '../src/math/presets'
 import {switchGrid} from '../src/maps/coordinate-grid'
@@ -61,6 +62,8 @@ export type ObjectKind =
   | 'koreaMap'
   | 'table'
   | 'crossTable'
+  | 'normalTable'
+  | 'distributionTable'
   | 'crackSample'
   | 'rippleSample'
   | 'dishPair'
@@ -540,6 +543,7 @@ export function createObject(
     }
     case 'koreaMap':
       return { type: kind, ...frame(250, 238), level: 'province', fontSize: size(15), regions: [] }
+    case 'normalTable':case 'distributionTable':return probabilityTable(kind,cx,cy,unit)
     case 'crossTable':
       return {
         type:'table', name:'교차표', x:cx-size(168), y:cy-size(69),

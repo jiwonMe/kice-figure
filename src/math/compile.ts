@@ -2,7 +2,7 @@ import type {GroupMark, Mark} from "vega";
 import type {MathDiagramMark, MathScene, VectorShape} from "./types.js";
 import {mathScene} from "./math-runtime.js";
 const v = <const T>(value: T) => ({value});
-function primitive(q: VectorShape): Mark {
+export function mathPrimitive(q: VectorShape): Mark {
   if (q.kind === "text")
     return {
       type: "text",
@@ -41,6 +41,6 @@ export function mathDiagram(m: MathDiagramMark, scene: MathScene = mathScene(m))
     ...(m.name && {name: m.name}),
     clip: true,
     encode: {update: {x: v(m.x), y: v(m.y), width: v(scene.width), height: v(scene.height), fill: v("transparent")}},
-    marks: scene.items.map(primitive),
+    marks: scene.items.map(mathPrimitive),
   };
 }

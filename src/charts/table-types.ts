@@ -50,6 +50,8 @@ interface TableLayout extends TableStyle {
   x: number;
   y: number;
   rowHeight?: number;
+  /** Additional horizontal space between digits in fixed, numeric cells. */
+  digitSpacing?: number;
   snap?: boolean;
   stroke?: string;
   strokeWidth?: number;

@@ -45,6 +45,7 @@ export type MathScene = {
   items: VectorShape[];
   warnings: Diagnostic[];
   count: number;
+  singleLabel?: Frame;
   renderer: "upmath" | "mathjax";
   fallback?: boolean;
 };

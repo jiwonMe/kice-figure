@@ -80,6 +80,7 @@ const layout = object(
     },
     from: dataSource,
     rowHeight: positive,
+    digitSpacing: nonnegative,
     ...cellStyle,
     stroke: nonempty,
     strokeWidth: nonnegative,

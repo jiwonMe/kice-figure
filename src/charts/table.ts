@@ -1,3 +1,6 @@
+import {setDecimalText} from "./table-number.js";
+import {formulaInk, isInlineFormula, type FormulaLoader} from "../math/inline.js";
+import {mathPrimitive} from "../math/compile.js";
 import {drawTableText} from "./table-inline.js";
 import {drawDiagonal} from "./table-diagonal.js";
 import {bindText} from "../print/text-source.js";
@@ -42,7 +45,7 @@ export function layoutColumns(mark: TableMark): (TableStyle & {width: number; fi
   });
 }
 
-export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: Allocate): GroupMark {
+export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: Allocate, formulas?: FormulaLoader): GroupMark {
   const columns = layoutColumns(mark), {rows = []} = mark;
   const size = mark.fontSize ?? 18,
     step = mark.rowHeight ?? size * 1.6;
@@ -99,7 +102,17 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
         left: c === 0,
         right: last === columns.length
       });
-      if ("text" in cell && drawTableText(answers, cells.at(-1)!, contents, index, mark.stroke, mark.strokeWidth)) {
+      if ("text" in cell && isInlineFormula(cell.text)) {
+        const b = cells.at(-1)!;
+        const ink=formulaInk(cell.text,{x:b.x+b.w/2+b.dx,y:b.y+b.h/2+b.dy,width:Math.max(1,b.w-2*b.padding),
+          height:b.h*.92,fontSize:b.fontSize,align:b.align},formulas);
+        answers.push(...ink.map(mathPrimitive));
+        b.text="";
+        b.fit=false;
+      } else if ("text" in cell && setDecimalText(answers,cells.at(-1)!,mark.digitSpacing)) {
+        cells.at(-1)!.text="";
+        cells.at(-1)!.fit=false;
+      } else if ("text" in cell && drawTableText(answers, cells.at(-1)!, contents, index, mark.stroke, mark.strokeWidth)) {
         const box = cells.at(-1)!;
         box.text = "";
         box.fit = false;

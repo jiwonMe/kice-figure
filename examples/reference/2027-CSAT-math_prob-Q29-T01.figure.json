@@ -1,0 +1,77 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1288,
+    "height": 214
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "table",
+      "name": "이산확률분포표",
+      "x": 9,
+      "y": 8.52,
+      "columns": [
+        {
+          "width": 229.6
+        },
+        {
+          "width": 148.9
+        },
+        {
+          "width": 148.45
+        },
+        {
+          "width": 148.75
+        },
+        {
+          "width": 148.4
+        },
+        {
+          "width": 148.94
+        },
+        {
+          "width": 148.55
+        },
+        {
+          "width": 148.48
+        }
+      ],
+      "strokeWidth": 1.54,
+      "fontSize": 46.7,
+      "font": "kice:math",
+      "padding": 2,
+      "rows": [
+        {
+          "height": 95.1,
+          "cells": [
+            "$X$",
+            "$-3k$",
+            "$-2k$",
+            "$-k$",
+            "$k$",
+            "$2k$",
+            "$3k$",
+            {
+              "text": "합계",
+              "font": "kice:serif"
+            }
+          ]
+        },
+        {
+          "height": 101.9,
+          "cells": [
+            "$\\mathrm{P}(X=x)$",
+            "$a^2$",
+            "$b$",
+            "$a$",
+            "$a$",
+            "$b$",
+            "$a^2$",
+            "1"
+          ]
+        }
+      ]
+    }
+  ]
+}

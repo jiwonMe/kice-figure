@@ -117,6 +117,8 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   lineChart: ['꺾은선그래프', ChartLine, '차트 선 그래프 plotSeries'],
   scatter: ['산점도', ChartScatter, '차트 점 그래프 scatter'],
   table: ['자료표', Table2, '표 table'],
+  normalTable: ['표준정규분포표', Table2, '표준 정규분포표 수학 통계 z 확률 계산 누적확률 normalTable'],
+  distributionTable: ['이산확률분포표', Table2, '확률분포표 수학 통계 이산 확률변수 기댓값 분산 distributionTable'],
   crossTable: ['교차표', Table2, '대각선 사선 머리글 분할 비교표 교차분석 table'],
   text: ['텍스트', Type, '글자 text'],
   bitmapPlate: ['삽화·주석', ImageUp, '평가원 그림 비트맵 생성 보조선 지시선 라벨 이미지 AI image annotation bitmapPlate'],

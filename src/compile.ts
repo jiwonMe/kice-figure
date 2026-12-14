@@ -1,5 +1,5 @@
 import {mathDiagram} from "./math/compile.js";
-import {mathKey, prepareMath, type MathScenes} from "./math/prepare.js";
+import {mathKey, preparedFormula, prepareMath, type MathScenes} from "./math/prepare.js";
 import {sedimentSurface} from "./earth/sediment-surface.js";
 import {sedimentBlock} from "./earth/sediment-block.js";
 import {radarChart} from "./charts/radar.js";
@@ -321,7 +321,7 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
     } else if (mark.type === "inductionLoop") {
       emit(inductionLoop(mark), mark);
     } else if (mark.type === "probabilityKit") {
-      emit(probabilityKit(mark), mark);
+      emit(probabilityKit(mark,preparedFormula(context.math)), mark);
     } else if (mark.type === "examCard") {
       emit(examCard(mark), mark);
     } else if (mark.type === "symbolLegend") {
@@ -412,7 +412,7 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       compileScope(group, scales, where + ".marks", context);
       emit(group as GroupMark);
     } else if (mark.type === "table") {
-      emit(table(mark, allocate, allocateMeasurement));
+      emit(table(mark, allocate, allocateMeasurement,preparedFormula(context.math)));
     } else if (mark.type === "plateauSeries") {
       if (!scales.has(mark.x.scale) || !scales.has(mark.y.scale)) throw new TypeError(where + " requires x and y scales in scope");
       emit(plateauSeries(mark, allocate));

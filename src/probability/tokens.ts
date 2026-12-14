@@ -1,3 +1,5 @@
+import {isInlineFormula, formulaInk, type FormulaLoader} from "../math/inline.js";
+import {mathPrimitive} from "../math/compile.js";
 import type {DiagramPainter} from "../graphics/diagram.js";
 import {printLabelWidth} from "../print/typography.js";
 import type {Cell, KitLayout} from "./layout.js";
@@ -10,9 +12,19 @@ export const shades: Record<Shade, string> = {
   gray: "#888888",
   ink: "#333333",
 };
-export function label(p: DiagramPainter, m: Kit, c: Cell, fs: number, fill: string) {
+export function label(p: DiagramPainter, m: Kit, c: Cell, fs: number, fill: string, formulas?: FormulaLoader) {
   const {item, x, y, angle, width, height} = c;
   if (!item.text) return;
+  if (isInlineFormula(item.text) && m.kind !== "chair") {
+    const inset = m.kind === "ball" ? 0.68 : 0.77;
+    const ink = formulaInk(
+      item.text,
+      {x, y, width: width * inset, height: height * inset, angle, fontSize: item.fontSize ?? fs, color: fill},
+      formulas,
+    );
+    p.marks.push(...ink.map(mathPrimitive));
+    return;
+  }
   const frac = item.text.match(/^\s*(?:\\(?:d?frac)\{([^{}]*)\}\{([^{}]*)\}|(-?\d+)\/(\d+))\s*$/);
   const rad = (angle * Math.PI) / 180,
     co = Math.cos(rad),
@@ -32,7 +44,7 @@ export function label(p: DiagramPainter, m: Kit, c: Cell, fs: number, fill: stri
     });
   } else at(item.text, adjust(item.text, width * (m.kind === "ball" ? 0.78 : 0.84)));
 }
-export function drawCard(p: DiagramPainter, m: Kit, l: KitLayout, c: Cell) {
+export function drawCard(p: DiagramPainter, m: Kit, l: KitLayout, c: Cell, formulas?: FormulaLoader) {
   const {angle, x, y, width: w, height: h, item} = c;
   const rad = (angle * Math.PI) / 180,
     co = Math.cos(rad),
@@ -148,9 +160,9 @@ export function drawCard(p: DiagramPainter, m: Kit, l: KitLayout, c: Cell) {
       p.path(d, Math.min(0.24 * pen, 0.006 * w), undefined, "#686868");
     }
   }
-  label(p, m, c, l.fs, item.back || ["ink", "gray"].includes(item.shade ?? "white") ? "white" : "black");
+  label(p, m, c, l.fs, item.back || ["ink", "gray"].includes(item.shade ?? "white") ? "white" : "black", formulas);
 }
-export function drawBall(p: DiagramPainter, m: Kit, l: KitLayout, c: Cell) {
+export function drawBall(p: DiagramPainter, m: Kit, l: KitLayout, c: Cell, formulas?: FormulaLoader) {
   const {item, x, y, width: w} = c;
   const shade = item.shade ?? (item.back ? "ink" : "silver");
   const [light, edge] =
@@ -188,5 +200,5 @@ export function drawBall(p: DiagramPainter, m: Kit, l: KitLayout, c: Cell) {
           },
   );
   if (seat) p.circle(x, y, 0.39 * w, 0, item.shade === "silver" ? "#d8d8d8" : shades[item.shade ?? "pale"]);
-  label(p, m, c, l.fs, ["ink", "gray"].includes(shade) ? "white" : "black");
+  label(p, m, c, l.fs, ["ink", "gray"].includes(shade) ? "white" : "black", formulas);
 }

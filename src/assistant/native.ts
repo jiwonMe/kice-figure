@@ -17,6 +17,8 @@ export const presets = {
   foldingChairs: "접이식 의자 배치",
   circuit: "전기 회로와 도선·소자",
   table: "표, 병합 셀",
+  normalTable:"표준정규분포표, 첫째 열 z와 구간 확률",
+  distributionTable:"이산확률변수의 확률분포표",
   dishPair: "같은 건열 시료를 위와 옆에서 본 두 원형 용기",
   crackSample: "건열 관찰용 흑백 지표 모식도",
   rippleSample: "연흔 관찰용 흑백 지표 모식도",
@@ -72,6 +74,8 @@ The following keys are PRESET IDS, not arbitrary mark types or fields. Insert th
 /** Extra keys whose underlying mark differs from the tool name or whose
  * short Korean title alone does not describe the result. */
 const templateTerms: [keyof typeof presets, RegExp][] = [
+  ["normalTable", /정규분포표|정규분포확률|z값/],
+  ["distributionTable", /이산확률변수|확률분포표/],
   ["probabilityKit", /카드배열|카드배치|행과열|행열카드|빈카드|자리카드/],
   ["tileGrid", /타일|바둑판|체스판|칸색칠/],
   ["cardBag", /(?:카드|쪽지|번호표).*주머니|주머니.*(?:카드|쪽지|번호표)/],

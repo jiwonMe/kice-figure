@@ -89,6 +89,8 @@ import type { RailCircuitMark } from '../src/physics/electricity/rail-types'
 import { SignalControls, signalName } from './charts/SignalControls'
 import type { SignalPlotMark } from '../src/charts/signal-types'
 import { KeyControls } from './diagrams/KeyControls'
+import {NormalTableControls} from './probability/NormalTableControls'
+import type {TableMark} from '../src/charts/table-types'
 import {KitControls} from './probability/KitControls'
 import type {Kit} from '../src/probability/types'
 import { CardControls } from './diagrams/CardControls'
@@ -259,6 +261,7 @@ const ko: Record<string, string> = {
   columns: '열',
   rows: '행',
   rowHeight: '행 높이',
+  digitSpacing: '숫자 자간',
   title: '제목',
   arrow: '화살표',
   origin: '원점',
@@ -1040,6 +1043,7 @@ function Controls({
   if (m.type === 'table' && m.rows)
     return (
       <>
+        <NormalTableControls mark={m as TableMark} base={base} update={update} />
         <Section name="표 설정">{fields(m, ['type', 'rows', 'columns', 'name'])}</Section>
         {m.columns && field(['columns'])}
         {table && <Spreadsheet sheet={table} update={update} title="표 내용" />}
