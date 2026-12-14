@@ -6,7 +6,10 @@ import isolines from "./editor-cases/isolines.mjs";
 import canvasProperties from "./editor-cases/canvas-properties.mjs";
 import sections from "./editor-cases/sections.mjs";
 import probability from "./editor-cases/probability.mjs";
-import motion from "./editor-cases/math-motion.mjs";
+import pointSelection from "./editor-cases/math/point-selection.mjs";
+import pointControls from "./editor-cases/math/point-controls.mjs";
+import motion from "./editor-cases/math/point-motion.mjs";
+import construction from "./editor-cases/math/construction.mjs";
 import math from "./editor-cases/math.mjs";
 import illustration from "./editor-cases/illustration.mjs";
 import library from "./editor-cases/library.mjs";
@@ -25,7 +28,10 @@ import charts from "./editor-cases/charts.mjs";
 
 const tests = {
   ...math,
+  ...pointSelection,
+  ...pointControls,
   ...motion,
+  ...construction,
   ...sections,
   ...probability,
   ...isolines,
@@ -55,7 +61,11 @@ const browser = await chromium.launch();
 // Exercise the built application in isolated documents, including local fonts
 // and the compiled library. No external resources or development server.
 async function check(name) {
-  const context = await browser.newContext({viewport: {width: 1390, height: 935}, acceptDownloads: true, hasTouch: name === "mathGroupPhone"});
+  const context = await browser.newContext({
+    viewport: {width: 1390, height: 935},
+    acceptDownloads: true,
+    hasTouch: name === "mathGroupPhone",
+  });
   const page = await context.newPage();
   const errors = [];
   const expected = [];
