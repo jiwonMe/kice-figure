@@ -6,6 +6,7 @@ import { OffsetFields } from '../properties/OffsetFields'
 import { PatternFields } from '../drawing/PatternFields'
 import { comboBreak, keepComboBreak } from '../../src/charts/combo-break'
 import { AxisBreakFields } from './AxisBreakFields'
+import { SeriesLegendFields } from './SeriesLegendFields'
 import { Spreadsheet } from './Spreadsheet'
 import type { ComboChartMark as Chart, ComboKind, ComboSide, ComboSeries } from '../../src/charts/combo-types'
 import {
@@ -315,17 +316,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
     )
   const legend = () => (
     <>
-      {num(['legend', 'x'], '왼쪽 X')}
-      {num(['legend', 'y'], '위쪽 Y')}
-      {num(['legend', 'columns'], '열 수', 1, 1, 64, 1)}
-      {num(['legend', 'width'], '범례 너비', l.keys?.width ?? 100, 1, 3000)}
-      {num(['legend', 'fontSize'], '글자 크기', fs * 0.88, 1, 90)}
-      {num(['legend', 'rowHeight'], '행 높이', (m.legend?.fontSize ?? fs * 0.88) * 1.4, 1, 200)}
-      {num(['legend', 'swatchWidth'], '견본 너비', l.keys?.w ?? fs, 1, 200)}
-      {num(['legend', 'swatchHeight'], '견본 높이', l.keys?.h ?? fs * 0.6, 1, 200)}
-      {num(['legend', 'padding'], '안쪽 여백', fs * 0.35, 0, 200)}
-      {num(['legend', 'gap'], '기호 간격', fs * 0.3, 0, 200)}
-      {toggle(['legend', 'frame'], '범례 테두리', true)}
+      <SeriesLegendFields fields={fields} fs={fs} legend={m.legend} keys={l.keys} bar />
       {remove('범례')}
     </>
   )

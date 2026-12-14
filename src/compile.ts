@@ -1,3 +1,4 @@
+import {radarChart} from "./charts/radar.js";
 import {examDialogue} from "./diagrams/exam-dialogue.js";
 import {bubbleChart} from "./charts/bubble.js";
 import {bitmapPlate} from "./illustration/bitmap.js";
@@ -373,6 +374,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(bubbleChart(mark), mark);
     } else if (mark.type === "examDialogue") {
       emit(examDialogue(mark), mark);
+    } else if (mark.type === "radarChart") {
+      emit(radarChart(mark), mark);
     } else if (mark.type === "inclineTrack") {
       emit(inclineTrack(mark), mark);
     } else if (mark.type === "vesselSystem") {

@@ -1,6 +1,104 @@
 import assert from "node:assert/strict";
 
 export default {
+  async radarChart({page, wait, shot, h, get, drag, pick, insert}) {
+    await insert("방사형 그래프");
+    const bar = page.getByRole("group", {name: "방사형 그래프 편집"});
+    const btn = (name) => bar.getByRole("button", {name, exact: true});
+    const initial = await get();
+    assert.equal(initial.type, "radarChart");
+    await shot("radar-start");
+    await drag(h("상업 지역 · A 값"), -24, 18);
+    const moved = await get();
+    assert(moved.series[0].values[3] > 42);
+    assert.deepEqual(moved.series[1], initial.series[1]);
+    assert.deepEqual(moved.series[0].values.slice(0, 3), [20, 10, 5]);
+    await drag(h("그래프 반지름"), 0, -21);
+    assert((await get()).radius > initial.radius);
+    await drag(h("그래프 회전"), 24, 24);
+    assert((await get()).rotation > 0);
+    await page.keyboard.press("Control+z");
+    await wait(350);
+    assert.equal((await get()).rotation, undefined);
+    await btn("표 붙여넣기").click();
+    const paste = page.getByRole("textbox", {name: "방사형 그래프 표 붙여넣기"});
+    await paste.fill("축\t봄\t여름\n부산\t12\t24\n서울\t21\t35");
+    await bar.getByLabel("행과 열 바꾸기").check();
+    await paste.press("Control+Enter");
+    await bar.getByRole("alert").waitFor();
+    assert.equal((await get()).spokes.length, 4);
+    await paste.fill("축\t봄\t여름\t겨울\n부산\t12\t24\t43\n서울\t21\t35\t");
+    await paste.press("Control+Enter");
+    await wait(360);
+    const m = await get();
+    assert.deepEqual(
+      m.spokes.map((s) => s.text),
+      ["봄", "여름", "겨울"],
+    );
+    assert.deepEqual(
+      m.series.map((s) => s.values),
+      [
+        [12, 24, 43],
+        [21, 35, null],
+      ],
+    );
+    const label = await page
+      .locator(".drawing text[data-label-index]")
+      .filter({hasText: /^여름$/})
+      .first()
+      .boundingBox();
+    await page.mouse.dblclick(label.x + label.width / 2, label.y + label.height / 2);
+    const edit = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    await edit.fill("7월");
+    await edit.press("Enter");
+    await wait(330);
+    assert.equal((await get()).spokes[1].text, "7월");
+    await pick("편집 대상", "spoke:1");
+    await page.getByRole("button", {name: "시계 방향", exact: true}).click();
+    await wait(310);
+    const ordered = await get();
+    assert.deepEqual(
+      ordered.spokes.map((s) => s.text),
+      ["봄", "겨울", "7월"],
+    );
+    assert.deepEqual(
+      ordered.series.map((s) => s.values),
+      [
+        [12, 43, 24],
+        [21, null, 35],
+      ],
+    );
+    await btn("새 계열에 값 찍기").click();
+    await wait(320);
+    const b = await page.locator(".drawing>svg").boundingBox();
+    const z = b.width / 660;
+    const paint = async (i, modifier) => {
+      const theta = (i * 2 * Math.PI) / 3;
+      const r = m.radius * 0.71;
+      if (modifier) await page.keyboard.down(modifier);
+      await page.mouse.click(b.x + z * (m.x + r * Math.sin(theta)), b.y + z * (m.y - r * Math.cos(theta)));
+      if (modifier) await page.keyboard.up(modifier);
+      await wait(330);
+    };
+    await paint(0, "Shift");
+    await paint(2, "Shift");
+    assert.deepEqual((await get()).series[2].values, [40, null, 40]);
+    await paint(1, "Shift");
+    await shot("radar-new-series");
+    await paint(2, "Alt");
+    assert.deepEqual((await get()).series[2].values, [40, 40, null]);
+    await btn("값 찍기 완료").click();
+    await page.keyboard.press("Control+z");
+    await wait(400);
+    assert.deepEqual((await get()).series[2].values, [40, 40, 40]);
+    await pick("편집 계열", "1");
+    assert.equal(await page.locator('[data-gizmo="radarGrip"] .handle-target').count(), 4);
+    assert.equal((await get()).autoLegend, true);
+    await drag(h("방사형 그래프 범례"), 40, -25);
+    const after = await get();
+    assert.equal(after.autoLegend, false);
+    await shot("radar-key");
+  },
   async bubbleChart({page, wait, shot, h, get, drag, insert, pick}) {
     await insert("거품 그래프");
     const btn = (name) => page.getByRole("group", {name: "거품 그래프 편집"}).getByRole("button", {name, exact: true});

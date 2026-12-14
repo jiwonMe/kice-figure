@@ -2,7 +2,7 @@ import type {ComboChartMark as Chart, ComboAxis, ComboSeries, ComboSide} from ".
 import {AxisBreakError, cutBand, type AxisCut} from "./axis-break.js";
 import {numericScale} from "./numeric-axis.js";
 import {compact, columnInk} from "./column-geometry.js";
-import {printLabelWidth} from "../print/typography.js";
+import {seriesKey} from "./series-key.js";
 import type {DiagramPoint} from "../graphics/diagram-types.js";
 
 export function comboScale(axis: ComboAxis, height: number, cut?: AxisCut) {
@@ -21,61 +21,6 @@ export function comboStyle(s: ComboSeries, j: number, fs: number, sw: number) {
     marker: s.marker ?? "circle",
     pattern: s.pattern,
   };
-}
-
-function comboKey(m: Chart, fs: number, sw: number) {
-  const l = m.legend;
-  if (!l) return;
-  const rows = m.series.map((s, j) => ({s, j})).filter(({s}) => !s.hideLegend);
-  if (!rows.length) return;
-  let size = l.fontSize ?? fs * 0.88;
-  const n = Math.min(rows.length, l.columns ?? 1);
-  const w = l.swatchWidth ?? size * 0.95,
-    h = l.swatchHeight ?? size * 0.63,
-    gap = l.gap ?? size * 0.33;
-  const heights = l.rowHeight ?? size * 1.4,
-    pad = l.padding ?? size * 0.4;
-  const widths = Array<number>(n).fill(0);
-  // A single final entry often names a second measure for the whole graph.
-  // Let it use the entire last row without pushing the first row's keys apart.
-  let lastRow = 0;
-  rows.forEach(({s}, k) => {
-    const slot = k % n;
-    const span = w + gap + printLabelWidth(s.name, size);
-    if (n > 1 && k === rows.length - 1 && slot === 0) lastRow = span;
-    else widths[slot] = Math.max(widths[slot], span);
-  });
-  // A renamed series can be longer than the fixed frame. Retain the
-  // swatches and compress labels by at most 20%, then widen the frame.
-  const fixed = w + gap;
-  const overhead = 2 * pad + (n - 1) * gap * 2;
-  if (l.width) {
-    const text = widths.reduce((a, b) => a + b - fixed, 0);
-    const ratio = Math.max(
-      0.8,
-      Math.min(
-        1,
-        text > 0 ? (l.width - overhead - fixed * n) / text : 1,
-        lastRow > fixed ? (l.width - 2 * pad - fixed) / (lastRow - fixed) : 1,
-      ),
-    );
-    if (ratio < 1) {
-      size *= ratio;
-      for (let k = 0; k < n; k++) widths[k] = fixed + (widths[k] - fixed) * ratio;
-      if (lastRow) lastRow = fixed + (lastRow - fixed) * ratio;
-    }
-  }
-  const min = widths.reduce((a, b) => a + b, 0) + overhead;
-  const width = Math.max(l.width ?? 0, min, lastRow + 2 * pad),
-    height = heights * Math.ceil(rows.length / n) + pad * 2;
-  // Reserve a half-gap of any spare width for print font substitution.
-  const space = n === 1 ? 0 : 2 * gap + (width - min) / (n - 0.5);
-  const entries = rows.map(({s, j}, k) => {
-    const x = l.x + pad + widths.slice(0, k % n).reduce((sum, value) => sum + value + space, 0);
-    const y = l.y + pad + heights * (Math.floor(k / n) + 0.5);
-    return {x, y, s, j, style: comboStyle(s, j, fs, sw), left: x + w + gap};
-  });
-  return {x: l.x, y: l.y, entries, w, h, width, height, size};
 }
 
 export type ComboSample = DiagramPoint & {
@@ -155,7 +100,7 @@ export function comboLayout(m: Chart) {
     });
     return {s, j, scale, side, style, samples};
   });
-  const keys = comboKey(m, fs, sw);
+  const keys = seriesKey(m, fs, sw, comboStyle);
   const categorySize = m.categorySize ?? fs,
     leading = m.categoryLeading ?? categorySize * 1.1,
     categoryY = (m.categoryGap ?? fs * 0.35) + categorySize * 0.5;

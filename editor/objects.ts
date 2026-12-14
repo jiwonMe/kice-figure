@@ -1,3 +1,4 @@
+import {makeRadar} from '../src/charts/radar-edit'
 import {makeExamDialogue} from '../src/diagrams/exam-dialogue-edit'
 import {makeBubble} from '../src/charts/bubble-edit'
 import {makeExamPaper} from '../src/diagrams/exam-paper-edit'
@@ -410,6 +411,8 @@ export function createObject(
       return makeBubble(cx,cy,unit)
     case 'examDialogue':
       return makeExamDialogue(cx,cy,unit)
+    case 'radarChart':
+      return makeRadar(cx,cy,unit)
     case 'inclineTrack':
       return makeIncline(cx,cy,unit)
     case 'fieldDiagram':

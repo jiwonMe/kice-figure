@@ -1,3 +1,5 @@
+import { RadarControls } from './charts/RadarControls'
+import type { RadarChartMark } from '../src/charts/radar-types'
 import { ExamDialogueControls } from './diagrams/ExamDialogueControls'
 import type { ExamDialogueMark } from '../src/diagrams/exam-dialogue-types'
 import { BubbleControls } from './charts/BubbleControls'
@@ -675,6 +677,8 @@ function Controls({
     return <BubbleControls mark={m as BubbleChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'examDialogue')
     return <ExamDialogueControls mark={m as ExamDialogueMark} {...{base,update,dataTab,focusPart,selectPart,fitDialogue}} />
+  if (m.type === 'radarChart')
+    return <RadarControls mark={m as RadarChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'inclineTrack')
     return <InclineControls mark={m as InclineTrackMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'fieldDiagram')

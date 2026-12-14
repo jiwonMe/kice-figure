@@ -4,6 +4,7 @@ import { clamp, compact } from '../../src/charts/axis-break'
 import type { ComboChartMark as Chart } from '../../src/charts/combo-types'
 import type { Handle, Drag } from '../canvas/gizmo'
 import { round, type Path } from '../model'
+import { seriesLegendHandle } from './series-legend-handle'
 import { offsetGrip } from '../properties/label-handles'
 
 export function comboHandles(m: Chart, base: Path): Handle[] {
@@ -166,21 +167,7 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
       ],
     })
   }
-  if (m.legend && l.keys) {
-    const k = l.keys
-    labels.push({
-      x: k.x + k.width / 2,
-      y: k.y + k.height / 2,
-      focus: 'legend',
-      label: '복합 그래프 범례',
-      cursor: 'move',
-      visual: { kind: 'columnLegend', width: k.width, height: k.height },
-      drag: (dx, dy) => [
-        [[...base, 'legend', 'x'], round(k.x + dx)],
-        [[...base, 'legend', 'y'], round(k.y + dy)],
-      ],
-    })
-  }
+  if (l.keys) labels.push(seriesLegendHandle(l.keys, base, '복합 그래프 범례'))
   corners.push({
     x: width,
     y: -height,

@@ -1,7 +1,7 @@
 import {keepComboBreak} from "./combo-break.js";
 import {niceStep} from "./numeric-axis.js";
-import {readChartNumber as read} from "./chart-cells.js";
-import {parseClipboard, type Sheet} from "../workspace/sheet.js";
+import {readChartNumber as read, readSeriesTable} from "./chart-cells.js";
+import {type Sheet} from "../workspace/sheet.js";
 import type {Path} from "../workspace/figure-path.js";
 import {compact, clamp} from "./axis-break.js";
 import {comboLayout, type ComboSample} from "./combo-geometry.js";
@@ -198,44 +198,10 @@ export function comboSheet(m: Chart, path: Path): Sheet {
   return sheet;
 }
 
-/** A whole-table paste includes the category in column one, even when it is
- * a numeric month. Recognized series headers keep their style after a reorder. */
-export function readComboTable(m: Chart, raw: string) {
-  const input = parseClipboard(raw).filter((r) => r.some((v) => v.trim()));
-  if (!input.length || input[0].length < 2) throw Error("첫 열에 범주, 다음 열부터 값을 넣어 주세요.");
-  const cols = input[0].length - 1;
-  if (input.some((r) => r.length !== cols + 1)) throw Error("모든 행의 열 수를 맞추세요.");
-  const header =
-    input.length > 1 &&
-    input[0].slice(1).every((item) => {
-      try {
-        read(item, 0, 0);
-        return false;
-      } catch {
-        return true;
-      }
-    });
-  const names = header
-    ? input
-        .shift()!
-        .slice(1)
-        .map((v) => v.trim())
-    : [];
-  limit(input.length, cols);
-  const taken = new Set<number>();
-  const byName = names.map((name) => {
-    const j = m.series.findIndex((s, j) => !taken.has(j) && s.name === name);
-    if (j >= 0) taken.add(j);
-    return j;
-  });
-  const series = Array.from({length: cols}, (_, j) => {
-    const k = byName[j] >= 0 ? byName[j] : m.series.findIndex((_, i) => !taken.has(i));
-    if (k >= 0) taken.add(k);
-    const old = m.series[k];
-    const values = input.map((r, i) => read(r[j + 1], i + Number(header), j + 1));
-    return {...old, kind: old?.kind ?? "line", name: names[j] || old?.name || "계열 " + (j + 1), values};
-  });
-  const next = {...m, categories: input.map((r) => r[0]), series};
+export function readComboTable(m: Chart, raw: string, transpose = false) {
+  const {categories, data} = readSeriesTable(m.series, raw, limit, transpose);
+  const series = data.map(({old, name, values}) => ({...old, kind: old?.kind ?? "line", name, values}));
+  const next = {...m, categories, series};
   if (next.categories.length !== m.categories.length) {
     delete next.barWidth;
     delete next.barGap;

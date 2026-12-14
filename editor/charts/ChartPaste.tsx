@@ -9,8 +9,21 @@ type Props = {
   error: string
   close: () => void
   apply: () => void
+  transpose?: boolean
+  flip?: (v: boolean) => void
 }
-export function ChartPaste({ name, hint, placeholder, value, change, error, close, apply }: Props) {
+export function ChartPaste({
+  name,
+  hint,
+  placeholder,
+  value,
+  change,
+  error,
+  close,
+  apply,
+  transpose,
+  flip,
+}: Props) {
   return (
     <>
       <div className="plot-ink-row">
@@ -39,6 +52,12 @@ export function ChartPaste({ name, hint, placeholder, value, change, error, clos
           }
         }}
       />
+      {flip && (
+        <label className="plot-table-options">
+          <input type="checkbox" checked={transpose} onChange={(e) => flip(e.target.checked)} />
+          행과 열 바꾸기
+        </label>
+      )}
       {error && <p role="alert">{error}</p>}
       <div className="plot-ink-row">
         <strong>기존 표를 교체합니다</strong>

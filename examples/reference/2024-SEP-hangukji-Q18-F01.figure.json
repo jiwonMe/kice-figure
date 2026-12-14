@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 747, "height": 370},
+  "description": "2024-SEP-hangukji-Q18-F01 · 부산광역시 세 구의 용도 지역별 면적 비율. 축별 비율은 인쇄본에서 추정했다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "radarChart",
+      "name": "용도 지역별 면적 비율",
+      "x": 216.47,
+      "y": 154.92,
+      "radius": 118.45,
+      "aspect": 1,
+      "fontSize": 20.39,
+      "strokeWidth": 0.69,
+      "tickSize": 21.51,
+      "axis": {
+        "min": 0,
+        "max": 60,
+        "step": 20,
+        "tickLength": 0,
+        "minLabelInset": 15.83,
+        "labelGap": 4.6,
+        "title": {"text": "(%)", "dx": 38.64, "dy": 7.51, "fontSize": 19.56}
+      },
+      "spokes": [
+        {"text": "주거 지역", "dx": 0.14, "dy": -16.75},
+        {"text": "녹지 지역", "dx": 52.07, "dy": 0.36},
+        {"text": "공업 지역", "dx": 0.04, "dy": 29.45},
+        {"text": "상업 지역", "dx": -48.2, "dy": 0.56}
+      ],
+      "series": [
+        {"name": "A", "values": [19.5, 9.4, 4.8, 42], "strokeWidth": 3.16, "stroke": "#000000", "dash": []},
+        {"name": "B", "values": [57.3, 35.6, 1.6, 6.8], "strokeWidth": 3.04, "stroke": "#000000", "dash": [10.4, 2, 2, 2]},
+        {"name": "C", "values": [22.7, 58.7, 19.4, 0.4], "strokeWidth": 3.02, "stroke": "#000000", "dash": [5.46, 2.21]}
+      ],
+      "numberSpoke": 2,
+      "gridWidth": 0.73,
+      "tickHalo": 0,
+      "tickOffsets": {
+        "0": {"x": -1.82, "y": 0},
+        "20": {"x": -0.48, "y": 7.21},
+        "40": {"x": -0.48, "y": 7.21},
+        "60": {"x": -0.48, "y": 7.21}
+      },
+      "legend": {
+        "x": 88.01,
+        "y": 67.91,
+        "padding": 5.99,
+        "strokeWidth": 0.84,
+        "fontSize": 21.12,
+        "width": 81.08,
+        "swatchWidth": 36.09,
+        "swatchHeight": 11,
+        "rowHeight": 20.87,
+        "gap": 7.13,
+        "columns": 1
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "부산광역시 토지 이용 비교",
+      "x": 457,
+      "y": 11,
+      "width": 287,
+      "height": 271,
+      "level": "district",
+      "view": {"east": 1140086.4, "north": 1689803.15, "km": 51.24269, "rotation": -0.7963},
+      "strokeWidth": 0.71,
+      "stroke": "#333333",
+      "fontSize": 24,
+      "regions": [{"id": "26110", "fill": "#b1b1b1"}, {"id": "26260", "fill": "#b1b1b1"}, {"id": "26530", "fill": "#b1b1b1"}],
+      "province": "26",
+      "scaleBar": {"x": 222.39999999999998, "y": 260.0, "km": 5, "fontSize": 17.4, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.7
+    },
+    {
+      "type": "text",
+      "name": "(2021)",
+      "encode": {
+        "update": {
+          "x": {"value": 8.54},
+          "y": {"value": 328.14},
+          "text": {"value": "(2021)"},
+          "fontSize": {"value": 17.2},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 427.53000000000003},
+          "y": {"value": 328.14},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.2},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊미지정 지역은 제외함.",
+      "encode": {
+        "update": {
+          "x": {"value": 11.1},
+          "y": {"value": 350.97},
+          "text": {"value": "＊미지정 지역은 제외함."},
+          "fontSize": {"value": 17.3},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

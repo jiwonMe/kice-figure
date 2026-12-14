@@ -7,6 +7,7 @@ export const scienceFormats = {
   examPaper: '자료지',
   bubbleChart: '거품 그래프',
   examDialogue: '대화문',
+  radarChart: '방사형 그래프',
   inclineTrack: '빗면과 도르래',
   drawingGuide: '화살표·치수와 각도',
   windField: '바람과 해류 관측',

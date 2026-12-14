@@ -1,3 +1,4 @@
+import {paintSeriesKey, seriesMarker} from "./series-key.js";
 import {withTextOrigin} from "../print/text-source.js";
 import {DiagramPainter} from "../graphics/diagram.js";
 import {offsetLabel} from "../graphics/diagram-label.js";
@@ -21,16 +22,8 @@ export function comboChart(m: Chart) {
       if (style.strokeWidth) p.path(d, style.strokeWidth, undefined, style.stroke);
     }
   }
-  function marker(x: number, y: number, style: Style, s: ComboSeries) {
-    const {radius: r, stroke, fill} = style;
-    if (!r) return;
-    const sw = s.kind === "point" ? (s.strokeWidth ?? 0) : Math.min(style.strokeWidth, r * 0.34);
-    if (style.marker === "circle") p.circle(x, y, r, sw, fill, stroke);
-    else if (style.marker === "square") p.rect(x - r, y - r, 2 * r, 2 * r, sw, fill, stroke);
-    else if (style.marker === "triangle")
-      p.path("M" + [x, y - r * 1.25] + "l" + [r * 1.12, r * 1.95] + "h" + -2.24 * r + "Z", sw, fill, stroke);
-    else p.path("M" + [x, y - r] + "l" + [r, r] + "l" + [-r, r] + "l" + [-r, -r] + "Z", sw, fill, stroke);
-  }
+  const marker = (x: number, y: number, style: Style, s: ComboSeries) =>
+    seriesMarker(p, x, y, style, s.kind === "point" ? (s.strokeWidth ?? 0) : undefined);
   if (m.grid) {
     const axis = axes[m.grid];
     if (!axis) throw Error("격자선이 참조하는 축을 추가하세요.");
@@ -118,19 +111,13 @@ export function comboChart(m: Chart) {
       }
     if (last) offsetLabel(p, s.label, last, fs, fs * 1.4, 0);
   }
-  const key = l.keys;
-  if (key && m.legend) {
-    const {x, y, w: kw, h: kh, width, height, size} = key;
-    if (m.legend.frame !== false) p.rect(x, y, width, height, m.legend.strokeWidth ?? sw * 0.83, "white");
-    for (const {s, x, y, left, style} of key.entries) {
-      if (s.kind === "bar") rectangle(x, y - kh / 2, kw, kh, style);
-      else {
-        if (s.kind === "line") p.line(x, y, x + kw, y, style.strokeWidth, style.stroke, s.dash);
-        marker(x + kw / 2, y, style, s);
-      }
-      p.text(left, y, s.name, {fontSize: size, align: "left"}, s, "name");
+  paintSeriesKey(p, l.keys, m.legend, sw, (s, style, x, y, w, h) => {
+    if (s.kind === "bar") rectangle(x, y - h / 2, w, h, style);
+    else {
+      if (s.kind === "line") p.line(x, y, x + w, y, style.strokeWidth, style.stroke, s.dash);
+      marker(x + w / 2, y, style, s);
     }
-  }
+  });
   p.annotate(m.annotations);
   return p.group(m);
 }

@@ -9,6 +9,7 @@ import {FractionGrip} from '../print/FractionGrip'
 import {VerticalGrip} from '../print/VerticalGrip'
 import {TrajectoryGrip} from '../physics/mechanics/TrajectoryGrip'
 import {NumberLineGrip} from '../charts/NumberLineGrip'
+import {RadarGrip} from '../charts/RadarGrip'
 import {BubbleGrip} from '../charts/BubbleGrip'
 import {ColumnGrip} from '../charts/ColumnGrip'
 import {StrokeGrip} from '../drawing/StrokeGrip'
@@ -110,6 +111,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'rangeEnd':
     case 'rangeSize':
     case 'rangeLink':return <NumberLineGrip {...{shape,z}}/>
+    case 'radarGrip':return <RadarGrip {...{shape,z}}/>
     case 'bubbleCenter':
     case 'bubbleRadius':return <BubbleGrip {...{shape,z}}/>
     case 'comboNode':
@@ -646,6 +648,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'rangeSize':return label+' · '+formatSize(shape.value)
     case 'rangeLink':return label+' · 확대 전 구간을 옮깁니다'
     case 'rangeBand':return label+' · Shift 방향 고정'
+    case 'radarGrip':return label+' · '+shape.tip
     case 'bubbleCenter':return label+' · 좌표 이동 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절'
     case 'bubbleRadius':return shape.scale?'기준 반지름 · 모든 원과 범례를 함께 확대·축소':label+' · 둘레를 끌어 이 원의 크기 값 조절'
     case 'comboNode':return label+' · '+formatSize(shape.value)+' · 세로로 끌기 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절'
@@ -938,6 +941,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'rangeSize':
     case 'ratioGrip':
     case 'typeSpacing':return formatSize(s.value)
+    case 'radarGrip':return formatSize(s.value)+(s.part==='rotate'?'°':s.part==='edge'?'%':'')
     case 'bubbleCenter':return '('+formatSize(s.x)+', '+formatSize(s.y)+') · '+formatSize(s.value)
     case 'bubbleRadius':return (s.scale?'기준 반지름 ':'크기 값 ')+formatSize(s.value)
     case 'comboNode':
@@ -1213,6 +1217,10 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
   const noteMode=!multi&&!!focusPart&&/^:*annotation:\d+$/.test(focusPart)&&handles.some(h=>h.focus===focusPart&&
     ((h.visual?.kind==='annotation'&&h.visual.note)||h.visual?.kind==='noteStroke'))
   return <>{handles.map((handle,i)=>{
+    if(!multi&&handle.visual?.kind==='radarGrip'&&handle.visual.part==='point'){
+      if(focusPart==='axis')return null
+      if(focusPart?.startsWith('series:')&&!handle.focus?.startsWith('value:'+focusPart.slice(7)+':'))return null
+    }
     if(noteMode&&handle.focus!==focusPart&&!/^:*annotation:\d+$/.test(handle.focus??''))return null
     if(handle.showFor&&!chosen?.has(handle)){
       if(multi){

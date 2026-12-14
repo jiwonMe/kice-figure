@@ -7,6 +7,7 @@ import {trajectoryLayout} from "../physics/mechanics/trajectory-geometry.js";
 import {numberLineLayout} from "../charts/number-line-geometry.js";
 import type {FigureMark} from "../types.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
+import {radarLayout} from "../charts/radar-geometry.js";
 import {bubbleLayout} from "../charts/bubble-geometry.js";
 import {comboLayout} from "../charts/combo-geometry.js";
 import {columnLayout} from "../charts/column-geometry.js";
@@ -161,6 +162,13 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       const l = motionLayout(m);
       for (const {box: q} of l.positions) box(q, q.width / 2, q.height / 2);
       for (const t of l.ticks) point(t.start, "눈금");
+      break;
+    }
+    case "radarChart": {
+      const {spokes,traces} = radarLayout(m);
+      point({x:0,y:0},"그래프 중심");
+      for(const q of spokes) point(q.tip,"축 끝");
+      for(const {samples} of traces) for(const q of samples) if(q) point(q, "꼭짓점");
       break;
     }
     case "bubbleChart": {

@@ -26,18 +26,8 @@ export interface ComboSeries {
   hideLegend?: boolean;
   label?: OffsetLabel;
 }
-export interface ComboLegend extends DiagramPoint {
-  fontSize?: number;
-  frame?: boolean;
-  padding?: number;
-  gap?: number;
-  columns?: number;
-  rowHeight?: number;
-  swatchWidth?: number;
-  swatchHeight?: number;
-  width?: number;
-  strokeWidth?: number;
-}
+export type {SeriesLegend as ComboLegend} from "./series-key.js";
+import type {SeriesLegend as ComboLegend} from "./series-key.js";
 /** A single printed band. Each axis can omit a different interval in its own units. */
 export interface ComboBreak extends AxisCut, WaveStyle {
   right?: BreakInterval;

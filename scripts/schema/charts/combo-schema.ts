@@ -1,3 +1,4 @@
+import {legend} from "./series-key.js";
 import {breakFields, intervalFields} from "./axis-break.js";
 import {numericAxis as axis} from "./numeric-axis.js";
 import {
@@ -11,11 +12,9 @@ import {
   offsetLabel,
   list,
   object,
-  position,
   positive,
 } from "../diagram-schema.js";
 const zero = {...number, minimum: 0};
-const index = {type: "integer", minimum: 1, maximum: 64};
 const dash = {...list(zero), maxItems: 16};
 const series = object(
   {
@@ -36,22 +35,6 @@ const series = object(
     label: offsetLabel,
   },
   ["name", "kind", "values"],
-);
-const legend = object(
-  {
-    ...position,
-    fontSize: positive,
-    frame: flag,
-    padding: zero,
-    gap: zero,
-    columns: index,
-    rowHeight: positive,
-    swatchWidth: positive,
-    swatchHeight: positive,
-    width: positive,
-    strokeWidth: zero,
-  },
-  ["x", "y"],
 );
 export const comboChart = {
   ...object(

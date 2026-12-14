@@ -1,3 +1,6 @@
+import {radarHandles} from './charts/radar-handles'
+import type { RadarChartMark } from '../src/charts/radar-types'
+import {radarPart,removeRadarPart} from '../src/charts/radar-edit'
 import {examDialogueHandles} from './diagrams/exam-dialogue-handles'
 import type { ExamDialogueMark } from '../src/diagrams/exam-dialogue-types'
 import {examDialoguePart,removeExamDialoguePart} from '../src/diagrams/exam-dialogue-edit'
@@ -211,6 +214,7 @@ export function hasSciencePart(mark: RecordNode, id: string) {
     case 'examPaper': return !!examPaperPart(mark as ExamPaperMark,id)
     case 'bubbleChart': return !!bubblePart(mark as BubbleChartMark,id)
     case 'examDialogue': return !!examDialoguePart(mark as ExamDialogueMark,id)
+    case 'radarChart': return !!radarPart(mark as RadarChartMark,id)
     case 'inclineTrack': return !!inclinePart(mark as InclineTrackMark,id)
     case 'fieldDiagram': return !!fieldPart(mark as FieldDiagramMark,id)
     case 'orbitSystem': return !!orbitPart(mark as OrbitSystemMark,id)
@@ -283,6 +287,7 @@ export function removeSciencePart(mark: RecordNode, id: string): FigureMark | un
     case 'examPaper': return removeExamPaperPart(mark as ExamPaperMark,id)
     case 'bubbleChart': return removeBubblePart(mark as BubbleChartMark,id)
     case 'examDialogue': return removeExamDialoguePart(mark as ExamDialogueMark,id)
+    case 'radarChart': return removeRadarPart(mark as RadarChartMark,id)
     case 'inclineTrack': return removeInclinePart(mark as InclineTrackMark,id)
     case 'fieldDiagram': return removeFieldPart(mark as FieldDiagramMark,id)
     case 'orbitSystem': return removeOrbitPart(mark as OrbitSystemMark,id)
@@ -496,6 +501,7 @@ function objectHandles(mark:RecordNode, base:Path):Handle[]{
     case 'examPaper': return examPaperHandles(mark as ExamPaperMark,base)
     case 'bubbleChart': return bubbleHandles(mark as BubbleChartMark,base)
     case 'examDialogue': return examDialogueHandles(mark as ExamDialogueMark,base)
+    case 'radarChart': return radarHandles(mark as RadarChartMark,base)
     case 'inclineTrack': return inclineHandles(mark as InclineTrackMark,base)
     case 'fieldDiagram': return fieldHandles(mark as FieldDiagramMark,base)
     case 'orbitSystem': return orbitHandles(mark as OrbitSystemMark,base)

@@ -327,6 +327,7 @@ export type TrajectoryShape=
   | {kind:'timeContact';angle:number;radius:number}
   | {kind:'timeVector';angle:number;length:number;auto:boolean}
 export type GizmoShape =
+  | import('../charts/radar-handles').RadarShape
   | import('../charts/bubble-handles').BubbleShape
   | import('../illustration/bitmap-handles').BitmapGripShape
   | import('../diagrams/exam-dialogue-handles').DialogueGripShape

@@ -14,6 +14,7 @@ import { usePendulum } from '../physics/mechanics/usePendulum'
 import { useTrajectory } from '../physics/mechanics/useTrajectory'
 import { useInclineTool } from '../physics/mechanics/useInclineTool'
 import { useBubbleInk } from '../charts/useBubbleInk'
+import { useRadarInk } from '../charts/useRadarInk'
 import { useComboInk } from '../charts/useComboInk'
 import { useColumnInk } from '../charts/useColumnInk'
 import { useNumberLine } from '../charts/useNumberLine'
@@ -322,7 +323,7 @@ export function Stage({
   const typing = editing?.source === svg && !preview ? editing : undefined
   const editableLabels =
     typing &&
-    ['verticalText', 'fraction', 'columnChart', 'comboChart', 'bubbleChart', 'table', 'numberLine', 'signalPlot'].includes(
+    ['verticalText', 'fraction', 'columnChart', 'comboChart', 'bubbleChart', 'radarChart', 'table', 'numberLine', 'signalPlot'].includes(
       node(doc, typing.binding.id)?.type,
     )
       ? (drawing.text?.labels.filter((q) => q.id === typing.binding.id) ?? [])
@@ -366,7 +367,8 @@ export function Stage({
   const venn = useVennInk({ ...inkContext, select })
   const combo = useComboInk({ ...inkContext, focusPart, select })
   const bubbles = useBubbleInk(inkContext)
-  const plot = [bubbles, combo, venn, geology, swing, motion, ruler, columns, incline].find((tool) => tool.bar) ?? graph
+  const radar = useRadarInk({ ...inkContext, focusPart, select })
+  const plot = [radar, bubbles, combo, venn, geology, swing, motion, ruler, columns, incline].find((tool) => tool.bar) ?? graph
   function beginText(hit: TextHit) {
     if (!hit.target.isConnected || hit.source !== svg) return
     cancelGesture()
