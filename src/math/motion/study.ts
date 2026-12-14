@@ -1,3 +1,5 @@
+import {studyHold, traceHold} from "./hold-solve.js";
+import {withoutHold} from "./hold.js";
 import {locateBranches} from "../branches/probe.js";
 import {computedReferences} from "../relations/geometry.js";
 import {solvedSource} from "../relations/solve.js";
@@ -17,6 +19,11 @@ import type {Frame, MathDiagramMark, Vec} from "../types.js";
  * Test the actual selected point on demand, off the UI thread. */
 export function effectiveDrives(s: Source, m: MathDiagramMark, motion: Motion): Motion {
   const {id} = motion;
+  const first = motion.drives[0];
+  if (first?.held) {
+    const plain = effectiveDrives(s, m, withoutHold(motion));
+    return {...plain, drives: [studyHold(s, m.width, id, first), ...plain.drives], fixed: false};
+  }
   if (!canChooseDrive(motion) || motion.fixed) return motion;
   const inputs = [...new Map(motion.drives.flatMap((g) => g.inputs).map((q) => [keyOf(q), q])).values()];
   if (inputs.length > 20) return motion;
@@ -106,7 +113,8 @@ export function studyPoint(
       motion.local ||
       (d?.inputs[0]?.relation && d.inputs[0].owner === id && "radius" in d.inputs[0].relation.track) ||
       (!bounded && (row.kind === "PointOnPath" || row.kind === "ClosestPointOnPath"));
-    if (trace && d?.axis && d.inputs.length === 1 && !d.tracks?.length && (!native || d.support)) {
+    if (trace && d?.axis && d.held) d.trajectory = traceHold(s, m, id, d, trace.zoom);
+    if (trace && d?.axis && !d.held && d.inputs.length === 1 && !d.tracks?.length && (!native || d.support)) {
       const run = measure(s, m.width, [id], d.inputs);
       d.locus = traceLocus(d.inputs[0], trace.zoom, (v) => {
         const at = run([v]);

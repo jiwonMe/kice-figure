@@ -1,3 +1,4 @@
+import {removesHold} from "./hold.js";
 import type {Source} from "../source.js";
 import type {Drive, Input, Motion, Motions} from "./inputs.js";
 
@@ -10,7 +11,7 @@ export const dragKey = (q: Input) =>
 
 export function dragInputs(motion: Motion) {
   const slots = new Map<string, Input>();
-  for (const drive of motion.drives) for (const v of drive.inputs) slots.set(dragKey(v), v);
+  for (const drive of motion.drives) if (!drive.held) for (const v of drive.inputs) slots.set(dragKey(v), v);
   return slots;
 }
 
@@ -51,7 +52,7 @@ export function remapDragSetting(line: string, map: (id: string, key: string) =>
 
 export function isDeletedDragSetting(line: string, deleted: ReadonlySet<string>) {
   const id = line.match(spec)?.[1];
-  return !!id && deleted.has(id);
+  return (!!id && deleted.has(id)) || removesHold(line, deleted);
 }
 
 export function hasDragSetting(s: Source, id: string) {

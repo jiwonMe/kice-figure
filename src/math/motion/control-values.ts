@@ -31,6 +31,9 @@ const titles: Record<string, string> = {
 /** Edit the same independent values as the chosen drag. An absolute value
  * for a support and a translation of an entire line have different units. */
 export function controlValues(source: Source, id: string, drive: Drive): ControlValue[] {
+  // The counter-motion is part of a joint solve. Editing an isolated
+  // coefficient here would silently displace a held point.
+  if (drive.held) return [];
   const selected = source.byId.get(id);
   const inputs = drive.inputs.slice();
   // The grab point of an oblique projection works in X,Z, with a separate

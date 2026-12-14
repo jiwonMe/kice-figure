@@ -1,5 +1,6 @@
 import {relationControls, type RelationAxis} from "../relations/controls.js";
 import {place, type Positions} from "../relations/locus.js";
+import {applyHolds} from "./hold.js";
 import {applyDragSettings, savedCaption} from "./drag-settings.js";
 import {parentsOf} from "../edit.js";
 import {inputsOf, sliderValue} from "../parameters.js";
@@ -28,6 +29,11 @@ export type Drive = {
   inputs: Input[];
   /** Adjust a support while holding the point's own angle, ratio, t, etc. */
   support?: boolean;
+  /** Preserve these printed point positions during this single-point gesture. */
+  held?: string[];
+  /** Sources with nonzero motion after keeping the references fixed. */
+  contributors?: string[];
+  trajectory?: import("./locus.js").TraceArm[];
   saved?: boolean;
   custom?: boolean;
   inactive?: boolean;
@@ -171,6 +177,7 @@ function ownFields(s: Source, q: Declaration, variables: ReturnType<typeof param
 }
 
 export function driveCaption(d: Drive) {
+  if (d.held) return d.caption ?? d.name;
   if (d.custom) return savedCaption(d.inputs);
   const first = d.inputs[0];
   if (first?.peer) return first.owner + " · " + first.peer;
@@ -391,7 +398,7 @@ export function pointMotions(s: Source, positions?: Positions): Motions {
       m.drives.unshift(drive);
     }
   }
-  return applyDragSettings(s, result);
+  return applyHolds(s, applyDragSettings(s, result));
 }
 
 export function snapSliders(inputs: Input[], values: number[]) {

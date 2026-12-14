@@ -1,3 +1,5 @@
+import {heldPoints} from "./hold.js";
+import {measure} from "./measure.js";
 import {checkSuneungDsl} from "#kicedraw-engine";
 import {computedReferences} from "../relations/geometry.js";
 import {solvedSource} from "../relations/solve.js";
@@ -74,10 +76,19 @@ export function nearbyPointEdit(original: string, attempt: PointAttempt): string
   const src = !before.frame && target.frame ? readSource(setFrame(original, target.frame)) : before;
   const candidate = transition(src, target, attempt.ids);
   if (!candidate) return;
+  const held = attempt.ids.length === 1 ? heldPoints(src, attempt.ids[0]) : undefined;
+  const prior = held && held.every((id) => src.byId.has(id)) ? measure(src, 512, held, [])([]) : undefined;
   const printable = (ratio: number) => {
     try {
       const dsl = solvedSource(candidate(ratio));
-      const input = engineInput(readSource(dsl), "mathjax");
+      const source = readSource(dsl);
+      if (held && prior) {
+        // Interpolating a valid tangent edit in parameter space may
+        // shift its other contact point. Reject such fallback proposals.
+        const next = measure(source, 512, held, [])([]);
+        if (!next || next.some((x, i) => Math.abs(x - prior[i]) > 1e-6)) return;
+      }
+      const input = engineInput(source, "mathjax");
       const report = checkSuneungDsl(input.dsl, {
         printPreset: "suneung",
         outputWidthMm: src.mm,

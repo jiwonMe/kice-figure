@@ -1,3 +1,5 @@
+import {withoutHold} from "./hold.js";
+import {solveHeldMotion} from "./hold-solve.js";
 import {computedReferences} from "../relations/geometry.js";
 import {solvedSource} from "../relations/solve.js";
 import {readSource} from "../source.js";
@@ -56,6 +58,7 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
   const list = ids.flatMap((id) => {
     let motion = map.get(id);
     if (!motion) return [];
+    if (ids.length > 1) motion = withoutHold(motion);
     const preferred = ids.length === 1 ? drive : request.drives?.[id];
     // The default of an unprobed projection may have zero mobility. A
     // multi-point solve cannot detect that from the aggregate distance.
@@ -64,6 +67,7 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
     const group = choice(motion, preferred);
     return group ? [{id, group}] : [];
   });
+  if (ids.length === 1 && list[0]?.group.held) return solveHeldMotion(s, m, request, list[0].group);
   const {inputs, fields, expand} = coupledInputs(
     s,
     list.flatMap((q) => q.group.inputs),
@@ -125,7 +129,7 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
   // default when the current inputs have no effect in *any* direction.
   // Dragging perpendicular to a valid path must never reshape that path.
   if (!request.coordinates && result.stationary && distance < 0.001 && ids.length === 1) {
-    const motion = map.get(ids[0])!;
+    const motion = withoutHold(map.get(ids[0])!);
     const first = motion.drives[0].name;
     if (motion.drives.length > 1 && (!drive || first === drive)) {
       const next = effectiveDrives(s, m, motion).drives[0];
