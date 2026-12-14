@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 850,
+    "height": 856
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "mathCylinder",
+      "x": 0,
+      "y": 0,
+      "width": 850,
+      "dsl": "# 밑면의 반지름, 높이, 투영 비율과 지름 방향을 바꾸면 두 원과 모선이 함께 변한다.\n@version: \"1.1.0\"\n@printWidthMm: 72\n@frame: x=-3.7, y=-1.88, width=7.4, height=7.45\n# radius: 밑면 반지름\n@let: radius = 3\n# height: 높이\n@let: height = 4\n# tilt: 밑면 세로 비율\n@let: tilt = 0.38\n# turn: 지름 방향 °\n@let: turn = -42\n@let: phi = turn*pi/180\n@let: rise = height*sqrt(1-tilt^2)\n# originX: O 위치 X\n@let: originX = 0\n# originY: O 위치 Y\n@let: originY = 0\nO: FreePoint(${originX}, ${originY})\nT: FreePoint(${originX}, ${originY+rise})\ntopRim: ParametricCurve(\"${originX}+${radius}*cos(t)\", \"${originY+rise}+${radius*tilt}*sin(t)\", tMin=${0}, tMax=${2*pi})\nnearRim: ParametricCurve(\"${originX}+${radius}*cos(t)\", \"${originY}+${radius*tilt}*sin(t)\", tMin=${pi}, tMax=${2*pi})\nfarRim: ParametricCurve(\"${originX}+${radius}*cos(t)\", \"${originY}+${radius*tilt}*sin(t)\", tMin=${0}, tMax=${pi})\nL: PointOnPath(nearRim, t=${0})\nR: PointOnPath(nearRim, t=${1})\nU: TranslatePoint(L by O -> T)\nV: TranslatePoint(R by O -> T)\nLU: Segment(L -> U)\nRV: Segment(R -> V)\nB: FreePoint(${originX+radius*cos(phi)}, ${originY+radius*tilt*sin(phi)})\nA: ReflectPoint(B about O)\nAB: Segment(A -> B)\n# drag A B: turn along nearRim farRim\n# drag T: height\n# drag C: turn along topRim\nOT: Segment(O -> T)\nC: TranslatePoint(B by O -> T)\nBC: Segment(B -> C)\nTC: Segment(T -> C)\n---annotations---\nann_O: Annotation(O, visible=true, pointSize=3.1, label=\"$\\mathrm{O}$\", labelPosition=\"bottom\", labelDistance=10, labelSize=34)\nann_T: Annotation(T, visible=true, pointSize=3.1, label=\"$\\mathrm{T}$\", labelPosition=\"top\", labelDistance=10, labelSize=34)\nann_topRim: Annotation(topRim, visible=true, lineWidth=2.08)\nann_nearRim: Annotation(nearRim, visible=true, lineWidth=2.08)\nann_farRim: Annotation(farRim, visible=true, lineDash=[4.4,3], lineWidth=1.06)\nann_L: Annotation(L, visible=true, pointSize=0)\nann_R: Annotation(R, visible=true, pointSize=0)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_V: Annotation(V, visible=true, pointSize=0)\nann_LU: Annotation(LU, visible=true, lineWidth=2.08)\nann_RV: Annotation(RV, visible=true, lineWidth=2.08)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-right\", labelDistance=9, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", labelDistance=9, labelSize=34)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_OT: Annotation(OT, visible=true, lineDash=[4.4,3], lineWidth=1.06)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-right\", labelDistance=9.5, labelSize=34)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_TC: Annotation(TC, visible=true, lineWidth=2.08)"
+    }
+  ]
+}

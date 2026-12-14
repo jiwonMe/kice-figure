@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 831,
+    "height": 771
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 831,
+      "dsl": "# 지름 AB의 끝 B에서 모선을 따라 C를 잡고 현 CD의 길이에서 중심각을 구한다.\n@version: \"1.1.0\"\n@printWidthMm: 70.27\n@frame: x=-3.056863, y=-1.278505, width=6.112991, height=5.67162\n# radius: 밑면 반지름\n@let: radius = 3\n# height: 높이\n@let: height = 3\n# tilt: 밑면 세로 비율\n@let: tilt = 0.40687\n# turn: 지름 방향 °\n@let: turn = -32.61\n@let: phi = turn*pi/180\n@let: rise = height*0.91583\n# originX: O 위치 X\n@let: originX = 0\n# originY: O 위치 Y\n@let: originY = 0\nO: FreePoint(${originX}, ${originY})\nT: FreePoint(${originX}, ${originY+rise})\ntopRim: ParametricCurve(\"${originX}+${radius}*cos(t)\", \"${originY+rise}+${radius*tilt}*sin(t)\", tMin=${0}, tMax=${2*pi})\nnearRim: ParametricCurve(\"${originX}+${radius}*cos(t)\", \"${originY}+${radius*tilt}*sin(t)\", tMin=${pi}, tMax=${2*pi})\nfarRim: ParametricCurve(\"${originX}+${radius}*cos(t)\", \"${originY}+${radius*tilt}*sin(t)\", tMin=${0}, tMax=${pi})\nL: PointOnPath(nearRim, t=${0})\nR: PointOnPath(nearRim, t=${1})\nU: TranslatePoint(L by O -> T)\nV: TranslatePoint(R by O -> T)\nLU: Segment(L -> U)\nRV: Segment(R -> V)\nB: FreePoint(${originX+radius*cos(phi)}, ${originY+radius*tilt*sin(phi)})\nA: ReflectPoint(B about O)\nAB: Segment(A -> B)\n# drag A B: turn along nearRim farRim\n# drag T: height\n# drag C: turn along topRim\n# drag D: chordSq along topRim\n# chordSq: CD 제곱\n@let: chordSq = 24\n@let: angleD = phi+2*asin(sqrt(chordSq)/(2*radius))\nC: TranslatePoint(B by O -> T)\nD: FreePoint(${originX+radius*cos(angleD)}, ${originY+rise+radius*tilt*sin(angleD)})\nBC: Segment(B -> C)\nCD: Segment(C -> D)\n---annotations---\nann_O: Annotation(O, visible=true, pointSize=0)\nann_T: Annotation(T, visible=true, pointSize=0)\nann_topRim: Annotation(topRim, visible=true, lineWidth=2.08)\nann_nearRim: Annotation(nearRim, visible=true, lineWidth=2.08)\nann_farRim: Annotation(farRim, visible=true, lineDash=[4.4,3], lineWidth=1.06)\nann_L: Annotation(L, visible=true, pointSize=0)\nann_R: Annotation(R, visible=true, pointSize=0)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_V: Annotation(V, visible=true, pointSize=0)\nann_LU: Annotation(LU, visible=true, lineWidth=2.08)\nann_RV: Annotation(RV, visible=true, lineWidth=2.08)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-right\", labelDistance=6, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", labelDistance=7.2, labelSize=34)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-right\", labelDistance=7.5, labelSize=34)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"top\", labelDistance=9, labelSize=34)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_CD: Annotation(CD, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

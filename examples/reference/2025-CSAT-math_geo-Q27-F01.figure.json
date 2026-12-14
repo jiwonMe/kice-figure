@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 916,
+    "height": 891
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 916,
+      "dsl": "# AMD는 정삼각형이고 BC는 면 AMD에 수직이다. J를 AD의 중점으로 두고 AD, JC 방향으로 면 ACD의 내접원을 투영한다.\n@version: \"1.1.0\"\n@printWidthMm: 77.47\n@frame: x=-1.03907112, y=-1.29323657, width=5.31785196, height=5.17271408\n# side: 정삼각형 한 변\n@let: side = 4\n# halfSq: BM 제곱\n@let: halfSq = 20\n@let: half = sqrt(halfSq)\n@let: leg = sqrt(halfSq+side^2)\n@let: alt = sqrt(leg^2-side^2/4)\n@let: frac = side/(side+2*leg)\n@let: radius = alt*frac\n# originX: M 위치 X\n@let: originX = 0\n# originY: M 위치 Y\n@let: originY = 0\n@let: ax = originX+0.49927*side\n@let: ay = originY+0.88344*side\n@let: dx = originX+0.99908*side\n@let: dy = originY+0.03686*side\n@let: cx = originX+0.1768*half\n@let: cy = originY-0.20937*half\n@let: jx = (ax+dx)/2\n@let: jy = (ay+dy)/2\n@let: ix = jx+(cx-jx)*frac\n@let: iy = jy+(cy-jy)*frac\n@let: ux = (dx-ax)/side\n@let: uy = (dy-ay)/side\n@let: vx = (cx-jx)/alt\n@let: vy = (cy-jy)/alt\n# drag A D: side\n# drag B C: halfSq\nA: FreePoint(${ax}, ${ay})\nB: FreePoint(${2*originX-cx}, ${2*originY-cy})\nC: FreePoint(${cx}, ${cy})\nD: FreePoint(${dx}, ${dy})\nM: MidPoint(B, C)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCD: Segment(C -> D)\nDA: Segment(D -> A)\nAM: Segment(A -> M)\nAC: Segment(A -> C)\nBD: Segment(B -> D)\nMD: Segment(M -> D)\nrim: ParametricCurve(\"${ix}+${radius}*(${ux}*cos(t)+${vx}*sin(t))\", \"${iy}+${radius}*(${uy}*cos(t)+${vy}*sin(t))\", tMin=0, tMax=${2*pi})\n---annotations---\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top\", labelDistance=6.8, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"left\", labelDistance=6, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"bottom\", labelDistance=10.8, labelSize=34)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"right\", labelDistance=8.5, labelSize=34)\nann_M: Annotation(M, visible=true, pointSize=0, label=\"$\\mathrm{M}$\", labelPosition=\"bottom-left\", labelDistance=11.5, labelSize=34)\nann_BD: Annotation(BD, visible=true, lineDash=[5,3], lineWidth=1.39)\nann_MD: Annotation(MD, visible=true, lineDash=[5,3], lineWidth=1.39)\ndisk: FillRegion(seedX=${ix}, seedY=${iy}, boundaries=\"rim\", visible=true, fillColor=0, fillOpacity=0.15)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_CD: Annotation(CD, visible=true, lineWidth=2.08)\nann_DA: Annotation(DA, visible=true, lineWidth=2.08)\nann_AM: Annotation(AM, visible=true, lineWidth=2.08)\nann_AC: Annotation(AC, visible=true, lineWidth=2.08)\nann_rim: Annotation(rim, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

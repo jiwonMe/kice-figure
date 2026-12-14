@@ -13,7 +13,13 @@ export type Input = {
   lo?: number;
   hi?: number;
 };
-export type Drive = {name: string; inputs: Input[]; axis?: import("../types.js").Vec | null; caption?: string};
+export type Drive = {
+  name: string;
+  inputs: Input[];
+  axis?: import("../types.js").Vec | null;
+  caption?: string;
+  tracks?: string[];
+};
 export type Motion = {
   id: string;
   local?: Local;
@@ -225,6 +231,26 @@ export function pointMotions(s: Source): Motions {
     return values;
   }
   for (const q of s.rows) if (pointKinds.has(q.kind)) visit(q.id);
+  // Optional author hint for a projected construction. Select an existing
+  // input only AFTER traversal so dependent points retain all their drives.
+  // A stale comment can neither unlock a fixed point nor create a variable.
+  for (const line of s.lines) {
+    const hint = line.match(/^\s*#\s*drag\s+([\w\s]+):\s*(\w+)(?:\s+along\s+([\w\s]+))?\s*$/);
+    if (!hint) continue;
+    const tracks = hint[3]
+      ?.trim()
+      .split(/\s+/)
+      .filter((k) => s.byId.has(k));
+    for (const id of hint[1].trim().split(/\s+/)) {
+      const m = result.get(id);
+      if (!m || m.local) continue;
+      const index = m.drives.findIndex((d) => d.name === "변수 " + hint[2]);
+      if (index < 0) continue;
+      const [drive] = m.drives.splice(index, 1);
+      if (tracks?.length) drive.tracks = tracks;
+      m.drives.unshift(drive);
+    }
+  }
   return result;
 }
 

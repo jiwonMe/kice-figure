@@ -28,6 +28,9 @@ export class Projection {
   define(key: string, value: string) {
     this.body.push("@let: " + key + " = " + value);
   }
+  drag(ids: string, variable: string, tracks?: string) {
+    this.body.push("# drag " + ids + ": " + variable + (tracks ? " along " + tracks : ""));
+  }
   annotation(id: string, fields: string) {
     this.notes.push("ann_" + id + ": Annotation(" + id + ", visible=true, " + fields + ")");
   }

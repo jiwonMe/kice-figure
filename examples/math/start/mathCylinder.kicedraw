@@ -1,0 +1,58 @@
+# 밑면의 반지름, 높이, 투영 비율과 지름 방향을 바꾸면 두 원과 모선이 함께 변한다.
+@version: "1.1.0"
+@printWidthMm: 72
+@frame: x=-3.7, y=-1.88, width=7.4, height=7.45
+# radius: 밑면 반지름
+@let: radius = 3
+# height: 높이
+@let: height = 4
+# tilt: 밑면 세로 비율
+@let: tilt = 0.38
+# turn: 지름 방향 °
+@let: turn = -42
+@let: phi = turn*pi/180
+@let: rise = height*sqrt(1-tilt^2)
+# originX: O 위치 X
+@let: originX = 0
+# originY: O 위치 Y
+@let: originY = 0
+O: FreePoint(${originX}, ${originY})
+T: FreePoint(${originX}, ${originY+rise})
+topRim: ParametricCurve("${originX}+${radius}*cos(t)", "${originY+rise}+${radius*tilt}*sin(t)", tMin=${0}, tMax=${2*pi})
+nearRim: ParametricCurve("${originX}+${radius}*cos(t)", "${originY}+${radius*tilt}*sin(t)", tMin=${pi}, tMax=${2*pi})
+farRim: ParametricCurve("${originX}+${radius}*cos(t)", "${originY}+${radius*tilt}*sin(t)", tMin=${0}, tMax=${pi})
+L: PointOnPath(nearRim, t=${0})
+R: PointOnPath(nearRim, t=${1})
+U: TranslatePoint(L by O -> T)
+V: TranslatePoint(R by O -> T)
+LU: Segment(L -> U)
+RV: Segment(R -> V)
+B: FreePoint(${originX+radius*cos(phi)}, ${originY+radius*tilt*sin(phi)})
+A: ReflectPoint(B about O)
+AB: Segment(A -> B)
+# drag A B: turn along nearRim farRim
+# drag T: height
+# drag C: turn along topRim
+OT: Segment(O -> T)
+C: TranslatePoint(B by O -> T)
+BC: Segment(B -> C)
+TC: Segment(T -> C)
+---annotations---
+ann_O: Annotation(O, visible=true, pointSize=3.1, label="$\mathrm{O}$", labelPosition="bottom", labelDistance=10, labelSize=34)
+ann_T: Annotation(T, visible=true, pointSize=3.1, label="$\mathrm{T}$", labelPosition="top", labelDistance=10, labelSize=34)
+ann_topRim: Annotation(topRim, visible=true, lineWidth=2.08)
+ann_nearRim: Annotation(nearRim, visible=true, lineWidth=2.08)
+ann_farRim: Annotation(farRim, visible=true, lineDash=[4.4,3], lineWidth=1.06)
+ann_L: Annotation(L, visible=true, pointSize=0)
+ann_R: Annotation(R, visible=true, pointSize=0)
+ann_U: Annotation(U, visible=true, pointSize=0)
+ann_V: Annotation(V, visible=true, pointSize=0)
+ann_LU: Annotation(LU, visible=true, lineWidth=2.08)
+ann_RV: Annotation(RV, visible=true, lineWidth=2.08)
+ann_B: Annotation(B, visible=true, pointSize=0, label="$\mathrm{B}$", labelPosition="bottom-right", labelDistance=9, labelSize=34)
+ann_A: Annotation(A, visible=true, pointSize=0, label="$\mathrm{A}$", labelPosition="top-left", labelDistance=9, labelSize=34)
+ann_AB: Annotation(AB, visible=true, lineWidth=2.08)
+ann_OT: Annotation(OT, visible=true, lineDash=[4.4,3], lineWidth=1.06)
+ann_C: Annotation(C, visible=true, pointSize=0, label="$\mathrm{C}$", labelPosition="bottom-right", labelDistance=9.5, labelSize=34)
+ann_BC: Annotation(BC, visible=true, lineWidth=2.08)
+ann_TC: Annotation(TC, visible=true, lineWidth=2.08)

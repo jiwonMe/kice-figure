@@ -51,9 +51,10 @@ export function PointTrace({ q, motion, ins, z, drive }: Props) {
       : q.kind === 'ClosestPointOnPath'
         ? q.positional[0].split(/\s+on\s+/)[1]
         : undefined
+  const tracks = (track ? [track] : (group?.tracks ?? [])).filter((k) => paths[k])
   const ring = q.kind === 'RotatePoint' || q.kind === 'ArcEnd' ? points[centerId(q)] : undefined
   const ticks = (p: Vec, d: Vec) => [shiftBy(p, d, -65 / z), shiftBy(p, d, 65 / z)]
-  const line = direction && !track && !ring ? ticks(p, direction) : undefined
+  const line = direction && !tracks.length && !ring ? ticks(p, direction) : undefined
   const parentIds = new Set(group?.inputs.map((v) => v.owner))
   if (parentIds.has('@')) for (const id of motion.sources) if (points[id]) parentIds.add(id)
   return (
@@ -65,12 +66,12 @@ export function PointTrace({ q, motion, ins, z, drive }: Props) {
       strokeWidth={1.15 / z}
       fill="none"
     >
-      {track && paths[track] && (
-        <>
-          <path d={paths[track]} strokeWidth={5 / z} opacity={0.14} />
-          <path d={paths[track]} opacity={0.84} />
-        </>
-      )}
+      {tracks.map((k) => (
+        <g key={k} data-motion-track={k}>
+          <path d={paths[k]} strokeWidth={5 / z} opacity={0.14} />
+          <path d={paths[k]} opacity={0.84} />
+        </g>
+      ))}
       {ring && (
         <>
           <circle cx={ring.x} cy={ring.y} r={length(ring, p)} strokeDasharray={3 / z + ' ' + 3 / z} />

@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1068,
+    "height": 581
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1068,
+      "dsl": "# 평면 α 위의 직선 AB와 평면 밖의 C. AC의 연장선 중 평면 아래인 부분은 점선으로 표시한다.\n@version: \"1.1.0\"\n@printWidthMm: 90.38\n@frame: x=-3.1035, y=-1.7055, width=10.68, height=5.81\nE: FreePoint(-3.0549, -1.6349)\nF: FreePoint(6.2231, -1.6349)\nH: FreePoint(-1.764, 1.7333)\nG: TranslatePoint(F by E -> H)\nEF: Segment(E -> F)\nFG: Segment(F -> G)\nGH: Segment(G -> H)\nHE: Segment(H -> E)\nA: FreePoint(0, 0)\nB: FreePoint(4.8605, -1.0547)\nC: FreePoint(4.2793, 3.346)\nL: DirectionalOffset(A, A -> B, offset=-1.422)\nR: DirectionalOffset(B, A -> B, offset=0.579)\nN: DirectionalOffset(A, A -> C, offset=-1.59)\nU: DirectionalOffset(C, A -> C, offset=1.11)\nLR: Segment(L -> R)\nAU: Segment(A -> U)\nNA: Segment(N -> A)\n---annotations---\nann_E: Annotation(E, visible=true, pointSize=0)\nann_F: Annotation(F, visible=true, pointSize=0)\nann_H: Annotation(H, visible=true, pointSize=0)\nann_G: Annotation(G, visible=true, pointSize=0)\nann_EF: Annotation(EF, visible=true, lineWidth=1.25)\nann_FG: Annotation(FG, visible=true, lineWidth=1.25)\nann_GH: Annotation(GH, visible=true, lineWidth=1.25)\nann_HE: Annotation(HE, visible=true, lineWidth=1.25)\nann_A: Annotation(A, visible=true, pointSize=3.32, label=\"$\\mathrm{A}$\", labelPosition=\"top\", labelDistance=16, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=3.32, label=\"$\\mathrm{B}$\", labelPosition=\"top\", labelDistance=16, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=3.32, label=\"$\\mathrm{C}$\", labelPosition=\"top\", labelDistance=15, labelSize=34)\nann_L: Annotation(L, visible=true, pointSize=0)\nann_R: Annotation(R, visible=true, pointSize=0)\nann_N: Annotation(N, visible=true, pointSize=0)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_LR: Annotation(LR, visible=true, lineWidth=2.22)\nann_AU: Annotation(AU, visible=true, lineWidth=2.22)\nann_NA: Annotation(NA, visible=true, lineDash=[4.6,3.1], lineWidth=1.57)\nplane: Text(x=-2.3305, y=-1.0845, text=\"$\\alpha$\", isLatex=true, fontSize=16)\n"
+    }
+  ]
+}

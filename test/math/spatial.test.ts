@@ -83,3 +83,29 @@ test("a square frustum shares its centre axis and scales both pairs of upper edg
   assert.equal(relatedPresets("정육각기둥의 단면")[0], "mathHexPrism");
   assert.equal(relatedPresets("정사각뿔대를 그려 줘")[0], "mathFrustum");
 });
+
+test("the default cylinder gesture turns the diameter without changing either radius or the top rim", () => {
+  const a = view(p.mathCylinder.dsl);
+  assert.equal(relatedPresets("원기둥의 한 지름")[0], "mathCylinder");
+  const turn = a.study("B").drives[0];
+  assert.deepEqual(turn.tracks, ["nearRim", "farRim"]);
+  assert.equal(turn.name, "변수 turn");
+  assert.equal(a.study("T").drives[0].name, "변수 height");
+  assert(a.study("C").drives.some((d) => d.name === "변수 height"));
+  const b = a.drag("B", -45, 15);
+  near(b.points.O, a.points.O);
+  near(b.points.R, a.points.R);
+  near(b.points.T, a.points.T);
+  near(diff(b.points.O, b.points.A), diff(b.points.B, b.points.O));
+  near(diff(b.points.C, b.points.B), diff(b.points.T, b.points.O));
+  assert(b.points.B.x < a.points.B.x - 25);
+  const unchanged = view(p.mathCylinder.dsl + "\n# drag B: missing along R\n");
+  assert.deepEqual(unchanged.study("B").drives, a.study("B").drives);
+});
+test("a chosen projected diameter still represents a true circle when the viewing angle changes", () => {
+  const tilt = 0.52;
+  const b = view(setInputs(p.mathCylinder.dsl, {tilt, turn: -36})).points;
+  const r = b.R.x - b.O.x;
+  near(diff(b.O, b.A), {x: r * Math.cos(Math.PI / 5), y: r * tilt * Math.sin(Math.PI / 5)});
+  near(diff(b.B, b.O), diff(b.O, b.A));
+});

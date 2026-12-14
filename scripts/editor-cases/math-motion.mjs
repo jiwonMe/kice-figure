@@ -9,6 +9,36 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathCylinder({page, get, wait, drag, shot}) {
+    await page.goto("http://figure.test/?math=mathCylinder");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("B").click();
+    await direct.locator('[data-motion-track="nearRim"]').waitFor();
+    await direct.locator('[data-motion-track="farRim"]').waitFor();
+    await wait(280);
+    const before = (await get()).dsl;
+    const [a, b, c, o] = await Promise.all(["A", "B", "C", "O"].map((id) => position(h(id))));
+    await shot("math-cylinder-track");
+    await drag(h("B"), -27, 9);
+    await wait(350);
+    const after = (await get()).dsl;
+    assert.notEqual(after, before);
+    assert.equal(after.replace(/^@let: turn = .*$/m, "@let: turn = -42"), before);
+    const [x, y] = await position(h("B"));
+    await moved(h("O"), o, 0, 0);
+    await moved(h("A"), a, b[0] - x, b[1] - y);
+    await moved(h("C"), c, x - b[0], y - b[1]);
+    await h("B").click({button: "right"});
+    await page.getByRole("menuitem", {name: "밑면 반지름만", exact: true}).click();
+    await wait(185);
+    await direct.locator("[data-motion-track]").waitFor({state: "detached"});
+    await drag(h("B"), -16, -4);
+    await wait(350);
+    const radial = (await get()).dsl;
+    assert.notEqual(after, radial);
+    assert.equal(radial.replace(/^@let: radius = .*$/m, "@let: radius = 3"), after);
+  },
   async mathCorner({page, get, wait, drag, shot}) {
     await page.goto("http://figure.test/?figure=2026-JUN-math_geo-Q30-F01");
     const direct = page.locator(".mc-direct"),

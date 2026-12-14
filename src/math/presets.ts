@@ -1,4 +1,5 @@
 import {pointLabel, readSource, tidy, type directions} from "./source.js";
+import {cylinder} from "./spatial/cylinder.js";
 import {cuboid, hexagonalPrism, squareFrustum} from "./spatial/prism.js";
 import type {MathDiagramMark} from "./types.js";
 
@@ -310,6 +311,11 @@ ${dash("FG")}`,
       frame: [-1, -2.45, 10.95, 9.22],
       mm: 78,
     }),
+  },
+  mathCylinder: {
+    title: "원기둥과 지름",
+    keywords: "공간도형 기하 원기둥 모선 높이 밑면 현 지름 겨냥도 타원 cylinder",
+    dsl: cylinder({radius: 3, height: 4, turn: -42, tilt: 0.38, frame: [-3.7, -1.88, 7.4, 7.45], mm: 72}),
   },
   mathSpace: {
     title: "구의 평면 단면",
