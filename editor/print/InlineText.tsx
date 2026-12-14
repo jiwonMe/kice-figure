@@ -1,3 +1,5 @@
+import { patchStop } from '../../src/diagrams/route-strip/edit'
+import type { RouteStripMark } from '../../src/diagrams/route-strip/types'
 import { gridTextPath } from '../maps/grid/grid-text'
 import type {GridMapMark} from '../../src/maps/grid/types'
 import {paintCells,pasteCells} from '../../src/maps/grid/edit'
@@ -225,6 +227,11 @@ function edits(doc: Document, { id, path }: LabelBinding, raw: string) {
       : raw
   const changes: Change[] = [[path, value]]
   const m = node(doc, id)
+  if (m.type==='routeStrip' && path.at(-2)==='distance' && path.at(-4)==='stops') {
+    const strip=m as RouteStripMark, i=Number(path.at(-5)),j=Number(path.at(-3))
+    const leg=strip.rows[i].stops[j].distance
+    return [[markPath(id),patchStop(strip,i,j,{distance:raw?{...leg,text:raw}:undefined})]] as Change[]
+  }
   if (m.type==='gridMap') {
     const cell=gridTextPath(path)
     if(cell){

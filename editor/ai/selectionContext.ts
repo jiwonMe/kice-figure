@@ -1,5 +1,7 @@
 import {routePartOf} from '../../src/maps/routes/parts'
 import type {MapObject} from '../../src/maps/map-places'
+import {routeStripPart} from '../../src/diagrams/route-strip/edit'
+import type {RouteStripMark} from '../../src/diagrams/route-strip/types'
 import {profileSelection} from '../../src/assistant/profile'
 import {profilePart} from '../../src/earth/profile/parts'
 import type {TerrainProfileMark} from '../../src/earth/profile/types'
@@ -72,6 +74,10 @@ function component(m: RecordNode, key: string) {
   if(m.type==='koreaMap'||m.type==='worldMap'){
     const p=routePartOf(m as MapObject,key)
     if(p)return '/routes/'+p.route+(p.site==null?'':'/via/'+(p.site-1))
+  }
+  if(m.type==='routeStrip'){
+    const part=routeStripPart(m as RouteStripMark,key)
+    if(part)return '/'+part.path.join('/')
   }
   if(m.type==='terrainProfile'){
     const part=profilePart(m as TerrainProfileMark,key)

@@ -363,7 +363,7 @@ export function Stage({
   const kitTyping=typing&&node(doc,typing.binding.id)?.type==='probabilityKit'&&typing.binding.path.at(-3)==='items'&&typing.binding.path.at(-1)==='text'?node(doc,typing.binding.id):undefined
   const editableLabels =
     typing &&
-    ['sectionSolid', 'verticalText', 'fraction', 'columnChart', 'comboChart', 'bubbleChart', 'radarChart', 'table', 'numberLine', 'signalPlot'].includes(
+    ['sectionSolid', 'routeStrip', 'verticalText', 'fraction', 'columnChart', 'comboChart', 'bubbleChart', 'radarChart', 'table', 'numberLine', 'signalPlot'].includes(
       node(doc, typing.binding.id)?.type,
     )
       ? (drawing.text?.labels.filter((q) => q.id === typing.binding.id) ?? [])

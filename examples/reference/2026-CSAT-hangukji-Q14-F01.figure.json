@@ -1,0 +1,274 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 650},
+  "description": "2026-CSAT-hangukji-Q14-F01 · 수도권에서 서울로 통근·통학하는 인구 · 확대도와 본도의 출발 · 도착 연결은 선 모양으로 대응하며 화살표의 좌표는 모식적이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "문항 자료의 테두리",
+      "x": 6.45,
+      "y": 5.51,
+      "width": 765.04,
+      "height": 638.07,
+      "strokeWidth": 1,
+      "fill": "white",
+      "pages": 1,
+      "corner": 0,
+      "binding": "plain"
+    },
+    {
+      "type": "koreaMap",
+      "name": "수도권의 출발 지역",
+      "x": 30,
+      "y": 11,
+      "width": 364.5,
+      "height": 368,
+      "level": "city",
+      "view": {"east": 958185.51, "north": 1956712.83, "km": 162.47943, "rotation": 0.2971},
+      "strokeWidth": 0.51,
+      "stroke": "#333333",
+      "fontSize": 20,
+      "regions": [
+        {"id": "41280", "fill": "#999999"},
+        {"id": "41820", "fill": "#999999"},
+        {"id": "41270", "fill": "#999999"},
+        {"id": "41460", "fill": "#999999"}
+      ],
+      "provinces": ["11", "28", "41"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.01, "dash": [4.7, 1.5, 1.2, 1.5]},
+      "scaleBar": {"x": 9.549999999999997, "y": 357.96, "km": 20, "fontSize": 19.4, "strokeWidth": 1.69},
+      "detail": 0.18,
+      "islandMinKm2": 2.32,
+      "outline": {"stroke": "#101010", "strokeWidth": 1, "dash": [5, 2, 1.2, 2], "mainland": true},
+      "pins": [
+        {"lon": 126.825909, "lat": 37.665836, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 126.846254, "lat": 37.494753, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 127.425649, "lat": 37.804082, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 127.07193, "lat": 37.647209, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 126.830523, "lat": 37.325941, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 127.056076, "lat": 37.493976, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 127.238335, "lat": 37.233803, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 126.996459, "lat": 37.557184, "symbol": "none", "label": "", "routeAnchor": true}
+      ],
+      "routes": [
+        {"from": 0, "to": 1, "stroke": "#050505", "strokeWidth": 2.45, "mode": "straight", "arrow": "end", "headSize": 16.9},
+        {
+          "from": 2,
+          "to": 3,
+          "stroke": "#050505",
+          "strokeWidth": 2.45,
+          "mode": "straight",
+          "arrow": "end",
+          "headSize": 16.9,
+          "dash": [9, 2]
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "stroke": "#050505",
+          "strokeWidth": 2.45,
+          "mode": "straight",
+          "arrow": "end",
+          "headSize": 16.9,
+          "dash": [13, 2.25, 2.85, 2.25]
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "via": [{"lon": 127.239771, "lat": 37.325813}, {"lon": 127.181974, "lat": 37.442513}, {"lon": 127.108188, "lat": 37.511222}],
+          "stroke": "#050505",
+          "strokeWidth": 2.45,
+          "mode": "curve",
+          "arrow": "end",
+          "headSize": 16.9,
+          "dash": [0.24, 4.09]
+        }
+      ]
+    },
+    {
+      "type": "examPaper",
+      "name": "확대도 테두리",
+      "x": 431.3,
+      "y": 26.95,
+      "width": 313.74,
+      "height": 263.01,
+      "strokeWidth": 1.18,
+      "fill": "white",
+      "pages": 1,
+      "corner": 3.32,
+      "binding": "plain"
+    },
+    {
+      "type": "koreaMap",
+      "name": "서울의 도착 지역",
+      "x": 431.3,
+      "y": 26.95,
+      "width": 313.73999999999995,
+      "height": 263.01,
+      "level": "district",
+      "view": {"east": 954059.86, "north": 1951943.04, "km": 38.77944, "rotation": 0.3394},
+      "strokeWidth": 0.5,
+      "stroke": "#333333",
+      "fontSize": 20,
+      "regions": [
+        {"id": "11680", "fill": "#e5e5e5"},
+        {"id": "11350", "fill": "#e5e5e5"},
+        {"id": "11140", "fill": "#e5e5e5"},
+        {"id": "11530", "fill": "#e5e5e5"}
+      ],
+      "province": "11",
+      "detail": 0.18,
+      "islandMinKm2": 0.301,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.1, "dash": [5, 2, 1.2, 2], "mainland": true},
+      "rivers": {"ids": ["1000010"], "fill": "white", "strokeWidth": 0.72},
+      "pins": [
+        {"lon": 126.825355, "lat": 37.666, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 126.848655, "lat": 37.494255, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 127.199243, "lat": 37.704623, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 127.064354, "lat": 37.645434, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 126.965384, "lat": 37.419579, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 127.067411, "lat": 37.494928, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 127.191438, "lat": 37.419183, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 127.003741, "lat": 37.555663, "symbol": "none", "label": "", "routeAnchor": true}
+      ],
+      "routes": [
+        {"from": 0, "to": 1, "stroke": "#050505", "strokeWidth": 2.45, "mode": "straight", "arrow": "end", "headSize": 16.9},
+        {
+          "from": 2,
+          "to": 3,
+          "stroke": "#050505",
+          "strokeWidth": 2.45,
+          "mode": "straight",
+          "arrow": "end",
+          "headSize": 16.9,
+          "dash": [9, 2]
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "stroke": "#050505",
+          "strokeWidth": 2.45,
+          "mode": "straight",
+          "arrow": "end",
+          "headSize": 16.9,
+          "dash": [13, 2.25, 2.85, 2.25]
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "via": [{"lon": 127.170758, "lat": 37.449117}, {"lon": 127.135719, "lat": 37.484977}, {"lon": 127.080803, "lat": 37.523479}],
+          "stroke": "#050505",
+          "strokeWidth": 2.45,
+          "mode": "curve",
+          "arrow": "end",
+          "headSize": 16.9,
+          "dash": [0.24, 4.09]
+        }
+      ]
+    },
+    {
+      "type": "symbolLegend",
+      "name": "출발·도착 지역의 음영",
+      "x": 648.21,
+      "y": 333.71,
+      "fontSize": 17.85,
+      "indent": 16.2,
+      "spacing": 3.43,
+      "separator": "",
+      "frame": {"fill": "white", "paddingX": 10.1, "paddingY": 6.18, "strokeWidth": 0.76},
+      "entries": [
+        {
+          "id": "A",
+          "text": "출발 지역",
+          "symbol": "swatch",
+          "fill": "#999999",
+          "size": 20.75,
+          "height": 12.33,
+          "strokeWidth": 0.82
+        },
+        {
+          "id": "B",
+          "text": "도착 지역",
+          "symbol": "swatch",
+          "fill": "#e5e5e5",
+          "size": 20.75,
+          "height": 12.33,
+          "strokeWidth": 0.82
+        }
+      ]
+    },
+    {
+      "type": "contourDrawing",
+      "name": "서울 확대",
+      "x": 236.23,
+      "y": 216.14,
+      "strokeWidth": 1.02,
+      "shapes": [
+        {
+          "id": "Z",
+          "fill": "white",
+          "closed": true,
+          "knots": [
+            {"x": 0, "y": 0, "out": {"x": 70, "y": -0.4}},
+            {"x": 159, "y": -34.1, "in": {"x": -54.3, "y": 20.5}},
+            {"x": 155.7, "y": -43.68},
+            {"x": 190.08, "y": -39.62},
+            {"x": 169.18, "y": -11.74},
+            {"x": 165.62, "y": -21.1, "out": {"x": -56.8, "y": 21.92}},
+            {"x": 0, "y": 0.05, "in": {"x": 46.98, "y": 4.48}}
+          ]
+        }
+      ]
+    },
+    {
+      "type": "examCard",
+      "name": "통근·통학 자료 1",
+      "x": 401.75,
+      "y": 447.6,
+      "width": 698.85,
+      "paddingX": 2.44,
+      "paddingY": 0,
+      "align": "justify",
+      "leading": 36.34,
+      "wrap": false,
+      "strokeWidth": 0,
+      "fontSize": 23.6,
+      "text": "(가)∼(라) 출발 지역 중 서울 전체로의 통근 · 통학 비율이 가장 높은\n지역은 (가)의 출발 지역이다.",
+      "annotations": [{"x": -362.4, "y": -18.23, "text": "○", "fontSize": 15.28}]
+    },
+    {
+      "type": "examCard",
+      "name": "통근·통학 자료 2",
+      "x": 401.75,
+      "y": 520.0500000000001,
+      "width": 698.85,
+      "paddingX": 2.44,
+      "paddingY": 0,
+      "align": "justify",
+      "leading": 36.34,
+      "wrap": false,
+      "strokeWidth": 0,
+      "fontSize": 23.6,
+      "text": "(가)∼(라) 도착 지역 중 타 시 · 군 · 구에서 통근 · 통학 유입 인구가\n가장 많은 지역은 (나)의 도착 지역이다.",
+      "annotations": [{"x": -362.4, "y": -18.23, "text": "○", "fontSize": 15.28}]
+    },
+    {
+      "type": "examCard",
+      "name": "통근·통학 자료 3",
+      "x": 401.75,
+      "y": 592.5,
+      "width": 698.85,
+      "paddingX": 2.44,
+      "paddingY": 0,
+      "align": "justify",
+      "leading": 36.34,
+      "wrap": false,
+      "strokeWidth": 0,
+      "fontSize": 23.6,
+      "text": "(가), (나), (라)는 모두 출발 지역보다 도착 지역의 주간 인구 지수가\n높다.",
+      "annotations": [{"x": -362.4, "y": -18.23, "text": "○", "fontSize": 15.28}]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {routeLayout} from "../diagrams/route-strip/layout.js";
 import {sitePoint} from "../earth/profile/geometry.js";
 import {study,candidates,rim,section} from "../earth/seismic/geometry.js";
 import {gridLayout} from "../maps/grid/layout.js";
@@ -63,6 +64,11 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       }
       if (vertical) point(vertical.tip, "수직선 끝");
       if (arc) point(arc.mid, "원호 중점");
+      break;
+    }
+    case "routeStrip": {
+      for (const {row, stops} of routeLayout(m).rows)
+        for (const {spec, center} of stops) point(center, spec.caption?.text || spec.label?.text || row.id + " " + spec.id, "stop:" + JSON.stringify([row.id, spec.id]));
       break;
     }
     case "terrainProfile": {

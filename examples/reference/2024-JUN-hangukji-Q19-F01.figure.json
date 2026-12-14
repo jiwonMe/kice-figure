@@ -1,0 +1,205 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 743, "height": 747},
+  "description": "2024-JUN-hangukji-Q19-F01 · 지역별 통근·통학 인구와 산업별 종사자 · 막대 높이는 인쇄물에서 읽은 근삿값이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "서울 세 구의 위치",
+      "x": 3.5,
+      "y": 434,
+      "width": 421.0,
+      "height": 311.5,
+      "level": "district",
+      "view": {"east": 956108.99, "north": 1951951.24, "km": 42.93761, "rotation": 0.1096},
+      "strokeWidth": 0.89,
+      "stroke": "#333333",
+      "fontSize": 21.35,
+      "regions": [
+        {"id": "11350", "fill": "#b2b2b2", "label": "A", "dx": 0.96, "dy": 20.4, "haloWidth": 4.1},
+        {"id": "11140", "fill": "#b2b2b2", "label": "B", "dx": 2.33, "dy": 1.09, "haloWidth": 4.1},
+        {"id": "11545", "fill": "#b2b2b2", "label": "C", "dx": -7.09, "dy": -15.07, "haloWidth": 4.1}
+      ],
+      "province": "11",
+      "scaleBar": {"x": 330.3, "y": 303.6, "km": 5, "fontSize": 18.6, "strokeWidth": 1.69},
+      "detail": 0.18,
+      "islandMinKm2": 0.301,
+      "rivers": {"ids": ["1000010"], "strokeWidth": 0.81, "fill": "white"},
+      "outline": {"strokeWidth": 1.2, "stroke": "#111111", "mainland": true}
+    },
+    {
+      "type": "flowDiagram",
+      "name": "세 지역의 통근·통학 인구",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "A",
+          "x": 154.33,
+          "y": 130.72,
+          "shape": "ellipse",
+          "width": 70.9,
+          "height": 70.9,
+          "fill": "#d9d9d9",
+          "label": {"text": "(가)", "fontSize": 24.5},
+          "caption": {"text": "지역 내\n40,372", "leading": 22.55, "dy": -60.57}
+        },
+        {
+          "id": "B",
+          "x": 45.64,
+          "y": 294.22,
+          "shape": "ellipse",
+          "width": 70.9,
+          "height": 70.9,
+          "fill": "#d9d9d9",
+          "label": {"text": "(나)", "fontSize": 24.5},
+          "caption": {"text": "지역 내\n138,471", "leading": 22.55, "dy": 60.8}
+        },
+        {
+          "id": "C",
+          "x": 262.99,
+          "y": 294.43,
+          "shape": "ellipse",
+          "width": 70.9,
+          "height": 70.9,
+          "fill": "#d9d9d9",
+          "label": {"text": "(다)", "fontSize": 24.5},
+          "caption": {"text": "지역 내\n72,771", "leading": 22.55, "dy": 60.8}
+        }
+      ],
+      "links": [
+        {
+          "id": "AB",
+          "to": "B",
+          "route": "pair",
+          "separation": 14.6,
+          "pairLabels": true,
+          "labelGap": 17,
+          "startGap": 8.1,
+          "endGap": 7.22,
+          "label": {"text": "390", "dx": -5.1, "dy": 4.7},
+          "caption": {"text": "11,284", "dx": 8.65, "dy": 3.3},
+          "headSize": 9.3,
+          "headWidth": 9.18,
+          "strokeWidth": 1.27,
+          "from": "A"
+        },
+        {
+          "id": "AC",
+          "to": "C",
+          "route": "pair",
+          "separation": 14.6,
+          "pairLabels": true,
+          "labelGap": 17,
+          "startGap": 8.1,
+          "endGap": 7.22,
+          "label": {"text": "306", "dx": -0.1, "dy": 3.3},
+          "caption": {"text": "2,169", "dx": 11.41, "dy": 4.7},
+          "headSize": 9.3,
+          "headWidth": 9.18,
+          "strokeWidth": 1.27,
+          "from": "A"
+        },
+        {
+          "id": "BC",
+          "to": "C",
+          "route": "pair",
+          "separation": 14.6,
+          "pairLabels": true,
+          "labelGap": 11.1,
+          "startGap": 8.1,
+          "endGap": 7.22,
+          "label": {"text": "1,325", "dx": 0, "dy": 0},
+          "caption": {"text": "165", "dx": 0, "dy": 0},
+          "headSize": 9.3,
+          "headWidth": 9.18,
+          "strokeWidth": 1.27,
+          "from": "B"
+        }
+      ],
+      "fontSize": 18.78,
+      "strokeWidth": 1.1,
+      "annotations": [
+        {"x": 154.83, "y": 18.47, "text": "〈지역의 통근·통학 인구〉", "fontSize": 20.54},
+        {"x": 257.81, "y": 45.4, "text": "(단위 : 명)", "fontSize": 17.7},
+        {"x": 33.66, "y": 395.58, "text": "(2020)", "fontSize": 17.97}
+      ]
+    },
+    {
+      "type": "columnChart",
+      "name": "주요 업종별 종사자 수",
+      "x": 405.74,
+      "y": 315.65,
+      "width": 329.72,
+      "height": 227.03,
+      "max": 70,
+      "fontSize": 19.8,
+      "barWidth": 21.49,
+      "gap": 0,
+      "frame": "box",
+      "grid": true,
+      "gridDash": [4.15, 2.23],
+      "gridWidth": 0.87,
+      "gridStroke": "#151515",
+      "strokeWidth": 1,
+      "tickLength": 0,
+      "divisions": 7,
+      "title": {"text": "〈주요 업종별 종사자 수〉", "fontSize": 20.54, "dx": -19.6, "dy": -70.2},
+      "valueTitle": {"text": "(천 명)", "fontSize": 17.35, "dx": -14.55, "dy": -21.33},
+      "series": [
+        {"id": "A", "label": {"text": "제조업", "fontSize": 17.98}, "fill": "#e6e6e6"},
+        {"id": "B", "label": {"text": "금융 및 보험업", "fontSize": 17.98}, "fill": "#999999"}
+      ],
+      "groups": [
+        {"label": {"text": "(가)", "fontSize": 24.21, "dy": 19.11}, "values": [{"value": 27.8}, {"value": 60.6}]},
+        {"label": {"text": "(나)", "fontSize": 24.21, "dy": 19.11}, "values": [{"value": 4.4}, {"value": 3.8}]},
+        {"label": {"text": "(다)", "fontSize": 24.21, "dy": 19.11}, "values": [{"value": 40.5}, {"value": 3}]}
+      ],
+      "legend": {
+        "x": 167.66,
+        "y": -220.92,
+        "swatchWidth": 22.65,
+        "swatchHeight": 14.9,
+        "rowHeight": 22.4,
+        "padding": 4.35,
+        "paddingX": 8.21,
+        "gap": 6.36,
+        "width": 154.86
+      },
+      "annotations": [
+        {"x": 109, "y": -7.23, "x2": 109, "y2": 0, "kind": "line", "strokeWidth": 1.08},
+        {"x": 218.83, "y": -7.23, "x2": 218.83, "y2": 0, "kind": "line", "strokeWidth": 1.08},
+        {"x": 81.23, "y": 51.4, "text": "* 전 사업체를 대상으로 함.", "fontSize": 17.46},
+        {"x": 298, "y": 79.93, "text": "(통계청)", "fontSize": 17.59}
+      ]
+    },
+    {
+      "type": "table",
+      "name": "세 지역과 해당 기호",
+      "x": 444,
+      "y": 455.36,
+      "rowHeight": 42.99,
+      "fontSize": 30.28,
+      "strokeWidth": 0,
+      "columns": [{"width": 35}, {"width": 93}, {"width": 92}, {"width": 92}],
+      "rows": [
+        {
+          "height": 50.44,
+          "cells": [
+            "",
+            {"text": "(가)", "answerLine": {"dy": 17.53, "inset": 18.44, "strokeWidth": 1.82}},
+            {"text": "(나)", "answerLine": {"dy": 17.53, "inset": 18.44, "strokeWidth": 1.82}},
+            {"text": "(다)", "answerLine": {"dy": 17.53, "inset": 18.44, "strokeWidth": 1.82}}
+          ]
+        },
+        {"cells": [{"text": "①", "fontSize": 27.8, "dx": 10.65}, "A", "B", "C"]},
+        {"cells": [{"text": "②", "fontSize": 27.8, "dx": 10.65}, "A", "C", "B"]},
+        {"cells": [{"text": "③", "fontSize": 27.8, "dx": 10.65}, "B", "A", "C"]},
+        {"cells": [{"text": "④", "fontSize": 27.8, "dx": 10.65}, "B", "C", "A"]},
+        {"cells": [{"text": "⑤", "fontSize": 27.8, "dx": 10.65}, "C", "A", "B"]}
+      ]
+    }
+  ]
+}

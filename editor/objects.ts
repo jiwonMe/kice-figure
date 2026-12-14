@@ -5,6 +5,7 @@ import {isMathAsset,placeMathAsset,type MathAsset} from '../src/math/library'
 import {isMathPreset,mathMark,mathPresets,type MathPreset} from '../src/math/presets'
 import {switchGrid} from '../src/maps/coordinate-grid'
 import {windMap} from '../src/maps/wind/preset'
+import {makeRouteStrip} from '../src/diagrams/route-strip/presets'
 import {makeProfile} from '../src/earth/profile/presets'
 import {makeSeismicMap,makeSeismicSection} from '../src/earth/seismic/presets'
 import {makeGridMap} from '../src/maps/grid/presets'
@@ -78,6 +79,8 @@ export type ObjectKind =
   | 'pressureMap'
   | 'studyAreas'
   | 'windMap'
+  | 'directRoute'
+  | 'compareRoutes'
   | 'profileLevels'
   | 'flatProfile'
   | 'seismicPair'
@@ -485,6 +488,8 @@ export function createObject(
       return makeExamDialogue(cx,cy,unit)
     case 'radarChart':
       return makeRadar(cx,cy,unit)
+    case 'routeStrip': case 'directRoute': case 'compareRoutes':
+      return makeRouteStrip(cx, cy, unit, kind)
     case 'terrainProfile': case 'profileLevels': case 'flatProfile':
       return makeProfile(cx,cy,unit,kind)
     case 'seismicMap': case 'seismicPair': case 'seismicCandidates': case 'seismicStations':

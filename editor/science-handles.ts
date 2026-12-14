@@ -1,3 +1,5 @@
+import {routeStripPart,removeRouteStripPart} from '../src/diagrams/route-strip/edit'
+import type {RouteStripMark} from '../src/diagrams/route-strip/types'
 import {profileHandles} from './earth/profile/handles'
 import {profilePart,removeProfilePart} from '../src/earth/profile/parts'
 import type {TerrainProfileMark} from '../src/earth/profile/types'
@@ -243,6 +245,7 @@ export function hasSciencePart(mark: RecordNode, id: string) {
     case 'examDialogue': return !!examDialoguePart(mark as ExamDialogueMark,id)
     case 'radarChart': return !!radarPart(mark as RadarChartMark,id)
     case 'sedimentBlock': return !!sedimentBlockPart(mark as SedimentBlockMark,id)
+    case 'routeStrip': return !!routeStripPart(mark as RouteStripMark,id)
     case 'terrainProfile': return !!profilePart(mark as TerrainProfileMark,id)
     case 'seismicMap': case 'seismicSection': return !!seismicPath(mark as SeismicPlate,id)
     case 'gridMap': return !!gridPart(mark as GridMapMark,id)
@@ -324,6 +327,7 @@ export function removeSciencePart(mark: RecordNode, id: string): FigureMark | un
     case 'examDialogue': return removeExamDialoguePart(mark as ExamDialogueMark,id)
     case 'radarChart': return removeRadarPart(mark as RadarChartMark,id)
     case 'sedimentBlock': return removeSedimentBlockPart(mark as SedimentBlockMark,id)
+    case 'routeStrip': return removeRouteStripPart(mark as RouteStripMark,id)
     case 'terrainProfile': return removeProfilePart(mark as TerrainProfileMark,id)
     case 'seismicMap': case 'seismicSection': return removeSeismicPart(mark as SeismicPlate,id)
     case 'gridMap': return removeGridPart(mark as GridMapMark,id)

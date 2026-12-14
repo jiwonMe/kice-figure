@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 737, "height": 313},
+  "description": "2024-JUN-hangukji-Q16-F01 · 대구에서 세 도시까지의 경로 · 각 구간의 거리는 제시된 수치이며 경유지 간격은 원본처럼 도식으로 배치했다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "대구에서 세 도시까지의 경로",
+      "x": 473,
+      "y": 3,
+      "width": 212,
+      "height": 304,
+      "level": "city",
+      "view": {"east": 1099915.17, "north": 1767150.72, "km": 204.34237, "rotation": 0.3127},
+      "strokeWidth": 0.52,
+      "stroke": "#333333",
+      "fontSize": 17.4,
+      "regions": [{"id": "47190", "fill": "#b2b2b2"}, {"id": "47110", "fill": "#b2b2b2"}, {"id": "48120", "fill": "#b2b2b2"}],
+      "provinces": ["26", "27", "31", "47", "48"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.25, "dash": [4, 1.1, 1, 1.1]},
+      "scaleBar": {"x": 190.70000000000005, "y": 297.8, "km": 25, "fontSize": 17, "strokeWidth": 1.69},
+      "insets": [
+        {"area": "ulleung", "x": 220.5, "y": 18.0, "width": 30, "height": 30, "padding": 8.1},
+        {"area": "dokdo", "x": 233.4, "y": 48.0, "width": 17.1, "height": 17.1, "padding": 7.05}
+      ],
+      "detail": 0.18,
+      "islandMinKm2": 0.8385,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.04, "dash": [5, 1.2, 1, 1.2], "mainland": true}
+    },
+    {
+      "type": "routeStrip",
+      "name": "경유지와 구간 거리",
+      "x": 29.25,
+      "y": 60.93,
+      "width": 377.6,
+      "rowGap": 98.55,
+      "fontSize": 21.1,
+      "strokeWidth": 0.94,
+      "height": 30.32,
+      "headLength": 21.6,
+      "headWidth": 44.4,
+      "endRadius": 21.4,
+      "stopRadius": 14.65,
+      "rows": [
+        {
+          "id": "R1",
+          "stops": [
+            {"id": "S1", "label": {"text": "대구"}},
+            {"id": "S2", "at": 0.2941, "caption": {"text": "남대구 나들목"}, "distance": {"text": "17km"}},
+            {"id": "S3", "at": 0.6324, "caption": {"text": "창녕 나들목"}, "distance": {"text": "39km"}},
+            {"id": "S4", "label": {"text": "(가)"}, "distance": {"text": "60km"}}
+          ]
+        },
+        {
+          "id": "R2",
+          "stops": [
+            {"id": "S1", "label": {"text": "대구"}},
+            {"id": "S2", "at": 0.2941, "caption": {"text": "북대구 나들목"}, "distance": {"text": "7.2km"}},
+            {"id": "S3", "at": 0.6324, "caption": {"text": "영천 휴게소"}, "distance": {"text": "57km"}},
+            {"id": "S4", "label": {"text": "(나)"}, "distance": {"text": "33km"}}
+          ]
+        },
+        {
+          "id": "R3",
+          "stops": [
+            {"id": "S1", "label": {"text": "대구"}},
+            {"id": "S2", "at": 0.2941, "caption": {"text": "북대구 나들목"}, "distance": {"text": "7.2km"}},
+            {"id": "S3", "at": 0.6324, "caption": {"text": "칠곡 휴게소"}, "distance": {"text": "27km"}},
+            {"id": "S4", "label": {"text": "(다)"}, "distance": {"text": "19km"}}
+          ]
+        }
+      ]
+    }
+  ]
+}
