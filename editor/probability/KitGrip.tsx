@@ -6,6 +6,15 @@ export function KitGrip({ shape: s, z }: { shape: KitGripShape; z: number }) {
     h = (s.height ?? 0) * z,
     angle = s.angle ?? 0
   if (s.part === 'cell' || s.part === 'label' || s.part === 'pips') {
+    if (s.outline) {
+      const points = s.outline.map((p) => p.x * z + ',' + p.y * z).join(' ')
+      return (
+        <>
+          <polygon points={points} className="handle-target" />
+          <polygon points={points} strokeLinejoin="round" className="part-outline kit-outline" />
+        </>
+      )
+    }
     const radius = s.round ? w / 2 : Math.min(4, w * 0.06)
     return (
       <g transform={angle ? 'rotate(' + angle + ')' : undefined}>

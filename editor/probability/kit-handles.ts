@@ -1,9 +1,10 @@
 import type { Handle, Drag } from '../canvas/gizmo'
 import { round, type Change, type Path } from '../model'
 import { kitLayout } from '../../src/probability/layout'
+import { chairGeometry } from '../../src/probability/chair-geometry'
 import { kitNames } from '../../src/probability/presets'
-import { itemId, flipItem, reshape, setCount } from '../../src/probability/edit'
-import type { Kit } from '../../src/probability/types'
+import { itemId, flipItem, reshape, setCount, resizeTokens } from '../../src/probability/edit'
+import type { Kit, P } from '../../src/probability/types'
 
 type Part =
   | 'cell'
@@ -30,6 +31,7 @@ export type KitGripShape = {
   width?: number
   height?: number
   round?: boolean
+  outline?: P[]
   count?: number
   steps?: number
   arc?: number
@@ -131,7 +133,7 @@ export function kitHandles(m: Kit, base: Path): Handle[] {
       'width',
       name + ' 전체 크기',
       'ew-resize',
-      (dx, _dy, shift) => [set('size', positive(snap(size - 2 * dx, shift)))],
+      (dx, _dy, shift) => [[base, resizeTokens(m, positive(snap(size - 2 * dx, shift)))]],
       '좌우로 전체 ' + name + ' 크기 · Shift 5씩',
       px(size),
       { width: size },
@@ -345,6 +347,7 @@ export function kitHandles(m: Kit, base: Path): Handle[] {
       { angle: row ? 0 : 90 },
     )
   }
+  const chairs = kind === 'chair' ? l.cells.map((c) => chairGeometry(m, l, c)) : []
   // Cell outlines follow the actual painted object. Their transparent targets
   // stay inside the face so empty grid slots behave like filled cards.
   for (const c of l.cells) {
@@ -359,9 +362,37 @@ export function kitHandles(m: Kit, base: Path): Handle[] {
       return [point('dx', (item.dx ?? 0) + dx), point('dy', (item.dy ?? 0) + dy)]
     }
     const title = name + ' ' + (i + 1)
+    const chair = chairs[i]
+    if (chair) {
+      const xs = chair.outline.map((p) => p.x),
+        ys = chair.outline.map((p) => p.y)
+      const left = Math.min(...xs),
+        right = Math.max(...xs),
+        top = Math.min(...ys),
+        bottom = Math.max(...ys)
+      const x = (left + right) / 2,
+        y = (top + bottom) / 2
+      place(
+        x,
+        y,
+        'cell',
+        title,
+        'move',
+        move,
+        (chair.rear ? '등받이 뒷면 · 우클릭해 회전' : '더블클릭해 번호 편집') + ' · Shift 여러 개 · Alt 전체 이동',
+        round(x) + ', ' + round(y),
+        {
+          width: right - left,
+          height: bottom - top,
+          outline: chair.outline.map((p) => ({ x: p.x - x, y: p.y - y })),
+        },
+        { focus, showFor: undefined, nudge: move },
+      )
+      continue
+    }
     place(
       x,
-      kind === 'chair' ? y - h * 0.28 : y,
+      y,
       'cell',
       title,
       'move',
@@ -383,6 +414,69 @@ export function kitHandles(m: Kit, base: Path): Handle[] {
       co = Math.cos(rad),
       si = Math.sin(rad)
     const target = (u: number, v: number) => [x + co * u - si * v, y + si * u + co * v] as const
+    const chair = chairs[i]
+    if (chair) {
+      const { center, outline, label, scale, rear } = chair
+      const arc = c.theta + rad,
+        a = Math.cos(arc),
+        b = Math.sin(arc)
+      const rx = w * scale * 0.93,
+        ry = rx * chair.inclination
+      const rotate = { x: center.x + rx * a, y: center.y + ry * b }
+      place(
+        rotate.x,
+        rotate.y,
+        'rotation',
+        title + ' 회전',
+        'grab',
+        (dx, dy, shift) => [
+          point('angle', snap(turn(degrees(b + dy / ry, a + dx / rx) - (c.theta * 180) / Math.PI), shift, 15)),
+        ],
+        '좌판을 중심으로 회전 · Shift 15° · 클릭해 원위치',
+        angle + '°',
+        { angle: (arc * 180) / Math.PI, width: rx, height: ry, arc },
+        { ...forItem, click: [point('angle', 0)] },
+      )
+      const score = (p: P) => p.x + p.y - (Math.hypot(p.x - rotate.x, p.y - rotate.y) < w * 0.4 ? 4 * w : 0)
+      const corner = outline.reduce((a, b) => (score(a) > score(b) ? a : b))
+      const vx = corner.x - center.x,
+        vy = corner.y - center.y
+      place(
+        corner.x,
+        corner.y,
+        'scale',
+        title + ' 크기',
+        'nwse-resize',
+        (dx, dy, shift) => [
+          point('size', positive(snap(w * (1 + (vx * dx + vy * dy) / Math.max(0.001, vx * vx + vy * vy)), shift))),
+        ],
+        '이 의자만 확대·축소 · 클릭해 기본 크기',
+        px(w),
+        { angle: degrees(vy, vx) },
+        { ...forItem, click: [point('size', size)] },
+      )
+      if (!rear && item.text) {
+        const font = item.fontSize ?? l.fs
+        // Keep the type handle on the end of the backrest furthest from the orbit handle.
+        const angle = (label.angle * Math.PI) / 180
+        const u = Math.cos(angle),
+          v = Math.sin(angle)
+        const offset = ((label.x - rotate.x) * u + (label.y - rotate.y) * v >= 0 ? 1 : -1) * 0.34 * w * scale
+        place(
+          label.x + u * offset,
+          label.y + v * offset,
+          'font',
+          title + ' 글자 크기',
+          'ns-resize',
+          (_, dy, shift) => [point('fontSize', positive(snap(font - dy, shift)))],
+          '위로 끌어 글자 키우기 · 클릭해 기본 크기',
+          px(font),
+          {},
+          { ...forItem, click: [point('fontSize', l.fs)] },
+        )
+      }
+      continue
+    }
     if (kind === 'die') {
       const faces = m.faces ?? [1, 4, 5]
       for (const [face, [u, v]] of [
@@ -409,7 +503,7 @@ export function kitHandles(m: Kit, base: Path): Handle[] {
           { ...forItem, click: () => change((count % 6) + 1) },
         )
       }
-    } else if (card || kind === 'chair' || (kind !== 'coin' && item.text)) {
+    } else if (card || (kind !== 'coin' && item.text)) {
       place(
         ...target(0, -h * 0.5),
         'rotation',

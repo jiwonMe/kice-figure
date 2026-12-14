@@ -3,6 +3,7 @@ import { Toggle } from '../properties/DialFields'
 import {
   ArrowLeftRight,
   RotateCcw,
+  RotateCw,
   FlipHorizontal2,
   Plus,
   Minus,
@@ -14,7 +15,17 @@ import {
 import { controls, Pick, type ScienceProps } from '../properties/ScienceFields'
 import { Section, Numeric } from '../properties/PropertyControls'
 import { kitLayout } from '../../src/probability/layout'
-import { itemId, itemIndex, arrange, reshape, reflow, setCount, deleteItem } from '../../src/probability/edit'
+import { chairGeometry } from '../../src/probability/chair-geometry'
+import {
+  itemId,
+  itemIndex,
+  arrange,
+  reshape,
+  reflow,
+  setCount,
+  deleteItem,
+  resizeTokens,
+} from '../../src/probability/edit'
 import { applyKitAction, colorItems, kitText, pasteKit } from '../../src/probability/operations'
 import { kitNames, indexLabels } from '../../src/probability/presets'
 import { shades } from '../../src/probability/tokens'
@@ -61,7 +72,8 @@ function Matrix({ m, change }: { m: Kit; change: (m: Kit) => void }) {
         }}
       />
       <p className="science-help">
-        행은 줄바꿈, 칸은 쉼표나 탭으로 구분합니다. 스프레드시트에서 붙여넣거나 1/2로 분수를 입력하세요. 수식은 $a^2$처럼 입력합니다.
+        행은 줄바꿈, 칸은 쉼표나 탭으로 구분합니다. 스프레드시트에서 붙여넣거나 1/2로 분수를 입력하세요. 수식은
+        $a^2$처럼 입력합니다.
       </p>
       {error && (
         <p role="alert" className="text-red-300 text-xs">
@@ -127,6 +139,12 @@ export function KitControls(props: ScienceProps<Kit>) {
   const itemControls = q && (
     <Section name={name + ' ' + (i + 1) + ' · 선택'}>
       <div className="science-row">
+        {m.kind === 'chair' && (
+          <button onClick={() => change(applyKitAction(m, [i], 'turn'))} title="의자 180° 돌리기">
+            <RotateCw />
+            180° 회전
+          </button>
+        )}
         {(card || coin) && (
           <button onClick={() => change(applyKitAction(m, [i], 'flip'))} aria-pressed={!!q.back}>
             <FlipHorizontal2 />
@@ -142,8 +160,11 @@ export function KitControls(props: ScienceProps<Kit>) {
         </button>
       </div>
       {!dice && text(['items', i, 'text'], '내용')}
+      {m.kind === 'chair' && q.text && chairGeometry(m, l, l.cells[i]).rear && (
+        <p className="kit-back-note">등받이 뒤쪽입니다. 의자를 돌리면 번호가 보입니다.</p>
+      )}
       {text(['items', i, 'caption'], '아래 설명')}
-      {!dice && !coin && m.kind !== 'chair' && (
+      {!dice && !coin && (
         <div className="science-row">
           {Object.entries(shadeNames).map(([key, title]) => (
             <button
@@ -224,7 +245,12 @@ export function KitControls(props: ScienceProps<Kit>) {
           {num(['squash'], '세로 비율', 1, 0.05, 4, 0.01)}
         </>
       )}
-      {num(['size'], name + ' 크기', m.size, 1, 1000)}
+      <Numeric
+        name={name + ' 크기'}
+        value={m.size}
+        bounds={[1, 1000, 0.1]}
+        change={(v, id) => update([[base, resizeTokens(m, v)]], id ?? JSON.stringify([...base, 'size']))}
+      />
       {!dice && !coin && num(['fontSize'], '글자 크기', l.fs, 1, 450)}
       {card && (
         <>

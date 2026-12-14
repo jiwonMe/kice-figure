@@ -1,6 +1,6 @@
 import type {Kit, Token, Shade} from "./types.js";
 import {changeItems, flipItem, arrange, reshape, setCount, pack, reflow} from "./edit.js";
-import {kitLayout} from "./layout.js";
+import {kitLayout, round} from "./layout.js";
 
 export function colorItems(m: Kit, ids: readonly number[], shade?: Shade): Kit {
   return changeItems(m, ids, (q) => {
@@ -24,6 +24,7 @@ export function duplicateItems(m: Kit, ids: readonly number[]): Kit | undefined 
   };
 }
 export const kitEdits = {
+  turn: "의자 180° 돌리기",
   flip: "앞뒷면 뒤집기",
   swap: "두 자리 바꾸기",
   reset: "개별 위치·크기 초기화",
@@ -47,6 +48,8 @@ export function applyKitAction(m: Kit, ids: readonly number[], action: KitAction
       return changeItems(m, targets, (q) => ({...q, text: ""}));
     case "flip":
       return changeItems(m, targets, (q) => flipItem(m.kind, q));
+    case "turn":
+      return changeItems(m, targets, (q) => ({...q, angle: oppositeAngle(q.angle ?? 0)}));
     case "reset":
       return changeItems(m, targets, (q) => {
         const {dx, dy, size, fontSize, angle, ...rest} = q;
@@ -61,8 +64,10 @@ export function applyKitAction(m: Kit, ids: readonly number[], action: KitAction
       });
   }
 }
+const oppositeAngle = (angle: number) => round((((angle % 360) + 360) % 360) - 180);
 export function kitActions(m: Kit, ids: readonly number[]) {
   const actions: KitAction[] = [];
+  if (m.kind === "chair") actions.push("turn");
   if (m.kind === "coin" || m.kind === "card" || m.kind === "tile") actions.push("flip");
   if (ids.length === 2) actions.push("swap");
   if (ids.length > 2 || (!ids.length && m.items.length > 1)) actions.push("reverse");

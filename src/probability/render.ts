@@ -5,7 +5,8 @@ import type {Kit} from "./types.js";
 import {kitLayout} from "./layout.js";
 import {drawBag, drawBin} from "./containers.js";
 import {drawCard, drawBall} from "./tokens.js";
-import {drawCoin, drawDie, drawChair} from "./pieces.js";
+import {chairShadow, drawChair} from "./chair.js";
+import {drawCoin, drawDie} from "./pieces.js";
 
 export function probabilityKit(m: Kit, formulas?: FormulaLoader) {
   const l = kitLayout(m);
@@ -14,30 +15,7 @@ export function probabilityKit(m: Kit, formulas?: FormulaLoader) {
   if (m.container === "bag") drawBag(p, l);
   if (m.container === "box") drawBin(p, l);
   if (m.container === "table") p.circle(0, 0, width / 2, sw, "white");
-  if (m.kind === "chair" && m.layout === "ring")
-    p.path(
-      "M" +
-        [-l.radius * 1.26, 0] +
-        "a" +
-        [l.radius * 1.26, l.radius * 0.9, 0, 1, 0, l.radius * 2.52, 0] +
-        "a" +
-        [l.radius * 1.26, l.radius * 0.9, 0, 1, 0, -l.radius * 2.52, 0],
-      0,
-      {
-        gradient: "radial",
-        x1: 0.5,
-        y1: 0.5,
-        r1: 0,
-        x2: 0.5,
-        y2: 0.5,
-        r2: 0.5,
-        stops: [
-          {offset: 0, color: "#eee"},
-          {offset: 0.82, color: "#eee"},
-          {offset: 1, color: "#fff"},
-        ],
-      },
-    );
+  if (m.kind === "chair" && m.layout === "ring") chairShadow(p, m, l);
   const draw = {
     card: drawCard,
     tile: drawCard,

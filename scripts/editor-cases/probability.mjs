@@ -3,6 +3,65 @@ const grip = (p, name) => p.locator('g[data-gizmo="kitGrip"][aria-label="' + nam
 const fields = (page) => page.getByRole("textbox", {name: "라벨 편집"});
 const click = (page, key) => page.getByRole("button", {name: key, exact: true}).first().click();
 export default {
+  async kitChairs({page, wait, get, shot, drag, h}) {
+    await page.goto("http://figure.test/?figure=2025-JUN-math_prob-Q27-F01");
+    const chair = (i) => grip(page, "의자 " + i);
+    await chair(1).locator("polygon.handle-target").waitFor();
+    const initial = await get();
+    await drag(h("의자 전체 크기"), -8, 0);
+    const enlarged = await get();
+    assert(enlarged.size > initial.size);
+    for (const [i, q] of enlarged.items.entries()) {
+      assert(Math.abs(q.size - (initial.items[i].size * enlarged.size) / initial.size) < 0.001);
+    }
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(380);
+    assert.deepEqual(await get(), initial);
+    await chair(4).click();
+    await page.getByText("등받이 뒤쪽입니다.", {exact: false}).waitFor();
+    await chair(5).click({modifiers: ["Shift"]});
+    await wait();
+    assert.equal(await page.locator('[data-gizmo="kitGrip"].multi-chosen').count(), 2);
+    await chair(5).click({button: "right"});
+    await page.getByRole("menuitem", {name: "의자 180° 돌리기"}).click();
+    await wait(380);
+    const flipped = await get();
+    for (const [i, item] of flipped.items.entries()) {
+      if (i === 3 || i === 4) assert.equal(Math.abs(item.angle - initial.items[i].angle), 180);
+      else assert.deepEqual(item, initial.items[i]);
+    }
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(380);
+    assert.deepEqual(await get(), initial);
+    await chair(1).click();
+    await wait(170);
+    await shot("kit-chair-rotation");
+    const rotate = h("의자 1 회전");
+    const r = await rotate.boundingBox(),
+      f = await h("의자 1 글자 크기").boundingBox();
+    assert(Math.hypot(r.x + r.width / 2 - f.x - f.width / 2, r.y + r.height / 2 - f.y - f.height / 2) > 24);
+    await page.keyboard.down("Shift");
+    await drag(rotate, 32, -12);
+    await page.keyboard.up("Shift");
+    const moved = await get();
+    assert.notEqual(moved.items[0].angle, initial.items[0].angle);
+    assert.equal((moved.items[0].angle % 15) + 0, 0);
+    await chair(2).dblclick();
+    await fields(page).fill("9");
+    await fields(page).press("Enter");
+    await wait(280);
+    assert.equal((await get()).items[1].text, "9");
+    await chair(1).click();
+    await chair(2).click({modifiers: ["Control"]});
+    await chair(2).click({button: "right"});
+    await page.getByRole("menuitem", {name: "선택한 항목 채우기"}).hover();
+    await page.getByRole("menuitem", {name: "검정"}).click();
+    await wait(230);
+    const colored = await get();
+    assert(colored.items.slice(0, 2).every((q) => q.shade === "ink"));
+    assert(colored.items.slice(2).every((q) => !q.shade));
+    await shot("kit-chair-multiple");
+  },
   async kitNormal({page, insert, shot, wait, last}) {
     await insert("표준정규분포표");
     const n = page.locator(".canvas-properties").getByLabel("캔버스 z 간격");

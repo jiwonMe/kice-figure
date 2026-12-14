@@ -2,7 +2,6 @@ import svgpath from "svgpath";
 import type {DiagramPainter} from "../graphics/diagram.js";
 import type {Kit} from "./types.js";
 import type {Cell, KitLayout} from "./layout.js";
-import {label} from "./tokens.js";
 
 const dots = [
   [],
@@ -198,60 +197,4 @@ export function drawCoin(p: DiagramPainter, m: Kit, l: KitLayout, c: Cell) {
       ),
     );
   }
-}
-export function drawChair(p: DiagramPainter, m: Kit, l: KitLayout, c: Cell) {
-  const {width: w, x, y, item} = c;
-  const a = c.theta + (c.angle * Math.PI) / 180,
-    co = Math.cos(a),
-    si = Math.sin(a),
-    z = m.squash ?? 0.64;
-  const sw = m.tokenStroke ?? l.sw;
-  // Local transverse / radial coordinates and a vertical height. Only
-  // the rear-facing cloth panel obscures the seat in the near half.
-  const rear = si > 0.22;
-  const scale = 1 + Math.max(0, si) * 0.3;
-  const at = (u: number, v: number, h: number) => {
-    const side = co * co;
-    const tilt = Math.max(0.0, h - 0.42);
-    return [
-      x + w * scale * (-u * si + v * co + tilt * co * (0.07 + 0.235 * side) + u * side * 0.17),
-      y + w * scale * ((u * co + v * si) * z * (1 + side * 0.18) - h * (0.93 + side * 0.01)),
-    ];
-  };
-  const line = (pts: number[][], fill?: string) =>
-    p.path("M" + pts.join("L") + (fill ? "Z" : ""), sw, fill ?? "none", "#333", "round");
-  const tube = (pts: number[][]) => {
-    let d = "M" + pts[0];
-    const toward = (a: number[], b: number[]) =>
-      a.map((v, i) => v + (b[i] - v) * Math.min(0.32, (w * 0.085) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1)));
-    for (let i = 1; i < pts.length - 1; i++)
-      d += "L" + toward(pts[i], pts[i - 1]) + "Q" + pts[i] + " " + toward(pts[i], pts[i + 1]);
-    d += "L" + pts.at(-1);
-    p.path(d, w * 0.046 + sw, "none", "#343434", "round");
-    p.path(d, Math.max(sw * 0.4, w * 0.046 - sw), "none", "white", "round");
-  };
-  const cover = () => {
-    line(
-      [at(-0.43, 0.37, 0.36), at(0.43, 0.37, 0.36), at(0.43, 0.56, 1.19), at(-0.43, 0.56, 1.19)],
-      rear ? "#bbb" : "#d9d9d9",
-    );
-    tube([at(-0.45, 0.38, 0.36), at(-0.45, 0.56, 1.19), at(0.45, 0.56, 1.19), at(0.45, 0.38, 0.36)]);
-    if (!rear && item.text) {
-      const [cx, cy] = at(0, 0.465, 0.79);
-      const angle = (Math.atan2(co * z, -si + 0.36 * co * co) * 180) / Math.PI;
-      label(p, m, {...c, x: cx, y: cy, angle}, l.fs, "black");
-    }
-  };
-  if (!rear) cover();
-  for (const j of [-1, 1]) {
-    tube([at(-0.43, j * 0.37, 0.42), at(-0.43, -j * 0.39, 0), at(0.43, -j * 0.39, 0), at(0.43, j * 0.37, 0.42)]);
-  }
-  tube([at(-0.43, 0.39, 0.42), at(-0.43, -0.39, 0.42), at(0.43, -0.39, 0.42), at(0.43, 0.39, 0.42)]);
-  line([at(-0.43, -0.39, 0.42), at(0.43, -0.39, 0.42), at(0.43, 0.39, 0.42), at(-0.43, 0.39, 0.42)], "#d0d0d0");
-  for (const j of [-1, 1]) {
-    const u = 0.49 * j;
-    tube([at(u, 0.3, 0.42), at(u, -0.15, 0.68), at(u, -0.36, 0.42)]);
-    tube([at(u, 0.39, 0.68), at(u, -0.4, 0.68)]);
-  }
-  if (rear) cover();
 }

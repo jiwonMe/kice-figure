@@ -5,6 +5,7 @@ import {
   FlipHorizontal2,
   PaintBucket,
   RotateCcw,
+  RotateCw,
   Scaling,
   AlignHorizontalSpaceAround,
 } from 'lucide-react'
@@ -19,6 +20,7 @@ import type { Kit } from '../../src/probability/types'
 import { shades } from '../../src/probability/tokens'
 import { shadeNames } from './options'
 const icons = {
+  turn: RotateCw,
   flip: FlipHorizontal2,
   swap: ArrowLeftRight,
   reset: RotateCcw,
@@ -40,7 +42,7 @@ export function KitMenu({ m, ids, change }: { m: Kit; ids: number[]; change: (m:
           </DropdownMenuItem>
         )
       })}
-      {ids.length > 0 && ['card', 'ball', 'tile', 'seat'].includes(m.kind) && (
+      {ids.length > 0 && ['card', 'ball', 'tile', 'seat', 'chair'].includes(m.kind) && (
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
             <PaintBucket />

@@ -3,12 +3,62 @@ import test from "node:test";
 import {assertFigureSchema, compileFigure} from "../../src/index.js";
 import {kitPresetIds, makeKit} from "../../src/probability/presets.js";
 import {kitLayout} from "../../src/probability/layout.js";
-import {changeItems, reshape, reflow, flipItem, arrange, setCount, deleteItem} from "../../src/probability/edit.js";
+import {
+  changeItems,
+  reshape,
+  reflow,
+  flipItem,
+  arrange,
+  setCount,
+  deleteItem,
+  resizeTokens,
+} from "../../src/probability/edit.js";
+import {chairGeometry} from "../../src/probability/chair-geometry.js";
+import {insideHull} from "../../src/graphics/hull.js";
 import {applyKitAction, duplicateItems, kitText, pasteKit} from "../../src/probability/operations.js";
 import {relatedPresets} from "../../src/assistant/native.js";
 import type {Kit} from "../../src/probability/types.js";
 
 const doc = (m: Kit) => ({figureVersion: 1 as const, page: {width: 660, height: 353}, marks: [m]});
+test("projected chair outlines, labels and rotation use the same seat and preserve manual offsets", () => {
+  const m = makeKit("foldingChairs", 330, 176, 1);
+  const views = (k: Kit) => {
+    const l = kitLayout(k);
+    return l.cells.map((c) => chairGeometry(k, l, c));
+  };
+  const chairs = views(m);
+  const back = (k: Kit) => views(k).map((q) => q.rear);
+  assert.deepEqual(back(m), [false, false, false, true, true, false]);
+  assert(chairs[3].scale > chairs[0].scale);
+  for (const q of chairs) {
+    assert(insideHull(q.outline, q.center));
+    assert(insideHull(q.outline, q.label));
+  }
+  const ids = [0, 1, 3, 4];
+  const rotated = applyKitAction(m, ids, "turn");
+  assert.deepEqual(back(rotated), [true, true, false, false, false, false]);
+  assert.deepEqual(views(applyKitAction(rotated, ids, "turn")), chairs);
+  const moved = views(changeItems(m, [1], (q) => ({...q, dx: 11, dy: -7})));
+  assert.deepEqual(moved[0], chairs[0]);
+  for (const [i, p] of moved[1].outline.entries()) {
+    assert(Math.abs(p.x - chairs[1].outline[i].x - 11) < 0.001);
+    assert(Math.abs(p.y - chairs[1].outline[i].y + 7) < 0.001);
+  }
+  for (const squash of [0.05, 0.67, 1, 4])
+    for (const radius of [0.1, 116, 3000]) {
+      const k = changeItems({...m, squash, radius}, [3], (q) => ({...q, size: 999, angle: 167}));
+      assert(views(k).every((q) => q.outline.every((p) => Number.isFinite(p.x) && Number.isFinite(p.y))));
+    }
+});
+test("resizing a set scales overrides and keeps inherited sizes inherited", () => {
+  const m = changeItems(makeKit("foldingChairs", 0, 0, 1), [0, 4], (q) => ({...q, size: 48.75, angle: 8, dx: 12}));
+  const next = resizeTokens(m, m.size * 2);
+  assert.equal(next.items[0].size, 97.5);
+  assert.equal(next.items[1].size, undefined);
+  assert.equal(kitLayout(next).cells[1].width, m.size * 2);
+  assert.deepEqual(resizeTokens(next, m.size), m);
+  assert.equal(m.items[4].size, 48.75);
+});
 test("probability templates compile as one editable object at different scales", () => {
   for (const k of kitPresetIds)
     for (const u of [0.4, 1, 2]) {

@@ -1,3 +1,10 @@
+.kit-back-note {
+  font-size: 11.5px;
+  color: var(--sub);
+  line-height: 1.45;
+  padding: 1px 0 6px;
+  word-break: keep-all;
+}
 .kit-segments {
   display: flex;
   align-items: center;

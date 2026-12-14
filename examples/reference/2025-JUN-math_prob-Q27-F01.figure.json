@@ -9,43 +9,57 @@
     {
       "type": "probabilityKit",
       "kind": "chair",
-      "x": 404,
-      "y": 388,
-      "size": 141,
+      "x": 409.3,
+      "y": 387.3,
+      "size": 139.7,
       "items": [
         {
           "text": "4",
-          "dx": 13,
-          "dy": -3
+          "dx": -7.75,
+          "dy": -2.38,
+          "angle": -0.41,
+          "size": 136.25
         },
         {
           "text": "2",
-          "dx": -8,
-          "dy": -3
+          "dx": -6.7,
+          "dy": 2.54,
+          "angle": -0.17,
+          "size": 141.56
         },
         {
           "text": "5",
-          "dx": 10
+          "dx": 1.2,
+          "dy": -1.73,
+          "angle": 0.73,
+          "size": 139.85
         },
         {
           "text": "1",
-          "dx": 48,
-          "dy": 77
+          "dx": 8.29,
+          "dy": 0.23,
+          "angle": -0.62,
+          "size": 140.01
         },
         {
           "text": "3",
-          "dx": -21,
-          "dy": 77
+          "dx": 8.52,
+          "dy": 5.34,
+          "angle": -1,
+          "size": 142.3
         },
         {
           "text": "6",
-          "dx": 7
+          "dx": -3.03,
+          "dy": -0.5,
+          "angle": -1.36,
+          "size": 139.55
         }
       ],
       "layout": "ring",
-      "radius": 251,
+      "radius": 238.5,
       "start": -120,
-      "squash": 0.596,
+      "squash": 0.6773,
       "strokeWidth": 1.4,
       "fontSize": 54.2
     }

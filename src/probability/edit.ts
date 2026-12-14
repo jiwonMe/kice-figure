@@ -3,6 +3,16 @@ import type {Kit, Token} from "./types.js";
 import {indexLabels, type IndexAxis} from "./presets.js";
 
 const range = (n: number, lo = 1, hi = 100) => Math.min(hi, Math.max(lo, Math.round(n)));
+/** Keep deliberate differences in size when the whole set is resized. */
+export function resizeTokens(m: Kit, size: number): Kit {
+  if (size === m.size) return m;
+  const ratio = size / m.size;
+  return {
+    ...m,
+    size,
+    items: m.items.map((q) => (q.size === undefined ? q : {...q, size: Math.max(0.001, round(q.size * ratio))})),
+  };
+}
 const fresh = (m: Kit, i: number): Token =>
   m.kind === "coin"
     ? {text: "오백원", caption: "앞면"}

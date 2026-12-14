@@ -1,27 +1,14 @@
+import {hull} from "../../graphics/hull.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 import {sample, type Geometry, type Cut} from "./geometry.js";
 
 const coord = (v: number) => Number(v.toFixed(3));
 export const chain = (line: Point[]) =>
   line.length ? "M" + line.map((p) => coord(p.x) + "," + coord(p.y)).join("L") : "";
-const cross = (a: Point, b: Point, c: Point) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
 
 // A linear change in f(x) sweeps a convex frustum between successive cuts.
 // Projecting its hull handles both tilts and folds. Consistent winding fills
 // overlapping strips once, with no seam or opacity change at their joins.
-function hull(points: Point[]) {
-  const sorted = points.sort((a, b) => a.x - b.x || a.y - b.y);
-  function side(points: Point[]) {
-    const result: Point[] = [];
-    for (const q of points) {
-      while (result.length > 1 && cross(result[result.length - 2], result[result.length - 1], q) <= 0) result.pop();
-      result.push(q);
-    }
-    result.pop();
-    return result;
-  }
-  return [...side(sorted), ...side(sorted.reverse())];
-}
 export function sweptBody(cuts: Cut[]) {
   let path = "";
   for (let i = 1; i < cuts.length; i++) {
