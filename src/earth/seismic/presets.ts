@@ -56,6 +56,7 @@ export function makeSeismicMap(cx: number, cy: number, k = 1, kind: StationPrese
     station("B", 184, 90, -3, -18, 100),
     station("C", 275, 162, 17, 0, -40),
   ];
+  m.scaleBar = {x: u(300), y: u(277), km: 20, fontSize: u(17)};
   m.construction = {stations: ["A", "B", "C"], label: {text: "X", dx: u(39), dy: u(45), leader: true}};
   return moveStudy(m, {x: u(187), y: u(147)}, 10);
 }

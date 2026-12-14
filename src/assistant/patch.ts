@@ -1,3 +1,4 @@
+import {shiftSource} from "./seismic.js";
 import {developSurveys} from "../earth/isoline/open.js";
 import {writeGridSlot} from "./grid-cell.js";
 import type {GridMapMark} from "../maps/grid/types.js";
@@ -138,6 +139,10 @@ export function expandMark(raw: unknown, create?: PresetFactory, page?: FigureSp
       const checked = assertFigureSchema({figureVersion: 1, marks: [mark]}).marks![0] as IsolineMapMark;
       return applyGrid(checked, checked.grid!, "replace").next;
     }
+    if ((value.type === "seismicSection" || value.type === "seismicMap") && Object.hasOwn(mark,"source")){
+      const {source,...shape}=mark;
+      return shiftSource(shape,source);
+    }
     if (value.type === "mathDiagram" && object(set?.dsl)) mark.dsl = editMath(value.dsl, set.dsl);
     return mark;
   }
@@ -202,6 +207,11 @@ function applyStep(
   }
   let key = parts.at(-1)!;
   if (key === "grid" && cur?.type === "isolineMap") sheets.add(cur);
+  if(key==="source"&&(cur?.type==="seismicMap"||cur?.type==="seismicSection")&&op!=="remove"){
+    examine(change.value);
+    Object.assign(cur,shiftSource(cur,change.value));
+    return;
+  }
   if (
     op === "replace" &&
     object(cur) &&

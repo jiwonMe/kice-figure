@@ -1,0 +1,85 @@
+.quake-list {
+  display: grid;
+  gap: 2px;
+  overflow: auto;
+  max-height: 225px;
+}
+.quake-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-radius: 6px;
+  min-height: 30px;
+  align-items: center;
+}
+.quake-list > div:hover {
+  background: #ffffff09;
+}
+.quake-list > div[data-selected='true'] {
+  background: #0d99ff30;
+  color: #b3ddff;
+}
+.quake-list button {
+  padding: 5px 9px;
+  gap: 7px;
+  background: none;
+  min-width: 0;
+  justify-content: flex-start;
+  font-size: 12px;
+}
+.quake-list button:last-child {
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+  color: #b7bec9;
+}
+.quake-list button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quake-list svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.quake-list button:hover {
+  color: white;
+  background: #ffffff0b;
+}
+.q-twin {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.q-twin .numeric-field {
+  min-width: 0;
+}
+.quake-warning {
+  padding: 9px;
+  background: #ffa33c12;
+  color: #ffbf82;
+  border-radius: 6px;
+  display: grid;
+  gap: 8px;
+  line-height: 1.55;
+  word-break: keep-all;
+  font-size: 12px;
+}
+.quake-warning button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #ffffff13;
+  padding: 6px;
+  font-size: 12px;
+}
+.quake-ink .plot-hint {
+  padding: 4px 8px;
+  margin-bottom: 1px;
+  white-space: normal;
+  max-width: 330px;
+}
+@container (max-width:480px) {
+  .quake-ink .plot-ink-row button span {
+    display: none;
+  }
+}

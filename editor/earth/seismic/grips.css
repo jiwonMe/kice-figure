@@ -1,0 +1,91 @@
+.diagram-grip[data-gizmo='seismicGrip'] {
+  .q-ring-hit {
+    stroke-width: 10;
+  }
+  .q-guides,
+  .q-button,
+  .q-button *,
+  .q-locus,
+  .q-border,
+  .q-focus,
+  .q-highlight,
+  .q-knob {
+    pointer-events: none;
+  }
+  .q-guides,
+  .q-highlight {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    opacity: 0;
+  }
+  .q-guides {
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+  .q-epicentre,
+  .q-source,
+  .q-candidate,
+  .q-button.linked,
+  .q-locus {
+    color: #9650ef;
+  }
+  .q-focus,
+  .q-border,
+  .q-locus {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    paint-order: stroke;
+  }
+  .q-focus,
+  .q-border,
+  .q-knob {
+    filter: drop-shadow(0 0 1px #fff);
+  }
+  .q-border {
+    stroke-width: 1.6;
+  }
+  .q-knob,
+  .q-button > circle:first-child {
+    fill: white;
+    stroke: currentColor;
+    stroke-width: 1.35;
+  }
+  .q-button {
+    filter: drop-shadow(0 1px 1.5px #142b5020);
+    fill: none;
+    stroke: currentColor;
+    stroke-linejoin: round;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+  }
+  &:is(:hover, :focus-visible, .is-active, .is-selected, .multi-chosen) {
+    .q-guides,
+    .q-highlight {
+      opacity: 1;
+    }
+    .q-border {
+      stroke-width: 2.1;
+      fill: currentColor;
+      fill-opacity: 0.14;
+    }
+    .q-highlight {
+      fill: currentColor;
+      fill-opacity: 0.055;
+    }
+    .q-knob,
+    .q-button > circle:first-child {
+      fill: currentColor;
+      stroke: white;
+      stroke-width: 1.35;
+    }
+    .q-button {
+      stroke: white;
+    }
+  }
+  &:is(:hover, .is-active) .q-button {
+    filter: drop-shadow(0 2px 3px #182d5538);
+  }
+}

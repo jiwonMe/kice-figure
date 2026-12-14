@@ -1,3 +1,5 @@
+import {copyStations,stationOf,type SelectionEdit as QuakeEdit,type Plate as SeismicPlate} from '../../src/earth/seismic/parts'
+import {stationLimit} from '../../src/earth/seismic/types'
 import {duplicateStudyAreas} from '../../src/earth/isoline/areas'
 import {duplicateContours, type FieldEdit} from '../../src/earth/isoline/edit'
 import type {GridMapMark} from '../../src/maps/grid/types'
@@ -259,6 +261,15 @@ export function useSelection({
   const canConnect = flowNodes && selectedNodes.length === 2
   const linkIndex =
     flow && parts.length === 1 ? (flow.links?.findIndex((e) => parts[0].focus === 'links:' + e.id) ?? -1) : -1
+  const quake = ids.length===1&&(mark?.type==='seismicMap'||mark?.type==='seismicSection')?mark as SeismicPlate:undefined
+  const quakeIds=quake?.type==='seismicMap'&&parts.every(q=>q.focus.startsWith('quakeSite:'))?parts.map(q=>stationOf(quake,q.focus)):[]
+  const copyQuake=quake?.type==='seismicMap'&&quakeIds.length>0&&quakeIds.length+quake.stations.length<=stationLimit
+  const editQuake=({next,key,keys}:QuakeEdit)=>{
+    if(!quake)return
+    const pick=keys?.length?partSelection(state.id,keys.map(focus=>({focus,kind:'seismicGrip'}))):{id:state.id,focusPart:key}
+    if(next===quake)select(pick)
+    else save(apply(doc,[[markPath(state.id),next]]),pick,hidden)
+  }
   const grid = ids.length===1&&mark?.type==='gridMap'?mark as GridMapMark:undefined
   const editGrid=(next:GridMapMark,key:string)=>{
     if(grid)save(apply(doc,[[markPath(state.id),next]]),partSelection(state.id,[{focus:key,kind:'gridGrip'}]),hidden)
@@ -275,7 +286,7 @@ export function useSelection({
     else save(apply(doc,[[markPath(state.id),next]]),pick,hidden)
   }
   const canCopyParts =
-    isoIds.length>0 || areaIds.length>0 ||
+    copyQuake || isoIds.length>0 || areaIds.length>0 ||
     (kit&&cells.length>0&&cells.length===parts.length&&cells.length+kit.items.length<=100) ||
     flowNodes ||
     (inside && scienceKind(mark.type) && parts.every((q) => annotationIndex(mark as ScienceMark, q.focus) >= 0))
@@ -487,6 +498,11 @@ export function useSelection({
       return save(next, { id: state.id }, hidden)
     }
     if (cmd === 'partDuplicate') {
+      if(copyQuake){
+        const edit=copyStations(quake,quakeIds)
+        if(edit)editQuake(edit)
+        return
+      }
       if(field&&areaIds.length)return editField(duplicateStudyAreas(field,areaIds))
       if(field&&isoIds.length)return editField(duplicateContours(field,isoIds,false))
       if(kit&&cells.length===parts.length){
@@ -507,7 +523,7 @@ export function useSelection({
       const chosen = new Map<string, typeof ref>()
       for (const grip of allHandles(doc, state.id)) {
         if (!grip.focus || grip.visual?.kind !== ref.kind || chosen.has(grip.focus)) continue
-        if (ref.kind==='gridGrip' && grip.focus.split(':')[0]!==ref.focus.split(':')[0]) continue
+        if ((ref.kind==='gridGrip'||ref.kind==='seismicGrip'||ref.focus.startsWith('quake')) && grip.focus.split(':')[0]!==ref.focus.split(':')[0]) continue
         chosen.set(grip.focus, { kind: ref.kind, focus: grip.focus, label: grip.label })
       }
       if (chosen.size) select(partSelection(state.id, [...chosen.values()]))
@@ -647,7 +663,7 @@ export function useSelection({
     canFitDialogue: !!fitDialogue,
     canRelease,
     canCopyParts,
-    grid,editGrid,kit,cells,
+    quake,editQuake,copyQuake,grid,editGrid,kit,cells,
     field,editField,
     flowNodes,
     choices,

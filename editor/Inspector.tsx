@@ -1,5 +1,8 @@
 import { chartPanels } from '../src/charts/comparison-sheet'
 import { ComparisonControls, RepeatChart } from './charts/ComparisonControls'
+import { SeismicControls } from './earth/seismic/SeismicControls'
+import { SectionControls as SeismicSectionControls } from './earth/seismic/SectionControls'
+import type {SeismicMapMark, SeismicSectionMark} from '../src/earth/seismic/types'
 import { GridControls } from './maps/grid/GridControls'
 import type { GridMapMark } from '../src/maps/grid/types'
 import { IsolineControls } from './earth/isoline/IsolineControls'
@@ -712,6 +715,10 @@ function Controls({
     return <ExamDialogueControls mark={m as ExamDialogueMark} {...{base,update,dataTab,focusPart,selectPart,fitDialogue}} />
   if (m.type === 'radarChart')
     return <RadarControls mark={m as RadarChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'seismicMap')
+    return <SeismicControls mark={m as SeismicMapMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'seismicSection')
+    return <SeismicSectionControls mark={m as SeismicSectionMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'gridMap')
     return <GridControls mark={m as GridMapMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'isolineMap')

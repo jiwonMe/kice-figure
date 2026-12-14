@@ -1,3 +1,5 @@
+import {seismicHandles} from './earth/seismic/handles'
+import {seismicPath,removeSeismicPart,type Plate as SeismicPlate} from '../src/earth/seismic/parts'
 import {gridHandles} from './maps/grid/handles'
 import type {GridMapMark} from '../src/maps/grid/types'
 import {gridPart,removeGridPart} from '../src/maps/grid/edit'
@@ -234,6 +236,7 @@ export function hasSciencePart(mark: RecordNode, id: string) {
     case 'examDialogue': return !!examDialoguePart(mark as ExamDialogueMark,id)
     case 'radarChart': return !!radarPart(mark as RadarChartMark,id)
     case 'sedimentBlock': return !!sedimentBlockPart(mark as SedimentBlockMark,id)
+    case 'seismicMap': case 'seismicSection': return !!seismicPath(mark as SeismicPlate,id)
     case 'gridMap': return !!gridPart(mark as GridMapMark,id)
     case 'isolineMap': return !!isolinePart(mark as IsolineMapMark,id)
     case 'sedimentSurface': return !!sedimentSurfacePart(mark as SedimentSurfaceMark,id)
@@ -312,6 +315,7 @@ export function removeSciencePart(mark: RecordNode, id: string): FigureMark | un
     case 'examDialogue': return removeExamDialoguePart(mark as ExamDialogueMark,id)
     case 'radarChart': return removeRadarPart(mark as RadarChartMark,id)
     case 'sedimentBlock': return removeSedimentBlockPart(mark as SedimentBlockMark,id)
+    case 'seismicMap': case 'seismicSection': return removeSeismicPart(mark as SeismicPlate,id)
     case 'gridMap': return removeGridPart(mark as GridMapMark,id)
     case 'isolineMap': return removeIsolinePart(mark as IsolineMapMark,id)
     case 'sedimentSurface': return removeSedimentSurfacePart(mark as SedimentSurfaceMark,id)
@@ -471,7 +475,8 @@ function vesselHandles(m:VesselSystemMark,base:Path):Handle[]{
 }
 
 export function scienceHandles(mark:RecordNode, base:Path, z=1, focused?:string[]):Handle[]{
-  const parts=mark.type==='gridMap'?gridHandles(mark as GridMapMark,base,z,focused):
+  const parts=mark.type==='seismicMap'||mark.type==='seismicSection'?seismicHandles(mark as SeismicPlate,base,z):
+    mark.type==='gridMap'?gridHandles(mark as GridMapMark,base,z,focused):
     mark.type==='isolineMap'?isolineHandles(mark as IsolineMapMark,base,z,focused):objectHandles(mark,base)
   if(!scienceKind(mark.type)||!mark.annotations?.length)return parts
   const {items,ends}=annotationHandles(mark as ScienceMark,base)

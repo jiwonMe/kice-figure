@@ -5,6 +5,7 @@ import fs from "node:fs";
 import isolines from "./editor-cases/isolines.mjs";
 import canvasProperties from "./editor-cases/canvas-properties.mjs";
 import sections from "./editor-cases/sections.mjs";
+import seismic from "./editor-cases/seismic.mjs";
 import gridMap from "./editor-cases/grid-map.mjs";
 import probability from "./editor-cases/probability.mjs";
 import pointSelection from "./editor-cases/math/point-selection.mjs";
@@ -45,6 +46,7 @@ const tests = {
   ...construction,
   ...sections,
   ...probability,
+  ...seismic,
   ...gridMap,
   ...isolines,
   ...canvasProperties,

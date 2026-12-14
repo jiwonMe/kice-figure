@@ -56,6 +56,16 @@ export function study(m: MapMark) {
   const depth = square >= -eps ? Math.sqrt(Math.max(0, square)) / m.kmScale : undefined;
   return {stations, pair, axes, point: depth == null ? undefined : point, depth};
 }
+export function canRestore(m: MapMark) {
+  const g = study(m);
+  if (!g)
+    return (
+      !!m.construction &&
+      studyStations(m).length === m.construction.stations.length &&
+      studyStations(m).some((s) => !s.distance)
+    );
+  return !g.point && (g.axes.length === 1 || Math.abs(dot(g.pair.n, g.axes[1].u)) >= eps);
+}
 export function studyWarning(m: MapMark) {
   if (new Set(m.stations.map((s) => s.id)).size !== m.stations.length) return "관측소 ID가 중복됩니다.";
   if (m.candidates && !m.stations.some((s) => s.id === m.candidates!.station))

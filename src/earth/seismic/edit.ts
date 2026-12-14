@@ -71,6 +71,22 @@ export function moveSource(m: Section, p: Point, shift = false, alt = false): Se
     : Math.hypot(dx, dy);
   return {...m, angle, direction, distance: shift ? m.distance : positive(d / m.kmScale)};
 }
+export function mirrorSection(m: Section): Section {
+  const next = structuredClone(m);
+  next.direction = m.direction === "right" ? "left" : "right";
+  next.stationX = round(m.width - m.stationX);
+  for (const q of [
+    next.angleLabel,
+    next.stationLabel,
+    next.sourceLabel,
+    next.groundLabel,
+    next.depthLabel,
+    next.measure?.label,
+  ]) {
+    if (q?.dx != null) q.dx = -q.dx;
+  }
+  return next;
+}
 export function removeStation(m: MapMark, id: string): MapMark {
   if (m.stations.length <= 1) return m;
   const next = {...m, stations: m.stations.filter((s) => s.id !== id)};

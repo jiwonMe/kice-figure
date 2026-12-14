@@ -35,7 +35,8 @@ export const pickHandle = (h: Handle): PartPick => ({ focus: h.focus!, kind: h.v
 export function togglePart(state: Selection, h: Handle) {
   const active = partIds(state)
   // The shape itself is the editing scope, not an extra anchor in the Shift selection.
-  const parts = h.visual?.kind==='gridGrip' ? active.filter(p=>p.focus.split(':')[0]===h.focus?.split(':')[0]) :
+  const parts = h.focus?.startsWith('quake') ? active.filter(p=>p.focus.split(':')[0]===h.focus?.split(':')[0] && /^quake(Site|Rim|Card|Text):/.test(p.focus)) :
+    h.visual?.kind==='gridGrip' ? active.filter(p=>p.focus.split(':')[0]===h.focus?.split(':')[0]) :
     h.focus?.startsWith('isoArea:') ? active.filter(p=>p.focus.startsWith('isoArea:')) :
     h.focus?.startsWith('isoNode:') ? active.filter(p=>p.focus.startsWith('isoNode:')) :
     h.focus?.startsWith('iso:') ? active.filter(p=>p.focus.startsWith('iso:')) :
@@ -80,6 +81,7 @@ export function gripBox(h: Handle): LayerBox {
     case 'isoSite': return size(s.radius*2,s.radius*2)
     case 'isoLabel': return size(s.width,s.height)
     case 'plotInsetGrip': return size(s.width ?? 0, s.height ?? 0)
+    case 'seismicGrip':
     case 'gridGrip':return size(s.width??(s.radius??0)*2,s.height??(s.radius??0)*2)
     case 'kitGrip': {
       const a=(s.angle??0)*Math.PI/180, co=Math.abs(Math.cos(a)),si=Math.abs(Math.sin(a))

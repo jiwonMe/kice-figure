@@ -1,3 +1,20 @@
+import {applyResult, parseResult} from "../../src/assistant/patch.js";
+import {operationGuide} from "../../src/assistant/guide.js";
+import {relatedPresets} from "../../src/assistant/native.js";
+import {sourceState} from "../../src/assistant/seismic.js";
+import {stationSheet} from "../../src/earth/seismic/sheet.js";
+import {arrangeCaptions, fitStudy} from "../../src/earth/seismic/fit.js";
+import {
+  toggleCard,
+  removeSeismicPart,
+  copyStations,
+  siteKey,
+  captionKey,
+  seismicPath,
+  pairAt,
+} from "../../src/earth/seismic/parts.js";
+import {seismicActions} from "../../src/earth/seismic/actions.js";
+import {mirrorSection} from "../../src/earth/seismic/edit.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {assertFigureSchema, compileFigure, renderSVG} from "../../src/index.js";
@@ -205,4 +222,127 @@ test("schema rejects duplicate station references and malformed angle and measur
   assert.throws(() => assertFigureSchema(doc(m)));
   assert.throws(() => assertFigureSchema(doc({...line(), angle: 91})));
   assert.throws(() => assertFigureSchema(doc({...line(), kmScale: 0})));
+});
+
+test("fitting rescales the map inside the border, preserving all physical distances and editable source tokens", () => {
+  const m = triple();
+  m.width = 312;
+  m.height = 201;
+  m.frameWidth = 1.3;
+  m.stations[1].label = {text: "B", dx: 0, dy: 0};
+  m.construction!.label = {text: "깊이 {깊이}km", dx: 0, dy: 0};
+  const copy = structuredClone(m);
+  const next = fitStudy(m);
+  assert.ok(next.kmScale < m.kmScale);
+  near(study(next)!.depth!, 10);
+  next.stations.forEach((s, i) => {
+    const r = s.distance! * next.kmScale;
+    assert.ok(Math.min(s.x, s.y, next.width - s.x, next.height - s.y) > r);
+    assert.equal(s.distance, m.stations[i].distance);
+    near(length(next.stations[0], s) / next.kmScale, length(m.stations[0], m.stations[i]) / m.kmScale);
+  });
+  assert.notEqual(next.stations[1].label?.dy || next.stations[1].label?.dx, 0);
+  assert.equal(next.construction!.label!.text, "깊이 {깊이}km");
+  assert.deepEqual(m, copy);
+  const result = arrangeCaptions(next);
+  near(study(result)!.depth!, 10);
+  assertFigureSchema(doc(result));
+});
+test("station data imports accept pasted units, assign unique ids, keep references and reject bad areas atomically", () => {
+  const m = makeSeismicMap(230, 188, 1, "seismicStations");
+  const sheet = stationSheet(m, ["marks", 0]);
+  const next = sheet.write({row: 0, col: 0}, [
+    ["서울", "30", "140", "25 km", "90°"],
+    ["울산", "120", "70", "31", "15°"],
+    ["제주", "180", "135", "37", "-15"],
+  ])[0][1] as MapMark;
+  assert.equal(next.stations[0].id, m.stations[0].id);
+  assert.equal(next.stations[0].label?.text, "서울");
+  assert.deepEqual(
+    next.stations.map((s) => s.bearing),
+    [90, 15, -15],
+  );
+  assert.equal(new Set(next.stations.map((s) => s.id)).size, 3);
+  const c = toggleCard(setStudy(next, ["A", "B"]), 0);
+  const edited = stationSheet(c, ["marks", 0]);
+  assert.throws(() => edited.write({row: 0, col: 2}, [["0", "-2"]]), /D1/);
+  assert.equal(c.stations[0].y, 140);
+  const cleared = edited.write({row: 0, col: 3}, [[""]])[0][1] as MapMark;
+  assert.equal(cleared.construction, undefined);
+  assert.equal(cleared.stations[0].distance, undefined);
+  assert.match(cleared.stations[0].card!.text, /25/);
+  assert.match(c.stations[0].card!.text, /\{거리\}/);
+  assertFigureSchema(doc(cleared));
+});
+test("context actions and deletions stay scoped to a single station, dimension or caption", () => {
+  const m = pairAt(toggleCard(triple(), 1), 1);
+  const input = structuredClone(m);
+  const keys = [siteKey(0), siteKey(1)];
+  const q = seismicActions(m, keys)
+    .find((a) => a.icon === "study")!
+    .run().next as MapMark;
+  assert.deepEqual(q.construction?.stations, ["A", "B"]);
+  const clone = copyStations(q, [0, 1])!;
+  assert.equal(clone.next.stations.length, 5);
+  assert.equal(clone.next.stations.at(-1)!.card?.text, m.stations[1].card?.text);
+  assert.deepEqual(clone.next.construction, q.construction);
+  const removed = removeSeismicPart(m, "quakeCard:1") as MapMark;
+  assert.equal(removed.stations[1].card, undefined);
+  const cap = captionKey(["candidates", "labels", 1]);
+  assert.deepEqual(seismicPath(m, cap), ["candidates", "labels", 1]);
+  const hidden = removeSeismicPart(m, cap) as MapMark;
+  assert.equal(hidden.candidates!.labels![1].text, "");
+  assertFigureSchema(doc(hidden));
+  assert.equal(removeSeismicPart(m, "quakeText:stations.0.distance"), undefined);
+  assert.deepEqual(m, input);
+});
+test("mirroring an authored section keeps custom label offsets and hit points consistent in both directions", () => {
+  const s = line();
+  s.sourceLabel!.dx = 28;
+  s.measure!.label!.dx = -33;
+  const next = mirrorSection(s);
+  assert.equal(next.sourceLabel!.dx, -28);
+  assert.equal(next.measure!.label!.dx, 33);
+  near(section(next).source.x + section(s).source.x, s.width);
+  near(section(next).depth, section(s).depth);
+  assert.deepEqual(mirrorSection(next), s);
+});
+test("a selected derived point can be moved by the AI in one patch with no extra fields or model-side trigonometry", () => {
+  const blank = {figureVersion: 1 as const, marks: []};
+  const create = (key: string) => (key === "seismicSection" ? line() : triple());
+  const task = "세 관측소의 진앙을 구하고 진원 깊이를 13 km로 조절";
+  const presets = relatedPresets(task);
+  assert.ok(presets.includes("seismicMap"));
+  assert.ok(relatedPresets("지진파 입사각과 진원 단면").includes("seismicSection"));
+  assert.ok(relatedPresets("두 관측소의 공통현").includes("seismicPair"));
+  const inserted = applyResult(
+    blank,
+    parseResult(JSON.stringify({preset: "seismicMap", set: {source: {x: 177, y: 133, depth: 13}}})),
+    {},
+    new Map(),
+    create,
+  ).doc;
+  const edit = (value: object, mark = inserted, selected = ["0"]) =>
+    applyResult(
+      mark,
+      parseResult(JSON.stringify({patch: [{op: "replace", path: "/marks/0/source", value}]})),
+      {selected},
+      new Map(),
+      create,
+    ).doc.marks![0];
+  const shifted = edit({dx: -9, dy: 5}) as MapMark;
+  assert.deepEqual(sourceState(shifted), {x: 168, y: 138, depth: 13});
+  assert.ok(!Object.hasOwn(shifted, "source"));
+  assert.match(
+    operationGuide({doc: inserted, scope: {selected: ["0"]}, task: "오른쪽으로 조금", presets: [], create}),
+    /marks\/0\/source/,
+  );
+  assert.throws(() => edit({depth: 8}, inserted, ["1"]), /선택한/);
+  assert.throws(() => edit({depth: -2}), /깊이/);
+  assert.throws(() => edit({x: "30"}), /숫자/);
+  const slice = edit({depth: 12, x: 65}, doc(line())) as Section;
+  near(section(slice).source.x, 65, 1e-5);
+  near(section(slice).depth, 12, 1e-5);
+  assert.throws(() => edit({depth: 10}, doc(pair())), /세 곳/);
+  assertFigureSchema(doc(shifted));
 });

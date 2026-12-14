@@ -1,3 +1,5 @@
+import {sourceState} from '../../src/assistant/seismic'
+import { seismicPath, type Plate as SeismicPlate } from '../../src/earth/seismic/parts'
 import { gridPart } from '../../src/maps/grid/edit'
 import type { GridMapMark } from '../../src/maps/grid/types'
 import { isolinePart } from '../../src/earth/isoline/edit'
@@ -61,6 +63,10 @@ export function currentSelection(frame: Frame, mathIds: string[] = [], preferred
 export type CurrentSelection = NonNullable<ReturnType<typeof currentSelection>>
 function component(m: RecordNode, key: string) {
   const [field, value, child] = key.replace(/^:+/, '').split(':')
+  if (m.type==='seismicMap'||m.type==='seismicSection') {
+    const path=seismicPath(m as SeismicPlate,key)
+    if(path)return '/'+path.join('/')
+  }
   if (m.type==='gridMap') {
     const q=gridPart(m as GridMapMark,key)
     if(q){
@@ -214,6 +220,7 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
     })
     return {
       ...details,
+      ...(m.type==='seismicMap'||m.type==='seismicSection'?{source:sourceState(m as SeismicPlate),sourceEditPath:path+'/source'}:{}),
       ...(selected.math.length ? { mathObjectIds: selected.math, editPath: path + '/dsl', mathControls } : {}),
       ...(parts.length ? { parts } : {}),
       wire,
