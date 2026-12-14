@@ -1,0 +1,85 @@
+.mc-position-panel:has(.mc-drag-settings) {
+  width: min(302px, calc(100vw - 20px));
+}
+.mc-drag-settings header { margin-bottom: 6px; }
+.mc-drag-intro,
+.mc-drag-row {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.mc-drag-intro {
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: #c5c5c5;
+  font-size: 11px;
+}
+.mc-drag-intro b {
+  margin-left: 3px;
+  font-weight: 550;
+  color: #86caff;
+}
+.mc-drag-intro button { color: #94d0ff; padding: 0 5px; }
+.mc-drag-options {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: min(280px, 32dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 3px;
+  margin: -3px;
+}
+.mc-drag-row > button:first-child:not(.mc-drag-toggle) {
+  flex: 0 0 46px;
+  padding: 0 3px;
+  max-width: 60px;
+  overflow: hidden;
+  color: #d3d3d3;
+  font-size: 11px;
+}
+.mc-drag-row > button:first-child:not(.mc-drag-toggle)[aria-pressed='true'] { color: #81c8ff; }
+.mc-drag-row { flex-wrap: wrap; }
+.mc-drag-row .mc-drag-toggle {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding: 0 8px;
+  height: 32px;
+  justify-content: flex-start;
+  background: #383838;
+  color: #c7c7c7;
+  font-size: 11px;
+}
+.mc-drag-row[data-coords='true'] .mc-drag-toggle { flex-basis: 0; }
+.mc-drag-row .mc-drag-toggle:hover { background: #434343; }
+.mc-drag-row .mc-drag-toggle[aria-pressed='true'] {
+  background: #0d99ff24;
+  box-shadow: inset 0 0 0 1px #0d99ff65;
+  color: #ebf6ff;
+}
+.mc-drag-toggle small { margin-left: auto; color: #c1c1c1; font-size: 11px; }
+.mc-drag-toggle :is(small, span) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mc-drag-toggle .mc-drag-check {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  border: 1px solid #ffffff60;
+  display: grid;
+  place-items: center;
+}
+.mc-drag-toggle[aria-pressed='true'] .mc-drag-check { background: var(--blue); border-color: transparent; }
+.mc-drag-check svg { width: 11px; height: 11px; stroke-width: 3; }
+.mc-drag-settings p {
+  margin: 12px 0;
+  line-height: 1.55;
+  font-size: 11px;
+  color: #bbb;
+}
+@media (pointer: coarse) {
+  .mc-drag-row .mc-drag-toggle { height: 39px; }
+}

@@ -2,6 +2,131 @@ import assert from "node:assert/strict";
 import {handles, position, moved} from "./points.mjs";
 
 export default {
+  async mathSavedDrive({page, drag, get, wait, shot}) {
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto("http://figure.test/?math=mathArea");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("Q").click();
+    const open = async () => {
+      await direct.getByRole("button", {name: /^Q 이동 기준/}).click();
+      await page.getByRole("menuitem", {name: "드래그 설정", exact: true}).click();
+    };
+    await open();
+    const panel = page.getByRole("dialog", {name: "Q 드래그 설정"});
+    const btn = (name) => panel.getByRole("button", {name, exact: true});
+    await btn("포물선의 x절편").click();
+    assert.equal(await btn("직선의 기울기").getAttribute("aria-pressed"), "true");
+    await wait(350);
+    const bounds = await panel.boundingBox();
+    assert(
+      bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= 390 && bounds.y + bounds.height <= 844,
+      JSON.stringify(bounds),
+    );
+    await shot("math-drag-phone");
+    await btn("설정 저장").click();
+    await panel.waitFor({state: "hidden"});
+    await wait(460);
+    await page.setViewportSize({width: 1400, height: 950});
+    const saved = (await get()).dsl;
+    assert.match(saved, /# drag Q: \[@slope\]/);
+    await page.locator(".file-tab.active[data-status=saved]").waitFor();
+    await page.goto("http://figure.test/");
+    await page.locator(".insert-trigger").waitFor();
+    await wait(350);
+    assert.equal((await get()).dsl, saved);
+    if (!(await direct.isVisible())) await page.locator(".paper svg").first().click();
+    await h("Q").click();
+    await open();
+    assert.equal(await btn("포물선의 x절편").getAttribute("aria-pressed"), "false");
+    await page.keyboard.press("Escape");
+    await panel.waitFor({state: "hidden"});
+    await drag(h("Q"), -10, -26);
+    await wait(430);
+    const after = (await get()).dsl;
+    assert.notEqual(after, saved);
+    assert.equal(after.replace(/^@let: slope = .+$/m, "@let: slope = 0.5"), saved);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(300);
+    assert.equal((await get()).dsl, saved);
+  },
+  async mathPickInputs({page, get, wait, drag, shot}) {
+    await page.goto("http://figure.test/?math=mathCentroid");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("G").waitFor();
+    const initial = (await get()).dsl;
+    const open = async () => {
+      await h("G").click({button: "right"});
+      await page.getByRole("menuitem", {name: "드래그 설정", exact: true}).click();
+      await panel.waitFor();
+    };
+    const panel = page.getByRole("dialog", {name: "G 드래그 설정", exact: true});
+    const btn = (name) => panel.getByRole("button", {name, exact: true});
+    await open();
+    await btn("전체 해제").click();
+    assert(await btn("설정 저장").isDisabled());
+    await btn("B X").click();
+    await btn("C X").click();
+    await btn("C X").hover();
+    await wait(340);
+    await shot("math-pick-inputs");
+    assert.equal(await direct.locator('[data-slot="point-spotlight"]').textContent(), "C");
+    await page.keyboard.press("Escape");
+    await panel.waitFor({state: "hidden"});
+    assert.equal((await get()).dsl, initial);
+    await open();
+    await btn("A 좌표 모두").click();
+    await btn("B Y").click();
+    await btn("C Y").click();
+    await btn("설정 저장").click();
+    await panel.waitFor({state: "hidden"});
+    await wait(400);
+    const saved = (await get()).dsl;
+    assert.equal(saved.replace(/^# drag G: \[B\.x, C\.x\]\n/m, ""), initial);
+    assert.notEqual(saved, initial);
+    const [a, b, c, g] = await Promise.all(["A", "B", "C", "G"].map((id) => position(h(id))));
+    await drag(h("G"), 18, 13);
+    await wait(410);
+    await moved(h("G"), g, 18, 0);
+    await moved(h("A"), a, 0, 0, 0.1);
+    await moved(h("B"), b, 27, 0);
+    await moved(h("C"), c, 27, 0);
+    await shot("math-pick-horizontal");
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(310);
+    assert.equal((await get()).dsl, saved);
+    await open();
+    assert.equal(await btn("C X").getAttribute("aria-pressed"), "true");
+    await btn("원래대로").click();
+    await wait(310);
+    assert.equal((await get()).dsl, initial);
+  },
+  async mathPickAxis({page, drag, get, wait, shot}) {
+    await page.goto("http://figure.test/?math=mathTriangle");
+    const h = handles(page.locator(".mc-direct"));
+    await h("A").click();
+    const p = await position(h("A")),
+      initial = (await get()).dsl;
+    await page.keyboard.press("Shift+F10");
+    await page.getByRole("menuitem", {name: "드래그 설정", exact: true}).click();
+    const panel = page.getByRole("dialog", {name: "A 드래그 설정", exact: true});
+    await panel.getByRole("button", {name: "A X", exact: true}).click();
+    await panel.getByRole("button", {name: "설정 저장", exact: true}).click();
+    await wait(400);
+    const after = (await get()).dsl;
+    assert.match(after, /# drag A: \[A.y\]/);
+    await h("A").click();
+    await drag(h("A"), 29, 17);
+    await wait(400);
+    await moved(h("A"), p, 0, 17);
+    await shot("math-single-axis");
+    for (const dsl of [after, initial]) {
+      await page.keyboard.press("ControlOrMeta+z");
+      await wait(260);
+      assert.equal((await get()).dsl, dsl);
+    }
+  },
   async mathTargetPhone({page, wait, shot}) {
     await page.setViewportSize({width: 390, height: 844});
     await page.goto("http://figure.test/?math=mathSemicircle");

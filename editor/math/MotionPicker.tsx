@@ -14,11 +14,14 @@ import {
   RotateCw,
   LocateFixed,
   SlidersHorizontal,
+  ListChecks,
 } from 'lucide-react'
 import type { Constant } from '../../src/math/motion/constants'
 import { kindTitle } from '../../src/math/edit'
 import { pointStack } from '../../src/math/motion/stack'
 import { choice, type Motion } from '../../src/math/motion/inputs'
+import { DragSettings } from './DragSettings'
+import { dragInputs, hasDragSetting } from '../../src/math/motion/drag-settings'
 import { DriveOptions, dimension } from './DriveOptions'
 import { readSource, type Declaration, type Source } from '../../src/math/source'
 import type { MathDiagramMark } from '../../src/math/types'
@@ -51,6 +54,8 @@ type Props = {
   more: () => void
   pick: (id: string, multi?: boolean) => void
   choose: (name: string) => void
+  highlight: (id?: string) => void
+  reset: () => void
   connect: (item: Constant) => void
   edit: () => void
   rename: () => void
@@ -70,6 +75,8 @@ export function MotionPicker({
   open,
   expand,
   choose,
+  highlight,
+  reset,
   pick,
   more,
   connect,
@@ -83,15 +90,18 @@ export function MotionPicker({
   const canPosition = !!(current && ins.frame && row.kind !== 'Point3D')
   const canAdjust = !!(current && ins.frame && m.local !== 'free')
   const editable = canPosition || canAdjust
+  const canSetDrag = editable && (dragInputs(m).size > 1 || hasDragSetting(source, m.id))
   const directValue = current && dimension(m, row)
   const local = current && !current.support && directValue
   const p = ins.points[m.id]
   const stack = useMemo(() => (p ? pointStack(ins.points, p, z) : []), [ins, p, z])
   const stacked = stack.length > 1
   const constants = m.constants ?? []
-  const value = local
-    ? local.join(' ')
-    : (current?.caption ?? current?.name ?? (constants.length ? '상수 연결' : '위치 고정'))
+  const value = current?.inactive
+    ? '고정 · 기준 변경'
+    : local
+      ? local.join(' ')
+      : (current?.caption ?? current?.name ?? (constants.length ? '상수 연결' : '위치 고정'))
   const compact =
     current && !local && value.length > 11 && current.inputs.length > 1
       ? new Set(current.inputs.map((q) => (q.owner === '@' ? q.field : q.owner))).size + '개 값'
@@ -211,6 +221,11 @@ export function MotionPicker({
           <DropdownMenuLabel>
             {m.id} {m.local === 'free' ? '자유점' : '이동 기준'}
           </DropdownMenuLabel>
+          {current?.inactive && (
+            <div className="mc-constant-hint">
+              지금은 저장한 값으로 이 점을 움직일 수 없어요. 다른 이동 기준을 선택하세요.
+            </div>
+          )}
           {!current && (
             <div className="mc-constant-hint">
               {constants.length
@@ -250,6 +265,12 @@ export function MotionPicker({
               연결값 조절
             </DropdownMenuItem>
           )}
+          {canSetDrag && (
+            <DropdownMenuItem onSelect={() => position('drag')}>
+              <ListChecks />
+              드래그 설정
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem onSelect={more}>
             <ListPlus />
             여러 점 선택
@@ -272,6 +293,19 @@ export function MotionPicker({
           output={output}
           drive={current}
           source={source}
+          settings={
+            <DragSettings
+              source={source}
+              motion={m}
+              current={current}
+              highlight={highlight}
+              close={() => position(undefined)}
+              apply={(dsl) => {
+                reset()
+                if (dsl !== source.lines.join('\n')) apply(dsl)
+              }}
+            />
+          }
           canPosition={canPosition}
           canAdjust={canAdjust}
           mode={open ? undefined : mode}

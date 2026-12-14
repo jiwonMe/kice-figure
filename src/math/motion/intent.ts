@@ -31,7 +31,12 @@ export function pointIntent(
   const samples = q && parameters?.[q.positional[0]];
   if (m && q && frame && hit.part === "point") {
     const selected = ids.filter((k) => points[k] && motions.has(k));
-    const multiple = selected.length > 1 && selected.some((k) => motions.get(k)?.local !== "free");
+    const multiple =
+      selected.length > 1 &&
+      selected.some((k) => {
+        const item = motions.get(k)!;
+        return item.local !== "free" || choice(item, preferences?.get(k))?.support;
+      });
     const missingAxis = m.local === "offset" && !offsetAxis(q, points);
     const missingCurve =
       m.local === "path" &&

@@ -1,5 +1,5 @@
 import { usePreviewQueue } from './usePreviewQueue'
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { Check, LocateFixed, LockKeyhole, SlidersHorizontal, X } from 'lucide-react'
 import { PointPanelHeader } from './PointPanelHeader'
 import { Popover } from 'radix-ui'
@@ -15,7 +15,7 @@ import { previewMath, type Output } from './math-runtime'
 import { possiblyClipped } from './frame-recovery'
 import './point-coordinates.css'
 
-export type InputMode = 'coordinates' | 'values'
+export type InputMode = 'coordinates' | 'values' | 'drag'
 type Props = {
   id: string
   row: Declaration
@@ -24,6 +24,7 @@ type Props = {
   output: Output
   mark: MathDiagramMark
   mode?: InputMode
+  settings?: ReactNode
   canPosition: boolean
   canAdjust: boolean
   set: (value?: InputMode) => void
@@ -50,7 +51,7 @@ export function PointCoordinates(props: Props) {
       <Popover.Portal>
         <Popover.Content
           className="mc-position-panel"
-          aria-label={id + ' 위치 입력'}
+          aria-label={id + (mode === 'drag' ? ' 드래그 설정' : ' 위치 입력')}
           side={side}
           align={props.align}
           sideOffset={props.offset}
@@ -62,7 +63,9 @@ export function PointCoordinates(props: Props) {
           onOpenAutoFocus={(e) => {
             e.preventDefault()
             const form = e.target as HTMLElement
-            form.querySelector<HTMLInputElement>('input:enabled')?.focus({ preventScroll: true })
+            form
+              .querySelector<HTMLElement>(mode === 'drag' ? '.mc-drag-toggle' : 'input:enabled')
+              ?.focus({ preventScroll: true })
           }}
           onCloseAutoFocus={(e) => e.preventDefault()}
           onEscapeKeyDown={(e) => {
@@ -70,7 +73,7 @@ export function PointCoordinates(props: Props) {
             set()
           }}
         >
-          <CoordinateEntry key={props.drive.name} {...props} />
+          {mode === 'drag' ? props.settings : <CoordinateEntry key={props.drive.name} {...props} />}
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>

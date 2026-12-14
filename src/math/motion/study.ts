@@ -54,6 +54,13 @@ export function effectiveDrives(s: Source, m: MathDiagramMark, motion: Motion): 
     .join(",");
   for (const d of [...motion.drives].reverse()) {
     const active = d.inputs.filter((v) => !inert.has(keyOf(v)));
+    // Respect an explicit choice even when a support has rotated and
+    // its selected component no longer moves this point. The user can
+    // switch inputs, but a drag must never edit the unselected supports.
+    if (d.saved && !active.length) {
+      drives.unshift({...d, inactive: true, axis: null});
+      continue;
+    }
     const identity = active.map(keyOf).sort().join(",");
     if (!active.length || used.has(identity) || (identity === selected && d !== preferred)) continue;
     used.add(identity);

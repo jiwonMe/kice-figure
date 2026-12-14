@@ -1,3 +1,4 @@
+import {applyDragSettings, savedCaption} from "./drag-settings.js";
 import {parentsOf} from "../edit.js";
 import {inputsOf, sliderValue} from "../parameters.js";
 import {formatRow, pointKinds, type Source, type Declaration} from "../source.js";
@@ -24,6 +25,9 @@ export type Drive = {
   inputs: Input[];
   /** Adjust a support while holding the point's own angle, ratio, t, etc. */
   support?: boolean;
+  saved?: boolean;
+  custom?: boolean;
+  inactive?: boolean;
   axis?: import("../types.js").Vec | null;
   caption?: string;
   tracks?: string[];
@@ -162,6 +166,7 @@ function ownFields(s: Source, q: Declaration, variables: ReturnType<typeof param
 }
 
 export function driveCaption(d: Drive) {
+  if (d.custom) return savedCaption(d.inputs);
   const first = d.inputs[0];
   if (first?.peer) return first.owner + " · " + first.peer;
   if (d.support && d.inputs.length === 1 && first.owner !== "@" && first.field === "radius")
@@ -342,7 +347,7 @@ export function pointMotions(s: Source): Motions {
       m.drives.unshift(drive);
     }
   }
-  return result;
+  return applyDragSettings(s, result);
 }
 
 export function snapSliders(inputs: Input[], values: number[]) {

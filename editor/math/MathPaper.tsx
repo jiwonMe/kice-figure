@@ -89,7 +89,8 @@ export function MathPaper(props: Props) {
   const src = useMemo(() => readSource(output.dsl), [output])
   const [hover, aim] = useState<string>()
   const { drivers, prefer } = props.choices
-  const focus = props.pointView?.highlighted
+  const [anchor, spotlight] = useState<string>()
+  const focus = props.pointView?.highlighted ?? anchor
   const motions = usePointMotions(
     mark,
     output,
@@ -743,6 +744,8 @@ export function MathPaper(props: Props) {
           expand={expand}
           direct={!!direct}
           choose={(name) => prefer(selectedPoint.id, name)}
+          highlight={spotlight}
+          reset={() => props.choices.reset([selectedPoint.id])}
           connect={(item) => {
             prefer(selectedPoint.id, '변수 ' + item.variable)
             void submitEdit(connectConstant(output.dsl, item), [selectedPoint.id])

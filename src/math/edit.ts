@@ -18,6 +18,7 @@ import {
   type Source,
   type Fields,
 } from "./source.js";
+import {isDeletedDragSetting} from "./motion/drag-settings.js";
 import type {Frame, Vec} from "./types.js";
 
 export type Edit = {dsl: string; ids: string[]; rename?: string};
@@ -186,7 +187,7 @@ export function removeRows(dsl: string, ids: string[]) {
     .map((q) => q.id);
   return {
     dsl: s.lines
-      .filter((_, i) => !indexes.has(i))
+      .filter((line, i) => !indexes.has(i) && !isDeletedDragSetting(line, gone))
       .join("\n")
       .trimEnd(),
     affected,
