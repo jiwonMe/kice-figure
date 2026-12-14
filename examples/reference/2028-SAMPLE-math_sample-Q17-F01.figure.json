@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 783,
+    "height": 1031
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 783,
+      "dsl": "# P는 삼차함수 위의 점이다. 직선 OP와 일차함수가 만나는 Q를 기준으로 두 넓이를 나눈다.\n@version: \"1.1.0\"\n@printWidthMm: 66.25\n@frame: x=-2.71504694, y=-1.1443796, width=6.6226846, height=8.72029096\n@axes: xMin=-2.4105557, xMax=3.84843102, yMin=-1.09363106, yMax=7.3729172, lineWidth=1.1, showLabels=false\n@let: a = 2\n@let: L = -1.73221687\n@let: U = 2.13820519\nf: Function(\"x^2*(x+1)/2\", xMin=${L}, xMax=${U})\ng: Function(\"1-x/2\", xMin=-1.91152838, xMax=3.67081113)\nO: FreePoint(0, 0)\nP: PointOnPath(f, t=${(a-L)/(U-L)})\nOP: Line(O -> P)\nQ: Intersect(g, OP, index=0)\nR: Intersect(g, Axis(x), index=0)\n---annotations---\nlx: Text(x=3.73847585, y=-0.23090586, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.19453607, y=7.25450393, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=0.19453607, y=-0.23090586, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_O: Annotation(O, visible=true, pointSize=0)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"right\", labelDistance=11, labelSize=34)\nann_OP: Annotation(OP, visible=true, useGraphRange=true, graphXMin=-2, graphXMax=3, graphYMin=-1.09363106, graphYMax=7.20375539, lineWidth=2.08)\nann_Q: Annotation(Q, visible=true, pointSize=0)\nlQ: Text(x=0.18607798, y=1.24925992, text=\"$\\mathrm{Q}$\", isLatex=true, fontSize=14.2)\nann_R: Annotation(R, visible=true, pointSize=0, label=\"$\\mathrm{R}$\", labelPosition=\"bottom\", labelDistance=7, labelSize=34)\nareaA: FillRegion(seedX=0.87, seedY=1.8, visible=true, fillColor=0, fillOpacity=0.243)\nareaB: FillRegion(seedX=0.92, seedY=0.25, visible=true, fillColor=0, fillOpacity=0.243)\nlA: Text(x=0.84580902, y=1.65524824, text=\"$A$\", isLatex=true, fontSize=16)\nlB: Text(x=0.92193183, y=0.21737292, text=\"$B$\", isLatex=true, fontSize=16)\nlf: Text(x=1.31100398, y=6.98384505, text=\"$y=f(x)$\", isLatex=true, fontSize=16)\nlg: Text(x=-1.56474668, y=2.39110209, text=\"$y=-\\dfrac{1}{2}x+1$\", isLatex=true, fontSize=16)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\nann_g: Annotation(g, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

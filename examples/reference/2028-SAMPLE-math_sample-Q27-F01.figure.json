@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1111,
+    "height": 671
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1111,
+      "dsl": "# a와 d는 도식에 표시할 항의 값과 공차다. P와 Q를 로그함수 위에 두고, 발 A와 C 및 포물선과의 교점 B를 연결한다.\n@version: \"1.1.0\"\n@printWidthMm: 93.98\n@frame: x=-0.97146948, y=-0.88863892, width=11.36107987, height=6.86164229\n@axes: xMin=-0.61355967, xMax=10.31802843, yMin=-0.82728295, yMax=5.72757951, lineWidth=1.1, showLabels=false\n@let: a = 1\n@let: d = 2\n@let: L = 0.57112179\n@let: U = 10.10328254\nf: Function(\"log(x)/log(2)\", xMin=${L}, xMax=${U})\ng: Function(\"x^2\", xMin=-0.61355967, xMax=2.34686573)\nP: PointOnPath(f, t=${(2^a-L)/(U-L)})\nQ: PointOnPath(f, t=${(2^(a+d)-L)/(U-L)})\nA: Projection(P onto Axis(x))\nC: Projection(Q onto Axis(x))\nB: Intersect(Line(A -> P), g, index=0)\nS: Projection(P onto Axis(y))\nT: Projection(Q onto Axis(y))\nAB: Segment(A -> B)\nBQ: Segment(B -> Q)\nQA: Segment(Q -> A)\nSP: Segment(S -> P)\nTQ: Segment(T -> Q)\nQC: Segment(Q -> C)\nD: VectorOffset(C, ux=1, uy=0, offset=1)\n---annotations---\nlx: Text(x=10.19531649, y=-0.27507925, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.22497188, y=5.57418959, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.24542387, y=-0.26485326, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}_n$\", labelPosition=\"top-left\", labelDistance=7, labelSize=34)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{P}_{n+1}$\", labelPosition=\"top\", labelDistance=13, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}_n$\", labelPosition=\"bottom\", labelDistance=8, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{A}_{n+1}$\", labelPosition=\"bottom\", labelDistance=8, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}_n$\", labelPosition=\"top-left\", labelDistance=8, labelSize=34)\nann_S: Annotation(S, visible=true, pointSize=0, label=\"$a_n$\", labelPosition=\"left\", labelDistance=5, labelSize=34)\nann_T: Annotation(T, visible=true, pointSize=0, label=\"$a_{n+1}$\", labelPosition=\"left\", labelDistance=6, labelSize=32)\nann_SP: Annotation(SP, visible=true, lineDash=[4,3], lineWidth=1.05)\nann_TQ: Annotation(TQ, visible=true, lineDash=[4,3], lineWidth=1.05)\nann_QC: Annotation(QC, visible=true, lineDash=[4,3], lineWidth=1.05)\nann_D: Annotation(D, visible=true, pointSize=0)\nsquareA: AngleAnnotation(P, A, C, visible=true, markKind=\"right\", radius=29, lineWidth=1.25)\nsquareC: AngleAnnotation(Q, C, D, visible=true, markKind=\"right\", radius=29, lineWidth=1.25)\ntriangle: FillRegion(seedX=3.75, seedY=2, boundaries=\"AB BQ QA\", visible=true, fillColor=0, fillOpacity=0.14)\nlf: Text(x=9.35678495, y=2.79271909, text=\"$y=\\log_2 x$\", isLatex=true, fontSize=16)\nlg: Text(x=3.07802434, y=5.40034768, text=\"$y=x^2$\", isLatex=true, fontSize=16)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\nann_g: Annotation(g, visible=true, lineWidth=2.08)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_BQ: Annotation(BQ, visible=true, lineWidth=2.08)\nann_QA: Annotation(QA, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}
