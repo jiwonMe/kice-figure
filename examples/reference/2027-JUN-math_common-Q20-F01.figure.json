@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 796,
+    "height": 906
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 796,
+      "dsl": "# αβ³=1과 두 함수의 교점 조건으로 β=3α를 얻는다. h가 β일 때 밑 b를 정하고 두 곡선의 교점 P를 작도한다.\n@version: \"1.1.0\"\n@printWidthMm: 67.31\n@frame: x=-1.03670596, y=-0.50233368, width=3.14848509, height=3.58357725\n@axes: xMin=-1.01297366, xMax=2.07618068, yMin=-0.47464599, yMax=2.98235899, lineWidth=1.1, showLabels=false\n@let: h = 3^(1/4)\n@let: b = h^(3/h)\n@let: T = 2.94873823\n@let: B = -0.45289139\nf: Function(\"${b}^x\", xMin=-1.00110751, xMax=${log(T)/log(b)})\ng: Function(\"-log(x)/log(${b})\", xMin=${b^(-T)}, xMax=${b^(-B)})\nP: Intersect(f, g, index=0)\n---annotations---\nlx: Text(x=2.03662685, y=-0.10283997, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.0795032, y=2.92302824, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.09136935, y=-0.10283997, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"right\", labelDistance=15, labelSize=34)\nlf: Text(x=1.7637054, y=2.34949767, text=\"$y=f(x)$\", isLatex=true, fontSize=16)\nlg: Text(x=1.23368404, y=0.35202911, text=\"$y=g(x)$\", isLatex=true, fontSize=16)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\nann_g: Annotation(g, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

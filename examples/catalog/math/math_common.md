@@ -2,7 +2,7 @@
 
 # 수학 공통
 
-[과목 목록](../../README.md) · 7 / 33개 편집 가능
+[과목 목록](../../README.md) · 12 / 33개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -11,7 +11,10 @@
 | 시험 | 문항 | 유형 | 주요 요소 | 에디터 | 파일 |
 | --- | --- | --- | --- | --- | --- |
 | 수능 | 4번 F01 | 극한과 연속 | 수학 작도 | [편집](https://kice-figure.vercel.app/?figure=2027-CSAT-math_common-Q04-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-CSAT-math_common-Q04-F01) | [JSON](../../reference/2027-CSAT-math_common-Q04-F01.figure.json) · [원본](../../../reference/math/2027/2027-CSAT-math_common-Q04-F01.png) |
+| 수능 | 14번 F01 | 함수 그래프 | 수학 작도 | [편집](https://kice-figure.vercel.app/?figure=2027-CSAT-math_common-Q14-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-CSAT-math_common-Q14-F01) | [JSON](../../reference/2027-CSAT-math_common-Q14-F01.figure.json) · [원본](../../../reference/math/2027/2027-CSAT-math_common-Q14-F01.png) |
+| 9월 | 20번 F01 | 함수 그래프 | 수학 작도 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-math_common-Q20-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-math_common-Q20-F01) | [JSON](../../reference/2027-SEP-math_common-Q20-F01.figure.json) · [원본](../../../reference/math/2027/2027-SEP-math_common-Q20-F01.png) |
 | 6월 | 4번 F01 | 극한과 연속 | 수학 작도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-math_common-Q04-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-math_common-Q04-F01) | [JSON](../../reference/2027-JUN-math_common-Q04-F01.figure.json) · [원본](../../../reference/math/2027/2027-JUN-math_common-Q04-F01.png) |
+| 6월 | 20번 F01 | 함수 그래프 | 수학 작도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-math_common-Q20-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-math_common-Q20-F01) | [JSON](../../reference/2027-JUN-math_common-Q20-F01.figure.json) · [원본](../../../reference/math/2027/2027-JUN-math_common-Q20-F01.png) |
 
 ## 2026학년도
 
@@ -36,4 +39,6 @@
 
 | 시험 | 문항 | 유형 | 주요 요소 | 에디터 | 파일 |
 | --- | --- | --- | --- | --- | --- |
+| 9월 | 21번 F01 | 함수 그래프 | 수학 작도 | [편집](https://kice-figure.vercel.app/?figure=2023-SEP-math_common-Q21-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-SEP-math_common-Q21-F01) | [JSON](../../reference/2023-SEP-math_common-Q21-F01.figure.json) · [원본](../../../reference/math/2023/2023-SEP-math_common-Q21-F01.png) |
 | 6월 | 4번 F01 | 극한과 연속 | 수학 작도 | [편집](https://kice-figure.vercel.app/?figure=2023-JUN-math_common-Q04-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-JUN-math_common-Q04-F01) | [JSON](../../reference/2023-JUN-math_common-Q04-F01.figure.json) · [원본](../../../reference/math/2023/2023-JUN-math_common-Q04-F01.png) |
+| 6월 | 13번 F01 | 함수 그래프 | 수학 작도 | [편집](https://kice-figure.vercel.app/?figure=2023-JUN-math_common-Q13-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-JUN-math_common-Q13-F01) | [JSON](../../reference/2023-JUN-math_common-Q13-F01.figure.json) · [원본](../../../reference/math/2023/2023-JUN-math_common-Q13-F01.png) |

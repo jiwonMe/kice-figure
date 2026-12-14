@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1018,
+    "height": 896
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1018,
+      "dsl": "# 두 길이 조건에 따라 b−a=2, a=2/9이다. P와 Q를 잇는 직선의 기울기 부호를 바꾸어 두 평행선을 긋는다.\n@version: \"1.1.0\"\n@printWidthMm: 86.15\n@frame: x=-2.91386804, y=-1.68708021, width=10.05531411, height=8.85025682\n@axes: xMin=-2.79533781, xMax=7.01303832, yMin=-1.56854998, yMax=6.7878309, lineWidth=1.1, showLabels=false\n@let: a = 2/9\n@let: b = a+2\n@let: m = (2^b-2^a)/(b-a)\n@let: L = -2.79533781\n@let: T = 6.58435401\n@let: U = log(T)/log(2)\nf: Function(\"2^x\", xMin=${L}, xMax=${U})\nP: PointOnPath(f, t=${(a-L)/(U-L)})\nQ: PointOnPath(f, t=${(b-L)/(U-L)})\nPQ: Line(P -> Q)\nD: VectorOffset(P, ux=1, uy=${-m}, offset=2)\nAB: Line(P -> D)\nCQ: ParallelLine(Q, P -> D)\nA: Intersect(AB, Axis(x), index=0)\nB: Intersect(AB, Axis(y), index=0)\nC: Intersect(CQ, Axis(x), index=0)\n---annotations---\nlx: Text(x=6.90438562, y=-0.27459502, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.18767286, y=6.60015804, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.22718293, y=-0.24496247, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"right\", labelDistance=18, labelSize=34)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{Q}$\", labelPosition=\"right\", labelDistance=10, labelSize=34)\nann_PQ: Annotation(PQ, visible=true, useGraphRange=true, graphXMin=-2.79533781, graphXMax=5.97589885, graphYMin=-1.56262347, graphYMax=6.58435401, lineWidth=2.08)\nann_D: Annotation(D, visible=true, pointSize=0)\nann_AB: Annotation(AB, visible=true, useGraphRange=true, graphXMin=-2.79533781, graphXMax=5.97589885, graphYMin=-1.56262347, graphYMax=6.58435401, lineWidth=2.08)\nann_CQ: Annotation(CQ, visible=true, useGraphRange=true, graphXMin=-2.79533781, graphXMax=5.97589885, graphYMin=-1.56262347, graphYMax=6.58435401, lineWidth=2.08)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"bottom-left\", labelDistance=9, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"left\", labelDistance=13, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0)\nlC: Text(x=5.39312525, y=-0.2647175, text=\"$\\mathrm{C}$\", isLatex=true, fontSize=16)\nlf: Text(x=2.81509285, y=6.86191229, text=\"$y{=}2^x$\", isLatex=true, fontSize=16)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

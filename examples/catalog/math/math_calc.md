@@ -2,8 +2,12 @@
 
 # 미적분
 
-[과목 목록](../../README.md) · 0 / 20개 편집 가능
+[과목 목록](../../README.md) · 1 / 20개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
-아직 편집 가능한 도판이 없습니다.
+## 2027학년도
+
+| 시험 | 문항 | 유형 | 주요 요소 | 에디터 | 파일 |
+| --- | --- | --- | --- | --- | --- |
+| 6월 | 28번 F01 | 미분과 적분 | 수학 작도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-math_calc-Q28-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-math_calc-Q28-F01) | [JSON](../../reference/2027-JUN-math_calc-Q28-F01.figure.json) · [원본](../../../reference/math/2027/2027-JUN-math_calc-Q28-F01.png) |

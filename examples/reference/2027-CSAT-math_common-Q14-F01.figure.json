@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 818,
+    "height": 748
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 818,
+      "dsl": "# 기울기가 다른 두 직선은 P를 공유한다. Q의 가로 좌표 q와 무게중심 조건으로 r을 정하고, g(r)=11−2r에서 로그의 밑을 계산한다.\n@version: \"1.1.0\"\n@printWidthMm: 69.21\n@frame: x=-4.21960383, y=-5.57035519, width=27.93715847, height=25.54644809\n@axes: xMin=-4.0488388, xMax=23.51263661, yMin=-5.36543716, yMax=19.12226776, lineWidth=1.1, showLabels=false\n@let: q = -1\n@let: r = (23-13*q)/24\n@solve: a = root(1.01, 2; a^(9-2*r)-r-2)\n@let: L = -5.22882514\n@let: U = 22.85006831\n@let: V = 4+a^(L-1)\nf: Function(\"log(x-4)/log(${a})+1\", xMin=${V}, xMax=${U})\ng: Function(\"log(x+2)/log(${a})+2\", xMin=${-2+a^(L-2)}, xMax=${U})\nP: PointOnPath(f, t=${(5-V)/(U-V)})\nI: VectorOffset(P, ux=6, uy=-1, offset=2)\nJ: VectorOffset(P, ux=1, uy=-2, offset=2)\nshallow: Line(P -> I)\nsteep: Line(P -> J)\nQ: Intersect(shallow, g, index=0)\nR: Intersect(steep, g, index=0)\n---annotations---\nlx: Text(x=23.10280055, y=-0.92554645, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.70184426, y=18.54166667, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=0.83504098, y=-0.85724044, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"top-right\", labelDistance=15, labelSize=34)\nann_I: Annotation(I, visible=true, pointSize=0)\nann_J: Annotation(J, visible=true, pointSize=0)\nann_shallow: Annotation(shallow, visible=true, useGraphRange=true, graphXMin=-3.84392077, graphXMax=22.86372951, graphYMin=-12, graphYMax=24, lineWidth=2.08)\nann_steep: Annotation(steep, visible=true, useGraphRange=true, graphXMin=-10, graphXMax=15, graphYMin=-5.22882514, graphYMax=18.54166667, lineWidth=2.08)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{Q}$\", labelPosition=\"top-left\", labelDistance=13, labelSize=34)\nann_R: Annotation(R, visible=true, pointSize=0, label=\"$\\mathrm{R}$\", labelPosition=\"right\", labelDistance=17, labelSize=34)\nlf: Text(x=18.69706284, y=12.01844262, text=\"$y=f(x)$\", isLatex=true, fontSize=16)\nlg: Text(x=14.80362022, y=17.5170765, text=\"$y=g(x)$\", isLatex=true, fontSize=16)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\nann_g: Annotation(g, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}
