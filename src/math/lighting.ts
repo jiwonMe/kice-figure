@@ -55,7 +55,7 @@ export function radialControl(s: Source, q: Declaration) {
   const name = q.fields.radius.match(/^\$\{(\w+)\}$/)?.[1];
   if (!name) return;
   const param = inputsOf(s).get(name);
-  if (param && param.value > 0) return {value: param.value, variable: name};
+  if (param && param.value > 0) return {value: param.value, variable: name, slider: param.slider};
 }
 
 export function lightHandles(s: Source, q: Declaration, points: Record<string, Vec>, scale: number) {

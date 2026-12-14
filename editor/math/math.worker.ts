@@ -17,6 +17,7 @@ export type Request = {
   id: number
   mark: MathDiagramMark
   local?: boolean
+  transient?: boolean
   arrange?: boolean | string[]
   motion?: MotionRequest
   nearby?: PointAttempt
@@ -27,7 +28,9 @@ export type Reply =
   | { id: number; value: Output }
   | { id: number; error: string; issues?: Diagnostic[]; proposed?: string }
 
-self.onmessage = async ({ data: { id, mark, local, arrange, motion, study, nearby } }: MessageEvent<Request>) => {
+self.onmessage = async ({
+  data: { id, mark, local, arrange, motion, study, nearby, transient },
+}: MessageEvent<Request>) => {
   let reply: Reply
   try {
     if (study) {
@@ -41,7 +44,7 @@ self.onmessage = async ({ data: { id, mark, local, arrange, motion, study, nearb
     }
     const moved = motion && solveMotion(mark, motion)
     if (moved) mark = { ...mark, dsl: moved.dsl }
-    const draft = local ? renderMathSync(mark, true) : await renderMath(mark)
+    const draft = local || transient ? renderMathSync(mark, !!local) : await renderMath(mark)
     const { result, dsl } = arrange
       ? arrangeLabels(mark, draft, Array.isArray(arrange) ? arrange : undefined)
       : { result: draft, dsl: mark.dsl }

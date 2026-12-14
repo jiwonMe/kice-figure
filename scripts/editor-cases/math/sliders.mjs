@@ -1,0 +1,151 @@
+import assert from "node:assert/strict";
+import {handles, position, moved} from "./points.mjs";
+const boundary = "http://figure.test/?figure=2023-CSAT-math_common-Q10-F01";
+export default {
+  async mathRangeSweep({page, get, wait, shot}) {
+    await page.goto(boundary);
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const base = (await get()).dsl;
+    await h("S").click({button: "right"});
+    await page.getByRole("menuitem", {name: "연결값 조절", exact: true}).click();
+    const range = page.getByRole("slider", {name: "경계선 위치 조절", exact: true});
+    const b = await range.boundingBox();
+    const start = await position(h("S"));
+    const requests = [];
+    page.context().on("request", (q) => {
+      if (q.url().includes("i.upmath.me/svg/")) requests.push(q.url());
+    });
+    const x = b.x + b.width / 3,
+      y = b.y + b.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    const positions = new Set();
+    for (let i = 1; i <= 24; i++) {
+      await page.mouse.move(x + (b.width * 0.57 * i) / 24, y);
+      await wait(24);
+      positions.add(Math.round((await position(h("S")))[0]));
+    }
+    await page.mouse.up();
+    await wait(220);
+    assert(positions.size > 4, "no live feedback while the pointer is down (" + positions.size + ")");
+    const [px] = await position(h("S"));
+    assert(px > start[0] + 20);
+    assert.equal(requests.length, 0, "transient labels should not trigger typesetting requests");
+    await shot("math-range-live");
+    await page.keyboard.press("Escape");
+    await range.waitFor({state: "hidden"});
+    await wait(240);
+    await moved(h("S"), start, 0, 0);
+    assert.equal((await get()).dsl, base);
+    await h("S").click({button: "right"});
+    await page.getByRole("menuitem", {name: "연결값 조절", exact: true}).click();
+    await page.getByRole("textbox", {name: "경계선 위치", exact: true}).fill("2.71");
+    await wait(310);
+    assert.equal(requests.length, 0);
+    await page.getByRole("dialog", {name: "S 위치 입력"}).getByRole("button", {name: "적용", exact: true}).click();
+    await range.waitFor({state: "hidden"});
+    await wait(300);
+    assert.equal((await get()).dsl, base.replace("@let: R = 2", "@let: R = 2.71"));
+    assert(requests.length > 0, "committing still prefers Upmath");
+  },
+  async mathRangeDrag({page, get, wait, shot, drag}) {
+    await page.goto(boundary);
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const panel = page.getByRole("dialog", {name: "S 위치 입력", exact: true});
+    const s = h("S"),
+      e = h("E");
+    await s.waitFor();
+    const before = (await get()).dsl;
+    const [a, b] = await Promise.all([position(s), position(e)]);
+    await drag(s, 19, 2);
+    await wait(340);
+    await moved(s, a, 19, 0);
+    await moved(e, b, 19, 0);
+    const after = (await get()).dsl;
+    const r = Number(after.match(/@let: R = ([^\n]+)/)?.[1]);
+    assert(r > 2 && r < 3.5 && +r.toFixed(2) === r);
+    assert.equal(after, before.replace("@let: R = 2", "@let: R = " + r));
+    await s.click({button: "right"});
+    await page.getByRole("menuitem", {name: "연결값 조절", exact: true}).click();
+    const input = panel.getByRole("textbox", {name: "경계선 위치", exact: true});
+    const range = panel.getByRole("slider", {name: "경계선 위치 조절", exact: true});
+    assert.equal(await range.getAttribute("min"), "1.25");
+    assert.equal(await range.getAttribute("max"), "3.5");
+    await range.press("End");
+    assert.equal(await input.inputValue(), "3.5");
+    await range.press("ArrowLeft");
+    assert.equal(await input.inputValue(), "3.49");
+    await input.fill("3.51");
+    await panel.getByText(/3\.5 이하/).waitFor();
+    await input.fill("5/2");
+    await wait(410);
+    assert.equal(await range.inputValue(), "2.5");
+    await shot("math-slider-wall");
+    await panel.getByRole("button", {name: "적용", exact: true}).click();
+    await panel.waitFor({state: "hidden"});
+    await wait(305);
+    assert.equal((await get()).dsl, before.replace("@let: R = 2", "@let: R = 2.5"));
+    const [p, q] = await Promise.all([position(s), position(e)]);
+    assert(Math.abs(p[0] - q[0]) < 0.25 && p[0] > a[0] + 10);
+    await drag(e, -13, -3);
+    await wait(280);
+    await moved(s, p, -13, 0);
+    await moved(e, q, -13, 0);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(280);
+    await moved(s, p, 0, 0);
+    await moved(e, q, 0, 0);
+  },
+  async mathRangeEditor({page, get, wait, shot}) {
+    await page.goto("http://figure.test/?math=mathArea");
+    await page.locator(".mc-inspector .mc-primary").click();
+    const modal = page.locator(".ms-dialog");
+    const open = modal.getByRole("button", {name: "직선의 기울기 조절 범위", exact: true});
+    await open.click();
+    const form = modal.getByRole("form", {name: "직선의 기울기 범위 설정", exact: true});
+    const ok = form.getByRole("button", {name: "적용", exact: true});
+    const field = (name) => form.getByRole("textbox", {name, exact: true});
+    await field("최소").fill("0.6");
+    assert(await ok.isDisabled());
+    await field("최소").fill("1/4");
+    await field("최대").fill("1.25");
+    await field("간격").fill("1/20");
+    await shot("math-range-editor");
+    await ok.click();
+    await form.waitFor({state: "hidden"});
+    await wait(290);
+    await open.click();
+    assert.equal(await field("간격").inputValue(), "0.05");
+    await form.getByRole("button", {name: "범위 해제"}).click();
+    await wait(290);
+    await open.click();
+    assert.equal(await form.getByRole("button", {name: "범위 해제"}).count(), 0);
+    await field("최소").fill("0.25");
+    await field("최대").fill("1.25");
+    await field("간격").fill("0.05");
+    await ok.click();
+    await wait(280);
+    await modal.getByRole("button", {name: "적용", exact: true}).click();
+    await modal.waitFor({state: "hidden"});
+    await wait(240);
+    const after = (await get()).dsl;
+    assert.match(after, /# slider slope: 0\.25, 1\.25, 0\.05/);
+    await handles(page.locator(".mc-direct"))("Q").click({button: "right"});
+    await page.getByRole("menuitem", {name: "직선의 기울기만", exact: true}).click();
+    await handles(page.locator(".mc-direct"))("Q").click({button: "right"});
+    await page.getByRole("menuitem", {name: "연결값 조절", exact: true}).click();
+    const control = page.getByRole("slider", {name: "직선의 기울기 조절"});
+    await control.press("ArrowRight");
+    assert.equal(await control.inputValue(), "0.55");
+    await wait(380);
+    await shot("math-slider-parabola");
+    await page.keyboard.press("Escape");
+    await control.waitFor({state: "hidden"});
+    assert.equal((await get()).dsl, after);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(260);
+    assert(!(await get()).dsl.includes("# slider slope"));
+  },
+};

@@ -1,9 +1,61 @@
 import {readSource, type Source} from "./source.js";
 
+export type Slider = {lo: number; hi: number; step: number};
+export type Parameter = {value: number; index: number; title: string; head: string; end: string; slider?: Slider};
+
+// This is editor metadata. The standalone exporter treats it as a comment.
+// Never let a malformed or stale range trap an imported construction.
+const sliderLine = /^\s*#\s*slider\s+([a-zA-Z_]\w*)\s*:\s*(.*?)\s*$/;
+export function sliderError(v: Slider, current: number) {
+  if (![v.lo, v.hi, v.step, v.hi - v.lo].every(Number.isFinite)) return "숫자로 범위와 간격을 입력하세요.";
+  if (v.lo >= v.hi) return "최댓값은 최솟값보다 커야 합니다.";
+  if (current < v.lo || current > v.hi) return "현재 값 " + current + "을 범위에 포함하세요.";
+  if (v.step <= 0 || v.step > v.hi - v.lo || v.lo + v.step === v.lo || v.hi - v.step === v.hi)
+    return "간격은 0보다 크고 범위 이내여야 합니다.";
+}
+export function setSlider(dsl: string, name: string, slider?: Slider) {
+  const s = readSource(dsl),
+    item = inputsOf(s).get(name);
+  if (!item) throw Error("독립 변수를 선택하세요.");
+  if (slider) {
+    const error = sliderError(slider, item.value);
+    if (error) throw Error(error);
+  }
+  const lines = s.lines.filter((line) => line.match(sliderLine)?.[1] !== name);
+  if (slider) {
+    const index = lines.indexOf(s.lines[item.index]);
+    const before = lines[index - 1]?.match(/^\s*#\s*([a-zA-Z_]\w*)\s*:/)?.[1] === name;
+    lines.splice(
+      index - (before ? 1 : 0),
+      0,
+      "# slider " + name + ": " + [slider.lo, slider.hi, slider.step].join(", "),
+    );
+  }
+  return lines.join("\n");
+}
+/** Snap after solving so the finite differences always see a continuous
+ * model. Retain exact numeric entry, including a value between ticks. */
+export function sliderValue(v: number, {lo, hi, step}: Slider) {
+  if (v <= lo) return lo;
+  if (v >= hi) return hi;
+  const snapped = lo + step * Math.round((v - lo) / step);
+  if (Math.abs(hi - v) < Math.abs(snapped - v)) return hi;
+  return Math.max(lo, Math.min(hi, Number(snapped.toPrecision(13))));
+}
+
 /** Expose only independent, numeric @let values. Derived quantities and roots
  * remain attached to their defining expression when a parent is changed. */
 export function inputsOf(s: Source) {
-  const inputs = new Map<string, {value: number; index: number; title: string; head: string; end: string}>();
+  const inputs = new Map<string, Parameter>();
+  const sliders = new Map<string, Slider>();
+  for (const line of s.lines) {
+    const hint = line.match(sliderLine);
+    if (!hint) continue;
+    const fields = hint[2].split(",").map((q) => q.trim());
+    if (fields.length !== 3 || fields.some((f) => !f)) continue;
+    const [lo, hi, step] = fields.map(Number);
+    sliders.set(hint[1], {lo, hi, step});
+  }
   for (const [index, line] of s.lines.entries()) {
     const q = line.match(
       /^(\s*@let\s*:\s*([a-zA-Z_]\w*)\s*=\s*)([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)(\s*(?:#(.*))?)$/,
@@ -14,7 +66,15 @@ export function inputsOf(s: Source) {
     // editor's older inline comments. Never consume an unrelated note.
     const comment = s.lines[index - 1]?.match(/^\s*#\s*([a-zA-Z_]\w*)\s*:\s*(.+)$/);
     const title = q[5]?.trim() || (comment?.[1] === q[2] && comment[2].trim()) || q[2];
-    inputs.set(q[2], {value: +q[3], index, title, head: q[1], end: q[4]});
+    const slider = sliders.get(q[2]);
+    inputs.set(q[2], {
+      value: +q[3],
+      index,
+      title,
+      head: q[1],
+      end: q[4],
+      ...(slider && !sliderError(slider, +q[3]) && {slider}),
+    });
   }
   // A short, unique comment is an author-facing dimension label. Keep
   // longer explanations and duplicate names in the source only.
@@ -35,6 +95,8 @@ export function setInputs(dsl: string, values: Record<string, number>) {
     const q = inputs.get(id);
     if (!q) throw Error("수치로 정한 독립 변수만 바꿀 수 있습니다. " + id);
     if (!Number.isFinite(value)) throw Error("변수에 숫자를 입력하세요. " + id);
+    if (q.slider && (value < q.slider.lo || value > q.slider.hi))
+      throw Error(q.title + "에 " + q.slider.lo + " 이상 " + q.slider.hi + " 이하로 입력하세요.");
     s.lines[q.index] = q.head + value + q.end;
   }
   return s.lines.join("\n");

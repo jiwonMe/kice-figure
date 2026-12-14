@@ -1,4 +1,6 @@
-import { inputsOf, setInputs } from '../../src/math/parameters'
+import { ParameterRange } from './ParameterRange'
+import { labelPt, resizeLabel } from '../../src/math/dials'
+import { inputsOf, setInputs, setSlider } from '../../src/math/parameters'
 import { useRef, useEffect, useState, type ChangeEvent } from 'react'
 import {
   Crosshair,
@@ -331,22 +333,14 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
                 hint="A 또는 $x^2$"
                 save={(v) => edit(() => updateLabel(dsl, id, v))}
               />
-              {raw && (
+              {raw && Number.isFinite(labelPt(s, q)) && (
                 <MathField
-                  name="글자 크기 pt"
-                  value={tidy(
-                    text ? (+(f.fontSize ?? 14) * 9) / 14 : (+((angle ? f : note).labelSize ?? 28) * 9) / 28,
-                  )}
+                  name={text && f.fontSize?.includes('$') ? '기본 크기 pt' : '글자 크기 pt'}
+                  value={labelPt(s, q)}
                   min={2}
                   max={84}
                   step={0.5}
-                  save={(v) =>
-                    text
-                      ? field('fontSize', tidy((+v * 14) / 9))
-                      : angle
-                        ? field('labelSize', tidy((+v * 28) / 9))
-                        : annotate({ labelSize: tidy((+v * 28) / 9) })
-                  }
+                  save={(v) => edit(() => resizeLabel(dsl, q, +v))}
                 />
               )}
             </>
@@ -501,7 +495,7 @@ export function ScenePanel({ draft: d, source }: { draft: MathDraft; source: (i:
   const frame = s.frame ?? d.result?.inspection.frame ?? { x: -5, y: -3.5, width: 10, height: 7 }
   const axes = s.meta.get('axes')
   const fields = splitArguments(axes?.value ?? '').fields
-  const constants = Array.from(inputsOf(s), ([name, q]) => ({ name, title: q.title, value: q.value, i: q.index }))
+  const constants = Array.from(inputsOf(s))
   const edit = (next: () => string, key?: string) => void d.edit(() => ({ dsl: next(), ids }), { merge: key })
   const set = (k: string, v: string | number) => edit(() => setDirective(dsl, k, v), k)
   function toggleAxes(e: ChangeEvent<HTMLInputElement>) {
@@ -527,13 +521,17 @@ export function ScenePanel({ draft: d, source }: { draft: MathDraft; source: (i:
       {constants.length > 0 && (
         <details open={constants.length <= 4}>
           <summary>문제의 변수 · {constants.length}</summary>
-          {constants.map(({ i, name, title, value }) => (
-            <MathField
-              key={i}
-              name={title}
-              value={value}
-              save={(v) => edit(() => setInputs(dsl, { [name]: +v }), 'let' + i)}
-            />
+          {constants.map(([name, item]) => (
+            <ParameterRange key={name} item={item} save={(range) => edit(() => setSlider(dsl, name, range))}>
+              <MathField
+                name={item.title}
+                value={item.value}
+                min={item.slider?.lo}
+                max={item.slider?.hi}
+                step={item.slider?.step}
+                save={(v) => edit(() => setInputs(dsl, { [name]: +v }), 'let' + item.index)}
+              />
+            </ParameterRange>
           ))}
         </details>
       )}

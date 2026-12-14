@@ -1,6 +1,6 @@
 import {moveLight, radialControl} from "./lighting.js";
 import {pointT} from "./motion/path.js";
-import {setInputs} from "./parameters.js";
+import {setInputs, sliderValue} from "./parameters.js";
 import {offsetOrigin, localPoint, divisionAt, distanceAt, cabinetMove, snap, shiftBy} from "./motion/local.js";
 import {labelPt, resizeLabel, lineWidth, pointSize} from "./dials.js";
 import {coordinates, length} from "./coordinates.js";
@@ -181,7 +181,9 @@ export function moveHandle(
     const control = radialControl(s, q);
     if (!control) return dsl;
     const radius = tidy(Math.max(0.001, length(pts[f.center], to) / c.scale));
-    return control.variable ? setInputs(dsl, {[control.variable]: radius}) : setFields(dsl, id, {radius});
+    return control.variable
+      ? setInputs(dsl, {[control.variable]: control.slider ? sliderValue(radius, control.slider) : radius})
+      : setFields(dsl, id, {radius});
   }
   if (part === "angle" && pts[q.positional[1]])
     return setFields(dsl, id, {radius: tidy(clamp(length(pts[q.positional[1]], to) / u, 4, 500))});

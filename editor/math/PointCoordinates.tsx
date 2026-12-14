@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { usePreviewQueue } from './usePreviewQueue'
+import { useMemo, useRef, useState } from 'react'
 import { Check, LocateFixed, LockKeyhole, SlidersHorizontal, X } from 'lucide-react'
 import { PointPanelHeader } from './PointPanelHeader'
 import { Popover } from 'radix-ui'
@@ -10,7 +11,7 @@ import { controlValues, writeControlValues } from '../../src/math/motion/control
 import type { MathDiagramMark, Vec } from '../../src/math/types'
 import type { Declaration, Source } from '../../src/math/source'
 import { ControlField } from './ControlField'
-import { loadMath, type Output } from './math-runtime'
+import { previewMath, type Output } from './math-runtime'
 import { possiblyClipped } from './frame-recovery'
 import './point-coordinates.css'
 
@@ -135,47 +136,39 @@ function CoordinateEntry({
     set()
     apply(dsl)
   }
-  useEffect(() => {
-    if (!target) return
-    let cancelled = false
-    const timer = setTimeout(
-      () => {
-        const task =
-          'dsl' in target ? loadMath({ ...mark, dsl: target.dsl }) : loadMath(mark, false, false, target.request)
-        task
-          .then((next) => {
-            if (cancelled) return
-            const at = next.inspection.points[id]
-            if (!at || !next.inspection.frame) throw Error()
-            const point = coordinates(next.inspection.frame, next.scene).world(at)
-            const exact = 'dsl' in target || reachedTarget(target.goal, point)
-            record({ target, output: next, point, exact })
-            if (next.dsl === mark.dsl) return
-            if (enter.current === target && exact) accept(next.dsl)
-            else preview(next)
-          })
-          .catch((e) => {
-            if (cancelled) return
-            const clipped = 'dsl' in target && possiblyClipped(e)
-            record({
-              target,
-              clipped,
-              error: clipped
-                ? '영역이 닫히는지 확인하거나 여백을 늘려 보세요.'
-                : adjusting
-                  ? '이 값으로는 작도할 수 없습니다. 값을 다시 확인하세요.'
-                  : '이 위치에서는 작도할 수 없습니다. 다른 좌표를 입력하세요.',
-            })
-          })
+  usePreviewQueue(
+    target,
+    preview,
+    (target) => ({
+      start: () => previewMath(mark, 'dsl' in target ? target.dsl : target.request),
+      finish: (next) => {
+        const at = next.inspection.points[id]
+        if (!at || !next.inspection.frame) throw Error()
+        const point = coordinates(next.inspection.frame, next.scene).world(at)
+        const exact = 'dsl' in target || reachedTarget(target.goal, point)
+        record({ target, output: next, point, exact })
+        if (next.dsl === mark.dsl) {
+          preview()
+          return
+        }
+        if (enter.current === target && exact) accept(next.dsl)
+        else preview(next)
       },
-      adjusting ? 100 : 160,
-    )
-    return () => {
-      cancelled = true
-      clearTimeout(timer)
-      preview(undefined)
-    }
-  }, [target, id, mark.width, mark.dsl, preview])
+      fail: (e) => {
+        const clipped = 'dsl' in target && possiblyClipped(e)
+        record({
+          target,
+          clipped,
+          error: clipped
+            ? '영역이 닫히는지 확인하거나 여백을 늘려 보세요.'
+            : adjusting
+              ? '이 값으로는 작도할 수 없습니다. 값을 다시 확인하세요.'
+              : '이 위치에서는 작도할 수 없습니다. 다른 좌표를 입력하세요.',
+        })
+      },
+    }),
+    adjusting ? 0 : 140,
+  )
   return (
     <form
       aria-busy={busy}

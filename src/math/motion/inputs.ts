@@ -1,5 +1,5 @@
 import {parentsOf} from "../edit.js";
-import {inputsOf} from "../parameters.js";
+import {inputsOf, sliderValue} from "../parameters.js";
 import {formatRow, pointKinds, type Source, type Declaration} from "../source.js";
 import {external, localPoint, numeric, offsets, type Local} from "./local.js";
 import type {Constant} from "./constants.js";
@@ -17,6 +17,7 @@ export type Input = {
   value: number;
   lo?: number;
   hi?: number;
+  step?: number;
 };
 export type Drive = {
   name: string;
@@ -62,7 +63,13 @@ function parameters(s: Source) {
       seen.add(name);
       const item = values.get(name);
       if (item)
-        controls.push({owner: "@", field: name, value: item.value, ...(item.title !== name && {title: item.title})});
+        controls.push({
+          owner: "@",
+          field: name,
+          value: item.value,
+          ...item.slider,
+          ...(item.title !== name && {title: item.title}),
+        });
       else refs.get(name)?.forEach(visit);
     };
     for (const part of parts) expressions(part).forEach(visit);
@@ -313,6 +320,17 @@ export function pointMotions(s: Source): Motions {
     }
   }
   return result;
+}
+
+export function snapSliders(inputs: Input[], values: number[]) {
+  if (!inputs.some((q) => q.step)) return values;
+  return values.map((v, i) => {
+    const {lo, hi, step, value} = inputs[i];
+    if (!step || lo == null || hi == null || v === value) return v;
+    const next = sliderValue(v, {lo, hi, step});
+    // Never jump back across a manually entered off-grid value.
+    return Math.abs(v - value) < Math.abs(v - next) ? value : next;
+  });
 }
 
 /** Patch all changes to one row in a single pass, retaining comments,

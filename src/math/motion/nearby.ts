@@ -2,7 +2,7 @@ import {checkSuneungDsl} from "#kicedraw-engine";
 import {setFrame} from "../edit.js";
 import {inputsOf} from "../parameters.js";
 import {readSource, engineInput, type Source} from "../source.js";
-import {inputWriter, keyOf, pointMotions, type Input} from "./inputs.js";
+import {inputWriter, keyOf, pointMotions, snapSliders, type Input} from "./inputs.js";
 
 export type PointAttempt = {ids: string[]; proposed: string};
 
@@ -49,7 +49,13 @@ function transition(s: Source, target: Source, ids: string[]) {
   }
   if (!changes.length) return;
   const write = inputWriter(s, changes);
-  return (ratio: number) => write(changes.map((v, i) => Number((v.value + ratio * delta[i]).toPrecision(12))));
+  return (ratio: number) =>
+    write(
+      snapSliders(
+        changes,
+        changes.map((v, i) => Number((v.value + ratio * delta[i]).toPrecision(12))),
+      ),
+    );
 }
 
 /** A bounded, local search only on release after an invalid edit.
@@ -90,5 +96,10 @@ export function nearbyPointEdit(original: string, attempt: PointAttempt): string
     } else hi = t;
   }
   // Back off slightly from a tangency so both roots stay pickable.
-  if (best) return printable(lo * 0.995) ?? best;
+  if (best) {
+    const backed = printable(lo * 0.995);
+    const start = src.lines.join("\n");
+    if (backed && backed !== start) return backed;
+    if (best !== start) return best;
+  }
 }

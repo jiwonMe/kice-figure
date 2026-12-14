@@ -1,0 +1,97 @@
+.ms-parameter-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 4px;
+}
+.ms-parameter-row .km-field span {
+  max-width: 63%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ms-dialog .ms-parameter-row button {
+  padding: 0;
+  color: #bbb;
+}
+.ms-dialog .ms-parameter-row button[data-active='true'] {
+  background: #0d99ff1e;
+  color: #83cbff;
+}
+.ms-parameter-row svg {
+  width: 15px;
+  height: 15px;
+}
+.ms-range-form {
+  font-size: 11px;
+  padding: 9px 4px 3px;
+  line-height: 1.5;
+}
+.ms-range-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.ms-range-fields label {
+  display: grid;
+  gap: 4px;
+  color: #bbb;
+}
+.ms-range-fields input {
+  font: inherit;
+  padding: 6px;
+  width: 100%;
+  background: #1e1e1e;
+  border: 1px solid #444;
+  outline: none;
+  color: white;
+  border-radius: 5px;
+  user-select: text;
+}
+.ms-range-fields input:focus {
+  border-color: var(--km-blue);
+}
+.ms-range-form [role='status'] {
+  margin: 8px 0;
+  color: #bfbfbf;
+  word-break: keep-all;
+}
+.ms-range-form [data-error='true'] {
+  color: #ffc39a;
+}
+.ms-range-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.ms-dialog .ms-range-actions button {
+  font-size: 11px;
+  min-height: 24px;
+  padding: 3px 6px;
+}
+.ms-dialog .ms-range-actions button:first-child:nth-last-child(3) {
+  margin-right: auto;
+  color: #ddd;
+}
+.mc-position-panel .mc-param-track {
+  padding: 0 3px 4px;
+  color: #bfbfbf;
+}
+.mc-position-panel .mc-param-track div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+.mc-position-panel .mc-param-track input[type='range'] {
+  cursor: ew-resize;
+  accent-color: var(--blue);
+  margin: 1px 0;
+  height: 18px;
+  display: block;
+}
+.mc-position-panel .mc-param-track input:focus-visible {
+  outline: 1px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

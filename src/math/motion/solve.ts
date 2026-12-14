@@ -1,7 +1,7 @@
 import {readSource} from "../source.js";
 import {setFrame} from "../edit.js";
 import type {Frame, MathDiagramMark, Vec} from "../types.js";
-import {choice, inputWriter, keyOf, normalized, pointMotions} from "./inputs.js";
+import {choice, inputWriter, keyOf, normalized, pointMotions, snapSliders} from "./inputs.js";
 import {coupledInputs} from "./coupled.js";
 import {circularTarget} from "./circular-target.js";
 import {measure} from "./measure.js";
@@ -83,7 +83,18 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
             ? inputs.map((v) => (keyOf(v) === request.seed!.key ? request.seed!.value : v.value))
             : undefined,
         );
-  const {values, error, distance} = result;
+  let {values, error, distance} = result;
+  if (at && !request.coordinates) {
+    const snapped = snapSliders(inputs, values);
+    if (snapped !== values) {
+      const point = probe(snapped);
+      if (!point) throw Error("이 간격에서는 해당 위치로 이동할 수 없습니다.");
+      values = snapped;
+      const move = point.map((x, i) => x - at![i]);
+      distance = Math.hypot(...move);
+      error = Math.hypot(...move.map((x, i) => x - (i % 2 ? delta.y : delta.x)));
+    }
+  }
   // A drag may start before the hover probe returns. Only try a different
   // default when the current inputs have no effect in *any* direction.
   // Dragging perpendicular to a valid path must never reshape that path.

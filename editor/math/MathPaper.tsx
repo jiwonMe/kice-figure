@@ -25,7 +25,7 @@ import { PointSelection } from './PointSelection'
 import { GroupMotionPicker } from './GroupMotionPicker'
 import { MotionPicker } from './MotionPicker'
 import { MathInk, MathGizmos, Sketch } from './MathInk'
-import { DiagramError, loadMath, type Output } from './math-runtime'
+import { DiagramError, loadMath, previewMath, type Output } from './math-runtime'
 import { frameOption, nearbyOption, possiblyClipped, type EditOption } from './frame-recovery'
 import './math-paper.css'
 
@@ -182,7 +182,7 @@ export function MathPaper(props: Props) {
     }
     const seq = version.current
     queue.busy = true
-    compute(dsl)
+    previewMath(mark, dsl)
       .then(
         (r) => {
           if (seq === version.current) {
@@ -635,7 +635,7 @@ export function MathPaper(props: Props) {
           </>
         )}
         {direct && displayed && (
-          <rect width={scene.width} height={scene.height} fill="white" fillOpacity={0.94} pointerEvents="none" />
+          <rect width={scene.width} height={scene.height} fill="white" pointerEvents="none" />
         )}
         {(!direct || displayed) && <MathInk scene={visible.scene} />}
         {!initial && tool === 'select' && src.meta.has('axes') && (

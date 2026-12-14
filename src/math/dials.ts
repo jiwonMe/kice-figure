@@ -45,11 +45,18 @@ const variables: Record<string, [string, Bounds]> = {
   seedY: ["음영 Y", both],
 };
 const labelScale = (q: Declaration) => (q.kind === "Text" ? 14 : 28);
+/** A response curve can shrink a label as an area gets narrower.
+ * Its leading coefficient is the base size. Do not overwrite a formula
+ * if the author did not expose an editable coefficient. */
+function scaledFont(q: Declaration) {
+  if (q.kind !== "Text") return;
+  return q.fields.fontSize?.match(/^\$\{\s*(\d+(?:\.\d+)?)\s*\*\s*([A-Za-z_]\w*)\s*\}$/);
+}
 export function labelPt(s: Source, q: Declaration) {
   const base = labelScale(q);
   const value =
     q.kind === "Text"
-      ? q.fields.fontSize
+      ? (scaledFont(q)?.[1] ?? q.fields.fontSize)
       : q.kind === "AngleAnnotation"
         ? q.fields.labelSize
         : s.notes.get(q.id)?.fields.labelSize;
@@ -57,7 +64,12 @@ export function labelPt(s: Source, q: Declaration) {
 }
 export function resizeLabel(dsl: string, q: Declaration, pt: number) {
   const value = tidy((labelScale(q) * pt) / 9);
-  if (q.kind === "Text") return setFields(dsl, q.id, {fontSize: value});
+  if (q.kind === "Text") {
+    const scale = scaledFont(q);
+    if (scale) return setFields(dsl, q.id, {fontSize: "$" + "{" + value + "*" + scale[2] + "}"});
+    if (q.fields.fontSize !== undefined && !Number.isFinite(+q.fields.fontSize)) return dsl;
+    return setFields(dsl, q.id, {fontSize: value});
+  }
   if (q.kind === "AngleAnnotation") return setFields(dsl, q.id, {labelSize: value});
   return setAnnotation(dsl, q.id, {labelSize: value});
 }
@@ -209,7 +221,7 @@ export function dialsFor(dsl: string, ids: string[]) {
     add(
       "변수 " + name,
       p.value,
-      [-1e9, 1e9, Math.min(1, Math.max(1e-5, step))],
+      p.slider ? [p.slider.lo, p.slider.hi, p.slider.step] : [-1e9, 1e9, Math.min(1, Math.max(1e-5, step))],
       (v) => setInputs(dsl, {[name]: tidy(v)}),
       p.title,
     );

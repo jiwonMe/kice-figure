@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { usePreviewQueue } from './usePreviewQueue'
+import { useState } from 'react'
 import type { Edit } from '../../src/math/edit'
 import type { MathDiagramMark } from '../../src/math/types'
-import { loadMath, type Output } from './math-runtime'
+import { loadMath, previewMath, type Output } from './math-runtime'
 import { possiblyClipped } from './frame-recovery'
 
 type Trial = { edit: Edit; draft?: Edit; problem?: string; clipped?: boolean }
@@ -20,34 +21,23 @@ export function useMathProposal(
   const trialNow = trial?.edit === edit ? trial : undefined
   const pending = !!edit && !same && !trialNow
   const next = same || trialNow?.clipped ? edit : trialNow?.draft
-  useEffect(() => {
-    if (!edit || same) return
-    let disposed = false
-    const timer = setTimeout(() => {
-      // Keep existing exam labels exactly in place. Only the new point's
-      // annotation is eligible for automatic collision adjustment.
-      loadMath({ ...mark, dsl: edit.dsl }, false, arrange ? edit.ids : false)
-        .then((result) => {
-          if (disposed) return
-          record({ edit, draft: { dsl: result.dsl, ids: edit.ids } })
-          preview(result)
-        })
-        .catch((err) => {
-          if (disposed) return
-          const clipped = possiblyClipped(err)
-          record({
-            edit,
-            clipped,
-            problem: clipped ? '도판 여백을 늘려 작도를 확인할 수 있습니다.' : message,
-          })
-        })
-    }, 100)
-    return () => {
-      disposed = true
-      clearTimeout(timer)
-      preview()
-    }
-  }, [edit, mark.width, arrange, message, preview, same])
+  usePreviewQueue(
+    same ? undefined : edit,
+    preview,
+    (edit) => ({
+      // Only a new annotation is eligible for automatic collision adjustment.
+      start: () => (arrange ? loadMath({ ...mark, dsl: edit.dsl }, false, edit.ids) : previewMath(mark, edit.dsl)),
+      finish: (result) => {
+        record({ edit, draft: { dsl: result.dsl, ids: edit.ids } })
+        preview(result)
+      },
+      fail: (err) => {
+        const clipped = arrange && possiblyClipped(err)
+        record({ edit, clipped, problem: clipped ? '도판 여백을 늘려 작도를 확인할 수 있습니다.' : message })
+      },
+    }),
+    arrange ? 100 : 0,
+  )
 
   return { same, next, pending, error: trialNow?.problem, clipped: trialNow?.clipped }
 }

@@ -53,7 +53,7 @@ export function controlValues(source: Source, id: string, drive: Drive): Control
   }
   return fields.map((input): ControlValue => {
     const {owner, field, value, title, peer} = input;
-    if (owner === "@") return {input, name: title ?? field, value, step: 0.01};
+    if (owner === "@") return {input, name: title ?? field, value, step: input.step ?? 0.01};
     const q = source.byId.get(owner);
     const prefix = owner === id ? "" : owner + " ";
     const name = prefix + (titles[field] ?? field);

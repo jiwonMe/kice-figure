@@ -18,6 +18,7 @@ let serial = 0
 const cache = new Map<string, Output>()
 const requests = new Map<string, Promise<Output>>()
 type Job = {
+  transient: boolean
   timer: ReturnType<typeof setTimeout>
   reject: (e: Error) => void
   resolve: (data: Output) => void
@@ -65,6 +66,12 @@ function build() {
     if ('error' in data) job.reject(new DiagramError(data.error, data.issues, data.proposed))
     else {
       const value = data.value
+      // A transient drawing may have used a local substitute for one
+      // dynamic label. The print cache must only contain committed loads.
+      if (job.transient) {
+        job.resolve(value)
+        return
+      }
       const signatureKey = signature({ width: value.scene.width, dsl: value.dsl })
       cache.delete(signatureKey)
       cache.set(signatureKey, value)
@@ -86,19 +93,29 @@ function build() {
 export function peekMath(m: MathDiagramMark) {
   return cache.get(signature(m))
 }
+/** Cursor previews can reuse installed Upmath formulas. Only a committed
+ * edit should fetch a new formula or enter the printable scene cache. */
+export function previewMath(m: MathDiagramMark, change: string | MotionRequest) {
+  return typeof change === 'string'
+    ? loadMath({ ...m, dsl: change }, false, false, undefined, true)
+    : loadMath(m, false, false, change, true)
+}
 export function loadMath(
   m: MathDiagramMark,
   refresh = false,
   arrange: Request['arrange'] = false,
   edit?: MotionRequest | Request['nearby'],
+  transient = false,
 ) {
   const nearby = edit && 'proposed' in edit ? edit : undefined
   const motion = edit && 'delta' in edit ? edit : undefined
-  const key = (edit ? JSON.stringify(edit) : arrange ? 'fit:' + JSON.stringify(arrange) + ':' : '') + signature(m)
-  const loaded = cache.get(key)
+  const requestKey =
+    (edit ? JSON.stringify(edit) : arrange ? 'fit:' + JSON.stringify(arrange) + ':' : '') + signature(m)
+  const key = transient ? 'preview:' + requestKey : requestKey
+  const loaded = cache.get(requestKey)
   if (loaded && !refresh) {
-    cache.delete(key)
-    cache.set(key, loaded)
+    cache.delete(requestKey)
+    cache.set(requestKey, loaded)
     return Promise.resolve(loaded)
   }
   const active = requests.get(key)
@@ -107,8 +124,9 @@ export function loadMath(
     worker ??= build()
     const id = ++serial
     const send = (local: boolean) =>
-      worker?.postMessage({ id, mark: m, local, arrange, motion, nearby } satisfies Request)
+      worker?.postMessage({ id, mark: m, local, arrange, motion, nearby, transient } satisfies Request)
     const job: Job = {
+      transient,
       resolve,
       reject,
       timer: setTimeout(() => {
