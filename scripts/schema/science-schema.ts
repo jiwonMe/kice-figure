@@ -15,6 +15,7 @@ import {numberLine} from "./charts/number-line-schema.js";
 import {columnChart} from "./charts/column-schema.js";
 import {inclineTrack} from "./physics/mechanics/incline-schema.js";
 import {drawingGuide} from "./drawing/guide-schema.js";
+import {gridMap} from "./maps/grid-schema.js";
 import {isolineMap} from "./earth/isoline-schema.js";
 import {windField} from "./earth/wind-schema.js";
 import {glassware} from "./apparatus/glass-schema.js";
@@ -123,6 +124,7 @@ export const scienceDefinitions = {
   sedimentSurface,
   inclineTrack,
   drawingGuide,
+  gridMap,
   isolineMap,
   windField,
   glassware,

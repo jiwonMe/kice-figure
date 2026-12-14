@@ -4,6 +4,7 @@ import {isKitPreset,makeKit,type KitPreset} from '../src/probability/presets'
 import {isMathAsset,placeMathAsset,type MathAsset} from '../src/math/library'
 import {isMathPreset,mathMark,mathPresets,type MathPreset} from '../src/math/presets'
 import {switchGrid} from '../src/maps/coordinate-grid'
+import {makeGridMap} from '../src/maps/grid/presets'
 import {makeIsoline} from '../src/earth/isoline/presets'
 import {makeSedimentSurface} from '../src/earth/sediment-surface-edit'
 import {makeSedimentBlock} from '../src/earth/sediment-block-edit'
@@ -73,6 +74,7 @@ export type ObjectKind =
   | 'terrainMap'
   | 'pressureMap'
   | 'studyAreas'
+  | 'emptyGridMap'
   | 'emptyField'
   | 'crackSample'
   | 'rippleSample'
@@ -474,6 +476,8 @@ export function createObject(
       return makeExamDialogue(cx,cy,unit)
     case 'radarChart':
       return makeRadar(cx,cy,unit)
+    case 'gridMap': case 'emptyGridMap':
+      return makeGridMap(cx,cy,unit,kind==='emptyGridMap')
     case 'studyAreas': case 'emptyField': case 'terrainMap': case 'pressureMap': case 'isolineMap':
       return makeIsoline(cx,cy,unit,kind)
     case 'sedimentBlock':

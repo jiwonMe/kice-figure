@@ -1,3 +1,4 @@
+import {gridLayout} from "../maps/grid/layout.js";
 import {fieldLayout} from "../earth/isoline/layout.js";
 import {kitLayout} from "../probability/layout.js";
 import {noteGrips} from "../illustration/bitmap-edit.js";
@@ -60,6 +61,17 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       }
       if (vertical) point(vertical.tip, "수직선 끝");
       if (arc) point(arc.mid, "원호 중점");
+      break;
+    }
+    case "gridMap": {
+      const g=gridLayout(m);
+      for (const {x,panel} of g.panels) {
+        box({x:x+g.X.size/2,y:g.height/2},g.X.size/2,g.height/2,true);
+        for(const q of [...(m.targets??[]),...(panel.dots??[])]){
+          const a=g.at(q);
+          point({x:x+a.x,y:a.y},m.targets?.includes(q)?"공통 기준점":"분포점");
+        }
+      }
       break;
     }
     case "isolineMap": {

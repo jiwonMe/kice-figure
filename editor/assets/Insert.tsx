@@ -290,6 +290,8 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   readingPassage: ['설명문', Pilcrow, '지문 문단 글상자 제시문 첫 줄 들여쓰기 읽기 자료 밑줄 답란 발췌문 readingPassage'],
   examDialogue: ['대화문', MessagesSquare, '대화 글상자 토론 발언 갑 을 병 교사 학생 말풍선 보기 지문 수험 자료 지도 감싸기 examDialogue'],
   radarChart: ['방사형 그래프', Radar, '레이더 그래프 삼각형 그래프 마름모 다각형 거미줄 기온 강수량 구성 지표 비교 radar radarChart'],
+  gridMap: ['격자 지도 비교', Grid3X3, '지리 정보 시스템 GIS 한국지리 지도 중첩 토지 이용 등고선 경사도 입지 분석 후보지 분포도 기준점 gridMap'],
+  emptyGridMap: ['빈 격자 지도', Grid2x2, '빈 지도 칸 구역 사선 음영 분포도 관측점 토지 이용 한국지리 GIS emptyGridMap gridMap'],
   isolineMap: ['등치선 지도', Waves, '등온선 등고선 표면 수온 지점 중력 이상 관측값 관측점 지구과학 지리 isolineMap'],
   terrainMap: ['등고선과 함몰지', Mountain, '지형도 지도 지구과학 한국지리 등고선 고도 산봉우리 능선 골짜기 축척 방위 지점 등치선 terrainMap isolineMap'],
   pressureMap: ['저기압 등압선', Wind, '지도 일기도 기압 분포 저기압 hPa 지점 등치선 pressureMap isolineMap'],

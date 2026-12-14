@@ -26,6 +26,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
   bitmapPlate: [18, 1.2, lengths("size offset halo")],
   drawingGuide: [18, 1.1, lengths(guides)],
   contourDrawing: [23, 1.1, lengths("spacing size phase length dashOffset")],
+  gridMap: [20, 1, lengths("cellWidth cellHeight titleSize titleGap unitSize keySize keyX keyGap legendGap dotRadius targetRadius hatchSpacing gridWidth offset length spacing")],
   isolineMap: [20, 1.25, lengths("frameWidth spacing length paddingX rx ry hatchLength hatchSpacing")],
   sedimentSurface: [20, 1.15, lengths("size spacing phase rim")],
   sedimentBlock: [21, 1.28, lengths("depth rise spacing offset run relief rowGap size")],
@@ -130,7 +131,7 @@ function mode(m: RecordNode): SizeMode | undefined {
 // tangent vectors in data units, stop colours and normalized anchors unchanged.
 function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
   const [font, pen, extra] = units[m.type];
-  if(m.type !== "probabilityKit")m.fontSize ??= font;
+  if(m.type !== "probabilityKit" && m.type !== "gridMap")m.fontSize ??= font;
   if (pen != null) m.strokeWidth ??= pen;
   if (m.type === "fraction") m.padding ??= 1;
   if (m.type === "signalPlot") {
@@ -143,6 +144,7 @@ function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
   function visit(object: RecordNode, branch: string) {
     const data = (m.type === "bubbleChart" && branch === "points") || (m.type === "signalPlot" && branch === "series") || (m.type === "bitmapPlate" && branch === "notes");
     for (const [key, value] of Object.entries(object)) {
+      if (m.type === "gridMap" && branch === "panels" && (key === "knots" || key === "values" || key === "fills")) continue;
       if (m.type === "isolineMap" && branch === "grid" && key === "values") continue;
       if (key === "colorStops" || (m.type==="sedimentSurface" && key==="sites")) continue;
       if (key === "pattern" && value && typeof value === "object") {

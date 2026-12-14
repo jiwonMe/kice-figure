@@ -15,7 +15,7 @@ import {
 import {contour} from "../drawing/curve-schema.js";
 const nonnegative = {...number, minimum: 0};
 const text = {type: "string"};
-const line = object(
+export const contourLine = object(
   {
     id,
     value: text,
@@ -155,7 +155,7 @@ export const isolineMap = object(
       },
       ["values", "step"],
     ),
-    lines: list(line),
+    lines: list(contourLine),
     stations: list(station),
     areas: list(area),
     north,

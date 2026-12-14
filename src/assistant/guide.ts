@@ -320,6 +320,8 @@ export function operationGuide(o: GuideOptions) {
       ". Each supplies a measured elevation grid, contour lines and calibrated scale without exam lettering. Keep the generated lines and grid. Use set.areas or set.stations for comparison symbols. Use base only to copy the whole exam layout.");
   }
   if (o.geography) add(o.geography.hint);
+  if(o.presets.some(k=>k==="gridMap"||k==="emptyGridMap") || /격자\s*(지도|중첩)|입지\s*후보지|평균\s*경사도|침엽수\s*비율/.test(o.task))
+    add('Use gridMap for GIS comparisons. One mark holds all panels. Example {"type":"gridMap","x":60,"y":64,"columns":2,"rows":2,"cellWidth":50,"panels":[{"title":"고도","values":[[15,20],[20,25]]},{"title":"토지 이용","fills":[["","gray"],["hatch",""]],"dots":[{"c":0.5,"r":1.5}]}],"targets":[{"c":1,"r":1}],"scale":{"text":"1 km"}}. Row-major values (strings or numbers), fills ("",light,gray,black,hatch,lines,cross). dots and shared targets are in cells from top left. road:{axis:"x",at:1} after first column. panel.contours = isolineMap lines with knots x,y in CELLS. No width or height on a gridMap.');
   if(o.presets.some(k=>["isolineMap","terrainMap","pressureMap","emptyField"].includes(k)) || /등(치|고|압|온)선|중력\s*이상|함몰지/.test(o.task))
     add('Use native isolineMap for contours. Local x,y from frame top left. lines need unique id and ≥2 knots {x,y}, value is a STRING including sign/unit, labels are arc fractions 0..1 ([] hides). Use closed:true for rings, hachures:{length:5,spacing:10} for depressions. stations need id, position:{line:"L1",at:0.4} (existing id) or {x,y}, label:{text:"A",dx:0,dy:-16}. Keep stations attached when reshaping. If replacing all lines also replace or clear stale stations.');
   if(o.presets.includes("studyAreas")||/비교\s*구역|점선.*타원/.test(o.task))
