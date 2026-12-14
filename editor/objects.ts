@@ -11,6 +11,7 @@ import {makeTrajectory} from '../src/physics/mechanics/trajectory-edit'
 import {makeNumberLine} from '../src/charts/number-line-edit'
 import {makeColumn} from '../src/charts/column-edit'
 import {isPiece,makePiece,type Piece} from '../src/apparatus/piece-compose'
+import {decisionFlow,decisionKey} from '../src/diagrams/decision'
 import {makeFlow,makeFlowCycle,makeDivision} from '../src/diagrams/flow-edit'
 import {makeLattice} from '../src/chemistry/lattice-presets'
 import {makeTetra} from '../src/earth/tetra-edit'
@@ -58,6 +59,8 @@ export type ObjectKind =
   | 'scatter'
   | 'divisionTree'
   | 'mapLegend'
+  | 'decisionFlow'
+  | 'decisionKey'
   | 'flowCycle'
   | 'quadrantPlot'
   | 'stepPlot'
@@ -367,6 +370,8 @@ export function createObject(
       return makeClade(cx,cy,unit)
     case 'divisionTree':return makeDivision(cx,cy,unit)
     case 'mapLegend':return makeMapLegend(cx,cy,unit)
+    case 'decisionFlow':return decisionFlow(cx,cy,unit)
+    case 'decisionKey':return decisionKey(cx,cy,unit)
     case 'flowCycle':return makeFlowCycle(cx,cy,unit)
     case 'flowDiagram':
       return makeFlow(cx,cy,unit)

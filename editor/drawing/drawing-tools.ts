@@ -21,6 +21,7 @@ import {
   Diamond,
   RectangleHorizontal,
   Workflow,
+  ScrollText,
   CaseSensitive,
   Hexagon,
   MoveRight,
@@ -169,6 +170,7 @@ export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
   flowDecision: ['판단 마름모', Diamond, '⇧F', '도형을 그린 뒤 연결점을 끌어 조건에 따른 경로를 만드세요.'],
   flowOval: ['순서도 타원', Circle, '', '원하는 위치에 놓고 안쪽 글자를 입력하세요.'],
   flowStart: ['시작과 끝', RectangleHorizontal, '', '도형을 그린 뒤 연결점을 끌어 다음 단계를 추가하세요.'],
+  flowDocument: ['결론 문서', ScrollText, '', '결론을 놓고 아래쪽 물결 손잡이를 끌어 깊이를 바꾸세요.'],
   flowText: ['글자 연결점', CaseSensitive, '', '테두리 없는 글자를 놓고 화살표로 연결하세요.'],
   wire: ['도선 그리기', Cable, 'W', '클릭으로 연결 · 우클릭으로 회로 소자 추가'],
 }
@@ -198,7 +200,7 @@ export const families: { name: string; tools: Tool[] }[] = [
     tools: ['plotAxes', 'plotColumns', 'tableGrid', 'plotPlane', 'plotFrame', 'ruler', 'powerRuler'],
   },
   { name: '과학 도판', tools: ['slope', 'motionArc', 'roundArc', 'swing', 'strataBox'] },
-  { name: '순서도', tools: ['flowBox', 'flowDecision', 'flowOval', 'flowStart', 'flowText'] },
+  { name: '순서도', tools: ['flowBox', 'flowDecision', 'flowOval', 'flowStart', 'flowText', 'flowDocument'] },
   { name: '회로', tools: ['wire'] },
 ]
 export const toolKey = (e: KeyboardEvent) => {

@@ -211,6 +211,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'flowPort':
     case 'flowLine':
     case 'flowDock':
+    case 'flowWave':
     case 'flowBend':
     case 'flowEdge':return <FlowGrip {...{shape,z}}/>
     case 'cellVector':
@@ -692,6 +693,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'flowLine':return shape.pair?label+' · 나란한 선의 간격 조절':shape.radius?label+' · 순환 경로 반지름':label+' · 선택해 연결 변경 · 끌어 휘기'
     case 'flowPort':return label+' · 클릭해 추가 · 끌어 연결 · Shift로 꺾기'
     case 'flowDock':return label+' · 다른 도형이나 변으로 끌어 연결'
+    case 'flowWave':return label+' · 위아래로 조절 · Shift로 5%씩'
     case 'flowBend':return label+' · 선을 따라 꺾이는 위치 조절'
     case 'flowEdge':return label+' · Shift로 비율 고정'
     case 'cellVector':return label+' · Shift로 방향 고정'
@@ -974,6 +976,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'flowLine':return s.pair?'간격 '+formatSize(s.pair):s.radius?'R '+formatSize(s.radius):'길이 '+formatSize(s.length)
     case 'flowPort':return '놓을 도형을 선택하세요'
     case 'flowDock':return s.name
+    case 'flowWave':return Math.round(s.depth*1000)/10+'%'
     case 'flowBend':return formatSize(s.value)
     case 'flowEdge':return formatSize(s.value)
     case 'cellVector':return s.axis+'  '+formatSize(s.length)+'   '+degree(-s.angle)

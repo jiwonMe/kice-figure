@@ -1,7 +1,7 @@
 import type {DiagramPoint, DiagramAnnotation} from "../graphics/diagram-types.js";
 import type {OffsetLabel} from "../graphics/diagram-label.js";
 
-export type FlowShape = "box" | "pill" | "ellipse" | "diamond" | "text" | "sperm";
+export type FlowShape = "box" | "pill" | "ellipse" | "diamond" | "text" | "document" | "sperm";
 export type FlowSide = "left" | "right" | "top" | "bottom";
 export type FlowRoute =
   | "straight"
@@ -30,6 +30,8 @@ export interface FlowNode extends DiagramPoint {
   /** For a ring member x and y are offsets from this point on the circle. */
   angle?: number;
   corner?: number;
+  /** Amplitude as a fraction of the full document height. */
+  waveDepth?: number;
   /** Relative tip of the tail, measured from the cell centre. */
   tail?: DiagramPoint;
   fill?: string;

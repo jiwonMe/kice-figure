@@ -185,6 +185,8 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   sarcomere: ['근육 원섬유', AlignHorizontalSpaceBetween, '근육 필라멘트 원섬유 마디 sarcomere'],
   cladogram: ['계통수', GitFork, '분지 분류 생명과학 cladogram'],
   divisionTree: ['세포 분열도', GitFork, '자손 분열 가지 분기 세포 flowDiagram'],
+  decisionFlow: ['판단 순서도', GitFork, '윤리 사상가 입장 분기 질문 판단 예 아니요 마름모 문서 결론 decisionFlow flowDiagram'],
+  decisionKey: ['판단 범례', ListTree, '윤리 순서도 범례 설명 조건 예 아니요 결론 사상가의 입장 decisionKey symbolLegend'],
   flowCycle: ['순환 경로', RefreshCw, '원형 반응 순환 과정 고리 cycle flowDiagram'],
   flowDiagram: ['순서도와 분기', Workflow, '화살표 연결망 분류 판별 예 아니요 마름모 순환 전환 flowDiagram'],
   crystalCell: [

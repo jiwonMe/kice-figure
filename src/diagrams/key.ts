@@ -1,3 +1,4 @@
+import {documentShape} from "./document-shape.js";
 import {inkPattern} from "../graphics/diagram-pattern.js";
 import {rippleGeometry} from "../drawing/ripple.js";
 import {DiagramPainter} from "../graphics/diagram.js";
@@ -11,6 +12,10 @@ export function symbolLegend(m: SymbolLegendMark) {
   const {rows, indent, separator, separatorAt, leading, box, title, fs} = keyLayout(m);
   if (m.frame)
     p.rect(box.x, box.y, box.width, box.height, m.frame.strokeWidth ?? m.strokeWidth ?? 1, m.frame.fill ?? "white");
+  if (title && m.frame?.titleOnBorder) {
+    const h = (m.frame.strokeWidth ?? m.strokeWidth ?? 1) + 0.4;
+    p.rect(title.x - title.width / 2, title.y - h / 2, title.width, h, 0, m.frame.fill ?? "white");
+  }
   if (title && m.title) p.text(title.x, title.y, m.title, {fontSize: fs}, m, "title");
   for (const {entry: e, x, y, lines, symbol, symbolHeight, size, mathSize, prefixWidth} of rows) {
     const r = symbol / 2,
@@ -18,6 +23,29 @@ export function symbolLegend(m: SymbolLegendMark) {
     const at = (u: number, v: number) => ({x: x + u * r, y: y + v * r});
     const path = (d: string) => p.path(d, sw, e.fill, e.stroke ?? "black", undefined, e.dash);
     switch (e.symbol) {
+      case "letters":
+        p.text(x, y, e.letters ?? "A∼F", {fontSize: mathSize, fill: e.stroke}, e, "letters");
+        break;
+      case "document":
+        path(documentShape(x, y, symbol, symbolHeight).d);
+        break;
+      case "choiceArrows": {
+        const dy = symbolHeight * 0.26;
+        for (const sign of [-1, 1]) {
+          const v = y + sign * dy;
+          p.arrow(
+            {x: x - r, y: v},
+            {x: x + r, y: v},
+            sw,
+            r * 0.52,
+            symbolHeight * 0.36,
+            false,
+            e.stroke,
+            sign < 0 ? undefined : (e.dash ?? [size * 0.3, size * 0.15]),
+          );
+        }
+        break;
+      }
       case "sequence": {
         const radius = symbolHeight / 2;
         for (const k of ["firstBadge", "lastBadge"] as const) {
@@ -67,7 +95,7 @@ export function symbolLegend(m: SymbolLegendMark) {
         path(polygon(at(0, -1), at(1, 1), at(-1, 1)));
         break;
       case "diamond":
-        path(polygon(at(0, -1), at(1, 0), at(0, 1), at(-1, 0)));
+        path(polygon({x, y: y - symbolHeight / 2}, at(1, 0), {x, y: y + symbolHeight / 2}, at(-1, 0)));
         break;
       case "wave":
         path(rippleGeometry(at(-1, 0), at(1, 0), 0, 0, {cycles: 3, amplitude: r * 0.128}).path);

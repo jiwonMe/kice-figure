@@ -6,13 +6,14 @@ import {nextId} from "../science-edit.js";
 import {shapeDraft} from "../drawing/shape-transform.js";
 
 export type NodeShape = Exclude<FlowShape, "sperm">;
-export type FlowTool = "flowBox" | "flowDecision" | "flowOval" | "flowStart" | "flowText";
+export type FlowTool = "flowBox" | "flowDecision" | "flowOval" | "flowStart" | "flowText" | "flowDocument";
 const shapes: Record<FlowTool, NodeShape> = {
   flowBox: "box",
   flowDecision: "diamond",
   flowOval: "ellipse",
   flowStart: "pill",
   flowText: "text",
+  flowDocument: "document",
 };
 export const flowTool = (t: string): t is FlowTool => Object.hasOwn(shapes, t);
 const fix = (v: number) => Math.round(v * 1000) / 1000;
@@ -24,6 +25,7 @@ function freshNode(shape: NodeShape, fs: number): FlowNode {
       ellipse: [3.2, 3.2, "A"],
       pill: [5.2, 2.3, "시작"],
       text: [4.5, 1.5, "텍스트"],
+      document: [6, 2.6, "결론"],
     } satisfies Record<NodeShape, [number, number, string]>
   )[shape];
   return {id: "N1", shape, x: 0, y: 0, width: fix(w * fs), height: fix(h * fs), label: {text}};

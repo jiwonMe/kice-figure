@@ -1548,6 +1548,76 @@ export default {
     assert.equal(all[1].links.length, 0);
     await shot("flow-pasted");
   },
+  async decisionAuthoring({page, wait, get, h, drag, tap, shot}) {
+    const board = await page.locator(".board").boundingBox();
+    const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    const body = (id) => h(id + " 도형 이동", ".part-outline");
+    await page.keyboard.press("Shift+f");
+    await page.mouse.click(board.x + board.width * 0.3, board.y + board.height * 0.27);
+    await edit.fill("A");
+    await edit.press("Enter");
+    await wait(220);
+    const button = page.getByRole("button", {name: "결론 연결"});
+    await button.click();
+    await wait(220);
+    const m = await get();
+    assert.deepEqual(
+      m.nodes.map((n) => n.shape),
+      ["diamond", "document", "document"],
+    );
+    assert.deepEqual(
+      m.links.map((e) => e.label.text),
+      ["예", "아니요"],
+    );
+    assert.equal(m.links[1].route, "xFirst");
+    assert(m.links[1].dash);
+    await button.waitFor({state: "hidden"});
+    await tap(body("N3"));
+    const crest = h("N3 물결 깊이");
+    await page.keyboard.down("Shift");
+    await drag(crest, 0, -9);
+    await page.keyboard.up("Shift");
+    let depth = (await get()).nodes[2].waveDepth;
+    assert(depth > 0.15 && depth <= 0.4 && Number.isInteger(depth * 20), String(depth));
+    const b = await body("N3").boundingBox();
+    await page.mouse.dblclick(b.x + b.width * 0.5, b.y + b.height * (0.5 - depth));
+    await edit.fill("새 결론");
+    await edit.press("Enter");
+    await wait(240);
+    assert.equal((await get()).nodes[2].label.text, "새 결론");
+    await shot("decision-documents");
+    await page.keyboard.press("Control+z");
+    await wait(200);
+    assert.equal((await get()).nodes[2].label.text, "을의 입장");
+    await page.keyboard.press("Control+z");
+    await wait(200);
+    assert.deepEqual(await get(), m);
+    await page.keyboard.press("Control+z");
+    await wait(220);
+    assert.equal((await get()).nodes.length, 1);
+    const src = await body("N1").boundingBox();
+    await page.mouse.click(src.x + src.width * 0.22, src.y + src.height * 0.5, {button: "right"});
+    await page.getByRole("menuitem", {name: /다음 판단 연결/}).click();
+    await wait(220);
+    assert.deepEqual(
+      (await get()).nodes.map((n) => n.shape),
+      ["diamond", "diamond", "diamond"],
+    );
+    await shot("decision-next");
+  },
+  async decisionKey({page, wait, insert, get, h, drag, tap, shot}) {
+    await insert("decisionKey");
+    const m = await get();
+    assert(m.frame.titleOnBorder);
+    assert.deepEqual(
+      m.entries.map((e) => e.symbol),
+      ["swatch", "diamond", "choiceArrows", "document"],
+    );
+    await tap(h("result 범례 이동", ".part-outline"));
+    await drag(h("result 견본 높이"), 0, 5);
+    assert((await get()).entries[3].height > m.entries[3].height);
+    await shot("decision-key");
+  },
   async flowNew({page, wait, shot, h, get, drag, json, tap}) {
     const b = await page.locator(".board").boundingBox();
     const edit = page.getByRole("textbox", {name: "라벨 편집"});

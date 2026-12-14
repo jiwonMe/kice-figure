@@ -76,7 +76,11 @@ export function fitFlowNode(n: FlowNode, fs: number) {
     h = height + 2 * Math.abs(n.label.dy ?? 0);
   const factor = n.shape === "diamond" ? 1.76 : n.shape === "ellipse" ? 1.34 : 1;
   const xPad = n.shape === "pill" ? h * 0.91 : fs * 0.94;
-  return {...n, width: Math.ceil((w + xPad) * factor), height: Math.ceil((h + fs * 0.44) * factor)};
+  return {
+    ...n,
+    width: Math.ceil((w + xPad) * factor),
+    height: Math.ceil(((h + fs * 0.44) * factor) / (n.shape === "document" ? 1 - 2 * (n.waveDepth ?? 0.145) : 1)),
+  };
 }
 
 export function appendFlowLink(
@@ -133,6 +137,11 @@ export function addFlowNode(
           height: fs * (other ? 3.6 : circle ? 2.6 : 1.86),
           label: {text: other ? "조건?" : id},
         };
+  if (shape === "document") {
+    q.width = fs * 6;
+    q.height = fs * 2.6;
+    q.label = {text: "결론"};
+  }
   if (shape === "sperm") {
     q.width = fs * 0.42;
     q.height = fs * 0.72;

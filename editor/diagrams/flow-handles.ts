@@ -183,7 +183,13 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         horizontal = sideAxis(side) === 'x'
       const k = horizontal ? 'width' : 'height',
         other = horizontal ? 'height' : 'width'
-      const span = q.shape === 'diamond' || q.shape === 'ellipse' ? 0 : n[other] - 2 * q.r
+      const waveBottom = q.paper && side === 'bottom'
+      const span =
+        q.paper && horizontal
+          ? n.height - 2 * q.paper.amplitude
+          : waveBottom || q.shape === 'diamond' || q.shape === 'ellipse'
+            ? 0
+            : n[other] - 2 * q.r
       const id = n.id + ' ' + sideNames[side]
       pins.push({
         ...pt,
@@ -193,7 +199,10 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         cursor: horizontal ? 'ew-resize' : 'ns-resize',
         visual: { kind: 'flowEdge', value: n[k], angle: angle(side), span },
         drag: (dx, dy, uniform) => {
-          const value = Math.max(0.5, round(n[k] + s * 2 * (horizontal ? dx : dy)))
+          const value = Math.max(
+            0.5,
+            round(n[k] + s * 2 * (horizontal ? dx : waveBottom ? dy / (1 - 2 * (n.waveDepth ?? 0.145)) : dy)),
+          )
           if (uniform)
             return [
               [[...p, k], value],
@@ -213,6 +222,23 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
           linkDrop: drop(pt, q, side),
           visual: { kind: 'flowPort', angle: angle(side) },
         })
+    }
+    if (q.paper) {
+      const depth = n.waveDepth ?? 0.145
+      pins.push({
+        ...q.paper.crest,
+        focus,
+        showFor,
+        label: n.id + ' 물결 깊이',
+        cursor: 'ns-resize',
+        visual: { kind: 'flowWave', depth },
+        drag: (_, dy, lock) => {
+          const value = depth - dy / (2 * n.height)
+          return [
+            [[...p, 'waveDepth'], Math.max(0, Math.min(0.4, lock ? Math.round(value * 20) / 20 : round(value)))],
+          ]
+        },
+      })
     }
     if (q.cell) {
       const { root, tip } = q.cell

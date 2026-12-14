@@ -1,3 +1,4 @@
+import {documentShape} from "./document-shape.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
 import type {FlowDiagramMark, FlowNode, FlowSide, FlowLink, FlowCaption, FlowBranch, FlowRing} from "./flow-types.js";
 import {degrees, rad} from "../earth/orbit-geometry.js";
@@ -63,13 +64,17 @@ export function flowFrame(n: FlowNode, origin: Point = {x: 0, y: 0}, ring?: Flow
     h = height / 2;
   const r = Math.min(w, h, shape === "pill" ? Infinity : (n.corner ?? 0));
   const cell = shape === "sperm" ? spermCell(n, x, y, w, h) : undefined;
-  const d = cell
-    ? cell.path + cell.tail
-    : shape === "diamond"
-      ? polygon({x: x - w, y}, {x, y: y - h}, {x: x + w, y}, {x, y: y + h})
-      : shape === "ellipse"
-        ? ellipse({x, y}, w, h)
-        : rounded(x, y, width, height, r);
+  const paper = shape === "document" ? documentShape(x, y, width, height, n.waveDepth) : undefined;
+  const labelY = paper ? -paper.amplitude : 0;
+  const d = paper
+    ? paper.d
+    : cell
+      ? cell.path + cell.tail
+      : shape === "diamond"
+        ? polygon({x: x - w, y}, {x, y: y - h}, {x: x + w, y}, {x, y: y + h})
+        : shape === "ellipse"
+          ? ellipse({x, y}, w, h)
+          : rounded(x, y, width, height, r);
   function extent(rx: number, ry: number, t: number) {
     const q = Math.min(Math.abs(t), ry);
     if (shape === "ellipse" || shape === "sperm") return rx * Math.sqrt(Math.max(0, 1 - (q / ry) ** 2));
@@ -77,16 +82,23 @@ export function flowFrame(n: FlowNode, origin: Point = {x: 0, y: 0}, ring?: Flow
     const excess = Math.max(0, q - ry + r);
     return rx - r + Math.sqrt(Math.max(0, r * r - excess * excess));
   }
-  const contains = (p: Point) => Math.abs(p.y - y) <= h && Math.abs(p.x - x) <= extent(w, h, p.y - y) + 1e-8;
+  const contains = (p: Point) =>
+    paper
+      ? Math.abs(p.x - x) <= w + 1e-8 && p.y >= y - h && p.y <= paper.bottom(p.x) + 1e-8
+      : Math.abs(p.y - y) <= h && Math.abs(p.x - x) <= extent(w, h, p.y - y) + 1e-8;
   const port = (side?: FlowSide, offset = 0) => {
     if (!side) return {x, y};
     const horizontal = sideAxis(side) === "x",
       limit = horizontal ? h : w;
     const t = Math.max(-limit, Math.min(limit, offset)),
       sign = sideSign(side);
+    if (paper) {
+      if (horizontal) return {x: x + sign * w, y: Math.min(paper.base, y + t)};
+      return {x: x + t, y: sign > 0 ? paper.bottom(x + t) : y - h};
+    }
     return horizontal ? {x: x + sign * extent(w, h, t), y: y + t} : {x: x + t, y: y + sign * extent(h, w, t)};
   };
-  return {n, x, y, w, h, shape, r, d, cell, contains, port, polar};
+  return {n, x, y, w, h, shape, r, d, cell, paper, labelY, contains, port, polar};
 }
 export type FlowFrame = ReturnType<typeof flowFrame>;
 export function circularLink(route?: string) {

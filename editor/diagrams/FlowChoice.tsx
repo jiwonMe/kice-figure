@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Circle, Diamond, RectangleHorizontal, Type, X } from 'lucide-react'
+import { ScrollText, Circle, Diamond, RectangleHorizontal, Type, X } from 'lucide-react'
 import type { NodeShape } from '../../src/diagrams/flow-compose'
 import type { FlowDiagramMark } from '../../src/diagrams/flow-types'
 import type { Document } from '../model'
@@ -11,6 +11,7 @@ const choices = [
   ['ellipse', '타원', Circle],
   ['pill', '시작과 끝', RectangleHorizontal],
   ['text', '텍스트', Type],
+  ['document', '결론', ScrollText],
 ] as const
 export function FlowChoice({
   menu,
@@ -38,11 +39,7 @@ export function FlowChoice({
           ' ',
           'Tab',
           'Escape',
-          '1',
-          '2',
-          '3',
-          '4',
-          '5',
+          ...choices.map((_, i) => String(i + 1)),
         ].includes(e.key)
       )
         return
@@ -54,7 +51,7 @@ export function FlowChoice({
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey))
         set((active + choices.length - 1) % choices.length)
       if (e.key === 'Enter' || e.key === ' ') choose(choices[active][0])
-      if (/^[1-5]$/.test(e.key)) choose(choices[+e.key - 1][0])
+      if (choices[+e.key - 1]) choose(choices[+e.key - 1][0])
     }
     const outside = (event: PointerEvent) => {
       if (!box.current?.contains(event.target as Node)) close()
@@ -85,7 +82,7 @@ export function FlowChoice({
         aria-label="이어서 그리기"
         className="flow-offer float"
         style={{
-          left: 'clamp(5px, ' + (menu.x - 145) + 'px, 100% - 295px)',
+          left: 'clamp(5px, ' + (menu.x - 168) + 'px, 100% - 341px)',
           top: 'clamp(5px, ' + (menu.y + 14) + 'px, 100% - 110px)',
         }}
       >

@@ -3,6 +3,9 @@ import {printLabelWidth} from "../print/typography.js";
 
 export const legendSymbols: Record<LegendSymbol, string> = {
   dot: "점",
+  document: "결론 문서",
+  choiceArrows: "예·아니요 화살표",
+  letters: "문자 범위",
   sequence: "순서 번호",
   cross: "십자",
   plus: "더하기",
@@ -21,6 +24,7 @@ export const legendSymbols: Record<LegendSymbol, string> = {
   counterclockwise: "반시계 방향",
 };
 export function symbolSize(t: LegendSymbol, fs: number) {
+  if (["document", "choiceArrows", "letters"].includes(t)) return fs * 2.35;
   if (t === "sequence") return fs * 3.67;
   if (t === "swatch") return fs * 1.32;
   if (t === "dot") return fs * 0.434;
@@ -37,10 +41,16 @@ export function keyLayout(m: SymbolLegendMark) {
     separator = ":",
     leading = fs * 1.27,
   } = m;
-  // Sequence samples occupy more horizontal space than a single dot.
+  // Wide symbols need room on the left of the separator.
+  const sampleWidth = (e: SymbolLegendMark["entries"][number]) => {
+    const size = e.fontSize ?? fs;
+    const span = e.size ?? symbolSize(e.symbol, size);
+    return e.symbol === "letters" ? Math.max(span, printLabelWidth(e.letters ?? "A∼F", e.mathSize ?? size)) : span;
+  };
   // Align descriptions in mixed keys and leave a space for the separator.
   const span = entries.reduce(
-    (max, e) => (e.symbol === "sequence" ? Math.max(max, e.size ?? symbolSize("sequence", e.fontSize ?? fs)) : max),
+    (max, e) =>
+      ["sequence", "document", "choiceArrows", "letters"].includes(e.symbol) ? Math.max(max, sampleWidth(e)) : max,
     0,
   );
   const indent = span ? Math.max(requested, span / 2 + fs * (separator ? 0.85 : 0.19)) : requested;
@@ -52,21 +62,27 @@ export function keyLayout(m: SymbolLegendMark) {
   const rows = entries.map((e) => {
     const {fontSize: size = fs, mathSize = size, prefix = ""} = e;
     const lines = e.text.split("\n");
-    const symbol = e.size ?? symbolSize(e.symbol, size);
+    const symbol = sampleWidth(e);
     const prefixWidth = printLabelWidth(prefix, mathSize);
     const textWidth = Math.max(...lines.map((l, i) => printLabelWidth(l, size) + (i === 0 ? prefixWidth : 0)));
     // A line sample's length is horizontal. Increasing it must not push
     // neighbouring legend rows apart.
     const symbolHeight =
-      e.symbol === "sequence"
-        ? symbol * 0.34
-        : e.symbol === "swatch"
-          ? (e.height ?? symbol * 0.68)
-          : e.symbol === "line"
-            ? (e.strokeWidth ?? m.strokeWidth ?? 1.1)
-            : e.symbol === "arrow" || e.symbol === "wave"
-              ? symbol * 0.275
-              : symbol;
+      e.symbol === "letters"
+        ? mathSize
+        : e.symbol === "document" || e.symbol === "choiceArrows"
+          ? (e.height ?? symbol * 0.43)
+          : e.symbol === "diamond"
+            ? (e.height ?? symbol)
+            : e.symbol === "sequence"
+              ? symbol * 0.34
+              : e.symbol === "swatch"
+                ? (e.height ?? symbol * 0.68)
+                : e.symbol === "line"
+                  ? (e.strokeWidth ?? m.strokeWidth ?? 1.1)
+                  : e.symbol === "arrow" || e.symbol === "wave"
+                    ? symbol * 0.275
+                    : symbol;
     const half = Math.max(symbolHeight, size, mathSize) / 2;
     const w = Math.max(symbol / 2, indent + textWidth),
       h = 2 * half + leading * (lines.length - 1);
@@ -97,16 +113,18 @@ export function keyLayout(m: SymbolLegendMark) {
     right = Math.max(...rows.map((r) => r.x + r.w));
   const top = Math.min(...rows.map((r) => r.midY - r.h / 2)),
     bottom = Math.max(...rows.map((r) => r.midY + r.h / 2));
-  const width = Math.max(right - left, m.title ? printLabelWidth(m.title, fs) : 0);
-  const title = m.title ? {x: (left + right) / 2, y: top - fs * 0.76} : undefined;
+  const onBorder = !!m.frame?.titleOnBorder;
+  const titleWidth = m.title ? printLabelWidth(m.title, fs) + (onBorder ? fs * 0.3 : 0) : 0;
+  const width = Math.max(right - left, titleWidth);
   const px = m.frame?.paddingX ?? fs * 0.45,
     py = m.frame?.paddingY ?? fs * 0.35;
-  const heading = title ? fs * 1.26 : 0;
+  const heading = m.title ? (onBorder ? Math.max(fs * 0.6 - py, fs * 0.36) : fs * 1.26) : 0;
   const box = {
     x: (left + right - width) / 2 - px,
     y: top - heading - py,
     width: width + 2 * px,
     height: bottom - top + heading + 2 * py,
   };
+  const title = m.title ? {x: (left + right) / 2, y: onBorder ? box.y : top - fs * 0.76, width: titleWidth} : undefined;
   return {fs, rows, spacing, indent, separator, separatorAt, leading, box, title};
 }

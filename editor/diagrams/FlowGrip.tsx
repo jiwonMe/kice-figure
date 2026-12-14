@@ -53,6 +53,15 @@ export function FlowGrip({ shape: s, z }: { shape: FlowShape; z: number }) {
         </g>
       )
     }
+    case 'flowWave':
+      return (
+        <g>
+          <circle r={11} className="handle-target" />
+          <path d="M-12,4Q-8,8 -4,4T4,4T12,4" className="part-line" />
+          <NodeGrip r={4.5} />
+          <path d="M-3,-8L0,-11L3,-8M-3,8L0,11L3,8" className="part-detail part-line" />
+        </g>
+      )
     case 'flowSpacing': {
       const r = s.half * z
       return (

@@ -1,3 +1,4 @@
+import { addDecision, missingChoices } from '../../src/diagrams/decision'
 import { useState } from 'react'
 import { Plus, Copy, Trash2, Maximize2, ArrowLeftRight } from 'lucide-react'
 import { Toggle } from 'dialkit'
@@ -30,6 +31,7 @@ const shapes: [FlowShape, string][] = [
   ['diamond', '판단 마름모'],
   ['ellipse', '타원'],
   ['pill', '시작과 끝'],
+  ['document', '결론 문서'],
   ['text', '글자만'],
   ['sperm', '정자'],
 ]
@@ -121,12 +123,39 @@ export function FlowControls(props: ScienceProps<FlowDiagramMark>) {
   function node() {
     const { n, shape, w, h } = frames[i],
       p = ['nodes', i]
+    const branches = shape === 'diamond' ? missingChoices(m, i) : []
     const parents = parentChoices(m, n.id)
     const targets = names.filter(([id]) => id !== n.id)
     return (
       <>
         <Pick label="도형 모양" value={shape} options={shapes} change={(v) => set([...p, 'shape'], v)} />
-        <OffsetFields fields={fields} p={[...p, 'label']} label="안쪽 글자" value={n.label} fs={fs} circle />
+        {branches.length > 0 && (
+          <>
+            <p className="science-help">
+              {branches.map((yes) => (yes ? '예 ↓ 실선' : '아니요 → 점선')).join(' · ')}에 이어질 도형을
+              선택하세요.
+            </p>
+            <div className="science-row">
+              <button onClick={() => change(addDecision(m, i, 'diamond'))}>
+                <Plus />
+                다음 판단
+              </button>
+              <button onClick={() => change(addDecision(m, i, 'document'))}>
+                <Plus />
+                결론 연결
+              </button>
+            </div>
+          </>
+        )}
+        <OffsetFields
+          fields={fields}
+          p={[...p, 'label']}
+          label="안쪽 글자"
+          value={n.label}
+          fs={fs}
+          dy={frames[i].labelY}
+          circle
+        />
         <OffsetFields
           fields={fields}
           p={[...p, 'caption']}
@@ -154,6 +183,14 @@ export function FlowControls(props: ScienceProps<FlowDiagramMark>) {
               <Plus />두 갈래 분열
             </button>
           </div>
+        )}
+        {shape === 'document' && (
+          <Numeric
+            name="물결 깊이 (%)"
+            value={(n.waveDepth ?? 0.145) * 100}
+            bounds={[0, 40, 0.5]}
+            change={(v) => set([...p, 'waveDepth'], v / 100, true)}
+          />
         )}
         {shape === 'sperm' && (
           <>

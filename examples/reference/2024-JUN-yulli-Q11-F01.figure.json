@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 627, "height": 323},
+  "description": "2024-JUN-yulli-Q11-F01 · 사상가 갑·을의 입장 탐구와 판단 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "name": "사상가 갑·을의 입장 탐구와 판단 방향",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "start",
+          "x": 88.47,
+          "y": 39.8,
+          "width": 162.56,
+          "height": 61.23,
+          "label": {"text": "사상가 갑, 을의\n입장을 탐구한다.", "fontSize": 21, "leading": 25}
+        },
+        {
+          "id": "A",
+          "shape": "diamond",
+          "x": 88.38,
+          "y": 121.29,
+          "width": 135.43,
+          "height": 42.8,
+          "label": {"text": "A", "fontSize": 22.1}
+        },
+        {
+          "id": "B",
+          "shape": "diamond",
+          "x": 88.92,
+          "y": 203.3,
+          "width": 120.96,
+          "height": 45.3,
+          "label": {"text": "B", "fontSize": 22.1}
+        },
+        {
+          "id": "C",
+          "shape": "diamond",
+          "x": 304.7,
+          "y": 203.23,
+          "width": 120.8,
+          "height": 45.29,
+          "label": {"text": "C", "fontSize": 22.1}
+        },
+        {
+          "id": "R1",
+          "x": 88.59,
+          "y": 288.08,
+          "width": 117.67,
+          "height": 51.79,
+          "label": {"text": "갑의 입장"},
+          "shape": "document"
+        },
+        {
+          "id": "R2",
+          "x": 304.76,
+          "y": 288.08,
+          "width": 117.72,
+          "height": 51.81,
+          "label": {"text": "을의 입장"},
+          "shape": "document"
+        }
+      ],
+      "links": [
+        {"id": "start-A", "to": "A", "from": "start", "exit": "bottom", "entry": "top", "arrow": "none"},
+        {
+          "id": "A-B",
+          "to": "B",
+          "from": "A",
+          "exit": "bottom",
+          "entry": "top",
+          "headWidth": 6.4,
+          "label": {"text": "예", "fontSize": 20.05, "dx": 13.03, "dy": -3.2}
+        },
+        {
+          "id": "B-R1",
+          "to": "R1",
+          "from": "B",
+          "exit": "bottom",
+          "entry": "top",
+          "headWidth": 6.4,
+          "label": {"text": "예", "fontSize": 20.05, "dx": 13.03, "dy": -3.2}
+        },
+        {
+          "id": "C-R2",
+          "to": "R2",
+          "from": "C",
+          "exit": "bottom",
+          "entry": "top",
+          "headWidth": 6.4,
+          "label": {"text": "예", "fontSize": 20.05, "dx": 13.03, "dy": -3.2}
+        },
+        {
+          "id": "A-C",
+          "to": "C",
+          "from": "A",
+          "exit": "right",
+          "entry": "top",
+          "route": "xFirst",
+          "strokeWidth": 0.92,
+          "headWidth": 6.4,
+          "dash": [5.15, 2.5],
+          "label": {"text": "아니요", "fontSize": 20.05, "dy": -14, "segment": "first"}
+        }
+      ],
+      "fontSize": 20.8,
+      "strokeWidth": 1,
+      "headSize": 9.7
+    },
+    {
+      "type": "symbolLegend",
+      "name": "판단 순서도 범례",
+      "x": 462.86,
+      "y": 43.96,
+      "entries": [
+        {"id": "start", "symbol": "swatch", "text": "출발 조건", "size": 39.95, "height": 17.54},
+        {"id": "judge", "symbol": "diamond", "text": "판단 내용", "size": 43.95, "height": 15.38},
+        {"id": "direction", "symbol": "choiceArrows", "text": "판단 방향", "size": 42.35, "height": 17.54},
+        {"id": "conclusion", "symbol": "document", "text": "사상가의 입장", "size": 43.55, "height": 18.16}
+      ],
+      "title": "〈범   례〉",
+      "fontSize": 17.76,
+      "strokeWidth": 0.96,
+      "indent": 39.57,
+      "separatorAt": 29.07,
+      "spacing": 7.59,
+      "frame": {"titleOnBorder": true, "strokeWidth": 0.79, "paddingX": 12.38, "paddingY": 10.46}
+    }
+  ]
+}

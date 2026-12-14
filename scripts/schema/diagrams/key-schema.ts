@@ -19,6 +19,7 @@ const entry = object(
     symbol: {enum: Object.keys(legendSymbols)},
     text,
     firstBadge: text,
+    letters: text,
     lastBadge: text,
     size: positive,
     height: positive,
@@ -46,6 +47,7 @@ export const symbolLegend = object(
     horizontal: flag,
     title: text,
     frame: object({
+      titleOnBorder: flag,
       paddingX: {...number, minimum: 0},
       paddingY: {...number, minimum: 0},
       fill: id,

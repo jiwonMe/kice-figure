@@ -167,6 +167,7 @@ export type FlowShape =
  | {kind:'flowPort';angle:number;radius?:number}
  | {kind:'flowLine';pair?:number;radius?:number;d:string;x:number;y:number;length:number}
  | {kind:'flowDock';angle:number;start:boolean;name:string}
+ | {kind:'flowWave';depth:number}
  | {kind:'flowBend';angle:number;value:number;corner:boolean;axis?:'x'|'y'}
  | {kind:'flowEdge';angle:number;value:number;span:number}
 export type CrystalShape =

@@ -11,6 +11,7 @@ import { scaleSelection } from '../../src/charts/number-line-edit'
 import type { NumberLineMark } from '../../src/charts/number-line-types'
 import { selectedPlotPoints, type PointFormat } from '../../src/charts/plot-points'
 import type { SignalPlotMark } from '../../src/charts/signal-types'
+import { addDecision, missingChoices } from '../../src/diagrams/decision'
 import { flowFragment, pasteFlowFragment } from '../../src/diagrams/flow-compose'
 import { appendFlowLink, reverseFlowLink } from '../../src/diagrams/flow-edit'
 import { flowLayout } from '../../src/diagrams/flow-geometry'
@@ -83,6 +84,8 @@ export type Command =
   | 'partDelete'
   | 'partDuplicate'
   | 'sameKind'
+  | 'branchTest'
+  | 'branchResult'
   | 'connect'
   | 'reverse'
 export type SelectionTools = ReturnType<typeof useSelection>
@@ -218,6 +221,10 @@ export function useSelection({
   const formatPoints = (format: PointFormat) => {
     if (plotPoints) update([[markPath(state.id), plotPoints.apply(format)]])
   }
+  const decision = flow && selectedNodes.length === 1 && parts.length === 1
+    ? flow.nodes.findIndex((n) => n.id === selectedNodes[0] && n.shape === 'diamond')
+    : -1
+  const choices = flow && decision >= 0 ? missingChoices(flow, decision) : []
   const canConnect = flowNodes && selectedNodes.length === 2
   const linkIndex =
     flow && parts.length === 1 ? (flow.links?.findIndex((e) => parts[0].focus === 'links:' + e.id) ?? -1) : -1
@@ -375,6 +382,10 @@ export function useSelection({
     if (!ids.length) return
     if (cmd === 'store') return store(ids)
     if (cmd === 'duplicate') return duplicate(ids)
+    if (cmd === 'branchTest' || cmd === 'branchResult') {
+      if (!flow || !choices.length) return
+      return update([[markPath(state.id), addDecision(flow, decision, cmd === 'branchTest' ? 'diamond' : 'document')]])
+    }
     if (cmd === 'connect') {
       if (!flow || !canConnect) return
       const { key, next } = appendFlowLink(flow, selectedNodes[0], selectedNodes[1])
@@ -561,6 +572,7 @@ export function useSelection({
     canRelease,
     canCopyParts,
     flowNodes,
+    choices,
     canConnect,
     scale,
     scaleAction,

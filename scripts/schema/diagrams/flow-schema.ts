@@ -20,11 +20,12 @@ const node = object(
   {
     id,
     ...position,
-    shape: {enum: ["box", "pill", "ellipse", "diamond", "text", "sperm"]},
+    shape: {enum: ["box", "pill", "ellipse", "diamond", "text", "document", "sperm"]},
     tail: object(position, ["x", "y"]),
     width: positive,
     height: positive,
     corner: zero,
+    waveDepth: {...zero, maximum: 0.4},
     strokeWidth: zero,
     fill: id,
     dash,

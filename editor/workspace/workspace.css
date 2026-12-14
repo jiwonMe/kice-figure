@@ -869,7 +869,7 @@
 .flow-offer {
   display: block;
   border-radius: 12px;
-  width: 290px;
+  width: 336px;
   max-width: calc(100% - 10px);
   padding: 6px 8px 9px;
 }
@@ -898,6 +898,8 @@
 }
 .flow-offer > section button {
   flex: 1;
+  min-width: 0;
+  padding-inline: 0;
   height: 54px;
   font-size: 11px;
   gap: 5px;

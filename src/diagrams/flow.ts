@@ -16,7 +16,7 @@ export function flowDiagram(m: FlowDiagramMark) {
       p.path(q.cell.tail, w * 0.94, undefined, "black", "round");
       p.path(q.cell.neck, w * 1.86, undefined, "black", "round");
     } else if (shape !== "text") p.path(q.d, n.strokeWidth ?? sw, n.fill ?? "white", "black", undefined, n.dash);
-    offsetLabel(p, n.label, q, fs);
+    offsetLabel(p, n.label, q, fs, 0, q.labelY);
     let surface: number | undefined;
     if (shape === "ellipse" && n.caption?.leader) {
       const dx = n.caption.dx ?? 0,

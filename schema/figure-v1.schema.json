@@ -39949,6 +39949,7 @@
                   "ellipse",
                   "diamond",
                   "text",
+                  "document",
                   "sperm"
                 ]
               },
@@ -39979,6 +39980,11 @@
               "corner": {
                 "type": "number",
                 "minimum": 0
+              },
+              "waveDepth": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.4
               },
               "strokeWidth": {
                 "type": "number",
@@ -50862,6 +50868,9 @@
               "symbol": {
                 "enum": [
                   "dot",
+                  "document",
+                  "choiceArrows",
+                  "letters",
                   "sequence",
                   "cross",
                   "plus",
@@ -50884,6 +50893,9 @@
                 "type": "string"
               },
               "firstBadge": {
+                "type": "string"
+              },
+              "letters": {
                 "type": "string"
               },
               "lastBadge": {
@@ -51071,6 +51083,9 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
+            "titleOnBorder": {
+              "type": "boolean"
+            },
             "paddingX": {
               "type": "number",
               "minimum": 0

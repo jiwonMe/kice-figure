@@ -90,9 +90,16 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
             0.1,
             150,
           )}
+          {['swatch', 'diamond', 'choiceArrows', 'document'].includes(e.symbol) &&
+            num([...p, 'height'], '견본 높이', rows[i].symbolHeight, 0.1, 160)}
+          {e.symbol === 'letters' && (
+            <>
+              {text([...p, 'letters'], '문자 범위', 'A∼F')}
+              {num([...p, 'mathSize'], '기호 글자 크기', e.fontSize ?? fs, 1, 120)}
+            </>
+          )}
           {e.symbol === 'swatch' && (
             <>
-              {num([...p, 'height'], '견본 높이', rows[i].symbolHeight, 0.1, 160)}
               <PatternFields
                 fields={fields}
                 path={[...p, 'pattern']}
@@ -104,6 +111,7 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
           {num([...p, 'fontSize'], '설명 크기', fs, 1, 120)}
           {e.prefix && num([...p, 'mathSize'], '수식 크기', e.fontSize ?? fs, 1, 120)}
           {e.symbol !== 'dot' &&
+            e.symbol !== 'letters' &&
             num(
               [...p, 'strokeWidth'],
               '선 굵기',
@@ -111,12 +119,34 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
               0,
               20,
             )}
-          {['line', 'arrow', 'swatch', 'square', 'star', 'triangle', 'circle', 'diamond'].includes(e.symbol) &&
-            text([...p, 'stroke'], '선 색', 'black')}
-          {['dot', 'swatch', 'star', 'triangle', 'square', 'diamond', 'circle', 'into', 'out'].includes(
+          {[
+            'letters',
+            'document',
+            'choiceArrows',
+            'line',
+            'arrow',
+            'swatch',
+            'square',
+            'star',
+            'triangle',
+            'circle',
+            'diamond',
+          ].includes(e.symbol) && text([...p, 'stroke'], '선 색', 'black')}
+          {[
+            'dot',
+            'document',
+            'swatch',
+            'star',
+            'triangle',
+            'square',
+            'diamond',
+            'circle',
+            'into',
+            'out',
+          ].includes(e.symbol) && text([...p, 'fill'], '채움색', e.symbol === 'dot' ? 'black' : 'white')}
+          {['document', 'line', 'arrow', 'swatch', 'star', 'circle', 'triangle', 'square', 'diamond'].includes(
             e.symbol,
-          ) && text([...p, 'fill'], '채움색', e.symbol === 'dot' ? 'black' : 'white')}
-          {['line', 'arrow', 'swatch', 'star', 'circle', 'triangle', 'square', 'diamond'].includes(e.symbol) && (
+          ) && (
             <Toggle
               label="점선"
               checked={!!e.dash}
@@ -156,6 +186,7 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
         />
         {m.frame && (
           <>
+            {m.title && toggle(['frame', 'titleOnBorder'], '제목을 테두리에 배치')}
             {num(['frame', 'paddingX'], '좌우 여백', fs * 0.45, 0, 160)}
             {num(['frame', 'paddingY'], '상하 여백', fs * 0.35, 0, 160)}
             {num(['frame', 'strokeWidth'], '테두리 굵기', m.strokeWidth ?? 1, 0, 20)}
