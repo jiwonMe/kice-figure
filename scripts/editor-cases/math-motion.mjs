@@ -1,0 +1,189 @@
+import assert from "node:assert/strict";
+const position = async (el) => {
+  const {x, y, width, height} = await el.boundingBox();
+  return [x + width / 2, y + height / 2];
+};
+const handles = (where) => (id) => where.locator('[data-mid="' + id + '"][data-part="point"]');
+const moved = async (el, start, dx, dy, eps = 1.6) => {
+  const [x, y] = await position(el);
+  assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
+};
+export default {
+  async mathPointKeys({page, get, wait, drag, shot}) {
+    await page.goto("http://figure.test/?math=mathCentroid");
+    const direct = page.locator(".mc-direct");
+    const h = handles(direct);
+    await h("M").click();
+    await wait(245);
+    const m = await get();
+    await page.keyboard.press("Shift+ArrowRight");
+    await wait(420);
+    let a = await get();
+    assert.notEqual(m.dsl, a.dsl);
+    assert.equal(m.x, a.x);
+    assert.equal(m.y, a.y);
+    const b = await position(h("B"));
+    const c = await position(h("C"));
+    await h("B").click({modifiers: ["Shift"]});
+    await drag(h("M"), 23, -26);
+    await wait(330);
+    await shot("math-linked-pair");
+    await moved(h("B"), b, 23, -26);
+    await moved(h("C"), c, 23, -26);
+    const before = (await get()).dsl;
+    const [x, y] = await position(h("M"));
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 60, y + 20, {steps: 4});
+    await wait(180);
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    await wait();
+    assert.equal((await get()).dsl, before);
+  },
+  async mathLocalMotion({page, get, drag, shot, wait}) {
+    const code = `@version: "1.1.0"
+@frame: x=-5, y=-4, width=10, height=8
+@printWidthMm: 65
+O: FreePoint(0,0)
+U: FreePoint(-3,0)
+P: Point3D(O, x=2, y=1, z=1)
+V: VectorOffset(U, ux=0, uy=1, offset=1.6)
+D: Division(U, O, m=2, n=1, kind=external)
+a: Segment(O -> P)
+b: Segment(U -> V)
+---annotations---
+av: Annotation(V, visible=true, pointSize=3)
+ap: Annotation(P, visible=true, pointSize=3)
+ad: Annotation(D, visible=true, pointSize=3)`;
+    await page
+      .getByLabel("JSON 파일 열기")
+      .setInputFiles({name: "입력점.dsl", mimeType: "text/plain", buffer: Buffer.from(code)});
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const tool = (k) => direct.locator('[data-part="' + k + '"]');
+    await h("P").waitFor();
+    const p = await position(h("P"));
+    await h("P").click();
+    await tool("depth").waitFor();
+    await shot("math-space-drivers");
+    await drag(tool("depth"), 20, -20);
+    await moved(h("P"), p, 20, -20);
+    const next = await get();
+    assert.match(next.dsl, /Point3D\(O, x=2, y=1\.\d+, z=1\)/);
+    await h("V").click();
+    await wait();
+    await tool("direction").waitFor();
+    const v = await position(h("V"));
+    await drag(h("V"), 26, -30);
+    await moved(h("V"), v, 0, -30);
+    await shot("math-offset-drivers");
+    await drag(tool("direction"), 45, 0);
+    const after = await get();
+    assert(!after.dsl.includes("ux=0, uy=1"));
+    assert.match(after.dsl, /VectorOffset\(U, ux=/);
+    const d = await position(h("D"));
+    await drag(h("D"), -29, 17);
+    await moved(h("D"), d, -29, 0);
+    assert((await get()).dsl.includes("kind=external"));
+  },
+  async mathInvariant({page, drag, wait, get, shot}) {
+    await page.goto("http://figure.test/?figure=2027-CSAT-math_common-Q14-F01");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("P").click();
+    await direct.locator('[data-mid="P"][data-motion="fixed"]').waitFor();
+    const p = await position(h("P"));
+    const q = await position(h("Q"));
+    const original = (await get()).dsl;
+    await h("R").click();
+    await wait(360);
+    await shot("math-invariant-drivers");
+    await drag(h("R"), -8, -16);
+    await wait(420);
+    const dsl = (await get()).dsl;
+    assert.notEqual(dsl, original);
+    assert.equal(dsl.replace(/^@let: q = .*$/m, "@let: q = -1"), original);
+    await moved(h("P"), p, 0, 0, 0.1);
+    await moved(h("Q"), q, 0, 0, 0.1);
+  },
+  async mathFoot({page, drag, get, wait, shot}) {
+    await page.goto("http://figure.test/?math=mathTriangle");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("H").waitFor();
+    const [A, B, C, H] = await Promise.all(["A", "B", "C", "H"].map((id) => position(h(id))));
+    await h("H").hover();
+    await direct.locator('[data-motion-guide="H"]').waitFor();
+    await drag(h("H"), 37, 17);
+    await wait(220);
+    await shot("math-constraint-foot");
+    await moved(h("A"), A, 37, 0);
+    await moved(h("H"), H, 37, 0);
+    await moved(h("B"), B, 0, 0);
+    await moved(h("C"), C, 0, 0);
+    assert((await get()).dsl.includes("Projection(A onto B -> C)"));
+    await page.keyboard.press("Control+z");
+    await wait();
+    await moved(h("H"), H, 0, 0);
+  },
+  async mathParents({page, drag, get, wait, shot}) {
+    await page.goto("http://figure.test/?math=mathCentroid");
+    const h = handles(page.locator(".mc-direct"));
+    await h("M").waitFor();
+    const [B, C, M] = await Promise.all(["B", "C", "M"].map((id) => position(h(id))));
+    await drag(h("M"), -22, -19);
+    await wait();
+    await moved(h("M"), M, -22, -19);
+    await moved(h("B"), B, -22, -19);
+    await moved(h("C"), C, -22, -19);
+    await h("M").click({button: "right"});
+    await page.getByRole("menuitem", {name: "B만", exact: true}).waitFor();
+    await wait(230);
+    await shot("math-constraint-parents");
+    await page.getByRole("menuitem", {name: "B만", exact: true}).click();
+    const [x, y] = await position(h("M"));
+    assert.equal(
+      await page.evaluate(
+        ([x, y]) => document.elementFromPoint(x, y)?.closest("[data-mid]")?.getAttribute("data-mid"),
+        [x, y],
+      ),
+      "M",
+    );
+    await drag(h("M"), 19, -6);
+    await wait();
+    await moved(h("M"), M, -3, -25);
+    await moved(h("B"), B, 16, -31);
+    await moved(h("C"), C, -22, -19);
+    assert((await get()).dsl.includes("MidPoint(B, C)"));
+  },
+  async mathParameterDrag({page, drag, get, wait, shot}) {
+    await page.goto("http://figure.test/?figure=2028-SAMPLE-math_sample-Q17-F01");
+    const h = handles(page.locator(".mc-direct"));
+    await h("P").waitFor();
+    const before = (await get()).dsl;
+    await drag(h("P"), -12, 56);
+    await wait(650);
+    const after = (await get()).dsl;
+    const input = (dsl) => dsl.replace(/^@let: a = .*$/m, "");
+    assert.equal(input(after), input(before));
+    const a = Number(after.match(/^@let: a = (.*)$/m)?.[1]);
+    assert(a < 1.99 && a > 1.4, String(a));
+    await h("P").hover();
+    await wait(520);
+    await shot("math-constraint-expression");
+    await page.locator(".mc-inspector .mc-primary").click();
+    const modal = page.locator(".ms-dialog");
+    const P = handles(modal)("P");
+    await P.waitFor();
+    await wait(290);
+    const p = await position(P);
+    await drag(P, -12, 51);
+    await wait(520);
+    await shot("math-constraint-studio");
+    assert((await position(P))[1] > p[1] + 18);
+    await modal.getByRole("button", {name: "작도 실행 취소", exact: true}).click();
+    await wait(350);
+    await moved(P, p, 0, 0);
+  },
+};

@@ -1,3 +1,4 @@
+import {offsetOrigin, localPoint, divisionAt, distanceAt, cabinetMove, snap, shiftBy} from "./motion/local.js";
 import {labelPt, resizeLabel, lineWidth, pointSize} from "./dials.js";
 import {coordinates, length} from "./coordinates.js";
 import {
@@ -58,7 +59,7 @@ export function pointT(
     const c = points[f.center];
     return tidy((Math.atan2(c.y - p.y, p.x - c.x) / (2 * Math.PI) + 1) % 1);
   }
-  if (q.kind === "Function" && +f.xMax > +f.xMin)
+  if (["Function", "FunctionGraph"].includes(q.kind) && +f.xMax > +f.xMin)
     return tidy(clamp((world.x - Number(f.xMin)) / (Number(f.xMax) - Number(f.xMin))));
   // Parameter samples are supplied by the solver for curves without a
   // closed form inverse. Project onto adjacent chords, skipping gaps.
@@ -85,18 +86,13 @@ export function rangeKnob(q: Declaration, side: "xMin" | "xMax", x: number) {
   return tidy(b);
 }
 export function draggable(q: Declaration) {
-  return (
-    isFree(q) ||
-    (q.kind === "PointOnPath" && isFinite(+q.fields.t)) ||
-    (q.kind === "RotatePoint" && isFinite(+q.fields.angle)) ||
-    (q.kind === "ArcEnd" && isFinite(+q.fields.angle)) ||
-    (q.kind === "Division" && +q.fields.m > 0 && +q.fields.n > 0 && !q.fields.kind?.includes("external")) ||
-    (q.kind === "DilatePoint" && Number.isFinite(+q.fields.factor))
-  );
+  return !!localPoint(q);
 }
 export type Handle = {
   id: string;
   part:
+    | "depth"
+    | "direction"
     | "point"
     | "label"
     | "radius"
@@ -150,6 +146,24 @@ export function moveHandle(
     p = pts[id];
   const u = unitFor(v.scene);
   const delta = {x: to.x - from.x, y: to.y - from.y};
+  // Match the visual anchor instead of jumping by the initial hit offset.
+  if (part === "point" && p && !isFree(q)) to = shiftBy(p, delta);
+  const local = localPoint(q);
+  if (part === "direction" && q.kind === "VectorOffset" && Number.isFinite(+f.ux + +f.uy)) {
+    const o = pts[offsetOrigin(q)];
+    if (!o || length(o, to) < 1e-6 || length(o, from) < 1e-6) return dsl;
+    const angle =
+      Math.atan2(+f.uy, +f.ux) + Math.atan2(o.y - to.y, to.x - o.x) - Math.atan2(o.y - from.y, from.x - o.x);
+    const phi = shift ? (Math.round((angle * 12) / Math.PI) * Math.PI) / 12 : angle;
+    const r = Math.hypot(+f.ux, +f.uy) || 1;
+    return setFields(dsl, id, {ux: tidy(r * Math.cos(phi)), uy: tidy(r * Math.sin(phi))});
+  }
+  if ((part === "depth" || part === "point") && local === "space")
+    return setFields(dsl, id, cabinetMove(q, delta, c.scale, shift ? 0.5 : step, part === "depth"));
+  if (part === "point" && local === "offset") {
+    const f = distanceAt(q, pts, delta, c.scale, shift ? 0.5 : step);
+    return f ? setFields(dsl, id, f) : dsl;
+  }
   if (part === "lineWidth" || part === "pointSize" || part === "labelSize") {
     const origin =
       part === "pointSize" ? p : part === "labelSize" && ins.labels[id] ? centerOf(ins.labels[id]) : undefined;
@@ -221,7 +235,9 @@ export function moveHandle(
   if (part === "point" && q.kind === "PointOnPath") {
     const parent = s.byId.get(q.positional[0]);
     if (!parent) return dsl;
-    return setFields(dsl, id, {t: pointT(parent, pts, to, c.world(to), samples, +f.t, c.scale)});
+    const t = pointT(parent, pts, to, c.world(to), samples, +f.t, c.scale);
+    const by = parent.kind === "Circle" ? 1 / 24 : parent.kind === "Ray" ? 0.5 : 0.05;
+    return setFields(dsl, id, {t: shift ? snap(t, by) : t});
   }
   if (part === "point" && q.kind === "ArcEnd" && Number.isFinite(+f.angle)) {
     const b = pts[f.center];
@@ -243,17 +259,15 @@ export function moveHandle(
     const v = ((to.x - a.x) * (b.x - a.x) + (to.y - a.y) * (b.y - a.y)) / length(a, b) ** 2;
     const t = shift ? Math.round(v * 10) / 10 : v;
     if (q.kind === "DilatePoint") return setFields(dsl, id, {factor: tidy(t)});
-    const sum = +f.m + +f.n;
-    if (!(sum > 0 && isFinite(sum))) return dsl;
-    const m = tidy(clamp(t, 0.001, 0.999) * sum);
-    return setFields(dsl, id, {m, n: tidy(sum - m)});
+    const pair = divisionAt(q, t);
+    return pair ? setFields(dsl, id, pair) : dsl;
   }
   if (part === "point" && q.kind === "RotatePoint") {
     const [a, b] = q.positional[0].split(/\s+about\s+/).map((k) => pts[k]);
     if (a && b) {
       const deg = (180 / Math.PI) * (Math.atan2(b.y - to.y, to.x - b.x) - Math.atan2(b.y - a.y, a.x - b.x));
       const rot = shift ? Math.round(deg / 15) * 15 : deg;
-      return setFields(dsl, id, {angle: tidy((rot + 360) % 360)});
+      return setFields(dsl, id, {angle: tidy(rot + 360 * Math.round((+f.angle - rot) / 360))});
     }
     return dsl;
   }

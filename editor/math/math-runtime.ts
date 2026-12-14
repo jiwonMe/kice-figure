@@ -1,4 +1,6 @@
 import type { Diagnostic, MathDiagramMark, MathScene } from '../../src/math/types'
+import type { Motion } from '../../src/math/motion/inputs'
+import type { MotionRequest } from '../../src/math/motion/solve'
 import type { Output, Reply, Request } from './math.worker'
 
 export type { Output }
@@ -20,6 +22,20 @@ type Job = {
   resolve: (data: Output) => void
 }
 const pending = new Map<number, Job>()
+const studies = new Map<number, (motion?: Motion) => void>()
+export function studyMath(
+  mark: MathDiagramMark,
+  study: NonNullable<Request['study']>,
+  ready: (v?: Motion) => void,
+) {
+  worker ??= build()
+  const id = ++serial
+  studies.set(id, ready)
+  worker.postMessage({ id, mark, study } satisfies Request)
+  return () => {
+    studies.delete(id)
+  }
+}
 const signature = ({ width, dsl }: Pick<MathDiagramMark, 'width' | 'dsl'>) => width + '\n' + dsl
 
 function reset(message: string) {
@@ -30,11 +46,17 @@ function reset(message: string) {
     job.reject(new DiagramError(message))
   }
   pending.clear()
+  studies.clear()
 }
 
 function build() {
   const w = new Worker(new URL('./math.worker.ts', import.meta.url), { type: 'module' })
   w.onmessage = ({ data }: MessageEvent<Reply>) => {
+    if ('studied' in data || studies.has(data.id)) {
+      studies.get(data.id)?.('studied' in data ? data.studied : undefined)
+      studies.delete(data.id)
+      return
+    }
     const job = pending.get(data.id)
     if (!job) return
     clearTimeout(job.timer)
@@ -63,8 +85,8 @@ function build() {
 export function peekMath(m: MathDiagramMark) {
   return cache.get(signature(m))
 }
-export function loadMath(m: MathDiagramMark, refresh = false, arrange = false) {
-  const key = (arrange ? 'fit:' : '') + signature(m)
+export function loadMath(m: MathDiagramMark, refresh = false, arrange = false, motion?: MotionRequest) {
+  const key = (motion ? JSON.stringify(motion) : arrange ? 'fit:' : '') + signature(m)
   const loaded = cache.get(key)
   if (loaded && !refresh) {
     cache.delete(key)
@@ -76,7 +98,7 @@ export function loadMath(m: MathDiagramMark, refresh = false, arrange = false) {
   const task = new Promise<Output>((resolve, reject) => {
     worker ??= build()
     const id = ++serial
-    const send = (local: boolean) => worker?.postMessage({ id, mark: m, local, arrange } satisfies Request)
+    const send = (local: boolean) => worker?.postMessage({ id, mark: m, local, arrange, motion } satisfies Request)
     const job: Job = {
       resolve,
       reject,

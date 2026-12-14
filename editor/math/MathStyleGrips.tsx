@@ -5,7 +5,18 @@ import type { Vec } from '../../src/math/types'
 import { centerOf } from '../../src/math/manipulate'
 import type { Output } from './math-runtime'
 
+import { offsetAxis, localPoint } from '../../src/math/motion/local'
 const marks = {
+  direction: {
+    cursor: 'grab',
+    title: '방향 회전 · 거리를 유지한 채 회전 · Shift 15°씩',
+    d: 'M-4 -1 A4 4 0 1 1 -2 3 M-4 -4 V-1 H-1',
+  },
+  depth: {
+    cursor: 'nesw-resize',
+    title: '깊이 Y · 대각선으로 끌어 깊이 조절 · Shift 0.5씩',
+    d: 'M-4 4L4 -4 M1 -4H4V-1 M-1 4H-4V1',
+  },
   labelSize: {
     cursor: 'nesw-resize',
     title: '글자 크기 · 바깥으로 끌어 확대',
@@ -58,6 +69,25 @@ function grips(s: Source, v: Output, z: number, id: string) {
     const dist = (23 + Math.min(pointSize(s, q), 15)) / z
     const to = vacant([1, -1].map((k) => ({ x: p.x + dist * k, y: p.y })))
     list.push({ id, part: 'pointSize', to, at: p })
+    occupied.push(to)
+    if (q.kind === 'VectorOffset' && Number.isFinite(+q.fields.ux + +q.fields.uy)) {
+      const d = offsetAxis(q, points)
+      if (d) {
+        const turn = vacant(
+          [1, -1].flatMap((sign) =>
+            [1, -1].map((side) => ({
+              x: p.x + sign * dist * (-d.y * 0.8 + d.x * 0.65 * side),
+              y: p.y + sign * dist * (d.x * 0.8 + d.y * 0.65 * side),
+            })),
+          ),
+        )
+        list.push({ id, part: 'direction', to: turn, at: p })
+      }
+    }
+    if (localPoint(q) === 'space') {
+      const xy = vacant([1, -1].map((k) => ({ x: p.x + dist * k, y: p.y - dist * k })))
+      list.push({ id, part: 'depth', to: xy, at: p })
+    }
   }
   if (path && Number.isFinite(lineWidth(s, q)) && q.section === 'objects') {
     const shape = document.createElementNS('http://www.w3.org/2000/svg', 'path')

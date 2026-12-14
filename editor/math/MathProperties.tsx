@@ -200,6 +200,9 @@ const props: Record<string, string> = {
   azimuth: '방위각 °',
   elevation: '고도 °',
   offset: '거리',
+  ux: '방향 X',
+  uy: '방향 Y',
+  factor: '배율',
   n: '비율 n',
   m: '비율 m',
   width: '폭',
@@ -269,27 +272,45 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
               ))}
             </div>
           )}
-          {isFree(q) && (
+          {kind === 'FreePoint' && q.positional.some((v) => Number.isFinite(+v)) && (
             <div className="ms-pair">
-              {q.positional.map((v, i) => (
-                <MathField
-                  key={i}
-                  name={i ? 'Y' : 'X'}
-                  value={+v}
-                  save={(a) =>
-                    edit(
-                      () =>
-                        setFields(
-                          dsl,
-                          id,
-                          {},
-                          q.positional.map((t, j) => (i === j ? a : t)),
-                        ),
-                      String(i),
-                    )
-                  }
-                />
-              ))}
+              {q.positional.map(
+                (v, i) =>
+                  Number.isFinite(+v) && (
+                    <MathField
+                      key={i}
+                      name={i ? 'Y' : 'X'}
+                      value={+v}
+                      save={(a) =>
+                        edit(
+                          () =>
+                            setFields(
+                              dsl,
+                              id,
+                              {},
+                              q.positional.map((t, j) => (i === j ? a : t)),
+                            ),
+                          String(i),
+                        )
+                      }
+                    />
+                  ),
+              )}
+            </div>
+          )}
+          {kind === 'Point3D' && (
+            <div className="ms-pair">
+              {['x', 'y', 'z'].map(
+                (key, i) =>
+                  Number.isFinite(+f[key]) && (
+                    <MathField
+                      key={key}
+                      name={['공간 X', '깊이 Y', '높이 Z'][i]}
+                      value={+f[key]}
+                      save={(v) => field(key, +v)}
+                    />
+                  ),
+              )}
             </div>
           )}
           {text && (
@@ -357,9 +378,9 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
               <MathField
                 key={k}
                 name={angle && k === 'radius' ? '각 표시 크기' : props[k]}
-                value={+v}
+                value={kind === 'ArcEnd' && k === 'angle' ? tidy((+v * 180) / Math.PI) : +v}
                 step={['index', 'azimuth', 'elevation', 'angle'].includes(k) ? 1 : 0.1}
-                save={(n) => field(k, +n)}
+                save={(n) => field(k, kind === 'ArcEnd' && k === 'angle' ? tidy((+n * Math.PI) / 180) : +n)}
               />
             ))}
           {kind === 'FillRegion' && (

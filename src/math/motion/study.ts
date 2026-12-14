@@ -1,0 +1,61 @@
+import {measure} from "./solve.js";
+import {keyOf, pointMotions, type Drive, type Motion} from "./inputs.js";
+import {unit} from "./local.js";
+import {readSource} from "../source.js";
+import {setFrame} from "../edit.js";
+import type {Frame, MathDiagramMark, Vec} from "../types.js";
+
+/** Local sensitivity is not the same as a dependency. Sliding F along
+ * y=2 cannot move its projection on the vertical axis. Similarly changing
+ * the length of a direction vector does not rotate the associated line.
+ * Test the actual selected point on demand, off the UI thread. */
+export function studyPoint(m: MathDiagramMark, id: string, frame: Frame): Motion | undefined {
+  const src = readSource(m.dsl);
+  const s = src.frame ? src : readSource(setFrame(m.dsl, frame));
+  const motion = pointMotions(s).get(id);
+  if (!motion || motion.local || motion.fixed) return motion;
+  const inputs = [...new Map(motion.drives.flatMap((g) => g.inputs).map((q) => [keyOf(q), q])).values()];
+  if (inputs.length > 20) return motion;
+  const at = measure(s, m.width, [id], inputs);
+  const v = inputs.map((q) => q.value);
+  const p = at(v);
+  if (!p) return motion;
+  const directions = new Map<string, Vec>();
+  const inert = new Set<string>();
+  for (const [i, q] of inputs.entries()) {
+    const h = 0.003 * Math.max(1, Math.abs(q.value));
+    let valid = 0,
+      changed = false;
+    for (const d of [h, -h]) {
+      if (q.value + d < (q.lo ?? -Infinity) || q.value + d > (q.hi ?? Infinity)) continue;
+      const trial = v.slice();
+      trial[i] += d;
+      const next = at(trial);
+      if (!next) continue;
+      valid++;
+      const x = next[0] - p[0],
+        y = next[1] - p[1];
+      if (Math.hypot(x, y) < Math.max(0.00001, m.width * 1e-7)) continue;
+      directions.set(keyOf(q), unit(x, y)!);
+      changed = true;
+      break;
+    }
+    // A failed construction says nothing about whether the point is
+    // movable. Do not lock it if neither side could be evaluated.
+    if (valid && !changed) inert.add(keyOf(q));
+  }
+  const drives: Drive[] = [];
+  const used = new Set<string>();
+  for (const d of [...motion.drives].reverse()) {
+    const active = d.inputs.filter((v) => !inert.has(keyOf(v)));
+    const identity = active.map(keyOf).sort().join(",");
+    if (!active.length || used.has(identity)) continue;
+    used.add(identity);
+    const vectors = active.map((q) => directions.get(keyOf(q))).filter((v): v is Vec => !!v);
+    const dir = vectors[0];
+    const axis = dir && vectors.every((q) => Math.abs(dir.x * q.y - dir.y * q.x) < 0.025) ? dir : undefined;
+    const linked = [...new Set(active.map((q) => (q.owner === "@" ? q.field : q.owner)))];
+    drives.unshift({...d, axis, inputs: active, caption: linked.length > 1 ? linked.join(" · ") : d.name});
+  }
+  return {...motion, drives, fixed: !drives.length};
+}

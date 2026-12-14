@@ -1,8 +1,10 @@
 import { MathStyleGrips } from './MathStyleGrips'
 import { memo } from 'react'
-import { isFree, type Source } from '../../src/math/source'
+import { type Source } from '../../src/math/source'
 import { linkedPoints, kindTitle } from '../../src/math/edit'
-import { draggable, unitFor, type Handle } from '../../src/math/manipulate'
+import { motionHint, PointTrace, PointGlyph } from './PointTrace'
+import type { Motions } from '../../src/math/motion/inputs'
+import { unitFor, type Handle } from '../../src/math/manipulate'
 import { coordinates, length } from '../../src/math/coordinates'
 import type { Vec, MathScene } from '../../src/math/types'
 import type { Hit, Tool } from '../../src/math/construction'
@@ -148,6 +150,8 @@ export function MathGizmos({
   allow,
   direct,
   drill,
+  motions,
+  drive,
   tool,
 }: {
   source: Source
@@ -158,6 +162,8 @@ export function MathGizmos({
   allow: (id: string) => boolean
   direct: boolean
   drill: boolean
+  motions: Motions
+  drive?: string
   tool: Tool
 }) {
   const { points, paths, labels } = o.inspection
@@ -169,8 +175,19 @@ export function MathGizmos({
     selected.find((key) => paths[key]),
     selected.find((key) => labels[key]),
   ])
+  const highlight = hover && points[hover] ? hover : selected.length === 1 ? selected[0] : undefined
+  const trace = highlight && motions.get(highlight)
   return (
     <g className="mc-gizmos" pointerEvents="none">
+      {trace && tool === 'select' && (
+        <PointTrace
+          q={s.byId.get(trace.id)!}
+          motion={trace}
+          ins={o.inspection}
+          z={z}
+          drive={highlight === selected[0] ? drive : undefined}
+        />
+      )}
       {Object.entries(paths).map(([id, d]) => {
         const row = s.byId.get(id)
         if (!row) return null
@@ -286,43 +303,41 @@ export function MathGizmos({
       {Object.entries(points).map(([id, p]) => {
         const q = s.byId.get(id)
         if (!q || !allow(id)) return null
-        const free = isFree(q),
-          drag = draggable(q),
+        const motion = motions.get(id)
+        if (!motion) return null
+        const drag = !motion.fixed,
           picked = on(id),
           ink = drag ? blue : violet
-        if (direct && !drag && !picked && !related.has(id)) return null
-        const name = free
-          ? '점 이동'
-          : q.kind === 'PointOnPath'
-            ? '경로를 따라 이동'
-            : q.kind === 'RotatePoint' || q.kind === 'ArcEnd'
-              ? '회전 · Shift 15°'
-              : q.kind === 'Division'
-                ? '내분비 조절 · Shift 10%씩'
-                : q.kind === 'DilatePoint'
-                  ? '배율 조절 · Shift 0.1씩'
-                  : '연결된 점 · 기준점을 이동하세요'
+        const note = s.notes.get(id)?.fields
+        if (direct && !drill && !picked && !related.has(id)) {
+          if (note?.visible === 'false' || note?.isGuide === 'true') return null
+          if (
+            !labels[id] &&
+            !note?.label &&
+            !(Number(note?.pointSize) > 0) &&
+            (motion.fixed || note?.pointSize === '0')
+          )
+            return null
+        }
+        const [name, tip] = motionHint(motion, q, selected[0] === id ? drive : undefined)
         return (
           <g
             key={id}
             data-mid={id}
             data-part="point"
+            data-motion={motion.local ?? (motion.fixed ? 'fixed' : 'linked')}
+            role="button"
+            tabIndex={tool === 'select' ? 0 : undefined}
+            aria-pressed={active.has(id)}
             transform={'translate(' + p.x + ' ' + p.y + ') scale(' + 1 / z + ')'}
             pointerEvents="all"
             style={{ cursor: tool !== 'select' ? 'crosshair' : drag ? 'move' : 'pointer' }}
-            aria-label={id + ' · ' + name.split(' · ')[0]}
-            aria-description={free ? 'Shift 방향 고정 · Ctrl/⌘ 맞춤 해제' : name.split(' · ').slice(1).join(' · ')}
+            aria-label={id + ' · ' + name}
+            aria-description={tip}
           >
             <circle r={10} fill="transparent" />
             {(picked || related.has(id)) && <circle r={8} fill={ink} opacity={0.13} />}
-            {drag ? (
-              <>
-                <circle r={free ? 4 : 4.75} fill={picked ? ink : 'white'} stroke={ink} strokeWidth={1.25} />
-                {!free && <circle r={1.85} fill={picked ? 'white' : ink} />}
-              </>
-            ) : (
-              <path d="M0 -4L4 0 0 4 -4 0Z" fill={picked ? ink : 'white'} stroke={ink} strokeWidth={1.2} />
-            )}
+            <PointGlyph motion={motion} active={picked} ink={ink} />
           </g>
         )
       })}

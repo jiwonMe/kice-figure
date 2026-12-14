@@ -7,16 +7,14 @@ import { labelPt, lineWidth, pointSize } from '../../src/math/dials'
 import { readSource, pointKinds, pathKinds, setFields, setAnnotation, unquote, quote } from '../../src/math/source'
 import { coordinates, length } from '../../src/math/coordinates'
 import { rowLabel, displayLabel, updateLabel, type Edit } from '../../src/math/edit'
-import {
-  toggleIds,
-  moveHandle,
-  pointT,
-  constrained,
-  centerOf,
-  draggable,
-  type Handle,
-} from '../../src/math/manipulate'
+import { toggleIds, pointT, constrained, centerOf, type Handle } from '../../src/math/manipulate'
 import { canPick, type Tool, type Hit } from '../../src/math/construction'
+import { usePointMotions } from './usePointMotions'
+import { choice } from './PointTrace'
+import type { MotionRequest } from '../../src/math/motion/solve'
+import { usePointKeys } from './usePointKeys'
+import { pointIntent } from './point-intent'
+import { MotionPicker } from './MotionPicker'
 import { MathInk, MathGizmos, Sketch } from './MathInk'
 import { loadMath, type Output } from './math-runtime'
 import './math-paper.css'
@@ -72,6 +70,22 @@ export function MathPaper(props: Props) {
     props
   const { inspection: ins, scene } = output
   const src = useMemo(() => readSource(output.dsl), [output])
+  const [hover, aim] = useState<string>()
+  const motions = usePointMotions(
+    mark,
+    output,
+    src,
+    tool === 'select' ? (selected.length === 1 ? selected[0] : hover) : undefined,
+  )
+  const [driver, setDriver] = useState<{ id: string; name: string }>()
+  const [expanded, expand] = useState(false)
+  const selectedPoint = selected.length === 1 ? motions.get(selected[0]) : undefined
+  const drive = selectedPoint
+    ? choice(selectedPoint, driver?.id === selectedPoint.id ? driver.name : undefined)?.name
+    : undefined
+  useEffect(() => {
+    if (!selectedPoint || selectedPoint.fixed) expand(false)
+  }, [selectedPoint])
   const [draft, show] = useState<Output>()
   const [drill, dive] = useState(false)
   useEffect(() => {
@@ -87,8 +101,8 @@ export function MathPaper(props: Props) {
       window.removeEventListener('blur', reset)
     }
   }, [direct])
+  const paper = useRef<SVGSVGElement>(null)
   const gripHint = useGripHint()
-  const [hover, aim] = useState<string>()
   const [cursor, point] = useState<Vec>()
   const [readout, measure] = useState('')
   const [box, outline] = useState<Frame>()
@@ -102,9 +116,10 @@ export function MathPaper(props: Props) {
   const [invalid, alert] = useState(false)
   const [pending, request] = useState(false)
   const skip = disabled || pending || !!renaming
-  const queue = useRef<{ busy: boolean; next?: string }>({ busy: false }).current
+  const queue = useRef<{ busy: boolean; next?: string | MotionRequest }>({ busy: false }).current
   function stop() {
     gripHint.clear()
+    expand(false)
     action.current = undefined
     version.current++
     queue.next = undefined
@@ -125,18 +140,23 @@ export function MathPaper(props: Props) {
     },
     [],
   )
-  function preview(dsl: string) {
+  function compute(value: string | MotionRequest) {
+    return typeof value === 'string' ? loadMath({ ...mark, dsl: value }) : loadMath(mark, false, false, value)
+  }
+  function preview(dsl: string | MotionRequest) {
     if (queue.busy) {
       queue.next = dsl
       return
     }
     const seq = version.current
     queue.busy = true
-    loadMath({ ...mark, dsl })
+    compute(dsl)
       .then(
         (r) => {
           if (seq === version.current) {
             show(r)
+            if (typeof dsl !== 'string' && r.motion)
+              measure(r.motion.distance < 0.001 ? '이 방향으로는 이동할 수 없어요' : r.motion.detail)
             alert(false)
           }
         },
@@ -151,6 +171,25 @@ export function MathPaper(props: Props) {
         if (next && action.current) preview(next)
       })
   }
+  async function finishMotion(value: MotionRequest, ids: string[]) {
+    action.current = undefined
+    queue.next = undefined
+    const seq = ++version.current
+    request(true)
+    try {
+      const result = await compute(value)
+      if (seq !== version.current) return
+      show(result)
+      if (result.dsl !== mark.dsl) await commit({ dsl: result.dsl, ids })
+      else if (result.motion?.distance !== undefined && result.motion.distance < 0.001)
+        props.warn('이 방향으로는 움직이지 않습니다. 표시된 경로나 다른 이동 기준을 선택하세요.')
+    } catch (e) {
+      if (seq === version.current) props.warn(e)
+    } finally {
+      request(false)
+      if (seq === version.current) stop()
+    }
+  }
   async function apply(edit: Edit) {
     request(true)
     try {
@@ -162,6 +201,39 @@ export function MathPaper(props: Props) {
       stop()
     }
   }
+  usePointKeys({
+    paper,
+    motions,
+    selected,
+    direct,
+    scale: c?.scale ?? 1,
+    active: tool === 'select' && !renaming && !!c,
+    busy: !!(skip || expanded),
+    cancel: action.current ? stop : undefined,
+    select,
+    open: () => expand(true),
+    rename,
+    move: (ids, delta) => {
+      const id = ids[0],
+        from = ins.points[id]
+      if (!from || (motions.get(id)?.fixed && ids.length === 1)) return
+      const next = pointIntent(
+        src,
+        motions,
+        output,
+        { id, part: 'point' },
+        ids,
+        drive,
+        from,
+        { x: from.x + delta.x, y: from.y + delta.y },
+        false,
+        0,
+        z,
+      )
+      if (typeof next !== 'string') void finishMotion(next, ids)
+      else if (next !== mark.dsl) void apply({ dsl: next, ids })
+    },
+  })
   function worldPoint(e: Pointer | MouseEvent, p: Vec, h?: Handle): Hit {
     const q = h && src.byId.get(h.id)
     const at = c?.world(p) ?? { x: 0, y: 0 }
@@ -222,7 +294,9 @@ export function MathPaper(props: Props) {
         if (
           id &&
           a.handle &&
-          !['labelSize', 'pointSize', 'lineWidth', 'axisEnd', 'axisLabel'].includes(a.handle.part)
+          !['direction', 'depth', 'labelSize', 'pointSize', 'lineWidth', 'axisEnd', 'axisLabel'].includes(
+            a.handle.part,
+          )
         )
           select(toggleIds(a.prev, id, a.multi))
         stop()
@@ -245,9 +319,9 @@ export function MathPaper(props: Props) {
       return
     }
     const q = src.byId.get(h.id)
-    if (h.part === 'point' && q && a.ids.length === 1 && !draggable(q)) {
+    if (h.part === 'point' && a.ids.length === 1 && motions.get(h.id)?.fixed) {
       if (finish) {
-        props.warn('이 점은 다른 요소에서 계산됩니다. 기준점을 움직이거나 관계식을 수정하세요.')
+        props.warn('이 점은 고정된 식과 조건으로 결정됩니다. 연결된 경로나 함수식을 편집하세요.')
         stop()
       }
       return
@@ -291,33 +365,50 @@ export function MathPaper(props: Props) {
       } else preview(edit.dsl)
       return
     }
-    const samples = q && ins.parameters?.[q.positional[0]]
-    const dsl = moveHandle(a.origin, h, a.ids, a.from, p, e.shiftKey, tick(e), samples, z)
+    const dsl = pointIntent(src, motions, a.origin, h, a.ids, drive, a.from, p, e.shiftKey, tick(e), z)
+    if (typeof dsl !== 'string') {
+      point(p)
+      if (finish) void finishMotion(dsl, a.ids)
+      else preview(dsl)
+      return
+    }
     if (q) {
       const s = readSource(dsl),
         row = s.byId.get(q.id)!
       const f = row.fields
       const format = (n: number) => String(+n.toFixed(3))
       const size =
-        h.part === 'labelSize'
-          ? format(labelPt(s, row)) + ' pt'
-          : h.part === 'pointSize'
-            ? '점 크기 ' + format(pointSize(s, row))
-            : h.part === 'lineWidth'
-              ? '선 굵기 ' + format(lineWidth(s, row))
-              : h.part === 'radius'
-                ? 'r ' + format(+f.radius)
-                : h.part === 'angle'
-                  ? '각 표시 ' + format(+f.radius)
-                  : h.part === 'azimuth'
-                    ? format(+f.azimuth) + '° · ' + format(+f.elevation) + '°'
-                    : h.part === 'point' && q.kind === 'Division'
-                      ? format(+f.m) + ' ∶ ' + format(+f.n)
-                      : h.part === 'point' && q.kind === 'RotatePoint'
-                        ? format(+f.angle) + '°'
-                        : h.part === 'point' && q.kind === 'DilatePoint'
-                          ? '× ' + format(+f.factor)
-                          : ''
+        h.part === 'direction'
+          ? format((Math.atan2(+f.uy, +f.ux) * 180) / Math.PI) + '°'
+          : h.part === 'depth'
+            ? '깊이 Y ' + format(+f.y)
+            : h.part === 'point' && q.kind === 'Point3D'
+              ? 'X ' + format(+f.x) + ' · Z ' + format(+f.z)
+              : h.part === 'point' && f.offset != null && Number.isFinite(+f.offset)
+                ? '거리 ' + format(+f.offset)
+                : h.part === 'point' && q.kind === 'PointOnPath'
+                  ? 't = ' + format(+f.t)
+                  : h.part === 'point' && q.kind === 'ArcEnd'
+                    ? format((+f.angle * 180) / Math.PI) + '°'
+                    : h.part === 'labelSize'
+                      ? format(labelPt(s, row)) + ' pt'
+                      : h.part === 'pointSize'
+                        ? '점 크기 ' + format(pointSize(s, row))
+                        : h.part === 'lineWidth'
+                          ? '선 굵기 ' + format(lineWidth(s, row))
+                          : h.part === 'radius'
+                            ? 'r ' + format(+f.radius)
+                            : h.part === 'angle'
+                              ? '각 표시 ' + format(+f.radius)
+                              : h.part === 'azimuth'
+                                ? format(+f.azimuth) + '° · ' + format(+f.elevation) + '°'
+                                : h.part === 'point' && q.kind === 'Division'
+                                  ? format(+f.m) + ' ∶ ' + format(+f.n)
+                                  : h.part === 'point' && q.kind === 'RotatePoint'
+                                    ? format(+f.angle) + '°'
+                                    : h.part === 'point' && q.kind === 'DilatePoint'
+                                      ? '× ' + format(+f.factor)
+                                      : ''
       measure(size)
     }
     point(p)
@@ -338,6 +429,11 @@ export function MathPaper(props: Props) {
     e.stopPropagation()
     const ids = h && !selected.includes(h.id) ? [h.id] : selected
     if (h) select(ids)
+    const motion = h && motions.get(h.id)
+    if (h && h.part === 'point' && ids.length === 1 && motion && !motion.local && !motion.fixed) {
+      expand(true)
+      return
+    }
     props.context({ x: e.clientX, y: e.clientY, hit: worldPoint(e, p, h), ids })
   }
   function startLabel(e: MouseEvent<SVGSVGElement>) {
@@ -349,7 +445,7 @@ export function MathPaper(props: Props) {
       rename('@axis:' + h.id)
       return
     }
-    if (h.part === 'axisEnd') return
+    if (h.part === 'axisEnd' || h.part === 'depth' || h.part === 'direction') return
     const q = src.byId.get(h.id)
     if (q && (h.part === 'lineWidth' || h.part === 'pointSize')) {
       const n = src.notes.get(q.id)?.fields
@@ -398,6 +494,7 @@ export function MathPaper(props: Props) {
       data-wait={skip || undefined}
     >
       <svg
+        ref={paper}
         {...gripHint.events}
         className="mc-surface"
         aria-label={direct ? '도판 수학 손잡이' : '수학 작도판'}
@@ -455,12 +552,35 @@ export function MathPaper(props: Props) {
           allow={allow}
           direct={!!direct}
           drill={drill}
+          motions={motions}
+          drive={drive}
           tool={tool}
         />
         {box && <rect {...box} fill="#0d99ff18" stroke="#0d99ff" strokeWidth={1 / z} pointerEvents="none" />}
         <Sketch tool={tool} hits={hits} cursor={cursor} output={output} z={z} />
       </svg>
-      {!skip && !cursor && tool === 'select' && gripHint.hint}
+      {!skip && !cursor && tool === 'select' && selectedPoint && (
+        <MotionPicker
+          m={selectedPoint}
+          ins={ins}
+          z={z}
+          width={scene.width * z}
+          height={scene.height * z}
+          drive={drive}
+          open={expanded}
+          expand={expand}
+          direct={!!direct}
+          choose={(name) => setDriver({ id: selectedPoint.id, name })}
+          rename={() => rename(selectedPoint.id)}
+          edit={() => {
+            const p = ins.points[selectedPoint.id]
+            if (!p || !c) return
+            if (direct) props.context({ x: 0, y: 0, hit: { ...c.world(p), id: selectedPoint.id }, ids: selected })
+            else select(selectedPoint.sources.length ? selectedPoint.sources : selected)
+          }}
+        />
+      )}
+      {!skip && !cursor && !expanded && tool === 'select' && gripHint.hint}
       {cursor && c && (
         <small
           className={'mc-coord' + (invalid ? ' mc-invalid' : '')}

@@ -1,0 +1,53 @@
+.mc-paper button.mc-motion {
+  position: absolute;
+  pointer-events: auto;
+  z-index: 5;
+  color: #f5f5f5;
+  background: #2c2c2c;
+  border: 1px solid #ffffff12;
+  border-radius: 7px;
+  box-shadow:
+    0 2px 6px #0003,
+    0 0 0 0.5px #0003;
+  font: 500 11px/1.2 var(--font);
+  padding: 0 7px;
+  height: 26px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.mc-paper button.mc-motion:is(:hover, :focus-visible, [aria-expanded='true']) {
+  background: #383838;
+  outline: 1px solid var(--selection);
+}
+.mc-paper button.mc-motion svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+.mc-paper button.mc-motion svg:first-child {
+  color: #c5a6ff;
+}
+.mc-paper button.mc-motion span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: white;
+}
+.selection-menu.mc-motion-menu {
+  min-width: 176px;
+  max-width: 286px;
+  max-height: min(340px, var(--radix-dropdown-menu-content-available-height));
+  overflow: auto;
+  z-index: 250;
+}
+.selection-menu.mc-motion-menu[data-state='closed'] {
+  pointer-events: none;
+  animation: none;
+  visibility: hidden;
+}
+.selection-menu.mc-motion-menu [role='menuitem'] span {
+  overflow-wrap: anywhere;
+}

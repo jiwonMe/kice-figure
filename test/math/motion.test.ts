@@ -1,0 +1,185 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import test from "node:test";
+import {coordinates} from "../../src/math/coordinates.js";
+import {dialsFor} from "../../src/math/dials.js";
+import {inspectMath} from "../../src/math/inspect.js";
+import {mathLibrary} from "../../src/math/library.js";
+import {moveHandle, type Handle} from "../../src/math/manipulate.js";
+import {pointMotions} from "../../src/math/motion/inputs.js";
+import {solveMotion} from "../../src/math/motion/solve.js";
+import {studyPoint} from "../../src/math/motion/study.js";
+import {mathPresets} from "../../src/math/presets.js";
+import {renderMathSync} from "../../src/math/render.js";
+import {readSource} from "../../src/math/source.js";
+import type {MathDiagramMark, Vec} from "../../src/math/types.js";
+
+function mark(dsl: string): MathDiagramMark {
+  return {type: "mathDiagram", x: 0, y: 0, width: 750, dsl};
+}
+const exam = (name: string): string =>
+  JSON.parse(readFileSync("examples/reference/" + name + "-F01.figure.json", "utf8")).marks[0].dsl;
+const source = (rows: string) => mathPresets.mathBlank.dsl + "\n" + rows.trim() + "\n";
+const view = (dsl: string) => {
+  const m = mark(dsl),
+    print = renderMathSync(m, true),
+    inspection = inspectMath(m, print);
+  const coords = coordinates(inspection.frame!, print.scene);
+  const world = (id: string) => coords.world(inspection.points[id]);
+  const to = (id: string, p: Vec, part: Handle["part"] = "point", shift = false) =>
+    moveHandle({dsl, ...print, inspection}, {id, part}, [id], inspection.points[id], coords.canvas(p), shift, 0);
+  const solve = (ids: string[], delta: Vec, drive?: string) =>
+    solveMotion(m, {ids, delta, frame: inspection.frame!, drive});
+  return {dsl, m, inspection, coords, points: inspection.points, world, to, solve};
+};
+const near = (x: number, y: number, tol = 0.001) => assert(Math.abs(x - y) < tol, x + " ≠ " + y);
+const delta = (a: Vec, b: Vec, x: number, y: number, tol = 0.014) => {
+  near(b.x - a.x, x, tol);
+  near(b.y - a.y, y, tol);
+};
+
+test("sliding a foot translates only its source and preserves the perpendicular and the hit offset", () => {
+  const a = view(mathPresets.mathTriangle.dsl);
+  const result = a.solve(["H"], {x: 33, y: 12});
+  const b = view(result.dsl);
+  for (const id of ["B", "C"]) assert.deepEqual(b.points[id], a.points[id]);
+  for (const id of ["A", "H"]) delta(a.points[id], b.points[id], 33, 0);
+  near(result.error, 12);
+  assert.match(b.dsl, /H: Projection\(A onto B -> C\)/);
+  assert.deepEqual(a.solve(["H"], {x: 0, y: 42}).dsl, a.dsl);
+  const oblique = view(
+    source("A: FreePoint(0,2)\nB: FreePoint(-1,-1)\nC: FreePoint(1,1)\nH: Projection(A onto B -> C)"),
+  );
+  const shifted = view(oblique.solve(["H"], {x: 30, y: 0}).dsl);
+  delta(oblique.points.H, shifted.points.H, 15, -15);
+  near(shifted.world("A").y - shifted.world("A").x, 2);
+});
+
+test("midpoint and centroid can use shared or pinned parents without moving a common point twice", () => {
+  const a = view(mathPresets.mathCentroid.dsl);
+  const moved = {x: 19, y: -13};
+  const b = view(a.solve(["M"], moved).dsl);
+  for (const id of ["B", "C", "M"]) delta(a.points[id], b.points[id], 19, -13);
+  const c = view(a.solve(["M"], moved, "B").dsl);
+  delta(a.points.B, c.points.B, 38, -26);
+  assert.deepEqual(a.points.C, c.points.C);
+  const both = view(a.solve(["M", "G"], moved).dsl);
+  for (const id of ["M", "G"]) delta(a.points[id], both.points[id], 19, -13);
+  assert.match(both.dsl, /M: MidPoint\(B, C\)/);
+  assert.match(both.dsl, /G: Centroid\(A, B, C\)/);
+});
+
+test("solver probes distinguish true motion from values that cancel in constructions", () => {
+  const flat = view(source('g: Function("2", xMin=1,xMax=3)\nF: PointOnPath(g,t=0)\nT: Projection(F onto Axis(y))'));
+  assert.equal(studyPoint(flat.m, "T", flat.inspection.frame!)!.fixed, true);
+  const noBranch = view(source('f: Function("x^2-1",xMin=-3,xMax=3)\nQ: Intersect(Axis(x),f,index=1)'));
+  assert(pointMotions(readSource(noBranch.dsl)).get("Q")!.fixed);
+  assert.throws(() => noBranch.solve(["Q"], {x: 10, y: 18}));
+  const exact = view(exam("2027-CSAT-math_common-Q14"));
+  for (const id of ["P", "Q"]) assert(studyPoint(exact.m, id, exact.inspection.frame!)!.fixed);
+  const active = studyPoint(exact.m, "R", exact.inspection.frame!)!;
+  assert(!active.fixed);
+  const r = view(exact.solve(["R"], {x: 5, y: -10}).dsl);
+  assert.match(r.dsl, /@solve: a = root\(1.01, 2;/);
+  assert.notEqual(r.dsl, exact.dsl);
+  for (const id of ["P", "Q"]) delta(exact.points[id], r.points[id], 0, 0, 0.00001);
+  assert.equal(r.dsl.replace(/^@let: q = .*$/m, "@let: q = -1"), exact.dsl);
+});
+
+test("exact angles, dependent input chains and roots remain formulas; only independent variables change", () => {
+  const a = view(
+    source(
+      "@let: a = 4 # 길이의 제곱\n@solve: t = root(0,4; t^2-a)\n@let: u = t/2\nP: FreePoint(%{t},%{u})\nQ: FreePoint(%{u},1)".replaceAll(
+        "%{",
+        "$" + "{",
+      ),
+    ),
+  );
+  const next = a.solve(["P"], {x: 30, y: -15});
+  const b = view(next.dsl);
+  delta(a.points.P, b.points.P, 30, -15);
+  delta(a.points.Q, b.points.Q, 15, 0);
+  assert.equal(b.dsl.replace(/^@let: a = [\d.]+/m, "@let: a = 4"), a.dsl);
+  const mixed = view(a.solve(["Q"], {x: 16, y: 11}).dsl);
+  delta(a.points.Q, mixed.points.Q, 16, 11);
+  assert.match(mixed.dsl, /Q: FreePoint\(\$\{u\}, /);
+  const sample = view(exam("2028-SAMPLE-math_sample-Q17"));
+  assert.deepEqual(
+    pointMotions(readSource(sample.dsl))
+      .get("P")!
+      .drives.map((g) => g.name),
+    ["변수 a"],
+  );
+  const nextExam = sample.solve(["P"], {x: -10, y: 77});
+  assert.equal(nextExam.dsl.replace(/^@let: a = [\d.]+/m, "@let: a = 2"), sample.dsl);
+  assert.notEqual(nextExam.dsl, sample.dsl);
+  const edge = view(exam("2027-SEP-math_calc-Q26"));
+  const changed = view(edge.solve(["P"], {x: 10, y: 13}).dsl);
+  assert.equal(changed.dsl.replace(/^@let: a = [\d.]+/m, "@let: a = 1"), edge.dsl);
+  assert.notEqual(changed.dsl, edge.dsl);
+});
+
+test("offset, direction, tangent, depth and external division grips preserve their construction type", () => {
+  const a = view(
+    source(
+      [
+        "O: FreePoint(0,0)",
+        "B: FreePoint(2,0)",
+        "d: DirectionalOffset(B,O -> B,offset=1)",
+        "v: VectorOffset(O, ux=3,uy=4,offset=-1)",
+        "p: Point3D(O, x=1,y=1,z=1)",
+        "c: Circle(center=O,through=B)",
+        "t: PointOnPath(c,t=0.25)",
+        "q: TangentLine(t on c, offset=-1)",
+        "r: Division(O,B,m=3,n=1,kind=external)",
+        "l: Division(O,B,m=1,n=3,kind=external)",
+        "e: ArcEnd(center=O,radiusPoint=B,angle=1.5707963267948966)",
+      ].join("\n"),
+    ),
+  );
+  const aim = (id: string, x: number, y: number, part?: Handle["part"]) => view(a.to(id, {x, y}, part));
+  const b = aim("d", 1.5, 2);
+  near(b.world("d").x, 1.5);
+  near(b.world("d").y, 0);
+  assert.match(b.dsl, /offset=-0\.5/);
+  const v = aim("v", 1.2, 1.6);
+  assert.match(v.dsl, /ux=3, uy=4, offset=2/);
+  const spin = aim("v", 0.8, -0.6, "direction");
+  near(spin.world("v").x, 0.8);
+  near(spin.world("v").y, -0.6);
+  near(+readSource(spin.dsl).byId.get("v")!.fields.offset, -1);
+  const t = aim("q", 2, 3);
+  near(t.world("q").x, 2);
+  near(t.world("q").y, 2);
+  near(aim("r", 4, 2).world("r").x, 4);
+  near(aim("l", -2, 1).world("l").x, -2);
+  assert(aim("l", 1, 1).world("l").x < 0);
+  const p = a.world("p");
+  const plane = aim("p", 3, 2);
+  near(+readSource(plane.dsl).byId.get("p")!.fields.y, 1);
+  const depth = aim("p", p.x + 0.5, p.y + 0.5, "depth");
+  const f = readSource(depth.dsl).byId.get("p")!.fields;
+  near(+f.y, 1 + Math.SQRT2);
+  assert.equal(f.x, "1");
+  assert.equal(f.z, "1");
+  const angle = dialsFor(a.dsl, ["e"]).numbers.find((d) => d.name === "회전각 °")!;
+  near(angle.value, 90);
+  near(view(angle.set(180)).world("e").x, -2);
+});
+
+test("unframed charts use the printed axes even under hatching and with a single input point", () => {
+  for (const code of ["CAL-03", "CAL-05", "CAL-06"]) {
+    const chart = view(mathLibrary.find((x) => x.code === code)!.dsl);
+    assert(chart.inspection.frame);
+    if (code !== "CAL-05") {
+      near(chart.world("A").x, -1);
+      near(chart.world("A").y, 0);
+    } else {
+      near(chart.world("P").x, 3);
+      near(chart.world("P").y, -2);
+      const next = view(chart.solve(["T"], {x: 9, y: 11}).dsl);
+      assert.match(next.dsl, /@frame:/);
+      assert.notEqual(next.world("T").x, chart.world("T").x);
+    }
+  }
+});

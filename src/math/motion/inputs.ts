@@ -1,0 +1,221 @@
+import {parentsOf} from "../edit.js";
+import {inputsOf} from "../parameters.js";
+import {formatRow, pointKinds, type Source, type Declaration} from "../source.js";
+import {external, localPoint, numeric, offsets, type Local} from "./local.js";
+
+/** An edit can only change a numeric literal or an independent @let. Never
+ * replace an expression, an @solve root, a construction, or a branch index. */
+export type Input = {
+  owner: string;
+  field: string;
+  value: number;
+  lo?: number;
+  hi?: number;
+};
+export type Drive = {name: string; inputs: Input[]; axis?: import("../types.js").Vec; caption?: string};
+export type Motion = {
+  id: string;
+  local?: Local;
+  sources: string[];
+  drives: Drive[];
+  fixed: boolean;
+};
+export type Motions = Map<string, Motion>;
+export const keyOf = (v: Input) => v.owner + "." + v.field;
+const unique = (values: Input[]) => [...new Map(values.map((v) => [keyOf(v), v])).values()];
+const tokenNames = (v: string) => v.match(/\b[A-Za-z_]\w*\b(?!\s*\()/g) ?? [];
+const expressions = (text: string) => [...text.matchAll(/\$\{([^{}]+)\}/g)].flatMap((m) => tokenNames(m[1]));
+
+function parameters(s: Source) {
+  const values = inputsOf(s);
+  const refs = new Map<string, string[]>();
+  for (const line of s.lines) {
+    const m = line.match(/^\s*@(let|solve)\s*:\s*([a-zA-Z_]\w*)\s*=\s*([^#]+)/);
+    if (m) refs.set(m[2], tokenNames(m[3]));
+  }
+  return (parts: string[]) => {
+    const controls: Input[] = [];
+    const seen = new Set<string>();
+    const visit = (name: string) => {
+      if (seen.has(name)) return;
+      seen.add(name);
+      const item = values.get(name);
+      if (item) controls.push({owner: "@", field: name, value: item.value});
+      else refs.get(name)?.forEach(visit);
+    };
+    for (const part of parts) expressions(part).forEach(visit);
+    return controls;
+  };
+}
+
+function ownFields(s: Source, q: Declaration, variables: ReturnType<typeof parameters>): Input[] {
+  const {id: owner, fields: f, positional: p} = q;
+  function number(field: string, raw: string | undefined, lo?: number, hi?: number): Input[] {
+    if (numeric(raw)) return [{owner, field, value: +raw!, lo, hi}];
+    return raw ? variables([raw]) : [];
+  }
+  const field = (key: string, lo?: number, hi?: number) => number(key, f[key], lo, hi);
+  if (offsets.has(q.kind)) {
+    const v = field("offset");
+    return v.length ? v : variables([f.ux ?? "", f.uy ?? ""]);
+  }
+  switch (q.kind) {
+    case "FreePoint":
+      return [...number("x", p[0]), ...number("y", p[1])];
+    case "Point3D":
+      return ["x", "z", "y"].flatMap((k) => field(k));
+    case "RotatePoint":
+    case "ArcEnd":
+      return field("angle");
+    case "DilatePoint":
+      return field("factor");
+    case "Division": {
+      // One ratio has only one degree of freedom. Prefer the editable
+      // numerator; on an extension preserve its side of the denominator.
+      const m = field("m", 0.00001),
+        n = field("n", 0.00001);
+      const symbols = [...m, ...n].filter((v) => v.owner === "@");
+      if (symbols.length) return symbols;
+      if (!m.length) return n;
+      if (external(q) && numeric(f.n)) {
+        if (+f.m > +f.n) m[0].lo = +f.n + 0.0001;
+        else m[0].hi = +f.n - 0.0001;
+      }
+      return m;
+    }
+    case "PointOnPath": {
+      const path = s.byId.get(p[0]);
+      // When two functions share a named endpoint, a point at t=0/1
+      // typically owns the tangent or a fill boundary. Move that input,
+      // so both branches continue to meet at the selected point.
+      if (path && ["Function", "FunctionGraph"].includes(path.kind) && (+f.t === 0 || +f.t === 1)) {
+        const key = +f.t === 0 ? "xMin" : "xMax";
+        const edge = path.fields[key];
+        if (
+          edge &&
+          /^\$\{[A-Za-z_]\w*\}$/.test(edge) &&
+          s.rows.some((r) => r.id !== path.id && r.fields[key === "xMin" ? "xMax" : "xMin"] === edge)
+        ) {
+          const vars = variables([edge]);
+          if (vars.length === 1) return vars;
+        }
+      }
+      const unlimited = path && ["Line", "Ray"].includes(path.kind);
+      const t = field("t", path?.kind === "Line" ? undefined : 0, unlimited ? undefined : 1);
+      // In t=(a-L)/(U-L), the graph limits L and U cancel. Changing
+      // them would rescale a graph when the user meant to move a point.
+      if (!path || t.every((v) => v.owner !== "@")) return t;
+      const limits = new Set(variables(["xMin", "xMax", "tMin", "tMax"].map((k) => path.fields[k] ?? "")).map(keyOf));
+      const independent = t.filter((v) => !limits.has(keyOf(v)));
+      return independent.length ? independent : t;
+    }
+    case "Circle":
+      return field("radius", 0.0001);
+    case "Function":
+    case "FunctionGraph":
+    case "ParametricCurve":
+    case "Parametric":
+      return variables(p);
+    case "Ellipse":
+    case "Hyperbola":
+      return field("a", 0.0001);
+  }
+  return [];
+}
+
+function groupInputs(raw: Input[]): Drive[] {
+  const groups = new Map<string, Input[]>();
+  for (const q of unique(raw)) {
+    const name = q.owner === "@" ? "변수 " + q.field : q.owner;
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name)!.push(q);
+  }
+  const drives = [...groups].map(([name, inputs]) => ({name, inputs}));
+  return drives;
+}
+
+/** Stop traversal at the closest independent controls. The default
+ * projection moves its source, leaving its supporting line intact.
+ * The user may switch the driving point without altering the DSL. */
+export function pointMotions(s: Source): Motions {
+  const variables = parameters(s);
+  const result: Motions = new Map();
+  const known = new Map<string, Input[]>();
+  const visiting = new Set<string>();
+  function visit(id: string): Input[] {
+    const q = s.byId.get(id);
+    if (!q || visiting.has(id)) return [];
+    if (known.has(id)) return known.get(id)!;
+    visiting.add(id);
+    const own = unique(ownFields(s, q, variables));
+    const local = own.some((v) => v.owner === "@") ? undefined : localPoint(q);
+    const sources = parentsOf(s, q).filter((k) => s.byId.get(k)?.section === "objects");
+    const anchor = [
+      "Projection",
+      "ReflectPoint",
+      "TranslatePoint",
+      "Tangent",
+      "ConicTangent",
+      "ClosestPointOnPath",
+      "QuadTangent",
+      "QuadFDTangent",
+      "PolyTangent",
+      "FuncTangent",
+    ].includes(q.kind);
+    let values = own,
+      other: Input[] = [];
+    if (!values.length && q.kind !== "FreePoint") {
+      const links = sources.map(visit);
+      if (anchor && links[0]?.length) {
+        values = links[0];
+        other = links.slice(1).flat();
+      } else values = unique(links.flat());
+    }
+    if (pointKinds.has(q.kind)) {
+      // Cabinet depth has a separate grip. The front face moves in X,Z.
+      if (local === "space") values = values.filter((v) => v.field !== "y");
+      const groups = groupInputs(values);
+      const together = {name: groups.map((q) => q.name.replace(/^변수 /, "")).join(" · "), inputs: values};
+      const drives = groups.length > 1 && values.length <= 12 ? [together, ...groups] : groups;
+      if (other.length) {
+        const used = new Set(drives.map((d) => d.name));
+        drives.push(...groupInputs(other).filter((d) => !used.has(d.name)));
+      }
+      result.set(id, {id, local, sources, drives, fixed: !local && !drives.length});
+      values = drives[0]?.inputs ?? [];
+    }
+    visiting.delete(id);
+    known.set(id, values);
+    return values;
+  }
+  for (const q of s.rows) if (pointKinds.has(q.kind)) visit(q.id);
+  return result;
+}
+
+/** Patch all changes to one row in a single pass, retaining comments,
+ * constraints, field expressions and annotation identities. */
+export function inputWriter(s: Source, inputs: Input[]) {
+  const symbols = inputsOf(s);
+  return (values: number[]) => {
+    const lines = s.lines.slice();
+    const touched = new Map<string, {fields: Record<string, number>; p: string[]}>();
+    for (const [i, {owner, field, value}] of inputs.entries()) {
+      if (values[i] === value) continue;
+      if (owner === "@") {
+        const decl = symbols.get(field)!;
+        lines[decl.index] = decl.head + values[i] + decl.end;
+        continue;
+      }
+      const q = s.byId.get(owner)!;
+      if (!touched.has(owner)) touched.set(owner, {fields: {}, p: q.positional.slice()});
+      const patch = touched.get(owner)!;
+      if (q.kind === "FreePoint") patch.p[field === "x" ? 0 : 1] = String(values[i]);
+      else patch.fields[field] = values[i];
+    }
+    for (const [id, change] of touched) {
+      const q = s.byId.get(id)!;
+      lines[q.index] = formatRow(q, change.fields, change.p);
+    }
+    return lines.join("\n");
+  };
+}

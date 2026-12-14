@@ -82,8 +82,8 @@ export function dialsFor(dsl: string, ids: string[]) {
     const f = q.fields;
     const note = s.notes.get(q.id)?.fields ?? {};
     if (rows.length === 1) {
-      const free = isFree(q);
-      if (free || q.kind === "Text")
+      const free = q.kind === "FreePoint";
+      if (q.kind === "FreePoint" || q.kind === "Text")
         for (const [i, key] of ["x", "y"].entries()) {
           add(
             (free ? "점 " : "글자 ") + key.toUpperCase(),
@@ -101,8 +101,32 @@ export function dialsFor(dsl: string, ids: string[]) {
             key.toUpperCase(),
           );
         }
+      if (q.kind === "Point3D" || q.kind === "VectorOffset") {
+        const controls =
+          q.kind === "Point3D"
+            ? [
+                ["x", "공간 X"],
+                ["y", "깊이 Y"],
+                ["z", "높이 Z"],
+              ]
+            : [
+                ["ux", "방향 X"],
+                ["uy", "방향 Y"],
+              ];
+        for (const [k, name] of controls) add(name, +f[k], both, (v) => setFields(dsl, q.id, {[k]: tidy(v)}));
+      }
       for (const [key, [name, bounds]] of Object.entries(variables)) {
         if (f[key] == null) continue;
+        if (key === "angle" && q.kind === "ArcEnd") {
+          add(
+            "회전각 °",
+            tidy((+f.angle * 180) / Math.PI),
+            degrees,
+            (v) => setFields(dsl, q.id, {angle: tidy((v * Math.PI) / 180)}),
+            "각도 °",
+          );
+          continue;
+        }
         const angle = key === "radius" && q.kind === "AngleAnnotation";
         const b: Bounds = angle ? [4, 500, 1] : bounds;
         add(

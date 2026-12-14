@@ -1,0 +1,96 @@
+import { useEffect, type RefObject } from 'react'
+import type { Vec } from '../../src/math/types'
+import type { Motions } from '../../src/math/motion/inputs'
+
+type Commands = {
+  paper: RefObject<SVGSVGElement | null>
+  motions: Motions
+  selected: string[]
+  direct?: boolean
+  scale: number
+  active: boolean
+  busy: boolean
+  cancel?: () => void
+  move: (ids: string[], delta: Vec) => void
+  select: (ids: string[]) => void
+  open: () => void
+  rename: (id: string) => void
+}
+export function usePointKeys({
+  paper,
+  motions,
+  selected,
+  direct,
+  scale,
+  active,
+  busy,
+  cancel,
+  move,
+  select,
+  open,
+  rename,
+}: Commands) {
+  useEffect(() => {
+    if (!active) return
+    function key(e: KeyboardEvent) {
+      const target = e.target
+      if (
+        !paper.current ||
+        e.defaultPrevented ||
+        e.isComposing ||
+        !(target instanceof Element) ||
+        target.closest('input,textarea,select,[contenteditable=true],[role=slider],[role=menu]')
+      )
+        return
+      if (!paper.current.getClientRects().length || paper.current.closest('[inert],[aria-hidden=true]')) return
+      if (direct && document.querySelector('[role=dialog]:not([data-state=closed])')) return
+      if (document.querySelector('[role=menu]:not([data-state=closed])')) return
+      const take = () => {
+        e.preventDefault()
+        e.stopPropagation()
+      }
+      if (cancel) {
+        if (e.key === 'Escape') {
+          take()
+          cancel()
+        }
+        return
+      }
+      const focus = paper.current.contains(target)
+        ? target.closest('[data-part=point]')?.getAttribute('data-mid')
+        : null
+      if (focus && (e.key === 'Enter' || e.key === ' ')) {
+        take()
+        if (!busy) select(e.shiftKey ? [...new Set([...selected, focus])] : [focus])
+        return
+      }
+      const ids = focus && !selected.includes(focus) ? [focus] : selected
+      if (!ids.length || ids.some((id) => !motions.has(id))) return
+      if (e.key === 'F2' && ids.length === 1) {
+        take()
+        if (!busy) rename(ids[0])
+        return
+      }
+      if (e.key === 'F10' && e.shiftKey && ids.length === 1) {
+        const m = motions.get(ids[0])
+        if (m && !m.local && !m.fixed) {
+          take()
+          select(ids)
+          open()
+        }
+        return
+      }
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp'].includes(e.key) || e.altKey) return
+      take()
+      if (busy) return
+      const mod = e.ctrlKey || e.metaKey
+      const step = direct ? (e.shiftKey ? 10 : mod ? 0.1 : 1) : scale * (e.shiftKey ? 0.5 : mod ? 0.01 : 0.1)
+      const x = e.key === 'ArrowRight' ? step : e.key === 'ArrowLeft' ? -step : 0
+      const y = e.key === 'ArrowDown' ? step : e.key === 'ArrowUp' ? -step : 0
+      if (ids !== selected) select(ids)
+      move(ids, { x, y })
+    }
+    window.addEventListener('keydown', key, true)
+    return () => window.removeEventListener('keydown', key, true)
+  })
+}

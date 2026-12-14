@@ -5,6 +5,7 @@ import fs from "node:fs";
 import canvasProperties from "./editor-cases/canvas-properties.mjs";
 import sections from "./editor-cases/sections.mjs";
 import probability from "./editor-cases/probability.mjs";
+import motion from "./editor-cases/math-motion.mjs";
 import math from "./editor-cases/math.mjs";
 import illustration from "./editor-cases/illustration.mjs";
 import library from "./editor-cases/library.mjs";
@@ -23,6 +24,7 @@ import charts from "./editor-cases/charts.mjs";
 
 const tests = {
   ...math,
+  ...motion,
   ...sections,
   ...probability,
   ...canvasProperties,

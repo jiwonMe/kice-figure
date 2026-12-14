@@ -2,13 +2,13 @@ import { type PointerEvent as Pointer, useState, useLayoutEffect, useRef } from 
 import { createPortal } from 'react-dom'
 import './grip-hint.css'
 
-type Context = { x: number; y: number; name: string; details?: string; value?: string }
+type Context = { x: number; y: number; name: string; details?: string; value?: string; avoid?: Element | null }
 const targets = '[data-mid], [data-resize-selection], [data-page-edge], [data-gap], .size-button'
 const normalize = (s: string) => s.replace(/\s+/g, ' ').trim()
 
 // Keep shortcuts distinct from the operation. aria-description always retains
 // the full instruction, including when there isn't room for a long tooltip.
-export function GripHint({ x, y, name, details, value }: Context) {
+export function GripHint({ x, y, name, details, value, avoid }: Context) {
   const tip = useRef<HTMLDivElement>(null)
   const title = normalize(name)
   const lines = normalize(details ?? '')
@@ -21,10 +21,20 @@ export function GripHint({ x, y, name, details, value }: Context) {
     // dialog, and at the rim of a small selection outside the artboard.
     const left = Math.min(window.innerWidth - rect.width - 8, x - rect.width / 2)
     const top = y - rect.height - 17
+    const obstacle = avoid?.getBoundingClientRect()
+    const conflict =
+      obstacle &&
+      left + rect.width > obstacle.left &&
+      left < obstacle.right &&
+      top < obstacle.bottom &&
+      top + rect.height > obstacle.top
     el.style.left = Math.max(8, Math.round(left)) + 'px'
     el.style.top =
-      Math.max(8, Math.round(top > 8 ? top : Math.min(window.innerHeight - rect.height - 8, y + 25))) + 'px'
-  }, [x, y, title, details, value])
+      Math.max(
+        8,
+        Math.round(top > 8 && !conflict ? top : Math.min(window.innerHeight - rect.height - 8, y + 25)),
+      ) + 'px'
+  }, [x, y, title, details, value, avoid])
   return createPortal(
     <div ref={tip} className="grip-hint" role="tooltip">
       <div className="grip-name">
@@ -75,6 +85,7 @@ export function useGripHint() {
         x: e.clientX,
         y: e.clientY,
         name,
+        avoid: e.currentTarget.parentElement?.querySelector('[data-slot="point-motion"]'),
         details: g.getAttribute('aria-description') ?? '',
         value: g.getAttribute('data-value') ?? '',
       })

@@ -1,3 +1,5 @@
+import {axesInfo} from "./axes.js";
+import {setFrame} from "./edit.js";
 import {exportSvgFromString} from "#kicedraw-engine";
 import {
   appendDeclarations,
@@ -13,6 +15,23 @@ import type {Vec, Frame, MathDiagramMark, MathInspection} from "./types.js";
 import {vectors} from "./vectors.js";
 import type {MathResult} from "./render.js";
 
+/** Auto-fit uses the rendered paths and margins, not just @axes. Anchor
+ * inspection to the two untrimmed starts of the printed axis shafts, so
+ * adding hit markers cannot change the fit of a one-point drawing. */
+function axesFrame(source: Source, {items, width, height}: MathResult["scene"]) {
+  const bounds = axesInfo(source, [])?.bounds;
+  const axes = items.find(
+    (q) => q.kind === "path" && q.d.length < 240 && /^M[^A-Za-z]+L[^A-Za-z]+M[^A-Za-z]+L[^A-Za-z]+$/.test(q.d),
+  );
+  if (!bounds || axes?.kind !== "path") return;
+  const numbers = axes.d.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi)?.map(Number);
+  if (!numbers || numbers.length !== 8) return;
+  const [x0, oy, , y1, ox, y0, x1] = numbers;
+  if (ox !== x1 || oy !== y1) return;
+  const unit = bounds.xMin !== 0 ? (x0 - ox) / bounds.xMin : (oy - y0) / bounds.yMin;
+  if (!Number.isFinite(unit) || unit <= 0 || Math.abs(oy - y0 - unit * bounds.yMin) > 0.01) return;
+  return {x: -ox / unit, y: (oy - height) / unit, width: width / unit, height: height / unit};
+}
 function inferFrame(source: Source, points: Record<string, Vec>, w: number, h: number) {
   if (source.frame) return source.frame;
   const anchors = source.rows.flatMap((q) =>
@@ -35,7 +54,9 @@ function inferFrame(source: Source, points: Record<string, Vec>, w: number, h: n
  * tangencies, constraints and projections as in the actual print. No
  * approximate reimplementation of those constructions in the UI. */
 export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true): MathInspection {
-  const source = readSource(m.dsl),
+  const original = readSource(m.dsl);
+  const fixed = !original.frame && axesFrame(original, print.scene);
+  const source = fixed ? readSource(setFrame(m.dsl, fixed)) : original,
     {width, height, renderer, widthMm} = print.scene;
   const lines = source.lines.slice(),
     extra: string[] = [];
@@ -87,7 +108,7 @@ export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true
   for (const q of source.rows) {
     if (!sample || !source.frame || samples.length >= 400 || !pathKinds.has(q.kind)) continue;
     if (["Segment", "Line", "Vector", "Ray", "Circle"].includes(q.kind)) continue;
-    if (q.kind === "Function" && +q.fields.xMax > +q.fields.xMin) continue;
+    if (["Function", "FunctionGraph"].includes(q.kind) && +q.fields.xMax > +q.fields.xMin) continue;
     const count = 48;
     parameters[q.id] = new Array<Vec>(count + 1);
     for (let i = 0; i <= count; i++) {
