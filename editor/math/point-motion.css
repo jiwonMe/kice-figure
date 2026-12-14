@@ -152,3 +152,32 @@
   .mc-paper .mc-hit-point { r: 15px; }
   .selection-menu.mc-motion-menu [role='menuitem'] { min-height: 38px; font-size: 13px; }
 }
+
+.mc-paper .mc-motion-bar button.mc-link-button {
+  width: 28px;
+  padding: 0;
+  color: #ff977c;
+  box-shadow: inset 1px 0 #ffffff18;
+  border-radius: 0;
+  background: #f2482214;
+}
+.mc-paper .mc-motion-bar button.mc-link-button[data-linked] {
+  color: #99d6ff;
+  background: #0d99ff1c;
+}
+.selection-menu.mc-link-menu {
+  width: min(236px, calc(100vw - 24px));
+}
+.mc-link-menu p {
+  margin: 4px 6px 0;
+  border-top: 1px solid #ffffff1f;
+  padding: 8px 5px 5px;
+  color: #bdbdbd;
+  font-size: 11px;
+}
+.mc-motion-menu [data-slot='point-link-choice'] .mc-variable {
+  max-width: 135px;
+  margin-left: auto;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}

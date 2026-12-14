@@ -29,7 +29,7 @@ function pathSamples(ins: MathInspection, z: number) {
   return points
 }
 
-type Panel = 'values' | 'construct' | 'compact' | 'relation' | 'relations' | 'branches'
+type Panel = 'values' | 'construct' | 'compact' | 'relation' | 'relations' | 'branches' | 'links'
 type View = {
   w: number
   h: number
@@ -52,6 +52,7 @@ export function useMotionPosition(
   panel: Panel = 'values',
   trailing = 0,
   alternatives?: Vec[],
+  linkCount = 0,
 ) {
   const bar = useRef<HTMLDivElement>(null)
   const [view, setView] = useState<View>()
@@ -107,8 +108,8 @@ export function useMotionPosition(
     () =>
       x == null || y == null
         ? undefined
-        : motionPosition({ x, y }, source, output, z, span, view, panel, trailing, alternatives),
-    [x, y, source, output, z, span, view, panel, trailing, alternatives],
+        : motionPosition({ x, y }, source, output, z, span, view, panel, trailing, alternatives, linkCount),
+    [x, y, source, output, z, span, view, panel, trailing, alternatives, linkCount],
   )
   return { bar, placement }
 }
@@ -126,6 +127,7 @@ function motionPosition(
   panel: Panel,
   trailing: number,
   alternatives?: Vec[],
+  linkCount = 0,
 ) {
   const span = view?.w || preferredSpan
   const ins = output.inspection
@@ -224,14 +226,16 @@ function motionPosition(
   // the side with room to see both the original and the proposed geometry.
   const preferred = best.top + h / 2 < y ? 'top' : 'bottom'
   const main = panel === 'construct'
-  const relations = panel === 'relation' || panel === 'relations' || panel === 'branches'
-  const accessory = relations ? (panel === 'relation' ? 28 : 56) : h > 30 ? 36 : 28
+  const linkMenu = panel === 'links'
+  const relations = linkMenu || panel === 'relation' || panel === 'relations' || panel === 'branches'
+  const accessory = relations ? (panel === 'relation' || linkMenu ? 28 : 56) : h > 30 ? 36 : 28
   const buttonWidth = main ? span - accessory - trailing : accessory
   const trigger = best.left + (main ? 0 : span - accessory - trailing)
-  const pw = panel === 'values' ? 258 : 268
+  const pw = linkMenu ? 236 : panel === 'values' ? 258 : 268
   const narrow = view && view.right - view.left < 500
-  const ph =
-    panel === 'branches'
+  const ph = linkMenu
+    ? Math.min(480, 82 + linkCount * (h > 30 ? 38 : 30))
+    : panel === 'branches'
       ? (h > 30 ? 158 : 132) + Math.min(192, (h > 30 ? 41 : 37) * (alternatives?.length ?? 2))
       : relations
         ? narrow

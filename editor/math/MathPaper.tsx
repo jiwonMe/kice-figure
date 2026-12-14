@@ -1,3 +1,4 @@
+import { usePointLinks } from './PointLinks'
 import { SnapOverlay, snapCaption } from '../canvas/snapping/SnapOverlay'
 import { useMathSnapping, type Alignment, type Intent, type Keys } from './useMathSnapping'
 import type { Boundary } from '../../src/graphics/snap/pick'
@@ -174,6 +175,14 @@ export function MathPaper(props: Props) {
   const [alternative, offer] = useState<EditOption>()
   const [pending, request] = useState(false)
   const skip = disabled || pending || !!renaming
+  const pathLinks = usePointLinks(
+    src,
+    output,
+    mark,
+    tool === 'select' && !cursor && !skip ? selectedPoint?.id : undefined,
+    z,
+    magnet.targets,
+  )
   const queue = useRef<{ busy: boolean; next?: { dsl: Intent; alignment?: Alignment } }>({ busy: false }).current
   function stop() {
     gripHint.clear()
@@ -628,6 +637,7 @@ export function MathPaper(props: Props) {
       motion &&
       (direct ||
         src.rows.some((r) => isRelation(r) && r.positional.includes(h.id)) ||
+        pathLinks?.id === h.id ||
         motion.drives.some((d) => d.held) ||
         (motion.local !== 'free' && motion.local !== 'space') ||
         pointStack(ins.points, ins.points[h.id], z).length > 1)
@@ -774,7 +784,10 @@ export function MathPaper(props: Props) {
         )}
         {box && <rect {...box} fill="#0d99ff18" stroke="#0d99ff" strokeWidth={1 / z} pointerEvents="none" />}
         <Sketch tool={tool} hits={hits} cursor={cursor} output={output} z={z} />
-        {magnet.snap && cursor && (!invalid || magnet.snap.kind === 'border') && <SnapOverlay snap={magnet.snap} z={z} />}
+        {pathLinks?.snap && <SnapOverlay snap={pathLinks.snap} z={z} />}
+        {magnet.snap && cursor && (!invalid || magnet.snap.kind === 'border') && (
+          <SnapOverlay snap={magnet.snap} z={z} />
+        )}
       </svg>
       {highlight && (
         <span
@@ -854,6 +867,7 @@ export function MathPaper(props: Props) {
       )}
       {!initial && !skip && !cursor && !alternative && tool === 'select' && selectedPoint && (
         <MotionPicker
+          pathLinks={pathLinks}
           hold={hold}
           m={selectedPoint}
           pick={selectPoint}

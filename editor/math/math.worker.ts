@@ -1,3 +1,5 @@
+import { verifiedLinks } from '../../src/math/snapping/verify-links'
+import type { LinkQuery, Attachment } from '../../src/math/snapping/link'
 import { verifyBranches } from '../../src/math/branches/verify'
 import { nearbyPointEdit, type PointAttempt } from '../../src/math/motion/nearby'
 import { studyPoint, type StudyRequest } from '../../src/math/motion/study'
@@ -21,18 +23,24 @@ export type Request = {
   arrange?: boolean | string[]
   motion?: MotionRequest
   nearby?: PointAttempt
+  links?: LinkQuery
   study?: { id: string; frame: MotionRequest['frame']; trace?: StudyRequest; alternatives?: boolean | 'verified' }
 }
 export type Reply =
+  | { id: number; links: Attachment[] }
   | { id: number; studied: ReturnType<typeof studyPoint> }
   | { id: number; value: Output }
   | { id: number; error: string; issues?: Diagnostic[]; proposed?: string }
 
 self.onmessage = async ({
-  data: { id, mark, local, arrange, motion, study, nearby, transient },
+  data: { id, mark, local, arrange, motion, study, nearby, links, transient },
 }: MessageEvent<Request>) => {
   let reply: Reply
   try {
+    if (links) {
+      self.postMessage({ id, links: verifiedLinks(mark.dsl, links) } satisfies Reply)
+      return
+    }
     if (study) {
       const studied = studyPoint(mark, study.id, study.frame, study.trace, !!study.alternatives)
       if (studied?.branches && study.alternatives === 'verified') {

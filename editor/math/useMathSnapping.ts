@@ -8,7 +8,8 @@ import type { MotionRequest } from '../../src/math/motion/solve'
 import type { Source } from '../../src/math/source'
 import type { Vec } from '../../src/math/types'
 import { usePointSnapping } from '../canvas/snapping/PointSnapSwitch'
-import type { Output } from './math-runtime'
+import { newLabelCollision } from '../../src/math/snapping/labels'
+import { loadMath, type Output } from './math-runtime'
 
 export type Keys = { ctrlKey: boolean; metaKey: boolean; shiftKey: boolean; pointerType?: string }
 export type Intent = string | MotionRequest
@@ -73,6 +74,33 @@ export function useMathSnapping(
     preview(hit)
     return hit
   }
+  async function avoidLabelOverlap(out: Output, id: string) {
+    const note = s.notes.get(id)
+    const labels = out.inspection.labels
+    if (
+      !note?.fields.label ||
+      note.fields.labelOffset ||
+      !out.scene.warnings.some((w) => w.code === 'SNG-W01') ||
+      !newLabelCollision(output.inspection.labels, labels, id)
+    )
+      return out
+    // Solve only the moved label, using the worker's existing local formula
+    // metrics. A failed arrangement must not discard a valid point gesture.
+    try {
+      const fit = await loadMath(
+        { type: 'mathDiagram', x: 0, y: 0, width: out.scene.width, dsl: out.dsl },
+        false,
+        [id],
+        undefined,
+        true,
+      )
+      if (fit.dsl !== out.dsl && !newLabelCollision(output.inspection.labels, fit.inspection.labels, id))
+        return { ...fit, motion: out.motion }
+    } catch {
+      // Preserve the original position and its print warning.
+    }
+    return out
+  }
   // A slider may have discrete steps, or moving the point onto this
   // corner may degenerate a triangle. Keep the underlying plain gesture.
   async function resolve(run: (v: Intent) => Promise<Output>, value: Intent, alignment?: Alignment) {
@@ -81,12 +109,14 @@ export function useMathSnapping(
     try {
       const out = await run(value)
       const p = out.inspection.points[hit.id]
-      if (out.motion?.choose || (p && length(p, hit.snap.at) * z <= 0.08)) return out
+      if (out.motion?.choose) return out
+      if (p && length(p, hit.snap.at) * z <= 0.08)
+        return prior.current === hit.snap ? avoidLabelOverlap(out, hit.id) : out
     } catch (error) {
       if (hit.snap.kind === 'border') throw error
     }
     if (prior.current === hit.snap) preview()
     return run(raw)
   }
-  return { snap, active, drag, place, clear, resolve }
+  return { snap, active, drag, place, clear, resolve, targets }
 }

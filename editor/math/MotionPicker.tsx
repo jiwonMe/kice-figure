@@ -1,3 +1,4 @@
+import { PointLinkButton, PointLinkItems, type PointLinks } from './PointLinks'
 import { HoldAction, type HoldTools } from './holds/HoldAction'
 import { LockKeyholeOpen } from 'lucide-react'
 import { useMemo, useState } from 'react'
@@ -50,6 +51,7 @@ import './point-motion.css'
 
 type Props = {
   m: Motion
+  pathLinks?: PointLinks
   hold: HoldTools
   row: Declaration
   drive?: string
@@ -76,6 +78,7 @@ type Props = {
 }
 export function MotionPicker({
   m,
+  pathLinks,
   hold,
   row,
   drive,
@@ -104,6 +107,13 @@ export function MotionPicker({
   const [branching, showBranches] = useState(false)
   const branches = m.branches
   const branchWidth = branches ? 54 : 0
+  const linkWidth = pathLinks ? 28 : 0
+  const [linking, showLinks] = useState(false)
+  const linkingNow = !!pathLinks && linking && !open
+  function applyLink(dsl: string) {
+    reset([m.id])
+    apply(dsl)
+  }
   const [mode, setMode] = useState<InputMode>()
   const [fieldIndex, setIndex] = useState(0)
   const position = (next?: InputMode, index = 0) => {
@@ -172,20 +182,21 @@ export function MotionPicker({
   const width = grouped ? 44 : scrubWidth(fields.length)
   const caption = width && local ? local[0] : (readout ?? compact)
   const nameWidth = Math.min(
-    258 - width - rules.width - branchWidth - holdWidth,
+    258 - width - rules.width - branchWidth - holdWidth - linkWidth,
     (current || instant ? Math.min(195, Math.max(96, (width && local ? 53 : 84) + caption.length * 10)) : 106) +
       (stacked ? 25 : 0),
   )
-  const span = holdWidth + nameWidth + width + rules.width + branchWidth + (editable ? 28 : 0)
+  const span = linkWidth + holdWidth + nameWidth + width + rules.width + branchWidth + (editable ? 28 : 0)
   const { bar, placement } = useMotionPosition(
     p,
     source,
     output,
     z,
     span,
-    rules.opened ? 'relation' : branching ? 'branches' : 'values',
-    rules.opened ? 0 : rules.width + (branching ? 0 : branchWidth + holdWidth),
+    rules.opened ? 'relation' : linkingNow ? 'links' : branching ? 'branches' : 'values',
+    rules.opened ? 0 : rules.width + (branching ? 0 : branchWidth + holdWidth + (linkingNow && editable ? 28 : 0)),
     branches?.options,
+    pathLinks?.options.length,
   )
   if (!p || !placement) return null
   const { left, top } = placement
@@ -368,6 +379,7 @@ export function MotionPicker({
             </DropdownMenuItem>
           ))}
           <DropdownMenuSeparator />
+          {pathLinks && <PointLinkItems links={pathLinks} apply={applyLink} />}
           {branches && (
             <DropdownMenuItem onSelect={() => showBranches(true)}>
               <GitFork />
@@ -452,6 +464,9 @@ export function MotionPicker({
           apply={apply}
           edit={(index) => position('values', index)}
         />
+      )}
+      {pathLinks && (
+        <PointLinkButton links={pathLinks} apply={applyLink} place={placement} open={linkingNow} set={showLinks} />
       )}
       {canHold && (
         <HoldAction

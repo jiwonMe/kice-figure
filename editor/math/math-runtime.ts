@@ -1,6 +1,7 @@
 import type { Diagnostic, MathDiagramMark, MathScene } from '../../src/math/types'
 import type { Motion } from '../../src/math/motion/inputs'
 import type { MotionRequest } from '../../src/math/motion/solve'
+import type { Attachment, LinkQuery } from '../../src/math/snapping/link'
 import type { Output, Reply, Request } from './math.worker'
 
 export type { Output }
@@ -25,6 +26,16 @@ type Job = {
   resolve: (data: Output) => void
 }
 const pending = new Map<number, Job>()
+const linkStudies = new Map<number, (links: Attachment[]) => void>()
+export function checkPointLinks(mark: MathDiagramMark, links: LinkQuery, ready: (links: Attachment[]) => void) {
+  worker ??= build()
+  const id = ++serial
+  linkStudies.set(id, ready)
+  worker.postMessage({ id, mark, links } satisfies Request)
+  return () => {
+    linkStudies.delete(id)
+  }
+}
 const studies = new Map<number, (motion?: Motion) => void>()
 export function studyMath(
   mark: MathDiagramMark,
@@ -50,11 +61,17 @@ function reset(message: string) {
   }
   pending.clear()
   studies.clear()
+  linkStudies.clear()
 }
 
 function build() {
   const w = new Worker(new URL('./math.worker.ts', import.meta.url), { type: 'module' })
   w.onmessage = ({ data }: MessageEvent<Reply>) => {
+    if ('links' in data || linkStudies.has(data.id)) {
+      linkStudies.get(data.id)?.('links' in data ? data.links : [])
+      linkStudies.delete(data.id)
+      return
+    }
     if ('studied' in data || studies.has(data.id)) {
       studies.get(data.id)?.('studied' in data ? data.studied : undefined)
       studies.delete(data.id)

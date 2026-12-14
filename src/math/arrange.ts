@@ -10,6 +10,15 @@ export function arrangeLabels(m: MathDiagramMark, initial: MathResult, only?: st
   const pending = new Set(
     initial.scene.warnings.filter((q) => q.code === "SNG-W01" && q.objectId).map((q) => q.objectId!),
   );
+  // A collision between two labels may be reported on the stationary
+  // one. For a scoped repair, also try the requested side of that pair.
+  if (only?.length && pending.size) {
+    const source = readSource(current);
+    for (const id of only) {
+      const note = source.notes.get(id);
+      if (note && !note.fields.labelOffset) pending.add(note.id);
+    }
+  }
   let budget = 96;
   for (const id of pending) {
     const s = readSource(current);

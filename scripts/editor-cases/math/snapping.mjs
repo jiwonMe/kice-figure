@@ -26,6 +26,112 @@ async function start(page, studio = false) {
   return {at, canvas, h, move, align, down, scale};
 }
 export default {
+  async mathAttach({page, wait, get, shot}) {
+    const {at, canvas, h, down, move, align} = await start(page);
+    const links = canvas.locator('[data-slot="point-links"]');
+    const item = (name) => page.getByRole("menuitem", {name, exact: true});
+    await down("P");
+    await move(0, 0.5, 3, 2);
+    await page.mouse.up();
+    await links.click();
+    const intersect = item("교점에 연결 · AB × CD");
+    await intersect.hover();
+    await align("intersection").waitFor();
+    assert.equal(await align().getAttribute("data-snap-targets"), "AB CD");
+    await wait(220);
+    await shot("math-attach");
+    await intersect.click();
+    await wait(430);
+    await moved(h("P"), at(0, 0.5), 0, 0, 0.14);
+    assert.match((await get()).dsl, /P: Intersect\(AB, CD, index=0\)/);
+    await down("A");
+    await move(-3, -2);
+    await page.mouse.up();
+    await wait(500);
+    const next = at(3 / 7, 2 / 7);
+    await moved(h("P"), next, 0, 0, 0.15);
+    await page.mouse.click(...next, {button: "right"});
+    const detach = item("자유점으로 바꾸기 · 현재 위치 유지");
+    await detach.waitFor();
+    await wait(205);
+    await shot("math-attach-release");
+    await detach.click();
+    await wait(370);
+    await moved(h("P"), next, 0, 0, 0.15);
+    assert.match((await get()).dsl, /P: FreePoint\(0\.428\d+, 0\.28\d+\)/);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(360);
+    assert.match((await get()).dsl, /P: Intersect\(AB, CD, index=0\)/);
+  },
+  async mathAttachCircle({page, wait, get, shot}) {
+    await page.goto("http://figure.test/?math=mathCrossing");
+    const canvas = page.locator(".mc-direct"),
+      h = handles(canvas);
+    await h("P").waitFor();
+    const [x, y] = await position(h("A"));
+    await page.mouse.move(...(await position(h("P"))));
+    await page.mouse.down();
+    await page.mouse.move(x - 2, y + 3, {steps: 7});
+    await page.mouse.up();
+    await canvas.locator('[data-slot="point-links"]').click();
+    const target = page.getByRole("menuitem", {name: "교점에 연결 · a × b", exact: true});
+    await target.hover();
+    await canvas.locator('[data-snap-targets="a b"]').waitFor();
+    await wait(195);
+    const menu = await page.locator(".mc-link-menu").boundingBox();
+    assert(
+      x + 10 < menu.x || y + 10 < menu.y || x - 10 > menu.x + menu.width || y - 10 > menu.y + menu.height,
+      "연결 메뉴가 교점을 덮지 않아야 합니다.",
+    );
+    await shot("math-attach-circles");
+    await target.click();
+    await wait(430);
+    await moved(h("P"), [x, y], 0, 0, 0.15);
+    const dsl = (await get()).dsl;
+    assert.match(dsl, /P: Intersect\(a, b, index=1\)/);
+    assert.match(dsl, /ann_A: .*labelPosition="top", pointSize=0, labelDistance=23/);
+    assert.doesNotMatch(dsl, /ann_P: .*labelPosition="top", pointSize=2\.6\)/);
+  },
+  async mathAttachStudio({page, wait, shot}) {
+    const {at, h, down, move, canvas, align} = await start(page, true);
+    await down("P");
+    await move(1, 1, 2, 4);
+    await page.mouse.up();
+    await canvas.locator('[data-slot="point-links"]').click();
+    const route = page.getByRole("menuitem", {name: "경로 위에 연결 · AB", exact: true});
+    await route.hover();
+    await align("line").waitFor();
+    await shot("math-attach-studio");
+    await route.click();
+    await wait(410);
+    await moved(h("P"), at(1, 1), 0, 0, 0.18);
+    await down("P");
+    await move(0, 0.5, -3, 1);
+    await align("intersection").waitFor();
+    await page.mouse.up();
+    await wait(410);
+    await moved(h("P"), at(0, 0.5), 0, 0, 0.18);
+    await canvas.locator('[data-slot="point-links"]').click();
+    await page.getByRole("menuitem", {name: "교점에 연결 · AB × CD", exact: true}).click();
+    await wait(430);
+    await moved(h("P"), at(0, 0.5), 0, 0, 0.18);
+  },
+  async mathAttachPhone({page, wait, shot}) {
+    await page.setViewportSize({width: 390, height: 844});
+    const {h, canvas} = await start(page);
+    await h("Q").tap();
+    await canvas.locator('[data-slot="point-links"]').tap();
+    const menu = page.locator(".mc-link-menu");
+    await menu.waitFor();
+    await wait(210);
+    const box = await menu.boundingBox();
+    assert(box.x >= 0 && box.y >= 0 && box.x + box.width <= 390 && box.y + box.height <= 844);
+    await shot("math-attach-phone");
+    await page.getByRole("menuitem", {name: "자유점으로 바꾸기 · 현재 위치 유지"}).tap();
+    await menu.waitFor({state: "hidden"});
+    await wait(430);
+    await canvas.getByRole("button", {name: "Q 경로·교점 연결"}).waitFor();
+  },
   async mathSnapCircles({page, wait, get, shot}) {
     await page.goto("http://figure.test/?math=mathCrossing");
     const canvas = page.locator(".mc-direct");
