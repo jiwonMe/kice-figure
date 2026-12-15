@@ -19,12 +19,33 @@ export function zoneGauge(m: MapObject, z: MapZone, u: number) {
   if (cx < 0 || cy < 0 || cx > m.width || cy > m.height) return;
   const angle = z.pattern ? inkAngle(z.pattern) : 0;
   const amount = z.pattern?.spacing ?? z.feather!;
-  const arm = (26 + Math.min(amount, 48) * 1.45) * u;
+  // On a small region the usual 45° dial sits directly on the top-right
+  // vertex. Give the whole orbit enough clearance before adding the pitch.
+  const radius = Math.max(...p.map((q) => Math.hypot(q.x - cx, q.y - cy))) / u;
+  const base = radius < 60 ? Math.max(26, radius + 21) : 26;
+  const arm = (base + Math.min(amount, 48) * 1.45) * u;
   const v = {x: Math.cos(angle * rad) * arm, y: -Math.sin(angle * rad) * arm};
   const keep = (x: number, d: number, max: number) =>
     Math.max(11 * u - Math.min(0, d), Math.min(max - 11 * u - Math.max(0, d), x));
-  const origin = {x: keep(cx, v.x, m.width), y: keep(cy, v.y, m.height)};
-  const at = {x: origin.x + v.x, y: origin.y + v.y};
+  // A narrow zone or the edge of the viewport can still put the dial on a
+  // handle. Shift the dial and its pivot together, keeping the angle exact.
+  function place(x: number, y: number) {
+    const origin = {x: keep(x, v.x, m.width), y: keep(y, v.y, m.height)};
+    const at = {x: origin.x + v.x, y: origin.y + v.y};
+    if (at.x < 10 * u || at.y < 10 * u || at.x > m.width - 10 * u || at.y > m.height - 10 * u) return;
+    if (p.some((q) => Math.hypot(at.x - q.x, at.y - q.y) < 20 * u)) return;
+    return {at, origin};
+  }
+  let spot = place(cx, cy);
+  for (const distance of [22, 44, 66]) {
+    if (spot) break;
+    for (let i = 0; i < 12 && !spot; i++) {
+      const a = (angle + i * 30) * rad;
+      spot = place(cx + distance * u * Math.cos(a), cy - distance * u * Math.sin(a));
+    }
+  }
+  if (!spot) return;
+  const {at, origin} = spot;
   return {
     at,
     origin,

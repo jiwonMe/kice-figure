@@ -295,3 +295,21 @@ test("page snaps skip only a moving zone or route, leaving the rest of the map a
   assert.deepEqual(near("via:0:1"), ["zone-0", "pin"]);
   assert.deepEqual(near("zone:0", "road:0"), ["pin"]);
 });
+test("the pattern control leaves a clear hit target for every corner, including close to the page edge", () => {
+  for (const scale of [0.5, 1, 1.4, 2, 3]) {
+    const u = 1 / scale;
+    for (const dx of [0, 81, -81]) {
+      for (let angle = 0; angle < 360; angle += 15) {
+        const z = {
+          ...square,
+          pattern: {...pattern, angle, spacing: 6},
+          vertices: vertices.map(({lon, lat}) => ({lon: lon * 0.4 + dx * 2, lat: lat * 0.4})),
+        };
+        const g = zoneGauge(m, z, u);
+        assert.ok(g);
+        for (const q of zonePath(m, z)!.anchors) assert(Math.hypot(g.at.x - q.x, g.at.y - q.y) >= 20 * u);
+        assert(g.at.x >= 0 && g.at.x <= m.width && g.at.y >= 0 && g.at.y <= m.height);
+      }
+    }
+  }
+});

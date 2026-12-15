@@ -164,7 +164,7 @@ export function ZoneNodes({ m, s, u, moving }: Props & { moving?: Drag }) {
             </g>
           )
         })}
-      {gauge && !points.length && (
+      {gauge && !pick.others?.length && !points.length && (
         <g
           className="ms-gauge"
           data-ms="zoneInk"
