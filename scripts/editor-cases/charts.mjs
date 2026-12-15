@@ -1162,6 +1162,15 @@ export default {
     await cell("A2").click();
     await cell("C2").click({modifiers: ["Control"]});
     assert.equal(await count(), 2);
+    await button("셀 배경색").click();
+    const hex = page.locator(".paint-picker").getByLabel("색상 코드");
+    await hex.fill("84c");
+    await shot("table-color");
+    await hex.press("Enter");
+    await hex.waitFor({state: "hidden"});
+    await wait();
+    assert.equal(await count(), 2);
+    assert.equal(JSON.stringify(await get()).split("#8844cc").length - 1, 2);
     await button("연회색 셀 배경").click();
     await wait();
     await cell("A2").click();

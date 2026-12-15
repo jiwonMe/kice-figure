@@ -1,7 +1,8 @@
 import { SearchSelect } from '@/components/ui/search-select'
 import { changeLevel, changeScope, showPeninsula, koreaGroups, areaName } from '../../src/maps/korea-edit'
 import { useState } from 'react'
-import { ColorControl, Slider } from 'dialkit'
+import { PaintField } from '../properties/PaintField'
+import { Slider } from 'dialkit'
 import { Toggle } from '../properties/DialFields'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { editRegionStyle } from '../../src/maps/categories/edit'
@@ -242,10 +243,10 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
               change={(value) => put({ ...current, value })}
             />
           ) : (
-            <ColorControl
-              label="채우기"
+            <PaintField
+              name="채우기"
               value={resolveCategory(current, map.categories).fill ?? map.landFill ?? '#ffffff'}
-              onChange={(fill) => put(editRegionStyle(map, current, { fill }), 'fill')}
+              change={(fill) => put(editRegionStyle(map, current, { fill }), 'fill')}
             />
           )}
           <Input
@@ -307,10 +308,10 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
                   change={(v) => setClasses({ ...classes, breaks: classes.breaks.with(i - 1, v) })}
                 />
               )}
-              <ColorControl
-                label={classes.legend?.labels?.[i] ?? binLabel(classes.breaks, i)}
+              <PaintField
+                name={classes.legend?.labels?.[i] ?? binLabel(classes.breaks, i)}
                 value={color}
-                onChange={(v) => setClasses({ ...classes, colors: classes.colors.with(i, v) }, `colors.${i}`)}
+                change={(v) => setClasses({ ...classes, colors: classes.colors.with(i, v) }, `colors.${i}`)}
               />
             </div>
           ))}

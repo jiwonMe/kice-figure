@@ -1,3 +1,4 @@
+import { PaintButton } from '../../properties/PaintPicker'
 import { useRef } from 'react'
 import {
   ArrowDown,
@@ -277,17 +278,17 @@ function GroupList({ s }: { s: Studio }) {
       </h3>
       <div className="ms-row">
         <span>채우기</span>
-        <label className="mp-color" title="분류 색 변경 · C">
+        <PaintButton
+          className="mp-color"
+          title="분류 색 변경 · C"
+          label="분류 색"
+          triggerRef={p.colorFocus}
+          value={active.fill}
+          change={(fill) => p.update(active.id, { fill }, 'color')}
+        >
           <PaintChip g={active} />
           <span>{active.fill.toUpperCase()}</span>
-          <input
-            type="color"
-            aria-label="분류 색"
-            ref={p.colorFocus}
-            value={/^#[0-9a-f]{6}$/i.test(active.fill) ? active.fill : '#aaaaaa'}
-            onChange={(e) => p.update(active.id, { fill: e.target.value }, 'color')}
-          />
-        </label>
+        </PaintButton>
       </div>
       <MapPattern s={s} p={active.pattern} apply={(pattern, k) => p.update(active.id, { pattern }, k)} />
       <details className="ms-detail">

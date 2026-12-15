@@ -44,7 +44,7 @@ export function useMapPaint({ m, paths, change, select, selectDistricts, notify,
   const [emptyOnly, protect] = useState(false)
   const [page, panel] = useState<'palette' | 'legend'>('palette')
   const [stay, remember] = useState<CategoryLegend>()
-  const colorFocus = useRef<HTMLInputElement>(null)
+  const colorFocus = useRef<HTMLButtonElement>(null)
   const set = useMemo(() => m.categories ?? defaultCategories(m), [m])
   const rows = useMemo(
     () =>

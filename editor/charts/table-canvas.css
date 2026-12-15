@@ -133,12 +133,18 @@
   align-items: center;
   gap: 4px;
 }
-.table-tools input[type='color'] {
-  width: 22px;
-  height: 22px;
-  cursor: pointer;
-  border: 0;
-  padding: 0;
+.table-tools .table-ink {
+  padding: 0 4px;
+  min-width: 24px;
+}
+.table-tools .table-ink span {
+  background-clip: content-box;
+  border: 2px solid transparent;
+  box-shadow: 0 0 0 2px #aba8b7;
+  border-radius: 4px;
+}
+.table-tools .table-ink[aria-expanded='true'] span {
+  box-shadow: 0 0 0 2px var(--blue);
 }
 .table-tools input[type='number'] {
   background: #fff1;

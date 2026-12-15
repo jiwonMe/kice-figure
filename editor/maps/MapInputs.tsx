@@ -1,3 +1,4 @@
+import { PaintButton } from '../properties/PaintPicker'
 import { CheckBox } from '@/components/ui/check'
 import { Numeric } from '../properties/PropertyControls'
 import type { ReactNode } from 'react'
@@ -58,20 +59,15 @@ export function Swatch({
   label: string
   change: (color: string) => void
 }) {
-  const plain = color.match(/^#([\da-f])([\da-f])([\da-f])$/i)
-  const hex = plain
-    ? '#' +
-      plain
-        .slice(1)
-        .map((v) => v + v)
-        .join('')
-    : /^#[\da-f]{6}$/i.test(color)
-      ? color
-      : '#808080'
   return (
-    <label className="ms-color" style={{ backgroundColor: color }} title={label + ' · ' + color}>
-      <input type="color" aria-label={label} value={hex} onChange={(e) => change(e.target.value)} />
-    </label>
+    <PaintButton
+      className="ms-color"
+      style={{ backgroundColor: color }}
+      label={label}
+      title={label + ' · ' + color}
+      value={color}
+      change={change}
+    />
   )
 }
 export function LabelField({

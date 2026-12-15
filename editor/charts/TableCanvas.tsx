@@ -1,3 +1,4 @@
+import { PaintButton } from '../properties/PaintPicker'
 import { useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
 import {
@@ -178,13 +179,13 @@ export function TableCanvas(props: Props) {
     const to = same ? editingCell : next(editingCell, reverse)
     begin(to, paired(to) && (same ? !reverse : reverse) ? 1 : 0, undefined, applying ? doc : undefined)
   }
-  function change(action: () => TableMark, after?: (q: ReturnType<typeof cellGrid>) => void) {
+  function change(action: () => TableMark, after?: (q: ReturnType<typeof cellGrid>) => void, key?: string) {
     try {
       const value = action()
       const result = cellGrid(value)
-      update([[markPath(id), value]])
+      update([[markPath(id), value]], key && id + ':cell:' + key)
       if (after) after(result)
-      if (!document.activeElement?.closest('.cell-answer-grip')) focus()
+      if (!document.activeElement?.closest('.cell-answer-grip, .paint-picker')) focus()
     } catch (error) {
       warn(error instanceof Error ? error.message : '표를 수정할 수 없습니다.')
     }
@@ -221,8 +222,8 @@ export function TableCanvas(props: Props) {
   function decorate(kind: CellDecoration) {
     change(() => decorateCells(m, selected, kind))
   }
-  function paint(style: TableStyle) {
-    change(() => styleCells(m, selected, style))
+  function paint(style: TableStyle, key?: string) {
+    change(() => styleCells(m, selected, style), undefined, key)
   }
   function clear() {
     change(() => clearCells(m, selected))
@@ -646,13 +647,14 @@ export function TableCanvas(props: Props) {
                   <span className="table-swatch" style={{ background: fill }} />
                 </button>
               ))}
-              <input
-                aria-label="셀 배경색"
-                title="셀 배경색"
-                type="color"
-                value={active.style.fill?.match(/^#[a-f\d]{6}$/i)?.[0] ?? '#ffffff'}
-                onChange={(e) => paint({ fill: e.target.value })}
-              />
+              <PaintButton
+                label="셀 배경색"
+                className="table-ink"
+                value={active.style.fill ?? '#ffffff'}
+                change={(fill, key) => paint({ fill }, key)}
+              >
+                <span className="table-swatch" style={{ background: active.style.fill ?? '#ffffff' }} />
+              </PaintButton>
               <i />
               <button aria-label="셀 선택 해제" title="셀 선택 해제 (Esc)" onClick={() => select(undefined)}>
                 <Check />

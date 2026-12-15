@@ -4,6 +4,13 @@ import {readChoices, selectChoice} from "./select.mjs";
 const button = (page, name) => page.getByRole("button", {name, exact: true});
 const studio = (page) => page.locator(".map-studio");
 const input = (page, name) => studio(page).getByLabel(name, {exact: true});
+async function color(page, name, hex) {
+  await input(page, name).click();
+  const code = page.locator(".paint-picker").getByLabel("색상 코드");
+  await code.fill(hex);
+  await code.press("Enter");
+  await code.waitFor({state: "hidden"});
+}
 const startMap = async (page, kind = "한국 지도") => {
   await button(page, kind).first().click();
   await studio(page).locator(".ms-sheet").waitFor();
@@ -86,7 +93,15 @@ export default {
     await input(page, "분류 이름 2").fill("강원권");
     await input(page, "분류 이름 2").blur();
     await choose(page, "수도권 분류 선택");
-    await input(page, "분류 색").fill("#a8bfff");
+    await page.keyboard.press("c");
+    const code = page.locator(".paint-picker").getByLabel("색상 코드");
+    await code.fill("#AABBCC99");
+    await code.press("Enter");
+    assert.equal(await code.getAttribute("aria-invalid"), "true");
+    await code.press("Escape");
+    await code.waitFor({state: "hidden"});
+    assert(await st.isVisible());
+    await color(page, "분류 색", "#a8bfff");
     await choose(page, "평행선 무늬");
     await input(page, "지도에 분류 범례 표시").check();
     await wait();
@@ -1433,7 +1448,7 @@ export default {
     const old = Number(await width.inputValue());
     await drag(st.locator('[data-knob="width"]'), 0, -27);
     assert(Math.abs(Number(await width.inputValue()) - old - 1.5) < 0.01);
-    await input(page, "선택 주·도 경계 색").fill("#2757af");
+    await color(page, "선택 주·도 경계 색", "#2757af");
     await wait();
     await shot("map-province-border");
     await choose(page, "선택 주·도 경계 모양 복사");
@@ -1493,7 +1508,7 @@ export default {
     assert.equal(await st.locator("[data-edge]").count(), 1);
     await query.press("Enter");
     await choose(page, "선택 주·도 경계 실선");
-    await input(page, "선택 주·도 경계 색").fill("#c02c42");
+    await color(page, "선택 주·도 경계 색", "#c02c42");
     await input(page, "선택 주·도 경계 굵기").fill("2.3");
     await input(page, "선택 주·도 경계 굵기").press("Enter");
     await query.fill("California Nevada");
@@ -1538,7 +1553,7 @@ export default {
     assert(!(await input(page, "선택 권역 경계 표시").isChecked()));
     await input(page, "선택 권역 경계 표시").check();
     await choose(page, "선택 권역 경계 긴 파선");
-    await input(page, "선택 권역 경계 색").fill("#451ea5");
+    await color(page, "선택 권역 경계 색", "#451ea5");
     await shot("map-macroregion");
     await choose(page, "완료");
     await selectChoice(input(page, "지역 구분 기준"), {label: "행정구역 · 주·도"});
@@ -1591,7 +1606,7 @@ export default {
     await choose(page, "선택 국경선 일점쇄선");
     const width = input(page, "선택 국경선 굵기");
     const old = Number(await width.inputValue());
-    await input(page, "선택 국경선 색").fill("#a03165");
+    await color(page, "선택 국경선 색", "#a03165");
     await wait();
     await shot("map-border-pair");
     await drag(st.locator('[data-knob="width"]'), 0, -18);
@@ -1618,7 +1633,7 @@ export default {
     await choose(page, "선택 국경선 모양 붙여넣기");
     await pickFrontier(page, "250/276", "Shift");
     assert.equal(await st.locator("[data-border][data-active]").count(), 2);
-    await input(page, "선택 국경선 색").fill("#bc4727");
+    await color(page, "선택 국경선 색", "#bc4727");
     await wait();
     await pickFrontier(page, "250/276", "Control");
     assert.equal(await st.locator("[data-border][data-active]").count(), 1);
@@ -1628,7 +1643,7 @@ export default {
     assert(!(await input(page, "선택 국경선 표시").isChecked()));
     await choose(page, "해안선");
     await choose(page, "해안선 긴 파선");
-    await input(page, "해안선 색").fill("#356dac");
+    await color(page, "해안선 색", "#356dac");
     await shot("map-border-shore");
     await result(page);
     const m = await get();
@@ -1659,7 +1674,7 @@ export default {
     await choose(page, "주·도 경계 파선");
     await input(page, "주·도 경계 굵기").fill(".26");
     await input(page, "주·도 경계 굵기").press("Enter");
-    await input(page, "주·도 경계 색").fill("#778899");
+    await color(page, "주·도 경계 색", "#778899");
     await button(st.getByRole("group", {name: "경계선 종류"}), "국경선").click();
     await selectChoice(input(page, "두 나라 사이 국경선"), "124/840");
     await choose(page, "선택 국경선 이중선");
@@ -1768,7 +1783,7 @@ export default {
     await choose(page, "경계선 편집");
     await choose(page, "도곽");
     await choose(page, "도곽 긴 파선");
-    await input(page, "도곽 색").fill("#c7456d");
+    await color(page, "도곽 색", "#c7456d");
     const value = input(page, "도곽 굵기");
     await drag(st.locator('[data-knob="width"]'), 0, -18);
     await wait();
