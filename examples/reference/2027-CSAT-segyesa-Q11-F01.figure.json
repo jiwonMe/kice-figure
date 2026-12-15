@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 225, "height": 230},
+  "description": "2027-CSAT-segyesa-Q11-F01 · 동남아시아 동부 해안의 음영 지역 · 원본의 도곽과 음영 경계를 판독하여 경위도로 옮긴 개략도이다. Natural Earth의 현대 해안선에 맞춰 표시했으며 당시의 정확한 경계나 면적을 뜻하지 않는다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "동남아시아 동부 해안의 음영 지역",
+      "x": 9.96,
+      "y": 10,
+      "width": 205.85,
+      "height": 208.4,
+      "projection": "mercator",
+      "centralMeridian": 104.6845,
+      "scale": 12.716119,
+      "equator": 294.85,
+      "stretchY": 1.002748,
+      "fontSize": 19,
+      "strokeWidth": 0.86,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "zones": [
+        {
+          "name": "해안 음영",
+          "mode": "curve",
+          "vertices": [
+            {"lon": 105.5979, "lat": 18.37697, "corner": true},
+            {"lon": 105.68441, "lat": 17.69838, "corner": true},
+            {"lon": 106.03043, "lat": 17.5115, "corner": true},
+            {"lon": 106.10907, "lat": 17.13717, "corner": true},
+            {"lon": 106.42363, "lat": 17.06221, "corner": true},
+            {"lon": 106.65955, "lat": 16.53667, "corner": true},
+            {"lon": 107.21003, "lat": 16.23571, "corner": true},
+            {"lon": 107.54032, "lat": 15.972, "corner": true},
+            {"lon": 107.17857, "lat": 15.59466, "corner": true},
+            {"lon": 107.77624, "lat": 15.59466, "corner": true},
+            {"lon": 107.95711, "lat": 15.34523},
+            {"lon": 108.46828, "lat": 15.02735},
+            {"lon": 108.71993, "lat": 14.34459},
+            {"lon": 108.62556, "lat": 13.20206},
+            {"lon": 108.94012, "lat": 12.74353, "corner": true},
+            {"lon": 108.47614, "lat": 12.16152, "corner": true},
+            {"lon": 107.96498, "lat": 12.13085},
+            {"lon": 107.68187, "lat": 11.73953},
+            {"lon": 107.17071, "lat": 11.69346, "corner": true},
+            {"lon": 106.91906, "lat": 11.05532},
+            {"lon": 107.21003, "lat": 10.36179, "corner": true},
+            {"lon": 108.15371, "lat": 9.66673},
+            {"lon": 109.96244, "lat": 11.28614},
+            {"lon": 110.51293, "lat": 14.42056},
+            {"lon": 108.23236, "lat": 17.5115},
+            {"lon": 106.35285, "lat": 18.5555}
+          ],
+          "fill": "#7f7f7f"
+        }
+      ],
+      "detail": 0.44,
+      "islandMinArea": 0.88
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 10},
+          "y": {"value": 9.92},
+          "x2": {"value": 225},
+          "y2": {"value": 9.92},
+          "stroke": {"value": "#141414"},
+          "strokeWidth": {"value": 1.06}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 215.76},
+          "y": {"value": 218.37},
+          "x2": {"value": 225},
+          "y2": {"value": 218.37},
+          "stroke": {"value": "#141414"},
+          "strokeWidth": {"value": 0.97}
+        }
+      }
+    }
+  ]
+}

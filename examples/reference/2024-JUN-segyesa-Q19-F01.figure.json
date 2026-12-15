@@ -1,0 +1,324 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 467, "height": 540},
+  "description": "2024-JUN-segyesa-Q19-F01 · 두 제국주의 국가의 아프리카 지배 · 원본의 도곽과 음영 경계를 판독하여 경위도로 옮긴 개략도이다. Natural Earth의 현대 해안선에 맞춰 표시했으며 당시의 정확한 경계나 면적을 뜻하지 않는다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "두 제국주의 국가의 아프리카 지배",
+      "x": 10.4,
+      "y": 0,
+      "width": 448.91,
+      "height": 533.13,
+      "projection": "mercator",
+      "centralMeridian": 16.78254,
+      "scale": 6.214997,
+      "equator": 294.0666,
+      "stretchY": 0.993079,
+      "fontSize": 19,
+      "strokeWidth": 0.82,
+      "stroke": "#151515",
+      "waterFill": "#ffffff",
+      "zones": [
+        {
+          "name": "(가)의 지배 지역 1",
+          "mode": "curve",
+          "vertices": [
+            {"lon": 8.92172, "lat": 29.9742, "corner": true},
+            {"lon": 10.85253, "lat": 31.91945},
+            {"lon": 11.33524, "lat": 34.09319},
+            {"lon": 16.48407, "lat": 34.09319},
+            {"lon": 20.9893, "lat": 30.81272, "corner": true},
+            {"lon": 20.5066, "lat": 29.83375, "corner": true},
+            {"lon": 19.05849, "lat": 28.56086},
+            {"lon": 19.70209, "lat": 27.12829},
+            {"lon": 19.05849, "lat": 24.20808},
+            {"lon": 16.48407, "lat": 23.02047},
+            {"lon": 14.23146, "lat": 21.52116, "corner": true},
+            {"lon": 14.07055, "lat": 24.06022, "corner": true},
+            {"lon": 10.36983, "lat": 24.35577},
+            {"lon": 10.36983, "lat": 25.82306},
+            {"lon": 12.78335, "lat": 28.27587, "corner": true}
+          ],
+          "fill": "#7f7f7f"
+        },
+        {
+          "name": "(가)의 지배 지역 2",
+          "mode": "curve",
+          "vertices": [
+            {"lon": 19.54119, "lat": 29.6931},
+            {"lon": 20.3457, "lat": 32.05687},
+            {"lon": 22.75922, "lat": 33.55479},
+            {"lon": 25.65544, "lat": 31.78182},
+            {"lon": 24.36823, "lat": 29.41121},
+            {"lon": 21.79381, "lat": 28.27587},
+            {"lon": 20.8284, "lat": 29.12854}
+          ],
+          "fill": "#7f7f7f"
+        },
+        {
+          "name": "(가)의 지배 지역 3",
+          "mode": "curve",
+          "vertices": [
+            {"lon": 36.59671, "lat": 13.80905, "corner": true},
+            {"lon": 37.24032, "lat": 16.93314, "corner": true},
+            {"lon": 39.81473, "lat": 18.01494, "corner": true},
+            {"lon": 43.19366, "lat": 13.33656, "corner": true},
+            {"lon": 43.51546, "lat": 12.07215, "corner": true},
+            {"lon": 41.10194, "lat": 14.28059, "corner": true},
+            {"lon": 39.17113, "lat": 13.96634, "corner": true},
+            {"lon": 38.20572, "lat": 14.90777, "corner": true},
+            {"lon": 37.72302, "lat": 13.96634, "corner": true}
+          ],
+          "fill": "#7f7f7f"
+        },
+        {
+          "name": "(가)의 지배 지역 4",
+          "mode": "curve",
+          "vertices": [
+            {"lon": 42.55005, "lat": -1.28528},
+            {"lon": 42.71095, "lat": 2.7641},
+            {"lon": 44.64177, "lat": 3.89632},
+            {"lon": 47.21619, "lat": 5.67229},
+            {"lon": 48.6643, "lat": 8.40564},
+            {"lon": 50.91691, "lat": 12.23054},
+            {"lon": 52.52592, "lat": 12.54704},
+            {"lon": 51.56052, "lat": 6.47784},
+            {"lon": 47.85979, "lat": 0.49685}
+          ],
+          "fill": "#7f7f7f"
+        },
+        {
+          "name": "(나)의 지배 지역 1",
+          "mode": "curve",
+          "vertices": [
+            {"lon": -0.24965, "lat": 11.11987},
+            {"lon": 1.68117, "lat": 10.3239},
+            {"lon": 2.16387, "lat": 6.96057},
+            {"lon": 1.84207, "lat": 4.70415},
+            {"lon": 0.87666, "lat": 5.99465},
+            {"lon": 0.55486, "lat": 8.56589}
+          ],
+          "pattern": {"kind": "hatch", "angle": 45, "spacing": 5.436, "size": 1.0, "color": "#171717", "phase": 0.12},
+          "fill": "#e5e5e5"
+        },
+        {
+          "name": "(나)의 지배 지역 2",
+          "mode": "curve",
+          "vertices": [
+            {"lon": 8.11721, "lat": 4.38112, "corner": true},
+            {"lon": 10.20893, "lat": 7.60343},
+            {"lon": 12.94425, "lat": 11.75508},
+            {"lon": 14.07055, "lat": 12.86315},
+            {"lon": 15.19686, "lat": 12.54704},
+            {"lon": 16.96677, "lat": 7.60343},
+            {"lon": 18.73669, "lat": 4.38112, "corner": true},
+            {"lon": 17.44948, "lat": 2.44039},
+            {"lon": 16.48407, "lat": -1.44726, "corner": true},
+            {"lon": 16.00137, "lat": 1.30686, "corner": true},
+            {"lon": 11.33524, "lat": 1.30686, "corner": true},
+            {"lon": 11.33524, "lat": 2.44039, "corner": true}
+          ],
+          "pattern": {"kind": "hatch", "angle": 45, "spacing": 5.436, "size": 1.0, "color": "#171717", "phase": 0.49},
+          "fill": "#e5e5e5"
+        },
+        {
+          "name": "(나)의 지배 지역 3",
+          "mode": "curve",
+          "vertices": [
+            {"lon": 29.35616, "lat": -1.60922, "corner": true},
+            {"lon": 32.25238, "lat": -0.79929},
+            {"lon": 35.4704, "lat": -1.44726},
+            {"lon": 40.61924, "lat": -5.00552},
+            {"lon": 41.58465, "lat": -10.62133, "corner": true},
+            {"lon": 35.63131, "lat": -11.57527},
+            {"lon": 34.505, "lat": -9.82408, "corner": true},
+            {"lon": 31.60878, "lat": -8.70474},
+            {"lon": 30.16067, "lat": -5.97319}
+          ],
+          "pattern": {"kind": "hatch", "angle": 45, "spacing": 5.436, "size": 1.0, "color": "#171717", "phase": 2.53},
+          "fill": "#e5e5e5"
+        },
+        {
+          "name": "(나)의 지배 지역 4",
+          "mode": "curve",
+          "vertices": [
+            {"lon": 10.36983, "lat": -16.29143, "corner": true},
+            {"lon": 14.07055, "lat": -16.9125, "corner": true},
+            {"lon": 17.61038, "lat": -17.06745, "corner": true},
+            {"lon": 21.1502, "lat": -17.84025, "corner": true},
+            {"lon": 25.33363, "lat": -17.06745, "corner": true},
+            {"lon": 23.88552, "lat": -18.30234, "corner": true},
+            {"lon": 20.9893, "lat": -18.60972, "corner": true},
+            {"lon": 19.86299, "lat": -24.63101, "corner": true},
+            {"lon": 19.86299, "lat": -28.96803, "corner": true},
+            {"lon": 15.19686, "lat": -28.39948, "corner": true},
+            {"lon": 11.33524, "lat": -25.36523, "corner": true}
+          ],
+          "pattern": {"kind": "hatch", "angle": 45, "spacing": 5.436, "size": 1.0, "color": "#171717", "phase": -0.117},
+          "fill": "#e5e5e5"
+        }
+      ],
+      "detail": 0.98,
+      "islandMinArea": 13,
+      "include": [
+        "012",
+        "024",
+        "204",
+        "072",
+        "854",
+        "108",
+        "120",
+        "140",
+        "148",
+        "178",
+        "180",
+        "384",
+        "262",
+        "818",
+        "226",
+        "232",
+        "748",
+        "231",
+        "266",
+        "270",
+        "288",
+        "324",
+        "624",
+        "404",
+        "426",
+        "430",
+        "434",
+        "450",
+        "454",
+        "466",
+        "478",
+        "504",
+        "508",
+        "516",
+        "562",
+        "566",
+        "646",
+        "686",
+        "694",
+        "706",
+        "710",
+        "728",
+        "729",
+        "834",
+        "768",
+        "788",
+        "800",
+        "732",
+        "894",
+        "716"
+      ],
+      "joins": [{"id": "706", "area": "Somaliland"}],
+      "frame": false,
+      "lakes": {"names": ["빅토리아호"], "strokeWidth": 0.78}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 10.43},
+          "y": {"value": 0},
+          "x2": {"value": 10.43},
+          "y2": {"value": 533.17},
+          "stroke": {"value": "#141414"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 10.1},
+          "y": {"value": 533.17},
+          "x2": {"value": 459.66},
+          "y2": {"value": 533.17},
+          "stroke": {"value": "#141414"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 459.1},
+          "y": {"value": 533.17},
+          "x2": {"value": 459.1},
+          "y2": {"value": 0},
+          "stroke": {"value": "#141414"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "symbolLegend",
+      "name": "지도 범례",
+      "x": 32,
+      "y": 476.68,
+      "entries": [
+        {
+          "id": "K1",
+          "symbol": "swatch",
+          "text": "(가)의 지배 지역",
+          "size": 24.84,
+          "height": 19.38,
+          "fill": "#7f7f7f",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "K2",
+          "symbol": "swatch",
+          "text": "(나)의 지배 지역",
+          "size": 24.84,
+          "height": 19.38,
+          "fill": "#e5e5e5",
+          "strokeWidth": 0.95,
+          "pattern": {"kind": "hatch", "angle": 45, "spacing": 5.436, "size": 1.0, "color": "#171717", "phase": -0.93}
+        }
+      ],
+      "fontSize": 18.7,
+      "indent": 17.96,
+      "spacing": 15.52,
+      "separator": "",
+      "horizontal": false,
+      "frame": {"paddingX": 9.2, "paddingY": 12.2, "strokeWidth": 0.95}
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 77.17},
+          "y": {"value": -2},
+          "width": {"value": 315.22999999999996},
+          "height": {"value": 32.61},
+          "stroke": {"value": "#101010"},
+          "strokeWidth": {"value": 0.85},
+          "fill": {"value": "#ffffff"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "두 제국주의 국가의 아프리카 지배",
+      "encode": {
+        "update": {
+          "x": {"value": 234.55},
+          "y": {"value": 13.7},
+          "text": {"value": "두 제국주의 국가의 아프리카 지배"},
+          "fontSize": {"value": 20.85},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

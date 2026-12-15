@@ -1,0 +1,152 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 297, "height": 433},
+  "description": "2024-CSAT-segyesa-Q14-F01 · 남아메리카의 분할선과 두 나라의 주요 지배 영역 · 원본의 도곽과 음영 경계를 판독하여 경위도로 옮긴 개략도이다. Natural Earth의 현대 해안선에 맞춰 표시했으며 당시의 정확한 경계나 면적을 뜻하지 않는다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "남아메리카의 분할선과 두 나라의 주요 지배 영역",
+      "x": 7.2,
+      "y": 7.23,
+      "width": 282.55,
+      "height": 418.17,
+      "projection": "naturalEarth",
+      "centralMeridian": -41.15814,
+      "scale": 5.655536,
+      "equator": 76.445,
+      "stretchY": 0.884375,
+      "offsetX": 83.3136,
+      "fontSize": 20.34,
+      "strokeWidth": 0.75,
+      "stroke": "#151515",
+      "waterFill": "#ffffff",
+      "pins": [
+        {"label": "", "dx": 0.0, "dy": 0.0, "symbol": "none", "routeAnchor": true, "lon": -49.00242, "lat": 12.47195},
+        {"label": "", "dx": 0.0, "dy": 0.0, "symbol": "none", "routeAnchor": true, "lon": -49.56921, "lat": -39.14426},
+        {
+          "label": "분할선",
+          "dx": 52.2,
+          "dy": 0.25,
+          "symbol": "none",
+          "leader": true,
+          "leaderWidth": 0.88,
+          "leaderGap": 2.2,
+          "lon": -48.97703,
+          "lat": 7.99229
+        }
+      ],
+      "zones": [
+        {
+          "name": "(가)의 주요 지배 영역",
+          "mode": "curve",
+          "vertices": [
+            {"lon": -81.35249, "lat": 3.90523, "corner": true},
+            {"lon": -76.01086, "lat": 10.25263},
+            {"lon": -72.80458, "lat": 12.03613},
+            {"lon": -74.71892, "lat": 7.8733},
+            {"lon": -74.04701, "lat": 4.69903},
+            {"lon": -76.05015, "lat": 1.92046},
+            {"lon": -78.48112, "lat": -0.06452},
+            {"lon": -78.91034, "lat": -3.63732},
+            {"lon": -77.98649, "lat": -8.20055},
+            {"lon": -75.21216, "lat": -10.77788},
+            {"lon": -71.58927, "lat": -12.36301},
+            {"lon": -67.57881, "lat": -14.73917},
+            {"lon": -65.21104, "lat": -17.31099},
+            {"lon": -64.35077, "lat": -21.26251},
+            {"lon": -65.06363, "lat": -26.58806},
+            {"lon": -65.29298, "lat": -29.93815},
+            {"lon": -69.04668, "lat": -33.88124},
+            {"lon": -74.75969, "lat": -38.23014},
+            {"lon": -79.62156, "lat": -30.92351},
+            {"lon": -84.90607, "lat": -8.00222}
+          ],
+          "pattern": {"kind": "hatch", "angle": 45, "spacing": 5.462, "size": 1.14, "color": "#171717", "phase": 1.857},
+          "fill": "#ffffff"
+        },
+        {
+          "name": "(나)의 주요 지배 영역",
+          "mode": "curve",
+          "vertices": [
+            {"lon": -46.59825, "lat": 0.13398},
+            {"lon": -45.17867, "lat": -3.24038},
+            {"lon": -42.94481, "lat": -4.82803},
+            {"lon": -40.30182, "lat": -5.22489},
+            {"lon": -36.84024, "lat": -7.20885},
+            {"lon": -37.03465, "lat": -9.98504},
+            {"lon": -40.50147, "lat": -12.16491},
+            {"lon": -40.90948, "lat": -15.13499},
+            {"lon": -37.82361, "lat": -16.51993},
+            {"lon": -32.93001, "lat": -12.75917},
+            {"lon": -31.76096, "lat": -5.42332},
+            {"lon": -38.47496, "lat": -1.45401}
+          ],
+          "fill": "#636363"
+        }
+      ],
+      "detail": 0.44,
+      "islandMinArea": 3,
+      "include": [
+        "484",
+        "084",
+        "320",
+        "340",
+        "222",
+        "558",
+        "188",
+        "591",
+        "170",
+        "862",
+        "328",
+        "740",
+        "250",
+        "076",
+        "218",
+        "604",
+        "068",
+        "600",
+        "858",
+        "032",
+        "152",
+        "238",
+        "780"
+      ],
+      "routes": [{"mode": "straight", "to": 1, "strokeWidth": 1.54, "dash": [4.91, 2.55], "from": 0}]
+    },
+    {
+      "type": "symbolLegend",
+      "name": "지도 범례",
+      "x": 65.47,
+      "y": 382.38,
+      "entries": [
+        {
+          "id": "K1",
+          "symbol": "swatch",
+          "text": "(가)의 주요 지배 영역",
+          "size": 28.27,
+          "height": 18.4,
+          "fill": "#ffffff",
+          "strokeWidth": 0.86,
+          "pattern": {"kind": "hatch", "angle": 45, "spacing": 5.462, "size": 1.14, "color": "#171717", "phase": 2.086}
+        },
+        {
+          "id": "K2",
+          "symbol": "swatch",
+          "text": "(나)의 주요 지배 영역",
+          "size": 28.27,
+          "height": 18.4,
+          "fill": "#636363",
+          "strokeWidth": 0.86
+        }
+      ],
+      "fontSize": 20.98,
+      "indent": 19.33,
+      "spacing": 7.08,
+      "separator": "",
+      "horizontal": false,
+      "frame": {"paddingX": 7.5, "paddingY": 4.36, "strokeWidth": 0.86}
+    }
+  ]
+}
