@@ -10,6 +10,10 @@ import { RouteInk, RouteNodes, RoutePaths } from './routes/RouteOverlay'
 import { prepareRoute, clickRoute, routePart, selectSitesInBox } from './routes/gesture'
 import { gap, type RoutePoint } from '../../src/maps/routes/draw'
 import type { RouteSelection } from '../../src/maps/routes/edit'
+import { LensOverlay } from './lens/LensOverlay'
+import { lensAt, lensPosition } from '../../src/maps/lens/geometry'
+import { lensPart } from '../../src/maps/lens/model'
+import { zoomLens } from '../../src/maps/lens/edit'
 import { detailAt, mapPosition, zoomDetail } from '../../src/maps/world-enlargement'
 import { DetailOverlay } from './DetailOverlay'
 import { overviewItems, detailLabel } from './detail-items'
@@ -83,6 +87,7 @@ function hit(el: EventTarget | null): MapTarget {
   const item = el instanceof Element ? el.closest<SVGElement>('[data-ms]') : null
   const panel = item?.closest<SVGElement>('[data-detail]')?.dataset.detail
   return {
+    lensRegion: el instanceof SVGElement ? el.dataset.lensRegion : undefined,
     detail: panel == null ? undefined : Number(panel),
     part: (item?.dataset.ms ?? 'background') as MapPart,
     id: item?.dataset.key ?? '',
@@ -128,7 +133,7 @@ export function MapCanvas({ s }: { s: Studio }) {
   const scope = !print && !fast && !preview
   const box = g && spot ? marquee(g.at, spot) : undefined
   const hover = s.hover && s.byId.get(s.hover)
-  const location = pointer && m.type === 'worldMap' ? mapPosition(m, pointer) : pointer
+  const location = pointer && (m.type === 'worldMap' ? mapPosition(m, pointer) : lensPosition(m, pointer))
   const pos = location && over ? pinLocation(m, location.x, location.y) : null
   const hoverTip = hover ? s.title(hover.id, true) + (s.label(hover.id) ? ' · ' + s.label(hover.id) : '') : ''
   const coord =
@@ -174,10 +179,13 @@ export function MapCanvas({ s }: { s: Studio }) {
       const factor = Math.exp(Math.max(-0.55, Math.min(0.55, -pixels * 0.002)))
       if (factor === 1) return
       studio.spin(true)
-      const detail = studio.m.type === 'worldMap' ? detailAt(studio.m, p) : -1
+      const detail = studio.m.type === 'worldMap' ? detailAt(studio.m, p) : lensAt(studio.m, p)
       if (detail >= 0 && studio.m.type === 'worldMap') {
         studio.focusDetail(detail)
         studio.change(zoomDetail(studio.m, detail, factor, p), studio.ids, 'detail-wheel-' + detail)
+      } else if (detail >= 0 && studio.m.type === 'koreaMap') {
+        studio.focusDetail(detail)
+        studio.change(zoomLens(studio.m, detail, factor, p), studio.ids, 'lens-wheel-' + detail)
       } else studio.change(moveMap(studio.m, p, p, factor), studio.ids, 'wheel')
       studio.highlight('')
       window.clearTimeout(timer)
@@ -210,10 +218,11 @@ export function MapCanvas({ s }: { s: Studio }) {
     const here = hit(e.target)
     const inside = here.detail
     let target: MapTarget = here
+    if (lensPart(here.part)) s.focusDetail(Number(here.id))
     if (inside != null) s.focusDetail(inside)
     if (here.part === 'detailSource' || here.part === 'detailZoom') s.focusDetail(Number(here.id))
     if (tool === 'hand' || e.button === 1)
-      target = inside != null ? { part: 'detailPan', id: String(inside) } : { part: 'pan', id: '' }
+      target = here.part === 'lensPan' ? here : inside != null ? { part: 'detailPan', id: String(inside) } : { part: 'pan', id: '' }
     else if (
       tool === 'detail' ||
       (here.part === 'detailPan' && (tool === 'area' || tool === 'route' || tool === 'point'))
@@ -275,7 +284,7 @@ export function MapCanvas({ s }: { s: Studio }) {
     return [...samples.slice(0, keep), end]
   }
   function placement(p: MapPoint, e: { ctrlKey: boolean; metaKey: boolean; pointerType?: string }) {
-    if (!s.magnetic || e.ctrlKey || e.metaKey) return
+    if (!s.magnetic || e.ctrlKey || e.metaKey || (m.type === 'koreaMap' && lensAt(m,p) >= 0)) return
     return s.magnets(p, zf, {
       detail: m.type === 'worldMap' ? detailAt(m, p) : undefined,
       touch: e.pointerType === 'touch',
@@ -322,7 +331,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       const target = hit(e.target)
       cursor(p)
       hoverPen(p, e)
-      const hovered = routePart(target) || zonePart(target) || target.part === 'district' ? '' : target.id
+      const hovered = target.lensRegion ?? (routePart(target) || zonePart(target) || target.part === 'district' || lensPart(target.part) ? '' : target.id)
       if (s.hover !== hovered) s.highlight(hovered)
       return
     }
@@ -359,6 +368,13 @@ export function MapCanvas({ s }: { s: Studio }) {
         const end = s.pen.snap(p, 1 / zf, e)
         s.pen.stroke(strokeTo(g.samples, end), 1 / zf)
       } else s.pen.add(s.pen.snap(at, 1 / zf, e), 1 / zf)
+      return
+    }
+    if (lensPart(part) && !g.moved) {
+      if (g.target.lensRegion) s.pick(g.target.lensRegion, modifier(e))
+      else s.select([])
+      s.focusDetail(Number(id))
+      s.side('options')
       return
     }
     if (part === 'district' && !g.moved) {
@@ -476,6 +492,12 @@ export function MapCanvas({ s }: { s: Studio }) {
       return
     }
     if (s.districts.length) s.select([])
+    if (lensPart(part)) {
+      s.select([])
+      s.focusDetail(Number(id))
+      s.menuDetail(Number(id))
+      return
+    }
     s.menuDetail(part.startsWith('detail') ? Number(id) : (detail ?? -1))
     if (
       part === 'point' ||
@@ -554,7 +576,12 @@ export function MapCanvas({ s }: { s: Studio }) {
                     return
                   }
                   if (tool !== 'select') return
-                  const { id, part, detail, tip } = hit(e.target)
+                  const { id, part, detail, tip, lensRegion } = hit(e.target)
+                  if (lensRegion && s.byId.has(lensRegion)) {
+                    s.select([lensRegion])
+                    s.edit(lensRegion)
+                    return
+                  }
                   if (part === 'district') {
                     s.selectDistricts([id])
                     s.edit('district:' + id)
@@ -680,6 +707,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                     <WindLegendOverlay s={s} />
                     <DetailOverlay s={s} u={1 / zf} />
                     <DistrictOverlay s={s} u={1 / zf} />
+                    {m.type === 'koreaMap' && <LensOverlay m={m} s={s} u={1 / zf} />}
                   </>
                 )}
                 {!print && !fast && tool === 'select' && (!preview || g?.road) && (
@@ -722,7 +750,9 @@ export function MapCanvas({ s }: { s: Studio }) {
                   />
                 )}
                 {box && (g?.action === 'box' || g?.action === 'detail') && (
-                  <rect {...box} className="ms-marquee" vectorEffect="non-scaling-stroke" />
+                  g.action === 'detail' && m.type === 'koreaMap' ? (
+                    <circle cx={box.x + box.width / 2} cy={box.y + box.height / 2} r={Math.hypot(box.width, box.height) / 2} className="ms-marquee" vectorEffect="non-scaling-stroke" />
+                  ) : <rect {...box} className="ms-marquee" vectorEffect="non-scaling-stroke" />
                 )}
                 {box && g?.action === 'area' && (
                   <ellipse

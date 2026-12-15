@@ -1,3 +1,5 @@
+import {dragLens} from "./lens/edit.js";
+import {lensPart,type LensPart} from "./lens/model.js";
 import {districtLink, districtDock} from "./district-view.js";
 import {dragWorldBar} from "./world-distance.js";
 import {dragWind, type WindPart} from "./wind/drag.js";
@@ -22,6 +24,7 @@ import {routeGrip} from "./map-routes.js";
 import {pinProjector} from "./pin-coordinates.js";
 import {koreaLayout} from "./korea-map.js";
 export type MapPart =
+  | LensPart
   | InsetHandle
   | WindPart
   | PiePart
@@ -69,6 +72,7 @@ export type MapTarget = {
   scale?: number;
   shape?: string;
   detail?: number;
+  lensRegion?: string;
 };
 export function marquee(a: MapPoint, b: MapPoint): MapBox {
   return {x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y)};
@@ -89,6 +93,7 @@ export function dragMap(
   alt = false,
 ): MapObject {
   const {id, part} = hit;
+  if (m.type === "koreaMap" && lensPart(part)) return dragLens(m, Number(id), part, a, b, shift, alt);
   if (part.startsWith("wind")) return dragWind(m, hit, a, b, ids, shift, alt);
   if (part.startsWith("pie")) return dragPie(m, hit, a, b, ids, shift, alt);
   if (m.type === "worldMap" && (part === "graticule" || part === "graticuleLabel"))

@@ -1,5 +1,7 @@
 import type {GroupMark, Mark} from "vega";
 import {koreaLayout, koreaAttribution, allRegions, type KoreaInset, type KoreaView} from "./korea-geography.js";
+import {lensMarks} from "./lens/paint.js";
+import type {MapLens} from "./lens/model.js";
 import {districtMarks, type DistrictView} from "./district-view.js";
 import {koreaRiverMarks, riverAttribution} from "./korea-water.js";
 import {northAttribution} from "./korea-peninsula.js";
@@ -36,6 +38,8 @@ export interface KoreaMapMark {
   insets?: KoreaInset[];
   /** Linked enlargement of one of the visible provinces, subdivided into districts. */
   districtView?: DistrictView;
+  /** Geographic circular details of the same map at a larger scale. */
+  lenses?: MapLens[];
   /** Enclose the whole map, including the scale and insets. */
   frameWidth?: number;
   /** Hide interior boundaries without losing fills, hit targets or the shoreline. */
@@ -218,6 +222,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
       ...pinLegendMarks(m),
       ...cards.marks,
       ...(m.districtView ? districtMarks(m, m.districtView, koreaMap) : []),
+      ...(m.lenses?.length ? lensMarks(m, koreaMap) : []),
     ],
   };
 }

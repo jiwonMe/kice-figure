@@ -62,6 +62,13 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
   }
   scaleBar(m.scaleBar);
   if (m.type === "koreaMap") {
+    for (const q of m.lenses ?? []) {
+      place(q);
+      q.radius = px(q.radius);
+      q.frameWidth = px(q.frameWidth ?? 1.1);
+      q.linkWidth = px(q.linkWidth ?? 0.85);
+      if (q.dash) q.dash = q.dash.map(px);
+    }
     const panel = m.districtView;
     for (const river of [m.rivers, panel?.rivers]) {
       if (!river) continue;

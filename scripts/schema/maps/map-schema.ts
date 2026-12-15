@@ -249,6 +249,18 @@ export function mapDefinitions() {
         [],
       ),
       rivers: koreaRivers,
+      lenses: {
+        type: "array", maxItems: 8,
+        items: object({
+          lon: {type:"number",minimum:82.5,maximum:172.5},
+          lat: {type:"number",exclusiveMinimum:-90,exclusiveMaximum:90},
+          x: number, y: number, radius: positive, zoom: {...number,minimum:1,maximum:40},
+          frameWidth: positive, linkWidth: positive,
+          dash: {type:"array",items:positive,minItems:1,maxItems:16},
+          links: {enum:["tangent","center","none"]},
+          sourceFrame:flag, labels:flag,
+        },["lon","lat","x","y","radius","zoom"]),
+      },
       districtView: object(
         {
           province: {type: "string", pattern: "^[0-9]{2}$"},

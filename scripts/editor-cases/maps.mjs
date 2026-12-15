@@ -44,6 +44,52 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapLens({page, wait, shot, get, drag, h}) {
+    await startMap(page);
+    const st = studio(page);
+    const grip = (k) => st.locator('[data-ms="lens' + k + '"][data-key="0"]').first();
+    await pickZone(page, "11", undefined, "right");
+    await page.getByRole("menuitem", {name: "원형 확대도 만들기"}).click();
+    await grip("Pan").waitFor({timeout: 4000});
+    await st.locator("[data-map-layer] g[clip-path]").first().waitFor({state: "attached"});
+    const inside = (id) => st.locator('[data-lens-region="' + id + '"]');
+    await pickZone(page, "11", undefined, "left", inside("11"));
+    await pickZone(page, "41", "Shift", "left", inside("41"));
+    assert.equal(await st.locator("[data-lens-region][data-active]").count(), 2);
+    await choose(page, "지도 선택 해제");
+    await drag(grip("Radius"), 12, 12);
+    await drag(grip("Zoom"), 12, -14);
+    await drag(grip("Pan"), 7, -5);
+    const pp = await grip("Pan").boundingBox();
+    await page.mouse.move(pp.x + pp.width * 0.65, pp.y + pp.height * 0.5);
+    await page.mouse.wheel(0, -84);
+    await wait(300);
+    await selectChoice(input(page, "확대도 연결선"), {label: "가운데 한 줄"});
+    await input(page, "점선 테두리").uncheck();
+    await shot("map-lens");
+    await page.mouse.click(pp.x + pp.width / 2, pp.y + pp.height / 2, {button: "right"});
+    await page.getByRole("menuitem", {name: "확대도만 삭제"}).click();
+    await grip("Pan").waitFor({state: "detached"});
+    await page.keyboard.press("Control+z");
+    await grip("Pan").waitFor();
+    await choose(page, "확대도 만들기");
+    const b = await st.locator(".ms-sheet").boundingBox();
+    await page.mouse.click(b.x + b.width * 0.61, b.y + b.height * 0.6);
+    await wait(180);
+    assert.equal(await st.locator('circle[data-ms="lensPan"]').count(), 2);
+    await choose(page, "원형 확대도 삭제");
+    await result(page);
+    const before = (await get()).lenses;
+    assert.equal(before.length, 1);
+    assert.equal(before[0].links, "center");
+    assert(!before[0].dash && before[0].zoom > 2);
+    await drag(h("원형 확대도 1 · 창 이동"), -16, 18);
+    await drag(h("원형 확대도 1 · 원본 위치"), 8, 5);
+    const after = (await get()).lenses[0];
+    assert.notEqual(after.lon, before[0].lon);
+    assert(after.x < before[0].x && after.y > before[0].y);
+    await shot("map-lens-result");
+  },
   async mapDistrict({page, wait, shot, get, drag, json}) {
     await startMap(page);
     const st = studio(page);

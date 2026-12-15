@@ -12,6 +12,31 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
     h = s.height * z,
     turn = 'rotate(' + s.angle + ')'
   switch (s.part) {
+    case 'lensMove':
+    case 'lensSource':
+      return <>
+        <circle r={w/2} className="part-detail part-outline" pointerEvents="none" />
+        <circle r={w/2} fill="none" pointerEvents="stroke" stroke="transparent" strokeWidth={10} className="lens-ring-hit"/>
+        <g transform={'translate(0 ' + (-w/2) + ')'}>
+          <circle r={10} className="handle-target" />
+          <circle r={6} className="control-surface"/>
+          <path className="glyph-line" d={s.part==='lensMove'?'M-3 0H3M0-3V3':'M-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0'}/>
+        </g>
+      </>
+    case 'lensZoom':
+      return <>
+        <circle r={12} className="handle-target"/>
+        <circle className="control-surface" r={7}/>
+        <path className="glyph-line" d="M-4-1a3 3 0 1 0 6 0a3 3 0 1 0-6 0M1 1l3 3M-2-1H0M-1-2V0"/>
+      </>
+    case 'lensRadius':
+      return <>
+        <circle r={11} className="handle-target" />
+        <circle r={6} className="control-surface"/>
+        <path className="glyph-line" d="M-3-3L3 3M-3 0V-3H0M0 3H3V0"/>
+      </>
+    case 'lensPan':
+      return null
     case 'wind':
     case 'windKey':
     case 'windValue':

@@ -64,6 +64,9 @@ export function cardViewport(m: MapObject, items: MapItem[]) {
     w = Math.max(w, m.width - 2 * b.x, 2 * (b.x + b.width) - m.width);
     h = Math.max(h, m.height - 2 * b.y, 2 * (b.y + b.height) - m.height);
   }
+  if (m.type === "koreaMap") {
+    for (const q of m.lenses ?? []) include({x:q.x-q.radius,y:q.y-q.radius,width:2*q.radius,height:2*q.radius});
+  }
   const key = pieKey(m.pieStyle);
   if (key) include(key.box);
   const wind = windKey(m.windStyle);

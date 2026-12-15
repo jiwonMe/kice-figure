@@ -31,7 +31,10 @@ function bounds(map: MapObject, paths: Path[]) {
     right = Math.max(right, q.x + q.width);
     bottom = Math.max(bottom, q.y + q.height);
   };
-  if (map.type === "koreaMap") include(map.districtView);
+  if (map.type === "koreaMap") {
+    include(map.districtView);
+    for(const q of map.lenses ?? []) include({x:q.x-q.radius,y:q.y-q.radius,width:2*q.radius,height:2*q.radius});
+  }
   include(legendBox(map));
   include(scaleBox(map));
   for (const item of mapItems(map, paths))

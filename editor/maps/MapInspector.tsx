@@ -39,6 +39,7 @@ import { Toggle, Swatch, LabelField, Measure, mapPalette as palette } from './Ma
 import { MapClassesPanel } from './MapData'
 import { AreaJoins } from './AreaJoins'
 import { BorderControls } from './BorderControls'
+import { LensControls } from './lens/LensControls'
 import { DistrictControls } from './DistrictControls'
 import { DetailControls } from './DetailControls'
 import { ZonePanel, ZoneList } from './zones/ZonePanel'
@@ -444,6 +445,7 @@ export function MapInspector({ s }: { s: Studio }) {
               </button>
             </section>
           )}
+          {m.type === 'koreaMap' && !!m.lenses?.length && !ids.length && <LensControls s={s} m={m} />}
           {m.type === 'koreaMap' && m.districtView && !ids.length && <DistrictControls m={m} s={s} />}
           {ids.length ? (
             <>
@@ -454,7 +456,7 @@ export function MapInspector({ s }: { s: Studio }) {
                     <X />
                   </button>
                 </h3>
-                {m.type === 'worldMap' && !plane && (
+                {!plane && (
                   <button className="ms-field" onClick={s.enlargeSelection} disabled={!s.atlas.ready}>
                     <ZoomIn />
                     {s.enlargeLabel}

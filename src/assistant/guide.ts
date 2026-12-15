@@ -360,6 +360,8 @@ export function operationGuide(o: GuideOptions) {
       ". Each supplies a measured elevation grid, contour lines and calibrated scale without exam lettering. Keep the generated lines and grid. Use set.areas or set.stations for comparison symbols. Use base only to copy the whole exam layout.");
   }
   if (o.geography) add(o.geography.hint);
+  if (/확대도|원형 확대|돋보기|확대 지도/.test(o.task))
+    add('For a circular detail on a koreaMap use lenses:[{lon,lat,x,y,radius,zoom}]. lon/lat in degrees anchor the source. x/y place the centre of the detail within its map, radius is in page units. Use zoom 1–40, links "tangent", "center" or "none". The detail reuses the same map regions. Use districtView for a separate province subdivided into districts. World maps use enlargements.');
   if (o.presets.includes("newsClip") || /신문|스크랩|뉴스 기사|제호|보도 자료/.test(o.task))
     add('Use one newsClip per newspaper article. Replace text, headline and masthead (paper and date). Hide a missing heading via showHeadline:false or showMasthead:false. In text, [[(가)]] prints a boxed answer and __단서__ underlines a phrase. Set width and allow automatic height. Use edge:"torn" for the printed cutout.');
   if (o.presets.includes("choiceGrid") || /선택지|조합표|선지표|지선다/.test(o.task))

@@ -1,5 +1,6 @@
 import { styleDistrict, districtTitle, openDistrict } from './district-actions'
 import { PointSnapSwitch } from '../canvas/snapping/PointSnapSwitch'
+import { removeLens, zoomLens } from '../../src/maps/lens/edit'
 import { removeDetail, zoomDetail } from '../../src/maps/world-enlargement'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { showReadouts } from '../../src/maps/pin-readout'
@@ -64,7 +65,7 @@ export function Tools({ s }: { s: Studio }) {
   return (
     <div className="ms-tools" role="toolbar" aria-label="지도 도구">
       {tools.map(([id, name, key, Icon]) =>
-        (plane && id === 'stamp') || (id === 'detail' && (plane || s.m.type !== 'worldMap')) ? null : (
+        plane && (id === 'stamp' || id === 'detail') ? null : (
           <button
             key={id}
             data-tool={id}
@@ -118,6 +119,7 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
   const join = junctionAction(s)
   const world = s.m.type === 'worldMap' && !coordinateGrid(s.m) ? s.m : undefined
   const panel = world?.enlargements?.[s.detailMenu]
+  const korea = s.m.type === 'koreaMap' ? s.m : undefined
   const readouts = s.points.length > 0 && s.points.every((id) => s.byId.get(id)?.pin?.readout)
   const winds = s.points.length > 0 && s.points.every((id) => s.byId.get(id)?.pin?.windRose)
   const pies = s.points.length > 0 && s.points.every((id) => s.byId.get(id)?.pin?.pie)
@@ -164,14 +166,21 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
           !s.points.length &&
           !s.m.districtView &&
           item(ZoomIn, '시군구 확대도 만들기', () => openDistrict(s, id.slice(0, 2)))}
-        {world && panel ? (
+        {korea?.lenses?.[s.detailMenu] ? (
+          <>
+            {item(ZoomIn, '확대도 배율 높이기', () => s.change(zoomLens(korea, s.detailMenu, 1.25)))}
+            {item(Minus, '확대도 배율 낮추기', () => s.change(zoomLens(korea, s.detailMenu, 0.8)))}
+            {item(Trash2, '확대도만 삭제', () => s.change(removeLens(korea, s.detailMenu)))}
+            <ContextMenu.Separator />
+          </>
+        ) : world && panel ? (
           <>
             {item(ZoomIn, '확대도 배율 높이기', () => s.change(zoomDetail(world, s.detailMenu, 1.25)))}
             {item(Minus, '확대도 배율 낮추기', () => s.change(zoomDetail(world, s.detailMenu, 0.8)))}
             {item(Trash2, '확대도만 삭제', () => s.change(removeDetail(world, s.detailMenu)))}
             <ContextMenu.Separator />
           </>
-        ) : world && s.ids.length > 0 ? (
+        ) : (world || korea) && s.ids.length > 0 ? (
           item(ZoomIn, s.enlargeLabel, s.enlargeSelection)
         ) : null}
         {s.ids.length > 0 && (

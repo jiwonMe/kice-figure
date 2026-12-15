@@ -6,6 +6,8 @@ import { encloseSelection } from '../../src/maps/zones/enclose'
 import { zoneActions } from './zones/zoneActions'
 import { routeActions } from './routes/routeActions'
 import type { RouteSelection } from '../../src/maps/routes/edit'
+import { lensPosition } from '../../src/maps/lens/geometry'
+import { addLens, lensSelection } from '../../src/maps/lens/edit'
 import { pointWindow, regionWindow } from '../../src/maps/enlargement-selection'
 import { addDetail, mapPosition, type DetailBox } from '../../src/maps/world-enlargement'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
@@ -250,8 +252,8 @@ export function useMapStudio(
     notify('')
   }
   function setTool(t: Tool, reuse?: ZoneStyle) {
-    if (t === 'detail' && (m.type !== 'worldMap' || coordinateGrid(m))) return
-    if (t === 'detail' && m.type === 'worldMap' && (m.enlargements?.length ?? 0) >= 8) {
+    if (t === 'detail' && m.type === 'worldMap' && coordinateGrid(m)) return
+    if (t === 'detail' && ((m.type === 'worldMap' ? m.enlargements : m.lenses)?.length ?? 0) >= 8) {
       notify('확대도는 여덟 개까지 놓을 수 있습니다.')
       return
     }
@@ -380,7 +382,7 @@ export function useMapStudio(
     from(i)
   }
   function addPoint(pos: { x: number; y: number }, area?: { rx: number; ry: number }) {
-    const ll = groundPoint(m, m.type === 'worldMap' ? mapPosition(m, pos) : pos)
+    const ll = groundPoint(m, m.type === 'worldMap' ? mapPosition(m, pos) : lensPosition(m, pos))
     if (!ll) {
       notify('유효한 경위도 안에 지점을 찍어 주세요.')
       return
@@ -413,10 +415,9 @@ export function useMapStudio(
     change(next, [], undefined, undefined, { zone: next.zones!.length - 1, points: [] })
     notify('점선으로 묶었습니다. 선 위의 점을 끌어 모양을 다듬어 보세요.')
   }
-  const enlargeLabel = points.length ? '선택 지점 확대도 만들기' : '선택 지역 확대도 만들기'
+  const enlargeLabel = m.type === 'koreaMap' ? '원형 확대도 만들기' : points.length ? '선택 지점 확대도 만들기' : '선택 지역 확대도 만들기'
   function enlargeSelection() {
-    if (m.type !== 'worldMap') return
-    const box = points.length ? pointWindow(m, points, items) : regionWindow(m, regions, paths)
+    const box = m.type === 'koreaMap' ? lensSelection(ids, paths, items) : points.length ? pointWindow(m, points, items) : regionWindow(m, regions, paths)
     if (!box) {
       notify('선택이 전도를 벗어나거나 너무 넓습니다. 지도 범위를 조정한 뒤 다시 시도하세요.')
       return
@@ -424,7 +425,19 @@ export function useMapStudio(
     enlarge(box, !points.length)
   }
   function enlarge(box: DetailBox, fitted = false) {
-    if (m.type !== 'worldMap') return
+    if (m.type === 'koreaMap') {
+      const next = addLens(m, box, fitted)
+      if (next === m) {
+        notify((m.lenses?.length ?? 0) >= 8 ? '확대도는 여덟 개까지 놓을 수 있습니다.' : '지도 안에서 더 좁은 범위를 선택하세요.')
+        return
+      }
+      feature('inset')
+      setTool('select')
+      change(next, [])
+      focusDetail(next.lenses!.length - 1)
+      side('options')
+      return
+    }
     const next = addDetail(m, box, fitted)
     if (next === m) {
       notify(

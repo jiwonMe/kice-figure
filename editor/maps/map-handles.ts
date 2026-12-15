@@ -1,3 +1,4 @@
+import { lensSource } from '../../src/maps/lens/geometry'
 import { districtLink } from '../../src/maps/district-view'
 import { cornerOf, radiusHandle, sourceIndicator } from '../../src/maps/enlargement-frame'
 import { detailItems, overviewItems } from './detail-items'
@@ -112,7 +113,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       label,
       cursor,
       drag,
-      ...((part === 'frame' || part === 'pieValue' || part.startsWith('wind')) && { handlesAlt: true }),
+      ...((part === 'frame' || part === 'lensRadius' || part === 'pieValue' || part.startsWith('wind')) && { handlesAlt: true }),
       ...(part === 'km' && {
         handlesAlt: true,
         nudge: (dx: number, dy: number) => drag(dx || -dy, 0, false, true),
@@ -222,6 +223,19 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
   }
   scaleHandles(m)
   if (m.type === 'koreaMap') {
+    for (const [i,q] of (m.lenses ?? []).entries()) {
+      const origin = lensSource(m,q)
+      const name = '원형 확대도 ' + (i + 1) + ' · '
+      const size = q.radius * 2
+      const diameter = origin.radius * 2
+      const id = String(i)
+      if (origin.visible)
+        grip('lensSource',id,origin,name+'원본 위치','작은 원을 끌어 확대할 지역 변경',location(origin),{width:diameter,height:diameter})
+      grip('lensMove',id,q,name+'창 이동','테두리를 끌어 확대도 이동',location(q),{width:size,height:size})
+      const a=q.radius / Math.SQRT2
+      grip('lensRadius',id,{x:q.x+a,y:q.y+a},name+'크기','확대 범위 고정 · Alt 배율 고정',f(size)+' px',{},'nwse-resize')
+      grip('lensZoom',id,{x:q.x+a,y:q.y-a},name+'배율','오른쪽 위로 끌어 확대 · Shift 0.5배씩',f(q.zoom)+'×',{},'nesw-resize')
+    }
     const detail = m.districtView
     const link = detail && districtLink(m, detail)?.arrow
     if (link)
