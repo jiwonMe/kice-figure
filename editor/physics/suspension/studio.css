@@ -324,6 +324,6 @@
   .lab-studio button, .lab-studio i { transition: none; }
 }
 .lab-target { fill: transparent; stroke: transparent; pointer-events: all; touch-action: none; cursor: ew-resize; outline: none; }
-.lab-target:is(:hover, :focus-visible, :active) { fill: #158bef0d; stroke: #1687d9; stroke-width: 1.5px; }
+.lab-target:is(:hover, :focus-visible, :active, [data-lab-linked]) { fill: #158bef0d; stroke: #1687d9; stroke-width: 1.5px; }
 .lab-distance[data-active="true"] { color: #066fb8; align-items: center; }
 .lab-distance svg { width: 15px; height: 15px; }

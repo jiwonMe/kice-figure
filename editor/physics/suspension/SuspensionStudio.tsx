@@ -12,13 +12,14 @@ import { roadOutputs, type RoadDraft as Lab, type RoadLayout } from '../../../sr
 import { experiment, fixed, type Experiment } from '../../../src/physics/suspension/model'
 import { Conditions } from './Conditions'
 import { findLabField, focusLabField } from '../../lab/ControlPanel'
+import { useLabLinks } from '../../lab/linkedFields'
 import { ResponseCharts } from './ResponseCharts'
 import { RoadPaper } from './VehicleScene'
 import { Transport } from './Transport'
 import { measurements } from './measurements'
 import { roadPrintPanel, saveCSV, saveFigure } from './files'
 import { Paper } from '../../integrated/Paper'
-import { useLabDraft } from './useLabDraft'
+import { useLabDraft } from '../../lab/useLabDraft'
 import { usePlayback } from './usePlayback'
 import type { LabSession } from './LabProvider'
 import './studio.css'
@@ -89,6 +90,7 @@ export default function SuspensionStudio({session, apply, close}: {
   session: LabSession; apply: (m: Lab) => CommitResult; close: () => void
 }) {
   const root = useRef<HTMLDivElement>(null)
+  const links = useLabLinks()
   const {m, change, reset, undo, redo, canUndo, canRedo} = useLabDraft(session.initial)
   const result = useMemo(() => experiment(m), [m])
   const player = usePlayback(session.initial.time)
@@ -188,7 +190,7 @@ export default function SuspensionStudio({session, apply, close}: {
           </button>
           <button data-ui-hint="" aria-description="닫기 (Esc)" aria-label="실험실 닫기" disabled={busy} onClick={close}><X /></button>
         </header>
-        <div className="lab-board" data-conditions={conditions} data-preview={preview}>
+        <div className="lab-board" data-conditions={conditions} data-preview={preview} {...links}>
           {proof && <div className="lab-proof">
             <div className="lab-proof-bar">
               <span>{roadOutputs[m.layout!]}</span>

@@ -57,6 +57,12 @@ function Hotspot({target: t, state, seek, tune, focus}: Omit<Props, 'run'> & {
     const scale = sceneWidth / e.currentTarget.parentElement!.getBoundingClientRect().width
     set(g.value + (horizontal ? 1 : -1) * delta * scale * (max - min) / t.span, g.gesture)
   }
+  function cancel(element: HTMLButtonElement) {
+    const g = drag.current
+    drag.current = undefined
+    delete element.dataset.labDragging
+    if (g?.moved) set(g.value, g.gesture)
+  }
   function activate() {
     if (t.select !== undefined) set(t.select)
     else if (c?.options) set((value + 1) % c.options.length)
@@ -72,13 +78,15 @@ function Hotspot({target: t, state, seek, tune, focus}: Omit<Props, 'run'> & {
     onPointerDown={e => {
       if (e.button || !e.isPrimary) return
       e.preventDefault()
+      e.currentTarget.focus({preventScroll:true})
+      e.currentTarget.dataset.labDragging = ''
       e.currentTarget.setPointerCapture(e.pointerId)
       seek(state.position)
       drag.current = {id: e.pointerId, origin: horizontal ? e.clientX : e.clientY,
         value, moved: false, gesture: 'drag:part:' + performance.now()}
     }}
     onPointerMove={move}
-    onLostPointerCapture={() => {drag.current = undefined}}
+    onLostPointerCapture={e => cancel(e.currentTarget)}
     onPointerUp={e => {
       if (drag.current?.id !== e.pointerId) return
       move(e)
@@ -92,9 +100,15 @@ function Hotspot({target: t, state, seek, tune, focus}: Omit<Props, 'run'> & {
         }
       }
       drag.current = undefined
+      delete e.currentTarget.dataset.labDragging
     }}
     onClick={e => { if (e.detail === 0) activate() }}
     onKeyDown={e => {
+      if (e.key === 'Escape' && drag.current) {
+        e.preventDefault()
+        cancel(e.currentTarget)
+        return
+      }
       if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
       e.preventDefault()
       const sign = ['ArrowRight', 'ArrowUp'].includes(e.key) ? 1 : -1

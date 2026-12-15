@@ -216,7 +216,9 @@ export function LabDial({
           max={max}
           step={step}
           value={value}
-          onPointerDownCapture={(e) => { if (e.button === 0 && e.isPrimary) setMoving(true) }}
+          onPointerDownCapture={(e) => {
+            if (e.button === 0 && e.isPrimary) setMoving(true)
+          }}
           onPointerUpCapture={() => setMoving(false)}
           onPointerCancelCapture={() => setMoving(false)}
           onLostPointerCaptureCapture={() => setMoving(false)}

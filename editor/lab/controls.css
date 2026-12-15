@@ -306,3 +306,12 @@
   .lab-inspector .lab-dial { padding-block: 2px 0; }
   .lab-inspector .lab-dial .lab-range { height: 16px; }
 }
+.lab-inspector .lab-stack > [data-lab-linked] {
+  background-color: rgb(34 150 255 / 13%);
+  outline: 1px solid #68baffb3;
+  outline-offset: -1px;
+}
+.lab-inspector .props:has([data-lab-linked]) > button[aria-expanded='false'],
+.lab-inspector .props:has([data-lab-linked]) > button[aria-expanded='false'] svg {
+  color: var(--lab-line);
+}

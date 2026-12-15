@@ -8,7 +8,7 @@ import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger
 import type {CommitResult} from '../canvas/useDropPreview'
 import {download} from '../model'
 import {type ScienceSession} from '../physics/suspension/LabProvider'
-import {useLabDraft} from '../physics/suspension/useLabDraft'
+import {useLabDraft} from '../lab/useLabDraft'
 import {usePlayback} from '../physics/suspension/usePlayback'
 import {saveDrawing} from '../physics/suspension/files'
 import {duration} from '../../src/physics/suspension/types'
@@ -19,6 +19,7 @@ import {updateLaboratory} from '../../src/integrated/linked'
 import {Conditions} from './Conditions'
 import {Navigator} from './Navigator'
 import {findLabField, focusLabField} from '../lab/ControlPanel'
+import {useLabLinks} from '../lab/linkedFields'
 import {Notebook, Transport} from './Notebook'
 import {Apparatus, drawPanel, type Tune} from './Paper'
 import '../physics/suspension/studio.css'
@@ -43,6 +44,7 @@ function Experiment({session, initial, apply, close, full, expand, switchTo}: Pr
   initial: LabState; full: boolean; expand: (next: boolean) => void
   switchTo: (state: LabState, next: ExperimentId) => void
 }) {
+  const links = useLabLinks()
   const {existing} = session
   const root = useRef<HTMLDivElement>(null)
   const {m, change, undo, redo, canUndo, canRedo} = useLabDraft(initial)
@@ -62,9 +64,17 @@ function Experiment({session, initial, apply, close, full, expand, switchTo}: Pr
   function seek(value: number) {
     player.seek(fractionAt(id, positionAt(id, value)) * duration)
   }
-  const tune: Tune = (key, value, gesture) => {
-    if (value !== settings[key]) change({settings: {...settings, [key]: value}}, gesture)
-  }
+  // Playback changes position on every frame. Keep the browser and dials
+  // independent of the clock while retaining the latest frame when switching.
+  const latest = useRef(state)
+  latest.current = state
+  const choose = useCallback((next: ExperimentId) => {
+    showList(false)
+    switchTo(latest.current, next)
+  }, [switchTo])
+  const tune = useCallback<Tune>((key, value, gesture) => {
+    change({settings: {...settings, [key]: value}}, gesture)
+  }, [settings, change])
   function focus(key: string) {
     showConditions(window.matchMedia('(max-width: 890px)').matches)
     focusLabField(root.current, key)
@@ -179,8 +189,8 @@ function Experiment({session, initial, apply, close, full, expand, switchTo}: Pr
         </button>
         <button aria-label="실험실 닫기" data-ui-hint="닫기 (Esc)" disabled={busy} onClick={close}><X /></button>
       </header>
-      <div className="science-bench">
-        {!existing && <Navigator id={id} choose={next => {showList(false); switchTo(state, next)}} />}
+      <div className="science-bench" {...links}>
+        {!existing && <Navigator id={id} choose={choose} />}
         <div className="science-work">
           <div className="science-intro">
             <div><span>통합과학 {course(id)}</span><span>{topic(id)}</span></div>

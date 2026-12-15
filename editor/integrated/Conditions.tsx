@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { memo, useId } from 'react'
 import { ArrowLeftRight, Bookmark, BookOpen, ChevronDown, GitCompare, SlidersHorizontal } from 'lucide-react'
 import { SearchSelect } from '../components/ui/search-select'
 import { Section } from '../properties/PropertyControls'
@@ -65,7 +65,15 @@ function Parameter({
 }
 
 export type Change = (patch: Partial<LabState>, gesture?: string) => void
-export function Conditions({ lab, change, tune }: { lab: LabState; change: Change; tune: Tune }) {
+export const Conditions = memo(function Conditions({
+  lab,
+  change,
+  tune,
+}: {
+  lab: LabState
+  change: Change
+  tune: Tune
+}) {
   const id = lab.experiment,
     { controls, assumptions, comparison, tryIt } = definition(id)
   const { settings, baseline } = lab
@@ -155,4 +163,4 @@ export function Conditions({ lab, change, tune }: { lab: LabState; change: Chang
       </Section>
     </ControlPanel>
   )
-}
+})

@@ -121,7 +121,7 @@ export const Navigator = memo(function Navigator({
             if (e.key === 'Escape') {
               e.preventDefault()
               change('')
-              if (!query) e.currentTarget.blur()
+              if (!query) e.currentTarget.closest<HTMLElement>('[role="dialog"]')?.focus({ preventScroll: true })
               return
             }
             if (!shown.length || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return

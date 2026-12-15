@@ -52,12 +52,21 @@ export function RoadPaper({m, result, time, change, focus}: {
   function handle(field: Variable, x: number, y: number, width: number, height: number) {
     const [min, max] = limits[field]
     const [name, , step] = fields[field]
+    function cancel(element: SVGRectElement) {
+      const d = drag.current
+      drag.current = undefined
+      delete element.dataset.labDragging
+      highlight(undefined)
+      if (d?.moved) change({[field]:d.value}, d.key)
+    }
     return <rect x={x} y={y} width={width} height={height} rx="5" tabIndex={0} role="button"
-      className="lab-target" aria-label={'그림에서 ' + name + ' 조절'}
+      className="lab-target" data-hit={field} aria-label={'그림에서 ' + name + ' 조절'}
       onPointerEnter={() => highlight(field)} onPointerLeave={() => { if (!drag.current) highlight(undefined) }}
       onFocus={() => highlight(field)} onBlur={() => highlight(undefined)}
       onPointerDown={e => {
         if (!e.isPrimary || e.button !== 0) return
+        e.currentTarget.focus({preventScroll:true})
+        e.currentTarget.dataset.labDragging = ''
         e.currentTarget.setPointerCapture(e.pointerId)
         drag.current = {x: e.clientX, value: m[field], key: 'drag:scene:' + e.timeStamp, moved: false}
         highlight(field)
@@ -76,11 +85,15 @@ export function RoadPaper({m, result, time, change, focus}: {
         if (!drag.current || !e.isPrimary) return
         if (!drag.current.moved) focus(field)
         drag.current = undefined
+        delete e.currentTarget.dataset.labDragging
         highlight(undefined)
       }}
-      onLostPointerCapture={() => { drag.current = undefined; highlight(undefined) }}
+      onLostPointerCapture={e => cancel(e.currentTarget)}
       onKeyDown={e => {
-        if (e.key === 'Enter' || e.key === ' ') {
+        if (e.key === 'Escape' && drag.current) {
+          e.preventDefault()
+          cancel(e.currentTarget)
+        } else if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault()
           focus(field)
         }

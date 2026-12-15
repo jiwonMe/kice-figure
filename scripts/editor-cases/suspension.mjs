@@ -28,8 +28,14 @@ export default {
     const mass = field(dialog, "차체 질량");
     const value = async (name) => +await field(dialog, name).inputValue();
     const first = +await mass.inputValue();
+    const massGrip = button(dialog, "그림에서 차체 질량 조절");
+    await panel.locator('[data-field="mass"]').hover();
+    assert.equal(await massGrip.getAttribute("data-lab-linked"), "");
+    await shot("lab-linked-mass");
     await go("모든 섹션 접기");
+    await massGrip.hover();
     await wait();
+    assert.equal(await panel.locator('[data-field="mass"]').getAttribute("data-lab-linked"), "");
     await shot("lab-groups");
     assert.equal(await panel.locator(".lab-dial:visible").count(), 0);
     await go("그림에서 차체 질량 조절");
@@ -50,11 +56,31 @@ export default {
     assert.equal(+await damping.inputValue(), 0.35);
     await damping.press("Escape");
     assert.equal(+await damping.inputValue(), 0.25);
+    assert(await button(dialog, "실험 실행 취소").isDisabled());
     const scrub = button(dialog, "차체 질량 수치 편집");
     await drag(scrub, 15, 0);
     assert.equal(+await mass.inputValue(), first + 15);
     await go("실험 실행 취소");
     assert.equal(+await mass.inputValue(), first);
+    for (const target of [
+      button(dialog, "그림에서 차체 질량 조절"),
+      dialog.getByRole("slider", {name: "차체 질량", exact: true}),
+    ]) {
+      const box = await target.boundingBox();
+      const mid = box.y + box.height / 2;
+      await page.mouse.move(box.x + box.width / 2, mid);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * 0.8, mid, {steps: 4});
+      assert.notEqual(+await mass.inputValue(), first);
+      await page.keyboard.press("Escape");
+      await page.mouse.up();
+      assert.equal(+await mass.inputValue(), first);
+      assert(await button(dialog, "실험 실행 취소").isDisabled());
+      assert(await button(dialog, "실험 다시 실행").isEnabled());
+    }
+    await go("실험 다시 실행");
+    assert.equal(+await mass.inputValue(), first + 15);
+    await go("실험 실행 취소");
     await scrub.click({button: "right"});
     await page.getByRole("menuitem", {name: /기준값 적용/}).click();
     assert.equal(+await mass.inputValue(), 300);
