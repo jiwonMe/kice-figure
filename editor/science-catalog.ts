@@ -29,7 +29,7 @@ export function figureFormats(marks: Layer[]) {
   }
   collect(marks)
   const accessory = (f: FigureFormat) =>
-    f === 'drawingGuide' || f === 'symbolLegend' || f === 'examCard' || f === 'examPaper' || f === 'examDialogue' || f === 'newsClip'
+    f === 'drawingGuide' || f === 'symbolLegend' || f === 'examCard' || f === 'examPresenter' || f === 'examPaper' || f === 'examDialogue' || f === 'newsClip'
       ? 2
       : f === 'contourDrawing' || (f === 'signalPlot' && !hasSeries)
         ? 1

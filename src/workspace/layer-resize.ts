@@ -20,6 +20,7 @@ const dashes = lengths("dash guideDash groundDash breakDash ropeDash gridDash ze
 const units: Record<string, [number, number | undefined, Set<string>]> = {
   newsClip: [18,1,lengths("paddingX paddingY bandPadding bodyGap blankWidth waveDepth waveLength headlineSize headlineLeading mastheadSize ruleWidth")],
   examDialogue: [18,1,lengths("turnGap indent firstIndent paddingX paddingY blankWidth blankGap")],
+  examPresenter: [18,undefined,lengths("")],
   examPaper: [20,1,lengths("pitch margin offset size ringInset")],
   sectionSolid: [22, 1.4, lengths("xScale yScale zScale")],
   probabilityKit: [18, 1.15, lengths("size gapX gapY skew depthX depthY offsetX offsetY labelX labelY labelSize indexSize arrowLength arrowGap captionGap tokenStroke shadow")],
@@ -85,7 +86,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
   radialDiagram: [23, 1.23, lengths("offset dot elbow")],
   opticalBench: [18, 1.1, lengths(guides + " length at tick dot offset focalLength separation thickness top skew depth head spacing carriage aperture patternGap period phase clearance from to")],
   motionTrack: [26, 1.1, lengths(guides + " at size length offset lift thickness skew turnRadius aperture depth neck wheel post from to baseHeight pitch rim floor centerWidth")],
-  table: [18, 1, lengths("rowHeight lineHeight padding digitSpacing cornerRadius blankWidth numberSize numberGap underlineWidth underlineOffset inset insetY offset")],
+  table: [18, 1, lengths("rowHeight lineHeight padding gapX gapY digitSpacing cornerRadius blankWidth numberSize numberGap underlineWidth underlineOffset inset insetY offset")],
   verticalText: [16, undefined, lengths("lineHeight wordGap")],
   fraction: [16, 1, lengths("denominatorSize denominatorGap padding")],
 };
@@ -149,7 +150,7 @@ function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
     m.fontSize ??= m.width / 50;
     m.strokeWidth ??= m.width / 600;
   }
-  if(m.type !== "probabilityKit" && m.type !== "gridMap")m.fontSize ??= font;
+  if(m.type !== "probabilityKit" && m.type !== "gridMap" && m.type !== "examPresenter")m.fontSize ??= font;
   if (pen != null) m.strokeWidth ??= pen;
   if (m.type === "fraction") m.padding ??= 1;
   if (m.type === "symbolLegend" && m.strokeWidth == null)

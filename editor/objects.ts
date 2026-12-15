@@ -27,6 +27,7 @@ import {makeRadar} from '../src/charts/radar-edit'
 import {makeNewsClip} from '../src/diagrams/news/preset'
 import {makeExamDialogue,makeReadingPassage} from '../src/diagrams/exam-dialogue-edit'
 import {makeBubble} from '../src/charts/bubble-edit'
+import {makePresenter} from '../src/diagrams/presenter/geometry'
 import {makeExamPaper} from '../src/diagrams/exam-paper-edit'
 import {rainPanels,siteClimates} from '../src/charts/comparison-presets'
 import {makeMonthly,makeClimateDelta,makeAnnual,makeGrouped,makeClimate,makeDemographic,makeComposition} from '../src/charts/combo-presets'
@@ -530,6 +531,7 @@ export function createObject(
     case 'demographicChart': return makeDemographic(cx,cy,unit)
     case 'comboChart':
       return makeCombo(cx,cy,unit)
+    case 'examPresenter': return makePresenter(cx,cy,unit)
     case 'examPaper':
       return makeExamPaper(cx,cy,unit)
     case 'bubbleChart':

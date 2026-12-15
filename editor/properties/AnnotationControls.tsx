@@ -13,7 +13,7 @@ export function AnnotationControls(props: ScienceProps<ScienceMark> & { center: 
     i = annotationIndex(m, focusPart)
   const p = ['annotations', i],
     item = notes[i],
-    fs = m.fontSize ?? 22
+    fs = ('fontSize' in m && m.fontSize) || 22
   function add(value: DiagramAnnotation) {
     selectPart(annotationKey(m, notes.length), { ...m, annotations: [...notes, value] })
   }

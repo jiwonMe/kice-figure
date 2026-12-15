@@ -1,0 +1,84 @@
+.portrait-preview,
+.portrait-list button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: #f5f5f4;
+  overflow: hidden;
+}
+.portrait-preview {
+  height: 136px;
+  padding: 7px;
+}
+.portrait-preview img,
+.portrait-list img {
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+.portrait-caption,
+.portrait-original {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+  color: var(--sub);
+  font-size: 11px;
+}
+.portrait-caption strong {
+  font-size: 12px;
+  font-weight: 510;
+  color: var(--text);
+}
+.portrait-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.portrait-list button {
+  position: relative;
+  height: 66px;
+  padding: 5px;
+  min-width: 0;
+}
+.portrait-list button:hover {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #79bdea;
+}
+.portrait-list button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.portrait-list button[aria-pressed='true'] {
+  background: #e7f5ff;
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.portrait-list svg {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  color: white;
+  background: #087ed6;
+  border-radius: 50%;
+  padding: 1px;
+}
+.portrait-facing button,
+.portrait-original button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+.science-row.portrait-facing button {
+  padding: 5px 6px;
+  flex: 1 1 auto;
+}
+.science-row.portrait-original button {
+  padding: 4px 7px;
+  font-size: 11px;
+}

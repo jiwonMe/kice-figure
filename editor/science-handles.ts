@@ -39,6 +39,8 @@ import {bubblePart,removeBubblePart} from '../src/charts/bubble-edit'
 import {bitmapHandles} from './illustration/bitmap-handles'
 import {noteIndex,removePlatePart} from '../src/illustration/bitmap-edit'
 import type {BitmapPlateMark} from '../src/illustration/bitmap-types'
+import {presenterHandles} from './diagrams/presenter/handles'
+import type {ExamPresenterMark} from '../src/diagrams/presenter/types'
 import {examPaperHandles} from './diagrams/exam-paper-handles'
 import type { ExamPaperMark } from '../src/diagrams/exam-paper-types'
 import {examPaperPart,removeExamPaperPart} from '../src/diagrams/exam-paper-edit'
@@ -566,6 +568,7 @@ function objectHandles(mark:RecordNode, base:Path):Handle[]{
     case 'strata': return strataHandles(mark as StrataMark,base)
     case 'comboChart': return comboHandles(mark as ComboChartMark,base)
     case 'bitmapPlate': return bitmapHandles(mark as BitmapPlateMark,base)
+    case 'examPresenter': return presenterHandles(mark as ExamPresenterMark,base)
     case 'examPaper': return examPaperHandles(mark as ExamPaperMark,base)
     case 'bubbleChart': return bubbleHandles(mark as BubbleChartMark,base)
     case 'newsClip': return newsClipHandles(mark as NewsClipMark,base)

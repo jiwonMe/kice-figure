@@ -48,6 +48,7 @@ import chemistry from "./editor-cases/chemistry.mjs";
 import digitize from "./editor-cases/digitize.mjs";
 import plotLinks from "./editor-cases/plot-links.mjs";
 import charts from "./editor-cases/charts.mjs";
+import classroom from "./editor-cases/classroom.mjs";
 import tables from "./editor-cases/table.mjs";
 import quickSearch from "./editor-cases/quick-search.mjs";
 import searchSelect from "./editor-cases/search-select.mjs";
@@ -93,6 +94,7 @@ const tests = {
   ...fromBlank,
   ...selection,
   ...charts,
+  ...classroom,
   ...tables,
   ...plotLinks,
   ...digitize,

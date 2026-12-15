@@ -8,6 +8,7 @@ import {newsClip} from "./diagrams/news-schema.js";
 import {examDialogue} from "./diagrams/exam-dialogue-schema.js";
 import {bubbleChart} from "./charts/bubble-schema.js";
 import {bitmapPlate} from "./illustration/bitmap-schema.js";
+import {examPresenter} from "./diagrams/presenter-schema.js";
 import {examPaper} from "./diagrams/exam-paper-schema.js";
 import {comboChart} from "./charts/combo-schema.js";
 import {strata} from "./earth/strata-schema.js";
@@ -126,6 +127,7 @@ export const scienceDefinitions = {
   sectionSolid,
   probabilityKit,
   bitmapPlate,
+  examPresenter,
   examPaper,
   bubbleChart,
   newsClip,

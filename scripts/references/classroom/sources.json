@@ -1,0 +1,79 @@
+{
+  "2024-CSAT-segyeji-Q20-F01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_csat_social_segyeji_q.pdf",
+    "sha256": "9e653e5f741ec3ea4fe55d0c2d46295c324c72c315b0579631fd8dd83bbf0f15",
+    "page": 4,
+    "box": [
+      447,
+      675,
+      755,
+      848
+    ]
+  },
+  "2023-CSAT-segyeji-Q16-T01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_csat_social_segyeji_q.pdf",
+    "sha256": "02599f05c4d9eac1bc84477aae88712b32bb33f814a73528e599f0accf8dd138",
+    "page": 4,
+    "box": [
+      97,
+      199,
+      407,
+      313
+    ]
+  },
+  "2024-SEP-sahoe-Q06-T01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock09_social_sahoe_q.pdf",
+    "sha256": "85d5b92934c9abc31f35f7ba7eb32b577da00641e9e5f84934d1bca55e12ebf7",
+    "page": 2,
+    "box": [
+      97,
+      182,
+      397,
+      375
+    ]
+  },
+  "2026-CSAT-segyeji-Q02-T01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_csat_social_segyeji_q.pdf",
+    "sha256": "55317b063e4fb62ff1c769f8f9f6a9396c4abc898d771b66b1d443518498680b",
+    "page": 1,
+    "box": [
+      97,
+      759,
+      407,
+      1028
+    ]
+  },
+  "2023-SEP-kyungje-Q10-F01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock09_social_kyungje_q.pdf",
+    "sha256": "e4b0dbb97a70a134ce6bccf07b3b2476d9866516eb862e844d011f03566b9c6c",
+    "page": 2,
+    "box": [
+      445,
+      682,
+      757,
+      931
+    ]
+  },
+  "2026-CSAT-segyeji-Q15-T01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_csat_social_segyeji_q.pdf",
+    "sha256": "55317b063e4fb62ff1c769f8f9f6a9396c4abc898d771b66b1d443518498680b",
+    "page": 3,
+    "box": [
+      490,
+      519,
+      711,
+      651
+    ]
+  },
+  "2027-SEP-hangukji-Q13-T01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock09_social_hangukji_q.pdf",
+    "sha256": "45e64bb24310b43a66340b4890fd9a9559938ce68cb47a93d00db98838aa288a",
+    "page": 3,
+    "box": [
+      104,
+      883,
+      401,
+      965
+    ]
+  }
+}

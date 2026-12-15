@@ -109,6 +109,7 @@ export default defineConfig({
       '@': root,
       './math-runtime.js': resolve(root, 'math/math-runtime.ts'),
       './division-store.js': resolve(root, 'maps/division-store.ts'),
+      './presenter-store.js': resolve(root, 'diagrams/presenter/presenter-store.ts'),
       './korea-river-store.js': resolve(root, 'maps/river-store.ts'),
     },
   },

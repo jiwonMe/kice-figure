@@ -28,6 +28,8 @@ import type { MathDiagramMark } from '../src/math/types'
 import { BitmapControls, OpenIllustration } from './illustration/BitmapControls'
 import { asPlate } from './illustration/IllustrationProvider'
 import type { BitmapPlateMark } from '../src/types'
+import { PresenterControls } from './diagrams/presenter/PresenterControls'
+import type { ExamPresenterMark } from '../src/diagrams/presenter/types'
 import { ExamPaperControls } from './diagrams/ExamPaperControls'
 import type { ExamPaperMark } from '../src/diagrams/exam-paper-types'
 import { ComboControls } from './charts/ComboControls'
@@ -727,6 +729,8 @@ function Controls({
     return <TrajectoryControls mark={m as TrajectoryMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'strata')
     return <StrataControls mark={m as StrataMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'examPresenter')
+    return <PresenterControls mark={m as ExamPresenterMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'examPaper')
     return <ExamPaperControls mark={m as ExamPaperMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'bubbleChart')

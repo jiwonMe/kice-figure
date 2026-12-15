@@ -1,3 +1,4 @@
+import { preparePortraits } from './diagrams/presenter/presenter-store'
 import { prepareMath } from '../src/math/prepare'
 import { prepareAtlas } from './maps/atlas'
 import { labelRecorder, textElements, type LabelMap } from './print/text-bindings'
@@ -54,7 +55,7 @@ function annotate(
 }
 
 export async function draw(doc: Document): Promise<Drawing> {
-  const [math] = await Promise.all([prepareMath(doc.marks ?? []), prepareAtlas(doc.marks ?? [])])
+  const [math] = await Promise.all([prepareMath(doc.marks ?? []), prepareAtlas(doc.marks ?? []), preparePortraits(doc.marks ?? [])])
   const sources: MarkSources = new Map(),
     scales: Drawing['scales'] = new Map()
   const origins: TextSources = new Map()

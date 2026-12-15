@@ -89,6 +89,7 @@ import {
   Blend,
   Waypoints,
   DraftingCompass, Grid3X3, CircleDot, Dices, Coins, Armchair, ShoppingBag, LayoutGrid,
+  UserRound,
   type LucideIcon,
 } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog'
@@ -322,6 +323,7 @@ export const items: Record<Kind, [string, LucideIcon, string]> = {
   climateChart: ['기후 그래프', ChartNoAxesCombined, '기온 강수량 월별 기후 그래프 이중축 기온과 강수량 climateChart'],
   compositionChart: ['누적 막대와 점', ChartNoAxesCombined, '구성비 연령층별 인구 비율 구성 비중 누적 막대와 점 아파트 비율 백분율 compositionChart'],
   demographicChart: ['인구와 성비', ChartNoAxesCombined, '연령별 연령대 인구와 성비 인구 구조 고령화 demographicChart'],
+  examPresenter: ['인물 삽화', UserRound, '발표자 선생님 학생 교사 인물 사람 교실 강의 설명 수업 뒷모습 발표 칠판 회전판 examPresenter'],
   examPaper: ['자료지', NotebookPen, '보기 자료지 노트 수첩 철사 링 제본 종이 클립 말린 모서리 게시판 칠판 examPaper'],
   bubbleChart: ['거품 그래프', Bubbles, '버블 차트 비례 원 크기 면적 좌표 산점도 강수량 GDP 비교 bubble bubbleChart'],
   readingPassage: ['설명문', Pilcrow, '지문 문단 글상자 제시문 첫 줄 들여쓰기 읽기 자료 밑줄 답란 발췌문 readingPassage'],

@@ -1,3 +1,4 @@
+import {presenterLayout} from "../diagrams/presenter/geometry.js";
 import {routeLayout} from "../diagrams/route-strip/layout.js";
 import {sitePoint} from "../earth/profile/geometry.js";
 import {study,candidates,rim,section} from "../earth/seismic/geometry.js";
@@ -207,6 +208,12 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       const q=dialogueLayout(m);
       box({x:q.width/2,y:q.height/2},q.width/2,q.height/2,true);
       if(q.slot)box({x:q.slot.x+q.slot.width/2,y:q.slot.y+q.slot.height/2},q.slot.width/2,q.slot.height/2,true);
+      break;
+    }
+    case "examPresenter": {
+      const q = presenterLayout(m);
+      box(q.center, q.width / 2, q.height / 2, true);
+      if (q.tip) point(q.tip, "손끝");
       break;
     }
     case "examPaper":

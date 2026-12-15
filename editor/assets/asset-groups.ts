@@ -8,7 +8,7 @@ import {partIds, partKey} from '../../src/integrated/parts'
 import type { Insert } from '../objects'
 type Kind=Parameters<Insert>[0]
 export const sections: [string, Kind[]][] = [
-  ['기본 요소', ['examDialogue', 'readingPassage', 'newsClip', 'bitmapPlate', 'examPaper', 'rect', 'circle', 'rule', 'text', 'examCard', 'drawingGuide', 'fraction', 'image']],
+  ['기본 요소', ['examDialogue', 'readingPassage', 'newsClip', 'bitmapPlate', 'examPresenter', 'examPaper', 'rect', 'circle', 'rule', 'text', 'examCard', 'drawingGuide', 'fraction', 'image']],
   ['수학 작도', mathPresetIds],
   ['수학 예제', mathAssets.map(e => e.key)],
   ['미적분 입체도형', sectionPresetIds],

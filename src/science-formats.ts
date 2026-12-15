@@ -4,6 +4,7 @@ export const scienceFormats = {
   trajectory: '포물선과 운동 경로',
   strata: '지층 단면과 주상도',
   comboChart: '복합 그래프',
+  examPresenter: '인물 삽화',
   examPaper: '자료지',
   bubbleChart: '거품 그래프',
   newsClip: '신문 스크랩',

@@ -91,6 +91,7 @@ import {
   Scan,
   TextCursorInput,
   X,
+  UserRound,
   type LucideIcon,
 } from 'lucide-react'
 import { child, label, parent, type RecordNode, type Document } from '../model'
@@ -151,6 +152,7 @@ const icons: Record<string, LucideIcon> = {
   trajectory: Spline,
   strata: Layers3,
   comboChart: ChartNoAxesCombined,
+  examPresenter: UserRound,
   examPaper: NotebookPen,
   bubbleChart: Bubbles,
   newsClip: Newspaper,
