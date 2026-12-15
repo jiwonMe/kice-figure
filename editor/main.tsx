@@ -8,6 +8,7 @@ import { ElementForm } from './assets/SavedElements'
 import { loadElement, type PlaceSaved, type SaveRequest } from './assets/saved-elements'
 import { placeElement } from '../src/workspace/layer-element'
 import { useDocuments, type DocumentWorkspace, type FileTab, type Frame, blank } from './workspace/useDocuments'
+import { QuickSearch } from './workspace/QuickSearch'
 import { DocumentTabs } from './workspace/DocumentTabs'
 import { useLocalDrafts, type Draft } from './workspace/local-drafts'
 import { RecentDocuments } from './workspace/RecentDocuments'
@@ -72,6 +73,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const [style, setStyle] = useState(defaults)
   const illustrations = useIllustrationDialog(state)
   const math = useMathDialog(state.drawing, state.id)
+  const [searching, showSearch] = useState(false)
   const [inserting, showInsert] = useState(false)
   const [savingElement, askStore] = useState<SaveRequest>()
   const [savedElement, showSaved] = useState<string>()
@@ -94,7 +96,8 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       drafts.backedUp()
     }
   }
-  const [library, browse] = useState<false | LibraryMode>(false),
+  const [library, setLibrary] = useState<false | LibraryMode>(false),
+    [librarySearch, startSearch] = useState<{ query: string; preview?: number }>(),
     [code, edit] = useState<string>(),
     [error, warn] = useState('')
   useEffect(() => {
@@ -103,6 +106,10 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     if (preview) workspaceEvent('preview')
     if (reference && active) workspaceEvent('reference')
   }, [drafts.status, library, preview, reference, active])
+  const browse = (mode: false | LibraryMode, initial?: { query: string; preview?: number }) => {
+    startSearch(initial)
+    setLibrary(mode)
+  }
   const [left, toggleLeft] = useState(innerWidth >= 760),
     [right, toggleRight] = useState(innerWidth >= 950)
   const input = useRef<HTMLInputElement>(null),
@@ -530,6 +537,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         e.defaultPrevented ||
         !state ||
         help ||
+        searching ||
         inserting ||
         library ||
         code !== undefined ||
@@ -548,6 +556,17 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         if (k === 'escape') {
           e.preventDefault()
           ai.inspect(false)
+        }
+        return
+      }
+      if (
+        !e.altKey && !e.isComposing && e.keyCode !== 229 &&
+        ((!mod && !e.shiftKey && e.code === 'Slash') || (mod && e.shiftKey && e.code === 'KeyP'))
+      ) {
+        e.preventDefault()
+        if (!e.repeat) {
+          view(false)
+          showSearch(true)
         }
         return
       }
@@ -651,6 +670,15 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     window.addEventListener('keydown', keyboard)
     return () => window.removeEventListener('keydown', keyboard)
   })
+  const saveSVG = () => {
+    try {
+      download(file + '.svg', exportSVG(state.drawing, state.hidden), 'image/svg+xml')
+      usage.exported('svg')
+    } catch (e) {
+      editorError('export')
+      warn(String(e))
+    }
+  }
   const upload = () => input.current?.click()
   const pristine =
     !!tab.starter &&
@@ -697,6 +725,11 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     openJSON: upload,
     recent,
     library: () => browse('open'),
+    search: () => {
+      if (comparing) ai.inspect(false)
+      view(false)
+      showSearch(true)
+    },
     forget: drafts.forget,
   }))
   useLayoutEffect(() => {
@@ -712,6 +745,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       showInsert(false)
       askStore(undefined)
       showHelp(false)
+      showSearch(false)
     }
   }, [active])
   if (!active) return null
@@ -913,15 +947,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                   enabled={!!state}
                   zoom={attachZoom}
                   saveJson={saveJSON}
-                  saveSvg={() => {
-                    try {
-                      download(file + '.svg', exportSVG(state.drawing, state.hidden), 'image/svg+xml')
-                      usage.exported('svg')
-                    } catch (e) {
-                      editorError('export')
-                      warn(String(e))
-                    }
-                  }}
+                  saveSvg={saveSVG}
                 />
               }
             >
@@ -980,6 +1006,35 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
           restore={(saved) => open(saved.title, Promise.resolve(saved.doc), saved.reference, saved)}
         />
       )}
+      {searching && (
+        <QuickSearch
+          close={() => showSearch(false)}
+          context={{
+            desk,
+            frame: state,
+            selection: selectionTools,
+            select,
+            insert,
+            tool: chooseTool,
+            library: (query, preview) => browse('open', {query, preview}),
+            assets: () => showInsert(true),
+            recreate: () => browse('blank'),
+            reference: () => browse('reference'),
+            assistant: () => ai.launch(),
+            help: () => showHelp(true),
+            load: upload,
+            recent,
+            save: () => void drafts.save(),
+            json: saveJSON,
+            svg: saveSVG,
+            edit: () => action('json'),
+            preview: () => view(!preview),
+            panels: () => hidePanels(!clean),
+            undo: undo.current.length ? () => step(true) : undefined,
+            redo: redo.current.length ? () => step(false) : undefined,
+          }}
+        />
+      )}
       {help && <ShortcutDialog close={() => showHelp(false)} />}
       {ai.settings && !ai.connection.loading && (
         <ConnectionDialog
@@ -1010,6 +1065,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
           {...{ rows, upload }}
           open={(id, content, preferred) => open(id, content, undefined, undefined, preferred)}
           initialMode={library}
+          initialSearch={librarySearch}
           refer={showReference}
           close={() => browse(false)}
         />

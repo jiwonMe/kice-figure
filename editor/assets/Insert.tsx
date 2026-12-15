@@ -101,7 +101,7 @@ const pieces = Object.fromEntries(
     [pieceTitle(k), isGlass(k) ? Beaker : Box, isGlass(k) ? '화학 실험 용액 실험기구' : '물리 실험기구'],
   ]),
 ) as Record<Piece, [string, LucideIcon, string]>
-const items: Record<Kind, [string, LucideIcon, string]> = {
+export const items: Record<Kind, [string, LucideIcon, string]> = {
   ...pieces,
   ...Object.fromEntries(mathAssets.map(({key,code,title,summary,category}) => [
     key,[title,DraftingCompass,['수학 작도 예제',code,code.replace('-',''),category==='exam'?'기출 재현':'',summary].join(' ')]

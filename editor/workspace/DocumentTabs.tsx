@@ -23,6 +23,7 @@ import {
   History,
   LoaderCircle,
   PenLine,
+  Search,
   Plus,
   RotateCcw,
   SaveAll,
@@ -502,6 +503,18 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
         }}
         onDrop={dropped}
       />
+      <button
+        type="button"
+        className="tab-action workspace-search"
+        aria-label="빠른 검색"
+        aria-keyshortcuts="/"
+        title="도구, 기출, 레이어 검색  /"
+        onClick={() => current?.control.current?.search()}
+      >
+        <Search />
+        <span>빠른 검색</span>
+        <kbd>/</kbd>
+      </button>
       <LocalStatus desk={desk} />
       {!!desk.tabSet.success && (
         <div className="tab-saved" role="status" key={desk.tabSet.success}>

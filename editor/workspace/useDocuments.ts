@@ -47,6 +47,7 @@ export type FileControl = {
   openJSON: () => void
   recent: () => void
   library: () => void
+  search: () => void
 }
 export type FileInfo = {
   title: string

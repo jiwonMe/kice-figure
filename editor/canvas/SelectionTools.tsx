@@ -91,7 +91,7 @@ import { sharedStyle } from '../../src/workspace/layer-selection'
 import './selection.css'
 
 const mod = /Mac|iPad|iPhone/.test(navigator.platform) ? '⌘' : 'Ctrl+'
-const alignments: [Alignment, string, LucideIcon][] = [
+export const alignments: [Alignment, string, LucideIcon][] = [
   ['left', '왼쪽 정렬', AlignStartVertical],
   ['centerX', '가로 가운데 정렬', AlignCenterVertical],
   ['right', '오른쪽 정렬', AlignEndVertical],

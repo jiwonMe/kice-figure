@@ -28,6 +28,17 @@ import { readReference, type ReferenceImage } from './Reference'
 import { exams, readEntry, readOriginal, recordChoice, type Entry, type LibraryMode } from './library-data'
 
 const formats = { geographic: '좌표 지도', circuit: '회로도', mathDiagram: '수학 작도', ...scienceFormats }
+const catalogs = new WeakMap<Entry[], ReturnType<typeof libraryIndex<Entry>>>()
+export function findInLibrary(rows: Entry[]) {
+  const cached = catalogs.get(rows)
+  if (cached) return cached
+  const search = libraryIndex(rows, (r) => {
+    const keys = r.formats ?? (r.format ? [r.format] : [])
+    return [...keys, ...keys.map((f) => formats[f])]
+  })
+  catalogs.set(rows, search)
+  return search
+}
 const unique = <T,>(items: T[]) => Array.from(new Set(items))
 const modesOfUse = [
   ['open', '도판 열기', FolderOpen, '기존 도판을 열어 편집합니다. 이미지 도판은 한 장의 레이어로 열립니다.'],
@@ -36,6 +47,7 @@ const modesOfUse = [
 ] as const
 export function Library({
   initialMode,
+  initialSearch,
   refer,
   rows,
   close,
@@ -44,6 +56,7 @@ export function Library({
 }: {
   rows: Entry[]
   initialMode: LibraryMode
+  initialSearch?: {query: string; preview?: number}
   refer: (source: ReferenceImage, fresh: boolean) => void
   close: () => void
   open: (id: string, content: Promise<unknown>, preferred?: FigureFormat) => void
@@ -82,22 +95,15 @@ export function Library({
     [year, setYear] = useState(''),
     [exam, setExam] = useState(''),
     [kind, setKind] = useState(''),
-    [search, setSearch] = useState('')
+    [search, setSearch] = useState(initialSearch?.query ?? '')
   const [limit, setLimit] = useState(36)
   const shelves = useCollections()
   const [shelf, showShelf] = useState<Shelf>()
-  const [peek, preview] = useState<number>()
+  const [peek, preview] = useState<number | undefined>(initialSearch?.preview)
   const searchBox = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLDivElement>(null)
   const modes = useMemo(() => unique(rows.map((r) => r.mode)), [rows])
-  const find = useMemo(
-    () =>
-      libraryIndex(rows, (r) => {
-        const keys = r.formats ?? (r.format ? [r.format] : [])
-        return [...keys, ...keys.map((f) => formats[f])]
-      }),
-    [rows],
-  )
+  const find = findInLibrary(rows)
   const only = shelf && shelves[shelf]
   const filtered = useMemo(
     () => find({ mode, sub, subject, year, exam, kind, query: search, only }),
