@@ -1,3 +1,4 @@
+import {attachmentExample, editAttachment, type PointAttachments} from "./math-attachments.js";
 import {heldPoints} from "../math/motion/hold.js";
 import {editHolds} from "./math-movement.js";
 import {locationExample, editLocations, type Locations} from "./math-branches.js";
@@ -99,7 +100,13 @@ rows is an array of ONE declaration per string, new unique ASCII IDs or same-kin
 labels maps point, angle and Text IDs to new display strings. style maps object IDs to any of {pointSize,lineWidth,lineDash,labelPosition,labelSize,labelDistance,visible}. Use "bottom-left", "top", "right" etc, lineDash [4,3] for a guide or [] for solid. axes takes true, false or {xMin,xMax,yMin,yMax}. frame takes four numbers in an array. remove is an array of IDs including dependents. Never remove an unrelated object.`;
 /** Compact JSON inside a /dsl replacement is an edit recipe. Resolve it
  * against the current source and store only the resulting KICEDraw string. */
-export function editMath(dsl: string, raw: unknown, positions?: Positions, locations?: Locations) {
+export function editMath(
+  dsl: string,
+  raw: unknown,
+  positions?: Positions,
+  locations?: Locations,
+  attachments?: PointAttachments,
+) {
   check(
     raw,
     [
@@ -114,6 +121,7 @@ export function editMath(dsl: string, raw: unknown, positions?: Positions, locat
       "parameters",
       "controls",
       "locations",
+      "attach",
       "points",
       "functions",
       "labels",
@@ -124,6 +132,10 @@ export function editMath(dsl: string, raw: unknown, positions?: Positions, locat
     ],
     "작도 수정",
   );
+  if (raw.attach !== undefined) {
+    check(raw, ["attach"], "점 연결");
+    return editAttachment(dsl, raw.attach, attachments);
+  }
   if (raw.locations !== undefined) dsl = editLocations(dsl, raw.locations, locations);
   if (raw.frame !== undefined) {
     const {frame} = raw;
@@ -214,6 +226,7 @@ export function mathExample(
   path?: string,
   positions?: Positions,
   locations?: Locations,
+  attachments?: PointAttachments,
 ) {
   const s = readSource(dsl);
   const {ids, grips} = path ? mathSelection(focus, path) : mathSelection();
@@ -222,6 +235,8 @@ export function mathExample(
   const priority = (id: string) => Number(ids.includes(id)) * 4 + Number(tokens.has(id));
   const rows = s.rows.slice().sort((a, b) => priority(b.id) - priority(a.id));
   const objects = rows.filter((q) => q.section === "objects");
+  const attachment = attachmentExample(s, task, ids, attachments);
+  if (attachment !== undefined) return attachment;
   const caption = rows.find(
     (q) => q.kind === "Text" || s.notes.get(q.id)?.fields.label || (priority(q.id) > 0 && pointKinds.has(q.kind)),
   );

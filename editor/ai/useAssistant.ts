@@ -21,6 +21,7 @@ import type { Reference } from '../assets/Reference'
 import { draw, type Drawing } from '../render'
 import { useConnection, modelName } from './connection'
 import { complete } from './transport'
+import { mathAttachments } from './mathAttachments'
 import { mathPositions, mathBranches, motionSolver } from './mathFocus'
 import { inspectRender, mathWarnings, resolveProposedMath, sampleSelection } from './proof'
 import { factory, guidance, prepareExamples, relevant, type Source } from './sources'
@@ -317,6 +318,7 @@ export function useAssistant({
         selected: scoped,
         hidden: source.hidden,
         mathPositions,
+        mathAttachments: await mathAttachments(basis, contextual ? context : undefined, task, signal),
         mathMotion: motionSolver(() => selectedArea, signal),
         mathBranches: (mark, path) => mathBranches(selectedArea, mark, path),
       }
@@ -352,6 +354,7 @@ export function useAssistant({
             const scene = { ...source, doc, drawing: proof.drawing }
             const next = currentSelection(scene, context.math, context.drives)
             selectedArea = next?.math.length ? await sampleSelection(scene, next, signal) : undefined
+            scope.mathAttachments = await mathAttachments(scene, next, task, signal)
           }
           return selectedArea
         },

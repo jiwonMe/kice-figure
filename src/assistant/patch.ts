@@ -6,6 +6,7 @@ import {writeGridSlot} from "./grid-cell.js";
 import type {GridMapMark} from "../maps/grid/types.js";
 import {applyGrid} from "../earth/isoline/grid.js";
 import type {IsolineMapMark} from "../earth/isoline/types.js";
+import type {PointAttachments} from "./math-attachments.js";
 import type {Locations} from "./math-branches.js";
 import type {Positions} from "../math/relations/locus.js";
 import type {MathDiagramMark} from "../math/types.js";
@@ -23,6 +24,7 @@ export type EditScope = {
   hidden?: Set<string>;
   mathMotion?: (mark: MathDiagramMark, operation: MathOperation, path?: string) => Promise<string>;
   mathBranches?: (mark: MathDiagramMark, path: string) => Locations | undefined;
+  mathAttachments?: (mark: MathDiagramMark, path: string) => PointAttachments | undefined;
   mathPositions?: (mark: MathDiagramMark) => Positions | undefined;
 };
 export type StepChange = {op: "add" | "replace" | "remove"; path: string; value?: unknown};
@@ -367,10 +369,16 @@ function* draft(
   const tasks: MathTask[] = [];
   const stage: StageMath = (mark, raw, path) => {
     const {move, ...recipe} = raw;
+    if (recipe.attach !== undefined && move !== undefined)
+      throw Error("점을 연결할 때는 위치를 동시에 옮길 수 없습니다.");
     const operation = movement(recipe.hold, move);
     if (move !== undefined && !resolve) throw Error("점 이동에는 작도 엔진이 필요합니다.");
     mark.dsl = editMath(
-      mark.dsl, recipe, path ? scope.mathPositions?.(mark) : undefined, path ? scope.mathBranches?.(mark, path) : undefined,
+      mark.dsl,
+      recipe,
+      path ? scope.mathPositions?.(mark) : undefined,
+      path ? scope.mathBranches?.(mark, path) : undefined,
+      path ? scope.mathAttachments?.(mark, path) : undefined,
     );
     if (operation && resolve) tasks.push({mark, operation, path});
   };

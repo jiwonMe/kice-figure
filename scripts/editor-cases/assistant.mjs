@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 const target = "https://vision.test/v1";
 const connected = (page, name) => page.getByRole("button", {name, exact: true});
 const button = (page, name) => connected(page, name).click();
@@ -496,6 +497,49 @@ export default {
     assert.match(next, /C: FreePoint\(4\.6, 0\)/);
     await page.keyboard.press("ControlOrMeta+z");
     await wait(350);
+    assert.equal((await json()).marks[0].dsl,before);
+  },
+  async aiMathAttach({page,shot,json,wait}) {
+    await page.goto("https://figure.test/");
+    const dsl = readFileSync("test/math/fixtures/snap-axes.kicedraw", "utf8").replace("FreePoint(-1.8, 2.1)", "FreePoint(2, 0)");
+    await page.getByLabel("JSON 파일 열기").setInputFiles({
+      name: "절편.kicedraw", mimeType: "text/plain", buffer: Buffer.from(dsl),
+    });
+    const point = page.locator('.mc-direct [data-mid="P"][data-part="point"]');
+    await point.click();
+    const before = (await json()).marks[0].dsl;
+    const action = {attach:{P:1}};
+    const log = await service(page, i => i%2 ? done : {
+      summary:i ? "현재 위치에서 자유점으로 바꿨습니다." : "P가 절편을 따라갑니다.",
+      patch:[replace("/marks/0/dsl",action)]
+    });
+    await page.keyboard.press("Control+k");
+    await page.locator(".ai-context-chip img").waitFor();
+    await configure(page,{reviews:1,examples:0});
+    await type(page,"선택한 자유점 P를 포물선과 t축의 교점에 연결해 줘");
+    await received(page);
+    assert.equal(log.length,2);
+    assert.match(log[0].words,/1=intersection f × t축/);
+    assert(!log[0].words.includes("@axis:x"));
+    assert(log[0].words.includes(JSON.stringify(action)));
+    assert(!log[1].words.includes("1=intersection f × t축"));
+    await shot("ai-attach-accepted");
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    await wait(420);
+    const linked = (await json()).marks[0].dsl;
+    assert.match(linked,/P: Intersect\(f, Axis\(x\), index=1\)/);
+    await point.click();
+    await page.keyboard.press("Control+k");
+    await page.locator(".ai-context-chip img").waitFor();
+    await type(page,"선택한 점의 연결을 풀어 자유점으로 바꿔 줘");
+    await received(page);
+    assert.equal(log.length,4);
+    assert.match(log[2].words,/1=detach/);
+    assert(!log[3].words.includes("1=detach"));
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    await wait(410);
     assert.equal((await json()).marks[0].dsl,before);
   },
   async aiMathBranch({page, shot, json, wait}) {
