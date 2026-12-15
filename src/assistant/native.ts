@@ -1,3 +1,4 @@
+import {asksForPortrait} from "./portraits.js";
 import {hyperwar} from "./territories.js";
 import {scienceFormats} from "../science-formats.js";
 
@@ -41,7 +42,7 @@ export const presets = {
   roundSeats: "원탁과 좌석의 원순열",
   foldingChairs: "접이식 의자 배치",
   circuit: "전기 회로와 도선·소자",
-  examPresenter: "교실 인물 벡터 원화. shading 0은 선화, 1은 원본 명암. pose는 lecture·seminar·discussion·talk·spin(회전판) 또는 pupilA·pupilB·pupilC·pupilD(학생 뒷모습). 왼쪽 위 x,y와 height, 선택적 facing(left/right)",
+  examPresenter: "교사, 학생, 대화, 방송과 취재, 연설, 동서양 인물, 생활과 운동 벡터 원화. 추천 pose 중 고르고 왼쪽 위 x,y와 height, facing, shading을 지정",
   table: "자료표, 병합 셀, 찢긴 표 모서리와 가려진 값",
   normalTable: "표준정규분포표, 첫째 열 z와 구간 확률",
   distributionTable: "이산확률변수의 확률분포표",
@@ -266,7 +267,7 @@ const templateTerms: [keyof typeof presets, RegExp][] = [
   ["readingPassage", /설명문|제시문|들여쓰기|읽기자료|여러문단|문단글/],
   ["newsClip", /신문|스크랩|기사문|뉴스기사|기사제목|보도자료|제호/],
   ["examDialogue", /대화문|문답식|화자|갑과을|발언자|토론문|토론자료|말차례|그림옆.*문장/],
-  ["examPresenter", /발표자|인물삽화|교사|선생님|선생이|학생(?:들)?(?:의)?(?:모습|뒷모습|이발표)|강의하는|칠판앞|수업장면|수업모습/],
+  ["examPresenter", asksForPortrait],
   ["examPaper", /자료지|제본|스프링노트|클립종이|종이클립|스케치북|수첩|접힌종이|게시판|칠판|보기상자|원고지/],
   ["examCard", /설명카드|자료상자|빈칸상자|주석상자|설명상자|번호카드/],
   ["mapLegend", /지도범례|지도에범례|색상범례|무늬범례|범례상자/],

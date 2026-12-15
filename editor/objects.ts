@@ -28,6 +28,7 @@ import {makeNewsClip} from '../src/diagrams/news/preset'
 import {makeExamDialogue,makeReadingPassage} from '../src/diagrams/exam-dialogue-edit'
 import {makeBubble} from '../src/charts/bubble-edit'
 import {makePresenter} from '../src/diagrams/presenter/geometry'
+import type {PresenterPose} from '../src/diagrams/presenter/types'
 import {makeExamPaper} from '../src/diagrams/exam-paper-edit'
 import {rainPanels,siteClimates} from '../src/charts/comparison-presets'
 import {makeMonthly,makeClimateDelta,makeAnnual,makeGrouped,makeClimate,makeDemographic,makeComposition} from '../src/charts/combo-presets'
@@ -161,7 +162,7 @@ export type ObjectKind =
   | 'pulleyExperiment'
   | 'fraction'
   | 'circuit'
-export type Insert = (kind: ObjectKind | 'image' | 'bitmapPlate', at?:{x:number;y:number},separate?:boolean) => void
+export type Insert = (kind: ObjectKind | 'image' | 'bitmapPlate', at?:{x:number;y:number},separate?:boolean,pose?:PresenterPose) => void
 
 // Keep dataset and scale names local to each chart so copies remain independent.
 function chart(
@@ -252,6 +253,7 @@ export function createObject(
   page: { width: number; height: number },
   count: number,
   at?: { x: number; y: number },
+  pose?: PresenterPose,
 ): FigureMark {
   const unit = Math.min(page.width / 660, page.height / 353)
   const size = (n: number) => round(n * unit)
@@ -531,7 +533,7 @@ export function createObject(
     case 'demographicChart': return makeDemographic(cx,cy,unit)
     case 'comboChart':
       return makeCombo(cx,cy,unit)
-    case 'examPresenter': return makePresenter(cx,cy,unit)
+    case 'examPresenter': return makePresenter(cx,cy,unit,pose)
     case 'examPaper':
       return makeExamPaper(cx,cy,unit)
     case 'bubbleChart':

@@ -1,3 +1,5 @@
+import { PortraitAssets, portraitGroup, portraitMatches } from '../diagrams/presenter/PortraitAssets'
+export { draggedPortrait } from '../diagrams/presenter/PortraitAssets'
 import { SearchField } from '@/components/ui/search-field'
 import { SearchSelect } from '@/components/ui/search-select'
 import { assetMatches } from '../../src/workspace/asset-search'
@@ -381,7 +383,14 @@ export function draggedPiece(data: DataTransfer) {
 export function assetKind(raw: string): Kind | undefined {
   return Object.hasOwn(items, raw) ? (raw as Kind) : undefined
 }
-const matches = (query: string, group: string) => assetMatches(query, group, sections, items)
+function matches(query: string, group: string) {
+  const results = assetMatches(query, group, sections, items)
+  const portraits = portraitMatches(query, group)
+  // A subject-specific word such as 선비 can occur inside 광선 비교.
+  // Keep exact tool names ahead of people and weak substring hits behind.
+  const peopleFirst = portraits.length > 0 && (!results.length || results[0].score < 8)
+  return { results, portraits, peopleFirst }
+}
 function Preview({ kind }: { kind: Kind }) {
   const [, Icon] = items[kind]
   return (
@@ -393,7 +402,7 @@ function Preview({ kind }: { kind: Kind }) {
 function Groups({ value, change }: { value: string; change: (s: string) => void }) {
   return (
     <div className="asset-groups" role="group" aria-label="에셋 분류">
-      {['', elementGroup, ...sections.map((s) => s[0])].map((group) => (
+      {['', elementGroup, portraitGroup, ...sections.map((s) => s[0])].map((group) => (
         <button key={group} aria-pressed={group === value} onClick={() => change(group)}>
           {group || '전체'}
         </button>
@@ -421,8 +430,9 @@ export function Assets({
     Object.assign(memory, { query, group, closed })
     if (list.current) list.current.scrollTop = memory.top ?? 0
   }, [query, group, closed, memory])
-  const results = matches(query, group)
+  const { results, portraits, peopleFirst } = matches(query, group)
   const mine = useElements(query, group)
+  const shelf = <PortraitAssets key={query + group} poses={portraits} insert={insert} assetMime={assetMime} />
   return (
     <>
       <div className="asset-search search">
@@ -438,6 +448,7 @@ export function Assets({
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
               if (mine.results.length) place(mine.results[0])
+              else if (peopleFirst) insert('examPresenter', undefined, false, portraits[0])
               else if (results.length) insert(results[0].kinds[0], undefined, e.altKey)
             }
             if (e.key === 'Escape') set('')
@@ -457,6 +468,7 @@ export function Assets({
           >
             <option value="">전체</option>
             <option value={elementGroup}>{elementGroup}</option>
+            <option value={portraitGroup}>{portraitGroup}</option>
             {sections.map(([title]) => (
               <option key={title}>{title}</option>
             ))}
@@ -486,6 +498,7 @@ export function Assets({
             empty={!mine.list.length}
           />
         )}
+        {peopleFirst && shelf}
         {results.map(({ title, kinds }) => {
           const expanded = !!query || !closed.has(title)
           return (
@@ -531,7 +544,8 @@ export function Assets({
             </section>
           )
         })}
-        {!results.length && !mine.results.length && (query || group !== elementGroup) && (
+        {!peopleFirst && shelf}
+        {!portraits.length && !results.length && !mine.results.length && (query || group !== elementGroup) && (
           <p>일치하는 에셋이 없습니다.</p>
         )}
       </div>
@@ -582,10 +596,14 @@ export function QuickInsert({
 export function InsertDialog({ insert, place, close }: { insert: Insert; place: PlaceSaved; close: () => void }) {
   const [query, setQuery] = useState('')
   const [group, filter] = useState('')
-  const results = matches(query, group)
+  const { results, portraits, peopleFirst } = matches(query, group)
   const [active, pick] = useState(0)
   const mine = useElements(query, group)
-  const choices = [...mine.results, ...results.flatMap((s) => s.kinds)]
+  const tools = results.flatMap((s) => s.kinds)
+  const people = portraits.map(pose => ({ pose }))
+  const choices = [...mine.results, ...(peopleFirst ? [...people, ...tools] : [...tools, ...people])]
+  const current = choices[active]
+  const shelf = <PortraitAssets poses={portraits} insert={insert} active={typeof current === 'object' && 'pose' in current ? current.pose : undefined} />
   const list = useRef<HTMLDivElement>(null)
   useEffect(() => {
     list.current?.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' })
@@ -614,6 +632,7 @@ export function InsertDialog({ insert, place, close }: { insert: Insert; place: 
               if (e.key === 'Enter') {
                 const item = choices[active]
                 if (typeof item === 'string') insert(item, undefined, e.altKey)
+                else if (item && 'pose' in item) insert('examPresenter', undefined, false, item.pose)
                 else if (item) place(item)
               }
               if (['ArrowUp', 'ArrowDown'].includes(e.key)) {
@@ -653,6 +672,7 @@ export function InsertDialog({ insert, place, close }: { insert: Insert; place: 
               </div>
             </section>
           )}
+          {peopleFirst && shelf}
           {results.map(({ title, kinds }) => (
             <section key={title}>
               <h3>{title}</h3>
@@ -675,6 +695,7 @@ export function InsertDialog({ insert, place, close }: { insert: Insert; place: 
               </div>
             </section>
           ))}
+          {!peopleFirst && shelf}
           {!choices.length && (
             <p>
               {group === elementGroup

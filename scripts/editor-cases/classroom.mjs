@@ -3,6 +3,37 @@ import {readFileSync} from "node:fs";
 const people = JSON.parse(readFileSync(new URL("../../src/diagrams/presenter/originals.json", import.meta.url)));
 
 export default {
+  async insertPortrait({page, click, wait, shot, json}) {
+    const board = page.locator(".board");
+    const art = await board.boundingBox();
+    await click("에셋");
+    await page.locator(".asset-search input").fill("선비");
+    const teacher = page.locator('[data-asset="portrait-scholarGat"]');
+    await teacher.locator("img").waitFor();
+    assert.match(await page.locator(".asset-list [data-asset]").first().getAttribute("data-asset"), /^portrait-/);
+    await shot("portrait-assets");
+    await teacher.dragTo(board, {targetPosition: {x: 211, y: 148}});
+    await wait(240);
+    const left = (await json()).marks[0];
+    assert.equal(left.pose, "scholarGat");
+    const p = people[left.pose];
+    assert(Math.abs(left.x + (left.height * p.width) / p.height / 2 - (211 * 660) / art.width) < 1);
+    assert(Math.abs(left.y + left.height / 2 - (148 * 353) / art.height) < 1);
+    await page.locator(".insert-trigger").click();
+    const search = page.locator(".insert-dialog input");
+    await search.fill("한복");
+    await page.locator(".insert-list [data-asset=portrait-hanbok] img").waitFor();
+    await search.press("Enter");
+    await wait(300);
+    assert.equal((await json()).marks[1].pose, "hanbok");
+    await page.locator(".insert-trigger").click();
+    await page.locator(".insert-dialog").getByRole("button", {name: "기출 인물", exact: true}).click();
+    await page.locator(".insert-list [data-asset=portrait-lecture] img").waitFor();
+    await shot("portrait-blank");
+    await page.locator(".insert-list [data-asset=portrait-seminar]").click();
+    await wait(280);
+    assert.equal((await json()).marks[2].pose, "seminar");
+  },
   async portraitGallery({page, insert, wait, h, shot, get}) {
     const packs = new Set();
     page.on("request", (request) => {

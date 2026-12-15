@@ -1,3 +1,5 @@
+import {positionPortrait} from "./portraits.js";
+import type {ExamPresenterMark} from "../diagrams/presenter/types.js";
 import type {Creation} from "./creation.js";
 import {compose, type RecordOfWork} from "../authoring/compose.js";
 import {resolveProfileWind} from "./profile.js";
@@ -174,6 +176,7 @@ export function expandMark(raw: unknown, create?: PresetFactory, page?: FigureSp
     const value = create(preset, at, page);
     if (!object(value)) throw Error("에디터에 등록된 전용 요소를 선택하세요. " + preset);
     const mark = {...structuredClone(value), ...set};
+    if (value.type === "examPresenter" && set) positionPortrait(value as ExamPresenterMark, mark, set);
     if (value.type === "isolineMap" && object(set?.grid) && set?.lines == null) {
       // Expand the compact observation matrix locally. Requiring a valid
       // frame and sheet first also bounds work on model-generated inputs.

@@ -359,7 +359,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     }
     return committed
   }
-  const insert: Insert = (kind, at, separate) => {
+  const insert: Insert = (kind, at, separate, pose) => {
     if (!state) return
     showInsert(false)
     const experiment = experimentFor(kind)
@@ -396,7 +396,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
           }
         }
       }
-      const mark = createObject(kind, state.drawing, state.doc.marks?.length ?? 0, at)
+      const mark = createObject(kind, state.drawing, state.doc.marks?.length ?? 0, at, pose)
       add(mark, false, isPiece(kind) || kind === 'calorimeter' ? firstPiece(mark as Assembly) : undefined)
     }
   }

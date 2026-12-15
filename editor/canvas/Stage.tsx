@@ -82,7 +82,7 @@ import type { LayerBox } from '../../src/workspace/layer-geometry'
 import { Cable, DraftingCompass } from 'lucide-react'
 import { useCanvasZoom } from './useCanvasZoom'
 import { Toolbar, ZoomMenu } from './ViewTools'
-import { QuickInsert, assetKind, assetMime, draggedPiece } from '../assets/Insert'
+import { QuickInsert, assetKind, assetMime, draggedPiece, draggedPortrait } from '../assets/Insert'
 import type { Insert } from '../objects'
 import { alignDrag, type DragReadout } from './gizmo-alignment'
 import { useGripHint } from './GripHint'
@@ -1527,7 +1527,7 @@ export function Stage({
           if (plan?.edit) {
             setTool('select')
             editPart(plan.edit.key, plan.edit.mark)
-          } else insert(kind, at)
+          } else insert(kind, at, undefined, kind === 'examPresenter' ? draggedPortrait(e.dataTransfer) : undefined)
         }}
         onPointerLeave={() => {
           wire.leave()
