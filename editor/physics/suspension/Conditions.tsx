@@ -1,4 +1,5 @@
-import { memo, useId, useRef, useState, type CSSProperties } from 'react'
+import { memo, useId, useRef, useState } from 'react'
+import { Slider as Range } from '../../components/ui/slider'
 import { Check, ChevronDown, CornerDownLeft, RotateCcw, ScanLine } from 'lucide-react'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../components/ui/dropdown-menu'
 import { SearchSelect } from '../../components/ui/search-select'
@@ -44,7 +45,6 @@ function Slider({m, field, change}: {m: Lab; field: Parameter; change: Change}) 
   const value = m[field], label = useId()
   const [draft, write] = useState<string>()
   const cancel = useRef(false)
-  const drag = useRef<string>(undefined)
   const digits = field === 'dampingRatio' || +value.toFixed(2) !== value ? 3 :
     step < 1 || !Number.isInteger(value) ? 2 : 0
   const bound = (n: number) => Math.min(max, Math.max(min, +n.toFixed(3)))
@@ -91,19 +91,15 @@ function Slider({m, field, change}: {m: Lab; field: Parameter; change: Change}) 
           {unit && <span>{unit}</span>}
         </label>
       </div>
-      <input type="range" className="lab-range" aria-labelledby={label} aria-valuetext={value + ' ' + unit}
-        disabled={disabled} min={min} max={max} step={0.001} value={value}
-        style={{'--fill': (value - min) * 100 / (max - min) + '%'} as CSSProperties}
-        onPointerDown={e => { drag.current = 'drag:' + field + ':' + e.timeStamp }}
-        onPointerUp={() => { drag.current = undefined }}
-        onPointerCancel={() => { drag.current = undefined }}
+      <Range className="lab-range" aria-labelledby={label} aria-valuetext={value + ' ' + unit}
+        disabled={disabled} min={min} max={max} step={step} value={value}
         onKeyDown={e => {
           if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return
           e.preventDefault()
           const delta = step * (e.shiftKey ? 10 : e.altKey ? 0.1 : 1)
           change({[field]: bound(value + (['ArrowDown', 'ArrowLeft'].includes(e.key) ? -delta : delta))}, 'key:' + field)
         }}
-        onChange={e => change({[field]: bound(step * Math.round(e.target.valueAsNumber / step))}, drag.current ?? 'key:' + field)} />
+        onValueChange={(n, key) => change({[field]: bound(n)}, key ?? 'key:' + field)} />
     </div>
   )
 }

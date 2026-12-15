@@ -1,4 +1,4 @@
-import { type CSSProperties } from 'react'
+import { Slider } from '../../components/ui/slider'
 import { Pause, Play, Repeat, RotateCcw, SkipBack } from 'lucide-react'
 import { SearchSelect } from '../../components/ui/search-select'
 import { excitation, fixed, type Series } from '../../../src/physics/suspension/model'
@@ -18,10 +18,10 @@ export function Transport({player: p, m, result}: {player: Playback; m: RoadInpu
       <output aria-label="재생 시각" aria-live="off">{fixed(p.time, 3)} <span>/ {duration} s</span></output>
       <div className="lab-timeline">
         {start < duration && <i className="lab-event" style={{left: percent(start), width: percent(Math.min(duration, end) - start)}} />}
-        <input type="range" aria-label="재생 위치" aria-valuetext={fixed(p.time, 3) + '초'} className="lab-range"
-          min="0" max={duration} step="0.001" value={p.time}
-          style={{'--fill': percent(p.time)} as CSSProperties} onChange={e => p.seek(e.target.valueAsNumber)}
-          onPointerDown={() => p.seek(p.time)}
+        <Slider aria-label="재생 위치" aria-valuetext={fixed(p.time, 3) + '초'} className="lab-range"
+          min={0} max={duration} step={0.001} value={p.time}
+          onValueChange={p.seek}
+          onPointerDownCapture={() => p.seek(p.time)}
           onKeyDown={e => {
             if (!['ArrowLeft','ArrowRight'].includes(e.key)) return
             e.preventDefault()
