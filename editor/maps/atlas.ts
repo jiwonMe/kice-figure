@@ -7,7 +7,7 @@ import type { MapMark } from './map-preview'
 
 export const atlasReady = (m: MapMark) =>
   m.type === 'koreaMap'
-    ? !m.rivers || riversReady()
+    ? (!m.rivers && !m.districtView?.rivers) || riversReady()
     : !!coordinateGrid(m) || !m.divisions || !!divisionData(divisionKey(m.divisions))
 
 // Map layers can be inside paper frames or copied groups. A document can use
@@ -17,7 +17,7 @@ export function prepareAtlas(marks: FigureMark[]) {
   function collect(marks: FigureMark[]) {
     for (const m of marks) {
       if (m.type === 'group') collect(m.marks ?? [])
-      if (m.type === 'koreaMap' && m.rivers) tasks.push(loadRivers())
+      if (m.type === 'koreaMap' && (m.rivers || m.districtView?.rivers)) tasks.push(loadRivers())
       if (m.type === 'worldMap' && !coordinateGrid(m) && m.divisions)
         tasks.push(loadDivisions(divisionKey(m.divisions)))
     }

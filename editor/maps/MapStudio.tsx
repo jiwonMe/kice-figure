@@ -1,3 +1,4 @@
+import { styleDistrict, selectAllDistricts } from './district-actions'
 import { fitMapWindows } from '../../src/maps/map-envelope'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
@@ -110,7 +111,7 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
     else if (s.tool !== 'select') s.setTool('select')
     else if (s.zone.pick) s.zone.points.length ? s.zone.focus() : s.select([])
     else if (s.road.pick) s.road.points.length ? s.road.focus(s.road.index) : s.select([])
-    else if (s.ids.length) s.select([])
+    else if (s.ids.length || s.districts.length) s.select([])
     else leave()
   }
   function key(e: KeyboardEvent) {
@@ -132,6 +133,7 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
     else if (mod && k === 'a' && s.zone.pick && s.mode === 'edit') s.zone.selectAll()
     else if (mod && k === 'd' && s.zone.pick && s.mode === 'edit') s.zone.duplicate()
     else if (mod && k === 'a' && s.road.pick && s.mode === 'edit') s.road.selectAll()
+    else if (mod && k === 'a' && s.districts.length) selectAllDistricts(s)
     else if (mod && k === 'a') s.select(s.items.map((q) => q.id))
     else if (k === '/' || (mod && k === 'f')) {
       s.side('regions')
@@ -145,7 +147,11 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
       if (s.drawing) s.pen.step()
       else if (s.mode === 'edit' && s.zone.pick) s.zone.remove()
       else if (s.mode === 'edit' && s.road.pick) s.road.remove()
+      else if (s.mode === 'edit' && s.districts.length) styleDistrict(s, 'clear')
       else if (s.mode === 'edit' && s.ids.length) s.remove()
+    } else if (k === 'enter' && s.districts.length === 1 && !(e.target instanceof HTMLButtonElement)) {
+      s.setMode('edit')
+      s.edit('district:' + s.districts[0])
     } else if (k === 'enter' && s.ids.length === 1 && !(e.target instanceof HTMLButtonElement)) {
       s.setMode('edit')
       s.edit(s.ids[0])

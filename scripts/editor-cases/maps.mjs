@@ -15,8 +15,8 @@ const item = (page, id) =>
     .locator('[data-place="' + id + '"] button')
     .first();
 const zone = (page, id) => studio(page).locator('[data-region-id="' + id + '"]');
-async function pickZone(page, id, key, button = "left") {
-  const [x, y] = await zone(page, id).evaluate((el) => {
+async function pickZone(page, id, key, button = "left", target = zone(page, id)) {
+  const [x, y] = await target.evaluate((el) => {
     const box = el.getBoundingClientRect();
     for (let j = 0; j < 13; j++)
       for (let i = 0; i < 13; i++) {
@@ -44,6 +44,50 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapDistrict({page, wait, shot, get, drag, json}) {
+    await startMap(page);
+    const st = studio(page);
+    await selectChoice(input(page, "지도 범위"), {label: "수도권"});
+    await wait(250);
+    await pickZone(page, "11", undefined, "right");
+    await page.getByRole("menuitem", {name: "시군구 확대도 만들기"}).click();
+    const district = (id) => st.locator('path[data-ms="district"][data-key="' + id + '"]');
+    await district("11710").waitFor();
+    assert.equal(await st.locator('path[data-ms="district"]').count(), 25);
+    await input(page, "한강 표시").check();
+    await st.locator("[data-map-layer] g[clip-path] > path").first().waitFor({state: "attached"});
+    await input(page, "본지도에 확대 범위 표시").check();
+    const bend = st.locator('[data-ms="districtBend"]');
+    await drag(bend, 2, 14);
+    await drag(st.locator('[data-ms="corner"][data-key="district"]'), -14, -9);
+    await pickZone(page, "11710", undefined, "left", district("11710"));
+    await pickZone(page, "11680", "Shift", "left", district("11680"));
+    await choose(page, "확대도 음영 2");
+    await choose(page, "기호 넣기");
+    await wait(120);
+    await shot("map-district");
+    const label = st.locator('rect[data-ms="district"][data-key="11710"]');
+    await label.dblclick({force: true});
+    const field = input(page, "확대도 기호 편집");
+    await field.fill("㉠");
+    await field.press("Enter");
+    await selectChoice(input(page, "확대도 지역 선택"), "11140");
+    await choose(page, "확대도 음영 3");
+    await page.keyboard.press("Control+z");
+    await result(page);
+    const map = await get(),
+      d = map.districtView;
+    assert.ok(d.sourceFrame && d.bend !== 0.16);
+    assert.equal(d.regions.length, 2);
+    assert.equal(d.regions.find((r) => r.id === "11710").label, "㉠");
+    assert.ok(d.regions.every((r) => r.fill === "#c4c4c4"));
+    assert.equal(d.rivers.ids[0], "1000010");
+    assert.equal(map.regions.length, 0);
+    const saved = (await json()).marks;
+    await page.reload();
+    await page.locator(".stage svg").first().waitFor({state: "attached"});
+    assert.deepEqual((await json()).marks, saved);
+  },
   async mapWindCreate({page, wait, get, drag, shot}) {
     await startMap(page);
     const st = studio(page),

@@ -195,6 +195,22 @@ export function mapDefinitions() {
       ),
     },
   };
+  const koreaRivers = object(
+    {
+      ids: {
+        type: "array",
+        items: {type: "string", pattern: "^[0-9]{7}$"},
+        uniqueItems: true,
+        minItems: 1,
+        maxItems: 500,
+      },
+      stroke: nonempty,
+      strokeWidth: nonnegative,
+      fill: nonempty,
+      dash: {type: "array", items: positive, minItems: 1, maxItems: 16},
+    },
+    ["ids"],
+  );
   defs.koreaMap = object(
     {
       type: {const: "koreaMap"},
@@ -231,21 +247,26 @@ export function mapDefinitions() {
         },
         [],
       ),
-      rivers: object(
+      rivers: koreaRivers,
+      districtView: object(
         {
-          ids: {
-            type: "array",
-            items: {type: "string", pattern: "^[0-9]{7}$"},
-            uniqueItems: true,
-            minItems: 1,
-            maxItems: 500,
-          },
-          stroke: nonempty,
+          province: {type: "string", pattern: "^[0-9]{2}$"},
+          x: number,
+          y: number,
+          width: positive,
+          height: positive,
+          padding: nonnegative,
+          cornerRadius: nonnegative,
           strokeWidth: nonnegative,
-          fill: nonempty,
-          dash: {type: "array", items: positive, minItems: 1, maxItems: 16},
+          frameWidth: nonnegative,
+          fontSize: positive,
+          sourceFrame: flag,
+          arrowWidth: nonnegative,
+          bend: {type: "number", minimum: -1, maximum: 1},
+          regions: regions("^[0-9]{5}$"),
+          rivers: koreaRivers,
         },
-        ["ids"],
+        ["province", "x", "y", "width", "height"],
       ),
       insets: {
         type: "array",

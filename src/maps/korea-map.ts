@@ -1,5 +1,6 @@
 import type {GroupMark, Mark} from "vega";
 import {koreaLayout, koreaAttribution, allRegions, type KoreaInset, type KoreaView} from "./korea-geography.js";
+import {districtMarks, type DistrictView} from "./district-view.js";
 import {koreaRiverMarks, riverAttribution} from "./korea-water.js";
 import {northAttribution} from "./korea-peninsula.js";
 import {koreaProjector} from "./pin-coordinates.js";
@@ -33,6 +34,8 @@ export interface KoreaMapMark {
   /** EPSG:5179 centre and ground distance across the frame. Omit for auto-fit. */
   view?: KoreaView;
   insets?: KoreaInset[];
+  /** Linked enlargement of one of the visible provinces, subdivided into districts. */
+  districtView?: DistrictView;
   /** Enclose the whole map, including the scale and insets. */
   frameWidth?: number;
   /** Hide interior boundaries without losing fills, hit targets or the shoreline. */
@@ -196,10 +199,21 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
   return {
     type: "group",
     ...(m.name && {name: m.name}),
-    description: [koreaAttribution, m.rivers && riverAttribution, m.peninsula && northAttribution]
+    description: [
+      koreaAttribution,
+      (m.rivers || m.districtView?.rivers) && riverAttribution,
+      m.peninsula && northAttribution,
+    ]
       .filter(Boolean)
       .join(" · "),
     encode: {update: {x: val(m.x), y: val(m.y), width: val(m.width), height: val(m.height)}},
-    marks: [...marks, ...labels, ...mapLegend(m.classes), ...pinLegendMarks(m), ...cards.marks],
+    marks: [
+      ...marks,
+      ...labels,
+      ...mapLegend(m.classes),
+      ...pinLegendMarks(m),
+      ...cards.marks,
+      ...(m.districtView ? districtMarks(m, m.districtView, koreaMap) : []),
+    ],
   };
 }

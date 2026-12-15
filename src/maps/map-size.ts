@@ -42,7 +42,7 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
   }
   for (const r of m.type === "worldMap"
     ? [...(m.countries ?? []), ...(m.divisions?.regions ?? [])]
-    : (m.regions ?? [])) {
+    : [...(m.regions ?? []), ...(m.districtView?.regions ?? [])]) {
     for (const key of ["dx", "dy", "radius", "fontSize", "haloWidth", "leaderWidth", "leaderRun"] as const)
       if (r[key] != null) r[key] = px(r[key]);
     if (r.leaderHub) {
@@ -62,9 +62,18 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
   }
   scaleBar(m.scaleBar);
   if (m.type === "koreaMap") {
-    if (m.rivers) {
-      m.rivers.strokeWidth = px(m.rivers.strokeWidth ?? 0.72);
-      if (m.rivers.dash) m.rivers.dash = m.rivers.dash.map(px);
+    const panel = m.districtView;
+    for (const river of [m.rivers, panel?.rivers]) {
+      if (!river) continue;
+      river.strokeWidth = px(river.strokeWidth ?? 0.72);
+      if (river.dash) river.dash = river.dash.map(px);
+    }
+    if (panel) {
+      place(panel);
+      panel.width = px(panel.width);
+      panel.height = px(panel.height);
+      for (const key of ["cornerRadius", "padding", "arrowWidth", "frameWidth", "strokeWidth", "fontSize"] as const)
+        if (panel[key] != null) panel[key] = px(panel[key]);
     }
     if (m.frameWidth) m.frameWidth = px(m.frameWidth);
     for (const box of m.insets ?? []) {

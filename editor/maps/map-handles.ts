@@ -1,3 +1,4 @@
+import { districtLink } from '../../src/maps/district-view'
 import { cornerOf, radiusHandle, sourceIndicator } from '../../src/maps/enlargement-frame'
 import { detailItems, overviewItems } from './detail-items'
 import { detailMap, visibleSource } from '../../src/maps/world-enlargement'
@@ -221,8 +222,20 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
   }
   scaleHandles(m)
   if (m.type === 'koreaMap') {
-    for (const box of m.insets ?? []) {
-      const name = insetTitle[box.area] + ' 삽도'
+    const detail = m.districtView
+    const link = detail && districtLink(m, detail)?.arrow
+    if (link)
+      grip(
+        'districtBend',
+        'district',
+        link.grip,
+        '확대 화살표',
+        '드래그하여 화살표 굽히기 · Shift 직선',
+        f((detail?.bend ?? 0.16) * 100) + '%',
+        { angle: (Math.atan2(link.dy, link.dx) * 180) / Math.PI },
+      )
+    for (const box of [...(m.insets ?? []), ...(detail ? [{ ...detail, area: 'district' as const }] : [])]) {
+      const name = box.area === 'district' ? '시군구 확대도' : insetTitle[box.area] + ' 삽도'
       grip('inset', box.area, center(box), name + ' 위치', '테두리를 끌어서 ' + name + ' 이동', location(box), {
         width: box.width,
         height: box.height,

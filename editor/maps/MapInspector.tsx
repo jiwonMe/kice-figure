@@ -37,6 +37,7 @@ import { Toggle, Swatch, LabelField, Measure, mapPalette as palette } from './Ma
 import { MapClassesPanel } from './MapData'
 import { AreaJoins } from './AreaJoins'
 import { BorderControls } from './BorderControls'
+import { DistrictControls } from './DistrictControls'
 import { DetailControls } from './DetailControls'
 import { ZonePanel, ZoneList } from './zones/ZonePanel'
 import { RoutePanel } from './RouteControls'
@@ -441,6 +442,7 @@ export function MapInspector({ s }: { s: Studio }) {
               </button>
             </section>
           )}
+          {m.type === 'koreaMap' && m.districtView && !ids.length && <DistrictControls m={m} s={s} />}
           {ids.length ? (
             <>
               <section className="ms-section ms-selection">
@@ -481,7 +483,8 @@ export function MapInspector({ s }: { s: Studio }) {
               </button>
             </>
           ) : (
-            s.tool !== 'stamp' && (
+            s.tool !== 'stamp' &&
+            !s.districts.length && (
               <section className="ms-section">
                 {plane ? (
                   <>
@@ -523,6 +526,7 @@ export function MapInspector({ s }: { s: Studio }) {
             </>
           )}
           {m.type === 'worldMap' && !plane && <DetailControls m={m} s={s} />}
+          {m.type === 'koreaMap' && (!m.districtView || !!ids.length) && <DistrictControls m={m} s={s} />}
           <MapAppearance s={s} />
           {!plane && <MapClassesPanel s={s} />}
           {(plane ? !!m.pins?.length : !!rowsOf(m).length) && (

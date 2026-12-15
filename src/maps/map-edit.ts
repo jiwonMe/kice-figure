@@ -55,6 +55,7 @@ export function mapSymbols(m: MapObject, kind: string, n: number, exclude: strin
   m.pins?.forEach((p, i) => {
     if (!exclude.includes("pin:" + i)) used.add(p.label);
   });
+  if (m.type === "koreaMap") for (const r of m.districtView?.regions ?? []) used.add(r.label);
   const values: string[] = [];
   for (let i = 0; values.length < n; i++) {
     const label = formatSequence(kind, i);
@@ -314,6 +315,7 @@ export function frameKorea(m: KoreaMapMark, ids: string[]): KoreaMapMark {
   );
   const frame = {...m, view: undefined, include: ids, insets};
   delete frame.peninsula;
+  if (m.districtView && !ids.some((id) => id.startsWith(m.districtView!.province))) delete frame.districtView;
   if (ids.every((id) => id === "47940" || id.startsWith("50"))) frame.insets = undefined;
   return frame;
 }

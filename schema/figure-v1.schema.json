@@ -93486,6 +93486,479 @@
             "ids"
           ]
         },
+        "districtView": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "province": {
+              "type": "string",
+              "pattern": "^[0-9]{2}$"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "padding": {
+              "type": "number",
+              "minimum": 0
+            },
+            "cornerRadius": {
+              "type": "number",
+              "minimum": 0
+            },
+            "strokeWidth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "frameWidth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "sourceFrame": {
+              "type": "boolean"
+            },
+            "arrowWidth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "bend": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "regions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[0-9]{5}$"
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "pattern": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "hatch",
+                          "dots",
+                          "brick",
+                          "crosses",
+                          "chevron",
+                          "bars",
+                          "pebbles",
+                          "grain",
+                          "fibers",
+                          "tile"
+                        ]
+                      },
+                      "symbols": {
+                        "type": "array",
+                        "maxItems": 64,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "kind": {
+                              "enum": [
+                                "dot",
+                                "ring",
+                                "cross",
+                                "vee",
+                                "bar",
+                                "diamond",
+                                "triangle",
+                                "square"
+                              ]
+                            },
+                            "u": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "v": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "angle": {
+                              "type": "number"
+                            },
+                            "scale": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 8
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "u",
+                            "v"
+                          ]
+                        }
+                      },
+                      "pitch": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "offset": {
+                        "type": "number"
+                      },
+                      "angle": {
+                        "type": "number"
+                      },
+                      "spacing": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "size": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "phase": {
+                        "type": "number"
+                      },
+                      "color": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "seed": {
+                        "type": "integer"
+                      },
+                      "length": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "opacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "spacing"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "card": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "width": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "height": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "paddingX": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "paddingRight": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "paddingY": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "leading": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "font": {
+                        "enum": [
+                          "kice:gothic",
+                          "kice:serif"
+                        ]
+                      },
+                      "wrap": {
+                        "type": "boolean"
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right",
+                          "justify"
+                        ]
+                      },
+                      "fill": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "stroke": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "strokeWidth": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "corner": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "connector": {
+                        "enum": [
+                          "line",
+                          "dashed",
+                          "elbow",
+                          "wedge"
+                        ]
+                      },
+                      "tailWidth": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "attachment": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "side": {
+                            "enum": [
+                              "top",
+                              "right",
+                              "bottom",
+                              "left"
+                            ]
+                          },
+                          "at": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "required": [
+                          "side",
+                          "at"
+                        ]
+                      },
+                      "badge": {
+                        "type": "string"
+                      },
+                      "badgeX": {
+                        "type": "number"
+                      },
+                      "badgeY": {
+                        "type": "number"
+                      },
+                      "badgeRadius": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "badgeFill": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "badgeColor": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "blankWidth": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      }
+                    },
+                    "required": [
+                      "width"
+                    ]
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "labelFill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "haloWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "leader": {
+                    "type": "boolean"
+                  },
+                  "leaderWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "leaderStyle": {
+                    "enum": [
+                      "straight",
+                      "elbow",
+                      "fork"
+                    ]
+                  },
+                  "leaderOnly": {
+                    "type": "boolean"
+                  },
+                  "leaderHub": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "dx": {
+                        "type": "number"
+                      },
+                      "dy": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  "leaderTips": {
+                    "type": "array",
+                    "maxItems": 6,
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "leaderCount": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 6
+                  },
+                  "leaderRun": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "leaderLine": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "radius": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "symbolFill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            },
+            "rivers": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[0-9]{7}$"
+                  },
+                  "uniqueItems": true,
+                  "minItems": 1,
+                  "maxItems": 500
+                },
+                "stroke": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "strokeWidth": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "fill": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "dash": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "minItems": 1,
+                  "maxItems": 16
+                }
+              },
+              "required": [
+                "ids"
+              ]
+            }
+          },
+          "required": [
+            "province",
+            "x",
+            "y",
+            "width",
+            "height"
+          ]
+        },
         "insets": {
           "type": "array",
           "maxItems": 3,

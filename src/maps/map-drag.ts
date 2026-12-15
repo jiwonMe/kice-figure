@@ -1,3 +1,4 @@
+import {districtLink} from "./district-view.js";
 import {dragWorldBar} from "./world-distance.js";
 import {dragWind, type WindPart} from "./wind/drag.js";
 import {dragPie} from "./pie-drag.js";
@@ -47,6 +48,8 @@ export type MapPart =
   | "rx"
   | "ry"
   | "rotate"
+  | "district"
+  | "districtBend"
   | "inset"
   | "corner"
   | "scale"
@@ -126,6 +129,21 @@ export function dragMap(
       ...r,
       ...gaugePatch(r, part, hit.normal, {x: dx, y: dy}, hit.scale ?? 1, shift, alt),
     });
+  }
+  if (m.type === "koreaMap" && m.districtView) {
+    const q = m.districtView;
+    if (part === "districtBend") {
+      const a = districtLink(m, q)?.arrow;
+      if (!a) return m;
+      const bend = clamp((q.bend ?? 0.16) + (dy * a.dx - dx * a.dy) / (a.dx ** 2 + a.dy ** 2), -1, 1);
+      return {...m, districtView: {...q, bend: shift ? 0 : mapRound(bend)}};
+    }
+    if (part === "district") {
+      const regions = q.regions?.map((r) =>
+        r.id === id && r.label ? {...r, dx: mapRound((r.dx ?? 0) + dx), dy: mapRound((r.dy ?? 0) + dy)} : r,
+      );
+      return {...m, districtView: {...q, regions}};
+    }
   }
   if (shift && !["corner", "rotate", "rx", "ry", "bend", "cardBadge", "cardDock", "leaderJoint"].includes(part)) {
     if (Math.abs(dx) > Math.abs(dy)) dy = 0;
@@ -224,13 +242,25 @@ export function dragMap(
       return {...m, scaleBar: {...m.scaleBar, km: alt ? mapRound(km) : roundDistance(km)}};
     }
     const index = m.insets?.findIndex((q) => q.area === id) ?? -1;
-    if (!m.insets || index < 0) return m;
-    const item = m.insets[index];
+    const item = id === "district" ? m.districtView : m.insets?.[index];
+    if (!item) return m;
     const scale = Math.max(0.1, 1 + (dx * item.width + dy * item.height) / (item.width ** 2 + item.height ** 2));
     const width = Math.max(1, mapRound(shift ? item.width + dx : item.width * scale));
     const height = Math.max(1, mapRound(shift ? item.height + dy : item.height * scale));
-    if (part === "corner" || part === "inset")
-      return {...m, insets: m.insets.with(index, {...item, ...(part === "inset" ? move(item) : {width, height})})};
+    if (part === "corner" || part === "inset") {
+      if (id === "district" && m.districtView) {
+        const x = clamp(item.x + dx, 0, Math.max(0, m.width - item.width));
+        const y = clamp(item.y + dy, 0, Math.max(0, m.height - item.height));
+        const k = Math.min(1, (m.width - item.x) / width, (m.height - item.y) / height);
+        const size = {width: Math.max(1, width * k), height: Math.max(1, height * k)};
+        return {...m, districtView: {...m.districtView, ...(part === "inset" ? {x, y} : size)}};
+      }
+      if (index >= 0 && m.insets)
+        return {
+          ...m,
+          insets: m.insets.with(index, {...m.insets[index], ...(part === "inset" ? move(item) : {width, height})}),
+        };
+    }
     return m;
   }
   if (!m.pins) return m;

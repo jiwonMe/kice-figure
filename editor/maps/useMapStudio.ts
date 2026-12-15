@@ -55,7 +55,7 @@ export const sequences = [
 ]
 export type Mode = 'edit' | 'proof' | 'print'
 export type Tool = 'select' | 'stamp' | 'hand' | 'point' | 'area' | 'route' | 'track' | 'zone' | 'detail'
-type Entry = { map: MapMark; ids: string[]; road?: RouteSelection; zone?: ZoneSelection }
+type Entry = { districts?: string[]; map: MapMark; ids: string[]; road?: RouteSelection; zone?: ZoneSelection }
 type Timeline = { back: Entry[]; now: Entry; next: Entry[]; key?: string; time?: number }
 export const union = (a: string[], b: string[]) => [...new Set([...a, ...b])]
 export const toggle = (a: string[], id: string) => (a.includes(id) ? a.filter((k) => k !== id) : [...a, id])
@@ -77,6 +77,12 @@ export function useMapStudio(
   }
   const [stack, history] = useState<Timeline>({ back: [], now: { map: initial, ids: [] }, next: [] })
   const { map: m, ids } = stack.now
+  const districts = stack.now.districts ?? []
+  function selectDistricts(next: string[]) {
+    if (next.length > 1) feature('multiple')
+    history((old) => ({ ...old, now: { map: old.now.map, ids: [], districts: next }, key: undefined }))
+    notify('')
+  }
   const atlas = useMapAtlas(m)
   const [hover, highlight] = useState('')
   const [detailIndex, focusDetail] = useState(-1)
@@ -197,9 +203,15 @@ export function useMapStudio(
     const time = performance.now()
     history((old) => {
       const same = key && key === old.key && time - (old.time ?? 0) < 900
-      const now = { map, ids: selection, road, zone: area }
-      if (JSON.stringify(map) === JSON.stringify(old.now.map))
-        return { ...old, now: { ...old.now, ids: selection, road, zone: area } }
+      const keep = !road && !area && !selection.length && map.type === 'koreaMap' && map.districtView
+      const now = {
+        map,
+        ids: selection,
+        road,
+        zone: area,
+        districts: keep ? old.now.districts?.filter((id) => id.startsWith(keep.province)) : undefined,
+      }
+      if (JSON.stringify(map) === JSON.stringify(old.now.map)) return { ...old, now }
       return { back: same ? old.back : [...old.back.slice(-79), old.now], now, next: [], time, key }
     })
     notify('')
@@ -212,7 +224,7 @@ export function useMapStudio(
       area?.others?.length
     )
       feature('multiple')
-    history((old) => ({ ...old, now: { ...old.now, ids: selected, road, zone: area }, key: undefined }))
+    history((old) => ({ ...old, now: { map: old.now.map, ids: selected, road, zone: area }, key: undefined }))
     notify('')
   }
   function step(redo = false) {
@@ -251,7 +263,7 @@ export function useMapStudio(
       select([])
     } else {
       pen.begin()
-      if (t === 'detail' || (t !== 'select' && (road.pick || zone.pick))) select([])
+      if (t === 'detail' || (t !== 'select' && (road.pick || zone.pick || districts.length))) select([])
     }
     switchTool(t)
     view('edit')
@@ -509,6 +521,8 @@ export function useMapStudio(
     zooming,
     spin,
     ids,
+    districts,
+    selectDistricts,
     hover,
     highlight,
     tool,

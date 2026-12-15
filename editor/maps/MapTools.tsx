@@ -1,3 +1,4 @@
+import { styleDistrict, districtTitle, openDistrict } from './district-actions'
 import { PointSnapSwitch } from '../canvas/snapping/PointSnapSwitch'
 import { removeDetail, zoomDetail } from '../../src/maps/world-enlargement'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
@@ -139,8 +140,29 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
         }}
       >
         <ContextMenu.Label>
-          {id ? s.title(id, true) : s.ids.length ? s.ids.length + '곳 선택' : '지도'}
+          {s.districts.length
+            ? '확대도 · ' + districtTitle(s.districts)
+            : id
+              ? s.title(id, true)
+              : s.ids.length
+                ? s.ids.length + '곳 선택'
+                : '지도'}
         </ContextMenu.Label>
+        {!!s.districts.length && (
+          <>
+            {s.districts.length === 1 &&
+              item(PenLine, '확대도 기호 편집', () => s.edit('district:' + s.districts[0]), 'Enter')}
+            {item(Pipette, '확대도 음영 넣기', () => styleDistrict(s, { fill: '#b2b2b2' }))}
+            {item(ListOrdered, '선택 순서대로 기호 넣기', () => styleDistrict(s, 'mark'))}
+            {item(Eraser, '확대도 표시 지우기', () => styleDistrict(s, 'clear'), 'Delete')}
+            <ContextMenu.Separator />
+          </>
+        )}
+        {id &&
+          s.m.type === 'koreaMap' &&
+          !s.points.length &&
+          !s.m.districtView &&
+          item(ZoomIn, '시군구 확대도 만들기', () => openDistrict(s, id.slice(0, 2)))}
         {world && panel ? (
           <>
             {item(ZoomIn, '확대도 배율 높이기', () => s.change(zoomDetail(world, s.detailMenu, 1.25)))}

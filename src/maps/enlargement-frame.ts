@@ -10,7 +10,7 @@ export function insideFrame(q: DetailBox & {cornerRadius?: number}, p: DetailPoi
   const dy = Math.max(0, q.y + r - p.y, p.y - q.y - q.height + r);
   return dx * dx + dy * dy <= r * r;
 }
-export function localFrame(q: MapEnlargement) {
+export function localFrame(q: DetailBox & {cornerRadius?: number}) {
   const r = cornerOf(q),
     w = q.width,
     h = q.height;

@@ -325,7 +325,16 @@ function project(m: KoreaMapMark) {
       transform.stream({point, lineStart: noop, lineEnd: noop, polygonStart: noop, polygonEnd: noop, sphere: noop}),
     );
   };
+  // The callout follows only the visible land on the main sheet. Island
+  // cutouts have their own projection and must never pull this box away.
+  function provinceBounds(province: string) {
+    const land = main.filter((r) => r.id.startsWith(province));
+    if (!land.length) return;
+    const [[x, y], [right, bottom]] = geoPath(transform).bounds(geoCollection(land));
+    if (right > x && bottom > y) return {x, y, width: right - x, height: bottom - y};
+  }
   return {
+    provinceBounds,
     paths: [...paths.values()],
     view,
     waterLayers,

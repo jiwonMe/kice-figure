@@ -44,6 +44,7 @@
   stroke: #0d99ff;
   stroke-width: 1.65px;
 }
+.ms-district .ms-zone:hover,
 .ms-zone[data-highlight] {
   fill: #0d99ff35;
   stroke: #0885ee;
@@ -125,6 +126,11 @@
 }
 .ms-inset circle {
   cursor: nwse-resize;
+}
+.ms-district circle {
+  fill: white;
+  stroke: #0d99ff;
+  stroke-width: 1.5px;
 }
 .ms-inset .ms-ring {
   opacity: 0;

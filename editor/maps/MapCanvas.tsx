@@ -46,7 +46,9 @@ import { RouteGrips } from './RouteControls'
 import { Areas, Markers, MapFurniture, InlineLabel } from './MapOverlay'
 import { Context, Tools, ZoomTools } from './MapTools'
 import { linkedLabels } from '../../src/maps/map-labels'
-import { modifier, union, type Studio } from './useMapStudio'
+import { DistrictOverlay, DistrictInput } from './DistrictOverlay'
+import { styleDistrict } from './district-actions'
+import { modifier, toggle, union, type Studio } from './useMapStudio'
 
 type Gesture = {
   pointer: number
@@ -320,7 +322,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       const target = hit(e.target)
       cursor(p)
       hoverPen(p, e)
-      const hovered = routePart(target) || zonePart(target) ? '' : target.id
+      const hovered = routePart(target) || zonePart(target) || target.part === 'district' ? '' : target.id
       if (s.hover !== hovered) s.highlight(hovered)
       return
     }
@@ -359,6 +361,11 @@ export function MapCanvas({ s }: { s: Studio }) {
       } else s.pen.add(s.pen.snap(at, 1 / zf, e), 1 / zf)
       return
     }
+    if (part === 'district' && !g.moved) {
+      if (tool === 'stamp') styleDistrict(s, 'stamp', [id])
+      s.selectDistricts(g.add ? toggle(s.districts, id) : [id])
+      return
+    }
     if (g.action === 'detail') {
       const w = m.width * 0.135,
         h = m.height * 0.15
@@ -390,7 +397,8 @@ export function MapCanvas({ s }: { s: Studio }) {
               !s.ids.includes(id)
             ? [id]
             : s.ids
-      s.change(map, selected)
+      s.change(map, part === 'district' ? [] : selected)
+      if (part === 'district') s.selectDistricts([id])
       s.feature('drag')
     } else if (g.moved && g.action === 'box') {
       const b = marquee(at, p)
@@ -463,6 +471,11 @@ export function MapCanvas({ s }: { s: Studio }) {
       return
     }
     setRightClick(undefined)
+    if (part === 'district') {
+      if (!s.districts.includes(id)) s.selectDistricts(multiple(e) ? union(s.districts, [id]) : [id])
+      return
+    }
+    if (s.districts.length) s.select([])
     s.menuDetail(part.startsWith('detail') ? Number(id) : (detail ?? -1))
     if (
       part === 'point' ||
@@ -542,6 +555,11 @@ export function MapCanvas({ s }: { s: Studio }) {
                   }
                   if (tool !== 'select') return
                   const { id, part, detail, tip } = hit(e.target)
+                  if (part === 'district') {
+                    s.selectDistricts([id])
+                    s.edit('district:' + id)
+                    return
+                  }
                   if (part === 'zoneEdge') {
                     s.zone.insert(Number(id), local(e.currentTarget, e), e.altKey)
                     return
@@ -637,7 +655,11 @@ export function MapCanvas({ s }: { s: Studio }) {
                     s.atlas.ready
                       ? view
                       : view.type === 'koreaMap'
-                        ? { ...view, rivers: undefined }
+                        ? {
+                            ...view,
+                            rivers: undefined,
+                            districtView: view.districtView && { ...view.districtView, rivers: undefined },
+                          }
                         : { ...view, divisions: undefined }
                   }
                   quick={fast}
@@ -657,6 +679,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                     <PieKeyOverlay s={s} />
                     <WindLegendOverlay s={s} />
                     <DetailOverlay s={s} u={1 / zf} />
+                    <DistrictOverlay s={s} u={1 / zf} />
                   </>
                 )}
                 {!print && !fast && tool === 'select' && (!preview || g?.road) && (
@@ -728,6 +751,7 @@ export function MapCanvas({ s }: { s: Studio }) {
               {s.editId.startsWith('graticule:') && m.type === 'worldMap' && (
                 <InlineGraticule key={s.editId} s={s} m={m} i={Number(s.editId.slice(10))} z={zf} />
               )}
+              {s.editId.startsWith('district:') && <DistrictInput key={s.editId} s={s} z={zf} />}
               {edit &&
                 (axis ? (
                   <InlineCoordinate key={s.editId} item={edit} axis={axis} z={zf} s={s} />

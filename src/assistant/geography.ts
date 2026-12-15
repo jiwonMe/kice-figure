@@ -93,9 +93,11 @@ export function mapTerms(marks: FigureMark[]) {
       terms.add(units[m.level]);
       terms.add(areaName(m));
       for (const code of m.provinces ?? (m.province ? [m.province] : [])) terms.add(provinceNames[code]);
-      if (m.rivers) {
+      if (m.districtView) terms.add("시군구 확대도 삽도 " + provinceNames[m.districtView.province]);
+      for (const water of [m.rivers, m.districtView?.rivers]) {
+        if (!water) continue;
         terms.add("하천 수계");
-        for (const id of m.rivers.ids) {
+        for (const id of water.ids) {
           const r = riverById.get(id);
           if (r) terms.add(r.name);
         }
@@ -407,6 +409,13 @@ export function mapGuidance(
           existing ? current[0]?.path : undefined,
         )
       : undefined;
+  if (
+    type === "koreaMap" &&
+    (/확대도|확대지도|확대창|확대삽도/.test(query) || (existing?.type === "koreaMap" && existing.districtView))
+  )
+    notes.push(
+      '시도별 시군구 확대도는 koreaMap.districtView 한 개로 만든다. x,y는 지도 좌상단 기준, width,height는 지도 안쪽 크기. province는 본지도에 포함된 시도 2자리, regions는 그 시도의 시군구 5자리 id만 허용한다. 예: 서울 {province:"11",x:150,y:5,width:92,height:76,sourceFrame:true,bend:-0.14,regions:[{id:"11710",fill:"#b2b2b2"}]}. 요청한 지역만 표시한다. 한강이 확대도에만 필요하면 districtView.rivers.ids=["1000010"].',
+    );
   if (rivers) notes.push(...rivers.notes);
   const hint = notes.join("\n");
   if (existing || edit) return {type, hint};

@@ -24,10 +24,11 @@ export function areaName(m: KoreaMapMark) {
   return "시도 " + ids.length + "곳";
 }
 export function changeScope(m: KoreaMapMark, ids: string[]): KoreaMapMark {
-  const {province, provinces: old, view, insets, include, peninsula, ...others} = m;
+  const {province, provinces: old, view, insets, include, peninsula, districtView, ...others} = m;
   const kept = insets?.filter((q) => !ids.length || ids.includes(q.area === "jeju" ? "50" : "47"));
   return {
     ...others,
+    ...(districtView && (!ids.length || ids.includes(districtView.province)) && {districtView}),
     ...(ids.length === 1 ? {province: ids[0]} : ids.length ? {provinces: ids} : {}),
     ...(kept?.length && ids.join("") !== "50" && {insets: kept}),
   };
