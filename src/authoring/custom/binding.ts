@@ -67,6 +67,14 @@ export function bind(v: unknown, s: Scope): unknown {
     return repeatScopes(v.$map, s).map((item) => bind(v.value, item));
   }
   if (tag === "$if") {
+    if (object(v.$if) && "then" in v.$if && "else" in v.$if && !("then" in v) && !("else" in v)) {
+      keys(v, ["$if"], "조건식");
+      const {then, else: other, ...test} = v.$if;
+      return bind(
+        {$if: Object.keys(test).length === 1 && "condition" in test ? test.condition : test, then, else: other},
+        s,
+      );
+    }
     keys(v, ["$if", "then", "else"], "조건식");
     ensure("then" in v && "else" in v, "조건식의 두 가지 결과를 모두 지정하세요.");
     return bind(logic(bind(v.$if, s)) ? v.then : v.else, s);

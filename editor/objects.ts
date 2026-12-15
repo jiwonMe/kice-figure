@@ -1,4 +1,6 @@
 import {choiceGrid} from '../src/charts/choices/edit'
+import { linkedObject } from '../src/authoring/custom/object'
+import { dial, lensPair, ramp, markets } from '../src/authoring/custom/examples'
 import {probabilityTable} from '../src/probability/distribution'
 import {isSectionPreset,makeSection,type SectionPreset} from '../src/math/sections/presets'
 import {isKitPreset,makeKit,type KitPreset} from '../src/probability/presets'
@@ -76,6 +78,7 @@ export type ObjectKind =
   | Piece
   | Exclude<ScienceKind, 'bitmapPlate'>
   | PrimitiveTool
+  | 'numberDial' | 'motionComparison' | 'marketComparison' | 'lensComparison'
   | 'worldMap'
   | 'finnoKoreanMap'
   | 'coordinateGrid'
@@ -256,6 +259,13 @@ export function createObject(
   if(isMathPreset(kind))return mathMark(mathPresets[kind].dsl,cx,cy,unit)
   if(isPiece(kind))return makePiece(kind,cx,cy,unit)
   switch (kind) {
+    case 'numberDial':
+    case 'motionComparison':
+    case 'marketComparison':
+    case 'lensComparison': {
+      const spec = { numberDial: dial, motionComparison: ramp, marketComparison: markets, lensComparison: lensPair }[kind]
+      return linkedObject(spec, { x: cx, y: cy }, page).mark
+    }
     case 'energyLevels':
       return {type:kind,x:cx-size(128),y:cy-size(133),width:size(254),height:size(268),fontSize:size(20),
         title:{text:'에너지'},levels:[

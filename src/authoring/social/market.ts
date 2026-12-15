@@ -9,7 +9,7 @@ export const market = defineTool({
   topic: "경제",
   title: "수요와 공급의 균형",
   description:
-    "수요 P=a−bQ, 공급 P=c+dQ. 이동량은 같은 수량에서의 가격 변화입니다. 수량 기준 이동과 구분합니다. 초기 균형에서만 보조선을 그릴 수 있습니다.",
+    "수요 P=a−bQ, 공급 P=c+dQ. 이동량 delta는 같은 수량에서의 가격 변화입니다. 수요 증가는 양수, 공급 증가는 음수입니다. 초기 균형에서만 보조선을 그릴 수 있습니다.",
   match: /수요.{0,24}공급|공급.{0,24}수요|시장균형|균형가격|균형거래량|수요곡선|공급곡선/,
   example:
     "수요와 공급이 각각 P=12−2Q, P=2+Q인 시장에서 수요 곡선이 위로 3만큼 이동하였다. 초기 균형에만 보조선을 긋고 수치는 숨겨 줘.",
@@ -25,7 +25,8 @@ export const market = defineTool({
     projection: choice("초기 균형 눈금", {symbol: "기호", number: "수치", none: "없음"}, "symbol"),
   },
   draw({a, b, c, d, shift, delta, projection, shared}, peers) {
-    ensure(shift === "none" ? delta === 0 : delta !== 0, "이동하는 곡선과 0이 아닌 수직 이동량을 함께 지정하세요.");
+    if (!delta) shift = "none";
+    ensure(shift !== "none" || delta === 0, "수직 이동을 적용할 곡선을 선택하세요.");
     const f = a + (shift === "demand" ? delta : 0),
       g = c + (shift === "supply" ? delta : 0);
     const x = (a - c) / (b + d),

@@ -18,7 +18,7 @@ export function handlesForPlan(plan: Plan) {
   const output: Handle[] = [];
   for (const [panel, c] of plan.panels.entries()) {
     const t = authorTool(c.tool);
-    ensure(t, "내 도구는 도구 편집에서 개별적으로 변경해 주세요.");
+    ensure(t, "선택한 요소의 속성을 직접 수정하세요.");
     const {args} = t.prepare(c.args);
     for (const [name, field] of Object.entries(t.fields)) {
       const key = "p" + (panel + 1) + "_" + name;

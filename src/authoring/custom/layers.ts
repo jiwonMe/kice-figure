@@ -14,7 +14,19 @@ const strokeProps = ["stroke", "strokeWidth", "dash"];
 const lineProps = [...strokeProps, "x2", "y2", "from", "to", "label", "fontSize", "dx", "dy"];
 const common = ["x", "y", "name"];
 const properties: Record<string, string[]> = {
-  Radial: ["values", "labels", "fills", "radius", "start", "hole", "sweep", "depth", "fontSize", "strokeWidth"],
+  Radial: [
+    "stroke",
+    "values",
+    "labels",
+    "fills",
+    "radius",
+    "start",
+    "hole",
+    "sweep",
+    "depth",
+    "fontSize",
+    "strokeWidth",
+  ],
   Circle: ["r", "radius", "fill", ...strokeProps],
   Rect: ["width", "height", "fill", "cornerRadius", ...strokeProps],
   Text: ["text", "fontSize", "angle", "align", "fill", "baseline", "font"],
@@ -55,7 +67,11 @@ export function renderLayer(type: string, props: Props, id: string): FigureMark 
   const title = shortText("요소 이름", "", 64, 1).read(name);
   const base = {name: title, x: 0, y: 0};
   if (type === "Radial") {
-    const {values, labels = [], fills = [], depth = 0.7, radius, ...rest} = style;
+    const {values, labels = [], fills = [], depth = 0.7, radius, stroke, ...rest} = style;
+    ensure(
+      stroke === undefined || /^(?:black|#(?:000|111|000000|111111))$/i.test(String(stroke)),
+      "원판의 테두리는 검정으로 지정하세요.",
+    );
     ensure(
       Array.isArray(values) &&
         values.length > 0 &&

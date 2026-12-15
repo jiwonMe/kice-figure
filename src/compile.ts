@@ -248,6 +248,7 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       declarations.add(mark.name);
     }
     delete mark.locked;
+    if (mark.type === "group") delete mark.parameters;
     if ("encode" in mark) resolvePlotPositions(mark.encode, plot);
     if (mark.type !== "interval") continue;
     mark.orient ??= "vertical";

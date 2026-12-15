@@ -121,6 +121,10 @@ export const items: Record<Kind, [string, LucideIcon, string]> = {
     const q = mathPresets[k]
     return [k,[q.title,DraftingCompass,'수학 기하 작도 '+q.keywords+' '+k+' mathDiagram kicedraw']]
   })) as Record<MathPreset,[string,LucideIcon,string]>,
+  numberDial: ['숫자 회전판', Radar, '수학 확률 통계 원판 돌림판 룰렛 등분 바늘 칸 수 무작위 번호 음영'],
+  motionComparison: ['두 물체의 운동 비교', ChartLine, '물리학 속력 시간 그래프 속도 등가속도 비교'],
+  marketComparison: ['수요·공급 이동 비교', ChartNoAxesCombined, '경제 시장 균형 가격 수량 수요 곡선 공급 변화 증가 감소'],
+  lensComparison: ['렌즈 장치와 광선 비교', ScanEye, '물리학 볼록 렌즈 오목 초점 물체 거리 실상 허상 광선 경로 작도'],
   coordinateGrid: ['경위도 좌표망', Grid2x2, '좌표 위도 경도 위경도 격자 위선 경선 지점 지도 coordinateGrid'],
   worldMap: ['세계지도', Globe2, '지도 국가 지리 항로 대권 경유지 도로 철도 노선 worldMap'],
   finnoKoreanMap: ['환핀대전 세력도', Globe2, '대체 역사 가상 지도 유라시아 제국 세계사 밈 패러디 자유 영역 세력권 국경 핀란드 한국 finnoKoreanMap'],

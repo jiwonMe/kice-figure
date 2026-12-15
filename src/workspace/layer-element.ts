@@ -18,7 +18,12 @@ export function elementDraft(doc: FigureSpec, ids: string[], hidden: Set<string>
       const keep = inside || selected.has(id);
       if (mark.type === "group") {
         const children = branches(mark.marks ?? [], id, keep);
-        if (keep || children.length) result.push({...mark, marks: children});
+        if (keep || children.length) {
+          const group = {...mark, marks: children};
+          // Saving only part of a group must never bring hidden siblings back later.
+          if (group.parameters && (!keep || [...hidden].some((k) => k.startsWith(id + ".")))) delete group.parameters;
+          result.push(group);
+        }
       } else if (keep) result.push(mark);
     }
     return result;
@@ -49,7 +54,7 @@ export function cropElement(draft: ElementSpec, bounds: LayerBox, padding = 6): 
   // For ordinary authored groups put the origin at the artwork's top left.
   // This keeps X and Y useful when placing a group taken from a large page.
   const group = draft.marks?.[0];
-  if (group?.type === "group" && group.marks && canUngroup(group) && translatable(group.marks)) {
+  if (group?.type === "group" && !group.parameters && group.marks && canUngroup(group) && translatable(group.marks)) {
     const scope = {...draft, marks: group.marks};
     const clip = layerClipboard(scope, layersIn(scope));
     const origin = node(draft, "0").encode?.update;

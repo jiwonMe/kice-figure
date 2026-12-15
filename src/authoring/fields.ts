@@ -183,7 +183,7 @@ export function describeField(f: Field) {
   return (f.optional ? "?" : "") + format + bounds + " " + f.label;
 }
 export function readFields<F extends Fields>(fields: F, values: unknown) {
-  keys(values, Object.keys(fields), "도구의 입력값");
+  keys(values, Object.keys(fields), "요소의 속성");
   const result: Record<string, Value> = {};
   for (const [k, f] of Object.entries(fields)) {
     const v = Object.hasOwn(values, k) ? values[k] : undefined;

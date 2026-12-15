@@ -373,6 +373,17 @@ export function buildFigureSchema() {
   // use a closed oneOf for variants, so opt in on each closed object.
   const lock = {type: "boolean", description: "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."};
   defs.mark.properties.locked = lock;
+  // Only groups can contain values shared across children. Drawing the marks
+  // requires no expression evaluation. readSpec verifies edits separately.
+  const spec = object({
+    version: {const: 1}, title: nonempty, subject: {enum: ["math", "science", "social"]},
+    description: {type: "string"}, root: nonempty,
+    state: {type: "object", maxProperties: 30}, computed: {type: "object", maxProperties: 40},
+    elements: {type: "object", maxProperties: 128}
+  }, ["version", "title", "subject", "root", "state", "elements"]);
+  defs.markGroup.allOf.push({type: "object", properties: {
+    parameters: object({scale: positive, spec}, ["scale", "spec"])
+  }});
   let items: SchemaNode = {if: {properties: {type: {const: "group"}}}, then: ref("markGroup"), else: ref("markVisual")};
   for (const type of [...Object.keys(scienceDefinitions), "circuit", "koreaMap", "worldMap", "barSeries", "sectorPattern", "sarcomere", "locusTrack", "cladogram", "plateauSeries", "molecule", "electronShell", "table", "nodeLink", "pointLinks", "ordinalCube", "setDiagram", "timeline", "arrowhead", "axisBreak", "footnotes", "fraction", "hatch", "interval", "intervalGuide", "plotAxis", "plotFrame", "plotGuide", "plotSeries", "stipple", "swatchLegend", "verticalText"]) {
     const variants = (defs[type].oneOf ?? [defs[type]]) as {properties: Properties}[];

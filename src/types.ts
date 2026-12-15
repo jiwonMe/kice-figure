@@ -458,6 +458,8 @@ export interface FigureScope extends Omit<Scope, "data" | "marks" | "scales" | "
   marks?: FigureMark[];
 }
 export interface FigureGroupMark extends FigureScope, Omit<GroupMark, keyof Scope | "encode"> {
+  /** Editor-only values shared by several native children. The marks are always printable on their own. */
+  parameters?: {spec: import("./authoring/custom/spec.js").ToolSpec; scale: number};
   encode?: PlotEncode<NonNullable<GroupMark["encode"]>>;
 }
 export type FigureRectMark = NativeMark<Extract<Mark, {type: "rect"}>> & {anchor?: RectAnchor};

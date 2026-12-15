@@ -6804,6 +6804,72 @@
           "properties": {
             "page": false
           }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "scale": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "spec": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "const": 1
+                    },
+                    "title": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "subject": {
+                      "enum": [
+                        "math",
+                        "science",
+                        "social"
+                      ]
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "root": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "state": {
+                      "type": "object",
+                      "maxProperties": 30
+                    },
+                    "computed": {
+                      "type": "object",
+                      "maxProperties": 40
+                    },
+                    "elements": {
+                      "type": "object",
+                      "maxProperties": 128
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "title",
+                    "subject",
+                    "root",
+                    "state",
+                    "elements"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "scale",
+                "spec"
+              ],
+              "additionalProperties": false
+            }
+          }
         }
       ]
     },

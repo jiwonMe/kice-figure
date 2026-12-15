@@ -22,7 +22,7 @@ function at<T>(label: string, render: () => T) {
   try {
     return render();
   } catch (e) {
-    throw Error(label + " · " + (e instanceof Error ? e.message : "도구 설정을 확인하세요."));
+    throw Error(label + " · " + (e instanceof Error ? e.message : "요소 설정을 확인하세요."));
   }
 }
 function visible(n: Node, s: Scope) {
@@ -105,7 +105,7 @@ function instantiate(spec: ToolSpec, args: Call["args"], create?: PresetFactory)
   }
   for (const id of root.children!)
     each(id, scope, (node, p, ctx) => {
-      ensure(jobs.length < maxPanels, "한 도구에서 최대 " + maxPanels + "개의 그림을 만들 수 있습니다.");
+      ensure(jobs.length < maxPanels, "한 요소에서 최대 " + maxPanels + "개의 그림을 만들 수 있습니다.");
       const caption = shortText("그림 기호", "", 18).read(bind(node.caption ?? "", ctx));
       if (node.type === "Stage" || node.type === "Preset") {
         const panel = stage(node, p, ctx);
@@ -127,14 +127,14 @@ function instantiate(spec: ToolSpec, args: Call["args"], create?: PresetFactory)
 
 export function buildTool(form: Form, id: string, create?: PresetFactory): CustomTool {
   const {spec, fields, controls} = form;
-  ensure(id.startsWith("user:") && !authorTool(id), "도구 이름이 중복되었습니다.");
+  ensure(id.startsWith("user:") && !authorTool(id), "요소 이름이 중복되었습니다.");
   return {
     id,
     title: spec.title,
     spec,
     controls,
     fields,
-    topic: "내 도구",
+    topic: "내 요소",
     subject: spec.subject,
     description: spec.description ?? "",
     example: spec.description ?? spec.title,

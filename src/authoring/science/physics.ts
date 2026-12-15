@@ -25,18 +25,26 @@ export const lens = defineTool({
     labels: flag("이름 표시", true),
   },
   scenario: {view: "rays"},
-  draw({profile, focal, distance: u, height, view, foci, labels}) {
+  draw({profile, focal, distance: u, height, view, foci, labels}, peers) {
     const convex = profile === "convex",
       f = convex ? focal : -focal,
       full = view !== "setup",
       rays = view === "rays";
+    // A setup and its solution must place the same apparatus at the same scale.
+    const pair = peers.filter(
+      (p) => p.profile === profile && p.focal === focal && p.distance === u && p.height === height,
+    );
+    const raySpace = rays || pair.some((p) => p.view === "rays");
     const infinity = Math.abs(u - f) < 1e-9 * focal;
     const v = infinity ? 0 : (u * f) / (u - f);
     // Keep enough room to turn the solution on later, except when a
     // near-focal image would shrink the problem's setup beyond recognition.
     const a = Math.max(u, focal, -v),
       b = Math.max(focal, v);
-    const reserve = full || ((Math.min(focal, u) * 393) / (a + b) >= 43 && Math.abs(v / u) <= 2.8);
+    const reserve =
+      full ||
+      pair.some((p) => p.view !== "setup") ||
+      ((Math.min(focal, u) * 393) / (a + b) >= 43 && Math.abs(v / u) <= 2.8);
     const left = reserve ? a : Math.max(u, focal);
     const right = reserve ? b : focal;
     const unit = 393 / (left + right);
@@ -49,7 +57,7 @@ export const lens = defineTool({
       length = axis + right * unit + 32;
     const nh = reserve && !infinity ? Math.abs(v / u) : 0;
     const span = length - axis;
-    const factor = Math.max(1, nh, rays ? Math.abs(span / (unit * f) - 1) : 1, rays ? span / (unit * u) : 1);
+    const factor = Math.max(1, nh, raySpace ? Math.abs(span / (unit * f) - 1) : 1, raySpace ? span / (unit * u) : 1);
     const h = height ? unit * height : Math.min(61, 135 / factor);
     ensure(
       h >= 8 && h * factor <= 430 && (!full || infinity || h * nh > 6),
@@ -82,7 +90,7 @@ export const lens = defineTool({
           at: clean(axis - u * unit),
           height: clean(h),
           width: 5.2,
-          ...(labels && {label: label("물체", u * unit < 60 ? -13 : 0, convex && v < 0 && rays ? 18 : -h - 17)}),
+          ...(labels && {label: label("물체", u * unit < 60 ? -13 : 0, convex && v < 0 && raySpace ? 18 : -h - 17)}),
         },
       ],
     };
@@ -102,7 +110,7 @@ export const lens = defineTool({
     );
     const limits = [-radius - (labels ? 32 : 4), radius + 4];
     if (reserve && projection?.image) limits.push(projection.image.tip.y + (v > 0 ? 1 : -1) * (labels ? 36 : 5));
-    if (projection && rays) for (const q of projection.lines) limits.push(q.a.y, q.b.y);
+    if (projection && raySpace) for (const q of projection.lines) limits.push(q.a.y, q.b.y);
     m.y = Math.ceil(5 - Math.min(...limits));
     return {
       width: Math.ceil(length + 10),

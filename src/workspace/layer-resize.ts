@@ -79,6 +79,10 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
       "size lift offset tip valveWidth diameter baseWidth baseDepth baseOffset baseGap depth wall neck neckWidth extension bore differenceOffset",
     ),
   ],
+  radialDiagram: [23, 1.23, lengths("offset dot elbow")],
+  opticalBench: [18, 1.1, lengths(guides + " length at tick dot offset focalLength separation thickness top skew depth head spacing carriage aperture patternGap period phase clearance from to")],
+  motionTrack: [26, 1.1, lengths(guides + " at size length offset lift thickness skew turnRadius aperture depth neck wheel post from to baseHeight pitch rim floor centerWidth")],
+  table: [18, 1, lengths("rowHeight lineHeight padding digitSpacing cornerRadius blankWidth numberSize numberGap underlineWidth underlineOffset inset insetY offset")],
   verticalText: [16, undefined, lengths("lineHeight wordGap")],
   fraction: [16, 1, lengths("denominatorSize denominatorGap padding")],
 };
@@ -113,7 +117,7 @@ function mode(m: RecordNode): SizeMode | undefined {
   if (!m || m.locked || m.from || m.anchor || m.transform) return;
   if (m.type === "group") {
     if (!canUngroup(m)) return;
-    let result: SizeMode = "free";
+    let result: SizeMode = m.parameters ? "uniform" : "free";
     for (const child of m.marks) {
       const q = mode(child);
       if (!q) return;
@@ -170,6 +174,7 @@ function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
         else for (const item of value) if (item && typeof item === "object") visit(item, branch || key);
       } else if (value && typeof value === "object") visit(value, branch || key);
       else if (num(value)) {
+        if ((m.type === "motionTrack" || m.type === "opticalBench") && branch === "annotations" && key === "at") continue;
         if (data && (key === "x" || key === "y")) continue;
         if (m.type === "signalPlot" && branch === "guides" && ["baseline", "extension", "lead"].includes(key))
           object[key] = round(value * s);
@@ -190,6 +195,7 @@ function changeMark(m: RecordNode, sx: number, sy: number, offset: Point) {
     const enc = ((m.encode ??= {}).update ??= {});
     enc.x = {value: tx(enc.x?.value ?? 0)};
     enc.y = {value: ty(enc.y?.value ?? 0)};
+    if (m.parameters) m.parameters.scale *= s;
     for (const child of m.marks) changeMark(child, sx, sy, zero);
   } else if (primitive.has(m.type)) {
     const enc = m.encode.update ?? m.encode.enter;

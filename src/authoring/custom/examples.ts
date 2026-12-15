@@ -7,12 +7,12 @@ const field = (type: string, id: string, label: string, props: Record<string, un
   props: {value: {$bindState: "/" + id}, label, ...props},
 });
 const slider = (id: string, label: string, min: number, max: number, step = 1) =>
-  field("Slider", id, label, {min, max, step});
+  field("Slider", id, label, {min, max, step, integer: Number.isInteger(step)});
 const shape = (type: string, props: Record<string, unknown>) => ({type, props});
 
 export const dial: ToolSpec = {
   version: 1,
-  title: "등분한 원판과 바늘",
+  title: "숫자 회전판",
   subject: "math",
   description: "칸 수와 출발 번호, 바늘이 가리키는 칸을 바꿔 회전판을 만듭니다. 첫 번째 칸은 12시 방향입니다.",
   root: "root",
@@ -24,7 +24,10 @@ export const dial: ToolSpec = {
     start: field("Integer", "first", "첫 번호", {min: 0, max: 50}),
     shade: field("Toggle", "alternate", "한 칸씩 건너뛰어 음영"),
     toggle: field("Toggle", "show", "바늘 표시"),
-    slot: {...slider("target", "바늘이 가리킬 칸", 1, 16), visible: state("show")},
+    slot: {
+      ...field("Slider", "target", "바늘이 가리킬 칸", {min: 1, max: state("n"), step: 1, integer: true}),
+      visible: state("show"),
+    },
     paper: {type: "Stage", props: {width: 340, height: 340}, children: ["wheel"]},
     wheel: {type: "Group", props: {x: 170, y: 170}, children: ["disk", "needle", "hub"]},
     disk: shape("Radial", {
@@ -40,6 +43,7 @@ export const dial: ToolSpec = {
     }),
     needle: {
       ...shape("Arrow", {
+        name: "바늘",
         from: [calc("-19*sind(angle)"), calc("19*cosd(angle)")],
         to: [calc("87*sind(angle)"), calc("-87*cosd(angle)")],
         strokeWidth: 4.2,
@@ -47,7 +51,7 @@ export const dial: ToolSpec = {
       }),
       visible: state("show"),
     },
-    hub: shape("Circle", {r: 6, fill: "white", strokeWidth: 2.2}),
+    hub: shape("Circle", {name: "중심축", r: 6, fill: "white", strokeWidth: 2.2}),
   },
 };
 export const ramp: ToolSpec = {
@@ -114,4 +118,43 @@ export const markets: ToolSpec = {
     },
   },
 };
-export const starterTools = [dial, ramp, markets];
+export const lensPair: ToolSpec = {
+  version: 1,
+  title: "렌즈 장치와 광선 비교",
+  subject: "science",
+  description: "물체 거리를 바꾸면 (가)의 장치와 (나)의 상이 함께 바뀝니다. 거리는 cm 단위입니다.",
+  root: "root",
+  state: {distance: 25, profile: "convex", labels: true, foci: true},
+  elements: {
+    root: {type: "Figure", props: {columns: 2}, children: ["lens", "distance", "labels", "foci", "setup", "answer"]},
+    lens: field("Select", "profile", "렌즈", {options: {convex: "볼록 렌즈", concave: "오목 렌즈"}}),
+    distance: slider("distance", "물체 거리 (cm)", 15, 40),
+    labels: field("Toggle", "labels", "이름 표시"),
+    foci: field("Toggle", "foci", "초점 표시"),
+    setup: {
+      type: "thinLens",
+      caption: "(가)",
+      props: {
+        profile: state("profile"),
+        focal: 10,
+        distance: state("distance"),
+        view: "setup",
+        labels: state("labels"),
+        foci: state("foci"),
+      },
+    },
+    answer: {
+      type: "thinLens",
+      caption: "(나)",
+      props: {
+        profile: state("profile"),
+        focal: 10,
+        distance: state("distance"),
+        view: "rays",
+        labels: state("labels"),
+        foci: state("foci"),
+      },
+    },
+  },
+};
+export const starterTools = [dial, ramp, markets, lensPair];

@@ -148,6 +148,8 @@ import { EnergyControls } from './chemistry/EnergyControls'
 import type { EnergyLevelsMark } from '../src/chemistry/energy-types'
 import { SelectionSize } from './canvas/LayerResize'
 import type { SelectionTools } from './canvas/useSelection'
+import { isLinked } from '../src/authoring/custom/object'
+import { LinkedProperties } from './properties/linked/LinkedProperties'
 import { Section, Numeric, InspectorText } from './properties/PropertyControls'
 import { FieldControls } from './physics/electricity/FieldControls'
 import type { FieldDiagramMark } from '../src/physics/electricity/field-types'
@@ -1271,7 +1273,8 @@ export function Inspector({
             <LayerIcon m={m} />
           </span>
           <b>
-            {m.type === 'bubbleChart' && m.dotRadius ? '산점도'
+            {isLinked(m) ? m.name || m.parameters.spec.title
+              : m.type === 'bubbleChart' && m.dotRadius ? '산점도'
               : m.type === 'signalPlot' ? signalName(m as SignalPlotMark)
               : (m.type === 'glassware' && m.vessels?.length === 1) || (['group','drawingGuide','contourDrawing'].includes(m.type) && !m.name)
               ? label(m, Number(id.split('.').at(-1)))
@@ -1321,6 +1324,7 @@ export function Inspector({
             </DropdownMenu>
           )}
         </div>
+        {isLinked(m) && !dataTab && <LinkedProperties key={id} mark={m} id={id} update={update} />}
         {sizing && !dataTab && <SelectionSize plan={sizing} update={update} />}
         {m.type==='image' && asPlate(m) && <Section name="그림 위에 그리기"><OpenIllustration mark={m} base={markPath(id)}/></Section>}
         {science && !sizing?.single && <AnnotationControls mark={science} base={markPath(id)}

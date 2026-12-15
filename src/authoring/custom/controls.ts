@@ -33,7 +33,20 @@ export const isControl = (key: string): key is Control => (controlTypes as reado
 export function readControl(id: string, type: Control, p: Record<string, unknown>, state: Record<string, unknown>) {
   keys(
     p,
-    ["label", "value", "min", "max", "step", "integer", "options", "hint", "columns", "maxColumns", "itemLength"],
+    [
+      "label",
+      "value",
+      "default",
+      "min",
+      "max",
+      "step",
+      "integer",
+      "options",
+      "hint",
+      "columns",
+      "maxColumns",
+      "itemLength",
+    ],
     id + " 입력",
   );
   let key = id;
@@ -46,15 +59,23 @@ export function readControl(id: string, type: Control, p: Record<string, unknown
   identifier(key, "입력 이름");
   ensure(!["i", "item", "pi", "PI", "π"].includes(key), "i, item, pi는 계산용 이름입니다. 입력 이름을 바꿔 주세요.");
   const name = shortText("입력 제목", "", 46, 1).read(p.label ?? key);
-  const initial = Object.hasOwn(state, key) ? state[key] : p.value;
+  const initial = Object.hasOwn(state, key) ? state[key] : (p.default ?? p.value);
   ensure(initial !== undefined && !object(initial), name + "의 시작값을 state에 지정하세요.");
   const count = (v: unknown, base: number, min = 0, max = 80) =>
     integer(name + " 개수", base, min, max).read(v ?? base);
   const num = (v: unknown, base: number) => numberField(name, base, -1e6, 1e6).read(v ?? base);
   function build(): Field {
     if (["Number", "Slider", "Integer"].includes(type)) {
+      let ceiling = p.max;
+      if (object(ceiling)) {
+        keys(ceiling, ["$state"], name + " 최댓값");
+        ensure(typeof ceiling.$state === "string", name + " 최댓값에 연결할 속성을 지정하세요.");
+        const ref = ceiling.$state.replace(/^\//, "");
+        ensure(ref !== key && Object.hasOwn(state, ref), name + " 최댓값에 다른 속성을 연결하세요.");
+        ceiling = state[ref];
+      }
       const min = num(p.min, type === "Slider" ? 0 : -100000),
-        max = num(p.max, type === "Slider" ? 100 : 100000);
+        max = num(ceiling, type === "Slider" ? 100 : 100000);
       ensure(min < max, name + "의 최솟값은 최댓값보다 작아야 합니다.");
       const whole = type === "Integer" || p.integer === true;
       const field = numberField(name, 0, min, max, whole);

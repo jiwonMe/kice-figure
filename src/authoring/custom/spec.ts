@@ -42,7 +42,7 @@ export const maxSource = 68000;
 export function inspectJson(value: unknown) {
   let count = 0;
   const visit = (v: unknown, depth: number) => {
-    ensure(++count <= 7000 && depth <= 22, "도구가 너무 복잡합니다. 요소나 중첩을 줄여 주세요.");
+    ensure(++count <= 7000 && depth <= 22, "요소가 너무 복잡합니다. 요소나 중첩을 줄여 주세요.");
     if (typeof v === "string") {
       ensure(
         v.length <= 1500 &&
@@ -73,7 +73,7 @@ export function inspectJson(value: unknown) {
     }
   };
   visit(value, 0);
-  ensure(JSON.stringify(value).length <= maxSource, "도구 명세의 길이는 68,000자까지입니다.");
+  ensure(JSON.stringify(value).length <= maxSource, "요소 명세의 길이는 68,000자까지입니다.");
 }
 
 function element(v: unknown, id: string): Node {
@@ -89,10 +89,10 @@ function element(v: unknown, id: string): Node {
 
 export function readSpec(raw: unknown): Form {
   inspectJson(raw);
-  keys(raw, ["version", "title", "subject", "description", "root", "elements", "state", "computed"], "도구");
-  ensure(raw.version === undefined || raw.version === 1, "이 도구의 버전을 지원하지 않습니다.");
-  const title = shortText("도구 이름", "", 50, 1).read(raw.title);
-  const description = shortText("도구 설명", "", 330).read(raw.description ?? "");
+  keys(raw, ["version", "title", "subject", "description", "root", "elements", "state", "computed"], "요소");
+  ensure(raw.version === undefined || raw.version === 1, "이 요소의 버전을 지원하지 않습니다.");
+  const title = shortText("요소 이름", "", 50, 1).read(raw.title);
+  const description = shortText("요소 설명", "", 330).read(raw.description ?? "");
   ensure(
     typeof raw.subject === "string" && Object.hasOwn(subjects, raw.subject),
     "영역을 math, science, social 중에서 지정하세요.",
@@ -104,7 +104,7 @@ export function readSpec(raw: unknown): Form {
   ensure(object(initial) && object(raw.elements), "입력값 state와 구성 요소 elements를 객체로 넣어 주세요.");
   const supplied = initial;
   const elements: Record<string, Node> = {};
-  ensure(Object.keys(raw.elements).length <= 128, "도구 하나에 구성 요소를 128개까지 넣을 수 있습니다.");
+  ensure(Object.keys(raw.elements).length <= 128, "한 그룹에 하위 요소를 128개까지 넣을 수 있습니다.");
   for (const [id, n] of Object.entries(raw.elements)) {
     identifier(id, "요소 이름");
     elements[id] = element(n, id);
@@ -139,6 +139,12 @@ export function readSpec(raw: unknown): Form {
       );
       const {key, field} = readControl(id, t, node.props ?? {}, supplied);
       ensure(!Object.hasOwn(fields, key), key + " 입력은 한 번만 선언하고 여러 요소에서 읽으세요.");
+      // Some compatible models include a redundant props.default. Keep one
+      // source of truth so saving new control values cannot resurrect it.
+      if (node.props && ("default" in node.props || ("value" in node.props && !object(node.props.value)))) {
+        const {default: _, value, ...props} = node.props;
+        elements[id] = {...node, props: {...props, value: {$bindState: "/" + key}}};
+      }
       fields[key] = field;
       state[key] = field.sample;
       controls[key] = id;

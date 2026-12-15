@@ -478,6 +478,86 @@ export default {
     await key("Control+z");
     assert.deepEqual((await json()).marks[1], old);
   },
+  async sharedObject({page, insert, get, wait, shot, json}) {
+    const spin = (name) => page.getByRole("spinbutton", {name, exact: true});
+    const press = async (key) => {
+      await page.keyboard.press(key);
+      await wait(270);
+    };
+    const set = async (name, v) => {
+      await spin(name).fill(String(v));
+      await press("Enter");
+    };
+    const check = page.getByRole("checkbox", {name: "바늘 표시", exact: true});
+    await insert("숫자 회전판");
+    await shot("shared-dial");
+    await set("칸 수", 12);
+    let m = await get();
+    assert.equal(m.marks[0].bands[0].slices.length, 12);
+    assert.equal(m.parameters.spec.state.n, 12);
+    const range = page.getByRole("slider", {name: "바늘이 가리킬 칸 슬라이더"});
+    assert.equal(await range.getAttribute("max"), "12");
+    await range.press("End");
+    await wait(280);
+    assert.equal((await get()).parameters.spec.state.target, 12);
+    await set("칸 수", 7);
+    assert.equal((await get()).parameters.spec.state.target, 7);
+    await check.click();
+    await wait(250);
+    assert.equal(await range.count(), 0);
+    assert.equal((await get()).marks.length, 2);
+    await press("Control+z");
+    await range.waitFor();
+    assert.equal((await get()).marks.length, 3);
+    await press("Control+Alt+k");
+    await page.getByRole("textbox", {name: "요소 이름"}).fill("7칸 회전판");
+    await page.locator(".element-image img").waitFor();
+    await page.locator(".element-form").getByRole("button", {name: "저장", exact: true}).click();
+    await page.locator(".element-shelf [data-asset]").filter({hasText: "7칸 회전판"}).first().click();
+    await wait(420);
+    await set("칸 수", 10);
+    const doc = await json();
+    assert.deepEqual(
+      doc.marks.map((m) => m.parameters.spec.state.n),
+      [7, 10],
+    );
+    await shot("shared-reuse");
+    await page.getByRole("button", {name: "속성 연결 해제"}).click();
+    await wait(300);
+    assert.equal((await json()).marks[1].parameters, undefined);
+    await press("Control+z");
+    await spin("칸 수").waitFor();
+    await press("Control+Shift+g");
+    assert.equal((await json()).marks.length, 4);
+  },
+  async sharedCharts({page, insert, get, wait, shot, fresh}) {
+    for (const [name, label, value, screen] of [
+      ["두 물체의 운동 비교", "가속 시간(s)", 5, "motion"],
+      ["렌즈 장치와 광선 비교", "물체 거리 (cm)", 15, "lenses"],
+      ["수요·공급 이동 비교", "가격 기준 이동 폭", 4, "market"],
+    ]) {
+      if (screen !== "motion") await fresh();
+      await insert(name);
+      const control = page.getByRole("spinbutton", {name: label, exact: true});
+      await control.fill(String(value));
+      await control.press("Enter");
+      await wait(280);
+      await shot("shared-" + screen);
+      let m = await get();
+      assert(m.parameters);
+      assert.equal(m.marks.length, 4);
+      assert.equal(m.marks[0].type, screen === "lenses" ? "opticalBench" : "signalPlot");
+      assert.equal(m.marks[0].type, m.marks[2].type);
+      if (screen === "lenses") {
+        await selectChoice(page.locator(".linked-fields .search-select"), {label: "오목 렌즈"});
+        await wait(230);
+        m = await get();
+        assert.equal(m.marks[0].parts[0].profile, "concave");
+        assert.deepEqual(m.marks[0].parts, m.marks[2].parts);
+        await shot("shared-concave");
+      }
+    }
+  },
   async savedElements({page, json, wait, shot, insert, fresh}) {
     const press = async (k) => {
       await page.keyboard.press(k);

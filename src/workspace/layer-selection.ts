@@ -73,7 +73,7 @@ export function canUngroup(m: Item) {
     !m ||
     m.type !== "group" ||
     !m.marks?.length ||
-    Object.keys(m).some((k) => !["type", "marks", "name", "encode", "locked"].includes(k))
+    Object.keys(m).some((k) => !["type", "marks", "name", "encode", "locked", "parameters"].includes(k))
   )
     return false;
   if (Object.keys(m.encode ?? {}).some((k) => k !== "update")) return false;
