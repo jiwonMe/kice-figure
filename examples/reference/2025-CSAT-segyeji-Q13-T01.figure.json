@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 130},
+  "description": "2025-CSAT-segyeji-Q13-T01 · 대상별 항목·지표 비교표 · 네 지역의 최한월 평균 기온과 기온의 연교차",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "네 지역의 최한월 평균 기온과 기온의 연교차",
+      "x": 6.5,
+      "y": 5.5,
+      "columns": [{"width": 258, "fontSize": 24.6}, {"width": 127}, {"width": 126}, {"width": 127}, {"width": 126}],
+      "rows": [
+        {
+          "height": 39,
+          "cells": [
+            {"text": "구분", "fill": "#e5e5e5"},
+            {"text": "A", "fill": "#e5e5e5"},
+            {"text": "B", "fill": "#e5e5e5"},
+            {"text": "C", "fill": "#e5e5e5"},
+            {"text": "D", "fill": "#e5e5e5"}
+          ]
+        },
+        {"height": 39, "cells": [{"text": "최한월 평균 기온 (℃)", "fill": "#e5e5e5"}, "−45.6", "−21.4", "3.9", "−24.4"]},
+        {"height": 39, "cells": [{"text": "기온의 연교차 (℃)", "fill": "#e5e5e5"}, "60.9", "40.5", "14.2", "29.9"]}
+      ],
+      "fontSize": 26.5,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

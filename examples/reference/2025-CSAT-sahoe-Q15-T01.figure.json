@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 240},
+  "description": "2025-CSAT-sahoe-Q15-T01 · 대상별 항목·지표 비교표 · 지역별 A·B 수급자와 비수급자 비율",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "지역별 A·B 수급자와 비수급자 비율",
+      "x": 5.5,
+      "y": 33.5,
+      "columns": [{"width": 121}, {"width": 106}, {"width": 106}, {"width": 107}, {"width": 142}, {"width": 141}],
+      "rows": [
+        {
+          "height": 40,
+          "cells": [
+            {"text": "구분", "rowSpan": 2},
+            {"text": "A 수급자", "rowSpan": 2},
+            {"text": "B 수급자", "rowSpan": 2},
+            {"text": "중복\n수급자", "rowSpan": 2},
+            {"text": "비(非)수급자", "colSpan": 2}
+          ]
+        },
+        {"height": 39, "cells": ["탈락자", "비(非)탈락자"]},
+        {"height": 40, "cells": ["(가) 지역", "73", "20", "㉠", "12", "10"]},
+        {"height": 41, "cells": ["(나) 지역", "72", "28", "15", "5", "㉡"]},
+        {"height": 40, "cells": ["(다) 지역", "50", "㉢", "10", "8", "32"]}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "(단위：%)", "fontSize": 20.6, "gap": 9.7}
+    }
+  ]
+}

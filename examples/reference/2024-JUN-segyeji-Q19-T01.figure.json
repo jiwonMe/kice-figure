@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 310},
+  "description": "2024-JUN-segyeji-Q19-T01 · 다단 머리글 지표표 · 네 지역의 위치와 월별 태양 고도각·강수량",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "네 지역의 위치와 월별 태양 고도각·강수량",
+      "x": 6.5,
+      "y": 5.5,
+      "columns": [
+        {"width": 118, "fontSize": 24.5},
+        {"width": 69, "fontSize": 24.5},
+        {"width": 145},
+        {"width": 144},
+        {"width": 145},
+        {"width": 145}
+      ],
+      "rows": [
+        {
+          "height": 42,
+          "cells": [
+            {"text": "구분", "colSpan": 2, "fill": "#e5e5e5"},
+            {"text": "(가)", "fill": "#e5e5e5"},
+            {"text": "(나)", "fill": "#e5e5e5"},
+            {"text": "(다)", "fill": "#e5e5e5"},
+            {"text": "(라)", "fill": "#e5e5e5"}
+          ]
+        },
+        {
+          "height": 43,
+          "cells": [
+            {"text": "위치", "rowSpan": 2, "fill": "#e5e5e5"},
+            {"text": "위도", "fill": "#e5e5e5"},
+            "31° 25′N",
+            "31° 55′S",
+            "34° 02′N",
+            "33° 56′S"
+          ]
+        },
+        {"height": 42, "cells": [{"text": "경도", "fill": "#e5e5e5"}, "121° 27′E", "115° 58′E", "06° 45′W", "151° 10′E"]},
+        {
+          "height": 43,
+          "cells": [
+            {"text": "태양\n고도각(°)", "rowSpan": 2, "fill": "#e5e5e5"},
+            {"text": "1월", "fill": "#e5e5e5"},
+            "38.1",
+            "78.7",
+            "35.4",
+            "76.8"
+          ]
+        },
+        {"height": 42, "cells": [{"text": "7월", "fill": "#e5e5e5"}, "79.9", "36.9", "77.1", "35.0"]},
+        {
+          "height": 43,
+          "cells": [
+            {"text": "강수량\n(mm)", "rowSpan": 2, "fill": "#e5e5e5"},
+            {"text": "1월", "fill": "#e5e5e5"},
+            "67.5",
+            "15.2",
+            "84.7",
+            "79.3"
+          ]
+        },
+        {"height": 42, "cells": [{"text": "7월", "fill": "#e5e5e5"}, "144.1", "137.1", "0.6", "67.7"]}
+      ],
+      "fontSize": 26.4,
+      "lineHeight": 33.5,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

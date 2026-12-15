@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 260},
+  "description": "2024-CSAT-kyungje-Q17-T01 · 다단 머리글 지표표 · 갑국과 을국·병국 간 경상 거래 수취액",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "갑국과 을국·병국 간 경상 거래 수취액",
+      "x": 6.5,
+      "y": 35.5,
+      "columns": [{"width": 170}, {"width": 138}, {"width": 138}, {"width": 138}, {"width": 139}],
+      "rows": [
+        {
+          "height": 36,
+          "cells": [{"text": "구분", "rowSpan": 2}, {"text": "갑국과 을국 간 거래", "colSpan": 2}, {"text": "갑국과 병국 간 거래", "colSpan": 2}]
+        },
+        {"height": 37, "cells": ["갑국 수취액", "을국 수취액", "갑국 수취액", "병국 수취액"]},
+        {"height": 37, "cells": ["상품 수지", "100", "90", "70", "70"]},
+        {"height": 36, "cells": ["서비스 수지", "40", "50", "30", "40"]},
+        {"height": 37, "cells": ["본원 소득 수지", "5", "10", "20", "5"]},
+        {"height": 37, "cells": ["이전 소득 수지", "0", "0", "0", "5"]}
+      ],
+      "fontSize": 22.9,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "(단위：억 달러)", "fontSize": 21.1, "gap": 10.45}
+    }
+  ]
+}

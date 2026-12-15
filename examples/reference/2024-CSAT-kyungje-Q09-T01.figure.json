@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 135},
+  "description": "2024-CSAT-kyungje-Q09-T01 · 대상별 항목·지표 비교표 · 갑국과 을국의 재화별 생산량",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "갑국과 을국의 재화별 생산량",
+      "x": 5.5,
+      "y": 4.5,
+      "columns": [{"width": 199}, {"width": 131}, {"width": 131}, {"width": 131}, {"width": 131}],
+      "rows": [
+        {"height": 42, "cells": [{"text": "구분", "rowSpan": 2}, {"text": "갑국", "colSpan": 2}, {"text": "을국", "colSpan": 2}]},
+        {"height": 42, "cells": ["X재", "Y재", "X재", "Y재"]},
+        {"height": 42, "cells": ["생산량(개)", "50", {"text": "㉠ __15__", "dx": -13, "dy": -3}, "40", "60"]}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "dy": -1.35
+    }
+  ]
+}

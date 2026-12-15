@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 180},
+  "description": "2023-CSAT-kyungje-Q06-T01 · 대상별 항목·지표 비교표 · 세 재화의 편익과 가격",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "세 재화의 편익과 가격",
+      "x": 6.5,
+      "y": 4.5,
+      "columns": [{"width": 235}, {"width": 243}, {"width": 243}],
+      "rows": [
+        {"height": 43, "cells": ["구분", "편익(원)", "가격(원)"]},
+        {"height": 42, "cells": ["X재", "10,000", {"text": "㉠ __7,000__", "dx": -13, "dy": -2.4}]},
+        {"height": 43, "cells": ["Y재", "15,000", "8,000"]},
+        {"height": 42, "cells": ["Z재", "12,000", "6,000"]}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

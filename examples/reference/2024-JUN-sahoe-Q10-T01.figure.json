@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 318},
+  "description": "2024-JUN-sahoe-Q10-T01 · 다단 머리글 지표표 · 혼인 상태와 성별에 따른 상대적 평균 임금",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "혼인 상태와 성별에 따른 상대적 평균 임금",
+      "x": 5.5,
+      "y": 40.5,
+      "columns": [{"width": 213}, {"width": 128}, {"width": 127}, {"width": 128}, {"width": 127}],
+      "rows": [
+        {"height": 39, "cells": [{"text": "구분", "rowSpan": 2}, {"text": "기혼", "colSpan": 2}, {"text": "미혼", "colSpan": 2}]},
+        {"height": 39, "cells": ["남성", "여성", "남성", "여성"]},
+        {"height": 39, "cells": ["20대", "100", "100", "100", "100"]},
+        {"height": 39, "cells": ["30대", "142", "130", "140", "140"]},
+        {"height": 39, "cells": ["40대", "165", "120", "145", "155"]},
+        {"height": 39, "cells": ["50대", "170", "90", "130", "150"]},
+        {"height": 39, "cells": ["60대 이상", "110", "70", "90", "60"]}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "<연령대별 상대적 평균 임금>", "fontSize": 25.2, "gap": 12.4, "align": "center"}
+    }
+  ]
+}

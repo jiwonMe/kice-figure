@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 163},
+  "description": "2023-JUN-kyungje-Q10-T02 · 대상별 항목·지표 비교표 · 프로그래밍 능력에 따른 자격증 A의 취득 비용",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "프로그래밍 능력에 따른 자격증 A의 취득 비용",
+      "x": 5.5,
+      "y": 37.5,
+      "columns": [{"width": 178}, {"width": 272}, {"width": 273}],
+      "rows": [
+        {"height": 78, "cells": ["구분", "프로그래밍 능력이\n우수한 지원자", "프로그래밍 능력이\n보통인 지원자"]},
+        {"height": 43, "cells": ["취득 비용", "1,500만 원", "2,500만 원"]}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "<표 2> 프로그래밍 능력에 따른 자격증 A의 취득 비용", "fontSize": 25.2, "gap": 10.4, "align": "center"},
+      "dy": -2
+    }
+  ]
+}

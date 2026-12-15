@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 293},
+  "description": "2023-JUN-segyeji-Q17-T01 · 다단 머리글 지표표 · 주요 식량 작물별 생산국과 생산량",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "주요 식량 작물별 생산국과 생산량",
+      "x": 4.5,
+      "y": 34.5,
+      "columns": [{"width": 142}, {"width": 114}, {"width": 141}, {"width": 114}, {"width": 142}, {"width": 113}],
+      "rows": [
+        {
+          "height": 36,
+          "cells": [{"text": "(가)", "colSpan": 2}, {"text": "(나)", "colSpan": 2}, {"text": "옥수수", "colSpan": 2}],
+          "fill": "#e5e5e5",
+          "fontSize": 24.3
+        },
+        {"height": 35, "cells": ["국가", "생산량", "국가", "생산량", "국가", "생산량"], "fill": "#e5e5e5", "fontSize": 24.3},
+        {"height": 36, "cells": ["A", "214", "A", "134", "B", "360"]},
+        {"height": 37, "cells": ["인도", "178", "인도", "108", "A", "261"]},
+        {"height": 36, "cells": ["방글라데시", "55", "러시아", "86", "브라질", "104"]},
+        {"height": 36, "cells": ["인도네시아", "55", "B", "50", "아르헨티나", "58"]},
+        {"height": 36, "cells": ["베트남", "43", "캐나다", "35", "우크라이나", "30"]}
+      ],
+      "fontSize": 26.3,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "(단위：백만 톤)", "fontSize": 22.3, "gap": 7.35}
+    }
+  ]
+}

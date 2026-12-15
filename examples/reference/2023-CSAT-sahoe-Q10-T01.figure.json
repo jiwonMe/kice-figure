@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 295},
+  "description": "2023-CSAT-sahoe-Q10-T01 · 대상별 항목·지표 비교표 · 연령대별 여성 임금비와 상대적 평균 임금",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "연령대별 여성 임금비와 상대적 평균 임금",
+      "x": 5.5,
+      "y": 5.5,
+      "columns": [{"width": 122}, {"width": 170}, {"width": 217}, {"width": 215}],
+      "rows": [
+        {
+          "height": 35,
+          "cells": [{"text": "연령대", "rowSpan": 2}, {"text": "여성 임금비", "rowSpan": 2}, {"text": "20대 기준 연령대별 상대적 평균 임금", "colSpan": 2}]
+        },
+        {"height": 36, "cells": ["남성", "여성"]},
+        {"height": 35, "cells": ["10대", "88", "40", "39"]},
+        {"height": 36, "cells": ["20대", "90", "100", "100"]},
+        {"height": 35, "cells": ["30대", "75", "㉠", "145"]},
+        {"height": 35, "cells": ["40대", "61", "200", "㉡"]},
+        {"height": 36, "cells": ["50대", "50", "190", "105"]},
+        {"height": 35, "cells": ["60대", "47", "114", "60"]}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 127},
+  "description": "2025-CSAT-kyungje-Q08-T01 · 대상별 항목·지표 비교표 · 소득과 소비의 항목별 비율",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "소득과 소비의 항목별 비율",
+      "x": 6.5,
+      "y": 5.5,
+      "columns": [{"width": 142}, {"width": 581, "align": "right", "padding": 116, "fit": false}],
+      "rows": [
+        {"height": 39, "cells": ["소득 분석", "경상 소득 : 비경상 소득  =  5 : 1"]},
+        {"height": 39, "cells": [{"text": "소비 분석", "rowSpan": 2}, "소득 : 저축　　　= 6 : 1"]},
+        {"height": 39, "cells": ["처분 가능 소득 : 소비 지출　 = 4 : 3"]}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "dy": -1.4
+    }
+  ]
+}

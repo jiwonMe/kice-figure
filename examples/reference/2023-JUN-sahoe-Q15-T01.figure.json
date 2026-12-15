@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 300},
+  "description": "2023-JUN-sahoe-Q15-T01 · 다단 머리글 지표표 · 갑국의 사회 보장 제도별 수혜자 현황",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "갑국의 사회 보장 제도별 수혜자 현황",
+      "x": 5.5,
+      "y": 39.5,
+      "columns": [
+        {"width": 181},
+        {"width": 45},
+        {"width": 45},
+        {"width": 45},
+        {"width": 45},
+        {"width": 46},
+        {"width": 45},
+        {"width": 45},
+        {"width": 45},
+        {"width": 46},
+        {"width": 45},
+        {"width": 45},
+        {"width": 45}
+      ],
+      "rows": [
+        {"height": 42, "cells": ["제도", {"text": "A", "colSpan": 4}, {"text": "B", "colSpan": 4}, {"text": "C", "colSpan": 4}]},
+        {
+          "height": 43,
+          "cells": [
+            "시기",
+            {"text": "2015년", "colSpan": 2},
+            {"text": "2020년", "colSpan": 2},
+            {"text": "2015년", "colSpan": 2},
+            {"text": "2020년", "colSpan": 2},
+            {"text": "2015년", "colSpan": 2},
+            {"text": "2020년", "colSpan": 2}
+          ],
+          "fontSize": 23.2
+        },
+        {
+          "height": 85,
+          "cells": [
+            "전체 인구 중\n수혜자 비율(%)",
+            {"text": "12", "colSpan": 2},
+            {"text": "18", "colSpan": 2},
+            {"text": "48", "colSpan": 2},
+            {"text": "48", "colSpan": 2},
+            {"text": "24", "colSpan": 2},
+            {"text": "36", "colSpan": 2}
+          ],
+          "dy": -3.7
+        },
+        {
+          "height": 42,
+          "cells": [{"text": "수혜자 중\n성별 비율(%)", "rowSpan": 2}, "여", "남", "여", "남", "여", "남", "여", "남", "여", "남", "여", "남"],
+          "dy": -2.3
+        },
+        {"height": 43, "cells": ["60", "40", "65", "35", "30", "70", "30", "70", "50", "50", "60", "40"], "dy": -2.25}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "<자료 2> 갑국의 사회 보장 제도 A～C의 시기별 수혜자 현황", "fontSize": 25.65, "gap": 10.18, "align": "left"}
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 738, "height": 255},
+  "description": "2024-JUN-kyungje-Q15-T01 · 다단 머리글 지표표 · 시기별 X재와 Y재의 최대 생산 가능량",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "시기별 X재와 Y재의 최대 생산 가능량",
+      "x": 5.5,
+      "y": 37.5,
+      "columns": [{"width": 142}, {"width": 145}, {"width": 146}, {"width": 145}, {"width": 145}],
+      "rows": [
+        {"height": 42, "cells": [{"text": "구분", "rowSpan": 3}, {"text": "최대 생산 가능량", "colSpan": 4}]},
+        {"height": 43, "cells": [{"text": "t 기", "colSpan": 2}, {"text": "t＋1 기", "colSpan": 2}]},
+        {"height": 42, "cells": ["X재", "Y재", "X재", "Y재"]},
+        {"height": 43, "cells": ["갑국", "100", "80", "100", "120"]},
+        {"height": 42, "cells": ["을국", "50", "60", "50", "(가)"]}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "(단위：개)", "fontSize": 21.1, "gap": 11.95}
+    }
+  ]
+}
