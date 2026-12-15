@@ -1,8 +1,8 @@
 import {coordinateGrid} from "./coordinate-grid.js";
 import {coordinateLines} from "./coordinate-lines.js";
-import {geoStream, type GeoStream} from "d3-geo";
+import {geoStream, type GeoStream, type GeoProjection} from "d3-geo";
 import type {Graticule, WorldMapMark} from "./world-types.js";
-import {mapProjection} from "./world-projection.js";
+import {mapProjection, onGlobe} from "./world-projection.js";
 import {printLabelWidth} from "../print/typography.js";
 
 type Point = {x: number; y: number};
@@ -39,9 +39,15 @@ function visibleSegments(project: ReturnType<typeof mapProjection>, g: Graticule
     polygonEnd() {},
     sphere() {},
   };
-  const points = lat
-    ? Array.from({length: 361}, (_, i) => [i - 180, v])
-    : Array.from({length: 37}, (_, i) => [v, (i - 18) * 4.9999999]);
+  const [a, b] = g.range ?? (lat ? [-180, 180] : [-89.9999982, 89.9999982]);
+  if (!Number.isFinite(a + b) || Math.max(Math.abs(a), Math.abs(b)) > (lat ? 180 : 90) || a === b)
+    throw new RangeError("위경선 구간의 두 좌표를 확인하세요.");
+  const span = lat && b < a ? b - a + 360 || 360 : b - a;
+  const count = Math.max(1, Math.ceil(Math.abs(span) / (lat ? 1 : 5)));
+  const points = Array.from({length: count + 1}, (_, i) => {
+    const t = a + (i / count) * span;
+    return lat ? [t > 180 ? t - 360 : t, v] : [v, Math.max(-89.999999, Math.min(89.999999, t))];
+  });
   geoStream({type: "LineString", coordinates: points}, project.stream(target));
   // The numeric wrap at ±180° can land in the middle of a Pacific-centred
   // sheet. Stitch those endpoints only where they coincide on paper.
@@ -90,6 +96,26 @@ export function captionHandle(label: {x: number; y: number; w: number; angle: nu
     q = side(-1);
   return room(p) < 10 * unit && room(q) > room(p) ? q : p;
 }
+/** Only actual geographic endpoints are draggable, never a clipped
+ * boundary, date-line split, or the hidden side of a globe. */
+function rangeEnds(m: WorldMapMark, g: Graticule, project: GeoProjection) {
+  const v = g.degrees;
+  return (g.range ?? []).flatMap((degrees, i) => {
+    const ll: [number, number] = g.axis === "lat" ? [degrees, v] : [v, degrees];
+    if (!onGlobe(m, ...ll)) return [];
+    const xy = project(ll);
+    if (
+      !xy ||
+      !Number.isFinite(xy[0] + xy[1]) ||
+      xy[0] < -1e-4 ||
+      xy[1] < -1e-4 ||
+      xy[0] > m.width + 1e-4 ||
+      xy[1] > m.height + 1e-4
+    )
+      return [];
+    return [{x: xy[0], y: xy[1], i, degrees, part: i === 0 ? ("graticuleFrom" as const) : ("graticuleTo" as const)}];
+  });
+}
 function path(a: Segment) {
   return "M" + a.map((q) => round(q.x) + "," + round(q.y)).join("L");
 }
@@ -98,6 +124,7 @@ export function graticuleLayout(m: WorldMapMark) {
   if (coordinateGrid(m))
     return coordinateLines(m).map((q) => ({
       ...q,
+      ends: [],
       label: {...q.label, angle: q.g.labelAngle === "auto" ? (q.g.axis === "lat" ? 0 : 90) : (q.g.labelAngle ?? 0)},
     }));
   if (!m.graticules?.length) return [];
@@ -152,6 +179,8 @@ export function graticuleLayout(m: WorldMapMark) {
       Math.abs(primary.x - label.x) < span.w / 2 + fs * 0.3 &&
       Math.abs(primary.y - label.y) < span.h / 2 + fs * 0.24;
     const grip = overlap && stroke ? along(points, width * 0.75) : primary;
-    return [{i, g, fs, text, font, label, grip, linePath, tickPath, tickLength, origin}];
+    return [
+      {i, g, fs, text, font, label, grip, linePath, tickPath, tickLength, origin, ends: rangeEnds(m, g, project)},
+    ];
   });
 }

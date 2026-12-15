@@ -98,6 +98,9 @@ export interface Graticule extends MapLineStyle {
   axis: "lat" | "lon";
   degrees: number;
   mode?: "line" | "ticks" | "both";
+  /** Parallel: west to east longitudes, possibly crossing 180°.
+   * Meridian: latitudes of the two endpoints. */
+  range?: [number, number];
   /** Follow the projected tangent, or rotate the caption clockwise in degrees. */
   labelAngle?: number | "auto";
   /** Start is left for a parallel, top for a meridian. */

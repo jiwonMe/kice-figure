@@ -151,7 +151,7 @@ export function worldContext(
   const named = guideRequest.test(query);
   if (!plane && (named || (/위경선|경위선|위경망|경위망/.test(query) && current?.m.graticules?.length))) {
     notes.push(
-      '일부 기준선과 눈금은 worldMap.graticules 배열을 쓴다. 기호가 곡선을 따라가면 labelAngle:"auto", 고정 회전은 시계 방향 각도 수치다. {"axis":"lat","degrees":-30,"mode":"ticks","edge":"end","twin":true,"outside":true}는 남위 30° 양 끝 눈금, 오른쪽 바깥에 자동 기호. 경선은 axis:"lon", 서경은 음수. mode:"line"은 선, "both"는 선과 눈금이다. label을 생략하면 좌표를 표시하며 빈 문자열은 숨긴다. 등간격 위경망은 grid를 쓴다.',
+      '일부 기준선과 눈금은 worldMap.graticules 배열을 쓴다. 일부 구간만 표시할 때 range:[시작,끝]은 위선에서 서→동 경도(±180), 경선에서 두 위도(±90)다. 기호가 곡선을 따라가면 labelAngle:"auto", 고정 회전은 시계 방향 각도 수치다. {"axis":"lat","degrees":-30,"mode":"ticks","edge":"end","twin":true,"outside":true}는 남위 30° 양 끝 눈금, 오른쪽 바깥에 자동 기호. 경선은 axis:"lon", 서경은 음수. mode:"line"은 선, "both"는 선과 눈금이다. label을 생략하면 좌표를 표시하며 빈 문자열은 숨긴다. 등간격 위경망은 grid를 쓴다.',
     );
     if (current)
       notes.push(

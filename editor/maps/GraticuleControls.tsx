@@ -2,7 +2,7 @@ import { SearchSelect } from '@/components/ui/search-select'
 import { useState } from 'react'
 import { ChevronDown, Plus, Trash2, RotateCcw } from 'lucide-react'
 import { graticuleLayout, degreeText } from '../../src/maps/graticule-layout'
-import { presetGraticules } from '../../src/maps/graticule-edit'
+import { presetGraticules, localGraticuleRange } from '../../src/maps/graticule-edit'
 import type { Graticule, WorldMapMark } from '../../src/maps/world-types'
 import { Measure, Swatch, Toggle } from './MapInputs'
 import type { Studio } from './useMapStudio'
@@ -114,6 +114,60 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               <option value="both">선과 눈금</option>
             </SearchSelect>
           </div>
+          <div className="ms-row">
+            <Toggle
+              checked={!!g.range}
+              disabled={!item && !g.range}
+              change={(enabled) =>
+                patch(
+                  enabled
+                    ? {
+                        range: localGraticuleRange(m, g) ?? (lat ? [-170, 170] : [-80, 80]),
+                        mode: g.mode === 'ticks' ? 'line' : g.mode,
+                        edge: undefined,
+                        along: 0.5,
+                      }
+                    : { range: undefined },
+                )
+              }
+            >
+              일부 구간만 표시
+            </Toggle>
+            {g.range && item && (
+              <button
+                className="ms-link"
+                title="현재 화면에서 두 끝점 다시 잡기"
+                onClick={() => patch({ range: localGraticuleRange(m, g) ?? g.range })}
+              >
+                구간 맞춤
+              </button>
+            )}
+          </div>
+          {g.range && (
+            <>
+              <div className="ms-duo">
+                {([0, 1] as const).map((j) => (
+                  <Measure
+                    key={j}
+                    name={(j ? '끝 ' : '시작 ') + (lat ? '경도' : '위도')}
+                    unit="°"
+                    min={lat ? -180 : -90}
+                    max={lat ? 180 : 90}
+                    step={0.1}
+                    value={g.range![j]}
+                    onChange={(v, k) => {
+                      const [a, b] = g.range!
+                      if (v !== g.range![1 - j]) patch({ range: j ? [a, v] : [v, b] }, k)
+                    }}
+                  />
+                ))}
+              </div>
+              <small>
+                {lat ? '시작 경도에서 동쪽으로 그립니다. ' : ''}양 끝의 원을 끌어 조절하세요. Shift 5° · Ctrl/⌘
+                0.01°
+              </small>
+            </>
+          )}
           {!item && (
             <small role="status">지도 범위 밖입니다. {lat ? '위도' : '경도'}나 지도 범위를 바꿔 주세요.</small>
           )}

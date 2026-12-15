@@ -97899,6 +97899,17 @@
                   }
                 ]
               },
+              "range": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "uniqueItems": true
+              },
               "mode": {
                 "enum": [
                   "line",
@@ -97962,6 +97973,18 @@
                   "minimum": -90,
                   "maximum": 90,
                   "type": "number"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "range": {
+                  "type": "array",
+                  "items": {
+                    "minimum": -90,
+                    "maximum": 90,
+                    "type": "number"
+                  }
                 }
               }
             }
@@ -98240,6 +98263,17 @@
                       }
                     ]
                   },
+                  "range": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "uniqueItems": true
+                  },
                   "mode": {
                     "enum": [
                       "line",
@@ -98303,6 +98337,18 @@
                       "minimum": -90,
                       "maximum": 90,
                       "type": "number"
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "range": {
+                      "type": "array",
+                      "items": {
+                        "minimum": -90,
+                        "maximum": 90,
+                        "type": "number"
+                      }
                     }
                   }
                 }

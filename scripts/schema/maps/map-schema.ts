@@ -150,6 +150,7 @@ export function mapDefinitions() {
           axis: {enum: ["lat", "lon"]},
           degrees: {...number, minimum: -180, maximum: 180},
           labelAngle: {anyOf: [number, {const: "auto"}]},
+          range: {type:"array",items:longitude,minItems:2,maxItems:2,uniqueItems:true},
           mode: {enum: ["line", "ticks", "both"]},
           edge: {enum: ["start", "end"]},
           twin: flag,
@@ -166,6 +167,7 @@ export function mapDefinitions() {
       ),
       if: {properties: {axis: {const: "lat"}}},
       then: {properties: {degrees: {minimum: -90, maximum: 90, type: "number"}}},
+      else: {properties: {range:{type:"array",items:{minimum:-90,maximum:90,type:"number"}}}},
     },
   };
   const pointLayers = {

@@ -51,6 +51,15 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
     case 'pieEdge':
     case 'pieKey':
       return <PieGrip part={s.part} w={w} h={h} angle={s.angle} />
+    case 'graticuleFrom':
+    case 'graticuleTo':
+      return (
+        <g transform={turn}>
+          <circle className="handle-target" r={10} />
+          <circle r={4} className="control-surface"/>
+          <path className="part-line" d="M-9 -2L-11 0L-9 2M9 -2L11 0L9 2"/>
+        </g>
+      )
     case 'graticuleAngle':
       return (
         <>

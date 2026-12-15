@@ -3,7 +3,7 @@ import test from "node:test";
 import {assertFigureSchema, compileFigure, renderSVG} from "../../src/index.js";
 import type {WorldMapMark} from "../../src/maps/world-types.js";
 import {degreeText, graticuleLayout} from "../../src/maps/graticule-layout.js";
-import {shiftGraticule, presetGraticules} from "../../src/maps/graticule-edit.js";
+import {shiftGraticule, presetGraticules, localGraticuleRange} from "../../src/maps/graticule-edit.js";
 import {cardViewport} from "../../src/maps/card-edit.js";
 import {scaleMap} from "../../src/maps/map-size.js";
 const base: WorldMapMark = {
@@ -144,4 +144,52 @@ test("curved labels follow the visible tangent and remain legible as the project
       marks: [{...base, graticules: [{axis: "lat", degrees: 60, labelAngle: "bad"}]}],
     }),
   );
+});
+test("a bounded parallel takes the short eastward arc across the date line and edits do not change its latitude", () => {
+  const m: WorldMapMark = {
+    ...base,
+    graticules: [
+      {axis: "lat", degrees: 30, range: [170, -170]},
+      {axis: "lon", degrees: -175, range: [-17, 42]},
+    ],
+  };
+  const [a, b] = graticuleLayout(m);
+  assert.equal(a.linePath.match(/M/g)?.length, 1);
+  near(a.origin.x, 210);
+  near(a.origin.y, 60);
+  near(a.ends[0].x, 200);
+  near(a.ends[1].x, 220);
+  near(b.ends[0].y, 107);
+  near(b.ends[1].y, 48);
+  const q = shiftGraticule(m, 0, "graticuleTo", a.ends[1], {x: 208.43, y: 71}, false, true);
+  assert.deepEqual(q.graticules?.[0].range, [170, 178.43]);
+  assert.equal(q.graticules?.[0].degrees, 30);
+  const short = shiftGraticule(m, 0, "graticuleFrom", a.ends[0], {x: 242, y: 60}, false, false);
+  const [c] = graticuleLayout(short);
+  assert.ok(c.linePath.length < 42);
+  const d = shiftGraticule(m, 1, "graticuleFrom", b.ends[0], {x: 210, y: 136.6}, true, false);
+  assert.deepEqual(d.graticules?.[1].range, [-45, 42]);
+  const [split] = graticuleLayout({...m, centralMeridian: 0});
+  assert.equal(split.linePath.match(/M/g)?.length, 2);
+  assert.doesNotMatch(split.linePath, /L180,/);
+  const cropped = {...m, scale: 7, equator: 300};
+  assert.equal(graticuleLayout(cropped)[0].ends.length, 1);
+});
+test("trim defaults take a central visible span and reject geographic endpoints outside their axis", () => {
+  const lat = {axis: "lat" as const, degrees: 24};
+  const westEast = localGraticuleRange(base, lat)!;
+  assert.ok(westEast[0] > westEast[1]);
+  const [item] = graticuleLayout({...base, graticules: [{...lat, range: westEast}]});
+  near(item.origin.x, 180);
+  const lon = {axis: "lon" as const, degrees: 150};
+  assert.deepEqual(localGraticuleRange(base, lon), [-64.8, 64.8]);
+  for (const g of [
+    {...lat, range: [0, 181]},
+    {...lon, range: [5, 91]},
+    {...lat, range: [12, 12]},
+  ]) {
+    assert.throws(() =>
+      assertFigureSchema({figureVersion: 1, page: {width: 400, height: 196}, marks: [{...base, graticules: [g]}]}),
+    );
+  }
 });

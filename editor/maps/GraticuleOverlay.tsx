@@ -6,7 +6,7 @@ import type { Studio } from './useMapStudio'
 import { MapTextInput } from './MapTextInput'
 
 export function GraticuleOverlay({ m, u }: { m: WorldMapMark; u: number }) {
-  return graticuleLayout(m).map(({ i, g, grip, label, text }) => {
+  return graticuleLayout(m).map(({ i, g, grip, label, text, ends }) => {
     const lat = g.axis === 'lat'
     const knob = captionHandle(label, u, m)
     return (
@@ -67,6 +67,30 @@ export function GraticuleOverlay({ m, u }: { m: WorldMapMark; u: number }) {
             />
           </g>
         )}
+        {ends.map((end) => (
+          <g
+            key={end.part}
+            data-ms={end.part}
+            data-key={i}
+            transform={'translate(' + end.x + ' ' + end.y + ') scale(' + u + ')'}
+            style={{ cursor: lat ? 'ew-resize' : 'ns-resize' }}
+          >
+            <title>
+              {degreeText(g)} {end.i ? '끝점' : '시작점'} {end.degrees}° · Shift 5° · Ctrl/⌘ 0.01°
+            </title>
+            <circle pointerEvents="all" fill="transparent" r={9} />
+            <circle r={4} fill="white" stroke="#0d99ff" strokeWidth={1.5} />
+            <path
+              transform={lat ? undefined : 'rotate(90)'}
+              d="M-9 -2L-11 0L-9 2M9 -2L11 0L9 2"
+              fill="none"
+              stroke="#087ddb"
+              strokeWidth={1.4}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </g>
+        ))}
       </g>
     )
   })

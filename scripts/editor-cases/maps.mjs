@@ -2184,6 +2184,38 @@ export default {
     assert.equal((await get()).coordinateGrid.lines[10].label, "(가)");
     await shot("coordinate-grid-on-paper");
   },
+  async mapGuideRange({page, shot, get, wait, drag, h}) {
+    await startMap(page, "세계 지도");
+    const host = studio(page);
+    await host.locator("summary").filter({hasText: "위경선·도곽 눈금"}).click();
+    await choose(page, "위선 추가");
+    await input(page, "일부 구간만 표시").check();
+    const start = host.locator('[data-ms="graticuleFrom"]');
+    const end = host.locator('[data-ms="graticuleTo"]');
+    const x = async (el) => (await el.boundingBox()).x;
+    const first = await x(start),
+      last = await x(end);
+    await page.keyboard.down("Shift");
+    await drag(start, 43, 5);
+    await page.keyboard.up("Shift");
+    await wait(180);
+    assert.ok((await x(start)) > first + 30);
+    assert.ok(Math.abs((await x(end)) - last) < 1);
+    await shot("map-guide-range");
+    await result(page);
+    const g = (await get()).graticules[0];
+    assert.equal(g.range[0] % 5, 0);
+    const name = Math.abs(g.degrees) + "°" + (g.degrees === 0 ? "" : g.degrees > 0 ? "N" : "S");
+    await drag(h(name + " 기준선 끝점"), -25, 9);
+    await wait(230);
+    const after = (await get()).graticules[0];
+    assert.equal(after.degrees, g.degrees);
+    assert.equal(after.range[0], g.range[0]);
+    assert.notEqual(after.range[1], g.range[1]);
+    await page.keyboard.press("Control+z");
+    await wait(180);
+    assert.deepEqual((await get()).graticules[0].range, g.range);
+  },
   async mapGuideAngle({page, shot, get, wait, drag, h}) {
     await startMap(page, "세계 지도");
     const st = studio(page);

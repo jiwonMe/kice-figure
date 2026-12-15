@@ -104,7 +104,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         { x: at.x + dx, y: at.y + dy },
         [id],
         shift,
-        alt || ((part === 'km' || part === 'graticule' || part === 'graticuleAngle') && precise),
+        alt || ((part === 'km' || part.startsWith('graticule')) && precise),
       )
       return next === m ? [] : [[base, next]]
     }
@@ -135,7 +135,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
     })
   }
   if (m.type === 'worldMap')
-    for (const { i, g, grip: at, label, text } of graticuleLayout(m)) {
+    for (const { i, g, grip: at, label, text,ends } of graticuleLayout(m)) {
       const lat = g.axis === 'lat'
       if (!coordinateGrid(m))
         grip(
@@ -162,6 +162,11 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         const knob=captionHandle(label,1/z,m)
         grip('graticuleAngle',String(i),knob,text+' 위경선 기호 회전',
           '회전 · Shift 15° · Ctrl/⌘ 0.1°',f(label.angle)+'°',{angle:label.angle,dx:knob.sign},'grab')
+      }
+      for (const end of ends) {
+        grip(end.part,String(i),end,
+          degreeText(g)+(end.i?' 기준선 끝점':' 기준선 시작점'),
+          '구간 조절 · Shift 5° · Ctrl/⌘ 0.01°',f(end.degrees)+'°',{ angle:lat?0:90 },lat?'ew-resize':'ns-resize')
       }
     }
   const windLegend = windKey(m.windStyle)

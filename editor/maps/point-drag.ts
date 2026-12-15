@@ -96,7 +96,7 @@ export function moveOnMap(
         p,
         g.ids,
         shift,
-        alt || ((t.part === 'graticule' || t.part === 'graticuleAngle') && free),
+        alt || (t.part.startsWith('graticule') && free),
       )
   if (map === start) g.contact = undefined
   return map
