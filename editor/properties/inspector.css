@@ -442,3 +442,48 @@
     transition: none;
   }
 }
+/* Keep solver-backed inputs in the math studio, including their validation
+   and branch pickers. Only the single-column design fields join into rows. */
+.ms-side .ms-scroll .km-section {
+  gap: 7px;
+  padding-inline: 12px;
+}
+.ms-side .ms-scroll .km-section > :is(.km-field, .km-toggle) {
+  min-width: 0;
+  height: 36px;
+  padding-inline: 9px;
+  flex: none;
+  color: rgb(255 255 255 / 76%);
+  font: 500 12.5px/1.45 var(--font);
+  background-color: rgb(255 255 255 / 5.5%);
+  border-radius: 8px;
+  &:hover {
+    background-color: rgb(255 255 255 / 9%);
+  }
+  &:has(+ :is(.km-field, .km-toggle)) {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  & + :is(.km-field, .km-toggle) {
+    margin-top: -7px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    box-shadow: inset 0 1px rgb(255 255 255 / 6%);
+  }
+}
+.ms-side .ms-scroll .km-section > .km-field .number-entry[role='spinbutton'] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding-right: 1px;
+}
+.right.dialkit-root .numeric-field:is(:hover, [data-scrub='true']) .number-progress::after {
+  content: '';
+  position: absolute;
+  inset: 22% -1px 22% auto;
+  width: 2px;
+  border-radius: 1px;
+  background: #ffffff8c;
+}
+.right.dialkit-root .numeric-field[data-scrub='true'] .number-progress::after {
+  background: #fff;
+}

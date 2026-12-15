@@ -3,36 +3,67 @@ import { PropertyGroup, useProperty } from './property-store'
 import { TextControl } from 'dialkit'
 import { AngleDial, StepButton, numberMode, type NumberMode } from './DialAccessories'
 import { numericExpression } from '../../src/workspace/numeric-expression'
-import './property.css'
 import { ChevronDown } from 'lucide-react'
-
+import './property.css'
 import './inspector.css'
-const PanelDials = createContext(false)
+
+// Limit Alt-click to the current level. Nested sections keep their own state.
+type SetExpanded = (open: boolean) => void
+const Sections = createContext<Set<SetExpanded> | undefined>(undefined)
+function SectionLevel({ children }: { children: ReactNode }) {
+  const [sections] = useState(() => new Set<SetExpanded>())
+  return <Sections.Provider value={sections}>{children}</Sections.Provider>
+}
 
 export function PropertyPanel({ className = '', children }: { className?: string; children: ReactNode }) {
   return (
-    <PanelDials.Provider value>
+    <SectionLevel>
       <aside
         className={['right dialkit-root dialkit-panel-controls', className].join(' ').trim()}
         data-mode="inline"
       >
         {children}
       </aside>
-    </PanelDials.Provider>
+    </SectionLevel>
   )
 }
 
 export function Section({ name, children, open = true }: { name: string; children: ReactNode; open?: boolean }) {
   const [expand, set] = useState(open)
+  const siblings = useContext(Sections)
+  useEffect(() => {
+    siblings?.add(set)
+    return () => {
+      siblings?.delete(set)
+    }
+  }, [siblings])
+
+  function toggle(next: boolean, all: boolean) {
+    if (all && siblings) siblings.forEach((change) => change(next))
+    else set(next)
+  }
   return (
     <section className="props">
-      <button onClick={() => set(!expand)} aria-expanded={expand}>
+      <button
+        type="button"
+        onClick={(e) => toggle(!expand, e.altKey)}
+        aria-expanded={expand}
+        data-ui-hint={siblings ? name + ' · 클릭해 접거나 펼치기 · Alt로 같은 단계 모두 변경' : undefined}
+        onKeyDown={(e) => {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+          e.preventDefault()
+          e.stopPropagation()
+          toggle(e.key === 'ArrowRight', e.altKey)
+        }}
+      >
         {name}
         <ChevronDown />
       </button>
       {expand && (
         <div className="fields">
-          <PropertyGroup.Provider value={name}>{children}</PropertyGroup.Provider>
+          <PropertyGroup.Provider value={name}>
+            {siblings ? <SectionLevel>{children}</SectionLevel> : children}
+          </PropertyGroup.Provider>
         </div>
       )}
     </section>
@@ -165,7 +196,7 @@ export function Numeric({
   }
   const parsed = draft === undefined ? undefined : numericExpression(draft)
   const invalid = draft !== undefined && parsed === undefined
-  const panel = useContext(PanelDials)
+  const panel = useContext(Sections)
   const mode = chip || !panel ? 'plain' : (dial ?? numberMode(name, bounds))
   const ratio = Math.max(0, Math.min(1, ((parsed ?? value) - lo) / (hi - lo || 1)))
   const accessories = { name, value, bounds, change }

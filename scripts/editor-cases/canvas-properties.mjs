@@ -78,6 +78,18 @@ export default {
     await drag(pad, 9, 10);
     assert((await label()).dy > 0 && (await label()).dx > 0);
     await shot("inspector-pad");
+    const section = (name) => panel.getByRole("button", {name, exact: true});
+    const dial = section("원판과 화살표");
+    const placement = section("문구 배치");
+    await dial.click({modifiers: ["Alt"]});
+    assert.equal(await placement.getAttribute("aria-expanded"), "false");
+    await dial.press("ArrowRight");
+    assert.equal(await dial.getAttribute("aria-expanded"), "true");
+    assert.equal(await placement.getAttribute("aria-expanded"), "false");
+    await dial.press("ArrowLeft");
+    await dial.click({modifiers: ["Alt"]});
+    assert.equal(await placement.getAttribute("aria-expanded"), "true");
+    assert.equal(Number(await input("원판 각도").inputValue()), 60);
   },
   async inspectorStepper({page, wait, shot}) {
     await page.getByRole("button", {name: "도형 도구", exact: true}).click();
