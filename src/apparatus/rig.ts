@@ -302,6 +302,16 @@ function drawGauge(p: DiagramPainter, f: ApparatusFrame, s: Extract<RigFrame, {k
   );
 }
 
+// The aperture goes behind the moving magnet. The winding is drawn in the
+// normal scene order, so a body entering the coil passes behind its front.
+export function drawCoilRim(p: DiagramPainter, f: ApparatusFrame) {
+  const r = f.rig;
+  if (r?.kind !== "solenoid" || !r.rim) return;
+  const {x, y, rx, ry} = r.rim, sw = f.unit.strokeWidth ?? p.strokeWidth;
+  p.path(ellipse({x, y}, rx, ry), sw, f.unit.fill ?? "#ededed");
+  p.path(ellipse({x, y}, rx * 0.78, ry * 0.67), sw * 0.75, "#999");
+}
+
 export function drawRig(p: DiagramPainter, f: ApparatusFrame, r: RigFrame, sw: number) {
   const {
     unit: u,
@@ -376,6 +386,25 @@ export function drawRig(p: DiagramPainter, f: ApparatusFrame, r: RigFrame, sw: n
       break;
     }
     case "solenoid": {
+      if (r.rim) {
+        const arc = (yy: number) => "Q" + [x, yy + 2 * r.depth, r.right, yy];
+        p.path("M" + [l, t] + arc(t) + "V" + y + "Q" + [x, y + 2 * r.depth, l, y] + "Z",
+          sw, fill ?? "#ededed");
+        // At print size a dense winding is shown schematically. The actual
+        // count is stored on the device and drives the calculated flux.
+        const n = Math.min(r.turns, 5 + Math.round(Math.sqrt(r.turns) * 0.85));
+        const rise = (u.coil?.reverse ? 1 : -1) * Math.min(h / (2 * n), h * 0.04);
+        for (let i = 0; i < n; i++) {
+          const v = t + h * (i + 0.5) / n;
+          p.path("M" + [l + w * 0.02, v - rise / 2] + "Q" + [x, v + 2 * r.depth, r.right - w * 0.02, v + rise / 2],
+            sw * 0.86, undefined, "black", "round");
+        }
+        for (const tip of [r.a, r.b]) {
+          p.line(tip.x, y + r.depth * 0.48, tip.x, tip.y, sw);
+          p.circle(tip.x, tip.y, sw * 1.65, sw * 0.8, "#555");
+        }
+        break;
+      }
       const width = u.strokeWidth ?? 2.17,
         back = fill ?? "#888";
       for (const front of [false, true]) {

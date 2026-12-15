@@ -38,6 +38,7 @@ import { legendForMap } from '../src/maps/map-key'
 import { MathProvider, useMathDialog } from './math/MathProvider'
 import { IllustrationProvider, useIllustrationDialog } from './illustration/IllustrationProvider'
 import { LabProvider, useLabDialog } from './physics/suspension/LabProvider'
+import { experimentFor } from '../src/integrated/catalog'
 import { MapProvider } from './maps/MapProvider'
 import { createObject, type Insert } from './objects'
 import { InsertDialog } from './assets/Insert'
@@ -76,7 +77,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     [preview, view] = useState(false)
   const [style, setStyle] = useState(defaults)
   const illustrations = useIllustrationDialog(state)
-  const lab = useLabDialog(state.drawing, state.doc.marks?.length ?? 0)
+  const lab = useLabDialog(state.drawing)
   const math = useMathDialog(state.drawing, state.id)
   const [arranging, arrange] = useState<GridSource>()
   const [searching, showSearch] = useState(false)
@@ -360,7 +361,9 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const insert: Insert = (kind, at, separate) => {
     if (!state) return
     showInsert(false)
+    const experiment = experimentFor(kind)
     if (kind === 'mathBlank') math.actions.start(at)
+    else if (experiment && !at) lab.actions.science(experiment)
     else if (kind === 'suspensionLab' && !at) lab.actions.start()
     else if (kind === 'bitmapPlate') illustrations.actions.start({ at })
     else if (kind === 'image') imageInput.current?.click()

@@ -5,6 +5,8 @@ import type { AssetMemory } from '../panel-memory'
 import { ElementShelf, ElementPreview } from './SavedElements'
 import { useElements, elementGroup, type PlaceSaved } from './saved-elements'
 import { devicePieces, glassPieces, pieceTitle, isPiece, isGlass, type Piece } from '../../src/apparatus/piece-compose'
+import {assetFor, course, definition, experimentIds, experimentFor, topic, type LabAsset} from '../../src/integrated/catalog'
+import {partIds, partKey, parts, type PartAsset} from '../../src/integrated/parts'
 import './asset-picker.css'
 import { sections, hasPreview, previewPath } from './asset-groups'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -106,6 +108,13 @@ const pieces = Object.fromEntries(
 ) as Record<Piece, [string, LucideIcon, string]>
 export const items: Record<Kind, [string, LucideIcon, string]> = {
   ...pieces,
+  ...Object.fromEntries(experimentIds.map(id => {
+    const {title, terms} = definition(id)
+    return [assetFor(id), [title, Beaker, ['실험실 시뮬레이션 통합과학', '통합과학' + course(id), topic(id), terms].join(' ')]]
+  })) as Record<LabAsset, [string, LucideIcon, string]>,
+  ...Object.fromEntries(partIds.map(id => [
+    partKey(id), [parts[id].name, Box, '통합과학 실험 기구 실험도구 부품 ' + id],
+  ])) as Record<PartAsset, [string, LucideIcon, string]>,
   ...Object.fromEntries(mathAssets.map(({key,code,title,summary,category}) => [
     key,[title,DraftingCompass,['수학 작도 예제',code,code.replace('-',''),category==='exam'?'기출 재현':'',summary].join(' ')]
   ])) as Record<MathAsset,[string,LucideIcon,string]>,
@@ -452,7 +461,8 @@ export function Assets({
           </SearchSelect>
         </label>
         <p>
-          {results.some((r) => r.kinds.some(isPiece)) && (group || query)
+          {group.startsWith('통합과학') ? '클릭하면 실험실이 열립니다. 드래그하면 기본 조건으로 넣습니다.'
+            : results.some((r) => r.kinds.some(isPiece)) && (group || query)
             ? '선택한 장치나 용기에 추가합니다. Alt를 누르면 새 레이어가 됩니다.'
             : '클릭해서 추가하거나 캔버스로 드래그하세요.'}
         </p>
@@ -500,7 +510,7 @@ export function Assets({
                       <button
                         key={k}
                         data-asset={k}
-                        data-ui-hint="" aria-description={k.startsWith('math.') ? name+' · '+k.slice(5) : name}
+                        data-ui-hint="" aria-description={experimentFor(k) ? name+' 실험실 열기' : k.startsWith('math.') ? name+' · '+k.slice(5) : name}
                         draggable={k !== 'image'}
                         onClick={(e) => insert(k, undefined, e.altKey)}
                         onDragStart={(e) => {

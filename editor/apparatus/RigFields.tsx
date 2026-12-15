@@ -155,8 +155,9 @@ export function RigFields({ frame: f, p, fields }: Props) {
       const t = [...p, 'coil']
       return (
         <>
-          {num([...t, 'turns'], '감은 수', r.turns, 1, 96, 1)}
-          {num([...t, 'depth'], '고리 깊이', r.depth, 0.1, u.width * 0.465)}
+          {toggle([...t, 'vertical'], '세로형 코일')}
+          {num([...t, 'turns'], '감은 수', r.turns, 1, 400, 1)}
+          {num([...t, 'depth'], '고리 깊이', r.depth, 0.1, Math.min(u.width * 0.465, r.rim ? u.height * 0.35 : Infinity))}
           {num([...t, 'startLead'], '왼쪽 단자 길이', r.startLead, 0, 500)}
           {num([...t, 'endLead'], '오른쪽 단자 길이', r.endLead, 0, 500)}
           {toggle([...t, 'reverse'], '감는 방향 반전')}

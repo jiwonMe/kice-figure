@@ -1,0 +1,139 @@
+{
+  "bulb": {
+    "sheet": "instruments-line.png",
+    "x": 1144,
+    "y": 56,
+    "w": 376,
+    "h": 411
+  },
+  "spectroscope": {
+    "sheet": "instruments-line.png",
+    "x": 1060,
+    "y": 578,
+    "w": 501,
+    "h": 308
+  },
+  "launcher": {
+    "sheet": "rigs-line.png",
+    "x": 605,
+    "y": 138,
+    "w": 338,
+    "h": 119
+  },
+  "streetlight": {
+    "sheet": "rigs-line.png",
+    "x": 1119,
+    "y": 543,
+    "w": 326,
+    "h": 446
+  },
+  "cloud": {
+    "sheet": "environment-line.png",
+    "x": 19,
+    "y": 91,
+    "w": 470,
+    "h": 338
+  },
+  "coast": {
+    "sheet": "environment-line.png",
+    "x": 503,
+    "y": 197,
+    "w": 522,
+    "h": 211
+  },
+  "bark": {
+    "sheet": "environment-line.png",
+    "x": 1072,
+    "y": 60,
+    "w": 420,
+    "h": 404
+  },
+  "sensor": {
+    "sheet": "environment-line.png",
+    "x": 55,
+    "y": 575,
+    "w": 399,
+    "h": 410
+  },
+  "crystals": {
+    "sheet": "environment-line.png",
+    "x": 512,
+    "y": 650,
+    "w": 485,
+    "h": 258
+  },
+  "supply": {
+    "sheet": "environment-line.png",
+    "x": 1044,
+    "y": 579,
+    "w": 461,
+    "h": 384
+  },
+  "lightMoth": {
+    "sheet": "specimens-line.png",
+    "x": 13,
+    "y": 127,
+    "w": 490,
+    "h": 272
+  },
+  "rabbit": {
+    "sheet": "specimens-line.png",
+    "x": 555,
+    "y": 58,
+    "w": 407,
+    "h": 381
+  },
+  "fox": {
+    "sheet": "specimens-line.png",
+    "x": 1041,
+    "y": 79,
+    "w": 485,
+    "h": 345
+  },
+  "darkMoth": {
+    "sheet": "specimens-line.png",
+    "x": 11,
+    "y": 645,
+    "w": 493,
+    "h": 272
+  },
+  "panel": {
+    "sheet": "specimens-line.png",
+    "x": 531,
+    "y": 594,
+    "w": 467,
+    "h": 398
+  },
+  "rotor": {
+    "sheet": "specimens-line.png",
+    "x": 1045,
+    "y": 539,
+    "w": 470,
+    "h": 423
+  },
+  "forest": {
+    "sheet": "habitats-line.png",
+    "x": 59,
+    "y": 366,
+    "w": 1657,
+    "h": 239
+  },
+  "street": {
+    "sheet": "habitats-line.png",
+    "x": 67,
+    "y": 688,
+    "w": 1638,
+    "h": 183
+  },
+  "mass": [
+    599,
+    715
+  ],
+  "scale": {
+    "sheet": "scale-line.png",
+    "x": 99,
+    "y": 38,
+    "w": 1322,
+    "h": 941
+  }
+}

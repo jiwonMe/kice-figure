@@ -70227,10 +70227,13 @@
                 "type": "object",
                 "additionalProperties": false,
                 "properties": {
+                  "vertical": {
+                    "type": "boolean"
+                  },
                   "turns": {
                     "type": "integer",
                     "minimum": 1,
-                    "maximum": 96
+                    "maximum": 400
                   },
                   "depth": {
                     "type": "number",

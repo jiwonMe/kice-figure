@@ -1,0 +1,5 @@
+{
+  "version": 1, "width": 1536, "height": 1024,
+  "labels": [{"id": "mass", "text": "질량", "x": 0.396, "y": 0.76, "font_size": 104, "search_radius": 0.085}],
+  "readout": {"latex": "0123456789.\\,\\mathrm{g}", "sample": "71.68 g"}
+}

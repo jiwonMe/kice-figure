@@ -88,6 +88,11 @@ function contour(p: VehiclePath, at: PartPlacement, group: string, i: number): D
   };
 }
 
+export function carPart(paths: VehiclePath[], at: PartPlacement, name: string): ContourDrawingMark {
+  return {type: "contourDrawing", name, x: at.x, y: at.y,
+    shapes: paths.map((p, i) => contour(p, {...at, x: 0, y: 0}, name, i))};
+}
+
 export function makeCar(cx: number, cy: number, unit = 1): ContourDrawingMark {
   const scale = 0.23 * unit;
   const wheel = (x: number, label: string) =>

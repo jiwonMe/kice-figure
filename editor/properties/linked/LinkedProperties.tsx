@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
-import { Unlink2 } from 'lucide-react'
+import { CarFront, FlaskConical, Unlink2 } from 'lucide-react'
+import { isLaboratory, isRoadLab, roadSettings } from '../../../src/integrated/linked'
+import { useLab } from '../../physics/suspension/LabProvider'
 import { markPath } from '../../../src/workspace/figure-path'
 import { customTool } from '../../../src/authoring/custom/compile'
 import { retune, detach, type LinkedGroup } from '../../../src/authoring/custom/object'
@@ -13,6 +15,7 @@ const create = factory({ width: 540, height: 300 })
 type Props = { mark: LinkedGroup; id: string; update: Update }
 
 export function LinkedProperties({ mark, id, update }: Props) {
+  const lab = useLab()
   const [problem, warn] = useState<{ mark: LinkedGroup; text: string }>()
   const result = useMemo(() => {
     try {
@@ -26,6 +29,12 @@ export function LinkedProperties({ mark, id, update }: Props) {
   return (
     <Section name="공통 속성">
       <div className="linked-fields">
+        {isRoadLab(mark) && (
+          <button className="lab-open" onClick={() => lab.edit(roadSettings(mark), path, mark)}><CarFront />노면 응답 실험실 열기</button>
+        )}
+        {isLaboratory(mark) && (
+          <button className="lab-open" onClick={() => lab.editScience(mark, path)}><FlaskConical />통합과학 실험실 열기</button>
+        )}
         {!!result.tool?.description && <p>{result.tool.description}</p>}
         {result.tool && (
           <ObjectFields

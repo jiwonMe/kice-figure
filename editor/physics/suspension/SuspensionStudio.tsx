@@ -1,21 +1,22 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Popover } from 'radix-ui'
 import {
-  CarFront, Check, ChevronDown, Download, FileImage, FileSpreadsheet, FileType, Frame, Info,
+  CarFront, Check, ChevronDown, Download, Eye, FileImage, FileSpreadsheet, FileType, Frame, Info,
   LocateFixed, Maximize2, Minimize2, Redo2, RotateCcw, Undo2, X,
 } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../../components/ui/dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../components/ui/dropdown-menu'
 import type { CommitResult } from '../../canvas/useDropPreview'
-import { duration, type SuspensionLabMark as Lab } from '../../../src/physics/suspension/types'
+import { duration } from '../../../src/physics/suspension/types'
+import { roadOutputs, type RoadDraft as Lab, type RoadLayout } from '../../../src/integrated/road'
 import { experiment, fixed, type Experiment } from '../../../src/physics/suspension/model'
-import { paperHeight, paperWidth } from '../../../src/physics/suspension/render'
 import { Conditions } from './Conditions'
 import { ResponseCharts } from './ResponseCharts'
 import { RoadPaper } from './VehicleScene'
 import { Transport } from './Transport'
 import { measurements } from './measurements'
-import { saveCSV, saveFigure } from './files'
+import { roadPrintPanel, saveCSV, saveFigure } from './files'
+import { Paper } from '../../integrated/Paper'
 import { useLabDraft } from './useLabDraft'
 import { usePlayback } from './usePlayback'
 import type { LabSession } from './LabProvider'
@@ -40,18 +41,22 @@ function ModelHelp() {
   )
 }
 
-const outputs = {both: '그림과 그래프', scene: '그림만', graphs: '그래프만'}
 function PrintChoice({m, change}: {m: Lab; change: (patch: Partial<Lab>) => void}) {
-  const output = m.output ?? 'both'
+  const output = m.layout ?? m.output ?? 'both'
+  const options: RoadLayout[] = m.layout ? Object.keys(roadOutputs) as RoadLayout[] : ['both', 'scene', 'graphs']
+  function set(key: RoadLayout) {
+    if (m.layout) change({layout: key})
+    else if (key === 'both' || key === 'scene' || key === 'graphs') change({output: key})
+  }
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="lab-output" aria-label="도판 구성" data-ui-hint="" aria-description={'도판 구성 · ' + outputs[output]}>
-        <Frame /><span>{outputs[output]}</span><ChevronDown />
+      <DropdownMenuTrigger className="lab-output" aria-label="도판 구성" data-ui-hint="" aria-description={'도판 구성 · ' + roadOutputs[output]}>
+        <Frame /><span>{roadOutputs[output]}</span><ChevronDown />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="lab-menu" align="end">
-        {(Object.keys(outputs) as (keyof typeof outputs)[]).map(key =>
-          <DropdownMenuItem key={key} onSelect={() => change({output: key})}>
-            {outputs[key]}{key === output && <Check className="ml-auto" />}
+        {options.map(key =>
+          <DropdownMenuItem key={key} onSelect={() => set(key)}>
+            {roadOutputs[key]}{key === output && <Check className="ml-auto" />}
           </DropdownMenuItem>,
         )}
       </DropdownMenuContent>
@@ -88,12 +93,14 @@ export default function SuspensionStudio({session, apply, close}: {
   const player = usePlayback(session.initial.time)
   const [full, expand] = useState(false)
   const [conditions, showConditions] = useState(true)
+  const [preview, setPreview] = useState(false)
+  const proof = useMemo(() => preview ? roadPrintPanel({...m, time: +fixed(player.time, 3)}, session.group) : undefined,
+    [preview, m, player.time, session.group])
   const [busy, saving] = useState(false)
   const [error, report] = useState('')
   const editing = !!session.path
   function snapshot() {
-    const offset = editing ? 0 : (paperHeight(session.initial) - paperHeight(m)) * m.width / (2 * paperWidth)
-    return {...m, y: m.y + offset, time: +fixed(player.time, 3)}
+    return {...m, time: +fixed(player.time, 3)}
   }
   async function save(kind: 'png' | 'svg' | 'csv' | 'insert') {
     if (busy) return
@@ -106,7 +113,7 @@ export default function SuspensionStudio({session, apply, close}: {
         if (await apply(figure) === false) throw Error('도판에 적용하지 못했습니다. 입력값을 확인해 주세요.')
         close()
       } else if (kind === 'csv') saveCSV(figure, result)
-      else await saveFigure(figure, kind)
+      else await saveFigure(figure, kind, session.group)
     } catch (reason) {
       report(reason instanceof Error ? reason.message : '실험 결과를 저장하지 못했습니다.')
     } finally {
@@ -125,6 +132,7 @@ export default function SuspensionStudio({session, apply, close}: {
       }
       return
     }
+    if (preview) return
     if (e.code === 'Space' && !target.closest('button')) {
       e.preventDefault()
       if (!e.repeat) player.toggle()
@@ -140,8 +148,9 @@ export default function SuspensionStudio({session, apply, close}: {
         onOpenAutoFocus={e => { e.preventDefault(); root.current?.focus() }}
         onInteractOutside={e => e.preventDefault()} onEscapeKeyDown={e => {
           if (e.isComposing || (e.target as Element).closest('input[type=text]')) e.preventDefault()
+          else if (preview) { e.preventDefault(); setPreview(false) }
         }} onKeyDown={key}>
-        <DialogDescription className="sr-only">차량과 노면 조건을 조절하고 주행 장면과 응답 그래프를 도판에 넣을 수 있습니다.</DialogDescription>
+        <DialogDescription className="sr-only">차량과 노면 조건을 조절하고 주행 장면과 응답 그래프, 결과표를 도판에 넣을 수 있습니다.</DialogDescription>
         <header className="lab-header">
           <DialogTitle><CarFront />노면 응답 실험실</DialogTitle>
           <ModelHelp />
@@ -151,6 +160,9 @@ export default function SuspensionStudio({session, apply, close}: {
           </div>
           <div className="lab-spacer" />
           <PrintChoice m={m} change={change} />
+          {m.layout && <button className="lab-preview-toggle" aria-label="도판 미리보기" aria-pressed={preview}
+            data-ui-hint={preview ? '실험으로 돌아가기 (Esc)' : '도판 미리보기'}
+            onClick={() => { player.seek(player.time); setPreview(!preview) }}><Eye /></button>}
           <DropdownMenu>
             <DropdownMenuTrigger aria-label="실험 결과 내보내기" data-ui-hint="" disabled={busy}><Download /></DropdownMenuTrigger>
             <DropdownMenuContent className="lab-menu" align="end">
@@ -168,7 +180,16 @@ export default function SuspensionStudio({session, apply, close}: {
           </button>
           <button data-ui-hint="" aria-description="닫기 (Esc)" aria-label="실험실 닫기" disabled={busy} onClick={close}><X /></button>
         </header>
-        <div className="lab-board" data-conditions={conditions}>
+        <div className="lab-board" data-conditions={conditions} data-preview={preview}>
+          {proof && <div className="lab-proof">
+            <div className="lab-proof-bar">
+              <span>{roadOutputs[m.layout!]}</span>
+              <button onClick={() => setPreview(false)}>실험으로 돌아가기</button>
+            </div>
+            <div className="lab-proof-scroll">
+              <Paper panel={proof} title="노면 응답 인쇄 도판" />
+            </div>
+          </div>}
           <div className="lab-monitor">
             <RoadPaper m={m} time={player.time} result={result.current} change={change} focus={field => {
               showConditions(true)

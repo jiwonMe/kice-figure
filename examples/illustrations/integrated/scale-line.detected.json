@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "input_image": "scale-line.png",
+  "width": 1536,
+  "height": 1024,
+  "labels": [
+    {
+      "id": "mass",
+      "x": 0.396,
+      "y": 0.76,
+      "text": "질량",
+      "font_size": 104,
+      "anchor": "middle",
+      "cleanup": "white",
+      "halo": 0,
+      "center_px": [
+        599,
+        715
+      ],
+      "marker_bbox_px": [
+        592,
+        708,
+        607,
+        723
+      ],
+      "cleanup_bbox_px": [
+        589,
+        705,
+        610,
+        726
+      ],
+      "area": 223
+    }
+  ]
+}

@@ -69,7 +69,7 @@ export interface RigOptions {
   corner?: number;
   scale?: ScaleOptions;
   /** Projected winding, with straight leads measured down from the central axis. */
-  coil?: {turns?: number; depth?: number; startLead?: number; endLead?: number; reverse?: boolean};
+  coil?: {turns?: number; depth?: number; startLead?: number; endLead?: number; reverse?: boolean; vertical?: boolean};
   /** A stand is located at the middle of its foot. Width is the length of the horizontal arm. */
   stand?: {
     reach?: number;

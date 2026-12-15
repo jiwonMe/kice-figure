@@ -1,7 +1,6 @@
 import { useCallback, useState } from 'react'
-import type { SuspensionLabMark as Lab } from '../../../src/physics/suspension/types'
 
-type Draft = {
+type Draft<Lab> = {
   past: Lab[]
   current: Lab
   future: Lab[]
@@ -10,8 +9,8 @@ type Draft = {
 }
 
 // One drag is one undo step. Playing, seeking and zooming are view actions.
-export function useLabDraft(initial: Lab) {
-  const [draft, set] = useState<Draft>({past: [], current: initial, future: []})
+export function useLabDraft<Lab extends object>(initial: Lab) {
+  const [draft, set] = useState<Draft<Lab>>({past: [], current: initial, future: []})
   const change = useCallback((patch: Partial<Lab>, merge?: string) => {
     const at = performance.now()
     set(d => {

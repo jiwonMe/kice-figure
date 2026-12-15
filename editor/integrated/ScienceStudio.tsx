@@ -1,0 +1,200 @@
+import {useCallback, useMemo, useRef, useState, type KeyboardEvent} from 'react'
+import {
+  Check, ChevronDown, Download, FileImage, FileSpreadsheet, FileType, FlaskConical, Frame, Maximize2,
+  Minimize2, PanelLeft, Redo2, SlidersHorizontal, Undo2, X, ZoomIn, ZoomOut,
+} from 'lucide-react'
+import {Dialog, DialogContent, DialogDescription, DialogTitle} from '../components/ui/dialog'
+import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger} from '../components/ui/dropdown-menu'
+import type {CommitResult} from '../canvas/useDropPreview'
+import {download} from '../model'
+import {type ScienceSession} from '../physics/suspension/LabProvider'
+import {useLabDraft} from '../physics/suspension/useLabDraft'
+import {usePlayback} from '../physics/suspension/usePlayback'
+import {saveDrawing} from '../physics/suspension/files'
+import {duration} from '../../src/physics/suspension/types'
+import {course, definition, initialLab, outputs, topic, type ExperimentId, type LabState} from '../../src/integrated/catalog'
+import {atFraction, fractionAt, positionAt, simulate, toCsv} from '../../src/integrated/model'
+import {laboratoryPanel} from '../../src/integrated/assembly'
+import {updateLaboratory} from '../../src/integrated/linked'
+import {Navigator, Conditions} from './Conditions'
+import {Notebook, Transport} from './Notebook'
+import {Apparatus, drawPanel, type Tune} from './Paper'
+import '../physics/suspension/studio.css'
+import './studio.css'
+
+type Props = {session: ScienceSession; apply: (state: LabState) => CommitResult; close: () => void}
+
+export default function ScienceStudio(props: Props) {
+  const {initial} = props.session
+  const store = useRef(new Map<ExperimentId, LabState>())
+  const [active, set] = useState(initial)
+  const [full, expand] = useState(false)
+  return <Experiment key={active.experiment} {...props} initial={active} full={full} expand={expand}
+    switchTo={(state, next) => {
+      if (next === state.experiment) return
+      store.current.set(state.experiment, state)
+      set(store.current.get(next) ?? initialLab(next))
+    }} />
+}
+
+function Experiment({session, initial, apply, close, full, expand, switchTo}: Props & {
+  initial: LabState; full: boolean; expand: (next: boolean) => void
+  switchTo: (state: LabState, next: ExperimentId) => void
+}) {
+  const {existing} = session
+  const root = useRef<HTMLDivElement>(null)
+  const {m, change, undo, redo, canUndo, canRedo} = useLabDraft(initial)
+  const {experiment: id, settings, baseline, output} = m
+  const {title, axis, question} = definition(id)
+  const run = useMemo(() => simulate(id, settings), [id, settings])
+  const refRun = useMemo(() => baseline && simulate(id, baseline), [id, baseline])
+  const player = usePlayback(fractionAt(id, initial.position) * duration)
+  const position = atFraction(id, player.time / duration)
+  const state = useMemo(() => ({...m, position}), [m, position])
+  const [busy, saveBusy] = useState(false)
+  const [error, report] = useState('')
+  const [list, showList] = useState(false)
+  const [conditions, showConditions] = useState(false)
+  const [zoom, magnify] = useState(false)
+
+  function seek(value: number) {
+    player.seek(fractionAt(id, positionAt(id, value)) * duration)
+  }
+  const tune: Tune = (key, value, gesture) => {
+    if (value !== settings[key]) change({settings: {...settings, [key]: value}}, gesture)
+  }
+  function focus(key: string) {
+    showConditions(window.matchMedia('(max-width: 890px)').matches)
+    requestAnimationFrame(() => {
+      const input = root.current?.querySelector<HTMLInputElement>('[data-field="' + key + '"] input')
+      input?.focus({preventScroll: true})
+      input?.scrollIntoView({block: 'nearest'})
+    })
+  }
+  const preview = useCallback((state: LabState) => {
+    const panel = laboratoryPanel(state)
+    if (!existing) return panel
+    // Use the actual merge for print previews and downloads, including any
+    // direct edits already made on child layers in the editor.
+    const group = updateLaboratory(existing.mark, state)
+    const scale = group.parameters.scale
+    return {width: Math.ceil(panel.width * scale), height: Math.ceil(panel.height * scale), marks: group.marks}
+  }, [existing])
+
+  async function save(kind: 'insert' | 'csv' | 'png' | 'svg') {
+    if (busy) return
+    report('')
+    saveBusy(true)
+    try {
+      player.seek(player.time)
+      if (kind === 'insert') {
+        if (await apply(state) === false) throw Error('도판에 적용할 수 없습니다. 조건을 확인해 주세요.')
+        close()
+      } else if (kind === 'csv') {
+        download(title + '.csv', toCsv(id, settings, baseline), 'text/csv;charset=utf-8')
+      } else {
+        await saveDrawing(title, await drawPanel(preview(state)), kind)
+      }
+    } catch (e) {
+      report(e instanceof Error ? e.message : '실험 결과를 저장하지 못했습니다.')
+    } finally { saveBusy(false) }
+  }
+
+  function key(e: KeyboardEvent<HTMLDivElement>) {
+    const el = e.target as Element
+    if (e.defaultPrevented || e.nativeEvent.isComposing || !root.current?.contains(el) || el.closest('input, textarea')) return
+    if (e.ctrlKey || e.metaKey) {
+      if (e.code === 'KeyZ' || e.code === 'KeyY') {
+        e.preventDefault()
+        if (e.shiftKey || e.code === 'KeyY') redo()
+        else undo()
+      }
+    } else if (e.code === 'Space' && !el.closest('button')) {
+      e.preventDefault()
+      if (!e.repeat) player.toggle()
+    } else if (['Home','End','ArrowLeft','ArrowRight'].includes(e.key) && !el.closest('[role=slider]')) {
+      e.preventDefault()
+      const step = (axis.to - axis.from) / axis.intervals * (e.shiftKey ? 10 : 1)
+      seek(e.key === 'Home' ? axis.from : e.key === 'End' ? axis.to : position + (e.key === 'ArrowLeft' ? -step : step))
+    }
+  }
+  const sidebar = existing ? 'editing' : list ? 'shown' : 'auto'
+  return <Dialog open onOpenChange={open => { if (!open && !busy) close() }}>
+    <DialogContent ref={root} className="lab-studio science-studio" data-full={full} data-sidebar={sidebar}
+      data-conditions={conditions} showCloseButton={false} tabIndex={-1}
+      onOpenAutoFocus={e => { e.preventDefault(); root.current?.focus() }}
+      onInteractOutside={e => e.preventDefault()} onKeyDown={key}
+      onEscapeKeyDown={e => {
+        if (e.isComposing || (e.target as Element).closest('input')) e.preventDefault()
+        else if (list || conditions) {
+          e.preventDefault()
+          showList(false)
+          showConditions(false)
+        }
+      }}>
+      <DialogDescription className="sr-only">실험 도구를 끌거나 조건을 바꾸고 측정값과 그래프, 표를 도판에 넣을 수 있습니다.</DialogDescription>
+      <header className="lab-header">
+        {!existing && <button className="science-open-list" aria-label="실험 목록" aria-expanded={list}
+          onClick={() => {showList(!list); showConditions(false)}}><PanelLeft /></button>}
+        <DialogTitle><FlaskConical />통합과학 실험실</DialogTitle>
+        <div className="lab-history">
+          <button aria-label="실험 실행 취소" disabled={!canUndo} onClick={undo} data-ui-hint="실행 취소 (⌘ Z)"><Undo2 /></button>
+          <button aria-label="실험 다시 실행" disabled={!canRedo} onClick={redo} data-ui-hint="다시 실행 (⇧ ⌘ Z)"><Redo2 /></button>
+        </div>
+        <div className="lab-spacer" />
+        <DropdownMenu>
+          <DropdownMenuTrigger className="lab-output" aria-label="도판 구성" data-ui-hint={'도판 구성 · ' + outputs[output]}>
+            <Frame /><span>{outputs[output]}</span><ChevronDown />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="lab-menu">
+            {(Object.keys(outputs) as LabState['output'][]).map(k =>
+              <DropdownMenuItem key={k} onSelect={() => change({output: k})}>
+                {outputs[k]}{output === k && <Check className="ml-auto" />}
+              </DropdownMenuItem>)}
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <DropdownMenu>
+          <DropdownMenuTrigger disabled={busy} aria-label="실험 결과 내보내기" data-ui-hint="결과 내보내기"><Download /></DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="lab-menu">
+            <DropdownMenuItem onSelect={() => void save('png')}><FileImage />도판 PNG</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => void save('svg')}><FileType />도판 SVG</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => void save('csv')}><FileSpreadsheet />전체 측정값 CSV</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <button className="lab-expand" aria-label={full ? '창 크기 복원' : '창 최대화'} onClick={() => expand(!full)}>
+          {full ? <Minimize2 /> : <Maximize2 />}</button>
+        <button className="lab-primary" disabled={busy} onClick={() => void save('insert')}>
+          <Check /><span>도판에 </span>{existing ? '적용' : '넣기'}
+        </button>
+        <button aria-label="실험실 닫기" data-ui-hint="닫기 (Esc)" disabled={busy} onClick={close}><X /></button>
+      </header>
+      <div className="science-bench">
+        {!existing && <Navigator id={id} choose={next => {showList(false); switchTo(state, next)}} />}
+        <div className="science-work">
+          <div className="science-intro">
+            <div><span>통합과학 {course(id)}</span><span>{topic(id)}</span></div>
+            <h3>{title}
+              <button className="science-zoom" aria-label={zoom ? '장치 전체 보기' : '장치 확대'} aria-pressed={zoom}
+                data-ui-hint={zoom ? '장치 전체 보기' : '장치 확대'} onClick={() => magnify(!zoom)}>
+                {zoom ? <ZoomOut /> : <ZoomIn />}
+              </button>
+            </h3>
+            <p>{question}</p>
+            <button aria-label="실험 조건 열기" className="science-open-controls" aria-expanded={conditions}
+              onClick={() => {showConditions(!conditions); showList(false)}}><SlidersHorizontal />조건</button>
+          </div>
+          <div className="science-scroll" data-zoom={zoom} tabIndex={zoom ? 0 : undefined}
+            aria-label={zoom ? '확대한 실험 장치' : undefined}>
+            <Apparatus state={state} run={run} seek={seek} tune={tune} focus={focus} />
+          </div>
+          <Transport id={id} run={run} player={player} position={position} seek={seek} />
+          <Notebook state={state} run={run} baseline={refRun} change={change} seek={seek} preview={preview} />
+        </div>
+        {(list || conditions) && <button className="science-shade" aria-label="패널 닫기"
+          onClick={() => {showList(false); showConditions(false)}} />}
+        <Conditions lab={m} change={change} tune={tune} />
+      </div>
+      {error && <div role="alert" className="lab-error">{error}<button aria-label="오류 닫기" onClick={() => report('')}><X /></button></div>}
+    </DialogContent>
+  </Dialog>
+}

@@ -1,6 +1,9 @@
 import {pairGrid} from '../src/charts/table/pair-edit'
 import {choiceGrid} from '../src/charts/choices/edit'
 import { linkedObject } from '../src/authoring/custom/object'
+import { experimentFor, initialLab, type LabAsset } from '../src/integrated/catalog'
+import { laboratoryObject, roadObject } from '../src/integrated/linked'
+import { partFor, makePart, type PartAsset } from '../src/integrated/parts'
 import { linkedPresets, isLinkedPreset, type LinkedPreset } from '../src/authoring/custom/examples'
 import {probabilityTable} from '../src/probability/distribution'
 import {isSectionPreset,makeSection,type SectionPreset} from '../src/math/sections/presets'
@@ -57,7 +60,7 @@ import {makeChromosomeSet} from '../src/biology/chromosome-edit'
 import {makeLocus,makeSarcomere,makeClade} from '../src/biology/living-edit'
 import {makeNerveDiagram} from '../src/biology/nerve-edit'
 import {makePendulum} from '../src/physics/mechanics/pendulum-edit'
-import {makeLab} from '../src/physics/suspension/types'
+import {initialRoad} from '../src/integrated/road'
 import {makeCar} from '../src/physics/suspension/vehicle'
 import {makeRailCircuit} from '../src/physics/electricity/rail-edit'
 import {makeDeviationPlot} from '../src/charts/signal-crossing'
@@ -74,6 +77,8 @@ import type { FigureMark, FigureGroupMark } from '../src/types'
 import { primitive, round, type PrimitiveTool } from './model'
 
 export type ObjectKind =
+  | LabAsset
+  | PartAsset
   | MathPreset
   | MathAsset
   | SectionPreset
@@ -263,6 +268,10 @@ export function createObject(
   if(isMathAsset(kind))return placeMathAsset(kind,cx,cy,unit)
   if(isMathPreset(kind))return mathMark(mathPresets[kind].dsl,cx,cy,unit)
   if(isPiece(kind))return makePiece(kind,cx,cy,unit)
+  const experiment = experimentFor(kind)
+  if (experiment) return laboratoryObject(initialLab(experiment), at, page)
+  const component = partFor(kind)
+  if (component) return makePart(component, cx, cy, unit)
   if (isLinkedPreset(kind)) return linkedObject(linkedPresets[kind], { x: cx, y: cy }, page).mark
   switch (kind) {
     case 'energyLevels':
@@ -445,7 +454,7 @@ export function createObject(
     case 'railCircuit':
       return makeRailCircuit(cx,cy,unit)
     case 'suspensionLab':
-      return makeLab(cx,cy,unit)
+      return roadObject(initialRoad(), at, page)
     case 'examCar':
       return makeCar(cx,cy,unit)
     case 'pendulum':
@@ -736,4 +745,5 @@ export function createObject(
     case 'rule':
       return primitive(kind, cx - size(62), cy, size(124), 0)
   }
+  throw Error('등록되지 않은 실험 요소입니다.')
 }

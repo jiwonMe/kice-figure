@@ -73,6 +73,8 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
     ),
   ],
   particleScene: [22, 1.25, lengths(guides + " signWidth centerDot dot skew length amplitude startGap endGap spacing")],
+  manometer: [22, 1.03, lengths(guides + " span bore drop membrane level tickStep offset neck neckWidth")],
+  spectrum: [26, 1, lengths("lineWidth")],
   glassware: [
     22,
     1.26,
@@ -179,6 +181,7 @@ function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
         else for (const item of value) if (item && typeof item === "object") visit(item, branch || key);
       } else if (value && typeof value === "object") visit(value, branch || key);
       else if (num(value)) {
+        if (m.type === "manometer" && branch === "flasks" && key === "level") continue;
         if ((m.type === "motionTrack" || m.type === "opticalBench") && branch === "annotations" && key === "at") continue;
         if (data && (key === "x" || key === "y")) continue;
         if (m.type === "signalPlot" && branch === "guides" && ["baseline", "extension", "lead"].includes(key))

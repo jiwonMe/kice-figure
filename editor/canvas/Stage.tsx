@@ -1,6 +1,9 @@
 import { useIllustrations, asPlate } from '../illustration/IllustrationProvider'
 import { useLab } from '../physics/suspension/LabProvider'
 import { CanvasLab } from '../physics/suspension/CanvasLab'
+import { isLaboratory, isRoadLab, roadSettings } from '../../src/integrated/linked'
+import { CanvasExperiment } from '../integrated/CanvasExperiment'
+import { roadSceneName } from '../../src/integrated/road'
 import type { SuspensionLabMark } from '../../src/physics/suspension/types'
 import { draggingElement, elementMime, type ElementInfo } from '../assets/saved-elements'
 import { ElementPreview } from '../assets/SavedElements'
@@ -541,6 +544,18 @@ export function Stage({
       }
     }
     const raw = underPointer(svg, e.clientX, e.clientY)[0]
+    if (raw && id && !bulk && !t.owner(id)) {
+      const group = node(doc, id)
+      if (isRoadLab(group)) {
+        const i = group.marks.findIndex(part => part.type === 'group' && part.name === roadSceneName)
+        const scene = id + '.' + i
+        if (raw === scene || raw.startsWith(scene + '.')) {
+          e.preventDefault()
+          lab.edit(roadSettings(group), markPath(id), group)
+          return
+        }
+      }
+    }
     if (raw && raw === id && !bulk && !t.owner(id)) {
       const mark = node(doc, id)
       if (mark.type === 'suspensionLab') {
@@ -1720,6 +1735,9 @@ export function Stage({
           z={z} pan={pan} view={viewport} page={drawing} update={batchUpdate}>
           {table.type === 'suspensionLab' && !lab.open && !focusPart && !t.framing &&
             <CanvasLab key={id + ':' + table.time} m={table as SuspensionLabMark} svg={svg} id={id} />}
+          {(isLaboratory(table) || isRoadLab(table)) && !lab.open && !focusPart && !t.framing &&
+            <CanvasExperiment key={id + ':' + (table.parameters.spec.state.position ?? table.parameters.spec.state.time)}
+              group={table} svg={svg} id={id} update={update} />}
           {editableMath && (
             <button className="math-edit-button" type="button" aria-label="수학 작도 편집" data-ui-hint=""
               onClick={() => math.edit(table as MathDiagramMark, markPath(id), math.selected[0])}>

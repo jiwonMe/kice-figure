@@ -108,7 +108,8 @@ const magnet = object({
   relief: flag,
 });
 const coil = object({
-  turns: {...count, maximum: 96},
+  vertical: flag,
+  turns: {...count, maximum: 400},
   depth: positive,
   startLead: nonnegative,
   endLead: nonnegative,

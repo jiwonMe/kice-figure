@@ -1,5 +1,5 @@
 import type {LinearGradient} from "vega";
-import {drawRig, drawSuspension} from "./rig.js";
+import {drawCoilRim, drawRig, drawSuspension} from "./rig.js";
 import {apparatusLabelY} from "./rig-geometry.js";
 import {DiagramPainter} from "../graphics/diagram.js";
 import {offsetLabel} from "../graphics/diagram-label.js";
@@ -266,6 +266,7 @@ export function apparatusScene(m: ApparatusSceneMark) {
         drawSupport(p, f, sw);
     }
   }
+  for (const f of units) if (f.unit.coil?.vertical) drawCoilRim(p, f);
   for (const f of units) if (!f.unit.foreground) draw(f);
   for (const f of units) if (f.suspension) drawSuspension(p, f, fs);
   for (const {cable: c, d} of cables) p.path(d, c.strokeWidth ?? p.strokeWidth, undefined, "black", "round", c.dash);

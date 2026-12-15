@@ -1,5 +1,6 @@
 import { useIllustrations, asPlate } from '../illustration/IllustrationProvider'
-import { CarFront, ImageUp } from 'lucide-react'
+import { CarFront, FlaskConical, ImageUp } from 'lucide-react'
+import { isLaboratory, isRoadLab, roadSettings } from '../../src/integrated/linked'
 import { useLab } from '../physics/suspension/LabProvider'
 import type { SuspensionLabMark } from '../../src/physics/suspension/types'
 import { PlotLinkMenu } from '../charts/PlotLinks'
@@ -187,8 +188,20 @@ export function SelectionMenu({
                   ? name(doc, id)
                   : '아트보드'}
         </DropdownMenuLabel>
-        {id && ids.length === 1 && !site.locked && node(doc, id).type === 'suspensionLab' && (
-          <DropdownMenuItem onSelect={() => lab.edit(node(doc, id) as SuspensionLabMark, markPath(id))}>
+        {id && ids.length === 1 && !site.locked && isLaboratory(node(doc, id)) && (
+          <DropdownMenuItem onSelect={() => {
+            const mark = node(doc, id)
+            if (isLaboratory(mark)) lab.editScience(mark, markPath(id))
+          }}>
+            <FlaskConical /> 통합과학 실험실 열기
+          </DropdownMenuItem>
+        )}
+        {id && ids.length === 1 && !site.locked && (isRoadLab(node(doc, id)) || node(doc, id).type === 'suspensionLab') && (
+          <DropdownMenuItem onSelect={() => {
+            const mark = node(doc, id)
+            if (isRoadLab(mark)) lab.edit(roadSettings(mark), markPath(id), mark)
+            else lab.edit(mark as SuspensionLabMark, markPath(id))
+          }}>
             <CarFront /> 노면 응답 실험실 열기
           </DropdownMenuItem>
         )}

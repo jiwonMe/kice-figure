@@ -6,6 +6,8 @@ import { observationInput } from '../../../src/authoring/custom/observations'
 import { directState as ref } from '../../../src/authoring/custom/binding'
 import { customTool } from '../../../src/authoring/custom/compile'
 import { retune, type LinkedGroup } from '../../../src/authoring/custom/object'
+import { isLaboratory, isRoadLab } from '../../../src/integrated/linked'
+import { definition, experimentFor } from '../../../src/integrated/catalog'
 import { object } from '../../../src/authoring/fields'
 import { swingPoint } from '../../../src/physics/mechanics/pendulum-geometry'
 import { factory } from '../../ai/sources'
@@ -73,6 +75,21 @@ export function sharedHandles(m: LinkedGroup, path: Path, ox: number, oy: number
       nudge: (dx, dy) => edit(current + (dx - dy) * step),
       ...(cycle && { click: () => edit(current + 1) }),
     })
+  }
+
+  if (isLaboratory(m) || isRoadLab(m)) {
+    const experiment = experimentFor(spec.elements.assembly.type)
+    const key = experiment ? 'position' : 'time'
+    const current = Number(state[key])
+    const axis = experiment ? definition(experiment).axis : { label: '시간', unit: 's' }
+    for (const plot of m.marks) {
+      if (plot.type !== 'signalPlot' || !plot.xAxis.ticks?.some(t => t.reading?.series === 'current')) continue
+      const x = plot.x + current * plot.xAxis.unit
+      const y = plot.y - (plot.yAxis.min ?? 0) * plot.yAxis.unit
+      grip(key, plot.name + ' 측정 지점', x, y, { part: 'point', horizontal: true },
+        '좌우로 끌어 ' + axis.label + ' 조절', dx => current + dx / plot.xAxis.unit, ' ' + axis.unit)
+    }
+    return handles
   }
 
   const disk = m.marks.find((q) => q.type === 'radialDiagram')

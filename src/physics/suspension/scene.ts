@@ -4,6 +4,7 @@ import type {RoadInput} from "./types.js";
 import {frontAxle, rearAxle, shell, tire, tireRadius, type PartPlacement, type VehiclePath} from "./vehicle.js";
 
 export interface Stroke {
+  part: "노면" | "차속" | "확대선" | "차체 모형" | "용수철" | "감쇠기" | "받침대";
   d: string;
   pen: number;
   fill?: string;
@@ -56,8 +57,8 @@ export function scene(m: RoadInput, result: Series, time: number) {
   };
   const parts = [wheel(rear), wheel(front), chassis];
   const lines: Stroke[] = [];
-  const path = (d: string, pen = 1.6, fill?: string, stroke?: string, dash?: number[]) =>
-    lines.push({d, pen, fill, stroke, dash});
+  const path = (part: Stroke["part"], d: string, pen = 1.6, fill?: string, stroke?: string, dash?: number[]) =>
+    lines.push({part, d, pen, fill, stroke, dash});
   let surface = "", hatches = "";
   for (let x = 0; x <= sceneWidth; x += 2) surface += (x ? "L" : "M") + x + "," + +y(x).toFixed(2);
   const offset = distance * meters % 16;
@@ -65,11 +66,11 @@ export function scene(m: RoadInput, result: Series, time: number) {
     if (x < 7) continue;
     hatches += "M" + [+x.toFixed(2), +y(x).toFixed(2)] + "l-7 9";
   }
-  path(hatches, 1.1, undefined, "#777");
-  path(surface, 1.9);
+  path("노면", hatches, 1.1, undefined, "#777");
+  path("노면", surface, 1.9);
   if (m.speed > 0) {
-    path("M456 96H547", 2);
-    path("M558 96L541 90L545 96L541 102Z", 0, "black");
+    path("차속", "M456 96H547", 2);
+    path("차속", "M558 96L541 90L545 96L541 102Z", 0, "black");
   }
 
   // The leader is attached to the hub. The spring and the telescoping
@@ -77,13 +78,13 @@ export function scene(m: RoadInput, result: Series, time: number) {
   const hub = parts[1].at.y;
   const mag = Math.min(0.73, 32 / (result.travel + m.heightMm));
   const top = 57 - mag * body, bottom = 148 - mag * road;
-  path(ellipse({x: front, y: hub - 11}, 37, 37), 1.2, undefined, "#555", [6, 5]);
-  path("M" + [front + 37, hub - 11] + "L" + [596, bottom + 4] + "H675", 1.2, undefined, "#555", [6, 5]);
-  path("M683 " + (top - 24) + "h132v24H683Z", 1.8, "#e4e4e4");
-  path(coil(715, top, bottom), 2);
-  path("M783 " + top + "V" + (bottom - 27) + "m-13 0h26", 2.5);
-  path("M766 " + (bottom - 45) + "v34h34v-34M783 " + (bottom - 11) + "v11", 2);
-  path("M675 " + bottom + "h148v7H675Z", 1.6, "#ccc");
+  path("확대선", ellipse({x: front, y: hub - 11}, 37, 37), 1.2, undefined, "#555", [6, 5]);
+  path("확대선", "M" + [front + 37, hub - 11] + "L" + [596, bottom + 4] + "H675", 1.2, undefined, "#555", [6, 5]);
+  path("차체 모형", "M683 " + (top - 24) + "h132v24H683Z", 1.8, "#e4e4e4");
+  path("용수철", coil(715, top, bottom), 2);
+  path("감쇠기", "M783 " + top + "V" + (bottom - 27) + "m-13 0h26", 2.5);
+  path("감쇠기", "M766 " + (bottom - 45) + "v34h34v-34M783 " + (bottom - 11) + "v11", 2);
+  path("받침대", "M675 " + bottom + "h148v7H675Z", 1.6, "#ccc");
   const labels: Label[] = [
     {x: 506, y: 73, text: +fixed(m.speed) + " km/h", size: 18},
     {x: 749, y: top - 13, text: "차체", size: 16},

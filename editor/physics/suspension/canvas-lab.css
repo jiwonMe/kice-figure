@@ -1,4 +1,6 @@
 .lab-quick { display: flex; flex: none; gap: 2px; }
+.drawing:has([data-experiment-frame]) ~ .gizmo [data-gizmo="sharedGrip"] { visibility: hidden; }
+.lab-quick-error { align-self: center; overflow: hidden; text-overflow: ellipsis; max-width: 160px; color: #ffad99; white-space: nowrap; }
 .canvas-properties .lab-quick button { width: auto; gap: 6px; padding: 0 8px; white-space: nowrap; }
 .canvas-properties .lab-quick button:last-child { color: #8bd0ff; background: #164363; }
 .canvas-properties .lab-quick button:last-child:hover { background: #1e5377; }

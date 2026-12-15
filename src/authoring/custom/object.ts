@@ -32,6 +32,21 @@ function group(panel: Panel, s: number): FigureGroupMark {
     box = {...origin, w: panel.width, h: panel.height};
   return placeInFrame(mark, box, {...origin, w: box.w * s, h: box.h * s}, origin);
 }
+
+/** Prepare the same three-way merge as redrawGroup once for transient
+ * animation. A stable prefix may stay mounted in the document below it. */
+export function previewLayers(current: LinkedGroup, original: Panel) {
+  const {scale} = current.parameters;
+  const base = group(original, scale).marks!;
+  return (next: Panel, retain = 0) => {
+    const skip = retain && base.slice(0, retain).every((m, i) =>
+      m.name === current.marks[i]?.name && m.type === current.marks[i]?.type &&
+      m.name === next.marks[i]?.name && m.type === next.marks[i]?.type) ? retain : 0;
+    const visible = group({...next, marks: next.marks.slice(skip)}, scale).marks!;
+    const marks = preserveEdits(base.slice(skip), current.marks.slice(skip), visible) as FigureMark[];
+    return {skip, marks, width: Math.ceil(next.width * scale), height: Math.ceil(next.height * scale)};
+  };
+}
 function check(mark: LinkedGroup) {
   assertFigureSchema({figureVersion: 1, marks: [mark]});
   return mark;

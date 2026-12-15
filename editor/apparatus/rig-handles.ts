@@ -183,8 +183,15 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
       case 'solenoid': {
         const { a, b, pitch, turns, left, depth } = r
         const knob = r.point(turns > 1 ? 5 : 1)
-        const count = (n: number) => Math.max(1, Math.min(96, Math.round(n)))
-        items.push({
+        const count = (n: number) => Math.max(1, Math.min(400, Math.round(n)))
+        if (r.rim) items.push({
+          x: r.right, y: r.center.y, focus,
+          label: name + ' 코일 감은 수',
+          cursor: 'ns-resize',
+          drag: (_, dy) => [[[...p, 'coil', 'turns'], count(turns - dy * Math.max(1, turns / h))]],
+          nudge: (dx, dy) => [[[...p, 'coil', 'turns'], count(turns + dx - dy)]],
+        })
+        else items.push({
           ...knob,
           focus,
           label: name + ' 코일 감은 수',

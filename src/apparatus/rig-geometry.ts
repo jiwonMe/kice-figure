@@ -200,14 +200,17 @@ export function rigGeometry(u: ApparatusUnit, base: Point) {
       } as const;
     }
     case "solenoid": {
-      const {turns = 5, startLead = h * 1.15, endLead = h * 1.15} = u.coil ?? {};
-      const depth = Math.min(u.coil?.depth ?? Math.min(w * 0.126, h * 0.14), w * 0.465);
+      const {turns = 5, vertical} = u.coil ?? {};
+      const lead = vertical ? h * 0.07 : h * 1.15;
+      const {startLead = lead, endLead = lead} = u.coil ?? {};
+      const depth = Math.min(u.coil?.depth ?? Math.min(w * 0.126, h * 0.14), w * 0.465, vertical ? h * 0.35 : Infinity);
       const pitch = (w - 2 * depth) / (turns - 0.5),
         cy = center.y;
       const left = x - r,
         right = x + r;
-      const a = {x: left, y: cy + startLead},
-        b = {x: right, y: cy + endLead};
+      const rim = vertical ? {x, y: top.y, rx: r, ry: depth} : undefined;
+      const a = vertical ? {x: x - w * 0.34, y: y + startLead} : {x: left, y: cy + startLead};
+      const b = vertical ? {x: x + w * 0.34, y: y + endLead} : {x: right, y: cy + endLead};
       // Each quarter-turn is an affine projection of a helix. Composite the back halves first.
       const point = (i: number, tangent = 0) => {
         const theta = (i * Math.PI) / 2,
@@ -219,11 +222,11 @@ export function rigGeometry(u: ApparatusUnit, base: Point) {
           y: cy - 0.5 * h * (s + tangent * k * c),
         };
       };
-      const arcs = Array.from({length: turns * 4 - 2}, (_, i) => ({
+      const arcs = Array.from({length: vertical ? 0 : turns * 4 - 2}, (_, i) => ({
         front: (i + 1) % 4 < 2 !== !!u.coil?.reverse,
         d: "M" + xy(point(i)) + "C" + [point(i, 1), point(i + 1, -1), point(i + 1)].map(xy).join(" "),
       }));
-      return {...box, kind, a, b, depth, turns, pitch, startLead, endLead, left, right, arcs, point} as const;
+      return {...box, kind, a, b, depth, turns, pitch, startLead, endLead, left, right, arcs, point, rim} as const;
     }
     case "magnet":
     case "cylinder": {

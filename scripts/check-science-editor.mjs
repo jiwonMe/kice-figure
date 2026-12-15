@@ -43,6 +43,7 @@ import fields from "./editor-cases/fields.mjs";
 import optics from "./editor-cases/optics.mjs";
 import mechanics from "./editor-cases/mechanics.mjs";
 import suspension from "./editor-cases/suspension.mjs";
+import integrated from "./editor-cases/integrated.mjs";
 import chemistry from "./editor-cases/chemistry.mjs";
 import digitize from "./editor-cases/digitize.mjs";
 import plotLinks from "./editor-cases/plot-links.mjs";
@@ -100,6 +101,7 @@ const tests = {
   ...optics,
   ...mechanics,
   ...suspension,
+  ...integrated,
   ...chemistry,
 };
 const requested = process.argv.slice(2);
@@ -115,7 +117,7 @@ async function check(name) {
   const context = await browser.newContext({
     viewport: {width: 1390, height: 935},
     acceptDownloads: true,
-    hasTouch: ["canvasPinch", "tableTouch", "panelPhone", "quickPhone", "tracePhone", "libraryPhone", "selectTouch", "suspensionPhone", "mathAxisPhone", "mathAttachPhone", "mathSnapTouch", "mathHoldPhone", "mathGroupPhone", "mathRulePhone", "mathBranchPhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
+    hasTouch: ["canvasPinch", "tableTouch", "panelPhone", "quickPhone", "tracePhone", "libraryPhone", "selectTouch", "suspensionPhone", "integratedPhone", "mathAxisPhone", "mathAttachPhone", "mathSnapTouch", "mathHoldPhone", "mathGroupPhone", "mathRulePhone", "mathBranchPhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
   });
   const page = await context.newPage();
   const errors = [];

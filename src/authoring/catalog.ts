@@ -1,4 +1,8 @@
 import {observations} from "./science/observations.js";
+import {experimentTools} from "./science/experiments.js";
+import {roadTool} from "./science/road.js";
+import {meterDevice, thermometerDevice} from "../integrated/apparatus.js";
+import {scaleDevice} from "../integrated/measurement.js";
 import {collision} from "./science/collision.js";
 import {wave} from "./science/wave.js";
 import {lens, pendulum} from "./science/physics.js";
@@ -34,7 +38,8 @@ export const catalog: readonly Tool[] = [
   pendulum,
   market,
 ];
-const index = new Map(catalog.map((t) => [t.id, t]));
+const deviceTools = [meterDevice.tool, thermometerDevice.tool, scaleDevice.tool];
+const index = new Map([...catalog, ...experimentTools, ...deviceTools, roadTool].map((t) => [t.id, t]));
 export const authorTool = (id: string) => index.get(id);
 export function candidates(text: string, subject?: Subject) {
   const q = text
