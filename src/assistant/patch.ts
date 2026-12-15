@@ -1,3 +1,5 @@
+import type {Creation} from "./creation.js";
+import {compose, type RecordOfWork} from "../authoring/compose.js";
 import {resolveProfileWind} from "./profile.js";
 import type {TerrainProfileMark} from "../earth/profile/types.js";
 import {shiftSource} from "./seismic.js";
@@ -22,6 +24,7 @@ import {layerLocks} from "../workspace/layer-selection.js";
 import type {FigureSpec} from "../types.js";
 
 export type EditScope = {
+  creation?: Creation;
   selected?: string[];
   hidden?: Set<string>;
   mathMotion?: (mark: MathDiagramMark, operation: MathOperation, path?: string) => Promise<string>;
@@ -30,8 +33,15 @@ export type EditScope = {
   mathPositions?: (mark: MathDiagramMark) => Positions | undefined;
 };
 export type StepChange = {op: "add" | "replace" | "remove"; path: string; value?: unknown};
-export type Proposal = {doc: FigureSpec; summary: string; changes: StepChange[]; base?: string};
-export type Result = {summary: string; patch: StepChange[]; figure?: unknown; base?: string; done: boolean};
+export type Proposal = {work?: RecordOfWork; doc: FigureSpec; summary: string; changes: StepChange[]; base?: string};
+export type Result = {
+  compose?: unknown;
+  summary: string;
+  patch: StepChange[];
+  figure?: unknown;
+  base?: string;
+  done: boolean;
+};
 const object = (v: unknown): v is RecordNode => !!v && typeof v === "object" && !Array.isArray(v);
 const dangerous = new Set(["__proto__", "prototype", "constructor"]);
 const readonly = new Set([
@@ -108,7 +118,15 @@ export function parseResult(text: string): Result {
   if (typeof obj === "string" && /^[\[{]/.test(obj.trim())) obj = decodeAnswer(obj);
   if (Array.isArray(obj)) obj = {patch: obj};
   if (!object(obj)) throw Error("도판 수정 응답은 JSON 객체여야 합니다.");
-  if (obj.figureVersion === 1) obj = {figure: obj};
+  if (Array.isArray(obj.panels) && !obj.panels.length && obj.done === true && !obj.patch) obj = {summary: obj.summary, done: true, patch: []};
+  else if (obj.tool && !obj.compose && !obj.patch && !obj.base && !obj.figure){
+    const {summary,done,...call}=obj;
+    obj={summary,done,compose:{panels:[call]}};
+  }else if(obj.panels && !obj.compose && !obj.patch&&!obj.base&&!obj.figure){
+    const {summary,done,...layout}=obj;
+    obj={summary,done,compose:layout};
+  }
+  else if (obj.figureVersion === 1) obj = {figure: obj};
   else if (obj.op && obj.path && !obj.patch) obj = {patch: [obj]};
   else if (!obj.patch && !obj.operations && !obj.base && !obj.figure) {
     if (Array.isArray(obj.marks)) {
@@ -126,10 +144,12 @@ export function parseResult(text: string): Result {
   if (!Array.isArray(patch) || patch.length > 160) throw Error("수정 명령은 최대 160개의 배열로 작성하세요.");
   const base = typeof data.base === "string" && data.base ? data.base : undefined;
   if (data.figure && base) throw Error("figure와 base 중 하나만 지정하세요.");
-  if (!patch.length && !data.figure && !base && data.done !== true)
+  if(data.compose!==undefined&&patch.length)throw Error('창작 원고와 수정 명령은 한 번에 적용할 수 없습니다.');
+  if(data.compose!==undefined&&(base||data.figure))throw Error('창작 도구를 쓸 때는 base와 figure를 함께 보내지 마세요.');
+  if (!patch.length && !data.figure && !base && data.compose===undefined && data.done !== true)
     throw Error("변경안이 없습니다. 도판 수정 명령을 보내세요.");
   const summary = typeof data.summary === "string" ? data.summary.trim().slice(0, 360) : "";
-  return {patch: patch.map(step), figure: data.figure, base, summary, done: data.done === true};
+  return {patch: patch.map(step), figure: data.figure, base, summary, done: data.done === true,...(data.compose!==undefined&&{compose:data.compose})};
 }
 
 /** Emit ordinary editable marks for the short forms in the model contract. */
@@ -396,9 +416,21 @@ function* draft(
   const {base, summary} = reply;
   const changes = structuredClone(reply.patch);
   let next = structuredClone(doc);
-  if (base || reply.figure) {
+  const creating = scope.creation && isEmpty(doc) ? scope.creation : undefined;
+  if (creating && (base || reply.figure))
+    throw Error("창작 모드에서는 기출 전체를 복사할 수 없습니다. 도구로 새 그림을 구성하세요.");
+  if (creating?.exclusive && reply.compose === undefined) throw Error("선택한 창작 도구로 도판을 구성하세요.");
+  let work: RecordOfWork | undefined;
+  if (base || reply.figure || reply.compose !== undefined) {
     if (!isEmpty(doc) || scope.selected?.length) throw Error("기존 도판에서는 전체 교체 대신 patch로 수정하세요.");
-    if (base) {
+    if (reply.compose !== undefined) {
+      examine(reply.compose);
+      const original = compose(reply.compose);
+      if (creating?.exclusive && original.work.plan.panels.some((p) => !creating.tools.includes(p.tool)))
+        throw Error("선택한 창작 도구만 사용할 수 있습니다.");
+      next = original.doc;
+      work = original.work;
+    } else if (base) {
       const sample = refs.get(base);
       if (!sample) throw Error("참고 목록에 있는 편집 가능한 도판 ID를 사용하세요.");
       next = structuredClone(sample);
@@ -472,5 +504,5 @@ function* draft(
   if (isEmpty(out) && isEmpty(doc)) throw Error("빈 아트보드입니다. 새 요소를 추가하세요.");
   if (JSON.stringify(out) === JSON.stringify(doc))
     throw Error("수정 전후가 같습니다. 확인이 끝났다면 done을 true로 보내세요.");
-  return {doc: out, summary, changes, base};
+  return {doc: out, summary, changes, base, ...(work && {work})};
 }

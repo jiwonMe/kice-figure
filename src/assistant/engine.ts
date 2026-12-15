@@ -103,7 +103,7 @@ function message(e: unknown) {
   return (e instanceof Error ? e.message : "변경안을 도판으로 만들지 못했습니다.").slice(0, 650);
 }
 export function visibleChange(reply: ReturnType<typeof parseResult>) {
-  return !!(reply.base || reply.figure || reply.patch.length);
+  return !!(reply.base || reply.figure || reply.patch.length || reply.compose !== undefined);
 }
 /** A failed reply is retained only by the active panel, so the user can
  * correct it locally. No automatic network repair or unbounded retry loop. */
@@ -142,6 +142,7 @@ export async function generateFigure<T>(run: Engine<T>) {
         : undefined;
     const request: FigureRequest = {
       ...(labelPaths ? {labelPaths} : {}),
+      ...(blank && scope.creation ? {creation: scope.creation} : {}),
       task,
       stage,
       review,
@@ -173,6 +174,7 @@ export async function generateFigure<T>(run: Engine<T>) {
       run.progress({...step, stage: "render", tokens});
       category = "render";
       const rendered = await run.render(next.doc);
+      if (next.work?.warnings.length) rendered.notes.push(...next.work.warnings);
       signal.throwIfAborted();
       const repeated = seen.has(rendered.image);
       if (review && repeated) {
@@ -185,7 +187,7 @@ export async function generateFigure<T>(run: Engine<T>) {
       valid++;
       run.propose({...next, ...rendered, review});
       report = next.summary;
-      if (reply.done || repeated) break;
+      if (repeated || (reply.done && !(next.work && rendered.notes.length))) break;
     } catch (e) {
       signal.throwIfAborted();
       throw new DraftError(raw.text, message(e), e instanceof FigureSchemaError ? "schema" : category);

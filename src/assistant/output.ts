@@ -1,3 +1,4 @@
+import {creativeSchema} from "./creation.js";
 import {noteFields} from "../illustration/note-protocol.js";
 import type {ModelRequest} from "./protocol.js";
 
@@ -49,6 +50,7 @@ export function answerFormat(r: ModelRequest, mode: Output) {
       const count = r.attachments.length;
       return strict("figure_search", {queries: {type: "array", items: field, minItems: count, maxItems: count}});
     }
+    if (r.creation?.exclusive) return strict("figure_composition", creativeSchema(r.creation));
     if (r.stage === "compose" && !r.blank && r.labelPaths?.length) {
       return strict("figure_labels", {
         patch: {

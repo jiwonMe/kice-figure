@@ -1,5 +1,6 @@
 import { metric } from '../workspace/analytics'
 import { aiMedium, usageGroup, type Dimensions } from '../../src/workspace/product-events'
+import { creativeIntent, type Creation } from '../../src/assistant/creation'
 import { finnoKoreanSource } from '../../src/maps/finno-korean'
 import { hyperwarId, isHyperwar } from '../../src/assistant/territories'
 import { parseResult, applyResolvedResult, isEmpty, type EditScope } from '../../src/assistant/patch'
@@ -30,6 +31,7 @@ import { factory, guidance, prepareExamples, relevant, type Source } from './sou
 export type Option = Version<Drawing>
 export type Status = 'search' | 'snapshot' | ProgressEvent['stage'] | 'finished' | 'stopped' | 'error'
 type Job = {
+  creation?: Creation
   step: Status
   task: string
   model: string
@@ -89,6 +91,7 @@ export function useAssistant({
 }: Props) {
   const connection = useConnection()
   const [open, show] = useState(false)
+  const [design, chooseDesign] = useState<Creation>()
   const [mathIntent, setMathIntent] = useState(false)
   const [settings, setup] = useState(false)
   const [prompt, type] = useState('')
@@ -157,6 +160,10 @@ export function useAssistant({
     ? '현재 도판의 요소를 첨부 이미지에 맞게 수정해 줘. 요청과 관련 없는 요소는 유지해 줘.'
     : '첨부 이미지를 보고 도형, 글자, 배치가 잘 맞도록 편집 가능한 도판으로 재현해 줘.'
   const request = query || (files.images.length ? imageTask : '')
+  const creation =
+    isEmpty(activeDoc) && !picked.length
+      ? creativeIntent(query, design, !!files.images.length || !!pins.length || original)
+      : undefined
   const amount = auto ? connection.examples : 0
   const look = useImageSearch({
     active: panel && !settings,
@@ -214,7 +221,10 @@ export function useAssistant({
     stop()
     control.current = undefined
     if (restore && job) type(job.task)
-    if (!restore) files.clear()
+    if (!restore) {
+      files.clear()
+      chooseDesign(undefined)
+    }
     update(undefined)
     select(0)
     inspect(true)
@@ -257,6 +267,11 @@ export function useAssistant({
         : undefined
     const initial: Job = {
       source,
+      creation: retry
+        ? job?.creation
+        : isEmpty(input) && !scoped.length
+          ? creativeIntent(task, design, !!files.images.length || !!pins.length || sendOriginal)
+          : undefined,
       task,
       items: retry && job ? job.items : items,
       queries: look.result.queries,
@@ -312,13 +327,19 @@ export function useAssistant({
           : relevant(rows, task === imageTask ? '' : task, input, amount, pins, excluded, lookup)
       patch({ items: examples, queries: lookup.queries, lookupIssue: lookup.problem })
       const refs = await prepareExamples(examples, signal, sendOriginal ? reference : undefined)
-      if (!scoped.length && isEmpty(input) && isHyperwar(task)) refs.editable.set(hyperwarId, finnoKoreanSource())
+      if (initial.creation) {
+        refs.editable.clear()
+        for (const row of refs.examples) delete row.spec
+      }
+      if (!initial.creation && !scoped.length && isEmpty(input) && isHyperwar(task))
+        refs.editable.set(hyperwarId, finnoKoreanSource())
       signal.throwIfAborted()
       stageOfFailure = 'snapshot'
       patch({ step: 'snapshot', missing: refs.missing.length })
       let selectedArea: FocusContext | undefined
       const scope: EditScope = {
         selected: scoped,
+        creation: initial.creation,
         hidden: source.hidden,
         mathPositions,
         mathAttachments: await mathAttachments(basis, contextual ? context : undefined, task, signal),
@@ -403,8 +424,11 @@ export function useAssistant({
               run: async (value, signal) => {
                 signal.throwIfAborted()
                 const next = await applyResolvedResult(
-                  base, parseResult(value), { ...scope, mathMotion: motionSolver(() => selectedArea, signal) },
-                  refs.editable, create,
+                  base,
+                  parseResult(value),
+                  { ...scope, mathMotion: motionSolver(() => selectedArea, signal) },
+                  refs.editable,
+                  create,
                 )
                 const proof = await render(next.doc, signal)
                 return {
@@ -495,6 +519,9 @@ export function useAssistant({
     hide,
     prompt,
     mathMode,
+    design,
+    chooseDesign,
+    creation,
     type,
     connection,
     settings,

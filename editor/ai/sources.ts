@@ -1,3 +1,4 @@
+import { toolGuide } from '../../src/assistant/creation'
 import { hyperwarGuide, hyperwarId } from '../../src/assistant/territories'
 import { availableTerrain, terrainFactory } from '../../src/assistant/terrain'
 import { createConstruction, relatedConstruction } from '../../src/assistant/constructions'
@@ -78,6 +79,10 @@ export function guidance(
   bases?: Map<string, Document>,
 ) {
   const existing = !!doc.marks?.length
+  const creative = !existing && !scope.selected?.length && stage !== 'review' ? scope.creation : undefined
+  const instructions = creative?.tools.length ? toolGuide(creative) : ''
+  if (creative?.exclusive) return instructions
+  if (creative) bases = undefined
   if (!existing && !scope.selected?.length && stage !== 'review' && bases?.has(hyperwarId)) return hyperwarGuide()
   const edit = stage === 'review' || !!scope.selected?.length || (existing && directEdit(task))
   const create = factory(size, bases)
@@ -85,7 +90,7 @@ export function guidance(
   const geography = terrain.length ? undefined : mapGuidance(task, doc, scope, create, edit)
   const construction = relatedConstruction(task)
   const primary = [
-    ...terrain.map(t=>t.key),
+    ...terrain.map((t) => t.key),
     ...(construction ? [construction] : []),
     ...(geography ? [geography.type] : []),
     ...relatedPresets(task),
@@ -114,7 +119,19 @@ export function guidance(
       kind === 'mathDiagram' ? 'mathAxes' : kind === 'geographic' ? (geography?.type ?? 'worldMap') : kind,
     ),
   })
-  return current + (edit || current.includes('KICEDraw.') || current.includes('probabilityKit') ? '' : '\n' + kit)
+  const guide =
+    current + (edit || current.includes('KICEDraw.') || current.includes('probabilityKit') ? '' : '\n' + kit)
+  if (!instructions) return guide
+  return (
+    instructions +
+    '\n' +
+    guide
+      .split('\n')
+      .reduce(
+        (out, line) => (out.length + line.length + instructions.length < 23970 ? out + line + '\n' : out),
+        '',
+      )
+  )
 }
 export async function prepareExamples(rows: Source[], signal: AbortSignal, reference?: ReferenceImage) {
   const editable = new Map<string, Document>()
