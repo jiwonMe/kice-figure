@@ -101,6 +101,7 @@ export function divisionLayer(m: WorldMapMark, key: string, cards: MapCards, lab
     opts.regions ?? [],
     divisionRows(country).map((q) => q[0]),
     m.classes,
+    m.categories,
   );
   const {units, fills, edges, path, land} = divisionView(m, key);
   const size = m.fontSize ?? 24,

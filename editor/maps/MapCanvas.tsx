@@ -10,6 +10,7 @@ import { RouteInk, RouteNodes, RoutePaths } from './routes/RouteOverlay'
 import { prepareRoute, clickRoute, routePart, selectSitesInBox } from './routes/gesture'
 import { gap, type RoutePoint } from '../../src/maps/routes/draw'
 import type { RouteSelection } from '../../src/maps/routes/edit'
+import {PaintSurface} from './categories/PaintSurface'
 import { LensOverlay } from './lens/LensOverlay'
 import { lensAt, lensPosition } from '../../src/maps/lens/geometry'
 import { lensPart } from '../../src/maps/lens/model'
@@ -474,6 +475,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       Math.abs(press.y - e.clientY) < 1.1
     const target = same ? press.target : hit(e.target)
     const { part, id, detail, tip } = target
+    s.paint.context(tool==='paint'&&(part==='region'||part==='district')?{id,district:part==='district'}:undefined)
     if ((tool === 'zone' || zonePart(target)) && svg.current) {
       setRightClick({ point: local(svg.current, e), part })
       if (tool !== 'zone' && (!s.zone.ids.includes(Number(id)) || (tip != null && !s.zone.points.includes(tip))))
@@ -577,6 +579,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                   }
                   if (tool !== 'select') return
                   const { id, part, detail, tip, lensRegion } = hit(e.target)
+                  if(part==='categoryLegend'){s.paint.open(true);return}
                   if (lensRegion && s.byId.has(lensRegion)) {
                     s.select([lensRegion])
                     s.edit(lensRegion)
@@ -691,7 +694,13 @@ export function MapCanvas({ s }: { s: Studio }) {
                   }
                   quick={fast}
                 />
-                {scope && (
+                {scope && tool==='paint' && mode==='edit' && s.atlas.ready && (
+                   <>
+                     <PaintSurface s={s} u={1/zf}/>
+                     <MapFurniture m={m} u={1/zf} categoryOnly/>
+                   </>
+                )}
+                {scope && (tool!=='paint'||mode!=='edit') && (
                   <>
                     <Areas s={s} />
                     {tool === 'select' && (

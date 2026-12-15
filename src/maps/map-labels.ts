@@ -1,3 +1,4 @@
+import {categoryKey} from "./categories/key.js";
 import {overviewMap, detailMap} from "./world-enlargement.js";
 import {cornerOf, insideFrame, windowMat} from "./enlargement-frame.js";
 import {onGlobe} from "./world-projection.js";
@@ -204,9 +205,13 @@ function outside(m: MapObject, b: MapBox) {
 }
 type Surface = {clipped: boolean; map: MapObject; items: MapItem[]; radius: number; windows: MapBox[]; keys: MapBox[]};
 function surface(map: MapObject, items: MapItem[], radius = 0, windows: MapBox[] = [], clipped = false): Surface {
-  const keys = [legendBox(map), scaleBox(map), windKey(map.windStyle)?.box, pieKey(map.pieStyle)?.box].filter(
-    (b): b is MapBox => !!b,
-  );
+  const keys = [
+    categoryKey(map)?.box,
+    legendBox(map),
+    scaleBox(map),
+    windKey(map.windStyle)?.box,
+    pieKey(map.pieStyle)?.box,
+  ].filter((b): b is MapBox => !!b);
   return {map, items, radius, windows, clipped, keys};
 }
 // Check the ink the student will see. Projection changes the spacing

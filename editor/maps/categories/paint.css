@@ -1,0 +1,251 @@
+.mp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mp-panel .ms-row > span:first-child {
+  flex: none;
+}
+.mp-panel .ms-row > .ms-input {
+  width: 0;
+  flex: 1;
+}
+
+.mp-segment,
+.mp-manage,
+.mp-color,
+.mp-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.mp-panel h3 button {
+  gap: 4px;
+  color: #84c6ff;
+}
+.mp-panel h3 .mp-chip {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.mp-segment {
+  padding: 3px;
+  border-radius: 7px;
+  background: #1f1f21;
+}
+.mp-segment button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  min-height: 29px;
+  font-size: 12px;
+  border-radius: 5px;
+  color: var(--ms-muted);
+}
+.mp-panel .mp-segment button[aria-pressed='true'] {
+  background: #424245;
+  color: white;
+  box-shadow: 0 1px 3px #0003;
+}
+.mp-panel .mp-shapes button[aria-pressed='true'] {
+  background: #183f5d;
+  color: #9cd6ff;
+}
+.mp-panel kbd {
+  line-height: 1.2;
+  font-family: inherit;
+  color: var(--ms-muted);
+  font-size: 11px;
+}
+.mp-panel .mp-hint {
+  min-height: 2.9em;
+  word-break: keep-all;
+  margin: 0;
+}
+.mp-groups {
+  display: grid;
+  gap: 3px;
+  max-height: 230px;
+  overflow: auto;
+  padding: 1px;
+}
+.mp-group {
+  border-radius: 6px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 17px 40px minmax(0, 1fr) 32px;
+  gap: 3px;
+  padding: 3px 3px 3px 1px;
+  box-shadow: inset 0 0 0 1px #ffffff0b;
+}
+.mp-group[data-current] {
+  background: #0d99ff1c;
+  box-shadow: inset 0 0 0 1px #0d99ff8c;
+}
+.mp-group[data-over] {
+  box-shadow: inset 0 2px #0d99ff;
+}
+.mp-group .mp-grab,
+.mp-group .mp-count,
+.mp-group .mp-select {
+  padding: 0;
+  min-width: 0;
+  height: 26px;
+  justify-content: center;
+}
+.mp-group .mp-grab {
+  cursor: grab;
+  color: #8e8e95;
+}
+.mp-group .mp-count {
+  color: #a8d6ff;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.mp-group .mp-count:disabled {
+  color: var(--ms-muted);
+}
+.mp-group .ms-input {
+  background: transparent;
+  min-width: 0;
+  width: 100%;
+  padding-inline: 4px;
+  height: 26px;
+}
+.mp-group .ms-input:hover,
+.mp-group .ms-input:focus {
+  background: #181819;
+}
+.mp-group .mp-select {
+  gap: 4px;
+}
+.mp-chip {
+  position: relative;
+  display: inline-block;
+  width: 23px;
+  height: 22px;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #ffffff40;
+}
+.mp-panel .mp-chip svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.45px;
+}
+.mp-panel .mp-chip svg path {
+  vector-effect: none;
+}
+.mp-panel .mp-manage .ms-field {
+  width: auto;
+  flex: 1;
+}
+.mp-manage > button {
+  width: 26px;
+  min-height: 28px;
+}
+.mp-color {
+  position: relative;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  background: #39393d;
+  border-radius: 5px;
+  padding: 4px 9px 4px 4px;
+  min-width: 106px;
+}
+.mp-color .mp-chip {
+  width: 19px;
+  height: 19px;
+}
+.mp-color input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+.mp-color:focus-within {
+  outline: 2px solid #0d99ff;
+}
+.mp-palettes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin: 6px 0;
+}
+.mp-palettes button {
+  display: grid;
+  gap: 5px;
+  justify-items: start;
+  padding: 6px;
+  background: #ffffff09;
+  border-radius: 6px;
+  font-size: 11px;
+}
+.mp-palettes span {
+  display: flex;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.mp-palettes i {
+  width: 17px;
+  height: 14px;
+}
+.mp-surface {
+  cursor: crosshair;
+  touch-action: none;
+}
+.mp-surface[data-mode='erase'] {
+  cursor: cell;
+}
+.mp-surface[data-mode='sample'] {
+  cursor: copy;
+}
+.mp-surface .ms-zone {
+  cursor: inherit;
+}
+.mp-surface .ms-zone:hover,
+.mp-surface .ms-zone[data-stroke] {
+  stroke: #0d99ff;
+  stroke-width: 1.6px;
+}
+.mp-surface .ms-zone[data-stroke] {
+  fill: var(--mp-color);
+  fill-opacity: 0.82;
+}
+.mp-surface .ms-zone:hover {
+  fill: var(--mp-color);
+  fill-opacity: 0.63;
+}
+.mp-surface[data-mode='sample'] .ms-zone:hover {
+  fill: transparent;
+}
+.mp-surface[data-mode='erase'] .ms-zone[data-stroke],
+.mp-surface[data-mode='erase'] .ms-zone:hover {
+  stroke: #e66e59;
+  fill: white;
+}
+.mp-surface[data-mode='brush'] .ms-zone[data-protected]:is(:hover, [data-stroke]) {
+  fill: transparent;
+  stroke: #e28d25;
+  stroke-dasharray: 3 2;
+  cursor: not-allowed;
+}
+.mp-surface [data-vertex] {
+  stroke: #0d99ff;
+  fill: white;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.mp-surface [data-vertex='first'] {
+  fill: #0d99ff;
+  stroke: white;
+}

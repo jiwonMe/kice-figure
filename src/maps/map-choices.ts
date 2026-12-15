@@ -3,6 +3,7 @@ import type {ExamPaperMark} from "../diagrams/exam-paper-types.js";
 import {formatSequence, frameCountries, rowsOf} from "./map-edit.js";
 import type {MapBox} from "./map-labels.js";
 import type {MapObject} from "./map-places.js";
+import {resolveCategory} from "./categories/model.js";
 import {regionFill, type MapRegion} from "./map-regions.js";
 import {koreaLayout, type KoreaMapMark} from "./korea-map.js";
 import type {WorldMapMark} from "./world-map.js";
@@ -24,13 +25,13 @@ export const validPanelCount = (n: number) => n >= 2 && n <= 12;
 /** Keep first occurrence order even when a range is selected in reverse.
  * Equal shades may represent one trade bloc spread over several countries. */
 export function choiceGroups(m: MapObject, ids: string[]) {
-  const rows = new Map(rowsOf(m).map((row) => [row.id, row]));
+  const rows = new Map(rowsOf(m).map((row) => [row.id, resolveCategory(row, m.categories)]));
   const groups = new Map<string, string[]>();
   for (const id of ids) {
     const r = rows.get(id);
     const style = r && (regionFill(r, m.classes) || r.pattern);
     if (!r || !style) continue;
-    const key = JSON.stringify([regionFill(r, m.classes), r.pattern]);
+    const key = r.category ?? JSON.stringify([regionFill(r, m.classes), r.pattern]);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key)!.push(id);
   }
@@ -141,7 +142,7 @@ export function mapChoices(source: MapObject, groups: string[][], box: MapBox, o
     : undefined;
   const marks: FigureMark[] = paper ? [paper] : [];
   const tiles: Tile[] = [];
-  const rowsById = new Map(rowsOf(source).map((row) => [row.id, row]));
+  const rowsById = new Map(rowsOf(source).map((row) => [row.id, resolveCategory(row, source.categories)]));
   for (const [i, ids] of groups.entries()) {
     const symbol = choiceSymbol(opts.sequence, i);
     const top = round(header + Math.floor(i / cols) * (h + margin));

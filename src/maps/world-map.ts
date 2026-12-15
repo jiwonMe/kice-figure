@@ -14,6 +14,7 @@ import {scaledPin, validatePinScale} from "./pin-scale.js";
 import {pinMarks} from "./map-symbols.js";
 import {mapPath} from "./map-path.js";
 import {MapCards} from "./map-cards.js";
+import {categoryMarks} from "./categories/key.js";
 import {MapPatterns} from "./map-patterns.js";
 import {mapLegend, regionFill, regionLabel, validateRegions} from "./map-regions.js";
 import {feature, mesh} from "topojson-client";
@@ -234,7 +235,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
   const labels: Mark[] = [];
   const patterns = new MapPatterns();
   const cards = new MapCards(m);
-  for (const [id, row] of validateRegions(m.countries ?? [], countryIds, m.classes)) {
+  for (const [id, row] of validateRegions(m.countries ?? [], countryIds, m.classes, m.categories)) {
     if (isolate || (allow && !allow.includes(id))) continue;
     let matches = geo.countries.filter((f) => f.id === id);
     if (!matches.length && previewAtlas) matches = geography(topology).countries.filter((f) => f.id === id);
@@ -272,7 +273,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
   if (
     !isolate &&
     (underlays.length ||
-      (fillOnly && m.countries?.some((r) => r.pattern || r.fill !== undefined || r.value !== undefined)))
+      (fillOnly && m.countries?.some((r) => r.pattern || r.category || r.fill !== undefined || r.value !== undefined)))
   )
     outline(cached.land, "transparent");
   if (!isolate) outline(cached.borders, "transparent", true);
@@ -340,16 +341,17 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
       },
       interactive: false,
     });
+  const floating = [...references.labels, ...categoryMarks(m)];
   return {
     type: "group",
     ...(m.name && {name: m.name}),
     ...(m.divisions && {description: divisionAttribution(m)}),
     // Vega clips to the enclosing scope. An editor group has an origin
     // but no dimensions, so place the clip inside this sized map instead.
-    clip: !cards.active && !nested && !references.labels.length,
+    clip: !cards.active && !nested && !floating.length,
     encode: {update: {x: val(m.x), y: val(m.y), width: val(width), height: val(height)}},
-    marks: references.labels.length
-      ? [...cards.world(marks, width, height, true), ...references.labels]
+    marks: floating.length
+      ? [...cards.world(marks, width, height, true), ...floating]
       : cards.world(marks, width, height, nested),
   };
 }

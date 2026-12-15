@@ -1,3 +1,4 @@
+import {checkCategoryIds, resolveCategory, type MapCategories} from "./categories/model.js";
 import {bareLeader, hubCaption, leaderSegments, singleTip} from "./map-leader.js";
 import type {CardStyle} from "../diagrams/card-types.js";
 import type {InkPattern} from "../drawing/pattern-motifs.js";
@@ -6,6 +7,7 @@ import type {Mark} from "vega";
 
 export interface MapRegion {
   id: string;
+  category?: string;
   fill?: string;
   pattern?: InkPattern;
   value?: number;
@@ -48,7 +50,13 @@ export function regionFill(r: MapRegion, classes?: MapClasses) {
   return classes.colors[bin < 0 ? classes.breaks.length : bin];
 }
 
-export function validateRegions(rows: MapRegion[], ids: readonly string[], classes?: MapClasses) {
+export function validateRegions(
+  rows: MapRegion[],
+  ids: readonly string[],
+  classes?: MapClasses,
+  categories?: MapCategories,
+) {
+  if (categories) checkCategoryIds(categories);
   if (classes) {
     const {breaks, colors, legend} = classes;
     if (breaks.some((n, i) => i > 0 && n <= breaks[i - 1]))
@@ -62,7 +70,7 @@ export function validateRegions(rows: MapRegion[], ids: readonly string[], class
     if (!ids.includes(row.id)) throw new TypeError(`Unknown map region or country ID: ${row.id}`);
     if (result.has(row.id)) throw new TypeError(`Duplicate region ID: ${row.id}`);
     regionFill(row, classes);
-    result.set(row.id, row);
+    result.set(row.id, resolveCategory(row, categories));
   }
   return result;
 }

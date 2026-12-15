@@ -9,12 +9,12 @@ type Session = {
   initial: MapMark
   apply: (map: MapMark | FigureGroupMark) => void
   creating?: boolean
-  initialTool?: 'track' | 'zone'
+  initialTool?: 'track' | 'zone' | 'paint'
 }
 type MapActions = {
-  edit: (map: MapMark, path: Path, update: Update, initialTool?: 'track' | 'zone') => void
+  edit: (map: MapMark, path: Path, update: Update, initialTool?: 'track' | 'zone' | 'paint') => void
   legend: (map: MapMark) => void
-  start: (kind: MapMark['type'], initialTool?: 'track' | 'zone') => void
+  start: (kind: MapMark['type'], initialTool?: 'track' | 'zone' | 'paint') => void
 }
 const MapContext = createContext<MapActions | undefined>(undefined)
 export const useMaps = () => useContext(MapContext)!

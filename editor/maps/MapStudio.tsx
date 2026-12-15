@@ -40,7 +40,7 @@ type Props = {
   initial: MapMark
   page: { width: number; height: number }
   creating?: boolean
-  initialTool?: 'track' | 'zone'
+  initialTool?: 'track' | 'zone' | 'paint'
   apply: (map: MapMark | FigureGroupMark) => void
   close: () => void
 }
@@ -51,6 +51,7 @@ const modes = [
 ] as const
 const shortcuts: Record<string, Tool> = {
   v: 'select',
+  s: 'paint',
   m: 'stamp',
   h: 'hand',
   p: 'point',
@@ -142,6 +143,7 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
       requestAnimationFrame(() => s.search.current?.focus())
     } else if (mod || e.altKey) return
     else if (k === ' ' && !(e.target instanceof HTMLButtonElement)) s.hold(true)
+    else if (s.tool === 'paint' && s.mode === 'edit' && !e.shiftKey && s.paint.shortcut(k)) {}
     else if (k === 'o' && e.shiftKey) s.setTool('zone')
     else if (k === 'r' && e.shiftKey) s.setTool('track')
     else if (k === 'enter' && s.drawing && !(e.target instanceof HTMLButtonElement)) s.pen.complete()
@@ -190,6 +192,8 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
       ? '학생용 도판에는 편집 표시와 대조용 지명이 나오지 않습니다.'
       : s.mode === 'proof'
         ? '파란 지명과 기호를 대조하세요. 지명 표시는 저장되지 않습니다.'
+        : tools === 'paint'
+          ? '드래그로 연속 칠하기 · Shift로 지우기 · F 색 추출 · 숫자 키로 분류 선택 · Esc 완료'
         : tools === 'detail'
           ? '확대할 범위를 드래그하세요. 한 번 누르면 그 지점을 중심으로 만듭니다.'
           : tools === 'zone'

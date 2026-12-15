@@ -1,3 +1,4 @@
+import {categoryKey} from '../../src/maps/categories/key'
 import { lensSource } from '../../src/maps/lens/geometry'
 import { districtLink } from '../../src/maps/district-view'
 import { cornerOf, radiusHandle, sourceIndicator } from '../../src/maps/enlargement-frame'
@@ -186,6 +187,12 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       width: scaleKey.width,
       height: scaleKey.height,
     })
+  const category=categoryKey(m)
+  if(category){
+    const b=category.box
+    grip('categoryLegend','',center(b),'분류 범례 이동','테두리를 끌어 이동 · 두 번 클릭해 글자 수정',location(b),{width:b.width,height:b.height})
+    grip('categorySize','',{x:b.x+b.width,y:b.y+b.height},'분류 범례 크기','글자와 견본 크기 조정 · Shift 정수 단위',f(category.layout.fs)+' px',{},'nwse-resize')
+  }
   const legend = legendBox(m)
   if (legend)
     grip('legend', '', center(legend), '지도 범례', '범례를 끌어서 이동', location(legend), {

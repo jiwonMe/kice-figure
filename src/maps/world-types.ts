@@ -286,6 +286,7 @@ export interface WorldMapMark {
   countries?: MapRegion[];
   divisions?: MapDivisions;
   classes?: MapClasses;
+  categories?: import("./categories/model.js").MapCategories;
   pinScale?: import("./pin-scale.js").PinScale;
   windStyle?: import("./wind/model.js").WindStyle;
   pieStyle?: import("./pin-pie.js").PieStyle;

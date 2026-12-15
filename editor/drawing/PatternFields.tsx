@@ -27,7 +27,7 @@ const names: Record<InkKind, string> = {
   pebbles: '자갈',
   tile: '기호 타일',
 }
-const swatches: Record<InkKind, React.ReactNode> = {
+export const swatches: Record<InkKind, React.ReactNode> = {
   tile: (
     <g>
       <path d="M2 6h6m-3-3v6m12-3h6m-3-3v6m12-3h6m-3-3v6" />

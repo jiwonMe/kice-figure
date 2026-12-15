@@ -52,7 +52,8 @@ export function lensMap(m: KoreaMapMark, q: MapLens): KoreaMapMark {
   const {name, lenses, districtView, frameWidth, insets, scaleBar, ...base} = m;
   const classes = m.classes && {...m.classes, legend: undefined};
   const regions = m.regions?.map((row) => {
-    if (q.labels === false) return {id: row.id, fill: row.fill, pattern: row.pattern, value: row.value};
+    if (q.labels === false)
+      return {id: row.id, category: row.category, fill: row.fill, pattern: row.pattern, value: row.value};
     const hub = row.leaderHub;
     if (!hub) return row;
     return {...row, leaderHub: {...hub, x: r + (hub.x - s.x) * k, y: r + (hub.y - s.y) * k}};
@@ -65,6 +66,9 @@ export function lensMap(m: KoreaMapMark, q: MapLens): KoreaMapMark {
     height: 2 * r,
     regions,
     classes,
+    categories: m.categories && {...m.categories, legend: undefined},
+    windStyle: m.windStyle && {...m.windStyle, legend: undefined},
+    pieStyle: m.pieStyle && {...m.pieStyle, legend: undefined},
     pinScale: m.pinScale && {...m.pinScale, legend: undefined},
     view: {
       east: s.east,

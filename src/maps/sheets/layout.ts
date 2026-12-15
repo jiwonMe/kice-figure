@@ -1,6 +1,7 @@
 import type {TableMark} from "../../charts/table-types.js";
 import type {FigureGroupMark, FigureMark} from "../../types.js";
 import {printLabelWidth} from "../../print/typography.js";
+import {categoryKey} from "../categories/key.js";
 import {mapEnvelope} from "../map-envelope.js";
 import {patchRows, type MapPoint} from "../map-edit.js";
 import {scaleMap} from "../map-size.js";
@@ -33,9 +34,11 @@ function bounds(map: MapObject, paths: Path[]) {
   };
   if (map.type === "koreaMap") {
     include(map.districtView);
-    for(const q of map.lenses ?? []) include({x:q.x-q.radius,y:q.y-q.radius,width:2*q.radius,height:2*q.radius});
+    for (const q of map.lenses ?? [])
+      include({x: q.x - q.radius, y: q.y - q.radius, width: 2 * q.radius, height: 2 * q.radius});
   }
   include(legendBox(map));
+  include(categoryKey(map)?.box);
   include(scaleBox(map));
   for (const item of mapItems(map, paths))
     if (item.row.label || item.row.card || item.pin?.readout) include(occupiedLabelBox(item));

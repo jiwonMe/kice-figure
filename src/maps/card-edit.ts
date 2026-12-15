@@ -1,3 +1,4 @@
+import {categoryKey} from "./categories/key.js";
 import {mapEnvelope} from "./map-envelope.js";
 import {windKey, windLayout} from "./wind/geometry.js";
 import {pieBounds, pieKey} from "./pie-geometry.js";
@@ -65,8 +66,11 @@ export function cardViewport(m: MapObject, items: MapItem[]) {
     h = Math.max(h, m.height - 2 * b.y, 2 * (b.y + b.height) - m.height);
   }
   if (m.type === "koreaMap") {
-    for (const q of m.lenses ?? []) include({x:q.x-q.radius,y:q.y-q.radius,width:2*q.radius,height:2*q.radius});
+    for (const q of m.lenses ?? [])
+      include({x: q.x - q.radius, y: q.y - q.radius, width: 2 * q.radius, height: 2 * q.radius});
   }
+  const category = categoryKey(m);
+  if (category) include(category.box);
   const key = pieKey(m.pieStyle);
   if (key) include(key.box);
   const wind = windKey(m.windStyle);

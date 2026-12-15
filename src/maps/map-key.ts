@@ -1,3 +1,4 @@
+import {usedCategories} from "./categories/key.js";
 import {zoneFill} from "./zones/path.js";
 import {trackWidth} from "../graphics/route-stroke.js";
 import {coordinateGrid} from "./coordinate-grid.js";
@@ -62,13 +63,20 @@ function samples(m: MapObject, unit: number) {
           ...(m.divisions?.regions ?? []),
         ]
       : (m.regions ?? []);
+  if (!plane && m.categories) {
+    const used = usedCategories(m);
+    for (const g of m.categories.groups)
+      if (used.has(g.id) || m.categories.legend?.includeEmpty)
+        add({...patch(g.fill, unit), pattern: structuredClone(g.pattern)}, "지역", g.text);
+    if (m.categories.legend?.other) add(patch(m.landFill ?? "#ffffff", unit), "지역", m.categories.legend.other.text);
+  }
   for (const r of regions) {
-    if (r.pattern)
+    if (!r.category && r.pattern)
       add(
         {...patch(regionFill(r, m.classes) ?? m.landFill ?? "#ffffff", unit), pattern: structuredClone(r.pattern)},
         "지역",
       );
-    else if (r.fill) add(patch(r.fill, unit), "지역");
+    else if (!r.category && r.fill) add(patch(r.fill, unit), "지역");
     if (r.radius) add({symbol: "dot", size: r.radius * 2, fill: r.symbolFill ?? "#111111"}, "지점");
   }
   for (const z of m.zones ?? []) {

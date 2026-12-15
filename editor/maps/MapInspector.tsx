@@ -1,3 +1,4 @@
+import { PaintPanel } from './categories/PaintPanel'
 import { SearchSelect } from '@/components/ui/search-select'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { PinScalePanel } from './PinScalePanel'
@@ -405,6 +406,7 @@ function Labels({ s }: { s: Studio }) {
 }
 export function MapInspector({ s }: { s: Studio }) {
   const { m, ids } = s
+  const painting = s.mode === 'edit' && s.tool === 'paint'
   const zonePanel = s.mode === 'edit' && (s.zone.row || s.tool === 'zone')
   const routePanel = s.mode === 'edit' && (s.road.row || s.tool === 'track')
   const plane = m.type === 'worldMap' && !!coordinateGrid(m)
@@ -425,8 +427,17 @@ export function MapInspector({ s }: { s: Studio }) {
       )}
       {routePanel && <RoutePanel s={s} />}
       {zonePanel && <ZonePanel s={s} />}
-      {!routePanel && !zonePanel && s.mode !== 'print' && (
+      {painting && <PaintPanel s={s} />}
+      {!painting && !routePanel && !zonePanel && s.mode !== 'print' && (
         <>
+          {m.categories && s.tool === 'select' && !plane && (
+            <section className="ms-section">
+              <button className="ms-field" onClick={() => s.paint.open()}>
+                <Pipette />
+                색과 무늬 편집 · {m.categories.groups.length}개 분류
+              </button>
+            </section>
+          )}
           {s.mode === 'edit' && s.tool === 'select' && !s.ids.length && s.m.zones?.length ? (
             <ZoneList s={s} />
           ) : null}

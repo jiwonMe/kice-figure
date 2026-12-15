@@ -44,6 +44,154 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapPaint({page, get, wait, shot, drag, h}) {
+    await startMap(page);
+    const st = studio(page);
+    await choose(page, "지역 색칠");
+    await pickZone(page, "11");
+    await pickZone(page, "41");
+    const total = (i) => st.locator(".mp-count").nth(i).innerText();
+    assert.equal(await total(0), "2");
+    await page.keyboard.press("2");
+    await pickZone(page, "51");
+    assert.equal(await total(1), "1");
+    await page.keyboard.press("f");
+    await pickZone(page, "11");
+    await pickZone(page, "28");
+    assert.equal(await total(0), "3");
+    await pickZone(page, "28", "Shift");
+    assert.equal(await total(0), "2");
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal(await total(0), "3");
+    await input(page, "분류 이름 1").fill("수도권");
+    await input(page, "분류 이름 1").blur();
+    await input(page, "분류 이름 2").fill("강원권");
+    await input(page, "분류 이름 2").blur();
+    await choose(page, "수도권 분류 선택");
+    await input(page, "분류 색").fill("#a8bfff");
+    await choose(page, "평행선 무늬");
+    await input(page, "지도에 분류 범례 표시").check();
+    await wait();
+    await shot("map-paint");
+    await choose(page, "범례");
+    await input(page, "분류 범례 제목").fill("조사 지역");
+    await input(page, "분류 범례 제목").blur();
+    await input(page, "미분류 지역 표시").check();
+    const move = st.locator("[data-ms=categoryLegend]");
+    await drag(move, -10, -35);
+    await drag(st.locator("[data-ms=categorySize]"), 13, 13);
+    await shot("map-category-key");
+    await result(page);
+    const m = await get();
+    assert.equal(m.categories.groups[0].pattern.kind, "hatch");
+    assert.equal(m.categories.legend.title, "조사 지역");
+    assert.equal(m.categories.groups[0].fill, "#a8bfff");
+    assert.equal(m.regions.filter((r) => r.category === m.categories.groups[0].id).length, 3);
+    assert(m.categories.legend.fontSize > m.fontSize * 0.8);
+    await drag(h("분류 범례 크기"), 10, 10);
+    assert((await get()).categories.legend.fontSize > m.categories.legend.fontSize);
+    const q = await page.locator(".drawing text").filter({hasText: "수도권"}).first().boundingBox();
+    await page.mouse.dblclick(q.x + q.width / 2, q.y + q.height / 2);
+    const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    await edit.fill("수도권 세 지역");
+    await edit.press("Control+Enter");
+    await wait();
+    assert.equal((await get()).categories.groups[0].text, "수도권 세 지역");
+    await shot("map-paint-result");
+  },
+  async mapPaintMotion({page, get, wait, shot}) {
+    await startMap(page);
+    await choose(page, "지역 색칠");
+    const st = studio(page);
+    const total = () => st.locator(".mp-count").first().innerText().then(Number);
+    const b = await st.locator(".ms-sheet").boundingBox();
+    const at = (x, y) => [b.x + b.width * x, b.y + b.height * y];
+    await page.mouse.move(...at(0.5, 0.22));
+    await page.mouse.down();
+    await page.mouse.move(...at(0.55, 0.73), {steps: 12});
+    await page.mouse.up();
+    const n = await total();
+    assert(n >= 3);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal(await total(), 0);
+    await page.keyboard.down("Control");
+    await page.mouse.move(...at(0.45, 0.23), {steps: 12});
+    await page.keyboard.up("Control");
+    await wait();
+    assert((await total()) >= 3);
+    await page.keyboard.press("Control+z");
+    await page.keyboard.press("r");
+    await page.mouse.move(...at(0.13, 0.08));
+    await page.mouse.down();
+    await page.mouse.move(...at(0.73, 0.48), {steps: 7});
+    await shot("paint-rectangle");
+    await page.mouse.up();
+    assert((await total()) >= 3);
+    await page.keyboard.press("Control+z");
+    await page.keyboard.press("p");
+    for (const xy of [
+      [0.1, 0.1],
+      [0.9, 0.1],
+      [0.9, 0.7],
+      [0.1, 0.7],
+    ])
+      await page.mouse.click(...at(...xy));
+    await page.keyboard.press("Escape");
+    assert.equal(await total(), 0);
+    for (const xy of [
+      [0.1, 0.1],
+      [0.9, 0.1],
+      [0.9, 0.7],
+      [0.1, 0.7],
+    ])
+      await page.mouse.click(...at(...xy));
+    await page.mouse.click(...at(0.1, 0.7), {button: "right"});
+    await wait();
+    assert.equal(await page.getByRole("menuitem").count(), 0);
+    assert((await total()) > 6);
+    await result(page);
+    assert((await get()).regions.length > 6);
+  },
+  async mapPaintWorld({page, wait, shot, get}) {
+    await startMap(page, "세계 지도");
+    const st = studio(page);
+    await choose(page, "지역 색칠");
+    const totals = () => st.locator(".mp-count").allTextContents();
+    await pickZone(page, "076");
+    await input(page, "빈 곳만 칠하기").check();
+    await choose(page, "(나) 분류 선택");
+    await pickZone(page, "076");
+    assert.equal(await zone(page, "076").getAttribute("data-protected"), "true");
+    await pickZone(page, "156");
+    assert.deepEqual(await totals(), ["1", "1", "0", "0"]);
+    await pickZone(page, "156", undefined, "right");
+    await page.getByRole("menuitem", {name: "색칠만 지우기"}).click();
+    await wait();
+    assert.deepEqual(await totals(), ["1", "0", "0", "0"]);
+    await pickZone(page, "076", undefined, "right");
+    await page.getByRole("menuitem", {name: "이 지역의 색과 무늬 가져오기"}).click();
+    await wait();
+    await pickZone(page, "156");
+    assert.deepEqual(await totals(), ["2", "0", "0", "0"]);
+    const field = input(page, "분류 이름 1");
+    await field.focus();
+    await field.press("Alt+ArrowDown");
+    await wait();
+    assert.deepEqual(await totals(), ["0", "2", "0", "0"]);
+    await input(page, "분류 이름 2").press("Enter");
+    await st.locator(".mp-panel summary").filter({hasText: "분류 전체 색상"}).click();
+    await choose(page, "색 구분");
+    await shot("map-paint-world");
+    await input(page, "지도에 분류 범례 표시").check();
+    await result(page);
+    const a = await get();
+    assert(a.countries.every((r) => r.category === "g1"));
+    assert.equal(a.categories.groups[1].id, "g1");
+    assert.equal(a.categories.groups[1].fill, "#efb442");
+    assert(a.categories.legend);
+  },
   async mapLens({page, wait, shot, get, drag, h}) {
     await startMap(page);
     const st = studio(page);

@@ -92,6 +92,7 @@ export function detailMap(m: WorldMapMark, q: MapEnlargement): WorldMapMark {
     equatorLabel: false,
     scaleBar: q.scaleBar,
     frame: false,
+    categories: m.categories && {...m.categories, legend: undefined},
     classes: m.classes ? {...m.classes, legend: undefined} : undefined,
     pinScale: m.pinScale ? {...m.pinScale, legend: undefined} : undefined,
     windStyle: m.windStyle ? {...m.windStyle, legend: undefined} : undefined,

@@ -34,6 +34,15 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
       if (pat[prop] != null) pat[prop] = px(pat[prop]);
     return pat;
   }
+  if (m.categories) {
+    for (const group of m.categories.groups) if (group.pattern) group.pattern = scalePattern({...group.pattern});
+    const key = m.categories.legend;
+    if (key) {
+      place(key);
+      for (const k of ["fontSize", "spacing", "swatchWidth", "swatchHeight"] as const)
+        if (key[k] != null) key[k] = px(key[k]);
+    }
+  }
   for (const z of m.zones ?? []) {
     if (z.stroke || z.strokeWidth != null) z.strokeWidth = px(z.strokeWidth ?? 1);
     if (z.feather) z.feather = px(z.feather);

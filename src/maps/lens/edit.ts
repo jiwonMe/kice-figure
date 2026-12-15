@@ -1,3 +1,4 @@
+import {categoryKey} from "../categories/key.js";
 import type {KoreaMapMark} from "../korea-map.js";
 import {koreaLayout} from "../korea-geography.js";
 import {koreaLocation} from "../pin-coordinates.js";
@@ -33,7 +34,9 @@ export function lensSelection(ids: string[], paths: {id: string; d: string}[], i
 }
 function findSpace(m: KoreaMapMark, p: Point, source: number, r: number) {
   const paths = koreaLayout(m).paths;
-  const reserved = [...(m.insets ?? []), m.districtView, legendBox(m), scaleBox(m)].filter((q): q is MapBox => !!q);
+  const reserved = [...(m.insets ?? []), m.districtView, categoryKey(m)?.box, legendBox(m), scaleBox(m)].filter(
+    (q): q is MapBox => !!q,
+  );
   const margin = Math.min(m.width, m.height) * 0.025;
   const gap = r + margin;
   let best = {x: gap, y: gap},

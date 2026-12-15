@@ -1,3 +1,4 @@
+import {categoryKey} from "./categories/key.js";
 import {koreaLayout, type KoreaMapMark} from "./korea-map.js";
 import {legendBox, scaleBox, type MapBox} from "./map-labels.js";
 
@@ -9,7 +10,14 @@ export function composeKorea(m: KoreaMapMark): KoreaMapMark {
   const sheet = {...m, view: undefined};
   const {width, height} = m;
   const layout = koreaLayout(sheet);
-  const bounds = [...(m.insets ?? []), ...(m.lenses ?? []).map(q=>({x:q.x-q.radius,y:q.y-q.radius,width:2*q.radius,height:2*q.radius})), m.districtView, legendBox(m), scaleBox(sheet)].filter((q): q is MapBox => !!q);
+  const bounds = [
+    ...(m.insets ?? []),
+    ...(m.lenses ?? []).map((q) => ({x: q.x - q.radius, y: q.y - q.radius, width: 2 * q.radius, height: 2 * q.radius})),
+    m.districtView,
+    categoryKey(m)?.box,
+    legendBox(m),
+    scaleBox(sheet),
+  ].filter((q): q is MapBox => !!q);
   const margin = 0.025 * Math.min(width, height);
   const gap = Math.max(margin * 0.75, m.strokeWidth ?? 0.7);
   const samples = 72;

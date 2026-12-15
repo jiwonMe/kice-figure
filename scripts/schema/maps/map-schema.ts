@@ -77,6 +77,14 @@ export function mapDefinitions() {
     },
     ["lon", "lat", "label"],
   );
+  defs.mapCategories = object({
+    groups: {type:"array",minItems:1,maxItems:64,items:object(
+      {id:nonempty,text:{type:"string"},fill:nonempty,pattern:inkPattern},["id","text","fill"])},
+    legend: object({
+      x:number, y:number, title:{type:"string"}, fontSize:positive, spacing:nonnegative, swatchWidth:positive,
+      swatchHeight:positive,horizontal:flag,frame:flag,includeEmpty:flag,other:object({text:{type:"string"}},["text"]),
+    },["x","y"]),
+  },["groups"]);
   defs.mapClasses = object(
     {
       breaks: {type: "array", items: number, minItems: 1},
@@ -90,6 +98,7 @@ export function mapDefinitions() {
     items: object(
       {
         id: {type: "string", pattern},
+        category: nonempty,
         fill: nonempty,
         pattern: inkPattern,
         value: number,
@@ -324,6 +333,7 @@ export function mapDefinitions() {
       fontSize: positive,
       regions: regions("^[0-9]{2}([0-9]{3})?$"),
       classes: ref("mapClasses"),
+      categories: ref("mapCategories"),
     },
     ["type", "x", "y", "width", "height", "level"],
   );
@@ -451,6 +461,7 @@ export function mapDefinitions() {
         ["country"],
       ),
       classes: ref("mapClasses"),
+      categories: ref("mapCategories"),
     },
     ["type", "x", "y", "width", "height", "centralMeridian", "equator", "scale"],
   );

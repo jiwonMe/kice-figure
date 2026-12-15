@@ -3,7 +3,10 @@ import { changeLevel, changeScope, showPeninsula, koreaGroups, areaName } from '
 import { useState } from 'react'
 import { ColorControl, Slider } from 'dialkit'
 import { Toggle } from '../properties/DialFields'
-import { Pentagon, MapPinned, Trash2, ListTree } from 'lucide-react'
+import { coordinateGrid } from '../../src/maps/coordinate-grid'
+import { editRegionStyle } from '../../src/maps/categories/edit'
+import { resolveCategory } from '../../src/maps/categories/model'
+import { PaintBucket, Pentagon, MapPinned, Trash2, ListTree } from 'lucide-react'
 import { useMaps } from './MapProvider'
 import { mapPlaces, placeName } from '../../src/maps/map-places'
 import { regionKey } from '../../src/maps/division-index'
@@ -50,6 +53,17 @@ export function MapLaunch({ map, base, update }: Props) {
         <MapPinned />
         지도 편집
       </Button>
+      {(map.type === 'koreaMap' || !coordinateGrid(map)) && (
+        <Button
+          size="sm"
+          variant="outline"
+          className="w-full"
+          onClick={() => maps.edit(map, base, update, 'paint')}
+        >
+          <PaintBucket />
+          지역 색칠과 범례
+        </Button>
+      )}
       {!map.zones?.length && (
         <Button
           size="sm"
@@ -97,7 +111,7 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
     update([[[...base, 'classes'], v]], key ? `${base}.classes.${key}` : '')
   const setStyle = (auto: boolean) => {
     if (!current) return
-    const { fill, ...row } = current
+    const { fill, category, ...row } = current
     put(auto ? { ...row, value: row.value ?? 0 } : { ...row, fill: fill ?? regionFill(row, classes) ?? '#aaaaaa' })
   }
   const add = (id: string) => {
@@ -200,8 +214,28 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
               <Trash2 />
             </button>
           </div>
-          {classes && <Toggle label="구간 색상 사용" checked={current.fill === undefined} onChange={setStyle} />}
-          {classes && !current.fill ? (
+          {!!map.categories && (
+            <SearchSelect
+              aria-label="지역 분류"
+              value={current.category ?? ''}
+              onValueChange={(id) => put({ ...current, category: id || undefined })}
+            >
+              <option value="">분류 없음</option>
+              {map.categories.groups.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.text || '이름 없음'}
+                </option>
+              ))}
+            </SearchSelect>
+          )}
+          {classes && (
+            <Toggle
+              label="구간 색상 사용"
+              checked={current.fill === undefined && !current.category}
+              onChange={setStyle}
+            />
+          )}
+          {classes && !current.fill && !current.category ? (
             <NumberField
               label="자료 값"
               value={current.value ?? 0}
@@ -210,8 +244,8 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
           ) : (
             <ColorControl
               label="채우기"
-              value={current.fill ?? map.landFill ?? '#ffffff'}
-              onChange={(fill) => put({ ...current, fill }, 'fill')}
+              value={resolveCategory(current, map.categories).fill ?? map.landFill ?? '#ffffff'}
+              onChange={(fill) => put(editRegionStyle(map, current, { fill }), 'fill')}
             />
           )}
           <Input

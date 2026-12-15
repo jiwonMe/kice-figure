@@ -88,6 +88,7 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
     case 'hubLabel':
     case 'label':
     case 'scale':
+    case 'categoryLegend':
     case 'pinLegend':
     case 'legend':
     case 'detailWindow':
@@ -102,7 +103,7 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
           </>
         )
       const box = { x: -w / 2, y: -h / 2, width: w, height: h, rx: s.rounding ? s.rounding * z : undefined }
-      const rim = s.part === 'inset' || s.part === 'detailSource' || s.part === 'detailWindow'
+      const rim = s.part === 'categoryLegend' || s.part === 'inset' || s.part === 'detailSource' || s.part === 'detailWindow'
       return (
         <>
           {(s.part === 'label' || s.part === 'hubLabel') && !s.fork && (
@@ -282,6 +283,7 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
           <NodeGrip r={3.4} />
         </>
       )
+    case 'categorySize':
     case 'detailCorner':
     case 'corner':
       return (

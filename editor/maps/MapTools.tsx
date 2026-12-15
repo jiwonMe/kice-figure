@@ -15,6 +15,7 @@ import { linkCards } from '../../src/maps/card-edit'
 import { ContextMenu } from 'radix-ui'
 import {
   ZoomIn,
+  PaintBucket,
   Wind,
   ChartPie,
   Hash,
@@ -50,6 +51,7 @@ import type { Studio, Tool } from './useMapStudio'
 
 const tools: [Tool, string, string, LucideIcon][] = [
   ['select', '선택', 'V', MousePointer2],
+  ['paint', '지역 색칠', 'S', PaintBucket],
   ['stamp', '기호 찍기', 'M', ListOrdered],
   ['hand', '지도 이동', 'H · Space', Grab],
   ['point', '지점 찍기', 'P', MapPinPlus],
@@ -65,7 +67,7 @@ export function Tools({ s }: { s: Studio }) {
   return (
     <div className="ms-tools" role="toolbar" aria-label="지도 도구">
       {tools.map(([id, name, key, Icon]) =>
-        plane && (id === 'stamp' || id === 'detail') ? null : (
+        plane && (id === 'stamp' || id === 'detail' || id === 'paint') ? null : (
           <button
             key={id}
             data-tool={id}
@@ -75,6 +77,7 @@ export function Tools({ s }: { s: Studio }) {
             title={name + ' · ' + key}
           >
             <Icon />
+            {id === 'paint' && <span>색칠</span>}
             {id === 'zone' && <span className="ms-pen-tool">영역</span>}
             {id === 'track' && <span className="ms-pen-tool">노선</span>}
             {id === 'stamp' && <span>{tool === 'stamp' ? s.next : '기호 찍기'}</span>}
@@ -151,6 +154,25 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
                 ? s.ids.length + '곳 선택'
                 : '지도'}
         </ContextMenu.Label>
+        {s.tool === 'paint' && s.paint.menu && (
+          <>
+            {item(PaintBucket, s.paint.active.text + ' 분류로 칠하기', () => s.paint.assign([s.paint.menu!]))}
+            {item(Pipette, '이 지역의 색과 무늬 가져오기', () => s.paint.sample(s.paint.menu!), 'F')}
+            {item(Eraser, '색칠만 지우기', () => s.paint.assign([s.paint.menu!], true), 'Shift')}
+            <ContextMenu.Separator />
+          </>
+        )}
+        {s.tool !== 'paint' && s.regions.length > 0 && (
+          <>
+            {item(PaintBucket, '분류로 색칠하기', () => s.paint.open(), 'S')}
+            {item(Eraser, '색칠만 지우기', () =>
+              s.paint.assign(
+                s.regions.map((id) => ({ id })),
+                true,
+              ),
+            )}
+          </>
+        )}
         {!!s.districts.length && (
           <>
             {s.districts.length === 1 &&

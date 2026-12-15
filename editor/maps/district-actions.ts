@@ -1,3 +1,4 @@
+import { editRegionStyle } from '../../src/maps/categories/edit'
 import type { Studio } from './useMapStudio'
 import { composeKorea } from '../../src/maps/map-compose'
 import { districts } from '../../src/maps/korea-geography'
@@ -38,7 +39,7 @@ export function styleDistrict(
     if (patch === 'clear') return { id: r.id }
     if (patch === 'stamp' || patch === 'mark')
       return { ...r, label: labels[i], ...(patch === 'stamp' && s.paintOnStamp && { fill: r.fill ?? '#b2b2b2' }) }
-    return { ...r, ...patch }
+    return editRegionStyle(m, r, patch)
   })
   changeDistrict(s, { regions: rowsOf(rows) }, key)
 }

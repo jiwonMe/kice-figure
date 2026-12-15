@@ -1,5 +1,6 @@
 import type {GroupMark, Mark} from "vega";
 import {koreaLayout, koreaAttribution, allRegions, type KoreaInset, type KoreaView} from "./korea-geography.js";
+import {categoryMarks} from "./categories/key.js";
 import {lensMarks} from "./lens/paint.js";
 import type {MapLens} from "./lens/model.js";
 import {districtMarks, type DistrictView} from "./district-view.js";
@@ -74,6 +75,7 @@ export interface KoreaMapMark {
   zones?: MapZone[];
   regions?: MapRegion[];
   classes?: MapClasses;
+  categories?: import("./categories/model.js").MapCategories;
 }
 const val = <const T>(value: T) => ({value});
 export function koreaMap(m: KoreaMapMark): GroupMark {
@@ -82,6 +84,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
     m.regions ?? [],
     allRegions(m.level).map((r) => r.id),
     m.classes,
+    m.categories,
   );
   const layout = koreaLayout(m);
   const {paths, scale, division, outline, coast} = layout;
@@ -223,6 +226,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
       ...cards.marks,
       ...(m.districtView ? districtMarks(m, m.districtView, koreaMap) : []),
       ...(m.lenses?.length ? lensMarks(m, koreaMap) : []),
+      ...categoryMarks(m),
     ],
   };
 }

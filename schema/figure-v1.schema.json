@@ -95050,6 +95050,204 @@
         "components"
       ]
     },
+    "mapCategories": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "text": {
+                "type": "string"
+              },
+              "fill": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "pattern": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "hatch",
+                      "dots",
+                      "brick",
+                      "crosses",
+                      "chevron",
+                      "bars",
+                      "pebbles",
+                      "grain",
+                      "fibers",
+                      "tile"
+                    ]
+                  },
+                  "symbols": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "enum": [
+                            "dot",
+                            "ring",
+                            "cross",
+                            "vee",
+                            "bar",
+                            "diamond",
+                            "triangle",
+                            "square"
+                          ]
+                        },
+                        "u": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "v": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "angle": {
+                          "type": "number"
+                        },
+                        "scale": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 8
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "u",
+                        "v"
+                      ]
+                    }
+                  },
+                  "pitch": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "offset": {
+                    "type": "number"
+                  },
+                  "angle": {
+                    "type": "number"
+                  },
+                  "spacing": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "size": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "phase": {
+                    "type": "number"
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "seed": {
+                    "type": "integer"
+                  },
+                  "length": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "opacity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "spacing"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "text",
+              "fill"
+            ]
+          }
+        },
+        "legend": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "title": {
+              "type": "string"
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "spacing": {
+              "type": "number",
+              "minimum": 0
+            },
+            "swatchWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "swatchHeight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "horizontal": {
+              "type": "boolean"
+            },
+            "frame": {
+              "type": "boolean"
+            },
+            "includeEmpty": {
+              "type": "boolean"
+            },
+            "other": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ]
+        }
+      },
+      "required": [
+        "groups"
+      ]
+    },
     "mapClasses": {
       "type": "object",
       "additionalProperties": false,
@@ -96615,6 +96813,10 @@
                     "type": "string",
                     "pattern": "^[0-9]{5}$"
                   },
+                  "category": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
                   "fill": {
                     "type": "string",
                     "pattern": "\\S"
@@ -97186,6 +97388,10 @@
                 "type": "string",
                 "pattern": "^[0-9]{2}([0-9]{3})?$"
               },
+              "category": {
+                "type": "string",
+                "pattern": "\\S"
+              },
               "fill": {
                 "type": "string",
                 "pattern": "\\S"
@@ -97548,6 +97754,9 @@
         },
         "classes": {
           "$ref": "#/definitions/mapClasses"
+        },
+        "categories": {
+          "$ref": "#/definitions/mapCategories"
         },
         "locked": {
           "type": "boolean",
@@ -99567,6 +99776,10 @@
                 "type": "string",
                 "pattern": "^[0-9]{3}$"
               },
+              "category": {
+                "type": "string",
+                "pattern": "\\S"
+              },
               "fill": {
                 "type": "string",
                 "pattern": "\\S"
@@ -99980,6 +100193,10 @@
                     "type": "string",
                     "pattern": "^[A-Z]{2,3}-[0-9A-Z]{1,6}$"
                   },
+                  "category": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
                   "fill": {
                     "type": "string",
                     "pattern": "\\S"
@@ -100347,6 +100564,9 @@
         },
         "classes": {
           "$ref": "#/definitions/mapClasses"
+        },
+        "categories": {
+          "$ref": "#/definitions/mapCategories"
         },
         "locked": {
           "type": "boolean",

@@ -1,5 +1,6 @@
+import {categoryKey} from "./categories/key.js";
 import {dragLens} from "./lens/edit.js";
-import {lensPart,type LensPart} from "./lens/model.js";
+import {lensPart, type LensPart} from "./lens/model.js";
 import {districtLink, districtDock} from "./district-view.js";
 import {dragWorldBar} from "./world-distance.js";
 import {dragWind, type WindPart} from "./wind/drag.js";
@@ -58,6 +59,8 @@ export type MapPart =
   | "corner"
   | "scale"
   | "km"
+  | "categoryLegend"
+  | "categorySize"
   | "legend"
   | "pinLegend"
   | "pinRadius"
@@ -233,6 +236,20 @@ export function dragMap(
   if (part === "pinLegend" && m.pinScale?.legend) {
     const k = pinLegendLayout(m)!;
     return {...m, pinScale: {...m.pinScale, legend: {...m.pinScale.legend, ...move(k)}}};
+  }
+  if ((part === "categoryLegend" || part === "categorySize") && m.categories?.legend) {
+    const l = m.categories.legend;
+    if (part === "categoryLegend") return {...m, categories: {...m.categories, legend: {...l, ...move(l)}}};
+    const key = categoryKey(m);
+    if (!key) return m;
+    const {width: w, height: h} = key.box;
+    const fs = key.layout.fs;
+    const raw = fs * (1 + (dx * w + dy * h) / (w * w + h * h));
+    const fontSize = mapRound(clamp(shift ? Math.round(raw) : raw, 1, 300));
+    const legend = {...l, fontSize};
+    for (const k of ["spacing", "swatchWidth", "swatchHeight"] as const)
+      if (l[k] != null) legend[k] = mapRound((l[k] * fontSize) / fs);
+    return {...m, categories: {...m.categories, legend}};
   }
   if (part === "legend" && m.classes?.legend) {
     const l = m.classes.legend;

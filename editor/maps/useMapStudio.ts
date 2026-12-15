@@ -1,3 +1,6 @@
+import { useMapPaint } from './categories/useMapPaint'
+import { resolveCategory } from '../../src/maps/categories/model'
+import { editRegionStyle } from '../../src/maps/categories/edit'
 import { usePointSnapping } from '../canvas/snapping/PointSnapSwitch'
 import { useMapPen } from './routes/useMapPen'
 import type { ZoneSelection, ZoneStyle } from '../../src/maps/zones/edit'
@@ -57,7 +60,7 @@ export const sequences = [
   ['number', '1 · 2 · 3'],
 ]
 export type Mode = 'edit' | 'proof' | 'print'
-export type Tool = 'select' | 'stamp' | 'hand' | 'point' | 'area' | 'route' | 'track' | 'zone' | 'detail'
+export type Tool = 'select' | 'stamp' | 'hand' | 'point' | 'area' | 'route' | 'track' | 'zone' | 'detail' | 'paint'
 type Entry = { districts?: string[]; map: MapMark; ids: string[]; road?: RouteSelection; zone?: ZoneSelection }
 type Timeline = { back: Entry[]; now: Entry; next: Entry[]; key?: string; time?: number }
 export const union = (a: string[], b: string[]) => [...new Set([...a, ...b])]
@@ -95,7 +98,7 @@ export function useMapStudio(
     m.type === 'worldMap' && coordinateGrid(m)
       ? selectedTool === 'stamp'
         ? 'point'
-        : selectedTool === 'detail'
+        : selectedTool === 'detail' || selectedTool === 'paint'
           ? 'select'
           : selectedTool
       : selectedTool
@@ -124,7 +127,7 @@ export function useMapStudio(
           : JSON.stringify(m.include ?? 'world')
   const places = useMemo(() => (scope === 'coordinate-grid' ? [] : mapPlaces(m)), [scope])
   const names = useMemo(() => new Map(places.map((p) => [p.id, p])), [places])
-  const rows = useMemo(() => new Map(rowsOf(m).map((r) => [r.id, r])), [m])
+  const rows = useMemo(() => new Map(rowsOf(m).map((r) => [r.id, resolveCategory(r, m.categories)])), [m])
   const paths = useMemo(
     () => (m.type === 'koreaMap' ? koreaPaths(m) : zooming ? [] : worldPaths(m)),
     [m, zooming, atlas.ready],
@@ -252,7 +255,7 @@ export function useMapStudio(
     notify('')
   }
   function setTool(t: Tool, reuse?: ZoneStyle) {
-    if (t === 'detail' && m.type === 'worldMap' && coordinateGrid(m)) return
+    if ((t === 'detail' || t === 'paint') && m.type === 'worldMap' && coordinateGrid(m)) return
     if (t === 'detail' && ((m.type === 'worldMap' ? m.enlargements : m.lenses)?.length ?? 0) >= 8) {
       notify('확대도는 여덟 개까지 놓을 수 있습니다.')
       return
@@ -269,6 +272,7 @@ export function useMapStudio(
       pen.begin()
       if (t === 'detail' || (t !== 'select' && (road.pick || zone.pick || districts.length))) select([])
     }
+    if (t === 'paint') side('options')
     switchTool(t)
     view('edit')
     from(undefined)
@@ -296,7 +300,7 @@ export function useMapStudio(
   function style(patch: Partial<MapRegion>, key?: string) {
     if (patch.fill || patch.pattern) feature('shade')
     change(
-      patchRows(m, regions, (r) => ({ ...r, ...patch })),
+      patchRows(m, regions, (r) => editRegionStyle(m, r, patch)),
       ids,
       key,
     )
@@ -310,7 +314,7 @@ export function useMapStudio(
       ? patchRows(
           changed,
           which.filter((id) => pinIndex(id) < 0),
-          (r) => (r.fill || r.value !== undefined ? r : { ...r, fill: '#c4c4c4' }),
+          (r) => (r.fill || r.category || r.value !== undefined ? r : { ...r, fill: '#c4c4c4' }),
         )
       : changed
     change(colored, which)
@@ -318,6 +322,11 @@ export function useMapStudio(
   }
   function pick(id: string, mod = false, fromList = false) {
     if (mode === 'print') setMode('edit')
+    if (tool === 'paint' && pinIndex(id) < 0 && !mod && !additive) {
+      if (paint.action === 'sample') paint.sample({ id })
+      else paint.assign([{ id }], paint.action === 'erase')
+      return
+    }
     if (tool === 'route' && pinIndex(id) >= 0) return connect(pinIndex(id))
     if (tool === 'stamp' && pinIndex(id) < 0 && !mod) {
       if (label(id)) {
@@ -328,7 +337,9 @@ export function useMapStudio(
       feature('stamp')
       const map = changeLabels(m, [id], () => ({ label: next }))
       const filled = paintOnStamp
-        ? patchRows(map, [id], (r) => (r.fill || r.value !== undefined ? r : { ...r, fill: '#c4c4c4' }))
+        ? patchRows(map, [id], (r) =>
+            r.fill || r.category || r.value !== undefined ? r : { ...r, fill: '#c4c4c4' },
+          )
         : map
       const result = arrangeLabels(filled, mapItems(filled, paths), [id])
       change(result, union(ids, [id]))
@@ -415,9 +426,19 @@ export function useMapStudio(
     change(next, [], undefined, undefined, { zone: next.zones!.length - 1, points: [] })
     notify('점선으로 묶었습니다. 선 위의 점을 끌어 모양을 다듬어 보세요.')
   }
-  const enlargeLabel = m.type === 'koreaMap' ? '원형 확대도 만들기' : points.length ? '선택 지점 확대도 만들기' : '선택 지역 확대도 만들기'
+  const enlargeLabel =
+    m.type === 'koreaMap'
+      ? '원형 확대도 만들기'
+      : points.length
+        ? '선택 지점 확대도 만들기'
+        : '선택 지역 확대도 만들기'
   function enlargeSelection() {
-    const box = m.type === 'koreaMap' ? lensSelection(ids, paths, items) : points.length ? pointWindow(m, points, items) : regionWindow(m, regions, paths)
+    const box =
+      m.type === 'koreaMap'
+        ? lensSelection(ids, paths, items)
+        : points.length
+          ? pointWindow(m, points, items)
+          : regionWindow(m, regions, paths)
     if (!box) {
       notify('선택이 전도를 벗어나거나 너무 넓습니다. 지도 범위를 조정한 뒤 다시 시도하세요.')
       return
@@ -428,7 +449,11 @@ export function useMapStudio(
     if (m.type === 'koreaMap') {
       const next = addLens(m, box, fitted)
       if (next === m) {
-        notify((m.lenses?.length ?? 0) >= 8 ? '확대도는 여덟 개까지 놓을 수 있습니다.' : '지도 안에서 더 좁은 범위를 선택하세요.')
+        notify(
+          (m.lenses?.length ?? 0) >= 8
+            ? '확대도는 여덟 개까지 놓을 수 있습니다.'
+            : '지도 안에서 더 좁은 범위를 선택하세요.',
+        )
         return
       }
       feature('inset')
@@ -532,8 +557,22 @@ export function useMapStudio(
     const center = { x: m.width / 2, y: m.height / 2 }
     change(moveMap(m, center, center, factor), ids, 'zoom')
   }
+  const paint = useMapPaint({
+    m,
+    items,
+    change,
+    select,
+    selectDistricts,
+    notify,
+    activate: () => setTool('paint'),
+    shade: () => {
+      feature('paint')
+      if (paint.shape !== 'free') feature('paintArea')
+    },
+  })
   return {
     m,
+    paint,
     page,
     road,
     zone,

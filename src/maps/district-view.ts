@@ -72,6 +72,7 @@ export function districtMap(m: KoreaMapMark, q: DistrictView): KoreaMapMark {
     detail: m.detail,
     islandMinKm2: m.islandMinKm2,
     regions: q.regions,
+    categories: m.categories && {...m.categories, legend: undefined},
     rivers: q.rivers,
   };
 }

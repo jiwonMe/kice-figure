@@ -1,3 +1,4 @@
+import { categoryKey } from '../../src/maps/categories/key'
 import { readoutBox } from '../../src/maps/pin-readout'
 import { WindOverlay } from './wind/WindOverlay'
 import { PieOverlay } from './PieOverlay'
@@ -351,13 +352,15 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
     </g>
   )
 }
-export function MapFurniture({ m, u }: { m: MapMark; u: number }) {
-  const key = pinLegendLayout(m)
-  const legend = legendBox(m)
+export function MapFurniture({ m, u, categoryOnly }: { m: MapMark; u: number; categoryOnly?: boolean }) {
+  const key = !categoryOnly && pinLegendLayout(m)
+  const legend = !categoryOnly && legendBox(m)
+  const category = categoryKey(m)?.box
   return (
     <g className="ms-furniture">
-      {m.type === 'worldMap' && <GraticuleOverlay m={m} u={u} />}
-      {m.type === 'koreaMap' &&
+      {!categoryOnly && m.type === 'worldMap' && <GraticuleOverlay m={m} u={u} />}
+      {!categoryOnly &&
+        m.type === 'koreaMap' &&
         m.insets?.map((q) => (
           <g key={q.area} className="ms-inset">
             <rect
@@ -393,6 +396,22 @@ export function MapFurniture({ m, u }: { m: MapMark; u: number }) {
             </circle>
           </g>
         ))}
+      {category && (
+        <g className="ms-inset">
+          <rect data-ms="categoryLegend" {...category} className="ms-drag-box" vectorEffect="non-scaling-stroke">
+            <title>분류 범례 이동 · 더블클릭해 편집</title>
+          </rect>
+          <circle
+            data-ms="categorySize"
+            cx={category.x + category.width}
+            cy={category.y + category.height}
+            r={5 * u}
+            vectorEffect="non-scaling-stroke"
+          >
+            <title>분류 범례 크기</title>
+          </circle>
+        </g>
+      )}
       {legend && (
         <rect data-ms="legend" {...legend} className="ms-drag-box" vectorEffect="non-scaling-stroke">
           <title>범례 이동</title>

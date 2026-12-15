@@ -58,14 +58,25 @@ export function changeLevel(m: KoreaMapMark, level: KoreaMapMark["level"]) {
       regions.push({...row, id: area.id});
       continue;
     }
-    const {fill} = row;
+    const {fill, category, pattern} = row;
+    const complete = ids.every((id) => lookup.has(id));
+    const uniform = old.every((o) => o.category === category && JSON.stringify(o.pattern) === JSON.stringify(pattern));
     if (
-      !ids.every((id) => lookup.has(id)) ||
+      !complete ||
+      !uniform ||
       old.some((o) => o.fill !== fill || o.value !== undefined || o.label || o.radius || o.symbolFill || o.leader)
     )
       conflicts.push(...old.map((o) => o.id));
-    if (fill && old.every((o) => o.fill === fill) && ids.every((id) => lookup.has(id)))
-      regions.push({id: area.id, fill});
+    if (complete) {
+      const sameFill = fill && old.every((o) => o.fill === fill);
+      if (sameFill || (uniform && (category || pattern)))
+        regions.push({
+          id: area.id,
+          ...(sameFill && {fill}),
+          ...(uniform && category && {category}),
+          ...(uniform && pattern && {pattern}),
+        });
+    }
   }
   const {include, ...rest} = m;
   return {map: {...rest, level, regions}, conflicts: [...new Set(conflicts)]};
