@@ -3,7 +3,32 @@ import {printLabelWidth} from "../print/typography.js";
 import type {CardStyle} from "./card-types.js";
 
 type Run = {text: string; blank: boolean; underline: boolean; width: number; gap: number};
-export type CardLine = {runs: Run[]; width: number};
+export type CardLine = {runs: Run[]; width: number; inkSize?: number};
+
+/** Preserve the answer slot and any hanging number. A severely overfull
+ * row still expands the frame instead of producing illegible small type. */
+function fitHardLine(line: CardLine, size: number, room: number) {
+  if (line.width <= room) return;
+  const gaps = line.runs.filter((r) => r.gap > 0);
+  const reducible = (r: Run) => Math.max(0, r.gap - size * 0.115);
+  const spare = gaps.reduce((n, r) => n + reducible(r), 0);
+  if (spare > 0) {
+    const ratio = Math.min(1, (line.width - room) / spare);
+    for (const r of gaps) {
+      const delta = ratio * reducible(r);
+      r.gap -= delta;
+      line.width -= delta;
+    }
+  }
+  if (line.width <= room + 1e-6) return;
+  const visible = line.runs.filter((r) => !r.blank);
+  const ink = visible.reduce((n, r) => n + r.width, 0);
+  if (!ink) return;
+  const scale = Math.max(0.8, 1 - (line.width - room) / ink);
+  line.inkSize = size * scale;
+  for (const r of visible) r.width *= scale;
+  line.width -= ink * (1 - scale);
+}
 
 // Only explicit double brackets create an answer box. Ordinary parentheses,
 // single brackets, punctuation, and hard line breaks are kept as entered.
@@ -15,6 +40,7 @@ export function textLines(
   minimumSpace?: number,
 ) {
   const lines: CardLine[] = [];
+  const fit = c.fitLines && c.wrap === false;
   const room = (i = lines.length) => (typeof available === "number" ? available : available(i));
   const measure = (t: string) => printLabelWidth(t, size, c.font);
   // The print layout trims standalone runs. Measure the space between
@@ -45,7 +71,13 @@ export function textLines(
         prev = undefined;
         gap = 0;
       }
-      if (!blank && prev && !prev.blank && prev.underline === underline && (!spaces || c.align !== "justify")) {
+      if (
+        !blank &&
+        prev &&
+        !prev.blank &&
+        prev.underline === underline &&
+        (!spaces || (c.align !== "justify" && !fit))
+      ) {
         prev.text += spaces + t;
         prev.width += gap + w;
       } else row.runs.push({text: t, blank, underline, width: w, gap});
@@ -68,6 +100,7 @@ export function textLines(
     }
     finish();
   }
+  if (fit) lines.forEach((line, i) => fitHardLine(line, size, room(i)));
   if (c.align === "justify") {
     // Korean exam cards often have explicit line breaks. Keep a short
     // concluding line left aligned, even when followed by a new paragraph.
@@ -102,7 +135,15 @@ export function cardLayout(c: CardStyle, text: string, fs = 18, footer?: CardFoo
     ? textLines(
         titleText,
         titleSize,
-        {...c, paddingX: px, paddingY: py, badgeRadius: c.badgeRadius ?? fs * 0.63, align: titleAlign, wrap: false},
+        {
+          ...c,
+          fitLines: c.wrap === false && c.fitLines,
+          paddingX: px,
+          paddingY: py,
+          badgeRadius: c.badgeRadius ?? fs * 0.63,
+          align: titleAlign,
+          wrap: false,
+        },
         c.width - px - right,
       )
     : undefined;

@@ -84,6 +84,7 @@ export function CardControls(props: ScienceProps<ExamCardMark>) {
       {choose(['font'], '글꼴', { 'kice:gothic': '고딕', 'kice:serif': '명조' })}
       {choose(['align'], '정렬', { left: '왼쪽', center: '가운데', right: '오른쪽', justify: '양쪽 맞춤' })}
       {toggle(['wrap'], '자동 줄 바꿈', true)}
+      {m.wrap === false && toggle(['fitLines'], '긴 줄을 너비에 맞춤', false)}
       {num(['leading'], '줄 간격', leading, 1, 300)}
       {m.text.includes('[[') && num(['blankWidth'], '답란 너비', fs * 3.25, 1, 600)}
       {text(['labelFill'], '글자색', '#111111')}

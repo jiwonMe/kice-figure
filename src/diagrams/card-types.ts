@@ -20,6 +20,8 @@ export interface CardStyle {
   leaderHalo?: number;
   font?: "kice:gothic" | "kice:serif";
   wrap?: boolean;
+  /** Keep hard breaks and fit wide lines by adjusting spaces before glyph size. */
+  fitLines?: boolean;
   align?: "left" | "center" | "right" | "justify";
   fill?: string;
   stroke?: string;

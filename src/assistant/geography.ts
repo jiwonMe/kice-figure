@@ -494,7 +494,7 @@ export function mapGuidance(
     );
   if (/행적|제목|설명카드|연표|지시선.*여백/.test(query))
     notes.push(
-      "카드에 첫 줄 제목과 본문이 있으면 label에서 줄바꿈으로 구분하고 card.titleSize를 지정한다. titleAlign은 left, center, right 중 하나, titleGap은 제목 아래 여백, titleRule은 가로 구분선, leaderHalo는 지시선 양쪽 흰 여백이다.",
+      "카드에 첫 줄 제목과 본문이 있으면 label에서 줄바꿈으로 구분하고 card.titleSize를 지정한다. titleAlign은 left, center, right 중 하나, titleGap은 제목 아래 여백, titleRule은 가로 구분선, leaderHalo는 지시선 양쪽 흰 여백이다. 원도대로 줄바꿈을 고정할 때는 card.wrap=false, fitLines=true를 함께 지정한다.",
     );
   if (/지명|도시명|장소명|설명상자|설명카드|설명문|사건을/.test(query))
     notes.push(

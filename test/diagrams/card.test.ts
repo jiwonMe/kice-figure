@@ -124,3 +124,25 @@ test("a first-line heading uses a separate size and gap, keeps the body editable
     [...sources.values()].filter((p) => p.join("/") === "marks/0/text" && textAlignmentMode(p) === "block").length >= 3,
   );
 });
+test("hard line fitting reduces gaps first and preserves badge clearances, inline answers and automatic wrapping", () => {
+  const c = {width: 560, wrap: false, align: "justify" as const, paddingX: 5, blankWidth: 46};
+  const text = "[[A]]에서 __외교 사절__로 파견됨.";
+  const nat = cardLayout(c, text, 18).rows[0];
+  const short = cardLayout({...c, width: nat.width + 9, fitLines: true}, text, 18);
+  assert.ok(short.rows[0].width < nat.width);
+  assert.equal(short.rows[0].inkSize, undefined);
+  const width = nat.width - nat.runs.reduce((total, r) => total + r.gap, 0) + 5;
+  const fit = cardLayout({...c, width, fitLines: true}, text, 18);
+  assert.ok(Math.abs(fit.width - width) < 0.01);
+  assert.ok(fit.rows[0].inkSize && fit.rows[0].inkSize < 18);
+  assert.equal(fit.rows[0].runs[0].width, 46);
+  assert.ok(fit.rows[0].runs.some((run) => run.underline));
+  const tiny = cardLayout({...c, width: 45, fitLines: true}, text, 18);
+  assert.ok(tiny.width > 45);
+  assert.equal(tiny.rows[0].inkSize, 18 * 0.8);
+  const auto = {...c, width: 94, wrap: true};
+  assert.deepEqual(cardLayout({...auto, fitLines: true}, text, 18), cardLayout(auto, text, 18));
+  const b = cardLayout({...c, width, fitLines: true, badge: "1", badgeX: 12, badgeY: 12}, text + "\n끝", 18);
+  assert.ok(b.rows[0].x > b.rows[1].x);
+  assert.equal(b.rows[1].inkSize, undefined);
+});

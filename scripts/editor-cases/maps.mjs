@@ -1817,6 +1817,8 @@ export default {
     await body.blur();
     await input(page, "첫 줄을 제목으로").check();
     await input(page, "제목 구분선").check();
+    await input(page, "자동 줄 바꿈").uncheck();
+    await input(page, "긴 줄을 너비에 맞춤").check();
     await input(page, "지시선 흰 여백").check();
     await selectChoice(input(page, "제목 정렬"), "center");
     await wait(420);
@@ -1830,6 +1832,8 @@ export default {
     await shot("map-card-title");
     await result(page);
     const q = (await get()).pins[0];
+    assert.equal(q.card.fitLines, true);
+    assert.equal(q.card.wrap, false);
     assert.equal(q.card.titleAlign, "center");
     assert.equal(q.card.titleRule, true);
     assert.ok(q.card.titleGap > 0 && q.card.leaderHalo > 0);

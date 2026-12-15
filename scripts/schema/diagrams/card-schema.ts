@@ -15,6 +15,7 @@ const fields = {
   leaderHalo: distance,
   font: {enum: ["kice:gothic", "kice:serif"]},
   wrap: flag,
+  fitLines: flag,
   align: {enum: ["left", "center", "right", "justify"]},
   fill: id,
   stroke: id,

@@ -67,7 +67,7 @@ export function paintCardLine(
     u += run.gap;
     if (run.blank) p.rect(u, v - fs * 0.655, run.width, fs * 1.31, Math.max(sw, fs * 0.04), "white", ink);
     p.text(u + (run.blank ? run.width / 2 : 0), v, run.text, {
-      fontSize: fs,
+      fontSize: run.blank ? fs : (row.inkSize ?? fs),
       font,
       fill: color,
       align: run.blank ? "center" : "left",

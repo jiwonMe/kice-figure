@@ -22098,6 +22098,9 @@
                   "wrap": {
                     "type": "boolean"
                   },
+                  "fitLines": {
+                    "type": "boolean"
+                  },
                   "align": {
                     "enum": [
                       "left",
@@ -64086,6 +64089,9 @@
         "wrap": {
           "type": "boolean"
         },
+        "fitLines": {
+          "type": "boolean"
+        },
         "align": {
           "enum": [
             "left",
@@ -96337,6 +96343,9 @@
                   "wrap": {
                     "type": "boolean"
                   },
+                  "fitLines": {
+                    "type": "boolean"
+                  },
                   "align": {
                     "enum": [
                       "left",
@@ -97453,6 +97462,9 @@
                       "wrap": {
                         "type": "boolean"
                       },
+                      "fitLines": {
+                        "type": "boolean"
+                      },
                       "align": {
                         "enum": [
                           "left",
@@ -98061,6 +98073,9 @@
                     ]
                   },
                   "wrap": {
+                    "type": "boolean"
+                  },
+                  "fitLines": {
                     "type": "boolean"
                   },
                   "align": {
@@ -100158,6 +100173,9 @@
                   "wrap": {
                     "type": "boolean"
                   },
+                  "fitLines": {
+                    "type": "boolean"
+                  },
                   "align": {
                     "enum": [
                       "left",
@@ -100971,6 +100989,9 @@
                   "wrap": {
                     "type": "boolean"
                   },
+                  "fitLines": {
+                    "type": "boolean"
+                  },
                   "align": {
                     "enum": [
                       "left",
@@ -101561,6 +101582,9 @@
                         ]
                       },
                       "wrap": {
+                        "type": "boolean"
+                      },
+                      "fitLines": {
                         "type": "boolean"
                       },
                       "align": {

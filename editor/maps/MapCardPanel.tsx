@@ -144,6 +144,15 @@ export function MapCardPanel({ s }: { s: Studio }) {
           자동 줄 바꿈
         </Toggle>
       </div>
+      {card.wrap === false && (
+        <Toggle
+          checked={!!card.fitLines}
+          change={(fitLines) => patch({ fitLines })}
+          tip="띄어쓰기부터 좁히고 긴 줄만 글자를 최대 20% 줄입니다. 답란 너비는 유지됩니다."
+        >
+          긴 줄을 너비에 맞춤
+        </Toggle>
+      )}
       <div className="ms-row">
         <SearchSelect
           aria-label="카드 글꼴"
