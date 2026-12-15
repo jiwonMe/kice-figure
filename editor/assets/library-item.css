@@ -13,27 +13,70 @@
   max-width: 100%;
   white-space: nowrap;
 }
-.library-item .library-more,
-.library-item .library-more:hover {
+
+.library-item :is(.library-more, .library-peek, .library-save) {
   position: absolute;
   top: 8px;
-  right: 8px;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 26px;
-  color: white;
-  background: #28282d;
+  width: 29px;
+  height: 28px;
+  color: #f5f5f5;
+  background: #28282df5;
   border: 1px solid #ffffff24;
   box-shadow: 0 2px 5px #0002;
   border-radius: 6px;
 }
-.library-item .library-more:is(:hover, :focus-visible, [data-state='open']) {
+.library-more {
+  right: 8px;
+}
+.library-peek {
+  right: 41px;
+}
+.library-save {
+  left: 8px;
+}
+.library-save[aria-pressed='true'] svg,
+.peek-star[aria-pressed='true'] svg {
+  fill: #ffd36f;
+  color: #ffd36f;
+}
+.library-item :is(.library-more, .library-peek, .library-save):is(:hover, :focus-visible, [data-state='open']) {
   background: #0c78cf;
 }
 @media (hover: hover) and (pointer: fine) {
-  .library-item:not(:hover, :focus-within) .library-more:not([data-state='open']) {
+  .library-item:not(:hover, :focus-within)
+    :is(.library-more, .library-peek, .library-save):not([data-state='open'], [aria-pressed='true']) {
     opacity: 0;
+  }
+}
+@media (pointer: coarse) {
+  .library-item :is(.library-more, .library-peek, .library-save) {
+    top: 4px;
+    width: 32px;
+    height: 30px;
+    color: #4c5059;
+    background: #f6f6f7;
+    border-color: #00000010;
+    box-shadow: none;
+  }
+  .library-save[aria-pressed='true'] svg {
+    fill: #ffcf58;
+    color: #9d6700;
+  }
+  .library-item :is(.library-more, .library-peek, .library-save):active {
+    background: #ddd;
+    color: #20597c;
+  }
+  .library-item .library-card img {
+    padding-top: 36px;
+    height: 144px;
+  }
+  .library-more {
+    right: 5px;
+  }
+  .library-save {
+    left: 5px;
   }
 }
 .library-item-menu {

@@ -1,26 +1,34 @@
 import { SearchSelect } from '@/components/ui/search-select'
+import { LibraryPreview } from './LibraryPreview'
+import { libraryIndex } from '../../src/workspace/figure-search'
+import { useCollections, type Shelf } from './useCollections'
+import './library.css'
 import { LibraryItem } from './LibraryItem'
 import { editorError } from '../workspace/analytics'
 import { scienceFormats, type FigureFormat } from '../science-catalog'
-import { useEffect, useMemo, useState } from 'react'
-import { FolderOpen, LayoutGrid, Search, Upload, Layers2, PencilRuler, ImagePlus } from 'lucide-react'
+import { useEffect, useMemo, useState, useRef, type KeyboardEvent } from 'react'
+import {
+  SquarePen,
+  FolderOpen,
+  LayoutGrid,
+  Search,
+  Upload,
+  Layers2,
+  PencilRuler,
+  ImagePlus,
+  History,
+  Star,
+  X,
+  RotateCcw,
+} from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog'
 import { Input } from '../components/ui/input'
 import { Button } from '../components/ui/button'
 import { readReference, type ReferenceImage } from './Reference'
-import {
-  caption,
-  exams,
-  readEntry,
-  readOriginal,
-  recordChoice,
-  type Entry,
-  type LibraryMode,
-} from './library-data'
+import { exams, readEntry, readOriginal, recordChoice, type Entry, type LibraryMode } from './library-data'
 
 const formats = { geographic: '좌표 지도', circuit: '회로도', mathDiagram: '수학 작도', ...scienceFormats }
 const unique = <T,>(items: T[]) => Array.from(new Set(items))
-const norm = (s: string) => s.normalize('NFKC').replace(/\s/g, '').toLowerCase()
 const modesOfUse = [
   ['open', '도판 열기', FolderOpen, '기존 도판을 열어 편집합니다. 이미지 도판은 한 장의 레이어로 열립니다.'],
   ['blank', '백지에서 그리기', PencilRuler, '원본 크기의 빈 아트보드를 만들고 원본을 옆에 띄웁니다.'],
@@ -53,12 +61,16 @@ export function Library({
   async function choose(r: Entry, thumbnail: HTMLImageElement, mode: LibraryMode = intent) {
     recordChoice(r, mode)
     if (mode === 'open') {
+      shelves.visit(r.id)
       const preferred = r.formats?.find((f) => formats[f] === kind) ?? r.format
       return open(r.id, readEntry(r), preferred)
     }
     try {
       const image = await readOriginal(r, thumbnail)
-      if (thumbnail.isConnected) refer(image, mode === 'blank')
+      if (thumbnail.isConnected) {
+        shelves.visit(r.id)
+        refer(image, mode === 'blank')
+      }
     } catch {
       editorError('library')
       warn('원본을 불러올 수 없습니다. 다시 선택해 주세요.')
@@ -72,49 +84,101 @@ export function Library({
     [kind, setKind] = useState(''),
     [search, setSearch] = useState('')
   const [limit, setLimit] = useState(36)
-  const modes = unique(rows.map((r) => r.mode))
-  const filtered = useMemo(() => {
-    const seen = new Map<string, Entry>()
-    const keywords = search.trim().split(/\s+/).filter(Boolean).map(norm)
-    for (const r of rows) {
-      const available = r.formats ?? (r.format ? [r.format] : [])
-      if (
-        (mode && mode !== r.mode) ||
-        (sub && sub !== r.sub) ||
-        (subject && subject !== r.subject) ||
-        (year && +year !== r.year) ||
-        (exam && exam !== r.exam) ||
-        (kind &&
-          (kind === 'JSON'
-            ? !r.editable
-            : kind === '이미지'
-              ? r.editable
-              : !available.some((f) => formats[f] === kind)))
-      )
-        continue
-      if (keywords.length) {
-        const fields = norm(
-          [
-            r.id,
-            caption(r),
-            r.exam === 'SAMPLE' ? '수능 예비문항 예시문항' : '',
-            r.mode,
-            r.sub,
-            r.evidence,
-            r.terms,
-            ...available,
-            ...available.map((type) => formats[type]),
-          ].join(' '),
-        )
-        if (!keywords.every((k) => (/^\d+번$/.test(k) ? k === r.number + '번' : fields.includes(k)))) continue
-      }
-      if (!seen.has(r.id) || r.placement !== '부도구') seen.set(r.id, r)
+  const shelves = useCollections()
+  const [shelf, showShelf] = useState<Shelf>()
+  const [peek, preview] = useState<number>()
+  const searchBox = useRef<HTMLInputElement>(null)
+  const list = useRef<HTMLDivElement>(null)
+  const modes = useMemo(() => unique(rows.map((r) => r.mode)), [rows])
+  const find = useMemo(
+    () =>
+      libraryIndex(rows, (r) => {
+        const keys = r.formats ?? (r.format ? [r.format] : [])
+        return [...keys, ...keys.map((f) => formats[f])]
+      }),
+    [rows],
+  )
+  const only = shelf && shelves[shelf]
+  const filtered = useMemo(
+    () => find({ mode, sub, subject, year, exam, kind, query: search, only }),
+    [find, mode, sub, subject, year, exam, kind, search, only],
+  )
+  const current = peek === undefined || !filtered.length ? undefined : Math.min(filtered.length - 1, peek)
+  const hasFilters = !!(sub || subject || year || exam || kind || search)
+  const title = shelf === 'saved' ? '즐겨찾기' : shelf === 'recent' ? '최근 사용' : mode || '전체 기출'
+  useEffect(() => setLimit(36), [mode, sub, subject, year, exam, kind, search, shelf])
+  useEffect(() => {
+    if (!filtered.length) preview(undefined)
+  }, [filtered])
+  function reset() {
+    setSearch('')
+    setSub('')
+    setSubject('')
+    setYear('')
+    setExam('')
+    setKind('')
+  }
+  function browse(next: string, saved?: Shelf) {
+    setMode(next)
+    showShelf(saved)
+    setSub('')
+  }
+  function focusCard(i: number) {
+    if (!list.current || i < 0 || i >= filtered.length) return
+    const focus = () => {
+      const card = list.current?.querySelectorAll<HTMLButtonElement>('.library-card')[i]
+      if (card) {
+        card.focus({ preventScroll: true })
+        card.scrollIntoView({ block: 'nearest' })
+      } else searchBox.current?.focus()
     }
-    return [...seen.values()].sort(
-      (a, b) => Number(b.editable) - Number(a.editable) || b.year - a.year || a.id.localeCompare(b.id),
+    if (i < limit) focus()
+    else {
+      setLimit(Math.max(limit + 48, i + 1))
+      requestAnimationFrame(focus)
+    }
+  }
+  function keyboard(e: KeyboardEvent<HTMLDivElement>) {
+    if (
+      peek !== undefined ||
+      e.defaultPrevented ||
+      e.nativeEvent.isComposing ||
+      e.nativeEvent.keyCode === 229 ||
+      e.metaKey ||
+      e.altKey ||
+      e.ctrlKey
     )
-  }, [rows, mode, sub, subject, year, exam, kind, search])
-  useEffect(() => setLimit(36), [filtered])
+      return
+    const el = e.target as HTMLElement
+    if (el.closest('[role=combobox],[data-select-popup],[role=menu]')) return
+    if (el === searchBox.current) {
+      if (!filtered.length) return
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        preview(0)
+      }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault()
+        focusCard(0)
+      }
+      return
+    }
+    if (el.closest('input,textarea')) return
+    if (e.key === '/') {
+      e.preventDefault()
+      searchBox.current?.select()
+      return
+    }
+    if (!el.matches('.library-card') || !list.current) return
+    const cards = Array.from(list.current.querySelectorAll('.library-card'))
+    const i = cards.indexOf(el)
+    const columns = getComputedStyle(list.current).gridTemplateColumns.split(' ').length
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[e.key]
+    if (step === undefined) return
+    e.preventDefault()
+    if (i + step < 0 && e.key === 'ArrowUp') searchBox.current?.focus()
+    else if (i + step >= 0) focusCard(Math.min(filtered.length - 1, i + step))
+  }
   function filter(title: string, value: string, change: (v: string) => void, opts: string[]) {
     return (
       <SearchSelect aria-label={title} value={value} onValueChange={change}>
@@ -129,7 +193,16 @@ export function Library({
   }
   return (
     <Dialog open onOpenChange={(v) => !v && close()}>
-      <DialogContent className="library sm:max-w-[1100px]">
+      <DialogContent
+        className="library sm:max-w-[1100px]"
+        onKeyDown={keyboard}
+        onOpenAutoFocus={(e) => {
+          if (matchMedia('(pointer: fine)').matches) {
+            e.preventDefault()
+            searchBox.current?.focus()
+          }
+        }}
+      >
         <header>
           <FolderOpen />
           <DialogTitle>기출 라이브러리</DialogTitle>
@@ -188,22 +261,20 @@ export function Library({
           {error && <span role="alert">{error}</span>}
         </div>
         <div className="browse">
-          <nav>
-            {['', ...modes].map((v) => (
-              <button
-                key={v}
-                className={v === mode ? 'chosen' : ''}
-                onClick={() => {
-                  setMode(v)
-                  setSub('')
-                }}
-              >
-                {v || (
-                  <>
-                    <LayoutGrid />
-                    전체 기출
-                  </>
-                )}
+          <nav aria-label="기출 모음">
+            <button className={!mode && !shelf ? 'chosen' : ''} onClick={() => browse('')}>
+              <LayoutGrid /> 전체 기출
+            </button>
+            <button className={shelf === 'saved' ? 'chosen' : ''} onClick={() => browse('', 'saved')}>
+              <Star /> 즐겨찾기 {!!shelves.saved.length && <small>{shelves.saved.length}</small>}
+            </button>
+            <button className={shelf === 'recent' ? 'chosen' : ''} onClick={() => browse('', 'recent')}>
+              <History /> 최근 사용
+            </button>
+            <div className="library-rule" />
+            {modes.map((v) => (
+              <button key={v} className={v === mode ? 'chosen' : ''} onClick={() => browse(v)}>
+                {v}
               </button>
             ))}
           </nav>
@@ -212,10 +283,26 @@ export function Library({
               <div className="search">
                 <Search />
                 <Input
+                  ref={searchBox}
+                  aria-label="기출 검색"
                   placeholder="기출, 과목, 도판 유형 검색"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
+                {search ? (
+                  <button
+                    className="library-clear"
+                    aria-label="기출 검색어 지우기"
+                    onClick={() => {
+                      setSearch('')
+                      searchBox.current?.focus()
+                    }}
+                  >
+                    <X />
+                  </button>
+                ) : (
+                  <kbd>/</kbd>
+                )}
               </div>
               {filter(
                 '전체 유형',
@@ -236,9 +323,29 @@ export function Library({
               {filter('전체 형식', kind, setKind, ['JSON', ...Object.values(formats), '이미지'])}
             </div>
             <div className="summary">
-              <strong>
-                {mode || '전체 기출'} · {filtered.length.toLocaleString()}
+              <strong role="status">
+                {title} · {filtered.length.toLocaleString()}
               </strong>
+              {(!kind || ['JSON', '이미지'].includes(kind)) && (
+                <button
+                  className="library-editable"
+                  aria-label="편집 가능만 보기"
+                  aria-pressed={kind === 'JSON'}
+                  onClick={() => setKind(kind === 'JSON' ? '' : 'JSON')}
+                >
+                  <SquarePen /> 편집 가능
+                </button>
+              )}
+              {hasFilters && (
+                <button className="library-reset" onClick={reset}>
+                  <RotateCcw /> 초기화
+                </button>
+              )}
+              {shelf === 'recent' && !!shelves.recent.length && (
+                <button className="library-reset" onClick={shelves.clearRecent}>
+                  기록 지우기
+                </button>
+              )}
               {copied ? (
                 <>
                   <span className="link-copied" role="status">
@@ -255,22 +362,32 @@ export function Library({
                   )}
                 </>
               ) : (
-                <span>
-                  {intent !== 'open'
-                    ? '참조 이미지는 내보내는 파일에 포함되지 않습니다.'
-                    : kind === formats.circuit || mode.includes('회로')
-                      ? '회로도는 접속점을 드래그하거나 데이터 탭에서 연결을 편집합니다.'
-                      : kind === formats.geographic || mode.includes('지도')
-                        ? '좌표 지도는 경위도 또는 행정구역 코드로 편집합니다.'
-                        : 'JSON 도판을 열면 속성과 데이터 탭에서 내용을 바꿀 수 있습니다.'}
+                <span className="library-hint">
+                  {shelves.temporary ? (
+                    '이 창에서만 저장됩니다.'
+                  ) : intent !== 'open' ? (
+                    '참조 이미지는 내보내기에 포함되지 않습니다.'
+                  ) : (
+                    <>
+                      <kbd>↑</kbd>
+                      <kbd>↓</kbd> 이동 <kbd>Space</kbd> 미리보기
+                    </>
+                  )}
                 </span>
               )}
             </div>
-            <div className="results" key={[mode, sub, subject, year, exam, kind, search].join('/')}>
-              {filtered.slice(0, limit).map((r) => (
+            <div
+              className="results"
+              ref={list}
+              key={[shelf, mode, sub, subject, year, exam, kind, search].join('/')}
+            >
+              {filtered.slice(0, limit).map((r, i) => (
                 <LibraryItem
                   key={r.id}
                   row={r}
+                  preview={() => preview(i)}
+                  saved={shelves.saved.includes(r.id)}
+                  toggle={() => shelves.toggle(r.id)}
                   choose={choose}
                   copied={(message, manual) => announce({ message, manual })}
                   badge={
@@ -286,20 +403,21 @@ export function Library({
               ))}
               {!filtered.length && (
                 <div className="no-figures">
-                  <p>검색 결과가 없습니다.</p>
+                  <p>
+                    {shelf && !only?.length
+                      ? shelf === 'saved'
+                        ? '기출 카드의 별을 눌러 자주 쓰는 도판을 모아 보세요.'
+                        : '사용한 기출이 여기에 표시됩니다.'
+                      : '검색 결과가 없습니다.'}
+                  </p>
                   <Button
                     variant="secondary"
                     onClick={() => {
-                      setSearch('')
-                      setMode('')
-                      setSub('')
-                      setSubject('')
-                      setYear('')
-                      setExam('')
-                      setKind('')
+                      reset()
+                      browse('')
                     }}
                   >
-                    검색과 필터 지우기
+                    {shelf && !only?.length ? '전체 기출 보기' : '검색과 필터 지우기'}
                   </Button>
                 </div>
               )}
@@ -311,6 +429,20 @@ export function Library({
             </div>
           </section>
         </div>
+        {current !== undefined && (
+          <LibraryPreview
+            row={filtered[current]}
+            position={current}
+            total={filtered.length}
+            move={(step) => preview(Math.max(0, Math.min(filtered.length - 1, current + step)))}
+            close={() => preview(undefined)}
+            restore={() => focusCard(current)}
+            intent={intent}
+            choose={choose}
+            saved={shelves.saved.includes(filtered[current].id)}
+            toggle={() => shelves.toggle(filtered[current].id)}
+          />
+        )}
       </DialogContent>
     </Dialog>
   )

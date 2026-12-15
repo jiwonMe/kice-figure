@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Ellipsis, Layers2, FolderOpen, ExternalLink, PencilRuler, Link, Copy } from 'lucide-react'
+import { Ellipsis, Star, Expand, Layers2, FolderOpen, ExternalLink, PencilRuler, Link, Copy } from 'lucide-react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,10 +13,13 @@ import './library-item.css'
 type Props = {
   row: Entry
   badge: string
+  saved: boolean
+  toggle: () => void
+  preview: () => void
   choose: (row: Entry, img: HTMLImageElement, mode?: LibraryMode) => void
   copied: (message: string, manual?: string) => void
 }
-export function LibraryItem({ row, badge, choose, copied }: Props) {
+export function LibraryItem({ row, badge, choose, copied, saved, toggle, preview }: Props) {
   const [menu, showMenu] = useState(false)
   const thumbnail = useRef<HTMLImageElement>(null)
   function select(mode?: LibraryMode) {
@@ -39,13 +42,41 @@ export function LibraryItem({ row, badge, choose, copied }: Props) {
         showMenu(true)
       }}
     >
-      <button className="library-card" title={row.id + ' · ' + row.evidence} onClick={() => select()}>
+      <button
+        className="library-card"
+        title={row.id + ' · ' + row.evidence}
+        aria-keyshortcuts="Space"
+        onKeyDown={(e) => {
+          if (e.key === ' ') {
+            e.preventDefault()
+            if (!e.repeat) preview()
+          }
+        }}
+        onClick={() => select()}
+      >
         <img ref={thumbnail} loading="lazy" alt={row.id} src={'/library/' + row.id + '.png'} />
         <strong>{caption(row)}</strong>
         <span>
           <em className={row.editable ? 'blue' : ''}>{badge}</em>
           {row.sub} · {row.id.split('-').at(-1)}
         </span>
+      </button>
+      <button
+        className="library-save"
+        aria-label={caption(row) + ' 즐겨찾기'}
+        aria-pressed={saved}
+        title={saved ? '즐겨찾기 해제' : '즐겨찾기'}
+        onClick={toggle}
+      >
+        <Star />
+      </button>
+      <button
+        className="library-peek"
+        aria-label={caption(row) + ' 미리보기'}
+        title="미리보기 (Space)"
+        onClick={preview}
+      >
+        <Expand />
       </button>
       <DropdownMenu open={menu} onOpenChange={showMenu}>
         <DropdownMenuTrigger
@@ -64,6 +95,15 @@ export function LibraryItem({ row, badge, choose, copied }: Props) {
             if (e.button !== 0 || e.ctrlKey) e.preventDefault()
           }}
         >
+          <DropdownMenuItem onSelect={preview}>
+            <Expand />
+            미리보기
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={toggle}>
+            <Star />
+            {saved ? '즐겨찾기 해제' : '즐겨찾기 추가'}
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => select('open')}>
             <FolderOpen />
             {row.editable ? '도판 열기' : '이미지로 열기'}

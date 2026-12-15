@@ -1,0 +1,252 @@
+.library-preview {
+  display: flex;
+  flex-direction: column;
+  width: min(1100px, 96vw);
+  max-width: none;
+  height: min(880px, 92dvh);
+  border-radius: 15px;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  background: #262627;
+  border: 1px solid #464648;
+  box-shadow: 0 15px 80px #0007;
+}
+.library-preview button {
+  padding: 0 10px;
+  min-width: 31px;
+  height: 31px;
+  font: 500 12px var(--font);
+  color: #dedee3;
+  gap: 6px;
+  border-radius: 6px;
+}
+.library-preview button:not(:disabled):hover {
+  background: #ffffff13;
+  color: white;
+}
+.library-preview button svg {
+  width: 15px;
+  height: 15px;
+}
+.peek-heading,
+.peek-nav,
+.peek-steps,
+.peek-actions,
+.peek-views {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.peek-heading {
+  padding: 16px 16px 12px 22px;
+}
+.peek-heading h2 {
+  font-size: 16px;
+  line-height: 1.4;
+}
+.peek-heading p {
+  font-size: 12px;
+  margin-top: 4px;
+  color: #bdbdc7;
+}
+.peek-star {
+  margin-left: auto;
+}
+.peek-nav {
+  justify-content: space-between;
+  padding: 0 20px 12px;
+}
+.peek-views {
+  border-radius: 7px;
+  background: #19191a;
+  gap: 1px;
+  padding: 3px;
+}
+.peek-views button {
+  height: 28px;
+}
+.peek-views button[aria-pressed='true'] {
+  background: #414143;
+  color: #fff;
+  box-shadow: 0 1px 2px #0006;
+}
+.peek-steps span {
+  font-size: 12px;
+  color: #c4c4ca;
+  font-variant-numeric: tabular-nums;
+}
+.peek-page {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-inline: 20px;
+  border-radius: 8px;
+  background: white;
+  overflow: hidden;
+}
+.peek-page img,
+.peek-vector {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: clamp(10px, 3vw, 32px);
+  background: white;
+}
+.peek-vector > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.peek-page input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  opacity: 0;
+  touch-action: pan-y;
+}
+.peek-split {
+  position: absolute;
+  height: 100%;
+  width: 2px;
+  background: #108de5;
+  box-shadow: 0 0 2px #fff;
+  pointer-events: none;
+}
+.peek-split::after {
+  content: '↔';
+  position: absolute;
+  left: 1px;
+  top: 50%;
+  background: #087dd3;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 7px #0005;
+}
+.peek-page:has(input:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.peek-new,
+.peek-old,
+.peek-status {
+  position: absolute;
+  bottom: 8px;
+  padding: 4px 8px;
+  background: #2d2e33e8;
+  color: white;
+  border-radius: 6px;
+  font-size: 11px;
+  pointer-events: none;
+}
+.peek-old {
+  left: 8px;
+}
+.peek-new {
+  right: 8px;
+}
+.peek-status {
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.peek-actions {
+  padding: 16px 20px;
+  justify-content: flex-end;
+  gap: 9px;
+}
+.peek-actions button {
+  height: 34px;
+  background: #3b3b3f;
+  padding: 0 13px;
+}
+.peek-actions button[data-primary='true'] {
+  background: #087bd0;
+  color: white;
+  order: 1;
+}
+.peek-actions button[data-primary='true']:not(:disabled):hover {
+  background: #0c8ce9;
+}
+@media (max-width: 610px) {
+  .library-preview {
+    height: 94dvh;
+  }
+  .peek-heading {
+    padding: 13px;
+  }
+  .peek-heading h2 {
+    font-size: 14px;
+  }
+  .peek-heading p {
+    font-size: 11px;
+  }
+  .peek-page {
+    margin-inline: 10px;
+  }
+  .peek-nav {
+    padding: 0 10px 9px;
+  }
+  .peek-views button,
+  .peek-actions button {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  .peek-nav .peek-steps button,
+  .peek-heading button {
+    padding: 0;
+  }
+  .peek-steps {
+    gap: 1px;
+  }
+  .peek-steps span {
+    font-size: 11px;
+  }
+  .peek-actions {
+    padding: 12px 10px;
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1fr;
+    gap: 6px;
+  }
+  .peek-actions button {
+    height: 38px;
+    white-space: nowrap;
+  }
+  .peek-actions button[data-primary='true'] {
+    order: 0;
+  }
+  .peek-views button svg,
+  .peek-actions button svg {
+    display: none;
+  }
+}
+@media (max-width: 355px) {
+  .peek-views button,
+  .peek-actions button {
+    padding: 0 5px;
+    font-size: 11px;
+  }
+}
+@media (max-height: 455px) {
+  .peek-heading {
+    padding-block: 6px;
+  }
+  .peek-heading p {
+    display: none;
+  }
+  .peek-actions {
+    padding-block: 6px;
+  }
+}
