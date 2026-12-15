@@ -5,7 +5,8 @@ import { Link2, Unlink2, Maximize } from 'lucide-react'
 import type { LayerBox } from '../../src/workspace/layer-geometry'
 import { dragResize, resizeOffset, sizeAt, fitInside, type LayerResize } from '../../src/workspace/layer-resize'
 import type { Update } from '../model'
-import { Numeric } from '../properties/PropertyControls'
+import { Numeric, Section } from '../properties/PropertyControls'
+import { useInspector } from '../properties/PropertyNavigation'
 import { CoordinatePad } from '../properties/CoordinatePad'
 import { Badge, formatSize, FrameCorner, SelectionFrame, sizeLabel } from './GripPrimitives'
 import type { Handle } from './gizmo'
@@ -283,21 +284,30 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
       <Numeric name="위치 Y" value={box.y} change={adjust('y')} bounds={[-100000, 100000, 0.5]} />
     </>
   )
-  return (
-    <section aria-label={name(plan) + ' 위치와 크기'} className="selection-size" data-property-section={name(plan) + ' 위치와 크기'}>
-      <header>
-        <h3>{name(plan)} 위치와 크기</h3>
-        <button
-          aria-label="가로세로 비율 고정"
-          aria-pressed={fixed}
-          disabled={!plan.link}
-          data-ui-hint=""
-          aria-description={!plan.link ? '문자와 도형의 비율을 유지합니다' : '가로세로 비율 고정'}
-          onClick={() => plan.link?.(!fixed)}
-        >
-          {fixed ? <Link2 /> : <Unlink2 />}
-        </button>
-      </header>
+  const panel = useInspector()
+  const title = name(plan) + ' 위치와 크기'
+  const ratio = (
+    <button
+      aria-label="가로세로 비율 고정"
+      data-property-kind="flag"
+      data-property-name={plan.link ? '가로세로 비율 고정' : undefined}
+      aria-pressed={fixed}
+      disabled={!plan.link}
+      data-ui-hint=""
+      aria-description={!plan.link ? '문자와 도형의 비율을 유지합니다' : '가로세로 비율 고정'}
+      onClick={() => plan.link?.(!fixed)}
+    >
+      {fixed ? <Link2 /> : <Unlink2 />}
+    </button>
+  )
+  const body = (
+    <div role="group" aria-label={title} className="selection-size">
+      {!panel && (
+        <header>
+          <h3>{title}</h3>
+          {ratio}
+        </header>
+      )}
       {xMax > 1 && yMax > 1 ? (
         <CoordinatePad
           name="아트보드 안에서 위치 조절"
@@ -313,16 +323,35 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
       )}
       <div className="size-vector">
         <Numeric name="너비" value={box.w} change={adjust('w')} bounds={[1, 100000, 0.5]} />
+        {panel && ratio}
         <Numeric name="높이" value={box.h} change={adjust('h')} bounds={[1, 100000, 0.5]} />
       </div>
       <div className="scale-presets">
-        <div className="scale-origin" role="group" aria-label="수치 변경 기준점">
+        <div
+          className="scale-origin"
+          role="group"
+          aria-label="수치 변경 기준점"
+          data-property-kind="choice"
+          data-property-name="크기 기준점"
+        >
           {names.map((label, i) => (
             <button
               key={i}
               data-ui-hint=""
               aria-label={'크기 기준 · ' + label}
               aria-pressed={i === anchor}
+              tabIndex={i === anchor ? 0 : -1}
+              onKeyDown={(e) => {
+                const jump = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[e.key]
+                if (!jump) return
+                e.preventDefault()
+                e.stopPropagation()
+                const next = i + jump
+                if (next < 0 || next >= 9 || (Math.abs(jump) === 1 && Math.floor(next / 3) !== Math.floor(i / 3)))
+                  return
+                setAnchor(next)
+                e.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus()
+              }}
               onClick={() => setAnchor(i)}
             >
               <i />
@@ -342,6 +371,8 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
         {plan.page && (
           <button
             aria-label="아트보드 안에 맞추기"
+            data-property-name="아트보드 안에 맞추기"
+            data-property-kind="action"
             data-ui-hint=""
             aria-description="여백을 두고 아트보드 가운데에 맞추기"
             onClick={() => update(plan.apply(fitInside(box, plan.page!)))}
@@ -350,6 +381,13 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
           </button>
         )}
       </div>
-    </section>
+    </div>
+  )
+  return panel ? (
+    <Section name={title} summary={sizeLabel(box.w, box.h, true)}>
+      {body}
+    </Section>
+  ) : (
+    body
   )
 }

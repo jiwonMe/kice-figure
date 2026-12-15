@@ -20,9 +20,8 @@ import { PathMenu } from '../drawing/PathTools'
 import { printPage } from '../../src/workspace/artboard'
 import type { FitPage } from './Artboard'
 import { pointNames, type PointNames } from '../../src/charts/plot-points'
-import { Numeric, PropertyPanel, PropertyTools } from '../properties/PropertyControls'
-import { PaintField } from '../properties/PaintField'
-import { useState } from 'react'
+import { Numeric, PropertyPanel, PropertyTools, Section } from '../properties/PropertyControls'
+import { BatchActions, SelectionList, SharedStyles } from './BatchProperties'
 import {
   Diamond,
   ScrollText,
@@ -90,9 +89,7 @@ import { useMaps } from '../maps/MapProvider'
 import type { MapMark } from '../maps/map-preview'
 import { markPath, node, label, parent, type Document, type Update } from '../model'
 import type { SelectionTools, Command } from './useSelection'
-import { partSelection } from './selection'
 import type { Alignment } from '../../src/workspace/layer-geometry'
-import { sharedStyle } from '../../src/workspace/layer-selection'
 import './selection.css'
 
 const mod = /Mac|iPad|iPhone/.test(navigator.platform) ? '⌘' : 'Ctrl+'
@@ -417,55 +414,6 @@ export function SelectionMenu({
   )
 }
 
-function SharedField({
-  title,
-  field,
-  write,
-}: {
-  title: string
-  field: NonNullable<ReturnType<typeof sharedStyle>>
-  write: Update
-}) {
-  const [draft, set] = useState<string>()
-  const numeric = typeof field.value === 'number'
-  if (!numeric)
-    return (
-      <PaintField
-        name={title}
-        value={String(field.value)}
-        mixed={field.mixed}
-        change={(v, merge) => write(field.write(v), merge)}
-      />
-    )
-  function finish() {
-    const v = draft?.trim()
-    set(undefined)
-    if (!v || (numeric && (!Number.isFinite(+v) || +v <= 0))) return
-    if (field.mixed || String(field.value) !== v) write(field.write(numeric ? +v : v))
-  }
-  return (
-    <label className="common-field" data-property-name={title} data-inspector-field="">
-      <span>{title}</span>
-      <input
-        aria-label={title}
-        inputMode={numeric ? 'decimal' : 'text'}
-        value={draft ?? (field.mixed ? '' : String(field.value))}
-        placeholder="혼합"
-        onChange={(e) => set(e.target.value)}
-        onFocus={(e) => e.target.select()}
-        onBlur={finish}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') e.currentTarget.blur()
-          if (e.key === 'Escape') {
-            set(undefined)
-            e.stopPropagation()
-          }
-        }}
-      />
-    </label>
-  )
-}
-
 export function MultiInspector({
   tools: t,
   doc,
@@ -477,20 +425,14 @@ export function MultiInspector({
   update: Update
   json: () => void
 }) {
-  const { ids, parts, inside } = t
-  const selected = inside
-    ? parts.map((q, j) => ({ key: q.focus, text: t.handles[j]?.label ?? q.label ?? q.focus }))
-    : ids.map((id) => ({ key: id, text: name(doc, id) }))
-  const choose = (k: string, keep: boolean) => {
-    if (inside)
-      t.select(
-        partSelection(
-          ids[0],
-          parts.filter((q) => (q.focus === k) === keep),
-        ),
-      )
-    else t.choose(ids.filter((id) => (id === k) === keep))
-  }
+  const { ids, parts, inside, spacing } = t
+  const gridCells = t.grid && parts.length > 0 && parts.every((p) => p.focus.startsWith('gCell:'))
+  const gapLabel = spacing?.vertical ? '세로 간격' : '가로 간격'
+  const gapSummary = !spacing
+    ? undefined
+    : spacing.uniform
+      ? gapLabel + ' ' + Number(spacing.gap.toFixed(2))
+      : '서로 다른 간격'
   return (
     <PropertyPanel className="multi-inspector">
       <div className="tabs">
@@ -505,134 +447,44 @@ export function MultiInspector({
       </div>
       <div className="scroll">
         {t.sizing && <SelectionSize plan={t.sizing} update={update} />}
-        {t.pinIds && <PinBatch tools={t} update={update}/>}
-        {t.zone && <ZoneBatch tools={t} update={update}/>}
-        {t.grid&&parts.length>0&&parts.every(p=>p.focus.startsWith('gCell:')) ? <GridBatch tools={t} update={update}/> : <section data-property-section="정렬 및 간격">
-          <h3>정렬 및 간격</h3>
-          <div className="multi-align">
-            {alignments.map(([key, title, Icon], i) => (
-              <button
-                disabled={!t.canAlign || (i > 5 && t.count < 3)}
-                key={key}
-                data-ui-hint=""
-                aria-label={title}
-                onClick={() => t.align(key)}
-              >
-                <Icon />
-              </button>
-            ))}
-          </div>
-          {t.spacing && (
-            <div className="gap-input">
-              {t.spacing.uniform ? (
-                <Numeric
-                  name={t.spacing.vertical ? '세로 간격' : '가로 간격'}
-                  value={t.spacing.gap}
-                  change={t.setGap}
-                  bounds={[0, 2000, 0.5]}
-                />
-              ) : (
-                <button onClick={() => t.align(t.spacing!.vertical ? 'distributeY' : 'distributeX')}>
-                  간격 균등하게 맞추기
+        {t.pinIds && <PinBatch tools={t} update={update} />}
+        {t.zone && <ZoneBatch tools={t} update={update} />}
+        {gridCells ? (
+          <GridBatch tools={t} update={update} />
+        ) : (
+          <Section name="정렬 및 간격" summary={gapSummary}>
+            <div className="multi-align" role="group" aria-label="선택 항목 정렬">
+              {alignments.slice(0, t.count < 3 ? 6 : 8).map(([key, title, Icon]) => (
+                <button
+                  disabled={!t.canAlign}
+                  key={key}
+                  data-property-name={t.canAlign ? title : undefined}
+                  data-property-kind="action"
+                  data-ui-hint=""
+                  aria-label={title}
+                  onClick={() => t.align(key)}
+                >
+                  <Icon />
                 </button>
-              )}
+              ))}
             </div>
-          )}
-          <p>{t.canMove ? '방향키로 이동 · Shift로 10씩 이동' : '위치가 데이터에 연결된 레이어가 있습니다.'}</p>
-        </section>}
-        {!inside && (
-          <section className="shared-style" data-property-section="공통 스타일">
-            {(
-              [
-                ['fontSize', '글자 크기'],
-                ['strokeWidth', '선 굵기'],
-                ['fill', '채움 색'],
-                ['stroke', '선 색'],
-              ] as const
-            ).map(([field, title]) => {
-              const style = sharedStyle(doc, ids, field)
-              return (
-                style && <SharedField title={title} field={style} key={ids.join('/') + field} write={update} />
-              )
-            })}
-          </section>
+            {spacing &&
+              (spacing.uniform ? (
+                <Numeric name={gapLabel} value={spacing.gap} change={t.setGap} bounds={[0, 2000, 0.5]} />
+              ) : (
+                <div className="science-row">
+                  <button onClick={() => t.align(spacing.vertical ? 'distributeY' : 'distributeX')}>
+                    <Equal />
+                    간격 균등하게 맞추기
+                  </button>
+                </div>
+              ))}
+            {!t.canMove && <p className="science-help">위치가 데이터에 연결된 레이어가 있습니다.</p>}
+          </Section>
         )}
-        <section className="multi-actions" data-property-section="선택 항목 작업">
-          {t.canWrapDialogue && (
-            <button onClick={() => t.run('dialogue')}>
-              <MessagesSquare />
-              대화문으로 감싸기
-            </button>
-          )}
-          {t.canWrapPaper && (
-            <button onClick={() => t.run('paper')}>
-              <NotebookPen />
-              자료지로 감싸기
-            </button>
-          )}
-          {t.canArrange && (
-            <button onClick={() => t.run('arrange')}>
-              <LayoutGrid />
-              비교·선택지 배치
-            </button>
-          )}
-          {t.canGroup && (
-            <button onClick={() => t.run('group')}>
-              <Group />
-              {t.atoms ? '입자 묶기' : '그룹으로 묶기'}
-            </button>
-          )}
-          {t.canRelease && (
-            <button onClick={() => t.run('ungroup')}>
-              <Ungroup />
-              {t.atoms ? '입자 묶음 해제' : '그룹 해제'}
-            </button>
-          )}
-          {t.canConnect && (
-            <button data-ui-hint="" aria-description="선택한 순서로 연결" onClick={() => t.run('connect')}>
-              <ArrowRight />
-              {t.atoms ? '점선 결합' : '연결'}
-            </button>
-          )}
-          {(!inside || t.canCopyParts) && (
-            <button onClick={() => t.run(inside ? 'partDuplicate' : 'duplicate')}>
-              <CopyPlus />
-              복제
-            </button>
-          )}
-          {!inside && (
-            <button onClick={() => t.run('hide')}>
-              {t.allHidden ? <Eye /> : <EyeOff />}
-              {t.allHidden ? '표시' : '숨기기'}
-            </button>
-          )}
-          <button onClick={() => t.run(inside ? 'partDelete' : 'delete')}>
-            <Trash2 />
-            삭제
-          </button>
-        </section>
-        <section data-property-section="선택 목록">
-          <h3>
-            선택 목록<button onClick={() => t.run('clear')}>선택 해제</button>
-          </h3>
-          {selected.map(({ key, text }) => (
-            <div className="selection-item" key={key}>
-              <button onClick={() => choose(key, true)} data-ui-hint="" aria-description={text}>
-                {text}
-              </button>
-              <button aria-label={text + ' 선택에서 제외'} onClick={() => choose(key, false)}>
-                <X />
-              </button>
-            </div>
-          ))}
-          <p>
-            Shift 클릭으로 선택 추가·해제
-            <br />
-            레이어 목록에서 Shift로 범위 선택
-            <br />
-            {t.inside ? mod + '드래그로 같은 종류의 요소 선택' : mod + '클릭으로 그룹 내부 선택'}
-          </p>
-        </section>
+        {!inside && <SharedStyles doc={doc} ids={ids} update={update} />}
+        <BatchActions tools={t} />
+        <SelectionList tools={t} doc={doc} />
       </div>
     </PropertyPanel>
   )

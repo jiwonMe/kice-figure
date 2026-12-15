@@ -1,5 +1,5 @@
 import { useContext, useRef, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
-import { PropertyGroup, PropertySource, useProperty } from './property-store'
+import { PropertyGroup, PropertySource, useProperty, type MixedNumbers } from './property-store'
 import { TextControl } from 'dialkit'
 import { AngleDial, StepButton, numberMode, type NumberMode } from './DialAccessories'
 import { numericExpression } from '../../src/workspace/numeric-expression'
@@ -14,11 +14,13 @@ export function Section({
   name,
   children,
   open = true,
+  keepMounted = false,
   summary,
 }: {
   name: string
   children: ReactNode
   open?: boolean
+  keepMounted?: boolean
   summary?: string
 }) {
   const { section, expand, mounted, toggle, inspector } = useSection(open)
@@ -41,7 +43,7 @@ export function Section({
         {!expand && summary && <small className="section-summary" aria-hidden="true" data-summary={summary} />}
         <ChevronDown />
       </button>
-      {mounted && (
+      {(mounted || keepMounted) && (
         <div className="fields">
           <PropertyGroup.Provider value={name}>
             {inspector ? (
@@ -113,6 +115,7 @@ type Scrub = {
   x: number
   start: number
   range: [number, number, number]
+  mixed?: MixedNumbers
   moved: boolean
   last: number
   key: string
@@ -121,6 +124,7 @@ type Scrub = {
 export function Numeric({
   chip,
   dial,
+  mixed,
   value,
   name,
   bounds,
@@ -130,10 +134,11 @@ export function Numeric({
   name: string
   chip?: string
   dial?: NumberMode
+  mixed?: MixedNumbers
   bounds: [number, number, number]
   change: (v: number, key?: string) => void
 }) {
-  const reveal = useProperty({ kind: 'number', name, value, bounds, change })
+  const reveal = useProperty({ kind: 'number', name, value, bounds, mixed, change })
   const [draft, setDraft] = useState<string>()
   const [focused, focus] = useState(false)
   const [moving, drag] = useState(false)
@@ -157,7 +162,10 @@ export function Numeric({
   function cancel() {
     const gesture = scrub.current
     if (!gesture) return
-    if (gesture.moved) live.current(gesture.start, gesture.key)
+    if (gesture.moved) {
+      if (gesture.mixed) gesture.mixed.shift(0, gesture.key)
+      else live.current(gesture.start, gesture.key)
+    }
     scrub.current = null
     setDraft(undefined)
     drag(false)
@@ -180,16 +188,17 @@ export function Numeric({
   function finish() {
     focus(false)
     const parsed = draft === undefined ? undefined : numericExpression(draft)
-    if (!revert.current && parsed !== undefined && clamp(parsed) !== value) change(clamp(parsed))
+    if (!revert.current && parsed !== undefined && (mixed || clamp(parsed) !== value)) change(clamp(parsed))
     revert.current = false
     setDraft(undefined)
   }
   const parsed = draft === undefined ? undefined : numericExpression(draft)
   const invalid = draft !== undefined && parsed === undefined
   const panel = useInspector()
-  const mode = chip || !panel ? 'plain' : (dial ?? numberMode(name, bounds))
+  const mode = chip || !panel || mixed ? 'plain' : (dial ?? numberMode(name, bounds))
   const ratio = Math.max(0, Math.min(1, ((parsed ?? value) - lo) / (hi - lo || 1)))
   const accessories = { name, value, bounds, change }
+  const span = mixed?.range.map((n) => Number(n.toFixed(4))).join(' – ')
   return (
     <div
       className="numeric-field"
@@ -200,6 +209,7 @@ export function Numeric({
       data-chip={chip}
       data-ui-hint={chip ? name + ' · 드래그해 조절 · 클릭해 입력 · Shift 10배 · Alt 정밀' : undefined}
       data-scrub={moving || undefined}
+      data-mixed={mixed ? '' : undefined}
       data-invalid={invalid || undefined}
     >
       {mode === 'slider' && (
@@ -208,7 +218,10 @@ export function Numeric({
       <span
         className="num-handle"
         data-ui-hint={
-          name + ' · 좌우로 드래그 · Shift 10배 · Alt 미세 조정' + (reveal ? ' · 우클릭으로 도판 옆에 고정' : '')
+          name +
+          (mixed ? ' · ' + span + ' · 드래그하면 차이 유지 · 입력하면 같은 값 적용' : ' · 좌우로 드래그') +
+          ' · Shift 10배 · Alt 미세 조정' +
+          (reveal ? ' · 우클릭으로 도판 옆에 고정' : '')
         }
         onContextMenu={
           reveal
@@ -228,6 +241,7 @@ export function Numeric({
             x: e.clientX,
             start: value,
             range: bounds,
+            mixed,
             moved: false,
             last: value,
             key: 'drag-number-' + performance.now(),
@@ -241,7 +255,14 @@ export function Numeric({
           if (!s.moved && Math.abs(dx) < 2) return
           s.moved = true
           const factor = e.shiftKey ? 10 : e.altKey ? 0.1 : 1
-          const next = clamp(s.start + Math.round(dx * factor) * step)
+          const delta = Math.round(dx * factor) * step
+          if (s.mixed) {
+            if (s.last === s.start + delta) return
+            s.last = s.start + delta
+            s.mixed.shift(delta, s.key)
+            return
+          }
+          const next = clamp(s.start + delta)
           if (s.last === next) return
           s.last = next
           setDraft(String(next))
@@ -272,12 +293,20 @@ export function Numeric({
         aria-label={chip ? '캔버스 ' + name : name}
         aria-invalid={invalid || undefined}
         aria-valuenow={value}
+        aria-valuetext={mixed ? '혼합 · ' + span : undefined}
+        placeholder={mixed ? (moving ? span : '혼합') : undefined}
         aria-valuemin={Math.min(value, lo)}
         aria-valuemax={Math.max(value, hi)}
         data-ui-hint={name}
-        aria-description="수치나 계산식 입력 · Shift 10배 · Alt 미세 조정"
+        aria-description={
+          mixed
+            ? '드래그와 방향키로 차이 유지 · 직접 입력해 같은 값 적용'
+            : '수치나 계산식 입력 · Shift 10배 · Alt 미세 조정'
+        }
         spellCheck={false}
-        value={draft ?? String(Number(value.toFixed(focused ? 10 : chip ? (step < 0.01 ? 3 : 2) : 4)))}
+        value={
+          draft ?? (mixed ? '' : String(Number(value.toFixed(focused ? 10 : chip ? (step < 0.01 ? 3 : 2) : 4))))
+        }
         onChange={(e) => setDraft(e.target.value)}
         onFocus={() => {
           focus(true)
@@ -299,9 +328,9 @@ export function Numeric({
             e.preventDefault()
             const from = (draft !== undefined ? numericExpression(draft) : undefined) ?? value
             const jump = e.shiftKey ? 10 : e.altKey ? 0.1 : 1
-            const next = clamp(
-              from + (e.key === 'ArrowUp' ? 1 : -1) * Math.max(step, Math.min(1, step * 10)) * jump,
-            )
+            const delta = (e.key === 'ArrowUp' ? 1 : -1) * Math.max(step, Math.min(1, step * 10)) * jump
+            if (mixed && draft === undefined) return mixed.shift(delta)
+            const next = clamp(from + delta)
             change(next)
             setDraft(String(next))
           }

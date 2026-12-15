@@ -177,6 +177,14 @@ test("batch moves use both rule endpoints and reject a partially data-bound mark
   node(varied, "0").encode.update.strokeWidth.value = 3;
   const sw = sharedStyle(varied, ["0", "1"], "strokeWidth")!;
   assert.equal(sw.mixed, true);
+  assert.deepEqual(sw.range, [1, 3]);
+  assert.deepEqual(sw.shift(0.25, 0.1, 9).map((v) => v[1]), [3.25, 1.25]);
+  assert.deepEqual(sw.shift(-10, 0.1, 9).map((v) => v[1]), [2.1, 0.1]);
+  assert.deepEqual(sw.shift(10, 0.1, 9).map((v) => v[1]), [9, 7]);
+  assert.deepEqual(sw.shift(0, 0.1, 9).map((v) => v[1]), [3, 1]);
+  assert.deepEqual(fill.shift(5, 0, 100), []);
+  node(varied, "1").encode.update.strokeWidth = {scale: "risk", field: "p"};
+  assert.equal(sharedStyle(varied, ["0", "1"], "strokeWidth"), undefined);
   assert.deepEqual(
     sw.write(2).map((v) => v[1]),
     [2, 2],

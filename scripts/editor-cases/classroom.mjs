@@ -171,6 +171,60 @@ export default {
     await wait(280);
     assert.equal((await json()).marks[2].pose, "seminar");
   },
+  async portraitTexture({page, insert, wait, get, shot, attr}) {
+    await insert("인물 삽화");
+    const side = page.locator(".right");
+    const b = (name) => side.getByRole("button", {name, exact: true});
+    const field = side.getByRole("searchbox", {name: "인물 검색"});
+    const find = async (name) => {
+      await b("속성 찾기").click();
+      const search = side.getByRole("combobox", {name: "속성 검색", exact: true});
+      await search.fill(name);
+      await search.press("Enter");
+      await wait();
+    };
+    const svg = async () => {
+      const [file] = await Promise.all([page.waitForEvent("download"), b("SVG 저장").click()]);
+      return Buffer.concat(await (await file.createReadStream()).toArray()).toString();
+    };
+    const toggle = side.getByRole("group", {name: "연단 나뭇결", exact: true});
+    await b("모든 섹션 접기").click();
+    await find("인물 검색");
+    assert(await field.evaluate((n) => n === document.activeElement));
+    await field.fill(people.deskRight.title);
+    await side.locator("[data-portrait=deskRight]").click();
+    await wait(300);
+    assert.equal((await get()).pose, "deskRight");
+    await b("인물 선택").click();
+    await b("인물 선택").click();
+    assert.equal(await field.inputValue(), people.deskRight.title);
+    await find("SVG 저장");
+    assert(await b("SVG 저장").evaluate((n) => n === document.activeElement));
+    assert.match(await svg(), /id="grain-/);
+    await find("연단 나뭇결");
+    await shot("portrait-pattern");
+    await toggle.locator(".dialkit-labeled-control-label").click();
+    await wait(260);
+    assert.equal((await get()).texture, false);
+    assert.doesNotMatch(await svg(), /id="grain-/);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(300);
+    assert.notEqual((await get()).texture, false);
+    assert.match(await svg(), /id="grain-/);
+    await b("선화").click();
+    await wait();
+    assert.equal(await toggle.count(), 0);
+    assert.doesNotMatch(await svg(), /id="grain-/);
+    await b("원본 명암").click();
+    await toggle.waitFor();
+    await page.setViewportSize({width: 360, height: 690});
+    await wait();
+    if (!(await side.isVisible())) await attr("속성 패널").click();
+    await side.waitFor();
+    await side.locator(".property-content > .scroll").evaluate((el) => el.scrollTo({top: 0}));
+    await shot("portrait-phone");
+    assert(await side.locator(".property-content > .scroll").evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+  },
   async portraitGallery({page, insert, wait, h, shot, get}) {
     const packs = new Set();
     page.on("request", (request) => {

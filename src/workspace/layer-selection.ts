@@ -253,14 +253,35 @@ export function sharedStyle(doc: FigureSpec, ids: string[], field: SharedStyle) 
       p = markPath(id);
     const phase = m.encode?.update?.[field] ? "update" : "enter",
       v = m.encode?.[phase]?.[field];
-    if (v && ["number", "string"].includes(typeof v.value) && !v.scale)
+    if (v != null) {
+      if (v.scale || v.field || v.signal || !["number", "string"].includes(typeof v.value)) return;
       return {path: [...p, "encode", phase, field, "value"], value: v.value};
+    }
     if (["number", "string"].includes(typeof m[field])) return {path: [...p, field], value: m[field]};
   });
   if (!ids.length || properties.some((p) => !p)) return;
   const first = properties[0]!.value;
+  const numeric = field === "strokeWidth" || field === "fontSize";
+  // Do not send a paint string through a numeric channel or replace a
+  // data-driven appearance with a constant during a batch edit.
+  if (properties.some((p) => (numeric ? !Number.isFinite(p!.value) : typeof p!.value !== "string"))) return;
   const mixed = properties.some((q) => q!.value !== first);
+  const range =
+    numeric && mixed
+      ? properties.reduce<[number, number]>(
+          ([lo, hi], p) => [Math.min(lo, p!.value), Math.max(hi, p!.value)],
+          [Infinity, -Infinity],
+        )
+      : undefined;
   return {
+    range,
+    // Resolve a drag against the values at pointer-down. Clamp one delta,
+    // preserving differences and the exact originals on cancellation.
+    shift(delta: number, min: number, max: number): Change[] {
+      if (!range || !Number.isFinite(delta)) return [];
+      const offset = Math.max(Math.min(0, min - range[0]), Math.min(Math.max(0, max - range[1]), delta));
+      return properties.map((p) => [p!.path, offset ? Number((p!.value + offset).toFixed(10)) : p!.value]);
+    },
     value: first as string | number,
     mixed,
     write: (v: string | number): Change[] => properties.map((q) => [q!.path, v]),

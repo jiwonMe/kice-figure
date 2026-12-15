@@ -113,6 +113,74 @@ export default {
     await wait();
     assert.equal(await sheets.count(), 0);
   },
+  async propertyBatch({page, insert, wait, shot, drag, json}) {
+    const side = page.locator(".right");
+    const button = (name) => side.getByRole("button", {name, exact: true});
+    const numeric = (name) => side.getByRole("spinbutton", {name, exact: true});
+    const write = async (n, v) => {
+      const field = numeric(n);
+      await field.fill(v);
+      await field.press("Enter");
+      await wait(230);
+    };
+    const widths = async () => (await json()).marks.map((m) => m.encode.update.strokeWidth.value);
+    await insert("rect");
+    await write("선 두께", "3");
+    await insert("rect");
+    await page.keyboard.press("Control+a");
+    await wait(240);
+    await side.locator(".multi-align").waitFor();
+    assert.deepEqual(await widths(), [3, 1]);
+    const width = numeric("선 굵기");
+    const grip = width.locator("..").locator(".num-handle");
+    assert.equal(await width.getAttribute("placeholder"), "혼합");
+    assert.equal(await width.getAttribute("aria-valuetext"), "혼합 · 1 – 3");
+    assert.equal(await side.locator(".multi-align button").count(), 6);
+    const origin = button("크기 기준 · 왼쪽 위");
+    await origin.press("ArrowRight");
+    await page.keyboard.press("ArrowDown");
+    assert.equal(await button("크기 기준 · 가운데").getAttribute("aria-pressed"), "true");
+    await shot("inspector-mixed");
+    await drag(grip, 20, 0);
+    await wait();
+    assert.deepEqual(await widths(), [4, 2]);
+    await page.keyboard.press("Control+z");
+    await wait(250);
+    assert.deepEqual(await widths(), [3, 1]);
+    const r = await grip.boundingBox();
+    await page.mouse.move(r.x + 15, r.y + 15);
+    await page.mouse.down();
+    await page.mouse.move(r.x + 35, r.y + 15, {steps: 5});
+    await wait();
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    await wait(250);
+    assert.deepEqual(await widths(), [3, 1]);
+    await write("선 굵기", "6 / 2");
+    assert.deepEqual(await widths(), [3, 3]);
+    assert.equal(await width.getAttribute("placeholder"), null);
+    await button("모든 섹션 접기").click();
+    assert.equal(await side.locator(".props > button[aria-expanded=true]").count(), 0);
+    assert.equal(await side.locator(".props > button[aria-expanded=false]").count(), 5);
+    await shot("inspector-multi-fold");
+    const find = async (title) => {
+      await button("속성 찾기").click();
+      const search = side.getByRole("combobox", {name: "속성 검색"});
+      await search.fill(title);
+      await search.press("Enter");
+      await wait();
+    };
+    await find("그룹으로 묶기");
+    assert(await button("그룹으로 묶기").evaluate((n) => n === document.activeElement));
+    assert.equal((await json()).marks.length, 2, "finding an action must not run it");
+    await find("왼쪽 정렬");
+    assert(await button("왼쪽 정렬").evaluate((n) => n === document.activeElement));
+    await button("선택 목록").click();
+    await shot("inspector-batch-actions");
+    await side.locator(".selection-item button:last-child").first().click();
+    await wait();
+    assert.equal(await page.locator(".multi-inspector").count(), 0);
+  },
   async propertyGroups({page, insert, wait, shot, drag, attr}) {
     await insert("rect");
     const side = page.locator(".right");

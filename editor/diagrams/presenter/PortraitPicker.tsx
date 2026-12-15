@@ -144,7 +144,7 @@ export function PortraitPicker({ mark: m, choose }: Props) {
     if (!open) select(m.pose)
   }, [m.pose, open])
   const field = (wide: boolean) => (
-    <div className="portrait-search">
+    <div className="portrait-search" data-property-name={wide ? undefined : '인물 검색'} data-property-kind="text">
       <Search size={14} />
       <SearchField
         name={wide ? '확대 목록에서 인물 검색' : '인물 검색'}
@@ -205,55 +205,73 @@ export function PortraitPicker({ mark: m, choose }: Props) {
         </button>
       </div>
     )
-  const detail = (wide = false) => (
+  function fullGallery() {
+    hover(undefined)
+    select(current ?? m.pose)
+    expand(true)
+  }
+  const picture = (
+    <PortraitPreview
+      pose={target}
+      facing={m.facing}
+      ink={m.ink}
+      shading={m.shading}
+      texture={m.texture}
+      alt={p.title}
+    />
+  )
+  const saveFavorite = (
+    <button
+      type="button"
+      aria-label="인물 즐겨찾기"
+      data-ui-hint={starred ? '즐겨찾기 해제' : '즐겨찾기에 추가'}
+      aria-pressed={starred}
+      onClick={star}
+    >
+      <Star size={15} fill={starred ? 'currentColor' : 'none'} />
+    </button>
+  )
+  const detail = (
     <>
-      <div className="portrait-preview">
-        <PortraitPreview
-          pose={target}
-          facing={m.facing}
-          ink={m.ink}
-          shading={m.shading}
-          texture={m.texture}
-          alt={p.title}
-        />
-        <div className="portrait-preview-actions">
-          <button
-            aria-label="인물 즐겨찾기"
-            title={starred ? '즐겨찾기 해제' : '즐겨찾기에 추가'}
-            aria-pressed={starred}
-            onClick={star}
-          >
-            <Star size={15} fill={starred ? 'currentColor' : 'none'} />
-          </button>
-          {!wide && (
-            <button
-              title="인물 목록 크게 보기"
-              aria-label="인물 목록 크게 보기"
-              onClick={() => {
-                hover(undefined)
-                select(current ?? m.pose)
-                expand(true)
-              }}
-            >
-              <Expand size={15} />
-            </button>
-          )}
-        </div>
-      </div>
       <div className="portrait-caption">
-        <strong title={p.title}>{p.title}</strong>
-        <span>
-          {p.width} × {p.height}
-        </span>
+        <strong data-ui-hint={p.title} data-hint-overflow="">
+          {p.title}
+        </strong>
+        {open && (
+          <span>
+            {p.width} × {p.height}
+          </span>
+        )}
       </div>
-      <div className="portrait-source" title={p.source}>
+      <div className="portrait-source" data-ui-hint={entry.sourceCaption} data-hint-overflow="">
         {entry.sourceCaption}
       </div>
     </>
   )
   return (
     <div className="portrait-picker">
-      {detail()}
+      <div className="portrait-summary">
+        <button
+          type="button"
+          className="portrait-preview"
+          aria-label="인물 목록 크게 보기"
+          data-ui-hint="크게 보고 인물 교체하기"
+          aria-haspopup="dialog"
+          onClick={fullGallery}
+        >
+          {picture}
+          <Expand size={12} />
+        </button>
+        <div className="portrait-details">
+          {detail}
+          <div>
+            <button type="button" onClick={fullGallery} aria-haspopup="dialog">
+              <UsersRound size={13} /> 전체 보기
+            </button>
+            {saveFavorite}
+          </div>
+        </div>
+      </div>
       <div className="portrait-filters">
         {field(false)}
         <SearchSelect
@@ -327,7 +345,11 @@ export function PortraitPicker({ mark: m, choose }: Props) {
           <div className="portrait-body">
             {results(true)}
             <aside>
-              {detail(true)}
+              <div className="portrait-preview">
+                {picture}
+                <div className="portrait-preview-actions">{saveFavorite}</div>
+              </div>
+              {detail}
               <div className="portrait-keywords">
                 {p.keywords
                   .split(' ')

@@ -16,6 +16,7 @@ import {
   Hash,
   Layers3,
   ListFilter,
+  MousePointerClick,
   Palette,
   Search,
   Type,
@@ -72,7 +73,13 @@ export function useSection(open: boolean) {
   return { section, expand, mounted: expand || nav?.indexing, toggle, inspector: !!nav }
 }
 
-const icons: Record<string, typeof Hash> = { text: Type, paint: Palette, flag: CheckSquare2, choice: ListFilter }
+const icons: Record<string, typeof Hash> = {
+  text: Type,
+  paint: Palette,
+  flag: CheckSquare2,
+  choice: ListFilter,
+  action: MousePointerClick,
+}
 function PropertyFinder({
   root,
   close,

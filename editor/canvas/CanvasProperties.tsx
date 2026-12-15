@@ -73,6 +73,7 @@ function Input({ field: f, chip = false }: { field: SourceField; chip?: boolean 
         name={f.name}
         value={f.value}
         bounds={f.bounds}
+        mixed={f.mixed}
         change={f.change}
       />
     )

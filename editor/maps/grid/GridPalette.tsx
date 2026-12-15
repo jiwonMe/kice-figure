@@ -18,6 +18,7 @@ import { partSelection } from '../../canvas/selection'
 import { cellPick } from './cell-selection'
 import type { SelectionTools } from '../../canvas/useSelection'
 import { markPath, type Update } from '../../model'
+import { Section } from '../../properties/PropertyControls'
 import './grid.css'
 
 export const colors: Record<GridFill, string> = {
@@ -163,38 +164,41 @@ export function GridBatch({ tools: t, update }: Props) {
   if (!items.length || items.length !== t.parts.length) return null
   const save = (n: Grid) => update([[markPath(t.ids[0]), n]])
   return (
-    <section className="grid-batch">
-      <strong>선택한 {items.length}칸</strong>
-      <GridPalette fill={common(m, items)} set={(fill) => save(paintCells(m, items, { fill }))} />
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          save(paintCells(m, items, { value }))
-        }}
-      >
-        <input
-          placeholder="같은 값 입력"
-          aria-label="선택 칸에 넣을 값"
-          value={value}
-          onChange={(e) => write(e.target.value)}
-        />
-        <button type="submit" data-ui-hint="" aria-label="선택한 모든 칸에 적용">
-          <Check />
-        </button>
-      </form>
-      <div className="science-row">
-        <button onClick={() => save(sequence(m, items))}>
-          <ArrowDown01 />
-          번호 매기기
-        </button>
-        {items.length <= 26 && (
-          <button onClick={() => save(sequence(m, items, true))}>
-            <WholeWord />
-            A부터
+    <Section name={'선택한 ' + items.length + '칸'} summary="채우기 · 번호 매기기">
+      <div className="grid-batch">
+        <GridPalette fill={common(m, items)} set={(fill) => save(paintCells(m, items, { fill }))} />
+        <form
+          data-property-name="선택 칸에 넣을 값"
+          data-property-kind="text"
+          onSubmit={(e) => {
+            e.preventDefault()
+            save(paintCells(m, items, { value }))
+          }}
+        >
+          <input
+            placeholder="같은 값 입력"
+            aria-label="선택 칸에 넣을 값"
+            value={value}
+            onChange={(e) => write(e.target.value)}
+          />
+          <button type="submit" data-ui-hint="" aria-label="선택한 모든 칸에 적용">
+            <Check />
           </button>
-        )}
+        </form>
+        <div className="science-row">
+          <button onClick={() => save(sequence(m, items))}>
+            <ArrowDown01 />
+            번호 매기기
+          </button>
+          {items.length <= 26 && (
+            <button onClick={() => save(sequence(m, items, true))}>
+              <WholeWord />
+              A부터
+            </button>
+          )}
+        </div>
+        <p>위에서 아래로, 같은 행은 왼쪽부터 값을 넣습니다.</p>
       </div>
-      <p>위에서 아래로, 같은 행은 왼쪽부터 값을 넣습니다.</p>
-    </section>
+    </Section>
   )
 }

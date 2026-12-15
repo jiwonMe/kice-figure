@@ -115,24 +115,14 @@
   border-radius: var(--dial-radius);
   color: var(--dial-text-label);
 }
-.right.dialkit-root .shared-style {
-  display: grid;
-  gap: var(--control-gap);
+.right.dialkit-root .numeric-field[data-mixed] input::placeholder {
+  opacity: 1;
+  color: var(--sub);
 }
-.right.dialkit-root .common-field {
-  margin: 0;
-  padding-inline: var(--row-inset) 6px;
-  background: var(--dial-surface);
-  color: var(--dial-text-label);
-  border-radius: var(--dial-radius);
-  height: var(--dial-row-height);
+.right.dialkit-root .numeric-field[data-mixed][data-scrub] input {
+  width: 55%;
 }
-.right.dialkit-root .common-field input {
-  background: transparent;
-  color: var(--dial-text-primary);
-  text-align: right;
-}
-.right.dialkit-root :is(.fields, .science-detail, .shared-style) > [data-inspector-field] {
+.right.dialkit-root :is(.fields, .science-detail) > [data-inspector-field] {
   &:has(+ [data-inspector-field]) {
     border-end-start-radius: 0;
     border-end-end-radius: 0;
@@ -402,15 +392,6 @@
   box-shadow:
     0 0 0 1px #1115,
     0 3px 6px #0003;
-}
-.right.dialkit-root .selection-size {
-  border-bottom: 0;
-  padding-bottom: 4px;
-}
-.right.dialkit-root .selection-size h3 {
-  color: var(--dial-text-section);
-  font-weight: 540;
-  font-size: 13px;
 }
 .selection-size > .size-vector {
   margin-top: 5px;

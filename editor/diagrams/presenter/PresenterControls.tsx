@@ -9,10 +9,19 @@ import { PortraitPicker } from './PortraitPicker'
 import { PortraitActions } from './PortraitActions'
 import './presenter.css'
 
+const textureTitles: Partial<Record<PresenterPose, string>> = {
+  discussion: '직물 무늬',
+  relaxed: '넥타이 격자',
+  wigRight: '재킷 체크무늬',
+  deskRight: '연단 나뭇결',
+}
+
 export function PresenterControls(props: ScienceProps<Presenter>) {
   const { mark: m, base, update } = props
   const { set, num, toggle } = controls(props)
   const { source, tip, facing, scale } = presenterLayout(m)
+  const texture = textureTitles[m.pose]
+  const tone = Math.round(100 * (m.shading ?? 1))
   const [pin, setPin] = useState(false)
   const resize = (patch: Parameters<typeof reframePresenter>[1], key?: string) =>
     update([[base, reframePresenter(m, patch, pin)]], key)
@@ -22,9 +31,14 @@ export function PresenterControls(props: ScienceProps<Presenter>) {
   }
   return (
     <>
-      <Section name="인물 선택" summary={source.title}>
+      <Section name="인물 선택" summary={source.title} keepMounted>
         <PortraitPicker mark={m} choose={swap} />
-        <div className="science-row portrait-facing">
+      </Section>
+      <Section
+        name="크기와 방향"
+        summary={Math.round(scale * 1000) / 10 + '% · ' + (facing === 'left' ? '왼쪽' : '오른쪽')}
+      >
+        <div className="science-row portrait-facing" data-property-name="인물 방향" data-property-kind="choice">
           {(
             [
               ['left', '왼쪽', ArrowLeft],
@@ -38,7 +52,9 @@ export function PresenterControls(props: ScienceProps<Presenter>) {
           ))}
           {tip && (
             <button
-              title="크기·방향·인물을 바꿔도 가리키는 곳 유지"
+              data-ui-hint="크기·방향·인물을 바꿔도 가리키는 곳 유지"
+              data-property-kind="flag"
+              data-property-name="손끝 고정"
               aria-label="손끝 고정"
               aria-pressed={pin}
               onClick={() => setPin(!pin)}
@@ -48,8 +64,7 @@ export function PresenterControls(props: ScienceProps<Presenter>) {
             </button>
           )}
         </div>
-      </Section>
-      <Section name="크기와 인쇄" summary={Math.round(scale * 1000) / 10 + '%'}>
+
         <Numeric
           name="인물 높이"
           bounds={[1, 4000, 0.1]}
@@ -67,7 +82,9 @@ export function PresenterControls(props: ScienceProps<Presenter>) {
             원본 크기
           </button>
         </div>
-        <div className="science-row portrait-facing">
+      </Section>
+      <Section name="명암과 선" summary={tone === 0 ? '선화' : tone + '%'}>
+        <div className="science-row portrait-facing portrait-tones">
           {(
             [
               [1, '원본 명암'],
@@ -83,21 +100,24 @@ export function PresenterControls(props: ScienceProps<Presenter>) {
         <Numeric
           name="명암 %"
           bounds={[0, 100, 1]}
-          value={Math.round(100 * (m.shading ?? 1))}
+          value={tone}
           change={(v, key) => update([[[...base, 'shading'], v / 100]], key)}
         />
         <PaintField
           name="선 색상"
-          value={m.ink ?? (tip && m.pose !== 'talk' ? '#050505' : '#0c0c0c')}
+          value={m.ink ?? '#050505'}
           change={(v, key) => update([[[...base, 'ink'], v]], key)}
         />
-        {m.pose === 'discussion' && m.shading !== 0 && toggle(['texture'], '직물 무늬', true)}
-        <PortraitActions mark={m} key={m.pose} />
-        <p className="science-help">{tip ? '손끝을 끌어 가리킬 곳을 지정하세요. ' : ''}SVG에는 인물만 담깁니다.</p>
+        {texture && m.shading !== 0 && toggle(['texture'], texture, true)}
       </Section>
       <Section name="위치" open={false} summary={'X ' + Math.round(m.x) + '  Y ' + Math.round(m.y)}>
         {num(['x'], 'X')}
         {num(['y'], 'Y')}
+        {tip && <p className="science-help">캔버스에서 손끝을 끌어 가리킬 곳을 지정하세요.</p>}
+      </Section>
+      <Section name="인물 내보내기" summary="SVG">
+        <PortraitActions mark={m} key={m.pose} />
+        <p className="science-help">배경과 주석을 제외한 인물만 저장합니다.</p>
       </Section>
     </>
   )

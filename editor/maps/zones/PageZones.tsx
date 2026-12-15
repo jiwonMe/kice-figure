@@ -84,10 +84,8 @@ export function ZoneBatch({ tools: t, update }: { tools: SelectionTools; update:
   const row = atlas.zones![zone.zone]
   const corner = zone.points.every((i) => row.vertices[i]?.corner)
   return zone.points.length ? (
-    <section>
-      <h3>
-        {zoneName(row, zone.zone)} · 꼭짓점 {zone.points.length}개
-      </h3>
+    <Section name={'꼭짓점 ' + zone.points.length + '개'} summary={zoneName(row, zone.zone)}>
+      <p className="science-help">{zoneName(row, zone.zone)}</p>
       <div className="science-row">
         <button onClick={() => editZone('corner')}>
           {corner ? <Spline /> : <CornerDownRight />}
@@ -99,7 +97,7 @@ export function ZoneBatch({ tools: t, update }: { tools: SelectionTools; update:
         </button>
       </div>
       {row.vertices.length - zone.points.length < 3 && <p>영역을 유지하려면 꼭짓점이 3개 이상 남아야 합니다.</p>}
-    </section>
+    </Section>
   ) : (
     <Section name="선택한 영역의 스타일">
       <ZonePaint m={atlas} base={markPath(t.ids[0])} pick={zone} update={update} />

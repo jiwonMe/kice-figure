@@ -102,11 +102,21 @@ export function PortraitActions({ mark }: { mark: Presenter }) {
   return (
     <>
       <div className="science-row portrait-facing">
-        <button onClick={copy} title="선택한 인물만 벡터로 복사해 Figma에 붙여넣기">
+        <button
+          data-property-name="SVG 복사"
+          data-property-kind="action"
+          onClick={copy}
+          data-ui-hint="선택한 인물만 벡터로 복사해 Figma에 붙여넣기"
+        >
           {result === 'copied' ? <Check size={14} /> : <Copy size={14} />}
           {result === 'copied' ? '복사했어요' : 'SVG 복사'}
         </button>
-        <button onClick={save} title="선택한 인물만 투명 배경의 SVG로 저장">
+        <button
+          data-property-name="SVG 저장"
+          data-property-kind="action"
+          onClick={save}
+          data-ui-hint="선택한 인물만 투명 배경의 SVG로 저장"
+        >
           <Download size={14} />
           SVG 저장
         </button>

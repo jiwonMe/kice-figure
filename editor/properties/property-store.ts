@@ -1,6 +1,11 @@
 import { createContext, useContext, useId, useLayoutEffect, useSyncExternalStore } from 'react'
 
+export type MixedNumbers = {
+  range: readonly [number, number]
+  shift: (delta: number, key?: string) => void
+}
 export type NumberField = {
+  mixed?: MixedNumbers
   kind: 'number'
   value: number
   bounds: [number, number, number]
@@ -71,7 +76,9 @@ export function createPropertyStore() {
         previous.group !== field.group ||
         (field.kind === 'number' &&
           previous.kind === 'number' &&
-          field.bounds.some((v, i) => v !== previous.bounds[i])) ||
+          (field.bounds.some((v, i) => v !== previous.bounds[i]) ||
+            field.mixed?.range[0] !== previous.mixed?.range[0] ||
+            field.mixed?.range[1] !== previous.mixed?.range[1])) ||
         (field.kind === 'paint' && previous.kind === 'paint' && field.mixed !== previous.mixed) ||
         (field.kind === 'choice' &&
           previous.kind === 'choice' &&

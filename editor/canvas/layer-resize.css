@@ -76,9 +76,16 @@
   stroke: currentColor;
   stroke-width: 1;
 }
-.right .selection-size {
-  padding: 10px 12px 13px;
-  border-bottom: 1px solid var(--line, #444);
+.right .selection-size > .size-vector {
+  grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+}
+.right .selection-size > .size-vector > button {
+  width: 26px;
+  height: 30px;
+  color: var(--dial-text-label);
+  background: var(--dial-surface);
 }
 .selection-size > header {
   display: flex;
@@ -147,13 +154,13 @@
 }
 .scale-origin {
   display: grid;
-  grid-template-columns: repeat(3, 12px);
+  grid-template-columns: repeat(3, 14px);
   margin-right: 4px;
 }
 :is(.right, .frame-size-popover) .scale-origin button {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
 }
 :is(.right, .frame-size-popover) .scale-origin button i {
   width: 5px;

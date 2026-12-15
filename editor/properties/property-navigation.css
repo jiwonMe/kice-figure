@@ -132,6 +132,11 @@
 .right.dialkit-root .property-content > .scroll > .props > button[aria-expanded='false'] {
   color: #b6b6bd;
 }
+/* Searching mounts controls to index them. Their sections must not push
+   the current selection out of view or disturb an in-progress filter. */
+.right.dialkit-root .props > button[aria-expanded='false'] + .fields {
+  display: none;
+}
 .right.dialkit-root .property-content .props > .fields > .props > button {
   justify-content: flex-start;
   gap: 5px;
