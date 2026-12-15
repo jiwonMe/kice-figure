@@ -1,3 +1,5 @@
+import {zoneIndices} from '../../src/maps/zones/edit'
+import {zonePartOf,zoneSelectionOf} from '../../src/maps/zones/parts'
 import {routePartOf} from '../../src/maps/routes/parts'
 import type {MapObject} from '../../src/maps/map-places'
 import {routeStripPart} from '../../src/diagrams/route-strip/edit'
@@ -72,6 +74,8 @@ export type CurrentSelection = NonNullable<ReturnType<typeof currentSelection>>
 function component(m: RecordNode, key: string) {
   const [field, value, child] = key.replace(/^:+/, '').split(':')
   if(m.type==='koreaMap'||m.type==='worldMap'){
+    const area=zonePartOf(m as MapObject,key)
+    if(area)return '/zones/'+area.zone+(area.point==null?'':'/vertices/'+area.point)
     const p=routePartOf(m as MapObject,key)
     if(p)return '/routes/'+p.route+(p.site==null?'':'/via/'+(p.site-1))
   }
@@ -247,9 +251,14 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
     const parts = picks.map((q) => {
       const handle = handles.find((h) => h.focus === q.focus)
       const ref = component(m, q.focus)
+      const area=m.type==='koreaMap'||m.type==='worldMap'?zonePartOf(m as MapObject,q.focus):undefined
       const road=m.type==='koreaMap'||m.type==='worldMap'?routePartOf(m as MapObject,q.focus):undefined
       const grid = m.type==='gridMap'?gridPart(m as GridMapMark,q.focus):undefined
       return {
+        ...(area?{zone:{
+          index:area.zone,vertexCount:area.row.vertices.length,mode:area.row.mode??'curve',clip:area.row.clip??'land',
+          pattern:area.row.pattern?.kind,vertex:area.point==null?undefined:area.row.vertices[area.point],
+        }}:{}),
         ...(road?{route:{from:road.r.from,to:road.r.to,viaCount:road.r.via?.length??0,track:road.r.track??'단선',site:road.site!=null?road.r.via?.[road.site-1]:undefined}}:{}),
         ...(m.type==='terrainProfile'?{profile:profileSelection(m as TerrainProfileMark,q.focus)}:{}),
         ...(grid?.kind==='cell'?{cell:{
@@ -264,11 +273,18 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
         point: handle ? [round(handle.x), round(handle.y)] : undefined,
       }
     })
+    // A long Shift selection would be truncated to just the first point by
+    // the generic focus limit. Send the full set of zero-based indices.
+    const zoneGroup = parts.length>12 && (m.type==='koreaMap'||m.type==='worldMap')
+      ? zoneSelectionOf(m as MapObject,picks.map(p=>p.focus)) : undefined
     return {
       ...details,
+      ...(zoneGroup ? {mapSelection: zoneGroup.points.length
+        ? {path:path+'/zones/'+zoneGroup.zone+'/vertices',selectedIndices:zoneGroup.points}
+        : {path:path+'/zones',selectedIndices:zoneIndices(zoneGroup)}}:{}),
       ...(m.type==='seismicMap'||m.type==='seismicSection'?{source:sourceState(m as SeismicPlate),sourceEditPath:path+'/source'}:{}),
       ...(selected.math.length ? { mathObjectIds: selected.math, editPath: path + '/dsl', mathControls } : {}),
-      ...(parts.length ? { parts } : {}),
+      ...(parts.length ? { parts:zoneGroup ? [parts[0],parts.at(-1)!] : parts } : {}),
       wire,
     }
   })

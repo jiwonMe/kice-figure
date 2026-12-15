@@ -1,3 +1,4 @@
+import {zoneRequest} from "./zone-context.js";
 import {domesticLine, roadRequest} from "./road-context.js";
 import {coordinateGrid} from "../maps/coordinate-grid.js";
 import {guideRequest, namedGraticules} from "./graticules.js";
@@ -72,6 +73,7 @@ export function worldIntent(text: string) {
 /** Add retrieval terms only to the local search, never to the user message. */
 export function mapSearchQuery(text: string) {
   const q = text.replace(/\s/g, "");
+  if (zoneRequest(q.toLowerCase())) return text + " 지도 자유 영역 음영";
   if (coordinateRequest.test(q)) return text + " 경위도 좌표망 위선 경선 위치점도";
   if (
     !/세계지도|세계지리|세계전도|해외/.test(q) &&

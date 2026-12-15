@@ -1,3 +1,5 @@
+import {describeZones} from "./zone-context.js";
+import type {MapObject} from "../maps/map-places.js";
 import {describeSurvey} from "./terrain.js";
 import type {IsolineMapMark} from "../earth/isoline/types.js";
 import {FigureSchemaError} from "../validate.js";
@@ -63,6 +65,7 @@ export function describe(doc: FigureSpec, scope: EditScope = {}, budget = 100000
       if (scope.selected?.length && !scope.selected.some((k) => containsLayer(k, id) || containsLayer(id, k)))
         return "[other layer]";
       if (m.type === "image") return "[embedded layer]";
+      if (m.type === "worldMap" || m.type === "koreaMap") return describeZones(m as unknown as MapObject);
       if (m.type === "isolineMap") return describeSurvey(m as unknown as IsolineMapMark);
       if (m.type === "bitmapPlate" && Array.isArray(m.notes))
         return {...m, notes: m.notes.map((n) => (n.hidden ? "[hidden]" : n))};

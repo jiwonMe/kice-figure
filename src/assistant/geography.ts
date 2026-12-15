@@ -1,3 +1,4 @@
+import {explicitZone, zoneGuide, zoneRequest, zoneTerms} from "./zone-context.js";
 import {domesticLine, roadRequest, koreanJourney, routeGuide, routeTerms} from "./road-context.js";
 import {guideRequest} from "./graticules.js";
 import {divisionCountries, divisionKey, newDivisions, schemeName} from "../maps/division-index.js";
@@ -19,7 +20,7 @@ import {
 } from "../maps/map-places.js";
 import {koreaGroups, areaName} from "../maps/korea-edit.js";
 import {worldTerms, worldContext, worldIntent, orderedCities, coordinateRequest} from "./world-context.js";
-import {focusDivisions, greatLakes, worldViews, rowsOf, formatSequence} from "../maps/map-edit.js";
+import {framePins, focusDivisions, greatLakes, worldViews, rowsOf, formatSequence} from "../maps/map-edit.js";
 import type {KoreaMapMark} from "../maps/korea-map.js";
 import type {EditScope, PresetFactory} from "./patch.js";
 
@@ -75,6 +76,7 @@ export function mapTerms(marks: FigureMark[]) {
     const places = new Map(mapPlaces(m).map((p) => [p.id, p]));
     if (m.pinScale)
       terms.add(m.pinScale.mode === "area" ? "비례원 지도 원의 넓이" : "도형표현도 구간별 원의 크기 명암 계급 원 기호");
+    if (m.zones?.length) terms.add(zoneTerms(m));
     if (m.routes?.length) terms.add(routeTerms(m));
     if (m.pins?.some((p) => p.readout)) terms.add("지점 수치 상자 관측값 규모");
     if (m.windStyle)
@@ -165,7 +167,9 @@ export function mapGuidance(
   const water = riverIntent(query);
   const rose = /풍향도|풍배도|바람장미|풍향별관측|풍향관측지도|windrose/.test(query);
   const pie = /원그래프|도넛차트|도넛그래프|구성비|항만별|품목별비중|piechart/.test(query);
+  const zones = zoneRequest(query);
   const geographic =
+    zones ||
     rose ||
     domesticLine.test(query) ||
     (pie && /항만별|지점별|항구별|도시별/.test(query)) ||
@@ -302,7 +306,10 @@ export function mapGuidance(
   }
   if (!hits.length || active.length <= 28)
     for (const p of active.slice(0, active.length <= 32 ? 32 : 0)) options.set(p.id, p);
-  if (options.size)
+  const zoneOnly =
+    (zones || (!!existing?.zones?.length && /영역|꼭짓점|꼭지점|선택한점/.test(query))) &&
+    !/국가별|지역별|행정구역|시군구|countries|regions/.test(query);
+  if (!zoneOnly && options.size)
     notes.push(
       "이 범위의 유효 코드 " +
         [...options.values()]
@@ -318,7 +325,7 @@ export function mapGuidance(
         " 아래에 divisions 객체 전체를 add한다. 국가별 표시는 보존한다. 선택한 지역에 맞추는 투영 값 " +
         JSON.stringify({scale, equator, centralMeridian}),
     );
-  } else if (existing) {
+  } else if (existing && !zoneOnly) {
     const path = current[0].path + "/" + field;
     const ids = rowsOf(existing).map((r, i) => [i, r.id]);
     notes.push(
@@ -329,12 +336,15 @@ export function mapGuidance(
         ". 이미 있는 코드는 그 행에서 수정하고, 새 코드는 한 번만 추가한다. 배열이 없으면 배열 자체를 add한다.",
     );
   }
-  notes.push(
-    "행별 음영과 기호는 " +
-      field +
-      " 배열에서 fill, label, dx, dy, leader로 제어한다. value는 classes를 정의할 때만 쓴다. breaks는 오름차순이고 colors는 경계 수보다 하나 많다.",
-  );
-  if (/빗금|사선|점무늬|평행선|무늬|패턴|해칭|hatch/.test(query))
+  const zone = zones && !existing && !edit ? explicitZone(task) : undefined;
+  notes.push(...zoneGuide(query, existing, current[0]?.path, !!zone));
+  if (!zoneOnly)
+    notes.push(
+      "행별 음영과 기호는 " +
+        field +
+        " 배열에서 fill, label, dx, dy, leader로 제어한다. value는 classes를 정의할 때만 쓴다. breaks는 오름차순이고 colors는 경계 수보다 하나 많다.",
+    );
+  if (!zoneOnly && /빗금|사선|점무늬|평행선|무늬|패턴|해칭|hatch/.test(query))
     notes.push(
       field +
         ' 각 행에 pattern:{"kind":"hatch","spacing":6,"angle":45,"size":1}을 넣으면 실제 영역 내부만 빗금 처리된다. 점 무늬는 kind="dots", size는 점 반지름이다. 무늬마다 선·점을 낱개로 추가하지 않는다.',
@@ -458,7 +468,38 @@ export function mapGuidance(
     set.include = unique.map(({p}) => p.id);
   }
   const sequence = /\(가\)|가나다/.test(query) ? "korean" : /㉠/.test(task) ? "jamo" : "latin";
-  if (unique.length && unique.length <= 24 && (!journey || /음영|채색|색칠|칠해|회색|강조/.test(query)))
+  if (
+    zoneOnly &&
+    type === "worldMap" &&
+    !division &&
+    /역사|세계사|제국|식민지|세력|지배/.test(query) &&
+    !/현대국경|국경(?:선)?(?:도|포함|표시)|국경선을그/.test(query)
+  )
+    set.borders = false;
+  if (zone) {
+    set.zones = [zone];
+    // Frame only the requested vertices. No hidden support pins are saved.
+    if (
+      type === "worldMap" &&
+      !view &&
+      !set.projection &&
+      !set.coordinateGrid &&
+      !division &&
+      !world?.set.pins?.length &&
+      !/세계전도|전세계|지구본|도법/.test(query)
+    ) {
+      const template = create("worldMap") as WorldMapMark | undefined;
+      if (template?.type === "worldMap") {
+        const view = framePins({...template, pins: zone.vertices.map((p) => ({...p, label: ""})), routes: undefined});
+        Object.assign(set, {
+          scale: +view.scale.toFixed(6),
+          equator: +view.equator.toFixed(5),
+          centralMeridian: +view.centralMeridian.toFixed(5),
+        });
+      }
+    }
+  }
+  if (!zoneOnly && unique.length && unique.length <= 24 && (!journey || /음영|채색|색칠|칠해|회색|강조/.test(query)))
     (division ? (set.divisions as Record<string, unknown>) : set)[division ? "regions" : field] = unique.map(
       ({p}, i) => ({
         id: p.id,

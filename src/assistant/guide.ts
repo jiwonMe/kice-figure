@@ -1,3 +1,5 @@
+import {denseZones} from "./zone-context.js";
+import type {MapObject} from "../maps/map-places.js";
 import {availableTerrain,denseField,surveyTargets} from "./terrain.js";
 import type {IsolineMapMark} from "../earth/isoline/types.js";
 import type {MathDiagramMark} from "../math/types.js";
@@ -204,7 +206,27 @@ function currentPaths({doc, scope, task, focus}: Pick<GuideOptions, "doc" | "sco
         if (priority(sheet.path)) sheets.unshift(sheet);
         else sheets.push(sheet);
       }
-      if (mark.type === "isolineMap" && denseField(mark as IsolineMapMark)) {
+      if ((mark.type === "worldMap" || mark.type === "koreaMap") && denseZones(mark as MapObject)) {
+        // Give a late selected vertex the same priority as the first one,
+        // even on a map with more coordinates than the path walk can visit.
+        const {zones,...rest}=mark as MapObject;
+        const active=new Set(focused);
+        for (const [i,z] of zones!.entries()) {
+          const base=path+"/zones/"+i;
+          if(!focused.some(k=>k.startsWith(base+"/")))continue;
+          for(const [j,p] of z.vertices.entries()){
+            const key=base+"/vertices/"+j;
+            if(active.has(key+"/"))visit(p,key,4,44);
+          }
+        }
+        for (const [i,{vertices,...style}] of zones!.entries()){
+          const base=path+"/zones/"+i;
+          visit(style,base,2,focused.some(k=>k.startsWith(base+"/"))?16:0);
+          if(active.has(base+"/"))visit(vertices[0],base+"/vertices/0",4);
+        }
+        visit(rest,path,0);
+        incomplete=true;
+      } else if (mark.type === "isolineMap" && denseField(mark as IsolineMapMark)) {
         // Avoid exhausting the path walk on one large grid. A requested
         // measurement and the focused contour still need exact JSON pointers.
         const field = mark as IsolineMapMark;

@@ -1,3 +1,5 @@
+import {describe} from "../../src/assistant/engine.js";
+import {explicitZone} from "../../src/assistant/zone-context.js";
 import {relatedPresets} from "../../src/assistant/native.js";
 import {mapProjection} from "../../src/maps/world-projection.js";
 import {mapSearchQuery} from "../../src/assistant/world-context.js";
@@ -344,4 +346,162 @@ test("domestic routes use ordered Korean cities and the native road surface, int
   assert.equal(inserted("세계지도에서 서울에서 부산까지 가는 항로").type, "worldMap");
   assert.equal(inserted("서울에서 나리타를 거쳐 로스앤젤레스로 가는 항로").type, "worldMap");
   assert(!mapGuidance("격자판에서 두 점의 최단 경로를 그려 줘", blank, {}, create));
+});
+
+test("an explicit sequence of longitudes and latitudes yields a verified editable zone, no support pins", () => {
+  const task =
+    "세계사 아프리카 지배 영역 지도처럼 빗금으로 표시해 줘. 경도, 위도 순 (15,22), (23,22), (23,14), (15,14), (15,22) 직선으로 연결";
+  const z = explicitZone(task)!;
+  assert.deepEqual(z.vertices, [
+    {lon: 15, lat: 22},
+    {lon: 23, lat: 22},
+    {lon: 23, lat: 14},
+    {lon: 15, lat: 14},
+  ]);
+  const m = inserted(task) as WorldMapMark;
+  assert.equal(m.type, "worldMap");
+  assert.equal(m.borders, false);
+  assert.equal(m.zones?.[0].mode, "straight");
+  assert.equal(m.zones?.[0].pattern?.kind, "hatch");
+  assert.deepEqual(m.zones, [z]);
+  assert(!m.pins?.length);
+  const project = mapProjection(m);
+  for (const p of z.vertices) {
+    const [x, y] = project([p.lon, p.lat])!;
+    assert(x > 0 && x < m.width && y > 0 && y < m.height, "the outer anchors fit on the page");
+  }
+  assert.doesNotThrow(() => worldMap(m));
+  const follow = mapGuidance(
+    "선택한 두 꼭짓점의 경도만 바꿔줘",
+    {...blank, marks: [m]},
+    {selected: ["0"]},
+    create,
+    true,
+  )!;
+  assert.match(follow.hint, /\/marks\/0\/zones/);
+  assert.match(follow.hint, /vertices\/j\/lon/);
+  const coast = inserted(
+    "한국 지도에 자유 영역을 그려 바다까지 채워줘. 위도, 경도 순으로 (37.5,126.8) (37.6,127.1) (37.2,127)",
+  ) as KoreaMapMark;
+  assert.equal(coast.type, "koreaMap");
+  assert.deepEqual(coast.zones?.[0].vertices[0], {lon: 126.8, lat: 37.5});
+  assert.equal(coast.zones?.[0].clip, "none");
+  assert.doesNotThrow(() => koreaMap(coast));
+});
+test("ambiguous coordinates and unrelated math shading do not produce speculative map examples", () => {
+  for (const s of [
+    "(1,2)(2,3)(3,2)",
+    "경도,위도 (1,2)(3,4)(5,6)",
+    "경도,위도 (1,2)(3,4)(5,-100)",
+    "경도 위도 (1,2)(2,3)(1,2)",
+    "위도 경도 (92,10)(43,1)(45,30)",
+    "경도 위도 (1,2)(2,3)(3,2)(오류)",
+    "경도 위도 (1,2)(2,3)(3,2) 그리고 (2,4)",
+  ])
+    assert.equal(explicitZone("영역 지도 " + s), undefined, s);
+  assert(!mapGuidance("두 삼각형이 겹치는 공통 영역도 빗금 처리", blank, {}, create));
+  const country = mapGuidance("세계 지도에 프랑스를 회색으로", blank, {}, create)!;
+  assert.doesNotMatch(country.hint, /zones/);
+  const history = mapGuidance("베트남 해안을 따라 옛 지배 영역 지도에 음영을 표시", blank, {}, create)!;
+  assert.match(history.hint, /clip/);
+  assert(!history.set?.countries);
+  assert(!history.set?.zones);
+  const edited = mapGuidance(
+    "프랑스에 음영 추가",
+    {
+      ...blank,
+      marks: [
+        {
+          ...create("worldMap"),
+          zones: [
+            {
+              vertices: [
+                {lon: 0, lat: 1},
+                {lon: 1, lat: 0},
+                {lon: 1, lat: 1},
+              ],
+            },
+          ],
+        } as WorldMapMark,
+      ],
+    },
+    {selected: ["0"]},
+    create,
+    true,
+  )!;
+  assert.match(edited.hint, /250/);
+});
+test("zone retrieval separates coast hatching from feathered influence areas", () => {
+  const basic = {
+    subject: "세계사",
+    number: 11,
+    exam: "JUN",
+    year: 2027,
+    mode: "지도",
+    sub: "공간",
+    formats: ["geographic"],
+    editable: true,
+    evidence: "",
+  };
+  const base = inserted("세계 지도에 자유 영역을 경도 위도 순 (1,2)(2,3)(3,2)로 그려 줘") as WorldMapMark;
+  const square = base.zones![0];
+  const hatch = mapTerms([{...base, zones: [{...square, pattern: {kind: "hatch", spacing: 4}}]}]);
+  const soft = mapTerms([{...base, zones: [{...square, feather: 8}]}]);
+  const search = referenceIndex([
+    {...basic, id: "country-0", terms: "한국과 세계"},
+    {...basic, id: "area-1", terms: soft},
+    {...basic, id: "area-2", terms: hatch},
+  ]);
+  assert.equal(search(mapSearchQuery("해안선을 따라 빗금 영역 지도"))[0].item.id, "area-2");
+  assert.equal(search(mapSearchQuery("세력 범위 번짐"))[0].item.id, "area-1");
+});
+
+test("dense maps retain every index in the original while a late selected point gets an exact patch path", () => {
+  const vertices = Array.from({length: 490}, (_, i) => ({
+    lon: 70 + Math.sin((i / 245) * Math.PI),
+    lat: 20 + Math.cos((i / 245) * Math.PI),
+  }));
+  const m = {
+    ...create("worldMap"),
+    zones: Array.from({length: 10}, (_, i) => ({
+      fill: "#aabbcc",
+      vertices: vertices.map((p) => ({...p, lon: p.lon + i})),
+    })),
+  } as WorldMapMark;
+  const doc: FigureSpec = {...blank, marks: [m]},
+    scope = {selected: ["0"]};
+  const slim = describe(doc, scope);
+  assert(slim.length < JSON.stringify(doc).length / 20);
+  const view = JSON.parse(slim).marks[0];
+  assert.equal(view.zones.length, 10);
+  assert.match(view.zones[9].vertices, /490 local vertices/);
+  const path = "/marks/0/zones/9/vertices/461";
+  const task = "선택한 꼭짓점 경도를 78.56으로 바꿔줘";
+  const geography = mapGuidance(task, doc, scope, create, true);
+  const help = operationGuide({
+    doc,
+    scope,
+    task,
+    focus: JSON.stringify({layers: [{path: "/marks/0", parts: [{path}]}]}),
+    geography,
+    create,
+    presets: [],
+  });
+  assert(help.includes(path + "/lon"));
+  assert(!help.includes("/zones/0/vertices/461"));
+  const base = m.zones![9].vertices[461];
+  const out = applyResult(
+    doc,
+    parseResult(
+      JSON.stringify({summary: "선택한 점을 옮겼습니다.", patch: [{op: "replace", path: path + "/lon", value: 78.56}]}),
+    ),
+    scope,
+    new Map(),
+    create,
+  ).doc;
+  const changed = out.marks![0] as WorldMapMark;
+  assert.equal(changed.zones![9].vertices.length, 490);
+  assert.deepEqual(changed.zones![9].vertices[461], {...base, lon: 78.56});
+  assert.deepEqual(changed.zones![8], m.zones![8]);
+  assert.notEqual(m.zones![9].vertices[461].lon, 78.56);
 });

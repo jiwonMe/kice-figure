@@ -179,6 +179,10 @@ const aliases = [
     "대권항로",
     "지구본",
     "국가별음영",
+    "세력범위",
+    "자유영역지도",
+    "지배영역",
+    "해안음영",
   ],
   ["numberLine", "수직선", "구간표시"],
   ["setDiagram", "벤다이어그램", "집합관계"],
@@ -360,6 +364,9 @@ export function figureTerms(marks: unknown[]) {
 // Match the reusable part of a plate, even when its question was
 // indexed under the more general heading of "location map".
 const mapFeatures: [RegExp, RegExp, number][] = [
+  [/세력범위|지배(?:영역|지역)|식민지|역사지도|자유영역|영역지도|해안(?:선)?.{0,10}(?:음영|빗금|영역|분포)|분포영역/, /자유 영역/, 66],
+  [/세력범위|세력권|번짐|흐린경계/, /세력 범위 번짐/, 34],
+  [/(지도|해안|영역|지배|세력).*(빗금|사선무늬|해칭)|(빗금|사선무늬|해칭).*(지도|해안|영역|지배|세력)/, /빗금 사선 무늬/, 17],
   [/항로|이동경로|대권|경유/, /항로/, 72],
   [/위경선|위경망|경위망|위도|경도/, /위경선|경위망/, 24],
   [/북극|남극|방위정거/, /방위 정거/, 35],

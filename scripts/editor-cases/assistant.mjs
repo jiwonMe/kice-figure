@@ -93,6 +93,46 @@ async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
   await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
 }
 export default {
+  async aiZone({page,wait,shot,json}) {
+    const zone={clip:"land",mode:"straight",pattern:{kind:"hatch",spacing:6,angle:45,size:1},
+      vertices:[{lon:15,lat:22},{lon:23,lat:22},{lon:23,lat:14},{lon:15,lat:14}]};
+    const log=await service(page,i=>[
+      {summary:"빗금 영역을 만들었습니다.",patch:[add({preset:"worldMap",set:{
+        scale:4,centralMeridian:19,equator:186,projection:"equirectangular",borders:false,zones:[zone]
+      }})]},
+      {summary:"선택한 꼭짓점의 위도만 바꿨습니다.",patch:[replace("/marks/0/zones/0/vertices/1/lat",26)],done:true},
+    ][i]??done);
+    await start(page);
+    await configure(page,{reviews:0,examples:2});
+    await type(page,"세계사 아프리카 지배 영역 지도처럼 빗금으로 표시해 줘. 경도, 위도 순 (15,22), (23,22), (23,14), (15,14) 직선으로 연결");
+    await received(page);
+    assert(log[0].words.includes("2024-JUN-segyesa-Q19-F01"));
+    assert(log[0].words.includes('"zones":[{"vertices":[{"lon":15,"lat":22}'));
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    await wait(350);
+    const path=connected(page,"영역 1 경계").locator(".part-hit");
+    const p=await path.evaluate(el=>{
+      const pt=el.getPointAtLength(el.getTotalLength()*.63).matrixTransform(el.getScreenCTM());
+      return [pt.x,pt.y];
+    });
+    await page.mouse.click(...p);
+    await connected(page,"영역 1 꼭짓점 2").locator(".handle-target").click();
+    await page.keyboard.press("Control+k");
+    await page.locator(".ai-context-chip img").waitFor();
+    await type(page,"선택한 영역의 꼭짓점만 북위 26도로 옮겨 줘");
+    await received(page);
+    assert.equal(log.length,2);
+    assert(log[1].words.includes('"path":"/marks/0/zones/0/vertices/1"'));
+    assert(log[1].words.includes('"vertexCount":4'));
+    assert(log[1].words.includes('"vertex":{"lon":23,"lat":22}'));
+    assert(log[1].images.length>=2);
+    await shot("zone-ai");
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    const [m]=(await json()).marks;
+    assert.deepEqual(m.zones,[{...zone,vertices:zone.vertices.with(1,{lon:23,lat:26})}]);
+  },
   async aiRoad({page,wait,shot,json}) {
     const route={from:0,to:1,track:"double",mode:"curve",strokeWidth:4.2,via:[{lon:127.1,lat:37.1},{lon:127.95,lat:37.33},{lon:128.45,lat:37.6}]};
     const pins=[{lon:126.7,lat:37.44},{lon:128.9,lat:37.76}].map(p=>({...p,routeAnchor:true,label:"",symbol:"none"}));
