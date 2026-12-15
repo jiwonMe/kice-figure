@@ -114,13 +114,11 @@
   flex: 1;
   white-space: nowrap;
 }
-.ms-zone-alpha input[type='range'] {
+.ms-zone-alpha .ui-slider[role] {
   flex: 1;
   min-width: 0;
   width: 0;
-  accent-color: var(--ms-blue);
-  appearance: auto;
-  cursor: ew-resize;
+  --accent: var(--ms-blue);
 }
 .ms-zone-alpha output {
   min-width: 30px;

@@ -1,3 +1,4 @@
+import { Slider } from '@/components/ui/slider'
 import { useRef, useState } from 'react'
 import {useProperty} from './property-store'
 import { Popover } from 'radix-ui'
@@ -133,24 +134,22 @@ function Picker({ initial, change }: { initial: string; change: (v: string, key?
           <i style={{ background: color }} />
         </b>
         <div>
-          <input
-            type="range"
+          <Slider
             className="paint-hue"
             aria-label="색상"
             min={0}
             max={360}
             value={model.h}
-            onChange={(e) => paint({ h: +e.target.value })}
+            onValueChange={(h, key) => paint({ h }, key)}
           />
-          <input
-            type="range"
-            className="checker paint-alpha"
+          <Slider
+            className="paint-alpha"
             aria-label="색상 불투명도"
             min={0}
             max={100}
             value={Math.round(model.a * 100)}
             style={{ '--ink': rgb } as React.CSSProperties}
-            onChange={(e) => paint({ a: +e.target.value / 100 })}
+            onValueChange={(v, key) => paint({ a: v / 100 }, key)}
           />
         </div>
       </div>

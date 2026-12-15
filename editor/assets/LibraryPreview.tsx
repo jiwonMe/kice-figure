@@ -1,3 +1,4 @@
+import { Slider } from '@/components/ui/slider'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -175,14 +176,13 @@ export function LibraryPreview({
                 {current === 'compare' && (
                   <>
                     <span className="peek-split" style={{ left: split + '%' }} />
-                    <input
-                      type="range"
+                    <Slider
                       min={0}
                       max={100}
                       value={split}
                       aria-label="원본과 편집본 비교 경계"
                       aria-valuetext={'원본 ' + split + '%, 편집본 ' + (100 - split) + '%'}
-                      onChange={(e) => divide(+e.target.value)}
+                      onValueChange={divide}
                     />
                     <span className="peek-old">원본</span>
                     <span className="peek-new">편집본</span>

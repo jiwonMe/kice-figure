@@ -1,3 +1,4 @@
+import { Slider } from '@/components/ui/slider'
 import { sliderValue } from '../../src/math/parameters'
 import './parameters.css'
 import { useRef } from 'react'
@@ -83,14 +84,13 @@ export function ControlField({ field, raw, change }: Props) {
       </label>
       {range && (
         <div className="mc-param-track">
-          <input
-            type="range"
+          <Slider
             aria-label={name + ' 조절'}
             min={range.lo}
             max={range.hi}
             step="any"
             value={Math.min(range.hi, Math.max(range.lo, current()))}
-            onChange={(e) => change(String(sliderValue(+e.currentTarget.value, range)))}
+            onValueChange={(v) => change(String(sliderValue(v, range)))}
             onKeyDown={(e) => {
               if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return
               e.preventDefault()

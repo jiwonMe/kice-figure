@@ -126,7 +126,7 @@ export default {
     assert.notEqual(await trace.getAttribute("src"), old);
     assert.ok(await trace.evaluate((im) => im.naturalWidth > 0));
     assert.equal(await keep.getAttribute("aria-pressed"), "true");
-    assert.equal(await page.getByLabel("원본 불투명도", {exact: true}).inputValue(), "31");
+    assert.equal(await page.getByLabel("원본 불투명도", {exact: true}).getAttribute("aria-valuenow"), "31");
     assert.deepEqual(await json(), original);
     await keep.click();
     await wait(220);

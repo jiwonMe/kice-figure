@@ -225,7 +225,9 @@ export default {
     ]);
     await choose(st, "영역 색 #333333");
     const alpha = st.getByLabel("채움 불투명도");
-    await alpha.fill("34");
+    await alpha.press("Home");
+    for (let i = 0; i < 3; i++) await alpha.press("PageUp");
+    for (let i = 0; i < 4; i++) await alpha.press("ArrowRight");
     await wait(100);
     assert.equal(await st.locator(".ms-zone-alpha output").textContent(), "34%");
     await page.keyboard.press("Control+d");
@@ -252,7 +254,9 @@ export default {
     await choose(st, "자유 영역 그리기");
     const bar = st.locator(".ms-wash-bar");
     await choose(bar, "육지만 채우기");
-    await st.getByLabel("채움 불투명도").fill("30");
+    const alpha = st.getByLabel("채움 불투명도");
+    await alpha.press("Home");
+    for (let i = 0; i < 3; i++) await alpha.press("Shift+ArrowRight");
     const pos = await frame(st);
     await page.mouse.move(...pos(...box[0]));
     await page.mouse.down();

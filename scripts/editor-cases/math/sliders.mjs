@@ -71,8 +71,8 @@ export default {
     await page.getByRole("menuitem", {name: "연결값 조절", exact: true}).click();
     const input = panel.getByRole("textbox", {name: "경계선 위치", exact: true});
     const range = panel.getByRole("slider", {name: "경계선 위치 조절", exact: true});
-    assert.equal(await range.getAttribute("min"), "1.25");
-    assert.equal(await range.getAttribute("max"), "3.5");
+    assert.equal(await range.getAttribute("aria-valuemin"), "1.25");
+    assert.equal(await range.getAttribute("aria-valuemax"), "3.5");
     await range.press("End");
     assert.equal(await input.inputValue(), "3.5");
     await range.press("ArrowLeft");
@@ -81,7 +81,7 @@ export default {
     await panel.getByText(/3\.5 이하/).waitFor();
     await input.fill("5/2");
     await wait(410);
-    assert.equal(await range.inputValue(), "2.5");
+    assert.equal(await range.getAttribute("aria-valuenow"), "2.5");
     await shot("math-slider-wall");
     await panel.getByRole("button", {name: "적용", exact: true}).click();
     await panel.waitFor({state: "hidden"});
@@ -138,7 +138,7 @@ export default {
     await page.getByRole("menuitem", {name: "연결값 조절", exact: true}).click();
     const control = page.getByRole("slider", {name: "직선의 기울기 조절"});
     await control.press("ArrowRight");
-    assert.equal(await control.inputValue(), "0.55");
+    assert.equal(await control.getAttribute("aria-valuenow"), "0.55");
     await wait(380);
     await shot("math-slider-parabola");
     await page.keyboard.press("Escape");

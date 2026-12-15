@@ -1755,7 +1755,7 @@ export default {
     await shot("ai-after");
     await button(page, "겹쳐 비교");
     await field(page, "수정 전 표시 비율").press("ArrowLeft");
-    assert.equal(await field(page, "수정 전 표시 비율").inputValue(), "49");
+    assert.equal(await field(page, "수정 전 표시 비율").getAttribute("aria-valuenow"), "49");
     await button(page, "나란히");
     await shot("ai-side");
     await button(page, "변경안 1 미리보기");

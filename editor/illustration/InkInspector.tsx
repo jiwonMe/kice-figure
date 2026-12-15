@@ -1,3 +1,4 @@
+import { Slider } from '@/components/ui/slider'
 import { CheckBox } from '@/components/ui/check'
 import { SearchSelect } from '@/components/ui/search-select'
 import {
@@ -317,12 +318,12 @@ export function InkInspector({ s, a }: { s: Ink; a: Art }) {
           </div>
           <label>
             그림 불투명도 {Math.round((m.opacity ?? 1) * 100)}%
-            <input
-              type="range"
-              min="0"
-              max="100"
+            <Slider
+              aria-label="그림 불투명도"
+              min={0}
+              max={100}
               value={Math.round((m.opacity ?? 1) * 100)}
-              onChange={(e) => s.change({ ...m, opacity: Number(e.target.value) / 100 }, [], 'opacity')}
+              onValueChange={(v) => s.change({ ...m, opacity: v / 100 }, [], 'opacity')}
             />
           </label>
           <hr />

@@ -1,3 +1,4 @@
+import { Slider } from '@/components/ui/slider'
 import { useCallback, useMemo, useState } from 'react'
 import { Check, Table2, Redo2, Undo2, X } from 'lucide-react'
 import { SearchSelect } from '@/components/ui/search-select'
@@ -125,14 +126,13 @@ export function SheetDialog({ s, creating, apply }: Props) {
               </div>
               <label>
                 표 비중
-                <input
-                  type="range"
+                <Slider
                   min={26}
                   max={74}
                   aria-label="표 비중"
                   value={Math.round(sheet.ratio * 100)}
                   onDoubleClick={() => patch({ ratio: 0.5 })}
-                  onChange={(e) => patch({ ratio: e.target.valueAsNumber / 100 })}
+                  onValueChange={(v) => patch({ ratio: v / 100 })}
                 />
                 <output>{Math.round(sheet.ratio * 100)}%</output>
               </label>

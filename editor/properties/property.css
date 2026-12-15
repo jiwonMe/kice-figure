@@ -302,27 +302,33 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 1px;
 }
-.paint-sliders input {
-  width: 100%;
-  appearance: none;
-  cursor: pointer;
-  border-radius: 5px;
+.paint-sliders .ui-slider[role] {
+  flex: none;
+  padding: 0;
+  height: 20px;
+}
+.paint-sliders .ui-slider[role] [data-track] {
   height: 10px;
+  background: var(--track);
 }
-.paint-sliders input::-webkit-slider-thumb {
-  appearance: none;
+.paint-sliders .ui-slider [data-fill] {
+  display: none;
+}
+.paint-sliders .ui-slider [data-thumb] {
+  background: transparent;
   width: 13px;
   height: 13px;
   border: 2px solid white;
   box-shadow: 0 0 0 1px #0005;
   border-radius: 50%;
 }
-.paint-hue {
-  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+.paint-sliders .paint-hue[role] {
+  --track: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
 }
-.paint-alpha {
+.paint-sliders .ui-slider.paint-alpha[role] [data-track] {
+  background-color: #fff;
   background-image:
     linear-gradient(to right, transparent, var(--ink)),
     conic-gradient(#bdbdbd 25%, transparent 25% 50%, #bdbdbd 50% 75%, transparent 75%);

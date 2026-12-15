@@ -1,3 +1,4 @@
+import { Slider } from '@/components/ui/slider'
 import { CheckBox } from '@/components/ui/check'
 import { hyperwarId } from '../../src/assistant/territories'
 import { SearchSelect } from '@/components/ui/search-select'
@@ -852,13 +853,12 @@ export function ProofStage({ ai, reopen }: { ai: Assistant; reopen: () => void }
                   <span>{comparison}</span>
                   <span>변경안</span>
                 </div>
-                <input
+                <Slider
                   aria-label={comparison + ' 표시 비율'}
-                  type="range"
-                  min="0"
-                  max="100"
+                  min={0}
+                  max={100}
                   value={percent}
-                  onChange={(e) => swipe(+e.target.value)}
+                  onValueChange={swipe}
                 />
               </>
             )}

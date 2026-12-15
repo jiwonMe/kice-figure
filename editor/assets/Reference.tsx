@@ -1,3 +1,4 @@
+import { Slider } from '@/components/ui/slider'
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ScanLine, HardDrive, Columns2, Eye, EyeOff, Image, Images, Layers2, Maximize, Minus, Plus, X } from 'lucide-react'
 import type { TraceProps } from '../charts/digitize/TraceDialog'
@@ -109,14 +110,13 @@ export function CanvasSpace({
           </button>
           {!r.hidden && r.mode === 'trace' && (
             <label title="원본 불투명도">
-              <input
+              <Slider
                 aria-label="원본 불투명도"
-                type="range"
                 min={0}
                 max={100}
                 step={1}
                 value={Math.round(100 * r.opacity)}
-                onChange={(e) => patch({ opacity: e.target.valueAsNumber / 100 })}
+                onValueChange={(v) => patch({ opacity: v / 100 })}
                 onPointerUp={(e) => e.currentTarget.blur()}
               />
               {Math.round(100 * r.opacity)}%

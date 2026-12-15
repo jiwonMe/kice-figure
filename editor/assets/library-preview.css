@@ -101,7 +101,8 @@
   height: 100%;
   max-width: none;
 }
-.peek-page input {
+.peek-page .ui-slider[role] {
+  padding: 0;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -134,7 +135,7 @@
   border-radius: 50%;
   box-shadow: 0 1px 7px #0005;
 }
-.peek-page:has(input:focus-visible) {
+.peek-page:has(.ui-slider:focus-visible) {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }

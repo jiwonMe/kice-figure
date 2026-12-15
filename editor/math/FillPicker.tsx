@@ -1,3 +1,4 @@
+import { Slider } from '@/components/ui/slider'
 import { useMemo, useState } from 'react'
 import { Check, ChevronDown, PaintBucket, X } from 'lucide-react'
 import { Popover } from 'radix-ui'
@@ -167,14 +168,13 @@ function FillForm({ ids, source, output, mark, preview, apply, expand }: Props) 
         ))}
       </div>
       <div className="mc-fill-percent">
-        <input
-          type="range"
+        <Slider
           min={0}
           max={100}
           step={0.1}
           value={opacity}
           aria-label="음영 불투명도"
-          onChange={(e) => change('percent', e.currentTarget.value)}
+          onValueChange={(v) => change('percent', String(v))}
         />
         <label>
           <input

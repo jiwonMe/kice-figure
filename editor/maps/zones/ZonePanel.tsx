@@ -1,3 +1,4 @@
+import { Slider } from '@/components/ui/slider'
 import { SearchSelect } from '@/components/ui/search-select'
 import { Check, Plus, Trash2, Pentagon, CornerDownRight, Spline, Layers, Copy } from 'lucide-react'
 import { MapPattern } from '../RegionPattern'
@@ -193,15 +194,14 @@ export function ZonePanel({ s }: { s: Studio }) {
         <div className="ms-zone-alpha" title="채움과 번짐만 투명해집니다. 경계선과 무늬는 유지됩니다.">
           <label>
             <span>불투명도</span>
-            <input
-              type="range"
+            <Slider
               aria-label="채움 불투명도"
-              min="0"
-              max="100"
-              step="1"
+              min={0}
+              max={100}
+              step={1}
               value={Math.round((style.fillOpacity ?? 1) * 100)}
-              onChange={(e) =>
-                change({ fillOpacity: +e.target.value === 100 ? undefined : +e.target.value / 100 }, 'opacity')
+              onValueChange={(v) =>
+                change({ fillOpacity: v === 100 ? undefined : v / 100 }, 'opacity')
               }
               onDoubleClick={() => change({ fillOpacity: undefined })}
             />

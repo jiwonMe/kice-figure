@@ -19,7 +19,7 @@ export default {
     const split = peek.getByRole("slider");
     await split.waitFor();
     await split.press("ArrowRight");
-    assert.equal(await split.inputValue(), "51");
+    assert.equal(await split.getAttribute("aria-valuenow"), "51");
     await peek.getByRole("button", {name: "즐겨찾기"}).click();
     await wait();
     await shot("library-wipe");

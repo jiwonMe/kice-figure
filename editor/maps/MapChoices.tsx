@@ -1,3 +1,4 @@
+import { Slider } from '@/components/ui/slider'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useMemo, useRef, useState } from 'react'
 import { ArrowUp, ArrowDown, Check, Columns3, GripVertical, Globe2, X } from 'lucide-react'
@@ -218,14 +219,13 @@ export function MapChoices({ s, box, creating, apply }: Props) {
             </label>
             <label>
               전체 배율
-              <input
+              <Slider
                 aria-label="보기 지도 확대"
-                type="range"
                 min={60}
                 max={125}
                 step={5}
                 value={Math.round(100 * options.zoom)}
-                onChange={(e) => patch({ zoom: +e.target.value / 100 })}
+                onValueChange={(v) => patch({ zoom: v / 100 })}
               />
               <output>{Math.round(options.zoom * 100)}%</output>
             </label>

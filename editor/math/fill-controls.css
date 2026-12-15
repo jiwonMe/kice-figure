@@ -18,13 +18,15 @@
   gap: 12px;
   margin: 10px 0;
 }
-.mc-fill-percent > input[type='range'] {
+.mc-fill-percent .ui-slider[role] {
   flex: 1;
-  accent-color: #0d99ff;
-  cursor: ew-resize;
-  height: 18px;
-  border-radius: 9px;
-  background: linear-gradient(90deg, white, #111);
+  --track: linear-gradient(90deg, white, #111);
+}
+.mc-fill-percent .ui-slider[role] [data-track] {
+  height: 8px;
+}
+.mc-fill-percent .ui-slider [data-fill] {
+  display: none;
 }
 .mc-fill-percent > label {
   flex: 0 0 75px;

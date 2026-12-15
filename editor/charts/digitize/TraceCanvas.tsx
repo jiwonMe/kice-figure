@@ -1,3 +1,4 @@
+import { Slider } from '@/components/ui/slider'
 import { useLayoutEffect, useRef, useState, type PointerEvent, type KeyboardEvent } from 'react'
 import { Minus, Plus, Scan } from 'lucide-react'
 import { closestInk, clamp, type Ink, type PlotBox } from '../../../src/charts/digitize/ink'
@@ -307,13 +308,12 @@ export function TraceCanvas({
       <div className="trace-viewbar">
         <label>
           원본
-          <input
+          <Slider
             aria-label="원본 농도"
-            type="range"
-            min="0"
-            max="100"
+            min={0}
+            max={100}
             value={alpha}
-            onChange={(e) => opacity(+e.target.value)}
+            onValueChange={opacity}
           />
         </label>
         <output>{coords ? 'X ' + coord(coords.x) + '  Y ' + coord(coords.y) : ''}</output>

@@ -83,15 +83,3 @@
   align-items: center;
   font-size: 11px;
 }
-.mc-position-panel .mc-param-track input[type='range'] {
-  cursor: ew-resize;
-  accent-color: var(--blue);
-  margin: 1px 0;
-  height: 18px;
-  display: block;
-}
-.mc-position-panel .mc-param-track input:focus-visible {
-  outline: 1px solid var(--blue);
-  outline-offset: 2px;
-  border-radius: 4px;
-}

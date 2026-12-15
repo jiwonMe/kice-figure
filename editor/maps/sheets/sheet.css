@@ -56,11 +56,11 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.msw-position input[type='range'] {
+.msw-position .ui-slider[role] {
   min-width: 60px;
   flex: 1;
   width: 100%;
-  accent-color: var(--ms-blue);
+  --accent: var(--ms-blue);
 }
 .msw-kinds,
 .msw-position [role='group'] {

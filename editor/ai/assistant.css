@@ -749,7 +749,8 @@
   border-radius: 50%;
   padding: 6px;
 }
-.ai-proof-sheets input {
+.ai-proof-sheets .ui-slider[role] {
+  padding: 0;
   position: absolute;
   inset: 0;
   width: 100%;
