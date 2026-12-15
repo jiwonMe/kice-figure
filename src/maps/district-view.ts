@@ -59,6 +59,7 @@ export function districtMap(m: KoreaMapMark, q: DistrictView): KoreaMapMark {
   return {
     type: "koreaMap",
     level: "district",
+    ...(m.symbolDescriptions && {symbolDescriptions: true}),
     province: q.province,
     x: q.x + inset,
     y: q.y + inset,

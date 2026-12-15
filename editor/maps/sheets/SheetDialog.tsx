@@ -1,0 +1,242 @@
+import { useCallback, useMemo, useState } from 'react'
+import { Check, Table2, Redo2, Undo2, X } from 'lucide-react'
+import { SearchSelect } from '@/components/ui/search-select'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../../components/ui/dialog'
+import {
+  sheetSymbols,
+  sheetTitles,
+  type MapSheet,
+  type SheetKind,
+  type SheetSymbol,
+} from '../../../src/maps/sheets/data'
+import { mapSheet, type SheetLayout } from '../../../src/maps/sheets/layout'
+import type { FigureGroupMark } from '../../../src/types'
+import type { Studio } from '../useMapStudio'
+import { Toggle } from '../MapInputs'
+import { SheetGrid } from './SheetGrid'
+import { SheetPreview } from './SheetPreview'
+import { useSheetDraft } from './useSheetDraft'
+import './sheet.css'
+
+type Props = { s: Studio; creating?: boolean; apply: (group: FigureGroupMark) => void }
+type Result = { layout: SheetLayout; error?: string }
+const kinds = Object.keys(sheetTitles) as SheetKind[]
+
+export function SheetDialog({ s, creating, apply }: Props) {
+  const { m, page, paths } = s
+  const box = useMemo(
+    () =>
+      creating
+        ? { x: page.width * 0.03, y: page.height * 0.04, width: page.width * 0.94, height: page.height * 0.92 }
+        : { x: m.x, y: m.y, width: m.width, height: m.height },
+    [creating, page.width, page.height, m],
+  )
+  const draft = useSheetDraft(m, s.regions, box.width >= box.height * 1.18)
+  const sheet = draft.now
+  const [message, warn] = useState('')
+  const [paste, show] = useState(false)
+  const [ready, finish] = useState<Result>()
+  const report = useCallback((layout: SheetLayout, error?: string) => finish({ layout, error }), [])
+  const view = useMemo(() => {
+    try {
+      return { layout: mapSheet(m, sheet, box, paths) }
+    } catch (e) {
+      return { error: e instanceof Error ? e.message : '배치를 확인하세요.' }
+    }
+  }, [m, sheet, box, paths])
+  const layout = view.layout
+  const rendered = ready && ready.layout === layout ? ready : undefined
+  const error = message || view.error || rendered?.error
+  const allowed = !!rendered && !error && !paste
+  const names = sheet.ids.map((id) => s.title(id))
+  const existing = useMemo(() => {
+    try {
+      return sheetSymbols(m, { ...sheet, symbol: 'existing' }).every((text) => text.length <= 8)
+    } catch {
+      return false
+    }
+  }, [m, sheet.ids])
+  const change = (q: MapSheet) => {
+    warn('')
+    draft.change(q)
+  }
+  const patch = (q: Partial<MapSheet>) => change({ ...sheet, ...q })
+  const submit = () => {
+    if (!allowed || !layout) return
+    s.feature('worksheet')
+    apply(layout.group)
+  }
+  const leave = () => s.worksheet(false)
+  return (
+    <Dialog open onOpenChange={(v) => !v && leave()}>
+      <DialogContent
+        className="map-data-dialog msw"
+        showCloseButton={false}
+        onPointerDownOutside={(e) => e.preventDefault()}
+        onKeyDown={(e) => {
+          e.stopPropagation()
+          if (e.nativeEvent.isComposing || !(e.ctrlKey || e.metaKey)) return
+          if (e.key === 'Enter') {
+            e.preventDefault()
+            submit()
+          }
+          if (e.target instanceof Element && e.target.closest('input,textarea,[contenteditable]')) return
+          if (e.key.toLowerCase() === 'z') {
+            e.preventDefault()
+            warn('')
+            if (e.shiftKey) draft.redo()
+            else draft.undo()
+          }
+        }}
+      >
+        <DialogTitle>
+          <Table2 />
+          지도와 자료표 만들기
+          <button aria-label="자료표 설정 닫기" onClick={leave}>
+            <X />
+          </button>
+        </DialogTitle>
+        <DialogDescription>
+          기호와 자료를 함께 배치합니다. 적용한 뒤에는 지도와 표를 각각 편집할 수 있습니다.
+        </DialogDescription>
+        <div className="msw-body">
+          <section className="msw-left" aria-label="자료 배치">
+            {layout ? <SheetPreview layout={layout} report={report} /> : <div className="msw-proof" />}
+            <div className="msw-position">
+              <div className="msw-side">
+                표 위치
+                <div role="group" aria-label="표 위치">
+                  {(
+                    [
+                      ['left', '왼쪽'],
+                      ['right', '오른쪽'],
+                      ['bottom', '아래'],
+                    ] as const
+                  ).map(([side, text]) => (
+                    <button key={side} aria-pressed={sheet.side === side} onClick={() => patch({ side })}>
+                      {text}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <label>
+                표 비중
+                <input
+                  type="range"
+                  min={26}
+                  max={74}
+                  aria-label="표 비중"
+                  value={Math.round(sheet.ratio * 100)}
+                  onDoubleClick={() => patch({ ratio: 0.5 })}
+                  onChange={(e) => patch({ ratio: e.target.valueAsNumber / 100 })}
+                />
+                <output>{Math.round(sheet.ratio * 100)}%</output>
+              </label>
+            </div>
+            <div className="msw-flags">
+              <Toggle checked={sheet.shade} change={(shade) => patch({ shade })}>
+                선택 지역 회색 채우기
+              </Toggle>
+              <Toggle checked={sheet.paper} change={(paper) => patch({ paper })}>
+                자료지
+              </Toggle>
+              {sheet.kind === 'trip' && (
+                <Toggle checked={sheet.answers} change={(answers) => patch({ answers })}>
+                  방문 지역 답란
+                </Toggle>
+              )}
+            </div>
+          </section>
+          <section className="msw-form" aria-label="표 작성">
+            <div className="msw-toolbar">
+              <div className="msw-kinds" role="group" aria-label="표 양식">
+                {kinds.map((k) => (
+                  <button
+                    key={k}
+                    aria-pressed={sheet.kind === k}
+                    disabled={paste}
+                    onClick={() => {
+                      warn('')
+                      draft.choose(k)
+                    }}
+                  >
+                    {sheetTitles[k]}
+                  </button>
+                ))}
+              </div>
+              <button
+                aria-label="표 실행 취소"
+                title="표 실행 취소"
+                disabled={paste || !draft.before.length}
+                onClick={() => {
+                  warn('')
+                  draft.undo()
+                }}
+              >
+                <Undo2 />
+              </button>
+              <button
+                aria-label="표 다시 실행"
+                title="표 다시 실행"
+                disabled={paste || !draft.after.length}
+                onClick={() => {
+                  warn('')
+                  draft.redo()
+                }}
+              >
+                <Redo2 />
+              </button>
+            </div>
+            <div className="msw-meta">
+              <label>
+                제목
+                <input
+                  value={sheet.title}
+                  placeholder="제목 없음"
+                  onChange={(e) => patch({ title: e.target.value })}
+                />
+              </label>
+              <label>
+                기호
+                <SearchSelect
+                  aria-label="지도와 표 기호"
+                  value={sheet.symbol}
+                  onValueChange={(v) => patch({ symbol: v as SheetSymbol })}
+                >
+                  <option value="latin">A B C</option>
+                  <option value="korean">(가) (나) (다)</option>
+                  <option value="circle">① ② ③</option>
+                  <option value="jamo">㉠ ㉡ ㉢</option>
+                  {existing && <option value="existing">현재 기호</option>}
+                </SearchSelect>
+              </label>
+            </div>
+            <SheetGrid
+              key={sheet.kind}
+              sheet={sheet}
+              names={names}
+              places={sheet.ids.map((id) => s.names.get(id))}
+              symbols={layout?.symbols ?? []}
+              change={change}
+              error={warn}
+              paste={paste}
+              show={show}
+            />
+          </section>
+        </div>
+        <footer>
+          {error ? (
+            <p role="alert">{error}</p>
+          ) : (
+            <small>{paste ? '표 반영 후 미리보기를 확인하세요.' : '한 번에 실행 취소할 수 있습니다.'}</small>
+          )}
+          <button onClick={leave}>취소</button>
+          <button disabled={!allowed} className="ms-primary" onClick={submit} title="Ctrl/⌘ Enter">
+            <Check />
+            {creating ? '도판에 추가' : '지도와 표로 교체'}
+          </button>
+        </footer>
+      </DialogContent>
+    </Dialog>
+  )
+}

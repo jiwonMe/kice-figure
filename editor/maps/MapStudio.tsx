@@ -28,6 +28,7 @@ import { MapInspector } from './MapInspector'
 import { MapCanvas } from './MapCanvas'
 import { useMapStudio, type Mode, type Tool } from './useMapStudio'
 import type { FigureGroupMark } from '../../src/types'
+import { SheetDialog } from './sheets/SheetDialog'
 import { MapChoices } from './MapChoices'
 import { DataImport } from './MapPaste'
 import './map-studio.css'
@@ -102,6 +103,7 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
   function escape() {
     if (s.cancelDrag.current) s.cancelDrag.current()
     else if (confirm) ask(false)
+    else if (s.sheetOpen) s.worksheet(false)
     else if (s.choiceOpen) s.choices(false)
     else if (s.dataOpen) s.data(false)
     else if (s.editId) s.edit('')
@@ -391,6 +393,7 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
             apply={save}
           />
         )}
+        {s.sheetOpen && <SheetDialog s={s} creating={creating} apply={save} />}
         {s.dataOpen && <DataImport s={s} />}
         {confirm && (
           <div

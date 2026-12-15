@@ -18,6 +18,7 @@ import {
   ChartPie,
   Hash,
   GitFork,
+  Table2,
   Columns3,
   Eraser,
   Grab,
@@ -224,6 +225,7 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
               s.regions.length > 0 &&
               !s.points.length &&
               item(Scan, '선택 국가만 표시', () => s.showOnly(s.regions))}
+            {s.canSheet && s.atlas.ready && item(Table2, '지도와 자료표 만들기', () => s.worksheet(true))}
             {s.canCompare && s.atlas.ready && item(Columns3, '비교 보기 만들기', () => s.choices(true))}
             {s.regions.length > 0 && item(Pipette, '회색 음영', () => s.style({ fill: '#c4c4c4' }))}
             {marked && item(WandSparkles, '기호 겹침 정리', () => s.arrange())}

@@ -4,6 +4,7 @@ import {isKitPreset,makeKit,type KitPreset} from '../src/probability/presets'
 import {isMathAsset,placeMathAsset,type MathAsset} from '../src/math/library'
 import {isMathPreset,mathMark,mathPresets,type MathPreset} from '../src/math/presets'
 import {switchGrid} from '../src/maps/coordinate-grid'
+import {fieldTripSheet} from '../src/maps/sheets/preset'
 import {capitalDistrict,capitalComparison,commuterPlot} from '../src/maps/capital-comparison'
 import {windMap} from '../src/maps/wind/preset'
 import {makeRouteStrip} from '../src/diagrams/route-strip/presets'
@@ -81,7 +82,7 @@ export type ObjectKind =
   | 'terrainMap'
   | 'pressureMap'
   | 'studyAreas'
-  | 'capitalComparison' | 'capitalDistrict' | 'commuterPlot'
+  | 'fieldTripSheet' | 'capitalComparison' | 'capitalDistrict' | 'commuterPlot'
   | 'windMap'
   | 'directRoute'
   | 'compareRoutes'
@@ -599,6 +600,7 @@ export function createObject(
         ? switchGrid({ ...map, name: '경위도 좌표망', centralMeridian: 0, equator: box.height / 2 }, true)
         : map
     }
+    case 'fieldTripSheet':return fieldTripSheet(cx,cy,unit)
     case 'capitalComparison':return capitalComparison(cx,cy,unit)
     case 'capitalDistrict':return capitalDistrict(cx,cy,unit)
     case 'commuterPlot':return commuterPlot(cx,cy,unit)

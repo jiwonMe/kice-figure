@@ -1,0 +1,355 @@
+.map-data-dialog.msw {
+  width: min(1110px, 96vw);
+  max-width: 1110px;
+  padding: 19px 20px 14px;
+  gap: 8px;
+  overflow: auto;
+}
+.msw-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(405px, 1fr);
+  gap: 22px;
+  margin: 10px 0;
+}
+.msw-left,
+.msw-form,
+.msw-grid,
+.msw-paste {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 13px;
+}
+.msw-proof {
+  min-height: 235px;
+  height: clamp(275px, 39dvh, 420px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #202020;
+  border-radius: 8px;
+  border: 1px solid #ffffff0c;
+  overflow: hidden;
+}
+.msw-proof > span {
+  position: absolute;
+  bottom: 10px;
+  font-size: 11px;
+  background: #151515cc;
+  border-radius: 4px;
+  padding: 3px 6px;
+}
+.msw-output {
+  container-type: size;
+  position: absolute;
+  inset: 16px;
+  display: grid;
+  place-items: center;
+}
+.msw-output > svg {
+  width: min(100cqw, 100cqh * var(--proof-aspect));
+  height: auto;
+  aspect-ratio: var(--proof-aspect);
+  background: white;
+  box-shadow: 0 3px 10px #0004;
+}
+.msw-kinds,
+.msw-position,
+.msw-meta label,
+.msw-position .msw-side,
+.msw-position label,
+.msw-position [role='group'],
+.msw-flags,
+.msw-grid-title,
+.msw-toolbar,
+.msw-rows th > div,
+.msw footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.msw-position .msw-side,
+.msw-position label,
+.msw-meta label {
+  min-width: 0;
+  gap: 10px;
+  color: var(--ms-muted);
+  white-space: nowrap;
+}
+.msw-position,
+.msw-flags {
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.msw-position label:last-child {
+  flex: 1;
+}
+.msw-position output {
+  width: 32px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.msw-position input[type='range'] {
+  min-width: 60px;
+  flex: 1;
+  width: 100%;
+  accent-color: var(--ms-blue);
+}
+.msw-kinds,
+.msw-position [role='group'] {
+  padding: 3px;
+  gap: 2px;
+  background: #202020;
+  border-radius: 8px;
+}
+.msw-kinds {
+  flex: 1;
+}
+.msw .msw-kinds button,
+.msw .msw-position button {
+  flex: 1;
+  height: 26px;
+  font-weight: 500;
+  color: var(--ms-muted);
+  padding-inline: 10px;
+}
+.msw :is(.msw-kinds, .msw-position) button[aria-pressed='true'] {
+  background: #484848;
+  color: white;
+  box-shadow: 0 1px 3px #0002;
+}
+.msw-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(146px, 0.71fr);
+  gap: 14px;
+}
+.msw-meta input,
+.msw-rows input {
+  min-width: 0;
+  width: 100%;
+  height: 30px;
+  color: white;
+  border: 0;
+  background: var(--ms-control);
+  border-radius: 6px;
+  padding: 0 9px;
+}
+.msw-meta .search-select {
+  min-width: 0;
+  flex: 1;
+}
+.msw-grid {
+  gap: 7px;
+}
+.msw-grid-title strong {
+  font-weight: 540;
+  margin-right: auto;
+}
+.msw-grid-title strong span {
+  padding: 1px 6px;
+  margin-left: 4px;
+  color: #bce1ff;
+  background: #114267;
+  border-radius: 5px;
+}
+.msw-grid-title button {
+  color: #c8dffe;
+}
+.msw-rows {
+  overflow: auto;
+  border-radius: 6px;
+  border: 1px solid var(--ms-line);
+  max-height: clamp(170px, 30dvh, 350px);
+  overscroll-behavior: contain;
+  scroll-padding: 34px 0 0 168px;
+}
+.msw-rows table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.msw-rows th,
+.msw-rows td {
+  font-weight: 400;
+  background: #272727;
+  border-right: 1px solid var(--ms-line);
+  border-bottom: 1px solid var(--ms-line);
+  padding: 0;
+  text-align: left;
+}
+.msw-rows th {
+  position: sticky;
+}
+.msw-rows th:first-child {
+  left: 0;
+  min-width: 155px;
+  z-index: 1;
+}
+.msw-rows thead th {
+  top: 0;
+  z-index: 2;
+  min-width: 103px;
+  color: var(--ms-muted);
+  background: #353535;
+}
+.msw-rows thead th:first-child {
+  z-index: 3;
+  padding: 0 13px;
+}
+.msw-rows :is(th, td):last-child {
+  border-right: 0;
+}
+.msw-rows tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.msw-rows th > div {
+  gap: 2px;
+  min-height: 35px;
+  padding-right: 3px;
+}
+.msw-rows tbody th span:nth-of-type(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100px;
+  flex: 1;
+}
+.msw-rows tbody th strong {
+  margin-right: 4px;
+  color: #95cfff;
+  font-weight: 530;
+}
+.msw-grip {
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  color: #999;
+  width: 18px;
+}
+.msw-grip svg {
+  width: 14px;
+  height: 14px;
+}
+.msw .msw-rows th button {
+  padding: 0;
+  min-width: 19px;
+  width: 19px;
+  height: 24px;
+  color: #bbb;
+}
+.msw .msw-rows th button svg {
+  width: 13px;
+}
+.msw .msw-rows textarea,
+.msw .msw-rows input,
+.msw .msw-rows td button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  min-width: 0;
+  min-height: 34px;
+  display: block;
+  text-align: center;
+  width: 100%;
+  font: inherit;
+  color: white;
+}
+.msw .msw-rows textarea {
+  height: 54px;
+  white-space: pre-wrap;
+  resize: vertical;
+  text-align: left;
+  padding: 7px 9px;
+  min-height: 48px;
+  line-height: 1.5;
+}
+.msw .msw-rows td button {
+  font-size: 17px;
+  line-height: 1;
+}
+.msw .msw-rows td button[data-state=''] {
+  color: #999;
+}
+.msw .msw-rows td button[data-state='○'] {
+  color: #85caff;
+}
+.msw .msw-rows tr[data-over] > * {
+  background: #134b71;
+}
+.msw :is(input, button, textarea):focus-visible {
+  outline: 1.5px solid var(--ms-blue);
+  outline-offset: -1.5px;
+}
+.msw .msw-paste textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+.msw-paste button {
+  align-self: flex-end;
+}
+.msw footer {
+  border-top: 1px solid var(--ms-line);
+  padding-top: 13px;
+}
+.msw footer [role='alert'] {
+  color: #ffbf8f;
+  margin-right: auto;
+  word-break: keep-all;
+}
+@media (max-width: 900px) {
+  .msw-body {
+    grid-template-columns: 100%;
+    gap: 15px;
+  }
+  .msw-proof {
+    min-height: 165px;
+    height: 26dvh;
+  }
+  .msw-form {
+    gap: 7px;
+  }
+  .msw-rows {
+    max-height: 27dvh;
+  }
+}
+@media (max-width: 540px) {
+  .map-data-dialog.msw {
+    padding: 13px 12px;
+    max-height: 96dvh;
+  }
+  .msw-position,
+  .msw-flags {
+    gap: 9px;
+  }
+  .msw .msw-kinds button,
+  .msw .msw-position button {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+  .msw-meta {
+    gap: 10px;
+    grid-template-columns: minmax(0, 1fr) 134px;
+  }
+  .msw-position label,
+  .msw-meta label {
+    gap: 5px;
+  }
+  .msw .msw-toolbar {
+    gap: 3px;
+  }
+  .msw .msw-toolbar > button {
+    padding-inline: 4px;
+    min-width: 22px;
+  }
+  .msw footer {
+    position: sticky;
+    bottom: -13px;
+    z-index: 4;
+    background: var(--ms-panel);
+    padding: 9px 0;
+  }
+  .msw footer small {
+    font-size: 10.5px;
+  }
+}

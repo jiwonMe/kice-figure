@@ -40,6 +40,8 @@ export interface KoreaMapMark {
   frameWidth?: number;
   /** Hide interior boundaries without losing fills, hit targets or the shoreline. */
   boundaries?: boolean;
+  /** Describe paths by their printed labels instead of revealing the administrative key. */
+  symbolDescriptions?: boolean;
   /** On a national map, include the northern coastline and optional regional context. */
   peninsula?: {
     border?: "none" | "solid" | "dashed";
@@ -101,7 +103,9 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
         encode: {
           update: {
             path: val(d),
-            description: val(name + " (" + id + ")"),
+            ...(m.symbolDescriptions
+              ? row?.label && !row.leaderOnly && {description: val("지역 " + row.label)}
+              : {description: val(name + " (" + id + ")")}),
             fill: val(fill ?? m.landFill ?? "#ffffff"),
             stroke: val(m.stroke ?? "#222222"),
             strokeWidth: val(coast || m.zones?.length ? 0 : (m.strokeWidth ?? 0.7)),
@@ -198,7 +202,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
   if (m.scaleBar) labels.push(...scaleMarks(m.scaleBar, m.scaleBar.km * scale));
   return {
     type: "group",
-    ...(m.name && {name: m.name}),
+    ...(m.name && !m.symbolDescriptions && {name: m.name}),
     description: [
       koreaAttribution,
       (m.rivers || m.districtView?.rivers) && riverAttribution,

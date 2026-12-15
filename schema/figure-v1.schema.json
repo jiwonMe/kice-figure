@@ -95843,6 +95843,9 @@
         "boundaries": {
           "type": "boolean"
         },
+        "symbolDescriptions": {
+          "type": "boolean"
+        },
         "peninsula": {
           "type": "object",
           "additionalProperties": false,

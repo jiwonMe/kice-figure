@@ -96,6 +96,7 @@ export const products = {
       "water",
       "divisions",
       "choices",
+      "worksheet",
       "background",
       "grid",
       "places",

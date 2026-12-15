@@ -542,6 +542,75 @@ export default {
     await wait(350);
     assert.equal((await get()).type, "group");
   },
+  async mapWorksheet({page, shot, get, wait}) {
+    await startMap(page);
+    await pickZone(page, "51");
+    await pickZone(page, "43", "Shift");
+    await pickZone(page, "47", "Control");
+    await pickZone(page, "47", undefined, "right");
+    await page.getByRole("menuitem", {name: "지도와 자료표 만들기"}).click();
+    const d = page.getByRole("dialog", {name: "지도와 자료표 만들기"});
+    const b = (name) => button(d, name);
+    await d.locator(".msw-output svg").waitFor();
+    await b("표 붙여넣기").click();
+    const field = d.getByLabel("지역 자료 붙여넣기");
+    await field.fill("지역\t비율 (%)\t인구 (명)\nC\t43.5\t104\nA\t13\t421\nA\t23\t43");
+    await b("표 반영").click();
+    await d.getByRole("alert").waitFor();
+    assert.equal(await b("도판에 추가").isEnabled(), false);
+    await field.fill("지역\t비율 (%)\t인구 (명)\n경상북도\t43.5\t104\n강원\t13\t421\n충청북도\t23\t43");
+    await field.press("Control+Enter");
+    await b("충북 위로").click();
+    assert.equal(await d.getByLabel("충북 비율 (%)").inputValue(), "23");
+    await b("표 실행 취소").click();
+    await b("표 다시 실행").click();
+    await b("시설 유무표").click();
+    await b("충북 고속 철도역").click();
+    await b("답사 계획서").click();
+    await d.locator(".msw-proof[aria-busy=false]").waitFor();
+    await d.getByLabel("강원 답사 활동 내용").fill("관광 시설 입지 조건을 조사한다.");
+    await d.locator(".msw-proof[aria-busy=false]").waitFor();
+    assert.ok((await d.locator("tbody tr").first().boundingBox()).height < 80);
+    await shot("map-trip-draft");
+    await b("시설 유무표").click();
+    assert.equal(await b("충북 고속 철도역").textContent(), "○");
+    await page.setViewportSize({width: 390, height: 802});
+    await wait(240);
+    await d.locator(".msw-proof[aria-busy=false]").waitFor();
+    await shot("map-sheet-phone");
+    assert(await d.evaluate((el) => el.scrollWidth <= el.clientWidth + 2));
+    await page.setViewportSize({width: 1390, height: 935});
+    await wait(190);
+    await b("지역 비교표").click();
+    await selectChoice(d.getByLabel("지도와 표 기호"), "korean");
+    await d.getByLabel("제목", {exact: true}).fill("세 지역의 인구와 비율");
+    await d.locator(".msw-proof[aria-busy=false]").waitFor();
+    await shot("map-worksheet");
+    await b("도판에 추가").click();
+    await studio(page).waitFor({state: "hidden"});
+    await wait(480);
+    const group = await get();
+    assert.equal(group.type, "group");
+    const table = group.marks.find((m) => m.type === "table");
+    assert.deepEqual(table.rows[1].cells, ["(가)", "23", "43"]);
+    assert.equal(group.marks.find((m) => m.type === "koreaMap").regions.find((r) => r.id === "43").label, "(가)");
+    await shot("map-worksheet-result");
+    await page.keyboard.press("Control+z");
+    await wait(250);
+    assert.equal(await get(), undefined);
+  },
+  async tripPreset({page, get, wait, shot, insert}) {
+    await insert("답사 계획서");
+    const group = await get();
+    assert.deepEqual(
+      group.marks.map((m) => m.type),
+      ["examPaper", "examCard", "koreaMap", "table"],
+    );
+    assert.equal(group.marks[3].rows.length, 4);
+    await page.keyboard.press("Escape");
+    await wait();
+    await shot("trip-preset");
+  },
   async mapCompareKorea({page, shot, get, wait}) {
     await startMap(page);
     await result(page);

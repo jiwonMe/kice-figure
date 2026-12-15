@@ -51,7 +51,7 @@ export function koreaRiverMarks(m: KoreaMapMark, view: View): Mark[] {
       if (d)
         marks.push({
           type: "path",
-          description: river.name,
+          description: m.symbolDescriptions ? "하천" : river.name,
           encode: {
             update: {
               path: val(d),

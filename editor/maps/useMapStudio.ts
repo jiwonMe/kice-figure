@@ -104,6 +104,7 @@ export function useMapStudio(
   const [notice, notify] = useState('')
   const [dataOpen, data] = useState(false)
   const [choiceOpen, choices] = useState(false)
+  const [sheetOpen, worksheet] = useState(false)
   const [panel, side] = useState<'regions' | 'options' | 'canvas'>('canvas')
   const [space, hold] = useState(false)
   const [zooming, spin] = useState(false)
@@ -550,7 +551,10 @@ export function useMapStudio(
     choiceOpen,
     choices,
     canCompare,
-    dialogOpen: dataOpen || choiceOpen,
+    sheetOpen,
+    worksheet,
+    canSheet: regions.length >= 1 && regions.length <= 14 && !points.length && !drawing,
+    dialogOpen: dataOpen || choiceOpen || sheetOpen,
     data,
     panel,
     side,

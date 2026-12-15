@@ -109,6 +109,13 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
       >
         행정구역 경계
       </Toggle>
+      <Toggle
+        checked={!!m.symbolDescriptions}
+        change={(symbolDescriptions) => change({ symbolDescriptions })}
+        tip="SVG의 지역 설명에 실제 지명과 행정 코드를 넣지 않고 인쇄된 기호를 사용합니다. 직접 입력한 글자와 지도 출처는 유지됩니다."
+      >
+        SVG 설명에 지명 숨기기
+      </Toggle>
       <div className="ms-duo">
         <Toggle
           checked={!!m.outline}

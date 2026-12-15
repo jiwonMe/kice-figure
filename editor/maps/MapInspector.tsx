@@ -11,6 +11,7 @@ import {
   ChevronDown,
   AlignCenter,
   GripVertical,
+  Table2,
   Columns3,
   CircleDot,
   Type,
@@ -456,6 +457,12 @@ export function MapInspector({ s }: { s: Studio }) {
                   <button className="ms-field" onClick={s.enlargeSelection} disabled={!s.atlas.ready}>
                     <ZoomIn />
                     {s.enlargeLabel}
+                  </button>
+                )}
+                {s.canSheet && (
+                  <button className="ms-field" disabled={!s.atlas.ready} onClick={() => s.worksheet(true)}>
+                    <Table2 />
+                    지도와 자료표 만들기
                   </button>
                 )}
                 {s.canCompare && (
