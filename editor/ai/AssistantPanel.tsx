@@ -1,3 +1,4 @@
+import { CreativeButton, CreativeTag, CreationResult, CreationStudio } from './create/CreationStudio'
 import { hyperwarId } from '../../src/assistant/territories'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useIllustrations } from '../illustration/IllustrationProvider'
@@ -157,9 +158,10 @@ function Welcome({ ai, blank }: { ai: Assistant; blank: boolean }) {
       </h3>
       <p>
         {blank
-          ? '설명에 어울리는 기출을 찾아 편집 가능한 도판을 만듭니다.'
+          ? '문항 조건을 입력하거나 창작 도구에서 직접 그려 보세요. 기출도 참고할 수 있어요.'
           : '바꿀 내용을 적어 주세요. 레이어를 선택해 수정할 범위를 좁힐 수 있어요.'}
       </p>
+      <CreativeButton ai={ai} />
       <div className="ai-examples">
         {(ai.mathMode ? (blank ? mathSamples : mathEdits) : blank ? samples : edits).map(
           ({ Icon, topic, text }) => (
@@ -429,6 +431,7 @@ function Result({ ai, job, fold }: { ai: Assistant; job: Run; fold: () => void }
               변경안 {ai.index + 1} 크게 보기
             </button>
             <p>{selected.summary || '도판을 수정했습니다.'}</p>
+            {selected.work && <CreationResult ai={ai} work={selected.work} />}
             {selected.base && (
               <small>{selected.base === hyperwarId ? '가상 지도 · 환핀대전' : '바탕 기출 · ' + selected.base}</small>
             )}
@@ -563,6 +566,7 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
             </button>
           )}
         </div>
+        {blank && !current && !busy && <CreativeTag ai={ai} />}
         <SelectionReference ai={ai} />
         <Attachments ai={ai} />
         <textarea
@@ -727,6 +731,7 @@ export function AssistantPanel({ ai, blank, fold }: { ai: Assistant; blank: bool
         {ai.job ? <Result ai={ai} job={ai.job} fold={fold} /> : <Welcome ai={ai} blank={blank} />}
       </div>
       <Composer ai={ai} blank={blank} choose={() => pick('library')} />
+      {ai.studio && <CreationStudio ai={ai} />}
       {drawer === 'library' && <SourceList ai={ai} close={close} />}
       {drawer === 'history' && (
         <div

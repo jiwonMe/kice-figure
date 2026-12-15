@@ -95,6 +95,86 @@ async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
   await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
 }
 export default {
+  async creationLocal({page, shot, wait, json}) {
+    await start(page);
+    const log = await service(page, () => done);
+    await button(page, "창작 도구 열기");
+    const dlg = page.locator(".creation-dialog");
+    await dlg.locator('.creation-view[aria-busy="false"] img').waitFor();
+    await wait(180);
+    await shot("create-toolbox");
+    await dlg.getByText("시간에 따른 운동 그래프", {exact: true}).first().click();
+    const data = field(page, "시간(s), 측정값");
+    await data.fill("0,0\n2,3\n2,5");
+    await dlg.getByRole("alert").waitFor();
+    assert(await connected(page, "도판에 적용").isDisabled());
+    await data.fill("0\t0\n2\t4\n5\t1");
+    await button(page, "그림 복제");
+    await data.fill("0,2\n4,2\n6,-3");
+    await button(page, "그림 앞으로");
+    await button(page, "조건 변경 취소");
+    await dlg.locator('.creation-view[data-stale="false"] img').waitFor();
+    await wait(220);
+    await shot("create-motion-compare");
+    await button(page, "도판에 적용");
+    await dlg.waitFor({state: "hidden"});
+    await button(page, "도판 AI 닫기");
+    const [first, left, second, right] = (await json()).marks;
+    assert.equal(first.type, "signalPlot");
+    assert.equal(first.series[0].knots[2].y, 1);
+    assert.equal(second.series[0].knots[2].y, -3);
+    assert.equal(left.encode.update.text.value, "(가)");
+    assert.equal(right.encode.update.text.value, "(나)");
+    assert.equal(log.length, 0);
+  },
+  async creationPhone({page, shot, wait}) {
+    await page.setViewportSize({width: 390, height: 844});
+    await start(page);
+    await button(page, "창작 도구 열기");
+    const dlg = page.locator(".creation-dialog");
+    await button(dlg, "도구");
+    await button(dlg, "사탐");
+    await dlg.getByText("수요와 공급의 균형", {exact: true}).first().click();
+    await dlg.locator('.creation-view[data-stale="false"] img').waitFor();
+    await wait(250);
+    await shot("creation-phone");
+    assert(await dlg.evaluate((d) => d.scrollWidth <= d.clientWidth + 1));
+    await button(dlg, "AI에 조건 넣기");
+    const request = await textArea(page).inputValue();
+    assert.match(request, /수요.*공급/);
+    await page.locator(".creation-tag button").first().click();
+    await dlg.getByRole("heading", {name: "수요와 공급의 균형"}).waitFor();
+    await button(dlg, "AI에 조건 넣기");
+    assert.equal(await textArea(page).inputValue(), request);
+  },
+  async aiCreation({page, shot, json}) {
+    const log = await service(page, (i, r) => {
+      if (i) return done;
+      const line = r.words.split("\n").find((s) => s.startsWith("tokens → "));
+      return line ? JSON.parse(line.split(" → ")[1]) : done;
+    });
+    await start(page);
+    await configure(page, {reviews: 1, examples: 2, output: "structured"});
+    await button(page, "창작 도구 열기");
+    await button(page, "AI에 조건 넣기");
+    await page.locator(".creation-dialog").waitFor({state: "hidden"});
+    assert.match(await textArea(page).inputValue(), /공 주머니/);
+    await button(page, "AI 요청 보내기");
+    await received(page);
+    assert.equal(log.length, 2);
+    assert.equal(log[0].payload.response_format.json_schema.name, "figure_composition");
+    assert(!log[0].words.includes("Editable JSON or excerpt"));
+    assert(log[0].words.includes("tokens → "));
+    assert(!log[1].words.includes("tokens → "));
+    await page.getByText("조건 수정 · 그림 1개", {exact: true}).waitFor();
+    await shot("creation-ai");
+    await button(page, "적용");
+    await button(page, "도판 AI 닫기");
+    const [m] = (await json()).marks;
+    assert.equal(m.type, "probabilityKit");
+    assert.equal(m.items.length, 5);
+    assert.equal(m.items[3].shade, "gray");
+  },
   async aiHyperwar({page, shot, json}) {
     const log = await service(page, (i, r) => {
       if (i)
