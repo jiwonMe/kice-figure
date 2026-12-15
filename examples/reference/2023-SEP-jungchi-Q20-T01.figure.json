@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 308},
+  "description": "2023-SEP-jungchi-Q20-T01 · 정당별 득표·의석표 · 선거구별 정당 득표율 (원본 하단에서 잘린 주석은 제외)",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "선거구별 정당 득표율",
+      "x": 6.5,
+      "y": 31.5,
+      "columns": [{"width": 181}, {"width": 135}, {"width": 136}, {"width": 135}, {"width": 135}],
+      "rows": [
+        {
+          "height": 41,
+          "cells": [{"diagonal": {"top": "정당", "bottom": "선거구", "insetY": 2}, "fontSize": 20, "padding": 13}, "A당", "B당", "C당", "D당"]
+        },
+        {"height": 30, "cells": ["가 1", "40", "20", "5", "35"]},
+        {"height": 28, "cells": ["가 2", "40", "15", "15", "30"]},
+        {"height": 29, "cells": ["가 3", "65", "20", "10", "5"]},
+        {"height": 28, "cells": ["가 4", "55", "25", "10", "10"]},
+        {"height": 28, "cells": ["나 1", "15", "15", "30", "40"]},
+        {"height": 29, "cells": ["나 2", "5", "30", "25", "40"]},
+        {"height": 28, "cells": ["나 3", "10", "15", "25", "50"]},
+        {"height": 28, "cells": ["나 4", "30", "20", "0", "50"]}
+      ],
+      "fontSize": 21.6,
+      "lineHeight": 27,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "(단위：%)", "fontSize": 17.6, "gap": 10.2},
+      "doubleRules": [{"afterRow": 1, "offset": 3}]
+    }
+  ]
+}

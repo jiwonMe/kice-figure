@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 160},
+  "description": "2027-CSAT-kyungje-Q06-T01 · 투입량·가격별 대응 수치표 · 창고 개수와 총배송 건수 및 배송 기사 1명당 배송 건수",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "창고 개수와 총배송 건수 및 배송 기사 1명당 배송 건수",
+      "x": 6.5,
+      "y": 4.5,
+      "columns": [{"width": 222}, {"width": 100}, {"width": 100}, {"width": 100}, {"width": 100}, {"width": 101}],
+      "rows": [
+        {"height": 39, "cells": ["창고 개수(개)", "1", "2", "3", "4", "5"]},
+        {"height": 39, "cells": ["총배송 건수(건)", "450", "720", "900", "960", "1,000"]},
+        {"height": 72, "cells": ["배송 기사 1명당\n배송 건수(건)", "50", "60", "90", "120", "125"]}
+      ],
+      "fontSize": 24.6,
+      "lineHeight": 31.5,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

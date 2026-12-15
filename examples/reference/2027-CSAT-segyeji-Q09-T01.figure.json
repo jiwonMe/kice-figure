@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 227},
+  "description": "2027-CSAT-segyeji-Q09-T01 · 순위별 대상 배열표 · 누적 소비량 상위 국가와 순위",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "누적 소비량 상위 국가와 순위",
+      "x": 6.5,
+      "y": 38.5,
+      "columns": [{"width": 144}, {"width": 207}, {"width": 207}, {"width": 208}],
+      "rows": [
+        {"height": 38, "cells": ["순위", "(가)", "(나)", "(다)"], "fill": "#e5e5e5"},
+        {"height": 36, "cells": ["1위", "A", "C", "C"]},
+        {"height": 37, "cells": ["2위", "B", "A", "러시아"]},
+        {"height": 36, "cells": ["3위", "C", "B", "A"]},
+        {"height": 37, "cells": ["4위", "일본", "일본", "이란"]}
+      ],
+      "fontSize": 22.5,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "<2014~2024년 누적 소비량 상위 4개국>", "fontSize": 21.9, "gap": 12.55, "align": "center"}
+    }
+  ]
+}

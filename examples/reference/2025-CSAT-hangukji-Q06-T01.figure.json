@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 770, "height": 370},
+  "description": "2025-CSAT-hangukji-Q06-T01 · 시대 구간·사건 대응표 · 한반도의 주요 지질 계통과 지각 변동",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "한반도의 주요 지질 계통과 지각 변동",
+      "x": 8.5,
+      "y": 35.057,
+      "columns": [
+        {"width": 55.294},
+        {"width": 149.706},
+        {"width": 54},
+        {"width": 101},
+        {"width": 78.442},
+        {"width": 78.268},
+        {"width": 77.29},
+        {"width": 79},
+        {"width": 78.365}
+      ],
+      "rows": [
+        {
+          "height": 28.443,
+          "cells": [
+            {"text": "지질\n시대", "rowSpan": 2},
+            {"text": "고생대", "colSpan": 3},
+            {"text": "중생대", "colSpan": 3},
+            {"text": "신생대", "colSpan": 2}
+          ],
+          "fill": "#e5e5e5"
+        },
+        {
+          "height": 50,
+          "cells": [{"text": "캄브리아기   …   석탄기－페름기", "colSpan": 3}, {"text": "트라이\n아스기", "fill": "#e6e6e6"}, "쥐라기", "백악기", "제3기", "제4기"],
+          "fill": "#e5e5e5"
+        },
+        {
+          "height": 50,
+          "cells": [
+            {"text": "지질\n계통", "fill": "#e6e6e6"},
+            {"text": "(가)", "fontSize": 24.8, "dy": -2.1, "dx": -4.9},
+            "(결층)",
+            {"text": "평안 누층군", "colSpan": 2},
+            "대동\n누층군",
+            "경상\n누층군",
+            "제3계",
+            "제4계"
+          ]
+        },
+        {
+          "height": 67,
+          "cells": [
+            {"text": "주요\n지각\n변동", "fill": "#e6e6e6"},
+            {"text": "조륙 운동", "colSpan": 3, "dy": 8.9},
+            {"text": "(나)", "fontSize": 24.8, "dy": 7.7},
+            {"text": "(다)", "fontSize": 24.8, "dy": 7.7},
+            {"text": "(라)", "fontSize": 24.8, "dy": 7.7},
+            {"text": "(마)", "fontSize": 24.8, "dy": 7.7},
+            {"text": "화산\n활동", "dy": 8.9}
+          ]
+        }
+      ],
+      "fontSize": 20,
+      "lineHeight": 21.9,
+      "strokeWidth": 0.83,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "<한반도 주요 지질 계통과 지각 변동>", "fontSize": 19.8, "gap": 8.66, "align": "center"}
+    },
+    {
+      "type": "drawingGuide",
+      "name": "주요 지각 변동 시기",
+      "x": 0,
+      "y": 0,
+      "guides": [
+        {
+          "kind": "arrow",
+          "from": {"x": 213.5, "y": 184.25},
+          "to": {"x": 213.5, "y": 166.9},
+          "headSize": 10.6,
+          "strokeWidth": 3.6
+        },
+        {
+          "kind": "arrow",
+          "from": {"x": 407.5, "y": 184.25},
+          "to": {"x": 407.5, "y": 166.9},
+          "headSize": 10.6,
+          "strokeWidth": 3.6
+        },
+        {
+          "kind": "arrow",
+          "from": {"x": 486.2, "y": 184.25},
+          "to": {"x": 486.2, "y": 166.9},
+          "headSize": 10.6,
+          "strokeWidth": 3.6
+        },
+        {
+          "kind": "arrow",
+          "from": {"x": 564.3, "y": 184.25},
+          "to": {"x": 564.3, "y": 166.9},
+          "headSize": 10.6,
+          "strokeWidth": 3.6
+        },
+        {
+          "kind": "arrow",
+          "from": {"x": 642.5, "y": 184.25},
+          "to": {"x": 642.5, "y": 166.9},
+          "headSize": 10.6,
+          "strokeWidth": 3.6
+        },
+        {
+          "kind": "arrow",
+          "from": {"x": 720.8, "y": 184.25},
+          "to": {"x": 720.8, "y": 166.9},
+          "headSize": 10.6,
+          "strokeWidth": 3.6
+        }
+      ]
+    },
+    {
+      "type": "examCard",
+      "name": "주요 지각 변동에 대한 설명",
+      "text": "중생대 동안 발생하였던 세 번의 주요 지각 변동 중 초기에 발생한 [[(나)]]은/는\n주로 한반도 북부 지방에 영향을 미쳤으며, 중기에는 [[(다)]]이/가 발생해 중·남부\n지방을 중심으로 영향을 주었다. 중생대 말기에는 [[(라)]]이/가 주로 경상 분지\n일대에서 일어났다.",
+      "x": 384,
+      "y": 298.3,
+      "width": 752,
+      "fontSize": 21.15,
+      "align": "justify",
+      "wrap": false,
+      "leading": 30.55,
+      "strokeWidth": 1.05,
+      "paddingX": 15,
+      "paddingY": 2.45,
+      "blankWidth": 88.6,
+      "fitLines": true
+    }
+  ]
+}

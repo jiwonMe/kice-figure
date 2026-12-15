@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 145},
+  "description": "2026-JUN-jungchi-Q20-T02 · 정당별 득표·의석표 · 갑국의 정당별 투표 득표율",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "갑국의 정당별 투표 득표율",
+      "x": 5.5,
+      "y": 46.5,
+      "columns": [{"width": 227}, {"width": 99}, {"width": 100}, {"width": 99}, {"width": 99}, {"width": 99}],
+      "rows": [
+        {"height": 46, "cells": ["구분", "A당", "B당", "C당", "D당", "합계"]},
+        {"height": 46, "cells": ["정당 투표 득표율(%)", "50", "10", "15", "25", "100"]}
+      ],
+      "fontSize": 24.5,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "<자료 2> 갑국의 t~t+2대 정당 투표 득표율", "fontSize": 27.7, "gap": 14.15, "align": "left"}
+    }
+  ]
+}

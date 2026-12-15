@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 325},
+  "description": "2024-JUN-jungchi-Q20-T01 · 정당별 득표·의석표 · 두 자료와 세 표로 구성된 지역별 의원 소속 정당의 변화",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "자료 테두리",
+      "x": 5.5,
+      "y": 5.5,
+      "width": 723,
+      "height": 314,
+      "binding": "plain",
+      "pages": 1,
+      "offset": 4.3,
+      "strokeWidth": 1.05,
+      "stroke": "#171717"
+    },
+    {
+      "type": "table",
+      "name": "지역별 선임 의원과 후임 의원의 소속 정당",
+      "x": 12.5,
+      "y": 52.5,
+      "columns": [{"width": 178}, {"width": 177}, {"width": 177}, {"width": 177}],
+      "rows": [
+        {"height": 39, "cells": ["구분", "지역 1", "지역 2", "지역 3"]},
+        {"height": 39, "cells": ["선임 의원", "A 당", "A 당", "C 당"]},
+        {"height": 39, "cells": ["후임 의원", "B 당", "D 당", "B 당"]}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "[자료 1]", "fontSize": 25.2, "gap": 10, "align": "left"}
+    },
+    {
+      "type": "table",
+      "name": "t＋2년의 지역별 정당",
+      "x": 12.5,
+      "y": 227.5,
+      "columns": [{"width": 116}, {"width": 116}, {"width": 116}],
+      "rows": [{"height": 39, "cells": ["구분", "지역 1", "지역 2"]}, {"height": 39, "cells": ["t＋2년", "B 당", "A 당"]}],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "[자료 2]", "fontSize": 25.2, "gap": 10, "align": "left"}
+    },
+    {
+      "type": "table",
+      "name": "t＋4년의 지역별 정당",
+      "x": 374.5,
+      "y": 227.5,
+      "columns": [{"width": 115}, {"width": 116}, {"width": 116}],
+      "rows": [{"height": 39, "cells": ["구분", "지역 2", "지역 3"]}, {"height": 39, "cells": ["t＋4년", "B 당", "A 당"]}],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 765, "height": 298},
+  "description": "2026-SEP-jungchi-Q14-T01 · 정당별 득표·의석표 · 갑국과 을국의 의회 의원 선거 결과와 의석수 비율 비교",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "갑국과 을국의 의회 의원 선거 결과와 의석수 비율 비교",
+      "x": 7.5,
+      "y": 37.5,
+      "columns": [
+        {"width": 98},
+        {"width": 228},
+        {"width": 71},
+        {"width": 71},
+        {"width": 71},
+        {"width": 71},
+        {"width": 70},
+        {"width": 71}
+      ],
+      "rows": [
+        {
+          "height": 32,
+          "cells": [{"text": "구분", "colSpan": 2, "rowSpan": 2}, {"text": "갑국", "colSpan": 3}, {"text": "을국", "colSpan": 3}]
+        },
+        {"height": 32, "cells": ["A당", "B당", "C당", "X당", "Y당", "Z당"]},
+        {"height": 32, "cells": [{"text": "t 시기", "rowSpan": 2}, "지역구 의석수(석)", "10", "4", "6", "5", "3", "2"]},
+        {"height": 32, "cells": ["정당 투표 득표율(%)", "60", "20", "20", "40", "50", "10"]},
+        {
+          "height": 63,
+          "cells": [
+            {"text": "t 시기 대비 t+1 시기\n지역구 의석수의 비(比)", "colSpan": 2},
+            {"fraction": ["1", "2"]},
+            {"fraction": ["1", "2"]},
+            {"fraction": ["1", "2"]},
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "height": 63,
+          "cells": [
+            {"text": "t 시기 대비 t+1 시기\n비례 대표 의석수의 비(比)", "colSpan": 2},
+            {"fraction": ["3", "2"]},
+            "3",
+            {"fraction": ["5", "2"]},
+            {"fraction": ["9", "8"]},
+            {"fraction": ["9", "5"]},
+            {"fraction": ["3", "2"]}
+          ]
+        }
+      ],
+      "fontSize": 24.8,
+      "lineHeight": 29.3,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "<시기별 의회 의원 선거 결과 분석>", "fontSize": 24.3, "gap": 8.85, "align": "center"}
+    }
+  ]
+}

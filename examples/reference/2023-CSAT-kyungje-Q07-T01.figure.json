@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 727, "height": 138},
+  "description": "2023-CSAT-kyungje-Q07-T01 · 투입량·가격별 대응 수치표 · 최소 요구 금액에 따른 공급자 수",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "최소 요구 금액에 따른 공급자 수",
+      "x": 6.5,
+      "y": 47.5,
+      "columns": [{"width": 248}, {"width": 117}, {"width": 117}, {"width": 116}, {"width": 117}],
+      "rows": [
+        {"height": 42, "cells": ["최소 요구 금액(원)", "30", "50", "70", "90"]},
+        {"height": 43, "cells": ["공급자 수(명)", "20", "20", "10", "20"]}
+      ],
+      "fontSize": 24.4,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "<자료 2>", "fontSize": 27.8, "gap": 17.1, "align": "left"}
+    }
+  ]
+}

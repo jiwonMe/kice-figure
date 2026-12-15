@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 360},
+  "description": "2024-CSAT-segyeji-Q05-T01 · 위경도·위치 속성표 · 지진 발생일·진앙지의 위경도와 규모",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "지진 발생일·진앙지의 위경도와 규모",
+      "x": 4.5,
+      "y": 3.5,
+      "columns": [{"width": 131, "fill": "#e5e5e5"}, {"width": 163}, {"width": 397, "fontSize": 26.4}, {"width": 73}],
+      "rows": [
+        {"height": 46, "cells": [{"text": "지진 정보", "colSpan": 4}], "fill": "#e5e5e5", "fontSize": 24},
+        {"height": 68, "cells": ["주요 피해\n지역(국가)", "지진 발생일", "진앙지의 위·경도", "지진\n규모"], "fill": "#e5e5e5", "fontSize": 24},
+        {"height": 48, "cells": ["(가)", "2023.09.08.", "31°  3′ 18″ N,　　8° 23′ 53″ W", "6.8"]},
+        {"height": 47, "cells": ["(나)", "2023.02.06.", "37° 13′ 34″ N,　 37°  0′ 50″ E", "7.8"]},
+        {"height": 47, "cells": ["아이티", "2021.08.14.", "18° 26′  2″ N,　 73° 28′ 55″ W", "7.2"]},
+        {"height": 48, "cells": ["(다)", "2018.09.28.", "0° 15′ 22″ S,　119° 50′ 46″ E", "7.5"]},
+        {"height": 47, "cells": ["(라)", "2015.04.25.", "28° 13′ 52″ N,　 84° 43′ 52″ E", "7.8"]}
+      ],
+      "fontSize": 25.65,
+      "lineHeight": 31.9,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

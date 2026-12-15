@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 87},
+  "description": "2027-SEP-kyungje-Q17-T01 · 투입량·가격별 대응 수치표 · 구독료별 구독자 수",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "구독료별 구독자 수",
+      "x": 6.5,
+      "y": 4.5,
+      "columns": [{"width": 255}, {"width": 156}, {"width": 156}, {"width": 156}],
+      "rows": [
+        {"height": 39, "cells": ["구독료(달러)", "10", "12", "14"]},
+        {"height": 39, "cells": ["구독자 수(명)", "10,000", "8,000", "6,000"]}
+      ],
+      "fontSize": 24.3,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

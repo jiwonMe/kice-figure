@@ -2,7 +2,7 @@
 
 # 사회·문화
 
-[과목 목록](../../README.md) · 58 / 97개 편집 가능
+[과목 목록](../../README.md) · 59 / 97개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -48,6 +48,7 @@
 | 수능 | 20번 T01 | 시점·전후 비교표 | 표 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-sahoe-Q20-T01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-sahoe-Q20-T01) | [JSON](../../reference/2025-CSAT-sahoe-Q20-T01.figure.json) · [원본](../../../reference/03_자료표/시점·전후%20비교표/대표_사회·문화_2025-CSAT-sahoe-Q20-T01.png) · [SVG](../../reference/2025-CSAT-sahoe-Q20-T01.svg) |
 | 9월 | 9번 T01 | 문항별 응답·채점 격자 | 표 | [편집](https://kice-figure.vercel.app/?figure=2025-SEP-sahoe-Q09-T01) · [백지](https://kice-figure.vercel.app/?recreate=2025-SEP-sahoe-Q09-T01) | [JSON](../../reference/2025-SEP-sahoe-Q09-T01.figure.json) · [원본](../../../reference/03_자료표/문항별%20응답·채점%20격자/대표_사회·문화_2025-SEP-sahoe-Q09-T01.png) · [SVG](../../reference/2025-SEP-sahoe-Q09-T01.svg) |
 | 9월 | 10번 F01 | 범주 비교 막대 | 막대그래프 | [편집](https://kice-figure.vercel.app/?figure=2025-SEP-sahoe-Q10-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-SEP-sahoe-Q10-F01) | [JSON](../../reference/2025-SEP-sahoe-Q10-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/범주%20비교%20막대/대표_사회·문화_2025-SEP-sahoe-Q10-F01.png) · [SVG](../../reference/2025-SEP-sahoe-Q10-F01.svg) |
+| 9월 | 10번 T01 | 시점·전후 비교표 | 표 | [편집](https://kice-figure.vercel.app/?figure=2025-SEP-sahoe-Q10-T01) · [백지](https://kice-figure.vercel.app/?recreate=2025-SEP-sahoe-Q10-T01) | [JSON](../../reference/2025-SEP-sahoe-Q10-T01.figure.json) · [원본](../../../reference/03_자료표/시점·전후%20비교표/대표_사회·문화_2025-SEP-sahoe-Q10-T01.png) |
 | 9월 | 15번 T01 | 시점·전후 비교표 | 표 | [편집](https://kice-figure.vercel.app/?figure=2025-SEP-sahoe-Q15-T01) · [백지](https://kice-figure.vercel.app/?recreate=2025-SEP-sahoe-Q15-T01) | [JSON](../../reference/2025-SEP-sahoe-Q15-T01.figure.json) · [원본](../../../reference/03_자료표/시점·전후%20비교표/대표_사회·문화_2025-SEP-sahoe-Q15-T01.png) · [SVG](../../reference/2025-SEP-sahoe-Q15-T01.svg) |
 | 9월 | 20번 T01 | 시점·전후 비교표 | 표 | [편집](https://kice-figure.vercel.app/?figure=2025-SEP-sahoe-Q20-T01) · [백지](https://kice-figure.vercel.app/?recreate=2025-SEP-sahoe-Q20-T01) | [JSON](../../reference/2025-SEP-sahoe-Q20-T01.figure.json) · [원본](../../../reference/03_자료표/시점·전후%20비교표/대표_사회·문화_2025-SEP-sahoe-Q20-T01.png) · [SVG](../../reference/2025-SEP-sahoe-Q20-T01.svg) |
 | 6월 | 9번 T01 | 문항별 응답·채점 격자 | 표 | [편집](https://kice-figure.vercel.app/?figure=2025-JUN-sahoe-Q09-T01) · [백지](https://kice-figure.vercel.app/?recreate=2025-JUN-sahoe-Q09-T01) | [JSON](../../reference/2025-JUN-sahoe-Q09-T01.figure.json) · [원본](../../../reference/03_자료표/문항별%20응답·채점%20격자/대표_사회·문화_2025-JUN-sahoe-Q09-T01.png) · [SVG](../../reference/2025-JUN-sahoe-Q09-T01.svg) |

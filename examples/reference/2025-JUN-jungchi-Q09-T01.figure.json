@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 765, "height": 145},
+  "description": "2025-JUN-jungchi-Q09-T01 · 정당별 득표·의석표 · 시기별 정당 의석수와 행정부 수반의 소속 정당",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "시기별 정당 의석수와 행정부 수반의 소속 정당",
+      "x": 7.5,
+      "y": 6.5,
+      "columns": [{"width": 64}, {"width": 213}, {"width": 70}, {"width": 71}, {"width": 70}, {"width": 127}, {"width": 136}],
+      "rows": [
+        {"height": 63, "cells": ["시기", "구분", "A 당", "B 당", "C 당", "전체\n의석수(석)", "행정부 수반\n소속 정당"]},
+        {"height": 35, "cells": ["t", "지역구 의석수(석)", "96", "101", "3", "200", "A 당"]},
+        {"height": 35, "cells": ["t+1", "지역구 의석수(석)", "88", "107", "5", "200", "A 당"]}
+      ],
+      "fontSize": 23.2,
+      "lineHeight": 30.1,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "doubleRules": [{"afterColumn": 5, "offset": 2}, {"afterColumn": 6, "offset": 3}]
+    }
+  ]
+}

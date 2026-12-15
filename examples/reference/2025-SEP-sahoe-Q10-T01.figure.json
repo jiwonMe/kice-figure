@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 205},
+  "description": "2025-SEP-sahoe-Q10-T01 · 시점·전후 비교표 · 갑·을·병의 세대 간·세대 내 사회 이동",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "갑·을·병의 세대 간·세대 내 사회 이동",
+      "x": 5.5,
+      "y": 38.5,
+      "columns": [{"width": 277}, {"width": 149}, {"width": 148}, {"width": 149}],
+      "rows": [
+        {"height": 39, "cells": ["구분", "갑", "을", "병"]},
+        {"height": 41, "cells": [{"text": "(가) 부모의 계층", "align": "left", "padding": 8}, "상층", "중층", "하층"]},
+        {"height": 40, "cells": [{"text": "(나) 20년 전 본인 계층", "align": "left", "padding": 8}, "A", "B", "C"]},
+        {"height": 40, "cells": [{"text": "(다) 현재 본인 계층", "align": "left", "padding": 8}, "B", "C", "A"]}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "<갑~병의 사회 이동 양상>", "fontSize": 24.9, "gap": 10.55, "align": "center"}
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 88},
+  "description": "2027-CSAT-kyungje-Q19-T01 · 투입량·가격별 대응 수치표 · 가격에 따른 수입량",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "가격에 따른 수입량",
+      "x": 5.5,
+      "y": 5.5,
+      "columns": [{"width": 217}, {"width": 169}, {"width": 169}, {"width": 168}],
+      "rows": [{"height": 39, "cells": ["가격(달러)", "10", "15", "20"]}, {"height": 39, "cells": ["수입량(만 개)", "60", "40", "20"]}],
+      "fontSize": 24.3,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

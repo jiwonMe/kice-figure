@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 715, "height": 248},
+  "description": "2023-SEP-hangukji-Q03-T01 · 시대 구간·사건 대응표 · 한반도의 주요 지질 계통과 지각 변동",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "한반도의 주요 지질 계통과 지각 변동",
+      "x": 14.5,
+      "y": 4.785,
+      "columns": [
+        {"width": 46.615},
+        {"width": 125.918},
+        {"width": 54.467},
+        {"width": 109},
+        {"width": 70},
+        {"width": 70.249},
+        {"width": 70.006},
+        {"width": 70.072},
+        {"width": 69.673}
+      ],
+      "rows": [
+        {
+          "height": 29.715,
+          "cells": [
+            {"text": "지질\n시대", "rowSpan": 2, "fill": "#e4e4e4"},
+            {"text": "고생대", "colSpan": 3, "fill": "#e4e4e4"},
+            {"text": "중생대", "colSpan": 3, "fill": "#e4e4e4"},
+            {"text": "신생대", "colSpan": 2, "fill": "#e4e4e4"}
+          ],
+          "fill": "#e5e5e5"
+        },
+        {
+          "height": 47,
+          "cells": [
+            {"text": "캄브리아기   …   석탄기－페름기", "colSpan": 3, "fill": "#e4e4e4"},
+            {"text": "트라이\n아스기", "fill": "#e4e4e4"},
+            {"text": "쥐라기", "fill": "#e4e4e4"},
+            {"text": "백악기", "fill": "#e4e4e4"},
+            {"text": "제3기", "fill": "#e4e4e4"},
+            {"text": "제4기", "fill": "#e4e4e4"}
+          ],
+          "fill": "#e5e5e5"
+        },
+        {
+          "height": 58,
+          "cells": [
+            "지질\n계통",
+            {"text": "(가)", "fontSize": 25.3, "dy": -2},
+            "(결층)",
+            {"text": "평안 누층군", "colSpan": 2},
+            "대동\n누층군",
+            {"text": "(다)", "fontSize": 25.3, "dy": -2},
+            "제3계",
+            "제4계"
+          ]
+        },
+        {
+          "height": 96,
+          "cells": [
+            "주요\n지각\n변동",
+            {"text": "조륙\n운동", "colSpan": 3, "dy": -1.6, "dx": -19},
+            {"text": "송림\n변동", "dy": -1.6},
+            {"text": "(나)", "fontSize": 25.3, "dy": -9.8},
+            {"text": "불국사\n변동", "dy": -1.6},
+            {"text": "(라)", "fontSize": 25.3, "dy": -9.8, "borders": {"right": {"style": "none"}}},
+            {"text": "화산\n활동", "dy": -1.7}
+          ]
+        }
+      ],
+      "fontSize": 20,
+      "lineHeight": 21.9,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    },
+    {
+      "type": "drawingGuide",
+      "name": "주요 지각 변동 시기",
+      "x": 0,
+      "y": 0,
+      "guides": [
+        {"kind": "arrow", "from": {"x": 187, "y": 160.3}, "to": {"x": 187, "y": 140.25}, "headSize": 8.5, "strokeWidth": 1.05},
+        {
+          "kind": "arrow",
+          "from": {"x": 385.5, "y": 160.3},
+          "to": {"x": 385.5, "y": 140.25},
+          "headSize": 8.5,
+          "strokeWidth": 1.05
+        },
+        {
+          "kind": "arrow",
+          "from": {"x": 455.6, "y": 160.3},
+          "to": {"x": 455.6, "y": 140.25},
+          "headSize": 8.5,
+          "strokeWidth": 1.05
+        },
+        {
+          "kind": "arrow",
+          "from": {"x": 525.6, "y": 160.3},
+          "to": {"x": 525.6, "y": 140.25},
+          "headSize": 8.5,
+          "strokeWidth": 1.05
+        },
+        {
+          "kind": "arrow",
+          "from": {"x": 595.6, "y": 160.3},
+          "to": {"x": 595.6, "y": 140.25},
+          "headSize": 8.5,
+          "strokeWidth": 1.05
+        },
+        {
+          "kind": "arrow",
+          "from": {"x": 665.6, "y": 160.3},
+          "to": {"x": 665.6, "y": 140.25},
+          "headSize": 8.5,
+          "strokeWidth": 1.05
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 123},
+  "description": "2027-JUN-kyungje-Q05-T02 · 투입량·가격별 대응 수치표 · AI 시스템 도입 후 노동 투입량과 생산량",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "AI 시스템 도입 후 노동 투입량과 생산량",
+      "x": 5.5,
+      "y": 39.5,
+      "columns": [{"width": 280}, {"width": 89}, {"width": 88}, {"width": 89}, {"width": 89}, {"width": 88}],
+      "rows": [
+        {"height": 39, "cells": ["노동 투입량(단위)", "1", "2", "3", "4", "5"]},
+        {"height": 39, "cells": ["생산량(개)", "8", "14", "18", "19", "20"]}
+      ],
+      "fontSize": 24.3,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "<상황 2> AI 시스템을 도입하는 경우", "fontSize": 24.5, "gap": 10.75, "align": "left"}
+    }
+  ]
+}

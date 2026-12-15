@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 130},
+  "description": "2027-SEP-kyungje-Q04-T01 · 투입량·가격별 대응 수치표 · 가격에 따른 수요량과 초과 수요량",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "가격에 따른 수요량과 초과 수요량",
+      "x": 5.5,
+      "y": 5.5,
+      "columns": [{"width": 252}, {"width": 118}, {"width": 117}, {"width": 118}, {"width": 118}],
+      "rows": [
+        {"height": 40, "cells": ["가격(달러)", "3", "4", "5", "6"]},
+        {"height": 39, "cells": ["수요량(개)", "12", "10", "8", "6"]},
+        {"height": 39, "cells": ["초과 수요량(개)", "9", "6", "3", "0"]}
+      ],
+      "fontSize": 24.3,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

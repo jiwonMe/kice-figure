@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 365},
+  "description": "2023-CSAT-jungchi-Q20-T01 · 정당별 득표·의석표 · 선거구별 후보의 득표수와 정당 투표 득표율",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "선거구별 후보의 득표수와 정당 투표 득표율",
+      "x": 5.5,
+      "y": 29.5,
+      "columns": [{"width": 227}, {"width": 99}, {"width": 100}, {"width": 99}, {"width": 99}, {"width": 99}],
+      "rows": [
+        {"height": 27, "cells": ["구분", "A 당", "B 당", "C 당", "D 당", "E 당"]},
+        {"height": 27, "cells": ["선거구 1", "120", "150", "25", "45", "65"]},
+        {"height": 27, "cells": ["선거구 2", "100", "125", "45", "65", "40"]},
+        {"height": 27, "cells": ["선거구 3", "85", "75", "50", "20", "15"]},
+        {"height": 27, "cells": ["선거구 4", "65", "45", "70", "35", "25"]},
+        {"height": 27, "cells": ["선거구 5", "150", "80", "45", "65", "20"]},
+        {"height": 26, "cells": ["선거구 6", "65", "95", "30", "25", "45"]},
+        {"height": 27, "cells": ["선거구 7", "100", "80", "65", "30", "20"]},
+        {"height": 27, "cells": ["선거구 8", "60", "75", "35", "15", "45"]},
+        {"height": 27, "cells": ["선거구 9", "110", "65", "30", "45", "35"]},
+        {"height": 28, "cells": ["선거구 10", "90", "105", "25", "75", "10"]},
+        {"height": 32, "cells": ["정당 투표 득표율", "31.6", "22", "15", "12.4", "19"]}
+      ],
+      "fontSize": 21.6,
+      "lineHeight": 26,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "(단위：표, %)", "fontSize": 17.6, "gap": 8.2},
+      "doubleRules": [{"afterRow": 11, "offset": 3}]
+    }
+  ]
+}
