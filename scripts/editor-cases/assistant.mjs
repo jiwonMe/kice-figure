@@ -95,6 +95,51 @@ async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
   await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
 }
 export default {
+  async aiDivisionBorder({page, wait, shot, json}) {
+    const loaded = [];
+    page.on("request", (r) => {
+      if (/\/(north-america|south-america|europe|oceania|asia)-/.test(r.url())) loaded.push(r.url());
+    });
+    let before;
+    const log = await service(page, (i, call) => {
+      if (i === 0) {
+        before = loaded.length;
+        // Use the actual suggestion carried in the cold-start prompt.
+        const row = call.words.split("\n").find((line) => line.startsWith("worldMap → "));
+        if (!row) return done;
+        return JSON.parse(row.split(" → ")[1]);
+      }
+      return {
+        summary: "경계 굵기만 고쳤습니다.",
+        patch: [replace("/marks/0/divisions/borderOverrides/0/strokeWidth", 1.8)],
+        done: true,
+      };
+    });
+    await start(page);
+    await configure(page, {reviews: 0, examples: 0});
+    await type(page, "미국 주별 지도에서 캘리포니아와 네바다 사이 경계를 굵은 빨간 일점쇄선으로 그려 줘");
+    await received(page);
+    assert.equal(before, 0);
+    assert.equal(log.length, 1);
+    assert(log[0].words.includes('"ids":["US-CA","US-NV"]'));
+    await button(page, "적용");
+    await wait(400);
+    assert.equal(loaded.length, 1);
+    assert(loaded[0].includes("north-america-"));
+    await type(page, "현재 지도에서 네바다와 캘리포니아 사이 경계선의 굵기만 1.8로 바꿔 줘");
+    await received(page);
+    assert.equal(log.length, 2);
+    assert(log[1].words.includes("/marks/0/divisions/borderOverrides"));
+    assert(log[1].words.includes('["US-CA/US-NV",0]'));
+    await shot("map-edge-ai");
+    await button(page, "적용");
+    await button(page, "도판 AI 닫기");
+    await page.locator('.drawing [stroke="#b8262d"]').first().waitFor();
+    const [m] = (await json()).marks;
+    assert.equal(m.divisions.borderOverrides.length, 1);
+    assert.equal(m.divisions.borderOverrides[0].strokeWidth, 1.8);
+    assert.equal(m.divisions.borderOverrides[0].dash.length, 4);
+  },
   async aiZone({page,wait,shot,json}) {
     const zone={clip:"land",mode:"straight",pattern:{kind:"hatch",spacing:6,angle:45,size:1},
       vertices:[{lon:15,lat:22},{lon:23,lat:22},{lon:23,lat:14},{lon:15,lat:14}]};

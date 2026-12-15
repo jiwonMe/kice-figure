@@ -44,6 +44,10 @@ test("first-order neighbours are actual shared arcs, never point contacts or int
   assert.equal(pairs.length, 8724);
   const names = new Set(pairs.map((q) => q.id));
   assert.equal(names.size, pairs.length);
+  // Rebuild the independent short list whenever a geometry pack changes.
+  const projected = new Set(divisionBorderPaths(m).map((e) => e.id));
+  assert.equal(projected.size, names.size);
+  for (const key of names) assert.ok(projected.has(key), key);
   assert.ok(names.has("KR-11/KR-41") && names.has("US-CA/US-NV"));
   assert.ok(!names.has("US-AZ/US-CO") && !names.has("KR-41/KR-49"));
   for (const pair of pairs) {
@@ -98,6 +102,10 @@ test("a province line inherits its layer and fully replaces its base mesh in pri
 test("region filters and contrast mode preserve deliberate exceptions without turning on modern national borders", async () => {
   const asia = withWorldDivisions({...edit, borders: false}, ["410", "392", "156"]);
   assert.equal(divisionPairs(asia).length, 180);
+  assert.throws(
+    () => worldMap({...asia, divisions: {...asia.divisions!, borderOverrides: [{ids: ["US-CA", "US-AK"]}]}}),
+    /맞닿은/,
+  );
   const hidden = withWorldDivisions(asia, ["392"]);
   assert.doesNotMatch(await svg(hidden), /#3d4578/);
   const restored = withWorldDivisions(hidden, ["410", "392"]);

@@ -1,7 +1,8 @@
-import {countryPairs, type MapBoundaryStyle, type WorldMapMark} from "../maps/world-map.js";
+import {countryPairs, divisionPairs, type MapBoundaryStyle, type WorldMapMark} from "../maps/world-map.js";
 import {dashPreset, selectedEdges, type DashKind} from "../maps/boundaries/edit.js";
 import {worldInk, type LineLayer} from "../maps/boundaries/lines.js";
 import {edgeIds, pairId} from "../maps/boundaries/network.js";
+import type {MapDivisions} from "../maps/world-types.js";
 import {frameCountries} from "../maps/map-edit.js";
 
 const internal = /(?:주·?도|프로빈스|주별|주간|주와주|행정구역|권역)(?:별|의|사이)?(?:내부)?경계선?/;
@@ -50,7 +51,14 @@ function readStyle(m: WorldMapMark, layer: LineLayer, q: string): MapBoundarySty
 /** A short, validated example for the exact neighbours in the request.
  * Reuse the editor's topology, presets and projected camera. Never offer
  * a synthetic link between countries separated by water. */
-export function boundaryContext(m: WorldMapMark, q: string, ids: string[], path?: string) {
+export function boundaryContext(
+  m: WorldMapMark,
+  q: string,
+  ids: string[],
+  path?: string,
+  units: string[] = [],
+  ambiguous = false,
+) {
   const parts = [...q.matchAll(new RegExp("국경선?|해안선|도곽(?:테두리|선|두께|굵기)|" + internal.source, "g"))];
   const clause = (re: RegExp) => {
     const i = parts.findIndex((t) => re.test(t[0]));
@@ -58,7 +66,11 @@ export function boundaryContext(m: WorldMapMark, q: string, ids: string[], path?
   };
   const frame = clause(/도곽/);
   const coast = clause(/해안선/);
-  const inside = clause(internal);
+  const local =
+    !!m.divisions &&
+    !/국경/.test(q) &&
+    (/(?:경계|주·도선|외곽선)/.test(q) || ((units.length > 0 || ambiguous) && between.test(q)));
+  const inside = clause(internal) ?? (local ? q : undefined);
   const border = clause(/국경/) ?? (!coast && !inside && between.test(q) ? q : undefined);
   const notes = [
     "지도 경계선은 worldMap 안에서 편집한다. 국경은 borders:true,fillOnly:true와 borderStyle, 해안선은 coastStyle, 도곽 테두리는 frameStyle, 주·도는 divisions에 선 속성을 직접 둔다. 공통 속성은 stroke,strokeWidth,dash(실선 []),dashOffset,cap(butt|round|square),join(miter|round|bevel),opacity(0~1),casing:{stroke,width,solid:true}.",
@@ -70,12 +82,66 @@ export function boundaryContext(m: WorldMapMark, q: string, ids: string[], path?
     if (set.frame) set.frameStyle = readStyle(m, "frame", frame);
   }
   if (coast) set.coastStyle = hide.test(coast) ? {strokeWidth: 0} : readStyle(m, "coast", coast);
-  if (inside && m.divisions)
-    set.divisions = {
-      ...m.divisions,
-      ...readStyle(m, "divisions", inside),
-      ...(hide.test(inside) && {boundaries: "none"}),
-    };
+  let detail: Partial<MapDivisions> | undefined;
+  if (inside && m.divisions) {
+    const broad = /(?:모든|기본|전체)(?:행정구역|권역|주·?도|주)?경계/.test(inside);
+    const outline = /외곽|둘레|주변(?:의)?경계/.test(inside) || (units.length === 1 && !/사이/.test(inside));
+    const individual = !broad && (ambiguous || units.length >= 2 || outline || /사이/.test(inside));
+    if (individual) {
+      const edges =
+        ambiguous || !units.length
+          ? []
+          : selectedEdges(divisionPairs(m, units), units, outline ? "outline" : "between");
+      if (ambiguous)
+        notes.push(
+          "동명 지역이 있어 경계 대상을 특정할 수 없다. 국가와 지역 코드를 확인하기 전에는 선을 바꾸지 않는다.",
+        );
+      else if (!edges.length)
+        notes.push(
+          "해당 구역 사이에 공유하는 주·도 경계가 없다. 국경, 바다, 점 접촉은 별개다. 가상의 선을 잇거나 전체 선을 바꾸지 않는다.",
+        );
+      else if (edges.length > 48)
+        notes.push(
+          "대상 경계가 48개를 넘는다. 모든 선에 공통된 변경인지 먼저 구분한다. 근거 없는 행을 추가하지 않는다.",
+        );
+      else {
+        const only =
+          /(?:경계선?|외곽선?|사이)만(?:남|표시|그려|보이)|다른(?:주·?도|지역)?경계선?(?:은|을)?(?:숨|제거|생략)/.test(
+            inside,
+          );
+        const disabled = hide.test(inside) && !only;
+        const style = disabled ? {hidden: true} : readStyle(m, "divisions", inside);
+        const borderOverrides = edges.map((key) => ({ids: edgeIds(key), ...style}));
+        const wake = m.divisions.boundaries === "none" && !disabled;
+        detail = {
+          borderOverrides,
+          ...(only || wake ? {borderOverridesOnly: true} : {}),
+          ...(wake && {boundaries: "all"}),
+        };
+        notes.push(
+          "이웃한 구역끼리의 경계는 divisions.borderOverrides에 넣는다. 실제 대상 " +
+            JSON.stringify(borderOverrides) +
+            ". 국가별 borderOverrides, 지역 채색, 라벨은 별도 요청 없으면 유지한다.",
+        );
+        if (path) {
+          const positions = edges.map((key) => [
+            key,
+            m.divisions?.borderOverrides?.findIndex((r) => pairId(...r.ids) === key) ?? -1,
+          ]);
+          notes.push(
+            path +
+              "/divisions/borderOverrides [경계,기존 순번] " +
+              JSON.stringify(positions) +
+              ". 있는 행은 요청한 속성만 수정하고 -1인 쌍만 추가한다. 배열이 없으면 먼저 배열을 add한다. 숨겼던 선을 보일 때는 hidden을 제거한다.",
+          );
+        }
+      }
+    } else {
+      detail = {...readStyle(m, "divisions", inside), ...(hide.test(inside) && {boundaries: "none"})};
+      if (!hide.test(inside) && m.divisions.boundaries === "none") detail.boundaries = "all";
+    }
+    if (detail) set.divisions = {...m.divisions, ...detail};
+  }
   if (border) {
     const style = readStyle(m, "borders", border);
     const individual = parents.length >= 2 && !/전체국경|모든국경|각각의국경|외곽/.test(border);
@@ -122,12 +188,16 @@ export function boundaryContext(m: WorldMapMark, q: string, ids: string[], path?
     }
   }
   if (path && Object.keys(set).length) {
-    const {divisions, ...rest} = set;
-    const detail =
-      divisions && inside
-        ? {divisions: {...readStyle(m, "divisions", inside), ...(hide.test(inside) && {boundaries: "none"})}}
-        : {};
-    notes.push("요청한 선 속성의 예 " + JSON.stringify({...rest, ...detail}) + ". 필요한 필드만 기존 지도에 병합한다.");
+    const {divisions: _divisions, ...rest} = set;
+    const local = detail ? {divisions: detail} : {};
+    if (Object.keys(rest).length || !detail?.borderOverrides)
+      notes.push(
+        "요청한 선 속성의 예 " + JSON.stringify({...rest, ...local}) + ". 필요한 필드만 기존 지도에 병합한다.",
+      );
+    else if (detail?.borderOverridesOnly)
+      notes.push(
+        "다른 내부 경계 생략은 divisions.borderOverridesOnly=true. divisions.boundaries가 none이면 all로 바꾼다.",
+      );
   }
   return {
     set,

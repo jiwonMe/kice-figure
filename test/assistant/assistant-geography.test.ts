@@ -550,6 +550,7 @@ test("AI composes coast, province and border styles using the print schema", () 
   assert.equal(m.divisions?.country, "world");
   assert.deepEqual(m.borderStyle?.dash, []);
   assert.equal(m.divisions?.dash?.length, 4);
+  assert.equal(m.divisions?.borderOverrides, undefined);
   assert.equal(m.coastStyle?.strokeWidth, 0.85);
   assert.equal(m.coastStyle?.stroke, "#245590");
   assert.equal(m.coastStyle?.cap, "round");
@@ -574,4 +575,47 @@ test("sparse country exclusions distinguish land, labels and borders and preserv
   const edit = mapGuidance("독일만 복원해 줘", {...blank, marks: [m]}, {}, create, true);
   assert.match(edit!.hint, /276=독일/);
   assert.match(edit!.hint, /056=벨기에/);
+});
+test("division AI picks a real shared arc, keeps only intentional exceptions, and points edits to existing rows", () => {
+  const created = inserted(
+    "미국 주별 지도에서 캘리포니아와 네바다 사이 경계선만 굵은 빨간 일점쇄선으로 바꿔 줘",
+  ) as WorldMapMark;
+  const d = created.divisions!;
+  assert.equal(d.country, "840");
+  assert.equal(created.borderOverrides, undefined);
+  assert.deepEqual(d.borderOverrides?.[0]?.ids, ["US-CA", "US-NV"]);
+  assert.equal(d.borderOverrides?.[0]?.stroke, "#b8262d");
+  assert.equal(d.borderOverrides?.[0]?.dash?.length, 4);
+  assert.equal(d.borderOverridesOnly, undefined);
+  assert.ok(!d.regions?.length);
+  assert.doesNotThrow(() => worldMap(created));
+  const g = mapGuidance(
+    "네바다와 캘리포니아 사이의 경계만 숨겨 줘",
+    {...blank, marks: [created]},
+    {selected: ["0"]},
+    create,
+    true,
+  )!;
+  assert.match(g.hint, /\/marks\/0\/divisions\/borderOverrides/);
+  assert.ok(g.hint.includes('["US-CA/US-NV",0]') && g.hint.includes('"hidden":true'));
+  const outline = inserted("미국 주 지도에서 캘리포니아주 외곽 경계만 남겨줘") as WorldMapMark;
+  assert.equal(outline.divisions?.borderOverrides?.length, 3);
+  assert.equal(outline.divisions?.borderOverridesOnly, true);
+  const none = mapGuidance("애리조나주와 콜로라도주 사이 경계선을 굵게", blank, {}, create)!;
+  assert.match(none.hint, /공유하는 주·도 경계가 없다/);
+  assert.deepEqual(none.set?.divisions, {country: "840"});
+  const noMap = mapGuidance("두 점 사이에 굵은 선을 그려", blank, {}, create);
+  assert.equal(noMap, undefined);
+});
+test("division boundary requests work from codes, Korean abbreviated names or a theme", () => {
+  for (const [task, a, b] of [
+    ["세계 주·도 지도에서 서울 경기 사이의 경계선을 파선으로", "KR-11", "KR-41"],
+    ["US-CA와 US-NV 사이 선만 굵게", "US-CA", "US-NV"],
+    ["벨기에 언어권에서 독일어권과 프랑스어권 사이의 경계를 점선으로", "BE-DE", "BE-FR"],
+    ["일본 8개 지방 지도에서 간토와 중부 사이 권역 경계선을 두껍게", "JP-R3", "JP-R4"],
+  ]) {
+    const m = inserted(task) as WorldMapMark;
+    assert.deepEqual(m.divisions?.borderOverrides?.[0]?.ids, [a, b], task);
+    assert.doesNotThrow(() => worldMap(m));
+  }
 });

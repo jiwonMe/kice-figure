@@ -62,6 +62,8 @@ THIS SOFTWARE.
 
 - [행정구역](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), [호수를 제외한 행정구역](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_10m_admin_1_states_provinces_lakes.geojson), [국가](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) 자료도 같은 판본이다. [prepare-divisions.mjs](scripts/maps/prepare-divisions.mjs)는 ISO 숫자 코드를 기존 지도와 대조하고 공유 경계를 구성한 뒤 0.0025° 이내에서 단순화한다. 0.0001° 단위의 압축 좌표를 풀어서 면적과 방향을 확인한다. 고유 ISO 3166-2 코드가 없으면 원본의 행정구역 코드를 쓴다. `node scripts/maps/prepare-divisions.mjs [GeoJSON 폴더]`로 다시 만든다.
 
+행정구역 또는 주제별 권역 자료를 다시 만든 뒤 `node scripts/maps/prepare-neighbours.mjs`를 실행한다. [인접 지역 목록](src/maps/data/divisions/neighbours.json)은 각 지역 묶음에서 같은 선분을 공유하는 두 도형의 행 번호를 한 번씩 기록한다. 거리나 이름에 근거한 추정은 사용하지 않는다.
+
 ## Korean peninsula
 
 [한반도 북부와 주변국](src/maps/data/peninsula.json)은 공개 도메인인 [Natural Earth v5.1.2의 1:1,000만 국가 경계](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/)를 가공했다. 북부 외곽의 양 끝을 위에 명시한 남쪽 SGIS 경계의 가장 가까운 꼭짓점에 맞췄다. 군사분계선 표시는 남쪽 경계에서 두 꼭짓점을 잇는 구간을 사용한 개략도다. 남쪽 자료의 출처와 라이선스 표시는 그대로 적용된다.

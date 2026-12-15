@@ -97,13 +97,22 @@ export function divisionPlaces(country: string): Place[] {
         }
         if (country === "392:regions") {
           alias.push(name + "지방");
+          const translated: Record<string, string> = {
+            "JP-R2": "동북",
+            "JP-R3": "관동",
+            "JP-R4": "중부",
+            "JP-R5": "근기",
+          };
+          if (translated[id]) alias.push(translated[id], translated[id] + " 지방");
           if (id === "JP-R8") alias.push("규슈", "오키나와", "규슈 지방");
           if (id === "JP-R5") alias.push("간사이", "간사이 지방");
         }
         if (country === "410") {
           const current: Record<string, string> = {"KR-42": "강원특별자치도", "KR-45": "전북특별자치도"};
           if (current[id]) alias.push(current[id]);
-          alias.push("한국" + name, "South Korea " + english);
+          const short = name.replace(/(?:특별자치[시도]|광역시|특별시|도)$/, "");
+          alias.push(short, "한국" + name, "한국" + short, "South Korea " + english);
+          if (/^[가-힣]{2}[남북]도$/.test(name)) alias.push(name[0] + name[2]);
         }
         if (id === "US-R1") alias.push("동북부");
         if (id === "GB-WLS") alias.push("웨일즈");

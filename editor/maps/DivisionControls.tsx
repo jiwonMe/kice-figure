@@ -131,8 +131,8 @@ export function DivisionScope({ s, m }: Props) {
       {pending !== undefined && (
         <div role="alert" className="ms-note">
           <p>
-            {names.get(current)} {schemeName(key)}에서{' '}
-            {[count ? '지역 표시 ' + count + '개' : '', edits ? '개별 경계 ' + edits + '개' : '']
+            {names.get(current)} {schemeName(key)}{' '}
+            {[count ? '표시 ' + count + '개' : '', edits ? '개별 경계 ' + edits + '개' : '']
               .filter(Boolean)
               .join('와 ')}
             가 지워집니다. 국가별 표시와 지점은 유지됩니다.

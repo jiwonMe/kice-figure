@@ -1,7 +1,15 @@
 import {mesh} from "topojson-client";
 import type {Mark} from "vega";
-import {divisionSource, divisionsLoaded} from "../division-geometry.js";
-import {divisionKey, divisionKeys, subdivisionCode, divisionParent, displayedDivisions} from "../division-index.js";
+import neighbours from "../data/divisions/neighbours.json" with {type: "json"};
+import {divisionSource} from "../division-geometry.js";
+import {
+  divisionKey,
+  divisionKeys,
+  divisionRows,
+  subdivisionCode,
+  divisionParent,
+  displayedDivisions,
+} from "../division-index.js";
 import {regionFill, type MapRegion} from "../map-regions.js";
 import {resolveCategory} from "../categories/model.js";
 import type {mapPath} from "../map-path.js";
@@ -10,11 +18,31 @@ import {boundaryMarks, worldInk, type BoundaryInk} from "./lines.js";
 import {pairId, pairLine, sharedNetwork, type SharedEdge, type ProjectedEdge} from "./network.js";
 
 const links = (key: string) => sharedNetwork(divisionSource(key).units, subdivisionCode);
+/** The compact neighbour list is also available on a blank page, before
+ * any of the geographic shape packs needed for projection are fetched. */
+const pairs = new Map<string, Map<string, SharedEdge>>();
+function pairIndex(code: string) {
+  const saved = pairs.get(code);
+  if (saved) return saved;
+  const units = divisionRows(code);
+  const indices = (neighbours as Record<string, number[]>)[code];
+  const edges = new Map<string, SharedEdge>();
+  for (let i = 0; i < indices.length; i += 2) {
+    const a = units[indices[i]][0],
+      b = units[indices[i + 1]][0];
+    const id = pairId(a, b);
+    edges.set(id, {id, ids: a < b ? [a, b] : [b, a]});
+  }
+  pairs.set(code, edges);
+  return edges;
+}
 /** Never join across national borders. Those arcs belong to the country layer. */
-export function divisionPairs(m: WorldMapMark): SharedEdge[] {
-  if (!m.divisions || !divisionsLoaded(m)) return [];
-  return divisionKeys(divisionKey(m.divisions)).flatMap((k) =>
-    Array.from(links(k).values(), ({id, ids}) => ({id, ids})),
+export function divisionPairs(m: WorldMapMark, ids?: string[]): SharedEdge[] {
+  const d = m.divisions;
+  if (!d) return [];
+  const requested = d.country === "world" && ids ? new Set(ids.map(divisionParent)) : undefined;
+  return divisionKeys(divisionKey(d)).flatMap((code) =>
+    requested && !requested.has(code) ? [] : Array.from(pairIndex(code).values()),
   );
 }
 
@@ -40,8 +68,8 @@ function editsByCountry(opts: MapDivisions, countries: Map<string, string>) {
     const code = opts.country === "world" ? divisionParent(a) : divisionKey(opts);
     if (!code || a === b || edit.ids.length !== 2 || (opts.country === "world" && divisionParent(b) !== code))
       throw new TypeError("주·도 경계는 같은 국가의 서로 다른 두 지역으로 지정하세요. " + id);
-    // Keep off-sheet settings without loading a country excluded by the filter.
-    if (countries.has(code) && !links(code).has(id))
+    // Validate off-sheet settings without loading an excluded country.
+    if (!pairIndex(code).has(id) || (countries.has(code) && !links(code).has(id)))
       throw new TypeError("맞닿은 두 지역만 경계를 설정할 수 있습니다. " + id);
     let pairs = byCode.get(code);
     if (!pairs) byCode.set(code, (pairs = new Map()));

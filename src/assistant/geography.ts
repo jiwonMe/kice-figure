@@ -4,6 +4,7 @@ import {domesticLine, roadRequest, koreanJourney, routeGuide, routeTerms} from "
 import {guideRequest} from "./graticules.js";
 import {
   divisionCountries,
+  divisionParent,
   divisionKey,
   newDivisions,
   schemeName,
@@ -48,6 +49,12 @@ function mentioned(places: Place[], query: string) {
       if (term.length < 2 || /^[a-z]{2}$/.test(term)) continue;
       const at = query.indexOf(term);
       if (at < 0) continue;
+      // In a world atlas, unqualified directions, 나라 and 해안 are
+      // usually map instructions. An explicit territory or code still wins.
+      if (/^[A-Z]/.test(p.id)) {
+        if (term === "해안" && query[at + term.length] === "선") continue;
+        if (places.length > 200 && /^(?:남쪽|북쪽|동쪽|서쪽|나라|해안)$/.test(term)) continue;
+      }
       if (term === "대전" && /^대전(된|체|하|시키)/.test(query.slice(at))) continue;
       if (term === "한국" && /^한국(지리|지도)/.test(query.slice(at))) continue;
       if (term === "한국" && query.includes("대한민국")) continue;
@@ -134,6 +141,7 @@ export function mapTerms(marks: FigureMark[]) {
       if (m.insets?.length) terms.add("삽도");
     } else {
       if (m.divisions) {
+        if (m.divisions.borderOverrides?.length) terms.add("주·도 사이 경계선 외곽선");
         terms.add(m.divisions.scheme ? schemeName(divisionKey(m.divisions)) : "주별 도별 행정구역");
         if (m.divisions.country === "world") {
           terms.add("세계 프로빈스 주·도");
@@ -156,6 +164,16 @@ const divisionRequest =
 function divisionIntent(query: string, foreign: Match[], existing?: MapObject) {
   if (existing?.type === "koreaMap") return;
   if (existing?.divisions) return divisionKey(existing.divisions);
+  // ISO subdivision codes can be unambiguous even without a country name.
+  const coded = new Set<string>();
+  for (const [name] of query.matchAll(/[a-z]{2,3}-[a-z0-9]{1,6}/g)) {
+    const owner = divisionParent(name.toUpperCase());
+    if (owner) coded.add(owner);
+  }
+  if (coded.size) {
+    if (/전세계|세계전체|세계모든|모든나라|모든국가|전지구/.test(query)) return "world";
+    return coded.size === 1 && !/세계|world/.test(query) ? [...coded][0] : divisionGroup([...coded]);
+  }
   const has = (id: string) => foreign.some(({p}) => p.id === id);
   if (has("056") && /언어권|언어지역|이중언어|언어구분|언어별|언어사용/.test(query)) return "056:language";
   if (
@@ -190,6 +208,14 @@ function divisionIntent(query: string, foreign: Match[], existing?: MapObject) {
     if (ids.length === 1 && !/언어권|언어지역|구성국별|권역|지방|국가별/.test(query)) return ids[0];
   }
   if (/국가별|국경선|대권(?!역)|항로|경유|도시명|도시별|항공로|출발|->|→/.test(query)) return;
+  if (localBoundary(query) && foreign.length < 2) {
+    const owner = foreign[0]?.p.id;
+    if (owner && !divisionCountries.includes(owner)) return;
+    const sites = mentioned(divisionPlaces(owner ?? "world"), query);
+    const parents = new Set(sites.map((r) => divisionParent(r.p.id)));
+    if (sites.length >= 2 && parents.size === 1 && (!parents.has("410") || /세계|프로빈스/.test(query)))
+      return [...parents][0];
+  }
   const selected = foreign.find(({p}) => p.id !== "410" && divisionCountries.includes(p.id));
   if (!selected) return;
   const country = selected.p.id;
@@ -202,6 +228,8 @@ function divisionIntent(query: string, foreign: Match[], existing?: MapObject) {
     return;
   return country;
 }
+const localBoundary = (query: string) =>
+  /(?:경계(?!면|조건|값|층)|사이(?:에|의|만)?(?:선|점선|파선|굵|가는선|이중선|실선))/.test(query);
 type Result = {type: MapObject["type"]; hint: string; set?: Record<string, unknown>};
 export function mapGuidance(
   task: string,
@@ -218,7 +246,11 @@ export function mapGuidance(
   const pie = /원그래프|도넛차트|도넛그래프|구성비|항만별|품목별비중|piechart/.test(query);
   const zones = zoneRequest(query);
   const foreign = mentioned(countries, query);
-  const inkRequest = boundaryRequest(query, foreign.length);
+  const selected = current[0]?.m;
+  const existing = edit || scope.selected?.length ? selected : undefined;
+  const maybeInside = localBoundary(query);
+  const division = divisionIntent(query, foreign, existing);
+  const inkRequest = boundaryRequest(query, foreign.length) || !!(division && maybeInside);
   const geographic =
     inkRequest ||
     zones ||
@@ -241,8 +273,6 @@ export function mapGuidance(
     return;
   const intent = worldIntent(task);
   if (!current.length && !geographic && !intent.travel) return;
-  const selected = current[0]?.m;
-  const existing = edit || scope.selected?.length ? selected : undefined;
   const view =
     areas.find((s) => query.includes(compact(s))) ??
     (/북극/.test(query)
@@ -252,7 +282,6 @@ export function mapGuidance(
         : /지구본/.test(query)
           ? "지구본 · 동아시아"
           : undefined);
-  const division = divisionIntent(query, foreign, existing);
   const groups = koreaGroups.filter((g) => g.ids.length > 1 && query.includes(g.name));
   const broad = mentioned(koreaPlaces("province"), water.places);
   const local = mentioned(koreaPlaces("city"), water.places);
@@ -488,6 +517,8 @@ export function mapGuidance(
           query,
           foreign.map((hit) => hit.p.id),
           existing ? current[0]?.path : undefined,
+          division ? unique.map(({p}) => p.id) : [],
+          !!division && unique.length !== hits.length,
         )
       : undefined;
   if (boundary) notes.push(...boundary.notes);
