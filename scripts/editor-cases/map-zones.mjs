@@ -92,6 +92,11 @@ export default {
     await wait(240);
     assert.equal((await get()).zones[0].clip, "none");
     const [x, y] = await pathPoint(line, 0.35);
+    const hit = (x, y) =>
+      page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest("[data-handle]")?.getAttribute("aria-label"), [x, y]);
+    assert.equal(await hit(x, y), "영역 1 경계");
+    const area = await pageGrip(page, "이동").locator("path").first().boundingBox();
+    assert.equal(await hit(area.x + area.width * 0.35, area.y + area.height * 0.42), "영역 1 이동");
     await page.mouse.move(x, y);
     await page.mouse.down();
     await page.mouse.move(x + 30, y + 30, {steps: 9});

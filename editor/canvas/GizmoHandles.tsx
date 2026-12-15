@@ -1331,9 +1331,15 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
     const cell=(i:number)=>{const v=handles[i].visual;return (v?.kind==='kitGrip'||v?.kind==='gridGrip')&&v.part==='cell'?0:1}
     order.sort((a,b)=>cell(a)-cell(b))
   } else if (focusPart && handles.some(h=>h.visual?.kind==='mapGrip'&&h.showFor)) {
-    // Selected line controls must win against hit paths from later map layers.
-    // Keep their stable indices for snapping and drag previews.
-    const rank=handles.map(h=>h.visual?.kind==='mapGrip'&&h.showFor ? h.keepSelection?2:1 : 0)
+    // Keep the selected area's fill below the border people drag to
+    // insert a vertex. Nodes and dials still win over all map hit paths.
+    // Sorting indices keeps snapping and drag previews stable.
+    const rank = handles.map((h) => {
+      if (h.visual?.kind !== 'mapGrip') return 0
+      if (h.visual.part === 'zone') return -1
+      if (!h.showFor) return 0
+      return h.keepSelection ? 2 : 1
+    })
     order.sort((a,b)=>rank[a]-rank[b])
   }
   return <>{order.map(i=>{
