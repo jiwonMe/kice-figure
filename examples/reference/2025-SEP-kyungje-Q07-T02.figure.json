@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 95},
+  "description": "2025-SEP-kyungje-Q07-T02 · 대상별 항목·지표 비교표 · 생산자별 최소 요구 금액",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "생산자별 최소 요구 금액",
+      "x": 6.5,
+      "y": 4.5,
+      "columns": [{"width": 262}, {"width": 92}, {"width": 92}, {"width": 92}, {"width": 93}, {"width": 92}],
+      "rows": [
+        {"height": 42, "cells": ["생산자", "A", "B", "C", "D", "E"]},
+        {"height": 43, "cells": ["최소 요구 금액(원)", "600", "800", "1,000", "1,300", "1,600"]}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "dy": -2.05
+    }
+  ]
+}

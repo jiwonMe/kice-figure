@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 443, "height": 215},
+  "description": "2023-CSAT-hangukji-Q03-T01 · 범주 교차·유무 표시표 · 암석의 종류와 형성 시기",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "암석의 종류와 형성 시기",
+      "x": 8.5,
+      "y": 8.5,
+      "columns": [{"width": 148.627}, {"width": 92.373}, {"width": 92.658}, {"width": 92.751}],
+      "rows": [
+        {
+          "height": 49,
+          "cells": [{"diagonal": {"top": "형성 시기", "bottom": "종류", "insetY": 4}, "fontSize": 19.2, "padding": 6}, "고생대", "중생대", "신생대"]
+        },
+        {
+          "height": 49.626,
+          "cells": ["석회암", {"text": "A", "fontSize": 25.2}, {"text": "", "fill": "#b1b1b1"}, {"text": "", "fill": "#b1b1b1"}]
+        },
+        {
+          "height": 49.374,
+          "cells": ["화강암", {"text": "", "fill": "#b1b1b1"}, {"text": "B", "fontSize": 25.2}, {"text": "", "fill": "#b1b1b1"}]
+        },
+        {
+          "height": 49.412,
+          "cells": ["현무암", {"text": "", "fill": "#b1b1b1"}, {"text": "", "fill": "#b1b1b1"}, {"text": "C", "fontSize": 25.2}]
+        }
+      ],
+      "fontSize": 20.1,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

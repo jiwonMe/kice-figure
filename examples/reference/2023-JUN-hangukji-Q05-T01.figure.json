@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 205},
+  "description": "2023-JUN-hangukji-Q05-T01 · 범주 교차·유무 표시표 · 공항·항만과 원자력 발전소의 지역별 입지",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "공항·항만과 원자력 발전소의 지역별 입지",
+      "x": 4.5,
+      "y": 5.5,
+      "columns": [{"width": 232}, {"width": 177}, {"width": 178}, {"width": 178}],
+      "rows": [
+        {
+          "height": 64,
+          "cells": [{"diagonal": {"top": "지역", "bottom": "시설", "insetY": 8}, "fontSize": 24.5, "padding": 8}, "(가)", "(나)", "(다)"]
+        },
+        {
+          "height": 43,
+          "cells": [
+            {"text": "공항", "fontSize": 24.5, "align": "center", "padding": 8, "justify": false},
+            {"text": "○", "fontSize": 33.9, "dy": -2.45},
+            {"text": "○", "fontSize": 33.9, "dy": -2.45},
+            {"text": "○", "fontSize": 33.9, "dy": -2.45}
+          ]
+        },
+        {
+          "height": 43,
+          "cells": [
+            {"text": "항만", "fontSize": 24.5, "align": "center", "padding": 8, "justify": false},
+            {"text": "○", "fontSize": 33.9, "dy": -2.45},
+            {"text": "○", "fontSize": 33.9, "dy": -2.45},
+            {"text": "×", "fontSize": 35.3, "dy": -2.45}
+          ]
+        },
+        {
+          "height": 43,
+          "cells": [
+            {"text": "원자력 발전소", "fontSize": 24.5, "align": "center", "padding": 8, "justify": false},
+            {"text": "○", "fontSize": 33.9, "dy": -2.45},
+            {"text": "×", "fontSize": 35.3, "dy": -2.45},
+            {"text": "×", "fontSize": 35.3, "dy": -2.45}
+          ]
+        }
+      ],
+      "fontSize": 24.5,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

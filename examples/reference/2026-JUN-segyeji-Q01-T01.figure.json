@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 222},
+  "description": "2026-JUN-segyeji-Q01-T01 · 범주 교차·유무 표시표 · 세 지도의 표현 범위와 제작지에 관한 질문",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "세 지도의 표현 범위와 제작지에 관한 질문",
+      "x": 9.5,
+      "y": 8.5,
+      "columns": [{"width": 437}, {"width": 107}, {"width": 107}, {"width": 106.732}],
+      "rows": [
+        {
+          "height": 48,
+          "cells": [{"diagonal": {"top": "지도", "bottom": "질문", "insetY": 4}, "fontSize": 22.55, "padding": 21}, "(가)", "(나)", "(다)"],
+          "fill": "#e5e5e5"
+        },
+        {
+          "height": 41,
+          "cells": [
+            {"text": "경위선 개념이 적용되었나요?", "fontSize": 22.55, "align": "left", "padding": 17, "justify": true},
+            {"text": "○", "fontSize": 28.3, "dy": -2.45},
+            {"text": "○", "fontSize": 28.3, "dy": -2.45},
+            {"text": "○", "fontSize": 28.3, "dy": -2.45}
+          ]
+        },
+        {
+          "height": 40,
+          "cells": [
+            {"text": "아메리카 대륙이 표현되어 있나요?", "fontSize": 22.55, "align": "left", "padding": 17, "justify": true},
+            {"text": "×", "fontSize": 29.5, "dy": -2.45},
+            {"text": "○", "fontSize": 28.3, "dy": -2.45},
+            {"text": "○", "fontSize": 28.3, "dy": -2.45}
+          ]
+        },
+        {
+          "height": 41,
+          "cells": [
+            {"text": "우리나라에서 제작되었나요?", "fontSize": 22.55, "align": "left", "padding": 17, "justify": true},
+            {"text": "×", "fontSize": 29.5, "dy": -2.45},
+            {"text": "×", "fontSize": 29.5, "dy": -2.45},
+            {"text": "○", "fontSize": 28.3, "dy": -2.45}
+          ]
+        }
+      ],
+      "fontSize": 22.55,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    },
+    {
+      "type": "text",
+      "name": "* ‘○’는 예, ‘×’는 아니요를 의미함.",
+      "encode": {
+        "update": {
+          "x": {"value": 9},
+          "y": {"value": 202},
+          "text": {"value": "* ‘○’는 예, ‘×’는 아니요를 의미함."},
+          "fontSize": {"value": 20.35},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

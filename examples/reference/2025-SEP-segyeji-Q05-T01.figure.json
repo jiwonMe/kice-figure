@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 230},
+  "description": "2025-SEP-segyeji-Q05-T01 · 대상별 항목·지표 비교표 · 세 지역의 연 강수량·1월 강수량과 최한월 평균 기온",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "세 지역의 연 강수량·1월 강수량과 최한월 평균 기온",
+      "x": 4.5,
+      "y": 3.5,
+      "columns": [{"width": 86}, {"width": 226}, {"width": 227}, {"width": 227}],
+      "rows": [
+        {"height": 79, "cells": ["지역", "연 강수량\n(mm)", "1월 강수량\n(mm)", "최한월 평균 기온\n(℃)"], "fill": "#e5e5e5", "fontSize": 24.9},
+        {"height": 48, "cells": ["(가)", "1,292.5", "187.3", "22.8"]},
+        {"height": 47, "cells": ["(나)", "1,750.1", "28.8", "24.6"]},
+        {"height": 48, "cells": ["(다)", "401.3", "0.0", "20.9"]}
+      ],
+      "fontSize": 26.4,
+      "lineHeight": 33.3,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

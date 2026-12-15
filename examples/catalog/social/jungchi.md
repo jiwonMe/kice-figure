@@ -2,7 +2,7 @@
 
 # 정치와법
 
-[과목 목록](../../README.md) · 24 / 44개 편집 가능
+[과목 목록](../../README.md) · 26 / 44개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -32,6 +32,8 @@
 | 시험 | 문항 | 유형 | 주요 요소 | 에디터 | 파일 |
 | --- | --- | --- | --- | --- | --- |
 | 수능 | 5번 T01 | 정당별 득표·의석표 | 표 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-jungchi-Q05-T01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-jungchi-Q05-T01) | [JSON](../../reference/2025-CSAT-jungchi-Q05-T01.figure.json) · [원본](../../../reference/03_자료표/정당별%20득표·의석표/대표_정치와법_2025-CSAT-jungchi-Q05-T01.png) · [SVG](../../reference/2025-CSAT-jungchi-Q05-T01.svg) |
+| 9월 | 10번 T01 | 범주 교차·유무 표시표 | 표 | [편집](https://kice-figure.vercel.app/?figure=2025-SEP-jungchi-Q10-T01) · [백지](https://kice-figure.vercel.app/?recreate=2025-SEP-jungchi-Q10-T01) | [JSON](../../reference/2025-SEP-jungchi-Q10-T01.figure.json) · [원본](../../../reference/03_자료표/범주%20교차·유무%20표시표/대표_정치와법_2025-SEP-jungchi-Q10-T01.png) |
+| 9월 | 10번 T02 | 범주 교차·유무 표시표 | 표 | [편집](https://kice-figure.vercel.app/?figure=2025-SEP-jungchi-Q10-T02) · [백지](https://kice-figure.vercel.app/?recreate=2025-SEP-jungchi-Q10-T02) | [JSON](../../reference/2025-SEP-jungchi-Q10-T02.figure.json) · [원본](../../../reference/03_자료표/범주%20교차·유무%20표시표/대표_정치와법_2025-SEP-jungchi-Q10-T02.png) |
 
 ## 2024학년도
 

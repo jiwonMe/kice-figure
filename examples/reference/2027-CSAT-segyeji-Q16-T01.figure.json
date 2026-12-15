@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 290},
+  "description": "2027-CSAT-segyeji-Q16-T01 · 문항별 응답·채점 격자 · 국가별 종교·천연가스 생산량과 국토 면적 문답",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "국가별 종교·천연가스 생산량과 국토 면적 문답",
+      "x": 4.5,
+      "y": 6.5,
+      "columns": [{"width": 409}, {"width": 71}, {"width": 71}, {"width": 72}, {"width": 71}, {"width": 71}],
+      "rows": [
+        {"height": 37, "cells": [{"text": "교사의 질문", "rowSpan": 2}, {"text": "학생", "colSpan": 5}], "fill": "#e5e5e5"},
+        {"height": 36, "cells": ["갑", "을", "병", "정", "무"], "fill": "#e5e5e5"},
+        {
+          "height": 68,
+          "cells": [
+            {"text": "(다)는 시아파 신자가 수니파 신자보다\n많은가요?", "fontSize": 22.55, "align": "left", "padding": 10, "justify": true},
+            "예",
+            "예",
+            "예",
+            "아니요",
+            "아니요"
+          ]
+        },
+        {
+          "height": 67,
+          "cells": [
+            {"text": "(다)는 (나)보다 천연가스 생산량이 많은\n가요?", "fontSize": 22.55, "align": "left", "padding": 10, "justify": true},
+            "예",
+            "예",
+            "아니요",
+            "예",
+            "아니요"
+          ]
+        },
+        {
+          "height": 69,
+          "cells": [
+            {"text": "(가)∼(다) 중 국토 면적이 가장 넓은\n국가는 (가)인가요?", "fontSize": 22.55, "align": "left", "padding": 10, "justify": true},
+            "예",
+            "아니요",
+            "예",
+            "예",
+            "아니요"
+          ]
+        }
+      ],
+      "fontSize": 22.55,
+      "lineHeight": 28.5,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

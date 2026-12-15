@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 275, "height": 325},
+  "description": "2026-SEP-segyeji-Q15-T01 · 대상별 항목·지표 비교표 · 출신 국가별 미국 내 이민자 수",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "출신 국가별 미국 내 이민자 수",
+      "x": 5.5,
+      "y": 53.5,
+      "columns": [{"width": 107}, {"width": 157}],
+      "rows": [
+        {"height": 75, "cells": ["출신\n국가", "이민자 수\n(천 명)"], "fill": "#e5e5e5", "fontSize": 23.8},
+        {"height": 48, "cells": ["(가)", {"text": "10,853", "align": "right", "padding": 28}]},
+        {"height": 47, "cells": ["(나)", {"text": "61", "align": "right", "padding": 28}]},
+        {"height": 48, "cells": ["(다)", {"text": "2,724", "align": "right", "padding": 28}]},
+        {"height": 47, "cells": ["(라)", {"text": "534", "align": "right", "padding": 28}]}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 31.4,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "<미국 내 이민자 수>", "fontSize": 25.2, "gap": 25.4, "align": "center"}
+    }
+  ]
+}

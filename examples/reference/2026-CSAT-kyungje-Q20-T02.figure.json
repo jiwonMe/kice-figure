@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 275},
+  "description": "2026-CSAT-kyungje-Q20-T02 · 범주 교차·유무 표시표 · X재와 Y재의 교환 비율에 따른 양국의 이득 발생 여부",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "X재와 Y재의 교환 비율에 따른 양국의 이득 발생 여부",
+      "x": 5.5,
+      "y": 42.5,
+      "columns": [{"width": 348}, {"width": 187}, {"width": 188}],
+      "rows": [
+        {
+          "height": 71,
+          "cells": [{"text": "X재 1개당 교환되는\nY재의 수량", "rowSpan": 2}, {"text": "이득 발생 여부\n(○：발생함, ×：발생하지 않음)", "colSpan": 2}]
+        },
+        {"height": 39, "cells": ["갑국", "을국"]},
+        {
+          "height": 39,
+          "cells": ["Y재 1개 이상", {"text": "×", "fontSize": 32, "dy": -2.3}, {"text": "○", "fontSize": 32, "dy": -2.3}]
+        },
+        {
+          "height": 40,
+          "cells": ["Y재 1/2개 초과 1개 미만", {"text": "○", "fontSize": 32, "dy": -2.3}, {"text": "○", "fontSize": 32, "dy": -2.3}]
+        },
+        {
+          "height": 39,
+          "cells": ["Y재 1/2개 이하", {"text": "○", "fontSize": 32, "dy": -2.3}, {"text": "×", "fontSize": 32, "dy": -2.3}]
+        }
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "<표 2>", "fontSize": 25.2, "gap": 14.9, "align": "left"}
+    }
+  ]
+}

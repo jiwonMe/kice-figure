@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 360, "height": 295},
+  "description": "2025-SEP-jungchi-Q10-T02 · 범주 교차·유무 표시표 · 유권자 집단별 지지 후보자",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "유권자 집단별 지지 후보자",
+      "x": 6.5,
+      "y": 36.5,
+      "columns": [{"width": 191}, {"width": 39}, {"width": 39}, {"width": 39}, {"width": 39}],
+      "rows": [
+        {
+          "height": 66,
+          "cells": [{"diagonal": {"top": "후보자", "bottom": "유권자 집단", "insetY": 5}, "fontSize": 23.1, "padding": 3}, "A", "B", "C", "D"]
+        },
+        {"height": 38, "cells": ["V1∼V20", {"text": "○", "fontSize": 25.2, "dy": -2.3}, "", "", ""]},
+        {"height": 37, "cells": ["V21∼V40", "", {"text": "○", "fontSize": 25.2, "dy": -2.3}, "", ""]},
+        {"height": 38, "cells": ["V41∼V50", "", "", "", {"text": "○", "fontSize": 25.2, "dy": -2.3}]},
+        {"height": 37, "cells": ["V51∼V80", "", "", {"text": "○", "fontSize": 25.2, "dy": -2.3}, ""]},
+        {"height": 38, "cells": ["V81∼V100", "", {"text": "○", "fontSize": 25.2, "dy": -2.3}, "", ""]}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "<t+1 시기>", "fontSize": 25.2, "gap": 7.4, "align": "center"}
+    }
+  ]
+}

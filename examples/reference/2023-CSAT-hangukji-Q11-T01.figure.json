@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 395, "height": 238},
+  "description": "2023-CSAT-hangukji-Q11-T01 · 범주 교차·유무 표시표 · 네 지역의 교통 시설 분포",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "네 지역의 교통 시설 분포",
+      "x": 5.5,
+      "y": 5.5,
+      "columns": [{"width": 135}, {"width": 62}, {"width": 62}, {"width": 62}, {"width": 62}],
+      "rows": [
+        {
+          "height": 66,
+          "cells": [{"diagonal": {"top": "지역", "bottom": "시설", "insetY": 7}, "fontSize": 22.75, "padding": 7}, "(가)", "(나)", "(다)", "(라)"]
+        },
+        {
+          "height": 41,
+          "cells": [
+            {"text": "항만", "fontSize": 22.75, "align": "center", "padding": 7, "justify": false},
+            {"text": "×", "fontSize": 30.8, "dy": -2.45},
+            {"text": "×", "fontSize": 30.8, "dy": -2.45},
+            {"text": "×", "fontSize": 30.8, "dy": -2.45},
+            {"text": "○", "fontSize": 29.5, "dy": -2.45}
+          ]
+        },
+        {
+          "height": 40,
+          "cells": [
+            {"text": "지하철역", "fontSize": 22.75, "align": "center", "padding": 7, "justify": false},
+            {"text": "×", "fontSize": 30.8, "dy": -2.45},
+            {"text": "×", "fontSize": 30.8, "dy": -2.45},
+            {"text": "○", "fontSize": 29.5, "dy": -2.45},
+            {"text": "○", "fontSize": 29.5, "dy": -2.45}
+          ]
+        },
+        {
+          "height": 40,
+          "cells": [
+            {"text": "국제 공항", "fontSize": 22.75, "align": "center", "padding": 7, "justify": false},
+            {"text": "×", "fontSize": 30.8, "dy": -2.45},
+            {"text": "○", "fontSize": 29.5, "dy": -2.45},
+            {"text": "○", "fontSize": 29.5, "dy": -2.45},
+            {"text": "○", "fontSize": 29.5, "dy": -2.45}
+          ]
+        },
+        {
+          "height": 41,
+          "cells": [
+            {"text": "고속 철도역", "fontSize": 22.75, "align": "center", "padding": 7, "justify": false},
+            {"text": "○", "fontSize": 29.5, "dy": -2.45},
+            {"text": "○", "fontSize": 29.5, "dy": -2.45},
+            {"text": "○", "fontSize": 29.5, "dy": -2.45},
+            {"text": "○", "fontSize": 29.5, "dy": -2.45}
+          ]
+        }
+      ],
+      "fontSize": 22.75,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

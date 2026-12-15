@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 780, "height": 253},
+  "description": "2024-SEP-kyungje-Q07-T01 · 문항별 응답·채점 격자 · 물가와 국내 총생산의 변화에 관한 질문과 응답",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "물가와 국내 총생산의 변화에 관한 질문과 응답",
+      "x": 7.5,
+      "y": 6.5,
+      "columns": [{"width": 444}, {"width": 65}, {"width": 64}, {"width": 64}, {"width": 65}, {"width": 64}],
+      "rows": [
+        {
+          "height": 70,
+          "cells": [{"diagonal": {"top": "학생", "bottom": "질문", "insetY": 9}, "fontSize": 25.2, "padding": 13}, "갑", "을", "병", "정", "무"]
+        },
+        {
+          "height": 43,
+          "cells": [
+            {"text": "실질 GDP 감소를 수반합니까?", "fontSize": 25.2, "align": "left", "padding": 13, "justify": true},
+            {"text": "○", "fontSize": 32.7, "dy": -2.45},
+            {"text": "×", "fontSize": 34.1, "dy": -2.45},
+            {"text": "×", "fontSize": 34.1, "dy": -2.45},
+            {"text": "○", "fontSize": 32.7, "dy": -2.45},
+            {"text": "×", "fontSize": 34.1, "dy": -2.45}
+          ]
+        },
+        {
+          "height": 42,
+          "cells": [
+            {"text": "총수요의 증가로 인해 발생합니까?", "fontSize": 25.2, "align": "left", "padding": 13, "justify": true},
+            {"text": "×", "fontSize": 34.1, "dy": -2.45},
+            {"text": "○", "fontSize": 32.7, "dy": -2.45},
+            {"text": "○", "fontSize": 32.7, "dy": -2.45},
+            {"text": "×", "fontSize": 34.1, "dy": -2.45},
+            {"text": "×", "fontSize": 34.1, "dy": -2.45}
+          ]
+        },
+        {
+          "height": 43,
+          "cells": [
+            {"text": "주로 경기 호황과 함께 나타납니까?", "fontSize": 25.2, "align": "left", "padding": 13, "justify": true},
+            {"text": "×", "fontSize": 34.1, "dy": -2.45},
+            {"text": "×", "fontSize": 34.1, "dy": -2.45},
+            {"text": "○", "fontSize": 32.7, "dy": -2.45},
+            {"text": "×", "fontSize": 34.1, "dy": -2.45},
+            {"text": "○", "fontSize": 32.7, "dy": -2.45}
+          ]
+        },
+        {
+          "height": 42,
+          "cells": [
+            {"text": "스태그플레이션을 초래할 수 있습니까?", "fontSize": 25.2, "align": "left", "padding": 13, "justify": true},
+            {"text": "○", "fontSize": 32.7, "dy": -2.45},
+            {"text": "×", "fontSize": 34.1, "dy": -2.45},
+            {"text": "○", "fontSize": 32.7, "dy": -2.45},
+            {"text": "×", "fontSize": 34.1, "dy": -2.45},
+            {"text": "×", "fontSize": 34.1, "dy": -2.45}
+          ]
+        }
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

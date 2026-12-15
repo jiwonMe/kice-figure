@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 168},
+  "description": "2026-CSAT-kyungje-Q20-T01 · 대상별 항목·지표 비교표 · 갑국과 을국의 재화별 최대 생산 가능량",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "갑국과 을국의 재화별 최대 생산 가능량",
+      "x": 5.5,
+      "y": 42.5,
+      "columns": [{"width": 284}, {"width": 163}, {"width": 138}, {"width": 138}],
+      "rows": [
+        {"height": 39, "cells": [{"text": "구분", "colSpan": 2}, "갑국", "을국"]},
+        {"height": 40, "cells": [{"text": "최대 생산 가능량(개)", "rowSpan": 2}, "X재", "㉠", "140"]},
+        {"height": 41, "cells": ["Y재", "60", "㉡"]}
+      ],
+      "fontSize": 25.2,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true,
+      "caption": {"text": "<표 1>", "fontSize": 25.2, "gap": 14.9, "align": "left"}
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 347},
+  "description": "2025-SEP-hangukji-Q02-T01 · 문항별 응답·채점 격자 · 암석과 식생의 지역별 차이에 대한 학생 응답",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "암석과 식생의 지역별 차이에 대한 학생 응답",
+      "x": 4.5,
+      "y": 3.5,
+      "columns": [{"width": 284}, {"width": 96}, {"width": 97}, {"width": 96}, {"width": 96}, {"width": 97}],
+      "rows": [
+        {"height": 47, "cells": [{"text": "질문", "rowSpan": 2}, {"text": "학생", "colSpan": 5}], "fontSize": 24.8},
+        {"height": 46, "cells": ["갑", "을", "병", "정", "무"], "fontSize": 24.8},
+        {
+          "height": 81,
+          "cells": [
+            {
+              "text": "C에서는 중생대 퇴적암이\n관찰되나요?",
+              "fontSize": 26.35,
+              "align": "left",
+              "padding": 10,
+              "justify": true,
+              "font": "kice:serif"
+            },
+            {"text": "예", "font": "kice:serif"},
+            {"text": "예", "font": "kice:serif"},
+            {"text": "예", "font": "kice:serif"},
+            {"text": "예", "font": "kice:serif"},
+            {"text": "아니요", "font": "kice:serif"}
+          ]
+        },
+        {
+          "height": 82,
+          "cells": [
+            {
+              "text": "A는 B보다 식생 밀도가\n높나요?",
+              "fontSize": 26.35,
+              "align": "left",
+              "padding": 10,
+              "justify": true,
+              "font": "kice:serif"
+            },
+            {"text": "예", "font": "kice:serif"},
+            {"text": "예", "font": "kice:serif"},
+            {"text": "아니요", "font": "kice:serif"},
+            {"text": "아니요", "font": "kice:serif"},
+            {"text": "아니요", "font": "kice:serif"}
+          ]
+        },
+        {
+          "height": 82,
+          "cells": [
+            {
+              "text": "A는 C보다 기반암의 형성\n시기가 이른가요?",
+              "fontSize": 26.35,
+              "align": "left",
+              "padding": 10,
+              "justify": true,
+              "font": "kice:serif"
+            },
+            {"text": "예", "font": "kice:serif"},
+            {"text": "아니요", "font": "kice:serif"},
+            {"text": "예", "font": "kice:serif"},
+            {"text": "아니요", "font": "kice:serif"},
+            {"text": "아니요", "font": "kice:serif"}
+          ]
+        }
+      ],
+      "fontSize": 26.35,
+      "lineHeight": 33.6,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

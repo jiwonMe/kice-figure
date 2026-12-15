@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 780, "height": 225},
+  "description": "2023-JUN-sahoe-Q03-T01 · 문항별 응답·채점 격자 · 질문지 문항에 대한 학생별 검토 결과",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "질문지 문항에 대한 학생별 검토 결과",
+      "x": 6.5,
+      "y": 6.5,
+      "columns": [
+        {"width": 525},
+        {"width": 48, "fontSize": 23.5, "dy": -1.8},
+        {"width": 48, "fontSize": 23.5, "dy": -1.8},
+        {"width": 48, "fontSize": 23.5, "dy": -1.8},
+        {"width": 48, "fontSize": 23.5, "dy": -1.8},
+        {"width": 49, "fontSize": 23.5, "dy": -1.8}
+      ],
+      "rows": [
+        {"height": 42, "cells": ["각 문항에 대한 검토 질문", "갑", "을", "병", "정", "무"], "fontSize": 25.15},
+        {
+          "height": 43,
+          "cells": [
+            {"text": "[[1]] 에서 질문의 의미가 명확한가?", "fontSize": 24.3, "align": "left", "padding": 10, "blankWidth": 22},
+            "×",
+            "○",
+            "×",
+            "○",
+            "×"
+          ]
+        },
+        {
+          "height": 42,
+          "cells": [
+            {"text": "[[2]] 에서 응답 가능한 선택지가 모두 제시되었는가?", "fontSize": 24.3, "align": "left", "padding": 10, "blankWidth": 22},
+            "×",
+            "×",
+            "×",
+            "○",
+            "×"
+          ]
+        },
+        {
+          "height": 43,
+          "cells": [
+            {"text": "[[3]] 에서 응답 선택지에 중복된 내용이 있는가?", "fontSize": 24.3, "align": "left", "padding": 10, "blankWidth": 22},
+            "×",
+            "×",
+            "○",
+            "○",
+            "○"
+          ]
+        },
+        {
+          "height": 42,
+          "cells": [
+            {"text": "[[4]] 에서 질문이 특정한 응답을 유도하고 있는가?", "fontSize": 24.3, "align": "left", "padding": 10, "blankWidth": 22},
+            "○",
+            "×",
+            "×",
+            "×",
+            "○"
+          ]
+        }
+      ],
+      "fontSize": 24.8,
+      "lineHeight": 32.7,
+      "strokeWidth": 1,
+      "padding": 2.2,
+      "fit": true
+    }
+  ]
+}

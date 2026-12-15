@@ -4,7 +4,7 @@
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
-기출 3894개 중 2352개를 편집할 수 있습니다. [사회탐구 지도·공간 분포 264개](catalog/social/maps.md)를 한눈에 보거나 과목별로 찾아보세요.
+기출 3894개 중 2380개를 편집할 수 있습니다. [사회탐구 지도·공간 분포 264개](catalog/social/maps.md)를 한눈에 보거나 과목별로 찾아보세요.
 
 같은 도판이 여러 유형에 속해도 한 번만 셉니다. 학년도, 시험, 문항 번호, 문항 안의 자료 순서로 구분합니다. F는 그림, T는 표입니다.
 
@@ -37,16 +37,16 @@
 
 | 과목 | 편집 가능 / 전체 |
 | --- | ---: |
-| [한국지리](catalog/social/hangukji.md) | 158 / 276 |
-| [세계지리](catalog/social/segyeji.md) | 145 / 272 |
+| [한국지리](catalog/social/hangukji.md) | 164 / 276 |
+| [세계지리](catalog/social/segyeji.md) | 150 / 272 |
 | [동아시아사](catalog/social/dongasa.md) | 22 / 124 |
 | [세계사](catalog/social/segyesa.md) | 20 / 117 |
-| [경제](catalog/social/kyungje.md) | 156 / 254 |
-| [정치와법](catalog/social/jungchi.md) | 24 / 44 |
-| [사회·문화](catalog/social/sahoe.md) | 53 / 97 |
+| [경제](catalog/social/kyungje.md) | 166 / 254 |
+| [정치와법](catalog/social/jungchi.md) | 26 / 44 |
+| [사회·문화](catalog/social/sahoe.md) | 58 / 97 |
 | [생활과윤리](catalog/social/saengwun.md) | 51 / 52 |
 | [윤리와사상](catalog/social/yulli.md) | 43 / 52 |
-| 합계 | 672 / 1288 |
+| 합계 | 700 / 1288 |
 
 ## 파일과 도구
 
