@@ -3,6 +3,103 @@ import assert from "node:assert/strict";
 import {selectChoice} from "./select.mjs";
 
 export default {
+  async zoomRegion({page, insert, wait, json, shot}) {
+    await insert("열량계");
+    const initial = await json();
+    const board = () => page.locator(".board").boundingBox();
+    const before = await board();
+    const x = before.x + before.width * 0.37,
+      y = before.y + before.height * 0.32;
+    await page.keyboard.down("z");
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 161, y + 152, {steps: 5});
+    await page.locator(".zoom-region").waitFor();
+    await shot("zoom-drag");
+    await page.mouse.up();
+    await page.keyboard.up("z");
+    await wait(240);
+    assert((await board()).width > before.width * 2);
+    await shot("zoom-detail");
+    await page.keyboard.press("Shift+z");
+    await wait();
+    assert.deepEqual(await board(), before);
+    await page.keyboard.down("z");
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 98, y + 178, {steps: 3});
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    await page.keyboard.up("z");
+    await wait();
+    assert.deepEqual(await board(), before);
+    assert.equal(await page.locator(".zoom-region").count(), 0);
+    await page.keyboard.down("z");
+    await page.mouse.click(x, y);
+    await page.keyboard.up("z");
+    await wait();
+    const zoomed = await board();
+    assert(Math.abs(zoomed.width / before.width - 2) < 0.01);
+    assert(Math.abs((x - before.x) * 2 - (x - zoomed.x)) < 2);
+    await page.getByRole("button", {name: "이전 보기로 돌아가기", exact: true}).click();
+    await wait();
+    assert.deepEqual(await board(), before);
+    await page.keyboard.down("Alt");
+    await page.keyboard.down("z");
+    await page.mouse.click(x, y);
+    await page.keyboard.up("z");
+    await page.keyboard.up("Alt");
+    await wait(250);
+    assert(Math.abs((await board()).width / before.width - 0.5) < 0.01);
+    await page.keyboard.press("Shift+z");
+    await wait();
+    assert.deepEqual(await json(), initial);
+  },
+  async canvasPinch({page, insert, wait, json, h, shot}) {
+    await insert("열량계");
+    const doc = await json();
+    const board = () => page.locator(".board").boundingBox();
+    await page.setViewportSize({width: 390, height: 780});
+    await wait(270);
+    const first = await board();
+    const button = (name) => page.getByRole("button", {name, exact: true});
+    await button("선택 영역 확대").tap();
+    await wait();
+    const close = await board();
+    assert(close.width > first.width * 1.7);
+    await shot("zoom-mobile");
+    await button("이전 보기로 돌아가기").tap();
+    await wait(300);
+    assert.deepEqual(await board(), first);
+    const grip = await h("A 열량계 온도계 위치").boundingBox();
+    const x = Math.round(grip.x + grip.width / 2),
+      y = Math.round(grip.y + grip.height / 2);
+    const dev = await page.context().newCDPSession(page);
+    const send = (type, points) => dev.send("Input.dispatchTouchEvent", {type, touchPoints: points});
+    const pair = (d) => [
+      {x: x - d, y: y - d, id: 1},
+      {x: x + 70 + d, y: y + 70 + d, id: 2},
+    ];
+    await send("touchStart", pair(0).slice(0, 1));
+    await send("touchStart", pair(0));
+    await send("touchMove", pair(12));
+    await send("touchMove", pair(35));
+    await wait(190);
+    const during = await board();
+    await send("touchEnd", []);
+    await wait(340);
+    const after = await board();
+    assert(Math.abs(after.width / first.width - 2) < 0.02, JSON.stringify({first, during, after}));
+    assert.deepEqual(during, after);
+    assert(Math.abs((x + 35 - first.x) * 2 - (x + 35 - after.x)) < 2);
+    await shot("zoom-pinch");
+    await button("이전 보기로 돌아가기").tap();
+    await wait(200);
+    assert.deepEqual(await board(), first);
+    await page.setViewportSize({width: 1390, height: 935});
+    await wait();
+    assert.deepEqual(await json(), doc);
+  },
   async panelGrid({page, wait, insert, shot, json}) {
     const key = (k) => page.keyboard.press(k);
     const dialog = page.locator(".panel-layout");

@@ -74,6 +74,7 @@ import { BoardCaption, PageHandles, type FitPage } from './Artboard'
 import { printPage, pageMotion, pageChanges, stretchPage, type PageEdge } from '../../src/workspace/artboard'
 import type { LayerBox } from '../../src/workspace/layer-geometry'
 import { Cable, DraftingCompass } from 'lucide-react'
+import { useCanvasZoom } from './useCanvasZoom'
 import { Toolbar, ZoomMenu } from './ViewTools'
 import { QuickInsert, assetKind, assetMime, draggedPiece } from '../assets/Insert'
 import type { Insert } from '../objects'
@@ -320,10 +321,11 @@ export function Stage({
     () => drawingElement(displayed, hidden, wire.sample ? undefined : drawing.text, t.locks),
     [displayed, hidden, wire.sample, drawing.text, t.locks],
   )
-  function reset() {
-    setZoom(null)
-    move({ x: 0, y: 0 })
-  }
+  const navigation = useCanvasZoom(viewport, { zoom, pan }, z, (next) => {
+    setZoom(next.zoom)
+    move(next.pan)
+  })
+  const { reset, restore } = navigation
   function focusSelection() {
     const { frame, boxes } = selectionTargets(t.bounds.current, t.ids)
     if (!boxes.length) return reset()
@@ -335,8 +337,10 @@ export function Stage({
         Math.max(60, viewport.h - 172) / Math.max(1, frame.h),
       ),
     )
-    setZoom(scale)
-    move({ x: scale * (width / 2 - frame.x - frame.w / 2), y: scale * (height / 2 - frame.y - frame.h / 2) })
+    navigation.jump({
+      zoom: scale,
+      pan: { x: scale * (width / 2 - frame.x - frame.w / 2), y: scale * (height / 2 - frame.y - frame.h / 2) },
+    })
   }
   function magnify(factor: number, x = 0, y = 0) {
     const next = Math.max(0.05, Math.min(10, z * factor))
@@ -466,6 +470,7 @@ export function Stage({
     if(path)return textOfLayer(svg,drawing.text,id,undefined,JSON.stringify([...markPath(id),...path,'text']))
   }
   function doubleClick(e: React.MouseEvent<HTMLDivElement>) {
+    if (navigation.holding || navigation.region) return
     if (
       typing ||
       plot.active ||
@@ -619,6 +624,7 @@ export function Stage({
       )
     }
     const key = (e: KeyboardEvent) => {
+      if (e.type === 'keyup' && e.code === 'KeyZ') navigation.hold(false)
       if (e.target instanceof Element && e.target.closest('[role=combobox],[data-select-popup]')) return
       if (!e.repeat && ['Control', 'Meta', 'Shift'].includes(e.key)) {
         if (gesture.current) gesture.current.modifiers?.(e)
@@ -634,13 +640,21 @@ export function Stage({
       if (
         e.type === 'keydown' &&
         !gesture.current &&
-        !e.altKey &&
+        (!e.altKey || e.code === 'KeyZ') &&
         !(e.target as Element).closest(
           'input,textarea,select,[contenteditable=true],[role=slider],[role=separator]',
         ) &&
         !document.querySelector('[role=menu]:not([data-state=closed]),[role=dialog]:not([data-state=closed])')
       ) {
         const mod = e.metaKey || e.ctrlKey
+        if (!mod && e.code === 'KeyZ' && !e.isComposing) {
+          if (!e.repeat) {
+            if (e.shiftKey) restore?.()
+            else navigation.hold(true)
+          }
+          e.preventDefault()
+          return
+        }
         if (!mod && e.shiftKey && e.code === 'KeyU' && !preview) {
           e.preventDefault()
           toggleRulers()
@@ -924,6 +938,11 @@ export function Stage({
   }
   function start(e: PointerEvent<HTMLDivElement>) {
     if (
+      !typing && !dropPreview.pending.current && !wire.isOpen &&
+      (preview || tool === 'pan' || (tool === 'select' && !plot.active)) &&
+      navigation.beginTouch(e, cancelGesture)
+    ) return
+    if (
       typing ||
       gesture.current ||
       dropPreview.pending.current ||
@@ -942,6 +961,10 @@ export function Stage({
       x = e.clientX,
       y = e.clientY
     e.currentTarget.setPointerCapture(e.pointerId)
+    if (navigation.holding && !space && e.button === 0) {
+      gesture.current = navigation.gesture(e)
+      return
+    }
     if (tool === 'pan' || space || preview || e.button === 1) {
       const element = board.current!
       const cancel = () => {
@@ -1358,6 +1381,7 @@ export function Stage({
     }
   }
   function track(e: PointerEvent<HTMLDivElement>, end = false) {
+    if (navigation.touch(e, end)) return
     const g = gesture.current
     if (!e.isPrimary) return
     if (!g) {
@@ -1434,15 +1458,21 @@ export function Stage({
       onPointerLeave={() => t.highlight(undefined)}
       onPointerMove={(e) => track(e)}
       onPointerUp={(e) => track(e, true)}
-      onPointerCancel={() => {
+      onPointerCancel={(e) => {
+        navigation.drop(e)
         cancelGesture()
         wire.cancel()
       }}
       onLostPointerCapture={(e) => {
+        if (e.target === e.currentTarget) navigation.drop(e)
         if (e.target === e.currentTarget && gesture.current) cancelGesture()
       }}
+      data-loupe={navigation.holding || !!navigation.region || undefined}
       style={{ cursor }}
     >
+      {navigation.region && <div className="zoom-region" style={{
+        left: navigation.region.x, top: navigation.region.y, width: navigation.region.w, height: navigation.region.h,
+      }}/>}
       <div
         ref={board}
         className="board"
@@ -1745,7 +1775,7 @@ export function Stage({
         rulers={rulers.visible}
         toggleRulers={toggleRulers}
         host={zoomHost}
-        {...{ z, reset, magnify, preview, grid, toggle }}
+        {...{ z, reset, magnify, preview, grid, toggle, restore }}
         focus={t.ids.length && !preview ? focusSelection : undefined}
       />
       {!preview && <Toolbar {...{ tool, setTool, more, help, assistant, aiState }} />}

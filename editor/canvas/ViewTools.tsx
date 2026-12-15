@@ -1,7 +1,19 @@
 import { PointSnapMenu } from './snapping/PointSnapSwitch'
 import { createPortal } from 'react-dom'
 import { useEffect, useState } from 'react'
-import { Plus, Minus, ChevronDown, Scan, Check, Grid2X2, Focus, Ruler, Shapes, Sparkles } from 'lucide-react'
+import {
+  CornerUpLeft,
+  Plus,
+  Minus,
+  ChevronDown,
+  Scan,
+  Check,
+  Grid2X2,
+  Focus,
+  Ruler,
+  Shapes,
+  Sparkles,
+} from 'lucide-react'
 import { definitions, families } from '../drawing/drawing-tools'
 import {
   DropdownMenu,
@@ -130,6 +142,7 @@ export function ZoomMenu({
   host,
   z,
   reset,
+  restore,
   focus,
   magnify,
   grid,
@@ -141,6 +154,7 @@ export function ZoomMenu({
   host: HTMLDivElement | null
   z: number
   reset: () => void
+  restore?: () => void
   focus?: () => void
   magnify: (ratio: number) => void
   grid: boolean
@@ -152,50 +166,68 @@ export function ZoomMenu({
   return (
     host &&
     createPortal(
-      <DropdownMenu>
-        <DropdownMenuTrigger className="zoom" title="확대 및 보기 설정">
-          {Math.round(z * 100)}%<ChevronDown />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="studio-menu">
-          <DropdownMenuItem onSelect={() => magnify(1.25)}>
-            <Plus />
-            확대<DropdownMenuShortcut>+</DropdownMenuShortcut>
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => magnify(0.8)}>
-            <Minus />
-            축소<DropdownMenuShortcut>−</DropdownMenuShortcut>
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={reset}>
-            <Scan />
-            화면에 맞추기<DropdownMenuShortcut>⇧1</DropdownMenuShortcut>
-          </DropdownMenuItem>
-          {!preview && (
-            <DropdownMenuItem onSelect={focus} disabled={!focus}>
-              <Focus />
-              선택 영역에 맞추기<DropdownMenuShortcut>⇧2</DropdownMenuShortcut>
-            </DropdownMenuItem>
-          )}
-          <DropdownMenuSeparator />
-          {[0.5, 1, 2, 4, 8].map((v) => (
-            <DropdownMenuItem key={v} onSelect={() => magnify(v / z)}>
-              <Check style={{ opacity: Math.abs(z - v) < 0.005 ? 1 : 0 }} />
-              {v * 100}%
-            </DropdownMenuItem>
-          ))}
-          {!preview && (
-            <>
-              <DropdownMenuSeparator />
-              <PointSnapMenu />
-              <DropdownMenuItem onSelect={toggleRulers}>
-                {rulers ? <Check /> : <Ruler />}눈금자와 안내선<DropdownMenuShortcut>⇧U</DropdownMenuShortcut>
+      <>
+        {(restore || focus) && (
+          <button
+            className="zoom-jump"
+            title={restore ? '이전 보기로 돌아가기 (Shift Z)' : '선택 영역 확대 (Shift 2)'}
+            aria-label={restore ? '이전 보기로 돌아가기' : '선택 영역 확대'}
+            onClick={restore ?? focus}
+          >
+            {restore ? <CornerUpLeft /> : <Focus />}
+          </button>
+        )}
+        <DropdownMenu>
+          <DropdownMenuTrigger className="zoom" title="확대 및 보기 설정">
+            {Math.round(z * 100)}%<ChevronDown />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="studio-menu">
+            {restore && (
+              <DropdownMenuItem onSelect={restore}>
+                <CornerUpLeft />
+                이전 보기로 돌아가기<DropdownMenuShortcut>⇧Z</DropdownMenuShortcut>
               </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => toggle(!grid)}>
-                {grid ? <Check /> : <Grid2X2 />}격자 표시<DropdownMenuShortcut>⇧G</DropdownMenuShortcut>
+            )}
+            <DropdownMenuItem onSelect={() => magnify(1.25)}>
+              <Plus />
+              확대<DropdownMenuShortcut>+</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => magnify(0.8)}>
+              <Minus />
+              축소<DropdownMenuShortcut>−</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={reset}>
+              <Scan />
+              화면에 맞추기<DropdownMenuShortcut>⇧1</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            {!preview && (
+              <DropdownMenuItem onSelect={focus} disabled={!focus}>
+                <Focus />
+                선택 영역에 맞추기<DropdownMenuShortcut>⇧2</DropdownMenuShortcut>
               </DropdownMenuItem>
-            </>
-          )}
-        </DropdownMenuContent>
-      </DropdownMenu>,
+            )}
+            <DropdownMenuSeparator />
+            {[0.5, 1, 2, 4, 8].map((v) => (
+              <DropdownMenuItem key={v} onSelect={() => magnify(v / z)}>
+                <Check style={{ opacity: Math.abs(z - v) < 0.005 ? 1 : 0 }} />
+                {v * 100}%
+              </DropdownMenuItem>
+            ))}
+            {!preview && (
+              <>
+                <DropdownMenuSeparator />
+                <PointSnapMenu />
+                <DropdownMenuItem onSelect={toggleRulers}>
+                  {rulers ? <Check /> : <Ruler />}눈금자와 안내선<DropdownMenuShortcut>⇧U</DropdownMenuShortcut>
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => toggle(!grid)}>
+                  {grid ? <Check /> : <Grid2X2 />}격자 표시<DropdownMenuShortcut>⇧G</DropdownMenuShortcut>
+                </DropdownMenuItem>
+              </>
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </>,
       host,
     )
   )

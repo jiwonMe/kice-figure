@@ -945,3 +945,8 @@
 .layer .lock svg {
   width: 13px;
 }
+.zoom-location:not(:empty) {display:flex;align-items:center;}
+.panel-bar .zoom-jump {width:30px;height:30px;padding:0;justify-content:center;}
+@media(max-width:354px){.panel-bar .zoom-jump {width:25px;} .panel-bar .zoom{padding-inline:3px;}}
+.stage[data-loupe],.stage[data-loupe] .board,.stage[data-loupe] .board *{cursor:zoom-in!important;}
+.zoom-region{position:absolute;pointer-events:none;z-index:22;background:#0d99ff17;box-shadow:inset 0 0 0 1px #0d99ff;}
