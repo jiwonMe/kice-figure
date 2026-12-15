@@ -208,6 +208,17 @@ export interface SignalPlotMark extends DiagramPoint {
   insets?: SignalInset[];
   /** Optional subject-specific controls. Curve knots remain the source of truth. */
   dataView?: "monthlyRain" | "reactionPath" | "phaseBoundary" | "elevationProfile";
+  /** Match the first and last observation to two named map pins in this same group. */
+  transect?: {
+    from: string;
+    to: string;
+    series?: string;
+    hidden?: boolean;
+    stroke?: string;
+    strokeWidth?: number;
+    dash?: number[];
+    solid?: boolean;
+  };
   /** Measurement coordinates are local drawing units, as in a statePath. */
   guides?: DiagramGuide<DiagramPoint>[];
   fontSize?: number;

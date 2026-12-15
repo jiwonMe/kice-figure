@@ -41,6 +41,7 @@ import {chromosomeSet} from "./biology/chromosome.js";
 import {nerveDiagram} from "./biology/nerve.js";
 import {pendulum} from "./physics/mechanics/pendulum.js";
 import {railCircuit} from "./physics/electricity/rail.js";
+import {transectLines} from "./maps/sections/links.js";
 import {signalPlot} from "./charts/signal.js";
 import {probabilityKit} from "./probability/render.js";
 import {examCard} from "./diagrams/card.js";
@@ -498,6 +499,10 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
     }
     if (sources) while (sources.length < marks.length) sources.push(index);
   }
+  // Derived attachment lines sit above their sibling maps. Keep them out of
+  // the authored layer index so they don't enlarge individual selection boxes.
+  if (scope.marks.some(m => m.type === "signalPlot" && m.transect && !m.transect.hidden))
+    marks.push(...transectLines(scope.marks));
   if (sources) context.sources?.set(path, sources);
   scope.marks = orderAnnotationBackgrounds(marks, paintBefore, scope, context.config, scales);
   return scope;

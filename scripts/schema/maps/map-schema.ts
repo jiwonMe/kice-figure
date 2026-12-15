@@ -28,6 +28,7 @@ export function mapDefinitions() {
       lon: longitude,
       lat: {type: "number", minimum: -90, maximum: 90},
       label: {type: "string"},
+      anchorId: nonempty,
       routeAnchor: flag,
       windRose,
       pie: pinPie,

@@ -106,6 +106,7 @@ export const products = {
       "lineGrip",
       "choices",
       "worksheet",
+      "transect",
       "background",
       "grid",
       "places",

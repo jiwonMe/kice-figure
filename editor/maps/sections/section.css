@@ -1,0 +1,47 @@
+.el-section-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.el-section-route {
+  background: #252525;
+  border-radius: 7px;
+  padding: 6px 10px 10px;
+  display: grid;
+  gap: 6px;
+}
+.elevation-dialog .el-section-route .el-row strong {
+  max-width: 32%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: 0;
+  font-weight: 500;
+}
+.el-section-route .el-row {
+  flex-wrap: wrap;
+}
+.el-section-route button {
+  margin-left: auto;
+}
+.el-section-route label {
+  cursor: pointer;
+}
+.elevation-dialog .el-section-route span {
+  font-variant-numeric: tabular-nums;
+  color: var(--note);
+}
+.elevation-dialog .el-section-route label {
+  margin-right: 0;
+}
+.el-section-route input {
+  accent-color: #138df4;
+}
+.elevation-dialog:has(.el-section-options) .msw-proof {
+  height: clamp(225px, 37dvh, 465px);
+}
+@media (max-width: 460px) {
+  .elevation-dialog .el-section-route .el-row strong {
+    max-width: 25%;
+  }
+}

@@ -220,6 +220,10 @@ export const signalPlot = object(
     aux: list(aux),
     series: list(series),
     dataView: {enum: ["monthlyRain", "reactionPath", "phaseBoundary", "elevationProfile"]},
+    transect: object(
+      {from: id, to: id, series: id, hidden: flag, stroke: id, strokeWidth: positive, dash, solid: flag},
+      ["from", "to"],
+    ),
     origin: offsetLabel,
     frame: flag,
     grid,

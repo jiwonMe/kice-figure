@@ -20,6 +20,7 @@ import {
   ChartPie,
   Hash,
   GitFork,
+  Mountain,
   Table2,
   Columns3,
   Eraser,
@@ -300,6 +301,7 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
               s.regions.length > 0 &&
               !s.points.length &&
               item(EyeOff, '선택 국가 숨기기', () => s.background(s.regions, true))}
+            {s.section && item(Mountain, '지형 단면도 만들기', () => s.openSection(true))}
             {s.canSheet && s.atlas.ready && item(Table2, '지도와 자료표 만들기', () => s.worksheet(true))}
             {s.canCompare && s.atlas.ready && item(Columns3, '비교 보기 만들기', () => s.choices(true))}
             {s.regions.length > 0 && item(Pipette, '회색 음영', () => s.style({ fill: '#c4c4c4' }))}

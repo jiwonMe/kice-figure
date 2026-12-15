@@ -171,6 +171,8 @@ export interface PinReadout {
   strokeWidth?: number;
 }
 export interface MapPin {
+  /** Stable endpoint of a section within this group. Independent of the printed label and array position. */
+  anchorId?: string;
   /** Created for a route. Clean up only when unmarked and no route still uses it. */
   routeAnchor?: boolean;
   windRose?: import("./wind/model.js").WindRose;

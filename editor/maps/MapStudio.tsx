@@ -28,6 +28,7 @@ import { MapInspector } from './MapInspector'
 import { MapCanvas } from './MapCanvas'
 import { useMapStudio, type Mode, type Tool } from './useMapStudio'
 import type { FigureGroupMark } from '../../src/types'
+import { SectionDialog } from './sections/SectionDialog'
 import { SheetDialog } from './sheets/SheetDialog'
 import { MapChoices } from './MapChoices'
 import { DataImport } from './MapPaste'
@@ -104,6 +105,7 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
   function escape() {
     if (s.cancelDrag.current) s.cancelDrag.current()
     else if (confirm) ask(false)
+    else if (s.sectionOpen) s.openSection(false)
     else if (s.sheetOpen) s.worksheet(false)
     else if (s.choiceOpen) s.choices(false)
     else if (s.dataOpen) s.data(false)
@@ -230,7 +232,7 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
                             : tools === 'route'
                               ? s.routeStart === undefined
                                 ? '출발 지점을 선택하거나 지도를 눌러 새 지점을 만드세요.'
-                                : '다음 지점을 누르세요. Esc로 경로를 끝냅니다.'
+                                : '다음 지점 클릭 · Esc로 경로 종료 · 노선 편집에서 지형 단면도 만들기'
                               : s.ids.length
                                 ? '기호를 드래그해 위치 조정 · 더블클릭해 수정 · 방향키로 미세 이동'
                                 : '클릭해 지역 선택 · Shift 또는 Ctrl/⌘로 추가 · 드래그로 여러 지역 선택'
@@ -415,6 +417,9 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
             }
             apply={save}
           />
+        )}
+        {s.sectionOpen && s.section && (
+          <SectionDialog s={s} selection={s.section} creating={creating} apply={save} />
         )}
         {s.sheetOpen && <SheetDialog s={s} creating={creating} apply={save} />}
         {s.dataOpen && <DataImport s={s} restore={() => root.current?.focus({ preventScroll: true })} />}

@@ -3,6 +3,7 @@ import { useMapPaint } from './categories/useMapPaint'
 import { resolveCategory } from '../../src/maps/categories/model'
 import { editRegionStyle } from '../../src/maps/categories/edit'
 import { usePointSnapping } from '../canvas/snapping/PointSnapSwitch'
+import { sectionSelection } from '../../src/maps/sections/layout'
 import { useMapPen } from './routes/useMapPen'
 import type { ZoneSelection, ZoneStyle } from '../../src/maps/zones/edit'
 import { mapMagnets } from '../../src/maps/point-snap'
@@ -125,6 +126,7 @@ export function useMapStudio(
   const [dataOpen, data] = useState(false)
   const [choiceOpen, choices] = useState(false)
   const [sheetOpen, worksheet] = useState(false)
+  const [sectionOpen, openSection] = useState(false)
   const [panel, side] = useState<'regions' | 'options' | 'canvas'>('canvas')
   const [space, hold] = useState(false)
   const [zooming, spin] = useState(false)
@@ -193,6 +195,10 @@ export function useMapStudio(
   const next = mapSymbols(m, kind, 1)[0]
   const road = routeActions({ m, selected: stack.now.road, change, select, notify })
   const drawing = tool === 'zone' || tool === 'track'
+  const section =
+    !drawing && !regions.length && atlas.ready && (road.row || points.length === 2)
+      ? sectionSelection(m, points.map(pinIndex), road.index)
+      : undefined
   const zone = zoneActions(
     m,
     stack.now.zone,
@@ -669,7 +675,10 @@ export function useMapStudio(
     sheetOpen,
     worksheet,
     canSheet: regions.length >= 1 && regions.length <= 14 && !points.length && !drawing,
-    dialogOpen: dataOpen || choiceOpen || sheetOpen,
+    section,
+    sectionOpen,
+    openSection,
+    dialogOpen: dataOpen || choiceOpen || sheetOpen || sectionOpen,
     data,
     panel,
     side,

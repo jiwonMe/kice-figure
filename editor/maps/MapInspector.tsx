@@ -12,6 +12,7 @@ import {
   ChevronDown,
   AlignCenter,
   GripVertical,
+  Mountain,
   Table2,
   CircleDashed,
   Columns3,
@@ -450,6 +451,18 @@ export function MapInspector({ s }: { s: Studio }) {
           <button className="ms-field" onClick={() => s.setMode('edit')}>
             편집으로 돌아가기
           </button>
+        </section>
+      )}
+      {s.mode === 'edit' && s.section && (
+        <section className="ms-section">
+          <button className="ms-field" onClick={() => s.openSection(true)}>
+            <Mountain />
+            지형 단면도 만들기
+          </button>
+          <p>
+            지점 간 거리 약 {s.section.distance.toLocaleString('ko-KR', { maximumFractionDigits: 4 })} km · 고도
+            자료 입력
+          </p>
         </section>
       )}
       {routePanel && <RoutePanel s={s} />}

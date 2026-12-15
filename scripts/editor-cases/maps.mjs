@@ -979,6 +979,73 @@ export default {
     assert.equal(map.zones[0].clip, "none");
     await shot("map-enclose-result");
   },
+  async mapTransect({page, shot, get, wait}) {
+    await startMap(page, "세계 지도");
+    await choose(page, "경로 그리기");
+    const st = studio(page),
+      box = await st.locator(".ms-sheet").boundingBox();
+    for (const [u, v] of [
+      [0.28, 0.42],
+      [0.69, 0.6],
+    ])
+      await page.mouse.click(box.x + box.width * u, box.y + box.height * v);
+    await page.keyboard.press("Escape");
+    await wait(300);
+    await choose(page, "노선 1 편집");
+    await choose(page, "지형 단면도 만들기");
+    const dialog = page.locator(".elevation-dialog");
+    const b = (name) => dialog.getByRole("button", {name, exact: true});
+    const done = async () => dialog.locator(".msw-proof[aria-busy=false]").waitFor();
+    await done();
+    assert(await b("예시로 만들기").isEnabled());
+    await shot("section-sample");
+    await dialog.getByLabel("측선에 맞춤").check();
+    await done();
+    await b("방향 바꾸기").click();
+    await b("바닷물").click();
+    const raw = dialog.getByRole("textbox", {name: "거리와 고도"});
+    await raw.fill("-400\n2850\n100\n−2000\n-4500\n-3200\n-600\n0");
+    await dialog.getByLabel("전체 거리").fill("14000");
+    await b("오른쪽").click();
+    await done();
+    await shot("section-side");
+    const desktop = page.viewportSize();
+    await page.setViewportSize({width: 390, height: 840});
+    await wait(210);
+    assert(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+    assert(await dialog.locator(".el-apply").evaluate((el) => el.getBoundingClientRect().bottom < innerHeight));
+    await shot("section-phone");
+    await dialog.locator(".el-body").evaluate((el) => {
+      el.scrollTop = el.scrollHeight;
+    });
+    await wait(100);
+    await shot("section-phone-data");
+    await page.setViewportSize(desktop);
+    await wait(210);
+    await b("위").click();
+    await b("방향 바꾸기").click();
+    await done();
+    await shot("section-ready");
+    await b("단면도 만들기").click();
+    await dialog.waitFor({state: "hidden"});
+    await st.waitFor({state: "hidden"});
+    await wait(410);
+    const group = await get();
+    assert.equal(group.type, "group");
+    const [map, profile] = group.marks;
+    assert.equal(map.routes.length, 1);
+    assert.equal(profile.xAxis.max, 14000);
+    assert.equal(profile.series[0].knots[4].x, 8000);
+    assert.equal(profile.series[0].fillSide, "below");
+    assert.equal(map.pins[0].anchorId, profile.transect.from);
+    assert.equal(map.pins[1].anchorId, profile.transect.to);
+    assert.deepEqual(
+      map.pins.map((p) => p.symbol),
+      ["dot", "ring"],
+    );
+    assert.equal(profile.transect.hidden, false);
+    await shot("section-group");
+  },
   async mapWorksheet({page, shot, get, wait}) {
     await startMap(page);
     await pickZone(page, "51");

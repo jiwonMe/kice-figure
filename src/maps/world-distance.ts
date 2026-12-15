@@ -7,7 +7,7 @@ import {locationAt, mapProjection} from "./world-projection.js";
 
 // Mean radius (2a+b)/3, in km. A local spherical scale, not a global
 // pixels-per-degree constant or an ellipsoidal survey measurement.
-const earthKm = 6371.0088;
+export const earthKm = 6371.0088;
 const rounded = (x: number) => +x.toFixed(5);
 function ruler(m: WorldMapMark, {x, y}: WorldScaleBar) {
   if (coordinateGrid(m) || x < 0 || x >= m.width || y < 0 || y > m.height) return;

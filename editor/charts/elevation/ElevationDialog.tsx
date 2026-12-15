@@ -49,6 +49,7 @@ export function ElevationDialog<T extends ProofLayout>({
     write(v)
   }
   const sample = !raw.trim() && !source
+  const illustrative = sample || raw === lines(sampleElevation(+km > 0 ? +km : distance))
   const view = useMemo(() => {
     try {
       if (sample && !(Number(km) > 0 && Number.isFinite(Number(km)))) throw Error('전체 거리를 입력하세요.')
@@ -205,7 +206,7 @@ export function ElevationDialog<T extends ProofLayout>({
         <footer>
           <span data-error={!!error} role={error ? 'alert' : 'status'}>
             {error ||
-              (sample
+              (illustrative
                 ? '예시 고도입니다. 실제 지형은 직접 입력하세요.'
                 : source
                   ? '적용하면 새 거리와 높이에 맞춰 두 축의 눈금을 다시 만듭니다.'
@@ -214,7 +215,7 @@ export function ElevationDialog<T extends ProofLayout>({
           <button onClick={close}>취소</button>
           <button className="el-apply" disabled={!canApply} onClick={() => layout && canApply && apply(layout)}>
             <Check />
-            {source ? '적용' : sample ? '예시로 만들기' : '단면도 만들기'}
+            {source ? '적용' : illustrative ? '예시로 만들기' : '단면도 만들기'}
           </button>
         </footer>
       </DialogContent>

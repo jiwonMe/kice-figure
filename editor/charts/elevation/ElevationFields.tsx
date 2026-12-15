@@ -10,12 +10,14 @@ import {
   type ElevationInk,
 } from '../../../src/charts/elevation/profile'
 import type { SignalPlotMark } from '../../../src/charts/signal-types'
+import { Numeric } from '../../properties/PropertyControls'
+import { Toggle } from '../../properties/DialFields'
 import { controls, Pick, type ScienceProps } from '../../properties/ScienceFields'
 import { ElevationDialog, elevationModes, type ProfileInput } from './ElevationDialog'
 
 export function ElevationFields(props: ScienceProps<SignalPlotMark>) {
   const { mark: m, selectPart } = props
-  const { set, change } = controls(props)
+  const { set, change, num, text, toggle } = controls(props)
   const [open, show] = useState(false)
   const i = m.series.findIndex((s) => s.kind === 'curve' && !s.xScale && !s.yScale && s.knots.length >= 2)
   const s = m.series[i]
@@ -64,6 +66,54 @@ export function ElevationFields(props: ScienceProps<SignalPlotMark>) {
         <button onClick={() => selectPart('knots:' + s.id + ':' + high)}>최고 {elevationValue(maximum)} m</button>
         <button onClick={() => selectPart('knots:' + s.id + ':' + low)}>최저 {elevationValue(minimum)} m</button>
       </div>
+      {m.transect && (
+        <details>
+          <summary>지도 연결선</summary>
+          <Toggle
+            label="양 끝 연결선"
+            checked={!m.transect.hidden}
+            onChange={(v) => set(['transect', 'hidden'], !v)}
+          />
+          {!m.transect.hidden && (
+            <>
+              {text(['transect', 'stroke'], '연결선 색', 'black')}
+              {num(['transect', 'strokeWidth'], '연결선 굵기', fs * 0.045, 0.1, 30)}
+              {toggle(['transect', 'solid'], '실선')}
+              {!m.transect.solid && (
+                <>
+                  {['연결선 길이', '연결선 간격'].map((name, j) => {
+                    const dash = m.transect?.dash
+                    const lengths = [dash?.[0] ?? fs * 0.23, dash?.[1] ?? fs * 0.13]
+                    return (
+                      <Numeric
+                        key={name}
+                        name={name}
+                        value={lengths[j]}
+                        bounds={[0.1, 100, 0.1]}
+                        change={(v) => {
+                          const next = dash?.slice() ?? lengths
+                          next[j] = v
+                          set(['transect', 'dash'], next, true)
+                        }}
+                      />
+                    )
+                  })}
+                </>
+              )}
+              <div className="science-row">
+                <button
+                  onClick={() => {
+                    const r = m.transect!
+                    set(['transect'], { ...r, from: r.to, to: r.from })
+                  }}
+                >
+                  연결 방향 바꾸기
+                </button>
+              </div>
+            </>
+          )}
+        </details>
+      )}
     </>
   )
 }
