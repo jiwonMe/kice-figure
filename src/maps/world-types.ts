@@ -41,7 +41,20 @@ export interface MapLineStyle {
   strokeWidth?: number;
   dash?: number[];
 }
-export const borderModes = ["each", "outline", "hideWithin"] as const;
+export interface MapBoundaryStyle extends MapLineStyle {
+  opacity?: number;
+  dashOffset?: number;
+  cap?: "butt" | "round" | "square";
+  join?: "round" | "bevel" | "miter";
+  /** Additional width on each side. Use solid to clear the gaps of dashes. */
+  casing?: {stroke: string; width: number; solid?: boolean};
+}
+export interface BorderOverride extends MapBoundaryStyle {
+  /** An unordered pair of ISO numeric country IDs. */
+  ids: [string, string];
+  hidden?: boolean;
+}
+export const borderModes = ["each", "outline", "hideWithin", "between"] as const;
 export interface BorderScope {
   mode: (typeof borderModes)[number];
   ids: string[];
@@ -183,7 +196,7 @@ export interface MapPin {
 }
 export const divisionSchemes = ["language", "nations", "regions", "divisions"] as const;
 /** One country's first-order administrative units, each grounded in a shared arc atlas. */
-export interface MapDivisions extends MapLineStyle {
+export interface MapDivisions extends MapBoundaryStyle {
   /** ISO numeric country or "world" for a shared first-order administration layer. */
   country: string;
   /** Restrict a world layer to these countries. Other assignments remain stored. */
@@ -282,7 +295,10 @@ export interface WorldMapMark {
   /** A subset of the atlas' present-day borders. Does not infer historical boundaries. */
   borderScope?: BorderScope;
   /** No dash uses the atlas style, [] is a solid line. */
-  borderStyle?: MapLineStyle;
+  borderStyle?: MapBoundaryStyle;
+  coastStyle?: MapBoundaryStyle;
+  borderOverrides?: BorderOverride[];
+  borderOverridesOnly?: boolean;
   equatorLabel?: boolean;
   equatorSide?: "left" | "right";
   fontSize?: number;

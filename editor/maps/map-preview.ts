@@ -114,6 +114,8 @@ export function paint(parent: SVGElement, marks: Mark[]) {
     attr(el, 'stroke-width', enc.strokeWidth?.value ?? 1)
     attr(el, 'stroke-dasharray', enc.strokeDash?.value ?? 'none')
     attr(el, 'stroke-linejoin', enc.strokeJoin?.value ?? 'miter')
+    attr(el, 'stroke-linecap', enc.strokeCap?.value ?? 'butt')
+    attr(el, 'stroke-dashoffset', enc.strokeDashOffset?.value ?? 0)
     if (tag === 'path') {
       attr(el, 'd', enc.path.value)
       attr(

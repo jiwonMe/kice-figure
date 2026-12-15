@@ -1,3 +1,4 @@
+import {scaleBoundary} from "./boundaries/lines.js";
 import {trackWidth} from "../graphics/route-stroke.js";
 import {scalePinUnits} from "./pin-scale.js";
 import {scaleWind} from "./wind/model.js";
@@ -140,13 +141,16 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     if (m.grid?.labels) m.grid.fontSize = px(m.grid.fontSize ?? Math.min((source.fontSize ?? 24) * 0.69, 15));
     else if (m.grid?.fontSize != null) m.grid.fontSize = px(m.grid.fontSize);
     if (m.divisions) {
-      m.divisions.strokeWidth = px(m.divisions.strokeWidth ?? 0.55);
-      if (m.divisions.dash) m.divisions.dash = m.divisions.dash.map(px);
+      m.divisions.strokeWidth ??= 0.55;
+      scaleBoundary(m.divisions, px);
     }
-    if (m.borderStyle) {
-      const s = m.borderStyle;
-      s.strokeWidth = px(s.strokeWidth ?? source.strokeWidth ?? 0.65);
-      s.dash = (s.dash ?? [2, 1.5]).map(px);
+    if (m.coastStyle) scaleBoundary(m.coastStyle, px);
+    if (m.borderStyle || m.borderOverrides?.length) {
+      const s = (m.borderStyle ??= {});
+      s.strokeWidth ??= source.strokeWidth ?? 0.65;
+      s.dash ??= [2, 1.5];
+      scaleBoundary(s, px);
+      for (const row of m.borderOverrides ?? []) scaleBoundary(row, px);
     }
     for (const layer of [m.grid, m.rivers, m.lakes])
       if (layer) {

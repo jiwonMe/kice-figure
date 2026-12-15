@@ -1,3 +1,5 @@
+import {boundaryMarks, worldInk} from "./boundaries/lines.js";
+import {adjacentPairs, baseMesh, externalEdge, inScope, overrideIndex, projectBorders} from "./boundaries/network.js";
 import {worldBarMarks} from "./world-distance.js";
 import {overviewMap} from "./world-enlargement.js";
 import {enlargementMarks} from "./enlargement-marks.js";
@@ -92,7 +94,14 @@ export function countryExtent(ids: string[], joins?: WorldMapMark["joins"]) {
   if (!polygons.length) return;
   return geoBounds({type: "MultiPolygon", coordinates: polygons});
 }
-const paths = new Map<string, {land: string; borders: string}>();
+const paths = new Map<string, {land: string; borders: string; coast?: string}>();
+export function countryPairs(m: WorldMapMark) {
+  return adjacentPairs(joinedAtlas(topology, m.joins), visibleCountries(m));
+}
+export function borderPaths(m: WorldMapMark) {
+  if (coordinateGrid(m) || (m.divisions?.isolate && m.divisions.country !== "world")) return [];
+  return projectBorders(m, joinedAtlas(topology, m.joins), viewKey(m), visibleCountries(m));
+}
 function viewKey(m: WorldMapMark) {
   return JSON.stringify([
     m.width,
@@ -168,20 +177,32 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
   const path = previewAtlas ? geoPath(projection).digits(2) : mapPath(projection, m.detail, m.islandMinArea);
   const geo = geography(source);
   const {width, height, equator} = m;
+  const overrides = overrideIndex(m, countryIds);
+  const separate = !!(overrides.size || m.borderOverridesOnly);
   const key =
     viewKey(m) +
     JSON.stringify(visibleCountries(m) ?? null) +
-    (m.borders ? "b" + JSON.stringify(m.borderScope ?? null) : "");
+    (m.borders ? "b" + JSON.stringify(m.borderScope ?? null) : "") +
+    (separate ? JSON.stringify([!!m.borderOverridesOnly, [...overrides.keys()].sort()]) : "") +
+    (m.coastStyle ? "#shore" : "");
   let cached = previewAtlas ? undefined : paths.get(key);
   const allow = visibleCountries(m);
   if (!cached) {
-    const scope = allow ? scopedBackground(source, m, allow, countryIds) : undefined;
-    const borders = scope
-      ? scope.borders
-      : m.borders && m.borderScope
-        ? scopedBorders(source, m.borderScope, countryIds)
-        : geo.borders;
-    cached = {land: path(scope?.land ?? geo.land) ?? "", borders: m.borders && borders ? (path(borders) ?? "") : ""};
+    const scope = allow
+      ? scopedBackground(source, separate ? {...m, borders: false} : m, allow, countryIds)
+      : undefined;
+    const borders = separate
+      ? baseMesh(source, m, allow, overrides, countryIds)
+      : scope
+        ? scope.borders
+        : m.borders && m.borderScope
+          ? scopedBorders(source, m.borderScope, countryIds)
+          : geo.borders;
+    cached = {
+      land: path(scope?.land ?? geo.land) ?? "",
+      coast: m.coastStyle ? (path(externalEdge(source, allow)) ?? "") : undefined,
+      borders: m.borders && borders ? (path(borders) ?? "") : "",
+    };
     if (!previewAtlas) {
       if (paths.size >= 12) paths.delete(paths.keys().next().value!);
       paths.set(key, cached);
@@ -212,9 +233,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
     const land = isolate ? divisionView(m, viewKey(m)).land : cached.land;
     underlays.unshift(...zoneMarks(m, land, projection));
   }
-  function outline(d: string, fill: string, border = false, fillOnly = false) {
-    const style = border ? m.borderStyle : undefined;
-    const dash = border ? (style?.dash ?? [2, 1.5]) : undefined;
+  function outline(d: string, fill: string, fillOnly = false) {
     if (!d) return;
     marks.push({
       type: "path",
@@ -222,16 +241,16 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
         update: {
           path: val(d),
           fill: val(fill),
-          stroke: val(style?.stroke ?? ink),
-          strokeWidth: val(fillOnly ? 0 : (style?.strokeWidth ?? weight)),
+          stroke: val(ink),
+          strokeWidth: val(fillOnly ? 0 : weight),
           strokeJoin: val("round"),
-          ...(dash?.length && {strokeDash: {value: dash}}),
         },
       },
     });
   }
-  const fillOnly = !!(m.borderScope || m.fillOnly);
-  if (!isolate) outline(cached.land, m.landFill ?? "#ffffff", false, !!underlays.length);
+  const fillOnly = !!(m.borderScope || m.fillOnly || separate || m.coastStyle);
+  const lateCoast = !!(m.coastStyle || m.divisions?.regions?.length || underlays.length);
+  if (!isolate) outline(cached.land, m.landFill ?? "#ffffff", lateCoast);
   const labels: Mark[] = [];
   const patterns = new MapPatterns();
   const cards = new MapCards(m);
@@ -243,7 +262,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
     if (fill || row.pattern)
       for (const shape of matches) {
         const d = path(shape) ?? "";
-        outline(d, fill ?? m.landFill ?? "#ffffff", false, fillOnly);
+        outline(d, fill ?? m.landFill ?? "#ffffff", fillOnly);
         patterns.add(d, row.pattern);
       }
     if (row.label || row.radius || row.card || row.leaderOnly) {
@@ -272,11 +291,20 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
   if (m.rivers || (m.lakes && !lakesOnTop)) water(lakesOnTop ? {...m, lakes: undefined} : m);
   if (
     !isolate &&
-    (underlays.length ||
+    (lateCoast ||
       (fillOnly && m.countries?.some((r) => r.pattern || r.category || r.fill !== undefined || r.value !== undefined)))
   )
-    outline(cached.land, "transparent");
-  if (!isolate) outline(cached.borders, "transparent", true);
+    marks.push(...boundaryMarks(cached.coast ?? cached.land, worldInk(m, "coast")));
+  if (!isolate && m.borders) {
+    marks.push(...boundaryMarks(cached.borders, worldInk(m, "borders")));
+    if (overrides.size) {
+      for (const edge of projectBorders(m, source, viewKey(m), allow)) {
+        const custom = overrides.get(edge.id);
+        if (!custom || custom.hidden || !inScope(m, edge.ids)) continue;
+        marks.push(...boundaryMarks(edge.d, worldInk(m, "borders", custom)));
+      }
+    }
+  }
   if (lakesOnTop) water({...m, rivers: undefined});
   if (m.grid) marks.push(...worldGrid(m, key));
   const references = graticuleMarks(m);

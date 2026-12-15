@@ -6,6 +6,8 @@ import type {BorderScope, WorldMapMark} from "./world-types.js";
 // The same border must appear once regardless of the order of a selection.
 export function boundaryVisible(mode: BorderScope["mode"], a: boolean, b: boolean) {
   switch (mode) {
+    case "between":
+      return a && b;
     case "each":
       return a || b;
     case "outline":

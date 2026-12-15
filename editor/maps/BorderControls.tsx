@@ -5,7 +5,12 @@ import type { BorderScope, MapLineStyle, WorldMapMark } from '../../src/maps/wor
 import { Measure, Swatch, Toggle } from './MapInputs'
 import type { Studio } from './useMapStudio'
 
-const names = { each: '선택국 경계만', outline: '선택국 외곽선만', hideWithin: '선택국 사이 숨기기' }
+const names = {
+  between: '선택국 사이만',
+  each: '선택국 경계만',
+  outline: '선택국 외곽선만',
+  hideWithin: '선택국 사이 숨기기',
+}
 export function BorderControls({ s, m }: { s: Studio; m: WorldMapMark }) {
   const { regions } = s
   const scope = m.borderScope
@@ -45,6 +50,9 @@ export function BorderControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               {regions.length}개국에 적용…
             </option>
             <option value="each">선택국 경계만</option>
+            <option value="between" disabled={regions.length < 2}>
+              선택국 사이만
+            </option>
             <option value="outline" disabled={regions.length < 2}>
               선택국 외곽선만
             </option>

@@ -133,6 +133,13 @@ export function mapDefinitions() {
     strokeWidth: nonnegative,
     dash: {type: "array", items: positive, minItems: 1, maxItems: 16},
   };
+  const boundary={
+    ...line,
+    dash:{...line.dash,minItems:0},
+    dashOffset:number,opacity:{type:"number",minimum:0,maximum:1},
+    cap:{enum:["butt","round","square"]},join:{enum:["round","bevel","miter"]},
+    casing:object({stroke:nonempty,width:nonnegative,solid:flag},["stroke","width"]),
+  };
   const graticules = {
     type: "array",
     maxItems: 72,
@@ -442,7 +449,12 @@ export function mapDefinitions() {
         },
         ["mode", "ids"],
       ),
-      borderStyle: object({...line, dash: {...line.dash, minItems: 0}}),
+      borderStyle: object(boundary),
+      coastStyle: object(boundary),
+      borderOverridesOnly: flag,
+      borderOverrides:{type:"array",items:object({...boundary,
+        ids:{type:"array",items:{type:"string",pattern:"^[0-9]{3}$"},minItems:2,maxItems:2,uniqueItems:true},
+        hidden:flag},["ids"])},
       equatorLabel: {type: "boolean"},
       equatorSide: {enum: ["left", "right"]},
       fontSize: positive,
@@ -450,8 +462,7 @@ export function mapDefinitions() {
       countries: regions("^[0-9]{3}$"),
       divisions: object(
         {
-          ...line,
-          dash: {...line.dash, minItems: 0},
+          ...boundary,
           country: {type: "string", pattern: "^([0-9]{3}|world)$"},
           countries: {type:"array", items:{ type:"string", pattern:"^[0-9]{3}$" },minItems:1,uniqueItems:true},
           scheme: {enum: divisionSchemes},

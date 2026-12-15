@@ -98519,7 +98519,8 @@
               "enum": [
                 "each",
                 "outline",
-                "hideWithin"
+                "hideWithin",
+                "between"
               ]
             },
             "ids": {
@@ -98557,7 +98558,204 @@
               },
               "minItems": 0,
               "maxItems": 16
+            },
+            "dashOffset": {
+              "type": "number"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cap": {
+              "enum": [
+                "butt",
+                "round",
+                "square"
+              ]
+            },
+            "join": {
+              "enum": [
+                "round",
+                "bevel",
+                "miter"
+              ]
+            },
+            "casing": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "stroke": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "solid": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "stroke",
+                "width"
+              ]
             }
+          }
+        },
+        "coastStyle": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stroke": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "strokeWidth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 0,
+              "maxItems": 16
+            },
+            "dashOffset": {
+              "type": "number"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cap": {
+              "enum": [
+                "butt",
+                "round",
+                "square"
+              ]
+            },
+            "join": {
+              "enum": [
+                "round",
+                "bevel",
+                "miter"
+              ]
+            },
+            "casing": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "stroke": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "solid": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "stroke",
+                "width"
+              ]
+            }
+          }
+        },
+        "borderOverridesOnly": {
+          "type": "boolean"
+        },
+        "borderOverrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "strokeWidth": {
+                "type": "number",
+                "minimum": 0
+              },
+              "dash": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "minItems": 0,
+                "maxItems": 16
+              },
+              "dashOffset": {
+                "type": "number"
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "cap": {
+                "enum": [
+                  "butt",
+                  "round",
+                  "square"
+                ]
+              },
+              "join": {
+                "enum": [
+                  "round",
+                  "bevel",
+                  "miter"
+                ]
+              },
+              "casing": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "solid": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "stroke",
+                  "width"
+                ]
+              },
+              "ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[0-9]{3}$"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "uniqueItems": true
+              },
+              "hidden": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ids"
+            ]
           }
         },
         "equatorLabel": {
@@ -100160,6 +100358,49 @@
               },
               "minItems": 0,
               "maxItems": 16
+            },
+            "dashOffset": {
+              "type": "number"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cap": {
+              "enum": [
+                "butt",
+                "round",
+                "square"
+              ]
+            },
+            "join": {
+              "enum": [
+                "round",
+                "bevel",
+                "miter"
+              ]
+            },
+            "casing": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "stroke": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "solid": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "stroke",
+                "width"
+              ]
             },
             "country": {
               "type": "string",

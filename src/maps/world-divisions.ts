@@ -1,3 +1,4 @@
+import {boundaryMarks, worldInk} from "./boundaries/lines.js";
 import {feature, mesh, merge} from "topojson-client";
 import {geoPath} from "d3-geo";
 import type {GeometryCollection, Topology, MultiPolygon} from "topojson-specification";
@@ -103,7 +104,7 @@ const val = <T>(value: T) => ({value});
 export function divisionLayer(m: WorldMapMark, key: string, cards: MapCards, labels: Mark[], underlays: Mark[] = []) {
   const opts = m.divisions!;
   const country = divisionKey(opts);
-  const {stroke = m.stroke ?? "#1a1a1a", strokeWidth = 0.55, boundaries = "all"} = opts;
+  const {boundaries = "all"} = opts;
   const rows = validateRegions(
     opts.regions ?? [],
     divisionRows(opts.country === "world" ? "world" : country).map((q) => q[0]),
@@ -163,7 +164,7 @@ export function divisionLayer(m: WorldMapMark, key: string, cards: MapCards, lab
       })
       .join("");
   }
-  if (boundaries !== "none" && strokeWidth) paint(inside, "transparent", stroke, strokeWidth, opts.dash);
-  if (opts.isolate) paint(land, "transparent", ink, m.strokeWidth ?? 0.65);
+  if (boundaries !== "none") marks.push(...boundaryMarks(inside, worldInk(m, "divisions")));
+  if (opts.isolate && land) marks.push(...boundaryMarks(land, worldInk(m, "coast")));
   return marks;
 }
