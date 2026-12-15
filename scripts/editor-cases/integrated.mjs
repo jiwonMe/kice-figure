@@ -123,6 +123,18 @@ export default {
     await go("코일 감은 수 초기화");
     assert.equal(+await turns.inputValue(), 150);
     await shot("lab-compare-edits");
+    await go("통합과학 1");
+    await go("자유 낙하와 수평 투사");
+    await field(dialog, "출발 높이").waitFor();
+    assert(await button(dialog, "실험 실행 취소").isDisabled());
+    await go("통합과학 2");
+    await go("자석과 코일의 전자기 유도");
+    await turns.waitFor();
+    assert.equal(await button(dialog, "탐구 안내").getAttribute("aria-expanded"), "false");
+    await go("실험 실행 취소");
+    assert.equal(+await turns.inputValue(), 280);
+    await go("실험 다시 실행");
+    assert.equal(+await turns.inputValue(), 150);
   },
   async integrated({page, shot, json, wait, drag, pick}) {
     await start(page);

@@ -3,6 +3,7 @@ import { ArrowLeftRight, Bookmark, BookOpen, ChevronDown, GitCompare, SlidersHor
 import { SearchSelect } from '../components/ui/search-select'
 import { Section } from '../properties/PropertyControls'
 import { ControlPanel, LabComparison } from '../lab/ControlPanel'
+import type { PropertyPage } from '../panel-memory'
 import { LabDial } from '../lab/LabDial'
 import { definition, initialSettings, type Control, type LabState } from '../../src/integrated/catalog'
 import { boundControl, valueLabel, type Tune } from './Paper'
@@ -67,10 +68,12 @@ function Parameter({
 export type Change = (patch: Partial<LabState>, gesture?: string) => void
 export const Conditions = memo(function Conditions({
   lab,
+  page,
   change,
   tune,
 }: {
   lab: LabState
+  page: PropertyPage
   change: Change
   tune: Tune
 }) {
@@ -82,6 +85,7 @@ export const Conditions = memo(function Conditions({
   return (
     <ControlPanel
       className="science-controls"
+      page={page}
       description="실험 조건과 비교 기준을 기본 상태로 복원"
       reset={() => change({ settings: initialSettings(id), baseline: undefined })}
     >

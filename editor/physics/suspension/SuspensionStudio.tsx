@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { useCallback, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Popover } from 'radix-ui'
 import {
   CarFront, Check, ChevronDown, Download, Eye, FileImage, FileSpreadsheet, FileType, Frame, Info,
@@ -7,7 +7,7 @@ import {
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../../components/ui/dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../components/ui/dropdown-menu'
 import type { CommitResult } from '../../canvas/useDropPreview'
-import { duration } from '../../../src/physics/suspension/types'
+import { duration, suspensionOf } from '../../../src/physics/suspension/types'
 import { roadOutputs, type RoadDraft as Lab, type RoadLayout } from '../../../src/integrated/road'
 import { experiment, fixed, type Experiment } from '../../../src/physics/suspension/model'
 import { Conditions } from './Conditions'
@@ -91,7 +91,11 @@ export default function SuspensionStudio({session, apply, close}: {
 }) {
   const root = useRef<HTMLDivElement>(null)
   const links = useLabLinks()
-  const {m, change, reset, undo, redo, canUndo, canRedo} = useLabDraft(session.initial)
+  const {m, change, undo, redo, canUndo, canRedo} = useLabDraft(session.initial)
+  const reset = useCallback(() => {
+    const {road, speed, heightMm, lengthM, gapM, compare, reference} = session.initial
+    change({...suspensionOf(session.initial), road, speed, heightMm, lengthM, gapM, compare, reference})
+  }, [change, session.initial])
   const result = useMemo(() => experiment(m), [m])
   const player = usePlayback(session.initial.time)
   const [full, expand] = useState(false)

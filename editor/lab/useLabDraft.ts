@@ -1,10 +1,7 @@
 import { useCallback, useState } from 'react'
 
-type History<Lab> = {
-  past: Lab[]
-  current: Lab
-  future: Lab[]
-}
+export type LabHistory<Lab> = { past: Lab[]; future: Lab[] }
+type History<Lab> = LabHistory<Lab> & { current: Lab }
 type Draft<Lab> = History<Lab> & {
   before?: History<Lab>
   merge?: string
@@ -25,8 +22,12 @@ function sameInput(a: unknown, b: unknown) {
 }
 
 // One drag is one undo step. Playing, seeking and zooming are view actions.
-export function useLabDraft<Lab extends object>(initial: Lab) {
-  const [draft, set] = useState<Draft<Lab>>({ past: [], current: initial, future: [] })
+export function useLabDraft<Lab extends object>(initial: Lab, saved?: LabHistory<Lab>) {
+  const [draft, set] = useState<Draft<Lab>>(() => ({
+    past: saved?.past ?? [],
+    current: initial,
+    future: saved?.future ?? [],
+  }))
   const change = useCallback((patch: Partial<Lab>, merge?: string) => {
     const at = performance.now()
     set((d) => {
@@ -55,7 +56,6 @@ export function useLabDraft<Lab extends object>(initial: Lab) {
       }
     })
   }, [])
-  const reset = useCallback(() => change(initial), [initial, change])
   function undo() {
     set((d) =>
       d.past.length ? { past: d.past.slice(0, -1), current: d.past.at(-1)!, future: [...d.future, d.current] } : d,
@@ -71,7 +71,8 @@ export function useLabDraft<Lab extends object>(initial: Lab) {
   return {
     m: draft.current,
     change,
-    reset,
+    // Switching experiments commits the last gesture and starts a new one.
+    history: { past: draft.past, future: draft.future },
     undo,
     redo,
     canUndo: !!draft.past.length,

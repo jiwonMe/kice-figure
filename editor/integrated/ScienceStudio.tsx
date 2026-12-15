@@ -8,7 +8,8 @@ import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger
 import type {CommitResult} from '../canvas/useDropPreview'
 import {download} from '../model'
 import {type ScienceSession} from '../physics/suspension/LabProvider'
-import {useLabDraft} from '../lab/useLabDraft'
+import {useLabDraft, type LabHistory} from '../lab/useLabDraft'
+import {propertyPage, type PropertyPage} from '../panel-memory'
 import {usePlayback} from '../physics/suspension/usePlayback'
 import {saveDrawing} from '../physics/suspension/files'
 import {duration} from '../../src/physics/suspension/types'
@@ -27,27 +28,33 @@ import './studio.css'
 
 type Props = {session: ScienceSession; apply: (state: LabState) => CommitResult; close: () => void}
 
+type ExperimentView = {state: LabState; page: PropertyPage; history?: LabHistory<LabState>}
+function openExperiment(state: LabState): ExperimentView {
+  return {state, page: propertyPage()}
+}
+
 export default function ScienceStudio(props: Props) {
   const {initial} = props.session
-  const store = useRef(new Map<ExperimentId, LabState>())
-  const [active, set] = useState(initial)
+  const store = useRef(new Map<ExperimentId, ExperimentView>())
+  const [active, set] = useState(() => openExperiment(initial))
   const [full, expand] = useState(false)
-  return <Experiment key={active.experiment} {...props} initial={active} full={full} expand={expand}
-    switchTo={(state, next) => {
-      if (next === state.experiment) return
-      store.current.set(state.experiment, state)
-      set(store.current.get(next) ?? initialLab(next))
+  return <Experiment key={active.state.experiment} {...props} view={active} full={full} expand={expand}
+    switchTo={(view, next) => {
+      if (next === view.state.experiment) return
+      store.current.set(view.state.experiment, view)
+      set(store.current.get(next) ?? openExperiment(initialLab(next)))
     }} />
 }
 
-function Experiment({session, initial, apply, close, full, expand, switchTo}: Props & {
-  initial: LabState; full: boolean; expand: (next: boolean) => void
-  switchTo: (state: LabState, next: ExperimentId) => void
+function Experiment({session, view, apply, close, full, expand, switchTo}: Props & {
+  view: ExperimentView; full: boolean; expand: (next: boolean) => void
+  switchTo: (view: ExperimentView, next: ExperimentId) => void
 }) {
   const links = useLabLinks()
   const {existing} = session
   const root = useRef<HTMLDivElement>(null)
-  const {m, change, undo, redo, canUndo, canRedo} = useLabDraft(initial)
+  const {state: initial, page} = view
+  const {m, change, history, undo, redo, canUndo, canRedo} = useLabDraft(initial, view.history)
   const {experiment: id, settings, baseline, output} = m
   const {title, axis, question} = definition(id)
   const run = useMemo(() => simulate(id, settings), [id, settings])
@@ -66,8 +73,8 @@ function Experiment({session, initial, apply, close, full, expand, switchTo}: Pr
   }
   // Playback changes position on every frame. Keep the browser and dials
   // independent of the clock while retaining the latest frame when switching.
-  const latest = useRef(state)
-  latest.current = state
+  const latest = useRef<ExperimentView>(view)
+  latest.current = {state, history, page}
   const choose = useCallback((next: ExperimentId) => {
     showList(false)
     switchTo(latest.current, next)
@@ -213,7 +220,7 @@ function Experiment({session, initial, apply, close, full, expand, switchTo}: Pr
         </div>
         {(list || conditions) && <button className="science-shade" aria-label="패널 닫기"
           onClick={() => {showList(false); showConditions(false)}} />}
-        <Conditions lab={m} change={change} tune={tune} />
+        <Conditions lab={m} page={page} change={change} tune={tune} />
       </div>
       {error && <div role="alert" className="lab-error">{error}<button aria-label="오류 닫기" onClick={() => report('')}><X /></button></div>}
     </DialogContent>

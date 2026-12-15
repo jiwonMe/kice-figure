@@ -106,8 +106,14 @@ export default {
     assert.equal(+await mass.inputValue(), first);
     await go("감쇠비 기준값 적용");
     assert.equal(await value("감쇠비"), 0.205);
+    await go("주파수 응답");
+    await choose(page, "도판 구성", "그래프만");
     await go("실험 조건 초기화");
     assert.equal(await value("감쇠비"), 0.25);
+    assert.match(await button(dialog, "도판 구성").innerText(), /그래프만/);
+    await dialog.getByRole("slider", {name: "차체 전달률 탐색"}).waitFor();
+    await go("실험 실행 취소");
+    assert.equal(await value("감쇠비"), 0.205);
   },
   async suspensionLab({page, shot, json, wait, pick, drag}) {
     await button(page.locator(".start-drawing"), "노면 응답 실험실").click();

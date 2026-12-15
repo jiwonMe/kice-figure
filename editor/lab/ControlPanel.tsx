@@ -1,19 +1,21 @@
 import type { ReactNode, KeyboardEvent } from 'react'
 import { RotateCcw, SlidersHorizontal } from 'lucide-react'
 import { PropertyPanel, PropertyTools } from '../properties/PropertyNavigation'
+import type { PropertyPage } from '../panel-memory'
 import './controls.css'
 
 type Props = {
   className: string
+  page?: PropertyPage
   reset: () => void
   description: string
   tabs?: ReactNode
   children: ReactNode
 }
 
-export function ControlPanel({ className, reset, description, tabs, children }: Props) {
+export function ControlPanel({ className, page, reset, description, tabs, children }: Props) {
   return (
-    <PropertyPanel lab className={className}>
+    <PropertyPanel lab page={page} className={className}>
       <div className="lab-panel-heading">
         {tabs}
         <h3>
