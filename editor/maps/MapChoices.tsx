@@ -1,31 +1,23 @@
 import { SearchSelect } from '@/components/ui/search-select'
-import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ArrowUp, ArrowDown, Check, Columns3, GripVertical, X } from 'lucide-react'
+import { useMemo, useRef, useState } from 'react'
+import { ArrowUp, ArrowDown, Check, Columns3, GripVertical, Globe2, X } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
 import {
   choiceDefaults,
   choiceGroups,
+  choiceTemplate,
   mapChoices,
   validPanelCount,
   type ChoiceOptions,
 } from '../../src/maps/map-choices'
 import type { FigureGroupMark } from '../../src/types'
 import type { MapBox } from '../../src/maps/map-labels'
-import { koreaMap } from '../../src/maps/korea-map'
-import { worldMap } from '../../src/maps/world-map'
-import { paint, type MapMark } from './map-preview'
+import { ChoiceSheet } from './choices/ChoiceSheet'
+import { cameraKey, fittedCamera, type ChoiceCamera } from '../../src/maps/choice-camera'
 import type { Studio } from './useMapStudio'
 import { Toggle } from './MapInputs'
 import './map-choices.css'
 
-const PreviewMap = memo(function PreviewMap({ map }: { map: MapMark }) {
-  const ref = useRef<SVGGElement>(null)
-  useLayoutEffect(() => {
-    const layer = map.type === 'worldMap' ? worldMap(map) : koreaMap(map)
-    paint(ref.current!, layer.marks ?? [])
-  }, [map])
-  return <g ref={ref} transform={'translate(' + map.x + ' ' + map.y + ')'} data-panel-map={map.type} />
-})
 type Props = { s: Studio; box: MapBox; creating?: boolean; apply: (group: FigureGroupMark) => void }
 const arrangements = [
   ['letter', 'ㄱ. ㄴ. ㄷ.'],
@@ -44,7 +36,18 @@ export function MapChoices({ s, box, creating, apply }: Props) {
   const patch = (p: Partial<ChoiceOptions>) => set((t) => ({ ...t, ...p }))
   const count = groups.length
   const layout = useMemo(() => mapChoices(s.m, groups, box, options), [s.m, groups, box, options])
-  const paper = layout.paper
+  const [selected, select] = useState('')
+  const active = groups.findIndex((g) => cameraKey(g) === selected)
+  const names = groups.map((ids) => ids.map((id) => s.title(id)).join(' · '))
+  function adjust(key: string, by: (camera: ChoiceCamera) => ChoiceCamera) {
+    set((t) => {
+      const cameras = { ...t.cameras }
+      const value = by(cameras[key] ?? fittedCamera)
+      if (!value.x && !value.y && value.zoom === 1) delete cameras[key]
+      else cameras[key] = value
+      return { ...t, cameras }
+    })
+  }
   const move = (i: number, j: number) => {
     if (i === j || i < 0 || j < 0 || j >= count) return
     const after = groups.slice()
@@ -74,81 +77,59 @@ export function MapChoices({ s, box, creating, apply }: Props) {
           </button>
         </DialogTitle>
         <DialogDescription>
-          선택 순서대로 같은 크기의 도곽을 만듭니다. 각 지도의 배율은 지역에 맞춥니다.
+          선택한 지역마다 지도를 한 장씩 만듭니다. 보기 순서와 각 지도의 구도를 조정하세요.
         </DialogDescription>
-        <div className="ms-choice-sheet">
-          <svg
-            viewBox={'0 0 ' + layout.width + ' ' + layout.height}
-            role="img"
-            aria-label="학생용 지도 보기 미리보기"
-          >
-            {paper && (
-              <>
-                <rect
-                  x={0.5}
-                  y={paper.y}
-                  width={paper.width - 1}
-                  height={paper.height - 0.5}
-                  fill="white"
-                  stroke="#171717"
-                  strokeWidth={paper.strokeWidth}
-                />
-                <text
-                  x={paper.width / 2}
-                  y={paper.y}
-                  fontSize={paper.fontSize}
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  fill="#111"
-                  stroke="white"
-                  strokeWidth={paper.fontSize! * 0.26}
-                  paintOrder="stroke"
+        <div className="ms-choice-presets ms-segments" role="group" aria-label="보기 형식">
+          {(
+            [
+              ['list', 'ㄱ. ㄴ. 보기'],
+              ['number', '① ② 선택지'],
+              ['coordinates', '위경도 선택지'],
+            ] as const
+          )
+            .filter(([id]) => id !== 'coordinates' || s.m.type === 'worldMap')
+            .map(([id, text]) => {
+              const next = choiceTemplate(count, id)
+              const current =
+                options.sequence === next.sequence &&
+                !!options.title === !!next.title &&
+                !!options.coordinates === !!next.coordinates
+              return (
+                <button
+                  key={id}
+                  aria-pressed={current}
+                  onClick={() => patch({ ...next, coordinates: next.coordinates, regional: next.regional })}
                 >
-                  {paper.title}
-                </text>
-              </>
-            )}
-            {layout.tiles.map((tile, i) => (
-              <g key={groups[i][0]}>
-                <text
-                  fontSize={layout.fs}
-                  x={tile.x}
-                  y={tile.y}
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  fill="#111"
-                >
-                  {tile.symbol}
-                </text>
-                <PreviewMap map={tile.map} />
-                {over === i && (
-                  <rect
-                    x={tile.map.x}
-                    y={tile.map.y}
-                    width={tile.map.width}
-                    height={tile.map.height}
-                    fill="#0d99ff17"
-                    stroke="#0d99ff"
-                    strokeWidth={1.5}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                )}
-              </g>
-            ))}
-          </svg>
+                  {id === 'coordinates' && <Globe2 />}
+                  {text}
+                </button>
+              )
+            })}
         </div>
+        <ChoiceSheet
+          layout={layout}
+          groups={groups}
+          names={names}
+          options={options}
+          over={over}
+          active={active}
+          activate={(i) => select(cameraKey(groups[i]))}
+          update={adjust}
+        />
         <div className="ms-choice-setup">
           <div className="ms-choice-order" onMouseLeave={() => highlight(-1)}>
             <strong>
               보기 순서 <small>드래그 · Alt ↑ ↓</small>
             </strong>
             {groups.map((ids, i) => {
-              const name = ids.map((id) => s.title(id)).join(' · ')
+              const name = names[i]
               return (
                 <div
                   className="ms-row"
                   key={ids[0]}
                   draggable
+                  data-selected={active === i || undefined}
+                  onClick={() => select(cameraKey(ids))}
                   tabIndex={0}
                   onDragStart={(e) => {
                     drag.current = i
@@ -171,7 +152,10 @@ export function MapChoices({ s, box, creating, apply }: Props) {
                     highlight(-1)
                   }}
                   onMouseEnter={() => highlight(i)}
-                  onFocus={() => highlight(i)}
+                  onFocus={() => {
+                    highlight(i)
+                    select(cameraKey(ids))
+                  }}
                   onBlur={() => highlight(-1)}
                   onKeyDown={(e) => {
                     if (e.altKey && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
@@ -233,7 +217,7 @@ export function MapChoices({ s, box, creating, apply }: Props) {
               </SearchSelect>
             </label>
             <label>
-              확대
+              전체 배율
               <input
                 aria-label="보기 지도 확대"
                 type="range"
@@ -245,6 +229,28 @@ export function MapChoices({ s, box, creating, apply }: Props) {
               />
               <output>{Math.round(options.zoom * 100)}%</output>
             </label>
+            {s.m.type === 'worldMap' && (
+              <div className="ms-choice-coords">
+                <span>위경도</span>
+                <div className="ms-segments" role="group" aria-label="위경도 표시">
+                  {(
+                    [
+                      ['none', '없음'],
+                      ['ticks', '눈금'],
+                      ['line', '점선'],
+                    ] as const
+                  ).map(([k, name]) => (
+                    <button
+                      key={k}
+                      aria-pressed={(options.coordinates ?? 'none') === k}
+                      onClick={() => patch({ coordinates: k === 'none' ? undefined : k })}
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
             {validPanelCount(grouped.length) &&
               grouped.length < s.regions.length &&
               grouped.flat().length === s.regions.length && (
@@ -264,6 +270,15 @@ export function MapChoices({ s, box, creating, apply }: Props) {
             <Toggle checked={options.context} change={(context) => patch({ context })}>
               {s.m.type === 'worldMap' ? '주변 국가 표시' : '주변 지역 표시'}
             </Toggle>
+            {s.m.type === 'worldMap' && options.context && (
+              <Toggle
+                checked={!!options.regional}
+                change={(regional) => patch({ regional })}
+                tip="작은 나라와 주·도는 주변 지형이 더 잘 보이도록 배율을 조정합니다"
+              >
+                주변 지형 넓게 보기
+              </Toggle>
+            )}
             <Toggle checked={options.uniform} change={(uniform) => patch({ uniform })}>
               음영 한 가지로 통일
             </Toggle>

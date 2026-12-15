@@ -122,3 +122,128 @@
     min-width: 100%;
   }
 }
+.ms-choice-dialog .ms-segments button[aria-pressed='true'] {
+  color: #fff;
+  background: #464646;
+  box-shadow: 0 1px 2px #0003;
+}
+.ms-choice-dialog .ms-choice-presets {
+  justify-self: start;
+  max-width: 100%;
+}
+.ms-choice-dialog .ms-choice-presets button {
+  flex: 0 1 auto;
+  padding-inline: 14px;
+}
+.ms-choice-coords {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+}
+.ms-choice-preview {
+  min-width: 0;
+}
+.ms-choice-dialog .ms-choice-adjust {
+  gap: 3px;
+  margin-top: 5px;
+  white-space: nowrap;
+}
+.ms-choice-adjust > svg {
+  color: var(--ms-muted);
+  margin-right: 4px;
+}
+.ms-choice-adjust > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: auto;
+  padding-left: 8px;
+  font-weight: 550;
+}
+.ms-choice-adjust output {
+  width: 36px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ms-choice-dialog .ms-choice-adjust button {
+  justify-content: center;
+  padding: 0;
+  min-width: 26px;
+  height: 26px;
+}
+.ms-choice-hit {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.ms-choice-hit:hover,
+.ms-choice-hit:focus-visible {
+  stroke: #0d99ff;
+}
+.ms-choice-hit[data-moving] {
+  cursor: grabbing;
+  stroke: #0d99ff;
+}
+.ms-choice-order .ms-row[data-selected] {
+  box-shadow: 0 0 0 1px var(--ms-blue) inset;
+}
+@media (max-height: 860px) and (min-width: 561px) {
+  .map-data-dialog.ms-choice-dialog {
+    gap: 8px;
+    padding: 14px 18px;
+  }
+  .ms-choice-dialog .ms-choice-sheet > svg {
+    max-height: clamp(154px, calc(92dvh - 494px), 304px);
+  }
+}
+@media (max-width: 560px) {
+  .ms-choice-dialog .ms-choice-presets {
+    justify-self: stretch;
+  }
+  .ms-choice-dialog .ms-choice-presets button {
+    flex: 1 1 auto;
+    padding-inline: 3px;
+  }
+  .ms-choice-dialog .ms-choice-adjust {
+    flex-wrap: wrap;
+  }
+  .ms-choice-dialog .ms-choice-adjust > span {
+    margin-left: 0;
+    flex: 1;
+    padding-left: 1px;
+  }
+  .ms-choice-dialog .ms-choice-adjust small {
+    flex-basis: calc(100% - 24px);
+  }
+  .ms-choice-dialog .ms-choice-adjust button {
+    min-width: 32px;
+    height: 31px;
+  }
+}
+@media (max-width: 560px), (max-height: 760px) {
+  .map-data-dialog.ms-choice-dialog {
+    scroll-padding-bottom: 66px;
+  }
+  .ms-choice-dialog footer.ms-row {
+    position: sticky;
+    bottom: -14px;
+    z-index: 1;
+    margin: 0 -14px -14px;
+    padding: 9px 14px;
+    background: var(--ms-panel);
+    border-top: 1px solid var(--ms-line);
+    box-shadow: 0 -7px 12px #15151538;
+  }
+}
+@media (max-width: 560px) {
+  .ms-choice-dialog footer.ms-row small {
+    font-size: 10.5px;
+  }
+  .ms-choice-dialog footer.ms-row button {
+    flex: 1;
+    justify-content: center;
+  }
+  .ms-choice-dialog .ms-choice-setup {
+    padding-bottom: 2px;
+  }
+}

@@ -6,6 +6,8 @@ import type {MapObject} from "./map-places.js";
 import {resolveCategory} from "./categories/model.js";
 import {regionFill, type MapRegion} from "./map-regions.js";
 import {koreaLayout, type KoreaMapMark} from "./korea-map.js";
+import {divisionParent} from "./division-index.js";
+import {cameraKey, frameChoice, type ChoiceCamera} from "./choice-camera.js";
 import type {WorldMapMark} from "./world-map.js";
 
 /** Panels are ordinary maps, so individual frames can be edited or ungrouped afterwards. */
@@ -16,6 +18,9 @@ export interface ChoiceOptions {
   title: string;
   zoom: number;
   uniform: boolean;
+  regional?: boolean;
+  coordinates?: "ticks" | "line";
+  cameras?: Record<string, ChoiceCamera>;
 }
 export function choiceSymbol(sequence: ChoiceOptions["sequence"], i: number) {
   return sequence === "letter" ? "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ"[i] + "." : formatSequence(sequence, i);
@@ -45,6 +50,17 @@ export function choiceDefaults(count: number): ChoiceOptions {
     title: "〈보 기〉",
     zoom: 1,
     uniform: false,
+  };
+}
+export function choiceTemplate(count: number, template: "list" | "number" | "coordinates"): ChoiceOptions {
+  const base = choiceDefaults(count);
+  if (template === "list") return base;
+  return {
+    ...base,
+    title: "",
+    sequence: "circle",
+    uniform: true,
+    ...(template === "coordinates" && {coordinates: "ticks" as const, regional: true}),
   };
 }
 type Tile = {map: MapObject; label: FigureTextMark; symbol: string; x: number; y: number};
@@ -85,6 +101,9 @@ function choiceMap(
     };
   }
   const d = source.divisions;
+  // A comparison shows the selected countries' internal boundaries only.
+  // The context switch still controls the neighbouring countries independently.
+  const parents = d?.country === "world" ? [...new Set(ids.flatMap((id) => divisionParent(id) ?? []))] : [];
   const seed: WorldMapMark = {
     ...style,
     type: "worldMap",
@@ -93,19 +112,29 @@ function choiceMap(
     equator: 0,
     projection: "miller",
     frame: true,
-    borders: true,
+    borders: source.borders ?? true,
+    borderScope: source.borderScope,
+    borderOverrides: source.borderOverrides,
+    borderOverridesOnly: source.borderOverridesOnly,
+    coastStyle: source.coastStyle,
+    frameStyle: source.frameStyle,
     fillOnly: true,
     joins: source.joins,
     borderStyle: source.borderStyle ?? {strokeWidth: round(sw * 0.78), dash: [2, 1.7]},
     waterFill: source.waterFill,
     islandMinArea: source.islandMinArea ?? 0.55,
     ...(d
-      ? {divisions: {...d, regions, isolate: !options.context}}
+      ? {divisions: {...d, ...(parents.length && {countries: parents}), regions, isolate: !options.context}}
       : {countries: regions, include: options.context ? undefined : ids}),
   };
   const m = frameCountries(seed, ids);
   const mid = m.height / 2;
-  return {...m, scale: m.scale * options.zoom, equator: mid + (m.equator - mid) * options.zoom};
+  // A location question needs some geography around the answer. Give small
+  // countries more context without losing islands to a fixed minimum span.
+  const span = m.width / m.scale;
+  const margin = options.context && options.regional ? Math.max(0.42, Math.min(0.9, 0.8 * (span / 30) ** 0.44)) : 1;
+  const zoom = options.zoom * margin;
+  return {...m, scale: m.scale * zoom, equator: mid + (m.equator - mid) * zoom};
 }
 const val = <const T>(value: T) => ({value});
 export function mapChoices(source: MapObject, groups: string[][], box: MapBox, opts: ChoiceOptions) {
@@ -157,7 +186,12 @@ export function mapChoices(source: MapObject, groups: string[][], box: MapBox, o
         ...(!opts.uniform && r?.pattern && {pattern: r.pattern}),
       };
     });
-    const map = choiceMap(source, {x: round(left + gap), y: top, width: w, height: h}, regions, opts, sw);
+    const base = choiceMap(source, {x: round(left + gap), y: top, width: w, height: h}, regions, opts, sw);
+    const map = frameChoice(
+      base,
+      opts.cameras?.[cameraKey(ids)],
+      source.type === "worldMap" ? opts.coordinates : undefined,
+    );
     map.name = "보기 " + symbol + " 지도";
     const label: FigureTextMark = {
       type: "text",

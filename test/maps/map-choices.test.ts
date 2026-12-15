@@ -1,7 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {assertFigureSchema, compileFigure, renderSVG} from "../../src/index.js";
-import {choiceDefaults, choiceGroups, mapChoices} from "../../src/maps/map-choices.js";
+import {choiceCamera, zoomChoice, cameraKey, frameChoice, fittedCamera} from "../../src/maps/choice-camera.js";
+import {visibleCountries} from "../../src/maps/world-scope.js";
+import {graticuleLayout} from "../../src/maps/graticule-layout.js";
+import {mapProjection} from "../../src/maps/world-projection.js";
+import {choiceDefaults, choiceGroups, mapChoices, choiceTemplate} from "../../src/maps/map-choices.js";
 import {rowsOf, focusDivisions} from "../../src/maps/map-edit.js";
 import {worldPaths, type WorldMapMark} from "../../src/maps/world-map.js";
 import {koreaPaths, type KoreaMapMark} from "../../src/maps/korea-map.js";
@@ -90,4 +94,100 @@ test("Korean comparison panels can show their surroundings or only the requested
       else assert.ok(paths.length > 1);
     }
   }
+});
+test("the five-option template prints editable degree references, follows a drag and forgets author labels", async () => {
+  const groups = ["484", "740", "450", "598", "887"].map((id) => [id]);
+  const opts = choiceTemplate(5, "coordinates");
+  const {tiles, group, paper} = mapChoices(world, groups, box, opts);
+  assert.equal(paper, undefined);
+  assert.equal(tiles[3].map.x, tiles[0].map.x);
+  assert.deepEqual(
+    tiles.map((t) => t.symbol),
+    ["①", "②", "③", "④", "⑤"],
+  );
+  for (const {map: m} of tiles) {
+    assert.ok(m.type === "worldMap");
+    const items = graticuleLayout(m);
+    assert.equal(items.length, 2);
+    for (const {g, label, tickPath, linePath, text} of items) {
+      assert.equal(g.mode, "ticks");
+      assert.ok(tickPath && !linePath);
+      assert.match(text, /°/);
+      assert.ok(
+        label.x > label.w / 2 &&
+          label.y > label.h / 2 &&
+          label.x + label.w / 2 < m.width &&
+          label.y + label.h / 2 < m.height,
+        JSON.stringify(label),
+      );
+    }
+  }
+  const svg = await renderSVG(compileFigure(assertFigureSchema({figureVersion: 1, page, marks: [group]})));
+  assert.match(svg, /°/);
+  assert.doesNotMatch(svg, /정답|NaN|Infinity/);
+  const me = tiles[0].map;
+  assert.ok(me.type === "worldMap");
+  const shifted = choiceCamera({x: 0.08, y: -0.1, zoom: 1.32});
+  const moved = mapChoices(world, [...groups].reverse(), box, {...opts, cameras: {"484": shifted}});
+  const after = moved.tiles[4].map;
+  assert.ok(after.type === "worldMap");
+  assert.ok(Math.abs(after.scale - me.scale * 1.32) < 1e-6);
+  const [x, y] = mapProjection(after)(mapProjection(me).invert!([me.width / 2, me.height / 2])!)!;
+  assert.ok(Math.abs(x / me.width - 0.58) < 1e-6 && Math.abs(y / me.height - 0.4) < 1e-6);
+  assert.equal(after.graticules?.[0].edge, "end");
+  assert.deepEqual(tiles[2].map, moved.tiles[2].map);
+});
+test("preview cameras zoom at the pointer and turn into ordinary map geometry", () => {
+  assert.equal(cameraKey(["BE-FR", "BE-DE"]), cameraKey(["BE-DE", "BE-FR"]));
+  assert.deepEqual(zoomChoice(fittedCamera, 2, 0.125, -0.25), {x: -0.125, y: 0.25, zoom: 2});
+  assert.deepEqual(choiceCamera({zoom: 9, x: 2, y: -4}), {x: 0.45, y: -0.45, zoom: 3.5});
+  const d = frameChoice(
+    {...world, centralMeridian: 179.99, scale: 60, equator: 170},
+    {x: -0.2, y: 0.2, zoom: 1.1},
+    "line",
+  );
+  assert.ok(d.type === "worldMap" && d.centralMeridian < 0);
+  const lines = graticuleLayout(d);
+  assert.equal(lines.length, 2);
+  assert.ok(lines.every((q) => !q.tickPath && q.linePath && q.g.mode === "line"));
+  const [a, b] = [choiceTemplate(2, "number"), choiceTemplate(2, "list")];
+  assert.deepEqual(b, choiceDefaults(2));
+  assert.equal(a.coordinates, undefined);
+  const korea: KoreaMapMark = {...box, type: "koreaMap", level: "province"};
+  const testGroups = [["11"], ["43"]];
+  const m = mapChoices(korea, testGroups, box, {...a, cameras: {"11": {x: 0.2, y: -0.18, zoom: 2}}}).tiles[0].map;
+  const raw = mapChoices(korea, testGroups, box, a).tiles[0].map;
+  assert.ok(m.type === "koreaMap" && raw.type === "koreaMap" && m.view && raw.view);
+  assert.equal(m.view.km * 2, raw.view.km);
+  assert.notEqual(m.view.east, raw.view.east);
+  assert.equal("cameras" in m, false);
+});
+test("each world province tile isolates its own parent while keeping all printable stroke settings", async () => {
+  const prov: WorldMapMark = {
+    ...world,
+    divisions: {country: "world", dash: [1, 2], strokeWidth: 0.5},
+    borders: true,
+    borderStyle: {stroke: "#345678", opacity: 0.6},
+    frameStyle: {strokeWidth: 1.4},
+    coastStyle: {strokeWidth: 0.56},
+    borderOverrides: [{ids: ["484", "840"], strokeWidth: 1.3}],
+  };
+  const opts = choiceTemplate(2, "coordinates");
+  const groups = [["US-CA"], ["CN-SC"]];
+  const {tiles, group} = mapChoices(prov, groups, box, {...opts, context: false});
+  for (const [i, {map: m}] of tiles.entries()) {
+    assert.ok(m.type === "worldMap");
+    assert.deepEqual(visibleCountries(m), i ? ["156"] : ["840"]);
+    assert.deepEqual(m.divisions?.dash, [1, 2]);
+    assert.deepEqual(m.borderStyle, prov.borderStyle);
+    assert.deepEqual(m.frameStyle, prov.frameStyle);
+    assert.deepEqual(m.coastStyle, prov.coastStyle);
+    assert.deepEqual(m.borderOverrides, prov.borderOverrides);
+    assert.equal(m.countries, undefined);
+  }
+  const around = mapChoices(prov, groups, box, opts).tiles[0].map;
+  assert.ok(around.type === "worldMap");
+  assert.equal(visibleCountries(around), undefined);
+  const svg = await renderSVG(compileFigure(assertFigureSchema({figureVersion: 1, page, marks: [group]})));
+  assert.doesNotMatch(svg, /NaN|Infinity/);
 });

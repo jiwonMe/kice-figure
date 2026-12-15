@@ -811,6 +811,71 @@ export default {
     assert.equal(m.pins[0].leaderGap, 2);
     assert.equal(m.hideLakeBorders, true);
   },
+  async mapDegreeChoices({page, shot, get, wait, json}) {
+    await startMap(page, "세계 지도");
+    for (const [i, title] of ["멕시코", "수리남", "마다가스카르", "파푸아 뉴기니", "예멘"].entries())
+      await find(page, title, i ? "Control" : undefined);
+    await choose(page, "비교 보기 만들기");
+    const dialog = page.getByRole("dialog", {name: "지역 비교 보기"});
+    await button(dialog, "위경도 선택지").click();
+    const panels = dialog.locator(".ms-choice-hit");
+    assert.equal(await panels.count(), 5);
+    const symbols = dialog.locator(".ms-choice-sheet>svg>g>text");
+    assert.deepEqual(await symbols.allTextContents(), ["①", "②", "③", "④", "⑤"]);
+    assert.equal(await dialog.getByLabel("보기 제목").inputValue(), "");
+    assert.equal(await button(dialog, "눈금").getAttribute("aria-pressed"), "true");
+    await wait(180);
+    await shot("map-degree-choices");
+    const panel = button(dialog, "멕시코 지도 구도");
+    const area = await panel.boundingBox();
+    const px = area.x + area.width * 0.5,
+      py = area.y + area.height * 0.5;
+    await page.mouse.move(px, py);
+    await page.mouse.down();
+    await page.mouse.move(px + area.width * 0.07, py - area.height * 0.1, {steps: 6});
+    await page.mouse.up();
+    await wait(150);
+    assert.ok(await button(dialog, "선택 지도 구도 초기화").isEnabled());
+    const output = dialog.locator(".ms-choice-adjust output");
+    await page.mouse.wheel(0, -100);
+    await wait(450);
+    assert.ok(parseInt(await output.textContent()) > 100);
+    await panel.dblclick();
+    await wait(220);
+    assert.equal(await output.textContent(), "100%");
+    assert.ok(await button(dialog, "선택 지도 구도 초기화").isDisabled());
+    await panel.press("Shift+ArrowUp");
+    await panel.press("=");
+    assert.equal(await output.textContent(), "112%");
+    await button(dialog, "멕시코 뒤로").click();
+    assert.equal(await output.textContent(), "112%");
+    assert.equal(await panel.getAttribute("aria-pressed"), "true");
+    await button(dialog, "점선").click();
+    await shot("map-degree-lines");
+    await page.setViewportSize({width: 390, height: 802});
+    await wait(270);
+    assert.ok(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth + 2));
+    await shot("map-degree-mobile");
+    await page.setViewportSize({width: 1390, height: 935});
+    await wait(240);
+    await button(dialog, "보기 추가").click();
+    await studio(page).waitFor({state: "hidden"});
+    await wait(370);
+    const group = await get();
+    const maps = group.marks.filter((m) => m.type === "worldMap");
+    assert.deepEqual(
+      maps.map((m) => m.countries[0].id),
+      ["740", "484", "450", "598", "887"],
+    );
+    assert.ok(maps.every((m) => m.graticules.length === 2 && m.graticules.every((g) => g.mode === "line")));
+    assert.equal(maps[1].graticules[0].edge, "end");
+    assert.equal(maps[0].graticules[0].edge, "start");
+    assert.ok(!JSON.stringify(group).includes("멕시코"));
+    await shot("map-degree-output");
+    await page.keyboard.press("Control+z");
+    await wait(270);
+    assert.equal((await json()).marks.length, 0);
+  },
   async mapChoices({page, shot, get, wait, json}) {
     await startMap(page, "세계 지도");
     for (const [i, title] of ["아르헨티나", "모리타니", "핀란드", "나미비아"].entries())
