@@ -165,15 +165,35 @@ export default {
     const turned = await last();
     assert(turned.shells[1].phase > 0);
     const circle = h("원자 1 · 2번째 껍질", ".part-hit");
-    const b = await circle.boundingBox();
-    await page.mouse.move(b.x + b.width, b.y + b.height / 2);
+    // A locator box includes the transparent hit stroke. Aim at the
+    // actual circumference, independent of device-scale rounding.
+    const rim = await circle.evaluate((el) => {
+      const {x, y} = new DOMPoint(el.r.baseVal.value, 0).matrixTransform(el.getScreenCTM());
+      return {x, y};
+    });
+    await page.mouse.move(rim.x, rim.y);
     await page.mouse.down();
-    await page.mouse.move(b.x + b.width + 16, b.y + b.height / 2, {steps: 4});
+    await page.mouse.move(rim.x + 16, rim.y, {steps: 4});
     await page.mouse.up();
     await wait();
     const expanded = await last();
     assert(expanded.pitch > turned.pitch);
     assert.equal(expanded.radius, turned.radius);
+    const tab = h("원자 1 · 2번째 껍질", ".shell-pull");
+    const pull = await tab.evaluate((el) => {
+      const t = el.getScreenCTM();
+      const {x, y} = new DOMPoint(0, 0).matrixTransform(t);
+      return {x, y, dx: t.a, dy: t.b};
+    });
+    await page.mouse.move(pull.x, pull.y);
+    await page.mouse.down();
+    await page.mouse.move(pull.x + pull.dx * 12, pull.y + pull.dy * 12, {steps: 4});
+    await shot("shell-radius");
+    await page.mouse.up();
+    await wait();
+    const wider = await last();
+    assert(wider.pitch > expanded.pitch);
+    assert.deepEqual(wider.shells, expanded.shells);
     await click("껍질 추가");
     await wait();
     assert.equal((await last()).shells.length, 3);

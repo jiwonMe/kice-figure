@@ -36,7 +36,7 @@ export type ChemistryShape =
   | {kind:'lonePair';angle:number;present:boolean;gap:number}
   | {kind:'addBranch';span:number;up:boolean}
   | {kind:'gap';width:number}
-  | {kind:'shell';radius:number;electrons:number}
+  | {kind:'shell';radius:number;electrons:number;angle:number}
   | {kind:'electron';radius:number;angle:number;present:boolean}
   | {kind:'nucleus';radius:number}
   | {kind:'sharedPair';height:number;gap:number;count:number;radius:number}

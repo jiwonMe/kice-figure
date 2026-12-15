@@ -67,13 +67,17 @@ export function shellHandles(m: ElectronShellMark, base: Path): Handle[] {
           adjust(Math.hypot(x + u, y + v) - Math.hypot(x, y))
       const selected = [focus]
       if (slots < 80) for (let k = 0; k < slots; k++) selected.push('slot:' + i + ':' + j + ':' + k)
+      // Put the pull tab between consecutive slots, including vacant ones.
+      // The tab rotates with the electron arrangement.
+      const sector = 360 / Math.max(1, slots)
+      const angle = phase - 90 + (Math.floor((45 - phase) / sector) + 0.5) * sector
       rings.push({
         x,
         y: 0,
         focus,
         label: '원자 ' + (i + 1) + ' · ' + (j + 1) + '번째 껍질',
         cursor: 'grab',
-        visual: { kind: 'shell', radius: a, electrons: occupied.length },
+        visual: { kind: 'shell', radius: a, electrons: occupied.length, angle },
         grab,
         drag: (u, v) => adjust(u - v),
       })

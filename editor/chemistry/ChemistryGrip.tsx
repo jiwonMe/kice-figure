@@ -133,10 +133,21 @@ export function ChemistryGrip({ shape, z }: { shape: ChemistryShape; z: number }
         <>
           <circle r={r} className="part-hit orbit-hit" />
           <circle r={r} className="part-line orbit-stroke" />
-          <g transform="rotate(-35)">
-            <line x2={r + 15} className="part-detail part-guide" />
+          <g transform={'rotate(' + shape.angle + ')'}>
+            <line x2={r} className="part-detail part-guide" />
             <g transform={'translate(' + r + ')'}>
-              <Ends r={10} />
+              <circle r={10} className="handle-target shell-pull" />
+              <g className="part-detail">
+                <circle r={7.5} fill="white" stroke="currentColor" strokeWidth={1.4} />
+                <path
+                  d="M-1.7,-2.8L-4.5,0L-1.7,2.8 M1.7,-2.8L4.5,0L1.7,2.8"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.45}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </g>
             </g>
           </g>
         </>

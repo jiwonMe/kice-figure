@@ -107,7 +107,7 @@ svg.gizmo {
   opacity: 1;
 }
 .diagram-grip:is(:hover, :focus-visible, .is-active) .part-detail,
-.diagram-grip.is-selected:is([data-gizmo='stateNode'], [data-gizmo='member'], [data-gizmo='body']) .part-detail {
+.diagram-grip.is-selected:is([data-gizmo='stateNode'], [data-gizmo='member'], [data-gizmo='body'], [data-gizmo='shell']) .part-detail {
   opacity: 1;
 }
 .diagram-grip:is(:hover, :focus-visible, .is-active, .is-selected) :is(.part-line, .part-outline) {
