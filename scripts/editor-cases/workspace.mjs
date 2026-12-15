@@ -538,7 +538,7 @@ export default {
       await spin(name).fill(String(v));
       await press("Enter");
     };
-    const check = page.getByRole("checkbox", {name: "바늘 표시", exact: true});
+    const check = page.getByRole("radiogroup", {name: "바늘 표시"}).getByRole("radio", {name: "Off"});
     await insert("숫자 회전판");
     await shot("shared-dial");
     await set("칸 수", 12);
@@ -546,7 +546,7 @@ export default {
     assert.equal(m.marks[0].bands[0].slices.length, 12);
     assert.equal(m.parameters.spec.state.n, 12);
     const range = page.getByRole("slider", {name: "바늘이 가리킬 칸 슬라이더"});
-    assert.equal(await range.getAttribute("max"), "12");
+    assert.equal(await range.getAttribute("aria-valuemax"), "12");
     await range.press("End");
     await wait(280);
     assert.equal((await get()).parameters.spec.state.target, 12);

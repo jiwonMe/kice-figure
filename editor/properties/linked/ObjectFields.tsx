@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import { SearchSelect } from '@/components/ui/search-select'
+import { Slider } from '@/components/ui/slider'
+import { Pick, Toggle } from '../DialFields'
 import { InspectorText, Numeric } from '../PropertyControls'
 import { MatrixButton } from './MatrixButton'
 import type { Field, Value } from '../../../src/authoring/fields'
@@ -61,40 +62,17 @@ function ListInput({ f, value, set }: FieldProps) {
 }
 
 function FieldEditor({ f, value, set }: FieldProps) {
-  const gesture = useRef<string | undefined>(undefined)
   const name = f.label
   if (f.kind === 'rows' || f.kind === 'cells') return <MatrixButton field={f} value={value} update={set} />
   if (f.options)
-    return (
-      <div className="linked-line">
-        <span>{name}</span>
-        <SearchSelect aria-label={name} value={String(value)} onValueChange={(v) => set(v)}>
-          {Object.entries(f.options).map(([k, title]) => (
-            <option key={k} value={k}>
-              {title}
-            </option>
-          ))}
-        </SearchSelect>
-      </div>
-    )
-  if (f.kind === 'flag')
-    return (
-      <label className="linked-line">
-        <span>{name}</span>
-        <input
-          aria-label={name}
-          type="checkbox"
-          checked={value === true}
-          onChange={(e) => set(e.target.checked)}
-        />
-      </label>
-    )
+    return <Pick label={name} options={Object.entries(f.options)} value={String(value)} change={(v) => set(v)} />
+  if (f.kind === 'flag') return <Toggle label={name} checked={value === true} onChange={(v) => set(v)} />
   if (f.kind === 'names' || f.kind === 'numbers') return <ListInput {...{ f, value, set }} />
   if (f.kind === 'text')
     return <InspectorText name={name} value={String(value)} change={(v) => set(v, 'text:' + name)} />
   const n = Number(value)
   return (
-    <>
+    <div className={f.slider !== undefined ? 'linked-numeric' : undefined}>
       <Numeric
         name={name}
         value={n}
@@ -102,25 +80,16 @@ function FieldEditor({ f, value, set }: FieldProps) {
         change={set}
       />
       {f.slider !== undefined && (
-        <input
-          className="linked-range"
+        <Slider
           aria-label={name + ' 슬라이더'}
-          type="range"
-          min={f.min}
-          max={f.max}
+          min={f.min!}
+          max={f.max!}
           step={f.slider}
           value={n}
-          onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId)
-            gesture.current = 'range:' + performance.now()
-          }}
-          onLostPointerCapture={() => {
-            gesture.current = undefined
-          }}
-          onChange={(e) => set(+e.target.value, gesture.current)}
+          onValueChange={set}
         />
       )}
-    </>
+    </div>
   )
 }
 export function ObjectFields({

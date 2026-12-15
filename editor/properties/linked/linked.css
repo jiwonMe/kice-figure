@@ -21,16 +21,40 @@
 .linked-sheet-actions [role='alert'] {
   color: #ff9c90;
 }
-.linked-range {
-  width: 100%;
-  height: 16px;
-  margin: 0;
-  padding: 0 3px;
-  accent-color: var(--blue);
-  touch-action: pan-y;
-  cursor: ew-resize;
+.linked-numeric {
+  border-radius: var(--dial-radius, 6px);
+  background: var(--dial-surface, #383838);
+  padding-inline: 2px;
+  min-width: 0;
 }
-.linked-line,
+.linked-numeric .numeric-field:not([data-invalid]) {
+  height: 25px;
+  box-shadow: none;
+  background: none;
+}
+.linked-numeric:hover {
+  box-shadow: inset 0 0 0 1px #545454;
+}
+.linked-numeric:focus-within,
+.linked-numeric:has([data-scrub]) {
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+}
+.linked-numeric .ui-slider[role='slider'] {
+  height: 14px;
+  padding: 0 8px 4px;
+  outline: none;
+  color: #aaa;
+}
+.linked-numeric .ui-slider [data-track] {
+  height: 2px;
+}
+.linked-numeric .ui-slider [data-thumb] {
+  height: 8px;
+  width: 8px;
+}
+.linked-numeric:is(:hover, :focus-within) .ui-slider {
+  color: var(--blue);
+}
 .linked-list > span {
   display: flex;
   align-items: center;
@@ -39,20 +63,6 @@
   padding-inline: 7px;
   gap: 6px;
   font-size: 12px;
-}
-.linked-line:has(.search-select) {
-  padding-right: 0;
-}
-.linked-line .search-select {
-  width: 48%;
-  flex-shrink: 0;
-  min-width: 0;
-}
-.linked-line input {
-  accent-color: var(--blue);
-  width: 15px;
-  height: 15px;
-  cursor: pointer;
 }
 .linked-list textarea {
   width: 100%;
