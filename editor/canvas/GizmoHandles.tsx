@@ -1,3 +1,4 @@
+import { SharedGrip } from '../properties/linked/SharedGrip'
 import { snapCaption } from './snapping/SnapOverlay'
 import {BitmapGrip} from '../illustration/BitmapGrip'
 import {NewsGrip} from '../diagrams/news/NewsGrip'
@@ -81,6 +82,7 @@ function Chevron({x=0,y=0,angle=0}:{x?:number;y?:number;angle?:number}) {
 }
 function Shape({shape,z}:{shape:GizmoShape;z:number}) {
   switch(shape.kind){
+    case 'sharedGrip': return <SharedGrip s={shape} z={z}/>
     case 'plotInsetGrip':return <InsetGrip shape={shape} z={z}/>
     case 'bitmapGrip':return <BitmapGrip shape={shape} z={z}/>
     case 'newsGrip':return <NewsGrip shape={shape} z={z}/>
@@ -660,6 +662,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
 
 function hint(shape:GizmoShape, label:string, focus?:string) {
   switch(shape.kind) {
+    case 'sharedGrip':return shape.title
     case 'plotInsetGrip':return shape.tip
     case 'bitmapGrip':return shape.tip
     case 'newsGrip':
@@ -976,6 +979,7 @@ function valueOf(s:GizmoShape,h:Handle) {
   const xy='X '+formatSize(h.x)+'   Y '+formatSize(h.y)
   const degree=(a:number)=>formatSize(a)+'°'
   switch(s.kind){
+    case 'sharedGrip':return s.value
     case 'bitmapGrip':return s.value
     case 'newsGrip':
     case 'dialogueGrip':return s.value

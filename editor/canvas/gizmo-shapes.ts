@@ -348,6 +348,7 @@ export type TrajectoryShape=
   | {kind:'timeContact';angle:number;radius:number}
   | {kind:'timeVector';angle:number;length:number;auto:boolean}
 export type GizmoShape =
+  | import('../properties/linked/SharedGrip').SharedShape
   | import('../earth/isoline/IsolineGrip').FieldGripShape
   | import('../charts/signal-inset-handles').PlotInsetGrip
   | import('../charts/radar-handles').RadarShape

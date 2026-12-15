@@ -1,3 +1,5 @@
+import { isLinked } from '../../src/authoring/custom/object'
+import { sharedHandles } from '../properties/linked/handles'
 import { layerOrigin } from './useLayerOrigin'
 import { printPage } from '../../src/workspace/artboard'
 import { fractionHandles } from '../print/fraction-handles'
@@ -147,6 +149,9 @@ export function gizmo(
   const offset = origin instanceof SVGGraphicsElement ? layerOrigin(svg, origin) : undefined
   const ox = offset?.x ?? 0,
     oy = offset?.y ?? 0
+  if (isLinked(m)) {
+    return { handles: id && !m.locked ? sharedHandles(m, p, ox, oy, z) : [], boxes: [], frame: box }
+  }
   if (id && m.type === 'fraction' && !m.from) {
     const rule = elements[0]?.querySelector('.mark-rule line')
     if (rule)

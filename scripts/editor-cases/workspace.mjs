@@ -478,6 +478,56 @@ export default {
     await key("Control+z");
     assert.deepEqual((await json()).marks[1], old);
   },
+  async sharedGrips({page, insert, wait, shot, drag, get, h, fresh}) {
+    const grip = (label) =>
+      page
+        .locator('g[data-gizmo="sharedGrip"]')
+        .filter({has: page.locator("circle,rect")})
+        .and(page.getByRole("button", {name: label, exact: true}));
+    const value = async (field) => (await get()).parameters.spec.state[field];
+    const undo = async () => {
+      await page.keyboard.press("Control+z");
+      await wait(240);
+    };
+    await insert("숫자 회전판");
+    await shot("shared-dial-grips");
+    await grip("바늘 방향").waitFor();
+    await grip("바늘 방향").press("ArrowRight");
+    await wait(250);
+    assert.equal(await value("target"), 3);
+    await undo();
+    assert.equal(await value("target"), 2);
+    await drag(h("바늘 방향"), 42, 68);
+    assert.equal(await value("target"), 3);
+    await drag(h("회전판 칸 수"), 51, 0);
+    assert.equal(await value("n"), 11);
+    await undo();
+    assert.equal(await value("n"), 8);
+    await fresh();
+    await insert("렌즈 장치와 광선 비교");
+    await shot("shared-lens-grips");
+    await drag(h("물체와 렌즈 사이 거리 1"), 30, 0);
+    const lens = await get();
+    assert(lens.parameters.spec.state.distance > 25);
+    assert.equal(lens.marks[0].parts[0].at, lens.marks[2].parts[0].at);
+    await fresh();
+    await insert("수요·공급 이동 비교");
+    await shot("shared-market-grips");
+    await drag(h("공급 곡선 이동 2"), 0, 8);
+    const q = await get();
+    assert(q.parameters.spec.state.amount > 2);
+    assert.equal(q.marks[0].yAxis.unit, q.marks[2].yAxis.unit);
+    await fresh();
+    await insert("두 물체의 운동 비교");
+    await shot("shared-motion-grips");
+    await drag(h("가속 시간(s) 1"), 41, 0);
+    const first = await get();
+    assert(first.parameters.spec.state.t > 4);
+    assert.equal(first.marks[0].series[0].knots[1].x + first.marks[2].series[0].knots[1].x, 8);
+    await drag(h("나중 속력(m/s) 1"), 0, -28);
+    assert((await value("f")) > 6);
+    await shot("shared-motion-moved");
+  },
   async sharedObject({page, insert, get, wait, shot, json}) {
     const spin = (name) => page.getByRole("spinbutton", {name, exact: true});
     const press = async (key) => {
