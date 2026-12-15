@@ -533,6 +533,37 @@ export default {
     assert.equal((await get()).marks[0].yAxis.unit, first.marks[0].yAxis.unit);
     await shot("shared-motion-moved");
   },
+  async sharedSwing({page, insert, wait, shot, drag, get, h}) {
+    await insert("두 진자의 최대각 비교");
+    const first = h("진자 최대각 1");
+    const next = h("진자 최대각 2");
+    await shot("shared-swing");
+    const origin = await get();
+    const b = await next.boundingBox();
+    await page.keyboard.down("Shift");
+    try {
+      await drag(first, -29, -23);
+    } finally {
+      await page.keyboard.up("Shift");
+    }
+    const edited = await get();
+    assert.equal(edited.parameters.spec.state.first % 5, 0);
+    assert(edited.parameters.spec.state.first > 30);
+    assert.equal(edited.parameters.spec.state.second, 50);
+    const end = await next.boundingBox();
+    assert(Math.hypot(b.x - end.x, b.y - end.y) < 0.25);
+    const range = page.getByRole("slider", {name: "(나) 최대각(°) 슬라이더"});
+    await range.press("Home");
+    await wait(260);
+    const final = await get();
+    assert.equal(final.parameters.spec.state.second, 15);
+    for (const i of [0, 2]) {
+      assert.equal(final.marks[i].length, origin.marks[i].length);
+      assert.equal(final.marks[i].x, origin.marks[i].x);
+      assert.equal(final.marks[i].y, origin.marks[i].y);
+    }
+    await shot("shared-swing-moved");
+  },
   async sharedObject({page, insert, get, wait, shot, json}) {
     const spin = (name) => page.getByRole("spinbutton", {name, exact: true});
     const press = async (key) => {

@@ -43,7 +43,19 @@ function rootScope(spec: ToolSpec, values: Call["args"]) {
   }
   return scope;
 }
-function instantiate(spec: ToolSpec, args: Call["args"], create?: PresetFactory): Panel {
+function sliderBounds(node: Node, fields: Form["fields"]) {
+  const bounds: Record<string, {min: number; max: number}> = {};
+  for (const [k, binding] of Object.entries(node.props ?? {})) {
+    if (!object(binding)) continue;
+    const ref = binding.$state ?? binding.$bindState;
+    if (typeof ref !== "string") continue;
+    const field = fields[ref.replace(/^\//, "")];
+    if (field?.slider && field.min !== undefined && field.max !== undefined)
+      bounds[k] = {min: field.min, max: field.max};
+  }
+  return bounds;
+}
+function instantiate({spec, fields}: Form, args: Call["args"], create?: PresetFactory): Panel {
   const scope = rootScope(spec, args);
   const root = spec.elements[spec.root];
   const columns = integer("열 개수", 1, 1, 3).read(bind(root.props?.columns ?? 1, scope));
@@ -112,7 +124,7 @@ function instantiate(spec: ToolSpec, args: Call["args"], create?: PresetFactory)
         jobs.push({call: {tool: node.type, args: {}, caption}, paint: () => panel});
       } else {
         const t = authorTool(node.type)!;
-        const {args, paint} = t.prepare(p);
+        const {args, paint} = t.prepare(p, sliderBounds(node, fields));
         jobs.push({call: {tool: t.id, args, caption}, paint: (others) => at(id, () => paint(others))});
       }
     });
@@ -149,7 +161,7 @@ export function buildTool(form: Form, id: string, create?: PresetFactory): Custo
     },
     prepare(input) {
       const args = readFields(fields, input);
-      return {args, paint: () => instantiate(spec, args, create)};
+      return {args, paint: () => instantiate(form, args, create)};
     },
   };
 }

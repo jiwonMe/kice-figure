@@ -5,7 +5,7 @@ import {assertFigureSchema} from "../../src/validate.js";
 import {cropElement, elementDraft, placeElement} from "../../src/workspace/layer-element.js";
 import {placeInFrame} from "../../src/workspace/layer-resize.js";
 import {canUngroup, editLayers} from "../../src/workspace/layer-selection.js";
-import {dial, ramp, lensPair, markets, starterTools} from "../../src/authoring/custom/examples.js";
+import {dial, ramp, lensPair, markets, swingPair, starterTools} from "../../src/authoring/custom/examples.js";
 import {linkedObject, isLinked, retune, detach} from "../../src/authoring/custom/object.js";
 
 const page = {width: 660, height: 353};
@@ -106,4 +106,22 @@ test("a single inspector edit updates both aligned charts and both lenses at the
     }
   const market = linkedObject(markets, center, page).mark;
   assert.equal(retune(market, {amount: 3.5}).mark.marks.length, 4);
+});
+test("the pivot of each pendulum and the neighbouring drawing stay fixed at every available angle", () => {
+  const {mark} = linkedObject(swingPair, center, page);
+  const [left, , right] = mark.marks;
+  assert(left.type === "pendulum" && right.type === "pendulum");
+  for (let first = 15; first <= 65; first++) {
+    const q = retune(mark, {first}).mark;
+    const [a, , b] = q.marks;
+    assert(a.type === "pendulum" && b.type === "pendulum");
+    assert.deepEqual(q.encode, mark.encode);
+    assert.equal(a.x, left.x);
+    assert.equal(a.y, left.y);
+    assert.equal(a.length, left.length);
+    assert.equal(a.length, b.length);
+    assert.equal(a.positions[0].angle, -first);
+    assert.equal(a.positions[2].angle, first);
+    assert.deepEqual(b, right);
+  }
 });

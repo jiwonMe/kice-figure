@@ -16,19 +16,25 @@ export type ToolInfo = {
   scenario?: Call["args"];
   match: RegExp;
 };
+/** Geometric extents for values driven by a slider. These are kept out
+ * of serialized calls, user-supplied arguments and assistant contracts. */
+export type SliderBounds = Readonly<Record<string, {min: number; max: number} | undefined>>;
 export type Tool = ToolInfo & {
   fields: Fields;
-  prepare: (input: unknown) => {args: Call["args"]; paint: (others: Call[]) => Panel};
+  prepare: (input: unknown, bounds?: SliderBounds) => {args: Call["args"]; paint: (others: Call[]) => Panel};
 };
 export function defineTool<F extends Fields>({
   fields,
   draw,
   ...info
-}: ToolInfo & {fields: F; draw: (input: Input<F>, peers: ReadonlyArray<Readonly<Input<F>>>) => Panel}): Tool {
+}: ToolInfo & {
+  fields: F;
+  draw: (input: Input<F>, peers: ReadonlyArray<Readonly<Input<F>>>, bounds: SliderBounds) => Panel;
+}): Tool {
   return {
     ...info,
     fields,
-    prepare(raw) {
+    prepare(raw, bounds = {}) {
       const args = readFields(fields, raw);
       // Peers have already been decoded by this exact tool. Share data, not marks.
       return {
@@ -37,6 +43,7 @@ export function defineTool<F extends Fields>({
           draw(
             args,
             others.filter((c) => c.tool === info.id).map((c) => c.args as Input<F>),
+            bounds,
           ),
       };
     },

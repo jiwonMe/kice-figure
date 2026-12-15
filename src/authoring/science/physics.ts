@@ -25,7 +25,7 @@ export const lens = defineTool({
     labels: flag("이름 표시", true),
   },
   scenario: {view: "rays"},
-  draw({profile, focal, distance: u, height, view, foci, labels}, peers) {
+  draw({profile, focal, distance: u, height, view, foci, labels}, peers, bounds) {
     const convex = profile === "convex",
       f = convex ? focal : -focal,
       full = view !== "setup",
@@ -54,7 +54,7 @@ export const lens = defineTool({
     );
     const focus = unit * focal,
       axis = left * unit + 30,
-      length = axis + right * unit + 32;
+      length = 30 + 393 + 32;
     const nh = reserve && !infinity ? Math.abs(v / u) : 0;
     const span = length - axis;
     const factor = Math.max(1, nh, raySpace ? Math.abs(span / (unit * f) - 1) : 1, raySpace ? span / (unit * u) : 1);
@@ -111,6 +111,16 @@ export const lens = defineTool({
     const limits = [-radius - (labels ? 32 : 4), radius + 4];
     if (reserve && projection?.image) limits.push(projection.image.tip.y + (v > 0 ? 1 : -1) * (labels ? 36 : 5));
     if (projection && raySpace) for (const q of projection.lines) limits.push(q.a.y, q.b.y);
+    if (!height && (bounds.distance || bounds.focal)) {
+      // With automatic sizing, h <= 61, rays extend at most 135 above
+      // or below the axis and a projected label needs 36 more. Reserve
+      // the same axis position even when switching lens or hiding labels.
+      const lo = bounds.distance?.min ?? u;
+      const hi = bounds.focal?.max ?? focal;
+      const below = lo > hi ? Math.min(135, (61 * hi) / (lo - hi)) : 135;
+      // One unit of clearance also absorbs rounding of six-decimal ray endpoints.
+      limits.push(lo < hi ? -172 : -136, Math.max(135, below + 36) + 1);
+    }
     m.y = Math.ceil(5 - Math.min(...limits));
     return {
       width: Math.ceil(length + 10),
@@ -157,14 +167,16 @@ export const pendulum = defineTool({
     heightLabel: optional(shortText("높이 차 표시", "*h*", 12)),
     arrow: flag("진행 방향 표시", false),
   },
-  draw({angle, at, letters, angleLabel, lengthLabel, heightLabel, arrow}) {
-    const L = angle < 26 ? 245 : 204;
+  draw({angle, at, letters, angleLabel, lengthLabel, heightLabel, arrow}, _peers, bounds) {
+    const spread = Math.min(83, Math.max(angle, bounds.angle?.max ?? angle));
+    const L = spread < 26 ? 245 : 204;
+    const extent = swingPoint(L, spread).x;
     const reach = swingPoint(L, angle).x;
     const shift = lengthLabel ? Math.max(47, lengthLabel.length * 6) : 38;
     const m: PendulumMark = {
       type: "pendulum",
       name: "단진자의 진동",
-      x: reach + shift,
+      x: extent + shift,
       y: 32,
       length: L,
       radius: 11,
@@ -210,7 +222,7 @@ export const pendulum = defineTool({
       }),
     };
     return {
-      width: Math.ceil(m.x + reach + (heightLabel ? Math.max(85, heightLabel.length * 10 + 60) : 40)),
+      width: Math.ceil(m.x + extent + (heightLabel ? Math.max(85, heightLabel.length * 10 + 60) : 40)),
       height: L + 73,
       marks: [m],
       checks: ["세 위치의 줄 길이 일치", "좌우 최대각 대칭"],

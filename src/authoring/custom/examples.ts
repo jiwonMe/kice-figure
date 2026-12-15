@@ -163,4 +163,56 @@ export const lensPair: ToolSpec = {
     },
   },
 };
-export const starterTools = [dial, ramp, markets, lensPair];
+export const swingPair: ToolSpec = {
+  version: 1,
+  title: "두 진자의 최대각 비교",
+  subject: "science",
+  description:
+    "줄 길이가 같은 두 진자입니다. 양쪽 추를 원호를 따라 끌면 최대각이 달라집니다. Shift를 누르면 5°씩 맞춥니다.",
+  root: "root",
+  state: {first: 30, second: 50, angleLabel: "value", at: "left", arrow: false},
+  elements: {
+    root: {type: "Figure", props: {columns: 2}, children: ["a", "b", "label", "position", "motion", "one", "two"]},
+    a: slider("first", "(가) 최대각(°)", 15, 65),
+    b: slider("second", "(나) 최대각(°)", 15, 65),
+    label: field("Select", "angleLabel", "최대각 표시", {options: {value: "각도", symbol: "θ", none: "없음"}}),
+    position: field("Select", "at", "추의 위치", {options: {left: "왼쪽 끝", center: "최저점", right: "오른쪽 끝"}}),
+    motion: field("Toggle", "arrow", "진행 방향 표시"),
+    one: {
+      type: "swing",
+      caption: "(가)",
+      props: {
+        angle: state("first"),
+        at: state("at"),
+        angleLabel: state("angleLabel"),
+        arrow: state("arrow"),
+        letters: ["A", "B", "C"],
+        heightLabel: "",
+      },
+    },
+    two: {
+      type: "swing",
+      caption: "(나)",
+      props: {
+        angle: state("second"),
+        at: state("at"),
+        angleLabel: state("angleLabel"),
+        arrow: state("arrow"),
+        letters: ["P", "Q", "R"],
+        heightLabel: "",
+      },
+    },
+  },
+};
+export const linkedPresets = {
+  numberDial: dial,
+  motionComparison: ramp,
+  marketComparison: markets,
+  lensComparison: lensPair,
+  swingComparison: swingPair,
+};
+export type LinkedPreset = keyof typeof linkedPresets;
+export function isLinkedPreset(id: string): id is LinkedPreset {
+  return Object.hasOwn(linkedPresets, id);
+}
+export const starterTools = Object.values(linkedPresets);

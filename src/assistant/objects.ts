@@ -1,5 +1,5 @@
 import {customTool} from "../authoring/custom/compile.js";
-import {dial, lensPair, markets, ramp} from "../authoring/custom/examples.js";
+import {dial, lensPair, markets, ramp, swingPair} from "../authoring/custom/examples.js";
 import {designRequest, readDesign, readValues, valuesRequest} from "../authoring/custom/generate.js";
 import {isLinked, linkedObject, redrawGroup, retune, type LinkedGroup} from "../authoring/custom/object.js";
 import {ensure, keys, object} from "../authoring/fields.js";
@@ -43,6 +43,12 @@ function readyMade(q: string) {
   }
   if (/장치와광선비교|렌즈비교/.test(q) && !/(?:초점거리|초점이|두렌즈|초점이다른)/.test(q)) return lensPair;
   if (/수요공급(?:의)?이동비교/.test(q) && !/(?:감소|각각|기울기|함수|\d)/.test(q)) return markets;
+  if (
+    /두(?:단)?진자(?:의)?(?:최대각|진폭|각도)?비교|(?:단)?진자두개.{0,12}비교/.test(q) &&
+    !/(?:높이|길이(?:가)?다른|질량|주기|속도|궤적|에너지|역학적|힘의|그래프)/.test(q) &&
+    [...q.matchAll(/(\d+(?:\.\d+)?)(?:도|°)/g)].every(([, a]) => +a >= 15 && +a <= 65 && Number.isInteger(+a))
+  )
+    return swingPair;
   if (/두물체의운동비교/.test(q) && !/(?:충돌|이동거리|위치|가속도|각각|\d)/.test(q)) return ramp;
 }
 function isValueChange(spec: ToolSpec, q: string) {

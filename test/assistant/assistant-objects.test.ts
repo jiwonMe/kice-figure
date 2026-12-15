@@ -4,7 +4,7 @@ import {objectTurn} from "../../src/assistant/objects.js";
 import {describe, DraftError, generateFigure, type Version} from "../../src/assistant/engine.js";
 import {validModelRequest, requestBody} from "../../src/assistant/protocol.js";
 import {applyResult, parseResult} from "../../src/assistant/patch.js";
-import {linkedObject, retune, isLinked} from "../../src/authoring/custom/object.js";
+import {linkedObject, retune, isLinked, type LinkedGroup} from "../../src/authoring/custom/object.js";
 import {dial, lensPair, markets} from "../../src/authoring/custom/examples.js";
 import {readDesign} from "../../src/authoring/custom/generate.js";
 import type {FigureMark, FigureSpec} from "../../src/types.js";
@@ -205,4 +205,39 @@ test("visual review sends a small field list and only accepts edits to those pro
   assert(isLinked(changed));
   assert.equal(changed.parameters.spec.state.target, 4);
   assert.strictEqual(mark.parameters.spec.state.target, 2);
+});
+test("a new lens comparison reserves the optical axis and the full slider travel on blank paper", () => {
+  const action = objectTurn({...base, task: "렌즈 장치와 광선 비교"})!;
+  assert.equal(action.request.mode, "values");
+  const doc = action.apply('{"values":{"distance":25}}')!.doc;
+  const group = doc.marks![0];
+  assert(isLinked(group));
+  const [device] = group.marks;
+  assert(device.type === "opticalBench");
+  for (const profile of ["convex", "concave"])
+    for (let distance = 15; distance <= 40; distance++) {
+      const q: LinkedGroup = retune(group, {profile, distance, labels: distance % 2 === 0}).mark;
+      assert.deepEqual(q.encode, group.encode);
+      const [a, , b] = q.marks;
+      assert(a.type === "opticalBench" && b.type === "opticalBench");
+      assert.equal(a.y, device.y);
+      assert.equal(b.y, device.y);
+      assert.equal(a.x, device.x);
+      const {height, width} = linkedObject(q.parameters.spec);
+      assert.equal(height + 26, doc.page!.height);
+      assert.equal(width + 26, doc.page!.width);
+    }
+});
+test("two pendulums share their length and can be authored with a short values response", () => {
+  const action = objectTurn({...base, task: "두 진자의 최대각 비교, 15°와 65°로 해줘"})!;
+  assert.equal(action.request.mode, "values");
+  const doc = action.apply('{"values":{"first":15,"second":65}}')!.doc;
+  const group = doc.marks![0];
+  assert(isLinked(group));
+  const [a, , b] = group.marks;
+  assert(a.type === "pendulum" && b.type === "pendulum");
+  assert.equal(a.length, b.length);
+  assert.equal(a.positions[0].angle, -15);
+  assert.equal(b.positions[0].angle, -65);
+  assert(!objectTurn({...base, task: "두 진자의 최대각 비교. 10°와 75°"}));
 });
