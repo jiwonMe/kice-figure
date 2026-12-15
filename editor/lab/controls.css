@@ -315,3 +315,30 @@
 .lab-inspector .props:has([data-lab-linked]) > button[aria-expanded='false'] svg {
   color: var(--lab-line);
 }
+.lab-panel-heading .lab-reset {
+  display: flex;
+  align-items: center;
+  flex: none;
+  border-radius: 6px;
+}
+.lab-panel-heading .lab-reset:is(:hover, :focus-within, :has([data-state=open])) {
+  background: #ffffff08;
+}
+.lab-panel-heading .lab-reset button:first-child { padding-inline: 5px 3px; }
+.lab-panel-heading .lab-reset button:last-child {
+  min-width: 22px;
+  padding: 0 3px;
+  color: var(--lab-sub);
+}
+.lab-panel-heading .lab-reset button:last-child svg { width: 13px; height: 13px; }
+.lab-reset-options.lab-menu [role=menuitem] { justify-content: space-between; gap: 18px; }
+.lab-reset-options.lab-menu [role=menuitem]:last-child { border-top: 1px solid #ffffff14; margin-top: 4px; }
+.lab-reset-options small { color: inherit; opacity: .76; font-size: 11px; }
+@media (max-width: 360px) {
+  .lab-conditions .lab-reset .lab-quiet span { display: none; }
+}
+@media (pointer: coarse) {
+  .lab-panel-heading .lab-reset button { min-height: 32px; }
+  .lab-panel-heading .lab-reset button:last-child { min-width: 28px; }
+  .lab-reset-options.lab-menu [role=menuitem] { min-height: 38px; }
+}

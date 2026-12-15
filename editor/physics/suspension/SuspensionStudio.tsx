@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Popover } from 'radix-ui'
 import {
   CarFront, Check, ChevronDown, Download, Eye, FileImage, FileSpreadsheet, FileType, Frame, Info,
@@ -7,7 +7,7 @@ import {
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../../components/ui/dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../components/ui/dropdown-menu'
 import type { CommitResult } from '../../canvas/useDropPreview'
-import { duration, suspensionOf } from '../../../src/physics/suspension/types'
+import { duration } from '../../../src/physics/suspension/types'
 import { roadOutputs, type RoadDraft as Lab, type RoadLayout } from '../../../src/integrated/road'
 import { experiment, fixed, type Experiment } from '../../../src/physics/suspension/model'
 import { Conditions } from './Conditions'
@@ -96,10 +96,6 @@ export default function SuspensionStudio({session, apply, close}: {
   const saved = session.drafts?.road
   const [page] = useState(() => saved?.page ?? propertyPage())
   const {m, change, history, undo, redo, canUndo, canRedo} = useLabDraft(saved?.state ?? session.initial, saved?.history)
-  const reset = useCallback(() => {
-    const {road, speed, heightMm, lengthM, gapM, compare, reference} = session.initial
-    change({...suspensionOf(session.initial), road, speed, heightMm, lengthM, gapM, compare, reference})
-  }, [change, session.initial])
   const result = useMemo(() => experiment(m), [m])
   const player = usePlayback(saved?.state.time ?? session.initial.time)
   const [full, expand] = useState(false)
@@ -222,7 +218,7 @@ export default function SuspensionStudio({session, apply, close}: {
             <Transport player={player} m={m} result={result.current} />
           </div>
           {!conditions && modeTabs}
-          <Conditions m={m} page={page} initial={session.initial} change={change} reset={reset} tabs={modeTabs} />
+          <Conditions m={m} page={page} initial={session.initial} change={change} tabs={modeTabs} />
           <div className="lab-results">
             <Summary m={m} result={result} seekPeak={() => player.seek(result.current.peakTime)} />
             <ResponseCharts m={m} result={result} player={player} switchView={view => change({view})} />

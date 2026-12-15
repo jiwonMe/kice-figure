@@ -22,6 +22,46 @@ async function download(page, name) {
 const start = page => button(page.locator(".start-drawing"), "통합과학 실험실").click();
 
 export default {
+  async labReset({page, wait, shot}) {
+    await start(page);
+    const dialog = lab(page);
+    const go = (name) => button(dialog, name).click();
+    const turns = field(dialog, "코일 감은 수");
+    const select = (name) => menu(page, "초기화 범위 선택", name);
+    await go("기준 저장");
+    await enter(page, "코일 감은 수", 260);
+    await go("지점 기록");
+    await menu(page, "도판 구성", "그래프 · 표");
+    await go("초기화 범위 선택");
+    const popover = page.getByRole("menu", {name: "초기화 범위"});
+    await popover.waitFor();
+    await wait();
+    await shot("lab-reset-options");
+    await popover.getByRole("menuitem", {name: "측정 기록만"}).click();
+    assert.equal(+await turns.inputValue(), 260);
+    await go("초기화 범위 선택");
+    assert(await popover.getByRole("menuitem", {name: "측정 기록만"}).isDisabled());
+    await page.keyboard.press("Escape");
+    await popover.waitFor({state: "hidden"});
+    await go("실험 실행 취소");
+    await select("장치와 변수만");
+    assert.equal(+await turns.inputValue(), 150);
+    assert(await button(dialog, "기준 갱신").isVisible());
+    await go("실험 실행 취소");
+    await button(dialog, "초기화 범위 선택").press("Enter");
+    await popover.waitFor();
+    await page.keyboard.press("End");
+    await popover.getByRole("menuitem", {name: "전체 설정 초기화"}).and(page.locator(":focus")).waitFor();
+    await page.keyboard.press("Enter");
+    await popover.waitFor({state: "hidden"});
+    assert.equal(+await turns.inputValue(), 150);
+    assert.match(await button(dialog, "변경한 실험").innerText(), /0/);
+    await go("실험 실행 취소");
+    assert.equal(+await turns.inputValue(), 260);
+    assert.match(await button(dialog, "도판 구성").innerText(), /그래프 · 표/);
+    await go("초기화 범위 선택");
+    assert(await popover.getByRole("menuitem", {name: "측정 기록만"}).isEnabled());
+  },
   async labAutosave({page, wait, json}) {
     const dialog = lab(page);
     const go = (name) => button(dialog, name).click();

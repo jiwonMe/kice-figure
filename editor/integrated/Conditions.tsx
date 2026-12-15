@@ -89,6 +89,33 @@ export const Conditions = memo(function Conditions({
       page={page}
       description="실험 조건과 비교 기준을 기본 상태로 복원"
       reset={() => change({ settings: initialSettings(id), baseline: undefined })}
+      options={[
+        {
+          name: '장치와 변수만',
+          detail: '비교 기준과 기록 유지',
+          disabled: !changed.length,
+          apply: () => change({ settings: initialSettings(id) }),
+        },
+        {
+          name: '비교 기준만',
+          detail: '기준선 숨기고 비교 해제',
+          disabled: !baseline,
+          apply: () => change({ baseline: undefined }),
+        },
+        {
+          name: '측정 기록만',
+          detail: '자동 측정표로 복원',
+          disabled: !lab.readings?.length,
+          apply: () => change({ readings: undefined }),
+        },
+        {
+          name: '전체 설정 초기화',
+          detail: '기록과 도판 구성 포함',
+          disabled: !changed.length && !baseline && !lab.readings?.length && lab.output === 'all',
+          apply: () =>
+            change({ settings: initialSettings(id), baseline: undefined, readings: undefined, output: 'all' }),
+        },
+      ]}
     >
       <Section
         name="장치와 변수"

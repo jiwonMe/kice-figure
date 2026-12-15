@@ -27,8 +27,9 @@ import {
   vehicleName,
   suspensionOf,
   type Road,
-  type SuspensionLabMark as Lab,
 } from '../../../src/physics/suspension/types'
+import type { RoadDraft as Lab } from '../../../src/integrated/road'
+import { sameInput } from '../../lab/useLabDraft'
 import { fieldLabel, fields, type Parameter } from './measurements'
 
 type Change = (patch: Partial<Lab>, merge?: string) => void
@@ -83,11 +84,22 @@ function RoadChoice({ m, change }: { m: Lab; change: Change }) {
 
 const carFields = ['mass', 'stiffness', 'dampingRatio'] as const
 
-type Props = { m: Lab; page: PropertyPage; initial: Lab; change: Change; reset: () => void; tabs: ReactNode }
-export const Conditions = memo(function Conditions({ m, initial, page, change, reset, tabs }: Props) {
+type Props = { m: Lab; page: PropertyPage; initial: Lab; change: Change; tabs: ReactNode }
+export const Conditions = memo(function Conditions({ m, initial, page, change, tabs }: Props) {
   const vehicle = vehicleName(m)
   const reference = vehicleName(m.reference)
   const same = carFields.every((field) => m[field] === m.reference[field])
+  const { road, speed, heightMm, lengthM, gapM, compare, view, layout, output } = initial
+  const route = { road, speed, heightMm, lengthM, gapM }
+  const car = suspensionOf(initial)
+  const comparison = { compare, reference: initial.reference }
+  const inputs = { ...car, ...route, ...comparison }
+  const option = (name: string, detail: string, patch: Partial<Lab>) => ({
+    name,
+    detail,
+    disabled: (Object.keys(patch) as (keyof Lab)[]).every((key) => sameInput(m[key], patch[key])),
+    apply: () => change(patch),
+  })
   const driving: Parameter[] = ['speed']
   if (m.road !== 'flat') driving.push('heightMm', 'lengthM')
   if (m.road === 'double') driving.push('gapM')
@@ -131,8 +143,14 @@ export const Conditions = memo(function Conditions({ m, initial, page, change, r
       className="lab-conditions"
       page={page}
       tabs={tabs}
-      reset={reset}
-      description="처음 열었을 때의 조건으로 복원"
+      reset={() => change(inputs)}
+      description="차량과 주행 조건, 비교 기준을 원래대로 복원"
+      options={[
+        option('차량 설정만', vehicleName(initial), car),
+        option('주행 조건만', roads[road] + ' · ' + speed + ' km/h', route),
+        option('비교 기준만', compare ? vehicleName(initial.reference) : '비교 해제', comparison),
+        option('전체 설정 초기화', '그래프와 도판 구성 포함', { ...inputs, view, layout, output }),
+      ]}
     >
       <Section name="차량 설정" icon={CarFront} summary={vehicle} keepMounted>
         <div

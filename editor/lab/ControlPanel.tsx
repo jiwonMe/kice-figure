@@ -1,19 +1,27 @@
-import type { ReactNode, KeyboardEvent } from 'react'
-import { RotateCcw, SlidersHorizontal } from 'lucide-react'
+import { useState, type ReactNode, type KeyboardEvent } from 'react'
+import { ChevronDown, RotateCcw, SlidersHorizontal } from 'lucide-react'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '../components/ui/dropdown-menu'
 import { PropertyPanel, PropertyTools } from '../properties/PropertyNavigation'
 import type { PropertyPage } from '../panel-memory'
 import './controls.css'
 
 type Props = {
   className: string
-  page?: PropertyPage
+  page: PropertyPage
   reset: () => void
+  options: { name: string; detail: string; disabled: boolean; apply: () => void }[]
   description: string
   tabs?: ReactNode
   children: ReactNode
 }
 
-export function ControlPanel({ className, page, reset, description, tabs, children }: Props) {
+export function ControlPanel({ className, page, reset, options, description, tabs, children }: Props) {
+  const [open, setOpen] = useState(false)
   return (
     <PropertyPanel lab page={page} className={className}>
       <div className="lab-panel-heading">
@@ -23,10 +31,43 @@ export function ControlPanel({ className, page, reset, description, tabs, childr
           실험 조건
         </h3>
         <PropertyTools />
-        <button className="lab-quiet" aria-label="실험 조건 초기화" data-ui-hint={description} onClick={reset}>
-          <RotateCcw />
-          초기화
-        </button>
+        <div
+          className="lab-reset"
+          onContextMenu={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            setOpen(true)
+          }}
+        >
+          <button
+            className="lab-quiet"
+            aria-label="실험 조건 초기화"
+            data-ui-hint={description + ' · 우클릭으로 초기화 범위 선택'}
+            onClick={reset}
+          >
+            <RotateCcw />
+            <span>초기화</span>
+          </button>
+          <DropdownMenu open={open} onOpenChange={setOpen}>
+            <DropdownMenuTrigger aria-label="초기화 범위 선택" data-ui-hint="">
+              <ChevronDown />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="lab-menu lab-reset-options" aria-label="초기화 범위">
+              {options.map(({ name, detail, disabled, apply }) => (
+                <DropdownMenuItem
+                  key={name}
+                  aria-label={name}
+                  aria-description={detail}
+                  disabled={disabled}
+                  onSelect={apply}
+                >
+                  {name}
+                  <small>{detail}</small>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
       <div className="scroll">{children}</div>
     </PropertyPanel>

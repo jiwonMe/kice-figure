@@ -114,6 +114,20 @@ export default {
     await dialog.getByRole("slider", {name: "차체 전달률 탐색"}).waitFor();
     await go("실험 실행 취소");
     assert.equal(await value("감쇠비"), 0.205);
+    await button(dialog, "실험 조건 초기화").click({button: "right"});
+    await page.getByRole("menuitem", {name: "차량 설정만"}).click();
+    assert.equal(await value("감쇠비"), 0.25);
+    assert(await field(dialog, "방지턱 사이 간격").isVisible());
+    await go("실험 실행 취소");
+    await choose(page, "초기화 범위 선택", "주행 조건만");
+    assert.equal(await field(dialog, "방지턱 사이 간격").count(), 0);
+    assert.equal(await value("감쇠비"), 0.205);
+    await choose(page, "초기화 범위 선택", "전체 설정 초기화");
+    assert.equal(await value("감쇠비"), 0.25);
+    assert.match(await button(dialog, "도판 구성").innerText(), /그림 · 그래프 · 표/);
+    await go("실험 실행 취소");
+    assert.equal(await value("감쇠비"), 0.205);
+    assert.match(await button(dialog, "도판 구성").innerText(), /그래프만/);
   },
   async suspensionLab({page, shot, json, wait, pick, drag}) {
     await button(page.locator(".start-drawing"), "노면 응답 실험실").click();
@@ -316,6 +330,21 @@ export default {
     assert.equal(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
     await button(dialog, "실험으로 돌아가기").tap();
     await set(dialog, "감쇠비", 1);
+    await page.setViewportSize({width: 320, height: 740});
+    const heading = dialog.locator(".lab-panel-heading");
+    assert(await heading.evaluate((node) => node.scrollWidth <= node.clientWidth + 1));
+    await button(dialog, "초기화 범위 선택").tap();
+    const reset = page.getByRole("menu", {name: "초기화 범위"});
+    await reset.waitFor();
+    await wait();
+    const box = await reset.boundingBox();
+    assert(box.x >= 0 && box.x + box.width <= 320);
+    await shot("lab-reset-phone");
+    await reset.getByRole("menuitem", {name: "차량 설정만"}).tap();
+    assert.equal(+await field(dialog, "감쇠비").inputValue(), 0.25);
+    await page.setViewportSize({width: 390, height: 844});
+    await button(dialog, "실험 실행 취소").tap();
+    assert.equal(+await field(dialog, "감쇠비").inputValue(), 1);
     await button(dialog, "응답 분석").tap();
     await button(dialog, "최대 가속도 시점").tap();
     await wait();
