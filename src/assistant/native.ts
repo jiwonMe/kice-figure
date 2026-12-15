@@ -1,3 +1,4 @@
+import {hyperwar} from "./territories.js";
 import {scienceFormats} from "../science-formats.js";
 
 /** This is the same registry used to construct native, directly manipulable
@@ -87,6 +88,7 @@ export const presets = {
   fraction: "분수",
   coordinateGrid: "경위도 좌표망. 해안선 없는 위경도 격자와 지점. worldMap.coordinateGrid를 사용",
   worldMap: "세계 지도",
+  finnoKoreanMap: "환핀대전 가상 지도. worldMap의 pins[0] 핀란드 제국, pins[1] 한국 제국, landFill과 zones 두 구역.",
   koreaMap: "한국 지도",
   lineChart: "자료 기반 꺾은선 그래프",
   scatter: "좌표 산점도",
@@ -271,6 +273,7 @@ const templateTerms: [keyof typeof presets, RegExp][] = [
   ["magneticMoments", /자기모멘트/],
   ["pulleyExperiment", /도르래실험/],
   ["coordinateGrid", /경위도좌표망|좌표망|위경도격자|경위도격자/],
+  ["finnoKoreanMap", hyperwar],
   ["worldMap", /세계지도|세계전도|한반도/],
   ["koreaMap", /경부고속|영동고속|고속국도|한국지도|우리나라지도|한반도지도|남한지도|행정구역|시군구|시군지도|(?:수도|충청|영남|호남|강원)권지도/],
 ];

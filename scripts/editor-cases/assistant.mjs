@@ -95,6 +95,42 @@ async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
   await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
 }
 export default {
+  async aiHyperwar({page, shot, json}) {
+    const log = await service(page, (i, r) => {
+      if (i)
+        return {
+          patch: [replace("/marks/0/pins/0/label", "(가)")],
+          summary: "핀란드 대신 (가)로 표시했습니다.",
+          done: true,
+        };
+      const row = r.words.split("\n").find((line) => line.startsWith("환핀대전 → "));
+      return row ? JSON.parse(row.split(" → ")[1]) : done;
+    });
+    await start(page);
+    await configure(page, {reviews: 0, examples: 0});
+    await type(page, "환핀대전 유머 이미지를 평가원 양식으로 그려 줘");
+    await received(page);
+    assert(log[0].words.includes("fiction-finno-korean"));
+    assert(log[0].payload.messages[0].content.includes("fictional date"));
+    await page.getByText("가상 지도 · 환핀대전", {exact: true}).waitFor();
+    await shot("ai-finno-korean");
+    await button(page, "적용");
+    await type(page, "핀란드 제국만 (가)로 바꿔 줘");
+    await received(page);
+    assert.equal(log.length, 2);
+    assert(!log[1].words.includes("환핀대전 → "));
+    assert(log[1].words.includes("/marks/0/pins/0/label"));
+    await button(page, "적용");
+    await button(page, "도판 AI 닫기");
+    const {marks} = await json();
+    assert.equal(marks[0].type, "worldMap");
+    assert.deepEqual(
+      marks[0].pins.map((p) => p.label),
+      ["(가)", "한국 제국"],
+    );
+    assert.equal(marks[0].zones.length, 2);
+    assert.match(marks[2].encode.update.text.value, /가상 설정/);
+  },
   async aiDivisionBorder({page, wait, shot, json}) {
     const loaded = [];
     page.on("request", (r) => {

@@ -19,7 +19,7 @@ export const sections: [string, Kind[]][] = [
   ['화학', ['phaseBoundary', 'vaporPressure', 'waterDensity', 'waterMolecule', 'waterNetwork', 'reactionPath', 'molecule', 'electronShell', 'orbitalBoxes', 'pointCloud', 'energyLevels', 'spectrum', 'vesselSystem', 'beakers', 'calorimeter', 'glassware', 'manometer', 'crystalCell', 'latticeNetwork', 'particleScene']],
   ['생명과학', ['pedigree', 'nerveDiagram', 'chromosomeSet', 'divisionTree', 'readingStrip', 'locusTrack', 'sarcomere', 'cladogram']],
   ['지구과학', ['isolineMap', 'flatProfile', 'terrainProfile', 'profileLevels', 'seismicStations', 'seismicMap', 'seismicPair', 'seismicCandidates', 'seismicSection', 'pressureMap', 'sedimentSurface', 'dishPair', 'crackSample', 'rippleSample', 'sedimentBlock', 'strata', 'windField', 'oceanWave', 'orbitSystem', 'periodChart', 'tetrahedralNet', 'naturalSymbols']],
-  ['지도', ['worldMap', 'koreaMap', 'capitalDistrict', 'elevationProfile', 'sectionLegend', 'fieldTripSheet', 'capitalComparison', 'windMap', 'gridMap', 'emptyGridMap', 'terrainMap', 'emptyField', 'studyAreas', 'coordinateGrid', 'mapLegend']],
+  ['지도', ['worldMap', 'koreaMap', 'finnoKoreanMap', 'capitalDistrict', 'elevationProfile', 'sectionLegend', 'fieldTripSheet', 'capitalComparison', 'windMap', 'gridMap', 'emptyGridMap', 'terrainMap', 'emptyField', 'studyAreas', 'coordinateGrid', 'mapLegend']],
 ]
 
 export const hasPreview = (kind:Kind) => kind !== 'mathBlank' && kind !== 'bitmapPlate' && kind !== 'image' && kind !== 'text' && kind !== 'circuit' && kind !== 'fraction'

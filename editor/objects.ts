@@ -6,6 +6,7 @@ import {isMathAsset,placeMathAsset,type MathAsset} from '../src/math/library'
 import {isMathPreset,mathMark,mathPresets,type MathPreset} from '../src/math/presets'
 import {switchGrid} from '../src/maps/coordinate-grid'
 import {fieldTripSheet} from '../src/maps/sheets/preset'
+import {finnoKoreanMap} from '../src/maps/finno-korean'
 import {capitalDistrict,capitalComparison,commuterPlot} from '../src/maps/capital-comparison'
 import {windMap} from '../src/maps/wind/preset'
 import {makeRouteStrip} from '../src/diagrams/route-strip/presets'
@@ -76,6 +77,7 @@ export type ObjectKind =
   | Exclude<ScienceKind, 'bitmapPlate'>
   | PrimitiveTool
   | 'worldMap'
+  | 'finnoKoreanMap'
   | 'coordinateGrid'
   | 'koreaMap'
   | 'table'
@@ -593,6 +595,7 @@ export function createObject(
         families:[{parents:['p1','p2'],children:['p3','p4','p5']}],
         legend:{x:size(215),y:size(20),rowHeight:size(32)}
       }
+    case 'finnoKoreanMap': return finnoKoreanMap(cx, cy, unit)
     case 'coordinateGrid':
     case 'worldMap': {
       const box = frame(440, 222)

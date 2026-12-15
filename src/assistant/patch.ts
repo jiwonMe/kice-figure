@@ -400,7 +400,7 @@ function* draft(
     if (!isEmpty(doc) || scope.selected?.length) throw Error("기존 도판에서는 전체 교체 대신 patch로 수정하세요.");
     if (base) {
       const sample = refs.get(base);
-      if (!sample) throw Error("참고 목록에 있는 편집 가능한 기출 ID를 사용하세요.");
+      if (!sample) throw Error("참고 목록에 있는 편집 가능한 도판 ID를 사용하세요.");
       next = structuredClone(sample);
     } else {
       const f = structuredClone(reply.figure);

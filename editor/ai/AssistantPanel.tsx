@@ -1,3 +1,4 @@
+import { hyperwarId } from '../../src/assistant/territories'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useIllustrations } from '../illustration/IllustrationProvider'
 import { ImageUp, Triangle, Sigma, MoveUpRight } from 'lucide-react'
@@ -428,7 +429,9 @@ function Result({ ai, job, fold }: { ai: Assistant; job: Run; fold: () => void }
               변경안 {ai.index + 1} 크게 보기
             </button>
             <p>{selected.summary || '도판을 수정했습니다.'}</p>
-            {selected.base && <small>바탕 기출 · {selected.base}</small>}
+            {selected.base && (
+              <small>{selected.base === hyperwarId ? '가상 지도 · 환핀대전' : '바탕 기출 · ' + selected.base}</small>
+            )}
             {!!selected.changes.length && (
               <details>
                 <summary>

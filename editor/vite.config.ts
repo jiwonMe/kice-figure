@@ -43,7 +43,7 @@ function library(): Plugin {
     }
   })
   if ([...names].some((id) => !files.has(id + '.json'))) throw Error('Unindexed figure in examples/reference')
-  for (const name of ['coast', 'cart']) {
+  for (const name of ['coast', 'cart', 'finno-korean']) {
     files.set(name + '.figure.json', resolve(repo, 'examples/illustrations', name + '.figure.json'))
   }
   const thumbs = illustrationPreviews(repo)

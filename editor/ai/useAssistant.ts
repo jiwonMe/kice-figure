@@ -1,6 +1,8 @@
 import { metric } from '../workspace/analytics'
 import { aiMedium, usageGroup, type Dimensions } from '../../src/workspace/product-events'
-import { parseResult, applyResolvedResult, type EditScope } from '../../src/assistant/patch'
+import { finnoKoreanSource } from '../../src/maps/finno-korean'
+import { hyperwarId, isHyperwar } from '../../src/assistant/territories'
+import { parseResult, applyResolvedResult, isEmpty, type EditScope } from '../../src/assistant/patch'
 import { useImageSearch } from './useImageSearch'
 import { useImageInputs, type Attachment } from './useImageInputs'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -310,6 +312,7 @@ export function useAssistant({
           : relevant(rows, task === imageTask ? '' : task, input, amount, pins, excluded, lookup)
       patch({ items: examples, queries: lookup.queries, lookupIssue: lookup.problem })
       const refs = await prepareExamples(examples, signal, sendOriginal ? reference : undefined)
+      if (!scoped.length && isEmpty(input) && isHyperwar(task)) refs.editable.set(hyperwarId, finnoKoreanSource())
       signal.throwIfAborted()
       stageOfFailure = 'snapshot'
       patch({ step: 'snapshot', missing: refs.missing.length })

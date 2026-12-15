@@ -1,3 +1,4 @@
+import {isHyperwar} from "./territories.js";
 import {zoneRequest} from "./zone-context.js";
 import {domesticLine, roadRequest} from "./road-context.js";
 import {coordinateGrid} from "../maps/coordinate-grid.js";
@@ -76,6 +77,7 @@ export function worldIntent(text: string) {
 /** Add retrieval terms only to the local search, never to the user message. */
 export function mapSearchQuery(text: string) {
   const q = text.replace(/\s/g, "");
+  if (isHyperwar(text)) return text + " 세계사 역사 지도 유라시아 지배 영역 해안선 음영 세력 범위";
   if (zoneRequest(q.toLowerCase())) return text + " 지도 자유 영역 음영";
   if (coordinateRequest.test(q)) return text + " 경위도 좌표망 위선 경선 위치점도";
   if (

@@ -123,6 +123,7 @@ export const items: Record<Kind, [string, LucideIcon, string]> = {
   })) as Record<MathPreset,[string,LucideIcon,string]>,
   coordinateGrid: ['경위도 좌표망', Grid2x2, '좌표 위도 경도 위경도 격자 위선 경선 지점 지도 coordinateGrid'],
   worldMap: ['세계지도', Globe2, '지도 국가 지리 항로 대권 경유지 도로 철도 노선 worldMap'],
+  finnoKoreanMap: ['환핀대전 세력도', Globe2, '대체 역사 가상 지도 유라시아 제국 세계사 밈 패러디 자유 영역 세력권 국경 핀란드 한국 finnoKoreanMap'],
   mapLegend: ['지도 범례', ListTree, '기호 색상 채움 음영 무늬 범례 설명 상자 mapLegend'],
   fieldTripSheet: ['답사 계획서', Table2, '지역별 자료표 지도와 표 탐방 학습지 일정표 한국지리 충청 현장 답사 활동 계획 방문 지역 답란'],
   capitalComparison: ['수도권 비교 산점도', ChartScatter, '통근 통학 인구 유입 유출 한국지리 지도와 그래프 비교 서울 확대도 수도권 산포도'],

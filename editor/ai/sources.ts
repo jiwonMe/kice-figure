@@ -1,3 +1,4 @@
+import { hyperwarGuide, hyperwarId } from '../../src/assistant/territories'
 import { availableTerrain, terrainFactory } from '../../src/assistant/terrain'
 import { createConstruction, relatedConstruction } from '../../src/assistant/constructions'
 import { mapSearchQuery } from '../../src/assistant/world-context'
@@ -77,6 +78,7 @@ export function guidance(
   bases?: Map<string, Document>,
 ) {
   const existing = !!doc.marks?.length
+  if (!existing && !scope.selected?.length && stage !== 'review' && bases?.has(hyperwarId)) return hyperwarGuide()
   const edit = stage === 'review' || !!scope.selected?.length || (existing && directEdit(task))
   const create = factory(size, bases)
   const terrain = edit ? [] : availableTerrain(task, bases)

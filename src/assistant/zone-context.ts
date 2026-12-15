@@ -1,3 +1,4 @@
+import {territoryRequest} from "./territories.js";
 import type {MapObject} from "../maps/map-places.js";
 import {maxWaypoints, type MapZone, type RouteWaypoint} from "../maps/world-types.js";
 
@@ -7,6 +8,7 @@ const area =
   /빙하분포|빙상분포|자유영역|영역지도|영역경계|국경과무관|해안.{0,9}(?:음영|영역|빗금|채우|칠하|분포)|(?:음영|빗금|영역).{0,9}해안|지배(?:한|했던|하던)?(?:영역|지역|범위|권)|세력(?:범위|권|판도)|분포(?:범위|지역|영역)|세력확장|역사영역|식민지|영토|번짐|문화권|세력도|판도|역사지도/;
 export function zoneRequest(q: string) {
   return (
+    territoryRequest(q) ||
     /세력범위|지배영역|영역지도|해안음영|해안빗금/.test(q) ||
     (geography.test(q) &&
       (area.test(q) || /자유곡선|불규칙.{0,6}(?:영역|지대)|육지만채우|폴리곤|다각형|zones\b/.test(q)))
