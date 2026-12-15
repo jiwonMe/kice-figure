@@ -2,7 +2,7 @@ import type {Mark} from "vega";
 import type {MapBoundaryStyle, WorldMapMark} from "../world-types.js";
 
 export type BoundaryInk = Required<Omit<MapBoundaryStyle, "casing">> & Pick<MapBoundaryStyle, "casing">;
-export type LineLayer = "borders" | "coast" | "divisions";
+export type LineLayer = "borders" | "coast" | "divisions" | "frame";
 export function boundaryInk(
   style: MapBoundaryStyle | undefined,
   stroke: string,
@@ -23,6 +23,10 @@ export function boundaryInk(
 
 export function worldInk(m: WorldMapMark, layer: LineLayer, override?: MapBoundaryStyle) {
   const ink = m.stroke ?? "#111111";
+  if (layer === "frame") {
+    const sphere = m.projection && ["orthographic", "azimuthal", "naturalEarth", "equalEarth"].includes(m.projection);
+    return boundaryInk(m.frameStyle, ink, sphere ? (m.strokeWidth ?? 0.65) : 1);
+  }
   if (layer === "divisions") return boundaryInk(m.divisions, m.stroke ?? "#1a1a1a", 0.55);
   if (layer === "coast") return boundaryInk(m.coastStyle, ink, m.strokeWidth ?? 0.65);
   return boundaryInk(override ? {...m.borderStyle, ...override} : m.borderStyle, ink, m.strokeWidth ?? 0.65, [2, 1.5]);
@@ -55,6 +59,16 @@ export function boundaryMarks(d: string, style: BoundaryInk): Mark[] {
   if (casing?.width) marks.push(line(casing.stroke, strokeWidth + 2 * casing.width, casing.solid));
   marks.push(line(stroke, strokeWidth));
   return marks;
+}
+
+/** The paper clips outside its bounds. Move the centre line half the full
+ * stroke inwards so that a one-unit frame really prints one unit wide. */
+export function boundaryFrame(m: WorldMapMark, sphere?: string | null) {
+  if (m.frame === false || sphere === null) return [];
+  const ink = worldInk(m, "frame");
+  if (sphere) return boundaryMarks(sphere, ink);
+  const inset = Math.min(m.width * 0.5, m.height * 0.5, ink.strokeWidth / 2 + (ink.casing?.width ?? 0));
+  return boundaryMarks(`M${inset},${inset}H${m.width - inset}V${m.height - inset}H${inset}Z`, ink);
 }
 
 export function scaleBoundary(style: MapBoundaryStyle, px: (n: number) => number) {

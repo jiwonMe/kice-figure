@@ -147,7 +147,7 @@ export function BoundarySurface({ s, m, u }: { s: Studio; m: WorldMapMark; u: nu
           </g>
         )
       })}
-      {anchor && <LineGizmo s={s} at={anchor} u={u} />}
+      <LineGizmo s={s} at={anchor} u={u} />
     </g>
   )
 }

@@ -2,7 +2,7 @@ import {geoPath, type GeoStream, type GeoStreamWrapper} from "d3-geo";
 
 // Simplify after projection and clipping, never in degrees: an enlarged inlet
 // must regain its vertices. Preserve short rings (islands) and line endpoints.
-export function mapPath(projection: GeoStreamWrapper, tolerance = 0.08, minArea = 0) {
+export function mapPath(projection: GeoStreamWrapper, tolerance = 0.08, minArea = 0, closedCoasts = false) {
   if (!tolerance && !minArea) return geoPath(projection).digits(3);
   const limit = tolerance * tolerance;
   return geoPath({
@@ -15,7 +15,11 @@ export function mapPath(projection: GeoStreamWrapper, tolerance = 0.08, minArea 
       }
       function flush() {
         const last = xs.length - 1;
-        if (polygon && minArea) {
+        // A separately styled shore is a mesh of polylines. Apply the
+        // polygon island threshold to complete coast rings only. An open
+        // piece may be the mainland clipped by the edge of the map.
+        const ring = polygon || (closedCoasts && last > 1 && xs[0] === xs[last] && ys[0] === ys[last]);
+        if (ring && minArea) {
           let twiceArea = 0;
           for (let i = 0, j = last; i <= last; j = i++) twiceArea += xs[j] * ys[i] - xs[i] * ys[j];
           if (Math.abs(twiceArea) < 2 * minArea) return;
@@ -39,7 +43,7 @@ export function mapPath(projection: GeoStreamWrapper, tolerance = 0.08, minArea 
           const vx = xs[end] - xs[start],
             vy = ys[end] - ys[start];
           const norm = vx * vx + vy * vy;
-          let far = polygon && start === 0 && end === last ? -1 : limit;
+          let far = ring && start === 0 && end === last ? -1 : limit;
           let split = -1;
           for (let i = start + 1; i < end; i++) {
             const dx = xs[i] - xs[start],

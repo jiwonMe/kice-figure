@@ -163,15 +163,17 @@ export function BoundaryPanel({ s, m }: Props) {
     ink = b.ink!
   const selected = !!b.edges.length
   const name =
-    layer === 'coast'
-      ? '해안선'
-      : layer === 'divisions'
-        ? m.divisions?.scheme
-          ? '권역 경계'
-          : '주·도 경계'
-        : selected
-          ? '선택 국경선'
-          : '국경선'
+    layer === 'frame'
+      ? '도곽'
+      : layer === 'coast'
+        ? '해안선'
+        : layer === 'divisions'
+          ? m.divisions?.scheme
+            ? '권역 경계'
+            : '주·도 경계'
+          : selected
+            ? '선택 국경선'
+            : '국경선'
   const d = m.divisions
   const mixed =
     selected &&
@@ -201,9 +203,19 @@ export function BoundaryPanel({ s, m }: Props) {
         <button aria-pressed={layer === 'coast'} onClick={() => b.select('coast')}>
           해안선
         </button>
+        <button aria-pressed={layer === 'frame'} onClick={() => b.select('frame')}>
+          도곽
+        </button>
       </div>
       {layer === 'borders' ? (
         <PickEdges m={m} s={s} />
+      ) : layer === 'frame' ? (
+        <>
+          <Toggle checked={m.frame !== false} change={(v) => s.change({ ...m, frame: v })}>
+            도곽 표시
+          </Toggle>
+          <p>지도를 둘러싼 테두리입니다. 원형 또는 타원형 지도에서는 지도의 외곽선을 따라갑니다.</p>
+        </>
       ) : layer === 'divisions' && d ? (
         <div className="ms-segments" role="group" aria-label="주·도 경계 표시">
           {(

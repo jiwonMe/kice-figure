@@ -268,6 +268,8 @@ export interface WorldMapMark {
   rivers?: MapWater;
   lakes?: MapWater;
   frame?: boolean;
+  /** An explicit rectangular frame is inset to print its entire stroke. */
+  frameStyle?: MapBoundaryStyle;
   /** Projected line simplification tolerance in paper units. */
   detail?: number;
   islandMinArea?: number;

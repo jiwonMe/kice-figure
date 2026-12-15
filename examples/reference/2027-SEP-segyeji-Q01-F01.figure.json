@@ -1,0 +1,299 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 740, "height": 452},
+  "description": "2027-SEP-segyeji-Q01-F01 · 행정구역·국가 식별도 · 5개 지도는 위경도 눈금과 해안선을 기준으로 도곽을 맞추고 현재 국경 자료로 근사했다. 원본 왼쪽에서 잘린 ①, ④ 표기는 제외했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8.635,
+      "y": 6.695,
+      "width": 203.56,
+      "height": 198.55,
+      "projection": "mercator",
+      "centralMeridian": -100,
+      "scale": 4.24301437,
+      "equator": 186.21711078,
+      "stretchY": 0.9998161,
+      "offsetX": 8.235,
+      "name": "1번 지도 · 멕시코",
+      "graticules": [
+        {
+          "axis": "lon",
+          "degrees": -100,
+          "mode": "ticks",
+          "tickLength": 4.74,
+          "strokeWidth": 0.79,
+          "fontSize": 15.02,
+          "haloWidth": 3.85
+        },
+        {
+          "axis": "lat",
+          "degrees": 20,
+          "edge": "start",
+          "mode": "ticks",
+          "tickLength": 4.74,
+          "strokeWidth": 0.79,
+          "fontSize": 15.02,
+          "haloWidth": 3.85
+        }
+      ],
+      "countries": [{"id": "484", "fill": "#b2b2b2"}],
+      "fontSize": 18.83,
+      "stroke": "#161616",
+      "strokeWidth": 0.89,
+      "frameStyle": {"strokeWidth": 1.11, "stroke": "#101010", "join": "miter"},
+      "coastStyle": {"stroke": "#131313", "strokeWidth": 0.89, "cap": "round", "join": "round"},
+      "waterFill": "#e5e5e5",
+      "borders": true,
+      "fillOnly": true,
+      "detail": 0.53,
+      "islandMinArea": 1.9,
+      "equatorLabel": false,
+      "borderStyle": {"strokeWidth": 0.76, "dash": [2.42, 2.4], "cap": "round", "join": "round"}
+    },
+    {
+      "type": "worldMap",
+      "x": 267.765,
+      "y": 6.645,
+      "width": 203.52,
+      "height": 198.48,
+      "projection": "miller",
+      "centralMeridian": -60,
+      "scale": 7.87646248,
+      "equator": 132.735,
+      "stretchY": 1.00138737,
+      "offsetX": 3.795,
+      "millerFactor": 0.90360218,
+      "name": "2번 지도 · 수리남",
+      "graticules": [
+        {
+          "axis": "lon",
+          "degrees": -60,
+          "mode": "ticks",
+          "tickLength": 4.74,
+          "strokeWidth": 0.79,
+          "fontSize": 15.02,
+          "haloWidth": 3.85
+        },
+        {
+          "axis": "lat",
+          "degrees": 0,
+          "edge": "start",
+          "mode": "ticks",
+          "tickLength": 4.74,
+          "strokeWidth": 0.79,
+          "fontSize": 15.02,
+          "haloWidth": 3.85
+        }
+      ],
+      "countries": [{"id": "740", "fill": "#b2b2b2"}],
+      "fontSize": 18.83,
+      "stroke": "#161616",
+      "strokeWidth": 0.89,
+      "frameStyle": {"strokeWidth": 1.11, "stroke": "#101010", "join": "miter"},
+      "coastStyle": {"stroke": "#131313", "strokeWidth": 0.89, "cap": "round", "join": "round"},
+      "waterFill": "#e5e5e5",
+      "borders": true,
+      "fillOnly": true,
+      "detail": 0.53,
+      "islandMinArea": 1.9,
+      "equatorLabel": false,
+      "borderStyle": {"strokeWidth": 0.76, "dash": [2.42, 2.4], "cap": "round", "join": "round"}
+    },
+    {
+      "type": "text",
+      "name": "②",
+      "encode": {
+        "update": {
+          "x": {"value": 244.4},
+          "y": {"value": 17.45},
+          "text": {"value": "②"},
+          "fontSize": {"value": 26.15},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "x": 528.805,
+      "y": 6.685,
+      "width": 203.29,
+      "height": 198.54,
+      "projection": "miller",
+      "centralMeridian": 40,
+      "scale": 5.83572807,
+      "equator": -20.07805823,
+      "stretchY": 1.00511289,
+      "offsetX": -1.7,
+      "millerFactor": 0.98291036,
+      "name": "3번 지도 · 마다가스카르",
+      "graticules": [
+        {
+          "axis": "lon",
+          "degrees": 40,
+          "mode": "ticks",
+          "tickLength": 4.74,
+          "strokeWidth": 0.79,
+          "fontSize": 15.02,
+          "haloWidth": 3.85
+        },
+        {
+          "axis": "lat",
+          "degrees": -20,
+          "edge": "end",
+          "mode": "ticks",
+          "tickLength": 4.74,
+          "strokeWidth": 0.79,
+          "fontSize": 15.02,
+          "haloWidth": 3.85
+        }
+      ],
+      "countries": [{"id": "450", "fill": "#b2b2b2"}],
+      "fontSize": 18.83,
+      "stroke": "#161616",
+      "strokeWidth": 0.89,
+      "frameStyle": {"strokeWidth": 1.11, "stroke": "#101010", "join": "miter"},
+      "coastStyle": {"stroke": "#131313", "strokeWidth": 0.89, "cap": "round", "join": "round"},
+      "waterFill": "#e5e5e5",
+      "borders": true,
+      "fillOnly": true,
+      "detail": 0.53,
+      "islandMinArea": 1.9,
+      "equatorLabel": false,
+      "borderStyle": {"strokeWidth": 0.76, "dash": [2.42, 2.4], "cap": "round", "join": "round"}
+    },
+    {
+      "type": "text",
+      "name": "③",
+      "encode": {
+        "update": {
+          "x": {"value": 505.45},
+          "y": {"value": 17.45},
+          "text": {"value": "③"},
+          "fontSize": {"value": 26.15},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "x": 8.665,
+      "y": 244.085,
+      "width": 203.54,
+      "height": 199.18,
+      "projection": "miller",
+      "centralMeridian": 150,
+      "scale": 6.95125686,
+      "equator": 37.53979078,
+      "stretchY": 1.02309972,
+      "offsetX": 15.195,
+      "millerFactor": 0.39680559,
+      "name": "4번 지도 · 파푸아 뉴기니",
+      "graticules": [
+        {
+          "axis": "lon",
+          "degrees": 150,
+          "mode": "ticks",
+          "tickLength": 4.74,
+          "strokeWidth": 0.79,
+          "fontSize": 15.02,
+          "haloWidth": 3.85
+        },
+        {
+          "axis": "lat",
+          "degrees": -10,
+          "edge": "start",
+          "mode": "ticks",
+          "tickLength": 4.74,
+          "strokeWidth": 0.79,
+          "fontSize": 15.02,
+          "haloWidth": 3.85
+        }
+      ],
+      "countries": [{"id": "598", "fill": "#b2b2b2"}],
+      "fontSize": 18.83,
+      "stroke": "#161616",
+      "strokeWidth": 0.89,
+      "frameStyle": {"strokeWidth": 1.11, "stroke": "#101010", "join": "miter"},
+      "coastStyle": {"stroke": "#131313", "strokeWidth": 0.89, "cap": "round", "join": "round"},
+      "waterFill": "#e5e5e5",
+      "borders": true,
+      "fillOnly": true,
+      "detail": 0.53,
+      "islandMinArea": 1.9,
+      "equatorLabel": false,
+      "borderStyle": {"strokeWidth": 0.76, "dash": [2.42, 2.4], "cap": "round", "join": "round"}
+    },
+    {
+      "type": "worldMap",
+      "x": 267.845,
+      "y": 244.125,
+      "width": 203.32,
+      "height": 199.06,
+      "projection": "miller",
+      "centralMeridian": 50,
+      "scale": 9.86847499,
+      "equator": 261.36711533,
+      "stretchY": 1.02817932,
+      "offsetX": 31.645,
+      "millerFactor": 0.66197699,
+      "name": "5번 지도 · 예멘",
+      "graticules": [
+        {
+          "axis": "lon",
+          "degrees": 50,
+          "mode": "ticks",
+          "tickLength": 4.74,
+          "strokeWidth": 0.79,
+          "fontSize": 15.02,
+          "haloWidth": 3.85
+        },
+        {
+          "axis": "lat",
+          "degrees": 10,
+          "edge": "start",
+          "mode": "ticks",
+          "tickLength": 4.74,
+          "strokeWidth": 0.79,
+          "fontSize": 15.02,
+          "haloWidth": 3.85
+        }
+      ],
+      "countries": [{"id": "887", "fill": "#b2b2b2"}],
+      "fontSize": 18.83,
+      "stroke": "#161616",
+      "strokeWidth": 0.89,
+      "frameStyle": {"strokeWidth": 1.11, "stroke": "#101010", "join": "miter"},
+      "coastStyle": {"stroke": "#131313", "strokeWidth": 0.89, "cap": "round", "join": "round"},
+      "waterFill": "#e5e5e5",
+      "borders": true,
+      "fillOnly": true,
+      "detail": 0.53,
+      "islandMinArea": 1.9,
+      "equatorLabel": false,
+      "borderStyle": {"strokeWidth": 0.76, "dash": [2.42, 2.4], "cap": "round", "join": "round"},
+      "joins": [{"id": "706", "area": "Somaliland"}]
+    },
+    {
+      "type": "text",
+      "name": "⑤",
+      "encode": {
+        "update": {
+          "x": {"value": 244.4},
+          "y": {"value": 254.8},
+          "text": {"value": "⑤"},
+          "fontSize": {"value": 26.15},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

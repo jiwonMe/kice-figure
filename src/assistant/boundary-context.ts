@@ -9,7 +9,9 @@ const between =
   /(?:두나라|두국가|사이)(?:의|에|만|를|를따라)?(?:경계|선|굵|얇|두껍|가늘|점선|실선|파선|이중선|일점쇄선)/;
 export function boundaryRequest(q: string, nations: number) {
   return (
-    /국경(?!일|없는의사회)|해안선|borderstyle|borderoverrides|coaststyle/.test(q) ||
+    /국경(?!일|없는의사회)|해안선|borderstyle|borderoverrides|coaststyle|도곽(?:테두리|선|두께|굵기)|frameStyle/i.test(
+      q,
+    ) ||
     internal.test(q) ||
     (nations >= 2 && between.test(q))
   );
@@ -49,19 +51,24 @@ function readStyle(m: WorldMapMark, layer: LineLayer, q: string): MapBoundarySty
  * Reuse the editor's topology, presets and projected camera. Never offer
  * a synthetic link between countries separated by water. */
 export function boundaryContext(m: WorldMapMark, q: string, ids: string[], path?: string) {
-  const parts = [...q.matchAll(new RegExp("국경선?|해안선|" + internal.source, "g"))];
+  const parts = [...q.matchAll(new RegExp("국경선?|해안선|도곽(?:테두리|선|두께|굵기)|" + internal.source, "g"))];
   const clause = (re: RegExp) => {
     const i = parts.findIndex((t) => re.test(t[0]));
     return i < 0 ? undefined : q.slice(i === 0 ? 0 : parts[i].index, parts[i + 1]?.index);
   };
+  const frame = clause(/도곽/);
   const coast = clause(/해안선/);
   const inside = clause(internal);
   const border = clause(/국경/) ?? (!coast && !inside && between.test(q) ? q : undefined);
   const notes = [
-    "지도 경계선은 worldMap 안에서 편집한다. 국경은 borders:true,fillOnly:true와 borderStyle, 해안선은 coastStyle, 주·도는 divisions에 선 속성을 직접 둔다. 공통 속성은 stroke,strokeWidth,dash(실선 []),dashOffset,cap(butt|round|square),join(miter|round|bevel),opacity(0~1),casing:{stroke,width,solid:true}.",
+    "지도 경계선은 worldMap 안에서 편집한다. 국경은 borders:true,fillOnly:true와 borderStyle, 해안선은 coastStyle, 도곽 테두리는 frameStyle, 주·도는 divisions에 선 속성을 직접 둔다. 공통 속성은 stroke,strokeWidth,dash(실선 []),dashOffset,cap(butt|round|square),join(miter|round|bevel),opacity(0~1),casing:{stroke,width,solid:true}.",
   ];
   const set: Partial<WorldMapMark> = {};
   const parents = [...new Set(ids)];
+  if (frame) {
+    set.frame = !hide.test(frame);
+    if (set.frame) set.frameStyle = readStyle(m, "frame", frame);
+  }
   if (coast) set.coastStyle = hide.test(coast) ? {strokeWidth: 0} : readStyle(m, "coast", coast);
   if (inside && m.divisions)
     set.divisions = {

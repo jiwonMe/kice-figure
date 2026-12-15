@@ -11,7 +11,7 @@ const captions: Record<BoundaryHandle, string> = {
   phase: '시작 위치',
   casing: '테두리',
 }
-type Props = { s: Studio; at: MapPoint; u: number }
+type Props = { s: Studio; at?: MapPoint; u: number }
 const clip = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 
 type Bounds = { left: number; top: number; right: number; bottom: number }
@@ -32,8 +32,8 @@ export function LineGizmo({ s, at, u }: Props) {
   const ink = tool.ink!
   const p = useRef<Motion | undefined>(undefined)
   const [help, show] = useState<BoundaryHandle>()
-  const x = at.x / u,
-    y = at.y / u
+  const x = (at?.x ?? s.m.width / 2) / u,
+    y = (at?.y ?? 0) / u
   const w = s.m.width / u,
     h = s.m.height / u
   const gesture = p.current
@@ -109,7 +109,7 @@ export function LineGizmo({ s, at, u }: Props) {
   }
   function handle(kind: BoundaryHandle, x: number, y: number) {
     const vertical = kind === 'width' || kind === 'casing'
-    const text = '국경선 ' + captions[kind] + ' 조절'
+    const text = (tool.edges.length ? '국경선' : tool.caption) + ' ' + captions[kind] + ' 조절'
     return (
       <g
         transform={'translate(' + x + ' ' + y + ')'}
@@ -167,10 +167,12 @@ export function LineGizmo({ s, at, u }: Props) {
       onDoubleClick={(e) => e.stopPropagation()}
       onClick={(e) => e.stopPropagation()}
     >
-      <g pointerEvents="none">
-        <path d={'M' + x + ',' + y + 'L' + endX + ',' + endY} fill="none" stroke="#0d99ff" strokeWidth="1.2" />
-        <circle cx={x} cy={y} r={3.1} fill="white" stroke="#0d99ff" strokeWidth={1.4} />
-      </g>
+      {at && (
+        <g pointerEvents="none">
+          <path d={'M' + x + ',' + y + 'L' + endX + ',' + endY} fill="none" stroke="#0d99ff" strokeWidth="1.2" />
+          <circle cx={x} cy={y} r={3.1} fill="white" stroke="#0d99ff" strokeWidth={1.4} />
+        </g>
+      )}
       <g transform={'translate(' + left + ' ' + top + ')'}>
         <rect
           className="mb-glass"

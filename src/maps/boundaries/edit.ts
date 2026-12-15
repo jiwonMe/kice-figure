@@ -53,6 +53,7 @@ export function changeBoundary(
     return m.divisions
       ? {...m, divisions: {...m.divisions, ...patch, ...(m.divisions.boundaries === "none" && {boundaries: "all"})}}
       : m;
+  if (pick.layer === "frame") return {...m, frame: true, frameStyle: {...m.frameStyle, ...patch}};
   if (pick.layer === "coast") return {...m, coastStyle: {...m.coastStyle, ...patch}};
   if (!pick.edges.length) return {...m, borders: true, fillOnly: true, borderStyle: {...m.borderStyle, ...patch}};
   const edges = new Map<string, BorderOverride>(m.borderOverrides?.map((q) => [pairId(...q.ids), q]));
@@ -66,6 +67,10 @@ export function changeBoundary(
   return {...m, borders: true, fillOnly: true, borderOverrides: [...edges.values()]};
 }
 export function clearBoundary(m: WorldMapMark, pick: LinePick): WorldMapMark {
+  if (pick.layer === "frame") {
+    const {frameStyle, ...rest} = m;
+    return rest;
+  }
   if (pick.layer === "coast") {
     const {coastStyle, ...rest} = m;
     return rest;

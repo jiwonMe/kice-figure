@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 725, "height": 292},
+  "description": "2026-JUN-segyeji-Q04-F01 · 주제별 범주 분포도 · 유럽은 정각 원뿔 도법, 북미는 밀러 원통 도법으로 도곽을 맞춘 개략도. 산업 지역은 원자료에 표시된 범위를 타원으로 근사했으며 해안선과 국경선의 굵기·선 모양 및 기호와 범례를 따로 조절할 수 있다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 7.795,
+      "y": 6.645,
+      "width": 326.1,
+      "height": 276.75,
+      "projection": "conic",
+      "centralMeridian": 5.78846049,
+      "scale": 13.86294146,
+      "equator": 919.40565603,
+      "stretchY": 0.99208892,
+      "offsetX": 23.26053589,
+      "parallel": 52.57578985,
+      "name": "유럽 산업 지역",
+      "pins": [
+        {
+          "lon": 7.56525295,
+          "lat": 51.73484021,
+          "label": "A",
+          "dx": 22.99,
+          "dy": 4.6,
+          "area": {"rx": 8.07, "ry": 4.98, "angle": -39, "edge": "none", "underlay": true},
+          "fill": "#666666",
+          "haloWidth": 0,
+          "leader": true,
+          "leaderGap": 1,
+          "leaderWidth": 0.9
+        },
+        {
+          "lon": 6.20506318,
+          "lat": 43.18759844,
+          "label": "B",
+          "dx": -10.13,
+          "dy": -27.16,
+          "area": {"rx": 6.1, "ry": 2.74, "angle": -13, "edge": "none", "underlay": true},
+          "fill": "#666666",
+          "haloWidth": 0,
+          "leader": true,
+          "leaderGap": 1,
+          "leaderWidth": 0.81
+        }
+      ],
+      "fontSize": 22.4,
+      "stroke": "#151515",
+      "strokeWidth": 0.88,
+      "waterFill": "#e6e6e6",
+      "fillOnly": true,
+      "borders": true,
+      "frameStyle": {"strokeWidth": 1.03, "stroke": "#151515", "join": "miter"},
+      "borderStyle": {"stroke": "#151515", "dash": [2.5, 2.45], "strokeWidth": 0.66, "join": "round", "cap": "round"},
+      "coastStyle": {"stroke": "#161616", "strokeWidth": 0.92, "cap": "round", "join": "round"},
+      "detail": 0.59,
+      "islandMinArea": 7.1,
+      "equatorLabel": false
+    },
+    {
+      "type": "worldMap",
+      "x": 344.695,
+      "y": 6.815,
+      "width": 373.32,
+      "height": 276.73,
+      "projection": "miller",
+      "centralMeridian": -101.00392446,
+      "scale": 6.2640667,
+      "equator": 389.51676952,
+      "stretchY": 1.00150573,
+      "offsetX": -31.83342578,
+      "millerFactor": 0.78658363,
+      "name": "북미 산업 지역",
+      "pins": [
+        {
+          "lon": -122.4343435,
+          "lat": 47.44996833,
+          "label": "C",
+          "dx": 29.62,
+          "dy": 25.01,
+          "area": {"rx": 4.24, "ry": 2.75, "angle": 64, "edge": "none", "underlay": true},
+          "fill": "#666666",
+          "haloWidth": 0,
+          "leader": true,
+          "leaderGap": 1,
+          "leaderWidth": 0.86
+        },
+        {
+          "lon": -82.95519808,
+          "lat": 42.36959369,
+          "label": "D",
+          "dx": -22.08,
+          "dy": 34.55,
+          "area": {"rx": 8.6, "ry": 4.47, "angle": -58, "edge": "none", "underlay": true},
+          "fill": "#666666",
+          "haloWidth": 0,
+          "leader": true,
+          "leaderGap": 1,
+          "leaderWidth": 0.84
+        }
+      ],
+      "include": ["124", "484", "840"],
+      "hideLakeBorders": true,
+      "lakes": {"names": ["슈피리어호", "미시간호", "휴런호", "이리호", "온타리오호", "세인트클레어호"], "strokeWidth": 0.7},
+      "borderOverrides": [{"ids": ["124", "840"], "dash": [2.68, 2.34], "strokeWidth": 0.69}],
+      "fontSize": 22.4,
+      "stroke": "#151515",
+      "strokeWidth": 0.88,
+      "waterFill": "#e6e6e6",
+      "fillOnly": true,
+      "borders": true,
+      "frameStyle": {"strokeWidth": 1.03, "stroke": "#151515", "join": "miter"},
+      "borderStyle": {"stroke": "#151515", "dash": [2.5, 2.45], "strokeWidth": 0.66, "join": "round", "cap": "round"},
+      "coastStyle": {"stroke": "#161616", "strokeWidth": 0.92, "cap": "round", "join": "round"},
+      "detail": 0.59,
+      "islandMinArea": 7.1,
+      "equatorLabel": false
+    },
+    {
+      "type": "symbolLegend",
+      "name": "산업 지역 범례",
+      "x": 239.02,
+      "y": 268.7,
+      "fontSize": 17.61,
+      "entries": [
+        {"id": "K1", "symbol": "swatch", "text": "산업 지역", "size": 19.05, "height": 14.07, "fill": "#666666", "strokeWidth": 0}
+      ],
+      "indent": 14.68,
+      "separator": "",
+      "frame": {"strokeWidth": 0.93, "paddingX": 7.75, "paddingY": 5.47, "fill": "#ffffff"}
+    },
+    {
+      "type": "symbolLegend",
+      "name": "산업 지역 범례",
+      "x": 622.71,
+      "y": 268.7,
+      "fontSize": 17.61,
+      "entries": [
+        {"id": "K1", "symbol": "swatch", "text": "산업 지역", "size": 19.05, "height": 14.07, "fill": "#666666", "strokeWidth": 0}
+      ],
+      "indent": 14.68,
+      "separator": "",
+      "frame": {"strokeWidth": 0.93, "paddingX": 7.75, "paddingY": 5.47, "fill": "#ffffff"}
+    }
+  ]
+}

@@ -451,6 +451,7 @@ export function mapDefinitions() {
       ),
       borderStyle: object(boundary),
       coastStyle: object(boundary),
+      frameStyle: object(boundary),
       borderOverridesOnly: flag,
       borderOverrides:{type:"array",items:object({...boundary,
         ids:{type:"array",items:{type:"string",pattern:"^[0-9]{3}$"},minItems:2,maxItems:2,uniqueItems:true},

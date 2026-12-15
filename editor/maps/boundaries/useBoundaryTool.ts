@@ -74,13 +74,15 @@ export function useBoundaryTool({ m, editing, change, activate, notify, feature,
       ? edges.length + '개 국경선'
       : last
         ? title(last)
-        : layer === 'coast'
-          ? '해안선·외곽선'
-          : layer === 'divisions'
-            ? world?.divisions?.scheme
-              ? '권역 경계'
-              : '주·도 경계'
-            : '기본 국경선'
+        : layer === 'frame'
+          ? '도곽'
+          : layer === 'coast'
+            ? '해안선·외곽선'
+            : layer === 'divisions'
+              ? world?.divisions?.scheme
+                ? '권역 경계'
+                : '주·도 경계'
+              : '기본 국경선'
   function clear() {
     drag.current = undefined
     display(undefined)

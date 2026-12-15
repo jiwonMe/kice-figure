@@ -1,4 +1,4 @@
-import {scaleBoundary} from "./boundaries/lines.js";
+import {scaleBoundary, worldInk} from "./boundaries/lines.js";
 import {trackWidth} from "../graphics/route-stroke.js";
 import {scalePinUnits} from "./pin-scale.js";
 import {scaleWind} from "./wind/model.js";
@@ -143,6 +143,10 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     if (m.divisions) {
       m.divisions.strokeWidth ??= 0.55;
       scaleBoundary(m.divisions, px);
+    }
+    if (m.frameStyle && source.type === "worldMap") {
+      m.frameStyle.strokeWidth ??= worldInk(source, "frame").strokeWidth;
+      scaleBoundary(m.frameStyle, px);
     }
     if (m.coastStyle) scaleBoundary(m.coastStyle, px);
     if (m.borderStyle || m.borderOverrides?.length) {

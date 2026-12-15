@@ -1430,6 +1430,31 @@ export default {
     const m = await get();
     assert.deepEqual(m.borderOverrides[0].ids, ["124", "840"]);
   },
+  async mapFrameDetail({page, wait, shot, get, drag}) {
+    await startMap(page, "세계 지도");
+    const st = studio(page);
+    await choose(page, "경계선 편집");
+    await choose(page, "도곽");
+    await choose(page, "도곽 긴 파선");
+    await input(page, "도곽 색").fill("#c7456d");
+    const value = input(page, "도곽 굵기");
+    await drag(st.locator('[data-knob="width"]'), 0, -18);
+    await wait();
+    assert.equal(Number(await value.inputValue()), 2);
+    await input(page, "도곽 표시").uncheck();
+    await wait();
+    assert.equal(await st.locator('[data-map-layer] [stroke="#c7456d"]').count(), 0);
+    await input(page, "도곽 표시").check();
+    await shot("map-frame");
+    await choose(page, "학생용");
+    assert.equal(await st.locator("[data-knob]").count(), 0);
+    await result(page);
+    const m = await get();
+    assert.equal(m.frameStyle.strokeWidth, 2);
+    assert.equal(m.frameStyle.stroke, "#c7456d");
+    assert.equal(m.frameStyle.dash.length, 2);
+    assert.equal(await page.locator('.drawing [stroke="#c7456d"]').count(), 1);
+  },
   async mapBorders({page, wait, shot, get}) {
     await startMap(page, "세계 지도");
     await selectChoice(input(page, "세계 지도 범위"), {label: "유럽"});

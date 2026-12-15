@@ -1,4 +1,4 @@
-import {boundaryMarks, worldInk} from "./boundaries/lines.js";
+import {boundaryMarks, boundaryFrame, worldInk} from "./boundaries/lines.js";
 import {adjacentPairs, baseMesh, externalEdge, inScope, overrideIndex, projectBorders} from "./boundaries/network.js";
 import {worldBarMarks} from "./world-distance.js";
 import {overviewMap} from "./world-enlargement.js";
@@ -198,9 +198,10 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
         : m.borders && m.borderScope
           ? scopedBorders(source, m.borderScope, countryIds)
           : geo.borders;
+    const shoreline = m.coastStyle && !previewAtlas ? mapPath(projection, m.detail, m.islandMinArea, true) : path;
     cached = {
       land: path(scope?.land ?? geo.land) ?? "",
-      coast: m.coastStyle ? (path(externalEdge(source, allow)) ?? "") : undefined,
+      coast: m.coastStyle ? (shoreline(externalEdge(source, allow)) ?? "") : undefined,
       borders: m.borders && borders ? (path(borders) ?? "") : "",
     };
     if (!previewAtlas) {
@@ -354,7 +355,8 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
     cards.add(pin, x, y, size);
   }
   marks.push(...mapLegend(m.classes), ...pinLegendMarks(m), ...worldBarMarks(m));
-  if (sphere && m.frame !== false) outline(sphere, "transparent");
+  if (m.frameStyle) marks.push(...boundaryFrame(m, sphere));
+  else if (sphere && m.frame !== false) outline(sphere, "transparent");
   else if (sphere === undefined && m.frame !== false)
     marks.push({
       type: "rect",

@@ -34,6 +34,20 @@ test("small omitted islands leave well formed SVG when the first ring vanishes",
   const path = mapPath(geoIdentity(), 0.4, 1.1);
   assert.equal(path({type: "MultiPolygon", coordinates: [poly(1), poly(20), poly(0.5)]}), "M0,0L0,20L20,20L20,0Z");
   assert.equal(path({type: "MultiPolygon", coordinates: [poly(0.1), poly(0.3)]}), null);
+  const coast = mapPath(geoIdentity(), 0.4, 1.1, true);
+  assert.equal(coast({type: "MultiLineString", coordinates: [...poly(0.3), ...poly(0.7)]}), null);
+  assert.equal(
+    coast({
+      type: "LineString",
+      coordinates: [
+        [0, 0],
+        [0.8, 0],
+        [0.8, 0.2],
+      ],
+    }),
+    "M0,0L0.8,0L0.8,0.2",
+  );
+  assert.match(coast({type: "MultiLineString", coordinates: [...poly(0.3), ...poly(20)]})!, /^M0,0L0,20/);
   const polar = {...fitWorld(base, "북극 중심"), islandMinArea: 1.1, detail: 0.35};
   const land = worldMap(polar).marks![1];
   assert.ok(land.type === "path");

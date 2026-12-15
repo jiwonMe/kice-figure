@@ -133,3 +133,33 @@ test("province, national and external lines stay independent on an isolated mult
   assert.equal(worldInk(scaleMap(c, 2), "divisions").dashOffset, 3);
   assert.equal(worldInk(c, "coast").strokeWidth, 0.65);
 });
+test("A styled map frame prints its full thickness inside the paper and scales with the figure", async () => {
+  const selected: LinePick = {layer: "frame", edges: []};
+  const styled = changeBoundary({...m, frame: false}, selected, {
+    stroke: "#3a6689",
+    strokeWidth: 3,
+    dash: [4, 2],
+    casing: {stroke: "#e0e0e0", width: 0.5},
+  });
+  assert.equal(styled.frame, true);
+  const svg = await render(styled);
+  assert.match(svg, /#3a6689/);
+  assert.match(svg, /M2,2H498V318H2Z/);
+  assert.match(svg, /stroke-width="3"/);
+  const copy = scaleMap(styled, 2);
+  assert.equal(copy.frameStyle?.strokeWidth, 6);
+  assert.deepEqual(copy.frameStyle?.dash, [8, 4]);
+  assert.equal(copy.frameStyle?.casing?.width, 1);
+  assert.doesNotMatch(await render({...styled, frame: false}), /#3a6689/);
+  assert.equal(clearBoundary(styled, selected).frameStyle, undefined);
+  const globe = await render({
+    ...styled,
+    projection: "orthographic",
+    centerLatitude: 0,
+    centralMeridian: 0,
+    equator: 160,
+    scale: 2,
+  });
+  assert.match(globe, /#3a6689/);
+  assert.doesNotMatch(globe, /M2,2H498V318H2Z/);
+});

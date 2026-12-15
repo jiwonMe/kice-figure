@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 325},
+  "description": "2026-JUN-segyeji-Q08-F01 · 행정구역·국가 식별도 · 표는 첫 열의 대각선과 두 줄짜리 분류명까지 셀에서 편집한다. 아시아 지도는 현대 해안선과 국경에 맞춘 개략도로 네팔, 스리랑카, 말레이시아의 음영은 분류 하나로 연결했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "table",
+      "name": "세 국가 순위 비교표",
+      "x": 8.22,
+      "y": 8.28,
+      "columns": [{"width": 94.6}, {"width": 77.83}, {"width": 78.06}, {"width": 78.49}],
+      "fontSize": 25.8,
+      "stroke": "#161616",
+      "strokeWidth": 1.01,
+      "padding": 3,
+      "rows": [
+        {
+          "height": 105.42,
+          "cells": [
+            {"diagonal": {"top": "1위", "bottom": "2위", "insetY": 12.36, "fit": false}, "padding": 12.2, "fontSize": 24.79},
+            {"text": "A", "fontSize": 28.43, "dy": -0.32, "font": "kice:serif"},
+            {"text": "B", "fontSize": 28.43, "dy": -0.32, "font": "kice:serif"},
+            {"text": "C", "fontSize": 28.43, "dy": -0.32, "font": "kice:serif"}
+          ]
+        },
+        {
+          "height": 100.65,
+          "cells": [
+            {"text": "B", "fontSize": 28.43, "dy": -0.32, "font": "kice:serif"},
+            {"text": "(가)\n국가", "fill": "#e5e5e5", "fontSize": 22.35, "lineHeight": 26.46, "font": "kice:serif"},
+            "",
+            {"text": "(다)\n국가", "fill": "#e5e5e5", "fontSize": 22.35, "lineHeight": 26.46, "font": "kice:serif"}
+          ]
+        },
+        {
+          "height": 101.34,
+          "cells": [
+            {"text": "C", "fontSize": 28.43, "dy": -0.32, "font": "kice:serif"},
+            "",
+            {"text": "(나)\n국가", "fill": "#e5e5e5", "fontSize": 22.35, "lineHeight": 26.46, "font": "kice:serif"},
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "worldMap",
+      "x": 350.675,
+      "y": 8.235,
+      "width": 416.12,
+      "height": 308.59,
+      "projection": "miller",
+      "centralMeridian": 108.00665167,
+      "scale": 4.57099488,
+      "equator": 249.56808295,
+      "stretchY": 1.13455312,
+      "offsetX": -3.2597224,
+      "millerFactor": 0.8177495,
+      "name": "아시아 세 국가",
+      "categories": {"groups": [{"id": "g1", "text": "순위 비교 대상", "fill": "#999999"}]},
+      "countries": [{"id": "524", "category": "g1"}, {"id": "144", "category": "g1"}, {"id": "458", "category": "g1"}],
+      "fontSize": 18.83,
+      "stroke": "#161616",
+      "strokeWidth": 0.94,
+      "frameStyle": {"strokeWidth": 1.11, "stroke": "#101010", "join": "miter"},
+      "coastStyle": {"stroke": "#131313", "strokeWidth": 0.94, "cap": "round", "join": "round"},
+      "waterFill": "#e5e5e5",
+      "borders": true,
+      "fillOnly": true,
+      "detail": 0.57,
+      "islandMinArea": 2.76,
+      "equatorLabel": false,
+      "borderStyle": {"strokeWidth": 0.53, "dash": [2.42, 2.4], "cap": "round", "join": "round"}
+    }
+  ]
+}
