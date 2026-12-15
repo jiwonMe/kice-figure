@@ -190,6 +190,9 @@ export function DivisionStyle({ s, m }: Props) {
           </Toggle>
         </div>
       )}
+      <button className="ms-field" onClick={() => s.border.open('divisions')}>
+        {unit} 경계 세부 편집
+      </button>
       {(['840', '124'].includes(d.country) ||
         (d.country === 'world' && (!d.countries || d.countries.some((id) => id === '840' || id === '124')))) && (
         <button

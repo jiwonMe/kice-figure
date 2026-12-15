@@ -1,3 +1,4 @@
+import { BoundarySurface, BoundaryContext } from './boundaries/BoundarySurface'
 import { ProvinceMotion } from './divisions/ProvinceMotion'
 import { mapSample, moveOnMap } from './point-drag'
 import { MapContact } from './MapContact'
@@ -124,7 +125,8 @@ export function MapCanvas({ s }: { s: Studio }) {
     () => (tool === 'zone' && s.pen.sites.length >= 3 ? s.pen.preview() : m),
     [m, tool, s.pen.sites, s.pen.wash],
   )
-  const view = preview ?? draft
+  const lining = tool === 'border' && mode === 'edit' && m.type === 'worldMap'
+  const view = preview ?? (lining ? s.border.preview : undefined) ?? draft
   const fast = s.zooming || !!(preview && (g?.target.part === 'pan' || g?.target.part.startsWith('detail')))
   const multiple = (e: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean }) => modifier(e) || s.additive
   const editingHub = s.editId.startsWith('hub:')
@@ -175,6 +177,10 @@ export function MapCanvas({ s }: { s: Studio }) {
     function wheel(e: WheelEvent) {
       const studio = state.current
       if (studio.mode === 'print' || studio.editId || gesture.current) return
+      if (studio.cancelDrag.current) {
+        e.preventDefault()
+        return
+      }
       e.preventDefault()
       const p = local(el, e)
       const pixels = e.deltaY * (e.deltaMode ? 16 : 1)
@@ -476,6 +482,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       e.preventDefault()
       return
     }
+    if (lining) return
     const press = contextTarget.current
     contextTarget.current = undefined
     const same =
@@ -540,7 +547,13 @@ export function MapCanvas({ s }: { s: Studio }) {
           ) : tool === 'track' || s.road.row ? (
             <RouteBar s={s} />
           ) : (
-            <span>{hoverTip || coord || m.width.toFixed(0) + ' × ' + m.height.toFixed(0)}</span>
+            <span>
+              {lining
+                ? s.border.hot
+                  ? s.border.title(s.border.hot)
+                  : s.border.caption
+                : hoverTip || coord || m.width.toFixed(0) + ' × ' + m.height.toFixed(0)}
+            </span>
           )}
           <ZoomTools s={s} />
         </div>
@@ -565,6 +578,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                 tabIndex={0}
                 style={{
                   overflow:
+                    lining ||
                     m.type === 'koreaMap' ||
                     m.enlargements?.length ||
                     coordinateGrid(m) ||
@@ -724,7 +738,8 @@ export function MapCanvas({ s }: { s: Studio }) {
                     <MapFurniture m={m} u={1 / zf} categoryOnly />
                   </>
                 )}
-                {scope && (tool !== 'paint' || mode !== 'edit') && (
+                {scope && lining && s.atlas.ready && <BoundarySurface s={s} m={m} u={1 / zf} />}
+                {scope && !lining && (tool !== 'paint' || mode !== 'edit') && (
                   <>
                     <Areas s={s} />
                     {tool === 'select' && (
@@ -832,7 +847,9 @@ export function MapCanvas({ s }: { s: Studio }) {
             </div>
           </ContextMenu.Trigger>
           {!print &&
-            (rightClick && (tool === 'zone' || s.zone.row) ? (
+            (lining ? (
+              <BoundaryContext s={s} restore={() => svg.current?.focus({ preventScroll: true })} />
+            ) : rightClick && (tool === 'zone' || s.zone.row) ? (
               <ZoneContext
                 s={s}
                 hit={rightClick}

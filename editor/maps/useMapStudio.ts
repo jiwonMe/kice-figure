@@ -1,3 +1,4 @@
+import { useBoundaryTool } from './boundaries/useBoundaryTool'
 import { useMapPaint } from './categories/useMapPaint'
 import { resolveCategory } from '../../src/maps/categories/model'
 import { editRegionStyle } from '../../src/maps/categories/edit'
@@ -61,7 +62,18 @@ export const sequences = [
   ['number', '1 · 2 · 3'],
 ]
 export type Mode = 'edit' | 'proof' | 'print'
-export type Tool = 'select' | 'stamp' | 'hand' | 'point' | 'area' | 'route' | 'track' | 'zone' | 'detail' | 'paint'
+export type Tool =
+  | 'select'
+  | 'stamp'
+  | 'hand'
+  | 'point'
+  | 'area'
+  | 'route'
+  | 'track'
+  | 'zone'
+  | 'detail'
+  | 'paint'
+  | 'border'
 type Entry = { districts?: string[]; map: MapMark; ids: string[]; road?: RouteSelection; zone?: ZoneSelection }
 type Timeline = { back: Entry[]; now: Entry; next: Entry[]; key?: string; time?: number }
 export const union = (a: string[], b: string[]) => [...new Set([...a, ...b])]
@@ -99,7 +111,7 @@ export function useMapStudio(
     m.type === 'worldMap' && coordinateGrid(m)
       ? selectedTool === 'stamp'
         ? 'point'
-        : selectedTool === 'detail' || selectedTool === 'paint'
+        : selectedTool === 'detail' || selectedTool === 'paint' || selectedTool === 'border'
           ? 'select'
           : selectedTool
       : selectedTool
@@ -256,6 +268,8 @@ export function useMapStudio(
     notify('')
   }
   function setTool(t: Tool, reuse?: ZoneStyle) {
+    if (t === 'border' && (m.type !== 'worldMap' || coordinateGrid(m))) return
+    if (tool === 'border' && t !== 'border' && cancelDrag.current) cancelDrag.current()
     if ((t === 'detail' || t === 'paint') && m.type === 'worldMap' && coordinateGrid(m)) return
     if (t === 'detail' && ((m.type === 'worldMap' ? m.enlargements : m.lenses)?.length ?? 0) >= 8) {
       notify('확대도는 여덟 개까지 놓을 수 있습니다.')
@@ -271,9 +285,10 @@ export function useMapStudio(
       select([])
     } else {
       pen.begin()
-      if (t === 'detail' || (t !== 'select' && (road.pick || zone.pick || districts.length))) select([])
+      if (t === 'detail' || t === 'border' || (t !== 'select' && (road.pick || zone.pick || districts.length)))
+        select([])
     }
-    if (t === 'paint') side('options')
+    if (t === 'paint' || t === 'border') side('options')
     switchTool(t)
     view('edit')
     from(undefined)
@@ -567,6 +582,15 @@ export function useMapStudio(
     const center = { x: m.width / 2, y: m.height / 2 }
     change(moveMap(m, center, center, factor), ids, 'zoom')
   }
+  const border = useBoundaryTool({
+    m,
+    editing: tool === 'border' && mode === 'edit',
+    change,
+    notify,
+    feature,
+    cancelDrag,
+    activate: () => setTool('border'),
+  })
   const paint = useMapPaint({
     m,
     items,
@@ -583,6 +607,7 @@ export function useMapStudio(
   return {
     m,
     paint,
+    border,
     page,
     road,
     zone,

@@ -1,3 +1,4 @@
+import {boundaryRequest, boundaryContext} from "./boundary-context.js";
 import {explicitZone, zoneGuide, zoneRequest, zoneTerms} from "./zone-context.js";
 import {domesticLine, roadRequest, koreanJourney, routeGuide, routeTerms} from "./road-context.js";
 import {guideRequest} from "./graticules.js";
@@ -196,7 +197,10 @@ export function mapGuidance(
   const rose = /풍향도|풍배도|바람장미|풍향별관측|풍향관측지도|windrose/.test(query);
   const pie = /원그래프|도넛차트|도넛그래프|구성비|항만별|품목별비중|piechart/.test(query);
   const zones = zoneRequest(query);
+  const foreign = mentioned(countries, query);
+  const inkRequest = boundaryRequest(query, foreign.length);
   const geographic =
+    inkRequest ||
     zones ||
     rose ||
     domesticLine.test(query) ||
@@ -228,7 +232,6 @@ export function mapGuidance(
         : /지구본/.test(query)
           ? "지구본 · 동아시아"
           : undefined);
-  const foreign = mentioned(countries, query);
   const division = divisionIntent(query, foreign, existing);
   const groups = koreaGroups.filter((g) => g.ids.length > 1 && query.includes(g.name));
   const broad = mentioned(koreaPlaces("province"), water.places);
@@ -239,6 +242,7 @@ export function mapGuidance(
     !/세계지도|국가별|세계전도|동아시아지도|worldmap/.test(query) &&
     !division;
   const worldwide =
+    (inkRequest && foreign.length >= 2) ||
     coordinateRequest.test(query) ||
     !!division ||
     !!view ||
@@ -311,7 +315,7 @@ export function mapGuidance(
           " (" +
           units[level] +
           '). regions[].id는 해당 단위의 문자열 코드. province와 provinces는 동시에 쓰지 않는다. view 생략 시 자동 맞춤. view는 EPSG:5179의 east,north와 가로 거리 km다. 내부 경계를 숨기는 백지도는 boundaries:false. 한반도는 전국 범위에서 peninsula:{border:"none"}와 boundaries:false를 함께 쓴다. 군사분계선은 border:"dashed", 주변국 윤곽은 peninsula.neighbors:"all", 접경 지역만은 "adjacent". 북부는 지점 표시 가능, 행정구역 코드 없음. 관측 지점은 pins:[{lon:126.978,lat:37.5665,label:"A"}]처럼 실제 경도·위도(도)를 사용한다. 기호 없는 점도 label은 빈 문자열로 둔다. routes[].from,to는 0부터 세는 지점 순번이다. 지명을 픽셀로 그리지 않는다.'
-        : "세계지도는 worldMap. countries[].id는 3자리 문자열. pins[]에는 lon,lat,label(빈 문자열 허용)이 필요하다. routes[].from,to는 0부터 세는 핀 인덱스. 경로는 좌표로 계산한다. 현대 경계이므로 과거 영토를 임의로 채우지 않는다. 채색 국가도 동일한 점선으로 표시하려면 fillOnly:true를 쓴다. 일부 국경만 그리려면 borders:true, borderScope:{ids:[세 자리 문자열],mode:each(선택국에 닿은 경계) 또는 outline(선택국 외곽) 또는 hideWithin(선택국 사이 숨김)}.",
+        : "세계지도는 worldMap. countries[].id는 3자리 문자열. pins[]에는 lon,lat,label(빈 문자열 허용)이 필요하다. routes[].from,to는 0부터 세는 핀 인덱스. 경로는 좌표로 계산한다. 현대 경계이므로 과거 영토를 임의로 채우지 않는다. 채색 국가도 동일한 점선으로 표시하려면 fillOnly:true를 쓴다. 일부 국경만 그리려면 borders:true, borderScope:{ids:[세 자리 문자열],mode:each(선택국에 닿은 경계) 또는 outline(선택국 외곽) , between(선택국 사이만), hideWithin(선택국 사이 숨김)}.",
   ];
   if (division && worldDivisions(division))
     notes.push(
@@ -431,6 +435,20 @@ export function mapGuidance(
         )
       : undefined;
   if (world) notes.push(...world.notes);
+  const sheet =
+    inkRequest && type === "worldMap" && !world?.set.coordinateGrid
+      ? ((existing ?? create("worldMap")) as WorldMapMark | undefined)
+      : undefined;
+  const boundary =
+    sheet?.type === "worldMap" && !sheet.coordinateGrid
+      ? boundaryContext(
+          division && !sheet.divisions ? {...sheet, divisions: newDivisions(division)} : sheet,
+          query,
+          foreign.map((hit) => hit.p.id),
+          existing ? current[0]?.path : undefined,
+        )
+      : undefined;
+  if (boundary) notes.push(...boundary.notes);
   const rivers =
     type === "koreaMap"
       ? riverHints(
@@ -543,7 +561,29 @@ export function mapGuidance(
       }
     }
   }
-  if (!zoneOnly && unique.length && unique.length <= 24 && (!journey || /음영|채색|색칠|칠해|회색|강조/.test(query)))
+  if (boundary) {
+    const {divisions, ...styles} = boundary.set;
+    Object.assign(set, styles);
+    if (divisions) set.divisions = {...(set.divisions as object), ...divisions};
+    if (
+      !view &&
+      !set.projection &&
+      !set.pins &&
+      !division &&
+      !zone &&
+      boundary.set.borderOverrides?.length &&
+      !/세계전도|전세계|지도전체|지구본|도법/.test(query)
+    )
+      Object.assign(set, boundary.fit());
+  }
+  const styleOnly = boundary && !/음영|채색|색칠|나라에|지역에|기호|라벨|지명|국가명|이름도/.test(query);
+  if (
+    !styleOnly &&
+    !zoneOnly &&
+    unique.length &&
+    unique.length <= 24 &&
+    (!journey || /음영|채색|색칠|칠해|회색|강조/.test(query))
+  )
     (division ? (set.divisions as Record<string, unknown>) : set)[division ? "regions" : field] = unique.map(
       ({p}, i) => ({
         id: p.id,

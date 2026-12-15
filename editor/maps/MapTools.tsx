@@ -33,6 +33,7 @@ import {
   Route,
   Scan,
   ScanLine,
+  Spline,
   CheckCheck,
   RotateCcw,
   PenLine,
@@ -52,6 +53,7 @@ import type { Studio, Tool } from './useMapStudio'
 const tools: [Tool, string, string, LucideIcon][] = [
   ['select', '선택', 'V', MousePointer2],
   ['paint', '지역 색칠', 'S', PaintBucket],
+  ['border', '경계선 편집', 'B', Spline],
   ['stamp', '기호 찍기', 'M', ListOrdered],
   ['hand', '지도 이동', 'H · Space', Grab],
   ['point', '지점 찍기', 'P', MapPinPlus],
@@ -61,23 +63,39 @@ const tools: [Tool, string, string, LucideIcon][] = [
   ['track', '노선 그리기', 'Shift+R', PenLine],
   ['detail', '확대도 만들기', 'Z', ZoomIn],
 ]
+const shortTools: Record<Tool, string> = {
+  select: '선택',
+  paint: '색칠',
+  border: '경계선',
+  stamp: '기호',
+  hand: '이동',
+  point: '지점',
+  area: '분포',
+  zone: '영역',
+  route: '경로',
+  track: '노선',
+  detail: '확대도',
+}
 export function Tools({ s }: { s: Studio }) {
   const plane = s.m.type === 'worldMap' && !!coordinateGrid(s.m)
   const tool = s.space ? 'hand' : s.tool
   return (
     <div className="ms-tools" role="toolbar" aria-label="지도 도구">
       {tools.map(([id, name, key, Icon]) =>
-        plane && (id === 'stamp' || id === 'detail' || id === 'paint') ? null : (
+        (plane && (id === 'stamp' || id === 'detail' || id === 'paint')) ||
+        (id === 'border' && (plane || s.m.type !== 'worldMap')) ? null : (
           <button
             key={id}
             data-tool={id}
-            onClick={() => s.setTool(id)}
+            data-short={shortTools[id]}
+            onClick={() => (id === 'border' ? s.border.open() : s.setTool(id))}
             aria-pressed={tool === id}
             aria-label={name}
             title={name + ' · ' + key}
           >
             <Icon />
             {id === 'paint' && <span>색칠</span>}
+            {id === 'border' && <span>경계선</span>}
             {id === 'zone' && <span className="ms-pen-tool">영역</span>}
             {id === 'track' && <span className="ms-pen-tool">노선</span>}
             {id === 'stamp' && <span>{tool === 'stamp' ? s.next : '기호 찍기'}</span>}
@@ -88,9 +106,10 @@ export function Tools({ s }: { s: Studio }) {
       <button
         title="클릭으로 다중 선택"
         aria-label="다중 선택"
+        data-short="다중 선택"
         aria-pressed={s.additive}
         onClick={() => {
-          s.setTool('select')
+          if (s.tool !== 'border') s.setTool('select')
           s.multi(!s.additive)
         }}
       >
@@ -154,6 +173,19 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
                 ? s.ids.length + '곳 선택'
                 : '지도'}
         </ContextMenu.Label>
+        {world && s.regions.length > 0 && !s.points.length && (
+          <>
+            {s.regions.length >= 2 &&
+              !!s.border.fromRegions(s.regions).length &&
+              item(Spline, '선택한 국가 사이 국경선 편집', () =>
+                s.border.open('borders', s.border.fromRegions(s.regions)),
+              )}
+            {!!s.border.fromRegions(s.regions, 'outline').length &&
+              item(ScanLine, '선택한 국가 외곽 국경선 편집', () =>
+                s.border.open('borders', s.border.fromRegions(s.regions, 'outline')),
+              )}
+          </>
+        )}
         {s.tool === 'paint' && s.paint.menu && (
           <>
             {item(PaintBucket, s.paint.active.text + ' 분류로 칠하기', () => s.paint.assign([s.paint.menu!]))}

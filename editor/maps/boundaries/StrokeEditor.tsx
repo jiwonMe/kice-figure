@@ -1,0 +1,276 @@
+import { useState } from 'react'
+import { ChevronDown, Plus, Minus, RotateCcw } from 'lucide-react'
+import type { MapBoundaryStyle } from '../../../src/maps/world-types'
+import type { BoundaryInk } from '../../../src/maps/boundaries/lines'
+import { changeDash, dashPreset, dashKinds, type DashKind } from '../../../src/maps/boundaries/edit'
+import { Measure, Swatch, Toggle } from '../MapInputs'
+import './stroke.css'
+
+const titles: Record<DashKind, string> = {
+  solid: '실선',
+  dot: '점선',
+  dash: '파선',
+  long: '긴 파선',
+  dashDot: '일점쇄선',
+  dashTwoDots: '이점쇄선',
+  double: '이중선',
+}
+
+export function StrokePreview({
+  ink,
+  zoom = 2.6,
+  width = 180,
+}: {
+  ink: BoundaryInk
+  zoom?: number
+  width?: number
+}) {
+  const { cap, stroke, opacity, dashOffset, strokeWidth, dash, casing } = ink
+  const path = (color: string, w: number, solid = false) => (
+    <line
+      x1="0"
+      y1="10"
+      x2={width}
+      y2="10"
+      stroke={color}
+      strokeWidth={w * zoom}
+      strokeLinecap={cap}
+      strokeOpacity={opacity}
+      strokeDasharray={!solid && dash.length ? dash.map((v) => v * zoom).join(' ') : undefined}
+      strokeDashoffset={dashOffset * zoom}
+    />
+  )
+  return (
+    <svg viewBox={'0 0 ' + width + ' 20'} aria-hidden className="mb-sample" preserveAspectRatio="none">
+      {!!casing?.width && path(casing.stroke, strokeWidth + casing.width * 2, casing.solid)}
+      {path(stroke, strokeWidth)}
+    </svg>
+  )
+}
+
+type Props = {
+  name: string
+  ink: BoundaryInk
+  patch: (style: MapBoundaryStyle, key?: string) => void
+  reset?: () => void
+  selected?: boolean
+}
+export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
+  const [advanced, show] = useState(false)
+  const dash = ink.dash,
+    halo = ink.casing
+  const lined = !!halo?.width
+  const values = dash.length === 1 ? [dash[0], dash[0]] : dash
+  const width = Math.min(3, 12 / Math.max(0.1, ink.strokeWidth + 2 * (halo?.width ?? 0)))
+  function style(kind: DashKind) {
+    const double = lined && (ink.stroke === '#ffffff' || ink.stroke === '#fff') && ink.dash.length === 0
+    if (double && kind === 'double') return
+    const preset = dashPreset(kind, ink)
+    if (double && kind !== 'double') {
+      preset.stroke = halo!.stroke
+      preset.casing = { ...halo!, width: 0 }
+    }
+    patch(preset)
+  }
+  return (
+    <div className="mb-edit">
+      <div className="mb-style-head">
+        <div className="mb-paper" title="선 모양 미리보기">
+          <StrokePreview ink={ink} zoom={width} />
+        </div>
+        {reset && (
+          <button
+            onClick={reset}
+            aria-label={name + ' 모양 초기화'}
+            title={selected ? '선택한 선에 기본 설정 사용' : '선 모양 초기화'}
+          >
+            <RotateCcw />
+          </button>
+        )}
+      </div>
+      <div className="mb-presets" role="group" aria-label={name + ' 모양'}>
+        {dashKinds.map((kind) => {
+          const base = { ...ink, stroke: '#eeeeee', strokeWidth: 1, opacity: 1, casing: undefined }
+          const sample = { ...base, ...dashPreset(kind, base) }
+          if (kind === 'double') sample.stroke = '#323234'
+          return (
+            <button
+              key={kind}
+              aria-label={name + ' ' + titles[kind]}
+              title={titles[kind]}
+              onClick={() => style(kind)}
+            >
+              <StrokePreview
+                ink={sample}
+                zoom={kind === 'double' ? 2.6 : 2}
+                width={kind === 'dashTwoDots' ? 64 : 46}
+              />
+            </button>
+          )
+        })}
+      </div>
+      <div className="ms-row mb-color">
+        <Swatch label={name + ' 색'} color={ink.stroke} change={(stroke) => patch({ stroke }, 'color')} />
+        <Measure
+          name={name + ' 굵기'}
+          min={0.05}
+          max={32}
+          step={0.05}
+          value={ink.strokeWidth}
+          onChange={(strokeWidth, k) => patch({ strokeWidth }, k)}
+        />
+        <Measure
+          name="불투명도"
+          unit="%"
+          value={+(ink.opacity * 100).toFixed(1)}
+          min={0}
+          max={100}
+          step={1}
+          onChange={(v, k) => patch({ opacity: v / 100 }, k)}
+        />
+      </div>
+      <div className="ms-row">
+        <Toggle checked={!!dash.length} change={(on) => patch({ dash: on ? [2, 1.5] : [] })}>
+          점선
+        </Toggle>
+        <Toggle
+          checked={lined}
+          change={(on) =>
+            patch({
+              casing: on
+                ? { stroke: halo?.stroke ?? '#ffffff', width: Math.max(0.25, ink.strokeWidth * 0.65), solid: true }
+                : { stroke: halo?.stroke ?? '#ffffff', width: 0 },
+            })
+          }
+        >
+          바깥 테두리
+        </Toggle>
+      </div>
+      {!!dash.length && (
+        <>
+          {Array.from({ length: Math.ceil(values.length / 2) }, (_, i) => (
+            <div className="ms-row" key={i}>
+              <Measure
+                name={i ? '선 길이 ' + (i + 1) : '선 길이'}
+                value={values[i * 2]}
+                min={0.01}
+                max={500}
+                step={0.1}
+                onChange={(v, k) => patch({ dash: changeDash(dash, i * 2, v) }, k)}
+              />
+              <Measure
+                name={i ? '선 간격 ' + (i + 1) : '선 간격'}
+                value={values[i * 2 + 1] ?? values[i * 2]}
+                min={0.01}
+                max={500}
+                step={0.1}
+                onChange={(v, k) => patch({ dash: changeDash(dash, i * 2 + 1, v) }, k)}
+              />
+            </div>
+          ))}
+          <div className="ms-row mb-repeat">
+            <Measure
+              name="시작 위치"
+              value={ink.dashOffset}
+              min={-1000}
+              max={1000}
+              onChange={(dashOffset, k) => patch({ dashOffset }, k)}
+            />
+            <button
+              title="마지막 선과 간격 삭제"
+              aria-label="점선 구간 삭제"
+              disabled={values.length <= 2}
+              onClick={() => patch({ dash: values.slice(0, -2) })}
+            >
+              <Minus />
+            </button>
+            <button
+              title="선과 간격 추가"
+              aria-label="점선 구간 추가"
+              disabled={values.length > 14}
+              onClick={() => patch({ dash: [...values, values[0], values[1]] })}
+            >
+              <Plus />
+            </button>
+          </div>
+        </>
+      )}
+      {lined && halo && (
+        <>
+          <div className="ms-row">
+            <Swatch
+              label="테두리 색"
+              color={halo.stroke}
+              change={(stroke) => patch({ casing: { ...halo, stroke } }, 'casing-color')}
+            />
+            <Measure
+              name="테두리 굵기"
+              min={0.05}
+              max={32}
+              step={0.05}
+              value={halo.width}
+              onChange={(width, k) => patch({ casing: { ...halo, width } }, k)}
+            />
+          </div>
+          {!!dash.length && (
+            <Toggle checked={!!halo.solid} change={(solid) => patch({ casing: { ...halo, solid } })}>
+              점선 간격에도 테두리 유지
+            </Toggle>
+          )}
+        </>
+      )}
+      <button className="mb-more" aria-expanded={advanced} onClick={() => show(!advanced)}>
+        <ChevronDown />선 끝과 꺾임
+      </button>
+      {advanced && (
+        <>
+          <div className="mb-options" role="group" aria-label={name + ' 끝 모양'}>
+            {(
+              [
+                ['butt', '직각'],
+                ['round', '둥글게'],
+                ['square', '돌출'],
+              ] as const
+            ).map(([cap, label]) => (
+              <button
+                key={cap}
+                title={'선 끝 ' + label}
+                aria-label={'선 끝 ' + label}
+                aria-pressed={ink.cap === cap}
+                onClick={() => patch({ cap })}
+              >
+                <svg viewBox="0 0 26 14">
+                  <line x1="6" x2="6" y1="0" y2="14" stroke="#0d99ff" strokeDasharray="2 2" />
+                  <line x1="6" x2="25" y1="7" y2="7" stroke="currentColor" strokeWidth="7" strokeLinecap={cap} />
+                </svg>
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="mb-options" role="group" aria-label={name + ' 꺾임 모양'}>
+            {(
+              [
+                ['miter', '각지게'],
+                ['round', '둥글게'],
+                ['bevel', '사선'],
+              ] as const
+            ).map(([join, label]) => (
+              <button
+                key={join}
+                title={'꺾임 ' + label}
+                aria-label={'꺾임 ' + label}
+                aria-pressed={ink.join === join}
+                onClick={() => patch({ join })}
+              >
+                <svg viewBox="0 0 26 18">
+                  <path d="M3,18 V7 H23" stroke="currentColor" fill="none" strokeLinejoin={join} strokeWidth="6" />
+                </svg>
+                {label}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}

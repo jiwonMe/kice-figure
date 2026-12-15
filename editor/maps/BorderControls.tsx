@@ -1,8 +1,10 @@
 import { SearchSelect } from '@/components/ui/search-select'
 import { ChevronDown, ScanLine } from 'lucide-react'
 import { setBorders } from '../../src/maps/world-borders'
-import type { BorderScope, MapLineStyle, WorldMapMark } from '../../src/maps/world-types'
-import { Measure, Swatch, Toggle } from './MapInputs'
+import { worldInk } from '../../src/maps/boundaries/lines'
+import { StrokeEditor } from './boundaries/StrokeEditor'
+import type { BorderScope, MapBoundaryStyle, WorldMapMark } from '../../src/maps/world-types'
+import { Toggle } from './MapInputs'
 import type { Studio } from './useMapStudio'
 
 const names = {
@@ -17,9 +19,8 @@ export function BorderControls({ s, m }: { s: Studio; m: WorldMapMark }) {
   const active = scope && m.borders
   const use = (mode?: BorderScope['mode']) => s.change(setBorders(m, regions, mode))
   const style = m.borderStyle ?? {}
-  const dash = style.dash ?? [2, 1.5]
-  const patch = (value: MapLineStyle, k?: string) =>
-    s.change({ ...m, borderStyle: { ...style, ...value } }, s.ids, k)
+  const patch = (value: MapBoundaryStyle, k?: string) =>
+    s.change({ ...m, fillOnly: m.fillOnly ?? true, borderStyle: { ...style, ...value } }, s.ids, k)
   return (
     <details className="ms-detail" open={active ? true : undefined}>
       <summary>
@@ -74,46 +75,11 @@ export function BorderControls({ s, m }: { s: Studio; m: WorldMapMark }) {
           {names[scope.mode]} · {scope.ids.length}개국 다시 선택
         </button>
       )}
-      {m.borders && (
-        <>
-          <div className="ms-row">
-            <Swatch
-              label="국경선 색"
-              color={style.stroke ?? m.stroke ?? '#111111'}
-              change={(stroke) => patch({ stroke }, 'border-stroke')}
-            />
-            <Measure
-              name="국경선 굵기"
-              value={style.strokeWidth ?? m.strokeWidth ?? 0.65}
-              min={0.05}
-              max={8}
-              step={0.05}
-              onChange={(strokeWidth, k) => patch({ strokeWidth }, k)}
-            />
-            <Toggle checked={!!dash.length} change={(v) => patch({ dash: v ? [2, 1.5] : [] })}>
-              점선
-            </Toggle>
-          </div>
-          {!!dash.length && (
-            <div className="ms-row">
-              <Measure
-                name="선 길이"
-                value={dash[0]}
-                min={0.1}
-                max={60}
-                onChange={(v, k) => patch({ dash: [v, dash[1] ?? dash[0]] }, k)}
-              />
-              <Measure
-                name="선 간격"
-                value={dash[1] ?? dash[0]}
-                min={0.1}
-                max={60}
-                onChange={(v, k) => patch({ dash: [dash[0], v] }, k)}
-              />
-            </div>
-          )}
-        </>
-      )}
+      {m.borders && <StrokeEditor name="국경선" ink={worldInk(m, 'borders')} patch={patch} />}
+      <button className="ms-field" onClick={() => s.border.open('borders', s.border.fromRegions(regions))}>
+        <ScanLine />
+        지도에서 국경선 편집
+      </button>
       <small>현대 국경 기준입니다. 역사 지도에서는 시대와 맞지 않는 경계를 숨겨 주세요.</small>
     </details>
   )

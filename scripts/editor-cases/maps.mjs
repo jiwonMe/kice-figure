@@ -30,6 +30,23 @@ async function pickZone(page, id, key, button = "left", target = zone(page, id))
   await page.mouse.click(x, y, {button});
   if (key) await page.keyboard.up(key);
 }
+async function pickFrontier(page, id, key, button = "left") {
+  const edge = studio(page)
+    .locator('[data-border="' + id + '"]')
+    .first();
+  const pos = await edge.evaluate((el) => {
+    const length = el.getTotalLength(),
+      ctm = el.getScreenCTM();
+    for (let j = 0; j <= 60; j++) {
+      const p = el.getPointAtLength(length * (0.5 + ((j % 2 === 0 ? 1 : -1) * j) / 121)).matrixTransform(ctm);
+      if (document.elementFromPoint(p.x, p.y) === el) return [p.x, p.y];
+    }
+    throw Error("국경선을 누를 위치가 없습니다. " + el.dataset.border);
+  });
+  if (key) await page.keyboard.down(key);
+  await page.mouse.click(...pos, {button});
+  if (key) await page.keyboard.up(key);
+}
 const label = (page, id) => studio(page).locator('.ms-label-hit[data-key="' + id + '"]');
 const find = async (page, query, modifier) => {
   const field = input(page, "지명 검색");
@@ -1232,6 +1249,186 @@ export default {
     const anchor = (await get()).regions.find((r) => r.id === "27710");
     assert.equal(anchor.leaderLine, 1);
     assert.equal(anchor.label, "D\n(95.1)");
+  },
+  async mapBorderDetail({page, get, wait, shot, drag}) {
+    await startMap(page, "세계 지도");
+    const st = studio(page);
+    await selectChoice(input(page, "세계 지도 범위"), {label: "유럽"});
+    await choose(page, "경계선 편집");
+    await pickFrontier(page, "250/276");
+    await choose(page, "선택 국경선 일점쇄선");
+    const width = input(page, "선택 국경선 굵기");
+    const old = Number(await width.inputValue());
+    await input(page, "선택 국경선 색").fill("#a03165");
+    await wait();
+    await shot("map-border-pair");
+    await drag(st.locator('[data-knob="width"]'), 0, -18);
+    assert(Math.abs(Number(await width.inputValue()) - old - 1) < 0.01);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal(Number(await width.inputValue()), old);
+    await page.keyboard.press("Control+Shift+z");
+    await wait();
+    assert(Math.abs(Number(await width.inputValue()) - old - 1) < 0.01);
+    const length = Number(await input(page, "선 길이").inputValue());
+    await drag(st.locator('[data-knob="length"]'), 11, 0);
+    assert(Number(await input(page, "선 길이").inputValue()) > length);
+    await input(page, "바깥 테두리").check();
+    await choose(page, "선 끝과 꺾임");
+    await choose(page, "꺾임 사선");
+    await input(page, "불투명도").fill("85");
+    await input(page, "불투명도").press("Enter");
+    await input(page, "시작 위치").fill("1.2");
+    await input(page, "시작 위치").press("Enter");
+    await shot("map-border-dash");
+    await choose(page, "선택 국경선 모양 복사");
+    await pickFrontier(page, "276/616");
+    await choose(page, "선택 국경선 모양 붙여넣기");
+    await pickFrontier(page, "250/276", "Shift");
+    assert.equal(await st.locator("[data-border][data-active]").count(), 2);
+    await input(page, "선택 국경선 색").fill("#bc4727");
+    await wait();
+    await pickFrontier(page, "250/276", "Control");
+    assert.equal(await st.locator("[data-border][data-active]").count(), 1);
+    await pickFrontier(page, "276/616", undefined, "right");
+    await page.getByRole("menuitem", {name: "선택 국경선 숨기기"}).click();
+    await wait();
+    assert(!(await input(page, "선택 국경선 표시").isChecked()));
+    await choose(page, "해안선");
+    await choose(page, "해안선 긴 파선");
+    await input(page, "해안선 색").fill("#356dac");
+    await shot("map-border-shore");
+    await result(page);
+    const m = await get();
+    assert.equal(m.borderOverrides.length, 2);
+    for (const row of m.borderOverrides) {
+      assert.equal(row.dash.length, 4);
+      assert.equal(row.dashOffset, 1.2);
+      assert.equal(row.opacity, 0.85);
+      assert.equal(row.join, "bevel");
+      assert.equal(row.stroke, "#bc4727");
+      assert(row.casing.width > 0);
+    }
+    assert(m.borderOverrides.find((r) => r.ids.includes("616")).hidden);
+    assert.equal(m.coastStyle.stroke, "#356dac");
+    assert.equal(await page.locator('.drawing [stroke="#bc4727"]').count(), 1);
+    assert.equal(await page.locator(".drawing [data-knob]").count(), 0);
+    await shot("map-border-result");
+  },
+  async mapBorderProvinces({page, get, shot, wait}) {
+    await startMap(page, "세계 지도");
+    const st = studio(page);
+    await find(page, "미국");
+    await find(page, "캐나다", "Control");
+    await choose(page, "선택한 2개국 주·도 표시");
+    await zone(page, "US-TX").waitFor({state: "attached"});
+    await choose(page, "경계선 편집");
+    await button(st.getByRole("group", {name: "경계선 종류"}), "주·도").click();
+    await choose(page, "주·도 경계 파선");
+    await input(page, "주·도 경계 굵기").fill(".26");
+    await input(page, "주·도 경계 굵기").press("Enter");
+    await input(page, "주·도 경계 색").fill("#778899");
+    await button(st.getByRole("group", {name: "경계선 종류"}), "국경선").click();
+    await selectChoice(input(page, "두 나라 사이 국경선"), "124/840");
+    await choose(page, "선택 국경선 이중선");
+    await wait();
+    await shot("map-border-prov");
+    await page.keyboard.press("Escape");
+    await result(page);
+    const m = await get();
+    assert.equal(m.divisions.stroke, "#778899");
+    assert.equal(m.divisions.strokeWidth, 0.26);
+    assert.equal(m.divisions.dash.length, 2);
+    assert(m.borderOverrides[0].casing.width > 0);
+    assert.deepEqual(m.borderOverrides[0].ids, ["124", "840"]);
+  },
+  async mapBorderKeys({page, get, wait, shot, drag}) {
+    await startMap(page, "세계 지도");
+    const st = studio(page);
+    await selectChoice(input(page, "세계 지도 범위"), {label: "유럽"});
+    await st.locator(".ms-sheet").focus();
+    await page.keyboard.press("b");
+    await page.keyboard.press("/");
+    const query = input(page, "국경선 검색");
+    await query.fill("독일 프랑스");
+    assert.equal(await st.locator("[data-edge]").count(), 1);
+    await query.press("Enter");
+    await wait();
+    const dock = st.locator(".mb-dock");
+    const pos = await dock.boundingBox();
+    await drag(dock, 85, 0);
+    assert((await dock.boundingBox()).x > pos.x + 50);
+    await dock.dblclick();
+    assert(Math.abs((await dock.boundingBox()).x - pos.x) < 3);
+    const knob = st.locator('[data-knob="width"]');
+    const width = input(page, "선택 국경선 굵기");
+    const old = Number(await width.inputValue());
+    const box = await knob.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2, box.y - 31, {steps: 6});
+    await wait();
+    assert(Number(await width.inputValue()) > old);
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    await wait();
+    assert.equal(Number(await width.inputValue()), old);
+    await knob.focus();
+    await page.keyboard.press("Shift+ArrowUp");
+    assert.equal(Number(await width.inputValue()), old + 1);
+    await page.keyboard.press("Control+Shift+c");
+    await query.fill("독일 폴란드");
+    await st.locator("[data-edge]").first().click();
+    await page.keyboard.press("Control+Shift+v");
+    assert.equal(Number(await width.inputValue()), old + 1);
+    await query.fill("독일");
+    await choose(page, "검색된 국경선 모두 선택");
+    assert.equal(await st.locator(".mb-chips button").count(), await st.locator("[data-edge]").count());
+    await choose(page, "수정됨");
+    assert.equal(await st.locator("[data-edge]").count(), 2);
+    await page.keyboard.press("Control+a");
+    await wait();
+    const n = await st.locator("[data-border]").count();
+    assert(n > 2 && n < 314);
+    assert.equal(await st.locator(".mb-chips button").count(), n);
+    await shot("map-border-list");
+    await st.locator('[data-edge="250/276"] button').first().click();
+    await page.keyboard.press("Delete");
+    await wait();
+    assert(!(await input(page, "선택 국경선 표시").isChecked()));
+    await result(page);
+    const m = await get();
+    assert.equal(m.borderOverrides.length, 2);
+    assert(m.borderOverrides.find((r) => r.ids.includes("250")).hidden);
+  },
+  async mapBorderMobile({page, wait, shot, get}) {
+    await startMap(page, "세계 지도");
+    await page.setViewportSize({width: 390, height: 802});
+    await wait(270);
+    await choose(page, "경계선 편집");
+    await wait();
+    await selectChoice(input(page, "두 나라 사이 국경선"), "124/840");
+    await choose(page, "선택 국경선 파선");
+    await shot("map-border-mobile-sheet");
+    const st = studio(page);
+    assert(await st.locator(".mb-panel").evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+    await choose(page, "속성 패널 닫기");
+    await wait(270);
+    await shot("map-border-mobile");
+    const box = await st.locator(".mb-glass").boundingBox();
+    assert(box.x >= 0 && box.y > 0 && box.x + box.width <= 390 && box.y + box.height <= 802);
+    await choose(page, "지역");
+    await input(page, "국경선 검색").fill("미국");
+    await shot("map-border-mobile-list");
+    await choose(page, "선택 국경선 확대");
+    await wait();
+    await choose(page, "다중 선택");
+    assert.equal(await button(st, "경계선 편집").getAttribute("aria-pressed"), "true");
+    await result(page);
+    assert(await page.locator(".drawing").isVisible());
+    await page.setViewportSize({width: 1340, height: 878});
+    const m = await get();
+    assert.deepEqual(m.borderOverrides[0].ids, ["124", "840"]);
   },
   async mapBorders({page, wait, shot, get}) {
     await startMap(page, "세계 지도");

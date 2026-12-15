@@ -2,10 +2,10 @@ import { useState, useLayoutEffect, useRef } from 'react'
 
 /** Bound the DOM when the search covers an entire atlas. Indices are always
  * in the full list, including Shift ranges and keyboard reordering. */
-export function useRowWindow(length: number, height: number) {
+export function useRowWindow(length: number, height: number, threshold = 320) {
   const ref = useRef<HTMLDivElement>(null)
   const [viewport, view] = useState({ first: 0, rows: 26 })
-  const large = length > 320
+  const large = length > threshold
   useLayoutEffect(() => {
     const el = ref.current
     if (!large || !el) return

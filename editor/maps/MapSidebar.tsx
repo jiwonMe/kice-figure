@@ -1,3 +1,4 @@
+import { BoundaryList } from './boundaries/BoundaryList'
 import { useRowWindow } from './useRowWindow'
 import { SearchSelect } from '@/components/ui/search-select'
 import { coordinateGrid, switchGrid } from '../../src/maps/coordinate-grid'
@@ -243,7 +244,8 @@ export function MapSidebar({ s }: { s: Studio }) {
     const matched = new Set(all)
     return marked.filter((id) => matched.has(id))
   }, [matches, only, marked, pins.join('|')])
-  const windowed = useRowWindow(cities ? 0 : choices.length, 32)
+  const borderList = s.tool === 'border' && s.mode === 'edit' && !korea && !plane && !s.border.solo
+  const windowed = useRowWindow(cities || borderList ? 0 : choices.length, 32)
   const list = windowed.ref
   const fallback = useMemo(() => {
     if (!korea || !query.trim() || matches.length || only) return []
@@ -278,18 +280,28 @@ export function MapSidebar({ s }: { s: Studio }) {
       anchor.current = id
     }
   }
+  const scope = (
+    <section className="ms-section ms-scope">
+      <h3>
+        <MapPinned />
+        지도 범위
+        <button className="ms-minor" title="지역 패널 닫기" onClick={() => s.side('canvas')}>
+          <X />
+        </button>
+      </h3>
+      {korea ? <KoreaScope key={m.level} s={s} m={m} /> : <WorldScope s={s} />}
+    </section>
+  )
+  if (borderList)
+    return (
+      <aside className="ms-left">
+        {scope}
+        <BoundaryList s={s} m={m} />
+      </aside>
+    )
   return (
     <aside className="ms-left">
-      <section className="ms-section ms-scope">
-        <h3>
-          <MapPinned />
-          지도 범위
-          <button className="ms-minor" title="지역 패널 닫기" onClick={() => s.side('canvas')}>
-            <X />
-          </button>
-        </h3>
-        {korea ? <KoreaScope key={m.level} s={s} m={m} /> : <WorldScope s={s} />}
-      </section>
+      {scope}
       <div className="ms-list-head">
         <div className="ms-tabs">
           <button aria-pressed={tab === 'all'} onClick={() => switchTo('all')}>

@@ -113,7 +113,7 @@
 }
 .ms-grips > circle:hover,
 .ms-inset circle:hover,
-.ms-bar [data-ms="km"]:hover path {
+.ms-bar [data-ms='km']:hover path {
   stroke-width: 2.5px;
   fill: #ccedff;
 }
@@ -152,7 +152,13 @@
   stroke-width: 1;
   pointer-events: none;
 }
-.ms-canvas:is([data-tool='area'], [data-tool='point'], [data-tool='stamp'], [data-tool='detail'], [data-tool='route'])
+.ms-canvas:is(
+    [data-tool='area'],
+    [data-tool='point'],
+    [data-tool='stamp'],
+    [data-tool='detail'],
+    [data-tool='route']
+  )
   :is(.ms-sheet, .ms-zone) {
   cursor: crosshair;
 }
@@ -458,5 +464,67 @@
 @media (prefers-reduced-motion: reduce) {
   .map-studio button {
     transition: none;
+  }
+}
+
+@container map-canvas (width<660px) {
+  .map-studio .ms-tools button span {
+    display: none;
+  }
+}
+@container map-canvas (width<490px) {
+  .map-studio .ms-tools button {
+    min-width: 27px;
+    padding-inline: 4px;
+    flex: 1;
+  }
+}
+@container map-canvas (width<388px) {
+  .map-studio .ms-tools {
+    gap: 1px;
+    padding: 4px;
+  }
+  .map-studio .ms-tools button {
+    min-width: 23px;
+    padding-inline: 3px;
+  }
+  .map-studio .ms-tools button svg {
+    width: 14px;
+  }
+}
+/* On phones, keep every tool visible and leave space for two labelled rows. */
+@media (max-width: 530px) and (min-height: 621px) {
+  .map-studio .ms-canvas[data-mode='edit'] {
+    padding-bottom: 129px;
+  }
+  .map-studio .ms-canvas .ms-tools {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    width: min(430px, calc(100% - 16px));
+    padding: 5px;
+    gap: 3px;
+    bottom: 10px;
+    overflow: visible;
+  }
+  .map-studio .ms-canvas .ms-tools i,
+  .map-studio .ms-canvas .ms-tools button span {
+    display: none;
+  }
+  .map-studio .ms-canvas .ms-tools button {
+    height: 46px;
+    gap: 4px;
+    padding: 3px 0;
+    min-width: 0;
+    flex-direction: column;
+  }
+  .map-studio .ms-canvas .ms-tools button::after {
+    content: attr(data-short);
+    font-size: 10.5px;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .map-studio .ms-canvas .ms-tools button svg {
+    width: 17px;
+    height: 17px;
   }
 }

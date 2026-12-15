@@ -520,3 +520,41 @@ test("dense maps retain every index in the original while a late selected point 
   assert.deepEqual(changed.zones![8], m.zones![8]);
   assert.notEqual(m.zones![9].vertices[461].lon, 78.56);
 });
+test("AI selects real neighbours and edits the shared stroke without inventing country labels", () => {
+  const m = inserted("유럽 지도에서 프랑스와 독일 사이만 굵은 점선으로 표시해줘") as WorldMapMark;
+  assert.deepEqual(m.borderOverrides?.[0]?.ids, ["250", "276"]);
+  assert.equal(m.borderOverrides?.[0]?.cap, "round");
+  assert((m.borderOverrides?.[0]?.strokeWidth ?? 0) > 1);
+  assert(!m.borderOverridesOnly);
+  assert(m.borders && m.fillOnly && !m.countries?.length);
+  assert.doesNotThrow(() => worldMap(m));
+  const g = mapGuidance(
+    "독일과 프랑스 국경선을 빨간 이점쇄선으로 바꿔줘",
+    {...blank, marks: [m]},
+    {selected: ["0"]},
+    create,
+    true,
+  )!;
+  assert.match(g.hint, /\/marks\/0\/borderOverrides/);
+  assert.match(g.hint, /\["250\/276",0\]/);
+  assert(!g.set);
+  const no = mapGuidance("미국과 일본 국경선만 남겨줘", blank, {}, create)!;
+  assert.match(no.hint, /육상 국경선이 없다/);
+  assert(!no.set?.borderOverrides);
+  assert(!mapGuidance("두 점 사이에 선분을 그려", blank, {}, create));
+});
+test("AI composes coast, province and border styles using the print schema", () => {
+  const m = inserted(
+    "세계 주·도 지도에 국경선은 굵은 실선 해안선은 굵기 0.85 파란 점선 주·도 경계는 얇은 일점쇄선",
+  ) as WorldMapMark;
+  assert.equal(m.divisions?.country, "world");
+  assert.deepEqual(m.borderStyle?.dash, []);
+  assert.equal(m.divisions?.dash?.length, 4);
+  assert.equal(m.coastStyle?.strokeWidth, 0.85);
+  assert.equal(m.coastStyle?.stroke, "#245590");
+  assert.equal(m.coastStyle?.cap, "round");
+  const n = inserted("미국 캐나다 국경선만 남겨줘") as WorldMapMark;
+  assert(n.borderOverridesOnly && n.borders);
+  assert.deepEqual(n.borderOverrides?.[0].ids, ["124", "840"]);
+  assert.doesNotThrow(() => worldMap(n));
+});

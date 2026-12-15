@@ -40,6 +40,7 @@ import { sequences, type Studio } from './useMapStudio'
 import { Toggle, Swatch, LabelField, Measure, mapPalette as palette } from './MapInputs'
 import { MapClassesPanel } from './MapData'
 import { AreaJoins } from './AreaJoins'
+import { BoundaryPanel } from './boundaries/BoundaryPanel'
 import { BorderControls } from './BorderControls'
 import { LensControls } from './lens/LensControls'
 import { DistrictControls } from './DistrictControls'
@@ -226,6 +227,12 @@ function RegionStyle({ s }: { s: Studio }) {
         )}
       </div>
       <RegionPattern s={s} />
+      {s.m.type === 'worldMap' && s.regions.length > 1 && !!s.border.fromRegions(s.regions).length && (
+        <button className="ms-field" onClick={() => s.border.open('borders', s.border.fromRegions(s.regions))}>
+          <ScanLine />
+          선택국 사이 국경선 편집
+        </button>
+      )}
       {s.m.type === 'worldMap' && !s.m.divisions && (
         <>
           {!s.points.length && (
@@ -413,6 +420,7 @@ function Labels({ s }: { s: Studio }) {
 }
 export function MapInspector({ s }: { s: Studio }) {
   const { m, ids } = s
+  const lining = s.mode === 'edit' && s.tool === 'border' && m.type === 'worldMap'
   const painting = s.mode === 'edit' && s.tool === 'paint'
   const zonePanel = s.mode === 'edit' && (s.zone.row || s.tool === 'zone')
   const routePanel = s.mode === 'edit' && (s.road.row || s.tool === 'track')
@@ -435,7 +443,8 @@ export function MapInspector({ s }: { s: Studio }) {
       {routePanel && <RoutePanel s={s} />}
       {zonePanel && <ZonePanel s={s} />}
       {painting && <PaintPanel s={s} />}
-      {!painting && !routePanel && !zonePanel && s.mode !== 'print' && (
+      {lining && <BoundaryPanel s={s} m={m} />}
+      {!lining && !painting && !routePanel && !zonePanel && s.mode !== 'print' && (
         <>
           {m.categories && s.tool === 'select' && !plane && (
             <section className="ms-section">

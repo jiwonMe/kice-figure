@@ -1,0 +1,206 @@
+.mb-panel h3 button,
+.mb-panel .mb-link {
+  font-size: 11px;
+  color: #8ed2ff;
+  gap: 4px;
+}
+.mb-panel h3 small {
+  margin-left: auto;
+}
+.mb-panel .mb-heading {
+  margin-top: 3px;
+  padding-top: 11px;
+  border-top: 1px solid var(--ms-line);
+}
+.mb-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.mb-style-head,
+.mb-presets,
+.mb-options,
+.mb-chips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.mb-style-head {
+  gap: 6px;
+}
+.mb-paper,
+.mb-mini {
+  display: flex;
+  align-items: center;
+  border-radius: 5px;
+  background: #fff;
+  height: 32px;
+  overflow: hidden;
+  padding-inline: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.mb-mini {
+  height: 18px;
+  width: 32px;
+  flex: none;
+  padding-inline: 3px;
+  border-radius: 4px;
+}
+.mb-edit .mb-sample,
+.mb-panel .mb-mini .mb-sample,
+.map-studio .mb-custom button .mb-sample,
+.map-studio .mb-edit button .mb-sample {
+  min-width: 0;
+  width: 100%;
+  height: 20px;
+  stroke: none;
+  stroke-width: 0;
+  overflow: visible;
+}
+.map-studio .mb-edit .mb-presets {
+  background: #202022;
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+.map-studio .mb-edit .mb-presets button {
+  min-width: 0;
+  flex: 1;
+  height: 29px;
+  padding-inline: 3px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.mb-edit .mb-color {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 6px;
+}
+.mb-edit .mb-color .ms-measure:last-child {
+  grid-column: 1/-1;
+}
+.mb-edit .mb-repeat button {
+  padding: 2px;
+  width: 24px;
+  height: 25px;
+}
+.map-studio .mb-edit .mb-more {
+  justify-content: flex-start;
+  gap: 4px;
+  font-size: 11px;
+  color: #c6c6c8;
+  padding-left: 0;
+}
+.mb-more[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.mb-panel .mb-options button {
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+  padding-inline: 2px;
+  background: #ffffff0b;
+  font-size: 11px;
+}
+.mb-panel .mb-options button[aria-pressed='true'] {
+  background: #164d73;
+  color: #badeff;
+}
+.mb-chips {
+  flex-wrap: wrap;
+  max-height: 78px;
+  overflow: auto;
+}
+.map-studio .mb-chips button {
+  border-radius: 5px;
+  min-width: 0;
+  background: #0d99ff22;
+  color: #99d2ff;
+  font-size: 11px;
+  height: auto;
+  padding: 4px 7px;
+  gap: 5px;
+}
+.map-studio .mb-chips button svg {
+  width: 12px;
+  height: 12px;
+}
+.mb-custom {
+  overflow: auto;
+  max-height: 230px;
+  min-height: 36px;
+}
+.mb-custom .ms-row {
+  border-radius: 6px;
+  gap: 2px;
+}
+.mb-custom .ms-row[data-current] {
+  background: #0d99ff24;
+}
+.map-studio .mb-custom button {
+  padding: 0;
+  min-width: 24px;
+  height: 30px;
+}
+.map-studio .mb-custom button:first-child {
+  min-width: 0;
+  flex: 1;
+  gap: 7px;
+  justify-content: flex-start;
+  font-size: 11px;
+}
+.mb-custom button span + span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.map-studio .mb-custom button svg {
+  width: 13px;
+}
+.mb-surface .mb-hit {
+  cursor: pointer;
+}
+.mb-surface .mb-glass {
+  filter: drop-shadow(0 3px 6px #0003);
+}
+.mb-gizmo {
+  font-family: var(--font);
+  font-weight: 500;
+}
+.mb-gizmo text {
+  paint-order: normal;
+  letter-spacing: 0;
+}
+.mb-grab {
+  outline: 0;
+  touch-action: none;
+}
+.mb-grip {
+  fill: white;
+  stroke: #0d99ff;
+  stroke-width: 1.6;
+}
+.mb-grab:is([data-engaged], :focus-visible) .mb-grip {
+  fill: #0d99ff;
+  stroke: white;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 2px #0d99ff);
+}
+.mb-dock {
+  cursor: grab;
+  touch-action: none;
+}
+.mb-dock:active {
+  cursor: grabbing;
+}
+.mb-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #a8a8ac;
+  font-size: 11px;
+  padding-inline: 4px;
+}

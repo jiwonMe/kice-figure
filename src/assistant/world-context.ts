@@ -14,6 +14,9 @@ export const coordinateRequest =
   /좌표망|(?:위경|경위)도(?:좌표도|격자)|해안선없이.*(?:경위도|위경도|위선|경선)|(?:경위도|위경도).*해안선없이/;
 export function worldTerms(m: WorldMapMark) {
   const words = new Set(["세계지도 세계지리", projectionNames[m.projection ?? "miller"]]);
+  if (m.borderOverrides?.length) words.add("국경선 지정 국경 강조");
+  if (m.coastStyle) words.add("해안선");
+  if (m.divisions?.country === "world") words.add("세계 주도 주·도 프로빈스 행정구역");
   if (m.routes?.length) {
     words.add("경로 이동 항로");
     for (const r of m.routes) {
@@ -82,6 +85,7 @@ export function mapSearchQuery(text: string) {
       ((trip.test(q) || roadRequest.test(q)) && worldIntent(text).korean))
   )
     return text + " 한국지리 이동 교통로 노선도 경유점";
+  if (/국경선?|프로빈스|세계주·?도/.test(q) && !/한반도|한국지도/.test(q)) return text + " 세계지도 세계지리";
   if (!trip.test(q) || /(시군|행정구역|한국지도|시도별|koreamap)/i.test(q)) return text;
   const hits = cityMentions(text);
   if (hits.length < 2) return text;

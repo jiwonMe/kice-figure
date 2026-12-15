@@ -2,7 +2,7 @@ import { SearchSelect } from '@/components/ui/search-select'
 import { CoordinateGridControls } from './CoordinateGridControls'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { composeKorea, recomposeKorea } from '../../src/maps/map-compose'
-import { ChevronDown, MapPinned, RotateCcw, Ruler } from 'lucide-react'
+import { ChevronDown, MapPinned, RotateCcw, Ruler, Spline } from 'lucide-react'
 import { koreaLayout, type KoreaInset, type KoreaMapMark } from '../../src/maps/korea-map'
 import { type WorldMapMark } from '../../src/maps/world-map'
 import { RouteControls } from './RouteControls'
@@ -303,9 +303,18 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
   const change = (patch: Partial<WorldMapMark>, key?: string) => s.change({ ...m, ...patch }, s.ids, key)
   return (
     <>
+      <button
+        className="ms-field"
+        onClick={() =>
+          s.border.open(m.divisions?.isolate && m.divisions.country !== 'world' ? 'divisions' : 'borders')
+        }
+      >
+        <Spline />
+        {s.border.solo ? '주·도와 외곽선 편집' : '국경선과 해안선 편집'}
+      </button>
       <DivisionStyle s={s} m={m} />
       <div className="ms-duo">
-        {!m.divisions?.isolate && (
+        {!s.border.solo && (
           <Toggle checked={!!m.borders} change={(borders) => change({ borders })}>
             국경선
           </Toggle>

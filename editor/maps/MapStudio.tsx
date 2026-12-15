@@ -111,6 +111,7 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
     else if (s.mode !== 'edit') s.setMode('edit')
     else if (s.panel !== 'canvas') s.side('canvas')
     else if (s.drawing) s.cancelPen()
+    else if (s.tool === 'border' && s.border.edges.length) s.border.select('borders')
     else if (s.tool !== 'select') s.setTool('select')
     else if (s.zone.pick) s.zone.points.length ? s.zone.focus() : s.select([])
     else if (s.road.pick) s.road.points.length ? s.road.focus(s.road.index) : s.select([])
@@ -128,11 +129,15 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
       s.dialogOpen
     )
       return
+    const border = s.tool === 'border' && s.mode === 'edit'
     const k = e.key.toLowerCase(),
       mod = e.metaKey || e.ctrlKey
     if (mod && k === 'z') s.step(e.shiftKey)
     else if (mod && k === 'y') s.step(true)
     else if (mod && k === 'enter') save()
+    else if (border && mod && k === 'a') s.border.selectVisible()
+    else if (border && mod && e.shiftKey && k === 'c') s.border.copy()
+    else if (border && mod && e.shiftKey && k === 'v') s.border.paste()
     else if (mod && k === 'a' && s.zone.pick && s.mode === 'edit') s.zone.selectAll()
     else if (mod && k === 'd' && s.zone.pick && s.mode === 'edit') s.zone.duplicate()
     else if (mod && k === 'a' && s.road.pick && s.mode === 'edit') s.road.selectAll()
@@ -144,11 +149,15 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
     } else if (mod || e.altKey) return
     else if (k === ' ' && !(e.target instanceof HTMLButtonElement)) s.hold(true)
     else if (s.tool === 'paint' && s.mode === 'edit' && !e.shiftKey && s.paint.shortcut(k)) {
+    } else if (k === 'b' && s.m.type === 'worldMap' && !coordinateGrid(s.m)) {
+      if (border) s.setTool('select')
+      else s.border.open()
     } else if (k === 'o' && e.shiftKey) s.setTool('zone')
     else if (k === 'r' && e.shiftKey) s.setTool('track')
     else if (k === 'enter' && s.drawing && !(e.target instanceof HTMLButtonElement)) s.pen.complete()
     else if (k === 'backspace' || k === 'delete') {
-      if (s.drawing) s.pen.step()
+      if (border && s.border.edges.length) s.border.patch({ hidden: true })
+      else if (s.drawing) s.pen.step()
       else if (s.mode === 'edit' && s.zone.pick) s.zone.remove()
       else if (s.mode === 'edit' && s.road.pick) s.road.remove()
       else if (s.mode === 'edit' && s.districts.length) styleDistrict(s, 'clear')
@@ -192,6 +201,8 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
       ? '학생용 도판에는 편집 표시와 대조용 지명이 나오지 않습니다.'
       : s.mode === 'proof'
         ? '파란 지명과 기호를 대조하세요. 지명 표시는 저장되지 않습니다.'
+        : tools === 'border'
+          ? '국경선 클릭 · Shift 또는 Ctrl/⌘로 여러 선 선택 · Delete 숨기기 · Esc 완료'
         : tools === 'paint'
           ? '드래그로 연속 칠하기 · Shift로 지우기 · F 색 추출 · 숫자 키로 분류 선택 · Esc 완료'
           : tools === 'detail'
