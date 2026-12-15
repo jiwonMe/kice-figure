@@ -3,7 +3,6 @@ import {
   changeBoundary,
   clearBoundary,
   dragBoundary,
-  getOverride,
   lineInk,
   selectedEdges,
   type LinePick,
@@ -11,28 +10,24 @@ import {
 } from '../../../src/maps/boundaries/edit'
 import { edgeIds } from '../../../src/maps/boundaries/network'
 import { boundaryFrames } from './frames'
-import { countryPairs, type MapBoundaryStyle, type WorldMapMark } from '../../../src/maps/world-map'
+import { countryPairs, divisionPairs, type MapBoundaryStyle, type WorldMapMark } from '../../../src/maps/world-map'
 import { type LineLayer, type BoundaryInk } from '../../../src/maps/boundaries/lines'
 import { frameCountries } from '../../../src/maps/map-edit'
-import { divisionParent } from '../../../src/maps/division-index'
-import { countries, type MapObject } from '../../../src/maps/map-places'
+import { divisionKey, divisionParent } from '../../../src/maps/division-index'
+import type { MapObject } from '../../../src/maps/map-places'
 import { coordinateGrid } from '../../../src/maps/coordinate-grid'
-
-const names = new Map(countries.map((p) => [p.id, p.name]))
-const title = (id: string) =>
-  edgeIds(id)
-    .map((k) => names.get(k) ?? k)
-    .sort((a, b) => a.localeCompare(b, 'ko'))
-    .join(' · ')
+import { edgeList, edgeVisibility, type PairLayer } from './edge-list'
 
 type Edit = MapBoundaryStyle & { hidden?: boolean }
 type Props = {
   m: MapObject
   editing: boolean
+  ready: boolean
+  hasRegions: boolean
   change: (m: WorldMapMark, ids?: string[], key?: string) => void
   activate: () => void
   notify: (v: string) => void
-  feature: (v: 'boundary' | 'countryPair' | 'lineGrip') => void
+  feature: (v: 'boundary' | 'countryPair' | 'divisionPair' | 'lineGrip') => void
   cancelDrag: React.MutableRefObject<(() => void) | null>
 }
 type Drag = {
@@ -43,7 +38,17 @@ type Drag = {
   target: WorldMapMark
 }
 
-export function useBoundaryTool({ m, editing, change, activate, notify, feature, cancelDrag }: Props) {
+export function useBoundaryTool({
+  m,
+  editing,
+  ready,
+  hasRegions,
+  change,
+  activate,
+  notify,
+  feature,
+  cancelDrag,
+}: Props) {
   const [target, set] = useState<LinePick>({ layer: 'borders', edges: [] })
   const [hot, highlight] = useState('')
   const [clipboard, save] = useState<BoundaryInk>()
@@ -51,27 +56,48 @@ export function useBoundaryTool({ m, editing, change, activate, notify, feature,
   const drag = useRef<Drag | undefined>(undefined)
   const world = m.type === 'worldMap' && !coordinateGrid(m) ? m : undefined
   const solo = !!(world?.divisions?.isolate && world.divisions.country !== 'world')
-  const pairs = useMemo(() => {
-    const edges = world && !solo ? countryPairs(world) : []
-    return edges.map((e) => ({ ...e, name: title(e.id) })).sort((a, b) => a.name.localeCompare(b.name, 'ko'))
-  }, [!!world, solo, world?.joins, world?.include, world?.divisions?.isolate, world?.divisions?.countries])
-  const index = useMemo(() => new Map(pairs.map((q) => [q.id, q])), [pairs])
-  const pick: LinePick =
+  const layer: LineLayer =
     target.layer === 'divisions' && !world?.divisions
-      ? { layer: 'borders', edges: [] }
+      ? 'borders'
       : solo && target.layer === 'borders'
-        ? { layer: 'divisions', edges: [] }
-        : { ...target, edges: target.edges.filter((k) => index.has(k)) }
-  const { edges, layer } = pick
-  const frames = useMemo(() => (editing && world && !solo ? boundaryFrames(world) : []), [editing, world, solo])
+        ? 'divisions'
+        : target.layer
+  const listLayer: PairLayer = layer === 'divisions' || solo ? 'divisions' : 'borders'
+  const local = listLayer === 'divisions'
+  const category = local ? (world?.divisions?.scheme ? '권역 경계' : '주·도 경계') : '국경선'
+  const unitKey = world?.divisions && divisionKey(world.divisions)
+  const national = useMemo(
+    () => (world && !solo ? countryPairs(world) : []),
+    [!!world, solo, world?.joins, world?.include, world?.exclude, world?.divisions?.isolate, unitKey],
+  )
+  const loadLocal = ready && !!unitKey && (hasRegions || (editing && local))
+  const internal = useMemo(() => (loadLocal && world ? divisionPairs(world) : []), [unitKey, loadLocal])
+  const activePairs = local ? internal : national
+  const {
+    rows: pairs,
+    index,
+    title,
+    find,
+  } = useMemo(() => edgeList(world, listLayer, activePairs), [listLayer, activePairs])
+  const { edits, hidden } = useMemo(() => edgeVisibility(world, listLayer), [world, listLayer])
+  const edges = useMemo(
+    () => (target.layer === layer ? target.edges.filter((k) => index.has(k)) : []),
+    [target, layer, index],
+  )
+  const pick: LinePick = { layer, edges }
+  const frames = useMemo(
+    () => (editing && world && ready ? boundaryFrames(world, listLayer) : []),
+    [editing, world, ready, listLayer],
+  )
   const visible = useMemo(() => new Set(frames.flatMap((f) => f.edges.map((e) => e.id))), [frames])
   const current = preview ?? world
   const ink = current && lineInk(current, pick)
   const last = edges.at(-1)
-  const active = current && getOverride(current, last)
+  const hiddenCount = useMemo(() => edges.filter((id) => hidden(index.get(id)!)).length, [edges, index, hidden])
+  const selectionHidden = hiddenCount > 0
   const caption =
     edges.length > 1
-      ? edges.length + '개 국경선'
+      ? edges.length + '개 ' + category
       : last
         ? title(last)
         : layer === 'frame'
@@ -108,9 +134,9 @@ export function useBoundaryTool({ m, editing, change, activate, notify, feature,
   function select(layer: LineLayer, edges: string[] = []) {
     if (drag.current) clear()
     highlight('')
-    set({ layer, edges: layer === 'borders' ? [...new Set(edges)] : [] })
+    set({ layer, edges: layer === 'borders' || layer === 'divisions' ? [...new Set(edges)] : [] })
   }
-  function open(layer: LineLayer = 'borders', edges: string[] = []) {
+  function open(layer: LineLayer = world?.divisions ? 'divisions' : 'borders', edges: string[] = []) {
     if (!world) return
     activate()
     select(layer, edges)
@@ -119,22 +145,33 @@ export function useBoundaryTool({ m, editing, change, activate, notify, feature,
   function choose(key: string, add = false) {
     if (!index.has(key)) return
     const list = add ? (edges.includes(key) ? edges.filter((k) => k !== key) : [...edges, key]) : [key]
-    select('borders', list)
-    if (list.length) feature('countryPair')
+    select(listLayer, list)
+    if (list.length) feature(local ? 'divisionPair' : 'countryPair')
   }
   function selectVisible() {
-    if (!world || solo) return
+    if (!world) return
     const edges = [...visible]
-    select('borders', edges)
-    if (!edges.length) notify('현재 지도 안에 선택할 국경선이 없습니다.')
+    select(listLayer, edges)
+    if (!edges.length) notify('현재 지도 안에 선택할 선이 없습니다.')
   }
   function fromRegions(ids: string[], mode: 'between' | 'outline' | 'each' = 'between') {
     const parents = [...new Set(ids.map((id) => divisionParent(id) ?? id))]
-    return selectedEdges(pairs, parents, mode)
+    return selectedEdges(national, parents, mode)
+  }
+  function fromDivisions(ids: string[], mode: 'between' | 'outline' | 'each' = 'between') {
+    return selectedEdges(internal, ids, mode)
+  }
+  function openFor(regions: string[]) {
+    if (!world?.divisions || !regions.length) {
+      open()
+      return
+    }
+    const between = regions.length > 1 ? fromDivisions(regions) : []
+    open('divisions', between.length ? between : fromDivisions(regions, 'outline'))
   }
   function patch(value: Edit, key?: string) {
     if (!world) return
-    if (edges.length) feature('countryPair')
+    if (edges.length) feature(local ? 'divisionPair' : 'countryPair')
     change(changeBoundary(world, pick, value), [], key && 'ink-' + layer + '-' + edges.join('+') + '-' + key)
   }
   function reset() {
@@ -144,6 +181,10 @@ export function useBoundaryTool({ m, editing, change, activate, notify, feature,
   function frame(keys: string[]) {
     if (!world || !keys.length) return
     const ids = [...new Set(keys.flatMap(edgeIds))]
+    if (local) {
+      change(frameCountries(world, ids), [])
+      return
+    }
     const framed = frameCountries({ ...world, divisions: undefined }, ids)
     change({ ...framed, divisions: world.divisions }, [])
   }
@@ -166,11 +207,20 @@ export function useBoundaryTool({ m, editing, change, activate, notify, feature,
   }
   return {
     solo,
+    local,
+    category,
+    find,
+    hidden,
+    edits,
+    listLayer,
+    fromDivisions,
     open,
+    openFor,
     layer,
     edges,
     ink,
-    active,
+    selectionHidden,
+    hiddenCount,
     hot,
     title,
     caption,

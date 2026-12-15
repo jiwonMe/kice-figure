@@ -223,3 +223,19 @@
 .ms-road-editor .mb-edit {
   min-width: 0;
 }
+.mb-country {
+  margin-right: 6px;
+  font-size: 10px;
+  color: #acbbcd;
+}
+.mb-custom .ms-row {
+  height: 32px;
+}
+.map-studio .mb-chips button {
+  max-width: 100%;
+}
+.mb-chips button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

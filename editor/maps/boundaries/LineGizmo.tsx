@@ -114,7 +114,7 @@ export function LineGizmo({ s, at, u, controls }: Props) {
   }
   function handle(kind: BoundaryHandle, x: number, y: number) {
     const vertical = kind === 'width' || kind === 'casing'
-    const text = (tool.edges.length ? '국경선' : tool.caption) + ' ' + captions[kind] + ' 조절'
+    const text = (tool.edges.length ? s.border.category : tool.caption) + ' ' + captions[kind] + ' 조절'
     return (
       <g
         transform={'translate(' + x + ' ' + y + ')'}

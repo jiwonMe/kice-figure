@@ -230,6 +230,20 @@ function RegionStyle({ s }: { s: Studio }) {
         )}
       </div>
       <RegionPattern s={s} />
+      {s.m.type === 'worldMap' &&
+        s.m.divisions &&
+        !s.points.length &&
+        (['between', 'outline'] as const).map((mode) => {
+          if (mode === 'between' && s.regions.length < 2) return null
+          const edges = s.border.fromDivisions(s.regions, mode)
+          return edges.length ? (
+            <button key={mode} className="ms-field" onClick={() => s.border.open('divisions', edges)}>
+              <ScanLine />
+              {mode === 'between' ? '선택 지역 사이 경계 편집' : '선택 지역 외곽 경계 편집'}
+              <small>{edges.length}</small>
+            </button>
+          ) : null
+        })}
       {s.m.type === 'worldMap' && s.regions.length > 1 && !!s.border.fromRegions(s.regions).length && (
         <button className="ms-field" onClick={() => s.border.open('borders', s.border.fromRegions(s.regions))}>
           <ScanLine />

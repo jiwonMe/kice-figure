@@ -124,6 +124,15 @@ test("region filters and contrast mode preserve deliberate exceptions without tu
   assert.doesNotMatch(await svg({...sparse, divisions: {...sparse.divisions, boundaries: "none"}}), /#eb6913|#3d4578/);
 });
 
+test("revealing one line from a blank province layer does not bring back every other line", async () => {
+  const empty: WorldMapMark = {...colored, divisions: {...colored.divisions!, boundaries: "none"}};
+  const next = changeBoundary(empty, pick, {stroke: "#c02251"});
+  assert.equal(next.divisions?.borderOverridesOnly, true);
+  const printed = await svg(next);
+  assert.match(printed, /#c02251/);
+  assert.doesNotMatch(printed, /#8a7879/);
+});
+
 test("named macroregions support the same pen and reject invalid or repeated pairs", async () => {
   const m = focusDivisions(base, "392:regions");
   const pairs = divisionPairs(m);

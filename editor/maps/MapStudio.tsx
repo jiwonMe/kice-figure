@@ -114,7 +114,7 @@ export default function MapStudio({ initial, initialTool, initialFocus, creating
     else if (s.mode !== 'edit') s.setMode('edit')
     else if (s.panel !== 'canvas') s.side('canvas')
     else if (s.drawing) s.cancelPen()
-    else if (s.tool === 'border' && s.border.edges.length) s.border.select('borders')
+    else if (s.tool === 'border' && s.border.edges.length) s.border.select(s.border.listLayer)
     else if (s.tool !== 'select') s.setTool('select')
     else if (s.zone.pick) s.zone.points.length ? s.zone.focus() : s.select([])
     else if (s.road.pick) s.road.points.length ? s.road.focus(s.road.index) : s.select([])
@@ -159,7 +159,7 @@ export default function MapStudio({ initial, initialTool, initialFocus, creating
     } else if (k === 'b' && e.shiftKey) s.drawBoundary()
     else if (k === 'b' && s.m.type === 'worldMap' && !coordinateGrid(s.m)) {
       if (border) s.setTool('select')
-      else s.border.open()
+      else s.border.openFor(s.regions)
     } else if (k === 'o' && e.shiftKey) s.setTool('zone')
     else if (k === 'r' && e.shiftKey) s.setTool('track')
     else if (k === 'enter' && s.drawing && !(e.target instanceof HTMLButtonElement)) s.pen.complete()

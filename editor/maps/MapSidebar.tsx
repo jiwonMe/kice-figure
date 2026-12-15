@@ -268,7 +268,7 @@ export function MapSidebar({ s }: { s: Studio }) {
     const matched = new Set(all)
     return marked.filter((id) => matched.has(id))
   }, [matches, only, marked, pins.join('|')])
-  const borderList = s.tool === 'border' && s.mode === 'edit' && !korea && !plane && !s.border.solo
+  const borderList = s.tool === 'border' && s.mode === 'edit' && !korea && !plane
   const windowed = useRowWindow(cities || borderList ? 0 : choices.length, 32)
   const list = windowed.ref
   const fallback = useMemo(() => {
@@ -320,7 +320,7 @@ export function MapSidebar({ s }: { s: Studio }) {
     return (
       <aside className="ms-left">
         {scope}
-        <BoundaryList s={s} m={m} />
+        <BoundaryList key={s.border.listLayer} s={s} />
       </aside>
     )
   return (

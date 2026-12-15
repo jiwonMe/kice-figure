@@ -624,6 +624,8 @@ export function useMapStudio(
   const border = useBoundaryTool({
     m,
     editing: tool === 'border' && mode === 'edit',
+    ready: atlas.ready,
+    hasRegions: !!regions.length,
     change,
     notify,
     feature,

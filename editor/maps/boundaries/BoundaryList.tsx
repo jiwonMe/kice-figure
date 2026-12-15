@@ -1,34 +1,23 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { Check, CheckCheck, EyeOff, LocateFixed, Scan, Search, Spline, X } from 'lucide-react'
 import { ContextMenu } from 'radix-ui'
-import { countries } from '../../../src/maps/map-places'
-import { inScope, pairId } from '../../../src/maps/boundaries/network'
-import type { WorldMapMark } from '../../../src/maps/world-types'
 import { modifier, union, type Studio } from '../useMapStudio'
 import { useRowWindow } from '../useRowWindow'
 import { BoundaryContext } from './BoundarySurface'
 
-const names = new Map(
-  countries.map((p) => [p.id, [p.id, p.name, ...(p.alias ?? [])].join(' ').normalize('NFKC').toLowerCase()]),
-)
 type Tab = 'all' | 'here' | 'edited'
-export function BoundaryList({ s, m }: { s: Studio; m: WorldMapMark }) {
+export function BoundaryList({ s }: { s: Studio }) {
   const [text, search] = useState('')
   const [tab, filter] = useState<Tab>('all')
   const b = s.border
-  const edits = useMemo(() => new Map(m.borderOverrides?.map((q) => [pairId(...q.ids), q])), [m.borderOverrides])
+  const { edits, category } = b
   const rows = useMemo(() => {
-    const terms = text
-      .normalize('NFKC')
-      .trim()
-      .toLowerCase()
-      .split(/[\s·,，/–—-]+/)
-      .filter(Boolean)
+    const match = b.find(text)
     return b.pairs.filter((p) => {
       if ((tab === 'edited' && !edits.has(p.id)) || (tab === 'here' && !b.visible.has(p.id))) return false
-      return terms.every((q) => p.ids.some((a) => names.get(a)?.includes(q) || a === q))
+      return match(p)
     })
-  }, [tab, text, b.pairs, b.visible, edits])
+  }, [tab, text, b.pairs, b.visible, edits, b.find])
   const w = useRowWindow(rows.length, 32, 80)
   const anchor = useRef('')
   const previous = useRef<HTMLElement | null>(null)
@@ -43,7 +32,7 @@ export function BoundaryList({ s, m }: { s: Studio; m: WorldMapMark }) {
     w.reveal(rows.findIndex((p) => p.id === current))
   }, [current])
   function go(id: string) {
-    b.select('borders', [id])
+    b.select(b.listLayer, [id])
     b.frame([id])
     s.side('canvas')
   }
@@ -53,7 +42,7 @@ export function BoundaryList({ s, m }: { s: Studio; m: WorldMapMark }) {
       const last = rows.findIndex((q) => q.id === id)
       if (first !== -1 && last !== -1) {
         const span = rows.slice(Math.min(first, last), Math.max(first, last) + 1).map((q) => q.id)
-        b.select('borders', union(b.edges, first > last ? span.reverse() : span))
+        b.select(b.listLayer, union(b.edges, first > last ? span.reverse() : span))
         return
       }
     }
@@ -63,7 +52,7 @@ export function BoundaryList({ s, m }: { s: Studio; m: WorldMapMark }) {
   return (
     <>
       <div className="ms-list-head">
-        <div className="ms-tabs" role="group" aria-label="국경선 목록 범위">
+        <div className="ms-tabs" role="group" aria-label={category + ' 목록 범위'}>
           {(
             [
               ['all', '전체'],
@@ -76,12 +65,12 @@ export function BoundaryList({ s, m }: { s: Studio; m: WorldMapMark }) {
             </button>
           ))}
           <button
-            aria-label="검색된 국경선 모두 선택"
+            aria-label={'검색된 ' + category + ' 모두 선택'}
             disabled={!rows.length}
-            title={rows.length + '개 국경선 선택'}
+            title={rows.length + '개 ' + category + ' 선택'}
             onClick={(e) =>
               b.select(
-                'borders',
+                b.listLayer,
                 union(
                   modifier(e) ? b.edges : [],
                   rows.map((q) => q.id),
@@ -96,8 +85,8 @@ export function BoundaryList({ s, m }: { s: Studio; m: WorldMapMark }) {
           <Search />
           <input
             ref={s.search}
-            aria-label="국경선 검색"
-            placeholder="국가명 한 개 또는 두 개"
+            aria-label={category + ' 검색'}
+            placeholder={b.local ? '지역명 두 개 또는 코드' : '국가명 한 개 또는 두 개'}
             value={text}
             onChange={(e) => search(e.target.value)}
             onKeyDown={(e) => {
@@ -114,7 +103,7 @@ export function BoundaryList({ s, m }: { s: Studio; m: WorldMapMark }) {
           />
           {text ? (
             <button
-              aria-label="국경선 검색 지우기"
+              aria-label={category + ' 검색 지우기'}
               onClick={() => {
                 search('')
                 s.search.current?.focus()
@@ -127,7 +116,9 @@ export function BoundaryList({ s, m }: { s: Studio; m: WorldMapMark }) {
           )}
         </div>
         <div className="mb-count">
-          <span role="status">국경선 {rows.length}개</span>
+          <span role="status">
+            {category} {rows.length}개
+          </span>
           <span>{selected.size ? selected.size + '개 선택' : '두 번 눌러 확대'}</span>
         </div>
       </div>
@@ -137,10 +128,12 @@ export function BoundaryList({ s, m }: { s: Studio; m: WorldMapMark }) {
             {!rows.length && (
               <div className="ms-empty">
                 {text
-                  ? '일치하는 육상 국경선이 없습니다.'
+                  ? b.local
+                    ? '맞닿은 지역을 찾을 수 없습니다.'
+                    : '일치하는 육상 국경선이 없습니다.'
                   : tab === 'here'
-                    ? '현재 도곽 안에 국경선이 없습니다.'
-                    : '따로 설정한 국경선이 없습니다.'}
+                    ? '현재 도곽 안에 표시할 경계가 없습니다.'
+                    : '따로 설정한 선이 없습니다.'}
                 {tab !== 'all' && <button onClick={() => filter('all')}>전체에서 찾기</button>}
               </div>
             )}
@@ -149,8 +142,7 @@ export function BoundaryList({ s, m }: { s: Studio; m: WorldMapMark }) {
               const changed = edits.get(q.id),
                 active = selected.has(q.id),
                 here = b.visible.has(q.id)
-              const hidden =
-                !m.borders || changed?.hidden || (!changed && m.borderOverridesOnly) || !inScope(m, q.ids)
+              const hidden = b.hidden(q)
               return (
                 <div
                   className="ms-place"
@@ -162,8 +154,9 @@ export function BoundaryList({ s, m }: { s: Studio; m: WorldMapMark }) {
                 >
                   <button
                     aria-pressed={active}
-                    aria-label={q.name + ' 국경선'}
+                    aria-label={[q.group, q.name, category].filter(Boolean).join(' ')}
                     title={
+                      (q.group ? q.group + ' · ' : '') +
                       q.name +
                       (hidden ? ' · 인쇄에서 숨김' : '') +
                       (!here ? ' · 지도 밖' : '') +
@@ -183,13 +176,16 @@ export function BoundaryList({ s, m }: { s: Studio; m: WorldMapMark }) {
                     <span className="ms-order">
                       {active ? <Check /> : hidden ? <EyeOff /> : changed ? <Spline /> : null}
                     </span>
-                    <span className="ms-name">{q.name}</span>
+                    <span className="ms-name">
+                      {q.group && <span className="mb-country">{q.group}</span>}
+                      {q.name}
+                    </span>
                     {!here && <LocateFixed />}
                   </button>
                   <button
                     className="ms-add"
                     aria-label={q.name + ' 확대'}
-                    title="두 나라가 보이도록 이동"
+                    title={b.local ? '두 지역이 보이도록 이동' : '두 나라가 보이도록 이동'}
                     onClick={() => go(q.id)}
                   >
                     <Scan />
@@ -211,16 +207,16 @@ export function BoundaryList({ s, m }: { s: Studio; m: WorldMapMark }) {
           }}
         >
           <Scan />
-          선택 국경선 확대
+          선택 {category} 확대
         </button>
         <button
           onClick={() => {
-            b.select('borders')
+            b.select(b.listLayer, b.edges)
             s.side('options')
           }}
         >
           <Spline />
-          기본선 설정
+          {selected.size ? '선택선 편집' : '기본선 설정'}
         </button>
       </div>
     </>

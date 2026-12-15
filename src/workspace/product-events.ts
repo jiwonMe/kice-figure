@@ -103,6 +103,7 @@ export const products = {
       "paintCountry",
       "boundary",
       "countryPair",
+      "divisionPair",
       "lineGrip",
       "choices",
       "worksheet",

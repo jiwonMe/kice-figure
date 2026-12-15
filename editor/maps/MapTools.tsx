@@ -90,7 +90,7 @@ export function Tools({ s }: { s: Studio }) {
             key={id}
             data-tool={id}
             data-short={shortTools[id]}
-            onClick={() => (id === 'border' ? s.border.open() : s.setTool(id))}
+            onClick={() => (id === 'border' ? s.border.openFor(s.regions) : s.setTool(id))}
             aria-pressed={tool === id}
             aria-label={name}
             title={name + ' · ' + key}
@@ -177,6 +177,17 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
         </ContextMenu.Label>
         {world && s.regions.length > 0 && !s.points.length && (
           <>
+            {world.divisions &&
+              s.regions.length >= 2 &&
+              !!s.border.fromDivisions(s.regions).length &&
+              item(Spline, '선택한 지역 사이 경계 편집', () =>
+                s.border.open('divisions', s.border.fromDivisions(s.regions)),
+              )}
+            {world.divisions &&
+              !!s.border.fromDivisions(s.regions, 'outline').length &&
+              item(ScanLine, '선택한 지역 외곽 경계 편집', () =>
+                s.border.open('divisions', s.border.fromDivisions(s.regions, 'outline')),
+              )}
             {s.regions.length >= 2 &&
               !!s.border.fromRegions(s.regions).length &&
               item(Spline, '선택한 국가 사이 국경선 편집', () =>

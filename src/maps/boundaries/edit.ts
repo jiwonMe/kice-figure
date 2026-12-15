@@ -70,7 +70,11 @@ export function changeBoundary(
           divisions: {
             ...m.divisions,
             ...(pick.edges.length ? {borderOverrides: setOverrides(m, pick, patch)} : patch),
-            ...(m.divisions.boundaries === "none" && {boundaries: "all"}),
+            ...(m.divisions.boundaries === "none" &&
+              !patch.hidden && {
+                boundaries: "all",
+                ...(pick.edges.length > 0 && {borderOverridesOnly: true}),
+              }),
           },
         }
       : m;

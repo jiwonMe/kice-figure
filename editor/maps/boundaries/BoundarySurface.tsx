@@ -2,8 +2,8 @@ import { useId, useMemo, useState, type PointerEvent } from 'react'
 import { Check, ClipboardPaste, Copy, CornerUpLeft, Eye, EyeOff, Scan, Spline } from 'lucide-react'
 import { ContextMenu } from 'radix-ui'
 import type { WorldMapMark } from '../../../src/maps/world-map'
-import { getOverride } from '../../../src/maps/boundaries/edit'
-import { inScope, type ProjectedEdge } from '../../../src/maps/boundaries/network'
+import { EdgeTargets } from './EdgeTargets'
+import { type ProjectedEdge } from '../../../src/maps/boundaries/network'
 import { insideFrame } from '../../../src/maps/enlargement-frame'
 import type { Studio } from '../useMapStudio'
 import { LineGizmo } from './LineGizmo'
@@ -20,7 +20,7 @@ export function BoundarySurface({ s, m, u }: { s: Studio; m: WorldMapMark; u: nu
   const id = useId()
   const current = b.edges.at(-1)
   const [focus, at] = useState<Focus>()
-  const frames = b.layer === 'borders' ? b.frames : []
+  const frames = b.layer === b.listLayer ? b.frames : []
   const anchor = useMemo(() => {
     if (!current) return
     for (const [i, layer] of frames.entries()) {
@@ -37,7 +37,7 @@ export function BoundarySurface({ s, m, u }: { s: Studio; m: WorldMapMark; u: nu
     }
   }, [current, frames, focus])
   const selected = new Set(b.edges)
-  function press(e: PointerEvent<SVGPathElement>, edge: ProjectedEdge, i: number) {
+  function press(e: PointerEvent<SVGGraphicsElement>, edge: ProjectedEdge, i: number) {
     if (!e.isPrimary) return
     e.stopPropagation()
     if (e.button !== 0 && e.button !== 2) return
@@ -84,65 +84,7 @@ export function BoundarySurface({ s, m, u }: { s: Studio; m: WorldMapMark; u: nu
                   onPointerEnter={() => b.hover('')}
                 />
               )}
-              <g fill="none" pointerEvents="none">
-                {edges.map((q) => {
-                  const row = getOverride(m, q.id)
-                  const invisible =
-                    !m.borders || row?.hidden || (!row && m.borderOverridesOnly) || !inScope(m, q.ids)
-                  const hot = b.hot === q.id,
-                    active = selected.has(q.id)
-                  return (
-                    <g key={q.id}>
-                      {invisible && (
-                        <path
-                          d={q.d}
-                          stroke="#5e879f"
-                          strokeWidth="1"
-                          strokeDasharray="3 3"
-                          strokeOpacity=".55"
-                          vectorEffect="non-scaling-stroke"
-                        />
-                      )}
-                      {(hot || active) && (
-                        <path
-                          d={q.d}
-                          stroke={active ? '#0d99ff' : '#168aec'}
-                          strokeWidth={active ? 6 : 4}
-                          strokeOpacity={active ? 0.28 : 0.35}
-                          strokeLinecap="round"
-                          vectorEffect="non-scaling-stroke"
-                        />
-                      )}
-                    </g>
-                  )
-                })}
-              </g>
-              {edges.map((q) => (
-                <path
-                  key={q.id}
-                  d={q.d}
-                  className="mb-hit"
-                  data-border={q.id}
-                  data-active={selected.has(q.id) || undefined}
-                  fill="none"
-                  stroke="transparent"
-                  strokeWidth={9}
-                  vectorEffect="non-scaling-stroke"
-                  pointerEvents="stroke"
-                  onPointerEnter={() => b.hover(q.id)}
-                  onPointerDown={(e) => press(e, q, i)}
-                  onContextMenu={(e) => {
-                    if (e.ctrlKey && e.button === 0) {
-                      e.preventDefault()
-                      e.stopPropagation()
-                      return
-                    }
-                    if (!selected.has(q.id)) b.choose(q.id, e.shiftKey || e.ctrlKey || e.metaKey)
-                  }}
-                >
-                  <title>{b.title(q.id)}</title>
-                </path>
-              ))}
+              <EdgeTargets {...{ width, height, edges, u, s, press }} frame={i} />
             </g>
           </g>
         )
@@ -167,14 +109,14 @@ export function BoundaryContext({ s, restore }: { s: Studio; restore: () => void
         <ContextMenu.Label>{b.caption}</ContextMenu.Label>
         {has && (
           <>
-            <ContextMenu.Item onSelect={() => b.patch({ hidden: !b.active?.hidden })}>
-              {b.active?.hidden ? <Eye /> : <EyeOff />}
-              {b.active?.hidden ? '선택 국경선 표시' : '선택 국경선 숨기기'}
+            <ContextMenu.Item onSelect={() => b.patch({ hidden: !b.selectionHidden })}>
+              {b.selectionHidden ? <Eye /> : <EyeOff />}
+              선택 {b.category} {b.selectionHidden ? '표시' : '숨기기'}
               <kbd>Delete</kbd>
             </ContextMenu.Item>
             <ContextMenu.Item onSelect={b.fit}>
               <Scan />
-              선택 국경선에 맞춤
+              선택 {b.category}에 맞춤
             </ContextMenu.Item>
             <ContextMenu.Separator />
           </>
@@ -187,11 +129,11 @@ export function BoundaryContext({ s, restore }: { s: Studio; restore: () => void
         </ContextMenu.Item>
         <ContextMenu.Item onSelect={b.reset}>
           <CornerUpLeft />
-          {has ? '기본 국경선으로 되돌리기' : '선 모양 초기화'}
+          {has ? (b.local ? '기본 경계로 되돌리기' : '기본 국경선으로 되돌리기') : '선 모양 초기화'}
         </ContextMenu.Item>
         <ContextMenu.Separator />
         {has && (
-          <ContextMenu.Item onSelect={() => b.select('borders')}>
+          <ContextMenu.Item onSelect={() => b.select(b.listLayer)}>
             <Spline />
             기본선 편집
           </ContextMenu.Item>

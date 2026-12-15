@@ -27,13 +27,14 @@ export function DivisionScope({ s, m }: Props) {
   const [pending, offer] = useState<string>()
   useEffect(() => offer(undefined), [m])
   const count = m.divisions?.regions?.length ?? 0
+  const edits = m.divisions?.borderOverrides?.length ?? 0
   const [picker, setPicker] = useState(false)
   const multi = current === 'world'
   const picked = s.regions.filter((id) => divisionCountries.includes(id))
   const apply = (key: string) => (key === 'world' ? s.worldLayer() : s.divisions(key))
   const change = (next: string) => {
-    if (next === current) return
-    if (count && (next !== 'world' || m.divisions?.scheme)) offer(next)
+    if (next === key || (multi && next === current)) return
+    if ((count || edits) && (next !== 'world' || m.divisions?.scheme)) offer(next)
     else apply(next)
   }
   return (
@@ -130,7 +131,11 @@ export function DivisionScope({ s, m }: Props) {
       {pending !== undefined && (
         <div role="alert" className="ms-note">
           <p>
-            {names.get(current)} {schemeName(key)} 표시 {count}개가 지워집니다. 국가별 표시와 지점은 유지됩니다.
+            {names.get(current)} {schemeName(key)}에서{' '}
+            {[count ? '지역 표시 ' + count + '개' : '', edits ? '개별 경계 ' + edits + '개' : '']
+              .filter(Boolean)
+              .join('와 ')}
+            가 지워집니다. 국가별 표시와 지점은 유지됩니다.
           </p>
           <div className="ms-row">
             <button onClick={() => offer(undefined)}>취소</button>
@@ -165,7 +170,11 @@ export function DivisionStyle({ s, m }: Props) {
             ['none', '없음'],
           ] as const
         ).map(([id, name]) => (
-          <button key={id} aria-pressed={kind === id} onClick={() => patch({ boundaries: id })}>
+          <button
+            key={id}
+            aria-pressed={kind === id && !d.borderOverridesOnly}
+            onClick={() => patch({ boundaries: id, borderOverridesOnly: undefined })}
+          >
             {name}
           </button>
         ))}
@@ -192,6 +201,12 @@ export function DivisionStyle({ s, m }: Props) {
       )}
       <button className="ms-field" onClick={() => s.border.open('divisions')}>
         {unit} 경계 세부 편집
+        {!!d.borderOverrides?.length && (
+          <small>
+            {d.borderOverridesOnly ? '개별선만 · ' : ''}
+            {d.borderOverrides.length}개
+          </small>
+        )}
       </button>
       {(['840', '124'].includes(d.country) ||
         (d.country === 'world' && (!d.countries || d.countries.some((id) => id === '840' || id === '124')))) && (
