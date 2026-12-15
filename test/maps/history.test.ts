@@ -74,3 +74,22 @@ test("city clues and route cards preserve the printed site identifiers without g
   );
   assert.ok(journey.routes?.every((r) => r.mode === "curve" && r.arrow === "end" && r.dash?.length));
 });
+test("period headings and numbered cards preserve the five cities and the order of travel", () => {
+  const [m] = sourceMarks("2023-CSAT-segyesa-Q14");
+  assert.ok(m.type === "worldMap" && m.pins);
+  assert.deepEqual(
+    m.pins.map((p) => p.placeLabel?.text),
+    ["튀니스", "세비야", "오랑", "카이로", "다마스쿠스"],
+  );
+  assert.ok(m.pins.every((p) => p.card?.titleSize && p.card.fitLines && p.leader));
+  assert.ok(m.pins[4].label.includes("[[(가)]]"));
+  const [route, legend] = sourceMarks("2024-SEP-segyesa-Q16");
+  assert.ok(route.type === "worldMap" && route.pins);
+  assert.ok(legend.type === "symbolLegend" && legend.entries[0].symbol === "sequence");
+  assert.deepEqual(
+    route.pins.map((p) => p.card?.badge),
+    ["1", "2", "3", "4"],
+  );
+  assert.ok(route.pins.every((p) => p.card?.connector === "dashed" && p.card.leaderHalo && p.leader));
+  assert.equal(route.pins.filter((p) => p.label.includes("__황제__")).length, 3);
+});
