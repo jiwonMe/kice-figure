@@ -1,4 +1,5 @@
 import svgpath from "svgpath";
+import {measuredEllipse} from "../ellipse.js";
 import type {coordinates} from "../coordinates.js";
 import {tidy, type Declaration} from "../source.js";
 import type {MathInspection, Vec} from "../types.js";
@@ -48,13 +49,22 @@ export function pointT(q: Declaration, ins: MathInspection, c: View, p: Vec, fal
     if (p.x === center.x && p.y === center.y) return fallback;
     return tidy((Math.atan2(center.y - p.y, p.x - center.x) / (2 * Math.PI) + 1) % 1);
   }
+  if (q.kind === "Ellipse") {
+    const t = measuredEllipse(ins.parameters?.[q.id])?.parameter(p);
+    if (t !== undefined) return tidy(t);
+  }
   const hit = closest(p, fallback);
-  if (["Function", "FunctionGraph"].includes(q.kind) && +f.xMax > +f.xMin) {
+  const samples = ins.parameters?.[q.id] ?? [];
+  const fixed = +f.xMax > +f.xMin;
+  // Symbolic bounds such as xMin=${a} are resolved by ClassGeo. Read
+  // the endpoint pixels instead of connecting the 48 coarse t samples.
+  const x0 = fixed ? c.canvas({x: +f.xMin, y: 0}).x : samples[0]?.x;
+  const x1 = fixed ? c.canvas({x: +f.xMax, y: 0}).x : samples.at(-1)?.x;
+  if (["Function", "FunctionGraph"].includes(q.kind) && x0 !== undefined && x1 !== undefined && x1 > x0) {
     // On steep graphs most motion is vertical. Invert the same polyline
     // ClassGeo draws, including a support hidden from the print. End marks
     // (SVG arcs) are decorations, not parts of the function.
-    const x0 = c.canvas({x: +f.xMin, y: 0}).x;
-    const span = (+f.xMax - +f.xMin) * c.scale;
+    const span = x1 - x0;
     const param = (x: number) => (x - x0) / span;
     const d = ins.paths[q.id] || ins.guides?.[q.id];
     if (d)
@@ -70,7 +80,6 @@ export function pointT(q: Declaration, ins: MathInspection, c: View, p: Vec, fal
     return tidy(clamp(hit.value() ?? param(p.x)));
   }
   // ClassGeo's own t samples also cover nonuniform parametric curves.
-  const samples = ins.parameters?.[q.id] ?? [];
   const n = samples.length - 1;
   for (let i = 1; i <= n; i++) {
     const a = samples[i - 1],

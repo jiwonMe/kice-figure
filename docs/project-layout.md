@@ -14,6 +14,7 @@
 | 대화문과 그림 자리 | [문단과 여백 계산](../src/diagrams/exam-dialogue-layout.ts) · [선택한 그림 감싸기](../src/workspace/dialogue-group.ts) | [화자와 답란](../editor/diagrams/ExamDialogueControls.tsx) · [손잡이](../editor/diagrams/exam-dialogue-handles.ts) · [편집 방법](maps.md#그림을-끼워-넣은-대화문) |
 | 선택, 드래그, 단축키 | [Stage.tsx](../editor/canvas/Stage.tsx) | [선택 상태](../editor/canvas/useSelection.ts), [조작점](../editor/canvas/gizmo.ts), [과학 조작점 연결](../editor/science-handles.ts) |
 | 교점과 윤곽에 점 맞추기 | [직선과 호, 경로 교차](../src/graphics/snap) · [작도점의 이동 범위](../src/math/snapping) · [펜과 보조선](../src/drawing/snap-surfaces.ts) | [캔버스 레이어와 자석 버튼](../editor/canvas/snapping) · [수학 작도판](../editor/math/useMathSnapping.ts) |
+| 맞춘 점에 작도 관계 연결 | [점과 경로 판정](../src/math/snapping/link.ts) · [작도 엔진 검증](../src/math/snapping/verify-links.ts) · [기출 교점 검사](../test/math/reference-snaps.test.ts) | [점 옆 연결 메뉴](../editor/math/PointLinks.tsx) · [도판 AI에 보낼 후보](../editor/ai/mathAttachments.ts) · [명령 검증](../src/assistant/math-attachments.ts) |
 | 수학 작도와 연동점 | [작도식 처리](../src/math) · [이동할 입력과 해 찾기](../src/math/motion) | [작도판](../editor/math/MathPaper.tsx) · [손잡이](../editor/math/PointTrace.tsx) · [다른 점 고정](../editor/math/holds) · [사용법](math.md) |
 | 단면과 확률 교구 | [단면과 투영](../src/math/sections) · [교구](../src/probability) | [단면 편집](../editor/math/sections) · [카드·공·타일](../editor/probability) |
 | 우측 속성과 데이터 입력 | [Inspector.tsx](../editor/Inspector.tsx) | [공통 입력](../editor/properties), [시트](../editor/charts/Spreadsheet.tsx) |

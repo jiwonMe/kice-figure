@@ -61,7 +61,10 @@ export function linkQuery(s: Source, v: View, id: string, z: number, targets: ()
     row = s.byId.get(id);
   if (!frame || !row || !p || !canConnect(s, id)) return;
   const c = coordinates(frame, v.scene);
-  const tolerance = Math.max(0.000001, Math.min(0.12 / z, 0.16) / c.scale);
+  // A graph is printed as short chords in paper units. Zooming in must
+  // not discard a contact over rounding in that fixed print geometry.
+  // At 1000% the 0.02-unit floor is still just 0.2 screen pixels.
+  const tolerance = Math.max(0.000001, Math.max(0.02, Math.min(0.12 / z, 0.16)) / c.scale);
   const epsilon = tolerance * c.scale;
   const result: LinkQuery = {id, at: c.world(p), tolerance, pairs: [], paths: [], detach: row.kind !== "FreePoint"};
   const intersection = row.kind === "Intersect";

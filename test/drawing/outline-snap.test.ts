@@ -88,3 +88,15 @@ test("intersections of a point's travel with another target are reachable on tha
   const hit = findSnap([vertical], p(3, 18), 1, {travel: {edges: horizontal.edges}});
   near(hit?.at, p(0, 0));
 });
+
+test("the intersection of two other curves a fraction of a pixel off the parent is not a reachable crossing", () => {
+  const a = make("a", line(-100, -0.03, 100, 0.07));
+  const b = make("b", line(-100, 0.07, 100, -0.03));
+  const travel = {edges: horizontal.edges, target: horizontal};
+  const targets = [horizontal, a, b];
+  near(findSnap(targets, p(0, 0), 1)?.at, p(0, 0.02));
+  assert(!findSnap(targets, p(0, 0), 1, {travel}));
+  const hit = findSnap(targets, p(39, -1), 1, {travel});
+  near(hit?.at, p(40, 0));
+  assert.deepEqual(hit?.contacts.map(({target}) => target.id), ["h", "b"]);
+});

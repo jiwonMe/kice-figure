@@ -4,6 +4,7 @@ import type {Boundary} from "../../graphics/snap/pick.js";
 import {axesInfo, axisPath} from "../axes.js";
 import {coordinates, length} from "../coordinates.js";
 import {parentsOf} from "../dependencies.js";
+import {measuredEllipse} from "../ellipse.js";
 import {kindTitle} from "../edit.js";
 import {pathKinds, pointKinds, type Source, type Declaration} from "../source.js";
 import type {MathInspection, MathScene, Vec} from "../types.js";
@@ -57,7 +58,22 @@ export function pathBoundary(s: Source, q: Declaration, v: View, path: string, z
       return item;
     }
   }
+  // The print uses 180 chords per full ellipse. At high zoom their
+  // intersections drift away from the true roots. Preserve clipped paths.
   const edges = outlineEdges(path, 0.012 / z);
+  if (
+    kind === "Ellipse" &&
+    edges.length >= 4 &&
+    length(edges[0].a, edges.at(-1)!.b) < 0.001 &&
+    !/[Mm]/.test(path.slice(1))
+  ) {
+    const ellipse = measuredEllipse(v.inspection.parameters?.[id]);
+    if (ellipse) {
+      item.path = ellipse.path;
+      item.edges = outlineEdges(ellipse.path, 0.004 / z);
+      return item;
+    }
+  }
   if ((kind === "Line" || kind === "Ray") && a && b && edges.length && length(a, b) > 1e-6) {
     const size = length(a, b);
     const x = (b.x - a.x) / size,

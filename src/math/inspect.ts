@@ -1,7 +1,8 @@
+import svgpath from "svgpath";
 import {coordinates} from "./coordinates.js";
 import {setFrame} from "./edit.js";
 import {exportSvgFromString} from "./engine.js";
-import {appendDeclarations, engineInput, formatRow, pointKinds, pathKinds, readSource} from "./source.js";
+import {appendDeclarations, engineInput, formatRow, pointKinds, pathKinds, readSource, type Source} from "./source.js";
 import type {Vec, Frame, MathDiagramMark, MathInspection} from "./types.js";
 import {vectors} from "./vectors.js";
 import type {MathResult} from "./render.js";
@@ -44,6 +45,9 @@ export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true
     const f = pointKinds.has(r.kind)
       ? {visible: true, isGuide: false, pointSize: 3, pointColor: color, pointShape: '"circle"', labelColor: color}
       : {
+          // ClassGeo cuts printed dashes into subpaths. Ask the inspection
+          // render for the underlying locus, preserving real domain breaks.
+          lineDash: undefined,
           lineColor: color,
           labelColor: color,
           ...(guideIds.has(r.id) && {visible: true, isGuide: false, label: undefined}),
@@ -144,6 +148,7 @@ export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true
     // A valid advanced construction should stay viewable and editable in
     // source form even if it does not support color annotations.
   }
+  includeGraphRoots(source, paths, points);
   const frame = source.frame;
   const guides: Record<string, string> = Object.create(null);
   for (const id of guideIds)
@@ -160,4 +165,37 @@ export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true
     ...(Object.keys(seeds).length && {seeds}),
     ...(guideIds.size && {guides}),
   };
+}
+
+/** Graph paths are sampled chords. When the engine has already solved an
+ * intersection, insert that sample in the hit path shared by selection,
+ * projection and snapping. Never bridge gaps or extend the drawn domain. */
+function includeGraphRoots(source: Source, paths: Record<string, string>, points: Record<string, Vec>) {
+  const roots = new Map<string, Vec[]>();
+  for (const q of source.rows) {
+    if (q.kind !== "Intersect" || !points[q.id]) continue;
+    for (const key of q.positional) {
+      const kind = source.byId.get(key)?.kind;
+      if (!paths[key] || (kind !== "Function" && kind !== "FunctionGraph")) continue;
+      if (!roots.has(key)) roots.set(key, []);
+      roots.get(key)!.push(points[q.id]);
+    }
+  }
+  for (const [key, contacts] of roots) {
+    const graph = svgpath(paths[key]).abs();
+    graph.iterate((segment, _, x, y) => {
+      if (segment[0] !== "L" && segment[0] !== "H") return;
+      const dx = segment[1] - x,
+        dy = segment[0] === "L" ? segment[2] - y : 0;
+      if (!dx) return;
+      const matched = contacts.filter((p) => {
+        const t = (p.x - x) / dx;
+        return t > 0 && t < 1 && Math.abs(p.y - y - t * dy) < 0.16;
+      });
+      if (!matched.length) return;
+      matched.sort((a, b) => (a.x - b.x) / dx);
+      return [...matched.map((p) => ["L", p.x, p.y]), segment];
+    });
+    paths[key] = graph.toString();
+  }
 }

@@ -64,6 +64,46 @@ function sheet(dsl = fixture, z = 1) {
   return {dsl, scene, inspection, world, point, query, sample, guide};
 }
 
+test("CAL-10 catches the crossing in a dash gap without changing the printed guide", () => {
+  const original = mathEntry("CAL-10")!.dsl;
+  const dashed = sheet(original);
+  const solid = sheet(original.replace(", lineDash=[4,4]", ""));
+  assert.notDeepEqual(dashed.scene.items, solid.scene.items);
+  const pair = dashed.guide.filter((item) => item.id === "f" || item.id === "h");
+  for (const zoom of [0.5, 1, 8]) {
+    const snap = findSnap(pair, dashed.inspection.points.Q, zoom);
+    assert.equal(snap?.kind, "intersection");
+    assert(length(snap.at, dashed.point(1, 1)) < 0.02);
+  }
+  assert.equal(dashed.inspection.paths.h, solid.inspection.paths.h);
+});
+
+test("a point constrained to a full ellipse meets the upper crossing of a dashed segment at 1000%", () => {
+  const ellipse = readFileSync("test/math/fixtures/snap-ellipse.kicedraw", "utf8").replace(
+    "FreePoint(1.15, 1.67)",
+    "PointOnPath(e, t=0.165)",
+  );
+  const drawing = sheet(ellipse, 10);
+  const y = 2 * Math.sqrt(1 - (1.27 / 3) ** 2);
+  const {hit, next} = drawing.sample("P").move(drawing.point(1.272, y + 0.003));
+  assert.equal(hit.snap.kind, "intersection");
+  assert.match(next.dsl, /P: PointOnPath\(e, t=/);
+  assert(length(next.world("P"), v(1.27, y)) < 0.00002);
+});
+
+test("a point on a graph with a computed domain can meet the dashed diagonal without leaving the graph", () => {
+  const dsl = mathEntry("CAL-10")!.dsl.replace("---annotations---", "W: PointOnPath(f, t=0.6)\n---annotations---");
+  const drawing = sheet(dsl, 8);
+  const {hit, next} = drawing.sample("W").move(drawing.point(1.001, 1));
+  assert.equal(hit.snap.kind, "intersection");
+  assert.deepEqual(
+    hit.snap.contacts.map(({target}) => target.id),
+    ["f", "h"],
+  );
+  assert.match(next.dsl, /W: PointOnPath\(f, t=/);
+  assert(length(next.world("W"), v(1, 1)) < 0.0001);
+});
+
 test("a free point snaps to both kinds of intersection or a shape, including the negative-y half of the circle", () => {
   const {point, sample} = sheet();
   const {move} = sample("P");

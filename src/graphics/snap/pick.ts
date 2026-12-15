@@ -109,6 +109,10 @@ export function findSnap(targets: Boundary[], query: Vec, zoom: number, options:
         }
       }
     }
+    // On a named path, both the cue and the candidate must include the
+    // path the point is travelling on. A nearby third curve can round to
+    // almost the same pixel without sharing this exact crossing.
+    if (travel && travel.target?.edges === travel.edges) continue;
     for (let j = 0; j < i; j++) {
       const prior = nearby[j];
       if (options.acceptCrossing && !options.acceptCrossing(prior.target, target)) continue;

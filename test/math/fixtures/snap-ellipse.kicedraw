@@ -1,0 +1,14 @@
+@version: "1.1.0"
+@printWidthMm: 65
+@frame: x=-4, y=-3.7, width=8, height=7.1
+F: FreePoint(-2.2360679775, 0)
+G: FreePoint(2.2360679775, 0)
+V: FreePoint(0, 2)
+e: Ellipse(focus1=F, focus2=G, through=V)
+A: FreePoint(1.27, -2.4)
+B: FreePoint(1.27, 2.6)
+AB: Segment(A -> B)
+P: FreePoint(1.15, 1.67)
+---annotations---
+ann_AB: Annotation(AB, visible=true, lineDash=[4,4])
+ann_P: Annotation(P, visible=true, label="$\mathrm{P}$", labelPosition="top-left")

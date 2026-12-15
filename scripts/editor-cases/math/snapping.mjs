@@ -168,6 +168,40 @@ export default {
     await wait(360);
     assert.match((await get()).dsl, /P: Intersect\(AB, CD, index=0\)/);
   },
+  async mathAttachEllipse({page, wait, get, shot}) {
+    await page.getByLabel("JSON 파일 열기").setInputFiles("test/math/fixtures/snap-ellipse.kicedraw");
+    const canvas = page.locator(".mc-direct");
+    const h = handles(canvas);
+    await h("P").waitFor();
+    // The ellipse has radii 3 and 2. The chosen x falls midway between
+    // print samples. No named intersection exists before the drag.
+    const target = async () => {
+      const [x, y] = await position(h("B"));
+      const [, bottom] = await position(h("A"));
+      const scale = (bottom - y) / 5;
+      return [x, y + scale * (2.6 - 2 * Math.sqrt(1 - (1.27 / 3) ** 2))];
+    };
+    await page.mouse.move(...(await target()));
+    await page.mouse.wheel(0, -2500);
+    await wait(360);
+    const [x, y] = await target();
+    await page.mouse.move(...(await position(h("P"))));
+    await page.mouse.down();
+    await page.mouse.move(x - 3, y + 2, {steps: 6});
+    await canvas.locator('[data-snap-targets="e AB"]').waitFor();
+    await page.mouse.up();
+    await canvas.locator('[data-slot="point-links"]').click();
+    const item = page.getByRole("menuitem", {name: "교점에 연결 · e × AB", exact: true});
+    await item.hover();
+    await moved(h("P"), [x, y], 0, 0, 0.1);
+    await shot("math-attach-ellipse");
+    await item.click();
+    await wait(340);
+    await moved(h("P"), [x, y], 0, 0, 0.1);
+    const {dsl} = await get();
+    assert.match(dsl, /P: Intersect\(e, AB, index=\d+\)/);
+    assert.match(dsl, /lineDash=\[4,4\]/);
+  },
   async mathAttachCircle({page, wait, get, shot}) {
     await page.goto("http://figure.test/?math=mathCrossing");
     const canvas = page.locator(".mc-direct"),
