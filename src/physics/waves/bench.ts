@@ -57,7 +57,7 @@ export function opticalBench(m: OpticalBenchMark) {
         diagramGuide(p, {from: a, to: b, ...(extension && {dash: [5, 3]})}, a, b, fs);
     if (m.construction?.showFoci !== false)
       for (const pt of [construction.left, construction.right]) p.circle(pt.x, pt.y, fs * 0.12, 0, "black");
-    if (construction.visible && construction.image) {
+    if (m.construction?.showImage !== false && construction.visible && construction.image) {
       const b = construction.image;
       arrow(p, b);
       offsetLabel(p, b.part.label, b.tip, fs, 0, -Math.sign(b.height) * fs * 0.7);

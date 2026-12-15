@@ -131,6 +131,27 @@ export default {
     assert.match(b.dsl, /mathrm\{D\}/);
     assert(b.x > a.x + a.width);
   },
+  async creationScience({page, shot, json, wait}) {
+    await start(page);
+    await button(page, "창작 도구 열기");
+    const dlg = page.locator(".creation-dialog");
+    const search = field(dlg, "창작 도구 검색");
+    await search.fill("렌즈");
+    await search.press("Enter");
+    await selectChoice(field(dlg, "보이는 내용"), "setup");
+    await field(dlg, "물체 거리").fill("20");
+    await dlg.locator('.creation-view[data-stale="false"] img').waitFor();
+    await wait(160);
+    await shot("create-science-setup");
+    await button(dlg, "도판에 적용");
+    await dlg.waitFor({state: "hidden"});
+    await button(page, "도판 AI 닫기");
+    const [m] = (await json()).marks;
+    assert.equal(m.type, "opticalBench");
+    assert.equal(m.construction.showImage, false);
+    assert.equal(m.construction.showRays, false);
+    assert.equal(m.parts.length, 2);
+  },
   async creationLocal({page, shot, wait, json}) {
     await start(page);
     const log = await service(page, () => done);
@@ -159,6 +180,8 @@ export default {
     assert.equal(first.type, "signalPlot");
     assert.equal(first.series[0].knots[2].y, 1);
     assert.equal(second.series[0].knots[2].y, -3);
+    assert.equal(first.xAxis.unit, second.xAxis.unit);
+    assert.equal(first.yAxis.unit, second.yAxis.unit);
     assert.equal(left.encode.update.text.value, "(가)");
     assert.equal(right.encode.update.text.value, "(나)");
     assert.equal(log.length, 0);

@@ -1,3 +1,6 @@
+import {collision} from "./science/collision.js";
+import {wave} from "./science/wave.js";
+import {lens, pendulum} from "./science/physics.js";
 import {parabolaTangent, projection} from "./math/calculus.js";
 import {normal, discrete} from "./math/distribution.js";
 import {section, box} from "./math/spatial.js";
@@ -23,6 +26,10 @@ export const catalog: readonly Tool[] = [
   commonChord,
   triangle,
   motion,
+  collision,
+  wave,
+  lens,
+  pendulum,
   market,
 ];
 const index = new Map(catalog.map((t) => [t.id, t]));

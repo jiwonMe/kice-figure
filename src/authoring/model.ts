@@ -18,19 +18,27 @@ export type ToolInfo = {
 };
 export type Tool = ToolInfo & {
   fields: Fields;
-  build: (input: unknown) => {args: Call["args"]; panel: Panel};
+  prepare: (input: unknown) => {args: Call["args"]; paint: (others: Call[]) => Panel};
 };
 export function defineTool<F extends Fields>({
   fields,
   draw,
   ...info
-}: ToolInfo & {fields: F; draw: (input: Input<F>) => Panel}): Tool {
+}: ToolInfo & {fields: F; draw: (input: Input<F>, peers: ReadonlyArray<Readonly<Input<F>>>) => Panel}): Tool {
   return {
     ...info,
     fields,
-    build(raw) {
+    prepare(raw) {
       const args = readFields(fields, raw);
-      return {args, panel: draw(args)};
+      // Peers have already been decoded by this exact tool. Share data, not marks.
+      return {
+        args,
+        paint: (others) =>
+          draw(
+            args,
+            others.filter((c) => c.tool === info.id).map((c) => c.args as Input<F>),
+          ),
+      };
     },
   };
 }

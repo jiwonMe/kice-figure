@@ -77500,6 +77500,9 @@
                 "text"
               ]
             },
+            "showImage": {
+              "type": "boolean"
+            },
             "showRays": {
               "type": "boolean"
             },

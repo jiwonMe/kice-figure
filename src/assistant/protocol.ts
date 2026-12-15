@@ -1,7 +1,7 @@
 import {noteInstructions, validNoteRequest, type NoteRequest} from "../illustration/note-protocol.js";
 import {answerFormat, validLabelPath, type Output, type AnswerFormat} from "./output.js";
 import {directEdit} from "./references.js";
-import {creativeInstructions, validCreation, type Creation} from "./creation.js";
+import {creativeInstructions, validCreation, type Creation} from "./creation-wire.js";
 import {territoryPrompt} from "./territories.js";
 import {nativePolicy, nativePreference} from "./native.js";
 /** Both connection modes accept the same bounded Figure Studio operation.

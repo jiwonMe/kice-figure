@@ -387,16 +387,19 @@ export function BenchControls(props: Props) {
                   </>
                 )}
               </p>
+              {toggle(['construction', 'showImage'], '상 표시', true)}
               {toggle(['construction', 'showRays'], '대표 광선', true)}
               {toggle(['construction', 'showFoci'], '초점 표시', true)}
-              <OffsetFields
-                fields={fields}
-                p={['construction', 'imageLabel']}
-                value={c.imageLabel}
-                label="계산된 상 표기"
-                fs={fs}
-                dy={-Math.sign(solution.image?.height ?? 1) * fs * 0.7}
-              />
+              {c.showImage !== false && (
+                <OffsetFields
+                  fields={fields}
+                  p={['construction', 'imageLabel']}
+                  value={c.imageLabel}
+                  label="계산된 상 표기"
+                  fs={fs}
+                  dy={-Math.sign(solution.image?.height ?? 1) * fs * 0.7}
+                />
+              )}
             </>
           )}
         </Section>

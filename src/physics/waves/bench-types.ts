@@ -74,6 +74,7 @@ export interface ThinLens {
   object: string;
   focalLength: number;
   imageLabel?: OffsetLabel;
+  showImage?: boolean;
   showRays?: boolean;
   showFoci?: boolean;
 }

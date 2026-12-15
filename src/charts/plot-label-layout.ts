@@ -26,8 +26,12 @@ export function arrangePlotLabels(m: SignalPlotMark, only?: {i: number; j: numbe
   const zones: Box[] = [];
   const line = (p: Point, q: Point) => {
     const n = Math.min(80, Math.ceil(Math.hypot(p.x - q.x, p.y - q.y) / (fs * 0.35)));
-    for (let i = 1; i < n; i++)
-      zones.push({x: p.x + ((q.x - p.x) * i) / n, y: p.y + ((q.y - p.y) * i) / n, width: pad, height: pad});
+    // Very short Bézier subdivisions (notably waves) have no *interior*
+    // sample at integer steps. Always cover their midpoint.
+    for (let i = 0; i < n; i++) {
+      const f = (i + 0.5) / n;
+      zones.push({x: p.x + (q.x - p.x) * f, y: p.y + (q.y - p.y) * f, width: pad, height: pad});
+    }
   };
   for (const {axis: a, tip, source, horizontal: h, sign, ticks} of layout.axes) {
     if (a.hidden) continue;
@@ -58,7 +62,9 @@ export function arrangePlotLabels(m: SignalPlotMark, only?: {i: number; j: numbe
   for (const [i, t] of layout.traces.entries()) {
     const s = t.series;
     if (only && s.label) busy.push(labelBox(s.label, t.label, fs, fs * 0.6));
-    for (const [j, {point, knot}] of t.points.entries()) {
+    for (const [j, {point, knot, footX, footY}] of t.points.entries()) {
+      if (knot.xGuide) line(point, footX);
+      if (knot.yGuide) line(point, footY);
       if (only && (only.i !== i || only.j !== j) && knot.label)
         busy.push(labelBox(knot.label, point, fs, 0, -fs * 0.74));
       const h = knot.highlight;
@@ -145,7 +151,7 @@ export function arrangePlotLabels(m: SignalPlotMark, only?: {i: number; j: numbe
   for (const [i, t] of layout.traces.entries()) {
     const s = out.series[i];
     if (only && i !== only.i) continue;
-    const entries = s.kind === "curve" ? s.knots : only && s.kind === "wave" ? s.probes : undefined;
+    const entries = s.kind === "curve" ? s.knots : s.kind === "wave" ? s.probes : undefined;
     if (entries)
       for (const [j, q] of entries.entries()) {
         if (only && j !== only.j) continue;

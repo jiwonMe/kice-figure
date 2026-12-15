@@ -292,7 +292,7 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
       })
     }
     const image = construction.image
-    if (construction.visible && image && m.construction.imageLabel)
+    if (m.construction.showImage !== false && construction.visible && image && m.construction.imageLabel)
       labels.push(
         offsetGrip(
           m.construction.imageLabel,

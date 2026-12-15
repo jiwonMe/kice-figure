@@ -6,22 +6,34 @@ import {clean, textLabel, type Plan, type Call} from "./model.js";
 
 export type RecordOfWork = {plan: Plan; checks: string[]; warnings: string[]; names: string[]};
 export const maxPanels = 6;
-function panel(value: unknown, i: number) {
+function checked<T>(i: number, run: () => T) {
   try {
-    keys(value, ["tool", "args", "caption"], "그림");
-    const t = typeof value.tool === "string" && authorTool(value.tool);
-    ensure(t, "목록에서 창작 도구를 선택하세요.");
-    const {args, panel} = t.build(value.args ?? {});
-    const caption = value.caption === undefined ? "" : shortText("그림 기호", "", 18).read(value.caption);
-    const call: Call = {tool: t.id, args, ...(caption && {caption})};
-    ensure(
-      [panel.width, panel.height].every((n) => Number.isFinite(n) && n > 0 && n < 4096),
-      "그림 크기를 확인하세요.",
-    );
-    return {call, title: t.title, ...panel, width: Math.max(panel.width, caption.length * 19)};
+    return run();
   } catch (e) {
     throw Error(i + 1 + "번째 그림 · " + (e instanceof Error ? e.message : "입력값을 확인하세요."));
   }
+}
+function prepare(value: unknown, i: number) {
+  return checked(i, () => {
+    keys(value, ["tool", "args", "caption"], "그림");
+    const t = typeof value.tool === "string" && authorTool(value.tool);
+    ensure(t, "목록에서 창작 도구를 선택하세요.");
+    const {args, paint} = t.prepare(value.args ?? {});
+    const caption = value.caption === undefined ? "" : shortText("그림 기호", "", 18).read(value.caption);
+    const call: Call = {tool: t.id, args, ...(caption && {caption})};
+    return {
+      call,
+      paint: (calls: Call[]) =>
+        checked(i, () => {
+          const panel = paint(calls);
+          ensure(
+            [panel.width, panel.height].every((n) => Number.isFinite(n) && n > 0 && n < 4096),
+            "그림 크기를 확인하세요.",
+          );
+          return {call, title: t.title, ...panel, width: Math.max(panel.width, caption.length * 19)};
+        }),
+    };
+  });
 }
 function place(m: FigureMark, x: number, y: number): FigureMark {
   // Each constructor yields fresh marks. Changing just the root translation
@@ -49,7 +61,9 @@ export function compose(raw: unknown): {doc: FigureSpec; work: RecordOfWork} {
     Array.isArray(raw.panels) && raw.panels.length >= 1 && raw.panels.length <= maxPanels,
     "한 번에 그림을 1~6개 구성할 수 있습니다.",
   );
-  const panels = raw.panels.map(panel);
+  const prepared = raw.panels.map(prepare);
+  const calls = prepared.map((p) => p.call);
+  const panels = prepared.map((p) => p.paint(calls));
   const cols = integer("열 개수", 1, 1, 3).read(raw.columns ?? (panels.length < 4 ? panels.length : 2));
   const columns = Math.min(cols, panels.length),
     rows = Math.ceil(panels.length / columns);

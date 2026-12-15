@@ -93,7 +93,15 @@ export const opticalBench = object(
       ["top", "depth", "skew", "thickness"],
     ),
     construction: object(
-      {lens: id, object: id, focalLength: positive, imageLabel: offsetLabel, showRays: flag, showFoci: flag},
+      {
+        lens: id,
+        object: id,
+        focalLength: positive,
+        imageLabel: offsetLabel,
+        showImage: flag,
+        showRays: flag,
+        showFoci: flag,
+      },
       ["lens", "object", "focalLength"],
     ),
     guides: list(measurementSchema(anchor).guide),

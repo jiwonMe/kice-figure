@@ -1,4 +1,4 @@
-import {creativeSchema} from "./creation.js";
+import {creativeSchema} from "./creation-wire.js";
 import {noteFields} from "../illustration/note-protocol.js";
 import type {ModelRequest} from "./protocol.js";
 

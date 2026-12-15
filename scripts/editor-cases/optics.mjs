@@ -85,6 +85,14 @@ export default {
     assert.equal((await get()).parts[0].profile, "concave");
     await pick("편집할 부분", "construction");
     assert((await page.locator(".right").textContent()).includes("허상"));
+    const imageSwitch = page.locator(".right").getByText("상 표시", {exact: true}).locator("..");
+    await imageSwitch.getByText("Off", {exact: true}).click();
+    await wait();
+    assert.equal((await get()).construction.showImage, false);
+    assert.equal(await page.locator(".right").getByText("계산된 상 표기", {exact:true}).count(), 0);
+    await imageSwitch.getByText("On", {exact: true}).click();
+    await wait();
+    assert.notEqual((await get()).construction.showImage, false);
     await open("렌즈와 광학대", "2025-SEP-physics2-Q12-F01");
     const rail = await get();
     await shot("bench-rail");
