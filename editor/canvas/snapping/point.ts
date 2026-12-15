@@ -11,12 +11,12 @@ export type PointKeys = {
 }
 
 export const drawingPoints = (type: string) =>
-  ['rule', 'drawingGuide', 'bitmapPlate', 'contourDrawing'].includes(type)
+  ['rule', 'drawingGuide', 'bitmapPlate', 'contourDrawing', 'worldMap', 'koreaMap'].includes(type)
 
 export function pointHandle(h: Handle, type: string) {
   const g = h.visual
   if (!g) return false
-  if (g.kind === 'mapGrip') return g.part === 'zoneNode' || g.part === 'waypoint'
+  if (g.kind === 'mapGrip') return g.part === 'zoneNode' || g.part === 'waypoint' || !!g.pinKey
   if (g.kind === 'lineEnd') return true
   if (g.kind === 'noteEnd')
     return type === 'drawingGuide' || /^:*annotation:/.test(h.focus ?? '') || h.focus?.startsWith('guides:')
@@ -54,26 +54,38 @@ export function pointMagnet(
   return findSnap(targets, p, z, { touch: keys.pointerType === 'touch', previous, travel })
 }
 
-export function gripMagnet(h: Handle, others: Handle[], z: number, read: (parts: Set<string>) => Boundary[]) {
+export function gripMagnet(
+  h: Handle,
+  others: Handle[],
+  z: number,
+  read: (parts: Set<string>, detail?: number) => Boundary[],
+) {
   const all = others.length ? [h, ...others.filter((o) => o !== h)] : [h]
-  const parts = new Set(all.flatMap((item) => (item.focus ? [item.focus] : [])))
+  const parts = new Set(
+    all.flatMap((item) => {
+      const pin = item.visual?.kind === 'mapGrip' ? item.visual.pinKey : undefined
+      return pin || item.focus || []
+    }),
+  )
   let targets: Boundary[] | undefined
   let previous: Snap | undefined
   return (dx: number, dy: number, e: PointKeys) => {
-    targets ??= read(parts)
+    targets ??= read(parts, h.visual?.kind === 'mapGrip' ? h.visual.detail : undefined)
     let best: { dx: number; dy: number; snap: Snap } | undefined
     for (const handle of all) {
       const g = handle.visual
+      // The position handle for a labelled ellipse is offset from its geographic centre.
+      const origin = g?.kind === 'mapGrip' && g.pinKey ? { x: handle.x + g.dx, y: handle.y + g.dy } : handle
       const base =
         g?.kind === 'lineEnd'
           ? { x: handle.x + g.dx, y: handle.y + g.dy }
           : g?.kind === 'curveKnot' || g?.kind === 'mapGrip'
-            ? handle
+            ? origin
             : undefined
       if (e.shiftKey && !base) continue
       const snap = pointMagnet(
         targets,
-        { x: handle.x + dx, y: handle.y + dy },
+        { x: origin.x + dx, y: origin.y + dy },
         z,
         e,
         previous,
@@ -88,7 +100,7 @@ export function gripMagnet(h: Handle, others: Handle[], z: number, read: (parts:
           : snap.kind !== 'intersection' && snap.distance >= best.snap.distance)
       )
         continue
-      best = { dx: snap.at.x - handle.x, dy: snap.at.y - handle.y, snap }
+      best = { dx: snap.at.x - origin.x, dy: snap.at.y - origin.y, snap }
     }
     previous = best?.snap
     return best

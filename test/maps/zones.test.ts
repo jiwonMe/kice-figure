@@ -9,7 +9,7 @@ import {coordinateSheet} from "../../src/maps/coordinate-sheet.js";
 import {groundSite} from "../../src/maps/routes/draw.js";
 import {moveMap, changeProjection} from "../../src/maps/map-edit.js";
 import {zonePartOf, zoneSelectionOf, zoneKeys, removeZonePart, editZonePart} from "../../src/maps/zones/parts.js";
-import {mapBoundaries, zoneMagnets} from "../../src/maps/zones/snap.js";
+import {mapBoundaries, mapMagnets} from "../../src/maps/point-snap.js";
 import {zoneGauge, dragZoneGauge} from "../../src/maps/zones/gauge.js";
 import {zoneMarks} from "../../src/maps/zones/paint.js";
 import {zonePath} from "../../src/maps/zones/path.js";
@@ -195,13 +195,13 @@ test("a Korean island inset uses the same projected knots on screen and on the c
 });
 
 test("a zone vertex snaps to another edge and its intersection, excluding its own outline", () => {
-  const guide = zoneMagnets(sample, [{id: "coast", d: "M265,170L500,170"}]);
+  const guide = mapMagnets(sample, [{id: "coast", d: "M265,170L500,170"}]);
   assert.equal(guide({x: 322, y: 172}, 1)?.kind, "intersection");
   assert.deepEqual(guide({x: 322, y: 172}, 1)?.at, {x: 320, y: 170});
-  assert.equal(guide({x: 322, y: 172}, 1, 0)?.kind, "border");
-  assert.equal(guide({x: 322, y: 125}, 1, 0), undefined);
+  assert.equal(guide({x: 322, y: 172}, 1, {moving: new Set(["zone:0"])})?.kind, "border");
+  assert.equal(guide({x: 322, y: 125}, 1, {moving: new Set(["zone:0"])}), undefined);
   assert.equal(guide({x: 322, y: 172}, 8), undefined);
-  const route = zoneMagnets(
+  const route = mapMagnets(
     {
       ...m,
       pins: [

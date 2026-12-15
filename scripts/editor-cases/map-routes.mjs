@@ -234,8 +234,21 @@ export default {
     await site(st, 1).click();
     await site(st, 3).click({modifiers: ["Shift"]});
     assert.equal(await st.locator('.ms-via[aria-pressed="true"]').count(), 2);
+    // The two selected points must travel together. The first grip can
+    // pick up a district boundary, then releasing the magnet gives raw pixels.
+    const start = await center(site(st, 1));
     const from = await center(site(st, 3));
-    await move(page, site(st, 1), 18, -21);
+    await page.mouse.move(...start);
+    await page.mouse.down();
+    await page.mouse.move(start[0] + 18, start[1] - 21, {steps: 8});
+    await wait(180);
+    const snapped = await center(site(st, 3));
+    const head = await center(site(st, 1).locator(".handle-target, .road-site").last());
+    assert(Math.hypot(snapped[0] - from[0] - head[0] + start[0], snapped[1] - from[1] - head[1] + start[1]) < 1);
+    await page.keyboard.down("Control");
+    await page.mouse.up();
+    await page.keyboard.up("Control");
+    await wait(190);
     const to = await center(site(st, 3));
     assert(Math.abs(to[0] - from[0] - 18) < 1 && Math.abs(to[1] - from[1] + 21) < 1);
     await choose(st.locator(".ms-road-bar"), "경유점 모서리");

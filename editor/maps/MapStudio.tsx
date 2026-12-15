@@ -188,7 +188,7 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
             : tools === 'select' && s.zone.pick
               ? '선을 끌어 점 추가 · Shift 또는 Ctrl/⌘로 다중 선택 · Alt+클릭으로 모서리 전환'
               : tools === 'track'
-                ? '클릭해 경유점 추가 · 드래그로 따라 그리기 · Shift로 방향 고정 · Enter나 더블클릭으로 완료'
+                ? '클릭해 경유점 추가 · 드래그로 따라 그리기 · Shift 방향 고정 · Ctrl/⌘ 맞춤 해제 · Enter로 완료'
                 : tools === 'select' && s.road.pick
                   ? '선 더블클릭으로 점 추가 · Shift 또는 Ctrl/⌘로 여러 점 선택 · Alt+클릭으로 모서리 전환'
                   : tools === 'stamp'
@@ -196,7 +196,7 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
                     : tools === 'hand' || s.space
                       ? '드래그해 지도 범위를 옮기세요. 휠로 커서 위치를 확대합니다.'
                       : tools === 'point'
-                        ? '지도에 지점을 찍으세요. 점을 끌면 경위도가 함께 바뀝니다.'
+                        ? '클릭해 지점 추가 · 드래그해 이동 · 자석으로 경계와 교점에 맞춤 · Ctrl/⌘로 잠시 끄기'
                         : tools === 'area'
                           ? '드래그로 타원 범위를 지정하세요. 클릭하면 기본 크기로 들어갑니다.'
                           : tools === 'route'

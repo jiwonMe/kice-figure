@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import type { zoneMagnets } from '../../../src/maps/zones/snap'
+import { detailAt, fromDetail } from '../../../src/maps/world-enlargement'
+import type { mapMagnets } from '../../../src/maps/point-snap'
 import { appendZone, type ZoneStyle } from '../../../src/maps/zones/edit'
 import {
   appendSites,
@@ -18,11 +19,12 @@ import type { MapPoint } from '../../../src/maps/map-edit'
 
 type History = { sites: DraftSite[]; undone: DraftSite[] }
 const empty: History = { sites: [], undone: [] }
-type Key = { shiftKey: boolean; altKey: boolean; ctrlKey: boolean; metaKey: boolean }
+type Key = { shiftKey: boolean; altKey: boolean; ctrlKey: boolean; metaKey: boolean; pointerType?: string }
 export function useMapPen(
   m: MapObject,
   zone: boolean,
-  magnets: ReturnType<typeof zoneMagnets>,
+  magnetic: boolean,
+  magnets: ReturnType<typeof mapMagnets>,
   notify: (message: string) => void,
   accept: (m: MapObject) => void,
 ) {
@@ -54,11 +56,28 @@ export function useMapPen(
     record(p ? { sites: [{ lon: p.lon, lat: p.lat, pin }], undone: [] } : empty)
   }
   function snap(p: MapPoint, u: number, e: Key) {
+    const detail = m.type === 'worldMap' ? detailAt(m, p) : -1
+    const panel = m.type === 'worldMap' ? m.enlargements?.[detail] : undefined
+    const plain = (point: MapPoint) => (panel && m.type === 'worldMap' ? fromDetail(m, panel, point) : point)
+    const ground = plain(p),
+      zoom = panel?.zoom ?? 1
+    const paper = (point: MapPoint) =>
+      panel ? { x: p.x + (point.x - ground.x) * zoom, y: p.y + (point.y - ground.y) * zoom } : point
     const free = e.ctrlKey || e.metaKey
-    if (zone && sites.length >= 3 && !free && gap(p, points[0]) <= 10 * u) return points[0]
-    const pos = snapSite(m, p, zone || free ? 0 : 9 * u, last, e.shiftKey)
-    const contact = zone && !free ? magnets(pos, 1 / u, undefined, e.shiftKey ? last : undefined) : undefined
-    const q = contact ? { ...contact.at, contact } : pos
+    const unit = u / zoom
+    if (zone && sites.length >= 3 && !free && gap(ground, points[0]) <= 10 * unit) return points[0]
+    const touch = e.pointerType === 'touch'
+    // Reusing a pin creates a real shared endpoint. Preserve its index ahead of coincident ink.
+    const pos = snapSite(m, ground, zone || free || !magnetic ? 0 : (touch ? 13 : 9) * unit, last, e.shiftKey)
+    const contact =
+      magnetic && !free && pos.pin == null
+        ? magnets(paper(pos), 1 / u, {
+            detail,
+            touch,
+            axis: e.shiftKey && last ? paper(last) : undefined,
+          })
+        : undefined
+    const q = contact ? { ...plain(contact.at), contact } : pos
     return e.altKey ? { ...q, corner: true } : q
   }
   function complete(draft: DraftSite[] = sites) {

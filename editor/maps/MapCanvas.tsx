@@ -1,6 +1,8 @@
+import { mapSample, moveOnMap } from './point-drag'
+import { MapContact } from './MapContact'
 import { ZoneInk, ZonePaths, ZoneNodes } from './zones/ZoneOverlay'
 import { ZoneBar, ZoneContext } from './zones/ZoneBar'
-import { prepareZone, dragZone, selectZoneBox, zonePart } from './zones/gesture'
+import { prepareZone, selectZoneBox, zonePart } from './zones/gesture'
 import type { ZoneSelection } from '../../src/maps/zones/edit'
 import type { Snap } from '../../src/graphics/snap/pick'
 import { RouteContext, RouteBar } from './routes/RouteBar'
@@ -16,6 +18,7 @@ import {
   memo,
   useMemo,
   useEffect,
+  useEffectEvent,
   useRef,
   useLayoutEffect,
   useState,
@@ -37,7 +40,7 @@ import { cardViewport } from '../../src/maps/card-edit'
 import { pinLocation } from '../../src/maps/pin-coordinates'
 import { worldMap } from '../../src/maps/world-map'
 import { fontOf, mapRound, moveMap, type MapPoint } from '../../src/maps/map-edit'
-import { dragMap, inBox, marquee, type MapPart, type MapTarget } from '../../src/maps/map-drag'
+import { inBox, marquee, type MapPart, type MapTarget } from '../../src/maps/map-drag'
 import { coarse, paint, type MapMark } from './map-preview'
 import { RouteGrips } from './RouteControls'
 import { Areas, Markers, MapFurniture, InlineLabel } from './MapOverlay'
@@ -47,6 +50,7 @@ import { modifier, union, type Studio } from './useMapStudio'
 
 type Gesture = {
   pointer: number
+  touch: boolean
   at: MapPoint
   target: MapTarget
   start: MapMark
@@ -59,7 +63,8 @@ type Gesture = {
   samples?: RoutePoint[]
   action: 'move' | 'box' | 'area' | 'place' | 'detail' | 'ink'
 }
-type Sample = { p: MapPoint; shift: boolean; alt: boolean; free: boolean }
+type Sample = ReturnType<typeof mapSample>
+type Ghost = RoutePoint & { contact?: Snap }
 const Layer = memo(function Layer({ m, quick }: { m: MapMark; quick: boolean }) {
   const g = useRef<SVGGElement>(null)
   useLayoutEffect(() => {
@@ -94,7 +99,7 @@ export function MapCanvas({ s }: { s: Studio }) {
   const state = useRef(s)
   state.current = s
   const [ink, trace] = useState<RoutePoint[]>([])
-  const [ghost, aim] = useState<RoutePoint>()
+  const [ghost, aim] = useState<Ghost>()
   const [rightClick, setRightClick] = useState<{ point: MapPoint; part: MapPart }>()
   const [preview, show] = useState<MapMark>()
   const [spot, point] = useState<MapPoint>()
@@ -104,6 +109,7 @@ export function MapCanvas({ s }: { s: Studio }) {
   const [over, inside] = useState(false)
   const print = mode === 'print',
     tool = s.space ? 'hand' : s.tool
+  const zf = Math.max(0.00001, z)
   const g = gesture.current
   const draft = useMemo(
     () => (tool === 'zone' && s.pen.sites.length >= 3 ? s.pen.preview() : m),
@@ -227,6 +233,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                 : 'box'
     const start = {
       pointer: e.pointerId,
+      touch: e.pointerType === 'touch',
       at,
       target,
       start: m,
@@ -236,8 +243,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       action,
     } as Gesture
     if (action === 'ink') {
-      const p = m.type === 'worldMap' ? mapPosition(m, at) : at
-      start.samples = [s.pen.snap(p, 1 / zf, e)]
+      start.samples = [s.pen.snap(at, 1 / zf, e)]
       aim(start.samples[0])
     }
     gesture.current = start
@@ -247,14 +253,65 @@ export function MapCanvas({ s }: { s: Studio }) {
     const node = action === 'ink' ? e.currentTarget : (e.target as SVGElement)
     if (node.setPointerCapture) node.setPointerCapture(e.pointerId)
   }
-  function update(g: Gesture, { p, shift, alt, free }: Sample) {
-    if (g.action === 'move') {
-      const draft = g.zone
-        ? dragZone(s, g, p, shift, alt, free)
-        : dragMap(g.start, g.target, g.at, p, g.ids, shift, alt)
-      show(draft)
-    } else point(p)
+  function update(g: Gesture, sample: Sample) {
+    if (g.action === 'move') show(moveOnMap(state.current, g, zf, sample))
+    else if (g.action === 'ink' && g.samples) {
+      const end = state.current.pen.snap(sample.p, 1 / zf, {
+        ctrlKey: sample.free,
+        metaKey: false,
+        shiftKey: sample.shift,
+        altKey: sample.alt,
+        pointerType: g.touch ? 'touch' : 'mouse',
+      })
+      aim(end)
+      trace(strokeTo(g.samples, end))
+    } else point(sample.p)
   }
+  function strokeTo(samples: RoutePoint[], end: RoutePoint) {
+    // Never permanently add a temporary snap to the user's freehand stroke.
+    const keep = samples.length > 1 && gap(samples.at(-1)!, end) * zf < 2 ? samples.length - 1 : samples.length
+    return [...samples.slice(0, keep), end]
+  }
+  function placement(p: MapPoint, e: { ctrlKey: boolean; metaKey: boolean; pointerType?: string }) {
+    if (!s.magnetic || e.ctrlKey || e.metaKey) return
+    return s.magnets(p, zf, {
+      detail: m.type === 'worldMap' ? detailAt(m, p) : undefined,
+      touch: e.pointerType === 'touch',
+    })
+  }
+  function hoverPen(p: MapPoint, e: MouseEvent | KeyboardEvent | PointerEvent) {
+    if (tool === 'hand') return
+    if (s.drawing) aim(s.pen.snap(p, 1 / zf, e))
+    else if (tool === 'point' || tool === 'route') {
+      const contact = placement(p, e)
+      aim(contact && { ...contact.at, contact })
+    }
+  }
+  // Ctrl/⌘ and Shift change the visible result immediately, even if the
+  // pointer has stopped between the last move and mouseup.
+  const onModifier = useEffectEvent((e: KeyboardEvent) => {
+    if (e.repeat || !['Shift', 'Meta', 'Control', 'Alt'].includes(e.key) || print || s.editId) return
+    const active = gesture.current
+    if (!active) {
+      if (pointer && over) hoverPen(pointer, e)
+    } else if (active.moved && (active.action === 'move' || active.action === 'ink') && next.current) {
+      if (frame.current) cancelAnimationFrame(frame.current)
+      frame.current = 0
+      next.current = mapSample(next.current.p, e)
+      update(active, next.current)
+    }
+  })
+  useEffect(() => {
+    // The modal handles its shortcuts in the bubbling phase and stops them
+    // from reaching the page editor.
+    const keys = (e: KeyboardEvent) => onModifier(e)
+    window.addEventListener('keydown', keys, true)
+    window.addEventListener('keyup', keys, true)
+    return () => {
+      window.removeEventListener('keydown', keys, true)
+      window.removeEventListener('keyup', keys, true)
+    }
+  }, [])
   function move(e: PointerEvent<SVGSVGElement>) {
     if (print || s.zooming) return
     const g = gesture.current,
@@ -262,7 +319,7 @@ export function MapCanvas({ s }: { s: Studio }) {
     if (!g) {
       const target = hit(e.target)
       cursor(p)
-      if (s.drawing && tool !== 'hand') aim(s.pen.snap(m.type === 'worldMap' ? mapPosition(m, p) : p, 1 / zf, e))
+      hoverPen(p, e)
       const hovered = routePart(target) || zonePart(target) ? '' : target.id
       if (s.hover !== hovered) s.highlight(hovered)
       return
@@ -279,22 +336,9 @@ export function MapCanvas({ s }: { s: Studio }) {
     }
     if (g.action === 'ink' && g.samples) {
       const pos = m.type === 'worldMap' ? mapPosition(m, p) : p
-      if (gap(pos, g.samples.at(-1)!) * zf >= 1.8) {
-        g.samples.push(pos)
-        if (!frame.current)
-          frame.current = requestAnimationFrame(() => {
-            frame.current = 0
-            if (gesture.current === g) trace(g.samples!.slice())
-          })
-      }
-      return
+      if (gap(pos, g.samples.at(-1)!) * zf >= 1.8) g.samples.push(pos)
     }
-    next.current = {
-      p,
-      shift: e.shiftKey,
-      free: e.ctrlKey || e.metaKey,
-      alt: e.altKey || (g.target.part === 'graticule' && (e.ctrlKey || e.metaKey)),
-    }
+    next.current = mapSample(p, e)
     if (!frame.current)
       frame.current = requestAnimationFrame(() => {
         frame.current = 0
@@ -310,11 +354,9 @@ export function MapCanvas({ s }: { s: Studio }) {
     cancel()
     if (g.action === 'ink' && g.samples) {
       if (g.moved) {
-        const q = m.type === 'worldMap' ? mapPosition(m, p) : p
-        const end = s.pen.snap(q, 1 / zf, e)
-        if (g.samples.length > 1 && gap(g.samples.at(-1)!, end) * zf < 2) g.samples.pop()
-        s.pen.stroke([...g.samples, end], 1 / zf)
-      } else s.pen.add(g.samples[0], 1 / zf)
+        const end = s.pen.snap(p, 1 / zf, e)
+        s.pen.stroke(strokeTo(g.samples, end), 1 / zf)
+      } else s.pen.add(s.pen.snap(at, 1 / zf, e), 1 / zf)
       return
     }
     if (g.action === 'detail') {
@@ -322,23 +364,14 @@ export function MapCanvas({ s }: { s: Studio }) {
         h = m.height * 0.15
       s.enlarge(g.moved ? marquee(at, p) : { x: at.x - w / 2, y: at.y - h / 2, width: w, height: h })
     } else if (g.moved && g.action === 'move') {
+      const map = moveOnMap(s, g, zf, mapSample(p, e))
       if (g.zone) {
-        const changed = dragZone(s, g, p, e.shiftKey, e.altKey, e.ctrlKey || e.metaKey)
-        if (changed === g.start && g.start === m)
+        if (map === g.start && g.start === m)
           s.notify('영역을 지도 안에서 옮기세요. 지도를 축소하면 더 멀리 옮길 수 있습니다.')
-        else s.change(changed, [], undefined, undefined, g.zone)
+        else s.change(map, [], undefined, undefined, g.zone)
         s.feature('zone')
         return
       }
-      const map = dragMap(
-        g.start,
-        g.target,
-        at,
-        p,
-        g.ids,
-        e.shiftKey,
-        e.altKey || (part === 'graticule' && (e.ctrlKey || e.metaKey)),
-      )
       if (g.road) {
         s.change(map, [], undefined, g.road)
         s.feature('waypoint')
@@ -374,7 +407,7 @@ export function MapCanvas({ s }: { s: Studio }) {
         rx: mapRound(rx),
         ry: mapRound(e.shiftKey ? rx : ry),
       })
-    } else if (g.action === 'place') s.addPoint(at)
+    } else if (g.action === 'place') s.addPoint(placement(at, e)?.at ?? at)
     else if (zonePart(g.target)) {
       if (part !== 'zoneInk') s.zone.choose(Number(id), g.target.tip, g.add, e.altKey)
     } else if (routePart(g.target)) clickRoute(s, g.target, g.add, e.altKey)
@@ -447,7 +480,6 @@ export function MapCanvas({ s }: { s: Studio }) {
       else if (!s.ids.includes(id)) s.select(modifier(e) ? union(s.ids, [id]) : [id])
     }
   }
-  const zf = Math.max(0.00001, z)
   return (
     <div className="ms-canvas" data-mode={mode} data-tool={tool} data-moving={dragging || undefined}>
       {!print && (
@@ -638,6 +670,20 @@ export function MapCanvas({ s }: { s: Studio }) {
                 )}
                 {!print && !fast && tool === 'track' && (
                   <RouteInk s={s} m={view} u={1 / zf} ink={ink} ghost={over ? ghost : undefined} />
+                )}
+                {!print && !fast && (
+                  <MapContact
+                    m={m}
+                    u={1 / zf}
+                    snap={
+                      preview
+                        ? g?.contact
+                        : over && (s.drawing || tool === 'point' || tool === 'route')
+                          ? ghost?.contact
+                          : undefined
+                    }
+                    zone={tool === 'zone' || !!g?.zone}
+                  />
                 )}
                 {preview && g && windTarget(g.target.part) && s.byId.has(g.target.id) && (
                   <WindFeedback

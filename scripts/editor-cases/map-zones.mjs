@@ -277,6 +277,10 @@ export default {
     const bar = st.locator(".ms-wash-bar");
     const b = await bar.boundingBox();
     assert(b.x >= 0 && b.x + b.width <= 390.1);
+    const magnet = st.locator(".point-snap-switch");
+    await magnet.waitFor();
+    const rect = await magnet.boundingBox();
+    assert(rect.x >= b.x + b.width && rect.x + rect.width <= 390.1);
     await shot("zone-phone");
     await apply(page);
     await page.setViewportSize({width: 1440, height: 900});

@@ -34,6 +34,11 @@ export function snapSite(m: MapObject, q: Point, radius: number, origin?: Point,
   for (const [pin, p] of m.pins.entries()) {
     const [x, y] = project(pair(p));
     const d = gap(pos, {x, y});
+    if (constrain && origin) {
+      const dx = pos.x - origin.x,
+        dy = pos.y - origin.y;
+      if (Math.abs((x - origin.x) * dy - (y - origin.y) * dx) > 1e-7 * Math.hypot(dx, dy)) continue;
+    }
     if (d <= radius && visibleSite(m, p, {x, y})) {
       hit = {x, y, pin};
       radius = d;

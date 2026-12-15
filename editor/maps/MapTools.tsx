@@ -1,3 +1,4 @@
+import { PointSnapSwitch } from '../canvas/snapping/PointSnapSwitch'
 import { removeDetail, zoomDetail } from '../../src/maps/world-enlargement'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { showReadouts } from '../../src/maps/pin-readout'
@@ -95,6 +96,7 @@ export function Tools({ s }: { s: Studio }) {
 export function ZoomTools({ s }: { s: Studio }) {
   return (
     <div className="ms-zoom">
+      <PointSnapSwitch />
       <button aria-label="지도 축소" title="지도 축소 · −" onClick={() => s.zoom(1 / 1.23)}>
         <Minus />
       </button>

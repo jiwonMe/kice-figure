@@ -6,7 +6,7 @@ const primitive = (type, props) => ({
   type,
   encode: {update: Object.fromEntries(Object.entries(props).map(([k, value]) => [k, {value}]))},
 });
-const line = (x, y, x2, y2) => primitive("rule", {x, y, x2, y2, stroke: "#222222", strokeWidth: 1.5});
+export const line = (x, y, x2, y2) => primitive("rule", {x, y, x2, y2, stroke: "#222222", strokeWidth: 1.5});
 const sheet = () => ({
   figureVersion: 1,
   page: {width: 640, height: 420},
@@ -20,7 +20,7 @@ const sheet = () => ({
   ],
 });
 
-async function setup({page, wait}, doc = sheet()) {
+export async function setup({page, wait}, doc = sheet()) {
   await page
     .getByLabel("JSON 파일 열기")
     .setInputFiles({name: "자석.figure.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(doc))});
@@ -47,97 +47,6 @@ function coords(m, ...keys) {
 }
 const close = (a, b, eps = 0.015) => assert(Math.hypot(...a.map((x, i) => x - b[i])) < eps, JSON.stringify({a, b}));
 export default {
-  async snapMap(ctx) {
-    const {page, wait, h, get, shot} = ctx;
-    const block = (x, y, w, h) => ({
-      mode: "straight",
-      clip: "none",
-      fill: "#aaa",
-      stroke: "#111",
-      vertices: [
-        [x, y],
-        [x + w, y],
-        [x + w, y + h],
-        [x, y + h],
-      ].map(([u, v]) => ({lon: (u - 360) / 2, lat: (180 - v) / 2})),
-    });
-    const doc = {
-      figureVersion: 1,
-      page: {width: 790, height: 430},
-      background: "white",
-      marks: [
-        {
-          type: "worldMap",
-          x: 30,
-          y: 20,
-          width: 720,
-          height: 360,
-          projection: "equirectangular",
-          equator: 180,
-          scale: 2,
-          centralMeridian: 0,
-          zones: [block(45, 125, 64, 80), block(153, 110, 61, 154)],
-        },
-        line(124, 246, 310, 246),
-      ],
-    };
-    const {move, at, cue, drag, drop} = await setup(ctx, doc);
-    const lineHit = h("영역 1 경계", ".part-hit");
-    if (!(await lineHit.count())) await page.mouse.click(...at(107, 170));
-    await lineHit.waitFor();
-    await page.mouse.click(...at(100, 145));
-    const end = h("영역 1 꼭짓점 3");
-    await end.waitFor();
-    // Include the second zone's top left in the rectangle. It isn't an
-    // editable vertex of this path and must not join the selection.
-    await page.mouse.move(...at(54, 110));
-    await page.keyboard.down("Control");
-    await page.mouse.down();
-    await move(199, 176);
-    await page.mouse.up();
-    await page.keyboard.up("Control");
-    await wait(230);
-    const selected = page.locator('svg.gizmo [aria-pressed="true"]');
-    assert.deepEqual(await selected.evaluateAll((items) => items.map((el) => el.getAttribute("aria-label"))), [
-      "영역 1 꼭짓점 1",
-      "영역 1 꼭짓점 2",
-    ]);
-    await end.click();
-    // A pointerup at the origin must not commit an earlier preview.
-    const initial = await position(end);
-    await drag(end);
-    await move(153, 265);
-    await wait(95);
-    await page.mouse.move(...initial);
-    await drop();
-    assert.deepEqual((await get()).zones[0], doc.marks[0].zones[0]);
-    await drag(end);
-    await move(161, 256);
-    await page.keyboard.press("Escape");
-    await page.mouse.up();
-    await wait(280);
-    assert.deepEqual((await get()).zones[0], doc.marks[0].zones[0]);
-    await drag(end);
-    // x=153 on the second zone meets a separate ruler at y=226 in map space.
-    await move(183, 246, 3, 3);
-    await cue("intersection").waitFor();
-    await wait(210);
-    await moved(end, at(183, 246), 0, 0, 0.18);
-    await shot("snap-map");
-    await page.keyboard.down("Control");
-    await cue().waitFor({state: "hidden"});
-    await wait(240);
-    await moved(end, at(183, 246), 3, 3, 0.25);
-    await page.keyboard.up("Control");
-    await cue("intersection").waitFor();
-    await drop();
-    const after = await get();
-    assert.deepEqual(after.zones[0].vertices[2], {lon: -103.5, lat: -23});
-    assert.deepEqual(after.zones[1], doc.marks[0].zones[1]);
-    await page.keyboard.press("Control+z");
-    await wait(290);
-    assert.deepEqual((await get()).zones[0], doc.marks[0].zones[0]);
-  },
   async snapArrow(ctx) {
     const {page, wait, h, get, shot} = ctx;
     const doc = sheet();

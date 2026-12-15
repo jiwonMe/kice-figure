@@ -40,6 +40,8 @@ type Control = Exclude<MapPart, 'pinRadius' | 'region' | 'pan' | 'background'> |
 export type MapGripShape = {
   kind: 'mapGrip'
   part: Control
+  pinKey?: string
+  detail?: number
   width: number
   height: number
   angle: number
@@ -114,7 +116,19 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         handlesAlt: true,
         nudge: (dx: number, dy: number) => drag(dx || -dy, 0, false, true),
       }),
-      visual: { kind: 'mapGrip', part, width: 0, height: 0, angle: 0, dx: 0, dy: 0, tip, value, ...detail },
+      visual: {
+        kind: 'mapGrip',
+        part,
+        width: 0,
+        height: 0,
+        angle: 0,
+        dx: 0,
+        dy: 0,
+        tip,
+        value,
+        ...detail,
+        ...(part === 'point' && { pinKey: id, detail: tipTarget?.detail }),
+      },
     })
   }
   if (m.type === 'worldMap')

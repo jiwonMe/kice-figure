@@ -13,7 +13,7 @@ export function snapCaption(s: Snap) {
 }
 /** Red alignment guides are in document space. The mark and its
  * white keyline keep the same apparent size at every zoom. */
-export function SnapOverlay({ snap, z }: { snap: Snap; z: number }) {
+export function SnapOverlay({ snap, z, label }: { snap: Snap; z: number; label?: string }) {
   const { at, contacts, kind } = snap
   const paths = contacts.map(
     ({ target, edge }) => target.path ?? (edge ? edgePath(edge) : target.edges.map(edgePath).join('')),
@@ -24,7 +24,7 @@ export function SnapOverlay({ snap, z }: { snap: Snap; z: number }) {
       pointerEvents="none"
       data-point-snap={kind}
       data-snap-targets={contacts.map((c) => c.target.id).join(' ')}
-      aria-label={snapCaption(snap)}
+      aria-label={label ?? snapCaption(snap)}
       fill="none"
       stroke={accent}
     >

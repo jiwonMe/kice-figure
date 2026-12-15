@@ -1222,8 +1222,8 @@ export function Stage({
       const kind = node(doc, key)?.type
       const point = anchor && (inserted || pointHandle(anchor, kind)) && subjects.every((h) => pointHandle(h, kind))
       const magnet = magnetic && point
-        ? gripMagnet(inserted ? { ...anchor, ...inserted } : anchor, subjects, z, (moving) =>
-            boardBoundaries(svg, doc, z, { width, height, rulers: snapLines, skip: key, moving }))
+        ? gripMagnet(inserted ? { ...anchor, ...inserted } : anchor, subjects, z, (moving, mapDetail) =>
+            boardBoundaries(svg, doc, z, { width, height, rulers: snapLines, skip: key, moving, mapDetail }))
         : undefined
       type Sample = PointKeys & { clientX: number; clientY: number }
       let latest: { dx: number; dy: number; event: Sample } | undefined

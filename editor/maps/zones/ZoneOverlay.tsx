@@ -94,22 +94,6 @@ function Readout({ m, p, u, value, hot }: { m: MapObject; p: MapPoint; u: number
     </g>
   )
 }
-function Contact({ snap, u }: { snap?: Snap; u: number }) {
-  if (!snap) return null
-  const cross = snap.kind === 'intersection'
-  return (
-    <g data-zone-snap={snap.kind} pointerEvents="none" transform={transform(snap.at, u)}>
-      <circle r={7.6} stroke="#ff375f" strokeWidth={1.45} fill="none" />
-      {cross && <path d="M-4 -4L4 4M-4 4L4 -4" stroke="#ff375f" strokeWidth={1.5} />}
-      <g transform="translate(10 -25)">
-        <rect width={49} height={20} rx={5} fill="#e32350" />
-        <text x={24.5} y={14} textAnchor="middle" fill="white" fontSize={11}>
-          {cross ? '교점' : snap.kind === 'vertex' ? '꼭짓점' : snap.contacts[0]?.target.label}
-        </text>
-      </g>
-    </g>
-  )
-}
 export function ZoneNodes({ m, s, u, moving }: Props & { moving?: Drag }) {
   const pick = moving?.zone ?? s.zone.pick
   if (!pick) return null
@@ -180,16 +164,10 @@ export function ZoneNodes({ m, s, u, moving }: Props & { moving?: Drag }) {
           <Readout m={m} u={u} p={gauge.at} hot={moving?.target.part === 'zoneInk'} value={gauge.value} />
         </g>
       )}
-      <Contact snap={moving?.contact} u={u} />
     </g>
   )
 }
-export function ZoneInk({
-  s,
-  u,
-  ink,
-  ghost,
-}: Props & { ink: RoutePoint[]; ghost?: RoutePoint & { contact?: Snap } }) {
+export function ZoneInk({ s, u, ink, ghost }: Props & { ink: RoutePoint[]; ghost?: RoutePoint }) {
   const { points, sites, wash } = s.pen
   const hover = ink.length ? traceRoute(ink, u) : ghost ? [ghost] : []
   const nodes = [...points.map((p, i) => ({ ...p, corner: sites[i].corner })), ...hover]
@@ -226,7 +204,6 @@ export function ZoneInk({
       {ghost && !ink.length && !closing && (
         <>
           <circle cx={ghost.x} cy={ghost.y} r={3.5 * u} stroke="#0c8ce9" fill="#fff" strokeWidth={1.35 * u} />
-          <Contact snap={ghost.contact} u={u} />
         </>
       )}
     </g>

@@ -1,6 +1,7 @@
+import { usePointSnapping } from '../canvas/snapping/PointSnapSwitch'
 import { useMapPen } from './routes/useMapPen'
 import type { ZoneSelection, ZoneStyle } from '../../src/maps/zones/edit'
-import { zoneMagnets } from '../../src/maps/zones/snap'
+import { mapMagnets } from '../../src/maps/point-snap'
 import { zoneActions } from './zones/zoneActions'
 import { routeActions } from './routes/routeActions'
 import type { RouteSelection } from '../../src/maps/routes/edit'
@@ -172,8 +173,9 @@ export function useMapStudio(
     (pick) => select([], undefined, pick),
     notify,
   )
-  const magnets = useMemo(() => zoneMagnets(m, atlas.ready ? undefined : []), [m, atlas.ready])
-  const pen = useMapPen(m, tool === 'zone', magnets, notify, (map) => {
+  const magnetic = usePointSnapping()
+  const magnets = useMemo(() => mapMagnets(m, atlas.ready ? undefined : []), [m, atlas.ready])
+  const pen = useMapPen(m, tool === 'zone', magnetic, magnets, notify, (map) => {
     if (tool === 'zone') {
       feature('zone')
       switchTool('select')
@@ -499,6 +501,7 @@ export function useMapStudio(
     zone,
     drawing,
     magnets,
+    magnetic,
     pen,
     cancelPen,
     feature,

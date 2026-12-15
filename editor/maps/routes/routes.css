@@ -213,7 +213,7 @@
   }
 }
 @container map-canvas (max-width:445px) {
-  .ms-hud:has(.ms-road-bar) .ms-zoom {
+  .ms-hud:has(.ms-road-bar) .ms-zoom > :not(.point-snap-switch) {
     display: none;
   }
   .ms-road-bar {
