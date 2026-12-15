@@ -4,6 +4,7 @@ import {mathDiagram} from "./math/math-schema.js";
 import {sedimentSurface} from "./earth/sediment-surface-schema.js";
 import {sedimentBlock} from "./earth/sediment-block-schema.js";
 import {radarChart} from "./charts/radar-schema.js";
+import {newsClip} from "./diagrams/news-schema.js";
 import {examDialogue} from "./diagrams/exam-dialogue-schema.js";
 import {bubbleChart} from "./charts/bubble-schema.js";
 import {bitmapPlate} from "./illustration/bitmap-schema.js";
@@ -125,6 +126,7 @@ export const scienceDefinitions = {
   bitmapPlate,
   examPaper,
   bubbleChart,
+  newsClip,
   examDialogue,
   radarChart,
   sedimentBlock,

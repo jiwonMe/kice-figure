@@ -17,6 +17,8 @@ import { SedimentBlockControls } from './earth/SedimentBlockControls'
 import type { SedimentBlockMark } from '../src/earth/sediment-block-types'
 import { RadarControls } from './charts/RadarControls'
 import type { RadarChartMark } from '../src/charts/radar-types'
+import { NewsClipControls } from './diagrams/news/NewsClipControls'
+import type { NewsClipMark } from '../src/diagrams/news/types'
 import { ExamDialogueControls } from './diagrams/ExamDialogueControls'
 import type { ExamDialogueMark } from '../src/diagrams/exam-dialogue-types'
 import { BubbleControls } from './charts/BubbleControls'
@@ -719,6 +721,8 @@ function Controls({
     return <ExamPaperControls mark={m as ExamPaperMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'bubbleChart')
     return <BubbleControls mark={m as BubbleChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'newsClip')
+    return <NewsClipControls mark={m as NewsClipMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'examDialogue')
     return <ExamDialogueControls mark={m as ExamDialogueMark} {...{base,update,dataTab,focusPart,selectPart,fitDialogue}} />
   if (m.type === 'radarChart')

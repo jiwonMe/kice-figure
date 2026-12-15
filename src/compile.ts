@@ -4,6 +4,7 @@ import {mathKey, preparedFormula, prepareMath, type MathScenes} from "./math/pre
 import {sedimentSurface} from "./earth/sediment-surface.js";
 import {sedimentBlock} from "./earth/sediment-block.js";
 import {radarChart} from "./charts/radar.js";
+import {newsClip} from "./diagrams/news/render.js";
 import {examDialogue} from "./diagrams/exam-dialogue.js";
 import {bubbleChart} from "./charts/bubble.js";
 import {bitmapPlate} from "./illustration/bitmap.js";
@@ -403,6 +404,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(examPaper(mark), mark);
     } else if (mark.type === "bubbleChart") {
       emit(bubbleChart(mark), mark);
+    } else if (mark.type === "newsClip") {
+      emit(newsClip(mark), mark);
     } else if (mark.type === "examDialogue") {
       emit(examDialogue(mark), mark);
     } else if (mark.type === "radarChart") {

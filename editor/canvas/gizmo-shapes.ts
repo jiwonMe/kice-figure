@@ -353,6 +353,7 @@ export type GizmoShape =
   | import('../charts/radar-handles').RadarShape
   | import('../charts/bubble-handles').BubbleShape
   | import('../illustration/bitmap-handles').BitmapGripShape
+  | import('../diagrams/news/handles').NewsGripShape
   | import('../diagrams/exam-dialogue-handles').DialogueGripShape
   | import('../diagrams/exam-paper-handles').PaperGripShape
   | import('../math/sections/section-handles').SectionGripShape

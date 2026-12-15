@@ -26,6 +26,8 @@ import {sedimentBlockPart,removeSedimentBlockPart} from '../src/earth/sediment-b
 import {radarHandles} from './charts/radar-handles'
 import type { RadarChartMark } from '../src/charts/radar-types'
 import {radarPart,removeRadarPart} from '../src/charts/radar-edit'
+import {newsClipHandles} from './diagrams/news/handles'
+import type {NewsClipMark} from '../src/diagrams/news/types'
 import {examDialogueHandles} from './diagrams/exam-dialogue-handles'
 import type { ExamDialogueMark } from '../src/diagrams/exam-dialogue-types'
 import {examDialoguePart,removeExamDialoguePart} from '../src/diagrams/exam-dialogue-edit'
@@ -555,6 +557,7 @@ function objectHandles(mark:RecordNode, base:Path):Handle[]{
     case 'bitmapPlate': return bitmapHandles(mark as BitmapPlateMark,base)
     case 'examPaper': return examPaperHandles(mark as ExamPaperMark,base)
     case 'bubbleChart': return bubbleHandles(mark as BubbleChartMark,base)
+    case 'newsClip': return newsClipHandles(mark as NewsClipMark,base)
     case 'examDialogue': return examDialogueHandles(mark as ExamDialogueMark,base)
     case 'radarChart': return radarHandles(mark as RadarChartMark,base)
     case 'sedimentBlock': return sedimentBlockHandles(mark as SedimentBlockMark,base)

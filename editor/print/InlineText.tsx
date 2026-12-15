@@ -327,7 +327,7 @@ export function InlineText({
   const mark = node(doc, id)
   const inlineTools =
     (mark.type === 'table' && path.includes('cells') && (path.at(-1) === 'text' || path.at(-2) === 'cells')) ||
-    (mark.type === 'examCard' && path.at(-1) === 'text') ||
+    ((mark.type === 'examCard' || mark.type === 'newsClip') && path.at(-1) === 'text') ||
     (mark.type === 'examDialogue' && path.includes('turns') && path.at(-1) === 'text') ||
     ((mark.type === 'worldMap' || mark.type === 'koreaMap') && path.at(-1) === 'label' && !!owner?.card)
   const nativeFace = mark.font === 'kice:gothic-native' || mark.encode?.update?.font?.value === 'kice:gothic-native'

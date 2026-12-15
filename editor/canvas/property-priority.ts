@@ -17,6 +17,7 @@ const priority: Record<string, string> = {
   verticalText: '글자 크기|글자 간격|단어 사이 여백',
   examCard: '카드 너비|글자 크기|줄 간격',
   examPaper: '종이 너비|종이 높이|겹친 장수|둥글기',
+  newsClip: '지면 너비|제목 크기|글자 크기|줄 간격|답란 너비',
   examDialogue: '글자 크기|줄 간격|발언 간격|답란 너비',
   fraction: '분모 크기|선 굵기|분자 간격',
   bitmapPlate: '그림 불투명도|기본 글자 크기|기본 선 굵기',

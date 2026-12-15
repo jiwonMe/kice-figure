@@ -18,6 +18,7 @@ const common = lengths(
 const guides = "baseline extension lead";
 const dashes = lengths("dash guideDash groundDash breakDash ropeDash gridDash zeroDash");
 const units: Record<string, [number, number | undefined, Set<string>]> = {
+  newsClip: [18,1,lengths("paddingX paddingY bandPadding bodyGap blankWidth waveDepth waveLength headlineSize headlineLeading mastheadSize ruleWidth")],
   examDialogue: [18,1,lengths("turnGap indent firstIndent paddingX paddingY blankWidth blankGap")],
   examPaper: [20,1,lengths("pitch margin offset size ringInset")],
   sectionSolid: [22, 1.4, lengths("xScale yScale zScale")],

@@ -17,6 +17,7 @@ import {makeSedimentSurface} from '../src/earth/sediment-surface-edit'
 import {makeSedimentBlock} from '../src/earth/sediment-block-edit'
 import {makeShareColumn} from '../src/charts/column-share'
 import {makeRadar} from '../src/charts/radar-edit'
+import {makeNewsClip} from '../src/diagrams/news/preset'
 import {makeExamDialogue,makeReadingPassage} from '../src/diagrams/exam-dialogue-edit'
 import {makeBubble} from '../src/charts/bubble-edit'
 import {makeExamPaper} from '../src/diagrams/exam-paper-edit'
@@ -506,6 +507,8 @@ export function createObject(
     case 'bubbleChart':
       return makeBubble(cx,cy,unit)
     case 'readingPassage': return makeReadingPassage(cx,cy,unit)
+    case 'newsClip':
+      return makeNewsClip(cx,cy,unit)
     case 'examDialogue':
       return makeExamDialogue(cx,cy,unit)
     case 'radarChart':

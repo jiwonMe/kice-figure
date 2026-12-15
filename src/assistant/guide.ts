@@ -360,6 +360,8 @@ export function operationGuide(o: GuideOptions) {
       ". Each supplies a measured elevation grid, contour lines and calibrated scale without exam lettering. Keep the generated lines and grid. Use set.areas or set.stations for comparison symbols. Use base only to copy the whole exam layout.");
   }
   if (o.geography) add(o.geography.hint);
+  if (o.presets.includes("newsClip") || /신문|스크랩|뉴스 기사|제호|보도 자료/.test(o.task))
+    add('Use one newsClip per newspaper article. Replace text, headline and masthead (paper and date). Hide a missing heading via showHeadline:false or showMasthead:false. In text, [[(가)]] prints a boxed answer and __단서__ underlines a phrase. Set width and allow automatic height. Use edge:"torn" for the printed cutout.');
   if (o.presets.includes("choiceGrid") || /선택지|조합표|선지표|지선다/.test(o.task))
     add('Use choiceGrid for a numbered list of option combinations. This creates a table with choices:{}, one header row and five option rows. Set rows to [{cells:["(가)","(나)"]},{cells:["A","B"]},…] and supply one {width:88} per column in columns. Omit printed numbers and underlines from cells. The renderer numbers options automatically. Use choices.header:false for a list without column names.');
   if (o.presets.some(k => ["routeStrip","directRoute","compareRoutes","routeHub"].includes(k)) || /경유지|나들목|구간.*거리|경로.*비교/.test(o.task))

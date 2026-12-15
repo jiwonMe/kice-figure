@@ -6,6 +6,7 @@ export const scienceFormats = {
   comboChart: '복합 그래프',
   examPaper: '자료지',
   bubbleChart: '거품 그래프',
+  newsClip: '신문 스크랩',
   examDialogue: '대화문',
   radarChart: '방사형 그래프',
   sedimentBlock: '퇴적 구조 블록',

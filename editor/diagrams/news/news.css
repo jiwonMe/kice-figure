@@ -1,0 +1,34 @@
+.news-formats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 2px 0 7px;
+}
+.news-formats button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 7px 1px;
+  font-size: 11px;
+  line-height: 1.2;
+  border-radius: 6px;
+  background: #ffffff0a;
+  color: var(--sub);
+  word-break: keep-all;
+}
+.news-formats button:hover,
+.news-formats button:focus-visible {
+  color: #fff;
+  background: #ffffff17;
+}
+.news-formats button[aria-pressed='true'] {
+  background: #0d99ff24;
+  color: #a4d3ff;
+  box-shadow: inset 0 0 0 1px #0d99ff;
+}
+.news-formats svg {
+  width: min(90%, 36px);
+}

@@ -95,6 +95,49 @@ export default {
     const pageBox=await page.locator(".drawing").first().boundingBox();
     assert(Math.max(...text.map(r=>r.bottom))<pageBox.y+pageBox.height+2,"text clipped at page edge");
   },
+  async newsClip({page, insert, get, wait, h, drag, shot}) {
+    await insert("신문 스크랩");
+    const before = await get();
+    assert.equal(before.type, "newsClip");
+    const title = page.locator(".drawing text").filter({hasText: "생활 기반 확충"}).first();
+    const box = await title.boundingBox();
+    await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2);
+    const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    await edit.fill("접경 지역의 오늘과 내일");
+    await edit.press("Control+Enter");
+    await wait();
+    const button = (name) => page.locator(".right").getByRole("button", {name, exact: true});
+    await button("제호만").click();
+    await wait();
+    assert.equal(await page.locator(".drawing text").filter({hasText: "접경"}).count(), 0);
+    await button("제목만").click();
+    await wait();
+    const changed = await get();
+    assert.equal(changed.showMasthead, false);
+    assert.equal(changed.masthead, before.masthead);
+    assert.equal(changed.headline, "접경 지역의 오늘과 내일");
+    await drag(h("기사 제목 크기"), 0, 4);
+    await drag(h("절취선 물결 깊이"), 0, 10);
+    await drag(h("기사 답란 너비"), 15, 0);
+    const after = await get();
+    assert(after.headlineSize > before.fontSize * 1.08);
+    assert(after.waveDepth > before.fontSize * 0.145);
+    assert(after.blankWidth > before.fontSize * 3.25);
+    await page.keyboard.down("Alt");
+    await drag(h("스크랩 오른쪽 너비"), -40, 0);
+    await page.keyboard.up("Alt");
+    const thin = await get();
+    assert(thin.width < before.width);
+    assert(Math.abs(thin.x + thin.width / 2 - before.x - before.width / 2) < 0.2);
+    await shot("news-clip");
+    const s = await page.locator(".drawing text").filter({hasText: "병원"}).first().boundingBox();
+    await page.mouse.dblclick(s.x + s.width / 2, s.y + s.height / 2);
+    assert.equal(await edit.inputValue(), before.text);
+    await edit.fill("[[(나)]]은/는 __지역 경제__의 중심지이다.");
+    await edit.press("Control+Enter");
+    await wait();
+    assert.match((await get()).text, /지역 경제/);
+  },
   async readingPassage({page, insert, get, wait, h, drag, shot}) {
     await insert("설명문");
     const before = await get();

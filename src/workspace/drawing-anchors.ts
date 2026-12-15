@@ -5,6 +5,7 @@ import {gridLayout} from "../maps/grid/layout.js";
 import {fieldLayout} from "../earth/isoline/layout.js";
 import {kitLayout} from "../probability/layout.js";
 import {noteGrips} from "../illustration/bitmap-edit.js";
+import {newsLayout} from "../diagrams/news/layout.js";
 import {dialogueLayout} from "../diagrams/exam-dialogue-layout.js";
 import {cardLayout} from "../diagrams/card-layout.js";
 import {sideView,surfaceLayout} from "../earth/sediment-surface-geometry.js";
@@ -197,6 +198,11 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
           point(k, key ? (j ? "경로 끝점" : "경로 시작점") : "경로 점", key);
         }
       break;
+    case "newsClip": {
+      const q = newsLayout(m);
+      box({x:q.width/2,y:q.height/2},q.width/2,q.height/2,true);
+      break;
+    }
     case "examDialogue": {
       const q=dialogueLayout(m);
       box({x:q.width/2,y:q.height/2},q.width/2,q.height/2,true);
