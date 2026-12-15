@@ -22,8 +22,36 @@ export function ConnectionGrip({ angle = 0, studio = false }: { angle?: number; 
     </g>
   )
 }
+export function HeadingGrip({ height, studio = false }: { height: number; studio?: boolean }) {
+  return (
+    <>
+      <rect
+        width="30"
+        height="17"
+        x="-15"
+        y="-8.5"
+        pointerEvents="all"
+        className={studio ? undefined : 'handle-target'}
+        style={{ stroke: 'none', fill: 'transparent' }}
+      />
+      <g pointerEvents="none">
+        <path d={'M-13 0h26v-' + height + 'h-26Z'} fill="#ff319730" stroke="none" />
+        <path d={'M-13 -' + height + 'h26'} stroke="#fc3994" strokeWidth="1" strokeDasharray="3 2" />
+        <rect
+          x="-8"
+          y="-2.5"
+          width="16"
+          height="5"
+          rx="2.5"
+          style={{ fill: '#ff3389', stroke: 'white', strokeWidth: 1 }}
+        />
+      </g>
+    </>
+  )
+}
 export function CardGrip({ shape: s, z }: { shape: CardGripShape; z: number }) {
   const r = Math.max(5, z * s.radius + 2)
+  if (s.part === 'heading') return <HeadingGrip height={s.radius * z} />
   if (s.part === 'dock') return <ConnectionGrip angle={s.angle} />
   if (s.part === 'corner')
     return (

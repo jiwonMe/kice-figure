@@ -542,6 +542,20 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           'ew-resize',
         )
         const tip = { x: -entry.dx, y: -entry.dy }
+        if (box.titleGrip) {
+          const { x, y, gap } = box.titleGrip
+          put(
+            'cardTitleGap',
+            entry.id,
+            { x: q.x + x, y: q.y + y },
+            tag + ' 제목 아래 간격',
+            '위아래로 끌어 제목 간격 · Shift 정수 · Alt 초기화',
+            f(gap),
+            { height: gap },
+            'ns-resize',
+          )
+          handles[handles.length - 1].handlesAlt = true
+        }
         const dock = entry.row.leader !== false && cardDock(entry.row.card, box, tip)
         if (dock) {
           const { x, y, angle } = dockGrip(dock, tip, 13 / z)

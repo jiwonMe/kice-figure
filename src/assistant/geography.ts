@@ -492,6 +492,10 @@ export function mapGuidance(
     notes.push(
       '지도 설명은 지점 또는 지역 행에 label,dx,dy,leader:true,card:{"width":136,"corner":6,"badge":"1"}을 붙인다. dx,dy는 종이 위 카드 중심까지의 거리다. card.connector는 line, dashed, elbow(직각), wedge(말풍선) 중 선택한다. label 안 [[(가)]]는 사각 답란, __단서__는 밑줄이다. 여러 줄도 된다.',
     );
+  if (/행적|제목|설명카드|연표|지시선.*여백/.test(query))
+    notes.push(
+      "카드에 첫 줄 제목과 본문이 있으면 label에서 줄바꿈으로 구분하고 card.titleSize를 지정한다. titleAlign은 left, center, right 중 하나, titleGap은 제목 아래 여백, titleRule은 가로 구분선, leaderHalo는 지시선 양쪽 흰 여백이다.",
+    );
   if (/지명|도시명|장소명|설명상자|설명카드|설명문|사건을/.test(query))
     notes.push(
       '지명과 긴 설명이 모두 필요하면 같은 pins 행의 label에 설명, card에 상자 설정, placeLabel:{"text":"도쿄","dx":0,"dy":-17,"fontSize":14,"labelFont":"gothic"}에 지명을 넣는다. 두 위치의 기준은 모두 지점이다. 지명만 필요하면 label 하나로 충분하다.',

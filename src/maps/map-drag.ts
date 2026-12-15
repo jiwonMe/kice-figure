@@ -1,3 +1,4 @@
+import {adjustTitleGap} from "../diagrams/card-layout.js";
 import {categoryKey} from "./categories/key.js";
 import {dragLens} from "./lens/edit.js";
 import {lensPart, type LensPart} from "./lens/model.js";
@@ -45,6 +46,7 @@ export type MapPart =
   | "leaderJoint"
   | "hubLabel"
   | "cardDock"
+  | "cardTitleGap"
   | "cardWidth"
   | "cardBadge"
   | "bend"
@@ -180,7 +182,10 @@ export function dragMap(
       return {...m, districtView: {...q, regions}};
     }
   }
-  if (shift && !["corner", "rotate", "rx", "ry", "bend", "cardBadge", "cardDock", "leaderJoint"].includes(part)) {
+  if (
+    shift &&
+    !["corner", "rotate", "rx", "ry", "bend", "cardBadge", "cardDock", "cardTitleGap", "leaderJoint"].includes(part)
+  ) {
     if (Math.abs(dx) > Math.abs(dy)) dy = 0;
     else dx = 0;
   }
@@ -226,11 +231,12 @@ export function dragMap(
     const run = clamp(shift ? Math.round(raw / step) * step : raw, 0, joint.limit);
     return changeLabels(m, [id], () => ({leaderRun: alt ? undefined : mapRound(run)}));
   }
-  if (part === "cardWidth" || part === "cardBadge" || part === "cardDock") {
+  if (part === "cardTitleGap" || part === "cardWidth" || part === "cardBadge" || part === "cardDock") {
     const q = pinIndex(id) >= 0 ? m.pins?.[pinIndex(id)] : rowsOf(m).find((q) => q.id === id);
     if (!q?.card) return m;
     const c = q.card,
       fs = q.fontSize ?? fontOf(m);
+    if (part === "cardTitleGap") return changeLabels(m, [id], () => ({card: adjustTitleGap(c, fs, dy, shift, alt)}));
     const {width, height, badge} = mapCardLayout(c, q.label ?? "", fs, "lon" in q ? q : undefined);
     if (part === "cardDock") {
       const tip = {x: -(q.dx ?? 0), y: -(q.dy ?? ("lon" in q ? -18 : 0))};

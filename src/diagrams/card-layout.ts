@@ -92,8 +92,27 @@ export function cardLayout(c: CardStyle, text: string, fs = 18, footer?: CardFoo
     right = c.paddingRight ?? px,
     py = c.paddingY ?? fs * 0.42;
   const leading = c.leading ?? fs * 1.3;
-  const {lines, first} = textLines(text, fs, c, Math.max(fs, c.width - px - right));
-  const needed = lines.reduce((v, l) => Math.max(v, l.width), fs);
+  // An explicit first line remains one text source, including answer boxes
+  // and underlines, so a double click edits the whole note in one operation.
+  const parts = c.titleSize ? text.split(/\r?\n/) : [];
+  const titleText = parts[0]?.trim() ? parts.shift() : undefined;
+  const titleSize = c.titleSize ?? fs;
+  const titleAlign = c.titleAlign ?? (c.align === "center" ? "center" : "left");
+  const head = titleText
+    ? textLines(
+        titleText,
+        titleSize,
+        {...c, paddingX: px, paddingY: py, badgeRadius: c.badgeRadius ?? fs * 0.63, align: titleAlign, wrap: false},
+        c.width - px - right,
+      )
+    : undefined;
+  const heading = head?.lines[0];
+  const rest = heading ? parts.join("\n") : text;
+  const {lines, first} =
+    heading && !parts.length
+      ? {lines: [], first: 0}
+      : textLines(rest, fs, heading ? {...c, badge: undefined} : c, Math.max(fs, c.width - px - right));
+  const needed = lines.reduce((v, l) => Math.max(v, l.width), Math.max(fs, heading?.width ?? 0));
   const footerWidth = footer
     ? Math.max(...footer.lines.map((t) => printLabelWidth(t, footer.size))) + footer.size * 0.55
     : 0;
@@ -101,6 +120,23 @@ export function cardLayout(c: CardStyle, text: string, fs = 18, footer?: CardFoo
   const onlyFooter = !!footer && !text.trim() && !c.badge;
   const width = Math.max(c.width, onlyFooter ? 0 : px + right + needed, footerWidth);
   const lineHeights = lines.map((l) => (l.runs.some((v) => v.blank) ? fs * 1.31 : fs));
+  const bodyHeight = lines.length ? (lines.length - 1) * leading + Math.max(lineHeights[0], lineHeights.at(-1)!) : 0;
+  const headHeight = heading ? titleSize * (heading.runs.some((v) => v.blank) ? 1.31 : 1) : 0;
+  const gap = heading && lines.length ? (c.titleGap ?? fs * 0.45) : 0;
+  const title =
+    heading && head
+      ? {
+          ...heading,
+          size: titleSize,
+          x:
+            -width / 2 +
+            px +
+            head.first +
+            (width - px - right - heading.width) * (titleAlign === "center" ? 0.5 : titleAlign === "right" ? 1 : 0),
+          y: (0 - bodyHeight - gap - footerHeight) / 2,
+        }
+      : undefined;
+  const dividerY = title && c.titleRule && lines.length ? title.y + (headHeight + gap) / 2 : undefined;
   const rows = lines.map((l, i) => ({
     ...l,
     x:
@@ -110,13 +146,9 @@ export function cardLayout(c: CardStyle, text: string, fs = 18, footer?: CardFoo
         : c.align === "right"
           ? width / 2 - right - l.width
           : -width / 2 + px),
-    y: (i - (lines.length - 1) / 2) * leading - footerHeight / 2,
+    y: (i - (lines.length - 1) / 2) * leading + (headHeight + gap - footerHeight) / 2,
   }));
-  const height = Math.max(
-    c.height ?? 0,
-    footerHeight +
-      (onlyFooter ? 0 : 2 * py + (lines.length - 1) * leading + Math.max(lineHeights[0], lineHeights.at(-1)!)),
-  );
+  const height = Math.max(c.height ?? 0, footerHeight + (onlyFooter ? 0 : 2 * py + bodyHeight + headHeight + gap));
   const r = c.badgeRadius ?? fs * 0.63;
   const badge = c.badge ? {x: -width / 2 + (c.badgeX ?? r * 0.27), y: -height / 2 + (c.badgeY ?? 0), r} : undefined;
   const footerCenter = onlyFooter ? 0 : (height - footerHeight) / 2;
@@ -125,7 +157,29 @@ export function cardLayout(c: CardStyle, text: string, fs = 18, footer?: CardFoo
     y: footerCenter + (i - (footer.lines.length - 1) / 2) * footer.size * 1.24,
     size: footer.size,
   }));
-  return {rows, fs, leading, width, height, px, right, py, badge, footerHeight, onlyFooter, footerRows};
+  return {
+    rows,
+    title,
+    dividerY,
+    titleGrip: title && lines.length ? {x: (px - right) / 2, y: title.y + headHeight / 2 + gap, gap} : undefined,
+    fs,
+    leading,
+    width,
+    height,
+    px,
+    right,
+    py,
+    badge,
+    footerHeight,
+    onlyFooter,
+    footerRows,
+  };
+}
+
+export function adjustTitleGap(c: CardStyle, fs: number, dy: number, step: boolean, reset = false) {
+  if (!c.titleSize) return c;
+  const next = Math.max(0, Math.min(1200, (c.titleGap ?? fs * 0.45) + 2 * dy));
+  return {...c, titleGap: reset ? undefined : step ? Math.round(next) : Math.round(next * 100) / 100};
 }
 
 /** Keep small badges usable when the radius has been customised. */

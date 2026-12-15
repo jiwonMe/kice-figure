@@ -274,6 +274,26 @@ export default {
     await wait();
     assert.deepEqual((await json()).marks, before.marks);
   },
+  async cardTitle({page, wait, shot, drag, h, get, insert}) {
+    await insert("설명 카드");
+    await page.getByRole("textbox", {name: "설명 카드 본문"}).fill("사절단의 행적\n[[A]]에서 도착 소식을 알렸다.");
+    await page.getByLabel("첫 줄을 제목으로", {exact: true}).getByText("On", {exact: true}).click();
+    await page.getByLabel("제목 구분선", {exact: true}).getByText("On", {exact: true}).click();
+    await wait(300);
+    await drag(h("제목 아래 간격"), 0, 7);
+    await wait(300);
+    const card = await get();
+    assert.ok(card.titleGap > 8);
+    await shot("card-title");
+    const box = await page.locator(".drawing text").filter({hasText: "사절단"}).first().boundingBox();
+    await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2);
+    const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    assert.equal(await edit.inputValue(), card.text);
+    await edit.fill("행적\n두 번째 단서");
+    await edit.press("Enter");
+    await wait(250);
+    assert.equal((await get()).text, "행적\n두 번째 단서");
+  },
   async examCard({page, wait, shot, drag, h, get, insert, click}) {
     await insert("설명 카드");
     const original = await get();

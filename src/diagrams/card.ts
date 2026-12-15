@@ -32,9 +32,12 @@ function cardPointer(
   const sw = pointer.strokeWidth ?? 1.1;
   if (dock.elbow) {
     const points = [dock, ...elbowLeader(dock, pointer, radius)];
-    p.path("M" + points.map((a) => [x + a.x, y + a.y].join(",")).join("L"), sw, undefined, ink);
+    const d = "M" + points.map((a) => [x + a.x, y + a.y].join(",")).join("L");
+    if (c.leaderHalo) p.path(d, sw + 2 * c.leaderHalo, undefined, "#ffffff");
+    p.path(d, sw, undefined, ink);
     return;
   }
+  if (c.leaderHalo) p.line(x + finish.x, y + finish.y, x + dock.x, y + dock.y, sw + 2 * c.leaderHalo, "#ffffff");
   p.line(
     x + finish.x,
     y + finish.y,
@@ -88,7 +91,7 @@ export function paintCard(
   footer?: CardFooter,
 ) {
   const {x, y} = at;
-  const {rows, fs, width, height, badge, footerHeight, onlyFooter, footerRows} = cardLayout(
+  const {rows, title, dividerY, px, right, fs, width, height, badge, footerHeight, onlyFooter, footerRows} = cardLayout(
     c,
     label.text,
     label.fontSize,
@@ -124,7 +127,10 @@ export function paintCard(
       });
     });
   }
+  if (dividerY != null)
+    p.line(x - width / 2 + px, y + dividerY, x + width / 2 - right, y + dividerY, Math.max(0.035 * fs, sw), ink);
   const start = p.marks.length;
+  if (title) paintCardLine(p, title, x + title.x, y + title.y, title.size, sw, ink, label.color, c.font);
   for (const row of rows) {
     paintCardLine(p, row, x + row.x, y + row.y, fs, sw, ink, label.color, c.font);
   }

@@ -14,7 +14,7 @@ import { RegionLayer } from './RegionLayer'
 import { MapTextInput } from './MapTextInput'
 import { GraticuleOverlay } from './GraticuleOverlay'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
-import { ConnectionGrip } from '../diagrams/CardGrip'
+import { ConnectionGrip, HeadingGrip } from '../diagrams/CardGrip'
 import { mapCardLayout } from '../../src/maps/coordinate-label'
 import { changeLabels, labelBox, legendBox, type MapItem } from '../../src/maps/map-labels'
 import { ScaleOverlay } from './ScaleOverlay'
@@ -260,6 +260,25 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
             const grip = dock && dockGrip(dock, tip, 13 * u)
             return (
               <g key={'card' + q.id} className="ms-grips">
+                {box.titleGrip && (
+                  <g
+                    data-ms="cardTitleGap"
+                    data-key={q.id}
+                    cursor="ns-resize"
+                    transform={
+                      'translate(' +
+                      (q.x + q.dx + box.titleGrip.x) +
+                      ' ' +
+                      (q.y + q.dy + box.titleGrip.y) +
+                      ') scale(' +
+                      u +
+                      ')'
+                    }
+                  >
+                    <title>제목 아래 간격 · Shift 정수 · Alt 초기화</title>
+                    <HeadingGrip height={box.titleGrip.gap / u} studio />
+                  </g>
+                )}
                 <rect
                   data-ms="cardWidth"
                   data-key={q.id}

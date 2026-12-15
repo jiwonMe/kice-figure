@@ -1807,6 +1807,38 @@ export default {
     assert.equal(m.borderStyle.dash[0], 4);
     await shot("map-border-stage");
   },
+  async mapCardTitle({page, get, wait, shot, drag, h}) {
+    await startMap(page, "세계 지도");
+    await choose(page, "도시");
+    await find(page, "Seoul");
+    await choose(page, "설명 카드 연결");
+    const body = input(page, "설명 카드 본문");
+    await body.fill("30대\n항구에서 __조약__을 체결함.");
+    await body.blur();
+    await input(page, "첫 줄을 제목으로").check();
+    await input(page, "제목 구분선").check();
+    await input(page, "지시선 흰 여백").check();
+    await selectChoice(input(page, "제목 정렬"), "center");
+    await wait(420);
+    const gap = input(page, "제목 아래 간격");
+    const init = Number(await gap.inputValue());
+    const grip = studio(page).locator("[data-ms=cardTitleGap]");
+    await drag(grip, 0, 9);
+    await wait(250);
+    const after = Number(await gap.inputValue());
+    assert.ok(after > init);
+    await shot("map-card-title");
+    await result(page);
+    const q = (await get()).pins[0];
+    assert.equal(q.card.titleAlign, "center");
+    assert.equal(q.card.titleRule, true);
+    assert.ok(q.card.titleGap > 0 && q.card.leaderHalo > 0);
+    assert.equal(q.label, "30대\n항구에서 __조약__을 체결함.");
+    await drag(h("1 제목 아래 간격"), 0, 5);
+    await wait(350);
+    assert.ok((await get()).pins[0].card.titleGap > q.card.titleGap);
+    await shot("map-card-heading-stage");
+  },
   async mapCardLayout({page, wait, shot, get}) {
     await startMap(page, "세계 지도");
     await selectChoice(input(page, "세계 지도 범위"), {label: "동아시아"});

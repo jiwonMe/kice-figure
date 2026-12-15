@@ -81,3 +81,46 @@ test("boxed fragments and badge resolve back to separate editable source fields"
   assert.doesNotMatch(svg, /NaN|Infinity|\[\[|<image/);
   assert.match(svg, /항구/);
 });
+test("a first-line heading uses a separate size and gap, keeps the body editable and clears the leader", async () => {
+  const m = {
+    ...makeExamCard(300, 130),
+    width: 195,
+    titleSize: 22,
+    titleGap: 8,
+    titleAlign: "center" as const,
+    titleRule: true,
+    text: "10대\n[[A]]에서 활동함.",
+    connector: "dashed" as const,
+    leaderHalo: 1.4,
+    pointer: {x: -140, y: 60, radius: 3, strokeWidth: 1.2},
+  };
+  const layout = cardLayout(m, m.text, 16);
+  assert.equal(layout.title?.size, 22);
+  assert.ok(layout.title && layout.titleGrip && layout.dividerY != null);
+  assert.equal(layout.title.runs[0].text, "10대");
+  assert.ok(layout.title.y < layout.dividerY && layout.dividerY < layout.rows[0].y);
+  assert.equal(layout.titleGrip.gap, 8);
+  assert.equal(layout.rows.length, 1);
+  assert.ok(layout.rows[0].runs[0].blank);
+  const larger = cardLayout({...m, titleGap: 20}, m.text, 16);
+  assert.ok(Math.abs(larger.height - layout.height - 12) < 1e-6);
+  assert.ok(Math.abs(larger.titleGrip!.y - layout.titleGrip.y - 6) < 1e-6);
+  const one = cardLayout(m, "10대\r\n행적", 16, {lines: ["동경 10°"], size: 12});
+  assert.equal(one.title?.runs[0].text, "10대");
+  assert.ok(one.footerRows![0].y > one.rows[0].y);
+  const solo = cardLayout(m, "시대", 16);
+  assert.equal(solo.title?.y, 0);
+  assert.equal(solo.rows.length, 0);
+  assert.equal(solo.titleGrip, undefined);
+  assert.equal(solo.dividerY, undefined);
+  const sources: TextSources = new Map();
+  const spec = compileFigureInput({figureVersion: 1, page: {width: 600, height: 360}, marks: [m]}, undefined, sources);
+  const svg = await renderSVG(spec);
+  assert.match(svg.replace(/<[^>]+>/g, ""), /10대A에서 활동함/);
+  assert.match(svg, /stroke-width="4"/);
+  assert.match(svg, /stroke-dasharray/);
+  assert.doesNotMatch(svg, /NaN|Infinity|\[\[/);
+  assert.ok(
+    [...sources.values()].filter((p) => p.join("/") === "marks/0/text" && textAlignmentMode(p) === "block").length >= 3,
+  );
+});

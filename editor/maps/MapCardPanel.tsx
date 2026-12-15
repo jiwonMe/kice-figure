@@ -52,6 +52,54 @@ export function MapCardPanel({ s }: { s: Studio }) {
           }
         />
       )}
+      <div className="ms-duo">
+        <Toggle
+          checked={!!card.titleSize}
+          tip="직접 줄을 바꾼 첫 줄을 제목으로 씁니다"
+          change={(on) => patch({ titleSize: on ? size * 1.15 : undefined })}
+        >
+          첫 줄을 제목으로
+        </Toggle>
+        {card.titleSize != null && (
+          <Toggle checked={!!card.titleRule} change={(titleRule) => patch({ titleRule })}>
+            제목 구분선
+          </Toggle>
+        )}
+      </div>
+      {card.titleSize != null && (
+        <>
+          <div className="ms-duo">
+            <Measure
+              name="제목 크기"
+              value={card.titleSize}
+              min={1}
+              max={400}
+              step={0.5}
+              onChange={(titleSize, k) => patch({ titleSize }, k)}
+            />
+            <Measure
+              name="제목 아래 간격"
+              value={card.titleGap ?? size * 0.45}
+              min={0}
+              max={1200}
+              step={0.5}
+              onChange={(titleGap, k) => patch({ titleGap }, k)}
+            />
+          </div>
+          <SearchSelect
+            aria-label="제목 정렬"
+            value={card.titleAlign ?? (card.align === 'center' ? 'center' : 'left')}
+            onValueChange={(v) => patch({ titleAlign: v as CardStyle['titleAlign'] })}
+          >
+            <option value="left">제목 왼쪽 정렬</option>
+            <option value="center">제목 가운데 정렬</option>
+            <option value="right">제목 오른쪽 정렬</option>
+          </SearchSelect>
+          {linked.length === 1 && !q.row.label?.includes('\n') && (
+            <small>첫 줄 끝에서 Shift+Enter로 본문을 추가하세요.</small>
+          )}
+        </>
+      )}
       <div className="ms-row">
         <Measure
           name="카드 너비"
@@ -200,6 +248,27 @@ export function MapCardPanel({ s }: { s: Studio }) {
                   k,
                 )
               }
+            />
+          )}
+        </div>
+      )}
+      {card.connector !== 'wedge' && linked.some((q) => q.row.leader !== false) && (
+        <div className="ms-row">
+          <Toggle
+            checked={!!card.leaderHalo}
+            tip="강·국경과 지시선이 교차할 때 주변을 흰색으로 처리"
+            change={(on) => patch({ leaderHalo: on ? card.leaderHalo || size * 0.08 : undefined })}
+          >
+            지시선 흰 여백
+          </Toggle>
+          {!!card.leaderHalo && (
+            <Measure
+              name="지시선 여백"
+              value={card.leaderHalo}
+              min={0}
+              max={60}
+              step={0.2}
+              onChange={(leaderHalo, k) => patch({ leaderHalo }, k)}
             />
           )}
         </div>

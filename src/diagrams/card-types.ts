@@ -11,6 +11,13 @@ export interface CardStyle {
   paddingRight?: number;
   paddingY?: number;
   leading?: number;
+  /** If present, compose the first explicit line as a separate heading. */
+  titleSize?: number;
+  titleGap?: number;
+  titleAlign?: "left" | "center" | "right";
+  titleRule?: boolean;
+  /** Extra white clearance on each side of a line or elbow connector. */
+  leaderHalo?: number;
   font?: "kice:gothic" | "kice:serif";
   wrap?: boolean;
   align?: "left" | "center" | "right" | "justify";

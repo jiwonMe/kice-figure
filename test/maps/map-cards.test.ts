@@ -168,3 +168,23 @@ test("an attachment follows its side across reflow and never crosses the text", 
   const auto = dragMap(grip, hit, {x: 0, y: 0}, {x: -10, y: 0}, [], false, true);
   assert.equal(mapItems(auto, [])[0].row.card?.attachment, undefined);
 });
+test("title spacing changes at twice the offset of the heading grip and scales with the leader surround", () => {
+  const id = "pin:0";
+  const m = changeLabels(plate, [id], () => ({
+    label: "10대\n첫 번째 설명",
+    dx: 70,
+    dy: 36,
+    leader: true,
+    card: {width: 135, titleSize: 17, titleGap: 8, leaderHalo: 1.3},
+  }));
+  const at = {x: 0, y: 0};
+  const knob = {id, part: "cardTitleGap" as const};
+  const next = dragMap(m, knob, at, {x: 20, y: 3.35}, [id], true);
+  assert.equal(next.pins![0].card!.titleGap, 15);
+  assert.equal(next.pins![0].dy, 36);
+  assert.equal(next.pins![0].card!.width, 135);
+  const bigger = scaleMap(next, 2).pins![0].card!;
+  assert.deepEqual([bigger.titleGap, bigger.titleSize, bigger.leaderHalo], [30, 34, 2.6]);
+  const reset = dragMap(m, knob, at, {x: 20, y: 50}, [id], false, true);
+  assert.equal(reset.pins![0].card!.titleGap, undefined);
+});

@@ -66,6 +66,20 @@ export function CardControls(props: ScienceProps<ExamCardMark>) {
   const content = (
     <Section name="설명 카드">
       <CardBody text={m.text} change={(v) => set(['text'], v, true)} />
+      <Toggle
+        label="첫 줄을 제목으로"
+        checked={m.titleSize != null}
+        onChange={(v) => (v ? set(['titleSize'], fs * 1.15) : clear(['titleSize']))}
+      />
+      {m.titleSize != null && (
+        <>
+          {num(['titleSize'], '제목 크기', m.titleSize, 1, 400)}
+          {num(['titleGap'], '제목 아래 간격', fs * 0.45, 0, 1200)}
+          {choose(['titleAlign'], '제목 정렬', { left: '왼쪽', center: '가운데', right: '오른쪽' })}
+          {toggle(['titleRule'], '제목 구분선', false)}
+          {!m.text.includes('\n') && <p className="science-help">첫 줄 끝에서 Shift+Enter로 본문을 추가하세요.</p>}
+        </>
+      )}
       {num(['fontSize'], '글자 크기', fs, 1, 240)}
       {choose(['font'], '글꼴', { 'kice:gothic': '고딕', 'kice:serif': '명조' })}
       {choose(['align'], '정렬', { left: '왼쪽', center: '가운데', right: '오른쪽', justify: '양쪽 맞춤' })}
@@ -138,6 +152,7 @@ export function CardControls(props: ScienceProps<ExamCardMark>) {
             {m.connector === 'wedge'
               ? num(['tailWidth'], '꼬리 너비', fs * 0.72, 0.1, 400)
               : num(['pointer', 'strokeWidth'], '지시선 굵기', 1.1, 0.1, 30)}
+            {m.connector !== 'wedge' && num(['leaderHalo'], '지시선 흰 여백', 0, 0, 60)}
             {m.attachment && (
               <div className="science-row">
                 <button onClick={() => clear(['attachment'])}>

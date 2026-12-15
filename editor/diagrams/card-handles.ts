@@ -1,12 +1,12 @@
 import type { ExamCardMark } from '../../src/diagrams/card-types'
 import { cardDock, dockGrip, moveDock } from '../../src/diagrams/card-dock'
-import { cardLayout } from '../../src/diagrams/card-layout'
+import { adjustTitleGap, cardLayout } from '../../src/diagrams/card-layout'
 import { round, type Path } from '../model'
 import type { Handle } from '../canvas/gizmo'
 
 export type CardGripShape = {
   kind: 'cardGrip'
-  part: 'pointer' | 'badge' | 'corner' | 'dock'
+  part: 'pointer' | 'badge' | 'corner' | 'dock' | 'heading'
   angle?: number
   radius: number
   tip: string
@@ -80,6 +80,25 @@ export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
         [[...base, 'badgeY'], round(shift ? (badge.y + dy > 0 ? height : 0) : badge.y + height / 2 + dy)],
       ],
     })
+  if (box.titleGrip) {
+    const { x, y, gap } = box.titleGrip
+    out.push({
+      x,
+      y,
+      label: '제목 아래 간격',
+      cursor: 'ns-resize',
+      focus: 'body',
+      handlesAlt: true,
+      visual: {
+        kind: 'cardGrip',
+        part: 'heading',
+        radius: gap,
+        value: String(round(gap)),
+        tip: '위아래로 끌어 제목 간격 · Shift 정수 · Alt 초기화',
+      },
+      drag: (_dx, dy, shift, _precise, alt) => [[base, adjustTitleGap(m, box.fs, dy, !!shift, alt)]],
+    })
+  }
   for (const sign of [-1, 1]) {
     out.push({
       x: (sign * width) / 2,

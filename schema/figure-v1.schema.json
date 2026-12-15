@@ -22067,6 +22067,28 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "titleSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "titleGap": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "titleAlign": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "titleRule": {
+                    "type": "boolean"
+                  },
+                  "leaderHalo": {
+                    "type": "number",
+                    "minimum": 0
+                  },
                   "font": {
                     "enum": [
                       "kice:gothic",
@@ -64033,6 +64055,28 @@
           "type": "number",
           "exclusiveMinimum": 0
         },
+        "titleSize": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "titleGap": {
+          "type": "number",
+          "minimum": 0
+        },
+        "titleAlign": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "titleRule": {
+          "type": "boolean"
+        },
+        "leaderHalo": {
+          "type": "number",
+          "minimum": 0
+        },
         "font": {
           "enum": [
             "kice:gothic",
@@ -96262,6 +96306,28 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "titleSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "titleGap": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "titleAlign": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "titleRule": {
+                    "type": "boolean"
+                  },
+                  "leaderHalo": {
+                    "type": "number",
+                    "minimum": 0
+                  },
                   "font": {
                     "enum": [
                       "kice:gothic",
@@ -97356,6 +97422,28 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "titleSize": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "titleGap": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "titleAlign": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
+                      "titleRule": {
+                        "type": "boolean"
+                      },
+                      "leaderHalo": {
+                        "type": "number",
+                        "minimum": 0
+                      },
                       "font": {
                         "enum": [
                           "kice:gothic",
@@ -97943,6 +98031,28 @@
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "titleSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "titleGap": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "titleAlign": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "titleRule": {
+                    "type": "boolean"
+                  },
+                  "leaderHalo": {
+                    "type": "number",
+                    "minimum": 0
                   },
                   "font": {
                     "enum": [
@@ -100017,6 +100127,28 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "titleSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "titleGap": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "titleAlign": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "titleRule": {
+                    "type": "boolean"
+                  },
+                  "leaderHalo": {
+                    "type": "number",
+                    "minimum": 0
+                  },
                   "font": {
                     "enum": [
                       "kice:gothic",
@@ -100808,6 +100940,28 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "titleSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "titleGap": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "titleAlign": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "titleRule": {
+                    "type": "boolean"
+                  },
+                  "leaderHalo": {
+                    "type": "number",
+                    "minimum": 0
+                  },
                   "font": {
                     "enum": [
                       "kice:gothic",
@@ -101377,6 +101531,28 @@
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "titleSize": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "titleGap": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "titleAlign": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
+                      "titleRule": {
+                        "type": "boolean"
+                      },
+                      "leaderHalo": {
+                        "type": "number",
+                        "minimum": 0
                       },
                       "font": {
                         "enum": [

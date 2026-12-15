@@ -4,7 +4,7 @@ import { GaugeGlyph, SiteGlyph } from './routes/RouteGlyphs'
 import { LeaderGrip, LeaderTip } from './RegionLeaders'
 import { WindGrip } from './wind/WindOverlay'
 import { PieGrip } from './PieOverlay'
-import { ConnectionGrip } from '../diagrams/CardGrip'
+import { ConnectionGrip, HeadingGrip } from '../diagrams/CardGrip'
 import type { MapGripShape } from './map-handles'
 import { FrameCorner, NodeGrip, TrackGrip } from '../canvas/GripPrimitives'
 
@@ -247,6 +247,8 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
         </>
       )
     }
+    case 'cardTitleGap':
+      return <HeadingGrip height={h} />
     case 'cardWidth':
       return <TrackGrip />
     case 'cardBadge':
