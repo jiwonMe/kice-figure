@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 762, "height": 415},
+  "description": "2027-JUN-hangukji-Q17-F01 · 행정구역·국가 식별도 · 세 지역의 2000년 대비 인구 변화 · 그래프 값은 인쇄본에서 눈금과 위치를 읽은 근삿값이다. 2025년 1월 SGIS 경계로 그려 지도 외곽과 도서가 원본과 조금 다르다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "x": 45.98,
+      "y": 323.28,
+      "width": 304.19,
+      "height": 304.72,
+      "categories": ["1980", "1985", "1990", "1995", "2000", "2005", "2010", "2015", "2020"],
+      "categoryAxis": {"grid": "center", "gridWidth": 0.83, "gridDash": [4, 2.33], "every": 2},
+      "series": [
+        {
+          "name": "(가)",
+          "kind": "line",
+          "values": [190.54, 165.45, 131.17, 113.37, 100, 84.92, 83.23, 89.21, 88.14],
+          "strokeWidth": 2.01,
+          "stroke": "#040404",
+          "dash": [7.28, 3.52, 2.57, 3.53],
+          "label": {"text": "(가)", "dx": 43.65, "dy": -47.55, "fontSize": 23.36, "leader": true},
+          "labelAt": 1.71
+        },
+        {
+          "name": "(나)",
+          "kind": "line",
+          "values": [89.48, 91.81, 96.97, 98.62, 100, 99.75, 99.63, 103.04, 103.61],
+          "strokeWidth": 2.6,
+          "stroke": "#b0b0b0",
+          "label": {"text": "(나)", "dx": -16.6, "dy": -46.88, "fontSize": 23.36, "leader": true},
+          "labelAt": 1.42
+        },
+        {
+          "name": "(다)",
+          "kind": "line",
+          "values": [56.69, 69.13, 87.81, 97.08, 100, 99.4, 98.73, 98.22, 95.91],
+          "strokeWidth": 1.4,
+          "stroke": "#080808",
+          "label": {"text": "(다)", "dx": 27.59, "dy": 37.34, "fontSize": 23.36, "leader": true},
+          "labelAt": 2.55
+        }
+      ],
+      "left": {"max": 200, "step": 50, "labelGap": 8.5, "tickLength": 0},
+      "categoryTitle": {"text": "(년)", "dx": 18.44, "dy": 0, "fontSize": 18.75},
+      "inset": 0,
+      "categoryGap": 4.27,
+      "categorySize": 21.5,
+      "tickSize": 20.92,
+      "fontSize": 21.3,
+      "strokeWidth": 0.98,
+      "grid": "left",
+      "gridWidth": 0.83,
+      "gridDash": [4, 2.35],
+      "name": "세 지역의 2000년 대비 인구 변화"
+    },
+    {
+      "type": "koreaMap",
+      "x": 417,
+      "y": 40,
+      "width": 345,
+      "height": 291,
+      "level": "city",
+      "islandMinKm2": 0.64,
+      "detail": 0.12,
+      "strokeWidth": 0.67,
+      "stroke": "#242424",
+      "provinces": ["26", "31", "48"],
+      "view": {"east": 1092648.6, "north": 1696724.7, "km": 180.269224, "rotation": -0.0299},
+      "name": "산청·진주·창원",
+      "fontSize": 21,
+      "regions": [{"id": "48860", "fill": "#b2b2b2"}, {"id": "48170", "fill": "#b2b2b2"}, {"id": "48120", "fill": "#b2b2b2"}],
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 1.02, "dash": [3.47, 1, 1, 1]},
+      "provinceLines": {"strokeWidth": 0.96, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 242.01, "y": 265.49, "km": 25, "fontSize": 18.55, "strokeWidth": 2.04}
+    },
+    {
+      "type": "text",
+      "name": "* 각 지역의 2000년 인구를 100으로 했을 때의 상대값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 27.8},
+          "y": {"value": 374.7},
+          "text": {"value": "* 각 지역의 2000년 인구를 100으로 했을 때의 상대값임."},
+          "fontSize": {"value": 16.67},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "* * 2020년 행정 구역을 기준으로 함.",
+      "encode": {
+        "update": {
+          "x": {"value": 11.11},
+          "y": {"value": 396.23},
+          "text": {"value": "* * 2020년 행정 구역을 기준으로 함."},
+          "fontSize": {"value": 17.12},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(국가데이터처)",
+      "encode": {
+        "update": {
+          "x": {"value": 430.2},
+          "y": {"value": 396.23},
+          "text": {"value": "(국가데이터처)"},
+          "fontSize": {"value": 17.53},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

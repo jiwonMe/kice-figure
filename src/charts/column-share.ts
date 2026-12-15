@@ -14,6 +14,28 @@ export function rowTotal(values: ColumnValue[]) {
 export const percentage = (value: number, total: number) => (total ? compact((value / total) * 100) : 0);
 export const displayShare = (percent: number) => String(Math.round(percent * 10) / 10) + "%";
 
+/** A zero-width series occupies a spreadsheet cell, but not a separate
+ * handle on paper. Drag every coincident boundary so empty cells stay empty.
+ * The last visible bar moves its leading edge. */
+export function shareEdges(values: ColumnValue[]) {
+  const shown = values.flatMap((c, j) => (c.value > 0 ? [j] : []));
+  const result = new Map<number, {left: number; right: number; indices: number[]}>();
+  if (values.length < 2) return result;
+  if (!shown.length) shown.push(0);
+  if (shown.length === 1) {
+    if (shown[0] === values.length - 1) shown.unshift(shown[0] - 1);
+    else shown.push(shown[0] + 1);
+  }
+  for (let k = 1; k < shown.length; k++) {
+    const left = shown[k - 1],
+      right = shown[k];
+    const match = {left, right, indices: Array.from({length: right - left}, (_, index) => left + index)};
+    result.set(left, match);
+    if (k === shown.length - 1) result.set(right, match);
+  }
+  return result;
+}
+
 /** Move a contiguous set of boundaries together, preserving every interior
  * contribution. Dragging the final section acts on its starting boundary. */
 export function shiftShares(values: ColumnValue[], indices: number[], delta: number) {

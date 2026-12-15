@@ -1,6 +1,22 @@
 import type { ColumnShape } from '../canvas/gizmo-shapes'
 import { TrackGrip } from '../canvas/GripPrimitives'
 export function ColumnGrip({ shape: s, z }: { shape: ColumnShape; z: number }) {
+  if (s.kind === 'calloutEnd') {
+    return (
+      <g transform={s.vertical ? undefined : 'rotate(90)'}>
+        <circle className="handle-target" r={8} />
+        {s.row ? (
+          <>
+            <rect x={-3.5} y={-6} width={7} height={12} rx={3.5} className="control-surface" />
+            <path className="glyph-line" d="M-1.5 -1.5H1.5M-1.5 1.5H1.5" />
+          </>
+        ) : (
+          <circle className="control-surface" r={3.5} />
+        )}
+        <path className="part-line part-detail" d="M-2.5 -8L0 -10.5 2.5 -8M-2.5 8L0 10.5 2.5 8" />
+      </g>
+    )
+  }
   if (s.kind === 'categoryNotch') {
     return (
       <g transform={s.horizontal ? 'rotate(90)' : undefined}>

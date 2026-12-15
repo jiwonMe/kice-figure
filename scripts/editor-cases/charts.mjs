@@ -1277,6 +1277,38 @@ export default {
     await wait(170);
     assert.equal((await get()).legend.columns, 4);
   },
+  async columnCallout({page, open, wait, h, get, pick, drag, shot}) {
+    await open("JSON", "2026-JUN-hangukji-Q19-F01");
+    await page.locator('.layer[data-layer-id="0"] .name').first().click();
+    await wait();
+    await pick("편집할 부분", "cell:1:5");
+    const item = async () => (await get()).groups[1].values[5].label;
+    const label = await item();
+    assert.equal(label.leaderLine, 2);
+    const name = "(나) · 화학물질 및 화학제품(의약품 제외)";
+    await drag(h(name + " 지시선 시작"), 0, -8);
+    const moved = await item();
+    assert.ok(moved.leaderGap > label.leaderGap);
+    assert.equal(moved.text, label.text);
+    await drag(h(name + " 지시선 연결 줄"), 0, -30);
+    assert.equal((await item()).leaderLine, 1);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await item()).leaderLine, 2);
+    await page.getByText("값 대신 쓸 글자 배치", {exact: true}).click();
+    await pick("지시선 연결 줄", "0");
+    assert.equal((await item()).leaderLine, undefined);
+    await pick("지시선 연결 줄", "2");
+    await shot("column-callout");
+    const row = async () => (await get()).groups[1].values.map((v) => v.value);
+    const before = await row();
+    await drag(h("(나) · A 비율 경계"), 9, 0);
+    const after = await row();
+    assert.ok(after[1] > before[1]);
+    assert.deepEqual(after.slice(2, 5), [0, 0, 0]);
+    assert.ok(after[5] < before[5]);
+    assert.ok(Math.abs(after[1] + after[5] - (before[1] + before[5])) < 1e-9);
+  },
   async columnSeparators({page, wait, shot, h, get, drag, pick, insert}) {
     await insert("구성비 막대");
     await pick("편집할 부분", "axes");

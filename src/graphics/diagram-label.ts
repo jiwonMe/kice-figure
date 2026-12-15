@@ -26,6 +26,10 @@ export interface OffsetLabel {
   leader?: boolean;
   /** First leg of an orthogonal leader. Falls back to the near edge if the label overlaps that leg. */
   leaderPath?: "xFirst" | "yFirst";
+  /** Gap between the attachment and the start of an elbow. */
+  leaderGap?: number;
+  /** One-based line to reach from the side of a multiline caption. */
+  leaderLine?: number;
   /** White backing over grid lines, measured from the editable text. */
   knockout?: boolean;
   haloWidth?: number;
@@ -100,7 +104,7 @@ function parts(line: string, fs: number, mathSize?: number) {
     right = printLabelWidth(symbol, mathSize);
   return {body, symbol, left, right, width: left + right + (body ? fs * 0.46 : 0)};
 }
-function labelLines(label: OffsetLabel, size: number) {
+export function labelLines(label: OffsetLabel, size: number) {
   const lines = label.text.split("\n"),
     leading = label.leading ?? size * 1.24;
   const step = (i: number) => (lines[i] === "" ? (label.emptyLineHeight ?? leading) : leading);
@@ -168,6 +172,41 @@ export function labelElbow(
   return [];
 }
 
+/** A short final line can sit well inside the bounding rectangle of the first.
+ * Route only through free space. Fall back to the outside if moving a caption
+ * would make the vertical stem cross another line of ink. */
+export function captionElbow(
+  text: OffsetLabel,
+  at: DiagramPoint,
+  box: ReturnType<typeof labelBox>,
+  surface = 0,
+) {
+  const first = text.leaderPath ?? "yFirst";
+  const gap = surface + (text.leaderGap ?? 0);
+  if (first === "yFirst" && text.leaderLine && !text.box && !text.circle && !text.knockout) {
+    const {lines, offsets} = labelLines(text, box.size);
+    const line = text.leaderLine - 1;
+    if (lines.length > 1 && lines[line]?.trim()) {
+      const side = text.align === "left" ? -1 : text.align === "right" ? 1 : 0;
+      const measure = (i: number) => {
+        const b = labelBox({...text, text: lines[i], dx: 0, dy: 0}, at, box.size);
+        const x = box.x + (side * (box.width - b.width)) / 2;
+        const y = box.y + offsets[i];
+        return {...b, x, y, dx: x - at.x, dy: y - at.y};
+      };
+      const target = measure(line);
+      const blocked = lines.some((s, i) => {
+        if (i === line || !s.trim()) return false;
+        const q = measure(i);
+        return Math.abs(q.dx) < q.width / 2 + 2 && q.dy * target.dy >= 0 && Math.abs(q.dy) < Math.abs(target.dy);
+      });
+      if (!blocked && Math.abs(target.dx) > target.width / 2 + 2 && Math.abs(target.dy) > gap)
+        return labelElbow(at, target, first, gap);
+    }
+  }
+  return labelElbow(at, box, first, gap);
+}
+
 export function offsetLabel(
   p: DiagramPainter,
   text: OffsetLabel | undefined,
@@ -181,7 +220,7 @@ export function offsetLabel(
   const b = labelBox(text, at, fs, dx, dy);
   const {x, y, width: w, height: h, size} = b;
   if (text.leader && text.leaderPath) {
-    const pts = labelElbow(at, b, text.leaderPath, surface);
+    const pts = captionElbow(text, at, b, surface);
     for (let i = 1; i < pts.length; i++) p.line(pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y, 0.9);
   } else if (text.leader) {
     const t =

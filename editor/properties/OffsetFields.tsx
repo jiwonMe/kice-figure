@@ -1,5 +1,5 @@
 import { LabelAlignment } from '../print/LabelAlignment'
-import { Toggle } from './DialFields'
+import { Pick, Toggle } from './DialFields'
 import { labelBox, type OffsetLabel } from '../../src/graphics/diagram-label'
 import type { Path } from '../model'
 import { InspectorText } from './PropertyControls'
@@ -102,6 +102,33 @@ export function OffsetFields({
               { xFirst: '가로 → 세로', yFirst: '세로 → 가로' },
               '직선',
             )}
+          {leader && value.leader && value.leaderPath && (
+            <>
+              {num([...p, 'leaderGap'], '지시선 시작 간격', 0, 0, 200, 0.5)}
+              {value.leaderPath === 'yFirst' &&
+                value.text.includes('\n') &&
+                !value.box &&
+                !value.circle &&
+                !value.knockout && (
+                  <Pick
+                    label="지시선 연결 줄"
+                    value={String(value.leaderLine ?? 0)}
+                    options={[
+                      ['0', '자동'],
+                      ...value.text
+                        .split('\n')
+                        .slice(0, 256)
+                        .flatMap((s, i): [string, string][] =>
+                          s.trim() ? [[String(i + 1), i + 1 + '행 · ' + s.trim()]] : [],
+                        ),
+                    ]}
+                    change={(n) =>
+                      n === '0' ? clear([...p, 'leaderLine']) : set([...p, 'leaderLine'], Number(n))
+                    }
+                  />
+                )}
+            </>
+          )}
         </details>
       )}
     </>

@@ -1,0 +1,214 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 392},
+  "description": "2026-JUN-hangukji-Q19-F01 · 행정구역·국가 식별도 · 수도권 상위 세 제조업의 출하액 구성 · 그래프 값은 인쇄본에서 눈금과 위치를 읽은 근삿값이다. 2025년 1월 SGIS 경계로 그려 지도 외곽과 도서가 원본과 조금 다르다. 각 지역에 표시하지 않은 제조업의 비중은 기타에 포함한다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "columnChart",
+      "x": 55.51,
+      "y": 288.31,
+      "width": 354.16,
+      "height": 278.95,
+      "barWidth": 42.58,
+      "max": 100,
+      "mode": "percent",
+      "series": [
+        {"id": "C", "label": {"text": "C", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#a6a6a6"},
+        {"id": "A", "label": {"text": "A", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#e5e5e5"},
+        {"id": "B", "label": {"text": "B", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#595959"},
+        {
+          "id": "D",
+          "label": {"text": "D", "fontSize": 18},
+          "strokeWidth": 1.04,
+          "fill": "#ffffff",
+          "pattern": {"kind": "hatch", "angle": 45, "spacing": 5.25, "size": 1.11}
+        },
+        {"id": "S5", "label": {"text": "식료품", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#ffffff"},
+        {"id": "S6", "label": {"text": "화학물질 및 화학제품(의약품 제외)", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#ffffff"},
+        {"id": "S7", "label": {"text": "기타 기계 및 장비", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#ffffff"},
+        {"id": "S8", "label": {"text": "기타", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#ffffff"}
+      ],
+      "groups": [
+        {
+          "at": 0.0763219,
+          "label": {"text": "(가)", "dx": -27.58, "dy": 0, "fontSize": 23.4},
+          "values": [
+            {"value": 0},
+            {"value": 55.45, "label": {"text": "A", "dx": 0, "dy": 0, "fontSize": 24.1, "haloWidth": 2.22}},
+            {"value": 5.2, "label": {"text": "B", "dx": 0, "dy": 0, "fontSize": 24.1, "haloWidth": 2.22}},
+            {"value": 0},
+            {
+              "value": 4.82,
+              "label": {
+                "text": "식료품",
+                "dx": 50.316704,
+                "dy": 37.20000599,
+                "fontSize": 19.63,
+                "leader": true,
+                "leaderPath": "yFirst",
+                "leaderGap": 10.8579
+              }
+            },
+            {"value": 0},
+            {"value": 0},
+            {"value": 34.53, "label": {"text": "기타", "dx": 0, "dy": 0, "fontSize": 20.29, "haloWidth": 0}}
+          ]
+        },
+        {
+          "at": 0.4412619,
+          "label": {"text": "(나)", "dx": -27.58, "dy": 0, "fontSize": 23.4},
+          "values": [
+            {"value": 39.98, "label": {"text": "C", "dx": 0, "dy": 0, "fontSize": 24.1, "haloWidth": 2.22}},
+            {"value": 9.86, "label": {"text": "A", "dx": 0, "dy": 0, "fontSize": 24.1, "haloWidth": 2.22}},
+            {"value": 0},
+            {"value": 0},
+            {"value": 0},
+            {
+              "value": 6.06,
+              "label": {
+                "text": "화학물질 및 화학제품\n(의약품 제외)",
+                "dx": -94.604392,
+                "dy": -48.87000701,
+                "fontSize": 19.94,
+                "leader": true,
+                "leaderPath": "yFirst",
+                "leaderGap": 10.8579,
+                "align": "left",
+                "leading": 23.4,
+                "leaderLine": 2
+              }
+            },
+            {"value": 0},
+            {"value": 44.1, "label": {"text": "기타", "dx": 0, "dy": 0, "fontSize": 20.29, "haloWidth": 0}}
+          ]
+        },
+        {
+          "at": 0.8079943,
+          "label": {"text": "(다)", "dx": -27.58, "dy": 0, "fontSize": 23.4},
+          "values": [
+            {"value": 0},
+            {"value": 31.29, "label": {"text": "A", "dx": 0, "dy": 0, "fontSize": 24.1, "haloWidth": 2.22}},
+            {"value": 0},
+            {"value": 15.74, "label": {"text": "D", "dx": 0, "dy": 0, "fontSize": 24.1, "haloWidth": 2.22}},
+            {"value": 0},
+            {"value": 0},
+            {
+              "value": 12.66,
+              "label": {
+                "text": "기타 기계 및 장비",
+                "dx": 90.210224,
+                "dy": -39.28000999,
+                "fontSize": 19.75,
+                "leader": true,
+                "leaderPath": "yFirst",
+                "leaderGap": 10.8579
+              }
+            },
+            {"value": 40.31, "label": {"text": "기타", "dx": 0, "dy": 0, "fontSize": 20.29, "haloWidth": 0}}
+          ]
+        }
+      ],
+      "horizontal": true,
+      "frame": "value",
+      "arrow": false,
+      "strokeWidth": 0.86,
+      "fontSize": 23.4,
+      "ticks": [
+        {"at": 0, "label": {"text": "0", "dx": 0, "dy": 11.91, "fontSize": 20.96}, "length": 7.12},
+        {"at": 20, "label": {"text": "20", "dx": 0, "dy": 11.91, "fontSize": 20.96}, "length": 7.12},
+        {"at": 40, "label": {"text": "40", "dx": 0, "dy": 11.91, "fontSize": 20.96}, "length": 7.12},
+        {"at": 60, "label": {"text": "60", "dx": 0, "dy": 11.91, "fontSize": 20.96}, "length": 7.12},
+        {"at": 80, "label": {"text": "80", "dx": 0, "dy": 11.91, "fontSize": 20.96}, "length": 7.12},
+        {"at": 100, "label": {"text": "100", "dx": 0, "dy": 11.91, "fontSize": 20.96}, "length": 7.12}
+      ],
+      "valueTitle": {"text": "(%)", "dx": 32.02, "dy": 11.91, "fontSize": 19.42},
+      "name": "수도권 상위 세 제조업의 출하액 구성"
+    },
+    {
+      "type": "koreaMap",
+      "x": 444,
+      "y": 5,
+      "width": 326,
+      "height": 373,
+      "level": "city",
+      "islandMinKm2": 0.64,
+      "detail": 0.12,
+      "strokeWidth": 0.66,
+      "stroke": "#242424",
+      "provinces": ["11", "28", "41"],
+      "view": {"east": 954023.1, "north": 1942042.6, "km": 159.938571, "rotation": -0.0167},
+      "name": "파주·서울·평택",
+      "fontSize": 21,
+      "regions": [
+        {"id": "41480", "fill": "#cbcbcb", "label": "(가)", "dx": 0, "dy": 5.2, "haloWidth": 2.95, "fontSize": 23.25},
+        {"id": "11", "fill": "#cbcbcb", "label": "(나)", "dx": -1.7, "dy": 6.6, "haloWidth": 2.95, "fontSize": 23.25},
+        {"id": "41220", "fill": "#cbcbcb", "label": "(다)", "dx": -6, "dy": 1.1, "haloWidth": 2.95, "fontSize": 23.25}
+      ],
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 0.98, "dash": [4, 1.1, 1, 1.1]},
+      "provinceLines": {"strokeWidth": 0.99, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 219.55, "y": 359.19, "km": 25, "fontSize": 18.98, "strokeWidth": 2.14}
+    },
+    {
+      "type": "text",
+      "name": "* 종사자 수 10인 이상 사업체를 대상으로 함.",
+      "encode": {
+        "update": {
+          "x": {"value": 25.66},
+          "y": {"value": 327.96},
+          "text": {"value": "* 종사자 수 10인 이상 사업체를 대상으로 함."},
+          "fontSize": {"value": 16.75},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "* * 각 지역별 출하액 기준 상위 3개 제조업만 표현함.",
+      "encode": {
+        "update": {
+          "x": {"value": 10.4},
+          "y": {"value": 350.93},
+          "text": {"value": "* * 각 지역별 출하액 기준 상위 3개 제조업만 표현함."},
+          "fontSize": {"value": 16.75},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2023)",
+      "encode": {
+        "update": {
+          "x": {"value": 10.4},
+          "y": {"value": 373.36},
+          "text": {"value": "(2023)"},
+          "fontSize": {"value": 17.09},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 457.04},
+          "y": {"value": 373.36},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.09},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

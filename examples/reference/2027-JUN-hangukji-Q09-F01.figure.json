@@ -1,0 +1,264 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 760, "height": 383},
+  "description": "2027-JUN-hangukji-Q09-F01 · 행정구역·국가 식별도 · 충청·영남·호남의 주요 제조업별 출하액 구성 · 그래프 값은 인쇄본에서 눈금과 위치를 읽은 근삿값이다. 2025년 1월 SGIS 경계로 그려 지도 외곽과 도서가 원본과 조금 다르다. 각 지역에 표시하지 않은 제조업의 비중은 기타에 포함한다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "columnChart",
+      "x": 59.59,
+      "y": 280.26,
+      "width": 309.82,
+      "height": 246.16,
+      "barWidth": 39.55,
+      "max": 100,
+      "mode": "percent",
+      "series": [
+        {"id": "A", "label": {"text": "A", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#d9d9d9"},
+        {"id": "B", "label": {"text": "B", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#8c8c8c"},
+        {"id": "S3", "label": {"text": "기타 기계 및 장비", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#ffffff"},
+        {"id": "S4", "label": {"text": "화학물질 및 화학제품(의약품 제외)", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#ffffff"},
+        {"id": "S5", "label": {"text": "금속 가공 제품(기계 및 가구 제외)", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#ffffff"},
+        {"id": "S6", "label": {"text": "전기 장비", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#ffffff"},
+        {"id": "S7", "label": {"text": "고무 및 플라스틱 제품", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#ffffff"},
+        {"id": "S8", "label": {"text": "기타", "fontSize": 18}, "strokeWidth": 1.04, "fill": "#ffffff"}
+      ],
+      "groups": [
+        {
+          "at": 0.0807199,
+          "label": {"text": "(가)", "dx": -27.99, "dy": 0, "fontSize": 23.33},
+          "values": [
+            {"value": 46.41, "label": {"text": "A", "dx": 0, "dy": 0, "fontSize": 24.1, "haloWidth": 2.22}},
+            {"value": 21.77, "label": {"text": "B", "dx": 0, "dy": 0, "fontSize": 24.1, "haloWidth": 2.22}},
+            {
+              "value": 9.9,
+              "label": {
+                "text": "기타 기계 및 장비",
+                "dx": -89.121366,
+                "dy": -35.69001058,
+                "fontSize": 19.4,
+                "leader": true,
+                "leaderPath": "yFirst",
+                "leaderGap": 10.08525
+              }
+            },
+            {"value": 0},
+            {"value": 0},
+            {"value": 0},
+            {"value": 0},
+            {"value": 21.92, "label": {"text": "기타", "dx": 0, "dy": 0, "fontSize": 20.29, "haloWidth": 0}}
+          ]
+        },
+        {
+          "at": 0.4741631,
+          "label": {"text": "(나)", "dx": -27.99, "dy": 0, "fontSize": 23.33},
+          "values": [
+            {"value": 61.64, "label": {"text": "A", "dx": 0, "dy": 0, "fontSize": 24.1, "haloWidth": 2.22}},
+            {"value": 0},
+            {"value": 0},
+            {
+              "value": 6.39,
+              "label": {
+                "text": "화학 물질 및 화학 제품\n(의약품 제외)",
+                "dx": -118.361797,
+                "dy": -45.1299887,
+                "fontSize": 19.28,
+                "leader": true,
+                "leaderPath": "yFirst",
+                "leaderGap": 10.08525,
+                "align": "left",
+                "leading": 23.49
+              }
+            },
+            {
+              "value": 6.44,
+              "label": {
+                "text": "금속 가공 제품\n(기계 및 가구 제외)",
+                "dx": 86.36325,
+                "dy": -45.4599887,
+                "fontSize": 19.35,
+                "leader": true,
+                "leaderPath": "yFirst",
+                "leaderGap": 10.08525,
+                "align": "left",
+                "leading": 23.26
+              }
+            },
+            {"value": 0},
+            {"value": 0},
+            {"value": 25.53, "label": {"text": "기타", "dx": 0, "dy": 0, "fontSize": 20.29, "haloWidth": 0}}
+          ]
+        },
+        {
+          "at": 0.8669158,
+          "label": {"text": "(다)", "dx": -27.99, "dy": 0, "fontSize": 23.33},
+          "values": [
+            {"value": 0},
+            {"value": 49.02, "label": {"text": "B", "dx": 0, "dy": 0, "fontSize": 24.1, "haloWidth": 2.22}},
+            {"value": 0},
+            {"value": 0},
+            {"value": 0},
+            {
+              "value": 16.88,
+              "label": {
+                "text": "전기 장비",
+                "dx": -53.462572,
+                "dy": -33.78999333,
+                "fontSize": 19.16,
+                "leader": true,
+                "leaderPath": "yFirst",
+                "leaderGap": 10.08525
+              }
+            },
+            {
+              "value": 7.66,
+              "label": {
+                "text": "고무 및\n플라스틱 제품",
+                "dx": 72.682514,
+                "dy": -44.14999333,
+                "fontSize": 18.78,
+                "leader": true,
+                "leaderPath": "yFirst",
+                "leaderGap": 10.08525,
+                "align": "left",
+                "leading": 20.64
+              }
+            },
+            {"value": 26.44, "label": {"text": "기타", "dx": 0, "dy": 0, "fontSize": 20.29, "haloWidth": 0}}
+          ]
+        }
+      ],
+      "horizontal": true,
+      "frame": "value",
+      "arrow": false,
+      "strokeWidth": 0.86,
+      "fontSize": 23.33,
+      "ticks": [
+        {"at": 0, "label": {"text": "0", "dx": 0, "dy": 11.72, "fontSize": 20.87}, "length": 7.12},
+        {"at": 20, "label": {"text": "20", "dx": 0, "dy": 11.72, "fontSize": 20.87}, "length": 7.12},
+        {"at": 40, "label": {"text": "40", "dx": 0, "dy": 11.72, "fontSize": 20.87}, "length": 7.12},
+        {"at": 60, "label": {"text": "60", "dx": 0, "dy": 11.72, "fontSize": 20.87}, "length": 7.12},
+        {"at": 80, "label": {"text": "80", "dx": 0, "dy": 11.72, "fontSize": 20.87}, "length": 7.12},
+        {"at": 100, "label": {"text": "100", "dx": 0, "dy": 11.72, "fontSize": 20.87}, "length": 7.12}
+      ],
+      "valueTitle": {"text": "(%)", "dx": 32.12, "dy": 11.72, "fontSize": 19.42},
+      "name": "충청·영남·호남의 주요 제조업별 출하액 구성"
+    },
+    {
+      "type": "koreaMap",
+      "x": 441,
+      "y": 22,
+      "width": 314,
+      "height": 293,
+      "level": "city",
+      "islandMinKm2": 0.64,
+      "detail": 0.12,
+      "strokeWidth": 0.75,
+      "stroke": "#242424",
+      "provinces": ["26", "27", "29", "30", "31", "36", "43", "44", "46", "47", "48", "52"],
+      "insets": [
+        {"area": "ulleung", "x": 291.3, "y": 73.9, "width": 20.6, "height": 20.6, "padding": 5.6},
+        {"area": "dokdo", "x": 299.2, "y": 94.5, "width": 12.8, "height": 12.2, "padding": 5.1}
+      ],
+      "view": {"east": 1025781.6, "north": 1741210.8, "km": 409.488053, "rotation": 0.0097},
+      "name": "아산·구미·광주",
+      "fontSize": 21,
+      "regions": [
+        {
+          "id": "44200",
+          "fill": "#b2b2b2",
+          "label": "(가)",
+          "dx": -8,
+          "dy": -44,
+          "fontSize": 23.48,
+          "leader": true,
+          "leaderWidth": 1.05
+        },
+        {
+          "id": "47190",
+          "fill": "#b2b2b2",
+          "label": "(나)",
+          "dx": 92,
+          "dy": 105,
+          "fontSize": 23.48,
+          "leader": true,
+          "leaderWidth": 1.05
+        },
+        {
+          "id": "29",
+          "fill": "#b2b2b2",
+          "label": "(다)",
+          "dx": -65,
+          "dy": -44,
+          "fontSize": 23.48,
+          "leader": true,
+          "leaderWidth": 1.05
+        }
+      ],
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 1.01, "dash": [3.9, 1.45, 1, 1.45]},
+      "provinceLines": {"strokeWidth": 1.04, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 215.54, "y": 271.51, "km": 50, "fontSize": 18.76, "strokeWidth": 1.88}
+    },
+    {
+      "type": "text",
+      "name": "* 종사자 수 10인 이상 사업체를 대상으로 함.",
+      "encode": {
+        "update": {
+          "x": {"value": 29.45},
+          "y": {"value": 319.79},
+          "text": {"value": "* 종사자 수 10인 이상 사업체를 대상으로 함."},
+          "fontSize": {"value": 16.89},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "* * 각 지역별 출하액 기준 상위 3개 제조업만 표현함.",
+      "encode": {
+        "update": {
+          "x": {"value": 13.39},
+          "y": {"value": 342.76},
+          "text": {"value": "* * 각 지역별 출하액 기준 상위 3개 제조업만 표현함."},
+          "fontSize": {"value": 16.89},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2024)",
+      "encode": {
+        "update": {
+          "x": {"value": 13.39},
+          "y": {"value": 365.19},
+          "text": {"value": "(2024)"},
+          "fontSize": {"value": 17.23},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(국가데이터처)",
+      "encode": {
+        "update": {
+          "x": {"value": 416.33},
+          "y": {"value": 365.19},
+          "text": {"value": "(국가데이터처)"},
+          "fontSize": {"value": 17.23},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

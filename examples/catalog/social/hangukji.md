@@ -2,7 +2,7 @@
 
 # 한국지리
 
-[과목 목록](../../README.md) · 139 / 276개 편집 가능
+[과목 목록](../../README.md) · 143 / 276개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -33,10 +33,12 @@
 | 6월 | 5번 F01 | 행정구역·국가 식별도 | 비교·누적 막대그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q05-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q05-F01) | [JSON](../../reference/2027-JUN-hangukji-Q05-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-JUN-hangukji-Q05-F01.png) |
 | 6월 | 7번 F01 | 위치점도 | 파형과 구간별 그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q07-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q07-F01) | [JSON](../../reference/2027-JUN-hangukji-Q07-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_한국지리_2027-JUN-hangukji-Q07-F01.png) |
 | 6월 | 8번 F01 | 행정구역·국가 식별도 | 한국 지도 · 순서도와 분기 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q08-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q08-F01) | [JSON](../../reference/2027-JUN-hangukji-Q08-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-JUN-hangukji-Q08-F01.png) |
+| 6월 | 9번 F01 | 행정구역·국가 식별도 | 비교·누적 막대그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q09-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q09-F01) | [JSON](../../reference/2027-JUN-hangukji-Q09-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-JUN-hangukji-Q09-F01.png) |
 | 6월 | 10번 F01 | 누적 막대·구성비 띠 | 막대그래프 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q10-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q10-F01) | [JSON](../../reference/2027-JUN-hangukji-Q10-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/누적%20막대·구성비%20띠/대표_한국지리_2027-JUN-hangukji-Q10-F01.png) · [SVG](../../reference/2027-JUN-hangukji-Q10-F01.svg) |
 | 6월 | 11번 F02 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q11-F02) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q11-F02) | [JSON](../../reference/2027-JUN-hangukji-Q11-F02.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-JUN-hangukji-Q11-F02.png) |
 | 6월 | 14번 F01 | 행정구역·국가 식별도 | 방사형 그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q14-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q14-F01) | [JSON](../../reference/2027-JUN-hangukji-Q14-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-JUN-hangukji-Q14-F01.png) |
 | 6월 | 15번 F01 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q15-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q15-F01) | [JSON](../../reference/2027-JUN-hangukji-Q15-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-JUN-hangukji-Q15-F01.png) |
+| 6월 | 17번 F01 | 행정구역·국가 식별도 | 복합 그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q17-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q17-F01) | [JSON](../../reference/2027-JUN-hangukji-Q17-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-JUN-hangukji-Q17-F01.png) |
 
 ## 2026학년도
 
@@ -60,8 +62,10 @@
 | 6월 | 9번 F01 | 지형도 등고선 평면 | 등치선 지도 | [편집](https://kice-figure.vercel.app/?figure=2026-JUN-hangukji-Q09-F01) · [백지](https://kice-figure.vercel.app/?recreate=2026-JUN-hangukji-Q09-F01) | [JSON](../../reference/2026-JUN-hangukji-Q09-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/지형도%20등고선%20평면/대표_한국지리_2026-JUN-hangukji-Q09-F01.png) |
 | 6월 | 10번 F01 | 위치점도 | 파형과 구간별 그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2026-JUN-hangukji-Q10-F01) · [백지](https://kice-figure.vercel.app/?recreate=2026-JUN-hangukji-Q10-F01) | [JSON](../../reference/2026-JUN-hangukji-Q10-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_한국지리_2026-JUN-hangukji-Q10-F01.png) |
 | 6월 | 14번 F01 | 이동·항로도 | 한국 지도 · 기호와 범례 | [편집](https://kice-figure.vercel.app/?figure=2026-JUN-hangukji-Q14-F01) · [백지](https://kice-figure.vercel.app/?recreate=2026-JUN-hangukji-Q14-F01) | [JSON](../../reference/2026-JUN-hangukji-Q14-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/이동·항로도/대표_한국지리_2026-JUN-hangukji-Q14-F01.png) |
+| 6월 | 15번 F01 | 행정구역·국가 식별도 | 복합 그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2026-JUN-hangukji-Q15-F01) · [백지](https://kice-figure.vercel.app/?recreate=2026-JUN-hangukji-Q15-F01) | [JSON](../../reference/2026-JUN-hangukji-Q15-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2026-JUN-hangukji-Q15-F01.png) |
 | 6월 | 16번 F01 | 행정구역·국가 식별도 | 비교·누적 막대그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2026-JUN-hangukji-Q16-F01) · [백지](https://kice-figure.vercel.app/?recreate=2026-JUN-hangukji-Q16-F01) | [JSON](../../reference/2026-JUN-hangukji-Q16-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2026-JUN-hangukji-Q16-F01.png) |
 | 6월 | 17번 F01 | 행정구역·국가 식별도 | 거품 그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2026-JUN-hangukji-Q17-F01) · [백지](https://kice-figure.vercel.app/?recreate=2026-JUN-hangukji-Q17-F01) | [JSON](../../reference/2026-JUN-hangukji-Q17-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2026-JUN-hangukji-Q17-F01.png) |
+| 6월 | 19번 F01 | 행정구역·국가 식별도 | 비교·누적 막대그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2026-JUN-hangukji-Q19-F01) · [백지](https://kice-figure.vercel.app/?recreate=2026-JUN-hangukji-Q19-F01) | [JSON](../../reference/2026-JUN-hangukji-Q19-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2026-JUN-hangukji-Q19-F01.png) |
 
 ## 2025학년도
 

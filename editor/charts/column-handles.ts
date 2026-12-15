@@ -1,11 +1,13 @@
 import type { ColumnChartMark as Chart } from '../../src/charts/column-types'
 import { labelBox } from '../../src/graphics/diagram-label'
 import { columnLayout, clamp, compact, stackedColumns } from '../../src/charts/column-geometry'
+import { shareEdges } from '../../src/charts/column-share'
 import { keyTarget, orderColumnKey } from '../../src/charts/column-key'
 import { moveShareEdges, columnInput, resizeColumnPlot } from '../../src/charts/column-edit'
 import type { Drag, Handle } from '../canvas/gizmo'
 import { round, type Path } from '../model'
 import { offsetGrip } from '../properties/label-handles'
+import { calloutEnds } from './column-callouts'
 
 export function columnHandles(m: Chart, base: Path): Handle[] {
   const l = columnLayout(m)
@@ -22,16 +24,29 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
     const fraction = group.at ?? (i + 0.5) / l.groups.length
     const showFor = [g]
     const percent = m.mode === 'percent'
+    const edges = percent ? shareEdges(group.values) : undefined
     const move =
       (indices: number[]): Drag =>
       (x, y, shift, free) => [
-        [[...path, 'values'], moveShareEdges(m, i, indices, project(x, y).v, shift, free, l)],
+        [
+          [...path, 'values'],
+          moveShareEdges(
+            m,
+            i,
+            indices.flatMap((j) => edges?.get(j)?.indices ?? []),
+            project(x, y).v,
+            shift,
+            free,
+            l,
+          ),
+        ],
       ]
     for (const b of bars) {
       const { j, cell, center, high, low, label, series } = b
       const c = [...path, 'values', j],
         focus = 'cell:' + i + ':' + j
       const text = name + (m.series.length === 1 ? '' : ' · ' + (series.label?.text || series.id))
+      const edge = edges?.get(j)
       const share = percent ? compact(b.end - b.start) : undefined
       const jointDrag = percent ? { group: g, index: j, move } : undefined
       const drag: Drag = percent
@@ -51,7 +66,11 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
           jointDrag,
           drag,
         })
-      if (!percent || j + 1 < bars.length)
+      if (
+        percent
+          ? edge?.left === j
+          : !stackedColumns(m) || high !== low || (j === 0 && bars.every((b) => b.high === b.low))
+      )
         controls.push({
           ...b.at,
           jointDrag,
@@ -63,7 +82,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
             vertical: !horizontal,
             span: barWidth,
             share,
-            other: percent ? compact(bars[j + 1].end - bars[j + 1].start) : undefined,
+            other: edge ? compact(bars[edge.right].end - bars[edge.right].start) : undefined,
             value: cell.value,
             baseline: (horizontal ? -1 : 1) * (high - low),
           },
@@ -89,7 +108,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
           return [[[...base, 'barWidth'], Math.max(0.1, round(barWidth + (sign * project(x, y).u) / factor))]]
         },
       })
-      if (cell.label)
+      if (cell.label) {
         labels.push(
           offsetGrip(
             cell.label,
@@ -102,6 +121,8 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
             label.offset.y,
           ),
         )
+        labels.push(...calloutEnds(cell.label, label, [...c, 'label'], focus, text))
+      }
     }
     const box = group.label && labelBox(group.label, anchor, fs, dx, dy)
     const bottom = box ? (horizontal ? box.width / 2 - box.dx : box.height / 2 + box.dy) : 0

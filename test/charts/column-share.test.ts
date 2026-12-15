@@ -9,9 +9,9 @@ import {
   readColumnTable,
   setColumnValue,
 } from "../../src/charts/column-edit.js";
-import {makeShareColumn, rowTotal, setPercent, shiftShares} from "../../src/charts/column-share.js";
+import {makeShareColumn, rowTotal, setPercent, shareEdges, shiftShares} from "../../src/charts/column-share.js";
 import type {ColumnValue, ColumnChartMark as Chart} from "../../src/charts/column-types.js";
-import {labelBox, labelElbow} from "../../src/graphics/diagram-label.js";
+import {captionElbow, labelBox, labelElbow} from "../../src/graphics/diagram-label.js";
 const chart = () => makeShareColumn(320, 210);
 const numbers = (cells: ColumnValue[]) => cells.map((c) => c.value);
 const first = (m: Chart) => m.groups[0].values;
@@ -109,4 +109,47 @@ test("A name placed outside a bar follows its width, direction and text until ex
   assert.ok(at(q).x < 0);
   cell.label.text = "기타 기계 및 장비";
   assert.ok(at(m).x > old.x);
+});
+test("a hooked label can target a shorter line and avoids crossing a longer line when moved", () => {
+  const at = {x: 200, y: 130};
+  const label = {
+    text: "화학 물질 및 화학 제품\n(의약품 제외)",
+    fontSize: 16,
+    leading: 20,
+    align: "left" as const,
+    dx: -110,
+    dy: -52,
+    leaderPath: "yFirst" as const,
+    leaderLine: 2,
+    leaderGap: 8,
+  };
+  const geometry = (value: typeof label) => captionElbow(value, at, labelBox(value, at, 16));
+  const hook = geometry(label);
+  assert.equal(hook.length, 3);
+  assert.deepEqual(hook[0], {x: 200, y: 122});
+  assert.equal(hook[2].y, 88);
+  assert.ok(hook[2].x < geometry({...label, leaderLine: 1})[2].x);
+  const blocked = {...label, dx: -50, dy: 52};
+  assert.deepEqual(geometry(blocked), geometry({...blocked, leaderLine: 0}));
+  assert.deepEqual(geometry({...label, leaderLine: 8}), geometry({...label, leaderLine: 0}));
+});
+test("one handle between visible shares skips empty industries, even through a multi-selection", () => {
+  const m = readColumnTable(chart(), "갑\t0\t12\t0\t0\t19\t0\t69\t0");
+  const edges = shareEdges(first(m));
+  assert.deepEqual(edges.get(1), {left: 1, right: 4, indices: [1, 2, 3]});
+  assert.equal(edges.get(6), edges.get(4));
+  const move = (...js: number[]) =>
+    numbers(
+      moveShareEdges(
+        m,
+        0,
+        js.flatMap((j) => edges.get(j)!.indices),
+        36,
+      ),
+    );
+  assert.deepEqual(move(1), [0, 22, 0, 0, 9, 0, 69, 0]);
+  assert.deepEqual(move(6), [0, 12, 0, 0, 29, 0, 59, 0]);
+  assert.deepEqual(move(1, 4), [0, 22, 0, 0, 19, 0, 59, 0]);
+  assert.equal(shareEdges([{value: 0}]).size, 0);
+  assert.deepEqual(shareEdges([{value: 0}, {value: 100}]).get(1)?.indices, [0]);
 });

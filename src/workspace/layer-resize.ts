@@ -13,7 +13,7 @@ const num = (v: unknown): v is number => typeof v === "number" && Number.isFinit
 const round = (x: number) => Math.round(x * 1e6) / 1e6;
 const lengths = (keys: string) => new Set(keys.split(/\s+/));
 const common = lengths(
-  "x y x2 y2 dx dy width height corner radius fontSize mathSize emptyLineHeight leading circle haloWidth strokeWidth headLength headWidth headSize bend gap",
+  "x y x2 y2 dx dy width height corner radius fontSize mathSize emptyLineHeight leading leaderGap circle haloWidth strokeWidth headLength headWidth headSize bend gap",
 );
 const guides = "baseline extension lead";
 const dashes = lengths("dash guideDash groundDash breakDash ropeDash gridDash zeroDash");
