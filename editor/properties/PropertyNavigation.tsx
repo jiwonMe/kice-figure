@@ -262,11 +262,12 @@ function PropertyFinder({
 
 type PanelProps = {
   className?: string
+  lab?: boolean
   children: ReactNode
   page?: PropertyPage
   pendingText?: InspectorPages['pendingText']
 }
-export function PropertyPanel({ className = '', children, page: saved, pendingText }: PanelProps) {
+export function PropertyPanel({ className = '', lab = false, children, page: saved, pendingText }: PanelProps) {
   const root = useRef<HTMLDivElement>(null)
   const [localPage] = useState(propertyPage)
   const page = saved ?? localPage
@@ -354,7 +355,10 @@ export function PropertyPanel({ className = '', children, page: saved, pendingTe
   }
   return (
     <aside
-      className={['right dialkit-root dialkit-panel-controls', className].join(' ').trim()}
+      className={[lab ? 'lab-inspector' : 'right', 'dialkit-root dialkit-panel-controls', className]
+        .join(' ')
+        .trim()}
+      aria-label={lab ? '실험 조건' : undefined}
       data-mode="inline"
     >
       <Navigation.Provider value={nav}>

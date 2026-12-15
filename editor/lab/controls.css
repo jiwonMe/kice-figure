@@ -1,0 +1,308 @@
+/* Shared inline DialKit surface. Leave placement to each studio so the
+   condition drawer can still become a separate tab on small screens. */
+.lab-inspector.dialkit-root {
+  --surface: #252527;
+  --row-line: #ffffff12;
+  --sub: #aaaab2;
+  --dial-surface: rgb(255 255 255 / 5.5%);
+  --dial-surface-hover: rgb(255 255 255 / 9%);
+  --dial-text-primary: #f6f6f8;
+  --dial-text-label: #d4d4da;
+  --dial-radius: 9px;
+  --dial-row-height: 35px;
+  --dial-focus-ring: var(--lab-accent);
+  --blue: var(--lab-accent);
+  --panel-x: 13px;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  color: var(--dial-text-primary);
+  background: var(--surface);
+  font: 480 12.5px/1.45 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 891px) {
+  .lab-inspector {display: flex;}
+}
+.lab-inspector .property-content {
+  height: 100%;
+  overflow: hidden;
+}
+.lab-inspector .property-content > .scroll {
+  flex: 1;
+  scroll-padding: 8px;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  overflow-anchor: none;
+}
+.lab-inspector .lab-panel-heading {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  flex: none;
+  gap: 3px;
+  padding: 0 8px 0 var(--panel-x);
+  border-bottom: 1px solid var(--lab-rule);
+}
+.lab-panel-heading h3 {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.lab-panel-heading h3 svg { width: 16px; height: 16px; color: var(--lab-sub); }
+.lab-inspector .lab-panel-heading .lab-quiet {
+  gap: 4px;
+  color: var(--lab-sub);
+  font-size: 11.5px;
+}
+.lab-inspector .lab-panel-heading .lab-quiet svg { width: 13px; height: 13px; }
+.lab-inspector .scroll > .props {
+  padding: 9px var(--panel-x) 13px;
+  border: 0;
+  border-bottom: 1px solid var(--row-line);
+}
+.lab-inspector .props > button {
+  justify-content: flex-start;
+  gap: 7px;
+  padding-inline: 2px;
+  color: #eeeef1;
+  font-size: 12.5px;
+  font-weight: 590;
+  white-space: nowrap;
+  min-height: 27px;
+}
+.lab-inspector .props > button .section-icon {
+  color: #bfc0c7;
+  width: 15px;
+  height: 15px;
+  rotate: 0deg;
+}
+.lab-inspector .props > button svg:last-child {
+  margin-left: auto;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.lab-inspector .section-summary {
+  margin-right: 0;
+  text-align: right;
+  flex: 1;
+  color: var(--lab-sub);
+}
+.lab-inspector .props .fields { gap: 8px; margin-top: 6px; }
+.lab-inspector .props p { margin: 0 2px; color: var(--lab-sub); font: 440 12px/1.6 var(--font); }
+.lab-inspector .props summary + p { margin-top: 6px; }
+.lab-studio .lab-inspector .lab-select {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  background: var(--dial-surface);
+  font-weight: 500;
+  color: #f2f2f4;
+  border: none;
+  border-radius: var(--dial-radius);
+}
+.lab-studio .lab-inspector .lab-select:is(:enabled:hover, [data-state="open"]) { background: var(--dial-surface-hover); }
+.lab-inspector .lab-select > span { margin-right: auto; }
+.lab-inspector .lab-select > svg:last-child { width: 14px; height: 14px; color: var(--lab-sub); }
+.lab-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--dial-surface);
+  border-radius: var(--dial-radius);
+}
+.lab-stack > * { min-width: 0; box-shadow: 0 -1px 0 var(--row-line); }
+.lab-stack > :first-child { border-radius: var(--dial-radius) var(--dial-radius) 0 0; box-shadow:none; }
+.lab-stack > :last-child { border-bottom-left-radius: var(--dial-radius); border-bottom-right-radius: var(--dial-radius); }
+.lab-stack .science-choice {
+  display: flex;
+  gap: 6px;
+  padding: 5px 6px 5px 10px;
+  align-items: center;
+}
+.lab-stack .science-choice > label { flex: none; max-width: 45%; color: var(--dial-text-label); }
+.lab-studio .lab-inspector .science-choice .lab-select { flex: 1; width: auto; padding: 0 7px; height: 29px; border-radius: 5px; }
+.lab-inspector .science-choice .lab-select > span { text-align: right; margin-right: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.lab-dial {
+  padding: 4px 9px 1px;
+  color: var(--dial-text-label);
+}
+.lab-inspector .lab-parameter-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+.lab-inspector button.lab-scrub {
+  display: flex;
+  justify-content: start;
+  align-items: baseline;
+  flex: 1;
+  min-width: 0;
+  padding: 4px 1px;
+  gap: 6px;
+  font: inherit;
+  white-space: nowrap;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+.lab-inspector button.lab-scrub:enabled:hover { background: transparent; }
+.lab-scrub > span { flex: none; }
+.lab-scrub small { overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; font-weight: 430; color: var(--sub); }
+.lab-inspector .lab-restore {
+  color: var(--lab-line);
+  padding: 0;
+  min-height: 22px;
+  height: 22px;
+  min-width: 20px;
+  width: 20px;
+}
+.lab-inspector .lab-restore svg { width: 13px; height: 13px; }
+.lab-dial .lab-number {
+  display: flex;
+  height: 26px;
+  max-width: 48%;
+  gap: 4px;
+  align-items: center;
+  padding-inline: 5px 2px;
+  border-radius: 5px;
+  cursor: text;
+}
+.lab-dial .lab-number input {
+  min-width: 32px;
+  width: 49px;
+  text-align: right;
+  font: 540 12.5px/1.45 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--dial-text-primary);
+  background: transparent;
+  outline: none;
+  user-select: text;
+}
+.lab-dial .lab-number > span { color: var(--lab-sub); font-size: 11px; white-space: nowrap; }
+.lab-dial .lab-number:hover { background: var(--dial-surface-hover); }
+.lab-dial:focus-within .lab-number:has(input:focus) { background: #1f1f22; box-shadow: inset 0 0 0 1.5px var(--lab-accent); padding-inline: 5px; }
+.lab-dial:has(input:focus) .lab-number { max-width: 56%; }
+.lab-dial:has(input:focus) .lab-number input { width: 76px; }
+.lab-dial:has(input:focus) :is(.lab-scrub small, .lab-restore) { display: none; }
+.lab-dial[data-invalid] .lab-number:has(input:focus) { box-shadow: inset 0 0 0 1.5px #ff827d; }
+.lab-dial > small { display: block; font-size: 11px; color: #ff9f98; padding: 0 0 6px; }
+.lab-dial-track { margin-inline: 4px; position: relative; }
+.lab-inspector .lab-dial .ui-slider.lab-range {
+  --progress: #adaeb6;
+  --thumb: 9px;
+  --track: #ffffff1c;
+  height: 18px;
+  min-height: 18px;
+  margin: -1px 0 0;
+  padding: 0;
+}
+.lab-inspector .lab-dial .lab-range [data-track] { height: 4px; }
+.lab-inspector .lab-dial .lab-range [data-thumb] { background: #e9e9ee; }
+.lab-inspector .lab-dial:is(:hover, :focus-within, [data-lab-dragging]) { background: #ffffff09; }
+.lab-inspector .lab-dial:is(:hover, :focus-within, [data-lab-dragging], [data-modified]) .lab-range { --progress: var(--lab-line); }
+.lab-dial-track > i {
+  position: absolute;
+  top: 50%;
+  transform: translate(-1px,-50%);
+  height: 9px;
+  width: 2px;
+  background: #e7e7eaab;
+  box-shadow: 0 0 0 1px #222224aa;
+  border-radius: 1px;
+  pointer-events: none;
+}
+.lab-inspector .lab-comparison-row, .lab-inspector .lab-buttons {
+  display: flex;
+  gap: 5px;
+  justify-content: space-between;
+  align-items: center;
+}
+.lab-inspector .lab-comparison-row { padding-inline: 2px; min-height: 23px; color: var(--dial-text-label); }
+.lab-inspector .lab-buttons button {
+  min-width: 29px;
+  justify-content: center;
+  padding: 0 7px;
+  flex: 1;
+  white-space: nowrap;
+  border-radius: 7px;
+  background: var(--dial-surface);
+  font-size: 12px;
+  min-height: 32px;
+}
+.lab-inspector .lab-buttons button[aria-label] { flex: none; }
+.lab-inspector .lab-buttons button:disabled { opacity: .65; }
+.lab-inspector .lab-buttons svg { width: 14px; height: 14px; }
+.lab-baseline { background: var(--dial-surface); border-radius: var(--dial-radius); padding: 3px; }
+.lab-inspector .lab-baseline > * {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) repeat(2, minmax(0,1fr));
+  gap: 4px;
+  align-items: center;
+  min-height: 25px;
+  width: 100%;
+  padding: 3px 6px;
+  text-align: right;
+  color: var(--dial-text-label);
+  font-size: 11.5px;
+  letter-spacing: -0.012em;
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.lab-inspector .lab-baseline > div { color: var(--sub); font-size: 11px; }
+.lab-baseline > * > span:first-child { text-align: left; }
+.lab-inspector .lab-baseline button:disabled { opacity: 1; }
+.lab-baseline button strong { color: white; font-weight: 550; }
+.lab-baseline button:enabled strong { color: var(--lab-line); }
+.lab-dial-menu {
+  z-index: 1500;
+  padding: 5px;
+  min-width: 188px;
+  background: #2b2b2e;
+  color: #f5f5f8;
+  font: 470 12px/1.5 var(--font);
+  border: 1px solid #ffffff1c;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px #0006;
+}
+.lab-dial-menu > * { padding: 6px 8px; color: #b5b5bd; }
+.lab-dial-menu [role="menuitem"] {
+  display: flex;
+  gap: 15px;
+  justify-content: space-between;
+  color: white;
+  outline: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.lab-dial-menu [role="menuitem"] span { color: #bcbcc4; font-variant-numeric: tabular-nums; }
+.lab-dial-menu [data-highlighted] { background: #1169b4; }
+.lab-dial-menu [data-highlighted] span { color: white; }
+.lab-dial-menu [data-disabled] { opacity: .5; cursor: default; }
+@media (min-width:590px) and (max-width:890px) {
+  .lab-conditions .property-content > .scroll {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: start; }
+  .lab-conditions .property-content > .scroll > .props:last-child {grid-column:1 / -1;}
+}
+@media (max-width: 890px), (pointer:coarse) {
+  .lab-inspector .lab-parameter-row { min-height: 32px; }
+  .lab-inspector .lab-dial .ui-slider.lab-range { min-height: 26px; --thumb: 12px; }
+  .lab-inspector .lab-scrub { font-size: 13px; }
+  .lab-dial .lab-number input { font-size: 14px; width: 62px; }
+  .lab-inspector .lab-restore { min-height: 28px; width: 26px; }
+  .lab-inspector .lab-buttons button { min-height: 35px; }
+}
+@media (min-width: 891px) and (max-height: 790px) {
+  .lab-inspector .lab-panel-heading { height: 42px; }
+  .lab-inspector .scroll > .props { padding-block: 6px 9px; }
+  .lab-inspector .lab-dial { padding-block: 2px 0; }
+  .lab-inspector .lab-dial .lab-range { height: 16px; }
+}

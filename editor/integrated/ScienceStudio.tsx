@@ -16,7 +16,9 @@ import {course, definition, initialLab, outputs, topic, type ExperimentId, type 
 import {atFraction, fractionAt, positionAt, simulate, toCsv} from '../../src/integrated/model'
 import {laboratoryPanel} from '../../src/integrated/assembly'
 import {updateLaboratory} from '../../src/integrated/linked'
-import {Navigator, Conditions} from './Conditions'
+import {Conditions} from './Conditions'
+import {Navigator} from './Navigator'
+import {findLabField, focusLabField} from '../lab/ControlPanel'
 import {Notebook, Transport} from './Notebook'
 import {Apparatus, drawPanel, type Tune} from './Paper'
 import '../physics/suspension/studio.css'
@@ -65,11 +67,7 @@ function Experiment({session, initial, apply, close, full, expand, switchTo}: Pr
   }
   function focus(key: string) {
     showConditions(window.matchMedia('(max-width: 890px)').matches)
-    requestAnimationFrame(() => {
-      const input = root.current?.querySelector<HTMLInputElement>('[data-field="' + key + '"] input')
-      input?.focus({preventScroll: true})
-      input?.scrollIntoView({block: 'nearest'})
-    })
+    focusLabField(root.current, key)
   }
   const preview = useCallback((state: LabState) => {
     const panel = laboratoryPanel(state)
@@ -102,7 +100,20 @@ function Experiment({session, initial, apply, close, full, expand, switchTo}: Pr
 
   function key(e: KeyboardEvent<HTMLDivElement>) {
     const el = e.target as Element
-    if (e.defaultPrevented || e.nativeEvent.isComposing || !root.current?.contains(el) || el.closest('input, textarea')) return
+    if (e.defaultPrevented || e.nativeEvent.isComposing || !root.current?.contains(el)) return
+    if (findLabField(e, () => { showList(false); showConditions(window.matchMedia('(max-width: 890px)').matches) })) return
+    if (!existing && (e.metaKey || e.ctrlKey) && e.code === 'KeyF') {
+      e.preventDefault()
+      showConditions(false)
+      showList(window.matchMedia('(max-width: 1090px)').matches)
+      requestAnimationFrame(() => {
+        const input = root.current?.querySelector<HTMLInputElement>('.science-search input')
+        input?.focus()
+        input?.select()
+      })
+      return
+    }
+    if (el.closest('input,textarea,.property-finder')) return
     if (e.ctrlKey || e.metaKey) {
       if (e.code === 'KeyZ' || e.code === 'KeyY') {
         e.preventDefault()
@@ -125,7 +136,7 @@ function Experiment({session, initial, apply, close, full, expand, switchTo}: Pr
       onOpenAutoFocus={e => { e.preventDefault(); root.current?.focus() }}
       onInteractOutside={e => e.preventDefault()} onKeyDown={key}
       onEscapeKeyDown={e => {
-        if (e.isComposing || (e.target as Element).closest('input')) e.preventDefault()
+        if (e.isComposing || (e.target as Element).closest('input,.property-finder,[data-lab-dragging]')) e.preventDefault()
         else if (list || conditions) {
           e.preventDefault()
           showList(false)

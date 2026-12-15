@@ -3,7 +3,7 @@ import { PropertyGroup, PropertySource, useProperty, type MixedNumbers } from '.
 import { TextControl } from 'dialkit'
 import { AngleDial, StepButton, numberMode, type NumberMode } from './DialAccessories'
 import { numericExpression } from '../../src/workspace/numeric-expression'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, type LucideIcon } from 'lucide-react'
 import './property.css'
 import './inspector.css'
 
@@ -15,12 +15,14 @@ export function Section({
   children,
   open = true,
   keepMounted = false,
+  icon: Icon,
   summary,
 }: {
   name: string
   children: ReactNode
   open?: boolean
   keepMounted?: boolean
+  icon?: LucideIcon
   summary?: string
 }) {
   const { section, expand, mounted, trigger, inspector } = useSection(open, name)
@@ -28,6 +30,7 @@ export function Section({
   return (
     <section ref={section} className="props" data-property-section={name} data-property-value={summary}>
       <button type="button" {...trigger}>
+        {Icon && <Icon className="section-icon" aria-hidden="true" />}
         {name}
         {!expand && summary && <small className="section-summary" aria-hidden="true" data-summary={summary} />}
         <ChevronDown />

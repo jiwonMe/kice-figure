@@ -20,6 +20,69 @@ async function download(page, name) {
 }
 
 export default {
+  async labDials({page, insert, wait, drag, shot}) {
+    await insert("노면 응답 실험실");
+    const dialog = page.locator(".lab-studio");
+    const panel = dialog.locator(".lab-conditions");
+    const go = (title) => button(dialog, title).click();
+    const mass = field(dialog, "차체 질량");
+    const value = async (name) => +await field(dialog, name).inputValue();
+    const first = +await mass.inputValue();
+    await go("모든 섹션 접기");
+    await wait();
+    await shot("lab-groups");
+    assert.equal(await panel.locator(".lab-dial:visible").count(), 0);
+    await go("그림에서 차체 질량 조절");
+    await wait();
+    assert(await mass.evaluate((n) => document.activeElement === n));
+    await mass.press("Escape");
+    assert.equal(await button(dialog, "주행 조건").getAttribute("aria-expanded"), "false");
+    await page.keyboard.press("Control+Shift+f");
+    const find = panel.getByRole("combobox", {name: "속성 검색"});
+    await find.fill("ㄱㅅㅂ");
+    assert.equal(await panel.locator(".finder-preview").first().innerText(), "0.25");
+    await shot("lab-search");
+    await find.press("Enter");
+    await wait();
+    const damping = field(dialog, "감쇠비");
+    assert(await damping.evaluate((n) => n === document.activeElement));
+    await damping.press("Shift+ArrowUp");
+    assert.equal(+await damping.inputValue(), 0.35);
+    await damping.press("Escape");
+    assert.equal(+await damping.inputValue(), 0.25);
+    const scrub = button(dialog, "차체 질량 수치 편집");
+    await drag(scrub, 15, 0);
+    assert.equal(+await mass.inputValue(), first + 15);
+    await go("실험 실행 취소");
+    assert.equal(+await mass.inputValue(), first);
+    await scrub.click({button: "right"});
+    await page.getByRole("menuitem", {name: /기준값 적용/}).click();
+    assert.equal(+await mass.inputValue(), 300);
+    await go("차체 질량 초기화");
+    assert.equal(+await mass.inputValue(), first);
+    const handle = await scrub.boundingBox();
+    await page.mouse.move(handle.x + 16, handle.y + 12);
+    await page.mouse.down();
+    await page.mouse.move(handle.x + 33, handle.y + 12, {steps: 4});
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    assert.equal(+await mass.inputValue(), first);
+    await go("주행 조건");
+    await choose(page, "노면 선택", "평탄한 노면");
+    assert.equal(await field(dialog, "높이").count(), 0);
+    await choose(page, "노면 선택", "두 개의 방지턱");
+    await field(dialog, "방지턱 사이 간격").waitFor();
+    await go("기준과 비교");
+    await go("차량 조건 맞바꾸기");
+    assert.equal(+await mass.inputValue(), 300);
+    assert.equal(await value("감쇠비"), 0.205);
+    await go("차량 조건 맞바꾸기");
+    assert.equal(+await mass.inputValue(), first);
+    await go("감쇠비 기준값 적용");
+    assert.equal(await value("감쇠비"), 0.205);
+    await go("실험 조건 초기화");
+    assert.equal(await value("감쇠비"), 0.25);
+  },
   async suspensionLab({page, shot, json, wait, pick, drag}) {
     await button(page.locator(".start-drawing"), "노면 응답 실험실").click();
     const dialog = page.locator(".lab-studio");
@@ -183,6 +246,7 @@ export default {
     await insert("노면 응답 실험실");
     const dialog = page.locator(".lab-studio");
     await dialog.waitFor();
+    assert.equal(await dialog.getByText("실험 조건", {exact: true}).filter({visible: true}).count(), 1);
     await shot("suspension-phone");
     await button(dialog, "도판 미리보기").tap();
     await dialog.locator(".lab-proof svg").first().waitFor();

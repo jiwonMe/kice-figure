@@ -22,6 +22,90 @@ async function download(page, name) {
 const start = page => button(page.locator(".start-drawing"), "통합과학 실험실").click();
 
 export default {
+  async labCatalog({page, wait, shot}) {
+    await page.setViewportSize({width: 1110, height: 725});
+    await start(page);
+    const dialog = lab(page);
+    const sidebar = dialog.locator(".science-controls");
+    const list = dialog.locator(".science-list .science-experiment");
+    const clipped = [];
+    const visited = new Set();
+    for (const book of [1, 2]) {
+      await button(dialog, "통합과학 " + book).click();
+      const ids = await list.evaluateAll((nodes) => nodes.map((n) => n.dataset.experiment));
+      for (const id of ids) {
+        await dialog.locator('.science-experiment[data-experiment="' + id + '"]').click();
+        await paper(page).waitFor();
+        await sidebar.locator("[data-field]").first().waitFor();
+        await button(dialog, "예시 비교").click();
+        const inputs = await sidebar.getByRole("spinbutton").all();
+        for (const input of inputs) {
+          const atMax = await input.evaluate((e) => e.getAttribute("aria-valuenow") === e.getAttribute("aria-valuemax"));
+          await input.press(atMax ? "ArrowDown" : "ArrowUp");
+          await input.press("Enter");
+        }
+        await wait(70);
+        const overflow = await sidebar.evaluate((root) => {
+          const targets = ".scroll,.props,.lab-scrub,.lab-buttons button,.lab-dial,.lab-parameter-row,.science-choice,.lab-number,.lab-baseline";
+          return [...root.querySelectorAll(targets)]
+            .filter((e) => e.clientWidth && e.scrollWidth > e.clientWidth + 2)
+            .map((e) => [e.className, e.innerText?.slice(0, 26), e.scrollWidth - e.clientWidth]);
+        });
+        if (overflow.length) clipped.push([id, overflow]);
+        if (["power", "density", "sampling"].includes(id)) await shot("lab-case-" + id);
+        visited.add(id);
+      }
+    }
+    assert(visited.size >= 18);
+    assert.deepEqual(clipped, []);
+  },
+  async labNavigator({page, wait, shot}) {
+    await start(page);
+    const dialog = lab(page);
+    const go = (name) => button(dialog, name).click();
+    const search = dialog.getByRole("textbox", {name: "실험 검색"});
+    await paper(page).waitFor();
+    const position = dialog.getByRole("slider", {name: "재생 위치"});
+    const before = await position.getAttribute("aria-valuenow");
+    const group = button(dialog, "변화와 다양성");
+    await group.press("ArrowLeft");
+    assert.equal(await group.getAttribute("aria-expanded"), "false");
+    assert.equal(await button(dialog, "보호색과 자연선택").count(), 0);
+    assert.equal(await position.getAttribute("aria-valuenow"), before);
+    await page.keyboard.press("Control+f");
+    assert(await search.evaluate((n) => document.activeElement === n));
+    await search.fill("코일 감은 수");
+    assert.equal(await dialog.locator(".science-experiment").count(), 1);
+    await search.fill("전");
+    const results = dialog.locator(".science-experiment");
+    assert(await results.count() > 1);
+    await search.press("ArrowDown");
+    assert.equal(await search.getAttribute("aria-activedescendant"), await results.nth(1).getAttribute("id"));
+    await shot("lab-search-experiments");
+    await search.fill("ㅈㅇㄴㅎ");
+    await search.press("Enter");
+    await field(dialog, "출발 높이").waitFor();
+    await page.keyboard.press("Control+f");
+    await search.fill("전자기 유도");
+    await search.press("Enter");
+    await field(dialog, "코일 감은 수").waitFor();
+    await go("모든 섹션 접기");
+    await dialog.locator('[data-hit="turns"]').click();
+    await wait();
+    const turns = field(dialog, "코일 감은 수");
+    assert(await turns.evaluate((n) => n === document.activeElement));
+    await turns.press("Escape");
+    await go("조건 비교");
+    await go("기준 저장");
+    await enter(page, "코일 감은 수", "20*14");
+    await go("맞바꾸기");
+    assert.equal(+await turns.inputValue(), 150);
+    await go("코일 감은 수 기준값 적용");
+    assert.equal(+await turns.inputValue(), 280);
+    await go("코일 감은 수 초기화");
+    assert.equal(+await turns.inputValue(), 150);
+    await shot("lab-compare-edits");
+  },
   async integrated({page, shot, json, wait, drag, pick}) {
     await start(page);
     const dialog = lab(page);
@@ -206,6 +290,11 @@ export default {
     await shot("integrated-phone-zoom");
     await button(dialog, "장치 전체 보기").tap();
     await button(dialog, "실험 조건 열기").tap();
+    const bounds = await dialog.locator(".science-bench").boundingBox();
+    const panelBounds = await dialog.locator(".science-controls").boundingBox();
+    assert(Math.abs(bounds.y - panelBounds.y) <= 1);
+    assert(Math.abs(bounds.x + bounds.width - panelBounds.x - panelBounds.width) <= 1);
+    assert(Math.abs(bounds.height - panelBounds.height) <= 1);
     await enter(page, "왼쪽 초기 농도", 9);
     await shot("integrated-phone-controls");
     await button(dialog, "패널 닫기").tap({position: {x: 10, y: 100}});

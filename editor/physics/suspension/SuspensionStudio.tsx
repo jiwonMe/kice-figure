@@ -2,7 +2,7 @@ import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Popover } from 'radix-ui'
 import {
   CarFront, Check, ChevronDown, Download, Eye, FileImage, FileSpreadsheet, FileType, Frame, Info,
-  LocateFixed, Maximize2, Minimize2, Redo2, RotateCcw, Undo2, X,
+  LocateFixed, Maximize2, Minimize2, Redo2, Undo2, X,
 } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../../components/ui/dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../components/ui/dropdown-menu'
@@ -11,6 +11,7 @@ import { duration } from '../../../src/physics/suspension/types'
 import { roadOutputs, type RoadDraft as Lab, type RoadLayout } from '../../../src/integrated/road'
 import { experiment, fixed, type Experiment } from '../../../src/physics/suspension/model'
 import { Conditions } from './Conditions'
+import { findLabField, focusLabField } from '../../lab/ControlPanel'
 import { ResponseCharts } from './ResponseCharts'
 import { RoadPaper } from './VehicleScene'
 import { Transport } from './Transport'
@@ -93,6 +94,12 @@ export default function SuspensionStudio({session, apply, close}: {
   const player = usePlayback(session.initial.time)
   const [full, expand] = useState(false)
   const [conditions, showConditions] = useState(true)
+  const modeTabs = useMemo(() => (
+    <div className="lab-switcher">
+      <button aria-pressed={conditions} onClick={() => showConditions(true)}>실험 조건</button>
+      <button aria-pressed={!conditions} onClick={() => showConditions(false)}>응답 분석</button>
+    </div>
+  ), [conditions])
   const [preview, setPreview] = useState(false)
   const proof = useMemo(() => preview ? roadPrintPanel({...m, time: +fixed(player.time, 3)}, session.group) : undefined,
     [preview, m, player.time, session.group])
@@ -123,7 +130,8 @@ export default function SuspensionStudio({session, apply, close}: {
   function key(e: KeyboardEvent<HTMLDivElement>) {
     const target = e.target as Element
     if (e.defaultPrevented || e.nativeEvent.isComposing || !root.current?.contains(target)) return
-    if (target.closest('input[type=text]')) return
+    if (findLabField(e, () => {showConditions(true); setPreview(false)})) return
+    if (target.closest('input[type=text],.property-finder')) return
     if (e.metaKey || e.ctrlKey) {
       if (['KeyZ','KeyY'].includes(e.code)) {
         e.preventDefault()
@@ -147,7 +155,7 @@ export default function SuspensionStudio({session, apply, close}: {
       <DialogContent ref={root} className="lab-studio" data-full={full} showCloseButton={false} tabIndex={-1}
         onOpenAutoFocus={e => { e.preventDefault(); root.current?.focus() }}
         onInteractOutside={e => e.preventDefault()} onEscapeKeyDown={e => {
-          if (e.isComposing || (e.target as Element).closest('input[type=text]')) e.preventDefault()
+          if (e.isComposing || (e.target as Element).closest('input,.property-finder,[data-lab-dragging]')) e.preventDefault()
           else if (preview) { e.preventDefault(); setPreview(false) }
         }} onKeyDown={key}>
         <DialogDescription className="sr-only">차량과 노면 조건을 조절하고 주행 장면과 응답 그래프, 결과표를 도판에 넣을 수 있습니다.</DialogDescription>
@@ -193,20 +201,12 @@ export default function SuspensionStudio({session, apply, close}: {
           <div className="lab-monitor">
             <RoadPaper m={m} time={player.time} result={result.current} change={change} focus={field => {
               showConditions(true)
-              requestAnimationFrame(() => {
-                const input = root.current?.querySelector<HTMLInputElement>('[data-number="' + field + '"]')
-                input?.focus({preventScroll: true})
-                input?.closest('.lab-parameter')?.scrollIntoView({block: 'nearest'})
-              })
+              focusLabField(root.current, field)
             }} />
             <Transport player={player} m={m} result={result.current} />
           </div>
-          <div className="lab-switcher">
-            <button aria-pressed={conditions} onClick={() => showConditions(true)}>실험 조건</button>
-            <button aria-pressed={!conditions} onClick={() => showConditions(false)}>응답 분석</button>
-            {conditions && <button className="lab-quiet" onClick={reset}><RotateCcw />초기화</button>}
-          </div>
-          <Conditions m={m} change={change} reset={reset} />
+          {!conditions && modeTabs}
+          <Conditions m={m} initial={session.initial} change={change} reset={reset} tabs={modeTabs} />
           <div className="lab-results">
             <Summary m={m} result={result} seekPeak={() => player.seek(result.current.peakTime)} />
             <ResponseCharts m={m} result={result} player={player} switchView={view => change({view})} />
