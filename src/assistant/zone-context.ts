@@ -4,7 +4,7 @@ import {maxWaypoints, type MapZone, type RouteWaypoint} from "../maps/world-type
 // Keep map-only words out of generic geometry requests such as "도형 두 개의 공통 영역".
 const geography = /지도|지리|해안|대륙|세계사|해역|국경|육지|경위도|위경도|koreamap|worldmap/;
 const area =
-  /자유영역|영역지도|영역경계|국경과무관|해안.{0,9}(?:음영|영역|빗금|채우|칠하|분포)|(?:음영|빗금|영역).{0,9}해안|지배(?:한|했던|하던)?(?:영역|지역|범위|권)|세력(?:범위|권|판도)|분포(?:범위|지역|영역)|세력확장|역사영역|식민지|영토|번짐|문화권|세력도|판도|역사지도/;
+  /빙하분포|빙상분포|자유영역|영역지도|영역경계|국경과무관|해안.{0,9}(?:음영|영역|빗금|채우|칠하|분포)|(?:음영|빗금|영역).{0,9}해안|지배(?:한|했던|하던)?(?:영역|지역|범위|권)|세력(?:범위|권|판도)|분포(?:범위|지역|영역)|세력확장|역사영역|식민지|영토|번짐|문화권|세력도|판도|역사지도/;
 export function zoneRequest(q: string) {
   return (
     /세력범위|지배영역|영역지도|해안음영|해안빗금/.test(q) ||
@@ -18,6 +18,7 @@ export function zoneTerms(m: MapObject) {
   const terms = new Set(["자유 영역 분포 영역도 음영 지역"]);
   for (const z of zones) {
     terms.add(z.clip === "none" ? "바다 포함 해역" : "육지 해안선 따라");
+    if ((z.fillOpacity ?? 1) < 1) terms.add("반투명 음영");
     if (z.feather) terms.add("세력 범위 번짐 흐린 경계");
     if (z.pattern?.kind === "hatch") terms.add("빗금 사선 무늬");
     if (z.pattern?.kind === "dots") terms.add("점 무늬");
@@ -129,9 +130,9 @@ export function zoneGuide(q: string, m?: MapObject, path?: string, provided = fa
       notes.push(
         "시대별 영역은 제공된 자료의 개략 경계를 따른다. 현대 국가 전체로 대신 칠하거나 근거 없는 영토를 추가하지 않는다. 현대 국경은 요청이 없으면 숨긴다.",
       );
-    if (/번짐|부드럽|흐리|세력|그라데이션|빗금|점무늬|패턴|무늬|해칭/.test(q))
+    if (/빙하|빙상|투명|번짐|부드럽|흐리|세력|그라데이션|빗금|점무늬|패턴|무늬|해칭/.test(q))
       notes.push(
-        '각 영역의 feather는 바깥 번짐 폭(0 이상), pattern 예시는 {"kind":"hatch","spacing":5,"angle":45,"size":1}. 점 무늬는 kind="dots". 기존 영역에 새 필드를 넣을 때는 add를 쓴다.',
+        '바다까지 이어지는 빙하 분포는 clip="none", fill="#000000", fillOpacity=0.3을 권한다. fillOpacity는 0~1로 채움 농도만 조절한다. 각 영역의 feather는 바깥 번짐 폭(0 이상), pattern 예시는 {"kind":"hatch","spacing":5,"angle":45,"size":1}. 점 무늬는 kind="dots". 기존 영역에 새 필드를 넣을 때는 add를 쓴다.',
       );
   }
   return notes;

@@ -76,6 +76,8 @@ export interface MapZone extends MapLineStyle {
   clip?: "land" | "none";
   /** Distance on paper over which a soft wash fades outward. */
   feather?: number;
+  /** Ink density of the colour and its fade. Pattern and outline stay legible. */
+  fillOpacity?: number;
   fill?: string;
   pattern?: import("../graphics/diagram-pattern.js").InkPattern;
 }
@@ -96,6 +98,8 @@ export interface Graticule extends MapLineStyle {
   axis: "lat" | "lon";
   degrees: number;
   mode?: "line" | "ticks" | "both";
+  /** Follow the projected tangent, or rotate the caption clockwise in degrees. */
+  labelAngle?: number | "auto";
   /** Start is left for a parallel, top for a meridian. */
   edge?: "start" | "end";
   twin?: boolean;

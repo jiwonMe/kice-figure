@@ -80,6 +80,14 @@ function samples(m: MapObject, unit: number) {
   }
   for (const z of m.zones ?? []) {
     const swatch = patch(zoneFill(z), unit);
+    if (z.fillOpacity != null && z.fillOpacity < 1) swatch.fillOpacity = z.fillOpacity;
+    if (z.mode !== "straight" && !z.pattern) {
+      swatch.symbol = "region";
+      swatch.height = 13 * unit;
+      swatch.strokeWidth = z.strokeWidth ?? (z.stroke ? 1 : 0);
+      if (z.stroke) swatch.stroke = z.stroke;
+      if (z.dash) swatch.dash = z.dash.slice();
+    }
     // The local registration offset differs between disconnected pieces of
     // the same hatch. It is not a separate class in the examiner's key.
     const pattern = z.pattern && structuredClone(z.pattern);

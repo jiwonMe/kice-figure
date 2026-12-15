@@ -2,7 +2,7 @@ import {categoryKey} from "./categories/key.js";
 import {mapEnvelope} from "./map-envelope.js";
 import {windKey, windLayout} from "./wind/geometry.js";
 import {pieBounds, pieKey} from "./pie-geometry.js";
-import {graticuleLayout} from "./graticule-layout.js";
+import {graticuleLayout, captionBounds} from "./graticule-layout.js";
 import {mapCardLayout} from "./coordinate-label.js";
 import {mapRound} from "./map-edit.js";
 import {changeLabels, occupiedLabelBox, type LabelChange, type MapItem} from "./map-labels.js";
@@ -91,8 +91,9 @@ export function cardViewport(m: MapObject, items: MapItem[]) {
   if (m.type === "worldMap")
     for (const {text, label} of graticuleLayout(m)) {
       if (!text) continue;
-      w = Math.max(w, 2 * Math.abs(label.x - m.width / 2) + label.w);
-      h = Math.max(h, 2 * Math.abs(label.y - m.height / 2) + label.h);
+      const span = captionBounds(label.w, label.h, label.angle);
+      w = Math.max(w, 2 * Math.abs(label.x - m.width / 2) + span.w);
+      h = Math.max(h, 2 * Math.abs(label.y - m.height / 2) + span.h);
     }
   if (m.type === "worldMap" && m.enlargements?.length) {
     const b = mapEnvelope(m, w, h);

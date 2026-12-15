@@ -7,7 +7,7 @@ import { detailMap, visibleSource } from '../../src/maps/world-enlargement'
 import { onGlobe } from '../../src/maps/world-projection'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { readoutBox, readoutText } from '../../src/maps/pin-readout'
-import { graticuleLayout, degreeText } from '../../src/maps/graticule-layout'
+import { graticuleLayout, degreeText, captionHandle } from '../../src/maps/graticule-layout'
 import { pinLegendLayout } from '../../src/maps/pin-legend'
 import { windKey } from '../../src/maps/wind/geometry'
 import { windControls } from '../../src/maps/wind/controls'
@@ -104,7 +104,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         { x: at.x + dx, y: at.y + dy },
         [id],
         shift,
-        alt || ((part === 'km' || part === 'graticule') && precise),
+        alt || ((part === 'km' || part === 'graticule' || part === 'graticuleAngle') && precise),
       )
       return next === m ? [] : [[base, next]]
     }
@@ -156,8 +156,13 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           text + ' 위경선 기호',
           '기호 이동 · Shift 방향 고정 · 두 번 클릭해 이름 수정',
           degreeText(g),
-          { width: label.w, height: label.h },
+          { width: label.w, height: label.h, angle:label.angle },
         )
+      if (text && !coordinateGrid(m)){
+        const knob=captionHandle(label,1/z,m)
+        grip('graticuleAngle',String(i),knob,text+' 위경선 기호 회전',
+          '회전 · Shift 15° · Ctrl/⌘ 0.1°',f(label.angle)+'°',{angle:label.angle,dx:knob.sign},'grab')
+      }
     }
   const windLegend = windKey(m.windStyle)
   if (windLegend)

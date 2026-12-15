@@ -25,29 +25,36 @@ export function zoneMarks(m: MapObject, land?: string, projection?: GeoProjectio
     const path = val(d);
     // Nested strokes create a smooth print-safe fade without a bitmap or
     // SVG filters. Compensate for the opacity of all wider layers below it.
-    if (z.feather) {
+    const opacity = z.fillOpacity ?? 1;
+    let alpha = 0;
+    if (z.feather && opacity) {
       const layers = Math.min(24, Math.max(6, Math.ceil(z.feather * 1.25)));
-      let alpha = 0;
       for (let i = layers; i > 0; i--) {
         const t = i / (layers + 1),
-          target = 1 - t * t * (3 - 2 * t);
+          target = opacity * (1 - t * t * (3 - 2 * t));
         dest.push({
           type: "path",
           encode: {
             update: {
               path,
-              fill: val("transparent"),
+              // With translucent ink, cover the whole interior in every
+              // pass. One path opacity composites its fill and stroke once.
+              fill: val(opacity === 1 ? "transparent" : zoneFill(z)),
               stroke: val(zoneFill(z)),
               strokeJoin: val("round"),
               strokeWidth: val(2 * z.feather * t),
-              strokeOpacity: val((target - alpha) / (1 - alpha)),
+              [opacity === 1 ? "strokeOpacity" : "opacity"]: val((target - alpha) / (1 - alpha)),
             },
           },
         });
         alpha = target;
       }
     }
-    dest.push({type: "path", encode: {update: {path, fill: val(zoneFill(z))}}});
+    const body = opacity === 1 ? 1 : (opacity - alpha) / (1 - alpha);
+    dest.push({
+      type: "path",
+      encode: {update: {path, fill: val(zoneFill(z)), ...(body !== 1 && {opacity: val(body)})}},
+    });
     if (z.pattern) {
       const patterns = new MapPatterns();
       patterns.add(d, z.pattern);

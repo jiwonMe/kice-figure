@@ -51,6 +51,15 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
     case 'pieEdge':
     case 'pieKey':
       return <PieGrip part={s.part} w={w} h={h} angle={s.angle} />
+    case 'graticuleAngle':
+      return (
+        <>
+          <circle className="handle-target" r={10}/>
+          <path className="part-guide" transform={turn} d={'M'+(-s.dx*16)+' 0H'+(-s.dx*6)} />
+          <circle className="control-surface" r={7}/>
+          <path className="glyph-line" d="M3 0a3 3 0 1 0-1.15 2.36M.5 0H3V-2.5"/>
+        </>
+      )
     case 'graticule':
       return (
         <g transform={turn}>
@@ -105,7 +114,7 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
       const box = { x: -w / 2, y: -h / 2, width: w, height: h, rx: s.rounding ? s.rounding * z : undefined }
       const rim = s.part === 'categoryLegend' || s.part === 'inset' || s.part === 'detailSource' || s.part === 'detailWindow'
       return (
-        <>
+        <g transform={s.part==='graticuleLabel'?turn:undefined}>
           {(s.part === 'label' || s.part === 'hubLabel') && !s.fork && (
             <g className="part-detail">
               <line className="part-guide" x2={-s.dx * z} y2={-s.dy * z} />
@@ -133,7 +142,7 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
               pointerEvents="none"
             />
           )}
-        </>
+        </g>
       )
     }
     case 'leaderTip':

@@ -528,3 +528,13 @@
     height: 17px;
   }
 }
+.ms-guide-turn {
+  opacity: 0.56;
+  cursor: grab;
+}
+.ms-guide-item:hover .ms-guide-turn {
+  opacity: 1;
+}
+.ms-guide-turn:active {
+  cursor: grabbing;
+}

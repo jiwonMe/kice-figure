@@ -32,6 +32,7 @@ export type MapPart =
   | "readout"
   | "graticule"
   | "graticuleLabel"
+  | "graticuleAngle"
   | "region"
   | "pan"
   | "label"
@@ -99,7 +100,7 @@ export function dragMap(
   if (m.type === "koreaMap" && lensPart(part)) return dragLens(m, Number(id), part, a, b, shift, alt);
   if (part.startsWith("wind")) return dragWind(m, hit, a, b, ids, shift, alt);
   if (part.startsWith("pie")) return dragPie(m, hit, a, b, ids, shift, alt);
-  if (m.type === "worldMap" && (part === "graticule" || part === "graticuleLabel"))
+  if (m.type === "worldMap" && (part === "graticule" || part === "graticuleLabel" || part === "graticuleAngle"))
     return shiftGraticule(m, Number(id), part, a, b, shift, alt);
   let dx = b.x - a.x,
     dy = b.y - a.y;

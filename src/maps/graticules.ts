@@ -18,6 +18,7 @@ export function graticuleMarks(m: WorldMapMark) {
       x: val(label.x),
       y: val(label.y),
       text: val(text),
+      ...(label.angle && {angle: val(label.angle)}),
       align: val("center"),
       baseline: val("middle"),
       font: val(font),

@@ -89,7 +89,15 @@ export function moveOnMap(
   }
   const map = g.zone
     ? moveZones(start, g.zone, { x: p.x - at.x, y: p.y - at.y }, shift)
-    : dragMap(start, t, at, p, g.ids, shift, alt || (t.part === 'graticule' && free))
+    : dragMap(
+        start,
+        t,
+        at,
+        p,
+        g.ids,
+        shift,
+        alt || ((t.part === 'graticule' || t.part === 'graticuleAngle') && free),
+      )
   if (map === start) g.contact = undefined
   return map
 }

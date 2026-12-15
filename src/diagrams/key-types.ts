@@ -12,6 +12,7 @@ export type LegendSymbol =
   | "circle"
   | "square"
   | "swatch"
+  | "region"
   | "star"
   | "diamond"
   | "triangle"
@@ -38,6 +39,7 @@ export interface SymbolEntry extends RouteStroke {
   pattern?: InkPattern;
   strokeWidth?: number;
   fill?: string;
+  fillOpacity?: number;
   stroke?: string;
   dash?: number[];
   fontSize?: number;

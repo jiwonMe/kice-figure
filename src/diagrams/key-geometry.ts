@@ -13,6 +13,7 @@ export const legendSymbols: Record<LegendSymbol, string> = {
   circle: "원",
   square: "정사각형",
   swatch: "색·무늬 견본",
+  region: "분포 영역 견본",
   star: "별",
   triangle: "삼각형",
   diamond: "마름모",
@@ -27,6 +28,7 @@ export const legendSymbols: Record<LegendSymbol, string> = {
 export function symbolSize(t: LegendSymbol, fs: number) {
   if (["document", "choiceArrows", "letters"].includes(t)) return fs * 2.35;
   if (t === "sequence") return fs * 3.67;
+  if (t === "region") return fs * 1.68;
   if (t === "swatch") return fs * 1.32;
   if (t === "dot") return fs * 0.434;
   if (t === "plus" || t === "cross") return fs * 0.56;
@@ -79,15 +81,17 @@ export function keyLayout(m: SymbolLegendMark) {
             ? (e.height ?? symbol)
             : e.symbol === "sequence"
               ? symbol * 0.34
-              : e.symbol === "swatch"
-                ? (e.height ?? symbol * 0.68)
-                : e.symbol === "line"
-                  ? lineHeight
-                  : e.symbol === "arrow"
-                    ? Math.max(e.headWidth ?? symbol * 0.275, lineHeight)
-                    : e.symbol === "wave"
-                      ? symbol * 0.275
-                      : symbol;
+              : e.symbol === "region"
+                ? (e.height ?? symbol * 0.55)
+                : e.symbol === "swatch"
+                  ? (e.height ?? symbol * 0.68)
+                  : e.symbol === "line"
+                    ? lineHeight
+                    : e.symbol === "arrow"
+                      ? Math.max(e.headWidth ?? symbol * 0.275, lineHeight)
+                      : e.symbol === "wave"
+                        ? symbol * 0.275
+                        : symbol;
     const half = Math.max(symbolHeight, size, mathSize) / 2;
     const w = Math.max(symbol / 2, indent + textWidth),
       h = 2 * half + leading * (lines.length - 1);

@@ -64187,6 +64187,7 @@
                   "circle",
                   "square",
                   "swatch",
+                  "region",
                   "star",
                   "triangle",
                   "diamond",
@@ -64374,6 +64375,11 @@
               "fill": {
                 "type": "string",
                 "pattern": "\\S"
+              },
+              "fillOpacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
               },
               "prefix": {
                 "type": "string"
@@ -96283,6 +96289,11 @@
                 "type": "number",
                 "minimum": 0
               },
+              "fillOpacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
               "fill": {
                 "type": "string",
                 "pattern": "\\S"
@@ -97878,6 +97889,16 @@
                 "minimum": -180,
                 "maximum": 180
               },
+              "labelAngle": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": "auto"
+                  }
+                ]
+              },
               "mode": {
                 "enum": [
                   "line",
@@ -98208,6 +98229,16 @@
                     "type": "number",
                     "minimum": -180,
                     "maximum": 180
+                  },
+                  "labelAngle": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": "auto"
+                      }
+                    ]
                   },
                   "mode": {
                     "enum": [
@@ -99812,6 +99843,11 @@
               "feather": {
                 "type": "number",
                 "minimum": 0
+              },
+              "fillOpacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
               },
               "fill": {
                 "type": "string",

@@ -7,7 +7,7 @@ import { keyLayout, legendSymbols } from '../../src/diagrams/key-geometry'
 import { addKeyEntry, keyPart, keySheet, moveKeyEntry, removeKeyPart } from '../../src/diagrams/key-edit'
 import { controls, Pick, type ScienceProps } from '../properties/ScienceFields'
 import { Spreadsheet } from '../charts/Spreadsheet'
-import { Section } from '../properties/PropertyControls'
+import { Section, Numeric } from '../properties/PropertyControls'
 
 export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
   const { mark: m, base, update, focusPart, selectPart, dataTab } = props
@@ -86,12 +86,16 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
           {text([...p, 'text'], '설명')}
           {num(
             [...p, 'size'],
-            e.symbol === 'swatch' ? '견본 너비' : e.symbol === 'sequence' ? '번호 범위 너비' : '기호 크기',
+            e.symbol === 'swatch' || e.symbol === 'region'
+              ? '견본 너비'
+              : e.symbol === 'sequence'
+                ? '번호 범위 너비'
+                : '기호 크기',
             symbol,
             0.1,
             150,
           )}
-          {['swatch', 'diamond', 'choiceArrows', 'document'].includes(e.symbol) &&
+          {['swatch', 'region', 'diamond', 'choiceArrows', 'document'].includes(e.symbol) &&
             num([...p, 'height'], '견본 높이', rows[i].symbolHeight, 0.1, 160)}
           {(e.symbol === 'line' || e.symbol === 'arrow') && (
             <>
@@ -147,8 +151,14 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
               {num([...p, 'mathSize'], '기호 글자 크기', e.fontSize ?? fs, 1, 120)}
             </>
           )}
-          {e.symbol === 'swatch' && (
+          {(e.symbol === 'swatch' || e.symbol === 'region') && (
             <>
+              <Numeric
+                name="견본 불투명도 (%)"
+                value={Math.round((e.fillOpacity ?? 1) * 100)}
+                bounds={[0, 100, 1]}
+                change={(value, key) => update([[[...base, ...p, 'fillOpacity'], value / 100]], key)}
+              />
               <PatternFields
                 fields={fields}
                 path={[...p, 'pattern']}
@@ -175,6 +185,7 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
             'line',
             'arrow',
             'swatch',
+            'region',
             'square',
             'star',
             'triangle',
@@ -185,6 +196,7 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
             'dot',
             'document',
             'swatch',
+            'region',
             'star',
             'triangle',
             'square',
@@ -192,10 +204,24 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
             'circle',
             'into',
             'out',
-          ].includes(e.symbol) && text([...p, 'fill'], '채움색', e.symbol === 'dot' ? 'black' : 'white')}
-          {['document', 'line', 'arrow', 'swatch', 'star', 'circle', 'triangle', 'square', 'diamond'].includes(
-            e.symbol,
-          ) && (
+          ].includes(e.symbol) &&
+            text(
+              [...p, 'fill'],
+              '채움색',
+              e.symbol === 'dot' ? 'black' : e.symbol === 'region' ? '#b3b3b3' : 'white',
+            )}
+          {[
+            'document',
+            'line',
+            'arrow',
+            'swatch',
+            'region',
+            'star',
+            'circle',
+            'triangle',
+            'square',
+            'diamond',
+          ].includes(e.symbol) && (
             <Toggle
               label="점선"
               checked={!!e.dash}

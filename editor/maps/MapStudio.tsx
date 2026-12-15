@@ -123,8 +123,12 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
     if (
       e.nativeEvent.isComposing ||
       e.defaultPrevented ||
-      (e.target instanceof Element &&
-        e.target.closest('input,textarea,select,[role=combobox],[role="menu"],[contenteditable]')) ||
+      // Keep native arrow keys on a range, but let undo, duplicate and
+      // deletion still reach the active region after adjusting a slider.
+      (e.target instanceof HTMLInputElement && e.target.type === 'range'
+        ? !e.metaKey && !e.ctrlKey && !['Backspace', 'Delete'].includes(e.key)
+        : e.target instanceof Element &&
+          e.target.closest('input,textarea,select,[role=combobox],[role="menu"],[contenteditable]')) ||
       confirm ||
       s.dialogOpen
     )

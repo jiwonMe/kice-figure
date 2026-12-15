@@ -95,3 +95,53 @@ test("external degree text survives the map clip, replaces legacy equator text, 
   assert.doesNotMatch(svg, /graticuleLabel|ms-furniture|part-line/);
   assert.equal(svg.match(/>0°</g)?.length, 2); // outline and ink
 });
+test("curved labels follow the visible tangent and remain legible as the projection changes", async () => {
+  const m: WorldMapMark = {
+    ...base,
+    width: 375,
+    height: 332,
+    projection: "conic",
+    parallel: 52.4,
+    centralMeridian: 10,
+    equator: 721,
+    scale: 8.96,
+    graticules: [
+      {axis: "lat", degrees: 60, labelAngle: "auto", along: 0.12},
+      {axis: "lat", degrees: 60, labelAngle: "auto", along: 0.88},
+      {axis: "lon", degrees: 12, labelAngle: -29},
+    ],
+  };
+  const [a, b, c] = graticuleLayout(m);
+  assert.ok(a.label.angle > 19 && a.label.angle < 39);
+  assert.ok(b.label.angle < -19 && b.label.angle > -39);
+  assert.equal(c.label.angle, -29);
+  const s = await renderSVG(
+    compileFigure(assertFigureSchema({figureVersion: 1, page: {width: 400, height: 360}, marks: [m]})),
+  );
+  assert.match(s, /rotate\(-29\)/);
+  assert.doesNotMatch(s, /NaN|Infinity/);
+  const shifted = shiftGraticule(
+    m,
+    2,
+    "graticuleAngle",
+    {x: c.label.x + 16, y: c.label.y},
+    {x: c.label.x + 16, y: c.label.y + 16},
+    true,
+    false,
+  );
+  assert.equal(shifted.graticules![2].labelAngle, 15);
+  assert.equal(m.graticules![2].labelAngle, -29);
+  const plain = {...base, graticules: m.graticules};
+  const layout = graticuleLayout(plain);
+  assert.equal(Math.abs(layout[0].label.angle), 0);
+  const twice = graticuleLayout(scaleMap(m, 2));
+  assert.ok(Math.abs(twice[0].label.angle - a.label.angle) < 0.3);
+  assert.equal(twice[2].label.angle, -29);
+  assert.throws(() =>
+    assertFigureSchema({
+      figureVersion: 1,
+      page: {width: 400, height: 360},
+      marks: [{...base, graticules: [{axis: "lat", degrees: 60, labelAngle: "bad"}]}],
+    }),
+  );
+});

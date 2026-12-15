@@ -1,4 +1,5 @@
 import {gridGuides, setGridGuides, coordinateGrid} from "./coordinate-grid.js";
+import {graticuleLayout} from "./graticule-layout.js";
 import {locationAt} from "./world-projection.js";
 import type {WorldMapMark, Graticule} from "./world-types.js";
 
@@ -7,7 +8,7 @@ const rounded = (v: number) => Math.round(1000 * v) / 1000;
 export function shiftGraticule(
   m: WorldMapMark,
   i: number,
-  part: "graticule" | "graticuleLabel",
+  part: "graticule" | "graticuleLabel" | "graticuleAngle",
   a: Point,
   b: Point,
   shift: boolean,
@@ -19,7 +20,16 @@ export function shiftGraticule(
   if (!rows || !g) return m;
   const dx = b.x - a.x,
     dy = b.y - a.y;
-  if (part === "graticuleLabel") {
+  if (part === "graticuleAngle") {
+    const q = graticuleLayout(m).find((t) => t.i === i);
+    if (!q || Math.hypot(b.x - q.label.x, b.y - q.label.y) < 1e-6) return m;
+    const rad = (p: Point) => Math.atan2(p.y - q.label.y, p.x - q.label.x);
+    const step = shift ? 15 : precise ? 0.1 : 1;
+    const turned = q.label.angle + ((rad(b) - rad(a)) * 180) / Math.PI;
+    const raw = Math.round(turned / step) * step;
+    const labelAngle = rounded((((raw % 360) + 540) % 360) - 180);
+    rows[i] = {...g, labelAngle};
+  } else if (part === "graticuleLabel") {
     const x = !shift || Math.abs(dx) >= Math.abs(dy);
     const y = !shift || !x;
     rows[i] = {...g, dx: rounded((g.dx ?? 0) + (x ? dx : 0)), dy: rounded((g.dy ?? 0) + (y ? dy : 0))};

@@ -684,6 +684,16 @@ export function MapCanvas({ s }: { s: Studio }) {
                     s.edit('readout:' + id)
                     return
                   }
+                  if (part === 'graticuleAngle' && m.type === 'worldMap' && m.graticules) {
+                    s.change(
+                      {
+                        ...m,
+                        graticules: m.graticules.map((g, i) => (i === +id ? { ...g, labelAngle: undefined } : g)),
+                      },
+                      s.ids,
+                    )
+                    return
+                  }
                   if (part === 'graticuleLabel' || part === 'graticule') {
                     s.edit('graticule:' + id)
                     return

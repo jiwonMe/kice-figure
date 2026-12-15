@@ -74,14 +74,48 @@ export function symbolLegend(m: SymbolLegendMark) {
       case "dot":
         p.circle(x, y, r, 0, e.fill ?? "black");
         break;
+      case "region":
       case "swatch": {
-        const d = polygon(
-          {x: x - r, y: y - symbolHeight / 2},
-          {x: x + r, y: y - symbolHeight / 2},
-          {x: x + r, y: y + symbolHeight / 2},
-          {x: x - r, y: y + symbolHeight / 2},
+        const u = (a: number, b: number) => x + a * r + "," + (y + (b * symbolHeight) / 2);
+        const d =
+          e.symbol === "region"
+            ? "M" +
+              u(-0.97, 0.38) +
+              "C" +
+              u(-1.16, -0.09) +
+              " " +
+              u(-0.18, -0.68) +
+              " " +
+              u(0.27, -0.9) +
+              "S" +
+              u(1.25, -0.62) +
+              " " +
+              u(0.88, -0.13) +
+              "S" +
+              u(-0.13, 0.53) +
+              " " +
+              u(-0.35, 0.78) +
+              "S" +
+              u(-0.84, 1.07) +
+              " " +
+              u(-0.97, 0.38) +
+              "Z"
+            : polygon(
+                {x: x - r, y: y - symbolHeight / 2},
+                {x: x + r, y: y - symbolHeight / 2},
+                {x: x + r, y: y + symbolHeight / 2},
+                {x: x - r, y: y + symbolHeight / 2},
+              );
+        p.path(
+          d,
+          sw,
+          e.fill ?? (e.symbol === "region" ? "#b3b3b3" : undefined),
+          e.stroke ?? "black",
+          undefined,
+          e.dash,
+          undefined,
+          {fillOpacity: e.fillOpacity},
         );
-        path(d);
         if (e.pattern) inkPattern(p, d, e.pattern, {x, y}, Math.hypot(r, symbolHeight / 2));
         break;
       }

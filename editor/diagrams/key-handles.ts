@@ -62,7 +62,7 @@ export function keyHandles(m: SymbolLegendMark, base: Path) {
       visual: { kind: 'deviceEdge', angle: 180, value: symbol },
       drag: (dx) => [[[...base, 'entries', i, 'size'], Math.max(0.1, round(symbol - 2 * dx))]],
     })
-    if (['swatch', 'diamond', 'choiceArrows', 'document'].includes(e.symbol))
+    if (['swatch', 'region', 'diamond', 'choiceArrows', 'document'].includes(e.symbol))
       details.push({
         x,
         y: y + r.symbolHeight / 2,

@@ -200,6 +200,27 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
             />
           </div>
           <div className="ms-row">
+            <Toggle
+              checked={g.labelAngle === 'auto'}
+              change={(v) => patch({ labelAngle: v ? 'auto' : undefined })}
+            >
+              선 따라 회전
+            </Toggle>
+            {g.labelAngle === 'auto' ? (
+              <small>{item ? Math.round(item.label.angle) + '°' : '자동'}</small>
+            ) : (
+              <Measure
+                name="기호 각도"
+                min={-360}
+                max={360}
+                step={1}
+                unit="°"
+                value={g.labelAngle ?? 0}
+                onChange={(v, k) => patch({ labelAngle: v || undefined }, k)}
+              />
+            )}
+          </div>
+          <div className="ms-row">
             <Swatch
               color={g.stroke ?? '#222222'}
               label="기준선 색"

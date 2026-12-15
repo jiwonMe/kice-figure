@@ -224,6 +224,10 @@ export default {
       "(가)의 지배 지역 4",
     ]);
     await choose(st, "영역 색 #333333");
+    const alpha = st.getByLabel("채움 불투명도");
+    await alpha.fill("34");
+    await wait(100);
+    assert.equal(await st.locator(".ms-zone-alpha output").textContent(), "34%");
     await page.keyboard.press("Control+d");
     assert.equal(await body(st).count(), 11);
     await page.keyboard.press("Delete");
@@ -238,12 +242,17 @@ export default {
       Array(3).fill("#333333"),
     );
     assert(m.zones[4].pattern);
+    assert.deepEqual(
+      m.zones.slice(1, 4).map((z) => z.fillOpacity),
+      [0.34, 0.34, 0.34],
+    );
   },
-  async zoneStroke({page, get, shot, wait}) {
+  async zoneStroke({page, get, shot, wait, last}) {
     const st = await begin(page, "세계 지도");
     await choose(st, "자유 영역 그리기");
     const bar = st.locator(".ms-wash-bar");
     await choose(bar, "육지만 채우기");
+    await st.getByLabel("채움 불투명도").fill("30");
     const pos = await frame(st);
     await page.mouse.move(...pos(...box[0]));
     await page.mouse.down();
@@ -264,7 +273,16 @@ export default {
     const m = await save(page, get);
     assert.equal(m.zones.length, 2);
     assert.equal(m.zones[1].clip, "none");
+    assert.equal(m.zones[0].fillOpacity, 0.3);
+    assert.equal(m.zones[1].fillOpacity, 0.3);
     assert.equal(m.zones[1].vertices.length, 3);
+    await page.getByRole("button", {name: "범례 만들기", exact: true}).first().click();
+    await wait(370);
+    const legend = await last();
+    assert.equal(legend.entries.length, 1);
+    assert.equal(legend.entries[0].symbol, "region");
+    assert.equal(legend.entries[0].fillOpacity, 0.3);
+    await shot("zone-extent-key");
   },
   async zonePhone({page, get, wait, shot}) {
     const st = await begin(page, "영역 지도");

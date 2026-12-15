@@ -67,12 +67,39 @@ function along(piece: Segment, offset: number) {
   }
   return piece.at(-1)!;
 }
+/** Average the tangent over a short part of the projected line so a
+ * resampling vertex cannot flip a caption upside down. */
+function tangent(piece: Segment, offset: number, r: number) {
+  const a = along(piece, offset - r),
+    b = along(piece, offset + r);
+  const raw = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+  return round(raw > 90 ? raw - 180 : raw <= -90 ? raw + 180 : raw);
+}
+export function captionBounds(w: number, h: number, angle: number) {
+  const a = (angle * Math.PI) / 180;
+  const c = Math.abs(Math.cos(a)),
+    s = Math.abs(Math.sin(a));
+  return {w: c * w + s * h, h: s * w + c * h};
+}
+export function captionHandle(label: {x: number; y: number; w: number; angle: number}, unit: number, m: WorldMapMark) {
+  const a = (label.angle * Math.PI) / 180;
+  const d = label.w / 2 + unit * 16;
+  const side = (sign: number) => ({x: label.x + sign * d * Math.cos(a), y: label.y + sign * d * Math.sin(a), sign});
+  const room = ({x, y}: Point) => Math.min(x, y, m.width - x, m.height - y);
+  const p = side(1),
+    q = side(-1);
+  return room(p) < 10 * unit && room(q) > room(p) ? q : p;
+}
 function path(a: Segment) {
   return "M" + a.map((q) => round(q.x) + "," + round(q.y)).join("L");
 }
 
 export function graticuleLayout(m: WorldMapMark) {
-  if (coordinateGrid(m)) return coordinateLines(m);
+  if (coordinateGrid(m))
+    return coordinateLines(m).map((q) => ({
+      ...q,
+      label: {...q.label, angle: q.g.labelAngle === "auto" ? (q.g.axis === "lat" ? 0 : 90) : (q.g.labelAngle ?? 0)},
+    }));
   if (!m.graticules?.length) return [];
   const project = mapProjection(m).precision(0.09);
   return m.graticules.flatMap((g, i) => {
@@ -104,17 +131,26 @@ export function graticuleLayout(m: WorldMapMark) {
     const origin = onLine ? along(points, width * (g.along ?? 0.5)) : tick[0];
     const side = (end ? -1 : 1) * (g.outside ? -1 : 1);
     const pad = (ticks && !g.outside ? tickLength : 0) + fs * 0.14;
-    const x = origin.x + (onLine || !lat ? 0 : side * (pad + labelWidth / 2)) + (g.dx ?? 0);
-    const y = origin.y + (onLine || lat ? 0 : side * (pad + fs * 0.52)) + (g.dy ?? 0);
-    const label = {x, y, w: labelWidth + fs * 0.24, h: fs * 1.16};
+    const angle =
+      g.labelAngle === "auto"
+        ? tangent(
+            onLine ? points : end ? high : low,
+            onLine ? width * (g.along ?? 0.5) : end ? length(high) : 0,
+            Math.max(0.01, labelWidth * 0.4),
+          )
+        : (g.labelAngle ?? 0);
+    const span = captionBounds(labelWidth, fs * 1.04, angle);
+    const x = origin.x + (onLine || !lat ? 0 : side * (pad + span.w / 2)) + (g.dx ?? 0);
+    const y = origin.y + (onLine || lat ? 0 : side * (pad + span.h / 2)) + (g.dy ?? 0);
+    const label = {x, y, w: labelWidth + fs * 0.24, h: fs * 1.16, angle};
     // Keep a line's grip clear of its caption, even for names centred on the line.
     const primary = ticks
       ? along(end ? high : low, end ? length(high) - tickLength / 2 : tickLength / 2)
       : along(points, width * 0.25);
     const overlap =
       text &&
-      Math.abs(primary.x - label.x) < label.w / 2 + fs * 0.18 &&
-      Math.abs(primary.y - label.y) < label.h / 2 + fs * 0.18;
+      Math.abs(primary.x - label.x) < span.w / 2 + fs * 0.3 &&
+      Math.abs(primary.y - label.y) < span.h / 2 + fs * 0.24;
     const grip = overlap && stroke ? along(points, width * 0.75) : primary;
     return [{i, g, fs, text, font, label, grip, linePath, tickPath, tickLength, origin}];
   });

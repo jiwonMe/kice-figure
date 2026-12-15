@@ -1,4 +1,5 @@
 import test from "node:test";
+import {Resvg} from "@resvg/resvg-js";
 import assert from "node:assert/strict";
 import {assertFigureSchema, compileFigure, renderSVG} from "../../src/index.js";
 import type {MapZone, WorldMapMark} from "../../src/maps/world-types.js";
@@ -366,4 +367,45 @@ test("a mixed country and point outline keeps printed marker radii, without span
   };
   const paths = koreaPaths(k);
   assert.equal(encloseSelection(k, ["50", "43"], paths), k);
+});
+test("transparent glacial extent preserves the underlying sea tone, has no dark fringe, and keeps its outline", async () => {
+  const patch: MapZone = {...square, clip: "none", fill: "#000000", fillOpacity: 0.3};
+  const sea = {...m, waterFill: "#e4e4e4", landFill: "#e4e4e4", strokeWidth: 0};
+  for (const feather of [0, 12]) {
+    const marks = {...sea, zones: [{...patch, feather}]};
+    const ink = await svg(marks);
+    const raster = new Resvg(ink).render();
+    const tone = (x: number) => raster.pixels[(x + raster.width * 180) * 4];
+    assert.ok(Math.abs(tone(359) - 160) < 3, tone(359).toString());
+    for (const x of [321, 323, 326, 335, 365, 388, 395, 399])
+      assert.ok(Math.abs(tone(x) - tone(359)) <= 3, x + " " + tone(x) + " " + tone(359));
+    if (feather) assert.ok(tone(312) > tone(316) && tone(316) > tone(320));
+    assert.equal(tone(300), 228);
+    assert.equal(scaleMap(marks, 2).zones![0].fillOpacity, 0.3);
+  }
+  const clear = await svg({
+    ...sea,
+    zones: [{...patch, fillOpacity: 0, feather: 8, stroke: "#ffdd33", strokeWidth: 2, pattern}],
+  });
+  assert.match(clear, /#ffdd33/);
+  assert.doesNotMatch(clear, /NaN|Infinity/);
+  for (const fillOpacity of [-1, 0.5 + 1])
+    assert.throws(() => assertFigureSchema(doc({...m, zones: [{...patch, fillOpacity}]})));
+});
+test("an extent legend keeps the printed opacity and merges equal disconnected swatches without revealing editor names", async () => {
+  const a = {vertices, fill: "#000000", fillOpacity: 0.3, name: "교사용 단서"};
+  const legend = legendForMap({...m, zones: [a, {...a, name: "답"}, {...a, fillOpacity: 0.5}]}, box)!;
+  assert.deepEqual(
+    legend.entries.map((e) => [e.symbol, e.fillOpacity]),
+    [
+      ["region", 0.3],
+      ["region", 0.5],
+    ],
+  );
+  assert.equal(legend.entries[0].strokeWidth, 0);
+  const svg = await renderSVG(
+    compileFigure(assertFigureSchema({figureVersion: 1, page: {width: 720, height: 360}, marks: [legend]})),
+  );
+  assert.match(svg, /fill-opacity="0.3"/);
+  assert.doesNotMatch(svg, /교사용|답|NaN|Infinity/);
 });

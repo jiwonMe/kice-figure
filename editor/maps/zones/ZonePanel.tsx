@@ -39,7 +39,10 @@ export function ZoneList({ s }: { s: Studio }) {
           aria-pressed={s.zone.ids.includes(i)}
           title={zoneName(z, i)}
         >
-          <i data-hatch={!!z.pattern || undefined} style={{ backgroundColor: zoneFill(z) }} />
+          <i
+            data-hatch={!!z.pattern || undefined}
+            style={{ backgroundColor: zoneFill(z), opacity: z.fillOpacity ?? 1 }}
+          />
           <span>{zoneName(z, i)}</span>
           <small>{z.vertices.length}점</small>
         </button>
@@ -186,6 +189,24 @@ export function ZonePanel({ s }: { s: Studio }) {
             </button>
           ))}
           <Swatch label="영역 색" color={fill} change={(fill) => change({ fill }, 'fill')} />
+        </div>
+        <div className="ms-zone-alpha" title="채움과 번짐만 투명해집니다. 경계선과 무늬는 유지됩니다.">
+          <label>
+            <span>불투명도</span>
+            <input
+              type="range"
+              aria-label="채움 불투명도"
+              min="0"
+              max="100"
+              step="1"
+              value={Math.round((style.fillOpacity ?? 1) * 100)}
+              onChange={(e) =>
+                change({ fillOpacity: +e.target.value === 100 ? undefined : +e.target.value / 100 }, 'opacity')
+              }
+              onDoubleClick={() => change({ fillOpacity: undefined })}
+            />
+          </label>
+          <output>{mixed('fillOpacity') ? '혼합' : Math.round((style.fillOpacity ?? 1) * 100) + '%'}</output>
         </div>
         <MapPattern
           s={s}

@@ -1,6 +1,6 @@
 import { coordinateGrid, gridGuides, setGridGuides } from '../../src/maps/coordinate-grid'
 import { gridDegree } from '../../src/maps/coordinate-lines'
-import { graticuleLayout, degreeText } from '../../src/maps/graticule-layout'
+import { graticuleLayout, degreeText, captionHandle } from '../../src/maps/graticule-layout'
 import type { WorldMapMark } from '../../src/maps/world-types'
 import type { Studio } from './useMapStudio'
 import { MapTextInput } from './MapTextInput'
@@ -8,8 +8,9 @@ import { MapTextInput } from './MapTextInput'
 export function GraticuleOverlay({ m, u }: { m: WorldMapMark; u: number }) {
   return graticuleLayout(m).map(({ i, g, grip, label, text }) => {
     const lat = g.axis === 'lat'
+    const knob = captionHandle(label, u, m)
     return (
-      <g key={i}>
+      <g key={i} className="ms-guide-item">
         {!coordinateGrid(m) && (
           <g
             data-ms="graticule"
@@ -33,10 +34,38 @@ export function GraticuleOverlay({ m, u }: { m: WorldMapMark; u: number }) {
             y={label.y - label.h / 2}
             width={label.w}
             height={label.h}
+            transform={'rotate(' + label.angle + ' ' + label.x + ' ' + label.y + ')'}
             vectorEffect="non-scaling-stroke"
           >
             <title>{text} · 드래그로 기호 이동 · 두 번 클릭해 이름 수정</title>
           </rect>
+        )}
+        {text && !coordinateGrid(m) && (
+          <g
+            data-ms="graticuleAngle"
+            data-key={i}
+            className="ms-guide-turn"
+            transform={'translate(' + knob.x + ' ' + knob.y + ') scale(' + u + ')'}
+          >
+            <title>{text} 회전 · Shift 15° · 두 번 클릭하면 수평</title>
+            <circle r={10} fill="transparent" pointerEvents="all" />
+            <path
+              transform={'rotate(' + label.angle + ')'}
+              d={'M' + -knob.sign * 16 + ' 0H' + -knob.sign * 6}
+              stroke="#0d99ff"
+              strokeWidth={1.1}
+              pointerEvents="none"
+            />
+            <circle r={7} fill="white" stroke="#0d99ff" strokeWidth={1.25} />
+            <path
+              fill="none"
+              d="M3 0a3 3 0 1 0-1.15 2.36M.5 0H3V-2.5"
+              stroke="#0675cf"
+              strokeWidth={1.25}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </g>
         )}
       </g>
     )

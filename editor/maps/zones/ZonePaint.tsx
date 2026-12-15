@@ -74,6 +74,13 @@ export function ZonePaint({
         value={zoneFill(row)}
         change={(fill, key) => patch({ fill: fill === 'none' ? 'transparent' : fill }, key)}
       />
+      <Numeric
+        name="채움 불투명도 (%)"
+        value={Math.round((row.fillOpacity ?? 1) * 100)}
+        bounds={[0, 100, 1]}
+        chip={mixed('fillOpacity') ? '혼합' : undefined}
+        change={(v, key) => patch({ fillOpacity: v === 100 ? undefined : v / 100 }, key)}
+      />
       <PatternSwatches value={p?.kind} onPick={fields.pick} />
       {mixed('pattern') && (
         <p className="science-help">여러 무늬가 섞여 있습니다. 견본을 누르면 모두 같은 무늬로 바뀝니다.</p>

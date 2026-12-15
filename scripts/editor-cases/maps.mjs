@@ -2184,6 +2184,39 @@ export default {
     assert.equal((await get()).coordinateGrid.lines[10].label, "(가)");
     await shot("coordinate-grid-on-paper");
   },
+  async mapGuideAngle({page, shot, get, wait, drag, h}) {
+    await startMap(page, "세계 지도");
+    const st = studio(page);
+    await st.locator("summary").filter({hasText: "위경선·도곽 눈금"}).click();
+    await choose(page, "위선 추가");
+    await input(page, "선 따라 회전").check();
+    const turn = st.locator('[data-ms="graticuleAngle"]').first();
+    const label = st.locator('[data-ms="graticuleLabel"]').first();
+    await page.keyboard.down("Shift");
+    await drag(turn, -9, 26);
+    await page.keyboard.up("Shift");
+    await wait(220);
+    assert.equal(await input(page, "선 따라 회전").isChecked(), false);
+    assert.doesNotMatch(await label.getAttribute("transform"), /^rotate\(0 /);
+    await shot("map-guide-rotate");
+    await turn.dblclick();
+    assert.match(await label.getAttribute("transform"), /^rotate\(0 /);
+    await input(page, "선 따라 회전").check();
+    await result(page);
+    const m = await get();
+    assert.equal(m.graticules[0].labelAngle, "auto");
+    const n = m.graticules[0].degrees;
+    const text = Math.abs(n) + "°" + (n === 0 ? "" : n > 0 ? "N" : "S");
+    await drag(h(text + " 위경선 기호 회전"), -8, -30);
+    await wait(200);
+    const end = await get();
+    assert.ok(Number.isFinite(end.graticules[0].labelAngle) && end.graticules[0].labelAngle < 0);
+    assert.equal(end.graticules[0].degrees, n);
+    await shot("map-guide-rotate-on-page");
+    await page.keyboard.press("Control+z");
+    await wait(220);
+    assert.equal((await get()).graticules[0].labelAngle, "auto");
+  },
   async graticule({page, shot, get, wait, drag, h}) {
     await startMap(page, "세계 지도");
     const host = studio(page);
