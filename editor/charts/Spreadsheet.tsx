@@ -46,7 +46,13 @@ export function Spreadsheet(props: Props) {
     </>
   )
   return (
-    <section ref={section} className="spreadsheet" data-property-section={title}>
+    <section
+      ref={section}
+      className="spreadsheet"
+      data-property-section={title}
+      data-property-kind="sheet"
+      data-property-value={sheet.rows.length + ' × ' + sheet.headers.length}
+    >
       <div className="sheet-title">
         {inspector ? (
           <button type="button" className="sheet-toggle" aria-label={title} {...trigger}>

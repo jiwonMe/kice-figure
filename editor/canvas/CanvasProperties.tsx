@@ -21,6 +21,7 @@ import { keyOf, type SourceField, type PropertyStore, useActiveProperties } from
 import type { LayerBox } from '../../src/workspace/layer-geometry'
 import type { SelectionTools } from './useSelection'
 import { Numeric } from '../properties/PropertyControls'
+import { propertyMatcher } from '../properties/property-index'
 import { PaintField } from '../properties/PaintField'
 import { clearToolbar } from './property-placement'
 import { placeTools, primaryFields, shortTitle } from './property-priority'
@@ -110,8 +111,8 @@ function Input({ field: f, chip = false }: { field: SourceField; chip?: boolean 
 
 function Panel({ fields, pins, pin }: { fields: SourceField[]; pins: string[]; pin: (key: string) => void }) {
   const [query, search] = useState('')
-  const normalized = (q: string) => q.toLowerCase().replaceAll(/\s+/g, '')
-  const visible = fields.filter((f) => normalized(f.group + f.name).includes(normalized(query)))
+  const rank = propertyMatcher(query)
+  const visible = fields.filter((f) => rank(f.name, f.group) >= 0)
   const groups = new Map<string, SourceField[]>()
   for (const field of visible) {
     if (!groups.has(field.group)) groups.set(field.group, [])

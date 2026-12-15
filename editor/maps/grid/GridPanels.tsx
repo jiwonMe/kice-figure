@@ -206,11 +206,9 @@ export function GridSize(props: ScienceProps<Grid>) {
     />
   )
   return (
-    <Section name="공통 격자">
-      <div className="grid-pair">
-        {count(true)}
-        {count(false)}
-      </div>
+    <Section name="공통 격자" summary={m.rows + '행 · ' + m.columns + '열'}>
+      {count(true)}
+      {count(false)}
       <div className="grid-pair">
         <Numeric
           name="칸 너비"

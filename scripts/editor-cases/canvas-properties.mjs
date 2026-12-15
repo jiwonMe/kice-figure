@@ -138,6 +138,91 @@ export default {
     await wait();
     assert.equal(await sheets.count(), 0);
   },
+  async propertyFinderHints({page, insert, wait, shot}) {
+    await insert("rect");
+    const side = page.locator(".right");
+    const b = (name) => side.getByRole("button", {name, exact: true});
+    const search = side.getByRole("combobox", {name: "속성 검색", exact: true});
+    const preview = (name) =>
+      side.getByRole("option").filter({has: page.getByText(name, {exact: true})}).first().locator(".finder-preview");
+    const focused = (n) => n.evaluate((e) => e === document.activeElement);
+    const find = async (query) => {
+      await b("속성 찾기").click();
+      await search.fill(query);
+      await search.press("Enter");
+      await wait();
+    };
+    await b("모든 섹션 접기").click();
+    await b("속성 찾기").click();
+    await search.fill("선굵기");
+    assert.equal(await preview("선 두께").innerText(), "1");
+    await search.fill("color");
+    assert.equal(await preview("선 색상").locator("i").count(), 1);
+    await search.fill("투명도");
+    assert.equal(await preview("불투명도").innerText(), "100%");
+    await search.fill("선");
+    await shot("inspector-values");
+    await search.fill("점선");
+    await search.press("Enter");
+    await wait();
+    assert(await focused(b("점선")));
+    assert.equal(await b("실선").getAttribute("aria-pressed"), "true");
+    await page.keyboard.press("Enter");
+    await wait();
+    assert.equal(await b("점선").getAttribute("aria-pressed"), "true");
+    await insert("worldMap");
+    await find("지도 편집");
+    assert(await focused(b("지도 편집")));
+    await insert("text");
+    await find("폰트 크기");
+    assert(await focused(side.getByRole("spinbutton", {name: "글자 크기", exact: true})));
+    await find("가운데 정렬");
+    assert(await focused(b("가운데 정렬")));
+  },
+  async propertyDimensions({page, insert, drag, wait, shot, json}) {
+    const side = page.locator(".right");
+    const field = (name) => side.getByRole("spinbutton", {name, exact: true});
+    await drag(page.getByRole("separator", {name: "속성 패널 너비"}), 184, 0);
+    await insert("rect");
+    const alpha = field("불투명도");
+    assert.equal(await alpha.inputValue(), "100");
+    assert.equal(await alpha.getAttribute("aria-valuetext"), "100%");
+    await alpha.fill("25 + 12.5%");
+    await alpha.press("Enter");
+    await wait(230);
+    const value = async () => (await json()).marks[0].encode.update.opacity.value;
+    assert.equal(await value(), 0.375);
+    await alpha.press("ArrowUp");
+    await alpha.press("Enter");
+    await wait();
+    assert.equal(await value(), 0.385);
+    await shot("inspector-opacity");
+    await drag(alpha.locator("..").locator(".num-handle"), 10, 0);
+    await wait();
+    assert.equal(await value(), 0.485);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal(await value(), 0.385);
+    const W = await field("너비").boundingBox();
+    const H = await field("높이").boundingBox();
+    assert.equal(W.y, H.y);
+    assert(W.x + W.width < H.x);
+    await insert("rule");
+    const label = (s) => field(s).locator("..").locator(".num-handle :visible");
+    assert.equal(await label("시작 X").innerText(), "시작 X");
+    assert.equal(await label("시작 Y").innerText(), "시작 Y");
+    assert.equal(await label("끝 X").innerText(), "끝 X");
+    assert.equal(await label("끝 Y").innerText(), "끝 Y");
+    await shot("inspector-endpoints");
+    await insert("worldMap");
+    assert.equal(await label("적도 Y").innerText(), "적도 Y");
+    await insert("격자 지도 비교");
+    for (const title of ["행 수", "열 수"]) {
+      const el = label(title);
+      assert(await el.evaluate((n) => n.scrollWidth <= n.clientWidth + 1), title);
+    }
+    await shot("inspector-grid-size");
+  },
   async propertyBatch({page, insert, wait, shot, drag, json}) {
     const side = page.locator(".right");
     const button = (name) => side.getByRole("button", {name, exact: true});
@@ -496,7 +581,10 @@ export default {
     assert(Math.abs(after.radius - before.radius - 3) < 0.01);
     await ctrl("캔버스 속성 더 보기").click();
     const panel = page.locator(".canvas-property-panel");
-    await panel.getByLabel("캔버스 속성 검색").fill("글자");
+    const query = panel.getByLabel("캔버스 속성 검색");
+    await query.fill("ㄱㅈㅋㄱ");
+    await panel.getByRole("button", {name: "글자 크기 고정", exact: true}).first().waitFor();
+    await query.fill("폰트 크기");
     await panel.getByRole("button", {name: "글자 크기 고정", exact: true}).first().click();
     await shot("canvas-quick-pin");
     await page.keyboard.press("Escape");

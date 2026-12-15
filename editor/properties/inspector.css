@@ -341,6 +341,17 @@
 .angle-surface .dialkit-angle-knob[data-dragging] {
   background-color: #ffffff28;
 }
+.numeric-field[data-percent] > input,
+.right.dialkit-root .numeric-field[data-percent] > input {
+  padding-right: 0;
+  margin-right: 1px;
+}
+.number-percent {
+  color: var(--dial-text-label, #ccc);
+  padding-right: 9px;
+  font-size: 12px;
+  pointer-events: none;
+}
 .number-deg {
   color: #ccc;
   font-size: 12px;

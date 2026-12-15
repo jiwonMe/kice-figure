@@ -191,8 +191,8 @@ export function PrimitiveControls({
           box ? round(v('width', 80)) + ' × ' + round(v('height', 50)) : 'X ' + round(v('x')) + '  Y ' + round(v('y'))
         }
       >
-        {num('x', 'X')}
-        {num('y', 'Y')}
+        {num('x', line ? '시작 X' : 'X')}
+        {num('y', line ? '시작 Y' : 'Y')}
         {box && (
           <>
             {num('width', '너비', 80, length)}

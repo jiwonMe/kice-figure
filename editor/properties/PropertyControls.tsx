@@ -26,7 +26,7 @@ export function Section({
   const { section, expand, mounted, trigger, inspector } = useSection(open, name)
   const store = useContext(PropertySource)
   return (
-    <section ref={section} className="props" data-property-section={name}>
+    <section ref={section} className="props" data-property-section={name} data-property-value={summary}>
       <button type="button" {...trigger}>
         {name}
         {!expand && summary && <small className="section-summary" aria-hidden="true" data-summary={summary} />}
@@ -114,10 +114,10 @@ export function Numeric({
   chip,
   dial,
   mixed,
-  value,
+  value: raw,
   name,
-  bounds,
-  change,
+  bounds: range,
+  change: write,
 }: {
   value: number
   name: string
@@ -127,7 +127,13 @@ export function Numeric({
   bounds: [number, number, number]
   change: (v: number, key?: string) => void
 }) {
-  const reveal = useProperty({ kind: 'number', name, value, bounds, mixed, change })
+  const reveal = useProperty({ kind: 'number', name, value: raw, bounds: range, mixed, change: write })
+  // Keep normalized alpha in the document and on the property store. Convert
+  // only the display, drag, expression and keyboard units at the input edge.
+  const percent = !mixed && name.endsWith('불투명도') && range[0] === 0 && range[1] === 1
+  const value = percent ? Number((raw * 100).toFixed(10)) : raw
+  const bounds: typeof range = percent ? [0, 100, 100 * range[2]] : range
+  const change: typeof write = percent ? (v, key) => write(Number((v / 100).toFixed(12)), key) : write
   const [draft, setDraft] = useState<string>()
   const [focused, focus] = useState(false)
   const [moving, drag] = useState(false)
@@ -142,10 +148,17 @@ export function Numeric({
   const live = useRef(change)
   live.current = change
   const compact = shortName(name)
+  const coordinate = (compact === 'X' || compact === 'Y') && name.length > 1 && !name.startsWith('위치 ')
+  const paired =
+    !chip &&
+    !name.startsWith('변수 ') &&
+    !(coordinate && name.length > 5) &&
+    ['X', 'Y', 'W', 'H', 'ΔX', 'ΔY'].includes(compact)
+  const parse = (s: string) => numericExpression(percent ? s.replace(/[%％]\s*$/, '') : s)
   const [lo, hi, step] = scrub.current?.range ?? bounds
   const clamp = (v: number) => {
     // Inspector precision can exceed the gesture step for imported data.
-    const rounded = step >= 1 ? Math.round(v) : Number(v.toFixed(10))
+    const rounded = !percent && step >= 1 ? Math.round(v) : Number(v.toFixed(10))
     return Math.min(Math.max(hi, value), Math.max(Math.min(lo, value), rounded))
   }
   function cancel() {
@@ -176,12 +189,12 @@ export function Numeric({
   }, [moving])
   function finish() {
     focus(false)
-    const parsed = draft === undefined ? undefined : numericExpression(draft)
+    const parsed = draft === undefined ? undefined : parse(draft)
     if (!revert.current && parsed !== undefined && (mixed || clamp(parsed) !== value)) change(clamp(parsed))
     revert.current = false
     setDraft(undefined)
   }
-  const parsed = draft === undefined ? undefined : numericExpression(draft)
+  const parsed = draft === undefined ? undefined : parse(draft)
   const invalid = draft !== undefined && parsed === undefined
   const panel = useInspector()
   const mode = chip || !panel || mixed ? 'plain' : (dial ?? numberMode(name, bounds))
@@ -193,8 +206,12 @@ export function Numeric({
       className="numeric-field"
       data-property-name={name}
       data-dial={mode}
-      data-inspector-field={['X', 'Y', 'W', 'H', 'ΔX', 'ΔY'].includes(compact) ? undefined : ''}
-      data-pair={chip || name.startsWith('변수 ') ? undefined : compact}
+      data-property-value={
+        mixed ? '혼합' : Number(value.toFixed(4)) + (percent ? '%' : mode === 'angle' ? '°' : '')
+      }
+      data-inspector-field={paired ? undefined : ''}
+      data-pair={paired ? compact : undefined}
+      data-percent={percent || undefined}
       data-chip={chip}
       data-ui-hint={chip ? name + ' · 드래그해 조절 · 클릭해 입력 · Shift 10배 · Alt 정밀' : undefined}
       data-scrub={moving || undefined}
@@ -272,7 +289,7 @@ export function Numeric({
         }}
       >
         <span>{chip ?? name}</span>
-        <b aria-hidden="true">{chip ?? compact}</b>
+        <b aria-hidden="true">{chip ?? (coordinate ? name : compact)}</b>
       </span>
       {mode === 'stepper' && <StepButton {...accessories} direction={-1} />}
       <input
@@ -282,7 +299,7 @@ export function Numeric({
         aria-label={chip ? '캔버스 ' + name : name}
         aria-invalid={invalid || undefined}
         aria-valuenow={value}
-        aria-valuetext={mixed ? '혼합 · ' + span : undefined}
+        aria-valuetext={mixed ? '혼합 · ' + span : percent ? value + '%' : undefined}
         placeholder={mixed ? (moving ? span : '혼합') : undefined}
         aria-valuemin={Math.min(value, lo)}
         aria-valuemax={Math.max(value, hi)}
@@ -315,7 +332,7 @@ export function Numeric({
           }
           if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
             e.preventDefault()
-            const from = (draft !== undefined ? numericExpression(draft) : undefined) ?? value
+            const from = (draft !== undefined ? parse(draft) : undefined) ?? value
             const jump = e.shiftKey ? 10 : e.altKey ? 0.1 : 1
             const delta = (e.key === 'ArrowUp' ? 1 : -1) * Math.max(step, Math.min(1, step * 10)) * jump
             if (mixed && draft === undefined) return mixed.shift(delta)
@@ -325,6 +342,11 @@ export function Numeric({
           }
         }}
       />
+      {percent && !/[%％]\s*$/.test(draft ?? '') && (
+        <span className="number-percent" aria-hidden="true">
+          %
+        </span>
+      )}
       {mode === 'stepper' && <StepButton {...accessories} direction={1} />}
       {mode === 'angle' && (
         <>

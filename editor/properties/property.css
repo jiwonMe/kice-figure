@@ -81,36 +81,36 @@
 .paint-value input::selection {
   background: #1479b8;
 }
-.fields:has(> .numeric-field + .numeric-field)
-  > :is(
-    [data-pair='X']:has(+ [data-pair='Y']),
-    [data-pair='X'] + [data-pair='Y'],
-    [data-pair='W']:has(+ [data-pair='H']),
-    [data-pair='W'] + [data-pair='H'],
-    [data-pair='ΔX']:has(+ [data-pair='ΔY']),
-    [data-pair='ΔX'] + [data-pair='ΔY']
-  ) {
-  grid-column: auto;
-}
+/* Abbreviate complete axis pairs only. A stand-alone center Y or width
+   needs its full label, as do start and end positions in the same panel. */
 .numeric-field:is(
-  [data-pair='X'],
-  [data-pair='Y'],
-  [data-pair='W'],
-  [data-pair='H'],
-  [data-pair='ΔX'],
-  [data-pair='ΔY']
-) {
+  [data-pair='X']:has(+ [data-pair='Y']),
+  [data-pair='X'] + [data-pair='Y'],
+  [data-pair='W']:has(+ [data-pair='H']),
+  [data-pair='W'] + [data-pair='H'],
+  [data-pair='ΔX']:has(+ [data-pair='ΔY']),
+  [data-pair='ΔX'] + [data-pair='ΔY']
+),
+.size-vector > .numeric-field,
+.coordinate-values > .numeric-field {
+  grid-column: auto;
   & .num-handle {
     flex: none;
-    width: 34px;
+    width: auto;
+    min-width: 28px;
+    max-width: 48%;
     justify-content: center;
-    padding-inline: 3px;
+    padding-inline: 6px 2px;
   }
   & .num-handle > span {
     display: none;
   }
   & .num-handle > b {
     display: block;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   & input {
     width: auto;

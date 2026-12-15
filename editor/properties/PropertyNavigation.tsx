@@ -22,6 +22,7 @@ import {
   Palette,
   Search,
   Type,
+  Table2,
   X,
 } from 'lucide-react'
 import { findProperties, propertyIndex, type PropertyEntry } from './property-index'
@@ -46,7 +47,7 @@ const Navigation = createContext<Navigation | null>(null)
 export function useInspector() {
   return !!useContext(Sections)
 }
-const triggerSelector = '[data-section-trigger]'
+const triggerSelector = ':scope > [data-section-trigger], :scope > .sheet-title > [data-section-trigger]'
 const directTrigger = (section: HTMLElement) => section.querySelector<HTMLButtonElement>(triggerSelector)
 const container = (section: HTMLElement) => section.parentElement?.closest<HTMLElement>('[data-property-section]')
 
@@ -157,7 +158,7 @@ function PropertyFinder({
         if (e.target !== box.current || !matches.length) return
         if (e.key === 'Enter') {
           e.preventDefault()
-          go(matches[active])
+          if (!e.repeat) go(matches[active])
         }
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
           e.preventDefault()
@@ -197,7 +198,8 @@ function PropertyFinder({
       </div>
       <div ref={results} className="finder-list" role="listbox" aria-label="속성 검색 결과" id={list}>
         {matches.map((entry, i) => {
-          const Icon = entry.section ? Layers3 : (icons[entry.kind ?? ''] ?? Hash)
+          const Icon =
+            entry.kind === 'sheet' ? Table2 : entry.section ? Layers3 : (icons[entry.kind ?? ''] ?? Hash)
           return (
             <div
               role="option"
@@ -213,6 +215,12 @@ function PropertyFinder({
                 <b>{entry.title}</b>
                 {entry.path.length > 0 && <small>{entry.path.join(' › ')}</small>}
               </div>
+              {entry.preview && (
+                <span className="finder-preview" data-ui-hint={entry.preview} data-hint-overflow="">
+                  {entry.swatch && <i aria-hidden="true" style={{ backgroundColor: entry.swatch }} />}
+                  <span>{entry.preview}</span>
+                </span>
+              )}
               <ChevronRight />
             </div>
           )
@@ -281,7 +289,11 @@ export function PropertyPanel({ className = '', children }: { className?: string
           : (element.querySelector<HTMLElement>(
               'input:enabled,textarea:enabled,button[data-active=true]:enabled,button[aria-pressed=true]:enabled,button[role=combobox]:enabled',
             ) ?? element.querySelector<HTMLElement>('button:enabled'))
-      initial?.focus({ preventScroll: true })
+      if (initial) initial.focus({ preventScroll: true })
+      else {
+        if (!element.hasAttribute('tabindex')) element.tabIndex = -1
+        element.focus({ preventScroll: true })
+      }
       element.scrollIntoView({ block: section ? 'start' : 'center', inline: 'nearest' })
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
         element.animate([{ outline: '2px solid #40aaff' }, { outline: '2px solid transparent' }], {

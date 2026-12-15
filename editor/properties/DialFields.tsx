@@ -10,6 +10,7 @@ export function Toggle(props: ComponentProps<typeof ToggleField>) {
       className="inspector-toggle"
       data-property-name={props.label}
       data-property-kind="flag"
+      data-property-value={props.checked ? '켜짐' : '꺼짐'}
       data-inspector-field=""
       role="group"
       aria-label={props.label}
@@ -64,6 +65,7 @@ export function Pick({
       className="science-select"
       data-property-name={label}
       data-property-kind="choice"
+      data-property-value={options.find(([v]) => v === value)?.[1]}
       data-inspector-field=""
     >
       <span>{label}</span>
