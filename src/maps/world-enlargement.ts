@@ -49,6 +49,7 @@ function dot(pin: MapPin, radius?: number): MapPin {
     leader: false,
     card: undefined,
     readout: undefined,
+    placeLabel: undefined,
     pie: undefined,
     windRose: undefined,
     ...(radius != null && !pin.area && {radius}),

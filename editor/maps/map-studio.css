@@ -1089,3 +1089,13 @@
   padding-inline: 4px;
   justify-content: center;
 }
+.map-studio .ms-site-name {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+}
+.ms-site-name span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

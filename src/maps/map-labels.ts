@@ -5,6 +5,7 @@ import {onGlobe} from "./world-projection.js";
 import {coordinateGrid} from "./coordinate-grid.js";
 import {scaleRect} from "./map-scale.js";
 import {worldBarLayout} from "./world-distance.js";
+import {placeItem, updatePlaces} from "./place-label.js";
 import {readoutBox} from "./pin-readout.js";
 import {windKey, windLayout} from "./wind/geometry.js";
 import {pieBounds, pieFootprint, pieKey} from "./pie-geometry.js";
@@ -154,12 +155,7 @@ export function labelBox({x, y, row, dx, dy, size, pin}: MapItem): MapBox {
     const {width, height} = mapCardLayout(row.card, row.label ?? "", size, pin);
     return {x: x + dx - width / 2, y: y + dy - height / 2, width, height};
   }
-  const box = extent(row.label ?? "", size, row);
-  const a = ((pin?.labelAngle ?? 0) * Math.PI) / 180,
-    c = Math.abs(Math.cos(a)),
-    s = Math.abs(Math.sin(a));
-  const width = box.width * c + box.height * s,
-    height = box.height * c + box.width * s;
+  const {width, height} = extent(row.label ?? "", size, row, pin?.labelAngle);
   return {x: x + dx - width / 2, y: y + dy - height / 2, width, height};
 }
 /** Readout and title share a placement offset but have independent drag targets. */
@@ -270,6 +266,10 @@ export function labelIssues(m: MapObject, items: MapItem[]) {
   }
   for (const view of labelViews(m, items)) {
     const labels = view.items.filter(printable);
+    for (const item of view.items) {
+      const name = placeItem(item);
+      if (name) labels.push(name);
+    }
     const boxes = labels.map(occupiedLabelBox);
     const style = view.map.pieStyle;
     if (style) {
@@ -311,20 +311,40 @@ export function labelIssues(m: MapObject, items: MapItem[]) {
 // Prefer the centre of the unit. When neighbouring answers crowd it, try
 // successively wider rings, accounting for the frame, fixed captions, dots,
 // the legend and scale. Unselected labels always stay where the author put them.
-export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[], options?: {cards?: boolean}) {
+export function arrangeLabels(
+  m: MapObject,
+  items: MapItem[],
+  ids?: string[],
+  options?: {cards?: boolean; places?: boolean},
+) {
   const moving = ids && new Set(ids);
   const copies = new Map<string, {view: Surface; fixed: MapBox[]; q: MapItem}[]>();
   for (const view of labelViews(m, items)) {
     const fixed = [...view.keys, ...view.windows];
+    const move = (q: MapItem) => {
+      const list = copies.get(q.id) ?? [];
+      list.push({view, fixed, q});
+      copies.set(q.id, list);
+    };
     for (const q of view.items) {
+      const allowed = !moving || moving.has(q.id);
+      const name = placeItem(q);
+      if (name) {
+        if (options?.places && allowed) move(name);
+        else fixed.push(labelBox(name));
+      }
       if (q.pin?.windRose && view.map.windStyle) fixed.push(windLayout(view.map.windStyle, q.pin.windRose, q).box);
       if (q.pin?.pie && view.map.pieStyle) fixed.push(pieBounds(view.map.pieStyle, q.pin.pie, q));
       if (printable(q)) {
-        if ((!moving || moving.has(q.id)) && (!q.row.card || options?.cards)) {
-          const list = copies.get(q.id) ?? [];
-          list.push({view, fixed, q});
-          copies.set(q.id, list);
-        } else fixed.push(occupiedLabelBox(q));
+        if (!options?.places && allowed && (!q.row.card || options?.cards)) move(q);
+        else fixed.push(occupiedLabelBox(q));
+        // A short name must leave room for the leader leaving its pin.
+        if (options?.places && q.row.leader !== false && (q.row.card || q.row.leader)) {
+          const span = Math.hypot(q.dx, q.dy),
+            r = q.size * 0.17;
+          for (let d = q.size * 0.5; d < Math.min(span, q.size * 3); d += r * 2)
+            fixed.push({x: q.x + (q.dx * d) / span - r, y: q.y + (q.dy * d) / span - r, width: r * 2, height: r * 2});
+        }
       }
       const r = q.pin?.area ? 0 : (q.row.radius ?? 0);
       if (r > 0) fixed.push({x: q.x - r, y: q.y - r, width: r * 2, height: r * 2});
@@ -378,5 +398,10 @@ export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[], op
       dy = mapRound(candidate.y + height / 2 - y - ay);
     assigned.set(q.id, {dx, dy, leader: q.row.card || Math.hypot(dx, dy) > s * 1.02 ? true : undefined});
   }
+  if (options?.places)
+    return updatePlaces(m, [...assigned.keys()], (p, id) => {
+      const {dx, dy} = assigned.get(id)!;
+      return p.placeLabel && {...p.placeLabel, dx, dy};
+    });
   return changeLabels(m, [...assigned.keys()], (id) => assigned.get(id)!);
 }

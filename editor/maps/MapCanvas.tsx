@@ -36,6 +36,7 @@ import {
 } from 'react'
 import { ContextMenu } from 'radix-ui'
 import { koreaMap } from '../../src/maps/korea-map'
+import { InlinePlace } from './PlaceLabel'
 import { InlineReadout } from './ReadoutControls'
 import { InlineWind, WindLegendOverlay, WindFeedback } from './wind/WindOverlay'
 import { windTarget } from '../../src/maps/wind/drag'
@@ -428,6 +429,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                 windTarget(part) ||
                 pieTarget(part) ||
                 part === 'label' ||
+                part === 'placeLabel' ||
                 part === 'readout' ||
                 part === 'leaderJoint' ||
                 part === 'leaderTip') &&
@@ -469,6 +471,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       part === 'region' ||
       windTarget(part) ||
       pieTarget(part) ||
+      part === 'placeLabel' ||
       part === 'readout' ||
       part === 'label' ||
       part === 'point' ||
@@ -530,6 +533,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       part === 'point' ||
       windTarget(part) ||
       pieTarget(part) ||
+      part === 'placeLabel' ||
       part === 'readout' ||
       part === 'label' ||
       part === 'region' ||
@@ -590,7 +594,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                     m.graticules?.length ||
                     m.pieStyle ||
                     m.windStyle ||
-                    s.items.some((q) => q.row.card || q.pin?.readout)
+                    s.items.some((q) => q.row.card || q.pin?.placeLabel || q.pin?.readout)
                       ? 'visible'
                       : 'hidden',
                 }}
@@ -662,6 +666,11 @@ export function MapCanvas({ s }: { s: Studio }) {
                     s.select([id])
                     const key = detail == null ? id : 'detail:' + detail + ':' + id
                     s.edit('pie:' + part + ':' + (tip ?? -1) + ':' + key)
+                    return
+                  }
+                  if (part === 'placeLabel') {
+                    s.select([id])
+                    s.edit('place:' + (detail == null ? '' : 'detail:' + detail + ':') + id)
                     return
                   }
                   if (
@@ -849,6 +858,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                   />
                 )}
               </svg>
+              {s.editId.startsWith('place:') && <InlinePlace key={s.editId} s={s} z={zf} />}
               {s.editId.startsWith('readout:') && <InlineReadout key={s.editId} s={s} z={zf} />}
               {s.editId.startsWith('wind:') && <InlineWind key={s.editId} s={s} z={zf} />}
               {s.editId.startsWith('pie:') && <InlinePie key={s.editId} s={s} z={zf} />}

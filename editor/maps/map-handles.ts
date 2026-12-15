@@ -8,6 +8,7 @@ import { detailItems, overviewItems } from './detail-items'
 import { detailMap, visibleSource } from '../../src/maps/world-enlargement'
 import { onGlobe } from '../../src/maps/world-projection'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
+import { placeItem } from '../../src/maps/place-label'
 import { readoutBox, readoutText } from '../../src/maps/pin-readout'
 import { graticuleLayout, degreeText, captionHandle } from '../../src/maps/graticule-layout'
 import { pinLegendLayout } from '../../src/maps/pin-legend'
@@ -325,7 +326,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
     }
     for (const { id, x, y, pin } of items)
       if (pin) {
-        const name = pin.label || '지점 ' + (pinIndex(id) + 1)
+        const name = pin.placeLabel?.text || pin.label || '지점 ' + (pinIndex(id) + 1)
         const pos =
           f(Math.abs(pin.lat)) +
           '°' +
@@ -466,6 +467,20 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
             c.cursor,
             { tip: c.tip },
           )
+      }
+      const site = placeItem(entry)
+      if (site) {
+        const b = labelBox(site)
+        put(
+          'placeLabel',
+          entry.id,
+          center(b),
+          site.row.label + ' 지명',
+          '끌어서 이동 · Shift 방향 고정 · Alt 초기화 · 두 번 클릭해 수정',
+          site.row.label ?? '',
+          { width: b.width, height: b.height, dx: site.dx, dy: site.dy },
+        )
+        handles[handles.length - 1].handlesAlt = true
       }
       const valueBox = readoutBox(entry)
       if (valueBox && entry.pin)

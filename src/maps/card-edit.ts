@@ -1,11 +1,20 @@
 import {categoryKey} from "./categories/key.js";
+import {placeItem, updatePlaces} from "./place-label.js";
 import {mapEnvelope} from "./map-envelope.js";
 import {windKey, windLayout} from "./wind/geometry.js";
 import {pieBounds, pieKey} from "./pie-geometry.js";
 import {graticuleLayout, captionBounds} from "./graticule-layout.js";
 import {mapCardLayout} from "./coordinate-label.js";
 import {mapRound} from "./map-edit.js";
-import {changeLabels, occupiedLabelBox, type LabelChange, type MapItem} from "./map-labels.js";
+import {
+  changeLabels,
+  arrangeLabels,
+  mapItems,
+  labelBox,
+  occupiedLabelBox,
+  type LabelChange,
+  type MapItem,
+} from "./map-labels.js";
 import type {MapObject} from "./map-places.js";
 import type {CardStyle} from "../diagrams/card-types.js";
 
@@ -41,6 +50,30 @@ export function linkCards(m: MapObject, items: MapItem[], ids: string[], reflow 
       rows.set(q.id, {card, label, leader: true, dx: mapRound(at - q.x), dy: mapRound(y - q.y)});
     });
   return changeLabels(m, [...rows.keys()], (id) => rows.get(id)!);
+}
+/** Preserve short names as separate printed captions before opening up
+ * a place for an explanation. Never repurpose a previously linked note. */
+export function linkNamedCards(m: MapObject, items: MapItem[], ids: string[]) {
+  const targets = new Set(
+    items.filter((q) => q.pin?.label.trim() && !q.pin.card && !q.pin.placeLabel).map((q) => q.id),
+  );
+  const available = ids.filter((id) => targets.has(id));
+  if (!available.length) return m;
+  const stocked = updatePlaces(m, available, (p) => ({
+    text: p.label,
+    fontSize: p.fontSize ?? m.fontSize ?? (m.type === "worldMap" ? 24 : 18),
+    labelFont: p.labelFont ?? "gothic",
+    labelLeading: p.labelLeading,
+    labelFill: p.labelFill,
+    labelAngle: p.labelAngle,
+    haloWidth: p.haloWidth,
+  }));
+  const cleared = changeLabels(stocked, available, () => ({label: "", labelFill: undefined, haloWidth: undefined}));
+  const linked = linkCards(cleared, mapItems(cleared, []), available);
+  const next =
+    available.length === 1 ? patchCards(linked, mapItems(linked, []), available, () => ({badge: undefined})) : linked;
+  const paths = items.filter((q) => !q.pin);
+  return arrangeLabels(next, mapItems(next, paths), available, {places: true});
 }
 export function patchCards(
   m: MapObject,
@@ -78,6 +111,8 @@ export function cardViewport(m: MapObject, items: MapItem[]) {
   for (const q of items) {
     if (q.pin?.windRose && m.windStyle) include(windLayout(m.windStyle, q.pin.windRose, q).box);
     if (q.pin?.pie && m.pieStyle) include(pieBounds(m.pieStyle, q.pin.pie, q));
+    const name = placeItem(q);
+    if (name) include(labelBox(name));
     if (!q.row.card && !q.pin?.readout) continue;
     const b = occupiedLabelBox(q);
     const badge = q.row.card && mapCardLayout(q.row.card, q.row.label ?? "", q.size, q.pin).badge;

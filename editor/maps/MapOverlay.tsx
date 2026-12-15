@@ -1,4 +1,5 @@
 import { categoryKey } from '../../src/maps/categories/key'
+import { placeItem } from '../../src/maps/place-label'
 import { readoutBox } from '../../src/maps/pin-readout'
 import { WindOverlay } from './wind/WindOverlay'
 import { PieOverlay } from './PieOverlay'
@@ -154,6 +155,26 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
             data-issue={s.issues.has(q.id) || undefined}
             vectorEffect="non-scaling-stroke"
           />
+        )
+      })}
+      {items.map((q) => {
+        const name = placeItem(q)
+        return (
+          name && (
+            <rect
+              key={'place-' + q.id}
+              data-ms="placeLabel"
+              data-key={q.id}
+              aria-label={name.row.label + ' 지명'}
+              {...labelBox(name)}
+              className="ms-label-hit"
+              data-active={attention(q) || undefined}
+              data-issue={s.issues.has(q.id) || undefined}
+              vectorEffect="non-scaling-stroke"
+            >
+              <title>끌어서 지명 이동 · Shift 방향 고정 · 두 번 클릭해 지명 수정</title>
+            </rect>
+          )
         )
       })}
       {items.map((q) => {

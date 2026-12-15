@@ -1,3 +1,5 @@
+import {captionMarks} from "./map-symbols.js";
+import {placeOffset} from "./place-label.js";
 import type {Mark} from "vega";
 import {validateWind} from "./wind/model.js";
 import {paintWind, windLegendMarks} from "./wind/paint.js";
@@ -47,6 +49,20 @@ export class MapCards {
     if ("lon" in q && q.windRose && this.m.windStyle) paintWind(this.m.windStyle, q, x, y, this.wires, this.boxes);
     if ("lon" in q && q.pie && this.m.pieStyle) paintPie(this.m.pieStyle, q, x, y, this.wires, this.boxes);
     if ("lon" in q && q.readout) paintReadout(this.boxes, q, x + (q.dx ?? 0), y + (q.dy ?? -18), q.fontSize ?? size);
+    if ("lon" in q && q.placeLabel) {
+      const at = placeOffset(q, size);
+      captionMarks(
+        this.boxes.marks,
+        q.placeLabel,
+        q.placeLabel.text,
+        "text",
+        x + at.dx,
+        y + at.dy,
+        at.size,
+        this.m.stroke ?? "#111111",
+        at.size * 0.15,
+      );
+    }
     if (!q.card || q.label == null) return;
     const pin = "lon" in q;
     const dx = q.dx ?? 0,

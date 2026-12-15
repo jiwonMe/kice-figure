@@ -104,6 +104,7 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
         </>
       )
     case 'graticuleLabel':
+    case 'placeLabel':
     case 'hubLabel':
     case 'label':
     case 'scale':
@@ -125,7 +126,7 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
       const rim = s.part === 'categoryLegend' || s.part === 'inset' || s.part === 'detailSource' || s.part === 'detailWindow'
       return (
         <g transform={s.part==='graticuleLabel'?turn:undefined}>
-          {(s.part === 'label' || s.part === 'hubLabel') && !s.fork && (
+          {(s.part === 'placeLabel' || s.part === 'label' || s.part === 'hubLabel') && !s.fork && (
             <g className="part-detail">
               <line className="part-guide" x2={-s.dx * z} y2={-s.dy * z} />
               <circle className="part-line" cx={-s.dx * z} cy={-s.dy * z} r={3.25} />
@@ -143,7 +144,7 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
             />
           )}
           <rect {...box} className="part-detail part-outline" rx={box.rx ?? 1} />
-          {s.part === 'label' || s.part === 'graticuleLabel' || s.part === 'hubLabel' ? (
+          {s.part === 'placeLabel' || s.part === 'label' || s.part === 'graticuleLabel' || s.part === 'hubLabel' ? (
             <line x1={-w / 2} x2={w / 2} y1={h / 2} y2={h / 2} className="part-guide" />
           ) : (
             <path

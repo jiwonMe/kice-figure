@@ -3,7 +3,7 @@ import type {Mark, RadialGradient} from "vega";
 import {capitalGlyph} from "../graphics/capital.js";
 import {extent} from "./map-leader.js";
 import {bindText} from "../print/text-source.js";
-import type {MapPin} from "./world-types.js";
+import type {MapPin, MapPlaceLabel} from "./world-types.js";
 
 const val = <const T>(value: T) => ({value});
 function symbolPath(shape: MapPin["symbol"], r: number) {
@@ -140,40 +140,53 @@ export function pinMarks(
         encode: {update: {...update, strokeJoin: val("round"), path: val(symbolPath(symbol, radius))}},
       });
   }
-  if (layer !== "area" && pin.label && !pin.card) {
-    const start = marks.length;
-    const lines = pin.label.split("\n");
-    const a = ((pin.labelAngle ?? 0) * Math.PI) / 180;
-    const halo = pin.haloWidth ?? 0;
-    for (const [i, line] of lines.entries()) {
-      const shift = (i - (lines.length - 1) / 2) * lineStep(pin, size);
-      const anchor = {
-        x: val(x + dx - shift * Math.sin(a)),
-        y: val(y + dy + shift * Math.cos(a)),
-        text: val(line),
-        fontSize: val(size),
-        align: val("center"),
-        baseline: val("middle"),
-        font: val(captionFace(pin) ?? "kice:math"),
-        ...(pin.labelAngle && {angle: val(pin.labelAngle)}),
-      };
-      if (halo > 0)
-        marks.push({
-          type: "text",
-          aria: false,
-          encode: {
-            update: {
-              ...anchor,
-              fill: val("#ffffff"),
-              stroke: val("#ffffff"),
-              strokeWidth: val(halo),
-              strokeJoin: val("round"),
-            },
-          },
-        });
-      marks.push({type: "text", encode: {update: {...anchor, fill: val(pin.labelFill ?? ink)}}});
-    }
-    bindText(marks, start, pin, "label", "block");
-  }
+  if (layer !== "area" && pin.label && !pin.card)
+    captionMarks(marks, pin, pin.label, "label", x + dx, y + dy, size, ink);
   return marks;
+}
+
+export function captionMarks(
+  marks: Mark[],
+  pin: MapPin | MapPlaceLabel,
+  text: string,
+  key: "label" | "text",
+  x: number,
+  y: number,
+  size: number,
+  ink: string,
+  haloWidth = 0,
+) {
+  const start = marks.length;
+  const lines = text.split("\n");
+  const a = ((pin.labelAngle ?? 0) * Math.PI) / 180;
+  const halo = pin.haloWidth ?? haloWidth;
+  for (const [i, line] of lines.entries()) {
+    const shift = (i - (lines.length - 1) / 2) * lineStep(pin, size);
+    const anchor = {
+      x: val(x - shift * Math.sin(a)),
+      y: val(y + shift * Math.cos(a)),
+      text: val(line),
+      fontSize: val(size),
+      align: val("center"),
+      baseline: val("middle"),
+      font: val(captionFace(pin) ?? "kice:math"),
+      ...(pin.labelAngle && {angle: val(pin.labelAngle)}),
+    };
+    if (halo > 0)
+      marks.push({
+        type: "text",
+        aria: false,
+        encode: {
+          update: {
+            ...anchor,
+            fill: val("#ffffff"),
+            stroke: val("#ffffff"),
+            strokeWidth: val(halo),
+            strokeJoin: val("round"),
+          },
+        },
+      });
+    marks.push({type: "text", encode: {update: {...anchor, fill: val(pin.labelFill ?? ink)}}});
+  }
+  bindText(marks, start, pin, key, "block");
 }

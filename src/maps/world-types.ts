@@ -173,7 +173,19 @@ export interface PinReadout {
   stroke?: string;
   strokeWidth?: number;
 }
+/** A short, independently movable name kept beside a point, even when
+ * its main label is used by a longer note outside the map. */
+export interface MapPlaceLabel extends MapCaptionStyle {
+  text: string;
+  dx?: number;
+  dy?: number;
+  fontSize?: number;
+  labelFill?: string;
+  haloWidth?: number;
+  labelAngle?: number;
+}
 export interface MapPin extends MapCaptionStyle {
+  placeLabel?: MapPlaceLabel;
   /** Stable endpoint of a section within this group. Independent of the printed label and array position. */
   anchorId?: string;
   /** Created for a route. Clean up only when unmarked and no route still uses it. */

@@ -169,6 +169,10 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
   for (const pin of m.pins ?? []) {
     for (const key of ["fontSize", "haloWidth", "leaderWidth", "leaderGap"] as const)
       if (pin[key] != null) pin[key] = px(pin[key]);
+    if (pin.placeLabel) {
+      for (const k of ["dx", "dy", "fontSize", "haloWidth"] as const)
+        if (pin.placeLabel[k] != null) pin.placeLabel[k] = px(pin.placeLabel[k]);
+    }
     if (pin.readout) {
       for (const k of ["dx", "dy", "width", "height", "strokeWidth", "fontSize"] as const)
         if (pin.readout[k] != null) pin.readout[k] = px(pin.readout[k]);

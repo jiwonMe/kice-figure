@@ -2171,6 +2171,57 @@ export default {
     const keyboard = await get();
     assert.ok(keyboard.pins.every((pin, i) => pin.lon !== more.pins[i].lon));
   },
+  async mapNamedPin({page, wait, get, drag, h, shot}) {
+    await startMap(page, "세계 지도");
+    await selectChoice(input(page, "세계 지도 범위"), {label: "동아시아"});
+    await choose(page, "도시");
+    await find(page, "Tokyo");
+    await choose(page, "수도 기호");
+    const field = input(page, "선택 기호");
+    await field.fill("도쿄");
+    await field.blur();
+    await choose(page, "지명 두고 설명 추가");
+    const body = input(page, "지도 기호 편집");
+    await body.fill("사절단이 방문한 도시");
+    await body.press("Enter");
+    await wait(300);
+    const site = studio(page).locator('[data-ms="placeLabel"][data-key="pin:0"]');
+    const card = studio(page).locator('[data-ms="label"][data-key="pin:0"]');
+    const start = await site.boundingBox();
+    await drag(card, -35, 8);
+    await wait(320);
+    assert.deepEqual(await site.boundingBox(), start);
+    const prev = await card.boundingBox();
+    await drag(site, -22, -24);
+    await wait(300);
+    assert.deepEqual(await card.boundingBox(), prev);
+    assert.ok((await site.boundingBox()).x < start.x - 15);
+    await site.dblclick();
+    const editor = input(page, "지도 지명 편집");
+    assert.equal(await editor.inputValue(), "도쿄");
+    await editor.fill("에도");
+    await editor.press("Enter");
+    await input(page, "지명 크기").fill("16");
+    await input(page, "지명 크기").press("Enter");
+    await wait(300);
+    await shot("map-place-card");
+    await result(page);
+    const p = (await get()).pins[0];
+    assert.equal(p.label, "사절단이 방문한 도시");
+    assert.equal(p.placeLabel.text, "에도");
+    assert.equal(p.placeLabel.fontSize, 16);
+    assert.equal(p.symbol, "capital");
+    await drag(h("에도 지명"), 16, 12);
+    await wait();
+    assert.ok((await get()).pins[0].placeLabel.dx > p.placeLabel.dx);
+    await h("에도 지명").dblclick();
+    const edit = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    await edit.fill("도쿄");
+    await edit.press("Enter");
+    await wait(300);
+    assert.equal((await get()).pins[0].placeLabel.text, "도쿄");
+    assert.equal((await get()).pins[0].label, p.label);
+  },
   async mapTypography({page, wait, get, shot}) {
     await startMap(page, "세계 지도");
     await choose(page, "도시");

@@ -380,6 +380,7 @@ function emptyAnchor(p: MapPin) {
     !p.card &&
     !p.area &&
     !p.readout &&
+    !p.placeLabel &&
     !p.windRose &&
     !p.pie &&
     p.value == null &&

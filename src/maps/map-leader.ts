@@ -3,7 +3,7 @@ import type {MapRegion} from "./map-regions.js";
 import {printLabelWidth} from "../print/typography.js";
 import {landings} from "./map-landings.js";
 
-export function extent(text: string, size: number, style: MapCaptionStyle = {}) {
+export function extent(text: string, size: number, style: MapCaptionStyle = {}, angle = 0) {
   const lines = text.split("\n");
   const width = Math.max(
     ...lines.map((line) =>
@@ -13,10 +13,13 @@ export function extent(text: string, size: number, style: MapCaptionStyle = {}) 
       ),
     ),
   );
-  return {
-    width: Math.max(width, 0.6 * size) + size * 0.22,
-    height: (lines.length - 1) * lineStep(style, size) + 1.15 * size,
-  };
+  const w = Math.max(width, 0.6 * size) + size * 0.22;
+  const h = (lines.length - 1) * lineStep(style, size) + 1.15 * size;
+  if (!angle) return {width: w, height: h};
+  const a = (angle * Math.PI) / 180,
+    c = Math.abs(Math.cos(a)),
+    s = Math.abs(Math.sin(a));
+  return {width: w * c + h * s, height: h * c + w * s};
 }
 
 export type Direction = {x: number; y: number};

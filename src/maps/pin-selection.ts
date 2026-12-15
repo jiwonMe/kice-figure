@@ -6,7 +6,7 @@ import {pinCircle} from "./pin-scale.js";
 import {pinIndex} from "./map-labels.js";
 
 export function editablePoint(pin: MapPin) {
-  return !pin.routeAnchor || !!(pin.label || pin.area || pin.card || pin.readout || pin.symbol !== "none");
+  return !pin.routeAnchor || !!(pin.label || pin.area || pin.card || pin.placeLabel || pin.readout || pin.symbol !== "none");
 }
 
 export function pointSelection(m: MapObject, keys: string[]) {

@@ -96437,6 +96437,53 @@
               "labelAngle": {
                 "type": "number"
               },
+              "placeLabel": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "labelFill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "labelFont": {
+                    "enum": [
+                      "gothic",
+                      "gothic-native",
+                      "serif",
+                      "math"
+                    ]
+                  },
+                  "labelLeading": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 4
+                  },
+                  "haloWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "labelAngle": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "text"
+                ]
+              },
               "symbol": {
                 "enum": [
                   "dot",
@@ -100144,6 +100191,53 @@
               },
               "labelAngle": {
                 "type": "number"
+              },
+              "placeLabel": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "labelFill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "labelFont": {
+                    "enum": [
+                      "gothic",
+                      "gothic-native",
+                      "serif",
+                      "math"
+                    ]
+                  },
+                  "labelLeading": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 4
+                  },
+                  "haloWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "labelAngle": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "text"
+                ]
               },
               "symbol": {
                 "enum": [

@@ -27,7 +27,7 @@ export function withWind(m: MapObject, ids: string[], on: boolean, points = mapI
   if (!on) return next;
   const targets = ids.filter((id) => {
     const pin = m.pins?.[pinIndex(id)];
-    return pin && !pin.windRose && (pin.label || pin.pie || pin.card || pin.readout || pin.area);
+    return pin && !pin.windRose && (pin.label || pin.pie || pin.card || pin.placeLabel || pin.readout || pin.area);
   });
   return arrangeWind(next, targets, points);
 }

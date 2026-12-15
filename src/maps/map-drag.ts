@@ -7,6 +7,7 @@ import {dragWind, type WindPart} from "./wind/drag.js";
 import {dragPie} from "./pie-drag.js";
 import type {PiePart} from "./pie-controls.js";
 import {detailMap, changeDetail, dragDetail, type InsetHandle} from "./world-enlargement.js";
+import {movePlaces} from "./place-label.js";
 import {moveReadout} from "./pin-readout.js";
 import {shiftGraticule} from "./graticule-edit.js";
 import {pinLegendLayout} from "./pin-legend.js";
@@ -31,6 +32,7 @@ export type MapPart =
   | WindPart
   | PiePart
   | "readout"
+  | "placeLabel"
   | "graticule"
   | "graticuleLabel"
   | "graticuleAngle"
@@ -126,6 +128,7 @@ export function dragMap(
       part === "detailPan")
   )
     return dragDetail(m, Number(id), part, dx, dy, shift);
+  if (part === "placeLabel") return movePlaces(m, ids.includes(id) ? ids : [id], dx, dy, shift, alt);
   if (part === "readout") {
     if (!m.pins?.[pinIndex(id)]?.readout) return m;
     const targets = ids.includes(id) ? ids : [id];

@@ -11,6 +11,7 @@ import { togglePies } from './PiePanel'
 import { divisionCountries } from '../../src/maps/division-index'
 import { branches, setLeader, junctionAction } from './RegionLeaders'
 import { setBorders } from '../../src/maps/world-borders'
+import { canExplain, explainPlaces } from './PlaceLabel'
 import { linkCards } from '../../src/maps/card-edit'
 import { ContextMenu } from 'radix-ui'
 import {
@@ -277,6 +278,7 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
               item(PenLine, '수치 상자 편집', () =>
                 s.edit('readout:' + (panel ? 'detail:' + s.detailMenu + ':' : '') + id),
               )}
+            {canExplain(s) && item(MessageSquareText, '지명 두고 설명 추가', () => explainPlaces(s))}
             {s.ids.some((k) => s.byId.get(k) && !s.byId.get(k)?.row.card) &&
               item(MessageSquareText, '설명 카드 연결', () => s.change(linkCards(s.m, s.items, s.ids)))}
             {id &&

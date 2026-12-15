@@ -1,3 +1,4 @@
+import {captionFace, lineStep} from "./caption-style.js";
 import {printLabelWidth} from "../print/typography.js";
 import type {MapObject} from "./map-places.js";
 import type {MapPin} from "./world-types.js";
@@ -24,8 +25,10 @@ export function readoutLayout(pin: MapPin, fs: number) {
   else if (pin.label) {
     const a = ((pin.labelAngle ?? 0) * Math.PI) / 180;
     const rows = pin.label.split("\n");
-    const wide = Math.max(...rows.map((row) => printLabelWidth(row, fs, "kice:math")));
-    offset = Math.abs(Math.cos(a)) * fs * (0.46 + 0.56 * (rows.length - 1)) + (Math.abs(Math.sin(a)) * wide) / 2;
+    const wide = Math.max(...rows.map((row) => printLabelWidth(row, fs, captionFace(pin) ?? "kice:math")));
+    offset =
+      Math.abs(Math.cos(a)) * (fs * 0.46 + (lineStep(pin, fs) * (rows.length - 1)) / 2) +
+      (Math.abs(Math.sin(a)) * wide) / 2;
   }
   const x = r.dx ?? 0,
     y = (pin.card || pin.label ? (r.above ? -1 : 1) * (offset + fs * 0.065 + height / 2) : 0) + (r.dy ?? 0);

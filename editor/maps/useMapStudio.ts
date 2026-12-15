@@ -175,6 +175,7 @@ export function useMapStudio(
     const place = names.get(id)
     if (place) return full ? placeName(place) : shortName(place)
     const pin = m.pins?.[pinIndex(id)]
+    if (pin?.placeLabel) return pin.placeLabel.text
     if (pin?.routeAnchor && pin.symbol === 'none' && !pin.label) {
       const i = pinIndex(id)
       const paths = (m.routes ?? []).flatMap((q, j) => (q.from === i || q.to === i ? [j + 1] : []))

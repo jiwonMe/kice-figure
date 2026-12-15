@@ -36,6 +36,7 @@ import { rowsOf, fontOf, patchRows, mapRound } from '../../src/maps/map-edit'
 import { pinIndex, changeLabels } from '../../src/maps/map-labels'
 import type { MapRegion } from '../../src/maps/map-regions'
 import { RegionPattern } from './RegionPattern'
+import { PlaceLabel } from './PlaceLabel'
 import { MapCardPanel } from './MapCardPanel'
 import { PointStyle } from './MapPointStyle'
 import { atCity } from '../../src/maps/world-cities'
@@ -313,6 +314,7 @@ function Labels({ s }: { s: Studio }) {
         />
       )}
       <JoinLeaders s={s} />
+      <PlaceLabel s={s} />
       <MapCardPanel s={s} />
       <div className="ms-row">
         <SymbolChoice s={s} />
