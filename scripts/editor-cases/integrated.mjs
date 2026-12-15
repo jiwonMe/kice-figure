@@ -22,6 +22,50 @@ async function download(page, name) {
 const start = page => button(page.locator(".start-drawing"), "통합과학 실험실").click();
 
 export default {
+  async labPrecision({page, wait, json}) {
+    await start(page);
+    const dialog = lab(page);
+    const go = (name) => button(dialog, name).click();
+    const turns = field(dialog, "코일 감은 수");
+    await enter(page, "코일 감은 수", 157);
+    assert.equal(+await turns.inputValue(), 157);
+    await turns.press("Alt+ArrowUp");
+    assert.equal(+await turns.inputValue(), 158);
+    await turns.press("Escape");
+    assert.equal(+await turns.inputValue(), 157);
+    const source = dialog.locator('[data-hit="turns"]');
+    const box = await source.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 - 34, {steps: 5});
+    assert(+await turns.inputValue() > 157);
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    assert.equal(+await turns.inputValue(), 157);
+    await go("실험 실행 취소");
+    assert.equal(+await turns.inputValue(), 150);
+    assert(await button(dialog, "실험 실행 취소").isDisabled());
+    await go("금속과 이온의 산화 환원");
+    await enter(page, "처음 양이온 수", 9);
+    const ions = field(dialog, "처음 양이온 수");
+    assert.equal(+await ions.inputValue() % 2, 0);
+    await ions.press("Alt+ArrowDown");
+    assert.equal(+await ions.inputValue(), 8);
+    await ions.press("Enter");
+    await go("통합과학 1");
+    await go("자유 낙하와 수평 투사");
+    await enter(page, "중력 가속도", "981/100");
+    const gravity = field(dialog, "중력 가속도");
+    assert.equal(+await gravity.inputValue(), 9.81);
+    await gravity.press("Alt+ArrowUp");
+    assert.equal(+await gravity.inputValue(), 9.83);
+    await gravity.press("Escape");
+    assert.equal(+await gravity.inputValue(), 9.81);
+    await go("도판에 넣기");
+    await dialog.waitFor({state: "hidden"});
+    await wait();
+    assert.equal((await json()).marks[0].parameters.spec.state.gravity, 9.81);
+  },
   async labReset({page, wait, shot}) {
     await start(page);
     const dialog = lab(page);
@@ -73,12 +117,12 @@ export default {
     };
     await start(page);
     await go("기준 저장");
-    await enter(page, "코일 감은 수", 230);
+    await enter(page, "코일 감은 수", 237);
     await go("지점 기록");
     await menu(page, "도판 구성", "그래프 · 표");
     await reload();
     await start(page);
-    assert.equal(+await field(dialog, "코일 감은 수").inputValue(), 230);
+    assert.equal(+await field(dialog, "코일 감은 수").inputValue(), 237);
     assert.match(await button(dialog, "도판 구성").innerText(), /그래프 · 표/);
     assert(await button(dialog, "실험 실행 취소").isDisabled());
     await go("코일 감은 수 기준값 적용");
@@ -113,14 +157,14 @@ export default {
     });
     assert.equal(saved.length, 2);
     const inputs = saved.find((item) => item.tool === "integrated-induction").args;
-    assert.equal(inputs.turns, 230);
+    assert.equal(inputs.turns, 237);
     assert.equal(inputs.readings.length, 1);
     assert.doesNotMatch(JSON.stringify(saved), /"history"|"page"|"marks"|"past"|"future"|"svg"/);
     // Corruption of one saved experiment is isolated from the rest.
     await reload();
     assert.equal(await blank.locator("[data-resume]").count(), 1);
     await start(page);
-    assert.equal(+await field(dialog, "코일 감은 수").inputValue(), 230);
+    assert.equal(+await field(dialog, "코일 감은 수").inputValue(), 237);
     await go("도판에 넣기");
     await dialog.waitFor({state: "hidden"});
     await wait();

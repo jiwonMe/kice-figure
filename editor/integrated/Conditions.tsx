@@ -6,7 +6,7 @@ import { ControlPanel, LabComparison } from '../lab/ControlPanel'
 import type { PropertyPage } from '../panel-memory'
 import { LabDial } from '../lab/LabDial'
 import { definition, initialSettings, type Control, type LabState } from '../../src/integrated/catalog'
-import { boundControl, valueLabel } from './controls'
+import { boundControl, fineStep, valueLabel } from './controls'
 import type { Tune } from './Paper'
 
 function Parameter({
@@ -56,6 +56,7 @@ function Parameter({
       min={c.min}
       max={c.max}
       step={c.step}
+      fineStep={fineStep(c)}
       initial={c.initial}
       value={value}
       reference={reference}

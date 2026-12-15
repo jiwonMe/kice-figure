@@ -2,7 +2,7 @@ import {memo, useEffect, useMemo, useRef, useState, type PointerEvent} from 'rea
 import type {Panel} from '../../src/authoring/model'
 import {assemble} from '../../src/integrated/assembly'
 import {definition, type LabState} from '../../src/integrated/catalog'
-import {boundControl, valueLabel} from './controls'
+import {boundControl, fineStep, valueLabel} from './controls'
 import {atFraction, formatted, formatPosition, fractionAt, type Run} from '../../src/integrated/model'
 import {sceneWidth, sceneHeight, type Target} from '../../src/integrated/picture'
 import {chartFrame, graphs} from '../../src/integrated/results'
@@ -53,13 +53,19 @@ function Hotspot({target: t, state, seek, tune, focus}: Omit<Props, 'run'> & {
     if (!g.moved && Math.abs(delta) < 3) return
     g.moved = true
     const scale = sceneWidth / e.currentTarget.parentElement!.getBoundingClientRect().width
-    set(g.value + (horizontal ? 1 : -1) * delta * scale * (max - min) / t.span, g.gesture)
+    const distance = (horizontal ? 1 : -1) * delta * scale * (max - min) / t.span
+    const tick = c && e.altKey ? fineStep(c) : step
+    const moveBy = c ? Math.round(distance * (e.altKey ? 0.1 : 1) / tick) * tick : distance
+    set(g.value + moveBy, g.gesture)
   }
   function cancel(element: HTMLButtonElement) {
     const g = drag.current
     drag.current = undefined
     delete element.dataset.labDragging
-    if (g?.moved) set(g.value, g.gesture)
+    if (g?.moved) {
+      if (c) tune(t.key, g.value, g.gesture)
+      else seek(g.value)
+    }
   }
   function activate() {
     if (t.select !== undefined) set(t.select)
@@ -110,7 +116,8 @@ function Hotspot({target: t, state, seek, tune, focus}: Omit<Props, 'run'> & {
       if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
       e.preventDefault()
       const sign = ['ArrowRight', 'ArrowUp'].includes(e.key) ? 1 : -1
-      set(e.key === 'Home' ? min : e.key === 'End' ? max : value + sign * step * (e.shiftKey ? 10 : 1), 'key:' + t.key)
+      const increment = e.shiftKey ? 10 * step : c && e.altKey ? fineStep(c) : step
+      set(e.key === 'Home' ? min : e.key === 'End' ? max : value + sign * increment, 'key:' + t.key)
     }} />
 }
 

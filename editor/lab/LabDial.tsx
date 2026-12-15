@@ -11,6 +11,7 @@ type Props = {
   min: number
   max: number
   step: number
+  fineStep?: number
   value: number
   initial: number
   reference?: number
@@ -30,6 +31,7 @@ export function LabDial({
   min,
   max,
   step,
+  fineStep = step / 10,
   value,
   initial,
   reference,
@@ -71,7 +73,7 @@ export function LabDial({
     if (g.moved) change(g.start, g.key)
   }
   function stepBy(e: { shiftKey: boolean; altKey: boolean }) {
-    return step * (e.shiftKey ? 10 : e.altKey ? 0.1 : 1)
+    return e.shiftKey ? step * 10 : e.altKey ? fineStep : step
   }
   return (
     <div
@@ -122,7 +124,8 @@ export function LabDial({
                 if (!g.moved && Math.abs(dx) < 3) return
                 if (!g.moved) setMoving(true)
                 g.moved = true
-                const next = bound(g.start + dx * stepBy(e))
+                const distance = dx * step * (e.shiftKey ? 10 : e.altKey ? 0.1 : 1)
+                const next = bound(g.start + distance)
                 if (next !== value) change(next, g.key)
               }}
               onPointerUp={(e) => {
