@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { fitPlate, replaceArt, type Size } from '../../src/illustration/bitmap-edit'
 import type { Tone } from '../../src/illustration/pixels'
 import type { Ratio, Resolution } from '../../src/illustration/image-api'
-import { illustrationPrompt, type ArtStyle } from '../../src/illustration/art-prompt'
+import { illustrationPrompt, suggestedArtStyle, type ArtStyle } from '../../src/illustration/art-prompt'
 import { prepareImage, readSample, processArt, type Bitmap } from './media'
 import type { Session } from './IllustrationProvider'
 import { metric } from '../workspace/analytics'
@@ -12,11 +12,32 @@ import type { Ink } from './useInk'
 export function useArtSource(s: Ink, page: Size, session: Session) {
   const connection = useArtConnection()
   const [prompt, type] = useState(session.prompt ?? '')
-  const [style, choose] = useState<ArtStyle>('exam')
-  const [ratio, aspect] = useState<Ratio>('3:2')
+  const [selectedStyle, choose] = useState<ArtStyle>()
+  const style = selectedStyle ?? suggestedArtStyle(prompt)
+  const [selectedRatio, aspect] = useState<Ratio>()
+  const [photoRatio, setPhotoRatio] = useState<Ratio>()
+  const ratio = selectedRatio ?? (style === 'territory' ? (photoRatio ?? '4:3') : '3:2')
   const [resolution, quality] = useState<Resolution>('1K')
   const [arrows, keep] = useState(false)
   const [reference, ref] = useState(session.reference)
+  useEffect(() => {
+    setPhotoRatio(undefined)
+    if (!reference || style !== 'territory' || selectedRatio) return
+    const img = new Image()
+    img.onload = () => {
+      const k = img.naturalWidth / img.naturalHeight
+      const variants: Ratio[] = ['1:1', '3:2', '2:3', '16:9', '4:3', '3:4']
+      const score = (v: Ratio) => {
+        const [w, h] = v.split(':').map(Number)
+        return Math.abs(Math.log((k * h) / w))
+      }
+      setPhotoRatio(variants.sort((a, b) => score(a) - score(b))[0])
+    }
+    img.src = reference
+    return () => {
+      img.onload = null
+    }
+  }, [reference, style, selectedRatio])
   const [candidate, show] = useState<Bitmap>()
   const [progress, work] = useState<string>()
   const [elapsed, duration] = useState(0)
@@ -81,7 +102,9 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
     s.load(fitPlate(page, art, art.url, session.at))
     notify(
       generated
-        ? '흑백 삽화 완성 · 대상을 눌러 지시선을 그려 보세요.'
+        ? style === 'territory'
+          ? '세력도 완성 · AI 주석 초안에서 두 지역의 이름이나 기호를 넣어 보세요.'
+          : '흑백 삽화 완성 · 대상을 눌러 지시선을 그려 보세요.'
         : '그림을 넣었습니다. 아래 도구로 주석을 추가하세요.',
     )
   }

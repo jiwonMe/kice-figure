@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {mapPhoto} from './map-photo.mjs';
 import fs from "node:fs";
 import {readChoices, selectChoice} from "./select.mjs";
 const studio = (p) => p.locator(".art-studio");
@@ -13,6 +14,24 @@ async function sample(page) {
   await page.locator(".ink-board").waitFor();
 }
 export default {
+  async illustrationTerritory({page, shot}) {
+    await page.goto("https://figure.test/?new");
+    await page.locator(".ai-quick").click();
+    await page.getByLabel("첨부할 이미지 파일", {exact: true}).setInputFiles(mapPhoto());
+    await page.getByRole("button", {name: "첨부 이미지 1 확대"}).waitFor();
+    await page.getByLabel("도판 요청", {exact: true}).fill("이런 환핀대전 유머 이미지를 평가원 양식으로 그려줘");
+    await page.getByRole("button", {name: "평가원 삽화 생성·주석"}).click();
+    const dialog = studio(page);
+    await dialog.getByAltText("다시 그릴 참고 이미지").waitFor();
+    const field = (name) => dialog.getByLabel(name, {exact: true});
+    assert.equal((await readChoices(field("표현 방식"))).find((o) => o.selected).label, "세력도·영역 지도");
+    await field("가로세로비").filter({hasText: "1:1"}).waitFor();
+    await shot("illustration-territory");
+    await button(page, "복사본에 주석 달기").click();
+    await button(page, "AI 주석 초안").click();
+    await button(page, "두 제국 이름").click();
+    assert.match(await field("AI 주석 요청").inputValue(), /핀란드 제국.+한국 제국/);
+  },
   async illustrationGateway({page, wait, shot, json}) {
     await page.goto("https://figure.test/?new");
     const base = "https://gateway.test/v1";

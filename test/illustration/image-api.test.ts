@@ -70,3 +70,13 @@ test("chat-compatible providers use image modalities, and only inline pixels are
   assert.throws(() => readIllustration({error: {message: "body"}}), /이미지 결과/);
   assert.throws(() => illustrationPrompt("  ", "nature", false));
 });
+test("territorial illustrations keep a fictional coastline and leave every caption editable",()=>{
+ const map=illustrationPrompt("환핀대전 유머 이미지", "exam",true);
+ for(const clue of ["offshore islands","fictional","blue Finland","red Korea","social media","Do not draw any text"])assert(map.includes(clue));
+ const imaginary=illustrationPrompt("가상 대륙을 둘로 나눈 세력도","territory",false);
+ assert(imaginary.includes("shared frontier"));
+ assert(!imaginary.includes("Korea ("));
+ const real=illustrationPrompt("서아시아 역사 지도","territory",true);
+ assert(!real.includes("fictional"));
+ assert(!illustrationPrompt("수레","action",true).includes("coast"));
+});

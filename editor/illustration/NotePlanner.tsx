@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArrowLeft, Check, ChevronRight, Settings2, Sparkles } from 'lucide-react'
+import { isHyperwar } from '../../src/assistant/territories'
 import { noteRequest, noteSuggestions } from '../../src/illustration/note-draft'
 import { plateLabel, plateLabels, type Size } from '../../src/illustration/bitmap-edit'
 import type { BitmapPlateMark as Plate, PlateNote } from '../../src/illustration/bitmap-types'
@@ -165,6 +166,30 @@ export function NotePlanner({ a, p }: { a: Art; p: Planner }) {
             />
           </label>
           <div className="art-pills">
+            {a.style === 'territory' && (
+              <>
+                <button
+                  onClick={() =>
+                    p.type(
+                      '가장 넓은 두 육지 영역의 안쪽에 옅은 쪽은 (가), 진한 쪽은 (나)로 표시해 줘. 지시선을 쓰지 말고 해안과 경계선을 피해서 배치해 줘.',
+                    )
+                  }
+                >
+                  영역 (가)·(나)
+                </button>
+                {isHyperwar(a.prompt) && (
+                  <button
+                    onClick={() =>
+                      p.type(
+                        '가상 지도야. 북서쪽 옅은 영역에는 핀란드 제국, 중앙의 진한 영역에는 한국 제국을 지시선 없이 표시해 줘.',
+                      )
+                    }
+                  >
+                    두 제국 이름
+                  </button>
+                )}
+              </>
+            )}
             {presets.map(([title, task]) => (
               <button key={title} onClick={() => p.type(task)}>
                 {title}
