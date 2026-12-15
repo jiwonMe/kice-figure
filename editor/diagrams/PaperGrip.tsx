@@ -41,6 +41,7 @@ export function PaperGrip({ shape: s, z }: { shape: PaperGripShape; z: number })
     inset: 'M-6 -5V5M6 -5V5M-4 0H4M-2 -2L-4 0L-2 2M2 -2L4 0L2 2',
     space: 'M-6 -4V4M6 -4V4M-3 0H3M-1 -2L-3 0L-1 2M1 -2L3 0L1 2',
     stack: 'M-6 -3L0 -6L6 -3L0 0Z M-6 0L0 3L6 0M-6 3L0 6L6 3',
+    roller: 'M-6 -2H6V2H-6Z M-2 -4L0 -6L2 -4 M-2 4L0 6L2 4',
     board: 'M-5 5V-5H5M-1 5V-1H5M-5 -5L-1 -1',
     fold: 'M6 -6H-5V5ZM-4 -5L1 0',
     title: 'M-5 -3V-5H5V-3M0 -5V5M-2 5H2',

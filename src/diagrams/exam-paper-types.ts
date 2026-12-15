@@ -11,6 +11,11 @@ export interface ExamPaperMark {
   width: number;
   height: number;
   binding?: Binding;
+  /** Classroom displays use the same adjustable frame and printable face as a board. */
+  boardStyle?: "frame" | "monitor" | "screen" | "whiteboard";
+  screenPull?: "loop" | "bar" | "ring";
+  /** Diameter of the upper roller, in page units. */
+  roller?: number;
   edge?: PaperEdge;
   /** Fraction along the edge, measured from the left or the top. */
   at?: number;

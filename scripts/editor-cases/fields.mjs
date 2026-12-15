@@ -77,6 +77,22 @@ export default {
     await button("테두리에 쓰기").click();
     await wait();
     assert.equal((await get()).header, undefined);
+    await button("게시판 자료지").click();
+    await button("롤스크린").click();
+    await wait();
+    assert.equal((await get()).boardStyle, "screen");
+    await drag(h("스크린 봉 두께"), 0, 9);
+    assert((await get()).roller > 13.5);
+    await shot("classroom-screen");
+    await button("전자칠판").click();
+    await wait();
+    assert.equal((await get()).roller, undefined);
+    assert.equal((await get()).boardStyle, "monitor");
+    await drag(h("게시판 테두리"), 12, 6);
+    assert((await get()).size > 12);
+    await button("화이트보드").click();
+    await wait();
+    assert.equal((await get()).boardStyle, "whiteboard");
   },
   async dialogueMap({page,json,wait,shot}) {
     await page.goto("http://figure.test/?figure=2024-SEP-hangukji-Q10-F01");

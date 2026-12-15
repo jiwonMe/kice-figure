@@ -10,6 +10,7 @@ import {
 } from "../../src/index.js";
 import {examPaper} from "../../src/diagrams/exam-paper.js";
 import {
+  classroomBoard,
   makeExamPaper,
   moveBinding,
   paperBinding,
@@ -142,4 +143,43 @@ test("wrapping a selection keeps nested coordinates, sibling order, visibility, 
   const inserted = insertPaper(source, paper, hidden);
   assert.deepEqual(inserted.hidden, new Set(["1.1"]));
   assert.equal(inserted.doc.marks?.[0].type, "examPaper");
+});
+test("classroom frames reserve their roller and tray with editable headers inside the writing surface", async () => {
+  for (const style of ["monitor", "whiteboard", "screen", "frame"] as const) {
+    const board = classroomBoard(paper, style);
+    assert.equal(board.binding, "board");
+    assert.equal(board.pages, 1);
+    for (const pull of ["loop", "bar", "ring"] as const) {
+      for (const [width, height] of [
+        [660, 320],
+        [39, 25],
+      ]) {
+        const panel = {
+          ...board,
+          screenPull: pull,
+          roller: 12,
+          width,
+          height,
+          x: 0,
+          y: 0,
+          title: "자료",
+          header: {},
+          ruling: "grid" as const,
+        };
+        const {board: face, header} = paperLayout(panel);
+        assert.ok(face && header);
+        assert.ok(header.left >= face.inset && header.right <= width - face.inset);
+        assert.ok(header.top >= face.top && header.bottom <= height - face.bottom + 1e-6);
+        const svg = await renderSVG(compileFigure(assertFigureSchema(doc([panel]))));
+        assert.doesNotMatch(svg, /NaN|Infinity|<image\b|base64/);
+        if (style === "screen") assert.match(svg, /linearGradient/);
+        for (const next of [paperBinding(panel, "clip"), removeExamPaperPart(panel, "binding")]) {
+          assert.equal(next.boardStyle, undefined);
+          assert.equal(next.screenPull, undefined);
+          assert.equal(next.roller, undefined);
+        }
+      }
+    }
+  }
+  assert.throws(() => assertFigureSchema(doc([{...paper, roller: 0}])));
 });

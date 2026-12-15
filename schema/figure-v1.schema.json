@@ -32548,6 +32548,25 @@
             "board"
           ]
         },
+        "boardStyle": {
+          "enum": [
+            "frame",
+            "monitor",
+            "screen",
+            "whiteboard"
+          ]
+        },
+        "screenPull": {
+          "enum": [
+            "loop",
+            "bar",
+            "ring"
+          ]
+        },
+        "roller": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
         "edge": {
           "enum": [
             "top",

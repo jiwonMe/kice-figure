@@ -21,7 +21,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
   newsClip: [18,1,lengths("paddingX paddingY bandPadding bodyGap blankWidth waveDepth waveLength headlineSize headlineLeading mastheadSize ruleWidth")],
   examDialogue: [18,1,lengths("turnGap indent firstIndent paddingX paddingY blankWidth blankGap")],
   examPresenter: [18,undefined,lengths("")],
-  examPaper: [20,1,lengths("pitch margin offset size ringInset")],
+  examPaper: [20,1,lengths("pitch margin offset size ringInset roller")],
   sectionSolid: [22, 1.4, lengths("xScale yScale zScale")],
   probabilityKit: [18, 1.15, lengths("size gapX gapY skew depthX depthY offsetX offsetY labelX labelY labelSize indexSize arrowLength arrowGap captionGap tokenStroke shadow")],
   examCard: [18, 1, lengths("paddingX paddingRight paddingY badgeRadius badgeX badgeY blankWidth tailWidth titleSize titleGap leaderHalo")],

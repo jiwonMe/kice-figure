@@ -15,6 +15,7 @@ type Part =
   | 'space'
   | 'stack'
   | 'board'
+  | 'roller'
   | 'title'
   | 'rules'
   | 'header'
@@ -53,7 +54,16 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
       drag,
       focus,
       handlesAlt: ['header', 'title', 'inset', 'space'].includes(part),
-      visual: { kind: 'paperGrip', part, tip, value, angle: tilt, w, h, title: !!m.title && !q.header },
+      visual: {
+        kind: 'paperGrip',
+        part,
+        tip,
+        value,
+        angle: tilt,
+        w,
+        h,
+        title: !!m.title && !q.header && !q.heading,
+      },
     })
   }
   add(
@@ -176,17 +186,31 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
       'binding',
       angle - 45,
     )
-  } else if (q.binding === 'board') {
+  } else if (q.board) {
+    const { style, top, inset, roller } = q.board
+    const slope = style === 'screen' ? 3 : style === 'monitor' ? 2.07 : style === 'whiteboard' ? 2 : 1
     add(
       'board',
-      { x: size, y: size },
+      style === 'frame' ? { x: size, y: size } : { x: inset, y: top },
       '게시판 테두리',
       'nwse-resize',
       '안쪽으로 끌어 테두리 두께 조절',
       pixels(size),
-      (dx, dy) => [[[...base, 'size'], round(limit(size + (dx + dy) * 0.5, 1, 480))]],
+      (dx, dy) => [[[...base, 'size'], round(limit(size + (slope * dx + dy) / (slope * slope + 1), 1, 480))]],
       'binding',
     )
+    if (style === 'screen') {
+      add(
+        'roller',
+        { x: w * 0.75, y: roller },
+        '스크린 봉 두께',
+        'ns-resize',
+        '위아래로 끌어 봉과 손잡이 크기 조절',
+        pixels(roller),
+        (_, dy) => [[[...base, 'roller'], round(limit(roller + dy, 1, Math.min(w * 0.13, h * 0.15)))]],
+        'binding',
+      )
+    }
   }
   if (q.pages > 1)
     add(
@@ -232,7 +256,7 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
   if (m.title)
     add(
       'title',
-      { x: q.titleX, y: q.header ? -15 : -q.fs * 0.6 - 6 },
+      { x: q.titleX, y: q.header || q.heading ? -15 : -q.fs * 0.6 - 6 },
       '자료지 제목 위치',
       'ew-resize',
       '제목 위치 조절 · Shift ¼씩 · Alt 가운데',

@@ -9,7 +9,7 @@ import {
   Rows3,
   RotateCcw,
 } from 'lucide-react'
-import { paperBinding, removeExamPaperPart } from '../../src/diagrams/exam-paper-edit'
+import { classroomBoard, paperBinding, removeExamPaperPart } from '../../src/diagrams/exam-paper-edit'
 import { paperLayout } from '../../src/diagrams/exam-paper-geometry'
 import type { Binding, ExamPaperMark } from '../../src/diagrams/exam-paper-types'
 import { controls, type ScienceProps } from '../properties/ScienceFields'
@@ -51,7 +51,7 @@ export function ExamPaperControls(props: ScienceProps<ExamPaperMark>) {
           aria-pressed={!!m.title && !m.header}
           onClick={() => change({ ...m, title: m.title || '〈자료〉', header: undefined })}
         >
-          테두리에 쓰기
+          {board && q.board?.style !== 'frame' ? '화면 안에 쓰기' : '테두리에 쓰기'}
         </button>
         <button
           aria-pressed={!!m.title && !!m.header}
@@ -88,7 +88,8 @@ export function ExamPaperControls(props: ScienceProps<ExamPaperMark>) {
             {faces.slice(start, start + 3).map(([v, label, Icon]) => (
               <button
                 key={v}
-                data-ui-hint="" aria-description={label}
+                data-ui-hint=""
+                aria-description={label}
                 aria-label={label + ' 자료지'}
                 aria-pressed={q.binding === v}
                 onClick={() => choosePaper(v)}
@@ -108,6 +109,35 @@ export function ExamPaperControls(props: ScienceProps<ExamPaperMark>) {
       </Section>
       {q.binding !== 'plain' && (
         <Section name={board ? '게시판 테두리' : fold ? '모서리' : clip ? '종이 클립' : '제본'}>
+          {board && (
+            <>
+              {(
+                [
+                  ['frame', '게시판', 'monitor', '전자칠판'],
+                  ['screen', '롤스크린', 'whiteboard', '화이트보드'],
+                ] as const
+              ).map(([first, a, second, b]) => (
+                <div className="science-row" key={first}>
+                  <button aria-pressed={q.board?.style === first} onClick={() => change(classroomBoard(m, first))}>
+                    {a}
+                  </button>
+                  <button
+                    aria-pressed={q.board?.style === second}
+                    onClick={() => change(classroomBoard(m, second))}
+                  >
+                    {b}
+                  </button>
+                </div>
+              ))}
+              {q.board?.style === 'screen' && (
+                <>
+                  {choose(['screenPull'], '아래 손잡이', { bar: '막대', loop: '사각 고리', ring: '원형 고리' })}
+                  {num(['roller'], '봉 두께', q.board.roller, 1, Math.min(q.w * 0.13, q.h * 0.15), 0.5)}
+                  <p className="science-help">윗봉의 손잡이를 위아래로 끌면 봉과 고리 크기가 함께 바뀝니다.</p>
+                </>
+              )}
+            </>
+          )}
           {!board &&
             choose(
               ['edge'],
@@ -119,7 +149,7 @@ export function ExamPaperControls(props: ScienceProps<ExamPaperMark>) {
           {clip && num(['at'], '클립 위치', 0.07, 0, 1, 0.01)}
           {num(
             ['size'],
-            board ? '액자 두께' : clip ? '클립 길이' : fold ? '접은 크기' : '고리 크기',
+            board ? '테두리 두께' : clip ? '클립 길이' : fold ? '접은 크기' : '고리 크기',
             q.size,
             1,
             480,

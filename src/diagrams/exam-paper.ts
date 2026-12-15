@@ -1,5 +1,6 @@
 import {DiagramPainter} from "../graphics/diagram.js";
 import {printLabelWidth} from "../print/typography.js";
+import {drawBoard} from "./exam-paper-board.js";
 import {paperLayout, type PaperGeometry} from "./exam-paper-geometry.js";
 import type {ExamPaperMark} from "./exam-paper-types.js";
 
@@ -77,7 +78,8 @@ function face(p: DiagramPainter, m: ExamPaperMark, q: PaperGeometry) {
     const {x, y, dx, dy} = q.fold;
     p.path("M" + (x + dx) + "," + y + "H" + (w - x) + "V" + (h - y) + "H" + x + "V" + (y + dy) + "Z", sw, fill, ink);
     p.path("M" + (x + dx) + "," + y + "v" + dy + "h" + -dx + "Z", sw, m.pageFill ?? "#d6d6d6", ink);
-  } else if (binding === "board") {
+  } else if (q.board && q.board.style !== "frame") drawBoard(p, m, q.board, size);
+  else if (binding === "board") {
     p.rect(0, 0, w, h, 0, "#d6d6d6");
     p.path("M0,0H" + w + "L" + (w - size) + "," + size + "H" + size + "Z", 0, "#c8c8c8");
     p.path("M0," + h + "H" + w + "L" + (w - size) + "," + (h - size) + "H" + size + "Z", 0, "#bcbcbc");
@@ -94,10 +96,15 @@ function rulings(p: DiagramPainter, m: ExamPaperMark, q: PaperGeometry) {
   const clear = binding === "fold" ? size : 0;
   const reserve = (side: string) =>
     Math.max(pad, side === edge && (q.bindingRow || binding === "clip") ? size : 0, clear);
-  const l = reserve("left"),
-    r = w - reserve("right"),
-    t = Math.max(reserve("top"), q.header ? q.header.bottom + pad : 0),
-    b = h - reserve("bottom");
+  const ext = q.board?.style !== "frame" ? q.board : undefined;
+  const l = Math.max(reserve("left"), (ext?.inset ?? 0) + margin),
+    r = w - Math.max(reserve("right"), (ext?.inset ?? 0) + margin),
+    t = Math.max(
+      reserve("top"),
+      (ext?.top ?? 0) + margin,
+      q.header ? q.header.bottom + pad : q.heading ? q.heading.top + q.heading.height + pad : 0,
+    ),
+    b = h - Math.max(reserve("bottom"), (ext?.bottom ?? 0) + margin);
   if (l >= r || t >= b) return;
   const sw = 0.52 * (m.strokeWidth ?? 1),
     color = m.ruleColor ?? "#c8c8c8";
@@ -153,7 +160,14 @@ export function examPaper(m: ExamPaperMark) {
     p.text(x, (top + bottom) / 2, m.title, {fontSize: size, fill: ink}, m, "title");
   }
   hardware(p, q, true, ink);
-  if (m.title && !q.header) {
+  if (m.title && q.heading) {
+    const {top, height, left, right} = q.heading;
+    const line = (right - left) * 0.94;
+    const width = Math.max(1, printLabelWidth(m.title, fs));
+    const size = Math.min(fs, 0.88 * height, (fs * line) / width);
+    const x = left + limitCenter(titleX - left, (width * size) / fs, right - left);
+    p.text(x, top + height * 0.5, m.title, {fontSize: size, fill: ink}, m, "title");
+  } else if (m.title && !q.header) {
     const gap = Math.min(w, Math.max(fs * 0.6, printLabelWidth(m.title, fs) + fs * 0.52));
     const x = limitCenter(titleX, gap, w);
     p.rect(x - gap / 2, -p.strokeWidth, gap, p.strokeWidth * 2, 0, m.fill ?? "#ffffff");
