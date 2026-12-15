@@ -113,7 +113,7 @@
   white-space: nowrap;
   min-width: 0;
 }
-.el-right input[type='number'] {
+.el-right .number-entry {
   max-width: 90px;
   width: 100%;
   min-width: 50px;
@@ -216,7 +216,7 @@
   .el-right .el-row {
     flex-wrap: wrap;
   }
-  .el-right input[type='number'] {
+  .el-right .number-entry {
     max-width: 71px;
   }
 }

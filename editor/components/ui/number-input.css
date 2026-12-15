@@ -1,0 +1,24 @@
+input.number-entry[role='spinbutton'] {
+  appearance: none;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  user-select: text;
+  cursor: text;
+  background-color: #383838;
+  border-radius: 6px;
+  color: #efefef;
+  outline: none;
+}
+input.number-entry[role='spinbutton']:enabled:hover {
+  box-shadow: inset 0 0 0 1px #545454;
+}
+input.number-entry[role='spinbutton']:focus {
+  box-shadow: inset 0 0 0 1.5px var(--blue, #0d99ff);
+}
+input.number-entry[role='spinbutton']:not(:disabled)[aria-invalid='true'] {
+  box-shadow: inset 0 0 0 1.5px #ff7066;
+}
+input.number-entry[role='spinbutton']:disabled {
+  color: #aaa;
+  cursor: default;
+}

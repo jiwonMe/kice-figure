@@ -1,3 +1,4 @@
+import { NumberInput } from '@/components/ui/number-input'
 import { PaintButton } from '../properties/PaintPicker'
 import { useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
@@ -185,7 +186,7 @@ export function TableCanvas(props: Props) {
       const result = cellGrid(value)
       update([[markPath(id), value]], key && id + ':cell:' + key)
       if (after) after(result)
-      if (!document.activeElement?.closest('.cell-answer-grip, .paint-picker')) focus()
+      if (!document.activeElement?.closest('.cell-answer-grip, .paint-picker, .number-entry')) focus()
     } catch (error) {
       warn(error instanceof Error ? error.message : '표를 수정할 수 없습니다.')
     }
@@ -597,25 +598,13 @@ export function TableCanvas(props: Props) {
                   </button>
                 ))
               )}
-              <input
-                type="number"
-                aria-label="셀 글자 크기"
-                key={active.id + '-' + size}
-                defaultValue={size}
+              <NumberInput
+                name="셀 글자 크기"
+                key={active.id}
+                value={size}
                 min={1}
                 max={512}
-                onBlur={(e) => {
-                  const n = e.target.valueAsNumber
-                  if (n > 0 && n <= 512 && n !== size) paint({ fontSize: n })
-                  else e.target.value = String(size)
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') e.currentTarget.blur()
-                  if (e.key === 'Escape') {
-                    e.currentTarget.value = String(size)
-                    e.currentTarget.blur()
-                  }
-                }}
+                commit={(fontSize) => paint({ fontSize })}
               />
               <button
                 aria-label="대각선 머리글"

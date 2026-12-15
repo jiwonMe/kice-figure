@@ -1,3 +1,4 @@
+import { NumberInput } from '@/components/ui/number-input'
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Check, ClipboardPaste, Copy, Mountain, Waves, ChartSpline, X } from 'lucide-react'
 import { describeProfile, readElevation, sampleElevation } from '../../../src/charts/elevation/data'
@@ -92,6 +93,9 @@ export function ElevationDialog<T extends ProofLayout>({
     <Dialog open onOpenChange={(v) => !v && close()}>
       <DialogContent
         className="elevation-dialog"
+        onEscapeKeyDown={(e) => {
+          if (e.target instanceof Element && e.target.matches('.number-entry:focus')) e.preventDefault()
+        }}
         showCloseButton={false}
         onPointerDownOutside={(e) => e.preventDefault()}
       >
@@ -182,13 +186,12 @@ export function ElevationDialog<T extends ProofLayout>({
             <div className="el-row">
               <label>
                 전체 거리{' '}
-                <input
-                  type="number"
+                <NumberInput
+                  name="전체 거리"
                   value={single ? km : (summary?.distance ?? '')}
                   min={0}
-                  step="any"
                   disabled={!single}
-                  onChange={(e) => span(e.target.value)}
+                  preview={span}
                 />{' '}
                 km
               </label>

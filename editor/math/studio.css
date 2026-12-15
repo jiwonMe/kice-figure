@@ -621,12 +621,10 @@
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
-.km-field input[type='number'] {
-  appearance: textfield;
+.km-field .number-entry[role='spinbutton'] {
   text-align: right;
-}
-.km-field input::-webkit-inner-spin-button {
-  appearance: none;
+  padding: 2px 4px;
+  height: 24px;
 }
 .km-field input:disabled {
   color: #a4a4a4;

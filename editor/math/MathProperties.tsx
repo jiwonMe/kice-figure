@@ -1,3 +1,4 @@
+import { NumberInput } from '@/components/ui/number-input'
 import { CheckBox } from '@/components/ui/check'
 import { SearchSelect } from '@/components/ui/search-select'
 import { PointSlot } from './PointInspector'
@@ -66,51 +67,43 @@ export function MathField({
   hint?: string
 }) {
   const ref = useRef<HTMLInputElement>(null)
-  const number = typeof value === 'number'
   useEffect(() => {
     if (ref.current) ref.current.value = String(value)
   }, [value])
-  function submit(input: HTMLInputElement) {
-    let v = input.value.trim()
-    if (number && (!v || !Number.isFinite(+v) || !input.validity.valid)) {
-      input.value = String(value)
-      return
-    }
-    if (number) v = String(tidy(+v))
-    if (v !== String(value)) save(v)
-  }
   return (
     <label className="km-field">
       <span>{name}</span>
-      <input
-        ref={ref}
-        aria-label={name}
-        type={number ? 'number' : 'text'}
-        min={min}
-        max={max}
-        step={number ? 'any' : undefined}
-        title={hint}
-        placeholder={hint}
-        defaultValue={value}
-        onBlur={(e) => submit(e.currentTarget)}
-        onKeyDown={(e) => {
-          if (e.nativeEvent.isComposing) return
-          const el = e.currentTarget
-          if (e.key === 'Enter') {
-            e.preventDefault()
-            el.blur()
-          } else if (e.key === 'Escape') {
-            el.value = String(value)
-            el.blur()
-            e.stopPropagation()
-          } else if (number && ['ArrowUp', 'ArrowDown'].includes(e.key)) {
-            e.preventDefault()
-            const n = (+el.value || 0) + step * (e.shiftKey ? 10 : 1) * (e.key === 'ArrowDown' ? -1 : 1)
-            el.value = String(tidy(Math.max(min ?? -Infinity, Math.min(max ?? Infinity, n))))
-            submit(el)
-          }
-        }}
-      />
+      {typeof value === 'number' ? (
+        <NumberInput
+          name={name}
+          {...{ min, max, step, hint, value }}
+          placeholder={hint}
+          commit={(n) => save(String(tidy(n)))}
+        />
+      ) : (
+        <input
+          ref={ref}
+          aria-label={name}
+          title={hint}
+          placeholder={hint}
+          defaultValue={value}
+          onBlur={(e) => {
+            const next = e.currentTarget.value.trim()
+            if (next !== value) save(next)
+          }}
+          onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing) return
+            if (e.key === 'Enter') {
+              e.preventDefault()
+              e.currentTarget.blur()
+            } else if (e.key === 'Escape') {
+              e.currentTarget.value = value
+              e.currentTarget.blur()
+              e.stopPropagation()
+            }
+          }}
+        />
+      )}
     </label>
   )
 }
@@ -155,7 +148,7 @@ export function FunctionForm({ draft: d, close, q }: { draft: MathDraft; close: 
         <input
           aria-label="함수식"
           autoFocus={!q}
-          required
+          aria-required
           placeholder="x^2 - 2"
           value={expr}
           onChange={(e) => write(e.target.value)}

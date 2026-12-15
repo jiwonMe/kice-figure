@@ -3444,6 +3444,24 @@ export default {
     assert.ok(m.scaleBar.km > 0);
     assert.equal(m.classes.colors.length, 4);
     assert.ok(m.regions.every((r) => !r.fill));
+    const level = page.getByRole("combobox", {name:"행정구역 단위", exact:true});
+    await selectChoice(level, "province");
+    const confirm = page.getByRole("dialog", {name:"시도 단위로 변경할까요?"});
+    await confirm.waitFor();
+    assert.equal(await confirm.getByRole("listitem").count(), 4);
+    await wait(200);
+    await shot("map-change-level");
+    await page.keyboard.press("Escape");
+    await confirm.waitFor({state:"hidden"});
+    assert.deepEqual((await get()).regions, m.regions);
+    assert.equal((await get()).level, "city");
+    await selectChoice(level, "province");
+    await button(confirm, "설정 제외하고 변경").click();
+    await wait(300);
+    assert.equal((await get()).level, "province");
+    await page.keyboard.press("Control+z");
+    await wait(300);
+    assert.deepEqual((await get()).regions, m.regions);
   },
   async mapKorea({page, shot, get, wait, drag}) {
     await startMap(page);

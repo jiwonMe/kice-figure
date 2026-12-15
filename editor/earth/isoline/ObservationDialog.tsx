@@ -1,3 +1,4 @@
+import { NumberInput } from '@/components/ui/number-input'
 import { CheckBox } from '@/components/ui/check'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useMemo, useRef, useState } from 'react'
@@ -142,14 +143,14 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
   const num = (key: 'step' | 'start' | 'majorEvery', title: string, min?: number) => (
     <label>
       {title}
-      <input
-        type="number"
-        inputMode="decimal"
+      <NumberInput
+        name={title}
         min={min}
-        placeholder={key === 'start' ? '자동' : ''}
-        step={key === 'majorEvery' ? 1 : 'any'}
+        placeholder={key === 'start' ? '자동' : undefined}
+        optional={key === 'start'}
+        integer={key === 'majorEvery'}
         value={sheet[key]}
-        onChange={(e) => patch({ [key]: e.target.value })}
+        preview={(v) => patch({ [key]: v })}
       />
     </label>
   )
@@ -172,6 +173,9 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
     >
       <DialogContent
         className="ob-dialog"
+        onEscapeKeyDown={(e) => {
+          if (e.target instanceof Element && e.target.matches('.number-entry:focus')) e.preventDefault()
+        }}
         onPointerDown={(e) => e.stopPropagation()}
         onKeyDownCapture={(e) => {
           if (e.nativeEvent.isComposing || e.key !== 'Enter' || (!e.ctrlKey && !e.metaKey)) return
@@ -308,17 +312,11 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
                   </SearchSelect>
                 </label>
                 <label>
-                  <CheckBox
-                    checked={sheet.smooth}
-                    onCheckedChange={(checked) => patch({ smooth: checked })}
-                  />
+                  <CheckBox checked={sheet.smooth} onCheckedChange={(checked) => patch({ smooth: checked })} />
                   부드러운 선
                 </label>
                 <label title="안으로 갈수록 값이 낮아지는 고리에 짧은 내리막 선을 추가합니다">
-                  <CheckBox
-                    checked={sheet.hollows}
-                    onCheckedChange={(checked) => patch({ hollows: checked })}
-                  />
+                  <CheckBox checked={sheet.hollows} onCheckedChange={(checked) => patch({ hollows: checked })} />
                   함몰지 표시
                 </label>
               </div>

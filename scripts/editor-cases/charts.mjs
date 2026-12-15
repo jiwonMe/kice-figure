@@ -1162,6 +1162,14 @@ export default {
     await cell("A2").click();
     await cell("C2").click({modifiers: ["Control"]});
     assert.equal(await count(), 2);
+    const size = page.getByRole("spinbutton", {name:"셀 글자 크기", exact:true});
+    await size.fill("7 + 7");
+    await size.press("Enter");
+    await wait();
+    assert.equal(await size.inputValue(), "14");
+    await size.fill("9999");
+    await size.press("Escape");
+    assert.equal(await size.inputValue(), "14");
     await button("셀 배경색").click();
     const hex = page.locator(".paint-picker").getByLabel("색상 코드");
     await hex.fill("84c");
@@ -1182,7 +1190,8 @@ export default {
     await menu("셀 병합").click();
     await wait(200);
     const m = await get();
-    assert.deepEqual(m.rows[1].cells[0], {text: "", fill: "#e6e6e6", rowSpan: 2, colSpan: 2});
+    assert.deepEqual(m.rows[1].cells[0], {text: "", fill: "#e6e6e6", fontSize: 14, rowSpan: 2, colSpan: 2});
+    assert.equal(m.rows[1].cells[1].fontSize, 14);
     assert.equal(m.rows[1].cells[1].fill, "#e6e6e6");
     assert.equal(m.rows[2].cells.length, 1);
     await button("병합 해제").click();

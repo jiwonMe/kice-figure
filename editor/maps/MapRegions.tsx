@@ -1,3 +1,5 @@
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { Numeric } from '../properties/PropertyControls'
 import { SearchSelect } from '@/components/ui/search-select'
 import { changeLevel, changeScope, showPeninsula, koreaGroups, areaName } from '../../src/maps/korea-edit'
 import { useState } from 'react'
@@ -23,27 +25,24 @@ import { binLabel, regionFill, type MapClasses, type MapRegion } from '../../src
 const selectClass = 'h-8 rounded bg-secondary px-2 w-full'
 type Props = { map: KoreaMapMark | WorldMapMark; base: Path; update: Update }
 
-// Commit complete numbers only. Intermediate strings such as '-' and '0.' are valid drafts.
-function NumberField({ label, value, change }: { label: string; value: number; change: (n: number) => void }) {
+const levelName = { province: '시도', city: '시군 · 광역시 통합', district: '시군구' }
+
+function NumberField({
+  label,
+  value,
+  change,
+}: {
+  label: string
+  value: number
+  change: (n: number, key?: string) => void
+}) {
   return (
-    <label className="flex items-center justify-between gap-2">
-      {label}
-      <Input
-        type="number"
-        className="h-8 w-28"
-        step="any"
-        defaultValue={value}
-        key={value}
-        onBlur={(e) => {
-          const n = e.target.valueAsNumber
-          if (Number.isFinite(n) && n !== value) change(n)
-          e.target.value = String(value)
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') e.currentTarget.blur()
-        }}
-      />
-    </label>
+    <Numeric
+      name={label}
+      value={value}
+      bounds={[Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, 0.1]}
+      change={change}
+    />
   )
 }
 export function MapLaunch({ map, base, update }: Props) {
@@ -100,6 +99,8 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
         : '국가 추가'
   const classes = map.classes
   const [selected, select] = useState('')
+  const [level, requestLevel] = useState<KoreaMapMark['level']>()
+  const pending = korea && level ? changeLevel(map, level) : undefined
   const visible = rows.filter((r) => regions.some((a) => a.id === r.id))
   const current = visible.find((r) => r.id === selected) ?? visible[0]
   const title = (id: string) => {
@@ -131,22 +132,57 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
             value={map.level}
             onValueChange={(next) => {
               const result = changeLevel(map, next as KoreaMapMark['level'])
-              if (
-                result.conflicts.length &&
-                !window.confirm(
-                  '단위가 달라 값이나 기호를 그대로 옮길 수 없는 지역이 ' +
-                    result.conflicts.length +
-                    '곳 있습니다. 해당 설정을 제외하고 변경할까요?',
-                )
-              )
-                return
-              update([[base, result.map]])
+              if (result.conflicts.length) requestLevel(result.map.level)
+              else update([[base, result.map]])
             }}
           >
-            <option value="province">시도</option>
-            <option value="city">시군 · 광역시 통합</option>
-            <option value="district">시군구</option>
+            {Object.entries(levelName).map(([key, name]) => (
+              <option key={key} value={key}>
+                {name}
+              </option>
+            ))}
           </SearchSelect>
+          {pending && level && (
+            <Dialog
+              open
+              onOpenChange={(open) => {
+                if (!open) requestLevel(undefined)
+              }}
+            >
+              <DialogContent className="max-h-[86dvh] gap-4 overflow-auto rounded-xl border-white/10 bg-[#2c2c2c] p-5 text-xs text-[#f5f5f5] sm:max-w-md">
+                <DialogTitle className="text-sm">{levelName[level]} 단위로 변경할까요?</DialogTitle>
+                <DialogDescription className="text-xs leading-relaxed text-[#c7c7c7]">
+                  다음 {pending.conflicts.length}곳은 현재 값이나 기호를 그대로 옮길 수 없습니다. 변경하면 옮길 수
+                  없는 설정만 제외됩니다.
+                </DialogDescription>
+                <ul
+                  className="grid max-h-[38dvh] gap-1 overflow-y-auto rounded-md bg-[#212121] p-2.5"
+                  aria-label="영향을 받는 지역"
+                >
+                  {pending.conflicts.map((id) => (
+                    <li key={id} className="px-1 py-0.5">
+                      {title(id)}
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex justify-end gap-2">
+                  <Button size="sm" variant="secondary" onClick={() => requestLevel(undefined)}>
+                    취소
+                  </Button>
+                  <Button
+                    size="sm"
+                    className="bg-[#0c8ce9] text-white hover:bg-[#0d99ff]"
+                    onClick={() => {
+                      requestLevel(undefined)
+                      update([[base, pending.map]])
+                    }}
+                  >
+                    설정 제외하고 변경
+                  </Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+          )}
           <SearchSelect
             className={selectClass}
             aria-label="시도 범위"
@@ -240,7 +276,7 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
             <NumberField
               label="자료 값"
               value={current.value ?? 0}
-              change={(value) => put({ ...current, value })}
+              change={(value, key) => put({ ...current, value }, key)}
             />
           ) : (
             <PaintField
@@ -305,7 +341,7 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
                 <NumberField
                   label={`경계값 ${i}`}
                   value={classes.breaks[i - 1]}
-                  change={(v) => setClasses({ ...classes, breaks: classes.breaks.with(i - 1, v) })}
+                  change={(v, key) => setClasses({ ...classes, breaks: classes.breaks.with(i - 1, v) }, key)}
                 />
               )}
               <PaintField
