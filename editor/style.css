@@ -339,40 +339,6 @@ aside {
   padding: 8px 18px;
   color: var(--sub);
 }
-.right.dialkit-root {
-  font-family: var(--font);
-  --dial-surface: #383838;
-  --dial-surface-hover: #414145;
-  --dial-surface-active: #404045;
-  --dial-row-height: 28px;
-  --dial-radius: 6px;
-  --dial-text-label: #d4d4d4;
-  --dial-border-hover: #334e69;
-  --dial-text-primary: white;
-  --dial-glass-bg: var(--panel);
-}
-.right :is(.dialkit-slider-label, .dialkit-color-label, .science-select, .dialkit-text-label) {
-  font: 450 12px var(--font);
-}
-.right :is(.dialkit-color-value, .dialkit-slider-value, .dialkit-slider-input) {
-  font: 500 12px var(--font);
-  font-variant-numeric: tabular-nums;
-  color: #f2f2f4;
-}
-.right .dialkit-slider-handle {
-  background: #b4b4be;
-  width: 2px;
-  height: 15px;
-}
-.right .dialkit-slider-active .dialkit-slider-handle {
-  background: var(--blue);
-}
-.right .dialkit-color-swatch {
-  border: 1px solid #ffffff38;
-}
-.right .dialkit-color-control {
-  padding: 0 10px;
-}
 .right .scroll {
   padding-bottom: 35px;
 }

@@ -1,0 +1,444 @@
+/* Inline DialKit 3 panel. The storage and undo boundary is still the figure.
+   Variables live on the inspector so the floating toolbar stays compact. */
+.right.dialkit-root.dialkit-panel-controls {
+  --surface: #212122;
+  --row-line: rgb(255 255 255 / 6%);
+  --row-inset: 10px;
+  --field-inset: 6px;
+  --dial-row-height: 36px;
+  --dial-radius: 8px;
+  --dial-row-gap: 0px;
+  --dial-surface: rgb(255 255 255 / 5.5%);
+  --dial-surface-hover: rgb(255 255 255 / 9%);
+  --dial-surface-active: rgb(255 255 255 / 12%);
+  --dial-text-label: rgb(255 255 255 / 76%);
+  --dial-text-primary: rgb(255 255 255 / 95%);
+  --dial-text-section: rgb(255 255 255 / 78%);
+  --dial-focus-ring: var(--blue);
+  --dial-glass-bg: var(--surface);
+  --control-gap: 7px;
+  font: 500 12.5px/1.45 var(--font);
+  background: var(--surface);
+  color: var(--text);
+  min-width: 0;
+}
+.right.dialkit-root :is(input, button, textarea) {
+  font-family: var(--font);
+}
+.right.dialkit-root .object {
+  padding-inline: 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--row-line);
+}
+.right.dialkit-root .object > b {
+  font-weight: 600;
+  font-size: 13.5px;
+  flex-shrink: 0;
+  max-width: 54%;
+}
+.right.dialkit-root .object small {
+  opacity: 0.82;
+}
+.right.dialkit-root .props {
+  padding: 9px 12px 4px;
+  border: 0;
+}
+.right.dialkit-root .props > button {
+  justify-content: space-between;
+  height: auto;
+  min-height: 24px;
+  color: var(--dial-text-section);
+  padding: 2px 3px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 540;
+  border-radius: 6px;
+  line-height: 1.4;
+}
+.right.dialkit-root .props > button:hover {
+  color: white;
+  background: var(--dial-surface);
+}
+.right.dialkit-root .props > button svg {
+  height: 14px;
+  width: 14px;
+  color: currentColor;
+  flex-shrink: 0;
+  transition: rotate 0.14s;
+}
+.right.dialkit-root .props > .fields {
+  min-width: 0;
+  margin-top: 5px;
+  gap: var(--control-gap);
+}
+.right.dialkit-root .fields > .props {
+  padding: 0;
+  margin-top: 1px;
+  margin-left: 0;
+  border: 0;
+}
+.right.dialkit-root .fields > .props > button {
+  font-size: 12px;
+  color: var(--sub);
+}
+.right.dialkit-root .science-help {
+  font: 440 11.5px/1.55 var(--font);
+  color: #a7a7ac;
+  padding: 1px 4px;
+}
+.right.dialkit-root .science-row {
+  gap: 5px;
+}
+.right.dialkit-root .science-row button {
+  min-height: 29px;
+  font-size: 12px;
+  border-radius: 7px;
+  background: var(--dial-surface);
+}
+.right.dialkit-root .science-row button:enabled:hover {
+  background: var(--dial-surface-active);
+}
+.right.dialkit-root .science-row button[aria-pressed='true'] {
+  background: #dbeaff19;
+  color: white;
+  box-shadow:
+    inset 0 0 0 1px #e5f2ff15,
+    0 1px 3px #0001;
+}
+
+/* A run of ordinary controls forms a single rounded group. Notes, actions,
+   user content and nested sections break the run. Paired axes stay together. */
+.right.dialkit-root
+  :is(.numeric-field, .paint-field, .science-select, .inspector-text, .inspector-toggle, .coordinate-pad) {
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--dial-radius);
+  color: var(--dial-text-label);
+}
+.right.dialkit-root .shared-style {
+  display: grid;
+  gap: var(--control-gap);
+}
+.right.dialkit-root .common-field {
+  margin: 0;
+  padding-inline: var(--row-inset) 6px;
+  background: var(--dial-surface);
+  color: var(--dial-text-label);
+  border-radius: var(--dial-radius);
+  height: var(--dial-row-height);
+}
+.right.dialkit-root .common-field input {
+  background: transparent;
+  color: var(--dial-text-primary);
+  text-align: right;
+}
+.right.dialkit-root :is(.fields, .science-detail, .shared-style) > [data-inspector-field] {
+  &:has(+ [data-inspector-field]) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  & + [data-inspector-field] {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    margin-top: calc(-1 * var(--control-gap));
+    background-image: linear-gradient(var(--row-line), var(--row-line));
+    background-position: top;
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+  }
+}
+.right.dialkit-root .science-detail {
+  --control-gap: 6px;
+}
+.right.dialkit-root :is(.inspector-text, .inspector-toggle) {
+  overflow: hidden;
+}
+.right.dialkit-root
+  :is(
+    .dialkit-slider-label,
+    .dialkit-text-label,
+    .dialkit-labeled-control-label,
+    .science-select,
+    .paint-field > .label,
+    .num-handle > span
+  ) {
+  color: var(--dial-text-label);
+  font: 500 12.5px/18px var(--font);
+}
+.right.dialkit-root .dialkit-labeled-control-label {
+  cursor: pointer;
+}
+.right.dialkit-root
+  :is(
+    .dialkit-slider-value,
+    .dialkit-slider-input,
+    .dialkit-text-input,
+    .numeric-field input,
+    .paint-value input
+  ) {
+  font: 500 12px/18px var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--dial-text-primary);
+  text-align: right;
+  letter-spacing: 0;
+}
+.right.dialkit-root .dialkit-text-input {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.right.dialkit-root .inspector-text:focus-within {
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.right.dialkit-root .dialkit-text-control {
+  border-radius: 0;
+}
+.right.dialkit-root .dialkit-text-input:focus {
+  text-align: left;
+}
+.right.dialkit-root :is(.science-select, .paint-field, .numeric-field) {
+  position: relative;
+  height: var(--dial-row-height);
+  min-height: var(--dial-row-height);
+  box-sizing: border-box;
+  background-color: var(--dial-surface);
+  gap: 6px;
+  font-size: 12.5px;
+}
+.right.dialkit-root :is(.science-select, .paint-field) {
+  padding-inline: var(--row-inset) 6px;
+  cursor: pointer;
+}
+.right.dialkit-root :is(.science-select, .paint-field, .numeric-field):hover {
+  background-color: var(--dial-surface-hover);
+  box-shadow: none;
+}
+.right.dialkit-root :is(.science-select, .paint-field, .numeric-field):is(:focus-within, [data-scrub='true']) {
+  z-index: 1;
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.right.dialkit-root .numeric-field[data-invalid='true'],
+.right.dialkit-root .paint-field:has([data-invalid='true']) {
+  box-shadow: inset 0 0 0 1px #f56d61;
+}
+.right.dialkit-root :is(.science-select, .paint-field) > span:first-child {
+  flex: 0 1 auto;
+  max-width: 56%;
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.right.dialkit-root :is(.search-select, .paint-value) {
+  min-width: 0;
+}
+.right.dialkit-root .science-select .search-select,
+.right.dialkit-root .paint-field .paint-value {
+  flex: 1 1 39%;
+  width: auto;
+  min-width: 0;
+  height: 28px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: #ececef;
+  font: 500 12.5px var(--font);
+  justify-content: end;
+  padding: 0 4px;
+}
+.right.dialkit-root .science-select .search-select [data-select-label] {
+  text-align: right;
+}
+.right.dialkit-root .paint-value {
+  flex-direction: row-reverse;
+}
+.right.dialkit-root .paint-value input {
+  padding-right: 0;
+}
+.right.dialkit-root .paint-chip {
+  width: 32px;
+  height: 18px;
+  border-radius: 5px;
+}
+.right.dialkit-root .numeric-field {
+  gap: 0;
+  isolation: isolate;
+}
+.right.dialkit-root .num-handle {
+  padding-inline: var(--row-inset) 3px;
+}
+.right.dialkit-root .numeric-field input {
+  padding: 0 5px;
+  margin-right: 5px;
+  height: 26px;
+  width: 37%;
+  border-radius: 5px;
+}
+.right.dialkit-root .numeric-field input:focus {
+  background: #ffffff10;
+  width: 50%;
+}
+.right.dialkit-root .numeric-field:not([data-inspector-field]) input {
+  width: auto;
+  flex: 1;
+}
+.number-progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: rgb(255 255 255 / 10.5%);
+  border-radius: inherit;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.numeric-field[data-dial='slider'] {
+  overflow: hidden;
+  isolation: isolate;
+}
+.numeric-field[data-scrub='true'] .number-progress {
+  background-color: rgb(255 255 255 / 19%);
+}
+.right.dialkit-root .numeric-field[data-dial='stepper'] > input {
+  max-width: 61px;
+  text-align: center;
+  background: #ffffff0c;
+  margin-right: 0;
+  padding-inline: 3px;
+}
+.numeric-field > .number-step {
+  display: grid;
+  place-items: center;
+  height: 25px;
+  width: 25px;
+  background: transparent;
+  color: #ddd;
+  border-radius: 5px;
+  flex: none;
+}
+.number-step:last-child {
+  margin-right: 4px;
+}
+.number-step:hover:enabled {
+  background: #ffffff1c;
+}
+.right.dialkit-root .numeric-field[data-dial='angle'] input {
+  padding-right: 0;
+  margin-right: 1px;
+}
+.angle-surface {
+  touch-action: none;
+  user-select: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 100%;
+  cursor: grab;
+}
+.angle-surface .dialkit-angle-knob {
+  display: flex;
+  width: 23px;
+  height: 23px;
+  background: #ffffff10;
+  flex: none;
+  pointer-events: none;
+  transform-origin: center;
+}
+.angle-surface .dialkit-angle-knob::before {
+  height: 7px;
+}
+.angle-surface:hover .dialkit-angle-knob,
+.angle-surface .dialkit-angle-knob[data-dragging] {
+  background-color: #ffffff28;
+}
+.number-deg {
+  color: #ccc;
+  font-size: 12px;
+}
+.coordinate-pad,
+.selection-size > .coordinate-pad {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 60px;
+  gap: 6px;
+  padding: 6px;
+  background-color: #ffffff0d;
+  border-radius: 8px;
+}
+.coordinate-pad .coordinate-values {
+  display: grid;
+  gap: 4px;
+}
+:is(.right.dialkit-root, .frame-size-popover) .coordinate-values .numeric-field {
+  --dial-row-height: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: #ffffff0e;
+}
+.coordinate-pad .coordinate-surface .dialkit-pad-fields {
+  display: none;
+}
+.coordinate-pad .coordinate-surface .dialkit-pad {
+  display: block;
+  height: 60px;
+  padding: 0;
+  background: none;
+}
+.coordinate-pad .coordinate-surface .dialkit-pad-surface {
+  background: #ffffff0e;
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+}
+.coordinate-pad .coordinate-surface .dialkit-pad-plane {
+  inset: 6px;
+}
+.coordinate-pad .coordinate-surface .dialkit-pad-surface:focus-visible {
+  outline: 1px solid var(--blue);
+}
+.coordinate-pad .coordinate-surface .dialkit-pad-point {
+  width: 11px;
+  height: 11px;
+  background: #fafafa;
+  box-shadow:
+    0 0 0 1px #1115,
+    0 3px 6px #0003;
+}
+.right.dialkit-root .selection-size {
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+.right.dialkit-root .selection-size h3 {
+  color: var(--dial-text-section);
+  font-weight: 540;
+  font-size: 13px;
+}
+.selection-size > .size-vector {
+  margin-top: 5px;
+}
+.right.dialkit-root .selection-size .scale-origin button[aria-pressed='true'] {
+  background: none;
+}
+.right.dialkit-root .selection-size .scale-origin button[aria-pressed='true'] i {
+  background: white;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
+@container (max-width:282px) {
+  .right.dialkit-root.dialkit-panel-controls {
+    --row-inset: 8px;
+    --dial-row-height: 34px;
+  }
+  .right.dialkit-root .object small {
+    display: none;
+  }
+  .right.dialkit-root .object > b {
+    max-width: 62%;
+    flex-shrink: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .right.dialkit-root .props > button svg {
+    transition: none;
+  }
+}

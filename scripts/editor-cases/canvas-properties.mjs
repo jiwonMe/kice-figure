@@ -17,6 +17,86 @@ function props(page) {
   return {bar, ctrl, change, numeric};
 }
 export default {
+  async inspectorDials({page, insert, wait, shot, drag, get}) {
+    await insert("문구 회전판");
+    const panel = page.locator(".right");
+    const input = (name) => panel.getByRole("spinbutton", {name, exact: true});
+    const knob = input("원판 각도").locator("..").locator(".angle-surface");
+    await knob.scrollIntoViewIfNeeded();
+    await page.keyboard.down("Shift");
+    await drag(knob, 26, -9);
+    await page.keyboard.up("Shift");
+    assert.equal((await get()).angle, 75);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await get()).angle, -90);
+    const at = await knob.boundingBox();
+    const x = at.x + at.width / 2, y = at.y + at.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 5, y - 20, {steps: 5});
+    await wait();
+    assert.notEqual(Number(await input("원판 각도").inputValue()), -90);
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    await wait();
+    assert.equal((await get()).angle, -90);
+    await input("원판 각도").fill("45 + 15");
+    await input("원판 각도").press("Enter");
+    await wait();
+    assert.equal((await get()).angle, 60);
+    const toggle = panel.getByRole("group", {name: "화살표", exact: true}).locator(".dialkit-labeled-control-label");
+    await toggle.click();
+    await wait();
+    assert.equal((await get()).showPointer, false);
+    await toggle.click();
+    await wait();
+    assert.equal((await get()).showPointer, true);
+    const pad = panel.locator(".coordinate-pad .dialkit-pad-surface");
+    const label = async () => (await get()).slices[0];
+    await pad.scrollIntoViewIfNeeded();
+    const box = await panel.locator(".coordinate-pad").boundingBox();
+    const square = await pad.boundingBox();
+    assert.equal(square.width, square.height);
+    assert(square.y >= box.y && square.y + square.height <= box.y + box.height);
+    assert(square.x + square.width <= box.x + box.width);
+    assert.equal(await panel.locator(".dialkit-pad-fields input:visible").count(), 0);
+    await page.keyboard.down("Shift");
+    await drag(pad, 20, 6);
+    await page.keyboard.up("Shift");
+    assert((await label()).dx > 50);
+    assert.equal((await label()).dy, 0);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await label()).dx ?? 0, 0);
+    await pad.press("Shift+ArrowDown");
+    await wait();
+    assert.equal((await label()).dy, 1);
+    await pad.press("Home");
+    await wait();
+    assert.equal((await label()).dy, 0);
+    await drag(pad, 9, 10);
+    assert((await label()).dy > 0 && (await label()).dx > 0);
+    await shot("inspector-pad");
+  },
+  async inspectorStepper({page, wait, shot}) {
+    await page.getByRole("button", {name: "도형 도구", exact: true}).click();
+    await page.getByRole("menuitem", {name: /다각형/}).click();
+    const panel = page.locator(".right");
+    const sides = panel.getByRole("spinbutton", {name: "꼭짓점 수", exact: true});
+    const button = (direction) => panel.getByRole("button", {name: "꼭짓점 수 " + direction});
+    const count = Number(await sides.inputValue());
+    await button("늘리기").click({modifiers:["Shift"]});
+    assert.equal(Number(await sides.inputValue()), count + 10);
+    await button("줄이기").click();
+    assert.equal(Number(await sides.inputValue()), count + 9);
+    await sides.fill("3");
+    await sides.press("Enter");
+    await wait();
+    assert(await button("줄이기").isDisabled());
+    assert((await sides.boundingBox()).width >= 36);
+    await shot("inspector-stepper");
+  },
   async gripHelp({page, insert, wait, shot}) {
     const help = page.locator(".grip-hint");
     const over = async (target, match) => {

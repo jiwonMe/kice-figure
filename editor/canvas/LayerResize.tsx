@@ -6,6 +6,7 @@ import type { LayerBox } from '../../src/workspace/layer-geometry'
 import { dragResize, resizeOffset, sizeAt, fitInside, type LayerResize } from '../../src/workspace/layer-resize'
 import type { Update } from '../model'
 import { Numeric } from '../properties/PropertyControls'
+import { CoordinatePad } from '../properties/CoordinatePad'
 import { Badge, formatSize, FrameCorner, SelectionFrame, sizeLabel } from './GripPrimitives'
 import type { Handle } from './gizmo'
 import './layer-resize.css'
@@ -268,12 +269,20 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
   ]
   const fixed = plan.uniform,
     box = plan.frame
+  const xMax = plan.page ? plan.page.width - box.w : 0
+  const yMax = plan.page ? plan.page.height - box.h : 0
   const adjust = (key: keyof LayerBox) => (value: number, token?: string) => {
     const to = { ...box, [key]: value }
     if (fixed && key === 'h') to.w = (box.w * value) / box.h
     if (fixed && key === 'w') to.h = (box.h * value) / box.w
     update(plan.apply(key === 'w' || key === 'h' ? sizeAt(box, to.w, to.h, anchor) : to), token)
   }
+  const position = (
+    <>
+      <Numeric name="위치 X" value={box.x} change={adjust('x')} bounds={[-100000, 100000, 0.5]} />
+      <Numeric name="위치 Y" value={box.y} change={adjust('y')} bounds={[-100000, 100000, 0.5]} />
+    </>
+  )
   return (
     <section aria-label={name(plan) + ' 위치와 크기'} className="selection-size">
       <header>
@@ -282,15 +291,27 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
           aria-label="가로세로 비율 고정"
           aria-pressed={fixed}
           disabled={!plan.link}
-          data-ui-hint="" aria-description={!plan.link ? '문자와 도형의 비율을 유지합니다' : '가로세로 비율 고정'}
+          data-ui-hint=""
+          aria-description={!plan.link ? '문자와 도형의 비율을 유지합니다' : '가로세로 비율 고정'}
           onClick={() => plan.link?.(!fixed)}
         >
           {fixed ? <Link2 /> : <Unlink2 />}
         </button>
       </header>
-      <div>
-        <Numeric name="위치 X" value={box.x} change={adjust('x')} bounds={[-100000, 100000, 0.5]} />
-        <Numeric name="위치 Y" value={box.y} change={adjust('y')} bounds={[-100000, 100000, 0.5]} />
+      {xMax > 1 && yMax > 1 ? (
+        <CoordinatePad
+          name="아트보드 안에서 위치 조절"
+          point={box}
+          x={[xMax / 2, 0, xMax, 0.5]}
+          y={[yMax / 2, 0, yMax, 0.5]}
+          change={(p, key) => update(plan.apply({ ...box, ...p }), key)}
+        >
+          {position}
+        </CoordinatePad>
+      ) : (
+        <div>{position}</div>
+      )}
+      <div className="size-vector">
         <Numeric name="너비" value={box.w} change={adjust('w')} bounds={[1, 100000, 0.5]} />
         <Numeric name="높이" value={box.h} change={adjust('h')} bounds={[1, 100000, 0.5]} />
       </div>
@@ -311,7 +332,8 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
         {[0.5, 1.5, 2].map((n) => (
           <button
             key={n}
-            data-ui-hint="" aria-description={names[anchor] + ' 기준으로 ' + n * 100 + '% 크기'}
+            data-ui-hint=""
+            aria-description={names[anchor] + ' 기준으로 ' + n * 100 + '% 크기'}
             onClick={() => update(plan.apply(sizeAt(box, box.w * n, box.h * n, anchor)))}
           >
             {n * 100}%
@@ -320,7 +342,8 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
         {plan.page && (
           <button
             aria-label="아트보드 안에 맞추기"
-            data-ui-hint="" aria-description="여백을 두고 아트보드 가운데에 맞추기"
+            data-ui-hint=""
+            aria-description="여백을 두고 아트보드 가운데에 맞추기"
             onClick={() => update(plan.apply(fitInside(box, plan.page!)))}
           >
             <Maximize />

@@ -3,7 +3,7 @@ import { scaleTool } from '../../src/charts/number-line-edit'
 import { axesTool } from '../../src/charts/plot-compose'
 import { flowTool } from '../../src/diagrams/flow-compose'
 import { PaintField } from '../properties/PaintField'
-import { Numeric, Section } from '../properties/PropertyControls'
+import { Numeric, Section, PropertyPanel } from '../properties/PropertyControls'
 import {
   connectorTool,
   defaults,
@@ -14,7 +14,7 @@ import {
   type DrawingStyle,
 } from './drawing-tools'
 import type { DrawTool } from '../model'
-import { Check, RotateCcw, X } from 'lucide-react'
+import { RotateCcw, X } from 'lucide-react'
 
 export function DrawingInspector({
   tool,
@@ -57,17 +57,17 @@ export function DrawingInspector({
     label: string,
   ) => (
     <button
-      className="draw-switch"
+      className="draw-switch" data-inspector-field=""
       role="checkbox"
       aria-checked={style[field]}
       onClick={() => set({ [field]: !style[field] })}
     >
-      <span>{style[field] && <Check />}</span>
       {label}
+      <span aria-hidden="true" />
     </button>
   )
   return (
-    <aside className="right draw-inspector">
+    <PropertyPanel className="draw-inspector">
       <div className="object">
         <span>
           <Icon />
@@ -343,6 +343,6 @@ export function DrawingInspector({
           </button>
         </Section>
       </div>
-    </aside>
+    </PropertyPanel>
   )
 }

@@ -19,7 +19,7 @@ export function PaintField({
   const cancel = useRef(false)
   const valid = (v: string) => parsePaint(v) ?? (CSS.supports('color', v) && /^[a-zA-Z]+$/.test(v) ? v : undefined)
   return (
-    <div className="paint-field">
+    <div className="paint-field" data-inspector-field="">
       <span>{name}</span>
       <div className="paint-value" data-invalid={(draft !== undefined && !valid(draft)) || undefined}>
         <PaintButton

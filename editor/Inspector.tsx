@@ -158,7 +158,7 @@ import { SelectionSize } from './canvas/LayerResize'
 import type { SelectionTools } from './canvas/useSelection'
 import { isLinked } from '../src/authoring/custom/object'
 import { LinkedProperties } from './properties/linked/LinkedProperties'
-import { Section, Numeric, InspectorText } from './properties/PropertyControls'
+import { Section, Numeric, InspectorText, PropertyPanel } from './properties/PropertyControls'
 import { FieldControls } from './physics/electricity/FieldControls'
 import type { FieldDiagramMark } from '../src/physics/electricity/field-types'
 import { OrbitControls } from './earth/OrbitControls'
@@ -1267,7 +1267,7 @@ export function Inspector({
   const science=scienceKind(m.type)&&!dataTab?m as ScienceMark:undefined
   const showNote=science&&annotationIndex(science,focusPart)>=0
   return (
-    <aside className="right dialkit-root" data-mode="inline">
+    <PropertyPanel>
       <div className="tabs">
         <button className={!dataTab ? 'active' : ''} onClick={() => set(false)}>
           <SlidersHorizontal />
@@ -1347,6 +1347,6 @@ export function Inspector({
           {...{update,dataTab,focusPart,selectPart}}/>}
         {!showNote&&(!sizing || dataTab || chartPanels(m))&&<Controls {...{ doc, id, update, fitPage, dataTab, focusPart, drawWire, selectPart, fitDialogue }} />}
       </div>
-    </aside>
+    </PropertyPanel>
   )
 }

@@ -20,7 +20,7 @@ import { PathMenu } from '../drawing/PathTools'
 import { printPage } from '../../src/workspace/artboard'
 import type { FitPage } from './Artboard'
 import { pointNames, type PointNames } from '../../src/charts/plot-points'
-import { Numeric } from '../properties/PropertyControls'
+import { Numeric, PropertyPanel } from '../properties/PropertyControls'
 import { PaintField } from '../properties/PaintField'
 import { useState } from 'react'
 import {
@@ -444,7 +444,7 @@ function SharedField({
     if (field.mixed || String(field.value) !== v) write(field.write(numeric ? +v : v))
   }
   return (
-    <label className="common-field">
+    <label className="common-field" data-inspector-field="">
       <span>{title}</span>
       <input
         aria-label={title}
@@ -492,7 +492,7 @@ export function MultiInspector({
     else t.choose(ids.filter((id) => (id === k) === keep))
   }
   return (
-    <aside className="right multi-inspector">
+    <PropertyPanel className="multi-inspector">
       <div className="tabs">
         <Layers3 />
         <b>
@@ -633,6 +633,6 @@ export function MultiInspector({
           </p>
         </section>
       </div>
-    </aside>
+    </PropertyPanel>
   )
 }

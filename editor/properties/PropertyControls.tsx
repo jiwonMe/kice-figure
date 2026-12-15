@@ -1,9 +1,26 @@
-import { useRef, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useRef, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { PropertyGroup, useProperty } from './property-store'
 import { TextControl } from 'dialkit'
+import { AngleDial, StepButton, numberMode, type NumberMode } from './DialAccessories'
 import { numericExpression } from '../../src/workspace/numeric-expression'
 import './property.css'
 import { ChevronDown } from 'lucide-react'
+
+import './inspector.css'
+const PanelDials = createContext(false)
+
+export function PropertyPanel({ className = '', children }: { className?: string; children: ReactNode }) {
+  return (
+    <PanelDials.Provider value>
+      <aside
+        className={['right dialkit-root dialkit-panel-controls', className].join(' ').trim()}
+        data-mode="inline"
+      >
+        {children}
+      </aside>
+    </PanelDials.Provider>
+  )
+}
 
 export function Section({ name, children, open = true }: { name: string; children: ReactNode; open?: boolean }) {
   const [expand, set] = useState(open)
@@ -37,6 +54,8 @@ export function InspectorText({
   const composing = useRef(false)
   return (
     <div
+      className="inspector-text"
+      data-inspector-field=""
       onBlur={() => {
         composing.current = false
         setDraft(undefined)
@@ -80,6 +99,7 @@ type Scrub = {
 
 export function Numeric({
   chip,
+  dial,
   value,
   name,
   bounds,
@@ -88,6 +108,7 @@ export function Numeric({
   value: number
   name: string
   chip?: string
+  dial?: NumberMode
   bounds: [number, number, number]
   change: (v: number, key?: string) => void
 }) {
@@ -142,16 +163,26 @@ export function Numeric({
     revert.current = false
     setDraft(undefined)
   }
-  const invalid = draft !== undefined && numericExpression(draft) === undefined
+  const parsed = draft === undefined ? undefined : numericExpression(draft)
+  const invalid = draft !== undefined && parsed === undefined
+  const panel = useContext(PanelDials)
+  const mode = chip || !panel ? 'plain' : (dial ?? numberMode(name, bounds))
+  const ratio = Math.max(0, Math.min(1, ((parsed ?? value) - lo) / (hi - lo || 1)))
+  const accessories = { name, value, bounds, change }
   return (
     <div
       className="numeric-field"
+      data-dial={mode}
+      data-inspector-field={['X', 'Y', 'W', 'H', 'ΔX', 'ΔY'].includes(compact) ? undefined : ''}
       data-pair={chip || name.startsWith('변수 ') ? undefined : compact}
       data-chip={chip}
       data-ui-hint={chip ? name + ' · 드래그해 조절 · 클릭해 입력 · Shift 10배 · Alt 정밀' : undefined}
       data-scrub={moving || undefined}
       data-invalid={invalid || undefined}
     >
+      {mode === 'slider' && (
+        <span className="number-progress" aria-hidden="true" style={{ width: ratio * 100 + '%' }} />
+      )}
       <span
         className="num-handle"
         data-ui-hint={
@@ -211,6 +242,7 @@ export function Numeric({
         <span>{chip ?? name}</span>
         <b aria-hidden="true">{chip ?? compact}</b>
       </span>
+      {mode === 'stepper' && <StepButton {...accessories} direction={-1} />}
       <input
         ref={input}
         inputMode="decimal"
@@ -253,6 +285,15 @@ export function Numeric({
           }
         }}
       />
+      {mode === 'stepper' && <StepButton {...accessories} direction={1} />}
+      {mode === 'angle' && (
+        <>
+          <span className="number-deg" aria-hidden="true">
+            °
+          </span>
+          <AngleDial {...accessories} />
+        </>
+      )}
     </div>
   )
 }

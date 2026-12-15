@@ -5,7 +5,19 @@ import type { ComponentProps } from 'react'
 
 export function Toggle(props: ComponentProps<typeof ToggleField>) {
   useProperty({ kind: 'flag', name: props.label, value: props.checked, change: props.onChange })
-  return <ToggleField {...props} />
+  return (
+    <div
+      className="inspector-toggle"
+      data-inspector-field=""
+      role="group"
+      aria-label={props.label}
+      onClick={(e) => {
+        if ((e.target as Element).closest('.dialkit-labeled-control-label')) props.onChange(!props.checked)
+      }}
+    >
+      <ToggleField {...props} />
+    </div>
+  )
 }
 export function SelectControl({
   label,
@@ -46,7 +58,7 @@ export function Pick({
 }) {
   useProperty({ kind: 'choice', name: label, value, choices: options, change })
   return (
-    <label className="science-select">
+    <label className="science-select" data-inspector-field="">
       <span>{label}</span>
       {/* A displayed default part can still need explicit selection to show its handles. */}
       <SearchSelect aria-label={label} value={value} onValueChange={change} allowReselect>

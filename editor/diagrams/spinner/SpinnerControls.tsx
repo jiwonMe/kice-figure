@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, Columns2, Crosshair, Plus, Trash2 } from 'lucide-re
 import { onDial, resizeSpinner, spinnerLayout, spinnerLimit, turn } from '../../../src/diagrams/spinner/geometry'
 import type { ExamSpinnerMark as Spinner, SpinnerSlice } from '../../../src/diagrams/spinner/types'
 import { controls, type ScienceProps } from '../../properties/ScienceFields'
+import { CoordinatePad } from '../../properties/CoordinatePad'
 import { Numeric, Section } from '../../properties/PropertyControls'
 import { round } from '../../model'
 import './spinner.css'
@@ -169,8 +170,16 @@ export function SpinnerControls(props: ScienceProps<Spinner>) {
         {num(['titleSize'], '제목 크기', fs * 1.14, 1, 150)}
         {num(['fontSize'], '본문 크기', fs, 1, 150)}
         {num(['leading'], '줄 간격', fs * 1.25, 1, 300)}
-        {num([...path, 'dx'], '가로 이동', 0, -r, r)}
-        {num([...path, 'dy'], '세로 이동', 0, -r, r)}
+        <CoordinatePad
+          name="칸 문구 위치 조절"
+          point={{ x: slice.dx ?? 0, y: slice.dy ?? 0 }}
+          x={[0, -r, r, 0.1]}
+          y={[0, -r, r, 0.1]}
+          change={({ x, y }, key) => update([[[...base, ...path], { ...slice, dx: x, dy: y }]], key)}
+        >
+          {num([...path, 'dx'], '가로 이동', 0, -r, r)}
+          {num([...path, 'dy'], '세로 이동', 0, -r, r)}
+        </CoordinatePad>
         <div className="science-row">
           <button onClick={() => set(path, { ...slice, dx: 0, dy: 0 })}>문구 가운데 맞춤</button>
         </div>

@@ -14,8 +14,11 @@ export type ScienceProps<T> = {
   selectPart: (part: string, next?: T) => void
 }
 export function controls<T extends object>({ mark, base, update }: ScienceProps<T>) {
-  const set = (key: Path, v: unknown, merge = false) =>
-    update([[[...base, ...key], v]], merge ? JSON.stringify([...base, ...key]) : undefined)
+  const set = (key: Path, v: unknown, merge: boolean | string = false) =>
+    update(
+      [[[...base, ...key], v]],
+      typeof merge === 'string' ? merge : merge ? JSON.stringify([...base, ...key]) : undefined,
+    )
   const get = (key: Path): unknown => at(mark, key)
   const num = (key: Path, name: string, fallback = 0, lo = -500, hi = 1000, step = 0.1) => (
     <Numeric

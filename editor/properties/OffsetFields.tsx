@@ -2,6 +2,7 @@ import { LabelAlignment } from '../print/LabelAlignment'
 import { Pick, Toggle } from './DialFields'
 import { labelBox, type OffsetLabel } from '../../src/graphics/diagram-label'
 import type { Path } from '../model'
+import { CoordinatePad } from './CoordinatePad'
 import { InspectorText } from './PropertyControls'
 import type { controls } from './ScienceFields'
 
@@ -40,8 +41,16 @@ export function OffsetFields({
       {value && (
         <details className="science-detail">
           <summary>{label} 배치</summary>
-          {num([...p, 'dx'], '가로 이동', dx, -200, 200)}
-          {num([...p, 'dy'], '세로 이동', dy, -200, 200)}
+          <CoordinatePad
+            name={label + ' 위치 조절'}
+            point={{ x: value.dx ?? dx, y: value.dy ?? dy }}
+            x={[dx, -200, 200, 0.1]}
+            y={[dy, -200, 200, 0.1]}
+            change={({ x, y }, key) => set(p, { ...value, dx: x, dy: y }, key)}
+          >
+            {num([...p, 'dx'], '가로 이동', dx, -200, 200)}
+            {num([...p, 'dy'], '세로 이동', dy, -200, 200)}
+          </CoordinatePad>
           {fields.optional(
             [...p, 'font'],
             '서체',
