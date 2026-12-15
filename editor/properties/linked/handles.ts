@@ -1,6 +1,9 @@
 import type { Handle } from '../../canvas/gizmo'
 import type { Path } from '../../model'
 import type { SharedShape, SharedGeometry } from './SharedGrip'
+import { address } from '../../../src/workspace/sheet'
+import { observationInput } from '../../../src/authoring/custom/observations'
+import { directState as ref } from '../../../src/authoring/custom/binding'
 import { customTool } from '../../../src/authoring/custom/compile'
 import { retune, type LinkedGroup } from '../../../src/authoring/custom/object'
 import { object } from '../../../src/authoring/fields'
@@ -10,11 +13,6 @@ import { factory } from '../../ai/sources'
 const create = factory({ width: 540, height: 300 })
 const rad = Math.PI / 180
 const wrap = (v: number, n: number) => ((((v - 1) % n) + n) % n) + 1
-const ref = (v: unknown) => {
-  if (!object(v)) return
-  const key = v.$state ?? v.$bindState
-  if (typeof key === 'string') return key.replace(/^\//, '')
-}
 type Motion = (dx: number, dy: number, shift: boolean) => number
 /** Use the same parameter change as the inspector. Bind grips only for
  * known geometric relationships. An unrelated group never receives them. */
@@ -118,7 +116,7 @@ export function sharedHandles(m: LinkedGroup, path: Path, ox: number, oy: number
     )
   }
   const panels = spec.elements[spec.root].children!.map((k) => spec.elements[k])
-  const plots = panels.filter((n) => n.type === 'motion' || n.type === 'market')
+  const plots = panels.filter((n) => n.type === 'motion' || n.type === 'market' || n.type === 'observations')
   const lenses = panels.filter((n) => n.type === 'thinLens')
   const swings = panels.filter((n) => n.type === 'swing')
   let plot = 0,
@@ -182,6 +180,46 @@ export function sharedHandles(m: LinkedGroup, path: Path, ox: number, oy: number
     if (!p) continue
     const ux = mark.xAxis.unit,
       uy = mark.yAxis.unit
+    if (panel.type === 'observations') {
+      const input = observationInput(spec, panel)
+      if (!input?.scale || !active.has(input.key) || fields[input.key]?.kind !== 'rows') continue
+      const { scale, data } = input
+      const quantum = Math.max(1e-6, 10 ** Math.floor(Math.log10((scale.max - scale.min) / 50)))
+      for (const [row, r] of data.entries()) {
+        for (let col = 1; col < r.length; col++) {
+          const value = r[col],
+            name = address(row, col)
+          const near = r.slice(1).flatMap((v, i) => (Math.abs(v - value) * uy * z < 15 ? [i + 1] : []))
+          const dx = (near.indexOf(col) - (near.length - 1) / 2) * 16
+          function move(raw: number, shift?: boolean) {
+            const step = shift ? scale.step : quantum
+            const next = Math.max(scale.min, Math.min(scale.max, Math.round(raw / step) * step))
+            if (!Number.isFinite(next)) return []
+            return [
+              [path, Math.abs(next - value) < 1e-8 ? m : retune(m, input!.moved(row, col, next), create).mark],
+            ] as ReturnType<Handle['drag']>
+          }
+          handles.push({
+            x: x0 + mark.x + ux * r[0] + dx / z,
+            y: y0 + mark.y - uy * value,
+            label: '측정값 ' + name + (plots.length > 1 ? ' · ' + plot : ''),
+            keepSelection: true,
+            cursor: 'ns-resize',
+            visual: {
+              kind: 'sharedGrip',
+              part: 'datum',
+              offset: dx,
+              marker: col,
+              title: '위아래로 끌어 표와 그래프 조절 · Shift 눈금에 맞추기',
+              value: String(value),
+            },
+            drag: (_x, y, shift, precise) => move(value - (y * (precise ? 0.25 : 1)) / uy, shift),
+            nudge: (x, y, shift) => move(value + (x - y) * (shift ? scale.step : quantum), shift),
+          })
+        }
+      }
+      continue
+    }
     if (panel.type === 'motion' && Array.isArray(p.data)) {
       const line = mark.series[0]
       if (line?.kind !== 'curve') continue

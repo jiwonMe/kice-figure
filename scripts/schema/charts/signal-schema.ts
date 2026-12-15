@@ -1,3 +1,4 @@
+import {legend} from "./series-key.js";
 import {
   annotations,
   base,
@@ -108,6 +109,8 @@ const knot = object(
 );
 const style = {
   id,
+  name: {type: "string"},
+  hideLegend: flag,
   label: offsetLabel,
   labelAt: fraction,
   dash,
@@ -219,6 +222,7 @@ export const signalPlot = object(
     yAxis: axis,
     aux: list(aux),
     series: list(series),
+    legend,
     dataView: {enum: ["monthlyRain", "reactionPath", "phaseBoundary", "elevationProfile"]},
     transect: object(
       {from: id, to: id, series: id, hidden: flag, stroke: id, strokeWidth: positive, dash, solid: flag},

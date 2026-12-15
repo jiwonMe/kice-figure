@@ -2,6 +2,7 @@ import type {DiagramAnnotation, DiagramGuide, DiagramPoint} from "../graphics/di
 import type {OffsetLabel} from "../graphics/diagram-label.js";
 import type {CurveKnot} from "../graphics/cubic.js";
 import type {FieldGrid} from "../physics/electricity/field-types.js";
+import type {SeriesLegend} from "./series-key.js";
 import type {ComboMarker} from "./combo-types.js";
 
 export interface SignalTick {
@@ -104,6 +105,8 @@ export interface SignalKnot extends CurveKnot, SignalPointStyle {
 }
 interface SeriesStyle {
   id: string;
+  name?: string;
+  hideLegend?: boolean;
   label?: OffsetLabel;
   /** Fraction along the ordered intervals, or across the domain for a wave. */
   labelAt?: number;
@@ -204,6 +207,7 @@ export interface SignalPlotMark extends DiagramPoint {
   grid?: FieldGrid;
   origin?: OffsetLabel;
   series: SignalTrace[];
+  legend?: SeriesLegend;
   bands?: SignalBand[];
   insets?: SignalInset[];
   /** Optional subject-specific controls. Curve knots remain the source of truth. */

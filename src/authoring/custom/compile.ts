@@ -6,7 +6,7 @@ import {layoutPanels, maxPanels, place, type PlacedPanel} from "../compose.js";
 import {ensure, integer, keys, numberField, object, readFields, shortText} from "../fields.js";
 import {exampleCall, type Tool, type Call, type Panel} from "../model.js";
 import {type Scope} from "./calculation.js";
-import {bind, logic, repeatScopes} from "./binding.js";
+import {bind, directState, logic, repeatScopes} from "./binding.js";
 import {isControl} from "./controls.js";
 import {presetLayer, renderLayer} from "./layers.js";
 import {inspectJson, readSpec, type Node, type Form, type ToolSpec} from "./spec.js";
@@ -46,10 +46,9 @@ function rootScope(spec: ToolSpec, values: Call["args"]) {
 function sliderBounds(node: Node, fields: Form["fields"]) {
   const bounds: Record<string, {min: number; max: number}> = {};
   for (const [k, binding] of Object.entries(node.props ?? {})) {
-    if (!object(binding)) continue;
-    const ref = binding.$state ?? binding.$bindState;
-    if (typeof ref !== "string") continue;
-    const field = fields[ref.replace(/^\//, "")];
+    const ref = directState(binding);
+    if (!ref) continue;
+    const field = fields[ref];
     if (field?.slider && field.min !== undefined && field.max !== undefined)
       bounds[k] = {min: field.min, max: field.max};
   }

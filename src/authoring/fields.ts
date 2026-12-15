@@ -145,7 +145,14 @@ export function numbers(label: string, sample: number[], min = 1, max = 25): Fie
     },
   };
 }
-export function rows(label: string, sample: number[][], min = 1, max = 24, columns?: number): Field<number[][]> {
+export function rows(
+  label: string,
+  sample: number[][],
+  min = 1,
+  max = 24,
+  columns?: number,
+  maxColumns?: number,
+): Field<number[][]> {
   return {
     kind: "rows",
     label,
@@ -153,9 +160,10 @@ export function rows(label: string, sample: number[][], min = 1, max = 24, colum
     min,
     max,
     columns,
+    ...(maxColumns && {maxColumns}),
     read(v) {
       const lines = list(v, label, min, max, /\r?\n|;/);
-      const data = lines.map((row) => numbers(label, [], columns ?? 1, columns ?? 16).read(row));
+      const data = lines.map((row) => numbers(label, [], columns ?? 1, columns ?? maxColumns ?? 16).read(row));
       ensure(
         data.every((row) => row.length === data[0].length),
         label + "의 행마다 같은 개수의 수를 입력하세요.",

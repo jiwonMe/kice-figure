@@ -1,5 +1,5 @@
 import {customTool} from "../authoring/custom/compile.js";
-import {dial, lensPair, markets, ramp, swingPair} from "../authoring/custom/examples.js";
+import {dial, lensPair, markets, ramp, swingPair, measurement} from "../authoring/custom/examples.js";
 import {designRequest, readDesign, readValues, valuesRequest} from "../authoring/custom/generate.js";
 import {isLinked, linkedObject, redrawGroup, retune, type LinkedGroup} from "../authoring/custom/object.js";
 import {ensure, keys, object} from "../authoring/fields.js";
@@ -41,6 +41,13 @@ function readyMade(q: string) {
       return preset;
     }
   }
+  if (
+    /(?:측정(?:자료|값)|실험(?:자료|결과)|원자료).{0,18}표(?:와|랑|및|하고).{0,20}(?:그래프|산점도)|(?:그래프|산점도)와측정(?:자료|값)표/.test(
+      q,
+    ) &&
+    !/(?:막대|원그래프|추세선|오차막대|회귀|누적|이중축|주상도|지도)/.test(q)
+  )
+    return measurement;
   if (/장치와광선비교|렌즈비교/.test(q) && !/(?:초점거리|초점이|두렌즈|초점이다른)/.test(q)) return lensPair;
   if (/수요공급(?:의)?이동비교/.test(q) && !/(?:감소|각각|기울기|함수|\d)/.test(q)) return markets;
   if (
@@ -53,6 +60,11 @@ function readyMade(q: string) {
 }
 function isValueChange(spec: ToolSpec, q: string) {
   if (manual.test(q)) return false;
+  if (
+    Object.values(spec.elements).some((n) => n.type === "observations") &&
+    /(?:산점도|계단|꺾은선|가려|가리|빈칸|계열|셀|자료점|표만|그래프만|원자료|데이터|측정값|[a-d]\d+)/.test(q)
+  )
+    return true;
   if (/칸|바늘|첫번호|시작번호|음영/.test(q) && spec.elements.disk?.type === "Radial") return true;
   if (/공통속성|슬라이더|입력값|속성값|눈금|초점표시|이동폭|가속시간|속력|물체거리|표시해|숨겨|끄고|켜줘/.test(q))
     return true;

@@ -121,7 +121,14 @@ export function readControl(id: string, type: Control, p: Record<string, unknown
     if (type === "Numbers") return numbers(name, [], min, max);
     if (type === "TableInput") return cells(name, [], min, max, count(p.maxColumns, 12, 1, 16), length);
     ensure(type === "Data", "입력 종류를 확인하세요.");
-    return rows(name, [], min, max, p.columns === undefined ? undefined : count(p.columns, 2, 1, 16));
+    return rows(
+      name,
+      [],
+      min,
+      max,
+      p.columns === undefined ? undefined : count(p.columns, 2, 1, 16),
+      p.maxColumns === undefined ? undefined : count(p.maxColumns, 4, 1, 16),
+    );
   }
   const field = build();
   field.sample = field.read(initial);

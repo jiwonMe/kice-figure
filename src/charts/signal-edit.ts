@@ -8,6 +8,7 @@ import {address, display, type Sheet} from "../workspace/sheet.js";
 import type {Path} from "../workspace/figure-path.js";
 
 export function signalPart(m: SignalPlotMark, key: string) {
+  if (key === "legend" && m.legend) return {kind: "legend", i: 0, j: 0} as const;
   if (key === "origin" || key === "xAxis" || key === "yAxis" || (key === "grid" && m.grid))
     return {kind: key, i: 0, j: 0} as const;
   const aux = /^(ticks:)?aux:(\d+)(?::(\d+))?$/.exec(key);
@@ -78,6 +79,10 @@ export function removeSignalPart(m: SignalPlotMark, key: string) {
   if (!part) return m;
   const {kind, i, j} = part,
     next = structuredClone(m);
+  if (kind === "legend") {
+    delete next.legend;
+    return next;
+  }
   if (kind === "aux") {
     const a = next.aux![i],
       key = a.axis === "x" ? "xScale" : "yScale";

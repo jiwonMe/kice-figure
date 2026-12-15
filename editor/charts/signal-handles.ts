@@ -2,6 +2,8 @@ import type { SignalPlotMark } from '../../src/charts/signal-types'
 import { crossingStops, dragCrossing } from '../../src/charts/signal-crossing'
 import { maxBreakWaves } from '../../src/charts/signal-break'
 import { readingLabel } from '../../src/charts/readings'
+import { signalKeys } from '../../src/charts/signal-legend'
+import { seriesLegendHandle } from './series-legend-handle'
 import { signalLayout } from '../../src/charts/signal-geometry'
 import { moveMonth, monthLimits } from '../../src/charts/rainfall'
 import { highlightHandles } from './highlight-handles'
@@ -25,6 +27,8 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
     nodes: Handle[] = [],
     tips: Handle[] = [],
     labels: Handle[] = []
+  const keys = signalKeys(m)
+  if (keys) labels.push(seriesLegendHandle(keys, base, '그래프 범례'))
   const measure = measurementHandles(base, fs, guides, [])
   const move: Drag = (x, y) => [
     [[...base, 'x'], precise(m.x + x)],

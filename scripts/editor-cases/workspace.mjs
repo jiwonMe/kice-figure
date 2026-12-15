@@ -645,6 +645,60 @@ export default {
     await press("Control+Shift+g");
     assert.equal((await json()).marks.length, 4);
   },
+  async observations({page, insert, wait, shot, get, drag, h}) {
+    await insert("측정값 표와 그래프");
+    const button = (name) => page.getByRole("button", {name, exact: true});
+    await shot("observations-linked");
+    const before = await get();
+    assert.equal(before.parameters.spec.state.mask, "");
+    const dot = h("측정값 B4");
+    const coord = await dot.boundingBox();
+    await drag(dot, 0, -24);
+    const after = await get();
+    const n = after.parameters.spec.state.data[3][1];
+    assert(n > 45);
+    assert.equal(after.marks[0].rows[4].cells[1].text, String(n));
+    assert.equal(after.marks[1].series[0].knots[3].y, n);
+    assert.equal(after.marks[1].yAxis.unit, before.marks[1].yAxis.unit);
+    assert(Math.abs(coord.y - (await dot.boundingBox()).y - 24) < 4);
+    await button("표에서 가릴 칸").click();
+    const picker = page.getByRole("dialog", {name: "표의 빈칸 고르기"});
+    const cell = (name) => picker.locator('[data-cell="' + name + '"]');
+    await cell("B4").click();
+    await cell("B4").press("ArrowRight");
+    assert(await cell("C4").evaluate((e) => e === document.activeElement));
+    await cell("C4").press("Space");
+    await wait(240);
+    await shot("observations-blanks");
+    assert.equal(await cell("B4").getAttribute("aria-pressed"), "true");
+    await picker.getByRole("button", {name: "완료"}).click();
+    await wait(200);
+    const hidden = await get();
+    assert.equal(hidden.parameters.spec.state.mask, "B4, C4");
+    assert.equal(hidden.marks[0].rows[4].cells[1].text, "㉠");
+    assert.equal(hidden.marks[0].rows[4].cells[2].text, "㉡");
+    assert.equal(hidden.marks[1].series[0].knots[3].y, n);
+    await button("측정 자료 표로 편집").click();
+    const grid = page.locator(".linked-table-dialog");
+    const field = grid.locator('[data-cell="B4"]');
+    assert.equal(await field.inputValue(), String(n));
+    await field.fill("52");
+    await field.press("Enter");
+    await grid.getByRole("button", {name: "표 적용"}).click();
+    await wait(200);
+    const updated = await get();
+    assert.equal(updated.marks[1].series[0].knots[3].y, 52);
+    assert.equal(updated.marks[0].rows[4].cells[1].text, "㉠");
+    await button("표에서 가릴 칸").click();
+    await picker.getByRole("button", {name: "모두 표시"}).click();
+    await picker.getByRole("button", {name: "완료"}).click();
+    await wait(200);
+    assert.equal((await get()).marks[0].rows[4].cells[1].text, "52");
+    await selectChoice(page.locator('.linked-fields [data-field="style"] .search-select'), {label: "산점도"});
+    await wait(200);
+    assert((await get()).marks[1].series.every((s) => s.markersOnly));
+    await shot("observations-dots");
+  },
   async sharedCharts({page, insert, get, wait, shot, fresh}) {
     for (const [name, label, value, screen] of [
       ["두 물체의 운동 비교", "가속 시간(s)", 5, "motion"],

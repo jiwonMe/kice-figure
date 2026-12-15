@@ -1,3 +1,5 @@
+import {observations} from "../science/observations.js";
+import {editablePreset} from "./derive.js";
 import type {ToolSpec} from "./spec.js";
 
 const state = (id: string) => ({$state: "/" + id});
@@ -204,7 +206,9 @@ export const swingPair: ToolSpec = {
     },
   },
 };
+export const measurement = editablePreset(observations);
 export const linkedPresets = {
+  measurementChart: measurement,
   numberDial: dial,
   motionComparison: ramp,
   marketComparison: markets,

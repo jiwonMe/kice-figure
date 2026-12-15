@@ -7,7 +7,7 @@ import type { Change } from '../../../src/workspace/figure-path'
 import type { Field, Value } from '../../../src/authoring/fields'
 import { readMatrix } from '../../../src/authoring/matrix'
 
-type Props = { field: Field; value: Value; update: (v: Value) => void }
+type Props = { field: Field; value: Value; update: (v: Value) => void | string; headers?: string[] }
 function read(f: Field, v: Value) {
   let raw: unknown[][]
   try {
@@ -38,7 +38,8 @@ export function MatrixButton(props: Props) {
     </>
   )
 }
-function Edit({ field: f, value, update, close }: Props & { close: () => void }) {
+function Edit({ field: f, value, update, close, headers }: Props & { close: () => void }) {
+  const [warning, warn] = useState<{ draft: string[][]; reason: string }>()
   const [undo, past] = useState<string[][][]>([])
   const [redo, next] = useState<string[][][]>([])
   const [draft, write] = useState(() => read(f, value))
@@ -50,7 +51,7 @@ function Edit({ field: f, value, update, close }: Props & { close: () => void })
     return [[[], rows]]
   }
   const sheet: Sheet = {
-    headers: Array.from({ length: w }, (_, j) => columnName(j)),
+    headers: Array.from({ length: w }, (_, j) => columnName(j) + (headers?.[j] ? ' · ' + headers[j] : '')),
     rows: draft.map((row) => row.map((value) => ({ value }))),
     write: ({ row, col }, values) => {
       const height = Math.max(h, row + values.length),
@@ -71,7 +72,7 @@ function Edit({ field: f, value, update, close }: Props & { close: () => void })
           return commit(draft.map((q) => (i === undefined ? [...q, ''] : q.filter((_, j) => i !== j))))
         },
   }
-  let problem = ''
+  let problem = warning?.draft === draft ? warning.reason : ''
   try {
     f.read(draft)
   } catch (e) {
@@ -144,8 +145,9 @@ function Edit({ field: f, value, update, close }: Props & { close: () => void })
           <button
             disabled={!!problem}
             onClick={() => {
-              update(f.read(draft))
-              close()
+              const reason = update(f.read(draft))
+              if (reason) warn({ draft, reason })
+              else close()
             }}
           >
             표 적용

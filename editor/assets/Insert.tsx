@@ -124,6 +124,7 @@ export const items: Record<Kind, [string, LucideIcon, string]> = {
     return [k,[q.title,DraftingCompass,'수학 기하 작도 '+q.keywords+' '+k+' mathDiagram kicedraw']]
   })) as Record<MathPreset,[string,LucideIcon,string]>,
   numberDial: ['숫자 회전판', Radar, '수학 확률 통계 원판 돌림판 룰렛 등분 바늘 칸 수 무작위 번호 음영'],
+  measurementChart: ['측정값 표와 그래프', ChartLine, '원자료 연동 산점도 계단 꺾은선 실험 과학 통계 자료점 빈칸 측정 자료 온도 관측'],
   motionComparison: ['두 물체의 운동 비교', ChartLine, '물리학 속력 시간 그래프 속도 등가속도 비교'],
   marketComparison: ['수요·공급 이동 비교', ChartNoAxesCombined, '경제 시장 균형 가격 수량 수요 곡선 공급 변화 증가 감소'],
   swingComparison: ['두 진자의 최대각 비교', Timer, '물리학 단진자 추 진동 원호 실 길이 진폭 각도 크기 비교'],

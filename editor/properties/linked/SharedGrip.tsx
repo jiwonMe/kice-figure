@@ -10,6 +10,7 @@ export type SharedGeometry =
   | { part: 'sectors'; radius: number; angle: number; step: number }
   | { part: 'lens'; span: number }
   | { part: 'curve'; slope: number; dy: number; dx: number }
+  | { part: 'datum'; offset: number; marker: number }
   | { part: 'point'; horizontal: boolean }
 
 function arc(r: number, center: number, sweep: number) {
@@ -71,6 +72,24 @@ export function SharedGrip({ s, z }: { s: SharedShape; z: number }) {
       </>
     )
   }
+  if (s.part === 'datum')
+    return (
+      <>
+        <rect className="handle-target" x={-8} y={-10} width={16} height={20} rx={4} />
+        {!!s.offset && <line x2={-s.offset} className="part-line" pointerEvents="none" />}
+        <g className="part-detail" pointerEvents="none">
+          <path d="M0,-30V-9M0,9V30" className="part-guide" />
+          <path d="M-3,-7L0,-10L3,-7M-3,7L0,10L3,7" className="part-line" />
+        </g>
+        {s.marker === 1 ? (
+          <NodeGrip r={4.1} />
+        ) : s.marker === 2 ? (
+          <rect className="control-surface" x={-3.8} y={-3.8} width={7.6} height={7.6} rx={1} />
+        ) : (
+          <path className="control-surface" d="M0,-5L4.75,3.5H-4.75Z" />
+        )}
+      </>
+    )
   if (s.part === 'lens')
     return (
       <>

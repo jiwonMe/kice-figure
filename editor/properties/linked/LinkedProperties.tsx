@@ -36,7 +36,9 @@ export function LinkedProperties({ mark, id, update }: Props) {
                 warn(undefined)
                 update([[path, next]], key ? 'linked:' + id + ':' + k + ':' + key : undefined)
               } catch (e) {
-                warn({ mark, text: (e as Error).message })
+                const text = (e as Error).message
+                warn({ mark, text })
+                return text
               }
             }}
           />

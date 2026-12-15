@@ -1,3 +1,5 @@
+import {paintSeriesKey} from "./series-key.js";
+import {signalKeys} from "./signal-legend.js";
 import {paintTraceFill} from "./signal-shading.js";
 import {paintSignalCaption} from "./signal-highlight.js";
 import {readingLabel} from "./readings.js";
@@ -107,6 +109,11 @@ export function signalPlot(m: SignalPlotMark) {
   }
   if (captions !== p) p.marks.push(...captions.marks);
   for (const window of layout.insets) paintInset(p, layout, window);
+  paintSeriesKey(p, signalKeys(m), m.legend, p.strokeWidth, (s, r, x, y, w) => {
+    if (s.kind !== "curve" || !s.markersOnly)
+      p.line(x, y, x + w, y, s.strokeWidth ?? p.strokeWidth, s.stroke ?? "black", s.dash);
+    if (r) tracePoint(p, {x: x + w / 2, y}, s, r);
+  });
   p.annotate(m.annotations, 1);
   return p.group(m);
 }

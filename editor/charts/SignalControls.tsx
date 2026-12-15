@@ -1,3 +1,5 @@
+import { signalKeys, withSignalLegend } from '../../src/charts/signal-legend'
+import { SeriesLegendFields } from './SeriesLegendFields'
 import { maxBreakWaves } from '../../src/charts/signal-break'
 import { crossingValue } from '../../src/charts/signal-scales'
 import { fitPlane, symmetricPlane } from '../../src/charts/plot-table'
@@ -54,6 +56,7 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
   const { kind, i, j } = part
   const names = { xAxis: '가로축', yAxis: '세로축' }
   const options: [string, string][] = [['origin', '그래프 전체']]
+  if (m.legend) options.push(['legend', '범례'])
   for (const k of ['xAxis', 'yAxis'] as const) {
     options.push([k, names[k]])
     m[k].ticks?.forEach((t, i) =>
@@ -195,9 +198,29 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
     const x0 = X.min ?? 0,
       y0 = Y.min ?? 0
     switch (part.kind) {
+      case 'legend':
+        return (
+          <>
+            <SeriesLegendFields fields={fields} fs={fs} legend={m.legend} keys={signalKeys(m)} />
+            {m.series.map((track, j) => (
+              <div key={track.id} className="science-detail">
+                {text(['series', j, 'name'], '계열 ' + (j + 1), track.id)}
+                {toggle(['series', j, 'hideLegend'], '범례에서 제외')}
+              </div>
+            ))}
+            {drop('범례')}
+          </>
+        )
       case 'origin':
         return (
           <>
+            {!!m.series.length && (
+              <div className="science-row">
+                <button onClick={() => selectPart('legend', m.legend ? undefined : withSignalLegend(m))}>
+                  {!m.legend && <Plus />}{m.legend ? '범례 편집' : '범례 추가'}
+                </button>
+              </div>
+            )}
             <p className="science-help">
               {scatter
                 ? '점을 끌어 위치를 바꾸고 이름은 더블클릭해 고칩니다. 위 도구로 새 점을 찍거나 이름과 좌표를 붙여넣으세요.'

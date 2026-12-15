@@ -2,6 +2,12 @@ import {ensure, keys, object} from "../fields.js";
 import {calculate, type Scope} from "./calculation.js";
 import {clean} from "../model.js";
 
+export function directState(value: unknown) {
+  if (!object(value)) return;
+  const key = value.$state ?? value.$bindState;
+  if (typeof key === "string" && /^\/?[\p{L}_][\p{L}\p{N}_-]*$/u.test(key)) return key.replace(/^\//, "");
+}
+
 export function identifier(value: unknown, where = "이름"): asserts value is string {
   ensure(
     typeof value === "string" &&

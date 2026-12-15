@@ -1,0 +1,170 @@
+.cell-mask-picker {
+  display: flex;
+  height: 30px;
+  width: 100%;
+  gap: 7px;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: var(--dial-radius, 6px);
+  background: var(--dial-surface, #383838);
+  color: var(--sub);
+  font-size: 12px;
+}
+.cell-mask-picker strong {
+  margin-left: auto;
+  color: var(--ink, #eee);
+  font-weight: 500;
+}
+.cell-mask-picker svg,
+.cell-mask-popover svg {
+  width: 14px;
+  height: 14px;
+}
+.cell-mask-picker:hover {
+  box-shadow: inset 0 0 0 1px #ffffff26;
+}
+.cell-mask-picker[data-state='open'],
+.cell-mask-picker:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+}
+.cell-mask-popover {
+  display: flex;
+  flex-direction: column;
+  width: min(326px, calc(100vw - 20px));
+  max-height: min(610px, var(--radix-popover-content-available-height));
+  padding: 10px;
+  border-radius: 11px;
+  z-index: 330;
+  background: #2c2c2c;
+  color: #f5f5f5;
+  font: 500 12px/1.42 var(--font);
+  box-shadow:
+    inset 0 0 0 1px #ffffff20,
+    0 4px 24px #0006;
+}
+.cell-mask-popover header,
+.cell-mask-popover footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+}
+.cell-mask-popover header {
+  padding-left: 5px;
+  font-size: 13px;
+}
+.cell-mask-popover p {
+  margin: 4px 5px 10px;
+  line-height: 1.55;
+  word-break: keep-all;
+  color: #c1c1c1;
+}
+.cell-mask-popover button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 27px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  color: inherit;
+  cursor: pointer;
+}
+.cell-mask-popover button:hover:not(:disabled) {
+  background: #454545;
+}
+.cell-mask-popover button:focus-visible {
+  outline: 0;
+  box-shadow: inset 0 0 0 1.5px #58b8ff;
+}
+.cell-mask-popover button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.cell-mask-grid {
+  display: grid;
+  gap: 2px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-variant-numeric: tabular-nums;
+  border-radius: 5px;
+  scroll-padding-block-start: 46px;
+}
+.cell-mask-grid > div {
+  display: contents;
+}
+.cell-mask-grid i {
+  display: grid;
+  place-items: center;
+  min-height: 22px;
+  font-style: normal;
+  font-size: 11px;
+  color: #aaa;
+}
+.cell-mask-grid > i {
+  background: #2c2c2c;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.cell-mask-grid button {
+  min-width: 0;
+  height: 34px;
+  background: #393939;
+  padding: 3px 5px;
+  gap: 5px;
+}
+.cell-mask-grid button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cell-mask-grid button[aria-pressed='true'] {
+  background: #164e71;
+  box-shadow: inset 0 0 0 1.25px #0c9cff;
+}
+.cell-mask-grid button[aria-pressed='true']:hover:not(:disabled) {
+  background: #1c5b83;
+}
+.cell-mask-grid button[aria-pressed='true']:focus-visible {
+  box-shadow: inset 0 0 0 1.5px #bce4ff;
+}
+.cell-mask-grid button[aria-pressed='true'] span {
+  color: #aed9fa;
+  font-size: 11px;
+}
+.cell-mask-grid b {
+  font-weight: 500;
+  font-size: 15px;
+}
+.cell-mask-popover footer {
+  margin-top: 12px;
+}
+.cell-mask-popover footer span {
+  color: #b8b8b8;
+  font-size: 11px;
+  margin-left: auto;
+}
+.cell-mask-popover footer button:last-child {
+  background: #0c8ce9;
+  padding-inline: 13px;
+}
+.cell-mask-popover footer button:last-child:hover {
+  background: #189ef7;
+}
+.cell-mask-grid > i {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  padding-bottom: 5px;
+}
+.cell-mask-grid > i span {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+  color: #ddd;
+}
+.cell-mask-grid > i small {
+  color: #999;
+  font-size: 10px;
+}

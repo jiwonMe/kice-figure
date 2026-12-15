@@ -1,6 +1,6 @@
 import {authorTool} from "../catalog.js";
 import {ensure, type Field, type Value} from "../fields.js";
-import type {Plan} from "../model.js";
+import {exampleCall, type Plan, type Tool} from "../model.js";
 import {controlFromField} from "./controls.js";
 import type {ToolSpec} from "./spec.js";
 
@@ -87,4 +87,11 @@ export function deriveSpec(plan: Plan, handles = handlesForPlan(plan)): ToolSpec
     children.push(key);
   }
   return spec;
+}
+/** A single catalog element with all of its own fields in the inspector.
+ * Keep the public argument names, including for model-directed value edits. */
+export function editablePreset(t: Tool): ToolSpec {
+  const plan = {columns: 1, panels: [exampleCall({...t, scenario: undefined})]};
+  const inputs = handlesForPlan(plan).map((h) => ({...h, key: h.name, mode: "input" as const}));
+  return {...deriveSpec(plan, inputs), description: t.description};
 }

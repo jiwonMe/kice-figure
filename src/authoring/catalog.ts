@@ -1,3 +1,4 @@
+import {observations} from "./science/observations.js";
 import {collision} from "./science/collision.js";
 import {wave} from "./science/wave.js";
 import {lens, pendulum} from "./science/physics.js";
@@ -26,6 +27,7 @@ export const catalog: readonly Tool[] = [
   commonChord,
   triangle,
   motion,
+  observations,
   collision,
   wave,
   lens,
