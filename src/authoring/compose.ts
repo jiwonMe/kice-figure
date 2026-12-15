@@ -17,7 +17,7 @@ function prepare(value: unknown, i: number, local?: ReadonlyMap<string, Tool>) {
   return checked(i, () => {
     keys(value, ["tool", "args", "caption"], "그림");
     const t = typeof value.tool === "string" && (authorTool(value.tool) ?? local?.get(value.tool));
-    ensure(t, "목록에서 창작 도구를 선택하세요.");
+    ensure(t, "문항에 사용할 요소 종류를 확인하세요.");
     const {args, paint} = t.prepare(value.args ?? {});
     const caption = value.caption === undefined ? "" : shortText("그림 기호", "", 18).read(value.caption);
     const call: Call = {tool: t.id, args, ...(caption && {caption})};

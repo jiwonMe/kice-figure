@@ -145,7 +145,7 @@ export function parseResult(text: string): Result {
   const base = typeof data.base === "string" && data.base ? data.base : undefined;
   if (data.figure && base) throw Error("figure와 base 중 하나만 지정하세요.");
   if(data.compose!==undefined&&patch.length)throw Error('창작 원고와 수정 명령은 한 번에 적용할 수 없습니다.');
-  if(data.compose!==undefined&&(base||data.figure))throw Error('창작 도구를 쓸 때는 base와 figure를 함께 보내지 마세요.');
+  if(data.compose!==undefined&&(base||data.figure))throw Error('문항 조건과 base 또는 figure는 한 번에 사용할 수 없습니다.');
   if (!patch.length && !data.figure && !base && data.compose===undefined && data.done !== true)
     throw Error("변경안이 없습니다. 도판 수정 명령을 보내세요.");
   const summary = typeof data.summary === "string" ? data.summary.trim().slice(0, 360) : "";
@@ -419,7 +419,7 @@ function* draft(
   const creating = scope.creation && isEmpty(doc) ? scope.creation : undefined;
   if (creating && (base || reply.figure))
     throw Error("창작 모드에서는 기출 전체를 복사할 수 없습니다. 도구로 새 그림을 구성하세요.");
-  if (creating?.exclusive && reply.compose === undefined) throw Error("선택한 창작 도구로 도판을 구성하세요.");
+  if (creating?.exclusive && reply.compose === undefined) throw Error("선택한 창작 문항의 조건에 맞춰 요소를 구성하세요.");
   let work: RecordOfWork | undefined;
   if (base || reply.figure || reply.compose !== undefined) {
     if (!isEmpty(doc) || scope.selected?.length) throw Error("기존 도판에서는 전체 교체 대신 patch로 수정하세요.");
@@ -427,7 +427,7 @@ function* draft(
       examine(reply.compose);
       const original = compose(reply.compose);
       if (creating?.exclusive && original.work.plan.panels.some((p) => !creating.tools.includes(p.tool)))
-        throw Error("선택한 창작 도구만 사용할 수 있습니다.");
+        throw Error("선택한 창작 문항에 지정된 요소만 사용할 수 있습니다.");
       next = original.doc;
       work = original.work;
     } else if (base) {

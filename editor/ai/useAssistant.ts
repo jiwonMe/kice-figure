@@ -1,6 +1,5 @@
 import { metric } from '../workspace/analytics'
 import { aiMedium, usageGroup, type Dimensions } from '../../src/workspace/product-events'
-import type { CompositionDraft } from './create/useComposition'
 import { creativeIntent, type Creation } from '../../src/assistant/creation'
 import { finnoKoreanSource } from '../../src/maps/finno-korean'
 import { hyperwarId, isHyperwar } from '../../src/assistant/territories'
@@ -92,9 +91,6 @@ export function useAssistant({
 }: Props) {
   const connection = useConnection()
   const [open, show] = useState(false)
-  const creationDraft = useRef<CompositionDraft | undefined>(undefined)
-  const [studio, openStudio] = useState(false)
-  const [design, chooseDesign] = useState<Creation>()
   const [mathIntent, setMathIntent] = useState(false)
   const [settings, setup] = useState(false)
   const [prompt, type] = useState('')
@@ -163,10 +159,6 @@ export function useAssistant({
     ? '현재 도판의 요소를 첨부 이미지에 맞게 수정해 줘. 요청과 관련 없는 요소는 유지해 줘.'
     : '첨부 이미지를 보고 도형, 글자, 배치가 잘 맞도록 편집 가능한 도판으로 재현해 줘.'
   const request = query || (files.images.length ? imageTask : '')
-  const creation =
-    isEmpty(activeDoc) && !picked.length
-      ? creativeIntent(query, design, !!files.images.length || !!pins.length || original)
-      : undefined
   const amount = auto ? connection.examples : 0
   const look = useImageSearch({
     active: panel && !settings,
@@ -191,7 +183,7 @@ export function useAssistant({
     include(false)
   }, [reference?.src])
   useEffect(() => {
-    if (!active) { setup(false); openStudio(false) }
+    if (!active) setup(false)
   }, [active])
   useEffect(() => {
     if (!present) control.current?.abort()
@@ -226,7 +218,6 @@ export function useAssistant({
     if (restore && job) type(job.task)
     if (!restore) {
       files.clear()
-      chooseDesign(undefined)
     }
     update(undefined)
     select(0)
@@ -273,7 +264,7 @@ export function useAssistant({
       creation: retry
         ? job?.creation
         : isEmpty(input) && !scoped.length
-          ? creativeIntent(task, design, !!files.images.length || !!pins.length || sendOriginal)
+          ? creativeIntent(task, undefined, !!files.images.length || !!pins.length || sendOriginal)
           : undefined,
       task,
       items: retry && job ? job.items : items,
@@ -506,25 +497,8 @@ export function useAssistant({
       }
     }
   }
-  async function acceptDesign(value: Option, tab: boolean) {
-    if (busy || !present || stale) throw Error('도판이 바뀌었습니다. 열어 둔 문서를 확인하세요.')
-    if (tab) {
-      await separate(value, { ...frame, hidden: new Set<string>() })
-    } else {
-      if (!isEmpty(frame.doc)) throw Error('작성 중인 도판이 있습니다. 새 탭으로 열어 주세요.')
-      commit(value, frame)
-      reset(false,true)
-      message('창작 도판을 적용했습니다. 글자를 더블클릭하거나 요소의 손잡이를 움직여 다듬으세요.')
-    }
-    openStudio(false)
-  }
   return {
     open,
-    studio,
-    openStudio,
-    creationDraft,
-    acceptDesign,
-    empty: isEmpty(frame.doc),
     look,
     openExample,
     files,
@@ -539,9 +513,6 @@ export function useAssistant({
     hide,
     prompt,
     mathMode,
-    design,
-    chooseDesign,
-    creation,
     type,
     connection,
     settings,

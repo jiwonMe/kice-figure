@@ -18,11 +18,12 @@ export function creativeIntent(task: string, selection?: Creation, hasSource = f
   // Ordinary edits, prompts tied to an exam and image reconstruction keep
   // their own tools. An unambiguous condition can also start from scratch.
   if (!explicit && (!tools.length || !/[0-9]/.test(q))) return;
-  return {...selection, tools};
+  const exclusive=explicit&&tools.length===1&&!hasSource&&!/(?:및|추가로|첨부|복합|함께|지도|사진|서술|설명문|보기까지)/.test(q)
+  return {...selection,tools,...(exclusive&&{exclusive:true})};
 }
 export function toolGuide(c: Creation) {
   const lines = [
-    "창작 도구 · choose only tools fitting the actual request. ? denotes an optional input; omitted options use the stated default. These are executable examples of syntax, not facts.",
+    "문항 조건으로 요소 만들기 · choose only tools fitting the actual request. ? denotes an optional input; omitted options use the stated default. These are executable examples of syntax, not facts.",
   ];
   for (const id of c.tools) {
     const t = authorTool(id)!;
