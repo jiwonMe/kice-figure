@@ -17,6 +17,7 @@ export type GridLink = {
   anchor?: Point
   focus?: Point
   selected: ReadonlySet<string>
+  masked?: ReadonlySet<string>
   tracks: { col: ReadonlySet<number>; row: ReadonlySet<number> }
   label: string
   pick: (p: Point, modifiers?: { shiftKey?: boolean; ctrlKey?: boolean; metaKey?: boolean }) => void
@@ -385,6 +386,7 @@ export function Grid({
                         rowSpan={cell.rowSpan}
                         colSpan={cell.colSpan}
                         aria-selected={selected(p)}
+                        data-masked={link?.masked?.has(pos) || undefined}
                         onContextMenu={
                           link
                             ? (e) => {
@@ -407,6 +409,9 @@ export function Grid({
                         <input
                           data-cell={pos}
                           aria-label={pos + ' ' + headers[col]}
+                          aria-description={
+                            link?.masked?.has(pos) ? '가려진 셀입니다. 인쇄할 때 표시되지 않습니다.' : undefined
+                          }
                           data-ui-hint={cell.locked ? '복합 값 · 세부 설정에서 편집' : value}
                           className={typeof cell.value === 'number' ? 'numeric' : ''}
                           readOnly={cell.locked}

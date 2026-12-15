@@ -1,5 +1,5 @@
 import { selectionRect, type CellGrid, type GridCell } from '../../../src/charts/table-compose'
-import { address, columnName } from '../../../src/workspace/sheet'
+import { address, columnName, readAddress } from '../../../src/workspace/cell-address'
 import type { TableAxis } from '../../../src/charts/table/sizing'
 
 export type BlockMode = 'cursor' | 'block' | 'extend' | 'all'
@@ -75,10 +75,8 @@ export function parseAddress(g: CellGrid, text: string) {
     .split(/\s*:\s*/)
   if (parts.length > 2) return
   function cell(part: string) {
-    const p = part.match(/^([A-Z]{1,4})([1-9]\d*)$/)
-    if (!p) return
-    const col = Array.from(p[1]).reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1
-    return g.map[Number(p[2]) - 1]?.[col]
+    const p = readAddress(part)
+    if (p) return g.map[p.row]?.[p.col]
   }
   const a = cell(parts[0]),
     b = cell(parts.at(-1)!)

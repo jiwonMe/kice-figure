@@ -1,0 +1,148 @@
+.table-host button.table-tear-handle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+  z-index: 3;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1.5px #fff,
+    0 2px 6px #18223445;
+  color: white;
+  background: #097ccc;
+  cursor: move;
+  touch-action: none;
+}
+.table-host button.table-tear-handle:is(:hover, :focus-visible, [data-active]) {
+  background: #0d99ff;
+  outline: 3px solid #169dfc42;
+  outline-offset: 1px;
+}
+.table-host .table-tear-handle svg {
+  width: 14px;
+  height: 14px;
+}
+.table-host .tear-preview,
+.table-host .tear-tip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  top: 0;
+  left: 0;
+}
+.table-host .tear-tip {
+  transform: translate(-50%, calc(-100% - 19px));
+  border-radius: 5px;
+  white-space: nowrap;
+  font: 500 12px/1.4 var(--font);
+  padding: 4px 8px;
+  background: #066fbe;
+  color: white;
+}
+.table-cell[data-masked]:hover {
+  background: repeating-linear-gradient(135deg, #0799ff0d 0 4px, #0799ff22 4px 5px);
+}
+.tear-controls {
+  display: grid;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #ffffff0f;
+}
+.tear-title,
+.tear-sides,
+.tear-steps,
+.tear-steps > div,
+.tear-settings label,
+.tear-reminder {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.tear-title button:first-child {
+  justify-content: flex-start;
+  flex: 1;
+  padding-inline: 3px;
+}
+.tear-title button:first-child svg:first-child {
+  width: 12px;
+  color: #ccc;
+}
+.tear-controls[data-open='true'] .tear-title button:first-child svg:first-child {
+  transform: rotate(90deg);
+}
+.tear-title span {
+  color: #8bcfff;
+  margin-left: auto;
+  padding-right: 3px;
+}
+.tear-controls button {
+  padding: 4px 7px;
+  min-height: 26px;
+}
+.tear-sides button {
+  flex: 1;
+  background: #ffffff09;
+  height: 34px;
+  padding: 4px 6px;
+}
+.tear-sides button svg {
+  width: 24px;
+  height: 19px;
+}
+.tear-steps {
+  flex-wrap: wrap;
+}
+.tear-steps > div {
+  gap: 0;
+  background: #0985ee22;
+  border-radius: 6px;
+  color: #93d6ff;
+}
+.tear-steps > div button {
+  padding-inline: 5px;
+  color: inherit;
+}
+.tear-steps > div button svg {
+  width: 12px;
+}
+.tear-settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.tear-settings label {
+  justify-content: space-between;
+  color: #ddd;
+}
+.tear-settings label .number-entry {
+  width: 56%;
+  text-align: right;
+  padding-inline: 6px;
+}
+.tear-settings button {
+  background: #ffffff0a;
+}
+.tear-controls p {
+  margin: 0;
+  color: #b7b7bc;
+  font-size: 11.5px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.tear-reminder {
+  flex-wrap: wrap;
+  padding: 8px;
+  border-radius: 7px;
+  background: #faad3e13;
+}
+.tear-reminder p {
+  color: #ffca7f;
+}
+.tear-reminder button {
+  background: #ffffff0f;
+}
+.table-side .sheet td[data-masked],
+.sheet-dialog .sheet td[data-masked] {
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgb(203 137 30 / 0.17) 5px 7px);
+}

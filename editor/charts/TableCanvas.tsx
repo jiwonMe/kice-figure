@@ -9,6 +9,7 @@ import { markPath } from '../model'
 import { InlineText, textOfLayer, type TextHit } from '../print/InlineText'
 import type { LabelMap } from '../print/text-bindings'
 import { ChoiceHandles } from './choices/ChoiceHandles'
+import { TearGrip } from './table/TearGrip'
 import { FillGrip } from './table/FillGrip'
 import { AnswerGrip } from './AnswerGrip'
 import { DividerGrip, DiagonalTargets, diagonalEditor } from './DiagonalCell'
@@ -248,6 +249,7 @@ export function TableCanvas(props: Props) {
               role="gridcell"
               aria-label={c.id}
               aria-selected={chosen.has(c)}
+              data-masked={s.mask?.covered(c.row, c.col, c.colSpan) || undefined}
               aria-description={cellValue(c.cell) || '빈 셀'}
               aria-colindex={c.col + 1}
               aria-rowindex={c.row + 1}
@@ -267,7 +269,10 @@ export function TableCanvas(props: Props) {
             ),
           )}
         </div>
-        {!editing && !pan && active && !s.tracks && <FillGrip s={s} z={z} />}
+        {!editing && !pan && m.tear && s.mask && <TearGrip s={s} z={z} tear={m.tear} layout={s.mask} />}
+        {!editing && !pan && active && !s.mask?.covered(active.row, active.col, active.colSpan) && !s.tracks && (
+          <FillGrip s={s} z={z} />
+        )}
         {!editing && !pan && active && hasCellDecoration(active, 'blank') && (
           <AnswerGrip
             key={active.id}

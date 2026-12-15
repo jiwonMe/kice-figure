@@ -30,6 +30,7 @@ const colors = [
 export function TableTools({ s }: { s: TableSession }) {
   const { active: q, selected, mode, up, folded, diagonal, paint } = s
   if (!q) return null
+  const masked = s.mask?.covered(q.row, q.col, q.colSpan)
   const size = q.style.fontSize ?? 18
   const sameSize = selected.every((c) => (c.style.fontSize ?? 18) === size)
   const fill = q.style.fill ?? '#ffffff'
@@ -268,8 +269,10 @@ export function TableTools({ s }: { s: TableSession }) {
               </>
             )}
           </>
+        ) : masked ? (
+          <span>가린 셀은 인쇄되지 않습니다.</span>
         ) : null}
-        {(mode !== 'cursor' || selected.length > 1 || s.message) && (
+        {(mode !== 'cursor' || selected.length > 1 || s.message || masked) && (
           <button onClick={() => s.open('shortcuts')} aria-label="표 단축키" data-ui-hint="">
             <Keyboard />
           </button>

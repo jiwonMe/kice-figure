@@ -25,6 +25,11 @@ import {
   ArrowDownToLine,
   ArrowRightToLine,
   FlipHorizontal2,
+  ScissorsLineDashed,
+  Undo2,
+  CornerRightDown,
+  CornerLeftDown,
+  Plus,
 } from 'lucide-react'
 import {
   DropdownMenu,
@@ -239,6 +244,29 @@ export function TableMenu({ s }: { s: TableSession }) {
         <Item onSelect={() => s.open('split')}>
           <TableCellsSplit />셀 나누기{block && shortcut('S')}
         </Item>
+        {!m.choices && (
+          <Group name="모서리 가리기" icon={<ScissorsLineDashed />}>
+            <Item onSelect={() => s.cut('right')}>
+              <CornerRightDown />
+              {s.tearAddress('right')}부터 오른쪽 아래
+            </Item>
+            <Item onSelect={() => s.cut('left')}>
+              <CornerLeftDown />
+              {s.tearAddress('left')}부터 왼쪽 아래
+            </Item>
+            {m.tear && (
+              <>
+                <Item onSelect={() => s.cut(m.tear?.side ?? 'right', true)}>
+                  <Plus />이 셀에서 계단 추가
+                </Item>
+                <Item onSelect={() => s.setTear()}>
+                  <Undo2 />
+                  가림 해제
+                </Item>
+              </>
+            )}
+          </Group>
+        )}
         <Group name="크기와 서식" icon={<Grid2x2 />}>
           <Item disabled={cols.length < 2} onSelect={() => s.size('col', 'equal')}>
             <AlignHorizontalSpaceAround />열 너비 같게{shortcut('W')}

@@ -16,7 +16,9 @@ import {
   type GridCell,
   type CellGrid,
 } from '../../../src/charts/table-compose'
-import type { TableBorder, TableMark, TableStyle } from '../../../src/charts/table-types'
+import { tearLayout, tearAddresses, setTearAddresses } from '../../../src/charts/table/tear'
+import { address } from '../../../src/workspace/cell-address'
+import type { TableBorder, TableMark, TableStyle, TableTear } from '../../../src/charts/table-types'
 import { decorateCells, hasCellDecoration, type CellDecoration } from '../../../src/charts/table-decoration'
 import { diagonalOf } from '../../../src/charts/table-diagonal'
 import {
@@ -56,6 +58,7 @@ export function useTableSession(props: TableProps) {
   const { id, warn } = props
   const grid = useMemo(() => cellGrid(m), [m])
   const { cells, view, columns, rows } = grid
+  const mask = useMemo(() => m.tear && tearLayout(m.tear, grid.xs, grid.ys), [grid, m.tear])
   const [selection, select] = useState<Selection>()
   const [mode, setMode] = useState<BlockMode>('cursor')
   const [editing, edit] = useState<Editing>()
@@ -203,7 +206,7 @@ export function useTableSession(props: TableProps) {
       after?.(result)
       if (
         !document.activeElement?.closest(
-          '.cell-answer-grip,.paint-picker,.number-entry,.table-outlet,.table-popover,.sheet-dialog',
+          '.table-tear-handle,.cell-answer-grip,.paint-picker,.number-entry,.table-outlet,.table-popover,.sheet-dialog',
         )
       )
         focus()
@@ -212,6 +215,48 @@ export function useTableSession(props: TableProps) {
       warn(error instanceof Error ? error.message : '표를 수정할 수 없습니다.')
       return false
     }
+  }
+  function tearAddress(side = m.tear?.side ?? 'right') {
+    if (!selected.length) return address(rows.length - 1, side === 'left' ? 0 : columns.length - 1)
+    const q = selectionRect(selected)
+    return address(q.row, side === 'left' ? q.col + q.colSpan - 1 : q.col)
+  }
+  function setTear(tear?: TableTear, key?: string) {
+    return change(
+      () => {
+        const next = { ...m }
+        if (!tear) {
+          delete next.tear
+          return next
+        }
+        const edge = tearLayout(tear, grid.xs, grid.ys)
+        if (cells.every((q) => edge.covered(q.row, q.col, q.colSpan)))
+          throw Error('표 전체가 가려져요. 시작할 셀을 옮겨 주세요.')
+        next.tear = setTearAddresses(
+          tear,
+          edge.handles.map((q) => address(q.row, q.col)),
+        )
+        return next
+      },
+      undefined,
+      key,
+    )
+  }
+  function cut(side: 'left' | 'right', add = false) {
+    const start = tearAddress(side)
+    if (add && m.tear) {
+      const keys = tearAddresses(m.tear)
+      if (keys.length >= 16) {
+        note('찢김은 16곳까지 지정할 수 있습니다.')
+        return
+      }
+      const next = setTearAddresses(m.tear, [...keys, start])
+      if (tearLayout(next, grid.xs, grid.ys).handles.length <= keys.length) {
+        note('기존 가림과 겹치지 않는 셀을 선택하세요.')
+        return
+      }
+      setTear(next)
+    } else setTear({ start, side })
   }
   function selectResult(action: () => TableEdit, key?: string) {
     let ids: string[] = []
@@ -379,6 +424,10 @@ export function useTableSession(props: TableProps) {
     advance,
     closeEdit,
     change,
+    cut,
+    tearAddress,
+    setTear,
+    mask,
     line,
     add,
     move,

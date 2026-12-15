@@ -1,3 +1,4 @@
+import { tearLayout } from '../../../src/charts/table/tear'
 import { cellGrid } from '../../../src/charts/table-compose'
 import type { TableMark } from '../../../src/charts/table-types'
 
@@ -12,6 +13,7 @@ export function captionHeight(table: TableMark) {
 // only the runs on which two *different* cells actually meet.
 export function tableEdges(mark: TableMark) {
   const grid = mark.rows?.length && !mark.from ? cellGrid(mark) : undefined
+  const mask = mark.tear && grid ? tearLayout(mark.tear, grid.xs, grid.ys) : undefined
   function runs(col: boolean, i: number) {
     if (!grid) return
     const { xs, ys, map } = grid
@@ -21,6 +23,12 @@ export function tableEdges(mark: TableMark) {
       const before = col ? map[j][i] : map[i][j]
       const after = col ? map[j][i + 1] : map[i + 1]?.[j]
       if (before === after) continue
+      if (
+        mask &&
+        mask.covered(before.row, before.col, before.colSpan) &&
+        (!after || mask.covered(after.row, after.col, after.colSpan))
+      )
+        continue
       const previous = out.at(-1)
       if (previous?.[1] === positions[j]) previous[1] = positions[j + 1]
       else out.push([positions[j], positions[j + 1]])

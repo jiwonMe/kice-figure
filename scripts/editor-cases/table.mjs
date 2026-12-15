@@ -31,6 +31,81 @@ async function table({page, wait}) {
 }
 
 export default {
+  async tableTear(ctx) {
+    const {page, wait, shot, get} = ctx;
+    const {cell, select, value, press, clip, button} = await table(ctx);
+    await select("B2");
+    await clip("표제\t20\t30\n15\t35\t45\n10\t40\t60");
+    await wait();
+    await cell("D3").click({button: "right"});
+    await page.getByRole("menuitem", {name: "모서리 가리기"}).hover();
+    await page.getByRole("menuitem", {name: "B2부터 오른쪽 아래"}).waitFor();
+    await press("Escape");
+    await press("Escape");
+    await select("D3");
+    await cell("D3").click({button: "right"});
+    await page.getByRole("menuitem", {name: "모서리 가리기"}).hover();
+    await page.getByRole("menuitem", {name: "D3부터 오른쪽 아래"}).click();
+    await wait();
+    const grip = (id) => button("찢김 시작점 " + id);
+    await grip("D3").waitFor();
+    const hidden = () => page.locator(".table-body [data-masked]").count();
+    assert.equal(await hidden(), 2);
+    assert.equal(await value("D3"), "45");
+    const ink = () => page.locator(".drawing svg").first().textContent();
+    assert(!(await ink()).includes("45"));
+    await grip("D3").focus();
+    await press("ArrowLeft");
+    await wait();
+    await grip("C3").waitFor();
+    assert.equal(await hidden(), 4);
+    await select("B4");
+    await button("찢김 계단 추가").click();
+    await wait();
+    assert.equal(await hidden(), 5);
+    assert.equal(await page.locator(".table-side td[data-masked]").count(), 5);
+    await shot("table-tear-dock");
+    const h = await grip("C3").boundingBox();
+    const c = await cell("C3").boundingBox();
+    await page.mouse.move(h.x + h.width / 2, h.y + h.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(h.x + h.width / 2 + c.width, h.y + 10, {steps: 6});
+    await page.locator(".tear-tip").waitFor();
+    await shot("table-tear-move");
+    await page.mouse.up();
+    await wait();
+    assert.equal(await hidden(), 4);
+    await button("가린 값 비우기").click();
+    await wait();
+    assert.equal(await value("C3"), "35");
+    assert.equal(await value("D3"), "");
+    assert.equal(await value("B4"), "");
+    await press("Control+z");
+    await wait(250);
+    assert.equal(await value("D3"), "45");
+    await button("가림 해제").click();
+    await wait();
+    assert.equal(await hidden(), 0);
+    assert.equal((await get()).tear, undefined);
+  },
+  async tableTornReference({page, open, wait, shot, get}) {
+    await open("JSON", "2025-CSAT-kyungje-Q11-T01");
+    await page.locator('.layer[data-layer-id="0"] .name').first().click();
+    await wait();
+    await page.getByRole("button", {name: "찢김 시작점 E3"}).waitFor();
+    const cell = page.locator(".table-body").getByRole("gridcell", {name: "D3", exact: true});
+    await cell.dblclick();
+    const ed = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    assert.equal(await ed.inputValue(), "20");
+    await ed.fill("25");
+    await ed.press("Enter");
+    await wait();
+    await shot("table-tear-exam");
+    const m = await get();
+    assert.equal(m.rows[2].cells[3], "25");
+    assert.equal(m.tear.start, "E3");
+  },
+
   async tableDragFill(ctx) {
     const {page, wait, shot} = ctx;
     const {cell, clip, select, value, press, count} = await table(ctx);

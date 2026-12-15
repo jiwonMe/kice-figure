@@ -21,6 +21,7 @@ import { cellValue } from '../../../src/charts/table-compose'
 import { NumberInput } from '../../components/ui/number-input'
 import { Spreadsheet, type GridLink } from '../Spreadsheet'
 import { paired, modes } from './selection'
+import { TearControls } from './TearControls'
 import { tableKey } from './keyboard'
 import type { TableSession } from './useTableSession'
 
@@ -155,6 +156,9 @@ export function TablePanel({ s }: { s: TableSession }) {
     anchor: s.anchor,
     focus: active,
     selected: new Set(selected.map((c) => c.id)),
+    masked: s.mask
+      ? new Set(grid.cells.filter((q) => s.mask?.covered(q.row, q.col, q.colSpan)).map((q) => q.id))
+      : undefined,
     tracks: { row: new Set(s.indices('row')), col: new Set(s.indices('col')) },
     label: s.label,
     pick: (p, mods) => s.pick(grid.view(p.row, p.col), mods),
@@ -256,6 +260,7 @@ export function TablePanel({ s }: { s: TableSession }) {
           )}
         </>
       )}
+      {!s.m.choices && <TearControls s={s} />}
     </div>
   )
 }

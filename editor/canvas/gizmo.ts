@@ -292,7 +292,7 @@ export function gizmo(
         if (table.width !== undefined) edits.push([[...p, 'width'], table.width + delta])
         return edits
       },
-      { kind: 'tableEdge', column: true, span: height, value: x - ox - table.x, lift },
+      { kind: 'tableEdge', column: true, span: height, value: x - ox - table.x, runs: runs(true, columns.length-1), lift },
     )
   }
   if (!boxes.length) boxes.push(box)
