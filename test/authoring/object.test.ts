@@ -79,6 +79,20 @@ test("a single inspector edit updates both aligned charts and both lenses at the
   assert.equal(a.series[0].knots[1].x, 5);
   assert.equal(b.series[0].knots[1].x, 3);
   assert.equal(a.xAxis.unit, b.xAxis.unit);
+  for (const v of [1, 5])
+    for (const f of [6, 12])
+      for (const t of [1, 6]) {
+        const [first, , second] = retune(mark, {v, f, t}).mark.marks;
+        assert(first.type === "signalPlot" && second.type === "signalPlot");
+        assert.equal(first.xAxis.unit, a.xAxis.unit);
+        assert.equal(first.yAxis.unit, a.yAxis.unit);
+        assert.equal(second.yAxis.unit, a.yAxis.unit);
+        assert.equal(first.y, a.y);
+        assert.deepEqual(
+          first.yAxis.ticks?.map((row) => row.at),
+          [v, f],
+        );
+      }
   const lens = linkedObject(lensPair, center, page).mark;
   for (const profile of ["convex", "concave"])
     for (const distance of [15, 20, 38, 40]) {

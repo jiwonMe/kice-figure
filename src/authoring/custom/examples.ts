@@ -65,7 +65,7 @@ export const ramp: ToolSpec = {
   description:
     "처음 속력과 가속 시간으로 같은 방향으로 출발한 두 물체의 속도 변화를 비교합니다. 두 그래프는 축척이 같습니다.",
   root: "root",
-  state: {v: 2, t: 4, f: 6, values: true},
+  state: {v: 2, t: 4, f: 8, values: true},
   elements: {
     root: {type: "Figure", props: {columns: 2}, children: ["speed", "time", "end", "show", "one", "two"]},
     speed: slider("v", "처음 속력(m/s)", 1, 5),
@@ -76,6 +76,7 @@ export const ramp: ToolSpec = {
       type: "motion",
       caption: "(가)",
       props: {
+        ceiling: 12,
         data: [
           [0, state("v")],
           [state("t"), state("f")],
@@ -88,6 +89,7 @@ export const ramp: ToolSpec = {
       type: "motion",
       caption: "(나)",
       props: {
+        ceiling: 12,
         data: [
           [0, state("v")],
           [calc("8-t"), state("v")],

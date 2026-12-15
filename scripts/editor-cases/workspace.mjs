@@ -524,8 +524,13 @@ export default {
     const first = await get();
     assert(first.parameters.spec.state.t > 4);
     assert.equal(first.marks[0].series[0].knots[1].x + first.marks[2].series[0].knots[1].x, 8);
-    await drag(h("나중 속력(m/s) 1"), 0, -28);
-    assert((await value("f")) > 6);
+    const end = h("나중 속력(m/s) 1");
+    const before = await end.boundingBox();
+    await drag(end, 0, -28);
+    assert((await value("f")) > first.parameters.spec.state.f);
+    const after = await end.boundingBox();
+    assert(before.y - after.y > 16 && Math.abs(before.x - after.x) < 1, "the knot follows the vertical drag");
+    assert.equal((await get()).marks[0].yAxis.unit, first.marks[0].yAxis.unit);
     await shot("shared-motion-moved");
   },
   async sharedObject({page, insert, get, wait, shot, json}) {

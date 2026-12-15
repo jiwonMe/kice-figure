@@ -1,5 +1,5 @@
 import {defineTool} from "../model.js";
-import {choice, ensure, flag, rows} from "../fields.js";
+import {choice, ensure, flag, numberField, optional, rows} from "../fields.js";
 import {tickPositions, windowSize, caption, yTick} from "../measure.js";
 import {label, plot} from "../plot.js";
 import type {SignalKnot} from "../../charts/signal-types.js";
@@ -33,8 +33,9 @@ export const motion = defineTool({
     values: flag("축에 수치 표시", true),
     dots: flag("측정점 표시", false),
     shared: flag("같은 물리량끼리 축 맞춤", true),
+    ceiling: optional(numberField("조절할 세로축 최댓값 · 0은 자동", 0, 0, 10000)),
   },
-  draw({quantity, data, guides, values, dots, shared}, peers) {
+  draw({quantity, data, guides, values, dots, shared, ceiling}, peers) {
     ensure(
       data.every(([t], i) => t >= 0 && t <= 10000 && (!i || t > data[i - 1][0])),
       "시간은 0~10,000초 범위에서 증가하는 순서로 입력하세요.",
@@ -45,7 +46,19 @@ export const motion = defineTool({
     const domain = group.length > 1 ? group.flatMap((q) => q.data) : data;
     const xs = domain.map((q) => q[0]),
       levels = domain.map((q) => q[1]);
-    const {w, h, maxX, minY, maxY, ux, uy} = windowSize(xs, levels);
+    // A rescaled axis would keep the highest point pinned while dragging it.
+    // Size an adjustable plot for the whole range, including one-unit labels.
+    const high = Math.max(ceiling, ...group.map((q) => q.ceiling));
+    const auto = windowSize(xs, levels);
+    const {maxX} = auto;
+    const low = Math.min(0, ...levels);
+    const span = Math.max(high, ...levels) - low;
+    const minY = high && low < 0 ? low - 0.09 * span : auto.minY;
+    const maxY = high ? low + 1.09 * span : auto.maxY;
+    const w = high ? 337 : auto.w,
+      h = high ? 315 : auto.h;
+    const ux = w / maxX,
+      uy = h / (maxY - minY);
     ensure(
       data.every((pair) => pair.every((n) => !n || Math.abs(n) >= 0.00001)),
       "눈금을 읽을 수 있도록 시간이나 측정값 단위를 바꿔 주세요.",
