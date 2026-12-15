@@ -70,6 +70,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
         " depth backWidth skew legs pitch tilt screenSkew offset cornerSize plateHeight columnX columnHeight size spacing foot stem collar startLead endLead reach overhang altitude arc",
     ),
   ],
+  particleScene: [22, 1.25, lengths(guides + " signWidth centerDot dot skew length amplitude startGap endGap spacing")],
   glassware: [
     22,
     1.26,

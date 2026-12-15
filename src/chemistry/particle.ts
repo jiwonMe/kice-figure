@@ -12,8 +12,18 @@ export function particleScene(m: ParticleSceneMark) {
     p = new DiagramPainter(sw);
   for (const {q, d} of frames) p.path(d, q.strokeWidth ?? sw, q.fill, "black", undefined, q.dash);
   function drawTracks(front: boolean) {
-    for (const {guide: g, a, b, wave, head} of guides) {
+    for (const {guide: g, a, b, wave, head, dots} of guides) {
       if ((g.foreground ?? g.kind === "dimension") !== front) continue;
+      if (dots) {
+        for (const point of dots.points) {
+          p.circle(point.x, point.y, dots.radius, 0, g.stroke ?? "black");
+        }
+        if (g.label)
+          p.label(g, "label", () =>
+            offsetLabel(p, {text: g.label!, dx: g.dx, dy: g.dy, fontSize: g.fontSize}, dots.tag, fs),
+          );
+        continue;
+      }
       if (!wave) {
         diagramGuide(p, g, a, b, fs);
         continue;
@@ -27,7 +37,9 @@ export function particleScene(m: ParticleSceneMark) {
     }
   }
   drawTracks(false);
+  let mask: {frame: string; marks: typeof p.marks} | undefined;
   for (const t of particles) {
+    const start = p.marks.length;
     const {x, y, q, r, d, shape, style: s, satellite} = t;
     const stroke = s.stroke ?? "black",
       w = s.strokeWidth ?? (shape === "point" ? 0 : sw);
@@ -91,8 +103,18 @@ export function particleScene(m: ParticleSceneMark) {
       if (shape === "positive") p.line(x, y - u, x, y + u, line, stroke);
     }
     if (s.centerDot) p.circle(x, y, s.centerDot, 0, stroke);
+    if (t.frame?.q.clip) {
+      const body = p.marks.splice(start);
+      if (mask?.frame === t.frame.q.id) mask.marks.push(...body);
+      else {
+        mask = {frame: t.frame.q.id, marks: body};
+        p.marks.push({type: "group", clip: {path: {signal: JSON.stringify(t.frame.d)}}, marks: body});
+      }
+    } else mask = undefined;
   }
   drawTracks(true);
+  for (const {guide, dots} of guides)
+    if (dots && guide.dots?.tag) offsetLabel(p, guide.dots.tag, dots.tag, fs, fs * 2, -fs * 2, 0);
   for (const {q, at} of frames) {
     offsetLabel(p, q.label, q, fs);
     offsetLabel(p, q.caption, at(0, 1), fs, 0, fs * 0.94);

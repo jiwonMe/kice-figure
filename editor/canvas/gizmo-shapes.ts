@@ -221,6 +221,8 @@ export type ParticleShape =
  | {kind:'sampleBody';x:number;y:number;r:number;d:string;peers:string}
  | {kind:'sampleRadius';angle:number;r:number;shared:boolean}
  | {kind:'sampleSolo';angle:number}
+ | {kind:'sampleRotate';angle:number;r:number}
+ | {kind:'bondSize';r:number;angle:number;dot:number}
  | {kind:'sampleOrbit';angle:number;r:number;satellite:boolean}
 export type SurfaceShape =
  | {kind:'surfaceGrip';part:'site'|'angle'|'light'|'pitch'|'depth'|'opening'|'rim'|'gap'|'phase';x:number;y:number;d?:string;angle:number;value:number;unit?:string;hint:string}

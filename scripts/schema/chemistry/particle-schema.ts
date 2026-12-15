@@ -34,6 +34,7 @@ const frame = object(
     id,
     ...position,
     shape: {enum: ["box", "ellipse"]},
+    clip: flag,
     width: positive,
     height: positive,
     skew: number,
@@ -59,12 +60,16 @@ const item = object(
   },
   ["id", "x", "y", "species"],
 );
-const guide = measurementSchema({oneOf: [id, object(position, ["x", "y"])]}).guide;
+const guide = measurementSchema({oneOf: [id, object({...position, frame: id}, ["x", "y"])]}).guide;
 const track = object(
   {
     ...guide.properties,
     surface: flag,
     foreground: flag,
+    dots: object(
+      {radius: positive, spacing: positive, count: {type: "integer", minimum: 1, maximum: 128}, tag: offsetLabel},
+      ["radius"],
+    ),
     startGap: zero,
     endGap: zero,
     wave: object({cycles: {type: "integer", minimum: 1, maximum: 128}, amplitude: positive}, ["cycles", "amplitude"]),

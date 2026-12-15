@@ -1,0 +1,156 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 360, "height": 312},
+  "description": "2027-JUN-chem2-Q02-F01 · 분자 간 점선 결합 · 원형 구역 안의 물 분자 묶음과 분자 간 점선, 원자 범례 및 기호",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "particleScene",
+      "x": 191.728,
+      "y": 134.592,
+      "fontSize": 22.448,
+      "strokeWidth": 1.13216,
+      "frames": [
+        {
+          "id": "A",
+          "x": -100.528,
+          "y": -16.592,
+          "width": 160.4544,
+          "height": 160.4544,
+          "shape": "ellipse",
+          "clip": true,
+          "caption": {"text": "(가)", "dx": 50.3, "dy": 85.8, "fontSize": 29.2}
+        },
+        {"id": "범례", "x": 35.972, "y": 80.308, "width": 84.7, "height": 63.4, "strokeWidth": 0.91744}
+      ],
+      "species": [
+        {"id": "O", "radius": 8.61808, "fill": "#bababa", "highlight": "#fff"},
+        {"id": "H", "radius": 3.904, "fill": "#535353", "highlight": "#aaa"}
+      ],
+      "particles": [
+        {"x": -62.7568, "y": -38.8448, "id": "A1O", "species": "O", "cluster": "A1", "frame": "A"},
+        {"x": -56.4128, "y": -42.7488, "id": "A1H1", "species": "H", "cluster": "A1", "frame": "A"},
+        {"x": -62.7568, "y": -45.6768, "id": "A1H2", "species": "H", "cluster": "A1", "frame": "A"},
+        {"x": -32.9888, "y": -65.0992, "id": "A2H2", "species": "H", "cluster": "A2", "frame": "A"},
+        {"x": -32.0128, "y": -56.3152, "id": "A2O", "species": "O", "cluster": "A2", "frame": "A"},
+        {"x": -30.5488, "y": -63.1472, "id": "A2H1", "species": "H", "cluster": "A2", "frame": "A"},
+        {"x": -7.1248, "y": -40.016, "id": "A3H2", "species": "H", "cluster": "A3", "frame": "A"},
+        {"x": -1.2688, "y": -39.04, "id": "A3O", "species": "O", "cluster": "A3", "frame": "A"},
+        {"x": -0.2928, "y": -45.872, "id": "A3H1", "species": "H", "cluster": "A3", "frame": "A"},
+        {"x": 23.0336, "y": -52.3136, "id": "A4H1", "species": "H", "cluster": "A4", "frame": "A"},
+        {"x": 37.3808, "y": -52.216, "id": "A4H2", "species": "H", "cluster": "A4", "frame": "A"},
+        {"x": 29.3776, "y": -56.608, "id": "A4O", "species": "O", "cluster": "A4", "frame": "A"},
+        {"x": 59.6336, "y": -46.4576, "id": "A5H2", "species": "H", "cluster": "A5", "frame": "A"},
+        {"x": 58.6576, "y": -39.1376, "id": "A5O", "species": "O", "cluster": "A5", "frame": "A"},
+        {"x": 66.4656, "y": -35.2336, "id": "A5H1", "species": "H", "cluster": "A5", "frame": "A"},
+        {"x": -68.0272, "y": 1.2688, "id": "A6H2", "species": "H", "cluster": "A6", "frame": "A"},
+        {"x": -62.8544, "y": -3.0256, "id": "A6O", "species": "O", "cluster": "A6", "frame": "A"},
+        {"x": -62.2688, "y": -11.224, "id": "A6H1", "species": "H", "cluster": "A6", "frame": "A"},
+        {"x": 4.5872, "y": 1.3664, "id": "A7H2", "species": "H", "cluster": "A7", "frame": "A"},
+        {"x": -1.2688, "y": -2.928, "id": "A7O", "species": "O", "cluster": "A7", "frame": "A"},
+        {"x": -0.8784, "y": -11.0288, "id": "A7H1", "species": "H", "cluster": "A7", "frame": "A"},
+        {"x": 65.9776, "y": -0.0976, "id": "A8H2", "species": "H", "cluster": "A8", "frame": "A"},
+        {"x": 60.8048, "y": -2.8304, "id": "A8O", "species": "O", "cluster": "A8", "frame": "A"},
+        {"x": 61.0976, "y": -9.8576, "id": "A8H1", "species": "H", "cluster": "A8", "frame": "A"},
+        {"x": -39.4304, "y": 10.5408, "id": "A9H2", "species": "H", "cluster": "A9", "frame": "A"},
+        {"x": -32.0128, "y": 14.4448, "id": "A9O", "species": "O", "cluster": "A9", "frame": "A"},
+        {"x": -25.5712, "y": 9.9552, "id": "A9H1", "species": "H", "cluster": "A9", "frame": "A"},
+        {"x": 35.3312, "y": 13.9568, "id": "A10H2", "species": "H", "cluster": "A10", "frame": "A"},
+        {"x": 29.4752, "y": 14.64, "id": "A10O", "species": "O", "cluster": "A10", "frame": "A"},
+        {"x": 34.2576, "y": 10.1504, "id": "A10H1", "species": "H", "cluster": "A10", "frame": "A"},
+        {"x": -31.0368, "y": 42.2608, "id": "A11H2", "species": "H", "cluster": "A11", "frame": "A"},
+        {"x": -32.0128, "y": 50.4592, "id": "A11O", "species": "O", "cluster": "A11", "frame": "A"},
+        {"x": -25.2784, "y": 53.8752, "id": "A11H1", "species": "H", "cluster": "A11", "frame": "A"},
+        {"x": 36.6, "y": 51.1424, "id": "A12H2", "species": "H", "cluster": "A12", "frame": "A"},
+        {"x": 29.5728, "y": 50.752, "id": "A12O", "species": "O", "cluster": "A12", "frame": "A"},
+        {"x": 30.0608, "y": 42.3584, "id": "A12H1", "species": "H", "cluster": "A12", "frame": "A"},
+        {"x": -0.3904, "y": 75.8352, "id": "A13H2", "species": "H", "cluster": "A13", "frame": "A"},
+        {"x": -1.5616, "y": 68.2224, "id": "A13O", "species": "O", "cluster": "A13", "frame": "A"},
+        {"x": 5.4656, "y": 63.8304, "id": "A13H1", "species": "H", "cluster": "A13", "frame": "A"},
+        {
+          "id": "keyH",
+          "frame": "범례",
+          "x": -26.352,
+          "y": -11.9072,
+          "species": "H",
+          "label": {"text": "수소", "fontSize": 23.0336, "dx": 40.016, "dy": 0}
+        },
+        {
+          "id": "keyO",
+          "frame": "범례",
+          "x": -26.352,
+          "y": 15.0304,
+          "species": "O",
+          "label": {"text": "산소", "fontSize": 23.0336, "dx": 40.016, "dy": 0}
+        }
+      ],
+      "guides": [
+        {
+          "from": "A5O",
+          "to": "A8O",
+          "surface": true,
+          "dots": {
+            "radius": 1.42496,
+            "spacing": 6.03168,
+            "tag": {
+              "text": "ㄱ",
+              "circle": 13.1,
+              "leader": true,
+              "dx": 73.7688,
+              "dy": -13.716,
+              "fontSize": 21.3,
+              "box": {"width": 78, "height": 34}
+            }
+          }
+        },
+        {"from": "A1O", "to": "A2O", "surface": true, "dots": {"radius": 1.42496, "spacing": 6.03168}},
+        {"from": "A1O", "to": "A6O", "surface": true, "dots": {"radius": 1.42496, "spacing": 6.03168}},
+        {"from": "A2O", "to": "A3O", "surface": true, "dots": {"radius": 1.42496, "spacing": 6.03168}},
+        {"from": "A3O", "to": "A4O", "surface": true, "dots": {"radius": 1.42496, "spacing": 6.03168}},
+        {"from": "A4O", "to": "A5O", "surface": true, "dots": {"radius": 1.42496, "spacing": 6.03168}},
+        {"from": "A3O", "to": "A7O", "surface": true, "dots": {"radius": 1.42496, "spacing": 6.03168}},
+        {"from": "A6O", "to": "A9O", "surface": true, "dots": {"radius": 1.42496, "spacing": 6.03168}},
+        {"from": "A7O", "to": "A9O", "surface": true, "dots": {"radius": 1.42496, "spacing": 6.03168}},
+        {"from": "A7O", "to": "A10O", "surface": true, "dots": {"radius": 1.42496, "spacing": 6.03168}},
+        {"from": "A8O", "to": "A10O", "surface": true, "dots": {"radius": 1.42496, "spacing": 6.03168}},
+        {"from": "A9O", "to": "A11O", "surface": true, "dots": {"radius": 1.42496, "spacing": 6.03168}},
+        {"from": "A10O", "to": "A12O", "surface": true, "dots": {"radius": 1.42496, "spacing": 6.03168}},
+        {"from": "A11O", "to": "A13O", "surface": true, "dots": {"radius": 1.42496, "spacing": 6.03168}},
+        {"from": "A12O", "to": "A13O", "surface": true, "dots": {"radius": 1.42496, "spacing": 6.03168}},
+        {
+          "from": "A4O",
+          "to": {"frame": "A", "x": 28.9872, "y": -75.4448},
+          "surface": true,
+          "dots": {"radius": 1.42496, "spacing": 6.03168}
+        },
+        {
+          "from": "A6O",
+          "to": {"frame": "A", "x": -80.3248, "y": 6.5392},
+          "surface": true,
+          "dots": {"radius": 1.42496, "spacing": 6.03168}
+        },
+        {
+          "from": "A8O",
+          "to": {"frame": "A", "x": 78.7632, "y": 6.5392},
+          "surface": true,
+          "dots": {"radius": 1.42496, "spacing": 6.03168}
+        },
+        {
+          "from": "A11O",
+          "to": {"frame": "A", "x": -50.0688, "y": 61.1952},
+          "surface": true,
+          "dots": {"radius": 1.42496, "spacing": 6.03168}
+        },
+        {
+          "from": "A12O",
+          "to": {"frame": "A", "x": 45.5792, "y": 60.2192},
+          "surface": true,
+          "dots": {"radius": 1.42496, "spacing": 6.03168}
+        }
+      ],
+      "name": "물 분자 배열",
+      "annotations": [{"text": "결합", "x": 99.472, "y": -51.192, "fontSize": 23.5}]
+    }
+  ]
+}

@@ -66,6 +66,14 @@ export function removeParticlePart(m: ParticleSceneMark, key: string) {
     next.species.splice(i, 1);
   } else {
     const f = next.frames!.splice(i, 1)[0];
+    for (const guide of next.guides ?? []) {
+      for (const end of [guide.from, guide.to]) {
+        if (typeof end === "string" || end.frame !== f.id) continue;
+        end.x += f.x;
+        end.y += f.y;
+        delete end.frame;
+      }
+    }
     for (const item of next.particles)
       if (item.frame === f.id) {
         item.x += f.x;

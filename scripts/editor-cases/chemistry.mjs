@@ -456,6 +456,61 @@ export default {
     await wait(370);
     assert.equal((await get()).layers[0].samples[250][1], 0.42);
   },
+  async waterMolecule({page, insert, wait, get, pick, shot, h, drag, tap}) {
+    await insert("waterMolecule");
+    const key=async k=>{await page.keyboard.press(k);await wait(280)};
+    const src=await get();
+    assert(src.type==="particleScene" && src.particles.length===3);
+    await key("Shift+Digit2");
+    await tap(h("O1 입자"));
+    await shot("water-molecule");
+    await drag(h("O1 묶음 회전"),39,43);
+    const turned=await get();
+    assert.notEqual(turned.particles[1].x,src.particles[1].x);
+    assert.deepEqual(turned.particles[0],src.particles[0]);
+    await key("Control+Shift+g");
+    const free=await get();
+    assert(free.particles.every(q=>!q.cluster));
+    await page.keyboard.down("Shift");
+    await tap(h("H1 입자"));
+    await page.keyboard.up("Shift");
+    await shot("water-pair");
+    await key("Control+g");
+    const grouped=await get();
+    assert(grouped.particles[0].cluster&&grouped.particles[0].cluster===grouped.particles[1].cluster);
+    assert.equal(grouped.particles[2].cluster,undefined);
+    await key("Control+d");
+    const more=await get();
+    assert.equal(more.particles.length,5);
+    assert.notEqual(more.particles[3].cluster,more.particles[0].cluster);
+    await key("Shift+Digit1");
+    await tap(h("O1 입자"));
+    await pick("점선 결합", more.particles[3].id);
+    const bonded=await get();
+    assert.equal(bonded.guides[0].to, more.particles[3].id);
+    await shot("water-bond");
+    await drag(h("보조선 1 점 크기"),0,-4);
+    assert((await get()).guides[0].dots.radius>bonded.guides[0].dots.radius);
+  },
+  async waterNetwork({page, insert, get, wait, pick, h, drag, shot}) {
+    await insert("물 분자 배열 비교");
+    const original=await get();
+    assert.equal(original.frames[0].clip,true);
+    await shot("water-network");
+    await pick("편집 대상","particles:0");
+    await page.keyboard.press("Shift+Digit2");
+    await wait();
+    await shot("water-active");
+    await drag(h("A1O 입자"), 16,4);
+    const moved=await get();
+    assert(moved.particles[0].x>original.particles[0].x);
+    const delta=i=>moved.particles[i].x-original.particles[i].x;
+    assert(Math.abs(delta(0)-delta(1))<.002 && delta(3)===0);
+    assert.deepEqual(moved.guides,original.guides);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.deepEqual(await get(), original);
+  },
   async particles({shot, get, open, insert, drag, h, pick}) {
     await insert("입자 모형과 경로");
     const initial = await get();

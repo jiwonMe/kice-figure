@@ -40978,6 +40978,9 @@
                                     "ellipse"
                                   ]
                                 },
+                                "clip": {
+                                  "type": "boolean"
+                                },
                                 "width": {
                                   "type": "number",
                                   "exclusiveMinimum": 0
@@ -41458,6 +41461,10 @@
                                         },
                                         "y": {
                                           "type": "number"
+                                        },
+                                        "frame": {
+                                          "type": "string",
+                                          "pattern": "\\S"
                                         }
                                       },
                                       "required": [
@@ -41482,6 +41489,10 @@
                                         },
                                         "y": {
                                           "type": "number"
+                                        },
+                                        "frame": {
+                                          "type": "string",
+                                          "pattern": "\\S"
                                         }
                                       },
                                       "required": [
@@ -41575,6 +41586,119 @@
                                 },
                                 "foreground": {
                                   "type": "boolean"
+                                },
+                                "dots": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "radius": {
+                                      "type": "number",
+                                      "exclusiveMinimum": 0
+                                    },
+                                    "spacing": {
+                                      "type": "number",
+                                      "exclusiveMinimum": 0
+                                    },
+                                    "count": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 128
+                                    },
+                                    "tag": {
+                                      "type": "object",
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "text": {
+                                          "type": "string"
+                                        },
+                                        "font": {
+                                          "type": "string",
+                                          "pattern": "\\S"
+                                        },
+                                        "fill": {
+                                          "type": "string",
+                                          "pattern": "\\S"
+                                        },
+                                        "dx": {
+                                          "type": "number"
+                                        },
+                                        "dy": {
+                                          "type": "number"
+                                        },
+                                        "fontSize": {
+                                          "type": "number",
+                                          "exclusiveMinimum": 0
+                                        },
+                                        "mathSize": {
+                                          "type": "number",
+                                          "exclusiveMinimum": 0
+                                        },
+                                        "align": {
+                                          "enum": [
+                                            "left",
+                                            "center",
+                                            "right"
+                                          ]
+                                        },
+                                        "leading": {
+                                          "type": "number",
+                                          "exclusiveMinimum": 0
+                                        },
+                                        "emptyLineHeight": {
+                                          "type": "number",
+                                          "minimum": 0
+                                        },
+                                        "box": {
+                                          "type": "object",
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "width": {
+                                              "type": "number",
+                                              "exclusiveMinimum": 0
+                                            },
+                                            "height": {
+                                              "type": "number",
+                                              "exclusiveMinimum": 0
+                                            },
+                                            "corner": {
+                                              "type": "number",
+                                              "minimum": 0
+                                            }
+                                          },
+                                          "required": [
+                                            "width",
+                                            "height"
+                                          ]
+                                        },
+                                        "circle": {
+                                          "type": "number",
+                                          "exclusiveMinimum": 0
+                                        },
+                                        "leader": {
+                                          "type": "boolean"
+                                        },
+                                        "leaderPath": {
+                                          "enum": [
+                                            "xFirst",
+                                            "yFirst"
+                                          ]
+                                        },
+                                        "knockout": {
+                                          "type": "boolean"
+                                        },
+                                        "haloWidth": {
+                                          "type": "number",
+                                          "minimum": 0
+                                        }
+                                      },
+                                      "required": [
+                                        "text"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "radius"
+                                  ]
                                 },
                                 "startGap": {
                                   "type": "number",
@@ -44314,6 +44438,9 @@
                   "ellipse"
                 ]
               },
+              "clip": {
+                "type": "boolean"
+              },
               "width": {
                 "type": "number",
                 "exclusiveMinimum": 0
@@ -44794,6 +44921,10 @@
                       },
                       "y": {
                         "type": "number"
+                      },
+                      "frame": {
+                        "type": "string",
+                        "pattern": "\\S"
                       }
                     },
                     "required": [
@@ -44818,6 +44949,10 @@
                       },
                       "y": {
                         "type": "number"
+                      },
+                      "frame": {
+                        "type": "string",
+                        "pattern": "\\S"
                       }
                     },
                     "required": [
@@ -44911,6 +45046,119 @@
               },
               "foreground": {
                 "type": "boolean"
+              },
+              "dots": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "radius": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "spacing": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  },
+                  "tag": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "font": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "fill": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "dx": {
+                        "type": "number"
+                      },
+                      "dy": {
+                        "type": "number"
+                      },
+                      "fontSize": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "mathSize": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
+                      "leading": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "emptyLineHeight": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "box": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "width": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "height": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "corner": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "width",
+                          "height"
+                        ]
+                      },
+                      "circle": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "leader": {
+                        "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
+                      },
+                      "haloWidth": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ]
+                  }
+                },
+                "required": [
+                  "radius"
+                ]
               },
               "startGap": {
                 "type": "number",

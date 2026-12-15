@@ -246,6 +246,8 @@ export const items: Record<Kind, [string, LucideIcon, string]> = {
   ],
   pointCloud: ['점 분포와 전자 구름', ScatterChart, '오비탈 전자 밀도 좌표축 분포 점 성단 은하 pointCloud'],
   orbitalBoxes: ['오비탈과 스핀', ArrowUpDown, '화학 배치 전자 화살표 파울리 훈트 orbitalBoxes'],
+  waterMolecule: ['물 분자', Atom, '화학 산소 수소 H₂O H2O 입자 모형 waterMolecule particleScene'],
+  waterNetwork: ['물 분자 배열 비교', Atom, '화학 물 분자 배열 얼음 결정 액체 수소 결합 점선 원형 관찰창 waterNetwork particleScene'],
   particleScene: ['입자 모형과 경로', Atom, '원자 전자 빛 입자 전하 충돌 분포 구역 반응 particleScene'],
   periodChart: [
     '기간표와 지질 시대',

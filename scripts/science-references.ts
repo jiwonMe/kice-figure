@@ -152,6 +152,7 @@ function requiredType({code,sub,subject,id}:Entry,legacy:ReadonlySet<string>):Sc
       (code==="micro"&&sub==="전자 궤도·전이 화살표"))return "energyLevels";
   if (code==="chart"&&sub==="스펙트럼선 위치"&&subject==="지구과학Ⅰ")return "spectrum";
   if ((code==="micro"&&sub==="전자 껍질·원자와 이온")||(code==="molecule"&&sub==="공유 결합 입자 모형"))return "electronShell";
+  if (code==="molecule"&&sub==="분자 간 점선 결합")return "particleScene";
   if (code==="molecule"&&["구조식·원자 연결","루이스 전자점식","구조식 반응 전후 배치"].includes(sub))return "molecule";
   if (code==="field"&&["영역별 자기장 부호·세기","점전하·관측점 벡터","지자기 방향·복각","직선·원형 전류 도선"].includes(sub))return "fieldDiagram";
   if (code==="apparatus"&&["압력계·플라스크","반투막·양쪽 액면"].includes(sub))return "manometer";

@@ -49,6 +49,24 @@ export function ParticleGrip({ shape: s, z }: { shape: ParticleShape; z: number 
           </g>
         </g>
       )
+    case 'sampleRotate':
+      return (
+        <g transform={'rotate(' + -s.angle + ')'}>
+          <line className="part-guide" x2={-s.r * z} />
+          <circle className="handle-target" r={12} />
+          <circle className="control-surface" r={9} />
+          <path className="part-line" fill="none" d="M4,-1A4.4,4.4 0 1 0 3,3M4,-5V-1H0" />
+        </g>
+      )
+    case 'bondSize':
+      return (
+        <g transform={'rotate(' + -s.angle + ')'}>
+          <path className="part-guide" d={'M0,0H' + -s.r * z} />
+          <circle className="handle-target" r={10} />
+          <NodeGrip r={5} />
+          <circle className="part-line" strokeDasharray="1.5 2" r={8} />
+        </g>
+      )
     case 'sampleSolo':
       return (
         <g transform={'rotate(' + s.angle + ')'}>

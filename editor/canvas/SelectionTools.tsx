@@ -309,9 +309,11 @@ export function SelectionMenu({
               {item('branchResult', ScrollText, '결론 연결', t.choices.map(v => v ? '예' : '아니요').join(' · '))}
             </>}
             {t.canConnectPairs && item('pairConnect', ArrowLeftRight, '상호 비판 연결')}
-            {t.canConnect && item('connect', ArrowRight, '선택한 두 도형 연결', mod + 'Enter')}
+            {t.atoms?.canGroup && item('group', Group, '입자 묶기', mod + 'G')}
+            {t.atoms?.canRelease && item('ungroup', Ungroup, '입자 묶음 해제', mod + 'Shift G')}
+            {t.canConnect && item('connect', ArrowRight, t.atoms ? '점선 결합' : '선택한 두 도형 연결', mod + 'Enter')}
             {t.canReverse && item('reverse', ArrowLeftRight, '연결 방향 반전')}
-            {t.canCopyParts && item('partDuplicate', CopyPlus, t.zone ? '선택한 영역 복제' : t.copyQuake ? '관측소 복제' : t.field ? '등치선 그대로 복제' : t.kit ? '선택한 항목 복제' : t.flowNodes ? '도형 복제' : '주석 복제', mod + 'D')}
+            {t.canCopyParts && item('partDuplicate', CopyPlus, t.atoms ? (t.atoms.grouped ? '입자 묶음 복제' : '입자 복제') : t.zone ? '선택한 영역 복제' : t.copyQuake ? '관측소 복제' : t.field ? '등치선 그대로 복제' : t.kit ? '선택한 항목 복제' : t.flowNodes ? '도형 복제' : '주석 복제', mod + 'D')}
             {item('partDelete', Trash2, '선택 요소 삭제', '⌫')}
             <DropdownMenuSeparator />
           </>
@@ -552,19 +554,19 @@ export function MultiInspector({
           {t.canGroup && (
             <button onClick={() => t.run('group')}>
               <Group />
-              그룹으로 묶기
+              {t.atoms ? '입자 묶기' : '그룹으로 묶기'}
             </button>
           )}
           {t.canRelease && (
             <button onClick={() => t.run('ungroup')}>
               <Ungroup />
-              그룹 해제
+              {t.atoms ? '입자 묶음 해제' : '그룹 해제'}
             </button>
           )}
           {t.canConnect && (
             <button title="선택한 순서로 연결" onClick={() => t.run('connect')}>
               <ArrowRight />
-              연결
+              {t.atoms ? '점선 결합' : '연결'}
             </button>
           )}
           {(!inside || t.canCopyParts) && (

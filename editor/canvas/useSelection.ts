@@ -1,3 +1,5 @@
+import { atomSelection } from '../../src/chemistry/clusters'
+import type { ParticleSceneMark } from '../../src/chemistry/particle-types'
 import {panelSource, type GridSource} from '../../src/workspace/panel-grid'
 import {editZonePart,zoneSelectionOf} from '../../src/maps/zones/parts'
 import {editRoutePart,routeSelectionOf} from '../../src/maps/routes/parts'
@@ -227,6 +229,9 @@ export function useSelection({
   const canGroup = ids.length > 1 && sameParent(ids)
   const canRelease = ids.length > 0 && ids.every((id) => canUngroup(node(doc, id)))
   const flow = inside && mark.type === 'flowDiagram' ? (mark as FlowDiagramMark) : undefined
+  const atoms = inside && mark.type === 'particleScene'
+    ? atomSelection(mark as ParticleSceneMark, parts.map(p => p.focus))
+    : undefined
   const selectedNodes = flow
     ? parts.map((p) => (p.focus.startsWith('nodes:') ? p.focus.slice(6) : '')).filter(Boolean)
     : []
@@ -277,7 +282,7 @@ export function useSelection({
     : -1
   const choices = flow && decision >= 0 ? missingChoices(flow, decision) : []
   const canConnectPairs = flow && flowNodes && missingPairs(flow, selectedNodes).length > 0
-  const canConnect = flowNodes && selectedNodes.length === 2
+  const canConnect = atoms?.canConnect || (flowNodes && selectedNodes.length === 2)
   const linkIndex =
     flow && parts.length === 1 ? (flow.links?.findIndex((e) => parts[0].focus === 'links:' + e.id) ?? -1) : -1
   const atlas=ids.length===1&&(mark?.type==='worldMap'||mark?.type==='koreaMap')?mark as MapObject:undefined
@@ -337,7 +342,7 @@ export function useSelection({
     if(next===field)select(pick)
     else save(apply(doc,[[markPath(state.id),next]]),pick,hidden)
   }
-  const canCopyParts =
+  const canCopyParts = !!atoms ||
     (zone&&zone.points.length===0) || copyQuake || isoIds.length>0 || areaIds.length>0 ||
     (kit&&cells.length>0&&cells.length===parts.length&&cells.length+kit.items.length<=100) ||
     flowNodes ||
@@ -458,6 +463,17 @@ export function useSelection({
     return save(result.doc, layerSelection(result.doc, result.ids), result.hidden)
   }
   function perform(cmd: Command) {
+    if (atoms && ['connect', 'group', 'ungroup', 'partDuplicate'].includes(cmd)) {
+      const result = cmd === 'connect' ? atoms.bond()
+        : cmd === 'partDuplicate' ? atoms.duplicate()
+        : (cmd === 'group' ? atoms.canGroup : atoms.canRelease) ? atoms.group(cmd === 'ungroup') : undefined
+      if (!result) return
+      const pick = partSelection(state.id, result.keys.map(focus => ({
+        focus, kind: focus.startsWith('particles:') ? 'sampleBody' : undefined
+      })))
+      if (mark === result.next) return select(pick)
+      return save(apply(doc, [[markPath(state.id), result.next]]), pick, hidden)
+    }
     if (cmd === 'fitDialogue') {
       const fit = fitDialogue?.()
       if (fit) save(apply(doc, [[markPath(fit.id), fit.mark]]), {id:fit.id,focusPart:'slot'}, hidden)
@@ -732,11 +748,12 @@ export function useSelection({
     canMove,
     canAlign,
     canArrange: !!panels,
-    canGroup,
+    atoms,
+    canGroup: atoms?.canGroup ?? canGroup,
     canWrapPaper: !!wrapPaper,
     canWrapDialogue: !!wrapDialogue,
     canFitDialogue: !!fitDialogue,
-    canRelease,
+    canRelease: atoms?.canRelease ?? canRelease,
     canCopyParts,
     atlas,road,editRoad,zone,editZone,journey,editJourney,profile,editProfile,quake,editQuake,copyQuake,grid,editGrid,kit,cells,
     field,editField,

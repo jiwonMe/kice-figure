@@ -16,6 +16,8 @@ export interface ParticleStyle {
 export interface ParticleFrame extends DiagramPoint {
   id: string;
   shape?: "box" | "ellipse";
+  /** Crop the bodies of the particles to this field of view. Labels stay outside. */
+  clip?: boolean;
   width: number;
   height: number;
   /** Horizontal offset between the bottom and top edges of a plate. */
@@ -38,7 +40,7 @@ export interface ParticleItem extends DiagramPoint {
   trail?: {length: number; gap?: number; strokeWidth?: number; soft?: boolean};
   label?: OffsetLabel;
 }
-export type ParticleAnchor = DiagramPoint | string;
+export type ParticleAnchor = (DiagramPoint & {frame?: string}) | string;
 export interface ParticleGuide extends DiagramGuide<ParticleAnchor> {
   /** Trim lines at the visible particle surface. Dimensions always use centres. */
   surface?: boolean;
@@ -47,6 +49,8 @@ export interface ParticleGuide extends DiagramGuide<ParticleAnchor> {
   startGap?: number;
   endGap?: number;
   wave?: {cycles: number; amplitude: number};
+  /** Evenly spaced round dots between the live endpoints of a straight guide. */
+  dots?: {radius: number; spacing?: number; count?: number; tag?: OffsetLabel};
 }
 export interface ParticleSceneMark extends DiagramPoint {
   type: "particleScene";

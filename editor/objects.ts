@@ -38,6 +38,7 @@ import {makeSpin} from '../src/chemistry/spin-edit'
 import {makeParticle} from '../src/chemistry/particle-edit'
 import {makePeriod} from '../src/earth/period-edit'
 import {makeNatural} from '../src/earth/natural-edit'
+import {makeWaterMolecule,makeWaterNetwork} from '../src/chemistry/water'
 import {makeGlass,makeCalorimeter} from '../src/apparatus/glass-edit'
 import {makeWind} from '../src/earth/wind-edit'
 import {makeGuide} from '../src/drawing/guide-edit'
@@ -118,6 +119,8 @@ export type ObjectKind =
   | 'rainPlot'
   | 'phaseBoundary'
   | 'vaporPressure'
+  | 'waterMolecule'
+  | 'waterNetwork'
   | 'waterDensity'
   | 'calorimeter'
   | 'reactionPath'
@@ -457,6 +460,8 @@ export function createObject(
       return makeCloud(cx,cy,unit)
     case 'orbitalBoxes':
       return makeSpin(cx,cy,unit)
+    case 'waterNetwork': return makeWaterNetwork(cx,cy,unit)
+    case 'waterMolecule': return makeWaterMolecule(cx,cy,unit)
     case 'particleScene':
       return makeParticle(cx,cy,unit)
     case 'periodChart':

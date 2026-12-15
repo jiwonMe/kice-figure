@@ -282,6 +282,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'sampleEdge':
     case 'sampleBody':
     case 'sampleRadius':
+    case 'sampleRotate':case 'bondSize':
     case 'sampleSolo':
     case 'sampleOrbit':return <ParticleGrip {...{shape,z}}/>
     case 'surfaceGrip':return <SurfaceGrip {...{shape,z}}/>
@@ -778,6 +779,8 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'sampleEdge':return label
     case 'sampleBody':return label+(shape.peers?' · 묶음 이동':' · 입자 이동')
     case 'sampleRadius':return label+(shape.shared?' · 같은 종류에 적용':' · 개별 크기')
+    case 'sampleRotate':return '묶음 회전 · Shift로 15°씩 회전'
+    case 'bondSize':return '점선 결합 · 드래그로 점 크기 조절'
     case 'sampleSolo':return label+' · 이 입자만 이동'
     case 'sampleOrbit':return label+' · 방향과 길이 조절'
     case 'surfaceGrip':return label+' · '+shape.hint
@@ -1077,6 +1080,8 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'sampleEdge':return formatSize(s.value)
     case 'sampleBody':return 'X '+formatSize(s.x)+'  Y '+formatSize(s.y)
     case 'sampleRadius':return 'R '+formatSize(s.r)
+    case 'sampleRotate':return degree(s.angle)
+    case 'bondSize':return formatSize(s.dot)
     case 'sampleSolo':return xy
     case 'sampleOrbit':return degree(s.angle)+'   '+formatSize(s.r)
     case 'surfaceGrip':return (s.part==='site'?'조각 ':'')+formatSize(s.value)+(s.unit??'')

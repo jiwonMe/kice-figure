@@ -1,5 +1,5 @@
 import type {ParticleAnchor, ParticleSceneMark, ParticleFrame} from "./particle-types.js";
-import {directionOf, offsetPoint} from "../graphics/diagram-vector.js";
+import {between, directionOf, offsetPoint} from "../graphics/diagram-vector.js";
 import {polygon, ellipse} from "../graphics/projected.js";
 import {rippleGeometry} from "../drawing/ripple.js";
 
@@ -48,7 +48,12 @@ export function particleLayout(m: ParticleSceneMark) {
   const nodes = new Map(particles.map((t) => [t.q.id, t]));
   if (nodes.size !== particles.length) throw Error("Particle IDs must be unique");
   const resolve = (a: ParticleAnchor) => {
-    if (typeof a !== "string") return a;
+    if (typeof a !== "string") {
+      if (!a.frame) return a;
+      const frame = byFrame.get(a.frame);
+      if (!frame) throw Error("Unknown guide frame " + a.frame);
+      return {x: a.x + frame.q.x, y: a.y + frame.q.y};
+    }
     const t = nodes.get(a);
     if (!t) throw Error("Unknown particle ID " + a);
     return {x: t.x, y: t.y};
@@ -70,7 +75,21 @@ export function particleLayout(m: ParticleSceneMark) {
       guide.wave && (!guide.kind || guide.kind === "line" || guide.kind === "arrow") && left + right < len
         ? rippleGeometry(a, b, angle, head, guide.wave)
         : undefined;
-    return {i, guide, a, b, angle, wave, head};
+    const gap = len - left - right;
+    const ink = guide.dots;
+    const count =
+      !ink || gap < 2 * ink.radius
+        ? 0
+        : Math.min(128, Math.max(1, ink.count ?? Math.round(gap / (ink.spacing ?? ink.radius * 4))));
+    const dots =
+      ink && !wave && (!guide.kind || guide.kind === "line")
+        ? {
+            tag: between(a, b),
+            points: Array.from({length: count}, (_, i) => between(a, b, (i + 0.5) / count)),
+            radius: ink.radius,
+          }
+        : undefined;
+    return {i, guide, a, b, angle, wave, head, dots, originA: start, originB: end};
   });
   return {fs, sw, frames, particles, guides, resolve, nodes};
 }

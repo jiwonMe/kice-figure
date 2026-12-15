@@ -1,5 +1,6 @@
 import type { ParticleSceneMark } from '../../src/chemistry/particle-types'
 import { particleLayout } from '../../src/chemistry/particle-geometry'
+import { rotateCluster } from '../../src/chemistry/clusters'
 import { moveCluster } from '../../src/chemistry/particle-edit'
 import { directionOf, offsetPoint } from '../../src/graphics/diagram-vector'
 import { signedTurn } from '../../src/charts/radial-geometry'
@@ -11,7 +12,7 @@ import { measurementHandles } from '../properties/measurement-handles'
 import { dragAngle } from '../canvas/gizmo-alignment'
 import type { Handle, Drag } from '../canvas/gizmo'
 
-export function particleHandles(m: ParticleSceneMark, base: Path) {
+export function particleHandles(m: ParticleSceneMark, base: Path, z = 1) {
   const { fs, frames, particles, guides } = particleLayout(m)
   const boundaries: Handle[] = [],
     sites: Handle[] = [],
@@ -68,7 +69,9 @@ export function particleHandles(m: ParticleSceneMark, base: Path) {
       })
     }
   }
-  const measure = measurementHandles(base, fs, guides, [])
+  const measure = measurementHandles(base, fs, guides, [], undefined, (a, dx, dy) =>
+    typeof a === 'string' ? a : { ...a, x: round(a.x + dx), y: round(a.y + dy) },
+  )
   for (const { i, guide, wave, angle } of guides)
     if (wave && guide.wave) {
       const t = measure.paths[i]
@@ -84,6 +87,33 @@ export function particleHandles(m: ParticleSceneMark, base: Path) {
         ),
       )
     }
+  for (const { i, guide, dots, angle } of guides) {
+    if (!dots || !guide.dots) continue
+    const p = [...base, 'guides', i, 'dots'],
+      focus = 'guides:' + i,
+      side = angle + 90,
+      r = dots.radius + 18 / z
+    const title = '보조선 ' + (i + 1)
+    if (guide.dots.tag)
+      labels.push({
+        ...offsetGrip(guide.dots.tag, dots.tag, fs, [...p, 'tag'], focus, title + ' 결합 표기', fs * 2, -fs * 2),
+        showFor: undefined,
+      })
+    grips.push({
+      ...offsetPoint(dots.tag, side, r),
+      focus,
+      showFor: [focus],
+      cursor: 'grab',
+      label: title + ' 점 크기',
+      visual: { kind: 'bondSize', r, angle: side, dot: dots.radius },
+      drag: (dx, dy) => [
+        [
+          [...p, 'radius'],
+          Math.max(0.1, round(dots.radius + dx * Math.cos(side * rad) - dy * Math.sin(side * rad))),
+        ],
+      ],
+    })
+  }
   const styles = new Map(m.species.map((s, i) => [s.id, i]))
   for (const t of particles) {
     const { q, i, x, y, r, d, angle, trail, satellite } = t,
@@ -116,6 +146,8 @@ export function particleHandles(m: ParticleSceneMark, base: Path) {
         Math.min(108, ...occupied.map((v) => Math.abs(signedTurn(a, v)))) - 0.2 * Math.abs(signedTurn(a, ideal))
       return choices.sort((a, b) => score(b) - score(a))[0]
     }
+    const rotation = free((occupied[0] ?? 90) + 180)
+    if (peers) occupied.push(rotation)
     const a = free(40),
       shared = q.radius === undefined,
       k = shared ? stylePath : p
@@ -133,6 +165,21 @@ export function particleHandles(m: ParticleSceneMark, base: Path) {
     if (peers) {
       occupied.push(a)
       const axis = free(145)
+      occupied.push(axis)
+      const reach = Math.max(r, ...group.map((other) => Math.hypot(other.x - x, other.y - y) + other.r)) + 23 / z
+      const handle = offsetPoint(t, rotation, reach)
+      const turn = (delta: number): ReturnType<Drag> => [[[...base, 'particles'], rotateCluster(m, i, delta)]]
+      grips.push({
+        ...handle,
+        focus,
+        showFor,
+        label: name + ' 묶음 회전',
+        cursor: 'grab',
+        visual: { kind: 'sampleRotate', angle: rotation, r: reach },
+        drag: (u, v, shift) =>
+          turn(dragAngle(signedTurn(rotation, directionOf(t, { x: handle.x + u, y: handle.y + v })), shift)),
+        nudge: (u, v) => turn(u - v),
+      })
       grips.push({
         ...offsetPoint(t, axis, r),
         focus,

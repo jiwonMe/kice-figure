@@ -496,6 +496,7 @@ export function scienceHandles(mark:RecordNode, base:Path, z=1, focused?:string[
   const parts=mark.type==='routeStrip'?routeStripHandles(mark as RouteStripMark,base,z):
     mark.type==='terrainProfile'?profileHandles(mark as TerrainProfileMark,base,z):
     mark.type==='seismicMap'||mark.type==='seismicSection'?seismicHandles(mark as SeismicPlate,base,z):
+    mark.type==='particleScene'?particleHandles(mark as ParticleSceneMark,base,z):
     mark.type==='gridMap'?gridHandles(mark as GridMapMark,base,z,focused):
     mark.type==='isolineMap'?isolineHandles(mark as IsolineMapMark,base,z,focused):objectHandles(mark,base)
   if(!scienceKind(mark.type)||!mark.annotations?.length)return parts
@@ -541,7 +542,6 @@ function objectHandles(mark:RecordNode, base:Path):Handle[]{
     case 'setDiagram': return vennHandles(mark as SetDiagramMark,base)
     case 'pointCloud': return cloudHandles(mark as PointCloudMark,base)
     case 'orbitalBoxes': return spinHandles(mark as OrbitalBoxesMark,base)
-    case 'particleScene': return particleHandles(mark as ParticleSceneMark,base)
     case 'periodChart': return periodHandles(mark as PeriodChartMark,base)
     case 'naturalSymbols': return naturalHandles(mark as NaturalSymbolsMark,base)
     case 'glassware': return glassHandles(mark as GlasswareMark,base)

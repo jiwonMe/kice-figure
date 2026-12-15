@@ -45,8 +45,10 @@ export function measurementHandles<T>(
   guides: { a: Point; b: Point; guide: DiagramGuide<T>; originA?: Point; originB?: Point }[],
   angles: { p: Point; a: Point; b: Point; item: DiagramAngleGuide<T> }[],
   slide?: (anchor: T, x: number, y: number) => T,
+  moveFree?: (anchor: T, dx: number, dy: number) => T,
 ) {
-  const shiftAnchor = (a: T, x: number, y: number) => (unbound(a) ? moved(a, x, y) : (slide?.(a, x, y) ?? a))
+  const shiftAnchor = (a: T, x: number, y: number) =>
+    unbound(a) ? (moveFree?.(a, x, y) ?? moved(a, x, y)) : (slide?.(a, x, y) ?? a)
   const paths: Handle[] = [],
     ends: Handle[] = []
   for (const [i, { a, b, guide: g, originA = a, originB = b }] of guides.entries()) {
@@ -198,9 +200,8 @@ export function measurementHandles<T>(
         },
         drag: (u, v, lock) => {
           const q = moved(origin, u, v)
-          return [
-            [[...p, key], lock ? offsetPoint(other, dragAngle(directionOf(other, q), true), length(other, q)) : q],
-          ]
+          const end = lock ? offsetPoint(other, dragAngle(directionOf(other, q), true), length(other, q)) : q
+          return [[[...p, key], moveFree?.(g[key], end.x - origin.x, end.y - origin.y) ?? end]]
         },
       })
     }
