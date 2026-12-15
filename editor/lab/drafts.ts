@@ -1,5 +1,15 @@
-import type { RoadDraft } from '../../src/integrated/road'
-import { definition, type ExperimentId, type LabState } from '../../src/integrated/catalog'
+import { initialRoad, roadOutputs, type RoadDraft } from '../../src/integrated/road'
+import {
+  assetFor,
+  definition,
+  outputs,
+  type ExperimentId,
+  type LabAsset,
+  type LabState,
+} from '../../src/integrated/catalog'
+import { fieldLabel, fields, type Parameter } from '../../src/physics/suspension/measurements'
+import { roads } from '../../src/physics/suspension/types'
+import { valueLabel } from '../integrated/controls'
 import type { PropertyPage } from '../panel-memory'
 import type { LabHistory } from './useLabDraft'
 
@@ -20,4 +30,35 @@ export function experimentChanged({ experiment, settings, baseline, readings, ou
     output !== 'all' ||
     definition(experiment).controls.some((c) => settings[c.key] !== c.initial)
   )
+}
+function describeExperiment({ experiment, settings, baseline, readings, output }: LabState) {
+  const details = definition(experiment)
+    .controls.filter((control) => settings[control.key] !== control.initial)
+    .map((control) => control.label + ' ' + valueLabel(control, settings[control.key]))
+  if (baseline) details.push('기준과 비교')
+  if (readings?.length) details.push('측정 지점 ' + readings.length + '개')
+  if (output !== 'all') details.push(outputs[output])
+  return details.join(' · ')
+}
+
+function describeRoad(m: RoadDraft) {
+  const initial = initialRoad()
+  const details: string[] = []
+  if (m.road !== initial.road) details.push(roads[m.road])
+  for (const key of Object.keys(fields) as Parameter[]) {
+    if (m[key] !== initial[key])
+      details.push([fieldLabel(key, m), m[key], fields[key][1]].filter((v) => v !== '').join(' '))
+  }
+  if (m.view !== initial.view) details.push('주파수 응답')
+  if (m.layout && m.layout !== initial.layout) details.push(roadOutputs[m.layout])
+  if (!details.length) details.push(m.compare ? '기준 차량 변경' : '비교 해제')
+  return details.join(' · ')
+}
+
+export function pendingLabs({ experiments, road }: LabDrafts) {
+  const summaries = new Map<LabAsset | 'suspensionLab', string>()
+  const unfinished = Array.from(experiments.values()).reverse()
+  for (const { state } of unfinished) summaries.set(assetFor(state.experiment), describeExperiment(state))
+  if (road) summaries.set('suspensionLab', describeRoad(road.state))
+  return { summaries, last: unfinished[0]?.state.experiment }
 }

@@ -65,6 +65,9 @@ export default {
     assert.equal(await pending.count(), 1);
     assert.equal(await pending.getAttribute("data-asset"), "integrated-induction");
     assert.equal(await page.locator('.insert-dialog [data-asset="integrated-induction"]').count(), 1);
+    assert.match(await pending.innerText(), /코일 감은 수 210 회/);
+    assert(await pending.locator("span").evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+    await wait(140);
     await shot("lab-continue");
     await page.locator(".insert-dialog input").press("Enter");
     assert.equal(+await field(dialog, "코일 감은 수").inputValue(), 210);

@@ -386,16 +386,17 @@ export function draggedPiece(data: DataTransfer) {
 export function assetKind(raw: string): Kind | undefined {
   return Object.hasOwn(items, raw) ? (raw as Kind) : undefined
 }
+const resumeGroup = '실험 이어서 하기'
 function useAssetMatches(query: string, group: string) {
   const { pending } = useLab()
-  const resumed = new Set<Kind>(pending)
+  const resumed = new Map<Kind, string>(pending)
   let results = assetMatches(query, group, sections, items)
-  if (pending.length && !group && !query.trim()) {
+  if (pending.size && !group && !query.trim()) {
     // Show each asset once, keeping keyboard and pointer ordering identical.
     results = results
       .map((row) => ({ ...row, kinds: row.kinds.filter((k) => !resumed.has(k)) }))
       .filter((row) => row.kinds.length)
-    results.unshift({ title: '실험 이어서 하기', kinds: pending, score: 10 })
+    results.unshift({ title: resumeGroup, kinds: Array.from(pending.keys()), score: 10 })
   }
   const portraits = portraitMatches(query, group)
   // A subject-specific word such as 선비 can occur inside 광선 비교.
@@ -514,7 +515,7 @@ export function Assets({
         {results.map(({ title, kinds }) => {
           const expanded = !!query || !closed.has(title)
           return (
-            <section key={title}>
+            <section key={title} data-lab-drafts={title === resumeGroup || undefined}>
               <button
                 className="asset-title"
                 aria-expanded={expanded}
@@ -533,12 +534,13 @@ export function Assets({
                 <div>
                   {kinds.map((k) => {
                     const [name] = items[k]
+                    const detail = resumed.get(k)
                     return (
                       <button
                         key={k}
                         data-asset={k}
-                        data-resume={resumed.has(k) || undefined}
-                        data-ui-hint="" aria-description={resumed.has(k) ? name+' 이어서 하기 · 이 파일 탭에 임시 보관 중'
+                        data-resume={detail ? true : undefined}
+                        data-ui-hint="" aria-description={detail ? name+' 이어서 하기 · '+detail+' · 이 파일 탭에 임시 보관 중'
                           : experimentFor(k) ? name+' 실험실 열기' : k.startsWith('math.') ? name+' · '+k.slice(5) : name}
                         draggable={k !== 'image'}
                         onClick={(e) => insert(k, undefined, e.altKey)}
@@ -550,6 +552,7 @@ export function Assets({
                       >
                         <Preview kind={k} />
                         <span>{name}</span>
+                        {title === resumeGroup && <small aria-hidden="true">{detail}</small>}
                       </button>
                     )
                   })}
@@ -688,16 +691,17 @@ export function InsertDialog({ insert, place, close }: { insert: Insert; place: 
           )}
           {peopleFirst && shelf}
           {results.map(({ title, kinds }) => (
-            <section key={title}>
+            <section key={title} data-lab-drafts={title === resumeGroup || undefined}>
               <h3>{title}</h3>
               <div>
                 {kinds.map((kind) => {
                   const [label] = items[kind]
+                  const detail = resumed.get(kind)
                   return (
                     <button
                       key={kind}
-                      data-resume={resumed.has(kind) || undefined}
-                      data-ui-hint="" aria-description={resumed.has(kind) ? label+' 이어서 하기 · 이 파일 탭에 임시 보관 중'
+                      data-resume={detail ? true : undefined}
+                      data-ui-hint="" aria-description={detail ? label+' 이어서 하기 · '+detail+' · 이 파일 탭에 임시 보관 중'
                         : kind.startsWith('math.') ? label+' · '+kind.slice(5) : label}
                       data-asset={kind}
                       aria-current={choices[active] === kind}
@@ -705,6 +709,7 @@ export function InsertDialog({ insert, place, close }: { insert: Insert; place: 
                     >
                       <Preview kind={kind} />
                       <span>{label}</span>
+                      {title === resumeGroup && <small aria-hidden="true">{detail}</small>}
                     </button>
                   )
                 })}

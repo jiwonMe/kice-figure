@@ -1,7 +1,8 @@
 import {memo, useEffect, useMemo, useRef, useState, type PointerEvent} from 'react'
 import type {Panel} from '../../src/authoring/model'
 import {assemble} from '../../src/integrated/assembly'
-import {definition, type Control, type LabState} from '../../src/integrated/catalog'
+import {definition, type LabState} from '../../src/integrated/catalog'
+import {boundControl, valueLabel} from './controls'
 import {atFraction, formatted, formatPosition, fractionAt, type Run} from '../../src/integrated/model'
 import {sceneWidth, sceneHeight, type Target} from '../../src/integrated/picture'
 import {chartFrame, graphs} from '../../src/integrated/results'
@@ -28,9 +29,6 @@ export const Paper = memo(function Paper({panel, title, overlay}: {panel: Panel;
 })
 
 export type Tune = (key: string, value: number, gesture?: string) => void
-export const boundControl = ({min, max, step}: Control, v: number) =>
-  Math.min(max, Math.max(min, +(min + step * Math.round((v - min) / step)).toFixed(6)))
-export const valueLabel = (c: Control, value: number) => c.options?.[value] ?? [value, c.unit].filter(v => v !== '').join(' ')
 
 type Props = {state: LabState; run: Run; seek: (position: number) => void}
 type Drag = {id: number; value: number; origin: number; moved: boolean; gesture: string}

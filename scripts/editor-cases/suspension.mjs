@@ -267,6 +267,11 @@ export default {
     await go("실험실 닫기");
     await dialog.waitFor({state: "hidden"});
     assert.equal((await json()).marks.length, 0);
+    await page.locator(".insert-trigger").click();
+    const card = page.locator('.insert-dialog [data-asset="suspensionLab"][data-resume]');
+    assert.match(await card.innerText(), /감쇠비 0.67/);
+    await page.keyboard.press("Escape");
+    await card.waitFor({state: "hidden"});
     await button(page.locator(".start-drawing"), "노면 응답 실험실").click();
     assert.equal(+await field(dialog, "감쇠비").inputValue(), 0.67);
     assert.equal(await button(dialog, "주행 조건").getAttribute("aria-expanded"), "false");

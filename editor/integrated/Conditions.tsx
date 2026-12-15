@@ -6,7 +6,8 @@ import { ControlPanel, LabComparison } from '../lab/ControlPanel'
 import type { PropertyPage } from '../panel-memory'
 import { LabDial } from '../lab/LabDial'
 import { definition, initialSettings, type Control, type LabState } from '../../src/integrated/catalog'
-import { boundControl, valueLabel, type Tune } from './Paper'
+import { boundControl, valueLabel } from './controls'
+import type { Tune } from './Paper'
 
 function Parameter({
   control: c,

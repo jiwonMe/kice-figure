@@ -43,8 +43,8 @@ export function StartDrawing({
 }) {
   const images = useIllustrations()
   const lab = useLab()
-  const resumeScience = lab.pending.some((key) => key !== 'suspensionLab')
-  const resumeRoad = lab.pending.includes('suspensionLab')
+  const resumeRoad = lab.pending.has('suspensionLab')
+  const resumeScience = lab.pending.size > (resumeRoad ? 1 : 0)
   const maps = useMaps()
   return (
     <section className="start-drawing" aria-label="그리기 시작">
