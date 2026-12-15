@@ -2,11 +2,14 @@ import assert from "node:assert/strict";
 import {handles, position, moved} from "./points.mjs";
 const name = "선·도형·교점에 맞추기";
 const toggle = (root) => root.getByRole("button", {name, exact: true});
-async function start(page, studio = false) {
-  await page.getByLabel("JSON 파일 열기").setInputFiles("test/math/fixtures/snap-sheet.kicedraw");
+async function start(page, studio = false, file = "snap-sheet") {
+  await page.getByLabel("JSON 파일 열기").setInputFiles("test/math/fixtures/" + file + ".kicedraw");
   const direct = page.locator(".mc-direct");
   await handles(direct)("P").waitFor();
-  if (studio) await page.locator(".mc-inspector .mc-primary").click();
+  if (studio) {
+    if (page.viewportSize().width < 500) await page.getByRole("button",{name:"수학 작도 편집",exact:true}).tap()
+    else await page.locator(".mc-inspector .mc-primary").click();
+  }
   const canvas = studio ? page.locator(".ms-dialog") : direct;
   const h = handles(canvas);
   await h("O").waitFor();
@@ -26,6 +29,94 @@ async function start(page, studio = false) {
   return {at, canvas, h, move, align, down, scale};
 }
 export default {
+  async mathAxisAttach({page, wait, get, shot}) {
+    const {at, canvas, align, h, down, move} = await start(page, false, "snap-axes");
+    await down("P");
+    await move(2, 0, 3, -2);
+    await align("intersection").waitFor();
+    await page.mouse.up();
+    await wait(300);
+    await moved(h("P"), at(2, 0), 0, 0, 0.25);
+    await canvas.locator('[data-slot="point-links"]').click();
+    const option = page.getByRole("menuitem", {name: "교점에 연결 · f × t축", exact: true});
+    await option.hover();
+    await align("intersection").waitFor();
+    await shot("math-axis-attach");
+    await option.click();
+    await wait(410);
+    await moved(h("P"), at(2, 0), 0, 0, 0.25);
+    const linked = (await get()).dsl;
+    assert.match(linked, /P: Intersect\(f, Axis\(x\), index=1\)/);
+    assert(!linked.includes("@axis:"));
+    await page.keyboard.press("Control+z");
+    await wait(290);
+    assert.match((await get()).dsl, /P: FreePoint/);
+  },
+  async mathAxisCrossing({page, wait, get, shot}) {
+    const {at, canvas, align, h, move} = await start(page, true, "snap-axes");
+    await page.keyboard.press("i");
+    await canvas.locator('[data-mid="@axis:x"]').waitFor({state: "attached"});
+    await move(2, 0, 2, 3);
+    await align("intersection").waitFor();
+    await page.keyboard.down("Control");
+    await align().waitFor({state: "hidden"});
+    await page.keyboard.up("Control");
+    await align("intersection").waitFor();
+    await shot("math-axis-cross");
+    await page.mouse.click(...at(2, 0, 2, 3));
+    await wait(480);
+    await moved(h("A"), at(2, 0), 0, 0, 0.2);
+    await canvas.getByRole("button", {name: "적용", exact: true}).first().click();
+    await canvas.waitFor({state: "hidden"});
+    await wait(240);
+    const dsl = (await get()).dsl;
+    assert.match(dsl, /A: Intersect\(f, Axis\(x\), index=1\)/);
+  },
+  async mathAxisPhone({page, wait, shot}) {
+    await page.setViewportSize({width: 390, height: 844});
+    const {at, canvas, h} = await start(page, true, "snap-axes");
+    await canvas.getByRole("button",{name:"점 도구 더 보기",exact:true}).tap()
+    await shot("math-axis-pick-phone")
+    await canvas.locator('[role="menuitem"][data-mtool="intersect"]').tap()
+    await canvas.locator('[data-mid="@axis:x"]').waitFor({state: "attached"});
+    // A single tap a few screen pixels outside the normal mouse radius.
+    const [x, y] = at(2, 0);
+    await page.touchscreen.tap(x + 7, y + 5);
+    await wait(470);
+    await h("A").waitFor();
+    await moved(h("A"), at(2, 0), 0, 0, 0.5);
+    await shot("math-axis-phone");
+  },
+  async mathCrossClick({page, wait, shot, get}) {
+    const {at, canvas, h, align, move} = await start(page, true);
+    await page.keyboard.press("i");
+    await move(0, 0.5, 3, -1);
+    await align("intersection").waitFor();
+    await page.mouse.click(...at(0, 0.5, 3, -1));
+    await wait(445);
+    await moved(h("G"), at(0, 0.5), 0, 0, 0.3);
+    await shot("math-cross-created");
+    await canvas.getByRole("button", {name: "적용", exact: true}).first().click();
+    await canvas.waitFor({state: "hidden"});
+    await wait(230);
+    assert.match((await get()).dsl, /G: Intersect\(AB, CD, index=0\)/);
+  },
+  async mathAxisPair({page, wait, get, shot}) {
+    const {at, canvas, move, h} = await start(page, true, "snap-axes");
+    await page.keyboard.press("i");
+    const axis = canvas.locator('[data-mid="@axis:y"]');
+    await axis.waitFor({state: "attached"});
+    await page.mouse.click(...at(0, 1.8));
+    await move(0.75, -0.5);
+    await shot("math-axis-first");
+    await page.mouse.click(...at(0.75, -0.5));
+    await wait(450);
+    await moved(h("A"), at(0, -0.25), 0, 0, 0.25);
+    await canvas.getByRole("button", {name: "적용", exact: true}).first().click();
+    await canvas.waitFor({state: "hidden"});
+    await wait(220);
+    assert.match((await get()).dsl, /A: Intersect\(Axis\(y\), c, index=1\)/);
+  },
   async mathPrintCache({page, wait, get, shot}) {
     const requests = [];
     page.on("request", (req) => {
@@ -38,7 +129,7 @@ export default {
     await shot("math-upmath-offline");
     assert.equal((await get()).type, "mathDiagram");
     assert.equal(requests.length, 0);
-    await page.locator(".mc-sub").filter({hasText:"Upmath · 인쇄 조판"}).waitFor();
+    await page.locator(".mc-sub").filter({hasText: "Upmath · 인쇄 조판"}).waitFor();
   },
   async mathAttach({page, wait, get, shot}) {
     const {at, canvas, h, down, move, align} = await start(page);

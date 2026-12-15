@@ -81,7 +81,7 @@ export function Sketch({
   z: number
 }) {
   const frame = output.inspection.frame
-  if (!frame || tool === 'select') return null
+  if (!frame || tool === 'select' || tool === 'intersect') return null
   const c = coordinates(frame, output.scene)
   const points = hits.map(c.canvas),
     origin = points[0]

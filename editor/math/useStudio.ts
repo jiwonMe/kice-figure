@@ -148,7 +148,10 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
   function finish(t: Tool, points: Hit[]) {
     context(undefined)
     void d
-      .edit(() => construct(d.mark.dsl, t, points, { label: labels }), { arrange: true })
+      .edit(() => construct(d.mark.dsl, t, points, { label: labels }), {
+        arrange: true,
+        intersection: t === 'intersect' ? points.at(-1) : undefined,
+      })
       .then((r) => {
         if (!r) return
         step([])
@@ -163,6 +166,10 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
       (hit.id ? hit.id === hits[0].id : length(hit, hits[0]) < (d.source.frame?.width ?? 10) * 0.015)
     )
       return finish(tool, hits)
+    if (tool === 'intersect' && !hit.id) {
+      d.report('교점이나 선 위를 클릭하세요. 좌표축도 선택할 수 있습니다.')
+      return
+    }
     if (hit.id && hits.some((h) => hit.id === h.id)) {
       d.report('같은 요소를 선택했어요. 다른 점이나 선을 클릭하세요.')
       return
@@ -172,6 +179,8 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
       return
     }
     d.warn(undefined)
+    if (tool === 'intersect' && !hits.length && hit.withPath)
+      return finish(tool, [hit, { ...hit, id: hit.withPath }])
     const all = [...hits, hit]
     if (ready(tool, all, d.source)) finish(tool, all)
     else step(all)

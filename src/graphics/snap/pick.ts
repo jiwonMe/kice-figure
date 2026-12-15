@@ -18,7 +18,12 @@ export type Snap = {
   distance: number;
 };
 export type Travel = {edges: Edge[]; target?: Boundary};
-type Options = {touch?: boolean; previous?: Snap; travel?: Travel};
+type Options = {
+  touch?: boolean;
+  previous?: Snap;
+  travel?: Travel;
+  acceptCrossing?: (a: Boundary, b: Boundary) => boolean;
+};
 
 const distance = (p: Vec, q: Vec) => Math.hypot(q.x - p.x, q.y - p.y);
 type EdgeHit = {target: Boundary; edge: Edge; at: Vec; d: number};
@@ -106,6 +111,7 @@ export function findSnap(targets: Boundary[], query: Vec, zoom: number, options:
     }
     for (let j = 0; j < i; j++) {
       const prior = nearby[j];
+      if (options.acceptCrossing && !options.acceptCrossing(prior.target, target)) continue;
       for (const at of crossings(prior.edge, edge)) {
         if (target === prior.target && sharedEndpoint(prior.edge, edge, at)) continue;
         if (distance(at, p) > reach) continue;

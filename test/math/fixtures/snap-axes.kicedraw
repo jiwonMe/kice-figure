@@ -1,0 +1,13 @@
+@version: "1.1.0"
+@printWidthMm: 65
+@frame: x=-4, y=-3.7, width=8, height=7.1
+@axes: xMin=-3.7, xMax=3.7, yMin=-3.4, yMax=3, xLabel="t"
+E: FreePoint(-3, -1.5)
+O: FreePoint(0, -1.5)
+f: Function("x^2-2*x", xMin=-1, xMax=3)
+c: Circle(center=O, radius=1.25)
+P: FreePoint(-1.8, 2.1)
+---annotations---
+ann_E: Annotation(E, visible=true)
+ann_O: Annotation(O, visible=true)
+ann_P: Annotation(P, visible=true, label="$\mathrm{P}$", labelPosition="top-left")

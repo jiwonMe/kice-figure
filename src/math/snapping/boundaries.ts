@@ -1,7 +1,7 @@
 import {circleEdge, polyline, type Edge} from "../../graphics/snap/edges.js";
 import {outlineEdges} from "../../graphics/snap/outline.js";
 import type {Boundary} from "../../graphics/snap/pick.js";
-import {axesInfo} from "../axes.js";
+import {axesInfo, axisPath} from "../axes.js";
 import {coordinates, length} from "../coordinates.js";
 import {parentsOf} from "../dependencies.js";
 import {kindTitle} from "../edit.js";
@@ -113,10 +113,12 @@ export function mathBoundaries(s: Source, v: View, z: number) {
   const a = axesInfo(s, [])?.bounds;
   if (a) {
     const {canvas} = coordinates(frame, v.scene);
-    const axis = (axis: string, edge: Edge) =>
-      items.push({kind: "axis", id: "@axis:" + axis, label: axis + "축", edges: [edge]});
-    if (a.yMin <= 0 && a.yMax >= 0) axis("x", {a: canvas({x: a.xMin, y: 0}), b: canvas({x: a.xMax, y: 0})});
-    if (a.xMin <= 0 && a.xMax >= 0) axis("y", {a: canvas({x: 0, y: a.yMin}), b: canvas({x: 0, y: a.yMax})});
+    const axis = (id: string, edge: Edge) => {
+      const q = axisPath(s, id);
+      if (q) items.push({kind: "axis", id, label: q.label, edges: [edge]});
+    };
+    axis("@axis:x", {a: canvas({x: a.xMin, y: 0}), b: canvas({x: a.xMax, y: 0})});
+    axis("@axis:y", {a: canvas({x: 0, y: a.yMin}), b: canvas({x: 0, y: a.yMax})});
   }
   items.push(sheetBorder(v.scene.width, v.scene.height));
   return items;

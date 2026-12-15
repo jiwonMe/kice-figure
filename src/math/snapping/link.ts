@@ -1,5 +1,6 @@
 import {closestPoint, closeTo, crossings, type Edge} from "../../graphics/snap/edges.js";
 import type {Boundary} from "../../graphics/snap/pick.js";
+import {axisPath} from "../axes.js";
 import {coordinates, length} from "../coordinates.js";
 import {linkedPoints} from "../dependencies.js";
 import {isDeletedDragSetting} from "../motion/drag-settings.js";
@@ -66,12 +67,13 @@ export function linkQuery(s: Source, v: View, id: string, z: number, targets: ()
   const intersection = row.kind === "Intersect";
   const on: {id: string; edges: Edge[]}[] = [];
   for (const target of targets()) {
-    if (intersection && !row.positional.includes(target.id)) continue;
+    const axis = target.kind === "axis" && axisPath(s, target.id);
+    if (intersection && !row.positional.includes(axis ? axis.expression : target.id)) continue;
     const q = s.byId.get(target.id);
-    if (!q || !pathKinds.has(q.kind)) continue;
+    if (!axis && (!q || !pathKinds.has(q.kind))) continue;
     const edges = target.edges.filter((e) => closeTo(e, p, epsilon) && length(closestPoint(e, p), p) <= epsilon);
-    if (!edges.length || linkedPoints(s, [q.id]).includes(id)) continue;
-    on.push({id: q.id, edges});
+    if (!edges.length || linkedPoints(s, [target.id]).includes(id)) continue;
+    on.push({id: target.id, edges});
   }
   const parent = row.kind === "PointOnPath" ? row.positional[0] : undefined;
   if (parent) on.sort((a, b) => Number(b.id === parent) - Number(a.id === parent));
@@ -79,7 +81,7 @@ export function linkQuery(s: Source, v: View, id: string, z: number, targets: ()
   // never trade its original parent for an unrelated crossing.
   for (const [i, a] of on.entries()) {
     if (parent && a.id !== parent) continue;
-    if (!parent && result.paths.length < 6) {
+    if (!parent && s.byId.has(a.id) && result.paths.length < 6) {
       const t = pointT(s.byId.get(a.id)!, v.inspection, c, p);
       if (Number.isFinite(t)) result.paths.push({id: a.id, t});
     }
@@ -99,11 +101,16 @@ export function attachPoint(s: Source, id: string, link: Attachment) {
   if (
     link.paths.length &&
     (new Set(link.paths).size !== link.paths.length ||
-      link.paths.some((q) => !pathKinds.has(s.byId.get(q)?.kind ?? "")) ||
+      link.paths.some(
+        (q) => !pathKinds.has(s.byId.get(q)?.kind ?? "") && !(link.kind === "Intersect" && axisPath(s, q)),
+      ) ||
       linkedPoints(s, link.paths).includes(id))
   )
     throw Error("이 점을 기준으로 그린 경로에는 연결할 수 없습니다.");
-  const args = link.kind === "FreePoint" ? [String(link.at.x), String(link.at.y)] : link.paths;
+  const args =
+    link.kind === "FreePoint"
+      ? [String(link.at.x), String(link.at.y)]
+      : link.paths.map((key) => axisPath(s, key)?.expression ?? key);
   const fields =
     link.kind === "Intersect" ? {index: String(link.index)} : link.kind === "PointOnPath" ? {t: String(link.t)} : {};
   const lines = s.lines.slice();

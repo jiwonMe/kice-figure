@@ -127,9 +127,10 @@ export function loadMath(
   m: MathDiagramMark,
   refresh = false,
   arrange: Request['arrange'] = false,
-  edit?: MotionRequest | Request['nearby'],
+  edit?: MotionRequest | Request['nearby'] | Request['meeting'],
   transient = false,
 ) {
+  const meeting = edit && 'intersection' in edit ? edit : undefined
   const nearby = edit && 'proposed' in edit ? edit : undefined
   const motion = edit && 'delta' in edit ? edit : undefined
   const requestKey =
@@ -147,7 +148,7 @@ export function loadMath(
     worker ??= build()
     const id = ++serial
     const send = (local: boolean) =>
-      worker?.postMessage({ id, mark: m, local, arrange, motion, nearby, transient } satisfies Request)
+      worker?.postMessage({ id, mark: m, local, arrange, motion, nearby, meeting, transient } satisfies Request)
     const job: Job = {
       sourceKey: !edit && !arrange ? requestKey : undefined,
       transient,

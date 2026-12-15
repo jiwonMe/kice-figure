@@ -73,7 +73,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEven
 import { BoardCaption, PageHandles, type FitPage } from './Artboard'
 import { printPage, pageMotion, pageChanges, stretchPage, type PageEdge } from '../../src/workspace/artboard'
 import type { LayerBox } from '../../src/workspace/layer-geometry'
-import { Cable } from 'lucide-react'
+import { Cable, DraftingCompass } from 'lucide-react'
 import { Toolbar, ZoomMenu } from './ViewTools'
 import { QuickInsert, assetKind, assetMime, draggedPiece } from '../assets/Insert'
 import type { Insert } from '../objects'
@@ -1678,6 +1678,13 @@ export function Stage({
         !focusWire && !t.owner(id) && !hiddenLayer(id,hidden) && t.bounds.current.has(id) &&
         <CanvasProperties store={propertyStore} tools={t} type={node(doc,id).type} frame={t.bounds.current.get(id)!}
           z={z} pan={pan} view={viewport} page={drawing} update={batchUpdate}>
+          {editableMath && (
+            <button className="math-edit-button" type="button" aria-label="수학 작도 편집" title="수학 작도 편집"
+              onClick={() => math.edit(table as MathDiagramMark, markPath(id), math.selected[0])}>
+              <DraftingCompass aria-hidden />
+              <span>작도</span>
+            </button>
+          )}
           {editableMath && <PointBrowser key={id} mark={table as MathDiagramMark} z={z} />}
           {(editableMath || drawingPoints(node(doc, id).type)) && <PointSnapSwitch />}
         </CanvasProperties>}

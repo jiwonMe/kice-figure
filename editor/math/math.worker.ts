@@ -1,3 +1,4 @@
+import { chooseIntersection, type IntersectionAttempt } from '../../src/math/branches/probe'
 import { verifiedLinks } from '../../src/math/snapping/verify-links'
 import type { LinkQuery, Attachment } from '../../src/math/snapping/link'
 import { verifyBranches } from '../../src/math/branches/verify'
@@ -23,6 +24,7 @@ export type Request = {
   arrange?: boolean | string[]
   motion?: MotionRequest
   nearby?: PointAttempt
+  meeting?: IntersectionAttempt
   links?: LinkQuery
   study?: { id: string; frame: MotionRequest['frame']; trace?: StudyRequest; alternatives?: boolean | 'verified' }
 }
@@ -33,7 +35,7 @@ export type Reply =
   | { id: number; error: string; issues?: Diagnostic[]; proposed?: string }
 
 self.onmessage = async ({
-  data: { id, mark, local, arrange, motion, study, nearby, links, transient },
+  data: { id, mark, local, arrange, motion, study, nearby, meeting, links, transient },
 }: MessageEvent<Request>) => {
   let reply: Reply
   try {
@@ -49,6 +51,7 @@ self.onmessage = async ({
       self.postMessage({ id, studied } satisfies Reply)
       return
     }
+    if (meeting) mark = { ...mark, dsl: chooseIntersection(mark.dsl, meeting) }
     if (nearby) {
       const dsl = nearbyPointEdit(mark.dsl, nearby)
       if (!dsl) throw Error('작도 가능한 위치를 찾지 못했습니다.')

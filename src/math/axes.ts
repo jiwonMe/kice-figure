@@ -29,6 +29,19 @@ export function axesInfo(s: Source, boxes: Frame[]) {
     }
   return {labels, bounds};
 }
+/** Coordinate axes are anonymous ClassGeo operands, never user-defined
+ * object IDs. Only an axis actually drawn inside the viewport is pickable. */
+export function axisPath(s: Source, id: string) {
+  if (id !== "@axis:x" && id !== "@axis:y") return;
+  const b = axesInfo(s, [])?.bounds;
+  if (!b) return;
+  const axis = id === "@axis:x" ? "x" : "y";
+  if (axis === "x" ? b.yMin > 0 || b.yMax < 0 : b.xMin > 0 || b.xMax < 0) return;
+  const fields = splitArguments(s.meta.get("axes")!.value).fields;
+  const text = unquote(fields[axis + "Label"] ?? axis).trim();
+  const name = /^[A-Za-z가-힣0-9]{1,8}$/.test(text) ? text : axis;
+  return {expression: "Axis(" + axis + ")", label: name + "축"};
+}
 export function stretchAxis(dsl: string, key: Endpoint, value: number, step: number) {
   const bounds = axesInfo(readSource(dsl), [])?.bounds;
   if (!bounds || !Number.isFinite(value)) return dsl;

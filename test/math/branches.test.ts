@@ -8,7 +8,8 @@ import {inspectMath} from "../../src/math/inspect.js";
 import {studyPoint} from "../../src/math/motion/study.js";
 import {coordinates, length} from "../../src/math/coordinates.js";
 import {branchSpec, chooseBranch} from "../../src/math/branches/edit.js";
-import {locateBranches} from "../../src/math/branches/probe.js";
+import {construct, canPick} from "../../src/math/construction.js";
+import {chooseIntersection, locateBranches} from "../../src/math/branches/probe.js";
 
 const mark = (dsl: string) => ({type: "mathDiagram" as const, x: 0, y: 0, dsl, width: 720});
 function show(dsl: string) {
@@ -103,4 +104,57 @@ test("never merge or relabel multiple existing owners of the same alternative", 
   const s = readSource(source);
   assert.equal(locateBranches(s, "T"), undefined);
   assert.throws(() => chooseBranch(s, "T", 1, "S"), /여러 점/);
+});
+
+test("the intersection tool recreates all nine axis contacts on the six exam sheets without swapping named roots", () => {
+  let count = 0;
+  for (const code of [
+    "2023-SEP-math_calc-Q29-F01",
+    "2023-SEP-math_common-Q21-F01",
+    "2024-JUN-math_common-Q10-F01",
+    "2026-SEP-math_common-Q14-F01",
+    "2026-SEP-math_geo-Q29-F01",
+    "2028-SAMPLE-math_sample-Q17-F01",
+  ]) {
+    const original = exam(code),
+      source = readSource(original),
+      shown = show(original);
+    for (const row of source.rows) {
+      if (row.kind !== "Intersect" || !row.positional.some((q) => q.startsWith("Axis("))) continue;
+      const at = shown.point(row.id);
+      const hits = row.positional.map((k) => ({...at, id: k.replace(/^Axis\(([xy])\)$/, "@axis:$1")}));
+      const edit = construct(original, "intersect", hits, {label: false});
+      const fresh = edit.ids[0];
+      const dsl = chooseIntersection(edit.dsl, {intersection: fresh, at, tolerance: 1e-3});
+      const result = readSource(dsl);
+      const copy = result.byId.get(fresh)!;
+      assert.equal(copy.kind, "Intersect");
+      assert.deepEqual(copy.positional, row.positional);
+      assert.equal(copy.fields.index, row.fields.index, code + " " + row.id);
+      assert(!dsl.includes("@axis:"));
+      for (const q of source.rows.filter((q) => q.kind === "Intersect"))
+        assert.deepEqual(result.byId.get(q.id)?.fields, q.fields);
+      assert(length(show(dsl).point(fresh), at) < 1e-4, code + " " + fresh);
+      count++;
+    }
+  }
+  assert.equal(count, 9);
+});
+test("only real axes can be picked, and approximate contacts may not silently jump to an unrelated root", () => {
+  const dsl = readFileSync("test/math/fixtures/snap-axes.kicedraw", "utf8"),
+    s = readSource(dsl);
+  assert(canPick(s, "intersect", [], "@axis:y"));
+  assert(!canPick(s, "pointOn", [], "@axis:y"));
+  assert(!canPick(s, "intersect", [], "@axis:z"));
+  assert(!canPick(readSource(dsl.replace("xMin=-3.7", "xMin=0.5")), "intersect", [], "@axis:y"));
+  assert(!canPick(readSource(dsl.replace('xLabel="t"', "visible=false")), "intersect", [], "@axis:x"));
+  const {dsl: added, ids} = construct(dsl, "intersect", [
+    {x: 0, y: 1, id: "@axis:y"},
+    {x: 1, y: -1, id: "c"},
+  ]);
+  assert.match(
+    chooseIntersection(added, {intersection: ids[0], at: {x: 1, y: -1}}),
+    /Intersect\(Axis\(y\), c, index=1\)/,
+  );
+  assert.throws(() => chooseIntersection(added, {intersection: ids[0], at: {x: 1, y: -1}, tolerance: 0.001}), /교점/);
 });

@@ -112,3 +112,41 @@ test("only the moved label changes when snapping creates a new overlap with an e
   assert.deepEqual(c.labels.A, a.labels.A);
   assert.equal(fit.dsl.split("\n").filter((line) => !n.dsl.includes(line)).length, 1);
 });
+
+test("linking a free point to the right x intercept preserves the branch, caption and the graph relationship", () => {
+  const source = `@version: "1.1.0"
+@printWidthMm: 64
+@axes: xMin=-4, xMax=4, yMin=-4, yMax=4, xLabel="t"
+f: Function("x^2-2*x", xMin=-2, xMax=3)
+P: FreePoint(2, 0)
+---annotations---
+ann_P: Annotation(P, visible=true, label="P", labelPosition="bottom-right")`;
+  const s = sheet(source);
+  const k = s.options.findIndex((q) => q.kind === "Intersect");
+  assert.deepEqual(s.options[k], {kind: "Intersect", paths: ["f", "@axis:x"], index: 1});
+  assert(!s.options.some((q) => q.kind === "PointOnPath" && q.paths[0].startsWith("@axis:")));
+  const dsl = s.apply(k);
+  assert.match(dsl, /P: Intersect\(f, Axis\(x\), index=1\)/);
+  assert(!dsl.includes("@axis:"));
+  const moved = sheet(dsl.replace("x^2-2*x", "x^2-3*x"));
+  assert.deepEqual(moved.point, {x: 3, y: 0});
+  assert.equal(moved.options.at(-1)?.kind, "FreePoint");
+  assert.deepEqual(sheet(moved.apply(moved.options.length - 1)).point, moved.point);
+  const off = readSource(source.replace('xLabel="t"', "visible=false"));
+  assert.throws(() => attachPoint(off, "P", s.options[k]), /기준/);
+  assert.throws(() => attachPoint(readSource(source), "P", {kind: "PointOnPath", paths: ["@axis:x"], t: 1}), /기준/);
+});
+test("a point already on a circle can keep it and gain the y-axis, including the lower root", () => {
+  const source = `@version: "1.1.0"
+@printWidthMm: 64
+@axes: xMin=-4, xMax=4, yMin=-4, yMax=4
+O: FreePoint(0, 0)
+c: Circle(center=O, radius=2)
+P: PointOnPath(c, t=0.75)
+---annotations---
+ann_P: Annotation(P, visible=true)`;
+  const s = sheet(source);
+  assert.deepEqual(s.options[0], {kind: "Intersect", paths: ["c", "@axis:y"], index: 0});
+  const linked = s.apply(0);
+  assert.deepEqual(sheet(linked.replace("radius=2", "radius=3")).point, {x: 0, y: -3});
+});

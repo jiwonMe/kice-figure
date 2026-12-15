@@ -11,6 +11,7 @@ import {
   type Fields,
   type Source,
 } from "./source.js";
+import {axisPath} from "./axes.js";
 import type {Edit} from "./edit.js";
 import {length} from "./coordinates.js";
 import type {Vec} from "./types.js";
@@ -56,7 +57,7 @@ export const tools = {
   formula: "수식",
 } as const;
 export type Tool = keyof typeof tools;
-export type Hit = Vec & {id?: string; t?: number};
+export type Hit = Vec & {id?: string; t?: number; withPath?: string; tolerance?: number};
 export type Slot = "point" | "base" | "path" | "seed";
 export function nextSlot(tool: Tool, count: number): Slot {
   if (["fill", "hatch", "text", "formula"].includes(tool)) return "seed";
@@ -107,7 +108,8 @@ export function instruction(tool: Tool, n: number) {
   if (tool === "point") return "작도판을 클릭해 점 놓기 · 곡선을 클릭하면 경로에 연결";
   if (tool === "pointOn") return "점이 놓일 경로나 곡선을 클릭하세요";
   if (tool === "polygon") return n > 2 ? "첫 점을 누르거나 Enter로 다각형 닫기" : "꼭짓점을 순서대로 선택하세요";
-  if (tool === "intersect") return n ? "교차하는 다른 경로 선택" : "교점이 생기는 첫 번째 경로 선택";
+  if (tool === "intersect")
+    return n ? "다른 경로나 좌표축을 선택하세요" : "교점을 클릭하거나 두 경로를 차례로 선택하세요 · 좌표축 포함";
   if (tool === "tangent") return n ? "원을 선택하거나 함수 또는 이차곡선 선택" : "접선을 그을 바깥 점 선택";
   if (["projectX", "projectY"].includes(tool)) return "투영할 점 선택 · 점선과 발을 함께 그립니다";
   if (["text", "formula"].includes(tool)) return "작도판에서 입력할 위치를 클릭하세요";
@@ -133,6 +135,7 @@ export function isBase(s: Source, id: string) {
   return baseKinds.has(s.byId.get(id)?.kind ?? "");
 }
 export function canPick(s: Source, tool: Tool, prior: Hit[], id: string) {
+  if (tool === "intersect" && axisPath(s, id)) return true;
   const q = s.byId.get(id);
   if (!q) return false;
   const slot = nextSlot(tool, prior.length);
@@ -246,7 +249,7 @@ export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options
   const pts = hits.map(({x, y, id}, i) => {
     if (id) {
       if (!canPick(source, tool, hits.slice(0, i), id)) throw Error(instruction(tool, i));
-      return id;
+      return tool === "intersect" ? (axisPath(source, id)?.expression ?? id) : id;
     }
     if (nextSlot(tool, i) === "path") throw Error(instruction(tool, i));
     const direction = Math.atan2(y - center.y, x - center.x);

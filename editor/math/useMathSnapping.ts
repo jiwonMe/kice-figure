@@ -74,6 +74,24 @@ export function useMathSnapping(
     preview(hit)
     return hit
   }
+  function crossing(p: Vec, e: Keys, first?: string) {
+    const hit =
+      active && !e.ctrlKey && !e.metaKey
+        ? findSnap(
+            targets().filter((t) => t.kind === 'axis' || t.kind === 'line' || t.kind === 'shape'),
+            p,
+            z,
+            {
+              previous: prior.current,
+              touch: e.pointerType === 'touch',
+              acceptCrossing: (a, b) => a !== b && (!first || first === a.id || first === b.id),
+            },
+          )
+        : undefined
+    const result = hit?.kind === 'intersection' ? hit : undefined
+    preview(result)
+    return result
+  }
   async function avoidLabelOverlap(out: Output, id: string) {
     const note = s.notes.get(id)
     const labels = out.inspection.labels
@@ -118,5 +136,5 @@ export function useMathSnapping(
     if (prior.current === hit.snap) preview()
     return run(raw)
   }
-  return { snap, active, drag, place, clear, resolve, targets }
+  return { snap, active, drag, place, crossing, clear, resolve, targets }
 }

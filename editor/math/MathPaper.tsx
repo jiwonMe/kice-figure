@@ -162,6 +162,7 @@ export function MathPaper(props: Props) {
   const gripHint = useGripHint()
   const magnet = useMathSnapping(src, output, z, motions, drivers, props.external)
   const [cursor, point] = useState<Vec>()
+  const placement = useRef<{ p: Vec; h?: Handle; pointerType: string } | undefined>(undefined)
   const [readout, measure] = useState('')
   const [box, outline] = useState<Frame>()
   const action = useRef<Action | undefined>(undefined),
@@ -195,6 +196,7 @@ export function MathPaper(props: Props) {
     previewPosition(undefined)
     outline(undefined)
     point(undefined)
+    placement.current = undefined
     measure('')
     alert('')
     offer(undefined)
@@ -348,9 +350,23 @@ export function MathPaper(props: Props) {
       if (next !== mark.dsl) void submitEdit(next, ids, id)
     },
   })
-  function worldPoint(e: Pointer | MouseEvent, p: Vec, h?: Handle): Hit {
+  function worldPoint(e: Keys, p: Vec, h?: Handle): Hit {
     const q = h && src.byId.get(h.id)
     const at = c?.world(p) ?? { x: 0, y: 0 }
+    if (c && tool === 'intersect') {
+      const first = hits[0]?.id
+      const cross = magnet.crossing(p, e, first)
+      if (cross) {
+        const [a, b] = cross.contacts.map((q) => q.target.id)
+        return {
+          ...c.world(cross.at),
+          id: first === a ? b : a,
+          withPath: first ? undefined : b,
+          tolerance: 1.25 / (c.scale * z),
+        }
+      }
+      return h && allow(h.id) ? { ...at, id: h.id } : at
+    }
     if (c && tool !== 'select' && nextSlot(tool, hits.length) === 'point') {
       if (mod(e)) {
         magnet.clear()
@@ -449,7 +465,10 @@ export function MathPaper(props: Props) {
     if (!a) {
       const h = handleAt(e)
       aim(h?.id)
-      if (c && !skip && tool !== 'select') point(c.canvas(worldPoint(e, p, h)))
+      if (c && !skip && tool !== 'select') {
+        placement.current = { p, h, pointerType: e.pointerType }
+        point(c.canvas(worldPoint(e, p, h)))
+      }
       return
     }
     e.stopPropagation()
@@ -589,6 +608,11 @@ export function MathPaper(props: Props) {
     const key = (e: KeyboardEvent) => {
       if (e.repeat || !['Shift', 'Control', 'Meta'].includes(e.key)) return
       const a = action.current
+      if (!a && placement.current && c && !skip && tool !== 'select') {
+        const { p, h, pointerType } = placement.current
+        point(c.canvas(worldPoint({ pointerType, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey }, p, h)))
+        return
+      }
       if (!a?.moved || !a.last || a.handle?.part !== 'point') return
       const { p, keys } = a.last
       if (keys.shiftKey === e.shiftKey && keys.ctrlKey === e.ctrlKey && keys.metaKey === e.metaKey) return
@@ -728,6 +752,7 @@ export function MathPaper(props: Props) {
           if (!action.current) {
             aim(undefined)
             point(undefined)
+            placement.current = undefined
             magnet.clear()
           }
         }}
@@ -763,6 +788,18 @@ export function MathPaper(props: Props) {
             show={drill || (!direct && !selected.length)}
           />
         )}
+        {tool === 'intersect' && magnet.targets().map((t) => {
+          if (t.kind !== 'axis' || !t.edges.length) return null
+          const { a, b } = t.edges[0]
+          return (
+            <g key={t.id} data-mid={t.id} data-part="body" aria-label={t.label} cursor="crosshair">
+              <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="transparent" strokeWidth={14 / z} pointerEvents="stroke" />
+              {(hover === t.id || hits[0]?.id === t.id) && (
+                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#0d99ff" strokeWidth={1.6 / z} pointerEvents="none" />
+              )}
+            </g>
+          )
+        })}
         <MathGizmos
           source={src}
           output={visible}

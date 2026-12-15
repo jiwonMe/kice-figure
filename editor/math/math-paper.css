@@ -158,3 +158,19 @@
   background: #0d99ff25;
   color: #86cfff;
 }
+
+.canvas-properties .math-edit-button {
+  gap: 4px;
+  width: auto;
+  padding-inline: 6px;
+}
+.canvas-properties .math-edit-button span {
+  font-size: 11px;
+  font-weight: 550;
+}
+@media (max-width: 640px) {
+  .canvas-properties:has(.math-edit-button) > button {
+    min-width: 32px;
+    height: 32px;
+  }
+}

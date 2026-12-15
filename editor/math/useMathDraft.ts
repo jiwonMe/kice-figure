@@ -9,6 +9,7 @@ type Step = { dsl: string; ids: string[] }
 type Pending = {
   origin?: boolean
   arrange?: boolean
+  intersection?: { x: number; y: number; tolerance?: number }
   refresh?: boolean
   restore?: 'undo' | 'redo'
   merge?: string
@@ -45,7 +46,9 @@ export function useMathDraft(initial: Sheet, focus?: string) {
     warn(undefined)
     try {
       const proposed = typeof next === 'function' ? next() : next
-      let ready = await loadMath({ ...initial, dsl: proposed.dsl }, options.refresh, options.arrange)
+      const at = options.intersection
+      const meeting = at && { intersection: proposed.ids[0], at: { x: at.x, y: at.y }, tolerance: at.tolerance }
+      let ready = await loadMath({ ...initial, dsl: proposed.dsl }, options.refresh, options.arrange, meeting)
       if (id !== seq.current) return
       if (options.arrange || options.origin) {
         const clean = clearOrigin(ready)

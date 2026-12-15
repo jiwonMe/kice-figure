@@ -52,6 +52,8 @@ export function usePointLinks(
   return {
     id,
     options,
+    title: (key: string) =>
+      key.startsWith('@axis:') ? (targets().find((item) => item.id === key)?.label ?? key) : key,
     highlight,
     snap,
     linked: query.detach,
@@ -75,7 +77,7 @@ export function PointLinkItems({ links, apply }: Props) {
         const free = link.kind === 'FreePoint'
         const Icon = free ? Unlink2 : cross ? Crosshair : Spline
         const name = free ? '자유점으로 바꾸기' : cross ? '교점에 연결' : '경로 위에 연결'
-        const target = free ? '현재 위치 유지' : link.paths.join(' × ')
+        const target = free ? '현재 위치 유지' : link.paths.map(links.title).join(' × ')
         return (
           <DropdownMenuItem
             key={i}
