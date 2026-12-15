@@ -11,6 +11,7 @@ import {
   styleCells,
 } from "../../src/charts/table-compose.js";
 import type {TableMark} from "../../src/charts/table-types.js";
+import {applyExtension, extendSelection} from "../../src/charts/table/extend.js";
 import {autoDirection, fillCells, pasteCells, seriesValue} from "../../src/charts/table/fill.js";
 import {sizeTracks, trackIndices, trackSizes} from "../../src/charts/table/sizing.js";
 import {divideCells, moveLocalEdge} from "../../src/charts/table/subdivide.js";
@@ -195,4 +196,51 @@ test("borders collapse at merged T junctions; top, inside, outside and reset are
   );
   const inner = paintBorders(m, cellGrid(m).cells, "inside", {style: "double"});
   assert.equal(bordersOf(checked(inner).view(0, 0).cell)?.top, undefined);
+});
+test("drag fill previews a rectangle in both directions, keeps formats, and repeats an explicit pattern", () => {
+  const t = basic();
+  t.rows = [
+    {cells: ["2015년", "2020년", {text: "원래 값", fill: "#ddd"}, ""]},
+    {cells: ["(가)", "(나)", "", ""]},
+    {cells: ["1", "2", "8", ""]},
+  ];
+  let g = cellGrid(t);
+  const group = g.range(g.view(0, 0), g.view(1, 1));
+  const preview = extendSelection(g, group, "col", 3)!;
+  assert.equal(preview.overwrite, 1);
+  assert.equal(preview.end.id, "D2");
+  assert.equal(preview.series, true);
+  assert.equal(cellValue(g.view(0, 2).cell), "원래 값");
+  const filled = applyExtension(t, preview);
+  checked(filled);
+  assert.deepEqual(filled.rows?.[0].cells, ["2015년", "2020년", {text: "2025년", fill: "#ddd"}, "2030년"]);
+  assert.deepEqual(filled.rows?.[1].cells, ["(가)", "(나)", "(다)", "(라)"]);
+  assert.equal(extendSelection(g, group, "col", 3, true)?.targets.at(-1)?.value, "(나)");
+  assert.equal(extendSelection(g, g.map[2].slice(0, 3), "col", 3)?.targets[0].value, "1");
+  g = cellGrid(filled);
+  assert.equal(extendSelection(g, g.map[1].slice(-2), "col", 0)?.targets.at(-1)?.value, "(가)");
+  assert.equal(extendSelection(g, g.map[0], "col", 0), undefined);
+  const vert = extendSelection(g, [g.map[0][0]], "row", 2)!;
+  assert.equal(vert.targets[1].value, "2015년");
+  assert.equal(vert.overwrite, 2);
+});
+test("drag fill respects merged year groups and refuses to partially write a crossing header", () => {
+  const t = basic();
+  t.rows = [
+    {
+      cells: [
+        {text: "2025", colSpan: 2},
+        {text: "", colSpan: 2},
+      ],
+    },
+    {cells: ["", "", "", ""]},
+    {cells: [{text: "제도", colSpan: 4}]},
+  ];
+  const g = cellGrid(t);
+  const copy = extendSelection(g, [g.view(0, 0)], "col", 2)!;
+  assert.equal(copy.targets.length, 1);
+  assert.deepEqual(applyExtension(t, copy).rows![0].cells[1], {text: "2025", colSpan: 2});
+  assert.throws(() => extendSelection(g, [g.view(0, 0)], "row", 1), /병합/);
+  assert.throws(() => extendSelection(g, [g.view(1, 0)], "row", 2), /병합/);
+  assert.throws(() => extendSelection(g, [g.view(1, 0), g.view(1, 2)], "row", 2), /선택/);
 });

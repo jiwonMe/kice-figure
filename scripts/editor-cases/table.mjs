@@ -31,6 +31,55 @@ async function table({page, wait}) {
 }
 
 export default {
+  async tableDragFill(ctx) {
+    const {page, wait, shot} = ctx;
+    const {cell, clip, select, value, press, count} = await table(ctx);
+    await select("A1");
+    await clip("2015년\t2020년\t기존 값\n(가)\t(나)");
+    await wait();
+    await select("A1", "B2");
+    const tip = page.locator(".table-fill-tip");
+    const dragTo = async (name) => {
+      const b = await page.getByRole("button", {name: "드래그로 셀 채우기"}).boundingBox();
+      const d = await cell(name).boundingBox();
+      await page.mouse.move(b.x + b.width * 0.5, b.y + b.height * 0.5);
+      await page.mouse.down();
+      await page.mouse.move(d.x + d.width * 0.42, d.y + d.height * 0.4, {steps: 7});
+    };
+    await dragTo("D2");
+    await tip.waitFor();
+    assert.match(await tip.textContent(), /1개 값 덮어쓰기/);
+    assert.match(await tip.textContent(), /\(라\)/);
+    assert.equal(await value("C1"), "기존 값");
+    await shot("table-autofill-preview");
+    await page.keyboard.down("Control");
+    assert.match(await tip.textContent(), /반복 채우기/);
+    assert.match(await tip.textContent(), /\(나\)/);
+    await page.keyboard.up("Control");
+    await press("Escape");
+    await page.mouse.up();
+    assert.equal(await count(), 4);
+    assert.equal(await value("C1"), "기존 값");
+    await dragTo("D2");
+    await page.mouse.up();
+    await wait();
+    assert.equal(await count(), 8);
+    assert.equal(await value("D1"), "2030년");
+    assert.equal(await value("D2"), "(라)");
+    await press("Control+z");
+    await wait(280);
+    assert.equal(await value("C1"), "기존 값");
+    assert.equal(await value("D1"), "");
+    await select("A1", "B2");
+    await dragTo("B4");
+    await page.keyboard.down("Control");
+    await page.mouse.up();
+    await page.keyboard.up("Control");
+    await wait();
+    assert.equal(await value("B3"), "2020년");
+    assert.equal(await value("B4"), "(나)");
+  },
+
   async tableHeaders(ctx) {
     const {page, wait, shot} = ctx;
     const {select, press, button, clip, value, count} = await table(ctx);
