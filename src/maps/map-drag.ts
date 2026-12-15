@@ -1,4 +1,4 @@
-import {districtLink} from "./district-view.js";
+import {districtLink, districtDock} from "./district-view.js";
 import {dragWorldBar} from "./world-distance.js";
 import {dragWind, type WindPart} from "./wind/drag.js";
 import {dragPie} from "./pie-drag.js";
@@ -49,6 +49,7 @@ export type MapPart =
   | "ry"
   | "rotate"
   | "district"
+  | "districtDock"
   | "districtBend"
   | "inset"
   | "corner"
@@ -132,6 +133,12 @@ export function dragMap(
   }
   if (m.type === "koreaMap" && m.districtView) {
     const q = m.districtView;
+    if (part === "districtDock") {
+      const end = districtLink(m, q)?.arrow?.end;
+      if (!end) return m;
+      const dock = districtDock(q, {x: end.x + dx, y: end.y + dy});
+      return {...m, districtView: {...q, dock: shift ? {...dock, at: 0.5} : dock}};
+    }
     if (part === "districtBend") {
       const a = districtLink(m, q)?.arrow;
       if (!a) return m;

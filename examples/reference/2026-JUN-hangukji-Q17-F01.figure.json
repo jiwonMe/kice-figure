@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 357},
+  "description": "2026-JUN-hangukji-Q17-F01 · 행정구역·국가 식별도 · 수도권의 주간 인구 지수와 상주인구 · 그래프 값은 인쇄본에서 눈금과 위치를 읽은 근삿값이다. 2025년 1월 SGIS 경계로 그려 지도 외곽과 도서가 원본과 조금 다르다. 서울 확대도에는 하천정보관리(2026.9.) 한강 경계를 단순화해 표시했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "bubbleChart",
+      "name": "수도권의 주간 인구 지수와 상주인구",
+      "x": 71.75,
+      "y": 268.65,
+      "width": 280.5,
+      "height": 236,
+      "fontSize": 24.25,
+      "tickSize": 20.5,
+      "strokeWidth": 1.03,
+      "gridWidth": 0.97,
+      "gridDash": [4, 2.4],
+      "xAxis": {
+        "min": 80,
+        "max": 200,
+        "step": 20,
+        "labelGap": 16.55,
+        "title": {"text": "주간 인구 지수", "dx": -0.4, "dy": 0.6625, "fontSize": 20.7}
+      },
+      "yAxis": {
+        "min": 0,
+        "max": 120,
+        "step": 20,
+        "labelGap": 6,
+        "title": {"text": "상\n주\n인\n구", "dx": -6.2825, "dy": 0.35, "fontSize": 19.8, "leading": 20.4},
+        "unit": {"text": "(만 명)", "dx": -13.8675, "dy": 6.015, "fontSize": 17.5},
+        "labelShifts": {"120": {"x": 0, "y": 2.5}}
+      },
+      "points": [
+        {"x": 90, "y": 104.1, "value": 1, "label": {"text": "(가)", "knockout": true, "dx": 0.08, "dy": -17.22}},
+        {"x": 86.2, "y": 50.3, "value": 1, "label": {"text": "(나)", "knockout": true, "dx": 7.96, "dy": -19.63}},
+        {"x": 109.2, "y": 18.9, "value": 1, "label": {"text": "(다)", "knockout": true, "dx": 0.59, "dy": -17.88}},
+        {"x": 192.6, "y": 49.4, "value": 1, "label": {"text": "(라)", "knockout": true, "dx": -5.25, "dy": -16.1}}
+      ],
+      "referenceValue": 1,
+      "referenceRadius": 10,
+      "dotRadius": 3.58,
+      "circleWidth": 0,
+      "fill": "#080808"
+    },
+    {
+      "type": "koreaMap",
+      "x": 393,
+      "y": 21,
+      "width": 380,
+      "height": 289,
+      "level": "city",
+      "islandMinKm2": 0.6,
+      "detail": 0.12,
+      "strokeWidth": 0.56,
+      "stroke": "#242424",
+      "provinces": ["11", "28", "41"],
+      "view": {"east": 1019625.3, "north": 1977404, "km": 300.43241, "rotation": 0.2865},
+      "districtView": {
+        "x": 186,
+        "y": 6,
+        "width": 188,
+        "height": 157,
+        "province": "11",
+        "padding": 11.6,
+        "strokeWidth": 0.57,
+        "rivers": {"ids": ["1000010"], "strokeWidth": 0.54, "fill": "#fff"},
+        "dock": {"side": "bottom", "at": 0.16},
+        "frameWidth": 1.15,
+        "cornerRadius": 3.5,
+        "arrowWidth": 17.9,
+        "bend": 0.174,
+        "sourceFrame": false,
+        "regions": [{"id": "11350", "fill": "#cbcbcb"}, {"id": "11680", "fill": "#cbcbcb"}]
+      },
+      "name": "수도권과 서울 자치구",
+      "fontSize": 21,
+      "regions": [{"id": "41550", "fill": "#cbcbcb"}, {"id": "41460", "fill": "#cbcbcb"}],
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 0.86, "dash": [4, 1.5, 1, 1.5]},
+      "provinceLines": {"strokeWidth": 0.84, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 212.5, "y": 271.2, "km": 25, "fontSize": 18.6, "strokeWidth": 1.45}
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 10},
+          "y": {"value": 339.4},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17.75},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 368},
+          "y": {"value": 339.4},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.75},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

@@ -68,6 +68,10 @@ test("drag and scale preserve local district labels, river widths and projected 
   assert.equal(drag("districtBend", 0, 20, true).bend, 0);
   assert.notEqual(drag("districtBend", 0, 20).bend, 0.16);
   assert.equal(drag("district", 12, 5, false, "11710").regions![0].dx, 16);
+  const docked = drag("districtDock", 40, -10, true);
+  assert.equal(docked.dock?.at, 0.5);
+  const b = districtLink(m, docked)!.arrow!.end;
+  assert.ok(b.x === q.x + q.width / 2 || b.y === q.y + q.height / 2);
   const big = scaleMap(m, 2);
   assert.equal(big.districtView!.regions![0].dx, 8);
   assert.equal(big.districtView!.rivers!.strokeWidth, 1.3);

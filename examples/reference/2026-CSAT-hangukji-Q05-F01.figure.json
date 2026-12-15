@@ -1,0 +1,184 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 737, "height": 365},
+  "description": "2026-CSAT-hangukji-Q05-F01 · 행정구역·국가 식별도 · 성비와 인구로 비교한 네 지역군 · 그래프 값은 인쇄본에서 눈금과 위치를 읽은 근삿값이다. 2025년 1월 SGIS 경계로 그려 지도 외곽과 도서가 원본과 조금 다르다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "bubbleChart",
+      "name": "성비와 인구로 비교한 네 지역군",
+      "x": 75.46,
+      "y": 280.63,
+      "width": 325.45,
+      "height": 236.88,
+      "fontSize": 23.5,
+      "tickSize": 20.73,
+      "strokeWidth": 1.04,
+      "gridWidth": 0.92,
+      "gridDash": [4, 2.4],
+      "xAxis": {
+        "min": 95,
+        "max": 125,
+        "step": 5,
+        "labelGap": 14.8,
+        "title": {"text": "성비", "dx": -0.185, "dy": 0.5771, "fontSize": 20.76}
+      },
+      "yAxis": {
+        "min": 0,
+        "max": 140,
+        "step": 20,
+        "labelGap": 6,
+        "title": {"text": "인\n구", "dx": -11.6854, "dy": -0.09, "fontSize": 19.2, "leading": 20},
+        "unit": {"text": "(만 명)", "dx": -12.745, "dy": -0.52, "fontSize": 20.02}
+      },
+      "points": [
+        {"x": 102.05, "y": 126.1, "value": 1, "label": {"text": "(가)", "knockout": true, "dx": 28.76, "dy": -6.07}},
+        {"x": 104.72, "y": 90.7, "value": 1, "label": {"text": "(나)", "knockout": true, "dx": 27.79, "dy": 0.23}},
+        {"x": 100.72, "y": 29.7, "value": 1, "label": {"text": "(다)", "knockout": true, "dx": 27.99, "dy": -1.18}},
+        {"x": 115.15, "y": 35.3, "value": 1, "label": {"text": "(라)", "knockout": true, "dx": 29.45, "dy": 0.3}}
+      ],
+      "referenceValue": 1,
+      "referenceRadius": 10,
+      "dotRadius": 3.69,
+      "circleWidth": 0,
+      "fill": "#080808"
+    },
+    {
+      "type": "koreaMap",
+      "x": 487.1,
+      "y": 9.1,
+      "width": 241.9,
+      "height": 346.7,
+      "level": "city",
+      "islandMinKm2": 1.6,
+      "detail": 0.12,
+      "strokeWidth": 0.52,
+      "stroke": "#242424",
+      "insets": [
+        {"area": "ulleung", "x": 224.6, "y": 44.4, "width": 17.3, "height": 17.1, "padding": 5.1},
+        {"area": "dokdo", "x": 231.6, "y": 61.5, "width": 10.3, "height": 10.5, "padding": 4},
+        {"area": "jeju", "x": 185.6, "y": 308.4, "width": 56.3, "height": 38.3, "padding": 4.4, "mainIsland": true}
+      ],
+      "view": {"east": 1016908.8, "north": 1798250.2, "km": 377.380852, "rotation": 0.0014},
+      "name": "남한의 네 지역군",
+      "fontSize": 21,
+      "regions": [
+        {
+          "id": "51150",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 1.23,
+          "leaderHub": {"x": 211.4, "y": 58.1}
+        },
+        {
+          "id": "51170",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 1.23,
+          "leaderHub": {"x": 211.4, "y": 58.1}
+        },
+        {
+          "id": "44210",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 1.23,
+          "leaderHub": {"x": 33.7, "y": 105.6}
+        },
+        {
+          "id": "44270",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 1.23,
+          "leaderHub": {"x": 33.7, "y": 105.6}
+        },
+        {
+          "id": "36110",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 1.23,
+          "leaderHub": {"x": 121.4, "y": 171.9}
+        },
+        {
+          "id": "43110",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 1.23,
+          "leaderHub": {"x": 121.4, "y": 171.9}
+        },
+        {
+          "id": "48250",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 1.23,
+          "leaderHub": {"x": 217, "y": 258.1}
+        },
+        {
+          "id": "48330",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 1.23,
+          "leaderHub": {"x": 217, "y": 258.1}
+        }
+      ],
+      "frameWidth": 1.34,
+      "peninsula": {"border": "dashed", "strokeWidth": 0.89},
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 1.07},
+      "provinceLines": {"strokeWidth": 0.84, "stroke": "#161616", "dash": [3.7, 1, 1, 1]}
+    },
+    {
+      "type": "text",
+      "name": "(2024)",
+      "encode": {
+        "update": {
+          "x": {"value": 10},
+          "y": {"value": 345.2},
+          "text": {"value": "(2024)"},
+          "fontSize": {"value": 17.9},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 416.5},
+          "y": {"value": 345.2},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.9},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

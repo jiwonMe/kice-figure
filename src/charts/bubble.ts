@@ -1,5 +1,5 @@
 import {DiagramPainter} from "../graphics/diagram.js";
-import {offsetLabel} from "../graphics/diagram-label.js";
+import {labelBox, offsetLabel} from "../graphics/diagram-label.js";
 import {withTextOrigin} from "../print/text-source.js";
 import {axisBreak} from "./state.js";
 import type {BubbleChartMark as Chart} from "./bubble-types.js";
@@ -19,6 +19,14 @@ export function bubbleChart(m: Chart) {
         if (horizontal) p.line(t.position, 0, t.position, -h, width, "#484848", dash);
         else p.line(0, t.position, w, t.position, width, "#484848", dash);
       }
+  }
+  // Clear only the grid under a caption. A label near the first or last
+  // tick must not punch a hole in the frame or erase a neighbouring point.
+  for (const q of points) {
+    const label = q.label;
+    if (!label?.knockout || !label.text || label.box || label.circle) continue;
+    const b = labelBox(label, q, fs, 0, q.dy);
+    p.rect(b.x - b.width / 2, b.y - b.height / 2, b.width, b.height, 0, "white");
   }
   if (m.frame !== false) p.rect(0, -h, w, h);
   else p.path("M" + [0, -h] + "V0H" + w);
@@ -53,7 +61,10 @@ export function bubbleChart(m: Chart) {
   // original label owners available for hit testing and double-click editing.
   for (const {item, x, y, r} of [...points].sort((a, b) => b.r - a.r))
     if (r) p.circle(x, y, r, item.strokeWidth ?? circleWidth, item.fill ?? m.fill, item.stroke ?? m.stroke);
-  for (const q of points) offsetLabel(p, q.label, q, fs, 0, q.dy, q.r);
+  for (const q of points) {
+    const label = q.label;
+    offsetLabel(p, label?.knockout ? withTextOrigin(label, {...label, knockout: false}) : label, q, fs, 0, q.dy, q.r);
+  }
   if (legend) printAreaKey(p, legend, sw, circleWidth, m.fill, m.stroke);
   p.annotate(m.annotations, sw);
   return p.group(m);

@@ -57,6 +57,8 @@ export default {
     await input(page, "한강 표시").check();
     await st.locator("[data-map-layer] g[clip-path] > path").first().waitFor({state: "attached"});
     await input(page, "본지도에 확대 범위 표시").check();
+    await input(page,"본지도에도 시군구 경계 표시").check();
+    await drag(st.locator('[data-ms="districtDock"]'),-2,-22);
     const bend = st.locator('[data-ms="districtBend"]');
     await drag(bend, 2, 14);
     await drag(st.locator('[data-ms="corner"][data-key="district"]'), -14, -9);
@@ -77,7 +79,7 @@ export default {
     await result(page);
     const map = await get(),
       d = map.districtView;
-    assert.ok(d.sourceFrame && d.bend !== 0.16);
+    assert.ok(d.sourceFrame && d.bend !== 0.16 && d.sourceBoundaries && d.dock);
     assert.equal(d.regions.length, 2);
     assert.equal(d.regions.find((r) => r.id === "11710").label, "㉠");
     assert.ok(d.regions.every((r) => r.fill === "#c4c4c4"));

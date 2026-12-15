@@ -164,6 +164,14 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
     case 'trackGap':
     case 'routeWidth':
       return <GaugeGlyph angle={s.angle} arm={(s.stem ?? 0) * z} gap={s.part === 'trackGap'} />
+    case 'districtDock':
+      return (
+        <g>
+          <circle className="handle-target" r={10} />
+          <path className="control-surface" d="M0 -5L5 0L0 5L-5 0Z" />
+          <circle className="part-line" r={1.6} />
+        </g>
+      )
     case 'districtBend':
     case 'bend':
       return (

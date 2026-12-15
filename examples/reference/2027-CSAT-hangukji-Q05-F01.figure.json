@@ -1,0 +1,202 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 743, "height": 367},
+  "description": "2027-CSAT-hangukji-Q05-F01 · 행정구역·국가 식별도 · 통근·통학 인구와 2005년 대비 인구 증가율 · 그래프 값은 인쇄본에서 눈금과 위치를 읽은 근삿값이다. 2025년 1월 SGIS 경계로 그려 지도 외곽과 도서가 원본과 조금 다르다. 서울 확대도에는 하천정보관리(2026.9.) 한강 경계를 단순화해 표시했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "통근·통학 인구와 2005년 대비 인구 증가율",
+      "x": 47.44,
+      "y": 214.55,
+      "width": 253.69,
+      "height": 177.9,
+      "fontSize": 20.64,
+      "strokeWidth": 1,
+      "categories": ["(가)", "(나)", "(다)", "(라)"],
+      "categoryGap": 7.4,
+      "categorySize": 24.1,
+      "series": [
+        {"name": "2020년 통근·통학 인구", "kind": "bar", "values": [18.9, 25.8, 10.6, 1.85], "fill": "#e5e5e5", "strokeWidth": 0.84},
+        {
+          "name": "2005년 대비 2025년 인구 증가율",
+          "kind": "point",
+          "axis": "right",
+          "values": [4, 40.8, 74.1, 46],
+          "fill": "#080808",
+          "radius": 4.43,
+          "strokeWidth": 0.4
+        }
+      ],
+      "left": {"max": 40, "step": 10, "tickLength": 0, "labelGap": 5, "title": {"text": "(만 명)", "dx": 3.5, "dy": 7, "fontSize": 18}},
+      "right": {"max": 80, "step": 20, "tickLength": 0, "labelGap": 5, "title": {"text": "(%)", "dx": -1, "dy": 7, "fontSize": 18.8}},
+      "barWidth": 26.8,
+      "grid": "left",
+      "gridWidth": 0.76,
+      "gridDash": [4, 2.15],
+      "legend": {
+        "x": -16.8,
+        "y": 42.96,
+        "width": 287.24,
+        "padding": 5.5,
+        "strokeWidth": 1.05,
+        "fontSize": 17.65,
+        "swatchWidth": 18.5,
+        "swatchHeight": 10.7,
+        "rowHeight": 20.3,
+        "gap": 6,
+        "columns": 1
+      }
+    },
+    {
+      "type": "koreaMap",
+      "x": 375,
+      "y": 3,
+      "width": 371,
+      "height": 360,
+      "level": "city",
+      "islandMinKm2": 0.6,
+      "detail": 0.12,
+      "strokeWidth": 0.56,
+      "stroke": "#242424",
+      "provinces": ["11", "28", "41"],
+      "view": {"east": 993941.8, "north": 1993661.4, "km": 247.05909, "rotation": 0.3096},
+      "districtView": {
+        "x": 194.5,
+        "y": 5,
+        "width": 163.5,
+        "height": 135.4,
+        "province": "11",
+        "padding": 9.27,
+        "strokeWidth": 0.57,
+        "rivers": {"ids": ["1000010"], "strokeWidth": 0.54, "fill": "#fff"},
+        "frameWidth": 1.15,
+        "cornerRadius": 3.3,
+        "arrowWidth": 17.8,
+        "bend": -0.165,
+        "sourceFrame": false,
+        "regions": [
+          {
+            "id": "11650",
+            "fill": "#b2b2b2",
+            "leader": true,
+            "leaderOnly": true,
+            "leaderStyle": "fork",
+            "leaderCount": 1,
+            "leaderWidth": 0.96,
+            "leaderHub": {"x": 132.13, "y": 117.63}
+          },
+          {
+            "id": "11680",
+            "fill": "#b2b2b2",
+            "leader": true,
+            "leaderOnly": true,
+            "leaderStyle": "fork",
+            "leaderCount": 1,
+            "leaderWidth": 0.96,
+            "leaderHub": {"x": 132.13, "y": 117.63}
+          }
+        ],
+        "dock": {"side": "left", "at": 0.83}
+      },
+      "name": "수도권과 서울 자치구",
+      "fontSize": 21,
+      "regions": [
+        {
+          "id": "41480",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 0.96,
+          "leaderHub": {"x": 67, "y": 187}
+        },
+        {
+          "id": "41280",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 0.96,
+          "leaderHub": {"x": 67, "y": 187}
+        },
+        {
+          "id": "41820",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 0.96,
+          "leaderHub": {"x": 227.5, "y": 220}
+        },
+        {
+          "id": "41830",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 0.96,
+          "leaderHub": {"x": 227.5, "y": 220}
+        },
+        {
+          "id": "41220",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 0.96,
+          "leaderHub": {"x": 76, "y": 336}
+        },
+        {
+          "id": "41370",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 0.96,
+          "leaderHub": {"x": 76, "y": 336}
+        }
+      ],
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 0.86, "dash": [4, 1.5, 1, 1.5]},
+      "provinceLines": {"strokeWidth": 0.84, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 246.8, "y": 355.2, "km": 20, "fontSize": 18.9, "strokeWidth": 1.78}
+    },
+    {
+      "type": "text",
+      "name": "* 각 지역군 내 통근·통학 인구는 제외함.",
+      "encode": {
+        "update": {
+          "x": {"value": 12},
+          "y": {"value": 326.6},
+          "text": {"value": "* 각 지역군 내 통근·통학 인구는 제외함."},
+          "fontSize": {"value": 17.2},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(국가데이터처)",
+      "encode": {
+        "update": {
+          "x": {"value": 333},
+          "y": {"value": 351.3},
+          "text": {"value": "(국가데이터처)"},
+          "fontSize": {"value": 17.8},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

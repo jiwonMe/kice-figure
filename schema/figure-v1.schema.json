@@ -93611,6 +93611,32 @@
             "sourceFrame": {
               "type": "boolean"
             },
+            "sourceBoundaries": {
+              "type": "boolean"
+            },
+            "dock": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "side": {
+                  "enum": [
+                    "top",
+                    "right",
+                    "bottom",
+                    "left"
+                  ]
+                },
+                "at": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "side",
+                "at"
+              ]
+            },
             "arrowWidth": {
               "type": "number",
               "minimum": 0

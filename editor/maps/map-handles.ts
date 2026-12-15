@@ -234,6 +234,15 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         f((detail?.bend ?? 0.16) * 100) + '%',
         { angle: (Math.atan2(link.dy, link.dx) * 180) / Math.PI },
       )
+    if (link)
+      grip(
+        'districtDock',
+        'district',
+        link.end,
+        '확대 화살촉',
+        '확대도 테두리를 따라 끌기 · Shift로 가운데 맞춤',
+        location(link.end),
+      )
     for (const box of [...(m.insets ?? []), ...(detail ? [{ ...detail, area: 'district' as const }] : [])]) {
       const name = box.area === 'district' ? '시군구 확대도' : insetTitle[box.area] + ' 삽도'
       grip('inset', box.area, center(box), name + ' 위치', '테두리를 끌어서 ' + name + ' 이동', location(box), {

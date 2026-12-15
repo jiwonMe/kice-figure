@@ -92,6 +92,18 @@ export function DistrictOverlay({ s, u }: { s: Studio; u: number }) {
         <title>확대도 크기 · Shift 자유 비율</title>
       </circle>
       {link && (
+        <g
+          transform={`translate(${link.end.x} ${link.end.y}) scale(${u})`}
+          data-ms="districtDock"
+          data-key="district"
+          style={{ cursor: 'move' }}
+        >
+          <path fill="transparent" d="M-9 -9H9V9H-9Z" />
+          <path stroke="#0d99ff" strokeWidth={1.5} fill="white" d="M0 -5L5 0L0 5L-5 0Z" />
+          <title>테두리를 따라 화살촉 이동 · Shift 가운데 맞춤</title>
+        </g>
+      )}
+      {link && (
         <circle
           data-ms="districtBend"
           data-key="district"

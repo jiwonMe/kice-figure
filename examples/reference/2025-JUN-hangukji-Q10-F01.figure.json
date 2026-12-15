@@ -1,0 +1,196 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 767, "height": 353},
+  "description": "2025-JUN-hangukji-Q10-F01 · 행정구역·국가 식별도 · 주간 인구 지수와 통근·통학 인구 · 그래프 값은 인쇄본에서 눈금과 위치를 읽은 근삿값이다. 2025년 1월 SGIS 경계로 그려 지도 외곽과 도서가 원본과 조금 다르다. 서울 확대도에는 하천정보관리(2026.9.) 한강 경계를 단순화해 표시했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "bubbleChart",
+      "name": "주간 인구 지수와 통근·통학 인구",
+      "x": 60.4,
+      "y": 215.3,
+      "width": 324.7,
+      "height": 178.2,
+      "fontSize": 23.6,
+      "tickSize": 20.5,
+      "strokeWidth": 0.99,
+      "gridWidth": 0.79,
+      "gridDash": [4, 2.4],
+      "xAxis": {
+        "min": 0,
+        "max": 300,
+        "step": 50,
+        "labelGap": 11.85,
+        "hideZero": true,
+        "title": {"text": "주간 인구 지수", "dx": -0.15, "dy": -2.287, "fontSize": 20.3}
+      },
+      "yAxis": {
+        "min": 0,
+        "max": 60,
+        "step": 10,
+        "labelGap": 6,
+        "hideZero": true,
+        "title": {"text": "통\n근\n·\n통\n학\n\n인\n구", "dx": 2.784, "dy": -12.5, "fontSize": 19.4, "leading": 19.3, "emptyLineHeight": 10},
+        "unit": {"text": "(만 명)", "dx": -8.836, "dy": 3.428, "fontSize": 18.2},
+        "labelShifts": {"60": {"x": 0, "y": 3.5}}
+      },
+      "points": [
+        {"x": 96.4, "y": 49.6, "value": 1, "label": {"text": "(가)", "knockout": true, "dx": -0.44, "dy": -18.39}},
+        {"x": 111.4, "y": 18.5, "value": 1, "label": {"text": "(나)", "knockout": true, "dx": -27.27, "dy": 11.04}},
+        {"x": 280, "y": 15.2, "value": 1, "label": {"text": "(다)", "knockout": true, "dx": -0.35, "dy": -20.06}}
+      ],
+      "origin": {"text": "0", "dx": 3.164, "dy": -3.37},
+      "referenceValue": 1,
+      "referenceRadius": 10,
+      "dotRadius": 3.5,
+      "circleWidth": 0,
+      "fill": "#080808"
+    },
+    {
+      "type": "koreaMap",
+      "x": 416,
+      "y": 13,
+      "width": 347,
+      "height": 276,
+      "level": "city",
+      "islandMinKm2": 0.6,
+      "detail": 0.12,
+      "strokeWidth": 0.56,
+      "stroke": "#242424",
+      "provinces": ["11", "28", "41"],
+      "view": {"east": 996102, "north": 1962697.7, "km": 239.098791, "rotation": 0.3149},
+      "districtView": {
+        "x": 200,
+        "y": 6,
+        "width": 143,
+        "height": 119,
+        "province": "11",
+        "padding": 2.85,
+        "strokeWidth": 0.57,
+        "rivers": {"ids": ["1000010"], "strokeWidth": 0.54, "fill": "#fff"},
+        "dock": {"side": "left", "at": 0.516},
+        "sourceBoundaries": true,
+        "frameWidth": 1.15,
+        "cornerRadius": 7.4,
+        "arrowWidth": 16.8,
+        "bend": -0.18,
+        "sourceFrame": true,
+        "regions": [
+          {
+            "id": "11110",
+            "fill": "#b2b2b2",
+            "leader": true,
+            "leaderOnly": true,
+            "leaderStyle": "fork",
+            "leaderCount": 1,
+            "leaderWidth": 1.46,
+            "leaderHub": {"x": 117.75, "y": 6.15}
+          },
+          {
+            "id": "11140",
+            "fill": "#b2b2b2",
+            "leader": true,
+            "leaderOnly": true,
+            "leaderStyle": "fork",
+            "leaderCount": 1,
+            "leaderWidth": 1.46,
+            "leaderHub": {"x": 117.75, "y": 6.15}
+          }
+        ]
+      },
+      "name": "수도권과 서울 자치구",
+      "fontSize": 21,
+      "regions": [
+        {
+          "id": "41480",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 1.46,
+          "leaderHub": {"x": 42, "y": 93}
+        },
+        {
+          "id": "41570",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 1.46,
+          "leaderHub": {"x": 42, "y": 93}
+        },
+        {
+          "id": "41670",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 1.46,
+          "leaderHub": {"x": 228, "y": 229}
+        },
+        {
+          "id": "41500",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 1.46,
+          "leaderHub": {"x": 228, "y": 229}
+        }
+      ],
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 0.86, "dash": [4, 1.5, 1, 1.5]},
+      "provinceLines": {"strokeWidth": 0.84, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 185.7, "y": 265.1, "km": 20, "fontSize": 17.8, "strokeWidth": 1.45}
+    },
+    {
+      "type": "examCard",
+      "name": "자료 설명",
+      "text": "* 통근·통학 인구는 각 지역군에 거주하는 전체 통근·통학\n   인구임.",
+      "x": 203,
+      "y": 298.2,
+      "width": 385,
+      "fontSize": 16.17,
+      "align": "left",
+      "wrap": false,
+      "leading": 21.45,
+      "strokeWidth": 0,
+      "paddingX": 0,
+      "paddingY": 0
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 10},
+          "y": {"value": 334},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17.75},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 399.5},
+          "y": {"value": 334},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.75},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

@@ -144,6 +144,19 @@ export function DistrictControls({ s, m }: { s: Studio; m: KoreaMapMark }) {
       <Toggle checked={!!q.sourceFrame} change={(sourceFrame) => changeDistrict(s, { sourceFrame })}>
         본지도에 확대 범위 표시
       </Toggle>
+      {m.level !== 'district' && (
+        <Toggle
+          checked={!!q.sourceBoundaries}
+          change={(sourceBoundaries) => changeDistrict(s, { sourceBoundaries })}
+        >
+          본지도에도 시군구 경계 표시
+        </Toggle>
+      )}
+      {q.dock && (
+        <button className="ms-field" onClick={() => changeDistrict(s, { dock: undefined })}>
+          화살촉 위치 자동 맞춤
+        </button>
+      )}
       <Measure
         name="화살표 폭"
         value={q.arrowWidth ?? q.width * 0.09}

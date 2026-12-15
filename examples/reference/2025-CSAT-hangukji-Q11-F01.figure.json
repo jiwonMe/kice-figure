@@ -1,0 +1,209 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 300},
+  "description": "2025-CSAT-hangukji-Q11-F01 · 행정구역·국가 식별도 · 수도권 통근·통학 유입 인구와 유출 인구 · 그래프 값은 인쇄본에서 눈금과 위치를 읽은 근삿값이다. 2025년 1월 SGIS 경계로 그려 지도 외곽과 도서가 원본과 조금 다르다. 서울 확대도에는 하천정보관리(2026.9.) 한강 경계를 단순화해 표시했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "bubbleChart",
+      "name": "수도권 통근·통학 유입 인구와 유출 인구",
+      "x": 57.35,
+      "y": 212.65,
+      "width": 238.5,
+      "height": 171.95,
+      "fontSize": 21.6,
+      "tickSize": 20.1,
+      "strokeWidth": 1.01,
+      "gridWidth": 0.5,
+      "gridDash": [4, 2.4],
+      "xAxis": {
+        "min": 0,
+        "max": 90,
+        "step": 10,
+        "labelGap": 14.8,
+        "hideZero": true,
+        "title": {"text": "통근·통학 유입 인구", "dx": -0.1, "dy": 0.995, "fontSize": 20.6},
+        "unit": {"text": "(만 명)", "dx": 8.798, "dy": -0.524, "fontSize": 17.35},
+        "cut": {"low": 35, "high": 75, "at": 0.7, "gap": 3.9, "amplitude": 2.15, "wavelength": 47.7, "strokeWidth": 0.98}
+      },
+      "yAxis": {
+        "min": 0,
+        "max": 40,
+        "step": 10,
+        "labelGap": 6,
+        "hideZero": true,
+        "title": {
+          "text": "통\n근\n·\n통\n학\n\n유\n출\n\n인\n구",
+          "dx": 3.946,
+          "dy": 0.225,
+          "fontSize": 19.5,
+          "leading": 20,
+          "emptyLineHeight": 10
+        },
+        "unit": {"text": "(만 명)", "dx": -1.766, "dy": -2.032, "fontSize": 17.55}
+      },
+      "points": [
+        {"x": 5.1, "y": 1.5, "value": 1, "label": {"text": "(가)", "knockout": true, "dx": -0.18, "dy": -17.8}},
+        {"x": 14, "y": 16.9, "value": 1, "label": {"text": "(나)", "knockout": true, "dx": 0.47, "dy": -19.7}},
+        {"x": 25.7, "y": 17.7, "value": 1, "label": {"text": "(다)", "knockout": true, "dx": -0.44, "dy": -18.76}},
+        {"x": 84.6, "y": 22.4, "value": 1, "label": {"text": "(라)", "knockout": true, "dx": -0.09, "dy": -16.86}}
+      ],
+      "origin": {"text": "0", "dx": 2.234, "dy": -1.024},
+      "referenceValue": 1,
+      "referenceRadius": 10,
+      "dotRadius": 3.62,
+      "circleWidth": 0,
+      "fill": "#080808"
+    },
+    {
+      "type": "koreaMap",
+      "x": 360,
+      "y": 5,
+      "width": 412,
+      "height": 288,
+      "level": "city",
+      "islandMinKm2": 0.6,
+      "detail": 0.12,
+      "strokeWidth": 0.56,
+      "stroke": "#242424",
+      "provinces": ["11", "28", "41"],
+      "view": {"east": 1026441.8, "north": 1979446.4, "km": 309.409862, "rotation": 0.2984},
+      "districtView": {
+        "x": 209,
+        "y": 3.6,
+        "width": 198.4,
+        "height": 167,
+        "province": "11",
+        "padding": 12.9,
+        "strokeWidth": 0.57,
+        "rivers": {"ids": ["1000010"], "strokeWidth": 0.54, "fill": "#fff"},
+        "dock": {"side": "bottom", "at": 0.081},
+        "frameWidth": 1.15,
+        "cornerRadius": 3.5,
+        "arrowWidth": 17,
+        "bend": 0.175,
+        "sourceFrame": false,
+        "regions": [
+          {
+            "id": "11530",
+            "fill": "#b2b2b2",
+            "leader": true,
+            "leaderOnly": true,
+            "leaderStyle": "fork",
+            "leaderCount": 1,
+            "leaderWidth": 0.92,
+            "leaderHub": {"x": 31.9, "y": 147.5}
+          },
+          {
+            "id": "11545",
+            "fill": "#b2b2b2",
+            "leader": true,
+            "leaderOnly": true,
+            "leaderStyle": "fork",
+            "leaderCount": 1,
+            "leaderWidth": 0.92,
+            "leaderHub": {"x": 31.9, "y": 147.5}
+          },
+          {
+            "id": "11650",
+            "fill": "#b2b2b2",
+            "leader": true,
+            "leaderOnly": true,
+            "leaderStyle": "fork",
+            "leaderCount": 1,
+            "leaderWidth": 0.92,
+            "leaderHub": {"x": 103.1, "y": 143.5}
+          },
+          {
+            "id": "11680",
+            "fill": "#b2b2b2",
+            "leader": true,
+            "leaderOnly": true,
+            "leaderStyle": "fork",
+            "leaderCount": 1,
+            "leaderWidth": 0.92,
+            "leaderHub": {"x": 103.1, "y": 143.5}
+          }
+        ]
+      },
+      "name": "수도권과 서울 자치구",
+      "fontSize": 21,
+      "regions": [
+        {
+          "id": "41480",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 0.92,
+          "leaderHub": {"x": 50, "y": 110.5}
+        },
+        {
+          "id": "41570",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 0.92,
+          "leaderHub": {"x": 50, "y": 110.5}
+        },
+        {
+          "id": "41650",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 0.92,
+          "leaderHub": {"x": 174.5, "y": 68.7}
+        },
+        {
+          "id": "41820",
+          "fill": "#b2b2b2",
+          "leader": true,
+          "leaderOnly": true,
+          "leaderStyle": "fork",
+          "leaderCount": 1,
+          "leaderWidth": 0.92,
+          "leaderHub": {"x": 174.5, "y": 68.7}
+        }
+      ],
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 0.86, "dash": [4, 1.5, 1, 1.5]},
+      "provinceLines": {"strokeWidth": 0.84, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 225, "y": 279.6, "km": 20, "fontSize": 17.8, "strokeWidth": 1.45}
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 10},
+          "y": {"value": 283.5},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17.75},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 356},
+          "y": {"value": 283.5},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.75},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

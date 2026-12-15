@@ -261,6 +261,8 @@ export function mapDefinitions() {
           frameWidth: nonnegative,
           fontSize: positive,
           sourceFrame: flag,
+          sourceBoundaries: flag,
+          dock: object({side: {enum: ["top", "right", "bottom", "left"]}, at: fraction}, ["side", "at"]),
           arrowWidth: nonnegative,
           bend: {type: "number", minimum: -1, maximum: 1},
           regions: regions("^[0-9]{5}$"),

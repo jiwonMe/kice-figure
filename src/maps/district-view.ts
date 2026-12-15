@@ -1,5 +1,5 @@
 import type {GroupMark, Mark} from "vega";
-import {koreaLayout, koreaRegions, provinces} from "./korea-geography.js";
+import {koreaLayout, koreaRegions, provinces, regionMembers} from "./korea-geography.js";
 import {localFrame, insideFrame, cornerOf} from "./enlargement-frame.js";
 import type {DetailBox, DetailPoint} from "./world-enlargement.js";
 import type {KoreaMapMark} from "./korea-map.js";
@@ -12,6 +12,9 @@ export interface DistrictView extends DetailBox {
   frameWidth?: number;
   fontSize?: number;
   sourceFrame?: boolean;
+  sourceBoundaries?: boolean;
+  /** Fixed position along a side of the window. Omit to follow the nearest point. */
+  dock?: {side: "top" | "right" | "bottom" | "left"; at: number};
   /** Full width at the base of the arrowhead. Zero removes the arrow. */
   arrowWidth?: number;
   /** Signed displacement of the midpoint as a fraction of the link's length. */
@@ -82,6 +85,29 @@ function closest(q: Frame, p: DetailPoint) {
   return d ? {x: x + (r * (p.x - x)) / d, y: y + (r * (p.y - y)) / d} : {x, y};
 }
 
+export function districtDock(q: DistrictView, p: DetailPoint): NonNullable<DistrictView["dock"]> {
+  const r = cornerOf(q);
+  const x = Math.min(q.width - r, Math.max(r, p.x - q.x)),
+    y = Math.min(q.height - r, Math.max(r, p.y - q.y));
+  const edges = [
+    {side: "left", at: y / q.height, d: Math.hypot(p.x - q.x, p.y - q.y - y)},
+    {side: "right", at: y / q.height, d: Math.hypot(p.x - q.x - q.width, p.y - q.y - y)},
+    {side: "top", at: x / q.width, d: Math.hypot(p.y - q.y, p.x - q.x - x)},
+    {side: "bottom", at: x / q.width, d: Math.hypot(p.y - q.y - q.height, p.x - q.x - x)},
+  ] as const;
+  const {side, at} = edges.reduce((a, b) => (a.d <= b.d ? a : b));
+  return {side, at: +at.toFixed(6)};
+}
+function dockingPoint(q: DistrictView, dock: NonNullable<DistrictView["dock"]>) {
+  const r = cornerOf(q);
+  const along = (size: number) => Math.min(size - r, Math.max(r, size * dock.at));
+  const {side} = dock;
+  return {
+    x: q.x + (side === "left" ? 0 : side === "right" ? q.width : along(q.width)),
+    y: q.y + (side === "top" ? 0 : side === "bottom" ? q.height : along(q.height)),
+  };
+}
+
 export function districtLink(m: KoreaMapMark, q: DistrictView) {
   const b = koreaLayout(m).provinceBounds(q.province);
   if (!b) return;
@@ -89,7 +115,7 @@ export function districtLink(m: KoreaMapMark, q: DistrictView) {
   const box = {x: b.x - pad, y: b.y - pad, width: b.width + 2 * pad, height: b.height + 2 * pad, cornerRadius: pad * 2};
   const source = q.sourceFrame ? box : undefined;
   if (insideFrame(q, center(b))) return {source};
-  const end = closest(q, center(b));
+  const end = q.dock ? dockingPoint(q, q.dock) : closest(q, center(b));
   if (insideFrame(box, end)) return {source};
   const a = q.sourceFrame ? closest(box, end) : center(b);
   const x = end.x - a.x,
@@ -107,7 +133,7 @@ export function districtLink(m: KoreaMapMark, q: DistrictView) {
   const edge = (k: number) => [base.x - k * width * uy, base.y + k * width * ux].join(",");
   const control = (k: number) => [ctrl.x - (k * width * y) / d, ctrl.y + (k * width * x) / d].join(",");
   const path = `M${a.x},${a.y}Q${control(0.11)} ${edge(0.21)}L${edge(0.5)}L${end.x},${end.y}L${edge(-0.5)}L${edge(-0.21)}Q${control(-0.11)} ${a.x},${a.y}Z`;
-  return {source, arrow: {grip, path, dx: x, dy: y}};
+  return {source, arrow: {grip, path, end, dx: x, dy: y}};
 }
 export function districtMarks(m: KoreaMapMark, q: DistrictView, render: (mark: KoreaMapMark) => GroupMark): Mark[] {
   const child = districtMap(m, q);
@@ -131,6 +157,37 @@ export function districtMarks(m: KoreaMapMark, q: DistrictView, render: (mark: K
     };
   }
   const out: Mark[] = [];
+  if (q.sourceBoundaries && link && m.level !== "district") {
+    const ids = koreaRegions(m)
+      .filter((r) => r.id.startsWith(q.province))
+      .flatMap((r) => regionMembers(m.level, r.id));
+    const local = koreaLayout({
+      type: "koreaMap",
+      level: "district",
+      province: q.province,
+      include: ids,
+      view: koreaLayout(m).view,
+      x: 0,
+      y: 0,
+      width: m.width,
+      height: m.height,
+      detail: m.detail,
+      islandMinKm2: m.islandMinKm2,
+    });
+    const d = local.paths.map((p) => p.d).join("");
+    if (d)
+      out.push({
+        type: "path",
+        encode: {
+          update: {
+            path: val(d),
+            stroke: val(ink),
+            fill: val("transparent"),
+            strokeWidth: val((m.strokeWidth ?? 0.7) * 0.82),
+          },
+        },
+      });
+  }
   if (link?.source) out.push(frame(link.source, "transparent"));
   if (link?.arrow) out.push({type: "path", encode: {update: {path: val(link.arrow.path), fill: val(ink)}}});
   out.push(frame(q, "#ffffff"), render(child));
