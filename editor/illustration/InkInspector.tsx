@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { SearchSelect } from '@/components/ui/search-select'
 import {
   AlignVerticalJustifyCenter,
@@ -150,10 +151,9 @@ export function InkInspector({ s, a }: { s: Ink; a: Art }) {
                 choose={(frame) => styles({ frame: frame as 'none' | 'circle' | 'round' | 'rect' })}
               />
               <label className="art-switch">
-                <input
-                  type="checkbox"
+                <CheckBox
                   checked={!!letter.italic}
-                  onChange={(e) => styles({ italic: e.target.checked })}
+                  onCheckedChange={(checked) => styles({ italic: checked })}
                 />
                 기울임꼴
               </label>
@@ -232,16 +232,15 @@ export function InkInspector({ s, a }: { s: Ink; a: Art }) {
           )}
           {n?.kind === 'point' && (
             <label className="art-switch">
-              <input type="checkbox" checked={!!n.hollow} onChange={(e) => styles({ hollow: e.target.checked })} />
+              <CheckBox checked={!!n.hollow} onCheckedChange={(checked) => styles({ hollow: checked })} />
               빈 원
             </label>
           )}
           {(n?.kind === 'ellipse' || n?.kind === 'box') && (
             <label className="art-switch">
-              <input
-                type="checkbox"
+              <CheckBox
                 checked={!!n.fill}
-                onChange={(e) => styles({ fill: e.target.checked ? '#ffffff' : undefined })}
+                onCheckedChange={(checked) => styles({ fill: checked ? '#ffffff' : undefined })}
               />
               흰 면으로 가리기
             </label>

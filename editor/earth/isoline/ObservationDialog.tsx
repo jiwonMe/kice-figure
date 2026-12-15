@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useMemo, useRef, useState } from 'react'
 import {
@@ -307,18 +308,16 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
                   </SearchSelect>
                 </label>
                 <label>
-                  <input
-                    type="checkbox"
+                  <CheckBox
                     checked={sheet.smooth}
-                    onChange={(e) => patch({ smooth: e.target.checked })}
+                    onCheckedChange={(checked) => patch({ smooth: checked })}
                   />
                   부드러운 선
                 </label>
                 <label title="안으로 갈수록 값이 낮아지는 고리에 짧은 내리막 선을 추가합니다">
-                  <input
-                    type="checkbox"
+                  <CheckBox
                     checked={sheet.hollows}
-                    onChange={(e) => patch({ hollows: e.target.checked })}
+                    onCheckedChange={(checked) => patch({ hollows: checked })}
                   />
                   함몰지 표시
                 </label>

@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { MathDials } from './MathDials'
 import { useRef, useState } from 'react'
 import {
@@ -275,22 +276,21 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                 <span>격자</span>
               </button>
               <label>
-                <input
-                  type="checkbox"
+                <CheckBox
                   aria-label="격자에 맞추기"
                   checked={snap}
-                  onChange={(e) => {
-                    magnet(e.target.checked)
-                    if (e.target.checked) display(true)
+                  onCheckedChange={(checked) => {
+                    magnet(checked)
+                    if (checked) display(true)
                   }}
                 />
                 맞춤
               </label>
               <label>
-                <input type="checkbox" checked={s.labels} onChange={(e) => s.label(e.target.checked)} />점 이름
+                <CheckBox checked={s.labels} onCheckedChange={s.label} />점 이름
               </label>
               <label>
-                <input type="checkbox" checked={s.repeat} onChange={(e) => s.keep(e.target.checked)} />
+                <CheckBox checked={s.repeat} onCheckedChange={s.keep} />
                 연속
               </label>
               <span className="ms-space" />

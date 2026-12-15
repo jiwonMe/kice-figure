@@ -335,7 +335,7 @@
   font-weight: 500;
   color: #ddd;
 }
-.art-studio :is(textarea, input:not([type='checkbox'], [type='range'], [type='file']), .search-select) {
+.art-studio :is(textarea, input:not([type='file']), .search-select) {
   background: var(--art-back);
   font-size: 12px;
   line-height: 1.5;
@@ -363,20 +363,12 @@
 .art-studio textarea::placeholder {
   color: #a9a9ab;
 }
-.art-studio :is(input[type='checkbox'], input[type='range']) {
-  accent-color: var(--art-strong);
-}
 .art-studio .art-switch {
   flex-direction: row;
   align-items: center;
   gap: 6px;
   min-height: 19px;
   cursor: pointer;
-}
-.art-studio .art-switch input {
-  margin: 0;
-  width: 14px;
-  height: 14px;
 }
 .art-server,
 .art-ref,

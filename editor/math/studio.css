@@ -307,12 +307,6 @@
   padding: 3px 4px;
   color: #e2e2e2;
 }
-.ms-dialog [type='checkbox'] {
-  accent-color: var(--km-blue);
-  margin: 0;
-  width: 13px;
-  height: 13px;
-}
 .ms-options button,
 .km-foot button {
   min-height: 26px;

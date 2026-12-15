@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { ReadingMenu } from './ReadingTools'
 import { PlotLinkMenu, type PlotLinks } from './PlotLinks'
 import { SearchSelect } from '@/components/ui/search-select'
@@ -495,20 +496,18 @@ export function usePlotInk({
             <div className="plot-table-options">
               {onlyPoints(m) && (
                 <label title="기존 점을 지우고 붙여넣은 좌표로 교체합니다.">
-                  <input
-                    type="checkbox"
+                  <CheckBox
                     checked={!!draft.replace}
-                    onChange={(e) => write({ ...draft, replace: e.target.checked })}
+                    onCheckedChange={(checked) => write({ ...draft, replace: checked })}
                   />
                   기존 점 교체
                 </label>
               )}
               {symmetricPlane(m) && (
                 <label title="원점과 크기를 유지하고 눈금을 다시 계산합니다.">
-                  <input
-                    type="checkbox"
+                  <CheckBox
                     checked={!!draft.fit}
-                    onChange={(e) => write({ ...draft, fit: e.target.checked })}
+                    onCheckedChange={(checked) => write({ ...draft, fit: checked })}
                   />
                   좌표에 축 맞춤
                 </label>

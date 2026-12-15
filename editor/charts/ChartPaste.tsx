@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { Check, X } from 'lucide-react'
 
 type Props = {
@@ -54,7 +55,7 @@ export function ChartPaste({
       />
       {flip && (
         <label className="plot-table-options">
-          <input type="checkbox" checked={transpose} onChange={(e) => flip(e.target.checked)} />
+          <CheckBox checked={!!transpose} onCheckedChange={flip} />
           행과 열 바꾸기
         </label>
       )}

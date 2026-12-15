@@ -197,11 +197,6 @@
   min-height: 26px;
   cursor: pointer;
 }
-.pl-check input {
-  accent-color: #0d99ff;
-  width: 14px;
-  height: 14px;
-}
 .pl-rule {
   height: 1px;
   background: #ffffff14;

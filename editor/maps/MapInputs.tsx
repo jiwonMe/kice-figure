@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { Numeric } from '../properties/PropertyControls'
 import type { ReactNode } from 'react'
 
@@ -43,7 +44,7 @@ export function Toggle({
 }) {
   return (
     <label className="ms-toggle" title={tip}>
-      <input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => change(e.target.checked)} />
+      <CheckBox checked={checked} disabled={disabled} onCheckedChange={change} />
       <span>{children}</span>
     </label>
   )

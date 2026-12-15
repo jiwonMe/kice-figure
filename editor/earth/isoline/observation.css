@@ -238,14 +238,6 @@
   gap: 7px;
   cursor: pointer;
 }
-.ob-options input[type='checkbox'] {
-  margin: 0;
-  padding: 0;
-  accent-color: #0d99ff;
-  width: 14px;
-  height: 14px;
-  cursor: pointer;
-}
 .ob-dialog .ob-visual {
   display: flex;
   flex-direction: column;

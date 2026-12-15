@@ -42,12 +42,6 @@
   background: #483762;
   color: #fff;
 }
-.art-studio .note-suggestions input[type='checkbox'] {
-  width: 14px;
-  height: 14px;
-  accent-color: #9066e9;
-  flex-shrink: 0;
-}
 .note-suggestions svg {
   flex-shrink: 0;
 }

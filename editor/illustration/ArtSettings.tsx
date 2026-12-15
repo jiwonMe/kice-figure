@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { SearchSelect } from '@/components/ui/search-select'
 import { guessWire, matchChoice, imageFamily, type ImageChoice } from '../../src/illustration/model-catalog'
 import { useEffect, useRef, useState } from 'react'
@@ -119,7 +120,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
       <fieldset className="art-stack" disabled={busy}>
         {configuredApi(c.ai) ? (
           <label className="art-switch">
-            <input type="checkbox" checked={shared} onChange={toggleSource} />
+            <CheckBox checked={shared} onCheckedChange={toggleSource} />
             도판 AI와 같은 API 주소·키 사용
           </label>
         ) : (
@@ -165,7 +166,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
             </label>
             {!same || key ? (
               <label className="art-switch">
-                <input type="checkbox" checked={remember} onChange={(e) => saveKey(e.target.checked)} />이
+                <CheckBox checked={remember} onCheckedChange={saveKey} />이
                 브라우저에 키 저장
               </label>
             ) : (

@@ -1,0 +1,89 @@
+button.ui-check[role][aria-checked] {
+  display: inline-grid;
+  position: relative;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  align-self: center;
+  min-width: 0;
+  min-height: 0;
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 4px;
+  background: #353535;
+  box-shadow: inset 0 0 0 1px #909090;
+  color: white;
+  cursor: pointer;
+  vertical-align: middle;
+  touch-action: manipulation;
+}
+button.ui-check[role][aria-checked='true'] {
+  box-shadow: none;
+  background: #0a85dc;
+}
+button.ui-check[role][aria-checked] svg {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  stroke-width: 2.75;
+  color: inherit;
+}
+button.ui-check[role='switch'][aria-checked] {
+  width: 28px;
+  height: 16px;
+  background: #595959;
+  border-radius: 99px;
+  box-shadow: none;
+}
+button.ui-check[role='switch'][aria-checked='true'] {
+  background: #0a85dc;
+}
+button.ui-check[role='switch'] > span {
+  position: absolute;
+  border-radius: 50%;
+  height: 12px;
+  width: 12px;
+  left: 2px;
+  background: currentColor;
+  box-shadow: 0 1px 2px #0003;
+}
+button.ui-check[role='switch'][aria-checked='true'] > span {
+  transform: translateX(12px);
+}
+label:has(> .ui-check:enabled) {
+  cursor: pointer;
+}
+label:hover > .ui-check[role]:enabled,
+button.ui-check[role][aria-checked]:enabled:hover {
+  filter: brightness(1.2);
+}
+button.ui-check[role][aria-checked]:focus-visible {
+  outline: 1.5px solid var(--blue, #0d99ff);
+  outline-offset: 2px;
+}
+button.ui-check[role][aria-checked]:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button.ui-check[role='switch'] > span {
+    transition: transform 120ms ease-out;
+  }
+  button.ui-check[role][aria-checked] {
+    transition: background 90ms;
+  }
+}
+@media (forced-colors: active) {
+  button.ui-check[role][aria-checked] {
+    forced-color-adjust: none;
+    color: ButtonText;
+    background: ButtonFace;
+    border: 1px solid ButtonText;
+  }
+  button.ui-check[role][aria-checked='true'] {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

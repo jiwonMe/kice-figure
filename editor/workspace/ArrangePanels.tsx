@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { useEffect, useRef, useState } from 'react'
 import { Check, LayoutGrid, LoaderCircle, RotateCcw, X } from 'lucide-react'
 import {
@@ -248,10 +249,9 @@ export function ArrangePanels({ source, close, apply }: Props) {
             </div>
             {!!(count % columns) && (
               <label className="pl-check">
-                <input
-                  type="checkbox"
+                <CheckBox
                   checked={centerEnd}
-                  onChange={(e) => patch({ centerEnd: e.currentTarget.checked })}
+                  onCheckedChange={(checked) => patch({ centerEnd: checked })}
                 />
                 마지막 줄 가운데 정렬
               </label>

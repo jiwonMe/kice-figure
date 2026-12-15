@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { useState } from 'react'
 import { ArrowLeft, Check, ChevronRight, Settings2, Sparkles } from 'lucide-react'
 import { isHyperwar } from '../../src/assistant/territories'
@@ -113,11 +114,10 @@ export function NotePlanner({ a, p }: { a: Art; p: Planner }) {
               const Icon = toolGlyph(n.kind)
               return (
                 <label key={i} data-keep={draft.included[i]}>
-                  <input
-                    type="checkbox"
+                  <CheckBox
                     aria-label={plateLabel(n) + ' 제안 ' + (i + 1)}
                     checked={draft.included[i]}
-                    onChange={() => p.toggle(i)}
+                    onCheckedChange={() => p.toggle(i)}
                   />
                   <Icon />
                   <span>

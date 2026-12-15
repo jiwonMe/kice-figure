@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { allowed, allowAnalytics, productionAnalytics, privacySignal } from './analytics'
 import { DocumentName, type DocumentActions } from './RecentDocuments'
 import { useState, type ReactNode } from 'react'
@@ -249,14 +250,11 @@ function UsageSettings({ close }: { close: () => void }) {
         <p>문항과 파일 이름, 이미지, AI 대화 내용, API 키와 로그인 정보는 통계로 보내지 않습니다.</p>
         <label className="flex items-center justify-between gap-3 rounded-md bg-secondary px-3 py-2.5">
           이 브라우저에서 사용 통계 보내기
-          <input
-            type="checkbox"
+          <CheckBox
             role="switch"
             checked={on}
             disabled={locked}
-            className="size-4 accent-sky-500"
-            onChange={(e) => {
-              const next = e.currentTarget.checked
+            onCheckedChange={(next) => {
               const saved = allowAnalytics(next)
               show(saved && next)
               warn(!saved)

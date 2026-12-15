@@ -436,13 +436,6 @@
 .ai-input[data-ongoing='true'] {
   border-color: #b68aff;
 }
-.ai-panel input[type='checkbox'] {
-  accent-color: #0d99ff;
-  width: 13px;
-  height: 13px;
-  cursor: pointer;
-  appearance: auto;
-}
 .ai-options label,
 .ai-origin {
   cursor: pointer;

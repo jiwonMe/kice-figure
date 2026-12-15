@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { useMemo, useState } from 'react'
 import { Check, Globe2, Scan, Search, X } from 'lucide-react'
 import { feature } from 'topojson-client'
@@ -258,7 +259,7 @@ export function CountryPicker({ s, m, close }: Props) {
         </div>
         <footer>
           <label title="적용할 때 선택한 국가가 보이도록 이동">
-            <input type="checkbox" checked={fit} onChange={(e) => frame(e.target.checked)} />
+            <CheckBox checked={fit} onCheckedChange={frame} />
             <Scan />
             도곽 맞춤
           </label>

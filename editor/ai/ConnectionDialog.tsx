@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -430,7 +431,7 @@ export function ConnectionDialog({
               )}
               {!keep && (
                 <label className="ai-check">
-                  <input type="checkbox" checked={remember} onChange={(e) => persist(e.target.checked)} />이
+                  <CheckBox checked={remember} onCheckedChange={persist} />이
                   브라우저에 키 저장
                 </label>
               )}
@@ -447,10 +448,9 @@ export function ConnectionDialog({
                   </SearchSelect>
                 </label>
                 <label className="ai-check">
-                  <input
-                    type="checkbox"
+                  <CheckBox
                     checked={form.stream}
-                    onChange={(e) => setForm({ stream: e.target.checked })}
+                    onCheckedChange={(checked) => setForm({ stream: checked })}
                   />
                   스트리밍
                 </label>

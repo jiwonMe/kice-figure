@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { hyperwarId } from '../../src/assistant/territories'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useIllustrations } from '../illustration/IllustrationProvider'
@@ -238,11 +239,10 @@ function SourceList({ ai, close }: { ai: Assistant; close: () => void }) {
       </div>
       <div className="ai-options">
         <label>
-          <input
-            type="checkbox"
+          <CheckBox
             checked={ai.auto && ai.connection.examples > 0}
             disabled={!ai.connection.examples}
-            onChange={(e) => ai.chooseAuto(e.target.checked)}
+            onCheckedChange={ai.chooseAuto}
           />
           {ai.connection.examples ? '나머지는 자동으로 검색' : '설정에서 자동 검색 켜기'}
         </label>
@@ -551,7 +551,7 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
       {!busy && <Sources ai={ai} items={ai.items} open={choose} />}
       {ai.reference && !busy && (
         <label className="ai-origin">
-          <input type="checkbox" checked={ai.original} onChange={(e) => ai.include(e.target.checked)} /> 띄워 둔
+          <CheckBox checked={ai.original} onCheckedChange={ai.include} /> 띄워 둔
           원본 이미지도 보내기
         </label>
       )}

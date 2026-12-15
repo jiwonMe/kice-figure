@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { frameKoreaPins, framePins } from '../../../src/maps/map-edit'
 import { koreaPaths } from '../../../src/maps/korea-map'
 import { worldPaths } from '../../../src/maps/world-map'
@@ -71,11 +72,11 @@ export function SectionDialog({ s, selection: q, creating, apply }: Props) {
         <div className="el-row">
           <span>지점 간 거리 약 {elevationValue(q.distance)} km</span>
           <label>
-            <input type="checkbox" checked={zoom} onChange={(e) => frame(e.target.checked)} />
+            <CheckBox checked={zoom} onCheckedChange={frame} />
             측선에 맞춤
           </label>
           <label>
-            <input type="checkbox" checked={guides} onChange={(e) => connect(e.target.checked)} />양 끝 연결선
+            <CheckBox checked={guides} onCheckedChange={connect} />양 끝 연결선
           </label>
         </div>
       </div>

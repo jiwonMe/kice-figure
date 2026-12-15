@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { SearchSelect } from '@/components/ui/search-select'
 import { imageFamily } from '../../src/illustration/model-catalog'
 import {
@@ -221,7 +222,7 @@ export function SourceForm({ s, a }: { s: Ink; a: Art }) {
         )}
       </div>
       <label className="art-switch">
-        <input type="checkbox" checked={a.arrows} onChange={(e) => a.keep(e.target.checked)} />
+        <CheckBox checked={a.arrows} onCheckedChange={a.keep} />
         그림에 과학적 방향 화살표 포함
       </label>
       <p>글자와 지시선은 비워 둡니다. 결과를 확인한 뒤 편집 가능한 주석으로 직접 추가하세요.</p>

@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import { SearchSelect } from '@/components/ui/search-select'
 import { PointSlot } from './PointInspector'
 import { BranchField } from './branches/BranchField'
@@ -6,7 +7,7 @@ import { referencePoints } from './usePointMotions'
 import { describeRelation, hasRelations, relations } from '../../src/math/relations/spec'
 import { labelPt, resizeLabel, relationDial } from '../../src/math/dials'
 import { inputsOf, setInputs, setSlider } from '../../src/math/parameters'
-import { useRef, useEffect, useState, type ChangeEvent } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import {
   Crosshair,
   Plus,
@@ -525,8 +526,7 @@ export function ScenePanel({ draft: d, source }: { draft: MathDraft; source: (i:
   const constants = Array.from(inputsOf(s))
   const edit = (next: () => string, key?: string) => void d.edit(() => ({ dsl: next(), ids }), { merge: key })
   const set = (k: string, v: string | number) => edit(() => setDirective(dsl, k, v), k)
-  function toggleAxes(e: ChangeEvent<HTMLInputElement>) {
-    const enable = e.target.checked
+  function toggleAxes(enable: boolean) {
     edit(() => setAxes(dsl, enable))
   }
   return (
@@ -535,7 +535,7 @@ export function ScenePanel({ draft: d, source }: { draft: MathDraft; source: (i:
         <Settings2 /> 작도 설정
       </h3>
       <label className="km-toggle">
-        좌표축 <input type="checkbox" checked={!!axes} onChange={toggleAxes} />
+        좌표축 <CheckBox checked={!!axes} onCheckedChange={toggleAxes} />
       </label>
       <MathField
         name="인쇄 폭 mm"
@@ -586,10 +586,9 @@ export function ScenePanel({ draft: d, source }: { draft: MathDraft; source: (i:
             <>
               <label className="km-toggle">
                 원점과 축 이름
-                <input
-                  type="checkbox"
+                <CheckBox
                   checked={fields.showLabels !== 'false'}
-                  onChange={(e) => edit(() => setAxes(dsl, true, { showLabels: e.target.checked }))}
+                  onCheckedChange={(checked) => edit(() => setAxes(dsl, true, { showLabels: checked }))}
                 />
               </label>
               <div className="ms-pair">

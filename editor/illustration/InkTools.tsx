@@ -1,3 +1,4 @@
+import { CheckBox } from '@/components/ui/check'
 import {
   ArrowUpRight,
   ArrowLeftRight,
@@ -159,11 +160,11 @@ export function InkOptions({ s }: { s: Ink }) {
         ))}
       </div>
       <label className="art-switch">
-        <input type="checkbox" checked={s.repeat} onChange={(e) => s.keep(e.target.checked)} />
+        <CheckBox checked={s.repeat} onCheckedChange={s.keep} />
         그린 뒤 도구 유지
       </label>
       <label className="art-switch" title="Ctrl/⌘를 누른 채 그리면 잠시 끕니다.">
-        <input type="checkbox" checked={s.snap} onChange={(e) => s.magnet(e.target.checked)} />
+        <CheckBox checked={s.snap} onCheckedChange={s.magnet} />
         <Focus />
         가까운 윤곽에 맞춤
       </label>
