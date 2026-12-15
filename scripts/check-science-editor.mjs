@@ -43,6 +43,7 @@ import fields from "./editor-cases/fields.mjs";
 import optics from "./editor-cases/optics.mjs";
 import mechanics from "./editor-cases/mechanics.mjs";
 import chemistry from "./editor-cases/chemistry.mjs";
+import digitize from "./editor-cases/digitize.mjs";
 import plotLinks from "./editor-cases/plot-links.mjs";
 import charts from "./editor-cases/charts.mjs";
 import searchSelect from "./editor-cases/search-select.mjs";
@@ -88,6 +89,7 @@ const tests = {
   ...selection,
   ...charts,
   ...plotLinks,
+  ...digitize,
   ...structure,
   ...fields,
   ...optics,
@@ -107,7 +109,7 @@ async function check(name) {
   const context = await browser.newContext({
     viewport: {width: 1390, height: 935},
     acceptDownloads: true,
-    hasTouch: ["libraryPhone", "selectTouch", "mathAxisPhone", "mathAttachPhone", "mathSnapTouch", "mathHoldPhone", "mathGroupPhone", "mathRulePhone", "mathBranchPhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
+    hasTouch: ["tracePhone", "libraryPhone", "selectTouch", "mathAxisPhone", "mathAttachPhone", "mathSnapTouch", "mathHoldPhone", "mathGroupPhone", "mathRulePhone", "mathBranchPhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
   });
   const page = await context.newPage();
   const errors = [];

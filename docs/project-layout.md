@@ -42,6 +42,7 @@
 | 비트맵 삽화·주석 | [illustration](../src/illustration) | [illustration](../editor/illustration) | [illustration](../test/illustration) |
 | 한국·세계 지도 | [maps](../src/maps) | [maps](../editor/maps) | [maps](../test/maps) |
 | 비교 그래프 | [배치와 복제](../src/workspace/chart-panels.ts), [통합 표](../src/charts/comparison-sheet.ts) | [비교 속성](../editor/charts/ComparisonControls.tsx) | [편집 검사](../test/charts/comparison.test.ts) |
+| 원본에서 그래프 따기 | [축 추정·선 추적·좌표 환산](../src/charts/digitize) | [조작과 미리보기](../editor/charts/digitize) | [기출 원본 검사](../test/charts/digitize.test.ts) |
 | 그래프·표·수직선 | [charts](../src/charts) | [charts](../editor/charts) | [charts](../test/charts) |
 | 순서도·집합·범례·연표 | [diagrams](../src/diagrams) | [diagrams](../editor/diagrams) | [diagrams](../test/diagrams) |
 | 역학·진자·운동 궤적 | [mechanics](../src/physics/mechanics) | [mechanics](../editor/physics/mechanics) | [mechanics](../test/physics/mechanics) |

@@ -846,6 +846,8 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
             )}
             <CanvasSpace
               reference={preview ? undefined : reference}
+              page={state.drawing}
+              insert={(m) => add(m, true, 'origin')}
               change={refer}
               replace={() => browse('reference')}
             >

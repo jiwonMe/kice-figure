@@ -112,6 +112,16 @@
   font-size: 12px;
   gap: 6px;
 }
+.reference-tools .trace-launch {
+  flex: none;
+  color: #9ad9ff;
+  background: #0d99ff1c;
+}
+@container workspace (width < 540px) {
+  .reference-tools .trace-launch span {
+    display: none;
+  }
+}
 .reference-tools .source-name {
   min-width: 0;
 }

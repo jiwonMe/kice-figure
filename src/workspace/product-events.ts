@@ -29,6 +29,7 @@ export const products = {
   "Element Added": {source, tool},
   "First Export": {source, format: ["json", "svg"]},
   "Export Edited": {source, format: ["json", "svg"]},
+  "Trace Plot": {action: ["start", "add", "axes"]},
   "Library Pick": {
     use: ["editable", "image", "reference", "blank"],
     subject: ["korean-geo", "world-geo", "history", "society", "science", "math", "other"],

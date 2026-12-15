@@ -1,0 +1,426 @@
+.trace-studio[data-slot='dialog-content'] {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  width: min(1140px, 95vw);
+  height: min(780px, 92dvh);
+  max-width: none;
+  overflow: hidden;
+  border-radius: 15px;
+  border: 1px solid #ffffff1c;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 24px 80px #0009;
+  color-scheme: dark;
+  font: 12px/1.5 var(--font);
+  word-break: keep-all;
+}
+.trace-studio :is(input, button) {
+  font: inherit;
+}
+.trace-studio svg:not(.trace-paper) {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.7;
+}
+.trace-studio
+  :is(
+    header,
+    footer,
+    .trace-viewbar,
+    .trace-viewbar > div,
+    .trace-viewbar label,
+    .trace-toolbar,
+    .trace-prompt,
+    h2,
+    h3,
+    .trace-segment,
+    .trace-result,
+    button
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.trace-studio button {
+  justify-content: center;
+  background: transparent;
+  color: #e5e5e7;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.trace-studio button:hover:not(:disabled) {
+  background: #ffffff12;
+}
+.trace-studio button[aria-pressed='true'] {
+  background: #0d99ff29;
+  color: #93d6ff;
+}
+.trace-studio button:disabled {
+  cursor: default;
+  opacity: 0.43;
+}
+.trace-studio button:focus-visible,
+.trace-paper [data-corner]:focus-visible {
+  outline: 2px solid #0d99ff;
+  outline-offset: 1px;
+}
+.trace-studio :is(header, footer) {
+  padding: 10px 14px;
+  flex: none;
+}
+.trace-studio header {
+  border-bottom: 1px solid #ffffff16;
+}
+.trace-studio header h2 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+  margin: 0 7px;
+}
+.trace-studio header h2 svg {
+  color: #7acaff;
+}
+.trace-studio header p,
+.trace-studio footer span,
+.trace-studio aside p {
+  color: #b4b4b9;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.trace-studio header p,
+.trace-studio footer span,
+.trace-prompt span {
+  margin-right: auto;
+}
+.trace-studio header button {
+  width: 30px;
+}
+.trace-studio header button:last-child {
+  margin-left: 7px;
+}
+.trace-studio footer {
+  border-top: 1px solid #ffffff16;
+  justify-content: flex-end;
+}
+.trace-studio footer button {
+  height: 32px;
+  padding: 0 12px;
+  font-weight: 500;
+}
+.trace-studio .trace-apply {
+  background: #0b82d7;
+  color: white;
+}
+.trace-studio .trace-apply:hover:not(:disabled) {
+  background: #0d92ee;
+}
+.trace-main {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) 248px;
+}
+.trace-work {
+  background: #1c1c1e;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.trace-toolbar {
+  flex: none;
+  align-self: center;
+  padding: 4px;
+  gap: 3px;
+  background: #303033;
+  margin: 13px auto 5px;
+  border-radius: 10px;
+  box-shadow: 0 3px 14px #0003;
+}
+.trace-toolbar i {
+  height: 14px;
+  width: 1px;
+  background: #ffffff24;
+  margin: 0 2px;
+}
+.trace-toolbar button {
+  height: 32px;
+}
+.trace-viewport {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.trace-scroll {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.trace-center {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background-image: radial-gradient(#ffffff0f 0.85px, transparent 0.85px);
+  background-size: 16px 16px;
+}
+.trace-paper {
+  background: white;
+  display: block;
+  overflow: visible;
+  box-shadow: 0 3px 12px #0004;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+}
+.trace-paper[data-tool='axes'] {
+  cursor: default;
+}
+.trace-paper [data-node] {
+  cursor: move;
+}
+.trace-viewbar {
+  padding: 4px 12px;
+  font-variant-numeric: tabular-nums;
+  color: #c4c4c9;
+  font-size: 11px;
+}
+.trace-viewbar input {
+  width: clamp(52px, 7vw, 110px);
+  height: 15px;
+  accent-color: #0d99ff;
+  cursor: pointer;
+}
+.trace-viewbar output {
+  color: #9dd8ff;
+  margin: auto;
+  white-space: pre;
+}
+.trace-viewbar > div {
+  gap: 0;
+}
+.trace-viewbar button {
+  padding: 0 5px;
+  height: 28px;
+  min-width: 28px;
+}
+.trace-prompt {
+  border-top: 1px solid #ffffff10;
+  padding: 6px 14px;
+  min-height: 44px;
+  color: #c6d9eb;
+}
+.trace-prompt[data-error='true'],
+.trace-studio aside [role='alert'] {
+  color: #ffac9c;
+}
+.trace-prompt button {
+  background: #ffffff0c;
+  flex: none;
+}
+.trace-studio aside {
+  display: block;
+  overflow: auto;
+  border-left: 1px solid #ffffff16;
+  background: var(--panel);
+  min-width: 0;
+  min-height: 0;
+}
+.trace-studio aside section {
+  padding: 14px;
+}
+.trace-studio aside section + section {
+  border-top: 1px solid #ffffff14;
+}
+.trace-studio aside h3 {
+  font-size: 12px;
+  min-height: 23px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.trace-studio aside h3 b {
+  color: #92cfff;
+  font-variant-numeric: tabular-nums;
+}
+.trace-studio aside h3 button {
+  margin-left: auto;
+  height: 24px;
+  color: #91d0ff;
+  font-size: 11px;
+  font-weight: 500;
+}
+.trace-studio aside p {
+  color: #aaaab0;
+  margin-top: 9px;
+}
+.trace-results {
+  max-height: min(44dvh, 384px);
+  overflow: auto;
+}
+.trace-result {
+  height: 32px;
+  gap: 1px;
+  border-radius: 6px;
+  padding: 1px;
+}
+.trace-result[data-active='true'] {
+  background: #0d99ff23;
+}
+.trace-result[data-active='true'] button:first-child {
+  color: #82caff;
+}
+.trace-result button {
+  padding: 0 6px;
+}
+.trace-result button:first-child {
+  flex: 1;
+  justify-content: flex-start;
+}
+.trace-result small {
+  font-size: 11px;
+  color: #b3b3b9;
+  margin-left: auto;
+}
+.trace-segment {
+  border-radius: 8px;
+  gap: 1px;
+  background: #1e1e20;
+  padding: 3px;
+}
+.trace-segment button {
+  flex: 1;
+  padding: 0 3px;
+  font-size: 11.5px;
+  height: 26px;
+  color: #b1b1b5;
+}
+.trace-segment button[aria-pressed='true'] {
+  color: white;
+  background: #404043;
+}
+.trace-scale {
+  margin-top: 13px;
+  display: grid;
+  grid-template-columns: 14px 1fr 1fr;
+  align-items: center;
+  gap: 6px;
+}
+.trace-scale div {
+  display: contents;
+}
+.trace-scale :is(span, b) {
+  color: #b4b4b9;
+  font-size: 11px;
+  font-weight: 500;
+}
+.trace-scale input {
+  background: #ffffff0d;
+  border: 1px solid transparent;
+  color: white;
+  width: 100%;
+  padding: 0 8px;
+  height: 30px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.trace-scale input:focus {
+  outline: none;
+  border-color: #0d99ff;
+}
+@media (max-width: 850px) {
+  .trace-main {
+    grid-template-columns: minmax(0, 1fr) 219px;
+  }
+  .trace-toolbar button span,
+  .trace-studio header p {
+    display: none;
+  }
+  .trace-studio header h2 {
+    margin-right: auto;
+  }
+}
+@media (max-width: 664px) {
+  .trace-studio[data-slot='dialog-content'] {
+    height: 96dvh;
+    width: 96vw;
+    border-radius: 12px;
+  }
+  .trace-studio :is(header, footer) {
+    padding: 6px 9px;
+  }
+  .trace-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) min(26dvh, 204px);
+  }
+  .trace-studio aside {
+    border-left: 0;
+    border-top: 1px solid #ffffff16;
+  }
+  .trace-studio aside section {
+    padding: 9px 12px;
+  }
+  .trace-studio aside h3 {
+    margin-bottom: 4px;
+  }
+  .trace-studio aside p {
+    margin-top: 3px;
+    font-size: 11.5px;
+  }
+  .trace-studio aside .trace-results {
+    max-height: none;
+    overflow: visible;
+  }
+  .trace-toolbar {
+    margin-top: 8px;
+    gap: 0;
+  }
+  .trace-toolbar button {
+    padding: 0 7px;
+    gap: 4px;
+  }
+  .trace-viewbar {
+    padding: 0 6px;
+  }
+  .trace-viewbar output {
+    font-size: 10px;
+  }
+  .trace-prompt {
+    padding: 4px 9px;
+    min-height: 38px;
+    font-size: 11.5px;
+  }
+  .trace-studio footer span {
+    display: none;
+  }
+}
+@media (max-height: 550px) {
+  .trace-main {
+    grid-template-columns: minmax(0, 1fr) 188px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .trace-studio :is(header, footer) {
+    padding: 3px 10px;
+  }
+  .trace-toolbar {
+    margin-top: 5px;
+  }
+  .trace-toolbar button {
+    padding: 0 4px;
+    height: 26px;
+  }
+  .trace-prompt {
+    min-height: 32px;
+    padding: 3px 8px;
+  }
+}

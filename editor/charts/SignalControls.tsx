@@ -35,6 +35,7 @@ export function signalName(m: SignalPlotMark) {
   if (m.series.every((s) => s.kind === 'curve' && s.markersOnly))
     return symmetricPlane(m) ? '사분면 산점도' : '산점도'
   if (m.series.every((s) => s.kind === 'steps')) return '계단형 그래프'
+  if (m.series.every((s) => s.kind === 'curve')) return '곡선 그래프'
   return '파형과 구간별 그래프'
 }
 

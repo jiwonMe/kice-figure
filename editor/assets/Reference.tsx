@@ -1,6 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { HardDrive, Columns2, Eye, EyeOff, Image, Images, Layers2, Maximize, Minus, Plus, X } from 'lucide-react'
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { ScanLine, HardDrive, Columns2, Eye, EyeOff, Image, Images, Layers2, Maximize, Minus, Plus, X } from 'lucide-react'
+import type { TraceProps } from '../charts/digitize/TraceDialog'
 import './reference.css'
+
+const TraceDialog = lazy(() => import('../charts/digitize/TraceDialog'))
 
 export type ReferenceImage = {
   local?: Blob
@@ -50,16 +53,26 @@ export function CanvasSpace({
   reference: r,
   change,
   replace,
+  page,
+  insert,
   children,
 }: {
   reference?: Reference
   change: (ref?: Reference) => void
   replace: () => void
+  page: TraceProps['page']
+  insert: TraceProps['insert']
   children: ReactNode
 }) {
+  const [tracing, trace] = useState(false)
   const patch = (p: Partial<Reference>) => r && change({ ...r, ...p })
   return (
     <div className="canvas-space">
+      {tracing && r && (
+        <Suspense fallback={null}>
+          <TraceDialog key={r.src} source={r.src} page={page} insert={insert} close={() => trace(false)} />
+        </Suspense>
+      )}
       {r && (
         <div className="reference-tools" role="toolbar" aria-label="참조 이미지">
           <button
@@ -91,6 +104,9 @@ export function CanvasSpace({
               <span>겹치기</span>
             </button>
           </div>
+          <button className="trace-launch" title="원본에서 그래프의 선과 점 따기" aria-label="그래프 따기" onClick={() => trace(true)}>
+            <ScanLine /><span>그래프 따기</span>
+          </button>
           {!r.hidden && r.mode === 'trace' && (
             <label title="원본 불투명도">
               <input
