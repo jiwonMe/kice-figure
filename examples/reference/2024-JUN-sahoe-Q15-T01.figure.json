@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 730, "height": 228},
+  "description": "2024-JUN-sahoe-Q15-T01 · 시점·전후 비교표 · 찢긴 자료표 · 가구 형태별 상대적 빈곤율과 제도 시행 전후의 변화",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "가구 형태별 상대적 빈곤율과 제도 시행 전후의 변화",
+      "x": 9.5,
+      "y": 10.5,
+      "fontSize": 22.35,
+      "lineHeight": 27,
+      "padding": 2,
+      "fit": true,
+      "strokeWidth": 1,
+      "columns": [{"width": 142}, {"width": 142}, {"width": 142}, {"width": 141.603}, {"width": 142.011}],
+      "rows": [
+        {
+          "height": 35,
+          "cells": [{"text": "가구 형태", "rowSpan": 3}, {"text": "가구 수\n(만 가구)", "rowSpan": 3}, {"text": "상대적 빈곤율(%)", "colSpan": 3}]
+        },
+        {"height": 36, "cells": [{"text": "제도\n시행 전", "rowSpan": 2}, {"text": "제도 시행 후", "colSpan": 2}]},
+        {"height": 34.31, "cells": ["A 안", "B 안"]},
+        {"height": 35.69, "cells": ["1인 가구", "100", "50", "25", "20"]},
+        {"height": 35, "cells": ["부부 가구", "200", "40", "20", "15"]},
+        {"height": 23.5, "cells": [{"text": "기타 가구", "dy": 3.3, "borders": {"bottom": {"style": "none"}}}, "", "", "", ""]},
+        {"height": 17.8, "cells": ["", "", "", "", ""]}
+      ],
+      "tear": {"start": "B6", "steps": ["A7"], "inset": 5.9, "dx": -5.9, "slope": 0.06, "roughness": 0.48, "seed": 11}
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 175},
+  "description": "2025-CSAT-kyungje-Q11-T01 · 시점·전후 비교표 · 찢긴 자료표 · 교역 전후 갑국과 을국의 재화별 소비량",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "교역 전후 갑국과 을국의 재화별 소비량",
+      "x": 10.5,
+      "y": 9.5,
+      "fontSize": 21.1,
+      "lineHeight": 27,
+      "padding": 2,
+      "fit": true,
+      "strokeWidth": 1,
+      "columns": [{"width": 123}, {"width": 147}, {"width": 147}, {"width": 147.685}, {"width": 147.315}],
+      "rows": [
+        {
+          "height": 39,
+          "cells": [{"text": "구분", "rowSpan": 2}, {"text": "교역 전 소비량", "colSpan": 2}, {"text": "교역 후 소비량", "colSpan": 2}]
+        },
+        {"height": 39, "cells": ["갑국", "을국", "갑국", "을국"]},
+        {"height": 38.608, "cells": ["X재(개)", "20", "10", "20", ""]},
+        {"height": 38.392, "cells": ["Y재(개)", "10", "40", "20", ""]}
+      ],
+      "tear": {"start": "E3", "inset": 9.5, "dx": 24.5, "slope": 0.74, "roughness": 0.93, "seed": 3}
+    }
+  ]
+}

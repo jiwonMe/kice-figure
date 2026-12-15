@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 738, "height": 285},
+  "description": "2026-CSAT-kyungje-Q09-T02 · 대상별 항목·지표 비교표 · 찢긴 자료표 · 갑국 수취액 대비 을국과 병국의 수취액 비율",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "갑국 수취액 대비 을국과 병국의 수취액 비율",
+      "x": 9.152,
+      "y": 42.5,
+      "fontSize": 22.25,
+      "lineHeight": 28.3,
+      "padding": 2,
+      "fit": true,
+      "strokeWidth": 1,
+      "columns": [{"width": 190.348}, {"width": 264}, {"width": 263.537}],
+      "rows": [
+        {"height": 67, "cells": ["구분", "갑국 수취액 대비\n을국 수취액의 비율(%)", "갑국 수취액 대비\n병국 수취액의 비율(%)"]},
+        {"height": 41, "cells": ["상품 수지", "30", "20"]},
+        {"height": 41, "cells": ["서비스 수지", "300", "50"]},
+        {"height": 41.31, "cells": ["본원 소득 수지", "25", "25"]},
+        {"height": 41.155, "cells": ["이전 소득 수지", "", ""]}
+      ],
+      "caption": {"text": "<자료 2>", "fontSize": 22.25, "gap": 16, "align": "left"},
+      "tear": {"start": "B5", "inset": 7.9, "dx": 25, "slope": 1, "roughness": 0.64}
+    }
+  ]
+}

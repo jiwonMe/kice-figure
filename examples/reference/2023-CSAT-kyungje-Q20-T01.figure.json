@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 660, "height": 292},
+  "description": "2023-CSAT-kyungje-Q20-T01 · 대상별 항목·지표 비교표 · 찢긴 자료표 · 생산 측면과 지출 측면의 국내 총생산",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "생산 측면과 지출 측면의 국내 총생산",
+      "x": 9.5,
+      "y": 30.5,
+      "fontSize": 20.7,
+      "lineHeight": 27,
+      "padding": 2,
+      "fit": true,
+      "strokeWidth": 1,
+      "columns": [{"width": 145}, {"width": 145}, {"width": 117}, {"width": 116.657}, {"width": 116.343}],
+      "rows": [
+        {"height": 36, "cells": [{"text": "구분", "colSpan": 2}, "갑국", "을국", "병국"]},
+        {"height": 36, "cells": [{"text": "생산 측면", "rowSpan": 2}, "생산액", "1,000", "2,000", "2,100"]},
+        {"height": 36, "cells": ["부가 가치", "1,000", "1,500", "㉠"]},
+        {"height": 36, "cells": [{"text": "지출 측면", "rowSpan": 4}, "소비 지출", "600", "650", "700"]},
+        {"height": 36, "cells": ["투자 지출", "400", "500", "600"]},
+        {"height": 36, "cells": ["정부 지출", "200", "250", "400"]},
+        {"height": 36.553, "cells": ["순수출", "", "", ""]}
+      ],
+      "caption": {"text": "(단위：억 달러)", "fontSize": 17.5, "gap": 5.1},
+      "tear": {"start": "C7", "inset": 5.6, "slope": 0.27, "roughness": 0.93, "seed": 63}
+    }
+  ]
+}
