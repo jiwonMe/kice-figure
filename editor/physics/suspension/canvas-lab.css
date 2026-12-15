@@ -1,0 +1,12 @@
+.lab-quick { display: flex; flex: none; gap: 2px; }
+.canvas-properties .lab-quick button { width: auto; gap: 6px; padding: 0 8px; white-space: nowrap; }
+.canvas-properties .lab-quick button:last-child { color: #8bd0ff; background: #164363; }
+.canvas-properties .lab-quick button:last-child:hover { background: #1e5377; }
+.canvas-properties .lab-quick button:only-child { margin: 0; }
+.canvas-properties .lab-quick button[aria-label="저장된 장면으로"] { min-width: 76px; font-variant-numeric: tabular-nums; }
+.lab-open { background: #0a6eb9; color: #fff; height: 32px; font-weight: 500; }
+.lab-open:hover { background: #087acc; }
+.lab-inspector-data { width: 100%; color: #eee; font-variant-numeric: tabular-nums; }
+.lab-inspector-data th, .lab-inspector-data td { padding: 6px 4px; text-align: right; font-weight: 400; }
+.lab-inspector-data th:first-child { text-align: left; color: var(--sub); }
+.lab-inspector-data thead { border-bottom: 1px solid var(--border); color: var(--sub); }

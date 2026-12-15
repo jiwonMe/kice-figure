@@ -9,6 +9,7 @@ import { sections, hasPreview, previewPath } from './asset-groups'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   Beaker,
+  CarFront, Car,
   Sparkles,
   Atom,
   ChartColumnIncreasing,
@@ -217,6 +218,8 @@ export const items: Record<Kind, [string, LucideIcon, string]> = {
   ],
   railCircuit: ['도체 막대와 레일', TrainTrack, '전자기 유도 회전 금속 막대 도선 저항 railCircuit'],
   pendulum: ['진자와 원호 운동', Timer, '진자 추 실 금속구 원운동 높이 거리 진동 pendulum'],
+  suspensionLab: ['노면 응답 실험실', CarFront, '실험실 자동차실험 차량 서스펜션 스프링 현가장치 용수철 감쇠 진동 속도 노면응답 과속방지턱 시뮬레이션 재생 시간응답 주파수 비교 casper suspensionLab lab'],
+  examCar: ['자동차 옆모습', Car, '자동차 차량 승용차 바퀴 측면 평가원 선화 삽화 윤곽선 car'],
   nerveDiagram: [
     '신경 섬유와 거리 눈금',
     BrainCircuit,

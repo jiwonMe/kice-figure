@@ -36,6 +36,7 @@ const priority: Record<string, string> = {
   trajectory: '각도 °|반지름|기본 굵기',
   pendulum: '실 길이|추 반지름|선 굵기',
   motionTrack: '바닥에서 높이|너비|바닥 두께',
+  suspensionLab: '감쇠비|스프링 강성 (kN/m)|차체 질량 (kg)|차속 (km/h)|실험 시각 (s)',
   railCircuit: '길이|중심각|단차 위치',
   fringePattern: '무늬 간격|무늬 너비|주기 수',
   opticalBench: '슬릿 간격|틈의 폭|스크린과 간격',
@@ -74,6 +75,11 @@ const priority: Record<string, string> = {
   naturalSymbols: '폭|높이|회전각|반복 개수',
 }
 const short: Record<string, string> = {
+  '차속 (km/h)': '차속',
+  '높이 (mm)': '높이',
+  '스프링 강성 (kN/m)': '강성',
+  '차체 질량 (kg)': '질량',
+  '실험 시각 (s)': '시각',
   '전체 개수': '개수',
   '한 줄에': '열',
   '행 수': '행',

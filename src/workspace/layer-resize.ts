@@ -39,6 +39,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
   strata: [20, 1.18, lengths("endY amplitude wavelength phase startX endX throw center")],
   trajectory: [22, 1.15, lengths("rise sway center length dot")],
   pendulum: [26, 1.22, lengths("length dot offset extension outside ropeWidth square to")],
+  suspensionLab: [12, 1, new Set()],
   inclineTrack: [22, 1.12, lengths(guides + " length offset normalOffset lift armWidth pinRadius thickness curl")],
   numberLine: [22, 1.35, lengths("length size offset thickness cap")],
   flowDiagram: [
@@ -142,6 +143,10 @@ function mode(m: RecordNode): SizeMode | undefined {
 // tangent vectors in data units, stop colours and normalized anchors unchanged.
 function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
   const [font, pen, extra] = units[m.type];
+  if (m.type === "suspensionLab") {
+    m.fontSize ??= m.width / 50;
+    m.strokeWidth ??= m.width / 600;
+  }
   if(m.type !== "probabilityKit" && m.type !== "gridMap")m.fontSize ??= font;
   if (pen != null) m.strokeWidth ??= pen;
   if (m.type === "fraction") m.padding ??= 1;

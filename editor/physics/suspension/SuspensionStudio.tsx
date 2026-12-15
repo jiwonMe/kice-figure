@@ -1,0 +1,198 @@
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { Popover } from 'radix-ui'
+import {
+  CarFront, Check, ChevronDown, Download, FileImage, FileSpreadsheet, FileType, Frame, Info,
+  LocateFixed, Maximize2, Minimize2, Redo2, RotateCcw, Undo2, X,
+} from 'lucide-react'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../../components/ui/dialog'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../components/ui/dropdown-menu'
+import type { CommitResult } from '../../canvas/useDropPreview'
+import { duration, type SuspensionLabMark as Lab } from '../../../src/physics/suspension/types'
+import { experiment, fixed, type Experiment } from '../../../src/physics/suspension/model'
+import { paperHeight, paperWidth } from '../../../src/physics/suspension/render'
+import { Conditions } from './Conditions'
+import { ResponseCharts } from './ResponseCharts'
+import { RoadPaper } from './VehicleScene'
+import { Transport } from './Transport'
+import { measurements } from './measurements'
+import { saveCSV, saveFigure } from './files'
+import { useLabDraft } from './useLabDraft'
+import { usePlayback } from './usePlayback'
+import type { LabSession } from './LabProvider'
+import './studio.css'
+
+function ModelHelp() {
+  return (
+    <Popover.Root>
+      <Popover.Trigger aria-label="실험 모형과 조작법" title="실험 모형과 조작법"><Info /></Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content align="start" sideOffset={8} collisionPadding={12} className="lab-info" aria-label="실험 모형과 조작법">
+          <h3>한 바퀴에 실리는 차체의 상하 운동</h3>
+          <p>앞바퀴가 노면을 따라 움직일 때, 용수철과 감쇠기로 연결된 차체가 어떻게 반응하는지 계산합니다. 차량 설정은 실험용 예시입니다.</p>
+          <p>그림의 차체, 용수철, 감쇠기, 속도 화살표를 가로로 끌어 값을 조절합니다. 클릭하면 수치를 직접 입력할 수 있습니다.</p>
+          <p>감쇠비 ζ를 고정하고 질량 m이나 강성 k를 바꾸면 감쇠 계수 c = 2ζ√(mk)가 함께 바뀝니다. ζ가 1이면 임계 감쇠입니다.</p>
+          <p>상대 변위는 차체와 노면의 높이 차입니다. RMS는 요철을 모두 지난 뒤 3초간의 가속도 실효값입니다. 연속 요철과 평지는 8초 전체를 사용합니다.</p>
+          <p>주파수 응답은 정현파 노면에 대한 진폭비입니다. 20을 넘는 공진은 그래프 위쪽에서 잘립니다. 무감쇠 공진에서는 진폭비가 무한대로 발산합니다.</p>
+          <div><kbd>Space</kbd> 재생·정지 <kbd>←</kbd><kbd>→</kbd> 0.01초 이동</div>
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  )
+}
+
+const outputs = {both: '그림과 그래프', scene: '그림만', graphs: '그래프만'}
+function PrintChoice({m, change}: {m: Lab; change: (patch: Partial<Lab>) => void}) {
+  const output = m.output ?? 'both'
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger className="lab-output" aria-label="도판 구성" title={'도판 구성 · ' + outputs[output]}>
+        <Frame /><span>{outputs[output]}</span><ChevronDown />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="lab-menu" align="end">
+        {(Object.keys(outputs) as (keyof typeof outputs)[]).map(key =>
+          <DropdownMenuItem key={key} onSelect={() => change({output: key})}>
+            {outputs[key]}{key === output && <Check className="ml-auto" />}
+          </DropdownMenuItem>,
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+function Summary({m, result, seekPeak}: {m: Lab; result: Experiment; seekPeak: () => void}) {
+  return (
+    <div className="lab-summary" role="group" aria-label="실험 결과">
+      {measurements(m, result).map(({key, label, unit, value, reference}) => {
+        const peak = key === 'peak' && result.current.peak > 0
+        const title = key === 'rms' && value === '—' ? '요철 통과 후 3초가 확보되면 표시됩니다.' :
+          key === 'damping' ? '감쇠비, 차체 질량, 스프링 강성으로 계산한 값' : undefined
+        const content = <>
+          <span>{label}{peak && <LocateFixed />}</span>
+          <strong>{value}{value !== '—' && <small>{unit}</small>}</strong>
+          {reference && <span>기준 {reference}</span>}
+        </>
+        return peak ? <button key={key} onClick={seekPeak} title={'최대 가속도 시점으로 이동 · ' + fixed(result.current.peakTime, 3) + ' s'}>
+          {content}
+        </button> : <div key={key} title={title}>{content}</div>
+      })}
+    </div>
+  )
+}
+
+export default function SuspensionStudio({session, apply, close}: {
+  session: LabSession; apply: (m: Lab) => CommitResult; close: () => void
+}) {
+  const root = useRef<HTMLDivElement>(null)
+  const {m, change, reset, undo, redo, canUndo, canRedo} = useLabDraft(session.initial)
+  const result = useMemo(() => experiment(m), [m])
+  const player = usePlayback(session.initial.time)
+  const [full, expand] = useState(false)
+  const [conditions, showConditions] = useState(true)
+  const [busy, saving] = useState(false)
+  const [error, report] = useState('')
+  const editing = !!session.path
+  function snapshot() {
+    const offset = editing ? 0 : (paperHeight(session.initial) - paperHeight(m)) * m.width / (2 * paperWidth)
+    return {...m, y: m.y + offset, time: +fixed(player.time, 3)}
+  }
+  async function save(kind: 'png' | 'svg' | 'csv' | 'insert') {
+    if (busy) return
+    report('')
+    saving(true)
+    try {
+      const figure = snapshot()
+      if (kind === 'insert') {
+        player.seek(figure.time)
+        if (await apply(figure) === false) throw Error('도판에 적용하지 못했습니다. 입력값을 확인해 주세요.')
+        close()
+      } else if (kind === 'csv') saveCSV(figure, result)
+      else await saveFigure(figure, kind)
+    } catch (reason) {
+      report(reason instanceof Error ? reason.message : '실험 결과를 저장하지 못했습니다.')
+    } finally {
+      saving(false)
+    }
+  }
+  function key(e: KeyboardEvent<HTMLDivElement>) {
+    const target = e.target as Element
+    if (e.defaultPrevented || e.nativeEvent.isComposing || !root.current?.contains(target)) return
+    if (target.closest('input[type=text]')) return
+    if (e.metaKey || e.ctrlKey) {
+      if (['KeyZ','KeyY'].includes(e.code)) {
+        e.preventDefault()
+        if (e.code === 'KeyY' || e.shiftKey) redo()
+        else undo()
+      }
+      return
+    }
+    if (e.code === 'Space' && !target.closest('button')) {
+      e.preventDefault()
+      if (!e.repeat) player.toggle()
+    } else if (!target.closest('input,[role=slider]') && ['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) {
+      e.preventDefault()
+      player.seek(e.key === 'Home' ? 0 : e.key === 'End' ? duration : player.time +
+        (e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 0.1 : e.altKey ? 0.001 : 0.01))
+    }
+  }
+  return (
+    <Dialog open onOpenChange={open => { if (!open && !busy) close() }}>
+      <DialogContent ref={root} className="lab-studio" data-full={full} showCloseButton={false} tabIndex={-1}
+        onOpenAutoFocus={e => { e.preventDefault(); root.current?.focus() }}
+        onInteractOutside={e => e.preventDefault()} onEscapeKeyDown={e => {
+          if (e.isComposing || (e.target as Element).closest('input[type=text]')) e.preventDefault()
+        }} onKeyDown={key}>
+        <DialogDescription className="sr-only">차량과 노면 조건을 조절하고 주행 장면과 응답 그래프를 도판에 넣을 수 있습니다.</DialogDescription>
+        <header className="lab-header">
+          <DialogTitle><CarFront />노면 응답 실험실</DialogTitle>
+          <ModelHelp />
+          <div className="lab-history">
+            <button disabled={!canUndo} onClick={undo} aria-label="실험 실행 취소" title="실행 취소 (⌘ Z)"><Undo2 /></button>
+            <button disabled={!canRedo} onClick={redo} aria-label="실험 다시 실행" title="다시 실행 (⇧ ⌘ Z)"><Redo2 /></button>
+          </div>
+          <div className="lab-spacer" />
+          <PrintChoice m={m} change={change} />
+          <DropdownMenu>
+            <DropdownMenuTrigger aria-label="실험 결과 내보내기" title="실험 결과 내보내기" disabled={busy}><Download /></DropdownMenuTrigger>
+            <DropdownMenuContent className="lab-menu" align="end">
+              <DropdownMenuItem onSelect={() => void save('png')}><FileImage />도판 PNG</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => void save('svg')}><FileType />도판 SVG</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => void save('csv')}><FileSpreadsheet />{m.view === 'time' ? '시간' : '주파수'} 응답 CSV</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <button className="lab-expand" title={full ? '창 크기 복원' : '창 최대화'}
+            aria-label={full ? '창 크기 복원' : '창 최대화'} onClick={() => expand(!full)}>
+            {full ? <Minimize2 /> : <Maximize2 />}
+          </button>
+          <button className="lab-primary" onClick={() => void save('insert')} disabled={busy}>
+            <Check /><span>도판에 </span>{editing ? '적용' : '넣기'}
+          </button>
+          <button title="닫기 (Esc)" aria-label="실험실 닫기" disabled={busy} onClick={close}><X /></button>
+        </header>
+        <div className="lab-board" data-conditions={conditions}>
+          <div className="lab-monitor">
+            <RoadPaper m={m} time={player.time} result={result.current} change={change} focus={field => {
+              showConditions(true)
+              requestAnimationFrame(() => {
+                const input = root.current?.querySelector<HTMLInputElement>('[data-number="' + field + '"]')
+                input?.focus({preventScroll: true})
+                input?.closest('.lab-parameter')?.scrollIntoView({block: 'nearest'})
+              })
+            }} />
+            <Transport player={player} m={m} result={result.current} />
+          </div>
+          <div className="lab-switcher">
+            <button aria-pressed={conditions} onClick={() => showConditions(true)}>실험 조건</button>
+            <button aria-pressed={!conditions} onClick={() => showConditions(false)}>응답 분석</button>
+            {conditions && <button className="lab-quiet" onClick={reset}><RotateCcw />초기화</button>}
+          </div>
+          <Conditions m={m} change={change} reset={reset} />
+          <div className="lab-results">
+            <Summary m={m} result={result} seekPeak={() => player.seek(result.current.peakTime)} />
+            <ResponseCharts m={m} result={result} player={player} switchView={view => change({view})} />
+          </div>
+        </div>
+        {error && <div role="alert" className="lab-error">{error}<button aria-label="오류 닫기" onClick={() => report('')}><X /></button></div>}
+      </DialogContent>
+    </Dialog>
+  )
+}

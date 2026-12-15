@@ -1,0 +1,33 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 660,
+    "height": 353
+  },
+  "marks": [
+    {
+      "type": "suspensionLab",
+      "x": 30,
+      "y": 20.5,
+      "width": 600,
+      "fontSize": 12,
+      "strokeWidth": 1,
+      "mass": 329.63,
+      "stiffness": 25.51,
+      "dampingRatio": 0.25,
+      "road": "bump",
+      "speed": 30,
+      "heightMm": 30,
+      "lengthM": 1,
+      "gapM": 1,
+      "time": 0.754,
+      "view": "time",
+      "reference": {
+        "mass": 300,
+        "stiffness": 24,
+        "dampingRatio": 0.205
+      },
+      "compare": true
+    }
+  ]
+}

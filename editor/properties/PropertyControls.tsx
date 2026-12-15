@@ -222,7 +222,7 @@ export function Numeric({
         aria-valuemax={Math.max(value, hi)}
         title="수치나 계산식 입력"
         spellCheck={false}
-        value={draft ?? String(Number(value.toFixed(focused ? 10 : chip ? 2 : 4)))}
+        value={draft ?? String(Number(value.toFixed(focused ? 10 : chip ? (step < 0.01 ? 3 : 2) : 4)))}
         onChange={(e) => setDraft(e.target.value)}
         onFocus={() => {
           focus(true)

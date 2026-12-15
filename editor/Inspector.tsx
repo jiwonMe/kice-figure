@@ -135,6 +135,8 @@ import type { OpticalBenchMark } from '../src/physics/waves/bench-types'
 import {annotationIndex,type ScienceMark} from './properties/annotation-handles'
 import {AnnotationControls} from './properties/AnnotationControls'
 import {scienceKind} from './science-catalog'
+import { LabControls } from './physics/suspension/LabControls'
+import type { SuspensionLabMark } from '../src/physics/suspension/types'
 import { RayControls } from './physics/waves/RayControls'
 import type { RayDiagramMark } from '../src/physics/waves/ray-types'
 import { MotionControls } from './physics/mechanics/MotionControls'
@@ -631,6 +633,8 @@ function Controls({
     return <SpectrumControls mark={m as SpectrumMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'motionTrack')
     return <MotionControls mark={m as MotionTrackMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'suspensionLab')
+    return <LabControls mark={m as SuspensionLabMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'rayDiagram')
     return <RayControls mark={m as RayDiagramMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'opticalBench')

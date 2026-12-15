@@ -1,4 +1,7 @@
 import { useIllustrations, asPlate } from '../illustration/IllustrationProvider'
+import { useLab } from '../physics/suspension/LabProvider'
+import { CanvasLab } from '../physics/suspension/CanvasLab'
+import type { SuspensionLabMark } from '../../src/physics/suspension/types'
 import { draggingElement, elementMime, type ElementInfo } from '../assets/saved-elements'
 import { ElementPreview } from '../assets/SavedElements'
 import { Rulers } from './Rulers'
@@ -230,6 +233,7 @@ export function Stage({
   const nativePage = printPage(doc)
   const [sweep, paintSweep] = useState<Marquee>()
   const illustrations = useIllustrations()
+  const lab = useLab()
   const math = useMathActions()
   const maps = useMaps()
   const bulk = t.ids.length > 1
@@ -539,6 +543,11 @@ export function Stage({
     const raw = underPointer(svg, e.clientX, e.clientY)[0]
     if (raw && raw === id && !bulk && !t.owner(id)) {
       const mark = node(doc, id)
+      if (mark.type === 'suspensionLab') {
+        e.preventDefault()
+        lab.edit(mark as SuspensionLabMark, markPath(id))
+        return
+      }
       if (mark.type === 'mathDiagram') {
         e.preventDefault()
         math.edit(mark as MathDiagramMark, markPath(id))
@@ -1709,6 +1718,8 @@ export function Stage({
         !focusWire && !t.owner(id) && !hiddenLayer(id,hidden) && t.bounds.current.has(id) &&
         <CanvasProperties store={propertyStore} tools={t} type={node(doc,id).type} frame={t.bounds.current.get(id)!}
           z={z} pan={pan} view={viewport} page={drawing} update={batchUpdate}>
+          {table.type === 'suspensionLab' && !lab.open && !focusPart && !t.framing &&
+            <CanvasLab key={id + ':' + table.time} m={table as SuspensionLabMark} svg={svg} id={id} />}
           {editableMath && (
             <button className="math-edit-button" type="button" aria-label="수학 작도 편집" title="수학 작도 편집"
               onClick={() => math.edit(table as MathDiagramMark, markPath(id), math.selected[0])}>

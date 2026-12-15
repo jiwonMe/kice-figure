@@ -1,3 +1,5 @@
+import type {SuspensionLabMark} from "./physics/suspension/types.js";
+export type {SuspensionLabMark, Suspension, RoadInput, ResponseView} from "./physics/suspension/types.js";
 import type {SectionSolidMark} from "./math/sections/types.js";
 export type {SectionSolidMark} from "./math/sections/types.js";
 import type {ProbabilityKitMark} from "./probability/types.js";
@@ -466,6 +468,7 @@ export type FigureRectMark = NativeMark<Extract<Mark, {type: "rect"}>> & {anchor
 export type FigureTextMark = NativeMark<Extract<Mark, {type: "text"}>> & {anchor?: TextAnchor};
 /** Locked layers remain visible as alignment targets but ignore edits on the canvas. */
 export type FigureMark = {locked?: boolean} & (NativeMark<Exclude<Mark, {type: "group" | "text" | "rect"}>> |
+  SuspensionLabMark |
   FigureGroupMark | FigureTextMark | FigureRectMark | FootnotesMark |
   IntervalMark | IntervalGuideMark | PlotSeriesMark | PlotAxisMark | PlotFrameMark | PlotGuideMark | SwatchLegendMark | VerticalTextMark |
   SectionSolidMark | ProbabilityKitMark | MathDiagramMark | ColumnChartMark | NumberLineMark | TrajectoryMark | StrataMark | ComboChartMark | ExamPaperMark | BitmapPlateMark | BubbleChartMark | NewsClipMark | ExamDialogueMark | RadarChartMark | SedimentBlockMark | RouteStripMark | TerrainProfileMark | SeismicMapMark | SeismicSectionMark | GridMapMark | IsolineMapMark | SedimentSurfaceMark | InclineTrackMark | DrawingGuideMark | WindFieldMark | GlasswareMark | NaturalSymbolsMark | PeriodChartMark | ParticleSceneMark | OrbitalBoxesMark | PointCloudMark | RadialDiagramMark | TetrahedralNetMark | LatticeNetworkMark | CrystalCellMark | FlowDiagramMark | IntervalStripMark | ChromosomeSetMark | NerveDiagramMark | PendulumMark | RailCircuitMark | SignalPlotMark | SymbolLegendMark | ExamCardMark | InductionLoopMark | FieldLinesMark | ManometerMark | ContourDrawingMark | ApparatusSceneMark | StatePathMark | OceanWaveMark | WavefrontMark | FringePatternMark | OpticalBenchMark | RayDiagramMark | MotionTrackMark | SpectrumMark | EnergyLevelsMark | FieldDiagramMark | OrbitSystemMark | VesselSystemMark | PedigreeMark | CircuitMark | KoreaMapMark | WorldMapMark | BarSeriesMark | SectorPatternMark | NodeLinkMark | TableMark | PlateauSeriesMark | MoleculeMark | ElectronShellMark | SarcomereMark | LocusTrackMark | CladogramMark | PointLinksMark | OrdinalCubeMark | TimelineMark | SetDiagramMark | FractionMark | HatchMark | StippleMark | AxisBreakMark | ArrowheadMark);

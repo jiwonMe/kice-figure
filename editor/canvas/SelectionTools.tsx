@@ -1,5 +1,7 @@
 import { useIllustrations, asPlate } from '../illustration/IllustrationProvider'
-import { ImageUp } from 'lucide-react'
+import { CarFront, ImageUp } from 'lucide-react'
+import { useLab } from '../physics/suspension/LabProvider'
+import type { SuspensionLabMark } from '../../src/physics/suspension/types'
 import { PlotLinkMenu } from '../charts/PlotLinks'
 import { SelectionSize } from './LayerResize'
 import { SectionMenu } from '../math/sections/SectionControls'
@@ -122,6 +124,7 @@ export function SelectionMenu({
   hidden: Set<string>
 }) {
   const illustrations = useIllustrations()
+  const lab = useLab()
   const maps = useMaps()
   const site = t.menu
   if (!site) return null
@@ -184,6 +187,11 @@ export function SelectionMenu({
                   ? name(doc, id)
                   : '아트보드'}
         </DropdownMenuLabel>
+        {id && ids.length === 1 && !site.locked && node(doc, id).type === 'suspensionLab' && (
+          <DropdownMenuItem onSelect={() => lab.edit(node(doc, id) as SuspensionLabMark, markPath(id))}>
+            <CarFront /> 노면 응답 실험실 열기
+          </DropdownMenuItem>
+        )}
         {id && ids.length === 1 && !site.locked && asPlate(node(doc,id)) && (
           <DropdownMenuItem onSelect={() => illustrations.edit(node(doc, id), markPath(id))}>
             <ImageUp /> 삽화·주석 편집

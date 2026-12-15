@@ -52,6 +52,7 @@ import {wavefronts} from "./physics/waves/wave-schema.js";
 import {fringePattern} from "./physics/waves/fringe-schema.js";
 import {opticalBench} from "./physics/waves/bench-schema.js";
 import {rayDiagram} from "./physics/waves/ray-schema.js";
+import {suspensionLab} from "./physics/suspension-schema.js";
 import {motionTrack} from "./physics/mechanics/motion-schema.js";
 import {spectrum} from "./chemistry/spectrum-schema.js";
 import {energyLevels} from "./chemistry/energy-schema.js";
@@ -111,6 +112,7 @@ const pedigree = object(
 );
 
 export const scienceDefinitions = {
+  suspensionLab,
   routeStrip,
   terrainProfile,
   seismicMap,

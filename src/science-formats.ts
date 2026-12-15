@@ -39,6 +39,7 @@ export const scienceFormats = {
   chromosomeSet: '염색체와 핵형',
   nerveDiagram: '신경 섬유와 거리 눈금',
   pendulum: '진자와 원호 운동',
+  suspensionLab: '노면 응답 실험실',
   railCircuit: '도체 막대와 레일',
   signalPlot: '파형과 구간별 그래프',
   sectionSolid: '함수 입체·단면',

@@ -8,6 +8,7 @@ import type { SelectionTools } from './useSelection'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import {
   Atom,
+  CarFront,
   Waypoints,
   ChartColumnIncreasing,
   Layers3,
@@ -106,6 +107,7 @@ const icons: Record<string, LucideIcon> = {
   energyLevels: BetweenHorizontalStart,
   spectrum: Barcode,
   motionTrack: MoveHorizontal,
+  suspensionLab: CarFront,
   rayDiagram: Spline,
   opticalBench: Telescope,
   fringePattern: Blend,

@@ -56,6 +56,8 @@ import {makeChromosomeSet} from '../src/biology/chromosome-edit'
 import {makeLocus,makeSarcomere,makeClade} from '../src/biology/living-edit'
 import {makeNerveDiagram} from '../src/biology/nerve-edit'
 import {makePendulum} from '../src/physics/mechanics/pendulum-edit'
+import {makeLab} from '../src/physics/suspension/types'
+import {makeCar} from '../src/physics/suspension/vehicle'
 import {makeRailCircuit} from '../src/physics/electricity/rail-edit'
 import {makeDeviationPlot} from '../src/charts/signal-crossing'
 import {makeElevationProfile} from '../src/charts/elevation/profile'
@@ -144,6 +146,7 @@ export type ObjectKind =
   | 'readingStrip'
   | 'eventTimeline'
   | 'soundExperiment'
+  | 'examCar'
   | 'scaleExperiment'
   | 'chargedBodies'
   | 'magneticMoments'
@@ -445,6 +448,10 @@ export function createObject(
       return makeSignalPlot(cx,cy,unit)
     case 'railCircuit':
       return makeRailCircuit(cx,cy,unit)
+    case 'suspensionLab':
+      return makeLab(cx,cy,unit)
+    case 'examCar':
+      return makeCar(cx,cy,unit)
     case 'pendulum':
       return makePendulum(cx,cy,unit)
     case 'nerveDiagram':

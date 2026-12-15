@@ -58,6 +58,7 @@ import {fringePattern} from "./physics/waves/fringe.js";
 import {opticalBench} from "./physics/waves/bench.js";
 import {rayDiagram} from "./physics/waves/ray.js";
 import {motionTrack} from "./physics/mechanics/motion.js";
+import {suspensionLab} from "./physics/suspension/render.js";
 import {spectrum} from "./chemistry/spectrum.js";
 import {energyLevels} from "./chemistry/energy.js";
 import {fieldDiagram} from "./physics/electricity/field.js";
@@ -308,6 +309,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(spectrum(mark), mark);
     } else if (mark.type === "motionTrack") {
       emit(motionTrack(mark), mark);
+    } else if (mark.type === "suspensionLab") {
+      emit(suspensionLab(mark), mark);
     } else if (mark.type === "rayDiagram") {
       emit(rayDiagram(mark), mark);
     } else if (mark.type === "opticalBench") {

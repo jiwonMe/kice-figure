@@ -1,4 +1,5 @@
-import { ImageUp } from 'lucide-react'
+import { CarFront, ImageUp } from 'lucide-react'
+import { useLab } from '../physics/suspension/LabProvider'
 import { useIllustrations } from '../illustration/IllustrationProvider'
 import { useMaps } from '../maps/MapProvider'
 import { ArrowRight, Component, Map, Globe2, Route, Pentagon } from 'lucide-react'
@@ -41,6 +42,7 @@ export function StartDrawing({
   assets: () => void
 }) {
   const images = useIllustrations()
+  const lab = useLab()
   const maps = useMaps()
   return (
     <section className="start-drawing" aria-label="그리기 시작">
@@ -59,6 +61,7 @@ export function StartDrawing({
           <Pentagon />영역 지도
         </button>
         <button onClick={() => images.start()} title="이미지를 생성하거나 불러와 보조선과 설명 넣기"><ImageUp />삽화·주석</button>
+        <button onClick={lab.start} title="노면 응답 실험실 열기" aria-label="노면 응답 실험실"><CarFront />노면 실험실</button>
         {shortcuts.map(([key, label]) => {
           const [name, Icon, shortcut, tip] = definitions[key]
           return (
