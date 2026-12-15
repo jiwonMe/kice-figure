@@ -7,7 +7,7 @@ import {creativeIntent, toolGuide, validCreation} from "../../src/assistant/crea
 import {requestBody, type FigureRequest} from "../../src/assistant/protocol.js";
 import {applyResult, parseResult} from "../../src/assistant/patch.js";
 import {visibleChange} from "../../src/assistant/engine.js";
-import {compileFigure, renderSVG, type FigureSpec} from "../../src/index.js";
+import {compileFigureAsync, renderSVG, type FigureSpec} from "../../src/index.js";
 import {assertFigureSchema} from "../../src/validate.js";
 
 const blank: FigureSpec = {figureVersion: 1, page: {width: 660, height: 353}, marks: []};
@@ -30,7 +30,7 @@ test("all advertised creation tool examples execute through the same bounded res
       doc.marks!.some((m) => m.type === "image" || m.type === "bitmapPlate"),
       false,
     );
-    const svg = await renderSVG(compileFigure(assertFigureSchema(doc)));
+    const svg = await renderSVG(await compileFigureAsync(assertFigureSchema(doc)));
     assert(!/<image |\b(?:NaN|Infinity)\b/.test(svg), tool.id);
   }
 });

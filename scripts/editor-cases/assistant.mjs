@@ -95,6 +95,42 @@ async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
   await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
 }
 export default {
+  async creationMath({page, shot, json, wait}) {
+    await start(page);
+    await button(page, "창작 도구 열기");
+    const dlg = page.locator(".creation-dialog");
+    const search = field(dlg, "창작 도구 검색");
+    await search.fill("삼각형 작도");
+    await search.press("Enter");
+    const side = field(dlg, "BC 길이");
+    await side.fill("12");
+    await dlg.getByRole("alert").filter({hasText: "두 변"}).waitFor();
+    await side.fill("8");
+    await selectChoice(field(dlg, "보조선"), "median");
+    await field(dlg, "보조선 끝점").fill("M");
+    await selectChoice(field(dlg, "음영"), "left");
+    await dlg.locator('.creation-view[data-stale="false"] img').waitFor();
+    await wait(150);
+    await shot("create-triangle");
+    await button(dlg, "그림 복제");
+    await selectChoice(field(dlg, "보조선"), "bisector");
+    await field(dlg, "보조선 끝점").fill("D");
+    await selectChoice(field(dlg, "음영"), "right");
+    await dlg.locator('.creation-view[data-stale="false"] img').waitFor();
+    await wait(200);
+    await shot("create-triangle-double");
+    await button(dlg, "도판에 적용");
+    await dlg.waitFor({state: "hidden"});
+    await button(page, "도판 AI 닫기");
+    const doc = await json();
+    const [a, , b] = doc.marks;
+    assert.equal(a.type, "mathDiagram");
+    assert.match(a.dsl, /MidPoint\(B, C\)/);
+    assert.match(a.dsl, /mathrm\{M\}/);
+    assert.match(b.dsl, /AngleBisector\(/);
+    assert.match(b.dsl, /mathrm\{D\}/);
+    assert(b.x > a.x + a.width);
+  },
   async creationLocal({page, shot, wait, json}) {
     await start(page);
     const log = await service(page, () => done);

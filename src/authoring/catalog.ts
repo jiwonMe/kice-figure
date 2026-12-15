@@ -1,9 +1,24 @@
+import {section, box} from "./math/spatial.js";
+import {functions, piecewise} from "./math/graphs.js";
+import {tangents, commonChord} from "./math/circles.js";
+import {triangle} from "./math/triangle.js";
 import {tokens} from "./math/probability.js";
 import {motion} from "./science/motion.js";
 import {market} from "./social/market.js";
 import type {Subject, Tool} from "./model.js";
 
-export const catalog: readonly Tool[] = [tokens, motion, market];
+export const catalog: readonly Tool[] = [
+  tokens,
+  section,
+  box,
+  functions,
+  piecewise,
+  tangents,
+  commonChord,
+  triangle,
+  motion,
+  market,
+];
 const index = new Map(catalog.map((t) => [t.id, t]));
 export const authorTool = (id: string) => index.get(id);
 export function candidates(text: string, subject?: Subject) {
