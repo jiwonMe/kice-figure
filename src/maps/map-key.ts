@@ -150,7 +150,8 @@ function samples(m: MapObject, unit: number) {
         );
       }
     }
-    for (const row of m.routes ?? [])
+    for (const row of m.routes ?? []) {
+      if (row.boundary) continue;
       add(
         {
           symbol: row.arrow ? "arrow" : "line",
@@ -159,10 +160,11 @@ function samples(m: MapObject, unit: number) {
           ...(row.arrow && {arrow: row.arrow, headSize: row.headSize ?? 8, headWidth: 0.68 * (row.headSize ?? 8)}),
           ...(row.track && {track: row.track, innerRatio: row.innerRatio, tieSpacing: row.tieSpacing}),
           stroke: row.stroke ?? ink,
-          ...(row.dash && {dash: [...row.dash]}),
+          ...(row.dash?.length && {dash: [...row.dash]}),
         },
         "경로",
       );
+    }
   }
   // Include only a complete, unambiguous numeric series. Never copy arbitrary
   // labels from a map to a student-facing legend.

@@ -1,5 +1,9 @@
 import { useId, useMemo, useLayoutEffect, useRef } from 'react'
 import { paint } from '../map-preview'
+import { boundaryMarks } from '../../../src/maps/boundaries/lines'
+import { drawnInk } from '../../../src/maps/boundaries/drawn'
+import { worldLandPath } from '../../../src/maps/world-map'
+import { koreaLayout } from '../../../src/maps/korea-map'
 import { routeMarks } from '../../../src/maps/map-routes'
 import { trackWidth } from '../../../src/graphics/route-stroke'
 import { appendSites, captureSite, traceRoute, type RoutePoint } from '../../../src/maps/routes/draw'
@@ -138,6 +142,13 @@ export function RouteNodes({ m, s, u, moving }: Props & { moving?: MapTarget }) 
 }
 export function RouteInk({ m, s, u, ink, ghost }: Props & { ink: RoutePoint[]; ghost?: RoutePoint }) {
   const { sites, points, style } = s.pen
+  const clip = useId().replace(/:/g, '') + '-land'
+  const land = useMemo(() => {
+    if (style.boundary !== 'land' || !s.atlas.ready) return
+    if (m.type === 'worldMap') return worldLandPath(m)
+    const layout = koreaLayout(m)
+    return layout.coast || layout.paths.map((p) => p.d).join('')
+  }, [m, style.boundary, s.atlas.ready])
   const project = pinProjector(m)
   const path = ink.length ? traceRoute(ink, u) : ghost ? [ghost] : []
   const draft = sites.slice()
@@ -153,9 +164,17 @@ export function RouteInk({ m, s, u, ink, ghost }: Props & { ink: RoutePoint[]; g
   const layer = useRef<SVGGElement>(null)
   // Reuse the print compiler for the live railway ties, head sizes, dashes and inner stroke.
   useLayoutEffect(() => {
-    if (layer.current)
-      paint(layer.current, r ? routeMarks(temp, undefined, { ...r, stroke: r.stroke ?? '#0c8ce9' }) : [])
-  }, [temp, r])
+    if (!layer.current) return
+    const brush = r && { ...r, stroke: r.stroke ?? '#0c8ce9' }
+    paint(
+      layer.current,
+      !brush
+        ? []
+        : brush.boundary
+          ? boundaryMarks(g?.d ?? '', drawnInk(temp, brush))
+          : routeMarks(temp, undefined, brush),
+    )
+  }, [temp, r, g?.d])
   const preview = path.at(-1)
   const d = g?.d ?? (ink.length > 1 ? 'M' + ink.map((p) => p.x + ',' + p.y).join('L') : undefined)
   return (
@@ -173,8 +192,27 @@ export function RouteInk({ m, s, u, ink, ghost }: Props & { ink: RoutePoint[]; g
           />
         )
       })}
-      {d && <path d={d} fill="none" stroke="white" strokeWidth={width + 2.2 * u} />}
-      <g ref={layer} data-road-preview="" />
+      {land !== undefined && (
+        <defs>
+          <clipPath id={clip}>
+            <path d={land} />
+          </clipPath>
+        </defs>
+      )}
+      {d && style.boundary && (
+        <path
+          d={d}
+          fill="none"
+          stroke="#0d99ff"
+          strokeOpacity={0.55}
+          strokeDasharray={[3 * u, 4 * u].join(' ')}
+          strokeWidth={u}
+        />
+      )}
+      <g clipPath={land !== undefined ? 'url(#' + clip + ')' : undefined}>
+        {d && <path d={d} fill="none" stroke="white" strokeWidth={width + 2.2 * u} />}
+        <g ref={layer} data-road-preview="" />
+      </g>
       {d && !r && <path d={d} fill="none" stroke="#0c8ce9" strokeWidth={width} strokeLinejoin="round" />}
       {points.map((p, i) =>
         !visibleSite(m, sites[i], p) ? null : (

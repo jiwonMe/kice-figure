@@ -28,6 +28,94 @@ const pathEl = (page, i = 1) => btn(page, "노선 " + i + " 경로").locator(".p
 const node = (page, j) => btn(page.locator("svg.gizmo"), "노선 1 경유점 " + j);
 
 export default {
+  async drawnBoundary({page, wait, get, shot, drag}) {
+    const st = await begin(page, "세계 지도");
+    const field = (name) => st.getByLabel(name, {exact: true});
+    await page.keyboard.press("b");
+    await choose(st, "직접 경계 그리기");
+    await choose(st, "직접 경계 일점쇄선");
+    await field("바깥 테두리").check();
+    await field("직접 경계 굵기").fill("1.4");
+    await field("직접 경계 굵기").press("Enter");
+    const pos = await frame(st);
+    for (const q of [
+      [0.31, 0.39],
+      [0.37, 0.405],
+      [0.43, 0.37],
+      [0.5, 0.35],
+    ])
+      await page.mouse.click(...pos(...q));
+    await wait(220);
+    await st.locator("[data-road-preview] path").first().waitFor();
+    assert.ok(await st.locator("[data-road-preview]").evaluate((n) => n.parentElement.hasAttribute("clip-path")));
+    await shot("manual-frontier-ink");
+    await page.keyboard.press("Enter");
+    await site(st, 1).waitFor();
+    await wait(160);
+    assert.equal(await field("육지 안에서만").isChecked(), true);
+    const knob = st.locator('[data-knob="length"]');
+    const length = Number(await field("선 길이").inputValue());
+    await drag(knob, 16, 0);
+    await wait();
+    assert(Number(await field("선 길이").inputValue()) > length);
+    await page.keyboard.press("Control+z");
+    await wait(230);
+    assert.equal(Number(await field("선 길이").inputValue()), length);
+    await shot("manual-frontier-edit");
+    await field("육지 안에서만").uncheck();
+    await choose(st, "같은 모양으로 경계 더 그리기");
+    for (const q of [
+      [0.38, 0.49],
+      [0.48, 0.52],
+      [0.58, 0.54],
+    ])
+      await page.mouse.click(...pos(...q));
+    await choose(st, "경계선 완료");
+    await wait();
+    await page.keyboard.press("Shift+r");
+    assert(await btn(st, "철도").first().isVisible());
+    await page.keyboard.press("Escape");
+    await apply(page);
+    const m = await get();
+    assert.equal(m.routes.length, 2);
+    assert(
+      m.routes.every(
+        (q) => q.boundary === "free" && q.dash.length === 4 && q.casing.width > 0 && q.strokeWidth === 1.4,
+      ),
+    );
+    assert(m.pins.every((p) => p.routeAnchor && p.symbol === "none"));
+    const path = btn(page, "경계선 1 경로").locator(".part-hit");
+    await page.mouse.click(...(await pathPoint(path, 0.46)));
+    await wait();
+    const grip = btn(page, "경계선 1 굵기").locator(".handle-target").first();
+    await drag(grip, 4, -16);
+    assert.notEqual((await get()).routes[0].strokeWidth, m.routes[0].strokeWidth);
+    assert.deepEqual((await get()).routes[1], m.routes[1]);
+    await choose(page, "지도에서 경계 편집");
+    await field("육지 안에서만").check();
+    await apply(page, "적용");
+    assert.equal((await get()).routes[0].boundary, "land");
+    assert.equal((await get()).routes[1].boundary, "free");
+  },
+  async boundaryShortcut({page, wait, get, shot}) {
+    const st = await begin(page);
+    await page.keyboard.press("Shift+b");
+    const pos = await frame(st);
+    for (const q of road) await page.mouse.click(...pos(...q));
+    await choose(st, "경계선 완료");
+    await wait(230);
+    await choose(st, "노선");
+    await choose(st, "철도");
+    await choose(st, "직접 경계");
+    await choose(st, "직접 경계 이중선");
+    await shot("manual-frontier-korea");
+    await apply(page);
+    const line = (await get()).routes[0];
+    assert.equal(line.boundary, "land");
+    assert.equal(line.track, undefined);
+    assert.equal(line.via.length, 3);
+    assert.ok(line.casing.width > 0);
+  },
   async roadTwo({page, wait, get}) {
     const st = await begin(page, "세계 지도");
     await choose(st, "경로 그리기");

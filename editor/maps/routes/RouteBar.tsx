@@ -47,16 +47,35 @@ export function RouteBar({ s }: { s: Studio }) {
   const drawing = tool === 'track'
   const style = drawing ? pen.style : road.row!
   const patch = drawing ? pen.patch : road.patch
+  const noun = style.boundary ? '경계선' : '노선'
   return (
-    <div className="ms-road-bar" role="toolbar" aria-label={drawing ? '노선 그리기 도구' : '선택 노선 도구'}>
+    <div
+      className="ms-road-bar"
+      role="toolbar"
+      aria-label={drawing ? noun + ' 그리기 도구' : '선택 ' + noun + ' 도구'}
+    >
       <span className="ms-road-count">
         {drawing
           ? pen.sites.length + '점'
           : road.points.length
             ? road.points.length + '점 선택'
-            : '노선 ' + (road.index + 1)}
+            : noun + ' ' + (road.index + 1)}
       </span>
-      <TrackChoice style={style} change={patch} />
+      {style.boundary ? (
+        <button
+          className="mb-pen-dash"
+          aria-label="경계선 파선"
+          aria-pressed={!!style.dash?.length}
+          title="실선과 파선 전환"
+          onClick={() => patch({ dash: style.dash?.length ? [] : [3, 3] })}
+        >
+          <svg viewBox="0 0 24 18">
+            <path d="M2 9H22" fill="none" stroke="currentColor" strokeWidth={1.75} strokeDasharray="5 3" />
+          </svg>
+        </button>
+      ) : (
+        <TrackChoice style={style} change={patch} />
+      )}
       <Measure name="굵기" value={trackWidth(style)} onChange={(strokeWidth, k) => patch({ strokeWidth }, k)} />
       <i />
       {drawing ? (
@@ -69,13 +88,13 @@ export function RouteBar({ s }: { s: Studio }) {
           >
             <Undo2 />
           </button>
-          <button title="그리기 취소 · Esc" aria-label="노선 그리기 취소" onClick={s.cancelPen}>
+          <button title="그리기 취소 · Esc" aria-label={noun + ' 그리기 취소'} onClick={s.cancelPen}>
             <X />
           </button>
           <button
             className="ms-pen-done"
-            title="노선 완료 · Enter"
-            aria-label="노선 완료"
+            title={noun + ' 완료 · Enter'}
+            aria-label={noun + ' 완료'}
             onClick={() => pen.complete()}
             disabled={pen.sites.length < 2}
           >
@@ -100,10 +119,10 @@ export function RouteBar({ s }: { s: Studio }) {
               <GitFork />
             </button>
           )}
-          <button aria-label="노선 방향 바꾸기" title="노선 방향 바꾸기" onClick={road.reverse}>
+          <button aria-label={noun + ' 방향 바꾸기'} title={noun + ' 방향 바꾸기'} onClick={road.reverse}>
             <ArrowLeftRight />
           </button>
-          <button aria-label="노선 선택 해제" title="노선 선택 해제" onClick={() => s.select([])}>
+          <button aria-label={noun + ' 선택 해제'} title={noun + ' 선택 해제'} onClick={() => s.select([])}>
             <X />
           </button>
         </>
@@ -123,6 +142,7 @@ export function RouteContext({
 }) {
   const { road, pen } = s
   const drawing = s.tool === 'track'
+  const noun = (drawing ? pen.style : road.row)?.boundary ? '경계선' : '노선'
   function item(Icon: LucideIcon, title: string, fn: () => void, key?: string, disabled = false) {
     return (
       <ContextMenu.Item onSelect={fn} disabled={disabled}>
@@ -142,10 +162,10 @@ export function RouteContext({
           restore()
         }}
       >
-        <ContextMenu.Label>{drawing ? '노선 그리기' : '노선 ' + (road.index + 1)}</ContextMenu.Label>
+        <ContextMenu.Label>{drawing ? noun + ' 그리기' : noun + ' ' + (road.index + 1)}</ContextMenu.Label>
         {drawing ? (
           <>
-            {item(Check, '노선 완료', () => pen.complete(), 'Enter', pen.sites.length < 2)}
+            {item(Check, noun + ' 완료', () => pen.complete(), 'Enter', pen.sites.length < 2)}
             {item(Undo2, '직전 점 지우기', () => pen.step(), '⌫', !pen.sites.length)}
             {item(X, '그리기 취소', s.cancelPen, 'Esc')}
           </>
@@ -166,7 +186,10 @@ export function RouteContext({
             )}
             {road.row?.via?.length ? item(Circle, '경유점 모두 선택', road.selectAll, '⌘A') : null}
             {item(ArrowLeftRight, '방향 바꾸기', road.reverse)}
-            {item(Trash2, '노선 전체 삭제', () => road.remove(true))}
+            {road.row?.boundary
+              ? item(Spline, '노선으로 바꾸기', () => road.boundary(false))
+              : item(Spline, '직접 경계로 바꾸기', () => road.boundary(true))}
+            {item(Trash2, noun + ' 전체 삭제', () => road.remove(true))}
           </>
         )}
       </ContextMenu.Content>

@@ -23,6 +23,7 @@ import { mapProjection, type MapRoute } from '../../src/maps/world-map'
 import { mapRound } from '../../src/maps/map-edit'
 import type { Studio } from './useMapStudio'
 import { Toggle, Swatch, Measure } from './MapInputs'
+import { BoundaryFields } from './boundaries/DrawBoundary'
 import { TrackChoice } from './routes/RouteBar'
 
 function endName(m: MapObject, i: number) {
@@ -148,7 +149,7 @@ export function RouteControls({ s, m }: { s: Studio; m: MapObject }) {
       </summary>
       <small>노선을 선택해 경유점을 고칩니다. 선을 더블클릭하면 점이 생깁니다.</small>
       {routes.map((r, i) => {
-        const title = '경로 ' + (i + 1)
+        const title = (r.boundary ? '경계선 ' : '경로 ') + (i + 1)
         const patch = (fields: Partial<MapRoute>, key?: string) =>
           s.change({ ...m, routes: routes.with(i, { ...r, ...fields }) }, s.ids, key && key + '-' + i)
         return (
@@ -175,16 +176,16 @@ export function RouteControls({ s, m }: { s: Studio; m: MapObject }) {
             </div>
             <button
               className="ms-field"
-              aria-label={'노선 ' + (i + 1) + ' 편집'}
+              aria-label={(r.boundary ? '경계선 ' : '노선 ') + (i + 1) + ' 편집'}
               onClick={() => {
                 s.setTool('select')
                 s.road.focus(i)
               }}
             >
               <PenLine />
-              노선 편집 · 경유점 {r.via?.length ?? 0}개<ChevronRight />
+              {r.boundary ? '경계선' : '노선'} 편집 · 경유점 {r.via?.length ?? 0}개<ChevronRight />
             </button>
-            {!r.via?.length && <LineFields r={r} edit={r} title={title} patch={patch} m={m} />}
+            {!r.boundary && !r.via?.length && <LineFields r={r} edit={r} title={title} patch={patch} m={m} />}
           </div>
         )
       })}
@@ -204,12 +205,26 @@ export function RoutePanel({ s }: { s: Studio }) {
       <section ref={top} className="ms-section ms-road-editor">
         <h3>
           <PenLine />
-          노선 그리기 <small>{pen.sites.length}점</small>
+          {pen.style.boundary ? '경계선 그리기' : '노선 그리기'} <small>{pen.sites.length}점</small>
         </h3>
-        <div className="ms-route">
-          <LineFields m={m} title="새 노선" r={pen.style} patch={pen.patch} full />
+        <div className="ms-segments" role="group" aria-label="그리는 선의 용도">
+          <button aria-pressed={!pen.style.boundary} onClick={() => pen.chooseBrush(false)}>
+            노선
+          </button>
+          <button aria-pressed={!!pen.style.boundary} onClick={() => pen.chooseBrush(true)}>
+            직접 경계
+          </button>
         </div>
-        <p>지점을 차례로 누르거나 원본을 따라 한 획으로 그으세요. 기존 점에 가까이 가면 연결됩니다.</p>
+        {pen.style.boundary ? (
+          <BoundaryFields s={s} />
+        ) : (
+          <>
+            <div className="ms-route">
+              <LineFields m={m} title="새 노선" r={pen.style} patch={pen.patch} full />
+            </div>
+            <p>지점을 차례로 누르거나 원본을 따라 한 획으로 그으세요. 기존 점에 가까이 가면 연결됩니다.</p>
+          </>
+        )}
         <div className="ms-road-shortcuts">
           <span>방향을 45° 단위로</span>
           <kbd>Shift</kbd>
@@ -222,7 +237,7 @@ export function RoutePanel({ s }: { s: Studio }) {
         </div>
         <button className="ms-field" disabled={pen.sites.length < 2} onClick={() => pen.complete()}>
           <Check />
-          노선 끝내기
+          {pen.style.boundary ? '경계선 끝내기' : '노선 끝내기'}
         </button>
         <button className="ms-field" onClick={s.cancelPen}>
           <X />
@@ -242,7 +257,7 @@ export function RoutePanel({ s }: { s: Studio }) {
     <section ref={top} className="ms-section ms-road-editor">
       <h3>
         <Route />
-        노선 {index + 1}
+        {r.boundary ? '경계선' : '노선'} {index + 1}
         <button aria-label="노선 속성 닫기" onClick={() => s.select([])}>
           <X />
         </button>
@@ -252,12 +267,24 @@ export function RoutePanel({ s }: { s: Studio }) {
           <SearchSelect aria-label="편집할 노선" value={index} onValueChange={(next) => road.focus(Number(next))}>
             {m.routes!.map((r, i) => (
               <option key={i} value={i}>
-                노선 {i + 1} · {endName(m, r.from)} → {endName(m, r.to)}
+                {r.boundary ? '경계선' : '노선'} {i + 1} · {endName(m, r.from)} → {endName(m, r.to)}
               </option>
             ))}
           </SearchSelect>
         )}
-        <LineFields m={m} title={'경로 ' + (index + 1)} r={r} edit={r} patch={road.patch} full />
+        <div className="ms-segments" role="group" aria-label="선의 용도">
+          <button aria-pressed={!r.boundary} onClick={() => road.boundary(false)}>
+            노선
+          </button>
+          <button aria-pressed={!!r.boundary} onClick={() => !r.boundary && road.boundary(true)}>
+            직접 경계
+          </button>
+        </div>
+        {r.boundary ? (
+          <BoundaryFields s={s} />
+        ) : (
+          <LineFields m={m} title={'경로 ' + (index + 1)} r={r} edit={r} patch={road.patch} full />
+        )}
         <button className="ms-field" onClick={road.reverse}>
           <ArrowLeftRight />
           방향 바꾸기
@@ -339,13 +366,13 @@ export function RoutePanel({ s }: { s: Studio }) {
           경유점 모두 선택
         </button>
       )}
-      <button className="ms-field" onClick={() => s.setTool('track')}>
+      <button className="ms-field" onClick={() => (r.boundary ? s.drawBoundary(r) : s.setTool('track'))}>
         <PenLine />
-        노선 더 그리기
+        {r.boundary ? '같은 모양으로 경계 더 그리기' : '노선 더 그리기'}
       </button>
       <button className="ms-field ms-road-delete" onClick={() => road.remove(true)}>
         <Trash2 />
-        노선 전체 삭제
+        {r.boundary ? '경계선 전체 삭제' : '노선 전체 삭제'}
       </button>
     </section>
   )

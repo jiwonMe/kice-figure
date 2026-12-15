@@ -25,7 +25,7 @@ export function routeHandles(m: MapObject, base: Path, z: number, ox = 0, oy = 0
     )
       continue
     const focus = routeKey(i)
-    const title = '노선 ' + (i + 1)
+    const title = (r.boundary ? '경계선 ' : '노선 ') + (i + 1)
     const showFor = [focus, ...(r.via ?? []).map((_, j) => routeKey(i, j + 1))]
     const list = g.sites.map((_, i) => i)
     const move =
@@ -82,7 +82,7 @@ export function routeHandles(m: MapObject, base: Path, z: number, ox = 0, oy = 0
       handles.push({
         ...at(a.at),
         cursor: Math.abs(a.dir.x) > 0.7 ? 'ew-resize' : 'ns-resize',
-        label: title + ' ' + a.title.replace(/^노선 /, ''),
+        label: title + ' ' + a.title.replace(/^(?:경계선|노선) /, ''),
         handlesAlt: true,
         keepSelection: true,
         showFor,

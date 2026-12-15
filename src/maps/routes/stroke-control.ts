@@ -37,7 +37,7 @@ export function routeGauges(m: MapObject, r: MapRoute, unit: number, g = routePa
       value: +value.toFixed(2) + suffix,
     };
   }
-  const result = [grip("routeWidth", side, "노선 굵기", width)];
+  const result = [grip("routeWidth", side, r.boundary ? "경계선 굵기" : "노선 굵기", width)];
   if (r.track === "double") result.push(grip("trackGap", -side, "이중선 안쪽 폭", 100 * (r.innerRatio ?? 0.56), "%"));
   if (r.track === "rail") result.push(grip("trackGap", -side, "침목 간격", r.tieSpacing ?? width * 4.4));
   return result.filter((q) => inSheet(m, q.at));

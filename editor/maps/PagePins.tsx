@@ -134,7 +134,7 @@ function PinProperties({
         </>
       )}
       <div className="science-row">
-        <button onClick={() => maps.edit(m, base, update, undefined, indices)}>
+        <button onClick={() => maps.edit(m, base, update, undefined, { pins: indices })}>
           <MapPinned />
           지도에서 선택 지점 편집
         </button>

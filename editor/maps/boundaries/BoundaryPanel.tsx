@@ -1,6 +1,7 @@
 import { Check, ClipboardPaste, Copy, CornerUpLeft, Eye, EyeOff, Scan, Spline, Trash2, X } from 'lucide-react'
 import { SearchSelect } from '@/components/ui/search-select'
 import { edgeIds, inScope, pairId } from '../../../src/maps/boundaries/network'
+import { StartBoundary } from './DrawBoundary'
 import { worldInk } from '../../../src/maps/boundaries/lines'
 import type { WorldMapMark } from '../../../src/maps/world-types'
 import { Toggle } from '../MapInputs'
@@ -189,6 +190,7 @@ export function BoundaryPanel({ s, m }: Props) {
           완료
         </button>
       </h3>
+      <StartBoundary s={s} />
       <div className="ms-segments" role="group" aria-label="경계선 종류">
         {!b.solo && (
           <button aria-pressed={layer === 'borders'} onClick={() => b.select('borders')}>

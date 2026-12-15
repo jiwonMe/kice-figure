@@ -360,6 +360,8 @@ export function operationGuide(o: GuideOptions) {
       ". Each supplies a measured elevation grid, contour lines and calibrated scale without exam lettering. Keep the generated lines and grid. Use set.areas or set.stations for comparison symbols. Use base only to copy the whole exam layout.");
   }
   if (o.geography) add(o.geography.hint);
+  if (/옛\s*(?:영토|국경|경계)|역사\s*지도|직접\s*경계|시대.*경계|영토.*경계|국경.*그리|historical (?:border|map)/i.test(o.task))
+    add('For a historical frontier hide modern world borders with borders:false,fillOnly:true. Add two hidden endpoint pins {lon,lat,label:"",symbol:"none",routeAnchor:true} and a routes item {from:0,to:1,mode:"curve",via:[{lon,lat}],boundary:"land",strokeWidth:0.9,dash:[3,3]}. from/to are the actual zero-based pin indices. Use boundary:"free" for a marine boundary. No track or arrow. For closed territorial shading use zones with clip:"land". Preserve uncertain boundaries as schematic and avoid inventing missing names.');
   if (/수도(?!권)|도읍|도성|역사 지도|capital city/i.test(o.task))
     add('For a historical capital use a native map pin {lon,lat,label:"",symbol:"capital",radius:5}. Its white disc, thin outer ring and inner dot print over shading. coreRatio is a fraction (default 0.56). Repeat symbol:"capital" in symbolLegend entries with text:"수도". Do not disclose omitted location names.');
   if (/확대도|원형 확대|돋보기|확대 지도/.test(o.task))

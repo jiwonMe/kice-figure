@@ -87,6 +87,8 @@ function arrow(end: Point, control: Point, pin: MapPin, length: number, ink: str
 }
 
 export function routeMarks(m: MapObject, world: GeoProjection | undefined, r: MapRoute): Mark[] {
+  // Drawn frontiers are rendered together below the coastline and city labels.
+  if (r.boundary) return [];
   const g = routePath(m, r, world);
   if (!g) return [];
   const {d, rulers, anchors} = g;

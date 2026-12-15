@@ -11,7 +11,12 @@ const captions: Record<BoundaryHandle, string> = {
   phase: '시작 위치',
   casing: '테두리',
 }
-type Props = { s: Studio; at?: MapPoint; u: number }
+type Props = {
+  s: Studio
+  at?: MapPoint
+  u: number
+  controls?: Pick<Studio['border'], 'caption' | 'edges' | 'ink' | 'start' | 'move' | 'finish' | 'clear' | 'nudge'>
+}
 const clip = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 
 type Bounds = { left: number; top: number; right: number; bottom: number }
@@ -27,8 +32,8 @@ function dock({ left, top, right, bottom }: Bounds, x: number, y: number, w: num
   return { x: horizontal, y: y > (top + bottom) / 2 ? top + 7 : bottom - 73 }
 }
 
-export function LineGizmo({ s, at, u }: Props) {
-  const tool = s.border
+export function LineGizmo({ s, at, u, controls }: Props) {
+  const tool = controls ?? s.border
   const ink = tool.ink!
   const p = useRef<Motion | undefined>(undefined)
   const [help, show] = useState<BoundaryHandle>()

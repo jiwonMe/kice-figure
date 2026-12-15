@@ -265,7 +265,7 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
           index:area.zone,vertexCount:area.row.vertices.length,mode:area.row.mode??'curve',clip:area.row.clip??'land',
           pattern:area.row.pattern?.kind,vertex:area.point==null?undefined:area.row.vertices[area.point],
         }}:{}),
-        ...(road?{route:{from:road.r.from,to:road.r.to,viaCount:road.r.via?.length??0,track:road.r.track??'단선',site:road.site!=null?road.r.via?.[road.site-1]:undefined}}:{}),
+        ...(road?{route:{from:road.r.from,to:road.r.to,viaCount:road.r.via?.length??0,boundary:road.r.boundary,track:road.r.track??'단선',site:road.site!=null?road.r.via?.[road.site-1]:undefined}}:{}),
         ...(m.type==='terrainProfile'?{profile:profileSelection(m as TerrainProfileMark,q.focus)}:{}),
         ...(grid?.kind==='cell'?{cell:{
           panel:grid.i,row:grid.r,column:grid.c,

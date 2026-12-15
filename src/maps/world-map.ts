@@ -9,6 +9,7 @@ import {divisionPaths, divisionView, divisionLayer, divisionAttribution} from ".
 import {geoArea, geoBounds, geoPath, geoCentroid} from "d3-geo";
 import {countryIds, visibleCountries, scopedBackground} from "./world-scope.js";
 import {scopedBorders} from "./world-borders.js";
+import {drawnBoundaries, hasDrawnBoundary} from "./boundaries/drawn.js";
 import {zoneMarks} from "./zones/paint.js";
 import {routeMarks} from "./map-routes.js";
 import {pinLegendMarks} from "./pin-legend.js";
@@ -161,22 +162,11 @@ export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
   return all;
 }
 const val = <const T>(value: T) => ({value});
-export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested = false): GroupMark {
-  validatePinScale(m);
-  const plane = coordinateGrid(m);
-  if (plane) return coordinateSheet(m, plane);
-  if (m.enlargements?.length) {
-    const base = worldMap(overviewMap(m), previewAtlas, true);
-    base.marks!.push(...enlargementMarks(m, (view) => worldMap(view, previewAtlas)));
-    return base;
-  }
-  // The coarse atlas omits small areas and differs in how it assigns IDs.
-  if (m.joins?.length) previewAtlas = undefined;
+function worldBackground(m: WorldMapMark, previewAtlas?: WorldTopology) {
   const source = joinedAtlas(previewAtlas ?? topology, m.joins);
   const projection = mapProjection(m);
   const path = previewAtlas ? geoPath(projection).digits(2) : mapPath(projection, m.detail, m.islandMinArea);
   const geo = geography(source);
-  const {width, height, equator} = m;
   const overrides = overrideIndex(m, countryIds);
   const separate = !!(overrides.size || m.borderOverridesOnly);
   const key =
@@ -209,6 +199,28 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
       paths.set(key, cached);
     }
   }
+  return {source, projection, path, geo, overrides, separate, key, cached, allow};
+}
+
+/** The drawing preview and exported map must clip to the same coast. */
+export function worldLandPath(m: WorldMapMark) {
+  if (coordinateGrid(m)) return;
+  if (m.divisions?.isolate && m.divisions.country !== "world") return divisionView(m, viewKey(m)).land;
+  return worldBackground(m).cached.land;
+}
+export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested = false): GroupMark {
+  validatePinScale(m);
+  const plane = coordinateGrid(m);
+  if (plane) return coordinateSheet(m, plane);
+  if (m.enlargements?.length) {
+    const base = worldMap(overviewMap(m), previewAtlas, true);
+    base.marks!.push(...enlargementMarks(m, (view) => worldMap(view, previewAtlas)));
+    return base;
+  }
+  // The coarse atlas omits small areas and differs in how it assigns IDs.
+  if (m.joins?.length) previewAtlas = undefined;
+  const {width, height, equator} = m;
+  const {source, projection, path, geo, overrides, separate, key, cached, allow} = worldBackground(m, previewAtlas);
   const ink = m.stroke ?? "#111111",
     weight = m.strokeWidth ?? 0.65,
     size = m.fontSize ?? 24;
@@ -230,9 +242,9 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
     pin.area?.underlay ? pinMarks(pin, x, y, size, ink, "area") : [],
   );
   const isolate = !!m.divisions?.isolate && m.divisions.country !== "world";
-  if (m.zones?.length) {
+  if (m.zones?.length || hasDrawnBoundary(m)) {
     const land = isolate ? divisionView(m, viewKey(m)).land : cached.land;
-    underlays.unshift(...zoneMarks(m, land, projection));
+    underlays.unshift(...zoneMarks(m, land, projection), ...drawnBoundaries(m, land, projection));
   }
   function outline(d: string, fill: string, fillOnly = false) {
     if (!d) return;

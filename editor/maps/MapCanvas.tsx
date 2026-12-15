@@ -8,6 +8,8 @@ import { prepareZone, selectZoneBox, zonePart } from './zones/gesture'
 import type { ZoneSelection } from '../../src/maps/zones/edit'
 import type { Snap } from '../../src/graphics/snap/pick'
 import { RouteContext, RouteBar } from './routes/RouteBar'
+import { LineGizmo } from './boundaries/LineGizmo'
+import { useDrawnGrip } from './boundaries/useDrawnGrip'
 import { RouteInk, RouteNodes, RoutePaths } from './routes/RouteOverlay'
 import { prepareRoute, clickRoute, routePart, selectSitesInBox } from './routes/gesture'
 import { gap, type RoutePoint } from '../../src/maps/routes/draw'
@@ -126,7 +128,8 @@ export function MapCanvas({ s }: { s: Studio }) {
     [m, tool, s.pen.sites, s.pen.wash],
   )
   const lining = tool === 'border' && mode === 'edit' && m.type === 'worldMap'
-  const view = preview ?? (lining ? s.border.preview : undefined) ?? draft
+  const frontier = useDrawnGrip(s)
+  const view = preview ?? frontier?.preview ?? (lining ? s.border.preview : undefined) ?? draft
   const fast = s.zooming || !!(preview && (g?.target.part === 'pan' || g?.target.part.startsWith('detail')))
   const multiple = (e: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean }) => modifier(e) || s.additive
   const editingHub = s.editId.startsWith('hub:')
@@ -580,6 +583,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                 style={{
                   overflow:
                     lining ||
+                    !!frontier ||
                     m.type === 'koreaMap' ||
                     m.enlargements?.length ||
                     coordinateGrid(m) ||
@@ -794,6 +798,9 @@ export function MapCanvas({ s }: { s: Studio }) {
                     }
                     zone={tool === 'zone' || !!g?.zone}
                   />
+                )}
+                {!print && !fast && !preview && frontier && (
+                  <LineGizmo s={s} u={1 / zf} controls={frontier.controls} />
                 )}
                 {preview && g && windTarget(g.target.part) && s.byId.has(g.target.id) && (
                   <WindFeedback

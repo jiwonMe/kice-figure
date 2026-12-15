@@ -42,7 +42,7 @@ type Props = {
   page: { width: number; height: number }
   creating?: boolean
   initialTool?: 'track' | 'zone' | 'paint'
-  initialPins?: number[]
+  initialFocus?: import('./MapProvider').MapFocus
   apply: (map: MapMark | FigureGroupMark) => void
   close: () => void
 }
@@ -61,8 +61,8 @@ const shortcuts: Record<string, Tool> = {
   r: 'route',
   z: 'detail',
 }
-export default function MapStudio({ initial, initialTool, initialPins, creating, page, apply, close }: Props) {
-  const s = useMapStudio(initial, page, initialTool, initialPins)
+export default function MapStudio({ initial, initialTool, initialFocus, creating, page, apply, close }: Props) {
+  const s = useMapStudio(initial, page, initialTool, initialFocus)
   const { m } = s
   const map = m.type === 'koreaMap' ? 'korea' : 'world'
   const [confirm, ask] = useState(false)
@@ -156,7 +156,8 @@ export default function MapStudio({ initial, initialTool, initialPins, creating,
     } else if (mod || e.altKey) return
     else if (k === ' ' && !(e.target instanceof HTMLButtonElement)) s.hold(true)
     else if (s.tool === 'paint' && s.mode === 'edit' && !e.shiftKey && s.paint.shortcut(k)) {
-    } else if (k === 'b' && s.m.type === 'worldMap' && !coordinateGrid(s.m)) {
+    } else if (k === 'b' && e.shiftKey) s.drawBoundary()
+    else if (k === 'b' && s.m.type === 'worldMap' && !coordinateGrid(s.m)) {
       if (border) s.setTool('select')
       else s.border.open()
     } else if (k === 'o' && e.shiftKey) s.setTool('zone')
@@ -209,7 +210,7 @@ export default function MapStudio({ initial, initialTool, initialPins, creating,
       : s.mode === 'proof'
         ? '파란 지명과 기호를 대조하세요. 지명 표시는 저장되지 않습니다.'
         : tools === 'border'
-          ? '국경선 클릭 · Shift 또는 Ctrl/⌘로 여러 선 선택 · Delete 숨기기 · Esc 완료'
+          ? '국경선 클릭 · Shift 또는 Ctrl/⌘로 여러 선 선택 · Shift B 직접 그리기 · Delete 숨기기 · Esc 완료'
         : tools === 'paint'
           ? '드래그로 연속 칠하기 · Shift로 지우기 · F 색 추출 · 숫자 키로 분류 선택 · Esc 완료'
           : tools === 'detail'

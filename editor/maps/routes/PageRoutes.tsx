@@ -5,6 +5,7 @@ import type { SelectionTools } from '../../canvas/useSelection'
 import { Section, Numeric } from '../../properties/PropertyControls'
 import { SelectControl } from '../../properties/DialFields'
 import type { Path, Update } from '../../model'
+import { asDrawnBoundary } from '../../../src/maps/boundaries/drawn'
 import { changeTrack, trackWidth, type RouteStroke } from '../../../src/graphics/route-stroke'
 import { editRoutePart, routePartOf, routeKey } from '../../../src/maps/routes/parts'
 import { setRoute } from '../../../src/maps/routes/edit'
@@ -84,7 +85,7 @@ export function PageRoutes({ m, base, focusPart, selectPart, update }: Props) {
         value={key}
         options={m.routes.map((q, i) => ({
           value: routeKey(i),
-          label: '노선 ' + (i + 1) + ' · 경유점 ' + (q.via?.length ?? 0) + '개',
+          label: (q.boundary ? '경계선 ' : '노선 ') + (i + 1) + ' · 경유점 ' + (q.via?.length ?? 0) + '개',
         }))}
         onChange={(v) => selectPart(v)}
       />
@@ -135,15 +136,34 @@ export function PageRoutes({ m, base, focusPart, selectPart, update }: Props) {
         )
       )}
       <SelectControl
-        label="노선 종류"
-        value={r.track ?? 'single'}
+        label="선의 용도"
+        value={r.boundary ?? 'route'}
         options={[
-          { value: 'single', label: '단선' },
-          { value: 'double', label: '이중선' },
-          { value: 'rail', label: '철도' },
+          { value: 'route', label: '노선' },
+          { value: 'land', label: '경계선 · 육지 안에서만' },
+          { value: 'free', label: '경계선 · 바다 포함' },
         ]}
-        onChange={(v) => patch(changeTrack(r, v === 'single' ? undefined : (v as RouteStroke['track'])))}
+        onChange={(v) =>
+          update([
+            [
+              base,
+              setRoute(m, index, asDrawnBoundary(r, v === 'route' ? undefined : v === 'land' ? 'land' : 'free')),
+            ],
+          ])
+        }
       />
+      {!r.boundary && (
+        <SelectControl
+          label="노선 종류"
+          value={r.track ?? 'single'}
+          options={[
+            { value: 'single', label: '단선' },
+            { value: 'double', label: '이중선' },
+            { value: 'rail', label: '철도' },
+          ]}
+          onChange={(v) => patch(changeTrack(r, v === 'single' ? undefined : (v as RouteStroke['track'])))}
+        />
+      )}
       <SelectControl
         label="선 연결"
         value={routeMode(m, r)}
@@ -155,7 +175,7 @@ export function PageRoutes({ m, base, focusPart, selectPart, update }: Props) {
         onChange={(v) => patch({ mode: v as MapRoute['mode'] })}
       />
       <Numeric
-        name="노선 굵기"
+        name={r.boundary ? '경계선 굵기' : '노선 굵기'}
         value={trackWidth(r)}
         bounds={[0.1, 120, 0.1]}
         change={(strokeWidth, k) => patch({ strokeWidth }, k)}
@@ -176,25 +196,40 @@ export function PageRoutes({ m, base, focusPart, selectPart, update }: Props) {
           change={(tieSpacing, k) => patch({ tieSpacing }, k)}
         />
       )}
-      <SelectControl
-        label="화살표"
-        value={r.arrow ?? 'none'}
-        options={[
-          { value: 'none', label: '없음' },
-          { value: 'end', label: '도착' },
-          { value: 'start', label: '출발' },
-          { value: 'both', label: '양쪽' },
-        ]}
-        onChange={(v) => patch({ arrow: v === 'none' ? undefined : (v as MapRoute['arrow']) })}
-      />
+      {r.boundary ? (
+        <Numeric
+          name="경계선 불투명도 (%)"
+          value={(r.opacity ?? 1) * 100}
+          bounds={[0, 100, 1]}
+          change={(v, k) => patch({ opacity: v / 100 }, k)}
+        />
+      ) : (
+        <SelectControl
+          label="화살표"
+          value={r.arrow ?? 'none'}
+          options={[
+            { value: 'none', label: '없음' },
+            { value: 'end', label: '도착' },
+            { value: 'start', label: '출발' },
+            { value: 'both', label: '양쪽' },
+          ]}
+          onChange={(v) => patch({ arrow: v === 'none' ? undefined : (v as MapRoute['arrow']) })}
+        />
+      )}
       <div className="science-row">
         <button onClick={() => action('reverse')}>
           <ArrowLeftRight />
           방향 바꾸기
         </button>
-        <button onClick={() => maps.edit(m, base, update, 'track')}>
+        <button
+          onClick={() =>
+            r.boundary
+              ? maps.edit(m, base, update, undefined, { route: index })
+              : maps.edit(m, base, update, 'track')
+          }
+        >
           <PencilLine />
-          노선 더 그리기
+          {r.boundary ? '지도에서 경계 편집' : '노선 더 그리기'}
         </button>
       </div>
     </Section>

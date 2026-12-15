@@ -1316,6 +1316,11 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
   if(handles.some(h=>h.visual?.kind==='kitGrip'||h.visual?.kind==='gridGrip')){
     const cell=(i:number)=>{const v=handles[i].visual;return (v?.kind==='kitGrip'||v?.kind==='gridGrip')&&v.part==='cell'?0:1}
     order.sort((a,b)=>cell(a)-cell(b))
+  } else if (focusPart && handles.some(h=>h.visual?.kind==='mapGrip'&&h.showFor)) {
+    // Selected line controls must win against hit paths from later map layers.
+    // Keep their stable indices for snapping and drag previews.
+    const rank=handles.map(h=>h.visual?.kind==='mapGrip'&&h.showFor ? h.keepSelection?2:1 : 0)
+    order.sort((a,b)=>rank[a]-rank[b])
   }
   return <>{order.map(i=>{
     const handle=handles[i]

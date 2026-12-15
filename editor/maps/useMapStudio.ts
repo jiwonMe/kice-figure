@@ -5,6 +5,7 @@ import { editRegionStyle } from '../../src/maps/categories/edit'
 import { usePointSnapping } from '../canvas/snapping/PointSnapSwitch'
 import { sectionSelection } from '../../src/maps/sections/layout'
 import { useMapPen } from './routes/useMapPen'
+import type { MapRoute } from '../../src/maps/world-types'
 import type { ZoneSelection, ZoneStyle } from '../../src/maps/zones/edit'
 import { mapMagnets } from '../../src/maps/point-snap'
 import { encloseSelection } from '../../src/maps/zones/enclose'
@@ -88,7 +89,7 @@ export function useMapStudio(
   initial: MapMark,
   page: { width: number; height: number },
   initialTool: Tool = 'select',
-  initialPins: number[] = [],
+  initialFocus: import('./MapProvider').MapFocus = {},
 ) {
   const seen = useRef(new Set<string>())
   const map = initial.type === 'koreaMap' ? 'korea' : 'world'
@@ -97,7 +98,15 @@ export function useMapStudio(
     seen.current.add(feature)
     metric('Map Feature', { feature, map })
   }
-  const [stack, history] = useState<Timeline>(() => ({ back: [], now: { map: initial, ids: initialPins.map(i => 'pin:' + i) }, next: [] }))
+  const [stack, history] = useState<Timeline>(() => ({
+    back: [],
+    now: {
+      map: initial,
+      ids: (initialFocus.pins ?? []).map((i) => 'pin:' + i),
+      road: initialFocus.route == null ? undefined : { route: initialFocus.route, points: [] },
+    },
+    next: [],
+  }))
   const { map: m, ids } = stack.now
   const districts = stack.now.districts ?? []
   function selectDistricts(next: string[]) {
@@ -173,7 +182,9 @@ export function useMapStudio(
         const name =
           paths.length > 1
             ? '분기점 ' + (i + 1)
-            : '노선 ' + paths[0] + (m.routes![paths[0] - 1].from === i ? ' 출발점' : ' 도착점')
+            : m.routes![paths[0] - 1].boundary
+              ? '경계선 ' + paths[0] + (m.routes![paths[0] - 1].from === i ? ' 시작점' : ' 끝점')
+              : '노선 ' + paths[0] + (m.routes![paths[0] - 1].from === i ? ' 출발점' : ' 도착점')
         return full ? name + ' · ' + pin.lon.toFixed(4) + '°, ' + pin.lat.toFixed(4) + '°' : name
       }
     }
@@ -197,7 +208,7 @@ export function useMapStudio(
   const road = routeActions({ m, selected: stack.now.road, change, select, notify })
   const drawing = tool === 'zone' || tool === 'track'
   const section =
-    !drawing && !regions.length && atlas.ready && (road.row || points.length === 2)
+    !drawing && !regions.length && atlas.ready && !road.row?.boundary && (road.row || points.length === 2)
       ? sectionSelection(m, points.map(pinIndex), road.index)
       : undefined
   const zone = zoneActions(
@@ -275,7 +286,10 @@ export function useMapStudio(
     from(undefined)
     notify('')
   }
-  function setTool(t: Tool, reuse?: ZoneStyle) {
+  function drawBoundary(reuse?: MapRoute) {
+    setTool('track', undefined, reuse ?? true)
+  }
+  function setTool(t: Tool, reuse?: ZoneStyle, boundary: boolean | MapRoute = false) {
     if (t === 'border' && (m.type !== 'worldMap' || coordinateGrid(m))) return
     if (tool === 'border' && t !== 'border' && cancelDrag.current) cancelDrag.current()
     if ((t === 'detail' || t === 'paint') && m.type === 'worldMap' && coordinateGrid(m)) return
@@ -283,12 +297,16 @@ export function useMapStudio(
       notify('확대도는 여덟 개까지 놓을 수 있습니다.')
       return
     }
-    if (drawing && tool === t) return
+    if (drawing && tool === t) {
+      if (t === 'track' && !!pen.style.boundary !== !!boundary) pen.chooseBrush(boundary)
+      return
+    }
     if (drawing && pen.sites.length >= pen.minimum && !pen.complete()) return
     if (t === 'zone') {
       pen.begin(undefined, reuse)
       select([])
     } else if (t === 'track') {
+      pen.chooseBrush(boundary)
       pen.begin(points.length === 1 ? pinIndex(points[0]) : undefined)
       select([])
     } else {
@@ -648,6 +666,7 @@ export function useMapStudio(
     highlight,
     tool,
     setTool,
+    drawBoundary,
     enlarge,
     enclose,
     canEnclose: !!ids.length && !drawing && atlas.ready && !zooming,

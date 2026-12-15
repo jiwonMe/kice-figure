@@ -1,3 +1,5 @@
+import { defaultBoundary } from '../../../src/maps/boundaries/drawn'
+import type { MapRoute } from '../../../src/maps/world-types'
 import { useState } from 'react'
 import { detailAt, fromDetail } from '../../../src/maps/world-enlargement'
 import type { mapMagnets } from '../../../src/maps/point-snap'
@@ -29,10 +31,20 @@ export function useMapPen(
   accept: (m: MapObject) => void,
 ) {
   const [history, record] = useState<History>(empty)
-  const [style, paint] = useState<RouteStyle>({
+  const [route, paint] = useState<RouteStyle>({
     mode: m.type === 'koreaMap' ? 'curve' : 'greatCircle',
     strokeWidth: 2,
   })
+  const [border, line] = useState<RouteStyle>(defaultBoundary)
+  const [drawingBorder, setDrawingBorder] = useState(false)
+  const style = drawingBorder ? border : route
+  function chooseBrush(next: boolean | MapRoute) {
+    setDrawingBorder(!!next)
+    if (typeof next === 'object') {
+      const { from, to, via, bend, ...brush } = next
+      line(brush)
+    }
+  }
   const [wash, area] = useState<ZoneStyle>({ fill: '#999999', mode: 'curve' })
   const { sites, undone } = history
   const minimum = zone ? 3 : 2
@@ -134,7 +146,8 @@ export function useMapPen(
   }
   return {
     style,
-    patch: (patch: RouteStyle) => paint({ ...style, ...patch }),
+    chooseBrush,
+    patch: (patch: RouteStyle) => (drawingBorder ? line : paint)((old) => ({ ...old, ...patch })),
     sites,
     points,
     step,

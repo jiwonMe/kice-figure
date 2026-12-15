@@ -1,3 +1,4 @@
+import { asDrawnBoundary } from '../../../src/maps/boundaries/drawn'
 import {
   branchRoute,
   insertSite,
@@ -113,6 +114,9 @@ export function routeActions({ m, selected, select, change, notify }: Props) {
     focus,
     at,
     patch,
+    boundary: (land: boolean) => {
+      if (row) update(asDrawnBoundary(row, land ? 'land' : undefined))
+    },
     reverse,
     toggleCorner,
     branch,

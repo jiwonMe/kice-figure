@@ -96755,8 +96755,57 @@
                   "type": "number",
                   "exclusiveMinimum": 0
                 },
-                "minItems": 1,
+                "minItems": 0,
                 "maxItems": 16
+              },
+              "dashOffset": {
+                "type": "number"
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "cap": {
+                "enum": [
+                  "butt",
+                  "round",
+                  "square"
+                ]
+              },
+              "join": {
+                "enum": [
+                  "round",
+                  "bevel",
+                  "miter"
+                ]
+              },
+              "casing": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "solid": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "stroke",
+                  "width"
+                ]
+              },
+              "boundary": {
+                "enum": [
+                  "land",
+                  "free"
+                ]
               },
               "mode": {
                 "enum": [
@@ -100375,8 +100424,57 @@
                   "type": "number",
                   "exclusiveMinimum": 0
                 },
-                "minItems": 1,
+                "minItems": 0,
                 "maxItems": 16
+              },
+              "dashOffset": {
+                "type": "number"
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "cap": {
+                "enum": [
+                  "butt",
+                  "round",
+                  "square"
+                ]
+              },
+              "join": {
+                "enum": [
+                  "round",
+                  "bevel",
+                  "miter"
+                ]
+              },
+              "casing": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "solid": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "stroke",
+                  "width"
+                ]
+              },
+              "boundary": {
+                "enum": [
+                  "land",
+                  "free"
+                ]
               },
               "mode": {
                 "enum": [

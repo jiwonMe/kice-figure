@@ -1,6 +1,7 @@
 import type {GeoProjection} from "d3-geo";
 import type {Mark} from "vega";
 import type {MapObject} from "../map-places.js";
+import {landLayer} from "../land-layer.js";
 import {MapPatterns} from "../map-patterns.js";
 import {zoneFill, zonePath, zoneWidth} from "./path.js";
 
@@ -9,19 +10,12 @@ const val = <const T>(value: T) => ({value});
 /** Preserve layer order. Adjacent regions on land share the same high
  * resolution clip. An empty land path means a view of open water. */
 export function zoneMarks(m: MapObject, land?: string, projection?: GeoProjection): Mark[] {
-  const marks: Mark[] = [];
-  let clipped: Mark[] | undefined;
+  const {marks, paint} = landLayer(land);
   for (const z of m.zones ?? []) {
-    const mask = z.clip !== "none" && land !== undefined;
-    if (mask && !land) continue;
     const d = zonePath(m, z, projection)?.d;
     if (!d) continue;
-    if (!mask) clipped = undefined;
-    else if (!clipped) {
-      clipped = [];
-      marks.push({type: "group", clip: {path: {signal: JSON.stringify(land)}}, marks: clipped});
-    }
-    const dest = clipped ?? marks;
+    const dest = paint(z.clip !== "none");
+    if (!dest) continue;
     const path = val(d);
     // Nested strokes create a smooth print-safe fade without a bitmap or
     // SVG filters. Compensate for the opacity of all wider layers below it.

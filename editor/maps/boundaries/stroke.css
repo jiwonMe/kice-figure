@@ -163,7 +163,7 @@
 .mb-surface .mb-hit {
   cursor: pointer;
 }
-.mb-surface .mb-glass {
+.mb-gizmo .mb-glass {
   filter: drop-shadow(0 3px 6px #0003);
 }
 .mb-gizmo {
@@ -203,4 +203,23 @@
   color: #a8a8ac;
   font-size: 11px;
   padding-inline: 4px;
+}
+.mb-draw {
+  display: grid;
+  gap: 6px;
+  margin: 3px 0 8px;
+}
+.mb-draw .ms-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-start;
+}
+.mb-draw kbd {
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font: inherit;
+}
+.ms-road-editor .mb-edit {
+  min-width: 0;
 }

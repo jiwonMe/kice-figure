@@ -81,7 +81,9 @@ export interface MapZone extends MapLineStyle {
   fill?: string;
   pattern?: import("../graphics/diagram-pattern.js").InkPattern;
 }
-export interface MapRoute extends MapLineStyle, RouteStroke {
+export interface MapRoute extends MapBoundaryStyle, RouteStroke {
+  /** A geographic frontier. Land mode clips the line and casing to the actual shoreline. */
+  boundary?: "land" | "free";
   /** A route's own vertices in degrees. The endpoints remain pins. */
   via?: RouteWaypoint[];
   from: number;

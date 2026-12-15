@@ -5,15 +5,22 @@ import type { MapMark } from './map-preview'
 import type { Path, Update } from '../model'
 
 const Studio = lazy(() => import('./MapStudio'))
+export type MapFocus = { pins?: number[]; route?: number }
 type Session = {
   initial: MapMark
   apply: (map: MapMark | FigureGroupMark) => void
   creating?: boolean
   initialTool?: 'track' | 'zone' | 'paint'
-  initialPins?: number[]
+  initialFocus?: MapFocus
 }
 type MapActions = {
-  edit: (map: MapMark, path: Path, update: Update, initialTool?: 'track' | 'zone' | 'paint', initialPins?: number[]) => void
+  edit: (
+    map: MapMark,
+    path: Path,
+    update: Update,
+    initialTool?: 'track' | 'zone' | 'paint',
+    initialFocus?: MapFocus,
+  ) => void
   legend: (map: MapMark) => void
   start: (kind: MapMark['type'], initialTool?: 'track' | 'zone' | 'paint') => void
 }
@@ -37,8 +44,8 @@ export function MapProvider({
     <MapContext.Provider
       value={{
         legend,
-        edit: (initial, path, update, initialTool, initialPins) =>
-          set({ initial, initialTool, initialPins, apply: (map) => update([[path, map]]) }),
+        edit: (initial, path, update, initialTool, initialFocus) =>
+          set({ initial, initialTool, initialFocus, apply: (map) => update([[path, map]]) }),
         start: (kind, initialTool) => {
           const initial = create(kind)
           if (initial)

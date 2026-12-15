@@ -11,6 +11,7 @@ import {pinLegendMarks} from "./pin-legend.js";
 import {scaledPin, validatePinScale} from "./pin-scale.js";
 import {pinMarks} from "./map-symbols.js";
 import {routeMarks} from "./map-routes.js";
+import {drawnBoundaries, hasDrawnBoundary} from "./boundaries/drawn.js";
 import {zoneMarks} from "./zones/paint.js";
 import type {MapPin, MapRoute, MapZone} from "./world-types.js";
 import {MapCards} from "./map-cards.js";
@@ -136,6 +137,10 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
   marks.push(...patterns.marks());
   const edges = m.zones?.length && !coast ? paths.map((p) => p.d).join("") : "";
   if (m.zones?.length) marks.push(...zoneMarks(m, coast || edges));
+  if (hasDrawnBoundary(m)) {
+    const mask = coast || edges || paths.map((p) => p.d).join("");
+    marks.push(...drawnBoundaries(m, mask));
+  }
   for (const {pin, x, y} of pins) if (pin.area?.underlay) marks.push(...pinMarks(pin, x, y, size, ink, "area"));
   const thin = {stroke: m.stroke ?? "#222222", strokeWidth: m.strokeWidth ?? 0.7, dash: undefined};
   for (const [path, style] of [

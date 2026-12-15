@@ -189,9 +189,9 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     }
   }
   for (const line of m.routes ?? []) {
-    line.strokeWidth = px(trackWidth(line));
+    line.strokeWidth ??= trackWidth(line);
+    scaleBoundary(line, px);
     if (line.tieSpacing != null) line.tieSpacing = px(line.tieSpacing);
-    if (line.dash) line.dash = line.dash.map(px);
     if (line.bend != null) line.bend = px(line.bend);
     if (line.headSize != null || line.arrow) line.headSize = px(line.headSize ?? 8);
   }
