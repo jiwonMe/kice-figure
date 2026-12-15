@@ -1,5 +1,6 @@
 import { useIllustrations, asPlate } from '../illustration/IllustrationProvider'
 import { ImageUp } from 'lucide-react'
+import { PlotLinkMenu } from '../charts/PlotLinks'
 import { SelectionSize } from './LayerResize'
 import { SectionMenu } from '../math/sections/SectionControls'
 import type { Solid } from '../../src/math/sections/types'
@@ -258,6 +259,7 @@ export function SelectionMenu({
                 )}
               </>
             )}
+            {t.plotLinks && <PlotLinkMenu links={t.plotLinks} nested />}
             {t.plotPoints && (
               <>
                 {t.enlargePoints && (

@@ -239,6 +239,13 @@ export function ProfileGrip({ shape: s, z }: { shape: ProfileShape; z: number })
       return (
         <g className={s.dense ? 'dense-sample' : undefined}>
           <circle r={s.dense ? 5 : 10} className="handle-target" />
+          {s.data?.linkX && s.data.linkY ? (
+            <circle r={7.5} className="part-line linked-knot" />
+          ) : s.data?.linkX ? (
+            <path d="M0,-11V-7M0,7V11" className="part-line linked-knot" />
+          ) : s.data?.linkY ? (
+            <path d="M-11,0H-7M7,0H11" className="part-line linked-knot" />
+          ) : null}
           {s.smooth ? (
             <NodeGrip r={4.25} />
           ) : (

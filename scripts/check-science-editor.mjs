@@ -43,6 +43,7 @@ import fields from "./editor-cases/fields.mjs";
 import optics from "./editor-cases/optics.mjs";
 import mechanics from "./editor-cases/mechanics.mjs";
 import chemistry from "./editor-cases/chemistry.mjs";
+import plotLinks from "./editor-cases/plot-links.mjs";
 import charts from "./editor-cases/charts.mjs";
 import searchSelect from "./editor-cases/search-select.mjs";
 import {selectChoice} from "./editor-cases/select.mjs";
@@ -86,6 +87,7 @@ const tests = {
   ...fromBlank,
   ...selection,
   ...charts,
+  ...plotLinks,
   ...structure,
   ...fields,
   ...optics,

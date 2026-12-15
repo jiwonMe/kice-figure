@@ -884,7 +884,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'contourPath':return label+(shape.group?' · '+shape.group+' 함께 이동':' · 끌어서 이동')
     case 'curveCenter':return label
     case 'curveAdd':return '점 추가 · 끌어서 새 점 이동'
-    case 'curveKnot':return shape.data?label+'   ('+formatSize(shape.data.x)+', '+formatSize(shape.data.y)+')':label+(focus?.startsWith('knots:')?' · 더블클릭으로 모서리와 곡선 전환':' · 끌어서 점 이동')
+    case 'curveKnot':return shape.data?label+'   ('+formatSize(shape.data.x)+', '+formatSize(shape.data.y)+')'+(shape.data.linkX&&shape.data.linkY?' · X와 Y 연결':shape.data.linkX?' · X값 연결':shape.data.linkY?' · Y값 연결':''):label+(focus?.startsWith('knots:')?' · 더블클릭으로 모서리와 곡선 전환':' · 끌어서 점 이동')
     case 'curveTangent':return label+' · Shift 15° 회전 · Alt 한쪽만 변경'
     case 'waveHeight':return shape.amplitude!==undefined?'진폭 '+formatSize(shape.amplitude):'진폭 '+formatSize(shape.height)+' · 파고 '+formatSize(shape.height*2)
     case 'wavePeriod':return shape.period!==undefined?'주기 '+formatSize(shape.period)+(shape.fraction&&shape.fraction<1?' · 1/'+Math.round(1/shape.fraction)+'주기 표시':''):'파장 '+formatSize(shape.length)

@@ -17,9 +17,10 @@ import {grid} from "../physics/electricity/field-schema.js";
 const point = object(position, ["x", "y"]);
 const zero = {...number, minimum: 0},
   dash = list(positive, 1);
-const tick = object({at: number, label: offsetLabel, length: zero, side: {enum: ["both", "positive", "negative"]}}, [
-  "at",
-]);
+const tick = object(
+  {at: number, link: id, label: offsetLabel, length: zero, side: {enum: ["both", "positive", "negative"]}},
+  ["at"],
+);
 const axisStyle = {
   min: number,
   max: number,
@@ -58,6 +59,8 @@ const knot = object(
   {
     ...position,
     ...pointStyle,
+    linkX: id,
+    linkY: id,
     in: point,
     out: point,
     smooth: flag,
@@ -179,7 +182,7 @@ export const signalPlot = object(
     yAxis: axis,
     aux: list(aux),
     series: list(series),
-    dataView: {const: "monthlyRain"},
+    dataView: {enum: ["monthlyRain", "reactionPath", "phaseBoundary"]},
     origin: offsetLabel,
     frame: flag,
     grid,

@@ -1,6 +1,8 @@
 import {resolveProfileWind} from "./profile.js";
 import type {TerrainProfileMark} from "../earth/profile/types.js";
 import {shiftSource} from "./seismic.js";
+import {syncPlotLinks} from "../charts/plot-links.js";
+import type {SignalPlotMark} from "../charts/signal-types.js";
 import {developSurveys} from "../earth/isoline/open.js";
 import {writeGridSlot} from "./grid-cell.js";
 import type {GridMapMark} from "../maps/grid/types.js";
@@ -203,6 +205,7 @@ function applyStep(
   change: StepChange,
   scope: EditScope,
   sheets: Set<RecordNode>,
+  charts: Map<RecordNode, SignalPlotMark>,
   stage: StageMath,
   create?: PresetFactory,
 ) {
@@ -227,6 +230,7 @@ function applyStep(
     }
     if (!cur || typeof cur !== "object" || !Object.hasOwn(cur, key)) throw Error("상위 항목이 없습니다. " + path);
     if (key === "grid" && cur.type === "isolineMap") sheets.add(cur);
+    if (cur.type === "signalPlot" && !charts.has(cur)) charts.set(cur, structuredClone(cur) as SignalPlotMark);
     cur = cur[key];
   }
   let key = parts.at(-1)!;
@@ -412,11 +416,12 @@ function* draft(
   }
   yield* flush();
   next.marks ??= [];
+  const charts = new Map<RecordNode, SignalPlotMark>();
   const fixed = protectedNotes(next);
   const sheets = new Set<RecordNode>();
   for (const [index, item] of changes.entries()) {
     try {
-      applyStep(next, item, scope, sheets, stage, create);
+      applyStep(next, item, scope, sheets, charts, stage, create);
       yield* flush();
     } catch (e) {
       const message = e instanceof Error ? e.message : "변경할 수 없습니다.";
@@ -436,7 +441,20 @@ function* draft(
     const field = assertFigureSchema({figureVersion: 1, marks: [mark]}).marks![0] as IsolineMapMark;
     Object.assign(mark, applyGrid(field, field.grid!).next);
   }
-  const out = developSurveys(validateDraft(next));
+  // Track the actual chart across layer insertions, removals and moves, including
+  // a preset added and then adjusted within this same proposal.
+  const checked = validateDraft(next);
+  function resolvePlots(marks: FigureSpec["marks"]) {
+    for (const m of marks ?? []) {
+      if (m.type === "group") resolvePlots(m.marks);
+      if (m.type !== "signalPlot") continue;
+      const before = charts.get(m);
+      const linked = syncPlotLinks(m, before);
+      if (linked !== m) Object.assign(m, linked);
+    }
+  }
+  resolvePlots(checked.marks);
+  const out = developSurveys(checked);
   const page = out.page;
   if (page && [page.width, page.height].some((x) => x <= 0 || x > 8192))
     throw Error("아트보드 한 변은 8192 이내로 지정하세요.");

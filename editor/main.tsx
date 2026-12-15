@@ -48,6 +48,7 @@ import {PropertySource, createPropertyStore} from './properties/property-store'
 import { Stage, type StageMemory } from './canvas/Stage'
 import { Inspector } from './Inspector'
 import { Layers } from './canvas/Layers'
+import { syncChartEdits } from '../src/charts/plot-links'
 import { developSurveys } from '../src/earth/isoline/open'
 import { assertFigureSchema } from '../src/validate'
 import './style.css'
@@ -209,7 +210,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     const token = ++version.current
     latestEdit.current = { token, key }
     try {
-      const prepared = developSurveys(doc)
+      const prepared = developSurveys(syncChartEdits(state.doc, doc))
       if (prepared !== doc) {
         doc = prepared
         placed = undefined

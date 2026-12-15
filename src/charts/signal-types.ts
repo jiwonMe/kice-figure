@@ -6,6 +6,8 @@ import type {ComboMarker} from "./combo-types.js";
 
 export interface SignalTick {
   at: number;
+  /** Share this tick with knots on this scale (linkX or linkY). */
+  link?: string;
   label?: OffsetLabel;
   length?: number;
   side?: "both" | "positive" | "negative";
@@ -60,6 +62,9 @@ export interface SignalProbe extends SignalPointStyle {
   at: number;
 }
 export interface SignalKnot extends CurveKnot, SignalPointStyle {
+  /** Equal data coordinates on the same scale. Link either axis or both. */
+  linkX?: string;
+  linkY?: string;
   /** The stroke resumes here after a discontinuity. */
   breakBefore?: boolean;
   breakDash?: number[];
@@ -167,9 +172,8 @@ export interface SignalPlotMark extends DiagramPoint {
   series: SignalTrace[];
   bands?: SignalBand[];
   insets?: SignalInset[];
-  /** Edit twelve monthly observations as rain increments and temperatures.
-   * Curve coordinates remain the single source of cumulative X and actual Y. */
-  dataView?: "monthlyRain";
+  /** Optional subject-specific controls. Curve knots remain the source of truth. */
+  dataView?: "monthlyRain" | "reactionPath" | "phaseBoundary";
   /** Measurement coordinates are local drawing units, as in a statePath. */
   guides?: DiagramGuide<DiagramPoint>[];
   fontSize?: number;

@@ -1,3 +1,4 @@
+import { PlotLinkMenu, type PlotLinks } from './PlotLinks'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useLayerOrigin } from '../canvas/useLayerOrigin'
 import { useState, useEffect, useRef, type PointerEvent } from 'react'
@@ -164,6 +165,7 @@ export function usePlotInk({
   z,
   enabled,
   selected,
+  links,
   enlarge,
   format,
   editPart,
@@ -175,6 +177,7 @@ export function usePlotInk({
   z: number
   enabled: boolean
   selected: ReturnType<typeof selectedPlotPoints>
+  links?: PlotLinks
   enlarge?: () => void
   format: (f: PointFormat) => void
   editPart: (part: string, m: SignalPlotMark) => void
@@ -365,6 +368,7 @@ export function usePlotInk({
   const formatting = (draft || selected) && (
     <div className="plot-ink-row plot-style">
       <b>{draft ? '점 설정' : selected?.count + '점 선택'}</b>
+      {!draft && links && <PlotLinkMenu links={links} />}
       {!draft && enlarge && (
         <button title="선택한 점을 새 창에 확대해 표시" aria-label="선택한 점 확대" onClick={enlarge}>
           <ScanSearch />
@@ -464,6 +468,7 @@ export function usePlotInk({
               <span>좌표 붙여넣기</span>
             </button>
           </div>
+          {!selected && links && <div className="plot-ink-row plot-style"><PlotLinkMenu links={links} /></div>}
           {formatting}
         </>
       ) : table !== undefined ? (

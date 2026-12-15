@@ -427,7 +427,7 @@ export function Stage({
   const editableMath = inkContext.enabled && !resizeDraft && table?.type === 'mathDiagram' && !table.locked && !space
   const mathOrigin = useLayerOrigin(editableMath ? (table as MathDiagramMark) : undefined, id, svg, z)
   const ruler = useNumberLine(inkContext)
-  const graph = usePlotInk({ ...inkContext, selected: t.plotPoints, format: t.formatPoints, enlarge: t.enlargePoints })
+  const graph = usePlotInk({ ...inkContext, selected: t.plotPoints, links: t.plotLinks, format: t.formatPoints, enlarge: t.enlargePoints })
   const incline = useInclineTool({ ...inkContext, focusPart })
   const columns = useColumnInk({ ...inkContext, focusPart, select })
   const motion = useTrajectory({ ...inkContext, focusPart })

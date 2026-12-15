@@ -22,10 +22,14 @@ import { stepSheet } from '../../src/charts/signal-steps'
 import { StepFields } from './StepFields'
 import { SignalTraceFields } from './SignalTraceFields'
 import { Spreadsheet } from './Spreadsheet'
+import { ChemistryFields } from './ChemistryFields'
+import { PlotLinkFields } from './PlotLinks'
 import { RainfallFields } from './RainfallFields'
 import { arrangePlotLabels } from '../../src/charts/plot-label-layout'
 
 export function signalName(m: SignalPlotMark) {
+  if (m.dataView === 'phaseBoundary') return '상평형도'
+  if (m.dataView === 'reactionPath') return '반응 경로와 엔탈피'
   if (m.dataView === 'monthlyRain') return '월별 누적 강수량과 기온'
   if (!m.series.length) return '좌표축'
   if (m.series.every((s) => s.kind === 'curve' && s.markersOnly))
@@ -90,6 +94,7 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
   const extras = (
     <>
       {m.dataView === 'monthlyRain' && <RainfallFields {...props} />}
+      {(m.dataView === 'phaseBoundary' || m.dataView === 'reactionPath') && <ChemistryFields {...props} />}
       {scatter && symmetricPlane(m) && (
         <div className="science-row">
           <button
@@ -525,6 +530,7 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
     <>
       <Section name={signalName(m)}>
         <Pick label="편집할 부분" options={options} value={key} change={(v) => selectPart(v)} />
+        <PlotLinkFields mark={m} focus={key} change={fields.change} />
         {extras}
       </Section>
       <Section name={title} key={key}>

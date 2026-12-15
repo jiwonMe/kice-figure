@@ -56631,6 +56631,10 @@
                   "at": {
                     "type": "number"
                   },
+                  "link": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
                   "label": {
                     "type": "object",
                     "additionalProperties": false,
@@ -56917,6 +56921,10 @@
                 "properties": {
                   "at": {
                     "type": "number"
+                  },
+                  "link": {
+                    "type": "string",
+                    "pattern": "\\S"
                   },
                   "label": {
                     "type": "object",
@@ -57206,6 +57214,10 @@
                   "properties": {
                     "at": {
                       "type": "number"
+                    },
+                    "link": {
+                      "type": "string",
+                      "pattern": "\\S"
                     },
                     "label": {
                       "type": "object",
@@ -58268,6 +58280,14 @@
                             }
                           }
                         },
+                        "linkX": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "linkY": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
                         "in": {
                           "type": "object",
                           "additionalProperties": false,
@@ -58836,6 +58856,14 @@
                               "type": "boolean"
                             }
                           }
+                        },
+                        "linkX": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "linkY": {
+                          "type": "string",
+                          "pattern": "\\S"
                         },
                         "in": {
                           "type": "object",
@@ -59424,7 +59452,11 @@
           "minItems": 0
         },
         "dataView": {
-          "const": "monthlyRain"
+          "enum": [
+            "monthlyRain",
+            "reactionPath",
+            "phaseBoundary"
+          ]
         },
         "origin": {
           "type": "object",

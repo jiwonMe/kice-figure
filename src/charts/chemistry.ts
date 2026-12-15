@@ -1,0 +1,151 @@
+import type {SignalPlotMark, SampleTrace, SignalKnot} from "./signal-types.js";
+
+function diagram(cx: number, cy: number, k: number, reaction: boolean): SignalPlotMark {
+  const axis = {max: 100, strokeWidth: k, headSize: 13 * k, tickLength: 0};
+  return {
+    type: "signalPlot",
+    name: reaction ? "반응 경로와 엔탈피" : "상평형도",
+    dataView: reaction ? "reactionPath" : "phaseBoundary",
+    x: cx - 143 * k,
+    y: cy + 95 * k,
+    fontSize: 21 * k,
+    strokeWidth: 2.25 * k,
+    xAxis: {...axis, unit: 3.44 * k, title: {text: reaction ? "반응의 진행" : "온도(℃)", dx: -53 * k, dy: 22 * k}},
+    yAxis: {
+      ...axis,
+      unit: 2.18 * k,
+      title: {text: reaction ? "엔탈피\n(kJ/mol)" : "압력\n(atm)", dx: -52 * k, dy: (reaction ? 0 : 18) * k},
+    },
+    series: [],
+  };
+}
+export function makeReactionPath(cx: number, cy: number, k = 1): SignalPlotMark {
+  const m = diagram(cx, cy, k, true);
+  const guide = {strokeWidth: 0.92 * k, dash: [4.5 * k, 3 * k]};
+  m.yAxis.ticks = [
+    {at: 82, link: "peak"},
+    {at: 46, link: "reactants"},
+    {at: 18, link: "products"},
+  ].map((p, i) => ({
+    ...p,
+    label: {text: "*" + ["a", "b", "c"][i] + "*", dx: -14 * k, dy: 0},
+  }));
+  m.series = [
+    {
+      id: "반응",
+      kind: "curve",
+      knots: [
+        {x: 0, y: 46, linkY: "reactants", label: {text: "A(*g*)", dx: 42 * k, dy: -15 * k}},
+        {x: 24, y: 46, linkY: "reactants", out: {x: 14, y: 0}},
+        {x: 48, y: 82, linkY: "peak", in: {x: -12, y: 0}, out: {x: 12, y: 0}, smooth: true, yGuide: guide},
+        {x: 72, y: 18, linkY: "products", in: {x: -14, y: 0}, yGuide: {...guide}},
+        {x: 96, y: 18, linkY: "products", label: {text: "B(*g*)", dx: -42 * k, dy: -15 * k}},
+      ],
+    },
+  ];
+  return m;
+}
+
+export function makePhaseBoundary(cx: number, cy: number, k = 1): SignalPlotMark {
+  const m = diagram(cx, cy, k, false);
+  const triple = {x: 39, y: 34, linkX: "triple", linkY: "triple"};
+  const guide = {strokeWidth: 0.92 * k, dash: [4.5 * k, 3 * k]};
+  m.xAxis.ticks = [{at: 39, link: "triple", label: {text: "*t*₁", dx: 0, dy: 17 * k}}];
+  m.yAxis.ticks = [{at: 34, link: "triple", label: {text: "*P*₁", dx: -23 * k, dy: 0}}];
+  m.series = [
+    {
+      id: "승화",
+      kind: "curve",
+      knots: [
+        {x: 0, y: 0, out: {x: 21, y: 6}},
+        {
+          ...triple,
+          in: {x: -8, y: -17},
+          dot: 3.7 * k,
+          xGuide: guide,
+          yGuide: {...guide},
+          label: {text: "고체", dx: -66 * k, dy: -29 * k},
+        },
+      ],
+    },
+    {id: "융해", kind: "curve", knots: [{...triple}, {x: 48, y: 94}]},
+    {
+      id: "기화",
+      kind: "curve",
+      knots: [
+        {...triple, out: {x: 25, y: 4}, label: {text: "기체", dx: 83 * k, dy: 27 * k}},
+        {x: 88, y: 94, in: {x: -7, y: -34}},
+      ],
+      labelAt: 0.57,
+      label: {text: "액체", dx: -29 * k, dy: -52 * k},
+    },
+  ];
+  return m;
+}
+
+export function chemistryAnchors(m: SignalPlotMark) {
+  const points = m.series.flatMap((s, i) =>
+    s.kind === "curve" && !s.xScale && !s.yScale
+      ? s.knots.map((point, j) => ({i, j, point, key: "knots:" + s.id + ":" + j}))
+      : [],
+  );
+  const byLevel = (link: string) => points.find((q) => q.point.linkY === link);
+  const triple = points.filter((q) => q.point.linkX === "triple" && q.point.linkY === "triple");
+  return {
+    triple: triple.length >= 2 ? (triple.find((q) => q.point.dot) ?? triple[0]) : undefined,
+    start: byLevel("reactants"),
+    end: byLevel("products"),
+    peak: byLevel("peak"),
+  };
+}
+
+/** Derive a lower pathway from the current energy levels, leaving hand-placed
+ * control points and axis annotations of the original pathway intact. */
+export function catalystPath(m: SignalPlotMark) {
+  if (m.dataView !== "reactionPath" || m.series.some((s) => s.id === "촉매")) return;
+  const {start, end, peak} = chemistryAnchors(m);
+  if (!start || !end || !peak || start.i !== end.i || peak.i !== start.i) return;
+  const source = m.series[start.i] as SampleTrace;
+  const left = source.knots.findLast((k) => k.linkY === "reactants");
+  const right = source.knots.find((k) => k.linkY === "products");
+  const top = peak.point;
+  const floor = Math.max(start.point.y, end.point.y);
+  if (!left || !right || top.y <= floor || top.x <= left.x || top.x >= right.x) return;
+  const next = structuredClone(m);
+  const knots = (next.series[start.i] as SampleTrace).knots;
+  const joint = (a: SignalKnot, x: string) => ({x: a.x, y: a.y, linkX: (a.linkX ??= x), linkY: a.linkY});
+  const a = joint(knots[source.knots.indexOf(left)], "reactionStart");
+  const b = joint(knots[source.knots.indexOf(right)], "reactionEnd");
+  const l = (top.x - a.x) * 0.45,
+    r = (b.x - top.x) * 0.45,
+    fs = m.fontSize ?? 26;
+  next.series.push({
+    id: "촉매",
+    kind: "curve",
+    dash: [fs * 0.37, fs * 0.18],
+    knots: [
+      {...a, out: {x: l, y: 0}},
+      {x: top.x, y: (floor + top.y) / 2, in: {x: -l, y: 0}, out: {x: r, y: 0}, smooth: true},
+      {...b, in: {x: -r, y: 0}},
+    ],
+  });
+  return next;
+}
+
+/** Reverse the sign of the fusion-line slope about the triple point. */
+export function flipFusion(m: SignalPlotMark) {
+  if (m.dataView !== "phaseBoundary") return;
+  const i = m.series.findIndex((s) => s.id === "융해");
+  const s = m.series[i];
+  if (s?.kind !== "curve" || s.xScale || s.knots.length !== 2) return;
+  const a = s.knots.find((k) => k.linkX === "triple" && k.linkY === "triple");
+  const other = s.knots.find((k) => k !== a);
+  if (!a || !other || other.linkX || a.x === other.x) return;
+  const next = structuredClone(m);
+  for (const k of (next.series[i] as SampleTrace).knots) {
+    if (k.linkX !== "triple") k.x = +(2 * a.x - k.x).toPrecision(12);
+    if (k.in) k.in.x *= -1;
+    if (k.out) k.out.x *= -1;
+  }
+  return next;
+}

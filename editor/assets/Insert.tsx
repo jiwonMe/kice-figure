@@ -190,6 +190,8 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   ],
   examCard: ['설명 카드', MessageSquareText, '번호 지시선 답란 빈칸 설명 상자 지도 자료 주석 텍스트 examCard'],
   symbolLegend: ['기호와 범례', ListTree, '점 십자 화살표 방향 표시 그래프 설명 symbolLegend'],
+  reactionPath: ['반응 경로와 엔탈피', ChartNoAxesCombined, '화학 흡열 발열 촉매 반응의 진행 반응물 생성물 그래프 활성화 에너지 reactionPath signalPlot'],
+  phaseBoundary: ['상평형도', ChartNoAxesCombined, '화학 상태 변화 물 삼중점 고체 액체 기체 온도 압력 융해선 증기 압력 곡선 승화선 그래프 phaseBoundary signalPlot'],
   rainPlot: ['월별 누적 강수량과 기온', ChartNoAxesCombined, '누적 강수량 누적 강우량 월평균 기온 1월 12월 기후 그래프 산점도 지점 확대도 rainPlot signalPlot'],
   deviationPlot: ['편차와 비율 산점도', ChartScatter, '강수 집중률 강수량 최한월 평균 기온 편차 기후 지점 퍼센트 가로축 교차 위치 생략 기호 deviation scatter'],
   quadrantPlot: ['사분면 산점도', ChartScatter, '음수 양수 차이 기온차 강수량 편차 중앙 원점 점 좌표평면 사분면 기후 그래프 quadrant scatter'],

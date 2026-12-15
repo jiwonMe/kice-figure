@@ -96,7 +96,7 @@ export type ProfileShape =
  | {kind:'contourPath';d:string;clip?:string;outer?:string;x:number;y:number;filled:boolean;group?:string}
  | {kind:'curveAdd';index:number}
  | {kind:'curveCenter'}
- | {kind:'curveKnot';dense?:boolean;data?:{x:number;y:number};smooth?:boolean;index:number}
+ | {kind:'curveKnot';dense?:boolean;data?:{x:number;y:number;linkX?:string;linkY?:string};smooth?:boolean;index:number}
  | {kind:'curveTangent';dx:number;dy:number;angle:number}
  | {kind:'signalProbe';x:number;y:number;span:number;radius:number;angle:number}
  | {kind:'curveTrace';motion?:'phase'|'vertical'|'move';dense?:boolean;d:string;x:number;y:number}

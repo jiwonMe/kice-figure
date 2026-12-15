@@ -1,3 +1,4 @@
+import {syncPlotLinks} from "./plot-links.js";
 import {printSignalPoint} from "./signal-values.js";
 import {signalAxes} from "./signal-scales.js";
 import {signalWindow} from "./signal-window.js";
@@ -11,6 +12,7 @@ import {waveGeometry} from "./signal-wave.js";
 export {maxCycles, waveGeometry} from "./signal-wave.js";
 
 export function signalLayout(m: SignalPlotMark) {
+  syncPlotLinks(m);
   const {xAxis: X, yAxis: Y, fontSize: fs = 26} = m;
   if (new Set(m.series.map((s) => s.id)).size !== m.series.length) throw Error("Duplicate signal ID");
   checkGrid(m.grid);

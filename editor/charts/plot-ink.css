@@ -1,3 +1,11 @@
+.diagram-grip .linked-knot {
+  fill: none;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.plot-ink-row.plot-style {
+  flex-wrap: wrap;
+}
 .diagram-grip .plot-inset-move {
   opacity: .5;
 }

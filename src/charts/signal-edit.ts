@@ -102,7 +102,19 @@ export function removeSignalPart(m: SignalPlotMark, key: string) {
 }
 export function splitTrace(s: SampleTrace, i: number, t = 0.5): SampleTrace {
   if (s.knots[i + 1]?.breakBefore) throw Error("Cannot split a discontinuity");
-  return {...s, knots: splitSegment(s.knots, i, t)};
+  const knots: SignalKnot[] = splitSegment(s.knots, i, t);
+  const a = knots[i],
+    b = knots[i + 2],
+    p = knots[i + 1];
+  if (a.linkX && a.linkX === b.linkX && !a.out?.x && !b.in?.x) {
+    p.linkX = a.linkX;
+    p.x = a.x;
+  }
+  if (a.linkY && a.linkY === b.linkY && !a.out?.y && !b.in?.y) {
+    p.linkY = a.linkY;
+    p.y = a.y;
+  }
+  return {...s, knots};
 }
 export function appendSample(s: SampleTrace): SampleTrace {
   const end = s.knots.at(-1)!,
@@ -315,6 +327,7 @@ export function bindScale(m: SignalPlotMark, s: SampleTrace, axis: "x" | "y", id
   const relative = (v: number) => num((v * a.unit) / b.unit);
   next.knots = s.knots.map((k) => {
     const q = {...k, [axis]: absolute(k[axis])};
+    if (s[key] !== id) delete q[axis === "x" ? "linkX" : "linkY"];
     if (k.in) q.in = {...k.in, [axis]: relative(k.in[axis])};
     if (k.out) q.out = {...k.out, [axis]: relative(k.out[axis])};
     const g = k[other];

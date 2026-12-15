@@ -26,6 +26,7 @@ import type { ContourDrawingMark } from '../../src/drawing/contour-types'
 import type { PenStart } from '../drawing/DrawingPins'
 import { scaleSelection } from '../../src/charts/number-line-edit'
 import type { NumberLineMark } from '../../src/charts/number-line-types'
+import { plotLinkSelection, type LinkAction } from '../../src/charts/plot-links'
 import { selectedPlotPoints, type PointFormat } from '../../src/charts/plot-points'
 import { addSignalInset } from '../../src/charts/signal-window-edit'
 import type { SignalPlotMark } from '../../src/charts/signal-types'
@@ -243,6 +244,13 @@ export function useSelection({
           parts.map((p) => p.focus),
         )
       : undefined
+  const selectionLinks = inside && mark.type === 'signalPlot'
+    ? plotLinkSelection(mark as SignalPlotMark, parts.map((p) => p.focus))
+    : undefined
+  const plotLinks = selectionLinks && {
+    ...selectionLinks,
+    apply: (a: LinkAction) => update([[markPath(state.id), selectionLinks.change(a)]]),
+  }
   const formatPoints = (format: PointFormat) => {
     if (plotPoints) update([[markPath(state.id), plotPoints.apply(format)]])
   }
@@ -733,6 +741,7 @@ export function useSelection({
     joinPaths,
     changePath,
     plotPoints,
+    plotLinks,
     enlargePoints,
     formatPoints,
     canReverse: linkIndex >= 0,

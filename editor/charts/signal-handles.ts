@@ -221,6 +221,11 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
     }
     if (v.label) labels.push(offsetGrip(v.label, center, fs, [...p, 'label'], focus, name + ' 표기'))
   }
+  // Reveal the other curves' anchors while joining points on a compact plot.
+  // Dense data plots still reveal only the active series.
+  const anchors = traces.flatMap(({ series: s }) =>
+    s.kind === 'curve' ? s.knots.map((_, j) => 'knots:' + s.id + ':' + j) : [],
+  )
   for (const [i, t] of traces.entries()) {
     const { series: s, knots, d, label } = t
     const focus = 'series:' + s.id,
@@ -327,7 +332,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
             d,
           },
         })
-      const visible = [...showFor, ...c.knots.map((v) => v.focus!)]
+      const visible = [...showFor, ...(anchors.length <= 32 ? anchors : c.knots.map((v) => v.focus!))]
       for (const [j, h] of c.knots.entries()) {
         const { knot: k, footX, footY, point } = t.points[j],
           id = h.focus!,
