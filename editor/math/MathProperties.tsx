@@ -84,7 +84,7 @@ export function MathField({
         <input
           ref={ref}
           aria-label={name}
-          title={hint}
+          data-ui-hint={hint} data-hint-overflow=""
           placeholder={hint}
           defaultValue={value}
           onBlur={(e) => {
@@ -246,10 +246,10 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
           ? id + ' · ' + (bound !== undefined ? '조건이 있는 점' : kindTitle(q))
           : ids.length + '개 선택'}
         <span className="ms-space" />
-        <button title="선택한 원문 보기" onClick={() => source(q.index)}>
+        <button data-ui-hint="" aria-label="선택한 원문 보기" onClick={() => source(q.index)}>
           <CodeXml />
         </button>
-        <button title="선택한 요소 삭제" onClick={remove}>
+        <button data-ui-hint="" aria-label="선택한 요소 삭제" onClick={remove}>
           <Trash2 />
         </button>
       </h3>
@@ -487,7 +487,7 @@ export function ElementList({ draft: d, choose, source }: Omit<Actions, 'remove'
             <button
               key={q.id}
               aria-pressed={d.selected.includes(q.id)}
-              title={d.source.lines[q.index]}
+              data-ui-hint={d.source.lines[q.index]}
               onClick={(e) => choose(toggleIds(d.selected, q.id, e.shiftKey || e.metaKey || e.ctrlKey))}
               onDoubleClick={() => source(q.index)}
             >

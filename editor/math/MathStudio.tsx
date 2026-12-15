@@ -172,7 +172,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
           </DialogTitle>
           <button
             aria-label="작도 실행 취소"
-            title="실행 취소  ⌘Z"
+            data-ui-hint="실행 취소 · ⌘Z"
             disabled={!d.canUndo || busy || s.changed}
             onClick={() => {
               s.reset()
@@ -183,7 +183,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
           </button>
           <button
             aria-label="작도 다시 실행"
-            title="다시 실행  ⇧⌘Z"
+            data-ui-hint="다시 실행 · ⇧⌘Z"
             disabled={!d.canRedo || busy || s.changed}
             onClick={() => {
               s.reset()
@@ -193,7 +193,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             <Redo2 />
           </button>
           <i />
-          <button title="작도 예제" aria-pressed={s.panel === 'examples'} onClick={() => s.tab('examples')}>
+          <button data-ui-hint="작도 예제" aria-pressed={s.panel === 'examples'} onClick={() => s.tab('examples')}>
             <LayoutGrid />
             <span>예제</span>
           </button>
@@ -209,11 +209,11 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               if (f) void readMathFile(f).then(s.load, d.report)
             }}
           />
-          <button title="작도 파일 가져오기" onClick={() => file.current?.click()}>
+          <button data-ui-hint="작도 파일 가져오기" onClick={() => file.current?.click()}>
             <FolderOpen />
             <span>가져오기</span>
           </button>
-          <button title="작도 내보내기" disabled={s.changed || busy} onClick={() => list(!download)}>
+          <button data-ui-hint="작도 내보내기" disabled={s.changed || busy} onClick={() => list(!download)}>
             <FileDown />
             <span>내보내기</span>
             <ChevronDown />
@@ -223,7 +223,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             className="ms-ai"
             disabled={busy || saving}
             onClick={() => void commit(true)}
-            title="변경을 적용하고 도판 AI로 이동"
+            data-ui-hint="변경을 적용하고 도판 AI로 이동"
           >
             <Sparkles />
             <span>도판 AI</span>
@@ -265,7 +265,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               <PointSnapSwitch />
               <button
                 aria-label="작도 격자"
-                title="작도 격자 · 인쇄되지 않음"
+                data-ui-hint="작도 격자 · 인쇄되지 않음"
                 aria-pressed={grid}
                 onClick={() => {
                   if (grid) magnet(false)
@@ -299,7 +299,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               </button>
               <button
                 aria-label="여백 늘리기"
-                title={marginHint}
+                data-ui-hint={marginHint}
                 disabled={!frame || busy || s.changed || !!s.hits.length}
                 onClick={() => {
                   if (frame) void d.edit(() => ({ dsl: expandFrame(mark.dsl, frame), ids }))
@@ -311,7 +311,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               <button aria-label="작도 축소" onClick={() => v.scale(v.zoom / 1.2)}>
                 <Minus />
               </button>
-              <button title="화면에 맞추기" className="km-fit" onClick={v.fit}>
+              <button data-ui-hint="화면에 맞추기" className="km-fit" onClick={v.fit}>
                 {Math.round(100 * v.zoom)}%<Maximize />
               </button>
               <button aria-label="작도 확대" onClick={() => v.scale(v.zoom * 1.2)}>
@@ -440,13 +440,13 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                 </span>
               ) : scene?.fallback ? (
                 <button
-                  title="Upmath 다시 시도"
+                  data-ui-hint="Upmath 다시 시도"
                   onClick={() => void d.edit({ dsl: mark.dsl, ids }, { refresh: true })}
                 >
                   MathJax 대체 · 재시도
                 </button>
               ) : (
-                <span title="기본 설정은 캐시에 없는 수식만 i.upmath.me로 보냅니다.">
+                <span data-ui-hint="기본 설정은 캐시에 없는 수식만 i.upmath.me로 보냅니다.">
                   {scene?.renderer === 'mathjax' ? 'MathJax · 기기에서 조판' : 'Upmath · 인쇄 조판'}
                 </span>
               )}
@@ -512,7 +512,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                   <button
                     className="km-primary"
                     disabled={busy || !s.changed}
-                    title="⌘/Ctrl + Enter"
+                    data-ui-hint="⌘/Ctrl + Enter"
                     onClick={() => void s.editCode()}
                   >
                     원문 적용

@@ -126,7 +126,7 @@ export function MathTools({ tool, choose, graph, isGraph, examples, axes, hasAxe
     <button
       type="button"
       data-mtool={t}
-      title={tools[t] + (shortcuts[t] ? '  ' + shortcuts[t] : '')}
+      data-ui-hint={tools[t] + (shortcuts[t] ? ' · ' + shortcuts[t] : '')}
       aria-label={tools[t]}
       aria-pressed={active === t}
       onClick={() => {
@@ -142,7 +142,7 @@ export function MathTools({ tool, choose, graph, isGraph, examples, axes, hasAxe
     <nav className="km-tools" aria-label="작도 도구">
       {open && <div className="ms-scrim" onPointerDown={() => show(undefined)} />}
       {button('select')}
-      <button aria-label="이동 도구" aria-pressed={hand} title="작도판 이동 · H 또는 스페이스바" onClick={pan}>
+      <button aria-label="이동 도구" aria-pressed={hand} data-ui-hint="작도판 이동 · H 또는 스페이스바" onClick={pan}>
         <Hand />
         <span>이동</span>
       </button>
@@ -162,7 +162,7 @@ export function MathTools({ tool, choose, graph, isGraph, examples, axes, hasAxe
             {button(shown)}
             <button
               aria-label={tools[root] + ' 도구 더 보기'}
-              title={group.map((t) => tools[t]).join(' · ')}
+              data-ui-hint={group.map((t) => tools[t]).join(' · ')}
               aria-expanded={open === root}
               className="ms-tools-more"
               onClick={() => show(open === root ? undefined : root)}
@@ -194,18 +194,18 @@ export function MathTools({ tool, choose, graph, isGraph, examples, axes, hasAxe
         )
       })}
       <hr />
-      <button title="함수 그리기" aria-label="함수" aria-pressed={isGraph} onClick={graph}>
+      <button data-ui-hint="함수 그리기" aria-label="함수" aria-pressed={isGraph} onClick={graph}>
         <FunctionSquare />
         <span>함수</span>
       </button>
-      <button title="좌표축 표시" aria-label="좌표축 표시" aria-pressed={hasAxes} onClick={axes}>
+      <button data-ui-hint="좌표축 표시" aria-label="좌표축 표시" aria-pressed={hasAxes} onClick={axes}>
         <ChartNoAxesCombined />
         <span>좌표축</span>
       </button>
       {button('text')}
       {button('formula')}
       <hr />
-      <button title="작도 예제" onClick={examples}>
+      <button data-ui-hint="작도 예제" onClick={examples}>
         <LayoutGrid />
         <span>예제</span>
       </button>

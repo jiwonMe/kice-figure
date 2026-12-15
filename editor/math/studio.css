@@ -856,11 +856,11 @@
   .km-head i,
   .km-head h2 svg,
   .km-head button.ms-room,
-  .km-head button[title='작도 예제'],
+  .km-head button[data-ui-hint='작도 예제'],
   .km-head button.km-primary svg,
   .ms-options i,
   .ms-options b,
-  .km-head button[title='작도 내보내기'] svg:last-child,
+  .km-head button[data-ui-hint='작도 내보내기'] svg:last-child,
   .ms-options .km-fit svg {
     display: none;
   }
