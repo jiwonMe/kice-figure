@@ -558,3 +558,20 @@ test("AI composes coast, province and border styles using the print schema", () 
   assert.deepEqual(n.borderOverrides?.[0].ids, ["124", "840"]);
   assert.doesNotThrow(() => worldMap(n));
 });
+test("sparse country exclusions distinguish land, labels and borders and preserve hidden codes for restoration", () => {
+  const g = mapGuidance("유럽 지도에서 독일과 벨기에만 숨겨 줘", blank, {}, create)!;
+  assert.deepEqual(g.set?.exclude, ["056", "276"]);
+  assert.equal(g.set?.countries, undefined);
+  assert.match(g.hint, /worldMap\.exclude/);
+  for (const task of [
+    "프랑스와 독일 사이 국경선만 숨겨 줘",
+    "유럽 지도에서 독일 지명만 숨겨 줘",
+    "유럽 지도에서 독일은 숨기지 마",
+  ]) {
+    assert.equal(mapGuidance(task, blank, {}, create)?.set?.exclude, undefined, task);
+  }
+  const m = {...create("worldMap")!, exclude: ["056", "276"]} as WorldMapMark;
+  const edit = mapGuidance("독일만 복원해 줘", {...blank, marks: [m]}, {}, create, true);
+  assert.match(edit!.hint, /276=독일/);
+  assert.match(edit!.hint, /056=벨기에/);
+});

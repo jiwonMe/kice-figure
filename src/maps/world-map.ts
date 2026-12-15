@@ -7,7 +7,7 @@ import {rejoinDateLine} from "./date-line.js";
 import {divisionCountries, divisionBounds} from "./division-index.js";
 import {divisionPaths, divisionView, divisionLayer, divisionAttribution} from "./world-divisions.js";
 import {geoArea, geoBounds, geoPath, geoCentroid} from "d3-geo";
-import {visibleCountries, scopedBackground} from "./world-scope.js";
+import {countryIds, visibleCountries, scopedBackground} from "./world-scope.js";
 import {scopedBorders} from "./world-borders.js";
 import {zoneMarks} from "./zones/paint.js";
 import {routeMarks} from "./map-routes.js";
@@ -35,9 +35,8 @@ export * from "./world-types.js";
 export {mapProjection} from "./world-projection.js";
 
 const topology = atlas as unknown as WorldTopology;
-const {countries} = topology.objects;
 export const borderingAreas = (id: string) => adjacentAreas(topology, id);
-export const countryIds = [...new Set(countries.geometries.flatMap((g) => (typeof g.id === "string" ? [g.id] : [])))];
+export {countryIds};
 function shapes(source: WorldTopology) {
   const {countries, land} = source.objects;
   const continents = feature(source, land);
@@ -120,6 +119,7 @@ function viewKey(m: WorldMapMark) {
     m.detail,
     m.islandMinArea,
     m.include,
+    m.exclude,
     m.joins,
   ]);
 }
@@ -201,7 +201,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
     const shoreline = m.coastStyle && !previewAtlas ? mapPath(projection, m.detail, m.islandMinArea, true) : path;
     cached = {
       land: path(scope?.land ?? geo.land) ?? "",
-      coast: m.coastStyle ? (shoreline(externalEdge(source, allow)) ?? "") : undefined,
+      coast: m.coastStyle ? (shoreline(externalEdge(source, m, allow)) ?? "") : undefined,
       borders: m.borders && borders ? (path(borders) ?? "") : "",
     };
     if (!previewAtlas) {

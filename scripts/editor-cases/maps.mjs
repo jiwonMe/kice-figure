@@ -771,6 +771,40 @@ export default {
     assert.equal(m.countries.length, 1);
     assert.equal(m.countries[0].label, "A");
   },
+  async mapBackgroundHide({page, wait, get, shot}) {
+    await startMap(page, "세계 지도");
+    await selectChoice(input(page, "세계 지도 범위"), {label: "유럽"});
+    await find(page, "벨기에");
+    await choose(page, "음영 2");
+    await find(page, "독일", "Control");
+    await wait(160);
+    await pickZone(page, "276", null, "right");
+    await page.getByRole("menuitem", {name: "선택 국가 숨기기"}).click();
+    await wait(260);
+    assert.equal(await zone(page, "056").count(), 0);
+    assert.equal(await zone(page, "276").count(), 0);
+    assert.ok(await zone(page, "250").count());
+    const restore = input(page, "숨긴 국가 복원");
+    await shot("map-background-hide");
+    await selectChoice(restore, "056");
+    await wait(270);
+    assert.ok(await zone(page, "056").count());
+    assert.equal(await zone(page, "276").count(), 0);
+    await choose(page, "모든 국가 복원");
+    await wait(260);
+    assert.ok(await zone(page, "276").count());
+    await choose(page, "지도 실행 취소");
+    await wait(220);
+    assert.equal(await zone(page, "276").count(), 0);
+    await find(page, "프랑스");
+    await choose(page, "선택 국가 숨기기");
+    await wait(220);
+    await result(page);
+    const m = await get();
+    assert.deepEqual(m.exclude, ["250", "276"]);
+    assert.ok(m.countries.find((r) => r.id === "056").fill);
+    assert.equal(m.include, undefined);
+  },
   async mapBackground({page, wait, get, shot}) {
     await startMap(page, "세계 지도");
     await selectChoice(input(page, "세계 지도 범위"), {label: "유럽"});

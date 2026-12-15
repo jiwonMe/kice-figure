@@ -64,6 +64,26 @@ function mentioned(places: Place[], query: string) {
   }
   return results.sort((a, b) => a.at - b.at);
 }
+/** Only a direct object of "hide" is removed from a background. A
+ * request to hide a name or a shared border must leave the land intact. */
+function backgroundOmissions(query: string, hits: Match[]) {
+  const ids = new Set<string>();
+  for (const [i, match] of hits.entries()) {
+    const suffix = query.slice(match.end);
+    if (
+      !/^(?:국가|나라|전체)?(?:만|은|는|을|를|도|까지)?(?:지도|배경)?(?:에서는|에서|에선)?(?:만|은|는|을|를)?(?:숨기|숨겨|감춰|감추|빼고|빼줘|제외|생략)/.test(
+        suffix,
+      )
+    )
+      continue;
+    if (/(?:숨기|감추|생략|제외)지(?:말|않|마)/.test(suffix)) continue;
+    for (let j = i; j >= 0; j--) {
+      if (j < i && !/^(?:와|과|하고|랑|,|·|및|그리고)$/.test(query.slice(hits[j].end, hits[j + 1].at))) break;
+      if (hits.filter((q) => q.at === hits[j].at).length === 1) ids.add(hits[j].p.id);
+    }
+  }
+  return [...ids].sort();
+}
 function maps(marks: FigureMark[], scope: EditScope = {}, parent = ""): Array<{m: MapObject; path: string}> {
   return marks.flatMap((m, i) => {
     const id = child(parent, i);
@@ -334,6 +354,28 @@ export function mapGuidance(
       '떨어진 같은 구역을 하나로 가리키려면 한 행에 label, dx, dy, leader:true, leaderStyle:"fork"를 넣고 글자를 구역 바깥으로 옮긴다. 끝점은 자동 계산된다.',
     );
   if (hits.length !== unique.length) notes.push("동명 지역은 상위 지명이 확인될 때만 지정한다.");
+  const omitted = type === "worldMap" && !division ? backgroundOmissions(query, foreign) : [];
+  if (
+    type === "worldMap" &&
+    (omitted.length ||
+      /숨긴국가|다시보이|복원/.test(query) ||
+      (existing?.type === "worldMap" && existing.exclude?.length))
+  ) {
+    const hidden = existing?.type === "worldMap" ? (existing.exclude ?? []) : [];
+    notes.push(
+      "국가 자체를 숨길 때 worldMap.exclude에 3자리 코드만 추가한다. countries·divisions의 행과 기호, 기존 숨김은 보관한다. 복원은 해당 코드만 제외하고 빈 exclude는 제거한다. 국경이나 글자만 숨길 때는 이 설정을 쓰지 않는다.",
+    );
+    if (omitted.length) notes.push("이번에 숨길 국가 " + JSON.stringify(omitted));
+    if (hidden.length)
+      notes.push(
+        "기존 숨김 " +
+          countries
+            .filter((p) => hidden.includes(p.id))
+            .slice(0, 40)
+            .map((p) => p.id + "=" + p.name)
+            .join(", "),
+      );
+  }
   const field = division ? "divisions/regions" : type === "koreaMap" ? "regions" : "countries";
   const options = new Map(hits.map((q) => [q.p.id, q.p]));
   const byCode = new Map(active.map((p) => [p.id, p]));
@@ -529,6 +571,7 @@ export function mapGuidance(
   ) {
     set.include = unique.map(({p}) => p.id);
   }
+  if (omitted.length && !world?.set.coordinateGrid) set.exclude = omitted;
   const sequence = /\(가\)|가나다/.test(query) ? "korean" : /㉠/.test(task) ? "jamo" : "latin";
   if (
     zoneOnly &&
@@ -579,6 +622,7 @@ export function mapGuidance(
   const styleOnly = boundary && !/음영|채색|색칠|나라에|지역에|기호|라벨|지명|국가명|이름도/.test(query);
   if (
     !styleOnly &&
+    !omitted.length &&
     !zoneOnly &&
     unique.length &&
     unique.length <= 24 &&

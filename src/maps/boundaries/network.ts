@@ -2,6 +2,7 @@ import {mesh} from "topojson-client";
 import type {GeometryObject} from "topojson-specification";
 import type {WorldTopology} from "../world-joins.js";
 import type {BorderOverride, WorldMapMark} from "../world-types.js";
+import {countryFilter} from "../world-scope.js";
 import {boundaryVisible} from "../world-borders.js";
 import {mapProjection} from "../world-projection.js";
 import {mapPath} from "../map-path.js";
@@ -101,22 +102,20 @@ export function baseMesh(
   codes: readonly string[],
 ) {
   if (m.borderOverridesOnly) return;
-  const allowed = allow && new Set(allow);
+  const visible = countryFilter(m, allow);
   for (const id of m.borderScope?.ids ?? [])
     if (!codes.includes(id)) throw new TypeError("Unknown country ID for borders: " + id);
   return mesh(atlas, atlas.objects.countries, (a, b) => {
     if (a === b) return false;
     const from = String(a.id),
       to = String(b.id);
-    if (allowed && (!allowed.has(from) || !allowed.has(to))) return false;
+    if (!visible(a.id) || !visible(b.id)) return false;
     return !overrides.has(pairId(from, to)) && inScope(m, [from, to]);
   });
 }
-export function externalEdge(atlas: WorldTopology, allow?: string[]) {
-  const ids = allow && new Set(allow);
+export function externalEdge(atlas: WorldTopology, m: WorldMapMark, allow?: string[]) {
+  const visible = countryFilter(m, allow);
   return mesh(atlas, atlas.objects.countries, (a, b) => {
-    if (!ids) return a === b;
-    if (a === b) return ids.has(String(a.id));
-    return ids.has(String(a.id)) !== ids.has(String(b.id));
+    return a === b ? visible(a.id) : visible(a.id) !== visible(b.id);
   });
 }

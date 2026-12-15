@@ -33,6 +33,7 @@ import {
   Route,
   Scan,
   ScanLine,
+  EyeOff,
   Spline,
   CheckCheck,
   RotateCcw,
@@ -294,6 +295,11 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
               s.regions.length > 0 &&
               !s.points.length &&
               item(Scan, '선택 국가만 표시', () => s.showOnly(s.regions))}
+            {s.m.type === 'worldMap' &&
+              !s.m.divisions &&
+              s.regions.length > 0 &&
+              !s.points.length &&
+              item(EyeOff, '선택 국가 숨기기', () => s.background(s.regions, true))}
             {s.canSheet && s.atlas.ready && item(Table2, '지도와 자료표 만들기', () => s.worksheet(true))}
             {s.canCompare && s.atlas.ready && item(Columns3, '비교 보기 만들기', () => s.choices(true))}
             {s.regions.length > 0 && item(Pipette, '회색 음영', () => s.style({ fill: '#c4c4c4' }))}
@@ -313,7 +319,7 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
           </>
         )}
         {s.m.type === 'worldMap' &&
-          s.m.include &&
+          (s.m.include || s.m.exclude) &&
           !s.m.divisions?.isolate &&
           item(RotateCcw, '모든 국가 복원', () => s.showOnly())}
         {item(Check, '보이는 지역 모두 선택', () => s.select(s.items.map((q) => q.id)), 'Ctrl/⌘ A')}

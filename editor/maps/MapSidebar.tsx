@@ -25,7 +25,8 @@ import {
 import { changeLevel, changeScope, showPeninsula, areaName, koreaGroups } from '../../src/maps/korea-edit'
 import { type KoreaMapMark, provinces } from '../../src/maps/korea-map'
 import { koreaScope } from '../../src/maps/korea-geography'
-import { mapPlaces, placeName, provinceNames, searchPlaces } from '../../src/maps/map-places'
+import { visibleCountries } from '../../src/maps/world-scope'
+import { countries, mapPlaces, placeName, provinceNames, searchPlaces } from '../../src/maps/map-places'
 import { pinIndex } from '../../src/maps/map-labels'
 import { regionFill } from '../../src/maps/map-regions'
 import { projectionNames } from '../../src/maps/world-projection'
@@ -170,13 +171,36 @@ function WorldScope({ s }: { s: Studio }) {
     <>
       {background}
       <DivisionScope s={s} m={m} />
-      {m.include && !m.divisions?.isolate && (
+      {(m.include || m.exclude) && !m.divisions?.isolate && (
         <div className="ms-row">
-          <small>배경 {m.include.length}개국</small>
+          <small>배경 {visibleCountries(m)?.length}개국</small>
           <button className="ms-field" onClick={() => s.showOnly()}>
             모든 국가 복원
           </button>
         </div>
+      )}
+      {!!m.exclude?.length && !m.divisions?.isolate && (
+        <SearchSelect
+          aria-label="숨긴 국가 복원"
+          value=""
+          onValueChange={(id) => {
+            if (id) s.background([String(id)], false)
+          }}
+        >
+          <option value="" disabled>
+            숨긴 국가 {m.exclude.length}개 · 하나씩 복원
+          </option>
+          {countries
+            .filter((p) => m.exclude?.includes(p.id))
+            .map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+        </SearchSelect>
+      )}
+      {!!m.exclude?.length && m.divisions && !m.divisions.isolate && (
+        <small>주·도를 켠 국가는 배경에서도 표시됩니다.</small>
       )}
       <SearchSelect
         aria-label="세계 지도 범위"

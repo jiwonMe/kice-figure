@@ -1,5 +1,6 @@
 import {divisionKey, divisionRows, divisionKeys, worldDivisions} from "./division-index.js";
-import {countryIds, type WorldMapMark} from "./world-map.js";
+import type {WorldMapMark} from "./world-map.js";
+import {countryIds, visibleCountries} from "./world-scope.js";
 import {koreaRegions, type KoreaMapMark} from "./korea-map.js";
 import {allRegions} from "./korea-geography.js";
 
@@ -144,8 +145,8 @@ export function mapPlaces(m: MapObject): Place[] {
     ? koreaRegions(m).map(regionPlace)
     : m.divisions
       ? divisionPlaces(divisionKey(m.divisions))
-      : m.include
-        ? countries.filter((p) => m.include!.includes(p.id))
+      : m.include || m.exclude
+        ? scopedPlaces(m)
         : countries;
 }
 const normalize = (s: string) =>
@@ -204,4 +205,8 @@ export function searchPlaces(places: Place[], input: string, exact = false) {
     .filter((s) => s.rank < 9)
     .sort((a, b) => a.rank - b.rank)
     .map((s) => s.p);
+}
+function scopedPlaces(m: WorldMapMark) {
+  const allowed = new Set(visibleCountries(m));
+  return countries.filter((p) => allowed.has(p.id));
 }

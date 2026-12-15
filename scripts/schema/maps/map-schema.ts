@@ -446,6 +446,7 @@ export function mapDefinitions() {
         ]),
       },
       include: {type: "array", minItems: 1, uniqueItems: true, items: {type: "string", pattern: "^[0-9]{3}$"}},
+      exclude: {type: "array", minItems: 1, uniqueItems: true, items: {type: "string", pattern: "^[0-9]{3}$"}},
       borderScope: object(
         {
           mode: {enum: borderModes},

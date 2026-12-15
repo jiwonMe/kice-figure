@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {worldMap, worldPaths, type WorldMapMark} from "../../src/maps/world-map.js";
+import {Resvg} from "@resvg/resvg-js";
+import {mapProjection} from "../../src/maps/world-projection.js";
+import {visibleCountries, setBackgroundHidden, countryIds} from "../../src/maps/world-scope.js";
+import {worldMap, worldPaths, countryPairs, borderPaths, type WorldMapMark} from "../../src/maps/world-map.js";
 import {fitWorld, resetWorld} from "../../src/maps/map-edit.js";
 import {mapPlaces} from "../../src/maps/map-places.js";
 import {legendForMap} from "../../src/maps/map-key.js";
@@ -83,4 +86,76 @@ test("distribution underlays preserve the coast, water hides borders, and captio
     Number((pinMarks({...pin, label}, 100, 100, 12, "#111")[0].encode!.update!.x2 as {value: number}).value);
   assert.ok(end("산업 지역") > end("A"));
   assert.equal(scaleMap(m, 1.5).pins?.[0].leaderGap, 3);
+});
+test("hiding one country keeps unrelated unnumbered land, preserves assignments and removes shared edges", async () => {
+  const m: WorldMapMark = {
+    ...pair,
+    include: undefined,
+    landFill: "#ffffff",
+    waterFill: "#aaaaaa",
+    coastStyle: {strokeWidth: 0.65},
+    borderOverrides: [{ids: ["056", "276"], stroke: "#ef2000"}],
+  };
+  const hidden = setBackgroundHidden(m, ["056", "352", "056"], true);
+  assert.deepEqual(hidden.exclude, ["056", "352"]);
+  assert.equal(mapPlaces(hidden).length, countryIds.length - 2);
+  assert.ok(worldPaths(hidden).every((p) => p.id !== "056"));
+  assert.deepEqual(hidden.countries, m.countries);
+  assert.equal(
+    countryPairs(hidden).some((e) => e.ids.includes("056")),
+    false,
+  );
+  assert.equal(
+    borderPaths(hidden).some((e) => e.ids.includes("056")),
+    false,
+  );
+  const draw = (q: WorldMapMark) => renderSVG(compileFigure(assertFigureSchema({figureVersion: 1, page, marks: [q]})));
+  const ink = await draw(hidden);
+  assert.doesNotMatch(ink, /숨겨 둔 지명|#8f8f8f|#ef2000/);
+  assert.match(ink, /#ddd/);
+  assert.ok(!legendForMap(hidden, page).entries.some((e) => e.fill === "#8f8f8f"));
+  const brussels = {
+    ...hidden,
+    countries: undefined,
+    projection: "equirectangular" as const,
+    scale: 48,
+    centralMeridian: 4.35,
+    equator: 50.85 * 48 + 155,
+  };
+  const water = new Resvg(await draw(brussels)).render();
+  assert.equal(water.pixels[(155 * water.width + 255) * 4], 170);
+  const other = setBackgroundHidden(hidden, ["056"], false);
+  assert.deepEqual(other.exclude, ["352"]);
+  const full = await draw(other);
+  assert.match(full, /숨겨 둔 지명/);
+  assert.match(full, /#ef2000/);
+  assert.equal(setBackgroundHidden(other, ["352"], false).exclude, undefined);
+  assert.equal(m.exclude, undefined);
+  // A filter by ISO code must leave other land intact regardless of code availability.
+  const crop = {
+    ...hidden,
+    width: 510,
+    height: 310,
+    projection: "equirectangular" as const,
+    centralMeridian: 20.9,
+    scale: 65,
+    equator: 42.6 * 65 + 155,
+  };
+  const output = new Resvg(await draw(crop)).render();
+  const [x, y] = mapProjection(crop)([20.9, 42.6])!;
+  assert.equal(output.pixels[(Math.round(y) * output.width + Math.round(x)) * 4], 255);
+  assert.throws(() => setBackgroundHidden(m, ["999"], true), /Unknown country/);
+  assert.throws(() => worldMap({...m, exclude: ["999"]}), /Unknown country/);
+});
+test("whitelists can be narrowed, and an active province parent is visible until its layer is disabled", () => {
+  const narrower = setBackgroundHidden(pair, ["276"], true);
+  assert.deepEqual(visibleCountries(narrower), ["250"]);
+  assert.deepEqual(
+    mapPlaces(narrower).map((p) => p.id),
+    ["250"],
+  );
+  const d: WorldMapMark = {...narrower, divisions: {country: "world", countries: ["276"]}};
+  assert.deepEqual(visibleCountries(d), ["250", "276"]);
+  assert.deepEqual(visibleCountries({...d, divisions: undefined}), ["250"]);
+  assert.deepEqual(visibleCountries(setBackgroundHidden(narrower, ["276"], false)), ["250", "276"]);
 });

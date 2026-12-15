@@ -299,6 +299,8 @@ export interface WorldMapMark {
   fillOnly?: boolean;
   /** A country subset for regional plates. Additional countries remain in the file. */
   include?: string[];
+  /** Hide individual background countries, retaining all other geographic units. */
+  exclude?: string[];
   /** Display a separate atlas area with a chosen country on this map only. */
   joins?: AtlasJoin[];
   /** A subset of the atlas' present-day borders. Does not infer historical boundaries. */

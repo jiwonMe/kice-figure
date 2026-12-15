@@ -24,10 +24,12 @@ export function ProvinceMotion({ m, quick }: { m: WorldMapMark; quick: boolean }
     if (quick) {
       // No old text or fills from another document should survive a switch.
       const transform = prior.current && motion(prior.current, m)
+      const shown = visibleCountries(m)
       const background: WorldMapMark = {
         ...m,
         divisions: undefined,
-        include: visibleCountries(m),
+        include: m.include || m.divisions?.isolate ? shown : undefined,
+        exclude: m.include || m.divisions?.isolate ? undefined : m.exclude?.filter((id) => !shown?.includes(id)),
         countries: undefined,
         classes: undefined,
         categories: undefined,

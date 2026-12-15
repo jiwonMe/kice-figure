@@ -25,6 +25,7 @@ import type { Dimensions } from '../../src/workspace/product-events'
 import { useMemo, useState, useRef } from 'react'
 import { koreaPaths } from '../../src/maps/korea-map'
 import { type City, atCity, revealLocation } from '../../src/maps/world-cities'
+import { setBackgroundHidden } from '../../src/maps/world-scope'
 import { worldPaths, mapProjection } from '../../src/maps/world-map'
 import { mapPlaces, shortName, placeName } from '../../src/maps/map-places'
 import { type MapMark } from './map-preview'
@@ -137,7 +138,7 @@ export function useMapStudio(
         ? 'coordinate-grid'
         : m.divisions
           ? divisionKey(m.divisions)
-          : JSON.stringify(m.include ?? 'world')
+          : JSON.stringify([m.include, m.exclude])
   const places = useMemo(() => (scope === 'coordinate-grid' ? [] : mapPlaces(m)), [scope])
   const names = useMemo(() => new Map(places.map((p) => [p.id, p])), [places])
   const rows = useMemo(() => new Map(rowsOf(m).map((r) => [r.id, resolveCategory(r, m.categories)])), [m])
@@ -554,11 +555,24 @@ export function useMapStudio(
   function showOnly(ids: string[] = []) {
     if (m.type !== 'worldMap') return
     feature('background')
-    const next = { ...m, include: ids.length ? [...new Set(ids)] : undefined }
+    const next = { ...m, include: ids.length ? [...new Set(ids)] : undefined, exclude: undefined }
     change(ids.length ? frameCountries(next, ids) : next, [])
     highlight('')
     setTool('select')
     notify(ids.length ? '선택한 국가만 표시합니다. 숨긴 국가의 표시는 보관됩니다.' : '모든 국가를 복원했습니다.')
+  }
+  function background(ids: string[], hidden: boolean) {
+    if (m.type !== 'worldMap' || !ids.length) return
+    feature('background')
+    change(setBackgroundHidden(m, ids, hidden), [])
+    highlight('')
+    edit('')
+    setTool('select')
+    notify(
+      hidden
+        ? ids.length + '개국을 숨겼습니다. 왼쪽에서 국가별로 복원할 수 있습니다.'
+        : '국가와 저장된 표시를 복원했습니다.',
+    )
   }
   function worldLayer(codes?: string[], fit = false) {
     if (m.type !== 'worldMap') return
@@ -685,6 +699,7 @@ export function useMapStudio(
     divisions,
     worldLayer,
     showOnly,
+    background,
     style,
     mark,
     pick,

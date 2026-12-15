@@ -21,6 +21,7 @@ import {
   ArrowUpRight,
   X,
   ScanLine,
+  EyeOff,
   Pipette,
   Copy,
   ListOrdered,
@@ -236,14 +237,25 @@ function RegionStyle({ s }: { s: Studio }) {
       {s.m.type === 'worldMap' && !s.m.divisions && (
         <>
           {!s.points.length && (
-            <button
-              className="ms-field"
-              title="선택한 국가만 남깁니다. 다른 국가의 데이터는 보관됩니다."
-              onClick={() => s.showOnly(s.regions)}
-            >
-              <ScanLine />
-              선택 국가만 표시
-            </button>
+            <div className="ms-scope-actions">
+              <button
+                className="ms-field"
+                title="선택한 국가만 남깁니다. 다른 국가의 데이터는 보관됩니다."
+                onClick={() => s.showOnly(s.regions)}
+              >
+                <ScanLine />
+                선택 국가만 표시
+              </button>
+              <button
+                className="ms-field"
+                aria-label="선택 국가 숨기기"
+                title="이 국가들만 숨깁니다. 다른 지역과 저장한 표시는 유지됩니다."
+                onClick={() => s.background(s.regions, true)}
+              >
+                <EyeOff />
+                숨기기
+              </button>
+            </div>
           )}
           <BorderControls s={s} m={s.m} />
           <AreaJoins s={s} m={s.m} />

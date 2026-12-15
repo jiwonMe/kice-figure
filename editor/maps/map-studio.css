@@ -1080,3 +1080,12 @@
 .map-studio .ms-coordinate [aria-invalid='true'] {
   box-shadow: 0 0 0 1px #e9a066;
 }
+.ms-scope-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 5px;
+}
+.map-studio .ms-scope-actions .ms-field {
+  padding-inline: 4px;
+  justify-content: center;
+}
