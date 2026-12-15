@@ -2,6 +2,80 @@ import assert from "node:assert/strict";
 import {selectChoice} from "./select.mjs";
 
 export default {
+  async choiceGrid({page, insert, get, wait, shot, drag}) {
+    await insert("선택지 조합표");
+    const b = (name) => page.getByRole("button", {name, exact: true});
+    const grip = (i) => b("①②③④⑤⑥"[i - 1] + " 선택지 이동");
+    const rows = async () =>
+      (await get()).rows.map((r) => r.cells.map((c) => (typeof c === "object" ? c.text : c)).join(""));
+    const cell = (name) => page.getByRole("gridcell", {name, exact: true}).first();
+    await grip(1).waitFor({timeout: 4500});
+    await shot("choices-start");
+    const original = await rows();
+    const a = await grip(1).boundingBox(),
+      c = await grip(3).boundingBox();
+    await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(c.x + c.width / 2, c.y + c.height / 2, {steps: 8});
+    await wait(150);
+    await shot("choices-drop");
+    await page.mouse.up();
+    await wait(390);
+    // Reading the JSON opens the source panel and takes focus away from the cell grid.
+    assert.equal(await grip(3).getAttribute("aria-pressed"), "true");
+    await page.keyboard.press("Alt+ArrowUp");
+    await wait(290);
+    assert.deepEqual(await rows(), ["(가)(나)", "BC", "AB", "BD", "CA", "DC"]);
+    await grip(3).click({modifiers: ["Shift"]});
+    await grip(4).click({modifiers: ["ControlOrMeta"]});
+    assert.equal(await grip(4).getAttribute("aria-pressed"), "true");
+    await grip(4).click({modifiers: ["ControlOrMeta"]});
+    assert.equal(await grip(4).getAttribute("aria-pressed"), "false");
+    await grip(3).click({button: "right"});
+    await page.getByRole("menuitem", {name: "선택지 위로"}).click();
+    await wait(300);
+    assert.deepEqual((await rows()).slice(1, 4), ["AB", "BD", "BC"]);
+    await cell("B2").dblclick();
+    const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    await edit.waitFor();
+    await edit.fill("D");
+    await edit.press("Enter");
+    await wait(290);
+    assert.equal((await rows())[1], "AD");
+    await cell("A2").click();
+    await page.locator(".table-body").evaluate((el, text) => {
+      const clipboardData = new DataTransfer();
+      clipboardData.setData("text/plain", text);
+      el.dispatchEvent(new ClipboardEvent("paste", {bubbles: true, cancelable: true, clipboardData}));
+    }, "A\tB\nA\tB\nC\tD");
+    await wait(290);
+    await page.getByText("② 조합이 ①과 같습니다.").waitFor();
+    await grip(2).click();
+    await page.keyboard.press("Delete");
+    await wait(320);
+    await b("빈칸 채우기").click();
+    await wait(360);
+    assert.ok((await rows()).every((q) => q.length >= 2));
+    assert.equal(new Set(await rows()).size, original.length);
+    const slider = (name) => page.getByRole("slider", {name, exact: true}).first();
+    await drag(slider("선택지 번호 간격"), -12, 0);
+    assert.ok((await get()).choices.numberGap > 16);
+    await drag(page.locator(".choice-slider").last(), 11, 0);
+    assert.ok((await get()).choices.underlineWidth > 0);
+    await shot("choices-reordered");
+    const before = await rows();
+    await b("일반 표로 표시").click();
+    await wait(350);
+    assert.equal((await get()).choices, undefined);
+    assert.deepEqual(await rows(), before);
+    await b("선택지 표로 표시").click();
+    await wait(320);
+    await grip(1).waitFor();
+    await b("선택지 추가").click();
+    await wait(320);
+    await grip(6).waitFor();
+    assert.deepEqual((await rows()).slice(0, -1), before);
+  },
   async capitalComparison({page, insert, get, wait, shot}) {
     await insert("수도권 비교 산점도");
     const group = await get();

@@ -102636,6 +102636,38 @@
           "type": "number",
           "exclusiveMinimum": 0
         },
+        "choices": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "header": {
+              "type": "boolean"
+            },
+            "numbering": {
+              "enum": [
+                "circled",
+                "parentheses",
+                "number",
+                "latin"
+              ]
+            },
+            "numberSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "numberGap": {
+              "type": "number",
+              "minimum": 0
+            },
+            "underlineWidth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "underlineOffset": {
+              "type": "number"
+            }
+          }
+        },
         "digitSpacing": {
           "type": "number",
           "minimum": 0
@@ -102707,6 +102739,11 @@
             ]
           },
           "then": {
+            "not": {
+              "required": [
+                "choices"
+              ]
+            },
             "required": [
               "columns"
             ],

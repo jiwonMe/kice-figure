@@ -1,3 +1,4 @@
+import {choiceGrid} from '../src/charts/choices/edit'
 import {probabilityTable} from '../src/probability/distribution'
 import {isSectionPreset,makeSection,type SectionPreset} from '../src/math/sections/presets'
 import {isKitPreset,makeKit,type KitPreset} from '../src/probability/presets'
@@ -77,6 +78,7 @@ export type ObjectKind =
   | 'koreaMap'
   | 'table'
   | 'crossTable'
+  | 'choiceGrid'
   | 'normalTable'
   | 'distributionTable'
   | 'terrainMap'
@@ -610,6 +612,7 @@ export function createObject(
     case 'koreaMap':
       return { type: kind, ...frame(250, 238), level: 'province', fontSize: size(15), regions: [] }
     case 'normalTable':case 'distributionTable':return probabilityTable(kind,cx,cy,unit)
+    case 'choiceGrid':return choiceGrid(cx,cy,unit)
     case 'crossTable':
       return {
         type:'table', name:'교차표', x:cx-size(168), y:cy-size(69),

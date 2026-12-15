@@ -80,6 +80,14 @@ const layout = object(
     },
     from: dataSource,
     rowHeight: positive,
+    choices: object({
+      header: {type: "boolean"},
+      numbering: {enum: ["circled", "parentheses", "number", "latin"]},
+      numberSize: positive,
+      numberGap: nonnegative,
+      underlineWidth: nonnegative,
+      underlineOffset: number,
+    }),
     digitSpacing: nonnegative,
     ...cellStyle,
     stroke: nonempty,
@@ -96,6 +104,7 @@ export const tableSchema = {
     {
       if: {required: ["from"]},
       then: {
+        not: {required: ["choices"]},
         required: ["columns"],
         properties: {columns: {type: "array", items: {type: "object", required: ["field"]}}},
       },

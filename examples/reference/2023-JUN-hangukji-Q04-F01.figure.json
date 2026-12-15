@@ -1,0 +1,187 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 797},
+  "description": "2023-JUN-hangukji-Q04-F01 · 행정구역·국가 식별도 · 답사 계획서와 답사 지역 선택지 · 2025년 1월 SGIS 시군구 경계를 기준으로 도서와 해안선을 단순화했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "자료 테두리",
+      "x": 19.87,
+      "y": 8.52,
+      "width": 743.2,
+      "height": 351.27,
+      "binding": "ring",
+      "pages": 3,
+      "offset": 2.62,
+      "strokeWidth": 1.22,
+      "stroke": "#171717",
+      "edge": "left",
+      "size": 23.8,
+      "ringInset": 22.16
+    },
+    {
+      "type": "text",
+      "name": "〈답사 계획서〉",
+      "encode": {
+        "update": {
+          "x": {"value": 383},
+          "y": {"value": 37.03},
+          "text": {"value": "〈답사 계획서〉"},
+          "fontSize": {"value": 22.21},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "• 기간: 20△△년 △△월 △일∼△일",
+      "encode": {
+        "update": {
+          "x": {"value": 67.04},
+          "y": {"value": 74.82},
+          "text": {"value": "• 기간: 20△△년 △△월 △일∼△일"},
+          "fontSize": {"value": 19.65},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "• 답사 지역 및 주요 활동",
+      "encode": {
+        "update": {
+          "x": {"value": 67.04},
+          "y": {"value": 105.02},
+          "text": {"value": "• 답사 지역 및 주요 활동"},
+          "fontSize": {"value": 19.62},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "name": "답사 지역과 주요 활동",
+      "type": "table",
+      "x": 68.68,
+      "y": 126.67,
+      "columns": [{"width": 162.92}, {"width": 254.87}, {"width": 255.39}],
+      "rows": [
+        {
+          "height": 62.15,
+          "cells": [
+            {"diagonal": {"top": "답사 지역", "bottom": "주요 활동", "insetY": 5.7}},
+            {"text": "(가)", "fontSize": 23.32},
+            {"text": "(나)", "fontSize": 23.32}
+          ]
+        },
+        {"height": 44.64, "cells": ["공공 기관 방문", "○○○도청 방문", "□□□도청 방문"]},
+        {"height": 66.79, "cells": ["전통 마을 탐방", "슬로시티로 지정된\n전통 한옥 마을 탐방", "세계 문화유산으로\n등재된 전통 마을 탐방"]},
+        {"height": 44.54, "cells": ["지역 축제 체험", "세계 소리 축제 체험", "국제 탈춤 페스티벌 체험"]}
+      ],
+      "fontSize": 19.72,
+      "lineHeight": 26.13,
+      "fit": true,
+      "strokeWidth": 1.02,
+      "padding": 5
+    },
+    {
+      "type": "koreaMap",
+      "x": 8.36,
+      "y": 399.38,
+      "width": 409.48,
+      "height": 388.25,
+      "level": "city",
+      "islandMinKm2": 0.44,
+      "detail": 0.12,
+      "strokeWidth": 0.53,
+      "stroke": "#242424",
+      "provinces": ["29", "46", "52", "26", "27", "31", "47", "48"],
+      "insets": [
+        {"area": "ulleung", "x": 379.34, "y": 27.62, "width": 30.15, "height": 30.06, "padding": 8.82},
+        {"area": "dokdo", "x": 389.19, "y": 58.01, "width": 20.3, "height": 19.55, "padding": 7.86}
+      ],
+      "view": {"east": 1024536, "north": 1743314.2, "km": 389.332805, "rotation": 0.5819},
+      "name": "답사 지역 후보 네 곳",
+      "fontSize": 21,
+      "regions": [
+        {
+          "id": "46840",
+          "fill": "#b1b1b1",
+          "label": "A",
+          "dx": -41,
+          "dy": -78,
+          "fontSize": 22.41,
+          "haloWidth": 0,
+          "leader": true,
+          "leaderWidth": 0.93
+        },
+        {
+          "id": "52110",
+          "fill": "#b1b1b1",
+          "label": "B",
+          "dx": -40,
+          "dy": -75,
+          "fontSize": 22.41,
+          "haloWidth": 0,
+          "leader": true,
+          "leaderWidth": 0.93
+        },
+        {
+          "id": "47170",
+          "fill": "#b1b1b1",
+          "label": "C",
+          "dx": -49,
+          "dy": -64,
+          "fontSize": 22.41,
+          "haloWidth": 0,
+          "leader": true,
+          "leaderWidth": 0.93
+        },
+        {
+          "id": "48120",
+          "fill": "#b1b1b1",
+          "label": "D",
+          "dx": 36,
+          "dy": 50,
+          "fontSize": 22.41,
+          "haloWidth": 0,
+          "leader": true,
+          "leaderWidth": 0.93
+        }
+      ],
+      "symbolDescriptions": true,
+      "frameWidth": 1.26,
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 1.13, "dash": [3.68, 1.22, 1, 1.22]},
+      "provinceLines": {"strokeWidth": 1.18, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 315.82, "y": 379.21, "km": 50, "fontSize": 18.82, "strokeWidth": 1.96}
+    },
+    {
+      "name": "답사 지역 선택지",
+      "type": "table",
+      "x": 486.13,
+      "y": 453.45,
+      "columns": [{"width": 120.23}, {"width": 120.09}],
+      "rows": [
+        {"height": 52.31, "cells": ["(가)", "(나)"], "fontSize": 25.85},
+        {"height": 43.07, "cells": ["A", "B"]},
+        {"height": 43, "cells": ["B", "C"]},
+        {"height": 43, "cells": ["B", "D"]},
+        {"height": 43, "cells": ["C", "A"]},
+        {"height": 43, "cells": ["D", "C"]}
+      ],
+      "fontSize": 28.28,
+      "lineHeight": 29.26,
+      "fit": true,
+      "strokeWidth": 1,
+      "padding": 5,
+      "choices": {"numberGap": 11.62, "numberSize": 26.96, "underlineWidth": 58.43, "underlineOffset": 18.65}
+    }
+  ]
+}

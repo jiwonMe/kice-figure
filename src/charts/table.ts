@@ -1,3 +1,4 @@
+import {choiceInk} from "./choices/layout.js";
 import {setDecimalText} from "./table-number.js";
 import {formulaInk, isInlineFormula, type FormulaLoader} from "../math/inline.js";
 import {mathPrimitive} from "../math/compile.js";
@@ -265,7 +266,7 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
           height: {field: "h"},
           fill: {field: "fill"},
           stroke: value(mark.stroke ?? "black"),
-          strokeWidth: value(mark.strokeWidth ?? 1),
+          strokeWidth: value(mark.choices ? 0 : mark.strokeWidth ?? 1),
           ...corners
         }
       }
@@ -338,6 +339,7 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
     }}});
   }
   marks.push(...answers);
+  if (mark.choices) marks.push(...choiceInk(mark, starts, tops));
   if (mark.caption) {
     const {text, align = "right", fontSize = size, gap = fontSize * .3, font = mark.font} = mark.caption;
     const width = starts.at(-1)!;

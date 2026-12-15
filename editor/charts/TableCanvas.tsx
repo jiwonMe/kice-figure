@@ -1,6 +1,8 @@
 import { useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
 import {
+  ArrowUp,
+  ArrowDown,
   AlignLeft,
   AlignCenter,
   AlignRight,
@@ -28,6 +30,9 @@ import {
   DropdownMenuItem,
   DropdownMenuShortcut,
 } from '../components/ui/dropdown-menu'
+import { ChoiceHandles } from './choices/ChoiceHandles'
+import { moveChoices } from '../../src/charts/choices/edit'
+import { choiceStart } from '../../src/charts/choices/layout'
 import type { TableMark, TableStyle } from '../../src/charts/table-types'
 import { columnName } from '../../src/workspace/sheet'
 import {
@@ -229,6 +234,25 @@ export function TableCanvas(props: Props) {
     e.clipboardData.setData('text/plain', copyTableRange(grid, selected))
     if (cut) clear()
   }
+  const firstChoice = m.choices ? choiceStart(m.choices) : rows.length
+  const choiceRows = m.choices
+    ? grid.map.flatMap((row, i) => (i >= firstChoice && row.every((c) => chosen.has(c)) ? [i] : []))
+    : []
+  const optionRows = choiceRows.length ? choiceRows : active && active.row >= firstChoice ? [active.row] : []
+  const canUp = optionRows.length > 0 && optionRows[0] > firstChoice
+  const canDown = optionRows.length > 0 && optionRows.at(-1)! < rows.length - 1
+  function reorder(indices: number[], destination: number) {
+    try {
+      const moved = moveChoices(m, indices, destination)
+      if (moved)
+        change(
+          () => moved.mark,
+          (g) => choose(moved.indices.flatMap((i) => g.map[i])),
+        )
+    } catch (err) {
+      warn(err instanceof Error ? err.message : '선택지 순서를 바꿀 수 없습니다.')
+    }
+  }
   function keyboard(e: KeyboardEvent<HTMLDivElement>) {
     if (!active || e.nativeEvent.isComposing) return
     const mod = e.ctrlKey || e.metaKey
@@ -246,6 +270,11 @@ export function TableCanvas(props: Props) {
         choose(cells)
       }
       if (['KeyC', 'KeyX', 'KeyV'].includes(e.code)) e.stopPropagation()
+      return
+    }
+    if (e.altKey && m.choices && optionRows.length && ['ArrowUp', 'ArrowDown'].includes(e.key)) {
+      stop()
+      reorder(optionRows, e.key === 'ArrowUp' ? optionRows[0] - 1 : optionRows.at(-1)! + 1)
       return
     }
     if (e.altKey) return
@@ -291,7 +320,11 @@ export function TableCanvas(props: Props) {
           ? range(view(0, Math.min(anchor.col, index)), view(rows.length - 1, Math.max(anchor.col, index)))
           : range(view(Math.min(anchor.row, index), 0), view(Math.max(anchor.row, index), columns.length - 1))
         : group
-    choose(e.ctrlKey || e.metaKey ? [...selected, ...picked] : picked, start, b)
+    const toggle = e.ctrlKey || e.metaKey
+    if (toggle && !e.shiftKey && picked.every((c) => chosen.has(c))) {
+      const gone = new Set(picked)
+      choose(selected.filter((c) => !gone.has(c)))
+    } else choose(toggle ? [...selected, ...picked] : picked, start, b)
     focus()
   }
   const host = svg.closest<HTMLElement>('.stage')
@@ -432,6 +465,7 @@ export function TableCanvas(props: Props) {
         </span>
         {[true, false].map((col) =>
           (col ? columns : rows).map((_, i) => {
+            if (!col && m.choices) return null
             const name = col ? columnName(i) : String(i + 1),
               axis = col ? '열' : '행'
             const list = col ? grid.map.map((row) => row[i]) : grid.map[i]
@@ -456,6 +490,22 @@ export function TableCanvas(props: Props) {
               </button>
             )
           }),
+        )}
+        {m.choices && !pan && !editing && (
+          <ChoiceHandles
+            mark={m}
+            z={z}
+            grid={grid}
+            selected={choiceRows}
+            change={(next) => change(() => next)}
+            pick={(row, event) => pickLine(false, row, event)}
+            move={reorder}
+            context={(row, event) => {
+              if (!choiceRows.includes(row)) pickLine(false, row, event)
+              else focus()
+              menu({ x: event.clientX, y: event.clientY })
+            }}
+          />
         )}
         <button
           className="table-plus add-column"
@@ -648,6 +698,22 @@ export function TableCanvas(props: Props) {
               }}
             >
               <DropdownMenuLabel>{label}</DropdownMenuLabel>
+              {m.choices && optionRows.length > 0 && (
+                <>
+                  <DropdownMenuItem disabled={!canUp} onSelect={() => reorder(optionRows, optionRows[0] - 1)}>
+                    <ArrowUp />
+                    선택지 위로<DropdownMenuShortcut>Alt ↑</DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    disabled={!canDown}
+                    onSelect={() => reorder(optionRows, optionRows.at(-1)! + 1)}
+                  >
+                    <ArrowDown />
+                    선택지 아래로<DropdownMenuShortcut>Alt ↓</DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                </>
+              )}
               <DropdownMenuItem onSelect={() => begin(cursor)}>
                 <TextCursorInput />셀 입력<DropdownMenuShortcut>Enter</DropdownMenuShortcut>
               </DropdownMenuItem>

@@ -100,6 +100,7 @@ import type { RailCircuitMark } from '../src/physics/electricity/rail-types'
 import { SignalControls, signalName } from './charts/SignalControls'
 import type { SignalPlotMark } from '../src/charts/signal-types'
 import { KeyControls } from './diagrams/KeyControls'
+import {ChoiceControls} from './charts/choices/ChoiceControls'
 import {NormalTableControls} from './probability/NormalTableControls'
 import type {TableMark} from '../src/charts/table-types'
 import {SectionControls} from './math/sections/SectionControls'
@@ -1078,7 +1079,8 @@ function Controls({
     return (
       <>
         <NormalTableControls mark={m as TableMark} base={base} update={update} />
-        <Section name="표 설정">{fields(m, ['type', 'rows', 'columns', 'name'])}</Section>
+        <ChoiceControls key={JSON.stringify(base)} mark={m as TableMark} base={base} update={update} />
+        <Section name="표 설정">{fields(m, ['type', 'rows', 'columns', 'name','choices'])}</Section>
         {m.columns && field(['columns'])}
         {table && <Spreadsheet sheet={table} update={update} title="표 내용" />}
         <Section name="셀 세부 설정" open={false}>

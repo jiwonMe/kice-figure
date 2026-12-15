@@ -80,6 +80,7 @@ export const presets = {
   climateChart: "월별 기온과 강수량",
   compositionChart: "연령층별 구성비, 누적 막대와 점",
   demographicChart: "연령별 인구와 성비",
+  choiceGrid: "선택지 조합표, 첫 행 (가) (나) 밑줄과 ①~⑤ 자동 번호",
   crossTable: "교차표, 대각선 머리글",
   fraction: "분수",
   coordinateGrid: "경위도 좌표망. 해안선 없는 위경도 격자와 지점. worldMap.coordinateGrid를 사용",
@@ -235,6 +236,7 @@ const templateTerms: [keyof typeof presets, RegExp][] = [
   ["capitalDistrict", /(?:수도권|서울).*확대(?:도|지도|삽도)|서울.*(?:구별|시군구).*지도/],
   ["commuterPlot", /(?:통근|통학|주간인구|축생략|구간생략).*(?:산점도|산포도|그래프)|산점도.*(?:생략|통근|통학)/],
   ["scatter", /산점도|산포도|산포그래프/],
+  ["choiceGrid", /선택지(?:조합|표|목록)|선지(?:표|조합)|(?:5지|오지)선다|(?:조합|객관식)표|조합(?:을|으로)?(?:표|선택지)|보기.*조합/],
   [
     "crossTable",
     /교차표|분할표|이원표|(?:사선|대각선)(?:으로나눈|이있는|을넣은)?(?:셀|머리글|표|헤더)|표.*(?:사선|대각선)|대각선.*자료표/,

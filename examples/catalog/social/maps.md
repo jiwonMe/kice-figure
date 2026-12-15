@@ -2,7 +2,7 @@
 
 # 사회탐구 지도·공간 분포
 
-[과목 목록](../../README.md) · 248 / 371개 편집 가능
+[과목 목록](../../README.md) · 249 / 371개 편집 가능
 
 지도와 함께 쓰인 표와 그래프 등 보조 분류를 포함합니다. **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -133,6 +133,7 @@
 | 2023 9월 | 14번 F01 | 위치점도 | 파형과 구간별 그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2023-SEP-hangukji-Q14-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-SEP-hangukji-Q14-F01) | [JSON](../../reference/2023-SEP-hangukji-Q14-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_한국지리_2023-SEP-hangukji-Q14-F01.png) |
 | 2023 9월 | 20번 F01 | 주제별 범주 분포도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2023-SEP-hangukji-Q20-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-SEP-hangukji-Q20-F01) | [JSON](../../reference/2023-SEP-hangukji-Q20-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/주제별%20범주%20분포도/대표_한국지리_2023-SEP-hangukji-Q20-F01.png) |
 | 2023 6월 | 1번 F01 | 격자·공간 레이어 중첩 | 격자 지도 | [편집](https://kice-figure.vercel.app/?figure=2023-JUN-hangukji-Q01-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-JUN-hangukji-Q01-F01) | [JSON](../../reference/2023-JUN-hangukji-Q01-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/격자·공간%20레이어%20중첩/대표_한국지리_2023-JUN-hangukji-Q01-F01.png) |
+| 2023 6월 | 4번 F01 | 행정구역·국가 식별도 | 자료지 · 표 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2023-JUN-hangukji-Q04-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-JUN-hangukji-Q04-F01) | [JSON](../../reference/2023-JUN-hangukji-Q04-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2023-JUN-hangukji-Q04-F01.png) |
 | 2023 6월 | 6번 F01 | 행정구역·국가 식별도 | 한국 지도 · 좌표 그래프 | [편집](https://kice-figure.vercel.app/?figure=2023-JUN-hangukji-Q06-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-JUN-hangukji-Q06-F01) | [JSON](../../reference/2023-JUN-hangukji-Q06-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2023-JUN-hangukji-Q06-F01.png) |
 | 2023 6월 | 9번 F01 | 위치점도 | 표 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2023-JUN-hangukji-Q09-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-JUN-hangukji-Q09-F01) | [JSON](../../reference/2023-JUN-hangukji-Q09-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_한국지리_2023-JUN-hangukji-Q09-F01.png) |
 | 2023 6월 | 10번 F01 | 지형도 등고선 평면 | 등치선 지도 | [편집](https://kice-figure.vercel.app/?figure=2023-JUN-hangukji-Q10-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-JUN-hangukji-Q10-F01) | [JSON](../../reference/2023-JUN-hangukji-Q10-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/지형도%20등고선%20평면/대표_한국지리_2023-JUN-hangukji-Q10-F01.png) |

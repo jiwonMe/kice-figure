@@ -44,12 +44,23 @@ export type TableRow = TableStyle & {height?: number; cells: TableCell[]};
 type Column = TableStyle & {width: number};
 type TableCaption = {text: string; align?: "left" | "center" | "right"; fontSize?: number; font?: string; gap?: number};
 
+/** A printed option number is a margin decoration. It follows the row
+ * position and never occupies a data column or a clipboard field. */
+export interface TableChoices {
+  header?: boolean;
+  numbering?: "circled" | "parentheses" | "number" | "latin";
+  numberSize?: number;
+  numberGap?: number;
+  underlineWidth?: number;
+  underlineOffset?: number;
+}
 interface TableLayout extends TableStyle {
   type: "table";
   name?: string;
   x: number;
   y: number;
   rowHeight?: number;
+  choices?: TableChoices;
   /** Additional horizontal space between digits in fixed, numeric cells. */
   digitSpacing?: number;
   snap?: boolean;
