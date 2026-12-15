@@ -104,7 +104,7 @@ import { PendulumControls } from './physics/mechanics/PendulumControls'
 import type { PendulumMark } from '../src/physics/mechanics/pendulum-types'
 import { RailControls } from './physics/electricity/RailControls'
 import type { RailCircuitMark } from '../src/physics/electricity/rail-types'
-import { SignalControls, signalName } from './charts/SignalControls'
+import { SignalControls } from './charts/SignalControls'
 import type { SignalPlotMark } from '../src/charts/signal-types'
 import { KeyControls } from './diagrams/KeyControls'
 import {ChoiceControls} from './charts/choices/ChoiceControls'
@@ -172,31 +172,12 @@ import { useLayoutEffect, useState } from 'react'
 import { Slider } from 'dialkit'
 import { SelectControl, Toggle } from './properties/DialFields'
 import {PaintField} from './properties/PaintField'
-import {
-  Cable,
-  Ellipsis,
-  Copy,
-  Trash2,
-  Maximize2,
-  LayoutGrid,
-  SlidersHorizontal,
-  Database,
-  CodeXml,
-  ArrowUp,
-  ArrowDown,
-} from 'lucide-react'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-  DropdownMenuItem,
-} from './components/ui/dropdown-menu'
+import { Cable, Trash2 } from 'lucide-react'
+import { InspectorHeader, offersDataTab } from './properties/InspectorHeader'
 import {
   at,
   lookup,
-  label,
   markPath,
-  names,
   node,
   orientBars,
   parent,
@@ -223,7 +204,6 @@ import type { WireRange } from '../src/circuits/circuit-edit'
 import type { CircuitComponent, CircuitInline, CircuitMark } from '../src/circuits/circuit-types'
 import { Spreadsheet } from './charts/Spreadsheet'
 import { recordSheet, tableSheet, removeMapPin } from '../src/workspace/sheet'
-import { LayerIcon } from './canvas/Layers'
 
 const devices: Record<CircuitComponent['kind'], string> = {
   resistor: '저항', variableResistor: '가변 저항', capacitor: '축전기', inductor: '코일',
@@ -587,6 +567,25 @@ type PartActions = {
   selectPart: (part:string, next?:FigureMark) => void
 }
 
+// Keep encoded layers in the same order as directly drawn ones. A dynamic
+// encoding still opens the original field/value editor inside its own row.
+function encodingGroups(keys: string[]) {
+  const groups: Record<string, string[]> = { '위치와 크기': [], 텍스트: [], '채우기와 선': [], '세부 표현': [] }
+  for (const key of keys) {
+    const group =
+      /^(x|x2|y|y2|xc|yc|width|height|size|dx|dy|angle|radius|theta|innerRadius|outerRadius|startAngle|endAngle|cornerRadius.*)$/.test(
+        key,
+      )
+        ? '위치와 크기'
+        : /^(font.*|align|baseline|text|lineHeight|limit|ellipsis|letterSpacing)$/.test(key)
+          ? '텍스트'
+          : /^(fill.*|stroke.*|opacity|shape|blend)$/.test(key)
+            ? '채우기와 선'
+            : '세부 표현'
+    groups[group].push(key)
+  }
+  return Object.entries(groups).filter(([, fields]) => fields.length)
+}
 function Controls({
   fitDialogue,
   fitPage,
@@ -1201,15 +1200,16 @@ function Controls({
             <DataFields key={i} doc={doc} path={[...base, 'data', i]} update={update} />
           ) : null,
         )}
-      {enc && (
-        <Section name="표현">
-          {Object.keys({ ...enc, ...defaults }).map((k) =>
-            k in enc
-              ? field(['encode', phase, k])
-              : field(['encode', phase, k, 'value'], defaults[k], title(k), k),
-          )}
-        </Section>
-      )}
+      {enc &&
+        encodingGroups(Object.keys({ ...enc, ...defaults })).map(([name, keys]) => (
+          <Section name={name} key={name}>
+            {keys.map((k) =>
+              k in enc
+                ? field(['encode', phase, k])
+                : field(['encode', phase, k, 'value'], defaults[k], title(k), k),
+            )}
+          </Section>
+        ))}
       {m.plot && <Section name="그래프 영역">{fields(m.plot, [], ['plot'])}</Section>}
       {Object.keys(m).some((k) => !['marks', 'type', 'encode', 'from', 'data', 'plot', 'name'].includes(k)) && (
         <Section name="세부 설정">
@@ -1251,101 +1251,67 @@ export function Inspector({
   update: Update
   action: (cmd: string) => void
 }) {
-  const [dataTab, set] = useState(() =>
-    !!memory.data?.active && memory.data.id === id && memory.data.focus === focusPart,
+  const selectedPart = focusPart
+  const hasData = offersDataTab(doc, id)
+  const [dataRequested, set] = useState(
+    () => !!memory.data?.active && memory.data.id === id && memory.data.focus === focusPart,
   )
+  const dataTab = hasData && dataRequested && !sizing?.single
   useLayoutEffect(() => {
     const changed = memory.data?.id !== id || memory.data.focus !== focusPart
-    if (focusPart && changed) set(false)
+    if (!hasData || (focusPart && changed)) set(false)
     memory.data = { id, focus: focusPart, active: dataTab }
-  }, [id, focusPart, dataTab, memory])
+  }, [hasData, id, focusPart, dataTab, memory])
   useLayoutEffect(() => {
     if (sizing?.single) set(false)
   }, [sizing?.single])
   const m = node(doc, id)
-  if(!focusPart&&m.type==='drawingGuide'&&m.annotations?.length===1&&!m.guides?.length&&!m.angles?.length&&!m.formula)focusPart='annotation:0'
-  const science=scienceKind(m.type)&&!dataTab?m as ScienceMark:undefined
-  const showNote=science&&annotationIndex(science,focusPart)>=0
+  if (
+    !focusPart &&
+    m.type === 'drawingGuide' &&
+    m.annotations?.length === 1 &&
+    !m.guides?.length &&
+    !m.angles?.length &&
+    !m.formula
+  )
+    focusPart = 'annotation:0'
+  const science = scienceKind(m.type) && !dataTab ? (m as ScienceMark) : undefined
+  const showNote = science && annotationIndex(science, focusPart) >= 0
   return (
-    <PropertyPanel>
-      <div className="tabs">
-        <button className={!dataTab ? 'active' : ''} onClick={() => set(false)}>
-          <SlidersHorizontal />
-          속성
-        </button>
-        <button className={dataTab ? 'active' : ''} onClick={() => set(true)}>
-          <Database />
-          데이터
-        </button>
-        <button data-ui-hint="JSON 편집" aria-label="JSON 편집" onClick={() => action('json')}>
-          <CodeXml />
-        </button>
-      </div>
-      <div key={JSON.stringify([id, dataTab, focusPart])} className="scroll">
-        <div className="object">
-          <span>
-            <LayerIcon m={m} />
-          </span>
-          <b>
-            {isLinked(m) ? m.name || m.parameters.spec.title
-              : m.type === 'bubbleChart' && m.dotRadius ? '산점도'
-              : m.type === 'signalPlot' ? signalName(m as SignalPlotMark)
-              : (m.type === 'glassware' && m.vessels?.length === 1) || (['group','drawingGuide','contourDrawing'].includes(m.type) && !m.name)
-              ? label(m, Number(id.split('.').at(-1)))
-              : (names[m.type] ?? m.type ?? '아트보드')}
-          </b>
-          <small data-ui-hint={m.type ?? 'page'} data-hint-overflow="">{m.type ?? 'page'}</small>
-          {toggleFrame && (
-            <button
-              aria-label="레이어 크기 조절"
-              aria-pressed={!!sizing?.single}
-              data-ui-hint="레이어 크기 조절" aria-description="S"
-              className="frame-toggle"
-              onClick={toggleFrame}
-            >
-              <Maximize2 />
-            </button>
-          )}
-          {id && (
-            <DropdownMenu>
-              <DropdownMenuTrigger aria-label="레이어 메뉴">
-                <Ellipsis />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onSelect={() => action('copy')}>
-                  <Copy />
-                  복제
-                </DropdownMenuItem>
-                {arrange && (
-                  <DropdownMenuItem onSelect={arrange}>
-                    <LayoutGrid />
-                    비교·선택지 배치
-                  </DropdownMenuItem>
-                )}
-                <DropdownMenuItem onSelect={() => action('up')}>
-                  <ArrowUp />
-                  앞으로
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => action('down')}>
-                  <ArrowDown />
-                  뒤로
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => action('delete')}>
-                  <Trash2 />
-                  {focusWire ? '도선 구간 삭제' : '삭제'}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
-        </div>
+    <PropertyPanel key={JSON.stringify([id, dataTab, focusPart, sizing?.single])}>
+      <InspectorHeader
+        {...{ doc, id, dataTab, hasData, focusWire, action, arrange, toggleFrame }}
+        focusPart={selectedPart}
+        resize={!!sizing?.single}
+        clear={() => selectPart('')}
+        switchTab={(data) => {
+          if (sizing?.single) toggleFrame?.()
+          set(data)
+        }}
+      />
+      <div className="scroll">
         {m.imprint && !dataTab && <ImprintControl id={id} imprint={m.imprint} update={update} />}
         {isLinked(m) && !dataTab && <LinkedProperties key={id} mark={m} id={id} update={update} />}
         {sizing && !dataTab && <SelectionSize plan={sizing} update={update} />}
-        {m.type==='image' && asPlate(m) && <Section name="그림 위에 그리기"><OpenIllustration mark={m} base={markPath(id)}/></Section>}
-        {science && !sizing?.single && <AnnotationControls mark={science} base={markPath(id)}
-          center={{x:(doc.page?.width??(typeof doc.width==="number"?doc.width:660))/2,y:(doc.page?.height??(typeof doc.height==="number"?doc.height:353))/2}}
-          {...{update,dataTab,focusPart,selectPart}}/>}
-        {!showNote&&(!sizing || dataTab || chartPanels(m))&&<Controls {...{ doc, id, update, fitPage, dataTab, focusPart, drawWire, selectPart, fitDialogue }} />}
+        {m.type === 'image' && asPlate(m) && (
+          <Section name="그림 위에 그리기">
+            <OpenIllustration mark={m} base={markPath(id)} />
+          </Section>
+        )}
+        {!showNote && (!sizing || dataTab || chartPanels(m)) && (
+          <Controls {...{ doc, id, update, fitPage, dataTab, focusPart, drawWire, selectPart, fitDialogue }} />
+        )}
+        {science && !sizing?.single && (
+          <AnnotationControls
+            mark={science}
+            base={markPath(id)}
+            center={{
+              x: (doc.page?.width ?? (typeof doc.width === 'number' ? doc.width : 660)) / 2,
+              y: (doc.page?.height ?? (typeof doc.height === 'number' ? doc.height : 353)) / 2,
+            }}
+            {...{ update, dataTab, focusPart, selectPart }}
+          />
+        )}
       </div>
     </PropertyPanel>
   )

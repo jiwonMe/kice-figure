@@ -284,7 +284,7 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
     </>
   )
   return (
-    <section aria-label={name(plan) + ' 위치와 크기'} className="selection-size">
+    <section aria-label={name(plan) + ' 위치와 크기'} className="selection-size" data-property-section={name(plan) + ' 위치와 크기'}>
       <header>
         <h3>{name(plan)} 위치와 크기</h3>
         <button

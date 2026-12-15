@@ -185,7 +185,12 @@ export function PrimitiveControls({
   const cap = v('strokeCap', 'butt')
   return (
     <>
-      <Section name={box ? '위치와 크기' : line ? '선의 양 끝점' : '위치'}>
+      <Section
+        name={box ? '위치와 크기' : line ? '선의 양 끝점' : '위치'}
+        summary={
+          box ? round(v('width', 80)) + ' × ' + round(v('height', 50)) : 'X ' + round(v('x')) + '  Y ' + round(v('y'))
+        }
+      >
         {num('x', 'X')}
         {num('y', 'Y')}
         {box && (
@@ -221,7 +226,7 @@ export function PrimitiveControls({
         {num('opacity', '불투명도', 1, unit)}
       </Section>
       {text && (
-        <Section name="텍스트">
+        <Section name="텍스트" summary={'크기 ' + round(size)}>
           <InspectorText
             name="내용"
             value={v('text', '')}
@@ -278,7 +283,10 @@ export function PrimitiveControls({
         </Section>
       )}
       {(box || symbol) && (
-        <Section name="채우기">
+        <Section
+          name="채우기"
+          summary={fillMode === 'none' ? '없음' : fillMode === 'solid' ? fill : radial ? '구형 명암' : '선형'}
+        >
           <div className="format-group fill-kinds">
             {(
               [
@@ -335,7 +343,14 @@ export function PrimitiveControls({
         </Section>
       )}
       {!text && (
-        <Section name="선">
+        <Section
+          name="선"
+          summary={
+            v('stroke', 'none') === 'none'
+              ? '없음'
+              : (dash.length ? '점선' : '실선') + ' · ' + round(v('strokeWidth', 1))
+          }
+        >
           {outline && (
             <div className="science-row">
               <button

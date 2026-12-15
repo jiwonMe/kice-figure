@@ -1,5 +1,5 @@
-import { createContext, useContext, useRef, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
-import { PropertyGroup, useProperty } from './property-store'
+import { useContext, useRef, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
+import { PropertyGroup, PropertySource, useProperty } from './property-store'
 import { TextControl } from 'dialkit'
 import { AngleDial, StepButton, numberMode, type NumberMode } from './DialAccessories'
 import { numericExpression } from '../../src/workspace/numeric-expression'
@@ -7,48 +7,29 @@ import { ChevronDown } from 'lucide-react'
 import './property.css'
 import './inspector.css'
 
-// Limit Alt-click to the current level. Nested sections keep their own state.
-type SetExpanded = (open: boolean) => void
-const Sections = createContext<Set<SetExpanded> | undefined>(undefined)
-function SectionLevel({ children }: { children: ReactNode }) {
-  const [sections] = useState(() => new Set<SetExpanded>())
-  return <Sections.Provider value={sections}>{children}</Sections.Provider>
-}
+import { useInspector, useSection, SectionLevel } from './PropertyNavigation'
+export { PropertyPanel, PropertyTools } from './PropertyNavigation'
 
-export function PropertyPanel({ className = '', children }: { className?: string; children: ReactNode }) {
+export function Section({
+  name,
+  children,
+  open = true,
+  summary,
+}: {
+  name: string
+  children: ReactNode
+  open?: boolean
+  summary?: string
+}) {
+  const { section, expand, mounted, toggle, inspector } = useSection(open)
+  const store = useContext(PropertySource)
   return (
-    <SectionLevel>
-      <aside
-        className={['right dialkit-root dialkit-panel-controls', className].join(' ').trim()}
-        data-mode="inline"
-      >
-        {children}
-      </aside>
-    </SectionLevel>
-  )
-}
-
-export function Section({ name, children, open = true }: { name: string; children: ReactNode; open?: boolean }) {
-  const [expand, set] = useState(open)
-  const siblings = useContext(Sections)
-  useEffect(() => {
-    siblings?.add(set)
-    return () => {
-      siblings?.delete(set)
-    }
-  }, [siblings])
-
-  function toggle(next: boolean, all: boolean) {
-    if (all && siblings) siblings.forEach((change) => change(next))
-    else set(next)
-  }
-  return (
-    <section className="props">
+    <section ref={section} className="props" data-property-section={name}>
       <button
         type="button"
         onClick={(e) => toggle(!expand, e.altKey)}
         aria-expanded={expand}
-        data-ui-hint={siblings ? name + ' · 클릭해 접거나 펼치기 · Alt로 같은 단계 모두 변경' : undefined}
+        data-ui-hint={inspector ? name + ' · 클릭해 접거나 펼치기 · Alt로 같은 단계 모두 변경' : undefined}
         onKeyDown={(e) => {
           if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
           e.preventDefault()
@@ -57,12 +38,19 @@ export function Section({ name, children, open = true }: { name: string; childre
         }}
       >
         {name}
+        {!expand && summary && <small className="section-summary" aria-hidden="true" data-summary={summary} />}
         <ChevronDown />
       </button>
-      {expand && (
+      {mounted && (
         <div className="fields">
           <PropertyGroup.Provider value={name}>
-            {siblings ? <SectionLevel>{children}</SectionLevel> : children}
+            {inspector ? (
+              <PropertySource.Provider value={expand ? store : null}>
+                <SectionLevel>{children}</SectionLevel>
+              </PropertySource.Provider>
+            ) : (
+              children
+            )}
           </PropertyGroup.Provider>
         </div>
       )}
@@ -86,6 +74,8 @@ export function InspectorText({
   return (
     <div
       className="inspector-text"
+      data-property-name={name}
+      data-property-kind="text"
       data-inspector-field=""
       onBlur={() => {
         composing.current = false
@@ -196,13 +186,14 @@ export function Numeric({
   }
   const parsed = draft === undefined ? undefined : numericExpression(draft)
   const invalid = draft !== undefined && parsed === undefined
-  const panel = useContext(Sections)
+  const panel = useInspector()
   const mode = chip || !panel ? 'plain' : (dial ?? numberMode(name, bounds))
   const ratio = Math.max(0, Math.min(1, ((parsed ?? value) - lo) / (hi - lo || 1)))
   const accessories = { name, value, bounds, change }
   return (
     <div
       className="numeric-field"
+      data-property-name={name}
       data-dial={mode}
       data-inspector-field={['X', 'Y', 'W', 'H', 'ΔX', 'ΔY'].includes(compact) ? undefined : ''}
       data-pair={chip || name.startsWith('변수 ') ? undefined : compact}

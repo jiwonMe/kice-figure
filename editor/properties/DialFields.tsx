@@ -8,6 +8,8 @@ export function Toggle(props: ComponentProps<typeof ToggleField>) {
   return (
     <div
       className="inspector-toggle"
+      data-property-name={props.label}
+      data-property-kind="flag"
       data-inspector-field=""
       role="group"
       aria-label={props.label}
@@ -58,7 +60,12 @@ export function Pick({
 }) {
   useProperty({ kind: 'choice', name: label, value, choices: options, change })
   return (
-    <label className="science-select" data-inspector-field="">
+    <label
+      className="science-select"
+      data-property-name={label}
+      data-property-kind="choice"
+      data-inspector-field=""
+    >
       <span>{label}</span>
       {/* A displayed default part can still need explicit selection to show its handles. */}
       <SearchSelect aria-label={label} value={value} onValueChange={change} allowReselect>

@@ -35,7 +35,7 @@ export function Spreadsheet(props: Props) {
   const [large, expand] = useState(false)
   const { title, sheet } = props
   return (
-    <div className="spreadsheet">
+    <div className="spreadsheet" data-property-section={title}>
       <div className="sheet-title">
         <Table2 />
         <strong>{title}</strong>

@@ -250,7 +250,7 @@ export function PendulumControls(props: ScienceProps<PendulumMark>) {
   }
   return (
     <>
-      <Section name="진자와 원호 운동">
+      <Section name="편집 대상" summary={options.find(([id]) => id === key)?.[1]}>
         <Pick label="편집할 부분" value={key} options={options} change={(v) => selectPart(v)} />
         {extra}
       </Section>

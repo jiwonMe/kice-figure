@@ -22,7 +22,7 @@ export function PresenterControls(props: ScienceProps<Presenter>) {
   }
   return (
     <>
-      <Section name="인물 삽화">
+      <Section name="인물 선택" summary={source.title}>
         <PortraitPicker mark={m} choose={swap} />
         <div className="science-row portrait-facing">
           {(
@@ -49,7 +49,7 @@ export function PresenterControls(props: ScienceProps<Presenter>) {
           )}
         </div>
       </Section>
-      <Section name="크기와 인쇄">
+      <Section name="크기와 인쇄" summary={Math.round(scale * 1000) / 10 + '%'}>
         <Numeric
           name="인물 높이"
           bounds={[1, 4000, 0.1]}
@@ -95,7 +95,7 @@ export function PresenterControls(props: ScienceProps<Presenter>) {
         <PortraitActions mark={m} key={m.pose} />
         <p className="science-help">{tip ? '손끝을 끌어 가리킬 곳을 지정하세요. ' : ''}SVG에는 인물만 담깁니다.</p>
       </Section>
-      <Section name="위치" open={false}>
+      <Section name="위치" open={false} summary={'X ' + Math.round(m.x) + '  Y ' + Math.round(m.y)}>
         {num(['x'], 'X')}
         {num(['y'], 'Y')}
       </Section>

@@ -3,7 +3,7 @@ import { scaleTool } from '../../src/charts/number-line-edit'
 import { axesTool } from '../../src/charts/plot-compose'
 import { flowTool } from '../../src/diagrams/flow-compose'
 import { PaintField } from '../properties/PaintField'
-import { Numeric, Section, PropertyPanel } from '../properties/PropertyControls'
+import { Numeric, Section, PropertyPanel, PropertyTools } from '../properties/PropertyControls'
 import {
   connectorTool,
   defaults,
@@ -57,7 +57,7 @@ export function DrawingInspector({
     label: string,
   ) => (
     <button
-      className="draw-switch" data-inspector-field=""
+      className="draw-switch" data-property-name={label} data-property-kind="flag" data-inspector-field=""
       role="checkbox"
       aria-checked={style[field]}
       onClick={() => set({ [field]: !style[field] })}
@@ -74,6 +74,7 @@ export function DrawingInspector({
         </span>
         <b>{name}</b>
         <small>{key}</small>
+        <PropertyTools />
         <button data-ui-hint="" aria-label="선택 도구로 돌아가기" onClick={cancel}>
           <X />
         </button>

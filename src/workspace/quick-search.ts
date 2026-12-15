@@ -12,7 +12,7 @@ const compact = (s: string) =>
     .normalize("NFKC")
     .toLowerCase()
     .replace(/[\s·_-]+/gu, "");
-const initial = (s: string) => s.replace(/[가-힣]/gu, (ch) => ch.normalize("NFD")[0]);
+export const hangulInitials = (s: string) => s.replace(/[가-힣]/gu, (ch) => ch.normalize("NFD")[0]);
 
 /** Build once when opening the palette. Titles outrank individual aliases,
  * which outrank partial words, category matches and initials. */
@@ -21,7 +21,7 @@ export function quickIndex<T extends QuickItem>(items: T[]) {
     const title = compact(item.title);
     const words = (item.aliases ?? "").split(/\s+/u).map(compact);
     const terms = [title, words.join(""), compact(item.group ?? "")].join(" ");
-    return {item, title, words, terms, consonants: initial(terms)};
+    return {item, title, words, terms, consonants: hangulInitials(terms)};
   });
   return (query: string, scope: SearchScope = "전체", history: readonly string[] = []) => {
     const q = compact(query),

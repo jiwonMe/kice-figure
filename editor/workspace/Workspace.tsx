@@ -1,7 +1,7 @@
 import { CheckBox } from '@/components/ui/check'
 import { allowed, allowAnalytics, productionAnalytics, privacySignal } from './analytics'
 import { DocumentName, type DocumentActions } from './RecentDocuments'
-import { useState, type ReactNode } from 'react'
+import { useState, useEffect, useRef, type ReactNode } from 'react'
 import {
   ChartNoAxesColumn,
   ChevronDown,
@@ -287,8 +287,27 @@ type OutputProps = {
   zoom: (el: HTMLDivElement | null) => void
 }
 export function OutputBar({ preview, view, open, toggle, saveJson, saveSvg, enabled, zoom }: OutputProps) {
+  const bar = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (preview || !enabled) return
+    function shortcut(e: KeyboardEvent) {
+      if (e.code !== 'KeyF' || !(e.metaKey || e.ctrlKey) || !e.shiftKey || e.altKey || e.isComposing) return
+      if (!bar.current?.offsetWidth || document.querySelector('[role=dialog],[role=menu]')) return
+      e.preventDefault()
+      e.stopPropagation()
+      // A folded inspector is not always mounted, particularly on mobile.
+      const search = () => bar.current?.parentElement?.querySelector<HTMLButtonElement>('.property-find')?.click()
+      if (open) search()
+      else {
+        toggle()
+        requestAnimationFrame(search)
+      }
+    }
+    window.addEventListener('keydown', shortcut, true)
+    return () => window.removeEventListener('keydown', shortcut, true)
+  }, [enabled, preview, open, toggle])
   return (
-    <div className="panel-bar output-bar">
+    <div ref={bar} className="panel-bar output-bar">
       <div ref={zoom} className="zoom-location" />
       <div className="spacer" />
       <button
@@ -332,6 +351,8 @@ const shortcuts = [
     ['손 도구', 'H'],
     ['도판 AI 열기', mod + 'K'],
     ['빠른 검색', '/ · ' + mod + '⇧P'],
+    ['속성 찾기', mod + '⇧F'],
+    ['같은 단계의 속성 묶음 접기·펼치기', 'Alt + 제목 클릭'],
     ['사각형 / 원 / 선', 'R / O / L'],
     ['펜 / 연필', 'P / Shift P'],
     ['화살표 / 치수선 / 각도', 'Shift L / D / A'],

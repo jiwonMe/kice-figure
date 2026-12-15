@@ -21,7 +21,11 @@ export function AnnotationControls(props: ScienceProps<ScienceMark> & { center: 
     y = center.y - (m.y ?? 0)
   const targets = notes.map((n, j): [string, string] => [annotationKey(m, j), j + 1 + ' · ' + annotationName(n)])
   return (
-    <Section name={'주석' + (notes.length ? ' · ' + notes.length : '')} open={!!item}>
+    <Section
+      name={'주석' + (notes.length ? ' · ' + notes.length : '')}
+      open={!!item}
+      summary={!notes.length ? '텍스트 · 화살표 추가' : undefined}
+    >
       {item && (
         <div className="science-row">
           <button onClick={() => selectPart('')}>

@@ -1,0 +1,350 @@
+/* Selection identity and mode controls stay in view when the property list scrolls. */
+.right.dialkit-root {
+  position: relative;
+  isolation: isolate;
+}
+.property-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.right.dialkit-root .property-content > .tabs {
+  height: 42px;
+  padding-inline: 10px 8px;
+  gap: 2px;
+  background: var(--surface);
+}
+.right.dialkit-root .property-content .tabs > button {
+  flex: none;
+  min-width: 26px;
+  padding-inline: 7px;
+  gap: 4px;
+}
+.right.dialkit-root .property-content .tabs > button:last-child {
+  padding: 0;
+  margin-left: 0;
+  color: var(--sub);
+}
+.right.dialkit-root .property-content > .object {
+  flex: none;
+  padding-inline: 13px 8px;
+  gap: 7px;
+  height: 49px;
+}
+.right.dialkit-root .property-content > .object > b {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: none;
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+.right.dialkit-root .property-content > .object > span {
+  flex: none;
+  color: #8ad2ff;
+  background: #0d99ff20;
+  width: 24px;
+  height: 24px;
+}
+.right.dialkit-root .property-content > .object > button {
+  min-width: 26px;
+  height: 27px;
+  padding: 0;
+  flex: none;
+  border-radius: 6px;
+}
+.right.dialkit-root .property-content > .object > button.frame-toggle {
+  width: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-inline: 7px;
+  background-color: var(--dial-surface);
+  color: var(--dial-text-label);
+}
+.right.dialkit-root .property-content > .object > button.frame-toggle[aria-pressed='true'] {
+  background-color: #0d99ff25;
+  color: #84d2ff;
+}
+.right.dialkit-root .object .frame-toggle em {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.right.dialkit-root .property-content > .object > :is(button, .property-tools) + button {
+  margin-left: 0;
+}
+.right.dialkit-root .property-tools {
+  display: flex;
+  margin-left: auto;
+  align-items: center;
+  gap: 2px;
+}
+/* Shortcuts live in the editor tooltip. DialKit's default absolute badge
+   would cover the middle of the scrolled property list and intercept clicks. */
+.right.dialkit-root .property-tools [aria-keyshortcuts]::before {
+  content: none;
+}
+.right.dialkit-root .property-tools button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 27px;
+  padding: 0;
+  min-width: 0;
+  color: var(--sub);
+  border-radius: 6px;
+  margin: 0;
+}
+.right.dialkit-root .property-tools button svg,
+.right.dialkit-root .property-content > .tabs > button:last-child svg {
+  width: 15px;
+  height: 15px;
+}
+.right.dialkit-root .property-tools button:hover,
+.right.dialkit-root .property-content > .object > button:hover {
+  background-color: var(--dial-surface-hover);
+  color: var(--dial-text-primary);
+}
+.right.dialkit-root .property-content > .scroll {
+  min-height: 0;
+  padding: 0 0 32px;
+  overscroll-behavior: contain;
+  scroll-padding-block: 10px;
+  overflow-anchor: none;
+}
+.right.dialkit-root .property-content > .scroll > .props {
+  padding: 9px 12px 11px;
+  border-bottom: 1px solid var(--row-line);
+}
+.right.dialkit-root .property-content > .scroll > .props > button {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #e8e8ec;
+  min-height: 24px;
+}
+.right.dialkit-root .property-content > .scroll > .props > button svg {
+  color: var(--sub);
+}
+.right.dialkit-root .property-content > .scroll > .props > button[aria-expanded='false'] {
+  color: #b6b6bd;
+}
+.right.dialkit-root .property-content .props > .fields > .props > button {
+  justify-content: flex-start;
+  gap: 5px;
+}
+.right.dialkit-root .property-content .props > .fields > .props > button svg {
+  order: -1;
+}
+.property-finder {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface);
+  padding: 10px 9px;
+}
+.property-finder .finder-input {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 8px;
+  background: #ffffff0d;
+  color: #bcbcc3;
+  height: 34px;
+  padding: 0 5px 0 9px;
+  box-shadow: inset 0 0 0 1px var(--row-line);
+}
+.property-finder .finder-input:focus-within {
+  box-shadow: inset 0 0 0 1.25px var(--blue);
+}
+.right.dialkit-root .property-finder .finder-input input {
+  flex: 1;
+  min-width: 0;
+  outline: 0;
+  font-size: 12.5px;
+  background: none;
+  color: white;
+}
+.right.dialkit-root .property-finder svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.right.dialkit-root .property-finder .finder-input button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  color: var(--sub);
+  border-radius: 5px;
+}
+.right.dialkit-root .property-finder .finder-input button:hover {
+  background-color: var(--dial-surface-hover);
+}
+.property-finder .finder-title {
+  color: var(--sub);
+  margin: 15px 7px 7px;
+  font-weight: 520;
+  font-size: 11.5px;
+}
+.property-finder .finder-list {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.property-finder [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  min-height: 36px;
+  color: var(--dial-text-label);
+}
+.property-finder [role='option'] > div {
+  flex: 1;
+  min-width: 0;
+}
+.property-finder [role='option'] b,
+.property-finder [role='option'] small {
+  display: block;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.property-finder [role='option'] small {
+  font-size: 11px;
+  color: var(--sub);
+  margin-top: 1px;
+}
+.property-finder [role='option'][aria-selected='true'] {
+  background-color: #0d99ff27;
+  color: #f5faff;
+}
+.property-finder [role='option'][aria-selected='true'] svg {
+  color: #82cdff;
+}
+.property-finder [role='option'] svg:last-child {
+  opacity: 0.65;
+  width: 13px;
+}
+.property-finder > p {
+  padding: 24px 16px;
+  color: var(--sub);
+  text-align: center;
+  word-break: keep-all;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.property-finder footer {
+  margin-top: auto;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 11px 2px 1px;
+  border-top: 1px solid var(--row-line);
+  color: var(--sub);
+  font-size: 11px;
+}
+.property-finder kbd {
+  font: inherit;
+  border: 1px solid #ffffff1f;
+  border-radius: 4px;
+  line-height: 18px;
+  min-width: 18px;
+  text-align: center;
+  padding: 0 4px;
+}
+.property-finder kbd:nth-of-type(n + 3) {
+  margin-left: 4px;
+}
+@container (max-width:265px) {
+  .right.dialkit-root .property-content .tabs > button:not(:last-child) svg,
+  .right.dialkit-root .object .frame-toggle em,
+  .right.dialkit-root.draw-inspector .object small {
+    display: none;
+  }
+  .right.dialkit-root .property-content .tabs > button:not(:last-child) {
+    padding-inline: 6px;
+  }
+}
+.right.dialkit-root .object .property-identity {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.right.dialkit-root .object .property-identity b {
+  width: 100%;
+  max-width: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  line-height: 18px;
+}
+.right.dialkit-root .object .property-identity button {
+  display: flex;
+  justify-content: flex-start;
+  gap: 1px;
+  width: auto;
+  max-width: 100%;
+  height: 17px;
+  color: #85cfff;
+  margin: 1px 0 0 -3px;
+  padding: 0;
+}
+.right.dialkit-root .object .property-identity button:hover {
+  color: #b2e4ff;
+  background: transparent;
+}
+.right.dialkit-root .object .property-identity button svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+.right.dialkit-root .object .property-identity em {
+  font-size: 11px;
+  font-style: normal;
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.right.dialkit-root .property-content > .object:has(.property-identity button) {
+  height: 56px;
+}
+.right.dialkit-root .property-content > .object .property-identity + button {
+  margin-left: 0;
+}
+.right.dialkit-root .section-summary {
+  min-width: 0;
+  max-width: 55%;
+  margin-left: auto;
+  margin-right: 6px;
+  color: var(--sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 440;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.section-summary::before {
+  content: attr(data-summary);
+}
+.right.dialkit-root .property-content > .tabs:not(:has(> button[aria-pressed] + button[aria-pressed])) .active {
+  padding-left: 3px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+}

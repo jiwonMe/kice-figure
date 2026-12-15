@@ -1,0 +1,295 @@
+import {
+  createContext,
+  useContext,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from 'react'
+import {
+  CheckSquare2,
+  ChevronRight,
+  ChevronsDownUp,
+  ChevronsUpDown,
+  Hash,
+  Layers3,
+  ListFilter,
+  Palette,
+  Search,
+  Type,
+  X,
+} from 'lucide-react'
+import { findProperties, propertyIndex, type PropertyEntry } from './property-index'
+import './property-navigation.css'
+
+export type SetExpanded = (open: boolean) => void
+const Sections = createContext<Set<SetExpanded> | null>(null)
+export function SectionLevel({ children }: { children: ReactNode }) {
+  const [sections] = useState(() => new Set<SetExpanded>())
+  return <Sections.Provider value={sections}>{children}</Sections.Provider>
+}
+type Navigation = {
+  indexing: boolean
+  open: () => void
+  register: Map<HTMLElement, SetExpanded>
+  refresh: () => void
+  folded: boolean
+  canFold: boolean
+  fold: () => void
+}
+const Navigation = createContext<Navigation | null>(null)
+export function useInspector() {
+  return !!useContext(Sections)
+}
+export function useSection(open: boolean) {
+  const [expand, set] = useState(open)
+  const siblings = useContext(Sections)
+  const nav = useContext(Navigation)
+  const section = useRef<HTMLElement>(null)
+  const register = nav?.register,
+    refresh = nav?.refresh
+  useLayoutEffect(() => {
+    const element = section.current
+    if (!element || !register || !siblings) return
+    siblings.add(set)
+    register.set(element, set)
+    refresh?.()
+    return () => {
+      siblings.delete(set)
+      register.delete(element)
+      refresh?.()
+    }
+  }, [register, refresh, siblings])
+  useLayoutEffect(() => {
+    refresh?.()
+  }, [expand, refresh])
+  function toggle(next: boolean, all: boolean) {
+    if (all && siblings) siblings.forEach((change) => change(next))
+    else set(next)
+  }
+  return { section, expand, mounted: expand || nav?.indexing, toggle, inspector: !!nav }
+}
+
+const icons: Record<string, typeof Hash> = { text: Type, paint: Palette, flag: CheckSquare2, choice: ListFilter }
+function PropertyFinder({
+  root,
+  close,
+  go,
+}: {
+  root: RefObject<HTMLDivElement | null>
+  close: (restore?: boolean) => void
+  go: (entry: PropertyEntry) => void
+}) {
+  const list = useId(),
+    [query, search] = useState(''),
+    [active, select] = useState(0)
+  const [entries, index] = useState<PropertyEntry[]>([])
+  const box = useRef<HTMLInputElement>(null),
+    results = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (root.current) index(propertyIndex(root.current))
+    box.current?.focus()
+  }, [root])
+  const matches = findProperties(entries, query)
+  useLayoutEffect(() => {
+    results.current?.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' })
+  }, [active, query])
+  const empty = !query.trim()
+  return (
+    <div
+      className="property-finder"
+      role="search"
+      aria-label="선택한 대상의 속성 찾기"
+      onKeyDown={(e) => {
+        e.stopPropagation()
+        if (e.nativeEvent.isComposing || e.keyCode === 229) return
+        if (e.key === 'Escape') {
+          e.preventDefault()
+          close()
+          return
+        }
+        if (e.target !== box.current || !matches.length) return
+        if (e.key === 'Enter') {
+          e.preventDefault()
+          go(matches[active])
+        }
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault()
+          select((i) => (i + (e.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length)
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) close(false)
+      }}
+    >
+      <div className="finder-input">
+        <Search />
+        <input
+          ref={box}
+          role="combobox"
+          aria-autocomplete="list"
+          aria-label="속성 검색"
+          placeholder="이름이나 초성으로 속성 찾기"
+          value={query}
+          autoComplete="off"
+          spellCheck={false}
+          aria-expanded
+          aria-controls={list}
+          aria-activedescendant={matches[active] ? list + '-' + active : undefined}
+          onChange={(e) => {
+            search(e.target.value)
+            select(0)
+            if (results.current) results.current.scrollTop = 0
+          }}
+        />
+        <button type="button" aria-label="속성 검색 닫기" data-ui-hint="닫기 · Esc" onClick={() => close()}>
+          <X />
+        </button>
+      </div>
+      <div className="finder-title" role="status">
+        {empty ? '섹션 바로가기' : '검색 결과 · ' + matches.length}
+      </div>
+      <div ref={results} className="finder-list" role="listbox" aria-label="속성 검색 결과" id={list}>
+        {matches.map((entry, i) => {
+          const Icon = entry.section ? Layers3 : (icons[entry.kind ?? ''] ?? Hash)
+          return (
+            <div
+              role="option"
+              key={i}
+              aria-selected={active === i}
+              id={list + '-' + i}
+              onPointerMove={() => select(i)}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => go(entry)}
+            >
+              <Icon />
+              <div>
+                <b>{entry.title}</b>
+                {entry.path.length > 0 && <small>{entry.path.join(' › ')}</small>}
+              </div>
+              <ChevronRight />
+            </div>
+          )
+        })}
+      </div>
+      {!matches.length && (
+        <p>
+          {empty
+            ? '지금 편집할 수 있는 섹션이 없습니다.'
+            : '일치하는 속성이 없습니다. 다른 이름으로 검색해 보세요.'}
+        </p>
+      )}
+      <footer>
+        <kbd>↑</kbd>
+        <kbd>↓</kbd> 이동 <kbd>Enter</kbd> 선택 <kbd>Esc</kbd> 닫기
+      </footer>
+    </div>
+  )
+}
+
+export function PropertyPanel({ className = '', children }: { className?: string; children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null)
+  const [indexing, show] = useState(false)
+  const [register] = useState(() => new Map<HTMLElement, SetExpanded>())
+  const [fold, setFold] = useState<'none' | 'open' | 'closed'>('none')
+  const sections = () => [...register.keys()].filter((e) => !e.parentElement?.closest('.props'))
+  const [refresh] = useState(() => () => {
+    const top = sections()
+    setFold(
+      !top.length
+        ? 'none'
+        : top.some((e) => e.firstElementChild?.getAttribute('aria-expanded') === 'true')
+          ? 'open'
+          : 'closed',
+    )
+  })
+  const folded = fold === 'closed'
+  function foldAll() {
+    for (const section of sections()) register.get(section)?.(folded)
+    root.current?.querySelector('.scroll')?.scrollTo({ top: 0 })
+  }
+  function close(restore = true) {
+    show(false)
+    if (!restore) return
+    requestAnimationFrame(() =>
+      root.current?.querySelector<HTMLButtonElement>('.property-find')?.focus({ preventScroll: true }),
+    )
+  }
+  function go({ element, section }: PropertyEntry) {
+    for (const [section, set] of register) if (section.contains(element)) set(true)
+    for (
+      let ancestor: HTMLElement | null = element;
+      ancestor && ancestor !== root.current;
+      ancestor = ancestor.parentElement
+    ) {
+      if (ancestor instanceof HTMLDetailsElement) ancestor.open = true
+    }
+    show(false)
+    requestAnimationFrame(() => {
+      if (!root.current?.contains(element)) return
+      const initial = section
+        ? element.querySelector<HTMLElement>(':scope > button,:scope > summary,.sheet-title button,header button')
+        : element.matches('button')
+          ? element
+          : (element.querySelector<HTMLElement>(
+              'input:enabled,textarea:enabled,button[data-active=true],button[role=combobox]',
+            ) ?? element.querySelector<HTMLElement>('button:enabled'))
+      initial?.focus({ preventScroll: true })
+      element.scrollIntoView({ block: section ? 'start' : 'center', inline: 'nearest' })
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        element.animate([{ outline: '2px solid #40aaff' }, { outline: '2px solid transparent' }], {
+          duration: 1100,
+        })
+    })
+  }
+  const nav = {
+    indexing,
+    open: () => show(true),
+    register,
+    refresh,
+    folded,
+    canFold: fold !== 'none',
+    fold: foldAll,
+  }
+  return (
+    <aside
+      className={['right dialkit-root dialkit-panel-controls', className].join(' ').trim()}
+      data-mode="inline"
+    >
+      <Navigation.Provider value={nav}>
+        <div ref={root} className="property-content" inert={indexing}>
+          <SectionLevel>{children}</SectionLevel>
+        </div>
+        {indexing && <PropertyFinder root={root} close={close} go={go} />}
+      </Navigation.Provider>
+    </aside>
+  )
+}
+
+export function PropertyTools() {
+  const nav = useContext(Navigation)
+  if (!nav) return null
+  const Fold = nav.folded ? ChevronsUpDown : ChevronsDownUp
+  const title = nav.folded ? '모든 섹션 펼치기' : '모든 섹션 접기'
+  return (
+    <div className="property-tools">
+      <button
+        type="button"
+        className="property-find"
+        aria-keyshortcuts="Control+Shift+f Meta+Shift+f"
+        aria-label="속성 찾기"
+        data-ui-hint="속성 찾기 · ⌘/Ctrl ⇧ F"
+        onClick={nav.open}
+      >
+        <Search />
+      </button>
+      {nav.canFold && (
+        <button type="button" aria-label={title} data-ui-hint={title} onClick={nav.fold}>
+          <Fold />
+        </button>
+      )}
+    </div>
+  )
+}

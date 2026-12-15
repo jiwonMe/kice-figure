@@ -20,7 +20,7 @@ import { PathMenu } from '../drawing/PathTools'
 import { printPage } from '../../src/workspace/artboard'
 import type { FitPage } from './Artboard'
 import { pointNames, type PointNames } from '../../src/charts/plot-points'
-import { Numeric, PropertyPanel } from '../properties/PropertyControls'
+import { Numeric, PropertyPanel, PropertyTools } from '../properties/PropertyControls'
 import { PaintField } from '../properties/PaintField'
 import { useState } from 'react'
 import {
@@ -444,7 +444,7 @@ function SharedField({
     if (field.mixed || String(field.value) !== v) write(field.write(numeric ? +v : v))
   }
   return (
-    <label className="common-field" data-inspector-field="">
+    <label className="common-field" data-property-name={title} data-inspector-field="">
       <span>{title}</span>
       <input
         aria-label={title}
@@ -498,6 +498,7 @@ export function MultiInspector({
         <b>
           {t.count}개 {inside ? '요소' : '레이어'} 선택
         </b>
+        <PropertyTools />
         <button data-ui-hint="" aria-label="JSON 편집" onClick={json}>
           <CodeXml />
         </button>
@@ -506,7 +507,7 @@ export function MultiInspector({
         {t.sizing && <SelectionSize plan={t.sizing} update={update} />}
         {t.pinIds && <PinBatch tools={t} update={update}/>}
         {t.zone && <ZoneBatch tools={t} update={update}/>}
-        {t.grid&&parts.length>0&&parts.every(p=>p.focus.startsWith('gCell:')) ? <GridBatch tools={t} update={update}/> : <section>
+        {t.grid&&parts.length>0&&parts.every(p=>p.focus.startsWith('gCell:')) ? <GridBatch tools={t} update={update}/> : <section data-property-section="정렬 및 간격">
           <h3>정렬 및 간격</h3>
           <div className="multi-align">
             {alignments.map(([key, title, Icon], i) => (
@@ -540,7 +541,7 @@ export function MultiInspector({
           <p>{t.canMove ? '방향키로 이동 · Shift로 10씩 이동' : '위치가 데이터에 연결된 레이어가 있습니다.'}</p>
         </section>}
         {!inside && (
-          <section className="shared-style">
+          <section className="shared-style" data-property-section="공통 스타일">
             {(
               [
                 ['fontSize', '글자 크기'],
@@ -556,7 +557,7 @@ export function MultiInspector({
             })}
           </section>
         )}
-        <section className="multi-actions">
+        <section className="multi-actions" data-property-section="선택 항목 작업">
           {t.canWrapDialogue && (
             <button onClick={() => t.run('dialogue')}>
               <MessagesSquare />
@@ -610,7 +611,7 @@ export function MultiInspector({
             삭제
           </button>
         </section>
-        <section>
+        <section data-property-section="선택 목록">
           <h3>
             선택 목록<button onClick={() => t.run('clear')}>선택 해제</button>
           </h3>

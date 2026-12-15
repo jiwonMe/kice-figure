@@ -48,7 +48,7 @@ export function SpinnerControls(props: ScienceProps<Spinner>) {
   }
   return (
     <>
-      <Section name="문구 회전판">
+      <Section name="칸 편집" summary={active + 1 + ' / ' + n + '칸'}>
         <div className="spinner-overview">
           <svg viewBox="-61 -61 122 122" aria-hidden="true">
             {sectors.map((q) => {
@@ -145,7 +145,7 @@ export function SpinnerControls(props: ScienceProps<Spinner>) {
           글자를 두 번 눌러 수정하세요. 원 둘레에서 T는 문구를 옮기고, 점은 두 칸의 비율을 바꿉니다.
         </p>
       </Section>
-      <Section name="원판과 화살표">
+      <Section name="원판과 화살표" summary={'반지름 ' + round(r) + ' · ' + round(angle) + '°'}>
         <Numeric
           name="반지름"
           value={r}
@@ -165,7 +165,7 @@ export function SpinnerControls(props: ScienceProps<Spinner>) {
         {num(['strokeWidth'], '선 굵기', pen, 0.1, 40)}
         {text(['stroke'], '선 색상', '#101010')}
       </Section>
-      <Section name="문구 배치">
+      <Section name="문구 배치" summary={'본문 ' + round(fs)}>
         {toggle(['fit'], '칸에 맞춰 축소', true)}
         {num(['titleSize'], '제목 크기', fs * 1.14, 1, 150)}
         {num(['fontSize'], '본문 크기', fs, 1, 150)}
