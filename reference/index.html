@@ -1,5 +1,22 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>탐구 이미지 자료실</title><link rel="stylesheet" href="gallery.css"><script defer src="목록.js"></script><script defer src="gallery.js"></script></head>
-<body><main><header><p class="kicker">기출 자료 · 이미지 색인</p><h1>탐구 이미지 자료실</h1><p>분류를 좁히거나 문항 ID·과목을 검색하세요. 이미지를 누르면 원본을 볼 수 있습니다.</p></header>
-<section class="filters" aria-label="자료 찾기"><label>대분류<select id="mode"><option value="">전체 대분류</option></select></label><label>세부 유형<select id="sub"><option value="">전체 세부 유형</option></select></label><label>검색<input id="query" type="search" placeholder="문항 ID 또는 과목명" autocomplete="off"></label><label>정렬<select id="sort"><option value="type">분류순</option><option value="new">최신 연도순</option><option value="id">문항 ID순</option></select></label><div class="actions"><label class="check"><input type="checkbox" id="hold">보류·재검토 포함</label><button id="reset" type="button">조건 초기화</button></div></section>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>탐구 이미지 자료실</title>
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="search-select.css">
+  <script defer src="목록.js"></script>
+  <script defer src="search-select.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body><main>
+<header><p class="kicker">기출 자료 · 이미지 색인</p><h1>탐구 이미지 자료실</h1><p>분류를 좁히거나 문항 ID·과목을 검색하세요. 이미지를 누르면 원본을 볼 수 있습니다.</p></header>
+<section class="filters" aria-label="자료 찾기">
+  <label>대분류<button id="mode" type="button" aria-label="대분류"></button></label>
+  <label>세부 유형<button id="sub" type="button" aria-label="세부 유형"></button></label>
+  <label>검색<input id="query" type="search" placeholder="문항 ID 또는 과목명" autocomplete="off"></label>
+  <label>정렬<button id="sort" type="button" aria-label="정렬"></button></label>
+  <div class="actions"><label class="check"><input type="checkbox" id="hold">보류·재검토 포함</label><button id="reset" type="button">조건 초기화</button></div>
+</section>
 <div class="summary"><h2 tabindex="-1" id="resultTitle">검색 결과</h2><span id="count" role="status"></span></div><p hidden id="empty"></p><section id="grid" aria-labelledby="resultTitle"></section><nav aria-label="결과 페이지"><button id="prev" type="button">이전</button><span id="pages"></span><button id="next" type="button">다음</button></nav><noscript>이 자료실을 사용하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript><footer>오프라인 자료실 · 상대 경로는 압축을 푼 폴더를 기준으로 합니다.</footer></main></body></html>

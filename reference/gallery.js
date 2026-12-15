@@ -9,12 +9,22 @@
   const str = v => String(v ?? ''), norm = v => str(v).normalize('NFKC').toLocaleLowerCase('ko').replace(/\s+/g,'');
   const searchable = rows.map(r=>norm(r.id)+'\n'+norm(r.subject));
   const el = (tag,cl,txt) => {const e=document.createElement(tag); if(cl)e.className=cl; if(txt!=null)e.textContent=txt; return e;};
-  const options = (sel,all,values,restore) => {sel.replaceChildren(new Option(all,''), ...values.map(v=>new Option(v,v)));sel.value=values.includes(restore)?restore:'';};
+  const options = (all, values) => [{value: '', label: all}, ...values.map(value => ({value, label: value}))];
   const byMode = (a,b)=>(ranks.get(a)??1e9)-(ranks.get(b)??1e9)||collate(a,b);
-  options($('mode'),'전체 대분류',[...new Set([...modes.map(m=>m.mode),...rows.map(r=>r.mode)].filter(Boolean))].sort(byMode));
+  const categories = [...new Set([...modes.map(m => m.mode), ...rows.map(r => r.mode)].filter(Boolean))].sort(byMode);
+  const mode = referenceSelect($('mode'), options('전체 대분류', categories));
+  const subtype = referenceSelect($('sub'));
+  const sort = referenceSelect($('sort'), [
+    {value: 'type', label: '분류순'},
+    {value: 'new', label: '최신 연도순'},
+    {value: 'id', label: '문항 ID순'},
+  ]);
   const held = r => r.placement==='보류'||r.mode===holdMode||r.basis==='재검토 필요';
   const allowed = r => (!held(r)||$('hold').checked||$('mode').value===holdMode)&&(!$('mode').value||r.mode===$('mode').value);
-  function subtypes(){options($('sub'),'전체 세부 유형',[...new Set(rows.filter(allowed).map(r=>r.sub).filter(Boolean))].sort(collate),$('sub').value);}
+  function subtypes(value) {
+    const available = [...new Set(rows.filter(allowed).map(r => r.sub).filter(Boolean))].sort(collate);
+    subtype.replace(options('전체 세부 유형', available), value);
+  }
   let matches=[], current=0;
   function update(){
     const terms=$('query').value.trim().split(/\s+/).map(norm), sub=$('sub').value, order=$('sort').value;
@@ -46,8 +56,15 @@
   }
   function flip(n){current+=n;render();$('resultTitle').focus();$('resultTitle').scrollIntoView({block:'start'});}
   $('prev').onclick=()=>flip(-1);$('next').onclick=()=>flip(1);
-  $('mode').onchange=()=>{ $('sub').value=''; subtypes(); update(); };
+  $('mode').onchange = () => { subtypes(''); update(); };
   $('hold').onchange=()=>{subtypes();update();}; $('sub').onchange=$('sort').onchange=$('query').oninput=update;
-  $('reset').onclick=()=>{$('mode').value=$('sub').value=$('query').value='';$('sort').value='type';$('hold').checked=false;subtypes();update();};
+  $('reset').onclick = () => {
+    mode.set('');
+    sort.set('type');
+    $('query').value = '';
+    $('hold').checked = false;
+    subtypes('');
+    update();
+  };
   subtypes(); update();
 })();
