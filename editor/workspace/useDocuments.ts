@@ -9,6 +9,7 @@ import type { EditorClipboard } from '../canvas/useSelection'
 import { initialReference, type Reference } from '../assets/Reference'
 import { useTabSet, type ViewSettings, type RememberedFile } from './tab-set'
 import { useWorkspaceSave } from './workspace-save'
+import type { SavedLabs } from '../lab/autosave'
 import { selectLayers } from '../../src/workspace/layer-selection'
 import { loadDraft } from './local-drafts'
 import type { Draft, DraftStatus } from './local-drafts'
@@ -35,6 +36,7 @@ type Seed = {
   frame: Frame
   reference?: Reference
   resume?: Draft
+  labs?: SavedLabs
   view?: ViewSettings
 }
 export type FileControl = {
@@ -273,11 +275,12 @@ export function useDocuments() {
               ? await prepare(draft.title, Promise.resolve(draft.doc), draft.reference, draft)
               : await emptyTab(item.blank)
             tab.seed.view = item.view
+            tab.seed.labs = item.labs
             const frame = tab.seed.frame
             const ids = selectLayers(frame.doc, item.layers)
             frame.id = ids.at(-1) ?? ''
             if (ids.length > 1) frame.layers = ids
-            if (!draft && saved.files.length === 1) tab.starter = true
+            if (!draft && !item.labs?.length && saved.files.length === 1) tab.starter = true
             tabs.push(tab)
             if (i === saved.active) active = tab.id
           } catch {
@@ -290,7 +293,7 @@ export function useDocuments() {
         if (tabs.some((t) => t.current)) workspaceEvent('restore')
         if (omitted)
           warn('이전 작업 중 ' + omitted + '개를 복원할 수 없습니다. 최근 문서에서 저장 상태를 확인하세요.')
-        if (tabs.some((t) => t.current) || tabs.length > 1) autosave.announce(tabs.length)
+        if (tabs.some((t) => t.current || t.seed.labs?.length) || tabs.length > 1) autosave.announce(tabs.length)
       }
       if (link) {
         try {

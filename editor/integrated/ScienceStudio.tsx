@@ -10,6 +10,7 @@ import {download} from '../model'
 import {type ScienceSession} from '../physics/suspension/LabProvider'
 import {useLabDraft} from '../lab/useLabDraft'
 import {experimentChanged, type ExperimentView} from '../lab/drafts'
+import {useLabAutosave} from '../lab/autosave'
 import {propertyPage} from '../panel-memory'
 import {usePlayback} from '../physics/suspension/usePlayback'
 import {saveDrawing} from '../physics/suspension/files'
@@ -27,7 +28,7 @@ import {Apparatus, drawPanel, type Tune} from './Paper'
 import '../physics/suspension/studio.css'
 import './studio.css'
 
-type Props = {session: ScienceSession; apply: (state: LabState) => CommitResult; close: () => void}
+type Props = {session: ScienceSession; apply: (state: LabState) => CommitResult; close: (inserted?: boolean) => void}
 
 function openExperiment(state: LabState): ExperimentView {
   return {state, page: propertyPage()}
@@ -41,15 +42,13 @@ export default function ScienceStudio(props: Props) {
     edited: new Set(store.keys()), collapsed: new Set(), editedOnly: false, keyboard: false,
   }))
   const [full, expand] = useState(false)
-  function finish(view: ExperimentView, inserted = false) {
-    if (drafts) {
-      store.delete(view.state.experiment)
-      if (!inserted) store.set(view.state.experiment, view)
-      drafts.experiments = new Map([...store].filter(([, item]) => experimentChanged(item.state)))
-    }
-    props.close()
+  function collect(view: ExperimentView, inserted: boolean) {
+    const experiments = new Map([...store].filter(([, item]) => experimentChanged(item.state)))
+    experiments.delete(view.state.experiment)
+    if (!inserted && experimentChanged(view.state)) experiments.set(view.state.experiment, view)
+    return experiments
   }
-  return <Experiment key={active.state.experiment} session={props.session} apply={props.apply} finish={finish}
+  return <Experiment key={active.state.experiment} {...props} collect={collect}
     view={active} nav={nav} full={full} expand={expand}
     switchTo={(view, next, selection) => {
       if (next === view.state.experiment) return
@@ -59,9 +58,9 @@ export default function ScienceStudio(props: Props) {
     }} />
 }
 
-function Experiment({session, view, nav, apply, finish, full, expand, switchTo}: Omit<Props, 'close'> & {
+function Experiment({session, view, nav, apply, close, collect, full, expand, switchTo}: Props & {
   view: ExperimentView; nav: LabNavigation; full: boolean; expand: (next: boolean) => void
-  finish: (view: ExperimentView, inserted?: boolean) => void
+  collect: (view: ExperimentView, inserted: boolean) => Map<ExperimentId, ExperimentView>
   switchTo: (view: ExperimentView, next: ExperimentId, selection: LabNavigation) => void
 }) {
   const links = useLabLinks()
@@ -90,7 +89,7 @@ function Experiment({session, view, nav, apply, finish, full, expand, switchTo}:
   // independent of the clock while retaining the latest frame when switching.
   const latest = useRef<ExperimentView>(view)
   latest.current = {state, history, page}
-  const close = () => finish(latest.current)
+  useLabAutosave(session.drafts, m, inserted => ({experiments: collect(latest.current, inserted)}))
   const choose = useCallback((next: ExperimentId, selection: LabNavigation) => {
     showList(false)
     switchTo(latest.current, next, selection)
@@ -120,7 +119,7 @@ function Experiment({session, view, nav, apply, finish, full, expand, switchTo}:
       player.seek(player.time)
       if (kind === 'insert') {
         if (await apply(state) === false) throw Error('도판에 적용할 수 없습니다. 조건을 확인해 주세요.')
-        finish(latest.current, true)
+        close(true)
       } else if (kind === 'csv') {
         download(title + '.csv', toCsv(id, settings, baseline), 'text/csv;charset=utf-8')
       } else {
@@ -215,7 +214,7 @@ function Experiment({session, view, nav, apply, finish, full, expand, switchTo}:
         <button className="lab-primary" disabled={busy} onClick={() => void save('insert')}>
           <Check /><span>도판에 </span>{existing ? '적용' : '넣기'}
         </button>
-        <button aria-label="실험실 닫기" data-ui-hint="닫기 (Esc)" disabled={busy} onClick={close}><X /></button>
+        <button aria-label="실험실 닫기" data-ui-hint="닫기 (Esc)" disabled={busy} onClick={() => close()}><X /></button>
       </header>
       <div className="science-bench" {...links}>
         {!existing && <Navigator id={id} choose={choose} memory={nav} edited={edited} />}

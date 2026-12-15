@@ -6,12 +6,13 @@ import { initialLab, type LabState, type ExperimentId } from '../../../src/integ
 import { laboratoryObject, laboratoryState, roadObject, updateLaboratory, updateRoad } from '../../../src/integrated/linked'
 import type { CommitChanges, CommitResult } from '../../canvas/useDropPreview'
 import type { Path } from '../../model'
-import { pendingLabs, type LabDrafts } from '../../lab/drafts'
+import { pendingLabs } from '../../lab/drafts'
+import { restoreLabs, saveLabs, type LabStore, type SavedLabs } from '../../lab/autosave'
 
 const Studio = lazy(() => import('./SuspensionStudio'))
 const ScienceStudio = lazy(() => import('../../integrated/ScienceStudio'))
-export type LabSession = { initial: RoadDraft; drafts?: LabDrafts; path?: Path; group?: LinkedGroup }
-export type ScienceSession = { initial: LabState; drafts?: LabDrafts; existing?: {mark: LinkedGroup; path: Path} }
+export type LabSession = { initial: RoadDraft; drafts?: LabStore; path?: Path; group?: LinkedGroup }
+export type ScienceSession = { initial: LabState; drafts?: LabStore; existing?: {mark: LinkedGroup; path: Path} }
 type Actions = {
   open: boolean
   start: () => void
@@ -28,10 +29,10 @@ export function useLab() {
   return actions
 }
 
-export function useLabDialog(page: { width: number; height: number }) {
+export function useLabDialog(page: { width: number; height: number }, saved: SavedLabs | undefined, changed: () => void) {
   const [session, set] = useState<LabSession>()
   const [science, show] = useState<ScienceSession>()
-  const [drafts] = useState<LabDrafts>(() => ({ experiments: new Map() }))
+  const [drafts] = useState<LabStore>(() => ({...restoreLabs(saved), changed}))
   const { experiments, road } = drafts
   const { summaries, last } = useMemo(() => pendingLabs({ experiments, road }), [experiments, road])
   const actions: Actions = {
@@ -45,7 +46,16 @@ export function useLabDialog(page: { width: number; height: number }) {
       show({initial: position === undefined ? initial : {...initial, position}, existing: {mark, path}})
     },
   }
-  return { session, science, page, actions, close: () => { set(undefined); show(undefined) } }
+  function close(inserted = false) {
+    if (drafts.capture) {
+      Object.assign(drafts, drafts.capture(inserted))
+      drafts.capture = undefined
+      changed()
+    }
+    set(undefined)
+    show(undefined)
+  }
+  return { session, science, page, actions, close, snapshot: () => saveLabs(drafts) }
 }
 
 export function LabProvider({ dialog, add, commit, children }: {

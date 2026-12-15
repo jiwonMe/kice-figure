@@ -12,8 +12,8 @@ type ExperimentGroup = LinkedGroup & {parameters: {spec: {elements: {assembly: N
 
 /** Only control values and bindings go into parameters. The result is a
  * regular group of library objects which still prints without this tool. */
-export function laboratorySpec(lab: LabState): ToolSpec {
-  const id = lab.experiment, {title, question, controls} = definition(id);
+export function laboratoryInputs(lab: LabState): ToolSpec["state"] {
+  const {controls} = definition(lab.experiment);
   const state: ToolSpec["state"] = {position: lab.position, output: lab.output, compare: !!lab.baseline,
     readings: lab.readings ?? []};
   for (const c of controls) {
@@ -21,7 +21,12 @@ export function laboratorySpec(lab: LabState): ToolSpec {
     state[c.key] = value(lab.settings[c.key]);
     state["ref_" + c.key] = value(lab.baseline?.[c.key] ?? lab.settings[c.key]);
   }
-  return bind(assetFor(id), title, question, experimentFields(id), state);
+  return state;
+}
+
+export function laboratorySpec(lab: LabState): ToolSpec {
+  const id = lab.experiment, {title, question} = definition(id);
+  return bind(assetFor(id), title, question, experimentFields(id), laboratoryInputs(lab));
 }
 
 export function isLaboratory(mark: unknown): mark is ExperimentGroup {
@@ -57,13 +62,17 @@ export function playbackFrames(group: LinkedGroup) {
   };
 }
 
-function roadSpec(m: RoadDraft): ToolSpec {
+export function roadInputs(m: RoadDraft): ToolSpec["state"] {
   const {mass, stiffness, dampingRatio, road, speed, heightMm, lengthM, gapM, time, view, compare, reference} = m;
-  return bind(roadTool.id, roadTool.title, roadTool.description, roadTool.fields, {
+  return {
     mass, stiffness, dampingRatio, road, speed, heightMm, lengthM, gapM, time, view, compare,
     output: m.layout ?? m.output ?? "both",
     ref_mass: reference.mass, ref_stiffness: reference.stiffness, ref_dampingRatio: reference.dampingRatio,
-  });
+  };
+}
+
+function roadSpec(m: RoadDraft): ToolSpec {
+  return bind(roadTool.id, roadTool.title, roadTool.description, roadTool.fields, roadInputs(m));
 }
 
 export function isRoadLab(mark: unknown): mark is ExperimentGroup {

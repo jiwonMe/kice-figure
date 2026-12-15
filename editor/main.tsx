@@ -78,7 +78,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     [preview, view] = useState(false)
   const [style, setStyle] = useState(defaults)
   const illustrations = useIllustrationDialog(state)
-  const lab = useLabDialog(state.drawing)
+  const lab = useLabDialog(state.drawing, seed.labs, desk.autosave.changed)
   const math = useMathDialog(state.drawing, state.id)
   const [arranging, arrange] = useState<GridSource>()
   const [searching, showSearch] = useState(false)
@@ -694,6 +694,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const upload = () => input.current?.click()
   const pristine =
     !!tab.starter &&
+    !lab.actions.pending.size &&
     !ai.job &&
     !ai.prompt &&
     !ai.files.items.length &&
@@ -722,6 +723,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       title: file,
       frame: state,
       reference,
+      labs: lab.snapshot(),
       view: { pan: memory.pan, zoom: memory.zoom, grid: memory.grid, rulers: memory.rulers },
     }),
     persist: async () => {

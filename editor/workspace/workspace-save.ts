@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { readView, type ViewSettings } from './tab-set'
 import type { FileTab } from './useDocuments'
+import type { SavedLabs } from '../lab/autosave'
 
 // Document bytes live only in IndexedDB. Keep the frequent pan/selection updates
 // small, and let the reload of each browser tab take precedence over the last
 // workspace used anywhere in this browser. The explicit saved tab set is separate.
 const key = 'kice-figure.workspace.v1'
 const preference = 'kice-figure.reopen.v1'
-type Place = { draft?: string; blank?: string; view: ViewSettings; layers: string[] }
+type Place = { draft?: string; blank?: string; view: ViewSettings; layers: string[]; labs?: SavedLabs }
 type Layout = { files: Place[]; active: number }
 type Documents = { open: FileTab[]; active: string }
 
@@ -42,7 +43,8 @@ function previous(): Layout | undefined {
       if (index === value.active) active = files.length
       const valid = (id: unknown) => typeof id === 'string' && id.length <= 200 && /^\d+(\.\d+)*$/.test(id)
       const layers = Array.isArray(entry.layers) ? entry.layers.filter(valid) : []
-      files.push({ draft, blank, view: readView(entry.view), layers })
+      const labs = Array.isArray(entry.labs) ? entry.labs : undefined
+      files.push({ draft, blank, view: readView(entry.view), layers, labs })
     }
     if (files.length) return { active, files }
   } catch {
@@ -65,6 +67,7 @@ function capture({ open, active }: Documents): Layout | undefined {
     files.push({
       ...(tab.current ? { draft: tab.current } : { blank: title }),
       view: view ?? {},
+      labs: snapshot.labs,
       layers: frame.layers ?? (frame.id ? [frame.id] : []),
     })
   }
@@ -90,7 +93,8 @@ export function useWorkspaceSave(deck: Documents) {
     if (last.current === text) return
     const owned = store('sessionStorage', key, text)
     // A new empty window is not an edit to the last nonempty workspace.
-    const initialBlank = last.current === undefined && layout.files.length <= 1 && !layout.files[0]?.draft
+    const initialBlank = last.current === undefined && layout.files.length <= 1 &&
+      !layout.files[0]?.draft && !layout.files[0]?.labs?.length
     const shared = initialBlank || store('localStorage', key, text)
     if (owned && shared) last.current = text
     problemIs(!owned || !shared)

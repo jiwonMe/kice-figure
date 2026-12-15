@@ -22,6 +22,72 @@ async function download(page, name) {
 const start = page => button(page.locator(".start-drawing"), "통합과학 실험실").click();
 
 export default {
+  async labAutosave({page, wait, json}) {
+    const dialog = lab(page);
+    const go = (name) => button(dialog, name).click();
+    const blank = page.locator(".start-drawing");
+    const reload = async () => {
+      await page.reload();
+      await blank.waitFor();
+      assert.equal((await json()).marks.length, 0);
+    };
+    await start(page);
+    await go("기준 저장");
+    await enter(page, "코일 감은 수", 230);
+    await go("지점 기록");
+    await menu(page, "도판 구성", "그래프 · 표");
+    await reload();
+    await start(page);
+    assert.equal(+await field(dialog, "코일 감은 수").inputValue(), 230);
+    assert.match(await button(dialog, "도판 구성").innerText(), /그래프 · 표/);
+    assert(await button(dialog, "실험 실행 취소").isDisabled());
+    await go("코일 감은 수 기준값 적용");
+    assert.equal(+await field(dialog, "코일 감은 수").inputValue(), 150);
+    await go("실험 실행 취소");
+    await go("실험실 닫기");
+    await dialog.waitFor({state: "hidden"});
+
+    const road = page.locator(".lab-studio");
+    await button(blank, "노면 응답 실험실").click();
+    const ratio = field(road, "감쇠비");
+    await ratio.fill("0.62");
+    await ratio.press("Enter");
+    await button(road, "주파수 응답").click();
+    await reload();
+    assert.equal(await blank.locator("[data-resume]").count(), 2);
+    await button(blank, "노면 응답 실험실").click();
+    assert.equal(+await ratio.inputValue(), 0.62);
+    await road.getByRole("slider", {name: "차체 전달률 탐색"}).waitFor();
+    await button(road, "실험실 닫기").click();
+    await road.waitFor({state: "hidden"});
+    await wait(300);
+    const saved = await page.evaluate(() => {
+      const key = "kice-figure.workspace.v1";
+      const state = JSON.parse(sessionStorage.getItem(key));
+      const items = state.files[0].labs;
+      const result = JSON.parse(JSON.stringify(items));
+      items.find((item) => item.tool === "roadResponse").args.speed = 999999;
+      items.push(null, {tool: "old", args: {}});
+      sessionStorage.setItem(key, JSON.stringify(state));
+      return result;
+    });
+    assert.equal(saved.length, 2);
+    const inputs = saved.find((item) => item.tool === "integrated-induction").args;
+    assert.equal(inputs.turns, 230);
+    assert.equal(inputs.readings.length, 1);
+    assert.doesNotMatch(JSON.stringify(saved), /"history"|"page"|"marks"|"past"|"future"|"svg"/);
+    // Corruption of one saved experiment is isolated from the rest.
+    await reload();
+    assert.equal(await blank.locator("[data-resume]").count(), 1);
+    await start(page);
+    assert.equal(+await field(dialog, "코일 감은 수").inputValue(), 230);
+    await go("도판에 넣기");
+    await dialog.waitFor({state: "hidden"});
+    await wait();
+    const file = await json();
+    assert(!("labs" in file));
+    assert.equal(file.marks[0].parameters.spec.state.readings.length, 1);
+  },
   async labDrafts({page, wait, shot, json}) {
     const dialog = lab(page);
     const go = (name) => button(dialog, name).click();
@@ -127,6 +193,10 @@ export default {
     );
     assert.deepEqual(navOverflow, []);
     assert.deepEqual(clipped, []);
+    await page.reload();
+    await start(page);
+    await button(dialog, "변경한 실험").click();
+    assert.equal(await list.count(), visited.size);
   },
   async labNavigator({page, wait, shot}) {
     await start(page);

@@ -21,6 +21,7 @@ import { roadPrintPanel, saveCSV, saveFigure } from './files'
 import { Paper } from '../../integrated/Paper'
 import { sameInput, useLabDraft } from '../../lab/useLabDraft'
 import { propertyPage } from '../../panel-memory'
+import { useLabAutosave } from '../../lab/autosave'
 import { usePlayback } from './usePlayback'
 import type { LabSession } from './LabProvider'
 import './studio.css'
@@ -88,7 +89,7 @@ function Summary({m, result, seekPeak}: {m: Lab; result: Experiment; seekPeak: (
 }
 
 export default function SuspensionStudio({session, apply, close}: {
-  session: LabSession; apply: (m: Lab) => CommitResult; close: () => void
+  session: LabSession; apply: (m: Lab) => CommitResult; close: (inserted?: boolean) => void
 }) {
   const root = useRef<HTMLDivElement>(null)
   const links = useLabLinks()
@@ -118,15 +119,12 @@ export default function SuspensionStudio({session, apply, close}: {
   function snapshot() {
     return {...m, time: +fixed(player.time, 3)}
   }
-  function dismiss() {
-    if (session.drafts) {
-      const edited = (Object.keys(m) as (keyof Lab)[]).some(
-        key => key !== 'time' && !sameInput(m[key], session.initial[key]),
-      )
-      session.drafts.road = edited ? {state: snapshot(), page, history} : undefined
-    }
-    close()
-  }
+  useLabAutosave(session.drafts, m, inserted => {
+    const edited = (Object.keys(m) as (keyof Lab)[]).some(
+      key => key !== 'time' && !sameInput(m[key], session.initial[key]),
+    )
+    return {road: !inserted && edited ? {state: snapshot(), page, history} : undefined}
+  })
   async function save(kind: 'png' | 'svg' | 'csv' | 'insert') {
     if (busy) return
     report('')
@@ -136,8 +134,7 @@ export default function SuspensionStudio({session, apply, close}: {
       if (kind === 'insert') {
         player.seek(figure.time)
         if (await apply(figure) === false) throw Error('도판에 적용하지 못했습니다. 입력값을 확인해 주세요.')
-        if (session.drafts) session.drafts.road = undefined
-        close()
+        close(true)
       } else if (kind === 'csv') saveCSV(figure, result)
       else await saveFigure(figure, kind, session.group)
     } catch (reason) {
@@ -170,7 +167,7 @@ export default function SuspensionStudio({session, apply, close}: {
     }
   }
   return (
-    <Dialog open onOpenChange={open => { if (!open && !busy) dismiss() }}>
+    <Dialog open onOpenChange={open => { if (!open && !busy) close() }}>
       <DialogContent ref={root} className="lab-studio" data-full={full} showCloseButton={false} tabIndex={-1}
         onOpenAutoFocus={e => { e.preventDefault(); root.current?.focus() }}
         onInteractOutside={e => e.preventDefault()} onEscapeKeyDown={e => {
@@ -205,7 +202,7 @@ export default function SuspensionStudio({session, apply, close}: {
           <button className="lab-primary" onClick={() => void save('insert')} disabled={busy}>
             <Check /><span>도판에 </span>{editing ? '적용' : '넣기'}
           </button>
-          <button data-ui-hint="" aria-description="닫기 (Esc)" aria-label="실험실 닫기" disabled={busy} onClick={dismiss}><X /></button>
+          <button data-ui-hint="" aria-description="닫기 (Esc)" aria-label="실험실 닫기" disabled={busy} onClick={() => close()}><X /></button>
         </header>
         <div className="lab-board" data-conditions={conditions} data-preview={preview} {...links}>
           {proof && <div className="lab-proof">
