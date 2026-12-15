@@ -49,7 +49,8 @@ function samples(m: MapObject, unit: number) {
     seen.add(key);
     const rank = (counts.get(category) ?? 0) + 1;
     counts.set(category, rank);
-    rows.push({id: "K" + (rows.length + 1), ...item, text: caption ?? category + " " + rank});
+    const label = item.symbol === "capital" && rank === 1 ? "수도" : category + " " + rank;
+    rows.push({id: "K" + (rows.length + 1), ...item, text: caption ?? label});
   }
   const plane = m.type === "worldMap" && coordinateGrid(m);
   const classes = plane ? undefined : m.classes;
@@ -118,6 +119,18 @@ function samples(m: MapObject, unit: number) {
             ...(edge === "dashed" && {dash: [5 * unit, 3 * unit]}),
           },
           "분포",
+        );
+      } else if (symbol === "capital") {
+        add(
+          {
+            symbol,
+            size: 2 * radius,
+            strokeWidth: p.strokeWidth ?? radius * 0.145,
+            fill: p.fill ?? ink,
+            stroke: ink,
+            coreRatio: p.coreRatio ?? 0.56,
+          },
+          "수도",
         );
       } else if (symbol !== "none") {
         const fill = p.fill ?? (symbol === "ring" ? "white" : ink);

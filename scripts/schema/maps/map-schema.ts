@@ -71,6 +71,7 @@ export function mapDefinitions() {
       fontSize: positive,
       labelAngle: number,
       symbol: {enum: mapGlyphs},
+      coreRatio: fraction,
       radius: positive,
       fill: nonempty,
       strokeWidth: nonnegative,

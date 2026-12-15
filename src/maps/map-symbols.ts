@@ -1,4 +1,5 @@
 import type {Mark, RadialGradient} from "vega";
+import {capitalGlyph} from "../graphics/capital.js";
 import {extent} from "./map-leader.js";
 import {bindText} from "../print/text-source.js";
 import type {MapPin} from "./world-types.js";
@@ -121,6 +122,8 @@ export function pinMarks(
           },
         },
       });
+  } else if (!area && symbol === "capital") {
+    marks.push(...capitalGlyph(x, y, radius, pin, ink));
   } else if (!area && symbol !== "none") {
     const update = {
       ...at,

@@ -64437,6 +64437,7 @@
               "symbol": {
                 "enum": [
                   "dot",
+                  "capital",
                   "document",
                   "choiceArrows",
                   "letters",
@@ -64479,6 +64480,11 @@
               },
               "firstBadge": {
                 "type": "string"
+              },
+              "coreRatio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
               },
               "letters": {
                 "type": "string"
@@ -96422,12 +96428,18 @@
                 "enum": [
                   "dot",
                   "ring",
+                  "capital",
                   "square",
                   "triangle",
                   "diamond",
                   "star",
                   "none"
                 ]
+              },
+              "coreRatio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
               },
               "radius": {
                 "type": "number",
@@ -100036,12 +100048,18 @@
                 "enum": [
                   "dot",
                   "ring",
+                  "capital",
                   "square",
                   "triangle",
                   "diamond",
                   "star",
                   "none"
                 ]
+              },
+              "coreRatio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
               },
               "radius": {
                 "type": "number",

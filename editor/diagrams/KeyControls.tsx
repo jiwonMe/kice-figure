@@ -62,7 +62,9 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
             options={Object.entries(legendSymbols).map(([value, label]) => ({ value, label }))}
             onChange={(next) => {
               const symbol = next as LegendSymbol
-              if (e.symbol === 'sequence' || symbol === 'sequence') {
+              if (symbol === 'capital') {
+                set(p, { ...e, symbol, fill: '#111111', coreRatio: 0.56, strokeWidth: undefined })
+              } else if (e.symbol === 'sequence' || symbol === 'sequence') {
                 const { size, stroke, fill, ...rest } = e
                 set(p, {
                   ...rest,
@@ -74,6 +76,7 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
               } else set([...p, 'symbol'], symbol)
             }}
           />
+          {e.symbol === 'capital' && num([...p, 'coreRatio'], '안쪽 점 비율', 0.56, 0, 1, 0.01)}
           {e.symbol === 'sequence' && (
             <>
               {text([...p, 'firstBadge'], '시작 번호', '1')}
@@ -190,10 +193,12 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
             'star',
             'triangle',
             'circle',
+            'capital',
             'diamond',
           ].includes(e.symbol) && text([...p, 'stroke'], '선 색', 'black')}
           {[
             'dot',
+            'capital',
             'document',
             'swatch',
             'region',
@@ -208,7 +213,7 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
             text(
               [...p, 'fill'],
               '채움색',
-              e.symbol === 'dot' ? 'black' : e.symbol === 'region' ? '#b3b3b3' : 'white',
+              e.symbol === 'dot' || e.symbol === 'capital' ? 'black' : e.symbol === 'region' ? '#b3b3b3' : 'white',
             )}
           {[
             'document',

@@ -3,6 +3,8 @@ import { readoutBox } from '../../src/maps/pin-readout'
 import { WindOverlay } from './wind/WindOverlay'
 import { PieOverlay } from './PieOverlay'
 import { pinLegendLayout } from '../../src/maps/pin-legend'
+import { PinGaugeGlyph } from './PinGaugeGlyph'
+import { pinGauges } from '../../src/maps/pin-grips'
 import { pinCircle } from '../../src/maps/pin-scale'
 import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
 import { hubCaption, bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
@@ -280,6 +282,25 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
               </g>
             )
           })}
+      {target?.pin &&
+        pinGauges(s.m, target.pin, target, u).map((a) => (
+          <g
+            key={a.part}
+            data-ms={a.part}
+            data-key={target.id}
+            data-x={a.direction.x}
+            data-y={a.direction.y}
+            cursor={a.cursor}
+            transform={'translate(' + [a.at.x, a.at.y] + ') scale(' + u + ')'}
+          >
+            <title>{a.title + ' · Alt 정밀 조절 · ' + a.value}</title>
+            <PinGaugeGlyph
+              core={a.part === 'pinCore'}
+              stem={a.stem}
+              angle={(Math.atan2(a.direction.y, a.direction.x) * 180) / Math.PI}
+            />
+          </g>
+        ))}
       {scale && target && circle && circle.radius > 0 && (
         <g
           data-ms="pinRadius"

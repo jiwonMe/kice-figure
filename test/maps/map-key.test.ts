@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {assertFigureSchema, compileFigure, renderSVG} from "../../src/index.js";
+import type {WorldMapMark} from "../../src/maps/world-types.js";
+import {dragMap} from "../../src/maps/map-drag.js";
+import {pinGauges} from "../../src/maps/pin-grips.js";
 import {keyLayout} from "../../src/diagrams/key-geometry.js";
 import {legendForMap, makeMapLegend} from "../../src/maps/map-key.js";
 
@@ -112,4 +115,81 @@ test("only a complete card sequence produces a student-facing order key", async 
   assert.match(svg, /순서/);
   for (const list of [["1"], ["1", "3"], ["1", "1"], ["1", "안내"]])
     assert.ok(!sample(...list).entries.some((e) => e.symbol === "sequence"));
+});
+test("capital dots preserve their white casing and relative size on both map and anonymous key", async () => {
+  const pin = {
+    symbol: "capital" as const,
+    lon: 127,
+    lat: 37,
+    label: "한양",
+    radius: 5,
+    fill: "#421c36",
+    coreRatio: 0.5,
+  };
+  const m: WorldMapMark = {
+    type: "worldMap",
+    ...frame,
+    equator: 210,
+    scale: 2,
+    centralMeridian: 120,
+    pins: [pin, {...pin, lon: 120, label: "금릉"}],
+  };
+  const key = legendForMap(m, page);
+  assert.equal(key.entries.length, 1);
+  const item = key.entries[0];
+  assert.equal(item.text, "수도");
+  assert.equal(item.symbol, "capital");
+  assert.equal(item.size, 10);
+  assert.equal(item.coreRatio, 0.5);
+  assert.doesNotMatch(JSON.stringify(key), /한양|금릉/);
+  const spec = assertFigureSchema({figureVersion: 1, marks: [m, key]});
+  const svg = await renderSVG(compileFigure(spec));
+  assert.equal(svg.match(/fill="#421c36"/g)?.length, 3);
+  assert.doesNotMatch(svg, /NaN|Infinity|<image/);
+  assert.throws(() => assertFigureSchema({figureVersion: 1, marks: [{...m, pins: [{...pin, coreRatio: 1.2}]}]}));
+  assert.throws(() => assertFigureSchema({figureVersion: 1, marks: [{...key, entries: [{...item, coreRatio: -0.1}]}]}));
+});
+test("pin handles face inwards near frame edges and adjust only the selected compatible symbols", () => {
+  const pin = {symbol: "capital" as const, lon: 127, lat: 37, label: "", radius: 4};
+  const m: WorldMapMark = {
+    type: "worldMap",
+    ...frame,
+    equator: 210,
+    scale: 2,
+    centralMeridian: 120,
+    pins: [pin, {...pin, lon: 120}, {lon: 132, lat: 29, label: "", symbol: "star"}, {...pin, lat: 20, symbol: "none"}],
+  };
+  const origin = {x: 394, y: 299};
+  const [outer, inner] = pinGauges(m, pin, origin, 1 / 2);
+  assert.ok(outer.direction.x < 0 && inner.direction.y < 0);
+  const all = m.pins!.map((_, i) => "pin:" + i);
+  const width = dragMap(
+    m,
+    {part: outer.part, id: "pin:0", normal: outer.direction},
+    origin,
+    {x: 391.2, y: 299},
+    all,
+    true,
+  );
+  assert.deepEqual(
+    width.pins!.map((q) => q.radius),
+    [7, 7, 8, 4],
+  );
+  const core = dragMap(
+    m,
+    {part: inner.part, id: "pin:0", normal: inner.direction, scale: 2},
+    origin,
+    {x: 394, y: 295},
+    all,
+    true,
+  );
+  assert.deepEqual(
+    core.pins!.map((q) => q.coreRatio),
+    [0.8, 0.8, undefined, undefined],
+  );
+  assert.deepEqual(pinGauges(m, {...pin, symbol: "none"}, origin, 1), []);
+  assert.equal(pinGauges(m, {...pin, symbol: "star"}, origin, 1).length, 1);
+  assert.equal(dragMap(m, {part: "pinCore", id: "pin:0"}, origin, origin, []), m);
+  assert.equal(dragMap(m, {part: "pinCore", id: "pin:0"}, origin, {x: 394, y: 250}, []).pins![0].coreRatio, 0);
+  assert.equal(dragMap(m, {part: "pinCore", id: "pin:0"}, origin, {x: 394, y: 350}, []).pins![0].coreRatio, 1);
 });

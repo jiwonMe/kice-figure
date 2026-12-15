@@ -10,6 +10,7 @@ import {detailMap, changeDetail, dragDetail, type InsetHandle} from "./world-enl
 import {moveReadout} from "./pin-readout.js";
 import {shiftGraticule} from "./graticule-edit.js";
 import {pinLegendLayout} from "./pin-legend.js";
+import {resizePins} from "./pin-grips.js";
 import {resizePinScale} from "./pin-scale.js";
 import {type MapObject} from "./map-places.js";
 import {groundPoint, mapRound, moveMap, roundDistance, type MapPoint} from "./map-edit.js";
@@ -67,6 +68,8 @@ export type MapPart =
   | "legend"
   | "pinLegend"
   | "pinRadius"
+  | "pinSize"
+  | "pinCore"
   | "road"
   | "background";
 export type MapTarget = {
@@ -130,6 +133,10 @@ export function dragMap(
       ...m,
       pins: m.pins.map((pin, i) => (targets.includes("pin:" + i) ? moveReadout(pin, dx, dy, shift, alt) : pin)),
     };
+  }
+  if (part === "pinSize" || part === "pinCore") {
+    const delta = hit.normal ? dx * hit.normal.x + dy * hit.normal.y : part === "pinSize" ? dx : dy;
+    return resizePins(m, ids.includes(id) ? ids : [id], part, delta, hit.scale ?? 1, shift, alt);
   }
   if (part === "pinRadius" && m.pinScale) {
     const pin = m.pins?.[pinIndex(id)];

@@ -13,13 +13,23 @@ import { mapGlyphs, areaEdges, type MapPin as Pin } from '../../src/maps/world-t
 export const shapeNames = {
   dot: '원',
   ring: '고리',
+  capital: '수도',
   square: '사각형',
   diamond: '마름모',
   triangle: '삼각형',
   star: '별',
   none: '글자만',
 }
-const shapeIcon = { dot: '●', ring: '○', square: '■', diamond: '◆', triangle: '▲', star: '★', none: 'T' }
+const shapeIcon = {
+  dot: '●',
+  ring: '○',
+  capital: '◉',
+  square: '■',
+  diamond: '◆',
+  triangle: '▲',
+  star: '★',
+  none: 'T',
+}
 export const edgeNames = { dashed: '점선', solid: '실선', soft: '부드러운 음영', none: '채우기만' }
 type Area = NonNullable<Pin['area']>
 
@@ -127,11 +137,13 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
                 update((q) => ({
                   symbol,
                   area: undefined,
-                  ...(symbol === 'ring'
-                    ? { fill: '#ffffff', strokeWidth: Math.max(1.2, q.strokeWidth ?? 0) }
-                    : q.symbol === 'ring' || q.area
-                      ? { fill: '#111111', strokeWidth: 0 }
-                      : {}),
+                  ...(symbol === 'capital'
+                    ? { fill: q.symbol === 'ring' || q.area ? '#111111' : q.fill, strokeWidth: undefined }
+                    : symbol === 'ring'
+                      ? { fill: '#ffffff', strokeWidth: Math.max(1.2, q.strokeWidth ?? 0) }
+                      : q.symbol === 'ring' || q.symbol === 'capital' || q.area
+                        ? { fill: '#111111', strokeWidth: 0 }
+                        : {}),
                   ...(symbol === 'none' && q.dx === 0 && !q.leader ? { dy: 0 } : {}),
                   ...(symbol !== 'none' && q.symbol === 'none' && !q.dy && !q.dx
                     ? { dy: -mapRound((q.fontSize ?? fontOf(m)) * 1.1) }
@@ -170,6 +182,16 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
           <Measure name="점 반경" value={point.radius ?? 5} onChange={(radius, k) => update({ radius }, k)} />
         )
       )}
+      {shape === 'capital' && !area && (
+        <Measure
+          name="안쪽 점 비율"
+          unit="%"
+          value={mapRound((point.coreRatio ?? 0.56) * 100)}
+          min={0}
+          max={100}
+          onChange={(v, k) => update({ coreRatio: v / 100 }, k)}
+        />
+      )}
       {point.leader && !point.card && (
         <>
           <Toggle checked={point.leaderGap !== undefined} change={(v) => update({ leaderGap: v ? 2 : undefined })}>
@@ -204,7 +226,16 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
             <Measure
               name="기호 선"
               min={0}
-              value={point.strokeWidth ?? (area ? 1.8 : shape === 'ring' ? 1.2 : 0)}
+              value={
+                point.strokeWidth ??
+                (area
+                  ? 1.8
+                  : shape === 'capital'
+                    ? mapRound((point.radius ?? 5) * 0.145)
+                    : shape === 'ring'
+                      ? 1.2
+                      : 0)
+              }
               onChange={(strokeWidth, k) => update({ strokeWidth }, k)}
             />
           )}

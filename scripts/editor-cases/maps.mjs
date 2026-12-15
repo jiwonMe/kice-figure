@@ -1933,6 +1933,38 @@ export default {
     );
     await shot("map-pattern-key");
   },
+  async mapCapital({page, wait, get, drag, last, shot}) {
+    await startMap(page, "세계 지도");
+    await choose(page, "도시");
+    await find(page, "Tokyo");
+    await choose(page, "수도 기호");
+    const studioPane = studio(page);
+    const knob = (part) => studioPane.locator('[data-ms="' + part + '"]').first();
+    await knob("pinCore").waitFor({timeout: 4000});
+    const before = Number(await input(page, "점 반경").inputValue());
+    await drag(knob("pinSize"), 7, 0);
+    await wait();
+    const radius = Number(await input(page, "점 반경").inputValue());
+    assert.ok(radius > before);
+    await drag(knob("pinCore"), 0, 6);
+    await wait();
+    const inner = Number(await input(page, "안쪽 점 비율").inputValue());
+    assert.ok(inner > 56 && inner <= 100);
+    await shot("map-capital");
+    await result(page);
+    const pin = (await get()).pins[0];
+    assert.equal(pin.symbol, "capital");
+    assert.equal(pin.radius, radius);
+    assert.equal(Math.round(pin.coreRatio * 1000), Math.round(inner * 10));
+    await button(page, "범례 만들기").first().click();
+    await wait(350);
+    const e = (await last()).entries[0];
+    assert.equal(e.symbol, "capital");
+    assert.equal(e.coreRatio, pin.coreRatio);
+    assert.equal(e.size, 2 * pin.radius);
+    assert.equal(e.text, "수도");
+    await shot("map-capital-key");
+  },
   async mapKey({page, wait, insert, drag, get, h, shot, fresh, last}) {
     await insert("지도 범례");
     const key = await get();

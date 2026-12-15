@@ -1,3 +1,4 @@
+import {capitalGlyph} from "../graphics/capital.js";
 import {drawTrack, trackWidth} from "../graphics/route-stroke.js";
 import {curveRuler} from "../graphics/curve-ruler.js";
 import {documentShape} from "./document-shape.js";
@@ -71,6 +72,9 @@ export function symbolLegend(m: SymbolLegendMark) {
         p.text(x, y, "∼", {fontSize: radius * 1.54, font: "kice:math"});
         break;
       }
+      case "capital":
+        p.marks.push(...capitalGlyph(x, y, r, {...e, strokeWidth: e.strokeWidth ?? m.strokeWidth}));
+        break;
       case "dot":
         p.circle(x, y, r, 0, e.fill ?? "black");
         break;

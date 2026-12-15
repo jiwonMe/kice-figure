@@ -22,6 +22,7 @@ const entry = object(
     ...routeStroke,
     text,
     firstBadge: text,
+    coreRatio: fraction,
     letters: text,
     lastBadge: text,
     size: positive,

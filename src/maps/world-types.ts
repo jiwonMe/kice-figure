@@ -145,7 +145,7 @@ export interface MapWater extends MapLineStyle {
   names?: string[];
   fill?: string;
 }
-export const mapGlyphs = ["dot", "ring", "square", "triangle", "diamond", "star", "none"] as const;
+export const mapGlyphs = ["dot", "ring", "capital", "square", "triangle", "diamond", "star", "none"] as const;
 export const areaEdges = ["dashed", "solid", "soft", "none"] as const;
 export type CoordinateAxis = "lon" | "lat";
 export interface CoordinateLabel {
@@ -197,6 +197,8 @@ export interface MapPin {
   fontSize?: number;
   labelAngle?: number;
   symbol?: (typeof mapGlyphs)[number];
+  /** Central disc as a fraction of the outer radius of a capital glyph. */
+  coreRatio?: number;
   radius?: number;
   fill?: string;
   strokeWidth?: number;

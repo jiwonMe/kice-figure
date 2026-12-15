@@ -7,6 +7,7 @@ export type LegendSymbol =
   | "letters"
   | "sequence"
   | "dot"
+  | "capital"
   | "cross"
   | "plus"
   | "circle"
@@ -29,6 +30,7 @@ export interface SymbolEntry extends RouteStroke {
   text: string;
   /** Two numbered discs and a range sign, used in annotated journeys. */
   firstBadge?: string;
+  coreRatio?: number;
   letters?: string;
   lastBadge?: string;
   size?: number;

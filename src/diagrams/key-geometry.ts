@@ -4,6 +4,7 @@ import {printLabelWidth} from "../print/typography.js";
 
 export const legendSymbols: Record<LegendSymbol, string> = {
   dot: "점",
+  capital: "수도",
   document: "결론 문서",
   choiceArrows: "예·아니요 화살표",
   letters: "문자 범위",

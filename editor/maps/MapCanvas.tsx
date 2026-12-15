@@ -241,6 +241,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       (here.part === 'detailPan' && (tool === 'area' || tool === 'route' || tool === 'point'))
     )
       target = { part: 'background', id: '' }
+    if (target.part === 'pinCore') target.scale = zf
     if (target.part === 'leaderTip') target.shape = s.paths.find((p) => p.id === target.id)?.d
     const draggable = target.part !== 'background' && target.part !== 'region'
     const action =

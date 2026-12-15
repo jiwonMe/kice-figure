@@ -360,6 +360,8 @@ export function operationGuide(o: GuideOptions) {
       ". Each supplies a measured elevation grid, contour lines and calibrated scale without exam lettering. Keep the generated lines and grid. Use set.areas or set.stations for comparison symbols. Use base only to copy the whole exam layout.");
   }
   if (o.geography) add(o.geography.hint);
+  if (/수도(?!권)|도읍|도성|역사 지도|capital city/i.test(o.task))
+    add('For a historical capital use a native map pin {lon,lat,label:"",symbol:"capital",radius:5}. Its white disc, thin outer ring and inner dot print over shading. coreRatio is a fraction (default 0.56). Repeat symbol:"capital" in symbolLegend entries with text:"수도". Do not disclose omitted location names.');
   if (/확대도|원형 확대|돋보기|확대 지도/.test(o.task))
     add('For a circular detail on a koreaMap use lenses:[{lon,lat,x,y,radius,zoom}]. lon/lat in degrees anchor the source. x/y place the centre of the detail within its map, radius is in page units. Use zoom 1–40, links "tangent", "center" or "none". The detail reuses the same map regions. Use districtView for a separate province subdivided into districts. World maps use enlargements.');
   if (/분류|권역|색칠|범례|지도|행정구역|지역별|choropleth/i.test(o.task))
