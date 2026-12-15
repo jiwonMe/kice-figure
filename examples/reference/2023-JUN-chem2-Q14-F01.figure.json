@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 375, "height": 294},
+  "description": "2023-JUN-chem2-Q14-F01 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 130.87,
+      "y": 226.23,
+      "xAxis": {
+        "max": 232.13,
+        "unit": 1,
+        "ticks": [
+          {
+            "at": 46.53,
+            "label": {"text": "*b*", "dx": 0.9, "dy": 14.57, "fontSize": 27.552},
+            "reading": {"project": true, "labels": [{"text": "4", "dx": -14.2, "dy": 0, "fontSize": 28.7}]}
+          },
+          {
+            "at": 174.23,
+            "label": {"text": "2*a*", "dx": -0.1, "dy": 14.57, "fontSize": 29.561},
+            "reading": {
+              "project": true,
+              "labels": [{"text": "10", "dx": -20.8, "dy": 0, "fontSize": 28.7}, {"text": "*a*", "dx": -14.8, "dy": 0, "fontSize": 28.7}]
+            }
+          }
+        ],
+        "title": {"text": "퍼센트 농도(%)", "dx": -89, "dy": 45.57, "fontSize": 24.544, "leading": 28, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 32.3552297,
+        "unit": 6.683,
+        "title": {"text": "몰랄 농도\n(*m*)", "dx": -69.27, "dy": 26.9, "fontSize": 24.544, "leading": 28.7, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "X",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 6.4087984, "out": {"x": 63.306, "y": 4.28475}},
+            {
+              "x": 189.43,
+              "y": 28.2702379,
+              "label": {"text": "X", "dx": 11.3, "dy": -3.2, "fontSize": 28.7},
+              "in": {"x": -45.277, "y": -9.54212}
+            }
+          ]
+        },
+        {
+          "id": "Y",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 2.4734401, "out": {"x": 64.445, "y": 1.81969}},
+            {
+              "x": 189.73,
+              "y": 11.541224,
+              "label": {"text": "Y", "dx": 10.9, "dy": -4.7, "fontSize": 26.404},
+              "in": {"x": -37.475, "y": -4.21936}
+            }
+          ]
+        }
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

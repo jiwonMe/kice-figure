@@ -69,6 +69,7 @@ type Encounter = {
   other: Point;
   distance: number;
   label?: OffsetLabel;
+  marker?: OffsetLabel;
   dx: number;
   dy: number;
 };
@@ -114,6 +115,8 @@ export function plotReadings(axes: Axes["axes"], traces: Trace[], fs: number) {
       let from = origin,
         to = origin;
       for (const [i, hit] of hits.entries()) {
+        const marker = style.markers?.[i];
+        if (marker) hit.marker = withTextOrigin(marker, {...marker, text: plotValue(marker.text, hit.value)});
         const label = style.project && style.labels?.[i];
         if (label) hit.label = withTextOrigin(label, {...label, text: plotValue(label.text, hit.value)});
         if (hit.point[side] < from[side]) from = hit.point;

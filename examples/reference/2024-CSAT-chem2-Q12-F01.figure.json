@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 429, "height": 285},
+  "description": "2024-CSAT-chem2-Q12-F01 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 80.07,
+      "y": 218.24,
+      "xAxis": {
+        "max": 201.9109714,
+        "unit": 1.67861111,
+        "ticks": [
+          {
+            "at": 36,
+            "label": {"text": "36", "dx": -0.7, "dy": 13.86, "fontSize": 26.978},
+            "reading": {"dot": 4.4, "project": true, "labels": [{"text": "\\frac{6}{5}", "dx": -16, "dy": 0, "fontSize": 24}]}
+          },
+          {
+            "at": 173.6733411,
+            "label": {"text": "*x*", "dx": 0, "dy": 13.76, "fontSize": 27.839},
+            "reading": {
+              "dot": 4.35,
+              "project": true,
+              "labels": [{"text": "*y*", "dx": -14, "dy": 0, "fontSize": 28.7}],
+              "markers": [{"text": "P", "dx": 0, "dy": -19, "fontSize": 28.7}]
+            }
+          }
+        ],
+        "title": {"text": "녹인 A(*s*)의 질량(g)", "dx": -108, "dy": 42.66, "fontSize": 25.016, "leading": 28, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 6.6942927,
+        "unit": 30.80833333,
+        "title": {"text": "몰랄\n농도\n(*m*)", "dx": -45.77, "dy": 37.1, "fontSize": 24.308, "leading": 25.6, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [{"id": "몰랄 농도", "kind": "curve", "knots": [{"x": 0, "y": 0.452475}, {"x": 201.9705444, "y": 4.6364079}]}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

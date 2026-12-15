@@ -1,3 +1,4 @@
+import {mixedCaption} from "./mixed-caption.js";
 import {fractionsInLabel} from "../print/label-format.js";
 import {bindText} from "../print/text-source.js";
 import type {DiagramPainter} from "./diagram.js";
@@ -69,7 +70,10 @@ function parts(line: string, fs: number, mathSize?: number) {
       right = printLabelWidth(parenthetical[2], mathSize);
     return {body: parenthetical[1], symbol: parenthetical[2], left, right, width: left + right};
   }
-  const prefix = /^(\*?[A-Za-z]\*?(?:_\d+)?(?:\(\*?(?:g|s|l|aq)\*?\))?)(\s*)(\p{Script=Hangul}+(?: \p{Script=Hangul}+)*)$/u.exec(line);
+  const prefix =
+    /^(\*?[A-Za-z]\*?(?:_\d+)?(?:\(\*?(?:g|s|l|aq)\*?\))?)(\s*)(\p{Script=Hangul}+(?: \p{Script=Hangul}+)*)$/u.exec(
+      line,
+    );
   if (prefix) {
     const left = printLabelWidth(prefix[1], mathSize),
       right = printLabelWidth(prefix[3], fs);
@@ -118,6 +122,7 @@ export function labelBox(label: OffsetLabel, at: DiagramPoint, fs: number, dx = 
       size * 0.6,
       ...lines.map(
         (line) =>
+          mixedCaption(line, size, label.mathSize)?.width ??
           parts(line, size, label.mathSize)?.width ??
           printLabelWidth(line.replace(/\\vec\{([^}]+)\}/g, "$1").replace(fractionsInLabel(), "$1  "), size),
       ),
@@ -202,6 +207,13 @@ export function offsetLabel(
   const space = text.box ? Math.max(0, w - Math.min(w * 0.24, size * 0.9)) : w - 4;
   lines.forEach((line, i) => {
     const cy = y + offsets[i];
+    const mixed = mixedCaption(line, size, text.mathSize);
+    if (mixed) {
+      const cx = x + (side * (space - mixed.width)) / 2;
+      if (mixed.rule) p.line(cx - mixed.width / 2, cy, cx + mixed.width / 2, cy, mixed.rule);
+      for (const r of mixed.runs) draw(r.text, cx + r.dx, cy + r.dy, r.fontSize);
+      return;
+    }
     const run = parts(line, size, text.mathSize);
     const cx = side ? x + (side * (space - (run?.width ?? printLabelWidth(line, size)))) / 2 : x;
     if (!run) return draw(line, cx, cy, size);

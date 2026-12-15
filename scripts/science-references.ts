@@ -60,6 +60,14 @@ function requiredType({code,sub,subject,id}:Entry,legacy:ReadonlySet<string>):Sc
   if(code==="chart"&&[
     "2023-JUN-chem2-Q02-F01","2023-SEP-chem2-Q07-F02","2024-CSAT-chem2-Q05-F01",
     "2024-SEP-chem2-Q08-F01","2024-SEP-chem2-Q13-F02","2026-CSAT-chem2-Q04-F01","2027-SEP-chem2-Q03-F01",
+    "2023-JUN-chem2-Q14-F01",
+    "2023-JUN-chem2-Q15-F01",
+    "2023-JUN-chem2-Q19-F02",
+    "2023-SEP-chem2-Q12-F01",
+    "2024-CSAT-chem2-Q12-F01",
+    "2026-CSAT-chem2-Q17-F02",
+    "2026-SEP-chem2-Q05-F01",
+    "2027-SEP-chem2-Q17-F01",
   ].includes(id))return "signalPlot";
   if(code==="chart"&&["반응 경로·에너지 장벽","상평형·상 경계"].includes(sub)&&!legacy.has(id))return "signalPlot";
   if(code==="chart"&&sub==="파형·주기 곡선"&&!legacy.has(id))return "signalPlot";

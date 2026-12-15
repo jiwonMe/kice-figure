@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 447, "height": 342},
+  "description": "2023-SEP-chem2-Q12-F01 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 126.1,
+      "y": 262.82,
+      "xAxis": {
+        "max": 94.3809722,
+        "unit": 3.20933333,
+        "ticks": [
+          {
+            "at": 25,
+            "label": {"text": "25", "dx": 0, "dy": 16.38, "fontSize": 28.7},
+            "reading": {"project": true, "labels": [{"text": "\\frac{5}{6}", "dx": -16.5, "dy": 0, "fontSize": 28.7}]}
+          },
+          {
+            "at": 75,
+            "label": {"text": "75", "dx": 0, "dy": 16.38, "fontSize": 28.7},
+            "reading": {"project": true, "labels": [{"text": "*y*", "dx": -16.5, "dy": 0, "fontSize": 28.7}]}
+          }
+        ],
+        "title": {"text": "가한 *x* %  A(*aq*)의 질량(g)", "dx": -138.1, "dy": 50.78, "fontSize": 24.308, "leading": 28, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 1.7083265,
+        "unit": 145.944,
+        "title": {"text": "몰랄 농도\n(*m*)", "dx": -61.4, "dy": 23.7, "fontSize": 24.308, "leading": 27.4, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "몰랄 농도",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 0.5099216, "out": {"x": 21.77929, "y": 0.33431}},
+            {"x": 90.2056502, "y": 1.3718961, "in": {"x": -36.67771, "y": -0.22989}}
+          ]
+        }
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

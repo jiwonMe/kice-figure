@@ -173,6 +173,19 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
         },
       })
       reading?.hits.forEach((hit, j) => {
+        if (hit.marker)
+          labels.push(
+            offsetGrip(
+              hit.marker,
+              hit.point,
+              fs,
+              [...path, 'reading', 'markers', j],
+              key,
+              title + ' 교점 ' + (j + 1) + ' 이름',
+              0,
+              -fs * 0.77,
+            ),
+          )
         if (hit.label)
           labels.push(
             offsetGrip(

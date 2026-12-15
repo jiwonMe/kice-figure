@@ -36,6 +36,11 @@ export default {
     await page.keyboard.press("Control+z");
     await wait(250);
     assert.deepEqual(await get(), initial);
+    await pick("교점 이름", "letters");
+    assert.deepEqual(
+      (await get()).yAxis.ticks[1].reading.markers.map((l) => l.text),
+      ["A", "B"],
+    );
     await pick("읽을 계열", "기화");
     assert.equal(await page.locator(".plot-reading-values > div").count(), 1);
     await add("X");

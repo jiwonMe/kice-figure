@@ -1,4 +1,5 @@
 import { ScanLine, Minus, MoveVertical } from 'lucide-react'
+import { plotLabels, pointNames, pointName, type PointNames } from '../../src/charts/plot-points'
 import { signalLayout } from '../../src/charts/signal-geometry'
 import { addReading } from '../../src/charts/readings'
 import type { SignalPlotMark, SignalTick } from '../../src/charts/signal-types'
@@ -76,6 +77,13 @@ export function ReadingFields({
   const list = m.series.filter((s) => s.kind !== 'curve' || !s.markersOnly)
   if (!list.length && !r) return null
   const hits = r ? signalLayout(m).readings.get(tick)?.hits : undefined
+  const marks = hits?.slice(0, 12) ?? []
+  const names = Object.keys(pointNames) as PointNames[]
+  const caption = (mode: PointNames, i: number) =>
+    mode === 'coords' ? '({x}, {y})' : pointName(mode, i, { x: 0, y: 0 })
+  const selected = !r?.markers
+    ? 'none'
+    : (names.find((mode) => r.markers!.every((q, i) => q.text === caption(mode, i))) ?? 'manual')
   return (
     <>
       <Toggle
@@ -107,6 +115,26 @@ export function ReadingFields({
             options={[['', '모든 계열'], ...list.map((s) => [s.id, s.id] as [string, string])]}
             change={(v) => (v ? set([...p, 'series'], v) : clear([...p, 'series']))}
           />
+          {(!!marks.length || !!r.markers) && (
+            <Pick
+              label="교점 이름"
+              value={selected}
+              options={[...(selected === 'manual' ? ['manual'] : []), ...names]
+                .filter((v) => marks.length || v === 'none' || v === selected)
+                .map((k) => [k, k === 'manual' ? '직접 편집' : pointNames[k as PointNames]])}
+              change={(key) => {
+                if (key === 'manual') return
+                if (key === 'none') return clear([...p, 'markers'])
+                if (!marks.length) return
+                const coords = marks.map((q) => q.value)
+                const labels = plotLabels(coords, (_, i) => marks[i].point, fs, key as PointNames)
+                set(
+                  [...p, 'markers'],
+                  labels.map((label, i) => ({ ...label, ...r.markers?.[i], text: caption(key as PointNames, i) })),
+                )
+              }}
+            />
+          )}
           {toggle([...p, 'nearest'], '가장 가까운 교점만')}
           {toggle([...p, 'project'], '반대쪽 축까지 투영')}
           {r.project && (!!r.labels || !!hits?.length) && (

@@ -22,7 +22,16 @@ const tick = object(
     at: number,
     link: id,
     reading: object(
-      {series: id, nearest: flag, project: flag, labels: list(offsetLabel, 1), dot: zero, strokeWidth: positive, dash},
+      {
+        series: id,
+        nearest: flag,
+        project: flag,
+        labels: list(offsetLabel, 1),
+        markers: list(offsetLabel, 1),
+        dot: zero,
+        strokeWidth: positive,
+        dash,
+      },
       [],
     ),
     label: offsetLabel,

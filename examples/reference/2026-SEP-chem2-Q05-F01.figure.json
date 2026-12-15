@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 453, "height": 297},
+  "description": "2026-SEP-chem2-Q05-F01 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 172.94,
+      "y": 249.75,
+      "xAxis": {
+        "max": 266.56,
+        "unit": 1,
+        "ticks": [
+          {
+            "at": 176.06,
+            "reading": {
+              "project": true,
+              "labels": [
+                {"text": "*v*", "dx": -10.7, "dy": 0, "fontSize": 28.7},
+                {"text": "2*v*", "dx": -18.8, "dy": 0, "fontSize": 28.7},
+                {"text": "4*v*", "dx": -18.8, "dy": 0, "fontSize": 28.7}
+              ],
+              "dash": [4.5,3.1]
+            }
+          }
+        ],
+        "title": {"text": "A(*g*)의 초기 농도(M)", "dx": -113.6, "dy": 24.55, "fontSize": 24.544, "leading": 28, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 5.8913097,
+        "unit": 40.39,
+        "title": {"text": "초기 반응 속도\n(M·s^{−1})", "dx": -86.54, "dy": 28.2, "fontSize": 24.544, "leading": 34.2, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "(가)",
+          "kind": "curve",
+          "knots": [
+            {"x": 32.06, "y": 0.1794999},
+            {"x": 201.16, "y": 1.0856648, "label": {"text": "(가)", "dx": 30.2, "dy": -0.7, "fontSize": 30.576}}
+          ]
+        },
+        {
+          "id": "(나)",
+          "kind": "curve",
+          "knots": [
+            {"x": 32.06, "y": 0.3701411},
+            {"x": 201.16, "y": 2.2938846, "label": {"text": "(나)", "dx": 30.2, "dy": -0.7, "fontSize": 30.87}}
+          ]
+        },
+        {
+          "id": "(다)",
+          "kind": "curve",
+          "knots": [
+            {"x": 32.06, "y": 0.7662788},
+            {"x": 201.16, "y": 4.5518693, "label": {"text": "(다)", "dx": 30.2, "dy": -1.7, "fontSize": 30.87}}
+          ]
+        }
+      ],
+      "annotations": [{"x": -11.64, "y": 14.25, "text": "0", "fontSize": 28.7}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

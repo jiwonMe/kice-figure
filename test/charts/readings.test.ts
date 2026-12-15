@@ -83,6 +83,7 @@ test("a tick samples curves in order without crossing a gap, connecting markers,
   assert.equal(readingLabel(tick)?.text, "5");
   const style = tick.reading!;
   style.project = true;
+  style.markers = [{text: "A({x}, {y})"}, {text: "B"}];
   style.labels = [{text: "{y}"}, {text: "B({x}, {y})"}];
   const r = signalLayout(next).readings.get(tick)!;
   assert.equal(r.hits.length, 2);
@@ -105,6 +106,7 @@ test("a tick samples curves in order without crossing a gap, connecting markers,
   assert.equal(hit.series.id, "B");
   close(hit.value.y, 6);
   assert.equal(hit.label?.text, "6");
+  assert.equal(hit.marker?.text, "A(7.5, 6)");
   assert.equal(readingLabel(tick)?.text, "7.5");
   assert.equal(removeSignalPart(next, "series:B").xAxis.ticks![0].reading, undefined);
 });

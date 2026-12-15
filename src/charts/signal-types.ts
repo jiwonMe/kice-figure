@@ -15,6 +15,8 @@ export interface SignalTick {
     project?: boolean;
     /** Orthogonal projection captions, nearest to farthest. */
     labels?: OffsetLabel[];
+    /** Captions on the intersections themselves, in the same order. */
+    markers?: OffsetLabel[];
     dot?: number;
     strokeWidth?: number;
     dash?: number[];

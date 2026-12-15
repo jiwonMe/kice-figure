@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 582, "height": 315},
+  "description": "2023-JUN-chem2-Q15-F01 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 112.16,
+      "y": 265.16,
+      "xAxis": {
+        "max": 457.84,
+        "unit": 1,
+        "ticks": [
+          {
+            "at": 33.84,
+            "label": {"text": "*w*", "dx": 0, "dy": 15.54, "fontSize": 28.7},
+            "reading": {"series": "A+X", "dot": 4.4, "markers": [{"text": "(가)", "dx": -5.3, "dy": -39.2, "fontSize": 29, "leader": true}]}
+          },
+          {
+            "at": 138.34,
+            "label": {"text": "2*w*", "dx": -2.5, "dy": 15.64, "fontSize": 25.83},
+            "reading": {
+              "series": "A+X",
+              "dot": 4.55,
+              "project": true,
+              "labels": [{"text": "2*k*", "dx": -21.9, "dy": 0, "fontSize": 28.7}],
+              "markers": [{"text": "(나)", "dx": -7.2, "dy": -39.7, "fontSize": 29, "leader": true}]
+            }
+          },
+          {
+            "at": 243.44,
+            "label": {"text": "3*w*", "dx": -2.8, "dy": 15.64, "fontSize": 25.83},
+            "reading": {"series": "B+Y", "project": true, "labels": [{"text": "*k*", "dx": -13.8, "dy": 0, "fontSize": 28.7}]}
+          }
+        ],
+        "title": {"text": "용질의 질량(g)", "dx": -80, "dy": 26.34, "fontSize": 24.544, "leading": 28, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 4.0404587,
+        "unit": 62.78,
+        "ticks": [
+          {
+            "at": 2.9971328,
+            "label": {"text": "3*k*", "dx": -23.16, "dy": -0.6, "fontSize": 26.978},
+            "length": 8.1,
+            "side": "positive"
+          }
+        ],
+        "title": {"text": "Δ*T*_f(℃)", "dx": -51.56, "dy": 14.6, "fontSize": 27.265},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "A+X",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 0.67633},
+            {"x": 279.84, "y": 3.3459701, "label": {"text": "용매 A＋용질 X", "dx": 90.7, "dy": -0.5, "fontSize": 24.846}}
+          ]
+        },
+        {
+          "id": "B+X",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 0.3402357},
+            {"x": 280.74, "y": 1.6766486, "label": {"text": "용매 B＋용질 X", "dx": 88.8, "dy": -2.6, "fontSize": 24.846}}
+          ]
+        },
+        {
+          "id": "B+Y",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 0.2239567},
+            {"x": 280.94, "y": 1.1207391, "label": {"text": "용매 B＋용질 Y", "dx": 88.6, "dy": -1.1, "fontSize": 24.846}}
+          ]
+        }
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

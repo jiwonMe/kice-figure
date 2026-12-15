@@ -56744,6 +56744,101 @@
                         },
                         "minItems": 1
                       },
+                      "markers": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "text": {
+                              "type": "string"
+                            },
+                            "font": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "fill": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "dx": {
+                              "type": "number"
+                            },
+                            "dy": {
+                              "type": "number"
+                            },
+                            "fontSize": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "mathSize": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "align": {
+                              "enum": [
+                                "left",
+                                "center",
+                                "right"
+                              ]
+                            },
+                            "leading": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "emptyLineHeight": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "box": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "width": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "height": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "corner": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "width",
+                                "height"
+                              ]
+                            },
+                            "circle": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "leader": {
+                              "type": "boolean"
+                            },
+                            "leaderPath": {
+                              "enum": [
+                                "xFirst",
+                                "yFirst"
+                              ]
+                            },
+                            "knockout": {
+                              "type": "boolean"
+                            },
+                            "haloWidth": {
+                              "type": "number",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "text"
+                          ]
+                        },
+                        "minItems": 1
+                      },
                       "dot": {
                         "type": "number",
                         "minimum": 0
@@ -57068,6 +57163,101 @@
                         "type": "boolean"
                       },
                       "labels": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "text": {
+                              "type": "string"
+                            },
+                            "font": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "fill": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "dx": {
+                              "type": "number"
+                            },
+                            "dy": {
+                              "type": "number"
+                            },
+                            "fontSize": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "mathSize": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "align": {
+                              "enum": [
+                                "left",
+                                "center",
+                                "right"
+                              ]
+                            },
+                            "leading": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "emptyLineHeight": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "box": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "width": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "height": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "corner": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "width",
+                                "height"
+                              ]
+                            },
+                            "circle": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "leader": {
+                              "type": "boolean"
+                            },
+                            "leaderPath": {
+                              "enum": [
+                                "xFirst",
+                                "yFirst"
+                              ]
+                            },
+                            "knockout": {
+                              "type": "boolean"
+                            },
+                            "haloWidth": {
+                              "type": "number",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "text"
+                          ]
+                        },
+                        "minItems": 1
+                      },
+                      "markers": {
                         "type": "array",
                         "items": {
                           "type": "object",
@@ -57488,6 +57678,101 @@
                           "type": "boolean"
                         },
                         "labels": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              },
+                              "font": {
+                                "type": "string",
+                                "pattern": "\\S"
+                              },
+                              "fill": {
+                                "type": "string",
+                                "pattern": "\\S"
+                              },
+                              "dx": {
+                                "type": "number"
+                              },
+                              "dy": {
+                                "type": "number"
+                              },
+                              "fontSize": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              },
+                              "mathSize": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              },
+                              "align": {
+                                "enum": [
+                                  "left",
+                                  "center",
+                                  "right"
+                                ]
+                              },
+                              "leading": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              },
+                              "emptyLineHeight": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "box": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "width": {
+                                    "type": "number",
+                                    "exclusiveMinimum": 0
+                                  },
+                                  "height": {
+                                    "type": "number",
+                                    "exclusiveMinimum": 0
+                                  },
+                                  "corner": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                },
+                                "required": [
+                                  "width",
+                                  "height"
+                                ]
+                              },
+                              "circle": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              },
+                              "leader": {
+                                "type": "boolean"
+                              },
+                              "leaderPath": {
+                                "enum": [
+                                  "xFirst",
+                                  "yFirst"
+                                ]
+                              },
+                              "knockout": {
+                                "type": "boolean"
+                              },
+                              "haloWidth": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            },
+                            "required": [
+                              "text"
+                            ]
+                          },
+                          "minItems": 1
+                        },
+                        "markers": {
                           "type": "array",
                           "items": {
                             "type": "object",

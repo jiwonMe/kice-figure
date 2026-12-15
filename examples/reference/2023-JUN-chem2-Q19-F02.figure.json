@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 384, "height": 342},
+  "description": "2023-JUN-chem2-Q19-F02 · 시계열·계열 비교선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 193.85,
+      "y": 229.16,
+      "xAxis": {
+        "max": 177.4,
+        "unit": 1,
+        "ticks": [
+          {"at": 0, "label": {"text": "*t*", "dx": -0.15, "dy": 15.64, "fontSize": 27.265}},
+          {
+            "at": 51.05,
+            "label": {"text": "2*t*", "dx": 0, "dy": 15.24, "fontSize": 28.987},
+            "reading": {"project": true, "labels": [{"text": "\\frac{8}{5}", "dx": -19, "dy": 0, "fontSize": 28}]}
+          },
+          {
+            "at": 153.55,
+            "label": {"text": "4*t*", "dx": 0, "dy": 15.24, "fontSize": 29.274},
+            "reading": {"project": true, "labels": [{"text": "\\frac{7}{4}", "dx": -19, "dy": 0, "fontSize": 28}]}
+          }
+        ],
+        "title": {"text": "반응 시간", "dx": -89.25, "dy": 44.14, "fontSize": 24.544},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 215.01,
+        "unit": 1,
+        "ticks": [
+          {
+            "at": 20.96,
+            "label": {"text": "\\frac{7}{5}", "dx": -19.25, "dy": -0.8, "fontSize": 28.28},
+            "length": 8.7,
+            "side": "positive"
+          }
+        ],
+        "title": {"text": "전체\n압력\n(atm)", "dx": -75.35, "dy": 106.85, "fontSize": 24.544, "leading": 30.1, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "전체 압력",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.35, "y": 21.16, "out": {"x": 34.12, "y": 77.312}},
+            {"x": 177.25, "y": 198.26, "in": {"x": -71.489, "y": -33.256}}
+          ]
+        }
+      ],
+      "frame": true,
+      "annotations": [{"x": 88.95, "y": 87.54, "text": "(나)", "fontSize": 29.4}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

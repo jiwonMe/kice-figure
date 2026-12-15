@@ -89,6 +89,7 @@ export function signalPlot(m: SignalPlotMark) {
   for (const [tick, {hits}] of layout.readings)
     for (const hit of hits) {
       if (tick.reading?.dot) tracePoint(p, hit.point, hit.series, tick.reading.dot);
+      if (hit.marker) offsetLabel(p, hit.marker, hit.point, fs, 0, -fs * 0.77);
       if (hit.label) offsetLabel(p, hit.label, hit.other, fs, hit.dx, hit.dy);
     }
   for (const {band, center} of bands) offsetLabel(p, band.label, center, fs);

@@ -28,6 +28,18 @@ function trace(...marks: unknown[]) {
   return {sources, fragments};
 }
 
+test("formulae between Korean words stay selectable as one caption, including both sides of a ratio", () => {
+  const plot = makeStepPlot(330, 176);
+  plot.xAxis.title = {text: "가한 A(*aq*)의 질량(g)", fontSize: 18, mathSize: 22};
+  plot.yAxis.title = {text: "\\frac{B(*g*)의 질량(g)}{A(*g*)의 질량(g)}", fontSize: 18, mathSize: 22};
+  const {fragments} = trace(plot);
+  const x = fragments(["marks", 0, "xAxis", "title", "text"]);
+  assert.equal(x.length, 4);
+  const y = fragments(["marks", 0, "yAxis", "title", "text"]);
+  assert.equal(y.filter((m) => m.type === "path").length, 1);
+  assert.equal(y.filter((m) => m.type === "text").length, 6);
+});
+
 test("identical node labels, annotations and multiline math map back to distinct authoring fields", () => {
   const m = makeFlow(330, 170);
   m.nodes[2].label = {text: "온도\nA"};
