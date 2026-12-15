@@ -1,3 +1,5 @@
+import {paintTraceFill} from "./signal-shading.js";
+import {paintSignalCaption} from "./signal-highlight.js";
 import {readingLabel} from "./readings.js";
 import {axisBreak} from "./state.js";
 import {signalLayout} from "./signal-geometry.js";
@@ -15,12 +17,16 @@ export function signalPlot(m: SignalPlotMark) {
   const p = new DiagramPainter(m.strokeWidth ?? 2.55);
   const captions = layout.cuts.size ? new DiagramPainter(p.strokeWidth) : p;
   for (const {band, x, y, width, height} of bands) p.rect(x, y, width, height, 0, band.fill ?? "#dadada");
-  for (const {series: s, branches, transform} of traces)
-    if (s.fill) {
-      const y = transform.y.position(s.baseline ?? transform.y0);
-      for (const {d, points} of branches)
-        p.path(d + "L" + [points.at(-1)!.x, y] + "L" + [points[0].x, y] + "Z", 0, s.fill);
-    }
+  for (const {series, branches, transform} of traces)
+    if (series.fill)
+      paintTraceFill(
+        p,
+        series,
+        branches,
+        transform.y.position(series.baseline ?? transform.y0),
+        transform.y.unit,
+        rect,
+      );
   drawGrid(p, m.grid, project);
   if (m.frame) p.rect(rect.x, rect.y, rect.width, rect.height, m.xAxis.strokeWidth ?? 1.08);
   for (const [tick, {hits, from, to}] of layout.readings) {
@@ -78,8 +84,8 @@ export function signalPlot(m: SignalPlotMark) {
     if (s.kind !== "curve" || !s.markersOnly)
       p.path(d, s.strokeWidth ?? p.strokeWidth, undefined, s.stroke ?? "black", "butt", s.dash);
     for (const {point: q, knot: k} of points) {
-      tracePoint(captions, q, s, k.dot);
-      offsetLabel(captions, k.label, q, fs, 0, -fs * 0.74);
+      tracePoint(captions, q, s, k.dot, k.dotFill);
+      paintSignalCaption(captions, q, k, fs);
     }
     if (steps)
       for (const {item, mid} of steps.intervals) {

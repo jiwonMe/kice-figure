@@ -55,6 +55,7 @@ import {makeNerveDiagram} from '../src/biology/nerve-edit'
 import {makePendulum} from '../src/physics/mechanics/pendulum-edit'
 import {makeRailCircuit} from '../src/physics/electricity/rail-edit'
 import {makeDeviationPlot} from '../src/charts/signal-crossing'
+import {makeElevationProfile} from '../src/charts/elevation/profile'
 import {makePhaseBoundary,makeReactionPath,makeVaporPressure,makeWaterDensity} from '../src/charts/chemistry'
 import {makeRainPlot} from '../src/charts/rainfall'
 import {makeQuadrantPlot} from '../src/charts/plot-table'
@@ -124,6 +125,7 @@ export type ObjectKind =
   | 'quadrantPlot'
   | 'deviationPlot'
   | 'rainPlot'
+  | 'elevationProfile'
   | 'phaseBoundary'
   | 'vaporPressure'
   | 'waterMolecule'
@@ -420,6 +422,7 @@ export function createObject(
     case 'deviationPlot':return makeDeviationPlot(cx,cy,unit)
     case 'waterDensity':return makeWaterDensity(cx,cy,unit)
     case 'vaporPressure':return makeVaporPressure(cx,cy,unit)
+    case 'elevationProfile':return makeElevationProfile(cx,cy,unit)
     case 'phaseBoundary':return makePhaseBoundary(cx,cy,unit)
     case 'reactionPath':return makeReactionPath(cx,cy,unit)
     case 'rainPlot':return makeRainPlot(cx,cy,unit)

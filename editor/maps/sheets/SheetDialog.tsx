@@ -14,7 +14,7 @@ import type { FigureGroupMark } from '../../../src/types'
 import type { Studio } from '../useMapStudio'
 import { Toggle } from '../MapInputs'
 import { SheetGrid } from './SheetGrid'
-import { SheetPreview } from './SheetPreview'
+import { FigureProof } from '../../components/FigureProof'
 import { useSheetDraft } from './useSheetDraft'
 import './sheet.css'
 
@@ -101,7 +101,11 @@ export function SheetDialog({ s, creating, apply }: Props) {
         </DialogDescription>
         <div className="msw-body">
           <section className="msw-left" aria-label="자료 배치">
-            {layout ? <SheetPreview layout={layout} report={report} /> : <div className="msw-proof" />}
+            {layout ? (
+              <FigureProof label="학생용 지도와 자료표 미리보기" layout={layout} report={report} />
+            ) : (
+              <div className="msw-proof" />
+            )}
             <div className="msw-position">
               <div className="msw-side">
                 표 위치

@@ -2,6 +2,53 @@ import assert from "node:assert/strict";
 import {selectChoice} from "./select.mjs";
 
 export default {
+  async elevationProfile({page, insert, get, shot, wait, drag, h, pick}) {
+    await insert("고도·수심 단면도");
+    const b = (name) => page.getByRole("button", {name, exact: true});
+    await b("단면 자료 편집").waitFor();
+    const first = await get();
+    assert.equal(first.dataView, "elevationProfile");
+    await shot("elevation-start");
+    await b("단면 자료 편집").click();
+    const dialog = page.locator(".elevation-dialog");
+    const t = dialog.getByRole("textbox", {name: "거리와 고도"});
+    await t.fill("0\t10\n4\t15\n3\t42");
+    assert.match(await dialog.getByRole("alert").textContent(), /3행/);
+    assert(await b("적용").isDisabled());
+    await t.fill("거리(km)\t고도(m)\n0\t-1350\n500\t4200\n880\t500\n1300\t-2800\n1800\t-3600\n2500\t1500\n3000\t80");
+    await dialog.getByRole("button", {name: "바닷물"}).click();
+    await b("● — ○").click();
+    await dialog.locator(".msw-proof[aria-busy=false]").waitFor();
+    await shot("elevation-print");
+    await b("적용").click();
+    await wait(300);
+    const m = await get(),
+      s = m.series[0];
+    assert.equal(s.knots.length, 7);
+    assert.equal(s.fillSide, "below");
+    assert.equal(s.baseline, 0);
+    assert.equal(s.knots[0].dotFill, "black");
+    assert.equal(s.knots.at(-1).dotFill, "white");
+    await b("최저 −3,600 m").click();
+    await b("㉠으로 강조").click();
+    await wait(300);
+    const knot = async () => (await get()).series[0].knots[4];
+    const before = await knot();
+    assert.equal(before.label.text, "ㄱ");
+    assert(before.label.circle > 0 && before.highlight);
+    const size = h("단면 5 강조 타원 너비 · Shift로 비율 고정");
+    await size.waitFor();
+    await shot("elevation-highlight");
+    await drag(size, -13, 0);
+    assert((await knot()).highlight.rx > before.highlight.rx);
+    assert.equal((await knot()).x, before.x);
+    await page.keyboard.press("Control+z");
+    await wait(300);
+    assert.deepEqual(await knot(), before);
+    await pick("단면 채우기", "land");
+    assert.equal((await get()).series[0].baseline, m.yAxis.min);
+    await shot("elevation-done");
+  },
   async choiceGrid({page, insert, get, wait, shot, drag}) {
     await insert("선택지 조합표");
     const b = (name) => page.getByRole("button", {name, exact: true});

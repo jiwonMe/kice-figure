@@ -1,3 +1,4 @@
+import { PointEmphasis } from './PointEmphasis'
 import { pointProjection } from '../../src/charts/plot-points'
 import { monthLimits } from '../../src/charts/rainfall'
 import { Toggle } from '../properties/DialFields'
@@ -126,6 +127,7 @@ export function SignalTraceFields(props: ScienceProps<SignalPlotMark> & { i: num
         />
         <p className="science-help">파형에서 계산한 Y 값은 {Number(y.toPrecision(6))}입니다.</p>
         {num([...a, 'dot'], '점 반지름', 0, 0, 40)}
+        <PointEmphasis props={props} point={probe} path={a} radius={probe.dot ?? 0} fill={s.stroke ?? 'black'} />
         <OffsetFields
           fields={fields}
           p={[...a, 'label']}
@@ -171,14 +173,28 @@ export function SignalTraceFields(props: ScienceProps<SignalPlotMark> & { i: num
         )}
         {num(
           [...a, 'x'],
-          month ? '누적 강수량' : 'X 값',
+          month ? '누적 강수량' : m.dataView === 'elevationProfile' ? '거리 (km)' : 'X 값',
           q.x,
           month?.min ?? -1000000,
           Math.min(month?.max ?? 1e6, 1e6),
           0.001,
         )}
-        {num([...a, 'y'], month ? '평균 기온' : 'Y 값', q.y, -1000000, 1000000, 0.001)}
+        {num(
+          [...a, 'y'],
+          month ? '평균 기온' : m.dataView === 'elevationProfile' ? '고도 (m)' : 'Y 값',
+          q.y,
+          -1000000,
+          1000000,
+          0.001,
+        )}
         {num([...a, 'dot'], '점 반지름', s.dot ?? 0, 0, 40)}
+        <PointEmphasis
+          props={props}
+          point={q}
+          path={a}
+          radius={q.dot ?? s.dot ?? 0}
+          fill={s.markerFill ?? s.stroke ?? 'black'}
+        />
         <OffsetFields
           fields={fields}
           p={[...a, 'label']}
@@ -369,7 +385,13 @@ export function SignalTraceFields(props: ScienceProps<SignalPlotMark> & { i: num
       {s.fill && (
         <>
           {text([...p, 'fill'], '채움색')}
-          {num([...p, 'baseline'], '채우기 기준', 0, -100, 100, 0.01)}
+          {num([...p, 'baseline'], '채우기 기준', 0, -1e6, 1e6, 0.01)}
+          {fields.optional(
+            [...p, 'fillSide'],
+            '채울 범위',
+            { above: '기준값 이상', below: '기준값 이하' },
+            '양쪽 모두',
+          )}
         </>
       )}
       <OffsetFields

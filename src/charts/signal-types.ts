@@ -68,8 +68,23 @@ export interface SignalProjection {
   strokeWidth?: number;
   dash?: number[];
 }
+/** Printed focus area attached to a measured point. Offsets and radii are page lengths. */
+export interface SignalHighlight {
+  rx: number;
+  ry: number;
+  dx?: number;
+  dy?: number;
+  angle?: number;
+  stroke?: string;
+  strokeWidth?: number;
+  dash?: number[];
+  /** Point the label's leader at the near edge of the area. */
+  arrow?: boolean;
+}
 export interface SignalPointStyle {
   dot?: number;
+  dotFill?: string;
+  highlight?: SignalHighlight;
   label?: OffsetLabel;
   xGuide?: SignalProjection;
   yGuide?: SignalProjection;
@@ -97,6 +112,8 @@ interface SeriesStyle {
   stroke?: string;
   fill?: string;
   baseline?: number;
+  /** Limit an area fill to values on one side of the baseline within the plot. */
+  fillSide?: "above" | "below";
 }
 export interface SampleTrace extends SeriesStyle {
   kind: "curve";
@@ -190,7 +207,7 @@ export interface SignalPlotMark extends DiagramPoint {
   bands?: SignalBand[];
   insets?: SignalInset[];
   /** Optional subject-specific controls. Curve knots remain the source of truth. */
-  dataView?: "monthlyRain" | "reactionPath" | "phaseBoundary";
+  dataView?: "monthlyRain" | "reactionPath" | "phaseBoundary" | "elevationProfile";
   /** Measurement coordinates are local drawing units, as in a statePath. */
   guides?: DiagramGuide<DiagramPoint>[];
   fontSize?: number;

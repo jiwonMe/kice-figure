@@ -4,6 +4,7 @@ import { maxBreakWaves } from '../../src/charts/signal-break'
 import { readingLabel } from '../../src/charts/readings'
 import { signalLayout } from '../../src/charts/signal-geometry'
 import { moveMonth, monthLimits } from '../../src/charts/rainfall'
+import { highlightHandles } from './highlight-handles'
 import { insetHandles } from './signal-inset-handles'
 import { directionOf } from '../../src/graphics/diagram-vector'
 import { offsetGrip } from '../properties/label-handles'
@@ -340,6 +341,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
         const path = [...p, 'probes', j],
           id = 'probes:' + s.id + ':' + j,
           name = s.id + ' 관측점 ' + (j + 1)
+        if (k.highlight) tips.push(...highlightHandles(point, k.highlight, [...path, 'highlight'], id, name, fs))
         const drag: Drag = (dx, _, shift) => {
           let x = k.x + dx / layout.ux
           if (shift) x = s.crest + (Math.round(((x - s.crest) * 4) / s.period) * s.period) / 4
@@ -424,6 +426,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
           id = h.focus!,
           a = [...path, j],
           name = s.id + ' ' + (j + 1)
+        if (k.highlight) tips.push(...highlightHandles(point, k.highlight, [...a, 'highlight'], id, name, fs))
         nodes.push({
           ...h,
           showFor: s.markersOnly ? undefined : visible,

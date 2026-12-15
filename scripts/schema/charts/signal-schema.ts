@@ -75,7 +75,21 @@ const axis = object(
 );
 const aux = object({...axisStyle, id, axis: {enum: ["x", "y"]}, offset: number}, ["id", "axis", "max"]);
 const projection = object({to: number, label: offsetLabel, strokeWidth: positive, dash, fromAxis: flag});
-const pointStyle = {dot: zero, label: offsetLabel, xGuide: projection, yGuide: projection};
+const highlight = object(
+  {
+    rx: positive,
+    ry: positive,
+    dx: number,
+    dy: number,
+    angle: number,
+    stroke: id,
+    strokeWidth: positive,
+    dash,
+    arrow: flag,
+  },
+  ["rx", "ry"],
+);
+const pointStyle = {dot: zero, dotFill: id, highlight, label: offsetLabel, xGuide: projection, yGuide: projection};
 const probe = object({at: fraction, ...pointStyle}, ["at"]);
 const knot = object(
   {
@@ -101,6 +115,7 @@ const style = {
   stroke: id,
   fill: id,
   baseline: number,
+  fillSide: {enum: ["above", "below"]},
 };
 const join = {enum: ["axis", "jump", "solid", "gap"]};
 const step = object(
@@ -204,7 +219,7 @@ export const signalPlot = object(
     yAxis: axis,
     aux: list(aux),
     series: list(series),
-    dataView: {enum: ["monthlyRain", "reactionPath", "phaseBoundary"]},
+    dataView: {enum: ["monthlyRain", "reactionPath", "phaseBoundary", "elevationProfile"]},
     origin: offsetLabel,
     frame: flag,
     grid,

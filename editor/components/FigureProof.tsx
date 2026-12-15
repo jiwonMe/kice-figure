@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
-import { draw, drawingElement } from '../../render'
-import type { SheetLayout } from '../../../src/maps/sheets/layout'
+import { draw, drawingElement } from '../render'
+import type { FigureMark } from '../../src/types'
+import './figure-proof.css'
 
-export function SheetPreview({
+export type ProofLayout = { width: number; height: number; group: { marks?: FigureMark[] } }
+
+export function FigureProof<T extends ProofLayout>({
   layout,
+  label,
   report,
 }: {
-  layout: SheetLayout
-  report: (layout: SheetLayout, error?: string) => void
+  label: string
+  layout: T
+  report: (layout: T, error?: string) => void
 }) {
   const host = useRef<HTMLDivElement>(null)
-  const [done, set] = useState<SheetLayout>()
+  const [done, set] = useState<T>()
   useEffect(() => {
     let live = true
     const id = window.setTimeout(async () => {
@@ -20,7 +25,7 @@ export function SheetPreview({
           figureVersion: 1,
           page: { width, height },
           typography: 'kice-print',
-          marks: group.marks,
+          marks: group.marks ?? [],
         })
         if (!live) return
         const scene = drawingElement(drawing.svg, new Set())
@@ -29,7 +34,7 @@ export function SheetPreview({
         set(layout)
         report(layout)
       } catch (e) {
-        if (live) report(layout, e instanceof Error ? e.message : '표를 미리 보지 못했습니다.')
+        if (live) report(layout, e instanceof Error ? e.message : '도판을 미리 보지 못했습니다.')
       }
     }, 95)
     return () => {
@@ -39,7 +44,7 @@ export function SheetPreview({
   }, [layout, report])
   return (
     <div className="msw-proof" aria-busy={done !== layout}>
-      <div className="msw-output" ref={host} role="img" aria-label="학생용 지도와 자료표 미리보기" />
+      <div className="msw-output" ref={host} role="img" aria-label={label} />
       {done !== layout && <span>미리보기 갱신 중</span>}
     </div>
   )

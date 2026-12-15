@@ -17,7 +17,7 @@ const fixed = (n: number) => +n.toFixed(3);
 
 /** A deliberate layout command. Keep all values, label strings, line
  * styles and attachment points. Only offsets and leader visibility change. */
-export function arrangePlotLabels(m: SignalPlotMark) {
+export function arrangePlotLabels(m: SignalPlotMark, only?: {i: number; j: number}) {
   const out = structuredClone(m),
     layout = signalLayout(m);
   const {fs, rect} = layout;
@@ -55,9 +55,22 @@ export function arrangePlotLabels(m: SignalPlotMark) {
       line(mid, b);
     }
   }
-  for (const t of layout.traces) {
+  for (const [i, t] of layout.traces.entries()) {
     const s = t.series;
-    for (const {point, knot} of t.points) {
+    if (only && s.label) busy.push(labelBox(s.label, t.label, fs, fs * 0.6));
+    for (const [j, {point, knot}] of t.points.entries()) {
+      if (only && (only.i !== i || only.j !== j) && knot.label)
+        busy.push(labelBox(knot.label, point, fs, 0, -fs * 0.74));
+      const h = knot.highlight;
+      if (h) {
+        const a = ((h.angle ?? 0) * Math.PI) / 180;
+        busy.push({
+          x: point.x + (h.dx ?? 0),
+          y: point.y + (h.dy ?? 0),
+          width: 2 * Math.hypot(h.rx * Math.cos(a), h.ry * Math.sin(a)),
+          height: 2 * Math.hypot(h.ry * Math.cos(a), h.rx * Math.sin(a)),
+        });
+      }
       const d = 2 * (knot.dot ?? (s.kind === "curve" ? s.dot : 0) ?? 0);
       zones.push({...point, width: d, height: d});
     }
@@ -131,11 +144,14 @@ export function arrangePlotLabels(m: SignalPlotMark) {
   };
   for (const [i, t] of layout.traces.entries()) {
     const s = out.series[i];
-    if (s.kind === "curve")
-      for (const [j, q] of s.knots.entries()) {
+    if (only && i !== only.i) continue;
+    const entries = s.kind === "curve" ? s.knots : only && s.kind === "wave" ? s.probes : undefined;
+    if (entries)
+      for (const [j, q] of entries.entries()) {
+        if (only && j !== only.j) continue;
         if (q.label) position(q.label, t.points[j].point, t.points[j].knot.label?.text ?? q.label.text, 0, -fs * 0.74);
       }
-    if (s.label) position(s.label, t.label, s.label.text, fs * 0.6, 0);
+    if (!only && s.label) position(s.label, t.label, s.label.text, fs * 0.6, 0);
   }
   return out;
 }

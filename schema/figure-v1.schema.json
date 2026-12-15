@@ -60934,6 +60934,12 @@
                   "baseline": {
                     "type": "number"
                   },
+                  "fillSide": {
+                    "enum": [
+                      "above",
+                      "below"
+                    ]
+                  },
                   "kind": {
                     "const": "steps"
                   },
@@ -61344,6 +61350,12 @@
                   "baseline": {
                     "type": "number"
                   },
+                  "fillSide": {
+                    "enum": [
+                      "above",
+                      "below"
+                    ]
+                  },
                   "kind": {
                     "const": "curve"
                   },
@@ -61397,6 +61409,56 @@
                         "dot": {
                           "type": "number",
                           "minimum": 0
+                        },
+                        "dotFill": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "highlight": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "rx": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "ry": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "dx": {
+                              "type": "number"
+                            },
+                            "dy": {
+                              "type": "number"
+                            },
+                            "angle": {
+                              "type": "number"
+                            },
+                            "stroke": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "strokeWidth": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "dash": {
+                              "type": "array",
+                              "items": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              },
+                              "minItems": 1
+                            },
+                            "arrow": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "rx",
+                            "ry"
+                          ]
                         },
                         "label": {
                           "type": "object",
@@ -61957,6 +62019,12 @@
                   "baseline": {
                     "type": "number"
                   },
+                  "fillSide": {
+                    "enum": [
+                      "above",
+                      "below"
+                    ]
+                  },
                   "kind": {
                     "const": "curve"
                   },
@@ -62010,6 +62078,56 @@
                         "dot": {
                           "type": "number",
                           "minimum": 0
+                        },
+                        "dotFill": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "highlight": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "rx": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "ry": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "dx": {
+                              "type": "number"
+                            },
+                            "dy": {
+                              "type": "number"
+                            },
+                            "angle": {
+                              "type": "number"
+                            },
+                            "stroke": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "strokeWidth": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "dash": {
+                              "type": "array",
+                              "items": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              },
+                              "minItems": 1
+                            },
+                            "arrow": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "rx",
+                            "ry"
+                          ]
                         },
                         "label": {
                           "type": "object",
@@ -62568,6 +62686,12 @@
                   "baseline": {
                     "type": "number"
                   },
+                  "fillSide": {
+                    "enum": [
+                      "above",
+                      "below"
+                    ]
+                  },
                   "kind": {
                     "const": "wave"
                   },
@@ -62592,6 +62716,56 @@
                         "dot": {
                           "type": "number",
                           "minimum": 0
+                        },
+                        "dotFill": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "highlight": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "rx": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "ry": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "dx": {
+                              "type": "number"
+                            },
+                            "dy": {
+                              "type": "number"
+                            },
+                            "angle": {
+                              "type": "number"
+                            },
+                            "stroke": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            },
+                            "strokeWidth": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "dash": {
+                              "type": "array",
+                              "items": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              },
+                              "minItems": 1
+                            },
+                            "arrow": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "rx",
+                            "ry"
+                          ]
                         },
                         "label": {
                           "type": "object",
@@ -62993,7 +63167,8 @@
           "enum": [
             "monthlyRain",
             "reactionPath",
-            "phaseBoundary"
+            "phaseBoundary",
+            "elevationProfile"
           ]
         },
         "origin": {

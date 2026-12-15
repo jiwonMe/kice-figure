@@ -62,7 +62,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
       "length valueSize tickLength categoryTickLength gridWidth barWidth columnGap swatchWidth swatchHeight rowHeight padding paddingX amplitude wavelength spacing size phase",
     ),
   ],
-  signalPlot: [26, 2.55, lengths("unit length tickLength tickWidth breakSize dot markerWidth breakWidth guideWidth")],
+  signalPlot: [26, 2.55, lengths("unit length tickLength tickWidth breakSize dot markerWidth breakWidth guideWidth rx ry")],
   apparatusScene: [
     23,
     0.98,

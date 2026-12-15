@@ -27,10 +27,12 @@ import { readingLabel } from '../../src/charts/readings'
 import { ReadingFields } from './ReadingTools'
 import { ChemistryFields } from './ChemistryFields'
 import { PlotLinkFields } from './PlotLinks'
+import { ElevationFields } from './elevation/ElevationFields'
 import { RainfallFields } from './RainfallFields'
 import { arrangePlotLabels } from '../../src/charts/plot-label-layout'
 
 export function signalName(m: SignalPlotMark) {
+  if (m.dataView === 'elevationProfile') return '고도·수심 단면도'
   if (m.dataView === 'phaseBoundary') return '상평형도'
   if (m.dataView === 'reactionPath') return '반응 경로와 엔탈피'
   if (m.dataView === 'monthlyRain') return '월별 누적 강수량과 기온'
@@ -99,6 +101,7 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
   const scatter = m.series.length > 0 && m.series.every((s) => s.kind === 'curve' && s.markersOnly)
   const extras = (
     <>
+      {m.dataView === 'elevationProfile' && <ElevationFields {...props} />}
       {m.dataView === 'monthlyRain' && <RainfallFields {...props} />}
       {(m.dataView === 'phaseBoundary' || m.dataView === 'reactionPath') && <ChemistryFields {...props} />}
       {scatter && symmetricPlane(m) && (

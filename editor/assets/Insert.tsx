@@ -199,6 +199,7 @@ export const items: Record<Kind, [string, LucideIcon, string]> = {
   reactionPath: ['반응 경로와 엔탈피', ChartNoAxesCombined, '화학 흡열 발열 촉매 반응의 진행 반응물 생성물 그래프 활성화 에너지 reactionPath signalPlot'],
   waterDensity: ['물과 얼음의 밀도', ChartNoAxesCombined, '화학 온도 물 밀도 곡선 부피 그래프 생략선 생략 기호 물결선 끊어진 축 waterDensity signalPlot'],
   vaporPressure: ['증기 압력 곡선', ChartNoAxesCombined, '화학 온도 끓는점 끓는 점 압력 비교 그래프 교점 읽기 vaporPressure signalPlot'],
+  elevationProfile: ['고도·수심 단면도', ChartNoAxesCombined, '해저 지형 종단 횡단 지리 실측 거리 해발 지표 해구 고도 수심 측선 산맥 육지 기복 elevationProfile signalPlot'],
   phaseBoundary: ['상평형도', ChartNoAxesCombined, '화학 상태 변화 물 삼중점 고체 액체 기체 온도 압력 융해선 증기 압력 곡선 승화선 그래프 phaseBoundary signalPlot'],
   rainPlot: ['월별 누적 강수량과 기온', ChartNoAxesCombined, '누적 강수량 누적 강우량 월평균 기온 1월 12월 기후 그래프 산점도 지점 확대도 rainPlot signalPlot'],
   deviationPlot: ['편차와 비율 산점도', ChartScatter, '강수 집중률 강수량 최한월 평균 기온 편차 기후 지점 퍼센트 가로축 교차 위치 생략 기호 deviation scatter'],

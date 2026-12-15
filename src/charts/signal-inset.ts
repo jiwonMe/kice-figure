@@ -1,4 +1,5 @@
 import {DiagramPainter} from "../graphics/diagram.js";
+import {paintTraceFill} from "./signal-shading.js";
 import {curvePath} from "../graphics/cubic.js";
 import {polyline} from "../graphics/projected.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
@@ -7,12 +8,12 @@ import type {SignalTrace} from "./signal-types.js";
 import type {signalLayout} from "./signal-geometry.js";
 import {insideWindow, type SignalWindow} from "./signal-window.js";
 
-export function tracePoint(p: DiagramPainter, q: Point, t: SignalTrace, dot?: number) {
+export function tracePoint(p: DiagramPainter, q: Point, t: SignalTrace, dot?: number, dotFill?: string) {
   const s = t.kind === "curve" ? t : undefined;
   const radius = dot ?? s?.dot ?? 0;
   if (!radius) return;
   const stroke = t.stroke ?? "black";
-  const fill = s?.markerFill ?? stroke;
+  const fill = dotFill ?? s?.markerFill ?? stroke;
   const width = s?.markerWidth ?? (fill === stroke && !s?.markerStroke ? 0 : Math.min(1, radius * 0.22));
   seriesMarker(
     p,
@@ -82,17 +83,16 @@ export function paintInset(p: DiagramPainter, layout: Layout, window: SignalWind
   // Re-evaluate Bézier handles in the magnified coordinate system. Clip
   // whole paths so segments with both end points outside are still shown.
   const traces = layout.traces.map((t) => {
-    const paths = t.branches.map((b) => curvePath(b.points.map(knot)));
+    const parts = t.branches.map((b) => {
+      const points = b.points.map(knot);
+      return {points, d: curvePath(points)};
+    });
     const s = t.series;
     if (s.fill) {
       const base = local(t.transform.project(0, s.baseline ?? t.transform.y0)).y;
-      for (const [i, b] of t.branches.entries()) {
-        const start = local(b.points[0]),
-          end = local(b.points.at(-1)!);
-        layer.path(paths[i] + "L" + [end.x, base] + "L" + [start.x, base] + "Z", 0, s.fill);
-      }
+      paintTraceFill(layer, s, parts, base, t.transform.y.unit, window.target);
     }
-    return {t, d: paths.join("")};
+    return {t, d: parts.map((b) => b.d).join("")};
   });
   if (!v.hideAxes)
     for (const a of layout.axes) {
@@ -113,7 +113,7 @@ export function paintInset(p: DiagramPainter, layout: Layout, window: SignalWind
           undefined,
           k.breakDash,
         );
-      if (insideWindow(point, source)) tracePoint(layer, local(point), s, k.dot);
+      if (insideWindow(point, source)) tracePoint(layer, local(point), s, k.dot, k.dotFill);
     }
   }
   // The clipping path is in the parent coordinates. A literal path also

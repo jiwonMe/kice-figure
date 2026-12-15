@@ -1,0 +1,215 @@
+.elevation-dialog[data-slot='dialog-content'] {
+  color-scheme: dark;
+  --line: #ffffff15;
+  --note: #b4b4b4;
+  width: min(1000px, 96vw);
+  max-width: none;
+  max-height: 94dvh;
+  gap: 8px;
+  padding: 20px 22px 15px;
+  background: #2c2c2c;
+  border: 1px solid #ffffff20;
+  color: #f3f3f3;
+  overflow: auto;
+  font-size: 12px;
+  box-shadow: 0 16px 55px #0006;
+  z-index: 230;
+}
+.elevation-dialog :is(h2, .el-row, footer, .el-segment, button, .el-row label, .el-summary) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.elevation-dialog h2 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 0;
+}
+.elevation-dialog :is(p, .el-note, .el-summary, footer span) {
+  font-size: 12px;
+  color: var(--note);
+  line-height: 1.55;
+  margin: 0;
+}
+.elevation-dialog svg.lucide {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.elevation-dialog button {
+  padding: 0 10px;
+  min-height: 30px;
+  font-size: 12px;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  white-space: nowrap;
+  justify-content: center;
+  border: 0;
+}
+.elevation-dialog button:disabled {
+  opacity: 0.45;
+}
+.elevation-dialog button:not(:disabled):hover {
+  background: #ffffff10;
+}
+.elevation-dialog button:focus-visible {
+  outline: 2px solid #48b2ff;
+}
+.elevation-dialog h2 button {
+  margin-left: auto;
+  padding: 0 6px;
+}
+.elevation-dialog :is(strong, .el-row > span, footer span, .el-row label) {
+  margin-right: auto;
+}
+.el-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(316px, 1fr);
+  gap: 18px;
+  margin: 10px 0;
+}
+.el-left,
+.el-right,
+.el-data {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.el-left .msw-proof {
+  height: clamp(240px, 42dvh, 470px);
+}
+.el-summary {
+  flex-wrap: wrap;
+}
+.elevation-dialog .el-summary {
+  gap: 6px 17px;
+  font-variant-numeric: tabular-nums;
+}
+.el-summary b {
+  color: #ebebeb;
+  font-weight: 500;
+}
+.elevation-dialog .el-segment {
+  border-radius: 7px;
+  gap: 2px;
+  background: #212121;
+  padding: 3px;
+}
+.elevation-dialog .el-segment button {
+  color: var(--note);
+  flex: 1;
+}
+.elevation-dialog .el-segment button[aria-pressed='true'] {
+  background: #454545;
+  color: white;
+  box-shadow: 0 1px 2px #0003;
+}
+.elevation-dialog .el-right button {
+  padding: 0 6px;
+}
+.el-right label {
+  white-space: nowrap;
+  min-width: 0;
+}
+.el-right input[type='number'] {
+  max-width: 90px;
+  width: 100%;
+  min-width: 50px;
+  background: #1f1f1f;
+  height: 29px;
+  border-radius: 5px;
+  padding-left: 8px;
+  color: inherit;
+  border: 0;
+}
+.el-right input:disabled {
+  opacity: 0.54;
+}
+.el-data {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #1e1e1e;
+  flex: 1;
+}
+.el-data > div {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: #c5c5c5;
+  background: #ffffff0c;
+  border-bottom: 1px solid var(--line);
+}
+.el-data textarea {
+  outline: 0;
+  border: none;
+  flex: 1;
+  background: transparent;
+  color: #f1f1f1;
+  padding: 9px 12px;
+  font:
+    13px/1.8 ui-monospace,
+    monospace;
+  tab-size: 118px;
+  overflow: auto;
+  white-space: pre;
+  resize: none;
+  min-height: 172px;
+}
+.el-data:focus-within,
+.el-right input:focus-visible {
+  outline: 2px solid #168cff;
+  outline-offset: -2px;
+}
+.elevation-dialog footer {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+.elevation-dialog footer [data-error='true'] {
+  color: #ffb496;
+}
+.elevation-dialog .el-apply {
+  background: #007be5;
+  color: white;
+}
+.elevation-dialog .el-apply:not(:disabled):hover {
+  background: #0c89f5;
+}
+@media (max-width: 740px) {
+  .elevation-dialog[data-slot='dialog-content'] {
+    padding: 12px 13px;
+    max-height: 96dvh;
+  }
+  .el-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .el-left .msw-proof {
+    height: 34dvh;
+    min-height: 160px;
+  }
+  .el-data textarea {
+    min-height: 125px;
+  }
+  .elevation-dialog .el-segment button {
+    padding: 0 4px;
+  }
+  .elevation-dialog footer {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .elevation-dialog footer span {
+    width: 100%;
+  }
+  .el-right .el-row {
+    flex-wrap: wrap;
+  }
+  .el-right input[type='number'] {
+    max-width: 71px;
+  }
+}
