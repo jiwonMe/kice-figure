@@ -16,7 +16,9 @@
     "title": "손을 펼친 철학자",
     "keywords": "서양 사상가 고대 철학 윤리",
     "hand": [478, 141],
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "toneBudget": 0.21,
+    "fine": true
   },
   "leader": {
     "id": "2023-SEP-segyesa-Q05-S01",
@@ -24,7 +26,9 @@
     "facing": "right",
     "title": "짙은 옷의 인물",
     "keywords": "역사 서양 초상 정치",
-    "subject": "세계사"
+    "subject": "세계사",
+    "floor": 53,
+    "toneBudget": 0.095
   },
   "statesman": {
     "id": "2023-SEP-segyesa-Q05-S01",
@@ -32,7 +36,9 @@
     "facing": "left",
     "title": "외투를 입은 인물",
     "keywords": "역사 서양 초상 정치",
-    "subject": "세계사"
+    "subject": "세계사",
+    "floor": 53,
+    "toneBudget": 0.095
   },
   "uniform": {
     "id": "2023-SEP-segyesa-Q05-S01",
@@ -40,7 +46,9 @@
     "facing": "right",
     "title": "견장이 달린 제복",
     "keywords": "역사 서양 초상 정치",
-    "subject": "세계사"
+    "subject": "세계사",
+    "floor": 53,
+    "toneBudget": 0.095
   },
   "frill": {
     "id": "2023-SEP-segyesa-Q14-S01",
@@ -82,7 +90,8 @@
     "facing": "right",
     "title": "미소 짓는 사상가",
     "keywords": "서양 철학 사상가 윤리",
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "fine": true
   },
   "thesisReply": {
     "id": "2024-JUN-yulli-Q04-S01",
@@ -90,7 +99,8 @@
     "facing": "left",
     "title": "콧수염이 있는 사상가",
     "keywords": "서양 철학 사상가 윤리",
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "fine": true
   },
   "classicCoat": {
     "crisp": true,
@@ -107,7 +117,8 @@
     "facing": "left",
     "title": "턱수염이 있는 사상가",
     "keywords": "서양 철학 사상가 사상",
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "fine": true
   },
   "westernEcon": {
     "crisp": true,
@@ -132,7 +143,8 @@
     "facing": "left",
     "title": "곱슬머리 철학자",
     "keywords": "서양 철학 사상가 고대",
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "fine": true
   },
   "wrapped": {
     "id": "2025-CSAT-saengwun-Q03-S01",
@@ -199,7 +211,8 @@
     "facing": "right",
     "title": "곱슬 가발의 사상가",
     "keywords": "서양 사상가 철학 윤리",
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "toneBudget": 0.21
   },
   "relaxed": {
     "crisp": true,
@@ -208,7 +221,9 @@
     "facing": "right",
     "title": "편한 차림의 사상가",
     "keywords": "서양 사상가 철학 윤리",
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "fine": true,
+    "toneBudget": 0.44
   },
   "smiling": {
     "crisp": true,
@@ -217,6 +232,8 @@
     "facing": "left",
     "title": "웃으며 답하는 사상가",
     "keywords": "서양 사상가 철학 윤리",
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "fine": true,
+    "toneBudget": 0.44
   }
 }

@@ -5,7 +5,8 @@
     "facing": "right",
     "title": "야구 선수",
     "keywords": "운동 야구 선수 스포츠 투구",
-    "subject": "사회·문화"
+    "subject": "사회·문화",
+    "fine": true
   },
   "observer": {
     "id": "2025-JUN-sahoe-Q06-F01",
@@ -13,7 +14,8 @@
     "facing": "right",
     "title": "화면을 보는 학생",
     "keywords": "학생 시청 여성 반팔",
-    "subject": "사회·문화"
+    "subject": "사회·문화",
+    "fine": true
   },
   "choice": {
     "crisp": true,
@@ -30,6 +32,7 @@
     "facing": "right",
     "title": "한복을 입은 인물",
     "keywords": "전통 의상 갓 문화 복식",
-    "subject": "사회·문화"
+    "subject": "사회·문화",
+    "fine": true
   }
 }

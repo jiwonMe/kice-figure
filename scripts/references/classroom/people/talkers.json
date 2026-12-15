@@ -15,7 +15,8 @@
     "facing": "left",
     "title": "선생님에게 답하는 학생",
     "keywords": "대화 학생 남학생 교복",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "toneBudget": 0.21
   },
   "ponyTeacher": {
     "crisp": true,
@@ -24,7 +25,8 @@
     "facing": "right",
     "title": "머리를 묶은 선생님",
     "keywords": "대화 교사 여성 긴머리",
-    "subject": "사회·문화"
+    "subject": "사회·문화",
+    "fine": true
   },
   "suitYoung": {
     "crisp": true,
@@ -42,7 +44,8 @@
     "facing": "right",
     "title": "웨이브 머리의 선생님",
     "keywords": "대화 여성 정장",
-    "subject": "사회·문화"
+    "subject": "사회·문화",
+    "fine": true
   },
   "glassSuit": {
     "crisp": true,
@@ -87,7 +90,8 @@
     "facing": "left",
     "title": "브이넥 차림의 청년",
     "keywords": "대화 남성 스웨터",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "fine": true
   },
   "ponyAnswer": {
     "crisp": true,
@@ -112,7 +116,10 @@
     "facing": "left",
     "title": "머리를 묶은 여학생",
     "keywords": "대화 묶음 학생 교복",
-    "subject": "경제"
+    "subject": "경제",
+    "windows": [
+      [720, 144]
+    ]
   },
   "crewTalk": {
     "id": "2024-SEP-kyungje-Q12-S01",
@@ -173,7 +180,8 @@
     "facing": "right",
     "title": "안경을 쓴 교복 학생",
     "keywords": "대화 안경 학생 교복",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "fine": true
   },
   "braids": {
     "crisp": true,
@@ -206,7 +214,8 @@
     "facing": "left",
     "title": "반론하는 토론자",
     "keywords": "대화 토론 남성 정장",
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "tones": [127, 153, 186, 203, 226]
   },
   "headTeacher": {
     "crisp": true,
@@ -256,7 +265,9 @@
     "facing": "right",
     "title": "긴 머리 넥타이 학생",
     "keywords": "대화 학생 여성 교복",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "fine": true,
+    "crisp": true
   },
   "buttoned": {
     "id": "2025-JUN-jungchi-Q01-S01",
@@ -264,7 +275,9 @@
     "facing": "left",
     "title": "셔츠 차림의 남학생",
     "keywords": "대화 남학생 교복",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "fine": true,
+    "crisp": true
   },
   "longFront": {
     "id": "2025-JUN-jungchi-Q19-S01",
@@ -272,7 +285,9 @@
     "facing": "right",
     "title": "긴 머리 토론자",
     "keywords": "대화 여성 토론",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "fine": true,
+    "crisp": true
   },
   "womanGlasses": {
     "crisp": true,
@@ -325,7 +340,8 @@
     "facing": "right",
     "title": "앞머리를 넘긴 교사",
     "keywords": "대화 남성 재킷 교사",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "fine": true
   },
   "conversation": {
     "crisp": true,
@@ -334,7 +350,8 @@
     "facing": "left",
     "title": "조끼 차림의 남학생",
     "keywords": "대화 남학생 교복 조끼",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "fine": true
   },
   "girlPony": {
     "crisp": true,
@@ -379,7 +396,8 @@
     "facing": "left",
     "title": "웃으며 답하는 여학생",
     "keywords": "대화 여학생 단발 교복",
-    "subject": "경제"
+    "subject": "경제",
+    "fine": true
   },
   "smilePony": {
     "crisp": true,
@@ -397,7 +415,9 @@
     "facing": "right",
     "title": "뿔테 안경을 쓴 교사",
     "keywords": "대화 교사 남성 안경",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "floor": 53,
+    "toneBudget": 0.095
   },
   "bobReply": {
     "crisp": true,
@@ -485,7 +505,16 @@
     "title": "손을 펴 말하는 여성",
     "keywords": "토론 정장 여성 대화 안경",
     "hand": [472, 262],
-    "subject": "경제"
+    "subject": "경제",
+    "holes": [
+      [
+        [618.85, 309.5],
+        [618.25, 316],
+        [618.08, 324],
+        [639, 324],
+        [639, 309.5]
+      ]
+    ]
   },
   "staff": {
     "crisp": true,
@@ -495,7 +524,18 @@
     "title": "토론을 이끄는 사회자",
     "keywords": "회의 사회자 남성 대화 셔츠",
     "hand": [306, 294],
-    "subject": "경제"
+    "subject": "경제",
+    "holes": [
+      [
+        [104, 306],
+        [126.93, 306],
+        [126.72, 309],
+        [126.52, 315],
+        [126.05, 321],
+        [126.14, 326],
+        [104, 326]
+      ]
+    ]
   },
   "bobWoman": {
     "crisp": true,
@@ -504,7 +544,8 @@
     "facing": "right",
     "title": "답변하는 여성",
     "keywords": "대화 여성 단발",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "fine": true
   },
   "plainBoy": {
     "crisp": true,
@@ -513,7 +554,8 @@
     "facing": "left",
     "title": "셔츠를 입고 답하는 청년",
     "keywords": "대화 남성 셔츠",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "fine": true
   },
   "glassesTalk": {
     "crisp": true,
@@ -530,7 +572,8 @@
     "facing": "left",
     "title": "반팔 셔츠를 입은 여성",
     "keywords": "대화 여성 반팔 셔츠",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "fine": true
   },
   "profileGlasses": {
     "id": "2027-SEP-jungchi-Q01-S01",
@@ -538,7 +581,9 @@
     "facing": "right",
     "title": "둥근 안경을 쓴 청년",
     "keywords": "대화 남성 안경 티셔츠",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "fine": true,
+    "crisp": true
   },
   "highNeck": {
     "id": "2027-SEP-jungchi-Q01-S01",
@@ -567,11 +612,13 @@
   },
   "relationA": {
     "id": "2023-JUN-sahoe-Q08-F01",
-    "box": [235, 56, 312, 138],
+    "box": [235, 56, 312, 154],
     "facing": "right",
     "title": "긴 머리 여성",
     "keywords": "대화 여성 관계도 정면",
-    "subject": "사회·문화"
+    "subject": "사회·문화",
+    "close": false,
+    "crisp": true
   },
   "relationB": {
     "crisp": true,
@@ -582,16 +629,34 @@
     "keywords": "대화 남성 관계도 정면",
     "solid": [
       [
-        [452, 130],
-        [460, 118],
-        [474, 114],
-        [495, 119],
-        [504, 132],
-        [489, 150],
-        [468, 150]
+        [446.93, 134.84],
+        [453, 132.8],
+        [457.8, 130.43],
+        [461.8, 124],
+        [471, 122],
+        [486, 122],
+        [492, 129],
+        [493.45, 129.7],
+        [499, 132.18],
+        [508.65, 135.45],
+        [505.8, 138.7],
+        [502.5, 141.7],
+        [498.4, 144.6],
+        [494, 146.9],
+        [489, 148.6],
+        [484, 149.7],
+        [479, 150.1],
+        [475, 150.1],
+        [470, 149.5],
+        [465, 148.3],
+        [460, 146.35],
+        [455.4, 143.67],
+        [451, 140],
+        [448.8, 137.2]
       ]
     ],
-    "subject": "사회·문화"
+    "subject": "사회·문화",
+    "close": false
   },
   "relationC": {
     "crisp": true,
@@ -600,7 +665,8 @@
     "facing": "right",
     "title": "머리를 묶은 여성",
     "keywords": "대화 여성 관계도 정면",
-    "subject": "사회·문화"
+    "subject": "사회·문화",
+    "close": false
   },
   "relationD": {
     "crisp": true,
@@ -611,15 +677,33 @@
     "keywords": "대화 남성 관계도 정면",
     "solid": [
       [
-        [452, 295],
-        [460, 283],
-        [474, 279],
-        [495, 284],
-        [504, 297],
-        [489, 315],
-        [468, 315]
+        [447.35, 300.43],
+        [453.2, 298.25],
+        [458.7, 295.77],
+        [463.8, 287],
+        [475, 286],
+        [486, 286],
+        [494.35, 294.96],
+        [499.7, 297.47],
+        [508.78, 300.5],
+        [506.3, 303.5],
+        [502.2, 307.1],
+        [498.4, 309.8],
+        [494, 312.2],
+        [489, 313.8],
+        [484, 314.9],
+        [479, 315.3],
+        [475, 315.25],
+        [470, 314.7],
+        [465, 313.4],
+        [460, 311.4],
+        [455.4, 308.7],
+        [451, 305],
+        [448.8, 302.3]
       ]
     ],
-    "subject": "사회·문화"
+    "subject": "사회·문화",
+    "close": false,
+    "fine": true
   }
 }

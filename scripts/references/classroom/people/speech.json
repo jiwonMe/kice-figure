@@ -26,7 +26,9 @@
     "keywords": "강단 연설 발표 강의 남성",
     "tones": [155, 199, 227, 240],
     "floor": 150,
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "toneBudget": 0.26,
+    "fine": true
   },
   "bluntSpeech": {
     "crisp": true,
@@ -35,20 +37,8 @@
     "facing": "left",
     "title": "원고를 읽는 연사",
     "keywords": "강단 발표 연단 설명 남성",
-    "surfaces": [
-      {
-        "y": 257,
-        "stops": [
-          [0, 127],
-          [0.23, 139],
-          [0.53, 182],
-          [0.85, 224],
-          [1, 240]
-        ],
-        "vertical": true
-      }
-    ],
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "fine": true
   },
   "lectern": {
     "id": "2024-SEP-yulli-Q05-S01",
@@ -64,7 +54,8 @@
     "facing": "left",
     "title": "서류를 든 연사",
     "keywords": "강연 연단 발표 남성 발언",
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "toneBudget": 0.21
   },
   "historicRobe": {
     "id": "2024-CSAT-yulli-Q04-S01",
@@ -72,7 +63,8 @@
     "facing": "right",
     "title": "모자를 쓴 연사",
     "keywords": "역사 르네상스 연설 남성",
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "fine": true
   },
   "standingMic": {
     "id": "2025-JUN-saengwun-Q06-S01",
@@ -80,24 +72,9 @@
     "facing": "left",
     "title": "콧수염을 기른 연사",
     "keywords": "강연 연단 연설 강의 남성",
-    "surfaces": [
-      {
-        "y": 194,
-        "stops": [
-          [0, 222],
-          [0.44, 224],
-          [1, 177]
-        ]
-      },
-      {
-        "y": 258,
-        "stops": [
-          [0, 215],
-          [1, 185]
-        ]
-      }
-    ],
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "toneBudget": 0.46,
+    "fine": true
   },
   "handRight": {
     "id": "2025-JUN-yulli-Q20-S01",
@@ -106,7 +83,8 @@
     "title": "옆을 가리키는 연사",
     "keywords": "강의 연단 연설 남성",
     "hand": [233, 269],
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "toneBudget": 0.115
   },
   "lecternMic": {
     "id": "2025-JUN-sahoe-Q17-S01",
@@ -114,7 +92,8 @@
     "facing": "left",
     "title": "마이크 앞의 연사",
     "keywords": "강연 발표 연설 남성",
-    "subject": "사회·문화"
+    "subject": "사회·문화",
+    "toneBudget": 0.115
   },
   "explainRostrum": {
     "id": "2025-SEP-saengwun-Q05-S01",
@@ -139,7 +118,8 @@
     "title": "오른쪽을 가리키는 연사",
     "keywords": "연설 연단 발언 남성",
     "hand": [262, 183],
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "toneBudget": 0.115
   },
   "openPalm": {
     "crisp": true,
@@ -149,7 +129,8 @@
     "title": "손바닥을 펼친 연사",
     "keywords": "강연 연단 교수 발표 남성",
     "hand": [548, 186],
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "fine": true
   },
   "theoretic": {
     "id": "2026-SEP-saengwun-Q11-S01",
@@ -157,7 +138,9 @@
     "facing": "left",
     "title": "주장을 펴는 연사",
     "keywords": "강연 연단 발표 남성",
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "floor": 53,
+    "toneBudget": 0.095
   },
   "longBeard": {
     "id": "2026-CSAT-saengwun-Q03-S01",
@@ -166,7 +149,8 @@
     "title": "긴 수염의 연사",
     "keywords": "연설 강연 역사 연단 남성",
     "hand": [510, 214],
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "fine": true
   },
   "speechNotes": {
     "crisp": true,
@@ -183,25 +167,9 @@
     "facing": "left",
     "title": "정면을 보는 연사",
     "keywords": "강연 연단 발표 여성",
-    "surfaces": [
-      {
-        "y": 192,
-        "stops": [
-          [0, 193],
-          [0.44, 191],
-          [1, 178]
-        ]
-      },
-      {
-        "y": 256,
-        "stops": [
-          [0, 194],
-          [0.44, 196],
-          [1, 162]
-        ]
-      }
-    ],
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "toneBudget": 0.46,
+    "fine": true
   },
   "secondSpeech": {
     "id": "2027-SEP-saengwun-Q03-S01",
@@ -234,6 +202,7 @@
     "facing": "right",
     "title": "책상 앞 강연자",
     "keywords": "강연 교탁 강의 남성",
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "fine": true
   }
 }

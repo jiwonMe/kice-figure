@@ -5,7 +5,8 @@
     "facing": "right",
     "title": "체크 재킷 학생",
     "keywords": "교복 토론 물리 체크 넥타이",
-    "subject": "물리학Ⅰ"
+    "subject": "물리학Ⅰ",
+    "fine": true
   },
   "uniformFront": {
     "id": "2023-CSAT-physics1-Q02-S01",
@@ -120,7 +121,8 @@
     "facing": "left",
     "title": "흰 셔츠 교복 학생",
     "keywords": "토론 교복 실험 넥타이",
-    "subject": "물리학Ⅱ"
+    "subject": "물리학Ⅱ",
+    "fine": true
   },
   "halfUp": {
     "crisp": true,
@@ -129,7 +131,8 @@
     "facing": "left",
     "title": "반묶음 학생",
     "keywords": "토론 교복 실험 앞머리",
-    "subject": "물리학Ⅱ"
+    "subject": "물리학Ⅱ",
+    "fine": true
   },
   "sideBob": {
     "crisp": true,
@@ -138,7 +141,8 @@
     "facing": "right",
     "title": "옆머리를 넘긴 학생",
     "keywords": "토론 교복 실험 앞머리",
-    "subject": "물리학Ⅱ"
+    "subject": "물리학Ⅱ",
+    "toneBudget": 0.21
   },
   "profileBoy": {
     "id": "2025-CSAT-physics1-Q04-S01",
@@ -154,7 +158,8 @@
     "facing": "right",
     "title": "안경을 쓰고 말하는 학생",
     "keywords": "토론 교복 실험 정장",
-    "subject": "물리학Ⅰ"
+    "subject": "물리학Ⅰ",
+    "toneBudget": 0.21
   },
   "frontGirl": {
     "id": "2025-CSAT-physics1-Q04-S01",
@@ -273,7 +278,8 @@
     "facing": "right",
     "title": "재킷을 입은 학생",
     "keywords": "토론 교복 재킷",
-    "subject": "물리학Ⅱ"
+    "subject": "물리학Ⅱ",
+    "fine": true
   },
   "blazerGirl": {
     "crisp": true,
@@ -291,7 +297,8 @@
     "facing": "left",
     "title": "올림머리 재킷 학생",
     "keywords": "토론 교복 머리 묶음",
-    "subject": "물리학Ⅱ"
+    "subject": "물리학Ⅱ",
+    "fine": true
   },
   "summerLeft": {
     "crisp": true,
@@ -465,7 +472,8 @@
     "facing": "right",
     "title": "안경을 쓴 반팔 학생",
     "keywords": "학생 안경 체육복 반팔",
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "fine": true
   },
   "gymGirl": {
     "id": "2027-JUN-saengwun-Q20-S01",
@@ -473,7 +481,8 @@
     "facing": "left",
     "title": "긴 머리 반팔 학생",
     "keywords": "학생 긴머리 체육복 반팔",
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "fine": true
   },
   "waveRight": {
     "crisp": true,

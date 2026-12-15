@@ -25,4 +25,7 @@ export type PortraitLayer = {
   opacity?: number;
   stops?: number[][];
   vertical?: boolean;
+  slope?: number;
+  /** Centre and radius in Vega's normalized square covering the path. */
+  radial?: number[];
 };

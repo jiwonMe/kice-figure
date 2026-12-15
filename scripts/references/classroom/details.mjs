@@ -36,6 +36,15 @@ export function retouch(key, pose) {
       "M152.71 207.41 C154.6 204.83 157 203.68 158.64 202.46 Q164.48 198.36 168.33 196.19 Q172.76 193.95 173.13 191.53 Q172.86 194.75 169.1 196.64 C164.28 199.08 154.57 205.57 153.42 208.06Z",
     );
   }
+  if (key === "nerdTalk") {
+    // The jaw tapers below one source sample on the way to the chin.
+    out.push({
+      part: "ink",
+      fill: "#050505",
+      opacity: 0.58,
+      d: "M42.51 48.9Q44.12 49.81 45.72 50.57Q44.35 50.2 42.51 49.12Z",
+    });
+  }
   if (key === "talk") {
     part("M125.7 268.8 Q127.95 269.65 129.2 269.14 Q128 270.7 125.5 269.97Z");
     part(

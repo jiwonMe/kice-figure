@@ -6,7 +6,8 @@
     "title": "관을 쓴 사상가",
     "keywords": "유학 동양 사상가 수염 선비 대화",
     "hand": [381, 349],
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "fine": true
   },
   "beardScholar": {
     "id": "2023-JUN-yulli-Q03-S01",
@@ -14,7 +15,8 @@
     "facing": "left",
     "title": "고개를 든 사상가",
     "keywords": "사상가 동양 역사 유학 대화",
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "fine": true
   },
   "topKnot": {
     "id": "2023-SEP-yulli-Q01-S01",
@@ -22,7 +24,8 @@
     "facing": "left",
     "title": "상투를 튼 학자",
     "keywords": "사상가 동양 유학 사상",
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "fine": true
   },
   "flowingBeard": {
     "id": "2023-SEP-yulli-Q01-S01",
@@ -30,7 +33,8 @@
     "facing": "right",
     "title": "흰 수염의 학자",
     "keywords": "사상가 동양 유학 사상",
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "fine": true
   },
   "redHat": {
     "id": "2024-JUN-dongasa-Q06-S01",
@@ -55,7 +59,8 @@
     "facing": "right",
     "title": "두건을 쓴 학자",
     "keywords": "동양 사상가 유학 사상",
-    "subject": "생활과윤리"
+    "subject": "생활과윤리",
+    "toneBudget": 0.21
   },
   "scholarGat": {
     "crisp": true,
@@ -98,7 +103,11 @@
     "facing": "right",
     "title": "흰 법복의 승려",
     "keywords": "사상가 불교 역사 수행",
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "floor": 53,
+    "toneBudget": 0.095,
+    "fine": true,
+    "crisp": true
   },
   "monkCapReply": {
     "crisp": true,
@@ -107,7 +116,9 @@
     "facing": "left",
     "title": "수염을 기른 승려",
     "keywords": "사상가 불교 역사 수행",
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "floor": 53,
+    "toneBudget": 0.095
   },
   "courtDebate": {
     "crisp": true,
@@ -117,7 +128,8 @@
     "title": "손짓하는 문신",
     "keywords": "관복 동양 역사 유학",
     "hand": [365, 298],
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "toneBudget": 0.21
   },
   "courtListen": {
     "crisp": true,
@@ -126,7 +138,8 @@
     "facing": "left",
     "title": "경청하는 문신",
     "keywords": "관복 동양 역사 유학",
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "toneBudget": 0.21
   },
   "envoy": {
     "id": "2026-SEP-segyesa-Q02-S01",
@@ -187,7 +200,8 @@
     "title": "손을 펴 대화하는 선비",
     "keywords": "조선 사상가 유학 갓",
     "hand": [396, 345],
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "fine": true
   },
   "scrollReply": {
     "id": "2027-SEP-yulli-Q11-S01",
@@ -195,7 +209,8 @@
     "facing": "left",
     "title": "두 손으로 답하는 선비",
     "keywords": "조선 사상가 유학 갓",
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "fine": true
   },
   "chinaElder": {
     "id": "2027-CSAT-saengwun-Q13-S01",
@@ -219,7 +234,8 @@
     "facing": "right",
     "title": "두루마리를 든 선비",
     "keywords": "조선 사상가 유학 갓",
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "fine": true
   },
   "robeOpen": {
     "id": "2027-CSAT-yulli-Q12-S01",
@@ -228,6 +244,8 @@
     "title": "두 손으로 설명하는 선비",
     "keywords": "조선 사상가 유학 갓",
     "hand": [404, 315],
-    "subject": "윤리와사상"
+    "subject": "윤리와사상",
+    "fine": true,
+    "crisp": true
   }
 }

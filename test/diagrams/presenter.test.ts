@@ -145,7 +145,10 @@ test("the standalone artwork uses the same Bézier paths and paper-free viewBox 
     const ids = [...svg.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(ids.length, new Set(ids).size, pose);
     for (const [, target] of svg.matchAll(/url\(#([^)]+)\)/g)) {
-      assert.ok(svg.includes('<linearGradient id="' + target + '"'), pose);
+      assert.ok(
+        ["linearGradient", "radialGradient", "pattern"].some((tag) => svg.includes("<" + tag + ' id="' + target + '"')),
+        pose,
+      );
     }
     assert.doesNotMatch(svg, /<image\b|data:image|base64|<text\b|<foreignObject|undefined|NaN|Infinity/);
     assert.match(svg, /scale\(-1 1\)/);
@@ -217,10 +220,104 @@ test("tabletops are removed from a presenter but white shirts, palms and sleeves
     ["cueCard", 145, 116, true],
     ["raised", 220, 247, true],
     ["reporter", 17, 128, true],
+    ["relationA", 37, 91, true],
+    ["relationB", 13, 71, false],
+    ["relationB", 13, 81, true],
+    ["relationD", 13, 70, false],
+    ["relationD", 13, 81, true],
+    ["ponyTalk", 53, 60, false],
+    ["offer", 157, 137, false],
+    ["staff", 14, 137, false],
   ] as const) {
     const p = poseInfo(pose);
     const svg = portraitSVG({type: "examPresenter", x: 0, y: 0, height: p.height, pose});
     const png = PNG.sync.read(renderPortableSVG(svg, [], "transparent").rendered.asPng());
     assert.equal(png.data[(y * png.width + x) * 4 + 3] > 170, opaque, pose);
+  }
+});
+function standalone(m: Presenter) {
+  return PNG.sync.read(renderPortableSVG(portraitSVG(m), [], "white").rendered.asPng());
+}
+function intensity(png: PNG, x: number, y: number) {
+  return png.data[4 * (y * png.width + x)];
+}
+const printSize = (pose: Presenter["pose"]): Presenter => ({
+  type: "examPresenter",
+  x: 0,
+  y: 0,
+  height: poseInfo(pose).height,
+  pose,
+});
+
+test("light on the lectern and microphone follows the printed form in both standalone and figure SVG", async () => {
+  for (const [pose, samples] of [
+    [
+      "handRight",
+      [
+        [175, 180, 224],
+        [68, 191, 206],
+        [190, 266, 212],
+        [165, 208, 229],
+      ],
+    ],
+    [
+      "lecternMic",
+      [
+        [60, 190, 239],
+        [126, 190, 207],
+        [20, 190, 229],
+        [72, 94, 244],
+        [64, 92, 214],
+      ],
+    ],
+  ] as const) {
+    const m = printSize(pose);
+    const {width, height} = poseInfo(pose);
+    const figure = await render(m, width, height);
+    const raw = standalone(m);
+    assert.match(figure.svg, /<radialGradient /);
+    assert.doesNotMatch(portraitSVG({...m, shading: 0}), /<pattern |Gradient/);
+    for (const [x, y, paper] of samples) {
+      for (const img of [raw, figure.png]) {
+        const actual = intensity(img, x, y);
+        assert.ok(Math.abs(actual - paper) <= 6, pose + " " + x + "," + y + " got " + actual + " instead of " + paper);
+      }
+    }
+  }
+  const panel = standalone(printSize("bluntSpeech"));
+  const ramp = Array.from({length: 85}, (_, i) => intensity(panel, 54, 245 + i));
+  assert.ok(new Set(ramp).size > 50);
+  assert.ok(ramp.every((v, i) => !i || v >= ramp[i - 1] - 1));
+  assert.ok(intensity(panel, 54, 240) - ramp[0] > 60);
+});
+
+test("fabric and wood grain can be removed independently of ink and paper", () => {
+  for (const pose of ["relaxed", "wigRight", "deskRight"] as const) {
+    const m = printSize(pose);
+    const original = portraitSVG(m);
+    assert.match(original, /id="grain-/);
+    const clean = portraitSVG({...m, texture: false});
+    assert.doesNotMatch(clean, /id="grain-/);
+    assert.doesNotMatch(portraitSVG({...m, shading: 0}), /id="grain-/);
+    assert.equal(
+      original.replace(/<path id="grain-[^\n]+\n/g, "").replace(/id="([a-z]+)-\d+"/g, 'id="$1"'),
+      clean.replace(/id="([a-z]+)-\d+"/g, 'id="$1"'),
+    );
+    const a = standalone(m),
+      b = standalone({...m, texture: false});
+    let changed = 0;
+    for (let k = 0; k < a.data.length; k += 4) if (Math.abs(a.data[k] - b.data[k]) >= 5) changed++;
+    assert.ok(changed > 50, pose + " " + changed);
+  }
+});
+
+test("separate microphone highlights and ink washes survive native-size export", () => {
+  const mic = standalone(printSize("teeReport"));
+  for (const x of [32, 37, 43]) assert.ok(intensity(mic, x, 66) > 187);
+  for (const x of [35, 40]) assert.ok(intensity(mic, x, 66) < 170);
+  for (const pose of ["leader", "statesman", "uniform"] as const) {
+    const paths = portraitDrawing(pose);
+    assert.ok(paths.filter((p) => p.part === "shade" && (p.opacity ?? 1) < 1).length >= 15, pose);
+    assert.ok(paths.every((p) => p.opacity === undefined || (p.opacity > 0 && p.opacity <= 1)));
   }
 });

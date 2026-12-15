@@ -10,7 +10,20 @@ import {cutout} from "./cutout.mjs";
 
 const [folder, output] = process.argv.slice(2);
 if (!output) throw Error("Usage: node scripts/references/classroom/compare.mjs <source-strips> <report.json>");
-const empty = () => ({pixels: 0, error: 0, unequal: 0, inkArea: 0, inkError: 0, union: 0, both: 0});
+const empty = () => ({
+  pixels: 0,
+  error: 0,
+  unequal: 0,
+  inkArea: 0,
+  inkError: 0,
+  union: 0,
+  both: 0,
+  largeError: 0,
+  missingInk: 0,
+  extraInk: 0,
+  interiorHoles: 0,
+  outsidePaper: 0,
+});
 const total = empty();
 const round = (v) => Number(v.toFixed(5));
 function report(s) {
@@ -18,6 +31,11 @@ function report(s) {
     pixels: s.pixels,
     inkArea: s.inkArea,
     unequal: s.unequal,
+    largeError: s.largeError,
+    missingInk: s.missingInk,
+    extraInk: s.extraInk,
+    interiorHoles: s.interiorHoles,
+    outsidePaper: s.outsidePaper,
     mae: round(s.error / s.pixels),
     inkMAE: round(s.inkError / s.inkArea),
     darkIoU: round(s.both / s.union),
@@ -46,7 +64,9 @@ for (const [key, pose] of catalog()) {
     /<svg [^>]+>/,
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${box}" preserveAspectRatio="none">`,
   );
-  const rendered = new Resvg(svg, {background: "white"}).render();
+  const font = {loadSystemFonts: false};
+  const rendered = new Resvg(svg, {background: "white", font}).render();
+  const transparent = new Resvg(svg, {font}).render().pixels;
   if (rendered.width !== w || rendered.height !== h) throw Error("Unexpected dimensions for " + key);
   const pixels = rendered.pixels,
     stats = empty();
@@ -57,6 +77,16 @@ for (const [key, pose] of catalog()) {
     stats.pixels++;
     stats.error += diff;
     if (diff) stats.unequal++;
+    if (diff >= 65) stats.largeError++;
+    if (expected < 160 && actual > 215) stats.missingInk++;
+    if (actual < 160 && expected > 215) stats.extraInk++;
+    // A white-on-white comparison cannot detect cut-out shirts or solid
+    // paper across an opening. Ignore the antialiasing band at the outline.
+    if (k >= w && k < w * (h - 1) && k % w && k % w !== w - 1) {
+      const alpha = transparent[k * 4 + 3];
+      if (alpha < 64 && body[k] && body[k - w] && body[k + w] && body[k - 1] && body[k + 1]) stats.interiorHoles++;
+      if (alpha > 191 && !body[k] && !body[k - w] && !body[k + w] && !body[k - 1] && !body[k + 1]) stats.outsidePaper++;
+    }
     if (expected < 248 || actual < 248) {
       stats.inkArea++;
       stats.inkError += diff;
@@ -75,7 +105,7 @@ writeFileSync(
   JSON.stringify(
     {
       comparison:
-        "Source portrait on white, PDF sample grid; MAE in 0–255 levels; ink is the union below 248; dark IoU below 128.",
+        "Source portrait on white, PDF sample grid; MAE in 0–255 levels; ink is the union below 248; dark IoU below 128. Large errors >=65. Missing or extra ink crosses 160 and 215. Holes and outside paper use alpha below 64 and above 191 away from the 1-sample outline.",
       summary,
       portraits,
     },

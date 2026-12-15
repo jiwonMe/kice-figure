@@ -5,7 +5,8 @@
     "facing": "left",
     "title": "넥타이를 맨 발표자",
     "keywords": "학생 셔츠 안경 칠판 강의",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "fine": true
   },
   "rollScreen": {
     "id": "2023-SEP-dongasa-Q11-S01",
@@ -14,7 +15,8 @@
     "title": "스크린 옆 교사",
     "keywords": "교사 선생님 수업 여성",
     "hand": [174, 221],
-    "subject": "동아시아사"
+    "subject": "동아시아사",
+    "fine": true
   },
   "shortHair": {
     "id": "2023-SEP-jungchi-Q05-S01",
@@ -35,7 +37,8 @@
         [132, 127]
       ]
     ],
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "fine": true
   },
   "folderLesson": {
     "id": "2024-CSAT-sahoe-Q03-S01",
@@ -44,7 +47,8 @@
     "title": "교재를 든 교사",
     "keywords": "교사 선생님 여성 강의",
     "hand": [603, 183],
-    "subject": "사회·문화"
+    "subject": "사회·문화",
+    "fine": true
   },
   "classNote": {
     "id": "2025-SEP-dongasa-Q19-S01",
@@ -72,7 +76,8 @@
     "title": "자료를 든 과학 교사",
     "keywords": "화학 수업 선생님 남성 실험",
     "hand": [191, 221],
-    "subject": "화학Ⅱ"
+    "subject": "화학Ⅱ",
+    "fine": true
   },
   "standingClass": {
     "id": "2025-JUN-sahoe-Q14-F01",

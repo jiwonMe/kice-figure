@@ -61,7 +61,8 @@
     "facing": "left",
     "title": "마이크와 수첩을 든 기자",
     "keywords": "남성 뉴스 아나운서 취재 방송",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "fine": true
   },
   "explorer": {
     "crisp": true,
@@ -105,7 +106,10 @@
         [29, 142.3]
       ]
     ],
-    "subject": "한국지리"
+    "subject": "한국지리",
+    "floor": 53,
+    "toneBudget": 0.095,
+    "tones": [127, 140, 152, 166]
   },
   "scarfReport": {
     "id": "2025-JUN-hangukji-Q11-S01",
@@ -115,7 +119,10 @@
     "keywords": "남성 현장 뉴스 기자 취재 마이크",
     "paper": 211,
     "tones": [128, 153, 165, 204, 222, 230],
-    "subject": "한국지리"
+    "subject": "한국지리",
+    "floor": 53,
+    "toneBudget": 0.095,
+    "fine": false
   },
   "maskReport": {
     "id": "2025-JUN-hangukji-Q11-S01",
@@ -189,7 +196,9 @@
       [55, 197],
       [146, 197]
     ],
-    "subject": "경제"
+    "subject": "경제",
+    "fine": true,
+    "crisp": true
   },
   "coatReport": {
     "id": "2027-CSAT-hangukji-Q13-S01",
@@ -222,7 +231,9 @@
         [677, 212]
       ]
     ],
-    "subject": "한국지리"
+    "subject": "한국지리",
+    "floor": 53,
+    "toneBudget": 0.095
   },
   "script": {
     "crisp": true,
@@ -231,6 +242,7 @@
     "facing": "right",
     "title": "원고를 든 발표자",
     "keywords": "남성 기자 뉴스 사회자",
-    "subject": "정치와법"
+    "subject": "정치와법",
+    "toneBudget": 0.21
   }
 }

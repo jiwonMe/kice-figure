@@ -19,7 +19,18 @@ export function portraitSVG(m: Presenter) {
         // silently removes the shirt pattern in some standalone SVG renderers.
         const id = "gradient-" + i;
         const stops = fill.stops.map((v) => `<stop offset="${v.offset}" stop-color="${v.color}"/>`).join("");
-        defs.push(`<linearGradient id="${id}" x1="0" y1="0" x2="${fill.x2}" y2="${fill.y2}">${stops}</linearGradient>`);
+        if (fill.gradient === "radial") {
+          // As in Vega, crop a square brush to the panel. Otherwise SVG
+          // stretches a round highlight into an ellipse on wide lecterns.
+          defs.push(
+            `<radialGradient id="${id}-light" cx="${fill.x2}" cy="${fill.y2}" r="${fill.r2}">${stops}</radialGradient>`,
+            `<pattern id="${id}" viewBox="0 0 1 1" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="1" height="1" fill="url(#${id}-light)"/></pattern>`,
+          );
+        } else {
+          defs.push(
+            `<linearGradient id="${id}" x1="0" y1="0" x2="${fill.x2}" y2="${fill.y2}">${stops}</linearGradient>`,
+          );
+        }
         paint = `url(#${id})`;
       }
       return `<path id="${part}-${i}" fill="${escape(paint)}"${opacity === undefined ? "" : ` opacity="${opacity}"`} d="${d}"/>`;

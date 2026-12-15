@@ -2,12 +2,16 @@
 import teaching01 from "./teaching-01.json" with {type:"json"};
 import teaching02 from "./teaching-02.json" with {type:"json"};
 import teaching03 from "./teaching-03.json" with {type:"json"};
-import class01 from "./class-01.json" with {type:"json"};
 import teaching04 from "./teaching-04.json" with {type:"json"};
+import class01 from "./class-01.json" with {type:"json"};
 import teaching05 from "./teaching-05.json" with {type:"json"};
 import teaching06 from "./teaching-06.json" with {type:"json"};
 import teaching07 from "./teaching-07.json" with {type:"json"};
 import teaching08 from "./teaching-08.json" with {type:"json"};
+import teaching09 from "./teaching-09.json" with {type:"json"};
+import teaching10 from "./teaching-10.json" with {type:"json"};
+import teaching11 from "./teaching-11.json" with {type:"json"};
+import teaching12 from "./teaching-12.json" with {type:"json"};
 import class02 from "./class-02.json" with {type:"json"};
 import class03 from "./class-03.json" with {type:"json"};
 import class04 from "./class-04.json" with {type:"json"};
@@ -23,6 +27,11 @@ import class13 from "./class-13.json" with {type:"json"};
 import class14 from "./class-14.json" with {type:"json"};
 import class15 from "./class-15.json" with {type:"json"};
 import class16 from "./class-16.json" with {type:"json"};
+import class17 from "./class-17.json" with {type:"json"};
+import class18 from "./class-18.json" with {type:"json"};
+import class19 from "./class-19.json" with {type:"json"};
+import class20 from "./class-20.json" with {type:"json"};
+import class21 from "./class-21.json" with {type:"json"};
 import talkers01 from "./talkers-01.json" with {type:"json"};
 import talkers02 from "./talkers-02.json" with {type:"json"};
 import talkers03 from "./talkers-03.json" with {type:"json"};
@@ -39,6 +48,10 @@ import talkers13 from "./talkers-13.json" with {type:"json"};
 import talkers14 from "./talkers-14.json" with {type:"json"};
 import talkers15 from "./talkers-15.json" with {type:"json"};
 import talkers16 from "./talkers-16.json" with {type:"json"};
+import talkers17 from "./talkers-17.json" with {type:"json"};
+import talkers18 from "./talkers-18.json" with {type:"json"};
+import talkers19 from "./talkers-19.json" with {type:"json"};
+import talkers20 from "./talkers-20.json" with {type:"json"};
 import studio01 from "./studio-01.json" with {type:"json"};
 import studio02 from "./studio-02.json" with {type:"json"};
 import studio03 from "./studio-03.json" with {type:"json"};
@@ -47,6 +60,9 @@ import studio05 from "./studio-05.json" with {type:"json"};
 import studio06 from "./studio-06.json" with {type:"json"};
 import studio07 from "./studio-07.json" with {type:"json"};
 import studio08 from "./studio-08.json" with {type:"json"};
+import studio09 from "./studio-09.json" with {type:"json"};
+import studio10 from "./studio-10.json" with {type:"json"};
+import studio11 from "./studio-11.json" with {type:"json"};
 import speech01 from "./speech-01.json" with {type:"json"};
 import speech02 from "./speech-02.json" with {type:"json"};
 import speech03 from "./speech-03.json" with {type:"json"};
@@ -64,6 +80,11 @@ import speech14 from "./speech-14.json" with {type:"json"};
 import speech15 from "./speech-15.json" with {type:"json"};
 import speech16 from "./speech-16.json" with {type:"json"};
 import speech17 from "./speech-17.json" with {type:"json"};
+import speech18 from "./speech-18.json" with {type:"json"};
+import speech19 from "./speech-19.json" with {type:"json"};
+import speech20 from "./speech-20.json" with {type:"json"};
+import speech21 from "./speech-21.json" with {type:"json"};
+import speech22 from "./speech-22.json" with {type:"json"};
 import east01 from "./east-01.json" with {type:"json"};
 import east02 from "./east-02.json" with {type:"json"};
 import east03 from "./east-03.json" with {type:"json"};
@@ -81,6 +102,14 @@ import east14 from "./east-14.json" with {type:"json"};
 import east15 from "./east-15.json" with {type:"json"};
 import east16 from "./east-16.json" with {type:"json"};
 import east17 from "./east-17.json" with {type:"json"};
+import east18 from "./east-18.json" with {type:"json"};
+import east19 from "./east-19.json" with {type:"json"};
+import east20 from "./east-20.json" with {type:"json"};
+import east21 from "./east-21.json" with {type:"json"};
+import east22 from "./east-22.json" with {type:"json"};
+import east23 from "./east-23.json" with {type:"json"};
+import east24 from "./east-24.json" with {type:"json"};
+import east25 from "./east-25.json" with {type:"json"};
 import west01 from "./west-01.json" with {type:"json"};
 import west02 from "./west-02.json" with {type:"json"};
 import west03 from "./west-03.json" with {type:"json"};
@@ -98,19 +127,29 @@ import west14 from "./west-14.json" with {type:"json"};
 import west15 from "./west-15.json" with {type:"json"};
 import west16 from "./west-16.json" with {type:"json"};
 import west17 from "./west-17.json" with {type:"json"};
+import west18 from "./west-18.json" with {type:"json"};
+import west19 from "./west-19.json" with {type:"json"};
+import west20 from "./west-20.json" with {type:"json"};
+import west21 from "./west-21.json" with {type:"json"};
+import west22 from "./west-22.json" with {type:"json"};
 import life01 from "./life-01.json" with {type:"json"};
 import life02 from "./life-02.json" with {type:"json"};
+import life03 from "./life-03.json" with {type:"json"};
 
 export const drawings = {
   ...teaching01,
   ...teaching02,
   ...teaching03,
-  ...class01,
   ...teaching04,
+  ...class01,
   ...teaching05,
   ...teaching06,
   ...teaching07,
   ...teaching08,
+  ...teaching09,
+  ...teaching10,
+  ...teaching11,
+  ...teaching12,
   ...class02,
   ...class03,
   ...class04,
@@ -126,6 +165,11 @@ export const drawings = {
   ...class14,
   ...class15,
   ...class16,
+  ...class17,
+  ...class18,
+  ...class19,
+  ...class20,
+  ...class21,
   ...talkers01,
   ...talkers02,
   ...talkers03,
@@ -142,6 +186,10 @@ export const drawings = {
   ...talkers14,
   ...talkers15,
   ...talkers16,
+  ...talkers17,
+  ...talkers18,
+  ...talkers19,
+  ...talkers20,
   ...studio01,
   ...studio02,
   ...studio03,
@@ -150,6 +198,9 @@ export const drawings = {
   ...studio06,
   ...studio07,
   ...studio08,
+  ...studio09,
+  ...studio10,
+  ...studio11,
   ...speech01,
   ...speech02,
   ...speech03,
@@ -167,6 +218,11 @@ export const drawings = {
   ...speech15,
   ...speech16,
   ...speech17,
+  ...speech18,
+  ...speech19,
+  ...speech20,
+  ...speech21,
+  ...speech22,
   ...east01,
   ...east02,
   ...east03,
@@ -184,6 +240,14 @@ export const drawings = {
   ...east15,
   ...east16,
   ...east17,
+  ...east18,
+  ...east19,
+  ...east20,
+  ...east21,
+  ...east22,
+  ...east23,
+  ...east24,
+  ...east25,
   ...west01,
   ...west02,
   ...west03,
@@ -201,6 +265,12 @@ export const drawings = {
   ...west15,
   ...west16,
   ...west17,
+  ...west18,
+  ...west19,
+  ...west20,
+  ...west21,
+  ...west22,
   ...life01,
   ...life02,
+  ...life03,
 };
