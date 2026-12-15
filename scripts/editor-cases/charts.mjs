@@ -1247,6 +1247,36 @@ export default {
       .waitFor();
     await shot("series-values");
   },
+  async columnKey({page, wait, shot, h, get, drag, pick, insert}) {
+    await insert("구성비 막대");
+    const button = (name) => page.getByRole("button", {name, exact: true}).first();
+    await button("범례").click();
+    await button("아래에 맞춤").click();
+    await wait(200);
+    const placed = await get();
+    assert.equal(placed.legend.columns, 4);
+    assert.equal(placed.legend.width, placed.width);
+    const a = await h("A 계열", ".handle-target").boundingBox();
+    const b = await h("B 계열", ".handle-target").boundingBox();
+    await drag(h("A 계열", ".handle-target"), b.x - a.x, 0);
+    const reordered = await get();
+    assert.deepEqual(reordered.legend.order, ["S2", "S1", "S3", "S4"]);
+    assert.deepEqual(reordered.groups, placed.groups);
+    assert.deepEqual(reordered.series, placed.series);
+    await pick("편집할 부분", "legend");
+    await drag(h("범례 너비", ".handle-target"), -28, 0);
+    assert((await get()).legend.width < placed.width);
+    await button("A 범례 앞쪽으로").click();
+    await wait(220);
+    assert.deepEqual((await get()).legend.order, ["S1", "S2", "S3", "S4"]);
+    await shot("column-key");
+    await button("오른쪽에 맞춤").click();
+    await wait(210);
+    assert.equal((await get()).legend.columns, 1);
+    await page.keyboard.press("Control+z");
+    await wait(170);
+    assert.equal((await get()).legend.columns, 4);
+  },
   async shareColumn({page, wait, shot, h, get, drag, pick, tap, insert}) {
     await insert("구성비 막대");
     const row = async () => (await get()).groups[0].values.map((c) => c.value);

@@ -107,6 +107,12 @@ export function removeColumnPart(m: Chart, key: string): Chart {
   } else if (kind === "group" && m.groups.length > 1) next.groups.splice(i, 1);
   else if (kind === "series" && m.series.length > 1) {
     next.series.splice(i, 1);
+    if (next.legend?.order) {
+      const keep = next.legend.order.filter((id) => id !== m.series[i].id);
+      if (keep.length) next.legend.order = keep;
+      else delete next.legend.order;
+    }
+    if (next.legend?.columns) next.legend.columns = Math.min(next.legend.columns, next.series.length);
     next.groups.forEach((g) => g.values.splice(i, 1));
   } else if (kind === "tick") next.ticks!.splice(i, 1);
   else if (kind === "legend" || kind === "cut" || kind === "title" || kind === "valueTitle" || kind === "groupTitle")

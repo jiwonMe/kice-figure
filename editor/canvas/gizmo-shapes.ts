@@ -332,6 +332,8 @@ export type ColumnShape =
   | {kind:'columnWidth'|'columnGroup';horizontal:boolean;span:number;value:number}
   | {kind:'columnBreak';horizontal:boolean;value:number;d:string;x:number;y:number}
   | {kind:'columnLegend';width:number;height:number}
+  | {kind:'keySwatch';width:number;height:number;position:number}
+  | {kind:'keyWidth';width:number;height:number}
 export type TypeGrip={kind:'typeSpacing';mode:'size'|'word'|'leading'|'unit';value:number;stem:number;span?:number}
 export type RatioGrip={kind:'ratioGrip';mode:'ink'|'space'|'padding';value:number;span:number;sign:number;offset:number}
 export type TrajectoryShape=

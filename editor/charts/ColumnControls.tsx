@@ -1,4 +1,6 @@
-import { Plus, Trash2 } from 'lucide-react'
+import { placeColumnKey } from '../../src/workspace/chart-panels'
+import { orderColumnKey } from '../../src/charts/column-key'
+import { ArrowLeft, ArrowRight, Plus, Trash2 } from 'lucide-react'
 import { Toggle } from '../properties/DialFields'
 import { Section, Numeric } from '../properties/PropertyControls'
 import { Pick, controls, type ScienceProps } from '../properties/ScienceFields'
@@ -24,7 +26,7 @@ import {
   showColumnLegend,
 } from '../../src/charts/column-edit'
 
-export function ColumnControls(props: ScienceProps<Chart>) {
+export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: number; height: number } }) {
   const { mark: m, base, update, selectPart, focusPart, dataTab } = props
   if (dataTab) return <Spreadsheet title="막대 데이터" sheet={columnSheet(m, base)} update={update} />
   const fields = controls(props),
@@ -366,6 +368,21 @@ export function ColumnControls(props: ScienceProps<Chart>) {
         return (
           legend && (
             <Section name="범례">
+              <div className="science-row">
+                <button onClick={() => change(placeColumnKey(m, 'bottom', props.page))}>아래에 맞춤</button>
+                <button onClick={() => change(placeColumnKey(m, 'right', props.page))}>오른쪽에 맞춤</button>
+              </div>
+              <p className="science-help">
+                표본을 다른 항목으로 끌면 범례 순서만 바뀝니다. Alt를 누르고 끌면 범례 전체가 이동합니다.
+              </p>
+              {num(['legend', 'columns'], '열 수', legend.columns, 1, Math.min(64, m.series.length), 1)}
+              {legend.columns > 1 && num(['legend', 'columnGap'], '열 간격', legend.gutter, 0, 200)}
+              {num(['legend', 'width'], '범례 너비', legend.width, legend.minimum, 5000)}
+              {m.legend?.width != null && (
+                <div className="science-row">
+                  <button onClick={() => clear(['legend', 'width'])}>너비 자동 맞춤</button>
+                </div>
+              )}
               {num(['legend', 'x'], '위치 X', 0, -5000, 5000)}
               {num(['legend', 'y'], '위치 Y', 0, -5000, 5000)}
               {num(['legend', 'swatchWidth'], '표본 너비', legend.w, 0.1, 200)}
@@ -378,18 +395,52 @@ export function ColumnControls(props: ScienceProps<Chart>) {
               {m.legend?.frame !== false && (
                 <>
                   {num(['legend', 'corner'], '모서리 반경', 0, 0, 100)}
-                  {num(['legend', 'width'], '범례 너비', legend.width, 0.1, 3000)}
                   {num(['legend', 'strokeWidth'], '선 굵기', sw * 0.82, 0, 30)}
                 </>
               )}
               {toggle(['legend', 'reverse'], '역순')}
-              <div className="science-row">
-                {m.series.map((s, k) => (
-                  <button key={s.id} onClick={() => selectPart('series:' + k)}>
-                    {seriesName(k)}
+              {legend.entries.map(({ s, j, style }, i) => {
+                const move = (d: number) => {
+                  const order = orderColumnKey(legend, i, i + d)
+                  if (order) set(['legend'], { ...m.legend, reverse: false, order })
+                }
+                return (
+                  <div className="science-row column-key-row" key={s.id}>
+                    <button onClick={() => selectPart('series:' + j)} title={seriesName(j)}>
+                      <span style={{ background: style.fill }} />
+                      {seriesName(j)}
+                    </button>
+                    <button
+                      disabled={!i}
+                      aria-label={seriesName(j) + ' 범례 앞쪽으로'}
+                      title="앞쪽으로"
+                      onClick={() => move(-1)}
+                    >
+                      <ArrowLeft />
+                    </button>
+                    <button
+                      disabled={i === legend.entries.length - 1}
+                      aria-label={seriesName(j) + ' 범례 뒤쪽으로'}
+                      title="뒤쪽으로"
+                      onClick={() => move(1)}
+                    >
+                      <ArrowRight />
+                    </button>
+                  </div>
+                )
+              })}
+              {m.legend?.order && (
+                <div className="science-row">
+                  <button
+                    onClick={() => {
+                      const { order, reverse, ...rest } = m.legend!
+                      set(['legend'], rest)
+                    }}
+                  >
+                    계열 순서로 되돌리기
                   </button>
-                ))}
-              </div>
+                </div>
+              )}
               {drop}
             </Section>
           )

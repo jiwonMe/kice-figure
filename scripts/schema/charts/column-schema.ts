@@ -28,6 +28,9 @@ const tick = object({at: number, label: offsetLabel, length: zero, side: {enum: 
 const legend = object(
   {
     ...position,
+    columns: {type: "integer", minimum: 1, maximum: 64},
+    columnGap: zero,
+    order: {...list(id, 1), uniqueItems: true, maxItems: 4096},
     swatchWidth: positive,
     swatchHeight: positive,
     rowHeight: positive,

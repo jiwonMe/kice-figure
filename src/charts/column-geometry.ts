@@ -53,33 +53,49 @@ function swatch(cell: ColumnValue, series: ColumnSeries, j: number, sw: number) 
 }
 export const columnRect = (x: number, y: number, w: number, h: number) =>
   "M" + [x, y] + "h" + w + "v" + h + "h" + -w + "Z";
-function columnLegend(m: Chart, fs: number, sw: number) {
+/** Legend order is keyed by series IDs. Reordering a key never touches
+ * the data column, stack order, pattern or editable label owner. */
+export function columnLegend(m: Chart, fs = m.fontSize ?? 18, sw = m.strokeWidth ?? 1) {
   const l = m.legend;
-  if (!l) return;
+  if (!l || !m.series.length) return;
   const w = l.swatchWidth ?? fs * 0.95,
     h = l.swatchHeight ?? fs * 0.68,
     space = l.rowHeight ?? fs * 1.42,
     gap = l.gap ?? fs * 0.36,
     pad = l.padding ?? fs * 0.35,
-    padX = l.paddingX ?? pad;
-  const entries = m.series.map((s, j) => {
-    const label = s.label ?? {text: s.id};
+    padX = l.paddingX ?? pad,
+    gutter = l.columnGap ?? fs * 0.9,
+    columns = Math.min(m.series.length, Math.max(1, l.columns ?? 1));
+  const index = new Map(m.series.map((s, j) => [s.id, j]));
+  const order = [...new Set([...(l.order ?? []), ...index.keys()])].filter((id) => index.has(id));
+  if (l.reverse) order.reverse();
+  const widths = Array<number>(columns).fill(0);
+  let last = 0;
+  const rows = order.map((id, i) => {
+    const j = index.get(id)!,
+      s = m.series[j],
+      label = s.label ?? {text: id};
     const lw = labelBox(label, {x: 0, y: 0}, fs).width - 4;
-    const y = l.y + pad + space * ((l.reverse ? m.series.length - 1 - j : j) + 0.5);
-    return {
-      s,
-      label,
-      j,
-      y,
-      x: l.x + padX,
-      style: swatch({value: 0}, s, j, sw),
-      anchor: {x: l.x + padX + w + gap + lw / 2, y},
-      lw,
-    };
+    const col = i % columns,
+      row = Math.floor(i / columns);
+    // A single long final category (e.g. "신·재생 및 기타") can use a full row.
+    if (i === order.length - 1 && col === 0 && columns > 1) last = w + gap + lw;
+    else widths[col] = Math.max(widths[col], w + gap + lw);
+    return {s, label, j, row, col, style: swatch({value: 0}, s, j, sw), lw};
   });
-  const width = l.width ?? padX * 2 + w + gap + Math.max(0, ...entries.map((e) => e.lw));
-  const height = pad * 2 + space * entries.length;
-  return {x: l.x, y: l.y, width, height, entries, w, h, space, pad, padX};
+  const occupied = widths.reduce((sum, v) => sum + v, 0) + gutter * (columns - 1);
+  const minimum = padX * 2 + Math.max(last, occupied);
+  const width = columns === 1 ? (l.width ?? minimum) : Math.max(l.width ?? 0, minimum);
+  const height = pad * 2 + space * Math.ceil(rows.length / columns);
+  const stride = gutter + (width - 2 * padX - occupied) / Math.max(1, columns - 1);
+  const starts = [l.x + padX];
+  for (let c = 1; c < columns; c++) starts.push(starts[c - 1] + widths[c - 1] + stride);
+  const entries = rows.map((r) => {
+    const x = starts[r.col],
+      y = l.y + pad + space * (r.row + 0.5);
+    return {...r, x, y, anchor: {x: x + w + gap + r.lw / 2, y}};
+  });
+  return {x: l.x, y: l.y, width, height, minimum, entries, w, h, space, pad, padX, order, columns, gutter};
 }
 
 export function columnLayout(m: Chart) {

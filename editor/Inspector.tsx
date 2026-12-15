@@ -705,7 +705,7 @@ function Controls({
     const props={base,update,dataTab,focusPart,selectPart}
     return <>
       {!dataTab && (!focusPart || focusPart==='chart') && <RepeatChart {...{doc,id,mark,selectPart}}/>}
-      {mark.type==='columnChart'? <ColumnControls mark={mark} {...props} /> : <ComboControls mark={mark} {...props} />}
+      {mark.type==='columnChart'? <ColumnControls mark={mark} page={scope ? undefined : doc.page} {...props} /> : <ComboControls mark={mark} {...props} />}
     </>
   }
   if (m.type === 'numberLine')

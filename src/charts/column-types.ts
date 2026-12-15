@@ -32,6 +32,10 @@ export interface ColumnBreak extends AxisCut, WaveStyle {
   span?: "plot" | "bars";
 }
 export interface ColumnLegend extends DiagramPoint {
+  /** Row-major reading order. Missing series follow in data order. */
+  order?: string[];
+  columns?: number;
+  columnGap?: number;
   swatchWidth?: number;
   swatchHeight?: number;
   rowHeight?: number;

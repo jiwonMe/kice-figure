@@ -4,6 +4,9 @@ import {assertFigureSchema, compileFigure, renderSVG} from "../../src/index.js";
 import {compileFigureInput} from "../../src/compile.js";
 import type {Path} from "../../src/workspace/figure-path.js";
 import type {ColumnChartMark as Chart} from "../../src/charts/column-types.js";
+import {dockColumnKey, orderColumnKey, keyTarget} from "../../src/charts/column-key.js";
+import {placeColumnKey} from "../../src/workspace/chart-panels.js";
+import {makeShareColumn} from "../../src/charts/column-share.js";
 import {columnScale, columnLayout, columnValues} from "../../src/charts/column-geometry.js";
 import {
   addColumn,
@@ -174,4 +177,59 @@ test("labels and pattern fills belong to distinct native cells, categories, seri
   assert.throws(() => validate({...m, series: [...m.series, ...m.series]}), /계열/);
   assert.throws(() => validate({...m, max: -1}), /최댓값/);
   assert.throws(() => validate({...m, groups: [{values: [{value: 0}, {value: 2}]}]}), /개수|막대 수/);
+});
+test("a multi-column legend keeps series identity through reverse order, reorder, resize and deletion", async () => {
+  const source = makeShareColumn(300, 220, 1);
+  const m = dockColumnKey(source, "bottom");
+  const l = columnLayout(m).legend!;
+  assert.equal(l.columns, 4);
+  assert.equal(l.width, m.width);
+  const target = l.entries[2];
+  const order = orderColumnKey(l, 0, keyTarget(l, target.anchor.x, target.anchor.y))!;
+  assert.deepEqual(order, ["S2", "S3", "S1", "S4"]);
+  const q = {...m, legend: {...m.legend!, order, reverse: true, columns: 2}};
+  const moved = columnLayout(q).legend!;
+  assert.deepEqual(
+    moved.entries.map((e) => e.j),
+    [3, 0, 2, 1],
+  );
+  for (const e of moved.entries) assert.equal(e.style.fill, source.series[e.j].fill);
+  assert.equal(moved.entries[1].x, moved.entries[3].x);
+  assert.equal(moved.entries[0].y, moved.entries[1].y);
+  assert.deepEqual(q.groups, source.groups);
+  const after = removeColumnPart(q, "series:1");
+  assert.deepEqual(after.legend?.order, ["S3", "S1", "S4"]);
+  const extra = addColumn(after, "series");
+  assert.equal(new Set(columnLayout(extra).legend!.order).size, 4);
+  assert.equal(dockColumnKey(m, "right").legend!.columns, 1);
+  const svg = await renderSVG(validate(extra));
+  assert.doesNotMatch(svg, /NaN|Infinity/);
+});
+test("a long final category can span the legend without pushing the first row apart", () => {
+  const m = dockColumnKey(makeShareColumn(300, 220, 1), "bottom");
+  const long = addColumn(m, "series");
+  long.series[4].label = {text: "신·재생 및 기타"};
+  const l = columnLayout(long).legend!;
+  assert.equal(l.columns, 4);
+  assert.ok(l.entries[4].y > l.entries[1].y);
+  assert.ok(l.entries[4].anchor.x + l.entries[4].lw / 2 <= l.x + l.width);
+  assert.equal(l.width, m.width);
+});
+test("docking a legend fits the whole chart on paper and keeps local coordinates in a group", () => {
+  const source = makeShareColumn(599, 333, 1.5);
+  const page = {width: 660, height: 353};
+  for (const side of ["bottom", "right"] as const) {
+    const grouped = placeColumnKey(source, side);
+    assert.deepEqual([grouped.x, grouped.y, grouped.width], [source.x, source.y, source.width]);
+    const q = placeColumnKey(source, side, page);
+    const key = columnLayout(q).legend!;
+    assert(q.y - q.height >= 0);
+    assert(q.x + q.width <= page.width);
+    assert(q.x + key.x >= 0 && q.x + key.x + key.width <= page.width);
+    assert(q.y + key.y >= 0 && q.y + key.y + key.height <= page.height);
+    assert.deepEqual(
+      q.groups.map((g) => g.values.map((v) => v.value)),
+      source.groups.map((g) => g.values.map((v) => v.value)),
+    );
+  }
 });

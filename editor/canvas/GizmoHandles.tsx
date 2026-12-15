@@ -145,7 +145,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'columnGroup':
     case 'columnWidth':
     case 'columnBreak':
-    case 'columnLegend':return <ColumnGrip {...{shape,z}}/>
+    case 'keySwatch':case 'keyWidth':case 'columnLegend':return <ColumnGrip {...{shape,z}}/>
     case 'valueEdge':{
       const r=shape.span*z/2,base=shape.baseline*z
       return <g transform={shape.vertical?'rotate(90)':undefined}>
@@ -704,6 +704,8 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'columnWidth':return '끌어서 막대 너비 변경 · Shift 자동 배치'
     case 'columnGroup':return label+' · 끌어서 범주 이동 · Shift로 원래 위치'
     case 'columnBreak':return '물결선을 끌어서 생략 위치 조절'
+    case 'keySwatch':return label+' · 다른 항목으로 끌어 순서 바꾸기'
+    case 'keyWidth':return '범례 너비 변경 · Shift 자동 너비'
     case 'columnLegend':return '범례 이동'
     case 'valueEdge':return shape.share!==undefined?label+' · 양옆 합계 유지 · Shift 눈금 맞춤 · Ctrl 미세 조절':label+' · 끌어서 값 변경'
     case 'strokeControl':return label+({bend:' · 가운데를 당겨 휘기 · Shift 직선',radius:' · 위아래로 끌어 폭 변경',coils:' · 좌우로 끌어 횟수 변경',lead:' · 안쪽으로 끌어 양쪽 여백 늘리기',head:' · 화살촉 끝에서 멀어지면 커집니다'}[shape.mode])
@@ -988,6 +990,8 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'strokeControl':return formatSize(s.value)+(s.mode==='coils'?'회':'')
     case 'columnGroup':
     case 'columnBreak':return formatSize(s.value*100)+'%'
+    case 'keySwatch':return s.position+'번째'
+    case 'keyWidth':return formatSize(s.width)
     case 'columnLegend':return xy
     case 'timeArc':
     case 'timeEnd':return xy

@@ -1,3 +1,5 @@
+import {dockColumnKey} from "../charts/column-key.js";
+import type {ColumnChartMark} from "../charts/column-types.js";
 import type {Panel, ChartPanels} from "../charts/comparison-sheet.js";
 import {comboLayout} from "../charts/combo-geometry.js";
 import {columnLayout} from "../charts/column-geometry.js";
@@ -62,6 +64,24 @@ function spaces(m: Panel) {
     if (l.legend) fit(l.legend.x, l.legend.y, l.legend.width, l.legend.height);
   }
   return {left: -left, right, bottom, top: -top};
+}
+
+/** Reposition the entire chart only as far as the new legend requires.
+ * In a nested group the parent owns placement so only change its legend. */
+export function placeColumnKey(m: ColumnChartMark, side: "bottom" | "right", page?: {width: number; height: number}) {
+  const next = dockColumnKey(m, side);
+  const plot = spaces({...m, legend: undefined});
+  const gap = (m.fontSize ?? 18) * 0.55;
+  if (side === "bottom") next.legend!.y = round(plot.bottom + gap);
+  else next.legend!.x = round(plot.right + gap);
+  if (!page) return next;
+  const {left, right, top, bottom} = spaces(next);
+  const margin = Math.min(gap, page.width * 0.015, page.height * 0.015);
+  const k = Math.min(1, (page.width - 2 * margin) / (left + right), (page.height - 2 * margin) / (top + bottom));
+  const fit = k === 1 ? next : scaleChart(next, k);
+  fit.x = round(Math.max(margin + left * k, Math.min(m.x, page.width - margin - right * k)));
+  fit.y = round(Math.max(margin + top * k, Math.min(m.y, page.height - margin - bottom * k)));
+  return fit;
 }
 
 /** Retain native layers, values and paper coordinates. Fit as one unit when the page is narrower. */

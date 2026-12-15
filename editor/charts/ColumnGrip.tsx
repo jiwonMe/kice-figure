@@ -1,6 +1,45 @@
 import type { ColumnShape } from '../canvas/gizmo-shapes'
 import { TrackGrip } from '../canvas/GripPrimitives'
 export function ColumnGrip({ shape: s, z }: { shape: ColumnShape; z: number }) {
+  if (s.kind === 'keySwatch') {
+    const width = s.width * z,
+      height = s.height * z
+    return (
+      <g>
+        <rect
+          className="handle-target"
+          x={-Math.max(8, width / 2)}
+          y={-Math.max(8, height / 2)}
+          width={Math.max(16, width)}
+          height={Math.max(16, height)}
+        />
+        <rect
+          className="part-outline"
+          x={-width / 2 - 1.5}
+          y={-height / 2 - 1.5}
+          width={width + 3}
+          height={height + 3}
+          rx={2}
+        />
+        <g className="part-detail">
+          <rect x={-6} y={-8} width={12} height={16} rx="3" className="control-surface" />
+          {[-2, 2].map((x) =>
+            [-4, 0, 4].map((y) => <circle key={x + ':' + y} cx={x} cy={y} r={1} className="glyph" />),
+          )}
+        </g>
+      </g>
+    )
+  }
+  if (s.kind === 'keyWidth') {
+    const h = (s.height * z) / 2
+    return (
+      <g>
+        <path className="part-line part-detail" d={`M0 ${-h}V${h}M-10 -3l-3 3 3 3M10 -3l3 3 -3 3`} />
+        <rect className="handle-target" x="-7" y={-h} width="14" height={2 * h} />
+        <rect className="control-surface" x="-3" y="-7" width="6" height="14" rx="3" />
+      </g>
+    )
+  }
   if (s.kind === 'comboAnchor') {
     const len = Math.hypot(s.dx, s.dy)
     const radius = Math.min(Math.max(13, len * z * 0.28), 19)

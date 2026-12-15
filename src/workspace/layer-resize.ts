@@ -58,7 +58,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
     18,
     1,
     lengths(
-      "length valueSize tickLength gridWidth barWidth swatchWidth swatchHeight rowHeight padding paddingX amplitude wavelength spacing size phase",
+      "length valueSize tickLength gridWidth barWidth columnGap swatchWidth swatchHeight rowHeight padding paddingX amplitude wavelength spacing size phase",
     ),
   ],
   signalPlot: [26, 2.55, lengths("unit length tickLength tickWidth breakSize dot markerWidth breakWidth guideWidth")],

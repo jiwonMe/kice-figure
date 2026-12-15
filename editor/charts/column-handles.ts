@@ -1,6 +1,7 @@
 import type { ColumnChartMark as Chart } from '../../src/charts/column-types'
 import { labelBox } from '../../src/graphics/diagram-label'
 import { columnLayout, clamp, compact, stackedColumns } from '../../src/charts/column-geometry'
+import { keyTarget, orderColumnKey } from '../../src/charts/column-key'
 import { moveShareEdges, columnInput, resizeColumnPlot } from '../../src/charts/column-edit'
 import type { Drag, Handle } from '../canvas/gizmo'
 import { round, type Path } from '../model'
@@ -213,15 +214,21 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
       visual: { kind: 'columnLegend', width, height },
       drag,
     })
-    for (const { s, j, y, x, anchor } of legend.entries) {
+    for (const [position, { s, j, y, x, anchor }] of legend.entries.entries()) {
       labels.push({
         x: x + w / 2,
         y,
         focus: 'series:' + j,
         label: (s.label?.text || s.id) + ' 계열',
         cursor: 'move',
-        visual: { kind: 'annotation', width: w, height: h },
-        drag,
+        visual: { kind: 'keySwatch', width: w, height: h, position: position + 1 },
+        drag: (dx, dy, shift, free, alt) => {
+          if (alt || m.series.length === 1) return drag(dx, dy, shift, free, alt)
+          const target = keyTarget(legend, x + w / 2 + dx, y + dy)
+          const order = orderColumnKey(legend, position, target)
+          return order ? [[[...base, 'legend'], { ...m.legend, reverse: false, order }]] : []
+        },
+        handlesAlt: true,
       })
       if (s.label)
         labels.push({
@@ -236,6 +243,22 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
           showFor: undefined,
         })
     }
+    // Keep the edge grip above the last caption when the key is tight.
+    labels.push({
+      x: x + width,
+      y: y + height / 2,
+      focus: 'legend',
+      label: '범례 너비',
+      cursor: 'ew-resize',
+      showFor: ['legend'],
+      visual: { kind: 'keyWidth', height, width },
+      drag: (dx, _, shift) => {
+        const { width: stored, ...style } = m.legend!
+        return [
+          [[...base, 'legend'], shift ? style : { ...style, width: Math.max(legend.minimum, round(width + dx)) }],
+        ]
+      },
+    })
   }
   return [...bodies, ...controls, ...labels]
 }
