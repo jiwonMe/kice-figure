@@ -1,5 +1,7 @@
 import {unformatCardText} from "../diagrams/card-text.js";
 import {diagonalText, readDiagonal} from "./table-diagonal.js";
+import {arrangePairs} from "./table/pair-edit.js";
+import {pairLayout} from "./table/pairs.js";
 import {remapTear} from "./table/tear.js";
 import {layoutColumns} from "./table.js";
 import type {TableMark, TableRow, TableCell, TableStyle} from "./table-types.js";
@@ -61,6 +63,7 @@ export function cellGrid(mark: TableMark) {
   for (const row of rows) ys.push(ys.at(-1)! + (row.height ?? step));
   if (mark.snap && step >= 1 && rows.every((q) => (q.height ?? step) >= 1))
     for (let i = 1; i < ys.length; i++) ys[i] = Math.round(ys[i]);
+  const pairs = pairLayout(mark, xs, ys);
   const map = rows.map(() => Array<GridCell>(columns.length));
   const cells: GridCell[] = [];
   const defaults = {
@@ -75,7 +78,7 @@ export function cellGrid(mark: TableMark) {
     fit: mark.fit,
   };
   for (const [row, {cells: content, ...style}] of rows.entries()) {
-    let col = 0;
+    let col = pairs?.offset(row) ?? 0;
     for (const [index, cell] of content.entries()) {
       while (map[row][col]) col++;
       const spec = objectCell(cell),
@@ -95,21 +98,27 @@ export function cellGrid(mark: TableMark) {
         w: xs[col + colSpan] - x,
         h: ys[row + rowSpan] - y,
         cell,
-        style: {...defaults, ...columns[col], ...style, ...spec},
+        ...pairs?.box(row,col),
+        style: {...defaults, ...columns[col], ...style, ...pairs?.fill(row,col), ...spec},
       };
       cells.push(info);
       for (let i = row; i < row + rowSpan; i++) for (let j = col; j < col + colSpan; j++) map[i][j] = info;
       col += colSpan;
     }
   }
-  const view = (r: number, c: number) =>
-    map[Math.max(0, Math.min(map.length - 1, r))][Math.max(0, Math.min(columns.length - 1, c))];
+  const view = (r: number, c: number) => {
+    const row = Math.max(0, Math.min(map.length - 1, r));
+    const first = pairs?.offset(row) ?? 0;
+    const last = pairs ? first + row : columns.length - 1;
+    return map[row][Math.max(first, Math.min(last, c))];
+  };
   function range(a: GridCell, b: GridCell) {
     const group = new Set<GridCell>();
     let top = Math.min(a.row, b.row),
       bottom = Math.max(a.row, b.row),
       left = Math.min(a.col, b.col),
       right = Math.max(a.col, b.col);
+    if (pairs) return cells.filter((q) => q.row >= top && q.row <= bottom && q.col >= left && q.col <= right);
     do {
       const t = top,
         l = left;
@@ -133,7 +142,7 @@ export function cellGrid(mark: TableMark) {
     } while (true);
     return cells.filter((c) => group.has(c));
   }
-  return {cells, rows, columns, xs, ys, map, view, range, width: xs.at(-1)!, height: ys.at(-1)!};
+  return {cells, rows, columns, xs, ys, pairs, map, view, range, width: xs.at(-1)!, height: ys.at(-1)!};
 }
 export type CellGrid = ReturnType<typeof cellGrid>;
 export function selectionRect(cells: GridCell[]) {
@@ -173,6 +182,7 @@ export function replaceText(source: TableCell, text: string): TableCell {
   return typeof source === "object" ? {...prev, text: value} : value;
 }
 export function mergeCells(m: TableMark, cells: GridCell[]) {
+  if (m.pairs) throw Error("거리표의 각 칸은 항목 한 쌍을 나타내므로 합칠 수 없습니다.");
   if (cells.length < 2) return m;
   const {row, col, rowSpan, colSpan, full} = selectionRect(cells);
   if (!full) throw Error("하나의 직사각형 범위를 선택하세요.");
@@ -325,6 +335,12 @@ export function editTableLine(m: TableMark, axis: "row" | "col", index: number, 
   const delta = remove ? -1 : 1;
   if (index < 0 || index > n || !Number.isInteger(index) || (remove && (n <= 1 || index === n)))
     throw Error("마지막 행이나 열은 삭제할 수 없습니다.");
+  if (m.pairs) {
+    const order=Array.from({length:n},(_,i)=>i);
+    if(remove) order.splice(index,1);
+    else order.splice(index,0,-1);
+    return arrangePairs(m,g,axis,order);
+  }
   const rows = g.rows.slice(),
     columns = g.columns.slice(),
     lineCount = n + delta;
@@ -400,20 +416,21 @@ export function copyTableRange(g: CellGrid, selected: GridCell[]) {
   return Array.from({length: rowSpan}, (_, i) =>
     Array.from({length: colSpan}, (_, j) => {
       const p = g.map[row + i][col + j];
-      return ids.has(p.id) && p.row === row + i && p.col === col + j ? clipboardField(cellValue(p.cell)) : "";
+      return p && ids.has(p.id) && p.row === row + i && p.col === col + j ? clipboardField(cellValue(p.cell)) : "";
     }).join("\t"),
   ).join("\n");
 }
 export function pasteTableRange(m: TableMark, start: GridCell, raw: string) {
   return pasteTableValues(m, start, parseClipboard(raw));
 }
-export function pasteTableValues(m: TableMark, start: GridCell, values: string[][]) {
+export function pasteTableValues(m: TableMark, start: Pick<GridCell,"row"|"col">, values: string[][]) {
   const r = start.row + values.length,
     c = start.col + values.reduce((n, q) => Math.max(n, q.length), 0);
   if (r * c > 65536) throw Error("붙여넣을 표 범위가 너무 큽니다.");
   let next = m;
   let g = cellGrid(next);
   if (c > g.columns.length || r > g.rows.length) {
+    if (m.pairs) throw Error("거리표에 항목을 추가한 뒤 붙여넣으세요.");
     const cols = Math.max(c, g.columns.length),
       rows = Math.max(r, g.rows.length);
     if (cols * rows > 65536) throw Error("붙여넣을 표 범위가 너무 큽니다.");
@@ -433,7 +450,9 @@ export function pasteTableValues(m: TableMark, start: GridCell, values: string[]
       const y = start.row + i,
         x = start.col + j,
         q = g.map[y][x];
-      if (q.row !== y || q.col !== x) {
+      if (!q) {
+        if (text) throw Error(address(y,x) + "는 거리표의 빈 영역입니다. 한쪽 삼각형만 붙여넣으세요.");
+      } else if (q.row !== y || q.col !== x) {
         if (text) throw Error(address(y, x) + "은 병합된 셀입니다. 병합을 해제한 뒤 다시 붙여넣으세요.");
       } else rows[y].cells[q.index] = replaceText(q.cell, text);
     }

@@ -112,6 +112,11 @@ export function TableCanvas(props: Props) {
     undefined,
   )
   function point(e: MouseEvent) {
+    if (grid.pairs && e.target instanceof Element) {
+      const id = e.target.closest<HTMLElement>('[data-pair-cell]')?.dataset.pairCell
+      const cell = id && cells.find((q) => q.id === id)
+      if (cell) return cell
+    }
     const r = body.current!.getBoundingClientRect()
     function interval(ends: number[], n: number) {
       const i = ends.findIndex((a) => a > n)
@@ -126,14 +131,15 @@ export function TableCanvas(props: Props) {
     height: c.h * z,
   })
   const rect = selected.length > 1 ? selectionRect(selected) : undefined
-  const group = rect?.full
-    ? {
-        x: xs[rect.col],
-        y: ys[rect.row],
-        w: xs[rect.col + rect.colSpan] - xs[rect.col],
-        h: ys[rect.row + rect.rowSpan] - ys[rect.row],
-      }
-    : undefined
+  const group =
+    rect?.full && !m.pairs
+      ? {
+          x: xs[rect.col],
+          y: ys[rect.row],
+          w: xs[rect.col + rect.colSpan] - xs[rect.col],
+          h: ys[rect.row + rect.rowSpan] - ys[rect.row],
+        }
+      : undefined
   useEffect(() => {
     function enter(e: KeyboardEvent) {
       if (
@@ -172,6 +178,7 @@ export function TableCanvas(props: Props) {
         className="table-host"
         data-editing={editing ? 'text' : active ? 'cells' : undefined}
         data-mode={s.mode}
+        data-pair-table={m.pairs ? (pan ? 'pan' : 'edit') : undefined}
         style={{
           left: origin.x * z,
           top: origin.y * z,
@@ -249,6 +256,8 @@ export function TableCanvas(props: Props) {
               role="gridcell"
               aria-label={c.id}
               aria-selected={chosen.has(c)}
+              data-pair-cell={m.pairs ? c.id : undefined}
+              data-related={(s.pairNames.length === 2 && s.pairNames.includes(c)) || undefined}
               data-masked={s.mask?.covered(c.row, c.col, c.colSpan) || undefined}
               aria-description={cellValue(c.cell) || '빈 셀'}
               aria-colindex={c.col + 1}
@@ -310,18 +319,20 @@ export function TableCanvas(props: Props) {
             }}
           />
         )}
-        <button
-          className="table-plus add-column"
-          data-ui-hint=""
-          aria-label="오른쪽에 열 추가"
-          onClick={() => s.add('col')}
-        >
-          <Plus />
-        </button>
+        {!m.pairs && (
+          <button
+            className="table-plus add-column"
+            data-ui-hint=""
+            aria-label="오른쪽에 열 추가"
+            onClick={() => s.add('col')}
+          >
+            <Plus />
+          </button>
+        )}
         <button
           className="table-plus add-row"
           data-ui-hint=""
-          aria-label="아래에 행 추가"
+          aria-label={m.pairs ? '거리표 끝에 항목 추가' : '아래에 행 추가'}
           onClick={() => s.add('row')}
         >
           <Plus />

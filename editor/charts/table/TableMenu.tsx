@@ -135,7 +135,7 @@ export function TableMenu({ s }: { s: TableSession }) {
           <>
             <Item onSelect={() => s.duplicate(track)}>
               <CopyPlus />
-              {track === 'row' ? '행' : '열'} 복제{shortcut('Ctrl D')}
+              {m.pairs ? '항목' : track === 'row' ? '행' : '열'} 복제{shortcut('Ctrl D')}
             </Item>
             <Item disabled={picked[0] === 0} onSelect={() => s.shift(track, -1)}>
               {track === 'row' ? (
@@ -232,19 +232,34 @@ export function TableMenu({ s }: { s: TableSession }) {
             </Item>
           </>
         )}
-        <Item disabled={!s.canMerge} onSelect={s.merge}>
-          <TableCellsMerge />셀 병합{block && shortcut('M')}
-        </Item>
-        {s.canSplit && (
-          <Item onSelect={s.split}>
-            <TableCellsSplit />
-            병합 해제
-          </Item>
+        {m.pairs ? (
+          <>
+            <Item onSelect={s.mirror}>
+              <FlipHorizontal2 />
+              거리표 좌우 반전
+            </Item>
+            <Item onSelect={() => s.open('matrix')}>
+              <Grid2x2 />
+              거리 행렬 붙여넣기
+            </Item>
+          </>
+        ) : (
+          <>
+            <Item disabled={!s.canMerge} onSelect={s.merge}>
+              <TableCellsMerge />셀 병합{block && shortcut('M')}
+            </Item>
+            {s.canSplit && (
+              <Item onSelect={s.split}>
+                <TableCellsSplit />
+                병합 해제
+              </Item>
+            )}
+            <Item onSelect={() => s.open('split')}>
+              <TableCellsSplit />셀 나누기{block && shortcut('S')}
+            </Item>
+          </>
         )}
-        <Item onSelect={() => s.open('split')}>
-          <TableCellsSplit />셀 나누기{block && shortcut('S')}
-        </Item>
-        {!m.choices && (
+        {!m.choices && !m.pairs && (
           <Group name="모서리 가리기" icon={<ScissorsLineDashed />}>
             <Item onSelect={() => s.cut('right')}>
               <CornerRightDown />
@@ -294,28 +309,37 @@ export function TableMenu({ s }: { s: TableSession }) {
           </Item>
         </Group>
         <Rule />
-        {track !== 'col' && (
+        {m.pairs ? (
+          <Item onSelect={() => s.open('insert')}>
+            <Plus />
+            항목 추가{shortcut('Alt Insert')}
+          </Item>
+        ) : (
           <>
-            <Item onSelect={() => s.line('row', 'before')}>
-              <Rows3 />
-              위에 행 삽입
-            </Item>
-            <Item onSelect={() => s.line('row', 'after')}>
-              <Rows3 />
-              아래에 행 삽입
-            </Item>
-          </>
-        )}
-        {track !== 'row' && (
-          <>
-            <Item onSelect={() => s.line('col', 'before')}>
-              <Columns3 />
-              왼쪽에 열 삽입
-            </Item>
-            <Item onSelect={() => s.line('col', 'after')}>
-              <Columns3 />
-              오른쪽에 열 삽입
-            </Item>
+            {track !== 'col' && (
+              <>
+                <Item onSelect={() => s.line('row', 'before')}>
+                  <Rows3 />
+                  위에 행 삽입
+                </Item>
+                <Item onSelect={() => s.line('row', 'after')}>
+                  <Rows3 />
+                  아래에 행 삽입
+                </Item>
+              </>
+            )}
+            {track !== 'row' && (
+              <>
+                <Item onSelect={() => s.line('col', 'before')}>
+                  <Columns3 />
+                  왼쪽에 열 삽입
+                </Item>
+                <Item onSelect={() => s.line('col', 'after')}>
+                  <Columns3 />
+                  오른쪽에 열 삽입
+                </Item>
+              </>
+            )}
           </>
         )}
         <Rule />
@@ -323,25 +347,34 @@ export function TableMenu({ s }: { s: TableSession }) {
           <Eraser />
           내용 지우기{shortcut('⌫')}
         </Item>
-        {track !== 'col' && (
-          <Item
-            variant="destructive"
-            disabled={rows.length === grid.rows.length}
-            onSelect={() => s.line('row', 'delete')}
-          >
+        {m.pairs ? (
+          <Item variant="destructive" onSelect={() => s.open('delete')}>
             <Trash2 />
-            {trackLabel('row', rows)} 삭제
+            항목 삭제{shortcut('Alt Delete')}
           </Item>
-        )}
-        {track !== 'row' && (
-          <Item
-            variant="destructive"
-            disabled={cols.length === grid.columns.length}
-            onSelect={() => s.line('col', 'delete')}
-          >
-            <Trash2 />
-            {trackLabel('col', cols)} 삭제
-          </Item>
+        ) : (
+          <>
+            {track !== 'col' && (
+              <Item
+                variant="destructive"
+                disabled={rows.length === grid.rows.length}
+                onSelect={() => s.line('row', 'delete')}
+              >
+                <Trash2 />
+                {trackLabel('row', rows)} 삭제
+              </Item>
+            )}
+            {track !== 'row' && (
+              <Item
+                variant="destructive"
+                disabled={cols.length === grid.columns.length}
+                onSelect={() => s.line('col', 'delete')}
+              >
+                <Trash2 />
+                {trackLabel('col', cols)} 삭제
+              </Item>
+            )}
+          </>
         )}
         <Rule />
         <Item onSelect={() => s.open('shortcuts')}>

@@ -36,6 +36,11 @@ export function paintBorders(mark: TableMark, cells: GridCell[], target: BorderT
             ? target === "inside" || target === (h ? "horizontal" : "vertical")
             : target === "outside" || target === side);
         if (!match) continue;
+        // Separated cells have independent edges, even when both are selected.
+        if (h ? mark.pairs?.gapY : mark.pairs?.gapX) {
+          put(c, side, rule);
+          continue;
+        }
         if (!other) {
           put(c, side, rule);
           continue;

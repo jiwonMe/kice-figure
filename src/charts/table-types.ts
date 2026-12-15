@@ -64,6 +64,15 @@ export interface TableChoices {
   underlineWidth?: number;
   underlineOffset?: number;
 }
+/** A pairwise table stores one entry per unordered pair and a label on
+ * the diagonal. Rows are written in visual order, with 1, 2, ... n cells. */
+export type TablePairs = {
+  side?: "left" | "right";
+  gapX?: number;
+  gapY?: number;
+  labelFill?: string;
+};
+
 /** Remove the lower corner of a fixed table, starting at a cell address.
  * Each additional step extends the missing region from a second cell. */
 export type TableTear = {
@@ -85,6 +94,7 @@ interface TableLayout extends TableStyle {
   y: number;
   rowHeight?: number;
   choices?: TableChoices;
+  pairs?: TablePairs;
   /** Additional horizontal space between digits in fixed, numeric cells. */
   digitSpacing?: number;
   snap?: boolean;

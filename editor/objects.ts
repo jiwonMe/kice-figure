@@ -1,3 +1,4 @@
+import {pairGrid} from '../src/charts/table/pair-edit'
 import {choiceGrid} from '../src/charts/choices/edit'
 import { linkedObject } from '../src/authoring/custom/object'
 import { linkedPresets, isLinkedPreset, type LinkedPreset } from '../src/authoring/custom/examples'
@@ -87,6 +88,7 @@ export type ObjectKind =
   | 'koreaMap'
   | 'table'
   | 'crossTable'
+  | 'pairGrid'
   | 'choiceGrid'
   | 'normalTable'
   | 'distributionTable'
@@ -633,6 +635,7 @@ export function createObject(
     case 'koreaMap':
       return { type: kind, ...frame(250, 238), level: 'province', fontSize: size(15), regions: [] }
     case 'normalTable':case 'distributionTable':return probabilityTable(kind,cx,cy,unit)
+    case 'pairGrid':return pairGrid(cx,cy,unit)
     case 'choiceGrid':return choiceGrid(cx,cy,unit)
     case 'crossTable':
       return {

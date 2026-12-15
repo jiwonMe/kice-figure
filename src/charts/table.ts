@@ -1,3 +1,4 @@
+import {pairLayout} from "./table/pairs.js";
 import {tearLayout, tornTableInk} from "./table/tear.js";
 import {borderInk, type BorderCell} from "./table/border-ink.js";
 import {choiceInk} from "./choices/layout.js";
@@ -28,7 +29,7 @@ const signal = (expr: string) => ({signal: expr});
 type Allocate = (purpose: string) => string;
 export function layoutColumns(mark: TableMark): (TableStyle & {width: number; field?: string})[] {
   if (mark.width === undefined) return mark.columns;
-  const count = mark.rows?.[0]?.cells.reduce<number>((n,c) => n + (typeof c === "object" ? c.colSpan ?? 1 : 1), 0) ?? 0;
+  const count = mark.pairs ? mark.rows?.length ?? 0 : mark.rows?.[0]?.cells.reduce<number>((n,c) => n + (typeof c === "object" ? c.colSpan ?? 1 : 1), 0) ?? 0;
   // Short lists describe leading columns (e.g. a fixed stub and a run of years).
   const columns: (TableStyle & {width?: number; field?: string})[] = [...(mark.columns ?? [])];
   if (!mark.from) while (columns.length < count) columns.push({});
@@ -60,6 +61,7 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
     for (let i = 1; i < tops.length; i++) tops[i] = Math.round(tops[i]);
   }
   const fixedHeight = tops.at(-1)!;
+  const pairs = pairLayout(mark, starts, tops);
   if (mark.tear && (mark.from || mark.choices)) throw Error("고정 자료표에서만 모서리를 가릴 수 있습니다.");
   const tear = mark.tear && tearLayout(mark.tear, starts, tops);
   const totalHeight = mark.from
@@ -80,7 +82,7 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
   const answers: Mark[] = [];
   const occupied = rows.map(() => new Set<number>());
   for (const [r, row] of rows.entries()) {
-    let c = 0;
+    let c = pairs?.offset(r) ?? 0;
     const {cells: contents, height: _height, ...rowStyle} = row;
     for (const [index, content] of contents.entries()) {
       while (occupied[r].has(c)) c++;
@@ -98,12 +100,14 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
         ...base,
         ...columns[c],
         ...rowStyle,
+        ...pairs?.fill(r,c),
         ...cell,
         text: "text" in cell ? cell.text : "",
         x: starts[c],
         y: tops[r],
         w: starts[last] - starts[c],
         h: tops[bottom] - tops[r],
+        ...pairs?.box(r,c),
         left: c === 0,
         right: last === columns.length
       });
@@ -179,7 +183,7 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
       }
       c = last;
     }
-    if (occupied[r].size !== columns.length) throw new Error("table row needs a cell for each unoccupied column");
+    if (!pairs && occupied[r].size !== columns.length) throw new Error("table row needs a cell for each unoccupied column");
   }
   const body = allocate("tableCells");
   const data: Data[] = [{name: body, values: cells}];
@@ -285,7 +289,7 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
         }
       }
     },
-    ...(styled ? borderInk(mark, cells, starts, tops) : []),
+    ...(styled ? borderInk(mark, cells, pairs?.xs ?? starts, pairs?.ys ?? tops) : []),
     ...textLayers(plain, {
       x: signal(x),
       y: signal(

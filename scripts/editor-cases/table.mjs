@@ -31,6 +31,90 @@ async function table({page, wait}) {
 }
 
 export default {
+  async tablePairs({page, insert, wait, shot, get}) {
+    await insert("거리 비교표");
+    const cell = (id) => page.locator(".table-body").getByRole("gridcell", {name: id, exact: true});
+    const b = (name) => page.getByRole("button", {name, exact: true});
+    const press = (k) => page.keyboard.press(k);
+    const val = (id) => page.locator(".table-outlet [data-cell=" + id + "]").inputValue();
+    const active = () => page.locator(".table-body").getAttribute("aria-activedescendant");
+    await cell("A1").waitFor();
+    assert.equal(await page.locator(".table-body [role=gridcell]").count(), 10);
+    assert.equal(await page.locator(".table-side td.sheet-void").count(), 6);
+    await cell("B4").click();
+    assert.equal(await val("B4"), "240");
+    assert.equal(await page.locator(".table-body [data-related]").count(), 2);
+    assert.equal(await page.locator(".table-side td[data-related]").count(), 2);
+    await shot("pair-grid");
+    await b("오른쪽 계단").click();
+    await wait();
+    assert.equal(await active(), "grid-C4");
+    assert.equal(await val("C4"), "240");
+    await cell("D1").click();
+    await press("Tab");
+    assert.equal(await active(), "grid-C2");
+    await press("ArrowUp");
+    assert.equal(await active(), "grid-C2");
+    await press("F5");
+    await press("F5");
+    await press("ArrowDown");
+    await press("ArrowLeft");
+    assert.equal(await page.locator(".table-body [aria-selected=true]").count(), 3);
+    await press("F5");
+    assert.equal(await page.locator(".table-body [aria-selected=true]").count(), 10);
+    await press("Escape");
+    await cell("C4").dblclick();
+    const edit = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    await edit.fill("284");
+    await edit.press("Enter");
+    await wait();
+    assert.equal(await val("C4"), "284");
+    await cell("C2").click();
+    await press("F8");
+    await press("Alt+Shift+ArrowUp");
+    await wait();
+    assert.equal(await val("D1"), "(나)");
+    assert.equal(await val("D4"), "284");
+    await press("Alt+Insert");
+    await page.getByRole("heading", {name: "거리표 항목 추가"}).waitFor();
+    await b("추가").last().click();
+    await wait();
+    assert.equal(await page.locator(".table-body [role=gridcell]").count(), 15);
+    await press("Alt+Delete");
+    await page.getByRole("heading", {name: "거리표 항목 삭제"}).waitFor();
+    await b("삭제").last().click();
+    await wait();
+    assert.equal(await val("D4"), "284");
+    await b("항목 이름 모두 선택").click();
+    assert.equal(await page.locator(".table-body [aria-selected=true]").count(), 4);
+    await shot("pair-mirror");
+    const m = await get();
+    assert.equal(m.pairs.side, "right");
+    assert.equal(m.rows[3].cells[3], "284");
+  },
+  async tableMatrix({page, insert, wait, shot, get}) {
+    await insert("거리 비교표");
+    const b = (name) => page.getByRole("button", {name, exact: true});
+    await b("거리 행렬 붙여넣기").click();
+    const field = page.getByRole("textbox", {name: "거리 행렬 원본"});
+    await b("예시 채우기").click();
+    const example = await field.inputValue();
+    assert.equal(await page.locator(".matrix-preview span").count(), 6);
+    await field.fill(example.replace("440", "470"));
+    assert(await page.locator(".matrix-dialog [role=alert]").isVisible());
+    assert(await b("거리표 적용").isDisabled());
+    await field.fill(example);
+    await shot("pair-matrix");
+    await field.press("Control+Enter");
+    await wait();
+    assert.equal(await page.locator(".table-body [role=gridcell]").count(), 6);
+    assert.equal(await page.locator(".table-outlet [data-cell=B3]").inputValue(), "250");
+    await page.keyboard.press("Control+z");
+    await wait(320);
+    assert.equal(await page.locator(".table-body [role=gridcell]").count(), 10);
+    assert.equal((await get()).rows.length, 4);
+  },
+
   async tableTear(ctx) {
     const {page, wait, shot, get} = ctx;
     const {cell, select, value, press, clip, button} = await table(ctx);

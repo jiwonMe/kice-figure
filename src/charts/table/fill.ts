@@ -26,19 +26,28 @@ export function pasteCells(mark: TableMark, cells: GridCell[], text: string): Ta
   if (w === 1 && values.length === 1)
     return {mark: setCellValues(mark, cells, values[0][0]), ids: cells.map((c) => c.id)};
   const rect = selectionRect(cells);
-  if (!rect.full) throw Error("여러 값을 붙여넣을 때는 연속된 범위를 선택하세요.");
+  const grid = cellGrid(mark);
+  const allPairs = !!mark.pairs && cells.length === grid.cells.length;
+  if (!rect.full && !allPairs) throw Error("여러 값을 붙여넣을 때는 연속된 범위를 선택하세요.");
   const tiled =
-    rect.rowSpan % values.length === 0 && rect.colSpan % w === 0 && values.every((line) => line.length === w);
+    !allPairs &&
+    rect.rowSpan % values.length === 0 &&
+    rect.colSpan % w === 0 &&
+    values.every((line) => line.length === w);
   const rows = tiled
     ? Array.from({length: rect.rowSpan}, (_, r) =>
         Array.from({length: rect.colSpan}, (_, c) => values[r % values.length][c % w]),
       )
     : values;
-  const next = pasteTableValues(mark, cellGrid(mark).view(rect.row, rect.col), rows);
+  const start = mark.pairs && rect.row === 0 && w === grid.columns.length ? {row: 0, col: 0} : rect;
+  const next = pasteTableValues(mark, start, rows);
   const g = cellGrid(next);
   const ids = new Set<string>();
   for (const [r, row] of rows.entries())
-    for (let c = 0; c < row.length; c++) ids.add(g.view(rect.row + r, rect.col + c).id);
+    for (let c = 0; c < row.length; c++) {
+      const cell = g.map[start.row + r][start.col + c];
+      if (cell) ids.add(cell.id);
+    }
   return {mark: next, ids: [...ids]};
 }
 

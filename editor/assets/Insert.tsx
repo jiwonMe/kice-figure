@@ -145,6 +145,7 @@ export const items: Record<Kind, [string, LucideIcon, string]> = {
   table: ['자료표', Table2, '표 table'],
   normalTable: ['표준정규분포표', Table2, '표준 정규분포표 수학 통계 z 확률 계산 누적확률 normalTable'],
   distributionTable: ['이산확률분포표', Table2, '확률분포표 수학 통계 이산 확률변수 기댓값 분산 distributionTable'],
+  pairGrid: ['거리 비교표', Table2, '삼각표 계단형 삼각형 거리표 도시 간 거리 행렬 직선거리 최단 거리 빈도표 편수 항공 운항 대진표 항목 쌍 비교 지리 matrix table'],
   choiceGrid: ['선택지 조합표', Table2, '선지 보기 오지선다 5지선다 ① ② ③ ④ ⑤ 조합 번호 밑줄 (가) (나) 답지 객관식 수능 table'],
   crossTable: ['교차표', Table2, '대각선 사선 머리글 분할 비교표 교차분석 table'],
   text: ['텍스트', Type, '글자 text'],

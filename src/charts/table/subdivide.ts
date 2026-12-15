@@ -111,6 +111,7 @@ export function divideCells(mark: TableMark, selection: GridCell[], rows: number
     rows * columns === 1
   )
     throw Error("1~32 범위에서 행 또는 열을 두 개 이상으로 나누세요.");
+  if (mark.pairs) throw Error("거리표는 항목을 추가하여 행과 열을 함께 늘리세요.");
   if (mark.choices && rows > 1) throw Error("선택지 표에서는 열만 나눌 수 있습니다.");
   const grid = cellGrid(mark);
   const selected = new Set(selection.map((c) => c.id));
@@ -144,6 +145,7 @@ export function divideCells(mark: TableMark, selection: GridCell[], rows: number
  * and the outside box still. Never slice a neighbour crossing a corner. */
 export function moveLocalEdge(mark: TableMark, cells: GridCell[], axis: "col" | "row", delta: number): TableEdit {
   const grid = cellGrid(mark);
+  if (mark.pairs) throw Error("거리표는 Ctrl과 방향키로 한 행 또는 열 전체를 조절하세요.");
   const horizontal = axis === "col";
   const cross = horizontal ? "row" : "col",
     size = horizontal ? "w" : "h",

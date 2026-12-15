@@ -3,6 +3,7 @@ import { Columns3, Rows3, TableCellsSplit, Trash2, Plus, Keyboard } from 'lucide
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../../components/ui/dialog'
 import { NumberInput } from '../../components/ui/number-input'
 import type { TableAxis } from '../../../src/charts/table/sizing'
+import { MatrixDialog } from './PairControls'
 import { trackLabel } from './selection'
 import type { TableSession } from './useTableSession'
 
@@ -116,10 +117,23 @@ function Operation({ s, close }: { s: TableSession; close: () => void }) {
     r = Number(rows),
     c = Number(cols)
   const good = (v: number, max: number) => Number.isInteger(v) && v >= 1 && v <= max
-  const valid = split ? good(c, 32) && good(r, 32) && r * c > 1 : removing ? list.length < limit : good(n, 100)
+  const pairs = !!s.m.pairs
+  const valid = split
+    ? good(c, 32) && good(r, 32) && r * c > 1
+    : removing
+      ? list.length <= limit - (pairs ? 2 : 1)
+      : good(n, pairs ? Math.min(100, 256 - limit) : 100)
   const line = col ? '열' : '행',
     side = before ? (col ? '왼쪽' : '위쪽') : col ? '오른쪽' : '아래쪽'
-  const title = split ? '셀 나누기' : removing ? '행·열 삭제' : '행·열 추가'
+  const title = pairs
+    ? removing
+      ? '거리표 항목 삭제'
+      : '거리표 항목 추가'
+    : split
+      ? '셀 나누기'
+      : removing
+        ? '행·열 삭제'
+        : '행·열 추가'
   function submit() {
     if (!valid) return
     const ok = split ? s.divide(r, c) : s.line(axis, removing ? 'delete' : before ? 'before' : 'after', n)
@@ -146,11 +160,16 @@ function Operation({ s, close }: { s: TableSession; close: () => void }) {
         {title}
       </DialogTitle>
       <DialogDescription>
-        {split
-          ? s.label + '의 각 셀을 균등하게 나눕니다. 내용은 첫 칸에 남습니다.'
-          : removing
-            ? trackLabel(axis, list) + '과 해당 내용을 삭제합니다.'
-            : trackLabel(axis, list) + ' ' + side + '에 새 ' + line + '을 넣습니다.'}
+        {pairs
+          ? trackLabel(axis, list) +
+            (removing
+              ? '의 항목과 그 항목이 포함된 값을 모두 삭제합니다.'
+              : ' ' + side + '에 새 항목을 넣고 반대쪽 축에도 한 칸씩 추가합니다.')
+          : split
+            ? s.label + '의 각 셀을 균등하게 나눕니다. 내용은 첫 칸에 남습니다.'
+            : removing
+              ? trackLabel(axis, list) + '과 해당 내용을 삭제합니다.'
+              : trackLabel(axis, list) + ' ' + side + '에 새 ' + line + '을 넣습니다.'}
       </DialogDescription>
       {split ? (
         <div className="table-split">
@@ -199,10 +218,12 @@ function Operation({ s, close }: { s: TableSession; close: () => void }) {
         <>
           <div className="table-switches">
             <button type="button" aria-pressed={!col} onClick={() => track('row')}>
-              <Rows3 />행
+              <Rows3 />
+              {pairs ? '행 기준' : '행'}
             </button>
             <button type="button" aria-pressed={col} onClick={() => track('col')}>
-              <Columns3 />열
+              <Columns3 />
+              {pairs ? '열 기준' : '열'}
             </button>
           </div>
           {!removing && (
@@ -225,11 +246,15 @@ function Operation({ s, close }: { s: TableSession; close: () => void }) {
       )}
       {!valid && (
         <p role="alert">
-          {split
-            ? '행 또는 열을 두 개 이상으로 나누세요.'
-            : removing
-              ? '마지막 행과 열은 삭제할 수 없습니다.'
-              : '1~100 사이의 수를 입력하세요.'}
+          {pairs
+            ? removing
+              ? '항목을 2개 이상 남겨 주세요.'
+              : '한 번에 100개, 전체 256개까지 추가할 수 있습니다.'
+            : split
+              ? '행 또는 열을 두 개 이상으로 나누세요.'
+              : removing
+                ? '마지막 행과 열은 삭제할 수 없습니다.'
+                : '1~100 사이의 수를 입력하세요.'}
         </p>
       )}
       <div className="table-confirm">
@@ -266,7 +291,10 @@ export function TableDialog({ s }: { s: TableSession }) {
       }}
     >
       <DialogContent
-        className={'table-dialog ' + (s.dialog === 'shortcuts' ? 'table-key-dialog' : '')}
+        className={
+          'table-dialog ' +
+          (s.dialog === 'shortcuts' ? 'table-key-dialog' : s.dialog === 'matrix' ? 'matrix-dialog' : '')
+        }
         onPointerDown={(e) => e.stopPropagation()}
         onCloseAutoFocus={(e) => {
           e.preventDefault()
@@ -274,7 +302,13 @@ export function TableDialog({ s }: { s: TableSession }) {
         }}
         onKeyDown={(e) => e.stopPropagation()}
       >
-        {s.dialog === 'shortcuts' ? <Shortcuts /> : <Operation s={s} close={close} />}
+        {s.dialog === 'shortcuts' ? (
+          <Shortcuts />
+        ) : s.dialog === 'matrix' ? (
+          <MatrixDialog s={s} close={close} />
+        ) : (
+          <Operation s={s} close={close} />
+        )}
       </DialogContent>
     </Dialog>
   )

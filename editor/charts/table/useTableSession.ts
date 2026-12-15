@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type MouseEvent } from 'react'
 import type { CommitChanges } from '../../canvas/useDropPreview'
+import { mirrorPairs } from '../../../src/charts/table/pair-edit'
+import { pairLabel } from '../../../src/charts/table/pair-matrix'
+import { pairColumn } from '../../../src/charts/table/pairs'
 import { markPath, type Document } from '../../model'
 import {
   cellGrid,
@@ -46,7 +49,7 @@ import {
 } from './selection'
 import { useTableDraft } from './useTableDraft'
 
-export type TableDialog = 'split' | 'insert' | 'delete' | 'shortcuts'
+export type TableDialog = 'split' | 'insert' | 'delete' | 'shortcuts' | 'matrix'
 export type TableProps = { doc: Document; id: string; update: CommitChanges; warn: (text: string) => void }
 export type Editing = { id: string; half: 0 | 1; seed?: string; targets?: string[] }
 type Point = { x: number; y: number }
@@ -82,7 +85,15 @@ export function useTableSession(props: TableProps) {
   const active = selected.find((c) => c.id === selection?.focus) ?? selected.at(-1)
   const anchor = selected.find((c) => c.id === selection?.anchor) ?? active
   const editingCell = editing && cells.find((c) => c.id === editing.id)
-  const canMerge = selected.length > 1 && selectionRect(selected).full
+  const pairNames =
+    m.pairs && active && selected.length === 1
+      ? [...new Set([active.row, pairColumn(m.pairs, rows.length, active.col)])].map((i) => pairLabel(grid, i))
+      : []
+  const pairHint = pairNames
+    .map((q) => cellValue(q.cell) || q.id)
+    .reverse()
+    .join(' ↔ ')
+  const canMerge = !m.pairs && selected.length > 1 && selectionRect(selected).full
   const canSplit = selected.some((c) => c.rowSpan > 1 || c.colSpan > 1)
   const label = selectionAddress(selected)
   const tracks = selection?.tracks
@@ -150,7 +161,13 @@ export function useTableSession(props: TableProps) {
       choose([])
       return
     }
-    const atLine = (i: number) => (axis === 'col' ? g.view(active?.row ?? 0, i) : g.view(i, active?.col ?? 0))
+    const atLine = (i: number) => {
+      if (g.pairs) {
+        const label = q.find((c) => c[axis] === i && g.pairs!.label(c.row, c.col))
+        if (label) return label
+      }
+      return axis === 'col' ? g.view(active?.row ?? 0, i) : g.view(i, active?.col ?? 0)
+    }
     choose(q, atLine(start), atLine(at), 'block', { axis, indices: list, start })
   }
   function pickLine(col: boolean, index: number, e: Modifiers, toCanvas = true) {
@@ -215,6 +232,30 @@ export function useTableSession(props: TableProps) {
       warn(error instanceof Error ? error.message : '표를 수정할 수 없습니다.')
       return false
     }
+  }
+  function mirror() {
+    const swap = (g: CellGrid, c: GridCell) => g.view(c.row, g.columns.length - 1 - c.col)
+    return change(
+      () => mirrorPairs(m),
+      (g) => {
+        if (!active || !anchor) return
+        const tracksAfter =
+          tracks?.axis === 'col'
+            ? {
+                ...tracks,
+                start: g.columns.length - 1 - tracks.start,
+                indices: tracks.indices.map((i) => g.columns.length - 1 - i).reverse(),
+              }
+            : tracks
+        choose(
+          selected.map((q) => swap(g, q)),
+          swap(g, anchor),
+          swap(g, active),
+          mode,
+          tracksAfter,
+        )
+      },
+    )
   }
   function tearAddress(side = m.tear?.side ?? 'right') {
     if (!selected.length) return address(rows.length - 1, side === 'left' ? 0 : columns.length - 1)
@@ -315,6 +356,7 @@ export function useTableSession(props: TableProps) {
     )
   }
   function merge() {
+    if (m.pairs) return note('거리표에서는 항목마다 한 칸씩 사용합니다.')
     if (!canMerge) {
       note('붙어 있는 셀을 직사각형으로 선택하세요.')
       return
@@ -425,6 +467,9 @@ export function useTableSession(props: TableProps) {
     closeEdit,
     change,
     cut,
+    mirror,
+    pairNames,
+    pairHint,
     tearAddress,
     setTear,
     mask,

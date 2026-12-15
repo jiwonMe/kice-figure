@@ -6,6 +6,7 @@ import {
   TableCellsSplit,
   Divide,
   FlipHorizontal2,
+  ArrowLeftRight,
   Check,
   Ellipsis,
   ScanLine,
@@ -63,28 +64,41 @@ export function TableTools({ s }: { s: TableSession }) {
         </div>
         <i />
         <div className="cell-pack">
-          <button
-            aria-label="셀 병합"
-            data-ui-hint=""
-            aria-description="선택한 셀 합치기 · 셀 블록 M"
-            disabled={!s.canMerge}
-            onClick={s.merge}
-          >
-            <TableCellsMerge />
-          </button>
-          {s.canSplit ? (
-            <button aria-label="병합 해제" data-ui-hint="" onClick={s.split}>
-              <TableCellsSplit />
+          {s.m.pairs ? (
+            <button
+              onClick={s.mirror}
+              aria-label="거리표 좌우 반전"
+              data-ui-hint=""
+              aria-description="항목과 값을 함께 뒤집습니다"
+            >
+              <ArrowLeftRight />
             </button>
           ) : (
-            <button
-              aria-label="셀 나누기"
-              data-ui-hint=""
-              aria-description="행·열 수를 지정해 나누기 · 셀 블록 S"
-              onClick={() => s.open('split')}
-            >
-              <TableCellsSplit />
-            </button>
+            <>
+              <button
+                aria-label="셀 병합"
+                data-ui-hint=""
+                aria-description="선택한 셀 합치기 · 셀 블록 M"
+                disabled={!s.canMerge}
+                onClick={s.merge}
+              >
+                <TableCellsMerge />
+              </button>
+              {s.canSplit ? (
+                <button aria-label="병합 해제" data-ui-hint="" onClick={s.split}>
+                  <TableCellsSplit />
+                </button>
+              ) : (
+                <button
+                  aria-label="셀 나누기"
+                  data-ui-hint=""
+                  aria-description="행·열 수를 지정해 나누기 · 셀 블록 S"
+                  onClick={() => s.open('split')}
+                >
+                  <TableCellsSplit />
+                </button>
+              )}
+            </>
           )}
           {!s.m.choices && <BorderPanel s={s} />}
         </div>
@@ -253,9 +267,11 @@ export function TableTools({ s }: { s: TableSession }) {
                     <kbd>M</kbd> 합치기
                   </span>
                 )}
-                <span>
-                  <kbd>S</kbd> 나누기
-                </span>
+                {!s.m.pairs && (
+                  <span>
+                    <kbd>S</kbd> 나누기
+                  </span>
+                )}
                 {s.indices('col').length > 1 && (
                   <span>
                     <kbd>W</kbd> 너비
@@ -269,10 +285,15 @@ export function TableTools({ s }: { s: TableSession }) {
               </>
             )}
           </>
+        ) : s.pairHint ? (
+          <span>
+            {s.pairNames.length === 1 ? '항목 이름 · ' : ''}
+            {s.pairHint}
+          </span>
         ) : masked ? (
           <span>가린 셀은 인쇄되지 않습니다.</span>
         ) : null}
-        {(mode !== 'cursor' || selected.length > 1 || s.message || masked) && (
+        {(mode !== 'cursor' || selected.length > 1 || s.message || masked || s.pairHint) && (
           <button onClick={() => s.open('shortcuts')} aria-label="표 단축키" data-ui-hint="">
             <Keyboard />
           </button>

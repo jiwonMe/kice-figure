@@ -78,7 +78,7 @@ export function tableKey(s: TableSession, e: KeyboardEvent, fromSheet = false) {
       (shift && inBlock && !e.metaKey && !fromSheet && mode !== 'extend'))
   ) {
     stop()
-    if (shift && !mod && !alt) s.local(axis, dir)
+    if (shift && !mod && !alt && !s.m.pairs) s.local(axis, dir)
     else {
       const list = alt && !selectionRect(selected).full ? [c[axis]] : s.indices(axis)
       s.size(
@@ -122,7 +122,8 @@ export function tableKey(s: TableSession, e: KeyboardEvent, fromSheet = false) {
   if (!mod && commandsActive && !shift) {
     const commands: Record<string, () => void> = {
       KeyM: s.merge,
-      KeyS: () => s.open('split'),
+      KeyS: () =>
+        s.m.pairs ? s.note('거리표는 행과 열이 함께 늘어납니다. Alt + Insert를 누르세요.') : s.open('split'),
       KeyW: () => s.size('col', 'equal'),
       KeyH: () => s.size('row', 'equal'),
       KeyL: () =>

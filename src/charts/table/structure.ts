@@ -1,3 +1,4 @@
+import {arrangePairs} from "./pair-edit.js";
 import {cellGrid, editTableLine, pack, type CellGrid, type TableSlot} from "../table-compose.js";
 import type {TableMark} from "../table-types.js";
 import type {TableAxis} from "./sizing.js";
@@ -35,17 +36,25 @@ export function changeTracks(
   let next = mark;
   if (action === "delete") {
     if (list.length >= count) throw Error("표에는 최소 한 행과 한 열이 필요합니다.");
-    for (let j = list.length - 1; j >= 0; j--) next = editTableLine(next, axis, list[j], true);
+    if (mark.pairs) {
+      const order = Array.from({length: count}, (_, i) => i).filter((i) => !list.includes(i));
+      next = arrangePairs(mark, grid, axis, order);
+    } else for (let j = list.length - 1; j >= 0; j--) next = editTableLine(next, axis, list[j], true);
     return {mark: next, indices: [Math.min(count - list.length - 1, list[0])]};
   }
   if (!Number.isInteger(n) || n < 1 || n > 100) throw Error("추가할 개수는 1~100 사이로 입력하세요.");
   ensureSize(grid, axis, n);
   const at = action === "before" ? list[0] : list.at(-1)! + 1;
-  for (let i = 0; i < n; i++) next = editTableLine(next, axis, at);
+  if (mark.pairs) {
+    const order = Array.from({length: count}, (_, i) => i);
+    order.splice(at, 0, ...Array<number>(n).fill(-1));
+    next = arrangePairs(mark, grid, axis, order);
+  } else for (let i = 0; i < n; i++) next = editTableLine(next, axis, at);
   return {mark: next, indices: Array.from({length: n}, (_, i) => at + i)};
 }
 
 function arrange(mark: TableMark, g: CellGrid, axis: TableAxis, order: number[], extraAt?: number, extraCount = 0) {
+  if (mark.pairs) return arrangePairs(mark, g, axis, order);
   const row = axis === "row";
   const span = row ? "rowSpan" : "colSpan";
   const positions = new Map<number, number[]>();

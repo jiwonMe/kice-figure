@@ -104665,6 +104665,31 @@
             "text"
           ]
         },
+        "pairs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "side": {
+              "enum": [
+                "left",
+                "right"
+              ]
+            },
+            "gapX": {
+              "type": "number",
+              "minimum": 0
+            },
+            "gapY": {
+              "type": "number",
+              "minimum": 0
+            },
+            "labelFill": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "description": "거리·빈도 비교표. 위에서부터 셀을 1, 2, …, n개씩 쓴다. left는 각 행의 마지막, right는 첫 번째 칸에 항목 이름을 둔다. 빈 삼각형에는 셀을 넣지 않는다."
+        },
         "tear": {
           "type": "object",
           "additionalProperties": false,
@@ -105563,6 +105588,46 @@
               "choices",
               "tear"
             ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "pairs"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "from"
+                  ]
+                },
+                {
+                  "required": [
+                    "choices"
+                  ]
+                },
+                {
+                  "required": [
+                    "tear"
+                  ]
+                },
+                {
+                  "required": [
+                    "doubleRules"
+                  ]
+                }
+              ]
+            },
+            "properties": {
+              "rows": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 256
+              }
+            }
           }
         },
         {

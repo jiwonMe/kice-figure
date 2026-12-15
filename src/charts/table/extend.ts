@@ -47,7 +47,11 @@ export function extendSelection(
   const back = to < start,
     step = back ? -1 : 1;
   const from = back ? start - 1 : stop;
-  const cell = (n: number, k: number) => (vertical ? grid.map[n][k] : grid.map[k][n]);
+  const cell = (n: number, k: number) => {
+    const q = vertical ? grid.map[n][k] : grid.map[k][n];
+    if (!q) throw Error("거리표의 빈 영역까지 채울 수 없어요.");
+    return q;
+  };
   const last = cell(to, endCross - 1);
   const until = last[axis] + (back ? 0 : last[span] - 1);
   const targets: Extension["targets"] = [];

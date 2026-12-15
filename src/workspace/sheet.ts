@@ -1,5 +1,6 @@
 import { columnName, address, type Point } from './cell-address.js'
 import { diagonalText, readDiagonal } from '../charts/table-diagonal.js'
+import { pairOffset } from '../charts/table/pairs.js'
 import { layoutColumns } from '../charts/table.js'
 import type { TableMark } from '../charts/table-types.js'
 import type { MapObject } from '../maps/map-places.js'
@@ -13,6 +14,7 @@ export type Cell = { value: Scalar; rowSpan?: number; colSpan?: number; locked?:
 export type Sheet = {
   headers: string[]
   rows: (Cell | undefined)[][]
+  triangular?: boolean
   write: (start: Point, matrix: string[][]) => Change[]
   removeRow?: (index: number) => Change[]
   resizeColumns?: (remove?: number) => Change[]
@@ -199,7 +201,7 @@ export function tableSheet(doc: Document, path: Path): Sheet | undefined {
   const indices = original.map(() => Array<number | undefined>(columns.length))
   let merged = false
   original.forEach((r, y) => {
-    let x = 0
+    let x = pairOffset(mark.pairs, original.length, y)
     r.cells.forEach((cell, i) => {
       while (indices[y][x] !== undefined) x++
       const obj = typeof cell === 'object' ? cell : { text: cell }
@@ -223,6 +225,7 @@ export function tableSheet(doc: Document, path: Path): Sheet | undefined {
   const rowsPath = [...path, 'rows']
   return {
     rows,
+    triangular: !!mark.pairs,
     headers: columns.map((_, i) => columnName(i)),
     append: regular ? () => [[rowsPath, [...original, blank(columns.length)]]] : undefined,
     removeRow:
@@ -251,6 +254,7 @@ export function tableSheet(doc: Document, path: Path): Sheet | undefined {
           const x = col + dx,
             i = regular ? x : indices[y][x]
           if (i === undefined || i < 0) {
+            if (text && mark.pairs) throw Error(`${address(y, x)}는 거리표의 빈 영역입니다.`)
             if (text) throw Error(`${address(y, x)}: 병합된 셀입니다.`)
             return
           }

@@ -18,6 +18,7 @@ export type GridLink = {
   focus?: Point
   selected: ReadonlySet<string>
   masked?: ReadonlySet<string>
+  related?: ReadonlySet<string>
   tracks: { col: ReadonlySet<number>; row: ReadonlySet<number> }
   label: string
   pick: (p: Point, modifiers?: { shiftKey?: boolean; ctrlKey?: boolean; metaKey?: boolean }) => void
@@ -375,7 +376,7 @@ export function Grid({
                   {viewport.across.map(({ start: col, skip }) => {
                     if (skip) return <td aria-hidden key={'gap' + col} className="sheet-spacer" />
                     const cell = rows[row][col]
-                    if (!cell) return null
+                    if (!cell) return sheet.triangular ? <td className="sheet-void" aria-hidden key={col} /> : null
                     const p = { row, col },
                       pos = address(row, col),
                       value = display(cell.value)
@@ -387,6 +388,7 @@ export function Grid({
                         colSpan={cell.colSpan}
                         aria-selected={selected(p)}
                         data-masked={link?.masked?.has(pos) || undefined}
+                        data-related={link?.related?.has(pos) || undefined}
                         onContextMenu={
                           link
                             ? (e) => {

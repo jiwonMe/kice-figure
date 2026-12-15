@@ -36,7 +36,10 @@ export function trackLabel(axis: TableAxis, indices: number[]) {
 export function linesOf(grid: CellGrid, axis: TableAxis, indices: number[]) {
   const picks = new Set<GridCell>()
   for (const index of indices) {
-    if (axis === 'row') for (const q of grid.map[index] ?? []) picks.add(q)
+    if (axis === 'row')
+      for (const q of grid.map[index] ?? []) {
+        if (q) picks.add(q)
+      }
     else for (const row of grid.map) if (row[index]) picks.add(row[index])
   }
   return grid.cells.filter((c) => picks.has(c))
@@ -46,6 +49,10 @@ export function navigate(g: CellGrid, c: GridCell, key: string, edge = false) {
   const { row, col, rowSpan, colSpan } = c
   const right = g.columns.length - 1,
     bottom = g.rows.length - 1
+  if (g.pairs && (key === 'ArrowUp' || key === 'PageUp')) {
+    const top = g.map.findIndex((r) => !!r[col])
+    return g.view(edge || key === 'PageUp' ? top : Math.max(top, row - 1), col)
+  }
   switch (key) {
     case 'ArrowUp':
       return g.view(edge ? 0 : row - 1, col)

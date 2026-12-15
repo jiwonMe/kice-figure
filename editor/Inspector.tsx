@@ -1100,8 +1100,8 @@ function Controls({
       <>
         <TableOutlet>{table && <Spreadsheet sheet={table} update={update} title="표 내용" />}</TableOutlet>
         <NormalTableControls mark={m as TableMark} base={base} update={update} />
-        {!m.tear && <ChoiceControls key={JSON.stringify(base)} mark={m as TableMark} base={base} update={update} />}
-        <Section name="표 설정">{fields(m, ['type', 'rows', 'columns', 'name','choices','tear'])}</Section>
+        {!m.tear && !m.pairs && <ChoiceControls key={JSON.stringify(base)} mark={m as TableMark} base={base} update={update} />}
+        <Section name="표 설정">{fields(m, ['type', 'rows', 'columns', 'name','choices','tear','pairs'])}</Section>
         {m.columns && field(['columns'])}
         <Section name="셀 세부 설정" open={false}>
           {m.rows.map((r: RecordNode, i: number) => (

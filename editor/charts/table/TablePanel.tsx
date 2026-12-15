@@ -21,6 +21,7 @@ import { cellValue } from '../../../src/charts/table-compose'
 import { NumberInput } from '../../components/ui/number-input'
 import { Spreadsheet, type GridLink } from '../Spreadsheet'
 import { paired, modes } from './selection'
+import { PairControls } from './PairControls'
 import { TearControls } from './TearControls'
 import { tableKey } from './keyboard'
 import type { TableSession } from './useTableSession'
@@ -156,6 +157,7 @@ export function TablePanel({ s }: { s: TableSession }) {
     anchor: s.anchor,
     focus: active,
     selected: new Set(selected.map((c) => c.id)),
+    related: s.pairNames.length === 2 ? new Set(s.pairNames.map((q) => q.id)) : undefined,
     masked: s.mask
       ? new Set(grid.cells.filter((q) => s.mask?.covered(q.row, q.col, q.colSpan)).map((q) => q.id))
       : undefined,
@@ -204,6 +206,7 @@ export function TablePanel({ s }: { s: TableSession }) {
           <kbd>Enter</kbd>
         </button>
       )}
+      {s.m.pairs && <PairControls s={s} />}
       {sheet && <Spreadsheet sheet={sheet} title="표 내용" update={s.update} link={link} />}
       {active && (
         <>
@@ -260,7 +263,7 @@ export function TablePanel({ s }: { s: TableSession }) {
           )}
         </>
       )}
-      {!s.m.choices && <TearControls s={s} />}
+      {!s.m.choices && !s.m.pairs && <TearControls s={s} />}
     </div>
   )
 }

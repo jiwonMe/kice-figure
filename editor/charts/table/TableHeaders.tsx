@@ -60,7 +60,7 @@ export function TableHeaders({ s, z, lift }: { s: TableSession; z: number; lift:
               aria-label={label + ' 선택'}
               data-ui-hint={label}
               aria-description="끌어 순서 변경 · 더블클릭으로 내용에 맞춤 · Shift 범위 · ⌘/Ctrl 추가"
-              aria-pressed={held || list.every((c) => s.chosen.has(c))}
+              aria-pressed={held || list.every((c) => !c || s.chosen.has(c))}
               data-active={hit.has(i) || undefined}
               data-axis={axis}
               onPointerDown={(e) => {
