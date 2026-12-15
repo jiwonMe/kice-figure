@@ -2,7 +2,7 @@
 
 # 사회·문화
 
-[과목 목록](../../README.md) · 60 / 97개 편집 가능
+[과목 목록](../../README.md) · 61 / 97개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -65,6 +65,7 @@
 | 수능 | 19번 T01 | 문항별 응답·채점 격자 | 표 | [편집](https://kice-figure.vercel.app/?figure=2024-CSAT-sahoe-Q19-T01) · [백지](https://kice-figure.vercel.app/?recreate=2024-CSAT-sahoe-Q19-T01) | [JSON](../../reference/2024-CSAT-sahoe-Q19-T01.figure.json) · [원본](../../../reference/03_자료표/문항별%20응답·채점%20격자/대표_사회·문화_2024-CSAT-sahoe-Q19-T01.png) |
 | 수능 | 20번 T01 | 다단 머리글 지표표 | 표 | [편집](https://kice-figure.vercel.app/?figure=2024-CSAT-sahoe-Q20-T01) · [백지](https://kice-figure.vercel.app/?recreate=2024-CSAT-sahoe-Q20-T01) | [JSON](../../reference/2024-CSAT-sahoe-Q20-T01.figure.json) · [원본](../../../reference/03_자료표/다단%20머리글%20지표표/대표_사회·문화_2024-CSAT-sahoe-Q20-T01.png) |
 | 9월 | 5번 T01 | 문항별 응답·채점 격자 | 표 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-sahoe-Q05-T01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-sahoe-Q05-T01) | [JSON](../../reference/2024-SEP-sahoe-Q05-T01.figure.json) · [원본](../../../reference/03_자료표/문항별%20응답·채점%20격자/대표_사회·문화_2024-SEP-sahoe-Q05-T01.png) · [SVG](../../reference/2024-SEP-sahoe-Q05-T01.svg) |
+| 9월 | 6번 T01 | 사례·조건·설명 대응표 | 자료지 · 설명 카드 · 표 · 인물 삽화 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-sahoe-Q06-T01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-sahoe-Q06-T01) | [JSON](../../reference/2024-SEP-sahoe-Q06-T01.figure.json) · [원본](../../../reference/03_자료표/사례·조건·설명%20대응표/대표_사회·문화_2024-SEP-sahoe-Q06-T01.png) |
 | 9월 | 11번 T01 | 대상별 항목·지표 비교표 | 표 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-sahoe-Q11-T01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-sahoe-Q11-T01) | [JSON](../../reference/2024-SEP-sahoe-Q11-T01.figure.json) · [원본](../../../reference/03_자료표/대상별%20항목·지표%20비교표/대표_사회·문화_2024-SEP-sahoe-Q11-T01.png) · [SVG](../../reference/2024-SEP-sahoe-Q11-T01.svg) |
 | 9월 | 15번 F01 | 범주 비교 막대 | 구간 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-sahoe-Q15-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-sahoe-Q15-F01) | [JSON](../../reference/2024-SEP-sahoe-Q15-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/범주%20비교%20막대/대표_사회·문화_2024-SEP-sahoe-Q15-F01.png) · [SVG](../../reference/2024-SEP-sahoe-Q15-F01.svg) |
 | 9월 | 19번 T01 | 문항별 응답·채점 격자 | 표 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-sahoe-Q19-T01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-sahoe-Q19-T01) | [JSON](../../reference/2024-SEP-sahoe-Q19-T01.figure.json) · [원본](../../../reference/03_자료표/문항별%20응답·채점%20격자/대표_사회·문화_2024-SEP-sahoe-Q19-T01.png) · [SVG](../../reference/2024-SEP-sahoe-Q19-T01.svg) |

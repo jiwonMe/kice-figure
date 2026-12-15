@@ -53,6 +53,15 @@ export function CardGrip({ shape: s, z }: { shape: CardGripShape; z: number }) {
   const r = Math.max(5, z * s.radius + 2)
   if (s.part === 'heading') return <HeadingGrip height={s.radius * z} />
   if (s.part === 'dock') return <ConnectionGrip angle={s.angle} />
+  if (s.part === 'bend')
+    return (
+      <g transform={'rotate(' + s.angle + ')'}>
+        <circle className="handle-target" r={11} />
+        <circle className="control-surface" r={7.5} />
+        <path d="M-5 3Q0-6 5 3" fill="none" className="part-line" />
+        <circle cx={0} cy={-1.6} r={1.7} fill="currentColor" />
+      </g>
+    )
   if (s.part === 'corner')
     return (
       <>

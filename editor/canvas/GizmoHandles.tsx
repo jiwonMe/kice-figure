@@ -3,6 +3,7 @@ import { snapCaption } from './snapping/SnapOverlay'
 import {BitmapGrip} from '../illustration/BitmapGrip'
 import {NewsGrip} from '../diagrams/news/NewsGrip'
 import {DialogueGrip} from '../diagrams/DialogueGrip'
+import {SpinnerGrip} from '../diagrams/spinner/SpinnerGrip'
 import {PresenterGrip} from '../diagrams/presenter/PresenterGrip'
 import {PaperGrip} from '../diagrams/PaperGrip'
 import {RouteGrip} from '../diagrams/route-strip/RouteGrip'
@@ -88,6 +89,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'bitmapGrip':return <BitmapGrip shape={shape} z={z}/>
     case 'newsGrip':return <NewsGrip shape={shape} z={z}/>
     case 'dialogueGrip':return <DialogueGrip shape={shape} z={z}/>
+    case 'spinnerGrip':return <SpinnerGrip shape={shape} z={z}/>
     case 'presenterGrip':return <PresenterGrip shape={shape} z={z}/>
     case 'paperGrip':return <PaperGrip shape={shape} z={z}/>
     case 'isoArea':case 'isoTrace':case 'isoSite':case 'isoLabel':case 'isoKey':case 'isoDial':return <IsolineGrip shape={shape} z={z}/>
@@ -671,6 +673,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'bitmapGrip':return shape.tip
     case 'newsGrip':
     case 'dialogueGrip':return shape.tip
+    case 'spinnerGrip':
     case 'presenterGrip':
     case 'paperGrip':return shape.tip
     case 'isoArea':case 'isoTrace':case 'isoSite':case 'isoLabel':case 'isoKey':case 'isoDial':return shape.tip
@@ -988,6 +991,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'bitmapGrip':return s.value
     case 'newsGrip':
     case 'dialogueGrip':return s.value
+    case 'spinnerGrip':
     case 'presenterGrip':
     case 'paperGrip':return s.value
     case 'isoArea':case 'isoTrace':case 'isoSite':case 'isoLabel':case 'isoKey':case 'isoDial':return s.value

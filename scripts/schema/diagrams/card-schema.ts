@@ -1,5 +1,5 @@
 import {cardSides} from "../../../src/diagrams/card-dock.js";
-import {annotations, base, flag, fraction, id, layout, number, object, positive, text} from "../diagram-schema.js";
+import {imprint, annotations, base, flag, fraction, id, layout, number, object, positive, text} from "../diagram-schema.js";
 const distance = {...number, minimum: 0};
 const fields = {
   width: positive,
@@ -23,6 +23,7 @@ const fields = {
   corner: distance,
   connector: {enum: ["line", "dashed", "elbow", "wedge"]},
   tailWidth: positive,
+  tailBend: number,
   attachment: object({side: {enum: cardSides}, at: fraction}, ["side", "at"]),
   badge: text,
   badgeX: number,
@@ -37,6 +38,7 @@ export const examCard = object(
   {
     ...layout,
     type: {const: "examCard"},
+    imprint,
     ...fields,
     text,
     labelFill: id,

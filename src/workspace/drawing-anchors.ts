@@ -1,3 +1,4 @@
+import {spinnerLayout} from "../diagrams/spinner/geometry.js";
 import {presenterLayout} from "../diagrams/presenter/geometry.js";
 import {routeLayout} from "../diagrams/route-strip/layout.js";
 import {sitePoint} from "../earth/profile/geometry.js";
@@ -208,6 +209,13 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       const q=dialogueLayout(m);
       box({x:q.width/2,y:q.height/2},q.width/2,q.height/2,true);
       if(q.slot)box({x:q.slot.x+q.slot.width/2,y:q.slot.y+q.slot.height/2},q.slot.width/2,q.slot.height/2,true);
+      break;
+    }
+    case "examSpinner": {
+      const q = spinnerLayout(m);
+      point({x:0,y:0}, "회전 중심");
+      for (const s of q.sectors) point(s.edge, "칸 경계");
+      if (m.showPointer !== false) point(q.tip, "화살촉");
       break;
     }
     case "examPresenter": {

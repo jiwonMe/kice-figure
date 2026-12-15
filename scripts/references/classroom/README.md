@@ -36,3 +36,19 @@ node --test dist/test/diagrams/presenter.test.js
 위쪽 손잡이로 높이, 아래쪽으로 반전, 손끝으로 가리킬 위치를 바꾼다. 높이를 끄는 중 Alt는 손끝을 고정하고 Shift는 10% 단위로 맞춘다. 오른쪽의 **손끝 고정**은 패널에서 자세와 방향을 바꿀 때도 같은 위치를 가리키게 한다. 선 색, 명암, 무늬를 조정한 상태로 개별 SVG를 복사하거나 저장할 수 있다.
 
 `examPresenter`의 `x`, `y`는 왼쪽 위, `height`는 원래 비율을 유지하는 높이다. `ink`는 윤곽선 색, `shading`은 명암 강도(0~1), `texture`는 옷 무늬 표시 여부다. 기존 파일의 `detail`도 허용하며 모든 배율에서 벡터로 표시한다.
+## 교실 장면과 인쇄 활자
+
+`examples/reference`의 교실 5건과 거리표 2건은 인물 외곽, 칠판, 표 테두리, 말풍선과 회전판의 모양을 각 오브젝트가 그린다. `imprint`는 글자의 기준 문항과 오브젝트를 가리킨다. `source`는 문항 ID이고 `part`는 해당 도판에 있는 인쇄 요소의 키다. 인물 없이 쓰는 거리표와 표제에도 같은 방식을 사용한다.
+
+위의 `pdf.py`로 원본을 준비한 뒤 다음 명령을 실행한다. 처음부터 빌드할 때는 저장소에 든 경로 데이터를 사용한다.
+
+```sh
+node scripts/references/classroom/imprints.mjs test-results/classroom
+npm run build
+node scripts/references/classroom/scenes.mjs test-results/kice-classroom-scenes
+node --test dist/test/diagrams/imprint.test.js dist/test/diagrams/spinner.test.js
+```
+
+- `imprints.mjs`는 셀의 왼쪽 위와 문구 중심에 맞춰 글자 윤곽을 저장한다. 스캔할 때 원판의 가장자리와 표의 획이 섞이지 않도록 영역을 제한한다. 원문 좌표와 본문이 확정된 문항만 등록한다. 편집 도중 달라진 문자열을 원래 필획에 잘못 연결하지 않도록 생성 전후에 원문을 대조한다.
+- 내용과 조판 조건이 일치하는 부분은 등록된 활자를 쓴다. 글자나 서식을 고치면 해당 부분을 현재 글꼴로 조판한다. 이름을 모르는 도판과 `disabled: true`도 다시 조판한다. 캔버스에서 두 번 눌러 수정하는 대상은 실제 문구나 셀이다.
+- `scenes.mjs`는 외부 글꼴과 이미지가 없는 전체 도판의 SVG, 편집용 JSON과 `metrics.json`을 쓴다. 원본과 같은 크기에서 밝기 192 미만인 부분의 교집합과 합집합을 구한다. `inkIoU`는 위치 오차를 허용하지 않는다. `precisionAt1Px`와 `recallAt1Px`에만 1픽셀 허용 범위가 있다. 인물별 PDF 측정과는 해상도와 임곗값이 다르다.

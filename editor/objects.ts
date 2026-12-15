@@ -27,6 +27,7 @@ import {makeRadar} from '../src/charts/radar-edit'
 import {makeNewsClip} from '../src/diagrams/news/preset'
 import {makeExamDialogue,makeReadingPassage} from '../src/diagrams/exam-dialogue-edit'
 import {makeBubble} from '../src/charts/bubble-edit'
+import {makeSpinner} from '../src/diagrams/spinner/geometry'
 import {makePresenter} from '../src/diagrams/presenter/geometry'
 import type {PresenterPose} from '../src/diagrams/presenter/types'
 import {makeExamPaper} from '../src/diagrams/exam-paper-edit'
@@ -533,6 +534,7 @@ export function createObject(
     case 'demographicChart': return makeDemographic(cx,cy,unit)
     case 'comboChart':
       return makeCombo(cx,cy,unit)
+    case 'examSpinner': return makeSpinner(cx,cy,unit)
     case 'examPresenter': return makePresenter(cx,cy,unit,pose)
     case 'examPaper':
       return makeExamPaper(cx,cy,unit)

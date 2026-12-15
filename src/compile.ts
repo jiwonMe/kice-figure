@@ -8,6 +8,7 @@ import {newsClip} from "./diagrams/news/render.js";
 import {examDialogue} from "./diagrams/exam-dialogue.js";
 import {bubbleChart} from "./charts/bubble.js";
 import {bitmapPlate} from "./illustration/bitmap.js";
+import {examSpinner} from "./diagrams/spinner/render.js";
 import {examPresenter} from "./diagrams/presenter/render.js";
 import {examPaper} from "./diagrams/exam-paper.js";
 import {comboChart} from "./charts/combo.js";
@@ -406,6 +407,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(mathDiagram(mark, context.math?.get(mathKey(mark))), mark);
     } else if (mark.type === "bitmapPlate") {
       emit(bitmapPlate(mark), mark);
+    } else if (mark.type === "examSpinner") {
+      emit(examSpinner(mark), mark);
     } else if (mark.type === "examPresenter") {
       emit(examPresenter(mark), mark);
     } else if (mark.type === "examPaper") {

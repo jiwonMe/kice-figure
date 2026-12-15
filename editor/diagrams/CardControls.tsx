@@ -153,6 +153,7 @@ export function CardControls(props: ScienceProps<ExamCardMark>) {
             {m.connector === 'wedge'
               ? num(['tailWidth'], '꼬리 너비', fs * 0.72, 0.1, 400)
               : num(['pointer', 'strokeWidth'], '지시선 굵기', 1.1, 0.1, 30)}
+            {m.connector === 'wedge' && num(['tailBend'], '꼬리 휘기', 0, -400, 400, 0.5)}
             {m.connector !== 'wedge' && num(['leaderHalo'], '지시선 흰 여백', 0, 0, 60)}
             {m.attachment && (
               <div className="science-row">

@@ -107,6 +107,7 @@ export default defineConfig({
     // that actually draws rivers needs the detailed geometry chunk.
     alias: {
       '@': root,
+      './imprint-store.js': resolve(root, 'print/imprint-store.ts'),
       './portrait-library.js': resolve(root, 'diagrams/presenter/portrait-library.ts'),
       './math-runtime.js': resolve(root, 'math/math-runtime.ts'),
       './division-store.js': resolve(root, 'maps/division-store.ts'),

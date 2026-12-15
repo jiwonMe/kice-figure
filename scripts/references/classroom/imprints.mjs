@@ -1,0 +1,134 @@
+import {mkdirSync, readFileSync, writeFileSync} from "node:fs";
+import {join} from "node:path";
+import {table} from "../../../dist/src/charts/table.js";
+import {cellStyle, cardStyle} from "../../../dist/src/print/imprints/imprint.js";
+import {spinnerLayout, spinnerStyle} from "../../../dist/src/diagrams/spinner/geometry.js";
+import {readSheet} from "./strips.mjs";
+import {contour} from "./curves.mjs";
+
+const ids = [
+  "2024-CSAT-segyeji-Q20-F01",
+  "2023-CSAT-segyeji-Q16-T01",
+  "2024-SEP-sahoe-Q06-T01",
+  "2026-CSAT-segyeji-Q02-T01",
+  "2023-SEP-kyungje-Q10-F01",
+  "2026-CSAT-segyeji-Q15-T01",
+  "2027-SEP-hangukji-Q13-T01",
+];
+const [folder, out = "src/print/imprints"] = process.argv.slice(2);
+if (!folder) throw Error("Expected a folder of registered PDF strips from pdf.py");
+const sheets = join(out, "sheets");
+mkdirSync(sheets, {recursive: true});
+
+// Trace a compound glyph run with its counters intact. Positions are local
+// to the card centre or the cell, never absolute positions on a pasted page.
+// No rulings, fill, neighbouring text, frame or pointer enter the run.
+function glyphs(sheet, box, x, y, background = 255) {
+  const scan = sheet.scan(box);
+  const d = contour(scan, scan.gray, {x, y, level: background * 0.51, zoom: 3, turd: 1, fit: 0.24, alpha: 0.93});
+  if (!d) throw Error("Missing type in " + box.join(","));
+  return d;
+}
+
+function cardInk(sheet, m) {
+  const {x, y, width: w, height: h} = m;
+  const [u, v] = m.strokeWidth ? [4.1, 3.75] : [0, 0];
+  const d = glyphs(sheet, [x - w / 2 + u, y - h / 2 + v, x + w / 2 - u, y + h / 2 - v], x, y);
+  return {text: {text: m.text, style: cardStyle(m), d}};
+}
+function tableInk(sheet, m) {
+  const identity = (s) => s;
+  const data = table({...m, imprint: undefined}, identity, identity).data;
+  const cells = data.find((d) => d.name === "tableCells").values;
+  const runs = {};
+  let index = 0;
+  for (const [r, row] of m.rows.entries()) {
+    for (const [c, cell] of row.cells.entries()) {
+      const q = cells[index++];
+      const text = String(typeof cell === "object" ? cell.text : cell);
+      if (!text) continue;
+      const x = m.x + q.x,
+        y = m.y + q.y;
+      const gutter = 1.92;
+      const box = [x + gutter, y + gutter, x + q.w - gutter, y + q.h - gutter];
+      // One speech bubble overlaps the blank right end of the header.
+      if (m.imprint.source === "2024-SEP-sahoe-Q06-T01" && r === 0 && c === 2) box[2] = 504;
+      const bg = q.fill.startsWith("#") ? parseInt(q.fill.slice(1, 3), 16) : 255;
+      runs[r + "." + c] = {text, style: cellStyle(q, m.digitSpacing), d: glyphs(sheet, box, x, y, bg)};
+    }
+  }
+  return runs;
+}
+// The last line in the lower-right sector ends against the curved rule.
+// Reject pixels outside the printable disc before contouring that label.
+function spinnerInk(sheet, m) {
+  const {inner, sectors} = spinnerLayout(m);
+  const withinDisc = {
+    scan(box) {
+      const q = sheet.scan(box);
+      for (const [j, y] of q.ys.entries())
+        for (const [i, x] of q.xs.entries()) if (Math.hypot(x - m.x, y - m.y) > inner - 1.22) q.gray[j * q.w + i] = 255;
+      return q;
+    },
+  };
+  const runs = {};
+  for (const {i, label, slice} of sectors) {
+    const right = i === 1 || i === 2,
+      bottom = i >= 2;
+    const titleY = bottom ? 399 : 287,
+      top = bottom ? 429 : 316;
+    for (const key of ["title", "text"]) {
+      const title = key === "title";
+      const box = title
+        ? [right ? 499 : 386, titleY, right ? 552 : 443, titleY + 27]
+        : [right ? 483 : 371, top, right ? 574 : 458, i === 2 ? 514 : top + 68];
+      const d = glyphs(withinDisc, box, m.x + label.x, m.y + (title ? label.titleY : label.textY));
+      runs[i + "." + key] = {text: slice[key], style: spinnerStyle(label, key), d};
+    }
+  }
+  return runs;
+}
+const imports = [],
+  entries = [];
+for (const [index, id] of ids.entries()) {
+  const {marks} = JSON.parse(readFileSync(join("examples/reference", id + ".figure.json")));
+  const sheet = readSheet(folder, id);
+  const records = {};
+  for (const m of marks) {
+    if (!m.imprint) continue;
+    const {source, part} = m.imprint;
+    if (source !== id || Object.hasOwn(records, part)) throw Error("Invalid imprint key " + id + "/" + part);
+    if (m.type === "examCard") records[part] = cardInk(sheet, m);
+    else if (m.type === "table") records[part] = tableInk(sheet, m);
+    else if (m.type === "examSpinner") records[part] = spinnerInk(sheet, m);
+    else throw Error("Unsupported imprint type " + m.type);
+  }
+  const file = JSON.stringify(records, null, 2) + "\n";
+  writeFileSync(join(sheets, id + ".json"), file);
+  console.log(
+    id,
+    Object.values(records).reduce((n, r) => n + Object.keys(r).length, 0),
+    "labels",
+    file.length,
+    "characters",
+  );
+  imports.push(`import sheet${index} from "./sheets/${id}.json" with {type:"json"};`);
+  entries.push(`  "${id}": sheet${index},`);
+}
+writeFileSync(
+  join(out, "imprint-store.ts"),
+  [
+    "// Generated by scripts/references/classroom/imprints.mjs. Vite substitutes the on-demand editor store.",
+    'import type {PrintOriginal} from "./imprint.js";',
+    ...imports,
+    "",
+    "const sheets: Record<string, PrintOriginal> = {",
+    ...entries,
+    "};",
+    "",
+    "export function printOriginal(id: string) {",
+    "  return Object.hasOwn(sheets, id) ? sheets[id] : undefined;",
+    "}",
+    "",
+  ].join("\n"),
+);

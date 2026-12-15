@@ -13,7 +13,7 @@ const metal: LinearGradient = {
   stops: [
     {offset: 0, color: "#d8d8d8"},
     {offset: 0.28, color: "#f1f1f1"},
-    {offset: 1, color: "#a8a8a8"},
+    {offset: 1, color: "#afafaf"},
   ],
 };
 const darkMetal: LinearGradient = {
@@ -52,10 +52,16 @@ function rollerScreen(p: DiagramPainter, m: ExamPaperMark, face: Face, size: num
       const path = `M${u + r},${v}H${u + l - r}c${r * 1.31} 0 ${r * 1.31} ${t} 0 ${t}H${u + r}c${-r * 1.31} 0 ${-r * 1.31} ${-t} 0 ${-t}Z`;
       p.path(path, sw, fill, ink);
     };
-    rod(x, y - height * 0.06, span, height * 1.12, radius * 0.78, darkMetal);
+    // The end caps are behind the shaft only at its ends. Extending
+    // their outline across the sheet would add two dark horizontal rules.
+    const depth = lip + Math.max(radius, height * 0.1);
+    const capHeight = pull === "loop" ? height * 0.55 : round ? height * 1.12 : height;
+    const capY = y + (height - capHeight) / 2;
+    for (const start of [x, x + span - depth])
+      rod(start, capY, depth, capHeight, Math.min(depth * 0.38, radius * 0.78), darkMetal);
     rod(x + lip, y, span - 2 * lip, height, radius * 0.6, metal);
   }
-  shaft(0, 0, d, pull === "ring" ? d * 0.85 : d * 0.69, true);
+  shaft(0, 0, d, pull === "ring" ? d * 0.85 : pull === "loop" ? d * 0.23 : d * 0.69, true);
   if (pull !== "loop") {
     const rail = pull === "ring" ? d * 0.83 : foot;
     shaft(Math.max(0, cap - d * (pull === "ring" ? 1 : 0.43)), y, rail, rail * 0.37, pull === "ring");

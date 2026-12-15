@@ -7,6 +7,7 @@ import {formulaInk, isInlineFormula, type FormulaLoader} from "../math/inline.js
 import {mathPrimitive} from "../math/compile.js";
 import {drawTableText} from "./table-inline.js";
 import {drawDiagonal} from "./table-diagonal.js";
+import {cellStyle, imprintStroke, originalRun} from "../print/imprints/imprint.js";
 import {bindText} from "../print/text-source.js";
 import {splitAccessPath, type Data, type EncodeEntry, type GroupMark, type Mark, type TextMark} from "vega";
 import type {TableMark, TableStyle} from "./table-types.js";
@@ -119,6 +120,24 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
         box.fit=false;
         c=last;
         continue;
+      }
+      if (mark.imprint && !mark.from && "text" in cell && !cell.answerLine) {
+        const box = cells.at(-1)!;
+        const text = String(cell.text);
+        const d = originalRun(mark.imprint, r+"."+index, text, cellStyle(box,mark.digitSpacing));
+        if (d) {
+          const start = answers.length;
+          answers.push({type:"path", encode:{update:{
+            x:value(box.x), y:value(box.y), path:value(d), fill:value("#050505"),
+            stroke:value("#050505"),strokeWidth:value(imprintStroke),strokeJoin:value("round")
+          }}});
+          if (typeof content === "object") bindText(answers,start,content,"text","block",text);
+          else bindText(answers,start,contents,index,"block",text);
+          box.text = "";
+          box.fit = false;
+          c = last;
+          continue;
+        }
       }
       if ("text" in cell && isInlineFormula(cell.text)) {
         const b = cells.at(-1)!;

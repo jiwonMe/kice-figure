@@ -28,6 +28,9 @@ import type { MathDiagramMark } from '../src/math/types'
 import { BitmapControls, OpenIllustration } from './illustration/BitmapControls'
 import { asPlate } from './illustration/IllustrationProvider'
 import type { BitmapPlateMark } from '../src/types'
+import { ImprintControl } from './print/ImprintControl'
+import { SpinnerControls } from './diagrams/spinner/SpinnerControls'
+import type { ExamSpinnerMark } from '../src/diagrams/spinner/types'
 import { PresenterControls } from './diagrams/presenter/PresenterControls'
 import type { ExamPresenterMark } from '../src/diagrams/presenter/types'
 import { ExamPaperControls } from './diagrams/ExamPaperControls'
@@ -729,6 +732,8 @@ function Controls({
     return <TrajectoryControls mark={m as TrajectoryMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'strata')
     return <StrataControls mark={m as StrataMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'examSpinner')
+    return <SpinnerControls mark={m as ExamSpinnerMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'examPresenter')
     return <PresenterControls mark={m as ExamPresenterMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'examPaper')
@@ -1105,7 +1110,7 @@ function Controls({
         <TableOutlet>{table && <Spreadsheet sheet={table} update={update} title="표 내용" />}</TableOutlet>
         <NormalTableControls mark={m as TableMark} base={base} update={update} />
         {!m.tear && !m.pairs && <ChoiceControls key={JSON.stringify(base)} mark={m as TableMark} base={base} update={update} />}
-        <Section name="표 설정">{fields(m, ['type', 'rows', 'columns', 'name','choices','tear','pairs'])}</Section>
+        <Section name="표 설정">{fields(m, ['type', 'rows', 'columns', 'name','choices','tear','pairs','imprint'])}</Section>
         {m.columns && field(['columns'])}
         <Section name="셀 세부 설정" open={false}>
           {m.rows.map((r: RecordNode, i: number) => (
@@ -1333,6 +1338,7 @@ export function Inspector({
             </DropdownMenu>
           )}
         </div>
+        {m.imprint && !dataTab && <ImprintControl id={id} imprint={m.imprint} update={update} />}
         {isLinked(m) && !dataTab && <LinkedProperties key={id} mark={m} id={id} update={update} />}
         {sizing && !dataTab && <SelectionSize plan={sizing} update={update} />}
         {m.type==='image' && asPlate(m) && <Section name="그림 위에 그리기"><OpenIllustration mark={m} base={markPath(id)}/></Section>}

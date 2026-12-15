@@ -30,7 +30,7 @@ export type TextHit = {
   binding: LabelBinding
   source: SVGSVGElement
   target: SVGGraphicsElement
-  cell?: { x: number; y: number; fs: number; lineHeight: number; width: number; ratio: number }
+  cell?: { x: number; y: number; fs: number; height?: number; lineHeight: number; width: number; ratio: number }
   seed?: string
 }
 
@@ -40,8 +40,8 @@ function shown(element: SVGElement) {
     element.getClientRects().length > 0
   )
 }
-// TeX is outlined into several paths for print. Measure the run once on
-// double-click so even the gaps under a radical are editable.
+// Outlined math and original print labels may span multiple paths. Keep
+// the full hit region separate from the line height of the text editor.
 function outlinedText(svg: SVGSVGElement, bindings: LabelMap, key: number): TextHit | undefined {
   const binding = bindings.labels[key]
   if (!binding?.outlined) return
@@ -51,10 +51,12 @@ function outlinedText(svg: SVGSVGElement, bindings: LabelMap, key: number): Text
   const left = Math.min(...boxes.map(b => b.left)), right = Math.max(...boxes.map(b => b.right))
   const top = Math.min(...boxes.map(b => b.top)), bottom = Math.max(...boxes.map(b => b.bottom))
   const frame = svg.getBoundingClientRect()
-  const fs = Math.max(12, Math.min(26, (bottom - top) * .8))
+  const lines = binding.value.split(/\r?\n/).length
+  const height = bottom - top
+  const fs = Math.max(12, Math.min(26, height / lines * .8))
   return {key, binding, source: svg, target: elements[0], cell:{
     x: (left+right)/2-frame.left, y: (top+bottom)/2-frame.top, fs, ratio: .5,
-    width: right-left, lineHeight: Math.max(fs*1.2,bottom-top),
+    width: right-left, height: Math.max(fs*1.2, height), lineHeight: Math.max(fs*1.2, height / lines),
   }}
 }
 export function textAt(
@@ -78,7 +80,7 @@ export function textAt(
   for (let i=bindings.labels.length-1; i>=0; i--) {
     const hit = outlinedText(svg,bindings,i)
     const c = hit?.cell
-    if (c && Math.abs(x-frame.left-c.x)<=c.width/2+3 && Math.abs(y-frame.top-c.y)<=c.lineHeight/2+3) return hit
+    if (c && Math.abs(x-frame.left-c.x)<=c.width/2+3 && Math.abs(y-frame.top-c.y)<=(c.height ?? c.lineHeight)/2+3) return hit
   }
   // Vega may disable pointer events for a non-interactive print group.
   const texts = svg.querySelectorAll<SVGTextElement>('text[data-label-index]')
@@ -143,7 +145,7 @@ function dimensions(hit: TextHit, doc: Document) {
       lineHeight: c.lineHeight,
       minWidth: c.width,
       vertical: false,
-      height: c.lineHeight,
+      height: c.height ?? c.lineHeight,
       spacing: 0,
       wordGap: 0,
       family: style.fontFamily,
@@ -315,8 +317,10 @@ export function InlineText({
   const host = tableKeys?.host ?? hit.source.closest<HTMLElement>('.stage')!
   const { id, path } = hit.binding
   const owner = at(doc, path.slice(0, -1))
+  const mark = node(doc, id)
   const math =
-    ((node(doc, id).type === 'drawingGuide' && (path.includes('formula') || path.at(-1) === 'label')) ||
+    mark.type !== 'examSpinner' &&
+    ((mark.type === 'drawingGuide' && (path.includes('formula') || path.at(-1) === 'label')) ||
       (hit.binding.alignment === 'block' && path.at(-1) === 'text') ||
       (hit.binding.alignment === 'anchor' &&
         !owner?.angle &&
@@ -326,7 +330,6 @@ export function InlineText({
     !owner?.haloWidth &&
     !owner?.fill &&
     !owner?.font
-  const mark = node(doc, id)
   const inlineTools =
     (mark.type === 'table' && path.includes('cells') && (path.at(-1) === 'text' || path.at(-2) === 'cells')) ||
     ((mark.type === 'examCard' || mark.type === 'newsClip') && path.at(-1) === 'text') ||

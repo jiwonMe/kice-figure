@@ -1,4 +1,4 @@
-import {object, number, id as nonempty, positive} from "../diagram-schema.js";
+import {imprint, object, number, id as nonempty, positive} from "../diagram-schema.js";
 
 const nonnegative = {...number, minimum: 0};
 const dataSource = object({data: nonempty}, ["data"]);
@@ -60,6 +60,7 @@ const cellAddress = {type: "string", pattern: "^[A-Za-z]{1,5}[1-9][0-9]{0,6}$"};
 const layout = object(
   {
     type: {const: "table"},
+    imprint,
     name: nonempty,
     x: number,
     y: number,

@@ -356,6 +356,7 @@ export type GizmoShape =
   | import('../illustration/bitmap-handles').BitmapGripShape
   | import('../diagrams/news/handles').NewsGripShape
   | import('../diagrams/exam-dialogue-handles').DialogueGripShape
+  | import('../diagrams/spinner/handles').SpinnerGripShape
   | import('../diagrams/presenter/handles').PresenterGripShape
   | import('../diagrams/exam-paper-handles').PaperGripShape
   | import('../math/sections/section-handles').SectionGripShape

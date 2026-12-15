@@ -23,54 +23,71 @@
         {"cells": ["(나)", "163", "534"]},
         {"cells": ["(가)", "143", "302", "592"]},
         {"cells": [{"text": "서울", "fontSize": 20.1, "font": "AppleGothic", "dy": 1.75}, "57", "199", "359", "610"]}
-      ]
+      ],
+      "imprint": {"source": "2027-SEP-hangukji-Q13-T01", "part": "table1"}
     },
     {
-      "type": "text",
-      "name": "(단위：km)",
-      "encode": {
-        "update": {
-          "x": {"value": 734},
-          "y": {"value": 165.5},
-          "text": {"value": "(단위：km)"},
-          "fontSize": {"value": 18.2},
-          "align": {"value": "right"},
-          "baseline": {"value": "middle"},
-          "fill": {"value": "#111111"}
-        }
-      }
+      "type": "examCard",
+      "name": "단위",
+      "text": "(단위：km)",
+      "x": 688,
+      "y": 165.7,
+      "width": 96,
+      "fontSize": 17.8,
+      "align": "right",
+      "wrap": false,
+      "leading": 27,
+      "strokeWidth": 0,
+      "paddingX": 0,
+      "paddingY": 0,
+      "height": 24.2,
+      "fitLines": true,
+      "corner": 0,
+      "stroke": "#101010",
+      "fill": "transparent",
+      "imprint": {"source": "2027-SEP-hangukji-Q13-T01", "part": "examCard1"}
     },
     {
-      "type": "text",
-      "name": "* 도시 간 직선거리는 각 도시의 중심점을 기준으로 함.",
-      "encode": {
-        "update": {
-          "x": {"value": 26.3},
-          "y": {"value": 166},
-          "text": {"value": "* 도시 간 직선거리는 각 도시의 중심점을 기준으로 함."},
-          "fontSize": {"value": 17.1},
-          "align": {"value": "left"},
-          "baseline": {"value": "middle"},
-          "fill": {"value": "#111111"},
-          "font": {"value": "AppleGothic"}
-        }
-      }
+      "type": "examCard",
+      "name": "거리 기준",
+      "text": "* 도시 간 직선거리는 각 도시의 중심점을 기준으로 함.",
+      "x": 237,
+      "y": 164.05,
+      "width": 422,
+      "fontSize": 17.1,
+      "align": "left",
+      "wrap": false,
+      "leading": 27,
+      "strokeWidth": 0,
+      "paddingX": 0,
+      "paddingY": 0,
+      "height": 21.7,
+      "fitLines": true,
+      "corner": 0,
+      "stroke": "#101010",
+      "fill": "transparent",
+      "imprint": {"source": "2027-SEP-hangukji-Q13-T01", "part": "examCard2"}
     },
     {
-      "type": "text",
-      "name": "* * 나선은 나진과 선봉이 통합된 지역임.",
-      "encode": {
-        "update": {
-          "x": {"value": 10.9},
-          "y": {"value": 186.75},
-          "text": {"value": "* * 나선은 나진과 선봉이 통합된 지역임."},
-          "fontSize": {"value": 17.1},
-          "align": {"value": "left"},
-          "baseline": {"value": "middle"},
-          "fill": {"value": "#111111"},
-          "font": {"value": "AppleGothic"}
-        }
-      }
+      "type": "examCard",
+      "name": "나선의 행정 구역",
+      "text": "* * 나선은 나진과 선봉이 통합된 지역임.",
+      "x": 170,
+      "y": 186.25,
+      "width": 320,
+      "fontSize": 17.1,
+      "align": "left",
+      "wrap": false,
+      "leading": 27,
+      "strokeWidth": 0,
+      "paddingX": 0,
+      "paddingY": 0,
+      "height": 21.5,
+      "fitLines": true,
+      "corner": 0,
+      "stroke": "#101010",
+      "fill": "transparent",
+      "imprint": {"source": "2027-SEP-hangukji-Q13-T01", "part": "examCard3"}
     }
   ]
 }

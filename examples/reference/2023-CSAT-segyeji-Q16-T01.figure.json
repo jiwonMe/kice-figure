@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 285},
+  "description": "2023-CSAT-segyeji-Q16-T01 · 분류 항목·명단표 · 롤스크린 · 국제 축구 대회 조 편성과 국가별 지리적 특징",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "examPaper",
+      "binding": "board",
+      "boardStyle": "screen",
+      "name": "고리형 스크린",
+      "x": 8.12,
+      "y": 47.08,
+      "width": 608.8,
+      "height": 227.95,
+      "size": 4.974,
+      "strokeWidth": 0.85,
+      "stroke": "#0d0d0d",
+      "locked": true,
+      "screenPull": "loop",
+      "roller": 15.22
+    },
+    {
+      "type": "table",
+      "name": "국제 축구 대회 조 편성",
+      "x": 35.5,
+      "y": 77.53,
+      "fontSize": 19.7,
+      "width": 554.1,
+      "padding": 1.8,
+      "fit": true,
+      "strokeWidth": 0.82,
+      "rows": [
+        {"height": 34.57, "cells": ["C 조", "D 조", "E 조", "F 조"], "fill": "#e5e5e5", "fontSize": 20.9},
+        {
+          "height": 36.31,
+          "cells": [
+            {"text": "아르헨티나", "borders": {"bottom": {"style": "none"}}},
+            {"text": "프랑스", "borders": {"bottom": {"style": "none"}}},
+            {"text": "에스파냐", "borders": {"bottom": {"style": "none"}}},
+            {"text": "벨기에", "borders": {"bottom": {"style": "none"}}}
+          ],
+          "font": "AppleGothic"
+        },
+        {
+          "height": 32.6,
+          "cells": [
+            {"text": "사우디아라비아", "borders": {"bottom": {"style": "none"}}},
+            {"text": "덴마크", "borders": {"bottom": {"style": "none"}}},
+            {"text": "독일", "borders": {"bottom": {"style": "none"}}},
+            {"text": "캐나다", "borders": {"bottom": {"style": "none"}}}
+          ],
+          "font": "AppleGothic"
+        },
+        {
+          "height": 31.94,
+          "cells": [
+            {"text": "멕시코", "borders": {"bottom": {"style": "none"}}},
+            {"text": "튀니지", "borders": {"bottom": {"style": "none"}}},
+            {"text": "일본", "borders": {"bottom": {"style": "none"}}},
+            {"text": "모로코", "borders": {"bottom": {"style": "none"}}}
+          ],
+          "font": "AppleGothic"
+        },
+        {"height": 36.21, "cells": ["폴란드", "오스트레일리아", "코스타리카", "크로아티아"], "font": "AppleGothic"}
+      ],
+      "imprint": {"source": "2023-CSAT-segyeji-Q16-T01", "part": "table1"}
+    },
+    {"type": "examPresenter", "pose": "seminar", "name": "안경을 쓴 발표자", "x": 607, "y": 75, "height": 203},
+    {
+      "type": "examCard",
+      "name": "교사의 질문",
+      "text": "자료는 ○○○ 국제 축구 대회의 조 편성 일부를 나타낸 것입니다.\n이 국가들의 지리적 특징에 대해 발표해 볼까요?",
+      "x": 490.65,
+      "y": 39.315,
+      "width": 553.7,
+      "fontSize": 19.1,
+      "align": "left",
+      "wrap": false,
+      "leading": 25,
+      "strokeWidth": 1.02,
+      "paddingX": 10.8,
+      "paddingY": 0,
+      "height": 60.37,
+      "fitLines": true,
+      "corner": 11,
+      "stroke": "#101010",
+      "fill": "white",
+      "connector": "wedge",
+      "pointer": {"x": 183.35, "y": 49.585, "radius": 0},
+      "tailWidth": 9.1,
+      "attachment": {"side": "bottom", "at": 0.8091024},
+      "tailBend": -7.1,
+      "imprint": {"source": "2023-CSAT-segyeji-Q16-T01", "part": "examCard1"}
+    }
+  ]
+}

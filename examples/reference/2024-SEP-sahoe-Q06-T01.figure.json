@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 750, "height": 483},
+  "description": "2024-SEP-sahoe-Q06-T01 · 사례·조건·설명 대응표 · 체크무늬 교사 · 학생별로 배정한 문화의 속성과 사례",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "examPaper",
+      "binding": "board",
+      "boardStyle": "screen",
+      "name": "막대형 스크린",
+      "x": 7.9,
+      "y": 10.86,
+      "width": 596.8,
+      "height": 459.55,
+      "size": 6.13,
+      "strokeWidth": 0.91,
+      "stroke": "#0d0d0d",
+      "locked": true,
+      "screenPull": "bar",
+      "roller": 12.66
+    },
+    {
+      "type": "examCard",
+      "name": "학습 활동",
+      "text": "○ 학생별로 서로 다르게 한 가지씩 배정받은 각 문화의\n   속성이 부각되는 사례를 작성하세요.",
+      "x": 275,
+      "y": 64.9,
+      "width": 450,
+      "fontSize": 19.2,
+      "align": "left",
+      "wrap": false,
+      "leading": 27,
+      "strokeWidth": 0,
+      "paddingX": 0,
+      "paddingY": 0,
+      "height": 59,
+      "fitLines": true,
+      "corner": 0,
+      "stroke": "#101010",
+      "fill": "transparent",
+      "imprint": {"source": "2024-SEP-sahoe-Q06-T01", "part": "examCard1"}
+    },
+    {
+      "type": "table",
+      "name": "문화의 속성과 사례",
+      "x": 50.14,
+      "y": 106.16,
+      "fontSize": 19.25,
+      "columns": [{"width": 52.7}, {"width": 110.56}, {"width": 349.08}],
+      "padding": 2.5,
+      "fit": true,
+      "lineHeight": 27.7,
+      "font": "AppleGothic",
+      "strokeWidth": 0.87,
+      "rows": [
+        {"cells": ["학생", "문화의 속성", "해당 속성이 부각된 사례"], "height": 42.94},
+        {
+          "cells": ["갑", "㉠", {"text": "외국인 유학생이 한국의 젓가락 사용법을\n익혀 일상생활에서 사용하고 있다.", "align": "left", "padding": 9.3}],
+          "height": 67.4
+        },
+        {
+          "cells": [
+            "을",
+            "㉡",
+            {"text": "A 지역의 모든 사람들은 특정 기간에 신들이\n임무를 교대한다고 믿기 때문에 그 기간을\n신성하게 여기는 마음을 가지고 있다.", "align": "left", "padding": 9.3}
+          ],
+          "height": 96.4
+        },
+        {"cells": ["병", "변동성", "(가)"], "height": 42.95},
+        {"cells": ["정", "축적성", "(나)"], "height": 42},
+        {"cells": ["무", "전체성", "(다)"], "height": 42.68}
+      ],
+      "imprint": {"source": "2024-SEP-sahoe-Q06-T01", "part": "table1"}
+    },
+    {"type": "examPresenter", "pose": "discussion", "name": "화면 옆 설명", "x": 581, "y": 157, "height": 320},
+    {
+      "type": "examCard",
+      "name": "교사의 질문",
+      "text": "갑, 을, 정만 옳은 사례를 제시\n했고, 병은 ㉠, 무는 ㉡에\n해당하는 사례를 제시했어요.",
+      "x": 625.2,
+      "y": 86.75,
+      "width": 232.8,
+      "fontSize": 18.85,
+      "align": "left",
+      "wrap": false,
+      "leading": 27.5,
+      "strokeWidth": 1.14,
+      "paddingX": 9.55,
+      "paddingY": 0,
+      "height": 90.5,
+      "fitLines": true,
+      "corner": 10,
+      "stroke": "#101010",
+      "fill": "white",
+      "connector": "wedge",
+      "pointer": {"x": 69.8, "y": 65.65, "radius": 0},
+      "tailWidth": 11.7,
+      "attachment": {"side": "bottom", "at": 0.87156357},
+      "tailBend": 9,
+      "imprint": {"source": "2024-SEP-sahoe-Q06-T01", "part": "examCard2"}
+    }
+  ]
+}

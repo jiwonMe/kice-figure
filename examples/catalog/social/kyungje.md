@@ -2,7 +2,7 @@
 
 # 경제
 
-[과목 목록](../../README.md) · 181 / 254개 편집 가능
+[과목 목록](../../README.md) · 182 / 254개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -193,6 +193,7 @@
 | 수능 | 20번 T01 | 대상별 항목·지표 비교표 | 표 | [편집](https://kice-figure.vercel.app/?figure=2023-CSAT-kyungje-Q20-T01) · [백지](https://kice-figure.vercel.app/?recreate=2023-CSAT-kyungje-Q20-T01) | [JSON](../../reference/2023-CSAT-kyungje-Q20-T01.figure.json) · [원본](../../../reference/03_자료표/대상별%20항목·지표%20비교표/대표_경제_2023-CSAT-kyungje-Q20-T01.png) |
 | 9월 | 5번 T01 | 투입량·가격별 대응 수치표 | 표 | [편집](https://kice-figure.vercel.app/?figure=2023-SEP-kyungje-Q05-T01) · [백지](https://kice-figure.vercel.app/?recreate=2023-SEP-kyungje-Q05-T01) | [JSON](../../reference/2023-SEP-kyungje-Q05-T01.figure.json) · [원본](../../../reference/03_자료표/투입량·가격별%20대응%20수치표/대표_경제_2023-SEP-kyungje-Q05-T01.png) · [SVG](../../reference/2023-SEP-kyungje-Q05-T01.svg) |
 | 9월 | 7번 T01 | 대상별 항목·지표 비교표 | 표 | [편집](https://kice-figure.vercel.app/?figure=2023-SEP-kyungje-Q07-T01) · [백지](https://kice-figure.vercel.app/?recreate=2023-SEP-kyungje-Q07-T01) | [JSON](../../reference/2023-SEP-kyungje-Q07-T01.figure.json) · [원본](../../../reference/03_자료표/대상별%20항목·지표%20비교표/대표_경제_2023-SEP-kyungje-Q07-T01.png) · [SVG](../../reference/2023-SEP-kyungje-Q07-T01.svg) |
+| 9월 | 10번 F01 | 수입·지출 및 수취·지급 내역표 | 자료지 · 설명 카드 · 표 · 문구 회전판 · 인물 삽화 | [편집](https://kice-figure.vercel.app/?figure=2023-SEP-kyungje-Q10-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-SEP-kyungje-Q10-F01) | [JSON](../../reference/2023-SEP-kyungje-Q10-F01.figure.json) · [원본](../../../reference/03_자료표/수입·지출%20및%20수취·지급%20내역표/대표_경제_2023-SEP-kyungje-Q10-F01.png) |
 | 9월 | 11번 F01 | 시장 균형과 사회적 최적점 비교 | 좌표 그래프 | [편집](https://kice-figure.vercel.app/?figure=2023-SEP-kyungje-Q11-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-SEP-kyungje-Q11-F01) | [JSON](../../reference/2023-SEP-kyungje-Q11-F01.figure.json) · [원본](../../../reference/09_경제%20모형·제약%20곡선/시장%20균형과%20사회적%20최적점%20비교/대표_경제_2023-SEP-kyungje-Q11-F01.png) · [SVG](../../reference/2023-SEP-kyungje-Q11-F01.svg) |
 | 9월 | 12번 T01 | 시점·전후 비교표 | 표 | [편집](https://kice-figure.vercel.app/?figure=2023-SEP-kyungje-Q12-T01) · [백지](https://kice-figure.vercel.app/?recreate=2023-SEP-kyungje-Q12-T01) | [JSON](../../reference/2023-SEP-kyungje-Q12-T01.figure.json) · [원본](../../../reference/03_자료표/시점·전후%20비교표/대표_경제_2023-SEP-kyungje-Q12-T01.png) · [SVG](../../reference/2023-SEP-kyungje-Q12-T01.svg) |
 | 9월 | 14번 T01 | 대상별 항목·지표 비교표 | 표 | [편집](https://kice-figure.vercel.app/?figure=2023-SEP-kyungje-Q14-T01) · [백지](https://kice-figure.vercel.app/?recreate=2023-SEP-kyungje-Q14-T01) | [JSON](../../reference/2023-SEP-kyungje-Q14-T01.figure.json) · [원본](../../../reference/03_자료표/대상별%20항목·지표%20비교표/대표_경제_2023-SEP-kyungje-Q14-T01.png) · [SVG](../../reference/2023-SEP-kyungje-Q14-T01.svg) |

@@ -6,8 +6,11 @@ export const limit = (v: number, min: number, max: number) => Math.max(min, Math
 function boardFace(m: ExamPaperMark, size: number) {
   const {width: w, height: h, boardStyle: style = "frame", screenPull: pull = "bar"} = m;
   const roller = Math.min(m.roller ?? (13.5 * (m.fontSize ?? 20)) / 20, w * 0.13, h * 0.15);
-  const cap = style === "screen" ? Math.min(size * 2 + (pull === "ring" ? 0 : roller * 0.23), w * 0.16) : 0;
-  const foot = style === "screen" ? roller * (pull === "bar" ? 0.745 : pull === "loop" ? 0.59 : 2.95) : 0;
+  const cap =
+    style === "screen"
+      ? Math.min(size * 2 + (pull === "ring" ? 0 : roller * (pull === "loop" ? 0.165 : 0.23)), w * 0.16)
+      : 0;
+  const foot = style === "screen" ? roller * (pull === "bar" ? 0.781 : pull === "loop" ? 0.59 : 2.95) : 0;
   const inset =
     style === "monitor"
       ? size * 2.07
@@ -16,8 +19,13 @@ function boardFace(m: ExamPaperMark, size: number) {
         : style === "whiteboard"
           ? size * 2
           : Math.min(size * 1.28, w * 0.45, h * 0.45);
-  const top = style === "screen" ? roller + (pull === "loop" ? 0 : size) : style === "frame" ? inset : size;
-  const bottom = style === "screen" ? foot + (pull === "loop" ? size : 0) : style === "whiteboard" ? size * 3.57 : top;
+  const top = style === "screen" ? roller + (pull === "bar" ? size * 1.084 : 0) : style === "frame" ? inset : size;
+  const bottom =
+    style === "screen"
+      ? foot + size * (pull === "loop" ? 0.75 : pull === "ring" ? 1.038 : 1)
+      : style === "whiteboard"
+        ? size * 3.57
+        : top;
   return {inset, top, bottom, roller, cap, foot, style, pull};
 }
 export function paperLayout(m: ExamPaperMark) {

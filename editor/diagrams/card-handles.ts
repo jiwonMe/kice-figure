@@ -6,7 +6,7 @@ import type { Handle } from '../canvas/gizmo'
 
 export type CardGripShape = {
   kind: 'cardGrip'
-  part: 'pointer' | 'badge' | 'corner' | 'dock' | 'heading'
+  part: 'pointer' | 'badge' | 'corner' | 'dock' | 'heading' | 'bend'
   angle?: number
   radius: number
   tip: string
@@ -153,6 +153,32 @@ export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
   })
   const dock = point && cardDock(m, box, point)
   if (point && dock) {
+    if (dock.base > 0) {
+      // Offset the grip along the frame so the tip, the attachment and
+      // the bend can each be grabbed even on a very short printed tail.
+      const bend = m.tailBend ?? 0
+      const dir = dock.vertical ? Math.sign(point.y - dock.y || 1) : Math.sign(point.x - dock.x || 1)
+      const offset = bend * 0.5 + Math.max(23, box.fs * 1.5) * dir
+      out.push({
+        x: (point.x + dock.x) / 2 + (dock.vertical ? 0 : offset),
+        y: (point.y + dock.y) / 2 + (dock.vertical ? offset : 0),
+        cursor: dock.vertical ? 'ns-resize' : 'ew-resize',
+        label: '말풍선 꼬리 휘기',
+        focus: 'attachment',
+        visual: {
+          kind: 'cardGrip',
+          part: 'bend',
+          radius: 4,
+          angle: dock.vertical ? 90 : 0,
+          tip: '드래그해 꼬리 휘기 · Shift 5씩 · Alt 직선',
+          value: round(bend) + ' px',
+        },
+        drag: (dx, dy, shift, _fine, alt) => {
+          const v = Math.min(400, Math.max(-400, bend + 2 * (dock.vertical ? dy : dx)))
+          return [[[...base, 'tailBend'], alt ? undefined : shift ? Math.round(v / 5) * 5 : round(v)]]
+        },
+      })
+    }
     const { x, y, angle } = dockGrip(dock, point, box.fs * 0.78)
     out.push({
       x,

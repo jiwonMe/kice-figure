@@ -1,0 +1,90 @@
+.spinner-overview {
+  display: grid;
+  grid-template-columns: minmax(68px, 1fr) minmax(95px, 1.1fr);
+  gap: 6px;
+  align-items: center;
+  border-radius: 8px;
+  background: var(--secondary, #303033);
+  padding: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.spinner-overview > svg {
+  width: 100%;
+  max-height: 122px;
+}
+.spinner-segment {
+  cursor: pointer;
+}
+.spinner-segment path {
+  stroke: #2a2a2c;
+  stroke-width: 1.6;
+  fill: #535459;
+}
+.spinner-segment:hover path {
+  fill: #68696f;
+}
+.spinner-segment[data-active='true'] path {
+  fill: #1679c3;
+}
+.spinner-segment text {
+  fill: white;
+  pointer-events: none;
+  font-size: 11px;
+  font-weight: 550;
+}
+.spinner-overview > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: start;
+}
+.spinner-overview strong {
+  font-size: 13px;
+  font-weight: 550;
+}
+.spinner-overview span {
+  color: var(--sub);
+  font-size: 11px;
+}
+.spinner-overview button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  background: #234364;
+  color: #b6dcff;
+  padding: 5px 6px;
+  margin-top: 4px;
+}
+.spinner-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(34px, 1fr));
+  gap: 3px;
+  margin: 4px 0;
+}
+.spinner-choices button {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  height: 28px;
+  padding: 3px;
+  background: #37373b;
+  border-radius: 5px;
+}
+.spinner-choices svg {
+  margin: auto;
+}
+.spinner-choices button:hover,
+.spinner-overview button:hover {
+  background: #45454b;
+}
+.spinner-choices [aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px #3295ff;
+  background: #234364;
+  color: #c1e0ff;
+}
+.spinner-actions button {
+  padding: 6px 8px;
+}

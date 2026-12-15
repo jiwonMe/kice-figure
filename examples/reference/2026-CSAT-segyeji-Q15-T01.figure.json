@@ -8,24 +8,28 @@
     {
       "type": "table",
       "name": "도시 시청 간 최단 거리",
-      "x": 12.7,
+      "x": 12.65,
       "y": 8.1,
       "fontSize": 21.6,
       "fit": true,
       "padding": 2,
-      "width": 532.4,
+      "width": 532.53,
       "rowHeight": 47.43333333,
-      "strokeWidth": 0.92,
-      "pairs": {"side": "left", "gapX": 5, "gapY": 5, "labelFill": "#d9d9d9"},
+      "strokeWidth": 0.812,
+      "pairs": {"side": "left", "gapX": 5.07, "gapY": 5, "labelFill": "#d9d9d9"},
       "rows": [
-        {"cells": [{"text": "(가)", "dy": -0.5}]},
-        {"cells": [{"text": "559", "align": "right", "padding": 12.05, "dy": 1.35}, {"text": "(나)", "dy": -0.5}]},
+        {"cells": [{"text": "(가)", "dy": -0.5}], "height": 47.33503159},
+        {
+          "cells": [{"text": "559", "align": "right", "padding": 12.05, "dy": 1.35}, {"text": "(나)", "dy": -0.5}],
+          "height": 47.40738752
+        },
         {
           "cells": [
             {"text": "2,648", "align": "right", "padding": 12.05, "dy": 1.35},
             {"text": "2,210", "align": "right", "padding": 12.05, "dy": 1.35},
             {"text": "(다)", "dy": -0.5}
-          ]
+          ],
+          "height": 47.40629122
         },
         {
           "cells": [
@@ -33,7 +37,8 @@
             {"text": "2,809", "align": "right", "padding": 12.05, "dy": 1.35},
             {"text": "1,514", "align": "right", "padding": 12.05, "dy": 1.35},
             {"text": "(라)", "dy": -0.5}
-          ]
+          ],
+          "height": 47.67598151
         },
         {
           "cells": [
@@ -42,7 +47,8 @@
             {"text": "2,284", "align": "right", "padding": 12.05, "dy": 1.35},
             {"text": "1,147", "align": "right", "padding": 12.05, "dy": 1.35},
             {"text": "뉴욕", "fontSize": 20.1, "font": "AppleGothic", "dy": 1.75}
-          ]
+          ],
+          "height": 47.44795069
         },
         {
           "cells": [
@@ -52,40 +58,60 @@
             {"text": "1,369", "align": "right", "padding": 12.05, "dy": 1.35},
             {"text": "307", "align": "right", "padding": 12.05, "dy": 1.35},
             {"text": "보스턴", "fontSize": 20.1, "font": "AppleGothic", "dy": 1.75}
-          ]
+          ],
+          "height": 47.32735747
         }
+      ],
+      "imprint": {"source": "2026-CSAT-segyeji-Q15-T01", "part": "table1"},
+      "columns": [
+        {"width": 88.81799894},
+        {"width": 88.67310138},
+        {"width": 88.87889791},
+        {"width": 88.57125311},
+        {"width": 88.67100142}
       ]
     },
     {
-      "type": "text",
-      "name": "(단위： km)",
-      "encode": {
-        "update": {
-          "x": {"value": 541},
-          "y": {"value": 24},
-          "text": {"value": "(단위： km)"},
-          "fontSize": {"value": 19.25},
-          "align": {"value": "right"},
-          "baseline": {"value": "middle"},
-          "fill": {"value": "#111111"}
-        }
-      }
+      "type": "examCard",
+      "name": "단위",
+      "text": "(단위： km)",
+      "x": 488,
+      "y": 23.725,
+      "width": 112,
+      "fontSize": 19.35,
+      "align": "right",
+      "wrap": false,
+      "leading": 27,
+      "strokeWidth": 0,
+      "paddingX": 0,
+      "paddingY": 0,
+      "height": 26.15,
+      "fitLines": true,
+      "corner": 0,
+      "stroke": "#101010",
+      "fill": "transparent",
+      "imprint": {"source": "2026-CSAT-segyeji-Q15-T01", "part": "examCard1"}
     },
     {
-      "type": "text",
-      "name": "* 도시 간 거리는 두 도시 시청 간 최단 거리임.",
-      "encode": {
-        "update": {
-          "x": {"value": 11.6},
-          "y": {"value": 313.5},
-          "text": {"value": "* 도시 간 거리는 두 도시 시청 간 최단 거리임."},
-          "fontSize": {"value": 17.5},
-          "align": {"value": "left"},
-          "baseline": {"value": "middle"},
-          "fill": {"value": "#111111"},
-          "font": {"value": "AppleGothic"}
-        }
-      }
+      "type": "examCard",
+      "name": "거리 기준",
+      "text": "* 도시 간 거리는 두 도시 시청 간 최단 거리임.",
+      "x": 193.5,
+      "y": 312.85,
+      "width": 367,
+      "fontSize": 17.5,
+      "align": "left",
+      "wrap": false,
+      "leading": 27,
+      "strokeWidth": 0,
+      "paddingX": 0,
+      "paddingY": 0,
+      "height": 26.3,
+      "fitLines": true,
+      "corner": 0,
+      "stroke": "#101010",
+      "fill": "transparent",
+      "imprint": {"source": "2026-CSAT-segyeji-Q15-T01", "part": "examCard2"}
     }
   ]
 }

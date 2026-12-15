@@ -12,6 +12,7 @@ export const object = (properties: Record<string, unknown>, required: string[] =
   properties,
   ...(required.length ? {required} : {}),
 });
+export const imprint = object({source:id,part:id,disabled:flag},["source","part"]);
 export const position = {x: number, y: number};
 export const inkPattern = object(
   {kind: {enum: [...inkKinds]}, symbols:{type:"array",maxItems:symbolLimit,items:object({kind:{enum:[...stampKinds]},u:fraction,v:fraction,angle:number,scale:{...positive,maximum:8}},["kind","u","v"])}, pitch:positive,offset:number,angle: number, spacing: positive, size: positive, phase: number, color: id,seed:{type:"integer"},length:positive,opacity:fraction},

@@ -1,3 +1,5 @@
+import type {Imprint} from "../print/imprints/imprint.js";
+
 export interface TableStyle {
   fit?: boolean;
   fontSize?: number;
@@ -88,6 +90,7 @@ export type TableTear = {
 };
 
 interface TableLayout extends TableStyle {
+  imprint?: Imprint;
   type: "table";
   name?: string;
   x: number;

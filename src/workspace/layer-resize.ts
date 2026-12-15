@@ -20,11 +20,12 @@ const dashes = lengths("dash guideDash groundDash breakDash ropeDash gridDash ze
 const units: Record<string, [number, number | undefined, Set<string>]> = {
   newsClip: [18,1,lengths("paddingX paddingY bandPadding bodyGap blankWidth waveDepth waveLength headlineSize headlineLeading mastheadSize ruleWidth")],
   examDialogue: [18,1,lengths("turnGap indent firstIndent paddingX paddingY blankWidth blankGap")],
+  examSpinner: [18,undefined,lengths("rim shadow titleSize")],
   examPresenter: [18,undefined,lengths("")],
   examPaper: [20,1,lengths("pitch margin offset size ringInset roller")],
   sectionSolid: [22, 1.4, lengths("xScale yScale zScale")],
   probabilityKit: [18, 1.15, lengths("size gapX gapY skew depthX depthY offsetX offsetY labelX labelY labelSize indexSize arrowLength arrowGap captionGap tokenStroke shadow")],
-  examCard: [18, 1, lengths("paddingX paddingRight paddingY badgeRadius badgeX badgeY blankWidth tailWidth titleSize titleGap leaderHalo")],
+  examCard: [18, 1, lengths("paddingX paddingRight paddingY badgeRadius badgeX badgeY blankWidth tailWidth tailBend titleSize titleGap leaderHalo")],
   symbolLegend: [21, undefined, lengths("size spacing tieSpacing indent separatorAt paddingX paddingY")],
   bitmapPlate: [18, 1.2, lengths("size offset halo")],
   drawingGuide: [18, 1.1, lengths(guides)],
@@ -150,7 +151,7 @@ function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
     m.fontSize ??= m.width / 50;
     m.strokeWidth ??= m.width / 600;
   }
-  if(m.type !== "probabilityKit" && m.type !== "gridMap" && m.type !== "examPresenter")m.fontSize ??= font;
+  if(m.type !== "probabilityKit" && m.type !== "gridMap" && m.type !== "examPresenter" && m.type !== "examSpinner")m.fontSize ??= font;
   if (pen != null) m.strokeWidth ??= pen;
   if (m.type === "fraction") m.padding ??= 1;
   if (m.type === "symbolLegend" && m.strokeWidth == null)

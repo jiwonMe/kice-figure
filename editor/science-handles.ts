@@ -39,6 +39,8 @@ import {bubblePart,removeBubblePart} from '../src/charts/bubble-edit'
 import {bitmapHandles} from './illustration/bitmap-handles'
 import {noteIndex,removePlatePart} from '../src/illustration/bitmap-edit'
 import type {BitmapPlateMark} from '../src/illustration/bitmap-types'
+import {spinnerHandles} from './diagrams/spinner/handles'
+import type {ExamSpinnerMark} from '../src/diagrams/spinner/types'
 import {presenterHandles} from './diagrams/presenter/handles'
 import type {ExamPresenterMark} from '../src/diagrams/presenter/types'
 import {examPaperHandles} from './diagrams/exam-paper-handles'
@@ -217,6 +219,7 @@ export function hasSciencePart(mark: RecordNode, id: string) {
     case 'manometer': return !!manometerPart(mark as ManometerMark,id)
     case 'fieldLines': return !!fluxPart(mark as FieldLinesMark,id)
     case 'inductionLoop': return !!inductionPart(mark as InductionLoopMark,id)
+    case 'examSpinner': return /^slice:\d+$/.test(id) && !!mark.slices[Number(id.slice(6))]
     case 'probabilityKit': return !!mark.items[itemIndex(id)]
     case 'examCard': return id==='body'||(id==='badge'||id==='pointer')&&!!mark[id]
     case 'symbolLegend': return !!keyPart(mark as SymbolLegendMark,id)
@@ -297,6 +300,11 @@ export function removeSciencePart(mark: RecordNode, id: string): FigureMark | un
     case 'manometer': return removeManometerPart(mark as ManometerMark,id)
     case 'fieldLines': return removeFluxPart(mark as FieldLinesMark,id)
     case 'inductionLoop': return removeInductionPart(mark as InductionLoopMark,id)
+    case 'examSpinner': {
+      const m=mark as ExamSpinnerMark
+      if(!hasSciencePart(mark,id)||m.slices.length<=2)return
+      return {...m,slices:m.slices.filter((_,i)=>i!==Number(id.slice(6)))}
+    }
     case 'probabilityKit': return deleteItem(mark as Kit,itemIndex(id))
     case 'examCard': {
       if(id==='badge'||id==='pointer'){
@@ -512,6 +520,7 @@ export function scienceHandles(mark:RecordNode, base:Path, z=1, focused?:string[
     mark.type==='terrainProfile'?profileHandles(mark as TerrainProfileMark,base,z):
     mark.type==='seismicMap'||mark.type==='seismicSection'?seismicHandles(mark as SeismicPlate,base,z):
     mark.type==='particleScene'?particleHandles(mark as ParticleSceneMark,base,z):
+    mark.type==='examSpinner'?spinnerHandles(mark as ExamSpinnerMark,base,z,focused):
     mark.type==='gridMap'?gridHandles(mark as GridMapMark,base,z,focused):
     mark.type==='isolineMap'?isolineHandles(mark as IsolineMapMark,base,z,focused):objectHandles(mark,base)
   if(!scienceKind(mark.type)||!mark.annotations?.length)return parts

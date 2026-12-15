@@ -1,5 +1,6 @@
 import type {DiagramPoint} from "../graphics/diagram-types.js";
 import {DiagramPainter} from "../graphics/diagram.js";
+import {cardStyle, imprintStroke, originalRun} from "../print/imprints/imprint.js";
 import {bindText} from "../print/text-source.js";
 import type {CardStyle, ExamCardMark} from "./card-types.js";
 import {cardDock, cardSides, elbowLeader} from "./card-dock.js";
@@ -27,7 +28,10 @@ function cardPointer(
   if (length <= radius) return;
   const finish = {x: dx + ((dock.x - dx) * radius) / length, y: dy + ((dock.y - dy) * radius) / length};
   if (dock.base > 0) {
-    return {tail: {...finish, at: dock.tailAt, width: dock.base, bend: 0}, side: cardSides.indexOf(dock.side)};
+    return {
+      tail: {...finish, at: dock.tailAt, width: dock.base, bend: c.tailBend ?? 0},
+      side: cardSides.indexOf(dock.side),
+    };
   }
   const sw = pointer.strokeWidth ?? 1.1;
   if (dock.elbow) {
@@ -130,11 +134,19 @@ export function paintCard(
   if (dividerY != null)
     p.line(x - width / 2 + px, y + dividerY, x + width / 2 - right, y + dividerY, Math.max(0.035 * fs, sw), ink);
   const start = p.marks.length;
-  if (title) paintCardLine(p, title, x + title.x, y + title.y, title.size, sw, ink, label.color, c.font);
-  for (const row of rows) {
-    paintCardLine(p, row, x + row.x, y + row.y, fs, sw, ink, label.color, c.font);
+  const card = "type" in c && c.type === "examCard" ? (c as ExamCardMark) : undefined;
+  const d = card?.imprint && originalRun(card.imprint, "text", label.text, cardStyle(card));
+  if (d)
+    p.path(d, imprintStroke, label.color ?? "#050505", label.color ?? "#050505", undefined, undefined, undefined, {
+      strokeJoin: "round",
+    });
+  else {
+    if (title) paintCardLine(p, title, x + title.x, y + title.y, title.size, sw, ink, label.color, c.font);
+    for (const row of rows) {
+      paintCardLine(p, row, x + row.x, y + row.y, fs, sw, ink, label.color, c.font);
+    }
   }
-  bindText(p.marks, start, label.owner, label.key, "block");
+  bindText(p.marks, start, label.owner, label.key, "block", d ? label.text : undefined);
   if (badge && c.badge) {
     p.circle(x + badge.x, y + badge.y, badge.r, 0, c.badgeFill ?? "#111111");
     const size = badge.r * (c.badge.length > 2 ? 1 : 1.51);

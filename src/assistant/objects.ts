@@ -135,6 +135,9 @@ export function objectTurn(ctx: Context): Action | undefined {
       : scope;
   const selected = target(doc, preferred);
   const blank = isEmpty(doc) && !scope.selected?.length;
+  // Preserve the numbered dial shortcut. A classroom wheel or a labelled
+  // sector is a native editable mark and may share the page with a table.
+  if (!selected && wheel.test(q) && /examspinner|문구|문장|조건|지시|소득|지출|교사|선생님|칠판|수업|이자|배당금|보험료|받으세요|납부|수취|지급/.test(q)) return;
   if (!selected && !blank) return;
   if (!selected && /기출(?:을|의)?(?:수정|복원|찾)|그대로재현|지도|세력도|환핀대전/.test(q)) return;
   const references =

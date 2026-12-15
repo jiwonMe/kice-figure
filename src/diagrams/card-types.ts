@@ -1,3 +1,4 @@
+import type {Imprint} from "../print/imprints/imprint.js";
 import type {CardAnchor} from "./card-dock.js";
 import type {DiagramPoint, DiagramAnnotation} from "../graphics/diagram-types.js";
 
@@ -30,6 +31,8 @@ export interface CardStyle {
   /** The leader is attached to the card and follows its size. */
   connector?: "line" | "dashed" | "elbow" | "wedge";
   tailWidth?: number;
+  /** Signed displacement of both quadratic handles along the attached side. */
+  tailBend?: number;
   attachment?: CardAnchor;
   /** A separate, editable numbered disc near the upper left corner. */
   badge?: string;
@@ -43,6 +46,7 @@ export interface CardStyle {
 }
 export interface ExamCardMark extends CardStyle, DiagramPoint {
   type: "examCard";
+  imprint?: Imprint;
   name?: string;
   text: string;
   fontSize?: number;
