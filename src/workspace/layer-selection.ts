@@ -247,6 +247,12 @@ export function editLayers(
 }
 
 export type SharedStyle = "fontSize" | "strokeWidth" | "fill" | "stroke";
+export function sharedOffset(range: readonly [number, number], delta: number, min: number, max: number) {
+  // Clamp one offset for all values. Out-of-bounds imported values can be
+  // nudged back into range without moving the rest on pointer-down.
+  return Math.max(Math.min(0, min - range[0]), Math.min(Math.max(0, max - range[1]), delta));
+}
+
 export function sharedStyle(doc: FigureSpec, ids: string[], field: SharedStyle) {
   const properties = ids.map((id) => {
     const m = node(doc, id),
@@ -279,7 +285,7 @@ export function sharedStyle(doc: FigureSpec, ids: string[], field: SharedStyle) 
     // preserving differences and the exact originals on cancellation.
     shift(delta: number, min: number, max: number): Change[] {
       if (!range || !Number.isFinite(delta)) return [];
-      const offset = Math.max(Math.min(0, min - range[0]), Math.min(Math.max(0, max - range[1]), delta));
+      const offset = sharedOffset(range, delta, min, max);
       return properties.map((p) => [p!.path, offset ? Number((p!.value + offset).toFixed(10)) : p!.value]);
     },
     value: first as string | number,

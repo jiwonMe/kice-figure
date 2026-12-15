@@ -16,7 +16,7 @@ const groups = '[data-property-section],details'
 const titleOf = (node: HTMLElement) =>
   node.dataset.propertySection ?? node.querySelector(':scope > summary')?.textContent?.trim()
 const actions = [
-  '.science-row > button',
+  '.science-row:not(.chemical-slots) > button',
   '.format-group > button',
   '.fields > button[data-slot=button]',
   '.grid-map-actions > button',

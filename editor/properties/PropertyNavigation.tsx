@@ -284,7 +284,7 @@ export function PropertyPanel({ className = '', children }: { className?: string
       const initial = section
         ? (directTrigger(element) ??
           element.querySelector<HTMLElement>(':scope > summary,:scope > button,header button'))
-        : element.matches('button')
+        : element.matches('button,textarea,input')
           ? element
           : (element.querySelector<HTMLElement>(
               'input:enabled,textarea:enabled,button[data-active=true]:enabled,button[aria-pressed=true]:enabled,button[role=combobox]:enabled',

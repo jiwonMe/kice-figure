@@ -2,20 +2,17 @@ import { useState } from 'react'
 import { Toggle } from '../properties/DialFields'
 import {
   ArrowLeftRight,
-  RotateCcw,
-  RotateCw,
-  FlipHorizontal2,
-  Plus,
-  Minus,
+  Grid2X2,
+  CircleDashed,
+  Move,
   ArrowDown01,
   AlignHorizontalSpaceAround,
   Scaling,
-  Trash2,
 } from 'lucide-react'
 import { controls, Pick, type ScienceProps } from '../properties/ScienceFields'
 import { Section, Numeric } from '../properties/PropertyControls'
 import { kitLayout } from '../../src/probability/layout'
-import { chairGeometry } from '../../src/probability/chair-geometry'
+import { KitItemControls } from './KitItemControls'
 import {
   itemId,
   itemIndex,
@@ -26,11 +23,10 @@ import {
   deleteItem,
   resizeTokens,
 } from '../../src/probability/edit'
-import { applyKitAction, colorItems, kitText, pasteKit } from '../../src/probability/operations'
+import { applyKitAction, kitText, pasteKit } from '../../src/probability/operations'
 import { kitNames, indexLabels } from '../../src/probability/presets'
-import { shades } from '../../src/probability/tokens'
 import type { Kit } from '../../src/probability/types'
-import { axisNames, shadeNames, layouts, borders, vessels } from './options'
+import { axisNames, layouts, borders, vessels } from './options'
 import './kit.css'
 
 function Matrix({ m, change }: { m: Kit; change: (m: Kit) => void }) {
@@ -48,9 +44,11 @@ function Matrix({ m, change }: { m: Kit; change: (m: Kit) => void }) {
     }
   }
   return (
-    <Section name="번호와 내용">
+    <Section name="번호와 내용" keepMounted summary={m.items.length + '개'}>
       <textarea
         className="kit-data"
+        data-property-kind="text"
+        data-property-name="카드·공 데이터"
         aria-label="카드·공 데이터"
         value={draft ?? original}
         rows={Math.min(8, Math.max(2, kitLayout(m).rows))}
@@ -131,99 +129,43 @@ export function KitControls(props: ScienceProps<Kit>) {
       name={name}
       value={value}
       bounds={[lo, hi, 1]}
+      dial="stepper"
       change={(v, id) =>
         update([[base, fn(Math.max(lo, Math.min(hi, Math.round(v))))]], id ?? base.join('.') + name)
       }
     />
   )
   const itemControls = q && (
-    <Section name={name + ' ' + (i + 1) + ' · 선택'}>
-      <div className="science-row">
-        {m.kind === 'chair' && (
-          <button onClick={() => change(applyKitAction(m, [i], 'turn'))} data-ui-hint="" aria-description="의자 180° 돌리기">
-            <RotateCw />
-            180° 회전
-          </button>
-        )}
-        {(card || coin) && (
-          <button onClick={() => change(applyKitAction(m, [i], 'flip'))} aria-pressed={!!q.back}>
-            <FlipHorizontal2 />
-            {q.back ? '앞면으로' : '뒷면으로'}
-          </button>
-        )}
-        <button onClick={() => change(applyKitAction(m, [i], 'reset'))} data-ui-hint="" aria-description="크기와 위치 초기화">
-          <RotateCcw />
-          초기화
-        </button>
-        <button className="remove" onClick={() => selectPart('', deleteItem(m, i))} aria-label="항목 삭제">
-          <Trash2 />
-        </button>
-      </div>
-      {!dice && text(['items', i, 'text'], '내용')}
-      {m.kind === 'chair' && q.text && chairGeometry(m, l, l.cells[i]).rear && (
-        <p className="kit-back-note">등받이 뒤쪽입니다. 의자를 돌리면 번호가 보입니다.</p>
-      )}
-      {text(['items', i, 'caption'], '아래 설명')}
-      {!dice && !coin && (
-        <div className="science-row">
-          {Object.entries(shadeNames).map(([key, title]) => (
-            <button
-              className="kit-color"
-              key={key}
-              data-ui-hint=""
-              aria-label={title}
-              aria-pressed={q.shade === key}
-              onClick={() => change(colorItems(m, [i], key as keyof typeof shades))}
-            >
-              <i className="kit-spot" style={{ background: shades[key as keyof typeof shades] }} />
-            </button>
-          ))}
-          <button onClick={() => change(colorItems(m, [i]))} aria-pressed={!q.shade}>
-            자동
-          </button>
-        </div>
-      )}
-      {num(['items', i, 'size'], '선택 크기', m.size, 1, 999)}
-      {!dice &&
-        num(
-          ['items', i, 'fontSize'],
-          '선택 글자',
-          coin ? (q.back ? 0.44 : 0.145) * l.cells[i].width : l.fs,
-          1,
-          440,
-        )}
-      {!dice && !coin && num(['items', i, 'angle'], '회전', 0, -360, 360, 1)}
-      {num(['items', i, 'dx'], '가로 이동')}
-      {num(['items', i, 'dy'], '세로 이동')}
-    </Section>
+    <KitItemControls
+      mark={m}
+      base={base}
+      update={update}
+      items={[i]}
+      remove={() => selectPart('', deleteItem(m, i))}
+    />
   )
+  const placement = m.layout ?? 'grid'
+  const arrangement = n + '개 · ' + (grid && n ? rows + '행 ' + cols + '열' : layouts[placement])
   const header = (
-    <Section name={name + ' 배치'}>
-      <div className="science-row">
-        <button
-          aria-label="한 개 줄이기"
-          disabled={n <= (vessel ? 0 : 1)}
-          onClick={() => change(setCount(m, n - 1))}
-        >
-          <Minus />
-        </button>
-        <span className="science-detail">{n}개</span>
-        <button aria-label="한 개 추가" disabled={n >= 100} onClick={() => change(setCount(m, n + 1))}>
-          <Plus />
-        </button>
-        <button onClick={() => change(applyKitAction(m, [], vessel ? 'fit' : 'straighten'))}>
-          {vessel ? <Scaling /> : <AlignHorizontalSpaceAround />}
-          {vessel ? '안에 맞춤' : '간격 정돈'}
-        </button>
-      </div>
-      <div className="kit-segments">
-        {Object.entries(layouts).map(([key, title]) => (
+    <Section name="배치와 간격" summary={arrangement}>
+      <div className="kit-segments" role="group" aria-label="배치 방식" data-property-actions="">
+        {(
+          [
+            ['grid', Grid2X2],
+            ['ring', CircleDashed],
+            ['loose', Move],
+          ] as const
+        ).map(([key, Icon]) => (
           <button
             key={key}
-            aria-pressed={(m.layout ?? 'grid') === key}
-            onClick={() => change(arrange(m, key as NonNullable<Kit['layout']>))}
+            aria-pressed={placement === key}
+            data-ui-hint={layouts[key] + ' 배치'}
+            onClick={() => {
+              if (key !== placement) change(arrange(m, key))
+            }}
           >
-            {title}
+            <Icon />
+            {layouts[key]}
           </button>
         ))}
       </div>
@@ -242,9 +184,26 @@ export function KitControls(props: ScienceProps<Kit>) {
         <>
           {num(['radius'], '반지름', l.radius, 0.1, 3000)}
           {num(['start'], '시작 각도', -90, -360, 360, 1)}
-          {num(['squash'], '세로 비율', 1, 0.05, 4, 0.01)}
+          {num(['squash'], '원형 세로 비율', 1, 0.05, 4, 0.01)}
         </>
       )}
+      <div className="science-row kit-rearrange">
+        <button
+          disabled={!n}
+          onClick={() => change(applyKitAction(m, [], vessel ? 'fit' : 'straighten'))}
+          data-ui-hint={
+            vessel ? '내용이 용기 안에 들어오도록 배치합니다' : '항목별 이동을 되돌리고 간격을 정돈합니다'
+          }
+        >
+          {vessel ? <Scaling /> : <AlignHorizontalSpaceAround />}
+          {vessel ? '안에 맞춤' : '간격 정돈'}
+        </button>
+        <span className="science-detail">{arrangement}</span>
+      </div>
+    </Section>
+  )
+  const appearance = (
+    <Section name={name + ' 모양'} summary={'크기 ' + Number(m.size.toFixed(2))}>
       <Numeric
         name={name + ' 크기'}
         value={m.size}
@@ -258,13 +217,14 @@ export function KitControls(props: ScienceProps<Kit>) {
           {num(['corner'], '둥글기', m.size * (m.kind === 'tile' ? 0.012 : 0.05), 0, m.size / 2)}
           {num(['aspect'], '세로 비율', l.aspect, 0.1, 6, 0.01)}
           {num(['shadow'], '그림자', 0, 0, 100)}
-          {text(['frameFill'], '안쪽 테두리색', '#d2d2d2')}
+          {(m.border ?? (m.kind === 'card' ? 'frame' : 'plain')) === 'frame' &&
+            text(['frameFill'], '안쪽 테두리색', '#d2d2d2')}
         </>
       )}
       {coin && text(['year'], '발행 연도', '2025')}
       {dice &&
         (['윗면', '왼쪽 면', '오른쪽 면'] as const).map((face, j) => (
-          <div key={face} className="kit-pips">
+          <div key={face} className="kit-pips" data-property-actions="">
             <span>{face}</span>
             {Array.from({ length: 6 }, (_, k) => (
               <button
@@ -292,7 +252,11 @@ export function KitControls(props: ScienceProps<Kit>) {
     </Section>
   )
   const indexes = grid && (
-    <Section name="행·열 이름과 화살표" open={dataTab || !!m.rowLabels || !!m.columnLabels}>
+    <Section
+      name="행·열 이름과 화살표"
+      open={dataTab}
+      summary={[m.rowLabels && '행', m.columnLabels && '열'].filter(Boolean).join(' · ') || '없음'}
+    >
       {(['rowLabels', 'columnLabels'] as const).map((axis) => (
         <div key={axis}>
           <Toggle
@@ -318,15 +282,15 @@ export function KitControls(props: ScienceProps<Kit>) {
   )
   const contents = (
     <>
-      {' '}
-      {!dice && <Matrix m={m} change={change} />} {indexes}
+      {!dice && <Matrix m={m} change={change} />}
+      {indexes}
     </>
   )
   if (dataTab)
     return (
       <>
         {itemControls}
-        {dice && header}
+        {dice && appearance}
         {contents}
       </>
     )
@@ -334,7 +298,8 @@ export function KitControls(props: ScienceProps<Kit>) {
     <>
       {itemControls}
       {header}
-      <Section name="용기와 위치" open={c !== 'none'}>
+      {appearance}
+      <Section name="용기와 위치" open={c !== 'none'} summary={vessels[c]}>
         <Pick
           label="용기"
           value={c}
@@ -372,16 +337,17 @@ export function KitControls(props: ScienceProps<Kit>) {
         )}
       </Section>
       {contents}
-      <Section name="개별 선택">
-        <div className="science-row chemical-slots">
+      <Section name="개별 선택" summary={n + '개'}>
+        <div className="science-row chemical-slots kit-slots">
           {m.items.map((a, j) => (
             <button
               key={j}
-              data-ui-hint="" aria-description={name + ' ' + (j + 1)}
+              aria-label={name + ' ' + (j + 1) + ' 선택'}
+              data-ui-hint={name + ' ' + (j + 1) + (a.text ? ' · ' + a.text : '')}
               onClick={() => selectPart(itemId(j))}
               aria-pressed={i === j}
             >
-              {a.text || j + 1}
+              <span>{a.text || j + 1}</span>
             </button>
           ))}
         </div>

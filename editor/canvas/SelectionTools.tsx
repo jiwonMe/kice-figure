@@ -16,6 +16,7 @@ import { SeismicMenu } from '../earth/seismic/SeismicMenu'
 import { IsolineMenu } from '../earth/isoline/IsolineMenu'
 import { GridMenu, GridBatch } from '../maps/grid/GridPalette'
 import { KitMenu } from '../probability/KitMenu'
+import { KitItemControls } from '../probability/KitItemControls'
 import { PathMenu } from '../drawing/PathTools'
 import { printPage } from '../../src/workspace/artboard'
 import type { FitPage } from './Artboard'
@@ -447,6 +448,9 @@ export function MultiInspector({
       </div>
       <div className="scroll">
         {t.sizing && <SelectionSize plan={t.sizing} update={update} />}
+        {t.kit && t.cells.length > 1 && t.cells.length === parts.length && (
+          <KitItemControls mark={t.kit} base={markPath(ids[0])} items={t.cells} update={update} />
+        )}
         {t.pinIds && <PinBatch tools={t} update={update} />}
         {t.zone && <ZoneBatch tools={t} update={update} />}
         {gridCells ? (

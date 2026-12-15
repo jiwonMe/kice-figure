@@ -51,6 +51,7 @@ export function offersDataTab(doc: Document, id: string) {
 
 function layerTitle(m: RecordNode, id: string) {
   if (!id) return '아트보드'
+  if (m.type === 'probabilityKit' && m.name) return m.name
   if (isLinked(m)) return m.name || m.parameters.spec.title
   if (m.type === 'bubbleChart' && m.dotRadius) return '산점도'
   if (m.type === 'signalPlot') return signalName(m as SignalPlotMark)

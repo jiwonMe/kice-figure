@@ -75,3 +75,45 @@
 .kit-data:focus {
   outline: 1.5px solid #0d99ff;
 }
+.kit-segments button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  color: var(--dial-text-label);
+  white-space: nowrap;
+}
+.kit-segments button svg {
+  width: 14px;
+  height: 14px;
+}
+.kit-rearrange {
+  justify-content: space-between;
+  align-items: center;
+}
+.kit-rearrange .science-detail {
+  padding-inline: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.kit-shades {
+  justify-content: space-between;
+  gap: 3px;
+}
+.kit-shades .kit-color {
+  flex: 1;
+  min-width: 25px;
+}
+.right.dialkit-root .kit-pair > button {
+  flex: 1;
+  justify-content: center;
+  white-space: nowrap;
+}
+.kit-slots button {
+  max-width: 100%;
+}
+.kit-slots button span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
