@@ -1518,7 +1518,7 @@ export default {
     await button(page, "도판 AI 닫기");
     assert.equal((await json()).marks[0].type, "trajectory");
   },
-  async aiSettings({page, wait}) {
+  async aiSettings({page, wait, shot}) {
     const log = await service(page, () => done);
     await start(page);
     await configure(page, {reviews: 0, examples: 0, output: "json"});
@@ -1552,7 +1552,35 @@ export default {
     assert.equal(await field(page, "응답 형식").getAttribute("data-value"), "json");
     assert.equal(await field(page, "API 키").inputValue(), "");
     assert.equal(await field(page, "Base URL").inputValue(), target);
+    let loaded;
+    const pending = new Promise((resolve) => { loaded = resolve; });
+    await page.route("https://vision.test/**/models", async (route) => {
+      if (route.request().method() === "GET") await pending;
+      await route.fallback();
+    });
     await button(page, "목록 불러오기");
+    const model = field(page, "모델 이름");
+    const menu = page.locator("[data-select-popup]");
+    assert.equal(await page.locator("datalist,select").count(), 0);
+    await model.fill("sion-2");
+    loaded();
+    await menu.getByRole("option").waitFor();
+    await wait(180);
+    assert.equal(await menu.getByRole("option").count(), 1);
+    await shot("model-filter");
+    await model.press("ArrowDown");
+    await model.press("Enter");
+    await menu.waitFor({state: "hidden"});
+    assert.equal(await model.inputValue(), "vision-2");
+    await model.fill("vision-other");
+    await menu.locator(".choice-empty").waitFor();
+    await model.press("Escape");
+    await menu.waitFor({state: "hidden"});
+    assert.equal(await model.inputValue(), "vision-2");
+    await model.fill("private-model");
+    await model.press("Enter");
+    await menu.waitFor({state: "hidden"});
+    assert.equal(await model.inputValue(), "private-model");
     await selectChoice(field(page, "사용 가능한 모델"), "vision-2");
     await field(page, "Base URL").fill("http://vision.test/api");
     await button(page, "연결 설정 저장");

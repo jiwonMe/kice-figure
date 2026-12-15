@@ -113,6 +113,8 @@ export default {
     await query.fill("로컬");
     await query.press("Enter");
     await popup(page).waitFor({state: "hidden"});
+    // The selected renderer is applied after the typesetting pass completes.
+    await studio.locator('[aria-label="수식 조판"][data-value="mathjax"]').waitFor();
     assert.equal(await renderer.getAttribute("data-value"), "mathjax");
     assert(await studio.isVisible());
   },

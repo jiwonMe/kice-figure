@@ -87,7 +87,16 @@ export default {
     await button(page, "서버 모델 목록 확인").click();
     await dialog.getByText("선택한 모델을 목록에서 확인했습니다.").waitFor();
     await button(page, "Nano Banana").click();
-    assert.equal(await field("이미지 모델 ID").inputValue(), banana);
+    const modelId = field("이미지 모델 ID");
+    assert.equal(await modelId.inputValue(), banana);
+    await modelId.fill("custom/model-id");
+    const menu = page.locator("[data-select-popup]");
+    await menu.locator(".choice-empty").waitFor();
+    await modelId.press("Tab");
+    await menu.waitFor({state:"hidden"});
+    assert.equal(await modelId.inputValue(), "custom/model-id");
+    await selectChoice(field("서버의 모델"), banana);
+    assert.equal(await modelId.inputValue(), banana);
     assert.match((await readChoices(field("이미지 요청 방식"))).find((o) => o.selected).label, /Chat Completions/);
     await button(page, "GPT Image").click();
     assert.equal(await field("이미지 모델 ID").inputValue(), gpt);

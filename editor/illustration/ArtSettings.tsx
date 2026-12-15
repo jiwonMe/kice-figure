@@ -1,3 +1,4 @@
+import { SearchInput } from '@/components/ui/search-input'
 import { CheckBox } from '@/components/ui/check'
 import { SearchSelect } from '@/components/ui/search-select'
 import { guessWire, matchChoice, imageFamily, type ImageChoice } from '../../src/illustration/model-catalog'
@@ -100,12 +101,14 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
   }
   return (
     <form
+      noValidate
       className="art-settings art-stack"
       onSubmit={(e) => {
         e.preventDefault()
         void task(async () => {
           if (shared && p.base !== c.ai.base) throw Error('도판 AI 주소가 변경됐습니다. 연결을 다시 선택하세요.')
           if (!shared) imageBase(p.base)
+          if (!p.model.trim()) throw Error('이미지 모델 ID를 입력하거나 목록에서 선택하세요.')
           await c.save(p, same && !key ? undefined : key, remember)
           close()
         })
@@ -143,7 +146,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
               <input
                 type="url"
                 aria-label="이미지 Base URL"
-                required
+                aria-required
                 spellCheck={false}
                 value={p.base}
                 onChange={(e) => change({ base: e.target.value })}
@@ -166,8 +169,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
             </label>
             {!same || key ? (
               <label className="art-switch">
-                <CheckBox checked={remember} onCheckedChange={saveKey} />이
-                브라우저에 키 저장
+                <CheckBox checked={remember} onCheckedChange={saveKey} />이 브라우저에 키 저장
               </label>
             ) : (
               <small>{c.current.access?.remember ? '이 브라우저에 저장된 키 사용' : '이번 창에서만 사용'}</small>
@@ -209,47 +211,23 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
         </div>
         <label>
           이미지 모델 ID
-          <input
-            required
-            spellCheck={false}
-            list="art-known-models"
-            autoComplete="off"
+          <SearchInput
+            name="이미지 모델 ID"
+            listLabel={models?.length ? '서버의 모델' : '이미지 모델 예시'}
             value={p.model}
-            onChange={(e) => change({ model: e.target.value })}
+            onValueChange={(model) => change({ model })}
+            suggestions={choices}
+            placeholder="이미지 모델 ID 직접 입력"
           />
         </label>
-        <datalist id="art-known-models">
-          {choices.map((k) => (
-            <option key={k} value={k} />
-          ))}
-        </datalist>
         <button type="button" className="art-subtle" onClick={() => void task(listModels)}>
           <RefreshCw />
           서버 모델 목록 확인
         </button>
         {!!models?.length && (
-          <>
-            <label>
-              서버의 모델 {models.length}개
-              <SearchSelect
-                aria-label="서버의 모델"
-                value={match ? p.model : ''}
-                onValueChange={(next) => change({ model: next })}
-              >
-                <option value="" disabled>
-                  모델 선택
-                </option>
-                {models.map(({ id: k }) => (
-                  <option key={k} value={k}>
-                    {k}
-                  </option>
-                ))}
-              </SearchSelect>
-            </label>
-            <small>
-              {match ? '선택한 모델을 목록에서 확인했습니다.' : '직접 입력한 모델입니다. 목록에는 없습니다.'}
-            </small>
-          </>
+          <small>
+            {match ? '선택한 모델을 목록에서 확인했습니다.' : '직접 입력한 모델입니다. 목록에는 없습니다.'}
+          </small>
         )}
         <p>
           저장한 키는 같은 Base URL에만 전송합니다. 도판 파일에는 포함되지 않습니다. 제공처별 이미지 생성 요금이

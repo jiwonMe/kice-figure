@@ -1,3 +1,4 @@
+import { SearchInput } from '@/components/ui/search-input'
 import { CheckBox } from '@/components/ui/check'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useEffect, useRef, useState } from 'react'
@@ -143,7 +144,7 @@ export function ConnectionDialog({
       if (signal.aborted) return
       if (!models.length) throw Error('목록이 비어 있습니다. 모델 이름을 직접 입력할 수 있습니다.')
       list(models)
-      if (!models.some((m) => m.id === form.model)) setForm({ model: models[0].id })
+      set((current) => (current.model.trim() ? current : { ...current, model: models[0].id }))
       notify(models.length + '개 모델을 찾았습니다. 이미지 입력이 가능한 모델을 선택하세요.')
     })
   }
@@ -387,6 +388,7 @@ export function ConnectionDialog({
                   value={form.base}
                   placeholder="https://api.openai.com/v1"
                   onChange={(e) => {
+                    if (busy === 'models') stop()
                     setForm({ base: e.target.value })
                     list([])
                     clearMessages()
@@ -403,7 +405,11 @@ export function ConnectionDialog({
                     type={reveal ? 'text' : 'password'}
                     value={key ?? ''}
                     placeholder={keep ? '저장된 키 사용 · 새 키로 바꾸려면 입력' : '서버에서 요구하는 경우 입력'}
-                    onChange={(e) => enter(e.target.value || undefined)}
+                    onChange={(e) => {
+                      if (busy === 'models') stop()
+                      list([])
+                      enter(e.target.value || undefined)
+                    }}
                   />
                   {keep ? (
                     <button title="저장한 키 지우기" aria-label="저장한 키 지우기" onClick={() => enter('')}>
@@ -431,8 +437,7 @@ export function ConnectionDialog({
               )}
               {!keep && (
                 <label className="ai-check">
-                  <CheckBox checked={remember} onCheckedChange={persist} />이
-                  브라우저에 키 저장
+                  <CheckBox checked={remember} onCheckedChange={persist} />이 브라우저에 키 저장
                 </label>
               )}
               <div className="ai-config-row">
@@ -448,52 +453,27 @@ export function ConnectionDialog({
                   </SearchSelect>
                 </label>
                 <label className="ai-check">
-                  <CheckBox
-                    checked={form.stream}
-                    onCheckedChange={(checked) => setForm({ stream: checked })}
-                  />
+                  <CheckBox checked={form.stream} onCheckedChange={(checked) => setForm({ stream: checked })} />
                   스트리밍
                 </label>
               </div>
               <label>
                 이미지 입력 모델
                 <span className="ai-model">
-                  <input
-                    aria-label="모델 이름"
+                  <SearchInput
+                    name="모델 이름"
+                    listLabel="사용 가능한 모델"
                     value={form.model}
-                    onChange={(e) => setForm({ model: e.target.value })}
-                    spellCheck={false}
-                    placeholder="모델 ID"
-                    list="ai-api-models"
+                    onValueChange={(model) => setForm({ model })}
+                    loading={busy === 'models'}
+                    suggestions={choices}
+                    placeholder="모델 ID 직접 입력"
                   />
                   <button className="ai-secondary" disabled={!!busy} onClick={loadModels}>
                     {busy === 'models' ? spinner : <RefreshCw />}목록 불러오기
                   </button>
                 </span>
               </label>
-              {choices.length > 0 && (
-                <SearchSelect
-                  aria-label="사용 가능한 모델"
-                  value={form.model}
-                  onValueChange={(next) => setForm({ model: next })}
-                >
-                  {!choices.some((m) => m.id === form.model) && (
-                    <option disabled value={form.model}>
-                      {form.model ? '직접 입력한 모델' : '모델 선택'}
-                    </option>
-                  )}
-                  {choices.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.label}
-                    </option>
-                  ))}
-                </SearchSelect>
-              )}
-              <datalist id="ai-api-models">
-                {choices.map((m) => (
-                  <option key={m.id} value={m.id} />
-                ))}
-              </datalist>
               <p className="ai-note">
                 키는 지정한 주소로만 전송됩니다. 저장한 키는 브라우저에서 암호화하지만 이 사이트는 사용할 때
                 복호화할 수 있습니다. 공용 기기에서는 저장하지 마세요. 브라우저 요청(CORS)을 허용하는 서버가
