@@ -83,10 +83,10 @@ export function InkInspector({ s, a }: { s: Ink; a: Art }) {
         <>
           <header className="art-heading">
             <b>{n ? plateLabels[n.kind] : '주석 ' + s.ids.length + '개'}</b>
-            <button title="주석 복제" disabled={!s.free.length} onClick={() => s.duplicate()}>
+            <button data-ui-hint="" aria-label="주석 복제" disabled={!s.free.length} onClick={() => s.duplicate()}>
               <CopyPlus />
             </button>
-            <button title="주석 삭제" disabled={!s.free.length} onClick={() => s.remove()}>
+            <button data-ui-hint="" aria-label="주석 삭제" disabled={!s.free.length} onClick={() => s.remove()}>
               <Trash2 />
             </button>
           </header>
@@ -190,7 +190,7 @@ export function InkInspector({ s, a }: { s: Ink; a: Art }) {
                     <button
                       key={tip}
                       aria-label={title}
-                      title={title}
+                      data-ui-hint=""
                       aria-pressed={
                         (canBend.tip ??
                           (canBend.kind === 'leader' ? 'dot' : canBend.kind === 'arrow' ? 'filled' : 'none')) ===

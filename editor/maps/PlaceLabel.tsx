@@ -33,7 +33,7 @@ export function PlaceLabel({ s }: { s: Studio }) {
     return (
       <button
         className="ms-field"
-        title="점 옆의 지명을 남기고, 별도 설명 카드를 연결합니다"
+        data-ui-hint="" aria-description="점 옆의 지명을 남기고, 별도 설명 카드를 연결합니다"
         onClick={() => explainPlaces(s)}
       >
         <MessageSquarePlus />
@@ -86,7 +86,7 @@ export function PlaceLabel({ s }: { s: Studio }) {
         <button
           className="ms-field"
           onClick={() => s.change(arrangeLabels(m, s.items, points, { places: true }), ids)}
-          title="표시와 설명 카드를 피해 지명을 정렬"
+          data-ui-hint="" aria-description="표시와 설명 카드를 피해 지명을 정렬"
           aria-label="지명 자동 배치"
         >
           <RotateCcw />
@@ -94,7 +94,7 @@ export function PlaceLabel({ s }: { s: Studio }) {
         </button>
         <button
           className="ms-field"
-          title="지명만 삭제"
+          data-ui-hint="" aria-description="지명만 삭제"
           aria-label="지점 옆 지명 삭제"
           onClick={() =>
             s.change(

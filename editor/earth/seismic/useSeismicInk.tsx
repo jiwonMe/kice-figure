@@ -141,12 +141,12 @@ export function useSeismicInk({ m, id, z, svg, keys, editPart, warn }: Options) 
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div className="plot-ink-row">
-        <button title="선택 · Esc" aria-label="관측도 선택" aria-pressed={!mode} onClick={finish}>
+        <button data-ui-hint="" aria-description="선택 · Esc" aria-label="관측도 선택" aria-pressed={!mode} onClick={finish}>
           <MousePointer2 />
         </button>
         <i />
         <button
-          title="원하는 자리를 클릭 · Shift 연속 배치"
+          data-ui-hint="" aria-description="원하는 자리를 클릭 · Shift 연속 배치"
           aria-pressed={add}
           disabled={ss.length >= stationLimit}
           aria-label="관측소 찍기"
@@ -159,7 +159,7 @@ export function useSeismicInk({ m, id, z, svg, keys, editPart, warn }: Options) 
           <span>관측소</span>
         </button>
         <button
-          title="관측소나 빈 곳에서 바깥으로 드래그"
+          data-ui-hint="" aria-description="관측소나 빈 곳에서 바깥으로 드래그"
           aria-pressed={mode === 'circle'}
           aria-label="거리 원 그리기"
           onClick={() => {
@@ -179,7 +179,7 @@ export function useSeismicInk({ m, id, z, svg, keys, editPart, warn }: Options) 
           <>
             {i >= 0 && (
               <button
-                title={ss[i].card ? '선택한 정보 상자 제거' : '선택한 관측소에 설명 추가'}
+                data-ui-hint="" aria-description={ss[i].card ? '선택한 정보 상자 제거' : '선택한 관측소에 설명 추가'}
                 onClick={() => editPart(ss[i].card ? siteKey(i) : cardKey(i), toggleCard(m, i))}
                 aria-pressed={!!ss[i].card}
               >
@@ -192,7 +192,7 @@ export function useSeismicInk({ m, id, z, svg, keys, editPart, warn }: Options) 
                 <i />
                 {invalid ? (
                   <button
-                    title="교점이 생기도록 진원 거리 재계산"
+                    data-ui-hint="" aria-description="교점이 생기도록 진원 거리 재계산"
                     onClick={() => editPart('quakePoint', setStudy(m, ids, true))}
                   >
                     <RotateCcw />
@@ -200,7 +200,7 @@ export function useSeismicInk({ m, id, z, svg, keys, editPart, warn }: Options) 
                   </button>
                 ) : hasStudy ? (
                   <button
-                    title="거리 원과 관측소를 두고 작도선만 없애기"
+                    data-ui-hint="" aria-description="거리 원과 관측소를 두고 작도선만 없애기"
                     onClick={() => {
                       const next = { ...m }
                       delete next.construction
@@ -212,7 +212,7 @@ export function useSeismicInk({ m, id, z, svg, keys, editPart, warn }: Options) 
                   </button>
                 ) : (
                   <button
-                    title="두 곳 또는 세 곳을 선택해 작도"
+                    data-ui-hint="" aria-description="두 곳 또는 세 곳을 선택해 작도"
                     onClick={() => editPart('quakePoint', setStudy(m, ids))}
                   >
                     <LocateFixed />
@@ -223,14 +223,14 @@ export function useSeismicInk({ m, id, z, svg, keys, editPart, warn }: Options) 
             )}
             <i />
             <button
-              title="도판 안에 맞추기 · 관측소 간 거리와 깊이 유지"
+              data-ui-hint="" aria-description="도판 안에 맞추기 · 관측소 간 거리와 깊이 유지"
               aria-label="도판 안에 맞추기"
               onClick={() => editPart('', fitStudy(m))}
             >
               <Scan />
             </button>
             <button
-              title="라벨 겹침 줄이기"
+              data-ui-hint=""
               aria-label="라벨 겹침 줄이기"
               onClick={() => editPart('', arrangeCaptions(m))}
             >

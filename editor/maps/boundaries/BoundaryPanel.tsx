@@ -93,7 +93,7 @@ function PickEdges({ s, m }: Props) {
         )}
         {show && (
           <button
-            title={local ? '두 지역이 보이도록 이동' : '두 나라가 보이도록 이동'}
+            data-ui-hint="" aria-description={local ? '두 지역이 보이도록 이동' : '두 나라가 보이도록 이동'}
             aria-label={label + '에 맞춤'}
             onClick={b.fit}
           >
@@ -101,7 +101,7 @@ function PickEdges({ s, m }: Props) {
           </button>
         )}
         {local && show && (
-          <button title="기본선 편집" aria-label={category + ' 기본선 편집'} onClick={() => b.select(listLayer)}>
+          <button data-ui-hint="" aria-description="기본선 편집" aria-label={category + ' 기본선 편집'} onClick={() => b.select(listLayer)}>
             <CornerUpLeft />
           </button>
         )}
@@ -115,7 +115,7 @@ function PickEdges({ s, m }: Props) {
             </button>
           )}
           {(local ? b.edges.slice(-12) : b.edges).map((id) => (
-            <button key={id} onClick={() => b.choose(id, true)} title={b.title(id) + ' 선택 해제'}>
+            <button key={id} onClick={() => b.choose(id, true)} data-ui-hint="" aria-description={b.title(id) + ' 선택 해제'}>
               <span>{b.title(id)}</span>
               <X />
             </button>
@@ -133,12 +133,12 @@ function PickEdges({ s, m }: Props) {
           <Toggle checked={!b.selectionHidden} change={(v) => b.patch({ hidden: !v })}>
             {label} 표시
           </Toggle>
-          <button aria-label={label + ' 모양 복사'} title="선 모양 복사 · Ctrl/⌘ Shift C" onClick={b.copy}>
+          <button aria-label={label + ' 모양 복사'} data-ui-hint="" aria-description="선 모양 복사 · Ctrl/⌘ Shift C" onClick={b.copy}>
             <Copy />
           </button>
           <button
             aria-label={label + ' 모양 붙여넣기'}
-            title="선 모양 붙여넣기 · Ctrl/⌘ Shift V"
+            data-ui-hint="" aria-description="선 모양 붙여넣기 · Ctrl/⌘ Shift V"
             disabled={!b.clipboard}
             onClick={b.paste}
           >
@@ -201,7 +201,7 @@ function OverrideList({ s, m }: Props) {
           return (
             <div key={id} className="ms-row" data-current={selected.has(id) || undefined}>
               <button
-                title={allowed ? name + ' 선택' : name + ' · 지도 범위 밖'}
+                data-ui-hint="" aria-description={allowed ? name + ' 선택' : name + ' · 지도 범위 밖'}
                 disabled={!allowed}
                 onClick={(e) => b.choose(id, e.shiftKey || e.ctrlKey || e.metaKey || s.additive)}
               >
@@ -211,14 +211,14 @@ function OverrideList({ s, m }: Props) {
                 <span>{name}</span>
               </button>
               <button
-                title={name + (row.hidden ? ' 표시' : ' 숨기기')}
+                data-ui-hint=""
                 aria-label={name + (row.hidden ? ' 표시' : ' 숨기기')}
                 onClick={() => s.change(changeBoundary(m, pick, { hidden: !row.hidden }))}
               >
                 {row.hidden ? <EyeOff /> : <Eye />}
               </button>
               <button
-                title="개별 설정 삭제"
+                data-ui-hint="" aria-description="개별 설정 삭제"
                 aria-label={name + ' 개별 설정 삭제'}
                 onClick={() => s.change(clearBoundary(m, pick))}
               >

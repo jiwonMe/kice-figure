@@ -115,7 +115,7 @@ export function WindFields({ arrow, ...props }: ScienceProps<Profile> & { arrow?
                     간격 통일
                   </button>
                   <button
-                    title="직접 정한 화살표를 지우고 자동으로 배치"
+                    data-ui-hint="" aria-description="직접 정한 화살표를 지우고 자동으로 배치"
                     onClick={() => selectPart('', automaticWind(m))}
                   >
                     <RefreshCw />

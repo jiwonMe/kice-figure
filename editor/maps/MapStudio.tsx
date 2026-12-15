@@ -319,7 +319,7 @@ export default function MapStudio({ initial, initialTool, initialFocus, creating
                 key={id}
                 aria-pressed={s.mode === id}
                 onClick={() => changeMode(id)}
-                title={name + (id === 'proof' ? ' (I)' : id === 'print' ? ' (W)' : '')}
+                data-ui-hint="" aria-description={name + (id === 'proof' ? ' (I)' : id === 'print' ? ' (W)' : '')}
               >
                 <Icon />
                 {name}
@@ -329,7 +329,7 @@ export default function MapStudio({ initial, initialTool, initialFocus, creating
           <div className="ms-actions">
             <button
               aria-label="지도 실행 취소"
-              title="실행 취소 · Ctrl/⌘ Z"
+              data-ui-hint="" aria-description="실행 취소 · Ctrl/⌘ Z"
               disabled={!s.canUndo}
               onClick={() => s.step()}
             >
@@ -337,7 +337,7 @@ export default function MapStudio({ initial, initialTool, initialFocus, creating
             </button>
             <button
               aria-label="지도 다시 실행"
-              title="다시 실행 · Ctrl/⌘ Shift Z"
+              data-ui-hint="" aria-description="다시 실행 · Ctrl/⌘ Shift Z"
               disabled={!s.canRedo}
               onClick={() => s.step(true)}
             >
@@ -350,7 +350,7 @@ export default function MapStudio({ initial, initialTool, initialFocus, creating
             </button>
             <button
               className="ms-primary"
-              title="도판에 적용 · Ctrl/⌘ Enter"
+              data-ui-hint="" aria-description="도판에 적용 · Ctrl/⌘ Enter"
               disabled={!s.atlas.ready}
               onClick={() => save()}
             >
@@ -380,7 +380,7 @@ export default function MapStudio({ initial, initialTool, initialFocus, creating
           {warning > 0 && (
             <button
               className="ms-warning"
-              title="문제가 있는 기호를 선택합니다"
+              data-ui-hint="" aria-description="문제가 있는 기호를 선택합니다"
               onClick={() => {
                 s.setMode('proof')
                 s.select([...s.issues.keys()])

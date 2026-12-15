@@ -97,7 +97,7 @@ export function NotePlanner({ a, p }: { a: Art; p: Planner }) {
   return (
     <div className="art-stack note-planner">
       <header className="art-heading">
-        <button onClick={p.back} aria-label="주석 초안 닫기" title="레이어로 돌아가기">
+        <button onClick={p.back} aria-label="주석 초안 닫기" data-ui-hint="" aria-description="레이어로 돌아가기">
           <ArrowLeft />
         </button>
         <h3>

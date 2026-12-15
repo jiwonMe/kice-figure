@@ -498,7 +498,7 @@ export function Assets({
                       <button
                         key={k}
                         data-asset={k}
-                        title={k.startsWith('math.') ? name+' · '+k.slice(5) : name}
+                        data-ui-hint="" aria-description={k.startsWith('math.') ? name+' · '+k.slice(5) : name}
                         draggable={k !== 'image'}
                         onClick={(e) => insert(k, undefined, e.altKey)}
                         onDragStart={(e) => {
@@ -625,7 +625,7 @@ export function InsertDialog({ insert, place, close }: { insert: Insert; place: 
                 {mine.results.map((entry, i) => (
                   <button
                     key={entry.id}
-                    title={entry.title}
+                    data-ui-hint="" aria-description={entry.title}
                     aria-current={i === active}
                     data-asset={'saved-' + entry.id}
                     onClick={() => place(entry)}
@@ -648,7 +648,7 @@ export function InsertDialog({ insert, place, close }: { insert: Insert; place: 
                   return (
                     <button
                       key={kind}
-                      title={kind.startsWith('math.') ? label+' · '+kind.slice(5) : label}
+                      data-ui-hint="" aria-description={kind.startsWith('math.') ? label+' · '+kind.slice(5) : label}
                       data-asset={kind}
                       aria-current={choices[active] === kind}
                       onClick={(e) => insert(kind, undefined, e.altKey)}

@@ -126,7 +126,7 @@ export function ElementForm({ request, entry, close, saved }: FormProps) {
               <Button
                 variant="ghost"
                 size="icon-sm"
-                title="요소 삭제"
+                data-ui-hint=""
                 aria-label="요소 삭제"
                 disabled={busy}
                 onClick={() => confirm(true)}
@@ -136,7 +136,7 @@ export function ElementForm({ request, entry, close, saved }: FormProps) {
               <Button
                 variant="ghost"
                 size="sm"
-                title="Figure JSON 다운로드"
+                data-ui-hint="" aria-description="Figure JSON 다운로드"
                 disabled={busy}
                 onClick={() => void handle('download')}
               >
@@ -193,7 +193,7 @@ export function ElementShelf({ entries, place, create, error, empty }: ShelfProp
                 <article key={item.id}>
                   <button
                     data-asset={'saved-' + item.id}
-                    title={item.title}
+                    data-ui-hint="" aria-description={item.title}
                     draggable
                     onClick={() => place(item)}
                     onContextMenu={(e) => {
@@ -214,7 +214,7 @@ export function ElementShelf({ entries, place, create, error, empty }: ShelfProp
                   </button>
                   <button
                     className="element-more"
-                    title="요소 관리"
+                    data-ui-hint="" aria-description="요소 관리"
                     aria-label={item.title + ' 관리'}
                     onClick={() => edit(item)}
                   >

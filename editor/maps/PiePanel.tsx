@@ -140,13 +140,13 @@ export function PiePanel({ s }: { s: Studio }) {
         <ChartPie />
         지점별 원그래프
         <button
-          title="원그래프 위치 정돈"
+          data-ui-hint=""
           aria-label="원그래프 위치 정돈"
           onClick={() => save(() => setPies(m, ids, 'fit', s.items))}
         >
           <WandSparkles />
         </button>
-        <button title="선택 원그래프 제거" aria-label="선택 원그래프 제거" onClick={() => togglePies(s, true)}>
+        <button data-ui-hint="" aria-label="선택 원그래프 제거" onClick={() => togglePies(s, true)}>
           <X />
         </button>
       </h3>
@@ -164,7 +164,7 @@ export function PiePanel({ s }: { s: Studio }) {
         <b>항목 · 색 · 무늬</b>
         <small>합계 {+sum.toPrecision(9)}</small>
         <button
-          title="구성 항목 추가"
+          data-ui-hint=""
           aria-label="구성 항목 추가"
           disabled={style.series.length >= 10}
           onClick={() => save(() => changeSeries(m))}
@@ -219,7 +219,7 @@ export function PiePanel({ s }: { s: Studio }) {
               onChange={(value, k) => slice(i, { value }, k)}
             />
             <button
-              title={name + ' 항목 제거'}
+              data-ui-hint=""
               aria-label={name + ' 항목 제거'}
               disabled={style.series.length <= 2}
               onClick={() => save(() => changeSeries(m, i))}
@@ -229,7 +229,7 @@ export function PiePanel({ s }: { s: Studio }) {
             {q.text != null && (
               <button
                 className="ms-pie-reset"
-                title="계산된 수치로 복원"
+                data-ui-hint="" aria-description="계산된 수치로 복원"
                 onClick={() => slice(i, { text: undefined })}
               >
                 <RotateCcw />

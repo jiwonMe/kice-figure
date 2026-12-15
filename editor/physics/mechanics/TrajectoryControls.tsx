@@ -298,7 +298,7 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
               <div className="science-row">
                 <button
                   onClick={() => change(applyPointStyle(m, j))}
-                  title="라벨과 속도는 남기고 크기, 색, 윤곽선을 복사합니다."
+                  data-ui-hint="" aria-description="라벨과 속도는 남기고 크기, 색, 윤곽선을 복사합니다."
                 >
                   <CopyPlus />
                   같은 모양 {points.filter((v) => v.kind === pos.kind).length}개에 스타일 적용

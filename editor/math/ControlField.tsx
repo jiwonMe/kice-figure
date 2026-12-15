@@ -31,7 +31,7 @@ export function ControlField({ field, raw, change }: Props) {
   }
   return (
     <>
-      <label className="mc-parameter-input" title={name + ' · 좌우로 끌기 · Shift 10배 · Alt 정밀 조절'}>
+      <label className="mc-parameter-input" data-ui-hint={name + ' · 좌우로 끌기 · Shift 10배 · Alt 정밀 조절'}>
         <span
           className="mc-parameter-grip"
           onPointerDown={(e) => {

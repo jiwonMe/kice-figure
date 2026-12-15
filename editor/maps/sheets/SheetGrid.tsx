@@ -178,7 +178,7 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
                         <span
                           draggable
                           className="msw-grip"
-                          title="끌어 순서 변경"
+                          data-ui-hint="끌어 순서 변경"
                           onDragStart={(e) => {
                             e.dataTransfer.setData('text/plain', id)
                             grab(i)
@@ -191,7 +191,7 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
                           <GripVertical />
                         </span>
                         <strong>{symbols[i]}</strong>
-                        <span title={names[i]}>{names[i]}</span>
+                        <span data-ui-hint={names[i]}>{names[i]}</span>
                         <button disabled={!i} aria-label={names[i] + ' 위로'} onClick={() => move(i, i - 1)}>
                           <ArrowUp />
                         </button>
@@ -214,7 +214,7 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
                             <button
                               className="msw-check"
                               aria-label={name}
-                              title="클릭하여 ○, ×, 빈칸 전환"
+                              data-ui-hint="" aria-description="클릭하여 ○, ×, 빈칸 전환"
                               data-state={v}
                               onClick={() => update(v === '○' ? '×' : v === '×' ? '' : '○')}
                             >

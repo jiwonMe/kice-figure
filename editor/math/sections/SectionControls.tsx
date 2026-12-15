@@ -180,7 +180,7 @@ export function SectionControls(props: ScienceProps<Solid>) {
       {text([r], labelNames[r] + ' 라벨', sectionText(m, r))}
       {(m[r] !== undefined || m.offsets?.[r]) && (
         <button
-          title="자동 라벨과 위치 복원"
+          data-ui-hint="" aria-description="자동 라벨과 위치 복원"
           aria-label={labelNames[r] + ' 라벨 복원'}
           onClick={() => {
             const next = { ...m, offsets: { ...m.offsets } }

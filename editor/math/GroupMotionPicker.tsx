@@ -134,7 +134,7 @@ export function GroupMotionPicker({
               className="mc-motion"
               style={{ flex: 1, minWidth: 0 }}
               aria-label={name}
-              title="선택한 점별로 이동 기준 설정 (Shift F10)"
+              data-ui-hint="" aria-description="선택한 점별로 이동 기준 설정 (Shift F10)"
               data-slot="point-drivers"
             >
               <Link2 aria-hidden />
@@ -316,7 +316,7 @@ export function GroupMotionPicker({
           type="button"
           className="mc-position-button"
           onClick={more}
-          title="여러 점 선택"
+          data-ui-hint=""
           aria-label="여러 점 선택"
         >
           <ListPlus />

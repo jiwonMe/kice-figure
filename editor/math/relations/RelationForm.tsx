@@ -95,7 +95,7 @@ export function RelationForm({
             data-bound={trial.item?.target === id || undefined}
             aria-pressed={slot === i}
             aria-label={i + 1 + '번째 점 ' + id}
-            title="두 점을 차례로 눌러 순서 바꾸기"
+            data-ui-hint="" aria-description="두 점을 차례로 눌러 순서 바꾸기"
             onClick={() => (slot == null ? pick(i) : swap(i, slot))}
             onKeyDown={(e) => {
               if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -110,7 +110,7 @@ export function RelationForm({
         <button
           type="button"
           aria-label="조건 순서 뒤집기"
-          title="순서 뒤집기"
+          data-ui-hint="" aria-description="순서 뒤집기"
           onClick={() => {
             pick(undefined)
             reorder(order.slice().reverse())

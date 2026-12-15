@@ -61,7 +61,7 @@ export function PointBrowser({ mark, z }: { mark: MathDiagramMark; z: number }) 
         className="mc-point-list-trigger"
         type="button"
         aria-label="작도점 찾기"
-        title="작도점 찾기 · 보조점 표시"
+        data-ui-hint="" aria-description="작도점 찾기 · 보조점 표시"
         data-mode={mode}
       >
         <ScanSearch />
@@ -172,7 +172,7 @@ function Points({ output, z, close }: { output: Output; z: number; close: () => 
       <PointPanelHeader>
         <strong>작도점</strong>
         <small>{entries.length}개</small>
-        <button type="button" aria-label="작도점 목록 닫기" title="닫기 (Esc)" onClick={close}>
+        <button type="button" aria-label="작도점 목록 닫기" data-ui-hint="" aria-description="닫기 (Esc)" onClick={close}>
           <X />
         </button>
       </PointPanelHeader>
@@ -233,7 +233,7 @@ function Points({ output, z, close }: { output: Output; z: number; close: () => 
                 type="button"
                 aria-label={id + ' 선택'}
                 aria-pressed={picked}
-                title={name + ' · ' + description}
+                data-ui-hint="" aria-description={name + ' · ' + description}
                 onClick={(e) => choose(id, e.shiftKey || e.ctrlKey || e.metaKey)}
               >
                 {hidden ? <EyeOff /> : free ? <CircleDot /> : <Diamond />}
@@ -243,7 +243,7 @@ function Points({ output, z, close }: { output: Output; z: number; close: () => 
               <button
                 type="button"
                 aria-label={id + (picked ? ' 선택에서 빼기' : ' 선택에 추가')}
-                title={picked ? '선택에서 빼기' : '선택에 추가'}
+                data-ui-hint="" aria-description={picked ? '선택에서 빼기' : '선택에 추가'}
                 onClick={() => choose(id, true)}
               >
                 {picked ? <Minus /> : <Plus />}

@@ -116,7 +116,7 @@ export function LibraryPreview({
           <button className="peek-star" aria-pressed={saved} aria-label="즐겨찾기" onClick={toggle}>
             <Star />
           </button>
-          <button aria-label="미리보기 닫기" title="닫기 (Esc)" onClick={close}>
+          <button aria-label="미리보기 닫기" data-ui-hint="" aria-description="닫기 (Esc)" onClick={close}>
             <X />
           </button>
         </div>
@@ -142,7 +142,7 @@ export function LibraryPreview({
           <div className="peek-steps">
             <button
               aria-label="이전 기출"
-              title="이전 기출 (←)"
+              data-ui-hint="" aria-description="이전 기출 (←)"
               disabled={position === 0}
               onClick={() => move(-1)}
             >
@@ -153,7 +153,7 @@ export function LibraryPreview({
             </span>
             <button
               aria-label="다음 기출"
-              title="다음 기출 (→)"
+              data-ui-hint="" aria-description="다음 기출 (→)"
               disabled={position + 1 >= total}
               onClick={() => move(1)}
             >

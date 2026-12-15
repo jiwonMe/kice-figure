@@ -25,7 +25,7 @@ export function Spreadsheet(props: Props) {
         <span>
           {sheet.rows.length} × {sheet.headers.length}
         </span>
-        <button title="시트 확대" aria-label="시트 확대" onClick={() => expand(true)}>
+        <button data-ui-hint="" aria-label="시트 확대" onClick={() => expand(true)}>
           <Maximize2 />
         </button>
       </div>
@@ -247,7 +247,7 @@ export function Grid({
                 skip ? (
                   <th key={'gap' + i} className="sheet-spacer" aria-hidden />
                 ) : (
-                  <th key={i} title={headers[i]} className={i >= lo.col && i <= hi.col ? 'in-range' : ''}>
+                  <th key={i} data-ui-hint={headers[i]} className={i >= lo.col && i <= hi.col ? 'in-range' : ''}>
                     {headers[i]}
                   </th>
                 ),
@@ -293,7 +293,7 @@ export function Grid({
                         <input
                           data-cell={pos}
                           aria-label={pos + ' ' + headers[col]}
-                          title={cell.locked ? '복합 값 · 세부 설정에서 편집' : value}
+                          data-ui-hint={cell.locked ? '복합 값 · 세부 설정에서 편집' : value}
                           className={typeof cell.value === 'number' ? 'numeric' : ''}
                           readOnly={cell.locked}
                           value={draft?.pos === pos ? draft.text : value}
@@ -342,18 +342,18 @@ export function Grid({
       <div className="sheet-tools">
         <span>{rows.length ? active : '—'}</span>
         {sheet.append && (
-          <button title="행 추가" onClick={() => update(sheet.append!())}>
+          <button data-ui-hint="" aria-description="행 추가" onClick={() => update(sheet.append!())}>
             <Plus />행
           </button>
         )}
         {sheet.resizeColumns && rows.length * (headers.length + 1) <= maxCells && (
-          <button title="열 추가" onClick={() => update(sheet.resizeColumns!())}>
+          <button data-ui-hint="" aria-description="열 추가" onClick={() => update(sheet.resizeColumns!())}>
             <Plus />열
           </button>
         )}
         {sheet.removeRow && (
           <button
-            title="선택 행 삭제"
+            data-ui-hint="" aria-description="선택 행 삭제"
             onClick={() => {
               update(sheet.removeRow!(a.row))
               select(a)
@@ -364,7 +364,7 @@ export function Grid({
         )}
         {sheet.resizeColumns && headers.length > minColumns && (
           <button
-            title="선택 열 삭제"
+            data-ui-hint="" aria-description="선택 열 삭제"
             onClick={() => {
               update(sheet.resizeColumns!(a.col))
               select(a)

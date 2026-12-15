@@ -118,7 +118,7 @@ export function KoreaRivers({ s, m }: Props) {
               type="button"
               disabled={!major.length}
               onClick={() => choose(major)}
-              title="이 범위의 한강·낙동강·금강·섬진강·영산강으로 교체"
+              data-ui-hint="" aria-description="이 범위의 한강·낙동강·금강·섬진강·영산강으로 교체"
             >
               5대강
             </button>
@@ -127,7 +127,7 @@ export function KoreaRivers({ s, m }: Props) {
               type="button"
               disabled={!national.length}
               onClick={() => choose(national)}
-              title="범위 안의 국가하천으로 교체"
+              data-ui-hint="" aria-description="범위 안의 국가하천으로 교체"
             >
               국가하천 {national.length}
             </button>
@@ -144,7 +144,7 @@ export function KoreaRivers({ s, m }: Props) {
                   <button
                     key={id}
                     onClick={() => choose(toggleCourse(ids, parts))}
-                    title={parts.map(hint).join('\n')}
+                    data-ui-hint="" aria-description={parts.map(hint).join('\n')}
                     aria-label={row.name + ' 빼기'}
                     data-outside={parts.some((p) => !idsHere.has(p.id))}
                   >
@@ -192,7 +192,7 @@ export function KoreaRivers({ s, m }: Props) {
               return (
                 <button
                   key={row.id}
-                  title={hint(row) + (pieces > 1 ? '\n클릭 · 이어진 ' + pieces + '구간 / Shift · 이 구간만' : '')}
+                  data-ui-hint="" aria-description={hint(row) + (pieces > 1 ? '\n클릭 · 이어진 ' + pieces + '구간 / Shift · 이 구간만' : '')}
                   aria-pressed={ids.includes(row.id)}
                   aria-label={row.name + ' · ' + location + ' · ' + row.id}
                   onClick={(e) => select(row, e.shiftKey)}
@@ -225,7 +225,7 @@ export function KoreaRivers({ s, m }: Props) {
                 <button
                   className="ms-field"
                   aria-pressed={fill === blanks && stroke !== fill}
-                  title="물은 흰색, 양쪽 강둑은 선으로 표시"
+                  data-ui-hint="" aria-description="물은 흰색, 양쪽 강둑은 선으로 표시"
                   onClick={() =>
                     change({
                       fill: blanks,
@@ -240,7 +240,7 @@ export function KoreaRivers({ s, m }: Props) {
                 <button
                   className="ms-field"
                   aria-pressed={fill === stroke}
-                  title="강을 선과 같은 색으로 채우기"
+                  data-ui-hint="" aria-description="강을 선과 같은 색으로 채우기"
                   onClick={() => change({ fill: stroke, strokeWidth: opt.strokeWidth || 0.45, dash: undefined })}
                 >
                   실선

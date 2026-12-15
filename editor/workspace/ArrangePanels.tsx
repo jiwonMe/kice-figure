@@ -298,7 +298,7 @@ export function ArrangePanels({ source, close, apply }: Props) {
             disabled={!ready || saving}
             onClick={commit}
             aria-keyshortcuts="Control+Enter Meta+Enter"
-            title="배치하기 (⌘/Ctrl + Enter)"
+            data-ui-hint="" aria-description="배치하기 (⌘/Ctrl + Enter)"
           >
             {saving ? <LoaderCircle className="animate-spin" /> : <Check />}배치하기
           </button>

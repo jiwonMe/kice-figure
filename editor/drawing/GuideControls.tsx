@@ -48,7 +48,7 @@ export function GuideControls(props: ScienceProps<DrawingGuideMark>) {
                   ['아래 첨자', 'x_1'],
                   ['제곱근', '√2'],
                 ].map(([title, s]) => (
-                  <button key={title} title={s + ' 넣기'} onClick={() => set(['formula', 'text'], s)}>
+                  <button key={title} data-ui-hint="" aria-description={s + ' 넣기'} onClick={() => set(['formula', 'text'], s)}>
                     {title}
                   </button>
                 ))}

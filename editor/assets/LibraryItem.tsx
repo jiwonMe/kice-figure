@@ -44,7 +44,7 @@ export function LibraryItem({ row, badge, choose, copied, saved, toggle, preview
     >
       <button
         className="library-card"
-        title={row.id + ' · ' + row.evidence}
+        data-ui-hint="" aria-description={row.id + ' · ' + row.evidence}
         aria-keyshortcuts="Space"
         onKeyDown={(e) => {
           if (e.key === ' ') {
@@ -65,7 +65,7 @@ export function LibraryItem({ row, badge, choose, copied, saved, toggle, preview
         className="library-save"
         aria-label={caption(row) + ' 즐겨찾기'}
         aria-pressed={saved}
-        title={saved ? '즐겨찾기 해제' : '즐겨찾기'}
+        data-ui-hint="" aria-description={saved ? '즐겨찾기 해제' : '즐겨찾기'}
         onClick={toggle}
       >
         <Star />
@@ -73,7 +73,7 @@ export function LibraryItem({ row, badge, choose, copied, saved, toggle, preview
       <button
         className="library-peek"
         aria-label={caption(row) + ' 미리보기'}
-        title="미리보기 (Space)"
+        data-ui-hint="" aria-description="미리보기 (Space)"
         onClick={preview}
       >
         <Expand />
@@ -82,7 +82,7 @@ export function LibraryItem({ row, badge, choose, copied, saved, toggle, preview
         <DropdownMenuTrigger
           className="library-more"
           aria-label={caption(row) + ' 작업'}
-          title="기출 작업 · 우클릭"
+          data-ui-hint="" aria-description="기출 작업 · 우클릭"
         >
           <Ellipsis size={17} />
         </DropdownMenuTrigger>

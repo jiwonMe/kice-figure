@@ -35,7 +35,7 @@ export function MathDials({
   const scroll = numbers.length + switches.length > 3
   return (
     <div className="ms-dials" role="toolbar" aria-label="작도 바로 조절">
-      <strong title={ids.join(', ') || '수치로 정한 독립 변수'}>
+      <strong data-ui-hint={ids.join(', ') || '수치로 정한 독립 변수'}>
         {ids.length === 1 && count ? ids[0] : ids.length > 1 ? ids.length + '개' : '변수'}
       </strong>
       {scroll && (

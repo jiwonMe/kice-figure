@@ -286,7 +286,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
           >
             {m.right ? '오른쪽 축' : '+ 오른쪽 축'}
           </button>
-          <button title="축을 자료 범위에 맞춤" onClick={() => change(fitCombo(m, true))}>
+          <button data-ui-hint="" aria-description="축을 자료 범위에 맞춤" onClick={() => change(fitCombo(m, true))}>
             <Scaling />
             맞춤
           </button>
@@ -302,7 +302,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
                   : { ...m, ...(m.zeroLine === 'center' && { zeroLine: 'left' as const }), cut: comboBreak(m) },
               )
             }
-            title="자료가 없는 구간을 찾아 축을 줄입니다"
+            data-ui-hint="" aria-description="자료가 없는 구간을 찾아 축을 줄입니다"
           >
             <Waves />
             {m.cut ? '생략선 설정' : '축 생략'}
@@ -442,7 +442,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
       <Pick label="편집 대상" value={key} change={selectPart} options={options} />
       <div className="science-row">
         {(Object.keys(seriesKinds) as ComboKind[]).map((type) => (
-          <button key={type} title={seriesKinds[type] + ' 계열 추가'} onClick={() => add(type)}>
+          <button key={type} data-ui-hint="" aria-description={seriesKinds[type] + ' 계열 추가'} onClick={() => add(type)}>
             <Plus />
             {seriesKinds[type]}
           </button>

@@ -127,7 +127,7 @@ export function PointLinkButton({
           className="mc-link-button"
           data-linked={links.linked || undefined}
           aria-label={name}
-          title={title}
+          data-ui-hint="" aria-description={title}
         >
           {hasMeet ? <Crosshair aria-hidden /> : <Link2 aria-hidden />}
         </button>

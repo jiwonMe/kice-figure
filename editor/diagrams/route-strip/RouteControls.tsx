@@ -55,7 +55,7 @@ function Rows({ m, i, choose }: { m: Strip; i: number; choose: (i: number) => vo
   return (
     <div className="rs-rows">
       {m.rows.map((r, n) => (
-        <button key={r.id} aria-pressed={n === i} onClick={() => choose(n)} title={'경로 ' + (n + 1) + ' 선택'}>
+        <button key={r.id} aria-pressed={n === i} onClick={() => choose(n)} data-ui-hint="" aria-description={'경로 ' + (n + 1) + ' 선택'}>
           <span>{n + 1}</span>
           <span>{title(r, m)}</span>
           <span>{routeTotal(r)}</span>
@@ -281,7 +281,7 @@ export function RouteControls(props: Props) {
               <button
                 aria-pressed={j === k && part?.kind !== 'leg'}
                 onClick={() => selectPart(stopKey(i, k))}
-                title={'경로 ' + (i + 1) + ' 지점 ' + (k + 1) + ' 선택'}
+                data-ui-hint="" aria-description={'경로 ' + (i + 1) + ' 지점 ' + (k + 1) + ' 선택'}
               >
                 <span style={{ background: r.stops[k].fill }} />
                 <span>{s.caption?.text || s.label?.text || (r.stops[k].bend ? '합류점' : s.id)}</span>
@@ -290,7 +290,7 @@ export function RouteControls(props: Props) {
                 <button
                   aria-pressed={part?.kind === 'leg' && k === j}
                   onClick={() => selectPart(legKey(i, k))}
-                  title={k + '번째 구간 편집'}
+                  data-ui-hint="" aria-description={k + '번째 구간 편집'}
                 >
                   {s.distance?.text || '거리 입력'}
                 </button>
@@ -302,7 +302,7 @@ export function RouteControls(props: Props) {
           <button
             onClick={() => apply(insertStop(m, i, insert))}
             disabled={r.stops.length >= routeStops}
-            title={insert + '번째 구간에 경유지 추가'}
+            data-ui-hint="" aria-description={insert + '번째 구간에 경유지 추가'}
           >
             <MapPinPlus />
             경유지 추가

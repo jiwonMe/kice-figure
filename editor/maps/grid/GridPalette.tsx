@@ -51,7 +51,7 @@ export function GridPalette({ fill, set }: { fill?: GridFill; set: (k: GridFill)
         <button
           key={k}
           aria-label={colors[k] + ' 채우기'}
-          title={colors[k]}
+          data-ui-hint="" aria-description={colors[k]}
           aria-pressed={k === fill}
           onClick={() => set(k)}
         >
@@ -178,7 +178,7 @@ export function GridBatch({ tools: t, update }: Props) {
           value={value}
           onChange={(e) => write(e.target.value)}
         />
-        <button type="submit" title="선택한 모든 칸에 적용" aria-label="선택한 모든 칸에 적용">
+        <button type="submit" data-ui-hint="" aria-label="선택한 모든 칸에 적용">
           <Check />
         </button>
       </form>

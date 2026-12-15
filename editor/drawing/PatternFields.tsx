@@ -56,7 +56,7 @@ export const swatches: Record<InkKind, React.ReactNode> = {
 export function PatternSwatches({ value, onPick }: { value?: InkKind; onPick: (kind?: InkKind) => void }) {
   return (
     <div className="ink-swatches" role="group" aria-label="무늬 견본">
-      <button title="무늬 없음" aria-label="무늬 없음" aria-pressed={!value} onClick={() => onPick()}>
+      <button data-ui-hint="" aria-label="무늬 없음" aria-pressed={!value} onClick={() => onPick()}>
         <svg viewBox="0 0 36 20">
           <path d="M-4 22L40-2" stroke="#fa4545" strokeWidth="2" />
         </svg>
@@ -64,7 +64,7 @@ export function PatternSwatches({ value, onPick }: { value?: InkKind; onPick: (k
       {inkKinds.map((kind) => (
         <button
           key={kind}
-          title={names[kind]}
+          data-ui-hint="" aria-description={names[kind]}
           aria-label={names[kind] + ' 무늬'}
           aria-pressed={value === kind}
           onClick={() => onPick(kind)}

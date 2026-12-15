@@ -95,7 +95,7 @@ export function Tools({ s }: { s: Studio }) {
             onClick={() => (id === 'border' ? s.border.openFor(s.regions) : s.setTool(id))}
             aria-pressed={tool === id}
             aria-label={name}
-            title={name + ' · ' + key}
+            data-ui-hint="" aria-description={name + ' · ' + key}
           >
             <Icon />
             {id === 'paint' && <span>색칠</span>}
@@ -108,7 +108,7 @@ export function Tools({ s }: { s: Studio }) {
       )}
       <i />
       <button
-        title="클릭으로 다중 선택"
+        data-ui-hint="" aria-description="클릭으로 다중 선택"
         aria-label="다중 선택"
         data-short="다중 선택"
         aria-pressed={s.additive}
@@ -126,14 +126,14 @@ export function ZoomTools({ s }: { s: Studio }) {
   return (
     <div className="ms-zoom">
       <PointSnapSwitch />
-      <button aria-label="지도 축소" title="지도 축소 · −" onClick={() => s.zoom(1 / 1.23)}>
+      <button aria-label="지도 축소" data-ui-hint="" aria-description="지도 축소 · −" onClick={() => s.zoom(1 / 1.23)}>
         <Minus />
       </button>
-      <button title="도곽에 맞추기" onClick={() => resetView(s)}>
+      <button data-ui-hint="" aria-description="도곽에 맞추기" onClick={() => resetView(s)}>
         <Scan />
         맞춤
       </button>
-      <button aria-label="지도 확대" title="지도 확대 · +" onClick={() => s.zoom(1.23)}>
+      <button aria-label="지도 확대" data-ui-hint="" aria-description="지도 확대 · +" onClick={() => s.zoom(1.23)}>
         <Plus />
       </button>
     </div>

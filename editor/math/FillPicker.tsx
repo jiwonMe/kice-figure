@@ -60,7 +60,7 @@ export function FillPicker(props: Props) {
             className="mc-motion"
             aria-label="음영 설정"
             data-slot="fill-motion"
-            title="음영 위치와 불투명도"
+            data-ui-hint="" aria-description="음영 위치와 불투명도"
           >
             <PaintBucket />
             <span>{label}</span>
@@ -143,7 +143,7 @@ function FillForm({ ids, source, output, mark, preview, apply, expand }: Props) 
       <PointPanelHeader>
         <strong>{multiple ? '음영 ' + ids.length + '개' : '음영'}</strong>
         <small>{linked ? '수식 연동' : first.id}</small>
-        <button type="button" title="닫기 (Esc)" aria-label="음영 설정 닫기" onClick={close}>
+        <button type="button" data-ui-hint="" aria-description="닫기 (Esc)" aria-label="음영 설정 닫기" onClick={close}>
           <X />
         </button>
       </PointPanelHeader>

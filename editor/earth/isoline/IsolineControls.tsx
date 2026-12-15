@@ -272,7 +272,7 @@ export function IsolineControls(props: ScienceProps<Field>) {
         <Section name={i + 1 + '번 등치선'}>
           {q.gridLevel != null && (
             <div className="science-row">
-              <button title="관측표를 다시 적용해도 이 선을 유지합니다" onClick={() => clear([...l, 'gridLevel'])}>
+              <button data-ui-hint="" aria-description="관측표를 다시 적용해도 이 선을 유지합니다" onClick={() => clear([...l, 'gridLevel'])}>
                 <Unlink2 />
                 관측표에서 분리해 보관
               </button>

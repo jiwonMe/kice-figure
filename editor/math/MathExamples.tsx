@@ -85,7 +85,7 @@ export function MathExamples({ draft: d, load }: { draft: MathDraft; load: (dsl:
       <p>예제로 작도판을 교체합니다. 실행 취소로 돌아올 수 있어요.</p>
       <div className="ms-list">
         {examples.map((e) => (
-          <button disabled={d.busy} key={e.code} onClick={() => load(e.dsl)} title={e.summary}>
+          <button disabled={d.busy} key={e.code} onClick={() => load(e.dsl)} data-ui-hint="" aria-description={e.summary}>
             {e.code !== 'mathBlank' ? (
               <img loading="lazy" src={previewPath(isMathPreset(e.code) ? e.code : `math.${e.code}`)} alt="" />
             ) : (

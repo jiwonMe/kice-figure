@@ -170,7 +170,7 @@ export function SheetDialog({ s, creating, apply }: Props) {
               </div>
               <button
                 aria-label="표 실행 취소"
-                title="표 실행 취소"
+                data-ui-hint=""
                 disabled={paste || !draft.before.length}
                 onClick={() => {
                   warn('')
@@ -181,7 +181,7 @@ export function SheetDialog({ s, creating, apply }: Props) {
               </button>
               <button
                 aria-label="표 다시 실행"
-                title="표 다시 실행"
+                data-ui-hint=""
                 disabled={paste || !draft.after.length}
                 onClick={() => {
                   warn('')
@@ -235,7 +235,7 @@ export function SheetDialog({ s, creating, apply }: Props) {
             <small>{paste ? '표 반영 후 미리보기를 확인하세요.' : '한 번에 실행 취소할 수 있습니다.'}</small>
           )}
           <button onClick={leave}>취소</button>
-          <button disabled={!allowed} className="ms-primary" onClick={submit} title="Ctrl/⌘ Enter">
+          <button disabled={!allowed} className="ms-primary" onClick={submit} data-ui-hint="" aria-description="Ctrl/⌘ Enter">
             <Check />
             {creating ? '도판에 추가' : '지도와 표로 교체'}
           </button>

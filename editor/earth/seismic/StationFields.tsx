@@ -97,7 +97,7 @@ export function StationFields({ i, ...props }: ScienceProps<MapMark> & { i: numb
             정보 상자
           </button>
           <button
-            title="관측소 복제"
+            data-ui-hint="" aria-label="관측소 복제"
             disabled={m.stations.length >= stationLimit}
             onClick={() => {
               const q = copyStations(m, [i])
@@ -108,7 +108,7 @@ export function StationFields({ i, ...props }: ScienceProps<MapMark> & { i: numb
           </button>
           <button
             className="remove"
-            title="관측소 삭제"
+            data-ui-hint="" aria-label="관측소 삭제"
             disabled={m.stations.length <= 1}
             onClick={() => selectPart('', removeStation(m, s.id))}
           >

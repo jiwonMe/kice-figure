@@ -489,7 +489,7 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
           <div className="tile-panel">
             <div className="tile-tools">
               <button
-                title="선택 · V"
+                data-ui-hint="" aria-description="선택 · V"
                 aria-label="기호 선택 도구"
                 aria-pressed={!tool}
                 onClick={() => choose(undefined)}
@@ -499,7 +499,7 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
               {stampKinds.map((k) => (
                 <button
                   key={k}
-                  title={names[k] + ' 놓기 · Shift 연속 추가'}
+                  data-ui-hint="" aria-description={names[k] + ' 놓기 · Shift 연속 추가'}
                   aria-label={names[k] + ' 놓기'}
                   disabled={symbols.length >= symbolLimit}
                   aria-pressed={tool === k}
@@ -514,7 +514,7 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
               <span />
               <button
                 aria-label="격자에 맞추기"
-                title="격자에 맞추기 · Ctrl로 전환"
+                data-ui-hint="" aria-description="격자에 맞추기 · Ctrl로 전환"
                 aria-pressed={snap}
                 onClick={() => grid(!snap)}
               >
@@ -634,20 +634,20 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
                     change={(angle, k) => edit((q) => ({ ...q, angle }), k)}
                   />
                   <div className="tile-tools">
-                    <button onClick={duplicate} disabled={!canCopy} aria-label="기호 복제" title="복제">
+                    <button onClick={duplicate} disabled={!canCopy} aria-label="기호 복제" data-ui-hint="" aria-description="복제">
                       <CopyPlus />
                     </button>
-                    <button onClick={rotate} aria-label="기호 90도 회전" title="90° 회전">
+                    <button onClick={rotate} aria-label="기호 90도 회전" data-ui-hint="" aria-description="90° 회전">
                       <RotateCw />
                     </button>
-                    <button onClick={() => mirror(false)} aria-label="기호 좌우 반전" title="좌우 반전">
+                    <button onClick={() => mirror(false)} aria-label="기호 좌우 반전" data-ui-hint="" aria-description="좌우 반전">
                       <FlipHorizontal2 />
                     </button>
-                    <button onClick={() => mirror(true)} aria-label="기호 상하 반전" title="상하 반전">
+                    <button onClick={() => mirror(true)} aria-label="기호 상하 반전" data-ui-hint="" aria-description="상하 반전">
                       <FlipVertical2 />
                     </button>
                     <span />
-                    <button onClick={drop} aria-label="기호 삭제" title="삭제">
+                    <button onClick={drop} aria-label="기호 삭제" data-ui-hint="" aria-description="삭제">
                       <Trash2 />
                     </button>
                   </div>
@@ -662,7 +662,7 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
                 disabled={!history.back.length}
                 aria-label="무늬 실행 취소"
                 onClick={() => step(true)}
-                title="실행 취소"
+                data-ui-hint="" aria-description="실행 취소"
               >
                 <Undo2 />
               </button>
@@ -670,7 +670,7 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
                 disabled={!history.forward.length}
                 aria-label="무늬 다시 실행"
                 onClick={() => step(false)}
-                title="다시 실행"
+                data-ui-hint="" aria-description="다시 실행"
               >
                 <Redo2 />
               </button>

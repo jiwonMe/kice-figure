@@ -326,7 +326,7 @@ export function MapCardPanel({ s }: { s: Studio }) {
         </button>
         <button
           className="ms-field"
-          title="기호와 지시선은 유지하고 설명 상자만 해제합니다"
+          data-ui-hint="" aria-description="기호와 지시선은 유지하고 설명 상자만 해제합니다"
           onClick={() => s.change(changeLabels(m, ids, () => ({ card: undefined })))}
         >
           <Unlink />

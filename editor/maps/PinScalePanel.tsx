@@ -30,7 +30,7 @@ function BandsEditor({ scale, apply, minimum }: { scale: Bands; apply: Apply; mi
         <button
           disabled={bands.length <= Math.max(1, minimum)}
           aria-label="마지막 구간 삭제"
-          title="마지막 구간 삭제"
+          data-ui-hint=""
           onClick={() => apply(updateBands(scale, bands.length - 1))}
         >
           <Minus />
@@ -38,7 +38,7 @@ function BandsEditor({ scale, apply, minimum }: { scale: Bands; apply: Apply; mi
         <button
           disabled={bands.length === 9}
           aria-label="구간 추가"
-          title="구간 추가"
+          data-ui-hint=""
           onClick={() => apply(updateBands(scale, bands.length + 1))}
         >
           <Plus />

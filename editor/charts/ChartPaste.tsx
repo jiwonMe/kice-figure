@@ -29,7 +29,7 @@ export function ChartPaste({
     <>
       <div className="plot-ink-row">
         <strong>표 붙여넣기</strong>
-        <button title="닫기 (Esc)" aria-label="표 붙여넣기 취소" onClick={close}>
+        <button data-ui-hint="" aria-description="닫기 (Esc)" aria-label="표 붙여넣기 취소" onClick={close}>
           <X />
         </button>
       </div>
@@ -64,7 +64,7 @@ export function ChartPaste({
         <strong>기존 표를 교체합니다</strong>
         <button
           className="plot-submit"
-          title="적용 (Ctrl/⌘ + Enter)"
+          data-ui-hint="" aria-description="적용 (Ctrl/⌘ + Enter)"
           aria-label="표 적용"
           onClick={apply}
           disabled={!value.trim()}

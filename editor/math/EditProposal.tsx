@@ -32,7 +32,7 @@ export function EditProposal({ option, show, apply, dismiss }: Props) {
       </span>
       <button
         type="button"
-        title={pinned ? '원본 보기' : '변경 미리보기'}
+        data-ui-hint="" aria-description={pinned ? '원본 보기' : '변경 미리보기'}
         aria-label="변경 미리보기"
         aria-pressed={pinned}
         onClick={() => {
@@ -45,7 +45,7 @@ export function EditProposal({ option, show, apply, dismiss }: Props) {
       <button
         type="button"
         className="mc-confirm"
-        title="적용 (Enter)"
+        data-ui-hint="" aria-description="적용 (Enter)"
         onMouseEnter={preview}
         onMouseLeave={reset}
         onFocus={preview}
@@ -54,7 +54,7 @@ export function EditProposal({ option, show, apply, dismiss }: Props) {
       >
         {frame ? '여백 늘리고 적용' : '가까운 위치 적용'}
       </button>
-      <button type="button" aria-label="변경 취소" title="변경 취소 (Esc)" onClick={dismiss}>
+      <button type="button" aria-label="변경 취소" data-ui-hint="" aria-description="변경 취소 (Esc)" onClick={dismiss}>
         <X />
       </button>
     </div>

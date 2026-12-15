@@ -54,7 +54,7 @@ export function SurveyPosition({ m, point, move }: { m: Field; point: Point; mov
       )}
       <p
         className="survey-alt"
-        title="관측표의 인접한 네 값을 보간합니다. 선만 움직이면 표에 기록된 값은 그대로입니다."
+        data-ui-hint="관측표의 인접한 네 값을 보간합니다. 선만 움직이면 표에 기록된 값은 그대로입니다."
       >
         <Mountain />
         {value == null
@@ -72,7 +72,7 @@ export function SurveySource({ grid }: { grid: Pick<ObservationGrid, 'geo'> }) {
   if (!g) return null
   return (
     <div className="survey-source">
-      <button aria-expanded={open} onClick={() => show(!open)} title="표고 자료와 좌표 범위 확인">
+      <button aria-expanded={open} onClick={() => show(!open)} data-ui-hint="" aria-description="표고 자료와 좌표 범위 확인">
         <Mountain />
         {g.source || '경위도 범위'}
         <ChevronDown />

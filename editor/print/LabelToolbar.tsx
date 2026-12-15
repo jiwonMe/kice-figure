@@ -92,7 +92,7 @@ export function LabelToolbar({
           {rows.map(([name, chars]) => (
             <div key={name} role="group" aria-label={name}>
               {chars.split(' ').map((c) => (
-                <button type="button" key={c} title={c + ' 삽입'} onClick={() => put(c)}>
+                <button type="button" key={c} data-ui-hint="" aria-description={c + ' 삽입'} onClick={() => put(c)}>
                   {c}
                 </button>
               ))}
@@ -115,7 +115,7 @@ export function LabelToolbar({
             <button
               type="button"
               aria-label="선택한 글자 답란"
-              title="선택한 글자를 답란으로 · 다시 누르면 해제"
+              data-ui-hint="" aria-description="선택한 글자를 답란으로 · 다시 누르면 해제"
               onClick={() => decorate('blank')}
             >
               <TextSelect />
@@ -123,7 +123,7 @@ export function LabelToolbar({
             <button
               type="button"
               aria-label="선택한 글자 밑줄"
-              title="밑줄 (⌘ / Ctrl U)"
+              data-ui-hint="" aria-description="밑줄 (⌘ / Ctrl U)"
               onClick={() => decorate('underline')}
             >
               <Underline />
@@ -133,18 +133,18 @@ export function LabelToolbar({
         )}
         {print && (
           <>
-            <button type="button" aria-label="기울임" title="기울임 (⌘ / Ctrl I)" onClick={() => format('italic')}>
+            <button type="button" aria-label="기울임" data-ui-hint="" aria-description="기울임 (⌘ / Ctrl I)" onClick={() => format('italic')}>
               <Italic />
             </button>
             <button
               type="button"
               aria-label="아래 첨자"
-              title="아래 첨자 (⌘ / Ctrl ,)"
+              data-ui-hint="" aria-description="아래 첨자 (⌘ / Ctrl ,)"
               onClick={() => format('sub')}
             >
               <Subscript />
             </button>
-            <button type="button" aria-label="위 첨자" title="위 첨자 (⌘ / Ctrl .)" onClick={() => format('sup')}>
+            <button type="button" aria-label="위 첨자" data-ui-hint="" aria-description="위 첨자 (⌘ / Ctrl .)" onClick={() => format('sup')}>
               <Superscript />
             </button>
           </>
@@ -155,7 +155,7 @@ export function LabelToolbar({
               type="button"
               className="frac-button"
               aria-label="분수 삽입"
-              title="분수 · Tab으로 분자와 분모 이동"
+              data-ui-hint="" aria-description="분수 · Tab으로 분자와 분모 이동"
               onClick={() => format('fraction')}
             >
               <span>a</span>
@@ -165,7 +165,7 @@ export function LabelToolbar({
               type="button"
               className="vector-button"
               aria-label="벡터 삽입"
-              title="벡터 표기"
+              data-ui-hint="" aria-description="벡터 표기"
               onClick={() => format('vector')}
             >
               v
@@ -176,7 +176,7 @@ export function LabelToolbar({
           type="button"
           className="symbol-button"
           aria-label="기호 삽입"
-          title="그리스 문자와 기호"
+          data-ui-hint="" aria-description="그리스 문자와 기호"
           aria-expanded={symbols}
           onClick={() => toggle(!symbols)}
         >
@@ -185,7 +185,7 @@ export function LabelToolbar({
         <i />
         <button
           type="button"
-          title="라벨 수정 취소 (Esc)"
+          data-ui-hint="" aria-description="라벨 수정 취소 (Esc)"
           aria-label="라벨 수정 취소"
           onClick={() => finish(false)}
         >
@@ -193,7 +193,7 @@ export function LabelToolbar({
         </button>
         <button
           type="button"
-          title="라벨 수정 완료 (Enter)"
+          data-ui-hint="" aria-description="라벨 수정 완료 (Enter)"
           aria-label="라벨 수정 완료"
           className="commit-text"
           onClick={() => finish(true)}

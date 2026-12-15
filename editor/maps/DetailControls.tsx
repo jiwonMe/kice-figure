@@ -60,7 +60,7 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               ))}
             </SearchSelect>
             <button
-              title="확대도 삭제"
+              data-ui-hint=""
               aria-label="확대도 삭제"
               onClick={() => {
                 s.change(removeDetail(m, i))

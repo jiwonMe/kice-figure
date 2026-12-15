@@ -10,7 +10,7 @@ export function StartBoundary({ s }: { s: Studio }) {
   const list = s.m.routes?.flatMap((r, i) => (r.boundary ? [i] : [])) ?? []
   return (
     <div className="mb-draw">
-      <button className="ms-field" aria-label="직접 경계 그리기" onClick={() => s.drawBoundary()} title="자유롭게 경계선 그리기 · Shift B">
+      <button className="ms-field" aria-label="직접 경계 그리기" onClick={() => s.drawBoundary()} data-ui-hint="" aria-description="자유롭게 경계선 그리기 · Shift B">
         <PenLine />
         직접 경계 그리기 <kbd>⇧ B</kbd>
       </button>

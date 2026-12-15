@@ -18,7 +18,7 @@ export function CoordinateGridControls({ s, m }: { s: Studio; m: WorldMapMark })
       <h3>
         <Grid2x2 />
         경위도 좌표망
-        <button title="전체 좌표로 복원" onClick={() => s.change(resetWorld(m))}>
+        <button data-ui-hint="" aria-label="전체 좌표로 복원" onClick={() => s.change(resetWorld(m))}>
           <RotateCcw />
         </button>
       </h3>

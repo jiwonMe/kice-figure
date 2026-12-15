@@ -60,7 +60,7 @@ export function DivisionScope({ s, m }: Props) {
           <button
             className="ms-field mc-world"
             aria-label="세계 주·도 켜기"
-            title="현재 지도에서 전 세계의 주·도 표시"
+            data-ui-hint="" aria-description="현재 지도에서 전 세계의 주·도 표시"
             onClick={() => change('world')}
           >
             <Globe2 />
@@ -71,7 +71,7 @@ export function DivisionScope({ s, m }: Props) {
           <button
             className="ms-field ms-div-fit"
             aria-label={m.divisions?.scheme ? '권역 전체 맞춤' : '주·도 전체 맞춤'}
-            title={current === '840' ? '미국 본토에 맞추기' : schemeName(key) + ' 전체에 맞추기'}
+            data-ui-hint="" aria-description={current === '840' ? '미국 본토에 맞추기' : schemeName(key) + ' 전체에 맞추기'}
             onClick={() => s.divisions(key)}
           >
             <Scan />
@@ -83,7 +83,7 @@ export function DivisionScope({ s, m }: Props) {
           <button
             onClick={() => setPicker(true)}
             aria-label="주·도 표시 국가 선택"
-            title="표시할 대륙, 국가 조합 바꾸기"
+            data-ui-hint="" aria-description="표시할 대륙, 국가 조합 바꾸기"
           >
             <ListFilter />
             {m.divisions?.countries?.length ? m.divisions.countries.length + '개국' : '전 세계'}
@@ -216,7 +216,7 @@ export function DivisionStyle({ s, m }: Props) {
             s.feature('water')
             s.change({ ...m, lakes: { ...m.lakes, rank: undefined, names: [...greatLakes] } })
           }}
-          title="오대호와 세인트클레어호만 표시"
+          data-ui-hint="" aria-description="오대호와 세인트클레어호만 표시"
         >
           오대호 표시
         </button>
@@ -228,7 +228,7 @@ export function DivisionStyle({ s, m }: Props) {
       )}
       {kind === 'contrast' && <small>같은 음영·무늬를 가진 이웃 지역은 경계 없이 이어집니다.</small>}
       {d.scheme === 'language' ? (
-        <small title={belgiumCredit}>
+        <small data-ui-hint={belgiumCredit}>
           <a href={belgiumSource} target="_blank" rel="noreferrer" className="underline">
             SIG-GR 2026 · NGI-Belgium · Statbel
           </a>{' '}

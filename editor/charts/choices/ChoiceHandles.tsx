@@ -49,7 +49,7 @@ function Slider({
       className="choice-slider"
       data-live={preview != null || undefined}
       style={{ left: (x + ((preview ?? value) - value) / gain) * z, top: y * z }}
-      title={title + ' · 좌우로 끌기 · Shift 5 단위'}
+      data-ui-hint="" aria-description={title + ' · 좌우로 끌기 · Shift 5 단위'}
       aria-label={title}
       role="slider"
       aria-valuemin={0}
@@ -126,7 +126,7 @@ export function ChoiceHandles({ mark: m, grid, z, selected, move, pick, context,
             type="button"
             className="choice-move"
             aria-label={label + ' 선택지 이동'}
-            title={label + ' 선택지 · 끌어서 순서 변경 · Alt+↑↓'}
+            data-ui-hint="" aria-description={label + ' 선택지 · 끌어서 순서 변경 · Alt+↑↓'}
             data-moving={drag?.rows.includes(row) || undefined}
             style={{ left: x * z, top: y * z, height: Math.max(8, h), width: Math.max(18, numberSize * z + 6) }}
             aria-pressed={selected.includes(row)}

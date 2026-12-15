@@ -106,7 +106,7 @@ function OrderList({ s }: { s: Studio }) {
             <small>{i + 1}</small>
             <button
               onClick={() => s.select([id])}
-              title={s.title(id, true) + ' 선택 · Alt ↑/↓ 순서 변경'}
+              data-ui-hint="" aria-description={s.title(id, true) + ' 선택 · Alt ↑/↓ 순서 변경'}
               onKeyDown={(e) => {
                 if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
                   e.preventDefault()
@@ -117,7 +117,7 @@ function OrderList({ s }: { s: Studio }) {
               {s.title(id, true)}
             </button>
             {s.label(id) && <b>{s.label(id)}</b>}
-            <button title={s.title(id) + ' 제외'} onClick={() => s.select(s.ids.filter((key) => key !== id))}>
+            <button data-ui-hint="" aria-label={s.title(id) + ' 제외'} onClick={() => s.select(s.ids.filter((key) => key !== id))}>
               <X />
             </button>
           </div>
@@ -143,7 +143,7 @@ function ProofList({ s }: { s: Studio }) {
       <h3>
         <ScanLine />
         기호와 지명 <small>{rows.length}</small>
-        <button title="기호와 지명 표 복사" disabled={!rows.length} onClick={() => void copy()}>
+        <button data-ui-hint="" aria-label="기호와 지명 표 복사" disabled={!rows.length} onClick={() => void copy()}>
           {copied ? <Check /> : <Copy />}
         </button>
       </h3>
@@ -157,7 +157,7 @@ function ProofList({ s }: { s: Studio }) {
               onPointerEnter={() => s.highlight(id)}
               aria-pressed={s.ids.includes(id)}
               onClick={() => s.select([id])}
-              title={issue}
+              data-ui-hint="" aria-description={issue}
             >
               <b>{rows[i][0]}</b>
               <span>
@@ -201,7 +201,7 @@ function RegionStyle({ s }: { s: Studio }) {
         {palette.map((fill, i) => (
           <button
             key={fill}
-            title={'음영 ' + i}
+            data-ui-hint=""
             aria-label={'음영 ' + i}
             aria-pressed={color === fill}
             style={{ background: fill, color: i > 3 ? 'white' : '#292929' }}
@@ -257,7 +257,7 @@ function RegionStyle({ s }: { s: Studio }) {
             <div className="ms-scope-actions">
               <button
                 className="ms-field"
-                title="선택한 국가만 남깁니다. 다른 국가의 데이터는 보관됩니다."
+                data-ui-hint="" aria-description="선택한 국가만 남깁니다. 다른 국가의 데이터는 보관됩니다."
                 onClick={() => s.showOnly(s.regions)}
               >
                 <ScanLine />
@@ -266,7 +266,7 @@ function RegionStyle({ s }: { s: Studio }) {
               <button
                 className="ms-field"
                 aria-label="선택 국가 숨기기"
-                title="이 국가들만 숨깁니다. 다른 지역과 저장한 표시는 유지됩니다."
+                data-ui-hint="" aria-description="이 국가들만 숨깁니다. 다른 지역과 저장한 표시는 유지됩니다."
                 onClick={() => s.background(s.regions, true)}
               >
                 <EyeOff />
@@ -299,7 +299,7 @@ function Labels({ s }: { s: Studio }) {
         <Type />
         기호와 지명
         {has && (
-          <button title="기호 비우기" onClick={() => s.change(changeLabels(m, ids, () => ({ label: '' })))}>
+          <button data-ui-hint="" aria-label="기호 비우기" onClick={() => s.change(changeLabels(m, ids, () => ({ label: '' })))}>
             <Eraser />
           </button>
         )}
@@ -318,7 +318,7 @@ function Labels({ s }: { s: Studio }) {
       <MapCardPanel s={s} />
       <div className="ms-row">
         <SymbolChoice s={s} />
-        <button className="ms-primary" onClick={() => s.mark()} title="선택 순서대로 기호를 배치합니다">
+        <button className="ms-primary" onClick={() => s.mark()} data-ui-hint="" aria-description="선택 순서대로 기호를 배치합니다">
           <ListOrdered />
           기호 넣기
         </button>
@@ -557,7 +557,7 @@ export function MapInspector({ s }: { s: Studio }) {
               <section className="ms-section ms-selection">
                 <h3>
                   {ids.length === 1 ? s.title(ids[0], true) : ids.length + '곳 선택'}
-                  <button onClick={() => s.select([])} title="선택 해제" aria-label="지도 선택 해제">
+                  <button onClick={() => s.select([])} data-ui-hint="" aria-description="선택 해제" aria-label="지도 선택 해제">
                     <X />
                   </button>
                 </h3>

@@ -162,15 +162,15 @@ export function RouteControls({ s, m }: { s: Studio; m: MapObject }) {
               />
               <button
                 className="ms-route-title"
-                title={title + ' 두 지점 선택'}
+                data-ui-hint="" aria-description={title + ' 두 지점 선택'}
                 onClick={() => s.select(['pin:' + r.from, 'pin:' + r.to])}
               >
                 {endName(m, r.from)} → {endName(m, r.to)}
               </button>
-              <button title={title + ' 방향 바꾸기'} onClick={() => patch(reverseRoute(r))}>
+              <button data-ui-hint="" aria-label={title + ' 방향 바꾸기'} onClick={() => patch(reverseRoute(r))}>
                 <ArrowLeftRight />
               </button>
-              <button title={title + ' 삭제'} onClick={() => s.change(removeRoute(m, i), [])}>
+              <button data-ui-hint="" aria-label={title + ' 삭제'} onClick={() => s.change(removeRoute(m, i), [])}>
                 <X />
               </button>
             </div>
@@ -291,7 +291,7 @@ export function RoutePanel({ s }: { s: Studio }) {
         </button>
       </div>
       <div className="ms-row ms-site-select">
-        <button title="이전 점" disabled={i === 0} onClick={() => nav(i > 0 ? i - 1 : sites.length - 1)}>
+        <button data-ui-hint="" aria-label="이전 점" disabled={i === 0} onClick={() => nav(i > 0 ? i - 1 : sites.length - 1)}>
           <ChevronLeft />
         </button>
         <SearchSelect
@@ -310,7 +310,7 @@ export function RoutePanel({ s }: { s: Studio }) {
             </option>
           ))}
         </SearchSelect>
-        <button title="다음 점" disabled={i === sites.length - 1} onClick={() => nav(i + 1)}>
+        <button data-ui-hint="" aria-label="다음 점" disabled={i === sites.length - 1} onClick={() => nav(i + 1)}>
           <ChevronRight />
         </button>
       </div>

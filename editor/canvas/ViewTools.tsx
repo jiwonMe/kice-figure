@@ -63,7 +63,7 @@ function ToolFamily({
       </button>
       {tools.length > 1 && (
         <DropdownMenu>
-          <DropdownMenuTrigger className="tool-more" aria-label={name + ' 도구'} title={name + ' 도구'}>
+          <DropdownMenuTrigger className="tool-more" aria-label={name + ' 도구'} data-ui-hint="">
             <ChevronDown />
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -132,7 +132,7 @@ export function Toolbar({
           </span>
         </button>
       </div>
-      <button className="float studio-help" onClick={help} title="키보드 단축키 (?)" aria-label="키보드 단축키">
+      <button className="float studio-help" onClick={help} data-ui-hint="" aria-description="키보드 단축키 (?)" aria-label="키보드 단축키">
         ?
       </button>
     </>
@@ -170,7 +170,7 @@ export function ZoomMenu({
         {(restore || focus) && (
           <button
             className="zoom-jump"
-            title={restore ? '이전 보기로 돌아가기 (Shift Z)' : '선택 영역 확대 (Shift 2)'}
+            data-ui-hint="" aria-description={restore ? '이전 보기로 돌아가기 (Shift Z)' : '선택 영역 확대 (Shift 2)'}
             aria-label={restore ? '이전 보기로 돌아가기' : '선택 영역 확대'}
             onClick={restore ?? focus}
           >
@@ -178,7 +178,7 @@ export function ZoomMenu({
           </button>
         )}
         <DropdownMenu>
-          <DropdownMenuTrigger className="zoom" title="확대 및 보기 설정">
+          <DropdownMenuTrigger className="zoom" data-ui-hint="" aria-description="확대 및 보기 설정">
             {Math.round(z * 100)}%<ChevronDown />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="studio-menu">

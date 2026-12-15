@@ -25,7 +25,7 @@ export function ArtboardOptions({ doc, update, fit }: { doc: Document; update: U
           {presets.map(([name, w, h]) => (
             <button
               key={name}
-              title={w + ' × ' + h}
+              data-ui-hint="" aria-description={w + ' × ' + h}
               aria-pressed={doc.page?.width === w && doc.page.height === h}
               onClick={() =>
                 update([
@@ -44,7 +44,7 @@ export function ArtboardOptions({ doc, update, fit }: { doc: Document; update: U
           <Numeric name="바깥 여백" value={margin} bounds={[0, 1000, 1]} change={pad} />
           <button
             className="fit-command"
-            title="표시된 모든 레이어에 맞춰 바깥 여백을 정합니다."
+            data-ui-hint="" aria-description="표시된 모든 레이어에 맞춰 바깥 여백을 정합니다."
             onClick={() => fit(margin)}
           >
             <Scan />
@@ -52,7 +52,7 @@ export function ArtboardOptions({ doc, update, fit }: { doc: Document; update: U
           </button>
           <button
             className="fit-command"
-            title="기존 종이를 유지하며 밖으로 나온 부분까지 늘립니다."
+            data-ui-hint="" aria-description="기존 종이를 유지하며 밖으로 나온 부분까지 늘립니다."
             onClick={() => fit(margin, true)}
           >
             <Scaling />
@@ -92,7 +92,7 @@ export function BoardCaption({
       {clipped && fit && (
         <button
           className="page-overflow"
-          title="아트보드 밖의 요소까지 종이를 늘립니다"
+          data-ui-hint="" aria-description="아트보드 밖의 요소까지 종이를 늘립니다"
           onClick={() => fit(8, true)}
         >
           <MoveDiagonal2 />

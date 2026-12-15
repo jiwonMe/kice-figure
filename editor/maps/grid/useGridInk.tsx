@@ -205,14 +205,14 @@ export function useGridInk({ m, id, svg, z, editPart, warn }: Options) {
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div className="plot-ink-row">
-        <button title="선택 · Esc" aria-label="격자 선택" aria-pressed={!mode} onClick={stop}>
+        <button data-ui-hint="" aria-description="선택 · Esc" aria-label="격자 선택" aria-pressed={!mode} onClick={stop}>
           <MousePointer2 />
         </button>
         <i />
         {tools.map(([key, title, Icon, hint]) => (
           <button
             key={key}
-            title={hint}
+            data-ui-hint="" aria-description={hint}
             aria-label={title}
             aria-pressed={mode === key}
             disabled={
@@ -229,7 +229,7 @@ export function useGridInk({ m, id, svg, z, editPart, warn }: Options) {
           </button>
         ))}
         {path && (
-          <button aria-label="마지막 제어점 취소" title="마지막 제어점 취소" onClick={back}>
+          <button aria-label="마지막 제어점 취소" data-ui-hint="" onClick={back}>
             <Undo2 />
           </button>
         )}

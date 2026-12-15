@@ -140,7 +140,7 @@ export function KitControls(props: ScienceProps<Kit>) {
     <Section name={name + ' ' + (i + 1) + ' · 선택'}>
       <div className="science-row">
         {m.kind === 'chair' && (
-          <button onClick={() => change(applyKitAction(m, [i], 'turn'))} title="의자 180° 돌리기">
+          <button onClick={() => change(applyKitAction(m, [i], 'turn'))} data-ui-hint="" aria-description="의자 180° 돌리기">
             <RotateCw />
             180° 회전
           </button>
@@ -151,7 +151,7 @@ export function KitControls(props: ScienceProps<Kit>) {
             {q.back ? '앞면으로' : '뒷면으로'}
           </button>
         )}
-        <button onClick={() => change(applyKitAction(m, [i], 'reset'))} title="크기와 위치 초기화">
+        <button onClick={() => change(applyKitAction(m, [i], 'reset'))} data-ui-hint="" aria-description="크기와 위치 초기화">
           <RotateCcw />
           초기화
         </button>
@@ -170,7 +170,7 @@ export function KitControls(props: ScienceProps<Kit>) {
             <button
               className="kit-color"
               key={key}
-              title={title}
+              data-ui-hint=""
               aria-label={title}
               aria-pressed={q.shade === key}
               onClick={() => change(colorItems(m, [i], key as keyof typeof shades))}
@@ -377,7 +377,7 @@ export function KitControls(props: ScienceProps<Kit>) {
           {m.items.map((a, j) => (
             <button
               key={j}
-              title={name + ' ' + (j + 1)}
+              data-ui-hint="" aria-description={name + ' ' + (j + 1)}
               onClick={() => selectPart(itemId(j))}
               aria-pressed={i === j}
             >

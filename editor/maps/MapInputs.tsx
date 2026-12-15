@@ -44,7 +44,7 @@ export function Toggle({
   tip?: string
 }) {
   return (
-    <label className="ms-toggle" title={tip}>
+    <label className="ms-toggle" data-ui-hint={tip}>
       <CheckBox checked={checked} disabled={disabled} onCheckedChange={change} />
       <span>{children}</span>
     </label>
@@ -87,7 +87,7 @@ export function LabelField({
     return (
       <textarea
         aria-label={label}
-        title="Shift+Enter로 줄바꿈 · Enter로 완료"
+        data-ui-hint="Shift+Enter로 줄바꿈 · Enter로 완료"
         className="ms-input ms-symbol-input"
         key={value}
         defaultValue={value}

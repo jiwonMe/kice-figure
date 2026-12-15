@@ -47,7 +47,7 @@ export function ZoneBar({ s }: { s: Studio }) {
         <button
           aria-label="육지만 채우기"
           aria-pressed={land}
-          title="육지만 채우기 · 해안선에 맞춰 자릅니다"
+          data-ui-hint="" aria-description="육지만 채우기 · 해안선에 맞춰 자릅니다"
           onClick={() => patch({ clip: land ? 'none' : 'land' })}
         >
           <Waves />
@@ -56,7 +56,7 @@ export function ZoneBar({ s }: { s: Studio }) {
       )}
       <button
         aria-label="영역 빗금"
-        title="빗금 켜기 또는 끄기"
+        data-ui-hint="" aria-description="빗금 켜기 또는 끄기"
         aria-pressed={z.pattern?.kind === 'hatch'}
         onClick={() =>
           patch(
@@ -78,7 +78,7 @@ export function ZoneBar({ s }: { s: Studio }) {
       <button
         aria-label="영역 번짐"
         aria-pressed={!!z.feather}
-        title="부드럽게 번지는 음영"
+        data-ui-hint="" aria-description="부드럽게 번지는 음영"
         onClick={() =>
           patch(
             z.feather
@@ -93,19 +93,19 @@ export function ZoneBar({ s }: { s: Studio }) {
       {drawing ? (
         <>
           <button
-            title="직전 점 지우기 · Backspace"
+            data-ui-hint="" aria-description="직전 점 지우기 · Backspace"
             aria-label="직전 점 지우기"
             onClick={() => pen.step()}
             disabled={!pen.sites.length}
           >
             <Undo2 />
           </button>
-          <button title="그리기 취소 · Esc" aria-label="영역 그리기 취소" onClick={s.cancelPen}>
+          <button data-ui-hint="" aria-description="그리기 취소 · Esc" aria-label="영역 그리기 취소" onClick={s.cancelPen}>
             <X />
           </button>
           <button
             className="ms-pen-done"
-            title="영역 완료 · Enter"
+            data-ui-hint="" aria-description="영역 완료 · Enter"
             aria-label="영역 완료"
             disabled={pen.sites.length < 3}
             onClick={() => pen.complete()}
@@ -118,7 +118,7 @@ export function ZoneBar({ s }: { s: Studio }) {
         <>
           {!!zone.points.length && (
             <button
-              title="모서리와 곡선 전환 · Alt+클릭"
+              data-ui-hint="" aria-description="모서리와 곡선 전환 · Alt+클릭"
               aria-label="꼭짓점 모서리"
               aria-pressed={zone.corner}
               onClick={zone.toggleCorner}
@@ -127,23 +127,23 @@ export function ZoneBar({ s }: { s: Studio }) {
             </button>
           )}
           <button
-            title="같은 스타일로 그리기"
+            data-ui-hint=""
             aria-label="같은 스타일로 그리기"
             onClick={() => s.setTool('zone', zone.wash())}
           >
             <Plus />
           </button>
-          <button title="영역 복제 · Ctrl/⌘+D" aria-label="영역 복제" onClick={zone.duplicate}>
+          <button data-ui-hint="" aria-description="영역 복제 · Ctrl/⌘+D" aria-label="영역 복제" onClick={zone.duplicate}>
             <Copy />
           </button>
           <button
-            title={zone.points.length ? '선택한 꼭짓점 삭제' : '선택한 영역 삭제'}
+            data-ui-hint="" aria-description={zone.points.length ? '선택한 꼭짓점 삭제' : '선택한 영역 삭제'}
             aria-label="선택 삭제"
             onClick={() => zone.remove()}
           >
             <Trash2 />
           </button>
-          <button title="선택 해제" aria-label="영역 선택 해제" onClick={() => s.select([])}>
+          <button data-ui-hint="" aria-description="선택 해제" aria-label="영역 선택 해제" onClick={() => s.select([])}>
             <X />
           </button>
         </>

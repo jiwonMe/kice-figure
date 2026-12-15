@@ -87,7 +87,7 @@ export function SelectionReference({ ai }: { ai: Assistant }) {
   if (!context || ai.busy) return null
   if (!contextual)
     return (
-      <button className="ai-return-context" onClick={() => referSelection(true)} title={context.names.join(', ')}>
+      <button className="ai-return-context" onClick={() => referSelection(true)} data-ui-hint="" aria-description={context.names.join(', ')}>
         <Plus />
         현재 선택 참조
       </button>
@@ -105,7 +105,7 @@ export function SelectionReference({ ai }: { ai: Assistant }) {
         aria-label="선택 영역 미리보기"
         className="ai-context-chip"
         onClick={() => view(true)}
-        title={context.names.join(', ')}
+        data-ui-hint="" aria-description={context.names.join(', ')}
       >
         {image ? <img alt="" src={image} /> : <Scan />}
         <span>
@@ -127,7 +127,7 @@ export function SelectionReference({ ai }: { ai: Assistant }) {
         <button
           className="ai-context-clear"
           aria-label="선택 참조 지우기"
-          title="선택 정보와 확대 이미지 제외"
+          data-ui-hint="" aria-description="선택 정보와 확대 이미지 제외"
           onClick={() => referSelection(false)}
         >
           <X />
@@ -168,7 +168,7 @@ export function AttachmentButton({ ai }: { ai: Assistant }) {
       <button
         className="ai-add-image"
         aria-label="이미지 첨부"
-        title={files.full ? '첨부는 최대 4장입니다' : '이미지 첨부 · 끌어놓기 또는 ⌘ / Ctrl V'}
+        data-ui-hint="" aria-description={files.full ? '첨부는 최대 4장입니다' : '이미지 첨부 · 끌어놓기 또는 ⌘ / Ctrl V'}
         disabled={ai.busy || files.full}
         onClick={upload}
       >
@@ -220,7 +220,7 @@ export function Attachments({ ai }: { ai: Assistant }) {
                       preview(item.id)
                       zoom(false)
                     }}
-                    title={item.name}
+                    data-ui-hint="" aria-description={item.name}
                   >
                     <img draggable={false} alt={item.name} src={item.src} />
                     <span>{i + 1}</span>
@@ -233,7 +233,7 @@ export function Attachments({ ai }: { ai: Assistant }) {
                   <button
                     className="ai-detach"
                     aria-label={'첨부 이미지 ' + (i + 1) + ' 삭제'}
-                    title="첨부 삭제"
+                    data-ui-hint="" aria-description="첨부 삭제"
                     onClick={() => files.remove(item.id)}
                   >
                     <X />
@@ -244,7 +244,7 @@ export function Attachments({ ai }: { ai: Assistant }) {
             {!files.full && !ai.busy && (
               <button
                 className="ai-attach-more"
-                title="이미지 더 첨부"
+                data-ui-hint=""
                 aria-label="이미지 더 첨부"
                 onClick={() => files.picker.current?.click()}
               >

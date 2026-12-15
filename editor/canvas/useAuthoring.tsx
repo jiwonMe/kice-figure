@@ -552,7 +552,7 @@ export function useAuthoring({
             {resume ? '이어 그리기 · ' : ''}
             {total}개 점
           </span>
-          <button title="마지막 점 취소 (Backspace)" onClick={undo}>
+          <button data-ui-hint="" aria-label="마지막 점 취소 (Backspace)" onClick={undo}>
             <Undo2 />
           </button>
           <button disabled={total < 3} onClick={() => finish(true)}>
@@ -568,7 +568,7 @@ export function useAuthoring({
         <span>{hint}</span>
       )}
       {usesPoints && <PointSnapSwitch />}
-      <button title="그리기 취소 (Esc)" onClick={close}>
+      <button data-ui-hint="" aria-label="그리기 취소 (Esc)" onClick={close}>
         <X />
       </button>
     </div>

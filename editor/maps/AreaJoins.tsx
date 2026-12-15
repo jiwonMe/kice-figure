@@ -57,7 +57,7 @@ export function AreaJoins({ s, m }: { s: Studio; m: WorldMapMark }) {
           <button className="ms-field" onClick={() => s.select([target])}>
             {s.title(target)} + {atlasAreas[area]}
           </button>
-          <button aria-label={atlasAreas[area] + ' 연결 해제'} title="따로 칠하기" onClick={() => remove(area)}>
+          <button aria-label={atlasAreas[area] + ' 연결 해제'} data-ui-hint="" aria-description="따로 칠하기" onClick={() => remove(area)}>
             <Unlink />
           </button>
         </div>

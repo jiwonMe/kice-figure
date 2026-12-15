@@ -47,14 +47,14 @@ export function ReadoutControls({ s, point, update }: { s: Studio; point: MapPin
             <button
               className="ms-field"
               aria-label="자료값으로 복원"
-              title="문구를 지우고 각 지점의 원래 수치 표시"
+              data-ui-hint="" aria-description="문구를 지우고 각 지점의 원래 수치 표시"
               onClick={() => patch({ text: undefined })}
             >
               자료값
             </button>
             <button
               aria-label="수치 상자 위치 초기화"
-              title="수치 상자 위치 초기화"
+              data-ui-hint=""
               onClick={() => patch({ dx: undefined, dy: undefined })}
             >
               <RotateCcw />

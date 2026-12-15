@@ -74,7 +74,7 @@ export function DrawingInspector({
         </span>
         <b>{name}</b>
         <small>{key}</small>
-        <button title="선택 도구로 돌아가기" onClick={cancel}>
+        <button data-ui-hint="" aria-label="선택 도구로 돌아가기" onClick={cancel}>
           <X />
         </button>
       </div>

@@ -38,7 +38,7 @@ export function HoldAction(props: Props) {
         <button
           className="mc-position-button mc-hold-toggle"
           type="button"
-          title={label + ' · 한 점을 끌 때 다른 점은 제자리에 둡니다'}
+          data-ui-hint="" aria-description={label + ' · 한 점을 끌 때 다른 점은 제자리에 둡니다'}
           aria-label={label}
           aria-pressed={!!active}
         >
@@ -162,7 +162,7 @@ function HoldForm({ selected, mark, source, output, show, set, apply }: Props) {
       <PointPanelHeader>
         <strong>다른 점 고정</strong>
         <small>{id} 단독 이동</small>
-        <button type="button" title="닫기" aria-label="고정 설정 닫기" onClick={() => set(false)}>
+        <button type="button" data-ui-hint="" aria-description="닫기" aria-label="고정 설정 닫기" onClick={() => set(false)}>
           <X />
         </button>
       </PointPanelHeader>
@@ -177,7 +177,7 @@ function HoldForm({ selected, mark, source, output, show, set, apply }: Props) {
                 data-target={id === key}
                 aria-pressed={id === key}
                 aria-label={key + ' 옮기기'}
-                title={key + ' · ' + kindTitle(source.byId.get(key)!)}
+                data-ui-hint="" aria-description={key + ' · ' + kindTitle(source.byId.get(key)!)}
                 onClick={() => changeTarget(key)}
                 onPointerEnter={() => aim(key)}
                 onPointerLeave={() => aim(undefined)}
@@ -225,7 +225,7 @@ function HoldForm({ selected, mark, source, output, show, set, apply }: Props) {
               disabled={!chosen && held.length === maxHeld}
               className="mc-hold-option"
               aria-label={key + ' 제자리에 고정'}
-              title={key + ' · ' + kindTitle(source.byId.get(key)!)}
+              data-ui-hint="" aria-description={key + ' · ' + kindTitle(source.byId.get(key)!)}
               aria-pressed={chosen}
               onClick={() => lock((old) => (chosen ? old.filter((k) => k !== key) : [...old, key]))}
             >

@@ -14,7 +14,7 @@ export function DraftState({ backup: b }: { backup: Backup }) {
   if (b.status === 'empty') return null
   if (b.status === 'error')
     return (
-      <button className="art-backup failed" title="임시 저장 실패 · 다시 시도" onClick={b.write}>
+      <button className="art-backup failed" data-ui-hint="" aria-description="임시 저장 실패 · 다시 시도" onClick={b.write}>
         <TriangleAlert />
         <span>저장 재시도</span>
       </button>
@@ -22,7 +22,7 @@ export function DraftState({ backup: b }: { backup: Backup }) {
   const saved = b.status === 'saved'
   const message = saved ? '임시 저장됨' : '저장 중'
   return (
-    <small className="art-backup" role="status" title={message + ' · 이 브라우저에서만 보관'} aria-label={message}>
+    <small className="art-backup" role="status" data-ui-hint={message + ' · 이 브라우저에서만 보관'} aria-label={message}>
       {saved ? <Check /> : <LoaderCircle className="animate-spin" />}
       <span>{message}</span>
     </small>
@@ -76,7 +76,7 @@ export function DraftList({ backup: b }: { backup: Backup }) {
                       </span>
                     </button>
                     <button
-                      title="초안 삭제"
+                      data-ui-hint="" aria-description="초안 삭제"
                       aria-label={'삽화 초안 ' + (i + 1) + ' 삭제'}
                       onClick={() => ask(item.revision)}
                     >

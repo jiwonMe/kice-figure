@@ -144,7 +144,7 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
         <>
           <div className="plot-ink-row column-hint">
             <button
-              title={m.dotRadius ? '클릭해 점 추가' : '클릭해 원 추가 · 드래그로 크기 지정'}
+              data-ui-hint="" aria-description={m.dotRadius ? '클릭해 점 추가' : '클릭해 원 추가 · 드래그로 크기 지정'}
               aria-label={m.dotRadius ? '점 찍기' : '원 그리기'}
               aria-pressed={active && !restart}
               onClick={() => {
@@ -159,7 +159,7 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
               {m.dotRadius ? '점 찍기' : '원 그리기'}
             </button>
             <button
-              title={m.dotRadius ? '첫 점을 찍으면 예시 값을 비웁니다' : '첫 원을 놓으면 예시 값을 비웁니다'}
+              data-ui-hint="" aria-description={m.dotRadius ? '첫 점을 찍으면 예시 값을 비웁니다' : '첫 원을 놓으면 예시 값을 비웁니다'}
               aria-label={m.dotRadius ? '처음부터 점 찍기' : '처음부터 원 그리기'}
               aria-pressed={active && restart}
               onClick={() => {
@@ -174,7 +174,7 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
               새로 그리기
             </button>
             <button
-              title="입력한 값에 맞춰 축과 범례 조절"
+              data-ui-hint="" aria-description="입력한 값에 맞춰 축과 범례 조절"
               aria-label="자료에 맞춤"
               onClick={() => {
                 finish()
@@ -184,7 +184,7 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
               <Scaling />
             </button>
             <button
-              title="표 붙여넣기"
+              data-ui-hint=""
               aria-label="표 붙여넣기"
               onClick={() => {
                 leave()
@@ -196,7 +196,7 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
             {active && (
               <button
                 className="plot-submit"
-                title="완료 · Esc"
+                data-ui-hint="" aria-description="완료 · Esc"
                 aria-label={m.dotRadius ? '점 찍기 완료' : '원 그리기 완료'}
                 onClick={finish}
               >

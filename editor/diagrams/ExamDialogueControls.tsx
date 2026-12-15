@@ -71,7 +71,7 @@ export function ExamDialogueControls(props: ScienceProps<ExamDialogueMark> & { f
           <div className="science-row">
             <button
               onClick={props.fitDialogue}
-              title="같은 그룹의 그림과 글자를 잰 뒤 대화문 위치와 빈자리를 조절합니다"
+              data-ui-hint="" aria-description="같은 그룹의 그림과 글자를 잰 뒤 대화문 위치와 빈자리를 조절합니다"
             >
               그림에 대화문 다시 맞춤
             </button>

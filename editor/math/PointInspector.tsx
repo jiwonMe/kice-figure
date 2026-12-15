@@ -123,12 +123,12 @@ export function PointInspector({
       }}
     >
       <div className="mc-drive-caption">
-        <strong title={label}>{direct ? label : '작도 좌표'}</strong>
+        <strong data-ui-hint={label}>{direct ? label : '작도 좌표'}</strong>
         {coordinatesText &&
           (canPosition ? (
             <button
               type="button"
-              title={id + '의 좌표로 이동 · ' + coordinatesText}
+              data-ui-hint="" aria-description={id + '의 좌표로 이동 · ' + coordinatesText}
               aria-label={id + '의 좌표 입력'}
               onClick={() => position('coordinates')}
             >
@@ -144,7 +144,7 @@ export function PointInspector({
           type="button"
           className="mc-drive-choice"
           aria-label={help}
-          title={help + ' · 도판에서 선택'}
+          data-ui-hint="" aria-description={help + ' · 도판에서 선택'}
           onClick={menu}
         >
           {current?.inactive || !canSwitch ? (
@@ -162,7 +162,7 @@ export function PointInspector({
             type="button"
             className="mc-drive-setup"
             aria-label={id + '의 드래그 설정 열기'}
-            title="드래그할 때 바꿀 값 선택"
+            data-ui-hint="" aria-description="드래그할 때 바꿀 값 선택"
             onClick={() => position('drag')}
           >
             <Settings2 aria-hidden />
@@ -174,7 +174,7 @@ export function PointInspector({
           type="button"
           className="mc-held-summary"
           onClick={changeHolds}
-          title={current.held.join(', ') + ' 위치 유지 · 고정할 점 변경'}
+          data-ui-hint="" aria-description={current.held.join(', ') + ' 위치 유지 · 고정할 점 변경'}
         >
           <LockKeyhole />
           {current.inactive

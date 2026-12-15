@@ -57,7 +57,7 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
       <div className="ms-duo">
         <button
           className="ms-field"
-          title="23.5°N, 적도, 23.5°S 중 없는 위선 추가"
+          data-ui-hint="" aria-description="23.5°N, 적도, 23.5°S 중 없는 위선 추가"
           onClick={() => add('tropics')}
           disabled={rows.length > 69}
         >
@@ -65,7 +65,7 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
         </button>
         <button
           className="ms-field"
-          title="30°N, 0°, 30°S 중 없는 위선의 눈금 추가"
+          data-ui-hint="" aria-description="30°N, 0°, 30°S 중 없는 위선의 눈금 추가"
           onClick={() => add('ticks')}
           disabled={rows.length > 69}
         >
@@ -85,7 +85,7 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
             </SearchSelect>
             <button
               aria-label="선택한 위경선 삭제"
-              title="선택한 위경선 삭제"
+              data-ui-hint=""
               onClick={() => update(rows.filter((_, j) => j !== i))}
             >
               <Trash2 />
@@ -136,7 +136,7 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
             {g.range && item && (
               <button
                 className="ms-link"
-                title="현재 화면에서 두 끝점 다시 잡기"
+                data-ui-hint="" aria-description="현재 화면에서 두 끝점 다시 잡기"
                 onClick={() => patch({ range: localGraticuleRange(m, g) ?? g.range })}
               >
                 구간 맞춤
@@ -229,14 +229,14 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
             <button
               className="ms-field"
               aria-label="각도 자동 표시"
-              title="좌표에 따라 기호 자동 표시"
+              data-ui-hint="" aria-description="좌표에 따라 기호 자동 표시"
               disabled={g.label === undefined}
               onClick={() => patch({ label: undefined })}
             >
               자동
             </button>
             <button
-              title="기호 위치 초기화"
+              data-ui-hint=""
               aria-label="기호 위치 초기화"
               disabled={!g.dx && !g.dy}
               onClick={() => patch({ dx: undefined, dy: undefined })}

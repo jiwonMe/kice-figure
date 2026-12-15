@@ -167,7 +167,7 @@ export function MapChoices({ s, box, creating, apply }: Props) {
                 >
                   <GripVertical />
                   <b>{layout.tiles[i].symbol}</b>
-                  <span title={name}>{name}</span>
+                  <span data-ui-hint={name}>{name}</span>
                   <button aria-label={name + ' 앞으로'} disabled={!i} onClick={() => move(i, i - 1)}>
                     <ArrowUp />
                   </button>

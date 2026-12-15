@@ -163,16 +163,16 @@ export function InkCanvas({ s, m, page }: { s: Ink; m: Plate; page: Size }) {
       </svg>
       {s.inline !== undefined && <Inline key={s.inline} m={m} s={s} i={s.inline} z={z} origin={{ x, y }} />}
       <div className="ink-zoom">
-        <button title="축소" onClick={() => zoom(1 / 1.25)}>
+        <button data-ui-hint="" aria-label="축소" onClick={() => zoom(1 / 1.25)}>
           <Minus />
         </button>
-        <button title="기본 배율로" onClick={s.reset}>
+        <button data-ui-hint="" aria-description="기본 배율로" onClick={s.reset}>
           {Math.round(s.zoom * 100)}%
         </button>
-        <button title="확대" onClick={() => zoom(1.25)}>
+        <button data-ui-hint="" aria-label="확대" onClick={() => zoom(1.25)}>
           <Plus />
         </button>
-        <button title="화면에 맞춤" onClick={s.reset}>
+        <button data-ui-hint="" aria-label="화면에 맞춤" onClick={s.reset}>
           <Maximize2 />
         </button>
       </div>

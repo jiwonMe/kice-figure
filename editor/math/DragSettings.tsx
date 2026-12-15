@@ -109,7 +109,7 @@ export function DragSettings({ source, motion, current, highlight, close, apply 
               {coords && (
                 <button
                   type="button"
-                  title={name + ' 좌표 함께 선택'}
+                  data-ui-hint="" aria-description={name + ' 좌표 함께 선택'}
                   aria-label={name + ' 좌표 모두'}
                   aria-pressed={active}
                   onClick={() => toggle(items)}
@@ -130,7 +130,7 @@ export function DragSettings({ source, motion, current, highlight, close, apply 
                     type="button"
                     aria-label={label}
                     aria-pressed={on}
-                    title={label + ' · ' + value}
+                    data-ui-hint="" aria-description={label + ' · ' + value}
                     className="mc-drag-toggle"
                     onClick={() => toggle([v])}
                   >

@@ -67,7 +67,7 @@ export function BoundaryList({ s }: { s: Studio }) {
           <button
             aria-label={'검색된 ' + category + ' 모두 선택'}
             disabled={!rows.length}
-            title={rows.length + '개 ' + category + ' 선택'}
+            data-ui-hint="" aria-description={rows.length + '개 ' + category + ' 선택'}
             onClick={(e) =>
               b.select(
                 b.listLayer,
@@ -155,7 +155,7 @@ export function BoundaryList({ s }: { s: Studio }) {
                   <button
                     aria-pressed={active}
                     aria-label={[q.group, q.name, category].filter(Boolean).join(' ')}
-                    title={
+                    data-ui-hint="" aria-description={
                       (q.group ? q.group + ' · ' : '') +
                       q.name +
                       (hidden ? ' · 인쇄에서 숨김' : '') +
@@ -185,7 +185,7 @@ export function BoundaryList({ s }: { s: Studio }) {
                   <button
                     className="ms-add"
                     aria-label={q.name + ' 확대'}
-                    title={b.local ? '두 지역이 보이도록 이동' : '두 나라가 보이도록 이동'}
+                    data-ui-hint="" aria-description={b.local ? '두 지역이 보이도록 이동' : '두 나라가 보이도록 이동'}
                     onClick={() => go(q.id)}
                   >
                     <Scan />

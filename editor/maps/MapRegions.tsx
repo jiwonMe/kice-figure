@@ -247,7 +247,7 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
                 </option>
               ))}
             </SearchSelect>
-            <button title="지역 제거" onClick={() => update([[path, rows.filter((r) => r !== current)]])}>
+            <button data-ui-hint="" aria-label="지역 제거" onClick={() => update([[path, rows.filter((r) => r !== current)]])}>
               <Trash2 />
             </button>
           </div>

@@ -48,26 +48,26 @@ export function StartDrawing({
     <section className="start-drawing" aria-label="그리기 시작">
       <h3>바로 그리기</h3>
       <div>
-        <button onClick={() => maps.start('koreaMap')} title="시도와 시군구를 선택해 기호와 음영 넣기">
+        <button onClick={() => maps.start('koreaMap')} data-ui-hint="" aria-description="시도와 시군구를 선택해 기호와 음영 넣기">
           <Map />한국 지도
         </button>
-        <button onClick={() => maps.start('worldMap')} title="국가와 지점을 검색하고 경로 그리기">
+        <button onClick={() => maps.start('worldMap')} data-ui-hint="" aria-description="국가와 지점을 검색하고 경로 그리기">
           <Globe2 />세계 지도
         </button>
-        <button onClick={() => maps.start('koreaMap','track')} title="한국 지도에서 도로와 철도 노선 그리기">
+        <button onClick={() => maps.start('koreaMap','track')} data-ui-hint="" aria-description="한국 지도에서 도로와 철도 노선 그리기">
           <Route />노선도
         </button>
-        <button onClick={() => maps.start('worldMap','zone')} title="세계 지도에서 해안선에 맞춰 음영이나 빗금 영역 그리기">
+        <button onClick={() => maps.start('worldMap','zone')} data-ui-hint="" aria-description="세계 지도에서 해안선에 맞춰 음영이나 빗금 영역 그리기">
           <Pentagon />영역 지도
         </button>
-        <button onClick={() => images.start()} title="이미지를 생성하거나 불러와 보조선과 설명 넣기"><ImageUp />삽화·주석</button>
-        <button onClick={lab.start} title="노면 응답 실험실 열기" aria-label="노면 응답 실험실"><CarFront />노면 실험실</button>
+        <button onClick={() => images.start()} data-ui-hint="" aria-description="이미지를 생성하거나 불러와 보조선과 설명 넣기"><ImageUp />삽화·주석</button>
+        <button onClick={lab.start} data-ui-hint="" aria-description="노면 응답 실험실 열기" aria-label="노면 응답 실험실"><CarFront />노면 실험실</button>
         {shortcuts.map(([key, label]) => {
           const [name, Icon, shortcut, tip] = definitions[key]
           return (
             <button
               key={key}
-              title={name + ' (' + shortcut + ') · ' + tip}
+              data-ui-hint="" aria-description={name + ' (' + shortcut + ') · ' + tip}
               aria-label={label + ' 도구 선택'}
               aria-pressed={tool === key}
               onClick={() => choose(key)}

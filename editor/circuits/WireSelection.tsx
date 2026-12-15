@@ -77,10 +77,10 @@ export function WireSelectionBar({
       <Scissors size={15} />
       <span>{Number(distance(...points).toFixed(1))} px</span>
       <span>양 끝 조절 · 수직으로 끌어 이동</span>
-      <button type="button" className="wire-remove" title="도선 구간 삭제 (Delete)" onClick={remove}>
+      <button type="button" className="wire-remove" data-ui-hint="" aria-description="도선 구간 삭제 (Delete)" onClick={remove}>
         <Trash2 /> 구간 삭제
       </button>
-      <button type="button" className="wire-dismiss" aria-label="구간 선택 취소" title="선택 취소 (Esc)" onClick={cancel}>
+      <button type="button" className="wire-dismiss" aria-label="구간 선택 취소" data-ui-hint="" aria-description="선택 취소 (Esc)" onClick={cancel}>
         <X />
       </button>
     </div>

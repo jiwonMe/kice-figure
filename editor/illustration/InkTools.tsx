@@ -45,7 +45,7 @@ export function InkToolbar({ s }: { s: Ink }) {
             key={key}
             aria-label={name + ' 도구'}
             aria-pressed={s.tool === key}
-            title={name + ' (' + k + ') · ' + hint}
+            data-ui-hint="" aria-description={name + ' (' + k + ') · ' + hint}
             onClick={() => s.activate(key)}
           >
             <Icon />
@@ -54,7 +54,7 @@ export function InkToolbar({ s }: { s: Ink }) {
       </div>
       <div className="ink-context">
         <small>{selected?.[4]}</small>
-        <button title="주석 속성" onClick={() => s.section('right')}>
+        <button data-ui-hint="" aria-label="주석 속성" onClick={() => s.section('right')}>
           <PanelRightOpen />
         </button>
       </div>
@@ -69,7 +69,7 @@ export function InkList({ s }: { s: Ink }) {
         <b>주석</b>
         <small>{m.notes.length}</small>
         <button
-          title="편집 가능한 주석 모두 선택"
+          data-ui-hint="" aria-description="편집 가능한 주석 모두 선택"
           onClick={() => s.select(m.notes.flatMap((n, i) => (!n.hidden && !n.locked ? [i] : [])))}
         >
           전체 선택
@@ -106,14 +106,14 @@ export function InkList({ s }: { s: Ink }) {
                   <span>{plateLabel(n)}</span>
                 </button>
                 <button
-                  title={n.locked ? '주석 잠금 해제' : '주석 잠그기'}
+                  data-ui-hint="" aria-label={n.locked ? '주석 잠금 해제' : '주석 잠그기'}
                   aria-pressed={!!n.locked}
                   onClick={() => s.apply((v) => ({ ...v, locked: !n.locked }), [i])}
                 >
                   {n.locked ? <Lock /> : <Unlock />}
                 </button>
                 <button
-                  title={n.hidden ? '주석 표시' : '주석 숨기기'}
+                  data-ui-hint="" aria-label={n.hidden ? '주석 표시' : '주석 숨기기'}
                   aria-pressed={!!n.hidden}
                   onClick={() => s.apply((v) => ({ ...v, hidden: !n.hidden }), [i])}
                 >
@@ -163,7 +163,7 @@ export function InkOptions({ s }: { s: Ink }) {
         <CheckBox checked={s.repeat} onCheckedChange={s.keep} />
         그린 뒤 도구 유지
       </label>
-      <label className="art-switch" title="Ctrl/⌘를 누른 채 그리면 잠시 끕니다.">
+      <label className="art-switch" data-ui-hint="Ctrl/⌘를 누른 채 그리면 잠시 끕니다.">
         <CheckBox checked={s.snap} onCheckedChange={s.magnet} />
         <Focus />
         가까운 윤곽에 맞춤

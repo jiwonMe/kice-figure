@@ -227,7 +227,7 @@ export function Rulers({ state, change, z, w, h, origin, art, bounds, active }: 
             className="manual-guide"
             aria-label={label}
             tabIndex={disabled ? -1 : 0}
-            title={label + ' · 더블클릭으로 위치 입력 · Alt 드래그로 복제 · 우클릭으로 관리'}
+            data-ui-hint="" aria-description={label + ' · 더블클릭으로 위치 입력 · Alt 드래그로 복제 · 우클릭으로 관리'}
             data-pass={disabled || undefined}
             style={{
               [line.axis === 'x' ? 'left' : 'top']: p,
@@ -264,7 +264,7 @@ export function Rulers({ state, change, z, w, h, origin, art, bounds, active }: 
             className="ruler-strip"
             data-axis={axis}
             aria-label={title}
-            title={
+            data-ui-hint="" aria-description={
               locked
                 ? '안내선 잠김 · 우클릭으로 해제'
                 : (x ? '아래로 끌어 가로' : '오른쪽으로 끌어 세로') +
@@ -283,7 +283,7 @@ export function Rulers({ state, change, z, w, h, origin, art, bounds, active }: 
         type="button"
         className="ruler-corner"
         aria-label="눈금자와 안내선 설정"
-        title="눈금자와 안내선 설정"
+        data-ui-hint=""
         onClick={(e) => context(e)}
       >
         {locked ? <Lock /> : <Ruler />}

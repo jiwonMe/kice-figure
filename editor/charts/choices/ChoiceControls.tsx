@@ -23,7 +23,7 @@ export function ChoiceControls({ mark: m, base, update }: Props) {
     return (
       <div className="science-row">
         <button
-          title="첫 줄은 머리글, 나머지 행은 번호가 붙은 선택지로 표시합니다"
+          data-ui-hint="" aria-description="첫 줄은 머리글, 나머지 행은 번호가 붙은 선택지로 표시합니다"
           onClick={() => write({ ...m, choices: m.rows!.length === 1 ? { header: false } : {} })}
         >
           <ListOrdered />

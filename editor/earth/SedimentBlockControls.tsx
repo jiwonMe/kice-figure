@@ -142,7 +142,7 @@ export function SedimentBlockControls(props: ScienceProps<Block>) {
       </div>
       <div className="science-row">
         <button
-          title="위로 한 층"
+          data-ui-hint=""
           aria-label="위로 한 층"
           disabled={i === 0}
           onClick={() => change(swapBed(m, i, -1))}
@@ -150,7 +150,7 @@ export function SedimentBlockControls(props: ScienceProps<Block>) {
           <ArrowUp />
         </button>
         <button
-          title="아래로 한 층"
+          data-ui-hint=""
           aria-label="아래로 한 층"
           disabled={i === layers.length - 1}
           onClick={() => change(swapBed(m, i, 1))}
@@ -189,7 +189,7 @@ export function SedimentBlockControls(props: ScienceProps<Block>) {
               <div className="science-row">
                 <button
                   disabled={!separate.length || separate.length > 256}
-                  title={
+                  data-ui-hint="" aria-description={
                     separate.length > 256
                       ? '무늬 간격을 넓혀 선을 256개 이하로 줄이세요'
                       : '윗면에서 선마다 시작 위치를 옮길 수 있습니다'

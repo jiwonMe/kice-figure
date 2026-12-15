@@ -179,7 +179,7 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
             </SearchSelect>
             <button
               aria-label="값 찍기"
-              title="선택한 계열에 값 찍기"
+              data-ui-hint="" aria-description="선택한 계열에 값 찍기"
               aria-pressed={active}
               onClick={() => (active ? finish() : choose('draw'))}
             >
@@ -191,7 +191,7 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
             {opts.tools(m, j, draw, leave)}
             <i />
             <button
-              title="축을 데이터에 맞추기"
+              data-ui-hint=""
               aria-label="축을 데이터에 맞추기"
               onClick={() => {
                 leave()
@@ -201,7 +201,7 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
               <Scaling />
             </button>
             <button
-              title="선택한 계열의 값을 비우고 새로 입력"
+              data-ui-hint="" aria-description="선택한 계열의 값을 비우고 새로 입력"
               aria-label="계열 값 비우기"
               onClick={() => {
                 const next = structuredClone(m)
@@ -212,7 +212,7 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
               <Trash2 />
             </button>
             <button
-              title="표 붙여넣기"
+              data-ui-hint=""
               aria-label="표 붙여넣기"
               onClick={() => {
                 leave()
@@ -224,7 +224,7 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
               <span>표 붙여넣기</span>
             </button>
             {active && (
-              <button className="plot-submit" title="완료 · Esc" aria-label="값 찍기 완료" onClick={finish}>
+              <button className="plot-submit" data-ui-hint="" aria-description="완료 · Esc" aria-label="값 찍기 완료" onClick={finish}>
                 <Check />
               </button>
             )}

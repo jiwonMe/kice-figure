@@ -192,7 +192,7 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div className="plot-ink-row">
-        <button aria-label="단면 선택" aria-pressed={!active} title="선택 · Esc" onClick={finish}>
+        <button aria-label="단면 선택" aria-pressed={!active} data-ui-hint="" aria-description="선택 · Esc" onClick={finish}>
           <MousePointer2 />
         </button>
         <i />
@@ -200,7 +200,7 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
           disabled={m.points.length >= maxSites}
           aria-label="지점 찍기"
           aria-pressed={mode === 'plant'}
-          title={help.plant}
+          data-ui-hint="" aria-description={help.plant}
           onClick={() => choose('plant')}
         >
           <MapPinPlus />
@@ -210,7 +210,7 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
           disabled={(m.levels?.length ?? 0) >= maxLevels}
           aria-label="고도선 그리기"
           aria-pressed={mode === 'level'}
-          title={help.level}
+          data-ui-hint="" aria-description={help.level}
           onClick={() => choose('level')}
         >
           <ListPlus />
@@ -219,21 +219,21 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
         <button
           aria-label="바람 그리기"
           aria-pressed={mode === 'wind'}
-          title={help.wind}
+          data-ui-hint="" aria-description={help.wind}
           onClick={() => choose('wind')}
         >
           <Wind />
           <span>바람</span>
         </button>
         {active ? (
-          <button className="plot-submit" onClick={finish} title="완료 · Enter">
+          <button className="plot-submit" onClick={finish} data-ui-hint="" aria-description="완료 · Enter">
             <Check />
             완료
           </button>
         ) : (
           <>
             {m.wind && (
-              <button aria-label="풍향 반전" title="풍향 반전" onClick={() => edit({ next: toggleWind(m), keys })}>
+              <button aria-label="풍향 반전" data-ui-hint="" onClick={() => edit({ next: toggleWind(m), keys })}>
                 <ArrowLeftRight />
               </button>
             )}
@@ -242,14 +242,14 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
                 <i />
                 <button
                   aria-label="비탈을 직선으로"
-                  title="직선으로 잇기"
+                  data-ui-hint="" aria-description="직선으로 잇기"
                   onClick={() => edit({ next: shapeSlope(m, part.i, true), keys })}
                 >
                   <MoveUpRight />
                 </button>
                 <button
                   aria-label="비탈을 곡선으로"
-                  title="부드러운 곡선으로 잇기"
+                  data-ui-hint="" aria-description="부드러운 곡선으로 잇기"
                   onClick={() => edit({ next: shapeSlope(m, part.i, false), keys })}
                 >
                   <Spline />
@@ -263,7 +263,7 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
                   disabled={points.every((i) => m.points[i].elevation <= (m.datum ?? 0))}
                   aria-label="높이 치수선"
                   aria-pressed={points.every((i) => m.points[i].measure?.kind === 'dimension')}
-                  title="선택한 지점의 높이 표시"
+                  data-ui-hint="" aria-description="선택한 지점의 높이 표시"
                   onClick={() => edit({ next: toggleMeasure(m, points, 'dimension'), keys })}
                 >
                   <ArrowUpDown />
@@ -271,7 +271,7 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
                 {points.length > 1 && (
                   <button
                     aria-label="고도 맞추기"
-                    title="마지막으로 선택한 지점에 고도 맞추기"
+                    data-ui-hint="" aria-description="마지막으로 선택한 지점에 고도 맞추기"
                     onClick={() => edit({ next: matchHeights(m, points), keys })}
                   >
                     <AlignVerticalJustifyCenter />
@@ -281,7 +281,7 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
                   <button
                     disabled={spaceSites(m, points) === m}
                     aria-label="가로 간격 맞추기"
-                    title="가로 간격 같게"
+                    data-ui-hint="" aria-description="가로 간격 같게"
                     onClick={() => edit({ next: spaceSites(m, points), keys })}
                   >
                     <AlignHorizontalSpaceAround />

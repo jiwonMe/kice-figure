@@ -137,18 +137,18 @@ function Studio({ source, page, insert, close, ink }: { ink: Ink } & TraceProps)
           그래프 따기
         </DialogTitle>
         <DialogDescription>원본에서 선을 찾아 편집 가능한 그래프로 옮깁니다.</DialogDescription>
-        <button aria-label="되돌리기" title="되돌리기 (Ctrl / ⌘ Z)" disabled={!t.canUndo} onClick={() => t.undo()}>
+        <button aria-label="되돌리기" data-ui-hint="" aria-description="되돌리기 (Ctrl / ⌘ Z)" disabled={!t.canUndo} onClick={() => t.undo()}>
           <Undo2 />
         </button>
         <button
           aria-label="다시 실행"
-          title="다시 실행 (Ctrl / ⌘ Shift Z)"
+          data-ui-hint="" aria-description="다시 실행 (Ctrl / ⌘ Shift Z)"
           disabled={!t.canRedo}
           onClick={() => t.undo(true)}
         >
           <Redo2 />
         </button>
-        <button aria-label="그래프 따기 닫기" title="닫기" disabled={saving} onClick={close}>
+        <button aria-label="그래프 따기 닫기" data-ui-hint="" aria-description="닫기" disabled={saving} onClick={close}>
           <X />
         </button>
       </header>
@@ -166,7 +166,7 @@ function Studio({ source, page, insert, close, ink }: { ink: Ink } & TraceProps)
                 <i />
                 <button
                   aria-label="경유점 계속 추가"
-                  title="여러 구간을 이어서 그리기 (Shift)"
+                  data-ui-hint="" aria-description="여러 구간을 이어서 그리기 (Shift)"
                   aria-pressed={t.more}
                   onClick={() => t.via(!t.more)}
                 >
@@ -176,7 +176,7 @@ function Studio({ source, page, insert, close, ink }: { ink: Ink } & TraceProps)
               </>
             )}
             {tool === 'points' && (
-              <button aria-label="새 점 계열" title="새 점 계열" onClick={() => t.focus('')}>
+              <button aria-label="새 점 계열" data-ui-hint="" onClick={() => t.focus('')}>
                 <Plus />
                 <span>새 계열</span>
               </button>
@@ -186,7 +186,7 @@ function Studio({ source, page, insert, close, ink }: { ink: Ink } & TraceProps)
           <div className="trace-prompt" data-error={!!t.notice}>
             <span role={t.notice ? 'alert' : 'status'}>{t.notice || help}</span>
             {!!partial.length && (
-              <button onClick={t.cancel} title="현재 선 취소 (Esc)">
+              <button onClick={t.cancel} data-ui-hint="" aria-description="현재 선 취소 (Esc)">
                 취소
               </button>
             )}
@@ -205,14 +205,14 @@ function Studio({ source, page, insert, close, ink }: { ink: Ink } & TraceProps)
             {!traces.length && <p>원본은 저장하지 않고 축, 곡선, 점만 도판에 추가합니다.</p>}
             {traces.map((s, i) => (
               <div className="trace-result" key={s.id} data-active={s.id === t.focused}>
-                <button title="점 위치 조절" onClick={() => t.focus(s.id)}>
+                <button data-ui-hint="" aria-description="점 위치 조절" onClick={() => t.focus(s.id)}>
                   {s.method === 'points' ? <ChartScatter /> : s.method === 'curve' ? <ChartSpline /> : <Minus />}
                   {s.id}
                   <small>{s.knots.length}점</small>
                 </button>
                 {s.method !== 'points' && (
                   <button
-                    title="점선으로 표시"
+                    data-ui-hint="" aria-description="점선으로 표시"
                     aria-label={s.id + ' 점선'}
                     aria-pressed={!!s.dashed}
                     onClick={() => t.patch(s.id, { dashed: !s.dashed })}
@@ -222,7 +222,7 @@ function Studio({ source, page, insert, close, ink }: { ink: Ink } & TraceProps)
                     </svg>
                   </button>
                 )}
-                <button title="계열 삭제" aria-label={i + 1 + '번 계열 삭제'} onClick={() => t.patch(s.id)}>
+                <button data-ui-hint="" aria-description="계열 삭제" aria-label={i + 1 + '번 계열 삭제'} onClick={() => t.patch(s.id)}>
                   <Trash2 />
                 </button>
               </div>
@@ -233,7 +233,7 @@ function Studio({ source, page, insert, close, ink }: { ink: Ink } & TraceProps)
             <h3>
               <Axis3d />
               좌표축
-              <button onClick={t.resetBox} title="원본에서 다시 찾기">
+              <button onClick={t.resetBox} data-ui-hint="" aria-description="원본에서 다시 찾기">
                 축 다시 찾기
               </button>
             </h3>
@@ -284,7 +284,7 @@ function Studio({ source, page, insert, close, ink }: { ink: Ink } & TraceProps)
         <button disabled={saving} onClick={close}>
           닫기
         </button>
-        <button className="trace-apply" disabled={!ready} title="Ctrl / ⌘ + Enter" onClick={() => void submit()}>
+        <button className="trace-apply" disabled={!ready} data-ui-hint="" aria-description="Ctrl / ⌘ + Enter" onClick={() => void submit()}>
           {saving ? <LoaderCircle className="animate-spin" /> : <Plus />}
           {traces.length ? '그래프 추가' : '좌표축만 추가'}
         </button>

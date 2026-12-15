@@ -167,7 +167,7 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
           <button
             key={k}
             aria-label={name + ' 놓기'}
-            title={name + ' 놓기'}
+            data-ui-hint=""
             aria-pressed={mode === k}
             onClick={() => {
               leave()
@@ -182,7 +182,7 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
         ))}
         <button
           aria-label="같은 시간 간격으로 5등분"
-          title="선택한 경로를 같은 시간 간격으로 5등분"
+          data-ui-hint="" aria-description="선택한 경로를 같은 시간 간격으로 5등분"
           onClick={() => {
             finish()
             editPart('arcs:' + curve.arc.id, sampleTimes(m, curve.arc.id, 5))
@@ -192,7 +192,7 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
           <span>5등분</span>
         </button>
         {mode && (
-          <button className="plot-submit" title="배치 마치기" aria-label="운동 경로 배치 완료" onClick={finish}>
+          <button className="plot-submit" data-ui-hint="" aria-description="배치 마치기" aria-label="운동 경로 배치 완료" onClick={finish}>
             <Check />
           </button>
         )}

@@ -45,7 +45,7 @@ export function PointCoordinates(props: Props) {
       onOpenChange={(on) => set(on ? (canPosition ? 'coordinates' : 'values') : undefined)}
     >
       <Popover.Trigger asChild>
-        <button type="button" className="mc-position-button" aria-label={id + ' ' + label} title={label}>
+        <button type="button" className="mc-position-button" aria-label={id + ' ' + label} data-ui-hint="" aria-description={label}>
           {canPosition ? <LocateFixed aria-hidden /> : <SlidersHorizontal aria-hidden />}
         </button>
       </Popover.Trigger>
@@ -195,8 +195,8 @@ function CoordinateEntry({
         <strong>
           {id} {adjusting ? '연결값 조절' : '좌표로 이동'}
         </strong>
-        <small title={caption}>{caption}</small>
-        <button type="button" title="닫기 (Esc)" aria-label="좌표 입력 닫기" onClick={() => set()}>
+        <small data-ui-hint={caption}>{caption}</small>
+        <button type="button" data-ui-hint="" aria-description="닫기 (Esc)" aria-label="좌표 입력 닫기" onClick={() => set()}>
           <X />
         </button>
       </PointPanelHeader>
@@ -237,7 +237,7 @@ function CoordinateEntry({
             return (
               <label
                 key={key}
-                title={fixed ? name + ' 좌표는 고정되어 있습니다' : '숫자나 계산식 입력 · 비워 두면 자동 계산'}
+                data-ui-hint={fixed ? name + ' 좌표는 고정되어 있습니다' : '숫자나 계산식 입력 · 비워 두면 자동 계산'}
               >
                 <span>{name}</span>
                 <input

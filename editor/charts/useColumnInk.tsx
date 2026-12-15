@@ -243,7 +243,7 @@ export function useColumnInk({
           <div className="plot-ink-row">
             <button
               aria-label="막대 그리기"
-              title="막대 그리기"
+              data-ui-hint=""
               aria-pressed={painting}
               onClick={() => (painting ? finish() : select(id, 'paint'))}
             >
@@ -251,18 +251,18 @@ export function useColumnInk({
               <span>막대 그리기</span>
             </button>
             <i />
-            <button aria-label="막대 범주 추가" title="범주 추가" onClick={() => add('group')}>
+            <button aria-label="막대 범주 추가" data-ui-hint="" aria-description="범주 추가" onClick={() => add('group')}>
               <Rows2 />
               <span>범주 +</span>
             </button>
-            <button aria-label="막대 계열 추가" title="계열 추가" onClick={() => add('series')}>
+            <button aria-label="막대 계열 추가" data-ui-hint="" aria-description="계열 추가" onClick={() => add('series')}>
               <Columns2 />
               <span>계열 +</span>
             </button>
             {m.series.length > 1 && (
               <button
                 aria-label="누적 막대"
-                title="누적 막대 전환"
+                data-ui-hint="" aria-description="누적 막대 전환"
                 aria-pressed={m.mode === 'stacked'}
                 onClick={() => editPart(same, arrangeColumns(m, m.mode === 'stacked' ? 'grouped' : 'stacked'))}
               >
@@ -273,7 +273,7 @@ export function useColumnInk({
             {m.series.length > 1 && (
               <button
                 aria-label="100% 누적 막대"
-                title={hasNegative ? '음수는 구성비로 표시할 수 없습니다' : '합계를 100%로 맞춰 구성비 비교'}
+                data-ui-hint="" aria-description={hasNegative ? '음수는 구성비로 표시할 수 없습니다' : '합계를 100%로 맞춰 구성비 비교'}
                 aria-pressed={m.mode === 'percent'}
                 disabled={hasNegative}
                 onClick={() => editPart(same, arrangeColumns(m, m.mode === 'percent' ? 'grouped' : 'percent'))}
@@ -283,7 +283,7 @@ export function useColumnInk({
             )}
             <button
               aria-label="가로 막대"
-              title="가로 막대 전환"
+              data-ui-hint="" aria-description="가로 막대 전환"
               aria-pressed={!!m.horizontal}
               onClick={() => editPart(same, arrangeColumns(m, m.mode ?? 'grouped', !m.horizontal))}
             >
@@ -292,7 +292,7 @@ export function useColumnInk({
             <i />
             <button
               aria-label="표 붙여넣기"
-              title="표 붙여넣기"
+              data-ui-hint=""
               onClick={() => {
                 leave()
                 write({ source: m, text: '' })
@@ -302,7 +302,7 @@ export function useColumnInk({
               <span>표 붙여넣기</span>
             </button>
             {painting && (
-              <button className="plot-submit" aria-label="막대 그리기 완료" title="완료 (Enter)" onClick={finish}>
+              <button className="plot-submit" aria-label="막대 그리기 완료" data-ui-hint="" aria-description="완료 (Enter)" onClick={finish}>
                 <Check />
                 <span>완료</span>
               </button>

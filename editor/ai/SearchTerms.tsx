@@ -26,7 +26,7 @@ export function SearchTerms({ ai }: { ai: Assistant }) {
       <div role="status" className="ai-terms">
         <LoaderCircle className="ai-spin" />
         <span>이미지에서 기출 검색어 추출 중</span>
-        <button aria-label="이미지 검색 중지" title="검색 중지" onClick={look.stop}>
+        <button aria-label="이미지 검색 중지" data-ui-hint="" aria-description="검색 중지" onClick={look.stop}>
           <Square />
         </button>
       </div>
@@ -52,10 +52,10 @@ export function SearchTerms({ ai }: { ai: Assistant }) {
             if (e.key === 'Escape') set(undefined)
           }}
         />
-        <button aria-label="검색어 적용" title="검색어 적용" onClick={apply}>
+        <button aria-label="검색어 적용" data-ui-hint="" onClick={apply}>
           <Check />
         </button>
-        <button aria-label="검색어 수정 취소" title="취소" onClick={() => set(undefined)}>
+        <button aria-label="검색어 수정 취소" data-ui-hint="" aria-description="취소" onClick={() => set(undefined)}>
           <X />
         </button>
       </div>
@@ -80,7 +80,7 @@ export function SearchTerms({ ai }: { ai: Assistant }) {
         <button
           aria-label="이미지 검색어 수정"
           className="ai-phrase"
-          title={
+          data-ui-hint="" aria-description={
             (value || suggestion) +
             ' · 클릭해서 검색어 수정' +
             (look.tokens ? ' · 검색어 추출 ' + look.tokens.toLocaleString() + ' 토큰' : '')
@@ -91,7 +91,7 @@ export function SearchTerms({ ai }: { ai: Assistant }) {
           <Pencil />
         </button>
         {look.custom ? (
-          <button aria-label="자동 검색어 복원" title="자동 검색어 복원" onClick={look.reset}>
+          <button aria-label="자동 검색어 복원" data-ui-hint="" onClick={look.reset}>
             <RotateCcw />
           </button>
         ) : look.problem || (look.waiting && c.lookup === 'submit') ? (
@@ -99,7 +99,7 @@ export function SearchTerms({ ai }: { ai: Assistant }) {
             className="ai-lookup-run"
             onClick={look.run}
             aria-label="이미지 검색 실행"
-            title="모델에 검색어 추출을 한 번 요청합니다"
+            data-ui-hint="" aria-description="모델에 검색어 추출을 한 번 요청합니다"
           >
             <RefreshCw />
             {look.problem ? '다시 검색' : '지금 검색'}

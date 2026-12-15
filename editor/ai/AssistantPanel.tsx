@@ -73,7 +73,7 @@ function Action({
   disabled?: boolean
 }) {
   return (
-    <button className="ai-icon" title={name} aria-label={name} onClick={onClick} disabled={disabled}>
+    <button className="ai-icon" data-ui-hint="" aria-label={name} onClick={onClick} disabled={disabled}>
       {children}
     </button>
   )
@@ -175,7 +175,7 @@ function Welcome({ ai, blank }: { ai: Assistant; blank: boolean }) {
       <div className="ai-examples">
         {(ai.mathMode ? (blank ? mathSamples : mathEdits) : blank ? samples : edits).map(
           ({ Icon, topic, text }) => (
-            <button key={topic} onClick={() => prompt(ai, text)} title={text}>
+            <button key={topic} onClick={() => prompt(ai, text)} data-ui-hint="" aria-description={text}>
               <Icon />
               <span>{topic}</span>
               <ArrowUpRight />
@@ -259,7 +259,7 @@ function SourceList({ ai, close }: { ai: Assistant; close: () => void }) {
           return (
             <button
               key={row.id}
-              title={row.evidence || row.id}
+              data-ui-hint="" aria-description={row.evidence || row.id}
               disabled={!pinned && ai.pins.length >= 3}
               aria-pressed={pinned}
               onClick={() => (pinned ? ai.remove(row.id) : ai.addPin(row.id))}
@@ -295,7 +295,7 @@ function Sources({ items, ai, open }: { items: Source[]; ai?: Assistant; open?: 
         const via = row.via?.startsWith('사진 ') || row.via === '이미지 검색' ? row.via : undefined
         const title = (row.via ? row.via + ' · ' : '') + caption(row) + (row.sub ? ' · ' + row.sub : '')
         return (
-          <div key={row.id} title={title}>
+          <div key={row.id} data-ui-hint={title}>
             <Thumb row={row} />
             {via && <small className="ai-via">{via}</small>}
             {ai ? (
@@ -307,7 +307,7 @@ function Sources({ items, ai, open }: { items: Source[]; ai?: Assistant; open?: 
                 {row.duplicateImage && row.editable && (
                   <button
                     className="ai-icon ai-open-source"
-                    title="편집 가능한 기출을 새 탭에서 열기"
+                    data-ui-hint="" aria-description="편집 가능한 기출을 새 탭에서 열기"
                     aria-label="기출 편집본 새 탭에서 열기"
                     onClick={() => ai.openExample(row.id)}
                   >
@@ -376,7 +376,7 @@ function Result({ ai, job, fold }: { ai: Assistant; job: Run; fold: () => void }
       <div className="ai-said">{job.task}</div>
       <div className="ai-small">
         {job.subject && (
-          <span className="ai-job-context" title={job.subject}>
+          <span className="ai-job-context" data-ui-hint={job.subject}>
             선택 참조 · {job.subject}
           </span>
         )}
@@ -384,7 +384,7 @@ function Result({ ai, job, fold }: { ai: Assistant; job: Run; fold: () => void }
         {job.items.length ? ' · 기출 ' + job.items.length + '개 참고' : ''}
       </div>
       {!!job.queries.length && (
-        <div className="ai-job-words" title="이미지 검색어">
+        <div className="ai-job-words" data-ui-hint="이미지 검색어">
           <Search />
           {job.queries.join(' · ')}
         </div>
@@ -424,7 +424,7 @@ function Result({ ai, job, fold }: { ai: Assistant; job: Run; fold: () => void }
                 key={i}
                 aria-pressed={i === ai.index}
                 onClick={() => inspect(i)}
-                title={v.summary}
+                data-ui-hint="" aria-description={v.summary}
                 aria-label={'변경안 ' + (i + 1) + ' 미리보기'}
               >
                 <img src={v.image} alt="" />
@@ -562,7 +562,7 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
           <button
             disabled={busy}
             aria-label="참고 기출 선택"
-            title="참고 기출을 직접 선택하거나 자동 검색을 끕니다"
+            data-ui-hint="" aria-description="참고 기출을 직접 선택하거나 자동 검색을 끕니다"
             onClick={choose}
           >
             <Images />
@@ -570,7 +570,7 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
           </button>
           {(!blank || !!scope) && (
             <button
-              title={scope ? '수정 범위를 전체 도판으로 변경' : '선택한 레이어만 수정하도록 제한'}
+              data-ui-hint="" aria-description={scope ? '수정 범위를 전체 도판으로 변경' : '선택한 레이어만 수정하도록 제한'}
               disabled={!!current || busy || (!scope && !count)}
               aria-pressed={!!scope}
               onClick={() => ai.limit(!scope)}
@@ -620,13 +620,13 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
           }}
         />
         <div className="ai-row">
-          <button className="ai-choose-model" title={name + ' · 연결 및 검토 설정'} onClick={() => ai.setup(true)}>
+          <button className="ai-choose-model" data-ui-hint="" aria-description={name + ' · 연결 및 검토 설정'} onClick={() => ai.setup(true)}>
             <Sparkles />
             <span>{name}</span>
             <ChevronDown />
           </button>
           {busy ? (
-            <button className="ai-send" onClick={ai.stop} aria-label="AI 생성 중지" title="중지">
+            <button className="ai-send" onClick={ai.stop} aria-label="AI 생성 중지" data-ui-hint="" aria-description="중지">
               <Square fill="currentColor" />
             </button>
           ) : (
@@ -634,7 +634,7 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
               className="ai-send"
               onClick={send}
               disabled={!ai.request || ai.files.pending || locked || ai.settings || !!c.loading}
-              title={!ai.prompt.trim() && ai.files.images.length ? ai.imageTask : '요청 보내기 ↵'}
+              data-ui-hint="" aria-description={!ai.prompt.trim() && ai.files.images.length ? ai.imageTask : '요청 보내기 ↵'}
               aria-label="AI 요청 보내기"
             >
               <ArrowUp />
@@ -652,7 +652,7 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
       ) : (
         <div
           className="ai-hint"
-          title="도판과 선택한 자료를 모델로 보냅니다. 형식 오류가 나면 추가 요청 없이 멈춥니다."
+          data-ui-hint="도판과 선택한 자료를 모델로 보냅니다. 형식 오류가 나면 추가 요청 없이 멈춥니다."
         >
           {c.configured && c.reviews > 0 ? (
             <button
@@ -660,7 +660,7 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
               disabled={busy}
               aria-label="이미지 검토 생략"
               aria-pressed={ai.once}
-              title="이번 탭에서 도판 생성 1회만 요청하도록 전환합니다. 첨부 이미지 검색은 별도입니다."
+              data-ui-hint="" aria-description="이번 탭에서 도판 생성 1회만 요청하도록 전환합니다. 첨부 이미지 검색은 별도입니다."
               onClick={() => ai.single(!ai.once)}
             >
               {ai.once ? <Check /> : <RefreshCw />}
@@ -706,7 +706,7 @@ export function AssistantPanel({ ai, blank, fold }: { ai: Assistant; blank: bool
         <strong>도판 AI</strong>
         <button
           className="ai-art-launch"
-          title="평가원 삽화 생성·주석"
+          data-ui-hint=""
           aria-label="평가원 삽화 생성·주석"
           disabled={ai.busy}
           onClick={() =>

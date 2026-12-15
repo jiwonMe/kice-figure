@@ -58,7 +58,7 @@ export function BitmapControls(props: ScienceProps<BitmapPlateMark>) {
                 {n.locked && <Lock size={12} />}
                 <span className="truncate">{plateLabel(n)}</span>
               </button>
-              <button title={n.hidden ? '표시' : '숨기기'} onClick={() => set(['notes', j, 'hidden'], !n.hidden)}>
+              <button data-ui-hint="" aria-label={n.hidden ? '표시' : '숨기기'} onClick={() => set(['notes', j, 'hidden'], !n.hidden)}>
                 {n.hidden ? <EyeOff size={14} /> : <Eye size={14} />}
               </button>
             </div>

@@ -115,7 +115,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
       }}
     >
       <header className="art-heading">
-        <button type="button" onClick={close} title="돌아가기">
+        <button type="button" onClick={close} data-ui-hint="" aria-label="돌아가기">
           <ArrowLeft />
         </button>
         <h3>이미지 연결</h3>

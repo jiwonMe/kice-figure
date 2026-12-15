@@ -33,7 +33,7 @@ export function RainfallFields({ mark: m, base, update }: ScienceProps<SignalPlo
         {fit !== m && (
           <button
             onClick={() => apply(fit)}
-            title="도판의 인쇄 크기를 유지하고 범위 밖의 자료까지 축을 확장합니다"
+            data-ui-hint="" aria-description="도판의 인쇄 크기를 유지하고 범위 밖의 자료까지 축을 확장합니다"
           >
             <Expand />축 맞춤
           </button>
@@ -63,7 +63,7 @@ export function RainfallFields({ mark: m, base, update }: ScienceProps<SignalPlo
               </div>
               <button
                 onClick={() => apply(duplicateRainSite(m))}
-                title="마지막 지점의 값과 모양을 복사해 새 지점을 만듭니다"
+                data-ui-hint="" aria-description="마지막 지점의 값과 모양을 복사해 새 지점을 만듭니다"
               >
                 <Copy /> 마지막 지점 복제
               </button>

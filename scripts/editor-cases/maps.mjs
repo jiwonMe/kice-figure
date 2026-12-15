@@ -2128,7 +2128,7 @@ export default {
     assert.equal(await input(page, "경로 1 모양").getAttribute("data-value"), "curve");
     await selectChoice(input(page, "경로 1 화살표"), "end");
     await input(page, "경로 1 점선").check();
-    await studio(page).locator('button[title="경로 1 방향 바꾸기"]').click();
+    await studio(page).getByRole('button', {name: "경로 1 방향 바꾸기", exact: true}).click();
     await wait(350);
     await shot("map-route-bend");
     await result(page);
@@ -3396,7 +3396,7 @@ export default {
     assert(await button(dlg, "자료 적용").isEnabled());
     await dlg.locator(".ms-data-preview").evaluate((el) => (el.scrollTop = el.scrollHeight));
     await wait();
-    assert((await dlg.locator(".mc-sheet-row").last().getAttribute("title")).includes("4516행"));
+    assert((await dlg.locator(".mc-sheet-row").last().getAttribute("aria-description")).includes("4516행"));
     await shot("map-categories-all-preview");
     await button(dlg, "자료 적용").click();
     await st.locator("[data-ms=categoryLegend]").waitFor();

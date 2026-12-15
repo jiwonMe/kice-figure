@@ -435,7 +435,7 @@ export function TableCanvas(props: Props) {
               aria-colspan={c.colSpan}
               aria-rowspan={c.rowSpan}
               style={cellStyle(c)}
-              title={
+              data-ui-hint={
                 c.id + ' · 더블클릭으로 입력·답란·밑줄 · Shift 범위 선택 · Ctrl/⌘ 추가 선택 · 우클릭으로 표 편집'
               }
             >
@@ -461,7 +461,7 @@ export function TableCanvas(props: Props) {
           className="table-grab"
           data-layer={id}
           aria-label="표 이동"
-          title="표 전체 이동 · 우클릭으로 레이어 메뉴"
+          data-ui-hint="표 전체 이동 · 우클릭으로 레이어 메뉴"
         >
           <Grip />
         </span>
@@ -479,7 +479,7 @@ export function TableCanvas(props: Props) {
                 key={axis + i}
                 className="table-caption"
                 aria-label={name + axis + ' 선택'}
-                title={name + axis + ' 선택 · Shift로 범위 선택'}
+                data-ui-hint="" aria-description={name + axis + ' 선택 · Shift로 범위 선택'}
                 aria-pressed={list.every((q) => chosen.has(q))}
                 onClick={(e) => pickLine(col, i, e)}
                 style={
@@ -511,7 +511,7 @@ export function TableCanvas(props: Props) {
         )}
         <button
           className="table-plus add-column"
-          title="오른쪽에 열 추가"
+          data-ui-hint=""
           aria-label="오른쪽에 열 추가"
           onClick={() => line('col', columns.length)}
         >
@@ -519,7 +519,7 @@ export function TableCanvas(props: Props) {
         </button>
         <button
           className="table-plus add-row"
-          title="아래에 행 추가"
+          data-ui-hint=""
           aria-label="아래에 행 추가"
           onClick={() => line('row', rows.length)}
         >
@@ -537,14 +537,14 @@ export function TableCanvas(props: Props) {
           >
             <div className="plot-ink-row">
               <b>{label}</b>
-              <button onClick={() => begin(active)} title="셀 입력 (Enter)" aria-label="셀 입력">
+              <button onClick={() => begin(active)} data-ui-hint="" aria-description="셀 입력 (Enter)" aria-label="셀 입력">
                 <TextCursorInput />
               </button>
-              <button aria-label="셀 병합" title="선택한 셀 병합" disabled={!canMerge} onClick={merge}>
+              <button aria-label="셀 병합" data-ui-hint="" aria-description="선택한 셀 병합" disabled={!canMerge} onClick={merge}>
                 <TableCellsMerge />
                 <span>병합</span>
               </button>
-              <button aria-label="병합 해제" title="병합 해제" disabled={!canSplit} onClick={split}>
+              <button aria-label="병합 해제" data-ui-hint="" disabled={!canSplit} onClick={split}>
                 <TableCellsSplit />
               </button>
               <i />
@@ -553,7 +553,7 @@ export function TableCanvas(props: Props) {
                   <button
                     className="table-half"
                     aria-label="대각선 윗칸 편집"
-                    title="윗칸 편집 · Tab으로 아랫칸으로 이동"
+                    data-ui-hint="" aria-description="윗칸 편집 · Tab으로 아랫칸으로 이동"
                     onClick={() => begin(active, 0)}
                   >
                     윗칸
@@ -561,7 +561,7 @@ export function TableCanvas(props: Props) {
                   <button
                     className="table-half"
                     aria-label="대각선 아랫칸 편집"
-                    title="아랫칸 편집"
+                    data-ui-hint="" aria-description="아랫칸 편집"
                     onClick={() => begin(active, 1)}
                   >
                     아랫칸
@@ -570,12 +570,12 @@ export function TableCanvas(props: Props) {
                     aria-label="꺾은 머리글"
                     aria-pressed={folded}
                     data-current={folded}
-                    title="양끝을 꺾어 넓은 셀의 두 제목을 위아래에 놓기"
+                    data-ui-hint="" aria-description="양끝을 꺾어 넓은 셀의 두 제목을 위아래에 놓기"
                     onClick={toggleFold}
                   >
                     <FoldGlyph up={up} />
                   </button>
-                  <button aria-label="대각선 방향 바꾸기" title="대각선 방향 바꾸기" onClick={flipDivider}>
+                  <button aria-label="대각선 방향 바꾸기" data-ui-hint="" onClick={flipDivider}>
                     <FlipHorizontal2 />
                   </button>
                 </>
@@ -590,7 +590,7 @@ export function TableCanvas(props: Props) {
                   <button
                     key={a}
                     aria-label={'셀 ' + name + ' 정렬'}
-                    title={name + ' 정렬'}
+                    data-ui-hint="" aria-description={name + ' 정렬'}
                     data-current={a === align}
                     onClick={() => paint({ align: a })}
                   >
@@ -610,7 +610,7 @@ export function TableCanvas(props: Props) {
                 aria-label="대각선 머리글"
                 aria-pressed={!!diagonal}
                 data-current={!!diagonal}
-                title="셀에 대각선 머리글 넣기 · 두 칸을 각각 더블클릭하여 편집"
+                data-ui-hint="" aria-description="셀에 대각선 머리글 넣기 · 두 칸을 각각 더블클릭하여 편집"
                 onClick={toggleDivider}
               >
                 <DiagonalGlyph up={up} />
@@ -618,7 +618,7 @@ export function TableCanvas(props: Props) {
               </button>
               <button
                 aria-label="분수 셀"
-                title="분수와 일반 텍스트 전환"
+                data-ui-hint="" aria-description="분수와 일반 텍스트 전환"
                 aria-pressed={fraction}
                 onClick={() => change(() => fractionCells(m, selected, !fraction))}
               >
@@ -630,7 +630,7 @@ export function TableCanvas(props: Props) {
                 <button
                   key={fill}
                   aria-label={['흰색', '연회색', '회색', '하늘색'][i] + ' 셀 배경'}
-                  title={fill}
+                  data-ui-hint="" aria-description={fill}
                   onClick={() => paint({ fill })}
                 >
                   <span className="table-swatch" style={{ background: fill }} />
@@ -645,7 +645,7 @@ export function TableCanvas(props: Props) {
                 <span className="table-swatch" style={{ background: active.style.fill ?? '#ffffff' }} />
               </PaintButton>
               <i />
-              <button aria-label="셀 선택 해제" title="셀 선택 해제 (Esc)" onClick={() => select(undefined)}>
+              <button aria-label="셀 선택 해제" data-ui-hint="" aria-description="셀 선택 해제 (Esc)" onClick={() => select(undefined)}>
                 <Check />
               </button>
             </div>

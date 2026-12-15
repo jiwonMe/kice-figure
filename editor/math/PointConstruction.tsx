@@ -47,7 +47,7 @@ export function PointConstruction(props: Props) {
           data-slot="point-construct"
           className={compact ? 'mc-position-button' : 'mc-motion'}
           aria-label={name}
-          title={name}
+          data-ui-hint=""
         >
           <DraftingCompass aria-hidden />
           {!compact && (
@@ -61,7 +61,7 @@ export function PointConstruction(props: Props) {
       {props.startLink && (
         <button
           type="button"
-          title={caption}
+          data-ui-hint=""
           aria-label={caption}
           className="mc-position-button mc-link-points"
           aria-haspopup="dialog"
@@ -163,7 +163,7 @@ function ConstructionForm({
             type="button"
             className="mc-rel-switch"
             aria-label="작도 조건"
-            title="작도 조건"
+            data-ui-hint=""
             onClick={startRules}
           >
             <RelationIcon />
@@ -175,7 +175,7 @@ function ConstructionForm({
             좌표 연결
           </button>
         )}
-        <button type="button" title="닫기 (Esc)" aria-label="작도 취소" onClick={close}>
+        <button type="button" data-ui-hint="" aria-description="닫기 (Esc)" aria-label="작도 취소" onClick={close}>
           <X />
         </button>
       </PointPanelHeader>
@@ -185,7 +185,7 @@ function ConstructionForm({
             <button
               type="button"
               key={id}
-              title={id + '부터 시작'}
+              data-ui-hint=""
               aria-label={id + '부터 시작'}
               onClick={() => reorder([...ids.slice(i), ...ids.slice(0, i)])}
             >
@@ -196,7 +196,7 @@ function ConstructionForm({
         </div>
         <button
           type="button"
-          title="순서 뒤집기"
+          data-ui-hint=""
           aria-label="순서 뒤집기"
           onClick={() => reorder([...ids].reverse())}
         >

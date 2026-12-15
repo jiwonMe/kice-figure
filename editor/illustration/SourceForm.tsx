@@ -60,7 +60,7 @@ export function SourceForm({ s, a }: { s: Ink; a: Art }) {
         className="art-server"
         disabled={c.loading}
         onClick={() => s.left('settings')}
-        title="이미지 연결 설정"
+        data-ui-hint="" aria-description="이미지 연결 설정"
       >
         <Settings2 />
         <span>
@@ -128,7 +128,7 @@ export function SourceForm({ s, a }: { s: Ink; a: Art }) {
         {suggestions.map(([label, style, text]) => (
           <button
             key={style}
-            title={text}
+            data-ui-hint="" aria-description={text}
             onClick={() => {
               a.choose(style)
               a.type(text)
@@ -152,7 +152,7 @@ export function SourceForm({ s, a }: { s: Ink; a: Art }) {
               <b>참고 이미지</b>
               <small>생성 시 함께 전송</small>
             </span>
-            <button onClick={() => a.ref(undefined)} title="참고 이미지 빼기">
+            <button onClick={() => a.ref(undefined)} data-ui-hint="" aria-label="참고 이미지 빼기">
               <X />
             </button>
           </div>
@@ -160,7 +160,7 @@ export function SourceForm({ s, a }: { s: Ink; a: Art }) {
             <button
               className="art-subtle art-annotate-mobile"
               onClick={a.annotate}
-              title="기기에 있는 이미지를 복사합니다. AI를 호출하지 않습니다."
+              data-ui-hint="" aria-description="기기에 있는 이미지를 복사합니다. AI를 호출하지 않습니다."
             >
               <Copy />
               참고 이미지에 바로 주석 달기
@@ -174,7 +174,7 @@ export function SourceForm({ s, a }: { s: Ink; a: Art }) {
             참고 이미지
           </button>
           {!s.m && a.selection && (
-            <button className="art-subtle" onClick={a.selection} title="선택한 부분만 참고 이미지로 가져오기">
+            <button className="art-subtle" onClick={a.selection} data-ui-hint="" aria-description="선택한 부분만 참고 이미지로 가져오기">
               <Scan />
               선택 영역
             </button>

@@ -21,7 +21,7 @@ export function LensControls({ s, m }: { s: Studio; m: KoreaMapMark }) {
         원형 확대도
         <button
           aria-label="원형 확대도 삭제"
-          title="원형 확대도 삭제"
+          data-ui-hint=""
           onClick={() => {
             s.change(removeLens(m, i), [])
             s.focusDetail(Math.min(i, list.length - 2))

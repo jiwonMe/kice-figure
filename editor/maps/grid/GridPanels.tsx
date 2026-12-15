@@ -44,12 +44,12 @@ export function GridPanels(props: ScienceProps<Grid>) {
         change={(v) => selectPart(panelKey(Number(v)))}
       />
       <div className="grid-map-actions">
-        <button aria-label="앞으로 이동" title="왼쪽으로" disabled={!i} onClick={() => move(i - 1)}>
+        <button aria-label="앞으로 이동" data-ui-hint="" aria-description="왼쪽으로" disabled={!i} onClick={() => move(i - 1)}>
           <ArrowLeft />
         </button>
         <button
           aria-label="빈 지도 추가"
-          title="같은 범위의 빈 지도 추가"
+          data-ui-hint="" aria-description="같은 범위의 빈 지도 추가"
           disabled={m.panels.length === maxPanels}
           onClick={() => add()}
         >
@@ -62,7 +62,7 @@ export function GridPanels(props: ScienceProps<Grid>) {
         </button>
         <button
           aria-label="뒤로 이동"
-          title="오른쪽으로"
+          data-ui-hint="" aria-description="오른쪽으로"
           disabled={i === m.panels.length - 1}
           onClick={() => move(i + 1)}
         >
@@ -71,7 +71,7 @@ export function GridPanels(props: ScienceProps<Grid>) {
         <button
           data-danger
           aria-label="선택 지도 삭제"
-          title="선택 지도 삭제"
+          data-ui-hint=""
           disabled={m.panels.length === 1}
           onClick={() => move()}
         >

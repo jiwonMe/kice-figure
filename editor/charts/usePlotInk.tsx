@@ -322,7 +322,7 @@ export function usePlotInk({
       <button
         aria-label="점 표시"
         aria-pressed={draft.dot}
-        title="점 표시"
+        data-ui-hint=""
         onClick={() => write({ ...draft, dot: !draft.dot })}
       >
         <CircleDot />
@@ -330,7 +330,7 @@ export function usePlotInk({
       <button
         aria-label="점선으로 연결"
         aria-pressed={draft.dashed}
-        title="점선으로 연결"
+        data-ui-hint=""
         onClick={() => write({ ...draft, dashed: !draft.dashed })}
       >
         <Minus strokeDasharray="3 2" />
@@ -341,7 +341,7 @@ export function usePlotInk({
     <button
       key={method}
       aria-label={method === 'points' ? label : label + ' 그리기'}
-      title={method === 'points' ? label : label + ' 그리기'}
+      data-ui-hint=""
       aria-pressed={draft?.method === method}
       onClick={() => (draft ? write({ ...draft, method }) : begin(method))}
     >
@@ -350,7 +350,7 @@ export function usePlotInk({
     </button>
   ))
   const cancel = (
-    <button aria-label="그래프 그리기 취소" title="취소 (Esc)" onClick={close}>
+    <button aria-label="그래프 그리기 취소" data-ui-hint="" aria-description="취소 (Esc)" onClick={close}>
       <X />
     </button>
   )
@@ -358,7 +358,7 @@ export function usePlotInk({
     <button
       aria-label={draft?.replace ? '기존 점 교체 적용' : '그래프에 추가'}
       className="plot-submit"
-      title={drawing ? '추가 (Enter)' : (draft?.replace ? '교체' : '추가') + ' (Ctrl / ⌘ + Enter)'}
+      data-ui-hint="" aria-description={drawing ? '추가 (Enter)' : (draft?.replace ? '교체' : '추가') + ' (Ctrl / ⌘ + Enter)'}
       disabled={drawing && draft!.points.length < minimum(draft!.method)}
       onClick={finish}
     >
@@ -372,7 +372,7 @@ export function usePlotInk({
       <b>{draft ? '점 설정' : selected?.count + '점 선택'}</b>
       {!draft && links && <PlotLinkMenu links={links} />}
       {!draft && enlarge && (
-        <button title="선택한 점을 새 창에 확대해 표시" aria-label="선택한 점 확대" onClick={enlarge}>
+        <button data-ui-hint="" aria-description="선택한 점을 새 창에 확대해 표시" aria-label="선택한 점 확대" onClick={enlarge}>
           <ScanSearch />
           <span>확대</span>
         </button>
@@ -407,7 +407,7 @@ export function usePlotInk({
             key={key}
             aria-label={text + ' 투영선'}
             aria-pressed={state}
-            title={text + '까지 점선 연결'}
+            data-ui-hint="" aria-description={text + '까지 점선 연결'}
             onClick={() =>
               onFormat({
                 [key]: state !== true,
@@ -424,7 +424,7 @@ export function usePlotInk({
         <button
           aria-label="축에 좌표 표시"
           aria-pressed={draft ? !!draft.axisValues : selected!.axisValues}
-          title="점이 이동하면 눈금 값도 바뀝니다"
+          data-ui-hint="" aria-description="점이 이동하면 눈금 값도 바뀝니다"
           onClick={() => onFormat({ axisValues: (draft ?? selected)?.axisValues !== true })}
         >
           축 값
@@ -433,7 +433,7 @@ export function usePlotInk({
       {!draft && selected?.canHide && (
         <button
           aria-pressed={selected.dots}
-          title="선택한 점 표시"
+          data-ui-hint=""
           aria-label="선택한 점 표시"
           onClick={() => onFormat({ dots: selected.dots !== true })}
         >
@@ -460,7 +460,7 @@ export function usePlotInk({
             {choices}
             <i />
             <button
-              title="좌표 붙여넣기"
+              data-ui-hint=""
               aria-label="좌표 붙여넣기"
               onClick={() =>
                 begin(onlyPoints(m) || (symmetricPlane(m) && !m.series.length) ? 'points' : 'line', '')
@@ -495,7 +495,7 @@ export function usePlotInk({
           {(onlyPoints(m) || symmetricPlane(m)) && (
             <div className="plot-table-options">
               {onlyPoints(m) && (
-                <label title="기존 점을 지우고 붙여넣은 좌표로 교체합니다.">
+                <label data-ui-hint="기존 점을 지우고 붙여넣은 좌표로 교체합니다.">
                   <CheckBox
                     checked={!!draft.replace}
                     onCheckedChange={(checked) => write({ ...draft, replace: checked })}
@@ -504,7 +504,7 @@ export function usePlotInk({
                 </label>
               )}
               {symmetricPlane(m) && (
-                <label title="원점과 크기를 유지하고 눈금을 다시 계산합니다.">
+                <label data-ui-hint="원점과 크기를 유지하고 눈금을 다시 계산합니다.">
                   <CheckBox
                     checked={!!draft.fit}
                     onCheckedChange={(checked) => write({ ...draft, fit: checked })}
@@ -530,7 +530,7 @@ export function usePlotInk({
             <b>{draft.points.length}점</b>
             <button
               disabled={!draft.points.length}
-              title="마지막 점 취소 (Backspace)"
+              data-ui-hint="" aria-description="마지막 점 취소 (Backspace)"
               aria-label="마지막 점 취소"
               onClick={undo}
             >

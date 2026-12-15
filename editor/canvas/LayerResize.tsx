@@ -282,7 +282,7 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
           aria-label="가로세로 비율 고정"
           aria-pressed={fixed}
           disabled={!plan.link}
-          title={!plan.link ? '문자와 도형의 비율을 유지합니다' : '가로세로 비율 고정'}
+          data-ui-hint="" aria-description={!plan.link ? '문자와 도형의 비율을 유지합니다' : '가로세로 비율 고정'}
           onClick={() => plan.link?.(!fixed)}
         >
           {fixed ? <Link2 /> : <Unlink2 />}
@@ -299,7 +299,7 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
           {names.map((label, i) => (
             <button
               key={i}
-              title={'크기 기준 · ' + label}
+              data-ui-hint=""
               aria-label={'크기 기준 · ' + label}
               aria-pressed={i === anchor}
               onClick={() => setAnchor(i)}
@@ -311,7 +311,7 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
         {[0.5, 1.5, 2].map((n) => (
           <button
             key={n}
-            title={names[anchor] + ' 기준으로 ' + n * 100 + '% 크기'}
+            data-ui-hint="" aria-description={names[anchor] + ' 기준으로 ' + n * 100 + '% 크기'}
             onClick={() => update(plan.apply(sizeAt(box, box.w * n, box.h * n, anchor)))}
           >
             {n * 100}%
@@ -320,7 +320,7 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
         {plan.page && (
           <button
             aria-label="아트보드 안에 맞추기"
-            title="여백을 두고 아트보드 가운데에 맞추기"
+            data-ui-hint="" aria-description="여백을 두고 아트보드 가운데에 맞추기"
             onClick={() => update(plan.apply(fitInside(box, plan.page!)))}
           >
             <Maximize />

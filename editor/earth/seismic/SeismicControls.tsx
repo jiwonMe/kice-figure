@@ -93,7 +93,7 @@ function Construction(props: ScienceProps<MapMark>) {
           </button>
         )}
         <button
-          title="작도 해제"
+          data-ui-hint="" aria-description="작도 해제"
           aria-label="작도선 제거"
           onClick={() => {
             const next = { ...m }
@@ -269,12 +269,12 @@ export function SeismicControls(props: ScienceProps<MapMark>) {
       <div className="quake-list" role="group" aria-label="관측소 목록">
         {m.stations.map((s, j) => (
           <div key={s.id} data-selected={i === j}>
-            <button aria-pressed={i === j} title={s.id + ' 관측소 선택'} onClick={() => selectPart(siteKey(j))}>
+            <button aria-pressed={i === j} data-ui-hint="" aria-description={s.id + ' 관측소 선택'} onClick={() => selectPart(siteKey(j))}>
               <CircleDot />
               <span>{s.label?.text || s.id}</span>
             </button>
             <button
-              title={s.distance ? s.id + ' 거리 조절' : s.id + ' 거리 원 추가'}
+              data-ui-hint="" aria-description={s.distance ? s.id + ' 거리 조절' : s.id + ' 거리 원 추가'}
               onClick={() =>
                 s.distance
                   ? selectPart(rimKey(j))
@@ -298,11 +298,11 @@ export function SeismicControls(props: ScienceProps<MapMark>) {
           <Plus />
           관측소 추가
         </button>
-        <button title="모든 거리 원을 도판에 맞추고 라벨 정리" onClick={() => selectPart('', fitStudy(m))}>
+        <button data-ui-hint="" aria-description="모든 거리 원을 도판에 맞추고 라벨 정리" onClick={() => selectPart('', fitStudy(m))}>
           <Scan />
           맞춤
         </button>
-        <button title="관측소를 그대로 두고 라벨만 정리" onClick={() => selectPart('', arrangeCaptions(m))}>
+        <button data-ui-hint="" aria-description="관측소를 그대로 두고 라벨만 정리" onClick={() => selectPart('', arrangeCaptions(m))}>
           <Tags />
           라벨 정리
         </button>

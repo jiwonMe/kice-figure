@@ -92,7 +92,7 @@ export function DocumentName({
       ) : (
         <button
           className="document-title"
-          title={name + ' · 더블클릭하여 이름 변경'}
+          data-ui-hint="" aria-description={name + ' · 더블클릭하여 이름 변경'}
           aria-label={'문서 이름 변경 · ' + name}
           onDoubleClick={change}
           onKeyDown={(e) => {
@@ -104,7 +104,7 @@ export function DocumentName({
       )}
       <button
         className="filename"
-        title="기출 라이브러리 열기"
+        data-ui-hint=""
         aria-label="기출 라이브러리 열기"
         onClick={library}
       >
@@ -115,7 +115,7 @@ export function DocumentName({
         className="document-state"
         data-state={local.status}
         aria-label="최근 문서"
-        title={statusLabel[local.status] + ' · 최근 문서'}
+        data-ui-hint="" aria-description={statusLabel[local.status] + ' · 최근 문서'}
         onClick={local.recent}
       >
         <Icon className="save-badge" />
@@ -224,7 +224,7 @@ export function RecentDocuments({
               <button
                 className="draft-open"
                 disabled={busy || remove === item.id}
-                title={item.title}
+                data-ui-hint="" aria-description={item.title}
                 aria-label={'열기 · ' + item.title}
                 onClick={() =>
                   run(async () => {
@@ -272,7 +272,7 @@ export function RecentDocuments({
                 <>
                   <button
                     disabled={busy}
-                    title="JSON 내보내기"
+                    data-ui-hint="" aria-description="JSON 내보내기"
                     aria-label={'내보내기 · ' + item.title}
                     onClick={() =>
                       run(async () => {
@@ -289,7 +289,7 @@ export function RecentDocuments({
                   </button>
                   <button
                     disabled={busy}
-                    title="저장된 문서 삭제"
+                    data-ui-hint="" aria-description="저장된 문서 삭제"
                     aria-label={'삭제 · ' + item.title}
                     onClick={() => question(item.id)}
                   >

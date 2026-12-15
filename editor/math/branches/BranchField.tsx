@@ -12,7 +12,7 @@ export function BranchField({ ids }: { ids: string[] }) {
       type="button"
       className="mc-branch-field"
       aria-label={branch.id + ' ' + label + ' 위치 · ' + order + ' / ' + options.length}
-      title="도판에서 위치 후보 선택"
+      data-ui-hint="" aria-description="도판에서 위치 후보 선택"
       onClick={branch.open}
     >
       <GitFork aria-hidden />

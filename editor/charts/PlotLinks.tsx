@@ -69,7 +69,7 @@ export function PlotLinkMenu({ links, nested }: { links: PlotLinks; nested?: boo
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button title="같은 높이나 위치로 함께 이동" aria-label="좌표 연결" aria-pressed={joined}>
+        <button data-ui-hint="" aria-description="같은 높이나 위치로 함께 이동" aria-label="좌표 연결" aria-pressed={joined}>
           <Link2 />
           <span>{joined ? '연결됨' : '연결'}</span>
         </button>
@@ -101,7 +101,7 @@ export function PlotLinkFields({
         return (
           <button
             key={axis}
-            title={label + ' 연결 풀기'}
+            data-ui-hint=""
             aria-label={label + ' 연결 풀기'}
             onClick={() => change(links.change(axis === 'x' ? 'detachX' : 'detachY'))}
           >

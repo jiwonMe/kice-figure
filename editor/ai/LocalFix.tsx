@@ -59,7 +59,7 @@ export function LocalFix({
   })
   return (
     <>
-      <button className="ai-link" onClick={() => toggle(true)} title="브라우저에서 변경안을 다시 검사합니다">
+      <button className="ai-link" onClick={() => toggle(true)} data-ui-hint="" aria-description="브라우저에서 변경안을 다시 검사합니다">
         <CodeXml />
         직접 수정
       </button>
@@ -93,7 +93,7 @@ export function LocalFix({
               {examples.map((x) => (
                 <button
                   type="button"
-                  title="이 예시로 작성 시작"
+                  data-ui-hint="" aria-description="이 예시로 작성 시작"
                   key={x.key}
                   onClick={() => reset(pretty(x.patch))}
                 >
@@ -158,7 +158,7 @@ export function LocalFix({
                 className="ai-accept-local"
                 onClick={() => void verify()}
                 disabled={busy || !text.trim()}
-                title="⌘ / Ctrl Enter"
+                data-ui-hint="" aria-description="⌘ / Ctrl Enter"
               >
                 {busy ? <LoaderCircle className="ai-spin" /> : <RefreshCw />}검사 및 미리보기
               </button>

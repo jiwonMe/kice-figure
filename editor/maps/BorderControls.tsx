@@ -68,7 +68,7 @@ export function BorderControls({ s, m }: { s: Studio; m: WorldMapMark }) {
       {scope && (
         <button
           className="ms-field"
-          title={scope.ids.map((k) => s.title(k)).join(', ')}
+          data-ui-hint="" aria-description={scope.ids.map((k) => s.title(k)).join(', ')}
           onClick={() => s.select(scope.ids)}
         >
           <ScanLine />

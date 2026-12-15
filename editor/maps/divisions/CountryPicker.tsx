@@ -163,7 +163,7 @@ export function CountryPicker({ s, m, close }: Props) {
               {zones.map(([id, label]) => (
                 <button
                   key={id}
-                  title={label + ' · Shift로 추가'}
+                  data-ui-hint="" aria-description={label + ' · Shift로 추가'}
                   onClick={(e) =>
                     replace(
                       divisionCountries.filter((k) => divisionZones(k) === id),
@@ -177,7 +177,7 @@ export function CountryPicker({ s, m, close }: Props) {
             </div>
             <div className="mc-group">
               {clusters.map(([title, ids]) => (
-                <button key={title} onClick={(e) => replace(ids, e.shiftKey)} title={title + ' · Shift로 추가'}>
+                <button key={title} onClick={(e) => replace(ids, e.shiftKey)} data-ui-hint="" aria-description={title + ' · Shift로 추가'}>
                   {title}
                 </button>
               ))}
@@ -258,7 +258,7 @@ export function CountryPicker({ s, m, close }: Props) {
           </div>
         </div>
         <footer>
-          <label title="적용할 때 선택한 국가가 보이도록 이동">
+          <label data-ui-hint="적용할 때 선택한 국가가 보이도록 이동">
             <CheckBox checked={fit} onCheckedChange={frame} />
             <Scan />
             도곽 맞춤

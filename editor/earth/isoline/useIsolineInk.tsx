@@ -258,7 +258,7 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
           <button
             key={key}
             aria-pressed={mode === key}
-            title={hint}
+            data-ui-hint="" aria-description={hint}
             aria-label={label}
             disabled={!m.lines.length && (key === 'node' || key === 'label')}
             onClick={() => {
@@ -276,7 +276,7 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
             <i />
             <button
               aria-label="다음 등치선 복제"
-              title="수치 간격을 적용해 다음 선 만들기"
+              data-ui-hint="" aria-description="수치 간격을 적용해 다음 선 만들기"
               onClick={() => save(duplicateContours(m, [selected]))}
             >
               <CopyPlus />
@@ -287,17 +287,17 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
         {mode === 'draw' && (
           <>
             <i />
-            <button disabled={!points.length} title="마지막 점 취소" aria-label="마지막 점 취소" onClick={back}>
+            <button disabled={!points.length} data-ui-hint="" aria-label="마지막 점 취소" onClick={back}>
               <Undo2 />
             </button>
-            <button className="plot-submit" disabled={points.length < 2} onClick={finish} title="선 완성 · Enter">
+            <button className="plot-submit" disabled={points.length < 2} onClick={finish} data-ui-hint="" aria-description="선 완성 · Enter">
               <Check />
               완료
             </button>
           </>
         )}
         {mode && (
-          <button aria-label="그리기 취소" onClick={stop} title="취소 · Esc">
+          <button aria-label="그리기 취소" onClick={stop} data-ui-hint="" aria-description="취소 · Esc">
             <X />
           </button>
         )}

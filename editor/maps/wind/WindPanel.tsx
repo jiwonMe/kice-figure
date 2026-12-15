@@ -120,7 +120,7 @@ export function WindPanel({ s }: { s: Studio }) {
         <Wind />
         풍향별 관측 비율
         <button
-          title="관측소 위치에 맞추기"
+          data-ui-hint="" aria-description="관측소 위치에 맞추기"
           aria-label="풍향도 위치 초기화"
           onClick={() =>
             s.change(
@@ -131,7 +131,7 @@ export function WindPanel({ s }: { s: Studio }) {
         >
           <LocateFixed />
         </button>
-        <button title="풍향도 제거" aria-label="풍향도 제거" onClick={() => toggleWind(s, true)}>
+        <button data-ui-hint="" aria-label="풍향도 제거" onClick={() => toggleWind(s, true)}>
           <X />
         </button>
       </h3>

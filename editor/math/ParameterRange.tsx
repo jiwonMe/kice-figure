@@ -19,7 +19,7 @@ export function ParameterRange({ item, children, save }: Props) {
         <button
           type="button"
           aria-label={title + ' 조절 범위'}
-          title={
+          data-ui-hint="" aria-description={
             slider
               ? title + ' 조절 범위 · ' + slider.lo + ' ~ ' + slider.hi + ' · ' + slider.step + '씩'
               : title + '에 조절 범위 설정'

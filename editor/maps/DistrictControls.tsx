@@ -44,7 +44,7 @@ export function DistrictControls({ s, m }: { s: Studio; m: KoreaMapMark }) {
         시군구 확대도
         <button
           aria-label="확대도 삭제"
-          title="확대도 삭제"
+          data-ui-hint=""
           onClick={() => s.change(recomposeKorea(m, { ...m, districtView: undefined }), [])}
         >
           <Trash2 />
@@ -62,7 +62,7 @@ export function DistrictControls({ s, m }: { s: Studio; m: KoreaMapMark }) {
             {mapPalette.map((fill, i) => (
               <button
                 key={fill}
-                title={'확대도 음영 ' + i}
+                data-ui-hint=""
                 aria-label={'확대도 음영 ' + i}
                 aria-pressed={color === fill}
                 style={{ background: fill, color: i > 3 ? 'white' : '#292929' }}

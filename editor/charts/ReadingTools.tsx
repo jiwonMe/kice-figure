@@ -25,7 +25,7 @@ export function ReadingMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button title="눈금을 끌어 그래프와 만나는 지점 찾기" aria-label="교점 읽기">
+        <button data-ui-hint="" aria-description="눈금을 끌어 그래프와 만나는 지점 찾기" aria-label="교점 읽기">
           <ScanLine />
           <span>교점 읽기</span>
         </button>

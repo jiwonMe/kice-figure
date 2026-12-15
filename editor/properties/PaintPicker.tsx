@@ -104,7 +104,7 @@ function Picker({ initial, change, alpha, close }: PickerProps) {
       {colors.map((c) => (
         <button
           key={c}
-          title={c}
+          data-ui-hint=""
           aria-label={c}
           aria-pressed={c === color}
           onClick={() => paint(unpack(c))}
@@ -184,7 +184,7 @@ function Picker({ initial, change, alpha, close }: PickerProps) {
           maxLength={12}
           aria-label="색상 코드"
           aria-invalid={bad}
-          title={alpha ? 'RGB, RGBA, RRGGBB 또는 RRGGBBAA' : 'RGB 또는 RRGGBB'}
+          data-ui-hint={alpha ? 'RGB, RGBA, RRGGBB 또는 RRGGBBAA' : 'RGB 또는 RRGGBB'}
           value={draft ?? color.toUpperCase()}
           onChange={(e) => {
             saved.current = false
@@ -249,7 +249,7 @@ export function PaintButton({
   const initial = parsed && parsed !== 'none' ? parsed : '#ffffff'
   return (
     <Popover.Root open={open} onOpenChange={show}>
-      <Popover.Trigger {...trigger} type="button" aria-label={label} title={title ?? label} ref={triggerRef}>
+      <Popover.Trigger {...trigger} type="button" aria-label={label} data-ui-hint="" aria-description={title ?? label} ref={triggerRef}>
         {children}
       </Popover.Trigger>
       <Popover.Portal>

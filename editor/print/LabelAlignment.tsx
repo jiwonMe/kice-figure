@@ -23,7 +23,7 @@ export function LabelAlignment({
           key={a}
           aria-label={name + ' 정렬'}
           aria-pressed={value === a}
-          title={name + ' 정렬' + (inline ? ' (⌘ / Ctrl + Alt + ' + key + ')' : '')}
+          data-ui-hint="" aria-description={name + ' 정렬' + (inline ? ' (⌘ / Ctrl + Alt + ' + key + ')' : '')}
           onClick={() => change(a)}
         >
           <Icon />

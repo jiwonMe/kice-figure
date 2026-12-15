@@ -618,7 +618,7 @@ export default {
   async repeatChart({page, insert, get, wait, shot}) {
     await insert("월별 기온 비교");
     const m = await get();
-    await page.getByTitle("같은 크기와 축으로 네 칸에 배치").click();
+    await page.getByRole("button", {name: "2 × 2", exact: true}).click();
     await wait(340);
     const q = await get();
     assert.equal(q.type, "group");

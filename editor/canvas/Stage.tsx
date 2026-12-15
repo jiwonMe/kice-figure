@@ -1721,7 +1721,7 @@ export function Stage({
           {table.type === 'suspensionLab' && !lab.open && !focusPart && !t.framing &&
             <CanvasLab key={id + ':' + table.time} m={table as SuspensionLabMark} svg={svg} id={id} />}
           {editableMath && (
-            <button className="math-edit-button" type="button" aria-label="수학 작도 편집" title="수학 작도 편집"
+            <button className="math-edit-button" type="button" aria-label="수학 작도 편집" data-ui-hint=""
               onClick={() => math.edit(table as MathDiagramMark, markPath(id), math.selected[0])}>
               <DraftingCompass aria-hidden />
               <span>작도</span>
@@ -1749,7 +1749,7 @@ export function Stage({
           <div className="float draw-hint layer-frame-hint" onPointerDown={(e) => e.stopPropagation()}>
             <strong>크기 조절</strong>
             <span>모서리 드래그 · Alt 중심 기준</span>
-            <button onClick={t.toggleFrame} title="레이어 편집으로 돌아가기 (Esc)">
+            <button onClick={t.toggleFrame} data-ui-hint="" aria-description="레이어 편집으로 돌아가기 (Esc)">
               완료
             </button>
           </div>

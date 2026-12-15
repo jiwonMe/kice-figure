@@ -38,7 +38,7 @@ export function ElevationFields(props: ScienceProps<SignalPlotMark>) {
           <TableProperties />
           단면 자료 편집
         </button>
-        <button onClick={() => change(fitElevation(m, i))} title="그래프 크기를 유지하면서 눈금을 다시 만듭니다">
+        <button onClick={() => change(fitElevation(m, i))} data-ui-hint="" aria-description="그래프 크기를 유지하면서 눈금을 다시 만듭니다">
           <Expand />축 맞춤
         </button>
       </div>

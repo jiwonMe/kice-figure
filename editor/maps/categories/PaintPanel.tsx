@@ -91,7 +91,7 @@ export function PaintModes({ s }: { s: Studio }) {
           <button
             key={id}
             aria-pressed={p.action === id}
-            title={name + ' · ' + k}
+            data-ui-hint="" aria-description={name + ' · ' + k}
             onClick={() => {
               p.mode(id)
               if (id === 'sample') p.draw('free')
@@ -108,7 +108,7 @@ export function PaintModes({ s }: { s: Studio }) {
             key={id}
             aria-pressed={p.shape === id && p.action !== 'sample'}
             aria-label={name}
-            title={name + ' · ' + k}
+            data-ui-hint="" aria-description={name + ' · ' + k}
             onClick={() => p.shortcut(k.toLowerCase())}
           >
             <Icon />
@@ -176,7 +176,7 @@ function GroupList({ s }: { s: Studio }) {
             >
               <button
                 className="mp-grab"
-                title="끌어 순서 변경 · Alt ↑↓"
+                data-ui-hint="" aria-description="끌어 순서 변경 · Alt ↑↓"
                 aria-label={g.text + ' 순서 변경'}
                 draggable
                 onDragStart={(e) => {
@@ -192,7 +192,7 @@ function GroupList({ s }: { s: Studio }) {
               </button>
               <button
                 aria-pressed={g.id === active.id}
-                title={g.text + ' 색으로 칠하기'}
+                data-ui-hint="" aria-description={g.text + ' 색으로 칠하기'}
                 aria-label={g.text + ' 분류 선택'}
                 className="mp-select"
                 onClick={() => p.pick(g.id)}
@@ -219,7 +219,7 @@ function GroupList({ s }: { s: Studio }) {
               />
               <button
                 aria-label={g.text + ' 지역 모두 선택'}
-                title={count + '곳 선택'}
+                data-ui-hint="" aria-description={count + '곳 선택'}
                 className="mp-count"
                 disabled={!count}
                 onClick={() => {
@@ -238,18 +238,18 @@ function GroupList({ s }: { s: Studio }) {
           <Plus />
           분류 추가
         </button>
-        <button aria-label="분류 위로" title="위로" onClick={() => p.move(active.id, index - 1)} disabled={!index}>
+        <button aria-label="분류 위로" data-ui-hint="" aria-description="위로" onClick={() => p.move(active.id, index - 1)} disabled={!index}>
           <ArrowUp />
         </button>
         <button
           aria-label="분류 아래로"
-          title="아래로"
+          data-ui-hint="" aria-description="아래로"
           onClick={() => p.move(active.id, index + 1)}
           disabled={index === groups.length - 1}
         >
           <ArrowDown />
         </button>
-        <button aria-label="분류 삭제" title="분류를 삭제하고 아래 표시 복원" onClick={() => p.drop(active.id)}>
+        <button aria-label="분류 삭제" data-ui-hint="" aria-description="분류를 삭제하고 아래 표시 복원" onClick={() => p.drop(active.id)}>
           <Trash2 />
         </button>
       </div>
@@ -300,7 +300,7 @@ function GroupList({ s }: { s: Studio }) {
           {(Object.keys(mapPalettes) as MapPalette[]).map((id) => {
             const theme = mapPalettes[id]
             return (
-              <button key={id} title={theme.name + ' 팔레트로 일괄 변경'} onClick={() => p.applyPreset(id)}>
+              <button key={id} data-ui-hint="" aria-description={theme.name + ' 팔레트로 일괄 변경'} onClick={() => p.applyPreset(id)}>
                 {theme.name}
                 <span>
                   {theme.colors.slice(0, 4).map((fill, i) => (

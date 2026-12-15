@@ -138,7 +138,7 @@ export function RegionLeaders({ s }: { s: Studio }) {
             aria-label={name + ' 지시선'}
             aria-pressed={mode === key}
             disabled={key === 'fork' && count < 2}
-            title={
+            data-ui-hint="" aria-description={
               key === 'fork'
                 ? count < 2
                   ? '떨어진 구역이 보일 때 사용할 수 있습니다'

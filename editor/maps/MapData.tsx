@@ -68,11 +68,11 @@ export function MapClassesPanel({ s }: { s: Studio }) {
               onChange={(value, k) => s.style({ value, fill: undefined }, k)}
             />
             {active?.value !== undefined ? (
-              <button title="자료 값 지우기" onClick={() => s.style({ value: undefined })}>
+              <button data-ui-hint="" aria-label="자료 값 지우기" onClick={() => s.style({ value: undefined })}>
                 <X />
               </button>
             ) : (
-              <button title="0으로 입력" onClick={() => s.style({ value: 0, fill: undefined })}>
+              <button data-ui-hint="" aria-description="0으로 입력" onClick={() => s.style({ value: 0, fill: undefined })}>
                 0
               </button>
             )}

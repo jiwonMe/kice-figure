@@ -62,7 +62,7 @@ export function RelationAction(props: RelationProps) {
           className="mc-rel-trigger"
           style={{ width: state.width }}
           aria-label={caption}
-          title={
+          data-ui-hint="" aria-description={
             state.existing.length
               ? state.existing.map(describeRelation).join(' · ') + ' · 조건 편집'
               : '작도 조건 · 길이와 각도 유지'
@@ -110,13 +110,13 @@ function RelationPanel(props: RelationProps) {
           <button
             type="button"
             aria-label="다른 조건 추가"
-            title="다른 조건 추가"
+            data-ui-hint=""
             onClick={() => choose(undefined)}
           >
             <Plus />
           </button>
         )}
-        <button type="button" aria-label="조건 편집 닫기" title="닫기 (Esc)" onClick={() => state.set(false)}>
+        <button type="button" aria-label="조건 편집 닫기" data-ui-hint="" aria-description="닫기 (Esc)" onClick={() => state.set(false)}>
           <X />
         </button>
       </PointPanelHeader>

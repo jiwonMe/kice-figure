@@ -80,7 +80,7 @@ export function SiteFields({ i, ...props }: ScienceProps<Profile> & { i: number 
         <button
           disabled={attached < 0 && (m.levels?.length ?? 0) >= maxLevels}
           aria-pressed={attached >= 0}
-          title={attached >= 0 ? '연결된 고도선 지우기' : '지점까지 가로 고도선 긋기'}
+          data-ui-hint="" aria-description={attached >= 0 ? '연결된 고도선 지우기' : '지점까지 가로 고도선 긋기'}
           onClick={() =>
             change(
               attached >= 0 ? { ...m, levels: m.levels!.filter((_, j) => j !== attached) } : addLevel(m, p.id),
@@ -93,7 +93,7 @@ export function SiteFields({ i, ...props }: ScienceProps<Profile> & { i: number 
         <button
           disabled={p.elevation <= datum}
           aria-pressed={p.measure?.kind === 'drop'}
-          title="지점에서 지면까지 수선"
+          data-ui-hint="" aria-description="지점에서 지면까지 수선"
           onClick={() => change(toggleMeasure(m, [i], 'drop'))}
         >
           <ArrowDownToLine />
@@ -102,7 +102,7 @@ export function SiteFields({ i, ...props }: ScienceProps<Profile> & { i: number 
         <button
           disabled={p.elevation <= datum}
           aria-pressed={p.measure?.kind === 'dimension'}
-          title="높이 치수선"
+          data-ui-hint="" aria-description="높이 치수선"
           onClick={() => change(toggleMeasure(m, [i], 'dimension'))}
         >
           <ArrowUpDown />

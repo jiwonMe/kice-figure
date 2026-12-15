@@ -51,7 +51,7 @@ export function useRadarInk(props: SeriesProps<Chart>) {
       return (
         <>
           <button
-            title="축 추가"
+            data-ui-hint=""
             aria-label="축 추가"
             disabled={m.spokes.length >= 24}
             onClick={() => {
@@ -63,7 +63,7 @@ export function useRadarInk(props: SeriesProps<Chart>) {
             <span>축</span>
           </button>
           <button
-            title="새 계열에 값 찍기"
+            data-ui-hint=""
             aria-label="새 계열에 값 찍기"
             disabled={m.series.length >= 64}
             onClick={() => draw(m.series.length, addRadarSeries(m))}

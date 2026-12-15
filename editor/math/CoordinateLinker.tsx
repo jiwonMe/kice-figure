@@ -32,7 +32,7 @@ export function ReleaseLinks({
           <DropdownMenuItem
             key={link.name}
             aria-label={name}
-            title={name}
+            data-ui-hint=""
             onSelect={() => apply(releaseCoordinates(source, link.name), ids)}
           >
             <Unlink2 aria-hidden />
@@ -91,8 +91,8 @@ export function CoordinateLinker({ source, selected, preview, mark, apply, close
     >
       <PointPanelHeader>
         <strong>좌표 연결</strong>
-        <small title={selected.join(' · ')}>{selected.join(' · ')}</small>
-        <button type="button" title="닫기 (Esc)" aria-label="좌표 연결 닫기" onClick={close}>
+        <small data-ui-hint={selected.join(' · ')}>{selected.join(' · ')}</small>
+        <button type="button" data-ui-hint="" aria-description="닫기 (Esc)" aria-label="좌표 연결 닫기" onClick={close}>
           <X />
         </button>
       </PointPanelHeader>

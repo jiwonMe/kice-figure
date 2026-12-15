@@ -48,7 +48,7 @@ export function TablePreview({ table, viewport: v, edit }: Props) {
           className="ms-row mc-sheet-row"
           key={r.id}
           type="button"
-          title={r.line + '행 · ' + r.where + ' · ' + r.id + ' · 입력 위치로 이동'}
+          data-ui-hint="" aria-description={r.line + '행 · ' + r.where + ' · ' + r.id + ' · 입력 위치로 이동'}
           onClick={() => edit(r.line)}
         >
           {r.group ? <PaintChip g={r.group} /> : <i />}

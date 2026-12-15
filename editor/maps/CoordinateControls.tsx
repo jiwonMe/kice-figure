@@ -43,7 +43,7 @@ function CoordinateField({
           className={inline ? 'ms-label-editor' : 'ms-input'}
           aria-label={label + (inline ? ' 직접 편집' : ' 도분초 입력')}
           aria-invalid={invalid}
-          title={axis === 'lon' ? '예) 동경 124도 39분 36초 또는 124.66' : '예) 43° 00′ 36″N 또는 43.01'}
+          data-ui-hint={axis === 'lon' ? '예) 동경 124도 39분 36초 또는 124.66' : '예) 43° 00′ 36″N 또는 43.01'}
           value={draft ?? text}
           onFocus={(e) => e.currentTarget.select()}
           onChange={(e) => type(e.currentTarget.value)}

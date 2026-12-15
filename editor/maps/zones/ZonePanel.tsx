@@ -15,7 +15,7 @@ export function ZoneList({ s }: { s: Studio }) {
       <h3>
         <Layers />
         자유 영역 <small>{s.m.zones?.length ?? 0}</small>
-        <button className="ms-link" onClick={() => s.setTool('zone')} title="자유 영역 그리기 · Shift+O">
+        <button className="ms-link" onClick={() => s.setTool('zone')} data-ui-hint="" aria-description="자유 영역 그리기 · Shift+O">
           <Plus />
           추가
         </button>
@@ -38,7 +38,7 @@ export function ZoneList({ s }: { s: Studio }) {
           }}
           className="ms-zone-row"
           aria-pressed={s.zone.ids.includes(i)}
-          title={zoneName(z, i)}
+          data-ui-hint="" aria-description={zoneName(z, i)}
         >
           <i
             data-hatch={!!z.pattern || undefined}
@@ -181,7 +181,7 @@ export function ZonePanel({ s }: { s: Studio }) {
             <button
               key={c}
               aria-label={'영역 색 ' + c}
-              title={c}
+              data-ui-hint="" aria-description={c}
               style={{ background: c, color: j > 3 ? 'white' : '#303030' }}
               aria-pressed={!mixed('fill') && c === fill}
               onClick={() => change({ fill: c })}
@@ -191,7 +191,7 @@ export function ZonePanel({ s }: { s: Studio }) {
           ))}
           <Swatch label="영역 색" color={fill} change={(fill) => change({ fill }, 'fill')} />
         </div>
-        <div className="ms-zone-alpha" title="채움과 번짐만 투명해집니다. 경계선과 무늬는 유지됩니다.">
+        <div className="ms-zone-alpha" data-ui-hint="채움과 번짐만 투명해집니다. 경계선과 무늬는 유지됩니다.">
           <label>
             <span>불투명도</span>
             <Slider

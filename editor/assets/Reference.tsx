@@ -79,7 +79,7 @@ export function CanvasSpace({
           <button
             className="source-name"
             onClick={replace}
-            title={r.name + ' · 다른 원본 선택'}
+            data-ui-hint="" aria-description={r.name + ' · 다른 원본 선택'}
             aria-label="다른 원본 선택"
           >
             <Images />
@@ -88,7 +88,7 @@ export function CanvasSpace({
           <div className="reference-modes">
             <button
               aria-label="나란히"
-              title="원본과 작업물을 나란히 보기"
+              data-ui-hint="" aria-description="원본과 작업물을 나란히 보기"
               aria-pressed={!r.hidden && r.mode === 'beside'}
               onClick={() => patch({ mode: 'beside', hidden: false })}
             >
@@ -97,7 +97,7 @@ export function CanvasSpace({
             </button>
             <button
               aria-label="겹치기"
-              title="작업물 위에 원본 겹치기"
+              data-ui-hint="" aria-description="작업물 위에 원본 겹치기"
               aria-pressed={!r.hidden && r.mode === 'trace'}
               onClick={() => patch({ mode: 'trace', hidden: false })}
             >
@@ -105,11 +105,11 @@ export function CanvasSpace({
               <span>겹치기</span>
             </button>
           </div>
-          <button className="trace-launch" title="원본에서 그래프의 선과 점 따기" aria-label="그래프 따기" onClick={() => trace(true)}>
+          <button className="trace-launch" data-ui-hint="" aria-description="원본에서 그래프의 선과 점 따기" aria-label="그래프 따기" onClick={() => trace(true)}>
             <ScanLine /><span>그래프 따기</span>
           </button>
           {!r.hidden && r.mode === 'trace' && (
-            <label title="원본 불투명도">
+            <label data-ui-hint="원본 불투명도">
               <Slider
                 aria-label="원본 불투명도"
                 min={0}
@@ -123,7 +123,7 @@ export function CanvasSpace({
             </label>
           )}
           <button
-            title={(r.hidden ? '원본 표시' : '원본 숨기기') + ' (Shift R)'}
+            data-ui-hint="" aria-description={(r.hidden ? '원본 표시' : '원본 숨기기') + ' (Shift R)'}
             aria-label={r.hidden ? '원본 표시' : '원본 숨기기'}
             aria-pressed={r.hidden}
             onClick={() => patch({ hidden: !r.hidden })}
@@ -135,14 +135,14 @@ export function CanvasSpace({
               className="keep-original"
               aria-label="원본 이미지도 브라우저에 저장"
               aria-pressed={!!r.keep}
-              title={r.keep ? '원본 이미지 자동 저장 끄기' : '이 원본 이미지도 브라우저에 자동 저장'}
+              data-ui-hint="" aria-description={r.keep ? '원본 이미지 자동 저장 끄기' : '이 원본 이미지도 브라우저에 자동 저장'}
               onClick={() => patch({ keep: !r.keep })}
             >
               <HardDrive />
               <span>{r.keep ? '원본 포함' : '원본도 저장'}</span>
             </button>
           )}
-          <button title="원본 닫기" aria-label="원본 닫기" onClick={() => change()}>
+          <button data-ui-hint="" aria-label="원본 닫기" onClick={() => change()}>
             <X />
           </button>
         </div>
@@ -185,7 +185,7 @@ function ReferencePane({ source, visible }: { source: ReferenceImage; visible: b
       <div
         className="reference-image"
         ref={area}
-        title="휠로 확대 · 드래그로 이동 · 더블클릭으로 맞추기"
+        data-ui-hint="휠로 확대 · 드래그로 이동 · 더블클릭으로 맞추기"
         onPointerDown={(e) => {
           if (e.button !== 0 || !e.isPrimary) return
           e.currentTarget.setPointerCapture(e.pointerId)
@@ -211,13 +211,13 @@ function ReferencePane({ source, visible }: { source: ReferenceImage; visible: b
         <span>
           {source.width} × {source.height}
         </span>
-        <button title="원본 축소" onClick={() => zoom(0.8)}>
+        <button data-ui-hint="" aria-label="원본 축소" onClick={() => zoom(0.8)}>
           <Minus />
         </button>
-        <button title="원본 맞추기" onClick={() => set(home)}>
+        <button data-ui-hint="" aria-label="원본 맞추기" onClick={() => set(home)}>
           <Maximize />
         </button>
-        <button title="원본 확대" onClick={() => zoom(1.25)}>
+        <button data-ui-hint="" aria-label="원본 확대" onClick={() => zoom(1.25)}>
           <Plus />
         </button>
       </div>

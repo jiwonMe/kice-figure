@@ -81,7 +81,7 @@ export function useVennInk({ doc, id, svg, z, enabled, editPart, select }: Props
         {tools.map(([key, name, title, Icon]) => (
           <button
             key={key}
-            title={name + ' · Shift 방향 전환 · Ctrl/⌘ 기호 · Alt 지우기'}
+            data-ui-hint="" aria-description={name + ' · Shift 방향 전환 · Ctrl/⌘ 기호 · Alt 지우기'}
             aria-label={name}
             aria-pressed={mode === key}
             onClick={() => {
@@ -97,7 +97,7 @@ export function useVennInk({ doc, id, svg, z, enabled, editPart, select }: Props
         ))}
         <i />
         <button
-          title="전체집합 테두리 추가 또는 선택"
+          data-ui-hint="" aria-description="전체집합 테두리 추가 또는 선택"
           aria-label="전체집합 테두리 설정"
           onClick={() => {
             finish()
@@ -110,7 +110,7 @@ export function useVennInk({ doc, id, svg, z, enabled, editPart, select }: Props
         </button>
         {m.sets.length > 1 && (
           <button
-            title="집합을 같은 크기의 원으로 고르게 배치"
+            data-ui-hint="" aria-description="집합을 같은 크기의 원으로 고르게 배치"
             aria-label="집합 고르게 배치"
             onClick={() => {
               finish()
@@ -125,7 +125,7 @@ export function useVennInk({ doc, id, svg, z, enabled, editPart, select }: Props
           <button
             className="plot-submit"
             aria-label="영역 편집 완료"
-            title="완료 · Esc 또는 우클릭"
+            data-ui-hint="" aria-description="완료 · Esc 또는 우클릭"
             onClick={finish}
           >
             <Check />

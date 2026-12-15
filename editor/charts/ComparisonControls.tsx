@@ -35,15 +35,15 @@ export function RepeatChart({
   return (
     <Section name="비교 그래프 만들기">
       <div className="science-row">
-        <button title="같은 크기와 축으로 2개 나란히" onClick={() => repeat(2)}>
+        <button data-ui-hint="" aria-description="같은 크기와 축으로 2개 나란히" onClick={() => repeat(2)}>
           <Columns2 />
           2개
         </button>
-        <button title="같은 크기와 축으로 3개 나란히" onClick={() => repeat(3)}>
+        <button data-ui-hint="" aria-description="같은 크기와 축으로 3개 나란히" onClick={() => repeat(3)}>
           <Columns3 />
           3개
         </button>
-        <button title="같은 크기와 축으로 네 칸에 배치" onClick={() => repeat(4)}>
+        <button data-ui-hint="" aria-description="같은 크기와 축으로 네 칸에 배치" onClick={() => repeat(4)}>
           <Grid2X2 />2 × 2
         </button>
       </div>
@@ -91,16 +91,16 @@ export function ComparisonControls({
     <>
       <Section name="비교 그래프">
         <div className="science-row">
-          <button title="가로로 나란히" onClick={() => reflow(marks.length)}>
+          <button data-ui-hint="" aria-description="가로로 나란히" onClick={() => reflow(marks.length)}>
             <Columns2 />
             가로
           </button>
-          <button title="세로로 나란히" onClick={() => reflow(1)}>
+          <button data-ui-hint="" aria-description="세로로 나란히" onClick={() => reflow(1)}>
             <Rows2 />
             세로
           </button>
           {marks.length > 2 && (
-            <button title="두 열로 배치" onClick={() => reflow(2)}>
+            <button data-ui-hint="" aria-description="두 열로 배치" onClick={() => reflow(2)}>
               <Grid2X2 />
               2열
             </button>

@@ -75,14 +75,14 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
   return (
     <div className="mb-edit">
       <div className="mb-style-head">
-        <div className="mb-paper" title="선 모양 미리보기">
+        <div className="mb-paper" data-ui-hint="선 모양 미리보기">
           <StrokePreview ink={ink} zoom={width} />
         </div>
         {reset && (
           <button
             onClick={reset}
             aria-label={name + ' 모양 초기화'}
-            title={selected ? '선택한 선에 기본 설정 사용' : '선 모양 초기화'}
+            data-ui-hint="" aria-description={selected ? '선택한 선에 기본 설정 사용' : '선 모양 초기화'}
           >
             <RotateCcw />
           </button>
@@ -97,7 +97,7 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
             <button
               key={kind}
               aria-label={name + ' ' + titles[kind]}
-              title={titles[kind]}
+              data-ui-hint="" aria-description={titles[kind]}
               onClick={() => style(kind)}
             >
               <StrokePreview
@@ -177,7 +177,7 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
               onChange={(dashOffset, k) => patch({ dashOffset }, k)}
             />
             <button
-              title="마지막 선과 간격 삭제"
+              data-ui-hint="" aria-description="마지막 선과 간격 삭제"
               aria-label="점선 구간 삭제"
               disabled={values.length <= 2}
               onClick={() => patch({ dash: values.slice(0, -2) })}
@@ -185,7 +185,7 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
               <Minus />
             </button>
             <button
-              title="선과 간격 추가"
+              data-ui-hint="" aria-description="선과 간격 추가"
               aria-label="점선 구간 추가"
               disabled={values.length > 14}
               onClick={() => patch({ dash: [...values, values[0], values[1]] })}
@@ -234,7 +234,7 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
             ).map(([cap, label]) => (
               <button
                 key={cap}
-                title={'선 끝 ' + label}
+                data-ui-hint=""
                 aria-label={'선 끝 ' + label}
                 aria-pressed={ink.cap === cap}
                 onClick={() => patch({ cap })}
@@ -257,7 +257,7 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
             ).map(([join, label]) => (
               <button
                 key={join}
-                title={'꺾임 ' + label}
+                data-ui-hint=""
                 aria-label={'꺾임 ' + label}
                 aria-pressed={ink.join === join}
                 onClick={() => patch({ join })}

@@ -317,7 +317,7 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn, focus
               key={key}
               type="button"
               aria-label={title + ' 놓기'}
-              title={title + ' · ' + (reason || tip)}
+              data-ui-hint="" aria-description={title + ' · ' + (reason || tip)}
               aria-pressed={mode === key}
               disabled={!!reason}
               onClick={() => {
@@ -334,11 +334,11 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn, focus
           <>
             <i />
             {trail.from && (
-              <button title="한 단계 뒤로 · Backspace" aria-label="직전 연결점 취소" onClick={undo}>
+              <button data-ui-hint="" aria-description="한 단계 뒤로 · Backspace" aria-label="직전 연결점 취소" onClick={undo}>
                 <Undo2 />
               </button>
             )}
-            <button aria-label="놓기 취소" title="취소 · Esc" onClick={finish}>
+            <button aria-label="놓기 취소" data-ui-hint="" aria-description="취소 · Esc" onClick={finish}>
               <X />
             </button>
           </>

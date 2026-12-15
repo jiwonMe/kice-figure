@@ -221,7 +221,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
           </DialogTitle>
           <div className="art-row">
             <button
-              title="실행 취소"
+              data-ui-hint="" aria-description="실행 취소"
               aria-label="삽화 실행 취소"
               disabled={!s.canUndo || !!a.progress || planning}
               onClick={() => s.step()}
@@ -229,7 +229,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
               <Undo2 />
             </button>
             <button
-              title="다시 실행"
+              data-ui-hint="" aria-description="다시 실행"
               aria-label="삽화 다시 실행"
               disabled={!s.canRedo || !!a.progress || planning}
               onClick={() => s.step(false)}
@@ -256,14 +256,14 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
             <DraftState backup={backup} />
             <button
               className="art-size-toggle"
-              title={roomy ? '기본 크기로' : '삽화 창 넓히기'}
+              data-ui-hint=""
               aria-label={roomy ? '기본 크기로' : '삽화 창 넓히기'}
               aria-pressed={roomy}
               onClick={() => resize((v) => !v)}
             >
               {roomy ? <Shrink /> : <Expand />}
             </button>
-            <button onClick={leave} title="닫기" aria-label="삽화 닫기">
+            <button onClick={leave} data-ui-hint="" aria-description="닫기" aria-label="삽화 닫기">
               <X />
             </button>
             <button
@@ -351,7 +351,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
           <div className="art-notice" role="alert">
             <AlertCircle />
             {a.alert}
-            <button title="오류 닫기" onClick={() => a.warn('')}>
+            <button data-ui-hint="" aria-label="오류 닫기" onClick={() => a.warn('')}>
               <X />
             </button>
           </div>
@@ -391,7 +391,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
             <div className="art-card art-stack">
               <div className="art-heading">
                 <b>그림 교체</b>
-                <button title="교체 취소" onClick={() => a.show(undefined)}>
+                <button data-ui-hint="" aria-label="교체 취소" onClick={() => a.show(undefined)}>
                   <X />
                 </button>
               </div>

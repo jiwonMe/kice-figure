@@ -91,7 +91,7 @@ function KoreaScope({ s, m }: { s: Studio; m: KoreaMapMark }) {
         </SearchSelect>
         <button
           className="ms-field"
-          title="여러 시도를 조합해 표시"
+          data-ui-hint="" aria-description="여러 시도를 조합해 표시"
           aria-label="시도 직접 조합"
           aria-pressed={manual}
           onClick={() => customize(!manual)}
@@ -309,7 +309,7 @@ export function MapSidebar({ s }: { s: Studio }) {
       <h3>
         <MapPinned />
         지도 범위
-        <button className="ms-minor" title="지역 패널 닫기" onClick={() => s.side('canvas')}>
+        <button className="ms-minor" data-ui-hint="" aria-label="지역 패널 닫기" onClick={() => s.side('canvas')}>
           <X />
         </button>
       </h3>
@@ -351,7 +351,7 @@ export function MapSidebar({ s }: { s: Studio }) {
           </button>
           <button
             aria-label="목록에서 여러 지역 선택"
-            title="클릭할 때마다 선택 추가·해제"
+            data-ui-hint="" aria-description="클릭할 때마다 선택 추가·해제"
             aria-pressed={s.additive}
             onClick={() => s.multi(!s.additive)}
           >
@@ -481,7 +481,7 @@ export function MapSidebar({ s }: { s: Studio }) {
                       }
                       if (!korea) s.change(frameCountries(m, [id]), [id])
                     }}
-                    title={s.title(id, true) + (place ? ' · ' + id : '') + (!s.byId.has(id) ? ' · 도곽 밖' : '')}
+                    data-ui-hint="" aria-description={s.title(id, true) + (place ? ' · ' + id : '') + (!s.byId.has(id) ? ' · 도곽 밖' : '')}
                   >
                     <span className="ms-order">
                       {index >= 0 ? (
@@ -509,7 +509,7 @@ export function MapSidebar({ s }: { s: Studio }) {
                   <button
                     className="ms-add"
                     aria-label={s.title(id, true) + (index >= 0 ? ' 선택 해제' : ' 선택에 추가')}
-                    title={index >= 0 ? '선택 해제' : '선택에 추가'}
+                    data-ui-hint="" aria-description={index >= 0 ? '선택 해제' : '선택에 추가'}
                     onClick={() => s.select(toggle(ids, id))}
                   >
                     {index >= 0 ? <X /> : <Plus />}
@@ -577,7 +577,7 @@ export function MapSidebar({ s }: { s: Studio }) {
                 s.frame()
                 s.side('canvas')
               }}
-              title={
+              data-ui-hint="" aria-description={
                 korea && (!s.points.length || s.regions.length)
                   ? '선택한 지역만 남기고 크기 맞추기'
                   : s.regions.length

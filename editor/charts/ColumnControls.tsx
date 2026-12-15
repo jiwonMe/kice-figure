@@ -425,14 +425,14 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
                 }
                 return (
                   <div className="science-row column-key-row" key={s.id}>
-                    <button onClick={() => selectPart('series:' + j)} title={seriesName(j)}>
+                    <button onClick={() => selectPart('series:' + j)} data-ui-hint="" aria-description={seriesName(j)}>
                       <span style={{ background: style.fill }} />
                       {seriesName(j)}
                     </button>
                     <button
                       disabled={!i}
                       aria-label={seriesName(j) + ' 범례 앞쪽으로'}
-                      title="앞쪽으로"
+                      data-ui-hint="" aria-description="앞쪽으로"
                       onClick={() => move(-1)}
                     >
                       <ArrowLeft />
@@ -440,7 +440,7 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
                     <button
                       disabled={i === legend.entries.length - 1}
                       aria-label={seriesName(j) + ' 범례 뒤쪽으로'}
-                      title="뒤쪽으로"
+                      data-ui-hint="" aria-description="뒤쪽으로"
                       onClick={() => move(1)}
                     >
                       <ArrowRight />

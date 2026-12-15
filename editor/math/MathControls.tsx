@@ -70,7 +70,7 @@ export function MathControls(props: ScienceProps<Sheet>) {
           작도 편집
           <ChevronRight />
         </button>
-        <div className="mc-sub" title="Upmath 우선 설정은 기기에 없는 수식만 전송합니다.">
+        <div className="mc-sub" data-ui-hint="Upmath 우선 설정은 기기에 없는 수식만 전송합니다.">
           {s.rows.filter((q) => q.kind !== 'Annotation').length}개 요소 · 인쇄 폭 {s.mm}mm
           <br />
           {status?.fallback
@@ -130,7 +130,7 @@ export function MathControls(props: ScienceProps<Sheet>) {
             />
           )}
           {frame && (
-            <button className="mc-file" title={marginHint} onClick={() => set(() => expandFrame(dsl, frame))}>
+            <button className="mc-file" data-ui-hint="" aria-description={marginHint} onClick={() => set(() => expandFrame(dsl, frame))}>
               <Scan />
               여백 늘리기<span>범위 +20%</span>
             </button>

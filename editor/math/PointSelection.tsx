@@ -29,10 +29,10 @@ export function PointSelection({ initial, count, output, source, z, done, cancel
     >
       <ListPlus aria-hidden />
       <span role="status">점 {count}개 선택</span>
-      <button type="button" onClick={done} title="선택 완료 (Enter)">
+      <button type="button" onClick={done} data-ui-hint="" aria-description="선택 완료 (Enter)">
         완료
       </button>
-      <button type="button" onClick={cancel} title="선택 취소 (Esc)" aria-label="선택 취소">
+      <button type="button" onClick={cancel} data-ui-hint="" aria-description="선택 취소 (Esc)" aria-label="선택 취소">
         <X />
       </button>
     </div>

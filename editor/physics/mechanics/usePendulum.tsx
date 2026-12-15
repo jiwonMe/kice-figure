@@ -95,7 +95,7 @@ export function usePendulum({ doc, id, z, svg, enabled, focusPart, editPart }: P
         ).map(([key, label, Icon]) => (
           <button
             key={key}
-            title={label + ' 놓기'}
+            data-ui-hint=""
             aria-label={label + ' 놓기'}
             aria-pressed={mode === key}
             onClick={() => {
@@ -109,7 +109,7 @@ export function usePendulum({ doc, id, z, svg, enabled, focusPart, editPart }: P
         ))}
         <i />
         <button
-          title="회전축 바로 아래에 점선 추 놓기"
+          data-ui-hint="" aria-description="회전축 바로 아래에 점선 추 놓기"
           aria-label="최저점에 추 놓기"
           onClick={() => {
             finish()
@@ -120,7 +120,7 @@ export function usePendulum({ doc, id, z, svg, enabled, focusPart, editPart }: P
           <span>최저점</span>
         </button>
         <button
-          title="선택한 추와 대칭인 위치에 점선 추 놓기"
+          data-ui-hint="" aria-description="선택한 추와 대칭인 위치에 점선 추 놓기"
           aria-label="대칭 위치에 추 놓기"
           disabled={!pos.angle}
           onClick={() => {
@@ -132,7 +132,7 @@ export function usePendulum({ doc, id, z, svg, enabled, focusPart, editPart }: P
           <span>대칭</span>
         </button>
         <button
-          title="양 끝의 추 사이에 원호 그리기"
+          data-ui-hint="" aria-description="양 끝의 추 사이에 원호 그리기"
           aria-label="원호 궤적 전환"
           disabled={!m.arc && !m.positions.some((q) => q.angle !== pos.angle)}
           aria-pressed={!!m.arc}
@@ -145,7 +145,7 @@ export function usePendulum({ doc, id, z, svg, enabled, focusPart, editPart }: P
           <span>궤적</span>
         </button>
         <button
-          title="선택한 추의 실 길이 표기"
+          data-ui-hint="" aria-description="선택한 추의 실 길이 표기"
           aria-label="실 길이 표기 전환"
           aria-pressed={!!pos.measure}
           onClick={() => toggleDetail('measure')}
@@ -154,7 +154,7 @@ export function usePendulum({ doc, id, z, svg, enabled, focusPart, editPart }: P
           <span>길이</span>
         </button>
         <button
-          title="수직선과 실 사이의 각도"
+          data-ui-hint="" aria-description="수직선과 실 사이의 각도"
           aria-label="추 각도 표기 전환"
           disabled={!pos.angle && !pos.angleMark}
           aria-pressed={!!pos.angleMark}
@@ -164,7 +164,7 @@ export function usePendulum({ doc, id, z, svg, enabled, focusPart, editPart }: P
           <span>각도</span>
         </button>
         {mode && (
-          <button className="plot-submit" aria-label="진자 배치 완료" title="배치 마치기" onClick={finish}>
+          <button className="plot-submit" aria-label="진자 배치 완료" data-ui-hint="" aria-description="배치 마치기" onClick={finish}>
             <Check />
           </button>
         )}

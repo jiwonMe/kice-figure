@@ -67,7 +67,7 @@ export function BranchMarkers({ output, choices, z, offset, active, hover, aim, 
             aria-pressed={b.index === active}
             data-current={b.index === choices.current || undefined}
             data-hover={hover === b.index || undefined}
-            title={b.peer ? b.peer + '와 위치 맞바꾸기' : choices.label + ' ' + (i + 1)}
+            data-ui-hint="" aria-description={b.peer ? b.peer + '와 위치 맞바꾸기' : choices.label + ' ' + (i + 1)}
             onPointerDown={(e) => {
               e.stopPropagation()
               e.preventDefault()

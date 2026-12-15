@@ -747,7 +747,7 @@ export default {
     await page.keyboard.press("Escape");
     await details.waitFor({state:"hidden"});
     await configure(page,{reviews:1,examples:0});
-    await page.getByTitle("선택한 레이어만 수정하도록 제한").click();
+    await page.getByRole("button", {name: "전체 도판", exact: true}).click();
     await type(page,"선택한 교점을 직선의 기울기만 0.75로 바꿔 옮겨 줘");
     await received(page);
     assert.equal(log.length,1);

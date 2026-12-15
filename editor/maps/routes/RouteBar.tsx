@@ -29,7 +29,7 @@ export function TrackChoice({ style, change }: { style: RouteStyle; change: (pat
           key={i}
           type="button"
           aria-label={name}
-          title={name}
+          data-ui-hint=""
           aria-pressed={style.track === keys[i]}
           onClick={() => change(changeTrack(style, keys[i]))}
         >
@@ -66,7 +66,7 @@ export function RouteBar({ s }: { s: Studio }) {
           className="mb-pen-dash"
           aria-label="경계선 파선"
           aria-pressed={!!style.dash?.length}
-          title="실선과 파선 전환"
+          data-ui-hint="" aria-description="실선과 파선 전환"
           onClick={() => patch({ dash: style.dash?.length ? [] : [3, 3] })}
         >
           <svg viewBox="0 0 24 18">
@@ -81,19 +81,19 @@ export function RouteBar({ s }: { s: Studio }) {
       {drawing ? (
         <>
           <button
-            title="직전 점 지우기 · Backspace"
+            data-ui-hint="" aria-description="직전 점 지우기 · Backspace"
             aria-label="직전 점 지우기"
             onClick={() => pen.step()}
             disabled={!pen.sites.length}
           >
             <Undo2 />
           </button>
-          <button title="그리기 취소 · Esc" aria-label={noun + ' 그리기 취소'} onClick={s.cancelPen}>
+          <button data-ui-hint="" aria-description="그리기 취소 · Esc" aria-label={noun + ' 그리기 취소'} onClick={s.cancelPen}>
             <X />
           </button>
           <button
             className="ms-pen-done"
-            title={noun + ' 완료 · Enter'}
+            data-ui-hint="" aria-description={noun + ' 완료 · Enter'}
             aria-label={noun + ' 완료'}
             onClick={() => pen.complete()}
             disabled={pen.sites.length < 2}
@@ -106,7 +106,7 @@ export function RouteBar({ s }: { s: Studio }) {
         <>
           {road.inner.length > 0 && (
             <button
-              title="부드러운 점과 모서리 전환 · Alt+클릭"
+              data-ui-hint="" aria-description="부드러운 점과 모서리 전환 · Alt+클릭"
               aria-label="경유점 모서리"
               aria-pressed={road.corner}
               onClick={road.toggleCorner}
@@ -115,14 +115,14 @@ export function RouteBar({ s }: { s: Studio }) {
             </button>
           )}
           {road.inner.length === 1 && (
-            <button aria-label="분기점으로 나누기" title="분기점으로 나누기" onClick={road.branch}>
+            <button aria-label="분기점으로 나누기" data-ui-hint="" onClick={road.branch}>
               <GitFork />
             </button>
           )}
-          <button aria-label={noun + ' 방향 바꾸기'} title={noun + ' 방향 바꾸기'} onClick={road.reverse}>
+          <button aria-label={noun + ' 방향 바꾸기'} data-ui-hint="" onClick={road.reverse}>
             <ArrowLeftRight />
           </button>
-          <button aria-label={noun + ' 선택 해제'} title={noun + ' 선택 해제'} onClick={() => s.select([])}>
+          <button aria-label={noun + ' 선택 해제'} data-ui-hint="" onClick={() => s.select([])}>
             <X />
           </button>
         </>

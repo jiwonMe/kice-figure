@@ -160,14 +160,14 @@ export function DiagonalTargets({ value }: { value: TableDiagonal }) {
         data-half="top"
         style={value.bend == null ? undefined : { clipPath: 'polygon(' + top + ')' }}
         data-slope={direction}
-        title="윗칸 더블클릭 · Tab으로 아랫칸 편집"
+        data-ui-hint="윗칸 더블클릭 · Tab으로 아랫칸 편집"
       />
       <span
         aria-hidden="true"
         data-half="bottom"
         style={value.bend == null ? undefined : { clipPath: 'polygon(' + bottom + ')' }}
         data-slope={direction}
-        title="아랫칸 더블클릭 · Shift+Tab으로 윗칸 편집"
+        data-ui-hint="아랫칸 더블클릭 · Shift+Tab으로 윗칸 편집"
       />
     </>
   )

@@ -122,7 +122,7 @@ export function CardLayoutTools({ s }: { s: Studio }) {
         {fit !== m && (
           <button
             aria-label="설명 카드까지 용지에 맞추기"
-            title="지도와 모든 설명이 용지 안에 들어가게 조정"
+            data-ui-hint="" aria-description="지도와 모든 설명이 용지 안에 들어가게 조정"
             onClick={() => {
               s.change(fit)
               s.notify('지도와 카드를 용지 안에 맞췄습니다.')

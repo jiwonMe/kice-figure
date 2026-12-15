@@ -182,7 +182,7 @@ export function QuickSearch({ context: c, close }: { context: QuickContext; clos
             <button
               type="button"
               key={s}
-              title={s + ' · Alt ' + (i + 1)}
+              data-ui-hint="" aria-description={s + ' · Alt ' + (i + 1)}
               aria-pressed={s === scope}
               onClick={() => focus(s)}
             >

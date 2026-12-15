@@ -40,9 +40,9 @@ function PointPreview({ data }: { data: PinImport }) {
               <em>{added ? '추가' : i + 1 + '번 수정'}</em>
               {outside && <small>도곽 밖</small>}
             </td>
-            <td title={pin.label}>{pin.label || '—'}</td>
-            <td title={String(pin.lon)}>{+pin.lon.toFixed(5)}°</td>
-            <td title={String(pin.lat)}>{+pin.lat.toFixed(5)}°</td>
+            <td data-ui-hint={pin.label}>{pin.label || '—'}</td>
+            <td data-ui-hint={String(pin.lon)}>{+pin.lon.toFixed(5)}°</td>
+            <td data-ui-hint={String(pin.lat)}>{+pin.lat.toFixed(5)}°</td>
             <td>
               {scale && pinCircle(scale, pin) ? (
                 <PinSample
@@ -334,7 +334,7 @@ export function DataImport({ s, restore }: { s: Studio; restore: () => void }) {
                   </p>
                   {errors.slice(0, 10).map((t, i) =>
                     /^\d+행/.test(t) ? (
-                      <button key={i} onClick={() => selectRow(t)} title="입력에서 이 행 선택">
+                      <button key={i} onClick={() => selectRow(t)} data-ui-hint="" aria-description="입력에서 이 행 선택">
                         {t}
                       </button>
                     ) : (
@@ -441,7 +441,7 @@ export function DataImport({ s, restore }: { s: Studio; restore: () => void }) {
             )}
           </small>
           <button onClick={() => s.data(false)}>취소</button>
-          <button className="ms-primary" title="Ctrl / ⌘ Enter" disabled={!ready} onClick={apply}>
+          <button className="ms-primary" data-ui-hint="" aria-description="Ctrl / ⌘ Enter" disabled={!ready} onClick={apply}>
             <Check />
             자료 적용
           </button>

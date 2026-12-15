@@ -237,7 +237,7 @@ export function useNumberLine({
             key={k}
             aria-pressed={k === mode}
             aria-label={label + ' 놓기'}
-            title={label + ' 놓기'}
+            data-ui-hint=""
             onClick={() => {
               choose(mode === k ? undefined : k)
               leave()
@@ -250,7 +250,7 @@ export function useNumberLine({
         {active && (
           <button
             className="plot-submit"
-            title="추가 마치기 (Enter)"
+            data-ui-hint="" aria-description="추가 마치기 (Enter)"
             aria-label="수직선 편집 완료"
             onClick={finish}
           >

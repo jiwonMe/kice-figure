@@ -51,7 +51,7 @@ export function WorldScaleControls({
               <option value="auto">거리 자동</option>
               <option value="fixed">거리 고정</option>
             </SearchSelect>
-            <button title={title + ' 축척 다시 맞추기'} aria-label={title + ' 축척 다시 맞추기'} onClick={fit}>
+            <button data-ui-hint="" aria-label={title + ' 축척 다시 맞추기'} onClick={fit}>
               <RotateCcw />
             </button>
           </div>

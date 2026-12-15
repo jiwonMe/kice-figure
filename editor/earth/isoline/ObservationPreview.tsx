@@ -95,7 +95,7 @@ export function ObservationPreview({ m, typography, active, count, jump }: Props
         <button
           aria-pressed={show}
           onClick={() => toggle(!show)}
-          title={stride > 1 ? '관측 위치 일부를 생략합니다' : '파란 관측 위치는 인쇄되지 않습니다'}
+          data-ui-hint="" aria-description={stride > 1 ? '관측 위치 일부를 생략합니다' : '파란 관측 위치는 인쇄되지 않습니다'}
         >
           <Grid2x2 />
           관측 위치

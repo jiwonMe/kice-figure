@@ -57,7 +57,7 @@ export function GradientEditor({
         <b>그라데이션</b>
         <button
           aria-label="색상 순서 뒤집기"
-          title="색상 순서 뒤집기"
+          data-ui-hint=""
           onClick={() => {
             change(reverseGradient(value))
             pick(value.length - 1 - i)
@@ -65,10 +65,10 @@ export function GradientEditor({
         >
           <ArrowLeftRight />
         </button>
-        <button aria-label="색상점 추가" title="가장 넓은 구간에 색상점 추가" onClick={() => add()}>
+        <button aria-label="색상점 추가" data-ui-hint="" aria-description="가장 넓은 구간에 색상점 추가" onClick={() => add()}>
           <Plus />
         </button>
-        <button disabled={!inner(i)} aria-label="색상점 삭제" title="선택한 색상점 삭제" onClick={() => remove(i)}>
+        <button disabled={!inner(i)} aria-label="색상점 삭제" data-ui-hint="" aria-description="선택한 색상점 삭제" onClick={() => remove(i)}>
           <Minus />
         </button>
       </div>
@@ -76,7 +76,7 @@ export function GradientEditor({
         className="gradient-rail"
         ref={rail}
         style={{ background: gradientBar(stops) }}
-        title="막대를 눌러 색상점을 추가합니다"
+        data-ui-hint="막대를 눌러 색상점을 추가합니다"
         onClick={(e) => {
           if (e.target === e.currentTarget) add(at(e.clientX))
         }}
@@ -91,7 +91,7 @@ export function GradientEditor({
             aria-valuemax={100}
             aria-valuenow={+(q.offset * 100).toFixed(2)}
             aria-readonly={!inner(j)}
-            title={
+            data-ui-hint="" aria-description={
               (q.offset * 100).toFixed(1) +
               '% · 더블클릭으로 색상 선택' +
               (inner(j) ? ' · 드래그로 위치 조절 · 우클릭으로 삭제' : '')
@@ -157,7 +157,7 @@ export function GradientEditor({
               change(finishColors[k])
               pick(0)
             }}
-            title={name + ' 명암'}
+            data-ui-hint=""
             aria-label={name + ' 명암'}
           >
             <i style={{ background: gradientBar(finishColors[k]) }} />

@@ -28,7 +28,7 @@ export function CityResults({ s, cities, asName }: { s: Studio; cities: City[]; 
           >
             <button
               aria-label={name + ' ' + text}
-              title={name + ' · ' + country + ' · ' + english + ' (' + lon + '°, ' + lat + '°)'}
+              data-ui-hint="" aria-description={name + ' · ' + country + ' · ' + english + ' (' + lon + '°, ' + lat + '°)'}
               onClick={(e) => {
                 s.addCity(city, asName, e.shiftKey || e.metaKey || e.ctrlKey)
                 s.search.current?.select()

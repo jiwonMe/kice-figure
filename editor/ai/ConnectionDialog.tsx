@@ -180,7 +180,7 @@ export function ConnectionDialog({
       </p>
       <button
         className="ai-command"
-        title="실행 명령 복사"
+        data-ui-hint="" aria-description="실행 명령 복사"
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(command)
@@ -412,11 +412,11 @@ export function ConnectionDialog({
                     }}
                   />
                   {keep ? (
-                    <button title="저장한 키 지우기" aria-label="저장한 키 지우기" onClick={() => enter('')}>
+                    <button data-ui-hint="" aria-label="저장한 키 지우기" onClick={() => enter('')}>
                       <X />
                     </button>
                   ) : (
-                    <button title={reveal ? '키 숨기기' : '입력한 키 보기'} onClick={() => see(!reveal)}>
+                    <button data-ui-hint="" aria-label={reveal ? '키 숨기기' : '입력한 키 보기'} onClick={() => see(!reveal)}>
                       {reveal ? <EyeOff /> : <Eye />}
                     </button>
                   )}

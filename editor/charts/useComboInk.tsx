@@ -84,7 +84,7 @@ export function useComboInk(props: SeriesProps<Chart>) {
           ).map(([kind, title, Icon]) => (
             <button
               key={kind}
-              title={title + ' 계열로 전환'}
+              data-ui-hint=""
               aria-label={title + ' 계열로 전환'}
               aria-pressed={series.kind === kind}
               onClick={() => switchKind(kind)}

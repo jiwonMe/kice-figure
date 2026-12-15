@@ -122,7 +122,7 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
               type="button"
               key={symbol}
               aria-label={shapeNames[symbol] + ' 기호'}
-              title={shapeNames[symbol]}
+              data-ui-hint="" aria-description={shapeNames[symbol]}
               aria-pressed={symbol === shape}
               onClick={() => update((q) => setPointSymbol(m,q,symbol))}
             >

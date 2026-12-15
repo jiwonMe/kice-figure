@@ -44,7 +44,7 @@ export function ObservationButton({ compact, ...props }: Props & { compact?: boo
       <button
         onClick={() => show(true)}
         aria-label={label}
-        title="관측값을 붙여 넣고 등치선 간격과 수치를 조정하세요"
+        data-ui-hint="" aria-description="관측값을 붙여 넣고 등치선 간격과 수치를 조정하세요"
       >
         <TableProperties />
         <span>{compact ? '관측표' : label}</span>
@@ -81,7 +81,7 @@ function GoToCell({ rows, jump }: { rows: string[][]; jump: (p: Point) => void }
         maxLength={12}
         spellCheck={false}
         aria-invalid={!!key && !valid}
-        title={key && !valid ? '표 안의 셀 주소를 입력하세요' : '셀 주소를 쓰고 Enter'}
+        data-ui-hint={key && !valid ? '표 안의 셀 주소를 입력하세요' : '셀 주소를 쓰고 Enter'}
         onChange={(e) => type(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
@@ -95,7 +95,7 @@ function GoToCell({ rows, jump }: { rows: string[][]; jump: (p: Point) => void }
           }
         }}
       />
-      <button title="해당 셀 선택" aria-label="해당 셀 선택" disabled={!valid} onClick={open}>
+      <button data-ui-hint="" aria-label="해당 셀 선택" disabled={!valid} onClick={open}>
         <CornerDownLeft />
       </button>
     </label>
@@ -205,7 +205,7 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
                   onClick={() => {
                     if (matrix) patch({ raw: undefined, rows: asRows(matrix) })
                   }}
-                  title={big ? '관측표는 65,536칸까지 사용할 수 있습니다' : '개별 셀과 범위 편집'}
+                  data-ui-hint="" aria-description={big ? '관측표는 65,536칸까지 사용할 수 있습니다' : '개별 셀과 범위 편집'}
                 >
                   <Table2 />표
                 </button>
@@ -214,7 +214,7 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
                   onClick={() => {
                     if (raw == null) patch({ raw: asText(sheet.rows) })
                   }}
-                  title="자료 전체를 붙여넣거나 교체"
+                  data-ui-hint="" aria-description="자료 전체를 붙여넣거나 교체"
                 >
                   <ClipboardPaste />
                   텍스트 붙여넣기
@@ -273,7 +273,7 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
               </span>
               {raw == null && <GoToCell key={revision} rows={sheet.rows} jump={go} />}
               <button
-                title="편집을 시작했을 때의 표와 설정으로 돌아갑니다"
+                data-ui-hint="" aria-description="편집을 시작했을 때의 표와 설정으로 돌아갑니다"
                 onClick={() => {
                   replace(loadSheet(m.grid ?? samples.기온))
                 }}
@@ -315,7 +315,7 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
                   <CheckBox checked={sheet.smooth} onCheckedChange={(checked) => patch({ smooth: checked })} />
                   부드러운 선
                 </label>
-                <label title="안으로 갈수록 값이 낮아지는 고리에 짧은 내리막 선을 추가합니다">
+                <label data-ui-hint="안으로 갈수록 값이 낮아지는 고리에 짧은 내리막 선을 추가합니다">
                   <CheckBox checked={sheet.hollows} onCheckedChange={(checked) => patch({ hollows: checked })} />
                   함몰지 표시
                 </label>

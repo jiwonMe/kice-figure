@@ -97,7 +97,7 @@ export function PathMenu({ tools: t }: { tools: SelectionTools }) {
   return (
     <>
       {list.map(({ action, title, icon: Icon, key, hint }) => (
-        <DropdownMenuItem key={action} title={hint} onSelect={() => t.changePath(action)}>
+        <DropdownMenuItem key={action} data-ui-hint={hint} onSelect={() => t.changePath(action)}>
           <Icon />
           {title}
           {key && <DropdownMenuShortcut>{key}</DropdownMenuShortcut>}
@@ -124,7 +124,7 @@ export function PathBar({ tools: t }: { tools: SelectionTools }) {
         <button
           key={action}
           aria-label={title}
-          title={title + (key ? '  ' + key : '') + (hint ? '\n' + hint : '')}
+          data-ui-hint="" aria-description={title + (key ? '  ' + key : '') + (hint ? '\n' + hint : '')}
           onClick={() => t.changePath(action)}
         >
           <Icon />
@@ -132,7 +132,7 @@ export function PathBar({ tools: t }: { tools: SelectionTools }) {
         </button>
       ))}
       {path && (
-        <button title="점 편집 종료" aria-label="경로 편집 완료" onClick={() => t.choose(t.ids)}>
+        <button data-ui-hint="" aria-description="점 편집 종료" aria-label="경로 편집 완료" onClick={() => t.choose(t.ids)}>
           <Check />
           <span>완료</span>
         </button>

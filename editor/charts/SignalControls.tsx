@@ -107,7 +107,7 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
       {scatter && symmetricPlane(m) && (
         <div className="science-row">
           <button
-            title="원점과 그래프 크기를 유지하며 양쪽 눈금을 다시 계산합니다"
+            data-ui-hint="" aria-description="원점과 그래프 크기를 유지하며 양쪽 눈금을 다시 계산합니다"
             onClick={() => fields.change(fitPlane(m, []))}
           >
             좌표에 축 맞춤
@@ -131,7 +131,7 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
       <div className="science-row">
         <button
           disabled={(m.insets?.length ?? 0) >= 8}
-          title="선택한 점 또는 점이 가장 많은 구간을 확대합니다"
+          data-ui-hint="" aria-description="선택한 점 또는 점이 가장 많은 구간을 확대합니다"
           onClick={() =>
             selectPart(
               'insets:' + (m.insets?.length ?? 0),
@@ -143,7 +143,7 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
         </button>
         {m.series.some((s) => s.label?.text || (s.kind === 'curve' && s.knots.some((q) => q.label?.text))) && (
           <button
-            title="그래프의 점과 계열 표기가 덜 겹치도록 배치합니다"
+            data-ui-hint="" aria-description="그래프의 점과 계열 표기가 덜 겹치도록 배치합니다"
             onClick={() => fields.change(arrangePlotLabels(m))}
           >
             <WandSparkles />

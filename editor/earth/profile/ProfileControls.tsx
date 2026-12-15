@@ -42,7 +42,7 @@ function SlopeFields({ i, ...props }: Props & { i: number }) {
           <Plus />
           중간점 추가
         </button>
-        <button disabled={next === m} title="비탈의 빈 구간에 화살표 추가" onClick={() => change(next)}>
+        <button disabled={next === m} data-ui-hint="" aria-description="비탈의 빈 구간에 화살표 추가" onClick={() => change(next)}>
           <Wind />
           바람 추가
         </button>
@@ -152,7 +152,7 @@ export function ProfileControls(props: Props) {
         {m.points.map((p, j) => (
           <button
             key={p.id}
-            title={p.id + ' 지점 선택'}
+            data-ui-hint="" aria-description={p.id + ' 지점 선택'}
             aria-pressed={j === current}
             onClick={() => selectPart(siteKey(j))}
           >
@@ -161,7 +161,7 @@ export function ProfileControls(props: Props) {
           </button>
         ))}
         <button
-          title="가장 긴 비탈에 점 추가"
+          data-ui-hint="" aria-description="가장 긴 비탈에 점 추가"
           aria-label="단면 지점 추가"
           disabled={m.points.length >= maxSites}
           onClick={add}
@@ -182,7 +182,7 @@ export function ProfileControls(props: Props) {
         {levels.map((l, j) => (
           <button
             key={j}
-            title={'고도선 ' + (j + 1) + ' 선택'}
+            data-ui-hint="" aria-description={'고도선 ' + (j + 1) + ' 선택'}
             aria-pressed={level === j}
             onClick={() => selectPart(levelKey(j))}
           >
@@ -192,7 +192,7 @@ export function ProfileControls(props: Props) {
         ))}
         <button
           aria-label="고도선 추가"
-          title="고도선 추가"
+          data-ui-hint=""
           disabled={levels.length >= maxLevels}
           onClick={() => {
             const h = [datum, m.ceiling, ...levels.map((l) => elevation(m, l))].sort((a, b) => a - b)

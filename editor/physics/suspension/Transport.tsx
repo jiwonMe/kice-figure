@@ -11,10 +11,10 @@ export function Transport({player: p, m, result}: {player: Playback; m: RoadInpu
   const percent = (n: number) => n * 100 / duration + '%'
   return (
     <div className="lab-transport" role="group" aria-label="실험 재생">
-      <button aria-label={title} className="lab-play" title={title + ' (Space)'} aria-keyshortcuts="Space" onClick={p.toggle}>
+      <button aria-label={title} className="lab-play" data-ui-hint="" aria-description={title + ' (Space)'} aria-keyshortcuts="Space" onClick={p.toggle}>
         {p.playing ? <Pause fill="currentColor" /> : p.time >= duration ? <RotateCcw /> : <Play fill="currentColor" />}
       </button>
-      <button aria-label="처음으로" title="처음으로 (Home)" onClick={() => p.seek(0)}><SkipBack /></button>
+      <button aria-label="처음으로" data-ui-hint="" aria-description="처음으로 (Home)" onClick={() => p.seek(0)}><SkipBack /></button>
       <output aria-label="재생 시각" aria-live="off">{fixed(p.time, 3)} <span>/ {duration} s</span></output>
       <div className="lab-timeline">
         {start < duration && <i className="lab-event" style={{left: percent(start), width: percent(Math.min(duration, end) - start)}} />}
@@ -27,10 +27,10 @@ export function Transport({player: p, m, result}: {player: Playback; m: RoadInpu
             e.preventDefault()
             p.seek(p.time + (e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 0.1 : e.altKey ? 0.001 : 0.01))
           }} />
-        {result.peak > 0 && <button className="lab-peak" title={'최대 가속도 시점 · ' + fixed(result.peakTime, 3) + ' s'}
+        {result.peak > 0 && <button className="lab-peak" data-ui-hint="" aria-description={'최대 가속도 시점 · ' + fixed(result.peakTime, 3) + ' s'}
           aria-label="최대 가속도 시점" style={{left: percent(result.peakTime)}} onClick={() => p.seek(result.peakTime)} />}
       </div>
-      <button aria-label="반복 재생" title="반복 재생" aria-pressed={p.loop} onClick={() => p.repeat(!p.loop)}><Repeat /></button>
+      <button aria-label="반복 재생" data-ui-hint="" aria-pressed={p.loop} onClick={() => p.repeat(!p.loop)}><Repeat /></button>
       <SearchSelect className="lab-rate" aria-label="재생 속도" value={p.rate} onValueChange={v => p.setRate(+v)}>
         {[0.1, 0.25, 0.5, 1, 1.5, 2].map(value => <option key={value} value={value}>{value}×</option>)}
       </SearchSelect>

@@ -234,10 +234,10 @@ export function ChoiceSheet({
       </div>
       <div className="ms-row ms-choice-adjust">
         <Move />
-        <small id="choice-camera-help" title="방향키로 이동 · Shift로 크게 이동 · + / − 확대·축소 · 0 맞춤">
+        <small id="choice-camera-help" data-ui-hint="방향키로 이동 · Shift로 크게 이동 · + / − 확대·축소 · 0 맞춤">
           지도 드래그 · 휠 확대 · 더블클릭으로 맞춤
         </small>
-        <span title={names[i]}>
+        <span data-ui-hint={names[i]}>
           {layout.tiles[i].symbol} {names[i]}
         </span>
         <button
@@ -257,7 +257,7 @@ export function ChoiceSheet({
         </button>
         <button
           aria-label="선택 지도 구도 초기화"
-          title="이 지도 맞춤 (0)"
+          data-ui-hint="" aria-description="이 지도 맞춤 (0)"
           disabled={!options.cameras?.[key]}
           onClick={() => edit(() => fittedCamera)}
         >

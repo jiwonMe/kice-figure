@@ -81,7 +81,7 @@ function Input({ field: f, chip = false }: { field: SourceField; chip?: boolean 
       <button
         className="quick-flag"
         aria-label={label}
-        title={f.name}
+        data-ui-hint="" aria-description={f.name}
         aria-pressed={f.value}
         onClick={() => f.change(!f.value)}
       >
@@ -152,7 +152,7 @@ function Panel({ fields, pins, pin }: { fields: SourceField[]; pins: string[]; p
                       aria-pressed={checked}
                       className="quick-pin"
                       aria-label={f.name + (checked ? ' 고정 해제' : ' 고정')}
-                      title={checked ? '고정 해제' : '도판 옆에 고정'}
+                      data-ui-hint="" aria-description={checked ? '고정 해제' : '도판 옆에 고정'}
                       onClick={() => pin(key)}
                     >
                       {checked ? <PinOff /> : <Pin />}
@@ -178,7 +178,7 @@ function KitButtons({ tools: t, update, small }: { tools: SelectionTools; update
   const change = (key: KitAction) => save(applyKitAction(m, ids, key))
   if (!ids.length)
     return m.container === 'bag' || m.container === 'box' ? (
-      <button aria-label="내용물 자동 정돈" title="용기 안에 맞춤" onClick={() => change('fit')}>
+      <button aria-label="내용물 자동 정돈" data-ui-hint="" aria-description="용기 안에 맞춤" onClick={() => change('fit')}>
         <Scaling />
       </button>
     ) : null
@@ -187,12 +187,12 @@ function KitButtons({ tools: t, update, small }: { tools: SelectionTools; update
   return (
     <>
       {flip && (
-        <button aria-label="선택한 앞뒷면 뒤집기" title="앞뒷면 뒤집기" onClick={() => change('flip')}>
+        <button aria-label="선택한 앞뒷면 뒤집기" data-ui-hint="" aria-description="앞뒷면 뒤집기" onClick={() => change('flip')}>
           <FlipHorizontal2 />
         </button>
       )}
       {ids.length === 2 && (
-        <button aria-label="두 항목 자리 교환" title="두 자리 바꾸기" onClick={() => change('swap')}>
+        <button aria-label="두 항목 자리 교환" data-ui-hint="" aria-description="두 자리 바꾸기" onClick={() => change('swap')}>
           <ArrowLeftRight />
         </button>
       )}
@@ -201,7 +201,7 @@ function KitButtons({ tools: t, update, small }: { tools: SelectionTools; update
           {Object.entries(shades).map(([k, v]) => (
             <button
               key={k}
-              title={shadeNames[k as keyof typeof shades]}
+              data-ui-hint="" aria-description={shadeNames[k as keyof typeof shades]}
               aria-label={'선택 채우기 ' + shadeNames[k as keyof typeof shades]}
               aria-pressed={ids.every((i) => m.items[i]?.shade === k)}
               onClick={() => save(colorItems(m, ids, k as keyof typeof shades))}
@@ -352,7 +352,7 @@ export function CanvasProperties({ children, store, type, frame, z, tools: t, up
       {collapsed ? (
         <>
           {children}
-          <button onClick={() => toggle(false)} title="바로 조절 펼치기" aria-label="바로 조절 펼치기">
+          <button onClick={() => toggle(false)} data-ui-hint="" aria-label="바로 조절 펼치기">
             <SlidersHorizontal />
           </button>
         </>
@@ -361,7 +361,7 @@ export function CanvasProperties({ children, store, type, frame, z, tools: t, up
           <button
             className="quick-grip"
             aria-label="바로 조절 막대 이동"
-            title="드래그로 이동 · 두 번 클릭하면 선택을 따라가기"
+            data-ui-hint="" aria-description="드래그로 이동 · 두 번 클릭하면 선택을 따라가기"
             aria-pressed={!!manual}
             onPointerDown={(e) => {
               if (e.button !== 0) return
@@ -399,7 +399,7 @@ export function CanvasProperties({ children, store, type, frame, z, tools: t, up
           <button
             className="quick-fold"
             aria-label="바로 조절 접기"
-            title="바로 조절 접기"
+            data-ui-hint=""
             onClick={() => {
               toggle(true)
               expand(false)
@@ -417,7 +417,7 @@ export function CanvasProperties({ children, store, type, frame, z, tools: t, up
             <button
               onClick={t.toggleFrame}
               aria-label={t.framing ? '개별 조작점 보기' : '전체 크기 조절'}
-              title={t.framing ? '개별 조작점 보기 (S)' : '전체 크기 조절 (S)'}
+              data-ui-hint="" aria-description={t.framing ? '개별 조작점 보기 (S)' : '전체 크기 조절 (S)'}
               aria-pressed={t.framing}
             >
               {t.framing ? <Minimize2 /> : <Maximize2 />}
@@ -425,7 +425,7 @@ export function CanvasProperties({ children, store, type, frame, z, tools: t, up
           )}
           {fields.length > 0 && (
             <Popover.Root open={open} onOpenChange={expand}>
-              <Popover.Trigger title="표시할 속성 선택" aria-label="캔버스 속성 더 보기">
+              <Popover.Trigger data-ui-hint="" aria-description="표시할 속성 선택" aria-label="캔버스 속성 더 보기">
                 <Ellipsis />
               </Popover.Trigger>
               <Popover.Portal>

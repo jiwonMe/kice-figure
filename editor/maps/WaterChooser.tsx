@@ -134,7 +134,7 @@ export function WaterChooser({ m, type, name, set, focus }: Props) {
                 <button
                   aria-pressed={mixed ? 'mixed' : n > 0}
                   aria-label={row.label}
-                  title={mixed ? '나머지 구간도 선택' : row.names.join(' · ')}
+                  data-ui-hint="" aria-description={mixed ? '나머지 구간도 선택' : row.names.join(' · ')}
                   onClick={() => {
                     focus()
                     toggle(row)
@@ -149,7 +149,7 @@ export function WaterChooser({ m, type, name, set, focus }: Props) {
                   <button
                     aria-expanded={expanded}
                     aria-label={row.label + ' 구간 선택'}
-                    title="이름별로 구간을 선택하고 지도에서 미리 보세요"
+                    data-ui-hint="" aria-description="이름별로 구간을 선택하고 지도에서 미리 보세요"
                     onClick={() => {
                       focus()
                       expand(expanded ? '' : row.label)
@@ -165,7 +165,7 @@ export function WaterChooser({ m, type, name, set, focus }: Props) {
                   {row.names.map((n) => (
                     <button
                       key={n}
-                      title="지도에서 미리 보기 · Alt+클릭으로 이 구간만"
+                      data-ui-hint="" aria-description="지도에서 미리 보기 · Alt+클릭으로 이 구간만"
                       aria-label={row.label + ' · ' + n}
                       aria-pressed={names.includes(n)}
                       onClick={(e) => {

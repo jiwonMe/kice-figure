@@ -97,7 +97,7 @@ export function PointScrub({ inspector, id, mark, source, fields, preview, propo
             key={keyOf(field.input)}
             type="button"
             className={inspector ? 'mc-linked-value' : 'mc-point-value'}
-            title={
+            data-ui-hint={
               inspector ? field.name + ' · 좌우로 끌기 · 클릭해서 입력 · Shift 10배 · Alt 미세 조정' : undefined
             }
             onPointerEnter={() => {

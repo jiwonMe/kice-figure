@@ -485,7 +485,7 @@ export function MultiInspector({
         <b>
           {t.count}개 {inside ? '요소' : '레이어'} 선택
         </b>
-        <button title="JSON 편집" onClick={json}>
+        <button data-ui-hint="" aria-label="JSON 편집" onClick={json}>
           <CodeXml />
         </button>
       </div>
@@ -500,7 +500,7 @@ export function MultiInspector({
               <button
                 disabled={!t.canAlign || (i > 5 && t.count < 3)}
                 key={key}
-                title={title}
+                data-ui-hint=""
                 aria-label={title}
                 onClick={() => t.align(key)}
               >
@@ -575,7 +575,7 @@ export function MultiInspector({
             </button>
           )}
           {t.canConnect && (
-            <button title="선택한 순서로 연결" onClick={() => t.run('connect')}>
+            <button data-ui-hint="" aria-description="선택한 순서로 연결" onClick={() => t.run('connect')}>
               <ArrowRight />
               {t.atoms ? '점선 결합' : '연결'}
             </button>
@@ -603,7 +603,7 @@ export function MultiInspector({
           </h3>
           {selected.map(({ key, text }) => (
             <div className="selection-item" key={key}>
-              <button onClick={() => choose(key, true)} title={text}>
+              <button onClick={() => choose(key, true)} data-ui-hint="" aria-description={text}>
                 {text}
               </button>
               <button aria-label={text + ' 선택에서 제외'} onClick={() => choose(key, false)}>

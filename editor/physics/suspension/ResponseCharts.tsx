@@ -112,7 +112,7 @@ export function ResponseCharts({m, result, player, switchView}: {
           )}
         </div>
         <div className="lab-legend"><span>현재 설정</span>{m.compare && <span>기준 설정</span>}</div>
-        {canZoom && <button aria-pressed={detail} className="lab-quiet" title={detail ? '전체 8초 보기' : '요철 통과 구간 확대'}
+        {canZoom && <button aria-pressed={detail} className="lab-quiet" data-ui-hint=""
           aria-label={detail ? '전체 8초 보기' : '요철 통과 구간 확대'}
           onClick={() => {
             if (!detail) player.seek(result.current.peakTime)
@@ -120,7 +120,7 @@ export function ResponseCharts({m, result, player, switchView}: {
           }}>
           {detail ? <Scan /> : <ZoomIn />}<span>{detail ? '전체' : '구간 확대'}</span>
         </button>}
-        {!time && <button className="lab-quiet" onClick={() => select(undefined)} title="고유 진동수로 이동" aria-label="고유 진동수로 이동">
+        {!time && <button className="lab-quiet" onClick={() => select(undefined)} data-ui-hint="" aria-label="고유 진동수로 이동">
           <Scan /><span>고유 진동수</span>
         </button>}
       </div>

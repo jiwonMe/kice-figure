@@ -24,7 +24,7 @@ import './studio.css'
 function ModelHelp() {
   return (
     <Popover.Root>
-      <Popover.Trigger aria-label="실험 모형과 조작법" title="실험 모형과 조작법"><Info /></Popover.Trigger>
+      <Popover.Trigger aria-label="실험 모형과 조작법" data-ui-hint=""><Info /></Popover.Trigger>
       <Popover.Portal>
         <Popover.Content align="start" sideOffset={8} collisionPadding={12} className="lab-info" aria-label="실험 모형과 조작법">
           <h3>한 바퀴에 실리는 차체의 상하 운동</h3>
@@ -45,7 +45,7 @@ function PrintChoice({m, change}: {m: Lab; change: (patch: Partial<Lab>) => void
   const output = m.output ?? 'both'
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="lab-output" aria-label="도판 구성" title={'도판 구성 · ' + outputs[output]}>
+      <DropdownMenuTrigger className="lab-output" aria-label="도판 구성" data-ui-hint="" aria-description={'도판 구성 · ' + outputs[output]}>
         <Frame /><span>{outputs[output]}</span><ChevronDown />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="lab-menu" align="end">
@@ -71,9 +71,9 @@ function Summary({m, result, seekPeak}: {m: Lab; result: Experiment; seekPeak: (
           <strong>{value}{value !== '—' && <small>{unit}</small>}</strong>
           {reference && <span>기준 {reference}</span>}
         </>
-        return peak ? <button key={key} onClick={seekPeak} title={'최대 가속도 시점으로 이동 · ' + fixed(result.current.peakTime, 3) + ' s'}>
+        return peak ? <button key={key} onClick={seekPeak} data-ui-hint="" aria-description={'최대 가속도 시점으로 이동 · ' + fixed(result.current.peakTime, 3) + ' s'}>
           {content}
-        </button> : <div key={key} title={title}>{content}</div>
+        </button> : <div key={key} data-ui-hint={title}>{content}</div>
       })}
     </div>
   )
@@ -146,27 +146,27 @@ export default function SuspensionStudio({session, apply, close}: {
           <DialogTitle><CarFront />노면 응답 실험실</DialogTitle>
           <ModelHelp />
           <div className="lab-history">
-            <button disabled={!canUndo} onClick={undo} aria-label="실험 실행 취소" title="실행 취소 (⌘ Z)"><Undo2 /></button>
-            <button disabled={!canRedo} onClick={redo} aria-label="실험 다시 실행" title="다시 실행 (⇧ ⌘ Z)"><Redo2 /></button>
+            <button disabled={!canUndo} onClick={undo} aria-label="실험 실행 취소" data-ui-hint="" aria-description="실행 취소 (⌘ Z)"><Undo2 /></button>
+            <button disabled={!canRedo} onClick={redo} aria-label="실험 다시 실행" data-ui-hint="" aria-description="다시 실행 (⇧ ⌘ Z)"><Redo2 /></button>
           </div>
           <div className="lab-spacer" />
           <PrintChoice m={m} change={change} />
           <DropdownMenu>
-            <DropdownMenuTrigger aria-label="실험 결과 내보내기" title="실험 결과 내보내기" disabled={busy}><Download /></DropdownMenuTrigger>
+            <DropdownMenuTrigger aria-label="실험 결과 내보내기" data-ui-hint="" disabled={busy}><Download /></DropdownMenuTrigger>
             <DropdownMenuContent className="lab-menu" align="end">
               <DropdownMenuItem onSelect={() => void save('png')}><FileImage />도판 PNG</DropdownMenuItem>
               <DropdownMenuItem onSelect={() => void save('svg')}><FileType />도판 SVG</DropdownMenuItem>
               <DropdownMenuItem onSelect={() => void save('csv')}><FileSpreadsheet />{m.view === 'time' ? '시간' : '주파수'} 응답 CSV</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <button className="lab-expand" title={full ? '창 크기 복원' : '창 최대화'}
+          <button className="lab-expand" data-ui-hint=""
             aria-label={full ? '창 크기 복원' : '창 최대화'} onClick={() => expand(!full)}>
             {full ? <Minimize2 /> : <Maximize2 />}
           </button>
           <button className="lab-primary" onClick={() => void save('insert')} disabled={busy}>
             <Check /><span>도판에 </span>{editing ? '적용' : '넣기'}
           </button>
-          <button title="닫기 (Esc)" aria-label="실험실 닫기" disabled={busy} onClick={close}><X /></button>
+          <button data-ui-hint="" aria-description="닫기 (Esc)" aria-label="실험실 닫기" disabled={busy} onClick={close}><X /></button>
         </header>
         <div className="lab-board" data-conditions={conditions}>
           <div className="lab-monitor">

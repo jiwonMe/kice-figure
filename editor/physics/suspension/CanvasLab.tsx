@@ -38,13 +38,13 @@ export function CanvasLab({ m, svg, id }: { m: Lab; svg: SVGSVGElement; id: stri
     <div className="lab-quick">
       {m.output !== 'graphs' && <>
         <button onClick={player.toggle} aria-label={player.playing ? '캔버스 일시정지' : '캔버스 재생'}
-          title={player.playing ? '일시정지' : '도판에서 재생'}>{player.playing ? <Pause /> : <Play />}</button>
-        {active && <button aria-label="저장된 장면으로" title="저장된 장면으로" onClick={() => player.seek(m.time)}>
+          data-ui-hint="" aria-description={player.playing ? '일시정지' : '도판에서 재생'}>{player.playing ? <Pause /> : <Play />}</button>
+        {active && <button aria-label="저장된 장면으로" data-ui-hint="" onClick={() => player.seek(m.time)}>
           <SkipBack />{fixed(player.time)} s
         </button>}
       </>}
       <button onClick={() => { player.seek(player.time); edit({ ...m, time: +fixed(player.time, 3) }, markPath(id)) }}
-        title="노면 응답 실험실 열기" aria-label="실험실 열기"><Maximize />실험실</button>
+        data-ui-hint="" aria-description="노면 응답 실험실 열기" aria-label="실험실 열기"><Maximize />실험실</button>
       {host && active && result && createPortal(
         <VehicleScene m={m} time={player.time} result={result} paper={{
           pen: (m.strokeWidth ?? m.width / 600) * 600 / m.width,

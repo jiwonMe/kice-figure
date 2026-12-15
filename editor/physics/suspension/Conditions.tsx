@@ -63,11 +63,11 @@ function Slider({m, field, change}: {m: Lab; field: Parameter; change: Change}) 
     <div className="lab-parameter" data-disabled={disabled || undefined}>
       <div className="lab-parameter-row">
         <span id={label}>{name}</span>
-        {field === 'mass' && <span className="lab-hint" title="한 바퀴가 받치는 차체 질량">한 바퀴 기준</span>}
+        {field === 'mass' && <span className="lab-hint" data-ui-hint="한 바퀴가 받치는 차체 질량">한 바퀴 기준</span>}
         {field === 'dampingRatio' && <span className="lab-hint">
           {value === 0 ? '무감쇠' : value === 1 ? '임계 감쇠' : value > 1 ? '과감쇠' : '부족 감쇠'}
         </span>}
-        <label className="lab-number" title={min + ' – ' + max + ' ' + unit} data-invalid={invalid || undefined}>
+        <label className="lab-number" data-ui-hint={min + ' – ' + max + ' ' + unit} data-invalid={invalid || undefined}>
           <input type="text" inputMode="decimal" data-number={field} role="spinbutton" aria-label={name + ' 수치'}
             value={draft ?? value.toFixed(digits)} aria-valuemin={min} aria-valuemax={max}
             aria-valuenow={value} aria-valuetext={value + ' ' + unit} aria-invalid={invalid} disabled={disabled}
@@ -112,7 +112,7 @@ export const Conditions = memo(function Conditions({m, change, reset}: {m: Lab; 
     <div className="lab-conditions">
       <div className="lab-panel-heading">
         <h3>실험 조건</h3>
-        <button className="lab-quiet" onClick={reset} title="실험을 처음 열었을 때의 조건으로 복원"><RotateCcw />초기화</button>
+        <button className="lab-quiet" onClick={reset} data-ui-hint="" aria-description="실험을 처음 열었을 때의 조건으로 복원"><RotateCcw />초기화</button>
       </div>
       <section>
         <h4>차량 설정</h4>
@@ -146,7 +146,7 @@ export const Conditions = memo(function Conditions({m, change, reset}: {m: Lab; 
               {same ? <Check /> : <ScanLine />}{same ? '현재 차량이 기준입니다' : '현재 차량을 기준으로'}
             </button>
             {!defaultRef && <button onClick={() => change({reference: {...vehicles['기본형']}})}
-              title="기본형을 비교 기준으로" aria-label="기본형을 비교 기준으로" className="lab-quiet"><CornerDownLeft />기본형</button>}
+              data-ui-hint="" aria-label="기본형을 비교 기준으로" className="lab-quiet"><CornerDownLeft />기본형</button>}
           </div>
         </>}
       </section>

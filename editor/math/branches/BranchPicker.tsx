@@ -61,7 +61,7 @@ export function BranchPicker(props: Props) {
           type="button"
           data-slot="point-branches"
           aria-label={label}
-          title={label + ' · ' + (position + 1) + ' / ' + choices.options.length}
+          data-ui-hint="" aria-description={label + ' · ' + (position + 1) + ' / ' + choices.options.length}
         >
           <GitFork aria-hidden />
           {position + 1}/{choices.options.length}
@@ -130,7 +130,7 @@ function BranchOptions({ id, source, choices, output, z, bar, place, mark, set, 
         <strong>
           {id} · {label} 위치
         </strong>
-        <button type="button" title="닫기 (Esc)" aria-label="위치 선택 닫기" onClick={() => set(false)}>
+        <button type="button" data-ui-hint="" aria-description="닫기 (Esc)" aria-label="위치 선택 닫기" onClick={() => set(false)}>
           <X />
         </button>
       </PointPanelHeader>

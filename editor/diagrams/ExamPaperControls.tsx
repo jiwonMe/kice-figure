@@ -88,7 +88,7 @@ export function ExamPaperControls(props: ScienceProps<ExamPaperMark>) {
             {faces.slice(start, start + 3).map(([v, label, Icon]) => (
               <button
                 key={v}
-                title={label}
+                data-ui-hint="" aria-description={label}
                 aria-label={label + ' 자료지'}
                 aria-pressed={q.binding === v}
                 onClick={() => choosePaper(v)}

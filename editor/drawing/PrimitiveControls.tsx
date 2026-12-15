@@ -82,7 +82,7 @@ export function fixedPrimitive(m: RecordNode) {
 const segment = (buttons: [string, LucideIcon, boolean, () => void][]) => (
   <div className="format-group">
     {buttons.map(([label, Icon, pressed, run]) => (
-      <button key={label} title={label} aria-label={label} aria-pressed={pressed} onClick={run}>
+      <button key={label} data-ui-hint="" aria-label={label} aria-pressed={pressed} onClick={run}>
         <Icon />
       </button>
     ))}
@@ -340,7 +340,7 @@ export function PrimitiveControls({
             <div className="science-row">
               <button
                 onClick={() => selectPart('shapes:S1', outline)}
-                title="점을 추가하거나 접선을 끌어 모양을 바꿉니다"
+                data-ui-hint="" aria-description="점을 추가하거나 접선을 끌어 모양을 바꿉니다"
               >
                 윤곽선으로 변환
               </button>
@@ -367,7 +367,7 @@ export function PrimitiveControls({
                   key={name}
                   aria-pressed={active}
                   aria-label={name}
-                  title={name}
+                  data-ui-hint=""
                   onClick={() => set('strokeDash', pattern)}
                 >
                   <svg width="34" height="20">

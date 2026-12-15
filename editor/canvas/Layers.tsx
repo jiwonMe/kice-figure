@@ -328,7 +328,7 @@ export function Layers({
           {kids ? (
             <button
               className="expander"
-              title={expanded ? '접기' : '펼치기'}
+              data-ui-hint="" aria-label={expanded ? '접기' : '펼치기'}
               onClick={() => {
                 const n = new Set(closed)
                 if (expanded) n.add(key)
@@ -343,7 +343,7 @@ export function Layers({
           )}
           <button
             className="name"
-            title={owner ? text + ' · 잠김' : text}
+            data-ui-hint="" aria-description={owner ? text + ' · 잠김' : text}
             aria-disabled={!!owner}
             draggable={!!key && !search && !owner}
             onDragStart={(e) => {
@@ -386,7 +386,7 @@ export function Layers({
           {key && (
             <button
               className={'lock ' + (owner ? 'off' : '')}
-              title={lockTitle}
+              data-ui-hint=""
               aria-label={lockTitle}
               onClick={() => tools.toggleLock(key)}
             >
@@ -396,7 +396,7 @@ export function Layers({
           {key && (
             <button
               className={'visibility ' + (off ? 'off' : '')}
-              title={off ? '표시' : '숨기기'}
+              data-ui-hint="" aria-label={off ? '표시' : '숨기기'}
               onClick={() => toggle(key)}
             >
               {off ? <EyeOff /> : <Eye />}
@@ -417,7 +417,7 @@ export function Layers({
           <Component />
           에셋
         </button>
-        <button aria-label="오브젝트 추가" title="오브젝트 추가 (I)" onClick={more}>
+        <button aria-label="오브젝트 추가" data-ui-hint="" aria-description="오브젝트 추가 (I)" onClick={more}>
           <Plus />
         </button>
       </div>
@@ -441,18 +441,18 @@ export function Layers({
             레이어
             {!!id && (
               <button
-                title="내 요소에 저장 (Ctrl/⌘ Alt K)"
+                data-ui-hint="" aria-description="내 요소에 저장 (Ctrl/⌘ Alt K)"
                 aria-label="내 요소에 저장"
                 onClick={() => tools.run('store')}
               >
                 <Component />
               </button>
             )}
-            <button title="레이어 검색" onClick={() => find(search === null ? '' : null)}>
+            <button data-ui-hint="" aria-label="레이어 검색" onClick={() => find(search === null ? '' : null)}>
               <Search />
             </button>
             <button
-              title={closed.size ? '모두 펼치기' : '모두 접기'}
+              data-ui-hint="" aria-label={closed.size ? '모두 펼치기' : '모두 접기'}
               onClick={() => set(closed.size ? new Set() : new Set(['', parent(id)]))}
             >
               {closed.size ? <ChevronsUpDown /> : <ChevronsDownUp />}

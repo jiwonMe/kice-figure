@@ -246,7 +246,7 @@ export function MotionPicker({
               e.stopPropagation()
               expand(true)
             }}
-            title={
+            data-ui-hint="" aria-description={
               stacked
                 ? '겹친 점 선택 · Alt 클릭으로 전환'
                 : local
@@ -444,7 +444,7 @@ export function MotionPicker({
           type="button"
           className="mc-drive-count"
           aria-label={m.id + '의 연결값 ' + values.length + '개 조절'}
-          title={'연결값 조절 · ' + values.map((q) => q.name).join(', ')}
+          data-ui-hint="" aria-description={'연결값 조절 · ' + values.map((q) => q.name).join(', ')}
           aria-expanded={mode === 'values' && !open}
           onClick={() => position(mode === 'values' ? undefined : 'values')}
         >

@@ -41,7 +41,7 @@ export function PointSnapSwitch() {
     <button
       className="point-snap-switch"
       type="button"
-      title={tip}
+      data-ui-hint="" aria-description={tip}
       aria-label={label}
       aria-pressed={active}
       onClick={toggle}
@@ -53,7 +53,7 @@ export function PointSnapSwitch() {
 export function PointSnapMenu() {
   const active = usePointSnapping()
   return (
-    <DropdownMenuItem title={tip} onSelect={toggle}>
+    <DropdownMenuItem data-ui-hint="" aria-description={tip} onSelect={toggle}>
       {active ? <Check /> : <Magnet />}
       {label}
     </DropdownMenuItem>

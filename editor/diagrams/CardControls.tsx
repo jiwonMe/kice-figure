@@ -46,11 +46,11 @@ export function CardBody({
         }}
       />
       <div className="science-row">
-        <button onClick={() => format('blank')} title="선택한 글자를 답란으로 만들거나 현재 위치에 추가">
+        <button onClick={() => format('blank')} data-ui-hint="" aria-description="선택한 글자를 답란으로 만들거나 현재 위치에 추가">
           <RectangleHorizontal />
           답란 넣기
         </button>
-        <button onClick={() => format('underline')} title="선택한 글자에 밑줄 · Ctrl/⌘ U">
+        <button onClick={() => format('underline')} data-ui-hint="" aria-description="선택한 글자에 밑줄 · Ctrl/⌘ U">
           <Underline />
           밑줄
         </button>

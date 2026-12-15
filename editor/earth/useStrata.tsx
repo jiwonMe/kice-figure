@@ -202,7 +202,7 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
         ).map(([key, title, Icon]) => (
           <button
             key={key}
-            title={title}
+            data-ui-hint=""
             aria-label={title}
             aria-pressed={mode === key}
             onClick={() => {
@@ -216,7 +216,7 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
         ))}
         <i />
         <button
-          title="단면 아래 한 층 추가"
+          data-ui-hint=""
           aria-label="단면 아래 한 층 추가"
           onClick={() => {
             finish()
@@ -228,7 +228,7 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
           <span>한 층</span>
         </button>
         <button
-          title={intrusion ? '선택한 암맥 무늬' : '선택한 지층 무늬'}
+          data-ui-hint=""
           aria-label={intrusion ? '선택한 암맥 무늬' : '선택한 지층 무늬'}
           onClick={() => {
             finish()
@@ -243,7 +243,7 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
         </button>
         <button
           aria-label={intrusion ? '암맥 이름 표시' : '지층 이름 표시'}
-          title={(intrusion ? '암맥' : '지층') + ' 이름 표시 후 더블클릭해 편집'}
+          data-ui-hint="" aria-description={(intrusion ? '암맥' : '지층') + ' 이름 표시 후 더블클릭해 편집'}
           onClick={() => {
             finish()
             if (intrusion && bodyPart) {
@@ -266,7 +266,7 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
           <span>이름</span>
         </button>
         {mode && (
-          <button className="plot-submit" aria-label="지층 편집 완료" title="완료" onClick={finish}>
+          <button className="plot-submit" aria-label="지층 편집 완료" data-ui-hint="" aria-description="완료" onClick={finish}>
             <Check />
           </button>
         )}

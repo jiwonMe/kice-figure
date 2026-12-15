@@ -180,7 +180,7 @@ export function BubbleControls(props: ScienceProps<Chart>) {
             <Plus />
             {scatter ? '점 추가' : '원 추가'}
           </button>
-          <button title="두 축과 범례를 입력 값에 맞추기" onClick={() => change(fitBubble(m, true))}>
+          <button data-ui-hint="" aria-description="두 축과 범례를 입력 값에 맞추기" onClick={() => change(fitBubble(m, true))}>
             <Scaling />
             자료에 맞춤
           </button>
@@ -294,7 +294,7 @@ export function BubbleControls(props: ScienceProps<Chart>) {
                     }}
                   />
                   <button
-                    title={'범례 값 ' + (j + 1) + ' 삭제'}
+                    data-ui-hint="" aria-label={'범례 값 ' + (j + 1) + ' 삭제'}
                     className="remove"
                     disabled={m.legend!.values.length === 1}
                     onClick={() =>

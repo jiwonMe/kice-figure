@@ -101,7 +101,7 @@ export function FlowChoice({
               data-flow={shape}
               aria-current={active === i}
               onPointerEnter={() => set(i)}
-              title={label + ' (' + (i + 1) + ')'}
+              data-ui-hint="" aria-description={label + ' (' + (i + 1) + ')'}
               onClick={() => choose(shape)}
             >
               <Icon />
