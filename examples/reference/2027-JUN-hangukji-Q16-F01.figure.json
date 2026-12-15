@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 727, "height": 435},
+  "description": "2027-JUN-hangukji-Q16-F01 · 행정구역·국가 식별도 · 재생 에너지 발전량·재해·인구 조건에 따른 후보지 · 2025년 1월 SGIS 시군구 경계를 기준으로 도서와 해안선을 단순화했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "자료 테두리",
+      "x": 8.41,
+      "y": 6.54,
+      "width": 710.66,
+      "height": 105.3,
+      "binding": "plain",
+      "pages": 1,
+      "offset": 4.3,
+      "strokeWidth": 1.1,
+      "stroke": "#171717"
+    },
+    {
+      "type": "text",
+      "name": "〈조건1〉: (신·재생 에너지 발전량 > 400GWh) AND (재해 위험 지구 수 < 10개)",
+      "encode": {
+        "update": {
+          "x": {"value": 16.49},
+          "y": {"value": 28.51},
+          "text": {"value": "〈조건1〉: (신·재생 에너지 발전량 > 400GWh) AND (재해 위험 지구 수 < 10개)"},
+          "fontSize": {"value": 20.05},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "AND (10년간 총 폭염 일수 < 200일)",
+      "encode": {
+        "update": {
+          "x": {"value": 104.52},
+          "y": {"value": 58.09},
+          "text": {"value": "AND (10년간 총 폭염 일수 < 200일)"},
+          "fontSize": {"value": 20.27},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "〈조건2〉: 〈조건1〉을 만족하는 지역 중 인구 밀도가 가장 낮은 지역을 선택함.",
+      "encode": {
+        "update": {
+          "x": {"value": 16.61},
+          "y": {"value": 89.1},
+          "text": {"value": "〈조건2〉: 〈조건1〉을 만족하는 지역 중 인구 밀도가 가장 낮은 지역을 선택함."},
+          "fontSize": {"value": 20.21},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "* X AND Y : X 조건과 Y 조건을 모두 만족하는 것을 의미함.",
+      "encode": {
+        "update": {
+          "x": {"value": 10.34},
+          "y": {"value": 126.89},
+          "text": {"value": "* X AND Y : X 조건과 Y 조건을 모두 만족하는 것을 의미함."},
+          "fontSize": {"value": 17.96},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "name": "지역별 발전량과 재해·인구 자료",
+      "type": "table",
+      "x": 8.59,
+      "y": 160.63,
+      "columns": [{"width": 40.94}, {"width": 94.36}, {"width": 87.42}, {"width": 87.51}, {"width": 87.47}],
+      "rows": [
+        {
+          "height": 114.92,
+          "cells": ["구분", "신·재생\n에너지\n발전량\n(GWh)", "재해\n위험\n지구\n수(개)", "10년간\n총\n폭염 일수\n(일)", "인구\n밀도\n(명/km^2)"],
+          "fill": "#e5e5e5"
+        },
+        {"height": 29.71, "cells": ["A", 807, 7, 208, 116]},
+        {"height": 29.53, "cells": ["B", 830, 8, 178, 64]},
+        {"height": 29.94, "cells": ["C", 285, 3, 225, 65]},
+        {"height": 29.7, "cells": ["D", 637, 14, 159, 77]},
+        {"height": 29.93, "cells": ["E", 481, 1, 148, 306]}
+      ],
+      "fontSize": 20.34,
+      "lineHeight": 24.35,
+      "fit": true,
+      "strokeWidth": 1.09,
+      "padding": 3.21
+    },
+    {
+      "type": "koreaMap",
+      "x": 416,
+      "y": 164,
+      "width": 289,
+      "height": 243,
+      "level": "city",
+      "islandMinKm2": 0.44,
+      "detail": 0.12,
+      "strokeWidth": 0.69,
+      "stroke": "#242424",
+      "provinces": ["29", "46"],
+      "view": {"east": 938211.3, "north": 1642933.1, "km": 192.927198, "rotation": -0.0165},
+      "name": "전남의 다섯 후보지",
+      "fontSize": 21,
+      "regions": [
+        {"id": "46870", "fill": "#b2b2b2", "label": "A", "dx": 1, "dy": -2, "fontSize": 22.35, "haloWidth": 2.97},
+        {"id": "46820", "fill": "#b2b2b2", "label": "B", "dx": 1, "dy": 0, "fontSize": 22.35, "haloWidth": 2.97},
+        {"id": "46810", "fill": "#b2b2b2", "label": "C", "dx": -1, "dy": 3, "fontSize": 22.35, "haloWidth": 2.97},
+        {"id": "46770", "fill": "#b2b2b2", "label": "D", "dx": -0.2, "dy": 0.4, "fontSize": 22.35, "haloWidth": 2.97},
+        {"id": "46150", "fill": "#b2b2b2", "label": "E", "dx": -1, "dy": 0, "fontSize": 22.35, "haloWidth": 2.97}
+      ],
+      "symbolDescriptions": true,
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 0.99, "dash": [3.68, 1.22, 1, 1.22]},
+      "provinceLines": {"strokeWidth": 1.13, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 224.27, "y": 260.59, "km": 25, "fontSize": 19.78, "strokeWidth": 2.01}
+    }
+  ]
+}

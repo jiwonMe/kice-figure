@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 695, "height": 665},
+  "description": "2026-CSAT-hangukji-Q19-F01 · 행정구역·국가 식별도 · 수도권과 강원 지방의 네 단서 · 2025년 1월 SGIS 시군구 경계를 기준으로 도서와 해안선을 단순화했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "자료 테두리",
+      "x": 8.43,
+      "y": 7.34,
+      "width": 678.58,
+      "height": 649.77,
+      "binding": "plain",
+      "pages": 1,
+      "offset": 4.3,
+      "strokeWidth": 1.1,
+      "stroke": "#171717"
+    },
+    {
+      "type": "text",
+      "name": "※ (가)∼(라) 지역을 지도에서 모두 선택하고 남은 지역 A를 쓰시오.",
+      "encode": {
+        "update": {
+          "x": {"value": 25.18},
+          "y": {"value": 30.16},
+          "text": {"value": "※ (가)∼(라) 지역을 지도에서 모두 선택하고 남은 지역 A를 쓰시오."},
+          "fontSize": {"value": 21.05},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "name": "지역별 단서",
+      "type": "table",
+      "x": 23.24,
+      "y": 52.24,
+      "columns": [{"width": 79.21}, {"width": 567.14}],
+      "rows": [
+        {
+          "height": 68.58,
+          "cells": [
+            {"text": "(가)", "fontSize": 22.28},
+            {
+              "text": "북한강과 남한강이 합류하는 곳이 있으며, 이 지역에서 합류한\n물은 팔당호를 흘러 수도권의 상수원으로 이용된다.",
+              "fontSize": 19.39,
+              "align": "left",
+              "padding": 12.35,
+              "justify": true
+            }
+          ]
+        },
+        {
+          "height": 68.59,
+          "cells": [
+            {"text": "(나)", "fontSize": 22.28},
+            {
+              "text": "고속 철도가 개통되면서 접근성이 향상되었고, 2018년 동계 올림픽\n개회식이 열린 곳이다.",
+              "fontSize": 18.68,
+              "align": "left",
+              "padding": 12.34,
+              "justify": true
+            }
+          ]
+        },
+        {
+          "height": 68.61,
+          "cells": [
+            {"text": "(다)", "fontSize": 22.28},
+            {
+              "text": "혁신 도시와 기업도시가 있으며, 의료 기기 산업 클러스터가\n조성되어 있다.",
+              "fontSize": 19.87,
+              "align": "left",
+              "padding": 12.36,
+              "justify": true
+            }
+          ]
+        },
+        {
+          "height": 68.42,
+          "cells": [
+            {"text": "(라)", "fontSize": 22.28},
+            {
+              "text": "도자기 축제가 개최되며, 지리적 표시 농산물로 등록된 쌀이\n유명하다.",
+              "fontSize": 19.85,
+              "align": "left",
+              "padding": 12.36,
+              "justify": true
+            }
+          ]
+        }
+      ],
+      "fontSize": 19.64,
+      "lineHeight": 28.42,
+      "fit": true,
+      "strokeWidth": 0.98,
+      "padding": 6.68
+    },
+    {
+      "type": "koreaMap",
+      "x": 155,
+      "y": 337,
+      "width": 384,
+      "height": 245,
+      "level": "city",
+      "islandMinKm2": 0.44,
+      "detail": 0.12,
+      "strokeWidth": 0.57,
+      "stroke": "#242424",
+      "provinces": ["11", "28", "41", "51"],
+      "view": {"east": 1019119.2, "north": 1972515.2, "km": 306.055265, "rotation": -0.0099},
+      "name": "수도권 동부와 강원 지방",
+      "fontSize": 21,
+      "regions": [
+        {"id": "51760", "fill": "#b2b2b2"},
+        {"id": "51730", "fill": "#b2b2b2"},
+        {"id": "41830", "fill": "#b2b2b2"},
+        {"id": "41670", "fill": "#b2b2b2"},
+        {"id": "51130", "fill": "#b2b2b2"}
+      ],
+      "symbolDescriptions": true,
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 0.97, "dash": [3.68, 1.22, 1, 1.22]},
+      "provinceLines": {"strokeWidth": 0.97, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 8.52, "y": 35.24, "km": 25, "fontSize": 18.72, "strokeWidth": 2.03}
+    },
+    {
+      "type": "examCard",
+      "name": "정답",
+      "text": "모두 옳게 선택한 경우, 남은 지역은 [[A]]이다.",
+      "x": 346.16,
+      "y": 623.18,
+      "width": 488.56,
+      "fontSize": 20.76,
+      "align": "center",
+      "wrap": false,
+      "leading": 29.66,
+      "strokeWidth": 0.99,
+      "paddingX": 0,
+      "paddingY": 0,
+      "height": 44.63,
+      "blankWidth": 71.34
+    }
+  ]
+}

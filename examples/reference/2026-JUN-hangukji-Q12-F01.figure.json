@@ -1,0 +1,120 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 623},
+  "description": "2026-JUN-hangukji-Q12-F01 · 행정구역·국가 식별도 · 충청 지방 답사 계획서 · 2025년 1월 SGIS 시군구 경계를 기준으로 도서와 해안선을 단순화했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "자료 테두리",
+      "x": 8.35,
+      "y": 9.42,
+      "width": 751.45,
+      "height": 596.32,
+      "binding": "plain",
+      "pages": 3,
+      "offset": 3.57,
+      "strokeWidth": 1.1,
+      "stroke": "#171717"
+    },
+    {
+      "type": "examCard",
+      "name": "자료 제목",
+      "text": "충청 지방 답사 계획서",
+      "x": 384.1,
+      "y": 45.3,
+      "width": 269.3,
+      "fontSize": 24.92,
+      "align": "center",
+      "wrap": false,
+      "leading": 31.15,
+      "strokeWidth": 1.15,
+      "paddingX": 0,
+      "paddingY": 0,
+      "height": 35.85,
+      "fill": "#e5e5e5"
+    },
+    {
+      "type": "koreaMap",
+      "x": 202,
+      "y": 84,
+      "width": 428,
+      "height": 254,
+      "level": "city",
+      "islandMinKm2": 0.44,
+      "detail": 0.12,
+      "strokeWidth": 0.6,
+      "stroke": "#242424",
+      "provinces": ["30", "36", "43", "44"],
+      "view": {"east": 983520.7, "north": 1845716.5, "km": 253.062217, "rotation": -0.0272},
+      "name": "충청 지방의 다섯 후보 지역",
+      "fontSize": 21,
+      "regions": [
+        {"id": "44800", "fill": "#cbcbcb", "label": "A", "dx": -4, "dy": -2, "fontSize": 23.25, "haloWidth": 2.58},
+        {"id": "44790", "fill": "#cbcbcb", "label": "B", "dx": 5, "dy": 2, "fontSize": 23.25, "haloWidth": 2.58},
+        {"id": "43110", "fill": "#cbcbcb", "label": "C", "dx": -2, "dy": -1, "fontSize": 23.25, "haloWidth": 2.58},
+        {"id": "43770", "fill": "#cbcbcb", "label": "D", "dx": 4, "dy": 1, "fontSize": 23.25, "haloWidth": 2.58},
+        {"id": "43130", "fill": "#cbcbcb", "label": "E", "dx": 2, "dy": 3, "fontSize": 23.25, "haloWidth": 2.58}
+      ],
+      "symbolDescriptions": true,
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 1.12, "dash": [3.68, 1.22, 1, 1.22]},
+      "provinceLines": {"strokeWidth": 1.19, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 345.32, "y": 235.94, "km": 50, "fontSize": 18.15, "strokeWidth": 2.04}
+    },
+    {
+      "name": "답사 일정과 활동",
+      "type": "table",
+      "x": 33.3,
+      "y": 354.42,
+      "columns": [{"width": 99.98}, {"width": 601.7}],
+      "rows": [
+        {"height": 38.04, "cells": ["일정", "답사 활동 내용"], "fill": "#e5e5e5"},
+        {
+          "height": 65.16,
+          "cells": [
+            "1일 차",
+            {
+              "text": "균형 발전을 위해 도청과 공공 기관이 새롭게 들어선 지역의 입지\n특성을 알아보기",
+              "fontSize": 19.86,
+              "align": "left",
+              "padding": 15.94,
+              "justify": true
+            }
+          ]
+        },
+        {
+          "height": 64.71,
+          "cells": [
+            "2일 차",
+            {
+              "text": "첨단 의료 연구 개발, 의료 서비스, 바이오 관광·문화·교육 등이\n결합된 ‘오송 바이오 밸리’의 입지 특성을 알아보기",
+              "fontSize": 19.7,
+              "align": "left",
+              "padding": 15.96,
+              "justify": true
+            }
+          ]
+        },
+        {
+          "height": 65.36,
+          "cells": [
+            "3일 차",
+            {
+              "text": "민간 기업이 지역 개발을 주도하는 자족형 기업도시의 조성 목적과\n토지 이용 변화 알아보기",
+              "fontSize": 19.53,
+              "align": "left",
+              "padding": 15.94,
+              "justify": true
+            }
+          ]
+        }
+      ],
+      "fontSize": 19.96,
+      "lineHeight": 26.22,
+      "fit": true,
+      "strokeWidth": 1.04,
+      "padding": 5
+    }
+  ]
+}

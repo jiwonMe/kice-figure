@@ -1,0 +1,180 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 762, "height": 508},
+  "description": "2027-CSAT-hangukji-Q10-F01 · 행정구역·국가 식별도 · 창고 입지 후보지의 조건별 점수 · 2025년 1월 SGIS 시군구 경계를 기준으로 도서와 해안선을 단순화했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "자료 테두리",
+      "x": 8.48,
+      "y": 9.57,
+      "width": 745.68,
+      "height": 253.47,
+      "binding": "plain",
+      "pages": 1,
+      "offset": 4.3,
+      "strokeWidth": 1.1,
+      "stroke": "#171717"
+    },
+    {
+      "type": "text",
+      "name": "〈조건1〉: 후보지의 평가 항목별 점수는 다음과 같음.",
+      "encode": {
+        "update": {
+          "x": {"value": 16.76},
+          "y": {"value": 31.18},
+          "text": {"value": "〈조건1〉: 후보지의 평가 항목별 점수는 다음과 같음."},
+          "fontSize": {"value": 20.65},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "name": "창고 용지 면적(km^2)",
+      "type": "table",
+      "x": 18.97,
+      "y": 54.48,
+      "columns": [{"width": 133.37}, {"width": 95.53}],
+      "rows": [
+        {"height": 56.7, "cells": ["창고 용지\n면적(km^2)", "점수"], "fill": "#e5e5e5"},
+        {"height": 24.57, "cells": ["1 이상", "2"]},
+        {"height": 24.63, "cells": ["1 미만", "1"]}
+      ],
+      "fontSize": 20.14,
+      "lineHeight": 24.31,
+      "fit": true,
+      "strokeWidth": 1.16,
+      "padding": 5
+    },
+    {
+      "name": "고속 국도 나들목 개수",
+      "type": "table",
+      "x": 266.95,
+      "y": 54.48,
+      "columns": [{"width": 133.37}, {"width": 95.53}],
+      "rows": [
+        {"height": 56.7, "cells": ["고속 국도\n나들목 개수", "점수"], "fill": "#e5e5e5"},
+        {"height": 24.57, "cells": ["5개 이상", "2"]},
+        {"height": 24.63, "cells": ["5개 미만", "1"]}
+      ],
+      "fontSize": 20.14,
+      "lineHeight": 24.31,
+      "fit": true,
+      "strokeWidth": 1.16,
+      "padding": 5
+    },
+    {
+      "name": "국가 산업 단지 유무",
+      "type": "table",
+      "x": 514.24,
+      "y": 54.48,
+      "columns": [{"width": 133.37}, {"width": 95.53}],
+      "rows": [
+        {"height": 56.7, "cells": ["국가 산업\n단지 유무", "점수"], "fill": "#e5e5e5"},
+        {"height": 24.57, "cells": ["유", "2"]},
+        {"height": 24.63, "cells": ["무", "1"]}
+      ],
+      "fontSize": 20.14,
+      "lineHeight": 24.31,
+      "fit": true,
+      "strokeWidth": 1.16,
+      "padding": 5
+    },
+    {
+      "type": "text",
+      "name": "〈조건2〉: 입지 선정 평가 점수 = (창고 용지 면적 점수)×5 + (고속 국도 나들목 개수 점수)×3",
+      "encode": {
+        "update": {
+          "x": {"value": 16.64},
+          "y": {"value": 186.77},
+          "text": {"value": "〈조건2〉: 입지 선정 평가 점수 = (창고 용지 면적 점수)×5 + (고속 국도 나들목 개수 점수)×3"},
+          "fontSize": {"value": 17.63},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "+ (국가 산업 단지 유무 점수)×2",
+      "encode": {
+        "update": {
+          "x": {"value": 287.6},
+          "y": {"value": 211.18},
+          "text": {"value": "+ (국가 산업 단지 유무 점수)×2"},
+          "fontSize": {"value": 18.65},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "〈조건3〉: 평가 점수가 가장 높은 지역을 최종 후보지로 선정함.",
+      "encode": {
+        "update": {
+          "x": {"value": 16.78},
+          "y": {"value": 240.66},
+          "text": {"value": "〈조건3〉: 평가 점수가 가장 높은 지역을 최종 후보지로 선정함."},
+          "fontSize": {"value": 20.75},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "name": "후보지별 평가 자료",
+      "type": "table",
+      "x": 18.97,
+      "y": 277.13,
+      "columns": [{"width": 83.72}, {"width": 98.48}, {"width": 109.35}, {"width": 87.1}],
+      "rows": [
+        {"height": 54.55, "cells": ["후보지", "창고 용지\n면적(km^2)", "고속 국도\n나들목 개수", "국가 산업\n단지 유무"], "fill": "#e5e5e5"},
+        {"height": 33.02, "cells": ["A", "1.4", "2", "유"]},
+        {"height": 33.36, "cells": ["B", "1.5", "3", "유"]},
+        {"height": 33.07, "cells": ["C", "2.9", "6", "무"]},
+        {"height": 33.42, "cells": ["D", "0.9", "8", "무"]},
+        {"height": 33.51, "cells": ["E", "0.9", "3", "유"]}
+      ],
+      "fontSize": 20.25,
+      "lineHeight": 24,
+      "fit": true,
+      "strokeWidth": 1.04,
+      "padding": 4.12
+    },
+    {
+      "type": "koreaMap",
+      "x": 424,
+      "y": 272,
+      "width": 320,
+      "height": 228,
+      "level": "city",
+      "islandMinKm2": 0.44,
+      "detail": 0.12,
+      "strokeWidth": 0.65,
+      "stroke": "#242424",
+      "provinces": ["30", "36", "44"],
+      "view": {"east": 933302.2, "north": 1836868, "km": 176.810218, "rotation": 0.0564},
+      "name": "충청남도와 대전·세종의 다섯 후보지",
+      "fontSize": 21,
+      "regions": [
+        {"id": "44210", "fill": "#b2b2b2", "label": "A", "dx": 1, "dy": 4, "fontSize": 22.5, "haloWidth": 2.81},
+        {"id": "44270", "fill": "#b2b2b2", "label": "B", "dx": -3, "dy": -1, "fontSize": 22.5, "haloWidth": 2.81},
+        {"id": "44130", "fill": "#b2b2b2", "label": "C", "dx": 2, "dy": -2, "fontSize": 22.5, "haloWidth": 2.81},
+        {"id": "44150", "fill": "#b2b2b2", "label": "D", "dx": 7, "dy": 14, "fontSize": 22.5, "haloWidth": 2.81},
+        {"id": "44770", "fill": "#b2b2b2", "label": "E", "dx": -2, "dy": -3, "fontSize": 22.5, "haloWidth": 2.81}
+      ],
+      "symbolDescriptions": true,
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 0.99, "dash": [3.68, 1.22, 1, 1.22]},
+      "provinceLines": {"strokeWidth": 1.03, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 5.55, "y": 225.27, "km": 25, "fontSize": 19.47, "strokeWidth": 2.08}
+    }
+  ]
+}
