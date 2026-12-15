@@ -2,7 +2,7 @@
 
 # 사회탐구 지도·공간 분포
 
-[과목 목록](../../README.md) · 257 / 371개 편집 가능
+[과목 목록](../../README.md) · 260 / 371개 편집 가능
 
 지도와 함께 쓰인 표와 그래프 등 보조 분류를 포함합니다. **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -259,9 +259,11 @@
 | 2026 9월 | 1번 F02 | 후보 영역 위치도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2026-SEP-dongasa-Q01-F02) · [백지](https://kice-figure.vercel.app/?recreate=2026-SEP-dongasa-Q01-F02) | [JSON](../../reference/2026-SEP-dongasa-Q01-F02.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/후보%20영역%20위치도/대표_동아시아사_2026-SEP-dongasa-Q01-F02.png) |
 | 2026 6월 | 1번 F02 | 후보 영역 위치도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2026-JUN-dongasa-Q01-F02) · [백지](https://kice-figure.vercel.app/?recreate=2026-JUN-dongasa-Q01-F02) | [JSON](../../reference/2026-JUN-dongasa-Q01-F02.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/후보%20영역%20위치도/대표_동아시아사_2026-JUN-dongasa-Q01-F02.png) |
 | 2025 9월 | 1번 F02 | 후보 영역 위치도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-SEP-dongasa-Q01-F02) · [백지](https://kice-figure.vercel.app/?recreate=2025-SEP-dongasa-Q01-F02) | [JSON](../../reference/2025-SEP-dongasa-Q01-F02.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/후보%20영역%20위치도/대표_동아시아사_2025-SEP-dongasa-Q01-F02.png) |
+| 2025 9월 | 8번 F01 | 권역·역사 영토도 | 세계 지도 · 기호와 범례 | [편집](https://kice-figure.vercel.app/?figure=2025-SEP-dongasa-Q08-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-SEP-dongasa-Q08-F01) | [JSON](../../reference/2025-SEP-dongasa-Q08-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/권역·역사%20영토도/대표_동아시아사_2025-SEP-dongasa-Q08-F01.png) |
 | 2024 수능 | 7번 F01 | 위치점도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2024-CSAT-dongasa-Q07-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-CSAT-dongasa-Q07-F01) | [JSON](../../reference/2024-CSAT-dongasa-Q07-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_동아시아사_2024-CSAT-dongasa-Q07-F01.png) |
 | 2024 9월 | 1번 F02 | 후보 영역 위치도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-dongasa-Q01-F02) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-dongasa-Q01-F02) | [JSON](../../reference/2024-SEP-dongasa-Q01-F02.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/후보%20영역%20위치도/대표_동아시아사_2024-SEP-dongasa-Q01-F02.png) |
 | 2023 6월 | 1번 F02 | 후보 영역 위치도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2023-JUN-dongasa-Q01-F02) · [백지](https://kice-figure.vercel.app/?recreate=2023-JUN-dongasa-Q01-F02) | [JSON](../../reference/2023-JUN-dongasa-Q01-F02.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/후보%20영역%20위치도/대표_동아시아사_2023-JUN-dongasa-Q01-F02.png) |
+| 2023 6월 | 4번 F01 | 권역·역사 영토도 | 세계 지도 · 기호와 범례 | [편집](https://kice-figure.vercel.app/?figure=2023-JUN-dongasa-Q04-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-JUN-dongasa-Q04-F01) | [JSON](../../reference/2023-JUN-dongasa-Q04-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/권역·역사%20영토도/대표_동아시아사_2023-JUN-dongasa-Q04-F01.png) |
 
 ## 세계사
 
@@ -282,3 +284,4 @@
 | 2025 9월 | 19번 F01 | 지점·사진 및 설명 연결도 | 세계 지도 · 설명 카드 · 기호와 범례 | [편집](https://kice-figure.vercel.app/?figure=2025-SEP-segyesa-Q19-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-SEP-segyesa-Q19-F01) | [JSON](../../reference/2025-SEP-segyesa-Q19-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/지점·사진%20및%20설명%20연결도/대표_세계사_2025-SEP-segyesa-Q19-F01.png) |
 | 2024 수능 | 14번 F01 | 권역·역사 영토도 | 세계 지도 · 기호와 범례 | [편집](https://kice-figure.vercel.app/?figure=2024-CSAT-segyesa-Q14-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-CSAT-segyesa-Q14-F01) | [JSON](../../reference/2024-CSAT-segyesa-Q14-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/권역·역사%20영토도/대표_세계사_2024-CSAT-segyesa-Q14-F01.png) |
 | 2024 6월 | 19번 F01 | 권역·역사 영토도 | 세계 지도 · 기호와 범례 | [편집](https://kice-figure.vercel.app/?figure=2024-JUN-segyesa-Q19-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-JUN-segyesa-Q19-F01) | [JSON](../../reference/2024-JUN-segyesa-Q19-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/권역·역사%20영토도/대표_세계사_2024-JUN-segyesa-Q19-F01.png) |
+| 2023 6월 | 7번 F01 | 권역·역사 영토도 | 세계 지도 · 기호와 범례 | [편집](https://kice-figure.vercel.app/?figure=2023-JUN-segyesa-Q07-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-JUN-segyesa-Q07-F01) | [JSON](../../reference/2023-JUN-segyesa-Q07-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/권역·역사%20영토도/대표_세계사_2023-JUN-segyesa-Q07-F01.png) |

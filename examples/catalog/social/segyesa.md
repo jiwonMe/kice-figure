@@ -2,7 +2,7 @@
 
 # 세계사
 
-[과목 목록](../../README.md) · 17 / 117개 편집 가능
+[과목 목록](../../README.md) · 18 / 117개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -47,3 +47,4 @@
 | 시험 | 문항 | 유형 | 주요 요소 | 에디터 | 파일 |
 | --- | --- | --- | --- | --- | --- |
 | 수능 | 13번 F01 | 사건 사이 후보 구간 연표 | 연표 | [편집](https://kice-figure.vercel.app/?figure=2023-CSAT-segyesa-Q13-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-CSAT-segyesa-Q13-F01) | [JSON](../../reference/2023-CSAT-segyesa-Q13-F01.figure.json) · [원본](../../../reference/21_사건·시기%20연표/사건%20사이%20후보%20구간%20연표/대표_세계사_2023-CSAT-segyesa-Q13-F01.png) · [SVG](../../reference/2023-CSAT-segyesa-Q13-F01.svg) |
+| 6월 | 7번 F01 | 권역·역사 영토도 | 세계 지도 · 기호와 범례 | [편집](https://kice-figure.vercel.app/?figure=2023-JUN-segyesa-Q07-F01) · [백지](https://kice-figure.vercel.app/?recreate=2023-JUN-segyesa-Q07-F01) | [JSON](../../reference/2023-JUN-segyesa-Q07-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/권역·역사%20영토도/대표_세계사_2023-JUN-segyesa-Q07-F01.png) |
