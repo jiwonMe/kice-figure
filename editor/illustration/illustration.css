@@ -37,7 +37,7 @@
 .art-studio * {
   box-sizing: border-box;
 }
-.art-studio button,
+.art-studio button:where(:not(.search-select)),
 .art-studio a[role='button'] {
   display: inline-flex;
   align-items: center;
@@ -72,7 +72,7 @@
   cursor: default;
   opacity: 0.38;
 }
-.art-studio :is(button, select, input, textarea):focus-visible {
+.art-studio :is(button, input, textarea):focus-visible {
   outline: 2px solid var(--art-accent);
   outline-offset: -1px;
 }
@@ -335,7 +335,7 @@
   font-weight: 500;
   color: #ddd;
 }
-.art-studio :is(textarea, input:not([type='checkbox'], [type='range'], [type='file']), select) {
+.art-studio :is(textarea, input:not([type='checkbox'], [type='range'], [type='file']), .search-select) {
   background: var(--art-back);
   font-size: 12px;
   line-height: 1.5;
@@ -349,11 +349,14 @@
   accent-color: var(--art-accent);
   font-variant-numeric: tabular-nums;
 }
+.art-studio .search-select {
+  height: 32px;
+}
 .art-studio textarea {
   resize: vertical;
   min-height: 50px;
 }
-.art-studio :is(textarea, input, select):focus {
+.art-studio :is(textarea, input, .search-select):focus {
   background: var(--panel);
 }
 .art-studio input::placeholder,

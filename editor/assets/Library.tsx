@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { LibraryItem } from './LibraryItem'
 import { editorError } from '../workspace/analytics'
 import { scienceFormats, type FigureFormat } from '../science-catalog'
@@ -116,14 +117,14 @@ export function Library({
   useEffect(() => setLimit(36), [filtered])
   function filter(title: string, value: string, change: (v: string) => void, opts: string[]) {
     return (
-      <select aria-label={title} value={value} onChange={(e) => change(e.target.value)}>
+      <SearchSelect aria-label={title} value={value} onValueChange={change}>
         <option value="">{title}</option>
         {opts.map((v) => (
           <option key={v} value={v}>
             {exams[v] ?? v}
           </option>
         ))}
-      </select>
+      </SearchSelect>
     )
   }
   return (

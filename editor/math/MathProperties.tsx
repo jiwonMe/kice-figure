@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { PointSlot } from './PointInspector'
 import { BranchField } from './branches/BranchField'
 import { ParameterRange } from './ParameterRange'
@@ -443,15 +444,15 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
                 {['startMark', 'endMark'].map((k, i) => (
                   <label key={k} className="km-field">
                     <span>{i ? '끝점' : '시작점'}</span>
-                    <select
+                    <SearchSelect
                       aria-label={i ? '함수 끝점' : '함수 시작점'}
                       value={unquote(f[k])}
-                      onChange={(e) => field(k, e.target.value ? quote(e.target.value) : undefined)}
+                      onValueChange={(next) => field(k, next ? quote(next) : undefined)}
                     >
                       <option value="">없음</option>
                       <option value="open">○</option>
                       <option value="closed">●</option>
-                    </select>
+                    </SearchSelect>
                   </label>
                 ))}
               </div>
@@ -608,14 +609,14 @@ export function ScenePanel({ draft: d, source }: { draft: MathDraft; source: (i:
           )}
           <label className="km-field">
             <span>수식 조판</span>
-            <select
+            <SearchSelect
               aria-label="수식 조판"
               value={unquote(s.meta.get('mathRenderer')?.value) || 'upmath'}
-              onChange={(e) => set('mathRenderer', quote(e.target.value))}
+              onValueChange={(next) => set('mathRenderer', quote(next))}
             >
               <option value="upmath">Upmath 우선</option>
               <option value="mathjax">MathJax · 로컬</option>
-            </select>
+            </SearchSelect>
           </label>
           <p>기본 설정은 캐시에 없는 수식만 Upmath에 보냅니다. 연결이 안 되면 이 기기에서 MathJax로 조판합니다.</p>
           <button onClick={() => source(0)}>

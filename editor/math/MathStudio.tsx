@@ -153,7 +153,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             d.rename(undefined)
             return
           }
-          if (el.closest('input,select,textarea')) {
+          if (el.closest('input,select,[role=combobox],textarea')) {
             el.blur()
             return
           }

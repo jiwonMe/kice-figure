@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { useMemo, useState, useRef } from 'react'
 import { Check, Copy, FileSpreadsheet, X, AlertTriangle, MapPin, Map } from 'lucide-react'
@@ -307,10 +308,11 @@ export function DataImport({ s }: { s: Studio }) {
               sites.entries.some((q) => q.pin.value !== undefined || q.pin.band !== undefined) && (
                 <div className="ms-row">
                   <label htmlFor="pin-data-mode">원 크기</label>
-                  <select
+                  <SearchSelect
+                    aria-label="원 크기"
                     id="pin-data-mode"
                     value={sites.map.pinScale?.mode ?? 'readout'}
-                    onChange={(e) => setMode(e.target.value as ScaleMode | 'readout')}
+                    onValueChange={(next) => setMode(next as ScaleMode | 'readout')}
                   >
                     <option value="area" disabled={sites.map.pins?.some((p) => p.band !== undefined)}>
                       값에 비례하는 넓이
@@ -319,7 +321,7 @@ export function DataImport({ s }: { s: Studio }) {
                     <option value="readout" disabled={sites.map.pins?.some((p) => p.band !== undefined)}>
                       기본 크기 · 수치 상자
                     </option>
-                  </select>
+                  </SearchSelect>
                 </div>
               )}
             {sites && (

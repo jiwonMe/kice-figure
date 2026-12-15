@@ -174,7 +174,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
             s.edit(undefined)
             return
           }
-          if ((e.target as Element)?.closest('textarea,input,select')) {
+          if ((e.target as Element)?.closest('textarea,input,select,[role=combobox]')) {
             ;(e.target as HTMLElement).blur()
             return
           }

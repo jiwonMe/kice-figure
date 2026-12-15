@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {readChoices, selectChoice} from "./select.mjs";
 function props(page) {
   const bar = page.locator(".canvas-properties");
   const numeric = (name) => bar.getByRole("spinbutton", {name: "캔버스 " + name, exact: true});
@@ -214,10 +215,10 @@ export default {
     await page.keyboard.press("Escape");
     await wait();
     const pick = bar.getByLabel("캔버스 도법", {exact: true});
-    const second = await pick.locator("option").nth(1).getAttribute("value");
-    await pick.selectOption(second);
+    const second = (await readChoices(pick))[1].value;
+    await selectChoice(pick, second);
     await wait(280);
-    assert.equal(await pick.inputValue(), second);
+    assert.equal(await pick.getAttribute("data-value"), second);
     await shot("canvas-map-projection");
     assert(await numeric("중심 경도").isVisible());
   },

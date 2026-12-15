@@ -44,8 +44,11 @@ import optics from "./editor-cases/optics.mjs";
 import mechanics from "./editor-cases/mechanics.mjs";
 import chemistry from "./editor-cases/chemistry.mjs";
 import charts from "./editor-cases/charts.mjs";
+import searchSelect from "./editor-cases/search-select.mjs";
+import {selectChoice} from "./editor-cases/select.mjs";
 
 const tests = {
+  ...searchSelect,
   ...math,
   ...pointSelection,
   ...pointControls,
@@ -102,7 +105,7 @@ async function check(name) {
   const context = await browser.newContext({
     viewport: {width: 1390, height: 935},
     acceptDownloads: true,
-    hasTouch: ["mathAxisPhone", "mathAttachPhone", "mathSnapTouch", "mathHoldPhone", "mathGroupPhone", "mathRulePhone", "mathBranchPhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
+    hasTouch: ["selectTouch", "mathAxisPhone", "mathAttachPhone", "mathSnapTouch", "mathHoldPhone", "mathGroupPhone", "mathRulePhone", "mathBranchPhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
   });
   const page = await context.newPage();
   const errors = [];
@@ -141,7 +144,7 @@ async function check(name) {
   };
   const open = async (f, id) => {
     await page.locator(".filename").click();
-    await page.locator('[aria-label="전체 형식"]').selectOption({label: f});
+    await selectChoice(page.locator('[aria-label="전체 형식"]'), {label: f});
     await page.locator(".library .search input").fill(id);
     await page.locator(".results button").first().click();
     await page.locator(".library").waitFor({state: "hidden"});
@@ -184,7 +187,7 @@ async function check(name) {
   const last = async () => (await json()).marks.at(-1);
   const h = (name, part = ".handle-target") => page.getByRole("button", {name, exact: true}).locator(part).first();
   const pick = async (label, value) => {
-    await page.locator('select[aria-label="' + label + '"]').selectOption(value);
+    await selectChoice(page.locator('[data-select-trigger][aria-label="' + label + '"]'), value);
     await wait();
   };
   try {

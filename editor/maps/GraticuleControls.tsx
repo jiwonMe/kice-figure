@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useState } from 'react'
 import { ChevronDown, Plus, Trash2, RotateCcw } from 'lucide-react'
 import { graticuleLayout, degreeText } from '../../src/maps/graticule-layout'
@@ -74,14 +75,14 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
       {g && (
         <>
           <div className="ms-row">
-            <select aria-label="편집할 위경선" value={i} onChange={(e) => activate(+e.target.value)}>
+            <SearchSelect aria-label="편집할 위경선" value={i} onValueChange={(next) => activate(+next)}>
               {rows.map((q, j) => (
                 <option value={j} key={j}>
                   {q.axis === 'lat' ? '위선' : '경선'} {degreeText(q)}
                   {q.label ? ' · ' + q.label : ''}
                 </option>
               ))}
-            </select>
+            </SearchSelect>
             <button
               aria-label="선택한 위경선 삭제"
               title="선택한 위경선 삭제"
@@ -100,28 +101,28 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               step={0.01}
               onChange={(degrees, k) => patch({ degrees }, k)}
             />
-            <select
+            <SearchSelect
               aria-label="선과 눈금 표시"
               value={g.mode ?? 'line'}
-              onChange={(e) => {
-                const mode = e.target.value as Graticule['mode']
+              onValueChange={(next) => {
+                const mode = next as Graticule['mode']
                 patch({ mode, ...(mode === 'ticks' && { along: undefined }) })
               }}
             >
               <option value="line">선만</option>
               <option value="ticks">눈금만</option>
               <option value="both">선과 눈금</option>
-            </select>
+            </SearchSelect>
           </div>
           {!item && (
             <small role="status">지도 범위 밖입니다. {lat ? '위도' : '경도'}나 지도 범위를 바꿔 주세요.</small>
           )}
           <div className="ms-duo">
-            <select
+            <SearchSelect
               aria-label="기호 기준점"
               value={along ? 'along' : (g.edge ?? 'start')}
-              onChange={(e) => {
-                const edge = e.target.value
+              onValueChange={(next) => {
+                const edge = next
                 patch({
                   edge: edge === 'along' ? undefined : (edge as Graticule['edge']),
                   along: edge === 'along' ? 0.5 : undefined,
@@ -133,7 +134,7 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               <option value="start">{lat ? '왼쪽' : '위쪽'} 끝</option>
               <option value="end">{lat ? '오른쪽' : '아래쪽'} 끝</option>
               {g.mode !== 'ticks' && <option value="along">선 위에</option>}
-            </select>
+            </SearchSelect>
             {along ? (
               <Measure
                 name="위치"

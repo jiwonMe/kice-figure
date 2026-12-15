@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 
 import {studio, btn, choose, sheet, center, frame, move, begin, apply, pathPoint} from "./map-interactions.mjs";
+import {selectChoice} from "./select.mjs";
 const site = (st, i) => st.locator('[data-ms="waypoint"][data-tip="' + i + '"]');
 async function draw(page, st, points, shortcut = false) {
   if (shortcut) await page.keyboard.press("Shift+r");
@@ -306,7 +307,7 @@ export default {
     const pos = await frame(st);
     await choose(st, "노선 그리기");
     await choose(st.locator(".ms-road-bar"), "철도");
-    await st.getByLabel("새 노선 모양", {exact: true}).selectOption("curve");
+    await selectChoice(st.getByLabel("새 노선 모양", {exact: true}), "curve");
     await page.mouse.move(...pos(0.25, 0.52));
     await page.mouse.down();
     for (let i = 1; i <= 56; i++)
@@ -325,7 +326,7 @@ export default {
     await page.keyboard.press("Control+z");
     await wait();
     assert.equal(await st.locator(".ms-via").count(), n);
-    await st.getByLabel("경로 1 화살표", {exact: true}).selectOption("end");
+    await selectChoice(st.getByLabel("경로 1 화살표", {exact: true}), "end");
     await choose(st.locator(".ms-road-bar"), "노선 방향 바꾸기");
     await move(page, st.locator('[data-ms="trackGap"] .handle-target'), 17, 24);
     await apply(page);

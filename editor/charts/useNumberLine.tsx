@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useEffect, useState, type PointerEvent } from 'react'
 import {
   Circle,
@@ -164,7 +165,7 @@ export function useNumberLine({
       if (
         e.defaultPrevented ||
         e.isComposing ||
-        (e.target as Element).closest('input,textarea,select,[role=menu],[role=dialog]')
+        (e.target as Element).closest('input,textarea,select,[role=combobox],[role=menu],[role=dialog]')
       )
         return
       if (e.key === 'Escape' || e.key === 'Enter') {
@@ -260,7 +261,7 @@ export function useNumberLine({
       {mode && (
         <div className="plot-ink-row plot-style">
           {(mode === 'dot' || mode === 'open') && (
-            <select value={names} aria-label="점 이름" onChange={(e) => setNames(e.target.value as Name)}>
+            <SearchSelect value={names} aria-label="점 이름" onValueChange={(next) => setNames(next as Name)}>
               {Object.entries(pointNames)
                 .filter(([k]) => k !== 'coords')
                 .map(([k, name]) => (
@@ -268,7 +269,7 @@ export function useNumberLine({
                     {name}
                   </option>
                 ))}
-            </select>
+            </SearchSelect>
           )}
           <small>
             {isLinePoint(mode) ? '축 위를 클릭' : '시작점에서 끝점까지 드래그'} · Shift 10등분 · Ctrl/⌘ 자유 배치 ·

@@ -203,7 +203,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     if (e.nativeEvent.isComposing || question) return
     const k = e.key.toLowerCase(),
       mod = e.ctrlKey || e.metaKey
-    if ((e.target as Element).closest('textarea,input,select')) {
+    if ((e.target as Element).closest('textarea,input,select,[role=combobox]')) {
       if (mod && e.key === 'Enter' && panel === 'source') {
         e.preventDefault()
         void editCode()

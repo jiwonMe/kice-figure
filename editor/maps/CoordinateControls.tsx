@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useState, type CSSProperties } from 'react'
 import { coordinateCards, coordinateLines } from '../../src/maps/coordinate-cards'
 import { coordinateDigits, formatCoordinate } from '../../src/maps/coordinate-label'
@@ -133,12 +134,10 @@ export function CoordinateControls({
     <div className="ms-coordinates">
       <div className="ms-row">
         <span>좌표 카드</span>
-        <select
+        <SearchSelect
           aria-label="좌표 카드"
           value={mixed ? 'mixed' : (style?.axis ?? 'none')}
-          onChange={(e) =>
-            change(e.target.value === 'none' ? undefined : { axis: e.target.value as CoordinateLabel['axis'] })
-          }
+          onValueChange={(next) => change(next === 'none' ? undefined : { axis: next as CoordinateLabel['axis'] })}
         >
           {mixed && (
             <option disabled value="mixed">
@@ -149,31 +148,31 @@ export function CoordinateControls({
           <option value="lat">위도</option>
           <option value="lon">경도</option>
           <option value="both">위도와 경도</option>
-        </select>
+        </SearchSelect>
       </div>
       {style && !mixed && (
         <>
           <div className="ms-row">
-            <select
+            <SearchSelect
               aria-label="좌표 형식"
               value={style.format ?? 'dms'}
-              onChange={(e) => change({ format: e.target.value as CoordinateLabel['format'], digits: undefined })}
+              onValueChange={(next) => change({ format: next as CoordinateLabel['format'], digits: undefined })}
             >
               <option value="dms">도·분·초</option>
               <option value="dm">도·분</option>
               <option value="decimal">십진수</option>
-            </select>
-            <select
+            </SearchSelect>
+            <SearchSelect
               aria-label="좌표 소수 자릿수"
               value={coordinateDigits(style)}
-              onChange={(e) => change({ digits: Number(e.target.value) })}
+              onValueChange={(next) => change({ digits: Number(next) })}
             >
               {[0, 1, 2, 3, 4, 5, 6].map((d) => (
                 <option value={d} key={d}>
                   {d ? '소수 ' + d + '자리' : '정수'}
                 </option>
               ))}
-            </select>
+            </SearchSelect>
           </div>
           {points.length === 1 &&
             (['lat', 'lon'] as const)

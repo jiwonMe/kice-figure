@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useEffect, useState } from 'react'
 import { ChevronDown, MapPinned, Scan } from 'lucide-react'
 import { greatLakes } from '../../src/maps/map-edit'
@@ -30,11 +31,11 @@ export function DivisionScope({ s, m }: Props) {
   return (
     <>
       <div className="ms-row">
-        <select
+        <SearchSelect
           aria-label="주·도 지도"
           title="국가를 골라 주·도 단위로 편집"
           value={current}
-          onChange={(e) => change(e.target.value)}
+          onValueChange={change}
         >
           <option value="">국가 단위</option>
           <optgroup label="주·도 단위로 확대">
@@ -44,7 +45,7 @@ export function DivisionScope({ s, m }: Props) {
               </option>
             ))}
           </optgroup>
-        </select>
+        </SearchSelect>
         {current && (
           <button
             className="ms-field ms-div-fit"
@@ -57,14 +58,14 @@ export function DivisionScope({ s, m }: Props) {
         )}
       </div>
       {!!options.length && (
-        <select aria-label="지역 구분 기준" value={key} onChange={(e) => change(e.target.value)}>
+        <SearchSelect aria-label="지역 구분 기준" value={key} onValueChange={change}>
           <option value={current}>행정구역 · 주·도</option>
           {options.map((k) => (
             <option key={k} value={k}>
               {schemeName(k)}
             </option>
           ))}
-        </select>
+        </SearchSelect>
       )}
       {selected && names.has(selected) && (
         <button className="ms-field" onClick={() => s.divisions(selected)}>

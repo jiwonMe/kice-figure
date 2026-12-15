@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { PinScalePanel } from './PinScalePanel'
 import { WindPanel } from './wind/WindPanel'
@@ -43,13 +44,13 @@ import { MapAppearance } from './MapAppearance'
 
 export function SymbolChoice({ s }: { s: Studio }) {
   return (
-    <select aria-label="기호 형식" value={s.kind} onChange={(e) => s.sequence(e.target.value)}>
+    <SearchSelect aria-label="기호 형식" value={s.kind} onValueChange={s.sequence}>
       {sequences.map(([key, text]) => (
         <option key={key} value={key}>
           {text}
         </option>
       ))}
-    </select>
+    </SearchSelect>
   )
 }
 function OrderList({ s }: { s: Studio }) {

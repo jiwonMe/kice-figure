@@ -1,5 +1,6 @@
 import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
+import {selectChoice} from "./select.mjs";
 
 export default {
   async singleFrame({page, wait, insert, get, json, shot, drag, h}) {
@@ -1194,7 +1195,7 @@ export default {
     assert(m.bodies[1].at > 0.63);
     assert.equal(m.guides[0].to, "left:B");
     assert(Math.abs(m.guides[0].normalOffset - 8) < 1.35);
-    await page.locator('select[aria-label="편집할 부분"]').selectOption("guides:0");
+    await selectChoice(page.locator('[data-select-trigger][aria-label="편집할 부분"]'), "guides:0");
     await wait();
     const last = await target();
     await page.keyboard.down("Shift");
@@ -1299,10 +1300,10 @@ export default {
     await shot("linked-guide");
     await drag(h("위치점 2"), 42, -18);
     assert((await get()).stations[1].at > m.stations[1].at);
-    await page.locator('select[aria-label="편집할 부분"]').selectOption("guides:0");
+    await selectChoice(page.locator('[data-select-trigger][aria-label="편집할 부분"]'), "guides:0");
     await wait();
     assert((await box()).x > before.x + 23);
-    await page.locator('select[aria-label="시작점"]').selectOption("");
+    await selectChoice(page.locator('[data-select-trigger][aria-label="시작점"]'), "");
     await wait();
     assert.equal(typeof (await get()).guides[0].from.x, "number");
     await page.keyboard.press("d");
@@ -1485,7 +1486,7 @@ export default {
     await page.keyboard.press("Escape");
     await button("전체 요소 찾아보기").click();
     const select = page.getByRole("combobox", {name: "에셋 분류"});
-    await select.selectOption({label: "화학"});
+    await selectChoice(select, {label: "화학"});
     await page
       .locator(".asset-list img")
       .first()

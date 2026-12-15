@@ -131,7 +131,7 @@
   border-color: #0d99ff;
 }
 @container (width < 585px) {
-  .plot-ink-row button span {
+  .plot-ink-row button span:not([data-select-label]) {
     display: none;
   }
   .plot-ink-row button {
@@ -182,7 +182,7 @@
   gap: 6px;
   flex-wrap: wrap;
 }
-.column-hint select {
+.column-hint .search-select {
   margin-top: 4px;
   max-width: 110px;
   font: inherit;
@@ -193,10 +193,10 @@
   background: #494949;
 }
 @container (max-width: 650px) {
-  .column-ink .plot-ink-row button span { display: none; }
+  .column-ink .plot-ink-row button span:not([data-select-label]) { display: none; }
 }
 @media(max-width: 1120px){
-  .column-ink .plot-ink-row button span { display: none; }
+  .column-ink .plot-ink-row button span:not([data-select-label]) { display: none; }
   .column-ink .plot-ink-row { flex-wrap: wrap; }
 }
 
@@ -215,7 +215,7 @@
   padding-top: 4px;
   gap: 4px;
 }
-.plot-style select {
+.plot-style .search-select {
   padding: 3px 5px;
   border: 1px solid #ffffff20;
   border-radius: 6px;

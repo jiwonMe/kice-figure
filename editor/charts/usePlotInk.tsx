@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useLayerOrigin } from '../canvas/useLayerOrigin'
 import { useState, useEffect, useRef, type PointerEvent } from 'react'
 import {
@@ -292,7 +293,12 @@ export function usePlotInk({
   useEffect(() => {
     if (!draft) return
     const keyboard = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.isComposing || (e.target as Element).closest('[role=menu],[role=dialog]')) return
+      if (
+        e.defaultPrevented ||
+        e.isComposing ||
+        (e.target as Element).closest('[role=menu],[role=dialog],[role=combobox],[data-select-popup]')
+      )
+        return
       const mod = e.ctrlKey || e.metaKey
       if (e.key === 'Escape') close()
       else if (e.key === 'Enter' && (mod || drawing)) finish()
@@ -365,13 +371,11 @@ export function usePlotInk({
           <span>확대</span>
         </button>
       )}
-      <select
+      <SearchSelect
         aria-label="점 이름"
         title="점에 이름을 차례로 붙이기"
         value={draft ? (draft.names ?? (table !== undefined ? 'table' : 'none')) : ''}
-        onChange={(e) =>
-          onFormat({ names: e.target.value === 'table' ? undefined : (e.target.value as PointNames) })
-        }
+        onValueChange={(next) => onFormat({ names: next === 'table' ? undefined : (next as PointNames) })}
       >
         {table !== undefined && <option value="table">표의 이름</option>}
         {!draft && (
@@ -384,7 +388,7 @@ export function usePlotInk({
             {text}
           </option>
         ))}
-      </select>
+      </SearchSelect>
       {(
         [
           ['xGuide', MoveDown, 'X축'],

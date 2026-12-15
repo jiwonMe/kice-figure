@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import {
   AlignVerticalJustifyCenter,
   AlignHorizontalJustifyCenter,
@@ -118,15 +119,16 @@ export function InkInspector({ s, a }: { s: Ink; a: Art }) {
               <div className="art-row">
                 <label>
                   글꼴
-                  <select
+                  <SearchSelect
+                    aria-label="글꼴"
                     value={letter.font ?? ''}
-                    onChange={(e) => styles({ font: (e.target.value as typeof letter.font) || undefined })}
+                    onValueChange={(next) => styles({ font: (next as typeof letter.font) || undefined })}
                   >
                     <option value="">자동</option>
                     <option value="kice:gothic">고딕</option>
                     <option value="kice:serif">명조</option>
                     <option value="kice:math">수식</option>
-                  </select>
+                  </SearchSelect>
                 </label>
                 <NumberField
                   label="글자 크기"

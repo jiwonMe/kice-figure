@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { AlignHorizontalSpaceAround, MessageSquareText, Unlink } from 'lucide-react'
 import { placeCardBadge } from '../../src/diagrams/card-layout'
 import type { CardStyle } from '../../src/diagrams/card-types'
@@ -94,24 +95,24 @@ export function MapCardPanel({ s }: { s: Studio }) {
         </Toggle>
       </div>
       <div className="ms-row">
-        <select
+        <SearchSelect
           aria-label="카드 글꼴"
           value={card.font ?? 'kice:gothic'}
-          onChange={(e) => patch({ font: e.target.value as CardStyle['font'] })}
+          onValueChange={(next) => patch({ font: next as CardStyle['font'] })}
         >
           <option value="kice:gothic">고딕</option>
           <option value="kice:serif">명조</option>
-        </select>
-        <select
+        </SearchSelect>
+        <SearchSelect
           aria-label="카드 정렬"
           value={card.align ?? 'left'}
-          onChange={(e) => patch({ align: e.target.value as CardStyle['align'] })}
+          onValueChange={(next) => patch({ align: next as CardStyle['align'] })}
         >
           <option value="left">왼쪽 정렬</option>
           <option value="center">가운데 정렬</option>
           <option value="right">오른쪽 정렬</option>
           <option value="justify">양쪽 맞춤</option>
-        </select>
+        </SearchSelect>
         {q.row.label?.includes('[[') && (
           <Measure
             name="답란 너비"
@@ -166,16 +167,16 @@ export function MapCardPanel({ s }: { s: Studio }) {
       </details>
       {linked.some((q) => q.row.leader !== false) && (
         <div className="ms-row">
-          <select
+          <SearchSelect
             aria-label="카드 지시선 모양"
             value={card.connector ?? 'line'}
-            onChange={(e) => patch({ connector: e.target.value as CardStyle['connector'] })}
+            onValueChange={(next) => patch({ connector: next as CardStyle['connector'] })}
           >
             <option value="line">실선 지시선</option>
             <option value="dashed">점선 지시선</option>
             <option value="elbow">직각 지시선</option>
             <option value="wedge">말풍선</option>
-          </select>
+          </SearchSelect>
           {card.connector === 'wedge' ? (
             <Measure
               name="꼬리 너비"

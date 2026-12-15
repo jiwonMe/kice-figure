@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useEffect, useRef, useState } from 'react'
 import { LoaderCircle, MountainSnow } from 'lucide-react'
 import type { IsolineMapMark as Field } from '../../../src/earth/isoline/types'
@@ -49,11 +50,11 @@ export function ReliefLibrary({ m, choose, selected, loading }: Props) {
       <label>
         {busy ? <LoaderCircle className="animate-spin" /> : <MountainSnow />}
         실제 지형
-        <select
+        <SearchSelect
           aria-label="실제 지형 불러오기"
           aria-busy={!!busy}
           value={busy || selected || ''}
-          onChange={(e) => void read(e.target.value)}
+          onValueChange={(next) => void read(next)}
         >
           <option disabled value="">
             지역 선택…
@@ -63,7 +64,7 @@ export function ReliefLibrary({ m, choose, selected, loading }: Props) {
               {name}
             </option>
           ))}
-        </select>
+        </SearchSelect>
       </label>
       {error ? (
         <small role="alert">{error}</small>

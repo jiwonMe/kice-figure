@@ -210,7 +210,9 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
         return
       const mod = e.metaKey || e.ctrlKey
       const chord = mod && e.altKey
-      const onInput = (e.target as Element).closest('textarea,input,select,[contenteditable=true],[role=slider]')
+      const onInput = (e.target as Element).closest(
+        'textarea,input,select,[role=combobox],[contenteditable=true],[role=slider]',
+      )
       if (onInput && !onInput.closest('.left .search, .asset-category, .ai-input')) return
       let command: (() => void) | undefined
       if (chord && e.code === 'KeyT') command = e.shiftKey ? () => desk.restore() : desk.create

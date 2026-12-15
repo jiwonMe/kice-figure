@@ -533,7 +533,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         library ||
         code !== undefined ||
         document.querySelector('[role=menu]:not([data-state=closed]),[role=dialog]:not([data-state=closed])') ||
-        (e.target as Element).closest('input,textarea,select,[contenteditable=true],[role=slider]')
+        (e.target as Element).closest('input,textarea,select,[role=combobox],[contenteditable=true],[role=slider]')
       )
         return
       const k = e.key.toLowerCase(),

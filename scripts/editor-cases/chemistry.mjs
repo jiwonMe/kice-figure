@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {selectChoice} from "./select.mjs";
 
 export default {
   async energy({page, wait, click, shot, attr, last, open, insert, tap, drag, h}) {
@@ -446,7 +447,7 @@ export default {
     await drag(h("좌표축 2 끝점"), 21, 12);
     assert.ok((await get()).axes[1].angle < 0);
     await page.locator(".tabs").getByText("데이터").click();
-    await page.locator('select[aria-label="행 범위"]').selectOption("1");
+    await selectChoice(page.locator('[data-select-trigger][aria-label="행 범위"]'), "1");
     const cell = page.locator(".spreadsheet").first().locator('[data-cell="B1"]');
     await cell.dblclick();
     await page.keyboard.press("Meta+a");

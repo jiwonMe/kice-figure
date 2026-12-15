@@ -139,13 +139,13 @@
   align-items: center;
   gap: 4px;
 }
-.grid-map-item button {
+.grid-map-item > button {
   width: 25px;
   height: 25px;
   padding: 3px;
   border-radius: 6px;
 }
-.grid-map-item button svg {
+.grid-map-item > button svg {
   width: 14px;
   height: 14px;
 }

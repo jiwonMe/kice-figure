@@ -22,7 +22,7 @@ export function useArtKeys(s: Ink, a: Art, save: () => void, blocked: boolean) {
       e.nativeEvent.isComposing ||
       a.progress ||
       a.candidate ||
-      (e.target as Element).closest('input,textarea,select,[role=menu],a,[contenteditable=true]')
+      (e.target as Element).closest('input,textarea,select,[role=combobox],[role=menu],a,[contenteditable=true]')
     )
       return
     const k = e.key.toLowerCase(),

@@ -97,7 +97,9 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
       if (
         e.defaultPrevented ||
         e.isComposing ||
-        (e.target as Element)?.closest('input,textarea,[role=dialog],[role=menu],[contenteditable=true]')
+        (e.target as Element)?.closest(
+          'input,textarea,[role=combobox],[role=dialog],[role=menu],[contenteditable=true]',
+        )
       )
         return
       if (e.key === 'Escape') stop()

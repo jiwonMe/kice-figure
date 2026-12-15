@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {selectChoice} from "./select.mjs";
 
 export default {
   async vessel({page, wait, click, shot, json, last, insert, handle, tap, drag}) {
@@ -119,7 +120,7 @@ export default {
     assert((await get()).bodies[1].lift > 0);
     await attr("실행 취소").click();
     await wait();
-    await page.locator('select[aria-label="기준 물체"]').selectOption("A");
+    await selectChoice(page.locator('[data-select-trigger][aria-label="기준 물체"]'), "A");
     await wait();
     const linked = await get();
     assert.equal(linked.bodies[1].at.body, "A");

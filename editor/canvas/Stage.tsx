@@ -619,6 +619,7 @@ export function Stage({
       )
     }
     const key = (e: KeyboardEvent) => {
+      if (e.target instanceof Element && e.target.closest('[role=combobox],[data-select-popup]')) return
       if (!e.repeat && ['Control', 'Meta', 'Shift'].includes(e.key)) {
         if (gesture.current) gesture.current.modifiers?.(e)
         else author.modifiers(e)

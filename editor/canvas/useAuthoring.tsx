@@ -269,7 +269,7 @@ export function useAuthoring({
       if (
         e.defaultPrevented ||
         document.querySelector('[role=dialog],[role=menu]') ||
-        (e.target as Element).closest('input,textarea,select,[contenteditable=true]')
+        (e.target as Element).closest('input,textarea,select,[role=combobox],[contenteditable=true]')
       )
         return
       if (e.key === 'Escape') close()

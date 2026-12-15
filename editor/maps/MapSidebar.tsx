@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { coordinateGrid, switchGrid } from '../../src/maps/coordinate-grid'
 import { divisionKey } from '../../src/maps/division-index'
 import { DivisionScope } from './DivisionControls'
@@ -64,11 +65,11 @@ function KoreaScope({ s, m }: { s: Studio; m: KoreaMapMark }) {
   return (
     <>
       <div className="ms-row">
-        <select
+        <SearchSelect
           aria-label="지도 범위"
           value={current}
-          onChange={(e) => {
-            const ids = e.target.value
+          onValueChange={(next) => {
+            const ids = next
             if (ids === 'peninsula') {
               s.feature('peninsula')
               commit(showPeninsula(m))
@@ -84,7 +85,7 @@ function KoreaScope({ s, m }: { s: Studio; m: KoreaMapMark }) {
               {g.name}
             </option>
           ))}
-        </select>
+        </SearchSelect>
         <button
           className="ms-field"
           title="여러 시도를 조합해 표시"
@@ -175,11 +176,11 @@ function WorldScope({ s }: { s: Studio }) {
           </button>
         </div>
       )}
-      <select
+      <SearchSelect
         aria-label="세계 지도 범위"
         value=""
-        onChange={(e) => {
-          if (e.target.value) s.change(fitWorld(m, e.target.value), [])
+        onValueChange={(next) => {
+          if (next) s.change(fitWorld(m, next), [])
         }}
       >
         <option value="" disabled>
@@ -188,13 +189,13 @@ function WorldScope({ s }: { s: Studio }) {
         {Object.keys(worldViews).map((name) => (
           <option key={name}>{name}</option>
         ))}
-      </select>
+      </SearchSelect>
       <div className="ms-row">
-        <select
+        <SearchSelect
           aria-label="투영법"
           value={m.projection ?? 'miller'}
-          onChange={(e) => {
-            const projection = e.target.value as NonNullable<typeof m.projection>
+          onValueChange={(next) => {
+            const projection = next as NonNullable<typeof m.projection>
             s.change(changeProjection(m, projection))
           }}
         >
@@ -203,7 +204,7 @@ function WorldScope({ s }: { s: Studio }) {
               {label}
             </option>
           ))}
-        </select>
+        </SearchSelect>
       </div>
     </>
   )

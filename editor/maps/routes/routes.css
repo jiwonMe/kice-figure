@@ -166,7 +166,7 @@
 .ms-road-editor .ms-row {
   min-width: 0;
 }
-.ms-site-select select {
+.ms-site-select .search-select {
   min-width: 0;
   flex: 1;
 }

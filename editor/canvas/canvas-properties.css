@@ -29,8 +29,8 @@
   padding: 3px;
   border-radius: 8px;
 }
-.canvas-properties button,
-.canvas-property-panel button {
+.canvas-properties button:where(:not(.search-select)),
+.canvas-property-panel button:where(:not(.search-select)) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -241,7 +241,7 @@ button.quick-flag {
   min-height: 26px;
 }
 .quick-text input,
-.quick-choice select,
+.quick-choice .search-select,
 .canvas-properties .quick-flag {
   min-width: 0;
   background: #383838;
@@ -251,17 +251,9 @@ button.quick-flag {
   max-width: 60%;
   text-overflow: ellipsis;
 }
-.quick-choice select {
-  padding-right: 19px;
-  appearance: none;
-  text-align: right;
-}
-.quick-choice > svg {
-  position: absolute;
-  right: 4px;
-  width: 13px;
-  pointer-events: none;
-  color: #bbb;
+.quick-choice .search-select {
+  padding-right: 5px;
+  gap: 4px;
 }
 .quick-choice > span,
 .quick-text > span,
@@ -277,14 +269,11 @@ button.quick-flag {
   max-width: 122px;
   padding: 0 6px;
 }
-.canvas-properties .quick-choice select {
-  max-width: 74px;
+.canvas-properties .quick-choice .search-select {
+  max-width: 104px;
 }
 .canvas-properties .quick-choice > span {
   display: none;
-}
-.canvas-properties .quick-choice svg {
-  right: 10px;
 }
 .quick-flag i {
   width: 14px;
@@ -319,7 +308,7 @@ button.quick-flag {
   .canvas-properties .quick-fold {
     width: 16px;
   }
-  .canvas-properties button {
+  .canvas-properties button:where(:not(.search-select)) {
     width: 28px;
   }
 }

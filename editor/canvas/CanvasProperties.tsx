@@ -1,10 +1,10 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Popover } from 'radix-ui'
 import {
   ArrowLeftRight,
   Check,
   ChevronsLeft,
-  ChevronDown,
   Ellipsis,
   FlipHorizontal2,
   GripVertical,
@@ -93,14 +93,13 @@ function Input({ field: f, chip = false }: { field: SourceField; chip?: boolean 
     return (
       <label className="quick-choice">
         <span>{chip ? shortTitle(f.name) : f.name}</span>
-        <select aria-label={label} title={f.name} value={f.value} onChange={(e) => f.change(e.target.value)}>
+        <SearchSelect aria-label={label} title={f.name} value={f.value} onValueChange={f.change} allowReselect>
           {f.choices.map(([id, name]) => (
             <option key={id} value={id}>
               {name}
             </option>
           ))}
-        </select>
-        <ChevronDown />
+        </SearchSelect>
       </label>
     )
   if (f.kind === 'paint')
@@ -343,7 +342,7 @@ export function CanvasProperties({ children, store, type, frame, z, tools: t, up
       onDoubleClick={(e) => e.stopPropagation()}
       onContextMenu={(e) => {
         e.stopPropagation()
-        if (!(e.target as HTMLElement).closest('input,select')) {
+        if (!(e.target as HTMLElement).closest('input,select,[role=combobox]')) {
           e.preventDefault()
           toggle(false)
           expand(true)

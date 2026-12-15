@@ -18,7 +18,7 @@
 .tile-dialog h4,
 .tile-dialog footer,
 .tile-tools,
-.tile-dialog button,
+.tile-dialog button:where(:not(.search-select)),
 .tile-edit label {
   display: flex;
   align-items: center;
@@ -61,7 +61,7 @@
 .tile-tools > span {
   flex: 1;
 }
-.tile-dialog button {
+.tile-dialog button:where(:not(.search-select)) {
   justify-content: center;
   border-radius: 5px;
   gap: 5px;
@@ -178,7 +178,7 @@
   gap: 14px;
   padding-left: 8px;
 }
-.tile-edit select {
+.tile-edit .search-select {
   font: inherit;
   color: #fff;
   flex: 1;

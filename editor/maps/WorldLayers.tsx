@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { GraticuleControls } from './GraticuleControls'
 import { WaterChooser } from './WaterChooser'
 import { cameraLat, radial } from '../../src/maps/world-projection'
@@ -26,12 +27,10 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
             />
             {name}
           </span>
-          <select
+          <SearchSelect
             aria-label={name + ' 표시 범위'}
             value={layer.names ? 'choose' : (layer.rank ?? 3)}
-            onChange={(e) =>
-              set(e.target.value === 'choose' ? { names: [] } : { rank: +e.target.value, names: undefined })
-            }
+            onValueChange={(next) => set(next === 'choose' ? { names: [] } : { rank: +next, names: undefined })}
           >
             <option value={1}>주요</option>
             <option value={3}>기본</option>
@@ -41,7 +40,7 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
             {layer.rank != null && ![1, 3, 6, 10].includes(layer.rank) && (
               <option value={layer.rank}>{layer.rank}등급</option>
             )}
-          </select>
+          </SearchSelect>
           <Measure
             name={name + ' 선'}
             value={layer.strokeWidth ?? (lake ? (m.strokeWidth ?? 0.65) : 0.65)}

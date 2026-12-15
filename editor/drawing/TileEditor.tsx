@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import {
   Undo2,
@@ -146,7 +147,7 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
   const rotate = () => edit((q) => ({ ...q, angle: normal((q.angle ?? 0) - 90) }))
 
   function key(e: KeyboardEvent) {
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
+    if (e.target instanceof Element && e.target.closest('input,select,[role=combobox]')) return
     const meta = e.ctrlKey || e.metaKey
     const s = e.shiftKey ? 0.1 : 0.01
     const k = e.key
@@ -589,10 +590,10 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
                 <div className="tile-edit">
                   <label>
                     모양
-                    <select
+                    <SearchSelect
                       aria-label="기호 모양"
                       value={ids.every((i) => symbols[i].kind === first.kind) ? first.kind : ''}
-                      onChange={(e) => edit((q) => ({ ...q, kind: e.target.value as StampKind }))}
+                      onValueChange={(next) => edit((q) => ({ ...q, kind: next as StampKind }))}
                     >
                       <option disabled value="">
                         혼합
@@ -602,7 +603,7 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
                           {names[k]}
                         </option>
                       ))}
-                    </select>
+                    </SearchSelect>
                   </label>
                   {ids.length === 1 && (
                     <div className="tile-pair">

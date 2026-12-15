@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { ChevronDown, ScanLine } from 'lucide-react'
 import { setBorders } from '../../src/maps/world-borders'
 import type { BorderScope, MapLineStyle, WorldMapMark } from '../../src/maps/world-types'
@@ -35,10 +36,10 @@ export function BorderControls({ s, m }: { s: Studio; m: WorldMapMark }) {
       )}
       {regions.length > 0 ? (
         <div className="ms-row">
-          <select
+          <SearchSelect
             aria-label="선택한 국가의 국경선"
             value=""
-            onChange={(e) => use(e.target.value as BorderScope['mode'])}
+            onValueChange={(next) => use(next as BorderScope['mode'])}
           >
             <option value="" disabled>
               {regions.length}개국에 적용…
@@ -50,7 +51,7 @@ export function BorderControls({ s, m }: { s: Studio; m: WorldMapMark }) {
             <option value="hideWithin" disabled={regions.length < 2}>
               선택국 사이 숨기기
             </option>
-          </select>
+          </SearchSelect>
         </div>
       ) : (
         <small>국가를 여러 개 선택해 공통 경계선을 숨기거나 외곽선만 남길 수 있습니다.</small>

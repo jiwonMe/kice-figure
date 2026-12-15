@@ -75,6 +75,7 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
   useEffect(() => {
     if (!active) return
     function key(e: KeyboardEvent) {
+      if (e.target instanceof Element && e.target.closest('[role=combobox],[data-select-popup]')) return
       if (e.key === 'Enter' || e.key === 'Escape') {
         e.preventDefault()
         e.stopImmediatePropagation()

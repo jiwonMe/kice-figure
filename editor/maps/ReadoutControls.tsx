@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { detailLabel } from './detail-items'
 import { RotateCcw } from 'lucide-react'
 import { readoutLayout, readoutText, showReadouts, withReadout } from '../../src/maps/pin-readout'
@@ -35,14 +36,14 @@ export function ReadoutControls({ s, point, update }: { s: Studio; point: MapPin
             />
           )}
           <div className="ms-row">
-            <select
+            <SearchSelect
               aria-label="수치 상자 위치"
               value={r.above ? 'top' : 'bottom'}
-              onChange={(e) => patch({ above: e.target.value === 'top', dx: undefined, dy: undefined })}
+              onValueChange={(next) => patch({ above: next === 'top', dx: undefined, dy: undefined })}
             >
               <option value="top">기호 위</option>
               <option value="bottom">기호 아래</option>
-            </select>
+            </SearchSelect>
             <button
               className="ms-field"
               aria-label="자료값으로 복원"

@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { guessWire, matchChoice, imageFamily, type ImageChoice } from '../../src/illustration/model-catalog'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Check, LoaderCircle, RefreshCw, Trash2 } from 'lucide-react'
@@ -174,11 +175,11 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
         )}
         <label>
           요청 방식
-          <select
+          <SearchSelect
             aria-label="이미지 요청 방식"
             value={p.auto ? 'auto' : p.wire}
-            onChange={(e) =>
-              change(e.target.value === 'auto' ? { auto: true } : { auto: false, wire: e.target.value as ArtWire })
+            onValueChange={(next) =>
+              change(next === 'auto' ? { auto: true } : { auto: false, wire: next as ArtWire })
             }
           >
             <option value="auto">자동 · {protocols[p.wire]}</option>
@@ -187,7 +188,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
                 {v}
               </option>
             ))}
-          </select>
+          </SearchSelect>
         </label>
         <div className="art-segment" aria-label="이미지 모델 종류">
           <button
@@ -229,7 +230,11 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
           <>
             <label>
               서버의 모델 {models.length}개
-              <select value={match ? p.model : ''} onChange={(e) => change({ model: e.target.value })}>
+              <SearchSelect
+                aria-label="서버의 모델"
+                value={match ? p.model : ''}
+                onValueChange={(next) => change({ model: next })}
+              >
                 <option value="" disabled>
                   모델 선택
                 </option>
@@ -238,7 +243,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
                     {k}
                   </option>
                 ))}
-              </select>
+              </SearchSelect>
             </label>
             <small>
               {match ? '선택한 모델을 목록에서 확인했습니다.' : '직접 입력한 모델입니다. 목록에는 없습니다.'}

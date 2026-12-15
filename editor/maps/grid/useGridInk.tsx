@@ -104,7 +104,8 @@ export function useGridInk({ m, id, svg, z, editPart, warn }: Options) {
       if (
         e.defaultPrevented ||
         e.isComposing ||
-        (e.target instanceof Element && e.target.closest('input,textarea,[contenteditable=true],[role=dialog]'))
+        (e.target instanceof Element &&
+          e.target.closest('input,textarea,[role=combobox],[contenteditable=true],[role=dialog]'))
       )
         return
       if (e.key === 'Escape') stop()

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {readChoices, selectChoice} from "./select.mjs";
 
 const button = (page, name) => page.getByRole("button", {name, exact: true});
 const studio = (page) => page.locator(".map-studio");
@@ -120,7 +121,7 @@ export default {
     await drag(tip(6), 11, 13);
     await page.keyboard.up("Alt");
     assert.equal(await panel.locator(".ms-wind-total").innerText(), sum);
-    await input(page, "풍향 방위 수").selectOption("8");
+    await selectChoice(input(page, "풍향 방위 수"), "8");
     await wait(190);
     assert.equal(await st.locator('[data-ms="windValue"]').count(), 8);
     assert.equal(await panel.locator(".ms-wind-total").innerText(), sum);
@@ -365,7 +366,7 @@ export default {
   },
   async mapJoinedArea({page, get, wait, shot}) {
     await startMap(page, "세계 지도");
-    await input(page, "세계 지도 범위").selectOption({label: "아프리카"});
+    await selectChoice(input(page, "세계 지도 범위"), {label: "아프리카"});
     await find(page, "소말리아");
     await choose(page, "음영 2");
     await choose(page, "기호 넣기");
@@ -374,9 +375,20 @@ export default {
     const d = await region.getAttribute("d");
     await studio(page).locator(".ms-joins > summary").click();
     const areas = input(page, "같이 칠할 별도 구역");
-    assert.equal(await areas.locator("optgroup").first().getAttribute("label"), "경계를 맞댄 구역");
-    assert.equal(await areas.locator("optgroup").first().locator("option").first().getAttribute("value"), "Somaliland");
-    await areas.selectOption("Somaliland");
+    const firstNeighbor = (await readChoices(areas)).find((item) => item.group);
+    assert.equal(firstNeighbor.group, "경계를 맞댄 구역");
+    assert.equal(firstNeighbor.value, "Somaliland");
+    await areas.click();
+    const choices = page.locator("[data-select-popup]");
+    const query = choices.getByRole("searchbox");
+    await choices.getByRole("option", {disabled: true}).click({force: true});
+    assert(await choices.isVisible());
+    await query.press("Home");
+    assert.equal(await choices.locator("[data-active]").getAttribute("data-value"), "Somaliland");
+    await query.fill("경계 ㅅㅁㄹㄹㄷ");
+    assert.equal(await choices.getByRole("option").count(), 1);
+    assert.equal(await choices.getByRole("group").getAttribute("aria-label"), "경계를 맞댄 구역");
+    await query.press("Enter");
     const remove = button(studio(page), "소말릴란드 연결 해제");
     await remove.waitFor();
     await wait(180);
@@ -400,7 +412,7 @@ export default {
   },
   async mapBackground({page, wait, get, shot}) {
     await startMap(page, "세계 지도");
-    await input(page, "세계 지도 범위").selectOption({label: "유럽"});
+    await selectChoice(input(page, "세계 지도 범위"), {label: "유럽"});
     await find(page, "벨기에");
     await choose(page, "음영 2");
     await find(page, "독일");
@@ -422,7 +434,7 @@ export default {
     await choose(page, "영역 표시");
     const b = await studio(page).locator(".ms-sheet").boundingBox();
     await page.mouse.click(b.x + b.width * 0.49, b.y + b.height * 0.46);
-    await input(page, "영역 표현").selectOption("none");
+    await selectChoice(input(page, "영역 표현"), "none");
     await input(page, "음영 위에 해안선·국경선").check();
     await input(page, "지시선").check();
     await input(page, "글자 폭에 맞춰 지시선 자르기").check();
@@ -451,8 +463,8 @@ export default {
     assert.ok((await dialog.locator(".ms-choice-sheet > svg").boundingBox()).height > 96);
     await shot("map-choices");
     await button(dialog, "핀란드 앞으로").click();
-    await dialog.getByLabel("보기 기호").selectOption({value: "korean"});
-    await dialog.getByLabel("한 줄에 놓을 지도 수").selectOption({value: "2"});
+    await selectChoice(dialog.getByLabel("보기 기호"), "korean");
+    await selectChoice(dialog.getByLabel("한 줄에 놓을 지도 수"), "2");
     await dialog.getByLabel("보기 제목").fill("〈두 대륙〉");
     await dialog.getByLabel("음영 한 가지로 통일").check();
     await shot("map-choices-grid");
@@ -513,7 +525,7 @@ export default {
   },
   async mapSingleTip({page, shot, drag, wait, get}) {
     await startMap(page, "세계 지도");
-    await input(page, "세계 지도 범위").selectOption({label: "유럽"});
+    await selectChoice(input(page, "세계 지도 범위"), {label: "유럽"});
     await wait(340);
     await find(page, "프랑스");
     await choose(page, "기호 넣기");
@@ -528,8 +540,8 @@ export default {
   },
   async mapLanguages({page, wait, get, shot, drag, h}) {
     await startMap(page, "세계 지도");
-    await input(page, "주·도 지도").selectOption({label: "벨기에"});
-    await input(page, "지역 구분 기준").selectOption({label: "언어권"});
+    await selectChoice(input(page, "주·도 지도"), {label: "벨기에"});
+    await selectChoice(input(page, "지역 구분 기준"), {label: "언어권"});
     await zone(page, "BE-DE").waitFor({state: "attached"});
     await wait(340);
     assert.equal(await studio(page).locator("[data-region-id]").count(), 4);
@@ -547,7 +559,7 @@ export default {
     await drag(end, -6, 4);
     await wait(180);
     await shot("map-languages");
-    await input(page, "지역 구분 기준").selectOption({value: "056"});
+    await selectChoice(input(page, "지역 구분 기준"), "056");
     await button(studio(page), "표시 지우고 전환").waitFor();
     await choose(page, "취소");
     await result(page);
@@ -565,7 +577,7 @@ export default {
   },
   async mapGreatLakes({page, wait, shot, drag, get, h}) {
     await startMap(page, "세계 지도");
-    await input(page, "주·도 지도").selectOption({label: "미국"});
+    await selectChoice(input(page, "주·도 지도"), {label: "미국"});
     await zone(page, "US-MI").waitFor({state: "attached"});
     await choose(page, "오대호 표시");
     await wait(380);
@@ -614,7 +626,7 @@ export default {
     });
     await startMap(page, "세계 지도");
     assert.equal(loads.length, 0);
-    await input(page, "세계 지도 범위").selectOption({label: "북아메리카"});
+    await selectChoice(input(page, "세계 지도 범위"), {label: "북아메리카"});
     await find(page, "캐나다");
     await choose(page, "음영 2");
     await find(page, "미국");
@@ -623,7 +635,7 @@ export default {
     await page.getByRole("menuitem", {name: "주·도 단위로 보기"}).click();
     await zone(page, "US-CA").waitFor({state: "attached"});
     assert.equal(loads.length, 1);
-    assert.equal(await input(page, "주·도 지도").inputValue(), "840");
+    assert.equal(await input(page, "주·도 지도").getAttribute("data-value"), "840");
     await find(page, "캘리포니아");
     await find(page, "텍사스", "Control");
     await choose(page, "음영 2");
@@ -637,7 +649,7 @@ export default {
     await input(page, "주변 국가 숨기기").check();
     await wait(380);
     await shot("map-states");
-    await input(page, "주·도 지도").selectOption({label: "프랑스"});
+    await selectChoice(input(page, "주·도 지도"), {label: "프랑스"});
     await studio(page)
       .getByRole("alert")
       .filter({hasText: "주·도 표시 2개"})
@@ -685,7 +697,7 @@ export default {
       if (req.url().includes("korea-river-shapes")) loads.push(req.url());
     });
     await startMap(page);
-    await input(page, "지도 범위").selectOption({label: "서울특별시"});
+    await selectChoice(input(page, "지도 범위"), {label: "서울특별시"});
     await choose(page, "시군구");
     await wait(300);
     assert.equal(loads.length, 0);
@@ -724,7 +736,7 @@ export default {
     assert.ok(m.rivers.strokeWidth > 0);
     await button(page, "지도 편집").first().click();
     await wait();
-    await input(page, "지도 범위").selectOption({label: "대구광역시"});
+    await selectChoice(input(page, "지도 범위"), {label: "대구광역시"});
     await choose(page, "5대강");
     await wait();
     assert.equal(await rivers.count(), 1);
@@ -734,7 +746,7 @@ export default {
   },
   async mapFork({page, get, h, drag, shot, wait}) {
     await startMap(page);
-    await input(page, "지도 범위").selectOption({label: "대구광역시"});
+    await selectChoice(input(page, "지도 범위"), {label: "대구광역시"});
     await choose(page, "시군구");
     await wait(250);
     await pickZone(page, "27710", null, "right");
@@ -772,7 +784,7 @@ export default {
     await inline.press("Shift+Enter");
     await inline.pressSequentially("(92.3)");
     await inline.press("Enter");
-    await input(page, "지시선을 연결할 줄").selectOption("1");
+    await selectChoice(input(page, "지시선을 연결할 줄"), "1");
     const text = input(page, "선택 기호");
     assert.equal(await text.inputValue(), "D\n(92.3)");
     await text.fill("D");
@@ -787,14 +799,14 @@ export default {
   },
   async mapBorders({page, wait, shot, get}) {
     await startMap(page, "세계 지도");
-    await input(page, "세계 지도 범위").selectOption({label: "유럽"});
+    await selectChoice(input(page, "세계 지도 범위"), {label: "유럽"});
     await find(page, "프랑스");
     await find(page, "독일", "Control");
     await wait(480);
     await pickZone(page, "276", undefined, "right");
     await page.getByRole("menuitem", {name: "선택국 사이 국경선 숨기기"}).click();
     await wait(280);
-    await input(page, "선택한 국가의 국경선").selectOption("outline");
+    await selectChoice(input(page, "선택한 국가의 국경선"), "outline");
     await input(page, "선 길이").fill("4");
     await input(page, "선 길이").press("Enter");
     await wait(250);
@@ -807,7 +819,7 @@ export default {
   },
   async mapCards({page, wait, get, last, shot, drag, h}) {
     await startMap(page, "세계 지도");
-    await input(page, "세계 지도 범위").selectOption({label: "동아시아"});
+    await selectChoice(input(page, "세계 지도 범위"), {label: "동아시아"});
     await choose(page, "도시");
     await find(page, "Tokyo");
     await find(page, "Seoul", "Control");
@@ -828,9 +840,9 @@ export default {
     const grip = studio(page).locator('[data-ms="cardWidth"][data-key="pin:0"]');
     await drag(grip, 40, 0);
     await wait(400);
-    await input(page, "카드 글꼴").selectOption("kice:serif");
+    await selectChoice(input(page, "카드 글꼴"), "kice:serif");
     await wait(220);
-    await input(page, "카드 지시선 모양").selectOption("wedge");
+    await selectChoice(input(page, "카드 지시선 모양"), "wedge");
     await choose(page, "번호 안쪽에");
     await studio(page).getByText("카드 안쪽 여백", {exact: true}).click();
     await input(page, "좌우 여백 따로").check();
@@ -886,7 +898,7 @@ export default {
     await wait(180);
     await st.locator(".ms-point").first().click();
     const mode = input(page, "좌표 카드");
-    await mode.selectOption("both");
+    await selectChoice(mode, "both");
     const lat = input(page, "위도 도분초 입력"),
       lon = input(page, "경도 도분초 입력");
     const before = await lat.inputValue();
@@ -900,9 +912,9 @@ export default {
     assert.equal(await lat.inputValue(), "37° 30′ 06″N");
     await lon.fill("127° 24′ 36″E");
     await lon.press("Enter");
-    await input(page, "좌표 형식").selectOption("decimal");
+    await selectChoice(input(page, "좌표 형식"), "decimal");
     assert.equal(await lon.inputValue(), "127.4100°E");
-    await input(page, "좌표 형식").selectOption("dms");
+    await selectChoice(input(page, "좌표 형식"), "dms");
     await wait(270);
     const card = label(page, "pin:0");
     const editAt = async (relative) => {
@@ -947,9 +959,9 @@ export default {
   },
   async mapPeninsula({page, wait, get, shot}) {
     await startMap(page);
-    await input(page, "지도 범위").selectOption({label: "한반도"});
-    await input(page, "군사분계선").selectOption("dashed");
-    await input(page, "주변국 해안선").selectOption("adjacent");
+    await selectChoice(input(page, "지도 범위"), {label: "한반도"});
+    await selectChoice(input(page, "군사분계선"), "dashed");
+    await selectChoice(input(page, "주변국 해안선"), "adjacent");
     assert(!(await input(page, "행정구역 경계").isChecked()));
     await choose(page, "지점 찍기");
     const b = await studio(page).locator(".ms-sheet").boundingBox();
@@ -984,8 +996,8 @@ export default {
     await wait(380);
     await drag(st.locator('[data-ms="bend"] circle').first(), 4, -18);
     await wait(310);
-    assert.equal(await input(page, "경로 1 모양").inputValue(), "curve");
-    await input(page, "경로 1 화살표").selectOption("end");
+    assert.equal(await input(page, "경로 1 모양").getAttribute("data-value"), "curve");
+    await selectChoice(input(page, "경로 1 화살표"), "end");
     await wait(220);
     await shot("map-korea-pins");
     await result(page);
@@ -1019,8 +1031,8 @@ export default {
     const handle = studio(page).locator('[data-ms="bend"] circle').first();
     await drag(handle, 0, -45);
     await wait();
-    assert.equal(await input(page, "경로 1 모양").inputValue(), "curve");
-    await input(page, "경로 1 화살표").selectOption("end");
+    assert.equal(await input(page, "경로 1 모양").getAttribute("data-value"), "curve");
+    await selectChoice(input(page, "경로 1 화살표"), "end");
     await input(page, "경로 1 점선").check();
     await studio(page).locator('button[title="경로 1 방향 바꾸기"]').click();
     await wait(350);
@@ -1040,7 +1052,7 @@ export default {
   },
   async mapAtlantic({page, wait, get, shot}) {
     await startMap(page, "세계 지도");
-    await input(page, "세계 지도 범위").selectOption({label: "세계 · 대륙 이어 보기"});
+    await selectChoice(input(page, "세계 지도 범위"), {label: "세계 · 대륙 이어 보기"});
     await studio(page).getByText("투영 세부 조정", {exact: true}).click();
     await input(page, "고위도 확대").fill("0.69");
     await input(page, "고위도 확대").press("Enter");
@@ -1058,7 +1070,7 @@ export default {
   },
   async mapPattern({page, wait, shot, get, last}) {
     await startMap(page);
-    await input(page, "지도 범위").selectOption({label: "충청권"});
+    await selectChoice(input(page, "지도 범위"), {label: "충청권"});
     await choose(page, "시군");
     await find(page, "청주시");
     await find(page, "충주시", "Control");
@@ -1226,12 +1238,12 @@ export default {
     await input(page, "전도 축척").check();
     const endpoint = host.locator('[data-ms="km"]').first();
     await endpoint.waitFor();
-    assert.equal(await input(page, "전도 축척 방식").inputValue(), "auto");
+    assert.equal(await input(page, "전도 축척 방식").getAttribute("data-value"), "auto");
     await page.keyboard.down("Alt");
     await drag(endpoint, 26, 0);
     await page.keyboard.up("Alt");
     await wait(180);
-    assert.equal(await input(page, "전도 축척 방식").inputValue(), "fixed");
+    assert.equal(await input(page, "전도 축척 방식").getAttribute("data-value"), "fixed");
     const mainKm = Number(await input(page, "전도 거리").inputValue());
     assert(mainKm > 0);
     await choose(page, "확대도 만들기");
@@ -1260,7 +1272,7 @@ export default {
     await wait(200);
     const after = await origin();
     assert(Math.abs(before.x - after.x) < 0.2 && after.y < before.y - 20, JSON.stringify({before, after}));
-    await input(page, "확대도 축척 방식").selectOption("fixed");
+    await selectChoice(input(page, "확대도 축척 방식"), "fixed");
     await wait();
     const size = Number(await input(page, "확대도 거리").inputValue());
     assert(size > 0);
@@ -1309,7 +1321,7 @@ export default {
     await area.waitFor();
     const panel = host.locator('[data-detail="0"]');
     assert.equal(await panel.locator('[data-ms="point"]').count(), 2);
-    await input(page, "확대도 지점 기호").selectOption("overview");
+    await selectChoice(input(page, "확대도 지점 기호"), "overview");
     await wait(200);
     assert.equal(await panel.locator('[data-ms="label"]').count(), 0);
     await panel.locator('[data-ms="point"]').first().dblclick();
@@ -1369,10 +1381,10 @@ export default {
     const z = Number(await input(page, "확대 배율").inputValue());
     await drag(points.first(), 17, 0);
     assert(Math.abs((await first.boundingBox()).x - x0 - 17 / z) < 0.8);
-    await input(page, "확대도 지점 기호").selectOption("both");
+    await selectChoice(input(page, "확대도 지점 기호"), "both");
     await wait();
     assert.equal(await host.locator('[data-ms="label"][data-key^="pin:"]').count(), 4);
-    await input(page, "확대도 지점 기호").selectOption("detail");
+    await selectChoice(input(page, "확대도 지점 기호"), "detail");
     await choose(page, "오른쪽");
     await wait(350);
     const loc = await aim(0.5, 0.5, area);
@@ -1455,7 +1467,7 @@ export default {
     await host.locator("summary").filter({hasText: "위경선·도곽 눈금"}).click();
     await choose(page, "적도·회귀선");
     await choose(page, "적도·회귀선");
-    assert.equal(await input(page, "편집할 위경선").locator("option").count(), 3);
+    assert.equal((await readChoices(input(page, "편집할 위경선"))).length, 3);
     const text = host.locator('[data-ms="graticuleLabel"][data-key="0"]');
     await text.dblclick();
     const edit = input(page, "위경선 기호 편집");
@@ -1495,9 +1507,9 @@ export default {
   },
   async mapWater({page, get, shot, wait}) {
     await startMap(page, "세계 지도");
-    await input(page, "세계 지도 범위").selectOption({label: "동아시아"});
+    await selectChoice(input(page, "세계 지도 범위"), {label: "동아시아"});
     await input(page, "하천").check();
-    await input(page, "하천 표시 범위").selectOption("choose");
+    await selectChoice(input(page, "하천 표시 범위"), "choose");
     const search = input(page, "하천 이름 검색");
     await search.fill("황하");
     await search.press("Enter");
@@ -1517,7 +1529,7 @@ export default {
   },
   async mapArea({page, get, shot, wait}) {
     await startMap(page, "세계 지도");
-    await input(page, "세계 지도 범위").selectOption({label: "동아시아"});
+    await selectChoice(input(page, "세계 지도 범위"), {label: "동아시아"});
     await choose(page, "영역 표시");
     const sheet = await studio(page).locator(".ms-sheet").boundingBox();
     const x = sheet.x + sheet.width * 0.46,
@@ -1527,7 +1539,7 @@ export default {
     await page.mouse.move(x + 100, y + 47, {steps: 8});
     await page.mouse.up();
     await wait(400);
-    await input(page, "영역 표현").selectOption("soft");
+    await selectChoice(input(page, "영역 표현"), "soft");
     await input(page, "선택 기호").fill("(가)");
     await input(page, "선택 기호").press("Enter");
     await wait(240);
@@ -1548,15 +1560,15 @@ export default {
   },
   async mapGlobe({page, get, shot, wait}) {
     await startMap(page, "세계 지도");
-    await input(page, "세계 지도 범위").selectOption({label: "북극 중심"});
-    assert.equal(await input(page, "투영법").inputValue(), "azimuthal");
+    await selectChoice(input(page, "세계 지도 범위"), {label: "북극 중심"});
+    assert.equal(await input(page, "투영법").getAttribute("data-value"), "azimuthal");
     await input(page, "각도 표시").check();
     await input(page, "하천").check();
     await input(page, "호수").check();
-    await input(page, "하천 표시 범위").selectOption("6");
+    await selectChoice(input(page, "하천 표시 범위"), "6");
     await wait(360);
     await shot("map-polar");
-    await input(page, "세계 지도 범위").selectOption({label: "동아시아"});
+    await selectChoice(input(page, "세계 지도 범위"), {label: "동아시아"});
     await choose(page, "도시");
     await choose(page, "경로 그리기");
     await find(page, "Seoul");
@@ -1676,7 +1688,7 @@ export default {
     const bounds = async () => assert.ok(await studio(page).evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
     await bounds();
     await choose(page, "지역");
-    await input(page, "지도 범위").selectOption({label: "수도권"});
+    await selectChoice(input(page, "지도 범위"), {label: "수도권"});
     await choose(page, "시군구");
     await find(page, "용인시 수지구");
     await shot("map-small-search");
@@ -1728,7 +1740,7 @@ export default {
     const dialog = page.locator(".ms-paste"),
       field = dialog.getByLabel("지도 자료", {exact: true});
     await field.fill("기호\t위도\t경도\t값\nA\t37.57\t126.98\t7.6\nB\t-24.52\t-70.32\t8.3");
-    await dialog.getByLabel("원 크기", {exact: true}).selectOption("readout");
+    await selectChoice(dialog.getByLabel("원 크기", {exact: true}), "readout");
     await dialog.getByRole("cell", {name: "7.6", exact: true}).waitFor();
     await field.press("Control+Enter");
     await dialog.waitFor({state: "hidden"});
@@ -1788,7 +1800,7 @@ export default {
       .waitFor();
     assert(await button(dialog, "자료 적용").isDisabled());
     await field.fill("기호\t위도\t경도\t값\nA\t37.57\t126.98\t100\nB\t35.18\t129.08\t400\nC\t35.15\t126.84\t245");
-    await dialog.getByLabel("원 크기", {exact: true}).selectOption("bands");
+    await selectChoice(dialog.getByLabel("원 크기", {exact: true}), "bands");
     await shot("pin-scale-preview");
     await field.press("Control+Enter");
     await dialog.waitFor({state: "hidden"});
@@ -1808,12 +1820,12 @@ export default {
     assert(larger[0] > r[0]);
     assert.equal(larger[1], r[1]);
     assert.equal(await input(page, "지점 값").inputValue(), "100");
-    await input(page, "지점 구간").selectOption("3");
+    await selectChoice(input(page, "지점 구간"), "3");
     await wait(300);
-    assert(await input(page, "지점 원 크기").locator("option[value=area]").isDisabled());
+    assert((await readChoices(input(page, "지점 원 크기"))).find((item) => item.value === "area").disabled);
     await input(page, "지점 값").fill("100");
     await input(page, "지점 값").press("Enter");
-    await input(page, "지점 원 크기").selectOption("area");
+    await selectChoice(input(page, "지점 원 크기"), "area");
     await wait(260);
     const previous = await radii();
     await drag(grip, 10, 0);
@@ -1968,7 +1980,7 @@ export default {
   async mapKorea({page, shot, get, wait, drag}) {
     await startMap(page);
     await shot("map-korea-start");
-    await input(page, "지도 범위").selectOption({label: "충청권"});
+    await selectChoice(input(page, "지도 범위"), {label: "충청권"});
     await choose(page, "시군");
     assert.equal(await studio(page).locator("[data-region-id]").count(), 28);
     await find(page, "청주시");
@@ -1976,7 +1988,7 @@ export default {
     await find(page, "충주시", "Control");
     assert.equal(await studio(page).locator(".ms-order-list>.ms-row").count(), 3);
     await choose(page, "음영 2");
-    await input(page, "기호 형식").selectOption("korean");
+    await selectChoice(input(page, "기호 형식"), "korean");
     await choose(page, "기호 넣기");
     await choose(page, "겹침 정리");
     await input(page, "축척").check();
@@ -2030,7 +2042,7 @@ export default {
   async mapWorld({page, shot, get, wait}) {
     await startMap(page, "세계 지도");
     await shot("map-world-start");
-    await input(page, "세계 지도 범위").selectOption({label: "동아시아"});
+    await selectChoice(input(page, "세계 지도 범위"), {label: "동아시아"});
     await wait(500);
     await choose(page, "기호 찍기");
     for (const id of ["410", "156", "392"]) await item(page, id).click();

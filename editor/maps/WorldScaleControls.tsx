@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { Ruler, RotateCcw } from 'lucide-react'
 import type { WorldMapMark, WorldScaleBar } from '../../src/maps/world-types'
 import { defaultWorldBar, worldBarLayout } from '../../src/maps/world-distance'
@@ -42,14 +43,14 @@ export function WorldScaleControls({
         <>
           <div className="ms-row">
             <Ruler />
-            <select
+            <SearchSelect
               value={bar.km == null ? 'auto' : 'fixed'}
               aria-label={title + ' 축척 방식'}
-              onChange={(e) => change({ km: e.target.value === 'fixed' ? (km ?? 50) : undefined })}
+              onValueChange={(next) => change({ km: next === 'fixed' ? (km ?? 50) : undefined })}
             >
               <option value="auto">거리 자동</option>
               <option value="fixed">거리 고정</option>
-            </select>
+            </SearchSelect>
             <button title={title + ' 축척 다시 맞추기'} aria-label={title + ' 축척 다시 맞추기'} onClick={fit}>
               <RotateCcw />
             </button>

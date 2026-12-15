@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { imageFamily } from '../../src/illustration/model-catalog'
 import {
   ImagePlus,
@@ -69,12 +70,12 @@ export function SourceForm({ s, a }: { s: Ink; a: Art }) {
       {c.active && c.models.length > 0 && (
         <label>
           생성 모델
-          <select
+          <SearchSelect
             aria-label="생성 모델"
             disabled={c.busy || !!a.progress}
             value={c.current.model}
-            onChange={(e) => {
-              void c.pick(e.target.value).catch((error) => a.warn(error.message))
+            onValueChange={(next) => {
+              void c.pick(next).catch((error) => a.warn(error.message))
             }}
           >
             {!chosen && <option value={c.current.model}>{name} · 직접 입력</option>}
@@ -97,7 +98,7 @@ export function SourceForm({ s, a }: { s: Ink; a: Art }) {
                 </optgroup>
               )
             })}
-          </select>
+          </SearchSelect>
         </label>
       )}
       <label className="art-prompt">
@@ -176,35 +177,35 @@ export function SourceForm({ s, a }: { s: Ink; a: Art }) {
       )}
       <label>
         표현 방식
-        <select aria-label="표현 방식" value={a.style} onChange={(e) => a.choose(e.target.value as ArtStyle)}>
+        <SearchSelect aria-label="표현 방식" value={a.style} onValueChange={(next) => a.choose(next as ArtStyle)}>
           {Object.entries(artStyles).map(([k, v]) => (
             <option key={k} value={k}>
               {v}
             </option>
           ))}
-        </select>
+        </SearchSelect>
       </label>
       <div className="art-row">
         <label>
           가로세로비
-          <select aria-label="가로세로비" value={a.ratio} onChange={(e) => a.aspect(e.target.value as Ratio)}>
+          <SearchSelect aria-label="가로세로비" value={a.ratio} onValueChange={(next) => a.aspect(next as Ratio)}>
             {['3:2', '1:1', '2:3', '16:9', '4:3', '3:4'].map((v) => (
               <option key={v}>{v}</option>
             ))}
-          </select>
+          </SearchSelect>
         </label>
         {specific && (
           <label>
             해상도
-            <select
+            <SearchSelect
               aria-label="해상도"
               value={a.resolution}
-              onChange={(e) => a.quality(e.target.value as Resolution)}
+              onValueChange={(next) => a.quality(next as Resolution)}
             >
               {['1K', '2K', '4K'].map((v) => (
                 <option key={v}>{v}</option>
               ))}
-            </select>
+            </SearchSelect>
           </label>
         )}
       </div>

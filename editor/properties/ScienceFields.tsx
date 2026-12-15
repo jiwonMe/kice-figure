@@ -1,6 +1,6 @@
 import { PaintField } from './PaintField'
-import { SelectControl, Toggle } from './DialFields'
-import {useProperty} from './property-store'
+import { Pick, SelectControl, Toggle } from './DialFields'
+export { Pick } from './DialFields'
 import { at, type Path, type Update } from '../model'
 import { Numeric, InspectorText } from './PropertyControls'
 import '../science.css'
@@ -76,30 +76,4 @@ export function controls<T extends object>({ mark, base, update }: ScienceProps<
     />
   )
   return { num, text, choose, toggle, set, change, optional, clear }
-}
-
-export function Pick({
-  label,
-  value,
-  options,
-  change,
-}: {
-  label: string
-  value: string
-  options: [string, string][]
-  change: (value: string) => void
-}) {
-  useProperty({kind:'choice',name:label,value,choices:options,change})
-  return (
-    <label className="science-select">
-      <span>{label}</span>
-      <select aria-label={label} value={value} onChange={(e) => change(e.target.value)}>
-        {options.map(([v, l]) => (
-          <option key={v} value={v}>
-            {l}
-          </option>
-        ))}
-      </select>
-    </label>
-  )
 }

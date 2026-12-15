@@ -52,7 +52,9 @@ export function usePointKeys({
         e.defaultPrevented ||
         e.isComposing ||
         !(target instanceof Element) ||
-        target.closest('input,textarea,select,[contenteditable=true],[role=slider],[role=menu],.mc-position-panel')
+        target.closest(
+          'input,textarea,select,[role=combobox],[contenteditable=true],[role=slider],[role=menu],.mc-position-panel',
+        )
       )
         return
       if (!paper.current.getClientRects().length || paper.current.closest('[inert],[aria-hidden=true]')) return

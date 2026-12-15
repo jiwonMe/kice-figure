@@ -78,7 +78,7 @@
 }
 .map-studio h3 > button:last-child,
 .map-data-dialog h2 button,
-.ms-row > b + button:last-child {
+.ms-row > b + button:last-child:where(:not(.search-select)) {
   margin-left: auto;
 }
 .map-studio h3 > button {
@@ -106,7 +106,7 @@
   white-space: nowrap;
   transition: background 0.1s;
 }
-:is(.map-studio, .map-data-dialog) button:hover:not(:disabled) {
+:is(.map-studio, .map-data-dialog) button:hover:not(:disabled, .search-select) {
   background: #ffffff12;
 }
 :is(.map-studio, .map-data-dialog) .ms-primary {
@@ -124,7 +124,8 @@
   background: #fa5a4a25;
   color: #ffd2d0;
 }
-.map-studio :is(.ms-field, .ms-input, select),
+.map-studio :is(.ms-field, .ms-input, .search-select),
+.map-data-dialog .search-select,
 .map-data-dialog textarea {
   font-size: 12px;
   background: var(--ms-control);
@@ -133,7 +134,7 @@
   color: #f3f3f3;
   box-shadow: 0 0 0 1px transparent inset;
 }
-.map-studio :is(select, .ms-input) {
+.map-studio :is(.search-select, .ms-input) {
   width: 100%;
   height: 30px;
   padding: 0 9px;
@@ -150,13 +151,16 @@
 .map-data-dialog textarea {
   user-select: text;
 }
-.map-studio :is(select, .ms-input):hover,
+.map-studio :is(.search-select, .ms-input):hover:where(:enabled),
+.map-data-dialog .search-select:hover:where(:enabled),
 .ms-filter:hover {
   box-shadow: 0 0 0 1px #ffffff24 inset;
 }
-.map-studio :is(select, .ms-input):focus,
+.map-studio .ms-input:focus,
+:is(.map-studio, .map-data-dialog) .search-select:is(:focus-visible, [aria-expanded='true']),
 .map-studio .ms-filter:focus-within,
 .map-data-dialog textarea:focus {
+  outline: none;
   box-shadow: 0 0 0 1.5px var(--ms-blue) inset;
 }
 .map-studio button.ms-field:hover:not(:disabled) {
@@ -189,7 +193,7 @@
 .ms-row > .ms-field:only-child {
   flex: 1;
 }
-.ms-row > select {
+.ms-row > .search-select {
   flex: 1;
 }
 .ms-row > b,
@@ -666,7 +670,7 @@
   white-space: nowrap;
   text-align: left;
 }
-.map-studio .ms-route select {
+.map-studio .ms-route .search-select {
   min-width: 0;
   flex: 1;
 }
@@ -807,7 +811,7 @@
   height: 22px;
   font-size: 10px;
 }
-.ms-row.ms-water select {
+.ms-row.ms-water .search-select {
   flex: 0 0 78px;
 }
 .ms-toggle {
@@ -833,7 +837,7 @@
   line-height: 1.55;
   color: var(--ms-muted, #aaa);
 }
-.ms-peninsula select {
+.ms-peninsula .search-select {
   flex: 1;
 }
 .ms-toggle input {
@@ -999,7 +1003,7 @@
   justify-content: space-between;
   min-height: 29px;
 }
-.ms-data-grid button {
+.ms-data-grid button:where(:not(.search-select)) {
   font-size: 11.5px;
   color: #94d4ff;
 }
@@ -1056,7 +1060,7 @@
   color: var(--ms-muted);
   font-size: 11px;
 }
-.ms-coordinates .ms-row > select {
+.ms-coordinates .ms-row > .search-select {
   min-width: 0;
   flex: 1 1 0;
 }

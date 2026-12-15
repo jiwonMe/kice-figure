@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { changeLevel, changeScope, showPeninsula, koreaGroups, areaName } from '../../src/maps/korea-edit'
 import { useState } from 'react'
 import { ColorControl, Slider } from 'dialkit'
@@ -109,12 +110,12 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
       {launch && <MapLaunch map={map} base={base} update={update} />}
       {korea && (
         <>
-          <select
+          <SearchSelect
             className={selectClass}
             aria-label="행정구역 단위"
             value={map.level}
-            onChange={(e) => {
-              const result = changeLevel(map, e.target.value as KoreaMapMark['level'])
+            onValueChange={(next) => {
+              const result = changeLevel(map, next as KoreaMapMark['level'])
               if (
                 result.conflicts.length &&
                 !window.confirm(
@@ -130,8 +131,8 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
             <option value="province">시도</option>
             <option value="city">시군 · 광역시 통합</option>
             <option value="district">시군구</option>
-          </select>
-          <select
+          </SearchSelect>
+          <SearchSelect
             className={selectClass}
             aria-label="시도 범위"
             value={
@@ -141,14 +142,9 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
                   ? 'custom'
                   : (map.province ?? (map.provinces?.join(' ') || ''))
             }
-            onChange={(e) =>
+            onValueChange={(next) =>
               update([
-                [
-                  base,
-                  e.target.value === 'peninsula'
-                    ? showPeninsula(map)
-                    : changeScope(map, e.target.value ? e.target.value.split(' ') : []),
-                ],
+                [base, next === 'peninsula' ? showPeninsula(map) : changeScope(map, next ? next.split(' ') : [])],
               ])
             }
           >
@@ -169,11 +165,11 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
                 {p.name}
               </option>
             ))}
-          </select>
+          </SearchSelect>
           <small className="text-muted-foreground">2025. 1. 1. 기준 · 통계청 SGIS / admdongkor</small>
         </>
       )}
-      <select value="" className={selectClass} aria-label={addLabel} onChange={(e) => add(e.target.value)}>
+      <SearchSelect value="" className={selectClass} aria-label={addLabel} onValueChange={add}>
         <option value="" disabled>
           {addLabel}
         </option>
@@ -184,22 +180,22 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
               {title(r.id)}
             </option>
           ))}
-      </select>
+      </SearchSelect>
       {current && (
         <div className="fields" key={current.id}>
           <div className="flex items-center gap-2">
-            <select
+            <SearchSelect
               aria-label="편집할 지역"
               className={selectClass}
               value={current.id}
-              onChange={(e) => select(e.target.value)}
+              onValueChange={select}
             >
               {visible.map((r) => (
                 <option key={r.id} value={r.id}>
                   {title(r.id)}
                 </option>
               ))}
-            </select>
+            </SearchSelect>
             <button title="지역 제거" onClick={() => update([[path, rows.filter((r) => r !== current)]])}>
               <Trash2 />
             </button>

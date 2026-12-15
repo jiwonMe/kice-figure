@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { cornerOf, nearestCorner } from '../../src/maps/enlargement-frame'
 import { fitMapWindows } from '../../src/maps/map-envelope'
 import { ZoomIn, Trash2, Scan, MoveRight, MoveDown, ScanSearch } from 'lucide-react'
@@ -47,13 +48,17 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
       {q && (
         <>
           <div className="ms-row">
-            <select aria-label="편집할 확대도" value={i} onChange={(e) => s.focusDetail(Number(e.target.value))}>
+            <SearchSelect
+              aria-label="편집할 확대도"
+              value={i}
+              onValueChange={(next) => s.focusDetail(Number(next))}
+            >
               {list.map((_, k) => (
                 <option key={k} value={k}>
                   {'확대도 ' + (k + 1)}
                 </option>
               ))}
-            </select>
+            </SearchSelect>
             <button
               title="확대도 삭제"
               aria-label="확대도 삭제"
@@ -154,20 +159,20 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
           />
           <label className="ms-row">
             지점 기호
-            <select
+            <SearchSelect
               aria-label="확대도 지점 기호"
               value={q.labels ?? 'detail'}
-              onChange={(e) =>
+              onValueChange={(next) =>
                 change({
-                  labels: e.target.value as MapEnlargement['labels'],
-                  ...(e.target.value !== 'detail' && { overviewPins: undefined }),
+                  labels: next as MapEnlargement['labels'],
+                  ...(next !== 'detail' && { overviewPins: undefined }),
                 })
               }
             >
               <option value="detail">확대도에만</option>
               <option value="both">양쪽 모두</option>
               <option value="overview">전도에만</option>
-            </select>
+            </SearchSelect>
           </label>
           {!!m.pins?.length && (
             <Toggle
@@ -198,15 +203,15 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
           )}
           <label className="ms-row">
             연결선
-            <select
+            <SearchSelect
               aria-label="확대도 연결선"
               value={q.links ?? 'dash'}
-              onChange={(e) => change({ links: e.target.value as MapEnlargement['links'] })}
+              onValueChange={(next) => change({ links: next as MapEnlargement['links'] })}
             >
               <option value="dash">점선</option>
               <option value="line">실선</option>
               <option value="none">없음</option>
-            </select>
+            </SearchSelect>
           </label>
           <Toggle checked={q.sourceFrame !== false} change={(sourceFrame) => change({ sourceFrame })}>
             전도에 범위 표시

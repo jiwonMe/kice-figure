@@ -18,10 +18,10 @@
   font: 12px/1.45 var(--font);
   word-break: keep-all;
 }
-.ob-dialog :is(button, select, input, textarea) {
+.ob-dialog :is(button, input, textarea) {
   font: inherit;
 }
-.ob-dialog button:not([data-slot='dialog-close']) {
+.ob-dialog button:not([data-slot='dialog-close'], .search-select) {
   display: inline-flex;
   gap: 6px;
   align-items: center;
@@ -38,7 +38,7 @@
   height: 15px;
   stroke-width: 1.8;
 }
-.ob-dialog button:not(:disabled):hover {
+.ob-dialog button:not(:disabled, .search-select):hover {
   background: #ffffff12;
   color: white;
 }
@@ -205,7 +205,7 @@
   font-size: 12px;
   color: #d0d0d0;
 }
-.ob-dialog :is(.ob-fields input, select) {
+.ob-dialog :is(.ob-fields input, .search-select) {
   background: #383838;
   color: var(--text);
   height: 31px;
@@ -214,11 +214,10 @@
   min-width: 0;
   border: 1px solid transparent;
 }
-.ob-dialog select {
-  cursor: pointer;
-  padding-right: 4px;
+.ob-dialog .search-select {
+  padding-right: 6px;
 }
-.ob-dialog :is(.ob-fields input, select):hover {
+.ob-dialog :is(.ob-fields input, .search-select):hover:not(:disabled) {
   border-color: #ffffff30;
 }
 .ob-dialog .ob-fields input {
@@ -398,12 +397,12 @@
   padding-top: 12px;
   margin-top: 12px;
 }
-.ob-terrain svg {
+.ob-terrain svg:not([data-select-chevron]) {
   width: 15px;
   height: 15px;
   color: #72bfff;
 }
-.ob-dialog .ob-terrain select {
+.ob-dialog .ob-terrain .search-select {
   min-width: 148px;
   max-width: 100%;
 }

@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ArrowUp, ArrowDown, Check, Columns3, GripVertical, X } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
@@ -205,31 +206,31 @@ export function MapChoices({ s, box, creating, apply }: Props) {
             </label>
             <label>
               기호
-              <select
+              <SearchSelect
                 aria-label="보기 기호"
                 value={options.sequence}
-                onChange={(e) => patch({ sequence: e.target.value as ChoiceOptions['sequence'] })}
+                onValueChange={(next) => patch({ sequence: next as ChoiceOptions['sequence'] })}
               >
                 {arrangements.map(([id, name]) => (
                   <option key={id} value={id}>
                     {name}
                   </option>
                 ))}
-              </select>
+              </SearchSelect>
             </label>
             <label>
               한 줄에
-              <select
+              <SearchSelect
                 aria-label="한 줄에 놓을 지도 수"
                 value={options.columns}
-                onChange={(e) => patch({ columns: +e.target.value })}
+                onValueChange={(next) => patch({ columns: +next })}
               >
                 {groups.map((_, i) => (
                   <option key={i} value={i + 1}>
                     {i + 1}개
                   </option>
                 ))}
-              </select>
+              </SearchSelect>
             </label>
             <label>
               확대

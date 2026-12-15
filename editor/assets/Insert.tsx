@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { assetMatches } from '../../src/workspace/asset-search'
 import type { AssetMemory } from '../panel-memory'
 import { ElementShelf, ElementPreview } from './SavedElements'
@@ -406,11 +407,11 @@ export function Assets({
       <div className="asset-category">
         <label>
           분류
-          <select
+          <SearchSelect
             aria-label="에셋 분류"
             value={group}
-            onChange={(e) => {
-              filter(e.target.value)
+            onValueChange={(next) => {
+              filter(next)
               set('')
             }}
           >
@@ -419,7 +420,7 @@ export function Assets({
             {sections.map(([title]) => (
               <option key={title}>{title}</option>
             ))}
-          </select>
+          </SearchSelect>
         </label>
         <p>
           {results.some((r) => r.kinds.some(isPiece)) && (group || query)

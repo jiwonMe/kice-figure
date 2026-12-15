@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useMemo, useRef, useState } from 'react'
 import {
   CornerDownLeft,
@@ -294,15 +295,16 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
               <div className="ob-options">
                 <label>
                   수치 표시
-                  <select
+                  <SearchSelect
+                    aria-label="수치 표시"
                     value={sheet.labels}
-                    onChange={(e) => patch({ labels: e.target.value as Draft['labels'] })}
+                    onValueChange={(next) => patch({ labels: next as Draft['labels'] })}
                   >
                     {sheet.survey?.geo?.tags?.length ? <option value="tags">기출 위치</option> : null}
                     <option value="auto">여백에 맞춰</option>
                     <option value="major">굵은 선만</option>
                     <option value="none">표시 안 함</option>
-                  </select>
+                  </SearchSelect>
                 </label>
                 <label>
                   <input
@@ -361,11 +363,15 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
                 <div className="ob-route">
                   <label>
                     기존 선 처리
-                    <select value={mode} onChange={(e) => choose(e.target.value as GridMode)}>
+                    <SearchSelect
+                      aria-label="기존 선 처리"
+                      value={mode}
+                      onValueChange={(next) => choose(next as GridMode)}
+                    >
                       <option value="revise">{changed ? '표에서 만든 선만 갱신' : '직접 그린 선 유지'}</option>
                       {changed > 0 && <option value="add">모든 선을 유지하고 추가</option>}
                       <option value="replace">모든 선 교체</option>
-                    </select>
+                    </SearchSelect>
                   </label>
                   <small data-warning={mode === 'replace'}>
                     {mode === 'replace'

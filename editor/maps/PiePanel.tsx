@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useState } from 'react'
 import { ChartPie, ChevronDown, ClipboardList, Plus, RotateCcw, X, WandSparkles } from 'lucide-react'
 import {
@@ -151,13 +152,13 @@ export function PiePanel({ s }: { s: Studio }) {
       </h3>
       {points.length > ids.length && add}
       {ids.length > 1 && (
-        <select aria-label="값을 편집할 지점" value={chosen} onChange={(e) => show(e.target.value)}>
+        <SearchSelect aria-label="값을 편집할 지점" value={chosen} onValueChange={show}>
           {ids.map((id, i) => (
             <option key={id} value={id}>
               {i + 1}. {s.title(id, true)} · {s.byId.get(id)?.pin?.pie?.center?.text || '값 편집'}
             </option>
           ))}
-        </select>
+        </SearchSelect>
       )}
       <div className="ms-row">
         <b>항목 · 색 · 무늬</b>
@@ -182,12 +183,12 @@ export function PiePanel({ s }: { s: Studio }) {
               color={item.fill}
               change={(fill) => entry(i, { fill }, 'pie-fill:' + i)}
             />
-            <select
+            <SearchSelect
               aria-label={name + ' 무늬'}
               value={pattern}
               title="무늬"
-              onChange={(e) => {
-                const kind = e.target.value
+              onValueChange={(next) => {
+                const kind = next
                 const pattern =
                   kind === 'none'
                     ? undefined
@@ -204,7 +205,7 @@ export function PiePanel({ s }: { s: Studio }) {
               <option value="dots">⠿</option>
               <option value="hatch">╱</option>
               {!['none', 'dots', 'hatch'].includes(pattern) && <option value={pattern}>기타</option>}
-            </select>
+            </SearchSelect>
             <LabelField
               label={'구성 항목 ' + (i + 1) + ' 이름'}
               value={item.text}
@@ -269,15 +270,15 @@ export function PiePanel({ s }: { s: Studio }) {
         <Toggle checked={!!style.legend} change={(show) => save(() => withPieKey(m, show, s.items))}>
           공통 범례
         </Toggle>
-        <select
+        <SearchSelect
           value={display}
           aria-label="수치 표시"
-          onChange={(e) => common({ display: e.target.value as PieStyle['display'] })}
+          onValueChange={(next) => common({ display: next as PieStyle['display'] })}
         >
           <option value="percent">구성비 (%)</option>
           <option value="value">자료값</option>
           <option value="none">수치 숨김</option>
-        </select>
+        </SearchSelect>
       </div>
       <details className="ms-detail">
         <summary>

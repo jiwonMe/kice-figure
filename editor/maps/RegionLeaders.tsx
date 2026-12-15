@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import {
   junctionOwner,
   joinLeaders,
@@ -177,11 +178,11 @@ export function RegionLeaders({ s }: { s: Studio }) {
       {showLines && !bareLeader(row) && (
         <label className="ms-row">
           <span>연결할 줄</span>
-          <select
+          <SearchSelect
             aria-label="지시선을 연결할 줄"
             value={row.leaderLine && lines[row.leaderLine - 1]?.trim() ? row.leaderLine : 0}
-            onChange={(e) => {
-              const leaderLine = Number(e.target.value) || undefined
+            onValueChange={(next) => {
+              const leaderLine = Number(next) || undefined
               s.change(changeLabels(m, ids, () => ({ leaderLine })))
             }}
           >
@@ -194,17 +195,17 @@ export function RegionLeaders({ s }: { s: Studio }) {
                   </option>
                 ),
             )}
-          </select>
+          </SearchSelect>
         </label>
       )}
       {mode === 'fork' && (
         <div className="ms-row">
-          <select
+          <SearchSelect
             aria-label="지시선 갈래 수"
             value={Math.min(Math.max(1, count), row.leaderCount ?? 2)}
             disabled={count < 2}
-            onChange={(e) => {
-              const n = +e.target.value
+            onValueChange={(next) => {
+              const n = +next
               s.change(changeLabels(m, ids, () => ({ leaderCount: n })))
             }}
           >
@@ -213,7 +214,7 @@ export function RegionLeaders({ s }: { s: Studio }) {
                 {k === 0 ? '가장 큰 구역 한 곳' : '큰 구역 ' + (k + 1) + '곳'}
               </option>
             ))}
-          </select>
+          </SearchSelect>
           <small>{count < 2 ? '도곽 안에 한 곳만 보입니다.' : '끝점을 끌어 구역 안에서 이동합니다.'}</small>
         </div>
       )}

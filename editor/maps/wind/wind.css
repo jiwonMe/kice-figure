@@ -29,7 +29,7 @@
   font-variant-numeric: tabular-nums;
   color: #c0c4cb;
 }
-.ms-wind-panel .ms-row select {
+.ms-wind-panel .ms-row .search-select {
   min-width: 66px;
 }
 .ms-wind-panel :is([role='alert'], [data-excess]) {

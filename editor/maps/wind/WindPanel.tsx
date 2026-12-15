@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useState } from 'react'
 import { ChevronDown, Plus, Table2, Wind, X, LocateFixed } from 'lucide-react'
 import type { Studio } from '../useMapStudio'
@@ -136,20 +137,20 @@ export function WindPanel({ s }: { s: Studio }) {
       </h3>
       {ids.length < points.length && add}
       {ids.length > 1 && (
-        <select aria-label="풍향도 관측소" value={id} onChange={(e) => view(e.target.value)}>
+        <SearchSelect aria-label="풍향도 관측소" value={id} onValueChange={view}>
           {ids.map((k, i) => (
             <option value={k} key={k}>
               {i + 1}. {s.title(k, true)}
             </option>
           ))}
-        </select>
+        </SearchSelect>
       )}
       <div className="ms-row">
-        <select
+        <SearchSelect
           aria-label="풍향 방위 수"
           value={p.values.length}
-          onChange={(e) => {
-            const n = Number(e.target.value) as 8 | 16
+          onValueChange={(next) => {
+            const n = Number(next) as 8 | 16
             const chart = directionsOf(p, n)
             if (chart.values.some((v) => v > 100)) {
               s.notify('합쳐진 방위가 100%를 넘습니다. 관측값을 확인하세요.')
@@ -164,7 +165,7 @@ export function WindPanel({ s }: { s: Studio }) {
         >
           <option value={8}>8방위</option>
           <option value={16}>16방위</option>
-        </select>
+        </SearchSelect>
         <Measure name="풍향도 반경" value={p.radius ?? style.radius} min={3} max={800} onChange={move} />
       </div>
       <div className="ms-row">
@@ -267,14 +268,14 @@ export function WindPanel({ s }: { s: Studio }) {
                 set({ legend: { ...key.l, fontSize, width: undefined, height: undefined } }, k)
               }
             />
-            <select
+            <SearchSelect
               aria-label="풍향 범례 기호"
               value={key.l.sample ?? 'fill'}
-              onChange={(e) => set({ legend: { ...key.l, sample: e.target.value as 'line' | 'fill' } })}
+              onValueChange={(next) => set({ legend: { ...key.l, sample: next as 'line' | 'fill' } })}
             >
               <option value="fill">면</option>
               <option value="line">선</option>
-            </select>
+            </SearchSelect>
           </div>
         </>
       )}

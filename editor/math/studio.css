@@ -35,7 +35,7 @@
 .ms-dialog * {
   box-sizing: border-box;
 }
-.ms-dialog button {
+.ms-dialog button:where(:not(.search-select)) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -54,7 +54,7 @@
   font-weight: 500;
   transition: background 80ms ease;
 }
-.ms-dialog button:hover {
+.ms-dialog button:where(:not(.search-select)):hover {
   background: var(--ms-over);
 }
 .ms-dialog button:disabled {
@@ -62,13 +62,12 @@
   opacity: 0.35;
   background: transparent;
 }
-.ms-dialog button:focus-visible,
-.ms-dialog select:focus-visible {
+.ms-dialog button:focus-visible {
   outline: 1.5px solid var(--km-blue);
   outline-offset: -2px;
 }
 .ms-dialog button[aria-pressed='true'],
-.ms-dialog button[aria-expanded='true'] {
+.ms-dialog button[aria-expanded='true']:where(:not(.search-select)) {
   background: #0c4b76;
   color: #e8f5ff;
 }
@@ -601,18 +600,19 @@
   font-size: 11.5px;
   border: 1px solid transparent;
 }
-.km-field:focus-within,
-.ms-search:focus-within {
-  border-color: var(--km-blue);
-}
 .km-field:hover:not(:focus-within) {
   border-color: #ffffff19;
 }
-.km-field span {
+.km-field:focus-within,
+.km-field:has(> .search-select[aria-expanded='true']),
+.ms-search:focus-within {
+  border-color: var(--km-blue);
+}
+.km-field > span {
   flex-shrink: 0;
 }
 .km-field input,
-.km-field select,
+.km-field .search-select,
 .ms-search input {
   flex: 1;
   width: 0;
@@ -637,8 +637,10 @@
 .km-field input:disabled {
   color: #a4a4a4;
 }
-.km-field option {
-  background: var(--panel);
+.km-field button.search-select {
+  min-height: 0;
+  border-radius: 3px;
+  outline: none;
 }
 .ms-dialog .km-toggle {
   justify-content: space-between;

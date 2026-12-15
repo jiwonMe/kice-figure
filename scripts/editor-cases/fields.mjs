@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {selectChoice} from "./select.mjs";
 
 export default {
   async examPaper({page, drag, h, insert, wait, get, shot, click}) {
@@ -341,7 +342,7 @@ export default {
     await wait();
     assert.equal((await last()).points.length, 4);
     await open("전기장과 자기장", "2027-CSAT-physics2-Q14-F01");
-    await page.locator('select[aria-label="선택"]').first().selectOption("wire:D");
+    await selectChoice(page.locator('[data-select-trigger][aria-label="선택"]').first(), "wire:D");
     await wait();
     await shot("field-ellipse");
     const beforeTilt = await last();

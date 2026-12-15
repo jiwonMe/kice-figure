@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useLayoutEffect, useRef } from 'react'
 import {
   ArrowLeftRight,
@@ -62,11 +63,11 @@ function LineFields({
         </div>
       )}
       <div className="ms-row">
-        <select
+        <SearchSelect
           aria-label={title + ' 모양'}
           value={r.mode ?? (m.type === 'worldMap' ? 'greatCircle' : 'straight')}
-          onChange={(e) => {
-            const mode = e.target.value as MapRoute['mode']
+          onValueChange={(next) => {
+            const mode = next as MapRoute['mode']
             patch({
               mode,
               bend:
@@ -79,17 +80,17 @@ function LineFields({
           <option value="greatCircle">대권 경로</option>
           <option value="straight">{edit?.via?.length ? '꺾은선' : '직선'}</option>
           <option value="curve">곡선</option>
-        </select>
-        <select
+        </SearchSelect>
+        <SearchSelect
           aria-label={title + ' 화살표'}
           value={r.arrow ?? ''}
-          onChange={(e) => patch({ arrow: (e.target.value as MapRoute['arrow']) || undefined })}
+          onValueChange={(next) => patch({ arrow: (next as MapRoute['arrow']) || undefined })}
         >
           <option value="">화살표 없음</option>
           <option value="end">→ 도착</option>
           <option value="start">← 출발</option>
           <option value="both">↔ 양쪽</option>
-        </select>
+        </SearchSelect>
       </div>
       <div className="ms-row">
         <Measure name="굵기" value={w} onChange={(strokeWidth, k) => patch({ strokeWidth }, k)} />
@@ -248,13 +249,13 @@ export function RoutePanel({ s }: { s: Studio }) {
       </h3>
       <div className="ms-route">
         {(m.routes?.length ?? 0) > 1 && (
-          <select aria-label="편집할 노선" value={index} onChange={(e) => road.focus(Number(e.target.value))}>
+          <SearchSelect aria-label="편집할 노선" value={index} onValueChange={(next) => road.focus(Number(next))}>
             {m.routes!.map((r, i) => (
               <option key={i} value={i}>
                 노선 {i + 1} · {endName(m, r.from)} → {endName(m, r.to)}
               </option>
             ))}
-          </select>
+          </SearchSelect>
         )}
         <LineFields m={m} title={'경로 ' + (index + 1)} r={r} edit={r} patch={road.patch} full />
         <button className="ms-field" onClick={road.reverse}>
@@ -266,11 +267,11 @@ export function RoutePanel({ s }: { s: Studio }) {
         <button title="이전 점" disabled={i === 0} onClick={() => nav(i > 0 ? i - 1 : sites.length - 1)}>
           <ChevronLeft />
         </button>
-        <select
+        <SearchSelect
           aria-label="편집할 지점"
           value={i}
-          onChange={(e) => {
-            const n = Number(e.target.value)
+          onValueChange={(next) => {
+            const n = Number(next)
             if (n >= 0) nav(n)
             else road.focus(index)
           }}
@@ -281,7 +282,7 @@ export function RoutePanel({ s }: { s: Studio }) {
               {j === 0 ? '출발점' : j === sites.length - 1 ? '도착점' : '경유점 ' + j}
             </option>
           ))}
-        </select>
+        </SearchSelect>
         <button title="다음 점" disabled={i === sites.length - 1} onClick={() => nav(i + 1)}>
           <ChevronRight />
         </button>

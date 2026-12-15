@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowUpRight,
@@ -274,17 +275,17 @@ export function ConnectionDialog({
           {active && (
             <label>
               모델
-              <select
+              <SearchSelect
                 aria-label="ChatGPT 모델"
                 value={form.planModel}
-                onChange={(e) => setForm({ planModel: e.target.value })}
+                onValueChange={(next) => setForm({ planModel: next })}
               >
                 {choices.map((m) => (
                   <option key={m.id} value={m.id}>
                     {m.label}
                   </option>
                 ))}
-              </select>
+              </SearchSelect>
             </label>
           )}
           {!offline &&
@@ -436,14 +437,14 @@ export function ConnectionDialog({
               <div className="ai-config-row">
                 <label>
                   API 방식
-                  <select
+                  <SearchSelect
                     aria-label="API 방식"
                     value={form.wire}
-                    onChange={(e) => setForm({ wire: e.target.value as Connection['wire'] })}
+                    onValueChange={(next) => setForm({ wire: next as Connection['wire'] })}
                   >
                     <option value="chat">Chat Completions</option>
                     <option value="responses">Responses</option>
-                  </select>
+                  </SearchSelect>
                 </label>
                 <label className="ai-check">
                   <input
@@ -471,17 +472,22 @@ export function ConnectionDialog({
                 </span>
               </label>
               {choices.length > 0 && (
-                <select
+                <SearchSelect
                   aria-label="사용 가능한 모델"
                   value={form.model}
-                  onChange={(e) => setForm({ model: e.target.value })}
+                  onValueChange={(next) => setForm({ model: next })}
                 >
+                  {!choices.some((m) => m.id === form.model) && (
+                    <option disabled value={form.model}>
+                      {form.model ? '직접 입력한 모델' : '모델 선택'}
+                    </option>
+                  )}
                   {choices.map((m) => (
                     <option key={m.id} value={m.id}>
                       {m.label}
                     </option>
                   ))}
-                </select>
+                </SearchSelect>
               )}
               <datalist id="ai-api-models">
                 {choices.map((m) => (
@@ -508,16 +514,16 @@ export function ConnectionDialog({
           {!active?.welcome && (
             <label>
               응답 형식
-              <select
+              <SearchSelect
                 aria-label="응답 형식"
                 value={form.output}
-                onChange={(e) => setForm({ output: e.target.value as Connection['output'] })}
+                onValueChange={(next) => setForm({ output: next as Connection['output'] })}
               >
                 <option value="auto">자동 · OpenAI 모델에 맞춤</option>
                 <option value="structured">구조화 출력 + JSON</option>
                 <option value="json">JSON 객체</option>
                 <option value="text">프롬프트만 사용</option>
-              </select>
+              </SearchSelect>
               <span className="ai-note">
                 {form.output === 'auto'
                   ? '지원하는 OpenAI 모델은 JSON 형식을 지정하고, 호환 서버는 기본적으로 프롬프트만 사용합니다.'
@@ -533,46 +539,46 @@ export function ConnectionDialog({
             <div className="ai-config-row ai-defaults">
               <label>
                 자동 이미지 검토
-                <select
+                <SearchSelect
                   aria-label="자동 이미지 검토"
                   value={form.reviews}
-                  onChange={(e) => setForm({ reviews: +e.target.value })}
+                  onValueChange={(next) => setForm({ reviews: +next })}
                 >
                   {[0, 1, 2, 3, 4].map((i) => (
                     <option key={i} value={i}>
                       {i ? '최대 ' + i + '회' : '생성만'}
                     </option>
                   ))}
-                </select>
+                </SearchSelect>
               </label>
               <label>
                 자동 참고 기출
-                <select
+                <SearchSelect
                   aria-label="자동 참고 기출"
                   value={form.examples}
-                  onChange={(e) => setForm({ examples: +e.target.value })}
+                  onValueChange={(next) => setForm({ examples: +next })}
                 >
                   {[0, 1, 2, 3].map((i) => (
                     <option key={i} value={i}>
                       {i ? '최대 ' + i + '장' : '사용 안 함'}
                     </option>
                   ))}
-                </select>
+                </SearchSelect>
               </label>
             </div>
           )}
           {form.examples > 0 && (
             <label>
               이미지에서 기출 검색어 추출
-              <select
+              <SearchSelect
                 aria-label="이미지 검색 시점"
                 value={form.lookup}
-                onChange={(e) => setForm({ lookup: e.target.value as Connection['lookup'] })}
+                onValueChange={(next) => setForm({ lookup: next as Connection['lookup'] })}
               >
                 <option value="attach">첨부 즉시 · 모델 추가 요청</option>
                 <option value="submit">생성 요청 시 · 모델 추가 요청</option>
                 <option value="off">사용 안 함 · 로컬 유사도 검색만</option>
-              </select>
+              </SearchSelect>
             </label>
           )}
           {form.examples > 0 && form.lookup !== 'off' && (

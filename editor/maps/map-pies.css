@@ -9,10 +9,10 @@
 .ms-pie-panel .ms-pie-series {
   display: grid;
   align-items: center;
-  grid-template-columns: 21px 26px minmax(34px, 1fr) minmax(72px, 0.96fr) 20px;
+  grid-template-columns: 21px 43px minmax(34px, 1fr) minmax(72px, 0.96fr) 20px;
   gap: 4px;
 }
-.ms-pie-panel .ms-pie-series :is(input, select, button, .ms-measure, .ms-color) {
+.ms-pie-panel .ms-pie-series :is(input, button, .ms-measure, .ms-color) {
   min-width: 0;
   width: 100%;
 }
@@ -20,13 +20,18 @@
   height: 21px;
   border-radius: 5px;
 }
-.ms-pie-panel .ms-pie-series select {
-  appearance: none;
-  padding: 0;
+.ms-pie-panel .ms-pie-series .search-select {
+  height: 24px;
+  gap: 2px;
+  padding: 0 2px;
   text-align: center;
-  font-size: 15px;
+  font-size: 13px;
 }
-.ms-pie-panel .ms-pie-series button {
+.ms-pie-panel .ms-pie-series [data-select-chevron] {
+  width: 11px;
+  height: 11px;
+}
+.ms-pie-panel .ms-pie-series button:where(:not(.search-select)) {
   height: 24px;
   padding: 0 2px;
   color: #b5b5b5;

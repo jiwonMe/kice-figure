@@ -88,7 +88,9 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn, focus
       if (
         e.defaultPrevented ||
         e.isComposing ||
-        (e.target as Element).closest('textarea,input,select,[contenteditable=true],[role=dialog],[role=menu]')
+        (e.target as Element).closest(
+          'textarea,input,select,[role=combobox],[contenteditable=true],[role=dialog],[role=menu]',
+        )
       )
         return
       if (e.key === 'Escape') finish()

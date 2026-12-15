@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { CoordinateGridControls } from './CoordinateGridControls'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { composeKorea, recomposeKorea } from '../../src/maps/map-compose'
@@ -57,15 +58,15 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
         <section className="ms-peninsula">
           <div className="ms-row">
             <span>군사분계선</span>
-            <select
+            <SearchSelect
               aria-label="군사분계선"
               value={north.border ?? 'none'}
-              onChange={(e) => configure({ border: e.target.value as typeof north.border })}
+              onValueChange={(next) => configure({ border: next as typeof north.border })}
             >
               <option value="none">숨김</option>
               <option value="dashed">점선</option>
               <option value="solid">실선</option>
-            </select>
+            </SearchSelect>
           </div>
           {north.border && north.border !== 'none' && (
             <Measure
@@ -78,15 +79,15 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
           )}
           <div className="ms-row">
             <span>주변국 해안선</span>
-            <select
+            <SearchSelect
               aria-label="주변국 해안선"
               value={north.neighbors ?? 'none'}
-              onChange={(e) => configure({ neighbors: e.target.value as typeof north.neighbors })}
+              onValueChange={(next) => configure({ neighbors: next as typeof north.neighbors })}
             >
               <option value="none">숨김</option>
               <option value="adjacent">접경 지역만</option>
               <option value="all">전체</option>
-            </select>
+            </SearchSelect>
           </div>
           <div className="ms-row">
             <Swatch

@@ -115,7 +115,8 @@ export function useWireTool({
   useEffect(() => {
     if (!drawing && !menu) return
     const key = (e: KeyboardEvent) => {
-      if (menu || (e.target as Element).closest('input,textarea,select,[role=dialog],[role=menu]')) return
+      if (menu || (e.target as Element).closest('input,textarea,select,[role=combobox],[role=dialog],[role=menu]'))
+        return
       if ((e.key === 'Escape' || e.key === 'Enter') && anchor) {
         e.preventDefault()
         cancel()

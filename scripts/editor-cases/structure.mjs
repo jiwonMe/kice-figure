@@ -347,7 +347,7 @@ export default {
     await page.getByText("이동 방향 화살표", {exact: true}).locator("..").getByText("On", {exact: true}).click();
     await wait();
     await shot("fault-curve");
-    const chosen = () => page.locator('select[aria-label="편집 대상"]').inputValue();
+    const chosen = () => page.locator('[data-select-trigger][aria-label="편집 대상"]').getAttribute("data-value");
     await stroke(479, 208);
     assert.equal(await chosen(), "beds:B2");
     await stroke(198, 208);
@@ -1180,14 +1180,14 @@ export default {
     await attr("실행 취소").click();
     await wait();
     assert.equal((await get()).annotations.length, 2);
-    if (!(await page.locator('select[aria-label="주석 선택"]').isVisible())) {
+    if (!(await page.locator('[data-select-trigger][aria-label="주석 선택"]').isVisible())) {
       await click("주석 · 2");
       await wait();
     }
     await pick("주석 선택", "annotation:0");
     await click("도판 편집");
     await wait();
-    assert(await page.locator('select[aria-label="편집할 부분"]').isVisible());
+    assert(await page.locator('[data-select-trigger][aria-label="편집할 부분"]').isVisible());
   },
   async bubble({wait, click, shot, get, insert, drag, h}) {
     await insert("빛의 굴절");

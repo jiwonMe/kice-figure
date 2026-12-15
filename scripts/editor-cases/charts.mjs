@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {selectChoice} from "./select.mjs";
 
 export default {
   async rainfall({page, insert, wait, get, shot, h, drag}) {
@@ -1150,7 +1151,7 @@ export default {
     await page.mouse.up();
     await wait(200);
     await button("점 찍기").click();
-    await page.locator(".plot-ink select").selectOption("letters");
+    await selectChoice(page.locator(".plot-ink [data-select-trigger]"), "letters");
     await button("X축 투영선").click();
     await button("Y축 투영선").click();
     await at(2, 3);
@@ -1181,7 +1182,7 @@ export default {
       [false, false, true],
     );
     await button("축에 좌표 표시").click();
-    await page.locator(".plot-ink select").selectOption("coords");
+    await selectChoice(page.locator(".plot-ink [data-select-trigger]"), "coords");
     await wait(200);
     assert.deepEqual(
       (await knots()).map((p) => p.yGuide.label?.text),

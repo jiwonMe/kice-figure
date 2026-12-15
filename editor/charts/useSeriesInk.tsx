@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useState, useEffect, type PointerEvent, type ReactNode } from 'react'
 import { ClipboardPaste, Check, PenLine, Scaling, Trash2 } from 'lucide-react'
 import { useLayerOrigin } from '../canvas/useLayerOrigin'
@@ -169,13 +170,13 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
       ) : (
         <>
           <div className="plot-ink-row column-hint">
-            <select aria-label="편집 계열" value={j} onChange={(e) => pick(+e.target.value)}>
+            <SearchSelect aria-label="편집 계열" value={j} onValueChange={(next) => pick(+next)}>
               {m.series.map((_, k) => (
                 <option key={k} value={k}>
                   {opts.label(m, k)}
                 </option>
               ))}
-            </select>
+            </SearchSelect>
             <button
               aria-label="값 찍기"
               title="선택한 계열에 값 찍기"

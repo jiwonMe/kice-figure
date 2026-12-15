@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { Check, Plus, Trash2, Pentagon, CornerDownRight, Spline, Layers, Copy } from 'lucide-react'
 import { MapPattern } from '../RegionPattern'
 import { Toggle, Swatch, Measure, LabelField, mapPalette } from '../MapInputs'
@@ -110,12 +111,12 @@ export function ZonePanel({ s }: { s: Studio }) {
         )}
         {single && z && (
           <>
-            <select
+            <SearchSelect
               aria-label="영역 꼭짓점"
               className="ms-input"
               value={i}
-              onChange={(e) => {
-                const j = Number(e.target.value)
+              onValueChange={(next) => {
+                const j = Number(next)
                 zone.focus(index, j < 0 ? [] : [j])
               }}
             >
@@ -125,7 +126,7 @@ export function ZonePanel({ s }: { s: Studio }) {
                   {'꼭짓점 ' + (j + 1) + ' · ' + q.lon.toFixed(2) + '°, ' + q.lat.toFixed(2) + '°'}
                 </option>
               ))}
-            </select>
+            </SearchSelect>
             {vertex && (
               <div className="ms-row">
                 <Measure

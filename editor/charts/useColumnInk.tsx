@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { ChartPaste } from './ChartPaste'
 import { useEffect, useState, type PointerEvent } from 'react'
 import {
@@ -197,7 +198,12 @@ export function useColumnInk({
   useEffect(() => {
     if (!active) return
     const keyboard = (e: KeyboardEvent) => {
-      if (e.isComposing || e.defaultPrevented || (e.target as Element).closest('[role=menu],[role=dialog]')) return
+      if (
+        e.isComposing ||
+        e.defaultPrevented ||
+        (e.target as Element).closest('[role=menu],[role=dialog],[role=combobox],[data-select-popup]')
+      )
+        return
       if (e.key === 'Escape' && table !== undefined) close()
       else if (e.key === 'Enter' && table !== undefined && (e.metaKey || e.ctrlKey)) finish()
       else if (!painting || (e.target as Element).closest('input,select,textarea,[contenteditable=true]')) return
@@ -305,11 +311,11 @@ export function useColumnInk({
           {painting && (
             <div className="column-hint">
               {stacked && m.series.length > 1 && (
-                <select
+                <SearchSelect
                   aria-label="그릴 계열"
                   value={j}
-                  onChange={(e) => {
-                    choose(+e.target.value)
+                  onValueChange={(next) => {
+                    choose(+next)
                     leave()
                   }}
                 >
@@ -318,7 +324,7 @@ export function useColumnInk({
                       {s.label?.text || s.id}
                     </option>
                   ))}
-                </select>
+                </SearchSelect>
               )}
               <small>막대 끝을 클릭하거나 드래그 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절</small>
             </div>

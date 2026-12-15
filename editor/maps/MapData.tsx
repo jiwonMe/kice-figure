@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useState } from 'react'
 import { Table2, Plus, Trash2, ChevronDown, FileSpreadsheet, X } from 'lucide-react'
 import { clearMapClasses, mapBreaks, grayClasses, defaultLegend } from '../../src/maps/map-data'
@@ -78,14 +79,14 @@ export function MapClassesPanel({ s }: { s: Studio }) {
           </div>
         )}
         <div className="ms-row">
-          <select
+          <SearchSelect
             aria-label="구간 계산법"
             value={method}
-            onChange={(e) => methodOf(e.target.value as typeof method)}
+            onValueChange={(next) => methodOf(next as typeof method)}
           >
             <option value="equal">등간격</option>
             <option value="quantile">분위수</option>
-          </select>
+          </SearchSelect>
           <button className="ms-field" disabled={new Set(values).size < 2} onClick={() => rebin(c.colors.length)}>
             구간 재계산
           </button>

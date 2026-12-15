@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { pinCircle } from '../../src/maps/pin-scale'
 import { ReadoutControls } from './ReadoutControls'
 import { CoordinateControls } from './CoordinateControls'
@@ -91,11 +92,11 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
         </div>
       )}
       {scaled ? null : area ? (
-        <select
+        <SearchSelect
           aria-label="영역 표현"
           value={edge}
-          onChange={(e) => {
-            const edge = e.target.value as Area['edge']
+          onValueChange={(next) => {
+            const edge = next as Area['edge']
             update((q) => ({
               area: { ...(q.area ?? defaults), edge },
               ...((edge === 'soft' || edge === 'none') && (!q.area || !q.fill || q.fill === 'transparent')
@@ -112,7 +113,7 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
               {edgeNames[edge]}
             </option>
           ))}
-        </select>
+        </SearchSelect>
       ) : (
         <div className="ms-segments ms-glyphs" role="group" aria-label="지점 모양">
           {mapGlyphs.map((symbol) => (

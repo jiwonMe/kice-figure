@@ -46,8 +46,8 @@
   height: 16px;
   flex: none;
 }
-.ai-config button,
-.ai-panel button {
+.ai-config button:where(:not(.search-select)),
+.ai-panel button:where(:not(.search-select)) {
   font-weight: 500;
   display: inline-flex;
   align-items: center;
@@ -98,7 +98,7 @@
   line-height: 17px;
 }
 .ai-config input:not([type='checkbox']),
-.ai-config select {
+.ai-config .search-select {
   width: 100%;
   min-width: 0;
   height: 33px;
@@ -113,14 +113,20 @@
   outline: none;
   text-overflow: ellipsis;
   color-scheme: dark;
+}
+.ai-config input:not([type='checkbox']) {
   user-select: text;
 }
+.ai-config-scroll > .search-select {
+  flex: none;
+}
 .ai-config input:not([type='checkbox']):hover,
-.ai-config select:hover {
+.ai-config .search-select:hover:where(:enabled) {
   border-color: #ffffff20;
 }
 .ai-config input:not([type='checkbox']):focus,
-.ai-config select:focus {
+.ai-config .search-select:is(:focus-visible, [aria-expanded='true']) {
+  outline: none;
   border-color: #0d99ff;
   box-shadow: 0 0 0 1px #0d99ff;
 }

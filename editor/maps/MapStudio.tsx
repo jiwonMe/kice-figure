@@ -118,7 +118,8 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
     if (
       e.nativeEvent.isComposing ||
       e.defaultPrevented ||
-      (e.target instanceof Element && e.target.closest('input,textarea,select,[role="menu"],[contenteditable]')) ||
+      (e.target instanceof Element &&
+        e.target.closest('input,textarea,select,[role=combobox],[role="menu"],[contenteditable]')) ||
       confirm ||
       s.dialogOpen
     )

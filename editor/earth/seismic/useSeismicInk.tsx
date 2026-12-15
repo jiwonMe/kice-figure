@@ -56,6 +56,7 @@ export function useSeismicInk({ m, id, z, svg, keys, editPart, warn }: Options) 
   useEffect(() => {
     if (!active) return
     function key(e: KeyboardEvent) {
+      if (e.target instanceof Element && e.target.closest('[role=combobox],[data-select-popup]')) return
       if (e.key === 'Escape' || e.key === 'Enter') {
         e.preventDefault()
         e.stopImmediatePropagation()

@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { useIllustrations } from '../illustration/IllustrationProvider'
 import { ImageUp, Triangle, Sigma, MoveUpRight } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -791,11 +792,11 @@ export function ProofStage({ ai, reopen }: { ai: Assistant; reopen: () => void }
         {job.images.length > 0 && (
           <label>
             비교 기준
-            <select
+            <SearchSelect
               aria-label="비교 기준"
               value={original ? compare : -1}
-              onChange={(e) => {
-                choose(+e.target.value)
+              onValueChange={(next) => {
+                choose(+next)
                 if (method === 'after') view('side')
               }}
             >
@@ -805,7 +806,7 @@ export function ProofStage({ ai, reopen }: { ai: Assistant; reopen: () => void }
                   첨부 {i + 1}
                 </option>
               ))}
-            </select>
+            </SearchSelect>
           </label>
         )}
       </div>

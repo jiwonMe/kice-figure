@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
+import {selectChoice} from "./select.mjs";
 
 // Browser coordinate conversion can differ by fractions of a pixel between platforms.
 function compareDownload(actual, expected, path) {
@@ -123,12 +124,7 @@ async function board({page, wait, click, shot, h, drag}, id, width, height) {
     await wait(200);
   };
   const option = async (label, choice) => {
-    await page
-      .locator(".dialkit-select-trigger")
-      .filter({has: page.getByText(label, {exact: true})})
-      .first()
-      .click();
-    await page.locator(".dialkit-select-option").filter({hasText: choice}).first().click();
+    await selectChoice(page.getByRole("combobox", {name: label, exact: true}).first(), {label: choice});
     await wait(135);
   };
   const label = async (name, text, x, y, fs) => {
@@ -768,7 +764,7 @@ export default {
     await label("시작값 표기", "{value}", 0, 27.3, 28.8);
     await label("축 제목", "구성 원소의\n전기 음성도 차", -77.5, 50.86, 24.72);
     await button("점 놓기").click();
-    await page.locator(".ruler-ink").getByLabel("점 이름").selectOption("korean");
+    await selectChoice(page.locator(".ruler-ink").getByLabel("점 이름"), "korean");
     for (const x of [146.18, 304.45, 462.73]) {
       await clickAt(x, 42.62);
       await wait(170);
@@ -793,7 +789,14 @@ export default {
     await numbers("선 굵기", 1.08);
     await stroke(145.14, 27.5, 527.9, 284.18);
     await button("점 찍기").click();
-    await page.locator(".plot-ink select").selectOption("letters");
+    const names = page.locator(".plot-ink [data-select-trigger]");
+    const query = page.locator("[data-select-popup]").getByRole("searchbox");
+    await names.click();
+    await query.press("Escape");
+    await names.click();
+    await query.fill("letters");
+    await query.press("Enter");
+    assert.equal(await names.getAttribute("data-value"), "letters");
     await button("X축 투영선").click();
     await button("Y축 투영선").click();
     for (const p of [

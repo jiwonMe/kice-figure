@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {selectChoice} from "./select.mjs";
 const target = "https://vision.test/v1";
 const connected = (page, name) => page.getByRole("button", {name, exact: true});
 const button = (page, name) => connected(page, name).click();
@@ -14,11 +15,11 @@ async function configure(page, {reviews = 2, examples = 3, wire = "chat", lookup
   await field(page, "Base URL").fill(target + "/");
   await field(page, "API 키").fill("test-only-fixture");
   await field(page, "모델 이름").fill("vision-1");
-  await field(page, "API 방식").selectOption(wire);
-  await field(page, "응답 형식").selectOption(output);
-  await field(page, "자동 이미지 검토").selectOption("" + reviews);
-  await field(page, "자동 참고 기출").selectOption("" + examples);
-  if (examples) await field(page, "이미지 검색 시점").selectOption(lookup);
+  await selectChoice(field(page, "API 방식"), wire);
+  await selectChoice(field(page, "응답 형식"), output);
+  await selectChoice(field(page, "자동 이미지 검토"), "" + reviews);
+  await selectChoice(field(page, "자동 참고 기출"), "" + examples);
+  if (examples) await selectChoice(field(page, "이미지 검색 시점"), lookup);
   await button(page, "연결 설정 저장");
   await page.locator(".ai-config").waitFor({state: "hidden"});
 }
@@ -732,7 +733,7 @@ export default {
     await field(page, "Base URL").fill(target);
     await field(page, "API 키").fill("test-only-fixture");
     await field(page, "모델 이름").fill("vision-1");
-    await field(page, "응답 형식").selectOption("structured");
+    await selectChoice(field(page, "응답 형식"), "structured");
     await button(page, "연결 설정 저장");
     await page.locator(".ai-config").waitFor({state: "hidden"});
     await field(modal, "AI 주석 요청").fill("A에 지시선 한 개, 점선과 점을 표시");
@@ -1055,7 +1056,7 @@ export default {
     assert.equal(log.length, 3);
     assert.equal(log[2].images.length, 1);
     await button(page, "AI 연결 설정");
-    await field(page, "이미지 검색 시점").selectOption("off");
+    await selectChoice(field(page, "이미지 검색 시점"), "off");
     await button(page, "연결 설정 저장");
     await page.locator(".ai-config").waitFor({state: "hidden"});
     await button(page, "첨부 이미지 1 삭제");
@@ -1240,9 +1241,9 @@ export default {
     assert.deepEqual(log[1].images.slice(1), log[0].images.slice(1));
     assert.notEqual(log[1].images[0], log[0].images[0]);
     await button(page, "나란히");
-    assert.equal(await field(page, "비교 기준").inputValue(), "0");
+    assert.equal(await field(page, "비교 기준").getAttribute("data-value"), "0");
     assert.equal(await page.locator(".ai-proof img").first().getAttribute("src"), source);
-    await field(page, "비교 기준").selectOption("1");
+    await selectChoice(field(page, "비교 기준"), "1");
     assert.equal(await page.locator(".ai-proof img").first().getAttribute("src"), log[1].images[2]);
     await shot("ai-attached-after");
     await button(page, "첨부 이미지 1 삭제");
@@ -1408,11 +1409,11 @@ export default {
     assert.equal(log[0].key, "Bearer test-only-fixture");
     await button(page, "AI 연결 설정");
     assert.equal(log[0].payload.response_format.type, "json_object");
-    assert.equal(await field(page, "응답 형식").inputValue(), "json");
+    assert.equal(await field(page, "응답 형식").getAttribute("data-value"), "json");
     assert.equal(await field(page, "API 키").inputValue(), "");
     assert.equal(await field(page, "Base URL").inputValue(), target);
     await button(page, "목록 불러오기");
-    await field(page, "사용 가능한 모델").selectOption("vision-2");
+    await selectChoice(field(page, "사용 가능한 모델"), "vision-2");
     await field(page, "Base URL").fill("http://vision.test/api");
     await button(page, "연결 설정 저장");
     await page.locator(".ai-config .ai-problem").waitFor();
@@ -1550,9 +1551,9 @@ export default {
     assert.ok(popup);
     assert.equal(await connected(page, "연결 설정 저장").isEnabled(), false);
     await button(page, "확인");
-    await field(page, "ChatGPT 모델").selectOption("test-2");
-    await field(page, "자동 이미지 검토").selectOption("0");
-    await field(page, "자동 참고 기출").selectOption("0");
+    await selectChoice(field(page, "ChatGPT 모델"), "test-2");
+    await selectChoice(field(page, "자동 이미지 검토"), "0");
+    await selectChoice(field(page, "자동 참고 기출"), "0");
     await shot("ai-connected");
     await button(page, "연결 설정 저장");
     await page.locator(".ai-usage").waitFor();

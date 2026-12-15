@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {selectChoice} from "./select.mjs";
 
 async function setup(a, kind = "emptyField") {
   const {page, wait, insert, fresh, last} = a;
@@ -189,7 +190,7 @@ export default {
     assert(n.lines.some((q) => q.hachures));
     assert.deepEqual(n.stations, m.stations);
     await btn("관측값으로 등치선 만들기").click();
-    await modal.getByLabel("기존 선 처리").selectOption("replace");
+    await selectChoice(modal.getByLabel("기존 선 처리"), "replace");
     await modal.getByRole("button", {name: "산지", exact: true}).click();
     await modal.locator(".ob-render svg").waitFor();
     await wait(260);
@@ -386,7 +387,7 @@ export default {
     await btn("관측값으로 등치선 만들기").click();
     const panel = page.locator(".ob-dialog");
     const load = panel.getByLabel("실제 지형 불러오기");
-    await load.selectOption({label: "양구 · 해안분지"});
+    await selectChoice(load, {label: "양구 · 해안분지"});
     const virtual = panel.locator(".sheet-window");
     await virtual.locator('table[aria-rowcount="147"]').waitFor();
     assert((await virtual.locator("[data-cell]").count()) < 500);
@@ -450,7 +451,7 @@ export default {
     assert(Math.abs(field.width + 2 * field.x - (m.width + 2 * m.x)) < 0.02);
     assert(Math.abs(field.height + 2 * field.y - (m.height + 2 * m.y)) < 0.02);
     await btn("관측값으로 등치선 만들기").click();
-    await load.selectOption({label: "제주 · 산굼부리"});
+    await selectChoice(load, {label: "제주 · 산굼부리"});
     await panel.getByText(/적용하면 이 지도의/).waitFor();
     await panel.getByRole("button", {name: "되돌리기"}).click();
     await virtual.locator('table[aria-rowcount="147"]').waitFor();

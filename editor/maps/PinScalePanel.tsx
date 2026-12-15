@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { CircleDot, ChevronDown, Plus, Minus } from 'lucide-react'
 import { useState } from 'react'
 import type { Studio } from './useMapStudio'
@@ -176,10 +177,10 @@ function Observation({
         />
       </div>
       {scale.mode === 'bands' && (
-        <select
+        <SearchSelect
           aria-label="지점 구간"
           value={manual ? point.band : 0}
-          onChange={(e) => patch({ value: undefined, band: +e.target.value || undefined })}
+          onValueChange={(next) => patch({ value: undefined, band: +next || undefined })}
         >
           <option value="0">
             {shared
@@ -193,7 +194,7 @@ function Observation({
               {i + 1}구간 · {b.label ?? bandCaption(scale.bands, i)}
             </option>
           ))}
-        </select>
+        </SearchSelect>
       )}
       <small>
         {!same
@@ -249,13 +250,13 @@ export function PinScalePanel({ s }: { s: Studio }) {
         <CircleDot />
         지점 원 크기
       </h3>
-      <select aria-label="지점 원 크기" value={scale?.mode ?? ''} onChange={(e) => mode(e.target.value)}>
+      <SearchSelect aria-label="지점 원 크기" value={scale?.mode ?? ''} onValueChange={mode}>
         <option value="">기본 기호</option>
         <option value="bands">구간별 원 · 크기와 명암</option>
         <option value="area" disabled={!!order}>
           비례원 · 넓이로 비교
         </option>
-      </select>
+      </SearchSelect>
       {error && <small role="alert">{error}</small>}
       {scale && (
         <>

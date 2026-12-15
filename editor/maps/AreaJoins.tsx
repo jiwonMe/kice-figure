@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { ChevronDown, Unlink } from 'lucide-react'
 import { atlasAreas, borderingAreas, type AtlasArea, type WorldMapMark } from '../../src/maps/world-map'
 import type { Studio } from './useMapStudio'
@@ -40,13 +41,13 @@ export function AreaJoins({ s, m }: { s: Studio; m: WorldMapMark }) {
       <small>이 지도에서만 같은 음영을 쓰고 맞닿은 경계선을 지웁니다. 자료의 기준에 맞춰 선택하세요.</small>
       {id && available.length > 0 ? (
         <div className="ms-row">
-          <select aria-label="같이 칠할 별도 구역" value="" onChange={(e) => add(e.target.value as AtlasArea)}>
+          <SearchSelect aria-label="같이 칠할 별도 구역" value="" onValueChange={(next) => add(next as AtlasArea)}>
             <option value="" disabled>
               {s.title(id)}와 함께 칠할 구역…
             </option>
             {!!related.length && <optgroup label="경계를 맞댄 구역">{related.map(option)}</optgroup>}
             {!!others.length && <optgroup label="그 밖의 구역">{others.map(option)}</optgroup>}
-          </select>
+          </SearchSelect>
         </div>
       ) : (
         !id && <small>구역을 더하려면 국가 한 곳을 선택하세요.</small>

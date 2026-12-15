@@ -1147,7 +1147,7 @@ main:has(.ai-proof) .canvas-space {
   align-items: center;
   gap: 5px;
 }
-.ai-compare-bar select {
+.ai-compare-bar .search-select {
   background: #313137;
   color: white;
   color-scheme: dark;

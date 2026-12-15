@@ -1,4 +1,5 @@
-import { Toggle as ToggleField, SelectControl as Options } from 'dialkit'
+import { SearchSelect } from '@/components/ui/search-select'
+import { Toggle as ToggleField } from 'dialkit'
 import { useProperty } from './property-store'
 import type { ComponentProps } from 'react'
 
@@ -6,13 +7,55 @@ export function Toggle(props: ComponentProps<typeof ToggleField>) {
   useProperty({ kind: 'flag', name: props.label, value: props.checked, change: props.onChange })
   return <ToggleField {...props} />
 }
-export function SelectControl(props: ComponentProps<typeof Options>) {
-  useProperty({
-    kind: 'choice',
-    name: props.label,
-    value: props.value,
-    change: props.onChange,
-    choices: props.options.map((q) => typeof q === 'string' ? [q, q] : [q.value, q.label]),
-  })
-  return <Options {...props} />
+export function SelectControl({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string
+  value: string
+  options: (string | { label: string; value: string })[]
+  onChange: (v: string) => void
+}) {
+  const choices = options.map<[string, string]>((q) =>
+    typeof q === 'string' ? [q, q.replace(/\b\w/g, (c) => c.toUpperCase())] : [q.value, q.label],
+  )
+  return (
+    <Pick
+      label={label}
+      value={value}
+      options={choices}
+      change={(v) => {
+        if (v !== value) onChange(v)
+      }}
+    />
+  )
+}
+
+export function Pick({
+  label,
+  value,
+  options,
+  change,
+}: {
+  label: string
+  value: string
+  options: [string, string][]
+  change: (value: string) => void
+}) {
+  useProperty({ kind: 'choice', name: label, value, choices: options, change })
+  return (
+    <label className="science-select">
+      <span>{label}</span>
+      {/* A displayed default part can still need explicit selection to show its handles. */}
+      <SearchSelect aria-label={label} value={value} onValueChange={change} allowReselect>
+        {options.map(([v, l]) => (
+          <option key={v} value={v}>
+            {l}
+          </option>
+        ))}
+      </SearchSelect>
+    </label>
+  )
 }

@@ -1,3 +1,4 @@
+import { SearchSelect } from '@/components/ui/search-select'
 import { fitStudy, arrangeCaptions } from '../../../src/earth/seismic/fit'
 import { Scan, Tags, CircleDot, Plus, LocateFixed, RotateCcw, Unlink2, RotateCw } from 'lucide-react'
 import { controls, type ScienceProps } from '../../properties/ScienceFields'
@@ -154,14 +155,14 @@ function Construction(props: ScienceProps<MapMark>) {
         {c.stations.map((value, i) => (
           <label key={i} className="science-select">
             <span>{i + 1}번 관측소</span>
-            <select
+            <SearchSelect
               aria-label={i + 1 + '번 관측소'}
               value={value}
-              onChange={(e) => {
+              onValueChange={(picked) => {
                 const ids = c.stations.slice(),
-                  slot = ids.indexOf(e.target.value)
+                  slot = ids.indexOf(picked)
                 if (slot !== -1) ids[slot] = value
-                ids[i] = e.target.value
+                ids[i] = picked
                 const next = setStudy(m, ids)
                 fields.change({ ...next, construction: { ...c, stations: ids } })
               }}
@@ -172,7 +173,7 @@ function Construction(props: ScienceProps<MapMark>) {
                   {s.label?.text && s.label.text !== s.id ? ' · ' + s.label.text : ''}
                 </option>
               ))}
-            </select>
+            </SearchSelect>
           </label>
         ))}
         {toggle(['construction', 'baseline'], '관측소 연결선')}

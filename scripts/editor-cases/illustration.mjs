@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import {readChoices, selectChoice} from "./select.mjs";
 const studio = (p) => p.locator(".art-studio");
 const button = (p, name) => studio(p).getByRole("button", {name, exact: true}).first();
 const enter = async (page) => {
@@ -68,7 +69,7 @@ export default {
     await dialog.getByText("선택한 모델을 목록에서 확인했습니다.").waitFor();
     await button(page, "Nano Banana").click();
     assert.equal(await field("이미지 모델 ID").inputValue(), banana);
-    assert.match(await field("이미지 요청 방식").locator("option:checked").innerText(), /Chat Completions/);
+    assert.match((await readChoices(field("이미지 요청 방식"))).find((o) => o.selected).label, /Chat Completions/);
     await button(page, "GPT Image").click();
     assert.equal(await field("이미지 모델 ID").inputValue(), gpt);
     assert.equal(await field("이미지 Base URL").inputValue(), base + "/");
@@ -78,7 +79,7 @@ export default {
     await button(page, "이미지 연결 저장").click();
     const picker = field("생성 모델");
     await picker.waitFor();
-    assert.deepEqual(await picker.locator("option").evaluateAll((opts) => opts.map((o) => o.value)), [banana, gpt]);
+    assert.deepEqual((await readChoices(picker)).map((o) => o.value), [banana, gpt]);
     const prompt = field("그림 설명");
     await prompt.fill("역학 수레 한 대");
     await shot("art-gateway-picker");
@@ -86,12 +87,12 @@ export default {
     await dialog.locator(".ink-board").waitFor();
     assert.deepEqual(calls, ["/chat/completions"]);
     await button(page, "이미지 생성").click();
-    await picker.selectOption(gpt);
+    await selectChoice(picker, gpt);
     await page.waitForFunction((gpt) => document.querySelector(".art-server b")?.textContent === gpt, gpt);
     await page.reload();
     await enter(page);
     await picker.waitFor();
-    assert.equal(await picker.inputValue(), gpt);
+    assert.equal(await picker.getAttribute("data-value"), gpt);
     await prompt.fill("수레 한 대를 정측면에서");
     await prompt.press("Control+Enter");
     await dialog.locator(".ink-board").waitFor();
@@ -138,7 +139,7 @@ export default {
     await page.locator(".ai-config").waitFor({state: "hidden"});
     await page.getByRole("button", {name: "평가원 삽화 생성·주석"}).click();
     await field("생성 모델").waitFor();
-    assert.equal(await field("생성 모델").inputValue(), id);
+    assert.equal(await field("생성 모델").getAttribute("data-value"), id);
     assert.ok(models >= 1);
     await field("그림 설명").fill("올챙이");
     await button(page, "삽화 생성").click();

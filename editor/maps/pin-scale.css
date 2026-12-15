@@ -40,7 +40,7 @@
 .ms-pin-scale .ms-measure > span {
   white-space: nowrap;
 }
-.ms-pin-scale select {
+.ms-pin-scale .search-select {
   width: 100%;
   min-width: 0;
 }

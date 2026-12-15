@@ -48,7 +48,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 button,
-select,
 [role='menuitem'] {
   cursor: pointer;
 }
@@ -56,8 +55,7 @@ button:disabled {
   opacity: 0.32;
   cursor: default;
 }
-button:focus-visible,
-select:focus-visible {
+button:focus-visible {
   outline: 1px solid var(--blue);
 }
 button svg,
@@ -355,14 +353,7 @@ aside {
   --dial-text-primary: white;
   --dial-glass-bg: var(--panel);
 }
-.right
-  :is(
-    .dialkit-slider-label,
-    .dialkit-color-label,
-    .dialkit-select-label,
-    .dialkit-select-value,
-    .dialkit-text-label
-  ) {
+.right :is(.dialkit-slider-label, .dialkit-color-label, .science-select, .dialkit-text-label) {
   font: 450 12px var(--font);
 }
 .right :is(.dialkit-color-value, .dialkit-slider-value, .dialkit-slider-input) {
@@ -660,17 +651,17 @@ aside {
   width: 100%;
   position: relative;
 }
-.filters svg {
+.filters .search > svg {
   position: absolute;
   top: 10px;
   left: 12px;
   color: var(--sub);
 }
-.filters input {
+.filters .search input {
   padding-left: 37px;
   font-size: 13px;
 }
-.filters select {
+.filters .search-select {
   flex: 1;
   padding: 6px;
   border-radius: 5px;
@@ -773,7 +764,7 @@ aside {
   .library h2 {
     font-size: 14px;
   }
-  .filters select {
+  .filters .search-select {
     max-width: 140px;
   }
   .library header {
