@@ -1,5 +1,5 @@
 import {defineTool, clean} from "../model.js";
-import {choice, ensure, numberField, optional} from "../fields.js";
+import {choice, ensure, numberField, optional, flag} from "../fields.js";
 import {label, plot} from "../plot.js";
 import type {SampleTrace, SignalKnot} from "../../charts/signal-types.js";
 
@@ -21,9 +21,10 @@ export const market = defineTool({
     d: numberField("공급 기울기 d", 1, 0.01, 10000),
     shift: choice("이동 곡선", {none: "없음", demand: "수요", supply: "공급"}, "none"),
     delta: optional(numberField("수직 이동량", 0, -10000, 10000)),
+    shared: flag("초기 시장이 같으면 축 맞춤", true),
     projection: choice("초기 균형 눈금", {symbol: "기호", number: "수치", none: "없음"}, "symbol"),
   },
-  draw({a, b, c, d, shift, delta, projection}) {
+  draw({a, b, c, d, shift, delta, projection, shared}, peers) {
     ensure(shift === "none" ? delta === 0 : delta !== 0, "이동하는 곡선과 0이 아닌 수직 이동량을 함께 지정하세요.");
     const f = a + (shift === "demand" ? delta : 0),
       g = c + (shift === "supply" ? delta : 0);
@@ -32,8 +33,14 @@ export const market = defineTool({
       x1 = (f - g) / (b + d),
       y1 = f - b * x1;
     ensure(Math.min(x, x1, y, y1) > 0, "두 곡선이 만나는 곳의 가격과 수량이 모두 양수여야 합니다.");
-    const X = Math.max(x, x1) * 1.76,
-      Y = Math.max(y, y1) * 1.86;
+    const related = shared ? peers.filter((p) => p.shared && p.a === a && p.b === b && p.c === c && p.d === d) : [];
+    const bounds = related.map((p) => {
+      const z = a + (p.shift === "demand" ? p.delta : 0);
+      const q = (z - c - (p.shift === "supply" ? p.delta : 0)) / (b + d);
+      return {q, price: z - b * q};
+    });
+    const X = Math.max(x, x1, ...bounds.map((p) => p.q)) * 1.76,
+      Y = Math.max(y, y1, ...bounds.map((p) => p.price)) * 1.86;
     const series: SampleTrace[] = [];
     function curve(demand: boolean, current: boolean, intercept: number) {
       const slope = demand ? -b : d;
@@ -81,7 +88,11 @@ export const market = defineTool({
     );
     return {
       ...panel,
-      checks: ["가격·수량 모두 양수", projection === "number" ? "초기 균형값 표시" : "균형 수치 비공개"],
+      checks: [
+        "가격·수량 모두 양수",
+        projection === "number" ? "초기 균형값 표시" : "균형 수치 비공개",
+        ...(related.length > 1 ? ["같은 시장의 축척 통일"] : []),
+      ],
     };
   },
 });

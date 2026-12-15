@@ -2,7 +2,7 @@ import type {FigureMark, FigureSpec} from "../types.js";
 import {assertFigureSchema} from "../validate.js";
 import {authorTool} from "./catalog.js";
 import {ensure, integer, keys, shortText} from "./fields.js";
-import {clean, textLabel, type Plan, type Call} from "./model.js";
+import {clean, textLabel, type Tool, type Panel, type Plan, type Call} from "./model.js";
 
 export type RecordOfWork = {plan: Plan; checks: string[]; warnings: string[]; names: string[]};
 export const maxPanels = 6;
@@ -13,10 +13,10 @@ function checked<T>(i: number, run: () => T) {
     throw Error(i + 1 + "번째 그림 · " + (e instanceof Error ? e.message : "입력값을 확인하세요."));
   }
 }
-function prepare(value: unknown, i: number) {
+function prepare(value: unknown, i: number, local?: ReadonlyMap<string, Tool>) {
   return checked(i, () => {
     keys(value, ["tool", "args", "caption"], "그림");
-    const t = typeof value.tool === "string" && authorTool(value.tool);
+    const t = typeof value.tool === "string" && (authorTool(value.tool) ?? local?.get(value.tool));
     ensure(t, "목록에서 창작 도구를 선택하세요.");
     const {args, paint} = t.prepare(value.args ?? {});
     const caption = value.caption === undefined ? "" : shortText("그림 기호", "", 18).read(value.caption);
@@ -35,7 +35,7 @@ function prepare(value: unknown, i: number) {
     };
   });
 }
-function place(m: FigureMark, x: number, y: number): FigureMark {
+export function place(m: FigureMark, x: number, y: number): FigureMark {
   // Each constructor yields fresh marks. Changing just the root translation
   // keeps data points, curve tangents, map cameras and construction units intact.
   const root = m as Record<string, any>;
@@ -55,20 +55,28 @@ function place(m: FigureMark, x: number, y: number): FigureMark {
 
 /** Compose at each panel's print scale. Equal row baselines and column
  * centres, with actual empty paper for captions, no nested raster output. */
-export function compose(raw: unknown): {doc: FigureSpec; work: RecordOfWork} {
+export function compose(raw: unknown, local?: ReadonlyMap<string, Tool>): {doc: FigureSpec; work: RecordOfWork} {
   keys(raw, ["panels", "columns"], "창작 도판");
   ensure(
     Array.isArray(raw.panels) && raw.panels.length >= 1 && raw.panels.length <= maxPanels,
     "한 번에 그림을 1~6개 구성할 수 있습니다.",
   );
-  const prepared = raw.panels.map(prepare);
+  const prepared = raw.panels.map((q, i) => prepare(q, i, local));
   const calls = prepared.map((p) => p.call);
   const panels = prepared.map((p) => p.paint(calls));
   const cols = integer("열 개수", 1, 1, 3).read(raw.columns ?? (panels.length < 4 ? panels.length : 2));
-  const columns = Math.min(cols, panels.length),
-    rows = Math.ceil(panels.length / columns);
+  const columns = Math.min(cols, panels.length);
+  const {width, height, marks, checks, warnings} = layoutPanels(panels, columns, 13);
+  const doc = assertFigureSchema({figureVersion: 1, page: {width, height}, typography: "kice-print", marks});
+  return {
+    doc,
+    work: {plan: {columns, panels: panels.map((p) => p.call)}, names: panels.map((p) => p.title), checks, warnings},
+  };
+}
+export type PlacedPanel = Panel & {call: Call};
+export function layoutPanels(panels: PlacedPanel[], columns: number, margin = 0) {
+  const rows = Math.ceil(panels.length / columns);
   const captionGap = 35,
-    margin = 13,
     gap = 29;
   const widths = Array.from({length: columns}, (_, j) =>
     Math.max(...panels.filter((_, i) => i % columns === j).map((p) => p.width)),
@@ -96,9 +104,5 @@ export function compose(raw: unknown): {doc: FigureSpec; work: RecordOfWork} {
   }
   const height = Math.ceil(y);
   ensure(height <= 8192 && width <= 8192, "그림 수나 배치할 열 수를 조정하세요.");
-  const doc = assertFigureSchema({figureVersion: 1, page: {width, height}, typography: "kice-print", marks});
-  return {
-    doc,
-    work: {plan: {columns, panels: panels.map((p) => p.call)}, names: panels.map((p) => p.title), checks, warnings},
-  };
+  return {width, height, marks, checks, warnings};
 }

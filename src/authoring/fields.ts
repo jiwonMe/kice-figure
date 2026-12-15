@@ -1,16 +1,20 @@
 /** One bounded input description drives the workbench, the model's contract
  * and local validation. Examples never silently replace required data. */
 export type Cell = string | number | boolean;
-export type Value = Cell | number[] | string[] | number[][];
+export type Value = Cell | number[] | string[] | number[][] | string[][];
 export type Field<T extends Value = Value> = {
   label: string;
-  kind: "number" | "integer" | "text" | "choice" | "flag" | "numbers" | "names" | "rows";
+  kind: "number" | "integer" | "text" | "choice" | "flag" | "numbers" | "names" | "rows" | "cells";
   sample: T;
   optional?: boolean;
   min?: number;
   max?: number;
   options?: Record<string, string>;
   columns?: number;
+  maxColumns?: number;
+  itemLength?: number;
+  slider?: number;
+  hint?: string;
   read: (value: unknown) => T;
 };
 export type Fields = Record<string, Field>;
@@ -27,6 +31,7 @@ export function keys(q: unknown, allowed: string[], label: string): asserts q is
   ensure(!extra.length, label + "에서 지원하지 않는 항목입니다. " + extra.slice(0, 3).join(", ").slice(0, 140));
 }
 function numeric(v: unknown) {
+  if (typeof v === "string") v = v.normalize("NFKC").replaceAll("−", "-");
   return typeof v === "number"
     ? v
     : typeof v === "string" && /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(v.trim())
@@ -113,6 +118,7 @@ export function names(label: string, sample: string[], min = 1, max = 12, length
   const cell = shortText(label, "", length);
   return {
     kind: "names",
+    itemLength: length,
     label,
     sample,
     min,
@@ -161,15 +167,17 @@ export function rows(label: string, sample: number[][], min = 1, max = 24, colum
 export function describeField(f: Field) {
   const format = f.options
     ? Object.keys(f.options).join("|")
-    : f.kind === "rows"
-      ? "number[][]"
-      : f.kind === "numbers"
-        ? "number[]"
-        : f.kind === "names"
-          ? "string[]"
-          : f.kind === "flag"
-            ? "boolean"
-            : f.kind;
+    : f.kind === "cells"
+      ? "string[][]"
+      : f.kind === "rows"
+        ? "number[][]"
+        : f.kind === "numbers"
+          ? "number[]"
+          : f.kind === "names"
+            ? "string[]"
+            : f.kind === "flag"
+              ? "boolean"
+              : f.kind;
   const bounds =
     f.min === undefined ? "" : "(" + f.min + ".." + f.max + (f.columns ? " rows × " + f.columns : "") + ")";
   return (f.optional ? "?" : "") + format + bounds + " " + f.label;

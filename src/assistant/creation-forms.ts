@@ -3,7 +3,10 @@ import type {Field} from "../authoring/fields.js";
 import type {Tool} from "../authoring/model.js";
 
 function fieldSchema(f: Field): Record<string, unknown> {
-  const description = f.label + (f.optional ? " (생략 시 " + JSON.stringify(f.sample) + ")" : "");
+  const description =
+    f.label +
+    (f.itemLength ? " (한 항목 최대 " + f.itemLength + "자)" : "") +
+    (f.optional ? " (생략 시 " + JSON.stringify(f.sample) + ")" : "");
   const size = {minItems: f.min, maxItems: f.max};
   const num = {type: "number"};
   switch (f.kind) {
@@ -17,13 +20,14 @@ function fieldSchema(f: Field): Record<string, unknown> {
       return {type: "array", items: {type: "string"}, ...size, description};
     case "numbers":
       return {type: "array", items: num, ...size, description};
+    case "cells":
     case "rows":
       return {
         type: "array",
         items: {
           type: "array",
-          items: num,
-          ...(f.columns ? {minItems: f.columns, maxItems: f.columns} : {minItems: 1, maxItems: 16}),
+          items: f.kind === "cells" ? {type: "string"} : num,
+          ...(f.columns ? {minItems: f.columns, maxItems: f.columns} : {minItems: 1, maxItems: f.maxColumns ?? 16}),
         },
         ...size,
         description,
