@@ -10,6 +10,7 @@ import {
   ScanLine,
 } from 'lucide-react'
 import { Section } from '../../properties/PropertyControls'
+import type { PropertyPage } from '../../panel-memory'
 import { ControlPanel, LabComparison } from '../../lab/ControlPanel'
 import { LabDial } from '../../lab/LabDial'
 import {
@@ -82,8 +83,8 @@ function RoadChoice({ m, change }: { m: Lab; change: Change }) {
 
 const carFields = ['mass', 'stiffness', 'dampingRatio'] as const
 
-type Props = { m: Lab; initial: Lab; change: Change; reset: () => void; tabs: ReactNode }
-export const Conditions = memo(function Conditions({ m, initial, change, reset, tabs }: Props) {
+type Props = { m: Lab; page: PropertyPage; initial: Lab; change: Change; reset: () => void; tabs: ReactNode }
+export const Conditions = memo(function Conditions({ m, initial, page, change, reset, tabs }: Props) {
   const vehicle = vehicleName(m)
   const reference = vehicleName(m.reference)
   const same = carFields.every((field) => m[field] === m.reference[field])
@@ -126,7 +127,13 @@ export const Conditions = memo(function Conditions({ m, initial, change, reset, 
     )
   }
   return (
-    <ControlPanel className="lab-conditions" tabs={tabs} reset={reset} description="처음 열었을 때의 조건으로 복원">
+    <ControlPanel
+      className="lab-conditions"
+      page={page}
+      tabs={tabs}
+      reset={reset}
+      description="처음 열었을 때의 조건으로 복원"
+    >
       <Section name="차량 설정" icon={CarFront} summary={vehicle} keepMounted>
         <div
           className="lab-preset"

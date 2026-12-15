@@ -34,6 +34,21 @@
   color: #aaa;
   font-size: 10.5px;
 }
+:is(.start-drawing, .asset-list, .insert-list) button[data-resume] {
+  position: relative;
+}
+:is(.start-drawing, .asset-list, .insert-list) button[data-resume]::after {
+  content: '';
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #83caff;
+  box-shadow: 0 0 0 1px #263c4f;
+  pointer-events: none;
+}
 .start-drawing button:hover {
   background: #424242;
 }

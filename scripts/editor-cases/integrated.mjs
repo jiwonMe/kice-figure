@@ -22,6 +22,66 @@ async function download(page, name) {
 const start = page => button(page.locator(".start-drawing"), "통합과학 실험실").click();
 
 export default {
+  async labDrafts({page, wait, shot, json}) {
+    const dialog = lab(page);
+    const go = (name) => button(dialog, name).click();
+    const tabs = page.locator(".document-tabs [role=tab]");
+    const pending = page.locator(".insert-dialog [data-resume]");
+    await start(page);
+    await enter(page, "코일 감은 수", 210);
+    await go("탐구 안내");
+    await go("통합과학 1");
+    await go("자유 낙하와 수평 투사");
+    await enter(page, "출발 높이", 15);
+    await go("실험실 닫기");
+    await dialog.waitFor({state: "hidden"});
+    assert.equal((await json()).marks.length, 0);
+    assert.equal(await page.locator(".start-drawing [data-resume]").count(), 1);
+    await button(page, "새 탭").click();
+    await tabs.nth(1).waitFor();
+    assert.equal(await page.locator(".start-drawing [data-resume]").count(), 0);
+    await start(page);
+    assert.equal(+await field(dialog, "코일 감은 수").inputValue(), 150);
+    await go("실험실 닫기");
+    await dialog.waitFor({state: "hidden"});
+    await tabs.first().click();
+    await start(page);
+    assert.equal(+await field(dialog, "출발 높이").inputValue(), 15);
+    assert.match(await button(dialog, "변경한 실험").innerText(), /2/);
+    await go("도판에 넣기");
+    await dialog.waitFor({state: "hidden"});
+    await wait();
+    // Canceling an edit of the inserted figure cannot mutate its source or the other draft.
+    const first = (await json()).marks[0];
+    assert.equal(first.parameters.spec.state.height, 15);
+    await button(page, "통합과학 실험실 열기").click();
+    await enter(page, "출발 높이", 8);
+    await go("실험실 닫기");
+    await dialog.waitFor({state: "hidden"});
+    await wait();
+    assert.deepEqual((await json()).marks[0], first);
+    await page.locator(".insert-trigger").click();
+    await page.locator(".insert-dialog").getByText("실험 이어서 하기", {exact: true}).waitFor();
+    assert.equal(await pending.count(), 1);
+    assert.equal(await pending.getAttribute("data-asset"), "integrated-induction");
+    assert.equal(await page.locator('.insert-dialog [data-asset="integrated-induction"]').count(), 1);
+    await shot("lab-continue");
+    await page.locator(".insert-dialog input").press("Enter");
+    assert.equal(+await field(dialog, "코일 감은 수").inputValue(), 210);
+    assert.equal(await button(dialog, "탐구 안내").getAttribute("aria-expanded"), "false");
+    await go("실험 실행 취소");
+    assert.equal(+await field(dialog, "코일 감은 수").inputValue(), 150);
+    await go("실험 다시 실행");
+    await go("도판에 넣기");
+    await dialog.waitFor({state: "hidden"});
+    await wait();
+    const marks = (await json()).marks;
+    assert.equal(marks.length, 2);
+    assert(marks.some((m) => m.parameters.spec.state.turns === 210));
+    await page.locator(".insert-trigger").click();
+    await page.locator(".insert-dialog").waitFor();
+    assert.equal(await pending.count(), 0);
+  },
   async labCatalog({page, wait, shot}) {
     await page.setViewportSize({width: 1110, height: 725});
     await start(page);

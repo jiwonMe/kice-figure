@@ -10,7 +10,7 @@ type Draft<Lab> = History<Lab> & {
 
 // An experiment has scalar inputs or one flat settings object. Distinct
 // settings objects can describe the exact same position of a slider.
-function sameInput(a: unknown, b: unknown) {
+export function sameInput(a: unknown, b: unknown) {
   if (Object.is(a, b)) return true
   if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) || Array.isArray(b))
     return false

@@ -43,6 +43,8 @@ export function StartDrawing({
 }) {
   const images = useIllustrations()
   const lab = useLab()
+  const resumeScience = lab.pending.some((key) => key !== 'suspensionLab')
+  const resumeRoad = lab.pending.includes('suspensionLab')
   const maps = useMaps()
   return (
     <section className="start-drawing" aria-label="그리기 시작">
@@ -61,8 +63,16 @@ export function StartDrawing({
           <Pentagon />영역 지도
         </button>
         <button onClick={() => images.start()} data-ui-hint="" aria-description="이미지를 생성하거나 불러와 보조선과 설명 넣기"><ImageUp />삽화·주석</button>
-        <button onClick={() => lab.science('induction')} data-ui-hint="" aria-description="통합과학 1·2 실험과 측정 자료" aria-label="통합과학 실험실"><FlaskConical />통합과학</button>
-        <button onClick={lab.start} data-ui-hint="" aria-description="노면 응답 실험실 열기" aria-label="노면 응답 실험실"><CarFront />노면 실험실</button>
+        <button onClick={() => lab.science()} data-ui-hint="" aria-label="통합과학 실험실"
+          data-resume={resumeScience || undefined}
+          aria-description={resumeScience ? '통합과학 실험 이어서 하기' : '통합과학 1·2 실험과 측정 자료'}>
+          <FlaskConical />통합과학
+        </button>
+        <button onClick={lab.start} data-ui-hint="" aria-label="노면 응답 실험실"
+          data-resume={resumeRoad || undefined}
+          aria-description={resumeRoad ? '노면 응답 실험 이어서 하기' : '노면 응답 실험실 열기'}>
+          <CarFront />노면 실험실
+        </button>
         {shortcuts.map(([key, label]) => {
           const [name, Icon, shortcut, tip] = definitions[key]
           return (

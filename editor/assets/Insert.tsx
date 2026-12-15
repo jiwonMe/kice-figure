@@ -4,6 +4,7 @@ import { SearchField } from '@/components/ui/search-field'
 import { SearchSelect } from '@/components/ui/search-select'
 import { assetMatches } from '../../src/workspace/asset-search'
 import type { AssetMemory } from '../panel-memory'
+import { useLab } from '../physics/suspension/LabProvider'
 import { ElementShelf, ElementPreview } from './SavedElements'
 import { useElements, elementGroup, type PlaceSaved } from './saved-elements'
 import { devicePieces, glassPieces, pieceTitle, isPiece, isGlass, type Piece } from '../../src/apparatus/piece-compose'
@@ -385,13 +386,22 @@ export function draggedPiece(data: DataTransfer) {
 export function assetKind(raw: string): Kind | undefined {
   return Object.hasOwn(items, raw) ? (raw as Kind) : undefined
 }
-function matches(query: string, group: string) {
-  const results = assetMatches(query, group, sections, items)
+function useAssetMatches(query: string, group: string) {
+  const { pending } = useLab()
+  const resumed = new Set<Kind>(pending)
+  let results = assetMatches(query, group, sections, items)
+  if (pending.length && !group && !query.trim()) {
+    // Show each asset once, keeping keyboard and pointer ordering identical.
+    results = results
+      .map((row) => ({ ...row, kinds: row.kinds.filter((k) => !resumed.has(k)) }))
+      .filter((row) => row.kinds.length)
+    results.unshift({ title: '실험 이어서 하기', kinds: pending, score: 10 })
+  }
   const portraits = portraitMatches(query, group)
   // A subject-specific word such as 선비 can occur inside 광선 비교.
   // Keep exact tool names ahead of people and weak substring hits behind.
   const peopleFirst = portraits.length > 0 && (!results.length || results[0].score < 8)
-  return { results, portraits, peopleFirst }
+  return { results, portraits, peopleFirst, resumed }
 }
 function Preview({ kind }: { kind: Kind }) {
   const [, Icon] = items[kind]
@@ -432,7 +442,7 @@ export function Assets({
     Object.assign(memory, { query, group, closed })
     if (list.current) list.current.scrollTop = memory.top ?? 0
   }, [query, group, closed, memory])
-  const { results, portraits, peopleFirst } = matches(query, group)
+  const { results, portraits, peopleFirst, resumed } = useAssetMatches(query, group)
   const mine = useElements(query, group)
   const shelf = <PortraitAssets key={query + group} poses={portraits} insert={insert} assetMime={assetMime} />
   return (
@@ -527,7 +537,9 @@ export function Assets({
                       <button
                         key={k}
                         data-asset={k}
-                        data-ui-hint="" aria-description={experimentFor(k) ? name+' 실험실 열기' : k.startsWith('math.') ? name+' · '+k.slice(5) : name}
+                        data-resume={resumed.has(k) || undefined}
+                        data-ui-hint="" aria-description={resumed.has(k) ? name+' 이어서 하기 · 이 파일 탭에 임시 보관 중'
+                          : experimentFor(k) ? name+' 실험실 열기' : k.startsWith('math.') ? name+' · '+k.slice(5) : name}
                         draggable={k !== 'image'}
                         onClick={(e) => insert(k, undefined, e.altKey)}
                         onDragStart={(e) => {
@@ -598,7 +610,7 @@ export function QuickInsert({
 export function InsertDialog({ insert, place, close }: { insert: Insert; place: PlaceSaved; close: () => void }) {
   const [query, setQuery] = useState('')
   const [group, filter] = useState('')
-  const { results, portraits, peopleFirst } = matches(query, group)
+  const { results, portraits, peopleFirst, resumed } = useAssetMatches(query, group)
   const [active, pick] = useState(0)
   const mine = useElements(query, group)
   const tools = results.flatMap((s) => s.kinds)
@@ -684,7 +696,9 @@ export function InsertDialog({ insert, place, close }: { insert: Insert; place: 
                   return (
                     <button
                       key={kind}
-                      data-ui-hint="" aria-description={kind.startsWith('math.') ? label+' · '+kind.slice(5) : label}
+                      data-resume={resumed.has(kind) || undefined}
+                      data-ui-hint="" aria-description={resumed.has(kind) ? label+' 이어서 하기 · 이 파일 탭에 임시 보관 중'
+                        : kind.startsWith('math.') ? label+' · '+kind.slice(5) : label}
                       data-asset={kind}
                       aria-current={choices[active] === kind}
                       onClick={(e) => insert(kind, undefined, e.altKey)}

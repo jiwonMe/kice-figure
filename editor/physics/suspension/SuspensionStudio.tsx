@@ -19,7 +19,8 @@ import { Transport } from './Transport'
 import { measurements } from './measurements'
 import { roadPrintPanel, saveCSV, saveFigure } from './files'
 import { Paper } from '../../integrated/Paper'
-import { useLabDraft } from '../../lab/useLabDraft'
+import { sameInput, useLabDraft } from '../../lab/useLabDraft'
+import { propertyPage } from '../../panel-memory'
 import { usePlayback } from './usePlayback'
 import type { LabSession } from './LabProvider'
 import './studio.css'
@@ -91,13 +92,15 @@ export default function SuspensionStudio({session, apply, close}: {
 }) {
   const root = useRef<HTMLDivElement>(null)
   const links = useLabLinks()
-  const {m, change, undo, redo, canUndo, canRedo} = useLabDraft(session.initial)
+  const saved = session.drafts?.road
+  const [page] = useState(() => saved?.page ?? propertyPage())
+  const {m, change, history, undo, redo, canUndo, canRedo} = useLabDraft(saved?.state ?? session.initial, saved?.history)
   const reset = useCallback(() => {
     const {road, speed, heightMm, lengthM, gapM, compare, reference} = session.initial
     change({...suspensionOf(session.initial), road, speed, heightMm, lengthM, gapM, compare, reference})
   }, [change, session.initial])
   const result = useMemo(() => experiment(m), [m])
-  const player = usePlayback(session.initial.time)
+  const player = usePlayback(saved?.state.time ?? session.initial.time)
   const [full, expand] = useState(false)
   const [conditions, showConditions] = useState(true)
   const modeTabs = useMemo(() => (
@@ -115,6 +118,15 @@ export default function SuspensionStudio({session, apply, close}: {
   function snapshot() {
     return {...m, time: +fixed(player.time, 3)}
   }
+  function dismiss() {
+    if (session.drafts) {
+      const edited = (Object.keys(m) as (keyof Lab)[]).some(
+        key => key !== 'time' && !sameInput(m[key], session.initial[key]),
+      )
+      session.drafts.road = edited ? {state: snapshot(), page, history} : undefined
+    }
+    close()
+  }
   async function save(kind: 'png' | 'svg' | 'csv' | 'insert') {
     if (busy) return
     report('')
@@ -124,6 +136,7 @@ export default function SuspensionStudio({session, apply, close}: {
       if (kind === 'insert') {
         player.seek(figure.time)
         if (await apply(figure) === false) throw Error('도판에 적용하지 못했습니다. 입력값을 확인해 주세요.')
+        if (session.drafts) session.drafts.road = undefined
         close()
       } else if (kind === 'csv') saveCSV(figure, result)
       else await saveFigure(figure, kind, session.group)
@@ -157,7 +170,7 @@ export default function SuspensionStudio({session, apply, close}: {
     }
   }
   return (
-    <Dialog open onOpenChange={open => { if (!open && !busy) close() }}>
+    <Dialog open onOpenChange={open => { if (!open && !busy) dismiss() }}>
       <DialogContent ref={root} className="lab-studio" data-full={full} showCloseButton={false} tabIndex={-1}
         onOpenAutoFocus={e => { e.preventDefault(); root.current?.focus() }}
         onInteractOutside={e => e.preventDefault()} onEscapeKeyDown={e => {
@@ -192,7 +205,7 @@ export default function SuspensionStudio({session, apply, close}: {
           <button className="lab-primary" onClick={() => void save('insert')} disabled={busy}>
             <Check /><span>도판에 </span>{editing ? '적용' : '넣기'}
           </button>
-          <button data-ui-hint="" aria-description="닫기 (Esc)" aria-label="실험실 닫기" disabled={busy} onClick={close}><X /></button>
+          <button data-ui-hint="" aria-description="닫기 (Esc)" aria-label="실험실 닫기" disabled={busy} onClick={dismiss}><X /></button>
         </header>
         <div className="lab-board" data-conditions={conditions} data-preview={preview} {...links}>
           {proof && <div className="lab-proof">
@@ -212,7 +225,7 @@ export default function SuspensionStudio({session, apply, close}: {
             <Transport player={player} m={m} result={result.current} />
           </div>
           {!conditions && modeTabs}
-          <Conditions m={m} initial={session.initial} change={change} reset={reset} tabs={modeTabs} />
+          <Conditions m={m} page={page} initial={session.initial} change={change} reset={reset} tabs={modeTabs} />
           <div className="lab-results">
             <Summary m={m} result={result} seekPeak={() => player.seek(result.current.peakTime)} />
             <ResponseCharts m={m} result={result} player={player} switchView={view => change({view})} />

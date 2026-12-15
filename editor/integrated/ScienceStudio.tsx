@@ -8,8 +8,9 @@ import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger
 import type {CommitResult} from '../canvas/useDropPreview'
 import {download} from '../model'
 import {type ScienceSession} from '../physics/suspension/LabProvider'
-import {useLabDraft, type LabHistory} from '../lab/useLabDraft'
-import {propertyPage, type PropertyPage} from '../panel-memory'
+import {useLabDraft} from '../lab/useLabDraft'
+import {experimentChanged, type ExperimentView} from '../lab/drafts'
+import {propertyPage} from '../panel-memory'
 import {usePlayback} from '../physics/suspension/usePlayback'
 import {saveDrawing} from '../physics/suspension/files'
 import {duration} from '../../src/physics/suspension/types'
@@ -28,28 +29,39 @@ import './studio.css'
 
 type Props = {session: ScienceSession; apply: (state: LabState) => CommitResult; close: () => void}
 
-type ExperimentView = {state: LabState; page: PropertyPage; history?: LabHistory<LabState>}
 function openExperiment(state: LabState): ExperimentView {
   return {state, page: propertyPage()}
 }
 
 export default function ScienceStudio(props: Props) {
-  const {initial} = props.session
-  const store = useRef(new Map<ExperimentId, ExperimentView>())
-  const [active, set] = useState(() => openExperiment(initial))
-  const [nav, remember] = useState<LabNavigation>()
+  const {initial, drafts} = props.session
+  const [store] = useState(() => new Map(drafts?.experiments))
+  const [active, set] = useState(() => store.get(initial.experiment) ?? openExperiment(initial))
+  const [nav, remember] = useState<LabNavigation>(() => ({
+    edited: new Set(store.keys()), collapsed: new Set(), editedOnly: false, keyboard: false,
+  }))
   const [full, expand] = useState(false)
-  return <Experiment key={active.state.experiment} {...props} view={active} nav={nav} full={full} expand={expand}
+  function finish(view: ExperimentView, inserted = false) {
+    if (drafts) {
+      store.delete(view.state.experiment)
+      if (!inserted) store.set(view.state.experiment, view)
+      drafts.experiments = new Map([...store].filter(([, item]) => experimentChanged(item.state)))
+    }
+    props.close()
+  }
+  return <Experiment key={active.state.experiment} session={props.session} apply={props.apply} finish={finish}
+    view={active} nav={nav} full={full} expand={expand}
     switchTo={(view, next, selection) => {
       if (next === view.state.experiment) return
-      store.current.set(view.state.experiment, view)
+      store.set(view.state.experiment, view)
       remember(selection)
-      set(store.current.get(next) ?? openExperiment(initialLab(next)))
+      set(store.get(next) ?? openExperiment(initialLab(next)))
     }} />
 }
 
-function Experiment({session, view, nav, apply, close, full, expand, switchTo}: Props & {
-  view: ExperimentView; nav?: LabNavigation; full: boolean; expand: (next: boolean) => void
+function Experiment({session, view, nav, apply, finish, full, expand, switchTo}: Omit<Props, 'close'> & {
+  view: ExperimentView; nav: LabNavigation; full: boolean; expand: (next: boolean) => void
+  finish: (view: ExperimentView, inserted?: boolean) => void
   switchTo: (view: ExperimentView, next: ExperimentId, selection: LabNavigation) => void
 }) {
   const links = useLabLinks()
@@ -58,9 +70,8 @@ function Experiment({session, view, nav, apply, close, full, expand, switchTo}: 
   const {state: initial, page} = view
   const {m, change, history, undo, redo, canUndo, canRedo} = useLabDraft(initial, view.history)
   const {experiment: id, settings, baseline, output} = m
-  const {title, axis, question, controls} = definition(id)
-  const edited = !!baseline || !!m.readings?.length || output !== 'all' ||
-    controls.some(c => settings[c.key] !== c.initial)
+  const {title, axis, question} = definition(id)
+  const edited = experimentChanged(m)
   const run = useMemo(() => simulate(id, settings), [id, settings])
   const refRun = useMemo(() => baseline && simulate(id, baseline), [id, baseline])
   const player = usePlayback(fractionAt(id, initial.position) * duration)
@@ -79,6 +90,7 @@ function Experiment({session, view, nav, apply, close, full, expand, switchTo}: 
   // independent of the clock while retaining the latest frame when switching.
   const latest = useRef<ExperimentView>(view)
   latest.current = {state, history, page}
+  const close = () => finish(latest.current)
   const choose = useCallback((next: ExperimentId, selection: LabNavigation) => {
     showList(false)
     switchTo(latest.current, next, selection)
@@ -108,7 +120,7 @@ function Experiment({session, view, nav, apply, close, full, expand, switchTo}: 
       player.seek(player.time)
       if (kind === 'insert') {
         if (await apply(state) === false) throw Error('도판에 적용할 수 없습니다. 조건을 확인해 주세요.')
-        close()
+        finish(latest.current, true)
       } else if (kind === 'csv') {
         download(title + '.csv', toCsv(id, settings, baseline), 'text/csv;charset=utf-8')
       } else {
@@ -156,7 +168,7 @@ function Experiment({session, view, nav, apply, close, full, expand, switchTo}: 
       data-conditions={conditions} showCloseButton={false} tabIndex={-1}
       onOpenAutoFocus={e => {
         e.preventDefault()
-        const item = nav?.keyboard && root.current?.querySelector<HTMLElement>('.science-nav [aria-current=true]')
+        const item = nav.keyboard && root.current?.querySelector<HTMLElement>('.science-nav [aria-current=true]')
         const target = item && item.getClientRects().length ? item : root.current
         target?.focus({preventScroll: true})
       }}

@@ -257,6 +257,32 @@ export default {
     await wait();
     assert.deepEqual(await json(), doc);
   },
+  async roadDrafts({page, json, insert, wait}) {
+    await insert("노면 응답 실험실");
+    const dialog = page.locator(".lab-studio");
+    const go = (name) => button(dialog, name).click();
+    await set(dialog, "감쇠비", 0.67);
+    await go("주행 조건");
+    await go("주파수 응답");
+    await go("실험실 닫기");
+    await dialog.waitFor({state: "hidden"});
+    assert.equal((await json()).marks.length, 0);
+    await button(page.locator(".start-drawing"), "노면 응답 실험실").click();
+    assert.equal(+await field(dialog, "감쇠비").inputValue(), 0.67);
+    assert.equal(await button(dialog, "주행 조건").getAttribute("aria-expanded"), "false");
+    await dialog.getByRole("slider", {name: "차체 전달률 탐색"}).waitFor();
+    await go("실험 조건 초기화");
+    assert.equal(+await field(dialog, "감쇠비").inputValue(), 0.25);
+    await go("실험 실행 취소");
+    assert.equal(+await field(dialog, "감쇠비").inputValue(), 0.67);
+    await go("도판에 넣기");
+    await dialog.waitFor({state: "hidden"});
+    await wait();
+    assert.equal((await json()).marks[0].parameters.spec.state.dampingRatio, 0.67);
+    await insert("노면 응답 실험실");
+    assert.equal(+await field(dialog, "감쇠비").inputValue(), 0.25);
+    assert(await button(dialog, "실험 실행 취소").isDisabled());
+  },
   async suspensionDrawing({page, shot, json, insert, wait}) {
     await insert("노면 응답 실험실");
     const dialog = page.locator(".lab-studio");
