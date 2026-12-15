@@ -6,6 +6,7 @@ import { NaturalControls } from '../earth/NaturalControls'
 import { ParticleControls } from '../chemistry/ParticleControls'
 import {
   makeGlass,
+  makeCalorimeter,
   makeTitration,
   addGlass,
   changeGlassKind,
@@ -159,6 +160,8 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
       bed = q.bed,
       a = q.addition,
       r = q.measure
+    const kit = t.thermal
+    const thermal = [...p, 'thermal']
     function setBed(on: boolean) {
       const copy = { ...q }
       if (on) copy.bed = { level: Math.min(q.level ?? 0.4, 0.4) || 0.4, texture: 'grains', size: w * 0.073 }
@@ -290,7 +293,50 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
             {choose([...p, 'stopper'], '마개', { glass: '유리', rubber: '고무', open: '열림' })}
           </>
         )}
-        {!flask && (
+        {kit && (
+          <>
+            {toggle([...thermal, 'probe'], '온도계', true)}
+            {kit.probe && (
+              <>
+                {!kit.probe.immersed && (
+                  <p className="science-help" role="status">
+                    온도계 끝이 액체 밖에 있어요. 끝점을 아래로 내리거나 수위를 높여 주세요.
+                  </p>
+                )}
+                {num([...thermal, 'column'], '온도계 액주 비율', kit.probe.column, 0, 1, 0.01)}
+                {num([...thermal, 'probeDepth'], '온도계 삽입 비율', kit.probe.depth, 0.15, 0.99, 0.01)}
+              </>
+            )}
+            {toggle([...thermal, 'stirrer'], '젓개', true)}
+            {kit.stirrer &&
+              num([...thermal, 'stirrerDepth'], '젓개 삽입 비율', kit.stirrer.depth, 0.15, 0.99, 0.01)}
+            {kit.stirrer &&
+              kit.probe &&
+              Math.abs(kit.stirrer.x - kit.probe.x) < (kit.probe.r + kit.stirrer.r) * 2.4 && (
+                <p className="science-help" role="status">
+                  온도계와 젓개가 겹쳐요. 위쪽 손잡이를 좌우로 옮겨 주세요.
+                </p>
+              )}
+            {(kit.probe || kit.stirrer) && (
+              <details className="science-detail">
+                <summary>뚜껑 위 위치와 길이</summary>
+                {kit.probe && (
+                  <>
+                    {num([...thermal, 'probeOffset'], '온도계 좌우 위치', kit.probe.offset, -0.8, 0.8, 0.01)}
+                    {num([...thermal, 'probeLift'], '온도계 노출 비율', kit.probe.lift, 0.12, 1.5, 0.01)}
+                  </>
+                )}
+                {kit.stirrer && (
+                  <>
+                    {num([...thermal, 'stirrerOffset'], '젓개 좌우 위치', kit.stirrer.offset, -0.8, 0.8, 0.01)}
+                    {num([...thermal, 'stirrerLift'], '젓개 노출 비율', kit.stirrer.lift, 0.12, 1.5, 0.01)}
+                  </>
+                )}
+              </details>
+            )}
+          </>
+        )}
+        {!flask && !kit && (
           <>
             <Toggle label="퇴적층" checked={!!bed} onChange={setBed} />
             {bed && (
@@ -361,24 +407,26 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
             {num([...p, 'measure', 'strokeWidth'], '치수선 굵기', t.stroke * 0.73, 0.1, 12)}
           </>
         )}
-        <Toggle
-          label="뷰렛 설치"
-          checked={!!q.burette}
-          onChange={(on) => {
-            if (!on) return clear([...p, 'burette'])
-            set(p, {
-              ...q,
-              ...(flask ? { stopper: 'open' } : {}),
-              burette: {
-                width: w * 0.15,
-                height: Math.min(h * 0.89, fs * 3.6),
-                lift: w * 0.24,
-                drops: 3,
-                stand: { offset: -w * 1.1 },
-              },
-            })
-          }}
-        />
+        {!kit && (
+          <Toggle
+            label="뷰렛 설치"
+            checked={!!q.burette}
+            onChange={(on) => {
+              if (!on) return clear([...p, 'burette'])
+              set(p, {
+                ...q,
+                ...(flask ? { stopper: 'open' } : {}),
+                burette: {
+                  width: w * 0.15,
+                  height: Math.min(h * 0.89, fs * 3.6),
+                  lift: w * 0.24,
+                  drops: 3,
+                  stand: { offset: -w * 1.1 },
+                },
+              })
+            }}
+          />
+        )}
         {t.burette && (
           <details className="science-detail" open>
             <summary>뷰렛과 받침대</summary>
@@ -451,6 +499,7 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
                 <button onClick={() => selectPart('vessels:0', makeTitration(m.x, m.y, fs / 20))}>
                   뷰렛과 삼각 플라스크
                 </button>
+                <button onClick={() => selectPart('vessels:0', makeCalorimeter(m.x, m.y, fs / 20))}>열량계</button>
                 <button onClick={() => selectPart('diagram', makeGlass(m.x, m.y, fs / 20))}>비커와 퇴적층</button>
               </div>
             </details>

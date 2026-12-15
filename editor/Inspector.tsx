@@ -1257,7 +1257,7 @@ export function Inspector({
           </span>
           <b>
             {m.type === 'signalPlot' ? signalName(m as SignalPlotMark)
-              : ['group','drawingGuide','contourDrawing'].includes(m.type) && !m.name
+              : (m.type === 'glassware' && m.vessels?.length === 1) || (['group','drawingGuide','contourDrawing'].includes(m.type) && !m.name)
               ? label(m, Number(id.split('.').at(-1)))
               : (names[m.type] ?? m.type ?? '아트보드')}
           </b>

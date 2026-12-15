@@ -297,6 +297,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'naturalSpread':
     case 'naturalCount':
     case 'grainDetail':return <NaturalGrip {...{shape,z}}/>
+    case 'cupStem':case 'cupTip':case 'cupReading':
     case 'glassGraduations':
     case 'glassClamp':
     case 'glassBody':
@@ -794,6 +795,9 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'naturalSpread':return label+' · Shift로 수평 또는 수직 정렬'
     case 'naturalCount':return '배열 끝을 끌어 개수 조절'
     case 'grainDetail':return '표면의 굴곡 조절'
+    case 'cupStem':return label+' · 좌우로 위치, 위아래로 뚜껑 위 길이 조절'
+    case 'cupTip':return label+' · 위아래로 잠기는 깊이 조절'
+    case 'cupReading':return '온도계 액주 · 드래그로 표시 높이 조절'
     case 'glassGraduations':return '위아래로 끌어 눈금 수 조절'
     case 'glassClamp':return '클램프 높이와 지지대 위치 조절'
     case 'glassBody':return label+' · 드래그로 용기 이동'
@@ -1088,6 +1092,9 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'treeCrown':case 'grainDetail':return formatSize(s.value*100)+'%'
     case 'naturalCount':return s.count+'개'
     case 'naturalSpread':return '간격 '+formatSize(Math.hypot(s.dx,s.dy))
+    case 'cupStem':return Math.round(s.lift*100)+'%'
+    case 'cupTip':return Math.round(s.depth*100)+'% · '+(s.immersed?'액체 안':'액체 밖')
+    case 'cupReading':return Math.round(s.value*100)+'%'
     case 'glassGraduations':return s.count+'칸'
     case 'glassClamp':return formatSize(s.width)
     case 'glassBody':return formatSize(s.w)+' × '+formatSize(s.h)

@@ -6,6 +6,7 @@ import {flaskFrame} from "./manometer-geometry.js";
 
 export const glassNames = {
   cylinder: "원통",
+  calorimeter: "열량계",
   beaker: "비커",
   dish: "접시",
   tube: "시험관",
@@ -90,12 +91,16 @@ export function glassFrame(q: GlassContainer, fs: number, sw: number) {
     flask = flaskKind(kind);
   if (q.bed && flask) throw Error("A sediment bed requires a straight-sided vessel");
   if (q.measure?.part === "bed" && !q.bed) throw Error("The dimension must refer to an existing bed");
+  const insulated = kind === "calorimeter";
+  if (insulated && (q.bed || q.addition || q.burette))
+    throw Error("열량계의 뚜껑과 함께 퇴적층, 첨가물, 뷰렛은 사용할 수 없습니다.");
+  if (!insulated && q.thermal) throw Error("온도계와 젓개는 열량계에 설치해 주세요.");
   const beaker = kind === "beaker",
     tube = kind === "tube",
     dish = kind === "dish";
   const neck = flask ? (q.neck ?? w * 0.36) : 0,
     nr = flask ? Math.min(q.neckWidth ?? w * 0.257, w * 0.86) / 2 : r;
-  const wall = Math.min(q.wall ?? w * (dish ? 0.018 : flask ? 0.032 : 0.022), r * 0.4, nr * 0.78);
+  const wall = Math.min(q.wall ?? w * (insulated ? 0.058 : dish ? 0.018 : flask ? 0.032 : 0.022), r * 0.4, nr * 0.78);
   const h = bulb ? w : q.height,
     top = y + neck,
     bottom = top + h,
@@ -133,7 +138,7 @@ export function glassFrame(q: GlassContainer, fs: number, sw: number) {
       "V" +
       y +
       "Z"
-    : (profile?.outline ?? roundWall(x, y, r, depth, bottom, base).outline);
+    : (profile?.outline ?? roundWall(x, y, r, depth, bottom + (insulated ? wall : 0), base).outline);
   const rim = nr + (beaker ? w * 0.058 : flask || tube ? w * 0.018 : 0),
     spout = beaker ? (q.spout ?? "left") : "none";
   const surface = bottom - h * level,
@@ -149,11 +154,13 @@ export function glassFrame(q: GlassContainer, fs: number, sw: number) {
     bulb ? (depth * liquidRadius) / ri : cone ? (base * liquidRadius) / r : di,
   );
   const bedSize = q.bed?.size ?? w * 0.078;
-  const liquid = {x, y: (surface + Math.max(surface, floor)) * 0.5};
+  const liquid = insulated && q.liquid?.leader
+    ? {x: x + ri * 0.79, y: surface + (bottom - surface) * 0.77}
+    : {x, y: (surface + Math.max(surface, floor)) * 0.5};
   const gas = {x, y: (top + Math.min(surface, floor)) * 0.5};
   const anchor = {x, y: {center: cy, bed: floor, surface, base: bottom}[q.contents?.anchor ?? "center"]};
   const bed = {x, y: (floor + bottom) * 0.5},
-    caption = {x, y: bottom + base};
+    caption = {x, y: bottom + base + (insulated ? wall : 0)};
   const m = q.measure,
     s = m ? Math.sign(m.offset) || 1 : 1;
   const measure = m && {
@@ -221,7 +228,39 @@ export function glassFrame(q: GlassContainer, fs: number, sw: number) {
       dx: measure.labelOffset,
       dy: 0,
     });
+  const kit = q.thermal;
+  const thermal = insulated ? thermalFrame(q, ri, h, surface, wall) : undefined;
+  if (thermal) {
+    const {probe, stirrer} = thermal;
+    if (probe)
+      labels.push({
+        path: ["thermal", "probeLabel"],
+        at: {x: probe.x - probe.r, y: probe.top + probe.r * 4},
+        title: "온도계 표기",
+        value: kit?.probeLabel,
+        dx: -fs * 1.56,
+        dy: -fs * 1.53,
+      });
+    if (stirrer)
+      labels.push({
+        path: ["thermal", "stirrerLabel"],
+        at: {x: stirrer.x + stirrer.r * 1.45, y: stirrer.top + stirrer.r * 4},
+        title: "젓개 표기",
+        value: kit?.stirrerLabel,
+        dx: fs * 1.86,
+        dy: -fs * 0.52,
+      });
+    labels.push({
+      path: ["thermal", "cupLabel"],
+      at: {x: x + r - wall * 0.56, y: y + h * 0.447},
+      title: "단열컵 표기",
+      value: kit?.cupLabel,
+      dx: fs * 2.5,
+      dy: 0,
+    });
+  }
   return {
+    thermal,
     q,
     x,
     y,
@@ -299,4 +338,36 @@ export function glassLayout(m: GlasswareMark) {
     return {i, q, x, y, bore, delta, a, b, sign, from, to, d, top, bottom};
   });
   return {vessels, bridges, fs, sw};
+}
+function thermalFrame(q: GlassContainer, ri: number, h: number, surface: number, wall: number) {
+  const kit = q.thermal;
+  const stem = (stir: boolean) => {
+    const offset = stir ? (kit?.stirrerOffset ?? 0.55) : (kit?.probeOffset ?? -0.55);
+    const depth = stir ? (kit?.stirrerDepth ?? 0.936) : (kit?.probeDepth ?? 0.805);
+    const lift = stir ? (kit?.stirrerLift ?? 0.37) : (kit?.probeLift ?? 0.43);
+    const x = q.x + offset * ri,
+      top = q.y - lift * h,
+      bottom = q.y + depth * h;
+    const r = Math.min(ri * 0.063, (q.y - top) * 0.15, (bottom - q.y) * 0.11);
+    const column = kit?.column ?? 0.28;
+    const low = bottom - r * 1.6,
+      high = top + r * 2.2;
+    return {
+      x,
+      top,
+      bottom,
+      r,
+      offset,
+      depth,
+      lift,
+      column,
+      low,
+      high,
+      reading: low - (low - high) * column,
+      immersed: (q.level ?? 0) > 0 && bottom > surface,
+    };
+  };
+  const probe = kit?.probe === false ? undefined : stem(false);
+  const stirrer = kit?.stirrer === false ? undefined : stem(true);
+  return {probe, stirrer, lid: Math.min(q.width * 0.122, h * 0.16), base: q.y + h + wall};
 }

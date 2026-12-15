@@ -2,7 +2,7 @@
 
 # 화학Ⅱ
 
-[과목 목록](../../README.md) · 237 / 240개 편집 가능
+[과목 목록](../../README.md) · 238 / 240개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -59,6 +59,7 @@
 | 수능 | 1번 F01 | 전기화학 전지 | 회로도 | [편집](https://kice-figure.vercel.app/?figure=2026-CSAT-chem2-Q01-F01) · [백지](https://kice-figure.vercel.app/?recreate=2026-CSAT-chem2-Q01-F01) | [JSON](../../reference/2026-CSAT-chem2-Q01-F01.figure.json) · [원본](../../../reference/10_회로/전기화학%20전지/대표_화학Ⅱ_2026-CSAT-chem2-Q01-F01.png) |
 | 수능 | 1번 F02 | 뷰렛·비커 조립 | 유리 용기와 퇴적층 | [편집](https://kice-figure.vercel.app/?figure=2026-CSAT-chem2-Q01-F02) · [백지](https://kice-figure.vercel.app/?recreate=2026-CSAT-chem2-Q01-F02) | [JSON](../../reference/2026-CSAT-chem2-Q01-F02.figure.json) · [원본](../../../reference/11_실험%20장치·기구%20조립/뷰렛·비커%20조립/대표_화학Ⅱ_2026-CSAT-chem2-Q01-F02.png) |
 | 수능 | 1번 F03 | 반투막·양쪽 액면 | U자관과 압력계 | [편집](https://kice-figure.vercel.app/?figure=2026-CSAT-chem2-Q01-F03) · [백지](https://kice-figure.vercel.app/?recreate=2026-CSAT-chem2-Q01-F03) | [JSON](../../reference/2026-CSAT-chem2-Q01-F03.figure.json) · [원본](../../../reference/11_실험%20장치·기구%20조립/반투막·양쪽%20액면/대표_화학Ⅱ_2026-CSAT-chem2-Q01-F03.png) |
+| 수능 | 1번 F04 | 열량계·가열과 일 전달 | 유리 용기와 퇴적층 | [편집](https://kice-figure.vercel.app/?figure=2026-CSAT-chem2-Q01-F04) · [백지](https://kice-figure.vercel.app/?recreate=2026-CSAT-chem2-Q01-F04) | [JSON](../../reference/2026-CSAT-chem2-Q01-F04.figure.json) · [원본](../../../reference/11_실험%20장치·기구%20조립/열량계·가열과%20일%20전달/대표_화학Ⅱ_2026-CSAT-chem2-Q01-F04.png) |
 | 수능 | 1번 F05 | 전기 분해 전극·외부 전원 | 회로도 | [편집](https://kice-figure.vercel.app/?figure=2026-CSAT-chem2-Q01-F05) · [백지](https://kice-figure.vercel.app/?recreate=2026-CSAT-chem2-Q01-F05) | [JSON](../../reference/2026-CSAT-chem2-Q01-F05.figure.json) · [원본](../../../reference/10_회로/전기%20분해%20전극·외부%20전원/대표_화학Ⅱ_2026-CSAT-chem2-Q01-F05.png) |
 | 수능 | 3번 F01 | 지정 평면·단면 투영 | 결정 단위 세포 | [편집](https://kice-figure.vercel.app/?figure=2026-CSAT-chem2-Q03-F01) · [백지](https://kice-figure.vercel.app/?recreate=2026-CSAT-chem2-Q03-F01) | [JSON](../../reference/2026-CSAT-chem2-Q03-F01.figure.json) · [원본](../../../reference/23_결정·격자/지정%20평면·단면%20투영/대표_화학Ⅱ_2026-CSAT-chem2-Q03-F01.png) |
 | 수능 | 3번 F02 | 지정 평면·단면 투영 | 결정 단위 세포 | [편집](https://kice-figure.vercel.app/?figure=2026-CSAT-chem2-Q03-F02) · [백지](https://kice-figure.vercel.app/?recreate=2026-CSAT-chem2-Q03-F02) | [JSON](../../reference/2026-CSAT-chem2-Q03-F02.figure.json) · [원본](../../../reference/23_결정·격자/지정%20평면·단면%20투영/대표_화학Ⅱ_2026-CSAT-chem2-Q03-F02.png) |

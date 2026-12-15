@@ -78,11 +78,28 @@ const measure = object(
   },
   ["part", "offset"],
 );
+const slot = {...number, minimum: -0.8, maximum: 0.8};
+const reach = {...number, minimum: 0.15, maximum: 0.99};
+const stem = {...number, minimum: 0.12, maximum: 1.5};
+const thermal = object({
+  probe: flag,
+  stirrer: flag,
+  probeOffset: slot,
+  stirrerOffset: slot,
+  probeDepth: reach,
+  stirrerDepth: reach,
+  probeLift: stem,
+  stirrerLift: stem,
+  column: fraction,
+  probeLabel: offsetLabel,
+  stirrerLabel: offsetLabel,
+  cupLabel: offsetLabel,
+});
 const vessel = object(
   {
     id,
     ...position,
-    kind: {enum: ["cylinder", "beaker", "dish", "tube", "bulb", "cone"]},
+    kind: {enum: ["cylinder", "beaker", "dish", "tube", "bulb", "cone", "calorimeter"]},
     width: positive,
     height: positive,
     depth: positive,
@@ -99,6 +116,7 @@ const vessel = object(
     bed,
     addition,
     burette,
+    thermal,
     measure,
     contents,
     gas: offsetLabel,

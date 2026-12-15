@@ -257,6 +257,7 @@ export const items: Record<Kind, [string, LucideIcon, string]> = {
     Trees,
     '산맥 나무 숲 침엽수 관목 숲의 천이 자갈 퇴적물 광물 결정 산봉우리 scenery naturalSymbols',
   ],
+  calorimeter: ['열량계', Beaker, '화학 단열컵 온도계 수용액 젓개 열량 측정 실험 반응열 중화열 calorimeter glassware'],
   glassware: [
     '유리 용기와 퇴적층',
     Beaker,

@@ -3,7 +3,24 @@ import type {NaturalSymbolsMark} from "../earth/natural-types.js";
 import type {ParticleSceneMark} from "../chemistry/particle-types.js";
 import type {OffsetLabel} from "../graphics/diagram-label.js";
 
-export type GlassKind = "cylinder" | "beaker" | "dish" | "tube" | "bulb" | "cone";
+export type GlassKind = "cylinder" | "beaker" | "dish" | "tube" | "bulb" | "cone" | "calorimeter";
+export interface CalorimeterKit {
+  probe?: boolean;
+  stirrer?: boolean;
+  /** Offsets from the cup axis in fractions of its inner radius. */
+  probeOffset?: number;
+  stirrerOffset?: number;
+  /** Depths below and lengths above the lid as fractions of vessel height. */
+  probeDepth?: number;
+  stirrerDepth?: number;
+  probeLift?: number;
+  stirrerLift?: number;
+  /** Relative height of the thermometer column, independent of immersion. */
+  column?: number;
+  probeLabel?: OffsetLabel;
+  stirrerLabel?: OffsetLabel;
+  cupLabel?: OffsetLabel;
+}
 export interface GlassBed {
   /** Height measured from the bottom, on the same scale as the liquid. */
   level: number;
@@ -74,6 +91,7 @@ export interface GlassContainer extends DiagramPoint {
   contents?: {anchor: "center" | "bed" | "surface" | "base"; mark: NaturalSymbolsMark | ParticleSceneMark};
   addition?: GlassAddition;
   burette?: GlassBurette;
+  thermal?: CalorimeterKit;
   measure?: {
     part: "liquid" | "bed";
     offset: number;

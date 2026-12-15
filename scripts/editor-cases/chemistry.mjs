@@ -623,6 +623,39 @@ export default {
     await wait();
     assert.ok(!(await get()).items[0].outline);
   },
+  async calorimeter({page, wait, insert, get, pick, shot, h, drag}) {
+    await insert("열량계");
+    const cup = async () => (await get()).vessels[0];
+    const first = await cup();
+    assert.equal(first.kind, "calorimeter");
+    assert.equal(first.thermal.cupLabel.text, "단열컵");
+    await h("A 열량계 온도계 위치").waitFor();
+    await shot("calorimeter-active");
+    await drag(h("A 열량계 온도계 액주"), 0, -16);
+    const reading = await cup();
+    assert(reading.thermal.column > 0.28);
+    assert.equal(reading.level,first.level);
+    await drag(h("A 열량계 젓개 위치"), 8, -12);
+    const moved = await cup();
+    assert(moved.thermal.stirrerOffset > .55 && moved.thermal.stirrerLift > .37);
+    assert.equal(moved.thermal.column,reading.thermal.column);
+    await drag(h("A 열량계 온도계 깊이"), 0, -92);
+    const above = await cup();
+    assert(above.thermal.probeDepth < 1 - first.level);
+    await page.getByText("온도계 끝이 액체 밖에 있어요.", {exact:false}).waitFor();
+    assert.equal(above.thermal.column,reading.thermal.column);
+    await shot("calorimeter-depth");
+    await page.keyboard.press("Control+z");
+    await wait(220);
+    assert.deepEqual(await cup(), moved);
+    await page.setViewportSize({width:390,height:780});
+    await wait(300);
+    await shot("calorimeter-small");
+    await page.setViewportSize({width:1390,height:935});
+    await wait();
+    await pick("용기 종류","beaker");
+    assert.equal((await cup()).thermal,undefined);
+  },
   async glass({page, wait, click, shot, get, insert, drag, h, pick}) {
     await insert("유리 용기와 퇴적층");
     await shot("glass-insert");

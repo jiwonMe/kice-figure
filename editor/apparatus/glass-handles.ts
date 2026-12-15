@@ -137,7 +137,7 @@ export function glassHandles(m: GlasswareMark, base: Path) {
     if (!bulb)
       controls.push({
         x,
-        y: bottom + bottomDepth,
+        y: (t.thermal?.base ?? bottom) + bottomDepth,
         focus,
         showFor,
         label: name + ' 바닥',
@@ -191,6 +191,53 @@ export function glassHandles(m: GlasswareMark, base: Path) {
         visual: { kind: 'glassBed', size: t.bedSize },
         drag: (dx) => [[[...p, 'bed', 'size'], Math.min(w, Math.max(w / 67, round(t.bedSize + dx)))]],
       })
+    if (t.thermal) {
+      const path = [...p, 'thermal']
+      for (const part of ['probe', 'stirrer'] as const) {
+        const a = t.thermal[part]
+        if (!a) continue
+        const stir = part === 'stirrer'
+        const title = name + (stir ? ' 젓개' : ' 온도계')
+        controls.push(
+          {
+            x: a.x,
+            y: a.top,
+            focus,
+            showFor,
+            cursor: 'move',
+            label: title + ' 위치',
+            visual: { kind: 'cupStem', height: a.bottom - a.top, stir, lift: a.lift },
+            drag: (dx, dy) => [
+              [[...path, part + 'Offset'], Math.max(-0.8, Math.min(0.8, round(a.offset + dx / t.ri)))],
+              [[...path, part + 'Lift'], Math.max(0.12, Math.min(1.5, round(a.lift - dy / h)))],
+            ],
+          },
+          {
+            x: a.x,
+            y: a.bottom,
+            focus,
+            showFor,
+            cursor: 'ns-resize',
+            label: title + ' 깊이',
+            visual: { kind: 'cupTip', depth: a.depth, stir, immersed: a.immersed },
+            drag: (_, dy) => [
+              [[...path, part + 'Depth'], Math.max(0.15, Math.min(0.99, round(a.depth + dy / h)))],
+            ],
+          },
+        )
+        if (!stir)
+          controls.push({
+            x: a.x,
+            y: a.reading,
+            focus,
+            showFor,
+            cursor: 'ns-resize',
+            label: title + ' 액주',
+            visual: { kind: 'cupReading', high: a.high - a.reading, low: a.low - a.reading, value: a.column },
+            drag: (_, dy) => [[[...path, 'column'], fraction(a.column - dy / (a.low - a.high))]],
+          })
+      }
+    }
     if (t.burette) {
       const b = t.burette,
         k = [...p, 'burette'],

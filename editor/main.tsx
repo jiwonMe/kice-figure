@@ -389,7 +389,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         }
       }
       const mark = createObject(kind, state.drawing, state.doc.marks?.length ?? 0, at)
-      add(mark, false, isPiece(kind) ? firstPiece(mark as Assembly) : undefined)
+      add(mark, false, isPiece(kind) || kind === 'calorimeter' ? firstPiece(mark as Assembly) : undefined)
     }
   }
   function select(id: string, focus?: string | WireRange) {

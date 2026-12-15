@@ -7,6 +7,7 @@ import {DiagramPainter} from "../graphics/diagram.js";
 import {offsetLabel} from "../graphics/diagram-label.js";
 import {ellipse, metal, polygon} from "../graphics/projected.js";
 import {drawBurette, drawGlassStand} from "./glass-burette.js";
+import {drawCalorimeter} from "./calorimeter.js";
 import {drawBed} from "./glass-bed.js";
 import {drawTap} from "./pressure-flask.js";
 import {dimension} from "../graphics/diagram-dimension.js";
@@ -158,7 +159,7 @@ function drawLiquid(p: DiagramPainter, t: GlassFrame) {
       ? "M" + [x - r, y] + "L" + [x - ri, bottom] + "A" + [ri, bi, 0, 0, 0, x + ri, bottom] + "L" + [x + r, y] + "Z"
       : layer.outline;
     p.path(shape, 0, tone);
-    p.path(layer.top, edge, surface, flat ? "#555" : "#777");
+    p.path(layer.top, t.thermal ? s * 1.4 : edge, surface, t.thermal ? "white" : flat ? "#555" : "#777");
     if (t.beaker || t.dish)
       p.path(
         ellipse({x, y: bottom}, ri, bi),
@@ -178,6 +179,7 @@ function drawGlass(p: DiagramPainter, t: GlassFrame) {
     const group = item.type === "particleScene" ? particleScene(item) : naturalSymbols(item);
     p.marks.push({type: "group", encode: {update: {x: {value: t.anchor.x}, y: {value: t.anchor.y}}}, marks: [group]});
   }
+  if (t.thermal) return drawCalorimeter(p, t);
   if (!flask) {
     const left = x - r,
       right = x + r;

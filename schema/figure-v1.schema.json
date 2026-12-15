@@ -39216,7 +39216,8 @@
                   "dish",
                   "tube",
                   "bulb",
-                  "cone"
+                  "cone",
+                  "calorimeter"
                 ]
               },
               "width": {
@@ -39890,6 +39891,326 @@
                   "lift",
                   "width"
                 ]
+              },
+              "thermal": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "probe": {
+                    "type": "boolean"
+                  },
+                  "stirrer": {
+                    "type": "boolean"
+                  },
+                  "probeOffset": {
+                    "type": "number",
+                    "minimum": -0.8,
+                    "maximum": 0.8
+                  },
+                  "stirrerOffset": {
+                    "type": "number",
+                    "minimum": -0.8,
+                    "maximum": 0.8
+                  },
+                  "probeDepth": {
+                    "type": "number",
+                    "minimum": 0.15,
+                    "maximum": 0.99
+                  },
+                  "stirrerDepth": {
+                    "type": "number",
+                    "minimum": 0.15,
+                    "maximum": 0.99
+                  },
+                  "probeLift": {
+                    "type": "number",
+                    "minimum": 0.12,
+                    "maximum": 1.5
+                  },
+                  "stirrerLift": {
+                    "type": "number",
+                    "minimum": 0.12,
+                    "maximum": 1.5
+                  },
+                  "column": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "probeLabel": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "font": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "fill": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "dx": {
+                        "type": "number"
+                      },
+                      "dy": {
+                        "type": "number"
+                      },
+                      "fontSize": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "mathSize": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
+                      "leading": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "emptyLineHeight": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "box": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "width": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "height": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "corner": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "width",
+                          "height"
+                        ]
+                      },
+                      "circle": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "leader": {
+                        "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
+                      },
+                      "haloWidth": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ]
+                  },
+                  "stirrerLabel": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "font": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "fill": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "dx": {
+                        "type": "number"
+                      },
+                      "dy": {
+                        "type": "number"
+                      },
+                      "fontSize": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "mathSize": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
+                      "leading": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "emptyLineHeight": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "box": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "width": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "height": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "corner": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "width",
+                          "height"
+                        ]
+                      },
+                      "circle": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "leader": {
+                        "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
+                      },
+                      "haloWidth": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ]
+                  },
+                  "cupLabel": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "font": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "fill": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "dx": {
+                        "type": "number"
+                      },
+                      "dy": {
+                        "type": "number"
+                      },
+                      "fontSize": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "mathSize": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
+                      "leading": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "emptyLineHeight": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "box": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "width": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "height": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "corner": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "width",
+                          "height"
+                        ]
+                      },
+                      "circle": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "leader": {
+                        "type": "boolean"
+                      },
+                      "leaderPath": {
+                        "enum": [
+                          "xFirst",
+                          "yFirst"
+                        ]
+                      },
+                      "knockout": {
+                        "type": "boolean"
+                      },
+                      "haloWidth": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ]
+                  }
+                }
               },
               "measure": {
                 "type": "object",

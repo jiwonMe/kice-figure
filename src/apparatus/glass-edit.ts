@@ -9,6 +9,7 @@ export function glassPreset(kind: GlassKind, id: string, x: number, y: number, k
   const [width, height, depth] = {
     beaker: [111, 127, 18],
     cylinder: [120, 140, 16],
+    calorimeter: [108, 121, 18.5],
     tube: [38, 131, 6],
     dish: [115, 24, 38],
     bulb: [115, 115, 3.6],
@@ -34,6 +35,13 @@ export function makeGlass(x: number, y: number, k = 1): GlasswareMark {
       },
     ],
   };
+}
+export function makeCalorimeter(x: number, y: number, k = 1): GlasswareMark {
+  const q = glassPreset("calorimeter", "A", -25 * k, -33 * k, k);
+  q.level = 0.65;
+  q.thermal = {probeLabel: {text: "온도계", leader: true}, cupLabel: {text: "단열컵", leader: true}};
+  q.liquid = {text: "수용액", leader: true, dx: 71 * k};
+  return {type: "glassware", x, y, fontSize: 22 * k, strokeWidth: 0.9 * k, vessels: [q]};
 }
 export function makeTitration(x: number, y: number, k = 1): GlasswareMark {
   const q = glassPreset("cone", "A", 5 * k, 8 * k, k);
@@ -125,7 +133,9 @@ export function changeGlassKind(m: GlasswareMark, i: number, kind: GlassKind) {
   delete q.neck;
   delete q.neckWidth;
   q.y = t.bottom - q.height - (flaskKind(kind) ? q.width * 0.36 : 0);
-  if (flaskKind(kind)) {
+  if (kind === "calorimeter") delete q.burette;
+  else delete q.thermal;
+  if (flaskKind(kind) || kind === "calorimeter") {
     if (q.contents?.anchor === "bed") q.contents = pinContents(m, i, "base").vessels[i].contents;
     delete q.bed;
     delete q.addition;

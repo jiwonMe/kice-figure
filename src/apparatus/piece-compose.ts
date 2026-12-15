@@ -25,13 +25,14 @@ export function isPiece(s: string): s is Piece {
 const device = (key: DevicePiece) => key.slice(7) as ApparatusKind;
 const vessel = (key: GlassPiece) => key.slice(6) as GlassKind;
 export function pieceTitle(key: Piece) {
+  if (key === "glass-calorimeter") return "열량계 본체";
   return isDevice(key) ? deviceNames[device(key)] : glassNames[vessel(key)];
 }
 
 function centeredGlass(key: GlassPiece, id: string, k: number, at: Point) {
   const q = glassPreset(vessel(key), id, at.x, 0, k);
   const t = glassFrame(q, 20 * k, 1.35 * k);
-  q.y = at.y - (t.bottom + t.base - t.depth) / 2;
+  q.y = at.y - ((t.thermal?.base ?? t.bottom) + t.base + (t.thermal?.probe?.top ?? -t.depth)) / 2;
   return q;
 }
 function centeredDevice(key: DevicePiece, id: string, k: number, at: Point) {
@@ -139,15 +140,15 @@ export function placePiece(m: Assembly, key: Piece, at: Point, z: number, free =
     let near = 9,
       target: Point | undefined;
     const frame = glassFrame(q, m.fontSize ?? 20, m.strokeWidth ?? 1.35);
-    const bottom = frame.bottom + frame.base;
+    const bottom = frame.caption.y;
     if (!free)
       for (const v of m.vessels) {
         const t = glassFrame(v, m.fontSize ?? 20, m.strokeWidth ?? 1.35);
-        const dy = t.bottom + t.base - bottom;
+        const dy = t.caption.y - bottom;
         if (Math.abs(dy) * z >= near) continue;
         near = Math.abs(dy) * z;
         q.y = frame.y + dy;
-        target = {x: t.x, y: t.bottom + t.base};
+        target = {x: t.x, y: t.caption.y};
       }
     const next = {...m, vessels: [...m.vessels, q]};
     return {

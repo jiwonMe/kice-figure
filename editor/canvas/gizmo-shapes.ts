@@ -244,6 +244,9 @@ export type NaturalShape =
  | {kind:'grainDetail';angle:number;value:number}
 
 export type GlassShape =
+ | {kind:'cupStem';height:number;stir:boolean;lift:number}
+ | {kind:'cupTip';depth:number;stir:boolean;immersed:boolean}
+ | {kind:'cupReading';high:number;low:number;value:number}
  | {kind:'glassGraduations';count:number;h:number;side:number}
  | {kind:'glassClamp';width:number}
  | {kind:'glassBody';x:number;y:number;d:string;w:number;h:number}

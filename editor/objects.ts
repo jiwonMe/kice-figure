@@ -38,7 +38,7 @@ import {makeSpin} from '../src/chemistry/spin-edit'
 import {makeParticle} from '../src/chemistry/particle-edit'
 import {makePeriod} from '../src/earth/period-edit'
 import {makeNatural} from '../src/earth/natural-edit'
-import {makeGlass} from '../src/apparatus/glass-edit'
+import {makeGlass,makeCalorimeter} from '../src/apparatus/glass-edit'
 import {makeWind} from '../src/earth/wind-edit'
 import {makeGuide} from '../src/drawing/guide-edit'
 import {makeIncline} from '../src/physics/mechanics/incline-edit'
@@ -119,6 +119,7 @@ export type ObjectKind =
   | 'phaseBoundary'
   | 'vaporPressure'
   | 'waterDensity'
+  | 'calorimeter'
   | 'reactionPath'
   | 'stepPlot'
   | 'beakers'
@@ -462,6 +463,7 @@ export function createObject(
       return makePeriod(cx,cy,unit)
     case 'naturalSymbols':
       return makeNatural(cx,cy,unit)
+    case 'calorimeter': return makeCalorimeter(cx,cy,unit)
     case 'glassware':
       return makeGlass(cx,cy,unit)
     case 'windField':

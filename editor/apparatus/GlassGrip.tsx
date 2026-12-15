@@ -3,6 +3,43 @@ import type { GlassShape } from '../canvas/gizmo-shapes'
 
 export function GlassGrip({ shape: s, z }: { shape: GlassShape; z: number }) {
   switch (s.kind) {
+    case 'cupStem':
+      return (
+        <>
+          <path className="part-guide part-detail" d={'M0,0v' + s.height * z} />
+          <circle className="handle-target" r={13} />
+          <rect className="control-surface" x={-8.5} y={-10} width={17} height={20} rx={6} />
+          <path
+            className="glyph-line"
+            d={
+              s.stir
+                ? 'M2,-6V3M2,3a3 1.8 0 1 1 -6,0a3 1.8 0 1 1 6,0M1,-5H3V-2H1Z'
+                : 'M-1.5,1V-5a1.5 1.5 0 0 1 3,0V1a2.8 2.8 0 1 1 -3,0ZM0,3V-2M3,-4h1M3,-1h1'
+            }
+          />
+        </>
+      )
+    case 'cupTip':
+      return (
+        <>
+          <circle className="handle-target" r={11} />
+          <NodeGrip r={6} />
+          <path
+            className="glyph-line"
+            d={s.stir ? 'M-3,1Q0,4 3,1L3,-3' : 'M0,-3V3M-2,1L0,3L2,1'}
+            style={s.immersed ? undefined : { stroke: '#e56923' }}
+          />
+        </>
+      )
+    case 'cupReading':
+      return (
+        <>
+          <path className="part-guide part-detail" d={'M-18,' + s.high * z + 'V' + s.low * z} />
+          <circle className="handle-target" cx={-20} r={12} />
+          <path className="control-surface" d="M-3,0L-13,-6H-24A3,3 0 0 0 -27,-3V3A3,3 0 0 0 -24,6H-13Z" />
+          <path className="glyph-line" d="M-22,0H-14" />
+        </>
+      )
     case 'glassGraduations':
       return (
         <g transform={'scale(' + s.side + ',1) translate(14,0)'}>
