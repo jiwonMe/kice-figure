@@ -1,3 +1,4 @@
+import {capitalComparison, commuterPlot} from "../../src/maps/capital-comparison.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {assertFigureSchema, compileFigure, renderSVG} from "../../src/index.js";
@@ -143,4 +144,48 @@ test("templates and ordered legends retain editable owners without leaking edito
   assert.throws(() => validate({...m, referenceValue: 0}));
   assert.throws(() => validate({...m, legend: {...m.legend!, values: [10, 10]}}));
   assert.throws(() => bubbleLayout({...m, xAxis: {max: 1}}), /범위/);
+});
+test("scatter gaps keep measured coordinates across the omitted interval and invert exactly", async () => {
+  const m = commuterPlot(300, 220),
+    l = bubbleLayout(m);
+  const xs = l.x.ticks.map((t) => t.value);
+  assert.deepEqual(xs, [0, 10, 20, 30, 80, 90]);
+  for (const q of l.points) {
+    assert.equal(q.r, m.dotRadius);
+    assert.deepEqual(bubbleXY(m, q.x, q.y, false, true), {x: q.item.x, y: q.item.y});
+  }
+  assert.ok(Math.abs(l.x.position(80) - m.width * 0.8) < 1e-9);
+  assert.equal(l.x.position(35), l.x.position(75));
+  for (const dx of [-1, 0, 1]) {
+    const p = bubbleXY(m, l.x.position(35) + dx, 0, true);
+    assert.ok(p.x <= 35 || p.x >= 75);
+  }
+  assert.throws(() => bubbleLayout({...m, points: [{x: 41, y: 16, value: 1}]}), /생략 구간/);
+  assert.equal(bubbleLayout(addBubble(m)).points.length, m.points.length + 1);
+  const v = {...m, yAxis: {...m.yAxis, cut: {low: 5, high: 14, at: 0.24}}};
+  const l2 = bubbleLayout(v);
+  assert.equal(l2.breaks.length, 2);
+  assert.equal(l2.y.invert(l2.y.position(22.5)), 22.5);
+  assert.doesNotMatch(await renderSVG(validate(v)), /NaN|Infinity/);
+  const g = capitalComparison(330, 177);
+  const figure = compileFigure(assertFigureSchema({figureVersion: 1, page: {width: 660, height: 354}, marks: [g]}));
+  assert.doesNotMatch(await renderSVG(figure), /NaN|Infinity/);
+});
+test("scatter spreadsheet edits uncover hidden values and pasted two-column readings need no mock areas", () => {
+  const m = commuterPlot(300, 220);
+  const s = bubbleSheet(m, ["marks", 0]);
+  assert.equal(s.headers.length, 3);
+  assert.equal(s.rows[0].length, 3);
+  const next = s.write({row: 0, col: 1}, [["50"]])[0][1] as Chart;
+  assert.ok(!next.xAxis.cut);
+  assert.equal(next.points[0].x, 50);
+  validate(next);
+  const a = readBubbleTable(m, "가로\t세로\n2\t0\n4\t16");
+  assert.equal(a.xAxis.title!.text, "가로");
+  assert.equal(a.points[0].label, undefined);
+  const b = readBubbleTable(m, "A,4,7\nB,5,12");
+  assert.equal(b.points[1].label!.text, "B");
+  assert.throws(() => readBubbleTable(m, "A,4,7,2"), /세 열/);
+  validate(a);
+  validate(b);
 });

@@ -11,6 +11,7 @@ import {
   position,
   positive,
 } from "../diagram-schema.js";
+import {breakFields} from "./axis-break.js";
 import {numericAxis, tickLabels} from "./numeric-axis.js";
 const zero = {...number, minimum: 0};
 const dash = {...list(zero, 1), maxItems: 16};
@@ -19,6 +20,7 @@ const axis = object(
     ...numericAxis.properties,
     unit: offsetLabel,
     labelShifts: {...tickLabels, additionalProperties: object(position, ["x", "y"])},
+    cut: object(breakFields, ["low", "high", "at"]),
     breakAt: number,
     breakSize: positive,
   },
@@ -69,6 +71,7 @@ export const bubbleChart = {
       gridDash: dash,
       fill: id,
       stroke: id,
+      dotRadius: positive,
       circleWidth: zero,
       tickSize: positive,
       annotations,
@@ -76,5 +79,5 @@ export const bubbleChart = {
     [...base, "width", "height", "xAxis", "yAxis", "referenceValue", "referenceRadius", "points"],
   ),
   description:
-    "원 중심을 xAxis와 yAxis의 데이터 좌표에 놓고 points[].value에 비례하는 면적으로 그린다. referenceValue일 때 referenceRadius가 되며 legend.values도 같은 단위다.",
+    "원 중심을 xAxis와 yAxis의 데이터 좌표에 놓고 points[].value에 비례하는 면적으로 그린다. referenceValue일 때 referenceRadius가 되며 legend.values도 같은 단위다. 산점도는 dotRadius로 모든 점의 크기를 고정한다. xAxis.cut 또는 yAxis.cut의 low와 high 사이는 비워야 한다. at은 최솟값부터 생략선까지의 거리 비율이다.",
 };

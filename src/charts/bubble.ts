@@ -7,7 +7,7 @@ import {bubbleLayout, tickPosition} from "./bubble-geometry.js";
 import {printAreaKey} from "./area-key.js";
 
 export function bubbleChart(m: Chart) {
-  const {axes, w, h, fs, sw, circleWidth, tickSize, points, legend, origin, title} = bubbleLayout(m);
+  const {axes, breaks, w, h, fs, sw, circleWidth, tickSize, points, legend, origin, title} = bubbleLayout(m);
   const p = new DiagramPainter(sw);
   if (m.grid !== false) {
     for (const {scale, horizontal} of axes)
@@ -36,12 +36,16 @@ export function bubbleChart(m: Chart) {
       const pt = tickPosition(a, u, tick, tickSize);
       p.text(pt.x, pt.y, tick.label, {fontSize: tickSize, align: u ? "center" : "right"}, labels, String(tick.value));
     }
-    if (a.breakAt !== undefined && a.breakAt >= scale.min && a.breakAt <= scale.max) {
+    if (!a.cut && a.breakAt !== undefined && a.breakAt >= scale.min && a.breakAt <= scale.max) {
       const at = scale.position(a.breakAt);
       axisBreak(p, u ? {x: at, y: 0} : {x: 0, y: at}, u, a.breakSize ?? fs * 0.54, sw);
     }
     offsetLabel(p, a.title, t, fs);
     offsetLabel(p, a.unit, unit, fs);
+  }
+  for (const b of breaks) {
+    p.path(b.mask, 0, "white");
+    p.path(b.d, b.cut.strokeWidth ?? sw * 0.83);
   }
   offsetLabel(p, m.origin, origin, tickSize);
   offsetLabel(p, m.title, title, fs);

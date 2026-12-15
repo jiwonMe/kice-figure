@@ -46,7 +46,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
     lengths("exitOffset entryOffset separation pairOffset labelGap margin padding secondBend rounding startGap endGap"),
   ],
   radarChart: [17,1,lengths("extend tickLength labelGap minLabelInset tickHalo tickSize gridWidth padding swatchWidth swatchHeight rowHeight")],
-  bubbleChart: [17,1,lengths("referenceRadius circleWidth tickLength labelGap minLabelInset tickSize gridWidth breakSize padding guideLength labelSpacing lineWidth center")],
+  bubbleChart: [17,1,lengths("dotRadius gap amplitude wavelength referenceRadius circleWidth tickLength labelGap minLabelInset tickSize gridWidth breakSize padding guideLength labelSpacing lineWidth center")],
   comboChart: [
     17,
     1,

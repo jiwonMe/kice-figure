@@ -31263,6 +31263,44 @@
                 ]
               }
             },
+            "cut": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "low": {
+                  "type": "number"
+                },
+                "high": {
+                  "type": "number"
+                },
+                "at": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "gap": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "wavelength": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "amplitude": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "strokeWidth": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "low",
+                "high",
+                "at"
+              ]
+            },
             "breakAt": {
               "type": "number"
             },
@@ -31527,6 +31565,44 @@
                   "y"
                 ]
               }
+            },
+            "cut": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "low": {
+                  "type": "number"
+                },
+                "high": {
+                  "type": "number"
+                },
+                "at": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "gap": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "wavelength": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "amplitude": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "strokeWidth": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "low",
+                "high",
+                "at"
+              ]
             },
             "breakAt": {
               "type": "number"
@@ -32057,6 +32133,10 @@
           "type": "string",
           "pattern": "\\S"
         },
+        "dotRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
         "circleWidth": {
           "type": "number",
           "minimum": 0
@@ -32315,7 +32395,7 @@
         "referenceRadius",
         "points"
       ],
-      "description": "원 중심을 xAxis와 yAxis의 데이터 좌표에 놓고 points[].value에 비례하는 면적으로 그린다. referenceValue일 때 referenceRadius가 되며 legend.values도 같은 단위다."
+      "description": "원 중심을 xAxis와 yAxis의 데이터 좌표에 놓고 points[].value에 비례하는 면적으로 그린다. referenceValue일 때 referenceRadius가 되며 legend.values도 같은 단위다. 산점도는 dotRadius로 모든 점의 크기를 고정한다. xAxis.cut 또는 yAxis.cut의 low와 high 사이는 비워야 한다. at은 최솟값부터 생략선까지의 거리 비율이다."
     },
     "examDialogue": {
       "type": "object",

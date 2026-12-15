@@ -13,13 +13,13 @@ export const sections: [string, Kind[]][] = [
   ['확률과 통계', [...kitPresetIds,'normalTable','distributionTable']],
   ['장치 부품', devicePieces],
   ['유리 용기', glassPieces],
-  ['그래프와 표', ['radarChart', 'bubbleChart', 'comboChart', 'annualChart', 'shareChart', 'groupedChart', 'climateChart', 'rainPlot', 'monthlyChart', 'climateDelta', 'rainPanels', 'siteClimates', 'demographicChart', 'compositionChart', 'numberLine', 'columnChart', 'bars', 'lineChart', 'scatter', 'quadrantPlot', 'deviationPlot', 'stepPlot', 'signalPlot', 'table', 'crossTable', 'radialDiagram', 'symbolLegend']],
+  ['그래프와 표', ['radarChart', 'bubbleChart', 'commuterPlot', 'comboChart', 'annualChart', 'shareChart', 'groupedChart', 'climateChart', 'rainPlot', 'monthlyChart', 'climateDelta', 'rainPanels', 'siteClimates', 'demographicChart', 'compositionChart', 'numberLine', 'columnChart', 'bars', 'lineChart', 'scatter', 'quadrantPlot', 'deviationPlot', 'stepPlot', 'signalPlot', 'table', 'crossTable', 'radialDiagram', 'symbolLegend']],
   ['도식과 과정', ['directRoute', 'routeStrip', 'compareRoutes', 'flowDiagram', 'decisionFlow', 'decisionKey', 'critiqueFlow', 'critiqueKey', 'flowCycle', 'setDiagram', 'intervalStrip', 'eventTimeline', 'contourDrawing']],
   ['물리학', ['trajectory', 'motionTrack', 'pendulum', 'apparatusScene', 'pulleyExperiment', 'scaleExperiment', 'soundExperiment', 'rayDiagram', 'opticalBench', 'fringePattern', 'wavefronts', 'statePath', 'circuit', 'railCircuit', 'chargedBodies', 'magneticMoments', 'fieldLines', 'inductionLoop', 'inclineTrack', 'fieldDiagram']],
   ['화학', ['phaseBoundary', 'vaporPressure', 'waterDensity', 'waterMolecule', 'waterNetwork', 'reactionPath', 'molecule', 'electronShell', 'orbitalBoxes', 'pointCloud', 'energyLevels', 'spectrum', 'vesselSystem', 'beakers', 'calorimeter', 'glassware', 'manometer', 'crystalCell', 'latticeNetwork', 'particleScene']],
   ['생명과학', ['pedigree', 'nerveDiagram', 'chromosomeSet', 'divisionTree', 'readingStrip', 'locusTrack', 'sarcomere', 'cladogram']],
   ['지구과학', ['isolineMap', 'flatProfile', 'terrainProfile', 'profileLevels', 'seismicStations', 'seismicMap', 'seismicPair', 'seismicCandidates', 'seismicSection', 'pressureMap', 'sedimentSurface', 'dishPair', 'crackSample', 'rippleSample', 'sedimentBlock', 'strata', 'windField', 'oceanWave', 'orbitSystem', 'periodChart', 'tetrahedralNet', 'naturalSymbols']],
-  ['지도', ['worldMap', 'koreaMap', 'windMap', 'gridMap', 'emptyGridMap', 'terrainMap', 'emptyField', 'studyAreas', 'coordinateGrid', 'mapLegend']],
+  ['지도', ['worldMap', 'koreaMap', 'capitalDistrict', 'capitalComparison', 'windMap', 'gridMap', 'emptyGridMap', 'terrainMap', 'emptyField', 'studyAreas', 'coordinateGrid', 'mapLegend']],
 ]
 
 export const hasPreview = (kind:Kind) => kind !== 'mathBlank' && kind !== 'bitmapPlate' && kind !== 'image' && kind !== 'text' && kind !== 'circuit' && kind !== 'fraction'

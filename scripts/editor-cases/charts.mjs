@@ -2,6 +2,53 @@ import assert from "node:assert/strict";
 import {selectChoice} from "./select.mjs";
 
 export default {
+  async capitalComparison({page, insert, get, wait, shot}) {
+    await insert("수도권 비교 산점도");
+    const group = await get();
+    assert.deepEqual(
+      group.marks.map((m) => m.type),
+      ["bubbleChart", "koreaMap"],
+    );
+    assert.equal(group.marks[1].districtView.province, "11");
+    await page.locator("svg path[stroke-width]").first().waitFor({state: "attached"});
+    await wait(550);
+    await page.keyboard.press("Escape");
+    await shot("capital-comparison");
+  },
+  async commuterPlot({page, wait, shot, h, get, drag, insert, pick}) {
+    await insert("통근·통학 산점도");
+    const initial = await get();
+    assert.equal(initial.xAxis.cut.low, 35);
+    assert.equal(initial.points.at(-1).x, 84.5);
+    await drag(h("가로축 생략선 위치"), -39, 0);
+    const moved = await get();
+    assert.ok(moved.xAxis.cut.at < 0.7);
+    assert.deepEqual(moved.points, initial.points);
+    await shot("commuter-cut");
+    await drag(h("(라) 점 위치"), -12, 0);
+    const q = await get();
+    assert.ok(q.points[3].x >= 75 && q.points[3].x < 84.5);
+    await drag(h("(라) · 모든 점 반지름", ".handle-target"), 6, 0);
+    const resized = await get();
+    assert.ok(resized.dotRadius > q.dotRadius);
+    assert.deepEqual(resized.points, q.points);
+    const btn = (name) => page.getByRole("group", {name: "산점도 편집"}).getByRole("button", {name, exact: true});
+    await btn("표 붙여넣기").click();
+    const data = page.getByRole("textbox", {name: "산점도 표 붙여넣기"});
+    await data.fill("기온\t인구\n10\t14\n25\t4\n14\t9");
+    await data.press("Control+Enter");
+    await wait(240);
+    const paste = await get();
+    assert.deepEqual(
+      paste.points.map((q) => q.x),
+      [10, 25, 14],
+    );
+    assert.equal(paste.yAxis.title.text, "인구");
+    assert.equal(paste.xAxis.cut, undefined);
+    await pick("표현 방식", "area");
+    assert.equal((await get()).dotRadius, undefined);
+    assert.deepEqual((await get()).points, paste.points);
+  },
   async rainfall({page, insert, wait, get, shot, h, drag}) {
     await insert("월별 누적 강수량과 기온");
     const dialog = page.getByRole("dialog", {name: "월별 강수량과 평균 기온"});

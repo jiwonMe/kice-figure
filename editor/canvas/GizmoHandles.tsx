@@ -694,7 +694,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'rangeBand':return label+' · Shift 방향 고정'
     case 'radarGrip':return label+' · '+shape.tip
     case 'bubbleCenter':return label+' · 좌표 이동 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절'
-    case 'bubbleRadius':return shape.scale?'기준 반지름 · 모든 원과 범례를 함께 확대·축소':label+' · 둘레를 끌어 이 원의 크기 값 조절'
+    case 'bubbleRadius':return shape.fixed?'다이아몬드를 끌어 모든 점 크기 조절':shape.scale?'기준 반지름 · 모든 원과 범례를 함께 확대·축소':label+' · 둘레를 끌어 이 원의 크기 값 조절'
     case 'comboAnchor':return label+' · 좌우로 끌기 · Shift 관측값에 맞춤 · Ctrl/⌘ 이름표 함께 이동'
     case 'comboCategories':return label+' · 0선 또는 아래쪽으로 끌기 · Shift 가까운 쪽에 맞춤 · Ctrl/⌘ 간격만 조절'
     case 'comboHeading':return label+' · 위아래로 끌어 묶음 제목을 함께 이동 · Shift 기본 간격'
@@ -1008,8 +1008,8 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'ratioGrip':
     case 'typeSpacing':return formatSize(s.value)
     case 'radarGrip':return formatSize(s.value)+(s.part==='rotate'?'°':s.part==='edge'?'%':'')
-    case 'bubbleCenter':return '('+formatSize(s.x)+', '+formatSize(s.y)+') · '+formatSize(s.value)
-    case 'bubbleRadius':return (s.scale?'기준 반지름 ':'크기 값 ')+formatSize(s.value)
+    case 'bubbleCenter':return '('+formatSize(s.x)+', '+formatSize(s.y)+')'+(s.fixed?'':' · '+formatSize(s.value))
+    case 'bubbleRadius':return (s.fixed?'점 반지름 ':s.scale?'기준 반지름 ':'크기 값 ')+formatSize(s.value)
     case 'comboAnchor':return Number.isInteger(s.at)?s.title:formatSize(s.at+1)+'번째'
     case 'comboNode':
     case 'comboLimit':

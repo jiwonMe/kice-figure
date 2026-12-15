@@ -41,8 +41,14 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
     if (x < 0 || x > m.width || y > 0 || y < -m.height) return
     const point = bubbleXY(m, x, y, e.shiftKey, e.ctrlKey || e.metaKey)
     const l = bubbleLayout(m),
-      value = m.referenceValue / 2
-    return { point, x: l.x.position(point.x), y: l.y.position(point.y), r: areaRadius(m, value), value }
+      value = m.dotRadius ? m.referenceValue : m.referenceValue / 2
+    return {
+      point,
+      x: l.x.position(point.x),
+      y: l.y.position(point.y),
+      r: m.dotRadius ?? areaRadius(m, value),
+      value,
+    }
   }
   const track = (e: Press) => preview(place(e))
   function start(e: Press) {
@@ -51,7 +57,7 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
     preview(anchor)
     const proposed = (dx: number, dy: number, event: Press) => {
       const distance = Math.hypot(dx, dy)
-      if (distance * z < 4) return anchor
+      if (m.dotRadius || distance * z < 4) return anchor
       const value = bubbleSize(m, distance, event.shiftKey, event.ctrlKey || event.metaKey)
       return { ...anchor, value, r: areaRadius(m, value) }
     }
@@ -93,7 +99,12 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
       <Badge
         x={ghost.x * z}
         y={(ghost.y - ghost.r) * z - 20}
-        text={formatSize(ghost.point.x) + ', ' + formatSize(ghost.point.y) + ' · 크기 ' + formatSize(ghost.value)}
+        text={
+          formatSize(ghost.point.x) +
+          ', ' +
+          formatSize(ghost.point.y) +
+          (m.dotRadius ? '' : ' · 크기 ' + formatSize(ghost.value))
+        }
       />
     </g>
   )
@@ -103,13 +114,13 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
       data-slot="plot-ink"
       data-paste={mode === 'paste' || undefined}
       role="group"
-      aria-label="거품 그래프 편집"
+      aria-label={m.dotRadius ? '산점도 편집' : '거품 그래프 편집'}
       onWheel={(e) => e.stopPropagation()}
       onPointerDown={(e) => e.stopPropagation()}
     >
       {mode === 'paste' ? (
         <ChartPaste
-          name="거품 그래프 표 붙여넣기"
+          name={m.dotRadius ? '산점도 표 붙여넣기' : '거품 그래프 표 붙여넣기'}
           value={input}
           change={(v) => {
             type(v)
@@ -118,15 +129,23 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
           error={error}
           close={finish}
           apply={apply}
-          hint="기호 · 가로 값 · 세로 값 · 크기 값 순서로 붙여넣으세요. 첫 행에 제목을 넣으면 축과 범례에 사용합니다."
-          placeholder={'기호\t가로\t세로\t크기\nA\t10\t4\t800\nB\t14\t6\t1500'}
+          hint={
+            m.dotRadius
+              ? '가로 값 · 세로 값 두 열을 붙여넣으세요. 첫 열에 기호를 추가하거나 첫 행에 축 제목을 넣을 수 있어요.'
+              : '기호 · 가로 값 · 세로 값 · 크기 값 순서로 붙여넣으세요. 첫 행에 제목을 넣으면 축과 범례에 사용합니다.'
+          }
+          placeholder={
+            m.dotRadius
+              ? '기호\t가로\t세로\nA\t12\t21\nB\t81\t25'
+              : '기호\t가로\t세로\t크기\nA\t10\t4\t800\nB\t14\t6\t1500'
+          }
         />
       ) : (
         <>
           <div className="plot-ink-row column-hint">
             <button
-              title="클릭해 원 추가 · 드래그로 크기 지정"
-              aria-label="원 그리기"
+              title={m.dotRadius ? '클릭해 점 추가' : '클릭해 원 추가 · 드래그로 크기 지정'}
+              aria-label={m.dotRadius ? '점 찍기' : '원 그리기'}
               aria-pressed={active && !restart}
               onClick={() => {
                 if (active && !restart) finish()
@@ -136,11 +155,12 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
                 }
               }}
             >
-              <CirclePlus />원 그리기
+              <CirclePlus />
+              {m.dotRadius ? '점 찍기' : '원 그리기'}
             </button>
             <button
-              title="첫 원을 놓으면 예시 값을 비웁니다"
-              aria-label="처음부터 원 그리기"
+              title={m.dotRadius ? '첫 점을 찍으면 예시 값을 비웁니다' : '첫 원을 놓으면 예시 값을 비웁니다'}
+              aria-label={m.dotRadius ? '처음부터 점 찍기' : '처음부터 원 그리기'}
               aria-pressed={active && restart}
               onClick={() => {
                 if (active && restart) finish()
@@ -174,15 +194,20 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
               <ClipboardPaste />표 붙여넣기
             </button>
             {active && (
-              <button className="plot-submit" title="완료 · Esc" aria-label="원 그리기 완료" onClick={finish}>
+              <button
+                className="plot-submit"
+                title="완료 · Esc"
+                aria-label={m.dotRadius ? '점 찍기 완료' : '원 그리기 완료'}
+                onClick={finish}
+              >
                 <Check />
               </button>
             )}
           </div>
           {active && (
             <small>
-              {restart ? '첫 원을 놓으면 기존 값이 지워집니다 · ' : ''}중심에서 둘레까지 끌기 · Shift 눈금 맞춤 ·
-              Ctrl/⌘ 정밀 조절
+              {restart ? '처음 놓을 때 기존 값이 지워집니다 · ' : ''}
+              {m.dotRadius ? '눌러서 점 추가' : '중심에서 둘레까지 끌기'} · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절
             </small>
           )}
         </>

@@ -7,10 +7,19 @@ import { round, type Path } from '../model'
 import type { Drag, Handle } from '../canvas/gizmo'
 import { offsetGrip } from '../properties/label-handles'
 export type BubbleShape =
-  | { kind: 'bubbleCenter'; radius: number; left: number; bottom: number; value: number; x: number; y: number }
-  | { kind: 'bubbleRadius'; radius: number; value: number; scale: boolean }
+  | {
+      kind: 'bubbleCenter'
+      fixed?: boolean
+      radius: number
+      left: number
+      bottom: number
+      value: number
+      x: number
+      y: number
+    }
+  | { kind: 'bubbleRadius'; fixed?: boolean; radius: number; value: number; scale: boolean }
 export function bubbleHandles(m: Chart, base: Path): Handle[] {
-  const { axes, fs, legend, w, h, points, title, origin } = bubbleLayout(m)
+  const { axes, breaks, fs, legend, w, h, points, title, origin } = bubbleLayout(m)
   const handles: Handle[] = [],
     radii: Handle[] = [],
     labels: Handle[] = []
@@ -18,7 +27,7 @@ export function bubbleHandles(m: Chart, base: Path): Handle[] {
   for (const q of [...points].sort((a, b) => b.r - a.r)) {
     const { item, i, x, y, r } = q
     const focus = 'points:' + i
-    const name = q.label?.text || '원 ' + (i + 1)
+    const name = q.label?.text || (m.dotRadius ? '점 ' : '원 ') + (i + 1)
     const path = [...base, 'points', i]
     const move: Drag = (dx, dy, shift, free) => {
       const pt = bubbleXY(m, x + dx, y + dy, shift, free)
@@ -32,22 +41,65 @@ export function bubbleHandles(m: Chart, base: Path): Handle[] {
       y,
       focus,
       cursor: 'move',
-      label: name + ' 원 중심',
-      visual: { kind: 'bubbleCenter', radius: r, left: -x, bottom: -y, x: item.x, y: item.y, value: item.value },
+      label: name + (m.dotRadius ? ' 점 위치' : ' 원 중심'),
+      visual: {
+        kind: 'bubbleCenter',
+        fixed: !!m.dotRadius,
+        radius: r,
+        left: -x,
+        bottom: -y,
+        x: item.x,
+        y: item.y,
+        value: item.value,
+      },
       drag: move,
       nudge: (dx, dy) => move(dx, dy, false, true),
     })
-    radii.push({
-      x: x + r,
-      y,
-      focus,
-      cursor: 'ew-resize',
-      label: name + ' 크기 값',
-      visual: { kind: 'bubbleRadius', radius: r, value: item.value, scale: false },
-      showFor: r < 6 ? [focus] : undefined,
-      drag: (dx, _, shift, free) => [[[...path, 'value'], bubbleSize(m, r + dx, shift, free)]],
-    })
+    if (m.dotRadius)
+      radii.push({
+        x: x + r,
+        y,
+        focus,
+        cursor: 'ew-resize',
+        label: name + ' · 모든 점 반지름',
+        visual: { kind: 'bubbleRadius', fixed: true, radius: r, value: r, scale: true },
+        showFor: [focus],
+        drag: (dx, _, shift, free) => [
+          [
+            [...base, 'dotRadius'],
+            Math.min(120, Math.max(0.2, free ? compact(r + dx) : shift ? Math.round(r + dx) : round(r + dx))),
+          ],
+        ],
+      })
+    else
+      radii.push({
+        x: x + r,
+        y,
+        focus,
+        cursor: 'ew-resize',
+        label: name + ' 크기 값',
+        visual: { kind: 'bubbleRadius', radius: r, value: item.value, scale: false },
+        showFor: r < 6 ? [focus] : undefined,
+        drag: (dx, _, shift, free) => [[[...path, 'value'], bubbleSize(m, r + dx, shift, free)]],
+      })
     if (q.label) add(offsetGrip(q.label, q, fs, [...path, 'label'], focus, name + ' 기호', 0, q.dy))
+  }
+  for (const { horizontal, x, y, d, cut } of breaks) {
+    const id = horizontal ? 'xAxis' : 'yAxis'
+    handles.push({
+      x,
+      y,
+      focus: id,
+      label: (horizontal ? '가로' : '세로') + '축 생략선 위치',
+      cursor: horizontal ? 'ew-resize' : 'ns-resize',
+      visual: { kind: 'columnBreak', x, y, horizontal, d, value: cut.at },
+      drag: (dx, dy, shift) => [
+        [
+          [...base, id, 'cut', 'at'],
+          shift ? 0.5 : Math.min(0.99, Math.max(0.01, compact(cut.at + (horizontal ? dx / w : -dy / h)))),
+        ],
+      ],
+    })
   }
   for (const { id, axis, title, unit, horizontal, scale } of axes) {
     const name = horizontal ? '가로' : '세로'
@@ -115,7 +167,7 @@ export function bubbleHandles(m: Chart, base: Path): Handle[] {
     x: w,
     y: -h,
     focus: 'chart',
-    label: '거품 그래프 크기',
+    label: m.dotRadius ? '산점도 크기' : '거품 그래프 크기',
     cursor: 'nesw-resize',
     visual: { kind: 'frameCorner', w, h, left: false, top: true },
     drag: (dx, dy, shift) => {

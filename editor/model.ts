@@ -163,6 +163,7 @@ export function label(m: RecordNode, i: number): string {
       (part === 'grid' ? '격자선' : part === 'ticks' ? '눈금' : '레이블')
     )
   }
+  if (m.type === 'bubbleChart' && m.dotRadius) return '산점도'
   return names[m.type] ?? m.type
 }
 export type PrimitiveTool = 'text' | 'rect' | 'rule' | 'circle'

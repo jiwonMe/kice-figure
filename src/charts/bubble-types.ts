@@ -1,12 +1,15 @@
 import type {AreaLegend, AreaScale} from "./area-key.js";
 import type {DiagramAnnotation, DiagramPoint} from "../graphics/diagram-types.js";
 import type {OffsetLabel} from "../graphics/diagram-label.js";
+import type {AxisCut, WaveStyle} from "./axis-break.js";
 import type {NumericAxis} from "./numeric-axis.js";
 
 export interface BubbleAxis extends NumericAxis {
   unit?: OffsetLabel;
   /** Individual printed tick adjustments. The grid and values stay in place. */
   labelShifts?: Record<string, DiagramPoint>;
+  /** A real numeric gap, independent from the decorative axis symbol. */
+  cut?: AxisCut & WaveStyle;
   breakAt?: number;
   breakSize?: number;
 }
@@ -28,6 +31,8 @@ export interface BubbleChartMark extends DiagramPoint, AreaScale {
   xAxis: BubbleAxis;
   yAxis: BubbleAxis;
   points: BubblePoint[];
+  /** A fixed-size scatter plot. Keep any measured areas available for switching back. */
+  dotRadius?: number;
   legend?: BubbleLegend;
   title?: OffsetLabel;
   origin?: OffsetLabel;

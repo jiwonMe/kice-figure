@@ -56,6 +56,16 @@ export function resizeBubble(m: Chart, w: number, h: number) {
 }
 export function fitBubble(m: Chart, all = false): Chart {
   function axis(a: BubbleAxis, values: number[]) {
+    if (a.cut) {
+      const {cut, ...rest} = a;
+      if (all || values.some((v) => v > cut.low && v < cut.high)) {
+        a = rest;
+        if (a.step && ((a.max - (a.min ?? 0)) * (a.subdivisions ?? 1)) / a.step >= 512) {
+          a.step = niceStep(a.max - (a.min ?? 0));
+          delete a.subdivisions;
+        }
+      }
+    }
     const lo = Math.min(...values),
       hi = Math.max(...values);
     if (!all && lo >= (a.min ?? 0) && hi <= a.max) return a;
@@ -83,7 +93,7 @@ export function fitBubble(m: Chart, all = false): Chart {
     ),
   };
   const high = Math.max(...m.points.map((p) => p.value));
-  if (high > 0 && (all || high > m.referenceValue * 4)) {
+  if (!m.dotRadius && high > 0 && (all || high > m.referenceValue * 4)) {
     const unit = niceStep(high);
     const value = compact(Math.ceil(high / unit - 1e-9) * unit);
     next.referenceValue = value;
@@ -96,14 +106,16 @@ export function fitBubble(m: Chart, all = false): Chart {
 }
 export function bubbleXY(m: Chart, px: number, py: number, shift = false, precise = false) {
   function at(a: BubbleAxis, length: number, p: number) {
-    const scale = numericScale(a, length);
+    const scale = numericScale(a, length, 1, a.cut);
     const value = scale.invert(p);
     const step = shift ? scale.interval : scale.interval / 20;
-    return clamp(
+    const result = clamp(
       compact(precise ? value : scale.min + Math.round((value - scale.min) / step) * step),
       scale.min,
       scale.max,
     );
+    if (a.cut && scale.omitted?.(result)) return value <= a.cut.low ? a.cut.low : a.cut.high;
+    return result;
   }
   return {x: at(m.xAxis, m.width, px), y: at(m.yAxis, m.height, -py)};
 }
@@ -112,13 +124,17 @@ export function bubbleSize(m: Chart, r: number, shift = false, precise = false) 
   const step = m.referenceValue / (shift ? 10 : 200);
   return compact(precise || !raw ? raw : Math.max(1, Math.round(raw / step)) * step);
 }
-export function addBubble(m: Chart, location?: {x: number; y: number}, value = m.referenceValue / 2): Chart {
+export function addBubble(
+  m: Chart,
+  location?: {x: number; y: number},
+  value = m.dotRadius ? m.referenceValue : m.referenceValue / 2,
+): Chart {
   if (m.points.length >= 512) return m;
   const i = m.points.length;
   let xy = location;
   if (!xy) {
-    const xs = numericScale(m.xAxis, m.width),
-      ys = numericScale(m.yAxis, m.height, -1);
+    const xs = numericScale(m.xAxis, m.width, 1, m.xAxis.cut),
+      ys = numericScale(m.yAxis, m.height, -1, m.yAxis.cut);
     let best = -Infinity;
     // A new centre starts in the largest open cell rather than on another symbol.
     for (const x of [2, 3, 1, 4])
@@ -152,8 +168,15 @@ function fillPoints(m: Chart, row: number, col: number, values: string[][]) {
   if (values.length + row > 512) throw Error("거품 그래프에는 최대 512개 원을 넣을 수 있습니다.");
   for (const [dr, line] of values.entries()) {
     const i = dr + row;
+    if (m.dotRadius && line.length + col > 3) throw Error("산점도는 기호, 가로 값, 세로 값 세 열로 붙여넣으세요.");
     if (line.length + col > 4) throw Error("기호, 가로 값, 세로 값, 크기 값 네 열까지 넣을 수 있습니다.");
-    const p: BubblePoint = {...(points[i] ?? {x: m.xAxis.min ?? 0, y: m.yAxis.min ?? 0, value: m.referenceValue / 2})};
+    const p: BubblePoint = {
+      ...(points[i] ?? {
+        x: m.xAxis.min ?? 0,
+        y: m.yAxis.min ?? 0,
+        value: m.dotRadius ? m.referenceValue : m.referenceValue / 2,
+      }),
+    };
     for (const [dc, text] of line.entries()) {
       const j = col + dc;
       if (j === 0) {
@@ -172,9 +195,14 @@ export function bubbleSheet(m: Chart, path: Path): Sheet {
       "기호",
       m.xAxis.title?.text.replaceAll("\n", "") || "가로 값",
       m.yAxis.title?.text.replaceAll("\n", "") || "세로 값",
-      m.legend?.title?.text.replaceAll("\n", "") || "크기 값",
+      ...(m.dotRadius ? [] : [m.legend?.title?.text.replaceAll("\n", "") || "크기 값"]),
     ],
-    rows: m.points.map((p) => [{value: p.label?.text ?? ""}, {value: p.x}, {value: p.y}, {value: p.value}]),
+    rows: m.points.map((p) => [
+      {value: p.label?.text ?? ""},
+      {value: p.x},
+      {value: p.y},
+      ...(m.dotRadius ? [] : [{value: p.value}]),
+    ]),
     write: ({row, col}, values) => write(fitBubble(fillPoints(m, row, col, values))),
     append: () => write(addBubble(m)),
     removeRow: (i) => write(removeBubblePart(m, "points:" + i)),
@@ -182,7 +210,11 @@ export function bubbleSheet(m: Chart, path: Path): Sheet {
 }
 export function readBubbleTable(m: Chart, raw: string) {
   const rows = parseClipboard(raw, raw.includes("\t") ? "\t" : ",").filter((r) => r.some((s) => s.trim()));
-  if (!rows.length || rows.some((r) => r.length !== 4))
+  if (m.dotRadius) {
+    if (rows.length && rows.every((r) => r.length === 2)) for (const r of rows) r.unshift("");
+    else if (!rows.length || rows.some((r) => r.length !== 3))
+      throw Error("가로 값, 세로 값 두 열 또는 맨 앞에 기호를 더한 세 열을 붙여넣으세요.");
+  } else if (!rows.length || rows.some((r) => r.length !== 4))
     throw Error("기호, 가로 값, 세로 값, 크기 값 네 열을 붙여넣으세요.");
   const header =
     rows.length > 1 &&
@@ -193,17 +225,22 @@ export function readBubbleTable(m: Chart, raw: string) {
       : undefined;
   const next = fillPoints({...m, points: []}, 0, 0, rows);
   if (header) {
-    function caption(a: BubbleAxis, text: string):BubbleAxis {
-      const {unit,labels,labelShifts,...rest}=a;
-      const parts=/^(.+?)\s*(\([^()]+\))$/.exec(text.trim());
-      return {...rest,title:{...a.title,text:parts?.[1]??text.trim()},...(parts && {unit:{...unit,text:parts[2]}})};
+    function caption(a: BubbleAxis, text: string): BubbleAxis {
+      const {unit, labels, labelShifts, ...rest} = a;
+      const parts = /^(.+?)\s*(\([^()]+\))$/.exec(text.trim());
+      return {
+        ...rest,
+        title: {...a.title, text: parts?.[1] ?? text.trim()},
+        ...(parts && {unit: {...unit, text: parts[2]}}),
+      };
     }
-    next.xAxis=caption(m.xAxis, header[1]);
-    next.yAxis=caption(m.yAxis, header[2]);
-    next.legend = {
-      ...(m.legend ?? {x: m.width + 12, y: -m.height, values: [m.referenceValue]}),
-      title: {...m.legend?.title, text: header[3]},
-    };
+    next.xAxis = caption(m.xAxis, header[1]);
+    next.yAxis = caption(m.yAxis, header[2]);
+    if (!m.dotRadius)
+      next.legend = {
+        ...(m.legend ?? {x: m.width + 12, y: -m.height, values: [m.referenceValue]}),
+        title: {...m.legend?.title, text: header[3]},
+      };
   }
   return fitBubble(next, true);
 }

@@ -1256,7 +1256,8 @@ export function Inspector({
             <LayerIcon m={m} />
           </span>
           <b>
-            {m.type === 'signalPlot' ? signalName(m as SignalPlotMark)
+            {m.type === 'bubbleChart' && m.dotRadius ? '산점도'
+              : m.type === 'signalPlot' ? signalName(m as SignalPlotMark)
               : (m.type === 'glassware' && m.vessels?.length === 1) || (['group','drawingGuide','contourDrawing'].includes(m.type) && !m.name)
               ? label(m, Number(id.split('.').at(-1)))
               : (names[m.type] ?? m.type ?? '아트보드')}

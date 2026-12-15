@@ -12,6 +12,20 @@ export function BubbleGrip({ shape: s, z }: { shape: BubbleShape; z: number }) {
         <path className="glyph-line" d="M-2.4 0H2.4M0 -2.4V2.4" />
       </>
     )
+  if (s.fixed) {
+    const offset = Math.max(0, 22 - r)
+    return (
+      <>
+        <path className="part-guide" d={`M0 0H${offset}`} pointerEvents="none" />
+        <g transform={`translate(${offset} 0)`}>
+          <circle className="handle-target" r={9} />
+          <path className="control-surface" d="M0 -5L5 0L0 5L-5 0Z" />
+          <path className="part-line part-detail" d="M-8 -3L-11 0L-8 3M8 -3L11 0L8 3" />
+          <path className="glyph-line" d="M-2.5 0H2.5" />
+        </g>
+      </>
+    )
+  }
   return (
     <>
       <circle className="handle-target" r={9} />
