@@ -305,6 +305,25 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
                 </>
               )}
               {num(['tickLength'], '눈금 길이', fs * 0.35, 0, 100)}
+              {groups.length > 1 && (
+                <>
+                  <Pick
+                    label="범주 구분선"
+                    value={m.categoryTickLength ? 'on' : 'off'}
+                    options={[
+                      ['off', '없음'],
+                      ['on', '막대 사이'],
+                    ]}
+                    change={(v) =>
+                      v === 'on'
+                        ? set(['categoryTickLength'], Math.min(l.range, fs * 0.35))
+                        : clear(['categoryTickLength'])
+                    }
+                  />
+                  {!!m.categoryTickLength &&
+                    num(['categoryTickLength'], '구분선 길이', fs * 0.35, 0, l.range, 0.5)}
+                </>
+              )}
               {!m.ticks ? (
                 <>
                   {num(['divisions'], '구간 수', 4, 0, 100, 1)}

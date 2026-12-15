@@ -280,7 +280,8 @@ function lineRuns(rawText: string, faces: PrintFaces, face?: string): GlyphRun[]
   }
   const text = rawText.normalize("NFC");
   const hasHangul = /\p{Script=Hangul}/u.test(text);
-  const tokens = /\*([^*]+)\*|([_^])(?:\{([^}]+)\}|([a-zA-Z0-9+−-]))/gu;
+  // Exam footnotes often start with "* " or "* * ". Only delimit actual emphasis.
+  const tokens = /\*([^\s*](?:[^*\r\n]*[^\s*])?)\*|([_^])(?:\{([^}]+)\}|([a-zA-Z0-9+−-]))/gu;
   let last = 0;
   for (const token of text.matchAll(tokens)) {
     addPlain(add, text.slice(last, token.index), bodyFamily);

@@ -233,3 +233,27 @@ test("docking a legend fits the whole chart on paper and keeps local coordinates
     );
   }
 });
+test("category separators follow the visible order, including crossed and coincident groups", async () => {
+  const source = blank();
+  assert.deepEqual(columnLayout(source).separators, []);
+  const groups = [0.75, 0.5, 0.25, 0.5].map((at) => ({...source.groups[0], at}));
+  const m = {...source, groups, categoryTickLength: 7};
+  const v = columnLayout(m);
+  assert.deepEqual(
+    v.separators.map((t) => [t.b.x, t.b.y]),
+    [
+      [112.5, -7],
+      [187.5, -7],
+    ],
+  );
+  const h = columnLayout({...m, horizontal: true});
+  assert.deepEqual(
+    h.separators.map((t) => [t.b.x, t.b.y]),
+    [
+      [7, -75],
+      [7, -125],
+    ],
+  );
+  assert.equal(columnLayout({...m, categoryTickLength: 320}).separators[0].length, m.height);
+  assert.doesNotMatch(await renderSVG(validate(m)), /NaN|Infinity/);
+});

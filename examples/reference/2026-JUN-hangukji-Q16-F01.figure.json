@@ -1,0 +1,197 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 347},
+  "description": "2026-JUN-hangukji-Q16-F01 · 행정구역·국가 식별도 · 지역별 재생 에너지 발전량 구성 · 그래프 값은 인쇄본에서 눈금과 위치를 읽은 근삿값이다. 2025년 1월 SGIS 경계로 그려 지도 외곽과 도서가 원본과 조금 다르다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "columnChart",
+      "x": 50.53,
+      "y": 203.65,
+      "width": 323.12,
+      "height": 164.1,
+      "barWidth": 33.88,
+      "max": 100,
+      "mode": "percent",
+      "series": [
+        {"id": "B", "label": {"text": "B", "fontSize": 21.24}, "strokeWidth": 0.8, "fill": "#666666"},
+        {"id": "A", "label": {"text": "A", "fontSize": 21.24}, "strokeWidth": 0.8, "fill": "#cbcbcb"},
+        {
+          "id": "C",
+          "label": {"text": "C", "fontSize": 21.24},
+          "strokeWidth": 0.8,
+          "fill": "#ffffff",
+          "pattern": {"kind": "hatch", "angle": 45, "spacing": 5.25, "size": 1.11}
+        }
+      ],
+      "groups": [
+        {
+          "at": 0.1726603,
+          "label": {"text": "(가)", "dx": 0, "dy": 17.27, "fontSize": 22.8},
+          "values": [{"value": 39.15}, {"value": 60.85}, {"value": 0}]
+        },
+        {
+          "at": 0.4999691,
+          "label": {"text": "(나)", "dx": 0, "dy": 17.27, "fontSize": 22.8},
+          "values": [{"value": 74.1}, {"value": 0}, {"value": 25.9}]
+        },
+        {
+          "at": 0.8250805,
+          "label": {"text": "(다)", "dx": 0, "dy": 17.27, "fontSize": 22.8},
+          "values": [{"value": 100}, {"value": 0}, {"value": 0}]
+        }
+      ],
+      "horizontal": false,
+      "frame": "box",
+      "arrow": false,
+      "strokeWidth": 1,
+      "fontSize": 22.8,
+      "ticks": [
+        {"at": 0, "label": {"text": "0", "dx": -13.5695, "dy": 0, "fontSize": 21.1}, "length": 0},
+        {"at": 20, "label": {"text": "20", "dx": -18.739, "dy": 0, "fontSize": 21.1}, "length": 0},
+        {"at": 40, "label": {"text": "40", "dx": -18.739, "dy": 0, "fontSize": 21.1}, "length": 0},
+        {"at": 60, "label": {"text": "60", "dx": -18.739, "dy": 0, "fontSize": 21.1}, "length": 0},
+        {"at": 80, "label": {"text": "80", "dx": -18.739, "dy": 0, "fontSize": 21.1}, "length": 0},
+        {"at": 100, "label": {"text": "100", "dx": -23.9085, "dy": 0, "fontSize": 21.1}, "length": 0}
+      ],
+      "legend": {
+        "x": 50.42,
+        "y": 38.01,
+        "width": 222.68,
+        "columns": 3,
+        "swatchWidth": 30.2,
+        "swatchHeight": 14.17,
+        "rowHeight": 22.22,
+        "gap": 4.23,
+        "padding": 2.55,
+        "paddingX": 10.67,
+        "columnGap": 12.6,
+        "strokeWidth": 1.24,
+        "order": ["A", "B", "C"]
+      },
+      "valueTitle": {"text": "(%)", "dx": -22.16, "dy": -21.26, "fontSize": 20.05},
+      "grid": true,
+      "gridDash": [4.02, 2.28],
+      "gridStroke": "#242424",
+      "gridWidth": 0.82,
+      "name": "지역별 재생 에너지 발전량 구성"
+    },
+    {
+      "type": "koreaMap",
+      "x": 462.3,
+      "y": 9.37,
+      "width": 304.1,
+      "height": 329.1,
+      "level": "city",
+      "islandMinKm2": 1.1,
+      "detail": 0.12,
+      "strokeWidth": 0.48,
+      "stroke": "#242424",
+      "insets": [
+        {"area": "ulleung", "x": 287.5, "y": 42.23, "width": 16.6, "height": 16.7, "padding": 5},
+        {"area": "dokdo", "x": 293.8, "y": 58.93, "width": 10.3, "height": 10.2, "padding": 4.2},
+        {"area": "jeju", "x": 250.1, "y": 292.83, "width": 54, "height": 36.3, "padding": 3.5, "mainIsland": true}
+      ],
+      "view": {"east": 1029247.2, "north": 1798334.2, "km": 499.45937, "rotation": -0.02},
+      "name": "화천·영덕·해남",
+      "fontSize": 21,
+      "regions": [
+        {
+          "id": "51790",
+          "fill": "#cbcbcb",
+          "label": "(가)",
+          "dx": 85,
+          "dy": -10,
+          "fontSize": 23.4,
+          "leader": true,
+          "leaderWidth": 0.92
+        },
+        {
+          "id": "47770",
+          "fill": "#cbcbcb",
+          "label": "(나)",
+          "dx": 41,
+          "dy": -10,
+          "fontSize": 23.4,
+          "leader": true,
+          "leaderWidth": 0.92
+        },
+        {
+          "id": "46820",
+          "fill": "#cbcbcb",
+          "label": "(다)",
+          "dx": -57,
+          "dy": 35,
+          "fontSize": 23.4,
+          "leader": true,
+          "leaderWidth": 0.92
+        }
+      ],
+      "peninsula": {"border": "dashed", "strokeWidth": 0.9},
+      "frameWidth": 1.14,
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 1.04},
+      "provinceLines": {"strokeWidth": 0.9, "stroke": "#161616", "dash": [3.7, 1, 1, 1]}
+    },
+    {
+      "type": "text",
+      "name": "*수력(양수식 제외), 태양광, 풍력 발전의 합을",
+      "encode": {
+        "update": {
+          "x": {"value": 14},
+          "y": {"value": 287},
+          "text": {"value": "*수력(양수식 제외), 태양광, 풍력 발전의 합을"},
+          "fontSize": {"value": 18.03},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "100%로 함.",
+      "encode": {
+        "update": {
+          "x": {"value": 28.1},
+          "y": {"value": 308},
+          "text": {"value": "100%로 함."},
+          "fontSize": {"value": 17.32},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2023)",
+      "encode": {
+        "update": {
+          "x": {"value": 12.84},
+          "y": {"value": 329.82},
+          "text": {"value": "(2023)"},
+          "fontSize": {"value": 17.68},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(한국에너지공단)",
+      "encode": {
+        "update": {
+          "x": {"value": 374.5},
+          "y": {"value": 329.82},
+          "text": {"value": "(한국에너지공단)"},
+          "fontSize": {"value": 17.68},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,15 @@
 import type { ColumnShape } from '../canvas/gizmo-shapes'
 import { TrackGrip } from '../canvas/GripPrimitives'
 export function ColumnGrip({ shape: s, z }: { shape: ColumnShape; z: number }) {
+  if (s.kind === 'categoryNotch') {
+    return (
+      <g transform={s.horizontal ? 'rotate(90)' : undefined}>
+        <rect className="handle-target" x={-9} y={-8} width={18} height={16} />
+        <path className="part-line" pointerEvents="none" d={'M0 0V' + s.length * z} />
+        <rect className="control-surface" x={-5} y={-2} width={10} height={4} rx={2} />
+      </g>
+    )
+  }
   if (s.kind === 'keySwatch') {
     const width = s.width * z,
       height = s.height * z

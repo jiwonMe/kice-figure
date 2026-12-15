@@ -1277,6 +1277,22 @@ export default {
     await wait(170);
     assert.equal((await get()).legend.columns, 4);
   },
+  async columnSeparators({page, wait, shot, h, get, drag, pick, insert}) {
+    await insert("구성비 막대");
+    await pick("편집할 부분", "axes");
+    await pick("범주 구분선", "on");
+    const m = await get();
+    assert.ok(m.categoryTickLength > 0);
+    await drag(h("범주 구분선 1", ".handle-target"), 19, 0);
+    assert.ok((await get()).categoryTickLength > m.categoryTickLength);
+    assert.deepEqual((await get()).groups, m.groups);
+    await shot("column-separators");
+    await page.keyboard.press("Control+z");
+    await wait(200);
+    assert.equal((await get()).categoryTickLength, m.categoryTickLength);
+    await pick("범주 구분선", "off");
+    assert.equal((await get()).categoryTickLength, undefined);
+  },
   async shareColumn({page, wait, shot, h, get, drag, pick, tap, insert}) {
     await insert("구성비 막대");
     const row = async () => (await get()).groups[0].values.map((c) => c.value);

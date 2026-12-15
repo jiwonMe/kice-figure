@@ -1,0 +1,148 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 450},
+  "description": "2026-CSAT-hangukji-Q10-F01 · 행정구역·국가 식별도 · 제조업 네 업종의 지역별 금액 비교 · 그래프 값은 인쇄본에서 눈금과 위치를 읽은 근삿값이다. 2025년 1월 SGIS 경계로 그려 지도 외곽과 도서가 원본과 조금 다르다. 그림에 막대가 없는 비공개 칸은 빈칸으로 두었다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "x": 53.2,
+      "y": 331.4,
+      "width": 397.83,
+      "height": 283.64,
+      "fontSize": 21.03,
+      "strokeWidth": 1.05,
+      "categories": ["(가)", "(나)", "(다)", "(라)", "구미"],
+      "categoryGap": 6.42,
+      "categorySize": 23.33,
+      "categoryTicks": "between",
+      "series": [
+        {"name": "A", "kind": "bar", "values": [71.7, 36.1, null, 0.32, 0.81], "strokeWidth": 0.88, "fill": "#ffffff"},
+        {
+          "name": "B",
+          "kind": "bar",
+          "values": [0.18, 68.54, null, 0.24, 32.38],
+          "strokeWidth": 0.88,
+          "fill": "#ffffff",
+          "pattern": {"kind": "hatch", "angle": -45, "spacing": 5.25, "size": 1.11}
+        },
+        {"name": "C", "kind": "bar", "values": [44.23, 4.62, 41.73, 1.29, 4.02], "strokeWidth": 0.88, "fill": "#e5e5e5"},
+        {"name": "D", "kind": "bar", "values": [23.08, 3.02, null, 29.71, 2.89], "strokeWidth": 0.88, "fill": "#4d4d4d"}
+      ],
+      "left": {
+        "max": 80,
+        "step": 10,
+        "tickLength": 6.68,
+        "labelGap": 6.7,
+        "title": {"text": "(조 원)", "dx": 0.05, "dy": 5.7, "fontSize": 19.5}
+      },
+      "barWidth": 11.28,
+      "barGap": 3.22,
+      "legend": {
+        "x": 158.55,
+        "y": -273,
+        "width": 230.5,
+        "padding": 3.7,
+        "strokeWidth": 1,
+        "fontSize": 21.43,
+        "swatchWidth": 21.2,
+        "swatchHeight": 14.4,
+        "rowHeight": 20.75,
+        "gap": 4.5,
+        "columns": 4
+      },
+      "name": "제조업 네 업종의 지역별 금액 비교"
+    },
+    {
+      "type": "koreaMap",
+      "x": 473.4,
+      "y": 9.3,
+      "width": 293,
+      "height": 432.7,
+      "level": "city",
+      "islandMinKm2": 1.1,
+      "detail": 0.12,
+      "strokeWidth": 0.5,
+      "stroke": "#242424",
+      "insets": [
+        {"area": "ulleung", "x": 270.2, "y": 28.7, "width": 22.7, "height": 22.4, "padding": 6.1},
+        {"area": "dokdo", "x": 278.7, "y": 51.1, "width": 14.3, "height": 13.3, "padding": 5.55},
+        {"area": "jeju", "x": 220.8, "y": 383.1, "width": 72.3, "height": 49.6, "padding": 4.1, "mainIsland": true}
+      ],
+      "view": {"east": 1013754.5, "north": 1804760, "km": 356.588649, "rotation": -0.0013},
+      "name": "화성·포항·울산·여수",
+      "fontSize": 21,
+      "regions": [
+        {"id": "41590", "fill": "#999999"},
+        {"id": "47110", "fill": "#999999"},
+        {"id": "31", "fill": "#999999"},
+        {"id": "46130", "fill": "#999999"}
+      ],
+      "peninsula": {"border": "dashed", "strokeWidth": 0.9},
+      "frameWidth": 1.15,
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 1.08},
+      "provinceLines": {"strokeWidth": 1.1, "stroke": "#161616", "dash": [3.7, 1, 1, 1]}
+    },
+    {
+      "type": "text",
+      "name": "* 종사자 수 10인 이상 사업체를 대상으로 함.",
+      "encode": {
+        "update": {
+          "x": {"value": 25.9},
+          "y": {"value": 380.2},
+          "text": {"value": "* 종사자 수 10인 이상 사업체를 대상으로 함."},
+          "fontSize": {"value": 16.63},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "* * 사업체가 2개 이하인 경우에는 제외함.",
+      "encode": {
+        "update": {
+          "x": {"value": 9.68},
+          "y": {"value": 402.4},
+          "text": {"value": "* * 사업체가 2개 이하인 경우에는 제외함."},
+          "fontSize": {"value": 16.54},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2023)",
+      "encode": {
+        "update": {
+          "x": {"value": 8.8},
+          "y": {"value": 426.1},
+          "text": {"value": "(2023)"},
+          "fontSize": {"value": 17.7},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 452.5},
+          "y": {"value": 426.1},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.7},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

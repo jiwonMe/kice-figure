@@ -74,6 +74,8 @@ export interface ColumnChartMark extends DiagramPoint {
   divisions?: number;
   ticks?: SignalTick[];
   tickLength?: number;
+  /** Separators inside the frame, halfway between the visible category centres. */
+  categoryTickLength?: number;
   grid?: boolean;
   gridDash?: number[];
   gridWidth?: number;

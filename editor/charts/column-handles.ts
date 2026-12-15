@@ -127,6 +127,19 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
         showFor: undefined,
       })
   }
+  for (const [i, { b, length }] of l.separators.entries()) {
+    controls.push({
+      ...b,
+      focus: 'axes',
+      label: '범주 구분선 ' + (i + 1),
+      cursor: across,
+      visual: { kind: 'categoryNotch', horizontal, length },
+      showFor: ['axes'],
+      drag: (x, y, shift) => [
+        [[...base, 'categoryTickLength'], clamp(shift ? fs * 0.35 : round(length + project(x, y).v), 0, range)],
+      ],
+    })
+  }
   if (m.cut) {
     const at = p(m.cut.span === 'bars' ? 0 : extent / 2, l.split)
     controls.push({

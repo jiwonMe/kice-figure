@@ -145,7 +145,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'columnGroup':
     case 'columnWidth':
     case 'columnBreak':
-    case 'keySwatch':case 'keyWidth':case 'columnLegend':return <ColumnGrip {...{shape,z}}/>
+    case 'categoryNotch':case 'keySwatch':case 'keyWidth':case 'columnLegend':return <ColumnGrip {...{shape,z}}/>
     case 'valueEdge':{
       const r=shape.span*z/2,base=shape.baseline*z
       return <g transform={shape.vertical?'rotate(90)':undefined}>
@@ -705,6 +705,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'columnGroup':return label+' · 끌어서 범주 이동 · Shift로 원래 위치'
     case 'columnBreak':return '물결선을 끌어서 생략 위치 조절'
     case 'keySwatch':return label+' · 다른 항목으로 끌어 순서 바꾸기'
+    case 'categoryNotch':return '범주 사이 구분선 길이 · Shift 기본 길이'
     case 'keyWidth':return '범례 너비 변경 · Shift 자동 너비'
     case 'columnLegend':return '범례 이동'
     case 'valueEdge':return shape.share!==undefined?label+' · 양옆 합계 유지 · Shift 눈금 맞춤 · Ctrl 미세 조절':label+' · 끌어서 값 변경'
@@ -991,6 +992,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'columnGroup':
     case 'columnBreak':return formatSize(s.value*100)+'%'
     case 'keySwatch':return s.position+'번째'
+    case 'categoryNotch':return formatSize(s.length)
     case 'keyWidth':return formatSize(s.width)
     case 'columnLegend':return xy
     case 'timeArc':

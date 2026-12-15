@@ -54,6 +54,7 @@ export function columnChart(m: ColumnChartMark) {
     if (length) line(a, b, sw * 0.8);
     offsetLabel(ink, t.label, anchor, fs, dx, dy);
   }
+  for (const {a, b} of l.separators) line(a, b, sw * 0.8);
   for (const piece of l.breaks) {
     ink.path(piece.mask, 0, "white");
     ink.path(piece.d, m.cut?.strokeWidth ?? sw * 0.83);

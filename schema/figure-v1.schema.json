@@ -24047,6 +24047,10 @@
           "type": "number",
           "minimum": 0
         },
+        "categoryTickLength": {
+          "type": "number",
+          "minimum": 0
+        },
         "grid": {
           "type": "boolean"
         },

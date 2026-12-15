@@ -1,0 +1,148 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 675, "height": 443},
+  "description": "2027-SEP-hangukji-Q14-F01 · 행정구역·국가 식별도 · 지역별 외국인 주민 구성 · 그래프 값은 인쇄본에서 눈금과 위치를 읽은 근삿값이다. 2025년 1월 SGIS 경계로 그려 지도 외곽과 도서가 원본과 조금 다르다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "columnChart",
+      "x": 50.38,
+      "y": 252.35,
+      "width": 284.08,
+      "height": 214,
+      "barWidth": 39.76,
+      "max": 100,
+      "mode": "percent",
+      "series": [
+        {"id": "S1", "label": {"text": "외국인 근로자", "fontSize": 17.58}, "strokeWidth": 0.8, "fill": "#404040"},
+        {"id": "S2", "label": {"text": "결혼 이민자", "fontSize": 17.58}, "strokeWidth": 0.8, "fill": "#999999"},
+        {
+          "id": "S3",
+          "label": {"text": "유학생", "fontSize": 17.58},
+          "strokeWidth": 0.8,
+          "fill": "#ffffff",
+          "pattern": {"kind": "hatch", "angle": 45, "spacing": 5.25, "size": 1.11}
+        },
+        {"id": "S4", "label": {"text": "기타", "fontSize": 17.58}, "strokeWidth": 0.8, "fill": "#ffffff"}
+      ],
+      "groups": [
+        {
+          "label": {"text": "(가)", "dx": 0, "dy": 25.63, "fontSize": 23.18},
+          "values": [{"value": 55.03}, {"value": 5.15}, {"value": 1.93}, {"value": 37.89}]
+        },
+        {
+          "label": {"text": "(나)", "dx": 0, "dy": 25.63, "fontSize": 23.18},
+          "values": [{"value": 22.31}, {"value": 18.27}, {"value": 0.18}, {"value": 59.24}]
+        },
+        {
+          "label": {"text": "(다)", "dx": 0, "dy": 25.63, "fontSize": 23.18},
+          "values": [{"value": 13.44}, {"value": 4.06}, {"value": 50.27}, {"value": 32.23}]
+        }
+      ],
+      "horizontal": false,
+      "frame": "box",
+      "arrow": false,
+      "strokeWidth": 1,
+      "fontSize": 23.18,
+      "ticks": [
+        {"at": 0, "label": {"text": "0", "dx": -14.05685, "dy": 0, "fontSize": 21.13}, "length": 0},
+        {"at": 20, "label": {"text": "20", "dx": -19.2337, "dy": 0, "fontSize": 21.13}, "length": 0},
+        {"at": 40, "label": {"text": "40", "dx": -19.2337, "dy": 0, "fontSize": 21.13}, "length": 0},
+        {"at": 60, "label": {"text": "60", "dx": -19.2337, "dy": 0, "fontSize": 21.13}, "length": 0},
+        {"at": 80, "label": {"text": "80", "dx": -19.2337, "dy": 0, "fontSize": 21.13}, "length": 0},
+        {"at": 100, "label": {"text": "100", "dx": -24.41055, "dy": 0, "fontSize": 21.13}, "length": 0}
+      ],
+      "legend": {
+        "x": -0.02,
+        "y": 61.53,
+        "width": 284.11,
+        "columns": 2,
+        "swatchWidth": 14.14,
+        "swatchHeight": 14.21,
+        "rowHeight": 24.25,
+        "gap": 8.85,
+        "padding": 3.83,
+        "paddingX": 9.9,
+        "columnGap": 8.7,
+        "strokeWidth": 1.05
+      },
+      "valueTitle": {"text": "(%)", "dx": -24.49, "dy": -21.85, "fontSize": 19.4},
+      "grid": true,
+      "gridDash": [4.02, 2.28],
+      "gridStroke": "#242424",
+      "gridWidth": 0.82,
+      "categoryTickLength": 6.84,
+      "name": "지역별 외국인 주민 구성"
+    },
+    {
+      "type": "koreaMap",
+      "x": 420,
+      "y": 31,
+      "width": 250,
+      "height": 360,
+      "level": "city",
+      "islandMinKm2": 0.64,
+      "detail": 0.12,
+      "strokeWidth": 0.6,
+      "stroke": "#242424",
+      "provinces": ["26", "27", "31", "47", "48"],
+      "insets": [
+        {"area": "ulleung", "x": 217.8, "y": 7.2, "width": 28.8, "height": 29, "padding": 8.8},
+        {"area": "dokdo", "x": 229.6, "y": 36.2, "width": 17, "height": 17.9, "padding": 7.1}
+      ],
+      "view": {"east": 1113361.6, "north": 1764540.2, "km": 234.390497, "rotation": 0.0414},
+      "name": "예천·경산·거제",
+      "fontSize": 21,
+      "regions": [{"id": "47900", "fill": "#b2b2b2"}, {"id": "47290", "fill": "#b2b2b2"}, {"id": "48310", "fill": "#b2b2b2"}],
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 1.04, "dash": [4, 1.2, 1, 1.2]},
+      "provinceLines": {"strokeWidth": 0.99, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 175.3, "y": 329.36, "km": 25, "fontSize": 18.99, "strokeWidth": 1.77}
+    },
+    {
+      "type": "text",
+      "name": "* 외국인 주민은 한국 국적을 가지지 않은 사람만 해당함.",
+      "encode": {
+        "update": {
+          "x": {"value": 10.17},
+          "y": {"value": 394.98},
+          "text": {"value": "* 외국인 주민은 한국 국적을 가지지 않은 사람만 해당함."},
+          "fontSize": {"value": 16.82},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2024)",
+      "encode": {
+        "update": {
+          "x": {"value": 9.52},
+          "y": {"value": 422.9},
+          "text": {"value": "(2024)"},
+          "fontSize": {"value": 17.55},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(행정안전부)",
+      "encode": {
+        "update": {
+          "x": {"value": 408.51},
+          "y": {"value": 422.9},
+          "text": {"value": "(행정안전부)"},
+          "fontSize": {"value": 17.55},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

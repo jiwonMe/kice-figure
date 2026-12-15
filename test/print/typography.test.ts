@@ -458,3 +458,17 @@ test("axis and legend bounds reserve the measured formula width", async t => {
     }
   });
 });
+test("spaced footnote stars stay visible alongside italic variables", async () => {
+  const figure: FigureSpec = {
+    figureVersion: 1,
+    page: {width: 430, height: 100},
+    typography: "kice-print",
+    marks: ["* * 사업체가 2개 이하인 경우에는 제외함.", "* 가로축 *x*의 단위", "* * * 기타"].map((v, i) =>
+      textMark(v, {x: {value: 4}, y: {value: i * 28 + 20}})),
+  };
+  const labels = elements(documentOf(await renderSVG(compileFigure(figure))), "text");
+  assert.deepEqual(labels.map((label) => label.textContent), [
+    "* * 사업체가 2개 이하인 경우에는 제외함.", "* 가로축 x의 단위", "* * * 기타",
+  ]);
+  assert(elements(labels[1], "tspan").some((s) => s.textContent === "x" && s.getAttribute("font-style") === "italic"));
+});

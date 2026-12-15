@@ -209,6 +209,12 @@ export function columnLayout(m: Chart) {
       dy = horizontal ? fs * 0.83 + (neg ? length : 0) : 0;
     return [{t, i, a, b, anchor, dx, dy, v, length}];
   });
+  const categoryLength = Math.min(range, m.categoryTickLength ?? 0);
+  const centers = categoryLength > 0 ? [...new Set(groups.map((g) => g.u))].sort((a, b) => a - b) : [];
+  const separators = centers.slice(1).map((end, i) => {
+    const u = (centers[i] + end) / 2;
+    return {a: p(u, 0), b: p(u, categoryLength), length: categoryLength};
+  });
   const cut = m.cut;
   const breaks: ReturnType<typeof cutBand>[] = [];
   if (cut) {
@@ -241,6 +247,7 @@ export function columnLayout(m: Chart) {
     groups,
     bars,
     ticks,
+    separators,
     breaks,
     title,
     valueTitle,

@@ -69,6 +69,7 @@ export const columnChart = object(
     divisions: {type: "integer", minimum: 0, maximum: 100},
     ticks: list(tick),
     tickLength: zero,
+    categoryTickLength: zero,
     grid: flag,
     gridDash: {...list(zero), maxItems: 16},
     gridWidth: zero,

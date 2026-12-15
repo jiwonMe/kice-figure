@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 747, "height": 402},
+  "description": "2027-JUN-hangukji-Q05-F01 · 행정구역·국가 식별도 · 통근·통학지별 인구 비율 · 그래프 값은 인쇄본에서 눈금과 위치를 읽은 근삿값이다. 2025년 1월 SGIS 경계로 그려 지도 외곽과 도서가 원본과 조금 다르다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "columnChart",
+      "x": 48.4,
+      "y": 253.66,
+      "width": 308.91,
+      "height": 196.86,
+      "barWidth": 38.4,
+      "max": 100,
+      "mode": "percent",
+      "series": [
+        {"id": "S1", "label": {"text": "동일 지역", "fontSize": 19.63}, "strokeWidth": 0.8, "fill": "#808080"},
+        {
+          "id": "S2",
+          "label": {"text": "서울", "fontSize": 19.63},
+          "strokeWidth": 0.8,
+          "fill": "#ffffff",
+          "pattern": {"kind": "hatch", "angle": 45, "spacing": 5.25, "size": 1.11}
+        },
+        {"id": "S3", "label": {"text": "경기도 다른 지역", "fontSize": 19.63}, "strokeWidth": 0.8, "fill": "#d9d9d9"},
+        {"id": "S4", "label": {"text": "기타", "fontSize": 19.63}, "strokeWidth": 0.8, "fill": "#252525"}
+      ],
+      "groups": [
+        {
+          "at": 0.1844226,
+          "label": {"text": "(가)", "dx": 0, "dy": 20.45, "fontSize": 23.72},
+          "values": [{"value": 52.41}, {"value": 26.37}, {"value": 20.63}, {"value": 0.59}]
+        },
+        {
+          "at": 0.4973617,
+          "label": {"text": "(나)", "dx": 0, "dy": 20.45, "fontSize": 23.72},
+          "values": [{"value": 66.36}, {"value": 5.91}, {"value": 25.87}, {"value": 1.86}]
+        },
+        {
+          "at": 0.810236,
+          "label": {"text": "(다)", "dx": 0, "dy": 20.45, "fontSize": 23.72},
+          "values": [{"value": 82.89}, {"value": 2.25}, {"value": 12.49}, {"value": 2.37}]
+        }
+      ],
+      "horizontal": false,
+      "frame": "box",
+      "arrow": false,
+      "strokeWidth": 1,
+      "fontSize": 23.72,
+      "ticks": [
+        {"at": 0, "label": {"text": "0", "dx": -13.4817, "dy": 0, "fontSize": 20.66}, "length": 0},
+        {"at": 20, "label": {"text": "20", "dx": -18.5434, "dy": 0, "fontSize": 20.66}, "length": 0},
+        {"at": 40, "label": {"text": "40", "dx": -18.5434, "dy": 0, "fontSize": 20.66}, "length": 0},
+        {"at": 60, "label": {"text": "60", "dx": -18.5434, "dy": 0, "fontSize": 20.66}, "length": 0},
+        {"at": 80, "label": {"text": "80", "dx": -18.5434, "dy": 0, "fontSize": 20.66}, "length": 0},
+        {"at": 100, "label": {"text": "100", "dx": -23.6051, "dy": 0, "fontSize": 20.66}, "length": 0}
+      ],
+      "legend": {
+        "x": 0,
+        "y": 48.8,
+        "width": 308.89,
+        "columns": 2,
+        "swatchWidth": 30.13,
+        "swatchHeight": 16.72,
+        "rowHeight": 27.63,
+        "gap": 6.83,
+        "padding": 2.22,
+        "paddingX": 11.05,
+        "columnGap": 13.3,
+        "strokeWidth": 1.05
+      },
+      "valueTitle": {"text": "(%)", "dx": -22.3, "dy": -20.48, "fontSize": 19.61},
+      "title": {"text": "〈통근·통학지별 인구 비율〉", "dx": 0, "dy": -38.3, "fontSize": 20.31},
+      "grid": true,
+      "gridDash": [4.02, 2.28],
+      "gridStroke": "#242424",
+      "gridWidth": 0.82,
+      "name": "통근·통학지별 인구 비율"
+    },
+    {
+      "type": "koreaMap",
+      "x": 401,
+      "y": 17,
+      "width": 341,
+      "height": 363,
+      "level": "city",
+      "islandMinKm2": 0.64,
+      "detail": 0.12,
+      "strokeWidth": 0.6,
+      "stroke": "#242424",
+      "provinces": ["11", "28", "41"],
+      "view": {"east": 953944.8, "north": 1947549.8, "km": 166.838577, "rotation": -0.0262},
+      "name": "의정부·화성·여주",
+      "fontSize": 21,
+      "regions": [{"id": "41150", "fill": "#b2b2b2"}, {"id": "41590", "fill": "#b2b2b2"}, {"id": "41670", "fill": "#b2b2b2"}],
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 0.89, "dash": [3.5, 1, 1, 1]},
+      "provinceLines": {"strokeWidth": 0.86, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 251.15, "y": 351.12, "km": 25, "fontSize": 18.73, "strokeWidth": 1.76}
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 10},
+          "y": {"value": 382.75},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17.4},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(국가데이터처)",
+      "encode": {
+        "update": {
+          "x": {"value": 358},
+          "y": {"value": 382.75},
+          "text": {"value": "(국가데이터처)"},
+          "fontSize": {"value": 17.4},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}
