@@ -2,6 +2,7 @@ import { usePointSnapping } from '../canvas/snapping/PointSnapSwitch'
 import { useMapPen } from './routes/useMapPen'
 import type { ZoneSelection, ZoneStyle } from '../../src/maps/zones/edit'
 import { mapMagnets } from '../../src/maps/point-snap'
+import { encloseSelection } from '../../src/maps/zones/enclose'
 import { zoneActions } from './zones/zoneActions'
 import { routeActions } from './routes/routeActions'
 import type { RouteSelection } from '../../src/maps/routes/edit'
@@ -401,6 +402,17 @@ export function useMapStudio(
     change({ ...m, pins: [...pins, pin], routes }, ['pin:' + pins.length])
     if (tool === 'route') from(pins.length)
   }
+  function enclose() {
+    const next = encloseSelection(m, ids, paths, items)
+    if (next === m) {
+      notify('같은 지도 안에서 여백이 있는 지역이나 지점을 선택해 주세요. 삽도는 따로 묶을 수 있습니다.')
+      return
+    }
+    feature('zone')
+    switchTool('select')
+    change(next, [], undefined, undefined, { zone: next.zones!.length - 1, points: [] })
+    notify('점선으로 묶었습니다. 선 위의 점을 끌어 모양을 다듬어 보세요.')
+  }
   const enlargeLabel = points.length ? '선택 지점 확대도 만들기' : '선택 지역 확대도 만들기'
   function enlargeSelection() {
     if (m.type !== 'worldMap') return
@@ -529,6 +541,8 @@ export function useMapStudio(
     tool,
     setTool,
     enlarge,
+    enclose,
+    canEnclose: !!ids.length && !drawing && atlas.ready && !zooming,
     enlargeLabel,
     enlargeSelection,
     detailIndex,

@@ -12,6 +12,7 @@ import {
   AlignCenter,
   GripVertical,
   Table2,
+  CircleDashed,
   Columns3,
   CircleDot,
   Type,
@@ -457,6 +458,12 @@ export function MapInspector({ s }: { s: Studio }) {
                   <button className="ms-field" onClick={s.enlargeSelection} disabled={!s.atlas.ready}>
                     <ZoomIn />
                     {s.enlargeLabel}
+                  </button>
+                )}
+                {s.canEnclose && (
+                  <button className="ms-field" onClick={s.enclose}>
+                    <CircleDashed />
+                    점선으로 묶기
                   </button>
                 )}
                 {s.canSheet && (

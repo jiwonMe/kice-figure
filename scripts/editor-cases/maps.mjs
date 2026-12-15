@@ -542,6 +542,29 @@ export default {
     await wait(350);
     assert.equal((await get()).type, "group");
   },
+  async mapEnclose({page, shot, get, wait}) {
+    await startMap(page);
+    await pickZone(page, "43");
+    await pickZone(page, "36", "Shift");
+    await pickZone(page, "36", undefined, "right");
+    await page.getByRole("menuitem", {name: "점선으로 묶기"}).click();
+    const field = input(page, "영역 이름");
+    await field.waitFor({timeout: 3200});
+    assert.equal(await field.inputValue(), "점선 강조");
+    await shot("map-enclose");
+    await page.keyboard.press("Control+z");
+    await wait(200);
+    await choose(page, "점선으로 묶기");
+    await field.fill("후보 지역");
+    await field.blur();
+    await result(page);
+    const map = await get();
+    assert.equal(map.zones.length, 1);
+    assert.equal(map.zones[0].name, "후보 지역");
+    assert.equal(map.zones[0].vertices.length, 12);
+    assert.equal(map.zones[0].clip, "none");
+    await shot("map-enclose-result");
+  },
   async mapWorksheet({page, shot, get, wait}) {
     await startMap(page);
     await pickZone(page, "51");

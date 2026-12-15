@@ -12,6 +12,9 @@ import {zonePartOf, zoneSelectionOf, zoneKeys, removeZonePart, editZonePart} fro
 import {mapBoundaries, mapMagnets} from "../../src/maps/point-snap.js";
 import {zoneGauge, dragZoneGauge} from "../../src/maps/zones/gauge.js";
 import {zoneMarks} from "../../src/maps/zones/paint.js";
+import {encloseSelection} from "../../src/maps/zones/enclose.js";
+import {mapItems} from "../../src/maps/map-labels.js";
+import {koreaLayout, koreaPaths} from "../../src/maps/korea-geography.js";
 import {zonePath} from "../../src/maps/zones/path.js";
 import {
   appendZone,
@@ -312,4 +315,55 @@ test("the pattern control leaves a clear hit target for every corner, including 
       }
     }
   }
+});
+test("one compact geographic outline surrounds an archipelago and edits like a drawn zone", async () => {
+  const k: KoreaMapMark = {...box, height: 540, type: "koreaMap", level: "city", province: "46", islandMinKm2: 0.6};
+  // Automatic fitting runs right up to the outermost island. A cropped
+  // loop can't be closed on the map. Leave room for the printed line.
+  assert.equal(encloseSelection(k, ["46910"], koreaPaths(k)), k);
+  const view = koreaLayout(k).view;
+  k.view = {...view, km: view.km * 1.13};
+  const paths = koreaPaths(k);
+  const map = encloseSelection(k, ["46910"], paths);
+  const z = map.zones![0];
+  assert.equal(k.zones, undefined);
+  assert.equal(z.clip, "none");
+  assert.equal(z.vertices.length, 12);
+  const a = zonePath(map, z)!.anchors;
+  const region = paths.find((p) => p.id === "46910")!;
+  let count = 0;
+  for (const [, x, y] of region.d.matchAll(/[ML](-?[\d.]+),(-?[\d.]+)/g)) {
+    count++;
+    // Every constituent island lies on the inside of each support line.
+    assert.ok(
+      a.every((p, i) => {
+        const q = a[(i + 1) % a.length];
+        return (q.x - p.x) * (+y - p.y) - (q.y - p.y) * (+x - p.x) > 0;
+      }),
+    );
+  }
+  assert.ok(count > 50);
+  assert.match(await svg(map), /stroke-dasharray/);
+  const large = scaleMap(map, 1.5);
+  assert.deepEqual(large.zones![0].vertices, z.vertices);
+  assert.equal(removeZones(map, {zone: 0, points: []}).zones, undefined);
+});
+test("a mixed country and point outline keeps printed marker radii, without spanning map insets or hidden items", () => {
+  const w: WorldMapMark = {...m, pins: [{lon: -24, lat: 14, radius: 10, label: "A"}]};
+  const items = mapItems(w, []);
+  const shapes = [{id: "land", d: "M350,150L350,200L388,220Z"}];
+  const map = encloseSelection(w, ["pin:0", "land"], shapes, items);
+  const a = zonePath(map, map.zones![0])!.anchors;
+  assert.ok(Math.min(...a.map((p) => p.x)) < items[0].x - 10);
+  assert.ok(Math.max(...a.map((p) => p.y)) > 220);
+  assert.equal(encloseSelection(w, ["pin:0", "missing"], shapes, items), w);
+  assert.equal(encloseSelection(w, ["land"], [{id: "land", d: "M1,80L719,100L400,40Z"}]), w);
+  const k: KoreaMapMark = {
+    ...box,
+    type: "koreaMap",
+    level: "province",
+    insets: [{area: "jeju", x: 11, y: 263, width: 115, height: 81}],
+  };
+  const paths = koreaPaths(k);
+  assert.equal(encloseSelection(k, ["50", "43"], paths), k);
 });

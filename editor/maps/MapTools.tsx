@@ -176,6 +176,7 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
         ) : null}
         {s.ids.length > 0 && (
           <>
+            {s.canEnclose && item(CircleDashed, '점선으로 묶기', s.enclose)}
             {join && item(GitFork, join.title, join.run)}
             {id &&
               s.byId.has(id) &&
