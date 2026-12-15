@@ -27,28 +27,3 @@ export function inside(points, x, y) {
   }
   return hit;
 }
-
-export const blank = (width, height) => new PNG({width, height, fill: true});
-export function encode(image) {
-  return PNG.sync.write(image, {colorType: 4, deflateLevel: 9, filterType: -1}).toString("base64");
-}
-export function mirror(image) {
-  const {width, height} = image;
-  const flip = blank(width, height);
-  for (let y = 0; y < height; y++)
-    for (let x = 0; x < width; x++) {
-      const from = (y * width + x) * 4;
-      image.data.copy(flip.data, (y * width + width - x - 1) * 4, from, from + 4);
-    }
-  return flip;
-}
-export function extract(image, [x, y, right, bottom], include = () => true) {
-  const result = blank(right - x, bottom - y);
-  for (let j = y; j < bottom; j++)
-    for (let i = x; i < right; i++) {
-      if (!include(i, j) || i < 0 || j < 0 || i >= image.width || j >= image.height) continue;
-      const k = 4 * (j * image.width + i);
-      image.data.copy(result.data, 4 * ((j - y) * result.width + i - x), k, k + 4);
-    }
-  return result;
-}

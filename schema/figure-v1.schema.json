@@ -31780,7 +31780,20 @@
             "native",
             "print"
           ],
-          "description": "auto는 원본 높이까지 원본 픽셀을 쓰고 그보다 커지면 PDF 확대본을 쓴다."
+          "description": "이전 파일 호환용. 현재 모든 배율에서 베지어 경로로 출력한다."
+        },
+        "ink": {
+          "type": "string",
+          "pattern": "^(#[a-fA-F0-9]{3,4}|#[a-fA-F0-9]{6}([a-fA-F0-9]{2})?|[a-zA-Z]+)$"
+        },
+        "shading": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0은 선화, 1은 원본 명암"
+        },
+        "texture": {
+          "type": "boolean"
         },
         "annotations": {
           "type": "array",

@@ -16,7 +16,7 @@ const priority: Record<string, string> = {
   text: '글자 크기|회전|줄 높이',
   verticalText: '글자 크기|글자 간격|단어 사이 여백',
   examCard: '카드 너비|글자 크기|줄 간격',
-  examPresenter: '인물 높이|인쇄 품질',
+  examPresenter: '인물 높이|명암 %|선 색상',
   examPaper: '종이 너비|종이 높이|겹친 장수|둥글기',
   newsClip: '지면 너비|제목 크기|글자 크기|줄 간격|답란 너비',
   examDialogue: '글자 크기|줄 간격|발언 간격|답란 너비',

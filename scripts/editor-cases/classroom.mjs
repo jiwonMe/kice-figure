@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 
 export default {
-  async presenter({page, insert, wait, h, shot, get, drag, tap, pick}) {
+  async presenter({page, insert, wait, h, shot, get, drag, tap}) {
     await insert("인물 삽화");
     const b = (name) => page.getByRole("button", {name, exact: true});
     const finger = h("손끝 위치");
@@ -24,9 +24,18 @@ export default {
     await b("원본 크기").click();
     await wait();
     assert.equal((await get()).height, 203);
-    await pick("인쇄 품질", {label: "PDF 확대본"});
+    await b("선화").click();
     await wait();
-    assert.equal((await get()).detail, "print");
+    assert.equal((await get()).shading, 0);
+    await b("원본 명암").click();
+    await wait();
+    const [svgFile] = await Promise.all([page.waitForEvent("download"), b("SVG 저장").click()]);
+    const text = Buffer.concat(await (await svgFile.createReadStream()).toArray()).toString();
+    assert.match(text, /<path[^>]+d="M/);
+    assert.doesNotMatch(text, /<image\b|data:image|base64/);
+    assert.ok(svgFile.suggestedFilename().endsWith(".svg"));
+    await shot("presenter-vector");
+
     await b("손끝 고정").click();
     await tap(h("인물 좌우 반전"));
     assert.equal((await get()).facing, "right");

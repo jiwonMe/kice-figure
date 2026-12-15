@@ -25,7 +25,6 @@ export function presenterLayout(m: Presenter) {
   const mirrored = !!m.facing && m.facing !== source.facing;
   const hand = source.hand;
   const tip = hand && {x: (mirrored ? source.width - hand.x : hand.x) * scale, y: hand.y * scale};
-  const print = m.detail === "print" || (m.detail !== "native" && m.height > source.height);
   return {
     source,
     width,
@@ -33,14 +32,9 @@ export function presenterLayout(m: Presenter) {
     scale,
     mirrored,
     tip,
-    print,
     facing: m.facing ?? source.facing,
     center: {x: width / 2, y: m.height / 2},
   };
-}
-export function thumbnail(pose: PresenterPose, facing?: Presenter["facing"]) {
-  const p = plates[pose];
-  return "data:image/png;base64," + (facing && facing !== p.facing ? p.reflected : p.normal);
 }
 
 /** Changing an illustration preserves the bottom centre or the target at

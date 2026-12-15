@@ -17,52 +17,68 @@ import {
   reframePresenter,
   movePresenterHand,
 } from "../../src/diagrams/presenter/geometry.js";
+import {portraitSVG} from "../../src/diagrams/presenter/svg.js";
 import {drawingAnchors} from "../../src/workspace/drawing-anchors.js";
 import {renderPortableSVG} from "../../src/print/portable-svg.js";
 import {primarySources, referenceInventory} from "../../scripts/references/inventory.js";
 
 function doc(mark: Presenter, width = 660, height = 480): FigureSpec {
-  return {figureVersion: 1, background:"white", page: {width, height}, marks: [mark]};
+  return {figureVersion: 1, background: "white", page: {width, height}, marks: [mark]};
 }
 const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 0.001, a + " vs " + b);
 
-test("each transparent cut-out reproduces the exact ink of its own exam, including antialiased edges", async () => {
+// Only the unobstructed head, away from screen, cuff and speech balloons.
+// These are absolute source coordinates independent of the traced paths.
+const faces = {
+  lecture: [33, 91, 98, 159],
+  seminar: [683, 76, 736, 132],
+  discussion: [647, 158, 713, 236],
+  talk: [38, 165, 100, 226],
+  spin: [109, 224, 181, 324],
+  pupilA: [120, 465, 179, 501],
+  pupilB: [282, 465, 339, 500],
+  pupilC: [461, 465, 520, 502],
+  pupilD: [649, 465, 713, 498],
+};
+async function render(mark: Presenter, width: number, height: number) {
+  const svg = await renderSVG(compileFigure(assertFigureSchema(doc(mark, width, height))));
+  assert.doesNotMatch(svg, /<image\b|data:image|base64|NaN|Infinity/);
+  assert.match(svg, /<path[^>]+d="M[^"]*[cC]/);
+  const png = PNG.sync.read(renderPortableSVG(svg, [], "white").rendered.asPng());
+  assert.deepEqual([png.width, png.height], [width, height]);
+  return {svg, png};
+}
+test("all nine portraits are scalable compound paths registered to the published face and hair", async () => {
   const files = referenceInventory(process.cwd()),
     entries = primarySources(files.rows);
-  assert.ok(poses.length >= 9);
+  assert.equal(poses.length, Object.keys(faces).length);
   for (const pose of poses) {
     const p = poseInfo(pose),
       {width, height} = p;
     const ref = PNG.sync.read(readFileSync(files.original(entries.get(p.source)!)));
-    const mark: Presenter = {type: "examPresenter", x: 0, y: 0, pose, height};
-    const out = await renderSVG(compileFigure(assertFigureSchema(doc(mark, width, height))));
-    const png = PNG.sync.read(renderPortableSVG(out, [], "white").rendered.asPng());
-    assert.deepEqual([png.width, png.height], [width, height]);
-    const mask = PNG.sync.read(Buffer.from(p.normal, "base64"));
-    const flip = PNG.sync.read(Buffer.from(p.reflected, "base64"));
+    const m: Presenter = {type: "examPresenter", x: 0, y: 0, pose, height};
+    const {png} = await render(m, width, height);
+    const flip = await render({...m, facing: p.facing === "left" ? "right" : "left"}, width, height);
     let ink = 0,
       outside = 0,
-      errors = 0,
-      mirrored = 0;
+      error = 0,
+      symmetry = 0;
     for (let y = 0; y < height; y++)
       for (let x = 0; x < width; x++) {
-        const k = (y * width + x) * 4,
-          from = ((p.top + y) * ref.width + p.left + x) * 4;
-        const expected = mask.data[k + 3] ? ref.data[from] : 255;
-        if (!mask.data[k + 3]) outside++;
-        if (expected < 180) ink++;
-        if (
-          png.data[k] !== expected ||
-          png.data[k + 1] !== expected ||
-          png.data[k + 2] !== expected ||
-          png.data[k + 3] !== 255
-        )
-          errors++;
-        if (flip.data.readUInt32BE((y * width + width - 1 - x) * 4) !== mask.data.readUInt32BE(k)) mirrored++;
+        const k = (y * width + x) * 4;
+        if (png.data[k] === 255) outside++;
+        if (png.data[k] < 180) ink++;
+        symmetry += Math.abs(png.data[k] - flip.png.data[(y * width + width - 1 - x) * 4]);
       }
-    assert.equal(errors, 0, pose + " changed " + errors + " pixels");
-    assert.equal(mirrored, 0);
-    assert.ok(ink > width * height * 0.045 && outside > width * height * 0.12, pose + " needs a silhouette");
+    const [x0, y0, x1, y1] = faces[pose];
+    for (let y = y0; y < y1; y++)
+      for (let x = x0; x < x1; x++) {
+        error += Math.abs(png.data[((y - p.top) * width + x - p.left) * 4] - ref.data[(y * ref.width + x) * 4]);
+      }
+    const mean = error / ((x1 - x0) * (y1 - y0));
+    assert.ok(mean < 13, pose + " mean face error " + mean);
+    assert.ok(symmetry / (width * height) < 2, pose + " mirror drift " + symmetry / (width * height));
+    assert.ok(ink > width * height * 0.035 && outside > width * height * 0.12, pose + " needs a silhouette");
   }
 });
 
@@ -91,23 +107,47 @@ test("the teaching hand keeps its target through a pose change and switch of dir
   assert.throws(() => assertFigureSchema(doc({...pupil, pose: "random" as Presenter["pose"]})));
 });
 
-test("enlargements use the registered PDF plate without changing the frame or losing annotations", async () => {
-  const pose = "lecture",
+test("enlargements, annotation and shirt weave stay vector and the line-art switch preserves geometry", async () => {
+  const pose = "discussion",
     p = poseInfo(pose);
-  for (const [height, detail, factor] of [
-    [p.height, "auto", 1],
-    [p.height + 1, "auto", 3],
-    [p.height + 1, "native", 1],
-    [p.height, "print", 3],
-  ] as const) {
-    const mark: Presenter = {...makePresenter(330, 235), height, detail, annotations: [{x: 60, y: 10, text: "교사"}]};
-    const svg = await renderSVG(compileFigure(assertFigureSchema(doc(mark))));
-    const part = svg.match(/data:image\/png;base64,([a-zA-Z0-9+/=]+)/)?.[1];
-    assert.ok(part);
-    const image = PNG.sync.read(Buffer.from(part, "base64"));
-    assert.equal(image.width, p.width * factor);
-    assert.equal(image.height, p.height * factor);
-    assert.match(svg, /교사/);
-    near(presenterLayout(mark).width, (height * p.width) / p.height);
+  const m: Presenter = {
+    type: "examPresenter",
+    x: 0,
+    y: 0,
+    height: p.height * 2,
+    pose,
+    annotations: [{x: 60, y: 10, text: "교사"}],
+  };
+  const {svg} = await render(m, p.width * 2, p.height * 2);
+  assert.match(svg, /교사/);
+  assert.match(svg, /linearGradient/);
+  assert.match(svg, /scale\(2/);
+  const simple = await render({...m, ink: "#283848", shading: 0, detail: "native"}, p.width * 2, p.height * 2);
+  assert.match(simple.svg, /#283848/);
+  assert.doesNotMatch(simple.svg, /linearGradient/);
+  assert.throws(() => assertFigureSchema(doc({...m, shading: 1.5})));
+  near(presenterLayout(m).width, p.width * 2);
+});
+test("the standalone artwork uses the same Bézier paths and paper-free viewBox in all directions", () => {
+  for (const pose of poses) {
+    const s = poseInfo(pose);
+    const m: Presenter = {
+      type: "examPresenter",
+      x: 250,
+      y: 45,
+      pose,
+      height: s.height,
+      facing: s.facing === "left" ? "right" : "left",
+    };
+    const svg = portraitSVG(m);
+    assert.doesNotMatch(svg, /<image\b|data:image|base64|<text\b|<foreignObject|undefined|NaN|Infinity/);
+    assert.match(svg, /scale\(-1 1\)/);
+    assert.ok(svg.includes('viewBox="0 0 ' + s.width + " " + s.height + '"'));
+    const a = PNG.sync.read(renderPortableSVG(svg, [], "white").rendered.asPng());
+    assert.deepEqual([a.width, a.height], [s.width, s.height]);
+    if (pose === "discussion") {
+      assert.match(svg, /linearGradient/);
+      assert.doesNotMatch(portraitSVG({...m, texture: false}), /linearGradient/);
+    }
   }
 });

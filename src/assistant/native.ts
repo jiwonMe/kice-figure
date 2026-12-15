@@ -41,7 +41,7 @@ export const presets = {
   roundSeats: "원탁과 좌석의 원순열",
   foldingChairs: "접이식 의자 배치",
   circuit: "전기 회로와 도선·소자",
-  examPresenter: "교실 인물 원화. pose는 lecture·seminar·discussion·talk·spin(회전판) 또는 pupilA·pupilB·pupilC·pupilD(학생 뒷모습). 왼쪽 위 x,y와 height, 선택적 facing(left/right)",
+  examPresenter: "교실 인물 벡터 원화. shading 0은 선화, 1은 원본 명암. pose는 lecture·seminar·discussion·talk·spin(회전판) 또는 pupilA·pupilB·pupilC·pupilD(학생 뒷모습). 왼쪽 위 x,y와 height, 선택적 facing(left/right)",
   table: "자료표, 병합 셀, 찢긴 표 모서리와 가려진 값",
   normalTable: "표준정규분포표, 첫째 열 z와 구간 확률",
   distributionTable: "이산확률변수의 확률분포표",

@@ -3,13 +3,18 @@ import type plates from "./originals.json";
 
 export type PresenterPose = keyof typeof plates;
 /** Origin at the upper left of the original print area. Each published
- * figure is a single cut-out. Scaling is uniform, including the hand. */
+ * figure is a compound Bézier drawing. Scale is uniform, including the hand. */
 export interface ExamPresenterMark extends DiagramPoint {
   type: "examPresenter";
   name?: string;
   pose: PresenterPose;
   height: number;
   facing?: "left" | "right";
+  /** Accepted for files saved before portraits were vectorized. */
   detail?: "auto" | "native" | "print";
+  /** Ink applies only to the outlines. Zero shading produces line art. */
+  ink?: string;
+  shading?: number;
+  texture?: boolean;
   annotations?: DiagramAnnotation[];
 }

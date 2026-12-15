@@ -32,8 +32,27 @@ def extract(folder, fetch=False):
         with pymupdf.open(path) as pdf:
             page = pdf[entry["page"] - 1]
             clip = pymupdf.Rect(entry["box"])
-            pixels = page.get_pixmap(matrix=pymupdf.Matrix(7.5, 7.5), clip=clip)
-            pixels.save(folder / f"{key}@3.png")
+            # The book pages embed several strips. Recover the individual ink
+            # samples before page downsampling. Poppler places each strip over
+            # [floor(left), floor(right)] and similarly in y at 180 dpi.
+            strips = []
+            for image in page.get_image_info(xrefs=True):
+                bounds = pymupdf.Rect(image["bbox"])
+                if not clip.intersects(bounds):
+                    continue
+                xref = image["xref"]
+                raw = pymupdf.Pixmap(pdf, xref)
+                name = f"{key}-{xref}.png"
+                raw.save(folder / name)
+                shift = entry["origin"]
+                box = [int(v * 2.5) - shift[i % 2] + (i >= 2)
+                       for i, v in enumerate(bounds)]
+                # Some edges are within 0.0001 pt of a sampling boundary.
+                if str(xref) in entry.get("registration", {}):
+                    box = entry["registration"][str(xref)]
+                strips.append(dict(path=name, registered=box))
+            strips.sort(key=lambda s: s["registered"][1])
+            (folder / f"{key}-strips.json").write_text(json.dumps(strips, indent=2)+"\n")
 
 
 if __name__ == "__main__":

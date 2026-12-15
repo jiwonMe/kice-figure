@@ -1,21 +1,17 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, Crosshair, RotateCcw } from 'lucide-react'
-import {
-  poseInfo,
-  poses,
-  presenterLayout,
-  reframePresenter,
-  thumbnail,
-} from '../../../src/diagrams/presenter/geometry'
+import { poseInfo, poses, presenterLayout, reframePresenter } from '../../../src/diagrams/presenter/geometry'
 import type { ExamPresenterMark as Presenter, PresenterPose } from '../../../src/diagrams/presenter/types'
 import { controls, type ScienceProps } from '../../properties/ScienceFields'
 import { Numeric, Section } from '../../properties/PropertyControls'
+import { PaintField } from '../../properties/PaintField'
+import { PortraitPreview, PortraitActions } from './PortraitActions'
 import './presenter.css'
 
 export function PresenterControls(props: ScienceProps<Presenter>) {
   const { mark: m, base, update } = props
-  const { choose, change, num } = controls(props)
-  const { source, tip, facing, scale, print } = presenterLayout(m)
+  const { set, num, toggle } = controls(props)
+  const { source, tip, facing, scale } = presenterLayout(m)
   const [pin, setPin] = useState(false)
   const [focus, show] = useState<PresenterPose>()
   const resize = (patch: Parameters<typeof reframePresenter>[1], key?: string) =>
@@ -32,7 +28,14 @@ export function PresenterControls(props: ScienceProps<Presenter>) {
     <>
       <Section name="인물 삽화">
         <div className="portrait-preview">
-          <img src={thumbnail(target, m.facing)} alt={selected.title} draggable={false} />
+          <PortraitPreview
+            pose={target}
+            facing={m.facing}
+            ink={m.ink}
+            shading={m.shading}
+            texture={m.texture}
+            alt={selected.title}
+          />
         </div>
         <div className="portrait-caption" aria-live="polite">
           <strong>{selected.title}</strong>
@@ -62,7 +65,7 @@ export function PresenterControls(props: ScienceProps<Presenter>) {
                   if (m.pose !== pose) swap(pose)
                 }}
               >
-                <img src={thumbnail(pose, m.facing)} alt="" draggable={false} />
+                <PortraitPreview pose={pose} facing={m.facing} texture={false} />
                 {m.pose === pose && <Check size={13} strokeWidth={2.5} />}
               </button>
             )
@@ -101,27 +104,43 @@ export function PresenterControls(props: ScienceProps<Presenter>) {
           change={(height, key) => resize({ height }, key)}
         />
         <div className="science-row portrait-original">
-          <span>
-            {Math.round(scale * 1000) / 10}% · {print ? '확대본' : '원본'}
-          </span>
+          <span>{Math.round(scale * 1000) / 10}% · 벡터</span>
           <button
-            disabled={m.height === source.height && m.detail !== 'print'}
-            title="원래 비율과 픽셀 크기 복원"
-            onClick={() => change({ ...reframePresenter(m, { height: source.height }, pin), detail: 'auto' })}
+            disabled={m.height === source.height}
+            title="기출에 인쇄된 크기 복원"
+            onClick={() => resize({ height: source.height })}
           >
             <RotateCcw size={13} />
             원본 크기
           </button>
         </div>
-        {choose(['detail'], '인쇄 품질', { auto: '자동', native: '원본 픽셀', print: 'PDF 확대본' })}
-        <p className="science-help">
-          {tip ? '손끝을 가리킬 곳으로 끌어 보세요. ' : ''}
-          {m.detail === 'native'
-            ? '확대해도 원본 픽셀을 유지합니다.'
-            : m.detail === 'print'
-              ? 'PDF에서 3배로 추출한 삽화를 씁니다.'
-              : '원본보다 커지면 PDF 확대본으로 전환합니다.'}
-        </p>
+        <div className="science-row portrait-facing">
+          {(
+            [
+              [1, '원본 명암'],
+              [0.5, '옅게'],
+              [0, '선화'],
+            ] as const
+          ).map(([v, label]) => (
+            <button key={label} aria-pressed={(m.shading ?? 1) === v} onClick={() => set(['shading'], v)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <Numeric
+          name="명암 %"
+          bounds={[0, 100, 1]}
+          value={Math.round(100 * (m.shading ?? 1))}
+          change={(v, key) => update([[[...base, 'shading'], v / 100]], key)}
+        />
+        <PaintField
+          name="선 색상"
+          value={m.ink ?? (tip && m.pose !== 'talk' ? '#050505' : '#0c0c0c')}
+          change={(v, key) => update([[[...base, 'ink'], v]], key)}
+        />
+        {m.pose === 'discussion' && m.shading !== 0 && toggle(['texture'], '직물 무늬', true)}
+        <PortraitActions mark={m} key={m.pose} />
+        <p className="science-help">{tip ? '손끝을 끌어 가리킬 곳을 지정하세요. ' : ''}SVG에는 인물만 담깁니다.</p>
       </Section>
       <Section name="위치" open={false}>
         {num(['x'], 'X')}
