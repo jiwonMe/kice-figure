@@ -1,3 +1,4 @@
+import {displayedCountries} from "./world-scope.js";
 import {displayedDivisions} from "./division-index.js";
 import {usedCategories} from "./categories/key.js";
 import {zoneFill} from "./zones/path.js";
@@ -59,10 +60,7 @@ function samples(m: MapObject, unit: number) {
   const regions = plane
     ? []
     : m.type === "worldMap"
-      ? [
-          ...(m.divisions?.isolate ? [] : (m.countries ?? []).filter((r) => !m.include || m.include.includes(r.id))),
-          ...displayedDivisions(m),
-        ]
+      ? [...displayedCountries(m), ...displayedDivisions(m)]
       : (m.regions ?? []);
   if (!plane && m.categories) {
     const used = usedCategories(m);

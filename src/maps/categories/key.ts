@@ -1,3 +1,4 @@
+import {displayedCountries} from "../world-scope.js";
 import {displayedDivisions} from "../division-index.js";
 import type {MapObject} from "../map-places.js";
 import type {SymbolEntry, SymbolLegendMark} from "../../diagrams/key-types.js";
@@ -20,10 +21,7 @@ export function usedCategories(m: MapObject) {
           ),
           ...(m.districtView?.regions ?? []),
         ]
-      : [
-          ...(m.divisions?.isolate ? [] : (m.countries ?? []).filter((r) => !m.include || m.include.includes(r.id))),
-          ...displayedDivisions(m),
-        ];
+      : [...displayedCountries(m), ...displayedDivisions(m)];
   return new Set(visible.flatMap((r) => (r.category ? [r.category] : [])));
 }
 export function categoryEntry(g: MapCategory, style: CategoryLegend, size: number): SymbolEntry {

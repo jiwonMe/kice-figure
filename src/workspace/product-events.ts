@@ -77,6 +77,7 @@ export const products = {
       "shade",
       "paint",
       "categoryKey",
+      "categoryTable",
       "paintArea",
       "arrange",
       "proof",

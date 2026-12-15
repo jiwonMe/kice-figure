@@ -103,3 +103,73 @@
     height: min(155px, 19dvh);
   }
 }
+.map-data-dialog.ms-paste .ms-segments {
+  max-width: 460px;
+  width: 100%;
+}
+.map-data-dialog .ms-data-preview .mc-sheet-row {
+  width: 100%;
+  height: 33px;
+  padding: 3px 4px;
+  border-radius: 4px;
+  text-align: left;
+  gap: 7px;
+  justify-content: flex-start;
+  color: #dedee1;
+}
+.mc-sheet-row :is(b, span, em) {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.mc-sheet-row span {
+  max-width: 43%;
+  color: #f4f4f6;
+}
+.mc-sheet-row em {
+  max-width: 16%;
+}
+.mc-sheet-row i {
+  width: 21px;
+  height: 14px;
+  display: block;
+  overflow: hidden;
+  border-radius: 3px;
+  flex: none;
+}
+.map-data-dialog button.mc-sheet-row i svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.map-data-dialog .ms-data-grid .mc-import-style {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.map-data-dialog .mc-import-style .search-select {
+  width: auto;
+  min-width: 115px;
+  flex: 1;
+}
+.mc-import-conflict {
+  background: #fbbc6812;
+  display: grid;
+  gap: 5px;
+  padding: 9px;
+  border-radius: 6px;
+}
+.map-data-dialog .mc-import-conflict small {
+  color: #f8cd96;
+}
+@media (max-width: 500px) {
+  .map-data-dialog.ms-paste .ms-segments button {
+    gap: 3px;
+    font-size: 11px;
+    padding-inline: 3px;
+    min-width: 0;
+  }
+  .map-data-dialog.ms-paste .ms-segments button svg {
+    width: 13px;
+  }
+}

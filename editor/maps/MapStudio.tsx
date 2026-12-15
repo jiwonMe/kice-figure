@@ -413,7 +413,7 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
           />
         )}
         {s.sheetOpen && <SheetDialog s={s} creating={creating} apply={save} />}
-        {s.dataOpen && <DataImport s={s} />}
+        {s.dataOpen && <DataImport s={s} restore={() => root.current?.focus({ preventScroll: true })} />}
         {confirm && (
           <div
             className="ms-veil"

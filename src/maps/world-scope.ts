@@ -16,6 +16,13 @@ export function visibleCountries(m: WorldMapMark) {
   if (!m.include?.length) return;
   return [...new Set([...m.include, ...divisionOwners(m.divisions)])];
 }
+/** Labels and keys follow the same background as the geographic renderer.
+ * A global subdivision layer keeps country features even when isolated. */
+export function displayedCountries(m: WorldMapMark) {
+  if (m.divisions?.isolate && m.divisions.country !== "world") return [];
+  const allow = visibleCountries(m);
+  return allow ? (m.countries ?? []).filter((r) => allow.includes(r.id)) : (m.countries ?? []);
+}
 type Land = ReturnType<typeof merge>;
 const cache = new WeakMap<Atlas, Map<string, Land>>();
 

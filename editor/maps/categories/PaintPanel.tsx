@@ -16,6 +16,7 @@ import {
   Scan,
   SquareDashed,
   Trash2,
+  FileSpreadsheet,
 } from 'lucide-react'
 import { SearchSelect } from '@/components/ui/search-select'
 import { mapPalettes, type MapPalette } from '../../../src/maps/categories/palette'
@@ -446,6 +447,12 @@ export function PaintPanel({ s }: { s: Studio }) {
       >
         지도에 분류 범례 표시
       </Toggle>
+      {p.page === 'palette' && (
+        <button className="ms-field" onClick={() => s.data(true)}>
+          <FileSpreadsheet />
+          분류표 붙여넣기
+        </button>
+      )}
       {p.page === 'palette' ? <GroupList s={s} /> : <LegendSettings s={s} />}
     </section>
   )

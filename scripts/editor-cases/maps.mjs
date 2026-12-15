@@ -2573,6 +2573,108 @@ export default {
       ],
     );
   },
+  async mapCategoryTable({page, shot, get, wait}) {
+    await startMap(page, "세계 지도");
+    const st = studio(page);
+    await choose(page, "세계 주·도 켜기");
+    await zone(page, "US-CA").waitFor({state: "attached"});
+    await choose(page, "자료 붙여넣기");
+    const dlg = page.locator(".map-data-dialog");
+    const field = dlg.getByLabel("지도 자료", {exact: true});
+    await field.fill("국가,주·도,분류,색상,기호\n미국,California,해안,,A\n일본,JP-13,해안,,B\n미국,Korea,내륙,,C");
+    await wait();
+    assert.equal(await button(dlg, "지역별 분류").getAttribute("aria-pressed"), "true");
+    assert(await button(dlg, "자료 적용").isDisabled());
+    await dlg.locator("[role=alert] button").first().click();
+    assert.equal(
+      await field.evaluate((el) => el.value.slice(el.selectionStart, el.selectionEnd)),
+      "미국,Korea,내륙,,C",
+    );
+    await field.fill(
+      "국가,주·도,분류,색상,기호\n미국,California,해안,,A\n일본,JP-13,해안,,B\n미국,US-TX,내륙,,C\n대한민국,KR-11,내륙,,D",
+    );
+    await selectChoice(dlg.getByLabel("새 분류 팔레트", {exact: true}), "texture");
+    assert.equal(await dlg.locator(".mc-sheet-row").count(), 4);
+    await shot("map-categories-table");
+    await dlg.locator(".mc-sheet-row").last().click();
+    await field.press("Control+Enter");
+    await st.locator("[data-ms=categoryLegend]").waitFor();
+    const totals = () => st.locator(".mp-count").allTextContents();
+    assert.deepEqual(await totals(), ["2", "2"]);
+    await shot("map-categories-imported");
+    await choose(page, "분류표 붙여넣기");
+    assert.equal(await button(dlg, "지역별 분류").getAttribute("aria-pressed"), "true");
+    await field.fill("지역,분류,색상\nKR-11,해안,#ffbf33");
+    await dlg.getByLabel("같은 분류의 기존 색도 표에 맞춰 변경").check();
+    await shot("map-category-merge");
+    await button(dlg, "자료 적용").click();
+    await wait();
+    assert.deepEqual(await totals(), ["3", "1"]);
+    assert(await st.evaluate((el) => el.contains(document.activeElement)));
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.deepEqual(await totals(), ["2", "2"]);
+    await page.keyboard.press("Control+Shift+z");
+    await wait();
+    await result(page);
+    const m = await get();
+    assert.equal(m.divisions.regions.length, 4);
+    assert.equal(m.divisions.regions.find((r) => r.id === "KR-11").label, "D");
+    assert.equal(m.categories.groups[0].fill, "#ffbf33");
+    assert.equal(m.categories.groups[1].pattern.kind, "hatch");
+    assert(m.categories.legend);
+  },
+  async mapCategoryBatch({page, wait, shot, get}) {
+    await startMap(page, "세계 지도");
+    const st = studio(page);
+    await choose(page, "세계 주·도 켜기");
+    await zone(page, "US-CA").waitFor({state: "attached"});
+    const codes = await st.locator("[data-region-id]").evaluateAll((arr) => arr.map((n) => n.dataset.regionId));
+    assert.equal(codes.length, 4515);
+    await choose(page, "지역 색칠");
+    await choose(page, "분류표 붙여넣기");
+    const dlg = page.locator(".map-data-dialog");
+    const field = dlg.getByLabel("지도 자료", {exact: true});
+    const start = Date.now();
+    const paste = "코드\t분류\n" + codes.map((c, i) => c + "\t권역 " + ((i % 3) + 1)).join("\n");
+    await field.waitFor();
+    await field.focus();
+    await field.fill(paste);
+    assert.equal(await field.inputValue(), paste);
+    await field.press("Control+z");
+    assert.equal(await field.inputValue(), "");
+    await field.fill("지역,분류");
+    await field.selectText();
+    await field.evaluate((el, data) => {
+      const clipboardData = new DataTransfer();
+      clipboardData.setData("text/plain", data);
+      const ev = new ClipboardEvent("paste", {bubbles: true, cancelable: true, clipboardData});
+      el.dispatchEvent(ev);
+      if (!ev.defaultPrevented) throw Error("대용량 붙여넣기를 처리하지 않았습니다.");
+    }, paste);
+    console.log("지도 자료 입력", Date.now() - start);
+    assert.equal(await field.inputValue(), paste);
+    await field.press("Control+z");
+    assert.equal(await field.inputValue(), "지역,분류");
+    await field.press("Control+Shift+z");
+    assert.equal(await field.inputValue(), paste);
+    await wait();
+    assert((await dlg.locator(".mc-sheet-row").count()) < 90);
+    assert(await button(dlg, "자료 적용").isEnabled());
+    await dlg.locator(".ms-data-preview").evaluate((el) => (el.scrollTop = el.scrollHeight));
+    await wait();
+    assert((await dlg.locator(".mc-sheet-row").last().getAttribute("title")).includes("4516행"));
+    await shot("map-categories-all-preview");
+    await button(dlg, "자료 적용").click();
+    await st.locator("[data-ms=categoryLegend]").waitFor();
+    console.log("세계 주·도 분류표", Date.now() - start);
+    assert.deepEqual(await st.locator(".mp-count").allTextContents(), ["1505", "1505", "1505"]);
+    await shot("map-categories-all");
+    await result(page);
+    const m = await get();
+    assert.equal(m.divisions.regions.length, 4515);
+    assert.equal(m.categories.groups.length, 3);
+  },
   async mapData({page, shot, get, wait, drag}) {
     await startMap(page);
     await choose(page, "시군");
