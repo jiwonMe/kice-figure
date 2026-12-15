@@ -1,3 +1,4 @@
+import { maxBreakWaves } from '../../src/charts/signal-break'
 import { crossingValue } from '../../src/charts/signal-scales'
 import { fitPlane, symmetricPlane } from '../../src/charts/plot-table'
 import { Toggle } from '../properties/DialFields'
@@ -61,7 +62,9 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
     const k = 'aux:' + i,
       name = a.id + ' 보조축'
     options.push([k, name])
-    a.ticks?.forEach((t, j) => options.push(['ticks:' + k + ':' + j, name + ' 눈금 ' + (readingLabel(t)?.text ?? t.at)]))
+    a.ticks?.forEach((t, j) =>
+      options.push(['ticks:' + k + ':' + j, name + ' 눈금 ' + (readingLabel(t)?.text ?? t.at)]),
+    )
   })
   m.series.forEach((s) => {
     options.push([
@@ -362,13 +365,35 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
             />
             {a.breakAt !== undefined && (
               <>
-                {choose([...path, 'breakStyle'], '생략 기호 모양', { wave: '물결', slashes: '빗금' }, 'wave')}
+                {choose(
+                  [...path, 'breakStyle'],
+                  '생략 기호 모양',
+                  { wave: '축에 물결', slashes: '빗금', across: '그래프 전체 물결' },
+                  'wave',
+                )}
                 {num([...path, 'breakAt'], '생략 위치', a.breakAt, min, a.max, 0.001)}
-                {num([...path, 'breakSize'], '생략 기호 크기', fs * 0.47, 0.1, 100)}
+                {num(
+                  [...path, 'breakSize'],
+                  '생략 기호 크기',
+                  fs * (a.breakStyle === 'across' ? 0.52 : 0.47),
+                  0.1,
+                  100,
+                )}
+                {a.breakStyle === 'across' && (
+                  <>
+                    {num([...path, 'breakWaves'], '물결 개수', 6, 1, maxBreakWaves, 1)}
+                    {num([...path, 'breakSpan'], '생략선 길이 (%)', 100, 5, 100, 0.5)}
+                    <p className="science-help">
+                      물결을 끌어 위치를 바꾸고 양쪽 손잡이로 높이와 개수를 조절하세요. 눈금 값은 유지됩니다.
+                    </p>
+                  </>
+                )}
               </>
             )}
             {num([...path, 'strokeWidth'], '축 굵기', 1.08, 0, 20)}
-            {(!m.frame || aux) && <p className="science-help">0으로 두면 축선만 사라지고 눈금과 화살촉은 남습니다.</p>}
+            {(!m.frame || aux) && (
+              <p className="science-help">0으로 두면 축선만 사라지고 눈금과 화살촉은 남습니다.</p>
+            )}
             {num([...path, 'headSize'], '화살촉 크기', fs * 0.56, 0.1, 100)}
             {num([...path, 'tickWidth'], '눈금 굵기', 0.98, 0.1, 15)}
             {num([...path, 'tickLength'], '눈금 길이', fs * 0.36, 0, 100)}

@@ -1,6 +1,28 @@
 import assert from "node:assert/strict";
 
 export default {
+  async waterDensity({page, insert, get, drag, h, wait, shot, pick}) {
+    await insert("물과 얼음의 밀도");
+    const a = await get();
+    assert.equal(a.yAxis.breakStyle, "across");
+    await drag(h("세로축 전체 생략선 위치"), 0, 21);
+    const b = await get();
+    assert(b.yAxis.breakAt < a.yAxis.breakAt);
+    assert.deepEqual(b.series, a.series);
+    await shot("density-cut");
+    await drag(h("세로축 생략선 길이"), -45, 0);
+    assert((await get()).yAxis.breakSpan < 94);
+    await drag(h("세로축 물결 개수"), 27, 0);
+    assert((await get()).yAxis.breakWaves > 7);
+    await drag(h("세로축 생략선 높이"), 0, -6);
+    assert((await get()).yAxis.breakSize > 13);
+    await pick("생략 기호 모양", "slashes");
+    assert.equal((await get()).yAxis.breakStyle, "slashes");
+    await page.keyboard.press("Control+z");
+    await wait(250);
+    assert.equal((await get()).yAxis.breakStyle, "across");
+    await shot("density-drag");
+  },
   async vaporPressure({page, insert, get, drag, h, wait, shot}) {
     await insert("증기 압력 곡선");
     const a = await get();

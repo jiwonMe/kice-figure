@@ -57,8 +57,7 @@ function requiredType({code,sub,subject,id}:Entry,legacy:ReadonlySet<string>):Sc
   }
   if(code==="field"&&(id==="2026-CSAT-physics2-Q13-F01"||sub==="자석·자기력선"))return "fieldLines";
   if(code==="chart"&&sub==="구간별 직선·운동 그래프"&&!legacy.has(id))return "signalPlot";
-  if(code==="chart"&&subject==="화학Ⅱ"&&["두 변수의 함수·관계 곡선","시계열·계열 비교선"].includes(sub)&&!legacy.has(id)&&
-    !["2024-JUN-chem2-Q04-F01","2024-SEP-chem2-Q03-F01","2026-JUN-chem2-Q15-F01","2026-JUN-chem2-Q17-F01","2027-JUN-chem2-Q02-F02"].includes(id))return "signalPlot";  if(code==="chart"&&["반응 경로·에너지 장벽","상평형·상 경계"].includes(sub)&&!legacy.has(id))return "signalPlot";
+  if(code==="chart"&&subject==="화학Ⅱ"&&["두 변수의 함수·관계 곡선","시계열·계열 비교선"].includes(sub)&&!legacy.has(id))return "signalPlot";  if(code==="chart"&&["반응 경로·에너지 장벽","상평형·상 경계"].includes(sub)&&!legacy.has(id))return "signalPlot";
   if(code==="chart"&&sub==="파형·주기 곡선"&&!legacy.has(id))return "signalPlot";
   if(code==="field"&&sub==="장 영역·고리 이동")
     return ["2023-SEP-physics2-Q16-F01","2025-SEP-physics2-Q18-F01","2027-JUN-physics2-Q12-F01"].includes(id)?"railCircuit":"inductionLoop";

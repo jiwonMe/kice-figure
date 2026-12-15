@@ -1,0 +1,166 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 858, "height": 393},
+  "description": "2026-JUN-chem2-Q15-F01 · 두 변수의 함수·관계 곡선 · 다섯 선택지 · 원본에서 보이는 번호만 표기 · 세로축은 상대 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 55.53,
+      "y": 146.88,
+      "xAxis": {
+        "max": 0.6141938,
+        "unit": 287.45,
+        "ticks": [{"at": 0.4, "label": {"text": "0.4", "dx": 0, "dy": 14.85, "fontSize": 30.996}, "length": 8.72, "side": "positive"}],
+        "title": {"text": "*χ*_B", "dx": -13.8, "dy": 15.83, "fontSize": 25.83},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 1.292381,
+        "unit": 105,
+        "title": {"text": "\\frac{*P*_C}{*P*_A}", "dx": -25.76, "dy": 32.5, "fontSize": 28.126},
+        "tickLength": 0
+      },
+      "series": [{"id": "증가", "kind": "curve", "knots": [{"x": 0, "y": 0}, {"x": 0.4352061, "y": 1}]}],
+      "annotations": [{"x": -12.55, "y": 16.41, "text": "0", "fontSize": 28.4}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44,
+      "name": "선택지 1"
+    },
+    {
+      "type": "signalPlot",
+      "x": 363.47,
+      "y": 146.88,
+      "xAxis": {
+        "max": 0.6141938,
+        "unit": 287.45,
+        "ticks": [{"at": 0.4, "label": {"text": "0.4", "dx": 0, "dy": 14.85, "fontSize": 30.996}, "length": 8.72, "side": "positive"}],
+        "title": {"text": "*χ*_B", "dx": -13.8, "dy": 15.83, "fontSize": 25.83},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 1.292381,
+        "unit": 105,
+        "title": {"text": "\\frac{*P*_C}{*P*_A}", "dx": -25.76, "dy": 32.5, "fontSize": 28.126},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "감소",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 1.0628571, "out": {"x": 0.00106, "y": -0.19385}},
+            {"x": 0.0752827, "y": 0.4652381, "in": {"x": -0.02998, "y": 0.09648}, "out": {"x": 0.0836, "y": -0.27865}},
+            {"x": 0.4346495, "y": 0.1452381, "in": {"x": -0.18425, "y": 0.03504}}
+          ]
+        }
+      ],
+      "annotations": [{"x": -12.55, "y": 16.41, "text": "0", "fontSize": 28.4}, {"x": -75.65, "y": -123.67, "text": "②", "fontSize": 32}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44,
+      "name": "선택지 2"
+    },
+    {
+      "type": "signalPlot",
+      "x": 671.42,
+      "y": 146.88,
+      "xAxis": {
+        "max": 0.6141938,
+        "unit": 287.45,
+        "ticks": [{"at": 0.4, "label": {"text": "0.4", "dx": 0, "dy": 14.85, "fontSize": 30.996}, "length": 8.72, "side": "positive"}],
+        "title": {"text": "*χ*_B", "dx": -13.8, "dy": 15.83, "fontSize": 25.83},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 1.292381,
+        "unit": 105,
+        "title": {"text": "\\frac{*P*_C}{*P*_A}", "dx": -25.76, "dy": 32.5, "fontSize": 28.126},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "증가",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 0, "out": {"x": 0.01739, "y": 0.24762}},
+            {
+              "x": 0.0991477,
+              "y": 0.6875238,
+              "smooth": true,
+              "in": {"x": -0.06784, "y": -0.18571},
+              "out": {"x": 0.08071, "y": 0.22095}
+            },
+            {"x": 0.4376413, "y": 1.0019048, "in": {"x": -0.16594, "y": -0.06905}}
+          ]
+        }
+      ],
+      "annotations": [{"x": -12.55, "y": 16.41, "text": "0", "fontSize": 28.4}, {"x": -75.65, "y": -123.67, "text": "③", "fontSize": 32}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44,
+      "name": "선택지 3"
+    },
+    {
+      "type": "signalPlot",
+      "x": 55.53,
+      "y": 350.54,
+      "xAxis": {
+        "max": 0.6141938,
+        "unit": 287.45,
+        "ticks": [{"at": 0.4, "label": {"text": "0.4", "dx": 0, "dy": 15.85, "fontSize": 30.996}, "length": 8.72, "side": "positive"}],
+        "title": {"text": "*χ*_B", "dx": -13.8, "dy": 15.83, "fontSize": 26.978},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 1.292381,
+        "unit": 105,
+        "title": {"text": "\\frac{*P*_C}{*P*_A}", "dx": -24.76, "dy": 32.5, "fontSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "증가",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 0, "out": {"x": 0.11684, "y": 0.04608}},
+            {"x": 0.3170986, "y": 0.267619, "in": {"x": -0.048, "y": -0.14405}, "out": {"x": 0.07205, "y": 0.1634}},
+            {"x": 0.4354844, "y": 1.006381, "in": {"x": -0.02219, "y": -0.33592}}
+          ]
+        }
+      ],
+      "annotations": [{"x": -12.55, "y": 16.41, "text": "0", "fontSize": 28.4}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44,
+      "name": "선택지 4"
+    },
+    {
+      "type": "signalPlot",
+      "x": 363.47,
+      "y": 350.54,
+      "xAxis": {
+        "max": 0.6141938,
+        "unit": 287.45,
+        "ticks": [{"at": 0.4, "label": {"text": "0.4", "dx": 0, "dy": 15.85, "fontSize": 30.996}, "length": 8.72, "side": "positive"}],
+        "title": {"text": "*χ*_B", "dx": -13.8, "dy": 15.83, "fontSize": 25.83},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 1.292381,
+        "unit": 105,
+        "title": {"text": "\\frac{*P*_C}{*P*_A}", "dx": -24.76, "dy": 32.5, "fontSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "일정",
+          "kind": "curve",
+          "knots": [{"x": 0, "y": 0.9438095, "linkY": "constant"}, {"x": 0.4344408, "y": 0.9438095, "linkY": "constant"}]
+        }
+      ],
+      "annotations": [{"x": -12.55, "y": 16.41, "text": "0", "fontSize": 28.4}, {"x": -75.65, "y": -123.67, "text": "⑤", "fontSize": 32}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44,
+      "name": "선택지 5"
+    }
+  ]
+}

@@ -50,7 +50,7 @@ import {makeNerveDiagram} from '../src/biology/nerve-edit'
 import {makePendulum} from '../src/physics/mechanics/pendulum-edit'
 import {makeRailCircuit} from '../src/physics/electricity/rail-edit'
 import {makeDeviationPlot} from '../src/charts/signal-crossing'
-import {makePhaseBoundary,makeReactionPath,makeVaporPressure} from '../src/charts/chemistry'
+import {makePhaseBoundary,makeReactionPath,makeVaporPressure,makeWaterDensity} from '../src/charts/chemistry'
 import {makeRainPlot} from '../src/charts/rainfall'
 import {makeQuadrantPlot} from '../src/charts/plot-table'
 import {makeStepPlot} from '../src/charts/signal-steps'
@@ -118,6 +118,7 @@ export type ObjectKind =
   | 'rainPlot'
   | 'phaseBoundary'
   | 'vaporPressure'
+  | 'waterDensity'
   | 'reactionPath'
   | 'stepPlot'
   | 'beakers'
@@ -406,6 +407,7 @@ export function createObject(
       return {type:kind,x:cx-137*unit,y:cy-16*unit,fontSize:18*unit,indent:29*unit,spacing:10*unit,
         entries:[{id:'K1',symbol:'dot',text:'종이면에서 나오는 방향'},{id:'K2',symbol:'cross',text:'종이면으로 들어가는 방향'}]}
     case 'deviationPlot':return makeDeviationPlot(cx,cy,unit)
+    case 'waterDensity':return makeWaterDensity(cx,cy,unit)
     case 'vaporPressure':return makeVaporPressure(cx,cy,unit)
     case 'phaseBoundary':return makePhaseBoundary(cx,cy,unit)
     case 'reactionPath':return makeReactionPath(cx,cy,unit)

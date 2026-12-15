@@ -13,6 +13,7 @@ import {
   position,
   positive,
 } from "../diagram-schema.js";
+import {maxBreakWaves} from "../../../src/charts/signal-break.js";
 import {grid} from "../physics/electricity/field-schema.js";
 const point = object(position, ["x", "y"]);
 const zero = {...number, minimum: 0},
@@ -49,7 +50,9 @@ const axisStyle = {
   tickWidth: positive,
   breakAt: number,
   breakSize: positive,
-  breakStyle: {enum: ["wave", "slashes"]},
+  breakStyle: {enum: ["wave", "slashes", "across"]},
+  breakWaves: {type: "integer", minimum: 1, maximum: maxBreakWaves},
+  breakSpan: {...number, minimum: 5, maximum: 100},
   farSide: flag,
   headSize: positive,
   strokeWidth: zero,

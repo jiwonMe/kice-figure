@@ -56984,8 +56984,19 @@
             "breakStyle": {
               "enum": [
                 "wave",
-                "slashes"
+                "slashes",
+                "across"
               ]
+            },
+            "breakWaves": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 48
+            },
+            "breakSpan": {
+              "type": "number",
+              "minimum": 5,
+              "maximum": 100
             },
             "farSide": {
               "type": "boolean"
@@ -57497,8 +57508,19 @@
             "breakStyle": {
               "enum": [
                 "wave",
-                "slashes"
+                "slashes",
+                "across"
               ]
+            },
+            "breakWaves": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 48
+            },
+            "breakSpan": {
+              "type": "number",
+              "minimum": 5,
+              "maximum": 100
             },
             "farSide": {
               "type": "boolean"
@@ -58012,8 +58034,19 @@
               "breakStyle": {
                 "enum": [
                   "wave",
-                  "slashes"
+                  "slashes",
+                  "across"
                 ]
+              },
+              "breakWaves": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 48
+              },
+              "breakSpan": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 100
               },
               "farSide": {
                 "type": "boolean"

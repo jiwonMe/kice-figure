@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 888, "height": 300},
+  "description": "2026-JUN-chem2-Q17-F01 · 두 변수의 함수·관계 곡선 · X의 값에 따른 기준 끓는점 · 가로축은 p와 q에서 떨어진 간격",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 295.03,
+      "y": -35.52,
+      "xAxis": {
+        "max": 1.2555946,
+        "unit": 108.14,
+        "min": -1.2466247,
+        "ticks": [
+          {
+            "at": -1,
+            "label": {"text": "*p*−1", "dx": 1, "dy": 17.32, "fontSize": 25.83},
+            "length": 8.54,
+            "side": "positive",
+            "link": "x0"
+          },
+          {
+            "at": 0,
+            "label": {"text": "*p*", "dx": -1, "dy": 18.32, "fontSize": 27.552},
+            "length": 8.54,
+            "side": "positive",
+            "link": "x1"
+          },
+          {
+            "at": 1,
+            "label": {"text": "*p*+1", "dx": -2, "dy": 17.32, "fontSize": 26.978},
+            "length": 8.54,
+            "side": "positive",
+            "link": "x2"
+          }
+        ],
+        "title": {"text": "ㄱ", "dx": -108.56, "dy": 61.2, "fontSize": 25.52, "circle": 13.25, "box": {"width": 102.1, "height": 36.25}},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": -29.5841455,
+        "unit": 1.539,
+        "min": -159.6946069,
+        "ticks": [
+          {"at": -50, "label": {"text": "−50", "dx": -32.31, "dy": 0.7, "fontSize": 29.561}, "length": 8.5, "side": "positive"},
+          {"at": -100, "label": {"text": "−100", "dx": -38.9, "dy": 1.7, "fontSize": 29.561}, "length": 8.5, "side": "positive"},
+          {"at": -150, "label": {"text": "−150", "dx": -38.9, "dy": 0.7, "fontSize": 29.274}, "length": 8.5, "side": "positive"}
+        ],
+        "title": {"text": "XH_n의\n기준\n끓는점\n(℃)", "dx": -114.07, "dy": 99.1, "fontSize": 23.6, "leading": 32.14, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "기준 끓는점",
+          "kind": "curve",
+          "knots": [
+            {
+              "x": -1,
+              "y": -112.3326836,
+              "label": {"text": "A", "dx": -0.55, "dy": -21, "fontSize": 29.87},
+              "dot": 4.45,
+              "linkX": "x0"
+            },
+            {"x": 0, "y": -88.3495776, "label": {"text": "B", "dx": -0.55, "dy": -21, "fontSize": 29}, "dot": 4.45, "linkX": "x1"},
+            {"x": 1, "y": -60.1624431, "dot": 4.45, "linkX": "x2"}
+          ],
+          "strokeWidth": 1.55
+        }
+      ],
+      "frame": true,
+      "annotations": [{"x": -57.33, "y": 306.19, "text": "X의", "fontSize": 24.6}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44,
+      "name": "기준 끓는점 p"
+    },
+    {
+      "type": "signalPlot",
+      "x": 743.08,
+      "y": 38.74,
+      "xAxis": {
+        "max": 1.2628651,
+        "unit": 107.85,
+        "min": -1.2458044,
+        "ticks": [
+          {
+            "at": -1,
+            "label": {"text": "*q*−1", "dx": 0, "dy": 18.32, "fontSize": 25.83},
+            "length": 8.54,
+            "side": "positive",
+            "link": "x0"
+          },
+          {
+            "at": 0,
+            "label": {"text": "*q*", "dx": 1, "dy": 17.32, "fontSize": 28.7},
+            "length": 8.54,
+            "side": "positive",
+            "link": "x1"
+          },
+          {
+            "at": 1,
+            "label": {"text": "*q*+1", "dx": 0, "dy": 18.32, "fontSize": 26.978},
+            "length": 8.54,
+            "side": "positive",
+            "link": "x2"
+          }
+        ],
+        "title": {"text": " ", "dx": -108.53, "dy": 61.2, "fontSize": 22, "box": {"width": 102.1, "height": 36.25}},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 18.6679662,
+        "unit": 1.539,
+        "min": -111.4424951,
+        "ticks": [
+          {"at": 0, "label": {"text": "0", "dx": -15.65, "dy": 0.7, "fontSize": 28.7}, "length": 8.5, "side": "positive"},
+          {"at": -50, "label": {"text": "−50", "dx": -32.31, "dy": 1.7, "fontSize": 29.848}, "length": 8.5, "side": "positive"},
+          {"at": -100, "label": {"text": "−100", "dx": -38.9, "dy": 0.7, "fontSize": 29.848}, "length": 8.5, "side": "positive"}
+        ],
+        "title": {"text": "XH_n의\n기준\n끓는점\n(℃)", "dx": -98.57, "dy": 99.1, "fontSize": 23.6, "leading": 32.14, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "기준 끓는점",
+          "kind": "curve",
+          "knots": [
+            {
+              "x": -1,
+              "y": -33.1059129,
+              "label": {"text": "C", "dx": -0.85, "dy": -21, "fontSize": 26.68},
+              "dot": 4.45,
+              "linkX": "x0"
+            },
+            {
+              "x": 0,
+              "y": -87.6153346,
+              "label": {"text": "B", "dx": 0.15, "dy": -20, "fontSize": 27.55},
+              "dot": 4.45,
+              "linkX": "x1"
+            },
+            {"x": 1, "y": -63.1968811, "dot": 4.45, "linkX": "x2"}
+          ],
+          "strokeWidth": 1.55
+        }
+      ],
+      "frame": true,
+      "annotations": [{"x": -56.88, "y": 231.93, "text": "X의", "fontSize": 24.6}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44,
+      "name": "기준 끓는점 q"
+    }
+  ]
+}

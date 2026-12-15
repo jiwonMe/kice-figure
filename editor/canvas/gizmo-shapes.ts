@@ -111,6 +111,7 @@ export type StateShape =
   | {kind:'axisCross';horizontal:boolean;side:number;value:number;length:number;offset:number;stops:number[]}
   | {kind:'axisFoot';horizontal:boolean;value:number;span:number;stops?:number[]}
   | {kind:'plotSide';horizontal:boolean;sign:number;length:number;offset:number}
+  | {kind:'plotCut';horizontal:boolean;mode:'position'|'height'|'waves'|'span';length:number;value:number}
   | {kind:'axisBreak';horizontal:boolean;at:number;slashes?:boolean}
   | {kind:'pathArrow';angle:number;at:number}
 

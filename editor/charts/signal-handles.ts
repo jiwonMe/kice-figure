@@ -1,5 +1,6 @@
 import type { SignalPlotMark } from '../../src/charts/signal-types'
 import { crossingStops, dragCrossing } from '../../src/charts/signal-crossing'
+import { maxBreakWaves } from '../../src/charts/signal-break'
 import { readingLabel } from '../../src/charts/readings'
 import { signalLayout } from '../../src/charts/signal-geometry'
 import { moveMonth, monthLimits } from '../../src/charts/rainfall'
@@ -143,7 +144,61 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
           h ? sign * fs * 0.82 : fs * 0.43,
         ),
       )
-    if (axis.breakAt !== undefined)
+    const cut = layout.cuts.get(focus)
+    if (axis.breakAt !== undefined && cut) {
+      const { at: along, length, extent, size, waves, span } = cut
+      const alongCursor = h ? 'ns-resize' : 'ew-resize'
+      const visual = (mode: 'position' | 'height' | 'waves' | 'span', value: number) =>
+        ({ kind: 'plotCut', horizontal: h, mode, value, length }) as const
+      const showFor = [focus]
+      const moveCut: Drag = (x, y) => [
+        [[...p, 'breakAt'], Math.max(min, Math.min(max, precise(axis.breakAt! + delta(x, y))))],
+      ]
+      ticks.push(
+        {
+          ...along(0.5),
+          focus,
+          label: name + ' 전체 생략선 위치',
+          cursor,
+          visual: visual('position', axis.breakAt),
+          drag: moveCut,
+        },
+        {
+          ...along(1),
+          focus,
+          showFor,
+          label: name + ' 생략선 길이',
+          cursor: alongCursor,
+          visual: visual('span', span),
+          drag: (x, y) => [
+            [[...p, 'breakSpan'], Math.min(100, Math.max(5, precise(span + (100 * (h ? -y : x)) / extent)))],
+          ],
+        },
+        {
+          ...along(0.24, -size * 0.5),
+          focus,
+          showFor,
+          label: name + ' 생략선 높이',
+          cursor,
+          visual: visual('height', size),
+          drag: (x, y) => [[[...p, 'breakSize'], Math.min(100, Math.max(2, precise(size - 2 * (h ? x : y))))]],
+        },
+        {
+          ...along(0.76),
+          focus,
+          showFor,
+          label: name + ' 물결 개수',
+          cursor: alongCursor,
+          visual: visual('waves', waves),
+          drag: (x, y) => [
+            [
+              [...p, 'breakWaves'],
+              Math.min(maxBreakWaves, Math.max(1, waves + Math.round((h ? -y : x) / (fs * 0.45)))),
+            ],
+          ],
+        },
+      )
+    } else if (axis.breakAt !== undefined)
       ticks.push({
         ...at(axis.breakAt),
         focus,

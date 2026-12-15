@@ -379,6 +379,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'plotSide':
     case 'axisFoot':
     case 'axisOrigin':
+    case 'plotCut':
     case 'axisBreak':return <StateGrip {...{shape,z}}/>
     case 'intrusionEdge':
     case 'intrusionPin':
@@ -1168,6 +1169,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'plotSide':return formatSize(s.offset)
     case 'axisFoot':return formatSize(s.value)
     case 'pathArrow':return formatSize(s.at*100)+'%'
+    case 'plotCut':return formatSize(s.value)+(s.mode==='waves'?'개':s.mode==='span'?'%':'')
     case 'axisBreak':return formatSize(s.at)
     case 'signalProbe':return 'X '+formatSize(s.x)+'   Y '+formatSize(s.y)
     case 'intrusionEdge':return '너비 '+formatSize(s.width)

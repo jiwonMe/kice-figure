@@ -205,3 +205,71 @@ export function makeVaporPressure(cx: number, cy: number, k = 1): SignalPlotMark
   ];
   return m;
 }
+/** Schematic density levels on opposite sides of a visual break. X is °C. */
+export function makeWaterDensity(cx: number, cy: number, k = 1): SignalPlotMark {
+  const m = diagram(cx, cy, k, false);
+  delete m.dataView;
+  m.name = "물과 얼음의 밀도";
+  m.x += 86 * k;
+  m.xAxis = {
+    ...m.xAxis,
+    min: -4,
+    max: 10,
+    unit: 23 * k,
+    ticks: [
+      {at: -4, label: {text: "−4"}},
+      {at: 0, link: "phase", label: {text: "0"}},
+      {at: 4, link: "maximum", label: {text: "4"}},
+    ],
+    title: {text: "온도(℃)", dx: -11 * k, dy: 24 * k},
+  };
+  const guide = {strokeWidth: k * 0.95, dash: [k * 4, k * 3]};
+  m.yAxis = {
+    ...m.yAxis,
+    crossAt: "min",
+    title: {text: "밀도", dx: -32 * k, dy: 7 * k},
+    breakStyle: "across",
+    breakAt: 51,
+    breakSize: 13 * k,
+    breakWaves: 7,
+    breakSpan: 95,
+  };
+  m.series = [
+    {
+      id: "얼음",
+      kind: "curve",
+      knots: [
+        {x: -4, y: 39},
+        {x: 0, y: 11, linkX: "phase", dot: 3.2 * k, label: {text: "A", dx: 15 * k, dy: 0}},
+      ],
+    },
+    {
+      id: "물",
+      kind: "curve",
+      knots: [
+        {
+          x: 0,
+          y: 72,
+          linkX: "phase",
+          xGuide: guide,
+          dot: 3.2 * k,
+          out: {x: 1.2, y: 7},
+          label: {text: "B", dx: -15 * k, dy: 0},
+        },
+        {
+          x: 4,
+          y: 85,
+          linkX: "maximum",
+          xGuide: guide,
+          dot: 3.2 * k,
+          in: {x: -1.9, y: 0},
+          out: {x: 1.9, y: 0},
+          smooth: true,
+          label: {text: "C", dx: 0, dy: -16 * k},
+        },
+        {x: 9, y: 66, in: {x: -2, y: 12}},
+      ],
+    },
+  ];
+  return m;
+}

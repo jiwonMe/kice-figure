@@ -191,6 +191,7 @@ export const items: Record<Kind, [string, LucideIcon, string]> = {
   examCard: ['설명 카드', MessageSquareText, '번호 지시선 답란 빈칸 설명 상자 지도 자료 주석 텍스트 examCard'],
   symbolLegend: ['기호와 범례', ListTree, '점 십자 화살표 방향 표시 그래프 설명 symbolLegend'],
   reactionPath: ['반응 경로와 엔탈피', ChartNoAxesCombined, '화학 흡열 발열 촉매 반응의 진행 반응물 생성물 그래프 활성화 에너지 reactionPath signalPlot'],
+  waterDensity: ['물과 얼음의 밀도', ChartNoAxesCombined, '화학 온도 물 밀도 곡선 부피 그래프 생략선 생략 기호 물결선 끊어진 축 waterDensity signalPlot'],
   vaporPressure: ['증기 압력 곡선', ChartNoAxesCombined, '화학 온도 끓는점 끓는 점 압력 비교 그래프 교점 읽기 vaporPressure signalPlot'],
   phaseBoundary: ['상평형도', ChartNoAxesCombined, '화학 상태 변화 물 삼중점 고체 액체 기체 온도 압력 융해선 증기 압력 곡선 승화선 그래프 phaseBoundary signalPlot'],
   rainPlot: ['월별 누적 강수량과 기온', ChartNoAxesCombined, '누적 강수량 누적 강우량 월평균 기온 1월 12월 기후 그래프 산점도 지점 확대도 rainPlot signalPlot'],

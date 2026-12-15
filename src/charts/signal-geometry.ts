@@ -1,3 +1,4 @@
+import {acrossBreak} from "./signal-break.js";
 import {plotReadings} from "./readings.js";
 import {syncPlotLinks} from "./plot-links.js";
 import {printSignalPoint} from "./signal-values.js";
@@ -34,6 +35,13 @@ export function signalLayout(m: SignalPlotMark) {
     };
   };
   const rect = bounds(X.min ?? 0, X.max, Y.min ?? 0, Y.max);
+  const cuts = new Map(
+    axes.flatMap(({axis, key, at, horizontal}) =>
+      !axis.hidden && axis.breakAt !== undefined && axis.breakStyle === "across"
+        ? [[key, acrossBreak(axis, at(axis.breakAt), horizontal, rect, fs)] as const]
+        : [],
+    ),
+  );
   const bands = (m.bands ?? []).map((band) => {
     const {axis, start, end, lo, hi} = band;
     const other = axis === "x" ? Y : X;
@@ -91,5 +99,5 @@ export function signalLayout(m: SignalPlotMark) {
   const guides = (m.guides ?? []).map((guide) => ({guide, a: guide.from, b: guide.to}));
   const insets = (m.insets ?? []).map((q) => signalWindow(q, project));
   const readings = plotReadings(axes, traces, fs);
-  return {fs, axes, bands, traces, readings, guides, insets, origin, rect, x0, y0, ux, uy, project, map, invert};
+  return {fs, axes, cuts, bands, traces, readings, guides, insets, origin, rect, x0, y0, ux, uy, project, map, invert};
 }

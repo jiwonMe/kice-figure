@@ -40,7 +40,10 @@ export interface SignalAxis {
   arrow?: boolean;
   breakAt?: number;
   breakSize?: number;
-  breakStyle?: "wave" | "slashes";
+  breakStyle?: "wave" | "slashes" | "across";
+  /** Number of wave cycles and printed span (percent) for a full-width break. */
+  breakWaves?: number;
+  breakSpan?: number;
   /** Where to cross the perpendicular scale on an open plot. min/max follow changes to its domain. */
   crossAt?: "min" | "max" | number;
   /** In a boxed plot, place this axis on the top or right edge. */
