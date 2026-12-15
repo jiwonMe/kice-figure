@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { zonePath } from "../../src/maps/zones/path.js";
 import { graticuleLayout } from "../../src/maps/graticule-layout.js";
 import { pinProjector } from "../../src/maps/pin-coordinates.js";
 import { removeMapPin } from "../../src/workspace/sheet.js";
@@ -31,7 +32,17 @@ test("map references use geographic marks, never traced paths or embedded images
       const guides = map.type === "worldMap" ? graticuleLayout(map) : [];
       // A coastal identification question uses a parallel and a meridian as its only locators.
       const crossing = guides.some(q => q.g.axis === "lat") && guides.some(q => q.g.axis === "lon");
-      assert.ok(map.pins?.length || regions || crossing, name);
+      // A historic area can be defined entirely by geographic vertices.
+      // Check the actual projected boundary, as strictly as point locators.
+      for (const zone of map.zones ?? []) {
+        const path = zonePath(map, zone);
+        assert.ok(path?.d && !/NaN|Infinity/.test(path.d), name);
+        assert.equal(path.anchors.length, zone.vertices.length, name);
+        assert.ok(path.anchors.length >= 3, name);
+        assert.ok(path.anchors.every(({x, y}) => x >= 0 && x <= map.width && y >= 0 && y <= map.height),
+          name + " zone vertex outside map");
+      }
+      assert.ok(map.pins?.length || regions || crossing || map.zones?.length, name);
       const project = pinProjector(map);
       for (const point of map.pins ?? []) {
         const [x, y] = project([point.lon, point.lat])!;
