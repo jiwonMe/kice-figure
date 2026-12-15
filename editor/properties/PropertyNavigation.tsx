@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useId,
   useLayoutEffect,
@@ -26,15 +27,20 @@ import {
   X,
 } from 'lucide-react'
 import { findProperties, propertyIndex, type PropertyEntry } from './property-index'
+import { propertyPage, type PropertyPage, type InspectorPages } from '../panel-memory'
 import './property-navigation.css'
 
 export type SetExpanded = (open: boolean) => void
-const Sections = createContext<Set<SetExpanded> | null>(null)
-export function SectionLevel({ children }: { children: ReactNode }) {
-  const [sections] = useState(() => new Set<SetExpanded>())
-  return <Sections.Provider value={sections}>{children}</Sections.Provider>
+const Sections = createContext<{ peers: Set<SetExpanded>; path: string } | null>(null)
+export function SectionLevel({ children, name }: { children: ReactNode; name?: string }) {
+  const parent = useContext(Sections)
+  const [peers] = useState(() => new Set<SetExpanded>())
+  const path = parent ? parent.path + '\0' + name : ''
+  return <Sections.Provider value={{ peers, path }}>{children}</Sections.Provider>
 }
 type Navigation = {
+  page: PropertyPage
+  pendingText?: InspectorPages['pendingText']
   indexing: boolean
   open: () => void
   register: Map<HTMLElement, SetExpanded>
@@ -51,10 +57,23 @@ const triggerSelector = ':scope > [data-section-trigger], :scope > .sheet-title 
 const directTrigger = (section: HTMLElement) => section.querySelector<HTMLButtonElement>(triggerSelector)
 const container = (section: HTMLElement) => section.parentElement?.closest<HTMLElement>('[data-property-section]')
 
+export function usePendingText() {
+  return useContext(Navigation)?.pendingText
+}
 export function useSection(open: boolean, name: string) {
-  const [expand, set] = useState(open)
-  const siblings = useContext(Sections)
+  const level = useContext(Sections)
+  const siblings = level?.peers
   const nav = useContext(Navigation)
+  const page = nav?.page
+  const key = (level?.path ?? '') + '\0' + name
+  const [expand, change] = useState(() => page?.expanded.get(key) ?? open)
+  const set = useCallback(
+    (next: boolean) => {
+      page?.expanded.set(key, next)
+      change(next)
+    },
+    [page, key],
+  )
   const section = useRef<HTMLElement>(null)
   const register = nav?.register,
     refresh = nav?.refresh
@@ -69,7 +88,7 @@ export function useSection(open: boolean, name: string) {
       register.delete(element)
       refresh?.()
     }
-  }, [register, refresh, siblings])
+  }, [register, refresh, siblings, set])
   useLayoutEffect(() => {
     refresh?.()
   }, [expand, refresh])
@@ -108,7 +127,7 @@ export function useSection(open: boolean, name: string) {
       if (next) directTrigger(next)?.focus()
     },
   }
-  return { section, expand, mounted: expand || nav?.indexing, trigger, inspector: !!nav }
+  return { section, expand, page, key, mounted: expand || nav?.indexing, trigger, inspector: !!nav }
 }
 
 const icons: Record<string, typeof Hash> = {
@@ -241,8 +260,29 @@ function PropertyFinder({
   )
 }
 
-export function PropertyPanel({ className = '', children }: { className?: string; children: ReactNode }) {
+type PanelProps = {
+  className?: string
+  children: ReactNode
+  page?: PropertyPage
+  pendingText?: InspectorPages['pendingText']
+}
+export function PropertyPanel({ className = '', children, page: saved, pendingText }: PanelProps) {
   const root = useRef<HTMLDivElement>(null)
+  const [localPage] = useState(propertyPage)
+  const page = saved ?? localPage
+  useLayoutEffect(() => {
+    const list = root.current?.querySelector<HTMLElement>(':scope > .scroll')
+    if (!list || !saved) return
+    list.scrollTop = saved.top
+    const remember = () => {
+      if (list.clientHeight) saved.top = list.scrollTop
+    }
+    list.addEventListener('scroll', remember, { passive: true })
+    return () => {
+      remember()
+      list.removeEventListener('scroll', remember)
+    }
+  }, [saved])
   const [indexing, show] = useState(false)
   const [register] = useState(() => new Map<HTMLElement, SetExpanded>())
   const [fold, setFold] = useState<'none' | 'open' | 'closed'>('none')
@@ -302,6 +342,8 @@ export function PropertyPanel({ className = '', children }: { className?: string
     })
   }
   const nav = {
+    page,
+    pendingText,
     indexing,
     open: () => show(true),
     register,

@@ -32,10 +32,24 @@ export type GridLink = {
   command: (e: KeyboardEvent) => void
 }
 type Props = { sheet: Sheet; update: Update; title: string; link?: GridLink }
+const origin = { row: 0, col: 0 }
+function useCellRange(saved?: { anchor: Point; focus: Point }) {
+  const [anchor, start] = useState(saved?.anchor ?? origin)
+  const [focus, move] = useState(saved?.focus ?? origin)
+  const restoring = useRef(false)
+  return { anchor, start, focus, move, restoring }
+}
+
 export function Spreadsheet(props: Props) {
   const [large, enlarge] = useState(false)
   const { title, sheet } = props
-  const { section, expand, trigger, inspector } = useSection(true, title)
+  const { section, expand, trigger, inspector, page, key } = useSection(true, title)
+  const dialog = useRef<HTMLDivElement>(null)
+  const cursor = useCellRange(page?.sheets.get(key))
+  const { anchor, focus } = cursor
+  useLayoutEffect(() => {
+    if (!props.link) page?.sheets.set(key, {anchor, focus})
+  }, [page, key, anchor, focus, props.link])
   const caption = (
     <>
       <Table2 />
@@ -75,24 +89,38 @@ export function Spreadsheet(props: Props) {
       </div>
       {/* Hiding the grid preserves the selected range, scroll and IME state. */}
       <div hidden={!expand}>
-        <Grid {...props} />
+        <Grid {...props} cursor={cursor} />
       </div>
       {large && (
         <Dialog open onOpenChange={enlarge}>
-          <DialogContent className="sheet-dialog sm:max-w-4xl">
+          <DialogContent
+            ref={dialog}
+            className="sheet-dialog sm:max-w-4xl"
+            onOpenAutoFocus={(e) => {
+              const cell = props.link?.anchor ?? anchor
+              const input = dialog.current?.querySelector<HTMLInputElement>(
+                '[data-cell="' + address(cell.row, cell.col) + '"]',
+              )
+              if (!input) return
+              e.preventDefault()
+              // Focus the active input without reducing a range to a single cell.
+              cursor.restoring.current = true
+              input.focus()
+              cursor.restoring.current = false
+            }}
+          >
             <DialogTitle>{title}</DialogTitle>
             <DialogDescription>
               Enter로 아래로, Tab으로 오른쪽으로 이동합니다. Shift와 방향키로 범위를 선택한 후 복사하거나
               붙여넣으세요.
             </DialogDescription>
-            <Grid {...props} />
+            <Grid {...props} cursor={cursor} />
           </DialogContent>
         </Dialog>
       )}
     </section>
   )
 }
-const origin = { row: 0, col: 0 }
 export function Grid({
   sheet,
   update,
@@ -102,11 +130,12 @@ export function Grid({
   windowed = false,
   jump,
   link,
-}: Props & { minColumns?: number; maxCells?: number; windowed?: boolean; jump?: Point }) {
+  cursor,
+}: Props & { minColumns?: number; maxCells?: number; windowed?: boolean; jump?: Point; cursor?: ReturnType<typeof useCellRange> }) {
   const { rows, headers } = sheet
   const root = useRef<HTMLDivElement>(null)
-  const [localAnchor, start] = useState(origin),
-    [localFocus, move] = useState(origin)
+  const local = useCellRange()
+  const { start, move, restoring, anchor: localAnchor, focus: localFocus } = cursor ?? local
   const anchor = link?.anchor ?? localAnchor,
     focus = link?.focus ?? localFocus
   function end(p: Point) {
@@ -129,10 +158,10 @@ export function Grid({
     hi = { row: Math.max(a.row, b.row), col: Math.max(a.col, b.col) }
   const range = link ? link.selected.size > 1 : lo.row !== hi.row || lo.col !== hi.col
   useLayoutEffect(() => {
-    if (!link?.focus) return
+    if (!link?.focus && !cursor) return
     const host = viewport.scroll.current
     const q = host?.querySelector<HTMLInputElement>('[data-cell="' + address(focus.row, focus.col) + '"]')
-    if (!host || !q) return
+    if (!host?.clientHeight || !q) return
     const rect = host.getBoundingClientRect(),
       cell = q.getBoundingClientRect()
     // Keep only this sheet in view. scrollIntoView would also move the rail.
@@ -140,7 +169,7 @@ export function Grid({
     else if (cell.bottom > rect.bottom - 2) host.scrollTop += cell.bottom - rect.bottom + 2
     if (cell.left < rect.left + 30) host.scrollLeft += cell.left - rect.left - 30
     else if (cell.right > rect.right - 2) host.scrollLeft += cell.right - rect.right + 2
-  }, [focus.row, focus.col, !!link?.focus])
+  }, [focus.row, focus.col, !!link?.focus, !!cursor])
   const selected = (p: Point) =>
     link
       ? link.selected.has(address(p.row, p.col))
@@ -449,7 +478,7 @@ export function Grid({
                           readOnly={cell.locked}
                           value={draft?.pos === pos ? draft.text : value}
                           onFocus={(e) => {
-                            select(p)
+                            if (!restoring.current) select(p)
                             e.target.select()
                           }}
                           onMouseDown={(e) => {

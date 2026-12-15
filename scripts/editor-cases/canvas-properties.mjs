@@ -138,6 +138,77 @@ export default {
     await wait();
     assert.equal(await sheets.count(), 0);
   },
+  async propertyMemory({page, insert, wait, shot, last}) {
+    const side = page.locator(".right");
+    const button = (name) => side.getByRole("button", {name, exact: true});
+    const scroll = side.locator(".property-content > .scroll");
+    const top = () => scroll.evaluate((e) => e.scrollTop);
+    await insert("행·열 카드");
+    const original = await last();
+    await button("카드 모양").click();
+    await button("행·열 이름과 화살표").click();
+    const text = side.getByLabel("카드·공 데이터");
+    await text.fill("A,B,C");
+    await scroll.evaluate((e) => (e.scrollTop = 191));
+    await wait();
+    const before = await top();
+    assert(before > 50);
+    await button("데이터").click();
+    await wait();
+    assert.equal(await text.inputValue(), "A,B,C");
+    await button("행·열 이름과 화살표").click();
+    await button("속성").click();
+    assert.equal(await button("카드 모양").getAttribute("aria-expanded"), "false");
+    assert.equal(await button("행·열 이름과 화살표").getAttribute("aria-expanded"), "true");
+    assert(Math.abs((await top()) - before) < 2);
+    await shot("inspector-restored");
+    await page.getByRole("button", {name: "새 탭", exact: true}).click();
+    await wait();
+    await insert("행·열 카드");
+    assert.equal(await button("카드 모양").getAttribute("aria-expanded"), "true");
+    assert.notEqual(await text.inputValue(), "A,B,C");
+    await page.keyboard.press("Alt+1");
+    await wait(310);
+    assert.equal(await button("카드 모양").getAttribute("aria-expanded"), "false");
+    assert(Math.abs((await top()) - before) < 2);
+    await button("데이터").click();
+    assert.equal(await button("행·열 이름과 화살표").getAttribute("aria-expanded"), "false");
+    assert.equal(await text.inputValue(), "A,B,C");
+    await button("취소").click();
+    await button("속성").click();
+    assert.notEqual(await text.inputValue(), "A,B,C");
+    assert.deepEqual(await last(), original);
+  },
+  async sheetMemory({page, insert, wait, shot}) {
+    await insert("피스톤");
+    const side = page.locator(".right");
+    const click = (name) => side.getByRole("button", {name, exact: true}).click();
+    await click("데이터");
+    const sheets = side.locator(".spreadsheet");
+    const first = sheets.first();
+    const b1 = first.locator('[data-cell="B1"]');
+    await b1.click();
+    await b1.press("Shift+ArrowDown");
+    const label = (root) => root.locator(".sheet-tools span").first().innerText();
+    assert.equal(await label(first), "B1:B2");
+    await first.getByRole("button", {name: "시트 확대"}).click();
+    const dialog = page.locator(".sheet-dialog");
+    await dialog.waitFor();
+    await wait(275);
+    assert.equal(await label(dialog), "B1:B2");
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-cell")), "B1");
+    await page.keyboard.press("Shift+ArrowLeft");
+    assert.equal(await label(dialog), "A1:B2");
+    await shot("inspector-sheet-range");
+    await dialog.locator('[data-slot="dialog-close"]').click();
+    await dialog.waitFor({state: "hidden"});
+    assert.equal(await label(first), "A1:B2");
+    await sheets.last().locator(".sheet-toggle").click();
+    await click("속성");
+    await click("데이터");
+    assert.equal(await label(first), "A1:B2");
+    assert.equal(await sheets.last().locator(".sheet-toggle").getAttribute("aria-expanded"), "false");
+  },
   async propertyFinderHints({page, insert, wait, shot}) {
     await insert("rect");
     const side = page.locator(".right");

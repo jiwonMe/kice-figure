@@ -37,7 +37,7 @@ export function Section({
           <PropertyGroup.Provider value={name}>
             {inspector ? (
               <PropertySource.Provider value={expand ? store : null}>
-                <SectionLevel>{children}</SectionLevel>
+                <SectionLevel name={name}>{children}</SectionLevel>
               </PropertySource.Provider>
             ) : (
               children

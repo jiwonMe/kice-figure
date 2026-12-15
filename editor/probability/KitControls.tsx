@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { controls, Pick, type ScienceProps } from '../properties/ScienceFields'
 import { Section, Numeric } from '../properties/PropertyControls'
+import { usePendingText } from '../properties/PropertyNavigation'
 import { kitLayout } from '../../src/probability/layout'
 import { KitItemControls } from './KitItemControls'
 import {
@@ -30,9 +31,18 @@ import { axisNames, layouts, borders, vessels } from './options'
 import './kit.css'
 
 function Matrix({ m, change }: { m: Kit; change: (m: Kit) => void }) {
-  const [draft, write] = useState<string>()
-  const [error, report] = useState('')
   const original = kitText(m)
+  const pending = usePendingText()
+  const [draft, setDraft] = useState(() => {
+    const saved = pending?.get('kit')
+    return saved?.source === original ? saved.text : undefined
+  })
+  const [error, report] = useState('')
+  function write(value: string | undefined) {
+    setDraft(value)
+    if (value == null) pending?.delete('kit')
+    else pending?.set('kit', { source: original, text: value })
+  }
   function save() {
     if (draft == null) return
     try {

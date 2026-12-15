@@ -43,7 +43,7 @@ import { changeProjection } from '../src/maps/map-edit'
 import type { WorldProjection } from '../src/maps/world-types'
 import { StrataControls } from './earth/StrataControls'
 import type { StrataMark } from '../src/earth/strata-types'
-import type { PanelMemory } from './panel-memory'
+import { inspectorPages, type PanelMemory } from './panel-memory'
 import { TrajectoryControls } from './physics/mechanics/TrajectoryControls'
 import type { TrajectoryMark } from '../src/physics/mechanics/trajectory-types'
 import { ArtboardOptions, type FitPage } from './canvas/Artboard'
@@ -168,7 +168,7 @@ import type { VesselSystemMark } from '../src/apparatus/vessel-types'
 import { PedigreeControls } from './biology/PedigreeControls'
 import type { FigureMark } from '../src/types'
 import type { PedigreeMark } from '../src/biology/pedigree'
-import { useLayoutEffect, useState } from 'react'
+import { useLayoutEffect, useMemo, useState } from 'react'
 import { Slider } from 'dialkit'
 import { SelectControl, Toggle } from './properties/DialFields'
 import {PaintField} from './properties/PaintField'
@@ -1275,10 +1275,22 @@ export function Inspector({
     !m.formula
   )
     focusPart = 'annotation:0'
+  const selectionKey = JSON.stringify([id, m.type, focusPart])
+  const pages = useMemo(
+    () => memory.inspector?.key === selectionKey ? memory.inspector : inspectorPages(selectionKey),
+    [memory, selectionKey],
+  )
+  useLayoutEffect(() => {
+    memory.inspector = pages
+  }, [memory, pages])
   const science = scienceKind(m.type) && !dataTab ? (m as ScienceMark) : undefined
   const showNote = science && annotationIndex(science, focusPart) >= 0
   return (
-    <PropertyPanel key={JSON.stringify([id, dataTab, focusPart, sizing?.single])}>
+    <PropertyPanel
+      key={JSON.stringify([selectionKey, dataTab, sizing?.single])}
+      page={sizing?.single ? undefined : dataTab ? pages.data : pages.properties}
+      pendingText={pages.pendingText}
+    >
       <InspectorHeader
         {...{ doc, id, dataTab, hasData, focusWire, action, arrange, toggleFrame }}
         focusPart={selectedPart}
