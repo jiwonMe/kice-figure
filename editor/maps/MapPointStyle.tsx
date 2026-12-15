@@ -1,4 +1,6 @@
+import { shapeNames, edgeNames } from './pin-names'
 import { SearchSelect } from '@/components/ui/search-select'
+import { setPointSymbol } from '../../src/maps/pin-selection'
 import { pinCircle } from '../../src/maps/pin-scale'
 import { ReadoutControls } from './ReadoutControls'
 import { CoordinateControls } from './CoordinateControls'
@@ -10,16 +12,6 @@ import { pinIndex } from '../../src/maps/map-labels'
 import type { MapObject } from '../../src/maps/map-places'
 import { mapGlyphs, areaEdges, type MapPin as Pin } from '../../src/maps/world-types'
 
-export const shapeNames = {
-  dot: '원',
-  ring: '고리',
-  capital: '수도',
-  square: '사각형',
-  diamond: '마름모',
-  triangle: '삼각형',
-  star: '별',
-  none: '글자만',
-}
 const shapeIcon = {
   dot: '●',
   ring: '○',
@@ -30,7 +22,6 @@ const shapeIcon = {
   star: '★',
   none: 'T',
 }
-export const edgeNames = { dashed: '점선', solid: '실선', soft: '부드러운 음영', none: '채우기만' }
 type Area = NonNullable<Pin['area']>
 
 export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
@@ -133,23 +124,7 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
               aria-label={shapeNames[symbol] + ' 기호'}
               title={shapeNames[symbol]}
               aria-pressed={symbol === shape}
-              onClick={() =>
-                update((q) => ({
-                  symbol,
-                  area: undefined,
-                  ...(symbol === 'capital'
-                    ? { fill: q.symbol === 'ring' || q.area ? '#111111' : q.fill, strokeWidth: undefined }
-                    : symbol === 'ring'
-                      ? { fill: '#ffffff', strokeWidth: Math.max(1.2, q.strokeWidth ?? 0) }
-                      : q.symbol === 'ring' || q.symbol === 'capital' || q.area
-                        ? { fill: '#111111', strokeWidth: 0 }
-                        : {}),
-                  ...(symbol === 'none' && q.dx === 0 && !q.leader ? { dy: 0 } : {}),
-                  ...(symbol !== 'none' && q.symbol === 'none' && !q.dy && !q.dx
-                    ? { dy: -mapRound((q.fontSize ?? fontOf(m)) * 1.1) }
-                    : {}),
-                }))
-              }
+              onClick={() => update((q) => setPointSymbol(m,q,symbol))}
             >
               {shapeIcon[symbol]}
             </button>

@@ -1,4 +1,6 @@
-import {categoryKey} from '../../src/maps/categories/key'
+import { editablePoint } from '../../src/maps/pin-selection'
+import { pinGauges } from '../../src/maps/pin-grips'
+import { categoryKey } from '../../src/maps/categories/key'
 import { lensSource } from '../../src/maps/lens/geometry'
 import { districtLink } from '../../src/maps/district-view'
 import { cornerOf, radiusHandle, sourceIndicator } from '../../src/maps/enlargement-frame'
@@ -80,7 +82,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
     value: string,
     detail: Partial<MapGripShape> = {},
     cursor = 'move',
-    tipTarget?: { tip?: number; shape?: string; detail?: number },
+    tipTarget?: { tip?: number; shape?: string; detail?: number; normal?: MapPoint; scale?: number },
   ) => {
     const drag: Handle['drag'] = (dx, dy, shift, precise, alt) => {
       if (part === 'frame') {
@@ -346,6 +348,28 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           height: area?.ry ?? 0,
           angle: area?.angle ?? 0,
         })
+        if (editablePoint(pin)) {
+          const handle = handles[handles.length - 1]
+          handle.focus = id
+          handle.jointDrag = {
+            group: 'map-points:' + (detail ?? 'base'),
+            index: pinIndex(id),
+            move: indices => (dx, dy, shift) => {
+              const next = dragMap(m, { part: 'point', id, detail }, { x, y }, { x: x + dx, y: y + dy }, indices.map(i => 'pin:' + i), shift)
+              return next === m ? [] : [[base, next]]
+            },
+          }
+          for (const a of pinGauges(m, pin, { x, y }, 1 / z)) {
+            const angle = Math.atan2(a.direction.y, a.direction.x) * 180 / Math.PI
+            const label = a.part === 'pinCore' ? '안쪽 점 비율' : '점 반경'
+            grip(a.part, id, a.at, head + name + ' ' + label, a.title + ' · Alt 정밀 조절', a.value,
+              { angle, stem:a.stem }, a.cursor, { detail, normal:a.direction, scale:z })
+            const gauge = handles[handles.length - 1]
+            gauge.showFor = [id]
+            gauge.keepSelection = true
+            gauge.handlesAlt = true
+          }
+        }
         if (!area) continue
         for (const axis of ['rx', 'ry', 'rotate'] as const) {
           const deg = (area.angle ?? 0) + (axis === 'rx' ? 0 : axis === 'ry' ? 90 : -90)

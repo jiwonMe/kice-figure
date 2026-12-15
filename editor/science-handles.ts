@@ -7,6 +7,8 @@ import type {TerrainProfileMark} from '../src/earth/profile/types'
 import {seismicHandles} from './earth/seismic/handles'
 import {seismicPath,removeSeismicPart,type Plate as SeismicPlate} from '../src/earth/seismic/parts'
 import {gridHandles} from './maps/grid/handles'
+import {mapHandles} from './maps/map-handles'
+import {editPoints,pointSelection} from '../src/maps/pin-selection'
 import {zoneHandles} from './maps/zones/page-handles'
 import {routeHandles} from './maps/routes/page-handles'
 import {zonePartOf,removeZonePart} from '../src/maps/zones/parts'
@@ -194,7 +196,7 @@ import { round, type Path, type RecordNode } from './model'
 import type { Handle } from './canvas/gizmo'
 
 export function hasSciencePart(mark: RecordNode, id: string) {
-  if(mark.type==='worldMap'||mark.type==='koreaMap')return !!routePartOf(mark as MapObject,id)||!!zonePartOf(mark as MapObject,id)
+  if(mark.type==='worldMap'||mark.type==='koreaMap')return !!pointSelection(mark as MapObject,[id])||!!routePartOf(mark as MapObject,id)||!!zonePartOf(mark as MapObject,id)
   if(scienceKind(mark.type)&&annotationIndex(mark as ScienceMark,id)>=0)return true
   switch (mark.type) {
     case 'molecule': return !!moleculePart(mark as MoleculeMark,id)
@@ -265,7 +267,12 @@ export function hasSciencePart(mark: RecordNode, id: string) {
   }
 }
 export function removeSciencePart(mark: RecordNode, id: string): FigureMark | undefined {
-  if(mark.type==='worldMap'||mark.type==='koreaMap')return removeRoutePart(mark as MapObject,id)??removeZonePart(mark as MapObject,id)
+  if(mark.type==='worldMap'||mark.type==='koreaMap'){
+    const m=mark as MapObject
+    const indices=pointSelection(m,[id])
+    if(indices)return editPoints(m,indices,'remove')?.next
+    return removeRoutePart(m,id)??removeZonePart(m,id)
+  }
   if(scienceKind(mark.type)){
     const m=mark as ScienceMark
     const i=annotationIndex(m,id)
@@ -494,7 +501,11 @@ function vesselHandles(m:VesselSystemMark,base:Path):Handle[]{
 }
 
 export function scienceHandles(mark:RecordNode, base:Path, z=1, focused?:string[]):Handle[]{
-  if(mark.type==='worldMap'||mark.type==='koreaMap')return [...routeHandles(mark as MapObject,base,z),...zoneHandles(mark as MapObject,base,z,0,0)]
+  if(mark.type==='worldMap'||mark.type==='koreaMap'){
+    const m=mark as MapObject
+    if(focused?.some(k=>k.startsWith('pin:'))) return mapHandles(m,base,-m.x,-m.y,z).handles
+    return [...routeHandles(m,base,z),...zoneHandles(m,base,z,0,0)]
+  }
   const parts=mark.type==='routeStrip'?routeStripHandles(mark as RouteStripMark,base,z):
     mark.type==='terrainProfile'?profileHandles(mark as TerrainProfileMark,base,z):
     mark.type==='seismicMap'||mark.type==='seismicSection'?seismicHandles(mark as SeismicPlate,base,z):

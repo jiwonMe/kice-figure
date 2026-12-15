@@ -1,3 +1,4 @@
+import {pointSelection} from '../../src/maps/pin-selection'
 import {zoneIndices} from '../../src/maps/zones/edit'
 import {zonePartOf,zoneSelectionOf} from '../../src/maps/zones/parts'
 import {routePartOf} from '../../src/maps/routes/parts'
@@ -74,6 +75,8 @@ export type CurrentSelection = NonNullable<ReturnType<typeof currentSelection>>
 function component(m: RecordNode, key: string) {
   const [field, value, child] = key.replace(/^:+/, '').split(':')
   if(m.type==='koreaMap'||m.type==='worldMap'){
+    const pins=pointSelection(m as MapObject,[key])
+    if(pins)return '/pins/'+pins[0]
     const area=zonePartOf(m as MapObject,key)
     if(area)return '/zones/'+area.zone+(area.point==null?'':'/vertices/'+area.point)
     const p=routePartOf(m as MapObject,key)
@@ -253,8 +256,11 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
       const ref = component(m, q.focus)
       const area=m.type==='koreaMap'||m.type==='worldMap'?zonePartOf(m as MapObject,q.focus):undefined
       const road=m.type==='koreaMap'||m.type==='worldMap'?routePartOf(m as MapObject,q.focus):undefined
+      const index=m.type==='koreaMap'||m.type==='worldMap'?pointSelection(m as MapObject,[q.focus])?.[0]:undefined
+      const pin=index==null?undefined:(m as MapObject).pins?.[index]
       const grid = m.type==='gridMap'?gridPart(m as GridMapMark,q.focus):undefined
       return {
+        ...(pin?{pin:{index,lon:pin.lon,lat:pin.lat,label:pin.label,symbol:pin.symbol??'dot',radius:pin.radius??5,area:pin.area,coreRatio:pin.coreRatio}}:{}),
         ...(area?{zone:{
           index:area.zone,vertexCount:area.row.vertices.length,mode:area.row.mode??'curve',clip:area.row.clip??'land',
           pattern:area.row.pattern?.kind,vertex:area.point==null?undefined:area.row.vertices[area.point],

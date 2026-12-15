@@ -88,6 +88,7 @@ export function useMapStudio(
   initial: MapMark,
   page: { width: number; height: number },
   initialTool: Tool = 'select',
+  initialPins: number[] = [],
 ) {
   const seen = useRef(new Set<string>())
   const map = initial.type === 'koreaMap' ? 'korea' : 'world'
@@ -96,7 +97,7 @@ export function useMapStudio(
     seen.current.add(feature)
     metric('Map Feature', { feature, map })
   }
-  const [stack, history] = useState<Timeline>({ back: [], now: { map: initial, ids: [] }, next: [] })
+  const [stack, history] = useState<Timeline>(() => ({ back: [], now: { map: initial, ids: initialPins.map(i => 'pin:' + i) }, next: [] }))
   const { map: m, ids } = stack.now
   const districts = stack.now.districts ?? []
   function selectDistricts(next: string[]) {

@@ -32,7 +32,7 @@ import { ExamPaperControls } from './diagrams/ExamPaperControls'
 import type { ExamPaperMark } from '../src/diagrams/exam-paper-types'
 import { ComboControls } from './charts/ComboControls'
 import type { ComboChartMark } from '../src/charts/combo-types'
-import { shapeNames, edgeNames } from './maps/MapPointStyle'
+import { shapeNames, edgeNames } from './maps/pin-names'
 import { projectionNames, radial, cameraLat } from '../src/maps/world-projection'
 import { changeProjection } from '../src/maps/map-edit'
 import type { WorldProjection } from '../src/maps/world-types'
@@ -198,11 +198,14 @@ import {
 import { Button } from './components/ui/button'
 import { regionKey, worldRows } from '../src/maps/division-index'
 import { coordinateGrid, configureGrid, switchGrid } from '../src/maps/coordinate-grid'
+import { PagePins } from './maps/PagePins'
 import { PageZones } from './maps/zones/PageZones'
 import { PageRoutes } from './maps/routes/PageRoutes'
 import { MapLaunch, MapRegions } from './maps/MapRegions'
 import type { KoreaMapMark } from '../src/maps/korea-map'
 import { groundPoint } from '../src/maps/map-edit'
+import { mapGlyphs } from '../src/maps/world-types'
+import { setPointSymbol } from '../src/maps/pin-selection'
 import { mapProjection, type WorldMapMark } from '../src/maps/world-map'
 import { circuitSheets, inlineRange, removeCircuitWire, wireParts } from '../src/circuits/circuit-sheet'
 import { componentSpan } from '../src/circuits/circuit-geometry'
@@ -881,6 +884,7 @@ function Controls({
   if (m.type === 'koreaMap')
     return (
       <>
+        <PagePins m={m as KoreaMapMark} {...{base,update,focusPart}}/>
         <PageZones m={m as KoreaMapMark} {...{base,update,selectPart,focusPart}}/>
         <PageRoutes m={m as KoreaMapMark} {...{base,update,selectPart,focusPart}}/>
         <Section name="행정구역과 음영">
@@ -934,6 +938,7 @@ function Controls({
     }
     return (
       <>
+        <PagePins m={map} {...{base,update,focusPart}}/>
         <PageZones m={map} {...{base,update,selectPart,focusPart}}/>
         <PageRoutes m={map} {...{base,update,selectPart,focusPart}}/>
         <Section name={grid ? '경위도 좌표망' : '지도 투영'}>
@@ -1059,13 +1064,17 @@ function Controls({
                       label="지점 모양"
                       value={pin.symbol ?? 'dot'}
                       options={Object.entries(shapeNames).map(([value, label]) => ({ value, label }))}
-                      onChange={(v) => update([[[...base, ...loc, 'symbol'], v]])}
+                      onChange={(v) => {
+                        const symbol = mapGlyphs.find(s => s === v)
+                        if (symbol) update([[[...base, ...loc], { ...pin, ...setPointSymbol(map, pin, symbol) }]])
+                      }}
                     />
                     {field([...loc, 'radius'], 5)}
+                    {pin.symbol === 'capital' && slider([...loc, 'coreRatio'], '안쪽 점 비율', [0, 1, 0.01], 0.56)}
                     {field([...loc, 'fill'], map.stroke ?? '#111111')}
                   </>
                 )}
-                {field([...loc, 'strokeWidth'], pin.area ? 1.8 : 0)}
+                {field([...loc, 'strokeWidth'], pin.area ? 1.8 : pin.symbol === 'capital' ? (pin.radius ?? 5)*0.145 : pin.symbol === 'ring' ? 1.2 : 0)}
                 <Button size="xs" variant="secondary" onClick={() => update(removeMapPin(map, base, i))}>
                   삭제
                 </Button>

@@ -13,7 +13,7 @@ export function PinGaugeGlyph({ core, stem, angle }: { core: boolean; stem: numb
           </>
         )}
       </g>
-      <circle pointerEvents="all" r={10} fill="transparent" stroke="none" />
+      <circle className="handle-target" pointerEvents="all" r={10} fill="transparent" stroke="none" />
       {core ? (
         <>
           <circle r={6} fill="white" />

@@ -42,6 +42,7 @@ type Props = {
   page: { width: number; height: number }
   creating?: boolean
   initialTool?: 'track' | 'zone' | 'paint'
+  initialPins?: number[]
   apply: (map: MapMark | FigureGroupMark) => void
   close: () => void
 }
@@ -60,8 +61,8 @@ const shortcuts: Record<string, Tool> = {
   r: 'route',
   z: 'detail',
 }
-export default function MapStudio({ initial, initialTool, creating, page, apply, close }: Props) {
-  const s = useMapStudio(initial, page, initialTool)
+export default function MapStudio({ initial, initialTool, initialPins, creating, page, apply, close }: Props) {
+  const s = useMapStudio(initial, page, initialTool, initialPins)
   const { m } = s
   const map = m.type === 'koreaMap' ? 'korea' : 'world'
   const [confirm, ask] = useState(false)

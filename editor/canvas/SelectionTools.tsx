@@ -4,6 +4,7 @@ import { PlotLinkMenu } from '../charts/PlotLinks'
 import { SelectionSize } from './LayerResize'
 import { SectionMenu } from '../math/sections/SectionControls'
 import type { Solid } from '../../src/math/sections/types'
+import { PinMenu, PinBatch } from '../maps/PagePins'
 import { ZoneMenu, ZoneBatch } from '../maps/zones/PageZones'
 import { RouteMenu } from '../maps/routes/PageRoutes'
 import { RouteStripMenu } from '../diagrams/route-strip/RouteStripMenu'
@@ -231,6 +232,7 @@ export function SelectionMenu({
           </DropdownMenuItem>
         )}
         <PathMenu tools={t} />
+        {t.pinIds&&!site.locked&&<PinMenu tools={t}/>}
         {t.zone&&!site.locked&&<ZoneMenu tools={t}/>}
         {t.road&&!site.locked&&<RouteMenu tools={t}/>}
         {t.journey&&!site.locked&&<RouteStripMenu tools={t}/>}
@@ -313,7 +315,7 @@ export function SelectionMenu({
             {t.atoms?.canRelease && item('ungroup', Ungroup, '입자 묶음 해제', mod + 'Shift G')}
             {t.canConnect && item('connect', ArrowRight, t.atoms ? '점선 결합' : '선택한 두 도형 연결', mod + 'Enter')}
             {t.canReverse && item('reverse', ArrowLeftRight, '연결 방향 반전')}
-            {t.canCopyParts && item('partDuplicate', CopyPlus, t.atoms ? (t.atoms.grouped ? '입자 묶음 복제' : '입자 복제') : t.zone ? '선택한 영역 복제' : t.copyQuake ? '관측소 복제' : t.field ? '등치선 그대로 복제' : t.kit ? '선택한 항목 복제' : t.flowNodes ? '도형 복제' : '주석 복제', mod + 'D')}
+            {t.canCopyParts && item('partDuplicate', CopyPlus, t.atoms ? (t.atoms.grouped ? '입자 묶음 복제' : '입자 복제') : t.pinIds ? '선택한 지점 복제' : t.zone ? '선택한 영역 복제' : t.copyQuake ? '관측소 복제' : t.field ? '등치선 그대로 복제' : t.kit ? '선택한 항목 복제' : t.flowNodes ? '도형 복제' : '주석 복제', mod + 'D')}
             {item('partDelete', Trash2, '선택 요소 삭제', '⌫')}
             <DropdownMenuSeparator />
           </>
@@ -481,6 +483,7 @@ export function MultiInspector({
       </div>
       <div className="scroll">
         {t.sizing && <SelectionSize plan={t.sizing} update={update} />}
+        {t.pinIds && <PinBatch tools={t} update={update}/>}
         {t.zone && <ZoneBatch tools={t} update={update}/>}
         {t.grid&&parts.length>0&&parts.every(p=>p.focus.startsWith('gCell:')) ? <GridBatch tools={t} update={update}/> : <section>
           <h3>정렬 및 간격</h3>

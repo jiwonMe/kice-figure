@@ -35,7 +35,8 @@ export const pickHandle = (h: Handle): PartPick => ({ focus: h.focus!, kind: h.v
 export function togglePart(state: Selection, h: Handle) {
   const active = partIds(state)
   // The shape itself is the editing scope, not an extra anchor in the Shift selection.
-  const parts = h.focus?.startsWith('zonePoint:') ? active.filter(p=>p.focus.startsWith('zonePoint:'+h.focus!.split(':')[1]+':')) :
+  const parts = h.focus?.startsWith('pin:') ? active.filter(p=>p.focus.startsWith('pin:')) :
+    h.focus?.startsWith('zonePoint:') ? active.filter(p=>p.focus.startsWith('zonePoint:'+h.focus!.split(':')[1]+':')) :
     h.focus?.startsWith('zone:') ? active.filter(p=>p.focus.startsWith('zone:')) :
     h.focus?.startsWith('via:') ? active.filter(p=>p.focus.startsWith('via:'+h.focus!.split(':')[1]+':')) :
     h.focus?.startsWith('road:') ? [] :

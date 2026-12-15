@@ -1,6 +1,7 @@
 import { atomSelection } from '../../src/chemistry/clusters'
 import type { ParticleSceneMark } from '../../src/chemistry/particle-types'
 import {panelSource, type GridSource} from '../../src/workspace/panel-grid'
+import {editPoints,pointSelection} from '../../src/maps/pin-selection'
 import {editZonePart,zoneSelectionOf} from '../../src/maps/zones/parts'
 import {editRoutePart,routeSelectionOf} from '../../src/maps/routes/parts'
 import type {MapObject} from '../../src/maps/map-places'
@@ -287,6 +288,13 @@ export function useSelection({
     flow && parts.length === 1 ? (flow.links?.findIndex((e) => parts[0].focus === 'links:' + e.id) ?? -1) : -1
   const atlas=ids.length===1&&(mark?.type==='worldMap'||mark?.type==='koreaMap')?mark as MapObject:undefined
   const road=atlas&&routeSelectionOf(atlas,parts.map(q=>q.focus))
+  const pinIds=atlas&&pointSelection(atlas,parts.map(q=>q.focus))
+  function editPins(action:Parameters<typeof editPoints>[2]){
+    if (!atlas||!pinIds) return
+    const result=editPoints(atlas,pinIds,action)
+    if(!result&&action==='duplicate')return warn('지도를 조금 축소한 뒤 지점을 복제하세요.')
+    applyMapEdit(result)
+  }
   const zone=atlas&&zoneSelectionOf(atlas,parts.map(q=>q.focus))
   function applyMapEdit(result?:{next:MapObject;keys:string[]}){
     if(!result)return
@@ -342,7 +350,7 @@ export function useSelection({
     if(next===field)select(pick)
     else save(apply(doc,[[markPath(state.id),next]]),pick,hidden)
   }
-  const canCopyParts = !!atoms ||
+  const canCopyParts = !!atoms || !!pinIds ||
     (zone&&zone.points.length===0) || copyQuake || isoIds.length>0 || areaIds.length>0 ||
     (kit&&cells.length>0&&cells.length===parts.length&&cells.length+kit.items.length<=100) ||
     flowNodes ||
@@ -492,6 +500,7 @@ export function useSelection({
     if (cmd === 'clear') return choose([])
     if (cmd === 'parent') return toParent()
     if (cmd === 'selectAll') {
+      if(pinIds)return editPins('select')
       if(zone)return editZone('select')
       if(road&&atlas?.routes?.[road.route]?.via?.length)return editRoad('select')
       const scope = sameParent(ids) ? parent(state.id) : ''
@@ -552,6 +561,7 @@ export function useSelection({
       return update([[[...markPath(state.id), 'links', linkIndex], reverseFlowLink(q.edge, q.bend)]])
     }
     if (cmd === 'partDelete') {
+      if(pinIds)return editPins('remove')
       if(zone)return editZone('remove')
       if (state.focusWire) return cutWire(state.id, state.focusWire)
       if (soleShape) return perform('delete')
@@ -576,6 +586,7 @@ export function useSelection({
       return save(next, { id: state.id }, hidden)
     }
     if (cmd === 'partDuplicate') {
+      if(pinIds)return editPins('duplicate')
       if(zone)return editZone('duplicate')
       if(copyQuake){
         const edit=copyStations(quake,quakeIds)
@@ -603,6 +614,7 @@ export function useSelection({
     if (cmd === 'sameKind') {
       const ref = parts.at(-1)
       if (!ref?.kind) return
+      if(pinIds)return editPins('select')
       if(zone)return editZone('select')
       if(road)return editRoad('select')
       const chosen = new Map<string, typeof ref>()
@@ -755,7 +767,7 @@ export function useSelection({
     canFitDialogue: !!fitDialogue,
     canRelease: atoms?.canRelease ?? canRelease,
     canCopyParts,
-    atlas,road,editRoad,zone,editZone,journey,editJourney,profile,editProfile,quake,editQuake,copyQuake,grid,editGrid,kit,cells,
+    atlas,pinIds,editPins,road,editRoad,zone,editZone,journey,editJourney,profile,editProfile,quake,editQuake,copyQuake,grid,editGrid,kit,cells,
     field,editField,
     flowNodes,
     choices,

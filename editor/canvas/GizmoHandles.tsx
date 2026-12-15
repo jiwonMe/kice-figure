@@ -1325,6 +1325,7 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
     }
     if(noteMode&&handle.focus!==focusPart&&!/^:*annotation:\d+$/.test(handle.focus??''))return null
     if(manyContours&&handle.focus?.startsWith('isoNode:'))return null
+    if(multi&&handle.visual?.kind==='mapGrip'&&['pinCore','pinSize'].includes(handle.visual.part))return null
     if(manyZones&&handle.visual?.kind==='mapGrip'&&['zoneNode','zoneInk'].includes(handle.visual.part))return null
     if(handle.showFor&&!chosen?.has(handle)){
       if(multi){

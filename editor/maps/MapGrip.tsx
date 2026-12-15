@@ -1,3 +1,4 @@
+import { PinGaugeGlyph } from './PinGaugeGlyph'
 import { WashDial } from './zones/ZoneGlyphs'
 import { GaugeGlyph, SiteGlyph } from './routes/RouteGlyphs'
 import { LeaderGrip, LeaderTip } from './RegionLeaders'
@@ -226,6 +227,9 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
           <NodeGrip r={3.5} />
         </g>
       )
+    case 'pinCore':
+    case 'pinSize':
+      return <PinGaugeGlyph core={s.part === 'pinCore'} stem={s.stem!} angle={s.angle} />
     case 'point': {
       const d = h ? 5 : Math.max(4, w + 2)
       return (

@@ -1933,6 +1933,78 @@ export default {
     );
     await shot("map-pattern-key");
   },
+  async mapPagePins({page, get, shot, wait, drag, h}) {
+    await startMap(page, "세계 지도");
+    await choose(page, "도시");
+    for (const city of ["Tokyo", "Sydney", "London"]) await find(page, city);
+    await result(page);
+    const initial = await get();
+    assert.deepEqual(
+      initial.pins.map((p) => p.label),
+      ["A", "B", "C"],
+    );
+    await h("A 위치").click();
+    await drag(h("A 점 반경"), 6, 0);
+    const first = await get();
+    assert((first.pins[0].radius ?? 5) > (initial.pins[0].radius ?? 5));
+    await h("B 위치").click({modifiers: ["Shift"]});
+    await wait();
+    await button(page, "반경을 첫 지점과 같게").click({timeout: 3000});
+    await wait();
+    assert.equal((await get()).pins[1].radius, first.pins[0].radius);
+    await shot("map-page-pins");
+    await drag(h("A 위치"), -21, 9);
+    const moved = await get();
+    assert.notEqual(moved.pins[0].lon, first.pins[0].lon);
+    assert.notEqual(moved.pins[1].lon, first.pins[1].lon);
+    assert.deepEqual(moved.pins[2], first.pins[2]);
+    await h("A 위치").click({button: "right"});
+    await page.getByText("수도 기호로 바꾸기", {exact: true}).click({timeout: 3000});
+    await wait();
+    const two = await get();
+    assert.deepEqual(
+      two.pins.map((p) => p.symbol ?? "dot"),
+      ["capital", "capital", "dot"],
+    );
+    await button(page, "지도에서 선택 지점 편집").click({timeout: 3500});
+    await input(page, "안쪽 점 비율").waitFor({timeout: 4000});
+    await input(page, "안쪽 점 비율").fill("70");
+    await input(page, "안쪽 점 비율").press("Enter");
+    await result(page, "적용");
+    const open = await get();
+    assert.deepEqual(
+      open.pins.map((p) => p.coreRatio),
+      [0.7, 0.7, undefined],
+    );
+    await h("A 위치").click();
+    await drag(h("A 안쪽 점 비율"), 0, -6);
+    assert.ok((await get()).pins[0].coreRatio < 0.7);
+    await h("B 위치").click({modifiers: ["Control"]});
+    await wait();
+    await page.keyboard.press("Control+d");
+    await wait(250);
+    const more = await get();
+    assert.equal(more.pins.length, 5);
+    await page.keyboard.press("Backspace");
+    await wait(240);
+    assert.deepEqual((await get()).pins, more.pins.slice(0, 3));
+    await page.keyboard.press("Control+z");
+    await wait(240);
+    assert.deepEqual((await get()).pins, more.pins);
+    await h("A 위치").first().click();
+    await page.keyboard.press("Control+a");
+    await wait();
+    await button(page, "(가), (나)").click({timeout: 3000});
+    await wait();
+    assert.deepEqual(
+      (await get()).pins.map((p) => p.label),
+      ["(가)", "(나)", "(다)", "(라)", "(마)"],
+    );
+    await page.keyboard.press("ArrowRight");
+    await wait();
+    const keyboard = await get();
+    assert.ok(keyboard.pins.every((pin, i) => pin.lon !== more.pins[i].lon));
+  },
   async mapCapital({page, wait, get, drag, last, shot}) {
     await startMap(page, "세계 지도");
     await choose(page, "도시");

@@ -10,9 +10,10 @@ type Session = {
   apply: (map: MapMark | FigureGroupMark) => void
   creating?: boolean
   initialTool?: 'track' | 'zone' | 'paint'
+  initialPins?: number[]
 }
 type MapActions = {
-  edit: (map: MapMark, path: Path, update: Update, initialTool?: 'track' | 'zone' | 'paint') => void
+  edit: (map: MapMark, path: Path, update: Update, initialTool?: 'track' | 'zone' | 'paint', initialPins?: number[]) => void
   legend: (map: MapMark) => void
   start: (kind: MapMark['type'], initialTool?: 'track' | 'zone' | 'paint') => void
 }
@@ -36,8 +37,8 @@ export function MapProvider({
     <MapContext.Provider
       value={{
         legend,
-        edit: (initial, path, update, initialTool) =>
-          set({ initial, initialTool, apply: (map) => update([[path, map]]) }),
+        edit: (initial, path, update, initialTool, initialPins) =>
+          set({ initial, initialTool, initialPins, apply: (map) => update([[path, map]]) }),
         start: (kind, initialTool) => {
           const initial = create(kind)
           if (initial)
