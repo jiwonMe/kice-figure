@@ -23,22 +23,11 @@ export function Section({
   keepMounted?: boolean
   summary?: string
 }) {
-  const { section, expand, mounted, toggle, inspector } = useSection(open)
+  const { section, expand, mounted, trigger, inspector } = useSection(open, name)
   const store = useContext(PropertySource)
   return (
     <section ref={section} className="props" data-property-section={name}>
-      <button
-        type="button"
-        onClick={(e) => toggle(!expand, e.altKey)}
-        aria-expanded={expand}
-        data-ui-hint={inspector ? name + ' · 클릭해 접거나 펼치기 · Alt로 같은 단계 모두 변경' : undefined}
-        onKeyDown={(e) => {
-          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
-          e.preventDefault()
-          e.stopPropagation()
-          toggle(e.key === 'ArrowRight', e.altKey)
-        }}
-      >
+      <button type="button" {...trigger}>
         {name}
         {!expand && summary && <small className="section-summary" aria-hidden="true" data-summary={summary} />}
         <ChevronDown />

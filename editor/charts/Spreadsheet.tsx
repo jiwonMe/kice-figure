@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent, type MouseEvent } from 'react'
-import { Maximize2, Plus, Trash2, Table2 } from 'lucide-react'
+import { ChevronDown, Maximize2, Plus, Trash2, Table2 } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog'
 import {
   address,
@@ -10,6 +10,7 @@ import {
   type Sheet,
 } from '../../src/workspace/sheet'
 import type { Update } from '../model'
+import { useSection } from '../properties/PropertyNavigation'
 import { useSheetWindow } from './useSheetWindow'
 import './sheet.css'
 
@@ -32,23 +33,46 @@ export type GridLink = {
 }
 type Props = { sheet: Sheet; update: Update; title: string; link?: GridLink }
 export function Spreadsheet(props: Props) {
-  const [large, expand] = useState(false)
+  const [large, enlarge] = useState(false)
   const { title, sheet } = props
+  const { section, expand, trigger, inspector } = useSection(true, title)
+  const caption = (
+    <>
+      <Table2 />
+      <strong>{title}</strong>
+      <span aria-label={sheet.rows.length + '행 ' + sheet.headers.length + '열'}>
+        {sheet.rows.length} × {sheet.headers.length}
+      </span>
+    </>
+  )
   return (
-    <div className="spreadsheet" data-property-section={title}>
+    <section ref={section} className="spreadsheet" data-property-section={title}>
       <div className="sheet-title">
-        <Table2 />
-        <strong>{title}</strong>
-        <span>
-          {sheet.rows.length} × {sheet.headers.length}
-        </span>
-        <button data-ui-hint="" aria-label="시트 확대" onClick={() => expand(true)}>
+        {inspector ? (
+          <button type="button" className="sheet-toggle" aria-label={title} {...trigger}>
+            {caption}
+            <ChevronDown />
+          </button>
+        ) : (
+          caption
+        )}
+        <button
+          type="button"
+          className="sheet-expand"
+          data-ui-hint={title + ' 크게 보기'}
+          aria-label="시트 확대"
+          aria-description={title}
+          onClick={() => enlarge(true)}
+        >
           <Maximize2 />
         </button>
       </div>
-      <Grid {...props} />
+      {/* Hiding the grid preserves the selected range, scroll and IME state. */}
+      <div hidden={!expand}>
+        <Grid {...props} />
+      </div>
       {large && (
-        <Dialog open onOpenChange={expand}>
+        <Dialog open onOpenChange={enlarge}>
           <DialogContent className="sheet-dialog sm:max-w-4xl">
             <DialogTitle>{title}</DialogTitle>
             <DialogDescription>
@@ -59,7 +83,7 @@ export function Spreadsheet(props: Props) {
           </DialogContent>
         </Dialog>
       )}
-    </div>
+    </section>
   )
 }
 const origin = { row: 0, col: 0 }

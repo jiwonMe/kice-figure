@@ -6,6 +6,8 @@ import {
   useRef,
   useState,
   type ReactNode,
+  type KeyboardEvent,
+  type MouseEvent,
   type RefObject,
 } from 'react'
 import {
@@ -44,7 +46,11 @@ const Navigation = createContext<Navigation | null>(null)
 export function useInspector() {
   return !!useContext(Sections)
 }
-export function useSection(open: boolean) {
+const triggerSelector = '[data-section-trigger]'
+const directTrigger = (section: HTMLElement) => section.querySelector<HTMLButtonElement>(triggerSelector)
+const container = (section: HTMLElement) => section.parentElement?.closest<HTMLElement>('[data-property-section]')
+
+export function useSection(open: boolean, name: string) {
   const [expand, set] = useState(open)
   const siblings = useContext(Sections)
   const nav = useContext(Navigation)
@@ -70,7 +76,38 @@ export function useSection(open: boolean) {
     if (all && siblings) siblings.forEach((change) => change(next))
     else set(next)
   }
-  return { section, expand, mounted: expand || nav?.indexing, toggle, inspector: !!nav }
+  const trigger = {
+    'data-section-trigger': '',
+    'aria-expanded': expand,
+    'data-ui-hint': nav ? name + ' · 클릭해 접거나 펼치기 · Alt로 같은 단계 모두 변경' : undefined,
+    onClick: (e: MouseEvent<HTMLButtonElement>) => toggle(!expand, e.altKey),
+    onKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault()
+        e.stopPropagation()
+        const parent = section.current && container(section.current)
+        if (!expand && parent && e.key === 'ArrowLeft' && !e.altKey) directTrigger(parent)?.focus()
+        else toggle(e.key === 'ArrowRight', e.altKey)
+        return
+      }
+      if (!siblings || !register || !section.current || e.altKey) return
+      if (!['Home', 'End', 'ArrowUp', 'ArrowDown'].includes(e.key)) return
+      e.preventDefault()
+      e.stopPropagation()
+      // Component registration order changes as dependent controls appear.
+      // Move through headings in document order, at the current depth.
+      const group = [...register.keys()]
+        .filter((element) => siblings.has(register.get(element)!))
+        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+      const i = group.indexOf(section.current)
+      if (i < 0) return
+      const next =
+        e.key === 'Home' ? group[0] : e.key === 'End' ? group.at(-1) : group[i + (e.key === 'ArrowUp' ? -1 : 1)]
+      if (next) directTrigger(next)?.focus()
+    },
+  }
+  return { section, expand, mounted: expand || nav?.indexing, trigger, inspector: !!nav }
 }
 
 const icons: Record<string, typeof Hash> = {
@@ -201,13 +238,13 @@ export function PropertyPanel({ className = '', children }: { className?: string
   const [indexing, show] = useState(false)
   const [register] = useState(() => new Map<HTMLElement, SetExpanded>())
   const [fold, setFold] = useState<'none' | 'open' | 'closed'>('none')
-  const sections = () => [...register.keys()].filter((e) => !e.parentElement?.closest('.props'))
+  const sections = () => [...register.keys()].filter((e) => !container(e))
   const [refresh] = useState(() => () => {
     const top = sections()
     setFold(
       !top.length
         ? 'none'
-        : top.some((e) => e.firstElementChild?.getAttribute('aria-expanded') === 'true')
+        : top.some((e) => directTrigger(e)?.getAttribute('aria-expanded') === 'true')
           ? 'open'
           : 'closed',
     )
@@ -237,11 +274,12 @@ export function PropertyPanel({ className = '', children }: { className?: string
     requestAnimationFrame(() => {
       if (!root.current?.contains(element)) return
       const initial = section
-        ? element.querySelector<HTMLElement>(':scope > button,:scope > summary,.sheet-title button,header button')
+        ? (directTrigger(element) ??
+          element.querySelector<HTMLElement>(':scope > summary,:scope > button,header button'))
         : element.matches('button')
           ? element
           : (element.querySelector<HTMLElement>(
-              'input:enabled,textarea:enabled,button[data-active=true],button[role=combobox]',
+              'input:enabled,textarea:enabled,button[data-active=true]:enabled,button[aria-pressed=true]:enabled,button[role=combobox]:enabled',
             ) ?? element.querySelector<HTMLElement>('button:enabled'))
       initial?.focus({ preventScroll: true })
       element.scrollIntoView({ block: section ? 'start' : 'center', inline: 'nearest' })
