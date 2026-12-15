@@ -137,3 +137,12 @@ test("paint outlines support reversed bounds, round corners, concavity and segme
   assert(insidePaintOutline("polygon", poly, {x: 5, y: 5}));
   assert(!insidePaintOutline("polygon", bound, {x: 5, y: 5}));
 });
+test("category key placement can keep the entire frame clear of occupied land", () => {
+  const sheet = paintRegions(m, set, ["11", "28"], "g2");
+  const room = placeCategoryKey(sheet, set, [], (r) =>
+    r.y + r.height > sheet.height * 0.45 || r.x < sheet.width * 0.45 ? 1 : 0,
+  );
+  const layout = categoryKey({...sheet, categories: {...set, legend: room}})!;
+  assert(layout.box.y + layout.box.height <= sheet.height * 0.45);
+  assert(layout.box.x >= sheet.width * 0.45);
+});

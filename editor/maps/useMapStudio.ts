@@ -593,7 +593,7 @@ export function useMapStudio(
   })
   const paint = useMapPaint({
     m,
-    items,
+    paths,
     change,
     select,
     selectDistricts,

@@ -1,7 +1,7 @@
 import { SearchSelect } from '@/components/ui/search-select'
 import type { CategoryImport } from '../../../src/maps/categories/table'
 import { mapPalettes, type MapPalette } from '../../../src/maps/categories/palette'
-import { placeCategoryKey } from '../../../src/maps/categories/placement'
+import { positionCategoryKey } from './position'
 import { placeName } from '../../../src/maps/map-places'
 import { Toggle } from '../MapInputs'
 import type { Studio } from '../useMapStudio'
@@ -17,7 +17,7 @@ export function withCategoryKey(s: Studio, table: CategoryImport, show: boolean)
     return { ...next, categories: rest }
   }
   if (set.legend) return next
-  return { ...next, categories: { ...set, legend: placeCategoryKey(next, set, s.items) } }
+  return { ...next, categories: { ...set, legend: positionCategoryKey(next, set, s.paths) } }
 }
 
 export function categorySample(s: Studio) {

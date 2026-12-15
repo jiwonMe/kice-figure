@@ -3,7 +3,6 @@ import type { MapObject } from '../../../src/maps/map-places'
 import { regionFill } from '../../../src/maps/map-regions'
 import { rowsOf } from '../../../src/maps/map-edit'
 import { displayedDivisions, divisionParent, divisionRows } from '../../../src/maps/division-index'
-import type { MapItem } from '../../../src/maps/map-labels'
 import {
   collectCategories,
   editCategory,
@@ -19,13 +18,13 @@ import {
   type MapPalette,
 } from '../../../src/maps/categories/palette'
 import type { MapCategory, MapCategories, CategoryLegend } from '../../../src/maps/categories/model'
-import { placeCategoryKey } from '../../../src/maps/categories/placement'
+import { positionCategoryKey, type Footprint } from './position'
 
 export type PaintAction = 'brush' | 'erase' | 'sample'
 export type PaintShape = 'free' | 'rect' | 'ellipse' | 'polygon'
 type Params = {
   m: MapObject
-  items: MapItem[]
+  paths: Footprint[]
   change: (next: MapObject, selection?: string[], key?: string) => void
   select: (ids: string[]) => void
   selectDistricts: (ids: string[]) => void
@@ -35,7 +34,7 @@ type Params = {
 }
 export type RegionHit = { id: string; district?: boolean }
 
-export function useMapPaint({ m, items, change, select, selectDistricts, notify, activate, shade }: Params) {
+export function useMapPaint({ m, paths, change, select, selectDistricts, notify, activate, shade }: Params) {
   const [current, choose] = useState('')
   const [action, mode] = useState<PaintAction>('brush')
   const [shape, draw] = useState<PaintShape>('free')
@@ -176,7 +175,7 @@ export function useMapPaint({ m, items, change, select, selectDistricts, notify,
     }
   }
   function legend(patch: Partial<CategoryLegend>, key?: string) {
-    const base = set.legend ?? stay ?? placeCategoryKey(m, set, items)
+    const base = set.legend ?? stay ?? positionCategoryKey(m, set, paths)
     save({ ...set, legend: { ...base, ...patch } }, key && 'category-key-' + key)
   }
   function toggleLegend(on: boolean) {
@@ -188,7 +187,7 @@ export function useMapPaint({ m, items, change, select, selectDistricts, notify,
     }
   }
   function fitLegend() {
-    save({ ...set, legend: placeCategoryKey(m, set, items) })
+    save({ ...set, legend: positionCategoryKey(m, set, paths) })
   }
   function borders() {
     if (m.type === 'koreaMap') change({ ...m, boundaries: m.boundaries === false })

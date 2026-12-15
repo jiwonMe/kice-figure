@@ -6,7 +6,12 @@ import type {MapCategories, CategoryLegend} from "./model.js";
 
 /** Only the explicit placement command searches for room. Text edits and
  * brush strokes preserve the legend origin instead of shifting the map. */
-export function placeCategoryKey(m: MapObject, set: MapCategories, items: MapItem[]): CategoryLegend {
+export function placeCategoryKey(
+  m: MapObject,
+  set: MapCategories,
+  items: MapItem[],
+  coverage?: (area: MapBox) => number,
+): CategoryLegend {
   const base = set.legend ?? {x: 0, y: 0, frame: true};
   const map = {...m, categories: {...set, legend: {...base, includeEmpty: true}}};
   const gap = categoryFont(map) * 0.54;
@@ -45,6 +50,14 @@ export function placeCategoryKey(m: MapObject, set: MapCategories, items: MapIte
       [right, gap],
       [(gap + right) / 2, bottom],
       [(gap + right) / 2, gap],
+      [gap, (gap + bottom) / 2],
+      [right, (gap + bottom) / 2],
+      ...[0.25, 0.75].flatMap((t) => [
+        [gap + (right - gap) * t, gap],
+        [gap + (right - gap) * t, bottom],
+        [gap, gap + (bottom - gap) * t],
+        [right, gap + (bottom - gap) * t],
+      ]),
     ]) {
       const pad = {x: x - gap * 0.5, y: y - gap * 0.5, width: w + gap, height: h + gap};
       const f = (b: MapBox) => Math.min(1, overlap(b, pad) / Math.max(1, b.width * b.height));
@@ -52,7 +65,11 @@ export function placeCategoryKey(m: MapObject, set: MapCategories, items: MapIte
         (q) => q.x >= pad.x && q.x <= pad.x + pad.width && q.y >= pad.y && q.y <= pad.y + pad.height,
       ).length;
       const score =
-        room * 500 + count + fixed.reduce((v, b) => v + f(b) * 100, 0) + labels.reduce((v, b) => v + f(b) * 40, 0);
+        room * 500 +
+        (coverage?.(pad) ?? 0) * 60 +
+        Math.min(20, count) +
+        fixed.reduce((v, b) => v + f(b) * 100, 0) +
+        labels.reduce((v, b) => v + f(b) * 40, 0);
       if (score < best) {
         best = score;
         chosen = {...base, x: +x.toFixed(3), y: +y.toFixed(3), horizontal};
