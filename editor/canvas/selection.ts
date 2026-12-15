@@ -35,7 +35,9 @@ export const pickHandle = (h: Handle): PartPick => ({ focus: h.focus!, kind: h.v
 export function togglePart(state: Selection, h: Handle) {
   const active = partIds(state)
   // The shape itself is the editing scope, not an extra anchor in the Shift selection.
-  const parts = h.focus?.startsWith('via:') ? active.filter(p=>p.focus.startsWith('via:'+h.focus!.split(':')[1]+':')) :
+  const parts = h.focus?.startsWith('zonePoint:') ? active.filter(p=>p.focus.startsWith('zonePoint:'+h.focus!.split(':')[1]+':')) :
+    h.focus?.startsWith('zone:') ? active.filter(p=>p.focus.startsWith('zone:')) :
+    h.focus?.startsWith('via:') ? active.filter(p=>p.focus.startsWith('via:'+h.focus!.split(':')[1]+':')) :
     h.focus?.startsWith('road:') ? [] :
     h.focus?.startsWith('rs') || h.focus?.startsWith('pf') ? active.filter(p=>p.focus.split(':')[0]===h.focus?.split(':')[0]) :
     h.focus?.startsWith('quake') ? active.filter(p=>p.focus.split(':')[0]===h.focus?.split(':')[0] && /^quake(Site|Rim|Card|Text):/.test(p.focus)) :
@@ -80,6 +82,7 @@ export function gripBox(h: Handle): LayerBox {
   const s = h.visual
   const size = (w: number, b: number) => ({ x: h.x - w / 2, y: h.y - b / 2, w, h: b })
   switch (s?.kind) {
+    case 'mapGrip': return s.extent ? size(s.extent.w, s.extent.h) : size(0, 0)
     case 'isoArea': return size(s.width,s.height)
     case 'isoSite': return size(s.radius*2,s.radius*2)
     case 'isoLabel': return size(s.width,s.height)

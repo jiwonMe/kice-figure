@@ -16,6 +16,7 @@ export const drawingPoints = (type: string) =>
 export function pointHandle(h: Handle, type: string) {
   const g = h.visual
   if (!g) return false
+  if (g.kind === 'mapGrip') return g.part === 'zoneNode' || g.part === 'waypoint'
   if (g.kind === 'lineEnd') return true
   if (g.kind === 'noteEnd')
     return type === 'drawingGuide' || /^:*annotation:/.test(h.focus ?? '') || h.focus?.startsWith('guides:')
@@ -66,7 +67,7 @@ export function gripMagnet(h: Handle, others: Handle[], z: number, read: (parts:
       const base =
         g?.kind === 'lineEnd'
           ? { x: handle.x + g.dx, y: handle.y + g.dy }
-          : g?.kind === 'curveKnot'
+          : g?.kind === 'curveKnot' || g?.kind === 'mapGrip'
             ? handle
             : undefined
       if (e.shiftKey && !base) continue

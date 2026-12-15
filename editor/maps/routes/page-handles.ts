@@ -1,6 +1,6 @@
 import type { Handle, Drag } from '../../canvas/gizmo'
 import type { Path, Change } from '../../model'
-import type { MapGripShape } from '../map-handles'
+import { mapGrip as shape } from '../page-grip'
 import type { MapObject } from '../../../src/maps/map-places'
 import type { MapPoint } from '../../../src/maps/map-edit'
 import { trackWidth } from '../../../src/graphics/route-stroke'
@@ -10,24 +10,6 @@ import { gaugePatch, routeGauges } from '../../../src/maps/routes/stroke-control
 import { visibleSite, routePath } from '../../../src/maps/routes/path'
 
 const round = (n: number) => String(+n.toFixed(3))
-const shape = (
-  part: MapGripShape['part'],
-  tip: string,
-  value: string,
-  extra: Partial<MapGripShape> = {},
-): MapGripShape => ({
-  kind: 'mapGrip',
-  part,
-  tip,
-  value,
-  width: 0,
-  height: 0,
-  angle: 0,
-  dx: 0,
-  dy: 0,
-  ...extra,
-})
-
 /** An unselected road is a single, generous stroke hit area. Individual
  * vertices appear only on the selected route. Both editors address the
  * same m.routes and use the projected points of the print path. */
@@ -63,8 +45,9 @@ export function routeHandles(m: MapObject, base: Path, z: number, ox = 0, oy = 0
         const add = insertSite(m, r, { x: center.x + x, y: center.y + y })
         if (!add) return () => []
         const start = setRoute(m, i, add.route)
-        return (dx, dy, shift) =>
+        const drag: Drag = (dx, dy, shift) =>
           edits(moveSites(start, { route: i, points: [add.index] }, { x: dx, y: dy }, shift))
+        return { drag, point: at(add.at) }
       },
       visual: shape(
         'road',

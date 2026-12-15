@@ -118,7 +118,7 @@ export function insertSite(m: MapObject, r: MapRoute, q: Point, corner = false) 
   const project = pinProjector(m);
   for (const i of [hit.leg, hit.leg + 1]) {
     const [x, y] = project(pair(sites[i]));
-    if (gap(hit.point, {x, y}) < 0.002) return {route: r, index: i};
+    if (gap(hit.point, {x, y}) < 0.002) return {route: r, index: i, at: hit.point};
   }
   const via = [...(r.via ?? [])];
   let i = hit.leg;
@@ -133,7 +133,7 @@ export function insertSite(m: MapObject, r: MapRoute, q: Point, corner = false) 
     }
   }
   via.splice(i, 0, corner ? {...p, corner: true} : p);
-  return {route: {...r, bend: undefined, via}, index: i + 1};
+  return {route: {...r, bend: undefined, via}, index: i + 1, at: hit.point};
 }
 /** Convert an interior point into a shared anchor without putting a dot
  * or two new arrowheads in the published figure. */

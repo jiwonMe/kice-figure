@@ -19,7 +19,113 @@ const save = async (page, get, edit = false) => {
   await apply(page, edit ? "적용" : "지도 추가");
   return await get();
 };
+async function pageZone(page, get) {
+  const st = await begin(page, "영역 지도");
+  await choose(st.locator(".ms-wash-bar"), "영역 빗금");
+  await mark(page, st);
+  await page.keyboard.press("Enter");
+  await nodes(st).first().waitFor();
+  return save(page, get);
+}
+const pageGrip = (page, name) => btn(page.locator("svg.gizmo"), "영역 1 " + name);
+const pagePoint = (page, n) => pageGrip(page, "꼭짓점 " + n);
+const pagePath = (page) => pageGrip(page, "경계").locator(".part-hit");
 export default {
+  async zonePage({page, get, shot, wait}) {
+    const map = await pageZone(page, get);
+    const line = pagePath(page);
+    await line.waitFor();
+    assert.equal(await pagePoint(page, 1).count(), 0);
+    await page.mouse.click(...(await pathPoint(line, 0.41)));
+    await pagePoint(page, 1).waitFor();
+    await move(page, pageGrip(page, "무늬 각도와 간격").locator(".handle-target"), 11, -6);
+    await wait(250);
+    const changed = await get();
+    assert.notEqual(changed.zones[0].pattern.spacing, map.zones[0].pattern.spacing);
+    await shot("zone-page-dial");
+    await page.mouse.dblclick(...(await pathPoint(line, 0.32)));
+    await pagePoint(page, 6).waitFor();
+    assert.equal(await studio(page).count(), 0);
+    const before = (await get()).zones[0];
+    assert.equal(before.vertices.length, 6);
+    await pagePoint(page, 1).click();
+    await pagePoint(page, 4).click({modifiers: ["Control"]});
+    await pagePoint(page, 5).click({modifiers: ["Shift"]});
+    await wait();
+    assert.equal(await page.locator('svg.gizmo [aria-label^="영역 1 꼭짓점"][aria-pressed="true"]').count(), 3);
+    await shot("zone-page-many");
+    await move(page, pagePoint(page, 1), 12, 16);
+    await wait(300);
+    const moved = (await get()).zones[0];
+    for (const i of [0, 3, 4]) assert.notDeepEqual(moved.vertices[i], before.vertices[i]);
+    for (const i of [1, 2, 5]) assert.deepEqual(moved.vertices[i], before.vertices[i]);
+    await pagePoint(page, 4).click({button: "right"});
+    await page.getByRole("menuitem", {name: "모서리로", exact: true}).click();
+    await wait(280);
+    assert.deepEqual(
+      (await get()).zones[0].vertices.map((p) => !!p.corner),
+      [true, false, false, true, true, false],
+    );
+    await page.keyboard.press("Backspace");
+    await wait(350);
+    assert.equal((await get()).zones[0].vertices.length, 3);
+    await page.keyboard.press("Control+z");
+    await wait(380);
+    assert.equal((await get()).zones[0].vertices.length, 6);
+    await pagePoint(page, 2).dblclick();
+    await wait(320);
+    assert.equal((await get()).zones[0].vertices[1].corner, true);
+    await shot("zone-page-point");
+    await page.keyboard.press("Control+a");
+    await wait(190);
+    assert.equal(await page.locator('svg.gizmo [aria-label^="영역 1 꼭짓점"][aria-pressed="true"]').count(), 6);
+    await page.keyboard.press("Backspace");
+    await wait(180);
+    assert.equal((await get()).zones[0].vertices.length, 6);
+  },
+  async zonePageParts({page, get, wait, shot}) {
+    const map = await pageZone(page, get);
+    const line = pagePath(page);
+    await line.waitFor();
+    await page.mouse.click(...(await pathPoint(line, 0.51)), {button: "right"});
+    await page.getByRole("menuitem", {name: "바다까지 채우기", exact: true}).click();
+    await wait(240);
+    assert.equal((await get()).zones[0].clip, "none");
+    const [x, y] = await pathPoint(line, 0.35);
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 30, y + 30, {steps: 9});
+    await page.mouse.up();
+    await wait(380);
+    assert.equal((await get()).zones[0].vertices.length, 6);
+    await page.keyboard.press("Control+d");
+    await wait(430);
+    const copies = (await get()).zones;
+    assert.equal(copies.length, 2);
+    assert.notDeepEqual(copies[0].vertices[0], copies[1].vertices[0]);
+    await page.keyboard.press("[");
+    await wait(300);
+    assert.deepEqual((await get()).zones[0], copies[1]);
+    const next = btn(page.locator("svg.gizmo"), "영역 2 경계").locator(".part-hit");
+    await page.keyboard.down("Shift");
+    await page.mouse.click(...(await pathPoint(next, 0.08)));
+    await page.keyboard.up("Shift");
+    await page.getByText("선택한 영역의 스타일", {exact: true}).waitFor();
+    await choose(page.locator(".multi-inspector"), "점 무늬");
+    await wait(310);
+    const style = await get();
+    assert.deepEqual(
+      style.zones.map((z) => z.pattern.kind),
+      ["dots", "dots"],
+    );
+    assert.equal(style.x, map.x);
+    await shot("zone-page-styles");
+    await page.keyboard.press("Backspace");
+    await wait(350);
+    const after = await get();
+    assert(!after.zones);
+    assert.equal(after.type, map.type);
+  },
   async zoneBlank({page, get, wait, shot}) {
     const st = await begin(page, "영역 지도");
     const bar = st.locator(".ms-wash-bar");

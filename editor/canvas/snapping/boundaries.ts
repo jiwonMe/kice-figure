@@ -1,3 +1,4 @@
+import { mapBoundaries } from '../../../src/maps/zones/snap'
 import svgpath from 'svgpath'
 import { drawingSurfaces } from '../../../src/drawing/snap-surfaces'
 import type { RulerGuide } from '../../../src/drawing/ruler-guides'
@@ -179,6 +180,7 @@ export function boardBoundaries(svg: SVGSVGElement, doc: Document, z: number, op
     if (!local) continue
     const prefix = '@ink:' + id + ':'
     if (
+      (skip === id && (m.type === 'worldMap' || m.type === 'koreaMap')) ||
       m.type === 'mathDiagram' ||
       m.type === 'contourDrawing' ||
       m.type === 'drawingGuide' ||
@@ -193,7 +195,8 @@ export function boardBoundaries(svg: SVGSVGElement, doc: Document, z: number, op
         const v = peekMath(m)
         if (!v) continue
         rows = mathBoundaries(readSource(v.dsl), v, z).filter((q) => q.kind !== 'border')
-      } else rows = drawingSurfaces(m, z, skip === id ? moving : undefined)
+      } else if (m.type === 'worldMap' || m.type === 'koreaMap') rows = mapBoundaries(m, undefined, moving)
+      else rows = drawingSurfaces(m, z, skip === id ? moving : undefined)
       for (const q of rows) targets.push(transformed({ ...q, id: prefix + q.id }, tx, z))
       continue
     }

@@ -89,7 +89,7 @@ export function insertVertex<T extends MapObject>(m: T, index: number, point: Po
   if (!site) return;
   const vertices = z.vertices.toSpliced(leg + 1, 0, {...site, ...(corner && {corner})});
   const next = setVertices(m, index, vertices);
-  if (next !== m) return {next, pick: {zone: index, points: [leg + 1]}};
+  if (next !== m) return {next, at, pick: {zone: index, points: [leg + 1]}};
 }
 /** World, Korea and insets have different inverse projections. Translate in
  * paper space. Reject the gesture atomically if any vertex cannot return. */

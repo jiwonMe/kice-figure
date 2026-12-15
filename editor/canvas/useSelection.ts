@@ -1,3 +1,4 @@
+import {editZonePart,zoneSelectionOf} from '../../src/maps/zones/parts'
 import {editRoutePart,routeSelectionOf} from '../../src/maps/routes/parts'
 import type {MapObject} from '../../src/maps/map-places'
 import type {RouteStripMark} from '../../src/diagrams/route-strip/types'
@@ -269,13 +270,22 @@ export function useSelection({
     flow && parts.length === 1 ? (flow.links?.findIndex((e) => parts[0].focus === 'links:' + e.id) ?? -1) : -1
   const atlas=ids.length===1&&(mark?.type==='worldMap'||mark?.type==='koreaMap')?mark as MapObject:undefined
   const road=atlas&&routeSelectionOf(atlas,parts.map(q=>q.focus))
-  function editRoad(action:Parameters<typeof editRoutePart>[2],point?:MenuSite['local']){
-    if(!atlas||!road)return
-    const result=editRoutePart(atlas,road,action,point)
+  const zone=atlas&&zoneSelectionOf(atlas,parts.map(q=>q.focus))
+  function applyMapEdit(result?:{next:MapObject;keys:string[]}){
     if(!result)return
     const pick=partSelection(state.id,result.keys.map(focus=>({focus,kind:'mapGrip'})))
     if(result.next===atlas)select(pick)
     else save(apply(doc,[[markPath(state.id),result.next]]),pick,hidden)
+  }
+  function editRoad(action:Parameters<typeof editRoutePart>[2],point?:MenuSite['local']){
+    if(atlas&&road)applyMapEdit(editRoutePart(atlas,road,action,point))
+  }
+  function editZone(action:Parameters<typeof editZonePart>[2],point?:MenuSite['local']){
+    if(!atlas||!zone)return
+    const result=editZonePart(atlas,zone,action,point)
+    if(!result&&action==='remove')return warn('영역에는 꼭짓점이 세 개 이상 필요합니다. 영역 전체를 선택하면 한 번에 지울 수 있습니다.')
+    if(!result&&action==='insert')return warn('두 꼭짓점 사이의 경계를 눌러 주세요. 한 영역에 500개까지 둘 수 있습니다.')
+    applyMapEdit(result)
   }
   const journey=ids.length===1&&mark?.type==='routeStrip'?mark as RouteStripMark:undefined
   const editJourney=({next,key,keys}:RouteChange)=>{
@@ -316,7 +326,7 @@ export function useSelection({
     else save(apply(doc,[[markPath(state.id),next]]),pick,hidden)
   }
   const canCopyParts =
-    copyQuake || isoIds.length>0 || areaIds.length>0 ||
+    (zone&&zone.points.length===0) || copyQuake || isoIds.length>0 || areaIds.length>0 ||
     (kit&&cells.length>0&&cells.length===parts.length&&cells.length+kit.items.length<=100) ||
     flowNodes ||
     (inside && scienceKind(mark.type) && parts.every((q) => annotationIndex(mark as ScienceMark, q.focus) >= 0))
@@ -447,6 +457,8 @@ export function useSelection({
     if (cmd === 'clear') return choose([])
     if (cmd === 'parent') return toParent()
     if (cmd === 'selectAll') {
+      if(zone)return editZone('select')
+      if(road&&atlas?.routes?.[road.route]?.via?.length)return editRoad('select')
       const scope = sameParent(ids) ? parent(state.id) : ''
       return choose(layersIn(doc, scope, hidden))
     }
@@ -505,6 +517,7 @@ export function useSelection({
       return update([[[...markPath(state.id), 'links', linkIndex], reverseFlowLink(q.edge, q.bend)]])
     }
     if (cmd === 'partDelete') {
+      if(zone)return editZone('remove')
       if (state.focusWire) return cutWire(state.id, state.focusWire)
       if (soleShape) return perform('delete')
       if (path?.points && path.same && parts.length >= path.s.knots.length - 1) {
@@ -528,6 +541,7 @@ export function useSelection({
       return save(next, { id: state.id }, hidden)
     }
     if (cmd === 'partDuplicate') {
+      if(zone)return editZone('duplicate')
       if(copyQuake){
         const edit=copyStations(quake,quakeIds)
         if(edit)editQuake(edit)
@@ -554,6 +568,7 @@ export function useSelection({
     if (cmd === 'sameKind') {
       const ref = parts.at(-1)
       if (!ref?.kind) return
+      if(zone)return editZone('select')
       if(road)return editRoad('select')
       const chosen = new Map<string, typeof ref>()
       for (const grip of allHandles(doc, state.id)) {
@@ -641,6 +656,11 @@ export function useSelection({
       return true
     }
     if (mod && e.altKey) return false
+    if(zone&&!e.altKey&&!mod&&!zone.others?.length&&(e.code==='BracketLeft'||e.code==='BracketRight')){
+      e.preventDefault()
+      editZone(e.code==='BracketRight'?'up':'down')
+      return true
+    }
     let cmd: Command | undefined
     if (
       !mod &&
@@ -698,7 +718,7 @@ export function useSelection({
     canFitDialogue: !!fitDialogue,
     canRelease,
     canCopyParts,
-    atlas,road,editRoad,journey,editJourney,profile,editProfile,quake,editQuake,copyQuake,grid,editGrid,kit,cells,
+    atlas,road,editRoad,zone,editZone,journey,editJourney,profile,editProfile,quake,editQuake,copyQuake,grid,editGrid,kit,cells,
     field,editField,
     flowNodes,
     choices,

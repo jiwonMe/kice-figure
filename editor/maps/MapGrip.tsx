@@ -1,3 +1,4 @@
+import { WashDial } from './zones/ZoneGlyphs'
 import { GaugeGlyph, SiteGlyph } from './routes/RouteGlyphs'
 import { LeaderGrip, LeaderTip } from './RegionLeaders'
 import { WindGrip } from './wind/WindOverlay'
@@ -115,6 +116,23 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
       return <LeaderGrip arms={s.arms} angle={s.angle} fork={s.fork} />
     case 'cardDock':
       return <ConnectionGrip angle={s.angle} />
+    case 'zone':
+      return (
+        <g transform={'scale(' + z + ') translate(' + -s.dx + ' ' + -s.dy + ')'}>
+          <svg width={s.clip?.[0]} height={s.clip?.[1]} pointerEvents="none" overflow="hidden">
+            <path
+              d={s.d}
+              fill="#0c8ce9"
+              fillOpacity={0.045}
+              stroke="#0c8ce9"
+              strokeWidth={1.2}
+              vectorEffect="non-scaling-stroke"
+              pointerEvents="fill"
+            />
+          </svg>
+        </g>
+      )
+    case 'zoneEdge':
     case 'road':
       return (
         <g transform={'scale(' + z + ') translate(' + -s.dx + ' ' + -s.dy + ')'}>
@@ -138,6 +156,9 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
           </svg>
         </g>
       )
+    case 'zoneInk':
+      return <WashDial angle={s.angle} arm={(s.stem ?? 0) * z} />
+    case 'zoneNode':
     case 'waypoint':
       return <SiteGlyph corner={s.corner} />
     case 'trackGap':

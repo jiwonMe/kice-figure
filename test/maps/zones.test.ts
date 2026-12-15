@@ -8,7 +8,8 @@ import {legendForMap} from "../../src/maps/map-key.js";
 import {coordinateSheet} from "../../src/maps/coordinate-sheet.js";
 import {groundSite} from "../../src/maps/routes/draw.js";
 import {moveMap, changeProjection} from "../../src/maps/map-edit.js";
-import {zoneMagnets} from "../../src/maps/zones/snap.js";
+import {zonePartOf, zoneSelectionOf, zoneKeys, removeZonePart, editZonePart} from "../../src/maps/zones/parts.js";
+import {mapBoundaries, zoneMagnets} from "../../src/maps/zones/snap.js";
 import {zoneGauge, dragZoneGauge} from "../../src/maps/zones/gauge.js";
 import {zoneMarks} from "../../src/maps/zones/paint.js";
 import {zonePath} from "../../src/maps/zones/path.js";
@@ -238,4 +239,59 @@ test("dragging the hatch dial edits pitch and inclination without shifting any g
     true,
   );
   assert.equal(changed.zones[1].feather, 11);
+});
+test("page selection keeps the zero index and never mixes whole zones, vertices and routes", () => {
+  const m = appendZone(sample, vertices, {fill: "#111111"});
+  assert.equal(zonePartOf(m, "zonePoint:0:0")!.point, 0);
+  for (const id of ["zonePoint:1:4", "zone:2", "zonePoint:1:-1", "zonePoint:0", "zone:1:1", "via:0:1"])
+    assert.equal(zonePartOf(m, id), undefined);
+  const whole = zoneSelectionOf(m, ["zonePoint:1:2", "zone:0", "zone:1"])!;
+  assert.deepEqual(zoneKeys(whole), ["zone:0", "zone:1"]);
+  const pick = zoneSelectionOf(m, ["zone:0", "zonePoint:0:0", "zonePoint:1:0", "zonePoint:0:1"])!;
+  assert.deepEqual(pick, {zone: 0, points: [0, 1]});
+  assert.equal(editZonePart(m, pick, "remove"), undefined);
+  assert.equal(m.zones![0].vertices.length, 4);
+  const all = editZonePart(m, pick, "select")!;
+  assert.deepEqual(
+    all.keys,
+    vertices.map((_, i) => "zonePoint:0:" + i),
+  );
+  assert.equal(all.next, m);
+  const moved = editZonePart(m, pick, "up")!;
+  assert.deepEqual(moved.keys, ["zonePoint:1:0", "zonePoint:1:1"]);
+  assert.equal(moved.next.zones![1], m.zones![0]);
+  assert.equal(editZonePart(m, whole, "up"), undefined);
+  const clipped = editZonePart(m, whole, "clip")!;
+  assert.deepEqual(
+    clipped.next.zones!.map((z) => z.clip),
+    ["none", "none"],
+  );
+  const copy = editZonePart(m, whole, "duplicate")!;
+  assert.deepEqual(
+    copy.next.zones?.map((z) => z.fill),
+    [undefined, "#111111", undefined, "#111111"],
+  );
+  assert.notDeepEqual(copy.next.zones![2].vertices, vertices);
+  const cut = editZonePart(copy.next, zoneSelectionOf(copy.next, copy.keys)!, "remove")!;
+  assert.deepEqual(cut.next, m);
+  assert.deepEqual(cut.keys, []);
+  assert.deepEqual(removeZonePart(m, "zone:1"), sample);
+  const insert = editZonePart(sample, {zone: 0, points: []}, "insert", {x: 321, y: 180})!;
+  assert.deepEqual(insert.keys, ["zonePoint:0:4"]);
+  assert.deepEqual(removeZonePart(insert.next, insert.keys[0]), sample);
+});
+test("page snaps skip only a moving zone or route, leaving the rest of the map addressable", () => {
+  const next = {
+    ...sample,
+    pins: [
+      {lon: 0, lat: 0, label: ""},
+      {lon: 5, lat: 10, label: ""},
+    ],
+    routes: [{from: 0, to: 1}],
+  };
+  const near = (...keys: string[]) => mapBoundaries(next, [], new Set(keys)).map((q) => q.id);
+  assert.deepEqual(near(), ["route-0", "zone-0", "pin"]);
+  assert.deepEqual(near("zonePoint:0:2", "zonePoint:0:3"), ["route-0", "pin"]);
+  assert.deepEqual(near("via:0:1"), ["zone-0", "pin"]);
+  assert.deepEqual(near("zone:0", "road:0"), ["pin"]);
 });

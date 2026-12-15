@@ -1280,6 +1280,7 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
   const multi=parts.length>1
   const selectedParts=new Set(parts.map(q=>q.focus))
   const manyContours=multi&&parts.every(p=>p.focus.startsWith('iso:'))
+  const manyZones=multi&&parts.every(p=>p.focus.startsWith('zone:'))
   const chosen=multi?new Set(resolveParts(handles,parts)):undefined
   const noteMode=!multi&&!!focusPart&&/^:*annotation:\d+$/.test(focusPart)&&handles.some(h=>h.focus===focusPart&&
     ((h.visual?.kind==='annotation'&&h.visual.note)||h.visual?.kind==='noteStroke'))
@@ -1298,6 +1299,7 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
     }
     if(noteMode&&handle.focus!==focusPart&&!/^:*annotation:\d+$/.test(handle.focus??''))return null
     if(manyContours&&handle.focus?.startsWith('isoNode:'))return null
+    if(manyZones&&handle.visual?.kind==='mapGrip'&&['zoneNode','zoneInk'].includes(handle.visual.part))return null
     if(handle.showFor&&!chosen?.has(handle)){
       if(multi){
         if(!handle.showFor.some(k=>selectedParts.has(k))||handle.showFor.length===1&&selectedParts.has(handle.focus??''))return null

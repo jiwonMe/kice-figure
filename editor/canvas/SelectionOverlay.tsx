@@ -113,10 +113,16 @@ export function partMarquee(
 ): Marquee | undefined {
   const kind = resolveParts(handles, selected).at(-1)?.visual?.kind
   if (!kind) return
-  const next = new Map((add ? selected : []).map((p) => [p.focus, p]))
+  // A map uses the same glyph family for pins, layer outlines, and vertices.
+  // A box dragged in vertex mode must stay on the active path.
+  const focus = selected.at(-1)?.focus
+  const scope = kind === 'mapGrip' && focus && /^(zone|zonePoint|via|road):(\d+)/.exec(focus)
+  const prefix = scope && (scope[1] === 'zone' || scope[1] === 'zonePoint' ? 'zonePoint:' : 'via:') + scope[2] + ':'
+  const matches = (key:string) => !prefix || key.startsWith(prefix)
+  const next = new Map((add ? selected : []).filter(p=>matches(p.focus)).map((p) => [p.focus, p]))
   const seen = new Set<string>()
   for (const h of handles) {
-    if (!h.focus || h.visual?.kind !== kind || h.linkDrop || seen.has(h.focus)) continue
+    if (!h.focus || !matches(h.focus) || h.visual?.kind !== kind || h.linkDrop || seen.has(h.focus)) continue
     if (h.showFor && !h.showFor.some((f) => selected.some((q) => q.focus === f))) continue
     if (!insideMarquee(gripBox(h), rect, contain)) continue
     seen.add(h.focus)

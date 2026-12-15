@@ -20,7 +20,7 @@ import { coordinateGrid } from '../../../src/maps/coordinate-grid'
 import type { MapPoint } from '../../../src/maps/map-edit'
 import type { MapPart } from '../../../src/maps/map-drag'
 import type { Studio } from '../useMapStudio'
-import { zoneName } from './ZoneOverlay'
+import { zoneName } from './ZoneGlyphs'
 
 export function ZoneBar({ s }: { s: Studio }) {
   const { pen, zone } = s,

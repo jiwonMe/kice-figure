@@ -182,6 +182,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   function startPointEdit(key: string) {
     const past = undo.current.slice(), future = redo.current.slice()
     return () => {
+      discardMapDrag(key)
       if (latestEdit.current.key !== key || latestEdit.current.token !== version.current) return
       version.current++
       loading.current = undefined
@@ -283,7 +284,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const commit: CommitChanges = (changes, key) => {
     if (state && changes.length) return change(apply(state.doc, changes), state.id, key)
   }
-  const { update, draft } = useMapEdit(state.doc, state.id, commit, active)
+  const { update, draft, discardMapDrag } = useMapEdit(state.doc, state.id, commit, active)
   function editCircuit(id: string, mark: CircuitMark, part?: string) {
     if (part) setTool('select')
     if (state) void change(apply(state.doc, [[markPath(id), mark]]), id, '', state.hidden, undefined, part ?? '')

@@ -1,4 +1,5 @@
 import type { MapObject } from '../../../src/maps/map-places'
+import { duplicateZones, reorderZone } from '../../../src/maps/zones/parts'
 import type { MapPoint } from '../../../src/maps/map-edit'
 import {
   insertVertex,
@@ -71,23 +72,14 @@ export function zoneActions(
     change(next, !whole && points.length ? { zone: index, points: [] } : undefined)
   }
   function layer(dir: number) {
-    if (!row || !m.zones || ids.length > 1) return
-    const to = index + dir
-    if (!m.zones[to]) return
-    change({ ...m, zones: m.zones.with(to, row).with(index, m.zones[to]) }, { zone: to, points })
+    const shifted = pick && reorderZone(m, pick, dir)
+    if (shifted) change(shifted.next, shifted.pick)
   }
   function duplicate() {
-    if (!row || !m.zones || !pick) return
-    const add = ids.toSorted((a, b) => a - b).map((i) => structuredClone(m.zones![i]))
-    const next = { ...m, zones: [...m.zones, ...add] }
-    const [zone, ...others] = add.map((_, i) => m.zones!.length + i)
-    const copy = { zone, points: [], others }
-    for (const d of [10, -10, 3, -3]) {
-      const translated = moveZones(next, copy, { x: d, y: d })
-      if (translated !== next) return change(translated, copy)
-    }
-    change(next, copy)
-    notify('같은 위치에 복제했습니다. 꼭짓점을 움직이거나 방향키로 위치를 조정하세요.')
+    const added = pick && duplicateZones(m, pick)
+    if (!added) return
+    change(added.next, added.pick)
+    if (!added.offset) notify('같은 위치에 복제했습니다. 꼭짓점을 움직이거나 방향키로 위치를 조정하세요.')
   }
   const wash = (): ZoneStyle | undefined => {
     if (!row) return

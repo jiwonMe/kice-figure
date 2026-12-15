@@ -55,7 +55,9 @@ export type LinkDrop = (
 }
 export type Handle = {
   linkDrop?: LinkDrop
-  grab?: (dx: number, dy: number) => Drag
+  /** A drag starting on an edge can create a point at the projected hit.
+   * Use its actual coordinates for magnets even with a generous stroke hitbox. */
+  grab?: (dx: number, dy: number) => Drag | { drag: Drag; point: { x: number; y: number } }
   centerDrag?: Drag
   /** Connected boundaries in a row share one calculation when moved together. */
   jointDrag?: { group: string; index: number; move: (indices: number[], keyboard?:boolean) => Drag }

@@ -16,6 +16,7 @@ import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
 import { mapCardLayout } from '../../src/maps/coordinate-label'
 import { koreaPaths } from '../../src/maps/korea-map'
 import { insetTitle } from '../../src/maps/korea-geography'
+import { zoneHandles } from './zones/page-handles'
 import { routeHandles } from './routes/page-handles'
 import { routeGrip } from '../../src/maps/map-routes'
 import { mapProjection, worldPaths } from '../../src/maps/world-map'
@@ -44,6 +45,7 @@ export type MapGripShape = {
   angle: number
   d?: string
   clip?: [number, number]
+  extent?: { w: number; h: number }
   corner?: boolean
   rounding?: number
   dot?: boolean
@@ -223,6 +225,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       )
     }
   }
+  if (m.zones?.length) handles.unshift(...zoneHandles(m, base, z, x, y))
   if (m.routes?.length) {
     handles.unshift(...routeHandles(m, base, z, x, y))
     const project = m.type === 'worldMap' ? mapProjection(m) : undefined

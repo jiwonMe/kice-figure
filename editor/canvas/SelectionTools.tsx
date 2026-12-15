@@ -3,6 +3,7 @@ import { ImageUp } from 'lucide-react'
 import { SelectionSize } from './LayerResize'
 import { SectionMenu } from '../math/sections/SectionControls'
 import type { Solid } from '../../src/math/sections/types'
+import { ZoneMenu, ZoneBatch } from '../maps/zones/PageZones'
 import { RouteMenu } from '../maps/routes/PageRoutes'
 import { RouteStripMenu } from '../diagrams/route-strip/RouteStripMenu'
 import { ProfileMenu } from '../earth/profile/ProfileMenu'
@@ -228,6 +229,7 @@ export function SelectionMenu({
           </DropdownMenuItem>
         )}
         <PathMenu tools={t} />
+        {t.zone&&!site.locked&&<ZoneMenu tools={t}/>}
         {t.road&&!site.locked&&<RouteMenu tools={t}/>}
         {t.journey&&!site.locked&&<RouteStripMenu tools={t}/>}
         {t.profile&&!site.locked&&<ProfileMenu tools={t}/>}
@@ -306,7 +308,7 @@ export function SelectionMenu({
             {t.canConnectPairs && item('pairConnect', ArrowLeftRight, '상호 비판 연결')}
             {t.canConnect && item('connect', ArrowRight, '선택한 두 도형 연결', mod + 'Enter')}
             {t.canReverse && item('reverse', ArrowLeftRight, '연결 방향 반전')}
-            {t.canCopyParts && item('partDuplicate', CopyPlus, t.copyQuake ? '관측소 복제' : t.field ? '등치선 그대로 복제' : t.kit ? '선택한 항목 복제' : t.flowNodes ? '도형 복제' : '주석 복제', mod + 'D')}
+            {t.canCopyParts && item('partDuplicate', CopyPlus, t.zone ? '선택한 영역 복제' : t.copyQuake ? '관측소 복제' : t.field ? '등치선 그대로 복제' : t.kit ? '선택한 항목 복제' : t.flowNodes ? '도형 복제' : '주석 복제', mod + 'D')}
             {item('partDelete', Trash2, '선택 요소 삭제', '⌫')}
             <DropdownMenuSeparator />
           </>
@@ -473,6 +475,7 @@ export function MultiInspector({
       </div>
       <div className="scroll">
         {t.sizing && <SelectionSize plan={t.sizing} update={update} />}
+        {t.zone && <ZoneBatch tools={t} update={update}/>}
         {t.grid&&parts.length>0&&parts.every(p=>p.focus.startsWith('gCell:')) ? <GridBatch tools={t} update={update}/> : <section>
           <h3>정렬 및 간격</h3>
           <div className="multi-align">

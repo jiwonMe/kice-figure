@@ -496,11 +496,18 @@ export function Stage({
         return
       }
     }
-    if(t.road&&routeHandle?.visual?.kind==='mapGrip'&&(routeHandle.visual.part==='road'||routeHandle.visual.part==='waypoint')){
-      e.preventDefault()
-      const rect=guides.current!.getBoundingClientRect()
-      t.editRoad(routeHandle.visual.part==='road'?'insert':'corner',{x:(e.clientX-rect.left)/z-routeHandle.x+routeHandle.visual.dx,y:(e.clientY-rect.top)/z-routeHandle.y+routeHandle.visual.dy})
-      return
+    if(routeHandle?.visual?.kind==='mapGrip'){
+      const shape=routeHandle.visual
+      const road=t.road&&(shape.part==='road'||shape.part==='waypoint')
+      const zone=t.zone&&(shape.part==='zoneEdge'||shape.part==='zoneNode')
+      if(road||zone){
+        e.preventDefault()
+        const rect=guides.current!.getBoundingClientRect()
+        const point={x:(e.clientX-rect.left)/z-routeHandle.x+shape.dx,y:(e.clientY-rect.top)/z-routeHandle.y+shape.dy}
+        if(zone)t.editZone(shape.part==='zoneEdge'?'insert':'corner',point)
+        else t.editRoad(shape.part==='road'?'insert':'corner',point)
+        return
+      }
     }
     if(grip!==null&&profileInk.split(e,selection.handles[+grip])){
       e.preventDefault()
@@ -902,7 +909,7 @@ export function Stage({
     const picked = pickLayer(doc, under[0] ?? '', t.ids, e.ctrlKey || e.metaKey)
     if(h?.focus&&h.visual?.kind==='mapGrip'){
       const rect=guides.current!.getBoundingClientRect()
-      const p=h.visual.part==='road'?{x:(e.clientX-rect.left)/z-h.x+h.visual.dx,y:(e.clientY-rect.top)/z-h.y+h.visual.dy}:undefined
+      const p=(h.visual.part==='road'||h.visual.part==='zoneEdge')?{x:(e.clientX-rect.left)/z-h.x+h.visual.dx,y:(e.clientY-rect.top)/z-h.y+h.visual.dy}:undefined
       t.context(e,t.parts.some(q=>q.focus===h.focus)?undefined:partSelection(id,[pickHandle(h)]),under,undefined,p)
     }else if (h?.focus && scienceKind(node(doc, id)?.type)) {
       t.context(
@@ -1108,6 +1115,7 @@ export function Stage({
     let delayed = extend && !join
     const subjects = join ? resolveParts(selection.handles, t.parts) : []
     let drag: Drag | undefined
+    let inserted: { x: number; y: number } | undefined
     let key = id
     let range: WireRange | undefined
     if (moveWhole) {
@@ -1119,7 +1127,12 @@ export function Stage({
       else if (join) drag = manyParts(doc, node(doc, id), subjects)
       else if (handle?.grab) {
         const bounds = guides.current!.getBoundingClientRect()
-        drag = handle.grab((x - bounds.left) / z - handle.x, (y - bounds.top) / z - handle.y)
+        const grab = handle.grab((x - bounds.left) / z - handle.x, (y - bounds.top) / z - handle.y)
+        if (typeof grab === 'function') drag = grab
+        else {
+          drag = grab.drag
+          inserted = grab.point
+        }
       } else drag = handle?.drag
       if (handle?.visual) {
         setActiveHandle(+index)
@@ -1207,9 +1220,9 @@ export function Stage({
           : undefined
       const anchor = grip && index !== null ? selection.handles[+index] : undefined
       const kind = node(doc, key)?.type
-      const point = anchor && pointHandle(anchor, kind) && subjects.every((h) => pointHandle(h, kind))
+      const point = anchor && (inserted || pointHandle(anchor, kind)) && subjects.every((h) => pointHandle(h, kind))
       const magnet = magnetic && point
-        ? gripMagnet(anchor, subjects, z, (moving) =>
+        ? gripMagnet(inserted ? { ...anchor, ...inserted } : anchor, subjects, z, (moving) =>
             boardBoundaries(svg, doc, z, { width, height, rulers: snapLines, skip: key, moving }))
         : undefined
       type Sample = PointKeys & { clientX: number; clientY: number }
@@ -1292,7 +1305,7 @@ export function Stage({
       gesture.current = {
         x,
         y,
-        rollback: point ? startPointEdit(token) : undefined,
+        rollback: point || (map && grip) ? startPointEdit(token) : undefined,
         modifiers: (e) => {
           if (!latest) return
           const {dx, dy, event} = latest

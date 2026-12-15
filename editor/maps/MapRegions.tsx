@@ -2,7 +2,7 @@ import { changeLevel, changeScope, showPeninsula, koreaGroups, areaName } from '
 import { useState } from 'react'
 import { ColorControl, Slider } from 'dialkit'
 import { Toggle } from '../properties/DialFields'
-import { MapPinned, Trash2, ListTree } from 'lucide-react'
+import { Pentagon, MapPinned, Trash2, ListTree } from 'lucide-react'
 import { useMaps } from './MapProvider'
 import { mapPlaces, placeName } from '../../src/maps/map-places'
 import { regionKey } from '../../src/maps/division-index'
@@ -49,6 +49,17 @@ export function MapLaunch({ map, base, update }: Props) {
         <MapPinned />
         지도 편집
       </Button>
+      {!map.zones?.length && (
+        <Button
+          size="sm"
+          variant="outline"
+          className="w-full"
+          onClick={() => maps.edit(map, base, update, 'zone')}
+        >
+          <Pentagon />
+          자유 영역 그리기
+        </Button>
+      )}
       <Button size="sm" variant="outline" className="w-full" onClick={() => maps.legend(map)}>
         <ListTree />
         범례 만들기

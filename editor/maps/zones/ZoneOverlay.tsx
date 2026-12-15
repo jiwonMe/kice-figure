@@ -2,7 +2,7 @@ import { useId, useMemo } from 'react'
 import type { MapObject } from '../../../src/maps/map-places'
 import type { MapTarget } from '../../../src/maps/map-drag'
 import type { MapPoint } from '../../../src/maps/map-edit'
-import type { MapZone } from '../../../src/maps/world-types'
+import { zoneName, WashDial } from './ZoneGlyphs'
 import { zonePath } from '../../../src/maps/zones/path'
 import { zoneGauge } from '../../../src/maps/zones/gauge'
 import { zoneIndices, type ZoneSelection } from '../../../src/maps/zones/edit'
@@ -16,7 +16,6 @@ import { SiteGlyph } from '../routes/RouteGlyphs'
 
 type Props = { s: Studio; m: MapObject; u: number }
 type Drag = { zone?: ZoneSelection; target: MapTarget; contact?: Snap }
-export const zoneName = (z: MapZone, i: number) => z.name || '자유 영역 ' + (i + 1)
 const transform = (p: MapPoint, u: number) => 'translate(' + p.x + ' ' + p.y + ') scale(' + u + ')'
 
 export function ZonePaths({ m, s, u }: Props) {
@@ -71,17 +70,6 @@ export function ZonePaths({ m, s, u }: Props) {
           )
         })}
       </g>
-    </g>
-  )
-}
-export function WashDial({ arm, angle }: { arm: number; angle: number }) {
-  return (
-    <g transform={'rotate(' + -angle + ')'}>
-      <path d={'M0,0H' + -arm} className="road-stem" />
-      <circle className="road-terminal" cx={-arm} r={2.5} pointerEvents="none" />
-      <circle r={13} fill="transparent" />
-      <circle r={9} className="road-cap" />
-      <path className="road-chevron" d="M-5,-2.5H5 M-5,0H5 M-5,2.5H5" />
     </g>
   )
 }

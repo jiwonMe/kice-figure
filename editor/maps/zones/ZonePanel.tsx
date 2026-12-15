@@ -5,7 +5,7 @@ import { coordinateGrid } from '../../../src/maps/coordinate-grid'
 import type { ZoneStyle } from '../../../src/maps/zones/edit'
 import { zoneWidth, zoneFill } from '../../../src/maps/zones/path'
 import { modifier, type Studio } from '../useMapStudio'
-import { zoneName } from './ZoneOverlay'
+import { zoneName } from './ZoneGlyphs'
 
 export function ZoneList({ s }: { s: Studio }) {
   return (

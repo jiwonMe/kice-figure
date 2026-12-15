@@ -67,8 +67,23 @@ export function useMapEdit(source: Document | undefined, id: string, commit: Com
     }
   }, [source, id, active])
 
+  // The stage can cancel an edit while the primary button is still down.
+  // Discard its pending sample before the window's pointerup can commit it.
+  function discardMapDrag(key: string) {
+    if (pending.current?.key !== key) return
+    cancelAnimationFrame(frame.current)
+    frame.current = 0
+    pending.current = undefined
+    show(undefined)
+  }
+
   const update: Update = (changes, key) => {
-    if (!source || !changes.length) return
+    if (!source) return
+    if (!changes.length) {
+      // Returning exactly to the origin should also clear the last sample.
+      if (key?.startsWith('drag')) discardMapDrag(key)
+      return
+    }
     const mark = node(source, id)
     if (!key || pointer.current === null || (mark.type !== 'worldMap' && mark.type !== 'koreaMap')) {
       commit(changes, key)
@@ -92,5 +107,5 @@ export function useMapEdit(source: Document | undefined, id: string, commit: Com
       show({ source, id, doc, moveOnly })
     })
   }
-  return { update, draft: draft?.source === source && draft?.id === id ? draft : undefined }
+  return { update, discardMapDrag, draft: draft?.source === source && draft?.id === id ? draft : undefined }
 }
