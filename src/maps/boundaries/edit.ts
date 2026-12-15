@@ -37,26 +37,18 @@ export function selectedEdges(edges: SharedEdge[], ids: string[], mode: "between
     })
     .map((q) => q.id);
 }
-export function getOverride(m: WorldMapMark, id: string | undefined) {
-  return id ? m.borderOverrides?.find((q) => pairId(...q.ids) === id) : undefined;
+export function overridesFor(m: WorldMapMark, layer: LineLayer) {
+  return layer === "divisions" ? m.divisions?.borderOverrides : layer === "borders" ? m.borderOverrides : undefined;
+}
+export function getOverride(m: WorldMapMark, id: string | undefined, layer: LineLayer = "borders") {
+  return id ? overridesFor(m, layer)?.find((q) => pairId(...q.ids) === id) : undefined;
 }
 export function lineInk(m: WorldMapMark, pick: LinePick) {
-  return worldInk(m, pick.layer, getOverride(m, pick.edges.at(-1)));
+  return worldInk(m, pick.layer, getOverride(m, pick.edges.at(-1), pick.layer));
 }
 
-export function changeBoundary(
-  m: WorldMapMark,
-  pick: LinePick,
-  patch: MapBoundaryStyle & {hidden?: boolean},
-): WorldMapMark {
-  if (pick.layer === "divisions")
-    return m.divisions
-      ? {...m, divisions: {...m.divisions, ...patch, ...(m.divisions.boundaries === "none" && {boundaries: "all"})}}
-      : m;
-  if (pick.layer === "frame") return {...m, frame: true, frameStyle: {...m.frameStyle, ...patch}};
-  if (pick.layer === "coast") return {...m, coastStyle: {...m.coastStyle, ...patch}};
-  if (!pick.edges.length) return {...m, borders: true, fillOnly: true, borderStyle: {...m.borderStyle, ...patch}};
-  const edges = new Map<string, BorderOverride>(m.borderOverrides?.map((q) => [pairId(...q.ids), q]));
+function setOverrides(m: WorldMapMark, pick: LinePick, patch: MapBoundaryStyle & {hidden?: boolean}) {
+  const edges = new Map<string, BorderOverride>(overridesFor(m, pick.layer)?.map((q) => [pairId(...q.ids), q]));
   for (const id of pick.edges) {
     const ids = edgeIds(id);
     const prior = edges.get(id);
@@ -64,8 +56,39 @@ export function changeBoundary(
     if (!patch.hidden) delete next.hidden;
     edges.set(id, next);
   }
-  return {...m, borders: true, fillOnly: true, borderOverrides: [...edges.values()]};
+  return [...edges.values()];
 }
+export function changeBoundary(
+  m: WorldMapMark,
+  pick: LinePick,
+  patch: MapBoundaryStyle & {hidden?: boolean},
+): WorldMapMark {
+  if (pick.layer === "divisions")
+    return m.divisions
+      ? {
+          ...m,
+          divisions: {
+            ...m.divisions,
+            ...(pick.edges.length ? {borderOverrides: setOverrides(m, pick, patch)} : patch),
+            ...(m.divisions.boundaries === "none" && {boundaries: "all"}),
+          },
+        }
+      : m;
+  if (pick.layer === "frame") return {...m, frame: true, frameStyle: {...m.frameStyle, ...patch}};
+  if (pick.layer === "coast") return {...m, coastStyle: {...m.coastStyle, ...patch}};
+  if (!pick.edges.length) return {...m, borders: true, fillOnly: true, borderStyle: {...m.borderStyle, ...patch}};
+  return {...m, borders: true, fillOnly: true, borderOverrides: setOverrides(m, pick, patch)};
+}
+function removeOverrides<T extends Pick<WorldMapMark, "borderOverrides" | "borderOverridesOnly">>(
+  m: T,
+  pick: LinePick,
+) {
+  const removed = new Set(pick.edges);
+  const remaining = m.borderOverrides?.filter((r) => !removed.has(pairId(...r.ids)));
+  const {borderOverrides, borderOverridesOnly, ...rest} = m;
+  return remaining?.length ? {...rest, borderOverrides: remaining, borderOverridesOnly} : rest;
+}
+
 export function clearBoundary(m: WorldMapMark, pick: LinePick): WorldMapMark {
   if (pick.layer === "frame") {
     const {frameStyle, ...rest} = m;
@@ -75,8 +98,11 @@ export function clearBoundary(m: WorldMapMark, pick: LinePick): WorldMapMark {
     const {coastStyle, ...rest} = m;
     return rest;
   }
-  if (pick.layer === "divisions" && m.divisions) {
-    const {country, countries, scheme, regions, isolate, boundaries} = m.divisions;
+  if (pick.layer === "divisions") {
+    if (!m.divisions) return m;
+    if (pick.edges.length) return {...m, divisions: removeOverrides(m.divisions, pick)};
+    const {country, countries, scheme, regions, isolate, boundaries, borderOverrides, borderOverridesOnly} =
+      m.divisions;
     return {
       ...m,
       divisions: {
@@ -86,6 +112,8 @@ export function clearBoundary(m: WorldMapMark, pick: LinePick): WorldMapMark {
         regions,
         isolate,
         boundaries,
+        borderOverrides,
+        borderOverridesOnly,
         ...(country === "world" && {strokeWidth: Math.max(0.12, +(m.width / 2400).toFixed(3))}),
       },
     };
@@ -94,10 +122,7 @@ export function clearBoundary(m: WorldMapMark, pick: LinePick): WorldMapMark {
     const {borderStyle, ...rest} = m;
     return rest;
   }
-  const removed = new Set(pick.edges);
-  const remaining = m.borderOverrides?.filter((r) => !removed.has(pairId(...r.ids)));
-  const {borderOverrides, borderOverridesOnly, ...rest} = m;
-  return remaining?.length ? {...rest, borderOverrides: remaining, borderOverridesOnly} : rest;
+  return removeOverrides(m, pick);
 }
 export type BoundaryHandle = "width" | "length" | "gap" | "phase" | "casing";
 export const measureOf = (k: BoundaryHandle, v: BoundaryInk) => {

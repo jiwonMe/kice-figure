@@ -143,6 +143,7 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     if (m.divisions) {
       m.divisions.strokeWidth ??= 0.55;
       scaleBoundary(m.divisions, px);
+      for (const row of m.divisions.borderOverrides ?? []) scaleBoundary(row, px);
     }
     if (m.frameStyle && source.type === "worldMap") {
       m.frameStyle.strokeWidth ??= worldInk(source, "frame").strokeWidth;

@@ -1,5 +1,6 @@
 import {mesh} from "topojson-client";
-import type {GeometryObject} from "topojson-specification";
+import type {GeometryCollection, GeometryObject, Topology} from "topojson-specification";
+import {subdivisionCode} from "../division-index.js";
 import type {WorldTopology} from "../world-joins.js";
 import type {BorderOverride, WorldMapMark} from "../world-types.js";
 import {countryFilter} from "../world-scope.js";
@@ -12,21 +13,24 @@ export type SharedEdge = {id: string; ids: CountryPair};
 export type ProjectedEdge = SharedEdge & {d: string};
 export const pairId = (a: string, b: string) => (a < b ? a + "/" + b : b + "/" + a);
 export function edgeIds(id: string): CountryPair {
-  if (!/^\d{3}\/\d{3}$/.test(id)) throw new TypeError("올바른 국경선 ID가 아닙니다. " + id);
-  return [id.slice(0, 3), id.slice(4)];
+  const pair = id.split("/");
+  if (pair.length !== 2 || pair[0] === pair[1] || !(pair.every(countryCode) || pair.every(subdivisionCode)))
+    throw new TypeError("올바른 경계선 ID가 아닙니다. " + id);
+  return [pair[0], pair[1]];
 }
 type Link = SharedEdge & {arcs: number[]; line?: ReturnType<typeof mesh>};
-const byAtlas = new WeakMap<WorldTopology, Map<string, Link>>();
+const countryCode = (id: string) => /^\d{3}$/.test(id);
+const byAtlas = new WeakMap<GeometryCollection, Map<string, Link>>();
 /** TopoJSON uses complementary signed indices for the same arc on opposing
  * sides. Derive actual neighbours once, including exclaves and joined areas.
  * Unnumbered features are left on the default, non-editable border mesh. */
-function network(atlas: WorldTopology) {
-  const found = byAtlas.get(atlas);
+export function sharedNetwork(collection: GeometryCollection, valid = countryCode) {
+  const found = byAtlas.get(collection);
   if (found) return found;
   const owners = new Map<number, string>(),
     links = new Map<string, Link>();
   const visit = (g: GeometryObject) => {
-    if (typeof g.id !== "string" || !/^\d{3}$/.test(g.id)) return;
+    if (typeof g.id !== "string" || !valid(g.id)) return;
     const rings = g.type === "Polygon" ? g.arcs : g.type === "MultiPolygon" ? g.arcs.flat() : [];
     for (const ring of rings)
       for (const arc of ring) {
@@ -41,17 +45,17 @@ function network(atlas: WorldTopology) {
         }
       }
   };
-  for (const g of atlas.objects.countries.geometries) visit(g);
-  byAtlas.set(atlas, links);
+  for (const g of collection.geometries) visit(g);
+  byAtlas.set(collection, links);
   return links;
 }
 export function adjacentPairs(atlas: WorldTopology, allow?: string[]): SharedEdge[] {
   const ids = allow && new Set(allow);
-  return [...network(atlas).values()]
+  return [...sharedNetwork(atlas.objects.countries).values()]
     .filter((q) => !ids || q.ids.every((id) => ids.has(id)))
     .map(({id, ids}) => ({id, ids}));
 }
-function pairLine(atlas: WorldTopology, link: Link) {
+export function pairLine(atlas: Topology, link: Link) {
   return (link.line ??= mesh(atlas, {type: "LineString", arcs: link.arcs}));
 }
 const projected = new WeakMap<WorldTopology, Map<string, ProjectedEdge[]>>();
@@ -65,7 +69,7 @@ export function projectBorders(m: WorldMapMark, atlas: WorldTopology, key: strin
   const ids = allow && new Set(allow);
   const path = mapPath(mapProjection(m), m.detail, m.islandMinArea);
   const result: ProjectedEdge[] = [];
-  for (const link of network(atlas).values()) {
+  for (const link of sharedNetwork(atlas.objects.countries).values()) {
     if (ids && !link.ids.every((id) => ids.has(id))) continue;
     const d = path(pairLine(atlas, link));
     if (d) result.push({id: link.id, ids: link.ids, d});

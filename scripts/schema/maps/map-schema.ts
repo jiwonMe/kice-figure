@@ -147,6 +147,15 @@ export function mapDefinitions() {
     cap:{enum:["butt","round","square"]},join:{enum:["round","bevel","miter"]},
     casing:object({stroke:nonempty,width:nonnegative,solid:flag},["stroke","width"]),
   };
+  const overrideList = (pattern: string) => ({
+    type: "array",
+    items: object({
+      ...boundary,
+      ids: {type: "array", items: {type: "string", pattern}, minItems: 2, maxItems: 2, uniqueItems: true},
+      hidden: flag,
+    }, ["ids"]),
+  });
+  const divisionCode = "^[A-Z]{2,3}-[0-9A-Z]{1,6}$";
   const graticules = {
     type: "array",
     maxItems: 72,
@@ -466,9 +475,7 @@ export function mapDefinitions() {
       coastStyle: object(boundary),
       frameStyle: object(boundary),
       borderOverridesOnly: flag,
-      borderOverrides:{type:"array",items:object({...boundary,
-        ids:{type:"array",items:{type:"string",pattern:"^[0-9]{3}$"},minItems:2,maxItems:2,uniqueItems:true},
-        hidden:flag},["ids"])},
+      borderOverrides: overrideList("^[0-9]{3}$"),
       equatorLabel: {type: "boolean"},
       equatorSide: {enum: ["left", "right"]},
       fontSize: positive,
@@ -482,7 +489,9 @@ export function mapDefinitions() {
           scheme: {enum: divisionSchemes},
           boundaries: {enum: ["all", "contrast", "none"]},
           isolate: flag,
-          regions: regions("^[A-Z]{2,3}-[0-9A-Z]{1,6}$"),
+          borderOverridesOnly: flag,
+          borderOverrides: overrideList(divisionCode),
+          regions: regions(divisionCode),
         },
         ["country"],
       ),

@@ -51,7 +51,7 @@ export interface MapBoundaryStyle extends MapLineStyle {
   casing?: {stroke: string; width: number; solid?: boolean};
 }
 export interface BorderOverride extends MapBoundaryStyle {
-  /** An unordered pair of ISO numeric country IDs. */
+  /** Unordered country codes on the world layer, or two adjacent unit IDs in divisions. */
   ids: [string, string];
   hidden?: boolean;
 }
@@ -220,6 +220,9 @@ export interface MapDivisions extends MapBoundaryStyle {
   regions?: MapRegion[];
   /** Merge adjacent fills or omit interior boundaries. */
   boundaries?: "all" | "contrast" | "none";
+  /** Local strokes replace the shared base line, even for identically shaded neighbours. */
+  borderOverrides?: BorderOverride[];
+  borderOverridesOnly?: boolean;
   isolate?: boolean;
 }
 /** Local position of the left tick. Omit km to choose a round distance at this latitude. */

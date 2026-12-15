@@ -27,7 +27,8 @@ export function worldInk(m: WorldMapMark, layer: LineLayer, override?: MapBounda
     const sphere = m.projection && ["orthographic", "azimuthal", "naturalEarth", "equalEarth"].includes(m.projection);
     return boundaryInk(m.frameStyle, ink, sphere ? (m.strokeWidth ?? 0.65) : 1);
   }
-  if (layer === "divisions") return boundaryInk(m.divisions, m.stroke ?? "#1a1a1a", 0.55);
+  if (layer === "divisions")
+    return boundaryInk(override ? {...m.divisions, ...override} : m.divisions, m.stroke ?? "#1a1a1a", 0.55);
   if (layer === "coast") return boundaryInk(m.coastStyle, ink, m.strokeWidth ?? 0.65);
   return boundaryInk(override ? {...m.borderStyle, ...override} : m.borderStyle, ink, m.strokeWidth ?? 0.65, [2, 1.5]);
 }
