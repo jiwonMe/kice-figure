@@ -1,3 +1,4 @@
+import {cardFootprint} from "./card-plan.js";
 import {categoryKey} from "./categories/key.js";
 import {placeItem, updatePlaces} from "./place-label.js";
 import {mapEnvelope} from "./map-envelope.js";
@@ -6,15 +7,7 @@ import {pieBounds, pieKey} from "./pie-geometry.js";
 import {graticuleLayout, captionBounds} from "./graticule-layout.js";
 import {mapCardLayout} from "./coordinate-label.js";
 import {mapRound} from "./map-edit.js";
-import {
-  changeLabels,
-  arrangeLabels,
-  mapItems,
-  labelBox,
-  occupiedLabelBox,
-  type LabelChange,
-  type MapItem,
-} from "./map-labels.js";
+import {changeLabels, arrangeLabels, mapItems, labelBox, type LabelChange, type MapItem} from "./map-labels.js";
 import type {MapObject} from "./map-places.js";
 import type {CardStyle} from "../diagrams/card-types.js";
 
@@ -114,14 +107,8 @@ export function cardViewport(m: MapObject, items: MapItem[]) {
     const name = placeItem(q);
     if (name) include(labelBox(name));
     if (!q.row.card && !q.pin?.readout) continue;
-    const b = occupiedLabelBox(q);
-    const badge = q.row.card && mapCardLayout(q.row.card, q.row.label ?? "", q.size, q.pin).badge;
-    if (badge) {
-      w = Math.max(w, 2 * (Math.abs(q.x + q.dx + badge.x - m.width / 2) + badge.r));
-      h = Math.max(h, 2 * (Math.abs(q.y + q.dy + badge.y - m.height / 2) + badge.r));
-    }
     // Keep the projection centre fixed when the user drags a note outside.
-    include(b);
+    include(cardFootprint(q));
   }
   if (m.type === "worldMap")
     for (const {text, label} of graticuleLayout(m)) {

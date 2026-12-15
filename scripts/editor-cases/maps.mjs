@@ -1807,6 +1807,59 @@ export default {
     assert.equal(m.borderStyle.dash[0], 4);
     await shot("map-border-stage");
   },
+  async mapCardLayout({page, wait, shot, get}) {
+    await startMap(page, "세계 지도");
+    await selectChoice(input(page, "세계 지도 범위"), {label: "동아시아"});
+    await choose(page, "도시");
+    for (const [i, n] of ["Tokyo", "Seoul", "Beijing", "Shanghai"].entries())
+      await find(page, n, i ? "Control" : undefined);
+    await choose(page, "설명 카드 연결");
+    await wait(300);
+    const sheet = studio(page).locator(".ms-sheet");
+    const first = studio(page).locator('[data-ms="label"][data-key="pin:0"]');
+    const old = await first.boundingBox();
+    const boxes = studio(page).locator('[data-ms="label"]');
+    const layout = button(studio(page), "설명 카드 양옆 배치");
+    await input(page, "도곽 밖에 배치").check();
+    await layout.hover();
+    await studio(page).locator("[data-card-preview]").waitFor({state: "attached"});
+    await wait(330);
+    assert.equal(await studio(page).locator("[data-card-paper]").count(), 1);
+    await shot("map-card-preview");
+    await searchAway();
+    assert.deepEqual(await first.boundingBox(), old);
+    await layout.click();
+    await wait(360);
+    const ext = await sheet.boundingBox();
+    const spans = await boxes.evaluateAll((n) =>
+      n.map((x) => {
+        const {left, right, top, bottom} = x.getBoundingClientRect();
+        return {left, right, top, bottom};
+      }),
+    );
+    assert.equal(spans.length, 4);
+    assert.ok(spans.every((b) => b.right < ext.x || b.left > ext.x + ext.width));
+    assert.ok(spans.some((b) => b.right < ext.x) && spans.some((b) => b.left > ext.x + ext.width));
+    await page.keyboard.press("Control+z");
+    await wait(420);
+    assert.deepEqual(await first.boundingBox(), old);
+    await layout.click();
+    await wait(320);
+    await shot("map-card-rails");
+    await result(page);
+    const m = await get();
+    assert.deepEqual(
+      m.pins.map((p) => p.card.badge),
+      ["1", "2", "3", "4"],
+    );
+    assert.ok(m.x >= Math.min(...m.pins.map((p) => p.card.width)));
+    await shot("map-card-inserted");
+    async function searchAway() {
+      await input(page, "지명 검색").hover();
+      await wait(340);
+      assert.equal(await sheet.getAttribute("data-card-preview"), null);
+    }
+  },
   async mapCards({page, wait, get, last, shot, drag, h}) {
     await startMap(page, "세계 지도");
     await selectChoice(input(page, "세계 지도 범위"), {label: "동아시아"});

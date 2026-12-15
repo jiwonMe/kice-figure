@@ -47,6 +47,7 @@ import { InlineGraticule } from './GraticuleOverlay'
 import { InlineCoordinate } from './CoordinateControls'
 import { coordinateLineAt } from '../../src/maps/coordinate-cards'
 import { junctionOwner } from '../../src/maps/map-junction'
+import { mapItems } from '../../src/maps/map-labels'
 import { cardViewport } from '../../src/maps/card-edit'
 import { pinLocation } from '../../src/maps/pin-coordinates'
 import { worldMap } from '../../src/maps/world-map'
@@ -115,7 +116,8 @@ export function MapCanvas({ s }: { s: Studio }) {
   const [ink, trace] = useState<RoutePoint[]>([])
   const [ghost, aim] = useState<Ghost>()
   const [rightClick, setRightClick] = useState<{ point: MapPoint; part: MapPart }>()
-  const [preview, show] = useState<MapMark>()
+  const [gesturePreview, show] = useState<MapMark>()
+  const preview = gesturePreview ?? s.cardDraft
   const [spot, point] = useState<MapPoint>()
   const [z, fit] = useState(1)
   const [dragging, drag] = useState(false)
@@ -166,7 +168,17 @@ export function MapCanvas({ s }: { s: Studio }) {
     trace([])
     aim(undefined)
   }
-  const { w: fitWidth, h: fitHeight, dx: shiftX, dy: shiftY } = cardViewport(m, overviewItems(m, s.items))
+  const fitSource = s.cardDraft ?? m
+  const fitItems = useMemo(
+    () => (s.cardDraft ? mapItems(s.cardDraft, s.paths) : s.items),
+    [s.cardDraft, s.paths, s.items],
+  )
+  const {
+    w: fitWidth,
+    h: fitHeight,
+    dx: shiftX,
+    dy: shiftY,
+  } = cardViewport(fitSource, overviewItems(fitSource, fitItems))
   useLayoutEffect(() => {
     const target = host.current!
     const observer = new ResizeObserver(() => {
@@ -561,7 +573,9 @@ export function MapCanvas({ s }: { s: Studio }) {
                 ? s.border.hot
                   ? s.border.title(s.border.hot)
                   : s.border.caption
-                : hoverTip || coord || m.width.toFixed(0) + ' × ' + m.height.toFixed(0)}
+                : s.cardDraft
+                  ? '카드 배치 미리 보기 · 클릭해 적용'
+                  : hoverTip || coord || m.width.toFixed(0) + ' × ' + m.height.toFixed(0)}
             </span>
           )}
           <ZoomTools s={s} />
@@ -583,6 +597,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                 ref={svg}
                 className="ms-sheet"
                 role="application"
+                data-card-preview={s.cardDraft ? true : undefined}
                 aria-label="지도 캔버스"
                 tabIndex={0}
                 style={{
@@ -736,6 +751,18 @@ export function MapCanvas({ s }: { s: Studio }) {
                   }
                 }}
               >
+                {(fitWidth > m.width || fitHeight > m.height) &&
+                  fitItems.some((q) => q.row.card || q.pin?.placeLabel) && (
+                    <rect
+                      data-card-paper=""
+                      x={(m.width - fitWidth) / 2 - shiftX - 8 / zf}
+                      y={(m.height - fitHeight) / 2 - shiftY - 8 / zf}
+                      width={fitWidth + 16 / zf}
+                      height={fitHeight + 16 / zf}
+                      fill="#fff"
+                      pointerEvents="none"
+                    />
+                  )}
                 {s.atlas.ready &&
                 view.type === 'worldMap' &&
                 view.divisions?.country === 'world' &&

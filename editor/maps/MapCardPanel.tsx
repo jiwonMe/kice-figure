@@ -1,3 +1,4 @@
+import { CardLayoutTools } from './CardLayoutTools'
 import { SearchSelect } from '@/components/ui/search-select'
 import { AlignHorizontalSpaceAround, MessageSquareText, Unlink } from 'lucide-react'
 import { placeCardBadge } from '../../src/diagrams/card-layout'
@@ -38,6 +39,7 @@ export function MapCardPanel({ s }: { s: Studio }) {
         <MessageSquareText />
         설명 카드 {linked.length}개
       </summary>
+      <CardLayoutTools s={s} />
       {ids.length === 1 && (
         <CardBody
           text={q.row.label ?? ''}

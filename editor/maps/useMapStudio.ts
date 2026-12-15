@@ -115,6 +115,7 @@ export function useMapStudio(
     notify('')
   }
   const atlas = useMapAtlas(m)
+  const [cardDraft, previewCards] = useState<{ source: MapMark; map: MapMark }>()
   const [waterFocus, lightWater] = useState<{ type: 'rivers' | 'lakes'; names: string[] }>()
   const [hover, highlight] = useState('')
   const [detailIndex, focusDetail] = useState(-1)
@@ -668,6 +669,8 @@ export function useMapStudio(
     selectDistricts,
     hover,
     highlight,
+    previewCards,
+    cardDraft: cardDraft?.source === m ? cardDraft.map : undefined,
     waterFocus,
     lightWater,
     tool,

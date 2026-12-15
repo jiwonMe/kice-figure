@@ -1,4 +1,5 @@
 import { styleDistrict, selectAllDistricts } from './district-actions'
+import { keepPrintedMapOnPage } from '../../src/maps/fit-paper'
 import { fitMapWindows } from '../../src/maps/map-envelope'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
@@ -90,7 +91,14 @@ export default function MapStudio({ initial, initialTool, initialFocus, creating
       )
       return
     }
-    const placed = creating && ready.type === 'worldMap' ? fitMapWindows(ready, page) : ready
+    const hasNotes = s.items.some((q) => q.row.card || q.pin?.placeLabel)
+    const placed = !creating
+      ? ready
+      : hasNotes
+        ? keepPrintedMapOnPage(ready, page, s.paths)
+        : ready.type === 'worldMap'
+          ? fitMapWindows(ready, page)
+          : ready
     if (group || s.dirty || creating) apply(JSON.parse(JSON.stringify(group ?? placed)))
     metric('Map Studio', { map, action: 'apply' })
     close()
