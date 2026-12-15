@@ -249,6 +249,11 @@ export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => vo
             {s.m.type === 'worldMap' &&
               !s.m.divisions &&
               s.regions.length > 1 &&
+              s.regions.every((k) => divisionCountries.includes(k)) &&
+              item(ScanLine, '선택 국가의 주·도 함께 보기', () => s.worldLayer(s.regions, true))}
+            {s.m.type === 'worldMap' &&
+              !s.m.divisions &&
+              s.regions.length > 1 &&
               item(ScanLine, '선택국 사이 국경선 숨기기', () => {
                 if (s.m.type === 'worldMap') s.change(setBorders(s.m, s.regions, 'hideWithin'))
               })}

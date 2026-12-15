@@ -1,4 +1,4 @@
-import {divisionKey, divisionRows} from "./division-index.js";
+import {divisionKey, divisionRows, divisionKeys, worldDivisions} from "./division-index.js";
 import {countryIds, type WorldMapMark} from "./world-map.js";
 import {koreaRegions, type KoreaMapMark} from "./korea-map.js";
 import {allRegions} from "./korea-geography.js";
@@ -76,9 +76,15 @@ export function koreaPlaces(level: KoreaMapMark["level"]): Place[] {
   return allRegions(level).map(regionPlace);
 }
 const byCountry = new Map<string, Place[]>();
-export function divisionPlaces(country: string) {
+export function divisionPlaces(country: string): Place[] {
   let places = byCountry.get(country);
   if (!places) {
+    if (worldDivisions(country)) {
+      const owners = new Set(divisionKeys(country));
+      const result = countries.filter((p) => owners.has(p.id)).flatMap((p) => divisionPlaces(p.id));
+      if (byCountry.size < 240) byCountry.set(country, result);
+      return result;
+    }
     const group = countries.find((p) => p.id === country.slice(0, 3))?.name;
     places = divisionRows(country)
       .map(([id, name, english]) => {
@@ -92,6 +98,11 @@ export function divisionPlaces(country: string) {
           alias.push(name + "지방");
           if (id === "JP-R8") alias.push("규슈", "오키나와", "규슈 지방");
           if (id === "JP-R5") alias.push("간사이", "간사이 지방");
+        }
+        if (country === "410") {
+          const current: Record<string, string> = {"KR-42": "강원특별자치도", "KR-45": "전북특별자치도"};
+          if (current[id]) alias.push(current[id]);
+          alias.push("한국" + name, "South Korea " + english);
         }
         if (id === "US-R1") alias.push("동북부");
         if (id === "GB-WLS") alias.push("웨일즈");
@@ -111,6 +122,16 @@ export function divisionPlaces(country: string) {
         if ((country === "392" || country === "156") && /[현시성부도]$/.test(name)) alias.push(name.slice(0, -1));
         if (id === "CN-SN") alias.push("섬서성", "산시성(陝西省)", "陕西省");
         if (id === "CN-SX") alias.push("산서성", "산시성(山西省)", "山西省");
+        const owner = countries.find((p) => p.id === country);
+        if (owner) {
+          const englishOwner = owner.alias?.[1];
+          if (englishOwner) alias.push(englishOwner + english);
+          if (group)
+            alias.push(
+              group + english,
+              ...alias.filter((a) => a.endsWith("주") && !a.startsWith(group)).map((a) => group + a),
+            );
+        }
         return {id, name, group, alias};
       })
       .sort((a, b) => a.name.localeCompare(b.name, "ko"));
@@ -141,6 +162,25 @@ export function shortName(p: Place) {
 export function placeKeys(p: Place) {
   return [...new Set([p.id, p.name, placeName(p), ...(p.alias ?? [])].filter(Boolean).map(normalize))];
 }
+/** A clipboard may have thousands of rows. Index exact names once and keep
+ * every ambiguous match so it cannot silently paint the wrong province. */
+export function lookupPlaces(places: Place[]) {
+  const byName = new Map<string, Place[]>();
+  const byId = new Map<string, Place>();
+  for (const p of places) {
+    byId.set(normalize(p.id), p);
+    for (const key of placeKeys(p)) {
+      const list = byName.get(key) ?? [];
+      list.push(p);
+      byName.set(key, list);
+    }
+  }
+  return (value: string) => {
+    const key = normalize(value);
+    const match = byId.get(key);
+    return match ? [match] : (byName.get(key) ?? []);
+  };
+}
 export function searchPlaces(places: Place[], input: string, exact = false) {
   const q = normalize(input);
   if (!q) return exact ? [] : places;
@@ -148,7 +188,7 @@ export function searchPlaces(places: Place[], input: string, exact = false) {
     .map((p) => {
       const keys = placeKeys(p);
       const rank =
-        p.id === q
+        normalize(p.id) === q
           ? 0
           : keys.includes(q)
             ? 1

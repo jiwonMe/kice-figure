@@ -1,3 +1,4 @@
+import { useRowWindow } from './useRowWindow'
 import { SearchSelect } from '@/components/ui/search-select'
 import { coordinateGrid, switchGrid } from '../../src/maps/coordinate-grid'
 import { divisionKey } from '../../src/maps/division-index'
@@ -224,7 +225,6 @@ export function MapSidebar({ s }: { s: Studio }) {
     s.search.current?.focus()
   }
   const anchor = useRef<string>('')
-  const list = useRef<HTMLDivElement>(null)
   const korea = m.type === 'koreaMap'
   const plane = !korea && !!coordinateGrid(m)
   const country = !korea && !plane && m.divisions ? divisionKey(m.divisions) : undefined
@@ -237,9 +237,14 @@ export function MapSidebar({ s }: { s: Studio }) {
   const pins = (m.pins ?? [])
     .map((_, i) => 'pin:' + i)
     .filter((id) => [s.title(id), s.label(id) ?? ''].some((t) => t.toLowerCase().includes(query.toLowerCase())))
-  const choices = only
-    ? marked.filter((id) => matches.some((p) => p.id === id) || pins.includes(id))
-    : [...pins, ...matches.map((p) => p.id)]
+  const choices = useMemo(() => {
+    const all = [...pins, ...matches.map((p) => p.id)]
+    if (!only) return all
+    const matched = new Set(all)
+    return marked.filter((id) => matched.has(id))
+  }, [matches, only, marked, pins.join('|')])
+  const windowed = useRowWindow(cities ? 0 : choices.length, 32)
+  const list = windowed.ref
   const fallback = useMemo(() => {
     if (!korea || !query.trim() || matches.length || only) return []
     return levels
@@ -258,7 +263,7 @@ export function MapSidebar({ s }: { s: Studio }) {
   useEffect(() => {
     if (!query && ids.length && list.current && !list.current.matches(':hover')) {
       const id = ids.at(-1)
-      list.current.querySelector('[data-place="' + id + '"]')?.scrollIntoView({ block: 'nearest' })
+      if (!cities && id) windowed.reveal(choices.indexOf(id))
     }
   }, [ids])
   function choose(id: string, e: MouseEvent) {
@@ -384,6 +389,18 @@ export function MapSidebar({ s }: { s: Studio }) {
           !!choices.length && (
             <div className="ms-row ms-result">
               <small>{choices.length}곳</small>
+              {s.tool === 'paint' && s.paint.action !== 'sample' && matches.length > 0 && (
+                <button
+                  onClick={() =>
+                    s.paint.assign(
+                      choices.filter((id) => pinIndex(id) < 0).map((id) => ({ id })),
+                      s.paint.action === 'erase',
+                    )
+                  }
+                >
+                  {s.paint.action === 'erase' ? '결과 지우기' : '결과 칠하기'}
+                </button>
+              )}
               <button
                 onClick={() => {
                   s.feature('search')
@@ -400,68 +417,72 @@ export function MapSidebar({ s }: { s: Studio }) {
         {cities ? (
           <CityResults s={s} cities={results} asName={asName} />
         ) : (
-          choices.map((id) => {
-            const place = s.names.get(id)
-            const row = s.rows.get(id)
-            const index = ids.indexOf(id)
-            const fill = row && regionFill(row, m.classes)
-            return (
-              <div
-                className="ms-place"
-                key={id}
-                data-place={id}
-                data-selected={index >= 0 || undefined}
-                data-hover={s.hover === id || undefined}
-                onPointerEnter={() => s.highlight(id)}
-              >
-                <button
-                  aria-pressed={index >= 0}
-                  aria-label={s.title(id, true)}
-                  onClick={(e) => choose(id, e)}
-                  onDoubleClick={() => {
-                    if (pinIndex(id) >= 0) {
-                      s.select([id])
-                      s.edit(id)
-                      return
-                    }
-                    if (!korea) s.change(frameCountries(m, [id]), [id])
-                  }}
-                  title={s.title(id, true) + (place ? ' · ' + id : '') + (!s.byId.has(id) ? ' · 도곽 밖' : '')}
+          <>
+            {!!windowed.before && <div aria-hidden style={{ height: windowed.before }} />}
+            {choices.slice(windowed.first, windowed.end).map((id) => {
+              const place = s.names.get(id)
+              const row = s.rows.get(id)
+              const index = ids.indexOf(id)
+              const fill = row && regionFill(row, m.classes)
+              return (
+                <div
+                  className="ms-place"
+                  key={id}
+                  data-place={id}
+                  data-selected={index >= 0 || undefined}
+                  data-hover={s.hover === id || undefined}
+                  onPointerEnter={() => s.highlight(id)}
                 >
-                  <span className="ms-order">
-                    {index >= 0 ? (
-                      ids.length > 1 ? (
-                        index + 1
-                      ) : (
-                        <Check />
-                      )
-                    ) : fill ? (
-                      <i style={{ background: fill }} />
+                  <button
+                    aria-pressed={index >= 0}
+                    aria-label={s.title(id, true)}
+                    onClick={(e) => choose(id, e)}
+                    onDoubleClick={() => {
+                      if (pinIndex(id) >= 0) {
+                        s.select([id])
+                        s.edit(id)
+                        return
+                      }
+                      if (!korea) s.change(frameCountries(m, [id]), [id])
+                    }}
+                    title={s.title(id, true) + (place ? ' · ' + id : '') + (!s.byId.has(id) ? ' · 도곽 밖' : '')}
+                  >
+                    <span className="ms-order">
+                      {index >= 0 ? (
+                        ids.length > 1 ? (
+                          index + 1
+                        ) : (
+                          <Check />
+                        )
+                      ) : fill ? (
+                        <i style={{ background: fill }} />
+                      ) : null}
+                    </span>
+                    <span className="ms-name">
+                      {place?.name ?? s.title(id)}
+                      {place?.group && <small>{place.group}</small>}
+                    </span>
+                    {s.issues.has(id) && <AlertTriangle className="ms-alert-icon" />}
+                    {!s.byId.has(id) && <LocateFixed />}
+                    {s.label(id) ? (
+                      <strong>{s.label(id)}</strong>
+                    ) : row?.value !== undefined ? (
+                      <small>{row.value}</small>
                     ) : null}
-                  </span>
-                  <span className="ms-name">
-                    {place?.name ?? s.title(id)}
-                    {place?.group && <small>{place.group}</small>}
-                  </span>
-                  {s.issues.has(id) && <AlertTriangle className="ms-alert-icon" />}
-                  {!s.byId.has(id) && <LocateFixed />}
-                  {s.label(id) ? (
-                    <strong>{s.label(id)}</strong>
-                  ) : row?.value !== undefined ? (
-                    <small>{row.value}</small>
-                  ) : null}
-                </button>
-                <button
-                  className="ms-add"
-                  aria-label={s.title(id, true) + (index >= 0 ? ' 선택 해제' : ' 선택에 추가')}
-                  title={index >= 0 ? '선택 해제' : '선택에 추가'}
-                  onClick={() => s.select(toggle(ids, id))}
-                >
-                  {index >= 0 ? <X /> : <Plus />}
-                </button>
-              </div>
-            )
-          })
+                  </button>
+                  <button
+                    className="ms-add"
+                    aria-label={s.title(id, true) + (index >= 0 ? ' 선택 해제' : ' 선택에 추가')}
+                    title={index >= 0 ? '선택 해제' : '선택에 추가'}
+                    onClick={() => s.select(toggle(ids, id))}
+                  >
+                    {index >= 0 ? <X /> : <Plus />}
+                  </button>
+                </div>
+              )
+            })}
+            {!!windowed.after && <div aria-hidden style={{ height: windowed.after }} />}
+          </>
         )}
         {!cities && !choices.length && (
           <div className="ms-empty">

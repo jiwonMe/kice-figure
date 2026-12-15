@@ -7,7 +7,7 @@ import { pinCircle } from '../../src/maps/pin-scale'
 import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
 import { hubCaption, bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
 import { LeaderGrip, LeaderTip } from './RegionLeaders'
-import { memo } from 'react'
+import { RegionLayer } from './RegionLayer'
 import { MapTextInput } from './MapTextInput'
 import { GraticuleOverlay } from './GraticuleOverlay'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
@@ -19,28 +19,10 @@ import { insetTitle } from '../../src/maps/korea-geography'
 import type { MapMark } from './map-preview'
 import type { Studio } from './useMapStudio'
 
-type Path = { id: string; x: number; y: number; d: string }
-const Area = memo(function Area({ r, active, hover }: { r: Path; active: boolean; hover: boolean }) {
-  return (
-    <path
-      data-ms="region"
-      data-key={r.id}
-      data-region-id={r.id}
-      d={r.d}
-      data-active={active || undefined}
-      data-highlight={hover || undefined}
-      vectorEffect="non-scaling-stroke"
-      className="ms-zone"
-    />
-  )
-})
 export function Areas({ s }: { s: Studio }) {
-  const selected = new Set(s.ids)
   return (
     <g>
-      {s.paths.map((p) => (
-        <Area key={p.id} r={p} active={selected.has(p.id)} hover={s.hover === p.id} />
-      ))}
+      <RegionLayer paths={s.paths} selected={s.ids} hover={s.hover} />
     </g>
   )
 }

@@ -143,8 +143,8 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
       requestAnimationFrame(() => s.search.current?.focus())
     } else if (mod || e.altKey) return
     else if (k === ' ' && !(e.target instanceof HTMLButtonElement)) s.hold(true)
-    else if (s.tool === 'paint' && s.mode === 'edit' && !e.shiftKey && s.paint.shortcut(k)) {}
-    else if (k === 'o' && e.shiftKey) s.setTool('zone')
+    else if (s.tool === 'paint' && s.mode === 'edit' && !e.shiftKey && s.paint.shortcut(k)) {
+    } else if (k === 'o' && e.shiftKey) s.setTool('zone')
     else if (k === 'r' && e.shiftKey) s.setTool('track')
     else if (k === 'enter' && s.drawing && !(e.target instanceof HTMLButtonElement)) s.pen.complete()
     else if (k === 'backspace' || k === 'delete') {
@@ -194,31 +194,31 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
         ? '파란 지명과 기호를 대조하세요. 지명 표시는 저장되지 않습니다.'
         : tools === 'paint'
           ? '드래그로 연속 칠하기 · Shift로 지우기 · F 색 추출 · 숫자 키로 분류 선택 · Esc 완료'
-        : tools === 'detail'
-          ? '확대할 범위를 드래그하세요. 한 번 누르면 그 지점을 중심으로 만듭니다.'
-          : tools === 'zone'
-            ? '점을 찍거나 드래그로 그리세요 · 첫 점 클릭이나 Enter로 닫기 · Shift로 방향 고정 · Alt로 모서리'
-            : tools === 'select' && s.zone.pick
-              ? '선을 끌어 점 추가 · Shift 또는 Ctrl/⌘로 다중 선택 · Alt+클릭으로 모서리 전환'
-              : tools === 'track'
-                ? '클릭해 경유점 추가 · 드래그로 따라 그리기 · Shift 방향 고정 · Ctrl/⌘ 맞춤 해제 · Enter로 완료'
-                : tools === 'select' && s.road.pick
-                  ? '선 더블클릭으로 점 추가 · Shift 또는 Ctrl/⌘로 여러 점 선택 · Alt+클릭으로 모서리 전환'
-                  : tools === 'stamp'
-                    ? '원하는 순서로 지역을 누르세요. 이미 있는 기호는 그대로 유지됩니다.'
-                    : tools === 'hand' || s.space
-                      ? '드래그해 지도 범위를 옮기세요. 휠로 커서 위치를 확대합니다.'
-                      : tools === 'point'
-                        ? '클릭해 지점 추가 · 드래그해 이동 · 자석으로 경계와 교점에 맞춤 · Ctrl/⌘로 잠시 끄기'
-                        : tools === 'area'
-                          ? '드래그로 타원 범위를 지정하세요. 클릭하면 기본 크기로 들어갑니다.'
-                          : tools === 'route'
-                            ? s.routeStart === undefined
-                              ? '출발 지점을 선택하거나 지도를 눌러 새 지점을 만드세요.'
-                              : '다음 지점을 누르세요. Esc로 경로를 끝냅니다.'
-                            : s.ids.length
-                              ? '기호를 드래그해 위치 조정 · 더블클릭해 수정 · 방향키로 미세 이동'
-                              : '클릭해 지역 선택 · Shift 또는 Ctrl/⌘로 추가 · 드래그로 여러 지역 선택'
+          : tools === 'detail'
+            ? '확대할 범위를 드래그하세요. 한 번 누르면 그 지점을 중심으로 만듭니다.'
+            : tools === 'zone'
+              ? '점을 찍거나 드래그로 그리세요 · 첫 점 클릭이나 Enter로 닫기 · Shift로 방향 고정 · Alt로 모서리'
+              : tools === 'select' && s.zone.pick
+                ? '선을 끌어 점 추가 · Shift 또는 Ctrl/⌘로 다중 선택 · Alt+클릭으로 모서리 전환'
+                : tools === 'track'
+                  ? '클릭해 경유점 추가 · 드래그로 따라 그리기 · Shift 방향 고정 · Ctrl/⌘ 맞춤 해제 · Enter로 완료'
+                  : tools === 'select' && s.road.pick
+                    ? '선 더블클릭으로 점 추가 · Shift 또는 Ctrl/⌘로 여러 점 선택 · Alt+클릭으로 모서리 전환'
+                    : tools === 'stamp'
+                      ? '원하는 순서로 지역을 누르세요. 이미 있는 기호는 그대로 유지됩니다.'
+                      : tools === 'hand' || s.space
+                        ? '드래그해 지도 범위를 옮기세요. 휠로 커서 위치를 확대합니다.'
+                        : tools === 'point'
+                          ? '클릭해 지점 추가 · 드래그해 이동 · 자석으로 경계와 교점에 맞춤 · Ctrl/⌘로 잠시 끄기'
+                          : tools === 'area'
+                            ? '드래그로 타원 범위를 지정하세요. 클릭하면 기본 크기로 들어갑니다.'
+                            : tools === 'route'
+                              ? s.routeStart === undefined
+                                ? '출발 지점을 선택하거나 지도를 눌러 새 지점을 만드세요.'
+                                : '다음 지점을 누르세요. Esc로 경로를 끝냅니다.'
+                              : s.ids.length
+                                ? '기호를 드래그해 위치 조정 · 더블클릭해 수정 · 방향키로 미세 이동'
+                                : '클릭해 지역 선택 · Shift 또는 Ctrl/⌘로 추가 · 드래그로 여러 지역 선택'
   return (
     <Dialog
       open
@@ -276,7 +276,11 @@ export default function MapStudio({ initial, initialTool, creating, page, apply,
                 : coordinateGrid(m)
                   ? '경위도 좌표망'
                   : m.divisions
-                    ? countries.find((p) => p.id === m.divisions?.country)?.name +
+                    ? (m.divisions.country === 'world'
+                        ? m.divisions.countries?.length
+                          ? m.divisions.countries.length + '개국'
+                          : '세계'
+                        : countries.find((p) => p.id === m.divisions?.country)?.name) +
                       ' · ' +
                       schemeName(divisionKey(m.divisions))
                     : '세계 지도'}

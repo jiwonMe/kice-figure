@@ -207,7 +207,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
   const underlays = visiblePins.flatMap(({pin, x, y}) =>
     pin.area?.underlay ? pinMarks(pin, x, y, size, ink, "area") : [],
   );
-  const isolate = !!m.divisions?.isolate;
+  const isolate = !!m.divisions?.isolate && m.divisions.country !== "world";
   if (m.zones?.length) {
     const land = isolate ? divisionView(m, viewKey(m)).land : cached.land;
     underlays.unshift(...zoneMarks(m, land, projection));

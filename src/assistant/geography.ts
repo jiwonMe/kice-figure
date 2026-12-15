@@ -1,7 +1,14 @@
 import {explicitZone, zoneGuide, zoneRequest, zoneTerms} from "./zone-context.js";
 import {domesticLine, roadRequest, koreanJourney, routeGuide, routeTerms} from "./road-context.js";
 import {guideRequest} from "./graticules.js";
-import {divisionCountries, divisionKey, newDivisions, schemeName} from "../maps/division-index.js";
+import {
+  divisionCountries,
+  divisionKey,
+  newDivisions,
+  schemeName,
+  worldDivisions,
+  divisionGroup,
+} from "../maps/division-index.js";
 import type {WorldMapMark} from "../maps/world-types.js";
 import {riverById} from "../maps/korea-river-index.js";
 import {riverIntent, riverHints} from "./korea-rivers.js";
@@ -20,7 +27,7 @@ import {
 } from "../maps/map-places.js";
 import {koreaGroups, areaName} from "../maps/korea-edit.js";
 import {worldTerms, worldContext, worldIntent, orderedCities, coordinateRequest} from "./world-context.js";
-import {framePins, focusDivisions, greatLakes, worldViews, rowsOf, formatSequence} from "../maps/map-edit.js";
+import {framePins, fitWorld, focusDivisions, greatLakes, worldViews, rowsOf, formatSequence} from "../maps/map-edit.js";
 import type {KoreaMapMark} from "../maps/korea-map.js";
 import type {EditScope, PresetFactory} from "./patch.js";
 
@@ -107,7 +114,11 @@ export function mapTerms(marks: FigureMark[]) {
     } else {
       if (m.divisions) {
         terms.add(m.divisions.scheme ? schemeName(divisionKey(m.divisions)) : "주별 도별 행정구역");
-        terms.add(countries.find((p) => p.id === m.divisions?.country)?.name ?? "");
+        if (m.divisions.country === "world") {
+          terms.add("세계 프로빈스 주·도");
+          for (const id of m.divisions.countries?.slice(0, 6) ?? [])
+            terms.add(countries.find((p) => p.id === id)?.name ?? "");
+        } else terms.add(countries.find((p) => p.id === m.divisions?.country)?.name ?? "");
       }
       terms.add(worldTerms(m));
     }
@@ -120,11 +131,10 @@ export function mapTerms(marks: FigureMark[]) {
   return [...terms].join(" ").slice(0, 270);
 }
 const divisionRequest =
-  /언어권|언어지역|주별|주경계|구성국별|4대권역|8개지방|9개소권역|도도부현|성별지도|주단위|행정구역|주정부|주·도|주지도|각주에|연방주|주를(색칠|칠해|채색|음영|강조|표시)|주와.+주|states?map|provinces?map/;
+  /프로빈스|프로빈시|주와도|언어권|언어지역|주별|주경계|구성국별|4대권역|8개지방|9개소권역|도도부현|성별지도|주단위|행정구역|주정부|주·도|주지도|각주에|연방주|주를(색칠|칠해|채색|음영|강조|표시)|주와.+주|states?map|provinces?map/;
 function divisionIntent(query: string, foreign: Match[], existing?: MapObject) {
   if (existing?.type === "koreaMap") return;
   if (existing?.divisions) return divisionKey(existing.divisions);
-  if (/국가별|국경선|대권(?!역)|항로|경유|도시명|도시별|항공로|출발|->|→/.test(query)) return;
   const has = (id: string) => foreign.some(({p}) => p.id === id);
   if (has("056") && /언어권|언어지역|이중언어|언어구분|언어별|언어사용/.test(query)) return "056:language";
   if (
@@ -143,7 +153,23 @@ function divisionIntent(query: string, foreign: Match[], existing?: MapObject) {
     if (/소권역|9(개|대)?(지역|권역)|인구조사9/.test(query)) return "840:divisions";
     if (/4(개|대)?(지역|권역)|중서부|인구조사권역/.test(query)) return "840:regions";
   }
-  const selected = foreign.find(({p}) => divisionCountries.includes(p.id));
+  if (divisionRequest.test(query)) {
+    const ids = [
+      ...new Set(
+        foreign
+          .filter((m) => !/^어권/.test(query.slice(m.end)))
+          .map((m) => m.p.id)
+          .filter((id) => divisionCountries.includes(id)),
+      ),
+    ];
+    if (/전세계|세계전체|세계모든|모든나라|모든국가|전지구/.test(query)) return "world";
+    if (ids.length > 1) return divisionGroup(ids);
+    if (!ids.length && /세계|프로빈스|world|아시아|유럽|아메리카|아프리카|오세아니아/.test(query)) return "world";
+    if (ids.length === 1 && ids[0] === "410" && !/세계|프로빈스|world/.test(query)) return;
+    if (ids.length === 1 && !/언어권|언어지역|구성국별|권역|지방|국가별/.test(query)) return ids[0];
+  }
+  if (/국가별|국경선|대권(?!역)|항로|경유|도시명|도시별|항공로|출발|->|→/.test(query)) return;
+  const selected = foreign.find(({p}) => p.id !== "410" && divisionCountries.includes(p.id));
   if (!selected) return;
   const country = selected.p.id;
   const hits = mentioned(divisionPlaces(country), query);
@@ -287,6 +313,10 @@ export function mapGuidance(
           '). regions[].id는 해당 단위의 문자열 코드. province와 provinces는 동시에 쓰지 않는다. view 생략 시 자동 맞춤. view는 EPSG:5179의 east,north와 가로 거리 km다. 내부 경계를 숨기는 백지도는 boundaries:false. 한반도는 전국 범위에서 peninsula:{border:"none"}와 boundaries:false를 함께 쓴다. 군사분계선은 border:"dashed", 주변국 윤곽은 peninsula.neighbors:"all", 접경 지역만은 "adjacent". 북부는 지점 표시 가능, 행정구역 코드 없음. 관측 지점은 pins:[{lon:126.978,lat:37.5665,label:"A"}]처럼 실제 경도·위도(도)를 사용한다. 기호 없는 점도 label은 빈 문자열로 둔다. routes[].from,to는 0부터 세는 지점 순번이다. 지명을 픽셀로 그리지 않는다.'
         : "세계지도는 worldMap. countries[].id는 3자리 문자열. pins[]에는 lon,lat,label(빈 문자열 허용)이 필요하다. routes[].from,to는 0부터 세는 핀 인덱스. 경로는 좌표로 계산한다. 현대 경계이므로 과거 영토를 임의로 채우지 않는다. 채색 국가도 동일한 점선으로 표시하려면 fillOnly:true를 쓴다. 일부 국경만 그리려면 borders:true, borderScope:{ids:[세 자리 문자열],mode:each(선택국에 닿은 경계) 또는 outline(선택국 외곽) 또는 hideWithin(선택국 사이 숨김)}.",
   ];
+  if (division && worldDivisions(division))
+    notes.push(
+      '세계 주·도는 divisions.country="world". 일부 국가만 세분할 때 divisions.countries에 3자리 국가 코드 배열을 둔다. 전체는 countries를 생략한다. divisions.regions에는 US-CA, KR-11 같은 상위국 포함 코드를 사용한다. 표시를 숨겨도 기존 regions 행을 보존한다. 국경은 borders와 borderStyle, 주·도 경계는 divisions.stroke, strokeWidth, dash로 분리한다.',
+    );
   if (type === "worldMap" && /국가만|나라만|만표시|주변국|배경국가|다른나라|국가제외/.test(query))
     notes.push(
       '배경 국가만 제한하려면 worldMap.include에 국가 번호 문자열을 넣는다. 예를 들어 ["840","124","484"]는 미국·캐나다·멕시코만 표시하며 countries의 수치는 보존된다.',
@@ -302,8 +332,9 @@ export function mapGuidance(
   if (hits.length !== unique.length) notes.push("동명 지역은 상위 지명이 확인될 때만 지정한다.");
   const field = division ? "divisions/regions" : type === "koreaMap" ? "regions" : "countries";
   const options = new Map(hits.map((q) => [q.p.id, q.p]));
+  const byCode = new Map(active.map((p) => [p.id, p]));
   for (const r of existing ? rowsOf(existing) : []) {
-    const p = active.find((z) => z.id === r.id);
+    const p = byCode.get(r.id);
     if (p) options.set(p.id, p);
   }
   if (!hits.length || active.length <= 28)
@@ -329,7 +360,9 @@ export function mapGuidance(
     );
   } else if (existing && !zoneOnly) {
     const path = current[0].path + "/" + field;
-    const ids = rowsOf(existing).map((r, i) => [i, r.id]);
+    const mentionedCodes = new Set(hits.map((q) => q.p.id));
+    const ids = rowsOf(existing).map((r, i) => [i, r.id] as const);
+    if (ids.length > 42) ids.sort((a, b) => Number(mentionedCodes.has(b[1])) - Number(mentionedCodes.has(a[1])));
     notes.push(
       "현재 지도 " +
         path +
@@ -449,11 +482,13 @@ export function mapGuidance(
   } else if (division) {
     const template = create("worldMap") as WorldMapMark | undefined;
     if (template?.type === "worldMap") {
-      const view = focusDivisions(template, division);
+      const lens = division === "world" && view ? fitWorld(template, view) : focusDivisions(template, division);
       Object.assign(set, {
-        scale: +view.scale.toFixed(6),
-        equator: +view.equator.toFixed(5),
-        centralMeridian: +view.centralMeridian.toFixed(5),
+        scale: +lens.scale.toFixed(6),
+        equator: +lens.equator.toFixed(5),
+        centralMeridian: +lens.centralMeridian.toFixed(5),
+        ...(worldDivisions(division) && {borders: true, borderStyle: {dash: []}, fillOnly: true}),
+        ...(lens.projection && {projection: lens.projection}),
         equatorLabel: false,
       });
     }

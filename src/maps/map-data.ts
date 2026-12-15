@@ -1,5 +1,5 @@
 import {parseClipboard, clipboardField} from "../workspace/sheet.js";
-import {type MapObject, placeName, searchPlaces, mapPlaces} from "./map-places.js";
+import {type MapObject, placeName, lookupPlaces, mapPlaces} from "./map-places.js";
 import {patchRows, rowsOf, fontOf} from "./map-edit.js";
 import {regionFill, type MapClasses, type MapRegion} from "./map-regions.js";
 
@@ -67,7 +67,11 @@ export function readMapData(m: MapObject, raw: string) {
       first[0],
     );
   const labelFirst = header && /^(라벨|기호|이름|label)$/.test(first[1]);
-  if (matrix.length > 1000) return {errors: ["한 번에 1,000행까지 붙여 넣을 수 있습니다."], entries, map: m};
+  const multi = m.type === "worldMap" && m.divisions?.country === "world";
+  const limit = multi ? 5000 : 1000;
+  if (matrix.length > limit + (header ? 1 : 0))
+    return {errors: [`한 번에 ${limit.toLocaleString("ko-KR")}행까지 붙여 넣을 수 있습니다.`], entries, map: m};
+  const lookup = lookupPlaces(places);
   matrix.forEach((line, i) => {
     const cells = line.map((x) => x.trim());
     if ((header && !i) || cells.every((x) => !x)) return;
@@ -77,16 +81,20 @@ export function readMapData(m: MapObject, raw: string) {
       errors.push(prefix + "지명과 값 또는 기호를 입력하세요.");
       return;
     }
-    const found = searchPlaces(
-      places,
+    const found = lookup(
       m.type === "worldMap" && !m.divisions && /^\d{1,2}$/.test(name) ? name.padStart(3, "0") : name,
-      true,
     );
     if (found.length !== 1) {
       errors.push(
         prefix +
           (found.length
-            ? "시도를 함께 적어 주세요. " + found.slice(0, 3).map(placeName).join(", ")
+            ? m.type === "worldMap" && m.divisions
+              ? "행정구역 코드를 적어 주세요. " +
+                found
+                  .slice(0, 3)
+                  .map((p) => placeName(p) + "(" + p.id + ")")
+                  .join(", ")
+              : "시도를 함께 적어 주세요. " + found.slice(0, 3).map(placeName).join(", ")
             : "현재 범위와 단위를 확인하세요."),
       );
       return;
@@ -110,14 +118,20 @@ export function readMapData(m: MapObject, raw: string) {
   const values = [...entries.values()].flatMap((e) => (e.value === undefined ? [] : [e.value]));
   let map = patchRows(m, [...entries.keys()], (r) => {
     const entry = entries.get(r.id)!;
-    return {...r, ...entry, ...(entry.value !== undefined && {fill: undefined})};
+    return {
+      ...r,
+      ...entry,
+      ...(entry.value !== undefined && {fill: undefined, ...(r.category && {category: undefined})}),
+    };
   });
   if (values.length && !m.classes)
     map = {...map, classes: grayClasses(mapBreaks(values, 4, "quantile"), defaultLegend(m))};
   return {map, entries, errors};
 }
 export function mapDataText(m: MapObject, ids?: string[]) {
-  const places = new Map(mapPlaces(m).map((p) => [p.id, placeName(p)]));
+  const names = mapPlaces(m);
+  const lookup = lookupPlaces(names);
+  const places = new Map(names.map((p) => [p.id, lookup(placeName(p)).length === 1 ? placeName(p) : p.id]));
   const rows = new Map(rowsOf(m).map((r) => [r.id, r]));
   return [
     ["지역", "값", "기호"],

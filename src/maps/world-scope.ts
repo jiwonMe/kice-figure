@@ -1,3 +1,4 @@
+import {divisionOwners} from "./division-index.js";
 import {rejoinDateLine} from "./date-line.js";
 import {merge, mesh} from "topojson-client";
 import {geoArea} from "d3-geo";
@@ -10,9 +11,10 @@ type Atlas = Topology<{countries: GeometryCollection; land: GeometryCollection}>
 // Scope changes which countries supply the background. Off-scope rows are
 // kept in the document so a teacher can restore the surrounding map.
 export function visibleCountries(m: WorldMapMark) {
-  if (m.divisions?.isolate) return [m.divisions.country];
+  if (!m.divisions) return m.include?.length ? m.include : undefined;
+  if (m.divisions.isolate) return divisionOwners(m.divisions);
   if (!m.include?.length) return;
-  return m.divisions && !m.include.includes(m.divisions.country) ? [...m.include, m.divisions.country] : m.include;
+  return [...new Set([...m.include, ...divisionOwners(m.divisions)])];
 }
 type Land = ReturnType<typeof merge>;
 const cache = new WeakMap<Atlas, Map<string, Land>>();

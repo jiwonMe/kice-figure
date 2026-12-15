@@ -1,14 +1,14 @@
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { divisionKey } from '../../src/maps/division-index'
 import type { FigureMark } from '../../src/types'
-import { loadDivisions, divisionData } from './division-store'
+import { loadDivisions, divisionReady } from './division-store'
 import { loadRivers, riversReady } from './river-store'
 import type { MapMark } from './map-preview'
 
 export const atlasReady = (m: MapMark) =>
   m.type === 'koreaMap'
     ? (!m.rivers && !m.districtView?.rivers) || riversReady()
-    : !!coordinateGrid(m) || !m.divisions || !!divisionData(divisionKey(m.divisions))
+    : !!coordinateGrid(m) || !m.divisions || divisionReady(divisionKey(m.divisions))
 
 // Map layers can be inside paper frames or copied groups. A document can use
 // more than one atlas. Requests in the same zone share an in-flight promise.

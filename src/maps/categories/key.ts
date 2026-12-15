@@ -1,3 +1,4 @@
+import {displayedDivisions} from "../division-index.js";
 import type {MapObject} from "../map-places.js";
 import type {SymbolEntry, SymbolLegendMark} from "../../diagrams/key-types.js";
 import {keyLayout} from "../../diagrams/key-geometry.js";
@@ -21,7 +22,7 @@ export function usedCategories(m: MapObject) {
         ]
       : [
           ...(m.divisions?.isolate ? [] : (m.countries ?? []).filter((r) => !m.include || m.include.includes(r.id))),
-          ...(m.divisions?.regions ?? []),
+          ...displayedDivisions(m),
         ];
   return new Set(visible.flatMap((r) => (r.category ? [r.category] : [])));
 }

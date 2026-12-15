@@ -1,3 +1,4 @@
+import {displayedDivisions} from "./division-index.js";
 import {usedCategories} from "./categories/key.js";
 import {zoneFill} from "./zones/path.js";
 import {trackWidth} from "../graphics/route-stroke.js";
@@ -60,7 +61,7 @@ function samples(m: MapObject, unit: number) {
     : m.type === "worldMap"
       ? [
           ...(m.divisions?.isolate ? [] : (m.countries ?? []).filter((r) => !m.include || m.include.includes(r.id))),
-          ...(m.divisions?.regions ?? []),
+          ...displayedDivisions(m),
         ]
       : (m.regions ?? []);
   if (!plane && m.categories) {

@@ -154,6 +154,110 @@ export default {
     await result(page);
     assert((await get()).regions.length > 6);
   },
+  async mapProvinceMotion({page, wait, shot, get, json}) {
+    await startMap(page, "세계 지도");
+    await choose(page, "세계 주·도 켜기");
+    const st = studio(page);
+    await zone(page, "KR-11").waitFor({state: "attached"});
+    const sheet = st.locator(".ms-sheet");
+    const rect = await sheet.boundingBox();
+    await page.mouse.move(rect.x + rect.width * 0.42, rect.y + rect.height * 0.38);
+    for (let i = 0; i < 4; i++) await page.mouse.wheel(0, -198);
+    await wait(1100);
+    assert((await st.locator("[data-region-id]").count()) < 4515);
+    const ids = await st.locator("[data-region-id]").count();
+    assert(ids > 0);
+    await shot("map-province-zoom");
+    await choose(page, "자료 붙여넣기");
+    const d = page.locator(".ms-paste");
+    await d.locator("textarea").fill("지역\t값\t기호\nKR-11\t25\tA\nJP-13\t34\tB\nCN-SC\t16\tC");
+    await wait(100);
+    await page.keyboard.press("Control+Enter");
+    await d.waitFor({state: "hidden"});
+    await wait();
+    await result(page);
+    const m = await get();
+    assert.deepEqual(
+      m.divisions.regions.map((r) => r.id),
+      ["KR-11", "JP-13", "CN-SC"],
+    );
+    assert(m.classes);
+    await wait(1000);
+    await page.reload();
+    await page.locator(".drawing svg path").first().waitFor({state: "attached"});
+    assert.deepEqual((await json()).marks[0].divisions.regions, m.divisions.regions);
+  },
+  async mapProvinceMobile({page, wait, shot}) {
+    await startMap(page, "세계 지도");
+    await page.setViewportSize({width: 390, height: 802});
+    await wait(300);
+    await choose(page, "지역");
+    await choose(page, "세계 주·도 켜기");
+    await choose(page, "주·도 표시 국가 선택");
+    const dlg = page.locator(".mc-picker");
+    await button(dlg, "북미 3국").click();
+    await shot("map-province-small");
+    assert(await dlg.evaluate((d) => d.scrollWidth <= d.clientWidth + 1 && d.scrollHeight <= d.clientHeight + 1));
+    await button(dlg, "범위 적용").click();
+    await wait();
+    assert(await studio(page).evaluate((d) => d.scrollWidth <= d.clientWidth + 1));
+    await shot("map-province-small-panel");
+  },
+  async mapProvinces({page, wait, shot, get}) {
+    await startMap(page, "세계 지도");
+    const st = studio(page);
+    const time = Date.now();
+    await choose(page, "세계 주·도 켜기");
+    await zone(page, "KR-11").waitFor({state: "attached"});
+    const n = await st.locator("[data-region-id]").count();
+    console.log("세계 주·도", n, Date.now() - time);
+    assert.equal(n, 4515);
+    assert((await st.locator(".ms-places .ms-place").count()) < 100);
+    await shot("map-provinces");
+    await choose(page, "지역 색칠");
+    await choose(page, "국가 전체");
+    await pickZone(page, "US-TX");
+    const totals = () => st.locator(".mp-count").allTextContents();
+    assert.deepEqual(await totals(), ["51", "0", "0", "0"]);
+    await choose(page, "(나) 분류 선택");
+    await button(st.getByRole("group", {name: "색칠 단위"}), "주·도").click();
+    await find(page, "US-CA");
+    assert.deepEqual(await totals(), ["50", "1", "0", "0"]);
+    await input(page, "지명 검색").fill("대한민국");
+    await wait();
+    await choose(page, "결과 칠하기");
+    assert.deepEqual(await totals(), ["50", "18", "0", "0"]);
+    await input(page, "지명 검색").fill("");
+    await choose(page, "주·도 표시 국가 선택");
+    const dlg = page.locator(".mc-picker");
+    await button(dlg, "모두 해제").click();
+    for (const name of ["대한민국", "중국", "일본"]) {
+      await dlg.getByLabel("주·도 국가 검색").fill(name);
+      await button(dlg, name).click();
+    }
+    await dlg.getByLabel("주·도 국가 검색").fill("");
+    await dlg.getByLabel("도곽 맞춤").check();
+    await shot("map-countries");
+    await button(dlg, "범위 적용").click();
+    await wait(480);
+    assert.equal(await st.locator("[data-region-id]").count(), 95);
+    assert.deepEqual(await totals(), ["0", "17", "0", "0"]);
+    await pickZone(page, "CN-SC");
+    await find(page, "JP-13");
+    await shot("map-east-provinces");
+    assert.deepEqual(await totals(), ["0", "19", "0", "0"]);
+    await choose(page, "지도 실행 취소");
+    await wait();
+    assert.deepEqual(await totals(), ["0", "18", "0", "0"]);
+    await choose(page, "지도 다시 실행");
+    await result(page);
+    const m = await get();
+    assert.equal(m.divisions.country, "world");
+    assert.deepEqual(m.divisions.countries, ["156", "392", "410"]);
+    assert.equal(m.divisions.regions.length, 70);
+    assert.equal(m.divisions.regions.find((r) => r.id === "US-CA").category, "g2");
+    assert.equal(m.divisions.regions.find((r) => r.id === "JP-13").category, "g2");
+  },
   async mapPaintWorld({page, wait, shot, get}) {
     await startMap(page, "세계 지도");
     const st = studio(page);

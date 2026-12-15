@@ -184,7 +184,10 @@ export interface MapPin {
 export const divisionSchemes = ["language", "nations", "regions", "divisions"] as const;
 /** One country's first-order administrative units, each grounded in a shared arc atlas. */
 export interface MapDivisions extends MapLineStyle {
+  /** ISO numeric country or "world" for a shared first-order administration layer. */
   country: string;
+  /** Restrict a world layer to these countries. Other assignments remain stored. */
+  countries?: string[];
   /** Optional named classification for this country. Omit for the native administrative level. */
   scheme?: (typeof divisionSchemes)[number];
   regions?: MapRegion[];

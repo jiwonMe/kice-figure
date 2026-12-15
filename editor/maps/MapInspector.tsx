@@ -28,6 +28,7 @@ import {
   Eraser,
   AlertTriangle,
 } from 'lucide-react'
+import { useRowWindow } from './useRowWindow'
 import { rowsOf, fontOf, patchRows, mapRound } from '../../src/maps/map-edit'
 import { pinIndex, changeLabels } from '../../src/maps/map-labels'
 import type { MapRegion } from '../../src/maps/map-regions'
@@ -59,6 +60,7 @@ export function SymbolChoice({ s }: { s: Studio }) {
   )
 }
 function OrderList({ s }: { s: Studio }) {
+  const range = useRowWindow(s.ids.length, 27)
   const drag = useRef('')
   const reorder = (a: string, b: string) => {
     const order = s.ids.slice()
@@ -68,50 +70,55 @@ function OrderList({ s }: { s: Studio }) {
     s.select(order)
   }
   return (
-    <div className="ms-order-list" onPointerLeave={() => s.highlight('')}>
-      {s.ids.map((id, i) => (
-        <div
-          key={id}
-          className="ms-row"
-          draggable
-          onDragStart={(e) => {
-            drag.current = id
-            e.dataTransfer.setData('text/plain', String(i + 1))
-            e.dataTransfer.effectAllowed = 'move'
-          }}
-          onDragEnd={() => {
-            drag.current = ''
-          }}
-          onDragOver={(e) => {
-            if (drag.current) e.preventDefault()
-          }}
-          onDrop={(e) => {
-            e.preventDefault()
-            reorder(drag.current, id)
-          }}
-          onPointerEnter={() => s.highlight(id)}
-          data-hover={s.hover === id || undefined}
-        >
-          <GripVertical />
-          <small>{i + 1}</small>
-          <button
-            onClick={() => s.select([id])}
-            title={s.title(id, true) + ' 선택 · Alt ↑/↓ 순서 변경'}
-            onKeyDown={(e) => {
-              if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
-                e.preventDefault()
-                reorder(id, s.ids[i + (e.key === 'ArrowUp' ? -1 : 1)])
-              }
+    <div className="ms-order-list" ref={range.ref} onPointerLeave={() => s.highlight('')}>
+      {!!range.before && <div aria-hidden style={{ height: range.before }} />}
+      {s.ids.slice(range.first, range.end).map((id, offset) => {
+        const i = range.first + offset
+        return (
+          <div
+            key={id}
+            className="ms-row"
+            draggable
+            onDragStart={(e) => {
+              drag.current = id
+              e.dataTransfer.setData('text/plain', String(i + 1))
+              e.dataTransfer.effectAllowed = 'move'
             }}
+            onDragEnd={() => {
+              drag.current = ''
+            }}
+            onDragOver={(e) => {
+              if (drag.current) e.preventDefault()
+            }}
+            onDrop={(e) => {
+              e.preventDefault()
+              reorder(drag.current, id)
+            }}
+            onPointerEnter={() => s.highlight(id)}
+            data-hover={s.hover === id || undefined}
           >
-            {s.title(id, true)}
-          </button>
-          {s.label(id) && <b>{s.label(id)}</b>}
-          <button title={s.title(id) + ' 제외'} onClick={() => s.select(s.ids.filter((key) => key !== id))}>
-            <X />
-          </button>
-        </div>
-      ))}
+            <GripVertical />
+            <small>{i + 1}</small>
+            <button
+              onClick={() => s.select([id])}
+              title={s.title(id, true) + ' 선택 · Alt ↑/↓ 순서 변경'}
+              onKeyDown={(e) => {
+                if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+                  e.preventDefault()
+                  reorder(id, s.ids[i + (e.key === 'ArrowUp' ? -1 : 1)])
+                }
+              }}
+            >
+              {s.title(id, true)}
+            </button>
+            {s.label(id) && <b>{s.label(id)}</b>}
+            <button title={s.title(id) + ' 제외'} onClick={() => s.select(s.ids.filter((key) => key !== id))}>
+              <X />
+            </button>
+          </div>
+        )
+      })}
+      {!!range.after && <div aria-hidden style={{ height: range.after }} />}
     </div>
   )
 }

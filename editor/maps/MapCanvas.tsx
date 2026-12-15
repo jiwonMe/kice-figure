@@ -1,3 +1,4 @@
+import { ProvinceMotion } from './divisions/ProvinceMotion'
 import { mapSample, moveOnMap } from './point-drag'
 import { MapContact } from './MapContact'
 import { ZoneInk, ZonePaths, ZoneNodes } from './zones/ZoneOverlay'
@@ -10,7 +11,7 @@ import { RouteInk, RouteNodes, RoutePaths } from './routes/RouteOverlay'
 import { prepareRoute, clickRoute, routePart, selectSitesInBox } from './routes/gesture'
 import { gap, type RoutePoint } from '../../src/maps/routes/draw'
 import type { RouteSelection } from '../../src/maps/routes/edit'
-import {PaintSurface} from './categories/PaintSurface'
+import { PaintSurface } from './categories/PaintSurface'
 import { LensOverlay } from './lens/LensOverlay'
 import { lensAt, lensPosition } from '../../src/maps/lens/geometry'
 import { lensPart } from '../../src/maps/lens/model'
@@ -223,7 +224,12 @@ export function MapCanvas({ s }: { s: Studio }) {
     if (inside != null) s.focusDetail(inside)
     if (here.part === 'detailSource' || here.part === 'detailZoom') s.focusDetail(Number(here.id))
     if (tool === 'hand' || e.button === 1)
-      target = here.part === 'lensPan' ? here : inside != null ? { part: 'detailPan', id: String(inside) } : { part: 'pan', id: '' }
+      target =
+        here.part === 'lensPan'
+          ? here
+          : inside != null
+            ? { part: 'detailPan', id: String(inside) }
+            : { part: 'pan', id: '' }
     else if (
       tool === 'detail' ||
       (here.part === 'detailPan' && (tool === 'area' || tool === 'route' || tool === 'point'))
@@ -285,7 +291,7 @@ export function MapCanvas({ s }: { s: Studio }) {
     return [...samples.slice(0, keep), end]
   }
   function placement(p: MapPoint, e: { ctrlKey: boolean; metaKey: boolean; pointerType?: string }) {
-    if (!s.magnetic || e.ctrlKey || e.metaKey || (m.type === 'koreaMap' && lensAt(m,p) >= 0)) return
+    if (!s.magnetic || e.ctrlKey || e.metaKey || (m.type === 'koreaMap' && lensAt(m, p) >= 0)) return
     return s.magnets(p, zf, {
       detail: m.type === 'worldMap' ? detailAt(m, p) : undefined,
       touch: e.pointerType === 'touch',
@@ -332,7 +338,11 @@ export function MapCanvas({ s }: { s: Studio }) {
       const target = hit(e.target)
       cursor(p)
       hoverPen(p, e)
-      const hovered = target.lensRegion ?? (routePart(target) || zonePart(target) || target.part === 'district' || lensPart(target.part) ? '' : target.id)
+      const hovered =
+        target.lensRegion ??
+        (routePart(target) || zonePart(target) || target.part === 'district' || lensPart(target.part)
+          ? ''
+          : target.id)
       if (s.hover !== hovered) s.highlight(hovered)
       return
     }
@@ -475,7 +485,11 @@ export function MapCanvas({ s }: { s: Studio }) {
       Math.abs(press.y - e.clientY) < 1.1
     const target = same ? press.target : hit(e.target)
     const { part, id, detail, tip } = target
-    s.paint.context(tool==='paint'&&(part==='region'||part==='district')?{id,district:part==='district'}:undefined)
+    s.paint.context(
+      tool === 'paint' && (part === 'region' || part === 'district')
+        ? { id, district: part === 'district' }
+        : undefined,
+    )
     if ((tool === 'zone' || zonePart(target)) && svg.current) {
       setRightClick({ point: local(svg.current, e), part })
       if (tool !== 'zone' && (!s.zone.ids.includes(Number(id)) || (tip != null && !s.zone.points.includes(tip))))
@@ -579,7 +593,10 @@ export function MapCanvas({ s }: { s: Studio }) {
                   }
                   if (tool !== 'select') return
                   const { id, part, detail, tip, lensRegion } = hit(e.target)
-                  if(part==='categoryLegend'){s.paint.open(true);return}
+                  if (part === 'categoryLegend') {
+                    s.paint.open(true)
+                    return
+                  }
                   if (lensRegion && s.byId.has(lensRegion)) {
                     s.select([lensRegion])
                     s.edit(lensRegion)
@@ -680,27 +697,34 @@ export function MapCanvas({ s }: { s: Studio }) {
                   }
                 }}
               >
-                <Layer
-                  m={
-                    s.atlas.ready
-                      ? view
-                      : view.type === 'koreaMap'
-                        ? {
-                            ...view,
-                            rivers: undefined,
-                            districtView: view.districtView && { ...view.districtView, rivers: undefined },
-                          }
-                        : { ...view, divisions: undefined }
-                  }
-                  quick={fast}
-                />
-                {scope && tool==='paint' && mode==='edit' && s.atlas.ready && (
-                   <>
-                     <PaintSurface s={s} u={1/zf}/>
-                     <MapFurniture m={m} u={1/zf} categoryOnly/>
-                   </>
+                {s.atlas.ready &&
+                view.type === 'worldMap' &&
+                view.divisions?.country === 'world' &&
+                !coordinateGrid(view) ? (
+                  <ProvinceMotion m={view} quick={fast} />
+                ) : (
+                  <Layer
+                    m={
+                      s.atlas.ready
+                        ? view
+                        : view.type === 'koreaMap'
+                          ? {
+                              ...view,
+                              rivers: undefined,
+                              districtView: view.districtView && { ...view.districtView, rivers: undefined },
+                            }
+                          : { ...view, divisions: undefined }
+                    }
+                    quick={fast}
+                  />
                 )}
-                {scope && (tool!=='paint'||mode!=='edit') && (
+                {scope && tool === 'paint' && mode === 'edit' && s.atlas.ready && (
+                  <>
+                    <PaintSurface s={s} u={1 / zf} />
+                    <MapFurniture m={m} u={1 / zf} categoryOnly />
+                  </>
+                )}
+                {scope && (tool !== 'paint' || mode !== 'edit') && (
                   <>
                     <Areas s={s} />
                     {tool === 'select' && (
@@ -758,11 +782,19 @@ export function MapCanvas({ s }: { s: Studio }) {
                     u={1 / zf}
                   />
                 )}
-                {box && (g?.action === 'box' || g?.action === 'detail') && (
-                  g.action === 'detail' && m.type === 'koreaMap' ? (
-                    <circle cx={box.x + box.width / 2} cy={box.y + box.height / 2} r={Math.hypot(box.width, box.height) / 2} className="ms-marquee" vectorEffect="non-scaling-stroke" />
-                  ) : <rect {...box} className="ms-marquee" vectorEffect="non-scaling-stroke" />
-                )}
+                {box &&
+                  (g?.action === 'box' || g?.action === 'detail') &&
+                  (g.action === 'detail' && m.type === 'koreaMap' ? (
+                    <circle
+                      cx={box.x + box.width / 2}
+                      cy={box.y + box.height / 2}
+                      r={Math.hypot(box.width, box.height) / 2}
+                      className="ms-marquee"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  ) : (
+                    <rect {...box} className="ms-marquee" vectorEffect="non-scaling-stroke" />
+                  ))}
                 {box && g?.action === 'area' && (
                   <ellipse
                     cx={box.x + box.width / 2}

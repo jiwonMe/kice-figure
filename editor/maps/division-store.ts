@@ -1,4 +1,4 @@
-import { divisionZones, type Zone, type DivisionPack } from '../../src/maps/division-index'
+import { divisionKeys, divisionZones, type Zone, type DivisionPack } from '../../src/maps/division-index'
 const zones = new Map<Zone, DivisionPack>()
 const pending = new Map<Zone, Promise<void>>()
 const chunks = {
@@ -13,8 +13,15 @@ const chunks = {
 }
 export const divisionData = (country: string) => zones.get(divisionZones(country))?.[country]
 
-export async function loadDivisions(country: string) {
-  const zone = divisionZones(country)
+export function divisionReady(key: string) {
+  return divisionKeys(key).every((country) => !!divisionData(country))
+}
+
+export async function loadDivisions(key: string) {
+  const zones = new Set(divisionKeys(key).map(divisionZones))
+  await Promise.all([...zones].map(loadZone))
+}
+async function loadZone(zone: Zone) {
   if (zones.has(zone)) return
   let promise = pending.get(zone)
   if (!promise) {

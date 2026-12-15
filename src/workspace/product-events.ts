@@ -98,6 +98,8 @@ export const products = {
       "drag",
       "water",
       "divisions",
+      "worldDivisions",
+      "paintCountry",
       "choices",
       "worksheet",
       "background",

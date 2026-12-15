@@ -136,6 +136,21 @@ test("US states are native regions, distinct from cities and country IDs in new 
   assert.ok(!(cn.set?.divisions as WorldMapMark["divisions"])?.regions?.length);
   assert.ok(!(inserted("국가별 미국과 캐나다의 경계 지도") as WorldMapMark).divisions);
 });
+test("world province requests bind the administrative codes of more than one country", () => {
+  const m = inserted("미국과 캐나다의 주별 지도에서 캘리포니아주와 온타리오주를 칠해") as WorldMapMark;
+  assert.equal(m.divisions?.country, "world");
+  assert.deepEqual(m.divisions?.countries, ["124", "840"]);
+  assert.deepEqual(
+    m.divisions?.regions?.map((r) => r.id),
+    ["US-CA", "CA-ON"],
+  );
+  assert.match(mapTerms([m]), /프로빈스/);
+  const all = mapGuidance("전 세계 프로빈스 지도에 주·도 경계 표시", blank, {}, create)!;
+  assert.equal((all.set!.divisions as WorldMapMark["divisions"])?.country, "world");
+  assert.equal(all.type, "worldMap");
+  assert.equal((all.set!.divisions as WorldMapMark["divisions"])?.countries, undefined);
+  assert.equal(mapGuidance("한국 행정구역 지도에 부산 표시", blank, {}, create)?.type, "koreaMap");
+});
 test("Korean river prompts provide scoped codes, joined sections and map-specific RAG terms", () => {
   const m = inserted("서울 구별 지도에 한강과 청계천, 중랑천 표시") as KoreaMapMark;
   assert.equal(m.type, "koreaMap");

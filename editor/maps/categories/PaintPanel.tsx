@@ -68,6 +68,22 @@ export function PaintModes({ s }: { s: Studio }) {
   const p = s.paint
   return (
     <>
+      {s.m.type === 'worldMap' && s.m.divisions?.country === 'world' && (
+        <div className="mp-segment" role="group" aria-label="색칠 단위">
+          <button aria-pressed={!p.whole} onClick={() => p.byCountry(false)}>
+            주·도
+          </button>
+          <button
+            aria-pressed={p.whole}
+            onClick={() => {
+              s.feature('paintCountry')
+              p.byCountry(true)
+            }}
+          >
+            국가 전체
+          </button>
+        </div>
+      )}
       <div className="mp-segment" role="group" aria-label="색칠 동작">
         {actions.map(([id, name, Icon, k]) => (
           <button
@@ -101,11 +117,13 @@ export function PaintModes({ s }: { s: Studio }) {
       <p className="mp-hint">
         {p.action === 'sample'
           ? '색을 가져올 지역을 누르세요. 같은 무늬도 함께 선택합니다.'
-          : p.shape === 'free'
-            ? '지역 위를 끌어 칠하세요. Shift를 누르면 지웁니다.'
-            : p.shape === 'polygon'
-              ? '꼭짓점을 찍고 Enter나 우클릭으로 마치세요. Esc로 취소합니다.'
-              : '원하는 범위를 끌어 지정하세요. 안에 중심점이 든 지역을 칠합니다.'}
+          : p.whole && p.shape === 'free'
+            ? '한 곳을 칠하면 그 나라의 모든 주·도가 함께 바뀝니다.'
+            : p.shape === 'free'
+              ? '지역 위를 끌어 칠하세요. Shift를 누르면 지웁니다.'
+              : p.shape === 'polygon'
+                ? '꼭짓점을 찍고 Enter나 우클릭으로 마치세요. Esc로 취소합니다.'
+                : '원하는 범위를 끌어 지정하세요. 안에 중심점이 든 지역을 칠합니다.'}
       </p>
       <Toggle checked={p.emptyOnly} change={p.protect} tip="직접 색칠한 곳과 수치가 입력된 지역 건너뛰기">
         빈 곳만 칠하기

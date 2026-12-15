@@ -452,7 +452,8 @@ export function mapDefinitions() {
         {
           ...line,
           dash: {...line.dash, minItems: 0},
-          country: {type: "string", pattern: "^[0-9]{3}$"},
+          country: {type: "string", pattern: "^([0-9]{3}|world)$"},
+          countries: {type:"array", items:{ type:"string", pattern:"^[0-9]{3}$" },minItems:1,uniqueItems:true},
           scheme: {enum: divisionSchemes},
           boundaries: {enum: ["all", "contrast", "none"]},
           isolate: flag,

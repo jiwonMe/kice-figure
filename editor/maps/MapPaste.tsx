@@ -9,6 +9,7 @@ import { readoutText } from '../../src/maps/pin-readout'
 import { isPointTable, readPinData, pinDataText, placePinData, type PinImport } from '../../src/maps/pin-data'
 import { pinCircle } from '../../src/maps/pin-scale'
 import type { ScaleMode } from '../../src/maps/pin-scale-edit'
+import { useRowWindow } from './useRowWindow'
 import { regionFill } from '../../src/maps/map-regions'
 import { Toggle } from './MapInputs'
 import type { Studio } from './useMapStudio'
@@ -105,6 +106,7 @@ export function DataImport({ s }: { s: Studio }) {
   )
   const errors = sites?.errors ?? region?.errors ?? []
   const total = sites?.entries.length ?? region?.entries.size ?? 0
+  const preview = useRowWindow(!points && !errors.length ? total : 0, 33)
   const ready = total > 0 && !errors.length
   const selected = points ? s.points.length : s.regions.length
   function reset() {
@@ -217,7 +219,9 @@ export function DataImport({ s }: { s: Studio }) {
         <DialogDescription>
           {points
             ? '기호, 경도, 위도 순서로 복사하세요. 값을 넣으면 비례원, 구간 또는 수치 상자로 표시할 수 있습니다. 위경도는 도·분·초와 십진수를 지원합니다.'
-            : '엑셀·스프레드시트에서 지명, 값, 기호 순서로 복사하세요. 기호만 지정할 때는 값 칸을 비워 두세요. 같은 지명은 시도까지 쓰거나 코드를 입력하세요.'}
+            : s.m.type === 'worldMap' && s.m.divisions
+              ? '주·도 이름이나 코드, 값, 기호 순서로 붙여넣으세요. 이름이 같은 곳에는 US-CA, JP-13 같은 코드를 씁니다. 값 칸을 비우면 기호만 바꿉니다.'
+              : '엑셀·스프레드시트에서 지명, 값, 기호 순서로 복사하세요. 기호만 지정할 때는 값 칸을 비워 두세요. 같은 지명은 시도까지 쓰거나 코드를 입력하세요.'}
         </DialogDescription>
         <div className="ms-data-grid">
           <div>
@@ -266,7 +270,7 @@ export function DataImport({ s }: { s: Studio }) {
                 {sites && total ? '추가 ' + sites.added + ' · 수정 ' + (total - sites.added) : total + '곳'}
               </span>
             </div>
-            <div className="ms-data-preview" aria-live="polite">
+            <div ref={preview.ref} className="ms-data-preview" aria-live="polite">
               {errors.length ? (
                 <div role="alert">
                   <p>
@@ -292,15 +296,20 @@ export function DataImport({ s }: { s: Studio }) {
               ) : sites ? (
                 <PointPreview data={sites} />
               ) : (
-                region &&
-                [...region.entries].map(([id, entry]) => (
-                  <div key={id} className="ms-row">
-                    <i style={{ background: regionFill({ id, ...entry }, region.map.classes) }} />
-                    <b>{s.title(id, true)}</b>
-                    <span>{entry.value ?? '—'}</span>
-                    <span>{entry.label}</span>
-                  </div>
-                ))
+                region && (
+                  <>
+                    {!!preview.before && <div aria-hidden style={{ height: preview.before }} />}
+                    {[...region.entries].slice(preview.first, preview.end).map(([id, entry]) => (
+                      <div key={id} className="ms-row" style={{ height: 33 }}>
+                        <i style={{ background: regionFill({ id, ...entry }, region.map.classes) }} />
+                        <b>{s.title(id, true)}</b>
+                        <span>{entry.value ?? '—'}</span>
+                        <span>{entry.label}</span>
+                      </div>
+                    ))}
+                    {!!preview.after && <div aria-hidden style={{ height: preview.after }} />}
+                  </>
+                )
               )}
             </div>
             {sites &&

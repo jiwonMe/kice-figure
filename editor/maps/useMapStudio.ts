@@ -15,7 +15,7 @@ import { pointWindow, regionWindow } from '../../src/maps/enlargement-selection'
 import { addDetail, mapPosition, type DetailBox } from '../../src/maps/world-enlargement'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { choiceGroups, validPanelCount } from '../../src/maps/map-choices'
-import { divisionKey } from '../../src/maps/division-index'
+import { divisionKey, divisionGroup } from '../../src/maps/division-index'
 import { bareLeader } from '../../src/maps/map-leader'
 import { useMapAtlas } from './useMapAtlas'
 import { composeKorea } from '../../src/maps/map-compose'
@@ -30,6 +30,7 @@ import { type MapMark } from './map-preview'
 import {
   rowsOf,
   focusDivisions,
+  withWorldDivisions,
   patchRows,
   mapSymbols,
   removeMapItems,
@@ -324,7 +325,7 @@ export function useMapStudio(
     if (mode === 'print') setMode('edit')
     if (tool === 'paint' && pinIndex(id) < 0 && !mod && !additive) {
       if (paint.action === 'sample') paint.sample({ id })
-      else paint.assign([{ id }], paint.action === 'erase')
+      else paint.assign([{ id }], paint.action === 'erase', undefined, true)
       return
     }
     if (tool === 'route' && pinIndex(id) >= 0) return connect(pinIndex(id))
@@ -544,6 +545,15 @@ export function useMapStudio(
     setTool('select')
     notify(ids.length ? '선택한 국가만 표시합니다. 숨긴 국가의 표시는 보관됩니다.' : '모든 국가를 복원했습니다.')
   }
+  function worldLayer(codes?: string[], fit = false) {
+    if (m.type !== 'worldMap') return
+    feature('worldDivisions')
+    const next = withWorldDivisions(m, codes)
+    change(fit ? focusDivisions(next, divisionGroup(codes)) : next, [])
+    highlight('')
+    edit('')
+    if (tool !== 'paint') setTool('select')
+  }
   function divisions(country: string) {
     if (m.type !== 'worldMap') return
     if (country) feature('divisions')
@@ -648,6 +658,7 @@ export function useMapStudio(
     select,
     step,
     divisions,
+    worldLayer,
     showOnly,
     style,
     mark,

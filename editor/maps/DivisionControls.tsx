@@ -1,8 +1,8 @@
 import { SearchSelect } from '@/components/ui/search-select'
 import { useEffect, useState } from 'react'
-import { ChevronDown, MapPinned, Scan } from 'lucide-react'
+import { ChevronDown, MapPinned, Scan, Globe2, ListFilter } from 'lucide-react'
 import { greatLakes } from '../../src/maps/map-edit'
-import { countries } from '../../src/maps/map-places'
+import { available, CountryPicker } from './divisions/CountryPicker'
 import { belgiumCredit, belgiumSource } from '../../src/maps/world-divisions'
 import {
   divisionCountries,
@@ -15,8 +15,8 @@ import type { WorldMapMark, MapDivisions } from '../../src/maps/world-types'
 import { Measure, Swatch, Toggle } from './MapInputs'
 import type { Studio } from './useMapStudio'
 
-const available = countries.filter((p) => divisionCountries.includes(p.id))
 const names = new Map(available.map((p) => [p.id, p.name]))
+names.set('world', '세계')
 type Props = { s: Studio; m: WorldMapMark }
 
 export function DivisionScope({ s, m }: Props) {
@@ -27,7 +27,15 @@ export function DivisionScope({ s, m }: Props) {
   const [pending, offer] = useState<string>()
   useEffect(() => offer(undefined), [m])
   const count = m.divisions?.regions?.length ?? 0
-  const change = (key: string) => (count ? offer(key) : s.divisions(key))
+  const [picker, setPicker] = useState(false)
+  const multi = current === 'world'
+  const picked = s.regions.filter((id) => divisionCountries.includes(id))
+  const apply = (key: string) => (key === 'world' ? s.worldLayer() : s.divisions(key))
+  const change = (next: string) => {
+    if (next === current) return
+    if (count && (next !== 'world' || m.divisions?.scheme)) offer(next)
+    else apply(next)
+  }
   return (
     <>
       <div className="ms-row">
@@ -38,6 +46,7 @@ export function DivisionScope({ s, m }: Props) {
           onValueChange={change}
         >
           <option value="">국가 단위</option>
+          <option value="world">세계 주·도</option>
           <optgroup label="주·도 단위로 확대">
             {available.map((p) => (
               <option key={p.id} value={p.id}>
@@ -46,6 +55,17 @@ export function DivisionScope({ s, m }: Props) {
             ))}
           </optgroup>
         </SearchSelect>
+        {!current && (
+          <button
+            className="ms-field mc-world"
+            aria-label="세계 주·도 켜기"
+            title="현재 지도에서 전 세계의 주·도 표시"
+            onClick={() => change('world')}
+          >
+            <Globe2 />
+            세계 주·도
+          </button>
+        )}
         {current && (
           <button
             className="ms-field ms-div-fit"
@@ -57,6 +77,22 @@ export function DivisionScope({ s, m }: Props) {
           </button>
         )}
       </div>
+      {multi && (
+        <div className="mc-scope">
+          <button
+            onClick={() => setPicker(true)}
+            aria-label="주·도 표시 국가 선택"
+            title="표시할 대륙, 국가 조합 바꾸기"
+          >
+            <ListFilter />
+            {m.divisions?.countries?.length ? m.divisions.countries.length + '개국' : '전 세계'}
+          </button>
+          <small>
+            주·도 <strong>{divisionRows(key).length.toLocaleString('ko-KR')}</strong>곳
+          </small>
+        </div>
+      )}
+      {picker && <CountryPicker s={s} m={m} close={() => setPicker(false)} />}
       {!!options.length && (
         <SearchSelect aria-label="지역 구분 기준" value={key} onValueChange={change}>
           <option value={current}>행정구역 · 주·도</option>
@@ -73,11 +109,23 @@ export function DivisionScope({ s, m }: Props) {
           {names.get(selected)} 주·도 편집
         </button>
       )}
-      {current && (
+      {!current && picked.length > 1 && (
+        <button className="ms-field" onClick={() => s.worldLayer(picked, true)}>
+          <MapPinned />
+          선택한 {picked.length}개국 주·도 표시
+        </button>
+      )}
+      {!!current && !multi && (
         <small>
           {names.get(current)} · {divisionRows(key).length}개 {m.divisions?.scheme ? '권역' : '행정구역'}
           {current === '840' ? ' · 알래스카·하와이는 검색 후 확대' : ''}
         </small>
+      )}
+      {current && !multi && !m.divisions?.scheme && (
+        <button className="ms-field" onClick={() => setPicker(true)}>
+          <ListFilter />
+          다른 나라 주·도 함께 표시
+        </button>
       )}
       {pending !== undefined && (
         <div role="alert" className="ms-note">
@@ -86,7 +134,7 @@ export function DivisionScope({ s, m }: Props) {
           </p>
           <div className="ms-row">
             <button onClick={() => offer(undefined)}>취소</button>
-            <button className="ms-primary" onClick={() => s.divisions(pending)}>
+            <button className="ms-primary" onClick={() => apply(pending)}>
               표시 지우고 전환
             </button>
           </div>
@@ -142,7 +190,8 @@ export function DivisionStyle({ s, m }: Props) {
           </Toggle>
         </div>
       )}
-      {['840', '124'].includes(d.country) && (
+      {(['840', '124'].includes(d.country) ||
+        (d.country === 'world' && (!d.countries || d.countries.some((id) => id === '840' || id === '124')))) && (
         <button
           className="ms-field"
           onClick={() => {
@@ -154,9 +203,11 @@ export function DivisionStyle({ s, m }: Props) {
           오대호 표시
         </button>
       )}
-      <Toggle checked={!!d.isolate} change={(isolate) => patch({ isolate })}>
-        주변 국가 숨기기
-      </Toggle>
+      {(d.country !== 'world' || d.countries) && (
+        <Toggle checked={!!d.isolate} change={(isolate) => patch({ isolate })}>
+          주변 국가 숨기기
+        </Toggle>
+      )}
       {kind === 'contrast' && <small>같은 음영·무늬를 가진 이웃 지역은 경계 없이 이어집니다.</small>}
       {d.scheme === 'language' ? (
         <small title={belgiumCredit}>

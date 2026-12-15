@@ -3,7 +3,16 @@ export {roundDistance} from "./map-scale.js";
 import {koreaMetres} from "./korea-tm.js";
 import {pinLocation} from "./pin-coordinates.js";
 import {bareLeader} from "./map-leader.js";
-import {divisionKey, newDivisions, divisionBounds, worldRows, updateWorldRows} from "./division-index.js";
+import {
+  divisionKey,
+  newDivisions,
+  divisionBounds,
+  worldRows,
+  updateWorldRows,
+  worldDivisions,
+  divisionGroup,
+  divisionCountries,
+} from "./division-index.js";
 import {geoBounds} from "d3-geo";
 import {coordinateGrid, fitCoordinates, panCoordinateGrid, gridCamera} from "./coordinate-grid.js";
 import {locationAt, radial, clipRadius, ovalProjection} from "./world-projection.js";
@@ -219,7 +228,39 @@ export function fitWorld(m: WorldMapMark, name: string): WorldMapMark {
   return {...probe, scale, equator: m.height / 2 - mid * scale};
 }
 export const greatLakes = ["슈피리어호", "미시간호", "휴런호", "이리호", "온타리오호", "세인트클레어호"];
+/** Enter the multi-country layer without moving the camera. A single country's
+ * existing rows and its neighbours can then be edited on the same sheet. */
+export function withWorldDivisions(m: WorldMapMark, codes?: string[]): WorldMapMark {
+  const key = divisionGroup(codes);
+  const d = m.divisions;
+  const prior = d && !d.scheme ? d : undefined;
+  const base = newDivisions(key);
+  const divisions = {...prior, country: "world", countries: base.countries};
+  if (d?.country !== "world") {
+    divisions.isolate = false;
+    divisions.strokeWidth = Math.max(0.12, Math.round((m.width / 2400) * 1000) / 1000);
+  }
+  const all = key === "world";
+  return {
+    ...m,
+    divisions,
+    include: all ? undefined : m.include,
+    fillOnly: true,
+    borders: m.borders ?? true,
+    borderStyle: m.borderStyle ?? {dash: [], strokeWidth: m.strokeWidth ?? 0.65},
+  };
+}
 export function focusDivisions(m: WorldMapMark, country: string) {
+  if (worldDivisions(country)) {
+    const map =
+      m.divisions && divisionKey(m.divisions) === country ? m : withWorldDivisions(m, newDivisions(country).countries);
+    if (country === "world" || (map.divisions?.countries?.length ?? 0) > divisionCountries.length / 2)
+      return fitWorld(
+        {...map, offsetX: undefined},
+        m.centralMeridian > 80 ? "세계 · 태평양 중심" : "세계 · 대서양 중심",
+      );
+    return fitBounds(map, divisionBounds(country)!);
+  }
   const divisions = m.divisions && divisionKey(m.divisions) === country ? m.divisions : newDivisions(country);
   return fitBounds({...m, divisions}, divisionBounds(country)!);
 }

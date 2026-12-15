@@ -32,7 +32,7 @@ test("encoded administration and lakeshore polygons retain winding, fit and stab
   const ids = new Set<string>();
   let shores = 0;
   assert.deepEqual(new Set([...divisionCountries, ...regionSets].map(divisionZones)), new Set(atlasZones));
-  assert.equal(divisionCountries.length, 209);
+  assert.equal(divisionCountries.length, 210);
   for (const country of divisionCountries) {
     assert.ok(countries.some((p) => p.id === country));
     const rows = divisionRows(country);
@@ -56,10 +56,11 @@ test("encoded administration and lakeshore polygons retain winding, fit and stab
     for (const p of paths)
       assert.ok(Number.isFinite(p.x + p.y) && p.d.startsWith("M") && !/NaN|Infinity/.test(p.d), p.id);
   }
-  assert.equal(ids.size, 4498);
+  assert.equal(ids.size, 4515);
   assert.equal(shores, 69);
   assert.throws(() => divisionRows("__proto__"), /주·도/);
-  assert.throws(() => divisionData("410"), /주·도/);
+  assert.equal(divisionRows("410").length, 17);
+  assert.throws(() => divisionData("999"), /주·도/);
 });
 test("themed divisions preserve the parent country and the four language areas remain selectable", async () => {
   const counts = new Map([

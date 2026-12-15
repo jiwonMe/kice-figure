@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import type { MapObject } from '../../../src/maps/map-places'
 import { regionFill } from '../../../src/maps/map-regions'
 import { rowsOf } from '../../../src/maps/map-edit'
+import { displayedDivisions, divisionParent, divisionRows } from '../../../src/maps/division-index'
 import type { MapItem } from '../../../src/maps/map-labels'
 import {
   collectCategories,
@@ -39,12 +40,20 @@ export function useMapPaint({ m, items, change, select, selectDistricts, notify,
   const [action, mode] = useState<PaintAction>('brush')
   const [shape, draw] = useState<PaintShape>('free')
   const [menu, context] = useState<RegionHit>()
+  const [national, byCountry] = useState(false)
+  const whole = national && m.type === 'worldMap' && m.divisions?.country === 'world'
   const [emptyOnly, protect] = useState(false)
   const [page, panel] = useState<'palette' | 'legend'>('palette')
   const [stay, remember] = useState<CategoryLegend>()
   const colorFocus = useRef<HTMLInputElement>(null)
   const set = useMemo(() => m.categories ?? defaultCategories(m), [m])
-  const rows = useMemo(() => new Map(rowsOf(m).map((row) => [row.id, row])), [m])
+  const rows = useMemo(
+    () =>
+      new Map(
+        (m.type === 'worldMap' && m.divisions ? displayedDivisions(m) : rowsOf(m)).map((row) => [row.id, row]),
+      ),
+    [m],
+  )
   const districts = useMemo(
     () => new Map((m.type === 'koreaMap' ? m.districtView?.regions : undefined)?.map((r) => [r.id, r])),
     [m],
@@ -70,10 +79,15 @@ export function useMapPaint({ m, items, change, select, selectDistricts, notify,
     const row = rowFor(hit)
     return !!row && !!(row.category || row.fill || row.pattern || row.value != null)
   }
-  function assign(hits: RegionHit[], erase = false, target = active.id) {
+  function expand(hits: RegionHit[]): RegionHit[] {
+    if (!whole) return hits
+    const codes = new Set(hits.map((q) => divisionParent(q.id)))
+    return [...codes].flatMap((code) => (code ? divisionRows(code).map(([id]) => ({ id })) : []))
+  }
+  function assign(hits: RegionHit[], erase = false, target = active.id, byArea = false) {
     const regular: string[] = [],
       local: string[] = []
-    for (const hit of hits) {
+    for (const hit of byArea ? expand(hits) : hits) {
       if (!erase && protectedArea(hit)) continue
       if (hit.district) local.push(hit.id)
       else regular.push(hit.id)
@@ -232,6 +246,9 @@ export function useMapPaint({ m, items, change, select, selectDistricts, notify,
     protectedArea,
     pick,
     assign,
+    whole,
+    byCountry,
+    expand,
     sample,
     add,
     update,

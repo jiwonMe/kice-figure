@@ -1,5 +1,5 @@
+import { RegionLayer } from '../RegionLayer'
 import {
-  memo,
   useEffect,
   useEffectEvent,
   useId,
@@ -91,37 +91,6 @@ function shapeHits(layers: Plane[], g: Stroke, end = false) {
   return hits
 }
 
-const Target = memo(function Target({
-  d,
-  id,
-  district,
-  selected,
-  locked,
-  hit,
-}: {
-  d: string
-  id: string
-  district?: boolean
-  locked: boolean
-  selected: boolean
-  hit: boolean
-}) {
-  return (
-    <path
-      className="ms-zone"
-      data-ms={district ? 'district' : 'region'}
-      data-key={id}
-      data-region-id={district ? undefined : id}
-      data-paint-id={id}
-      data-protected={locked || undefined}
-      data-active={selected || undefined}
-      data-stroke={hit || undefined}
-      d={d}
-      vectorEffect="non-scaling-stroke"
-    />
-  )
-})
-
 function Outline({ g, u }: { g: Stroke; u: number }) {
   const a = g.points[0],
     b = g.cursor
@@ -161,8 +130,19 @@ export function PaintSurface({ s, u }: { s: Studio; u: number }) {
   const layers = useMemo(() => planes(s.m, s.paths), [s.m, s.paths])
   const gesture = useRef<Stroke | undefined>(undefined)
   const [, refresh] = useState(0)
-  const selected = new Set(s.ids)
+  const protectedIds = useMemo(() => {
+    if (!p.emptyOnly) return
+    const standard = new Set<string>(),
+      local = new Set<string>()
+    for (const layer of layers)
+      for (const { id } of layer.paths)
+        if (p.protectedArea({ id, district: layer.district })) (layer.district ? local : standard).add(id)
+    return { standard, local }
+  }, [p.emptyOnly, layers])
   const g = gesture.current
+  const painted = new Set<string>(),
+    local = new Set<string>()
+  if (g) for (const hit of p.expand([...g.hits.values()])) (hit.district ? local : painted).add(hit.id)
   const erase = g?.erase ?? p.action === 'erase'
   function clear() {
     const el = root.current,
@@ -181,7 +161,7 @@ export function PaintSurface({ s, u }: { s: Studio; u: number }) {
     }
     const hits = shapeHits(layers, q, true)
     clear()
-    if (hits.size) p.assign([...hits.values()], q.erase, q.group)
+    if (hits.size) p.assign([...hits.values()], q.erase, q.group, true)
     else if (q.kind !== 'free') s.notify('선택 범위 안에 지역 중심점이 없습니다.')
   }
   const key = useEffectEvent((e: KeyboardEvent) => {
@@ -215,7 +195,7 @@ export function PaintSurface({ s, u }: { s: Studio; u: number }) {
   }, [s.cancelDrag])
   useEffect(() => {
     if (gesture.current) clear()
-  }, [p.shape, p.action, p.active.id, s.m])
+  }, [p.shape, p.action, p.active.id, p.whole, s.m])
   function collect(q: Stroke, a: MapPoint, el: SVGGElement) {
     const n = Math.max(1, Math.min(160, Math.ceil(Math.hypot(a.x - q.last.x, a.y - q.last.y) / 3)))
     const count = q.hits.size
@@ -322,17 +302,15 @@ export function PaintSurface({ s, u }: { s: Studio; u: number }) {
             </defs>
             <g clipPath={'url(#' + id + ')'}>
               <rect width={width} height={height} rx={radius} fill="transparent" />
-              {paths.map((a) => (
-                <Target
-                  key={a.id}
-                  id={a.id}
-                  d={a.d}
-                  district={district}
-                  hit={!!g?.hits.has(uid(a.id, district))}
-                  locked={p.protectedArea({ id: a.id, district })}
-                  selected={district ? s.districts.includes(a.id) : selected.has(a.id)}
-                />
-              ))}
+              <RegionLayer
+                paths={paths}
+                district={district}
+                painting
+                selected={district ? s.districts : s.ids}
+                strokes={district ? local : painted}
+                locked={district ? protectedIds?.local : protectedIds?.standard}
+                hover={s.hover}
+              />
             </g>
           </g>
         )

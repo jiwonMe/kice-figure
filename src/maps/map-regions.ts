@@ -66,8 +66,10 @@ export function validateRegions(
       throw new TypeError("legend.labels must match classes.colors");
   }
   const result = new Map<string, MapRegion>();
+  const index = rows.length > 8 ? new Set(ids) : undefined;
   for (const row of rows) {
-    if (!ids.includes(row.id)) throw new TypeError(`Unknown map region or country ID: ${row.id}`);
+    if (!(index?.has(row.id) ?? ids.includes(row.id)))
+      throw new TypeError(`Unknown map region or country ID: ${row.id}`);
     if (result.has(row.id)) throw new TypeError(`Duplicate region ID: ${row.id}`);
     regionFill(row, classes);
     result.set(row.id, resolveCategory(row, categories));

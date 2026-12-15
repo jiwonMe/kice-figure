@@ -60,9 +60,9 @@ function regionCode(q) {
 for (const {properties: p} of countries) {
   const id = p.ISO_N3_EH,
     zone = p.CONTINENT.includes("open ocean") ? "islands" : p.CONTINENT.toLowerCase().replaceAll(" ", "-");
-  // Korea already has a more detailed, selectable SGIS map. IOA shares
-  // Australia's numeric code. Never merge unrelated features on that basis.
-  if (!known.has(id) || ["KOR", "IOA"].includes(p.ADM0_A3)) continue;
+  // Keep Korea alongside its neighbours for transnational maps. Standalone
+  // koreaMap continues to use SGIS. IOA shares Australia's numeric code.
+  if (!known.has(id) || p.ADM0_A3 === "IOA") continue;
   const rows = regions.filter(
     ({properties: g}) => g.adm0_a3 === p.ADM0_A3 && regionCode(g) && (g.name_ko || g.name_en || g.name),
   );

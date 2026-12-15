@@ -6,7 +6,7 @@ import {mapPath} from "./map-path.js";
 import {decodeLine} from "./atlas-code.js";
 import {mapProjection} from "./world-projection.js";
 import {divisionData} from "./division-store.js";
-import {divisionKey, divisionRows} from "./division-index.js";
+import {divisionKey, divisionRows, divisionKeys, worldDivisions, divisionParent} from "./division-index.js";
 import {regionLabel, regionFill, validateRegions} from "./map-regions.js";
 import {MapPatterns} from "./map-patterns.js";
 import type {MapCards} from "./map-cards.js";
@@ -42,38 +42,45 @@ function unpack(country: string) {
     cuts.map(([i, lakes, arcs]) => [i, {lakes, land: feature(topology, {type: "MultiPolygon", arcs, id: rows[i][0]})}]),
   );
   const borders = mesh(topology, units, (a, b) => a !== b);
-  const land = merge(topology, units.geometries as MultiPolygon[]);
-  return {topology, features, units, borders, land, shores};
+  return {topology, features, units, borders, shores};
 }
 const atlas = new Map<string, ReturnType<typeof unpack>>();
 function source(country: string) {
   let value = atlas.get(country);
   if (!value) {
     value = unpack(country);
-    if (atlas.size >= 8) atlas.delete(atlas.keys().next().value!);
     atlas.set(country, value);
   }
   return value;
 }
-function project(m: WorldMapMark, country: string) {
-  const {features, borders, land, shores} = source(country);
+function project(m: WorldMapMark, key: string) {
+  const countries = divisionKeys(key);
+  const edges: string[] = [];
+  let land = "";
   const projection = mapProjection(m);
   const path = mapPath(projection, m.detail, m.islandMinArea);
   const measure = geoPath(projection);
   const units: CountryPath[] = [];
   const fills = new Map<string, string>();
-  for (const [i, raw] of features.entries()) {
-    const shore = m.lakes && shores.get(i);
-    // Keep the entire fill below the water layer to avoid a thin seam.
-    // Target the real peninsulas only if their separating lakes are visible.
-    const f = shore && (!m.lakes?.names || shore.lakes.every((n) => m.lakes!.names!.includes(n))) ? shore.land : raw;
-    if (f !== raw) fills.set(String(raw.id), path(raw) ?? "");
-    const d = path(f);
-    if (!d) continue;
-    const [x, y] = measure.centroid(f);
-    if (Number.isFinite(x + y)) units.push({id: String(f.id), x, y, d});
+  for (const country of countries) {
+    const {features, borders, shores, topology, units: parts} = source(country);
+    // Multi-country sheets get their unified coastline and international
+    // borders from world-atlas. Only a standalone atlas needs this outline.
+    if (!worldDivisions(key)) land = path(merge(topology, parts.geometries as MultiPolygon[])) ?? "";
+    edges.push(path(borders) ?? "");
+    for (const [i, raw] of features.entries()) {
+      const shore = m.lakes && shores.get(i);
+      // Keep the entire fill below the water layer to avoid a thin seam.
+      // Target the real peninsulas only if their separating lakes are visible.
+      const f = shore && (!m.lakes?.names || shore.lakes.every((n) => m.lakes!.names!.includes(n))) ? shore.land : raw;
+      if (f !== raw) fills.set(String(raw.id), path(raw) ?? "");
+      const d = path(f);
+      if (!d) continue;
+      const [x, y] = measure.centroid(f);
+      if (Number.isFinite(x + y)) units.push({id: String(f.id), x, y, d});
+    }
   }
-  return {units, fills, land: path(land) ?? "", edges: path(borders) ?? "", path};
+  return {units, fills, land, edges: edges.join(""), path};
 }
 const cache = new Map<string, ReturnType<typeof project>>();
 export function divisionView(m: WorldMapMark, key: string) {
@@ -88,7 +95,7 @@ export function divisionView(m: WorldMapMark, key: string) {
   return value;
 }
 export function divisionPaths(m: WorldMapMark, key: string, ids?: string[]) {
-  if (!divisionData(divisionKey(m.divisions!))) return [];
+  if (!divisionKeys(divisionKey(m.divisions!)).every(divisionData)) return [];
   const {units} = divisionView(m, key);
   return ids ? units.filter((r) => ids.includes(r.id)) : units;
 }
@@ -99,7 +106,7 @@ export function divisionLayer(m: WorldMapMark, key: string, cards: MapCards, lab
   const {stroke = m.stroke ?? "#1a1a1a", strokeWidth = 0.55, boundaries = "all"} = opts;
   const rows = validateRegions(
     opts.regions ?? [],
-    divisionRows(country).map((q) => q[0]),
+    divisionRows(opts.country === "world" ? "world" : country).map((q) => q[0]),
     m.classes,
     m.categories,
   );
@@ -127,7 +134,7 @@ export function divisionLayer(m: WorldMapMark, key: string, cards: MapCards, lab
         },
       });
   }
-  if (opts.isolate) paint(land, base, ink, 0);
+  if (opts.isolate && land) paint(land, base, ink, 0);
   for (const {id, x, y, d} of units) {
     const row = rows.get(id);
     if (!row) continue;
@@ -146,9 +153,15 @@ export function divisionLayer(m: WorldMapMark, key: string, cards: MapCards, lab
   marks.push(...patterns.marks(), ...underlays);
   let inside = edges;
   if (boundaries === "contrast") {
-    const {topology, units} = source(country);
-    const lines = mesh(topology, units, (a, b) => a !== b && styles.get(String(a.id)) !== styles.get(String(b.id)));
-    inside = path(lines) ?? "";
+    const affected = new Set([...styles.keys()].map(divisionParent));
+    inside = divisionKeys(country)
+      .map((code) => {
+        if (worldDivisions(country) && !affected.has(code)) return "";
+        const {topology, units} = source(code);
+        const lines = mesh(topology, units, (a, b) => a !== b && styles.get(String(a.id)) !== styles.get(String(b.id)));
+        return path(lines) ?? "";
+      })
+      .join("");
   }
   if (boundaries !== "none" && strokeWidth) paint(inside, "transparent", stroke, strokeWidth, opts.dash);
   if (opts.isolate) paint(land, "transparent", ink, m.strokeWidth ?? 0.65);
