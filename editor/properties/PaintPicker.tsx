@@ -233,6 +233,7 @@ type ButtonProps = {
   style?: CSSProperties
   alpha?: boolean
   triggerRef?: Ref<HTMLButtonElement>
+  returnFocus?: () => void
 }
 export function PaintButton({
   label,
@@ -242,6 +243,7 @@ export function PaintButton({
   children,
   alpha = false,
   triggerRef,
+  returnFocus,
   ...trigger
 }: ButtonProps) {
   const [open, show] = useState(false)
@@ -261,6 +263,12 @@ export function PaintButton({
           hideWhenDetached
           className="paint-picker"
           aria-label={label}
+          onCloseAutoFocus={(e) => {
+            if (returnFocus && (document.activeElement === document.body || document.activeElement?.closest('.paint-picker'))) {
+              e.preventDefault()
+              returnFocus()
+            }
+          }}
           onOpenAutoFocus={(e) => {
             e.preventDefault()
             ;(e.target as HTMLElement).querySelector('input')?.focus({ preventScroll: true })

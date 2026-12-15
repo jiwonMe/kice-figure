@@ -176,15 +176,17 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
         </g>
       </g>
     }
-    case 'tableEdge':
+    case 'tableEdge': {
+      const d=(shape.runs??[[0,shape.span]]).map(([a,b])=>'M0 '+a*z+'V'+b*z).join('')
       return <g transform={shape.column?undefined:'rotate(-90)'}>
-        <line y2={shape.span*z} className="part-hit" style={{strokeWidth:9}}/>
-        <line y2={shape.span*z} className="part-line traced-path"/>
-        <g transform="translate(0 -12)">
+        {d&&<path d={d} className="part-hit" style={{strokeWidth:8}}/>}
+        {d&&<path d={d} className="part-line traced-path"/>}
+        <g transform={'translate(0 '+(-14-(shape.lift??0)*z)+')'}>
           <TrackGrip/>
           <path className="part-detail part-line" d="M-9,-3L-12,0L-9,3M9,-3L12,0L9,3"/>
         </g>
       </g>
+    }
     case 'frameCorner':
       return <g transform={'scale('+(shape.left?-1:1)+' '+(shape.top?-1:1)+')'}>
         <circle r={12} className="handle-target"/>

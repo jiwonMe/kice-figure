@@ -376,7 +376,7 @@ export type GizmoShape =
   | {kind:'valueEdge';share?:number;other?:number;vertical:boolean;span:number;value:number;baseline:number}
   | {kind:'strokeControl';mode:'bend'|'radius'|'lead'|'coils'|'head';angle:number;value:number;span:number;lift?:number}
   | {kind:'dimensionSlide';angle:number;span:number;value:number}
-  | {kind:'tableEdge';column:boolean;span:number;value:number}
+  | {kind:'tableEdge';column:boolean;span:number;value:number;runs?:[number,number][];lift?:number}
   | {kind:'frameCorner';left:boolean;top:boolean;w:number;h:number}
   | {kind:'legendSort';size:number;horizontal:boolean;rank:number}
   | {kind:'loopBody';x:number;y:number;d:string;ghost:boolean;peer?:{x:number;y:number}}

@@ -10,6 +10,7 @@ type Base = {
   integer?: boolean
   disabled?: boolean
   placeholder?: string
+  mixed?: boolean
   hint?: string
 }
 type Props = Base &
@@ -31,6 +32,7 @@ export function NumberInput({
   disabled,
   optional,
   placeholder,
+  mixed = false,
   hint,
 }: Props) {
   const [draft, edit] = useState<string>()
@@ -38,7 +40,7 @@ export function NumberInput({
   const revert = useRef(false)
   const text = draft ?? String(value)
   const n = numericExpression(text)
-  const empty = !text.trim() && optional
+  const empty = (!text.trim() && optional) || (mixed && draft === undefined)
   const invalid =
     !empty &&
     (n === undefined ||
@@ -46,7 +48,7 @@ export function NumberInput({
       (min !== undefined && n < min) ||
       (max !== undefined && n > max))
   function send(v: number) {
-    if (String(v) === String(value)) return
+    if (!mixed && String(v) === String(value)) return
     if (commit) commit(v)
     else preview(String(v))
   }
@@ -64,18 +66,20 @@ export function NumberInput({
       aria-label={name}
       aria-valuemin={min}
       aria-valuemax={max}
-      aria-valuenow={n}
-      aria-valuetext={empty ? placeholder : undefined}
+      aria-valuenow={empty ? undefined : n}
+      aria-valuetext={empty ? (mixed ? '혼합' : placeholder) : undefined}
       aria-invalid={invalid || undefined}
       inputMode={integer ? 'numeric' : 'decimal'}
       data-ui-hint={name}
-      aria-description={hint ?? (integer ? '정수 또는 계산식 · Shift 10배' : '수치 또는 계산식 · Shift 10배 · Alt 미세 조정')}
+      aria-description={
+        hint ?? (integer ? '정수 또는 계산식 · Shift 10배' : '수치 또는 계산식 · Shift 10배 · Alt 미세 조정')
+      }
       autoComplete="off"
       spellCheck={false}
       maxLength={128}
-      value={text}
+      value={mixed && draft === undefined ? '' : text}
       disabled={disabled}
-      placeholder={placeholder}
+      placeholder={mixed ? '혼합' : placeholder}
       onFocus={(e) => {
         start.current = String(value)
         revert.current = false

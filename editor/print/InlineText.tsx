@@ -290,12 +290,14 @@ export function InlineText({
   update,
   close,
   advance,
+  tableKeys,
 }: {
   hit: TextHit
   doc: Document
   update: Update
   close: () => void
   advance?: (reverse: boolean, applying: boolean) => void
+  tableKeys?: { host?: HTMLElement | null; block: (extend: boolean) => void; fill?: (text: string) => void }
 }) {
   function initialText(){
     const { id, path } = hit.binding
@@ -310,7 +312,7 @@ export function InlineText({
   const [value, change] = useState(hit.seed ?? originalText)
   const [error, warn] = useState('')
   const [symbols, toggle] = useState(false)
-  const host = hit.source.closest<HTMLElement>('.stage')!
+  const host = tableKeys?.host ?? hit.source.closest<HTMLElement>('.stage')!
   const { id, path } = hit.binding
   const owner = at(doc, path.slice(0, -1))
   const math =
@@ -354,15 +356,20 @@ export function InlineText({
     done = useRef(false)
   const measure = useRef<HTMLSpanElement>(null)
   useLayoutEffect(() => {
-    const restore = layout.fragments.map((q) => q.style.visibility)
-    for (const q of layout.fragments) q.style.visibility = 'hidden'
+    // Rapid Tab input can replace the SVG while the next field is active.
+    // Hide its new glyphs without moving the caret or disturbing composition.
+    const fragments = hit.cell
+      ? Array.from(hit.source.querySelectorAll<SVGGraphicsElement>('[data-label-index="' + hit.key + '"]'))
+      : layout.fragments
+    const restore = fragments.map((q) => q.style.visibility)
+    for (const q of fragments) q.style.visibility = 'hidden'
+    return () => fragments.forEach((q, i) => (q.style.visibility = restore[i]))
+  }, [layout, hit.source, hit.key])
+  useLayoutEffect(() => {
     const input = field.current!
     input.focus({ preventScroll: true })
     if (hit.seed !== undefined) input.setSelectionRange(hit.seed.length, hit.seed.length)
     else input.select()
-    return () => {
-      layout.fragments.forEach((q, i) => (q.style.visibility = restore[i]))
-    }
   }, [layout])
   useLayoutEffect(() => {
     const input = field.current!,
@@ -439,6 +446,18 @@ export function InlineText({
   function keyboard(e: KeyboardEvent<HTMLTextAreaElement>) {
     e.stopPropagation()
     if (composing.current || e.nativeEvent.isComposing || e.keyCode === 229) return
+    if (tableKeys && e.key === 'F5' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault()
+      finish(true)
+      if (done.current) tableKeys.block(e.shiftKey)
+      return
+    }
+    if (tableKeys?.fill && (e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault()
+      tableKeys.fill(value)
+      finish(false)
+      return
+    }
     if ((e.metaKey || e.ctrlKey) && !e.altKey && e.code === 'KeyA') {
       e.preventDefault()
       e.currentTarget.select()
@@ -572,7 +591,7 @@ export function InlineText({
             Enter 완료
             <span />
             {advance
-              ? 'Tab 다음 라벨 · Shift Tab 이전'
+              ? tableKeys ? (tableKeys.fill ? 'Ctrl Enter 선택 범위에 입력 · Tab 다음 셀' : 'Tab 다음 셀 · Shift Tab 이전 · F5 셀 블록') : 'Tab 다음 라벨 · Shift Tab 이전'
               : q.vertical
                 ? '띄어쓰기로 단어 구분'
                 : math && value.includes('\\frac{')

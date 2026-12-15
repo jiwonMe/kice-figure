@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent, type MouseEvent } from 'react'
 import { Maximize2, Plus, Trash2, Table2 } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog'
 import {
@@ -13,7 +13,22 @@ import type { Update } from '../model'
 import { useSheetWindow } from './useSheetWindow'
 import './sheet.css'
 
-type Props = { sheet: Sheet; update: Update; title: string }
+export type GridLink = {
+  anchor?: Point
+  focus?: Point
+  selected: ReadonlySet<string>
+  tracks: { col: ReadonlySet<number>; row: ReadonlySet<number> }
+  label: string
+  pick: (p: Point, modifiers?: { shiftKey?: boolean; ctrlKey?: boolean; metaKey?: boolean }) => void
+  line: (axis: 'row' | 'col', index: number, event: MouseEvent) => void
+  context: (e: MouseEvent, p: Point) => void
+  paste: (text: string) => void
+  copy: (e: ClipboardEvent, cut?: boolean) => void
+  clear: () => void
+  all: () => void
+  command: (e: KeyboardEvent) => void
+}
+type Props = { sheet: Sheet; update: Update; title: string; link?: GridLink }
 export function Spreadsheet(props: Props) {
   const [large, expand] = useState(false)
   const { title, sheet } = props
@@ -54,11 +69,18 @@ export function Grid({
   maxCells = Infinity,
   windowed = false,
   jump,
+  link,
 }: Props & { minColumns?: number; maxCells?: number; windowed?: boolean; jump?: Point }) {
   const { rows, headers } = sheet
   const root = useRef<HTMLDivElement>(null)
-  const [anchor, start] = useState(origin),
-    [focus, end] = useState(origin)
+  const [localAnchor, start] = useState(origin),
+    [localFocus, move] = useState(origin)
+  const anchor = link?.anchor ?? localAnchor,
+    focus = link?.focus ?? localFocus
+  function end(p: Point) {
+    move(p)
+    link?.pick(p, { shiftKey: true })
+  }
   const viewport = useSheetWindow(rows.length, headers.length, anchor, jump, windowed)
   const [error, report] = useState('')
   const drag = useRef(false),
@@ -73,11 +95,28 @@ export function Grid({
     b = clamp(focus)
   const lo = { row: Math.min(a.row, b.row), col: Math.min(a.col, b.col) },
     hi = { row: Math.max(a.row, b.row), col: Math.max(a.col, b.col) }
-  const range = lo.row !== hi.row || lo.col !== hi.col
-  const selected = (p: Point) => p.row >= lo.row && p.row <= hi.row && p.col >= lo.col && p.col <= hi.col
+  const range = link ? link.selected.size > 1 : lo.row !== hi.row || lo.col !== hi.col
+  useLayoutEffect(() => {
+    if (!link?.focus) return
+    const host = viewport.scroll.current
+    const q = host?.querySelector<HTMLInputElement>('[data-cell="' + address(focus.row, focus.col) + '"]')
+    if (!host || !q) return
+    const rect = host.getBoundingClientRect(),
+      cell = q.getBoundingClientRect()
+    // Keep only this sheet in view. scrollIntoView would also move the rail.
+    if (cell.top < rect.top + 30) host.scrollTop += cell.top - rect.top - 30
+    else if (cell.bottom > rect.bottom - 2) host.scrollTop += cell.bottom - rect.bottom + 2
+    if (cell.left < rect.left + 30) host.scrollLeft += cell.left - rect.left - 30
+    else if (cell.right > rect.right - 2) host.scrollLeft += cell.right - rect.right + 2
+  }, [focus.row, focus.col, !!link?.focus])
+  const selected = (p: Point) =>
+    link
+      ? link.selected.has(address(p.row, p.col))
+      : p.row >= lo.row && p.row <= hi.row && p.col >= lo.col && p.col <= hi.col
   function select(p: Point) {
     start(p)
-    end(p)
+    move(p)
+    link?.pick(p)
     editing.current = false
   }
   function go(p: Point, extend = false) {
@@ -140,9 +179,16 @@ export function Grid({
     }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'a' && !editing.current) {
       e.preventDefault()
-      start(origin)
-      end({ row: rows.length - 1, col: headers.length - 1 })
+      if (link) link.all()
+      else {
+        start(origin)
+        end({ row: rows.length - 1, col: headers.length - 1 })
+      }
       return
+    }
+    if (link && !editing.current && !draft) {
+      link.command(e)
+      if (e.defaultPrevented) return
     }
     if (e.key === 'Escape') {
       e.preventDefault()
@@ -160,6 +206,10 @@ export function Grid({
     }
     if (e.key === 'Delete' && !editing.current) {
       e.preventDefault()
+      if (link) {
+        link.clear()
+        return
+      }
       write(
         lo,
         Array.from({ length: hi.row - lo.row + 1 }, () => Array(hi.col - lo.col + 1).fill('')),
@@ -190,13 +240,20 @@ export function Grid({
       input.select()
     }
   }
-  const active = address(lo.row, lo.col) + (range ? ':' + address(hi.row, hi.col) : '')
+  const active = link ? link.label || '—' : address(lo.row, lo.col) + (range ? ':' + address(hi.row, hi.col) : '')
   return (
     <div
       className="sheet"
       ref={root}
+      onCut={(e) => {
+        if (link && (!editing.current || range)) link.copy(e, true)
+      }}
       onCopy={(e) => {
         if (!rows.length || (editing.current && !range)) return
+        if (link) {
+          link.copy(e)
+          return
+        }
         const text = rows
           .slice(lo.row, hi.row + 1)
           .map((row) =>
@@ -215,6 +272,10 @@ export function Grid({
         e.preventDefault()
         edit(null)
         editing.current = false
+        if (link) {
+          link.paste(text)
+          return
+        }
         const matrix = parseClipboard(text)
         write(
           lo,
@@ -242,13 +303,35 @@ export function Grid({
           )}
           <thead>
             <tr>
-              <th aria-label="행 번호">#</th>
+              <th aria-label="행 번호">
+                {link ? (
+                  <button type="button" aria-label="표 전체 선택" onClick={link.all}>
+                    #
+                  </button>
+                ) : (
+                  '#'
+                )}
+              </th>
               {viewport.across.map(({ start: i, skip }) =>
                 skip ? (
                   <th key={'gap' + i} className="sheet-spacer" aria-hidden />
                 ) : (
-                  <th key={i} data-ui-hint={headers[i]} className={i >= lo.col && i <= hi.col ? 'in-range' : ''}>
-                    {headers[i]}
+                  <th
+                    key={i}
+                    data-ui-hint={headers[i]}
+                    className={(link ? link.tracks.col.has(i) : i >= lo.col && i <= hi.col) ? 'in-range' : ''}
+                  >
+                    {link ? (
+                      <button
+                        type="button"
+                        aria-label={'시트 ' + headers[i] + '열 선택'}
+                        onClick={(e) => link.line('col', i, e)}
+                      >
+                        {headers[i]}
+                      </button>
+                    ) : (
+                      headers[i]
+                    )}
                   </th>
                 ),
               )}
@@ -271,7 +354,23 @@ export function Grid({
                 </tr>
               ) : (
                 <tr key={row} aria-rowindex={viewport.live ? row + 2 : undefined}>
-                  <th className={row >= lo.row && row <= hi.row ? 'in-range' : ''}>{row + 1}</th>
+                  <th
+                    className={
+                      (link ? link.tracks.row.has(row) : row >= lo.row && row <= hi.row) ? 'in-range' : ''
+                    }
+                  >
+                    {link ? (
+                      <button
+                        type="button"
+                        aria-label={'시트 ' + (row + 1) + '행 선택'}
+                        onClick={(e) => link.line('row', row, e)}
+                      >
+                        {row + 1}
+                      </button>
+                    ) : (
+                      row + 1
+                    )}
+                  </th>
                   {viewport.across.map(({ start: col, skip }) => {
                     if (skip) return <td aria-hidden key={'gap' + col} className="sheet-spacer" />
                     const cell = rows[row][col]
@@ -286,6 +385,21 @@ export function Grid({
                         rowSpan={cell.rowSpan}
                         colSpan={cell.colSpan}
                         aria-selected={selected(p)}
+                        onContextMenu={
+                          link
+                            ? (e) => {
+                                // On macOS Control-click also opens a native menu and
+                                // moves input focus, undoing the multi-selection.
+                                if (e.ctrlKey && e.button === 0) {
+                                  e.preventDefault()
+                                  return
+                                }
+                                if (!editing.current && !e.currentTarget.closest('.sheet-dialog'))
+                                  link.context(e, p)
+                              }
+                            : undefined
+                        }
+                        data-active={(link?.focus && row === focus.row && col === focus.col) || undefined}
                         onMouseEnter={(e) => {
                           if (drag.current && e.buttons === 1) end(p)
                         }}
@@ -302,6 +416,12 @@ export function Grid({
                             e.target.select()
                           }}
                           onMouseDown={(e) => {
+                            if (e.button !== 0) return
+                            if (link && (e.shiftKey || e.ctrlKey || e.metaKey)) {
+                              e.preventDefault()
+                              link.pick(p, e)
+                              return
+                            }
                             if (e.shiftKey && root.current?.contains(document.activeElement)) {
                               e.preventDefault()
                               end(p)
@@ -321,7 +441,8 @@ export function Grid({
                             editing.current = true
                             if (range) {
                               start(p)
-                              end(p)
+                              move(p)
+                              link?.pick(p)
                             }
                           }}
                           onBlur={() => {
@@ -353,7 +474,8 @@ export function Grid({
         )}
         {sheet.removeRow && (
           <button
-            data-ui-hint="" aria-description="선택 행 삭제"
+            data-ui-hint=""
+            aria-description="선택 행 삭제"
             onClick={() => {
               update(sheet.removeRow!(a.row))
               select(a)
@@ -364,7 +486,8 @@ export function Grid({
         )}
         {sheet.resizeColumns && headers.length > minColumns && (
           <button
-            data-ui-hint="" aria-description="선택 열 삭제"
+            data-ui-hint=""
+            aria-description="선택 열 삭제"
             onClick={() => {
               update(sheet.resizeColumns!(a.col))
               select(a)

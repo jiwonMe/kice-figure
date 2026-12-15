@@ -1,0 +1,206 @@
+.table-side {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  padding: 10px 12px;
+  font: 500 12px/1.4 var(--font);
+  color: #e9e9ec;
+  border-bottom: 1px solid #ffffff0d;
+}
+.cell-no-focus {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sub);
+  height: 31px;
+}
+.cell-location,
+.cell-entry,
+.cell-token-row,
+.cell-dimension,
+.cell-fill,
+.cell-line-props,
+.table-confirm,
+.cell-pop-head,
+.cell-pop-foot,
+.table-switches,
+.add-tracks {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+:is(.table-side, .table-dialog, .table-popover) button {
+  font: inherit;
+  gap: 5px;
+  border-radius: 6px;
+  color: #e3e3e7;
+}
+:is(.table-side, .table-dialog, .table-popover) button:disabled {
+  opacity: 0.36;
+}
+:is(.table-side, .table-dialog, .table-popover) button:not(:disabled):hover {
+  background: #ffffff12;
+  color: white;
+}
+:is(.table-side, .table-dialog, .table-popover) button[aria-pressed='true'] {
+  color: #89cfff;
+  background: #398eff26;
+}
+.table-side .cell-address,
+.table-side .cell-entry textarea,
+.table-side .number-entry,
+.table-dialog .number-entry,
+.table-popover .number-entry {
+  min-width: 0;
+  background: #ffffff09;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  color: #eeeef1;
+  outline: none;
+  letter-spacing: 0;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  height: 28px;
+  padding: 4px 7px;
+  box-sizing: border-box;
+  user-select: text;
+}
+:is(.table-side, .table-dialog, .table-popover) :is(input, textarea):hover {
+  border-color: #ffffff23;
+}
+:is(.table-side, .table-dialog, .table-popover) :is(input, textarea):focus {
+  border-color: #0d99ff;
+  box-shadow: 0 0 0 1px #0d99ff;
+  background: #252526;
+}
+:is(.table-side, .table-dialog, .table-popover) :is(input, textarea)[aria-invalid='true'] {
+  border-color: #fa857d;
+}
+.cell-location .cell-address {
+  width: 35%;
+  text-align: center;
+  color: #a4d8ff;
+  background: #409bff17;
+}
+.cell-location button {
+  height: 28px;
+  min-width: 28px;
+}
+.cell-location .cell-state {
+  flex: 1;
+  white-space: nowrap;
+  gap: 5px;
+}
+.cell-location .cell-state:not([data-mode='cursor']) {
+  color: #91d2ff;
+  background: #398eff26;
+}
+.cell-location .cell-state svg {
+  width: 14px;
+}
+.table-side .cell-entry {
+  position: relative;
+}
+.table-side .cell-entry textarea {
+  resize: vertical;
+  min-height: 31px;
+  height: 31px;
+  max-height: 140px;
+  padding: 5px 30px 5px 8px;
+  width: 100%;
+  scrollbar-width: thin;
+  field-sizing: content;
+}
+.table-side .cell-entry button {
+  width: 23px;
+  height: 22px;
+  position: absolute;
+  right: 4px;
+  top: 4px;
+}
+.table-side .cell-entry button:not(:disabled) {
+  background: #0c8bea;
+}
+.table-side .cell-pair {
+  height: 31px;
+  background: #ffffff0b;
+}
+.cell-token-row {
+  gap: 3px;
+}
+.cell-token-row button,
+.cell-fill button {
+  flex: 1;
+  height: 26px;
+  background: #ffffff09;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+.cell-token-row button:nth-child(-n + 2) {
+  font-size: 16px;
+}
+.cell-token-row button:nth-child(4) {
+  flex: 1.5;
+}
+.cell-dimensions {
+  display: grid;
+  gap: 4px;
+}
+.cell-dimension > span {
+  width: 40px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #c4c4ca;
+}
+.cell-dimension .number-entry {
+  width: 0;
+  flex: 1;
+  text-align: right;
+  margin-right: 3px;
+}
+.cell-dimension button {
+  width: 27px;
+  height: 27px;
+}
+.cell-fill button:first-child {
+  flex: 3;
+}
+.table-side .spreadsheet {
+  margin: 0 -12px;
+  border-top: 1px solid #ffffff0d;
+  padding: 8px 12px;
+}
+.table-side .sheet-scroll {
+  max-height: clamp(140px, 23dvh, 312px);
+}
+.table-side .sheet td {
+  min-width: 55px;
+}
+.table-side .sheet input {
+  min-width: 46px;
+}
+.table-side .sheet td[data-active],
+.sheet-dialog .sheet td[data-active] {
+  outline: 1.5px solid var(--blue);
+  outline-offset: -2px;
+  background: #264764;
+}
+:is(.table-side, .sheet-dialog) .sheet th:has(button) {
+  padding: 0;
+}
+:is(.table-side, .sheet-dialog) .sheet th > button {
+  width: 100%;
+  height: 100%;
+  min-height: 26px;
+  border-radius: 0;
+}
+:is(.table-side, .sheet-dialog) .sheet th > button:hover {
+  background: #ffffff12;
+}
+.table-side .cell-token-row button {
+  height: 28px;
+}

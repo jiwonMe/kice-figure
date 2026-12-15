@@ -1,0 +1,86 @@
+import { selectionRect, type CellGrid, type GridCell } from '../../../src/charts/table-compose'
+import { address, columnName } from '../../../src/workspace/sheet'
+import type { TableAxis } from '../../../src/charts/table/sizing'
+
+export type BlockMode = 'cursor' | 'block' | 'extend' | 'all'
+export type Selection = {
+  anchor: string
+  focus: string
+  ids: string[]
+  tracks?: { axis: TableAxis; indices: number[]; start: number }
+}
+export const modes = { cursor: '셀 선택', block: '셀 블록', extend: '블록 확장', all: '표 전체' }
+export const isFraction = (c: GridCell) => typeof c.cell === 'object' && 'fraction' in c.cell
+export const paired = (c: GridCell) => typeof c.cell === 'object' && ('fraction' in c.cell || 'diagonal' in c.cell)
+
+export function selectionAddress(cells: GridCell[]) {
+  if (!cells.length) return ''
+  const { row, col, rowSpan, colSpan, full } = selectionRect(cells)
+  if (!full) return cells.length + '셀'
+  const first = address(row, col)
+  return rowSpan === 1 && colSpan === 1 ? first : first + ':' + address(row + rowSpan - 1, col + colSpan - 1)
+}
+export function trackLabel(axis: TableAxis, indices: number[]) {
+  const label = (i: number) => (axis === 'row' ? String(i + 1) : columnName(i))
+  const a = indices[0],
+    b = indices.at(-1)!
+  const part =
+    indices.length === 1
+      ? label(a)
+      : b - a === indices.length - 1
+        ? label(a) + '–' + label(b)
+        : indices.length + '개 '
+  return part + (axis === 'row' ? '행' : '열')
+}
+
+export function linesOf(grid: CellGrid, axis: TableAxis, indices: number[]) {
+  const picks = new Set<GridCell>()
+  for (const index of indices) {
+    if (axis === 'row') for (const q of grid.map[index] ?? []) picks.add(q)
+    else for (const row of grid.map) if (row[index]) picks.add(row[index])
+  }
+  return grid.cells.filter((c) => picks.has(c))
+}
+
+export function navigate(g: CellGrid, c: GridCell, key: string, edge = false) {
+  const { row, col, rowSpan, colSpan } = c
+  const right = g.columns.length - 1,
+    bottom = g.rows.length - 1
+  switch (key) {
+    case 'ArrowUp':
+      return g.view(edge ? 0 : row - 1, col)
+    case 'ArrowDown':
+      return g.view(edge ? bottom : row + rowSpan, col)
+    case 'ArrowLeft':
+      return g.view(row, edge ? 0 : col - 1)
+    case 'ArrowRight':
+      return g.view(row, edge ? right : col + colSpan)
+    case 'PageUp':
+      return g.view(0, col)
+    case 'PageDown':
+      return g.view(bottom, col)
+    case 'End':
+      return g.view(edge ? bottom : row, right)
+    case 'Home':
+      return g.view(edge ? 0 : row, 0)
+    default:
+      return c
+  }
+}
+
+export function parseAddress(g: CellGrid, text: string) {
+  const parts = text
+    .toUpperCase()
+    .trim()
+    .split(/\s*:\s*/)
+  if (parts.length > 2) return
+  function cell(part: string) {
+    const p = part.match(/^([A-Z]{1,4})([1-9]\d*)$/)
+    if (!p) return
+    const col = Array.from(p[1]).reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1
+    return g.map[Number(p[2]) - 1]?.[col]
+  }
+  const a = cell(parts[0]),
+    b = cell(parts.at(-1)!)
+  if (a && b) return { a, b, cells: g.range(a, b) }
+}

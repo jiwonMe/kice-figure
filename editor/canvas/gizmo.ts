@@ -26,6 +26,7 @@ import { scienceKind } from '../science-catalog'
 import { scienceHandles } from '../science-handles'
 import { mapHandles } from '../maps/map-handles'
 import type { MapMark } from '../maps/map-preview'
+import { captionHeight, tableEdges } from '../charts/table/edges'
 import { layoutColumns } from '../../src/charts/table'
 import type { TableMark } from '../../src/charts/table-types'
 import type { Drawing, Scale } from '../render'
@@ -237,11 +238,13 @@ export function gizmo(
   // Freeze the resolved pair on either side of a dragged divider.
   if (m.type === 'table') {
     const table = m as TableMark,
-      columns = layoutColumns(table)
+      { grid, runs } = tableEdges(table),
+      lift = captionHeight(table),
+      columns = grid?.columns ?? layoutColumns(table)
     let x = ox + table.x,
       y = oy + table.y
     const rowSize = (i: number) => table.rows?.[i]?.height ?? table.rowHeight ?? (table.fontSize ?? 18) * 1.6
-    const height = table.from ? box.h : (table.rows ?? []).reduce((h, _, i) => h + rowSize(i), 0)
+    const height = grid?.height ?? box.h
     columns.forEach(({ width }, i) => {
       x += width
       if (i === columns.length - 1) return
@@ -259,19 +262,19 @@ export function gizmo(
           }))
           return [[[...p, 'columns'], updated]]
         },
-        { kind: 'tableEdge', column: true, span: height, value: width },
+        { kind: 'tableEdge', column: true, span: height, value: width, runs: runs(true, i), lift },
       )
     })
     table.rows?.forEach((_, i) => {
       const h = rowSize(i)
-      y += h
+      y = grid ? oy + table.y + grid.ys[i+1] : y + h
       handle(
         ox + table.x,
         y,
         '행 높이',
         'ns-resize',
         (_, dy) => [[[...p, 'rows', i, 'height'], Math.max(1, round(h + dy))]],
-        { kind: 'tableEdge', column: false, span: x - ox - table.x, value: h },
+        { kind: 'tableEdge', column: false, span: x - ox - table.x, value: h, runs: runs(false, i) },
       )
     })
     handle(
@@ -289,7 +292,7 @@ export function gizmo(
         if (table.width !== undefined) edits.push([[...p, 'width'], table.width + delta])
         return edits
       },
-      { kind: 'tableEdge', column: true, span: height, value: x - ox - table.x },
+      { kind: 'tableEdge', column: true, span: height, value: x - ox - table.x, lift },
     )
   }
   if (!boxes.length) boxes.push(box)

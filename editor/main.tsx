@@ -1,3 +1,4 @@
+import { TableScope } from './charts/table/TableScope'
 import { insertPaper } from '../src/workspace/paper-group'
 import { useAssistant } from './ai/useAssistant'
 import { AssistantPanel, ProofStage } from './ai/AssistantPanel'
@@ -1138,7 +1139,9 @@ function App() {
     <>
       <DocumentTabs desk={desk} />
       {desk.all.map((tab) => (
-        <Editor key={tab.id} active={tab.id === desk.deck.active} desk={desk} tab={tab} />
+        <TableScope key={tab.id}>
+          <Editor active={tab.id === desk.deck.active} desk={desk} tab={tab} />
+        </TableScope>
       ))}
       {desk.error && (
         <div className="alert" role="alert">
