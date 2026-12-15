@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 429, "height": 354},
+  "description": "2023-SEP-chem2-Q07-F02 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 140.1,
+      "y": 267.1,
+      "xAxis": {
+        "max": 268.9,
+        "unit": 1,
+        "ticks": [
+          {"at": 128.4, "label": {"text": "*t*_2", "dx": 0, "dy": 14.1, "fontSize": 28.7}, "length": 9, "side": "positive"},
+          {
+            "at": 66.3,
+            "label": {"text": "*t*_1", "dx": 0, "dy": 14.1, "fontSize": 28.987},
+            "reading": {
+              "project": true,
+              "labels": [{"text": "*P*_1", "dx": -22.5, "dy": 0, "fontSize": 28.7}, {"text": "*P*_2", "dx": -22.5, "dy": 0, "fontSize": 28.7}]
+            }
+          }
+        ],
+        "title": {"text": "온도(℃)", "dx": -43.3, "dy": 20.69999999999999, "fontSize": 25.016, "leading": 28, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 1091.0933941,
+        "unit": 0.2310526315789474,
+        "ticks": [
+          {
+            "at": 760,
+            "label": {"text": "760", "dx": -31.099999999999994, "dy": 0.29999999999999716, "fontSize": 30.135},
+            "length": 8.5,
+            "side": "positive"
+          }
+        ],
+        "title": {"text": "증기 압력\n(mmHg)", "dx": -60.5, "dy": 24.5, "fontSize": 25.016, "leading": 30, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "ㄱ",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 258.3826879, "out": {"x": 48.88, "y": 184.13986}},
+            {
+              "x": 101.7,
+              "y": 985.0569476,
+              "label": {"text": "ㄱ", "dx": 20, "dy": 13, "fontSize": 23.112, "circle": 13.4},
+              "in": {"x": -13.838, "y": -285.26834}
+            }
+          ]
+        },
+        {
+          "id": "ㄴ",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 79.6355353, "out": {"x": 114.243, "y": 110.80592}},
+            {
+              "x": 236.9,
+              "y": 983.3257403,
+              "label": {"text": "ㄴ", "dx": 19.5, "dy": 13, "fontSize": 23.54, "circle": 13.4},
+              "in": {"x": -22.701, "y": -498.05103}
+            }
+          ]
+        }
+      ],
+      "annotations": [{"x": 134.4, "y": 64.5, "text": "(나)", "fontSize": 29.4}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

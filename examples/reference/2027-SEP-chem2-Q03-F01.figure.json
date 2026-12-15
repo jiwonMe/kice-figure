@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 351, "height": 267},
+  "description": "2027-SEP-chem2-Q03-F01 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 125.8,
+      "y": 221.2,
+      "xAxis": {
+        "max": 128.9463221,
+        "unit": 1.6766666666666667,
+        "title": {"text": "온도(℃)", "dx": -45.2, "dy": 22.600000000000023, "fontSize": 25.016, "leading": 28, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 1.5671642,
+        "unit": 134,
+        "ticks": [
+          {"at": 1.0007463, "label": {"text": "1", "dx": -12, "dy": 0.5, "fontSize": 27.552}, "reading": {}},
+          {
+            "at": 0.4485075,
+            "label": {"text": "*P*", "dx": -16.8, "dy": 0.20000000000001705, "fontSize": 27.552},
+            "reading": {"series": "Ⅱ", "project": true, "labels": [{"text": "60", "dx": 0, "dy": 15.2, "fontSize": 28.7}]}
+          }
+        ],
+        "title": {"text": "증기 압력\n(atm)", "dx": -64.9, "dy": 27.7, "fontSize": 24.308, "leading": 29, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "Ⅰ",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 0.0410448, "out": {"x": 42.47306, "y": 0.09124}},
+            {
+              "x": 71.9284294,
+              "y": 1.3447761,
+              "label": {"text": "Ⅰ", "dx": -11, "dy": -20.4, "fontSize": 28.7, "leader": true},
+              "in": {"x": -12.99596, "y": -0.6561}
+            }
+          ]
+        },
+        {
+          "id": "Ⅱ",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 0.0179104, "out": {"x": 56.51332, "y": 0.00487}},
+            {
+              "x": 85.2882704,
+              "y": 1.3462687,
+              "label": {"text": "Ⅱ", "dx": -5.699999999999989, "dy": -20.199999999999996, "fontSize": 28.7, "leader": true},
+              "in": {"x": -11.53956, "y": -0.64037}
+            }
+          ]
+        },
+        {
+          "id": "Ⅲ",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 0.0029851, "out": {"x": 67.90915, "y": 0.02957}},
+            {
+              "x": 107.4751491,
+              "y": 1.3432836,
+              "label": {"text": "Ⅲ", "dx": -6.300000000000011, "dy": -20.6, "fontSize": 28.7, "leader": true},
+              "in": {"x": -22.95626, "y": -1.0214}
+            }
+          ]
+        }
+      ],
+      "annotations": [{"x": -12.1, "y": 15.5, "text": "0", "fontSize": 28.7}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

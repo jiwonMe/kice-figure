@@ -87,8 +87,11 @@ export function removeSignalPart(m: SignalPlotMark, key: string) {
   else if (kind === "grid") delete next.grid;
   else if (kind === "bands" || kind === "guides" || kind === "insets") next[kind]?.splice(i, 1);
   else if (kind === "ticks") next[part.axis].ticks!.splice(i, 1);
-  else if (kind === "series") next.series.splice(i, 1);
-  else if (kind === "steps") {
+  else if (kind === "series") {
+    const [removed] = next.series.splice(i, 1);
+    for (const a of [next.xAxis, next.yAxis, ...(next.aux ?? [])])
+      for (const t of a.ticks ?? []) if (t.reading?.series === removed.id) delete t.reading;
+  } else if (kind === "steps") {
     const s = next.series[i];
     if (s.kind !== "steps" || s.intervals.length < 2) return m;
     next.series[i] = removeStep(s, j);

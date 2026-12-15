@@ -1,3 +1,4 @@
+import {readingLabel} from "./readings.js";
 import {axisBreak} from "./state.js";
 import {signalLayout} from "./signal-geometry.js";
 import {paintInset, tracePoint} from "./signal-inset.js";
@@ -21,6 +22,13 @@ export function signalPlot(m: SignalPlotMark) {
     }
   drawGrid(p, m.grid, project);
   if (m.frame) p.rect(rect.x, rect.y, rect.width, rect.height, m.xAxis.strokeWidth ?? 1.08);
+  for (const [tick, {hits, from, to}] of layout.readings) {
+    const {strokeWidth = 0.91, dash = [4.5, 3], project} = tick.reading!;
+    if (hits.length) p.path(polyline(from, to), strokeWidth, undefined, "black", undefined, dash);
+    if (project)
+      for (const {point, other} of hits)
+        p.path(polyline(point, other), strokeWidth, undefined, "black", undefined, dash);
+  }
   for (const {points} of traces) {
     for (const [i, {knot: k, point, footX, footY}] of points.entries()) {
       if (i && k.breakBefore && k.breakDash)
@@ -58,7 +66,7 @@ export function signalPlot(m: SignalPlotMark) {
       };
       draw(q, 1);
       if (mirror) draw(mirror, -1);
-      offsetLabel(p, t.label, q, fs, h ? 0 : -sign * fs * 0.77, h ? sign * fs * 0.71 : 0);
+      offsetLabel(p, readingLabel(t), q, fs, h ? 0 : -sign * fs * 0.77, h ? sign * fs * 0.71 : 0);
     }
     offsetLabel(p, a.title, tip, fs, h ? -fs * 0.62 : -sign * fs * 0.87, h ? sign * fs * 0.82 : fs * 0.43);
   }
@@ -78,6 +86,11 @@ export function signalPlot(m: SignalPlotMark) {
       }
     offsetLabel(p, s.label, label, fs, fs * 0.6, 0);
   }
+  for (const [tick, {hits}] of layout.readings)
+    for (const hit of hits) {
+      if (tick.reading?.dot) tracePoint(p, hit.point, hit.series, tick.reading.dot);
+      if (hit.label) offsetLabel(p, hit.label, hit.other, fs, hit.dx, hit.dy);
+    }
   for (const {band, center} of bands) offsetLabel(p, band.label, center, fs);
   for (const window of layout.insets) paintInset(p, layout, window);
   p.annotate(m.annotations, 1);

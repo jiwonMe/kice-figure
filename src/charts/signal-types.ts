@@ -8,6 +8,17 @@ export interface SignalTick {
   at: number;
   /** Share this tick with knots on this scale (linkX or linkY). */
   link?: string;
+  /** Project this tick to live intersections with the plotted curves. */
+  reading?: {
+    series?: string;
+    nearest?: boolean;
+    project?: boolean;
+    /** Orthogonal projection captions, nearest to farthest. */
+    labels?: OffsetLabel[];
+    dot?: number;
+    strokeWidth?: number;
+    dash?: number[];
+  };
   label?: OffsetLabel;
   length?: number;
   side?: "both" | "positive" | "negative";

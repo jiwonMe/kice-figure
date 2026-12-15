@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 270, "height": 258},
+  "description": "2023-JUN-chem2-Q02-F01 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 102.94,
+      "y": 200.85,
+      "xAxis": {
+        "max": 153.06,
+        "unit": 1,
+        "ticks": [{"at": 52.56, "label": {"text": "*t*", "dx": 0, "dy": 14.55, "fontSize": 27.839}, "length": 6.8, "side": "positive"}],
+        "title": {"text": "온도(℃)", "dx": -44, "dy": 34.45000000000002, "fontSize": 25.016, "leading": 28, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 1.6170304,
+        "unit": 116.85,
+        "ticks": [{"at": 1, "label": {"text": "1", "dx": -11.5, "dy": -1, "fontSize": 26.404}, "reading": {}}],
+        "title": {"text": "증기\n압력\n(atm)", "dx": -58.94, "dy": 38.800000000000004, "fontSize": 25.016, "leading": 27.2, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "X",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.06, "y": 0.2383398, "out": {"x": 40.002, "y": 0.10358}},
+            {
+              "x": 92.96,
+              "y": 1.2533162,
+              "label": {"text": "X", "dx": 0.6999999999999886, "dy": -15.299999999999997, "fontSize": 28.7},
+              "in": {"x": -21.048, "y": -0.69109}
+            }
+          ]
+        },
+        {
+          "id": "Y",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.06, "y": 0.1784339, "out": {"x": 68.50159, "y": 0.09513}},
+            {
+              "x": 134.66,
+              "y": 1.2516046,
+              "label": {"text": "Y", "dx": 1.3000000000000114, "dy": -15.5, "fontSize": 27.552},
+              "in": {"x": -28.46016, "y": -0.64219}
+            }
+          ],
+          "stroke": "#666666"
+        }
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

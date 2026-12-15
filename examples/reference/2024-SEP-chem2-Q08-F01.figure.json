@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 450, "height": 303},
+  "description": "2024-SEP-chem2-Q08-F01 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 125.78,
+      "y": 207.5,
+      "xAxis": {
+        "max": 272.22,
+        "unit": 1,
+        "ticks": [
+          {"at": 90.62, "label": {"text": "*t*_1", "dx": 1, "dy": 15.3, "fontSize": 28.126}, "reading": {}},
+          {"at": 144.22, "label": {"text": "*t*_2", "dx": 0, "dy": 15.3, "fontSize": 26.404}, "reading": {}}
+        ],
+        "title": {"text": "온도(℃)", "dx": -44.3, "dy": 21.5, "fontSize": 25.016, "leading": 28, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 1.9948187,
+        "unit": 96.5,
+        "ticks": [{"at": 1, "label": {"text": "1", "dx": -13.5, "dy": -1, "fontSize": 26.404}, "reading": {}}],
+        "title": {"text": "증기 압력\n(atm)", "dx": -60.48, "dy": 25.4, "fontSize": 25.016, "leading": 29, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "X",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.02, "y": 0.2860104, "out": {"x": 93.227, "y": 0.17989}},
+            {
+              "x": 157.62,
+              "y": 1.6227979,
+              "label": {"text": "X(*l*)", "dx": 0.6000000000000227, "dy": -19.5, "fontSize": 30.135},
+              "in": {"x": -31.292, "y": -0.69788}
+            }
+          ]
+        },
+        {
+          "id": "Y",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.02, "y": 0.2227979, "out": {"x": 67.026, "y": 0.01875}},
+            {
+              "x": 225.22,
+              "y": 1.6238342,
+              "label": {"text": "Y(*l*)", "dx": 2.2, "dy": -19.4, "fontSize": 30.422},
+              "in": {"x": -52.609, "y": -1.05415}
+            }
+          ],
+          "stroke": "#666666"
+        }
+      ],
+      "annotations": [{"x": 136.32, "y": 63.4, "text": "(가)", "fontSize": 29.4}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

@@ -69,7 +69,7 @@ function parts(line: string, fs: number, mathSize?: number) {
       right = printLabelWidth(parenthetical[2], mathSize);
     return {body: parenthetical[1], symbol: parenthetical[2], left, right, width: left + right};
   }
-  const prefix = /^(\*?[A-Za-z]\*?(?:_\d+)?)(\s*)(\p{Script=Hangul}+(?: \p{Script=Hangul}+)*)$/u.exec(line);
+  const prefix = /^(\*?[A-Za-z]\*?(?:_\d+)?(?:\(\*?(?:g|s|l|aq)\*?\))?)(\s*)(\p{Script=Hangul}+(?: \p{Script=Hangul}+)*)$/u.exec(line);
   if (prefix) {
     const left = printLabelWidth(prefix[1], mathSize),
       right = printLabelWidth(prefix[3], fs);

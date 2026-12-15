@@ -1,3 +1,4 @@
+import { ReadingMenu } from './ReadingTools'
 import { PlotLinkMenu, type PlotLinks } from './PlotLinks'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useLayerOrigin } from '../canvas/useLayerOrigin'
@@ -467,6 +468,7 @@ export function usePlotInk({
               <ClipboardPaste />
               <span>좌표 붙여넣기</span>
             </button>
+            <ReadingMenu mark={m} edit={editPart} />
           </div>
           {!selected && links && <div className="plot-ink-row plot-style"><PlotLinkMenu links={links} /></div>}
           {formatting}

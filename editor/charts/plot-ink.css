@@ -1,9 +1,30 @@
+.plot-reading-values {
+  max-height: 148px;
+  overflow: auto;
+  padding: 6px 9px;
+  color: #a1d9ff;
+  background: #0d99ff16;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.8;
+  font-variant-numeric: tabular-nums;
+}
+.plot-reading-values div {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto auto;
+  gap: 10px;
+}
+.plot-reading-values span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .diagram-grip .linked-knot {
   fill: none;
   stroke-width: 1.5;
   pointer-events: none;
 }
-.plot-ink-row.plot-style {
+.plot-ink-row {
   flex-wrap: wrap;
 }
 .diagram-grip .plot-inset-move {

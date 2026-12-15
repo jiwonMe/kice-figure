@@ -1,3 +1,4 @@
+import {plotReadings} from "./readings.js";
 import {syncPlotLinks} from "./plot-links.js";
 import {printSignalPoint} from "./signal-values.js";
 import {signalAxes} from "./signal-scales.js";
@@ -89,5 +90,6 @@ export function signalLayout(m: SignalPlotMark) {
   });
   const guides = (m.guides ?? []).map((guide) => ({guide, a: guide.from, b: guide.to}));
   const insets = (m.insets ?? []).map((q) => signalWindow(q, project));
-  return {fs, axes, bands, traces, guides, insets, origin, rect, x0, y0, ux, uy, project, map, invert};
+  const readings = plotReadings(axes, traces, fs);
+  return {fs, axes, bands, traces, readings, guides, insets, origin, rect, x0, y0, ux, uy, project, map, invert};
 }

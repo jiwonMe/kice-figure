@@ -1,6 +1,48 @@
 import assert from "node:assert/strict";
 
 export default {
+  async vaporPressure({page, insert, get, drag, h, wait, shot}) {
+    await insert("증기 압력 곡선");
+    const a = await get();
+    assert.equal(a.name, "증기 압력 곡선");
+    await shot("vapor-insert");
+    await drag(h("가로축 교점 읽기 1"), 32, 0);
+    const b = await get();
+    assert(b.xAxis.ticks[0].at > 34);
+    assert.equal(await page.locator(".plot-reading-values > div").count(), 2);
+    await shot("vapor-moved");
+    await page.keyboard.press("Control+z");
+    await wait(270);
+    assert.deepEqual(await get(), a);
+  },
+  async readGraph({page, insert, get, wait, drag, h, shot, pick}) {
+    await insert("상평형도");
+    const add = async (axis) => {
+      await page.getByRole("button", {name: "교점 읽기", exact: true}).first().click();
+      await page.getByRole("menuitem", {name: new RegExp(axis + "값 고정")}).click();
+      await wait(230);
+    };
+    await add("Y");
+    const initial = await get();
+    const tick = initial.yAxis.ticks.find((t) => t.reading);
+    assert.equal(tick.at, 50);
+    assert.equal(await page.locator(".plot-reading-values > div").count(), 2);
+    await shot("reading-live");
+    await drag(h("세로축 교점 읽기 2"), 0, 72);
+    const after = await get();
+    assert(after.yAxis.ticks[1].at < 34);
+    assert.deepEqual(after.series, initial.series);
+    assert.equal(await page.locator(".plot-reading-values > div").count(), 1);
+    await page.keyboard.press("Control+z");
+    await wait(250);
+    assert.deepEqual(await get(), initial);
+    await pick("읽을 계열", "기화");
+    assert.equal(await page.locator(".plot-reading-values > div").count(), 1);
+    await add("X");
+    const m = await get();
+    assert(m.xAxis.ticks.some((t) => !!t.reading));
+    assert.equal(m.yAxis.ticks[1].reading.series, "기화");
+  },
   async phaseBoundary({page, insert, wait, get, shot, h, drag}) {
     await insert("상평형도");
     const button = (name) => page.getByRole("button", {name, exact: true}).first();

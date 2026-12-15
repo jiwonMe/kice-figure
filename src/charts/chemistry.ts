@@ -64,7 +64,7 @@ export function makePhaseBoundary(cx: number, cy: number, k = 1): SignalPlotMark
           dot: 3.7 * k,
           xGuide: guide,
           yGuide: {...guide},
-          label: {text: "고체", dx: -66 * k, dy: -29 * k},
+          label: {text: "고체", knockout: true, dx: -66 * k, dy: -29 * k},
         },
       ],
     },
@@ -73,11 +73,11 @@ export function makePhaseBoundary(cx: number, cy: number, k = 1): SignalPlotMark
       id: "기화",
       kind: "curve",
       knots: [
-        {...triple, out: {x: 25, y: 4}, label: {text: "기체", dx: 83 * k, dy: 27 * k}},
+        {...triple, out: {x: 25, y: 4}, label: {text: "기체", knockout: true, dx: 83 * k, dy: 27 * k}},
         {x: 88, y: 94, in: {x: -7, y: -34}},
       ],
       labelAt: 0.57,
-      label: {text: "액체", dx: -29 * k, dy: -52 * k},
+      label: {text: "액체", knockout: true, dx: -29 * k, dy: -52 * k},
     },
   ];
   return m;
@@ -153,4 +153,55 @@ export function flipFusion(m: SignalPlotMark) {
     if (k.out) k.out[axis] *= -1;
   }
   return next;
+}
+
+/** One temperature, two pressures. Keep the symbolic P labels anchored
+ * to the intersections when either curve or the shared temperature moves. */
+export function makeVaporPressure(cx: number, cy: number, k = 1): SignalPlotMark {
+  const m = diagram(cx, cy, k, false);
+  delete m.dataView;
+  m.name = "증기 압력 곡선";
+  const dash = [4.3 * k, 3 * k];
+  m.xAxis.ticks = [
+    {
+      at: 34,
+      label: {text: "*t*_1", dx: 0, dy: 16 * k},
+      reading: {
+        project: true,
+        dot: 3 * k,
+        strokeWidth: k,
+        dash,
+        labels: [
+          {text: "*P*_1", dx: -23 * k, dy: 0},
+          {text: "*P*_2", dx: -23 * k, dy: 0},
+        ],
+      },
+    },
+  ];
+  m.yAxis = {
+    ...m.yAxis,
+    max: 1.25,
+    unit: 174.4 * k,
+    title: {text: "증기 압력\n(atm)", dx: -54 * k, dy: 0},
+    ticks: [{at: 1, label: {text: "1", dx: -14 * k, dy: 0}, reading: {dash, strokeWidth: 0.95 * k}}],
+  };
+  m.series = [
+    {
+      kind: "curve",
+      id: "X",
+      knots: [
+        {x: 0, y: 0.31, out: {x: 30, y: 0.09}},
+        {x: 62, y: 1.15, in: {x: -9, y: -0.56}, label: {text: "X(*l*)", dx: 0, dy: -16 * k}},
+      ],
+    },
+    {
+      kind: "curve",
+      id: "Y",
+      knots: [
+        {x: 0, y: 0.07, out: {x: 45, y: 0.05}},
+        {x: 94, y: 1.15, in: {x: -14, y: -0.65}, label: {text: "Y(*l*)", dx: 0, dy: -16 * k}},
+      ],
+    },
+  ];
+  return m;
 }

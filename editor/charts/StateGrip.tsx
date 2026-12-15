@@ -55,7 +55,27 @@ export function StateGrip({ shape: s, z }: { shape: StateShape; z: number }) {
     case 'axisFoot':
       return (
         <g transform={s.horizontal ? undefined : 'rotate(-90)'}>
-          <line y2={s.span * z} className="part-guide part-detail" />
+          {s.stops ? (
+            <>
+              <line
+                y1={Math.min(0, ...s.stops) * z}
+                y2={Math.max(0, ...s.stops) * z}
+                className="part-hit"
+                style={{ strokeWidth: 8 }}
+              />
+              <line
+                y1={Math.min(0, ...s.stops) * z}
+                y2={Math.max(0, ...s.stops) * z}
+                className="part-guide part-detail"
+              />
+              {s.stops.slice(0, 64).map((v, i) => (
+                <circle key={i} cy={v * z} r={5.5} fill="none" className="part-line part-detail" />
+              ))}
+              <circle className="handle-target" r={10} />
+            </>
+          ) : (
+            <line y2={s.span * z} className="part-guide part-detail" />
+          )}
           <TrackGrip />
         </g>
       )

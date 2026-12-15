@@ -18,7 +18,17 @@ const point = object(position, ["x", "y"]);
 const zero = {...number, minimum: 0},
   dash = list(positive, 1);
 const tick = object(
-  {at: number, link: id, label: offsetLabel, length: zero, side: {enum: ["both", "positive", "negative"]}},
+  {
+    at: number,
+    link: id,
+    reading: object(
+      {series: id, nearest: flag, project: flag, labels: list(offsetLabel, 1), dot: zero, strokeWidth: positive, dash},
+      [],
+    ),
+    label: offsetLabel,
+    length: zero,
+    side: {enum: ["both", "positive", "negative"]},
+  },
   ["at"],
 );
 const axisStyle = {

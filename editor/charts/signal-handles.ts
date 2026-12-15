@@ -1,5 +1,6 @@
 import type { SignalPlotMark } from '../../src/charts/signal-types'
 import { crossingStops, dragCrossing } from '../../src/charts/signal-crossing'
+import { readingLabel } from '../../src/charts/readings'
 import { signalLayout } from '../../src/charts/signal-geometry'
 import { moveMonth, monthLimits } from '../../src/charts/rainfall'
 import { insetHandles } from './signal-inset-handles'
@@ -155,24 +156,41 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
     for (const [i, { tick, point }] of marks.entries()) {
       const path = [...p, 'ticks', i],
         key = 'ticks:' + focus + ':' + i
-      const title = name + ' 눈금 ' + (i + 1)
+      const reading = layout.readings.get(tick)
+      const title = name + (reading ? ' 교점 읽기 ' : ' 눈금 ') + (i + 1)
+      const stops = reading?.hits.map((q) => q.distance)
       ticks.push({
         ...point,
         focus: key,
-        showFor,
+        showFor: reading ? undefined : showFor,
         label: title,
         cursor,
-        visual: { kind: 'axisFoot', horizontal: h, span: 0, value: tick.at },
+        visual: { kind: 'axisFoot', horizontal: h, span: stops?.at(-1) ?? 0, value: tick.at, stops },
         drag: (x, y, shift) => {
           const v = tick.at + delta(x, y),
             next = precise(shift ? Math.round(v * 10) / 10 : v)
-          return [[[...path, 'at'], next]]
+          return [[[...path, 'at'], reading ? Math.max(min, Math.min(max, next)) : next]]
         },
+      })
+      reading?.hits.forEach((hit, j) => {
+        if (hit.label)
+          labels.push(
+            offsetGrip(
+              hit.label,
+              hit.other,
+              fs,
+              [...path, 'reading', 'labels', j],
+              key,
+              title + ' 교점 ' + (j + 1) + ' 표기',
+              hit.dx,
+              hit.dy,
+            ),
+          )
       })
       if (tick.label)
         labels.push(
           offsetGrip(
-            tick.label,
+            readingLabel(tick)!,
             point,
             fs,
             [...path, 'label'],

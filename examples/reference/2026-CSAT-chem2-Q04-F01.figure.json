@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 363, "height": 255},
+  "description": "2026-CSAT-chem2-Q04-F01 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 102.83,
+      "y": 201.99,
+      "xAxis": {
+        "max": 250.87,
+        "unit": 1,
+        "ticks": [{"at": 103.97, "label": {"text": "*a*", "dx": 0, "dy": 11.21, "fontSize": 28.126}, "length": 8.7, "side": "positive"}],
+        "title": {"text": "운동 에너지", "dx": -60.9, "dy": 29.609999999999985, "fontSize": 24.544},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 187.99,
+        "unit": 1,
+        "title": {"text": "A(*g*)의\n분자수\n(상댓값)", "dx": -49.43, "dy": 42, "fontSize": 24.78, "leading": 28.8, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "T₁",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.07, "y": -0.01, "out": {"x": 16.642, "y": 0.173}},
+            {"x": 53.37, "y": 164.49, "in": {"x": -20.178, "y": -0.144}, "out": {"x": 10.432, "y": -0.883}},
+            {
+              "x": 71.27,
+              "y": 142.69,
+              "label": {"text": "*T*_1", "dx": 18.30000000000001, "dy": -32.3, "fontSize": 28.7, "leader": true},
+              "in": {"x": -5.189, "y": 6.048},
+              "out": {"x": 29.9, "y": -98.7}
+            },
+            {"x": 172.17, "y": -0.01, "in": {"x": -65, "y": 0}}
+          ]
+        },
+        {
+          "id": "T₂",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.07, "y": -0.01, "out": {"x": 30.829, "y": 9.64}},
+            {"x": 80.27, "y": 115.09, "in": {"x": -35.686, "y": -5.772}, "out": {"x": 18.657, "y": 2.098}},
+            {
+              "x": 133.67,
+              "y": 56.19,
+              "label": {"text": "*T*_2", "dx": 19.600000000000023, "dy": -32.60000000000001, "fontSize": 28.7, "leader": true},
+              "in": {"x": -17.91, "y": 20.419},
+              "out": {"x": 22, "y": -35.8}
+            },
+            {"x": 232.57, "y": -0.01, "in": {"x": -37, "y": 0}}
+          ]
+        }
+      ],
+      "annotations": [{"x": -13.53, "y": 15.31, "text": "0", "fontSize": 28.7}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

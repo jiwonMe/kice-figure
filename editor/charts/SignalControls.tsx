@@ -22,6 +22,8 @@ import { stepSheet } from '../../src/charts/signal-steps'
 import { StepFields } from './StepFields'
 import { SignalTraceFields } from './SignalTraceFields'
 import { Spreadsheet } from './Spreadsheet'
+import { readingLabel } from '../../src/charts/readings'
+import { ReadingFields } from './ReadingTools'
 import { ChemistryFields } from './ChemistryFields'
 import { PlotLinkFields } from './PlotLinks'
 import { RainfallFields } from './RainfallFields'
@@ -52,14 +54,14 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
   for (const k of ['xAxis', 'yAxis'] as const) {
     options.push([k, names[k]])
     m[k].ticks?.forEach((t, i) =>
-      options.push(['ticks:' + k + ':' + i, names[k] + ' 눈금 ' + (t.label?.text ?? t.at)]),
+      options.push(['ticks:' + k + ':' + i, names[k] + ' 눈금 ' + (readingLabel(t)?.text ?? t.at)]),
     )
   }
   m.aux?.forEach((a, i) => {
     const k = 'aux:' + i,
       name = a.id + ' 보조축'
     options.push([k, name])
-    a.ticks?.forEach((t, j) => options.push(['ticks:' + k + ':' + j, name + ' 눈금 ' + (t.label?.text ?? t.at)]))
+    a.ticks?.forEach((t, j) => options.push(['ticks:' + k + ':' + j, name + ' 눈금 ' + (readingLabel(t)?.text ?? t.at)]))
   })
   m.series.forEach((s) => {
     options.push([
@@ -401,6 +403,7 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
         return (
           <>
             {num([...p, 'at'], '눈금 값', t.at, -1000000, 1000000, 0.001)}
+            <ReadingFields props={props} path={p} tick={t} />
             {num([...p, 'length'], '눈금 길이', a.tickLength ?? fs * 0.36, 0, 100)}
             {choose([...p, 'side'], '눈금 방향', {
               both: '양쪽',
