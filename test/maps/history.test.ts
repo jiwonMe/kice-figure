@@ -3,12 +3,16 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {type FigureSpec, type WorldMapMark} from "../../src/index.js";
 
-function historyMaps(name: string) {
+function sourceMarks(name: string) {
   const url = new URL(
     "../examples/reference/" + name + "-F01.figure.json",
     import.meta.resolve("kice-figure/schema/figure-v1.schema.json"),
   );
   const {marks = []}: FigureSpec = JSON.parse(readFileSync(url, "utf8"));
+  return marks;
+}
+function historyMaps(name: string) {
+  const marks = sourceMarks(name);
   const maps = marks.filter((m): m is WorldMapMark => m.type === "worldMap");
   assert.equal(marks.filter((m) => m.type === "symbolLegend").length, maps.length);
   for (const m of maps) {
@@ -42,4 +46,31 @@ test("ancient western Asia keeps territory tints, historical lakes, city names a
     ["크테시폰", "푸루샤푸라"],
   );
   assert.ok(m.pins!.some((p) => p.label.includes("The New Atlas of World History")));
+});
+test("city clues and route cards preserve the printed site identifiers without giving away the answers", () => {
+  const [m] = sourceMarks("2025-CSAT-dongasa-Q20");
+  assert.ok(m.type === "worldMap" && m.pins);
+  assert.deepEqual(
+    m.pins.map((p) => p.placeLabel?.text),
+    ["(가)", "(나)", "(다)"],
+  );
+  assert.ok(m.pins.every((p) => p.label && p.card?.connector === "elbow"));
+  assert.deepEqual(m.rivers?.names, ["Yellow", "Yangtze"]);
+  const [journey, key] = sourceMarks("2023-SEP-dongasa-Q19");
+  assert.ok(journey.type === "worldMap" && journey.pins);
+  assert.ok(key.type === "symbolLegend" && key.entries[0].symbol === "arrow");
+  assert.equal(journey.pins.filter((p) => p.placeLabel && p.card).length, 5);
+  assert.equal(journey.pins[1].label, "(가)");
+  assert.equal(journey.pins[1].placeLabel?.text, "도쿄");
+  assert.deepEqual(
+    journey.routes?.map((r) => [r.from, r.to]),
+    [
+      [0, 1],
+      [1, 2],
+      [2, 3],
+      [3, 4],
+      [4, 5],
+    ],
+  );
+  assert.ok(journey.routes?.every((r) => r.mode === "curve" && r.arrow === "end" && r.dash?.length));
 });

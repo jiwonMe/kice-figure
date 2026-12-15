@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 637},
+  "description": "2025-CSAT-dongasa-Q20-F01 · 지점·사진 및 설명 연결도 · 세 도시의 위치 기호와 조약 및 개항 설명. 설명 상자·직각 지시선과 지명은 같은 지점에 각각 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8.35,
+      "y": 46.15,
+      "width": 757.5,
+      "height": 580.7,
+      "projection": "conic",
+      "centralMeridian": 127.4993441,
+      "scale": 35.8319116,
+      "equator": 1620.2309111,
+      "stretchY": 1.0026107,
+      "offsetX": 88.4039452,
+      "parallel": 34.2982713,
+      "name": "개항과 조약의 세 도시",
+      "waterFill": "#e6e6e6",
+      "landFill": "#ffffff",
+      "strokeWidth": 0.79,
+      "stroke": "#111111",
+      "frame": true,
+      "borders": false,
+      "detail": 0.44,
+      "islandMinArea": 5.1,
+      "fontSize": 22,
+      "pins": [
+        {
+          "lon": 126.673896,
+          "lat": 37.494079,
+          "label": "강화도 조약을 통해 개항\n되었음.",
+          "symbol": "dot",
+          "radius": 3.82,
+          "dx": 187.05,
+          "dy": -72.55,
+          "fontSize": 20.53,
+          "leader": true,
+          "leaderWidth": 1.02,
+          "card": {
+            "width": 233.1,
+            "height": 68.1,
+            "leading": 24.3,
+            "paddingX": 11.5,
+            "paddingY": 1,
+            "wrap": false,
+            "align": "left",
+            "corner": 6.5,
+            "strokeWidth": 1.02,
+            "connector": "elbow",
+            "attachment": {"side": "left", "at": 0.5}
+          },
+          "placeLabel": {"text": "(가)", "dx": 29.5, "dy": -1, "labelFont": "math", "fontSize": 25.1, "haloWidth": 4}
+        },
+        {
+          "lon": 118.988056,
+          "lat": 32.078143,
+          "label": "제1차 아편 전쟁을 종결짓는\n조약이 체결되었음.",
+          "symbol": "dot",
+          "radius": 3.82,
+          "dx": -0.1,
+          "dy": -125.95,
+          "fontSize": 20.53,
+          "leader": true,
+          "leaderWidth": 1.02,
+          "card": {
+            "width": 261.3,
+            "height": 68.3,
+            "leading": 24.3,
+            "paddingX": 11.5,
+            "paddingY": 1,
+            "wrap": false,
+            "align": "left",
+            "corner": 6.5,
+            "strokeWidth": 1.02,
+            "connector": "elbow",
+            "attachment": {"side": "bottom", "at": 0.5}
+          },
+          "placeLabel": {"text": "(나)", "dx": -33.2, "dy": -0.9, "labelFont": "math", "fontSize": 25.1, "haloWidth": 4}
+        },
+        {
+          "lon": 129.911425,
+          "lat": 32.707723,
+          "label": "인공섬 데지마가 건설되었음.",
+          "symbol": "dot",
+          "radius": 3.82,
+          "dx": -0.35,
+          "dy": 112.5,
+          "fontSize": 20.53,
+          "leader": true,
+          "leaderWidth": 1.02,
+          "card": {
+            "width": 268.6,
+            "height": 48.9,
+            "leading": 24.3,
+            "paddingX": 11.5,
+            "paddingY": 1,
+            "wrap": false,
+            "align": "left",
+            "corner": 6.5,
+            "strokeWidth": 1.02,
+            "connector": "elbow",
+            "attachment": {"side": "top", "at": 0.5}
+          },
+          "placeLabel": {"text": "(다)", "dx": -29.75, "dy": 3.35, "labelFont": "math", "fontSize": 25.1, "haloWidth": 4}
+        }
+      ],
+      "rivers": {"names": ["Yellow", "Yangtze"], "strokeWidth": 0.77, "stroke": "#111111"},
+      "frameStyle": {"strokeWidth": 0.99}
+    },
+    {
+      "type": "text",
+      "name": "〈도시로 살펴보는 동아시아사〉",
+      "encode": {
+        "update": {
+          "x": {"value": 387.4},
+          "y": {"value": 19.25},
+          "text": {"value": "〈도시로 살펴보는 동아시아사〉"},
+          "fontSize": {"value": 25.56},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "font": {"value": "kice:gothic"}
+        }
+      }
+    }
+  ]
+}
