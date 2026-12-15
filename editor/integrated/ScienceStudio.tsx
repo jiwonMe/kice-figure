@@ -18,7 +18,7 @@ import {atFraction, fractionAt, positionAt, simulate, toCsv} from '../../src/int
 import {laboratoryPanel} from '../../src/integrated/assembly'
 import {updateLaboratory} from '../../src/integrated/linked'
 import {Conditions} from './Conditions'
-import {Navigator} from './Navigator'
+import {Navigator, type LabNavigation} from './Navigator'
 import {findLabField, focusLabField} from '../lab/ControlPanel'
 import {useLabLinks} from '../lab/linkedFields'
 import {Notebook, Transport} from './Notebook'
@@ -37,18 +37,20 @@ export default function ScienceStudio(props: Props) {
   const {initial} = props.session
   const store = useRef(new Map<ExperimentId, ExperimentView>())
   const [active, set] = useState(() => openExperiment(initial))
+  const [nav, remember] = useState<LabNavigation>()
   const [full, expand] = useState(false)
-  return <Experiment key={active.state.experiment} {...props} view={active} full={full} expand={expand}
-    switchTo={(view, next) => {
+  return <Experiment key={active.state.experiment} {...props} view={active} nav={nav} full={full} expand={expand}
+    switchTo={(view, next, selection) => {
       if (next === view.state.experiment) return
       store.current.set(view.state.experiment, view)
+      remember(selection)
       set(store.current.get(next) ?? openExperiment(initialLab(next)))
     }} />
 }
 
-function Experiment({session, view, apply, close, full, expand, switchTo}: Props & {
-  view: ExperimentView; full: boolean; expand: (next: boolean) => void
-  switchTo: (view: ExperimentView, next: ExperimentId) => void
+function Experiment({session, view, nav, apply, close, full, expand, switchTo}: Props & {
+  view: ExperimentView; nav?: LabNavigation; full: boolean; expand: (next: boolean) => void
+  switchTo: (view: ExperimentView, next: ExperimentId, selection: LabNavigation) => void
 }) {
   const links = useLabLinks()
   const {existing} = session
@@ -56,7 +58,9 @@ function Experiment({session, view, apply, close, full, expand, switchTo}: Props
   const {state: initial, page} = view
   const {m, change, history, undo, redo, canUndo, canRedo} = useLabDraft(initial, view.history)
   const {experiment: id, settings, baseline, output} = m
-  const {title, axis, question} = definition(id)
+  const {title, axis, question, controls} = definition(id)
+  const edited = !!baseline || !!m.readings?.length || output !== 'all' ||
+    controls.some(c => settings[c.key] !== c.initial)
   const run = useMemo(() => simulate(id, settings), [id, settings])
   const refRun = useMemo(() => baseline && simulate(id, baseline), [id, baseline])
   const player = usePlayback(fractionAt(id, initial.position) * duration)
@@ -75,9 +79,9 @@ function Experiment({session, view, apply, close, full, expand, switchTo}: Props
   // independent of the clock while retaining the latest frame when switching.
   const latest = useRef<ExperimentView>(view)
   latest.current = {state, history, page}
-  const choose = useCallback((next: ExperimentId) => {
+  const choose = useCallback((next: ExperimentId, selection: LabNavigation) => {
     showList(false)
-    switchTo(latest.current, next)
+    switchTo(latest.current, next, selection)
   }, [switchTo])
   const tune = useCallback<Tune>((key, value, gesture) => {
     change({settings: {...settings, [key]: value}}, gesture)
@@ -150,7 +154,12 @@ function Experiment({session, view, apply, close, full, expand, switchTo}: Props
   return <Dialog open onOpenChange={open => { if (!open && !busy) close() }}>
     <DialogContent ref={root} className="lab-studio science-studio" data-full={full} data-sidebar={sidebar}
       data-conditions={conditions} showCloseButton={false} tabIndex={-1}
-      onOpenAutoFocus={e => { e.preventDefault(); root.current?.focus() }}
+      onOpenAutoFocus={e => {
+        e.preventDefault()
+        const item = nav?.keyboard && root.current?.querySelector<HTMLElement>('.science-nav [aria-current=true]')
+        const target = item && item.getClientRects().length ? item : root.current
+        target?.focus({preventScroll: true})
+      }}
       onInteractOutside={e => e.preventDefault()} onKeyDown={key}
       onEscapeKeyDown={e => {
         if (e.isComposing || (e.target as Element).closest('input,.property-finder,[data-lab-dragging]')) e.preventDefault()
@@ -197,7 +206,7 @@ function Experiment({session, view, apply, close, full, expand, switchTo}: Props
         <button aria-label="실험실 닫기" data-ui-hint="닫기 (Esc)" disabled={busy} onClick={close}><X /></button>
       </header>
       <div className="science-bench" {...links}>
-        {!existing && <Navigator id={id} choose={choose} />}
+        {!existing && <Navigator id={id} choose={choose} memory={nav} edited={edited} />}
         <div className="science-work">
           <div className="science-intro">
             <div><span>통합과학 {course(id)}</span><span>{topic(id)}</span></div>

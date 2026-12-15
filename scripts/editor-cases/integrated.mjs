@@ -57,6 +57,12 @@ export default {
       }
     }
     assert(visited.size >= 18);
+    await button(dialog, "변경한 실험").click();
+    assert.equal(await list.count(), visited.size);
+    const navOverflow = await dialog.locator(".science-books button,.science-experiment").evaluateAll((nodes) =>
+      nodes.filter((n) => n.scrollWidth > n.clientWidth + 1).map((n) => n.textContent),
+    );
+    assert.deepEqual(navOverflow, []);
     assert.deepEqual(clipped, []);
   },
   async labNavigator({page, wait, shot}) {
@@ -89,6 +95,12 @@ export default {
     await search.fill("전자기 유도");
     await search.press("Enter");
     await field(dialog, "코일 감은 수").waitFor();
+    await dialog.locator('.science-experiment[aria-current="true"]:focus').waitFor();
+    assert.equal(await group.getAttribute("aria-expanded"), "false");
+    const changed = button(dialog, "변경한 실험");
+    await position.press("End");
+    assert.match(await changed.innerText(), /0/);
+    await position.press("Home");
     const source = dialog.locator('[data-hit="turns"]');
     const dial = dialog.locator('[data-field="turns"]');
     await dial.hover();
@@ -135,6 +147,22 @@ export default {
     assert.equal(+await turns.inputValue(), 280);
     await go("실험 다시 실행");
     assert.equal(+await turns.inputValue(), 150);
+    assert.match(await changed.innerText(), /1/);
+    await go("통합과학 1");
+    await go("자유 낙하와 수평 투사");
+    await enter(page, "출발 높이", 15);
+    await changed.click();
+    assert.equal(await results.count(), 2);
+    assert.equal(await changed.getAttribute("aria-pressed"), "true");
+    await wait(140);
+    await shot("lab-edited-experiments");
+    await button(dialog, "자석과 코일의 전자기 유도").press("Enter");
+    await turns.waitFor();
+    assert.equal(await changed.getAttribute("aria-pressed"), "true");
+    await go("실험 조건 초기화");
+    assert.equal(await results.count(), 1);
+    await go("실험 실행 취소");
+    assert.equal(await results.count(), 2);
   },
   async integrated({page, shot, json, wait, drag, pick}) {
     await start(page);

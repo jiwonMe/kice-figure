@@ -19,6 +19,7 @@
 | 수학 작도와 연동점 | [작도식 처리](../src/math) · [이동할 입력과 해 찾기](../src/math/motion) | [작도판](../editor/math/MathPaper.tsx) · [손잡이](../editor/math/PointTrace.tsx) · [다른 점 고정](../editor/math/holds) · [사용법](math.md) |
 | 단면과 확률 교구 | [단면과 투영](../src/math/sections) · [교구](../src/probability) | [단면 편집](../editor/math/sections) · [카드·공·타일](../editor/probability) |
 | 우측 속성과 데이터 입력 | [Inspector.tsx](../editor/Inspector.tsx) | [공통 입력](../editor/properties), [시트](../editor/charts/Spreadsheet.tsx) |
+| 실험실 조건과 비교 | [공통 제어 패널](../editor/lab) · [노면 응답](../editor/physics/suspension) · [통합과학](../editor/integrated) | [조작법](inspector.md) · [노면 검사](../scripts/editor-cases/suspension.mjs) · [통합과학 검사](../scripts/editor-cases/integrated.mjs) |
 | 도판 구조와 출력 | [types.ts](../src/types.ts), [compile.ts](../src/compile.ts) | [공개 API](../src/index.ts), [문서 검증](../src/validate.ts), [CLI](../cli/figure.ts) |
 | 새 문법과 허용 필드 | [스키마 생성기](../scripts/build-schema.ts) | [주제별 정의](../scripts/schema), [생성된 JSON 스키마](../schema/figure-v1.schema.json) |
 | 삽화 생성과 보조선 | [모델 목록](../src/illustration/model-catalog.ts) · [이미지 요청](../src/illustration/image-api.ts) | [모달](../editor/illustration/IllustrationStudio.tsx), [주석 문법](../scripts/schema/illustration/bitmap-schema.ts), [예제](../examples/illustrations), [사용법](illustrations.md) |

@@ -59,31 +59,57 @@ const searchIndex = quickIndex(
   }),
 )
 
+// The experiment view is remounted on each switch. The browser belongs to
+// the lab session, so its group visibility and filter survive that remount.
+export type LabNavigation = {
+  collapsed: Set<string>
+  edited: Set<ExperimentId>
+  editedOnly: boolean
+  keyboard: boolean
+}
 export const Navigator = memo(function Navigator({
   id,
   choose,
+  memory,
+  edited,
 }: {
   id: ExperimentId
-  choose: (id: ExperimentId) => void
+  choose: (id: ExperimentId, selection: LabNavigation) => void
+  memory?: LabNavigation
+  edited: boolean
 }) {
   const [query, search] = useState('')
-  const [book, select] = useState(course(id))
-  const [collapsed, fold] = useState<Set<string>>(() => new Set())
+  const [book, select] = useState<number | 'edited'>(memory?.editedOnly ? 'edited' : course(id))
+  const [collapsed, fold] = useState<Set<string>>(() => memory?.collapsed ?? new Set())
   const [active, highlight] = useState(0)
   const input = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLDivElement>(null)
   const listId = useId()
   const term = query.trim()
-  const ids = term ? searchIndex(term).map((row) => row.id) : experimentIds.filter((key) => course(key) === book)
-  const shown = term ? ids : ids.filter((key) => !collapsed.has(topic(key)))
+  const changed = new Set(memory?.edited)
+  if (edited) changed.add(id)
+  else changed.delete(id)
+  const editedOnly = !term && book === 'edited'
+  const flat = !!term || editedOnly
+  const ids = term
+    ? searchIndex(term).map((row) => row.id)
+    : experimentIds.filter((key) => (editedOnly ? changed.has(key) : course(key) === book))
+  const shown = flat ? ids : ids.filter((key) => !collapsed.has(topic(key)))
   function change(value: string) {
     search(value)
     highlight(0)
   }
-  function go(key: ExperimentId) {
-    choose(key)
-    select(course(key))
+  function go(key: ExperimentId, keyboard: boolean) {
+    const opened = new Set(collapsed)
+    opened.delete(topic(key))
+    choose(key, { collapsed: opened, edited: changed, editedOnly, keyboard })
+    fold(opened)
+    select(editedOnly ? 'edited' : course(key))
     change('')
+    if (key === id && keyboard)
+      requestAnimationFrame(() => {
+        list.current?.querySelector<HTMLElement>('[aria-current="true"]')?.focus()
+      })
   }
   useLayoutEffect(() => {
     if (!term) return
@@ -115,7 +141,7 @@ export const Navigator = memo(function Navigator({
             if (e.nativeEvent.isComposing || e.keyCode === 229) return
             if (e.key === 'Enter' && shown[active]) {
               e.preventDefault()
-              go(shown[active])
+              go(shown[active], true)
               return
             }
             if (e.key === 'Escape') {
@@ -157,6 +183,18 @@ export const Navigator = memo(function Navigator({
             통합과학 {n}
           </button>
         ))}
+        <button
+          aria-pressed={editedOnly}
+          aria-label="변경한 실험"
+          aria-description={changed.size + '개 · 조건, 측정 지점 또는 도판 구성을 바꾼 실험'}
+          data-ui-hint="이번에 변경한 실험만 보기"
+          onClick={() => {
+            select('edited')
+            change('')
+          }}
+        >
+          변경됨 <span>{changed.size}</span>
+        </button>
       </div>
       {term && (
         <span className="science-match-count" role="status">
@@ -189,7 +227,7 @@ export const Navigator = memo(function Navigator({
           else buttons[n]?.focus()
         }}
       >
-        {Array.from(new Set(ids.map((key) => (term ? '' : topic(key))))).map((group) => {
+        {Array.from(new Set(ids.map((key) => (flat ? '' : topic(key))))).map((group) => {
           const items = ids.filter((key) => !group || topic(key) === group)
           const closed = !!group && collapsed.has(group)
           return (
@@ -199,6 +237,7 @@ export const Navigator = memo(function Navigator({
                   className="science-topic"
                   aria-expanded={!closed}
                   aria-label={group}
+                  data-ui-hint={group + ' · Alt를 누르고 클릭하면 모든 단원이 함께 접히거나 펼쳐집니다'}
                   onClick={(e) => {
                     const next = new Set(collapsed)
                     const subjects = e.altKey ? ids.map(topic) : [group]
@@ -223,12 +262,14 @@ export const Navigator = memo(function Navigator({
                       data-highlighted={term && i === active ? '' : undefined}
                       aria-label={definition(key).title}
                       aria-current={id === key ? 'true' : undefined}
-                      onClick={() => go(key)}
+                      data-edited={changed.has(key) ? '' : undefined}
+                      aria-description={changed.has(key) ? '변경한 실험' : undefined}
+                      onClick={(e) => go(key, e.detail === 0)}
                     >
                       <Icon />
                       <span>
                         {definition(key).title}
-                        {term && (
+                        {flat && (
                           <small>
                             통합과학 {course(key)} · {topic(key)}
                           </small>
@@ -240,7 +281,12 @@ export const Navigator = memo(function Navigator({
             </section>
           )
         })}
-        {!ids.length && <p>일치하는 실험이 없습니다. 장치나 변수 이름으로 검색해 보세요.</p>}
+        {!ids.length &&
+          (editedOnly ? (
+            <p>조건을 바꾸거나 측정 지점을 기록하면 이곳에서 다시 열 수 있습니다.</p>
+          ) : (
+            <p>일치하는 실험이 없습니다. 장치나 변수 이름으로 검색해 보세요.</p>
+          ))}
       </div>
     </nav>
   )
