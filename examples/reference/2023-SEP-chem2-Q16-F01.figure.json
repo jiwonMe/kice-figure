@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 426, "height": 339},
+  "description": "2023-SEP-chem2-Q16-F01 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 105.33,
+      "y": 340.9848,
+      "xAxis": {
+        "max": 4.6181846,
+        "unit": 66.21,
+        "ticks": [
+          {
+            "at": 0.25,
+            "label": {"text": "\\frac{1}{4}", "dx": 0.02, "dy": 31.68, "fontSize": 25.3},
+            "reading": {"project": true}
+          },
+          {
+            "at": 0.816644,
+            "label": {"text": "*x*", "dx": -0.4, "dy": 14.18, "fontSize": 27.265},
+            "reading": {"project": true, "labels": [{"text": "21", "dx": -20.2, "dy": 1.7, "fontSize": 28}]}
+          },
+          {
+            "at": 3,
+            "label": {"text": "3", "dx": 0.44, "dy": 16.78, "fontSize": 27.265},
+            "reading": {"project": true, "labels": [{"text": "15", "dx": -20.1, "dy": 0, "fontSize": 28}]}
+          }
+        ],
+        "title": {"text": "\\frac{A(*s*)의 질량}{B(*s*)의 질량}", "dx": -70.2, "dy": 65.7, "fontSize": 23.6, "mathSize": 28.7},
+        "tickLength": 0,
+        "crossAt": "min"
+      },
+      "yAxis": {
+        "max": 35.4538829,
+        "unit": 9.22,
+        "min": 11.84,
+        "ticks": [{"at": 26, "label": {"text": "26", "dx": -20.13, "dy": -0.6, "fontSize": 29.19}, "length": 8.5, "side": "positive"}],
+        "title": {"text": "Δ*T*_f\n(상댓값)", "dx": -49.5, "dy": 26.3, "fontSize": 25.056, "mathSize": 28.7, "leading": 32.8},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "어는점 내림",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.0022655, "y": 30.0796963, "out": {"x": 0.15418, "y": -3.80488}},
+            {"x": 0.8163419, "y": 21.0124512, "in": {"x": -0.30557, "y": 1.77115}, "out": {"x": 0.80168, "y": -4.96041}},
+            {"x": 4.3991844, "y": 13.702256, "in": {"x": -1.31462, "y": 0.91063}}
+          ]
+        }
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

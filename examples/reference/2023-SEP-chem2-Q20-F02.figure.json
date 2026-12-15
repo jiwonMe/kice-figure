@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 597, "height": 399},
+  "description": "2023-SEP-chem2-Q20-F02 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 106.72,
+      "y": 287.32145,
+      "xAxis": {
+        "max": 8.5018902,
+        "unit": 55.55,
+        "min": 1,
+        "ticks": [
+          {"at": 1, "label": {"text": "1", "dx": -0.27, "dy": 17.25, "fontSize": 28.028}},
+          {
+            "at": 3,
+            "label": {"text": "3", "dx": 0.23, "dy": 16.55, "fontSize": 26.404},
+            "reading": {
+              "series": "T2",
+              "dot": 4.42,
+              "project": true,
+              "labels": [{"text": "\\frac{1}{4}", "dx": -28, "dy": 21.2, "fontSize": 25.8}],
+              "markers": [{"text": "ㄱ", "dx": 17, "dy": -14.7, "fontSize": 21.4, "circle": 12.7}]
+            }
+          },
+          {
+            "at": 4.2,
+            "label": {"text": "\\frac{21}{5}", "dx": -0.03, "dy": 30.85, "fontSize": 25.83},
+            "reading": {
+              "series": "T1",
+              "dot": 4.2,
+              "project": true,
+              "labels": [{"text": "\\frac{2}{3}", "dx": -28, "dy": -21.2, "fontSize": 26.5}],
+              "markers": [{"text": "ㄴ", "dx": 15.1, "dy": -16.4, "fontSize": 21.4, "circle": 12.8}]
+            }
+          },
+          {
+            "at": 6.3938794,
+            "label": {"text": "*x*", "dx": 0.7, "dy": 11.65, "fontSize": 26.404},
+            "reading": {"series": "T1", "dot": 4.5, "project": true, "labels": [{"text": "*a*", "dx": -28.2, "dy": 0, "fontSize": 28.6}]}
+          }
+        ],
+        "title": {"text": "*P*(atm)", "dx": -39.5, "dy": 19.35, "fontSize": 29.848},
+        "tickLength": 0,
+        "crossAt": "min"
+      },
+      "yAxis": {
+        "max": 2.2386399,
+        "unit": 122.45,
+        "min": 0.021,
+        "title": {"text": "\\frac{A의 질량}{B의 질량}", "dx": -63.27, "dy": 26.8, "fontSize": 24.5},
+        "tickLength": 0,
+        "crossAt": "min"
+      },
+      "series": [
+        {
+          "id": "T1",
+          "kind": "curve",
+          "knots": [
+            {"x": 1.0023402, "y": 1.9511756, "out": {"x": 0.08814, "y": -0.28002}},
+            {"x": 2.3506751, "y": 0.9981335, "in": {"x": -0.79721, "y": 0.26568}, "out": {"x": 0.51075, "y": -0.15843}},
+            {"x": 4.1994599, "y": 0.6688563, "in": {"x": -0.93741, "y": 0.09724}, "out": {"x": 1.17737, "y": -0.12408}},
+            {
+              "x": 7.3083708,
+              "y": 0.4538297,
+              "label": {"text": "*T*_1 K", "dx": 34, "dy": -3.95, "fontSize": 28.812},
+              "in": {"x": -0.98688, "y": 0.03906}
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "kind": "curve",
+          "knots": [
+            {"x": 1.0030603, "y": 0.4840461, "out": {"x": 0.33003, "y": -0.07516}},
+            {"x": 3, "y": 0.2494198, "in": {"x": -1.07586, "y": 0.04727}, "out": {"x": 1.0987, "y": -0.05378}},
+            {
+              "x": 7.3083708,
+              "y": 0.1730621,
+              "label": {"text": "*T*_2 K", "dx": 34, "dy": -2.23, "fontSize": 28.224},
+              "in": {"x": -1.52538, "y": 0.01522}
+            }
+          ],
+          "strokeWidth": 2.5
+        }
+      ],
+      "annotations": [{"x": 263.48, "y": 84.27855, "text": "(나)", "fontSize": 29.4}],
+      "guides": [
+        {
+          "kind": "arrow",
+          "from": {"x": 37.98, "y": -91.82145},
+          "to": {"x": 55.03, "y": -82.02145},
+          "headSize": 8,
+          "strokeWidth": 1
+        },
+        {
+          "kind": "arrow",
+          "from": {"x": 37.58, "y": -60.82145},
+          "to": {"x": 55.03, "y": -60.82145},
+          "headSize": 8,
+          "strokeWidth": 1
+        },
+        {
+          "kind": "arrow",
+          "from": {"x": 37.88, "y": -20.98145},
+          "to": {"x": 55.03, "y": -30.62145},
+          "headSize": 8,
+          "strokeWidth": 1
+        }
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

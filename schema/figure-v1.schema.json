@@ -56996,7 +56996,7 @@
             },
             "strokeWidth": {
               "type": "number",
-              "exclusiveMinimum": 0
+              "minimum": 0
             },
             "arrow": {
               "type": "boolean"
@@ -57509,7 +57509,7 @@
             },
             "strokeWidth": {
               "type": "number",
-              "exclusiveMinimum": 0
+              "minimum": 0
             },
             "arrow": {
               "type": "boolean"
@@ -58024,7 +58024,7 @@
               },
               "strokeWidth": {
                 "type": "number",
-                "exclusiveMinimum": 0
+                "minimum": 0
               },
               "arrow": {
                 "type": "boolean"

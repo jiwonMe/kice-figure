@@ -35,6 +35,7 @@ export interface SignalAxis {
   tickLength?: number;
   tickWidth?: number;
   headSize?: number;
+  /** Zero keeps the ticks, captions and arrowhead without a printed shaft. */
   strokeWidth?: number;
   arrow?: boolean;
   breakAt?: number;

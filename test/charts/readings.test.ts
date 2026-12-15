@@ -131,3 +131,15 @@ test("auxiliary axes read their own units, retaining the axis projection even on
   close(hits[0].point.y, -126);
   close(hits[0].other.y, 0);
 });
+test("a bare arrowhead keeps the printed scale, labels and live reading", async () => {
+  const m = sample();
+  m.xAxis.strokeWidth = 0;
+  m.xAxis.ticks = [{at: 5, label: {text: "100"}, reading: {series: "A", project: true}}];
+  const spec = assertFigureSchema({figureVersion: 1, page: {width: 300, height: 248}, marks: [m]});
+  const svg = await renderSVG(compileFigure(spec));
+  assert.match(svg, /100<\/(?:tspan|text)>/);
+  assert.match(svg, /M220,0L/);
+  assert.equal(signalLayout(m).readings.get(m.xAxis.ticks[0])?.hits.length, 1);
+  m.xAxis.strokeWidth = -1;
+  assert.throws(() => assertFigureSchema({figureVersion: 1, marks: [m]}));
+});

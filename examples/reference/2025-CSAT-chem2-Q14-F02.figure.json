@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 438, "height": 348},
+  "description": "2025-CSAT-chem2-Q14-F02 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 91.23,
+      "y": 238.1664,
+      "xAxis": {
+        "max": 8.3342418,
+        "unit": 40.36,
+        "ticks": [
+          {
+            "at": 0.5,
+            "label": {"text": "\\frac{1}{2}", "dx": 0.09, "dy": 28.12, "fontSize": 25.56},
+            "reading": {"project": true, "labels": [{"text": "4", "dx": -14.1, "dy": 1, "fontSize": 28.2}]}
+          },
+          {
+            "at": 4.8550545,
+            "label": {"text": "*x*", "dx": -0.18, "dy": 21.92, "fontSize": 28.7},
+            "reading": {"project": true, "labels": [{"text": "\\frac{1}{4}", "dx": -17.45, "dy": 3.5, "fontSize": 27.7}]}
+          }
+        ],
+        "title": {"text": "[C]_0(M)", "dx": -43.6, "dy": 24.52, "fontSize": 30.996},
+        "tickLength": 0,
+        "crossAt": "min"
+      },
+      "yAxis": {
+        "max": 6.7043571,
+        "unit": 33.6,
+        "min": -0.176,
+        "title": {"text": "\\frac{*K*}{*Q*_0}", "dx": -26.03, "dy": 27.8, "fontSize": 26.978},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "평형",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.2086224, "y": 5.9745952, "out": {"x": 0.26705, "y": -2.41295}},
+            {"x": 1.3421705, "y": 1.7350119, "in": {"x": -0.56618, "y": 0.81345}, "out": {"x": 0.85845, "y": -1.1475}},
+            {"x": 4.85555, "y": 0.2492976, "in": {"x": -1.59457, "y": 0.16357}, "out": {"x": 0.80188, "y": -0.09732}},
+            {"x": 8.3391972, "y": 0.1031667, "in": {"x": -0.85275, "y": -0.00408}}
+          ],
+          "strokeWidth": 2.35
+        }
+      ],
+      "annotations": [{"x": 168.27, "y": 81.5336, "text": "(나)", "fontSize": 29.4}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

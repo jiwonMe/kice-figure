@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 384, "height": 408},
+  "description": "2023-CSAT-chem2-Q18-F02 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": -735.31,
+      "y": 365.12,
+      "xAxis": {
+        "max": 0.930974,
+        "unit": 1191,
+        "min": 0.76,
+        "ticks": [
+          {
+            "at": 0.8,
+            "label": {"text": "\\frac{4}{5}", "dx": 0, "dy": 31.34, "fontSize": 26.869},
+            "reading": {"project": true, "labels": [{"text": "5", "dx": -13.4, "dy": 0, "fontSize": 27.5}]}
+          },
+          {
+            "at": 0.85714286,
+            "label": {"text": "\\frac{6}{7}", "dx": 0, "dy": 31.34, "fontSize": 27.146},
+            "reading": {"dot": 4.5, "markers": [{"text": "ㄱ", "dx": 19.65, "dy": -15.25, "fontSize": 21.4, "circle": 12.4}]}
+          },
+          {
+            "at": 0.9,
+            "label": {"text": "\\frac{9}{10}", "dx": 0, "dy": 32.34, "fontSize": 27.7},
+            "reading": {"project": true, "labels": [{"text": "\\frac{5}{2}", "dx": -16.3, "dy": 0, "fontSize": 27.5}]}
+          }
+        ],
+        "title": {"text": "기체의 밀도(g/L)", "dx": -102.88, "dy": 74.94, "fontSize": 23.6, "leading": 28, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 6.1998252,
+        "unit": 57.2,
+        "min": 1.8,
+        "title": {"text": "B(*g*)의\n질량(g)", "dx": -72.65, "dy": 126.41, "fontSize": 23.6, "leading": 28.5, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "질량",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.7602099, "y": 6.1979021, "out": {"x": 0.05103, "y": -1.57687}},
+            {"x": 0.9311587, "y": 1.8587413, "in": {"x": -0.05324, "y": 1.02304}}
+          ],
+          "strokeWidth": 2.74
+        }
+      ],
+      "frame": true,
+      "annotations": [{"x": 1012.31, "y": 14.28, "text": "(나)", "fontSize": 29.4}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

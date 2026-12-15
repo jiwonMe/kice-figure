@@ -52,7 +52,7 @@ const axisStyle = {
   breakStyle: {enum: ["wave", "slashes"]},
   farSide: flag,
   headSize: positive,
-  strokeWidth: positive,
+  strokeWidth: zero,
   arrow: flag,
   hidden: flag,
   reverse: flag,

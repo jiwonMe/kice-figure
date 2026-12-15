@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 348, "height": 423},
+  "description": "2027-CSAT-chem2-Q17-F01 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": -401.46,
+      "y": 311.18,
+      "xAxis": {
+        "max": 127.5316127,
+        "unit": 5.773,
+        "min": 93.45401,
+        "ticks": [
+          {
+            "at": 100,
+            "label": {"text": "100", "dx": 0, "dy": 14.12, "fontSize": 29.744},
+            "reading": {
+              "project": true,
+              "labels": [
+                {"text": "*P*", "dx": -15.6, "dy": 0.3, "fontSize": 28.7},
+                {"text": "3*P*", "dx": -23.5, "dy": 1.45, "fontSize": 28.7}
+              ],
+              "dash": [5, 2.45]
+            }
+          },
+          {
+            "at": 120,
+            "label": {"text": "120", "dx": 0, "dy": 14.12, "fontSize": 30.03},
+            "reading": {
+              "project": true,
+              "labels": [
+                {"text": "4*P*", "dx": -23.85, "dy": 0.3, "fontSize": 28.7},
+                {"text": "10*P*", "dx": -30.5, "dy": 1.45, "fontSize": 28.7}
+              ],
+              "dash": [5, 2.45]
+            }
+          }
+        ],
+        "title": {"text": "온도(K)", "dx": -41.98, "dy": 44.22, "fontSize": 25.488, "leading": 28, "mathSize": 28.7},
+        "tickLength": 0,
+        "headSize": 12,
+        "strokeWidth": 0
+      },
+      "yAxis": {
+        "max": 11.0366569,
+        "unit": 27.28,
+        "title": {"text": "증기\n압력\n(atm)", "dx": -91.85, "dy": 41.3, "fontSize": 24.78, "leading": 29.2, "mathSize": 28.7},
+        "tickLength": 0,
+        "crossAt": "min"
+      },
+      "series": [
+        {
+          "id": "Ⅰ",
+          "kind": "curve",
+          "knots": [
+            {"x": 96.7122813, "y": 0.7379032, "out": {"x": 10.33917, "y": 0.69344}},
+            {"x": 122.6190889, "y": 4.6147361, "in": {"x": -7.58254, "y": -1.84941}}
+          ],
+          "strokeWidth": 2.4
+        },
+        {
+          "id": "Ⅱ",
+          "kind": "curve",
+          "knots": [
+            {"x": 96.7122813, "y": 2.3489736, "out": {"x": 12.00191, "y": 2.0287}},
+            {"x": 121.4550494, "y": 10.8115836, "in": {"x": -5.60662, "y": -3.00902}}
+          ],
+          "strokeWidth": 2.5
+        }
+      ],
+      "annotations": [{"x": 526.86, "y": 1.52, "text": "0", "fontSize": 27.5}, {"x": 636.66, "y": 82.07, "text": "(가)", "fontSize": 29.4}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}

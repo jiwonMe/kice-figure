@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 579, "height": 387},
+  "description": "2025-CSAT-chem2-Q17-F01 · 두 변수의 함수·관계 곡선 · 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 207.42,
+      "y": 282.31,
+      "xAxis": {
+        "max": 357.18,
+        "unit": 1,
+        "ticks": [
+          {
+            "at": 74.64,
+            "label": {"text": "\\frac{1}{18}", "dx": -0.06, "dy": 33.79, "fontSize": 26.404},
+            "reading": {"series": "HA", "dot": 4.35, "project": true, "labels": [{"text": "3", "dx": -14.9, "dy": 0, "fontSize": 28.5}]}
+          },
+          {
+            "at": 250,
+            "label": {"text": "\\frac{1}{7}", "dx": -0.22, "dy": 33.79, "fontSize": 26.404},
+            "reading": {"series": "HA", "dot": 4.35, "markers": [{"text": "Q", "dx": 3.85, "dy": -20.1, "fontSize": 29}]}
+          },
+          {
+            "at": 297.31,
+            "label": {"text": "\\frac{1}{6}", "dx": -0.13, "dy": 33.79, "fontSize": 26.404},
+            "reading": {
+              "series": "HB",
+              "dot": 4.35,
+              "project": true,
+              "labels": [{"text": "*y*", "dx": -14.77, "dy": -1.6, "fontSize": 28.7}],
+              "markers": [{"text": "P", "dx": 7.25, "dy": -19.9, "fontSize": 28.7}]
+            }
+          }
+        ],
+        "title": {"text": "혼합 용액의 [Na^{+}](M)", "dx": -114.1, "dy": 81.89, "fontSize": 24.78, "leading": 28, "mathSize": 28.7},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 6.4698481,
+        "unit": 42.12,
+        "title": {"text": "\\frac{[HA]}{[A^{−}]}  또는  \\frac{[HB]}{[B^{−}]}", "dx": -102.42, "dy": 33.7, "fontSize": 28.7},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "HA",
+          "kind": "curve",
+          "knots": [
+            {
+              "x": 37.98,
+              "y": 5.387227,
+              "label": {"text": "HA", "dx": -4.9, "dy": -17.3, "fontSize": 30.422},
+              "out": {"x": 8.561, "y": -0.88124}
+            },
+            {"x": 74.68, "y": 2.9997626, "in": {"x": -16.651, "y": 0.67113}, "out": {"x": 52.006, "y": -2.29879}},
+            {"x": 291.06, "y": 0.1177588, "in": {"x": -63.168, "y": 0.13927}}
+          ],
+          "strokeWidth": 2.56,
+          "dash": [8.2, 3.2]
+        },
+        {
+          "id": "HB",
+          "kind": "curve",
+          "knots": [
+            {
+              "x": 149.78,
+              "y": 5.2542735,
+              "label": {"text": "HB", "dx": -4, "dy": -22.9, "fontSize": 29.848},
+              "out": {"x": 39.577, "y": -1.60449}
+            },
+            {"x": 337.75, "y": 1.6153846, "in": {"x": -88.383, "y": 0.69314}}
+          ],
+          "strokeWidth": 2.5
+        }
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44
+    }
+  ]
+}
