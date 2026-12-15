@@ -15,7 +15,9 @@ export function portraitSVG(m: Presenter) {
     .map(({part, d, fill, opacity}, i) => {
       let paint = typeof fill === "string" ? fill : "";
       if (typeof fill !== "string") {
-        const id = "weave-" + i;
+        // IDs must be unique across both <defs> and <path>. A self-reference
+        // silently removes the shirt pattern in some standalone SVG renderers.
+        const id = "gradient-" + i;
         const stops = fill.stops.map((v) => `<stop offset="${v.offset}" stop-color="${v.color}"/>`).join("");
         defs.push(`<linearGradient id="${id}" x1="0" y1="0" x2="${fill.x2}" y2="${fill.y2}">${stops}</linearGradient>`);
         paint = `url(#${id})`;

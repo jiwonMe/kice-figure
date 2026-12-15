@@ -142,6 +142,11 @@ test("the standalone artwork uses the same Bézier paths and paper-free viewBox 
       facing: s.facing === "left" ? "right" : "left",
     };
     const svg = portraitSVG(m);
+    const ids = [...svg.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(ids.length, new Set(ids).size, pose);
+    for (const [, target] of svg.matchAll(/url\(#([^)]+)\)/g)) {
+      assert.ok(svg.includes('<linearGradient id="' + target + '"'), pose);
+    }
     assert.doesNotMatch(svg, /<image\b|data:image|base64|<text\b|<foreignObject|undefined|NaN|Infinity/);
     assert.match(svg, /scale\(-1 1\)/);
     assert.ok(svg.includes('viewBox="0 0 ' + s.width + " " + s.height + '"'));
@@ -149,6 +154,9 @@ test("the standalone artwork uses the same Bézier paths and paper-free viewBox 
     assert.deepEqual([a.width, a.height], [s.width, s.height]);
     if (pose === "discussion") {
       assert.match(svg, /linearGradient/);
+      // Mirrored sweater, between the collar and first diagonal crease.
+      const cloth = a.data[4 * (115 * a.width + (s.width - 99))];
+      assert.ok(cloth > 180 && cloth < 250, "Expected the weave over the white silhouette: " + cloth);
       assert.doesNotMatch(portraitSVG({...m, texture: false}), /linearGradient/);
     }
   }
