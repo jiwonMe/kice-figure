@@ -1,3 +1,5 @@
+import {parabolaTangent, projection} from "./math/calculus.js";
+import {normal, discrete} from "./math/distribution.js";
 import {section, box} from "./math/spatial.js";
 import {functions, piecewise} from "./math/graphs.js";
 import {tangents, commonChord} from "./math/circles.js";
@@ -9,6 +11,10 @@ import type {Subject, Tool} from "./model.js";
 
 export const catalog: readonly Tool[] = [
   tokens,
+  parabolaTangent,
+  projection,
+  normal,
+  discrete,
   section,
   box,
   functions,

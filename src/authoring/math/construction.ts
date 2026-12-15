@@ -70,7 +70,8 @@ export const shade = (id: string, x: number | string, y: number | string, paths:
   (hatch ? 'fillOpacity=1, pattern="hatch")' : "fillOpacity=0.16)");
 export const segment = (a: string, b: string) => `${a + b}: Segment(${a} -> ${b})`;
 export function valueLabel(id: string, text: string, where: Position) {
-  return tag(id, `label="$${text}$", labelPosition="${where}", pointSize=0`);
+  const display = text.startsWith("${") ? text : "$" + text + "$";
+  return tag(id, `label="${display}", labelPosition="${where}", pointSize=0`);
 }
 // Keep a real chord for later snaps and fill boundaries. Printing a shorter
 // dependent segment keeps the ink out of hollow endpoints and right angles.

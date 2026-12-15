@@ -5,6 +5,8 @@ import {catalog} from "../../src/authoring/catalog.js";
 import {exampleCall} from "../../src/authoring/model.js";
 import {inspectMath} from "../../src/math/inspect.js";
 import {coordinates, length} from "../../src/math/coordinates.js";
+import {setInputs} from "../../src/math/parameters.js";
+import {normalSettings} from "../../src/probability/distribution.js";
 import {renderMath} from "../../src/math/render.js";
 import {sectionGeometry} from "../../src/math/sections/geometry.js";
 import type {MathDiagramMark} from "../../src/math/types.js";
@@ -121,4 +123,57 @@ test("all four section vertices divide corresponding edges in the same proportio
   near(g.slice.x, 1.5);
   near(g.slice.height, Math.sqrt(2.5) / 2);
   assert.throws(() => build("crossSection", {expression: "x-1", start: 0, end: 4}));
+});
+test("moving an exterior point updates both tangencies and the bounded face", async () => {
+  const m = build("parabolaTangent", {a: 0.5, px: 0, py: -2, area: true});
+  assert(m.type === "mathDiagram");
+  for (const py of [-2, -1.5]) {
+    const {points: p} = await measure({...m, dsl: setInputs(m.dsl, {py})});
+    near(p.P.y, py);
+    near(p.A.x, -Math.sqrt(-2 * py));
+    near(p.B.x, -p.A.x);
+    for (const q of [p.A, p.B]) {
+      near(q.y, 0.5 * q.x ** 2);
+      near((q.y - py) / q.x, q.x);
+    }
+  }
+  assert.throws(() => build("parabolaTangent", {a: 1, px: 0, py: 3}), /접선/);
+});
+test("coordinate labels follow the same graph parameter as the projected point", async () => {
+  const m = build("functionPoint", {f: "x^2-2", x: -1, minX: -2.1, maxX: 2, labels: "number"});
+  assert(m.type === "mathDiagram");
+  assert.match(m.dsl, /inputY = inputX\^2-2/);
+  const {points: q} = await measure({...m, dsl: setInputs(m.dsl, {inputX: -0.75})});
+  near(q.P.x, -0.75);
+  near(q.H.x, q.P.x);
+  near(q.H.y, 0);
+  near(q.K.x, 0);
+  near(q.K.y, q.P.y);
+  near(q.K.y, 0.75 ** 2 - 2);
+});
+test("a normal distribution has the requested table areas and exact shaded cutoffs", () => {
+  const {doc} = compose({panels: [{tool: "normal", args: {show: "both", interval: [-0.83, 1.27], z: [0.6, 1, 1.96]}}]});
+  const [m, t] = doc.marks!;
+  assert(m.type === "signalPlot" && t.type === "table");
+  const data = normalSettings(t);
+  assert(data?.matches);
+  assert.equal(data.body[2].cells[1], "0.4750");
+  const curve = m.series[1];
+  assert(curve.kind === "curve" && curve.fill);
+  assert.equal(curve.knots[0].x, -0.83);
+  assert.equal(curve.knots.at(-1)!.x, 1.27);
+  for (const {x, y} of curve.knots) near(y, Math.exp((-x * x) / 2) / Math.sqrt(2 * Math.PI), 1e-9);
+  assert.throws(() => build("normal", {show: "curve", interval: [2, 1]}));
+});
+test("discrete distributions preserve unknowns and reject duplicate or impossible masses", () => {
+  const make = (probabilities: string[], outcomes = ["0", "1", "2"]) => build("discrete", {probabilities, outcomes});
+  const t = make(["1/4", "?", "a"]);
+  assert(t.type === "table" && t.rows);
+  assert.equal(t.rows[1].cells[2], "");
+  assert.equal(t.rows[1].cells[3], "$a$");
+  make(["1/6", "1/2", "1/3"]);
+  assert.throws(() => make(["1/2", "1/2", "1/2"]));
+  assert.throws(() => make(["1/6", "1/3", "1/2"], ["0", "1", "1"]));
+  assert.throws(() => make(["-0.5", "1/2", "?"]));
+  assert.throws(() => make(["1/0", "1/2", "a"]));
 });
