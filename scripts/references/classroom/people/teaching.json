@@ -1,0 +1,94 @@
+{
+  "tieClass": {
+    "id": "2023-JUN-jungchi-Q08-S01",
+    "box": [530, 8, 679, 289],
+    "facing": "left",
+    "title": "넥타이를 맨 발표자",
+    "keywords": "학생 셔츠 안경 칠판 강의",
+    "subject": "정치와법"
+  },
+  "rollScreen": {
+    "id": "2023-SEP-dongasa-Q11-S01",
+    "box": [11, 132, 179, 464],
+    "facing": "right",
+    "title": "스크린 옆 교사",
+    "keywords": "교사 선생님 수업 여성",
+    "hand": [174, 221],
+    "subject": "동아시아사"
+  },
+  "shortHair": {
+    "id": "2023-SEP-jungchi-Q05-S01",
+    "box": [12, 11, 167, 244],
+    "facing": "right",
+    "title": "단발머리 교사",
+    "keywords": "교사 선생님 수업 여성",
+    "hand": [162, 106],
+    "solid": [
+      [
+        [129, 122],
+        [135, 112],
+        [139, 107],
+        [147, 106],
+        [156, 107],
+        [149, 115],
+        [145, 120],
+        [132, 127]
+      ]
+    ],
+    "subject": "정치와법"
+  },
+  "folderLesson": {
+    "id": "2024-CSAT-sahoe-Q03-S01",
+    "box": [598, 100, 765, 340],
+    "facing": "left",
+    "title": "교재를 든 교사",
+    "keywords": "교사 선생님 여성 강의",
+    "hand": [603, 183],
+    "subject": "사회·문화"
+  },
+  "classNote": {
+    "id": "2025-SEP-dongasa-Q19-S01",
+    "box": [6, 195, 202, 485],
+    "facing": "right",
+    "title": "셔츠를 입은 교사",
+    "keywords": "교사 선생님 남성 판서",
+    "hand": [198, 297],
+    "subject": "동아시아사"
+  },
+  "pointerLab": {
+    "id": "2023-SEP-physics1-Q01-S01",
+    "box": [37, 95, 202, 321],
+    "facing": "right",
+    "title": "안경을 쓴 과학 교사",
+    "keywords": "물리 수업 선생님 여성 실험",
+    "hand": [197, 193],
+    "subject": "물리학Ⅰ"
+  },
+  "labTalk": {
+    "id": "2024-JUN-chem2-Q13-S01",
+    "box": [9, 89, 195, 363],
+    "facing": "right",
+    "title": "자료를 든 과학 교사",
+    "keywords": "화학 수업 선생님 남성 실험",
+    "hand": [191, 221],
+    "subject": "화학Ⅱ"
+  },
+  "standingClass": {
+    "id": "2025-JUN-sahoe-Q14-F01",
+    "box": [9, 159, 212, 427],
+    "facing": "right",
+    "title": "손을 들어 설명하는 교사",
+    "keywords": "교사 선생님 칠판 여성",
+    "hand": [198, 264],
+    "subject": "사회·문화"
+  },
+  "graphTutor": {
+    "id": "2027-SEP-kyungje-Q08-F01",
+    "box": [478, 12, 670, 290],
+    "facing": "left",
+    "title": "경제 교사",
+    "keywords": "교사 강의 그래프 남성",
+    "hand": [489, 148],
+    "subject": "경제"
+  }
+}

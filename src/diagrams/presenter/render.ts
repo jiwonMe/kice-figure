@@ -1,11 +1,8 @@
 import type {LinearGradient} from "vega";
 import {DiagramPainter} from "../../graphics/diagram.js";
-import type {ExamPresenterMark as Presenter, PresenterPose} from "./types.js";
+import type {ExamPresenterMark as Presenter} from "./types.js";
 import {presenterLayout} from "./geometry.js";
-import art from "./paths.json" with {type: "json"};
-
-type Path = {part: string; fill: string; d: string; opacity?: number; stops?: number[][]; vertical?: boolean};
-const drawings: Record<PresenterPose, Path[]> = art;
+import {portraitDrawing} from "./portrait-library.js";
 
 export function portraitPaths(m: Pick<Presenter, "pose" | "ink" | "shading" | "texture">) {
   const strength = m.shading ?? 1;
@@ -15,12 +12,12 @@ export function portraitPaths(m: Pick<Presenter, "pose" | "ink" | "shading" | "t
       .toString(16)
       .padStart(2, "0")
       .repeat(3);
-  return drawings[m.pose].flatMap((p) => {
+  return portraitDrawing(m.pose).flatMap((p) => {
     const {d, part, opacity, stops, vertical} = p;
     if (part === "weave" && vertical && (m.texture === false || !strength)) return [];
     let fill: string | LinearGradient;
     if (part === "ink") fill = m.ink ?? p.fill;
-    else if (stops && m.texture !== false && strength)
+    else if (stops && (part !== "weave" || m.texture !== false) && strength)
       fill = {
         gradient: "linear",
         x1: 0,

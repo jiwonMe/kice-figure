@@ -1,0 +1,235 @@
+{
+  "handSpeech": {
+    "id": "2023-SEP-saengwun-Q13-S01",
+    "box": [541, 9, 728, 278],
+    "facing": "left",
+    "title": "손을 든 강연자",
+    "keywords": "강연 정장 남성 손짓 학자",
+    "hand": [545, 77],
+    "subject": "생활과윤리"
+  },
+  "lectureNote": {
+    "id": "2023-CSAT-saengwun-Q17-S01",
+    "box": [457, 39, 742, 361],
+    "facing": "left",
+    "title": "원고를 든 강연자",
+    "keywords": "강연 남성 설명 교수",
+    "hand": [462, 170],
+    "subject": "생활과윤리"
+  },
+  "standMic": {
+    "id": "2024-JUN-saengwun-Q10-S01",
+    "box": [559, 169, 768, 457],
+    "facing": "left",
+    "title": "손짓하는 연사",
+    "keywords": "강단 연설 발표 강의 남성",
+    "tones": [155, 199, 227, 240],
+    "floor": 150,
+    "subject": "생활과윤리"
+  },
+  "bluntSpeech": {
+    "id": "2024-SEP-saengwun-Q16-S01",
+    "box": [528, 89, 740, 430],
+    "facing": "left",
+    "title": "원고를 읽는 연사",
+    "keywords": "강단 발표 연단 설명 남성",
+    "surfaces": [
+      {
+        "y": 257,
+        "stops": [
+          [0, 127],
+          [0.23, 139],
+          [0.53, 182],
+          [0.85, 224],
+          [1, 240]
+        ],
+        "vertical": true
+      }
+    ],
+    "subject": "생활과윤리"
+  },
+  "lectern": {
+    "id": "2024-SEP-yulli-Q05-S01",
+    "box": [7, 20, 245, 290],
+    "facing": "left",
+    "title": "수염을 기른 연사",
+    "keywords": "강단 설명 연설 남성",
+    "subject": "윤리와사상"
+  },
+  "bookTalk": {
+    "id": "2024-CSAT-saengwun-Q20-S01",
+    "box": [506, 9, 758, 334],
+    "facing": "left",
+    "title": "서류를 든 연사",
+    "keywords": "강연 연단 발표 남성 발언",
+    "subject": "생활과윤리"
+  },
+  "historicRobe": {
+    "id": "2024-CSAT-yulli-Q04-S01",
+    "box": [23, 39, 225, 258],
+    "facing": "right",
+    "title": "모자를 쓴 연사",
+    "keywords": "역사 르네상스 연설 남성",
+    "subject": "윤리와사상"
+  },
+  "standingMic": {
+    "id": "2025-JUN-saengwun-Q06-S01",
+    "box": [522, 9, 761, 299],
+    "facing": "left",
+    "title": "콧수염을 기른 연사",
+    "keywords": "강연 연단 연설 강의 남성",
+    "surfaces": [
+      {
+        "y": 194,
+        "stops": [
+          [0, 222],
+          [0.44, 224],
+          [1, 177]
+        ]
+      },
+      {
+        "y": 258,
+        "stops": [
+          [0, 215],
+          [1, 185]
+        ]
+      }
+    ],
+    "subject": "생활과윤리"
+  },
+  "handRight": {
+    "id": "2025-JUN-yulli-Q20-S01",
+    "box": [9, 90, 237, 369],
+    "facing": "right",
+    "title": "옆을 가리키는 연사",
+    "keywords": "강의 연단 연설 남성",
+    "hand": [233, 269],
+    "subject": "윤리와사상"
+  },
+  "lecternMic": {
+    "id": "2025-JUN-sahoe-Q17-S01",
+    "box": [573, 98, 765, 361],
+    "facing": "left",
+    "title": "마이크 앞의 연사",
+    "keywords": "강연 발표 연설 남성",
+    "subject": "사회·문화"
+  },
+  "explainRostrum": {
+    "id": "2025-SEP-saengwun-Q05-S01",
+    "box": [475, 87, 764, 447],
+    "facing": "left",
+    "title": "단상에서 설명하는 연사",
+    "keywords": "강연 발표 남성 교수",
+    "subject": "생활과윤리"
+  },
+  "professor": {
+    "id": "2025-SEP-segyesa-Q13-S01",
+    "box": [5, 39, 254, 327],
+    "facing": "right",
+    "title": "안경을 쓴 연사",
+    "keywords": "교탁 발언 교수 남성",
+    "subject": "세계사"
+  },
+  "deskRight": {
+    "id": "2025-CSAT-yulli-Q08-S01",
+    "box": [7, 45, 267, 349],
+    "facing": "right",
+    "title": "오른쪽을 가리키는 연사",
+    "keywords": "연설 연단 발언 남성",
+    "hand": [262, 183],
+    "subject": "윤리와사상"
+  },
+  "openPalm": {
+    "id": "2026-JUN-yulli-Q13-S01",
+    "box": [543, 97, 772, 394],
+    "facing": "left",
+    "title": "손바닥을 펼친 연사",
+    "keywords": "강연 연단 교수 발표 남성",
+    "hand": [548, 186],
+    "subject": "윤리와사상"
+  },
+  "theoretic": {
+    "id": "2026-SEP-saengwun-Q11-S01",
+    "box": [529, 17, 771, 325],
+    "facing": "left",
+    "title": "주장을 펴는 연사",
+    "keywords": "강연 연단 발표 남성",
+    "subject": "생활과윤리"
+  },
+  "longBeard": {
+    "id": "2026-CSAT-saengwun-Q03-S01",
+    "box": [505, 55, 770, 391],
+    "facing": "left",
+    "title": "긴 수염의 연사",
+    "keywords": "연설 강연 역사 연단 남성",
+    "hand": [510, 214],
+    "subject": "생활과윤리"
+  },
+  "speechNotes": {
+    "id": "2026-CSAT-yulli-Q13-S01",
+    "box": [560, 80, 773, 356],
+    "facing": "right",
+    "title": "연단에서 낭독하는 연사",
+    "keywords": "연설 연단 발표 강연 남성",
+    "subject": "윤리와사상"
+  },
+  "womanSpeech": {
+    "id": "2027-JUN-saengwun-Q03-S01",
+    "box": [501, 20, 759, 349],
+    "facing": "left",
+    "title": "정면을 보는 연사",
+    "keywords": "강연 연단 발표 여성",
+    "surfaces": [
+      {
+        "y": 192,
+        "stops": [
+          [0, 193],
+          [0.44, 191],
+          [1, 178]
+        ]
+      },
+      {
+        "y": 256,
+        "stops": [
+          [0, 194],
+          [0.44, 196],
+          [1, 162]
+        ]
+      }
+    ],
+    "subject": "생활과윤리"
+  },
+  "secondSpeech": {
+    "id": "2027-SEP-saengwun-Q03-S01",
+    "box": [529, 137, 763, 430],
+    "facing": "left",
+    "title": "의견을 말하는 연사",
+    "keywords": "강연 연단 발표 여성",
+    "subject": "생활과윤리"
+  },
+  "pointLeft": {
+    "id": "2027-SEP-yulli-Q16-S01",
+    "box": [543, 80, 736, 384],
+    "facing": "left",
+    "title": "발언하는 연사",
+    "keywords": "강연 연단 남성",
+    "hand": [547, 194],
+    "subject": "윤리와사상"
+  },
+  "flowerSpeech": {
+    "id": "2027-CSAT-saengwun-Q03-S01",
+    "box": [481, 51, 774, 377],
+    "facing": "left",
+    "title": "장미를 든 연사",
+    "keywords": "강연 연단 발표 역사 남성",
+    "subject": "생활과윤리"
+  },
+  "historian": {
+    "id": "2027-CSAT-yulli-Q19-S01",
+    "box": [580, 5, 774, 270],
+    "facing": "right",
+    "title": "책상 앞 강연자",
+    "keywords": "강연 교탁 강의 남성",
+    "subject": "윤리와사상"
+  }
+}

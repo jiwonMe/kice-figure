@@ -4,6 +4,7 @@ import {recover} from "./line-field.mjs";
 import {woven} from "./woven.mjs";
 import {inside} from "./source.mjs";
 import {contour, expand, mono} from "./curves.mjs";
+import {cutout, palette as paperTones} from "./cutout.mjs";
 import {poses} from "./poses.mjs";
 
 const tones = {
@@ -49,20 +50,22 @@ export function outline(scan, pose) {
   return insideBody;
 }
 
-export function portrait(sheet, key) {
-  const pose = poses[key],
-    [left, top, right, bottom] = pose.box;
+export function portrait(sheet, key, pose = poses[key]) {
+  const [left, top, right, bottom] = pose.box;
+  const classic = !!tones[key];
   const scan = sheet.scan(pose.box);
   const {w, h, gray} = scan;
-  const body = outline(scan, pose);
-  const palette = tones[key];
+  const body = classic ? outline(scan, pose) : cutout(scan, pose);
+  const palette = pose.tones ?? tones[key] ?? paperTones(gray);
+  const floor = pose.floor ?? (classic ? 144 : Math.max(84, Math.min(144, palette[0])));
+  const fine = !classic && (pose.fine ?? (w < 435 || h < 410));
   const paths = [];
   const add = (part, tone, field, opts) => {
     const d = contour(scan, field, {x: left, y: top, ...opts});
     if (d) paths.push({part, fill: mono(tone), d});
   };
   const soft = !!pose.back || key === "talk";
-  const nib = soft ? 2 : 3;
+  const nib = pose.nib ?? (soft || fine ? 2 : 3);
   const high = expand(gray, w, h, nib);
   const base = expand(high, w, h, nib, Math.min);
   const ink = new Uint8Array(w * h).fill(255);
@@ -71,7 +74,7 @@ export function portrait(sheet, key) {
   const interior = expand(full, w, h, 1);
   for (let k = 0; k < w * h; k++) {
     if (!body[k] || clearDetails(key, scan.xs[k % w], scan.ys[Math.floor(k / w)])) continue;
-    const ground = Math.max(base[k], 144);
+    const ground = Math.max(base[k], floor);
     ink[k] = Math.min(255, Math.round((255 * gray[k]) / ground));
     shade[k] = interior[k] && gray[k] > 151 ? 255 : base[k];
     if (
@@ -83,31 +86,53 @@ export function portrait(sheet, key) {
       shade[k] = 255;
   }
   add("paper", 255, interior, {turd: 11, fit: 0.6, alpha: 1.21});
+  // The printed fronts of some lecterns are airbrushed. Replace the
+  // entire flat surface with a gradient clipped by its measured outline.
+  for (const {y, stops, vertical = false} of [...(pose.surfaces ?? [])].reverse()) {
+    const mask = new Uint8Array(w * h).fill(255);
+    for (let k = 0; k < mask.length; k++) {
+      if (scan.ys[Math.floor(k / w)] < y + top || !body[k] || shade[k] > 249) continue;
+      mask[k] = 0;
+      shade[k] = 255;
+    }
+    const d = contour(scan, mask, {x: left, y: top, turd: 50, fit: 0.64, alpha: 1.1});
+    if (d) paths.push({part: "shade", fill: mono(stops[0][1]), d: fair(d), stops, vertical});
+  }
   // Separate tonal regions from the linework so a change of ink colour
   // cannot alter the shirt, skirt or shadows.
   for (let i = palette.length - 1; i >= 0; i--) {
     const tone = palette[i],
       level = (tone + (palette[i + 1] ?? 255)) / 2;
-    add("shade", tone, shade, {level, turd: soft ? 18 : 33, fit: 0.68, alpha: 1.24});
+    add("shade", tone, shade, {level, turd: fine ? 13 : soft ? 18 : 33, fit: 0.68, alpha: 1.24});
   }
   if (key === "discussion") paths.push(...woven(scan, body, pose.box));
 
   const zoom = 4;
-  const field = recover(ink, w, h, {reach: soft ? 2.55 : 3, threshold: 130, denoise: 0.035, zoom});
+  const field = recover(ink, w, h, {
+    reach: soft || fine ? 2.55 : 3,
+    threshold: pose.threshold ?? 130,
+    denoise: 0.035,
+    zoom,
+  });
   const d = contour({...scan, w: w * zoom, h: h * zoom, sx: scan.sx * zoom, sy: scan.sy * zoom}, field, {
     x: left,
     y: top,
-    turd: 1.2 * zoom * zoom,
+    turd: (fine ? 0.72 : 1.2) * zoom * zoom,
     alpha: 1.18,
-    fit: zoom * 0.49,
+    fit: zoom * (fine ? 0.37 : 0.49),
   });
-  paths.push({part: "ink", fill: mono(soft ? 12 : 5), d});
+  paths.push({part: "ink", fill: mono(pose.ink ?? (soft ? 12 : 5)), d});
   for (const path of paths)
     if (!path.stops)
       path.d = fair(
         path.d,
         path.part === "ink"
-          ? {step: 0.15, sigma: 0.49, tolerance: 0.082, dust: 0.176}
+          ? {
+              step: fine ? 0.126 : 0.15,
+              sigma: pose.sigma ?? (fine ? 0.335 : 0.49),
+              tolerance: fine ? 0.068 : 0.082,
+              dust: fine ? 0.085 : 0.176,
+            }
           : {sigma: 0.46, tolerance: 0.098, dust: 0.42},
       );
   paths.push(...retouch(key, pose));
@@ -115,6 +140,9 @@ export function portrait(sheet, key) {
   return {
     source: pose.id,
     title: pose.title,
+    group: pose.group,
+    keywords: pose.keywords,
+    subject: pose.subject,
     width: right - left,
     height: bottom - top,
     left,

@@ -1,50 +1,76 @@
 import {writeFileSync, mkdirSync} from "node:fs";
 import {join} from "node:path";
 import {poses, poseInfo} from "../../../dist/src/diagrams/presenter/geometry.js";
+import {portraitEntry, portraitGroups} from "../../../dist/src/diagrams/presenter/catalog.js";
 import {portraitSVG} from "../../../dist/src/diagrams/presenter/svg.js";
+import {assertFigureSchema} from "../../../dist/src/index.js";
 
 const folder = process.argv[2] ?? "test-results/kice-classroom";
-mkdirSync(join(folder, "portraits"), {recursive: true});
+for (const dir of ["portraits", "collections"]) mkdirSync(join(folder, dir), {recursive: true});
+const round = (n) => Math.round(n * 1e4) / 1e4;
 const people = poses.map((pose, i) => {
   const p = poseInfo(pose);
   const svg = portraitSVG({type: "examPresenter", pose, x: 0, y: 0, height: p.height});
-  writeFileSync(join(folder, "portraits", String(i + 1).padStart(2, "0") + "-" + pose + ".svg"), svg);
-  return {pose, ...p};
+  if (/<image\b|data:|base64|NaN|Infinity/.test(svg)) throw Error("Expected plain vector art " + pose);
+  const file = `portraits/${String(i + 1).padStart(3, "0")}-${pose}.svg`;
+  writeFileSync(join(folder, file), svg);
+  return {pose, ...p, file, reference: portraitEntry(pose).sourceCaption};
 });
-const gap = 18;
-const teachers = people.filter((p) => p.hand),
-  students = people.filter((p) => !p.hand);
-const width = teachers.reduce((w, p) => w + p.width + gap, gap);
-const ruler = (group, bottom) => {
-  const pitch = (width - group.reduce((w, p) => w + p.width, 0)) / (group.length + 1);
-  let x = pitch;
-  return group.map(({pose, width: w, height: h}) => {
-    const m = {type: "examPresenter", x: +x.toFixed(3), y: bottom - h, pose, height: h};
-    x += w + pitch;
-    return m;
+
+function sheet(items, name, title, columns) {
+  const rows = Math.ceil(items.length / columns);
+  const pitch = 192,
+    gap = 16;
+  const width = columns * pitch + gap,
+    height = rows * 226 + gap;
+  const marks = items.map((p, i) => {
+    const scale = Math.min((pitch - gap) / p.width, 210 / p.height);
+    const left = (i % columns) * pitch + gap;
+    const bottom = (1 + Math.floor(i / columns)) * 226;
+    return {
+      type: "examPresenter",
+      pose: p.pose,
+      name: p.title,
+      x: round(left + (pitch - gap - scale * p.width) / 2),
+      y: round(bottom - p.height * scale),
+      height: round(p.height * scale),
+    };
   });
-};
-const bottom = Math.max(...teachers.map((p) => p.height)) + gap;
-const height = bottom + gap * 3 + Math.max(...students.map((p) => p.height));
-const marks = [...ruler(teachers, bottom), ...ruler(students, height - gap)];
-writeFileSync(
-  join(folder, "portraits.figure.json"),
-  JSON.stringify(
-    {figureVersion: 1, page: {width, height}, description: "교실 인물 삽화 · 교사와 학생 아홉 명", marks},
-    null,
-    2,
-  ) + "\n",
+  const doc = {figureVersion: 1, page: {width, height}, description: title, marks};
+  assertFigureSchema(doc);
+  writeFileSync(join(folder, name + ".figure.json"), JSON.stringify(doc, null, 2) + "\n");
+  const body = marks
+    .map((m) => {
+      const inner = portraitSVG(m)
+        .replace(/<svg [^>]+>/, "")
+        .replace("</svg>", "");
+      const scale = m.height / poseInfo(m.pose).height;
+      const id = m.pose;
+      return `<g id="${id}" transform="translate(${m.x} ${m.y}) scale(${scale})">${inner.replaceAll('id="', 'id="' + id + "-").replaceAll("url(#", "url(#" + id + "-")}</g>`;
+    })
+    .join("\n");
+  writeFileSync(
+    join(folder, name + ".svg"),
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">\n<title>${title}</title>\n${body}\n</svg>\n`,
+  );
+}
+function csv(row) {
+  return row.map((s) => '"' + String(s).replaceAll('"', '""') + '"').join(",");
+}
+const entries = people.map((p) =>
+  csv([p.file, p.pose, p.title, portraitGroups[p.group], p.reference, p.source, p.keywords, p.width, p.height]),
 );
-const body = marks
-  .map((m) => {
-    const svg = portraitSVG(m)
-      .replace(/<svg [^>]+>/, "")
-      .replace("</svg>", "");
-    // Keep gradient and layer IDs unique when more than one master is reused.
-    return `<g id="${m.pose}" transform="translate(${m.x} ${m.y})">${svg.replaceAll('id="', 'id="' + m.pose + "-").replaceAll("url(#", "url(#" + m.pose + "-")}</g>`;
-  })
-  .join("\n");
-writeFileSync(
-  join(folder, "portraits.svg"),
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">\n<title>교실 인물 삽화</title>\n${body}\n</svg>\n`,
+const header = csv(["파일", "pose", "인물", "분류", "출처", "문항 ID", "검색어", "너비", "높이"]);
+writeFileSync(join(folder, "index.csv"), "\ufeff" + [header, ...entries].join("\r\n") + "\r\n");
+sheet(people, "portraits", "기출 인물 삽화 · " + people.length + "개", Math.ceil(Math.sqrt(people.length * 1.32)));
+for (const [group, title] of Object.entries(portraitGroups)) {
+  const set = people.filter((p) => p.group === group);
+  sheet(set, "collections/" + group, "기출 인물 삽화 · " + title, Math.ceil(Math.sqrt(set.length * 1.4)));
+}
+console.log(
+  "Exported",
+  people.length,
+  "standalone SVGs and",
+  1 + Object.keys(portraitGroups).length,
+  "editable sheets.",
 );

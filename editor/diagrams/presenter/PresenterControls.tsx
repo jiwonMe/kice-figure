@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, Crosshair, RotateCcw } from 'lucide-react'
-import { poseInfo, poses, presenterLayout, reframePresenter } from '../../../src/diagrams/presenter/geometry'
+import { ArrowLeft, ArrowRight, Crosshair, RotateCcw } from 'lucide-react'
+import { presenterHeight, presenterLayout, reframePresenter } from '../../../src/diagrams/presenter/geometry'
 import type { ExamPresenterMark as Presenter, PresenterPose } from '../../../src/diagrams/presenter/types'
 import { controls, type ScienceProps } from '../../properties/ScienceFields'
 import { Numeric, Section } from '../../properties/PropertyControls'
 import { PaintField } from '../../properties/PaintField'
-import { PortraitPreview, PortraitActions } from './PortraitActions'
+import { PortraitPicker } from './PortraitPicker'
+import { PortraitActions } from './PortraitActions'
 import './presenter.css'
 
 export function PresenterControls(props: ScienceProps<Presenter>) {
@@ -13,64 +14,16 @@ export function PresenterControls(props: ScienceProps<Presenter>) {
   const { set, num, toggle } = controls(props)
   const { source, tip, facing, scale } = presenterLayout(m)
   const [pin, setPin] = useState(false)
-  const [focus, show] = useState<PresenterPose>()
   const resize = (patch: Parameters<typeof reframePresenter>[1], key?: string) =>
     update([[base, reframePresenter(m, patch, pin)]], key)
   function swap(pose: PresenterPose) {
-    const q = poseInfo(pose)
-    // Keep the scale of the scene when switching from a full figure to a bust.
-    const height = Boolean(tip) === Boolean(q.hand) ? m.height : Math.round(q.height * scale * 100) / 100
+    const height = Math.round(((m.height * presenterHeight(pose)) / presenterHeight(m.pose)) * 1000) / 1000
     resize({ pose, height })
   }
-  const target = focus ?? m.pose
-  const selected = poseInfo(target)
   return (
     <>
       <Section name="인물 삽화">
-        <div className="portrait-preview">
-          <PortraitPreview
-            pose={target}
-            facing={m.facing}
-            ink={m.ink}
-            shading={m.shading}
-            texture={m.texture}
-            alt={selected.title}
-          />
-        </div>
-        <div className="portrait-caption" aria-live="polite">
-          <strong>{selected.title}</strong>
-          <span>
-            {selected.width} × {selected.height}
-          </span>
-        </div>
-        <div
-          className="portrait-list"
-          role="group"
-          aria-label="인물 고르기"
-          onPointerLeave={() => show(undefined)}
-        >
-          {poses.map((pose) => {
-            const p = poseInfo(pose)
-            return (
-              <button
-                type="button"
-                key={pose}
-                title={p.title}
-                aria-label={p.title}
-                aria-pressed={m.pose === pose}
-                onPointerEnter={() => show(pose)}
-                onFocus={() => show(pose)}
-                onBlur={() => show(undefined)}
-                onClick={() => {
-                  if (m.pose !== pose) swap(pose)
-                }}
-              >
-                <PortraitPreview pose={pose} facing={m.facing} texture={false} />
-                {m.pose === pose && <Check size={13} strokeWidth={2.5} />}
-              </button>
-            )
-          })}
-        </div>
+        <PortraitPicker mark={m} choose={swap} />
         <div className="science-row portrait-facing">
           {(
             [

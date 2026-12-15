@@ -6,9 +6,20 @@ export const poses = Object.keys(plates) as PresenterPose[];
 export const poseInfo = (key: PresenterPose) => plates[key];
 const round = (v: number) => Math.round(v * 1000) / 1000;
 
+/** Use the crop, independently of whether a hand can point at a target.
+ * A student raising a hand and a waist-up lecturer need different scales. */
+export function presenterHeight(pose: PresenterPose) {
+  const p = plates[pose];
+  if (p.group === "class") return p.height >= 180 ? 145 : 94;
+  if (p.group === "talkers") return p.height >= 120 ? 124 : 94;
+  if (p.group === "teaching" || p.group === "life") return 230;
+  if (p.group === "speech") return 205;
+  return p.height > 210 ? 190 : p.height > 150 ? 156 : 116;
+}
+
 export function makePresenter(cx: number, cy: number, unit = 1, pose: PresenterPose = "lecture"): Presenter {
   const plate = plates[pose],
-    height = round(unit * (plate.hand ? 230 : 94));
+    height = round(unit * presenterHeight(pose));
   return {
     type: "examPresenter",
     x: round(cx - (height * plate.width) / plate.height / 2),

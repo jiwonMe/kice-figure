@@ -1,0 +1,471 @@
+{
+  "plaid": {
+    "id": "2023-CSAT-physics1-Q02-S01",
+    "box": [318, 282, 466, 423],
+    "facing": "right",
+    "title": "체크 재킷 학생",
+    "keywords": "교복 토론 물리 체크 넥타이",
+    "subject": "물리학Ⅰ"
+  },
+  "uniformFront": {
+    "id": "2023-CSAT-physics1-Q02-S01",
+    "box": [157, 299, 280, 423],
+    "facing": "left",
+    "title": "긴 머리 정면 학생",
+    "keywords": "교복 토론 물리 정면",
+    "subject": "물리학Ⅰ"
+  },
+  "straightSide": {
+    "id": "2023-CSAT-physics1-Q02-S01",
+    "box": [501, 302, 617, 423],
+    "facing": "left",
+    "title": "긴 머리 옆모습 학생",
+    "keywords": "교복 토론 물리 긴머리",
+    "subject": "물리학Ⅰ"
+  },
+  "badge": {
+    "id": "2024-SEP-physics2-Q02-S01",
+    "box": [498, 362, 605, 505],
+    "facing": "right",
+    "title": "명찰을 단 학생",
+    "keywords": "교복 토론 실험 조끼 남학생",
+    "holes": [
+      [
+        [497, 361],
+        [606, 361],
+        [606, 365.97],
+        [497, 365.97]
+      ]
+    ],
+    "subject": "물리학Ⅱ"
+  },
+  "palm": {
+    "id": "2024-SEP-physics2-Q02-S01",
+    "box": [88, 370, 222, 505],
+    "facing": "right",
+    "title": "손바닥을 펼친 학생",
+    "keywords": "교복 토론 실험 조끼 여학생",
+    "hand": [218, 451],
+    "subject": "물리학Ⅱ"
+  },
+  "neatBob": {
+    "id": "2024-SEP-physics2-Q02-S01",
+    "box": [277, 370, 372, 505],
+    "facing": "left",
+    "title": "단정한 단발 학생",
+    "keywords": "교복 토론 실험 조끼 여학생",
+    "subject": "물리학Ⅱ"
+  },
+  "classBack": {
+    "id": "2024-SEP-earth1-Q01-S01",
+    "box": [270, 312, 425, 485],
+    "facing": "right",
+    "title": "칠판을 보는 학생",
+    "keywords": "뒷모습 칠판 남학생 셔츠",
+    "subject": "지구과학Ⅰ"
+  },
+  "backProfile": {
+    "id": "2024-SEP-earth1-Q01-S01",
+    "box": [77, 316, 208, 485],
+    "facing": "right",
+    "title": "위를 보는 학생",
+    "keywords": "뒷모습 칠판 여학생 안경",
+    "subject": "지구과학Ⅰ"
+  },
+  "classPony": {
+    "id": "2024-SEP-earth1-Q01-S01",
+    "box": [498, 316, 621, 485],
+    "facing": "left",
+    "title": "고개를 든 학생",
+    "keywords": "뒷모습 칠판 여학생",
+    "subject": "지구과학Ⅰ"
+  },
+  "collar": {
+    "id": "2025-SEP-physics1-Q03-S01",
+    "box": [569, 272, 684, 395],
+    "facing": "left",
+    "title": "세운 머리 학생",
+    "keywords": "토론 교복 실험 셔츠",
+    "subject": "물리학Ⅰ"
+  },
+  "bangs": {
+    "id": "2025-SEP-physics1-Q03-S01",
+    "box": [303, 274, 422, 395],
+    "facing": "right",
+    "title": "짧은 앞머리 학생",
+    "keywords": "토론 교복 실험 넥타이",
+    "subject": "물리학Ⅰ"
+  },
+  "pony": {
+    "id": "2025-SEP-physics1-Q03-S01",
+    "box": [90, 281, 185, 395],
+    "facing": "right",
+    "title": "묶은 머리 교복 학생",
+    "keywords": "토론 교복 실험 넥타이",
+    "subject": "물리학Ⅰ"
+  },
+  "whiteTie": {
+    "id": "2025-SEP-physics2-Q02-S01",
+    "box": [293, 211, 412, 324],
+    "facing": "left",
+    "title": "흰 셔츠 교복 학생",
+    "keywords": "토론 교복 실험 넥타이",
+    "subject": "물리학Ⅱ"
+  },
+  "halfUp": {
+    "id": "2025-SEP-physics2-Q02-S01",
+    "box": [525, 215, 620, 324],
+    "facing": "left",
+    "title": "반묶음 학생",
+    "keywords": "토론 교복 실험 앞머리",
+    "subject": "물리학Ⅱ"
+  },
+  "sideBob": {
+    "id": "2025-SEP-physics2-Q02-S01",
+    "box": [75, 217, 170, 324],
+    "facing": "right",
+    "title": "옆머리를 넘긴 학생",
+    "keywords": "토론 교복 실험 앞머리",
+    "subject": "물리학Ⅱ"
+  },
+  "profileBoy": {
+    "id": "2025-CSAT-physics1-Q04-S01",
+    "box": [472, 98, 591, 219],
+    "facing": "left",
+    "title": "옆을 보며 말하는 학생",
+    "keywords": "토론 교복 실험 정장",
+    "subject": "물리학Ⅰ"
+  },
+  "glassBoy": {
+    "id": "2025-CSAT-physics1-Q04-S01",
+    "box": [156, 99, 270, 219],
+    "facing": "right",
+    "title": "안경을 쓰고 말하는 학생",
+    "keywords": "토론 교복 실험 정장",
+    "subject": "물리학Ⅰ"
+  },
+  "frontGirl": {
+    "id": "2025-CSAT-physics1-Q04-S01",
+    "box": [321, 107, 424, 219],
+    "facing": "right",
+    "title": "앞을 보고 말하는 학생",
+    "keywords": "토론 교복 실험 정장",
+    "subject": "물리학Ⅰ"
+  },
+  "jumperFront": {
+    "id": "2025-CSAT-physics2-Q01-S01",
+    "box": [301, 326, 407, 440],
+    "facing": "right",
+    "title": "니트 조끼 학생",
+    "keywords": "조끼 교복 토론 정면",
+    "subject": "물리학Ⅱ"
+  },
+  "jumperBob": {
+    "id": "2025-CSAT-physics2-Q01-S01",
+    "box": [138, 331, 214, 440],
+    "facing": "right",
+    "title": "단발에 조끼를 입은 학생",
+    "keywords": "조끼 교복 토론 정면",
+    "subject": "물리학Ⅱ"
+  },
+  "jumperTail": {
+    "id": "2025-CSAT-physics2-Q01-S01",
+    "box": [503, 331, 584, 440],
+    "facing": "left",
+    "title": "머리를 묶고 답하는 학생",
+    "keywords": "조끼 교복 토론 긴머리 묶음",
+    "subject": "물리학Ⅱ"
+  },
+  "summerBoy": {
+    "id": "2026-JUN-physics2-Q02-S01",
+    "box": [334, 234, 437, 364],
+    "facing": "right",
+    "title": "하복 차림의 학생",
+    "keywords": "반팔 교복 넥타이 하복",
+    "subject": "물리학Ⅱ"
+  },
+  "summerBob": {
+    "id": "2026-JUN-physics2-Q02-S01",
+    "box": [104, 244, 188, 364],
+    "facing": "right",
+    "title": "단발머리 하복 학생",
+    "keywords": "하복 교복 리본 반팔",
+    "subject": "물리학Ⅱ"
+  },
+  "summerTail": {
+    "id": "2026-JUN-physics2-Q02-S01",
+    "box": [572, 245, 657, 364],
+    "facing": "left",
+    "title": "머리를 묶은 하복 학생",
+    "keywords": "하복 교복 리본 반팔",
+    "subject": "물리학Ⅱ"
+  },
+  "curls": {
+    "id": "2026-SEP-physics1-Q04-S01",
+    "box": [327, 302, 433, 416],
+    "facing": "right",
+    "title": "웨이브 머리 학생",
+    "keywords": "토론 교복 셔츠",
+    "subject": "물리학Ⅰ"
+  },
+  "tieResponse": {
+    "id": "2026-SEP-physics1-Q04-S01",
+    "box": [545, 303, 658, 416],
+    "facing": "left",
+    "title": "웃으며 답하는 학생",
+    "keywords": "토론 교복 셔츠",
+    "subject": "물리학Ⅰ"
+  },
+  "highPony": {
+    "id": "2026-SEP-physics1-Q04-S01",
+    "box": [115, 307, 213, 416],
+    "facing": "right",
+    "title": "포니테일 학생",
+    "keywords": "토론 교복 리본",
+    "subject": "물리학Ⅰ"
+  },
+  "ribbon": {
+    "id": "2026-SEP-physics2-Q02-S01",
+    "box": [70, 203, 147, 291],
+    "facing": "right",
+    "title": "얇은 리본 교복 학생",
+    "keywords": "토론 하복 교복 리본",
+    "subject": "물리학Ⅱ"
+  },
+  "longRibbon": {
+    "id": "2026-SEP-physics2-Q02-S01",
+    "box": [269, 203, 356, 291],
+    "facing": "right",
+    "title": "긴 머리 리본 학생",
+    "keywords": "토론 하복 교복 리본",
+    "subject": "물리학Ⅱ"
+  },
+  "tieParted": {
+    "id": "2026-SEP-physics2-Q02-S01",
+    "box": [468, 203, 565, 291],
+    "facing": "left",
+    "title": "가르마를 탄 학생",
+    "keywords": "토론 하복 교복 넥타이",
+    "subject": "물리학Ⅱ"
+  },
+  "blazerBoy": {
+    "id": "2026-CSAT-physics2-Q04-S01",
+    "box": [106, 237, 198, 324],
+    "facing": "right",
+    "title": "재킷을 입은 학생",
+    "keywords": "토론 교복 재킷",
+    "subject": "물리학Ⅱ"
+  },
+  "blazerGirl": {
+    "id": "2026-CSAT-physics2-Q04-S01",
+    "box": [312, 242, 398, 324],
+    "facing": "left",
+    "title": "단발머리 재킷 학생",
+    "keywords": "토론 교복 정면",
+    "subject": "물리학Ⅱ"
+  },
+  "blazerBun": {
+    "id": "2026-CSAT-physics2-Q04-S01",
+    "box": [522, 246, 596, 324],
+    "facing": "left",
+    "title": "올림머리 재킷 학생",
+    "keywords": "토론 교복 머리 묶음",
+    "subject": "물리학Ⅱ"
+  },
+  "summerLeft": {
+    "id": "2027-JUN-physics2-Q02-S01",
+    "box": [319, 283, 469, 433],
+    "facing": "left",
+    "title": "짧은 머리 하복 학생",
+    "keywords": "토론 교복 하복 셔츠",
+    "subject": "물리학Ⅱ"
+  },
+  "summerSide": {
+    "id": "2027-JUN-physics2-Q02-S01",
+    "box": [582, 300, 696, 433],
+    "facing": "left",
+    "title": "웃으며 말하는 학생",
+    "keywords": "토론 교복 하복 셔츠",
+    "subject": "물리학Ⅱ"
+  },
+  "summerWavy": {
+    "id": "2027-JUN-physics2-Q02-S01",
+    "box": [93, 304, 201, 434],
+    "facing": "right",
+    "title": "긴 머리 하복 학생",
+    "keywords": "토론 교복 하복 긴머리",
+    "seam": 3.1,
+    "subject": "물리학Ⅱ"
+  },
+  "answerTie": {
+    "id": "2027-SEP-physics1-Q01-S01",
+    "box": [339, 257, 426, 339],
+    "facing": "left",
+    "title": "넥타이 차림의 학생",
+    "keywords": "토론 교복 흰셔츠",
+    "subject": "물리학Ⅰ"
+  },
+  "answerLong": {
+    "id": "2027-SEP-physics1-Q01-S01",
+    "box": [131, 260, 206, 339],
+    "facing": "right",
+    "title": "긴 생머리 학생",
+    "keywords": "토론 교복 흰셔츠",
+    "subject": "물리학Ⅰ"
+  },
+  "answerPony": {
+    "id": "2027-SEP-physics1-Q01-S01",
+    "box": [558, 261, 630, 339],
+    "facing": "left",
+    "title": "머리를 묶은 학생",
+    "keywords": "토론 교복 흰셔츠",
+    "subject": "물리학Ⅰ"
+  },
+  "clubVest": {
+    "id": "2027-SEP-physics2-Q03-S01",
+    "box": [323, 272, 426, 368],
+    "facing": "right",
+    "title": "조끼를 입고 답하는 학생",
+    "keywords": "토론 교복 조끼 화학",
+    "subject": "물리학Ⅱ"
+  },
+  "clubBoy": {
+    "id": "2027-SEP-physics2-Q03-S01",
+    "box": [584, 272, 679, 368],
+    "facing": "left",
+    "title": "짧은 머리 조끼 학생",
+    "keywords": "토론 교복 조끼 화학",
+    "subject": "물리학Ⅱ"
+  },
+  "clubGirl": {
+    "id": "2027-SEP-physics2-Q03-S01",
+    "box": [119, 277, 199, 368],
+    "facing": "right",
+    "title": "포니테일 조끼 학생",
+    "keywords": "토론 교복 조끼 화학",
+    "subject": "물리학Ⅱ"
+  },
+  "scienceSuit": {
+    "id": "2027-CSAT-physics2-Q02-S01",
+    "box": [307, 250, 424, 383],
+    "facing": "left",
+    "title": "교표를 단 학생",
+    "keywords": "실험 교복 넥타이 토론",
+    "subject": "물리학Ⅱ"
+  },
+  "scienceHand": {
+    "id": "2027-CSAT-physics2-Q02-S01",
+    "box": [108, 256, 223, 383],
+    "facing": "right",
+    "title": "손을 펴 답하는 학생",
+    "keywords": "실험 교복 설명 토론",
+    "hand": [218, 371],
+    "subject": "물리학Ⅱ"
+  },
+  "scienceTie": {
+    "id": "2027-CSAT-physics2-Q02-S01",
+    "box": [506, 260, 603, 383],
+    "facing": "left",
+    "title": "뒤로 묶은 머리 학생",
+    "keywords": "실험 교복 설명 토론",
+    "subject": "물리학Ⅱ"
+  },
+  "jumper": {
+    "id": "2024-SEP-sahoe-Q12-S01",
+    "box": [448, 269, 542, 368],
+    "facing": "left",
+    "title": "둥근 깃의 학생",
+    "keywords": "대화 교복 니트 토론",
+    "subject": "사회·문화"
+  },
+  "shortBob": {
+    "id": "2024-SEP-sahoe-Q12-S01",
+    "box": [647, 278, 730, 368],
+    "facing": "left",
+    "title": "짧은 단발 학생",
+    "keywords": "대화 교복 넥타이 토론",
+    "subject": "사회·문화"
+  },
+  "ponySide": {
+    "id": "2024-SEP-sahoe-Q12-S01",
+    "box": [70, 281, 148, 368],
+    "facing": "right",
+    "title": "묶은 머리 옆모습",
+    "keywords": "대화 교복 옆모습 토론",
+    "subject": "사회·문화"
+  },
+  "seatHand": {
+    "id": "2025-SEP-dongasa-Q19-S01",
+    "box": [249, 275, 449, 485],
+    "facing": "left",
+    "title": "앉아서 질문하는 학생",
+    "keywords": "학생 하복 책상 발표 질문",
+    "hand": [263, 385],
+    "subject": "동아시아사"
+  },
+  "seatNote": {
+    "id": "2025-SEP-dongasa-Q19-S01",
+    "box": [517, 283, 718, 485],
+    "facing": "left",
+    "title": "앉아서 답하는 학생",
+    "keywords": "학생 하복 책상 토론 답변",
+    "subject": "동아시아사"
+  },
+  "pocketVest": {
+    "id": "2025-CSAT-saengwun-Q20-S01",
+    "box": [90, 223, 246, 406],
+    "facing": "right",
+    "title": "명찰을 단 조끼 학생",
+    "keywords": "토론 학생 교복 명찰 조끼",
+    "subject": "생활과윤리"
+  },
+  "pocketVestBob": {
+    "id": "2025-CSAT-saengwun-Q20-S01",
+    "box": [508, 233, 650, 406],
+    "facing": "left",
+    "title": "명찰을 단 단발 학생",
+    "keywords": "토론 학생 교복 명찰 조끼",
+    "subject": "생활과윤리"
+  },
+  "gymBoy": {
+    "id": "2027-JUN-saengwun-Q20-S01",
+    "box": [145, 268, 284, 449],
+    "facing": "right",
+    "title": "안경을 쓴 반팔 학생",
+    "keywords": "학생 안경 체육복 반팔",
+    "subject": "생활과윤리"
+  },
+  "gymGirl": {
+    "id": "2027-JUN-saengwun-Q20-S01",
+    "box": [488, 275, 618, 449],
+    "facing": "left",
+    "title": "긴 머리 반팔 학생",
+    "keywords": "학생 긴머리 체육복 반팔",
+    "subject": "생활과윤리"
+  },
+  "waveRight": {
+    "id": "2025-JUN-physics1-Q06-F01",
+    "box": [280, 333, 381, 473],
+    "facing": "right",
+    "title": "파동을 설명하는 학생",
+    "keywords": "학생 하복 토론 넥타이",
+    "subject": "물리학Ⅰ"
+  },
+  "waveLeft": {
+    "id": "2025-JUN-physics1-Q06-F01",
+    "box": [443, 335, 542, 473],
+    "facing": "left",
+    "title": "마주 보고 답하는 학생",
+    "keywords": "학생 하복 토론 넥타이",
+    "subject": "물리학Ⅰ"
+  },
+  "waveHand": {
+    "id": "2025-JUN-physics1-Q06-F01",
+    "box": [121, 344, 264, 473],
+    "facing": "right",
+    "title": "한 손을 내민 학생",
+    "keywords": "학생 하복 토론 넥타이",
+    "hand": [259, 434],
+    "subject": "물리학Ⅰ"
+  }
+}

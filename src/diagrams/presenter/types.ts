@@ -18,3 +18,11 @@ export interface ExamPresenterMark extends DiagramPoint {
   texture?: boolean;
   annotations?: DiagramAnnotation[];
 }
+export type PortraitLayer = {
+  part: string;
+  d: string;
+  fill: string;
+  opacity?: number;
+  stops?: number[][];
+  vertical?: boolean;
+};

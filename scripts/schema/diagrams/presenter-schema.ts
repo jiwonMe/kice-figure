@@ -7,7 +7,7 @@ export const examPresenter = object(
     ...position,
     pose: {
       enum: poses,
-      description: "인물 원화. lecture, seminar, discussion, talk, spin은 교사, pupilA부터 pupilD까지는 뒷모습.",
+      description: "기출 인물 벡터 원화. 교사, 학생, 대화, 방송과 취재, 연설, 동양과 서양의 인물, 일상 동작 중 자세를 고른다.",
     },
     height: positive,
     facing: {enum: ["left", "right"]},

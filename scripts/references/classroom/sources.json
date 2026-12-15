@@ -135,5 +135,1895 @@
       260,
       2208
     ]
+  },
+  "2023-JUN-jungchi-Q08-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock06_social_jungchi_q.pdf",
+    "sha256": "7a4e19b54485c66d40772724997d3b63ce15a03bd7873a01dd08102f6e6dd9be",
+    "page": 2,
+    "box": [
+      114,
+      863,
+      390,
+      981
+    ],
+    "origin": [
+      285,
+      2158
+    ]
+  },
+  "2023-SEP-dongasa-Q11-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock09_social_dongasa_q.pdf",
+    "sha256": "0b320f9a5057d00dcd52399e5b8d66306345cc02ff7d66714756affd7ca45cf1",
+    "page": 3,
+    "box": [
+      98,
+      183,
+      407,
+      372
+    ],
+    "origin": [
+      245,
+      458
+    ]
+  },
+  "2023-SEP-jungchi-Q05-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock09_social_jungchi_q.pdf",
+    "sha256": "a9bfbd9f836eb8d4e16dff7c27f0ce8579b3e6177f053e02af220dd35880ccdd",
+    "page": 1,
+    "box": [
+      445,
+      850,
+      755,
+      950
+    ],
+    "origin": [
+      1113,
+      2125
+    ]
+  },
+  "2024-CSAT-sahoe-Q03-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_csat_social_sahoe_q.pdf",
+    "sha256": "709ef21f1986d9b66bb31ac122cdd42d1f10a4e5a004aa3865c8ea55cc3abbf9",
+    "page": 1,
+    "box": [
+      97,
+      841,
+      408,
+      980
+    ],
+    "origin": [
+      243,
+      2103
+    ]
+  },
+  "2025-SEP-dongasa-Q19-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock09_social_dongasa_q.pdf",
+    "sha256": "7d276b0a62fd7fa1b95d9c3b03dec0d37d1bfefabecee4b425a8e7af90eeab77",
+    "page": 4,
+    "box": [
+      447,
+      183,
+      755,
+      379
+    ],
+    "origin": [
+      1118,
+      458
+    ]
+  },
+  "2023-SEP-physics1-Q01-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock09_science_physics1_q.pdf",
+    "sha256": "d32e239d11758bb8cee9c6294097d3fbca3eebbdd888aeca535989bbf93b6aae",
+    "page": 1,
+    "box": [
+      115,
+      275,
+      390,
+      407
+    ],
+    "origin": [
+      288,
+      688
+    ]
+  },
+  "2024-JUN-chem2-Q13-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock06_science_chem2_q.pdf",
+    "sha256": "77a116f0563919ade363cc07d7cd433f8ec27d334934871752b9e5a9ec7dde0c",
+    "page": 3,
+    "box": [
+      98,
+      490,
+      406,
+      641
+    ],
+    "origin": [
+      245,
+      1225
+    ]
+  },
+  "2025-JUN-sahoe-Q14-F01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock06_social_sahoe_q.pdf",
+    "sha256": "6e8341252e45cd5284f2d4c139aa52129d659d003e43b5f7d84ce5f32718b5f3",
+    "page": 3,
+    "box": [
+      446,
+      182,
+      756,
+      355
+    ],
+    "origin": [
+      1115,
+      455
+    ]
+  },
+  "2027-SEP-kyungje-Q08-F01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock09_social_kyungje_q.pdf",
+    "sha256": "fbc57ea7a6c88d225d0099aae134943429d264ac2baedd17080662e756421d1e",
+    "page": 2,
+    "box": [
+      110,
+      845,
+      383,
+      964
+    ],
+    "origin": [
+      275,
+      2113
+    ]
+  },
+  "2023-JUN-kyungje-Q11-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock06_social_kyungje_q.pdf",
+    "sha256": "bee2501e1027b5af612215b7ed4882da4fcda13b906c79afb1c8f769ff4bccae",
+    "page": 3,
+    "box": [
+      119,
+      199,
+      386,
+      290
+    ],
+    "origin": [
+      298,
+      498
+    ]
+  },
+  "2024-JUN-hangukji-Q14-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock06_social_hangukji_q.pdf",
+    "sha256": "86e1dca6271d7bef4a05ccc70ecb64714f82242d1864be330933529847cde754",
+    "page": 3,
+    "box": [
+      446,
+      216,
+      756,
+      393
+    ],
+    "origin": [
+      1115,
+      540
+    ]
+  },
+  "2024-JUN-dongasa-Q17-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock06_social_dongasa_q.pdf",
+    "sha256": "29e977e52c8ba2d000ac18c50561438149a5b54136e276262d56d62d25b111d8",
+    "page": 4,
+    "box": [
+      113,
+      514,
+      392,
+      649
+    ],
+    "origin": [
+      283,
+      1285
+    ]
+  },
+  "2024-JUN-jungchi-Q16-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock06_social_jungchi_q.pdf",
+    "sha256": "ad4f8df1f0aff8201d8c943c8f10fb9c4d69f53ebde521e682d5dadf708c53eb",
+    "page": 4,
+    "box": [
+      103,
+      199,
+      401,
+      285
+    ],
+    "origin": [
+      258,
+      498
+    ]
+  },
+  "2024-SEP-segyeji-Q18-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock09_social_segyeji_q.pdf",
+    "sha256": "89b557f307b8e1dd7f5d9c10815352ae742dc62d7b3313fb057f791df204aee2",
+    "page": 4,
+    "box": [
+      106,
+      807,
+      399,
+      931
+    ],
+    "origin": [
+      265,
+      2018
+    ]
+  },
+  "2024-SEP-kyungje-Q18-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock09_social_kyungje_q.pdf",
+    "sha256": "938f153a9acda8344e2c59297dae7baba8a666e9c1adf69503ed9160b7efe146",
+    "page": 4,
+    "box": [
+      110,
+      868,
+      395,
+      980
+    ],
+    "origin": [
+      275,
+      2170
+    ]
+  },
+  "2025-JUN-hangukji-Q11-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock06_social_hangukji_q.pdf",
+    "sha256": "1930bf18d5a93c4ff2235e786ff3ebeb24f69ea6d94d63667a9b9a07d689b4f8",
+    "page": 3,
+    "box": [
+      97,
+      216,
+      407,
+      395
+    ],
+    "origin": [
+      243,
+      540
+    ]
+  },
+  "2025-CSAT-jungchi-Q16-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_csat_social_jungchi_q.pdf",
+    "sha256": "8f9a48ae60fa66dedad5438c6fd3b3c0b1b74cf734e14bb6b3fe85a58b43b7f3",
+    "page": 4,
+    "box": [
+      103,
+      182,
+      402,
+      260
+    ],
+    "origin": [
+      258,
+      455
+    ]
+  },
+  "2026-JUN-sahoe-Q08-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock06_social_sahoe_q.pdf",
+    "sha256": "e56c8c1ce15cf9161b75553d8fc1ffb63899bcf4cc993a5bedcaabf2fc3b6b29",
+    "page": 2,
+    "box": [
+      454,
+      182,
+      748,
+      308
+    ],
+    "origin": [
+      1135,
+      455
+    ]
+  },
+  "2026-SEP-hangukji-Q01-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock09_social_hangukji_q.pdf",
+    "sha256": "3c36d1234a7ddceb8d731068d68446afc63f2a487c1fd5d45dc80770c4086472",
+    "page": 1,
+    "box": [
+      105,
+      297,
+      400,
+      432
+    ],
+    "origin": [
+      263,
+      743
+    ]
+  },
+  "2026-SEP-kyungje-Q01-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock09_social_kyungje_q.pdf",
+    "sha256": "82d1ea58e00995c0a02740c1429fe5e52c17e3e17b42bb24c3a791fa8f4d9fcb",
+    "page": 1,
+    "box": [
+      109,
+      297,
+      395,
+      371
+    ],
+    "origin": [
+      273,
+      743
+    ]
+  },
+  "2027-SEP-kyungje-Q11-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock09_social_kyungje_q.pdf",
+    "sha256": "fbc57ea7a6c88d225d0099aae134943429d264ac2baedd17080662e756421d1e",
+    "page": 3,
+    "box": [
+      101,
+      199,
+      404,
+      298
+    ],
+    "origin": [
+      253,
+      498
+    ]
+  },
+  "2027-CSAT-hangukji-Q13-S01": {
+    "pdf": "https://kicegg.com/files/ebsi-csat2027-v1/2027_csat_social_hangukji_q.pdf",
+    "sha256": "e25c10f2c27695d99d8319473cf7d71c75792448af4b17659185a856b0fd5bf7",
+    "page": 3,
+    "box": [
+      101,
+      831,
+      404,
+      963
+    ],
+    "origin": [
+      253,
+      2078
+    ]
+  },
+  "2024-CSAT-jungchi-Q14-T01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_csat_social_jungchi_q.pdf",
+    "sha256": "c2cd8ab31f321615d9ee5906e0e450aaefc0d001d8a349a9bbd9934b89a214e7",
+    "page": 3,
+    "box": [
+      445,
+      444,
+      756,
+      638
+    ],
+    "origin": [
+      1113,
+      1110
+    ]
+  },
+  "2023-SEP-saengwun-Q13-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock09_social_saengwun_q.pdf",
+    "sha256": "a2964aa3cd5e6223994f4c7bc7739ac597925955a88666d0be7fe1592e55ade7",
+    "page": 3,
+    "box": [
+      104,
+      816,
+      401,
+      931
+    ],
+    "origin": [
+      260,
+      2040
+    ]
+  },
+  "2023-CSAT-saengwun-Q17-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_csat_social_saengwun_q.pdf",
+    "sha256": "5d4b27c5fad1deb9ebeccf64ce323368139968fd41f33baa50e8a01598ecce91",
+    "page": 4,
+    "box": [
+      97,
+      466,
+      397,
+      612
+    ],
+    "origin": [
+      243,
+      1165
+    ]
+  },
+  "2024-JUN-saengwun-Q10-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock06_social_saengwun_q.pdf",
+    "sha256": "c2bd0a410925cfd0b8141326ca5fc7019ab23a27101893b037f14a3e9fcb38eb",
+    "page": 2,
+    "box": [
+      446,
+      795,
+      756,
+      980
+    ],
+    "origin": [
+      1115,
+      1988
+    ]
+  },
+  "2024-SEP-saengwun-Q16-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock09_social_saengwun_q.pdf",
+    "sha256": "d4bcbad328d148edac2967e502afd1124071bbc46044e774dde1677a5accbb23",
+    "page": 4,
+    "box": [
+      97,
+      183,
+      407,
+      356
+    ],
+    "origin": [
+      243,
+      458
+    ]
+  },
+  "2024-SEP-yulli-Q05-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock09_social_yulli_q.pdf",
+    "sha256": "0056d069998b43bd0a51cd5790317f9d8a0f0fe980e42a5fec86651277962627",
+    "page": 1,
+    "box": [
+      446,
+      862,
+      756,
+      980
+    ],
+    "origin": [
+      1115,
+      2155
+    ]
+  },
+  "2024-CSAT-saengwun-Q20-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_csat_social_saengwun_q.pdf",
+    "sha256": "088da90d8d8c1d1c9253d77f67a0af18ad7e82ca75a1682d44e10cf5cdd345d5",
+    "page": 4,
+    "box": [
+      446,
+      648,
+      753,
+      782
+    ],
+    "origin": [
+      1115,
+      1620
+    ]
+  },
+  "2024-CSAT-yulli-Q04-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_csat_social_yulli_q.pdf",
+    "sha256": "8f15e7c5631706f90a76361129285ae8e7ac6e00b471cadfdbabe45b8df8378e",
+    "page": 1,
+    "box": [
+      446,
+      586,
+      740,
+      692
+    ],
+    "origin": [
+      1115,
+      1465
+    ]
+  },
+  "2025-JUN-saengwun-Q06-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock06_social_saengwun_q.pdf",
+    "sha256": "700a3eff614afbc5281ac202faa60fd482799ad8e36803f3a8b3d7d07c3bee61",
+    "page": 2,
+    "box": [
+      99,
+      183,
+      405,
+      304
+    ],
+    "origin": [
+      248,
+      458
+    ]
+  },
+  "2025-JUN-yulli-Q20-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock06_social_yulli_q.pdf",
+    "sha256": "e8c87f6c7a80782efaf277c8511da61d5f3af7f62ac148da505f676f6e3fabc2",
+    "page": 4,
+    "box": [
+      453,
+      640,
+      749,
+      789
+    ],
+    "origin": [
+      1133,
+      1600
+    ]
+  },
+  "2025-JUN-sahoe-Q17-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock06_social_sahoe_q.pdf",
+    "sha256": "6e8341252e45cd5284f2d4c139aa52129d659d003e43b5f7d84ce5f32718b5f3",
+    "page": 4,
+    "box": [
+      97,
+      523,
+      407,
+      670
+    ],
+    "origin": [
+      243,
+      1308
+    ]
+  },
+  "2025-SEP-saengwun-Q05-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock09_social_saengwun_q.pdf",
+    "sha256": "8bb6e9c8843567c012a6fc0952a154221a6d95b786d9bca825f5be44db264f34",
+    "page": 1,
+    "box": [
+      446,
+      800,
+      754,
+      980
+    ],
+    "origin": [
+      1115,
+      2000
+    ]
+  },
+  "2025-SEP-segyesa-Q13-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock09_social_segyesa_q.pdf",
+    "sha256": "df2d1d3a77f459ffd739164aa298fe393ea346cc3e28ae4ad884fbbf1caceebe",
+    "page": 3,
+    "box": [
+      105,
+      848,
+      400,
+      979
+    ],
+    "origin": [
+      263,
+      2120
+    ]
+  },
+  "2025-CSAT-yulli-Q08-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_csat_social_yulli_q.pdf",
+    "sha256": "fe1a50ad37d8d5352073acd0ec229acd9c55449701bc015d8a560fd542c01426",
+    "page": 2,
+    "box": [
+      446,
+      183,
+      756,
+      324
+    ],
+    "origin": [
+      1115,
+      458
+    ]
+  },
+  "2026-JUN-yulli-Q13-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock06_social_yulli_q.pdf",
+    "sha256": "5f02eab628d95d6e672891d735eda0fea204aec472418044308062340735451c",
+    "page": 3,
+    "box": [
+      446,
+      183,
+      756,
+      343
+    ],
+    "origin": [
+      1115,
+      458
+    ]
+  },
+  "2026-SEP-saengwun-Q11-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock09_social_saengwun_q.pdf",
+    "sha256": "4db990385991f744f01e059dba259206dd68e51ca89fc9864cdd51e1fe6c0878",
+    "page": 3,
+    "box": [
+      97,
+      183,
+      407,
+      314
+    ],
+    "origin": [
+      243,
+      458
+    ]
+  },
+  "2026-CSAT-saengwun-Q03-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_csat_social_saengwun_q.pdf",
+    "sha256": "952bf5db3e39b2b28ce4a3c0c8ec3a5d24a3c52bba9775e7d8ecef19ffcfe92c",
+    "page": 1,
+    "box": [
+      446,
+      280,
+      756,
+      438
+    ],
+    "origin": [
+      1115,
+      700
+    ]
+  },
+  "2026-CSAT-yulli-Q13-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_csat_social_yulli_q.pdf",
+    "sha256": "b8b22fb099dc7952929cb5be81def9b886ce868fa6f3b612da3c61a2432df6bc",
+    "page": 3,
+    "box": [
+      446,
+      183,
+      756,
+      328
+    ],
+    "origin": [
+      1115,
+      458
+    ]
+  },
+  "2027-JUN-saengwun-Q03-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock06_social_saengwun_q.pdf",
+    "sha256": "97847e0272783e0366b5dad29b21660b4957bb42a31bcf0492f29c0a239a0cd8",
+    "page": 1,
+    "box": [
+      447,
+      280,
+      755,
+      421
+    ],
+    "origin": [
+      1118,
+      700
+    ]
+  },
+  "2027-SEP-saengwun-Q03-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock09_social_saengwun_q.pdf",
+    "sha256": "9a853c920d4e31526c5867abd7396b39d570d495d7b8764bb41b28b54ba46248",
+    "page": 1,
+    "box": [
+      446,
+      280,
+      756,
+      454
+    ],
+    "origin": [
+      1115,
+      700
+    ]
+  },
+  "2027-SEP-yulli-Q16-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock09_social_yulli_q.pdf",
+    "sha256": "b75fe957f3c0ffe5c91a5a952d97209b37e7d7ead0c922487d5dbd4cdc6e84d4",
+    "page": 4,
+    "box": [
+      102,
+      183,
+      403,
+      338
+    ],
+    "origin": [
+      255,
+      458
+    ]
+  },
+  "2027-CSAT-saengwun-Q03-S01": {
+    "pdf": "https://kicegg.com/files/ebsi-csat2027-v1/2027_csat_social_saengwun_q.pdf",
+    "sha256": "05368742acddf5a5602bcd373c57dc035ec47a8202285268bc9ab69af85ff4d6",
+    "page": 1,
+    "box": [
+      446,
+      280,
+      756,
+      433
+    ],
+    "origin": [
+      1115,
+      700
+    ]
+  },
+  "2027-CSAT-yulli-Q19-S01": {
+    "pdf": "https://kicegg.com/files/ebsi-csat2027-v1/2027_csat_social_yulli_q.pdf",
+    "sha256": "4a7433a4a5fa0841922313e6217f8e8d1f63f08edcd31da9a3d59afdf6c5d7d7",
+    "page": 4,
+    "box": [
+      446,
+      183,
+      756,
+      292
+    ],
+    "origin": [
+      1115,
+      458
+    ]
+  },
+  "2023-JUN-yulli-Q03-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock06_social_yulli_q.pdf",
+    "sha256": "d2f09ba2d548f361b5257e0aaa8113c03a63bbe0cef50185b3def0fa637ad891",
+    "page": 1,
+    "box": [
+      446,
+      297,
+      756,
+      463
+    ],
+    "origin": [
+      1115,
+      743
+    ]
+  },
+  "2023-SEP-yulli-Q01-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock09_social_yulli_q.pdf",
+    "sha256": "81cb7d6c1f362f836d09a4aae493a9a679d00637c6fdc87e54edb034e631e726",
+    "page": 1,
+    "box": [
+      97,
+      297,
+      409,
+      411
+    ],
+    "origin": [
+      243,
+      743
+    ]
+  },
+  "2024-JUN-dongasa-Q06-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock06_social_dongasa_q.pdf",
+    "sha256": "29e977e52c8ba2d000ac18c50561438149a5b54136e276262d56d62d25b111d8",
+    "page": 2,
+    "box": [
+      105,
+      183,
+      399,
+      337
+    ],
+    "origin": [
+      263,
+      458
+    ]
+  },
+  "2025-JUN-saengwun-Q11-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock06_social_saengwun_q.pdf",
+    "sha256": "700a3eff614afbc5281ac202faa60fd482799ad8e36803f3a8b3d7d07c3bee61",
+    "page": 3,
+    "box": [
+      97,
+      183,
+      407,
+      326
+    ],
+    "origin": [
+      243,
+      458
+    ]
+  },
+  "2025-SEP-yulli-Q19-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock09_social_yulli_q.pdf",
+    "sha256": "e445d7a16ada9a26d829a4f4f28aa43a95cda3cf686894753488ac757de00ba6",
+    "page": 4,
+    "box": [
+      446,
+      199,
+      756,
+      353
+    ],
+    "origin": [
+      1115,
+      498
+    ]
+  },
+  "2025-SEP-segyesa-Q12-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock09_social_segyesa_q.pdf",
+    "sha256": "df2d1d3a77f459ffd739164aa298fe393ea346cc3e28ae4ad884fbbf1caceebe",
+    "page": 3,
+    "box": [
+      98,
+      500,
+      407,
+      709
+    ],
+    "origin": [
+      245,
+      1250
+    ]
+  },
+  "2026-JUN-yulli-Q06-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock06_social_yulli_q.pdf",
+    "sha256": "5f02eab628d95d6e672891d735eda0fea204aec472418044308062340735451c",
+    "page": 2,
+    "box": [
+      97,
+      199,
+      408,
+      349
+    ],
+    "origin": [
+      243,
+      498
+    ]
+  },
+  "2026-SEP-yulli-Q07-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock09_social_yulli_q.pdf",
+    "sha256": "03f78faef00084d02983905313dd7eb5bb2841f94168253572e59860579b323b",
+    "page": 2,
+    "box": [
+      97,
+      776,
+      410,
+      931
+    ],
+    "origin": [
+      243,
+      1940
+    ]
+  },
+  "2026-SEP-segyesa-Q02-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock09_social_segyesa_q.pdf",
+    "sha256": "5b9929da053a4cfac009e66c0a6321836618dc152e0edf056e21b80c72ad71ee",
+    "page": 1,
+    "box": [
+      97,
+      768,
+      407,
+      981
+    ],
+    "origin": [
+      243,
+      1920
+    ]
+  },
+  "2026-CSAT-yulli-Q07-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_csat_social_yulli_q.pdf",
+    "sha256": "b8b22fb099dc7952929cb5be81def9b886ce868fa6f3b612da3c61a2432df6bc",
+    "page": 2,
+    "box": [
+      100,
+      745,
+      405,
+      931
+    ],
+    "origin": [
+      250,
+      1863
+    ]
+  },
+  "2027-JUN-yulli-Q06-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock06_social_yulli_q.pdf",
+    "sha256": "c3aea7510577aa140a03ac083d058d800b1c0ea2ea3c9edd2f4e4293999b60e6",
+    "page": 2,
+    "box": [
+      97,
+      199,
+      410,
+      376
+    ],
+    "origin": [
+      243,
+      498
+    ]
+  },
+  "2027-SEP-yulli-Q11-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock09_social_yulli_q.pdf",
+    "sha256": "b75fe957f3c0ffe5c91a5a952d97209b37e7d7ead0c922487d5dbd4cdc6e84d4",
+    "page": 3,
+    "box": [
+      99,
+      199,
+      405,
+      374
+    ],
+    "origin": [
+      248,
+      498
+    ]
+  },
+  "2027-CSAT-saengwun-Q13-S01": {
+    "pdf": "https://kicegg.com/files/ebsi-csat2027-v1/2027_csat_social_saengwun_q.pdf",
+    "sha256": "05368742acddf5a5602bcd373c57dc035ec47a8202285268bc9ab69af85ff4d6",
+    "page": 3,
+    "box": [
+      447,
+      199,
+      754,
+      360
+    ],
+    "origin": [
+      1118,
+      498
+    ]
+  },
+  "2027-CSAT-yulli-Q12-S01": {
+    "pdf": "https://kicegg.com/files/ebsi-csat2027-v1/2027_csat_social_yulli_q.pdf",
+    "sha256": "4a7433a4a5fa0841922313e6217f8e8d1f63f08edcd31da9a3d59afdf6c5d7d7",
+    "page": 3,
+    "box": [
+      97,
+      822,
+      407,
+      980
+    ],
+    "origin": [
+      243,
+      2055
+    ]
+  },
+  "2023-JUN-yulli-Q11-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock06_social_yulli_q.pdf",
+    "sha256": "d2f09ba2d548f361b5257e0aaa8113c03a63bbe0cef50185b3def0fa637ad891",
+    "page": 3,
+    "box": [
+      118,
+      183,
+      387,
+      316
+    ],
+    "origin": [
+      295,
+      458
+    ]
+  },
+  "2023-SEP-yulli-Q11-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock09_social_yulli_q.pdf",
+    "sha256": "81cb7d6c1f362f836d09a4aae493a9a679d00637c6fdc87e54edb034e631e726",
+    "page": 3,
+    "box": [
+      111,
+      199,
+      393,
+      320
+    ],
+    "origin": [
+      278,
+      498
+    ]
+  },
+  "2023-SEP-segyesa-Q05-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock09_social_segyesa_q.pdf",
+    "sha256": "e40f4d82c11322e0e2e21e93c9e31fd27c07f5be9ba707ca68d7da3716bc8553",
+    "page": 1,
+    "box": [
+      447,
+      834,
+      754,
+      980
+    ],
+    "origin": [
+      1118,
+      2085
+    ]
+  },
+  "2023-SEP-segyesa-Q14-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock09_social_segyesa_q.pdf",
+    "sha256": "e40f4d82c11322e0e2e21e93c9e31fd27c07f5be9ba707ca68d7da3716bc8553",
+    "page": 3,
+    "box": [
+      446,
+      183,
+      755,
+      397
+    ],
+    "origin": [
+      1115,
+      458
+    ]
+  },
+  "2023-CSAT-yulli-Q08-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_csat_social_yulli_q.pdf",
+    "sha256": "df4fea0ae2ccd0f607a63fb4f3edb64d8391c72ccaaa2f3c4f35b2bd6851cca8",
+    "page": 2,
+    "box": [
+      446,
+      199,
+      756,
+      347
+    ],
+    "origin": [
+      1115,
+      498
+    ]
+  },
+  "2024-JUN-yulli-Q04-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock06_social_yulli_q.pdf",
+    "sha256": "5424a0e329f3609a36b6b2cb2ff3f62858a9f5d6c873b0dc39cdebe503b32cd9",
+    "page": 1,
+    "box": [
+      446,
+      585,
+      755,
+      711
+    ],
+    "origin": [
+      1115,
+      1463
+    ]
+  },
+  "2024-SEP-saengwun-Q06-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock09_social_saengwun_q.pdf",
+    "sha256": "d4bcbad328d148edac2967e502afd1124071bbc46044e774dde1677a5accbb23",
+    "page": 2,
+    "box": [
+      97,
+      183,
+      407,
+      328
+    ],
+    "origin": [
+      243,
+      458
+    ]
+  },
+  "2024-CSAT-yulli-Q08-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_csat_social_yulli_q.pdf",
+    "sha256": "8f15e7c5631706f90a76361129285ae8e7ac6e00b471cadfdbabe45b8df8378e",
+    "page": 2,
+    "box": [
+      446,
+      199,
+      755,
+      313
+    ],
+    "origin": [
+      1115,
+      498
+    ]
+  },
+  "2025-CSAT-saengwun-Q03-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_csat_social_saengwun_q.pdf",
+    "sha256": "256b741a4e29e27c1ca4d0b63c5df1c9a98f1fc23f1eb0a33b0929d785d3688f",
+    "page": 1,
+    "box": [
+      449,
+      280,
+      753,
+      443
+    ],
+    "origin": [
+      1123,
+      700
+    ]
+  },
+  "2026-JUN-saengwun-Q05-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock06_social_saengwun_q.pdf",
+    "sha256": "0c30a111bb42216b90d1e75aa1d0092db2870ebbb456598c0722051dae537b2c",
+    "page": 1,
+    "box": [
+      446,
+      846,
+      757,
+      980
+    ],
+    "origin": [
+      1115,
+      2115
+    ]
+  },
+  "2026-SEP-saengwun-Q04-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock09_social_saengwun_q.pdf",
+    "sha256": "4db990385991f744f01e059dba259206dd68e51ca89fc9864cdd51e1fe6c0878",
+    "page": 1,
+    "box": [
+      446,
+      297,
+      756,
+      442
+    ],
+    "origin": [
+      1115,
+      743
+    ]
+  },
+  "2026-CSAT-saengwun-Q13-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_csat_social_saengwun_q.pdf",
+    "sha256": "952bf5db3e39b2b28ce4a3c0c8ec3a5d24a3c52bba9775e7d8ecef19ffcfe92c",
+    "page": 3,
+    "box": [
+      450,
+      199,
+      752,
+      333
+    ],
+    "origin": [
+      1125,
+      498
+    ]
+  },
+  "2027-SEP-saengwun-Q19-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock09_social_saengwun_q.pdf",
+    "sha256": "9a853c920d4e31526c5867abd7396b39d570d495d7b8764bb41b28b54ba46248",
+    "page": 4,
+    "box": [
+      450,
+      199,
+      752,
+      331
+    ],
+    "origin": [
+      1125,
+      498
+    ]
+  },
+  "2023-CSAT-physics1-Q02-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_csat_science_physics1_q.pdf",
+    "sha256": "92154d2617edeff0005f69d04735bfcc4621ec965d839663afc6ba3987b8b39d",
+    "page": 1,
+    "box": [
+      100,
+      602,
+      404,
+      772
+    ],
+    "origin": [
+      250,
+      1505
+    ]
+  },
+  "2024-SEP-physics2-Q02-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock09_science_physics2_q.pdf",
+    "sha256": "ae69e151fda38460117580349a52feec8f9540c2755b209cd671a3ae2c217571",
+    "page": 1,
+    "box": [
+      112,
+      591,
+      393,
+      806
+    ],
+    "origin": [
+      280,
+      1478
+    ]
+  },
+  "2024-SEP-earth1-Q01-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock09_science_earth1_q.pdf",
+    "sha256": "e8f919dedac834e7a955bbe4bdcf52f4506ffabcfdc1d91ea523f88d58443ec0",
+    "page": 1,
+    "box": [
+      107,
+      297,
+      397,
+      491
+    ],
+    "origin": [
+      268,
+      743
+    ]
+  },
+  "2025-SEP-physics1-Q03-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock09_science_physics1_q.pdf",
+    "sha256": "34ca36f33df251a6bc74c6a50c7b6fda229e82cb2e0397105278a1a189877590",
+    "page": 1,
+    "box": [
+      97,
+      862,
+      408,
+      1022
+    ],
+    "origin": [
+      243,
+      2155
+    ]
+  },
+  "2025-SEP-physics2-Q02-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock09_science_physics2_q.pdf",
+    "sha256": "930e3cc5b676e74945843bc9a04977c7a615f9d4f1ee8c2c055b7672d8030c65",
+    "page": 1,
+    "box": [
+      113,
+      612,
+      391,
+      755
+    ],
+    "origin": [
+      283,
+      1530
+    ]
+  },
+  "2025-CSAT-physics1-Q04-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_csat_science_physics1_q.pdf",
+    "sha256": "4300ef9534d3f88c53f2d1dbe245a2cac250cdcb959ed8df50e9cd4b843babdb",
+    "page": 1,
+    "box": [
+      446,
+      297,
+      756,
+      386
+    ],
+    "origin": [
+      1115,
+      743
+    ]
+  },
+  "2025-CSAT-physics2-Q01-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_csat_science_physics2_q.pdf",
+    "sha256": "3dd9c9e819c0003ea7ee261e0af576486cf5a4ce94ffb04f748ea874587a1607",
+    "page": 1,
+    "box": [
+      100,
+      314,
+      404,
+      493
+    ],
+    "origin": [
+      250,
+      785
+    ]
+  },
+  "2026-JUN-physics2-Q02-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock06_science_physics2_q.pdf",
+    "sha256": "26df04f36bde6b651c8c19708c543ad49b115d529db90c1c430a783e873f0a61",
+    "page": 1,
+    "box": [
+      102,
+      600,
+      402,
+      747
+    ],
+    "origin": [
+      255,
+      1500
+    ]
+  },
+  "2026-SEP-physics1-Q04-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock09_science_physics1_q.pdf",
+    "sha256": "61197f1bcc720aef13abd602f71a006d191ac5f48af6574cd43a43962c8485a6",
+    "page": 1,
+    "box": [
+      447,
+      313,
+      755,
+      481
+    ],
+    "origin": [
+      1118,
+      783
+    ]
+  },
+  "2026-SEP-physics2-Q02-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock09_science_physics2_q.pdf",
+    "sha256": "e765c9f99dcc2d0787d3e733a40ed30aacd81c24a46bfd3aada92c49e74d42e0",
+    "page": 1,
+    "box": [
+      126,
+      604,
+      379,
+      724
+    ],
+    "origin": [
+      315,
+      1510
+    ]
+  },
+  "2026-CSAT-physics2-Q04-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_csat_science_physics2_q.pdf",
+    "sha256": "0f1b53649f26f6555eb446d5ccfb1cc51e857a0f63e225e285ebf49dc375a129",
+    "page": 1,
+    "box": [
+      472,
+      314,
+      729,
+      446
+    ],
+    "origin": [
+      1180,
+      785
+    ]
+  },
+  "2027-JUN-physics2-Q02-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock06_science_physics2_q.pdf",
+    "sha256": "d7211e8bcc0c9fbdb1e135ef820f85606aac340206e9b43272e944c9f4c9518d",
+    "page": 1,
+    "box": [
+      101,
+      494,
+      403,
+      670
+    ],
+    "origin": [
+      253,
+      1235
+    ]
+  },
+  "2027-SEP-physics1-Q01-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock09_science_physics1_q.pdf",
+    "sha256": "aeda97f215c39214a92c2b2bca86fc7fe6b3991a94382d08133301bb66ddf5b3",
+    "page": 1,
+    "box": [
+      100,
+      297,
+      405,
+      436
+    ],
+    "origin": [
+      250,
+      743
+    ]
+  },
+  "2027-SEP-physics2-Q03-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock09_science_physics2_q.pdf",
+    "sha256": "14ae38fa97c34ec5c85705c55b29f90e2fb6be0d68ba7419f3ba667489279eb8",
+    "page": 1,
+    "box": [
+      446,
+      296,
+      755,
+      445
+    ],
+    "origin": [
+      1115,
+      740
+    ]
+  },
+  "2027-CSAT-physics2-Q02-S01": {
+    "pdf": "https://kicegg.com/files/ebsi-csat2027-v1/2027_csat_science_physics2_q.pdf",
+    "sha256": "52057a30fae2b2d37b5c52000a5ee427487b5eadf52414de7c935289091502e4",
+    "page": 1,
+    "box": [
+      111,
+      581,
+      394,
+      738
+    ],
+    "origin": [
+      278,
+      1453
+    ]
+  },
+  "2024-SEP-sahoe-Q12-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock09_social_sahoe_q.pdf",
+    "sha256": "85d5b92934c9abc31f35f7ba7eb32b577da00641e9e5f84934d1bca55e12ebf7",
+    "page": 3,
+    "box": [
+      98,
+      527,
+      406,
+      676
+    ],
+    "origin": [
+      245,
+      1318
+    ]
+  },
+  "2025-CSAT-saengwun-Q20-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_csat_social_saengwun_q.pdf",
+    "sha256": "256b741a4e29e27c1ca4d0b63c5df1c9a98f1fc23f1eb0a33b0929d785d3688f",
+    "page": 4,
+    "box": [
+      446,
+      721,
+      756,
+      885
+    ],
+    "origin": [
+      1115,
+      1803
+    ]
+  },
+  "2027-JUN-saengwun-Q20-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock06_social_saengwun_q.pdf",
+    "sha256": "97847e0272783e0366b5dad29b21660b4957bb42a31bcf0492f29c0a239a0cd8",
+    "page": 4,
+    "box": [
+      446,
+      596,
+      756,
+      777
+    ],
+    "origin": [
+      1115,
+      1490
+    ]
+  },
+  "2025-JUN-physics1-Q06-F01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock06_science_physics1_q.pdf",
+    "sha256": "2b374bb50b1a84ed552497dee594a7a73b2b0fd23b98c5871024f0137483110f",
+    "page": 1,
+    "box": [
+      466,
+      832,
+      736,
+      1023
+    ],
+    "origin": [
+      1165,
+      2080
+    ]
+  },
+  "2023-JUN-jungchi-Q01-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock06_social_jungchi_q.pdf",
+    "sha256": "7a4e19b54485c66d40772724997d3b63ce15a03bd7873a01dd08102f6e6dd9be",
+    "page": 1,
+    "box": [
+      102,
+      280,
+      403,
+      425
+    ],
+    "origin": [
+      255,
+      700
+    ]
+  },
+  "2023-SEP-sahoe-Q14-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock09_social_sahoe_q.pdf",
+    "sha256": "ccae1ffa12bb730139b6a94c6de769433b5ea341eb02da68fb826ca0d10e1f04",
+    "page": 3,
+    "box": [
+      445,
+      199,
+      754,
+      339
+    ],
+    "origin": [
+      1113,
+      498
+    ]
+  },
+  "2023-CSAT-jungchi-Q01-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_csat_social_jungchi_q.pdf",
+    "sha256": "d273b6a8348a49b5a89470047ddc77b80a993c47c460210f23eb88c5b77b2c16",
+    "page": 1,
+    "box": [
+      97,
+      280,
+      407,
+      398
+    ],
+    "origin": [
+      243,
+      700
+    ]
+  },
+  "2023-CSAT-jungchi-Q16-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_csat_social_jungchi_q.pdf",
+    "sha256": "d273b6a8348a49b5a89470047ddc77b80a993c47c460210f23eb88c5b77b2c16",
+    "page": 4,
+    "box": [
+      98,
+      182,
+      407,
+      288
+    ],
+    "origin": [
+      245,
+      455
+    ]
+  },
+  "2024-SEP-kyungje-Q12-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock09_social_kyungje_q.pdf",
+    "sha256": "938f153a9acda8344e2c59297dae7baba8a666e9c1adf69503ed9160b7efe146",
+    "page": 3,
+    "box": [
+      98,
+      473,
+      407,
+      634
+    ],
+    "origin": [
+      245,
+      1183
+    ]
+  },
+  "2024-SEP-jungchi-Q01-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock09_social_jungchi_q.pdf",
+    "sha256": "52d90192ba34785fc68c95ab34b1bfd3fc3a07d6b96f72ac61d27f395fc4dd29",
+    "page": 1,
+    "box": [
+      100,
+      280,
+      405,
+      347
+    ],
+    "origin": [
+      250,
+      700
+    ]
+  },
+  "2024-SEP-jungchi-Q04-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock09_social_jungchi_q.pdf",
+    "sha256": "52d90192ba34785fc68c95ab34b1bfd3fc3a07d6b96f72ac61d27f395fc4dd29",
+    "page": 1,
+    "box": [
+      445,
+      280,
+      756,
+      425
+    ],
+    "origin": [
+      1113,
+      700
+    ]
+  },
+  "2024-SEP-jungchi-Q20-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_mock09_social_jungchi_q.pdf",
+    "sha256": "52d90192ba34785fc68c95ab34b1bfd3fc3a07d6b96f72ac61d27f395fc4dd29",
+    "page": 4,
+    "box": [
+      448,
+      497,
+      754,
+      764
+    ],
+    "origin": [
+      1120,
+      1243
+    ]
+  },
+  "2024-CSAT-saengwun-Q13-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_csat_social_saengwun_q.pdf",
+    "sha256": "088da90d8d8c1d1c9253d77f67a0af18ad7e82ca75a1682d44e10cf5cdd345d5",
+    "page": 3,
+    "box": [
+      97,
+      829,
+      407,
+      979
+    ],
+    "origin": [
+      243,
+      2073
+    ]
+  },
+  "2024-CSAT-jungchi-Q03-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_csat_social_jungchi_q.pdf",
+    "sha256": "c2cd8ab31f321615d9ee5906e0e450aaefc0d001d8a349a9bbd9934b89a214e7",
+    "page": 1,
+    "box": [
+      101,
+      866,
+      404,
+      934
+    ],
+    "origin": [
+      253,
+      2165
+    ]
+  },
+  "2024-CSAT-sahoe-Q16-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2024_csat_social_sahoe_q.pdf",
+    "sha256": "709ef21f1986d9b66bb31ac122cdd42d1f10a4e5a004aa3865c8ea55cc3abbf9",
+    "page": 4,
+    "box": [
+      97,
+      182,
+      408,
+      314
+    ],
+    "origin": [
+      243,
+      455
+    ]
+  },
+  "2025-JUN-jungchi-Q01-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock06_social_jungchi_q.pdf",
+    "sha256": "17d73a825663856839a4a91a9cccd98cdf0a8ac64c65757c249e4191e37ab1dc",
+    "page": 1,
+    "box": [
+      97,
+      280,
+      399,
+      384
+    ],
+    "origin": [
+      243,
+      700
+    ]
+  },
+  "2025-JUN-jungchi-Q19-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock06_social_jungchi_q.pdf",
+    "sha256": "17d73a825663856839a4a91a9cccd98cdf0a8ac64c65757c249e4191e37ab1dc",
+    "page": 4,
+    "box": [
+      445,
+      182,
+      756,
+      348
+    ],
+    "origin": [
+      1113,
+      455
+    ]
+  },
+  "2025-JUN-sahoe-Q08-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock06_social_sahoe_q.pdf",
+    "sha256": "6e8341252e45cd5284f2d4c139aa52129d659d003e43b5f7d84ce5f32718b5f3",
+    "page": 2,
+    "box": [
+      98,
+      819,
+      407,
+      947
+    ],
+    "origin": [
+      245,
+      2048
+    ]
+  },
+  "2025-SEP-jungchi-Q01-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock09_social_jungchi_q.pdf",
+    "sha256": "bb7c7e447a6545bf158bfe8c7e255008a306e94124c716e75e0b50014702a490",
+    "page": 1,
+    "box": [
+      97,
+      280,
+      408,
+      362
+    ],
+    "origin": [
+      243,
+      700
+    ]
+  },
+  "2025-SEP-jungchi-Q17-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock09_social_jungchi_q.pdf",
+    "sha256": "bb7c7e447a6545bf158bfe8c7e255008a306e94124c716e75e0b50014702a490",
+    "page": 4,
+    "box": [
+      97,
+      429,
+      408,
+      611
+    ],
+    "origin": [
+      243,
+      1073
+    ]
+  },
+  "2025-CSAT-kyungje-Q06-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_csat_social_kyungje_q.pdf",
+    "sha256": "929c3189ab50d6adca64180e631975e3660084162b3ae489bdefea8db6334095",
+    "page": 2,
+    "box": [
+      112,
+      199,
+      393,
+      352
+    ],
+    "origin": [
+      280,
+      498
+    ]
+  },
+  "2025-CSAT-jungchi-Q01-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_csat_social_jungchi_q.pdf",
+    "sha256": "8f9a48ae60fa66dedad5438c6fd3b3c0b1b74cf734e14bb6b3fe85a58b43b7f3",
+    "page": 1,
+    "box": [
+      100,
+      280,
+      405,
+      388
+    ],
+    "origin": [
+      250,
+      700
+    ]
+  },
+  "2026-JUN-jungchi-Q04-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock06_social_jungchi_q.pdf",
+    "sha256": "26924f38155e0b6686c0a10231621c74fe86b3f055203945985c8f6a74af8dc5",
+    "page": 1,
+    "box": [
+      450,
+      280,
+      752,
+      394
+    ],
+    "origin": [
+      1125,
+      700
+    ]
+  },
+  "2026-JUN-sahoe-Q06-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock06_social_sahoe_q.pdf",
+    "sha256": "e56c8c1ce15cf9161b75553d8fc1ffb63899bcf4cc993a5bedcaabf2fc3b6b29",
+    "page": 2,
+    "box": [
+      109,
+      381,
+      396,
+      442
+    ],
+    "origin": [
+      273,
+      953
+    ]
+  },
+  "2026-JUN-sahoe-Q07-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock06_social_sahoe_q.pdf",
+    "sha256": "e56c8c1ce15cf9161b75553d8fc1ffb63899bcf4cc993a5bedcaabf2fc3b6b29",
+    "page": 2,
+    "box": [
+      106,
+      817,
+      399,
+      897
+    ],
+    "origin": [
+      265,
+      2043
+    ]
+  },
+  "2026-JUN-sahoe-Q11-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock06_social_sahoe_q.pdf",
+    "sha256": "e56c8c1ce15cf9161b75553d8fc1ffb63899bcf4cc993a5bedcaabf2fc3b6b29",
+    "page": 3,
+    "box": [
+      100,
+      182,
+      405,
+      379
+    ],
+    "origin": [
+      250,
+      455
+    ]
+  },
+  "2026-SEP-hangukji-Q10-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock09_social_hangukji_q.pdf",
+    "sha256": "3c36d1234a7ddceb8d731068d68446afc63f2a487c1fd5d45dc80770c4086472",
+    "page": 2,
+    "box": [
+      446,
+      830,
+      750,
+      1050
+    ],
+    "origin": [
+      1115,
+      2075
+    ]
+  },
+  "2026-SEP-kyungje-Q11-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock09_social_kyungje_q.pdf",
+    "sha256": "82d1ea58e00995c0a02740c1429fe5e52c17e3e17b42bb24c3a791fa8f4d9fcb",
+    "page": 3,
+    "box": [
+      97,
+      215,
+      396,
+      347
+    ],
+    "origin": [
+      243,
+      538
+    ]
+  },
+  "2026-SEP-jungchi-Q02-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_mock09_social_jungchi_q.pdf",
+    "sha256": "8d1f8894e467652e2dcd56d27e60ddaed41d2887a98c6507734ebb2f747b4665",
+    "page": 1,
+    "box": [
+      97,
+      759,
+      403,
+      913
+    ],
+    "origin": [
+      243,
+      1898
+    ]
+  },
+  "2026-CSAT-hangukji-Q16-S01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2026_csat_social_hangukji_q.pdf",
+    "sha256": "cd4c25bb6100aedf26b71b19c849f85fe71af0f9b658abaa3557c59b2f6db0a0",
+    "page": 4,
+    "box": [
+      97,
+      216,
+      407,
+      432
+    ],
+    "origin": [
+      243,
+      540
+    ]
+  },
+  "2027-JUN-jungchi-Q03-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock06_social_jungchi_q.pdf",
+    "sha256": "5ed9749cc88981c702f437913c1b2dc034c207cb0b13e9d3f43387bca0f89597",
+    "page": 1,
+    "box": [
+      104,
+      859,
+      401,
+      963
+    ],
+    "origin": [
+      260,
+      2148
+    ]
+  },
+  "2027-SEP-jungchi-Q01-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock09_social_jungchi_q.pdf",
+    "sha256": "82947bd1ecd50124d50ecd5dd9397760364c75559975f4e025003e4172840e0a",
+    "page": 1,
+    "box": [
+      97,
+      279,
+      408,
+      399
+    ],
+    "origin": [
+      243,
+      698
+    ]
+  },
+  "2027-SEP-jungchi-Q03-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock09_social_jungchi_q.pdf",
+    "sha256": "82947bd1ecd50124d50ecd5dd9397760364c75559975f4e025003e4172840e0a",
+    "page": 1,
+    "box": [
+      97,
+      842,
+      403,
+      939
+    ],
+    "origin": [
+      243,
+      2105
+    ]
+  },
+  "2027-SEP-jungchi-Q13-S01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock09_social_jungchi_q.pdf",
+    "sha256": "82947bd1ecd50124d50ecd5dd9397760364c75559975f4e025003e4172840e0a",
+    "page": 3,
+    "box": [
+      106,
+      804,
+      399,
+      930
+    ],
+    "origin": [
+      265,
+      2010
+    ]
+  },
+  "2023-JUN-sahoe-Q08-F01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_mock06_social_sahoe_q.pdf",
+    "sha256": "8b5840e7a6cdbccbc7ecdb46388a6188e965545c98fc132851e441acf9f9d432",
+    "page": 2,
+    "box": [
+      454,
+      192,
+      746,
+      322
+    ],
+    "origin": [
+      1135,
+      480
+    ]
+  },
+  "2023-CSAT-sahoe-Q16-F01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2023_csat_social_sahoe_q.pdf",
+    "sha256": "17f0b59a507edbb058f79b9053273b47bceea497eac8cdad8c22604b5b327873",
+    "page": 4,
+    "box": [
+      105,
+      187,
+      199,
+      287
+    ],
+    "origin": [
+      263,
+      468
+    ]
+  },
+  "2025-JUN-sahoe-Q06-F01": {
+    "pdf": "https://kicegg.com/files/kice-v1/2025_mock06_social_sahoe_q.pdf",
+    "sha256": "6e8341252e45cd5284f2d4c139aa52129d659d003e43b5f7d84ce5f32718b5f3",
+    "page": 2,
+    "box": [
+      98,
+      182,
+      406,
+      347
+    ],
+    "origin": [
+      245,
+      455
+    ]
+  },
+  "2027-SEP-kyungje-Q05-F01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock09_social_kyungje_q.pdf",
+    "sha256": "fbc57ea7a6c88d225d0099aae134943429d264ac2baedd17080662e756421d1e",
+    "page": 1,
+    "box": [
+      471,
+      762,
+      731,
+      840
+    ],
+    "origin": [
+      1178,
+      1905
+    ]
+  },
+  "2027-SEP-sahoe-Q06-F01": {
+    "pdf": "https://kicegg.com/files/kice-v5/2027_mock09_social_sahoe_q.pdf",
+    "sha256": "d945df6dae123d0be4d1ad55d9063abe95861e51edfb19b5f3d38a348f11e2eb",
+    "page": 2,
+    "box": [
+      349,
+      189,
+      399,
+      281
+    ],
+    "origin": [
+      873,
+      473
+    ]
   }
 }

@@ -1,0 +1,210 @@
+{
+  "mantle": {
+    "id": "2023-JUN-yulli-Q11-S01",
+    "box": [417, 8, 642, 330],
+    "facing": "left",
+    "title": "겉옷을 두른 철학자",
+    "keywords": "서양 사상가 고대 철학 윤리",
+    "hand": [422, 216],
+    "subject": "윤리와사상"
+  },
+  "toga": {
+    "id": "2023-SEP-yulli-Q11-S01",
+    "box": [474, 24, 689, 294],
+    "facing": "left",
+    "title": "손을 펼친 철학자",
+    "keywords": "서양 사상가 고대 철학 윤리",
+    "hand": [478, 141],
+    "subject": "윤리와사상"
+  },
+  "leader": {
+    "id": "2023-SEP-segyesa-Q05-S01",
+    "box": [65, 187, 241, 360],
+    "facing": "right",
+    "title": "짙은 옷의 인물",
+    "keywords": "역사 서양 초상 정치",
+    "subject": "세계사"
+  },
+  "statesman": {
+    "id": "2023-SEP-segyesa-Q05-S01",
+    "box": [511, 191, 689, 360],
+    "facing": "left",
+    "title": "외투를 입은 인물",
+    "keywords": "역사 서양 초상 정치",
+    "subject": "세계사"
+  },
+  "uniform": {
+    "id": "2023-SEP-segyesa-Q05-S01",
+    "box": [287, 201, 464, 359],
+    "facing": "right",
+    "title": "견장이 달린 제복",
+    "keywords": "역사 서양 초상 정치",
+    "subject": "세계사"
+  },
+  "frill": {
+    "id": "2023-SEP-segyesa-Q14-S01",
+    "box": [79, 264, 367, 531],
+    "facing": "right",
+    "title": "깃 장식을 한 학자",
+    "keywords": "서양 역사 사상가 토론",
+    "subject": "세계사"
+  },
+  "beret": {
+    "id": "2023-SEP-segyesa-Q14-S01",
+    "box": [446, 272, 683, 531],
+    "facing": "left",
+    "title": "베레모를 쓴 학자",
+    "keywords": "서양 역사 사상가 토론",
+    "subject": "세계사"
+  },
+  "theoryGlasses": {
+    "id": "2023-CSAT-yulli-Q08-S01",
+    "box": [465, 202, 638, 365],
+    "facing": "right",
+    "title": "뿔테 안경을 쓴 사상가",
+    "keywords": "서양 철학 윤리 사상가",
+    "subject": "윤리와사상"
+  },
+  "theoryWave": {
+    "id": "2023-CSAT-yulli-Q08-S01",
+    "box": [135, 205, 301, 364],
+    "facing": "left",
+    "title": "곱슬머리 사상가",
+    "keywords": "서양 철학 윤리 사상가",
+    "subject": "윤리와사상"
+  },
+  "thesis": {
+    "id": "2024-JUN-yulli-Q04-S01",
+    "box": [452, 173, 589, 307],
+    "facing": "right",
+    "title": "미소 짓는 사상가",
+    "keywords": "서양 철학 사상가 윤리",
+    "subject": "윤리와사상"
+  },
+  "thesisReply": {
+    "id": "2024-JUN-yulli-Q04-S01",
+    "box": [181, 174, 331, 307],
+    "facing": "left",
+    "title": "콧수염이 있는 사상가",
+    "keywords": "서양 철학 사상가 윤리",
+    "subject": "윤리와사상"
+  },
+  "classicCoat": {
+    "id": "2024-SEP-saengwun-Q06-S01",
+    "box": [117, 159, 312, 358],
+    "facing": "right",
+    "title": "높은 옷깃의 사상가",
+    "keywords": "서양 철학 사상가 사상",
+    "subject": "생활과윤리"
+  },
+  "classicTie": {
+    "id": "2024-SEP-saengwun-Q06-S01",
+    "box": [444, 172, 639, 358],
+    "facing": "left",
+    "title": "턱수염이 있는 사상가",
+    "keywords": "서양 철학 사상가 사상",
+    "subject": "생활과윤리"
+  },
+  "westernEcon": {
+    "id": "2024-CSAT-yulli-Q08-S01",
+    "box": [459, 144, 588, 280],
+    "facing": "left",
+    "title": "검은 테 안경의 학자",
+    "keywords": "서양 윤리 사상가 안경",
+    "subject": "윤리와사상"
+  },
+  "wigRight": {
+    "id": "2024-CSAT-yulli-Q08-S01",
+    "box": [178, 149, 306, 280],
+    "facing": "right",
+    "title": "장식 단추의 학자",
+    "keywords": "서양 윤리 사상가 철학",
+    "subject": "윤리와사상"
+  },
+  "tunic": {
+    "id": "2025-JUN-saengwun-Q11-S01",
+    "box": [579, 194, 723, 354],
+    "facing": "left",
+    "title": "곱슬머리 철학자",
+    "keywords": "서양 철학 사상가 고대",
+    "subject": "생활과윤리"
+  },
+  "wrapped": {
+    "id": "2025-CSAT-saengwun-Q03-S01",
+    "box": [455, 51, 752, 403],
+    "facing": "left",
+    "title": "한쪽 어깨를 감싼 철학자",
+    "keywords": "서양 철학 사상가 고대",
+    "hand": [460, 197],
+    "subject": "생활과윤리"
+  },
+  "raised": {
+    "id": "2026-JUN-saengwun-Q05-S01",
+    "box": [518, 47, 771, 328],
+    "facing": "left",
+    "title": "검지를 든 철학자",
+    "keywords": "서양 철학 사상가 고대",
+    "hand": [532, 108],
+    "solid": [
+      [
+        [728, 225],
+        [757, 220],
+        [761, 268],
+        [758, 289],
+        [752, 315],
+        [750, 322.5],
+        [726, 322.5],
+        [724, 258]
+      ]
+    ],
+    "subject": "생활과윤리"
+  },
+  "economist": {
+    "id": "2026-SEP-saengwun-Q04-S01",
+    "box": [457, 148, 664, 359],
+    "facing": "left",
+    "title": "조끼를 입은 사상가",
+    "keywords": "서양 윤리 사상가 역사",
+    "subject": "생활과윤리"
+  },
+  "modernGlasses": {
+    "id": "2026-SEP-saengwun-Q04-S01",
+    "box": [111, 150, 313, 359],
+    "facing": "right",
+    "title": "안경을 쓴 사상가",
+    "keywords": "서양 윤리 사상가 철학",
+    "subject": "생활과윤리"
+  },
+  "parted": {
+    "id": "2026-CSAT-saengwun-Q13-S01",
+    "box": [501, 179, 685, 331],
+    "facing": "left",
+    "title": "어깨 길이 머리의 사상가",
+    "keywords": "서양 사상가 철학 윤리",
+    "subject": "생활과윤리"
+  },
+  "curled": {
+    "id": "2026-CSAT-saengwun-Q13-S01",
+    "box": [78, 180, 226, 331],
+    "facing": "right",
+    "title": "곱슬 가발의 사상가",
+    "keywords": "서양 사상가 철학 윤리",
+    "subject": "생활과윤리"
+  },
+  "relaxed": {
+    "id": "2027-SEP-saengwun-Q19-S01",
+    "box": [525, 174, 672, 325],
+    "facing": "right",
+    "title": "편한 차림의 사상가",
+    "keywords": "서양 사상가 철학 윤리",
+    "subject": "생활과윤리"
+  },
+  "smiling": {
+    "id": "2027-SEP-saengwun-Q19-S01",
+    "box": [84, 177, 228, 325],
+    "facing": "left",
+    "title": "웃으며 답하는 사상가",
+    "keywords": "서양 사상가 철학 윤리",
+    "subject": "생활과윤리"
+  }
+}

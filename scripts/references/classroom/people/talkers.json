@@ -1,0 +1,578 @@
+{
+  "faculty": {
+    "id": "2023-JUN-jungchi-Q01-S01",
+    "box": [9, 34, 82, 114],
+    "facing": "right",
+    "title": "단발머리 선생님",
+    "keywords": "대화 교사 여성 단발",
+    "subject": "정치와법"
+  },
+  "listener": {
+    "id": "2023-JUN-jungchi-Q01-S01",
+    "box": [664, 150, 745, 232],
+    "facing": "left",
+    "title": "선생님에게 답하는 학생",
+    "keywords": "대화 학생 남학생 교복",
+    "subject": "정치와법"
+  },
+  "ponyTeacher": {
+    "id": "2023-SEP-sahoe-Q14-S01",
+    "box": [11, 13, 91, 92],
+    "facing": "right",
+    "title": "머리를 묶은 선생님",
+    "keywords": "대화 교사 여성 긴머리",
+    "subject": "사회·문화"
+  },
+  "suitYoung": {
+    "id": "2023-SEP-sahoe-Q14-S01",
+    "box": [673, 63, 759, 136],
+    "facing": "left",
+    "title": "발언하는 청년",
+    "keywords": "대화 남성 정장",
+    "subject": "사회·문화"
+  },
+  "wavyTeacher": {
+    "id": "2023-SEP-sahoe-Q14-S01",
+    "box": [11, 142, 98, 220],
+    "facing": "right",
+    "title": "웨이브 머리의 선생님",
+    "keywords": "대화 여성 정장",
+    "subject": "사회·문화"
+  },
+  "glassSuit": {
+    "id": "2023-SEP-sahoe-Q14-S01",
+    "box": [675, 234, 761, 314],
+    "facing": "right",
+    "title": "안경을 쓰고 대답하는 남성",
+    "keywords": "대화 남성 안경 넥타이",
+    "subject": "사회·문화"
+  },
+  "shoulder": {
+    "id": "2023-CSAT-jungchi-Q01-S01",
+    "box": [6, 23, 88, 111],
+    "facing": "right",
+    "title": "앞머리를 넘긴 선생님",
+    "keywords": "대화 여성 교사 단발",
+    "subject": "정치와법"
+  },
+  "boyReply": {
+    "id": "2023-CSAT-jungchi-Q01-S01",
+    "box": [669, 108, 758, 199],
+    "facing": "left",
+    "title": "넥타이를 맨 남학생",
+    "keywords": "대화 남학생 교복 재킷",
+    "subject": "정치와법"
+  },
+  "longReply": {
+    "id": "2023-CSAT-jungchi-Q01-S01",
+    "box": [673, 201, 759, 291],
+    "facing": "left",
+    "title": "긴 머리 여학생",
+    "keywords": "대화 여학생 교복 재킷",
+    "subject": "정치와법"
+  },
+  "vneck": {
+    "id": "2023-CSAT-jungchi-Q16-S01",
+    "box": [535, 164, 630, 259],
+    "facing": "left",
+    "title": "브이넥 차림의 청년",
+    "keywords": "대화 남성 스웨터",
+    "subject": "정치와법"
+  },
+  "ponyAnswer": {
+    "id": "2023-CSAT-jungchi-Q16-S01",
+    "box": [140, 166, 223, 259],
+    "facing": "right",
+    "title": "옆을 보는 여성",
+    "keywords": "대화 여성 긴머리",
+    "subject": "정치와법"
+  },
+  "youngGlasses": {
+    "id": "2024-SEP-kyungje-Q12-S01",
+    "box": [50, 9, 119, 99],
+    "facing": "right",
+    "title": "안경을 쓴 남학생",
+    "keywords": "대화 안경 학생 교복",
+    "subject": "경제"
+  },
+  "ponyTalk": {
+    "id": "2024-SEP-kyungje-Q12-S01",
+    "box": [667, 84, 741, 163],
+    "facing": "left",
+    "title": "머리를 묶은 여학생",
+    "keywords": "대화 묶음 학생 교복",
+    "subject": "경제"
+  },
+  "crewTalk": {
+    "id": "2024-SEP-kyungje-Q12-S01",
+    "box": [55, 157, 119, 238],
+    "facing": "right",
+    "title": "짧은 머리 남학생",
+    "keywords": "대화 티셔츠 학생",
+    "subject": "경제"
+  },
+  "bobTalk": {
+    "id": "2024-SEP-kyungje-Q12-S01",
+    "box": [669, 233, 739, 312],
+    "facing": "left",
+    "title": "단발머리 여학생",
+    "keywords": "대화 단발 학생",
+    "subject": "경제"
+  },
+  "suitedBoy": {
+    "id": "2024-SEP-jungchi-Q01-S01",
+    "box": [4, 30, 111, 163],
+    "facing": "right",
+    "title": "정장 차림의 교사",
+    "keywords": "대화 남성 정장 교사",
+    "subject": "정치와법"
+  },
+  "longProfile": {
+    "id": "2024-SEP-jungchi-Q04-S01",
+    "box": [10, 8, 80, 90],
+    "facing": "right",
+    "title": "긴 머리 옆모습",
+    "keywords": "대화 여성 긴머리",
+    "subject": "정치와법"
+  },
+  "youngSuit": {
+    "id": "2024-SEP-jungchi-Q04-S01",
+    "box": [676, 100, 767, 189],
+    "facing": "left",
+    "title": "재킷을 입은 남학생",
+    "keywords": "대화 남학생 넥타이 교복",
+    "subject": "정치와법"
+  },
+  "cardigan": {
+    "id": "2024-SEP-jungchi-Q04-S01",
+    "box": [677, 236, 769, 320],
+    "facing": "left",
+    "title": "카디건을 입은 학생",
+    "keywords": "대화 여학생 넥타이 교복",
+    "subject": "정치와법"
+  },
+  "nerdTalk": {
+    "id": "2024-SEP-jungchi-Q20-S01",
+    "box": [6, 8, 89, 91],
+    "facing": "right",
+    "title": "안경을 쓴 교복 학생",
+    "keywords": "대화 안경 학생 교복",
+    "subject": "정치와법"
+  },
+  "braids": {
+    "id": "2024-SEP-jungchi-Q20-S01",
+    "box": [649, 584, 724, 662],
+    "facing": "left",
+    "title": "양 갈래로 땋은 학생",
+    "keywords": "대화 학생 교복 양갈래",
+    "subject": "정치와법"
+  },
+  "survey": {
+    "id": "2024-SEP-sahoe-Q12-S01",
+    "box": [255, 269, 347, 368],
+    "facing": "right",
+    "title": "니트 조끼 차림의 남성",
+    "keywords": "대화 남성 설문 조끼",
+    "subject": "사회·문화"
+  },
+  "glassesTie": {
+    "id": "2024-CSAT-saengwun-Q13-S01",
+    "box": [4, 157, 213, 370],
+    "facing": "right",
+    "title": "안경을 쓴 토론자",
+    "keywords": "대화 토론 남성 정장 안경",
+    "subject": "생활과윤리"
+  },
+  "sidePart": {
+    "id": "2024-CSAT-saengwun-Q13-S01",
+    "box": [554, 159, 765, 370],
+    "facing": "left",
+    "title": "반론하는 토론자",
+    "keywords": "대화 토론 남성 정장",
+    "subject": "생활과윤리"
+  },
+  "headTeacher": {
+    "id": "2024-CSAT-jungchi-Q03-S01",
+    "box": [4, 19, 135, 164],
+    "facing": "right",
+    "title": "정면을 보는 선생님",
+    "keywords": "대화 교사 남성 정면",
+    "subject": "정치와법"
+  },
+  "coatBob": {
+    "id": "2024-CSAT-sahoe-Q16-S01",
+    "box": [340, 210, 442, 323],
+    "facing": "right",
+    "title": "코트를 입은 토론자",
+    "keywords": "대화 여성 단발 토론",
+    "subject": "사회·문화"
+  },
+  "roundNeck": {
+    "id": "2024-CSAT-sahoe-Q16-S01",
+    "box": [58, 213, 173, 323],
+    "facing": "right",
+    "title": "스웨터 차림의 토론자",
+    "keywords": "대화 남성 토론 스웨터",
+    "subject": "사회·문화"
+  },
+  "hoodie": {
+    "id": "2024-CSAT-sahoe-Q16-S01",
+    "box": [587, 213, 708, 323],
+    "facing": "left",
+    "title": "후드 차림의 청년",
+    "keywords": "대화 청년 안경",
+    "subject": "사회·문화"
+  },
+  "speakGlasses": {
+    "id": "2025-JUN-jungchi-Q01-S01",
+    "box": [645, 6, 723, 86],
+    "facing": "right",
+    "title": "발언하는 선생님",
+    "keywords": "대화 정장 남성 안경",
+    "subject": "정치와법"
+  },
+  "tieLong": {
+    "id": "2025-JUN-jungchi-Q01-S01",
+    "box": [22, 92, 88, 170],
+    "facing": "right",
+    "title": "긴 머리 넥타이 학생",
+    "keywords": "대화 학생 여성 교복",
+    "subject": "정치와법"
+  },
+  "buttoned": {
+    "id": "2025-JUN-jungchi-Q01-S01",
+    "box": [17, 174, 93, 254],
+    "facing": "left",
+    "title": "셔츠 차림의 남학생",
+    "keywords": "대화 남학생 교복",
+    "subject": "정치와법"
+  },
+  "longFront": {
+    "id": "2025-JUN-jungchi-Q19-S01",
+    "box": [13, 13, 104, 110],
+    "facing": "right",
+    "title": "긴 머리 토론자",
+    "keywords": "대화 여성 토론",
+    "subject": "정치와법"
+  },
+  "womanGlasses": {
+    "id": "2025-JUN-jungchi-Q19-S01",
+    "box": [682, 132, 761, 230],
+    "facing": "left",
+    "title": "안경을 쓴 여성 토론자",
+    "keywords": "대화 여성 토론 정장",
+    "subject": "정치와법"
+  },
+  "tieComment": {
+    "id": "2025-JUN-jungchi-Q19-S01",
+    "box": [670, 284, 764, 381],
+    "facing": "right",
+    "title": "의견을 밝히는 남성",
+    "keywords": "대화 정장 남성",
+    "subject": "정치와법"
+  },
+  "collarWoman": {
+    "id": "2025-JUN-sahoe-Q08-S01",
+    "box": [7, 13, 98, 112],
+    "facing": "right",
+    "title": "웃으며 말하는 여성",
+    "keywords": "대화 여성 단발 카라",
+    "subject": "사회·문화"
+  },
+  "girlTalk": {
+    "id": "2025-SEP-jungchi-Q01-S01",
+    "box": [17, 10, 84, 85],
+    "facing": "right",
+    "title": "단발머리 교복 학생",
+    "keywords": "대화 여학생 교복 단발",
+    "subject": "정치와법"
+  },
+  "classBoy": {
+    "id": "2025-SEP-jungchi-Q01-S01",
+    "box": [697, 123, 768, 193],
+    "facing": "left",
+    "title": "반대편을 보는 학생",
+    "keywords": "대화 남학생 교복",
+    "subject": "정치와법"
+  },
+  "swept": {
+    "id": "2025-SEP-jungchi-Q17-S01",
+    "box": [16, 14, 104, 95],
+    "facing": "right",
+    "title": "앞머리를 넘긴 교사",
+    "keywords": "대화 남성 재킷 교사",
+    "subject": "정치와법"
+  },
+  "conversation": {
+    "id": "2025-SEP-jungchi-Q17-S01",
+    "box": [682, 115, 766, 195],
+    "facing": "left",
+    "title": "조끼 차림의 남학생",
+    "keywords": "대화 남학생 교복 조끼",
+    "subject": "정치와법"
+  },
+  "girlPony": {
+    "id": "2025-SEP-jungchi-Q17-S01",
+    "box": [18, 199, 94, 281],
+    "facing": "right",
+    "title": "조끼 차림의 여학생",
+    "keywords": "대화 여학생 교복 조끼",
+    "subject": "정치와법"
+  },
+  "girlSide": {
+    "id": "2025-SEP-jungchi-Q17-S01",
+    "box": [681, 285, 760, 364],
+    "facing": "left",
+    "title": "짧은 머리 여학생",
+    "keywords": "대화 여학생 교복 단발",
+    "subject": "정치와법"
+  },
+  "smileSuit": {
+    "id": "2025-CSAT-kyungje-Q06-S01",
+    "box": [5, 9, 78, 80],
+    "facing": "right",
+    "title": "웃으며 말하는 교사",
+    "keywords": "대화 남성 정장 교사",
+    "subject": "경제"
+  },
+  "smileBoy": {
+    "id": "2025-CSAT-kyungje-Q06-S01",
+    "box": [624, 74, 693, 143],
+    "facing": "left",
+    "title": "웃으며 답하는 남학생",
+    "keywords": "대화 남학생 교복 조끼",
+    "subject": "경제"
+  },
+  "smileGirl": {
+    "id": "2025-CSAT-kyungje-Q06-S01",
+    "box": [626, 159, 691, 227],
+    "facing": "left",
+    "title": "웃으며 답하는 여학생",
+    "keywords": "대화 여학생 단발 교복",
+    "subject": "경제"
+  },
+  "smilePony": {
+    "id": "2025-CSAT-kyungje-Q06-S01",
+    "box": [627, 243, 690, 310],
+    "facing": "left",
+    "title": "포니테일 여학생",
+    "keywords": "대화 여학생 교복 머리",
+    "subject": "경제"
+  },
+  "mentor": {
+    "id": "2025-CSAT-jungchi-Q01-S01",
+    "box": [4, 7, 77, 78],
+    "facing": "right",
+    "title": "뿔테 안경을 쓴 교사",
+    "keywords": "대화 교사 남성 안경",
+    "subject": "정치와법"
+  },
+  "bobReply": {
+    "id": "2025-CSAT-jungchi-Q01-S01",
+    "box": [690, 172, 756, 239],
+    "facing": "left",
+    "title": "리본을 맨 여학생",
+    "keywords": "대화 여학생 교복 리본",
+    "subject": "정치와법"
+  },
+  "business": {
+    "id": "2026-JUN-jungchi-Q04-S01",
+    "box": [10, 10, 81, 94],
+    "facing": "right",
+    "title": "재킷 차림의 여성",
+    "keywords": "대화 여성 정장",
+    "subject": "정치와법"
+  },
+  "replyBoy": {
+    "id": "2026-JUN-jungchi-Q04-S01",
+    "box": [665, 136, 746, 221],
+    "facing": "left",
+    "title": "답변하는 남학생",
+    "keywords": "대화 남학생 넥타이",
+    "subject": "정치와법"
+  },
+  "spot": {
+    "id": "2026-JUN-sahoe-Q06-S01",
+    "box": [3, 5, 113, 116],
+    "facing": "right",
+    "title": "물방울무늬 옷을 입은 여성",
+    "keywords": "대화 여성 긴머리",
+    "subject": "사회·문화"
+  },
+  "looseSide": {
+    "id": "2026-JUN-sahoe-Q07-S01",
+    "box": [10, 7, 94, 103],
+    "facing": "right",
+    "title": "옆을 보며 말하는 여성",
+    "keywords": "대화 여성 긴머리",
+    "subject": "사회·문화"
+  },
+  "collarMan": {
+    "id": "2026-JUN-sahoe-Q07-S01",
+    "box": [625, 94, 705, 191],
+    "facing": "left",
+    "title": "미소 짓는 남성",
+    "keywords": "대화 남성 짧은머리",
+    "subject": "사회·문화"
+  },
+  "neatWoman": {
+    "id": "2026-JUN-sahoe-Q11-S01",
+    "box": [6, 12, 100, 108],
+    "facing": "right",
+    "title": "머리를 뒤로 넘긴 여성",
+    "keywords": "대화 여성 긴머리 옆모습",
+    "subject": "사회·문화"
+  },
+  "longView": {
+    "id": "2026-SEP-hangukji-Q10-S01",
+    "box": [29, 42, 110, 127],
+    "facing": "right",
+    "title": "긴 머리의 정면 모습",
+    "keywords": "대화 여성 앞모습",
+    "subject": "한국지리"
+  },
+  "discussionSuit": {
+    "id": "2026-SEP-kyungje-Q11-S01",
+    "box": [327, 172, 465, 325],
+    "facing": "right",
+    "title": "발언을 듣는 남성",
+    "keywords": "토론 정장 남성 대화",
+    "subject": "경제"
+  },
+  "offer": {
+    "id": "2026-SEP-kyungje-Q11-S01",
+    "box": [468, 180, 637, 324],
+    "facing": "left",
+    "title": "손을 펴 말하는 여성",
+    "keywords": "토론 정장 여성 대화 안경",
+    "hand": [472, 262],
+    "subject": "경제"
+  },
+  "staff": {
+    "id": "2026-SEP-kyungje-Q11-S01",
+    "box": [105, 181, 311, 325],
+    "facing": "right",
+    "title": "토론을 이끄는 사회자",
+    "keywords": "회의 사회자 남성 대화 셔츠",
+    "hand": [306, 294],
+    "subject": "경제"
+  },
+  "bobWoman": {
+    "id": "2026-SEP-jungchi-Q02-S01",
+    "box": [4, 19, 92, 114],
+    "facing": "right",
+    "title": "답변하는 여성",
+    "keywords": "대화 여성 단발",
+    "subject": "정치와법"
+  },
+  "plainBoy": {
+    "id": "2026-SEP-jungchi-Q02-S01",
+    "box": [661, 182, 760, 272],
+    "facing": "left",
+    "title": "셔츠를 입고 답하는 청년",
+    "keywords": "대화 남성 셔츠",
+    "subject": "정치와법"
+  },
+  "glassesTalk": {
+    "id": "2026-CSAT-hangukji-Q16-S01",
+    "box": [14, 45, 91, 128],
+    "facing": "right",
+    "title": "옆을 보는 선생님",
+    "keywords": "대화 남성 안경 교사",
+    "subject": "한국지리"
+  },
+  "casualWoman": {
+    "id": "2027-JUN-jungchi-Q03-S01",
+    "box": [620, 79, 729, 258],
+    "facing": "left",
+    "title": "반팔 셔츠를 입은 여성",
+    "keywords": "대화 여성 반팔 셔츠",
+    "subject": "정치와법"
+  },
+  "profileGlasses": {
+    "id": "2027-SEP-jungchi-Q01-S01",
+    "box": [5, 8, 89, 94],
+    "facing": "right",
+    "title": "둥근 안경을 쓴 청년",
+    "keywords": "대화 남성 안경 티셔츠",
+    "subject": "정치와법"
+  },
+  "highNeck": {
+    "id": "2027-SEP-jungchi-Q01-S01",
+    "box": [687, 159, 767, 245],
+    "facing": "left",
+    "title": "목폴라를 입은 여성",
+    "keywords": "대화 여성 단발 스웨터",
+    "subject": "정치와법"
+  },
+  "vSuit": {
+    "id": "2027-SEP-jungchi-Q03-S01",
+    "box": [8, 113, 107, 237],
+    "facing": "right",
+    "title": "앞을 보고 답하는 여성",
+    "keywords": "대화 여성 재킷 정장",
+    "subject": "정치와법"
+  },
+  "whiteShirt": {
+    "id": "2027-SEP-jungchi-Q13-S01",
+    "box": [624, 181, 725, 310],
+    "facing": "left",
+    "title": "질문하는 남성",
+    "keywords": "대화 남성 셔츠",
+    "subject": "정치와법"
+  },
+  "relationA": {
+    "id": "2023-JUN-sahoe-Q08-F01",
+    "box": [235, 56, 312, 138],
+    "facing": "right",
+    "title": "긴 머리 여성",
+    "keywords": "대화 여성 관계도 정면",
+    "subject": "사회·문화"
+  },
+  "relationB": {
+    "id": "2023-JUN-sahoe-Q08-F01",
+    "box": [443, 56, 513, 154],
+    "facing": "left",
+    "title": "짧은 머리 남성",
+    "keywords": "대화 남성 관계도 정면",
+    "solid": [
+      [
+        [452, 130],
+        [460, 118],
+        [474, 114],
+        [495, 119],
+        [504, 132],
+        [489, 150],
+        [468, 150]
+      ]
+    ],
+    "subject": "사회·문화"
+  },
+  "relationC": {
+    "id": "2023-JUN-sahoe-Q08-F01",
+    "box": [237, 221, 309, 321],
+    "facing": "right",
+    "title": "머리를 묶은 여성",
+    "keywords": "대화 여성 관계도 정면",
+    "subject": "사회·문화"
+  },
+  "relationD": {
+    "id": "2023-JUN-sahoe-Q08-F01",
+    "box": [443, 222, 513, 319],
+    "facing": "left",
+    "title": "모자를 쓴 남성",
+    "keywords": "대화 남성 관계도 정면",
+    "solid": [
+      [
+        [452, 295],
+        [460, 283],
+        [474, 279],
+        [495, 284],
+        [504, 297],
+        [489, 315],
+        [468, 315]
+      ]
+    ],
+    "subject": "사회·문화"
+  }
+}

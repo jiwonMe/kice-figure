@@ -1,9 +1,34 @@
-import { memo, useState, useEffect } from 'react'
-import { Check, Copy, Download } from 'lucide-react'
+import { memo, useState, useEffect, useRef } from 'react'
+import { Check, Copy, Download, ImageOff } from 'lucide-react'
 import { poseInfo } from '../../../src/diagrams/presenter/geometry'
 import { portraitSVG } from '../../../src/diagrams/presenter/svg'
 import type { ExamPresenterMark as Presenter } from '../../../src/diagrams/presenter/types'
 import { download } from '../../model'
+import { loadPortrait, portraitReady } from './portrait-library'
+
+const waiting = new WeakMap<Element, () => void>()
+let observer: IntersectionObserver | undefined
+
+function whenVisible(el: Element, load: () => void) {
+  if (typeof IntersectionObserver === 'undefined') return load()
+  observer ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        observer?.unobserve(entry.target)
+        waiting.get(entry.target)?.()
+        waiting.delete(entry.target)
+      }
+    },
+    { rootMargin: '90px' },
+  )
+  waiting.set(el, load)
+  observer.observe(el)
+  return () => {
+    waiting.delete(el)
+    observer?.unobserve(el)
+  }
+}
 
 export const PortraitPreview = memo(function PortraitPreview({
   pose,
@@ -13,6 +38,35 @@ export const PortraitPreview = memo(function PortraitPreview({
   texture,
   alt,
 }: Pick<Presenter, 'pose' | 'facing' | 'ink' | 'shading' | 'texture'> & { alt?: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const [state, status] = useState<{ pose: string; failed: boolean }>()
+  const ready = portraitReady(pose)
+  useEffect(() => {
+    if (ready || !ref.current) return
+    let active = true
+    const stop = whenVisible(ref.current, () => {
+      void loadPortrait(pose).then(
+        () => {
+          if (active) status({ pose, failed: false })
+        },
+        () => {
+          if (active) status({ pose, failed: true })
+        },
+      )
+    })
+    return () => {
+      active = false
+      stop?.()
+    }
+  }, [ready, pose])
+  if (!ready) {
+    const failed = state?.pose === pose && state.failed
+    return (
+      <span ref={ref} className="portrait-wait" aria-busy={!failed}>
+        {failed && <ImageOff aria-label="원화를 불러오지 못했습니다" size={16} />}
+      </span>
+    )
+  }
   const svg = portraitSVG({
     type: 'examPresenter',
     x: 0,

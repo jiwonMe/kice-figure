@@ -1,0 +1,34 @@
+{
+  "athlete": {
+    "id": "2023-CSAT-sahoe-Q16-F01",
+    "box": [98, 71, 227, 247],
+    "facing": "right",
+    "title": "야구 선수",
+    "keywords": "운동 야구 선수 스포츠 투구",
+    "subject": "사회·문화"
+  },
+  "observer": {
+    "id": "2025-JUN-sahoe-Q06-F01",
+    "box": [16, 142, 132, 333],
+    "facing": "right",
+    "title": "화면을 보는 학생",
+    "keywords": "학생 시청 여성 반팔",
+    "subject": "사회·문화"
+  },
+  "choice": {
+    "id": "2027-SEP-kyungje-Q05-F01",
+    "box": [269, 7, 392, 191],
+    "facing": "right",
+    "title": "턱을 괴고 고민하는 인물",
+    "keywords": "선택 경제 생각 고민 남성",
+    "subject": "경제"
+  },
+  "hanbok": {
+    "id": "2027-SEP-sahoe-Q06-F01",
+    "box": [8, 15, 120, 216],
+    "facing": "right",
+    "title": "한복을 입은 인물",
+    "keywords": "전통 의상 갓 문화 복식",
+    "subject": "사회·문화"
+  }
+}

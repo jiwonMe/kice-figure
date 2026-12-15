@@ -17,6 +17,9 @@ import {
   reframePresenter,
   movePresenterHand,
 } from "../../src/diagrams/presenter/geometry.js";
+import {createHash} from "node:crypto";
+import {findPortraits, isPresenterPose, portraitGroups, portraitEntry} from "../../src/diagrams/presenter/catalog.js";
+import {portraitDrawing} from "../../src/diagrams/presenter/portrait-library.js";
 import {portraitSVG} from "../../src/diagrams/presenter/svg.js";
 import {drawingAnchors} from "../../src/workspace/drawing-anchors.js";
 import {renderPortableSVG} from "../../src/print/portable-svg.js";
@@ -48,11 +51,10 @@ async function render(mark: Presenter, width: number, height: number) {
   assert.deepEqual([png.width, png.height], [width, height]);
   return {svg, png};
 }
-test("all nine portraits are scalable compound paths registered to the published face and hair", async () => {
+test("the original nine classroom portraits are scalable compound paths registered to the published face and hair", async () => {
   const files = referenceInventory(process.cwd()),
     entries = primarySources(files.rows);
-  assert.equal(poses.length, Object.keys(faces).length);
-  for (const pose of poses) {
+  for (const pose of Object.keys(faces) as (keyof typeof faces)[]) {
     const p = poseInfo(pose),
       {width, height} = p;
     const ref = PNG.sync.read(readFileSync(files.original(entries.get(p.source)!)));
@@ -149,5 +151,68 @@ test("the standalone artwork uses the same Bézier paths and paper-free viewBox 
       assert.match(svg, /linearGradient/);
       assert.doesNotMatch(portraitSVG({...m, texture: false}), /linearGradient/);
     }
+  }
+});
+test("portrait searches keep source aliases, category and saved order without leaking unsupported values", () => {
+  assert.deepEqual(findPortraits("2023 수능 사문 16번"), ["athlete"]);
+  assert.ok(findPortraits("물1 2023 수능 2번", "class").includes("uniformFront"));
+  assert.ok(findPortraits("동양 갓", "east").includes("scholarGat"));
+  assert.ok(findPortraits("교복 안경").includes("glassBoy"));
+  assert.ok(findPortraits("한복").includes("hanbok"));
+  assert.deepEqual(findPortraits("한복", "studio"), []);
+  assert.deepEqual(findPortraits("학생", undefined, ["pupilC", "pupilA"]), ["pupilC", "pupilA"]);
+  assert.equal(isPresenterPose("toString"), false);
+  assert.equal(isPresenterPose("__proto__"), false);
+});
+
+test("every gallery entry has a registered source, unique drawing and valid hand coordinates", () => {
+  const sources = JSON.parse(readFileSync("scripts/references/classroom/sources.json", "utf8"));
+  const seen = new Set<string>();
+  const labels = new Set<string>();
+  const groups = new Set<string>();
+  for (const pose of poses) {
+    const p = poseInfo(pose);
+    assert.ok(p.width > 0 && p.height > 0 && p.title.trim() && p.keywords && p.subject, pose);
+    assert.ok(
+      sources[p.source]?.sha256?.match(/^[a-f0-9]{64}$/) && !portraitEntry(pose).sourceCaption.includes("undefined"),
+      p.source,
+    );
+    assert.ok(Object.hasOwn(portraitGroups, p.group), pose);
+    assert.ok(!labels.has(p.title), p.title);
+    labels.add(p.title);
+    groups.add(p.group);
+    if (p.hand) assert.ok(p.hand.x >= 0 && p.hand.x <= p.width && p.hand.y > 0 && p.hand.y <= p.height, pose);
+    const drawing = portraitDrawing(pose);
+    const outline = drawing
+      .filter((layer) => layer.part === "ink")
+      .map((layer) => layer.d)
+      .join("");
+    assert.ok(/[cC]/.test(outline) && !/undefined|NaN/.test(outline), pose);
+    const hash = createHash("sha256").update(outline).digest("hex");
+    assert.ok(!seen.has(hash), pose);
+    seen.add(hash);
+    assert.doesNotThrow(() => assertFigureSchema(doc(makePresenter(330, 176, 1, pose))), pose);
+  }
+  assert.equal(groups.size, Object.keys(portraitGroups).length);
+  assert.ok(poses.length >= 240);
+});
+test("tabletops are removed from a presenter but white shirts, palms and sleeves stay opaque", () => {
+  for (const [pose, x, y, opaque] of [
+    ["anchor", 10, 189, false],
+    ["deskNews", 10, 245, false],
+    ["glassesNews", 10, 150, false],
+    ["badge", 18, 3, false],
+    ["summerLeft", 53, 135, true],
+    ["summerWavy", 55, 112, true],
+    ["teeReport", 37, 76, true],
+    ["shortHair", 129, 101, true],
+    ["cueCard", 145, 116, true],
+    ["raised", 220, 247, true],
+    ["reporter", 17, 128, true],
+  ] as const) {
+    const p = poseInfo(pose);
+    const svg = portraitSVG({type: "examPresenter", x: 0, y: 0, height: p.height, pose});
+    const png = PNG.sync.read(renderPortableSVG(svg, [], "transparent").rendered.asPng());
+    assert.equal(png.data[(y * png.width + x) * 4 + 3] > 170, opaque, pose);
   }
 });

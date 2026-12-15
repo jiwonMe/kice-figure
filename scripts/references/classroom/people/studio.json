@@ -1,0 +1,231 @@
+{
+  "anchor": {
+    "id": "2023-JUN-kyungje-Q11-S01",
+    "box": [441, 8, 661, 223],
+    "facing": "right",
+    "title": "원고를 읽는 앵커",
+    "keywords": "남성 앵커 뉴스 진행자",
+    "desk": [474.7, 193, 612],
+    "close": false,
+    "windows": [
+      [506, 156],
+      [580, 158]
+    ],
+    "subject": "경제"
+  },
+  "cueCard": {
+    "id": "2024-JUN-hangukji-Q14-S01",
+    "box": [12, 5, 190, 173],
+    "facing": "right",
+    "title": "카드를 든 진행자",
+    "keywords": "남성 뉴스 사회자 방송",
+    "hand": [181, 109],
+    "desk": [24, 156, 122],
+    "close": false,
+    "solid": [
+      [
+        [147, 126],
+        [148, 121],
+        [156, 113],
+        [161, 110],
+        [161, 115],
+        [175, 112],
+        [166, 121],
+        [157, 128],
+        [150, 129]
+      ]
+    ],
+    "subject": "한국지리"
+  },
+  "fieldNews": {
+    "id": "2024-JUN-hangukji-Q14-S01",
+    "box": [658, 262, 771, 376],
+    "facing": "left",
+    "title": "머리를 묶은 기자",
+    "keywords": "여성 현장 방송 뉴스 마이크 인터뷰",
+    "subject": "한국지리"
+  },
+  "suitNews": {
+    "id": "2024-JUN-dongasa-Q17-S01",
+    "box": [410, 111, 573, 293],
+    "facing": "left",
+    "title": "넥타이를 맨 앵커",
+    "keywords": "남성 뉴스 앵커 사회자 방송",
+    "desk": [433, 269.9, 553.5],
+    "close": false,
+    "subject": "동아시아사"
+  },
+  "micNews": {
+    "id": "2024-JUN-jungchi-Q16-S01",
+    "box": [594, 8, 734, 209],
+    "facing": "left",
+    "title": "마이크와 수첩을 든 기자",
+    "keywords": "남성 뉴스 아나운서 취재 방송",
+    "subject": "정치와법"
+  },
+  "explorer": {
+    "id": "2024-SEP-segyeji-Q18-S01",
+    "box": [26, 15, 164, 305],
+    "facing": "right",
+    "title": "모자를 쓴 해설자",
+    "keywords": "답사 여행 모자 현장 해설",
+    "subject": "세계지리"
+  },
+  "deskNews": {
+    "id": "2024-SEP-kyungje-Q18-S01",
+    "box": [4, 9, 213, 276],
+    "facing": "left",
+    "title": "검은 정장의 앵커",
+    "keywords": "남성 뉴스 앵커 방송",
+    "desk": [25, 248.7, 191, 270.5],
+    "close": false,
+    "windows": [
+      [59.6, 212],
+      [161.4, 211]
+    ],
+    "subject": "경제"
+  },
+  "reporter": {
+    "id": "2025-JUN-hangukji-Q11-S01",
+    "box": [16, 7, 116, 147],
+    "facing": "right",
+    "title": "반팔 차림의 기자",
+    "keywords": "여성 현장 뉴스 기자 방송 취재 마이크",
+    "paper": 211,
+    "solid": [
+      [
+        [27, 115],
+        [40, 123],
+        [50, 140],
+        [96, 139],
+        [106, 116],
+        [108, 126],
+        [109.3, 142.3],
+        [29, 142.3]
+      ]
+    ],
+    "subject": "한국지리"
+  },
+  "scarfReport": {
+    "id": "2025-JUN-hangukji-Q11-S01",
+    "box": [648, 154, 762, 295],
+    "facing": "left",
+    "title": "목도리를 두른 기자",
+    "keywords": "남성 현장 뉴스 기자 취재 마이크",
+    "paper": 211,
+    "tones": [128, 153, 165, 204, 222, 230],
+    "subject": "한국지리"
+  },
+  "maskReport": {
+    "id": "2025-JUN-hangukji-Q11-S01",
+    "box": [16, 305, 114, 445],
+    "facing": "right",
+    "title": "마스크를 쓴 기자",
+    "keywords": "여성 현장 뉴스 기자 취재 마이크",
+    "paper": 212,
+    "subject": "한국지리"
+  },
+  "anchorNote": {
+    "id": "2025-CSAT-jungchi-Q16-S01",
+    "box": [5, 12, 111, 188],
+    "facing": "right",
+    "title": "메모하는 앵커",
+    "keywords": "여성 뉴스 앵커 방송 책상",
+    "subject": "정치와법"
+  },
+  "roving": {
+    "id": "2026-JUN-sahoe-Q08-S01",
+    "box": [614, 102, 728, 309],
+    "facing": "left",
+    "title": "수첩을 든 진행자",
+    "keywords": "여성 방송 리포터 마이크",
+    "subject": "사회·문화"
+  },
+  "shortAnchor": {
+    "id": "2026-SEP-hangukji-Q01-S01",
+    "box": [3, 7, 119, 156],
+    "facing": "right",
+    "title": "단발머리 앵커",
+    "keywords": "여성 뉴스 앵커 진행자 방송",
+    "desk": [22, 131, 96.5],
+    "close": false,
+    "subject": "한국지리"
+  },
+  "interview": {
+    "id": "2026-SEP-hangukji-Q01-S01",
+    "box": [619, 179, 732, 330],
+    "facing": "left",
+    "title": "인터뷰 진행자",
+    "keywords": "남성 리포터 사회자 마이크 방송",
+    "subject": "한국지리"
+  },
+  "glassesNews": {
+    "id": "2026-SEP-kyungje-Q01-S01",
+    "box": [5, 13, 138, 178],
+    "facing": "right",
+    "title": "안경을 쓴 앵커",
+    "keywords": "남성 뉴스 방송 앵커",
+    "desk": [24, 156.5, 116, 170],
+    "close": false,
+    "windows": [
+      [39, 137],
+      [100, 138]
+    ],
+    "subject": "경제"
+  },
+  "morningNews": {
+    "id": "2027-SEP-kyungje-Q11-S01",
+    "box": [5, 23, 200, 233],
+    "facing": "right",
+    "title": "머리를 올린 앵커",
+    "keywords": "여성 뉴스 앵커 진행자 방송",
+    "desk": [29, 215, 173, 229.5],
+    "close": false,
+    "windows": [
+      [55, 197],
+      [146, 197]
+    ],
+    "subject": "경제"
+  },
+  "coatReport": {
+    "id": "2027-CSAT-hangukji-Q13-S01",
+    "box": [30, 3, 108, 108],
+    "facing": "right",
+    "title": "코트를 입은 기자",
+    "keywords": "여성 현장 리포터 방송 마이크",
+    "paper": 215,
+    "subject": "한국지리"
+  },
+  "teeReport": {
+    "id": "2027-CSAT-hangukji-Q13-S01",
+    "box": [651, 120, 735, 218],
+    "facing": "left",
+    "title": "티셔츠 차림의 기자",
+    "keywords": "남성 현장 리포터 방송 마이크",
+    "paper": 207,
+    "tones": [126, 206, 221],
+    "solid": [
+      [
+        [659, 212],
+        [663, 212],
+        [671, 207],
+        [677, 203],
+        [682, 192],
+        [693, 192],
+        [693, 200],
+        [688, 205],
+        [683, 207],
+        [677, 212]
+      ]
+    ],
+    "subject": "한국지리"
+  },
+  "script": {
+    "id": "2024-CSAT-jungchi-Q14-T01",
+    "box": [15, 15, 121, 152],
+    "facing": "right",
+    "title": "원고를 든 발표자",
+    "keywords": "남성 기자 뉴스 사회자",
+    "subject": "정치와법"
+  }
+}
