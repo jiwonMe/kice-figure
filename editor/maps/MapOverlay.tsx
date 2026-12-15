@@ -464,6 +464,8 @@ export function InlineLabel({
       y={common?.y ?? item.y + item.dy + (disc?.y ?? textCenter)}
       z={z}
       size={item.size}
+      leading={item.row.labelLeading}
+      font={item.row.labelFont}
       single={badge}
       limit={s.m.width}
       finishEdit={(label, accept) => {

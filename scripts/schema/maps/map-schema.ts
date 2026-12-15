@@ -1,3 +1,4 @@
+import {captionFonts} from "../../../src/maps/caption-style.js";
 import {routeStroke} from "./route-stroke.js";
 import {pinScale} from "./pin-scale.js";
 import {windRose, windStyle} from "./pin-wind.js";
@@ -67,6 +68,8 @@ export function mapDefinitions() {
       leaderWidth: positive,
       leaderGap: nonnegative,
       labelFill: nonempty,
+      labelFont: {enum: captionFonts},
+      labelLeading: {type: "number", minimum: 0.5, maximum: 4},
       haloWidth: nonnegative,
       fontSize: positive,
       labelAngle: number,
@@ -110,6 +113,8 @@ export function mapDefinitions() {
         dy: number,
         fontSize: positive,
         labelFill: nonempty,
+        labelFont: {enum: captionFonts},
+        labelLeading: {type: "number", minimum: 0.5, maximum: 4},
         haloWidth: nonnegative,
         leader: {type: "boolean"},
         leaderWidth: positive,

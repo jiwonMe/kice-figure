@@ -1,3 +1,4 @@
+import {captionFace, lineStep} from "./caption-style.js";
 import type {Mark, RadialGradient} from "vega";
 import {capitalGlyph} from "../graphics/capital.js";
 import {extent} from "./map-leader.js";
@@ -43,7 +44,7 @@ const ellipse = (rx: number, ry: number) => {
 };
 function captionLength(pin: MapPin, dx: number, dy: number, length: number, fs: number) {
   if (pin.leaderGap === undefined || !pin.label) return fs * 0.48;
-  const {width, height} = extent(pin.label, fs);
+  const {width, height} = extent(pin.label, fs, pin);
   const angle = ((pin.labelAngle ?? 0) * Math.PI) / 180;
   const u = Math.abs(dx * Math.cos(angle) + dy * Math.sin(angle)) / length;
   const v = Math.abs(dy * Math.cos(angle) - dx * Math.sin(angle)) / length;
@@ -145,7 +146,7 @@ export function pinMarks(
     const a = ((pin.labelAngle ?? 0) * Math.PI) / 180;
     const halo = pin.haloWidth ?? 0;
     for (const [i, line] of lines.entries()) {
-      const shift = (i - (lines.length - 1) / 2) * size * 1.12;
+      const shift = (i - (lines.length - 1) / 2) * lineStep(pin, size);
       const anchor = {
         x: val(x + dx - shift * Math.sin(a)),
         y: val(y + dy + shift * Math.cos(a)),
@@ -153,7 +154,7 @@ export function pinMarks(
         fontSize: val(size),
         align: val("center"),
         baseline: val("middle"),
-        font: val("kice:math"),
+        font: val(captionFace(pin) ?? "kice:math"),
         ...(pin.labelAngle && {angle: val(pin.labelAngle)}),
       };
       if (halo > 0)

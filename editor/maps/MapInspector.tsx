@@ -1,4 +1,5 @@
 import { PaintPanel } from './categories/PaintPanel'
+import { captionFonts } from '../../src/maps/caption-style'
 import { SearchSelect } from '@/components/ui/search-select'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { PinScalePanel } from './PinScalePanel'
@@ -349,6 +350,42 @@ function Labels({ s }: { s: Studio }) {
             </button>
           </div>
           {allLeaders && <RegionLeaders s={s} />}
+          {ids.every((id) => !focus(id)?.row.card) && (
+            <div className="ms-duo">
+              <SearchSelect
+                aria-label="지도 글꼴"
+                value={one?.row.labelFont ?? 'auto'}
+                onValueChange={(v) => {
+                  const labelFont = captionFonts.find((face) => face === v)
+                  s.change(
+                    changeLabels(m, ids, () => ({ labelFont })),
+                    ids,
+                  )
+                }}
+              >
+                <option value="auto">기본 글꼴</option>
+                <option value="gothic">고딕</option>
+                <option value="gothic-native">고딕 · 원래 폭</option>
+                <option value="serif">명조</option>
+                <option value="math">수학 기호</option>
+              </SearchSelect>
+              <Measure
+                name="줄 간격"
+                unit="%"
+                min={50}
+                max={400}
+                step={1}
+                value={Math.round((one?.row.labelLeading ?? 1.12) * 10000) / 100}
+                onChange={(v, k) =>
+                  s.change(
+                    changeLabels(m, ids, () => ({ labelLeading: v / 100 })),
+                    ids,
+                    k,
+                  )
+                }
+              />
+            </div>
+          )}
           <div className="ms-row">
             <Swatch
               label="기호 글자색"

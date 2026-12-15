@@ -6,6 +6,8 @@ export function MapTextInput({
   y,
   z,
   size,
+  leading = 1.12,
+  font,
   title,
   limit,
   single = false,
@@ -16,6 +18,8 @@ export function MapTextInput({
   y: number
   z: number
   size: number
+  leading?: number
+  font?: import('../../src/maps/caption-style').MapCaptionStyle['labelFont']
   title: string
   limit: number
   single?: boolean
@@ -50,7 +54,13 @@ export function MapTextInput({
         top: y * z,
         width: w,
         fontSize: Math.max(13, size * z),
-        lineHeight: 1.12,
+        fontFamily:
+          font === 'serif'
+            ? 'SM중명조, KoPubWorldBatang, AppleMyungjo, serif'
+            : font?.startsWith('gothic')
+              ? 'Pretendard, Apple SD Gothic Neo, sans-serif'
+              : undefined,
+        lineHeight: leading,
       }}
       onChange={(e) => draft(single ? e.currentTarget.value.replace(/[\r\n]+/g, ' ') : e.currentTarget.value)}
       onBlur={() => finish(true)}

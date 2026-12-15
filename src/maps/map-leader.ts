@@ -1,18 +1,22 @@
+import {captionFace, lineStep, type MapCaptionStyle} from "./caption-style.js";
 import type {MapRegion} from "./map-regions.js";
 import {printLabelWidth} from "../print/typography.js";
 import {landings} from "./map-landings.js";
 
-export function extent(text: string, size: number) {
+export function extent(text: string, size: number, style: MapCaptionStyle = {}) {
   const lines = text.split("\n");
   const width = Math.max(
     ...lines.map((line) =>
       Math.max(
-        printLabelWidth(line, size),
+        printLabelWidth(line, size, captionFace(style)),
         Array.from(line).reduce((w, c) => w + (c.charCodeAt(0) > 255 ? 0.94 : 0.54), 0) * size,
       ),
     ),
   );
-  return {width: Math.max(width, 0.6 * size) + size * 0.22, height: (lines.length * 1.12 + 0.03) * size};
+  return {
+    width: Math.max(width, 0.6 * size) + size * 0.22,
+    height: (lines.length - 1) * lineStep(style, size) + 1.15 * size,
+  };
 }
 
 export type Direction = {x: number; y: number};
@@ -29,17 +33,17 @@ function sideLine(row: MapRegion, base: Direction, size: number) {
   const dx = row.dx ?? 0;
   const dir = {x: -Math.sign(dx), y: 0};
   const gap = Math.max(size * 0.11, (row.haloWidth ?? 0) * 0.5);
-  const offset = Math.max(printLabelWidth(lines[i], size) * 0.5, size * 0.29) + gap;
+  const offset = Math.max(printLabelWidth(lines[i], size, captionFace(row)) * 0.5, size * 0.29) + gap;
   const limit = Math.abs(dx) - offset - (row.radius ?? 0);
   if (limit <= 0) return;
   const edge = {
     x: base.x + dx + dir.x * offset,
-    y: base.y + (row.dy ?? 0) + (i - (lines.length - 1) * 0.5) * size * 1.12,
+    y: base.y + (row.dy ?? 0) + (i - (lines.length - 1) * 0.5) * lineStep(row, size),
   };
   return {horizontal: true, dir, edge, limit};
 }
 function blockSide(row: MapRegion, base: Direction, size: number, label: string) {
-  const {width, height} = extent(label, size);
+  const {width, height} = extent(label, size, row);
   const dx = row.dx ?? 0,
     dy = row.dy ?? 0;
   const xRoom = Math.abs(dx) - width / 2,
@@ -67,7 +71,7 @@ export function hubCaption(row: MapRegion, fs: number) {
     dy = hub.dy ?? -size * 0.85;
   const x = hub.x + dx,
     y = hub.y + dy;
-  const {width, height} = extent(label, size);
+  const {width, height} = extent(label, size, row);
   return {label, x, y, dx, dy, box: {x: x - width / 2, y: y - height / 2, width, height}};
 }
 

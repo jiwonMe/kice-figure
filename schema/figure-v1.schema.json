@@ -96413,6 +96413,19 @@
                 "type": "string",
                 "pattern": "\\S"
               },
+              "labelFont": {
+                "enum": [
+                  "gothic",
+                  "gothic-native",
+                  "serif",
+                  "math"
+                ]
+              },
+              "labelLeading": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 4
+              },
               "haloWidth": {
                 "type": "number",
                 "minimum": 0
@@ -97408,6 +97421,19 @@
                     "type": "string",
                     "pattern": "\\S"
                   },
+                  "labelFont": {
+                    "enum": [
+                      "gothic",
+                      "gothic-native",
+                      "serif",
+                      "math"
+                    ]
+                  },
+                  "labelLeading": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 4
+                  },
                   "haloWidth": {
                     "type": "number",
                     "minimum": 0
@@ -97982,6 +98008,19 @@
               "labelFill": {
                 "type": "string",
                 "pattern": "\\S"
+              },
+              "labelFont": {
+                "enum": [
+                  "gothic",
+                  "gothic-native",
+                  "serif",
+                  "math"
+                ]
+              },
+              "labelLeading": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 4
               },
               "haloWidth": {
                 "type": "number",
@@ -100082,6 +100121,19 @@
                 "type": "string",
                 "pattern": "\\S"
               },
+              "labelFont": {
+                "enum": [
+                  "gothic",
+                  "gothic-native",
+                  "serif",
+                  "math"
+                ]
+              },
+              "labelLeading": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 4
+              },
               "haloWidth": {
                 "type": "number",
                 "minimum": 0
@@ -100774,6 +100826,19 @@
                 "type": "string",
                 "pattern": "\\S"
               },
+              "labelFont": {
+                "enum": [
+                  "gothic",
+                  "gothic-native",
+                  "serif",
+                  "math"
+                ]
+              },
+              "labelLeading": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 4
+              },
               "haloWidth": {
                 "type": "number",
                 "minimum": 0
@@ -101242,6 +101307,19 @@
                   "labelFill": {
                     "type": "string",
                     "pattern": "\\S"
+                  },
+                  "labelFont": {
+                    "enum": [
+                      "gothic",
+                      "gothic-native",
+                      "serif",
+                      "math"
+                    ]
+                  },
+                  "labelLeading": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 4
                   },
                   "haloWidth": {
                     "type": "number",

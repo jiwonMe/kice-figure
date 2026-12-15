@@ -1,3 +1,4 @@
+import {captionFace, lineStep, type MapCaptionStyle} from "./caption-style.js";
 import {checkCategoryIds, resolveCategory, type MapCategories} from "./categories/model.js";
 import {bareLeader, hubCaption, leaderSegments, singleTip} from "./map-leader.js";
 import type {CardStyle} from "../diagrams/card-types.js";
@@ -5,7 +6,7 @@ import type {InkPattern} from "../drawing/pattern-motifs.js";
 import {bindText} from "../print/text-source.js";
 import type {Mark} from "vega";
 
-export interface MapRegion {
+export interface MapRegion extends MapCaptionStyle {
   id: string;
   category?: string;
   fill?: string;
@@ -151,8 +152,9 @@ export function regionLabel(r: MapRegion, x: number, y: number, defaultSize: num
   for (const [i, text] of lines.entries()) {
     const label = {
       x: val(hub?.x ?? x + dx),
-      y: val((hub?.y ?? y + dy) + (i - (lines.length - 1) / 2) * size * 1.12),
+      y: val((hub?.y ?? y + dy) + (i - (lines.length - 1) / 2) * lineStep(r, size)),
       text: val(text),
+      ...(r.labelFont && {font: val(captionFace(r)!)}),
       fontSize: val(size),
       align: val("center"),
       baseline: val("middle"),

@@ -1,3 +1,4 @@
+import type {MapCaptionStyle} from "./caption-style.js";
 import type {RouteStroke} from "../graphics/route-stroke.js";
 import type {CardStyle} from "../diagrams/card-types.js";
 import type {MapClasses, MapRegion} from "./map-regions.js";
@@ -172,7 +173,7 @@ export interface PinReadout {
   stroke?: string;
   strokeWidth?: number;
 }
-export interface MapPin {
+export interface MapPin extends MapCaptionStyle {
   /** Stable endpoint of a section within this group. Independent of the printed label and array position. */
   anchorId?: string;
   /** Created for a route. Clean up only when unmarked and no route still uses it. */

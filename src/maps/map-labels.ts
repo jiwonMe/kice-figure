@@ -56,6 +56,8 @@ export function mapItems(m: MapObject, paths: (MapPoint & {id: string})[]) {
           leader: pin.leader,
           leaderWidth: pin.leaderWidth,
           labelFill: pin.labelFill,
+          labelFont: pin.labelFont,
+          labelLeading: pin.labelLeading,
           haloWidth: pin.haloWidth,
           fontSize: pin.fontSize,
           radius: pin.symbol === "none" ? 0 : (pin.radius ?? 5),
@@ -77,6 +79,8 @@ export type LabelChange = Pick<
   | "dy"
   | "leader"
   | "labelFill"
+  | "labelFont"
+  | "labelLeading"
   | "haloWidth"
   | "leaderWidth"
   | "fontSize"
@@ -150,7 +154,7 @@ export function labelBox({x, y, row, dx, dy, size, pin}: MapItem): MapBox {
     const {width, height} = mapCardLayout(row.card, row.label ?? "", size, pin);
     return {x: x + dx - width / 2, y: y + dy - height / 2, width, height};
   }
-  const box = extent(row.label ?? "", size);
+  const box = extent(row.label ?? "", size, row);
   const a = ((pin?.labelAngle ?? 0) * Math.PI) / 180,
     c = Math.abs(Math.cos(a)),
     s = Math.abs(Math.sin(a));

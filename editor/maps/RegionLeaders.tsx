@@ -33,7 +33,7 @@ export function setLeader(s: Studio, mode: Mode) {
         leaderOnly: mode === 'fork' ? q.row.leaderOnly : undefined,
       }
       if (mode === 'straight' || leaderJoint(row, q, q.size)) return row
-      const { width } = extent(label, q.size)
+      const { width } = extent(label, q.size, row)
       if (mode === 'fork') {
         const path = s.paths.find((p) => p.id === id)?.d
         if (path) {

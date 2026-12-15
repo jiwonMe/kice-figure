@@ -2005,6 +2005,25 @@ export default {
     const keyboard = await get();
     assert.ok(keyboard.pins.every((pin, i) => pin.lon !== more.pins[i].lon));
   },
+  async mapTypography({page, wait, get, shot}) {
+    await startMap(page, "세계 지도");
+    await choose(page, "도시");
+    await find(page, "Tokyo");
+    await choose(page, "수도 기호");
+    const field = input(page, "선택 기호");
+    await field.fill("변경\n(카이펑)");
+    await field.blur();
+    await selectChoice(input(page, "지도 글꼴"), "gothic-native");
+    await input(page, "줄 간격").fill("135");
+    await input(page, "줄 간격").press("Enter");
+    await wait();
+    await shot("map-label-type");
+    await result(page);
+    const pin = (await get()).pins[0];
+    assert.equal(pin.labelFont, "gothic-native");
+    assert.equal(pin.labelLeading, 1.35);
+    assert.equal(pin.label, "변경\n(카이펑)");
+  },
   async mapCapital({page, wait, get, drag, last, shot}) {
     await startMap(page, "세계 지도");
     await choose(page, "도시");
