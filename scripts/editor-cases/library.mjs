@@ -2,7 +2,54 @@ import assert from "node:assert/strict";
 
 const id = "2027-CSAT-hangukji-Q11-F01";
 const base = "http://figure.test/";
+async function hold(page, pattern) {
+  const {promise, resolve} = Promise.withResolvers();
+  await page.route(pattern, async (route) => {
+    await promise;
+    await route.fallback();
+  });
+  return resolve;
+}
 export default {
+  async startupProgress({page, shot}) {
+    const loadEditor = await hold(page, "**/assets/*.js");
+    const loadIndex = await hold(page, "**/library/index.json");
+    const loadFigure = await hold(page, "**/library/" + id + ".json");
+    const bar = page.getByRole("progressbar", {name: "편집기 시작 진행률"});
+    const progress = async () => Number(await bar.getAttribute("aria-valuenow"));
+    await page.goto(base + "?new&figure=" + id, {waitUntil: "commit"});
+    await bar.waitFor();
+    assert.equal(await bar.getAttribute("aria-valuenow"), null);
+    await page.getByRole("status").filter({hasText: "편집기를 불러오는 중"}).waitFor();
+    await shot("startup-editor");
+    loadEditor();
+    await page.getByRole("status").filter({hasText: "기출 목록"}).waitFor();
+    const first = await progress();
+    assert(first > 0);
+    loadIndex();
+    await page.getByRole("status").filter({hasText: "기출 도판"}).waitFor();
+    const next = await progress();
+    assert(next > first && next < 100);
+    assert.equal(await page.locator(".document-tabs").count(), 0);
+    await bar.evaluate((el) => Promise.all(el.getAnimations({subtree: true}).map((a) => a.finished)));
+    await shot("startup-figure");
+    loadFigure();
+    await page.locator(".drawing > svg").waitFor();
+    await bar.waitFor({state: "detached"});
+    await page.getByRole("button", {name: "새 탭", exact: true}).click();
+    await page.locator(".file-tab").nth(1).waitFor();
+    assert.equal(await bar.count(), 0);
+  },
+  async startupLocal({page}) {
+    // Neither the library index nor a third-party font is required to draw a blank artboard.
+    await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
+    await page.emulateMedia({reducedMotion: "reduce"});
+    const loadIndex = await hold(page, "**/library/index.json");
+    await page.goto(base + "?new");
+    await page.locator(".drawing > svg").waitFor();
+    assert.equal(await page.locator("#startup").count(), 0);
+    loadIndex();
+  },
   async libraryPreview({page, wait, shot, json}) {
     const card = page.locator(".library-card").filter({has: page.getByAltText(id)});
     const peek = page.locator(".library-preview");

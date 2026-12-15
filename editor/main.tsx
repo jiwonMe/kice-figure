@@ -20,6 +20,7 @@ import { defaults, toolKey, writingTool } from './drawing/drawing-tools'
 import { isDrawTool } from './model'
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { finishStartup } from './startup'
 import { X } from 'lucide-react'
 import { FileBar, OutputBar, Rail, ShortcutDialog } from './workspace/Workspace'
 import { Button } from './components/ui/button'
@@ -1138,6 +1139,11 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
 }
 function App() {
   const desk = useDocuments()
+  const ready = !!desk.current
+  useLayoutEffect(() => {
+    if (ready) finishStartup()
+  }, [ready])
+  if (!ready) return null
   return (
     <>
       <DocumentTabs desk={desk} />

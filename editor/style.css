@@ -1,4 +1,5 @@
-@import 'dialkit/styles.css';
+/* Same controls without a remote font import that can block editor startup. */
+@import 'dialkit/vanilla/styles.css';
 @import './components/ui/disclosure.css';
 @import 'tailwindcss' source(none);
 @source './';

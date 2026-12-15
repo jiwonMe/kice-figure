@@ -13,6 +13,7 @@ import { selectLayers } from '../../src/workspace/layer-selection'
 import { loadDraft } from './local-drafts'
 import type { Draft, DraftStatus } from './local-drafts'
 import { draw, type Drawing } from '../render'
+import { failStartup, showStartup } from '../startup'
 import { initialLayer, type FigureFormat } from '../science-catalog'
 import {
   caption,
@@ -214,6 +215,12 @@ export function useDocuments() {
   const report = (id: string, info: FileInfo) => dispatch({ type: 'info', id, info })
   useEffect(() => {
     let live = true
+    const saved = autosave.saved
+    const count = saved?.files.length ?? 0
+    // One step each for the editor bundle and the first render, plus the
+    // documents to prepare. Only a library link needs to wait for the index.
+    const documents = Math.max(1, count + (link ? 1 : 0))
+    const total = 2 + documents + (link && !link.math ? 1 : 0)
     const entries = loadLibrary()
       .then((list) => {
         if (live) catalog(list)
@@ -226,12 +233,14 @@ export function useDocuments() {
     async function fromLink() {
       if (!link) return
       if (link.math) {
+        showStartup('수학 작도 예제를 여는 중…', count + 1, total)
         const { mathExample } = await import('../math/files')
         const { title, figure } = await mathExample(link.id)
         const tab = await prepare(title, Promise.resolve(figure))
         tab.seed.entry = 'example'
         return tab
       }
+      showStartup('기출 목록을 불러오는 중…', count + 1, total)
       const list = await entries
       if (!live || !list) return
       // Only fetch assets whose IDs were published with this build.
@@ -241,6 +250,7 @@ export function useDocuments() {
         return
       }
       recordChoice(entry, link.mode)
+      showStartup(link.mode === 'blank' ? '기출 원본을 불러오는 중…' : '기출 도판을 여는 중…', count + 2, total)
       if (link.mode === 'blank') {
         const source = initialReference(await readOriginal(entry))
         const page = { width: source.width, height: source.height }
@@ -251,12 +261,12 @@ export function useDocuments() {
       return next
     }
     async function start() {
-      const saved = autosave.saved
       const tabs: FileTab[] = []
       let active = ''
       if (saved) {
         for (const [i, item] of saved.files.entries()) {
           if (!live) return
+          showStartup(`이전 탭 복원 중 · ${i + 1}/${count}`, i + 1, total)
           try {
             const draft = item.draft ? await loadDraft(item.draft) : undefined
             const tab = draft
@@ -298,11 +308,16 @@ export function useDocuments() {
         }
         if (live) clearExampleLink()
       }
-      if (!tabs.length) tabs.push({ ...(await emptyTab()), starter: true })
-      if (live) dispatch({ type: 'startup', tabs, active: active || tabs[0].id })
+      if (!tabs.length) {
+        showStartup('새 아트보드를 만드는 중…', total - 2, total)
+        tabs.push({ ...(await emptyTab()), starter: true })
+      }
+      if (!live) return
+      showStartup('작업 화면을 준비하는 중…', total - 1, total)
+      dispatch({ type: 'startup', tabs, active: active || tabs[0].id })
     }
     void start().catch((e) => {
-      if (live) warn(String(e))
+      if (live) failStartup(e)
     })
     return () => {
       live = false
