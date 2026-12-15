@@ -1,6 +1,7 @@
 import {cellGrid, editTableLine, pack, type CellGrid, type TableSlot} from "../table-compose.js";
 import type {TableMark} from "../table-types.js";
 import type {TableAxis} from "./sizing.js";
+import {remapTear} from "./tear.js";
 import {choiceStart} from "../choices/layout.js";
 
 function validLines(grid: CellGrid, axis: TableAxis, indices: number[]) {
@@ -70,6 +71,9 @@ function arrange(mark: TableMark, g: CellGrid, axis: TableAxis, order: number[],
     const columns = order.map((i) => g.columns[i]);
     result.columns = columns;
     if (result.width !== undefined) result.width = columns.reduce((s, c) => s + c.width, 0);
+  }
+  if (extraAt !== undefined && mark.tear) {
+    result.tear = remapTear(mark.tear, (p) => (p[axis] >= extraAt ? {...p, [axis]: p[axis] + extraCount} : p));
   }
   if (extraAt !== undefined && mark.doubleRules) {
     result.doubleRules = mark.doubleRules.map((d) => {

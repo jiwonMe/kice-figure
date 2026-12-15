@@ -1,5 +1,6 @@
 import {unformatCardText} from "../diagrams/card-text.js";
 import {diagonalText, readDiagonal} from "./table-diagonal.js";
+import {remapTear} from "./table/tear.js";
 import {layoutColumns} from "./table.js";
 import type {TableMark, TableRow, TableCell, TableStyle} from "./table-types.js";
 import {address, clipboardField, parseClipboard} from "../workspace/sheet.js";
@@ -357,6 +358,22 @@ export function editTableLine(m: TableMark, axis: "row" | "col", index: number, 
         slots.push({row: row ? index : j, col: row ? j : index, cell: "", rowSpan: 1, colSpan: 1, index: 0});
     }
   const fixed = pack(m, rows, slots);
+  if (m.tear) {
+    fixed.tear = remapTear(m.tear, (p) => {
+      const v = p[axis];
+      if (v === index && remove && (axis === "col" && m.tear?.side === "left" ? index === 0 : index === n - 1)) return;
+      return {
+        ...p,
+        [axis]:
+          v > index || (!remove && v === index)
+            ? v + delta
+            : remove && v === index && axis === "col" && m.tear?.side === "left"
+              ? v - 1
+              : v,
+      };
+    });
+    if (!fixed.tear) delete fixed.tear;
+  }
   if (!row) {
     if (m.width !== undefined) fixed.width = columns.reduce((n, c) => n + c.width, 0);
     if (m.columns?.length || m.width === undefined) fixed.columns = columns;

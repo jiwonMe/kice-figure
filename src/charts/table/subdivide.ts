@@ -1,6 +1,7 @@
 import {cellGrid, pack, selectionRect, type CellGrid, type GridCell, type TableSlot} from "../table-compose.js";
 import type {TableCell, TableMark} from "../table-types.js";
 import type {TableEdit} from "./fill.js";
+import {remapTear} from "./tear.js";
 import {address} from "../../workspace/sheet.js";
 
 type Panel = {source: GridCell; x: number; y: number; w: number; h: number; cell: TableCell};
@@ -84,6 +85,16 @@ function regrid(
         ? {...d, afterRow: y.at(g.ys[d.afterRow])}
         : {...d, afterColumn: x.at(g.xs[d.afterColumn])},
     );
+  if (mark.tear) {
+    const left = mark.tear.side === "left";
+    result.tear = remapTear(mark.tear, (p) => {
+      const col = left ? x.at(g.xs[p.col + 1]) - 1 : x.at(g.xs[p.col]);
+      const row = y.at(g.ys[p.row]);
+      if (!Number.isInteger(col) || !Number.isInteger(row))
+        throw Error("찢김 시작점에서는 줄이나 칸 전체를 선택해 움직이세요.");
+      return {row, col};
+    });
+  }
   return {mark: result, ids};
 }
 

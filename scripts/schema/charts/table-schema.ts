@@ -56,6 +56,7 @@ const tableCell = {
     object({...cellLayout, fraction: {type: "array", minItems: 2, maxItems: 2, items: cellText}}, ["fraction"]),
   ],
 };
+const cellAddress = {type: "string", pattern: "^[A-Za-z]{1,5}[1-9][0-9]{0,6}$"};
 const layout = object(
   {
     type: {const: "table"},
@@ -71,6 +72,20 @@ const layout = object(
     caption: object({text: nonempty, align: cellStyle.align, fontSize: positive, font: nonempty, gap: nonnegative}, [
       "text",
     ]),
+    tear: object(
+      {
+        start: {...cellAddress, description: "찢김을 시작하는 셀 주소. 예를 들어 C4부터 오른쪽 아래를 가린다."},
+        steps: {type: "array", minItems: 1, maxItems: 15, items: cellAddress, uniqueItems: true},
+        side: {enum: ["left", "right"]},
+        inset: nonnegative,
+        dx: number,
+        slope: {...number, minimum: -1, maximum: 1},
+        roughness: {...nonnegative, maximum: 1},
+        shadow: nonnegative,
+        seed: {type: "integer", minimum: 0, maximum: 999999},
+      },
+      ["start"],
+    ),
     doubleRules: {
       type: "array",
       minItems: 1,
@@ -107,10 +122,11 @@ export const tableSchema = {
   description:
     "표와 표제를 조판한다. 셀 서식은 표, 열, 행, 셀 순서로 덮어쓴다. from의 행은 고정 행 아래에 이어 붙인다. 대각선 머리글은 한 셀 안의 diagonal.top과 diagonal.bottom에 입력한다. 양끝만 꺾으려면 diagonal.bend에 폭의 비율(예: 0.1)을 준다.",
   allOf: [
+    {not: {required: ["choices", "tear"]}},
     {
       if: {required: ["from"]},
       then: {
-        not: {required: ["choices"]},
+        not: {anyOf: [{required: ["choices"]}, {required: ["tear"]}]},
         required: ["columns"],
         properties: {columns: {type: "array", items: {type: "object", required: ["field"]}}},
       },

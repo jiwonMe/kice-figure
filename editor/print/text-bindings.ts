@@ -70,7 +70,9 @@ function axisEntry(doc: Document, id: string, m: RecordNode, index: number, valu
 function tableCells(scene: Scene, mark: RecordNode) {
   // Fixed table cells are emitted in row order, before font-specific text
   // layers. Their coordinates survive line wrapping, fitting and merged cells.
-  const boxes = scene.items[0]?.items?.find((s: Scene) => s.marktype === 'rect') as Scene | undefined
+  const contents = scene.items[0]?.items
+  const layer = mark.tear ? contents?.find((s: Scene) => s.marktype === 'group')?.items[0]?.items : contents
+  const boxes = layer?.find((s: Scene) => s.marktype === 'rect') as Scene | undefined
   const locations = new Map<string, Path>()
   let i = 0
   for (const [r, row] of (mark.rows ?? []).entries())

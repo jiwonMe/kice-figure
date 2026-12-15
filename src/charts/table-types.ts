@@ -64,6 +64,20 @@ export interface TableChoices {
   underlineWidth?: number;
   underlineOffset?: number;
 }
+/** Remove the lower corner of a fixed table, starting at a cell address.
+ * Each additional step extends the missing region from a second cell. */
+export type TableTear = {
+  start: string;
+  steps?: string[];
+  side?: "left" | "right";
+  inset?: number;
+  dx?: number;
+  slope?: number;
+  roughness?: number;
+  shadow?: number;
+  seed?: number;
+};
+
 interface TableLayout extends TableStyle {
   type: "table";
   name?: string;
@@ -78,6 +92,7 @@ interface TableLayout extends TableStyle {
   strokeWidth?: number;
   cornerRadius?: number;
   caption?: TableCaption;
+  tear?: TableTear;
   /** Add a companion rule at an internal boundary, indexed by preceding row/column count. */
   doubleRules?: ({offset?: number} & (
     | {afterRow: number; afterColumn?: never}

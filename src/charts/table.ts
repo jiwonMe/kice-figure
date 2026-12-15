@@ -1,3 +1,4 @@
+import {tearLayout, tornTableInk} from "./table/tear.js";
 import {borderInk, type BorderCell} from "./table/border-ink.js";
 import {choiceInk} from "./choices/layout.js";
 import {setDecimalText} from "./table-number.js";
@@ -59,6 +60,8 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
     for (let i = 1; i < tops.length; i++) tops[i] = Math.round(tops[i]);
   }
   const fixedHeight = tops.at(-1)!;
+  if (mark.tear && (mark.from || mark.choices)) throw Error("고정 자료표에서만 모서리를 가릴 수 있습니다.");
+  const tear = mark.tear && tearLayout(mark.tear, starts, tops);
   const totalHeight = mark.from
     ? `${fixedHeight} + ${step} * length(data(${JSON.stringify(mark.from.data)}))`
     : String(fixedHeight);
@@ -104,6 +107,15 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
         left: c === 0,
         right: last === columns.length
       });
+      if (tear?.covered(r, c, last-c)) {
+        // Keep a box for hit testing and clipped border slivers, but emit
+        // no answer glyphs, fraction operands, labels, or formula paths.
+        const box = cells.at(-1)!;
+        box.text="";
+        box.fit=false;
+        c=last;
+        continue;
+      }
       if ("text" in cell && isInlineFormula(cell.text)) {
         const b = cells.at(-1)!;
         const ink=formulaInk(cell.text,{x:b.x+b.w/2+b.dx,y:b.y+b.h/2+b.dy,width:Math.max(1,b.w-2*b.padding),
@@ -342,6 +354,10 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
     }}});
   }
   marks.push(...answers);
+  if (tear) {
+    const contents = marks.splice(0);
+    marks.push(...tornTableInk(mark, tear, contents));
+  }
   if (mark.choices) marks.push(...choiceInk(mark, starts, tops));
   if (mark.caption) {
     const {text, align = "right", fontSize = size, gap = fontSize * .3, font = mark.font} = mark.caption;

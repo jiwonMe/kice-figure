@@ -104665,6 +104665,62 @@
             "text"
           ]
         },
+        "tear": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{1,5}[1-9][0-9]{0,6}$",
+              "description": "찢김을 시작하는 셀 주소. 예를 들어 C4부터 오른쪽 아래를 가린다."
+            },
+            "steps": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 15,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{1,5}[1-9][0-9]{0,6}$"
+              },
+              "uniqueItems": true
+            },
+            "side": {
+              "enum": [
+                "left",
+                "right"
+              ]
+            },
+            "inset": {
+              "type": "number",
+              "minimum": 0
+            },
+            "dx": {
+              "type": "number"
+            },
+            "slope": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "roughness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "shadow": {
+              "type": "number",
+              "minimum": 0
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999999
+            }
+          },
+          "required": [
+            "start"
+          ]
+        },
         "doubleRules": {
           "type": "array",
           "minItems": 1,
@@ -105502,6 +105558,14 @@
       "description": "표와 표제를 조판한다. 셀 서식은 표, 열, 행, 셀 순서로 덮어쓴다. from의 행은 고정 행 아래에 이어 붙인다. 대각선 머리글은 한 셀 안의 diagonal.top과 diagonal.bottom에 입력한다. 양끝만 꺾으려면 diagonal.bend에 폭의 비율(예: 0.1)을 준다.",
       "allOf": [
         {
+          "not": {
+            "required": [
+              "choices",
+              "tear"
+            ]
+          }
+        },
+        {
           "if": {
             "required": [
               "from"
@@ -105509,8 +105573,17 @@
           },
           "then": {
             "not": {
-              "required": [
-                "choices"
+              "anyOf": [
+                {
+                  "required": [
+                    "choices"
+                  ]
+                },
+                {
+                  "required": [
+                    "tear"
+                  ]
+                }
               ]
             },
             "required": [

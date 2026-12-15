@@ -1,3 +1,4 @@
+import { columnName, address, type Point } from './cell-address.js'
 import { diagonalText, readDiagonal } from '../charts/table-diagonal.js'
 import { layoutColumns } from '../charts/table.js'
 import type { TableMark } from '../charts/table-types.js'
@@ -5,9 +6,10 @@ import type { MapObject } from '../maps/map-places.js'
 import type { FigureSpec as Document } from '../types.js'
 import { at, type Change, type Path, type RecordNode } from './figure-path.js'
 
+export { columnName, address, readAddress, type Point } from './cell-address.js'
+
 type Scalar = string | number | boolean | null | undefined
 export type Cell = { value: Scalar; rowSpan?: number; colSpan?: number; locked?: boolean }
-export type Point = { row: number; col: number }
 export type Sheet = {
   headers: string[]
   rows: (Cell | undefined)[][]
@@ -15,17 +17,6 @@ export type Sheet = {
   removeRow?: (index: number) => Change[]
   resizeColumns?: (remove?: number) => Change[]
   append?: () => Change[]
-}
-export function columnName(index: number): string {
-  return (index >= 26 ? columnName(Math.floor(index / 26) - 1) : '') + String.fromCharCode(65 + (index % 26))
-}
-export const address = (row: number, col: number) => columnName(col) + (row + 1)
-export function readAddress(key?: string): Point | undefined {
-  const parts = key?.trim().toUpperCase().match(/^([A-Z]{1,5})([1-9]\d{0,6})$/)
-  if (!parts) return
-  let col = 0
-  for (const char of parts[1]) col = col * 26 + char.charCodeAt(0) - 64
-  return { row: Number(parts[2]) - 1, col: col - 1 }
 }
 export const display = (v: Scalar) => String(v ?? '')
 
