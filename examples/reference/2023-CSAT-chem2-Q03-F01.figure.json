@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 267, "height": 213},
+  "description": "2023-CSAT-chem2-Q03-F01 · 반응 경로·에너지 장벽 · 반응물과 생성물의 높이 및 최고점을 편집할 수 있는 반응 경로. 세로축은 상대 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 41.9,
+      "y": 171.8,
+      "xAxis": {"max": 212.1, "unit": 1, "title": {"text": "반응의 진행", "dx": -60, "dy": 18.5, "fontSize": 24.752}},
+      "yAxis": {
+        "max": 161.3,
+        "unit": 1,
+        "title": {"text": "엔\n탈\n피", "dx": -20.9, "dy": 35.5, "fontSize": 23.868, "leading": 23.7, "mathSize": 26.56},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "반응",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 26.1, "label": {"text": "A(*g*)", "dx": 31.1, "dy": -18.2}, "linkY": "reactants"},
+            {"x": 52.1, "y": 26.1, "linkY": "reactants", "out": {"x": 22.59, "y": 0}},
+            {"x": 99.1, "y": 135.5, "smooth": true, "linkY": "peak", "in": {"x": -23.67, "y": 0}, "out": {"x": 22.18, "y": 0}},
+            {"x": 145.1, "y": 65.3, "linkY": "products", "in": {"x": -19.89, "y": 0}},
+            {"x": 196.7, "y": 65.3, "label": {"text": "B(*g*)", "dx": -27.6, "dy": -18}, "linkY": "products"}
+          ]
+        }
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.45,
+      "dataView": "reactionPath"
+    }
+  ]
+}

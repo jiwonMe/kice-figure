@@ -17,6 +17,13 @@ test("chemistry presets are selectable by topic and compile to editable, scalabl
     const a = makePhaseBoundary(330, 176, k),
       b = makeReactionPath(330, 176, k);
     assert.deepEqual(flipFusion(flipFusion(a)!), a);
+    const horizontal = structuredClone(a);
+    const tip = points(horizontal, 1)[1];
+    tip.x = 99;
+    tip.y = 32;
+    const reversed = points(flipFusion(horizontal)!, 1)[1];
+    assert.equal(reversed.x, 99);
+    assert.equal(reversed.y, 36);
     assert.equal(catalystPath(catalystPath(b)!), undefined);
     for (const m of [a, b, flipFusion(a)!, catalystPath(b)!]) {
       const svg = await renderSVG(compileFigure(assertFigureSchema(doc(m))));

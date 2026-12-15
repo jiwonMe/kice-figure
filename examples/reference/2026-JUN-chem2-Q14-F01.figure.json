@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 264, "height": 267},
+  "description": "2026-JUN-chem2-Q14-F01 · 상평형·상 경계 · 삼중점과 세 상 경계. 도식의 눈금 간격은 상대 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 67.4,
+      "y": 200.8,
+      "xAxis": {
+        "max": 185.8,
+        "unit": 1,
+        "ticks": [{"at": 123.4, "label": {"text": "1", "dx": -0.2, "dy": 14.7, "fontSize": 26.978}, "length": 8.2, "side": "positive"}],
+        "title": {"text": "압력(atm)", "dx": -55.5, "dy": 40.5, "fontSize": 23.6, "leading": 27, "mathSize": 28.9},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 189.6,
+        "unit": 1,
+        "ticks": [
+          {"at": 58.1, "label": {"text": "0.01", "dx": -28.1, "dy": -0.7, "fontSize": 31.57}, "link": "triple"},
+          {"at": 127.6, "label": {"text": "*t*", "dx": -9.6, "dy": 0.2, "fontSize": 28.7}}
+        ],
+        "title": {"text": "온도\n(℃)", "dx": -31.8, "dy": 23.6, "fontSize": 25.016, "leading": 27, "mathSize": 28.9},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "승화",
+          "kind": "curve",
+          "knots": [
+            {"x": 10, "y": 0, "out": {"x": 9.842, "y": 26.392}},
+            {
+              "x": 45,
+              "y": 58.1,
+              "yGuide": {"strokeWidth": 1.03, "dash": [4.65, 3.1], "fromAxis": true},
+              "linkX": "triple",
+              "linkY": "triple",
+              "in": {"x": -2.323, "y": -0.59}
+            }
+          ]
+        },
+        {
+          "id": "융해",
+          "kind": "curve",
+          "knots": [{"x": 45, "y": 58.1, "linkX": "triple", "linkY": "triple"}, {"x": 173.6, "y": 50.4}]
+        },
+        {
+          "id": "기화",
+          "kind": "curve",
+          "knots": [
+            {"x": 45, "y": 58.1, "linkX": "triple", "linkY": "triple", "out": {"x": 15.271, "y": 50.824}},
+            {"x": 147.1, "y": 179.6, "in": {"x": -41.382, "y": -25.621}}
+          ]
+        }
+      ],
+      "guides": [{"kind": "line", "from": {"x": 0, "y": -127.6}, "to": {"x": 84.6, "y": -127.6}, "dash": [3, 2]}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44,
+      "dataView": "phaseBoundary"
+    }
+  ]
+}

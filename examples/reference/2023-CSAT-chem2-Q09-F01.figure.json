@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 348, "height": 279},
+  "description": "2023-CSAT-chem2-Q09-F01 · 상평형·상 경계 · 삼중점과 세 상 경계. 도식의 눈금 간격은 상대 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 84.2,
+      "y": 233.5,
+      "xAxis": {
+        "max": 248.5,
+        "unit": 1,
+        "ticks": [
+          {
+            "at": 92.2,
+            "label": {"text": "0.0098", "dx": -0.4, "dy": 18, "fontSize": 30.996},
+            "length": 8,
+            "side": "positive",
+            "link": "triple"
+          }
+        ],
+        "title": {"text": "온도(℃)", "dx": -42.4, "dy": 19, "fontSize": 25.016, "leading": 27, "mathSize": 28.9},
+        "tickLength": 0
+      },
+      "yAxis": {
+        "max": 223,
+        "unit": 1,
+        "ticks": [
+          {"at": 12.5, "label": {"text": "*P*_0", "dx": -18.2, "dy": -2, "fontSize": 29.561}, "length": 7.7, "side": "positive"},
+          {"at": 67, "label": {"text": "0.006", "dx": -35.7, "dy": -1, "fontSize": 30.996}, "link": "triple"},
+          {"at": 157.9, "label": {"text": "*P*_3", "dx": -18.2, "dy": -2.6, "fontSize": 28.7}, "length": 7.7, "side": "positive"}
+        ],
+        "title": {"text": "압력\n(atm)", "dx": -39.5, "dy": 23, "fontSize": 25.016, "leading": 27, "mathSize": 28.9},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "승화",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 0, "out": {"x": 24.256, "y": 12.267}},
+            {
+              "x": 92.2,
+              "y": 67,
+              "label": {"text": "고체", "dx": -53.4, "dy": -41, "fontSize": 24.308},
+              "xGuide": {"strokeWidth": 1.03, "dash": [4.65, 3.1], "fromAxis": true},
+              "yGuide": {"strokeWidth": 1.03, "dash": [4.65, 3.1], "fromAxis": true},
+              "linkX": "triple",
+              "linkY": "triple",
+              "in": {"x": -27.23, "y": -28.073}
+            }
+          ]
+        },
+        {
+          "id": "융해",
+          "kind": "curve",
+          "knots": [
+            {
+              "x": 92.2,
+              "y": 67,
+              "label": {"text": "액체", "dx": 26.6, "dy": -70, "fontSize": 24.78},
+              "linkX": "triple",
+              "linkY": "triple"
+            },
+            {"x": 64.1, "y": 215.6}
+          ]
+        },
+        {
+          "id": "기화",
+          "kind": "curve",
+          "knots": [
+            {
+              "x": 92.2,
+              "y": 67,
+              "label": {"text": "기체", "dx": 60.6, "dy": 12, "fontSize": 24.78},
+              "linkX": "triple",
+              "linkY": "triple",
+              "out": {"x": 60.711, "y": 32.155}
+            },
+            {"x": 210.4, "y": 215.6, "in": {"x": -16.451, "y": -54.829}}
+          ]
+        }
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.44,
+      "dataView": "phaseBoundary"
+    }
+  ]
+}

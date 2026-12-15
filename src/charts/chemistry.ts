@@ -137,15 +137,20 @@ export function flipFusion(m: SignalPlotMark) {
   if (m.dataView !== "phaseBoundary") return;
   const i = m.series.findIndex((s) => s.id === "융해");
   const s = m.series[i];
-  if (s?.kind !== "curve" || s.xScale || s.knots.length !== 2) return;
+  if (s?.kind !== "curve" || s.xScale || s.yScale || s.knots.length !== 2) return;
   const a = s.knots.find((k) => k.linkX === "triple" && k.linkY === "triple");
   const other = s.knots.find((k) => k !== a);
-  if (!a || !other || other.linkX || a.x === other.x) return;
+  if (!a || !other || a.x === other.x || a.y === other.y) return;
+  // Temperature can be on the vertical axis. Reflect the shorter component
+  // so the remote end stays on the same side of the pressure axis.
+  const axis = Math.abs(a.x - other.x) * m.xAxis.unit <= Math.abs(a.y - other.y) * m.yAxis.unit ? "x" : "y";
+  if (other[axis === "x" ? "linkX" : "linkY"]) return;
   const next = structuredClone(m);
-  for (const k of (next.series[i] as SampleTrace).knots) {
-    if (k.linkX !== "triple") k.x = +(2 * a.x - k.x).toPrecision(12);
-    if (k.in) k.in.x *= -1;
-    if (k.out) k.out.x *= -1;
+  const {knots} = next.series[i] as SampleTrace;
+  knots[s.knots.indexOf(other)][axis] = +(2 * a[axis] - other[axis]).toPrecision(12);
+  for (const k of knots) {
+    if (k.in) k.in[axis] *= -1;
+    if (k.out) k.out[axis] *= -1;
   }
   return next;
 }

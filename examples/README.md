@@ -4,7 +4,7 @@
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
-기출 3894개 중 2231개를 편집할 수 있습니다. [사회탐구 지도·공간 분포 220개](catalog/social/maps.md)를 한눈에 보거나 과목별로 찾아보세요.
+기출 3894개 중 2246개를 편집할 수 있습니다. [사회탐구 지도·공간 분포 220개](catalog/social/maps.md)를 한눈에 보거나 과목별로 찾아보세요.
 
 같은 도판이 여러 유형에 속해도 한 번만 셉니다. 학년도, 시험, 문항 번호, 문항 안의 자료 순서로 구분합니다. F는 그림, T는 표입니다.
 
@@ -26,12 +26,12 @@
 | [물리학Ⅰ](catalog/science/physics1.md) | 351 / 430 |
 | [물리학Ⅱ](catalog/science/physics2.md) | 317 / 404 |
 | [화학Ⅰ](catalog/science/chem1.md) | 145 / 145 |
-| [화학Ⅱ](catalog/science/chem2.md) | 192 / 240 |
+| [화학Ⅱ](catalog/science/chem2.md) | 207 / 240 |
 | [생명과학Ⅰ](catalog/science/biology1.md) | 177 / 266 |
 | [생명과학Ⅱ](catalog/science/biology2.md) | 81 / 243 |
 | [지구과학Ⅰ](catalog/science/earth1.md) | 125 / 369 |
 | [지구과학Ⅱ](catalog/science/earth2.md) | 105 / 370 |
-| 합계 | 1493 / 2467 |
+| 합계 | 1508 / 2467 |
 
 ## 사회탐구
 

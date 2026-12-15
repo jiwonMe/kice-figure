@@ -22,7 +22,7 @@ const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<1e-7,a+" ≠ "+b);
 test("each covered science family has native JSON at the original dimensions and a regression floor",async()=>{
   const inventory=scienceInventory(root);
   assert.equal(new Set(inventory.map(r=>r.id)).size,inventory.length);
-  assert.ok(inventory.length>=2467 && inventory.filter(r=>r.editable).length>=1493);
+  assert.ok(inventory.length>=2467 && inventory.filter(r=>r.editable).length>=1508);
   const items=scienceReferences(root);
   const floors=JSON.parse(readFileSync(join(fixtures,"science-baselines.json"),"utf8"));
   assert.deepEqual(Object.keys(floors).sort(),items.map(r=>r.id).sort());

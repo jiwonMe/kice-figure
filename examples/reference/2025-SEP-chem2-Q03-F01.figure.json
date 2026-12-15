@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 303, "height": 261},
+  "description": "2025-SEP-chem2-Q03-F01 · 반응 경로·에너지 장벽 · 반응물과 생성물의 높이 및 최고점을 편집할 수 있는 반응 경로. 세로축은 상대 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 82.5,
+      "y": 217.1,
+      "xAxis": {"max": 208.1, "unit": 1, "title": {"text": "반응의 진행", "dx": -57.6, "dy": 21.3, "fontSize": 23.868}},
+      "yAxis": {
+        "max": 205.3,
+        "unit": 1,
+        "ticks": [
+          {"at": 25.3, "label": {"text": "*y*", "dx": -14, "dy": -4, "fontSize": 24.966}, "link": "reactants"},
+          {"at": 82.7, "label": {"text": "*x*", "dx": -14, "dy": -4, "fontSize": 26.826}, "link": "products"}
+        ],
+        "title": {"text": "엔탈피\n(kJ)", "dx": -39.5, "dy": 24.2, "fontSize": 23.868, "leading": 27, "mathSize": 26.56},
+        "tickLength": 0
+      },
+      "series": [
+        {
+          "id": "반응",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 25.3, "label": {"text": "A(*g*)", "dx": 32, "dy": -17.3}, "linkY": "reactants"},
+            {"x": 57.5, "y": 25.3, "linkY": "reactants", "out": {"x": 23.31, "y": 0}},
+            {"x": 109.5, "y": 149.5, "smooth": true, "linkY": "peak", "in": {"x": -21.51, "y": 0}, "out": {"x": 16.83, "y": 0}},
+            {
+              "x": 152.5,
+              "y": 82.7,
+              "linkY": "products",
+              "in": {"x": -20.18, "y": 0},
+              "yGuide": {"strokeWidth": 1.05, "dash": [4.6, 3.15]}
+            },
+            {"x": 207.7, "y": 82.7, "label": {"text": "B(*g*)", "dx": -33.2, "dy": -18.6, "fontSize": 28.685}, "linkY": "products"}
+          ]
+        }
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.32,
+      "dataView": "reactionPath"
+    }
+  ]
+}
