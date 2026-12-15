@@ -1,3 +1,4 @@
+import { SearchField } from '@/components/ui/search-field'
 import { useEffect, useState } from 'react'
 import { ChevronRight, Search, BookOpen, LayoutTemplate, DraftingCompass } from 'lucide-react'
 import { mathLibrary, type MathEntry } from '../../src/math/library'
@@ -60,12 +61,11 @@ export function MathExamples({ draft: d, load }: { draft: MathDraft; load: (dsl:
     <section className="ms-examples">
       <div className="ms-search">
         <Search />
-        <input
-          type="search"
+        <SearchField
           placeholder="원, 수열, 2028 19번…"
-          aria-label="작도 예제 검색"
+          name="작도 예제 검색"
           value={query}
-          onChange={(e) => search(e.target.value)}
+          onValueChange={search}
         />
       </div>
       <div className="ms-quick">

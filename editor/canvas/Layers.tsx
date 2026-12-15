@@ -462,7 +462,10 @@ export function Layers({
             <div className="search">
               <Input
                 autoFocus
-                type="search"
+                role="searchbox"
+                aria-label="레이어 검색"
+                autoComplete="off"
+                spellCheck={false}
                 onKeyDown={(e) => {
                   if (e.key === 'Escape') find(null)
                 }}
@@ -470,7 +473,7 @@ export function Layers({
                 value={search}
                 onChange={(e) => find(e.target.value)}
               />
-              <button onClick={() => find(null)}>
+              <button aria-label="레이어 검색 닫기" onClick={() => find(null)}>
                 <X />
               </button>
             </div>

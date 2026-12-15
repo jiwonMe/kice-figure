@@ -62,6 +62,9 @@ export default {
     await open.click();
     const field = list.getByRole("searchbox", {name: "점 검색"});
     await field.fill("중점");
+    await list.getByRole("button", {name:"점 검색 지우기"}).click();
+    assert.equal(await field.inputValue(), "");
+    await field.fill("중점");
     await field.press("ArrowDown");
     await field.press("Enter");
     await list.waitFor({state: "hidden"});

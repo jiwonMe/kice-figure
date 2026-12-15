@@ -1210,7 +1210,8 @@ export default {
       await btn("취소").click();
       await btn("삭제 · 두 번째 탭").click();
       await btn("삭제").click();
-      await search.fill("");
+      await btn("최근 문서 검색 지우기").click();
+      assert.equal(await search.inputValue(), "");
       await btn("열기 · 두 번째 탭").waitFor({state: "hidden"});
       assert.equal(await page.locator(".draft-row").count(), 1);
       await p.keyboard.press("Escape");
@@ -1753,7 +1754,11 @@ export default {
     const b = await board.boundingBox(),
       z = b.width / 660;
     await click("에셋");
-    const search = page.locator(".asset-search input");
+    const search = page.getByRole("searchbox", {name: "에셋 검색"});
+    await search.fill("도르래");
+    await page.getByRole("button", {name: "에셋 검색 지우기"}).click();
+    assert.equal(await search.inputValue(), "");
+    assert(await search.evaluate((node) => document.activeElement === node));
     const part = (k) => page.locator('[data-asset="' + k + '"]');
     const place = async (k, x, y, shotName) => {
       await search.fill(k);

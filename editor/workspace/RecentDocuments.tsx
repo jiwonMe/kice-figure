@@ -1,3 +1,4 @@
+import { SearchField } from '@/components/ui/search-field'
 import { useEffect, useRef, useState } from 'react'
 import {
   Check,
@@ -201,12 +202,11 @@ export function RecentDocuments({
         </header>
         <label className="draft-search">
           <Search />
-          <input
+          <SearchField
             value={query}
-            type="search"
-            aria-label="최근 문서 검색"
+            name="최근 문서 검색"
             placeholder="이름으로 검색"
-            onChange={(e) => search(e.target.value)}
+            onValueChange={search}
           />
         </label>
         {error && (

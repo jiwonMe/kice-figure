@@ -1,3 +1,4 @@
+import { SearchField } from '@/components/ui/search-field'
 import { SearchSelect } from '@/components/ui/search-select'
 import { assetMatches } from '../../src/workspace/asset-search'
 import type { AssetMemory } from '../panel-memory'
@@ -412,12 +413,12 @@ export function Assets({
     <>
       <div className="asset-search search">
         <Search />
-        <Input
+        <SearchField
+          name="에셋 검색"
           placeholder="에셋 검색"
-          type="search"
           value={query}
-          onChange={(e) => {
-            set(e.target.value)
+          onValueChange={(text) => {
+            set(text)
             filter('')
           }}
           onKeyDown={(e) => {

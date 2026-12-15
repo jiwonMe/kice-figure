@@ -1,3 +1,4 @@
+import { SearchField } from '@/components/ui/search-field'
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Search, X, Check, ChevronDown, ChevronRight, Minus } from 'lucide-react'
 import {
@@ -85,14 +86,13 @@ export function WaterChooser({ m, type, name, set, focus }: Props) {
     <div className="ms-water-chooser">
       <div className="ms-filter">
         <Search />
-        <input
-          type="search"
-          autoComplete="off"
+        <SearchField
+          clearLabel="검색어 지우기"
           placeholder={name + ' 이름 검색'}
-          aria-label={name + ' 이름 검색'}
+          name={name + ' 이름 검색'}
           value={query}
-          onChange={(e) => {
-            filter(e.target.value)
+          onValueChange={(text) => {
+            filter(text)
             limit(35)
           }}
           onKeyDown={(e) => {
@@ -103,11 +103,6 @@ export function WaterChooser({ m, type, name, set, focus }: Props) {
             }
           }}
         />
-        {query && (
-          <button title="검색어 지우기" onClick={() => filter('')}>
-            <X />
-          </button>
-        )}
       </div>
       {current.length > 0 && (
         <div className="ms-water-tags">

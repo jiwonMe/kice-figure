@@ -1,3 +1,4 @@
+import { SearchField } from '@/components/ui/search-field'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { CircleDot, Diamond, EyeOff, Minus, Plus, Search, X, ScanSearch } from 'lucide-react'
 import { Popover } from 'radix-ui'
@@ -192,16 +193,14 @@ function Points({ output, z, close }: { output: Output; z: number; close: () => 
       </div>
       <label className="mc-point-search">
         <Search />
-        <input
-          type="search"
-          aria-label="점 검색"
+        <SearchField
+          name="점 검색"
           placeholder="이름, 종류, 변수 검색"
           value={query}
-          onChange={(e) => {
-            search(e.target.value)
+          onValueChange={(text) => {
+            search(text)
             highlight()
           }}
-          spellCheck={false}
         />
       </label>
       {n > 0 && (

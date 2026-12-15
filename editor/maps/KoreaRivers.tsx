@@ -1,3 +1,4 @@
+import { SearchField } from '@/components/ui/search-field'
 import { useMemo, useRef, useState } from 'react'
 import { Check, ChevronDown, Search, Waves, X } from 'lucide-react'
 import { koreaLayout, type KoreaMapMark } from '../../src/maps/korea-map'
@@ -165,14 +166,13 @@ export function KoreaRivers({ s, m }: Props) {
           )}
           <div className="ms-filter">
             <Search />
-            <input
-              type="search"
-              autoComplete="off"
+            <SearchField
+              clearLabel="하천 검색어 지우기"
               placeholder="하천명 · 시군구 · 코드"
-              aria-label="하천 찾기"
+              name="하천 찾기"
               value={query}
-              onChange={(e) => {
-                filter(e.target.value)
+              onValueChange={(text) => {
+                filter(text)
                 limit(24)
               }}
               onKeyDown={(e) => {
@@ -183,11 +183,6 @@ export function KoreaRivers({ s, m }: Props) {
                 }
               }}
             />
-            {query && (
-              <button title="하천 검색어 지우기" onClick={() => filter('')}>
-                <X />
-              </button>
-            )}
           </div>
           <div className="ms-water-list" role="group" aria-label="범위 안의 하천">
             {rows.slice(0, more).map((row) => {

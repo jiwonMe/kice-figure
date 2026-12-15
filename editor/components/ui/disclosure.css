@@ -1,0 +1,44 @@
+/* Keep native keyboard and disclosure semantics while matching inspector sections. */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details > summary:not(:has(svg)) {
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+  gap: 8px;
+  border-radius: 5px;
+}
+details > summary:not(:has(svg))::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px;
+  flex: none;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  opacity: 0.82;
+}
+details[open] > summary:not(:has(svg))::before {
+  transform: translateY(-1px) rotate(45deg);
+}
+details > summary:not(:has(svg)):hover {
+  background: #ffffff0b;
+  color: #f6f6f6;
+}
+details > summary:focus-visible {
+  outline: 1.5px solid var(--blue);
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  details > summary:not(:has(svg))::before {
+    transition: transform 120ms ease;
+  }
+}
