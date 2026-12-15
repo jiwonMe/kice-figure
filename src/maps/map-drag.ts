@@ -38,6 +38,10 @@ export type MapPart =
   | "cardBadge"
   | "bend"
   | RouteGauge
+  | "zone"
+  | "zoneEdge"
+  | "zoneNode"
+  | "zoneInk"
   | "waypoint"
   | "point"
   | "rx"

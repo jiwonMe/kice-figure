@@ -1,0 +1,102 @@
+.ms-canvas[data-tool='zone'] :is(.ms-sheet, .ms-sheet *) {
+  cursor: crosshair;
+}
+.ms-canvas[data-tool='zone'] .ms-sheet > g {
+  pointer-events: none;
+}
+.ms-zone-hit [data-ms='zone'] {
+  cursor: move;
+}
+.ms-zone-hit [data-ms='zoneEdge'] {
+  cursor: cell;
+}
+.ms-zone-hover {
+  fill: none;
+  stroke: transparent;
+}
+.ms-zone-hit:hover .ms-zone-hover {
+  stroke: #0c8ce9;
+}
+.ms-zone-value {
+  display: none;
+}
+.ms-zone-value[data-show],
+:is(.ms-via, .ms-gauge):hover .ms-zone-value {
+  display: inline;
+}
+.ms-zone-controls .ms-curve-toggle button {
+  height: 29px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+.ms-zone-controls .ms-curve-toggle {
+  background: #ffffff0a;
+  border-radius: 7px;
+  padding: 2px;
+  gap: 1px;
+}
+.ms-zone-controls .ms-curve-toggle button[aria-pressed='true'] {
+  background: #ffffff1e;
+  color: white;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px #0002;
+}
+.ms-zone-controls .ms-measure {
+  min-width: 0;
+  flex: 1;
+}
+.ms-zone-list h3 button {
+  margin-left: auto;
+}
+.ms-zone-list .ms-zone-row {
+  display: flex;
+  align-items: center;
+  border-radius: 5px;
+  gap: 8px;
+  width: 100%;
+  min-height: 29px;
+  padding: 0 7px;
+  text-align: left;
+}
+.ms-zone-row i {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #ffffff26;
+}
+.ms-zone-row i[data-hatch] {
+  background-image: repeating-linear-gradient(-45deg, transparent, transparent 2px, #222 2px, #222 3px);
+}
+.ms-zone-row span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.ms-zone-row small,
+.ms-zone-list h3 small {
+  font-size: 11px;
+  color: #b7b7b7;
+}
+.ms-zone-list button[aria-pressed='true'] {
+  background: #0c8ce942;
+  color: white;
+}
+.map-studio .ms-tools {
+  max-width: calc(100% - 14px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ms-wash-bar {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+@container map-canvas (max-width: 545px) {
+  .ms-wash-bar button span {
+    display: none;
+  }
+}

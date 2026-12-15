@@ -7,8 +7,8 @@ import {mapProjection, onGlobe, radial} from "../world-projection.js";
 import type {MapZone, WorldMapMark} from "../world-types.js";
 import {pair, projectSites} from "../routes/path.js";
 
-export const zoneFill = (z: MapZone) => z.fill ?? (z.pattern ? "#ffffff" : "#999999");
-export const zoneWidth = (z: MapZone) => z.strokeWidth ?? (z.stroke ? 1 : 0);
+export const zoneFill = (z: Omit<MapZone, "vertices">) => z.fill ?? (z.pattern ? "#ffffff" : "#999999");
+export const zoneWidth = (z: Omit<MapZone, "vertices">) => z.strokeWidth ?? (z.stroke ? 1 : 0);
 
 // Don't connect both sides of a cut with a chord across the whole sheet.
 // Only at the seam or horizon, let d3 split and close the smaller spherical

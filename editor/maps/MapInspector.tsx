@@ -32,11 +32,12 @@ import { MapCardPanel } from './MapCardPanel'
 import { PointStyle } from './MapPointStyle'
 import { atCity } from '../../src/maps/world-cities'
 import { sequences, type Studio } from './useMapStudio'
-import { Toggle, Swatch, LabelField, Measure } from './MapInputs'
+import { Toggle, Swatch, LabelField, Measure, mapPalette as palette } from './MapInputs'
 import { MapClassesPanel } from './MapData'
 import { AreaJoins } from './AreaJoins'
 import { BorderControls } from './BorderControls'
 import { DetailControls } from './DetailControls'
+import { ZonePanel, ZoneList } from './zones/ZonePanel'
 import { RoutePanel } from './RouteControls'
 import { MapAppearance } from './MapAppearance'
 
@@ -159,7 +160,6 @@ function ProofList({ s }: { s: Studio }) {
     </section>
   )
 }
-const palette = ['#ffffff', '#e6e6e6', '#c4c4c4', '#999999', '#666666', '#333333', '#111111']
 function RegionStyle({ s }: { s: Studio }) {
   const first = s.rows.get(s.regions[0])
   const uniform = <K extends keyof MapRegion>(key: K) =>
@@ -400,6 +400,7 @@ function Labels({ s }: { s: Studio }) {
 }
 export function MapInspector({ s }: { s: Studio }) {
   const { m, ids } = s
+  const zonePanel = s.mode === 'edit' && (s.zone.row || s.tool === 'zone')
   const routePanel = s.mode === 'edit' && (s.road.row || s.tool === 'track')
   const plane = m.type === 'worldMap' && !!coordinateGrid(m)
   return (
@@ -418,8 +419,12 @@ export function MapInspector({ s }: { s: Studio }) {
         </section>
       )}
       {routePanel && <RoutePanel s={s} />}
-      {!routePanel && s.mode !== 'print' && (
+      {zonePanel && <ZonePanel s={s} />}
+      {!routePanel && !zonePanel && s.mode !== 'print' && (
         <>
+          {s.mode === 'edit' && s.tool === 'select' && !s.ids.length && s.m.zones?.length ? (
+            <ZoneList s={s} />
+          ) : null}
           {s.tool === 'stamp' && (
             <section className="ms-section ms-stamping">
               <h3>

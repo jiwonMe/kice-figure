@@ -10,9 +10,21 @@ export function RegionPattern({ s }: { s: Studio }) {
   const first = s.rows.get(s.regions[0])?.pattern
   const distinct = s.regions.some((id) => JSON.stringify(s.rows.get(id)?.pattern) !== JSON.stringify(first))
   const p = distinct ? undefined : first
+  return <MapPattern s={s} p={p} distinct={distinct} apply={(pattern, key) => s.style({ pattern }, key)} />
+}
+export function MapPattern({
+  s,
+  p,
+  apply,
+  distinct = false,
+}: {
+  s: Studio
+  p?: InkPattern
+  distinct?: boolean
+  apply: (p?: InkPattern, key?: string) => void
+}) {
   const r = Math.hypot(s.m.width, s.m.height) / 2
   const min = (kind: InkKind, style?: InkPattern) => minimumMapPitch(kind, r, style)
-  const apply = (pattern?: InkPattern, key?: string) => s.style({ pattern }, key)
   function pick(kind?: InkKind) {
     if (!kind) return apply()
     if (kind === p?.kind) return

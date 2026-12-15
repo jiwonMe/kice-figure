@@ -28,6 +28,7 @@ import construction from "./editor-cases/math/construction.mjs";
 import math from "./editor-cases/math.mjs";
 import illustration from "./editor-cases/illustration.mjs";
 import library from "./editor-cases/library.mjs";
+import mapZones from "./editor-cases/map-zones.mjs";
 import mapRoutes from "./editor-cases/map-routes.mjs";
 import maps from "./editor-cases/maps.mjs";
 import autosave from "./editor-cases/autosave.mjs";
@@ -72,6 +73,7 @@ const tests = {
   ...library,
   ...maps,
   ...mapRoutes,
+  ...mapZones,
   ...workspace,
   ...boardSnapping,
   ...assistant,

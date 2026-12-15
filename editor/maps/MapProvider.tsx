@@ -9,12 +9,12 @@ type Session = {
   initial: MapMark
   apply: (map: MapMark | FigureGroupMark) => void
   creating?: boolean
-  initialTool?: 'track'
+  initialTool?: 'track' | 'zone'
 }
 type MapActions = {
-  edit: (map: MapMark, path: Path, update: Update, initialTool?: 'track') => void
+  edit: (map: MapMark, path: Path, update: Update, initialTool?: 'track' | 'zone') => void
   legend: (map: MapMark) => void
-  start: (kind: MapMark['type'], initialTool?: 'track') => void
+  start: (kind: MapMark['type'], initialTool?: 'track' | 'zone') => void
 }
 const MapContext = createContext<MapActions | undefined>(undefined)
 export const useMaps = () => useContext(MapContext)!
@@ -59,7 +59,9 @@ export function MapProvider({
                           }
                         : initial,
                     )
-                  : initial,
+                  : initialTool === 'zone'
+                    ? { ...initial, name: '자유 영역 지도', borders: false, waterFill: '#f1f1f1' }
+                    : initial,
               apply: add,
               creating: true,
             })

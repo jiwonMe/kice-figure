@@ -1,3 +1,8 @@
+import { ZoneInk, ZonePaths, ZoneNodes } from './zones/ZoneOverlay'
+import { ZoneBar, ZoneContext } from './zones/ZoneBar'
+import { prepareZone, dragZone, selectZoneBox, zonePart } from './zones/gesture'
+import type { ZoneSelection } from '../../src/maps/zones/edit'
+import type { Snap } from '../../src/graphics/snap/pick'
 import { RouteContext, RouteBar } from './routes/RouteBar'
 import { RouteInk, RouteNodes, RoutePaths } from './routes/RouteOverlay'
 import { prepareRoute, clickRoute, routePart, selectSitesInBox } from './routes/gesture'
@@ -7,7 +12,16 @@ import { detailAt, mapPosition, zoomDetail } from '../../src/maps/world-enlargem
 import { DetailOverlay } from './DetailOverlay'
 import { overviewItems, detailLabel } from './detail-items'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
-import { memo, useEffect, useRef, useLayoutEffect, useState, type PointerEvent, type MouseEvent } from 'react'
+import {
+  memo,
+  useMemo,
+  useEffect,
+  useRef,
+  useLayoutEffect,
+  useState,
+  type PointerEvent,
+  type MouseEvent,
+} from 'react'
 import { ContextMenu } from 'radix-ui'
 import { koreaMap } from '../../src/maps/korea-map'
 import { InlineReadout } from './ReadoutControls'
@@ -40,10 +54,12 @@ type Gesture = {
   add: boolean
   moved: boolean
   road?: RouteSelection
+  zone?: ZoneSelection
+  contact?: Snap
   samples?: RoutePoint[]
   action: 'move' | 'box' | 'area' | 'place' | 'detail' | 'ink'
 }
-type Sample = { p: MapPoint; shift: boolean; alt: boolean }
+type Sample = { p: MapPoint; shift: boolean; alt: boolean; free: boolean }
 const Layer = memo(function Layer({ m, quick }: { m: MapMark; quick: boolean }) {
   const g = useRef<SVGGElement>(null)
   useLayoutEffect(() => {
@@ -89,7 +105,11 @@ export function MapCanvas({ s }: { s: Studio }) {
   const print = mode === 'print',
     tool = s.space ? 'hand' : s.tool
   const g = gesture.current
-  const view = preview ?? m
+  const draft = useMemo(
+    () => (tool === 'zone' && s.pen.sites.length >= 3 ? s.pen.preview() : m),
+    [m, tool, s.pen.sites, s.pen.wash],
+  )
+  const view = preview ?? draft
   const fast = s.zooming || !!(preview && (g?.target.part === 'pan' || g?.target.part.startsWith('detail')))
   const multiple = (e: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean }) => modifier(e) || s.additive
   const editingHub = s.editId.startsWith('hub:')
@@ -194,7 +214,7 @@ export function MapCanvas({ s }: { s: Studio }) {
     if (target.part === 'leaderTip') target.shape = s.paths.find((p) => p.id === target.id)?.d
     const draggable = target.part !== 'background' && target.part !== 'region'
     const action =
-      tool === 'track' && e.button !== 1
+      s.drawing && tool !== 'hand' && e.button !== 1
         ? 'ink'
         : tool === 'detail' && e.button !== 1
           ? 'detail'
@@ -227,9 +247,11 @@ export function MapCanvas({ s }: { s: Studio }) {
     const node = action === 'ink' ? e.currentTarget : (e.target as SVGElement)
     if (node.setPointerCapture) node.setPointerCapture(e.pointerId)
   }
-  function update(g: Gesture, { p, shift, alt }: Sample) {
+  function update(g: Gesture, { p, shift, alt, free }: Sample) {
     if (g.action === 'move') {
-      const draft = dragMap(g.start, g.target, g.at, p, g.ids, shift, alt)
+      const draft = g.zone
+        ? dragZone(s, g, p, shift, alt, free)
+        : dragMap(g.start, g.target, g.at, p, g.ids, shift, alt)
       show(draft)
     } else point(p)
   }
@@ -240,14 +262,15 @@ export function MapCanvas({ s }: { s: Studio }) {
     if (!g) {
       const target = hit(e.target)
       cursor(p)
-      if (tool === 'track') aim(s.pen.snap(m.type === 'worldMap' ? mapPosition(m, p) : p, 1 / zf, e))
-      const hovered = routePart(target) ? '' : target.id
+      if (s.drawing && tool !== 'hand') aim(s.pen.snap(m.type === 'worldMap' ? mapPosition(m, p) : p, 1 / zf, e))
+      const hovered = routePart(target) || zonePart(target) ? '' : target.id
       if (s.hover !== hovered) s.highlight(hovered)
       return
     }
     if (g.pointer !== e.pointerId || g.action === 'place') return
     if (!g.moved && Math.hypot(p.x - g.at.x, p.y - g.at.y) * z < 3) return
     if (!g.moved) {
+      if (g.action === 'move' && zonePart(g.target) && !prepareZone(s, g, zf)) return
       if (g.action === 'move' && routePart(g.target) && !prepareRoute(s, g, zf)) return
       g.moved = true
       e.currentTarget.setPointerCapture(e.pointerId)
@@ -269,6 +292,7 @@ export function MapCanvas({ s }: { s: Studio }) {
     next.current = {
       p,
       shift: e.shiftKey,
+      free: e.ctrlKey || e.metaKey,
       alt: e.altKey || (g.target.part === 'graticule' && (e.ctrlKey || e.metaKey)),
     }
     if (!frame.current)
@@ -298,6 +322,14 @@ export function MapCanvas({ s }: { s: Studio }) {
         h = m.height * 0.15
       s.enlarge(g.moved ? marquee(at, p) : { x: at.x - w / 2, y: at.y - h / 2, width: w, height: h })
     } else if (g.moved && g.action === 'move') {
+      if (g.zone) {
+        const changed = dragZone(s, g, p, e.shiftKey, e.altKey, e.ctrlKey || e.metaKey)
+        if (changed === g.start && g.start === m)
+          s.notify('영역을 지도 안에서 옮기세요. 지도를 축소하면 더 멀리 옮길 수 있습니다.')
+        else s.change(changed, [], undefined, undefined, g.zone)
+        s.feature('zone')
+        return
+      }
       const map = dragMap(
         g.start,
         g.target,
@@ -329,6 +361,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       s.feature('drag')
     } else if (g.moved && g.action === 'box') {
       const b = marquee(at, p)
+      if (selectZoneBox(s, b, g.add)) return
       if (selectSitesInBox(s, b, g.add)) return
       const selected = s.items.filter((q) => inBox(q, b)).map((q) => q.id)
       s.select(g.add ? union(s.ids, selected) : selected)
@@ -342,7 +375,9 @@ export function MapCanvas({ s }: { s: Studio }) {
         ry: mapRound(e.shiftKey ? rx : ry),
       })
     } else if (g.action === 'place') s.addPoint(at)
-    else if (routePart(g.target)) clickRoute(s, g.target, g.add, e.altKey)
+    else if (zonePart(g.target)) {
+      if (part !== 'zoneInk') s.zone.choose(Number(id), g.target.tip, g.add, e.altKey)
+    } else if (routePart(g.target)) clickRoute(s, g.target, g.add, e.altKey)
     else if ((part === 'leaderJoint' || part === 'hubLabel') && s.byId.get(id)?.row.leaderHub) {
       const members = linkedLabels(m, [id])
       s.select(
@@ -382,6 +417,12 @@ export function MapCanvas({ s }: { s: Studio }) {
       Math.abs(press.y - e.clientY) < 1.1
     const target = same ? press.target : hit(e.target)
     const { part, id, detail, tip } = target
+    if ((tool === 'zone' || zonePart(target)) && svg.current) {
+      setRightClick({ point: local(svg.current, e), part })
+      if (tool !== 'zone' && (!s.zone.ids.includes(Number(id)) || (tip != null && !s.zone.points.includes(tip))))
+        s.zone.focus(Number(id), tip == null ? [] : [tip])
+      return
+    }
     if ((tool === 'track' || routePart(target)) && svg.current) {
       setRightClick({ point: local(svg.current, e), part })
       if (tool !== 'track' && (s.road.index !== Number(id) || (tip != null && !s.road.points.includes(tip))))
@@ -411,7 +452,9 @@ export function MapCanvas({ s }: { s: Studio }) {
     <div className="ms-canvas" data-mode={mode} data-tool={tool} data-moving={dragging || undefined}>
       {!print && (
         <div className="ms-hud">
-          {tool === 'track' || s.road.row ? (
+          {tool === 'zone' || s.zone.row ? (
+            <ZoneBar s={s} />
+          ) : tool === 'track' || s.road.row ? (
             <RouteBar s={s} />
           ) : (
             <span>{hoverTip || coord || m.width.toFixed(0) + ' × ' + m.height.toFixed(0)}</span>
@@ -461,12 +504,20 @@ export function MapCanvas({ s }: { s: Studio }) {
                 }}
                 onDoubleClick={(e) => {
                   if (print) return
-                  if (tool === 'track') {
+                  if (s.drawing) {
                     s.pen.complete()
                     return
                   }
                   if (tool !== 'select') return
                   const { id, part, detail, tip } = hit(e.target)
+                  if (part === 'zoneEdge') {
+                    s.zone.insert(Number(id), local(e.currentTarget, e), e.altKey)
+                    return
+                  }
+                  if (part === 'zoneNode') {
+                    s.zone.toggleCorner()
+                    return
+                  }
                   if (part === 'road') {
                     s.road.insert(Number(id), local(e.currentTarget, e), e.altKey)
                     s.feature('waypoint')
@@ -564,6 +615,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                     <Areas s={s} />
                     {tool === 'select' && (
                       <>
+                        <ZonePaths m={m} s={s} u={1 / zf} />
                         <RoutePaths m={m} s={s} u={1 / zf} />
                         <RouteGrips m={m} u={1 / zf} />
                       </>
@@ -577,6 +629,12 @@ export function MapCanvas({ s }: { s: Studio }) {
                 )}
                 {!print && !fast && tool === 'select' && (!preview || g?.road) && (
                   <RouteNodes s={s} m={view} u={1 / zf} moving={preview ? g?.target : undefined} />
+                )}
+                {!print && !fast && tool === 'select' && (!preview || g?.zone) && (
+                  <ZoneNodes s={s} m={view} u={1 / zf} moving={preview ? g : undefined} />
+                )}
+                {!print && !fast && tool === 'zone' && (
+                  <ZoneInk s={s} m={view} u={1 / zf} ink={ink} ghost={over ? ghost : undefined} />
                 )}
                 {!print && !fast && tool === 'track' && (
                   <RouteInk s={s} m={view} u={1 / zf} ink={ink} ghost={over ? ghost : undefined} />
@@ -633,7 +691,16 @@ export function MapCanvas({ s }: { s: Studio }) {
             </div>
           </ContextMenu.Trigger>
           {!print &&
-            (rightClick && (tool === 'track' || s.road.row) ? (
+            (rightClick && (tool === 'zone' || s.zone.row) ? (
+              <ZoneContext
+                s={s}
+                hit={rightClick}
+                restore={() => {
+                  setRightClick(undefined)
+                  svg.current?.focus({ preventScroll: true })
+                }}
+              />
+            ) : rightClick && (tool === 'track' || s.road.row) ? (
               <RouteContext
                 s={s}
                 hit={rightClick}

@@ -82,6 +82,7 @@ export const products = {
       "point",
       "route",
       "track",
+      "zone",
       "waypoint",
       "classes",
       "data",

@@ -1,6 +1,8 @@
 import { Numeric } from '../properties/PropertyControls'
 import type { ReactNode } from 'react'
 
+export const mapPalette = ['#ffffff', '#e6e6e6', '#c4c4c4', '#999999', '#666666', '#333333', '#111111']
+
 export function Measure({
   value,
   name,

@@ -1,0 +1,255 @@
+import { Check, Plus, Trash2, Pentagon, CornerDownRight, Spline, Layers, Copy } from 'lucide-react'
+import { MapPattern } from '../RegionPattern'
+import { Toggle, Swatch, Measure, LabelField, mapPalette } from '../MapInputs'
+import { coordinateGrid } from '../../../src/maps/coordinate-grid'
+import type { ZoneStyle } from '../../../src/maps/zones/edit'
+import { zoneWidth, zoneFill } from '../../../src/maps/zones/path'
+import { modifier, type Studio } from '../useMapStudio'
+import { zoneName } from './ZoneOverlay'
+
+export function ZoneList({ s }: { s: Studio }) {
+  return (
+    <section className="ms-section ms-zone-list">
+      <h3>
+        <Layers />
+        자유 영역 <small>{s.m.zones?.length ?? 0}</small>
+        <button className="ms-link" onClick={() => s.setTool('zone')} title="자유 영역 그리기 · Shift+O">
+          <Plus />
+          추가
+        </button>
+      </h3>
+      {s.m.zones?.map((z, i) => (
+        <button
+          key={i}
+          onPointerDown={(e) => {
+            // macOS may turn Control-click into a contextmenu without a click.
+            if (e.button === 0 && e.ctrlKey) {
+              e.preventDefault()
+              s.zone.choose(i, undefined, true)
+            }
+          }}
+          onContextMenu={(e) => {
+            if (e.ctrlKey) e.preventDefault()
+          }}
+          onClick={(e) => {
+            if (!e.ctrlKey || !e.detail) s.zone.choose(i, undefined, modifier(e) || s.additive)
+          }}
+          className="ms-zone-row"
+          aria-pressed={s.zone.ids.includes(i)}
+          title={zoneName(z, i)}
+        >
+          <i data-hatch={!!z.pattern || undefined} style={{ backgroundColor: zoneFill(z) }} />
+          <span>{zoneName(z, i)}</span>
+          <small>{z.vertices.length}점</small>
+        </button>
+      ))}
+    </section>
+  )
+}
+export function ZonePanel({ s }: { s: Studio }) {
+  const { zone, pen } = s
+  const { points, row: z, index } = zone,
+    drawing = s.tool === 'zone',
+    single = zone.ids.length === 1
+  const style = drawing ? pen.wash : z!
+  const change: (fields: ZoneStyle, key?: string) => void = drawing ? pen.shade : zone.patch
+  const fill = zoneFill(style)
+  const width = zoneWidth(style)
+  const i = points.length === 1 ? points[0] : -1,
+    vertex = z?.vertices[i]
+  const plane = s.m.type === 'worldMap' && coordinateGrid(s.m)
+  const multiple = zone.ids.length > 1
+  const mixed = (field: keyof ZoneStyle) =>
+    multiple && zone.ids.some((i) => JSON.stringify(s.m.zones![i][field]) !== JSON.stringify(style[field]))
+  return (
+    <>
+      <section className="ms-section ms-road-editor ms-zone-controls">
+        <h3>
+          <Pentagon />
+          {drawing ? '자유 영역 그리기' : multiple ? zone.ids.length + '개 영역' : '자유 영역 ' + (index + 1)}
+          <small>
+            {drawing
+              ? pen.sites.length + '점'
+              : points.length
+                ? points.length + '점 선택'
+                : single
+                  ? z!.vertices.length + '점'
+                  : ''}
+          </small>
+        </h3>
+        {drawing ? (
+          <p>
+            {pen.sites.length < 3
+              ? '점을 세 개 이상 찍거나 외곽을 따라 드래그하세요. 첫 점을 클릭하면 닫힙니다.'
+              : '계속 점을 찍거나 Enter를 눌러 닫으세요. Ctrl/⌘를 누르는 동안 경계 맞춤이 꺼집니다.'}
+          </p>
+        ) : (
+          single && (
+            <LabelField
+              label="영역 이름"
+              value={z?.name ?? ''}
+              placeholder="편집용 이름"
+              change={(value) => zone.patch({ name: value.trim() || undefined }, 'name')}
+            />
+          )
+        )}
+        <div className="ms-row ms-curve-toggle">
+          <button aria-pressed={style.mode !== 'straight'} onClick={() => change({ mode: 'curve' })}>
+            <Spline />
+            곡선
+          </button>
+          <button aria-pressed={style.mode === 'straight'} onClick={() => change({ mode: 'straight' })}>
+            <CornerDownRight />
+            직선
+          </button>
+        </div>
+        {!plane && (
+          <Toggle checked={style.clip !== 'none'} change={(land) => change({ clip: land ? 'land' : 'none' })}>
+            해안선에 맞춰 육지만 채우기
+          </Toggle>
+        )}
+        {single && z && (
+          <>
+            <select
+              aria-label="영역 꼭짓점"
+              className="ms-input"
+              value={i}
+              onChange={(e) => {
+                const j = Number(e.target.value)
+                zone.focus(index, j < 0 ? [] : [j])
+              }}
+            >
+              <option value={-1}>{points.length > 1 ? points.length + '개 꼭짓점 선택' : '영역 전체'}</option>
+              {z.vertices.map((q, j) => (
+                <option key={j} value={j}>
+                  {'꼭짓점 ' + (j + 1) + ' · ' + q.lon.toFixed(2) + '°, ' + q.lat.toFixed(2) + '°'}
+                </option>
+              ))}
+            </select>
+            {vertex && (
+              <div className="ms-row">
+                <Measure
+                  name="꼭짓점 경도"
+                  value={vertex.lon}
+                  min={-180}
+                  max={180}
+                  step={0.0001}
+                  onChange={(v, k) => zone.at(i, 'lon', v, k)}
+                />
+                <Measure
+                  name="꼭짓점 위도"
+                  value={vertex.lat}
+                  min={-90}
+                  max={90}
+                  step={0.0001}
+                  onChange={(v, k) => zone.at(i, 'lat', v, k)}
+                />
+              </div>
+            )}
+            {points.length > 0 && (
+              <div className="ms-row">
+                <button className="ms-field" onClick={zone.toggleCorner}>
+                  {zone.corner ? <Spline /> : <CornerDownRight />}
+                  {zone.corner ? '부드럽게' : '모서리로'}
+                </button>
+                <button
+                  className="ms-field"
+                  disabled={z.vertices.length - points.length < 3}
+                  onClick={() => zone.remove()}
+                >
+                  <Trash2 />점 삭제
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </section>
+      <section className="ms-section ms-road-editor ms-zone-controls">
+        <h3>
+          채우기{mixed('fill') && <small>여러 색</small>}
+          <button className="ms-link" onClick={() => change({ fill: 'transparent', feather: undefined })}>
+            없음
+          </button>
+        </h3>
+        <div className="ms-palette">
+          {mapPalette.map((c, j) => (
+            <button
+              key={c}
+              aria-label={'영역 색 ' + c}
+              title={c}
+              style={{ background: c, color: j > 3 ? 'white' : '#303030' }}
+              aria-pressed={!mixed('fill') && c === fill}
+              onClick={() => change({ fill: c })}
+            >
+              {!mixed('fill') && c === fill && <Check />}
+            </button>
+          ))}
+          <Swatch label="영역 색" color={fill} change={(fill) => change({ fill }, 'fill')} />
+        </div>
+        <MapPattern
+          s={s}
+          p={style.pattern}
+          distinct={mixed('pattern')}
+          apply={(pattern, key) =>
+            change(
+              {
+                pattern,
+                ...(pattern && !style.pattern && { fill: '#ffffff', feather: undefined }),
+                ...(!pattern && style.pattern && fill === '#ffffff' && { fill: '#999999' }),
+              },
+              key,
+            )
+          }
+        />
+        <div className="ms-row">
+          <Measure
+            name="번짐"
+            min={0}
+            value={style.feather ?? 0}
+            onChange={(feather, key) => change({ feather: feather || undefined }, key)}
+          />
+          <Measure
+            name="외곽 굵기"
+            min={0}
+            value={width}
+            onChange={(strokeWidth, key) => change({ strokeWidth }, key)}
+          />
+          <Swatch
+            label="외곽 색"
+            color={style.stroke ?? '#222222'}
+            change={(stroke) => change({ stroke, strokeWidth: width || 1 }, 'stroke')}
+          />
+        </div>
+        {width > 0 && (
+          <Toggle checked={!!style.dash} change={(dash) => change({ dash: dash ? [4, 3] : undefined })}>
+            점선 외곽
+          </Toggle>
+        )}
+        {drawing ? (
+          <button className="ms-primary" disabled={pen.sites.length < 3} onClick={() => pen.complete()}>
+            <Check />
+            영역 닫기
+          </button>
+        ) : (
+          <>
+            <div className="ms-row">
+              <button className="ms-field" onClick={zone.duplicate}>
+                <Copy />
+                복제
+              </button>
+              <button className="ms-field" onClick={() => zone.remove(true)}>
+                <Trash2 />
+                영역 삭제
+              </button>
+            </div>
+            <button className="ms-field" onClick={() => s.setTool('zone', zone.wash())}>
+              <Plus />
+              같은 스타일로 더 그리기
+            </button>
+          </>
+        )}
+      </section>
+      {!drawing && <ZoneList s={s} />}
+    </>
+  )
+}

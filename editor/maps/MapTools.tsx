@@ -37,6 +37,7 @@ import {
   CircleDashed,
   WandSparkles,
   Check,
+  Pentagon,
   type LucideIcon,
 } from 'lucide-react'
 import { changeLabels } from '../../src/maps/map-labels'
@@ -49,6 +50,7 @@ const tools: [Tool, string, string, LucideIcon][] = [
   ['hand', '지도 이동', 'H · Space', Grab],
   ['point', '지점 찍기', 'P', MapPinPlus],
   ['area', '영역 표시', 'O', CircleDashed],
+  ['zone', '자유 영역 그리기', 'Shift+O', Pentagon],
   ['route', '경로 그리기', 'R', Route],
   ['track', '노선 그리기', 'Shift+R', PenLine],
   ['detail', '확대도 만들기', 'Z', ZoomIn],
@@ -69,6 +71,7 @@ export function Tools({ s }: { s: Studio }) {
             title={name + ' · ' + key}
           >
             <Icon />
+            {id === 'zone' && <span className="ms-pen-tool">영역</span>}
             {id === 'track' && <span className="ms-pen-tool">노선</span>}
             {id === 'stamp' && <span>{tool === 'stamp' ? s.next : '기호 찍기'}</span>}
           </button>

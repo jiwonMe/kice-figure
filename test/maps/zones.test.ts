@@ -8,6 +8,8 @@ import {legendForMap} from "../../src/maps/map-key.js";
 import {coordinateSheet} from "../../src/maps/coordinate-sheet.js";
 import {groundSite} from "../../src/maps/routes/draw.js";
 import {moveMap, changeProjection} from "../../src/maps/map-edit.js";
+import {zoneMagnets} from "../../src/maps/zones/snap.js";
+import {zoneGauge, dragZoneGauge} from "../../src/maps/zones/gauge.js";
 import {zoneMarks} from "../../src/maps/zones/paint.js";
 import {zonePath} from "../../src/maps/zones/path.js";
 import {
@@ -189,4 +191,51 @@ test("a Korean island inset uses the same projected knots on screen and on the c
   assert.match(s, /clip-path/);
   assert.match(s, /#a3a4a5/);
   assert.doesNotMatch(s, /NaN|Infinity/);
+});
+
+test("a zone vertex snaps to another edge and its intersection, excluding its own outline", () => {
+  const guide = zoneMagnets(sample, [{id: "coast", d: "M265,170L500,170"}]);
+  assert.equal(guide({x: 322, y: 172}, 1)?.kind, "intersection");
+  assert.deepEqual(guide({x: 322, y: 172}, 1)?.at, {x: 320, y: 170});
+  assert.equal(guide({x: 322, y: 172}, 1, 0)?.kind, "border");
+  assert.equal(guide({x: 322, y: 125}, 1, 0), undefined);
+  assert.equal(guide({x: 322, y: 172}, 8), undefined);
+  const route = zoneMagnets(
+    {
+      ...m,
+      pins: [
+        {lon: 0, lat: 10, label: ""},
+        {lon: 0, lat: -20, label: ""},
+      ],
+      routes: [{from: 0, to: 1, mode: "straight"}],
+    },
+    [{id: "a", d: "M265,170L500,170"}],
+  );
+  assert.equal(route({x: 359, y: 169}, 1)?.kind, "intersection");
+  assert.deepEqual(route({x: 359, y: 169}, 1)?.at, {x: 360, y: 170});
+});
+test("dragging the hatch dial edits pitch and inclination without shifting any geographic point", () => {
+  const z = {...square, pattern: {...pattern, angle: 0}};
+  const a = {...m, zones: [z, {...square, feather: 9}]};
+  const pick = {zone: 0, points: []};
+  for (const zoom of [1, 4]) {
+    const q = zoneGauge(a, z, 1 / zoom)!;
+    const to = {x: q.origin.x, y: q.origin.y - q.arm - 14.5 / zoom};
+    const b = dragZoneGauge(a, pick, q.origin, q.at, to, zoom, true);
+    assert.deepEqual(zone(b).pattern, {...pattern, angle: 90, spacing: 14});
+    assert.deepEqual(zone(b).vertices, vertices);
+    assert.equal(b.zones?.[1].feather, 9);
+  }
+  const q = zoneGauge(a, a.zones[1], 1)!;
+  const changed = dragZoneGauge(
+    a,
+    {zone: 1, points: []},
+    q.origin,
+    q.at,
+    {x: q.at.x + 14.5, y: q.at.y},
+    1,
+    false,
+    true,
+  );
+  assert.equal(changed.zones[1].feather, 11);
 });
