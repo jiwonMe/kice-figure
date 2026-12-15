@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 743, "height": 205},
+  "description": "2027-SEP-hangukji-Q13-T01 · 두 대상 사이의 하삼각 행렬 · 도시 간 직선거리 · 우측 계단식 거리표와 나선의 행정 구역 설명",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "도시 중심점 간 직선거리",
+      "x": 11.1,
+      "y": 7.45,
+      "fontSize": 21.6,
+      "fit": true,
+      "padding": 2,
+      "width": 721.4,
+      "rowHeight": 27.86,
+      "strokeWidth": 1.05,
+      "pairs": {"side": "right", "gapX": 0, "gapY": 0, "labelFill": "#e5e5e5"},
+      "rows": [
+        {"cells": ["(라)"]},
+        {"cells": ["(다)", "564"]},
+        {"cells": ["(나)", "163", "534"]},
+        {"cells": ["(가)", "143", "302", "592"]},
+        {"cells": [{"text": "서울", "fontSize": 20.1, "font": "AppleGothic", "dy": 1.75}, "57", "199", "359", "610"]}
+      ]
+    },
+    {
+      "type": "text",
+      "name": "(단위：km)",
+      "encode": {
+        "update": {
+          "x": {"value": 734},
+          "y": {"value": 165.5},
+          "text": {"value": "(단위：km)"},
+          "fontSize": {"value": 18.2},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "* 도시 간 직선거리는 각 도시의 중심점을 기준으로 함.",
+      "encode": {
+        "update": {
+          "x": {"value": 26.3},
+          "y": {"value": 166},
+          "text": {"value": "* 도시 간 직선거리는 각 도시의 중심점을 기준으로 함."},
+          "fontSize": {"value": 17.1},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "font": {"value": "AppleGothic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "* * 나선은 나진과 선봉이 통합된 지역임.",
+      "encode": {
+        "update": {
+          "x": {"value": 10.9},
+          "y": {"value": 186.75},
+          "text": {"value": "* * 나선은 나진과 선봉이 통합된 지역임."},
+          "fontSize": {"value": 17.1},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "font": {"value": "AppleGothic"}
+        }
+      }
+    }
+  ]
+}

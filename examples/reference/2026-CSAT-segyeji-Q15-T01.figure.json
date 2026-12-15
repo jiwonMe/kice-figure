@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 553, "height": 330},
+  "description": "2026-CSAT-segyeji-Q15-T01 · 두 대상 사이의 하삼각 행렬 · 도시 간 최단 거리 · 간격이 있는 6개 도시의 계단식 거리표",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
+  "marks": [
+    {
+      "type": "table",
+      "name": "도시 시청 간 최단 거리",
+      "x": 12.7,
+      "y": 8.1,
+      "fontSize": 21.6,
+      "fit": true,
+      "padding": 2,
+      "width": 532.4,
+      "rowHeight": 47.43333333,
+      "strokeWidth": 0.92,
+      "pairs": {"side": "left", "gapX": 5, "gapY": 5, "labelFill": "#d9d9d9"},
+      "rows": [
+        {"cells": [{"text": "(가)", "dy": -0.5}]},
+        {"cells": [{"text": "559", "align": "right", "padding": 12.05, "dy": 1.35}, {"text": "(나)", "dy": -0.5}]},
+        {
+          "cells": [
+            {"text": "2,648", "align": "right", "padding": 12.05, "dy": 1.35},
+            {"text": "2,210", "align": "right", "padding": 12.05, "dy": 1.35},
+            {"text": "(다)", "dy": -0.5}
+          ]
+        },
+        {
+          "cells": [
+            {"text": "2,992", "align": "right", "padding": 12.05, "dy": 1.35},
+            {"text": "2,809", "align": "right", "padding": 12.05, "dy": 1.35},
+            {"text": "1,514", "align": "right", "padding": 12.05, "dy": 1.35},
+            {"text": "(라)", "dy": -0.5}
+          ]
+        },
+        {
+          "cells": [
+            {"text": "4,139", "align": "right", "padding": 12.05, "dy": 1.35},
+            {"text": "3,944", "align": "right", "padding": 12.05, "dy": 1.35},
+            {"text": "2,284", "align": "right", "padding": 12.05, "dy": 1.35},
+            {"text": "1,147", "align": "right", "padding": 12.05, "dy": 1.35},
+            {"text": "뉴욕", "fontSize": 20.1, "font": "AppleGothic", "dy": 1.75}
+          ]
+        },
+        {
+          "cells": [
+            {"text": "4,344", "align": "right", "padding": 12.05, "dy": 1.35},
+            {"text": "4,179", "align": "right", "padding": 12.05, "dy": 1.35},
+            {"text": "2,584", "align": "right", "padding": 12.05, "dy": 1.35},
+            {"text": "1,369", "align": "right", "padding": 12.05, "dy": 1.35},
+            {"text": "307", "align": "right", "padding": 12.05, "dy": 1.35},
+            {"text": "보스턴", "fontSize": 20.1, "font": "AppleGothic", "dy": 1.75}
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "(단위： km)",
+      "encode": {
+        "update": {
+          "x": {"value": 541},
+          "y": {"value": 24},
+          "text": {"value": "(단위： km)"},
+          "fontSize": {"value": 19.25},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "* 도시 간 거리는 두 도시 시청 간 최단 거리임.",
+      "encode": {
+        "update": {
+          "x": {"value": 11.6},
+          "y": {"value": 313.5},
+          "text": {"value": "* 도시 간 거리는 두 도시 시청 간 최단 거리임."},
+          "fontSize": {"value": 17.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "font": {"value": "AppleGothic"}
+        }
+      }
+    }
+  ]
+}

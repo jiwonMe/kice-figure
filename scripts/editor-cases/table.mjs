@@ -31,6 +31,26 @@ async function table({page, wait}) {
 }
 
 export default {
+  async tablePairReference({page, open, wait, shot, get}) {
+    await open("JSON", "2027-SEP-hangukji-Q13-T01");
+    await page.locator('.layer[data-layer-id="0"] .name').first().click();
+    await wait();
+    const cell = page.locator(".table-body").getByRole("gridcell", {name: "C4", exact: true});
+    await cell.dblclick();
+    const ed = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    assert.equal(await ed.inputValue(), "143");
+    await ed.fill("144");
+    await ed.press("Enter");
+    await wait();
+    await page.getByRole("button", {name: "왼쪽 계단"}).click();
+    await wait();
+    await shot("pair-reference");
+    const mark = await get();
+    assert.equal(mark.rows[3].cells[2], "144");
+    assert.equal(mark.rows[3].cells[3], "(가)");
+    assert.equal(mark.pairs.side, "left");
+  },
+
   async tablePairs({page, insert, wait, shot, get}) {
     await insert("거리 비교표");
     const cell = (id) => page.locator(".table-body").getByRole("gridcell", {name: id, exact: true});

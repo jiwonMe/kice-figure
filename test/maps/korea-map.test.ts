@@ -97,7 +97,7 @@ test("social reference baselines track non-legacy figures without double-countin
   const root = fileURLToPath(new URL("../", import.meta.resolve("kice-figure/schema/figure-v1.schema.json")));
   const rows = socialInventory(root);
   assert.equal(new Set(rows.map((r) => r.id)).size, 1288);
-  assert.ok(rows.filter((r) => r.editable).length >= 737);
+  assert.ok(rows.filter((r) => r.editable).length >= 739);
   assert.ok(rows.filter((r) => r.map && r.editable).length >= 264);
   const floors = JSON.parse(readFileSync(join(root, "examples/reference/social-baselines.json"), "utf8"));
   assert.deepEqual(
