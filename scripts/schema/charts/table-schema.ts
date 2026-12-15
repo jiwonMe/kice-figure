@@ -15,7 +15,13 @@ const cellStyle = {
 };
 const cellText = {anyOf: [{type: "string"}, number]},
   span = {type: "integer", minimum: 1};
-const cellLayout = {...cellStyle, colSpan: span, rowSpan: span};
+const border = object({
+  style: {enum: ["solid", "dashed", "dotted", "double", "none"]},
+  width: positive,
+  color: nonempty,
+});
+const borders = object({top: border, right: border, bottom: border, left: border});
+const cellLayout = {...cellStyle, colSpan: span, rowSpan: span, borders};
 const tableCell = {
   oneOf: [
     cellText,

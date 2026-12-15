@@ -1,3 +1,4 @@
+import {borderInk, type BorderCell} from "./table/border-ink.js";
 import {choiceInk} from "./choices/layout.js";
 import {setDecimalText} from "./table-number.js";
 import {formulaInk, isInlineFormula, type FormulaLoader} from "../math/inline.js";
@@ -11,7 +12,7 @@ import {compileFraction} from "../print/fraction.js";
 import {plotBounds} from "./plot.js";
 import {paragraphLine} from "../print/paragraph.js";
 
-type Cell = Required<TableStyle> & {
+type Cell = Required<TableStyle> & BorderCell & {
   text: string | number;
   x: number;
   y: number;
@@ -254,6 +255,7 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
       };
     });
   }
+  const styled = !mark.choices && !mark.from && cells.some((cell) => cell.borders);
   const marks: Mark[] = [
     {
       type: "rect",
@@ -266,11 +268,12 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
           height: {field: "h"},
           fill: {field: "fill"},
           stroke: value(mark.stroke ?? "black"),
-          strokeWidth: value(mark.choices ? 0 : mark.strokeWidth ?? 1),
+          strokeWidth: value(mark.choices || styled ? 0 : mark.strokeWidth ?? 1),
           ...corners
         }
       }
     },
+    ...(styled ? borderInk(mark, cells, starts, tops) : []),
     ...textLayers(plain, {
       x: signal(x),
       y: signal(

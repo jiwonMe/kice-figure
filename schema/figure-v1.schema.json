@@ -104863,6 +104863,104 @@
                           "type": "integer",
                           "minimum": 1
                         },
+                        "borders": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "top": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "style": {
+                                  "enum": [
+                                    "solid",
+                                    "dashed",
+                                    "dotted",
+                                    "double",
+                                    "none"
+                                  ]
+                                },
+                                "width": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "\\S"
+                                }
+                              }
+                            },
+                            "right": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "style": {
+                                  "enum": [
+                                    "solid",
+                                    "dashed",
+                                    "dotted",
+                                    "double",
+                                    "none"
+                                  ]
+                                },
+                                "width": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "\\S"
+                                }
+                              }
+                            },
+                            "bottom": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "style": {
+                                  "enum": [
+                                    "solid",
+                                    "dashed",
+                                    "dotted",
+                                    "double",
+                                    "none"
+                                  ]
+                                },
+                                "width": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "\\S"
+                                }
+                              }
+                            },
+                            "left": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "style": {
+                                  "enum": [
+                                    "solid",
+                                    "dashed",
+                                    "dotted",
+                                    "double",
+                                    "none"
+                                  ]
+                                },
+                                "width": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "\\S"
+                                }
+                              }
+                            }
+                          }
+                        },
                         "text": {
                           "anyOf": [
                             {
@@ -104959,6 +105057,104 @@
                         "rowSpan": {
                           "type": "integer",
                           "minimum": 1
+                        },
+                        "borders": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "top": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "style": {
+                                  "enum": [
+                                    "solid",
+                                    "dashed",
+                                    "dotted",
+                                    "double",
+                                    "none"
+                                  ]
+                                },
+                                "width": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "\\S"
+                                }
+                              }
+                            },
+                            "right": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "style": {
+                                  "enum": [
+                                    "solid",
+                                    "dashed",
+                                    "dotted",
+                                    "double",
+                                    "none"
+                                  ]
+                                },
+                                "width": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "\\S"
+                                }
+                              }
+                            },
+                            "bottom": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "style": {
+                                  "enum": [
+                                    "solid",
+                                    "dashed",
+                                    "dotted",
+                                    "double",
+                                    "none"
+                                  ]
+                                },
+                                "width": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "\\S"
+                                }
+                              }
+                            },
+                            "left": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "style": {
+                                  "enum": [
+                                    "solid",
+                                    "dashed",
+                                    "dotted",
+                                    "double",
+                                    "none"
+                                  ]
+                                },
+                                "width": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "\\S"
+                                }
+                              }
+                            }
+                          }
                         },
                         "diagonal": {
                           "type": "object",
@@ -105064,6 +105260,104 @@
                         "rowSpan": {
                           "type": "integer",
                           "minimum": 1
+                        },
+                        "borders": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "top": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "style": {
+                                  "enum": [
+                                    "solid",
+                                    "dashed",
+                                    "dotted",
+                                    "double",
+                                    "none"
+                                  ]
+                                },
+                                "width": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "\\S"
+                                }
+                              }
+                            },
+                            "right": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "style": {
+                                  "enum": [
+                                    "solid",
+                                    "dashed",
+                                    "dotted",
+                                    "double",
+                                    "none"
+                                  ]
+                                },
+                                "width": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "\\S"
+                                }
+                              }
+                            },
+                            "bottom": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "style": {
+                                  "enum": [
+                                    "solid",
+                                    "dashed",
+                                    "dotted",
+                                    "double",
+                                    "none"
+                                  ]
+                                },
+                                "width": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "\\S"
+                                }
+                              }
+                            },
+                            "left": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "style": {
+                                  "enum": [
+                                    "solid",
+                                    "dashed",
+                                    "dotted",
+                                    "double",
+                                    "none"
+                                  ]
+                                },
+                                "width": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "\\S"
+                                }
+                              }
+                            }
+                          }
                         },
                         "fraction": {
                           "type": "array",

@@ -23,10 +23,20 @@ export type TableDiagonal = {
   fit?: boolean;
 };
 
+export type BorderSide = "top" | "right" | "bottom" | "left";
+export interface TableBorder {
+  style?: "solid" | "dashed" | "dotted" | "double" | "none";
+  width?: number;
+  color?: string;
+}
+export type TableBorders = Partial<Record<BorderSide, TableBorder>>;
+
 export type TableCell =
   | string
   | number
   | (TableStyle & {
+      /** An explicit edge is shared by the cells on both sides. */
+      borders?: TableBorders;
       rowSpan?: number;
       colSpan?: number;
     } & (

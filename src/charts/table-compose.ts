@@ -152,14 +152,14 @@ function formatCell(cell: TableCell, rowSpan: number, colSpan: number): TableCel
   else delete value.colSpan;
   return Object.keys(value).length === 1 && "text" in value ? value.text : value;
 }
-function pack(m: TableMark, rows: TableRow[], slots: TableSlot[]): TableMark {
+export function pack(m: TableMark, rows: TableRow[], slots: TableSlot[]): TableMark {
   const result = rows.map((r) => ({...r, cells: [] as TableCell[]}));
   for (const q of slots.slice().sort((a, b) => a.row - b.row || a.col - b.col))
     result[q.row].cells.push(formatCell(q.cell, q.rowSpan, q.colSpan));
   return {...m, rows: result};
 }
 
-function replaceText(source: TableCell, text: string): TableCell {
+export function replaceText(source: TableCell, text: string): TableCell {
   const prev = objectCell(source);
   if ("diagonal" in prev) return {...prev, diagonal: readDiagonal(text, prev.diagonal)};
   if ("fraction" in prev) {
@@ -329,7 +329,10 @@ export function editTableLine(m: TableMark, axis: "row" | "col", index: number, 
     lineCount = n + delta;
   if (row) {
     if (remove) rows.splice(index, 1);
-    else rows.splice(index, 0, {cells: []});
+    else {
+      const height = rows[Math.min(index, n - 1)].height;
+      rows.splice(index, 0, height === undefined ? {cells: []} : {height, cells: []});
+    }
   } else {
     if (remove) columns.splice(index, 1);
     else columns.splice(index, 0, {width: columns[Math.min(index, n - 1)].width});
@@ -385,7 +388,9 @@ export function copyTableRange(g: CellGrid, selected: GridCell[]) {
   ).join("\n");
 }
 export function pasteTableRange(m: TableMark, start: GridCell, raw: string) {
-  const values = parseClipboard(raw);
+  return pasteTableValues(m, start, parseClipboard(raw));
+}
+export function pasteTableValues(m: TableMark, start: GridCell, values: string[][]) {
   const r = start.row + values.length,
     c = start.col + values.reduce((n, q) => Math.max(n, q.length), 0);
   if (r * c > 65536) throw Error("붙여넣을 표 범위가 너무 큽니다.");
@@ -396,7 +401,8 @@ export function pasteTableRange(m: TableMark, start: GridCell, raw: string) {
       rows = Math.max(r, g.rows.length);
     if (cols * rows > 65536) throw Error("붙여넣을 표 범위가 너무 큽니다.");
     const data = g.rows.map((v) => ({...v, cells: [...v.cells, ...Array(cols - g.columns.length).fill("")]}));
-    while (data.length < rows) data.push({cells: Array(cols).fill("")});
+    const height = data.at(-1)?.height;
+    while (data.length < rows) data.push({...(height !== undefined && {height}), cells: Array(cols).fill("")});
     const columns = [...g.columns];
     while (columns.length < cols) columns.push({width: columns.at(-1)!.width});
     next = {...m, rows: data};
