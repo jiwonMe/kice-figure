@@ -58,14 +58,12 @@ export function portrait(sheet, key, pose = poses[key]) {
   const body = classic ? outline(scan, pose) : cutout(scan, pose);
   const palette = pose.tones ?? tones[key] ?? paperTones(gray);
   const floor = pose.floor ?? (classic ? 144 : Math.max(84, Math.min(144, palette[0])));
-  const fine = !classic && (pose.fine ?? (w < 435 || h < 410));
   const paths = [];
   const add = (part, tone, field, opts) => {
     const d = contour(scan, field, {x: left, y: top, ...opts});
     if (d) paths.push({part, fill: mono(tone), d});
   };
-  const soft = !!pose.back || key === "talk";
-  const nib = pose.nib ?? (soft || fine ? 2 : 3);
+  const nib = pose.nib ?? 2;
   const high = expand(gray, w, h, nib);
   const base = expand(high, w, h, nib, Math.min);
   const ink = new Uint8Array(w * h).fill(255);
@@ -103,38 +101,51 @@ export function portrait(sheet, key, pose = poses[key]) {
   for (let i = palette.length - 1; i >= 0; i--) {
     const tone = palette[i],
       level = (tone + (palette[i + 1] ?? 255)) / 2;
-    add("shade", tone, shade, {level, turd: fine ? 13 : soft ? 18 : 33, fit: 0.68, alpha: 1.24});
+    add("shade", tone, shade, {level, turd: 13, fit: 0.68, alpha: 1.24});
   }
   if (key === "discussion") paths.push(...woven(scan, body, pose.box));
 
-  const zoom = 4;
-  const field = recover(ink, w, h, {
-    reach: soft || fine ? 2.55 : 3,
-    threshold: pose.threshold ?? 130,
-    denoise: 0.035,
-    zoom,
-  });
-  const d = contour({...scan, w: w * zoom, h: h * zoom, sx: scan.sx * zoom, sy: scan.sy * zoom}, field, {
-    x: left,
-    y: top,
-    turd: (fine ? 0.72 : 1.2) * zoom * zoom,
-    alpha: 1.18,
-    fit: zoom * (fine ? 0.37 : 0.49),
-  });
-  paths.push({part: "ink", fill: mono(pose.ink ?? (soft ? 12 : 5)), d});
-  for (const path of paths)
-    if (!path.stops)
-      path.d = fair(
-        path.d,
-        path.part === "ink"
-          ? {
-              step: fine ? 0.126 : 0.15,
-              sigma: pose.sigma ?? (fine ? 0.335 : 0.49),
-              tolerance: fine ? 0.068 : 0.082,
-              dust: fine ? 0.085 : 0.176,
-            }
-          : {sigma: 0.46, tolerance: 0.098, dust: 0.42},
-      );
+  const sharp = recover(ink, w, h);
+  // Trace pale penumbra, midtones and core separately. Compositing the
+  // translucent ink preserves the local paper colour below thin strokes.
+  // Crisp original plates have a narrow transition across an ink edge.
+  // A wide penumbra would make thin printed eyelashes and lapels too heavy.
+  const layers = pose.crisp
+    ? [
+        [177, 0.155],
+        [122, 0.68],
+        [87, 1],
+      ]
+    : [
+        [202, 0.34],
+        [129, 0.573],
+        [63, 1],
+      ];
+  for (const [level, opacity] of layers) {
+    const d = contour(scan, sharp, {
+      x: left,
+      y: top,
+      turd: 0.69,
+      alpha: 1.1,
+      fit: pose.crisp ? 0.143 : 0.28,
+      zoom: 4,
+      level,
+    });
+    if (d) paths.push({part: "ink", fill: mono(pose.ink ?? 5), ...(opacity < 1 ? {opacity} : {}), d});
+  }
+  for (const path of paths) {
+    if (path.stops) continue;
+    const settings =
+      path.part === "ink"
+        ? {
+            step: 0.126,
+            sigma: pose.sigma ?? (pose.crisp ? 0.103 : 0.176),
+            tolerance: pose.crisp ? 0.038 : 0.068,
+            dust: 0.054,
+          }
+        : {sigma: 0.46, tolerance: 0.098, dust: 0.42};
+    path.d = fair(path.d, settings);
+  }
   paths.push(...retouch(key, pose));
   const hand = pose.hand ? {x: pose.hand[0] - left, y: pose.hand[1] - top} : null;
   return {

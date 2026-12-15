@@ -64,6 +64,7 @@
     "subject": "정치와법"
   },
   "explorer": {
+    "crisp": true,
     "id": "2024-SEP-segyeji-Q18-S01",
     "box": [26, 15, 164, 305],
     "facing": "right",
@@ -126,6 +127,7 @@
     "subject": "한국지리"
   },
   "anchorNote": {
+    "crisp": true,
     "id": "2025-CSAT-jungchi-Q16-S01",
     "box": [5, 12, 111, 188],
     "facing": "right",
@@ -134,6 +136,7 @@
     "subject": "정치와법"
   },
   "roving": {
+    "crisp": true,
     "id": "2026-JUN-sahoe-Q08-S01",
     "box": [614, 102, 728, 309],
     "facing": "left",
@@ -160,6 +163,7 @@
     "subject": "한국지리"
   },
   "glassesNews": {
+    "crisp": true,
     "id": "2026-SEP-kyungje-Q01-S01",
     "box": [5, 13, 138, 178],
     "facing": "right",
@@ -221,6 +225,7 @@
     "subject": "한국지리"
   },
   "script": {
+    "crisp": true,
     "id": "2024-CSAT-jungchi-Q14-T01",
     "box": [15, 15, 121, 152],
     "facing": "right",

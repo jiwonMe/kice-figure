@@ -171,5 +171,9 @@ export function fair(d, settings = {}) {
           throw Error("unexpected path command " + cmd);
       }
     });
-  return svgpath(loops.join("")).rel().round(2).toString();
+  return svgpath(loops.join(""))
+    .rel()
+    .round(2)
+    .toString()
+    .replace(/(^|[^\d.])0\./g, "$1.");
 }

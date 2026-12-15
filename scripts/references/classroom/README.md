@@ -12,13 +12,22 @@ python3 scripts/references/classroom/pdf.py test-results/classroom --fetch
 node scripts/references/classroom/vectors.mjs test-results/classroom
 npm run build
 node scripts/references/classroom/export.mjs test-results/kice-classroom
+node scripts/references/classroom/compare.mjs test-results/classroom test-results/kice-classroom/metrics.json
 node --test dist/test/diagrams/presenter.test.js
 ```
 
 - `pdf.py`와 `strips.mjs`는 PDF에 분할 삽입된 삽화 원본을 해상도가 낮아지기 전에 가져와 문항 좌표에 정렬한다. `registration`은 페이지 경계 반올림 차이가 있는 조각의 보정값이다.
-- `poses.mjs`에 교실 기본 원화 9개의 수동 윤곽이 있다. 추가 인물은 `people/`에서 역할별로 나눈다. 인물별 `id`는 원문 문항, `box`는 삽화 안의 영역, `hand`는 손끝이다. `cutout.mjs`가 연결된 선을 따라 말풍선과 이름표를 제외한다. `solid`와 `windows`는 각각 옷 속에 남길 흰 면과 팔 사이로 비치는 배경, `desk`는 소매와 손가락 뒤로 이어지는 책상 경계다. `portrait-art.mjs`에서 종이 배경과 흰 옷을 구분하고, 선과 명암을 분리한다. `line-field.mjs`는 가는 선을 복원하고 `curves.mjs`와 `fair.mjs`는 베지어 윤곽을 만든다. 사라지기 쉬운 얼굴 선과 옷 무늬는 `details.mjs`와 `woven.mjs`에서 따로 다듬는다.
+- `poses.mjs`에 교실 기본 원화 9개의 수동 윤곽이 있다. 추가 인물은 `people/`에서 역할별로 나눈다. 인물별 `id`는 원문 문항, `box`는 삽화 안의 영역, `hand`는 손끝이다. `cutout.mjs`가 연결된 선을 따라 말풍선과 이름표를 제외한다. `solid`와 `windows`는 각각 옷 속에 남길 흰 면과 팔 사이로 비치는 배경, `desk`는 소매와 손가락 뒤로 이어지는 책상 경계다. `portrait-art.mjs`에서 종이 배경과 흰 옷을 구분하고, 선과 명암을 분리한다. `line-field.mjs`에서 옅은 선의 경계를 보정한 뒤 세 가지 농도로 나눠 겹친다. 잉크 경계가 또렷한 114개 원화에는 `crisp`를 지정하여 옅은 선의 폭을 좁힌다. `curves.mjs`와 `fair.mjs`는 눈매와 단추처럼 작은 틈도 살리면서 각 영역을 베지어 윤곽으로 만든다. 사라지기 쉬운 얼굴 선과 옷 무늬는 `details.mjs`와 `woven.mjs`에서 따로 다듬는다.
 - `src/diagrams/presenter/` 아래의 `originals.json`은 크기, 출처, 검색어와 편집 기준점을 보관한다. `art/`에는 원화의 벡터 경로를 최대 6개씩 묶는다. Node는 동기 인쇄를 지원하고 에디터는 문서와 화면에 노출된 인물의 파일부터 읽는다. 원본 인쇄물의 망점과 가장자리 계조는 곡선으로 재구성하므로 렌더러와 배율에 따라 픽셀 차이가 생긴다.
 - `export.mjs`는 `portraits/`의 개별 투명 SVG와 전체·분류별 SVG, 편집 가능한 `.figure.json`, 파일별 원문 정보를 담은 `index.csv`를 만든다. 외부 파일이나 폰트 없이 SVG를 사용할 수 있다.
+
+## 인물별 오차 확인
+
+`compare.mjs`로 내보내기에 사용하는 SVG를 PDF 내부 이미지의 해상도와 좌표에 맞춰 흰색 바탕에 다시 그린다. 대조군은 책상과 말풍선을 제외하고 인물 윤곽 안에서 얻은 회색조 원본이다. 자동으로 위치를 다시 맞추거나 흐림 처리를 하지 않는다. 이 검사는 분리한 영역 안에서의 재현도를 측정한다. 인물 경계에서 제외한 부분은 원문 대조와 배경색을 바꾼 검수가 별도로 필요하다.
+
+- `mae`는 전체 영역에서 측정한 평균 절대 밝기 차이(0~255)다. `unequal`은 차이가 1 이상인 픽셀 수다.
+- `inkMAE`는 원본과 SVG 어느 한쪽이라도 밝기가 248 미만인 부분만 측정한다. 흰 여백이 많은 인물도 눈과 입 등의 오차를 확인할 수 있다.
+- `darkIoU`는 밝기가 128 미만인 영역의 교집합 넓이를 합집합 넓이로 나눈 값이다. 전체 수치는 각 인물의 픽셀 수를 합산해 구한다.
 
 ## 편집하기
 

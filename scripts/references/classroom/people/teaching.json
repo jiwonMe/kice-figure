@@ -56,6 +56,7 @@
     "subject": "동아시아사"
   },
   "pointerLab": {
+    "crisp": true,
     "id": "2023-SEP-physics1-Q01-S01",
     "box": [37, 95, 202, 321],
     "facing": "right",
@@ -83,6 +84,7 @@
     "subject": "사회·문화"
   },
   "graphTutor": {
+    "crisp": true,
     "id": "2027-SEP-kyungje-Q08-F01",
     "box": [478, 12, 670, 290],
     "facing": "left",

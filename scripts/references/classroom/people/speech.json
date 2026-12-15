@@ -1,5 +1,6 @@
 {
   "handSpeech": {
+    "crisp": true,
     "id": "2023-SEP-saengwun-Q13-S01",
     "box": [541, 9, 728, 278],
     "facing": "left",
@@ -28,6 +29,7 @@
     "subject": "생활과윤리"
   },
   "bluntSpeech": {
+    "crisp": true,
     "id": "2024-SEP-saengwun-Q16-S01",
     "box": [528, 89, 740, 430],
     "facing": "left",
@@ -140,6 +142,7 @@
     "subject": "윤리와사상"
   },
   "openPalm": {
+    "crisp": true,
     "id": "2026-JUN-yulli-Q13-S01",
     "box": [543, 97, 772, 394],
     "facing": "left",
@@ -166,6 +169,7 @@
     "subject": "생활과윤리"
   },
   "speechNotes": {
+    "crisp": true,
     "id": "2026-CSAT-yulli-Q13-S01",
     "box": [560, 80, 773, 356],
     "facing": "right",

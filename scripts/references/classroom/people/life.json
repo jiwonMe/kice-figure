@@ -16,6 +16,7 @@
     "subject": "사회·문화"
   },
   "choice": {
+    "crisp": true,
     "id": "2027-SEP-kyungje-Q05-F01",
     "box": [269, 7, 392, 191],
     "facing": "right",

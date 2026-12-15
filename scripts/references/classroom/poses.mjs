@@ -99,6 +99,7 @@ export const poses = {
     ],
   },
   seminar: {
+    crisp: true,
     title: "안경을 쓴 발표자",
     id: "2023-CSAT-segyeji-Q16-T01",
     box: [607, 75, 765, 278],

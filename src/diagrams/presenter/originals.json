@@ -31,7 +31,7 @@
       "x": 2,
       "y": 93
     },
-    "pack": "teaching-01"
+    "pack": "teaching-02"
   },
   "discussion": {
     "source": "2024-SEP-sahoe-Q06-T01",
@@ -48,7 +48,7 @@
       "x": 2,
       "y": 116
     },
-    "pack": "teaching-01"
+    "pack": "teaching-02"
   },
   "talk": {
     "source": "2026-CSAT-segyeji-Q02-T01",
@@ -65,7 +65,7 @@
       "x": 156,
       "y": 94
     },
-    "pack": "teaching-01"
+    "pack": "teaching-03"
   },
   "spin": {
     "source": "2023-SEP-kyungje-Q10-F01",
@@ -82,7 +82,7 @@
       "x": 281,
       "y": 104
     },
-    "pack": "teaching-01"
+    "pack": "teaching-03"
   },
   "pupilA": {
     "source": "2026-CSAT-segyeji-Q02-T01",
@@ -152,7 +152,7 @@
     "top": 8,
     "facing": "left",
     "hand": null,
-    "pack": "teaching-02"
+    "pack": "teaching-04"
   },
   "rollScreen": {
     "source": "2023-SEP-dongasa-Q11-S01",
@@ -169,7 +169,7 @@
       "x": 163,
       "y": 89
     },
-    "pack": "teaching-02"
+    "pack": "teaching-04"
   },
   "shortHair": {
     "source": "2023-SEP-jungchi-Q05-S01",
@@ -186,7 +186,7 @@
       "x": 150,
       "y": 95
     },
-    "pack": "teaching-02"
+    "pack": "teaching-04"
   },
   "folderLesson": {
     "source": "2024-CSAT-sahoe-Q03-S01",
@@ -203,7 +203,7 @@
       "x": 5,
       "y": 83
     },
-    "pack": "teaching-02"
+    "pack": "teaching-05"
   },
   "classNote": {
     "source": "2025-SEP-dongasa-Q19-S01",
@@ -220,7 +220,7 @@
       "x": 192,
       "y": 102
     },
-    "pack": "teaching-02"
+    "pack": "teaching-05"
   },
   "pointerLab": {
     "source": "2023-SEP-physics1-Q01-S01",
@@ -237,7 +237,7 @@
       "x": 160,
       "y": 98
     },
-    "pack": "teaching-02"
+    "pack": "teaching-06"
   },
   "labTalk": {
     "source": "2024-JUN-chem2-Q13-S01",
@@ -254,7 +254,7 @@
       "x": 182,
       "y": 132
     },
-    "pack": "teaching-03"
+    "pack": "teaching-07"
   },
   "standingClass": {
     "source": "2025-JUN-sahoe-Q14-F01",
@@ -271,7 +271,7 @@
       "x": 189,
       "y": 105
     },
-    "pack": "teaching-03"
+    "pack": "teaching-07"
   },
   "graphTutor": {
     "source": "2027-SEP-kyungje-Q08-F01",
@@ -288,7 +288,7 @@
       "x": 11,
       "y": 136
     },
-    "pack": "teaching-03"
+    "pack": "teaching-08"
   },
   "plaid": {
     "source": "2023-CSAT-physics1-Q02-S01",
@@ -375,7 +375,7 @@
     "top": 370,
     "facing": "left",
     "hand": null,
-    "pack": "class-02"
+    "pack": "class-03"
   },
   "classBack": {
     "source": "2024-SEP-earth1-Q01-S01",
@@ -389,7 +389,7 @@
     "top": 312,
     "facing": "right",
     "hand": null,
-    "pack": "class-02"
+    "pack": "class-03"
   },
   "backProfile": {
     "source": "2024-SEP-earth1-Q01-S01",
@@ -403,7 +403,7 @@
     "top": 316,
     "facing": "right",
     "hand": null,
-    "pack": "class-02"
+    "pack": "class-03"
   },
   "classPony": {
     "source": "2024-SEP-earth1-Q01-S01",
@@ -431,7 +431,7 @@
     "top": 272,
     "facing": "left",
     "hand": null,
-    "pack": "class-03"
+    "pack": "class-04"
   },
   "bangs": {
     "source": "2025-SEP-physics1-Q03-S01",
@@ -445,7 +445,7 @@
     "top": 274,
     "facing": "right",
     "hand": null,
-    "pack": "class-03"
+    "pack": "class-04"
   },
   "pony": {
     "source": "2025-SEP-physics1-Q03-S01",
@@ -459,7 +459,7 @@
     "top": 281,
     "facing": "right",
     "hand": null,
-    "pack": "class-03"
+    "pack": "class-04"
   },
   "whiteTie": {
     "source": "2025-SEP-physics2-Q02-S01",
@@ -473,7 +473,7 @@
     "top": 211,
     "facing": "left",
     "hand": null,
-    "pack": "class-03"
+    "pack": "class-04"
   },
   "halfUp": {
     "source": "2025-SEP-physics2-Q02-S01",
@@ -487,7 +487,7 @@
     "top": 215,
     "facing": "left",
     "hand": null,
-    "pack": "class-03"
+    "pack": "class-05"
   },
   "sideBob": {
     "source": "2025-SEP-physics2-Q02-S01",
@@ -501,7 +501,7 @@
     "top": 217,
     "facing": "right",
     "hand": null,
-    "pack": "class-04"
+    "pack": "class-05"
   },
   "profileBoy": {
     "source": "2025-CSAT-physics1-Q04-S01",
@@ -515,7 +515,7 @@
     "top": 98,
     "facing": "left",
     "hand": null,
-    "pack": "class-04"
+    "pack": "class-05"
   },
   "glassBoy": {
     "source": "2025-CSAT-physics1-Q04-S01",
@@ -529,7 +529,7 @@
     "top": 99,
     "facing": "right",
     "hand": null,
-    "pack": "class-04"
+    "pack": "class-05"
   },
   "frontGirl": {
     "source": "2025-CSAT-physics1-Q04-S01",
@@ -543,7 +543,7 @@
     "top": 107,
     "facing": "right",
     "hand": null,
-    "pack": "class-04"
+    "pack": "class-06"
   },
   "jumperFront": {
     "source": "2025-CSAT-physics2-Q01-S01",
@@ -557,7 +557,7 @@
     "top": 326,
     "facing": "right",
     "hand": null,
-    "pack": "class-04"
+    "pack": "class-06"
   },
   "jumperBob": {
     "source": "2025-CSAT-physics2-Q01-S01",
@@ -571,7 +571,7 @@
     "top": 331,
     "facing": "right",
     "hand": null,
-    "pack": "class-04"
+    "pack": "class-06"
   },
   "jumperTail": {
     "source": "2025-CSAT-physics2-Q01-S01",
@@ -585,7 +585,7 @@
     "top": 331,
     "facing": "left",
     "hand": null,
-    "pack": "class-05"
+    "pack": "class-06"
   },
   "summerBoy": {
     "source": "2026-JUN-physics2-Q02-S01",
@@ -599,7 +599,7 @@
     "top": 234,
     "facing": "right",
     "hand": null,
-    "pack": "class-05"
+    "pack": "class-07"
   },
   "summerBob": {
     "source": "2026-JUN-physics2-Q02-S01",
@@ -613,7 +613,7 @@
     "top": 244,
     "facing": "right",
     "hand": null,
-    "pack": "class-05"
+    "pack": "class-07"
   },
   "summerTail": {
     "source": "2026-JUN-physics2-Q02-S01",
@@ -627,7 +627,7 @@
     "top": 245,
     "facing": "left",
     "hand": null,
-    "pack": "class-05"
+    "pack": "class-07"
   },
   "curls": {
     "source": "2026-SEP-physics1-Q04-S01",
@@ -641,7 +641,7 @@
     "top": 302,
     "facing": "right",
     "hand": null,
-    "pack": "class-05"
+    "pack": "class-07"
   },
   "tieResponse": {
     "source": "2026-SEP-physics1-Q04-S01",
@@ -655,7 +655,7 @@
     "top": 303,
     "facing": "left",
     "hand": null,
-    "pack": "class-05"
+    "pack": "class-07"
   },
   "highPony": {
     "source": "2026-SEP-physics1-Q04-S01",
@@ -669,7 +669,7 @@
     "top": 307,
     "facing": "right",
     "hand": null,
-    "pack": "class-06"
+    "pack": "class-08"
   },
   "ribbon": {
     "source": "2026-SEP-physics2-Q02-S01",
@@ -683,7 +683,7 @@
     "top": 203,
     "facing": "right",
     "hand": null,
-    "pack": "class-06"
+    "pack": "class-08"
   },
   "longRibbon": {
     "source": "2026-SEP-physics2-Q02-S01",
@@ -697,7 +697,7 @@
     "top": 203,
     "facing": "right",
     "hand": null,
-    "pack": "class-06"
+    "pack": "class-08"
   },
   "tieParted": {
     "source": "2026-SEP-physics2-Q02-S01",
@@ -711,7 +711,7 @@
     "top": 203,
     "facing": "left",
     "hand": null,
-    "pack": "class-06"
+    "pack": "class-08"
   },
   "blazerBoy": {
     "source": "2026-CSAT-physics2-Q04-S01",
@@ -725,7 +725,7 @@
     "top": 237,
     "facing": "right",
     "hand": null,
-    "pack": "class-06"
+    "pack": "class-08"
   },
   "blazerGirl": {
     "source": "2026-CSAT-physics2-Q04-S01",
@@ -739,7 +739,7 @@
     "top": 242,
     "facing": "left",
     "hand": null,
-    "pack": "class-06"
+    "pack": "class-09"
   },
   "blazerBun": {
     "source": "2026-CSAT-physics2-Q04-S01",
@@ -753,7 +753,7 @@
     "top": 246,
     "facing": "left",
     "hand": null,
-    "pack": "class-07"
+    "pack": "class-09"
   },
   "summerLeft": {
     "source": "2027-JUN-physics2-Q02-S01",
@@ -767,7 +767,7 @@
     "top": 283,
     "facing": "left",
     "hand": null,
-    "pack": "class-07"
+    "pack": "class-09"
   },
   "summerSide": {
     "source": "2027-JUN-physics2-Q02-S01",
@@ -781,7 +781,7 @@
     "top": 300,
     "facing": "left",
     "hand": null,
-    "pack": "class-07"
+    "pack": "class-09"
   },
   "summerWavy": {
     "source": "2027-JUN-physics2-Q02-S01",
@@ -795,7 +795,7 @@
     "top": 304,
     "facing": "right",
     "hand": null,
-    "pack": "class-07"
+    "pack": "class-10"
   },
   "answerTie": {
     "source": "2027-SEP-physics1-Q01-S01",
@@ -809,7 +809,7 @@
     "top": 257,
     "facing": "left",
     "hand": null,
-    "pack": "class-07"
+    "pack": "class-10"
   },
   "answerLong": {
     "source": "2027-SEP-physics1-Q01-S01",
@@ -823,7 +823,7 @@
     "top": 260,
     "facing": "right",
     "hand": null,
-    "pack": "class-07"
+    "pack": "class-10"
   },
   "answerPony": {
     "source": "2027-SEP-physics1-Q01-S01",
@@ -837,7 +837,7 @@
     "top": 261,
     "facing": "left",
     "hand": null,
-    "pack": "class-08"
+    "pack": "class-10"
   },
   "clubVest": {
     "source": "2027-SEP-physics2-Q03-S01",
@@ -851,7 +851,7 @@
     "top": 272,
     "facing": "right",
     "hand": null,
-    "pack": "class-08"
+    "pack": "class-10"
   },
   "clubBoy": {
     "source": "2027-SEP-physics2-Q03-S01",
@@ -865,7 +865,7 @@
     "top": 272,
     "facing": "left",
     "hand": null,
-    "pack": "class-08"
+    "pack": "class-11"
   },
   "clubGirl": {
     "source": "2027-SEP-physics2-Q03-S01",
@@ -879,7 +879,7 @@
     "top": 277,
     "facing": "right",
     "hand": null,
-    "pack": "class-08"
+    "pack": "class-11"
   },
   "scienceSuit": {
     "source": "2027-CSAT-physics2-Q02-S01",
@@ -893,7 +893,7 @@
     "top": 250,
     "facing": "left",
     "hand": null,
-    "pack": "class-08"
+    "pack": "class-11"
   },
   "scienceHand": {
     "source": "2027-CSAT-physics2-Q02-S01",
@@ -910,7 +910,7 @@
       "x": 110,
       "y": 115
     },
-    "pack": "class-08"
+    "pack": "class-12"
   },
   "scienceTie": {
     "source": "2027-CSAT-physics2-Q02-S01",
@@ -924,7 +924,7 @@
     "top": 260,
     "facing": "left",
     "hand": null,
-    "pack": "class-09"
+    "pack": "class-12"
   },
   "jumper": {
     "source": "2024-SEP-sahoe-Q12-S01",
@@ -938,7 +938,7 @@
     "top": 269,
     "facing": "left",
     "hand": null,
-    "pack": "class-09"
+    "pack": "class-12"
   },
   "shortBob": {
     "source": "2024-SEP-sahoe-Q12-S01",
@@ -952,7 +952,7 @@
     "top": 278,
     "facing": "left",
     "hand": null,
-    "pack": "class-09"
+    "pack": "class-12"
   },
   "ponySide": {
     "source": "2024-SEP-sahoe-Q12-S01",
@@ -966,7 +966,7 @@
     "top": 281,
     "facing": "right",
     "hand": null,
-    "pack": "class-09"
+    "pack": "class-12"
   },
   "seatHand": {
     "source": "2025-SEP-dongasa-Q19-S01",
@@ -983,7 +983,7 @@
       "x": 14,
       "y": 110
     },
-    "pack": "class-09"
+    "pack": "class-13"
   },
   "seatNote": {
     "source": "2025-SEP-dongasa-Q19-S01",
@@ -997,7 +997,7 @@
     "top": 283,
     "facing": "left",
     "hand": null,
-    "pack": "class-09"
+    "pack": "class-13"
   },
   "pocketVest": {
     "source": "2025-CSAT-saengwun-Q20-S01",
@@ -1011,7 +1011,7 @@
     "top": 223,
     "facing": "right",
     "hand": null,
-    "pack": "class-10"
+    "pack": "class-14"
   },
   "pocketVestBob": {
     "source": "2025-CSAT-saengwun-Q20-S01",
@@ -1025,7 +1025,7 @@
     "top": 233,
     "facing": "left",
     "hand": null,
-    "pack": "class-10"
+    "pack": "class-14"
   },
   "gymBoy": {
     "source": "2027-JUN-saengwun-Q20-S01",
@@ -1039,7 +1039,7 @@
     "top": 268,
     "facing": "right",
     "hand": null,
-    "pack": "class-10"
+    "pack": "class-15"
   },
   "gymGirl": {
     "source": "2027-JUN-saengwun-Q20-S01",
@@ -1053,7 +1053,7 @@
     "top": 275,
     "facing": "left",
     "hand": null,
-    "pack": "class-10"
+    "pack": "class-15"
   },
   "waveRight": {
     "source": "2025-JUN-physics1-Q06-F01",
@@ -1067,7 +1067,7 @@
     "top": 333,
     "facing": "right",
     "hand": null,
-    "pack": "class-10"
+    "pack": "class-15"
   },
   "waveLeft": {
     "source": "2025-JUN-physics1-Q06-F01",
@@ -1081,7 +1081,7 @@
     "top": 335,
     "facing": "left",
     "hand": null,
-    "pack": "class-10"
+    "pack": "class-15"
   },
   "waveHand": {
     "source": "2025-JUN-physics1-Q06-F01",
@@ -1098,7 +1098,7 @@
       "x": 138,
       "y": 90
     },
-    "pack": "class-11"
+    "pack": "class-16"
   },
   "faculty": {
     "source": "2023-JUN-jungchi-Q01-S01",
@@ -1182,7 +1182,7 @@
     "top": 234,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-01"
+    "pack": "talkers-02"
   },
   "shoulder": {
     "source": "2023-CSAT-jungchi-Q01-S01",
@@ -1238,7 +1238,7 @@
     "top": 164,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-02"
+    "pack": "talkers-03"
   },
   "ponyAnswer": {
     "source": "2023-CSAT-jungchi-Q16-S01",
@@ -1252,7 +1252,7 @@
     "top": 166,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-02"
+    "pack": "talkers-03"
   },
   "youngGlasses": {
     "source": "2024-SEP-kyungje-Q12-S01",
@@ -1266,7 +1266,7 @@
     "top": 9,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-02"
+    "pack": "talkers-03"
   },
   "ponyTalk": {
     "source": "2024-SEP-kyungje-Q12-S01",
@@ -1308,7 +1308,7 @@
     "top": 233,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-03"
+    "pack": "talkers-04"
   },
   "suitedBoy": {
     "source": "2024-SEP-jungchi-Q01-S01",
@@ -1322,7 +1322,7 @@
     "top": 30,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-03"
+    "pack": "talkers-04"
   },
   "longProfile": {
     "source": "2024-SEP-jungchi-Q04-S01",
@@ -1336,7 +1336,7 @@
     "top": 8,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-03"
+    "pack": "talkers-04"
   },
   "youngSuit": {
     "source": "2024-SEP-jungchi-Q04-S01",
@@ -1350,7 +1350,7 @@
     "top": 100,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-03"
+    "pack": "talkers-04"
   },
   "cardigan": {
     "source": "2024-SEP-jungchi-Q04-S01",
@@ -1364,7 +1364,7 @@
     "top": 236,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-04"
+    "pack": "talkers-05"
   },
   "nerdTalk": {
     "source": "2024-SEP-jungchi-Q20-S01",
@@ -1378,7 +1378,7 @@
     "top": 8,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-04"
+    "pack": "talkers-05"
   },
   "braids": {
     "source": "2024-SEP-jungchi-Q20-S01",
@@ -1392,7 +1392,7 @@
     "top": 584,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-04"
+    "pack": "talkers-05"
   },
   "survey": {
     "source": "2024-SEP-sahoe-Q12-S01",
@@ -1406,7 +1406,7 @@
     "top": 269,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-04"
+    "pack": "talkers-05"
   },
   "glassesTie": {
     "source": "2024-CSAT-saengwun-Q13-S01",
@@ -1420,7 +1420,7 @@
     "top": 157,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-04"
+    "pack": "talkers-06"
   },
   "sidePart": {
     "source": "2024-CSAT-saengwun-Q13-S01",
@@ -1434,7 +1434,7 @@
     "top": 159,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-04"
+    "pack": "talkers-06"
   },
   "headTeacher": {
     "source": "2024-CSAT-jungchi-Q03-S01",
@@ -1448,7 +1448,7 @@
     "top": 19,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-05"
+    "pack": "talkers-06"
   },
   "coatBob": {
     "source": "2024-CSAT-sahoe-Q16-S01",
@@ -1462,7 +1462,7 @@
     "top": 210,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-05"
+    "pack": "talkers-06"
   },
   "roundNeck": {
     "source": "2024-CSAT-sahoe-Q16-S01",
@@ -1476,7 +1476,7 @@
     "top": 213,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-05"
+    "pack": "talkers-07"
   },
   "hoodie": {
     "source": "2024-CSAT-sahoe-Q16-S01",
@@ -1490,7 +1490,7 @@
     "top": 213,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-05"
+    "pack": "talkers-07"
   },
   "speakGlasses": {
     "source": "2025-JUN-jungchi-Q01-S01",
@@ -1504,7 +1504,7 @@
     "top": 6,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-05"
+    "pack": "talkers-07"
   },
   "tieLong": {
     "source": "2025-JUN-jungchi-Q01-S01",
@@ -1518,7 +1518,7 @@
     "top": 92,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-05"
+    "pack": "talkers-07"
   },
   "buttoned": {
     "source": "2025-JUN-jungchi-Q01-S01",
@@ -1532,7 +1532,7 @@
     "top": 174,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-06"
+    "pack": "talkers-07"
   },
   "longFront": {
     "source": "2025-JUN-jungchi-Q19-S01",
@@ -1546,7 +1546,7 @@
     "top": 13,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-06"
+    "pack": "talkers-08"
   },
   "womanGlasses": {
     "source": "2025-JUN-jungchi-Q19-S01",
@@ -1560,7 +1560,7 @@
     "top": 132,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-06"
+    "pack": "talkers-08"
   },
   "tieComment": {
     "source": "2025-JUN-jungchi-Q19-S01",
@@ -1574,7 +1574,7 @@
     "top": 284,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-06"
+    "pack": "talkers-08"
   },
   "collarWoman": {
     "source": "2025-JUN-sahoe-Q08-S01",
@@ -1588,7 +1588,7 @@
     "top": 13,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-06"
+    "pack": "talkers-08"
   },
   "girlTalk": {
     "source": "2025-SEP-jungchi-Q01-S01",
@@ -1602,7 +1602,7 @@
     "top": 10,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-06"
+    "pack": "talkers-08"
   },
   "classBoy": {
     "source": "2025-SEP-jungchi-Q01-S01",
@@ -1616,7 +1616,7 @@
     "top": 123,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-07"
+    "pack": "talkers-09"
   },
   "swept": {
     "source": "2025-SEP-jungchi-Q17-S01",
@@ -1630,7 +1630,7 @@
     "top": 14,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-07"
+    "pack": "talkers-09"
   },
   "conversation": {
     "source": "2025-SEP-jungchi-Q17-S01",
@@ -1644,7 +1644,7 @@
     "top": 115,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-07"
+    "pack": "talkers-09"
   },
   "girlPony": {
     "source": "2025-SEP-jungchi-Q17-S01",
@@ -1658,7 +1658,7 @@
     "top": 199,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-07"
+    "pack": "talkers-09"
   },
   "girlSide": {
     "source": "2025-SEP-jungchi-Q17-S01",
@@ -1672,7 +1672,7 @@
     "top": 285,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-07"
+    "pack": "talkers-09"
   },
   "smileSuit": {
     "source": "2025-CSAT-kyungje-Q06-S01",
@@ -1686,7 +1686,7 @@
     "top": 9,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-07"
+    "pack": "talkers-10"
   },
   "smileBoy": {
     "source": "2025-CSAT-kyungje-Q06-S01",
@@ -1700,7 +1700,7 @@
     "top": 74,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-08"
+    "pack": "talkers-10"
   },
   "smileGirl": {
     "source": "2025-CSAT-kyungje-Q06-S01",
@@ -1714,7 +1714,7 @@
     "top": 159,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-08"
+    "pack": "talkers-10"
   },
   "smilePony": {
     "source": "2025-CSAT-kyungje-Q06-S01",
@@ -1728,7 +1728,7 @@
     "top": 243,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-08"
+    "pack": "talkers-10"
   },
   "mentor": {
     "source": "2025-CSAT-jungchi-Q01-S01",
@@ -1742,7 +1742,7 @@
     "top": 7,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-08"
+    "pack": "talkers-10"
   },
   "bobReply": {
     "source": "2025-CSAT-jungchi-Q01-S01",
@@ -1756,7 +1756,7 @@
     "top": 172,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-08"
+    "pack": "talkers-10"
   },
   "business": {
     "source": "2026-JUN-jungchi-Q04-S01",
@@ -1770,7 +1770,7 @@
     "top": 10,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-08"
+    "pack": "talkers-11"
   },
   "replyBoy": {
     "source": "2026-JUN-jungchi-Q04-S01",
@@ -1784,7 +1784,7 @@
     "top": 136,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-09"
+    "pack": "talkers-11"
   },
   "spot": {
     "source": "2026-JUN-sahoe-Q06-S01",
@@ -1798,7 +1798,7 @@
     "top": 5,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-09"
+    "pack": "talkers-11"
   },
   "looseSide": {
     "source": "2026-JUN-sahoe-Q07-S01",
@@ -1812,7 +1812,7 @@
     "top": 7,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-09"
+    "pack": "talkers-11"
   },
   "collarMan": {
     "source": "2026-JUN-sahoe-Q07-S01",
@@ -1826,7 +1826,7 @@
     "top": 94,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-09"
+    "pack": "talkers-11"
   },
   "neatWoman": {
     "source": "2026-JUN-sahoe-Q11-S01",
@@ -1840,7 +1840,7 @@
     "top": 12,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-09"
+    "pack": "talkers-12"
   },
   "longView": {
     "source": "2026-SEP-hangukji-Q10-S01",
@@ -1854,7 +1854,7 @@
     "top": 42,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-09"
+    "pack": "talkers-12"
   },
   "discussionSuit": {
     "source": "2026-SEP-kyungje-Q11-S01",
@@ -1868,7 +1868,7 @@
     "top": 172,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-10"
+    "pack": "talkers-12"
   },
   "offer": {
     "source": "2026-SEP-kyungje-Q11-S01",
@@ -1885,7 +1885,7 @@
       "x": 4,
       "y": 82
     },
-    "pack": "talkers-10"
+    "pack": "talkers-13"
   },
   "staff": {
     "source": "2026-SEP-kyungje-Q11-S01",
@@ -1902,7 +1902,7 @@
       "x": 201,
       "y": 113
     },
-    "pack": "talkers-10"
+    "pack": "talkers-13"
   },
   "bobWoman": {
     "source": "2026-SEP-jungchi-Q02-S01",
@@ -1916,7 +1916,7 @@
     "top": 19,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-10"
+    "pack": "talkers-14"
   },
   "plainBoy": {
     "source": "2026-SEP-jungchi-Q02-S01",
@@ -1930,7 +1930,7 @@
     "top": 182,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-10"
+    "pack": "talkers-14"
   },
   "glassesTalk": {
     "source": "2026-CSAT-hangukji-Q16-S01",
@@ -1944,7 +1944,7 @@
     "top": 45,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-10"
+    "pack": "talkers-14"
   },
   "casualWoman": {
     "source": "2027-JUN-jungchi-Q03-S01",
@@ -1958,7 +1958,7 @@
     "top": 79,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-11"
+    "pack": "talkers-14"
   },
   "profileGlasses": {
     "source": "2027-SEP-jungchi-Q01-S01",
@@ -1972,7 +1972,7 @@
     "top": 8,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-11"
+    "pack": "talkers-14"
   },
   "highNeck": {
     "source": "2027-SEP-jungchi-Q01-S01",
@@ -1986,7 +1986,7 @@
     "top": 159,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-11"
+    "pack": "talkers-15"
   },
   "vSuit": {
     "source": "2027-SEP-jungchi-Q03-S01",
@@ -2000,7 +2000,7 @@
     "top": 113,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-11"
+    "pack": "talkers-15"
   },
   "whiteShirt": {
     "source": "2027-SEP-jungchi-Q13-S01",
@@ -2014,7 +2014,7 @@
     "top": 181,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-11"
+    "pack": "talkers-15"
   },
   "relationA": {
     "source": "2023-JUN-sahoe-Q08-F01",
@@ -2028,7 +2028,7 @@
     "top": 56,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-11"
+    "pack": "talkers-15"
   },
   "relationB": {
     "source": "2023-JUN-sahoe-Q08-F01",
@@ -2042,7 +2042,7 @@
     "top": 56,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-12"
+    "pack": "talkers-15"
   },
   "relationC": {
     "source": "2023-JUN-sahoe-Q08-F01",
@@ -2056,7 +2056,7 @@
     "top": 221,
     "facing": "right",
     "hand": null,
-    "pack": "talkers-12"
+    "pack": "talkers-15"
   },
   "relationD": {
     "source": "2023-JUN-sahoe-Q08-F01",
@@ -2070,7 +2070,7 @@
     "top": 222,
     "facing": "left",
     "hand": null,
-    "pack": "talkers-12"
+    "pack": "talkers-16"
   },
   "anchor": {
     "source": "2023-JUN-kyungje-Q11-S01",
@@ -2143,7 +2143,7 @@
     "top": 8,
     "facing": "left",
     "hand": null,
-    "pack": "studio-01"
+    "pack": "studio-02"
   },
   "explorer": {
     "source": "2024-SEP-segyeji-Q18-S01",
@@ -2157,7 +2157,7 @@
     "top": 15,
     "facing": "right",
     "hand": null,
-    "pack": "studio-01"
+    "pack": "studio-03"
   },
   "deskNews": {
     "source": "2024-SEP-kyungje-Q18-S01",
@@ -2171,7 +2171,7 @@
     "top": 9,
     "facing": "left",
     "hand": null,
-    "pack": "studio-02"
+    "pack": "studio-04"
   },
   "reporter": {
     "source": "2025-JUN-hangukji-Q11-S01",
@@ -2185,7 +2185,7 @@
     "top": 7,
     "facing": "right",
     "hand": null,
-    "pack": "studio-02"
+    "pack": "studio-04"
   },
   "scarfReport": {
     "source": "2025-JUN-hangukji-Q11-S01",
@@ -2199,7 +2199,7 @@
     "top": 154,
     "facing": "left",
     "hand": null,
-    "pack": "studio-02"
+    "pack": "studio-04"
   },
   "maskReport": {
     "source": "2025-JUN-hangukji-Q11-S01",
@@ -2213,7 +2213,7 @@
     "top": 305,
     "facing": "right",
     "hand": null,
-    "pack": "studio-02"
+    "pack": "studio-05"
   },
   "anchorNote": {
     "source": "2025-CSAT-jungchi-Q16-S01",
@@ -2227,7 +2227,7 @@
     "top": 12,
     "facing": "right",
     "hand": null,
-    "pack": "studio-02"
+    "pack": "studio-05"
   },
   "roving": {
     "source": "2026-JUN-sahoe-Q08-S01",
@@ -2241,7 +2241,7 @@
     "top": 102,
     "facing": "left",
     "hand": null,
-    "pack": "studio-02"
+    "pack": "studio-06"
   },
   "shortAnchor": {
     "source": "2026-SEP-hangukji-Q01-S01",
@@ -2255,7 +2255,7 @@
     "top": 7,
     "facing": "right",
     "hand": null,
-    "pack": "studio-03"
+    "pack": "studio-06"
   },
   "interview": {
     "source": "2026-SEP-hangukji-Q01-S01",
@@ -2269,7 +2269,7 @@
     "top": 179,
     "facing": "left",
     "hand": null,
-    "pack": "studio-03"
+    "pack": "studio-06"
   },
   "glassesNews": {
     "source": "2026-SEP-kyungje-Q01-S01",
@@ -2283,7 +2283,7 @@
     "top": 13,
     "facing": "right",
     "hand": null,
-    "pack": "studio-03"
+    "pack": "studio-07"
   },
   "morningNews": {
     "source": "2027-SEP-kyungje-Q11-S01",
@@ -2297,7 +2297,7 @@
     "top": 23,
     "facing": "right",
     "hand": null,
-    "pack": "studio-03"
+    "pack": "studio-07"
   },
   "coatReport": {
     "source": "2027-CSAT-hangukji-Q13-S01",
@@ -2311,7 +2311,7 @@
     "top": 3,
     "facing": "right",
     "hand": null,
-    "pack": "studio-03"
+    "pack": "studio-08"
   },
   "teeReport": {
     "source": "2027-CSAT-hangukji-Q13-S01",
@@ -2325,7 +2325,7 @@
     "top": 120,
     "facing": "left",
     "hand": null,
-    "pack": "studio-03"
+    "pack": "studio-08"
   },
   "script": {
     "source": "2024-CSAT-jungchi-Q14-T01",
@@ -2339,7 +2339,7 @@
     "top": 15,
     "facing": "right",
     "hand": null,
-    "pack": "studio-04"
+    "pack": "studio-08"
   },
   "handSpeech": {
     "source": "2023-SEP-saengwun-Q13-S01",
@@ -2373,7 +2373,7 @@
       "x": 5,
       "y": 131
     },
-    "pack": "speech-01"
+    "pack": "speech-02"
   },
   "standMic": {
     "source": "2024-JUN-saengwun-Q10-S01",
@@ -2387,7 +2387,7 @@
     "top": 169,
     "facing": "left",
     "hand": null,
-    "pack": "speech-01"
+    "pack": "speech-03"
   },
   "bluntSpeech": {
     "source": "2024-SEP-saengwun-Q16-S01",
@@ -2401,7 +2401,7 @@
     "top": 89,
     "facing": "left",
     "hand": null,
-    "pack": "speech-02"
+    "pack": "speech-04"
   },
   "lectern": {
     "source": "2024-SEP-yulli-Q05-S01",
@@ -2415,7 +2415,7 @@
     "top": 20,
     "facing": "left",
     "hand": null,
-    "pack": "speech-02"
+    "pack": "speech-05"
   },
   "bookTalk": {
     "source": "2024-CSAT-saengwun-Q20-S01",
@@ -2429,7 +2429,7 @@
     "top": 9,
     "facing": "left",
     "hand": null,
-    "pack": "speech-02"
+    "pack": "speech-05"
   },
   "historicRobe": {
     "source": "2024-CSAT-yulli-Q04-S01",
@@ -2443,7 +2443,7 @@
     "top": 39,
     "facing": "right",
     "hand": null,
-    "pack": "speech-02"
+    "pack": "speech-06"
   },
   "standingMic": {
     "source": "2025-JUN-saengwun-Q06-S01",
@@ -2457,7 +2457,7 @@
     "top": 9,
     "facing": "left",
     "hand": null,
-    "pack": "speech-03"
+    "pack": "speech-06"
   },
   "handRight": {
     "source": "2025-JUN-yulli-Q20-S01",
@@ -2474,7 +2474,7 @@
       "x": 224,
       "y": 179
     },
-    "pack": "speech-03"
+    "pack": "speech-07"
   },
   "lecternMic": {
     "source": "2025-JUN-sahoe-Q17-S01",
@@ -2488,7 +2488,7 @@
     "top": 98,
     "facing": "left",
     "hand": null,
-    "pack": "speech-03"
+    "pack": "speech-07"
   },
   "explainRostrum": {
     "source": "2025-SEP-saengwun-Q05-S01",
@@ -2502,7 +2502,7 @@
     "top": 87,
     "facing": "left",
     "hand": null,
-    "pack": "speech-03"
+    "pack": "speech-08"
   },
   "professor": {
     "source": "2025-SEP-segyesa-Q13-S01",
@@ -2516,7 +2516,7 @@
     "top": 39,
     "facing": "right",
     "hand": null,
-    "pack": "speech-04"
+    "pack": "speech-08"
   },
   "deskRight": {
     "source": "2025-CSAT-yulli-Q08-S01",
@@ -2533,7 +2533,7 @@
       "x": 255,
       "y": 138
     },
-    "pack": "speech-04"
+    "pack": "speech-09"
   },
   "openPalm": {
     "source": "2026-JUN-yulli-Q13-S01",
@@ -2550,7 +2550,7 @@
       "x": 5,
       "y": 89
     },
-    "pack": "speech-04"
+    "pack": "speech-10"
   },
   "theoretic": {
     "source": "2026-SEP-saengwun-Q11-S01",
@@ -2564,7 +2564,7 @@
     "top": 17,
     "facing": "left",
     "hand": null,
-    "pack": "speech-04"
+    "pack": "speech-11"
   },
   "longBeard": {
     "source": "2026-CSAT-saengwun-Q03-S01",
@@ -2581,7 +2581,7 @@
       "x": 5,
       "y": 159
     },
-    "pack": "speech-05"
+    "pack": "speech-12"
   },
   "speechNotes": {
     "source": "2026-CSAT-yulli-Q13-S01",
@@ -2595,7 +2595,7 @@
     "top": 80,
     "facing": "right",
     "hand": null,
-    "pack": "speech-05"
+    "pack": "speech-13"
   },
   "womanSpeech": {
     "source": "2027-JUN-saengwun-Q03-S01",
@@ -2609,7 +2609,7 @@
     "top": 20,
     "facing": "left",
     "hand": null,
-    "pack": "speech-05"
+    "pack": "speech-14"
   },
   "secondSpeech": {
     "source": "2027-SEP-saengwun-Q03-S01",
@@ -2623,7 +2623,7 @@
     "top": 137,
     "facing": "left",
     "hand": null,
-    "pack": "speech-06"
+    "pack": "speech-15"
   },
   "pointLeft": {
     "source": "2027-SEP-yulli-Q16-S01",
@@ -2640,7 +2640,7 @@
       "x": 4,
       "y": 114
     },
-    "pack": "speech-06"
+    "pack": "speech-15"
   },
   "flowerSpeech": {
     "source": "2027-CSAT-saengwun-Q03-S01",
@@ -2654,7 +2654,7 @@
     "top": 51,
     "facing": "left",
     "hand": null,
-    "pack": "speech-06"
+    "pack": "speech-16"
   },
   "historian": {
     "source": "2027-CSAT-yulli-Q19-S01",
@@ -2668,7 +2668,7 @@
     "top": 5,
     "facing": "right",
     "hand": null,
-    "pack": "speech-06"
+    "pack": "speech-17"
   },
   "scholar": {
     "source": "2023-JUN-yulli-Q03-S01",
@@ -2713,7 +2713,7 @@
     "top": 135,
     "facing": "left",
     "hand": null,
-    "pack": "east-01"
+    "pack": "east-02"
   },
   "flowingBeard": {
     "source": "2023-SEP-yulli-Q01-S01",
@@ -2727,7 +2727,7 @@
     "top": 143,
     "facing": "right",
     "hand": null,
-    "pack": "east-01"
+    "pack": "east-02"
   },
   "redHat": {
     "source": "2024-JUN-dongasa-Q06-S01",
@@ -2741,7 +2741,7 @@
     "top": 167,
     "facing": "left",
     "hand": null,
-    "pack": "east-01"
+    "pack": "east-02"
   },
   "blackHat": {
     "source": "2024-JUN-dongasa-Q06-S01",
@@ -2755,7 +2755,7 @@
     "top": 178,
     "facing": "right",
     "hand": null,
-    "pack": "east-02"
+    "pack": "east-03"
   },
   "headband": {
     "source": "2025-JUN-saengwun-Q11-S01",
@@ -2769,7 +2769,7 @@
     "top": 193,
     "facing": "right",
     "hand": null,
-    "pack": "east-02"
+    "pack": "east-03"
   },
   "scholarGat": {
     "source": "2025-SEP-yulli-Q19-S01",
@@ -2786,7 +2786,7 @@
       "x": 4,
       "y": 131
     },
-    "pack": "east-02"
+    "pack": "east-04"
   },
   "gatListen": {
     "source": "2025-SEP-yulli-Q19-S01",
@@ -2800,7 +2800,7 @@
     "top": 144,
     "facing": "right",
     "hand": null,
-    "pack": "east-02"
+    "pack": "east-05"
   },
   "official": {
     "source": "2025-SEP-segyesa-Q12-S01",
@@ -2814,7 +2814,7 @@
     "top": 269,
     "facing": "right",
     "hand": null,
-    "pack": "east-02"
+    "pack": "east-05"
   },
   "officialListen": {
     "source": "2025-SEP-segyesa-Q12-S01",
@@ -2828,7 +2828,7 @@
     "top": 269,
     "facing": "left",
     "hand": null,
-    "pack": "east-02"
+    "pack": "east-06"
   },
   "monkCap": {
     "source": "2026-JUN-yulli-Q06-S01",
@@ -2842,7 +2842,7 @@
     "top": 141,
     "facing": "right",
     "hand": null,
-    "pack": "east-03"
+    "pack": "east-06"
   },
   "monkCapReply": {
     "source": "2026-JUN-yulli-Q06-S01",
@@ -2856,7 +2856,7 @@
     "top": 142,
     "facing": "left",
     "hand": null,
-    "pack": "east-03"
+    "pack": "east-07"
   },
   "courtDebate": {
     "source": "2026-SEP-yulli-Q07-S01",
@@ -2873,7 +2873,7 @@
       "x": 216,
       "y": 138
     },
-    "pack": "east-03"
+    "pack": "east-08"
   },
   "courtListen": {
     "source": "2026-SEP-yulli-Q07-S01",
@@ -2887,7 +2887,7 @@
     "top": 161,
     "facing": "left",
     "hand": null,
-    "pack": "east-03"
+    "pack": "east-09"
   },
   "envoy": {
     "source": "2026-SEP-segyesa-Q02-S01",
@@ -2901,7 +2901,7 @@
     "top": 241,
     "facing": "right",
     "hand": null,
-    "pack": "east-03"
+    "pack": "east-10"
   },
   "retainer": {
     "source": "2026-SEP-segyesa-Q02-S01",
@@ -2915,7 +2915,7 @@
     "top": 271,
     "facing": "left",
     "hand": null,
-    "pack": "east-04"
+    "pack": "east-10"
   },
   "gatHands": {
     "source": "2026-CSAT-yulli-Q07-S01",
@@ -2929,7 +2929,7 @@
     "top": 183,
     "facing": "right",
     "hand": null,
-    "pack": "east-04"
+    "pack": "east-11"
   },
   "gatDebate": {
     "source": "2026-CSAT-yulli-Q07-S01",
@@ -2946,7 +2946,7 @@
       "x": 5,
       "y": 169
     },
-    "pack": "east-04"
+    "pack": "east-12"
   },
   "ancient": {
     "source": "2027-JUN-yulli-Q06-S01",
@@ -2963,7 +2963,7 @@
       "x": 5,
       "y": 159
     },
-    "pack": "east-04"
+    "pack": "east-13"
   },
   "ancientAnswer": {
     "source": "2027-JUN-yulli-Q06-S01",
@@ -2977,7 +2977,7 @@
     "top": 175,
     "facing": "right",
     "hand": null,
-    "pack": "east-05"
+    "pack": "east-13"
   },
   "scroll": {
     "source": "2027-SEP-yulli-Q11-S01",
@@ -2994,7 +2994,7 @@
       "x": 262,
       "y": 172
     },
-    "pack": "east-05"
+    "pack": "east-14"
   },
   "scrollReply": {
     "source": "2027-SEP-yulli-Q11-S01",
@@ -3008,7 +3008,7 @@
     "top": 173,
     "facing": "left",
     "hand": null,
-    "pack": "east-05"
+    "pack": "east-14"
   },
   "chinaElder": {
     "source": "2027-CSAT-saengwun-Q13-S01",
@@ -3022,7 +3022,7 @@
     "top": 169,
     "facing": "right",
     "hand": null,
-    "pack": "east-05"
+    "pack": "east-15"
   },
   "chinaYouth": {
     "source": "2027-CSAT-saengwun-Q13-S01",
@@ -3036,7 +3036,7 @@
     "top": 169,
     "facing": "left",
     "hand": null,
-    "pack": "east-06"
+    "pack": "east-16"
   },
   "robeScroll": {
     "source": "2027-CSAT-yulli-Q12-S01",
@@ -3050,7 +3050,7 @@
     "top": 157,
     "facing": "right",
     "hand": null,
-    "pack": "east-06"
+    "pack": "east-17"
   },
   "robeOpen": {
     "source": "2027-CSAT-yulli-Q12-S01",
@@ -3067,7 +3067,7 @@
       "x": 5,
       "y": 153
     },
-    "pack": "east-06"
+    "pack": "east-17"
   },
   "mantle": {
     "source": "2023-JUN-yulli-Q11-S01",
@@ -3101,7 +3101,7 @@
       "x": 4,
       "y": 117
     },
-    "pack": "west-01"
+    "pack": "west-02"
   },
   "leader": {
     "source": "2023-SEP-segyesa-Q05-S01",
@@ -3115,7 +3115,7 @@
     "top": 187,
     "facing": "right",
     "hand": null,
-    "pack": "west-01"
+    "pack": "west-02"
   },
   "statesman": {
     "source": "2023-SEP-segyesa-Q05-S01",
@@ -3129,7 +3129,7 @@
     "top": 191,
     "facing": "left",
     "hand": null,
-    "pack": "west-01"
+    "pack": "west-03"
   },
   "uniform": {
     "source": "2023-SEP-segyesa-Q05-S01",
@@ -3143,7 +3143,7 @@
     "top": 201,
     "facing": "right",
     "hand": null,
-    "pack": "west-02"
+    "pack": "west-03"
   },
   "frill": {
     "source": "2023-SEP-segyesa-Q14-S01",
@@ -3157,7 +3157,7 @@
     "top": 264,
     "facing": "right",
     "hand": null,
-    "pack": "west-02"
+    "pack": "west-04"
   },
   "beret": {
     "source": "2023-SEP-segyesa-Q14-S01",
@@ -3171,7 +3171,7 @@
     "top": 272,
     "facing": "left",
     "hand": null,
-    "pack": "west-03"
+    "pack": "west-05"
   },
   "theoryGlasses": {
     "source": "2023-CSAT-yulli-Q08-S01",
@@ -3185,7 +3185,7 @@
     "top": 202,
     "facing": "right",
     "hand": null,
-    "pack": "west-03"
+    "pack": "west-06"
   },
   "theoryWave": {
     "source": "2023-CSAT-yulli-Q08-S01",
@@ -3199,7 +3199,7 @@
     "top": 205,
     "facing": "left",
     "hand": null,
-    "pack": "west-03"
+    "pack": "west-07"
   },
   "thesis": {
     "source": "2024-JUN-yulli-Q04-S01",
@@ -3213,7 +3213,7 @@
     "top": 173,
     "facing": "right",
     "hand": null,
-    "pack": "west-03"
+    "pack": "west-07"
   },
   "thesisReply": {
     "source": "2024-JUN-yulli-Q04-S01",
@@ -3227,7 +3227,7 @@
     "top": 174,
     "facing": "left",
     "hand": null,
-    "pack": "west-03"
+    "pack": "west-08"
   },
   "classicCoat": {
     "source": "2024-SEP-saengwun-Q06-S01",
@@ -3241,7 +3241,7 @@
     "top": 159,
     "facing": "right",
     "hand": null,
-    "pack": "west-03"
+    "pack": "west-08"
   },
   "classicTie": {
     "source": "2024-SEP-saengwun-Q06-S01",
@@ -3255,7 +3255,7 @@
     "top": 172,
     "facing": "left",
     "hand": null,
-    "pack": "west-04"
+    "pack": "west-09"
   },
   "westernEcon": {
     "source": "2024-CSAT-yulli-Q08-S01",
@@ -3269,7 +3269,7 @@
     "top": 144,
     "facing": "left",
     "hand": null,
-    "pack": "west-04"
+    "pack": "west-09"
   },
   "wigRight": {
     "source": "2024-CSAT-yulli-Q08-S01",
@@ -3283,7 +3283,7 @@
     "top": 149,
     "facing": "right",
     "hand": null,
-    "pack": "west-04"
+    "pack": "west-10"
   },
   "tunic": {
     "source": "2025-JUN-saengwun-Q11-S01",
@@ -3297,7 +3297,7 @@
     "top": 194,
     "facing": "left",
     "hand": null,
-    "pack": "west-04"
+    "pack": "west-10"
   },
   "wrapped": {
     "source": "2025-CSAT-saengwun-Q03-S01",
@@ -3314,7 +3314,7 @@
       "x": 5,
       "y": 146
     },
-    "pack": "west-04"
+    "pack": "west-11"
   },
   "raised": {
     "source": "2026-JUN-saengwun-Q05-S01",
@@ -3331,7 +3331,7 @@
       "x": 14,
       "y": 61
     },
-    "pack": "west-05"
+    "pack": "west-12"
   },
   "economist": {
     "source": "2026-SEP-saengwun-Q04-S01",
@@ -3345,7 +3345,7 @@
     "top": 148,
     "facing": "left",
     "hand": null,
-    "pack": "west-05"
+    "pack": "west-13"
   },
   "modernGlasses": {
     "source": "2026-SEP-saengwun-Q04-S01",
@@ -3359,7 +3359,7 @@
     "top": 150,
     "facing": "right",
     "hand": null,
-    "pack": "west-05"
+    "pack": "west-14"
   },
   "parted": {
     "source": "2026-CSAT-saengwun-Q13-S01",
@@ -3373,7 +3373,7 @@
     "top": 179,
     "facing": "left",
     "hand": null,
-    "pack": "west-05"
+    "pack": "west-15"
   },
   "curled": {
     "source": "2026-CSAT-saengwun-Q13-S01",
@@ -3387,7 +3387,7 @@
     "top": 180,
     "facing": "right",
     "hand": null,
-    "pack": "west-05"
+    "pack": "west-16"
   },
   "relaxed": {
     "source": "2027-SEP-saengwun-Q19-S01",
@@ -3401,7 +3401,7 @@
     "top": 174,
     "facing": "right",
     "hand": null,
-    "pack": "west-06"
+    "pack": "west-17"
   },
   "smiling": {
     "source": "2027-SEP-saengwun-Q19-S01",
@@ -3415,7 +3415,7 @@
     "top": 177,
     "facing": "left",
     "hand": null,
-    "pack": "west-06"
+    "pack": "west-17"
   },
   "athlete": {
     "source": "2023-CSAT-sahoe-Q16-F01",
@@ -3471,6 +3471,6 @@
     "top": 15,
     "facing": "right",
     "hand": null,
-    "pack": "life-01"
+    "pack": "life-02"
   }
 }

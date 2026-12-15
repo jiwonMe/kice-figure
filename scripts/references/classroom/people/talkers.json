@@ -1,5 +1,6 @@
 {
   "faculty": {
+    "crisp": true,
     "id": "2023-JUN-jungchi-Q01-S01",
     "box": [9, 34, 82, 114],
     "facing": "right",
@@ -8,6 +9,7 @@
     "subject": "정치와법"
   },
   "listener": {
+    "crisp": true,
     "id": "2023-JUN-jungchi-Q01-S01",
     "box": [664, 150, 745, 232],
     "facing": "left",
@@ -16,6 +18,7 @@
     "subject": "정치와법"
   },
   "ponyTeacher": {
+    "crisp": true,
     "id": "2023-SEP-sahoe-Q14-S01",
     "box": [11, 13, 91, 92],
     "facing": "right",
@@ -24,6 +27,7 @@
     "subject": "사회·문화"
   },
   "suitYoung": {
+    "crisp": true,
     "id": "2023-SEP-sahoe-Q14-S01",
     "box": [673, 63, 759, 136],
     "facing": "left",
@@ -32,6 +36,7 @@
     "subject": "사회·문화"
   },
   "wavyTeacher": {
+    "crisp": true,
     "id": "2023-SEP-sahoe-Q14-S01",
     "box": [11, 142, 98, 220],
     "facing": "right",
@@ -40,6 +45,7 @@
     "subject": "사회·문화"
   },
   "glassSuit": {
+    "crisp": true,
     "id": "2023-SEP-sahoe-Q14-S01",
     "box": [675, 234, 761, 314],
     "facing": "right",
@@ -48,6 +54,7 @@
     "subject": "사회·문화"
   },
   "shoulder": {
+    "crisp": true,
     "id": "2023-CSAT-jungchi-Q01-S01",
     "box": [6, 23, 88, 111],
     "facing": "right",
@@ -56,6 +63,7 @@
     "subject": "정치와법"
   },
   "boyReply": {
+    "crisp": true,
     "id": "2023-CSAT-jungchi-Q01-S01",
     "box": [669, 108, 758, 199],
     "facing": "left",
@@ -64,6 +72,7 @@
     "subject": "정치와법"
   },
   "longReply": {
+    "crisp": true,
     "id": "2023-CSAT-jungchi-Q01-S01",
     "box": [673, 201, 759, 291],
     "facing": "left",
@@ -72,6 +81,7 @@
     "subject": "정치와법"
   },
   "vneck": {
+    "crisp": true,
     "id": "2023-CSAT-jungchi-Q16-S01",
     "box": [535, 164, 630, 259],
     "facing": "left",
@@ -80,6 +90,7 @@
     "subject": "정치와법"
   },
   "ponyAnswer": {
+    "crisp": true,
     "id": "2023-CSAT-jungchi-Q16-S01",
     "box": [140, 166, 223, 259],
     "facing": "right",
@@ -120,6 +131,7 @@
     "subject": "경제"
   },
   "suitedBoy": {
+    "crisp": true,
     "id": "2024-SEP-jungchi-Q01-S01",
     "box": [4, 30, 111, 163],
     "facing": "right",
@@ -128,6 +140,7 @@
     "subject": "정치와법"
   },
   "longProfile": {
+    "crisp": true,
     "id": "2024-SEP-jungchi-Q04-S01",
     "box": [10, 8, 80, 90],
     "facing": "right",
@@ -136,6 +149,7 @@
     "subject": "정치와법"
   },
   "youngSuit": {
+    "crisp": true,
     "id": "2024-SEP-jungchi-Q04-S01",
     "box": [676, 100, 767, 189],
     "facing": "left",
@@ -144,6 +158,7 @@
     "subject": "정치와법"
   },
   "cardigan": {
+    "crisp": true,
     "id": "2024-SEP-jungchi-Q04-S01",
     "box": [677, 236, 769, 320],
     "facing": "left",
@@ -152,6 +167,7 @@
     "subject": "정치와법"
   },
   "nerdTalk": {
+    "crisp": true,
     "id": "2024-SEP-jungchi-Q20-S01",
     "box": [6, 8, 89, 91],
     "facing": "right",
@@ -160,6 +176,7 @@
     "subject": "정치와법"
   },
   "braids": {
+    "crisp": true,
     "id": "2024-SEP-jungchi-Q20-S01",
     "box": [649, 584, 724, 662],
     "facing": "left",
@@ -192,6 +209,7 @@
     "subject": "생활과윤리"
   },
   "headTeacher": {
+    "crisp": true,
     "id": "2024-CSAT-jungchi-Q03-S01",
     "box": [4, 19, 135, 164],
     "facing": "right",
@@ -224,6 +242,7 @@
     "subject": "사회·문화"
   },
   "speakGlasses": {
+    "crisp": true,
     "id": "2025-JUN-jungchi-Q01-S01",
     "box": [645, 6, 723, 86],
     "facing": "right",
@@ -256,6 +275,7 @@
     "subject": "정치와법"
   },
   "womanGlasses": {
+    "crisp": true,
     "id": "2025-JUN-jungchi-Q19-S01",
     "box": [682, 132, 761, 230],
     "facing": "left",
@@ -264,6 +284,7 @@
     "subject": "정치와법"
   },
   "tieComment": {
+    "crisp": true,
     "id": "2025-JUN-jungchi-Q19-S01",
     "box": [670, 284, 764, 381],
     "facing": "right",
@@ -280,6 +301,7 @@
     "subject": "사회·문화"
   },
   "girlTalk": {
+    "crisp": true,
     "id": "2025-SEP-jungchi-Q01-S01",
     "box": [17, 10, 84, 85],
     "facing": "right",
@@ -288,6 +310,7 @@
     "subject": "정치와법"
   },
   "classBoy": {
+    "crisp": true,
     "id": "2025-SEP-jungchi-Q01-S01",
     "box": [697, 123, 768, 193],
     "facing": "left",
@@ -296,6 +319,7 @@
     "subject": "정치와법"
   },
   "swept": {
+    "crisp": true,
     "id": "2025-SEP-jungchi-Q17-S01",
     "box": [16, 14, 104, 95],
     "facing": "right",
@@ -304,6 +328,7 @@
     "subject": "정치와법"
   },
   "conversation": {
+    "crisp": true,
     "id": "2025-SEP-jungchi-Q17-S01",
     "box": [682, 115, 766, 195],
     "facing": "left",
@@ -312,6 +337,7 @@
     "subject": "정치와법"
   },
   "girlPony": {
+    "crisp": true,
     "id": "2025-SEP-jungchi-Q17-S01",
     "box": [18, 199, 94, 281],
     "facing": "right",
@@ -320,6 +346,7 @@
     "subject": "정치와법"
   },
   "girlSide": {
+    "crisp": true,
     "id": "2025-SEP-jungchi-Q17-S01",
     "box": [681, 285, 760, 364],
     "facing": "left",
@@ -328,6 +355,7 @@
     "subject": "정치와법"
   },
   "smileSuit": {
+    "crisp": true,
     "id": "2025-CSAT-kyungje-Q06-S01",
     "box": [5, 9, 78, 80],
     "facing": "right",
@@ -336,6 +364,7 @@
     "subject": "경제"
   },
   "smileBoy": {
+    "crisp": true,
     "id": "2025-CSAT-kyungje-Q06-S01",
     "box": [624, 74, 693, 143],
     "facing": "left",
@@ -344,6 +373,7 @@
     "subject": "경제"
   },
   "smileGirl": {
+    "crisp": true,
     "id": "2025-CSAT-kyungje-Q06-S01",
     "box": [626, 159, 691, 227],
     "facing": "left",
@@ -352,6 +382,7 @@
     "subject": "경제"
   },
   "smilePony": {
+    "crisp": true,
     "id": "2025-CSAT-kyungje-Q06-S01",
     "box": [627, 243, 690, 310],
     "facing": "left",
@@ -360,6 +391,7 @@
     "subject": "경제"
   },
   "mentor": {
+    "crisp": true,
     "id": "2025-CSAT-jungchi-Q01-S01",
     "box": [4, 7, 77, 78],
     "facing": "right",
@@ -368,6 +400,7 @@
     "subject": "정치와법"
   },
   "bobReply": {
+    "crisp": true,
     "id": "2025-CSAT-jungchi-Q01-S01",
     "box": [690, 172, 756, 239],
     "facing": "left",
@@ -392,6 +425,7 @@
     "subject": "정치와법"
   },
   "spot": {
+    "crisp": true,
     "id": "2026-JUN-sahoe-Q06-S01",
     "box": [3, 5, 113, 116],
     "facing": "right",
@@ -400,6 +434,7 @@
     "subject": "사회·문화"
   },
   "looseSide": {
+    "crisp": true,
     "id": "2026-JUN-sahoe-Q07-S01",
     "box": [10, 7, 94, 103],
     "facing": "right",
@@ -408,6 +443,7 @@
     "subject": "사회·문화"
   },
   "collarMan": {
+    "crisp": true,
     "id": "2026-JUN-sahoe-Q07-S01",
     "box": [625, 94, 705, 191],
     "facing": "left",
@@ -426,12 +462,14 @@
   "longView": {
     "id": "2026-SEP-hangukji-Q10-S01",
     "box": [29, 42, 110, 127],
+    "tones": [150, 173, 188, 207, 239],
     "facing": "right",
     "title": "긴 머리의 정면 모습",
     "keywords": "대화 여성 앞모습",
     "subject": "한국지리"
   },
   "discussionSuit": {
+    "crisp": true,
     "id": "2026-SEP-kyungje-Q11-S01",
     "box": [327, 172, 465, 325],
     "facing": "right",
@@ -440,6 +478,7 @@
     "subject": "경제"
   },
   "offer": {
+    "crisp": true,
     "id": "2026-SEP-kyungje-Q11-S01",
     "box": [468, 180, 637, 324],
     "facing": "left",
@@ -449,6 +488,7 @@
     "subject": "경제"
   },
   "staff": {
+    "crisp": true,
     "id": "2026-SEP-kyungje-Q11-S01",
     "box": [105, 181, 311, 325],
     "facing": "right",
@@ -458,6 +498,7 @@
     "subject": "경제"
   },
   "bobWoman": {
+    "crisp": true,
     "id": "2026-SEP-jungchi-Q02-S01",
     "box": [4, 19, 92, 114],
     "facing": "right",
@@ -466,6 +507,7 @@
     "subject": "정치와법"
   },
   "plainBoy": {
+    "crisp": true,
     "id": "2026-SEP-jungchi-Q02-S01",
     "box": [661, 182, 760, 272],
     "facing": "left",
@@ -474,6 +516,7 @@
     "subject": "정치와법"
   },
   "glassesTalk": {
+    "crisp": true,
     "id": "2026-CSAT-hangukji-Q16-S01",
     "box": [14, 45, 91, 128],
     "facing": "right",
@@ -506,6 +549,7 @@
     "subject": "정치와법"
   },
   "vSuit": {
+    "crisp": true,
     "id": "2027-SEP-jungchi-Q03-S01",
     "box": [8, 113, 107, 237],
     "facing": "right",
@@ -530,6 +574,7 @@
     "subject": "사회·문화"
   },
   "relationB": {
+    "crisp": true,
     "id": "2023-JUN-sahoe-Q08-F01",
     "box": [443, 56, 513, 154],
     "facing": "left",
@@ -549,6 +594,7 @@
     "subject": "사회·문화"
   },
   "relationC": {
+    "crisp": true,
     "id": "2023-JUN-sahoe-Q08-F01",
     "box": [237, 221, 309, 321],
     "facing": "right",
@@ -557,6 +603,7 @@
     "subject": "사회·문화"
   },
   "relationD": {
+    "crisp": true,
     "id": "2023-JUN-sahoe-Q08-F01",
     "box": [443, 222, 513, 319],
     "facing": "left",

@@ -1,5 +1,6 @@
 {
   "mantle": {
+    "crisp": true,
     "id": "2023-JUN-yulli-Q11-S01",
     "box": [417, 8, 642, 330],
     "facing": "left",
@@ -58,6 +59,7 @@
     "subject": "세계사"
   },
   "theoryGlasses": {
+    "crisp": true,
     "id": "2023-CSAT-yulli-Q08-S01",
     "box": [465, 202, 638, 365],
     "facing": "right",
@@ -66,6 +68,7 @@
     "subject": "윤리와사상"
   },
   "theoryWave": {
+    "crisp": true,
     "id": "2023-CSAT-yulli-Q08-S01",
     "box": [135, 205, 301, 364],
     "facing": "left",
@@ -90,6 +93,7 @@
     "subject": "윤리와사상"
   },
   "classicCoat": {
+    "crisp": true,
     "id": "2024-SEP-saengwun-Q06-S01",
     "box": [117, 159, 312, 358],
     "facing": "right",
@@ -106,6 +110,7 @@
     "subject": "생활과윤리"
   },
   "westernEcon": {
+    "crisp": true,
     "id": "2024-CSAT-yulli-Q08-S01",
     "box": [459, 144, 588, 280],
     "facing": "left",
@@ -139,6 +144,7 @@
     "subject": "생활과윤리"
   },
   "raised": {
+    "crisp": true,
     "id": "2026-JUN-saengwun-Q05-S01",
     "box": [518, 47, 771, 328],
     "facing": "left",
@@ -160,6 +166,7 @@
     "subject": "생활과윤리"
   },
   "economist": {
+    "crisp": true,
     "id": "2026-SEP-saengwun-Q04-S01",
     "box": [457, 148, 664, 359],
     "facing": "left",
@@ -168,6 +175,7 @@
     "subject": "생활과윤리"
   },
   "modernGlasses": {
+    "crisp": true,
     "id": "2026-SEP-saengwun-Q04-S01",
     "box": [111, 150, 313, 359],
     "facing": "right",
@@ -176,6 +184,7 @@
     "subject": "생활과윤리"
   },
   "parted": {
+    "crisp": true,
     "id": "2026-CSAT-saengwun-Q13-S01",
     "box": [501, 179, 685, 331],
     "facing": "left",
@@ -184,6 +193,7 @@
     "subject": "생활과윤리"
   },
   "curled": {
+    "crisp": true,
     "id": "2026-CSAT-saengwun-Q13-S01",
     "box": [78, 180, 226, 331],
     "facing": "right",
@@ -192,6 +202,7 @@
     "subject": "생활과윤리"
   },
   "relaxed": {
+    "crisp": true,
     "id": "2027-SEP-saengwun-Q19-S01",
     "box": [525, 174, 672, 325],
     "facing": "right",
@@ -200,6 +211,7 @@
     "subject": "생활과윤리"
   },
   "smiling": {
+    "crisp": true,
     "id": "2027-SEP-saengwun-Q19-S01",
     "box": [84, 177, 228, 325],
     "facing": "left",

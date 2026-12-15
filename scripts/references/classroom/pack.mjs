@@ -15,7 +15,8 @@ export function writeLibrary(records, dest = "src/diagrams/presenter/") {
     if (!/^[a-z][a-zA-Z0-9]+$/.test(key) || manifest[key]) throw Error("Invalid or duplicate portrait " + key);
     if (!paths.some((x) => x.part === "ink" && x.d)) throw Error("Missing strokes " + key);
     let batch = current.get(p.group);
-    if (!batch || batch.count === 6 || batch.bytes > 490000) {
+    const weight = paths.reduce((n, e) => n + e.d.length, 0);
+    if (!batch || batch.count === 6 || batch.bytes + weight > 720000) {
       const index = (batch?.index ?? 0) + 1;
       const pack = p.group + "-" + String(index).padStart(2, "0");
       batch = {index, pack, count: 0, bytes: 0, art: {}};
@@ -23,7 +24,7 @@ export function writeLibrary(records, dest = "src/diagrams/presenter/") {
       batches.set(pack, batch.art);
     }
     batch.count++;
-    batch.bytes += paths.reduce((n, e) => n + e.d.length, 0);
+    batch.bytes += weight;
     manifest[key] = {...p, pack: batch.pack};
     batch.art[key] = paths;
   }
