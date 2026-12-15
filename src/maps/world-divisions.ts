@@ -1,13 +1,12 @@
 import {boundaryMarks, worldInk} from "./boundaries/lines.js";
 import {merge} from "topojson-client";
-import {divisionSource} from "./division-geometry.js";
+import {divisionSource, divisionsLoaded} from "./division-geometry.js";
 import {DivisionBorders, divisionPaint} from "./boundaries/divisions.js";
 import {geoPath} from "d3-geo";
 import type {MultiPolygon} from "topojson-specification";
 import type {Mark} from "vega";
 import {mapPath} from "./map-path.js";
 import {mapProjection} from "./world-projection.js";
-import {divisionData} from "./division-store.js";
 import {divisionKey, divisionRows, divisionKeys, worldDivisions} from "./division-index.js";
 import {regionLabel, regionFill, validateRegions} from "./map-regions.js";
 import {MapPatterns} from "./map-patterns.js";
@@ -67,7 +66,7 @@ export function divisionView(m: WorldMapMark, key: string) {
   return value;
 }
 export function divisionPaths(m: WorldMapMark, key: string, ids?: string[]) {
-  if (!divisionKeys(divisionKey(m.divisions!)).every(divisionData)) return [];
+  if (!divisionsLoaded(m)) return [];
   const {units} = divisionView(m, key);
   return ids ? units.filter((r) => ids.includes(r.id)) : units;
 }

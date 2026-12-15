@@ -1,8 +1,13 @@
 import {feature, mesh} from "topojson-client";
 import type {GeometryCollection, Topology} from "topojson-specification";
 import {divisionData} from "./division-store.js";
-import {divisionRows} from "./division-index.js";
+import type {WorldMapMark} from "./world-types.js";
+import {divisionKey, divisionKeys, divisionRows} from "./division-index.js";
 import {decodeLine} from "./atlas-code.js";
+
+export function divisionsLoaded(m: WorldMapMark) {
+  return !!m.divisions && divisionKeys(divisionKey(m.divisions)).every(divisionData);
+}
 
 function unpack(country: string) {
   const data = divisionData(country);

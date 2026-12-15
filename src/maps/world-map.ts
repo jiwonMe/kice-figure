@@ -1,4 +1,4 @@
-import {divisionsLoaded} from "./boundaries/divisions.js";
+import {divisionsLoaded} from "./division-geometry.js";
 export {divisionPairs} from "./boundaries/divisions.js";
 import {boundaryMarks, boundaryFrame, worldInk} from "./boundaries/lines.js";
 import {adjacentPairs, baseMesh, externalEdge, inScope, overrideIndex, projectBorders} from "./boundaries/network.js";
@@ -104,9 +104,9 @@ export function borderPaths(m: WorldMapMark) {
   if (coordinateGrid(m) || (m.divisions?.isolate && m.divisions.country !== "world")) return [];
   return projectBorders(m, joinedAtlas(topology, m.joins), viewKey(m), visibleCountries(m));
 }
-export function divisionBorderPaths(m:WorldMapMark){
-  if(coordinateGrid(m)||!divisionsLoaded(m))return [];
-  return divisionView(m,viewKey(m)).borders.projected();
+export function divisionBorderPaths(m: WorldMapMark) {
+  if (coordinateGrid(m) || !divisionsLoaded(m)) return [];
+  return divisionView(m, viewKey(m)).borders.projected();
 }
 function viewKey(m: WorldMapMark) {
   return JSON.stringify([

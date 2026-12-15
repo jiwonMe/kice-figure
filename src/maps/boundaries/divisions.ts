@@ -1,7 +1,6 @@
 import {mesh} from "topojson-client";
 import type {Mark} from "vega";
-import {divisionData} from "../division-store.js";
-import {divisionSource} from "../division-geometry.js";
+import {divisionSource, divisionsLoaded} from "../division-geometry.js";
 import {divisionKey, divisionKeys, subdivisionCode, divisionParent, displayedDivisions} from "../division-index.js";
 import {regionFill, type MapRegion} from "../map-regions.js";
 import {resolveCategory} from "../categories/model.js";
@@ -11,9 +10,6 @@ import {boundaryMarks, worldInk, type BoundaryInk} from "./lines.js";
 import {pairId, pairLine, sharedNetwork, type SharedEdge, type ProjectedEdge} from "./network.js";
 
 const links = (key: string) => sharedNetwork(divisionSource(key).units, subdivisionCode);
-export function divisionsLoaded(m: WorldMapMark) {
-  return !!m.divisions && divisionKeys(divisionKey(m.divisions)).every(divisionData);
-}
 /** Never join across national borders. Those arcs belong to the country layer. */
 export function divisionPairs(m: WorldMapMark): SharedEdge[] {
   if (!m.divisions || !divisionsLoaded(m)) return [];
