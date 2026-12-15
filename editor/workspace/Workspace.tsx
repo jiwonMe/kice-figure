@@ -91,7 +91,7 @@ export function Rail({
             aria-valuemax={max}
             aria-valuenow={width}
             aria-label={(side === 'left' ? '레이어' : '속성') + ' 패널 너비'}
-            title="드래그로 너비 변경 · 더블클릭으로 초기화"
+            data-ui-hint="드래그로 너비 변경 · 더블클릭으로 초기화"
             onPointerDown={(e) => {
               if (e.button !== 0) return
               e.preventDefault()
@@ -158,7 +158,7 @@ export function FileBar({
     <>
       <div className="panel-bar file-bar">
         <DropdownMenu>
-          <DropdownMenuTrigger className="brand" aria-label="Figure Studio 메뉴" title="Figure Studio">
+          <DropdownMenuTrigger className="brand" aria-label="Figure Studio 메뉴" data-ui-hint="Figure Studio">
             <svg viewBox="0 0 28 28" fill="none">
               <path fill="currentColor" d="M3 6a3 3 0 0 1 3-3h19l-4.2 6H9v12l-6 5zM11 11h9l-4 6h-5z" />
             </svg>
@@ -218,16 +218,16 @@ export function FileBar({
         {open && (
           <>
             <div className="spacer" />
-            <button title="실행 취소" aria-label="실행 취소" disabled={!undo} onClick={undo}>
+            <button data-ui-hint="실행 취소" aria-description={mod + 'Z'} aria-label="실행 취소" disabled={!undo} onClick={undo}>
               <Undo2 />
             </button>
-            <button title="다시 실행" aria-label="다시 실행" disabled={!redo} onClick={redo}>
+            <button data-ui-hint="다시 실행" aria-description={mod + 'Shift+Z'} aria-label="다시 실행" disabled={!redo} onClick={redo}>
               <Redo2 />
             </button>
             <i />
           </>
         )}
-        <button title="레이어 패널" aria-label="레이어 패널" aria-expanded={open} onClick={toggle}>
+        <button data-ui-hint="레이어 패널" aria-label="레이어 패널" aria-expanded={open} onClick={toggle}>
           <PanelLeft />
         </button>
       </div>
@@ -292,7 +292,7 @@ export function OutputBar({ preview, view, open, toggle, saveJson, saveSvg, enab
       <div ref={zoom} className="zoom-location" />
       <div className="spacer" />
       <button
-        title={preview ? '미리보기 닫기' : '미리보기'}
+        data-ui-hint={preview ? '미리보기 닫기' : '미리보기'}
         aria-label={preview ? '미리보기 닫기' : '미리보기'}
         aria-pressed={preview}
         className="preview"
@@ -317,7 +317,7 @@ export function OutputBar({ preview, view, open, toggle, saveJson, saveSvg, enab
         </DropdownMenuContent>
       </DropdownMenu>
       {!preview && (
-        <button title="속성 패널" aria-label="속성 패널" aria-expanded={open} onClick={toggle}>
+        <button data-ui-hint="속성 패널" aria-label="속성 패널" aria-expanded={open} onClick={toggle}>
           <PanelRight />
         </button>
       )}

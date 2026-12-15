@@ -137,7 +137,8 @@ export function useChoiceList(
         aria-selected={selected}
         aria-disabled={item.disabled || undefined}
         data-active={active === item || undefined}
-        title={item.title || item.label}
+        data-ui-hint={item.title || item.label}
+        data-hint-overflow={item.title && item.title !== item.label ? undefined : ''}
         onPointerMove={(e) => {
           if (!item.disabled && e.pointerType === 'mouse' && active !== item) {
             keyboard.current = false

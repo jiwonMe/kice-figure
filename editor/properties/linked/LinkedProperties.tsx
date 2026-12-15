@@ -44,7 +44,8 @@ export function LinkedProperties({ mark, id, update }: Props) {
         {error && <p role="alert">{error}</p>}
         <button
           className="linked-detach"
-          title="그림과 그룹을 유지하고 공통 속성만 제거합니다. 실행 취소로 다시 연결할 수 있습니다."
+          data-ui-hint="속성 연결 해제"
+          aria-description="그룹은 그대로 두고 공통 속성만 제거합니다. 실행 취소로 다시 연결할 수 있습니다."
           onClick={() => update([[path, detach(mark)]])}
         >
           <Unlink2 />

@@ -478,6 +478,35 @@ export default {
     await key("Control+z");
     assert.deepEqual((await json()).marks[1], old);
   },
+  async controlHints({page, insert, wait, shot}) {
+    const hint = page.locator('[data-control-hint][role="tooltip"]');
+    const hover = async (el, label) => {
+      assert.equal(await el.getAttribute("title"), null);
+      await el.hover();
+      await hint.waitFor({state: "visible", timeout: 1900});
+      assert((await hint.innerText()).includes(label));
+      const a = await el.boundingBox();
+      const b = await hint.boundingBox();
+      const {width, height} = page.viewportSize();
+      assert(b.x >= 5 && b.y >= 5 && b.x + b.width <= width - 5 && b.y + b.height <= height - 5);
+      assert(b.y > a.y + a.height || b.y + b.height < a.y);
+      await wait(140);
+    };
+    await hover(page.getByRole("button", {name: "새 탭", exact: true}), "새 탭");
+    assert((await hint.locator("kbd").innerText()).includes("T"));
+    await page.keyboard.press("Escape");
+    await hint.waitFor({state: "hidden"});
+    await insert("두 진자의 최대각 비교");
+    const spin = page.getByRole("spinbutton", {name: "(가) 최대각(°)", exact: true});
+    await hover(spin, "계산식");
+    assert.equal(await hint.locator("kbd").count(), 2);
+    await shot("sidebar-number-help");
+    await spin.click();
+    await hint.waitFor({state: "hidden"});
+    await hover(page.getByRole("button", {name: "속성 연결 해제"}), "그룹은 그대로");
+    await page.mouse.move(1, 86);
+    await hint.waitFor({state: "hidden"});
+  },
   async sharedGrips({page, insert, wait, shot, drag, get, h, fresh}) {
     const grip = (label) =>
       page

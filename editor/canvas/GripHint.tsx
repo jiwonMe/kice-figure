@@ -2,13 +2,21 @@ import { type PointerEvent as Pointer, useState, useLayoutEffect, useRef } from 
 import { createPortal } from 'react-dom'
 import './grip-hint.css'
 
-type Context = { x: number; y: number; name: string; details?: string; value?: string; avoid?: Element | null }
+type Context = {
+  x: number
+  y: number
+  name: string
+  details?: string
+  value?: string
+  avoid?: Element | null
+  anchor?: HTMLElement
+}
 const targets = '[data-mid], [data-resize-selection], [data-page-edge], [data-gap], .size-button, .mc-point-value'
 const normalize = (s: string) => s.replace(/\s+/g, ' ').trim()
 
 // Keep shortcuts distinct from the operation. aria-description always retains
 // the full instruction, including when there isn't room for a long tooltip.
-export function GripHint({ x, y, name, details, value, avoid }: Context) {
+export function GripHint({ x, y, name, details, value, avoid, anchor }: Context) {
   const tip = useRef<HTMLDivElement>(null)
   const title = normalize(name)
   const lines = normalize(details ?? '')
@@ -20,7 +28,9 @@ export function GripHint({ x, y, name, details, value, avoid }: Context) {
     // Client coordinates also work in deeply zoomed boards, in the math
     // dialog, and at the rim of a small selection outside the artboard.
     const left = Math.min(window.innerWidth - rect.width - 8, x - rect.width / 2)
-    const top = y - rect.height - 17
+    const gap = anchor ? 7 : 17
+    const top = y - rect.height - gap
+    const below = anchor ? anchor.getBoundingClientRect().bottom + gap : y + 25
     const obstacle = avoid?.getBoundingClientRect()
     const conflict =
       obstacle &&
@@ -30,13 +40,11 @@ export function GripHint({ x, y, name, details, value, avoid }: Context) {
       top + rect.height > obstacle.top
     el.style.left = Math.max(8, Math.round(left)) + 'px'
     el.style.top =
-      Math.max(
-        8,
-        Math.round(top > 8 && !conflict ? top : Math.min(window.innerHeight - rect.height - 8, y + 25)),
-      ) + 'px'
-  }, [x, y, title, details, value, avoid])
+      Math.max(8, Math.round(top > 8 && !conflict ? top : Math.min(window.innerHeight - rect.height - 8, below))) +
+      'px'
+  }, [x, y, title, details, value, avoid, anchor])
   return createPortal(
-    <div ref={tip} className="grip-hint" role="tooltip">
+    <div ref={tip} className="grip-hint" data-control-hint={anchor ? '' : undefined} role="tooltip">
       <div className="grip-name">
         <span>{title}</span>
         {!!value && !title.includes(value) && <strong>{value}</strong>}
@@ -44,9 +52,9 @@ export function GripHint({ x, y, name, details, value, avoid }: Context) {
       {lines.length > 0 && (
         <div className="grip-help">
           {lines.map((s, i) => {
-            const keys = s.match(
-              /^(?:Shift|Alt|Ctrl\/⌘|Ctrl|⌘|Tab|Esc|Enter)(?:\+(?:Shift|Alt|Ctrl\/⌘|Ctrl|⌘))*\s*/,
-            )
+            const keys =
+              s.match(/^(?:(?:⌘|⌥|⇧|(?:Ctrl|Alt|Shift)[+ ])*[A-Z0-9]|[↓↑↵/])$/) ??
+              s.match(/^(?:Shift|Alt|Ctrl\/⌘|Ctrl|⌘|Tab|Esc|Enter|Home|End)(?:\+(?:Shift|Alt|Ctrl\/⌘|Ctrl|⌘))*\s*/)
             return (
               <span key={i}>
                 {keys ? (

@@ -68,7 +68,8 @@ export function NumberInput({
       aria-valuetext={empty ? placeholder : undefined}
       aria-invalid={invalid || undefined}
       inputMode={integer ? 'numeric' : 'decimal'}
-      title={hint ?? (integer ? '정수 또는 계산식 · Shift 10배' : '수치 또는 계산식 · Shift 10배 · Alt 미세 조정')}
+      data-ui-hint={name}
+      aria-description={hint ?? (integer ? '정수 또는 계산식 · Shift 10배' : '수치 또는 계산식 · Shift 10배 · Alt 미세 조정')}
       autoComplete="off"
       spellCheck={false}
       maxLength={128}

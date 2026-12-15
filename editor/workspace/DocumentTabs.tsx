@@ -1,3 +1,4 @@
+import { ControlHints } from '@/components/ui/control-hints'
 import {
   useEffect,
   useLayoutEffect,
@@ -109,7 +110,7 @@ function LocalStatus({ desk }: { desk: DocumentWorkspace }) {
         className="workspace-save"
         aria-label="자동 저장 상태"
         data-alert={!!failed || missing}
-        title={caption}
+        data-ui-hint={caption}
       >
         <Icon className={writing && !failed ? 'tab-spin' : ''} />
         <span role="status">{text}</span>
@@ -306,8 +307,9 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
   }
   return (
     <div className="document-tabs">
+      <ControlHints />
       <DropdownMenu>
-        <DropdownMenuTrigger className="tab-action tab-list" title="열린 파일과 최근 탭" aria-label="탭 목록">
+        <DropdownMenuTrigger className="tab-action tab-list" data-ui-hint="열린 파일과 최근 탭" aria-label="탭 목록">
           {desk.pending ? <LoaderCircle className="tab-spin" /> : <Files />}
           <ChevronDown />
         </DropdownMenuTrigger>
@@ -331,7 +333,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
           <DropdownMenuItem
             onSelect={desk.saveSet}
             disabled={!!desk.pending}
-            title="현재 브라우저에 열린 파일과 탭 순서를 함께 저장합니다."
+            data-ui-hint="현재 브라우저에 열린 파일과 탭 순서를 함께 저장합니다."
           >
             <SaveAll />
             열린 탭 구성 저장<DropdownMenuShortcut>{mod}S</DropdownMenuShortcut>
@@ -343,7 +345,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
           <DropdownMenuSeparator />
           <DropdownMenuLabel>열린 파일 {open.length}</DropdownMenuLabel>
           {open.map((tab, i) => (
-            <DropdownMenuItem key={tab.id} title={tab.title} onSelect={() => activate(tab.id)}>
+            <DropdownMenuItem key={tab.id} data-ui-hint={tab.title} onSelect={() => activate(tab.id)}>
               {tab === current ? <Check /> : <Frame />}
               <span className="tab-caption">{tab.display}</span>
               {i < 9 && <DropdownMenuShortcut>Alt+{i + 1}</DropdownMenuShortcut>}
@@ -354,7 +356,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
               <DropdownMenuSeparator />
               <DropdownMenuLabel>최근 닫은 탭</DropdownMenuLabel>
               {closed.map((tab, i) => (
-                <DropdownMenuItem key={tab.id} title={tab.title} onSelect={() => desk.restore(tab.id)}>
+                <DropdownMenuItem key={tab.id} data-ui-hint={tab.title} onSelect={() => desk.restore(tab.id)}>
                   <RotateCcw />
                   <span className="tab-caption">{tab.display}</span>
                   {!i && <DropdownMenuShortcut>{mod}⇧T</DropdownMenuShortcut>}
@@ -442,7 +444,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
                   aria-label={tab.display}
                   tabIndex={selected ? 0 : -1}
                   className="tab-trigger"
-                  title={label(tab, index)}
+                  data-ui-hint={label(tab, index)}
                   draggable
                   onDragStart={(e) => {
                     e.dataTransfer.setData(mime, tab.id)
@@ -473,7 +475,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
                   className="close-tab"
                   tabIndex={-1}
                   aria-label={tab.display + ' 탭 닫기'}
-                  title={'탭 닫기 · ' + mod + 'W'}
+                  data-ui-hint={'탭 닫기 · ' + mod + 'W'}
                   onClick={() => void desk.close([tab.id])}
                 >
                   <X />
@@ -485,7 +487,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
       </div>
       <button
         className="tab-action new-tab"
-        title={'새 탭 · ' + mod + 'T'}
+        data-ui-hint={'새 탭 · ' + mod + 'T'}
         aria-label="새 탭"
         onClick={(e) => {
           e.currentTarget.blur()
@@ -496,7 +498,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
       </button>
       <div
         className="empty-tab-space"
-        title="더블클릭해서 새 탭 열기"
+        data-ui-hint="더블클릭해서 새 탭 열기"
         onDoubleClick={() => void desk.create()}
         onDragOver={(e) => {
           if (e.dataTransfer.types.includes('Files')) e.preventDefault()
@@ -508,7 +510,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
         className="tab-action workspace-search"
         aria-label="빠른 검색"
         aria-keyshortcuts="/"
-        title="도구, 기출, 레이어 검색  /"
+        data-ui-hint="도구, 기출, 레이어 검색 · /"
         onClick={() => current?.control.current?.search()}
       >
         <Search />

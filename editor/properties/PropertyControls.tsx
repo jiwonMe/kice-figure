@@ -148,13 +148,13 @@ export function Numeric({
       className="numeric-field"
       data-pair={chip || name.startsWith('변수 ') ? undefined : compact}
       data-chip={chip}
-      title={chip ? name + ' · 드래그해 조절 · 클릭해 입력 · Shift 10배 · Alt 정밀' : undefined}
+      data-ui-hint={chip ? name + ' · 드래그해 조절 · 클릭해 입력 · Shift 10배 · Alt 정밀' : undefined}
       data-scrub={moving || undefined}
       data-invalid={invalid || undefined}
     >
       <span
         className="num-handle"
-        title={
+        data-ui-hint={
           name + ' · 좌우로 드래그 · Shift 10배 · Alt 미세 조정' + (reveal ? ' · 우클릭으로 도판 옆에 고정' : '')
         }
         onContextMenu={
@@ -220,7 +220,8 @@ export function Numeric({
         aria-valuenow={value}
         aria-valuemin={Math.min(value, lo)}
         aria-valuemax={Math.max(value, hi)}
-        title="수치나 계산식 입력"
+        data-ui-hint={name}
+        aria-description="수치나 계산식 입력 · Shift 10배 · Alt 미세 조정"
         spellCheck={false}
         value={draft ?? String(Number(value.toFixed(focused ? 10 : chip ? (step < 0.01 ? 3 : 2) : 4)))}
         onChange={(e) => setDraft(e.target.value)}

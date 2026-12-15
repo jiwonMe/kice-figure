@@ -21,6 +21,10 @@
   overflow-wrap: anywhere;
   animation: show-grip-help 0.09s ease-out 0.4s both;
 }
+.grip-hint[data-control-hint] {
+  animation-delay: 0s;
+  z-index: 1100;
+}
 .grip-name {
   display: flex;
   align-items: center;

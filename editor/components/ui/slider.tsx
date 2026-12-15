@@ -19,6 +19,7 @@ export function Slider({
   value,
   onValueChange,
   className = '',
+  title,
   disabled,
   onKeyDown,
   onPointerUp,
@@ -53,6 +54,8 @@ export function Slider({
   return (
     <span
       {...props}
+      data-ui-hint={title ?? props['aria-label']?.replace(/ 슬라이더$/, '')}
+      aria-description={props['aria-description'] ?? '방향키로 조절 · Shift 10배 · Home 최솟값 · End 최댓값'}
       className={('ui-slider ' + className).trim()}
       role="slider"
       tabIndex={locked ? -1 : 0}

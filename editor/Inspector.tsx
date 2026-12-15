@@ -1267,7 +1267,7 @@ export function Inspector({
           <Database />
           데이터
         </button>
-        <button title="JSON 편집" onClick={() => action('json')}>
+        <button data-ui-hint="JSON 편집" aria-label="JSON 편집" onClick={() => action('json')}>
           <CodeXml />
         </button>
       </div>
@@ -1284,12 +1284,12 @@ export function Inspector({
               ? label(m, Number(id.split('.').at(-1)))
               : (names[m.type] ?? m.type ?? '아트보드')}
           </b>
-          <small title={m.type ?? 'page'}>{m.type ?? 'page'}</small>
+          <small data-ui-hint={m.type ?? 'page'} data-hint-overflow="">{m.type ?? 'page'}</small>
           {toggleFrame && (
             <button
               aria-label="레이어 크기 조절"
               aria-pressed={!!sizing?.single}
-              title="레이어 크기 조절 (S)"
+              data-ui-hint="레이어 크기 조절" aria-description="S"
               className="frame-toggle"
               onClick={toggleFrame}
             >

@@ -104,7 +104,7 @@ export function SearchInput({ name, listLabel, suggestions, value, onValueChange
               aria-expanded={open}
               aria-haspopup="listbox"
               aria-controls={open ? listId : undefined}
-              title={listLabel + ' · ↓'}
+              data-ui-hint={listLabel} aria-description="↓"
               tabIndex={-1}
               onMouseDown={(e) => e.preventDefault()}
               onClick={(e) => {

@@ -156,7 +156,8 @@ export function SearchSelect({
         data-value={current?.value ?? ''}
         value={current?.value ?? ''}
         disabled={unavailable}
-        title={title || current?.title || current?.label || name}
+        data-ui-hint={title || current?.title || current?.label || name}
+        data-hint-overflow={title || current?.title ? undefined : ''}
         onKeyDown={(e) => {
           if (e.ctrlKey || e.metaKey || e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return
           if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'F4') {

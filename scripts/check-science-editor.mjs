@@ -142,7 +142,7 @@ async function check(name) {
   const click = async (text) => page.getByText(text, {exact: true}).first().click();
   const shot = async (name) => page.screenshot({path: path.join(dir, name + ".png")});
   const wait = async (ms = 160) => page.waitForTimeout(ms);
-  const attr = (title) => page.locator('[title="' + title + '"]').first();
+  const attr = (title) => page.locator('[data-ui-hint="' + title + '"], [title="' + title + '"]').first();
   const json = async () => {
     await attr("JSON 편집").click();
     const val = JSON.parse(await page.locator("textarea.code").inputValue());

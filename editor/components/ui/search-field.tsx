@@ -38,7 +38,7 @@ export function SearchField({
         <button
           type="button"
           className="clear-search"
-          title={clearLabel}
+          data-ui-hint={clearLabel}
           aria-label={clearLabel}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => {
