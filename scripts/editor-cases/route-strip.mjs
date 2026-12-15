@@ -15,6 +15,49 @@ async function edit(page, el, text, before) {
   await page.waitForTimeout(280);
 }
 export default {
+  async routeHub({page, fresh, insert, h, wait, shot, last, drag}) {
+    await fresh();
+    await insert("공통 도착지 경로");
+    const hub = h("공통 도착지");
+    await hub.waitFor({timeout: 3600});
+    await shot("strip-hub");
+    await press(page, "원형 지점");
+    await wait(140);
+    assert.equal((await last()).hub.squareStops, false);
+    await press(page, "네모 지점");
+    await wait(140);
+    const initial = await last();
+    assert.equal(initial.rows.length, 3);
+    await edit(page, hub, "광주", "도착");
+    assert.equal((await last()).hub.label.text, "광주");
+    await drag(hub, 37, 22);
+    const pivot = await last();
+    assert.ok(pivot.hub.dy > 0 && pivot.hub.reach > 0);
+    assert.deepEqual(pivot.rows, initial.rows);
+    await hub.click();
+    await wait(160);
+    await drag(h("화살촉과 원 간격"), 0, 8);
+    await drag(h("공통 도착지 반지름"), 7, 0);
+    const resized = await last();
+    assert.ok(resized.hub.radius && resized.hub.gap);
+    await drag(h("경로 1 합류점"), -18, 0);
+    const bent = await last();
+    assert.ok(bent.width < resized.width);
+    near(bent.width + bent.hub.reach, resized.width + resized.hub.reach);
+    await shot("strip-bend");
+    await hub.click({button: "right"});
+    await menu(page, "도착지 분리");
+    await wait(250);
+    const separate = await last();
+    assert.equal(separate.hub, undefined);
+    assert.ok(separate.rows.every((r) => r.stops.at(-1).label.text === "광주"));
+    await press(page, "도착지 하나로 모으기");
+    await wait(250);
+    assert.equal((await last()).hub.label.text, "광주");
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(220);
+    assert.deepEqual((await last()).rows, separate.rows);
+  },
   async routeBlank({page, fresh, insert, h, drag, last, shot, wait}) {
     await fresh();
     await insert("빈 이동 경로");

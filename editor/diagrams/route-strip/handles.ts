@@ -1,6 +1,7 @@
 import { routeLayout } from '../../../src/diagrams/route-strip/layout'
 import { routeTotal } from '../../../src/diagrams/route-strip/distance'
 import {
+  hubKey,
   rowKey,
   stopKey,
   legKey,
@@ -18,11 +19,26 @@ import { round, type Change, type Path } from '../../model'
 
 export type RouteShape = {
   kind: 'routeGrip'
-  part: 'stop' | 'end' | 'row' | 'leg' | 'radius' | 'add' | 'gap' | 'head' | 'wing' | 'shaft' | 'reverse'
+  part:
+    | 'hub'
+    | 'bend'
+    | 'stop'
+    | 'end'
+    | 'row'
+    | 'leg'
+    | 'radius'
+    | 'add'
+    | 'gap'
+    | 'head'
+    | 'wing'
+    | 'shaft'
+    | 'reverse'
   tip: string
   value: string
   radius?: number
   text?: boolean
+  square?: boolean
+  open?: boolean
   width?: number
   height?: number
   dir?: number
@@ -71,7 +87,7 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
     Math.max(...g.rows.map((r) => r.stops.reduce((v, s) => v + (s.end ? 1 : 2) * s.radius, g.height))),
   )
   const half = g.height / 2
-  for (const { row, dir, stops, legs, labels: captions, i, y, headLength, neck, path } of g.rows) {
+  for (const { row, dir, stops, legs, labels: captions, i, y, headLength, neck, path, branch } of g.rows) {
     const name = '경로 ' + (i + 1)
     const key = rowKey(i)
     const pathOf = (j: number) => [...base, 'rows', i, 'stops', j]
@@ -89,7 +105,7 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
       routeTotal(row) ?? fmt(y),
       drop,
       { focus: key, cursor: 'ns-resize' },
-      { dir, path, origin: start },
+      { dir, path, origin: start, open: !!branch },
     )
     for (const { j, mid, room, distance } of legs) {
       const leg = name + ' 구간 ' + j
@@ -102,7 +118,7 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         distance?.text ?? '거리 없음',
         drop,
         { focus: legKey(i, j), cursor: 'ns-resize' },
-        { width: Math.max(0, room), height: g.height },
+        { width: Math.max(0, room), height: Math.max(g.height, 10 / z) },
       )
       if (stops.length >= routeStops || room * z < 10) continue
       const below = !!captions.find((t) => t.j === j && t.field === 'distance' && t.box.y > y + half)
@@ -129,7 +145,7 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         { dir: below ? -1 : 1 },
       )
     }
-    for (const { j, center, spec, end, at, radius } of stops) {
+    for (const { j, center, spec, end, at, radius, bend } of stops) {
       const focus = stopKey(i, j),
         n = stopIndex(i, j)
       const left = center.x === 0
@@ -140,29 +156,47 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         )
         return [...write(['width'], width), ...(left ? write(['x'], round(m.x + m.width - width)) : [])]
       }
-      const caption = name + ' ' + (end ? (j ? '도착지' : '출발지') : '경유지 ' + j)
+      const caption = name + ' ' + (end ? (j ? (g.hub ? '합류점' : '도착지') : '출발지') : '경유지 ' + j)
       grip(
         stations,
         center,
-        end ? 'end' : 'stop',
+        bend ? 'bend' : end ? 'end' : 'stop',
         caption,
-        end ? '좌우로 전체 너비 조절 · 더블클릭해 글자 편집' : '좌우로 이동 · Shift 5% 단위 · Ctrl/⌘ 맞춤 해제',
+        bend
+          ? '좌우로 꺾이는 위치 조절 · 공통 도착지는 고정'
+          : end
+            ? '좌우로 전체 너비 조절 · 더블클릭해 글자 편집'
+            : '좌우로 이동 · Shift 5% 단위 · Ctrl/⌘ 맞춤 해제',
         end ? fmt(g.width) : fmt(100 * at) + '%',
-        end ? resize : move([n]),
+        bend && g.hub
+          ? (dx, _dy, shift) => {
+              const h = g.hub!
+              const width = round(
+                Math.min(
+                  g.width + h.reach - h.minReach,
+                  Math.max(minimum, shift ? Math.round((g.width + dx) / 10) * 10 : g.width + dx),
+                ),
+              )
+              return [...write(['width'], width), ...write(['hub', 'reach'], round(h.reach + g.width - width))]
+            }
+          : end
+            ? resize
+            : move([n]),
         {
           focus,
           cursor: 'ew-resize',
           ...(end ? {} : { jointDrag: { group: 'route-stop', index: n, move }, nudge: move([n], true) }),
         },
-        { radius, text: !!spec.label?.text, dir: left ? -1 : 1 },
+        { radius, text: !!spec.label?.text, dir: left ? -1 : 1, square: g.hub?.squareStops },
       )
+      if (bend) continue
       const k = spec.below ? -1 : 1
       grip(
         dials,
         { x: center.x, y: y + k * radius },
         'radius',
         caption + ' 반지름',
-        '위아래로 이 원만 조절 · Shift 같은 종류의 원 모두 조절',
+        '위아래로 크기 조절 · Shift 같은 종류의 지점 모두 조절',
         'R ' + fmt(radius),
         (_, dy, shift) => {
           const size = fit(radius + k * dy)
@@ -183,7 +217,14 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
     }
     for (const { j, field, text, origin, size, dy } of captions) {
       const focus = routeTextKey(i, j, field)
-      const nameOf = field === 'label' ? '원 안 글자' : field === 'distance' ? '거리' : '지점명'
+      const nameOf =
+        field === 'label'
+          ? g.hub?.squareStops
+            ? '기호 안 글자'
+            : '원 안 글자'
+          : field === 'distance'
+            ? '거리'
+            : '지점명'
       const grip = offsetGrip(
         text,
         origin,
@@ -200,27 +241,53 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
     const showFor = i === 0 ? undefined : show
     const dial = { keepSelection: true, showFor }
     const sign = dir > 0 ? -1 : 1
-    grip(
-      dials,
-      { x: neck, y: y + (sign * g.headWidth) / 2 },
-      'wing',
-      name + ' 화살촉 폭',
-      '위아래로 화살촉 폭 조절',
-      fmt(g.headWidth),
-      (_, dy) => write(['headWidth'], fit(g.headWidth + sign * dy * 2, g.height)),
-      { ...dial, cursor: 'ns-resize' },
-    )
-    grip(
-      dials,
-      { x: neck, y: y - (sign * g.headWidth) / 2 },
-      'head',
-      name + ' 화살촉 길이',
-      '좌우로 화살촉 길이 조절',
-      fmt(headLength),
-      (dx) => write(['headLength'], fit(headLength - dir * dx)),
-      { ...dial, cursor: 'ew-resize' },
-      { dir },
-    )
+    if (branch && g.hub) {
+      const { u, normal, top, bottom } = branch
+      const h = g.hub
+      const cursor = Math.abs(u.x) > Math.abs(u.y) ? 'ew-resize' : 'ns-resize'
+      grip(
+        dials,
+        top,
+        'wing',
+        name + ' 화살촉 폭',
+        '화살표와 직각으로 끌어 폭 조절',
+        fmt(g.headWidth),
+        (dx, dy) => write(['hub', 'headWidth'], fit(g.headWidth - 2 * (dx * normal.x + dy * normal.y), g.height)),
+        { ...dial, cursor: cursor === 'ew-resize' ? 'ns-resize' : 'ew-resize' },
+      )
+      grip(
+        dials,
+        bottom,
+        'head',
+        name + ' 화살촉 길이',
+        '화살표 방향으로 끌어 길이 조절',
+        fmt(h.headLength),
+        (dx, dy) => write(['hub', 'headLength'], fit(h.headLength - (dx * u.x + dy * u.y))),
+        { ...dial, cursor },
+      )
+    } else {
+      grip(
+        dials,
+        { x: neck, y: y + (sign * g.headWidth) / 2 },
+        'wing',
+        name + ' 화살촉 폭',
+        '위아래로 화살촉 폭 조절',
+        fmt(g.headWidth),
+        (_, dy) => write(['headWidth'], fit(g.headWidth + sign * dy * 2, g.height)),
+        { ...dial, cursor: 'ns-resize' },
+      )
+      grip(
+        dials,
+        { x: neck, y: y - (sign * g.headWidth) / 2 },
+        'head',
+        name + ' 화살촉 길이',
+        '좌우로 화살촉 길이 조절',
+        fmt(headLength),
+        (dx) => write(['headLength'], fit(headLength - dir * dx)),
+        { ...dial, cursor: 'ew-resize' },
+        { dir },
+      )
+    }
     const roomy = legs.reduce((best, l) => (l.room > best.room ? l : best))
     if (roomy.room * z >= 14)
       grip(
@@ -230,7 +297,7 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         name + ' 화살표 두께',
         '위아래로 몸통 두께 조절',
         fmt(g.height),
-        (_, dy) => write(['height'], fit(g.height - 2 * dy)),
+        (_, dy) => write(g.hub ? ['hub', 'lineWidth'] : ['height'], fit(g.height - 2 * dy, g.hub ? 0.1 : 1)),
         { ...dial, cursor: 'ns-resize' },
       )
     grip(
@@ -248,6 +315,49 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         click: () => write(['rows', i, 'reverse'], !row.reverse),
       },
       { dir },
+    )
+  }
+  if (g.hub) {
+    const { center, reach, dy, radius, gap, minReach } = g.hub
+    const moveHub: Drag = (dx, v, shift, precise) => {
+      const y = shift && Math.abs(dx) > Math.abs(v) ? dy : dy + v
+      return [
+        ...write(['hub', 'reach'], fit(reach + (shift && Math.abs(dx) <= Math.abs(v) ? 0 : dx), minReach)),
+        ...write(['hub', 'dy'], !precise && Math.abs(y) * z < 4 && v && y !== dy ? 0 : round(y)),
+      ]
+    }
+    grip(
+      stations,
+      center,
+      'hub',
+      '공통 도착지',
+      '더블클릭 이름 편집 · Shift 축 고정 · Ctrl/⌘ 중앙 맞춤 해제',
+      g.hub.label.text,
+      moveHub,
+      { focus: hubKey },
+      { radius },
+    )
+    grip(
+      dials,
+      { x: center.x + radius, y: center.y },
+      'radius',
+      '공통 도착지 반지름',
+      '좌우로 도착지 원 크기 조절',
+      'R ' + fmt(radius),
+      (dx) => write(['hub', 'radius'], fit(radius + dx)),
+      { cursor: 'ew-resize', keepSelection: true },
+    )
+    const dragGap: Drag = (_, v) => write(['hub', 'gap'], fit(gap + v, 0))
+    grip(
+      dials,
+      { x: center.x, y: center.y + radius + gap },
+      'shaft',
+      '화살촉과 원 간격',
+      '점선 가이드로 도착지와 화살표 사이의 여백 조절',
+      fmt(gap),
+      dragGap,
+      { cursor: 'ns-resize', keepSelection: true, showFor: [hubKey] },
+      { height: gap },
     )
   }
   if (g.rows.length > 1) {

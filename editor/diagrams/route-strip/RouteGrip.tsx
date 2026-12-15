@@ -9,7 +9,12 @@ export function RouteGrip({ shape: s, z }: { shape: RouteShape; z: number }) {
         <>
           <g transform={'scale(' + z + ') translate(' + -s.origin!.x + ' ' + -s.origin!.y + ')'}>
             <path d={s.path} className="rs-outline" vectorEffect="non-scaling-stroke" />
-            <path d={s.path} className="rs-hit" vectorEffect="non-scaling-stroke" />
+            <path
+              d={s.path}
+              className="rs-hit"
+              style={s.open ? { pointerEvents: 'stroke' } : undefined}
+              vectorEffect="non-scaling-stroke"
+            />
           </g>
           <g className="rs-lift">
             {target}
@@ -36,13 +41,37 @@ export function RouteGrip({ shape: s, z }: { shape: RouteShape; z: number }) {
         </>
       )
     }
+    case 'bend':
+      return (
+        <>
+          {target}
+          <path d="M-3 -6V6M1 -6V6" className="rs-white" />
+        </>
+      )
+    case 'hub': {
+      const r = (s.radius ?? 0) * z + 1.5
+      return (
+        <>
+          <circle r={Math.max(10, r)} className="handle-target" />
+          <circle r={r} className="rs-ring" />
+          <g transform={'translate(0 ' + -r + ')'}>
+            <rect x="-8.5" y="-4.5" width="17" height="9" rx="4.5" className="rs-white" />
+            <path d="M-5 0H5M-2 -2L-5 0 -2 2M2 -2L5 0 2 2" className="rs-icon" />
+          </g>
+        </>
+      )
+    }
     case 'stop':
     case 'end': {
       const radius = Math.max(4.4, (s.radius ?? 0) * z + 1.3)
       return (
         <>
           <circle r={Math.max(9, radius + 1.6)} className="handle-target" />
-          <circle r={radius} className="rs-ring" />
+          {s.square ? (
+            <rect x={-radius} y={-radius} width={2 * radius} height={2 * radius} rx="1" className="rs-ring" />
+          ) : (
+            <circle r={radius} className="rs-ring" />
+          )}
           {s.part === 'end' ? (
             <rect className="rs-white" x={d * radius - 2.4} y="-5.5" width="4.8" height="11" rx="2.4" />
           ) : (
@@ -96,6 +125,9 @@ export function RouteGrip({ shape: s, z }: { shape: RouteShape; z: number }) {
       return (
         <>
           {target}
+          {!!s.height && (
+            <path d={'M0 0V' + -s.height * z} stroke="currentColor" strokeDasharray="2 2" pointerEvents="none" />
+          )}
           <rect className="rs-white" x="-7.5" y="-2.75" width="15" height="5.5" rx="2.7" />
         </>
       )

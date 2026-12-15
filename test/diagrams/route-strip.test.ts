@@ -12,6 +12,8 @@ import {routeLayout, routePositions, fitRouteWidth} from "../../src/diagrams/rou
 import {mergeLeg, readLeg, routeWeights, routeTotal} from "../../src/diagrams/route-strip/distance.js";
 import {
   spaceRow,
+  toggleRouteHub,
+  hubKey,
   stopKey,
   routeStripPart,
   routeTextKey,
@@ -41,8 +43,9 @@ const sample = (name: string) =>
       "utf8",
     ),
   );
-test("three geography references contain native editable objects and no source images", async () => {
+test("four geography references contain native editable objects and no source images", async () => {
   for (const [id, types] of [
+    ["2024-CSAT-hangukji-Q08-F01", ["routeStrip", "koreaMap"]],
     ["2024-JUN-hangukji-Q16-F01", ["routeStrip", "koreaMap"]],
     ["2024-JUN-hangukji-Q19-F01", ["flowDiagram", "columnChart", "table", "koreaMap"]],
     ["2026-CSAT-hangukji-Q14-F01", ["koreaMap", "examCard", "symbolLegend"]],
@@ -204,4 +207,53 @@ test("AI uses a native route template and modifies the selected leg through its 
     scope,
   ).doc;
   assert.equal(routeTotal((next.marks![0] as Strip).rows[1]), "52.2 km");
+});
+test("one destination follows the outside lanes, shifted joints keep their mileage and every tip follows the circle", async () => {
+  const m = makeRouteStrip(250, 180, 1, "routeHub");
+  const a = routeLayout(m);
+  assert.equal(a.hub!.center.y, a.gap);
+  assert.equal(drawingAnchors(m).length, 13);
+  assert.equal(a.rows.filter((r) => r.stops.at(-1)!.bend).length, 3);
+  const b = patchRow({...m, hub: {...m.hub!, gap: 6, reach: 1, dy: -19}}, 2, {dy: 28, reverse: true});
+  const {hub, rows} = routeLayout(b);
+  assert.ok(hub);
+  assert.equal(hub.reach, hub.minReach);
+  assert.equal(hub.center.y, a.gap + 14 - 19);
+  for (const r of rows) {
+    const q = r.branch!;
+    const closest = q.reverse ? q.base : q.tip;
+    near(Math.hypot(closest.x - hub.center.x, closest.y - hub.center.y), hub.radius + 6);
+    near(Math.hypot(q.top.x - q.bottom.x, q.top.y - q.bottom.y), a.headWidth);
+    assert.ok(r.labels.filter((l) => l.field === "distance").every((l) => l.box.y > r.y));
+    assert.ok(r.stops.at(-1)!.center.x === m.width);
+  }
+  assert.deepEqual(m.rows.map(routeTotal), b.rows.map(routeTotal));
+  assert.deepEqual(routeStripPart(b, hubKey)?.path, ["hub", "label"]);
+  const svg = await renderSVG(valid(b));
+  assert.doesNotMatch(svg, /NaN|Infinity|<image/);
+  assert.throws(() => valid({...b, hub: {...b.hub!, gap: -1}}));
+});
+test("combining and separating terminal names is reversible; independent destination signs are retained", () => {
+  const m = compare(),
+    shared = toggleRouteHub(m),
+    g = routeLayout(shared);
+  assert.deepEqual(toggleRouteHub(shared).rows, m.rows);
+  assert.ok(g.rows.every((r) => !r.stops.at(-1)!.bend));
+  const p = makeRouteStrip(250, 180, 1, "routeHub");
+  p.hub!.label.text = "광주";
+  const apart = removeRouteStripPart(p, hubKey)!;
+  assert.ok(!apart.hub);
+  assert.ok(apart.rows.every((r) => r.stops.at(-1)!.label!.text === "광주"));
+  const again = toggleRouteHub(apart);
+  assert.deepEqual(again, p);
+  const add = addRoute(p, 1);
+  assert.equal(add.next.rows[2].stops.at(-1)!.label, undefined);
+  const map = sample("2024-CSAT-hangukji-Q08-F01").marks[0] as Strip;
+  assert.equal(map.hub!.label.text, "광주");
+  assert.deepEqual(map.rows.map(routeTotal), ["71km", "115km", "120km", "71km"]);
+  const plan = layerResize(doc(map), ["0"], new Map([["0", {x: 0, y: 0, w: 490, h: 360}]]))!;
+  const n = plan.apply({x: 0, y: 0, w: 980, h: 720})[0][1] as Strip;
+  for (const k of ["reach", "gap", "lineWidth", "radius", "headWidth", "headLength"] as const)
+    near(n.hub![k]!, 2 * map.hub![k]!);
+  assert.ok(relatedPresets("여러 출발지에서 공통 도착지로 가는 경로").includes("routeHub"));
 });

@@ -1,0 +1,202 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 738, "height": 465},
+  "description": "2027-JUN-hangukji-Q13-F01 · 행정구역·국가 식별도 · 충청 지방의 지역 판별과 교통 시설 · 2025년 1월 SGIS 시군구 경계를 기준으로 도서와 해안선을 단순화했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "name": "지명 유래와 대규모 제철소 유무",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.15,
+      "fontSize": 19.83,
+      "nodes": [
+        {
+          "id": "area",
+          "x": 127.77,
+          "y": 35.66,
+          "width": 231.92,
+          "height": 58.13,
+          "corner": 0,
+          "fill": "#ffffff",
+          "label": {"text": "지명에서 ‘충청’의 지명이\n유래했나요?", "fontSize": 19.79, "leading": 24.47}
+        },
+        {
+          "id": "mill",
+          "x": 127.77,
+          "y": 121.37,
+          "width": 231.92,
+          "height": 58.36,
+          "corner": 0,
+          "fill": "#ffffff",
+          "label": {"text": "대규모 제철소가\n입지해 있나요?", "fontSize": 20.35, "leading": 24.47}
+        },
+        {
+          "id": "A",
+          "x": 315.35,
+          "y": 35.77,
+          "width": 56.03,
+          "height": 37.54,
+          "corner": 7.82,
+          "fill": "#e5e5e5",
+          "label": {"text": "(가)", "fontSize": 22.54, "leading": 24.47}
+        },
+        {
+          "id": "B",
+          "x": 315.35,
+          "y": 121.39,
+          "width": 56.03,
+          "height": 37.54,
+          "corner": 7.82,
+          "fill": "#e5e5e5",
+          "label": {"text": "(나)", "fontSize": 22.54, "leading": 24.47}
+        },
+        {
+          "id": "C",
+          "x": 127.77,
+          "y": 196.38,
+          "width": 56.03,
+          "height": 37.54,
+          "corner": 7.82,
+          "fill": "#e5e5e5",
+          "label": {"text": "(다)", "fontSize": 22.54, "leading": 24.47}
+        }
+      ],
+      "links": [
+        {
+          "id": "area_A",
+          "from": "area",
+          "to": "A",
+          "headShape": "notched",
+          "headSize": 11.8,
+          "headWidth": 7.64,
+          "strokeWidth": 0.99,
+          "label": {"text": "예", "dx": -3.21, "dy": -13.31, "fontSize": 19.92}
+        },
+        {
+          "id": "area_mill",
+          "from": "area",
+          "to": "mill",
+          "headShape": "notched",
+          "headSize": 11.8,
+          "headWidth": 7.64,
+          "strokeWidth": 0.99,
+          "label": {"text": "아니요", "dx": 34.92, "dy": 0.07, "fontSize": 19.92}
+        },
+        {
+          "id": "mill_B",
+          "from": "mill",
+          "to": "B",
+          "headShape": "notched",
+          "headSize": 11.8,
+          "headWidth": 7.64,
+          "strokeWidth": 0.99,
+          "label": {"text": "예", "dx": -3.21, "dy": -13.01, "fontSize": 19.92}
+        },
+        {
+          "id": "mill_C",
+          "from": "mill",
+          "to": "C",
+          "headShape": "notched",
+          "headSize": 11.8,
+          "headWidth": 7.64,
+          "strokeWidth": 0.99,
+          "label": {"text": "아니요", "dx": 34.92, "dy": 0.26, "fontSize": 19.92}
+        }
+      ]
+    },
+    {
+      "type": "koreaMap",
+      "x": 365,
+      "y": 3,
+      "width": 371,
+      "height": 221,
+      "level": "city",
+      "islandMinKm2": 0.44,
+      "detail": 0.12,
+      "strokeWidth": 0.53,
+      "stroke": "#242424",
+      "provinces": ["30", "36", "43", "44"],
+      "view": {"east": 982346.1, "north": 1846393.3, "km": 250.754711, "rotation": 0.0393},
+      "name": "충청 지방의 세 지역",
+      "fontSize": 21,
+      "regions": [{"id": "44270", "fill": "#b2b2b2"}, {"id": "43110", "fill": "#b2b2b2"}, {"id": "30", "fill": "#b2b2b2"}],
+      "symbolDescriptions": true,
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 1.12, "dash": [3.68, 1.22, 1, 1.22]},
+      "provinceLines": {"strokeWidth": 1.22, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 284.42, "y": 229.72, "km": 25, "fontSize": 18.67, "strokeWidth": 2.02}
+    },
+    {
+      "name": "지역별 교통 시설 유무",
+      "type": "table",
+      "x": 11.62,
+      "y": 248.58,
+      "columns": [{"width": 179.57}, {"width": 179.12}, {"width": 179.46}, {"width": 179.15}],
+      "rows": [
+        {
+          "height": 35.94,
+          "cells": ["구분", {"text": "A", "fontSize": 21.81}, {"text": "B", "fontSize": 21.81}, {"text": "C", "fontSize": 21.81}],
+          "fill": "#e5e5e5"
+        },
+        {
+          "height": 35.96,
+          "cells": [
+            "고속 철도역",
+            {"text": "○", "fontSize": 25.15, "padding": 2.32},
+            {"text": "○", "fontSize": 25.15, "padding": 2.32},
+            {"text": "×", "fontSize": 25.15, "padding": 2.32}
+          ]
+        },
+        {
+          "height": 35.44,
+          "cells": [
+            "지하철역",
+            {"text": "○", "fontSize": 25.15, "padding": 2.32},
+            {"text": "×", "fontSize": 25.15, "padding": 2.32},
+            {"text": "×", "fontSize": 25.15, "padding": 2.32}
+          ]
+        },
+        {
+          "height": 35.88,
+          "cells": [
+            "공항",
+            {"text": "×", "fontSize": 25.15, "padding": 2.32},
+            {"text": "○", "fontSize": 25.15, "padding": 2.32},
+            {"text": "×", "fontSize": 25.15, "padding": 2.32}
+          ]
+        },
+        {
+          "height": 35.3,
+          "cells": [
+            "항만",
+            {"text": "×", "fontSize": 25.15, "padding": 2.32},
+            {"text": "×", "fontSize": 25.15, "padding": 2.32},
+            {"text": "○", "fontSize": 25.15, "padding": 2.32}
+          ]
+        }
+      ],
+      "fontSize": 20.42,
+      "lineHeight": 25.26,
+      "fit": true,
+      "strokeWidth": 1.06,
+      "padding": 5
+    },
+    {
+      "type": "text",
+      "name": "* ○는 시설이 입지함을, ×는 시설이 입지하지 않음을 의미함.",
+      "encode": {
+        "update": {
+          "x": {"value": 11.19},
+          "y": {"value": 443.59},
+          "text": {"value": "* ○는 시설이 입지함을, ×는 시설이 입지하지 않음을 의미함."},
+          "fontSize": {"value": 17.42},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

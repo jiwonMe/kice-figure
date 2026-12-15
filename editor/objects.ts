@@ -86,6 +86,7 @@ export type ObjectKind =
   | 'windMap'
   | 'directRoute'
   | 'compareRoutes'
+  | 'routeHub'
   | 'profileLevels'
   | 'flatProfile'
   | 'seismicPair'
@@ -507,7 +508,7 @@ export function createObject(
       return makeExamDialogue(cx,cy,unit)
     case 'radarChart':
       return makeRadar(cx,cy,unit)
-    case 'routeStrip': case 'directRoute': case 'compareRoutes':
+    case 'routeStrip': case 'directRoute': case 'compareRoutes': case 'routeHub':
       return makeRouteStrip(cx, cy, unit, kind)
     case 'terrainProfile': case 'profileLevels': case 'flatProfile':
       return makeProfile(cx,cy,unit,kind)

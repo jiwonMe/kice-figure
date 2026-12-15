@@ -3,6 +3,7 @@ import {routeRows, routeStops} from "./types.js";
 import {labelBox, type OffsetLabel} from "../../graphics/diagram-label.js";
 import {polyline} from "../../graphics/projected.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
+import {approach, routeHub} from "./hub.js";
 import {routeWeights} from "./distance.js";
 
 export function routePositions(row: RouteRow) {
@@ -38,19 +39,24 @@ export function routeLayout(m: RouteStripMark) {
     throw Error("서로 다른 ID의 경로를 1~" + routeRows + "개 넣으세요.");
   const {width: w, fontSize: fs = 20, strokeWidth: sw = 1} = m;
   const gap = m.rowGap ?? fs * 4.65,
-    height = m.height ?? fs * 1.52,
+    height = m.hub ? (m.hub.lineWidth ?? fs * 0.122) : (m.height ?? fs * 1.52),
     half = height / 2;
-  const headWidth = Math.max(height, m.headWidth ?? height * 1.45);
+  const headWidth = Math.max(height, m.hub ? (m.hub.headWidth ?? fs * 0.76) : (m.headWidth ?? height * 1.45));
+  const lanes = m.rows.map((row, i) => i * gap + (row.dy ?? 0));
+  const hub = routeHub(m, lanes, fs);
   const endRadius = m.endRadius ?? fs * 1.08,
-    stopRadius = m.stopRadius ?? fs * 0.75;
+    stopRadius = m.stopRadius ?? fs * (hub ? 0.45 : 0.75);
   const rows = m.rows.map((row, i) => {
-    const y = i * gap + (row.dy ?? 0);
-    const dir = row.reverse ? -1 : 1;
-    const x = (d: number) => (row.reverse ? w - d : d);
+    const y = lanes[i];
+    const branch = hub && approach(hub, w, y, headWidth, !!row.reverse);
+    const dir = !hub && row.reverse ? -1 : 1;
+    const x = (d: number) => (dir < 0 ? w - d : d);
     const at = routePositions(row);
     const stops = row.stops.map((spec, j) => {
       const end = j === 0 || j === at.length - 1;
-      const radius = spec.radius ?? (end ? endRadius : stopRadius);
+      const bend =
+        !!hub && j === at.length - 1 && !spec.label?.text && !spec.caption?.text && spec.radius === undefined;
+      const radius = bend ? 0 : (spec.radius ?? (end ? endRadius : stopRadius));
       const center = {x: x(at[j] * w), y};
       return {
         spec,
@@ -59,8 +65,9 @@ export function routeLayout(m: RouteStripMark) {
         center,
         end,
         radius,
+        bend,
         desired: radius,
-        fill: spec.fill ?? (end ? "#cccccc" : "#e6e6e6"),
+        fill: spec.fill ?? ((end && !hub) || (!end && hub) ? "#cccccc" : "#e6e6e6"),
       };
     });
     // Close proportional stations must keep their exact centres. Reduce
@@ -87,10 +94,9 @@ export function routeLayout(m: RouteStripMark) {
       b.radius = available - left;
     }
     const tip = Math.max(0, w - stops.at(-1)!.radius);
-    const headLength = Math.min(
-      m.headLength ?? height * 0.72,
-      Math.max(0, tip - w * at[at.length - 2] - stops.at(-2)!.radius) * 0.7,
-    );
+    const headLength = hub
+      ? 0
+      : Math.min(m.headLength ?? height * 0.72, Math.max(0, tip - w * at[at.length - 2] - stops.at(-2)!.radius) * 0.7);
     const neck = tip - headLength;
     const points = [
       {x: x(0), y: y - half},
@@ -101,7 +107,7 @@ export function routeLayout(m: RouteStripMark) {
       {x: x(neck), y: y + half},
       {x: x(0), y: y + half},
     ];
-    const path = polyline(...points) + "Z";
+    const path = branch?.path ?? polyline(...points) + "Z";
     const labels: {
       j: number;
       field: "caption" | "label" | "distance";
@@ -129,7 +135,7 @@ export function routeLayout(m: RouteStripMark) {
         const d = field === "distance" ? legs[j - 1] : undefined;
         // Move an automatic caption outside a short leg. A manually placed
         // distance always wins and retains its original attachment point.
-        let dy = 0;
+        let dy = d && hub ? (spec.below ? -1 : 1) * (half + size * 0.68) : 0;
         if (d && labelBox(text, origin, size).width > d.room) {
           const under = !(spec.below || stops[j - 1].spec.below);
           const direction = under ? 1 : -1;
@@ -148,9 +154,9 @@ export function routeLayout(m: RouteStripMark) {
         labels.push({j, field, text, origin, size, dy, box: labelBox(text, origin, size, 0, dy)});
       }
     }
-    return {i, row, y, dir, stops, legs, labels, path, headLength, neck: x(neck), tip: x(tip)};
+    return {i, row, y, dir, stops, legs, labels, path, branch, headLength, neck: x(neck), tip: x(tip)};
   });
-  return {rows, fs, sw, width: w, gap, height, headWidth, endRadius, stopRadius};
+  return {rows, fs, sw, width: w, hub, gap, height, headWidth, endRadius, stopRadius};
 }
 export type RouteLayout = ReturnType<typeof routeLayout>;
 
@@ -165,7 +171,7 @@ export function fitRouteWidth(m: RouteStripMark, layout = routeLayout(m)) {
       const a = stops[j - 1],
         b = stops[j];
       const d = distance?.text ? labelBox(distance, a.center, layout.fs * 0.92) : undefined;
-      const arrow = b.end ? (m.headLength ?? layout.height * 0.72) : 0;
+      const arrow = b.end && !m.hub ? (m.headLength ?? layout.height * 0.72) : 0;
       const room = a.desired + b.desired + arrow + Math.max(arrow * 0.46, layout.fs * 0.3 + (d?.width ?? 0));
       width = Math.max(width, room / (b.at - a.at));
     }

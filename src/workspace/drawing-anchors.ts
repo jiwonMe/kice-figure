@@ -67,7 +67,9 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       break;
     }
     case "routeStrip": {
-      for (const {row, stops} of routeLayout(m).rows)
+      const g = routeLayout(m);
+      if (g.hub) point(g.hub.center, g.hub.label.text || "공통 지점", "hub");
+      for (const {row, stops} of g.rows)
         for (const {spec, center} of stops) point(center, spec.caption?.text || spec.label?.text || row.id + " " + spec.id, "stop:" + JSON.stringify([row.id, spec.id]));
       break;
     }

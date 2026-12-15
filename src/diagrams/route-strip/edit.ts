@@ -5,12 +5,14 @@ import {routeRows, routeStops, type RouteRow, type RouteStop, type RouteStripMar
 
 export type RouteChange = {next: Strip; key?: string; keys?: string[]};
 export type RouteTextField = "caption" | "label" | "distance";
+export const hubKey = "rsText:hub";
 export const rowKey = (i: number) => "rsRow:" + i;
 export const stopKey = (i: number, j: number) => "rsStop:" + i + ":" + j;
 export const legKey = (i: number, j: number) => "rsLeg:" + i + ":" + j;
 export const routeTextKey = (i: number, j: number, field: RouteTextField) => "rsText:" + i + ":" + j + ":" + field;
 export function routeStripPart(m: Strip, key?: string) {
   if (!key?.startsWith("rs")) return;
+  if (key === hubKey && m.hub) return {kind: "hub" as const, i: 0, row: m.rows[0], path: ["hub", "label"]};
   const [kind, r, s, k] = key.split(":");
   const i = Number(r),
     j = Number(s);
@@ -61,7 +63,7 @@ export function addRoute(m: Strip, i: number, copy = false): RouteChange {
   delete first.at;
   const stops = copy
     ? structuredClone(row.stops)
-    : [first, {id: nextId([first], "S"), label: {text: "도착"}, distance: {text: "30 km"}}];
+    : [first, {id: nextId([first], "S"), ...(!m.hub && {label: {text: "도착"}}), distance: {text: "30 km"}}];
   const rows = m.rows.slice();
   rows.splice(i + 1, 0, copy ? {...row, id, stops} : {id, stops});
   return {next: {...m, rows}, key: rowKey(i + 1)};
@@ -92,6 +94,7 @@ export function insertStop(m: Strip, i: number, j: number, fraction = 0.5): Rout
 export function removeRouteStripPart(m: Strip, key: string): Strip | undefined {
   const part = routeStripPart(m, key);
   if (!part) return;
+  if (part.kind === "hub") return toggleRouteHub(m);
   const {i, row} = part;
   if (part.kind === "row") return m.rows.length < 2 ? m : {...m, rows: m.rows.filter((_, n) => n !== i)};
   const {j} = part;
@@ -167,4 +170,31 @@ export function moveStops(
     };
   });
   return {...m, rows};
+}
+/** Turn a repeated destination into one linked label. Distinct names stay
+ * as labelled junctions rather than being silently discarded. */
+export function toggleRouteHub(m: Strip): Strip {
+  if (m.hub) {
+    const {hub, ...strip} = m;
+    return {
+      ...strip,
+      rows: m.rows.map((row) => {
+        const end = row.stops.at(-1)!;
+        return end.label?.text || end.caption?.text
+          ? row
+          : {...row, stops: row.stops.with(-1, {...end, label: structuredClone(hub.label)})};
+      }),
+    };
+  }
+  const first = m.rows[0].stops.at(-1)!.label;
+  const same = first?.text && m.rows.every((row) => JSON.stringify(row.stops.at(-1)!.label) === JSON.stringify(first));
+  return {
+    ...m,
+    hub: {label: same ? structuredClone(first) : {text: "도착"}},
+    rows: m.rows.map((row) => {
+      if (!same) return row;
+      const {label, ...end} = row.stops.at(-1)!;
+      return {...row, stops: row.stops.with(-1, end)};
+    }),
+  };
 }

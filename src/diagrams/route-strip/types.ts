@@ -21,7 +21,24 @@ export interface RouteRow {
   dy?: number;
   reverse?: boolean;
   spacing?: "equal" | "distance";
+  stroke?: string;
   fill?: string;
+}
+/** The optional shared node is separate from the measured stops. If the
+ * final stop is unlabelled it is just the bend into the shared node. */
+export interface RouteHub {
+  label: OffsetLabel;
+  /** Horizontal distance from the end of the measured strip to the hub centre. */
+  reach?: number;
+  /** Shift from the middle of the outermost rows, in print units. */
+  dy?: number;
+  radius?: number;
+  gap?: number;
+  fill?: string;
+  squareStops?: boolean;
+  lineWidth?: number;
+  headWidth?: number;
+  headLength?: number;
 }
 /** Compare a sequence of stops. The endpoints, distance strings and all
  * intermediate points are editable independently, in a single document layer. */
@@ -30,6 +47,7 @@ export interface RouteStripMark extends DiagramPoint {
   name?: string;
   width: number;
   rows: RouteRow[];
+  hub?: RouteHub;
   rowGap?: number;
   height?: number;
   headLength?: number;

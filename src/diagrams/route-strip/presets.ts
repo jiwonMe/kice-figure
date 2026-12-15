@@ -1,5 +1,5 @@
 import type {RouteStripMark, RouteRow, RouteStop} from "./types.js";
-export type RoutePreset = "routeStrip" | "directRoute" | "compareRoutes";
+export type RoutePreset = "routeStrip" | "directRoute" | "compareRoutes" | "routeHub";
 export function makeRouteStrip(cx: number, cy: number, unit = 1, kind: RoutePreset = "routeStrip"): RouteStripMark {
   const u = (v: number) => +(unit * v).toFixed(4);
   const empty = kind === "directRoute";
@@ -11,6 +11,28 @@ export function makeRouteStrip(cx: number, cy: number, unit = 1, kind: RoutePres
     stops.push({id: "S" + (stops.length + 1), label: {text: destination}, distance: {text: dist.at(-1)!}});
     rows.push({id: "R" + (rows.length + 1), stops});
   };
+  if (kind === "routeHub") {
+    add("(가)", ["나들목 A", "분기점 B"], ["29 km", "22 km", "20 km"]);
+    add("(나)", ["나들목 C", "분기점 D"], ["38 km", "36 km", "41 km"]);
+    add("(다)", ["휴게소 E", "나들목 F"], ["39 km", "38 km", "43 km"]);
+    for (const row of rows) {
+      const last = row.stops.at(-1)!;
+      row.stops[0].label = last.label;
+      delete last.label;
+    }
+    return {
+      type: "routeStrip",
+      name: "공통 도착지 경로",
+      x: cx - u(214),
+      y: cy - u(92),
+      width: u(354),
+      rowGap: u(92),
+      rows,
+      hub: {label: {text: "도착"}},
+      fontSize: u(20),
+      strokeWidth: u(0.94),
+    };
+  }
   if (empty) add("도착", [], ["30 km"]);
   else if (kind === "compareRoutes") {
     add("(가)", ["나들목 A", "나들목 B"], ["17 km", "39 km", "60 km"]);

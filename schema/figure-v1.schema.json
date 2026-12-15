@@ -19591,6 +19591,10 @@
               "reverse": {
                 "type": "boolean"
               },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
               "spacing": {
                 "enum": [
                   "equal",
@@ -19609,6 +19613,149 @@
           },
           "minItems": 1,
           "maxItems": 16
+        },
+        "hub": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "font": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "fill": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "dx": {
+                  "type": "number"
+                },
+                "dy": {
+                  "type": "number"
+                },
+                "fontSize": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "mathSize": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
+                "leading": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "emptyLineHeight": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "box": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "width": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "height": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "corner": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "width",
+                    "height"
+                  ]
+                },
+                "circle": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "leader": {
+                  "type": "boolean"
+                },
+                "leaderPath": {
+                  "enum": [
+                    "xFirst",
+                    "yFirst"
+                  ]
+                },
+                "leaderLine": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 256
+                },
+                "leaderGap": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "knockout": {
+                  "type": "boolean"
+                },
+                "haloWidth": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "text"
+              ]
+            },
+            "reach": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "dy": {
+              "type": "number"
+            },
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "gap": {
+              "type": "number",
+              "minimum": 0
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "squareStops": {
+              "type": "boolean"
+            },
+            "lineWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "headLength": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "headWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "label"
+          ]
         },
         "rowGap": {
           "type": "number",

@@ -1,4 +1,6 @@
 import {
+  Merge,
+  Split,
   ArrowLeftRight,
   Copy,
   Plus,
@@ -17,6 +19,8 @@ import type { SelectionTools } from '../../canvas/useSelection'
 import { DropdownMenuItem } from '../../components/ui/dropdown-menu'
 import {
   addRoute,
+  toggleRouteHub,
+  hubKey,
   insertStop,
   removeRouteStripPart,
   routeStripPart,
@@ -45,7 +49,7 @@ export function RouteStripMenu({ tools: t }: { tools: SelectionTools }) {
     last = parts.at(-1),
     i = last?.i ?? 0
   const { row, stops, legs } = g.rows[i]
-  const j = last && last.kind !== 'row' ? last.j : 0
+  const j = last && last.kind !== 'row' && last.kind !== 'hub' ? last.j : 0
   const rows = parts.length ? [...new Set(parts.map((p) => p.i))] : [i]
   const menu = (title: string, Icon: typeof Plus, run: () => RouteChange) => (
     <DropdownMenuItem key={title} onSelect={() => t.editJourney(run())}>
@@ -54,6 +58,22 @@ export function RouteStripMenu({ tools: t }: { tools: SelectionTools }) {
     </DropdownMenuItem>
   )
   const items = []
+  if (m.hub || m.rows.length > 1)
+    items.push(
+      menu(m.hub ? '도착지 분리' : '도착지 하나로 모으기', m.hub ? Split : Merge, () => ({
+        next: toggleRouteHub(m),
+        key: m.hub ? rowKey(i) : hubKey,
+      })),
+    )
+  if (last?.kind === 'hub') {
+    items.push(
+      menu('도착지 위치 초기화', RotateCcw, () => {
+        const { dy, reach, ...hub } = m.hub!
+        return { next: { ...m, hub }, key: hubKey }
+      }),
+    )
+    return <>{items}</>
+  }
   const allStops = parts.length > 0 && parts.every((p) => p.kind === 'stop' && !p.end)
   if (parts.length < 2) {
     if (row.stops.length < routeStops) {
@@ -66,7 +86,12 @@ export function RouteStripMenu({ tools: t }: { tools: SelectionTools }) {
       items.push(menu('경유지 추가', MapPinPlus, () => insertStop(m, i, leg)))
     }
     if (last?.kind === 'stop' && last.stop.label)
-      items.push(menu('원 안 글자 옮기기', CaseSensitive, () => ({ next: m, key: routeTextKey(i, j, 'label') })))
+      items.push(
+        menu(g.hub?.squareStops ? '기호 안 글자 옮기기' : '원 안 글자 옮기기', CaseSensitive, () => ({
+          next: m,
+          key: routeTextKey(i, j, 'label'),
+        })),
+      )
     if (last?.kind === 'text')
       items.push(
         menu('글자 위치 초기화', RotateCcw, () => {

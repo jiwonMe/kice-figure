@@ -3,6 +3,10 @@ import {
   ArrowLeft,
   ArrowRight,
   Route,
+  Merge,
+  Circle,
+  Square,
+  Split,
   Plus,
   Trash2,
   Copy,
@@ -18,6 +22,8 @@ import {
 } from '../../../src/diagrams/route-strip/types'
 import {
   addRoute,
+  toggleRouteHub,
+  hubKey,
   patchStop,
   insertStop,
   routeStripPart,
@@ -38,8 +44,9 @@ import { OffsetFields } from '../../properties/OffsetFields'
 import './strip.css'
 
 type Props = ScienceProps<Strip>
-function title(row: RouteRow) {
+function title(row: RouteRow, m: Strip) {
   const name = (i: number) => row.stops.at(i)?.label?.text || row.stops.at(i)?.caption?.text || row.stops.at(i)!.id
+  if (m.hub) return name(0) + (row.reverse ? ' ← ' : ' → ') + m.hub.label.text
   return row.reverse ? name(-1) + ' ← ' + name(0) : name(0) + ' → ' + name(-1)
 }
 function Rows({ m, i, choose }: { m: Strip; i: number; choose: (i: number) => void }) {
@@ -49,7 +56,7 @@ function Rows({ m, i, choose }: { m: Strip; i: number; choose: (i: number) => vo
       {m.rows.map((r, n) => (
         <button key={r.id} aria-pressed={n === i} onClick={() => choose(n)} title={'경로 ' + (n + 1) + ' 선택'}>
           <span>{n + 1}</span>
-          <span>{title(r)}</span>
+          <span>{title(r, m)}</span>
           <span>{routeTotal(r)}</span>
         </button>
       ))}
@@ -73,7 +80,9 @@ function DataPanel({ initial, mark: m, base, update }: Props & { initial: number
         배치됩니다.
       </p>
       <p className="science-help">
-        지점명은 양 끝의 원 안과 경유지 위에 표시됩니다. 보조 글자는 반대쪽 자리입니다.
+        {m.hub
+          ? '마지막 지점명은 비워 두면 공통 도착지로 연결됩니다. 이름을 입력하면 합류점에도 기호가 생깁니다.'
+          : '지점명은 양 끝의 원 안과 경유지 위에 표시됩니다. 보조 글자는 반대쪽 자리입니다.'}
       </p>
     </>
   )
@@ -87,7 +96,7 @@ function Stop({ i, j, geometry: g, props }: { i: number; j: number; geometry: Ro
   const p = ['rows', i, 'stops', j]
   const part = routeStripPart(m, focusPart)
   const leg = part?.kind === 'leg' || (part?.kind === 'text' && part.field === 'distance')
-  const name = !j ? '출발지' : end ? '도착지' : '경유지 ' + j
+  const name = !j ? '출발지' : end ? (m.hub ? '합류점' : '도착지') : '경유지 ' + j
   const dist = !!j && (
     <InspectorText
       key={s.id}
@@ -147,7 +156,7 @@ function Stop({ i, j, geometry: g, props }: { i: number; j: number; geometry: Ro
             key={k}
             p={[...p, k]}
             value={s[k]}
-            label={k === 'label' ? '원 안 글자' : '지점명'}
+            label={k === 'label' ? (g.hub?.squareStops ? '기호 안 글자' : '원 안 글자') : '지점명'}
             fs={g.fs * (k === 'label' ? 1 : 0.86)}
           />
         )
@@ -164,8 +173,14 @@ function Stop({ i, j, geometry: g, props }: { i: number; j: number; geometry: Ro
         />
       )}
       {!!s.caption && toggle([...p, 'below'], '지점명을 아래에')}
-      {num([...p, 'radius'], '이 지점 반지름', radius, 1, 200)}
-      {text([...p, 'fill'], '지점 색', fill)}
+      {stops[j].bend ? (
+        <p className="science-help">기호 안 글자를 넣으면 이 위치에 합류점이 표시됩니다.</p>
+      ) : (
+        <>
+          {num([...p, 'radius'], g.hub?.squareStops ? '이 지점 반폭' : '이 지점 반지름', radius, 1, 200)}
+          {text([...p, 'fill'], '지점 색', fill)}
+        </>
+      )}
       <div className="science-row">
         {!end && s.at != null && (
           <button onClick={() => clear([...p, 'at'])}>
@@ -196,7 +211,7 @@ export function RouteControls(props: Props) {
   const part = routeStripPart(m, focusPart),
     i = part?.i ?? 0
   if (dataTab) return <DataPanel initial={i} {...props} />
-  const j = part && part.kind !== 'row' ? part.j : undefined
+  const j = part && part.kind !== 'row' && part.kind !== 'hub' ? part.j : undefined
   const g = routeLayout(m),
     r = g.rows[i],
     row = r.row
@@ -210,6 +225,52 @@ export function RouteControls(props: Props) {
       : Math.max(1, Math.min(r.stops.length - 1, j + (part?.kind === 'leg' ? 0 : 1)))
   return (
     <>
+      {(g.hub || m.rows.length > 1) && (
+        <Section name="공통 도착지">
+          {g.hub && (
+            <>
+              {text(['hub', 'label', 'text'], '도착지 이름')}
+              <div className="science-row" role="group" aria-label="지점 모양">
+                <button aria-pressed={g.hub.squareStops} onClick={() => fields.set(['hub', 'squareStops'], true)}>
+                  <Square />
+                  네모 지점
+                </button>
+                <button
+                  aria-pressed={!g.hub.squareStops}
+                  onClick={() => fields.set(['hub', 'squareStops'], false)}
+                >
+                  <Circle />
+                  원형 지점
+                </button>
+              </div>
+              {num(['hub', 'radius'], '도착지 반지름', g.hub.radius, 1, 400)}
+              {num(['hub', 'gap'], '화살촉과 원 간격', g.hub.gap, 0, 500)}
+              <details className="science-detail">
+                <summary>거리와 위치</summary>
+                {num(['hub', 'reach'], '합류 구간 너비', g.hub.reach, g.hub.minReach, 3000)}
+                {num(['hub', 'dy'], '중앙에서 세로 이동', 0, -2000, 2000)}
+                {num(['hub', 'label', 'fontSize'], '이름 크기', g.fs, 1, 200)}
+                {text(['hub', 'fill'], '도착지 색', g.hub.fill)}
+              </details>
+            </>
+          )}
+          <div className="science-row">
+            <button onClick={() => selectPart(m.hub ? rowKey(i) : hubKey, toggleRouteHub(m))}>
+              {g.hub ? (
+                <>
+                  <Split />
+                  도착지 분리
+                </>
+              ) : (
+                <>
+                  <Merge />
+                  도착지 하나로 모으기
+                </>
+              )}
+            </button>
+          </div>
+        </Section>
+      )}
       {j != null && <Stop i={i} j={j} props={props} geometry={g} />}
       <Section name={m.rows.length === 1 ? '이동 경로' : '경로 비교'}>
         <Rows m={m} i={i} choose={(n) => selectPart(rowKey(n))} />
@@ -222,7 +283,7 @@ export function RouteControls(props: Props) {
                 title={'경로 ' + (i + 1) + ' 지점 ' + (k + 1) + ' 선택'}
               >
                 <span style={{ background: r.stops[k].fill }} />
-                <span>{s.caption?.text || s.label?.text || s.id}</span>
+                <span>{s.caption?.text || s.label?.text || (r.stops[k].bend ? '합류점' : s.id)}</span>
               </button>
               {k > 0 && (
                 <button
@@ -265,7 +326,7 @@ export function RouteControls(props: Props) {
           )}
         </div>
         <p className="science-help">
-          원은 좌우로, 경로는 위아래로 끕니다. 글자를 더블클릭하거나 데이터 탭에 지점표를 붙여넣으세요.
+          지점은 좌우로, 경로는 위아래로 끕니다. 글자를 더블클릭하거나 데이터 탭에 지점표를 붙여넣으세요.
         </p>
       </Section>
       <Section name={'경로 ' + (i + 1) + ' 배치' + (routeTotal(row) ? ' · ' + routeTotal(row) : '')}>
@@ -295,9 +356,11 @@ export function RouteControls(props: Props) {
             )}
           </>
         )}
-        {toggle(['rows', i, 'reverse'], '오른쪽에서 출발')}
+        {toggle(['rows', i, 'reverse'], m.hub ? '공통 지점에서 출발' : '오른쪽에서 출발')}
         {num(['rows', i, 'dy'], '경로 세로 이동', 0, -2000, 2000)}
-        {text(['rows', i, 'fill'], '화살표 색', 'white')}
+        {m.hub
+          ? text(['rows', i, 'stroke'], '경로 색', '#111111')
+          : text(['rows', i, 'fill'], '화살표 색', 'white')}
       </Section>
       <Section name="전체 크기">
         {num(['width'], '경로 너비', m.width, 1, 4000)}
@@ -310,11 +373,17 @@ export function RouteControls(props: Props) {
           </div>
         )}
         {m.rows.length > 1 && num(['rowGap'], '경로 간격', g.gap, 1, 1000)}
-        {num(['height'], '화살표 두께', g.height, 1, 200)}
-        {num(['headLength'], '화살촉 길이', m.headLength ?? g.height * 0.72, 1, 200)}
-        {num(['headWidth'], '화살촉 폭', g.headWidth, g.height, 400)}
-        {num(['endRadius'], '양 끝 반지름', g.endRadius, 1, 200)}
-        {num(['stopRadius'], '경유지 반지름', g.stopRadius, 1, 200)}
+        {num(g.hub ? ['hub', 'lineWidth'] : ['height'], '화살표 두께', g.height, 0.1, 200)}
+        {num(
+          g.hub ? ['hub', 'headLength'] : ['headLength'],
+          '화살촉 길이',
+          g.hub?.headLength ?? m.headLength ?? g.height * 0.72,
+          1,
+          200,
+        )}
+        {num(g.hub ? ['hub', 'headWidth'] : ['headWidth'], '화살촉 폭', g.headWidth, g.height, 400)}
+        {num(['endRadius'], g.hub?.squareStops ? '끝 지점 반폭' : '양 끝 반지름', g.endRadius, 1, 200)}
+        {num(['stopRadius'], g.hub?.squareStops ? '경유지 반폭' : '경유지 반지름', g.stopRadius, 1, 200)}
         {num(['fontSize'], '기본 글자 크기', g.fs, 1, 180)}
         {num(['strokeWidth'], '윤곽 굵기', g.sw, 0.1, 20)}
       </Section>

@@ -56,10 +56,17 @@ export function diagonalLayout({w, h, fontSize = 18, padding = 4, dx = 0, dy = 0
   if (d.fit !== false) {
     texts.forEach((text, i) => {
       if (!text) return;
-      const width = Math.max(...text.split("\n").map((line) => printLabelWidth(line, 20) / 20));
-      const depth = 1 + (lineCount[i] - 1) * 1.1;
       const room = w * (1 - py / h) - px - Math.min(2, w * 0.045);
-      size = Math.min(size, (h * 0.5 - py) / depth, room / (width + (w * depth) / h));
+      const lines = text.split("\n");
+      // Opposite corners can share vertical space. Reserve only the part
+      // of each line that actually approaches the oblique divider.
+      size = Math.min(size, (h - 2 * py) / (1 + (lines.length - 1) * 1.1));
+      for (const [n, line] of lines.entries()) {
+        if (!line.trim()) continue;
+        const depth = 1 + (i === 0 ? n : lines.length - 1 - n) * 1.1;
+        const width = printLabelWidth(line, 20) / 20;
+        size = Math.min(size, room / (width + (w * depth) / h));
+      }
     });
   }
   const lineHeight = size * 1.1;
@@ -73,7 +80,7 @@ export function diagonalLayout({w, h, fontSize = 18, padding = 4, dx = 0, dy = 0
       x: (right ? w - px : px) + dx,
       y: top + size / 2 + dy,
       center: top + block / 2 + dy,
-      width: Math.max(1, w * (1 - (py + block) / h) - px),
+      width: Math.max(1, w * (1 - (py + size) / h) - px),
     };
   });
   return {size, lineHeight, labels};

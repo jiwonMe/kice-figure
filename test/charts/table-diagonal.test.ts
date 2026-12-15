@@ -123,3 +123,14 @@ test("table and sheet paste retain both triangular cells, merged spans, numbers 
   assert.deepEqual(cellGrid(merged).view(1, 0).cell, {text: 12, colSpan: 3});
   assertFigureSchema(doc(mergeCells(split, cellGrid(split).cells.slice(0, 3))));
 });
+test("a narrow line near the diagonal can share the height with the opposite label", () => {
+  const cell = {w: 175.17, h: 57.32, fontSize: 19.59, padding: 5};
+  const d = {top: "지역", bottom: "교통\n관련 시설", insetY: 4.84};
+  const a = diagonalLayout(cell, d);
+  const b = diagonalLayout(cell, {...d, bottom: "관련 시설\n교통"});
+  assert.ok(a.size > 17.5 && b.size < a.size);
+  const c = diagonalLayout(cell, {top: "관련 시설\n교통", bottom: d.top, insetY: d.insetY, direction: "up"});
+  assert.equal(c.size, a.size);
+  assert.ok(a.labels[1].y < cell.h / 2 && a.labels[1].y + a.lineHeight < cell.h);
+  assert.equal(diagonalLayout(cell, {...d, fit: false}).size, 19.59);
+});

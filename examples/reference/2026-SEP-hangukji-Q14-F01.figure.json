@@ -1,0 +1,264 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 778, "height": 630},
+  "description": "2026-SEP-hangukji-Q14-F01 · 행정구역·국가 식별도 · 여객 통행·수송량과 교통 관련 시설 · 2025년 1월 SGIS 시군구 경계를 기준으로 도서와 해안선을 단순화했다. 그래프는 원본의 막대 경계에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "columnChart",
+      "x": 60.28,
+      "y": 223.37,
+      "width": 403.88,
+      "height": 183.92,
+      "barWidth": 29.74,
+      "max": 100,
+      "mode": "percent",
+      "series": [
+        {"id": "S1", "label": {"text": "30km 미만", "fontSize": 17.48}, "strokeWidth": 0.75, "fill": "#ffffff"},
+        {"id": "S2", "label": {"text": "30∼150km 미만", "fontSize": 17.48}, "strokeWidth": 0.75, "fill": "#b1b1b1"},
+        {
+          "id": "S3",
+          "label": {"text": "150∼420km 미만", "fontSize": 17.48},
+          "strokeWidth": 0.75,
+          "fill": "#ffffff",
+          "pattern": {"kind": "hatch", "angle": -58, "spacing": 5.91, "size": 1.04}
+        },
+        {"id": "S4", "label": {"text": "420km 이상", "fontSize": 17.48}, "strokeWidth": 0.75, "fill": "#4c4c4c"}
+      ],
+      "groups": [
+        {
+          "at": 0.1887777,
+          "label": {"text": "(가)", "dx": -29.4, "dy": 0, "fontSize": 23.55},
+          "values": [{"value": 37.53}, {"value": 42}, {"value": 20.12}, {"value": 0.35}]
+        },
+        {
+          "at": 0.5019574,
+          "label": {"text": "(나)", "dx": -29.4, "dy": 0, "fontSize": 23.55},
+          "values": [{"value": 1.74}, {"value": 34.66}, {"value": 62.9}, {"value": 0.7}]
+        },
+        {
+          "at": 0.8125272,
+          "label": {"text": "(다)", "dx": -29.4, "dy": 0, "fontSize": 23.55},
+          "values": [{"value": 0}, {"value": 0}, {"value": 50.83}, {"value": 49.17}]
+        }
+      ],
+      "horizontal": true,
+      "frame": "box",
+      "arrow": false,
+      "strokeWidth": 1,
+      "fontSize": 23.55,
+      "ticks": [
+        {"at": 0, "label": {"text": "0", "dx": 0, "dy": 12.62, "fontSize": 21.23}, "length": 0},
+        {"at": 20, "label": {"text": "20", "dx": 0, "dy": 12.62, "fontSize": 21.23}, "length": 0},
+        {"at": 40, "label": {"text": "40", "dx": 0, "dy": 12.62, "fontSize": 21.23}, "length": 0},
+        {"at": 60, "label": {"text": "60", "dx": 0, "dy": 12.62, "fontSize": 21.23}, "length": 0},
+        {"at": 80, "label": {"text": "80", "dx": 0, "dy": 12.62, "fontSize": 21.23}, "length": 0},
+        {"at": 100, "label": {"text": "100", "dx": 0, "dy": 12.62, "fontSize": 21.23}, "length": 0}
+      ],
+      "legend": {
+        "x": 29.8,
+        "y": 28.16,
+        "width": 344.09,
+        "columns": 2,
+        "swatchWidth": 13.14,
+        "swatchHeight": 13.15,
+        "rowHeight": 26.41,
+        "gap": 11.58,
+        "padding": 1.13,
+        "paddingX": 12.5,
+        "columnGap": 8.13,
+        "strokeWidth": 0.93
+      },
+      "valueTitle": {"text": "(%)", "dx": 32.8, "dy": 12.21, "fontSize": 19.92},
+      "title": {"text": "〈통행 거리대별 여객 통행량 비율〉", "dx": 0, "dy": -23.19, "fontSize": 19.76},
+      "name": "통행 거리대별 비율",
+      "grid": true,
+      "gridDash": [4.02, 2.28],
+      "gridStroke": "#242424",
+      "gridWidth": 0.82
+    },
+    {
+      "type": "columnChart",
+      "x": 577.59,
+      "y": 269.45,
+      "width": 191.63,
+      "height": 197.28,
+      "barWidth": 28.51,
+      "max": 10,
+      "mode": "stacked",
+      "series": [{"id": "S1", "label": {"text": "연간 여객 수송량", "fontSize": 18}, "strokeWidth": 0.87, "fill": "#e5e5e5"}],
+      "groups": [
+        {"at": 0.2040912, "label": {"text": "(가)", "dx": 0, "dy": 21.98, "fontSize": 23.38}, "values": [{"value": 1.39}]},
+        {"at": 0.5003392, "label": {"text": "(나)", "dx": 0, "dy": 21.98, "fontSize": 23.38}, "values": [{"value": 9.48}]},
+        {"at": 0.795961, "label": {"text": "(다)", "dx": 0, "dy": 21.98, "fontSize": 23.38}, "values": [{"value": 3.64}]}
+      ],
+      "horizontal": false,
+      "frame": "box",
+      "arrow": false,
+      "strokeWidth": 1,
+      "fontSize": 23.38,
+      "ticks": [
+        {"at": 0, "label": {"text": "0", "dx": -11.3977, "dy": 0, "fontSize": 21.46}, "length": 0},
+        {"at": 2, "label": {"text": "2", "dx": -11.3977, "dy": 0, "fontSize": 21.46}, "length": 0},
+        {"at": 4, "label": {"text": "4", "dx": -11.3977, "dy": 0, "fontSize": 21.46}, "length": 0},
+        {"at": 6, "label": {"text": "6", "dx": -11.3977, "dy": 0, "fontSize": 21.46}, "length": 0},
+        {"at": 8, "label": {"text": "8", "dx": -11.3977, "dy": 0, "fontSize": 21.46}, "length": 0},
+        {"at": 10, "label": {"text": "10", "dx": -16.6554, "dy": 0, "fontSize": 21.46}, "length": 0}
+      ],
+      "valueTitle": {"text": "(천만 명)", "dx": -15.56, "dy": -22.5, "fontSize": 19.34},
+      "title": {"text": "〈연간 여객 수송량〉", "dx": 0, "dy": -56.41, "fontSize": 19.12},
+      "name": "연간 여객 수송량",
+      "grid": true,
+      "gridDash": [4.02, 2.28],
+      "gridStroke": "#242424",
+      "gridWidth": 0.82
+    },
+    {
+      "type": "text",
+      "name": "(2022)",
+      "encode": {
+        "update": {
+          "x": {"value": 8.6},
+          "y": {"value": 329.35},
+          "text": {"value": "(2022)"},
+          "fontSize": {"value": 17.55},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(한국교통연구원)",
+      "encode": {
+        "update": {
+          "x": {"value": 768},
+          "y": {"value": 329.35},
+          "text": {"value": "(한국교통연구원)"},
+          "fontSize": {"value": 17.55},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "koreaMap",
+      "x": 5,
+      "y": 374,
+      "width": 361,
+      "height": 249,
+      "level": "city",
+      "islandMinKm2": 0.44,
+      "detail": 0.12,
+      "strokeWidth": 0.58,
+      "stroke": "#242424",
+      "provinces": ["30", "36", "43", "44"],
+      "view": {"east": 983950.1, "north": 1834068.1, "km": 248.869466, "rotation": 0.0001},
+      "name": "충청 지방의 다섯 지역",
+      "fontSize": 21,
+      "regions": [
+        {"id": "44770", "fill": "#b2b2b2", "label": "A", "dx": 1, "dy": -2, "fontSize": 23.24, "haloWidth": 2.88},
+        {"id": "44130", "fill": "#b2b2b2", "label": "B", "dx": 2, "dy": -1, "fontSize": 23.24, "haloWidth": 2.88},
+        {"id": "43110", "fill": "#b2b2b2", "label": "C", "dx": -1, "dy": -1, "fontSize": 23.24, "haloWidth": 2.88},
+        {"id": "30", "fill": "#b2b2b2", "label": "D", "dx": 1, "dy": -0.5, "fontSize": 23.24, "haloWidth": 2.88},
+        {"id": "43800", "fill": "#b2b2b2", "label": "E", "dx": -1, "dy": 2, "fontSize": 23.24, "haloWidth": 2.88}
+      ],
+      "symbolDescriptions": true,
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 1.11, "dash": [3.68, 1.22, 1, 1.22]},
+      "provinceLines": {"strokeWidth": 1.14, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 29.77, "y": 244.74, "km": 25, "fontSize": 18.75, "strokeWidth": 2.03}
+    },
+    {
+      "name": "교통 관련 시설의 입지 여부",
+      "type": "table",
+      "x": 373.2,
+      "y": 388.29,
+      "columns": [{"width": 175.17}, {"width": 43.95}, {"width": 43.7}, {"width": 43.82}, {"width": 43.93}, {"width": 43.57}],
+      "rows": [
+        {
+          "height": 57.32,
+          "cells": [
+            {"diagonal": {"top": "지역", "bottom": "교통\n관련 시설", "insetY": 4.84}, "fontSize": 19.59, "lineHeight": 20.01},
+            {"text": "A", "fontSize": 22.72},
+            {"text": "B", "fontSize": 22.72},
+            {"text": "C", "fontSize": 22.72},
+            {"text": "D", "fontSize": 22.72},
+            {"text": "E", "fontSize": 22.72}
+          ],
+          "fill": "#e5e5e5"
+        },
+        {
+          "height": 35.94,
+          "cells": [
+            "(가) 이용 시설",
+            {"text": "○", "fontSize": 25.1, "padding": 2.1},
+            {"text": "×", "fontSize": 25.1, "padding": 2.1},
+            {"text": "×", "fontSize": 25.1, "padding": 2.1},
+            {"text": "×", "fontSize": 25.1, "padding": 2.1},
+            {"text": "○", "fontSize": 25.1, "padding": 2.1}
+          ]
+        },
+        {
+          "height": 35.11,
+          "cells": [
+            "(나) 이용 시설",
+            {"text": "○", "fontSize": 25.1, "padding": 2.1},
+            {"text": "×", "fontSize": 25.1, "padding": 2.1},
+            {"text": "○", "fontSize": 25.1, "padding": 2.1},
+            {"text": "○", "fontSize": 25.1, "padding": 2.1},
+            {"text": "×", "fontSize": 25.1, "padding": 2.1}
+          ]
+        },
+        {
+          "height": 35.02,
+          "cells": [
+            "(다) 이용 시설",
+            {"text": "×", "fontSize": 25.1, "padding": 2.1},
+            {"text": "○", "fontSize": 25.1, "padding": 2.1},
+            {"text": "○", "fontSize": 25.1, "padding": 2.1},
+            {"text": "○", "fontSize": 25.1, "padding": 2.1},
+            {"text": "○", "fontSize": 25.1, "padding": 2.1}
+          ]
+        }
+      ],
+      "fontSize": 20.47,
+      "lineHeight": 25.26,
+      "fit": true,
+      "strokeWidth": 1.07,
+      "padding": 5
+    },
+    {
+      "type": "examCard",
+      "name": "자료 설명",
+      "text": "* ○는 시설이 입지함을, ×는 시설이 입지하지 않음을\n   의미함.",
+      "x": 576.53,
+      "y": 578.57,
+      "width": 382.62,
+      "fontSize": 16.64,
+      "align": "justify",
+      "wrap": false,
+      "leading": 20.76,
+      "strokeWidth": 0,
+      "paddingX": 0,
+      "paddingY": 0
+    },
+    {
+      "type": "text",
+      "name": "* * 이용 시설은 각각 고속 철도역, 공항, 항만 중 하나임.",
+      "encode": {
+        "update": {
+          "x": {"value": 371.46},
+          "y": {"value": 610.47},
+          "text": {"value": "* * 이용 시설은 각각 고속 철도역, 공항, 항만 중 하나임."},
+          "fontSize": {"value": 16.28},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

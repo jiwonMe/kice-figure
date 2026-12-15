@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 343},
+  "description": "2024-CSAT-hangukji-Q08-F01 · 행정구역·국가 식별도 · 광주로 연결된 네 경로와 거리 · 2025년 1월 SGIS 시군구 경계를 기준으로 도서와 해안선을 단순화했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "name": "광주로 연결된 네 경로와 거리",
+      "type": "routeStrip",
+      "x": 31.16,
+      "y": 44.15,
+      "width": 317.39,
+      "rows": [
+        {
+          "id": "R1",
+          "stops": [
+            {"id": "S1", "label": {"text": "(가)", "fontSize": 21.4}},
+            {
+              "id": "S2",
+              "distance": {"text": "29km", "dy": 13.36, "fontSize": 19.41},
+              "at": 0.34683,
+              "caption": {"text": "순창 나들목", "fontSize": 19.2}
+            },
+            {
+              "id": "S3",
+              "distance": {"text": "22km", "dy": 13.36, "fontSize": 19.41},
+              "at": 0.7677,
+              "caption": {"text": "담양 분기점", "fontSize": 19.2}
+            },
+            {"id": "S4", "distance": {"text": "20km", "dy": 13.36, "fontSize": 19.41}}
+          ]
+        },
+        {
+          "id": "R2",
+          "stops": [
+            {"id": "S1", "label": {"text": "(나)", "fontSize": 21.4}},
+            {
+              "id": "S2",
+              "distance": {"text": "38km", "dy": 13.36, "fontSize": 19.41},
+              "at": 0.34683,
+              "caption": {"text": "부안 나들목", "fontSize": 19.2}
+            },
+            {
+              "id": "S3",
+              "distance": {"text": "36km", "dy": 13.36, "fontSize": 19.41},
+              "at": 0.7677,
+              "caption": {"text": "고창 분기점", "fontSize": 19.2}
+            },
+            {"id": "S4", "distance": {"text": "41km", "dy": 13.36, "fontSize": 19.41}}
+          ]
+        },
+        {
+          "id": "R3",
+          "stops": [
+            {"id": "S1", "label": {"text": "(다)", "fontSize": 21.4}},
+            {
+              "id": "S2",
+              "distance": {"text": "39km", "dy": 13.36, "fontSize": 19.41},
+              "at": 0.34683,
+              "caption": {"text": "순천 휴게소", "fontSize": 19.2}
+            },
+            {
+              "id": "S3",
+              "distance": {"text": "38km", "dy": 13.36, "fontSize": 19.41},
+              "at": 0.7677,
+              "caption": {"text": "곡성 나들목", "fontSize": 19.2}
+            },
+            {"id": "S4", "distance": {"text": "43km", "dy": 13.36, "fontSize": 19.41}}
+          ]
+        },
+        {
+          "id": "R4",
+          "stops": [
+            {"id": "S1", "label": {"text": "(라)", "fontSize": 21.4}},
+            {
+              "id": "S2",
+              "distance": {"text": "30km", "dy": 13.36, "fontSize": 19.41},
+              "at": 0.34683,
+              "caption": {"text": "무안 나들목", "fontSize": 19.2}
+            },
+            {
+              "id": "S3",
+              "distance": {"text": "3km", "dy": 13.36, "fontSize": 19.41},
+              "at": 0.7677,
+              "caption": {"text": "함평 분기점", "fontSize": 19.2}
+            },
+            {"id": "S4", "distance": {"text": "38km", "dy": 13.36, "fontSize": 19.41}}
+          ]
+        }
+      ],
+      "rowGap": 87.64,
+      "strokeWidth": 0.74,
+      "stopRadius": 9.11,
+      "endRadius": 21.22,
+      "fontSize": 19.36,
+      "hub": {
+        "label": {"text": "광주"},
+        "radius": 29.93,
+        "gap": 15.52,
+        "headWidth": 15.17,
+        "headLength": 13.05,
+        "lineWidth": 2.42,
+        "reach": 69.94
+      }
+    },
+    {
+      "type": "koreaMap",
+      "x": 474,
+      "y": 7,
+      "width": 284,
+      "height": 331,
+      "level": "city",
+      "islandMinKm2": 0.44,
+      "detail": 0.12,
+      "strokeWidth": 0.57,
+      "stroke": "#242424",
+      "provinces": ["29", "46", "52"],
+      "view": {"east": 943392.7, "north": 1681643.2, "km": 203.353246, "rotation": 0.4777},
+      "name": "호남 지방의 네 출발 지역",
+      "fontSize": 21,
+      "regions": [
+        {"id": "52190", "fill": "#7e7e7e"},
+        {"id": "52130", "fill": "#7e7e7e"},
+        {"id": "46130", "fill": "#7e7e7e"},
+        {"id": "46110", "fill": "#7e7e7e"}
+      ],
+      "symbolDescriptions": true,
+      "outline": {"mainland": true, "stroke": "#171717", "strokeWidth": 0.97, "dash": [3.68, 1.22, 1, 1.22]},
+      "provinceLines": {"strokeWidth": 1.16, "stroke": "#161616", "dash": [3.7, 1, 1, 1]},
+      "scaleBar": {"x": 20, "y": 33.43, "km": 25, "fontSize": 18.52, "strokeWidth": 1.97}
+    }
+  ]
+}
