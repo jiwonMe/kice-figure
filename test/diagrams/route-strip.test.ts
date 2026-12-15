@@ -257,3 +257,19 @@ test("combining and separating terminal names is reversible; independent destina
     near(n.hub![k]!, 2 * map.hub![k]!);
   assert.ok(relatedPresets("여러 출발지에서 공통 도착지로 가는 경로").includes("routeHub"));
 });
+test("an undirected section key grows with its endpoint captions and has no arrow head", async () => {
+  const m = makeRouteStrip(280, 120, 1, "sectionLegend");
+  const g = routeLayout(m);
+  assert.equal(g.rows[0].headLength, 0);
+  assert.equal(g.rows[0].path, "M0,0L52,0");
+  assert.equal(g.rows[0].stops[1].center.x, 52);
+  assert(g.box && g.box.height > 72 && g.box.width > 98);
+  assert((await renderSVG(valid(m))).includes("white"));
+  m.rows[0].stops[0].caption!.text = "조사 시작 지점";
+  m.line!.dash = [3, 2];
+  assert(routeLayout(m).box!.width > g.box.width);
+  const result = await renderSVG(valid(m));
+  assert(result.includes('stroke-dasharray="3,2"') && !/NaN|Infinity/.test(result));
+  delete m.line;
+  assert(routeLayout(m).rows[0].headLength > 0);
+});

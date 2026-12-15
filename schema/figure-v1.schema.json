@@ -19772,6 +19772,46 @@
             "label"
           ]
         },
+        "line": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "strokeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 1
+            },
+            "frame": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "paddingX": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "paddingY": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "strokeWidth": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "fill": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        },
         "rowGap": {
           "type": "number",
           "exclusiveMinimum": 0

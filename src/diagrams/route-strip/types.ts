@@ -48,6 +48,12 @@ export interface RouteStripMark extends DiagramPoint {
   width: number;
   rows: RouteRow[];
   hub?: RouteHub;
+  /** A plain, undirected measurement line. Hub branches keep their arrows. */
+  line?: {
+    strokeWidth?: number;
+    dash?: number[];
+    frame?: {paddingX?: number; paddingY?: number; strokeWidth?: number; fill?: string};
+  };
   rowGap?: number;
   height?: number;
   headLength?: number;

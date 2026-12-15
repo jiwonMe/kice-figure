@@ -58,6 +58,16 @@ export const routeStrip = object(
       },
       ["label"],
     ),
+    line: object({
+      strokeWidth: positive,
+      dash: list(positive, 1),
+      frame: object({
+        paddingX: {...number, minimum: 0},
+        paddingY: {...number, minimum: 0},
+        strokeWidth: positive,
+        fill: id,
+      }),
+    }),
     rowGap: positive,
     height: positive,
     headLength: positive,

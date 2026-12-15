@@ -3,13 +3,16 @@ import {routeLayout} from "./layout.js";
 import {DiagramPainter} from "../../graphics/diagram.js";
 import {offsetLabel} from "../../graphics/diagram-label.js";
 export function routeStrip(m: RouteStripMark) {
-  const {rows, sw, hub, height, fs} = routeLayout(m);
+  const {rows, sw, hub, height, fs, line, box} = routeLayout(m);
   const p = new DiagramPainter(sw);
+  if (box && line?.frame)
+    p.rect(box.x, box.y, box.width, box.height, line.frame.strokeWidth ?? sw, line.frame.fill ?? "white");
   for (const {path, stops, labels, row, branch} of rows) {
     if (branch) {
       p.path(path, height, undefined, row.stroke ?? "#111111");
       p.path(branch.head, 0, row.stroke ?? "#111111");
-    } else p.path(path, sw, row.fill ?? "white");
+    } else if (line) p.path(path, height, undefined, row.stroke ?? "black", "butt", line.dash);
+    else p.path(path, sw, row.fill ?? "white");
     for (const {
       center: {x, y},
       radius,

@@ -88,6 +88,7 @@ export type ObjectKind =
   | 'studyAreas'
   | 'fieldTripSheet' | 'capitalComparison' | 'capitalDistrict' | 'commuterPlot'
   | 'windMap'
+  | 'sectionLegend'
   | 'directRoute'
   | 'compareRoutes'
   | 'routeHub'
@@ -516,7 +517,7 @@ export function createObject(
       return makeExamDialogue(cx,cy,unit)
     case 'radarChart':
       return makeRadar(cx,cy,unit)
-    case 'routeStrip': case 'directRoute': case 'compareRoutes': case 'routeHub':
+    case 'routeStrip': case 'sectionLegend': case 'directRoute': case 'compareRoutes': case 'routeHub':
       return makeRouteStrip(cx, cy, unit, kind)
     case 'terrainProfile': case 'profileLevels': case 'flatProfile':
       return makeProfile(cx,cy,unit,kind)

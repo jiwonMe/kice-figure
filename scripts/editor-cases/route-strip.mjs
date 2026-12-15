@@ -15,6 +15,28 @@ async function edit(page, el, text, before) {
   await page.waitForTimeout(280);
 }
 export default {
+  async sectionLegend({page, fresh, insert, h, wait, shot, last, drag}) {
+    await fresh();
+    await insert("측선 범례");
+    const pad = h("범례 좌우 여백");
+    await pad.waitFor({timeout: 4300});
+    const m = await last();
+    assert.equal(m.rows[0].stops.length, 2);
+    await shot("section-key");
+    await drag(pad, 23, 0);
+    assert((await last()).line.frame.paddingX > m.line.frame.paddingX);
+    const target = page
+      .getByRole("button", {name: /경로 1 지점명 시점/})
+      .first()
+      .locator(".part-outline")
+      .first();
+    await edit(page, target, "시점", "시점\n또는\n종점");
+    assert.equal((await last()).rows[0].stops[0].caption.text, "시점");
+    await page.getByText("측선 점선", {exact: true}).locator("..").getByText("On", {exact: true}).click();
+    await wait(300);
+    assert.equal((await last()).line.dash.length, 2);
+    await shot("section-key-edit");
+  },
   async routeHub({page, fresh, insert, h, wait, shot, last, drag}) {
     await fresh();
     await insert("공통 도착지 경로");

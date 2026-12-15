@@ -38,10 +38,13 @@ export function routeLayout(m: RouteStripMark) {
   if (!m.rows.length || m.rows.length > routeRows || new Set(m.rows.map((row) => row.id)).size !== m.rows.length)
     throw Error("서로 다른 ID의 경로를 1~" + routeRows + "개 넣으세요.");
   const {width: w, fontSize: fs = 20, strokeWidth: sw = 1} = m;
+  const line = m.hub ? undefined : m.line;
   const gap = m.rowGap ?? fs * 4.65,
-    height = m.hub ? (m.hub.lineWidth ?? fs * 0.122) : (m.height ?? fs * 1.52),
+    height = line ? (line.strokeWidth ?? sw) : m.hub ? (m.hub.lineWidth ?? fs * 0.122) : (m.height ?? fs * 1.52),
     half = height / 2;
-  const headWidth = Math.max(height, m.hub ? (m.hub.headWidth ?? fs * 0.76) : (m.headWidth ?? height * 1.45));
+  const headWidth = line
+    ? height
+    : Math.max(height, m.hub ? (m.hub.headWidth ?? fs * 0.76) : (m.headWidth ?? height * 1.45));
   const lanes = m.rows.map((row, i) => i * gap + (row.dy ?? 0));
   const hub = routeHub(m, lanes, fs);
   const endRadius = m.endRadius ?? fs * 1.08,
@@ -94,9 +97,13 @@ export function routeLayout(m: RouteStripMark) {
       b.radius = available - left;
     }
     const tip = Math.max(0, w - stops.at(-1)!.radius);
-    const headLength = hub
-      ? 0
-      : Math.min(m.headLength ?? height * 0.72, Math.max(0, tip - w * at[at.length - 2] - stops.at(-2)!.radius) * 0.7);
+    const headLength =
+      hub || line
+        ? 0
+        : Math.min(
+            m.headLength ?? height * 0.72,
+            Math.max(0, tip - w * at[at.length - 2] - stops.at(-2)!.radius) * 0.7,
+          );
     const neck = tip - headLength;
     const points = [
       {x: x(0), y: y - half},
@@ -107,7 +114,7 @@ export function routeLayout(m: RouteStripMark) {
       {x: x(neck), y: y + half},
       {x: x(0), y: y + half},
     ];
-    const path = branch?.path ?? polyline(...points) + "Z";
+    const path = line ? polyline({x: 0, y}, {x: w, y}) : (branch?.path ?? polyline(...points) + "Z");
     const labels: {
       j: number;
       field: "caption" | "label" | "distance";
@@ -135,7 +142,7 @@ export function routeLayout(m: RouteStripMark) {
         const d = field === "distance" ? legs[j - 1] : undefined;
         // Move an automatic caption outside a short leg. A manually placed
         // distance always wins and retains its original attachment point.
-        let dy = d && hub ? (spec.below ? -1 : 1) * (half + size * 0.68) : 0;
+        let dy = d && (hub || line) ? (spec.below ? -1 : 1) * (half + size * 0.68) : 0;
         if (d && labelBox(text, origin, size).width > d.room) {
           const under = !(spec.below || stops[j - 1].spec.below);
           const direction = under ? 1 : -1;
@@ -156,7 +163,9 @@ export function routeLayout(m: RouteStripMark) {
     }
     return {i, row, y, dir, stops, legs, labels, path, branch, headLength, neck: x(neck), tip: x(tip)};
   });
-  return {rows, fs, sw, width: w, hub, gap, height, headWidth, endRadius, stopRadius};
+  const frame = line?.frame;
+  const box = frame && measurementBounds(rows, frame, fs, sw, height);
+  return {rows, fs, sw, width: w, hub, gap, height, headWidth, endRadius, stopRadius, line, box};
 }
 export type RouteLayout = ReturnType<typeof routeLayout>;
 
@@ -171,7 +180,7 @@ export function fitRouteWidth(m: RouteStripMark, layout = routeLayout(m)) {
       const a = stops[j - 1],
         b = stops[j];
       const d = distance?.text ? labelBox(distance, a.center, layout.fs * 0.92) : undefined;
-      const arrow = b.end && !m.hub ? (m.headLength ?? layout.height * 0.72) : 0;
+      const arrow = b.end && !m.hub && !m.line ? (m.headLength ?? layout.height * 0.72) : 0;
       const room = a.desired + b.desired + arrow + Math.max(arrow * 0.46, layout.fs * 0.3 + (d?.width ?? 0));
       width = Math.max(width, room / (b.at - a.at));
     }
@@ -183,4 +192,30 @@ export function fitRouteWidth(m: RouteStripMark, layout = routeLayout(m)) {
       }
   }
   return Math.ceil(width * 100) / 100;
+}
+/** Enclose the printed stations and measured caption bounds, including multi-line labels. */
+function measurementBounds(
+  rows: {stops: {center: Point; radius: number}[]; labels: {box: ReturnType<typeof labelBox>}[]}[],
+  frame: NonNullable<NonNullable<RouteStripMark["line"]>["frame"]>,
+  fs: number,
+  sw: number,
+  height: number,
+) {
+  let left = Infinity,
+    right = -Infinity,
+    top = Infinity,
+    bottom = -Infinity;
+  const add = ({x, y}: Point, rx: number, ry: number) => {
+    left = Math.min(left, x - rx);
+    right = Math.max(right, x + rx);
+    top = Math.min(top, y - ry);
+    bottom = Math.max(bottom, y + ry);
+  };
+  for (const row of rows) {
+    for (const q of row.stops) add(q.center, q.radius + sw / 2, Math.max(height / 2, q.radius + sw / 2));
+    for (const {box} of row.labels) add(box, box.width / 2, box.height / 2);
+  }
+  const px = frame.paddingX ?? fs * 0.52,
+    py = frame.paddingY ?? fs * 0.32;
+  return {x: left - px, y: top - py, width: right - left + 2 * px, height: bottom - top + 2 * py, px, py};
 }

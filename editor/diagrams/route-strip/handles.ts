@@ -105,7 +105,7 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
       routeTotal(row) ?? fmt(y),
       drop,
       { focus: key, cursor: 'ns-resize' },
-      { dir, path, origin: start, open: !!branch },
+      { dir, path, origin: start, open: !!branch || !!g.line },
     )
     for (const { j, mid, room, distance } of legs) {
       const leg = name + ' 구간 ' + j
@@ -265,7 +265,7 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         (dx, dy) => write(['hub', 'headLength'], fit(h.headLength - (dx * u.x + dy * u.y))),
         { ...dial, cursor },
       )
-    } else {
+    } else if (!g.line) {
       grip(
         dials,
         { x: neck, y: y + (sign * g.headWidth) / 2 },
@@ -294,10 +294,14 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         dials,
         { x: roomy.mid.x, y: y - half },
         'shaft',
-        name + ' 화살표 두께',
+        name + (g.line ? ' 측선 굵기' : ' 화살표 두께'),
         '위아래로 몸통 두께 조절',
         fmt(g.height),
-        (_, dy) => write(g.hub ? ['hub', 'lineWidth'] : ['height'], fit(g.height - 2 * dy, g.hub ? 0.1 : 1)),
+        (_, dy) =>
+          write(
+            g.line ? ['line', 'strokeWidth'] : g.hub ? ['hub', 'lineWidth'] : ['height'],
+            fit(g.height - 2 * dy, g.hub || g.line ? 0.1 : 1),
+          ),
         { ...dial, cursor: 'ns-resize' },
       )
     grip(
@@ -373,6 +377,25 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
       (_, dy) => write(['rowGap'], fit(g.gap + dy)),
       { cursor: 'ns-resize', keepSelection: true },
     )
+  }
+  if (g.box) {
+    const { x, y, width, height, px, py } = g.box
+    for (const wide of [true, false]) {
+      dials.push({
+        x: x + width * (wide ? 1 : 0.5),
+        y: y + height * (wide ? 0.5 : 1),
+        cursor: wide ? 'ew-resize' : 'ns-resize',
+        label: wide ? '범례 좌우 여백' : '범례 상하 여백',
+        focus: rowKey(0),
+        visual: { kind: 'deviceEdge', angle: wide ? 0 : 90, value: wide ? px : py },
+        drag(dx, dy, shift) {
+          const value = fit(wide ? px + dx : py + dy, 0)
+          return shift
+            ? write(['line', 'frame'], { ...m.line!.frame, paddingX: value, paddingY: value })
+            : write(['line', 'frame', wide ? 'paddingX' : 'paddingY'], value)
+        },
+      })
+    }
   }
   return [...links, ...stations, ...labels, ...dials]
 }

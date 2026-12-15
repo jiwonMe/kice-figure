@@ -1,7 +1,28 @@
 import type {RouteStripMark, RouteRow, RouteStop} from "./types.js";
-export type RoutePreset = "routeStrip" | "directRoute" | "compareRoutes" | "routeHub";
+export type RoutePreset = "routeStrip" | "sectionLegend" | "directRoute" | "compareRoutes" | "routeHub";
 export function makeRouteStrip(cx: number, cy: number, unit = 1, kind: RoutePreset = "routeStrip"): RouteStripMark {
   const u = (v: number) => +(unit * v).toFixed(4);
+  if (kind === "sectionLegend") {
+    const stop = (id: string): RouteStop => ({
+      id,
+      fill: "white",
+      below: true,
+      caption: {text: "시점\n또는\n종점", fontSize: u(17.5), leading: u(21), dy: u(23)},
+    });
+    return {
+      type: "routeStrip",
+      name: "측선 범례",
+      x: cx - u(26),
+      y: cy - u(32),
+      width: u(52),
+      strokeWidth: u(1.9),
+      fontSize: u(18),
+      endRadius: u(3.65),
+      stopRadius: u(3),
+      line: {strokeWidth: u(1.3), frame: {paddingX: u(9), paddingY: u(5), strokeWidth: u(1)}},
+      rows: [{id: "R1", stops: [stop("S1"), stop("S2")]}],
+    };
+  }
   const empty = kind === "directRoute";
   const rows: RouteRow[] = [];
   const add = (destination: string, via: string[], dist: string[]) => {

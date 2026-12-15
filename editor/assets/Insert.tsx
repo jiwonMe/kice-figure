@@ -310,6 +310,7 @@ export const items: Record<Kind, [string, LucideIcon, string]> = {
   flatProfile: ['빈 지형 단면', Spline, '직접 그리기 해발 고도 지형 단면도 경사면 산지 지구과학 한국지리 flatProfile'],
   directRoute: ['빈 이동 경로', Route, '경유지 추가 출발지 목적지 도착 화살표 직행 구간 거리 routeStrip'],
   routeStrip: ['경유지와 구간 거리', Route, '경로 띠 노선도 배차 운행 교통 지리 이동 거리 시간 출발 도착 경유 waypoint routeStrip'],
+  sectionLegend: ['측선 범례', Route, '지도 지형 단면도 시점 또는 종점 시작점 끝점 선분 거리 구간 범례 화살표 없음 sectionLegend routeStrip'],
   routeHub: ['공통 도착지 경로', Route, '교통 도로 여러 출발지 하나 목적지 도착지 공통 여러 경로 비교 합류 분기 거리 경유지 나들목 한국지리 routeStrip'],
   compareRoutes: ['이동 경로 비교', Route, '구간별 거리 도로 교통 나들목 휴게소 고속 국도 경유지 여러 경로 비교 한국지리 routeStrip'],
   terrainProfile: ['산을 넘는 바람', Mountain, '지형 단면도 산악 지구과학 대기 연직 단면 높이 기온 공기 이동 단열 변화 푄 현상 풍상 풍하 지점 terrainProfile'],

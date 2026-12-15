@@ -39,6 +39,7 @@ import { routeLayout, fitRouteWidth, type RouteLayout } from '../../../src/diagr
 import { routeSheet } from '../../../src/diagrams/route-strip/sheet'
 import { Spreadsheet } from '../../charts/Spreadsheet'
 import { InspectorText, Numeric, Section } from '../../properties/PropertyControls'
+import { Toggle } from '../../properties/DialFields'
 import { controls, type ScienceProps } from '../../properties/ScienceFields'
 import { OffsetFields } from '../../properties/OffsetFields'
 import './strip.css'
@@ -358,10 +359,52 @@ export function RouteControls(props: Props) {
         )}
         {toggle(['rows', i, 'reverse'], m.hub ? '공통 지점에서 출발' : '오른쪽에서 출발')}
         {num(['rows', i, 'dy'], '경로 세로 이동', 0, -2000, 2000)}
-        {m.hub
+        {m.hub || g.line
           ? text(['rows', i, 'stroke'], '경로 색', '#111111')
           : text(['rows', i, 'fill'], '화살표 색', 'white')}
       </Section>
+      {!g.hub && (
+        <Section name="연결선">
+          <Toggle
+            label="화살촉 없는 측선"
+            checked={!!m.line}
+            onChange={(v) => (v ? fields.set(['line'], { strokeWidth: g.sw }) : fields.clear(['line']))}
+          />
+          {g.line && (
+            <>
+              {num(['line', 'strokeWidth'], '측선 굵기', g.height, 0.1, 40)}
+              <Toggle
+                label="측선 점선"
+                checked={!!g.line.dash}
+                onChange={(v) =>
+                  v ? fields.set(['line', 'dash'], [g.fs * 0.28, g.fs * 0.16]) : fields.clear(['line', 'dash'])
+                }
+              />
+              {g.line.dash && (
+                <>
+                  {num(['line', 'dash', 0], '점선 길이', g.fs * 0.28, 0.1, 100)}
+                  {num(['line', 'dash', 1], '점선 간격', g.fs * 0.16, 0.1, 100)}
+                </>
+              )}
+              <Toggle
+                label="범례 테두리"
+                checked={!!g.box}
+                onChange={(v) =>
+                  v ? fields.set(['line', 'frame'], { strokeWidth: g.sw }) : fields.clear(['line', 'frame'])
+                }
+              />
+              {g.box && (
+                <>
+                  {num(['line', 'frame', 'paddingX'], '범례 좌우 여백', g.box.px, 0, 1000)}
+                  {num(['line', 'frame', 'paddingY'], '범례 상하 여백', g.box.py, 0, 1000)}
+                  {num(['line', 'frame', 'strokeWidth'], '테두리 굵기', g.sw, 0.1, 30)}
+                  {text(['line', 'frame', 'fill'], '범례 바탕색', 'white')}
+                </>
+              )}
+            </>
+          )}
+        </Section>
+      )}
       <Section name="전체 크기">
         {num(['width'], '경로 너비', m.width, 1, 4000)}
         {fit > m.width + 0.1 && (
@@ -373,15 +416,19 @@ export function RouteControls(props: Props) {
           </div>
         )}
         {m.rows.length > 1 && num(['rowGap'], '경로 간격', g.gap, 1, 1000)}
-        {num(g.hub ? ['hub', 'lineWidth'] : ['height'], '화살표 두께', g.height, 0.1, 200)}
-        {num(
-          g.hub ? ['hub', 'headLength'] : ['headLength'],
-          '화살촉 길이',
-          g.hub?.headLength ?? m.headLength ?? g.height * 0.72,
-          1,
-          200,
+        {!g.line && (
+          <>
+            {num(g.hub ? ['hub', 'lineWidth'] : ['height'], '화살표 두께', g.height, 0.1, 200)}
+            {num(
+              g.hub ? ['hub', 'headLength'] : ['headLength'],
+              '화살촉 길이',
+              g.hub?.headLength ?? m.headLength ?? g.height * 0.72,
+              1,
+              200,
+            )}
+            {num(g.hub ? ['hub', 'headWidth'] : ['headWidth'], '화살촉 폭', g.headWidth, g.height, 400)}
+          </>
         )}
-        {num(g.hub ? ['hub', 'headWidth'] : ['headWidth'], '화살촉 폭', g.headWidth, g.height, 400)}
         {num(['endRadius'], g.hub?.squareStops ? '끝 지점 반폭' : '양 끝 반지름', g.endRadius, 1, 200)}
         {num(['stopRadius'], g.hub?.squareStops ? '경유지 반폭' : '경유지 반지름', g.stopRadius, 1, 200)}
         {num(['fontSize'], '기본 글자 크기', g.fs, 1, 180)}
