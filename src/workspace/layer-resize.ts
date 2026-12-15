@@ -212,6 +212,17 @@ function changeMark(m: RecordNode, sx: number, sy: number, offset: Point) {
   }
 }
 
+/** Uniform placement for a measured layer. The frame is in page coordinates,
+ * even when the source lives under a translated group. */
+export function placeInFrame<T extends RecordNode>(m:T,from:LayerBox,to:LayerBox,origin:Point):T {
+  const sx=to.w/from.w, sy=to.h/from.h;
+  if (!mode(m) || ![sx,sy,to.x,to.y].every(num) || sx <= 0 || Math.abs(sx-sy)>1e-5)
+    throw new RangeError("이 레이어는 크기를 맞춰 배치할 수 없습니다.");
+  const copy=structuredClone(m);
+  changeMark(copy,sx,sy,resizeOffset(from,to,origin));
+  return copy;
+}
+
 /** Apply the same scale as a uniform resize when arranging native chart panels. */
 export function scaleChart<T extends import("../charts/column-types.js").ColumnChartMark | import("../charts/combo-types.js").ComboChartMark | import("../earth/isoline/types.js").IsolineMapMark>(m:T,s:number):T{
  const copy=structuredClone(m);

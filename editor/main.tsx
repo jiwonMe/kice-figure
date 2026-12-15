@@ -29,7 +29,9 @@ import { draw, exportSVG, imageMark, type Drawing } from './render'
 import type { CommitChanges } from './canvas/useDropPreview'
 import { useSelection } from './canvas/useSelection'
 import { MultiInspector, SelectionMenu } from './canvas/SelectionTools'
-import { type Selection } from './canvas/selection'
+import { ArrangePanels } from './workspace/ArrangePanels'
+import type { GridSource } from '../src/workspace/panel-grid'
+import { layerSelection, type Selection } from './canvas/selection'
 import { useMapEdit } from './maps/useMapEdit'
 import { legendForMap } from '../src/maps/map-key'
 import { MathProvider, useMathDialog } from './math/MathProvider'
@@ -73,6 +75,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const [style, setStyle] = useState(defaults)
   const illustrations = useIllustrationDialog(state)
   const math = useMathDialog(state.drawing, state.id)
+  const [arranging, arrange] = useState<GridSource>()
   const [searching, showSearch] = useState(false)
   const [inserting, showInsert] = useState(false)
   const [savingElement, askStore] = useState<SaveRequest>()
@@ -426,6 +429,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     }
   }
   const selectionTools = useSelection({
+    arrange,
     place: placeSaved,
     store: (ids) => {
       const name = ids.length > 1 ? '새 그룹' : label(node(state.doc, ids[0]), Number(ids[0].split('.').at(-1)))
@@ -746,6 +750,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       askStore(undefined)
       showHelp(false)
       showSearch(false)
+      arrange(undefined)
     }
   }, [active])
   if (!active) return null
@@ -968,6 +973,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
               )}
               {!ai.open && !isDrawTool(tool) && !selectionTools.multi && (
                 <Inspector
+                  arrange={selectionTools.canArrange ? () => selectionTools.run('arrange') : undefined}
                   fitDialogue={selectionTools.canFitDialogue ? () => selectionTools.run('fitDialogue') : undefined}
                   sizing={selectionTools.sizing}
                   toggleFrame={selectionTools.canFrame ? selectionTools.toggleFrame : undefined}
@@ -1004,6 +1010,17 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
           forget={desk.forget}
           close={() => showRecent(undefined)}
           restore={(saved) => open(saved.title, Promise.resolve(saved.doc), saved.reference, saved)}
+        />
+      )}
+      {arranging && (
+        <ArrangePanels
+          source={arranging}
+          close={() => arrange(undefined)}
+          apply={async ({ doc, ids, hidden }, drawing) => {
+            if (state.doc !== arranging.doc) return false
+            const pick = layerSelection(doc, ids)
+            return change(doc, pick.id, '', hidden, drawing, '', pick)
+          }}
         />
       )}
       {searching && (

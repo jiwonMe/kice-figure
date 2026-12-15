@@ -3,6 +3,96 @@ import assert from "node:assert/strict";
 import {selectChoice} from "./select.mjs";
 
 export default {
+  async panelGrid({page, wait, insert, shot, json}) {
+    const key = (k) => page.keyboard.press(k);
+    const dialog = page.locator(".panel-layout");
+    const button = (name) => dialog.getByRole("button", {name, exact: true});
+    const confirm = button("배치하기");
+    const ready = () => dialog.locator(".pl-apply:enabled").waitFor();
+    await insert("상평형도");
+    const original = await json();
+    await key("/");
+    await page.locator(".command-palette input").fill("5지선다");
+    await key("Enter");
+    await ready();
+    await button("5지선다").click();
+    await ready();
+    await wait(230);
+    await shot("panel-five");
+    assert.equal(await dialog.locator(".pl-preview svg [data-layer]").count(), 15);
+    await dialog.getByText("마지막 줄 가운데 정렬").click();
+    await ready();
+    await dialog.locator('input[aria-label="여백"]').fill("9999");
+    await key("Enter");
+    await dialog.getByRole("alert").waitFor();
+    assert(await confirm.isDisabled());
+    await button("초기화").click();
+    await ready();
+    await button("5지선다").click();
+    await ready();
+    await dialog.locator('input[aria-label="번호 크기"]').fill("16");
+    await key("Control+Enter");
+    await dialog.waitFor({state: "hidden"});
+    const five = await json();
+    assert.deepEqual(
+      five.marks.map((m) => m.marks[1].encode.update.text.value),
+      ["①", "②", "③", "④", "⑤"],
+    );
+    assert(five.marks.every((m) => m.marks[0].type === "signalPlot" && m.marks[1].encode.update.fontSize.value === 16));
+    await key("Control+z");
+    await wait(350);
+    assert.deepEqual(await json(), original);
+    await insert("물과 얼음의 밀도");
+    const two = await json();
+    await key("Control+a");
+    await wait(240);
+    await page.getByRole("button", {name: "비교·선택지 배치", exact: true}).click();
+    await ready();
+    await button("2번 칸").click();
+    await shot("panel-swap");
+    await button("1번 칸").click();
+    await ready();
+    await confirm.click();
+    await dialog.waitFor({state: "hidden"});
+    const swapped = await json();
+    assert.equal(swapped.marks.length, 2);
+    assert.deepEqual(
+      swapped.marks.map((m) => m.name),
+      two.marks.map((m) => m.name),
+    );
+    assert(swapped.marks[0].x > swapped.marks[1].x);
+    await key("Control+z");
+    await wait(300);
+    assert.deepEqual(await json(), two);
+  },
+  async panelPhone({page, wait, shot, insert, json}) {
+    await insert("상평형도");
+    const original = await json();
+    await page.setViewportSize({width: 360, height: 720});
+    const button = (name) => page.getByRole("button", {name, exact: true});
+    await button("빠른 검색").tap();
+    await page.locator(".command-palette input").fill("5지선다");
+    await page.locator(".command-palette [role=option]").first().tap();
+    const dialog = page.locator(".panel-layout");
+    await button("5지선다").tap();
+    await dialog.locator(".pl-apply:enabled").waitFor();
+    await wait(280);
+    await shot("panel-phone");
+    assert(
+      await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth && el.querySelector(".pl-page").clientWidth > 200),
+    );
+    await page.setViewportSize({width: 320, height: 450});
+    await wait();
+    await shot("panel-short");
+    assert(
+      await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth && el.querySelector(".pl-page").clientWidth > 90),
+    );
+    await button("취소").tap();
+    await dialog.waitFor({state: "hidden"});
+    await page.setViewportSize({width: 1350, height: 850});
+    await wait();
+    assert.deepEqual(await json(), original);
+  },
   async singleFrame({page, wait, insert, get, json, shot, drag, h}) {
     const key = async (k) => {
       await page.keyboard.press(k);

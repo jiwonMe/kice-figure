@@ -1,3 +1,4 @@
+import {panelSource, type GridSource} from '../../src/workspace/panel-grid'
 import {editZonePart,zoneSelectionOf} from '../../src/maps/zones/parts'
 import {editRoutePart,routeSelectionOf} from '../../src/maps/routes/parts'
 import type {MapObject} from '../../src/maps/map-places'
@@ -97,6 +98,7 @@ export type Command =
   | 'copy'
   | 'store'
   | 'resizeLayer'
+  | 'arrange'
   | 'cut'
   | 'paste'
   | 'hide'
@@ -117,6 +119,7 @@ export type Command =
 export type SelectionTools = ReturnType<typeof useSelection>
 export type EditorClipboard = { clip: ReturnType<typeof layerClipboard>; count: number; flow?: FlowDiagramMark }
 type Options = {
+  arrange: (source: GridSource) => void
   store: (ids: string[]) => void
   place: PlaceSaved
   copied: { current: EditorClipboard | undefined }
@@ -133,6 +136,7 @@ type Options = {
 type MenuSite = { x: number; y: number; under: string[]; locked?: string; editText?: () => void; local?: {x:number;y:number} }
 
 export function useSelection({
+  arrange,
   store,
   place,
   copied,
@@ -361,6 +365,9 @@ export function useSelection({
     measured && !multi && ids.length === 1 && !owner(state.id) && !hiddenLayer(state.id, hidden)
       ? layerResize(doc, ids, measured)
       : undefined
+  const panels = measured && !inside && ids.length && ids.every(id => !owner(id))
+    ? panelSource(doc, ids, hidden, measured)
+    : undefined
   const canFrame = !!candidate?.single
   const framing = canFrame && frameId === state.id && !parts.length
   useEffect(() => {
@@ -459,6 +466,10 @@ export function useSelection({
     if (cmd === 'paper' || cmd === 'dialogue') {
       const result = cmd === 'dialogue' ? wrapDialogue?.() : wrapPaper?.()
       if (result) save(result.doc, layerSelection(result.doc,result.ids), result.hidden)
+      return
+    }
+    if (cmd === 'arrange') {
+      if (panels) arrange(panels)
       return
     }
     if (cmd === 'resizeLayer') return toggleFrame()
@@ -720,6 +731,7 @@ export function useSelection({
     inside,
     canMove,
     canAlign,
+    canArrange: !!panels,
     canGroup,
     canWrapPaper: !!wrapPaper,
     canWrapDialogue: !!wrapDialogue,

@@ -11,6 +11,7 @@ import {
   Images,
   Keyboard,
   Layers,
+  LayoutGrid,
   Library,
   MousePointer2,
   PanelLeft,
@@ -88,6 +89,16 @@ export function quickActions(c: QuickContext) {
   ) {
     result.push({ id: 'action:' + key, title, section: '작업', group, aliases, shortcut, Icon, run })
   }
+  if (selection.canArrange)
+    add(
+      'arrange',
+      '비교·선택지 배치',
+      LayoutGrid,
+      () => selection.run('arrange'),
+      '5지선다 선택지 반복 자동배치 배열 비교그래프 격자 나란히 정렬 grid repeat panels',
+      undefined,
+      '선택 항목',
+    )
   if (selection.canGroup)
     add('group', '그룹으로 묶기', Group, () => selection.run('group'), '그룹화 group', mod + 'G', '선택 항목')
   if (selection.canRelease)

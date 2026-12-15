@@ -63,6 +63,7 @@ import {
   Trash2,
   MousePointer2,
   Layers3,
+  LayoutGrid,
   ListPlus,
   ChevronLeft,
   Check,
@@ -345,6 +346,7 @@ export function SelectionMenu({
         {id && !inside && (
           <>
             {item('duplicate', CopyPlus, '복제', mod + 'D')}
+            {t.canArrange && item('arrange', LayoutGrid, '비교·선택지 배치')}
             <DropdownMenuSeparator />
             {t.canWrapPaper && item('paper', NotebookPen, '자료지로 감싸기')}
             {t.canFitDialogue
@@ -539,6 +541,12 @@ export function MultiInspector({
             <button onClick={() => t.run('paper')}>
               <NotebookPen />
               자료지로 감싸기
+            </button>
+          )}
+          {t.canArrange && (
+            <button onClick={() => t.run('arrange')}>
+              <LayoutGrid />
+              비교·선택지 배치
             </button>
           )}
           {t.canGroup && (

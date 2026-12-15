@@ -96,7 +96,7 @@ function translate(m: Item, x: number, y: number) {
   }
 }
 type Offset = number | {x: number; y: number};
-function copies(input: Item[], siblings: Item[], offset: Offset) {
+export function copySiblings(input: Item[], siblings: Item[], offset: Offset) {
   const delta = typeof offset === "number" ? {x: offset, y: offset} : offset;
   const taken = new Set(siblings.map((m) => m.name).filter(Boolean));
   const clones = structuredClone(input),
@@ -138,7 +138,7 @@ export function pasteLayers(doc: FigureSpec, clip: ReturnType<typeof layerClipbo
   if (!root || (scope && root.type !== "group")) throw Error("붙여넣을 그룹을 선택하세요.");
   const list: Item[] = (root.marks ??= []);
   const ids = clip.marks.map((_, i) => child(scope, list.length + i));
-  list.push(...copies(clip.marks, list, offset));
+  list.push(...copySiblings(clip.marks, list, offset));
   const hidden = clip.visibility.map((k) => {
     const [index, ...rest] = k.split(".");
     return [ids[Number(index)], ...rest].join(".");
@@ -183,7 +183,7 @@ export function editLayers(
     if (cmd === "delete") {
       next = rest;
     } else if (cmd === "duplicate") {
-      const extra = copies(selected, list, offset);
+      const extra = copySiblings(selected, list, offset);
       next = [...list.slice(0, index + 1), ...extra, ...list.slice(index + 1)];
       // Include invisible descendants as well as each directly hidden item.
       const copyVisibility = (original: Item, clone: Item) => {

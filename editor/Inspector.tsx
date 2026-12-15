@@ -165,6 +165,7 @@ import {
   Copy,
   Trash2,
   Maximize2,
+  LayoutGrid,
   SlidersHorizontal,
   Database,
   CodeXml,
@@ -1195,6 +1196,7 @@ function Controls({
   )
 }
 export function Inspector({
+  arrange,
   fitDialogue,
   toggleFrame,
   sizing,
@@ -1209,6 +1211,7 @@ export function Inspector({
   drawWire,
   selectPart,
 }: PartActions & {
+  arrange?: () => void
   toggleFrame?: () => void
   sizing?: SelectionTools['sizing']
   memory: PanelMemory
@@ -1280,6 +1283,12 @@ export function Inspector({
                   <Copy />
                   복제
                 </DropdownMenuItem>
+                {arrange && (
+                  <DropdownMenuItem onSelect={arrange}>
+                    <LayoutGrid />
+                    비교·선택지 배치
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuItem onSelect={() => action('up')}>
                   <ArrowUp />
                   앞으로
