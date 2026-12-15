@@ -1,3 +1,5 @@
+import {objectTurn} from "./objects.js";
+import type {ObjectRequest} from "./object-design.js";
 import {describeZones} from "./zone-context.js";
 import type {MapObject} from "../maps/map-places.js";
 import {describeSurvey} from "./terrain.js";
@@ -34,6 +36,8 @@ type Engine<T> = {
   reviews: number;
   signal: AbortSignal;
   progress: (value: ProgressEvent) => void;
+  objectFocus?: string[];
+  design?: (request: ObjectRequest, characters: (count: number) => void) => Promise<Completion>;
   generate: (request: FigureRequest, characters: (count: number) => void) => Promise<Completion>;
   render: (data: FigureSpec) => Promise<RenderCheck<T>>;
   propose: (v: Version<T>) => void;
@@ -50,7 +54,7 @@ export function scopeText(doc: FigureSpec, scope: EditScope) {
   ).slice(0, 4400);
 }
 function scrub(key: string, value: unknown) {
-  if (["usermeta", "url", "href", "$schema"].includes(key)) return undefined;
+  if (["usermeta", "parameters", "url", "href", "$schema"].includes(key)) return undefined;
   if (typeof value === "string" && /data:[^,]*;base64,/i.test(value)) return "[embedded content]";
   return value;
 }
@@ -112,6 +116,7 @@ export class DraftError extends Error {
     readonly answer: string,
     readonly reason: string,
     readonly category: "json" | "patch" | "schema" | "render" = "patch",
+    readonly recoverObject?: (text: string) => Proposal | undefined,
   ) {
     super(reason);
   }
@@ -127,6 +132,7 @@ export async function generateFigure<T>(run: Engine<T>) {
   const maximum =
     run.correction || !Number.isFinite(run.reviews) ? 0 : Math.max(0, Math.min(4, Math.floor(run.reviews)));
   const seen = new Set([before.image]);
+  let objectReview = false;
   for (let review = 0; review <= maximum; review++) {
     signal.throwIfAborted();
     const stage: StageName = run.correction ? "repair" : review ? "review" : "compose";
@@ -135,12 +141,28 @@ export async function generateFigure<T>(run: Engine<T>) {
     const blank = isEmpty(current) && !scope.selected?.length;
     const focus = typeof run.focus === "function" ? await run.focus(current, check) : run.focus;
     signal.throwIfAborted();
-    const hints = typeof run.guidance === "function" ? run.guidance(current, stage) : run.guidance;
+    const design: ReturnType<typeof objectTurn> =
+      run.design && (!review || objectReview)
+        ? objectTurn({
+            task,
+            doc: current,
+            scope,
+            create: run.create,
+            review: !!review,
+            image: !review && focus?.image ? focus.image : check.image,
+            attachments: run.attachments,
+            focus: run.objectFocus,
+            references: review ? undefined : examples,
+            feedback: [run.correction, review && check.notes.join("\n")].filter(Boolean).join("\n"),
+          })
+        : undefined;
+    objectReview = !!design;
+    const hints = design ? "" : typeof run.guidance === "function" ? run.guidance(current, stage) : run.guidance;
     const labelPaths =
       stage === "compose" && !blank && !run.attachments?.length && !examples.length
         ? renamePaths(current, task, scope)
         : undefined;
-    const request: FigureRequest = {
+    const request = (): FigureRequest => ({
       ...(labelPaths ? {labelPaths} : {}),
       ...(blank && scope.creation ? {creation: scope.creation} : {}),
       task,
@@ -157,19 +179,30 @@ export async function generateFigure<T>(run: Engine<T>) {
       ...(focus ? {focus} : {}),
       ...(run.attachments?.length ? {attachments: run.attachments} : {}),
       feedback: [run.correction, report, check.notes.join("\n")].filter(Boolean).join("\n").slice(0, 10000),
-    };
-    const raw = await run.generate(request, (characters) => {
-      if (!signal.aborted) run.progress({...step, characters, tokens});
     });
+    const emit = (characters: number) => {
+      if (!signal.aborted) run.progress({...step, characters, tokens});
+    };
+    const raw = design ? await run.design!(design.request, emit) : await run.generate(request(), emit);
     signal.throwIfAborted();
     tokens += (raw.input ?? 0) + (raw.output ?? 0);
     run.progress({...step, stage: "validate", tokens});
     let category: DraftError["category"] = "json";
     try {
-      const reply = parseResult(raw.text);
-      category = "patch";
-      if (!visibleChange(reply)) return {attempt, valid, tokens, report: reply.summary || "현재 구성을 유지합니다."};
-      const next = await applyResolvedResult(current, reply, scope, editable, run.create);
+      let next: Proposal | undefined;
+      let finished = false;
+      if (design) {
+        category = "patch";
+        next = design.apply(raw.text);
+        if (!next) return {attempt, valid, tokens, report: "현재 요소의 구성을 유지합니다."};
+        finished = !design.review;
+      } else {
+        const reply = parseResult(raw.text);
+        category = "patch";
+        if (!visibleChange(reply)) return {attempt, valid, tokens, report: reply.summary || "현재 구성을 유지합니다."};
+        next = await applyResolvedResult(current, reply, scope, editable, run.create);
+        finished = reply.done;
+      }
       signal.throwIfAborted();
       run.progress({...step, stage: "render", tokens});
       category = "render";
@@ -187,10 +220,10 @@ export async function generateFigure<T>(run: Engine<T>) {
       valid++;
       run.propose({...next, ...rendered, review});
       report = next.summary;
-      if (repeated || (reply.done && !(next.work && rendered.notes.length))) break;
+      if (repeated || (finished && (design || !(next.work && rendered.notes.length)))) break;
     } catch (e) {
       signal.throwIfAborted();
-      throw new DraftError(raw.text, message(e), e instanceof FigureSchemaError ? "schema" : category);
+      throw new DraftError(raw.text, message(e), e instanceof FigureSchemaError ? "schema" : category, design?.apply);
     }
   }
   return {attempt, valid, tokens, report};

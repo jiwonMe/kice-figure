@@ -56,6 +56,7 @@ const readonly = new Set([
   "transform",
   "usermeta",
   "locked",
+  "parameters",
   "init",
   "handler",
 ]);
@@ -418,8 +419,8 @@ function* draft(
   let next = structuredClone(doc);
   const creating = scope.creation && isEmpty(doc) ? scope.creation : undefined;
   if (creating && (base || reply.figure))
-    throw Error("창작 모드에서는 기출 전체를 복사할 수 없습니다. 도구로 새 그림을 구성하세요.");
-  if (creating?.exclusive && reply.compose === undefined) throw Error("선택한 창작 문항의 조건에 맞춰 요소를 구성하세요.");
+    throw Error("창작 문항은 요청한 조건에 맞춰 새 요소로 구성하세요.");
+  if (creating?.exclusive && reply.compose === undefined) throw Error("문항의 조건에 맞춰 요소를 구성하세요.");
   let work: RecordOfWork | undefined;
   if (base || reply.figure || reply.compose !== undefined) {
     if (!isEmpty(doc) || scope.selected?.length) throw Error("기존 도판에서는 전체 교체 대신 patch로 수정하세요.");

@@ -44,6 +44,15 @@ export const validLabelPath = (s: unknown): s is string =>
  * never escaped strings; the editor validates the fully expanded document. */
 export function answerFormat(r: ModelRequest, mode: Output) {
   if (mode === "text") return;
+  if (r.stage === "object-design" && mode === "structured" && r.mode === "review")
+    return strict("object_review", {
+      edits: {
+        type: "array",
+        maxItems: 12,
+        items: object({path: field, value: {anyOf: [field, {type: "number"}, {type: "boolean"}]}}),
+      },
+    });
+  if (r.stage === "object-design") return {type: "json_object" as const};
   if (mode === "structured") {
     if (r.stage === "image-notes") return strict("figure_annotations", noteFields(r));
     if (r.stage === "image-query") {

@@ -14,15 +14,15 @@ export const dial: ToolSpec = {
   version: 1,
   title: "숫자 회전판",
   subject: "math",
-  description: "칸 수와 출발 번호, 바늘이 가리키는 칸을 바꿔 회전판을 만듭니다. 첫 번째 칸은 12시 방향입니다.",
+  description: "첫 번째 칸은 12시 방향입니다. 바늘은 시계 방향으로 칸을 셉니다.",
   root: "root",
-  state: {n: 8, first: 1, target: 2, alternate: true, show: true},
+  state: {n: 8, first: 1, target: 2, shading: "even", show: true},
   computed: {step: calc("360 / n"), angle: calc("(target-1)*step")},
   elements: {
     root: {type: "Figure", children: ["count", "start", "shade", "toggle", "slot", "paper"]},
     count: slider("n", "칸 수", 3, 16),
     start: field("Integer", "first", "첫 번호", {min: 0, max: 50}),
-    shade: field("Toggle", "alternate", "한 칸씩 건너뛰어 음영"),
+    shade: field("Select", "shading", "칸 음영", {options: {none: "없음", odd: "홀수 칸", even: "짝수 칸"}}),
     toggle: field("Toggle", "show", "바늘 표시"),
     slot: {
       ...field("Slider", "target", "바늘이 가리킬 칸", {min: 1, max: state("n"), step: 1, integer: true}),
@@ -39,7 +39,11 @@ export const dial: ToolSpec = {
       depth: 0.79,
       values: {$map: state("n"), value: 1},
       labels: {$map: state("n"), value: calc("i+first")},
-      fills: {$if: state("alternate"), then: ["white", "#e3e3e3"], else: ["white"]},
+      fills: {
+        $if: {$state: "/shading", eq: "odd"},
+        then: ["#e3e3e3", "white"],
+        else: {$if: {$state: "/shading", eq: "even"}, then: ["white", "#e3e3e3"], else: ["white"]},
+      },
     }),
     needle: {
       ...shape("Arrow", {

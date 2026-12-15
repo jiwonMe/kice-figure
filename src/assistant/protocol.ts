@@ -1,3 +1,4 @@
+import {objectInstructions, type ObjectRequest} from "./object-design.js";
 import {noteInstructions, validNoteRequest, type NoteRequest} from "../illustration/note-protocol.js";
 import {answerFormat, validLabelPath, type Output, type AnswerFormat} from "./output.js";
 import {directEdit} from "./references.js";
@@ -124,9 +125,28 @@ ${r.creation?.tools.length ? "Only when no advertised tool fits, use this fallba
 /** A standalone catalog lookup only sees the newly attached pixels.
  * It has no access to the editable drawing, selected layers, filenames or prompt. */
 export type ImageQuery = {stage: "image-query"; attachments: string[]};
-export type ModelRequest = FigureRequest | ImageQuery | NoteRequest;
+export type ModelRequest = FigureRequest | ImageQuery | NoteRequest | ObjectRequest;
+export function validObjectRequest(value: unknown): value is ObjectRequest {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const v = value as ObjectRequest;
+  return (
+    v.stage === "object-design" &&
+    Object.keys(v).every((k) => ["stage", "mode", "task", "guidance", "current", "image", "attachments"].includes(k)) &&
+    ["create", "revise", "values", "review"].includes(v.mode) &&
+    (v.mode !== "review" || !!v.image) &&
+    short(v.task, 10000) &&
+    !!v.task.trim() &&
+    short(v.guidance, 22000) &&
+    (v.mode === "create" ? v.current === undefined : short(v.current, 68000) && !!v.current.trim()) &&
+    (v.image === undefined || (short(v.image, 3500000) && image.test(v.image))) &&
+    (v.attachments === undefined ||
+      (Array.isArray(v.attachments) &&
+        v.attachments.length <= attachmentLimit &&
+        v.attachments.every((p) => short(p, 2400000) && image.test(p))))
+  );
+}
 export function validModelRequest(raw: unknown): raw is ModelRequest {
-  if (validRequest(raw) || validNoteRequest(raw)) return true;
+  if (validRequest(raw) || validNoteRequest(raw) || validObjectRequest(raw)) return true;
   const r = raw as Partial<ImageQuery> | undefined;
   return (
     r?.stage === "image-query" &&
@@ -177,6 +197,15 @@ export function requestBody<W extends Wire>(
   output?: Output,
 ): Extract<ReturnType<typeof pack>, W extends "responses" ? {instructions: string} : {messages: unknown}>;
 export function requestBody(model: string, r: ModelRequest, wire: Wire, stream: boolean, output: Output = "text") {
+  if (r.stage === "object-design") {
+    if (!validObjectRequest(r) || !validModel(model)) throw Error("요소 생성 요청 형식을 확인하세요.");
+    const parts: Part[] = [{text: "Catalog and local field data\n" + r.guidance}];
+    if (r.current) parts.push({text: "Currently editing\n" + r.current});
+    if (r.image) parts.push({text: "Current print preview"}, {image: r.image});
+    for (const src of r.attachments ?? []) parts.push({text: "Reference picture"}, {image: src});
+    parts.push({text: "Author request: " + JSON.stringify(r.task)});
+    return pack(model, wire, stream, objectInstructions(r.mode), parts, answerFormat(r, output));
+  }
   if (r.stage === "image-notes") {
     if (!validNoteRequest(r) || !validModel(model)) throw Error("삽화와 주석 요청을 확인하세요.");
     return pack(

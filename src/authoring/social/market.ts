@@ -59,8 +59,8 @@ export const market = defineTool({
           ...point(x),
           ...(projection !== "none" && {
             dot: 3.3,
-            xGuide: {label: label(value(x, "Q₀"), 0, 16), dash: [4.5, 3]},
-            yGuide: {label: label(value(y, "P₀"), -20, 0), dash: [4.5, 3]},
+            xGuide: {label: label(value(x, "Q_{0}"), 0, 16), dash: [4.5, 3]},
+            yGuide: {label: label(value(y, "P_{0}"), -20, 0), dash: [4.5, 3]},
           }),
         });
       }
@@ -72,12 +72,25 @@ export const market = defineTool({
         knots,
         strokeWidth: 1.9,
         ...(!current && {dash: [6, 3]}),
-        label: label(name + (shifted ? (current ? "₀" : "₁") : ""), 18, 0, 20),
+        label: label(name + (shifted ? (current ? "_{0}" : "_{1}") : ""), 18, 0, 20),
       });
     }
     curve(true, true, a);
     curve(false, true, c);
     if (shift !== "none") curve(shift === "demand", false, shift === "demand" ? f : g);
+    // Separate endpoint labels for small shifts without moving the data.
+    if (shift !== "none") {
+      const old = series[shift === "demand" ? 0 : 1],
+        moved = series[2];
+      const u = old.knots.at(-1)!,
+        v = moved.knots.at(-1)!;
+      const sep = (Math.abs(u.y - v.y) * 215) / Y;
+      if ((Math.abs(u.x - v.x) * 326) / X < 26 && sep < 23) {
+        const offset = (Math.sign(delta) * (23 - sep)) / 2;
+        old.label!.dy = clean(offset);
+        moved.label!.dy = clean(-offset);
+      }
+    }
     const panel = plot(
       "수요와 공급",
       {max: X, title: label("수량", -3, 17)},

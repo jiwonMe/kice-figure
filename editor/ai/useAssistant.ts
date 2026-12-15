@@ -394,6 +394,11 @@ export function useAssistant({
         reviews,
         correction,
         signal,
+        objectFocus: contextual ? selected : undefined,
+        design: (request, progress) => {
+          hints = request.guidance
+          return complete(connection, request, progress, signal)
+        },
         generate: (request, progress) => complete(connection, request, progress, signal),
         progress: ({ stage, characters, review, attempt, tokens }) => {
           if (stage === 'compose' || stage === 'review' || stage === 'repair') pass = stage
@@ -417,13 +422,14 @@ export function useAssistant({
               hints,
               run: async (value, signal) => {
                 signal.throwIfAborted()
-                const next = await applyResolvedResult(
+                const next = e.recoverObject ? e.recoverObject(value) : await applyResolvedResult(
                   base,
                   parseResult(value),
                   { ...scope, mathMotion: motionSolver(() => selectedArea, signal) },
                   refs.editable,
                   create,
                 )
+                if (!next) throw Error('변경된 속성이 없습니다.')
                 const proof = await render(next.doc, signal)
                 return {
                   ...next,

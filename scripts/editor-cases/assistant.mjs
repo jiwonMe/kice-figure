@@ -95,6 +95,40 @@ async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
   await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
 }
 export default {
+  async aiObject({page, shot, json, wait}) {
+    const log = await service(page, (i, r) => {
+      if (i === 0) return {values: {n: 10, first: 3, target: 2}};
+      if (i === 1) return {done: true};
+      return {values: {n: 9, target: 5, show: false}};
+    });
+    await start(page);
+    await configure(page, {reviews: 1, examples: 0});
+    await type(page, "3부터 시작하는 숫자 회전판 10칸에 바늘이 두 번째 칸을 가리키게 해 줘.");
+    await received(page);
+    assert.equal(log.length, 2);
+    assert.equal(log[0].images.length, 0);
+    assert(!log[0].words.includes("elements"));
+    assert(log[0].words.includes("칸 수"));
+    assert(log[1].words.includes("Visual review"));
+    assert.equal(log[1].images.length, 1);
+    await shot("ai-object-preview");
+    await button(page, "적용");
+    await wait(340);
+    await type(page, "선택한 요소를 9칸으로 하고 바늘을 숨겨 줘.");
+    await received(page);
+    assert.equal(log.length, 3);
+    assert.equal(log[2].images.length, 0);
+    assert(log[2].words.includes('"n":10'));
+    await button(page, "적용");
+    await button(page, "도판 AI 닫기");
+    await wait(310);
+    const m = (await json()).marks[0];
+    assert.equal(m.parameters.spec.state.n, 9);
+    assert.equal(m.marks.length, 2);
+    assert.equal(m.marks[0].bands[0].slices[0].label.text, "3");
+    await page.getByRole("spinbutton", {name: "칸 수", exact: true}).waitFor();
+    await shot("ai-object-applied");
+  },
   async aiCreation({page, shot, json}) {
     const log = await service(page, (i, r) => {
       if (i) return done;

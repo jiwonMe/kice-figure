@@ -86,6 +86,11 @@ function prompt(ai: Assistant, text: string) {
 }
 const samples = [
   {
+    Icon: Layers,
+    topic: '렌즈와 광선 비교',
+    text: '초점 거리가 10 cm인 볼록 렌즈 왼쪽 25 cm에 물체를 놓고 (가)는 장치만, (나)는 상과 광선까지 그려 줘. 물체 거리는 하나의 슬라이더로 두 그림을 함께 바꿀 수 있게 해 줘.',
+  },
+  {
     Icon: Orbit,
     topic: '포물선 운동',
     text: '포물선 운동을 점선으로 그려 줘. 최고점과 착지점에 A, B를 쓰고, 처음 속도를 화살표로 표시해 줘.',
@@ -119,6 +124,11 @@ const edits = [
   },
 ]
 const mathSamples = [
+  {
+    Icon: Orbit,
+    topic: '숫자 회전판',
+    text: '1부터 8까지 적힌 회전판에 홀수 칸은 옅은 회색으로 칠해 줘. 바늘은 두 번째 칸을 가리키고 칸 수를 4~12칸으로 조절할 수 있게 해 줘.',
+  },
   {
     Icon: Triangle,
     topic: '삼각형과 수선',

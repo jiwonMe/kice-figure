@@ -77,6 +77,23 @@ export function inspectJson(value: unknown) {
 }
 
 function element(v: unknown, id: string): Node {
+  // Some models put the binding on the input itself. Normalize only
+  // unambiguous direct paths. readControl still validates the path and key.
+  if (object(v) && typeof v.type === "string" && isControl(v.type) && "statePath" in v) {
+    const {statePath, ...rest} = v;
+    const props = rest.props ?? {};
+    ensure(object(props) && typeof statePath === "string", id + "의 연결을 확인하세요.");
+    if (object(props.value)) {
+      ensure(
+        (props.value.$bindState ?? props.value.$state) === statePath,
+        id + "에 서로 다른 두 속성이 연결되어 있습니다.",
+      );
+    } else {
+      ensure(props.value === undefined, id + "에 값과 연결이 동시에 있습니다.");
+      rest.props = {...props, value: {$bindState: statePath}};
+    }
+    v = rest;
+  }
   keys(v, ["type", "props", "children", "caption", "visible", "repeat"], id);
   ensure(typeof v.type === "string" && v.type.length <= 60, id + "의 type을 지정하세요.");
   ensure(v.props === undefined || object(v.props), id + " 속성은 객체로 입력하세요.");
