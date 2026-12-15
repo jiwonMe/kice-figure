@@ -1099,3 +1099,32 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.ms-water-group {
+  display: flex;
+  gap: 2px;
+}
+.map-studio .ms-water-group > button:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.map-studio .ms-water-group > button[aria-expanded] {
+  width: auto;
+  flex: none;
+  font-size: 11px;
+  color: #bbb;
+  gap: 2px;
+}
+.ms-water-group > button[aria-pressed='mixed'],
+.ms-water-group > button[aria-expanded='true'] {
+  color: var(--ms-blue);
+  background: #189aff20;
+}
+.ms-water-reaches {
+  border-left: 1px solid #555;
+  margin: 2px 0 6px 12px;
+  padding-left: 5px;
+}
+.ms-water-reaches button:not([aria-pressed]) {
+  color: var(--ms-blue);
+  font-size: 11px;
+}

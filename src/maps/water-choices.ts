@@ -1,5 +1,6 @@
 import {mapProjection, onGlobe} from "./world-projection.js";
-import {atlasPaths} from "./world-water.js";
+import {atlasPaths, lakePolygons, riverLines} from "./world-water.js";
+import {mapPath} from "./map-path.js";
 import type {WorldMapMark} from "./world-types.js";
 import rivers from "./data/rivers.json" with {type: "json"};
 import lakes from "./data/lakes.json" with {type: "json"};
@@ -49,7 +50,14 @@ const aliases: Record<string, string> = {
 };
 const keys = new Map(Object.entries(courses).flatMap(([k, arr]) => arr.map((value) => [value, k] as const)));
 export type WaterType = "rivers" | "lakes";
-export type WaterChoice = {label: string; names: string[]; rank: number; visible: boolean; search: string};
+export type WaterChoice = {
+  label: string;
+  names: string[];
+  rank: number;
+  visible: boolean;
+  visibleNames: string[];
+  search: string;
+};
 const normalize = (s: string) =>
   s.normalize("NFKD").replace(/\p{M}/gu, "").normalize("NFC").replace(/\s/g, "").toLowerCase();
 export function findWater(list: WaterChoice[], q: string) {
@@ -67,16 +75,33 @@ export function waterChoices(m: WorldMapMark, type: WaterType) {
   for (const [rank, name, paths] of (type === "rivers" ? rivers : lakes) as [number, string, string[]][]) {
     if (!name) continue;
     const label = (type === "rivers" && keys.get(name)) || name;
-    const choice = choices.get(label) ?? ({label, names: [], rank, visible: false, search: ""} as WaterChoice);
+    const choice =
+      choices.get(label) ?? ({label, names: [], rank, visible: false, visibleNames: [], search: ""} as WaterChoice);
     if (!choice.names.includes(name)) choice.names.push(name);
     choice.rank = Math.min(choice.rank, rank);
-    if (!choice.visible && atlasPaths(paths).some((line) => line.some(visible))) choice.visible = true;
+    if (!choice.visibleNames.includes(name) && atlasPaths(paths).some((line) => line.some(visible))) {
+      choice.visible = true;
+      choice.visibleNames.push(name);
+    }
     choice.search = normalize([label, ...choice.names, aliases[label] ?? ""].join(" "));
     choices.set(label, choice);
   }
   return [...choices.values()].sort(
     (a, b) => Number(b.visible) - Number(a.visible) || a.rank - b.rank || a.label.localeCompare(b.label, "ko"),
   );
+}
+
+/** Focus a reach without adding it to the figure or changing its ink. */
+export function waterPath(m: WorldMapMark, type: WaterType, names: string[]) {
+  if (!names.length) return "";
+  const match = (name: string) => names.includes(name);
+  const path = mapPath(mapProjection(m), 0.21);
+  return path(type === "rivers" ? riverLines(10, match) : lakePolygons(10, match)) ?? "";
+}
+export function chooseWater(previous: string[], group: string[], only?: string[]) {
+  const other = previous.filter((n) => !group.includes(n));
+  const keep = only ?? (group.every((n) => previous.includes(n)) ? [] : group);
+  return [...other, ...group.filter((n) => keep.includes(n))];
 }
 
 // RAG uses only explicitly named water features, without building a viewport.
@@ -91,7 +116,14 @@ export function waterMentions(text: string) {
       (label.length >= 5 || ["황허강", "창장강", "랴오허강", "갠지스강", "나일강"].includes(label))
     )
       words.push(label.slice(0, -1));
-    if (words.some((word) => word && terms.includes(normalize(word)))) names.push(...ids);
+    if (!words.some((word) => word && terms.includes(normalize(word)))) continue;
+    // The atlas names are sometimes requested verbatim, e.g. 황하의 Yellow 구간만.
+    // Match a complete English name so Xiliao cannot select Liao as well.
+    const reaches =
+      ids.length > 1 && /구간|부분|만표시|만남겨/.test(terms)
+        ? ids.filter((id) => new RegExp("(^|[^a-z])" + id.replaceAll(" ", "\\s+") + "(?=$|[^a-z])", "i").test(text))
+        : [];
+    names.push(...(reaches.length ? reaches : ids));
   }
   const lakeNames = [
     ...new Set(

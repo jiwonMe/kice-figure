@@ -294,6 +294,8 @@ test("ambiguous cities stay candidates, and river and polar searches use valid b
   const m = inserted("동아시아 지도에 황하와 창장, 랴오허를 표시") as WorldMapMark;
   assert.ok(["Yellow", "Huang", "Yangtze", "Liao", "Xiliao"].every((s) => m.rivers?.names?.includes(s)));
   assert.ok(!m.rivers?.names?.includes("Amur"));
+  const reaches = inserted("동아시아 지도에 황하의 Yellow 구간과 랴오허의 Xiliao 구간만 표시") as WorldMapMark;
+  assert.deepEqual(reaches.rivers?.names, ["Yellow", "Xiliao"]);
   const polar = inserted("북극 중심 방위 정거 도법으로 위경선을 15도 간격으로") as WorldMapMark;
   assert.equal(polar.centerLatitude, 90);
   assert.equal(polar.grid?.latitude, 15);

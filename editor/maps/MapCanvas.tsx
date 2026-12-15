@@ -36,6 +36,7 @@ import {
 } from 'react'
 import { ContextMenu } from 'radix-ui'
 import { koreaMap } from '../../src/maps/korea-map'
+import { WaterPreview } from './WaterChooser'
 import { InlinePlace } from './PlaceLabel'
 import { InlineReadout } from './ReadoutControls'
 import { InlineWind, WindLegendOverlay, WindFeedback } from './wind/WindOverlay'
@@ -782,6 +783,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                     {m.type === 'koreaMap' && <LensOverlay m={m} s={s} u={1 / zf} />}
                   </>
                 )}
+                {scope && m.type === 'worldMap' && s.waterFocus && <WaterPreview m={m} focus={s.waterFocus} />}
                 {!print && !fast && tool === 'select' && (!preview || g?.road) && (
                   <RouteNodes s={s} m={view} u={1 / zf} moving={preview ? g?.target : undefined} />
                 )}

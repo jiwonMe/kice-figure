@@ -3,7 +3,7 @@ import test from "node:test";
 import {compileFigure, renderSVG, type WorldMapMark} from "../../src/index.js";
 import {geoIdentity} from "d3-geo";
 import {mapPath} from "../../src/maps/map-path.js";
-import {waterChoices, findWater} from "../../src/maps/water-choices.js";
+import {waterChoices, findWater, waterPath, chooseWater} from "../../src/maps/water-choices.js";
 import {scaleMap} from "../../src/maps/map-size.js";
 import {mapItems, labelBox, changeLabels} from "../../src/maps/map-labels.js";
 import {worldMap} from "../../src/maps/world-map.js";
@@ -59,6 +59,16 @@ test("Korean river search groups reaches, projects only selected features and in
   const [huang] = findWater(rivers, "황하");
   assert.deepEqual(new Set(huang.names), new Set(["Huang", "Yellow"]));
   assert.ok(huang.visible);
+  assert.ok(huang.visibleNames.includes("Yellow"));
+  const segment = chooseWater(["Yangtze", ...huang.names], huang.names, ["Yellow"]);
+  assert.deepEqual(segment, ["Yangtze", "Yellow"]);
+  const all = chooseWater(segment, huang.names);
+  assert.deepEqual(all, ["Yangtze", ...huang.names]);
+  assert.deepEqual(chooseWater(all, huang.names), ["Yangtze"]);
+  assert.ok(waterPath(east, "rivers", ["Yellow"]).startsWith("M"));
+  assert.notEqual(waterPath(east, "rivers", ["Yellow"]), waterPath(east, "rivers", huang.names));
+  assert.equal(waterPath(east, "rivers", ["Nile"]), "");
+  assert.equal(waterPath(east, "lakes", []), "");
   assert.ok(findWater(rivers, "요하")[0].names.includes("Xiliao"));
   const layer = (names: string[]) =>
     JSON.stringify(

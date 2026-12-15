@@ -2734,6 +2734,39 @@ export default {
     assert.equal((await get()).graticules[1].label, "적도");
     await shot("map-graticules-on-paper");
   },
+  async mapWaterReach({page, get, shot, wait}) {
+    await startMap(page, "세계 지도");
+    await selectChoice(input(page, "세계 지도 범위"), {label: "동아시아"});
+    await input(page, "하천").check();
+    await selectChoice(input(page, "하천 표시 범위"), "choose");
+    const search = input(page, "하천 이름 검색");
+    await search.fill("창장");
+    await search.press("Enter");
+    await search.fill("황하");
+    await search.press("Enter");
+    await choose(page, "황허강 구간 선택");
+    const row = (name) => studio(page).getByRole("button", {name, exact: true});
+    const lower = row("황허강 · Yellow");
+    await lower.hover();
+    const outline = studio(page).locator('[data-water-preview="Yellow"]');
+    await outline.waitFor({state: "attached"});
+    assert.ok((await outline.locator("path").first().getAttribute("d")).length > 20);
+    await lower.click({modifiers: ["Alt"]});
+    await wait(210);
+    assert.equal(await row("황허강").getAttribute("aria-pressed"), "mixed");
+    assert.equal(await row("황허강 · Huang").getAttribute("aria-pressed"), "false");
+    assert.equal(await lower.getAttribute("aria-pressed"), "true");
+    await row("황허강 · Huang").focus();
+    await studio(page).locator('[data-water-preview="Huang"]').waitFor({state: "attached"});
+    await shot("map-water-reaches");
+    await search.focus();
+    assert.equal(await studio(page).locator("[data-water-preview]").count(), 0);
+    await result(page);
+    const {rivers} = await get();
+    assert.ok(rivers.names.includes("Yangtze"));
+    assert.ok(rivers.names.includes("Yellow"));
+    assert.ok(!rivers.names.includes("Huang"));
+  },
   async mapWater({page, get, shot, wait}) {
     await startMap(page, "세계 지도");
     await selectChoice(input(page, "세계 지도 범위"), {label: "동아시아"});

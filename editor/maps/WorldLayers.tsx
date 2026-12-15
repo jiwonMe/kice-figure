@@ -55,7 +55,9 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
             호수 안 국경선 숨기기
           </Toggle>
         )}
-        {layer.names && <WaterChooser m={m} name={name} type={type} set={(names) => set({ names })} />}
+        {layer.names && (
+          <WaterChooser m={m} focus={s.lightWater} name={name} type={type} set={(names) => set({ names })} />
+        )}
       </>
     )
   }
