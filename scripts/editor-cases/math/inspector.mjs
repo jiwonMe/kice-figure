@@ -172,7 +172,7 @@ export default {
     await query.fill("각도");
     await query.press("Escape");
     assert(await panel.isVisible());
-    assert(await focus(button("속성 찾기")));
+    await button("속성 찾기").and(page.locator(":focus")).waitFor();
     await checkPanel(panel);
   },
   async mathPanelList({page, wait, shot}) {
@@ -537,6 +537,59 @@ export default {
     await button("함수 변경 버리기", dialog).click();
     await dialog.locator(".ms-context").waitFor();
     assert.equal(await title.textContent(), "B");
+  },
+  async mathPanelConstants({page, wait, shot}) {
+    const {dialog, panel, button, field} = await studio(page, "math=mathAxes");
+    await button("함수", dialog).click();
+    const expression = panel.getByLabel("함수식", {exact: true});
+    await write(expression, "2*x+2");
+    const connect = button("상수를 변수로 만들기");
+    await connect.waitFor();
+    const graph = dialog.locator("[data-mid=f][data-part=body]").first();
+    const path = () => graph.getAttribute("d");
+    const before = await path();
+    await expression.fill("2*x+3");
+    await expression.fill("2*x+2");
+    await connect.click();
+    const menu = page.getByRole("menu", {name: "변수로 바꿀 숫자"});
+    await menu.waitFor();
+    assert.equal(await menu.getByRole("menuitem").count(), 2);
+    const term = menu.getByRole("menuitem", {name: "2번째 상수 2 연결"});
+    await term.hover();
+    await wait();
+    await shot("math-panel-constants");
+    await term.click();
+    await menu.waitFor({state: "hidden"});
+    const v = field("f의 상수 2");
+    await v.waitFor();
+    await wait(200);
+    assert(await focus(v));
+    assert.equal(await path(), before);
+    assert.equal(await expression.inputValue(), "2*x+(${coef_f2})");
+    await write(v, "1");
+    await wait(360);
+    assert.notEqual(await path(), before);
+    await expression.focus();
+    await expression.evaluate((el) => el.setSelectionRange(0, 1));
+    await panel.getByRole("combobox", {name: "기존 변수 넣기"}).click();
+    const search = page.getByRole("searchbox", {name: "기존 변수 넣기 검색"});
+    await search.fill("상수 2");
+    await search.press("Enter");
+    await dialog.locator(".ms-trial[data-preview=true]").waitFor();
+    assert.equal(await expression.inputValue(), "(${coef_f2})*x+(${coef_f2})");
+    assert(await focus(expression));
+    await shot("math-panel-bind");
+    await expression.press("Enter");
+    await dialog.locator(".ms-trial").waitFor({state: "hidden"});
+    await button("원문").click();
+    const src = await panel.getByLabel("KICEDraw 원문").inputValue();
+    assert.equal(src.split("@let: coef_f2 = 1").length, 2);
+    assert.equal(src.split("${coef_f2}").length, 3);
+    await button("디자인").click();
+    await button("작도 실행 취소", dialog).click();
+    await wait(300);
+    assert.equal(await expression.inputValue(), "2*x+(${coef_f2})");
+    await checkPanel(panel);
   },
   async mathPanelLinks({page, wait, shot}) {
     const {panel, button, row, field} = await studio(page, "math=mathLimits");

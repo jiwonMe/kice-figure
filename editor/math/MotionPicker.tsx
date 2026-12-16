@@ -20,6 +20,7 @@ import {
   SlidersHorizontal,
   ListChecks,
 } from 'lucide-react'
+import { ConstantExpression } from './ConstantExpression'
 import type { Constant } from '../../src/math/motion/constants'
 import { kindTitle } from '../../src/math/edit'
 import { pointStack } from '../../src/math/motion/stack'
@@ -369,13 +370,7 @@ export function MotionPicker({
             >
               <Variable aria-hidden />
               <span>{[item.curve, ...(item.sections ?? [])].join(' · ')}</span>
-              <code>
-                {item.start > 12 && '…'}
-                {item.expr.slice(Math.max(0, item.start - 12), item.start)}
-                <b>{item.text}</b>
-                {item.expr.slice(item.start + item.text.length, item.start + item.text.length + 12)}
-                {item.expr.length > item.start + item.text.length + 12 && '…'}
-              </code>
+              <ConstantExpression item={item} />
             </DropdownMenuItem>
           ))}
           <DropdownMenuSeparator />

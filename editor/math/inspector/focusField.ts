@@ -13,3 +13,11 @@ export function focusField(input?: HTMLInputElement | HTMLTextAreaElement | null
   })
   return () => cancelAnimationFrame(handle)
 }
+
+export function focusVariable(el: HTMLElement, name: string) {
+  const root = el.closest('.ms-scroll')
+  return focusField(
+    root?.querySelector<HTMLInputElement>('[data-variable="' + CSS.escape(name) + '"] input[role=spinbutton]'),
+    true,
+  )
+}

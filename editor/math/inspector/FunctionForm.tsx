@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { CornerDownLeft, Link2, LoaderCircle, RotateCcw } from 'lucide-react'
-import { focusField } from './focusField'
+import { focusVariable } from './focusField'
+import { VariableTools } from './VariableTools'
 import type { FunctionDraft } from './useFunctionDraft'
 import './function.css'
 
@@ -83,6 +84,7 @@ export function FunctionForm({ model: m, busy }: { model: FunctionDraft; busy: b
           </button>
         ))}
       </div>
+      <VariableTools input={input} model={m} busy={busy} />
       <div className="ms-pair" role="group" aria-label="정의역">
         {(['xMin', 'xMax'] as const).map((key, i) => {
           const label = i ? '끝' : '시작',
@@ -121,15 +123,7 @@ export function FunctionForm({ model: m, busy }: { model: FunctionDraft; busy: b
               disabled={busy}
               aria-label={title + ' 변수로 이동'}
               data-ui-hint={'문제의 변수로 이동 · ' + field + ' = ' + value}
-              onClick={(e) => {
-                const root = e.currentTarget.closest('.ms-scroll')
-                focusField(
-                  root?.querySelector<HTMLInputElement>(
-                    '[data-variable="' + CSS.escape(field) + '"] input[role=spinbutton]',
-                  ),
-                  true,
-                )
-              }}
+              onClick={(e) => focusVariable(e.currentTarget, field)}
             >
               <Link2 aria-hidden />
               <span>{title}</span>

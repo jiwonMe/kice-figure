@@ -2,6 +2,8 @@ import { useCallback, useLayoutEffect, useMemo, useState } from 'react'
 import { makeFunction, normalizeFormula, setAxes, type Edit } from '../../../src/math/edit'
 import { quote, setFields, tidy, unquote, type Declaration, type Fields } from '../../../src/math/source'
 import { numericExpression } from '../../../src/workspace/numeric-expression'
+import { inputsOf } from '../../../src/math/parameters'
+import { connectConstant, functionConstants, type Constant } from '../../../src/math/motion/constants'
 import { coordinates } from '../../../src/math/coordinates'
 import { parameterInputs, type Input } from '../../../src/math/motion/inputs'
 import { previewMath, type Output } from '../math-runtime'
@@ -112,12 +114,21 @@ export function useFunctionDraft(d: MathDraft, creating: boolean, design: boolea
   const initial = useMemo(() => defaults(d, row), [d.source, row])
   const values = useMemo(() => ({ ...initial, ...active }), [initial, active])
   const inputs = useMemo(
-    () => (row ? parameterInputs(d.source)([initial.xMin, initial.xMax, values.expr]) : []),
-    [d.source, row, initial, values.expr],
+    () => (key ? parameterInputs(d.source)([initial.xMin, initial.xMax, values.expr]) : []),
+    [d.source, key, initial, values.expr],
   )
   const linked = useMemo(() => boundLinks(d.result, row, initial, inputs), [d.result, row, initial, inputs])
   const dirty =
     !!active && (Object.keys(active) as (keyof Change)[]).some((name) => initial[name] !== active[name])
+  const variables = useMemo(() => (key ? [...inputsOf(d.source)] : []), [key, d.source])
+  const constants = useMemo(
+    () => (row && !dirty ? functionConstants(d.source, row.id) : []),
+    [row, dirty, d.source],
+  )
+  async function connect(item: Constant) {
+    if (d.busy || !constants.includes(item)) return
+    return d.edit(() => ({ dsl: connectConstant(d.mark.dsl, item), ids: [item.curve] }))
+  }
   const { edit, warning } = useMemo<Result>(() => {
     if (!dirty) return {}
     try {
@@ -142,7 +153,13 @@ export function useFunctionDraft(d: MathDraft, creating: boolean, design: boolea
   function update(fields: Change) {
     if (!key) return
     d.warn(undefined)
-    set({ key, fields: { ...active, ...fields } })
+    const next = { ...active, ...fields }
+    // Returning a field to the applied value ends that edit. Otherwise a
+    // later constant link or undo could revive an old draft over the new DSL.
+    for (const name of Object.keys(next) as (keyof Change)[]) {
+      if (initial[name] === next[name]) delete next[name]
+    }
+    set(Object.keys(next).length ? { key, fields: next } : undefined)
   }
   function cancel() {
     set(undefined)
@@ -159,6 +176,9 @@ export function useFunctionDraft(d: MathDraft, creating: boolean, design: boolea
     values,
     linked,
     inputs,
+    constants,
+    variables,
+    connect,
     creating,
     dirty,
     error,
