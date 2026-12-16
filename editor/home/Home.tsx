@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, Menu, Pause, Play, Plus, X } from 'lucide-react'
 import { Explore } from './Explore'
+import { Downloads } from './Downloads'
 import { Canvas } from './Canvas'
 import { examples } from './examples'
 import './home.css'
@@ -89,6 +90,7 @@ function Navigation({ guide, playback }: { guide: () => void; playback: Playback
           </div>
           <a href="#library" onClick={close}>기출 라이브러리</a>
           <button onClick={() => { close(); guide() }}>사용 가이드</button>
+          {!window.figureStudio && <a href="#download" onClick={close}>앱 다운로드</a>}
           <PlaybackButton {...playback} />
         </div>
       </nav>
@@ -129,6 +131,7 @@ function Home() {
         <Introduction />
         <Canvas help={help} running={playing && !helpOpen} playback={<PlaybackButton {...playback} />} />
         <Explore />
+        {!window.figureStudio && <Downloads />}
       </main>
       <footer className="home-footer">
         <Brand />

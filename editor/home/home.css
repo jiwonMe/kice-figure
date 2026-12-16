@@ -796,6 +796,53 @@ h1 {
 .library-search button:hover { background: #3b3b3b; }
 .library-search > a { margin-top: 22px; gap: 7px; }
 
+/* Desktop installers and standalone MCP server */
+.home-download {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 8%;
+  width: min(84%, 1160px);
+  margin: auto;
+  padding-block: clamp(96px, 10vw, 152px);
+  border-bottom: 1px solid #e5e5e5;
+}
+.download-version { font-size: 15px; font-weight: 570; color: var(--accent); }
+.home-download h2 { font-size: clamp(44px, 4.5vw, 66px); margin: 13px 0 21px; }
+.home-download p { color: #636363; line-height: 1.65; text-wrap: pretty; }
+.home-download > div:first-child p { max-width: 340px; font-size: 17px; }
+.download-info, .download-info a, .download-files a, .download-files a > span:last-child {
+  display: flex;
+  align-items: center;
+}
+.download-info { gap: 22px; margin-top: 16px; flex-wrap: wrap; }
+.download-info a { gap: 4px; min-height: 40px; font-size: 15px; font-weight: 555; }
+.download-info a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.download-files { border-top: 1px solid #ddd; }
+.download-files a {
+  gap: 20px;
+  padding: 19px 8px;
+  border-bottom: 1px solid #ddd;
+  font-size: 19px;
+  font-weight: 600;
+  transition: color .2s;
+}
+.download-files small, .download-files a > span:last-child { font-weight: 450; font-size: 14px; }
+.download-files small { display: block; color: var(--quiet); margin-top: 1px; }
+.download-files a > span:last-child { gap: 12px; margin-left: auto; letter-spacing: 0; }
+.download-files a:is(:hover, :focus-visible) { color: var(--accent); }
+.download-files a > span svg { transition: transform .2s; }
+.download-files a:hover > span svg { transform: translateY(3px); }
+.download-warning { font-size: 14px; margin-top: 17px; }
+@media (max-width: 760px) {
+  .home-download { width: min(88%, 480px); grid-template-columns: 1fr; gap: 28px; padding-block: 72px; }
+  .home-download h2 { font-size: 38px; margin-block: 10px 16px; }
+  .home-download > div:first-child p { font-size: 16px; }
+  .download-files a { padding: 16px 2px; gap: 14px; font-size: 18px; }
+  .download-files a > span:last-child { gap: 7px; font-size: 13px; }
+  .download-info { margin-top: 9px; gap: 0 18px; }
+}
+
 @media (max-width: 970px) {
   .subject-strip > div { display: grid; grid-template-columns: repeat(4, 1fr); width: min(100%, 620px); margin-inline: auto; gap: 16px; }
   .explore { width: 90%; gap: 4.6vw; grid-template-columns: .9fr 1.45fr; }

@@ -13,6 +13,41 @@ async function ready(page, suffix = "") {
 const center = locator => locator.evaluate(el => el.scrollIntoView({block: "center", behavior: "instant"}));
 
 export default {
+  async homeDownloads({page, shot}) {
+    const section = page.getByRole("region", {name: "앱 다운로드"});
+    const releases = "https://github.com/jiwonMe/kice-figure/releases";
+    const version = "0.1.0";
+    const files = releases + "/download/v" + version + "/";
+    await page.emulateMedia({reducedMotion: "reduce"});
+    await page.evaluate(() => document.fonts.ready);
+    const jump = link(page, "앱 다운로드");
+    await jump.click();
+    assert.equal(page.url(), home + "#download");
+    assert.match(await section.innerText(), /Apple 공증 전.*자체 서명/);
+    assert.equal(await link(page, "릴리스 노트").getAttribute("href"), releases + "/tag/v" + version);
+    assert.equal(await link(page, "SHA-256 체크섬").getAttribute("href"), files + "SHA256SUMS.txt");
+    const downloads = section.locator(".download-files a");
+    assert.deepEqual(await downloads.evaluateAll(nodes => nodes.map(a => a.href)), [
+      files + "Figure-Studio-" + version + "-mac-universal.dmg",
+      files + "Figure-Studio-" + version + "-windows-x64-arm64.exe",
+      files + "Figure-Studio-MCP-" + version + ".zip",
+    ]);
+    await shot("home-download");
+    for (const width of [980, 821, 390, 320]) {
+      await page.setViewportSize({width, height: 844});
+      await page.goto(home);
+      await section.waitFor();
+      if (width <= 820) await button(page, "메뉴").click();
+      await jump.click();
+      if (width <= 820) assert.equal(await button(page, "메뉴").getAttribute("aria-expanded"), "false");
+      assert(await section.evaluate(el => el.getBoundingClientRect().top < innerHeight && document.documentElement.scrollWidth <= innerWidth));
+      assert(await downloads.evaluateAll(nodes => nodes.every(a => a.clientWidth >= a.scrollWidth)));
+      if (width === 390) await shot("home-download-phone");
+    }
+    await page.goto(home + "?utm_source=release#download");
+    await section.waitFor();
+    await page.waitForFunction(() => document.querySelector("#download")?.getBoundingClientRect().top < innerHeight);
+  },
   async homeSharing({page}) {
     // Read the first HTML response as a crawler would, before React runs.
     const info = await page.evaluate(async () => {

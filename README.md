@@ -6,6 +6,8 @@
 
 ## 데스크톱 앱과 로컬 MCP 서버
 
+[macOS·Windows 앱 및 MCP 서버 다운로드](https://www.kiceditor.com/#download) · [GitHub 릴리스](https://github.com/jiwonMe/kice-figure/releases)
+
 Windows x64·ARM64와 macOS Intel·Apple Silicon에서 Figure Studio를 실행할 수 있다. 앱에서 **연결 → 로컬 MCP 서버**를 열면 JSON과 Codex용 TOML 설정을 복사하고 연결을 테스트할 수 있다. 앱을 닫아도 MCP 클라이언트가 내장 서버를 실행한다.
 
 `npm ci` 후 `npm run desktop:setup`, `npm run desktop:build`, `npm run desktop:start` 순으로 실행한다. 독립 서버는 `npm run mcp:build` 후 `node dist/mcp/server.mjs`로 시작한다. [앱 설치·빌드와 서명](docs/desktop.md) · [MCP 도구와 파일 공유](desktop/MCP.md)
