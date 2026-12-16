@@ -1,4 +1,47 @@
-.ms-function .ms-expression input{font-family:Menlo,ui-monospace,monospace;font-size:12px}
+.math-inspector .ms-function .ms-expression {
+  height:auto;
+  min-height:var(--dial-row-height);
+  align-items:flex-start;
+  padding-block:8px;
+  line-height:19px
+}
+.ms-function .ms-expression > .ms-expression-wrap {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  min-width:0;
+  flex:1;
+  color:white
+}
+.ms-expression-wrap::after,
+.ms-expression-wrap textarea {
+  grid-area:1/1;
+  min-height:19px;
+  max-height:114px;
+  width:100%;
+  border:0;
+  padding:0;
+  font:12px/19px Menlo,ui-monospace,monospace;
+  letter-spacing:0;
+  white-space:pre-wrap;
+  word-break:break-all;
+  tab-size:2
+}
+.ms-expression-wrap::after{
+  content:attr(data-expression);
+  visibility:hidden;
+  overflow:hidden;
+  pointer-events:none
+}
+.ms-expression-wrap textarea{
+  min-width:0;
+  height:100%;
+  color:inherit;
+  background:transparent;
+  outline:0;
+  resize:none;
+  user-select:text
+}
+.ms-expression-wrap textarea::placeholder{color:var(--sub)}
 .ms-formulas,.ms-end>div{
   display:flex;
   align-items:stretch;
@@ -81,3 +124,30 @@
 }
 .ms-trial::before{content:'';height:6px;width:6px;background:#fac472;border-radius:50%}
 .ms-trial[data-preview=true]::before{background:#70c6ff}
+
+.ms-bound-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  align-items:center;
+  max-height:100px;
+  overflow:auto;
+}
+.math-inspector .ms-bound-links button {
+  background:#0d99ff1b;
+  color:var(--accent);
+  font-size:11.5px;
+  max-width:100%;
+  min-height:27px;
+  gap:5px;
+  padding-inline:8px;
+  border-radius:7px
+}
+.math-inspector .ms-bound-links button:hover {background:#0d99ff30}
+.math-inspector .ms-bound-links button svg {width:13px;height:13px;flex:none}
+.math-inspector .ms-bound-links button :is(span,b) {
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.math-inspector .ms-bound-links button b {font-weight:510;font-variant-numeric:tabular-nums;color:#d0ecff}

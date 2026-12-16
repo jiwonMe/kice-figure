@@ -30,7 +30,12 @@ function Parameters({ draft: d, initial }: { draft: MathDraft; initial: string }
         const step = 10 ** (Math.floor(Math.log10(Math.abs(item.value) || 1)) - 2)
         const before = edited.get(name)
         return (
-          <div className="ms-variable" key={name} data-related={active?.includes(name) || undefined}>
+          <div
+            className="ms-variable"
+            key={name}
+            data-variable={name}
+            data-related={active?.includes(name) || undefined}
+          >
             <ParameterRange
               item={item}
               save={(range) => void d.edit(() => ({ dsl: setSlider(dsl, name, range), ids }))}

@@ -538,6 +538,52 @@ export default {
     await dialog.locator(".ms-context").waitFor();
     assert.equal(await title.textContent(), "B");
   },
+  async mathPanelLinks({page, wait, shot}) {
+    const {panel, button, row, field} = await studio(page, "math=mathLimits");
+    await row("f").click();
+    const link = button("구간의 경계 변수로 이동");
+    const end = panel.getByLabel("정의역 끝", {exact: true});
+    assert.equal(await end.inputValue(), "1.5");
+    await button("문제의 변수").click();
+    await link.click();
+    await wait();
+    const split = field("구간의 경계");
+    assert(await focus(split));
+    await write(split, "1.7");
+    await wait(360);
+    assert.equal(await end.inputValue(), "1.7");
+    await row("g").click();
+    assert.equal(await panel.getByLabel("정의역 시작", {exact: true}).inputValue(), "1.7");
+    await button("원문").click();
+    const code = panel.getByLabel("KICEDraw 원문");
+    assert.equal((await code.inputValue()).split("${split}").length, 3);
+    const second = await studio(page, "math=CAL-03");
+    await second.row("f").click();
+    const left = second.button("왼쪽 근 변수로 이동");
+    const right = second.button("오른쪽 근 변수로 이동");
+    await left.waitFor();
+    await right.waitFor();
+    const first = second.panel.getByLabel("정의역 시작", {exact: true});
+    assert.match(await first.inputValue(), /^≈ -[0-9]/);
+    const previous = await first.inputValue();
+    const expression = second.panel.getByLabel("함수식", {exact: true});
+    const layout = await expression.evaluate((node) => [
+      node.clientHeight,
+      node.scrollHeight,
+      node.scrollWidth - node.clientWidth,
+    ]);
+    assert(layout[0] > 25 && layout[1] <= layout[0] + 1 && layout[2] <= 1, JSON.stringify(layout));
+    await shot("math-panel-links");
+    await right.click();
+    await wait();
+    const root = second.field("오른쪽 근");
+    assert(await focus(root));
+    await write(root, "2.25");
+    await wait(430);
+    assert.notEqual(await first.inputValue(), previous);
+    await second.button("원문").click();
+    assert((await code.inputValue()).includes("xMin=${middle-span}, xMax=${middle+span}"));
+  },
   async mathGraphSwitch({page, wait}) {
     const {panel, dialog, button, title} = await studio(page, "math=mathLimits");
     await button("함수", dialog).click();

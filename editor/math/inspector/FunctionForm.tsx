@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { CornerDownLeft, Link2, LoaderCircle, RotateCcw } from 'lucide-react'
+import { focusField } from './focusField'
 import type { FunctionDraft } from './useFunctionDraft'
 import './function.css'
 
@@ -17,7 +18,7 @@ const samples = [
 ] as const
 
 export function FunctionForm({ model: m, busy }: { model: FunctionDraft; busy: boolean }) {
-  const input = useRef<HTMLInputElement>(null)
+  const input = useRef<HTMLTextAreaElement>(null)
   const { values, linked, error, dirty, creating } = m
   return (
     <form
@@ -26,6 +27,12 @@ export function FunctionForm({ model: m, busy }: { model: FunctionDraft; busy: b
       data-escape-local=""
       onKeyDown={(e) => {
         if (e.nativeEvent.isComposing || e.keyCode === 229) return
+        if (e.key === 'Enter' && e.target === input.current) {
+          e.preventDefault()
+          e.stopPropagation()
+          if (m.submit) void m.commit()
+          return
+        }
         if (e.key === 'Escape') {
           e.preventDefault()
           e.stopPropagation()
@@ -40,19 +47,23 @@ export function FunctionForm({ model: m, busy }: { model: FunctionDraft; busy: b
     >
       <label className="km-field ms-expression" data-property-name="함수식" data-property-kind="text">
         {!values.expr.includes('=') && <span>y =</span>}
-        <input
-          ref={input}
-          aria-label="함수식"
-          autoCorrect="off"
-          autoCapitalize="off"
-          autoComplete="off"
-          spellCheck={false}
-          aria-required
-          placeholder="x^2 - 2"
-          value={values.expr}
-          disabled={busy}
-          onChange={(e) => m.update({ expr: e.target.value })}
-        />
+        <span className="ms-expression-wrap" data-expression={values.expr}>
+          <textarea
+            ref={input}
+            rows={1}
+            aria-multiline={false}
+            aria-label="함수식"
+            autoCorrect="off"
+            autoCapitalize="off"
+            autoComplete="off"
+            spellCheck={false}
+            aria-required
+            placeholder="x^2 - 2"
+            value={values.expr}
+            disabled={busy}
+            onChange={(e) => m.update({ expr: e.target.value.replace(/[\r\n]+/g, ' ') })}
+          />
+        </span>
       </label>
       <div className="ms-formulas" aria-label="기본 함수 선택" role="group">
         {samples.map(([label, value]) => (
@@ -82,17 +93,18 @@ export function FunctionForm({ model: m, busy }: { model: FunctionDraft; busy: b
               key={key}
               data-property-name={name}
               data-property-kind="text"
-              data-ui-hint={linked[i] ? '변수에 연결됨 · ' + values[key] : '숫자 또는 계산식 · 예: π/2'}
+              data-ui-hint={linked[i]?.hint ?? '숫자 또는 계산식 · 예: π/2'}
             >
               <span>{label}</span>
               {linked[i] && <Link2 />}
               <input
                 aria-label={name}
-                value={values[key]}
+                value={linked[i]?.display ?? values[key]}
+                aria-description={linked[i]?.hint}
                 autoComplete="off"
                 spellCheck={false}
                 disabled={busy}
-                readOnly={linked[i]}
+                readOnly={!!linked[i]}
                 onFocus={(e) => e.currentTarget.select()}
                 onChange={(e) => m.update({ [key]: e.target.value })}
               />
@@ -100,8 +112,33 @@ export function FunctionForm({ model: m, busy }: { model: FunctionDraft; busy: b
           )
         })}
       </div>
-      {linked.some(Boolean) && (
-        <p className="ms-bound-note">연결된 끝값은 ‘문제의 변수’나 원문에서 바꿀 수 있습니다.</p>
+      {m.inputs.length > 0 ? (
+        <div className="ms-bound-links" role="group" aria-label="연결된 변수">
+          {m.inputs.map(({ field, title = field, value }) => (
+            <button
+              type="button"
+              key={field}
+              disabled={busy}
+              aria-label={title + ' 변수로 이동'}
+              data-ui-hint={'문제의 변수로 이동 · ' + field + ' = ' + value}
+              onClick={(e) => {
+                const root = e.currentTarget.closest('.ms-scroll')
+                focusField(
+                  root?.querySelector<HTMLInputElement>(
+                    '[data-variable="' + CSS.escape(field) + '"] input[role=spinbutton]',
+                  ),
+                  true,
+                )
+              }}
+            >
+              <Link2 aria-hidden />
+              <span>{title}</span>
+              <b>{value}</b>
+            </button>
+          ))}
+        </div>
+      ) : (
+        linked.some(Boolean) && <p className="ms-bound-note">계산식에 연결된 끝값은 원문에서 바꿀 수 있습니다.</p>
       )}
       <div className="ms-function-ends">
         {(['startMark', 'endMark'] as const).map((key, i) => {

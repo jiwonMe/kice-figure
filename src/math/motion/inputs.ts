@@ -63,7 +63,9 @@ const unique = (values: Input[]) => [...new Map(values.map((v) => [keyOf(v), v])
 const tokenNames = (v: string) => v.match(/\b[A-Za-z_]\w*\b(?!\s*\()/g) ?? [];
 const expressions = (text: string) => [...text.matchAll(/\$\{([^{}]+)\}/g)].flatMap((m) => tokenNames(m[1]));
 
-function parameters(s: Source) {
+/** Follow @let and @solve references back to the independent numeric inputs.
+ * The inspector and point dragging must expose the same controls. */
+export function parameterInputs(s: Source) {
   const values = inputsOf(s);
   const refs = new Map<string, string[]>();
   for (const line of s.lines) {
@@ -92,7 +94,7 @@ function parameters(s: Source) {
   };
 }
 
-function ownFields(s: Source, q: Declaration, variables: ReturnType<typeof parameters>): Input[] {
+function ownFields(s: Source, q: Declaration, variables: ReturnType<typeof parameterInputs>): Input[] {
   const {id: owner, fields: f, positional: p} = q;
   function number(field: string, raw: string | undefined, lo?: number, hi?: number): Input[] {
     if (numeric(raw)) return [{owner, field, value: +raw!, lo, hi}];
@@ -218,7 +220,7 @@ function lineTranslation(s: Source, path: Declaration, inputs: Input[]): Drive |
  * projection moves its source, leaving its supporting line intact.
  * The user may switch the driving point without altering the DSL. */
 export function pointMotions(s: Source, positions?: Positions): Motions {
-  const variables = parameters(s);
+  const variables = parameterInputs(s);
   const bound = relationControls(s, positions);
   // A free origin may share its two coordinates with a curve or a fill
   // seed. Keep those controls selectable without translating the entire

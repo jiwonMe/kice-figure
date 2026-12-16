@@ -11,6 +11,7 @@ import { MathExamples } from '../MathExamples'
 import type { ExamplesPage } from './ExampleIndex'
 import { SourceEditor, type SourceView } from './SourceEditor'
 import { StudioDivider } from './StudioDivider'
+import { focusField } from './focusField'
 import { FunctionForm } from './FunctionForm'
 import { RestoreMenu } from './RestoreMenu'
 import { Elements } from './Elements'
@@ -107,17 +108,10 @@ export function StudioPanel({ draft: d, state: s, children }: Props & { children
     const name = s.graph ? '함수식' : s.field
     if (!name || !design) return
     // Repeating a tool or following a moved axis label reopens its controls.
-    const input = scroll.current?.querySelector<HTMLInputElement>('input[aria-label="' + CSS.escape(name) + '"]')
-    if (!input) return
-    input
-      .closest('[data-property-section]')
-      ?.querySelector<HTMLButtonElement>('[data-section-trigger][aria-expanded="false"]')
-      ?.click()
-    const handle = requestAnimationFrame(() => {
-      input.focus({ preventScroll: true })
-      input.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-    })
-    return () => cancelAnimationFrame(handle)
+    const input = scroll.current?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+      ':is(input,textarea)[aria-label="' + CSS.escape(name) + '"]',
+    )
+    return focusField(input)
   }, [s.graph, s.epoch, s.field, design])
   return (
     <>

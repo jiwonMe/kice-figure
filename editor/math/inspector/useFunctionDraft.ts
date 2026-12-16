@@ -2,7 +2,8 @@ import { useCallback, useLayoutEffect, useMemo, useState } from 'react'
 import { makeFunction, normalizeFormula, setAxes, type Edit } from '../../../src/math/edit'
 import { quote, setFields, tidy, unquote, type Declaration, type Fields } from '../../../src/math/source'
 import { numericExpression } from '../../../src/workspace/numeric-expression'
-import { inputsOf } from '../../../src/math/parameters'
+import { coordinates } from '../../../src/math/coordinates'
+import { parameterInputs, type Input } from '../../../src/math/motion/inputs'
 import { previewMath, type Output } from '../math-runtime'
 import { usePreviewQueue } from '../usePreviewQueue'
 import { message, type MathDraft } from '../useMathDraft'
@@ -18,32 +19,56 @@ function parseBound(raw: string) {
   const pi = String(Math.PI)
   return numericExpression(raw.replace(/([\d)])\s*(π|pi\b)/gi, '$1*' + pi).replace(/π|\bpi\b/gi, pi))
 }
+// A literal such as ${0} is still editable. A formula keeps its link.
+function literal(text?: string) {
+  const raw = text?.match(/^\$\{([^{}]+)\}$/)?.[1]?.trim()
+  return raw && Number.isFinite(+raw) ? raw : text
+}
 function defaults(d: MathDraft, q?: Declaration): FunctionInputs {
   const f = d.source.frame
   return {
     expr: q ? unquote(q.positional[0]) : '',
-    xMin: q?.fields.xMin ?? String(f ? tidy(f.x + f.width * 0.15) : -4),
-    xMax: q?.fields.xMax ?? String(f ? tidy(f.x + f.width * 0.85) : 4),
+    xMin: literal(q?.fields.xMin) ?? String(f ? tidy(f.x + f.width * 0.15) : -4),
+    xMax: literal(q?.fields.xMax) ?? String(f ? tidy(f.x + f.width * 0.85) : 4),
     startMark: unquote(q?.fields.startMark),
     endMark: unquote(q?.fields.endMark),
   }
+}
+type Link = { exact?: number; display: string; hint: string } | undefined
+
+function boundLinks(
+  output: Output | undefined,
+  row: Declaration | undefined,
+  initial: FunctionInputs,
+  inputs: Input[],
+): Link[] {
+  const frame = output?.inspection.frame
+  const points = row && output?.inspection.parameters?.[row.id]
+  return ends.map((key, i) => {
+    const raw = initial[key]
+    if (!row || Number.isFinite(+raw)) return
+    const expr = raw.replace(/^\$\{(.+)\}$/, '$1').trim()
+    const match = inputs.find((v) => v.field === expr)
+    if (match)
+      return { exact: match.value, display: String(match.value), hint: (match.title ?? match.field) + ' · ' + raw }
+    // Endpoints sampled by ClassGeo can be displayed as an estimate, never
+    // written back into the source or used as exact validation limits.
+    const point = points?.at(i === 0 ? 0 : -1)
+    const x = point && frame && output ? coordinates(frame, output.scene).world(point).x : undefined
+    return { display: x == null ? expr : '≈ ' + Number(x.toFixed(4)), hint: '계산식 · ' + raw }
+  })
 }
 function propose(
   d: MathDraft,
   values: FunctionInputs,
   initial: FunctionInputs,
-  linked: boolean[],
+  linked: Link[],
   q?: Declaration,
 ): Result {
   const { dsl } = d.mark
   const formula = normalizeFormula(values.expr)
   if (!formula) return { warning: '함수식을 입력하세요.' }
-  const vars = linked.some(Boolean) ? inputsOf(d.source) : undefined
-  const bounds = ends.map((name, i) => {
-    if (!linked[i]) return parseBound(values[name])
-    const variable = /^\$\{\s*(\w+)\s*\}$/.exec(initial[name])?.[1]
-    return variable ? vars?.get(variable)?.value : undefined
-  })
+  const bounds = ends.map((name, i) => (linked[i] ? linked[i].exact : parseBound(values[name])))
   if (bounds.some((v, i) => !linked[i] && v == null)) return { warning: '정의역에 숫자나 계산식을 입력하세요.' }
   const [lo, hi] = bounds
   if (lo != null && hi != null && tidy(lo) >= tidy(hi)) return { warning: '정의역의 끝이 시작보다 커야 합니다.' }
@@ -53,7 +78,10 @@ function propose(
   if (q) {
     // One endpoint may be a variable while the other remains editable.
     ends.forEach((name, i) => {
-      if (!linked[i] && values[name] !== initial[name]) fields[name] = tidy(bounds[i]!)
+      if (!linked[i] && values[name] !== initial[name]) {
+        const value = tidy(bounds[i]!)
+        fields[name] = q.fields[name]?.startsWith('${') ? '${' + value + '}' : value
+      }
     })
     const next = setFields(dsl, q.id, fields, values.expr === initial.expr ? undefined : [quote(formula)])
     return { edit: { dsl: next, ids: [q.id] } }
@@ -83,7 +111,11 @@ export function useFunctionDraft(d: MathDraft, creating: boolean, design: boolea
   const active = key && patch?.key === key ? patch.fields : undefined
   const initial = useMemo(() => defaults(d, row), [d.source, row])
   const values = useMemo(() => ({ ...initial, ...active }), [initial, active])
-  const linked = useMemo(() => ends.map((name) => !!row && !Number.isFinite(+initial[name])), [row, initial])
+  const inputs = useMemo(
+    () => (row ? parameterInputs(d.source)([initial.xMin, initial.xMax, values.expr]) : []),
+    [d.source, row, initial, values.expr],
+  )
+  const linked = useMemo(() => boundLinks(d.result, row, initial, inputs), [d.result, row, initial, inputs])
   const dirty =
     !!active && (Object.keys(active) as (keyof Change)[]).some((name) => initial[name] !== active[name])
   const { edit, warning } = useMemo<Result>(() => {
@@ -126,6 +158,7 @@ export function useFunctionDraft(d: MathDraft, creating: boolean, design: boolea
   return {
     values,
     linked,
+    inputs,
     creating,
     dirty,
     error,
