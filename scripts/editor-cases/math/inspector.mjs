@@ -380,6 +380,127 @@ export default {
     await shot("math-panel-vars");
     await checkPanel(panel);
   },
+  async mathPanelSource({page, wait, shot}) {
+    const {dialog, panel, button, row, point} = await studio(page);
+    await row("H").dblclick();
+    const code = panel.getByLabel("KICEDraw 원문");
+    const text = await code.inputValue();
+    const selected = () => code.evaluate((el) => el.value.slice(el.selectionStart, el.selectionEnd));
+    assert.match(await selected(), /Projection\(A onto B/);
+    await code.press("Control+f");
+    const query = panel.getByRole("searchbox", {name: "원문 검색"});
+    await query.fill("Segment");
+    const pos = () => code.evaluate((el) => el.selectionStart);
+    const a = await pos();
+    assert.equal(await selected(), "Segment");
+    await query.press("Enter");
+    assert((await pos()) > a);
+    await query.press("Shift+Enter");
+    assert.equal(await pos(), a);
+    await query.fill(":10");
+    assert.match(await selected(), /Projection/);
+    await shot("math-panel-code-find");
+    await query.press("Escape");
+    assert(await focus(code));
+    const invalid = text + "\n" + "# padding\n".repeat(40) + "bad: Segment(A -> noSuchPoint)";
+    await code.fill(invalid);
+    await button("디자인").click();
+    const confirm = dialog.locator(".ms-confirm");
+    await button("취소", confirm).click();
+    assert.equal(await code.inputValue(), invalid);
+    await code.press("Control+Enter");
+    const problem = panel.getByRole("alert");
+    await problem.waitFor();
+    await shot("math-panel-code-error");
+    await button("해당 줄").click();
+    await wait();
+    assert.match(await selected(), /noSuchPoint/);
+    assert(await code.evaluate((el) => el.scrollTop > 0));
+    assert(await point("A").isVisible());
+    await button("되돌리기").click();
+    assert.equal(await code.inputValue(), text);
+    await problem.waitFor({state: "hidden"});
+    await code.fill(text.replace("-0.8, 4.3", "-0.5, 4.3"));
+    await code.press("Control+Enter");
+    await panel.getByText("적용됨", {exact: true}).waitFor();
+    await button("디자인").click();
+    await button("원문").click();
+    assert.match(await code.inputValue(), /-0\.5, 4\.3/);
+    await checkPanel(panel);
+    await page.setViewportSize({width: 320, height: 660});
+    await wait();
+    await button("원문 찾기").click();
+    await query.fill("label");
+    await checkPanel(panel);
+    await shot("math-panel-code-phone");
+  },
+  async mathPanelExamples({page, wait, shot}) {
+    const {dialog, panel, button, point} = await studio(page);
+    await button("예제").click();
+    const query = panel.getByRole("searchbox", {name: "작도 예제 검색"});
+    await page.keyboard.press("Control+f");
+    await wait();
+    assert(await focus(query));
+    await query.fill("ㅍㅁㅅ");
+    const items = panel.locator(".ms-sample");
+    await items.filter({hasText: "포물선"}).first().waitFor();
+    await query.press("Escape");
+    assert.equal(await query.inputValue(), "");
+    await button("기출").click();
+    await items.nth(5).waitFor();
+    const year = panel.getByRole("combobox", {name: "기출 학년도"});
+    await year.click();
+    const choice = page.locator("[data-select-popup]").getByRole("searchbox");
+    await choice.fill("2028");
+    await choice.press("Enter");
+    await wait();
+    assert.equal(await year.getAttribute("data-value"), "2028");
+    assert((await items.count()) >= 3);
+    assert((await items.allTextContents()).every((t) => t.includes("2028")));
+    await shot("math-panel-papers");
+    await items
+      .first()
+      .getByRole("button", {name: /미리보기/})
+      .click();
+    await page.keyboard.press("ArrowRight");
+    await wait();
+    assert.match(await panel.locator(".ms-example-detail").innerText(), /19번/);
+    await page.keyboard.press("Escape");
+    await query.fill("19번");
+    await query.press("Shift+Enter");
+    const detail = panel.locator(".ms-example-detail");
+    await detail.waitFor();
+    await detail.locator("img").evaluate((el) => el.decode());
+    assert.match(await detail.innerText(), /19번/);
+    assert(await focus(button("작도판에서 열기")));
+    assert(await point("B").isVisible());
+    await shot("math-panel-zoom");
+    await page.keyboard.press("Escape");
+    await detail.waitFor({state: "hidden"});
+    await button("디자인").click();
+    await button("예제").click();
+    assert.equal(await query.inputValue(), "19번");
+    await query.press("Enter");
+    await dialog.locator("[data-mid=omega]").first().waitFor();
+    await button("작도 실행 취소", dialog).click();
+    await point("B").waitFor();
+    await dialog.locator("[data-mid=omega]").first().waitFor({state: "detached"});
+    await checkPanel(panel);
+  },
+  async mathExamplesRecovery({page, wait}) {
+    const {panel, button} = await studio(page);
+    await page.route("**/library/index.json", (route) => route.fulfill({status: 200, body: "{}"}), {times: 1});
+    await button("예제").click();
+    await button("기출").click();
+    await button("다시 시도").click();
+    await panel.locator(".ms-sample").nth(3).waitFor();
+    const query = panel.getByRole("searchbox", {name: "작도 예제 검색"});
+    await query.fill("not-a-sample");
+    await button("모든 예제 보기").click();
+    await wait();
+    assert.equal(await query.inputValue(), "");
+    await checkPanel(panel);
+  },
   async mathPanelResize({page, wait, shot}) {
     const {dialog, panel, button, row} = await studio(page);
     await row("B").click();

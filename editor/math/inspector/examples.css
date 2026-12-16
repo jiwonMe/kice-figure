@@ -1,0 +1,134 @@
+.math-inspector .ms-examples {
+  overflow:hidden;
+  gap:9px;
+  padding:12px 11px 9px;
+  background:var(--surface);
+}
+.ms-examples .ms-search{
+  height:35px;
+  background:var(--dial-surface);
+  border-radius:9px;
+  padding:4px 8px 4px 10px;
+}
+.ms-examples .ms-search input {font-size:12.5px;color:var(--dial-text-primary)}
+.ms-examples .ms-search .clear-search{padding:0;min-height:23px;width:23px;flex:none}
+.ms-examples .ms-search svg,.ms-examples .ms-sample svg{width:15px;height:15px}
+.ms-example-groups{
+  display:grid;
+  grid-template-columns:repeat(3,1fr) 1.14fr 1.52fr;
+  gap:2px;
+  padding:3px;
+  background:#0003;
+  border-radius:9px
+}
+.ms-dialog .ms-example-groups button{
+  padding-inline:0;
+  color:#bdbdc6;
+  min-height:26px;
+  font-size:11.5px;
+}
+.ms-dialog .ms-example-groups button[aria-pressed=true]{
+  background:#ffffff1c;
+  color:#fff;
+  box-shadow:0 1px 3px #0003
+}
+.ms-example-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ms-example-filters button.search-select{
+  min-width:0;width:100%;min-height:32px;
+  font-size:12px;background:var(--dial-surface);
+  color:var(--dial-text-primary);border-radius:8px
+}
+.ms-results,.ms-example-detail>div,.ms-library-error{
+  display:flex;align-items:center;gap:3px;flex:none
+}
+.ms-results{color:var(--sub);font-size:11px;padding:0 3px;justify-content:space-between}
+.ms-results small{font-size:11px}
+.ms-results span {color:#dfdfe4;font-weight:550}
+.ms-examples .ms-list{
+  flex:1; min-height:0;overflow:auto;
+  margin:0 -4px;
+  padding:0 3px 0 0;
+  overscroll-behavior:contain;
+  scroll-padding:5px;
+  scrollbar-width:thin
+}
+.ms-sample{
+  display:flex;
+  position:relative;
+  align-items:center;
+  gap:1px;
+  padding-right:4px;
+  border-radius:9px;
+  margin-bottom:2px
+}
+.ms-sample:hover,.ms-sample:focus-within{background:var(--dial-surface-hover)}
+.ms-examples:has(.ms-search input:focus) .ms-sample[data-active]{background:#0d99ff30}
+.ms-dialog .ms-examples .ms-sample button:first-child{
+  flex:1;
+  justify-content:flex-start;
+  min-width:0;
+  background:transparent;
+  text-align:left;
+  line-height:1.5;
+  gap:9px;
+  padding:7px;
+  white-space:normal;
+  font-size:12.5px;
+  overflow-wrap:anywhere;
+  word-break:keep-all
+}
+.ms-sample button:first-child>span{min-width:0}
+.ms-sample button span small{
+  display:block;
+  color:var(--sub);
+  font-size:11px;
+  line-height:1.32;
+  font-weight:450;
+  margin-top:3px
+}
+.ms-sample button:first-child>span {text-wrap:pretty}
+.ms-dialog .ms-sample button img,.ms-dialog .ms-sample button>svg:first-child:not(:only-child){
+  width:62px;height:48px;border-radius:5px;object-fit:contain;
+  background:white;
+  color:#545459;
+  padding:4px;
+  flex:none
+}
+.ms-dialog .ms-sample button>svg:first-child:not(:only-child){padding:12px}
+.ms-dialog .ms-sample .ms-inspect-example{
+  width:27px;min-height:28px;
+  padding:0;
+  flex:none;color:var(--sub);
+}
+.ms-dialog .ms-sample .ms-inspect-example:hover{color:var(--accent);background:#0d99ff20}
+.ms-dialog .ms-sample-tip {border-top:1px solid var(--row-line);padding:8px 3px 0;font-size:11px;flex:none}
+.ms-dialog .ms-empty-results {
+  display:grid;gap:6px;justify-items:center;margin-top:22px;color:var(--sub)
+}
+.ms-dialog .ms-empty-results button,.ms-library-error button{
+  color:var(--accent);background:#0d99ff18
+}
+.ms-library-error{font-size:11.5px;color:var(--sub);justify-content:space-between}
+.ms-examples [role=alert]{color:#ffae95}
+.ms-example-detail{
+  display:flex;flex-direction:column;gap:9px;flex:1;min-height:0
+}
+.ms-example-detail>div span{margin-left:auto;color:var(--sub);padding-inline:6px}
+.ms-example-detail>div button{color:#ccc;padding:5px}
+.ms-example-detail article{min-height:0;overflow:auto;padding-block:3px 8px}
+.ms-example-detail article>img,.ms-example-detail article>svg{
+  display:block;background:#fff;border-radius:9px;
+  padding:12px;
+  color:#656568;
+  width:100%;height:clamp(145px,34dvh,370px);
+  object-fit:contain;
+  margin-bottom:18px
+}
+.ms-example-detail small {font-size:12px;color:var(--accent)}
+.ms-dialog .ms-example-detail h3 {font-weight:600;line-height:1.4;word-break:keep-all;font-size:14px;margin:5px 0}
+.ms-example-detail>button{min-height:33px}
+@media(max-height:520px){
+  .math-inspector .ms-examples {gap:5px;padding-block:7px}
+  .ms-example-detail>p,.ms-dialog .ms-sample-tip {display:none}
+  .ms-example-detail article>img {height:140px}
+}

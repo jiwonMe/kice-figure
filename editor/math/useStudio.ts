@@ -6,6 +6,7 @@ import { buildWithPoints, hitsFromSelection, pointTools } from '../../src/math/s
 import { length } from '../../src/math/coordinates'
 import { pointKinds } from '../../src/math/source'
 import { shortcuts } from './MathTools'
+import { lineSpan, revealSource } from './inspector/sourceNavigation'
 import type { MathMenu } from './MathPaper'
 import type { MathDraft } from './useMathDraft'
 import type { Session } from './MathProvider'
@@ -89,11 +90,8 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     requestAnimationFrame(() => {
       const el = textarea.current
       if (!el) return
-      const lines = el.value.split('\n')
-      const start = lines.slice(0, index).reduce((a, b) => a + b.length + 1, 0)
-      el.focus()
-      el.setSelectionRange(start, start + (lines[index]?.length ?? 0))
-      el.scrollTop = Math.max(0, index * 20 - el.clientHeight / 3)
+      const range = lineSpan(el.value, index)
+      if (range) revealSource(el, range)
     })
   }
   function activate(t: Tool) {
@@ -137,6 +135,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
   function editCode() {
     return d.edit({ dsl: code ?? d.mark.dsl, ids }).then((v) => {
       if (v) write(undefined)
+      else show(true)
       return v
     })
   }
@@ -241,6 +240,20 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     const k = e.key.toLowerCase(),
       mod = e.ctrlKey || e.metaKey
     const target = e.target as Element
+    if (panel === 'source' && mod && !e.altKey && (e.code === 'KeyF' || k === 'f')) {
+      e.preventDefault()
+      e.stopPropagation()
+      show(true)
+      requestAnimationFrame(() => {
+        const editor = root.current?.querySelector('.ms-editor')
+        const search = editor?.querySelector<HTMLInputElement>('.ms-source-search input')
+        if (search) {
+          search.focus()
+          search.select()
+        } else editor?.querySelector<HTMLButtonElement>('.ms-source-find')?.click()
+      })
+      return
+    }
     if (mod && (e.code === 'KeyF' || k === 'f') && !e.altKey && panel !== 'source') {
       e.preventDefault()
       e.stopPropagation()
@@ -259,7 +272,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
       return
     }
     if (target.closest('textarea,input,select,[role=combobox],[role=slider]')) {
-      if (mod && e.key === 'Enter' && panel === 'source') {
+      if (mod && e.key === 'Enter' && panel === 'source' && changed && !d.busy) {
         e.preventDefault()
         void editCode()
       }

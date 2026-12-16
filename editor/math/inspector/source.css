@@ -1,0 +1,116 @@
+.math-inspector .ms-editor{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-height:0;
+  flex:1;
+  font-size:12px;
+  padding:9px 11px 10px;
+  background:var(--surface);
+}
+.ms-code-actions,.ms-editor footer,.ms-code-state{display:flex;align-items:center;gap:5px;flex:none}
+.ms-dialog .ms-editor button{border-radius:7px}
+.ms-dialog .ms-editor button:not(.km-primary,[aria-pressed=true]){background:var(--dial-surface)}
+.ms-dialog .ms-editor button:enabled:not(.km-primary,[aria-pressed=true]):hover{background:var(--dial-surface-hover)}
+.ms-dialog .ms-editor .ms-source-find {width:29px;padding:0}
+.ms-dialog .ms-editor button svg,.ms-dialog .ms-editor footer svg{width:14px;height:14px}
+.ms-editor .ms-code-state{font-size:11.5px;color:var(--sub);margin:0 auto 0 4px}
+.ms-code-state i{width:6px;height:6px;border-radius:50%;background:#9999a0}
+.ms-editor .ms-code-state[data-changed]{color:#ffd992}
+.ms-code-state[data-changed] i{background:#ffc85e}
+.ms-editor .ms-search{
+  min-height:34px;
+  gap:2px;
+  border-radius:8px;
+  padding:3px 4px 3px 10px
+}
+.ms-editor .ms-search small{
+  color:var(--sub);
+  font-size:11px;
+  flex:none;
+  margin-right:4px;
+  white-space:nowrap
+}
+.ms-dialog .ms-editor .ms-search button:not(.km-primary) {padding:0;width:24px;min-height:24px;background:transparent}
+.ms-editor footer{justify-content:space-between;color:var(--sub);font-size:11px;padding-inline:2px}
+.ms-editor footer span:nth-child(2){margin-right:auto;margin-left:5px}
+.ms-dialog .ms-editor footer svg{color:#7fdcb3}
+.ms-codebox{
+  --leading:20px;
+  --code-pad:10px;
+  --top:calc(var(--leading) * var(--cursor-row) + var(--code-pad));
+  --mark:#99cbff10;
+  --focus-line:#a8d9ff;
+  background:#1b1b1e;
+  border:1px solid var(--row-line);
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+  flex:1;min-height:0;
+  overflow:hidden;
+  border-radius:9px;
+}
+.ms-codebox,.ms-dialog .ms-codebox textarea{
+  font:12px/var(--leading) Menlo, ui-monospace, monospace;
+  font-variant-ligatures:none;
+  letter-spacing:0
+}
+.ms-codebox:focus-within{border-color:var(--km-blue)}
+.ms-codebox[data-error]{--mark:#ff6c6720;--focus-line:#ffac99}
+.ms-gutter{
+  min-width:calc(18px + max(2,var(--line-digits))*1ch);
+  background:#ffffff04;color:#85858f;
+  user-select:none;pointer-events:none;
+  text-align:right;overflow:hidden;
+  border-right:1px solid var(--row-line)
+}
+.ms-gutter>div{position:relative;padding:var(--code-pad) 9px;white-space:pre}
+.ms-gutter b,.ms-gutter strong{
+  position:absolute;
+  top:var(--top);left:0;right:0;
+  padding:0 9px;
+  color:var(--focus-line);
+  background:#282d35;
+  font-weight:500;
+}
+.ms-gutter strong,.ms-codebox[data-error] .ms-gutter b{color:#ffac99;background:#422928}
+.ms-gutter strong{top:calc(var(--leading) * var(--error-row) + var(--code-pad))}
+.ms-dialog .ms-editor textarea {
+  resize:none;
+  width:100%;
+  min-width:0;min-height:0;
+  white-space:pre;
+  color:#d3e3f4;
+  background:
+    linear-gradient(#ffd96758,#ffd96758) calc(var(--found-left,0px) + var(--code-pad)) var(--top)/var(--found-width,0px) var(--leading) local no-repeat,
+    linear-gradient(var(--mark),var(--mark)) 0 var(--top)/100% var(--leading) local no-repeat;
+  tab-size:2;
+  padding:var(--code-pad);
+  border-radius:0;
+  border:0;
+  outline:0;
+  overscroll-behavior:contain;
+  user-select:text
+}
+.ms-dialog .ms-editor textarea::selection{background:#1963a8;color:white}
+.ms-code-error{
+  display:grid;
+  grid-template-columns:16px minmax(0,1fr) auto;
+  gap:4px 7px;
+  background:#ff867916;
+  color:#ffb0a2;
+  border-radius:8px;
+  padding:8px;
+  max-height:27%;
+  overflow:auto;
+  overflow-wrap:anywhere;
+  white-space:pre-line
+}
+.ms-code-error>svg{width:15px;height:15px;margin-top:2px}
+.ms-dialog .ms-code-error button {min-height:23px;padding:3px 6px;align-self:start}
+.ms-code-error button:last-child:not([aria-label]){grid-column:2;justify-self:start}
+@media(max-width:420px){
+  .math-inspector .ms-editor{padding-inline:7px}
+  .ms-dialog .ms-editor .km-primary svg,.ms-editor footer span:nth-child(3){display:none}
+  .ms-code-actions button{padding-inline:7px}
+}

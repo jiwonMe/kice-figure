@@ -365,7 +365,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               {s.changed && (
                 <div className="km-note">마지막 적용본 · 원문을 적용하면 새 작도를 확인할 수 있습니다.</div>
               )}
-              {d.error && (
+              {d.error && s.panel !== 'source' && (
                 <div className="ms-notice" role="alert">
                   <AlertTriangle />
                   <span>{d.error.message}</span>

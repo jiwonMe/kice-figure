@@ -8,6 +8,8 @@ import { referencePoints } from '../usePointMotions'
 import type { MathDraft } from '../useMathDraft'
 import type { useStudio } from '../useStudio'
 import { MathExamples } from '../MathExamples'
+import type { ExamplesPage } from './ExampleIndex'
+import { SourceEditor, type SourceView } from './SourceEditor'
 import { StudioDivider } from './StudioDivider'
 import { FunctionForm } from './FunctionForm'
 import { Elements } from './Elements'
@@ -78,48 +80,10 @@ function SelectionTitle({ draft: d, state: s }: Props) {
   )
 }
 
-function SourceEditor({ draft: d, state: s }: Props) {
-  const { busy, mark } = d
-  return (
-    <div className="ms-editor">
-      <div className="km-actions">
-        <button
-          disabled={!s.changed}
-          onClick={() => {
-            s.write(undefined)
-            d.cancel()
-          }}
-        >
-          되돌리기
-        </button>
-        <button
-          className="km-primary"
-          disabled={busy || !s.changed}
-          data-ui-hint="⌘/Ctrl + Enter"
-          onClick={() => void s.editCode()}
-        >
-          원문 적용
-        </button>
-      </div>
-      <textarea
-        ref={s.textarea}
-        wrap="off"
-        aria-label="KICEDraw 원문"
-        autoCorrect="off"
-        spellCheck={false}
-        value={s.code ?? d.mark.dsl}
-        onChange={(e) => {
-          d.cancel()
-          s.write(e.target.value)
-        }}
-      />
-      <span>KICEDraw · {(s.code ?? mark.dsl).split('\n').length}행 · Ctrl / ⌘ + Enter</span>
-    </div>
-  )
-}
-
 export function StudioPanel({ draft: d, state: s, children }: Props & { children: ReactNode }) {
   const [page] = useState(propertyPage)
+  const [examples] = useState<ExamplesPage>(() => ({}))
+  const [source] = useState<SourceView>(() => ({}))
   const scroll = useRef<HTMLDivElement>(null)
   const focus = s.graph ? 'function' : d.selected.join(' ')
   const design = s.panel === 'design'
@@ -147,9 +111,9 @@ export function StudioPanel({ draft: d, state: s, children }: Props & { children
           </button>
         </div>
         {s.panel === 'source' ? (
-          <SourceEditor draft={d} state={s} />
+          <SourceEditor draft={d} state={s} page={source} />
         ) : s.panel === 'examples' ? (
-          <MathExamples draft={d} load={s.load} />
+          <MathExamples draft={d} load={s.load} page={examples} />
         ) : (
           <>
             <SelectionTitle draft={d} state={s} />

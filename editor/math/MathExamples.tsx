@@ -1,117 +1,334 @@
 import { SearchField } from '@/components/ui/search-field'
-import { useEffect, useState } from 'react'
-import { ChevronRight, Search, BookOpen, LayoutTemplate, DraftingCompass } from 'lucide-react'
-import { mathLibrary, type MathEntry } from '../../src/math/library'
-import { isMathPreset } from '../../src/math/presets'
-import { loadLibrary, readFigure, type Entry, caption } from '../assets/library-data'
-import { previewPath } from '../assets/asset-groups'
-import type { MathDraft } from './useMathDraft'
+import { SearchSelect } from '@/components/ui/search-select'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import {
+  ArrowLeft,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  DraftingCompass,
+  LoaderCircle,
+  ScanSearch,
+  Search,
+  SearchX,
+} from 'lucide-react'
+import { exams, readFigure, recordChoice } from '../assets/library-data'
+import {
+  categories,
+  initialFilters,
+  matchingSamples,
+  paperSamples,
+  type ExamplesPage,
+  type Filters,
+  type Sample,
+} from './inspector/ExampleIndex'
+import { message, type MathDraft } from './useMathDraft'
+import './inspector/examples.css'
 
-const norm = (s: string) => s.normalize('NFKC').toLowerCase().replaceAll(/\s/g, '')
-export function MathExamples({ draft: d, load }: { draft: MathDraft; load: (dsl: string) => void }) {
-  const [query, search] = useState('')
-  const [list, save] = useState<Entry[]>([])
-  const [pending, wait] = useState(false)
-  const [filter, show] = useState<MathEntry['category'] | 'paper'>('start')
+type Props = { draft: MathDraft; load: (dsl: string) => void; page: ExamplesPage }
+const groups = Object.keys(categories) as Filters['group'][]
+
+export function MathExamples({ draft: d, load, page }: Props) {
+  const [filters, change] = useState(page.filters ?? initialFilters)
+  const [index, move] = useState(page.index ?? 0)
+  const [papers, store] = useState<Sample[]>()
+  const [failed, report] = useState(false)
+  const [attempt, retry] = useState(0)
+  const [pending, opening] = useState<string>()
+  const [warning, warn] = useState<string>()
+  const [large, enlarge] = useState(false)
+  const list = useRef<HTMLDivElement>(null)
+  const pane = useRef<HTMLElement>(null)
+  const { query, group, year, exam } = filters
+  const rows = useMemo(() => matchingSamples(papers ?? [], filters), [papers, filters])
+  const active = Math.max(0, Math.min(rows.length - 1, index))
+  const entry = rows[active]
+  const years = useMemo(
+    () => Array.from(new Set(papers?.flatMap((row) => ('paper' in row.source ? [row.source.paper.year] : [])))),
+    [papers],
+  )
+  const showPapers = group === 'paper' || group === 'all'
+  const busy = d.busy || !!pending
   useEffect(() => {
-    let valid = true
-    void loadLibrary()
-      .then((r) => {
-        if (valid)
-          save(
-            r.filter((a) => a.editable && a.mode === '수학' && (a.formats ?? [a.format]).includes('mathDiagram')),
-          )
+    let live = true
+    const request = (page.request ??= paperSamples())
+    request
+      .then((items) => {
+        if (live) store(items)
       })
-      .catch(() => {})
+      .catch(() => {
+        if (page.request === request) delete page.request
+        if (live) report(true)
+      })
     return () => {
-      valid = false
+      live = false
     }
-  }, [])
-  const terms = query.trim().split(/\s+/).map(norm)
-  const match = (s: string) => terms.every((t) => norm(s).includes(t))
-  const examples = mathLibrary.filter(
-    (r) =>
-      filter !== 'paper' &&
-      (query.trim() || r.category === filter) &&
-      match([r.code, r.title, r.summary].join(' ')),
-  )
-  const papers = list.filter(
-    (r) =>
-      (query.trim() || filter === 'paper') &&
-      match(
-        [r.year, r.subject, r.sub, r.evidence, caption(r), r.id, r.exam === 'SAMPLE' ? '예비문항 수능' : ''].join(
-          ' ',
-        ),
-      ),
-  )
-  async function fetchPaper(e: Entry) {
-    if (pending) return
-    wait(true)
+  }, [page, attempt])
+  useLayoutEffect(() => {
+    if (list.current && page.top != null) list.current.scrollTop = page.top
+  }, [papers, page, large])
+  useLayoutEffect(() => {
+    page.filters = filters
+    page.index = index
+  }, [page, filters, index])
+  useLayoutEffect(() => {
+    if (large)
+      pane.current
+        ?.querySelector<HTMLButtonElement>('.ms-example-detail .km-primary')
+        ?.focus({ preventScroll: true })
+  }, [large])
+
+  function filter(patch: Partial<Filters>) {
+    page.top = 0
+    if (list.current) list.current.scrollTop = 0
+    enlarge(false)
+    change({ ...filters, ...patch })
+    warn(undefined)
+    move(0)
+  }
+  function choose(i: number) {
+    const next = (i + rows.length) % rows.length
+    move(next)
+    list.current?.children[next]?.scrollIntoView({ block: 'nearest' })
+  }
+  function back() {
+    enlarge(false)
+    requestAnimationFrame(() => {
+      const row = list.current?.children[active]
+      row?.scrollIntoView({ block: 'nearest' })
+      row?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true })
+    })
+  }
+  async function open(item: Sample) {
+    if (busy) return
+    warn(undefined)
+    if ('example' in item.source) return load(item.source.example.dsl)
+    const { paper } = item.source
+    opening(item.key)
     try {
-      const sheet = (await readFigure(e.id)).marks?.find((a: { type: string }) => a.type === 'mathDiagram')
+      const sheet = (await readFigure(paper.id)).marks?.find((a: { type: string }) => a.type === 'mathDiagram')
+      if (!pane.current?.isConnected) return
       if (!sheet?.dsl) throw Error('이 그림은 기출 패널에서 열 수 있습니다.')
+      recordChoice(paper, 'open')
       load(sheet.dsl)
     } catch (e) {
-      d.report(e)
+      warn(message(e))
     } finally {
-      wait(false)
+      opening(undefined)
+    }
+  }
+  function keyboard(e: KeyboardEvent) {
+    if (e.nativeEvent.isComposing || e.keyCode === 229 || (e.defaultPrevented && e.key !== 'Escape')) return
+    const target = e.target as HTMLElement
+    const onInput = target.matches('input[role=searchbox]')
+    if (e.key === 'Escape' && large) {
+      e.preventDefault()
+      e.stopPropagation()
+      back()
+      return
+    }
+    if (e.key === 'Escape' && onInput) {
+      e.preventDefault()
+      e.stopPropagation()
+      if (query) filter({ query: '' })
+      else target.blur()
+      return
+    }
+    if (!entry) return
+    if (large) {
+      if (onInput || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return
+      e.preventDefault()
+      e.stopPropagation()
+      choose(active + (e.key === 'ArrowLeft' ? -1 : 1))
+      return
+    }
+    const row = target.closest<HTMLElement>('[data-example]')
+    if (!row && !onInput) return
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault()
+      e.stopPropagation()
+      const next = (row ? Number(row.dataset.example) : active) + (e.key === 'ArrowUp' ? -1 : 1)
+      choose(next)
+      if (row)
+        list.current?.children[(next + rows.length) % rows.length]
+          ?.querySelector<HTMLButtonElement>('button')
+          ?.focus({ preventScroll: true })
+    } else if (e.key === 'Enter' && (onInput || e.shiftKey)) {
+      e.preventDefault()
+      e.stopPropagation()
+      if (e.repeat) return
+      if (e.shiftKey) {
+        if (row) move(Number(row.dataset.example))
+        enlarge(true)
+      } else void open(entry)
     }
   }
   return (
-    <section className="ms-examples">
-      <div className="ms-search">
+    <section
+      className="ms-examples"
+      ref={pane}
+      onKeyDown={keyboard}
+      aria-label="작도 예제"
+      data-escape-local={large ? '' : undefined}
+    >
+      <div className="ms-search" data-escape-local="">
         <Search />
         <SearchField
-          placeholder="원, 수열, 2028 19번…"
           name="작도 예제 검색"
           value={query}
-          onValueChange={search}
+          placeholder="삼각형, 2028 19번, ㅍㅁㅅ"
+          onValueChange={(query) => filter({ query })}
         />
       </div>
-      <div className="ms-quick">
-        {(['start', 'paper', 'catalogue', 'exam'] as const).map((k, i) => (
-          <button
-            key={k}
-            aria-pressed={filter === k && !query}
-            onClick={() => {
-              show(k)
-              search('')
+      {!large && (
+        <div role="group" aria-label="작도 예제 종류" className="ms-example-groups">
+          {groups.map((k) => (
+            <button type="button" key={k} aria-pressed={group === k} onClick={() => filter({ group: k })}>
+              {categories[k]}
+            </button>
+          ))}
+        </div>
+      )}
+      {!large && group === 'paper' && (
+        <div className="ms-example-filters">
+          <SearchSelect aria-label="기출 학년도" value={year} onValueChange={(year) => filter({ year })}>
+            <option value="">전체 학년도</option>
+            {years.map((y) => (
+              <option key={y} value={y}>
+                {y}학년도
+              </option>
+            ))}
+          </SearchSelect>
+          <SearchSelect aria-label="기출 시험" value={exam} onValueChange={(exam) => filter({ exam })}>
+            <option value="">모든 시험</option>
+            {Object.entries(exams).map(([v, title]) => (
+              <option value={v} key={v}>
+                {title}
+              </option>
+            ))}
+          </SearchSelect>
+        </div>
+      )}
+      {warning && <p role="alert">{warning}</p>}
+      {large && entry ? (
+        <div className="ms-example-detail">
+          <div>
+            <button className="ms-back" onClick={back} data-ui-hint="목록으로 · Esc">
+              <ArrowLeft />
+              목록
+            </button>
+            <span aria-live="polite">
+              {active + 1} / {rows.length}
+            </span>
+            <button
+              aria-label="이전 예제"
+              data-ui-hint="이전 예제 · ←"
+              disabled={rows.length === 1}
+              onClick={() => choose(active - 1)}
+            >
+              <ChevronLeft />
+            </button>
+            <button
+              aria-label="다음 예제"
+              data-ui-hint="다음 예제 · →"
+              disabled={rows.length === 1}
+              onClick={() => choose(active + 1)}
+            >
+              <ChevronRight />
+            </button>
+          </div>
+          <article>
+            {entry.thumbnail ? <img alt={entry.title} src={entry.thumbnail} /> : <DraftingCompass />}
+            <small>{entry.caption}</small>
+            <h3>{entry.title}</h3>
+            {'paper' in entry.source && <p>{entry.source.paper.sub}</p>}
+          </article>
+          <button className="km-primary" disabled={busy} onClick={() => void open(entry)}>
+            {pending ? <LoaderCircle className="animate-spin" /> : <Check />}작도판에서 열기
+          </button>
+          <p>현재 작도를 교체합니다. 실행 취소로 복원할 수 있어요.</p>
+        </div>
+      ) : (
+        <>
+          {query && entry && (
+            <span className="sr-only" role="status">
+              {entry.title} · {entry.caption}
+            </span>
+          )}
+          <div className="ms-results">
+            <span aria-live="polite">{rows.length}개</span>
+            <small>Enter 열기 · Shift + Enter 미리보기</small>
+          </div>
+          {showPapers && failed && (
+            <div className="ms-library-error" role="status">
+              기출을 불러오지 못했어요.
+              <button
+                onClick={() => {
+                  report(false)
+                  retry((n) => n + 1)
+                }}
+              >
+                다시 시도
+              </button>
+            </div>
+          )}
+          <div
+            className="ms-list scroll"
+            ref={list}
+            onScroll={(e) => {
+              page.top = e.currentTarget.scrollTop
             }}
           >
-            {['시작', '기출', '주제별', '작도 예시'][i]}
-          </button>
-        ))}
-      </div>
-      <p>예제로 작도판을 교체합니다. 실행 취소로 돌아올 수 있어요.</p>
-      <div className="ms-list">
-        {examples.map((e) => (
-          <button disabled={d.busy} key={e.code} onClick={() => load(e.dsl)} data-ui-hint="" aria-description={e.summary}>
-            {e.code !== 'mathBlank' ? (
-              <img loading="lazy" src={previewPath(isMathPreset(e.code) ? e.code : `math.${e.code}`)} alt="" />
-            ) : (
-              <DraftingCompass />
-            )}
-            <span>
-              {e.title}
-              <small>{e.code}</small>
-            </span>
-            <ChevronRight />
-          </button>
-        ))}
-        {papers.map((r) => (
-          <button key={r.id} onClick={() => void fetchPaper(r)} disabled={d.busy || pending}>
-            <img loading="lazy" src={'/library/' + r.id + '.png'} alt="" />
-            <span>
-              {r.evidence}
-              <small>{caption(r)}</small>
-            </span>
-            <ChevronRight />
-          </button>
-        ))}
-        {!examples.length && !papers.length && (
-          <p>{filter === 'paper' ? <BookOpen /> : <LayoutTemplate />} 일치하는 작도 예제가 없습니다.</p>
-        )}
-      </div>
+            {rows.map((item, i) => (
+              <div className="ms-sample" key={item.key} data-example={i} data-active={i === active || undefined}>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => {
+                    move(i)
+                    void open(item)
+                  }}
+                  data-ui-hint={item.title + ' · ' + item.caption}
+                  aria-description="현재 작도를 교체합니다. 실행 취소로 복원할 수 있어요."
+                >
+                  {item.thumbnail ? <img loading="lazy" src={item.thumbnail} alt="" /> : <DraftingCompass />}
+                  <span>
+                    {item.title}
+                    <small>{item.caption}</small>
+                  </span>
+                </button>
+                <button
+                  className="ms-inspect-example"
+                  aria-label={item.title + ' 미리보기'}
+                  data-ui-hint="크게 보기 · Shift + Enter"
+                  onClick={() => {
+                    move(i)
+                    enlarge(true)
+                  }}
+                  disabled={busy}
+                >
+                  {pending === item.key ? <LoaderCircle className="animate-spin" /> : <ScanSearch />}
+                </button>
+              </div>
+            ))}
+            {!rows.length &&
+              (showPapers && !papers ? (
+                !failed && (
+                  <p role="status">
+                    <LoaderCircle className="animate-spin" /> 기출을 불러오는 중
+                  </p>
+                )
+              ) : (
+                <div className="ms-empty-results">
+                  <SearchX />
+                  <p>조건에 맞는 작도가 없습니다.</p>
+                  <button onClick={() => filter(initialFilters)}>모든 예제 보기</button>
+                </div>
+              ))}
+          </div>
+          <p className="ms-sample-tip">선택하면 현재 작도가 바뀝니다. 실행 취소로 복원할 수 있어요.</p>
+        </>
+      )}
     </section>
   )
 }
