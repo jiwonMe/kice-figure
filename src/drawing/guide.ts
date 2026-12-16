@@ -13,6 +13,7 @@ export function drawingGuide(m: DrawingGuideMark) {
     diagramAngle(p, item, item.vertex, item.from, item.to, fs);
   }
   offsetLabel(p, m.formula, {x: 0, y: 0}, fs);
-  p.annotate(m.annotations);
+  // Standalone text boxes and speech balloons use the drawing tool's pen.
+  p.annotate(m.annotations, p.strokeWidth, p.strokeWidth);
   return p.group(m);
 }

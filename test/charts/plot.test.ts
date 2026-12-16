@@ -100,7 +100,10 @@ test("vertical parentheses follow the column position, word spacing and final su
     const rows = sceneRoot(view).items[0].items.flatMap(mark => sceneItems<SceneText>(mark));
     assert.deepEqual(rows.map(row => row.text), ["두", "값", "%", "(", ")"]);
     assert.deepEqual(rows.slice(0, 3).map(row => row.y), [top, top + 23, top + 36]);
-    assert.ok(rows[3].y < top && rows[4].y > top + 36);
+    // Even after allowing for the rotated glyph's half-width, punctuation
+    // must clear the first Hangul row and the last, smaller suffix.
+    assert.ok(rows[3].y + 16 / 6 < top - 0.8 * 16);
+    assert.ok(rows[4].y - 16 / 6 > top + 36 + 0.2 * 12);
     for (const bracket of rows.slice(-2)) assert.deepEqual([bracket.x, bracket.angle], [30, 90]);
   }
 });

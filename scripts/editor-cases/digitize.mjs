@@ -24,6 +24,60 @@ async function studio(page, mobile = false) {
   return {dialog, paper, button, pick, at};
 }
 export default {
+  async traceOutline({page, json, wait, shot}) {
+    await page.goto(source);
+    await page.locator(".reference-image img").waitFor();
+    const button = (name) => page.getByRole("button", {name, exact: true});
+    assert.equal(await button("윤곽 따기").count(), 0);
+    await button("겹치기").click();
+    await button("윤곽 따기").click();
+    const mask = page.locator(".outline-area");
+    const trace = async (points) => {
+      const b = await mask.boundingBox();
+      const at = ([x, y]) => page.mouse.move(b.x + b.width * x, b.y + b.height * y, {steps: 3});
+      await at(points[0]);
+      await page.mouse.down();
+      for (const point of points.slice(1)) await at(point);
+      await page.mouse.up();
+      await mask.locator("path").first().waitFor();
+    };
+    await mask.waitFor();
+    await wait();
+    assert(await button("윤곽 추가").isDisabled());
+    await trace([[0.7, 0.8], [0.25, 0.15]]);
+    await page.keyboard.press("Escape");
+    assert(await button("윤곽 추가").isDisabled());
+    assert(await mask.isVisible());
+    await button("자유 영역").click();
+    await trace([[0.24, 0.2],[0.53, 0.1],[0.83, 0.62],[0.26, 0.79]]);
+    await button("명암").click();
+    assert.equal(await button("명암").getAttribute("aria-pressed"), "true");
+    const paths = await mask.locator("path").count();
+    assert(paths > 0);
+    await page.setViewportSize({width: 390, height: 844});
+    await wait();
+    const bar = page.locator(".reference-tools");
+    assert(await bar.evaluate((el) => el.scrollWidth <= el.clientWidth+1));
+    await shot("outline-phone");
+    await page.setViewportSize({width: 1390, height: 935});
+    await wait();
+    await mask.focus();
+    await page.keyboard.press("Enter");
+    await mask.locator("path").first().waitFor({state:"detached"});
+    await wait();
+    assert(await mask.isVisible());
+    await page.keyboard.press("Escape");
+    await mask.waitFor({state:"detached"});
+    await button("원본 닫기").click();
+    const {marks} = await json();
+    assert.equal(marks.length, 1);
+    assert.equal(marks[0].type, "contourDrawing");
+    assert.equal(marks[0].shapes.length, paths);
+    assert(!JSON.stringify(marks).includes("base64"));
+    await page.keyboard.press("Control+z");
+    await wait(240);
+    assert.deepEqual((await json()).marks, []);
+  },
   async traceGraph({page, get, json, shot, wait}) {
     const {dialog, paper, button, pick} = await studio(page);
     await shot("trace-start");

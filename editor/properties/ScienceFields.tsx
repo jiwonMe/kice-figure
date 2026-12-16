@@ -20,7 +20,16 @@ export function controls<T extends object>({ mark, base, update }: ScienceProps<
       typeof merge === 'string' ? merge : merge ? JSON.stringify([...base, ...key]) : undefined,
     )
   const get = (key: Path): unknown => at(mark, key)
-  const num = (key: Path, name: string, fallback = 0, lo = -500, hi = 1000, step = 0.1) => (
+  // Numeric positions should accept coordinates already reachable by dragging.
+  const position = (key: Path) => key.at(-1) === 'x' || key.at(-1) === 'y'
+  const num = (
+    key: Path,
+    name: string,
+    fallback = 0,
+    lo = position(key) ? -1e4 : -500,
+    hi = position(key) ? 1e4 : 1000,
+    step = 0.1,
+  ) => (
     <Numeric
       key={key.join('/')}
       name={name}

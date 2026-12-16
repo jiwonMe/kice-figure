@@ -250,10 +250,14 @@ export function verticalText(mark: VerticalTextMark, name: string, plot: Require
     bindTextItem(marks[mark.suffix.font ? 1 : 0], mark.suffix.font ? 0 : letters, mark.suffix, "text");
   const last = suffix ?? rows.at(-1);
   if (mark.parentheses && last) {
-    for (const [text, displacement] of [["(", -0.78 * size], [")", last.offset + 0.28 * last.size]] as const) {
+    // The row position is a baseline. Leave room for both the full
+    // Hangul glyph and the half-width of the rotated parenthesis.
+    const top = -1.03 * size;
+    const bottom = last.offset + 0.27 * last.size + 0.17 * size;
+    for (const [text, displacement] of [["(", top], [")", bottom]] as const) {
       marks.push(nativeMark("text", undefined, "kice:vertical-parenthesis", null, {
         x, y: positioned(y, displacement), text: {value: text}, angle: {value: 90},
-        ...paint, align: {value: "center"}, baseline: {value: "middle"}, fontSize: {value: size}
+        ...paint, align: {value: "center"}, dy: {value: 0.24 * size}, fontSize: {value: size}
       }));
     }
   }

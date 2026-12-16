@@ -143,8 +143,8 @@ export function AnnotationControls(props: ScienceProps<ScienceMark> & { center: 
               />
               {item.box && (
                 <>
-                  {num([...p, 'box', 'width'], '상자 너비', 80, 1, 800)}
-                  {num([...p, 'box', 'height'], '상자 높이', 40, 1, 400)}
+                  {num([...p, 'box', 'width'], '상자 너비', 80, 1, 1e4)}
+                  {num([...p, 'box', 'height'], '상자 높이', 40, 1, 1e4)}
                   {num(
                     [...p, 'box', 'corner'],
                     '둥근 모서리',

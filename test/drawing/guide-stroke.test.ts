@@ -17,6 +17,15 @@ import {drawingAnchors} from "../../src/workspace/drawing-anchors.js";
 
 const validate = (...marks: unknown[]) =>
   assertFigureSchema({figureVersion: 1, page: {width: 520, height: 365}, marks});
+test("standalone boxes and callouts use the chosen stroke width in the exported figure", async () => {
+  for (const tool of ["callout", "textBox"] as const) {
+    const m = drawGuide(tool, 35, 40, 270, 80);
+    m.strokeWidth = 3.25;
+    const svg = await renderSVG(compileFigure(validate(m)));
+    assert.match(svg, /stroke-width="3\.25"/);
+  }
+});
+
 test("springs and transverse waves retain their axes, count and end padding when resized", async () => {
   for (const tool of ["spring", "waveLine"] as const) {
     const m = drawGuide(tool, 23, 70, 85, 0);

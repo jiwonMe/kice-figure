@@ -28,6 +28,13 @@ import type { Path } from '../model'
 export const seriesKinds: Record<ComboKind, string> = { bar: '막대', line: '선', point: '점' }
 export const axisNames: Record<ComboSide, string> = { left: '왼쪽 축', right: '오른쪽 축' }
 
+function lineStyle(dash: ComboSeries['dash']) {
+  if (!dash?.length) return 'solid'
+  if (dash.length === 6) return 'doubleChain'
+  if (dash.length >= 4) return 'chain'
+  return dash[0] <= dash[1] ? 'dots' : 'dash'
+}
+
 export function ComboControls(props: ScienceProps<Chart>) {
   const { mark: m, base, update, dataTab, focusPart, selectPart } = props
   const sheet = comboSheet(m, base)
@@ -176,19 +183,22 @@ export function ComboControls(props: ScienceProps<Chart>) {
             {choose([...p, 'interpolation'], '연결', { linear: '직선', smooth: '곡선', step: '계단' })}
             <Pick
               label="선 종류"
-              value={
-                !s.dash?.length ? 'solid' : s.dash.length >= 4 ? 'chain' : s.dash[0] <= s.dash[1] ? 'dots' : 'dash'
-              }
+              value={lineStyle(s.dash)}
               options={[
                 ['solid', '실선'],
                 ['dash', '파선'],
                 ['dots', '점선'],
                 ['chain', '일점쇄선'],
+                ['doubleChain', '이점쇄선'],
               ]}
               change={(v) => {
                 if (v === 'solid') return clear([...p, 'dash'])
                 const w = Math.max(0.5, style.strokeWidth)
-                const ratio = v === 'chain' ? [7, 2, 1, 2] : v === 'dots' ? [1, 1.2] : [4, 2]
+                const ratio = {
+                  doubleChain: [7, 2, 1, 2, 1, 2],
+                  chain: [7, 2, 1, 2],
+                  dots: [1, 1.2],
+                }[v] ?? [4, 2]
                 set(
                   [...p, 'dash'],
                   ratio.map((n) => Number((n * w).toFixed(2))),
@@ -201,6 +211,8 @@ export function ComboControls(props: ScienceProps<Chart>) {
                 {s.dash.length > 1 && num([...p, 'dash', 1], '빈 간격', 2, 0.05, 300, 0.1)}
                 {s.dash.length > 2 && num([...p, 'dash', 2], '짧은 선 길이', 1, 0.05, 300, 0.1)}
                 {s.dash.length > 3 && num([...p, 'dash', 3], '다음 간격', 2, 0.05, 300, 0.1)}
+                {s.dash.length === 6 && num([...p, 'dash', 4], '두 번째 짧은 선 길이', 1, 0.05, 300, 0.1)}
+                {s.dash.length === 6 && num([...p, 'dash', 5], '마지막 간격', 2, 0.05, 300, 0.1)}
               </>
             )}
           </>

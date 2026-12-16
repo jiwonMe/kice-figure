@@ -29,10 +29,10 @@ export class DiagramPainter {
     bindText(this.marks, start, owner, key);
   }
 
-  annotate(notes: DiagramAnnotation[] | undefined, width = this.strokeWidth) {
+  annotate(notes: DiagramAnnotation[] | undefined, width = this.strokeWidth, boxWidth = 1.1) {
     for (const note of notes ?? []) {
       if (!("kind" in note)) {
-        if (note.box) this.frame(note.x, note.y, note.box);
+        if (note.box) this.frame(note.x, note.y, note.box, boxWidth);
         const start = this.marks.length;
         const lines = note.text.split("\n");
         const angle = ((note.angle ?? 0) * Math.PI) / 180,

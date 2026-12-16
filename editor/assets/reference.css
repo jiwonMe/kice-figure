@@ -287,3 +287,46 @@
     display: none;
   }
 }
+
+.outline-area {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  cursor: crosshair;
+  touch-action: none;
+  outline: none;
+}
+.reference-tools .outline-status {
+  white-space: normal;
+  line-height: 1.4;
+  color: #c3c3c3;
+  padding: 0 6px;
+}
+.reference-tools .trace-launch:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@container workspace (width < 800px) {
+  .reference-tools .keep-original span,
+  .reference-tools .source-name span { display: none }
+}
+@container workspace (width < 620px) {
+  .reference-tools .reference-modes span { display: none }
+}
+@container workspace (width < 470px) {
+  .reference-tools:has(.outline-status) {
+    flex-wrap: wrap;
+  }
+  .reference-tools .outline-status {
+    order: 1;
+    text-align: center;
+    flex-basis: 100%;
+  }
+}
+
+/* While tracing, a previously selected layer must not intercept the next drag. */
+.stage:has(.outline-area) :is(.canvas-properties, .gizmo, .math-edit-button) {
+  visibility: hidden;
+}

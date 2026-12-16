@@ -1,6 +1,8 @@
 import { Slider } from '@/components/ui/slider'
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
-import { ScanLine, HardDrive, Columns2, Eye, EyeOff, Image, Images, Layers2, Maximize, Minus, Plus, X } from 'lucide-react'
+import { ScanLine, PenTool, HardDrive, Columns2, Eye, EyeOff, Image, Images, Layers2, Maximize, Minus, Plus, X } from 'lucide-react'
+import type { ContourDrawingMark } from '../../src/drawing/contour-types'
+import { OutlineTools } from './OutlineTools'
 import type { TraceProps } from '../charts/digitize/TraceDialog'
 import './reference.css'
 
@@ -62,10 +64,14 @@ export function CanvasSpace({
   change: (ref?: Reference) => void
   replace: () => void
   page: TraceProps['page']
-  insert: TraceProps['insert']
+  insert: (m: Parameters<TraceProps['insert']>[0] | ContourDrawingMark) => Promise<boolean> | undefined
   children: ReactNode
 }) {
   const [tracing, trace] = useState(false)
+  const pair = useRef<HTMLDivElement>(null)
+  const [outline, select] = useState<HTMLImageElement>()
+  const overlay = r && !r.hidden && r.mode === 'trace'
+  useEffect(() => { select(undefined) }, [overlay, r?.src])
   const patch = (p: Partial<Reference>) => r && change({ ...r, ...p })
   return (
     <div className="canvas-space">
@@ -74,7 +80,11 @@ export function CanvasSpace({
           <TraceDialog key={r.src} source={r.src} page={page} insert={insert} close={() => trace(false)} />
         </Suspense>
       )}
-      {r && (
+      {overlay && outline ? (
+        <div className="reference-tools" role="toolbar" aria-label="윤곽 따기">
+          <OutlineTools key={page.width + 'x' + page.height} image={outline} page={page} insert={insert} close={() => select(undefined)} />
+        </div>
+      ) : r && (
         <div className="reference-tools" role="toolbar" aria-label="참조 이미지">
           <button
             className="source-name"
@@ -108,7 +118,13 @@ export function CanvasSpace({
           <button className="trace-launch" data-ui-hint="" aria-description="원본에서 그래프의 선과 점 따기" aria-label="그래프 따기" onClick={() => trace(true)}>
             <ScanLine /><span>그래프 따기</span>
           </button>
-          {!r.hidden && r.mode === 'trace' && (
+          {overlay && (
+            <button className="trace-launch" aria-label="윤곽 따기" data-ui-hint="" aria-description="원본의 한 부분을 편집 가능한 펜 경로로 따기"
+              onClick={() => select(pair.current?.querySelector<HTMLImageElement>('.trace-image') ?? undefined)}>
+              <PenTool /><span>윤곽 따기</span>
+            </button>
+          )}
+          {overlay && (
             <label data-ui-hint="원본 불투명도">
               <Slider
                 aria-label="원본 불투명도"
@@ -147,7 +163,7 @@ export function CanvasSpace({
           </button>
         </div>
       )}
-      <div className="canvas-pair">
+      <div className="canvas-pair" ref={pair}>
         {r && <ReferencePane source={r} key={r.src} visible={!r.hidden && r.mode === 'beside'} />}
         {children}
       </div>

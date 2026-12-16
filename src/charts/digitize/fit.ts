@@ -105,5 +105,5 @@ export function fitStroke(points: Point[], tolerance = 1.25) {
       b = points[i + 1];
     return scaled((a.x + 2 * q.x + b.x) / 4, (a.y + 2 * q.y + b.y) / 4);
   });
-  return section(samples, Math.max(0.5, tolerance));
+  return section(samples, Math.max(0.25, tolerance));
 }
