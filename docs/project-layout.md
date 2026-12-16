@@ -7,6 +7,8 @@
 | 바꾸려는 내용 | 먼저 열 파일 | 연결되는 곳 |
 | --- | --- | --- |
 | 웹 에디터와 작업 탭 | [main.tsx](../editor/main.tsx) | [문서 상태와 자동 저장](../editor/workspace) |
+| Windows·macOS 앱 | [데스크톱 메인 프로세스](../desktop/main.ts) | [파일 열기·저장](../desktop/files.ts) · [실행과 서명](desktop.md) |
+| 로컬 MCP | [도구 등록](../desktop/mcp/server.ts) | [렌더러](../desktop/mcp/renderer.ts) · [공유 폴더](../desktop/shared.ts) · [연결 화면](../editor/desktop/Desktop.tsx) |
 | 수학 수식 조판 | [Upmath 등록](../src/math/engine.ts) · [설치할 글자 윤곽](../src/math/print/upmath.json) | [기출 수식 수집](../scripts/math/cache-upmath.ts) · [오프라인 검사](../test/math/print-formulas.test.ts) |
 | 인쇄 글꼴·라벨 | [글꼴 선택과 장평](../src/print/typography.ts) · [원문 연결](../src/print/text-source.ts) | [도판 글꼴](../editor/print/PageTypography.tsx) · [라벨 편집](../editor/print/InlineText.tsx) |
 | 새 요소의 기본값과 검색 | [objects.ts](../editor/objects.ts) | [백지·기출·에셋 삽입](../editor/assets), [과학 유형 이름](../src/science-formats.ts) |

@@ -5,7 +5,8 @@ import { prepareAtlas } from './maps/atlas'
 import { labelRecorder, textElements, type LabelMap } from './print/text-bindings'
 import type { TextSources } from '../src/print/text-source'
 import type { FigureMark } from '../src/types'
-import { loader, parse, View } from 'vega'
+import { loader } from 'vega'
+import { figureView } from './vega-view'
 import DOMPurify from 'dompurify'
 import { compactImages, type ImageSources } from './canvas/display-images'
 import { compileFigureInput, type MarkSources } from '../src/compile'
@@ -86,7 +87,7 @@ export async function draw(doc: Document): Promise<Drawing> {
     if (!/^data:image\/(png|jpeg|webp);base64,/i.test(uri)) throw Error('내장 이미지 형식만 지원합니다.')
     return { href: uri }
   }
-  const view = new View(parse(spec), { renderer: 'none', loader: local })
+  const view = figureView(spec, local)
   let failure: unknown
   Object.assign(view, {
     error: (error: unknown) => {

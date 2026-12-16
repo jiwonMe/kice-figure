@@ -1,0 +1,27 @@
+{
+  "name": "figure-studio",
+  "productName": "Figure Studio",
+  "version": "0.1.0",
+  "description": "수능·모의평가 도판 편집기와 로컬 MCP 서버",
+  "author": "Figure Studio",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@electron/notarize": "2.5.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@resvg/resvg-wasm": "2.6.2",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "vega-interpreter": "2.3.3",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "@electron/asar": "4.3.4",
+    "minimatch@>=7": "11.0.13",
+    "semver@7": "7.8.6",
+    "tar@7": "8.1.9",
+    "temp": {
+      "rimraf": "6.1.5"
+    }
+  }
+}

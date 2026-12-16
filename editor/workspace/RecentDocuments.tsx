@@ -33,11 +33,12 @@ export type DocumentActions = {
   status: DraftStatus
   save: () => void
 }
+export const storageLabel = window.figureStudio ? '이 앱' : '이 브라우저'
 const statusLabel: Record<DraftStatus, string> = {
   downloaded: 'JSON으로 내보냄',
-  writing: '이 브라우저에 저장 중',
+  writing: storageLabel + '에 저장 중',
   empty: '최근 문서 열기',
-  saved: '이 브라우저에 저장됨',
+  saved: storageLabel + '에 저장됨',
   failure: '저장 실패 · JSON으로 내보내세요',
   fork: '다른 탭에서 편집되어 사본으로 저장됨',
 }
@@ -197,7 +198,7 @@ export function RecentDocuments({
             최근 문서
           </DialogTitle>
           <DialogDescription>
-            이 브라우저에 자동 저장됩니다. 다른 기기에서 쓰거나 오래 보관하려면 JSON으로 내보내세요.
+            {storageLabel}에 자동 저장됩니다. 다른 기기에서 쓰거나 오래 보관하려면 JSON으로 내보내세요.
           </DialogDescription>
         </header>
         <label className="draft-search">

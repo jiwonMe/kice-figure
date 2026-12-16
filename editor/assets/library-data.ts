@@ -50,7 +50,7 @@ export async function readOriginal(r: Entry, thumbnail?: HTMLImageElement): Prom
 }
 
 export function libraryLink(id: string, mode: OpenMode) {
-  const url = new URL('/editor', location.origin)
+  const url = new URL('/editor', window.figureStudio ? 'https://kice-figure.vercel.app' : location.origin)
   url.searchParams.set(mode === 'open' ? 'figure' : 'recreate', id)
   return url.href
 }

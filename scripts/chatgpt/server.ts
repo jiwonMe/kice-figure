@@ -6,7 +6,7 @@ import {checkResponse, parseModels, ProviderError, readCompletion} from "../../s
 import type {accountManager} from "./account.js";
 
 const address = new URL(localStudio);
-const allowed = new Set([hostedStudio, "http://localhost:5173", "http://127.0.0.1:5173"]);
+const allowed = new Set([hostedStudio, "figure-studio://app", "http://localhost:5173", "http://127.0.0.1:5173"]);
 const service = "https://api.openai.com/v1";
 const fail = (status = 400) => new ProviderError("request", "올바른 Figure Studio 요청이 아닙니다.", status);
 async function payload(req: IncomingMessage) {

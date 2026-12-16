@@ -1,4 +1,5 @@
 import { TableScope } from './charts/table/TableScope'
+import { Desktop, importFiles } from './desktop/Desktop'
 import { insertPaper } from '../src/workspace/paper-group'
 import { useAssistant } from './ai/useAssistant'
 import { AssistantPanel, ProofStage } from './ai/AssistantPanel'
@@ -97,13 +98,25 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   }, [seed])
   const [recents, showRecent] = useState<Promise<void>>()
   const recent = () => showRecent(desk.ready())
-  const saveJSON = () => {
-    if (state) {
-      download(file + '.figure.json', JSON.stringify(state.doc, null, 2), 'application/json')
+  const diskToken = useRef(seed.diskToken)
+  const writeJSON = async (overwrite: boolean) => {
+    try {
+      const text = JSON.stringify(state.doc, null, 2)
+      if (window.figureStudio) {
+        const saved = await window.figureStudio.save({ title: file, text, format: 'json', token: overwrite ? diskToken.current : undefined })
+        if (!saved) return
+        diskToken.current = saved.token
+        name(saved.name.replace(/(\.figure)?\.json$/i, ''))
+      } else download(file + '.figure.json', text, 'application/json')
       usage.exported('json')
       drafts.backedUp()
+    } catch (e) {
+      editorError('export')
+      warn(String(e))
     }
   }
+  const saveJSON = () => void writeJSON(false)
+  const saveFile = () => window.figureStudio ? void writeJSON(true) : void drafts.save()
   const [library, setLibrary] = useState<false | LibraryMode>(seed.library ? 'open' : false),
     [librarySearch, startSearch] = useState<{ query: string; preview?: number } | undefined>(seed.library),
     [code, edit] = useState<string>(),
@@ -609,7 +622,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         e.preventDefault()
         if (!e.repeat) {
           if (e.shiftKey) saveJSON()
-          else void drafts.save()
+          else saveFile()
         }
         return
       }
@@ -662,16 +675,25 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     window.addEventListener('keydown', keyboard)
     return () => window.removeEventListener('keydown', keyboard)
   })
-  const saveSVG = () => {
+  const saveSVG = async () => {
     try {
-      download(file + '.svg', exportSVG(state.drawing, state.hidden), 'image/svg+xml')
+      const text = exportSVG(state.drawing, state.hidden)
+      if (window.figureStudio) {
+        if (!await window.figureStudio.save({ title: file, text, format: 'svg' })) return
+      } else download(file + '.svg', text, 'image/svg+xml')
       usage.exported('svg')
     } catch (e) {
       editorError('export')
       warn(String(e))
     }
   }
-  const upload = () => input.current?.click()
+  const upload = () => {
+    if (!window.figureStudio) return input.current?.click()
+    void window.figureStudio.open().then(files => {
+      if (files.length) browse(false)
+      return importFiles(desk, files)
+    }).catch(e => warn(String(e)))
+  }
   const pristine =
     !!tab.starter &&
     !lab.actions.pending.size &&
@@ -698,6 +720,8 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   }, [tab.id, file, display, drafts.status, drafts.savedAt, drafts.current, pristine, ai.tracking])
   useImperativeHandle(tab.control, () => ({
     rename: name,
+    saveFile,
+    exportSVG: saveSVG,
     exportJSON: saveJSON,
     snapshot: () => ({
       title: file,
@@ -832,7 +856,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                       title: file,
                       rename: name,
                       recent,
-                      save: () => void drafts.save(),
+                      save: saveFile,
                       status: drafts.status,
                     }}
                     name={display}
@@ -1033,7 +1057,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
             help: () => showHelp(true),
             load: upload,
             recent,
-            save: () => void drafts.save(),
+            save: saveFile,
             json: saveJSON,
             svg: saveSVG,
             edit: () => action('json'),
@@ -1130,6 +1154,7 @@ function App() {
   return (
     <>
       <DocumentTabs desk={desk} />
+      {window.figureStudio && <Desktop desk={desk} />}
       {desk.all.map((tab) => (
         <TableScope key={tab.id}>
           <Editor active={tab.id === desk.deck.active} desk={desk} tab={tab} />

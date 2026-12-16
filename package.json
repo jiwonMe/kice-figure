@@ -11,6 +11,16 @@
     "./schema/figure-v1.schema.json": "./schema/figure-v1.schema.json"
   },
   "scripts": {
+    "desktop:setup": "npm --prefix desktop ci",
+    "desktop:check": "tsc -p desktop",
+    "desktop:build": "npm run editor:check && npm run desktop:check && node desktop/build.mjs",
+    "desktop:start": "node desktop/launch.mjs",
+    "desktop:mac": "npm run desktop:build && node desktop/package.mjs mac",
+    "desktop:win": "npm run desktop:build && node desktop/package.mjs win",
+    "desktop:test": "node --test \"desktop/test/*.test.mjs\"",
+    "mcp:build": "npm run editor:build && node desktop/build.mjs --mcp",
+    "mcp:test": "node --test desktop/test/mcp.test.mjs desktop/test/library.mjs",
+    "mcp": "node dist/mcp/server.mjs",
     "math:examples": "npm run --silent build && node dist/scripts/math/examples.js",
     "math:formulas": "npm run --silent build && node dist/scripts/math/cache-upmath.js",
     "math:prepare": "node scripts/math/prepare-engine.mjs",

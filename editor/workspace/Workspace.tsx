@@ -18,6 +18,7 @@ import {
   PanelLeft,
   PanelRight,
   Play,
+  Plug,
   Redo2,
   Undo2,
   Upload,
@@ -175,7 +176,7 @@ export function FileBar({
               최근 문서
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={local.save}>
-              <Save />이 브라우저에 저장<DropdownMenuShortcut>{mod}S</DropdownMenuShortcut>
+              <Save />{window.figureStudio ? '파일 저장' : '이 브라우저에 저장'}<DropdownMenuShortcut>{mod}S</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={assistant}>
               <Sparkles />
@@ -203,6 +204,11 @@ export function FileBar({
               다시 실행<DropdownMenuShortcut>{mod}⇧Z</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
+            {window.figureStudio && (
+              <DropdownMenuItem onSelect={() => { window.dispatchEvent(new Event('studio:mcp')) }}>
+                <Plug />로컬 MCP 서버
+              </DropdownMenuItem>
+            )}
             {productionAnalytics && (
               <DropdownMenuItem onSelect={() => settings(true)}>
                 <ChartNoAxesColumn />
@@ -437,7 +443,7 @@ const shortcuts = [
   ],
   [
     '편집',
-    ['이 브라우저에 저장', mod + 'S'],
+    [window.figureStudio ? '파일 저장' : '이 브라우저에 저장', mod + 'S'],
     ['JSON 내보내기', mod + 'Shift S'],
     ['레이어 끌어 복제', 'Alt 드래그'],
     ['복제 · 직전 간격 반복', mod + 'D'],

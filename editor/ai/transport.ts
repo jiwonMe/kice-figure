@@ -65,16 +65,20 @@ export const planModels = async (account: string, signal?: AbortSignal) =>
 // A user gesture creates the window before any async work. Only a one-use,
 // loopback launch URL crosses into the page, never an OAuth credential.
 export async function connectAccount(id: string | undefined, signal: AbortSignal) {
-  const popup = window.open('about:blank', '_blank', 'popup=yes,width=560,height=760')
-  if (!popup) throw Error('로그인 팝업을 열 수 없습니다. 이 사이트에서 팝업을 허용해 주세요.')
-  popup.opener = null
-  popup.document.body.textContent = 'Figure Studio · ChatGPT 연결 준비 중…'
+  const desktop = window.figureStudio
+  const popup = desktop ? null : window.open('about:blank', '_blank', 'popup=yes,width=560,height=760')
+  if (!popup && !desktop) throw Error('로그인 팝업을 열 수 없습니다. 이 사이트에서 팝업을 허용해 주세요.')
+  if (popup) {
+    popup.opener = null
+    popup.document.body.textContent = 'Figure Studio · ChatGPT 연결 준비 중…'
+  }
   let attempt: string | undefined
   try {
     const started = await localAction<{ attempt: string }>('login', { account: id }, signal)
     attempt = started.attempt
     if (!/^[a-zA-Z0-9_-]+$/.test(attempt)) throw offline()
-    popup.location.replace(localStudio + '/start/' + attempt)
+    if (desktop) await desktop.login(attempt)
+    else popup!.location.replace(localStudio + '/start/' + attempt)
     const until = Date.now() + 10 * 60 * 1000
     while (Date.now() < until) {
       signal.throwIfAborted()
@@ -90,7 +94,7 @@ export async function connectAccount(id: string | undefined, signal: AbortSignal
     throw e
   } finally {
     // The loopback callback closes its own window. The opener was deliberately detached.
-    if (!attempt) popup.close()
+    if (!attempt) popup?.close()
   }
 }
 async function fromLocal(c: Configuration, request: ModelRequest, progress: Progress, signal: AbortSignal) {

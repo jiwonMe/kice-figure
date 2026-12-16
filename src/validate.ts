@@ -1,5 +1,5 @@
-import {Ajv, type ErrorObject, type ValidateFunction} from "ajv";
-import schema from "kice-figure/schema/figure-v1.schema.json" with {type: "json"};
+import type {ErrorObject, ValidateFunction} from "ajv";
+import {createValidator} from "./create-validator.js";
 import type {FigureSpec} from "./types.js";
 
 let validate: ValidateFunction<FigureSpec> | undefined;
@@ -20,7 +20,7 @@ export class FigureSchemaError extends TypeError {}
 
 /** Throws a path-qualified TypeError if the authoring document fails its JSON Schema. */
 export function assertFigureSchema(figure: unknown): FigureSpec {
-  validate ??= new Ajv({inlineRefs: false, ownProperties: true, strictTuples: false}).compile<FigureSpec>(schema);
+  validate ??= createValidator();
   if (!validate(figure)) {
     // Native Vega unions may report several alternatives; the deepest
     // concrete problem points at the offending input inside the array/object.

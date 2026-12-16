@@ -1,0 +1,44 @@
+import {app} from "electron";
+import {join} from "node:path";
+import {Client} from "@modelcontextprotocol/sdk/client/index.js";
+import {StdioClientTransport} from "@modelcontextprotocol/sdk/client/stdio.js";
+import {sharedFolder} from "./shared.js";
+
+let share: ReturnType<typeof sharedFolder> | undefined;
+export function workspace() {
+  return share ??= sharedFolder(join(app.getPath("userData"), "MCP")).catch(e => {
+    share = undefined;
+    throw e;
+  });
+}
+
+function config(folder: string) {
+  const root = app.isPackaged ? process.resourcesPath : join(__dirname, "..");
+  return {
+    command: process.execPath,
+    args: [join(root, "mcp", "server.mjs"), "--workspace", folder],
+    env: {ELECTRON_RUN_AS_NODE: "1"},
+  };
+}
+
+export async function connection() {
+  const shared = await workspace();
+  const params = config(shared.folder);
+  return {
+    folder: shared.folder, files: await shared.list(),
+    json: JSON.stringify({mcpServers: {"figure-studio": params}}, null, 2),
+    toml: ["[mcp_servers.figure-studio]", "command = " + JSON.stringify(params.command),
+      "args = " + JSON.stringify(params.args), 'env = { ELECTRON_RUN_AS_NODE = "1" }'].join("\n"),
+  };
+}
+
+export async function check() {
+  const client = new Client({name: "figure-studio-check", version: app.getVersion()});
+  const transport = new StdioClientTransport({...config((await workspace()).folder), stderr: "ignore"});
+  try {
+    await client.connect(transport, {timeout: 10000});
+    const {tools} = await client.listTools(undefined, {timeout: 5000});
+    if (!tools.some(tool => tool.name === "save_figure")) throw Error("공유 폴더에 연결할 수 없습니다.");
+    return tools.length;
+  } finally { await client.close(); }
+}

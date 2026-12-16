@@ -4,3 +4,5 @@ dist/
 .DS_Store
 /vendor/kicedraw/classgeo.mjs
 /vendor/kicedraw/NOTICE.txt
+
+/release/

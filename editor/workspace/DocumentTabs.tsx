@@ -44,7 +44,7 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from '../components/ui/dropdown-menu'
-import { fileName } from './RecentDocuments'
+import { fileName, storageLabel as storage } from './RecentDocuments'
 import type { DocumentWorkspace, FileTab } from './useDocuments'
 import './document-tabs.css'
 
@@ -98,12 +98,12 @@ function LocalStatus({ desk }: { desk: DocumentWorkspace }) {
     : missing
       ? '도판과 별개로 열린 탭 구성을 기록할 수 없습니다. 브라우저의 사이트 저장소 설정을 확인하세요.'
       : writing
-        ? '변경 사항을 이 브라우저에 저장하고 있습니다.'
+        ? '변경 사항을 ' + storage + '에 저장하고 있습니다.'
         : fork
           ? '다른 창에서 먼저 편집해 별도의 사본으로 보관했습니다.'
           : current?.current
-            ? '이 브라우저에 저장됨' + (recent ? ' · ' + recent : '')
-            : '도판을 수정하면 이 브라우저에 저장합니다.'
+            ? storage + '에 저장됨' + (recent ? ' · ' + recent : '')
+            : '도판을 수정하면 ' + storage + '에 저장합니다.'
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -119,7 +119,7 @@ function LocalStatus({ desk }: { desk: DocumentWorkspace }) {
       <DropdownMenuContent align="end" className="studio-menu workspace-save-menu" aria-label="자동 저장">
         <DropdownMenuLabel>
           <HardDrive />
-          브라우저 자동 저장
+          {window.figureStudio ? '앱 자동 저장' : '브라우저 자동 저장'}
         </DropdownMenuLabel>
         <p>{caption}</p>
         {failed && (
@@ -135,10 +135,10 @@ function LocalStatus({ desk }: { desk: DocumentWorkspace }) {
           }}
         >
           <Save />
-          지금 저장
-          <DropdownMenuShortcut>
-            {/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘S' : 'Ctrl S'}
-          </DropdownMenuShortcut>
+          {window.figureStudio ? '앱에 지금 저장' : '지금 저장'}
+          {!window.figureStudio && (
+            <DropdownMenuShortcut>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘S' : 'Ctrl S'}</DropdownMenuShortcut>
+          )}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => current?.control.current?.recent()}>
           <History />
@@ -149,7 +149,7 @@ function LocalStatus({ desk }: { desk: DocumentWorkspace }) {
           시작할 때 이전 탭 복원
         </DropdownMenuCheckboxItem>
         <p>
-          탭 순서와 확대 위치, 안내선도 함께 기억합니다. 브라우저 데이터를 지우면 사라지므로 중요한 도판은 파일로
+          탭 순서와 확대 위치, 안내선도 함께 기억합니다. {storage}의 데이터를 지우면 사라지므로 중요한 도판은 파일로
           보관하세요.
         </p>
         <DropdownMenuItem onSelect={() => current?.control.current?.exportJSON()}>
@@ -333,7 +333,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
           <DropdownMenuItem
             onSelect={desk.saveSet}
             disabled={!!desk.pending}
-            data-ui-hint="현재 브라우저에 열린 파일과 탭 순서를 함께 저장합니다."
+            data-ui-hint="현재 열린 파일과 탭 순서를 함께 저장합니다."
           >
             <SaveAll />
             열린 탭 구성 저장<DropdownMenuShortcut>{mod}S</DropdownMenuShortcut>
@@ -520,7 +520,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
       <LocalStatus desk={desk} />
       {!!desk.tabSet.success && (
         <div className="tab-saved" role="status" key={desk.tabSet.success}>
-          <Check />이 브라우저에 탭 {desk.tabSet.saved?.files.length}개를 저장했습니다.
+          <Check />{storage}에 탭 {desk.tabSet.saved?.files.length}개를 저장했습니다.
         </div>
       )}
       {site && target && (

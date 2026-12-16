@@ -30,6 +30,7 @@ import {
 export type Frame = Selection & { doc: Document; drawing: Drawing; hidden: Set<string> }
 export const blank: Document = { figureVersion: 1, page: { width: 660, height: 353 }, marks: [] }
 type Seed = {
+  diskToken?: string
   entry?: EntryPoint
   library?: { query: string }
   empty?: boolean
@@ -42,6 +43,8 @@ type Seed = {
 }
 export type FileControl = {
   rename: (v: string) => void
+  saveFile: () => void
+  exportSVG: () => void
   exportJSON: () => void
   forget: (id: string) => void
   ready: () => Promise<unknown>
@@ -369,7 +372,7 @@ export function useDocuments() {
       warn(String(e))
     }
   }
-  async function upload(files: File[]) {
+  async function upload(files: (File & { diskToken?: string })[]) {
     if (!files.length) return
     work((n) => n + 1)
     try {
@@ -381,7 +384,9 @@ export function useDocuments() {
             const { readMathFile, mathDocument } = await import('../math/files')
             tabs.push(await prepare(f.name.replace(/\.(kicedraw|dsl)$/i, ''), readMathFile(f).then(mathDocument)))
           } else {
-            tabs.push(await prepare(f.name.replace(/(\.figure)?\.json$/i, ''), f.text().then(JSON.parse)))
+            const tab = await prepare(f.name.replace(/(\.figure)?\.json$/i, ''), f.text().then(JSON.parse))
+            tab.seed.diskToken = f.diskToken
+            tabs.push(tab)
           }
         } catch (e) {
           failures.push(f.name + ' · ' + String(e))

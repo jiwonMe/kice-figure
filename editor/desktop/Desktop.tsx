@@ -1,0 +1,133 @@
+import { useEffect, useEffectEvent, useState } from 'react'
+import { Check, Copy, FileJson, FolderOpen, LoaderCircle, Plug, RefreshCw, Send } from 'lucide-react'
+import type { ConnectionInfo, DesktopEvent, OpenFile } from '../../desktop/api'
+import type { DocumentWorkspace } from '../workspace/useDocuments'
+import { Button } from '../components/ui/button'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
+import './desktop.css'
+
+export function importFiles(desk: DocumentWorkspace, files: OpenFile[]) {
+  return desk.upload(files.map(({ name, text, token }) => Object.assign(new File([text], name), { diskToken: token })))
+}
+
+export function Desktop({ desk }: { desk: DocumentWorkspace }) {
+  const [visible, show] = useState(false)
+  const receive = useEffectEvent((event: DesktopEvent) => {
+    if ('files' in event) {
+      void importFiles(desk, event.files)
+      return
+    }
+    const current = desk.current
+    if (!current || document.querySelector('[role="dialog"]')) return
+    const control = current.control.current
+    switch (event.command) {
+      case 'new': void desk.create(); break
+      case 'open': control?.openJSON(); break
+      case 'save': control?.saveFile(); break
+      case 'saveAs': control?.exportJSON(); break
+      case 'svg': control?.exportSVG(); break
+      case 'close': void desk.close([current.id]); break
+      case 'library': control?.library(); break
+      case 'mcp': show(true); break
+    }
+  })
+  useEffect(() => {
+    const unsubscribe = window.figureStudio!.subscribe(event => receive(event))
+    const open = () => show(true)
+    window.addEventListener('studio:mcp', open)
+    return () => {
+      unsubscribe()
+      window.removeEventListener('studio:mcp', open)
+    }
+  }, [])
+  return visible ? <McpDialog desk={desk} close={() => show(false)} /> : null
+}
+
+function McpDialog({ desk, close }: { desk: DocumentWorkspace; close: () => void }) {
+  const studio = window.figureStudio!
+  const [info, update] = useState<ConnectionInfo>()
+  const [mode, select] = useState<'json' | 'toml'>('json')
+  const [busy, working] = useState('')
+  const [message, notify] = useState('')
+  const [error, warn] = useState('')
+  async function run(action: string, task: () => Promise<void>) {
+    working(action)
+    notify('')
+    warn('')
+    try { await task() }
+    catch (e) {
+      const reason = e instanceof Error ? e.message.replace(/^Error invoking remote method '[^']+': (Error: )?/, '') : String(e)
+      warn(action === 'copy' ? '설정을 직접 선택해 복사하세요.' : reason)
+    } finally { working('') }
+  }
+  const refresh = async () => update(await studio.connection())
+  useEffect(() => { void run('load', refresh) }, [])
+  return (
+    <Dialog open onOpenChange={v => !v && close()}>
+      <DialogContent className="mcp-dialog">
+        <header>
+          <DialogTitle>로컬 MCP 서버</DialogTitle>
+          <DialogDescription>
+            연결한 AI에서 기출을 검색하고 도판을 검증하거나 PNG와 SVG로 만들 수 있습니다.
+          </DialogDescription>
+        </header>
+        <section>
+          <div className="mcp-line">
+            <h3>클라이언트 설정</h3>
+            <div className="mcp-modes" role="group" aria-label="설정 형식">
+              <button aria-pressed={mode === 'json'} onClick={() => select('json')}>JSON</button>
+              <button aria-pressed={mode === 'toml'} onClick={() => select('toml')}>Codex · TOML</button>
+            </div>
+          </div>
+          <textarea aria-label="MCP 설정" spellCheck={false} readOnly value={info?.[mode] ?? ''} />
+          <div className="mcp-line">
+            <Button variant="outline" size="sm" disabled={!!busy || !info} onClick={() => run('test', async () => {
+              const count = await studio.check()
+              notify('연결 성공 · 도구 ' + count + '개를 확인했습니다.')
+            })}>
+              {busy === 'test' ? <LoaderCircle className="animate-spin" /> : <Plug />}연결 테스트
+            </Button>
+            <Button size="sm" disabled={!!busy || !info} onClick={() => run('copy', async () => {
+              await navigator.clipboard.writeText(info![mode])
+              notify('설정을 복사했습니다. MCP 클라이언트에 붙여 넣으세요.')
+            })}><Copy />설정 복사</Button>
+          </div>
+          <p>앱을 설치할 위치로 옮긴 뒤 설정을 복사하세요. 클라이언트가 필요할 때 서버를 실행하며, 앱을 닫아도 사용할 수 있습니다.</p>
+        </section>
+        <section>
+          <div className="mcp-line">
+            <h3>공유 폴더</h3>
+            <Button variant="ghost" size="xs" disabled={!!busy} onClick={() => run('folder', studio.showFolder)}>
+              <FolderOpen />폴더 열기
+            </Button>
+            <Button variant="ghost" size="icon-xs" aria-label="공유 폴더 새로고침" disabled={!!busy} onClick={() => run('load', refresh)}>
+              <RefreshCw className={busy === 'load' ? 'animate-spin' : ''} />
+            </Button>
+          </div>
+          <p>연결한 AI는 이 폴더의 Figure JSON만 읽을 수 있습니다. 현재 도판을 보내면 숨긴 레이어까지 포함한 사본이 생깁니다.</p>
+          <div className="mcp-files scroll">
+            {info && !info.files.length && <span>아직 공유한 도판이 없습니다.</span>}
+            {info?.files.map(({ name, modified }) =>
+              <button key={name} disabled={!!busy} title={name} onClick={() => run('read', async () => {
+                await importFiles(desk, [await studio.read(name)])
+                close()
+              })}>
+                <FileJson /><span>{name}</span>
+                <time>{new Date(modified).toLocaleDateString('ko-KR')}</time>열기
+              </button>,
+            )}
+          </div>
+          <Button variant="secondary" size="sm" disabled={!!busy || !info} onClick={() => run('share', async () => {
+            const control = desk.current!.control.current!
+            await control.ready()
+            const { frame, title } = desk.current!.control.current!.snapshot()
+            await studio.share(title, JSON.stringify(frame.doc))
+            await refresh()
+            notify('현재 도판의 사본을 공유 폴더에 저장했습니다.')
+          })}><Send />현재 도판 보내기</Button>
+        </section>
+        {error ? <p role="alert">{error}</p> : <p role="status">{message && <Check />}{message}</p>}
+      </DialogContent>
+    </Dialog>
+  )
+}
