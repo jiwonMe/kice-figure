@@ -249,6 +249,46 @@ export default {
     await auto.click();
     await label.waitFor({state: "detached"});
   },
+  async mathPanelInline({page, wait, shot}) {
+    const {dialog, panel, button, row} = await studio(page, "math=mathVector");
+    const body = dialog.locator('[data-mid="OA"][data-part="body"]').first();
+    const label = dialog.locator('[data-mid="OA"][data-part="label"]');
+    const input = dialog.getByLabel("작도 라벨 수정");
+    const text = panel.getByRole("textbox", {name: "라벨", exact: true});
+    const center = async (el) => {
+      const b = await el.boundingBox();
+      return {x: b.x + b.width / 2, y: b.y + b.height / 2};
+    };
+    await body.waitFor();
+    const middle = await center(body);
+    await page.mouse.dblclick(middle.x, middle.y);
+    await input.waitFor();
+    closeTo((await center(input)).x, middle.x);
+    closeTo((await center(input)).y, middle.y);
+    await write(input, "$v$");
+    await label.waitFor();
+    assert.equal(await text.inputValue(), "$v$");
+    await row("OA").click({button: "right"});
+    await dialog
+      .locator(".ms-context")
+      .getByRole("button", {name: /라벨 편집/})
+      .click();
+    await input.fill("cancel");
+    await input.press("Escape");
+    await input.waitFor({state: "hidden"});
+    assert.equal(await text.inputValue(), "$v$");
+    await row("AC").click();
+    await page.keyboard.press("F2");
+    await input.fill("$a+b$");
+    await shot("math-panel-inline");
+    await input.press("Enter");
+    await dialog.locator('[data-mid="AC"][data-part="label"]').waitFor();
+    assert.equal(await text.inputValue(), "$a+b$");
+    await button("작도 실행 취소", dialog).click();
+    await wait(300);
+    assert.equal(await text.inputValue(), "");
+    await checkPanel(panel);
+  },
   async mathPanelFill({page, wait, shot}) {
     const {dialog, panel, row, field, button} = await studio(page, "math=mathArea");
     await row("shade").click();

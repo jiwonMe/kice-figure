@@ -29,7 +29,8 @@ import { PointSnapSwitch } from '../canvas/snapping/PointSnapSwitch'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog'
 import type { CommitResult } from '../canvas/useDropPreview'
 import type { MathDiagramMark as Sheet } from '../../src/math/types'
-import { pointKinds, tidy } from '../../src/math/source'
+import { tidy } from '../../src/math/source'
+import { canEditLabel } from './labelEditing'
 import { setAxes, expandFrame } from '../../src/math/edit'
 import { marginHint } from './frame-recovery'
 import { tools, instruction, type Tool } from '../../src/math/construction'
@@ -515,8 +516,8 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                 선택한 요소 편집
               </button>
             )}
-            {ids.length === 1 && target && (pointKinds.has(target.kind) || target.kind === 'Text') && (
-              <button onClick={() => d.rename(ids[0])}>
+            {ids.length === 1 && canEditLabel(target) && (
+              <button disabled={busy} onClick={() => d.rename(ids[0])}>
                 <PenLine />
                 라벨 편집<kbd>F2</kbd>
               </button>

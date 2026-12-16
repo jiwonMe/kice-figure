@@ -3,19 +3,12 @@ import { Section } from '../../properties/PropertyControls'
 import { Pick } from '../../properties/DialFields'
 import { StudioSwitch as Toggle } from './StudioSwitch'
 import { automaticLength, displayLabel, rowLabel, updateLabel } from '../../../src/math/edit'
-import {
-  pointKinds,
-  quote,
-  setAnnotation,
-  setFields,
-  unquote,
-  type Fields,
-  type Declaration,
-} from '../../../src/math/source'
+import { quote, setAnnotation, setFields, unquote, type Fields, type Declaration } from '../../../src/math/source'
 import type { Dial, Switch } from '../../../src/math/dials'
 import type { MathDraft } from '../useMathDraft'
 import { StudioNumber } from './StudioNumber'
 import { TextField } from './TextField'
+import { canEditLabel } from '../labelEditing'
 
 type Props = { draft: MathDraft; rows: Declaration[]; numbers: Dial[]; switches: Switch[] }
 const keys = ['점 크기', '라벨 간격', '글자 크기 pt', '선 굵기', '불투명도', '빗금 간격', '빗금 각도']
@@ -147,8 +140,7 @@ export function Appearance({ draft: d, rows, numbers, switches }: Props) {
   const light = switches.find((v) => v.name === '구형 명암')
   const offset = byName('라벨 간격')
   const label = only ? displayLabel(rowLabel(s, q)) : ''
-  const canLabel =
-    only && (pointKinds.has(q.kind) || ['Text', 'AngleAnnotation', 'Segment', 'Vector'].includes(q.kind))
+  const canLabel = only && canEditLabel(q)
   const labelSize = byName('글자 크기 pt')
   const note = (r: Declaration) => s.notes.get(r.id)?.fields ?? {}
   const show = options(rows, (r) => (note(r).visible === 'false' ? '숨김' : '표시'))

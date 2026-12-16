@@ -6,6 +6,7 @@ import { buildWithPoints, hitsFromSelection, pointTools } from '../../src/math/s
 import { length } from '../../src/math/coordinates'
 import { pointKinds } from '../../src/math/source'
 import { shortcuts } from './MathTools'
+import { canEditLabel } from './labelEditing'
 import { useFunctionDraft } from './inspector/useFunctionDraft'
 import { lineSpan, revealSource } from './inspector/sourceNavigation'
 import type { MathMenu } from './MathPaper'
@@ -319,9 +320,9 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
       e.preventDefault()
       if (hits.length) step(hits.slice(0, -1))
       else remove()
-    } else if (k === 'f2' && ids.length === 1) {
+    } else if (k === 'f2' && ids.length === 1 && canEditLabel(d.source.byId.get(ids[0]))) {
       e.preventDefault()
-      d.rename(ids[0])
+      if (!d.busy) d.rename(ids[0])
     } else if (k.startsWith('arrow') && ids.length && !target.closest('.ms-side, .ms-divider')) {
       e.preventDefault()
       const delta = e.shiftKey ? 0.5 : mod ? 0.01 : 0.1

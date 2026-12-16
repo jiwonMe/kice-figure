@@ -1,4 +1,5 @@
 import { usePointLinks } from './PointLinks'
+import { canEditLabel, labelPosition } from './labelEditing'
 import { SnapOverlay, snapCaption } from '../canvas/snapping/SnapOverlay'
 import { useMathSnapping, type Alignment, type Intent, type Keys } from './useMathSnapping'
 import type { Boundary } from '../../src/graphics/snap/pick'
@@ -704,7 +705,8 @@ export function MathPaper(props: Props) {
       void apply({ dsl: setFields(mark.dsl, q.id, { [key]: value }), ids: [q.id] })
       return
     }
-    if (q && (h.part === 'label' || pointKinds.has(q.kind) || q.kind === 'AngleAnnotation')) {
+    if (q && (h.part === 'label' || pointKinds.has(q.kind) || q.kind === 'AngleAnnotation' ||
+      (h.part === 'body' && canEditLabel(q)))) {
       select([h.id])
       rename(h.id)
     } else
@@ -723,8 +725,7 @@ export function MathPaper(props: Props) {
   const axis = renaming?.startsWith('@axis:')
     ? axesInfo(src, output.labels)?.labels.find((q) => '@axis:' + q.key === renaming)
     : undefined
-  const target = (name && ins.labels[name.id] && centerOf(ins.labels[name.id])) ||
-    (name && ins.points[name.id]) || { x: scene.width / 2, y: scene.height / 2 }
+  const target = (name && labelPosition(src, ins, name)) ?? { x: scene.width / 2, y: scene.height / 2 }
   const spacing = (c?.scale ?? 1) * (props.grid || 1)
   const origin = c?.canvas({ x: 0, y: 0 })
   const id = props.direct ? 'paper-direct' : 'paper-studio'
@@ -1003,6 +1004,8 @@ function LabelInput({
   top: number
   width: number
 }) {
+  const [text, change] = useState(value)
+  const size = Math.min(width, 360, Math.max(116, text.length * 10 + 48))
   const ended = useRef(false)
   const ok = (v?: string) => {
     if (!ended.current) {
@@ -1016,11 +1019,15 @@ function LabelInput({
       data-slot="math-label"
       aria-label="작도 라벨 수정"
       autoFocus
-      defaultValue={value}
+      value={text}
+      placeholder="A 또는 $x^2$"
+      autoComplete="off"
+      spellCheck={false}
+      onChange={(e) => change(e.target.value)}
       style={{
-        left: Math.max(66, Math.min(left, width - 66)),
+        left: Math.max(size / 2, Math.min(left, width - size / 2)),
         top,
-        width: Math.max(116, Math.min(width, 360, value.length * 9 + 48)),
+        width: size,
       }}
       onFocus={(e) => e.target.select()}
       onPointerDown={(e) => e.stopPropagation()}
@@ -1028,7 +1035,7 @@ function LabelInput({
       onBlur={(e) => ok(e.target.value)}
       onKeyDown={(e) => {
         e.stopPropagation()
-        if (e.nativeEvent.isComposing) return
+        if (e.nativeEvent.isComposing || e.keyCode === 229) return
         if (e.key === 'Enter') {
           e.preventDefault()
           ok(e.currentTarget.value)
