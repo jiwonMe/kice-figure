@@ -15,7 +15,7 @@ const center = locator => locator.evaluate(el => el.scrollIntoView({block: "cent
 export default {
   async homeDownloads({page, shot}) {
     const section = page.getByRole("region", {name: "앱 다운로드"});
-    const releases = "https://github.com/jiwonMe/kice-figure/releases";
+    const releases = "https://github.com/jiwonMe/figure-studio-releases/releases";
     const version = "0.1.0";
     const files = releases + "/download/v" + version + "/";
     await page.emulateMedia({reducedMotion: "reduce"});
@@ -27,6 +27,7 @@ export default {
     assert.equal(await link(page, "릴리스 노트").getAttribute("href"), releases + "/tag/v" + version);
     assert.equal(await link(page, "SHA-256 체크섬").getAttribute("href"), files + "SHA256SUMS.txt");
     const downloads = section.locator(".download-files a");
+    assert.equal(await section.locator('a[target="_blank"][rel~="noopener"]').count(), 5);
     assert.deepEqual(await downloads.evaluateAll(nodes => nodes.map(a => a.href)), [
       files + "Figure-Studio-" + version + "-mac-universal.dmg",
       files + "Figure-Studio-" + version + "-windows-x64-arm64.exe",
