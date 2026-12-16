@@ -1,7 +1,7 @@
 {
   "name": "figure-studio",
   "productName": "Figure Studio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "수능·모의평가 도판 편집기와 로컬 MCP 서버",
   "author": "Figure Studio",
   "private": true,

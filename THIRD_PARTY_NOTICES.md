@@ -111,3 +111,7 @@ The [Figure v1 authoring schema](schema/figure-v1.schema.json) incorporates the 
 [OpenAI’s sign-in button asset](https://developers.openai.com/assets/siwc/sign-in-buttons/chatgpt-logo-white.svg) is used for the [Continue with ChatGPT](https://developers.openai.com/siwc/website) control. ChatGPT and its logo are trademarks of OpenAI.
 
 The local connector includes [jose](https://github.com/panva/jose), copyright © 2018 Filip Skokan, under the MIT license. Its complete license is included in the distributed connector.
+
+## Figure Studio Symbols
+
+The offline preview uses a subset of [Noto Sans KR](https://github.com/google/fonts/tree/b38c5c93af322c45f633e17ac440ec1e6c94d489/ofl/notosanskr), copyright 2014–2021 Adobe. Figure Studio Symbols contains the regular weight of the Enclosed Alphanumerics and Enclosed CJK Letters and Months blocks. It was subset and renamed with FontTools 4.69.1. The [SIL Open Font License 1.1](desktop/fonts/FigureStudioSymbols-OFL.txt) is included with the font.

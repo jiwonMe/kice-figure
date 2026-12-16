@@ -21,6 +21,27 @@
 
 Windows의 경로는 JSON에서 `"C:\\Users\\me\\Figure Studio\\mcp\\server.mjs"`처럼 적는다. 클라이언트가 Node.js를 찾지 못하면 `command`에도 실행 파일의 절대 경로를 적는다.
 
+## 사진과 기출 그림을 편집 가능한 도판으로 만들기
+
+1. 기출 번호를 알면 `search_figures`와 `get_figure`로 원본 구조를 확인한다. 검색 결과가 비슷할 뿐이라면 첨부 그림을 기준으로 작업한다.
+2. `search_elements`에 보이는 구조를 입력하고 `get_element`에 반환된 `preset` 이름을 넣어 실제 편집 요소의 구조를 확인한다. 순환도는 `flowCycle`, 순서도는 `flowDiagram`, 자료표는 `table`, 전기 회로는 `circuit`으로 찾을 수 있다.
+3. `create_figure`의 `elements`에 전용 요소 또는 `preset`, 중심 위치 `at`, 바꿀 속성 `set`을 넣는다. 흐름도는 노드와 연결선, 표는 행과 셀로 구성한다. 글자와 ㉠·ⓐ 같은 기호는 텍스트로 두고 반환된 PNG를 원본과 비교한다.
+
+아래 입력은 순환도와 표를 독립적으로 편집할 수 있는 두 레이어로 만든다.
+
+```json
+{
+  "page": {"width": 660, "height": 353},
+  "elements": [
+    {"preset": "flowCycle", "at": {"x": 160, "y": 175}},
+    {"type": "table", "x": 340, "y": 100, "width": 280, "rowHeight": 40,
+      "rows": [{"cells": ["구분", "값"]}, {"cells": ["㉠", "ⓐ"]}]}
+  ]
+}
+```
+
+공유 폴더가 없으면 도판 JSON과 미리보기만 반환한다. 공유 폴더가 있으면 새 파일을 만들고, `name`을 생략하면 이름을 자동으로 정한다. 먼저 검토만 하려면 `previewOnly: true`를 지정한다.
+
 ## 파일 공유
 
 위 설정으로는 개인 파일에 접근할 수 없다. 공유하려면 별도 폴더 하나를 만들고 `args` 마지막에 `"--workspace"`와 해당 폴더의 절대 경로를 추가한다. 데스크톱 앱이 복사해 주는 설정에는 앱 전용 공유 폴더가 이미 들어 있다.
@@ -29,7 +50,8 @@ Windows의 경로는 JSON에서 `"C:\\Users\\me\\Figure Studio\\mcp\\server.mjs"
 - `figure_schema`로 문법을 조회한다. `validate_figure`로 검증하고 `compile_figure`로 Vega 6 명세를 만든다. `render_figure`는 기본으로 PNG 이미지를 반환한다. `format`을 `svg`로 지정하면 SVG 원문을 받는다.
 - 공유 폴더를 지정하면 `list_figures`와 `save_figure`가 추가된다. `get_figure`는 공유 폴더 바로 아래의 일반 `.figure.json` 파일도 읽을 수 있다. 하위 폴더, 링크, 8 MiB 초과 파일은 제외된다.
 - 입력은 기출 ID인 `id`, Figure v1 객체인 `figure`, 공유 파일 이름인 `file` 중 하나만 지정한다. 외부 주소의 데이터는 지원하지 않는다. 데이터는 `data.values`에 넣고 이미지는 내장 PNG·JPEG·WebP를 사용한다.
-- `save_figure`에는 확장자를 제외한 이름 `name`을 지정한다. 새 `.figure.json`이나 `.svg`만 만들 수 있다. 같은 이름이 있으면 저장을 거절한다. 앱에서는 공유 목록을 새로 고쳐 JSON 사본을 별도 탭에서 연다.
+- `save_figure`에는 확장자를 제외한 이름 `name`을 지정한다. 새 `.figure.json`이나 `.svg`만 만들 수 있다. 같은 이름이 있으면 저장을 거절한다. SVG는 내보내기를 원하는 경우에 사용한다. 직접 입력한 도판이 이미지나 경로 등으로 구성되면 `validate_figure`에서 편집성 경고를 확인한다. 의도한 자유 곡선 작품을 저장할 때만 `allowPrimitives: true`를 지정한다.
+- 앱 내장 서버의 `create_figure`와 `save_figure`는 새 JSON을 편집 탭으로 연다. `opened`가 참이면 앱이 열기를 확인한 것이다. `open: false`는 저장만 한다. 기존 파일을 열거나 다시 시도할 때는 `show_figure`에 `file`을 지정한다. 열린 탭은 독립적인 사본이며 원본은 유지된다. 독립 서버에서는 자동 열기 없이 저장한다.
 - 도판과 출력은 각각 8 MiB 이내로 제한된다. PNG는 한 변 4,096px, 전체 800만 화소까지 지원한다. 더 큰 도판은 SVG로 요청한다.
 
 ## 첫 요청 예시

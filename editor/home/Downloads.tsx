@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { ArrowUpRight, Download, Laptop, Monitor, Terminal } from 'lucide-react'
 
 // Pin the files and notes together. GitHub's "latest" URL skips prereleases.
-const version = '0.1.0'
+const version = '0.1.1'
 const releases = 'https://github.com/jiwonMe/figure-studio-releases/releases'
 const files = `${releases}/download/v${version}/`
 const packages = [
@@ -21,7 +21,7 @@ export function Downloads() {
       <div>
         <span className="download-version">Figure Studio {version} 프리뷰</span>
         <h2 id="download-title">앱 다운로드</h2>
-        <p>인터넷 없이 도판을 편집하고 파일로 저장하세요. 앱에 로컬 MCP 서버가 포함되어 있습니다.</p>
+        <p>오프라인에서 도판을 편집하고 저장하세요. 앱에 ChatGPT 연결 프로그램과 로컬 MCP 서버가 포함돼 있습니다.</p>
         <div className="download-info">
           <a href={`${releases}/tag/v${version}`} target="_blank" rel="noopener noreferrer">릴리스 노트 <ArrowUpRight size={15} /></a>
           <a href={files + 'SHA256SUMS.txt'} target="_blank" rel="noopener noreferrer">SHA-256 체크섬 <Download size={14} /></a>

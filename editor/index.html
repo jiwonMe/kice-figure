@@ -36,6 +36,12 @@
     }
   </script>
   <style>
+    html[data-desktop="mac"] { --controls-left: 84px; }
+    html[data-desktop="windows"] {
+      --controls-right: clamp(0px, 100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100vw - 144px)), 180px);
+    }
+    html[data-desktop] #startup { app-region: drag; }
+    html[data-desktop] #startup a { app-region: no-drag; }
     .home #startup:not([data-failed]) { display: none; }
     #startup {
       position: fixed;

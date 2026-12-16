@@ -186,7 +186,13 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
   const step = (n: number) => open[(open.findIndex((t) => t.id === active) + n + open.length) % open.length]
   useLayoutEffect(() => {
     const el = tabAt(active)?.parentElement
-    if (el) el.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    if (!el) return
+    const reveal = () => el.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    reveal()
+    if (!window.figureStudio || !row.current) return
+    const observer = new ResizeObserver(reveal)
+    observer.observe(row.current)
+    return () => observer.disconnect()
   }, [active, open.length, open.findIndex((t) => t.id === active)])
   useEffect(() => {
     const wheel = (e: WheelEvent) => {
@@ -498,8 +504,8 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
       </button>
       <div
         className="empty-tab-space"
-        data-ui-hint="더블클릭해서 새 탭 열기"
-        onDoubleClick={() => void desk.create()}
+        data-ui-hint={window.figureStudio ? undefined : '더블클릭해서 새 탭 열기'}
+        onDoubleClick={window.figureStudio ? undefined : () => void desk.create()}
         onDragOver={(e) => {
           if (e.dataTransfer.types.includes('Files')) e.preventDefault()
         }}

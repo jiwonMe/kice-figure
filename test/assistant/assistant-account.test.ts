@@ -48,7 +48,7 @@ async function setup() {
       count++;
       return Response.json({access_token: "new-access", refresh_token: "replacement", expires_in: 3600});
     }
-    assert.equal(params.get("redirect_uri"), localStudio + "/auth/callback");
+    assert.equal(params.get("redirect_uri"), auth.get("redirect_uri"));
     assert.equal(
       createHash("sha256").update(params.get("code_verifier")!).digest("base64url"),
       auth.get("code_challenge"),
@@ -73,19 +73,31 @@ async function setup() {
   };
   const load = () => accountManager(store, net, async () => publicKey);
   const manager = await load();
-  function begin(id?: string) {
-    const {attempt} = manager.start(origin, id);
+  function begin(id?: string, port?: number) {
+    const {attempt} = manager.start(origin, id, port);
     const url = new URL(manager.launch(attempt));
     auth = url.searchParams;
     assert.equal(url.origin, issuer);
     assert.equal(auth.get("code_challenge_method"), "S256");
-    assert.equal(auth.get("redirect_uri"), localStudio + "/auth/callback");
+    assert.equal(auth.get("redirect_uri"), (port ? "http://127.0.0.1:" + port : localStudio) + "/auth/callback");
     const callback = new URLSearchParams({code: "code", state: auth.get("state")!});
     if (!id) callback.set("client_id", client);
     return {auth, attempt, callback};
   }
   return {manager, load, begin, input, store, counts: () => ({count, revocations})};
 }
+
+test("desktop sign-in and reauthorization keep their own loopback port through code exchange", async () => {
+  const {manager, begin} = await setup();
+  const first = begin(undefined, 51023);
+  await manager.finish(first.callback);
+  const id = manager.status(origin).active!.id;
+  const next = begin(id, 51024);
+  assert.equal(next.auth.get("client_id"), client);
+  await manager.finish(next.callback);
+  assert.equal(manager.status(origin, next.attempt).login, "complete");
+  assert.equal(manager.status(origin).active?.id, id);
+});
 
 test("local registration binds the host, account, redirect and issuer without exposing credentials to the editor", async () => {
   const {manager, begin, load, counts} = await setup();

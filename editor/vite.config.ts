@@ -1,6 +1,6 @@
 import { illustrationPreviews } from './illustration/sample-previews.ts'
 import { buildImageIndex } from './build-visual-index.ts'
-import { buildCompanion } from '../scripts/chatgpt/bundle.ts'
+import { buildCompanion, creationModule } from '../scripts/chatgpt/bundle.ts'
 import { mapTerms } from '../src/assistant/geography.ts'
 import { figureTerms } from '../src/assistant/references.ts'
 import { assetPreviews } from './assets/asset-previews.ts'
@@ -77,7 +77,7 @@ function library(): Plugin {
     },
   }
 }
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   root,
   css: {
     postcss: {
@@ -99,7 +99,7 @@ export default defineConfig({
     library(),
     assetPreviews(),
     {
-      name: 'local-chatgpt-download',
+      name: 'local-chatgpt-companion',
       configureServer(server) {
         server.middlewares.use('/kice-figure-chatgpt.mjs', async (_, res, next) => {
           try {
@@ -112,6 +112,10 @@ export default defineConfig({
         })
       },
       async generateBundle() {
+        if (mode === 'desktop') {
+          this.emitFile({ type: 'asset', fileName: 'chatgpt-forms.mjs', source: creationModule() })
+          return
+        }
         this.emitFile({ type: 'asset', fileName: 'kice-figure-chatgpt.mjs', source: await buildCompanion(repo) })
       },
     },
@@ -131,4 +135,4 @@ export default defineConfig({
   worker: { format: 'es' },
   server: { fs: { allow: [repo] } },
   build: { outDir: resolve(repo, 'dist/editor'), emptyOutDir: true },
-})
+}))

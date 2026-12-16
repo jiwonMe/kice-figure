@@ -16,7 +16,7 @@ export default {
   async homeDownloads({page, shot}) {
     const section = page.getByRole("region", {name: "앱 다운로드"});
     const releases = "https://github.com/jiwonMe/figure-studio-releases/releases";
-    const version = "0.1.0";
+    const version = "0.1.1";
     const files = releases + "/download/v" + version + "/";
     await page.emulateMedia({reducedMotion: "reduce"});
     await page.evaluate(() => document.fonts.ready);

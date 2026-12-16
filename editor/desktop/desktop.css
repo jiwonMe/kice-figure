@@ -1,3 +1,33 @@
+[data-desktop] #root { --tab-height: 40px; }
+[data-desktop] .document-tabs {
+  app-region: drag;
+  padding-inline: var(--controls-left, 0px) var(--controls-right, 0px);
+}
+[data-desktop] .document-tabs :is(button, input, .tab-strip, .file-tab) { app-region: no-drag; }
+[data-desktop] body:has([role="dialog"], [role="menu"]) .document-tabs,
+[data-desktop] .document-tabs:has(.file-tab.dragging) { app-region: no-drag; }
+[data-desktop] .document-tabs .empty-tab-space { flex: 1 0 64px; }
+[data-desktop] .document-tabs .tab-list { margin-inline: 3px 7px; }
+[data-desktop] .document-tabs .file-tab {
+  align-self: end;
+  height: calc(100% - 5px);
+  border-radius: 8px 8px 0 0;
+  box-shadow: none;
+}
+[data-desktop] .file-tab.active { background: var(--panel); }
+[data-desktop] .file-tab:not(.active):not(:hover) { color: #aaa; }
+[data-desktop] .document-tabs .workspace-save { margin-right: 10px; }
+/* Keep native window movement available in canvas-only mode. */
+[data-desktop] #root:has(> main.hide-ui)::before {
+  content: "";
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  left: var(--controls-left, 0);
+  width: 96px;
+  height: 24px;
+  app-region: drag;
+}
 .mcp-dialog {
   width: min(520px, calc(100vw - 32px));
   max-height: calc(100vh - 32px);

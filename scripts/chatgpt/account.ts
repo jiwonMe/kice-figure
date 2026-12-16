@@ -9,7 +9,6 @@ import {ProviderError} from "../../src/assistant/wire.js";
 const issuer = "https://auth.openai.com";
 const authorize = issuer + "/api/accounts/authorize";
 const tokenEndpoint = issuer + "/api/accounts/oauth/token";
-const callback = localStudio + "/auth/callback";
 const resource = "https://api.openai.com/v1";
 const direct = "chatgpt.tokens.use.direct";
 const registration = "dynamic_agent_client";
@@ -27,6 +26,7 @@ type Credentials = {access: string; idToken: string; refresh: string; expires: n
 type State = {host: string; accounts: Identity[]; active: Record<string, string>};
 type Login = {
   start: string;
+  callback: string;
   state: string;
   nonce: string;
   verifier: string;
@@ -38,15 +38,20 @@ type Login = {
   failed?: boolean;
 };
 export type AccountStore = {read: () => Promise<State | undefined>; write: (state: State) => Promise<void>};
+type Encryption = {
+  encrypt: (text: string) => Promise<Buffer>;
+  decrypt: (bytes: Buffer) => Promise<string>;
+};
 
 /** This module only runs in the user's own loopback process. The credentials
  * file is outside the project and the static site. Write replacements atomically. */
-export function privateStore(root = join(homedir(), ".kice-figure", "chatgpt")): AccountStore {
-  const path = join(root, "account.json");
+export function privateStore(root = join(homedir(), ".kice-figure", "chatgpt"), encryption?: Encryption): AccountStore {
+  const path = join(root, encryption ? "account.bin" : "account.json");
   return {
     async read() {
       try {
-        return JSON.parse(await readFile(path, "utf8")) as State;
+        const bytes = await readFile(path);
+        return JSON.parse(encryption ? await encryption.decrypt(bytes) : bytes.toString("utf8")) as State;
       } catch (e) {
         if ((e as NodeJS.ErrnoException).code === "ENOENT") return;
         throw e;
@@ -56,7 +61,8 @@ export function privateStore(root = join(homedir(), ".kice-figure", "chatgpt")):
       await mkdir(root, {recursive: true, mode: 0o700});
       const tmp = join(root, randomUUID() + ".tmp");
       try {
-        await writeFile(tmp, JSON.stringify(state), {mode: 0o600, flag: "wx"});
+        const text = JSON.stringify(state);
+        await writeFile(tmp, encryption ? await encryption.encrypt(text) : text, {mode: 0o600, flag: "wx"});
         await rename(tmp, path);
       } finally {
         await rm(tmp, {force: true});
@@ -103,12 +109,14 @@ export async function accountManager(
   function live(t: Login) {
     return Date.now() - t.created < 10 * 60 * 1000;
   }
-  function start(origin: string, id?: string) {
+  function start(origin: string, id?: string, port?: number) {
     const previous = id ? account(origin, id) : undefined;
     if (id && !previous) throw signIn();
     for (const [key, t] of logins) if (!live(t) || t.origin === origin) logins.delete(key);
     const login: Login = {
       start: fresh(),
+      // Pin the same loopback port for both phases of this PKCE exchange.
+      callback: (port ? "http://127.0.0.1:" + port : localStudio) + "/auth/callback",
       nonce: fresh(),
       verifier: fresh(),
       state: fresh(),
@@ -127,7 +135,7 @@ export async function accountManager(
       client_id: t.previous?.client ?? registration,
       ext_agent_host_id: state.host,
       response_type: "code",
-      redirect_uri: callback,
+      redirect_uri: t.callback,
       scope: "openid profile email offline_access resource.invoke " + direct,
       resource,
       state: t.state,
@@ -208,7 +216,7 @@ export async function accountManager(
       await exclusive(async () => {
         const validated = await grant(
           client,
-          {grant_type: "authorization_code", code, code_verifier: t.verifier, redirect_uri: callback},
+          {grant_type: "authorization_code", code, code_verifier: t.verifier, redirect_uri: t.callback},
           t.previous,
           t.nonce,
         );

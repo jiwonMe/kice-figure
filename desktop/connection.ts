@@ -14,10 +14,12 @@ export function workspace() {
 
 function config(folder: string) {
   const root = app.isPackaged ? process.resourcesPath : join(__dirname, "..");
+  const env: Record<string, string> = {ELECTRON_RUN_AS_NODE: "1"};
+  if (app.commandLine.hasSwitch("user-data-dir")) env.FIGURE_STUDIO_PROFILE = join(folder, "..");
   return {
     command: process.execPath,
     args: [join(root, "mcp", "server.mjs"), "--workspace", folder],
-    env: {ELECTRON_RUN_AS_NODE: "1"},
+    env,
   };
 }
 
@@ -28,7 +30,8 @@ export async function connection() {
     folder: shared.folder, files: await shared.list(),
     json: JSON.stringify({mcpServers: {"figure-studio": params}}, null, 2),
     toml: ["[mcp_servers.figure-studio]", "command = " + JSON.stringify(params.command),
-      "args = " + JSON.stringify(params.args), 'env = { ELECTRON_RUN_AS_NODE = "1" }'].join("\n"),
+      "args = " + JSON.stringify(params.args),
+      "env = { " + Object.entries(params.env).map(([key, value]) => key + " = " + JSON.stringify(value)).join(", ") + " }"].join("\n"),
   };
 }
 

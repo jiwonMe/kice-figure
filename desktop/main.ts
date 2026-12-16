@@ -4,6 +4,8 @@ import {join, resolve} from "node:path";
 import {assets, origin, ownPage, scheme} from "./protocol.js";
 import {clearFiles, openFiles, saveFile} from "./files.js";
 import {check, connection, workspace} from "./connection.js";
+import {chatGPT, stopChatGPT} from "./chatgpt.js";
+import {displayed, displaySwitch, receivePresentation, requestId} from "./presentation.js";
 import {limit, suggestedName} from "./shared.js";
 import type {Command, DesktopEvent, SaveFile} from "./api.js";
 
@@ -16,6 +18,7 @@ let installed = false;
 let ready = false;
 let pending: string[] = [];
 const commands: Command[] = [];
+const presentations: string[] = [];
 const externalSites = new Set(["wdown.ebsi.co.kr", "cdn.kice.re.kr", "suneung-files.hdh061224.workers.dev",
   "chatgpt.com", "openai.com", "data.public.lu", "creativecommons.org"]);
 
@@ -34,6 +37,13 @@ function send(event: DesktopEvent) {
 async function flush() {
   if (!ready || !window) return;
   for (const command of commands.splice(0)) send({command});
+  for (const id of presentations.splice(0))
+    receivePresentation(id, workspace, file => {
+      if (!ready || !window) return displayed(id, false);
+      window.show();
+      window.focus();
+      send({presentation: id, file});
+    });
   if (!pending.length) return;
   const paths = [...new Set(pending)];
   pending = [];
@@ -42,6 +52,9 @@ async function flush() {
 }
 
 function installBridge() {
+  ipcMain.on("studio:displayed", (event, id, ok) => {
+    if (authorized(event)) displayed(id, ok === true);
+  });
   ipcMain.on("studio:ready", event => {
     if (!authorized(event)) return;
     ready = true;
@@ -69,10 +82,13 @@ function installBridge() {
     sender(event);
     return {name, text: await (await workspace()).read(name)};
   });
-  ipcMain.handle("studio:login", (event, attempt) => {
+  ipcMain.handle("studio:chatgpt", async event => {
     sender(event);
-    if (typeof attempt !== "string" || !/^[\w-]{1,160}$/.test(attempt)) throw Error("잘못된 로그인 요청입니다.");
-    return shell.openExternal("http://127.0.0.1:47291/start/" + attempt);
+    return (await chatGPT()).endpoint;
+  });
+  ipcMain.handle("studio:login", async (event, attempt) => {
+    sender(event);
+    return (await chatGPT()).login(attempt);
   });
 }
 
@@ -97,7 +113,7 @@ function menus() {
       {role: "resetZoom", label: "기본 크기"}, {role: "zoomIn", label: "확대"}, {role: "zoomOut", label: "축소"},
       {role: "togglefullscreen", label: "전체 화면"},
     ]},
-    {label: "연결", submenu: [action("로컬 MCP 서버…", "mcp")]},
+    {label: "연결", submenu: [action("ChatGPT 연결…", "chatgpt"), action("로컬 MCP 서버…", "mcp")]},
   ];
   if (mac) items.unshift({role: "appMenu"});
   Menu.setApplicationMenu(Menu.buildFromTemplate(items));
@@ -111,6 +127,10 @@ function show() {
   }
   const win = window = new BrowserWindow({
     title: "Figure Studio", width: 1440, height: 940, minWidth: 900, minHeight: 600,
+    titleBarStyle: "hidden", autoHideMenuBar: !mac,
+    ...(mac ? {trafficLightPosition: {x: 14, y: 13}} : {
+      titleBarOverlay: {color: "#181818", symbolColor: "#dedede", height: 40},
+    }),
     backgroundColor: "#1e1e1e", show: false,
     webPreferences: {
       preload: join(__dirname, "preload.cjs"), sandbox: true, contextIsolation: true,
@@ -121,7 +141,8 @@ function show() {
   web.setWindowOpenHandler(({url}) => {
     if (!URL.canParse(url)) return {action: "deny"};
     const target = new URL(url);
-    if (target.protocol === "https:" && externalSites.has(target.host) && !target.username && !target.password)
+    if (target.protocol === "https:" && !target.username && !target.password &&
+        (externalSites.has(target.host) || target.href.startsWith("https://github.com/jiwonMe/figure-studio-releases/releases/")))
       void shell.openExternal(target.href);
     return {action: "deny"};
   });
@@ -142,7 +163,7 @@ function show() {
     });
     if (answer === 1) event.preventDefault();
   });
-  win.on("closed", () => { window = undefined; ready = false; commands.length = 0; clearFiles(); });
+  win.on("closed", () => { window = undefined; ready = false; commands.length = 0; clearFiles(); stopChatGPT(); });
   win.once("ready-to-show", () => win.show());
   void win.loadURL(origin + "/editor");
 }
@@ -155,8 +176,11 @@ function request(paths: string[]) {
       new URL(window.webContents.getURL()).pathname === "/") void window.loadURL(origin + "/editor");
   void flush();
 }
-const files = (args: string[], cwd: string) => args.filter(s => !s.startsWith("-") && /\.(json|kicedraw|dsl)$/i.test(s))
-  .map(path => resolve(cwd, path));
+function files(args: string[], cwd: string) {
+  const id = args.find(s => s.startsWith(displaySwitch))?.slice(displaySwitch.length);
+  if (id && requestId.test(id)) presentations.push(id);
+  return args.filter(s => !s.startsWith("-") && /\.(json|kicedraw|dsl)$/i.test(s)).map(path => resolve(cwd, path));
+}
 
 if (!app.requestSingleInstanceLock()) app.quit();
 else {

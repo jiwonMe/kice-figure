@@ -39,7 +39,7 @@ const config = {
   files: ["main.cjs", "preload.cjs", "package.json", "editor/**/*"],
   extraResources: [{from: join(dist, "mcp"), to: "mcp", filter: [
     "server.mjs", "renderer.mjs", "resvg.wasm", "figure-v1.schema.json", "library.json.gz", "art/*.json.gz",
-    "Pretendard-Regular.otf", "*.txt", "*.md",
+    "Pretendard-Regular.otf", "FigureStudioSymbols.ttf", "*.txt", "*.md",
   ]}],
   electronLanguages: ["ko", "en", "en-US"], npmRebuild: false, asar: true, publish: null,
   electronFuses: {

@@ -45,6 +45,9 @@ svg { display: block; flex: none; }
   font-weight: 515;
 }
 .home-header { position: relative; z-index: 5; }
+[data-desktop] .home-header { app-region: drag; min-height: 100px; }
+[data-desktop] .home-header :is(nav, a, button) { app-region: no-drag; }
+[data-desktop="windows"] .home-header { padding-top: 40px; }
 .wordmark, .nav-links, .nav-links button, .open-editor, .home-primary {
   display: inline-flex;
   align-items: center;

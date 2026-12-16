@@ -115,7 +115,7 @@ export function useImageSearch({ active, enabled, pending, files, connection, bu
         tickets[0].tokens = (result.input ?? 0) + (result.output ?? 0)
       })
       .catch((e) => {
-        const legacy = connection.channel === 'chatgpt' && e instanceof ProviderError && e.kind === 'request'
+        const legacy = !window.figureStudio && connection.channel === 'chatgpt' && e instanceof ProviderError && e.kind === 'request'
         for (const t of tickets)
           t.error = controller.signal.aborted
             ? '이미지 검색을 중지했습니다.'

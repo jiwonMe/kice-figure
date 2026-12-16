@@ -8,6 +8,9 @@ import {referenceIndex, type ReferenceRecord} from "../../src/assistant/referenc
 import {libraryIndex, type LibraryRecord} from "../../src/workspace/figure-search.js";
 import {fileStem, limit, sharedFolder} from "../shared.js";
 import {run, stop} from "./engine.js";
+import {desktopDisplay} from "./display.js";
+import {drawingIssues, elements, findElements, traceHelp} from "./elements.js";
+import {nativePreference} from "../../src/assistant/native.js";
 import {version} from "../package.json" with {type: "json"};
 
 const {values} = parseArgs({options: {workspace: {type: "string"}, help: {type: "boolean"}, version: {type: "boolean"}}});
@@ -21,6 +24,7 @@ if (values.help) {
   process.exit(0);
 }
 const shared = values.workspace !== undefined ? await sharedFolder(values.workspace) : undefined;
+const display = desktopDisplay(shared?.folder);
 const source = {
   id: z.string().max(128).optional().describe("Exact editable reference ID returned by search_figures."),
   figure: z.record(z.string(), z.unknown()).optional().describe("Inline Figure v1 JSON object."),
@@ -29,12 +33,20 @@ const source = {
 const text = (value: string) => ({content: [{type: "text" as const, text: value}]});
 const json = (value: unknown) => text(JSON.stringify(value));
 const read = {readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false};
+const write = {...read, readOnlyHint: false, idempotentHint: false};
 const hint = " Provide exactly one of " + Object.keys(source).join(", ") + ".";
-const guide = "Use search_figures to find editable Korean exam figures, then get_figure for the editable JSON. " +
-  "Use figure_schema for supported fields. Use inline data.values, never external data URLs. " +
-  "Validate changes with validate_figure and preview them with render_figure. " +
-  (shared ? "save_figure creates a new file in the shared folder. It cannot change open tabs or overwrite files."
-    : "This session cannot access user files. Start it with --workspace and an absolute folder to exchange files.");
+const guide = [
+  "For drawing or reproducing an image, deliver an editable Figure Studio document. " + nativePreference,
+  "Start with search_elements using the objects you see. Inspect get_element and figure_schema, then create_figure.",
+  "Use flowDiagram nodes/links for connected arrows and labels, table cells for tables, circuit for circuits and mathDiagram for constructions. " +
+    "Keep symbols like ㉠ and ⓐ as text. Never trace the screenshot or text outlines, embed a flattened image or use SVG as the editable source.",
+  "If an exam is identified, search_figures then get_figure to reuse its structure. When no match exists use native elements.",
+  "Use inline data.values, never external data URLs. Compare the PNG preview with the input. Export SVG only on explicit request.",
+  shared ? "create_figure and save_figure write a new file without overwriting. " +
+    (display ? "By default JSON opens in a new app tab. Check opened. Use show_figure for an existing file or to retry."
+      : "Standalone server: return the file and preview. The desktop bundle also opens a tab.")
+    : "Read-only session. create_figure returns editable JSON and a preview. Start with --workspace and an absolute folder to save files.",
+].join("\n");
 const server = new McpServer({name: "kice-figure", title: "Figure Studio", version},
   {instructions: guide, maxToolInputElements: 250_000});
 
@@ -77,13 +89,73 @@ async function get(input: {figure?: unknown; id?: string; file?: unknown}) {
 }
 
 server.registerTool("search_figures", {
-  description: "Search editable Korean exam references by subject, year, question (e.g. 27 수능 물1 15번), mark type or Korean keywords. Returns IDs. Falls back to similar results.",
+  description: "Search editable Korean exam references by subject, year, question (e.g. 27 수능 물1 15번) or keywords. Returns IDs or similar results. For image reproduction use search_elements and create_figure.",
   inputSchema: z.strictObject({query: z.string().trim().min(1).max(500), limit: z.number().int().min(1).max(25).default(6)}),
   annotations: read,
 }, ({query, limit}) => json(library().search(query, limit).map(({item, reason}) => {
   const {id, year, exam, subject, number, sub, evidence, formats} = item;
   return {id, year, exam, subject, number, sub, evidence, formats, reason};
 })));
+
+const page = z.strictObject({width: z.number().positive().max(4096), height: z.number().positive().max(4096)})
+  .refine(p => p.width * p.height <= 8_000_000, "도판을 800만 화소 이내로 지정하세요.")
+  .default({width: 660, height: 353});
+const point = z.strictObject({x: z.number(), y: z.number()});
+const openOption = z.boolean().default(true).describe("Open a new editable tab in the bundled app. Set false for a background save.");
+const filename = z.string().min(1).max(100).describe("New filename stem without extension or path. Never overwrites.");
+const image = (data: string) => ({type: "image" as const, mimeType: "image/png" as const, data});
+
+server.registerTool("search_elements", {
+  description: "First step for recreating an image. Find native editable editor presets by object, e.g. 순환 화살표와 표, flowDiagram, table, circuit, graph. Omit query to browse.",
+  inputSchema: z.strictObject({query: z.string().max(400).default(""), offset: z.number().int().nonnegative().default(0),
+    limit: z.number().int().min(1).max(50).default(12)}), annotations: read,
+}, ({query, offset, limit}) => json(findElements(query, offset, limit)));
+
+server.registerTool("get_element", {
+  description: "Get a concrete editable mark from the same preset factory as the app. Inspect its fields and use it directly or override them with set in create_figure. at is the desired center.",
+  inputSchema: z.strictObject({preset: z.string().min(1).max(100), page, at: point.optional()}), annotations: read,
+}, async ({preset, page, at}, {signal}) => {
+  if (!elements.has(preset)) throw Error("search_elements에서 전용 요소 이름을 확인하세요.");
+  const value = await run({operation: "compose", figure: {page, elements: [{preset, ...(at && {at})}]}}, signal);
+  return json(JSON.parse(value).marks[0]);
+});
+
+async function present(name: string, content: string, signal: AbortSignal) {
+  if (!display) return {opened: false, message: "독립 서버로 저장했습니다. 앱에서 공유 파일을 열 수 있습니다."};
+  return await display(name, content, signal) ? {opened: true} :
+    {opened: false, message: "파일은 저장됐지만 앱에서 열기를 확인하지 못했습니다. show_figure로 다시 여세요."};
+}
+
+server.registerTool("create_figure", {
+  description: "Create or reproduce a drawing with editable native elements. Returns a PNG for comparison." +
+    (shared ? " Saves a new .figure.json by default." : " Returns Figure v1 JSON.") +
+    (display ? " Opens it in Figure Studio by default." : "") +
+    " Supply [{preset:'flowCycle',at:{x:160,y:160},set:{...}}, {type:'table',x:340,y:65,width:280,rows:[{cells:['항목','값']}]}]. " +
+    "Use get_element first. Put labels on nodes and links. No tracing, bitmap copies or detached arrowheads.",
+  inputSchema: z.strictObject({
+    page, elements: z.array(z.record(z.string(), z.unknown())).min(1).max(256),
+    description: z.string().max(1024).optional(),
+    ...(shared && {name: filename.optional(), previewOnly: z.boolean().default(false).describe("Review JSON and PNG without saving or opening.")}),
+    ...(display && {open: openOption}),
+  }),
+  annotations: shared ? write : read,
+}, async ({page, elements, description, name, previewOnly, open}, {signal}) => {
+  const input = {page, elements, description};
+  if (Buffer.byteLength(JSON.stringify(input)) > limit) throw Error("도판이 8 MiB를 넘습니다.");
+  const encoded = await run({operation: "compose", figure: input}, signal);
+  const figure = JSON.parse(encoded);
+  const png = await run({operation: "png", figure}, signal);
+  const warnings = drawingIssues(figure);
+  if (warnings.length) throw Error(warnings.join(", ") + ". " + traceHelp);
+  const preview = image(png);
+  if (!shared || previewOnly) return {content: [...json({figure}).content, preview]};
+  const content = encoded + "\n";
+  signal.throwIfAborted();
+  const file = await shared.create(typeof name === "string" ? name : "도판-" + Date.now(), content);
+  const status = open === false ? {opened: false} : await present(file, content, signal);
+  const types = figure.marks.map((m: {type: string}) => m.type);
+  return {content: [...json({file, ...status, elements: types}).content, preview]};
+});
 
 server.registerTool("figure_schema", {
   description: "List Figure v1 fields and available JSON Schema definitions, or get one exact definition such as columnChart.",
@@ -104,22 +176,38 @@ server.registerTool("get_figure", {
 }, async input => json(await get(input)));
 
 for (const [name, operation, description] of [
-  ["validate_figure", "validate", "Check Figure v1 schema, marks, Vega compilation and layout offline."],
+  ["validate_figure", "validate", "Check schema, compilation and layout. Reports editability warnings for flattened artwork."],
   ["compile_figure", "compile", "Return the compiled Vega 6 specification as JSON."],
 ] as const) {
   server.registerTool(name, {description: description + hint, inputSchema: z.strictObject(source), annotations: read},
-    async (input, {signal}) => text(await run({operation, figure: await get(input)}, signal)));
+    async (input, {signal}) => {
+      const figure = await get(input);
+      const result = await run({operation, figure}, signal);
+      if (operation === "validate") {
+        const warnings = drawingIssues(figure);
+        if (warnings.length) return json({...JSON.parse(result), warnings, guidance: traceHelp});
+      }
+      return text(result);
+    });
 }
 
 server.registerTool("render_figure", {
-  description: "Render a PNG preview (default) or printable SVG text offline." + hint,
+  description: "Preview as PNG without saving or opening. SVG is an export only. Finish drawings with create_figure or save_figure." + hint,
   inputSchema: z.strictObject({...source, format: z.enum(["png", "svg"]).default("png")}), annotations: read,
 }, async (input, {signal}) => {
   const value = await run({operation: input.format, figure: await get(input)}, signal);
-  return input.format === "png" ? {content: [{type: "image", mimeType: "image/png", data: value}]} : text(value);
+  return input.format === "png" ? {content: [image(value)]} : text(value);
 });
 
 if (shared) {
+  if (display) server.registerTool("show_figure", {
+    description: "Open an existing shared .figure.json as a new editable tab in Figure Studio, launching the app if necessary. Leaves the original unchanged.",
+    inputSchema: z.strictObject({file: z.string().min(1).max(130)}), annotations: write,
+  }, async ({file}, {signal}) => {
+    const content = await shared.read(file);
+    await run({operation: "validate", figure: JSON.parse(content)}, signal);
+    return json({file, ...await present(file, content, signal)});
+  });
   server.registerTool("list_figures", {
     description: "List .figure.json files explicitly shared with this server, newest first. Private drafts are excluded.",
     inputSchema: z.strictObject({offset: z.number().int().nonnegative().default(0)}), annotations: read,
@@ -128,17 +216,26 @@ if (shared) {
     return json({total: files.length, files: files.slice(offset, offset + 100)});
   });
   server.registerTool("save_figure", {
-    description: "Validate and create a new editable .figure.json or printable .svg in the shared folder. Never overwrites." + hint,
-    inputSchema: z.strictObject({...source, name: z.string().describe("Filename stem without extension or path."),
+    description: "Save editable Figure JSON as a new file." + (display ? " Opens it in the app by default." : "") +
+      " Use native elements. SVG only when explicitly requested. Never overwrites." + hint,
+    inputSchema: z.strictObject({...source, name: filename,
+      ...(display && {open: openOption}),
+      allowPrimitives: z.boolean().default(false).describe("Only for intentionally requested freeform path or bitmap artwork."),
       format: z.enum(["json", "svg"]).default("json")}),
-    annotations: {readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false},
+    annotations: write,
   }, async (input, {signal}) => {
     fileStem(input.name);
     const figure = await get(input);
     const value = await run({operation: input.format === "svg" ? "svg" : "validate", figure}, signal);
+    if (input.figure && !input.allowPrimitives) {
+      const warnings = drawingIssues(figure);
+      if (warnings.length) throw Error(warnings.join(", ") + ". " + traceHelp);
+    }
     signal.throwIfAborted();
     const content = (input.format === "json" ? JSON.stringify(figure) : value) + "\n";
-    return json({file: await shared.create(input.name, content, input.format)});
+    const file = await shared.create(input.name, content, input.format);
+    return json({file, ...(input.format === "json" && display && input.open !== false &&
+      await present(file, content, signal))});
   });
 }
 

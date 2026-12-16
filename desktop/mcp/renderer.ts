@@ -6,18 +6,21 @@ import {figureView} from "../view.js";
 import {compileFigureInput} from "../../src/compile.js";
 import {applyTypography, renderPrintView, withTypographyMeasurement} from "../../src/print/typography.js";
 import {limit} from "../shared.js";
+import {compose, type Composition} from "./author.js";
 
-export type Task = {operation: "validate" | "compile" | "svg" | "png"; figure: unknown};
+export type Task = {operation: "validate" | "compile" | "svg" | "png"; figure: unknown}
+  | {operation: "compose"; figure: Composition};
 export type Reply = ({value: string} | {error: string}) & {recycle?: boolean};
 
-let font: Buffer | undefined;
+let fonts: Buffer[] | undefined;
 async function preview(svg: string) {
-  if (!font) {
+  if (!fonts) {
     await initWasm(await readFile(new URL("resvg.wasm", import.meta.url)));
-    font = await readFile(new URL("Pretendard-Regular.otf", import.meta.url));
+    fonts = await Promise.all(["Pretendard-Regular.otf", "FigureStudioSymbols.ttf"].map(file =>
+      readFile(new URL(file, import.meta.url))));
   }
   const page = new Resvg(svg, {
-    font: {fontBuffers: [font], defaultFontFamily: "Pretendard", sansSerifFamily: "Pretendard", serifFamily: "Pretendard"},
+    font: {fontBuffers: fonts, defaultFontFamily: "Pretendard", sansSerifFamily: "Pretendard", serifFamily: "Pretendard"},
     background: "white",
     fitTo: {mode: "zoom", value: 1},
   });
@@ -33,6 +36,7 @@ async function preview(svg: string) {
 // Synchronous compilation uses the bundled formula cache and local MathJax.
 // Never let a figure supply a data loader, filesystem location or fetch URL.
 async function draw({operation, figure}: Task) {
+  if (operation === "compose") return JSON.stringify(compose(figure));
   const spec = compileFigureInput(figure);
   let failure: unknown;
   const local = loader();

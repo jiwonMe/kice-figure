@@ -17,7 +17,7 @@
     "desktop:start": "node desktop/launch.mjs",
     "desktop:mac": "npm run desktop:build && node desktop/package.mjs mac",
     "desktop:win": "npm run desktop:build && node desktop/package.mjs win",
-    "desktop:test": "node --test \"desktop/test/*.test.mjs\"",
+    "desktop:test": "node --test --test-concurrency=1 \"desktop/test/*.test.mjs\"",
     "mcp:build": "npm run editor:build && node desktop/build.mjs --mcp",
     "mcp:test": "node --test desktop/test/mcp.test.mjs desktop/test/library.mjs",
     "mcp": "node dist/mcp/server.mjs",

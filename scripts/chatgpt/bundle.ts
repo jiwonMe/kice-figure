@@ -3,6 +3,10 @@ import {resolve} from "node:path";
 import {rolldown} from "rolldown";
 import {creationForms} from "../../src/assistant/creation-forms.js";
 
+// Both the downloadable helper and the Electron main process need the schemas,
+// not the full authoring catalog and its renderer dependencies.
+export const creationModule = () => "export const creationForms = new Map(" + JSON.stringify([...creationForms]) + ")";
+
 /** Package the local process with its verifier and license. No app-server,
  * shell, deployed function or npm install is needed by the downloaded file. */
 export async function buildCompanion(repo: string) {
@@ -15,7 +19,7 @@ export async function buildCompanion(repo: string) {
         name: "inline-creation-forms",
         load(id) {
           if (id !== resolve(repo, "src/assistant/creation-forms.ts")) return;
-          return "export const creationForms = new Map(" + JSON.stringify([...creationForms]) + ")";
+          return creationModule();
         },
       },
     ],

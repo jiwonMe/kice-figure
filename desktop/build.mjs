@@ -1,4 +1,4 @@
-import {copyFile, mkdir, readFile, readdir, writeFile} from "node:fs/promises";
+import {copyFile, mkdir, readFile, readdir, rename, writeFile} from "node:fs/promises";
 import {join, resolve} from "node:path";
 import {createRequire, isBuiltin} from "node:module";
 import {gzipSync} from "node:zlib";
@@ -16,6 +16,7 @@ const mcp = join(dist, "mcp");
 const shell = join(dist, "desktop");
 const support = join(dist, "desktop-build");
 const validator = join(support, "validator.mjs");
+const forms = join(support, "chatgpt-forms.mjs");
 const mcpOnly = process.argv.includes("--mcp");
 const editor = join(mcpOnly ? dist : shell, "editor");
 
@@ -37,6 +38,7 @@ async function bundle(input, output, format = "es") {
       name: "headless-svg",
       resolveId(id) {
         if (id === "canvas") return "\0no-canvas";
+        if (desktop && id === "./creation-forms.js") return forms;
         if (id === "./create-validator.js") return validator;
         if (id === "./portrait-library.js") return join(import.meta.dirname, "mcp/portraits.ts");
       },
@@ -81,11 +83,12 @@ async function packLibrary() {
 await schemaValidator();
 if (!mcpOnly) {
   await vite({
-    configFile: join(root, "editor/vite.config.ts"),
+    configFile: join(root, "editor/vite.config.ts"), mode: "desktop",
     plugins: [{name: "license-notices", generateBundle(_, bundle) { collect(Object.values(bundle)); }}],
     resolve: {alias: {"./create-validator.js": validator, "./vega-view": join(import.meta.dirname, "view.ts")}},
     build: {outDir: editor, reportCompressedSize: false}, logLevel: "warn",
   });
+  await rename(join(editor, "chatgpt-forms.mjs"), forms);
 }
 await mkdir(mcp, {recursive: true});
 await Promise.all([
@@ -97,6 +100,8 @@ await Promise.all([
   copyFile(require.resolve("@resvg/resvg-wasm/index_bg.wasm"), join(mcp, "resvg.wasm")),
   copyFile(join(root, "node_modules/pretendard/dist/public/static/Pretendard-Regular.otf"), join(mcp, "Pretendard-Regular.otf")),
   copyFile(join(root, "node_modules/pretendard/dist/LICENSE.txt"), join(mcp, "Pretendard-LICENSE.txt")),
+  ...["FigureStudioSymbols.ttf", "FigureStudioSymbols-OFL.txt"].map(file =>
+    copyFile(join(import.meta.dirname, "fonts", file), join(mcp, file))),
   copyFile(join(root, "vendor/kicedraw/NOTICE.txt"), join(mcp, "KICEDraw-NOTICE.txt")),
   copyFile(join(root, "THIRD_PARTY_NOTICES.md"), join(mcp, "THIRD_PARTY_NOTICES.md")),
   copyFile(join(import.meta.dirname, "MCP.md"), join(mcp, "README.md")),

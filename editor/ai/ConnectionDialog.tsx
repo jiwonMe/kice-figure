@@ -46,7 +46,10 @@ export function ConnectionDialog({
   close: () => void
   saved: () => void
 }) {
-  const [form, set] = useState(value)
+  const desktop = !!window.figureStudio
+  const [form, set] = useState<Connection>(() =>
+    desktop && !value.configured && !value.access ? { ...value, channel: 'chatgpt' } : value,
+  )
   const [key, enter] = useState<string>()
   const [reveal, see] = useState(false)
   const [remember, persist] = useState(value.access?.remember ?? true)
@@ -62,6 +65,7 @@ export function ConnectionDialog({
   const writing = busy === 'logout' || busy === 'save' || busy === 'remove'
   const active = info?.active
   const chat = form.channel === 'chatgpt'
+  const setup = !chat || (!active?.welcome && (!desktop || !!active))
   const keep = key === undefined && matches(value.access, form.base)
   const setForm = (change: Partial<Connection>) => set((prev) => ({ ...prev, ...change }))
   function stop() {
@@ -100,10 +104,8 @@ export function ConnectionDialog({
     if (signal.aborted) return
     show(next)
     setOffline(false)
-    if (!next.active) {
-      list([])
-      return
-    }
+    list([])
+    if (!next.active) return
     const { id } = next.active
     const models = await planModels(id, signal)
     if (signal.aborted) return
@@ -167,7 +169,11 @@ export function ConnectionDialog({
     })
   }
   const spinner = <LoaderCircle className="ai-spin" />
-  const commandBox = (
+  const commandBox = desktop ? (
+    <button className="ai-secondary" onClick={() => void checkPlan()} disabled={!!busy}>
+      {busy === 'status' ? spinner : <RefreshCw />}다시 연결
+    </button>
+  ) : (
     <div className="ai-local-info">
       <p>ChatGPT 플랜을 쓰려면 이 기기에서 연결 프로그램을 실행하세요. 로그인 정보는 이 기기에만 저장됩니다.</p>
       <a href={'/' + helper} download={helper}>
@@ -201,7 +207,7 @@ export function ConnectionDialog({
   )
   const planPane = (
     <>
-      {info && (!info.structured || !info.imageNotes) && (
+      {!desktop && info && (!info.structured || !info.imageNotes) && (
         <div className="ai-local-info">
           <p>
             {info.structured
@@ -228,6 +234,7 @@ export function ConnectionDialog({
           <UsageLink />
           <button
             className="ai-action"
+            disabled={!!busy}
             onClick={() =>
               void run('welcome', async (signal) => {
                 await localAction('welcome', { account: active.id }, signal)
@@ -271,10 +278,16 @@ export function ConnectionDialog({
             </div>
           ) : (
             <p className="ai-note">
-              API 키 없이 사용 가능한 ChatGPT 플랜으로 연결합니다. 계정과 워크스페이스의 사용 한도가 적용됩니다.
+              {desktop ? '기본 브라우저에서 로그인하면 이 앱에 연결됩니다.' : 'API 키 없이 사용 가능한 ChatGPT 플랜으로 연결합니다.'}{' '}
+              계정과 워크스페이스의 사용 한도가 적용됩니다.
             </p>
           )}
-          {active && (
+          {active && !choices.length && !busy && (
+            <button className="ai-secondary" onClick={() => void checkPlan()}>
+              <RefreshCw />모델 목록 다시 불러오기
+            </button>
+          )}
+          {active && choices.length > 0 && (
             <label>
               모델
               <SearchSelect
@@ -316,7 +329,7 @@ export function ConnectionDialog({
                   {busy === 'status' ? spinner : <img alt="" src={logo} />}Continue with ChatGPT
                 </button>
               )}
-              {!offline && (
+              {!desktop && !offline && (
                 <details>
                   <summary>
                     <ChevronDown />
@@ -345,7 +358,7 @@ export function ConnectionDialog({
           AI 연결 설정
         </DialogTitle>
         <DialogDescription className="sr-only">
-          이 브라우저에 사용할 계정이나 호환 서버, 이미지 모델을 지정합니다.
+          {desktop ? '이 앱' : '이 브라우저'}에서 사용할 계정이나 호환 서버, 이미지 모델을 지정합니다.
         </DialogDescription>
         <div className="ai-config-scroll">
           <div className="ai-segment" role="group" aria-label="연결 방식">
@@ -437,7 +450,7 @@ export function ConnectionDialog({
               )}
               {!keep && (
                 <label className="ai-check">
-                  <CheckBox checked={remember} onCheckedChange={persist} />이 브라우저에 키 저장
+                  <CheckBox checked={remember} onCheckedChange={persist} />{desktop ? '이 앱' : '이 브라우저'}에 키 저장
                 </label>
               )}
               <div className="ai-config-row">
@@ -475,8 +488,8 @@ export function ConnectionDialog({
                 </span>
               </label>
               <p className="ai-note">
-                키는 지정한 주소로만 전송됩니다. 저장한 키는 브라우저에서 암호화하지만 이 사이트는 사용할 때
-                복호화할 수 있습니다. 공용 기기에서는 저장하지 마세요. 브라우저 요청(CORS)을 허용하는 서버가
+                키는 지정한 주소로만 전송됩니다. {desktop ? '앱은' : '이 사이트는'} 키를 암호화해 저장하고 사용할 때
+                복호화합니다. 공용 기기에서는 저장하지 마세요. 브라우저 요청(CORS)을 허용하는 서버가
                 필요합니다.
               </p>
             </>
@@ -491,7 +504,7 @@ export function ConnectionDialog({
               {notice}
             </p>
           )}
-          {!active?.welcome && (
+          {setup && (
             <label>
               응답 형식
               <SearchSelect
@@ -510,12 +523,12 @@ export function ConnectionDialog({
                   : form.output === 'structured'
                     ? '라벨 변경과 이미지 검색에 JSON 스키마를 사용하고, 나머지 요청은 JSON 객체로 받습니다.'
                     : form.output === 'json'
-                      ? 'JSON 모드를 지원하는 서버에서 선택하세요. 도판의 필드와 값은 브라우저에서 따로 검사합니다.'
+                      ? 'JSON 모드를 지원하는 서버에서 선택하세요. 도판의 필드와 값은 기기에서 따로 검사합니다.'
                       : '응답 형식 옵션을 지원하지 않는 모델에 적합합니다.'}
               </span>
             </label>
           )}
-          {!active?.welcome && (
+          {setup && (
             <div className="ai-config-row ai-defaults">
               <label>
                 자동 이미지 검토
@@ -547,7 +560,7 @@ export function ConnectionDialog({
               </label>
             </div>
           )}
-          {form.examples > 0 && (
+          {setup && form.examples > 0 && (
             <label>
               이미지에서 기출 검색어 추출
               <SearchSelect
@@ -561,7 +574,7 @@ export function ConnectionDialog({
               </SearchSelect>
             </label>
           )}
-          {form.examples > 0 && form.lookup !== 'off' && (
+          {setup && form.examples > 0 && form.lookup !== 'off' && (
             <p className="ai-note">
               자동 참고가 켜져 있으면 {form.lookup === 'attach' ? '이미지를 첨부할 때' : '생성 요청을 보낼 때'} 새
               사진을 연결한 모델에 보내 검색어를 한 번 추출합니다. 추가 사용량이 발생합니다.
@@ -573,7 +586,7 @@ export function ConnectionDialog({
               요청하면 입력 문장, 첨부 이미지, 현재 도판의 표시 이미지와 편집 데이터, 선택한 참고 자료가{' '}
               {chat ? 'OpenAI' : '지정한 서버'}로 전송됩니다. 도판과 설정은 별도로 보관하며, 각 이미지 검토는 별도
               요청입니다. 형식 오류가 발생하면 자동으로 재요청하지 않습니다.{' '}
-              {chat && <>브라우저 설정을 지워도 기기의 계정은 유지됩니다. </>}
+              {chat && <>{desktop ? '앱 설정' : '브라우저 설정'}을 지워도 기기의 계정은 유지됩니다. </>}
               {chat && (
                 <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noreferrer">
                   OpenAI 개인정보 처리방침
@@ -595,20 +608,22 @@ export function ConnectionDialog({
                 })
               }}
             >
-              {confirm ? '한 번 더 눌러 초기화' : '브라우저 설정 초기화'}
+              {confirm ? '한 번 더 눌러 초기화' : desktop ? '앱 연결 설정 초기화' : '브라우저 설정 초기화'}
             </button>
           )}
           <span className="spacer" />
           <button className="ai-secondary" disabled={writing} onClick={close}>
-            취소
+            {desktop && !setup ? '닫기' : '취소'}
           </button>
-          <button
-            className="ai-action"
-            onClick={apply}
-            disabled={!!busy || (chat && (!active || !!active.welcome || !form.planModel || !choices.length))}
-          >
-            {busy === 'save' ? spinner : <Check />}연결 설정 저장
-          </button>
+          {(!desktop || setup) && (
+            <button
+              className="ai-action"
+              onClick={apply}
+              disabled={!!busy || (chat && (!active || !!active.welcome || !form.planModel || !choices.length))}
+            >
+              {busy === 'save' ? spinner : <Check />}연결 설정 저장
+            </button>
+          )}
         </div>
       </DialogContent>
     </Dialog>

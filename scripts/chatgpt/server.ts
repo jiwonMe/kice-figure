@@ -5,7 +5,6 @@ import {localStudio, hostedStudio, requestBody, validModel, validModelRequest} f
 import {checkResponse, parseModels, ProviderError, readCompletion} from "../../src/assistant/wire.js";
 import type {accountManager} from "./account.js";
 
-const address = new URL(localStudio);
 const allowed = new Set([hostedStudio, "figure-studio://app", "http://localhost:5173", "http://127.0.0.1:5173"]);
 const service = "https://api.openai.com/v1";
 const fail = (status = 400) => new ProviderError("request", "올바른 Figure Studio 요청이 아닙니다.", status);
@@ -35,10 +34,17 @@ function page(res: ServerResponse, ok: boolean) {
  <main><i>✦</i><h1>${ok ? "ChatGPT 연결 완료" : "연결이 완료되지 않았습니다"}</h1><p>${ok ? "창을 닫고 Figure Studio로 돌아가세요." : "창을 닫고 Figure Studio에서 계정과 플랜 사용 권한을 확인한 후 다시 시도하세요."}</p></main>
  <script nonce="${nonce}">history.replaceState(null,'','/');${ok ? "setTimeout(()=>window.close(),900)" : ""}</script></html>`);
 }
-export function companion(auth: Awaited<ReturnType<typeof accountManager>>, net: typeof fetch = fetch) {
+export function companion(
+  auth: Awaited<ReturnType<typeof accountManager>>,
+  net: typeof fetch = fetch,
+  desktop?: {origin: string; key: string},
+) {
   return createServer(async (req, res) => {
     const origin = req.headers.origin ?? "";
-    const consent = allowed.has(origin);
+    const consent = desktop ? origin === desktop.origin : allowed.has(origin);
+    // This port belongs to our listener. Never derive OAuth URLs from Host or the request body.
+    const port = desktop ? req.socket.localPort : undefined;
+    const address = new URL(port ? "http://127.0.0.1:" + port : localStudio);
     const abort = new AbortController();
     res.on("close", () => abort.abort());
     res.setHeader("Cache-Control", "no-store");
@@ -50,8 +56,8 @@ export function companion(auth: Awaited<ReturnType<typeof accountManager>>, net:
     const send = (body: unknown) => res.end(JSON.stringify(body) + "\n");
     try {
       if (req.headers.host !== address.host || !req.url?.startsWith("/") || req.url.startsWith("//")) throw fail(403);
-      const u = new URL(req.url, localStudio);
-      if (u.origin !== localStudio) throw fail(403);
+      const u = new URL(req.url, address);
+      if (u.origin !== address.origin) throw fail(403);
       if (req.method === "GET" && u.pathname.startsWith("/start/")) {
         const url = auth.launch(u.pathname.slice(7));
         res.writeHead(302, {Location: url}).end();
@@ -77,7 +83,7 @@ export function companion(auth: Awaited<ReturnType<typeof accountManager>>, net:
       }
       if (
         req.method !== "POST" ||
-        req.headers["x-figure-studio"] !== "1" ||
+        req.headers["x-figure-studio"] !== (desktop?.key ?? "1") ||
         req.headers["content-type"]?.split(";")[0]?.trim() !== "application/json"
       )
         throw fail(403);
@@ -93,7 +99,7 @@ export function companion(auth: Awaited<ReturnType<typeof accountManager>>, net:
           send({...auth.status(origin, attempt), imageQuery: true, structured: true, imageNotes: true});
           return;
         case "/login":
-          send(auth.start(origin, account));
+          send(auth.start(origin, account, port));
           return;
         case "/cancel":
           auth.cancel(origin, attempt);

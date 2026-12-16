@@ -20,7 +20,9 @@ type AccountStatus = {
 }
 type Progress = (characters: number) => void
 const offline = () =>
-  new ProviderError('unavailable', '이 기기의 ChatGPT 연결 프로그램을 실행하고 로컬 네트워크 접근을 허용하세요.')
+  new ProviderError('unavailable', window.figureStudio
+    ? '내장 ChatGPT 연결을 시작하지 못했습니다. 기기의 로그인 정보 저장소를 확인한 후 다시 시도하세요.'
+    : '이 기기의 ChatGPT 연결 프로그램을 실행하고 로컬 네트워크 접근을 허용하세요.')
 const timeout = () => new ProviderError('interrupted', '응답을 기다리다 시간이 초과됐습니다. 다시 시도하세요.')
 function localError(data: { error?: { kind: ProviderError['kind']; message: string } }) {
   if (data.error) throw new ProviderError(data.error.kind, data.error.message)
@@ -28,9 +30,10 @@ function localError(data: { error?: { kind: ProviderError['kind']; message: stri
 async function post(path: string, body: object, signal: AbortSignal) {
   let res: Response
   try {
-    res = await fetch(localStudio + '/' + path, {
+    const endpoint = window.figureStudio ? await window.figureStudio.chatGPT() : { base: localStudio, key: '1' }
+    res = await fetch(endpoint.base + '/' + path, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Figure-Studio': '1' },
+      headers: { 'Content-Type': 'application/json', 'X-Figure-Studio': endpoint.key },
       body: JSON.stringify(body),
       redirect: 'error',
       referrerPolicy: 'no-referrer',
@@ -53,7 +56,7 @@ export async function localAction<T = void>(
   body: object = {},
   signal?: AbortSignal,
 ): Promise<T> {
-  const limit = AbortSignal.timeout(path === 'status' ? 3500 : 35000)
+  const limit = AbortSignal.timeout(path === 'status' && !window.figureStudio ? 3500 : 35000)
   const res = await post(path, body, signal ? AbortSignal.any([limit, signal]) : limit)
   return res.json()
 }

@@ -2,6 +2,8 @@ import { useEffect, useEffectEvent, useState } from 'react'
 import { Check, Copy, FileJson, FolderOpen, LoaderCircle, Plug, RefreshCw, Send } from 'lucide-react'
 import type { ConnectionInfo, DesktopEvent, OpenFile } from '../../desktop/api'
 import type { DocumentWorkspace } from '../workspace/useDocuments'
+import { ConnectionDialog } from '../ai/ConnectionDialog'
+import { useConnection } from '../ai/connection'
 import { Button } from '../components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
 import './desktop.css'
@@ -11,8 +13,19 @@ export function importFiles(desk: DocumentWorkspace, files: OpenFile[]) {
 }
 
 export function Desktop({ desk }: { desk: DocumentWorkspace }) {
-  const [visible, show] = useState(false)
+  const [visible, show] = useState<'mcp' | 'chatgpt'>()
+  const ai = useConnection()
   const receive = useEffectEvent((event: DesktopEvent) => {
+    if ('presentation' in event) {
+      if (visible === 'mcp') show(undefined)
+      const { name, text } = event.file
+      // Open an independent editable tab, with no token to overwrite the shared file.
+      void desk.open(name.replace(/\.figure\.json$/, ''), Promise.resolve().then(() => JSON.parse(text))).then(
+        () => requestAnimationFrame(() => window.figureStudio!.displayed(event.presentation, true)),
+        () => window.figureStudio!.displayed(event.presentation, false),
+      )
+      return
+    }
     if ('files' in event) {
       void importFiles(desk, event.files)
       return
@@ -28,19 +41,26 @@ export function Desktop({ desk }: { desk: DocumentWorkspace }) {
       case 'svg': control?.exportSVG(); break
       case 'close': void desk.close([current.id]); break
       case 'library': control?.library(); break
-      case 'mcp': show(true); break
+      case 'chatgpt':
+      case 'mcp': show(event.command); break
     }
   })
   useEffect(() => {
     const unsubscribe = window.figureStudio!.subscribe(event => receive(event))
-    const open = () => show(true)
+    const open = () => show('mcp')
+    const connect = () => show('chatgpt')
     window.addEventListener('studio:mcp', open)
+    window.addEventListener('studio:chatgpt', connect)
     return () => {
       unsubscribe()
       window.removeEventListener('studio:mcp', open)
+      window.removeEventListener('studio:chatgpt', connect)
     }
   }, [])
-  return visible ? <McpDialog desk={desk} close={() => show(false)} /> : null
+  const close = () => show(undefined)
+  if (visible === 'chatgpt' && !ai.loading)
+    return <ConnectionDialog value={{ ...ai, channel: 'chatgpt' }} close={close} saved={close} />
+  return visible === 'mcp' ? <McpDialog desk={desk} close={close} /> : null
 }
 
 function McpDialog({ desk, close }: { desk: DocumentWorkspace; close: () => void }) {
@@ -104,7 +124,7 @@ function McpDialog({ desk, close }: { desk: DocumentWorkspace; close: () => void
               <RefreshCw className={busy === 'load' ? 'animate-spin' : ''} />
             </Button>
           </div>
-          <p>연결한 AI는 이 폴더의 Figure JSON만 읽을 수 있습니다. 현재 도판을 보내면 숨긴 레이어까지 포함한 사본이 생깁니다.</p>
+          <p>AI가 만든 도판은 새 편집 탭에서 열립니다. AI는 이 폴더의 Figure JSON만 읽을 수 있습니다. 현재 도판을 보내면 숨긴 레이어도 공유됩니다.</p>
           <div className="mcp-files scroll">
             {info && !info.files.length && <span>아직 공유한 도판이 없습니다.</span>}
             {info?.files.map(({ name, modified }) =>

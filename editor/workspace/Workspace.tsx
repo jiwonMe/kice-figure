@@ -205,9 +205,14 @@ export function FileBar({
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             {window.figureStudio && (
-              <DropdownMenuItem onSelect={() => { window.dispatchEvent(new Event('studio:mcp')) }}>
-                <Plug />로컬 MCP 서버
-              </DropdownMenuItem>
+              <>
+                <DropdownMenuItem onSelect={() => { window.dispatchEvent(new Event('studio:chatgpt')) }}>
+                  <Sparkles />ChatGPT 연결
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => { window.dispatchEvent(new Event('studio:mcp')) }}>
+                  <Plug />로컬 MCP 서버
+                </DropdownMenuItem>
+              </>
             )}
             {productionAnalytics && (
               <DropdownMenuItem onSelect={() => settings(true)}>

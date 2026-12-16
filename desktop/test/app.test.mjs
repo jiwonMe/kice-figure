@@ -60,12 +60,31 @@ test("native file commands, isolated renderer and desktop ↔ MCP round trip", {
     assert.equal(prefs.contextIsolation, true);
     assert.equal(prefs.nodeIntegration, false);
     assert.equal(prefs.webSecurity, true);
+    const chrome = await app.evaluate(({BrowserWindow}) => {
+      const window = BrowserWindow.getAllWindows()[0];
+      return process.platform === "darwin" ? window.getWindowButtonPosition() : window.isMenuBarVisible();
+    });
+    if (process.platform === "darwin") assert.deepEqual(chrome, {x: 14, y: 13});
+    else assert.equal(chrome, false);
+    const bar = await page.locator(".document-tabs").evaluate(row => {
+      const area = selector => getComputedStyle(row.querySelector(selector)).getPropertyValue("app-region");
+      const first = row.querySelector(".tab-list").getBoundingClientRect();
+      const last = row.querySelector(".workspace-save").getBoundingClientRect();
+      return {height: row.offsetHeight, draggable: getComputedStyle(row).getPropertyValue("app-region"),
+        tab: area(".tab-strip"), search: area(".workspace-search"), add: area(".new-tab"),
+        left: first.left, right: innerWidth - last.right};
+    });
+    assert.equal(bar.height, 40);
+    assert.equal(bar.draggable, "drag");
+    for (const value of [bar.tab, bar.search, bar.add]) assert.equal(value, "no-drag");
+    if (process.platform === "darwin") assert(bar.left >= 80);
+    else assert(bar.right > 100);
     await page.getByRole("button", {name: "Figure Studio 메뉴"}).click();
     await page.getByRole("menuitem", {name: "로컬 MCP 서버"}).click();
     const config = page.getByRole("textbox", {name: "MCP 설정"});
     const test = page.getByRole("button", {name: "연결 테스트"});
     await test.click();
-    await page.getByText(/연결 성공 · 도구 8개/).waitFor();
+    await page.getByText(/연결 성공 · 도구 12개/).waitFor();
     const params = JSON.parse(await config.inputValue()).mcpServers["figure-studio"];
     const folder = params.args.at(-1);
     assert.equal(folder, await realpath(join(profile, "MCP")));
@@ -80,14 +99,31 @@ test("native file commands, isolated renderer and desktop ↔ MCP round trip", {
     assert.equal(await page.evaluate(() => window.testCopy), await config.inputValue());
     await page.getByRole("button", {name: "현재 도판 보내기"}).click();
     await page.getByText(/사본을 공유 폴더/).waitFor();
-    const {json, close} = await connect(params);
+    const {json, close, invalid} = await connect(params);
     try {
       const {files} = await json("list_figures");
       assert.equal(files.length, 1);
       const figure = await json("get_figure", {file: files[0].name});
       assert.equal(figure.page.width, 396);
-      await json("save_figure", {figure, name: "MCP 사본"});
+      await invalid("show_figure", {file: "../원본.figure.json"});
+      const saved = await json("save_figure", {figure, name: "MCP 사본"});
+      assert.equal(saved.opened, true);
+      await tab("MCP 사본");
+      await page.locator(".mcp-dialog").waitFor({state: "detached"});
+      await menu("탭 닫기");
+      await tab("원본");
+      const background = await json("create_figure", {name: "순환과 표", open: false, elements: [
+        {preset: "flowCycle", at: {x: 150, y: 175}},
+        {preset: "table", at: {x: 482, y: 175}, set: {rows: [{cells: ["㉠", "ⓐ"]}]}},
+      ]});
+      assert.equal(background.opened, false);
+      await tab("원본");
+      assert.equal((await json("show_figure", {file: background.file})).opened, true);
+      await tab("순환과 표");
+      await menu("탭 닫기");
+      await tab("원본");
     } finally { await close(); }
+    await menu("로컬 MCP 서버…");
     await page.getByRole("button", {name: "공유 폴더 새로고침"}).click();
     await page.getByRole("button", {name: /MCP 사본.figure.json/}).click();
     await tab("MCP 사본");
@@ -107,9 +143,36 @@ test("native file commands, isolated renderer and desktop ↔ MCP round trip", {
     assert.equal(JSON.parse(await readFile(copy, "utf8")).marks[0].type, "mathDiagram");
     await page.goto("figure-studio://app/");
     await page.locator(".open-editor").waitFor();
+    await app.evaluate(({shell}) => { shell.openExternal = async url => { globalThis.lastLink = url; }; });
+    const download = page.locator(".download-files a").first();
+    await download.click();
+    const url = await app.evaluate(() => globalThis.lastLink);
+    assert.equal(url, await download.getAttribute("href"));
+    assert.match(url, /^https:\/\/github\.com\/jiwonMe\/figure-studio-releases\/releases\/download\//);
+    assert.equal(page.url(), "figure-studio://app/");
     await menu("로컬 MCP 서버…");
     await test.waitFor();
     assert.equal(page.url(), "figure-studio://app/editor");
+    await page.keyboard.press("Escape");
+    await test.waitFor({state: "detached"});
+    const add = page.getByRole("button", {name: "새 탭", exact: true});
+    for (let i = 0; i < 6; i++) await add.click();
+    await page.waitForFunction(() => document.querySelectorAll(".file-tab").length >= 7);
+    await app.evaluate(({BrowserWindow}) => BrowserWindow.getAllWindows()[0].setSize(900, 640));
+    await page.waitForFunction(() => {
+      const active = document.querySelector(".file-tab.active").getBoundingClientRect();
+      const strip = document.querySelector(".tab-strip").getBoundingClientRect();
+      return innerWidth <= 900 && active.left >= strip.left - 1 && active.right <= strip.right + 1;
+    });
+    assert(await page.locator(".empty-tab-space").evaluate(el => el.clientWidth >= 60));
+    assert(await page.locator(".tab-strip").evaluate(el => el.scrollWidth > el.clientWidth));
+    await page.locator(".file-tab.active .tab-trigger").dblclick();
+    await page.getByRole("textbox", {name: "탭 이름"}).fill("탭 편집");
+    await page.keyboard.press("Enter");
+    await tab("탭 편집");
+    await page.getByRole("button", {name: "빠른 검색", exact: true}).first().click();
+    await page.locator(".command-palette").waitFor();
+    await page.keyboard.press("Escape");
     assert.deepEqual(errors, []);
   } finally { await app.close(); }
 });
