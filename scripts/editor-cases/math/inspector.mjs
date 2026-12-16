@@ -380,6 +380,99 @@ export default {
     await shot("math-panel-vars");
     await checkPanel(panel);
   },
+  async mathPanelFocus({page, wait}) {
+    const {dialog, panel, row, title, button} = await studio(page);
+    await row("A").click();
+    const input = panel.getByRole("textbox", {name: "라벨", exact: true});
+    await input.fill("Z");
+    // Clicking a second item often happens before the first label has finished rendering.
+    await row("B").evaluate((el) => {
+      document.activeElement.blur();
+      el.click();
+    });
+    await wait(350);
+    assert.equal(await title.textContent(), "B");
+    await row("A").click();
+    assert.equal(await input.inputValue(), "Z");
+    await button("함수", dialog).click();
+    await button("모든 섹션 접기").click();
+    await button("함수", dialog).click();
+    await wait();
+    const formula = panel.getByLabel("함수식", {exact: true});
+    assert(await formula.isVisible());
+    assert(await focus(formula));
+    await formula.fill("2*x+1");
+    await button("요소").click();
+    await row("B").click({button: "right"});
+    await dialog.locator(".ms-confirm").waitFor();
+    assert.equal(await dialog.locator(".ms-context").count(), 0);
+    await button("함수 변경 버리기", dialog).click();
+    await dialog.locator(".ms-context").waitFor();
+    assert.equal(await title.textContent(), "B");
+  },
+  async mathPanelFormula({page, wait, shot}) {
+    const {dialog, panel, row, button} = await studio(page, "math=mathLimits");
+    const formula = panel.getByLabel("함수식", {exact: true});
+    const start = panel.getByLabel("정의역 시작", {exact: true});
+    const end = panel.getByLabel("정의역 끝", {exact: true});
+    const preview = dialog.locator(".ms-trial[data-preview=true]");
+    const path = dialog.locator("[data-mid=f][data-part=body]").first();
+    await row("f").click();
+    assert(await start.isEditable());
+    assert(!(await end.isEditable()));
+    const original = await path.getAttribute("d");
+    await start.fill("2");
+    await panel.getByRole("alert").waitFor();
+    assert(await button("함수 수정").isDisabled());
+    await start.fill("-7/2");
+    await formula.fill("y = x/3 + 2");
+    await button("끝점 닫힌 점").click();
+    await preview.waitFor();
+    await wait();
+    await shot("math-panel-formula");
+    await checkPanel(panel);
+    const next = await path.getAttribute("d");
+    assert.notEqual(next, original);
+    await button("디자인").click();
+    await row("g").click();
+    const confirm = dialog.locator(".ms-confirm");
+    await confirm.waitFor();
+    await button("취소", confirm).click();
+    await button("함수 수정").click();
+    await preview.waitFor({state: "hidden"});
+    await wait();
+    await button("원문").click();
+    const code = panel.getByLabel("KICEDraw 원문");
+    assert.match(await code.inputValue(), /f: Function\("x\/3 \+ 2", xMin=-3\.5, xMax=\$\{split\}, endMark="closed"\)/);
+    await button("디자인").click();
+    await button("작도 실행 취소", dialog).click();
+    await wait(280);
+    assert.equal(await path.getAttribute("d"), original);
+    await row("g").click();
+    assert(!(await start.isEditable()));
+    assert(await end.isEditable());
+    await end.fill("π");
+    await preview.waitFor();
+    await end.press("Escape");
+    await preview.waitFor({state: "hidden"});
+    assert.equal(await end.inputValue(), "3.6");
+  },
+  async mathFunctionDirect({page, wait, get, shot}) {
+    const {dialog, panel, button} = await studio(page);
+    await button("함수", dialog).click();
+    const input = panel.getByLabel("함수식", {exact: true});
+    await input.fill("sin(x)");
+    await panel.getByLabel("정의역 시작", {exact: true}).fill("-π/2");
+    await panel.getByLabel("정의역 끝", {exact: true}).fill("π");
+    await button("시작점 열린 점").click();
+    await dialog.locator(".ms-trial[data-preview=true]").waitFor();
+    await wait();
+    await shot("math-function-direct");
+    await button("적용", dialog).click();
+    await dialog.waitFor({state: "hidden"});
+    const dsl = (await get()).dsl;
+    assert.match(dsl, /Function\("sin\(x\)", xMin=-1\.570796, xMax=3\.141593, startMark="open"/);
+  },
   async mathPanelSource({page, wait, shot}) {
     const {dialog, panel, button, row, point} = await studio(page);
     await row("H").dblclick();

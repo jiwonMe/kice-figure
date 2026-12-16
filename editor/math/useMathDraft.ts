@@ -77,7 +77,15 @@ export function useMathDraft(initial: Sheet, focus?: string) {
       // the baseline, even when both documents use the same variable names.
       const baseline = options.load ? ready.dsl :
         'baseline' in proposed && typeof proposed.baseline === 'string' ? proposed.baseline : snapshot.baseline
-      set({ dsl: ready.dsl, ids, baseline })
+      // A blur can start an edit while the user is already selecting the next
+      // object. Keep that newer selection for edits that don't change it.
+      const keepSelection = !options.restore && !options.load && !proposed.rename &&
+        proposed.ids.length === selected.length && proposed.ids.every((key, i) => key === selected[i])
+      set((current) => ({
+        dsl: ready.dsl,
+        ids: keepSelection && current.ids !== selected ? current.ids.filter((key) => available.has(key)) : ids,
+        baseline,
+      }))
       draw(ready)
       if (proposed.rename) rename(proposed.rename)
       return ready

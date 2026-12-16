@@ -49,7 +49,7 @@ function SelectionTitle({ draft: d, state: s }: Props) {
             aria-label="선택한 요소 삭제"
             className="ms-delete"
             data-ui-hint="선택한 요소 삭제 · Delete"
-            onClick={s.remove}
+            onClick={() => s.discard(s.remove)}
           >
             <Trash2 />
           </button>
@@ -91,6 +91,19 @@ export function StudioPanel({ draft: d, state: s, children }: Props & { children
     page.top = 0
     scroll.current?.scrollTo({ top: 0 })
   }, [focus, page])
+  useLayoutEffect(() => {
+    if (!s.graph || !design) return
+    // Invoking the function tool should also reopen a previously folded form.
+    const form = scroll.current?.querySelector<HTMLElement>('.ms-function')
+    form
+      ?.closest('[data-property-section]')
+      ?.querySelector<HTMLButtonElement>('[data-section-trigger][aria-expanded="false"]')
+      ?.click()
+    const handle = requestAnimationFrame(() =>
+      form?.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true }),
+    )
+    return () => cancelAnimationFrame(handle)
+  }, [s.graph, s.epoch, design])
   return (
     <>
       <StudioDivider panel={s.panel} />
@@ -120,7 +133,7 @@ export function StudioPanel({ draft: d, state: s, children }: Props & { children
             <div className="scroll ms-scroll" ref={scroll}>
               {s.graph && (
                 <Section name="새 함수와 정의역" keepMounted>
-                  <FunctionForm draft={d} close={s.reset} />
+                  <FunctionForm model={s.formula} busy={d.busy} />
                 </Section>
               )}
               {children}

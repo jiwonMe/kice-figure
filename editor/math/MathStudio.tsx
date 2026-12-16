@@ -59,7 +59,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
     v = usePaperView()
   const { control, preview } = useNumberEdits(d)
   const { source, mark, busy, selected: ids } = d
-  const o = preview ?? d.result
+  const o = preview ?? s.formula.preview ?? d.result
   const stage = v.ref
   const { choices } = useMathActions()
   const fresh = useDriveChoices()
@@ -88,7 +88,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
     if (saving || busy) return
     wait(true)
     try {
-      const ready = s.changed ? await s.editCode() : d.result
+      const ready = s.formula.dirty ? await s.formula.commit() : s.sourceChanged ? await s.editCode() : d.result
       if (!ready || !ready.scene.items.length) {
         if (ai && !s.changed && !session.path && !d.dirty) {
           close()
@@ -226,7 +226,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
           <span className="ms-space" />
           <button
             className="ms-ai"
-            disabled={busy || saving}
+            disabled={busy || saving || (s.formula.dirty && !s.formula.submit)}
             onClick={() => void commit(true)}
             data-ui-hint="변경을 적용하고 도판 AI로 이동"
           >
@@ -238,7 +238,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
           </button>
           <button
             className="km-primary"
-            disabled={busy || saving || (!painted && !s.changed)}
+            disabled={busy || saving || (s.formula.dirty && !s.formula.submit) || (!painted && !s.changed)}
             onClick={() => void commit()}
           >
             {saving ? <LoaderCircle className="animate-spin" /> : <Check />}
@@ -291,7 +291,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                   e.stopPropagation()
                   e.currentTarget.setPointerCapture(e.pointerId)
                   v.drag.current = { x: e.clientX - v.offset.x, y: e.clientY - v.offset.y }
-                } else if (e.target === e.currentTarget) s.select([])
+                } else if (!s.changed && e.target === e.currentTarget) s.select([])
               }}
               onPointerMove={(e) => {
                 const a = v.drag.current
@@ -362,7 +362,12 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                   작도를 준비하고 있습니다…
                 </span>
               )}
-              {s.changed && (
+              {s.formula.dirty && (
+                <div className="ms-trial" data-preview={!!s.formula.preview} role="status">
+                  {s.formula.preview ? '함수 미리보기' : s.formula.waiting ? '함수 계산 중' : '마지막 적용본'}
+                </div>
+              )}
+              {s.sourceChanged && (
                 <div className="km-note">마지막 적용본 · 원문을 적용하면 새 작도를 확인할 수 있습니다.</div>
               )}
               {d.error && s.panel !== 'source' && (
@@ -451,6 +456,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
           <StudioPanel draft={d} state={s}>
             {ids.length > 0 && (
               <SelectionPanel
+                formula={s.formula}
                 key={ids[0]}
                 draft={d}
                 choose={s.selectPanel}

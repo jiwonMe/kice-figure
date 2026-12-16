@@ -8,19 +8,20 @@ import {
   DraftingCompass,
   ChevronRight,
 } from 'lucide-react'
-import { Pick } from '../properties/DialFields'
 import { Section } from '../properties/PropertyControls'
 import { PointSlot } from './PointInspector'
 import { BranchField } from './branches/BranchField'
-import { pointKinds, quote, setFields, unquote } from '../../src/math/source'
+import { pointKinds, unquote } from '../../src/math/source'
 import { parentsOf } from '../../src/math/edit'
 import type { MathDraft } from './useMathDraft'
 import { Appearance, Values, isAppearance } from './inspector/Appearance'
 import { StudioNumber, useStudioDials } from './inspector/StudioNumber'
 import { FunctionForm } from './inspector/FunctionForm'
+import type { FunctionDraft } from './inspector/useFunctionDraft'
 import { usePointView } from './PointView'
 
 type Actions = {
+  formula: FunctionDraft
   draft: MathDraft
   source: (line: number) => void
   choose: (ids: string[]) => void
@@ -51,17 +52,13 @@ function Links({ ids, choose }: { ids: string[]; choose: Actions['choose'] }) {
   )
 }
 
-export function SelectionPanel({ draft: d, source, choose, construct }: Actions) {
-  const {
-    selected: ids,
-    source: s,
-    mark: { dsl },
-  } = d
+export function SelectionPanel({ formula, draft: d, source, choose, construct }: Actions) {
+  const { selected: ids, source: s } = d
   const { numbers, switches } = useStudioDials()
   const q = s.byId.get(ids[0])
   if (!q) return null
 
-  const { id, kind, fields: f } = q
+  const { kind } = q
   const rows = ids.flatMap((k) => s.byId.get(k) ?? [])
   const dials = numbers.filter((v) => !v.name.startsWith('변수 '))
   const single = ids.length === 1
@@ -90,24 +87,7 @@ export function SelectionPanel({ draft: d, source, choose, construct }: Actions)
 
       {single && graph && (
         <Section name="함수식과 정의역" icon={FunctionSquare} summary={unquote(q.positional[0])} keepMounted>
-          <FunctionForm key={JSON.stringify([q.positional[0], f.xMin, f.xMax])} q={q} draft={d} close={() => {}} />
-          <div className="ms-pair">
-            {['startMark', 'endMark'].map((k, i) => (
-              <Pick
-                key={k}
-                label={i ? '끝점' : '시작점'}
-                value={unquote(f[k])}
-                options={[
-                  ['', '없음'],
-                  ['open', '○'],
-                  ['closed', '●'],
-                ]}
-                change={(v) =>
-                  void d.edit(() => ({ dsl: setFields(dsl, id, { [k]: v ? quote(v) : undefined }), ids }))
-                }
-              />
-            ))}
-          </div>
+          <FunctionForm model={formula} busy={d.busy} />
         </Section>
       )}
       {single && location && (

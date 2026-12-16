@@ -6,6 +6,7 @@ import { buildWithPoints, hitsFromSelection, pointTools } from '../../src/math/s
 import { length } from '../../src/math/coordinates'
 import { pointKinds } from '../../src/math/source'
 import { shortcuts } from './MathTools'
+import { useFunctionDraft } from './inspector/useFunctionDraft'
 import { lineSpan, revealSource } from './inspector/sourceNavigation'
 import type { MathMenu } from './MathPaper'
 import type { MathDraft } from './useMathDraft'
@@ -38,7 +39,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
   const [question, ask] = useState<{ title: string; body: string; accept: string; ok: () => void }>()
   const textarea = useRef<HTMLTextAreaElement>(null)
   const root = useRef<HTMLDivElement>(null)
-  const changed = code !== undefined && code !== d.mark.dsl
+  const sourceChanged = code !== undefined && code !== d.mark.dsl
   const ids = d.selected
   const rows = d.source.rows.filter((q) => q.kind !== 'Annotation')
   const select = (next: string[]) => {
@@ -54,13 +55,17 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     context(undefined)
     bump((v) => v + 1)
   }
+  const formula = useFunctionDraft(d, graph, panel === 'design', reset)
+  const changed = sourceChanged || formula.dirty
   function discard(fn: () => void) {
     if (!changed) return fn()
     ask({
-      title: '적용하지 않은 원문이 있습니다',
-      body: '편집한 원문을 버리고 마지막으로 그려진 작도로 돌아갑니다.',
-      accept: '원문 변경 버리기',
+      title: formula.dirty ? '적용하지 않은 함수가 있습니다' : '적용하지 않은 원문이 있습니다',
+      body: formula.dirty ? '함수식과 정의역의 변경을 버리고 마지막 작도로 돌아갑니다.'
+        : '편집한 원문을 버리고 마지막으로 그려진 작도로 돌아갑니다.',
+      accept: formula.dirty ? '함수 변경 버리기' : '원문 변경 버리기',
       ok: () => {
+        if (formula.dirty) formula.cancel()
         write(undefined)
         d.cancel()
         fn()
@@ -76,22 +81,26 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
       ok: close,
     })
   }
-  function tab(which: typeof panel) {
-    if (which !== panel)
-      discard(() => {
+  function tab(which: typeof panel, after?: () => void) {
+    const open = () => {
+      if (which !== panel) {
         reset()
         setPanel(which)
-        show(true)
-      })
-    else show(true)
+      }
+      show(true)
+      after?.()
+    }
+    if (which === panel) open()
+    else discard(open)
   }
   function source(index: number) {
-    tab('source')
-    requestAnimationFrame(() => {
-      const el = textarea.current
-      if (!el) return
-      const range = lineSpan(el.value, index)
-      if (range) revealSource(el, range)
+    tab('source', () => {
+      requestAnimationFrame(() => {
+        const el = textarea.current
+        if (!el) return
+        const range = lineSpan(el.value, index)
+        if (range) revealSource(el, range)
+      })
     })
   }
   function activate(t: Tool) {
@@ -105,13 +114,15 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
       root.current?.focus({ preventScroll: true })
     })
   }
-  function selectPanel(next: string[]) {
-    if (panel === 'design') {
+  function selectPanel(next: string[], menu?: MathMenu) {
+    discard(() => {
       reset()
+      setPanel('design')
       d.warn(undefined)
-    } else activate('select')
-    select(next)
-    show(true)
+      select(next)
+      if (menu) context(menu)
+      show(true)
+    })
   }
   function openGraph() {
     discard(() => {
@@ -228,6 +239,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     if (palette) return browse(undefined)
     if (menu) return context(undefined)
     if (d.renaming) return d.rename(undefined)
+    if (formula.dirty) return formula.cancel()
     if (side && matchMedia('(max-width: 900px)').matches) return show(false)
     if (hits.length) return step(hits.slice(0, -1))
     if (tool !== 'select' || hand || graph) return reset()
@@ -367,6 +379,8 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     changed,
     discard,
     editCode,
+    formula,
+    sourceChanged,
     textarea,
     load,
     key,

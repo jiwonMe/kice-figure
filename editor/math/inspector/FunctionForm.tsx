@@ -1,84 +1,160 @@
-import { useState } from 'react'
-import { CornerDownLeft } from 'lucide-react'
-import { quote, setFields, tidy, unquote, type Declaration } from '../../../src/math/source'
-import { makeFunction, setAxes } from '../../../src/math/edit'
-import type { MathDraft } from '../useMathDraft'
+import { useRef } from 'react'
+import { CornerDownLeft, Link2, LoaderCircle, RotateCcw } from 'lucide-react'
+import type { FunctionDraft } from './useFunctionDraft'
+import './function.css'
 
-export function FunctionForm({ draft: d, close, q }: { draft: MathDraft; close: () => void; q?: Declaration }) {
-  const f = d.source.frame
-  const [expr, write] = useState(q ? unquote(q.positional[0]) : '')
-  const range = [
-    q?.fields.xMin ?? (f ? tidy(f.x + f.width * 0.15) : -4),
-    q?.fields.xMax ?? (f ? tidy(f.x + f.width * 0.85) : 4),
-  ]
-  const [lo, left] = useState(String(range[0])),
-    [hi, right] = useState(String(range[1]))
-  const symbolic = q && (!Number.isFinite(+range[0]) || !Number.isFinite(+range[1]))
+const marks = [
+  ['', '없음'],
+  ['open', '열린 점'],
+  ['closed', '닫힌 점'],
+] as const
+const samples = [
+  ['x²', 'x^2'],
+  ['sin x', 'sin(x)'],
+  ['2ˣ', '2^x'],
+  ['log x', 'log(x)'],
+  ['√x', 'sqrt(x)'],
+] as const
+
+export function FunctionForm({ model: m, busy }: { model: FunctionDraft; busy: boolean }) {
+  const input = useRef<HTMLInputElement>(null)
+  const { values, linked, error, dirty, creating } = m
   return (
     <form
       className="ms-function"
+      aria-label={creating ? '새 함수' : '함수 편집'}
+      data-escape-local=""
+      onKeyDown={(e) => {
+        if (e.nativeEvent.isComposing || e.keyCode === 229) return
+        if (e.key === 'Escape') {
+          e.preventDefault()
+          e.stopPropagation()
+          if (dirty || creating) m.cancel()
+          else (e.target as HTMLElement).blur()
+        }
+      }}
       onSubmit={(e) => {
         e.preventDefault()
-        if (!expr.trim()) return
-        void d
-          .edit(
-            () => {
-              const dsl = d.mark.dsl
-              if (symbolic) return { dsl: setFields(dsl, q.id, {}, [quote(expr)]), ids: [q.id] }
-              return makeFunction(
-                q || d.source.meta.has('axes') ? dsl : setAxes(dsl, true),
-                expr,
-                [+lo, +hi],
-                q?.id,
-              )
-            },
-            { origin: true },
-          )
-          .then((r) => {
-            if (r) close()
-          })
+        if (m.submit) void m.commit()
       }}
     >
-      <label className="km-field" data-property-name="함수식" data-property-kind="text">
-        <span>y =</span>
+      <label className="km-field ms-expression" data-property-name="함수식" data-property-kind="text">
+        {!values.expr.includes('=') && <span>y =</span>}
         <input
+          ref={input}
           aria-label="함수식"
-          autoFocus={!q}
+          autoCorrect="off"
+          autoCapitalize="off"
+          autoComplete="off"
+          spellCheck={false}
           aria-required
           placeholder="x^2 - 2"
-          value={expr}
-          onChange={(e) => write(e.target.value)}
+          value={values.expr}
+          disabled={busy}
+          onChange={(e) => m.update({ expr: e.target.value })}
         />
       </label>
-      <div className="ms-quick">
-        {['x^2', 'sin(x)', '2^x', 'log(x)', 'sqrt(x)'].map((s) => (
-          <button type="button" key={s} onClick={() => write(s)}>
-            {s}
+      <div className="ms-formulas" aria-label="기본 함수 선택" role="group">
+        {samples.map(([label, value]) => (
+          <button
+            type="button"
+            key={value}
+            aria-label={value}
+            aria-pressed={values.expr === value}
+            disabled={busy}
+            data-ui-hint={value + ' 식 넣기'}
+            onClick={() => {
+              m.update({ expr: value })
+              input.current?.focus({ preventScroll: true })
+            }}
+          >
+            {label}
           </button>
         ))}
       </div>
-      <div className="ms-pair">
-        <label className="km-field" data-property-name="정의역 시작" data-property-kind="text">
-          <span>시작</span>
-          <input aria-label="정의역 시작" disabled={symbolic} value={lo} onChange={(e) => left(e.target.value)} />
-        </label>
-        <label className="km-field" data-property-name="정의역 끝" data-property-kind="text">
-          <span>끝</span>
-          <input aria-label="정의역 끝" disabled={symbolic} value={hi} onChange={(e) => right(e.target.value)} />
-        </label>
+      <div className="ms-pair" role="group" aria-label="정의역">
+        {(['xMin', 'xMax'] as const).map((key, i) => {
+          const label = i ? '끝' : '시작',
+            name = '정의역 ' + label
+          return (
+            <label
+              className="km-field"
+              key={key}
+              data-property-name={name}
+              data-property-kind="text"
+              data-ui-hint={linked[i] ? '변수에 연결됨 · ' + values[key] : '숫자 또는 계산식 · 예: π/2'}
+            >
+              <span>{label}</span>
+              {linked[i] && <Link2 />}
+              <input
+                aria-label={name}
+                value={values[key]}
+                autoComplete="off"
+                spellCheck={false}
+                disabled={busy}
+                readOnly={linked[i]}
+                onFocus={(e) => e.currentTarget.select()}
+                onChange={(e) => m.update({ [key]: e.target.value })}
+              />
+            </label>
+          )
+        })}
       </div>
-      {symbolic && <p>정의역은 원문의 변수에 연결되어 있습니다.</p>}
-      <div className="km-actions">
-        {!q && (
-          <button type="button" onClick={close}>
-            취소
+      {linked.some(Boolean) && (
+        <p className="ms-bound-note">연결된 끝값은 ‘문제의 변수’나 원문에서 바꿀 수 있습니다.</p>
+      )}
+      <div className="ms-function-ends">
+        {(['startMark', 'endMark'] as const).map((key, i) => {
+          const title = i ? '끝점' : '시작점'
+          return (
+            <div
+              key={key}
+              className="ms-end"
+              role="group"
+              aria-label={title}
+              data-property-name={title}
+              data-property-kind="choice"
+              data-property-value={marks.find(([value]) => value === values[key])?.[1]}
+            >
+              <span>{title}</span>
+              <div>
+                {marks.map(([value, label]) => (
+                  <button
+                    type="button"
+                    key={value}
+                    aria-label={title + ' ' + label}
+                    data-ui-hint={title + ' · ' + label}
+                    aria-pressed={values[key] === value}
+                    disabled={busy}
+                    onClick={() => m.update({ [key]: value })}
+                  >
+                    <i aria-hidden data-mark={value} />
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+      {error && (
+        <p className="ms-function-error" role="alert">
+          {error}
+        </p>
+      )}
+      {(creating || dirty) && (
+        <div className="km-actions">
+          {m.waiting && <LoaderCircle className="animate-spin" aria-label="계산 중" />}
+          <button type="button" disabled={busy} onClick={m.cancel} data-ui-hint="변경 취소 · Esc">
+            {!creating && <RotateCcw />}
+            {creating ? '취소' : '되돌리기'}
           </button>
-        )}
-        <button className="km-primary" type="submit" disabled={d.busy || !expr.trim()}>
-          {' '}
-          {q ? '함수 수정' : '함수 그리기'} <CornerDownLeft />
-        </button>
-      </div>
+          <button className="km-primary" type="submit" disabled={!m.submit}>
+            {creating ? '함수 그리기' : '함수 수정'}
+            <CornerDownLeft />
+          </button>
+        </div>
+      )}
     </form>
   )
 }
