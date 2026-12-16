@@ -11,6 +11,7 @@ const media = process.env.TUTORIAL_MEDIA
 const read = path => JSON.parse(readFileSync(path, 'utf8'))
 const course = read(join(root, 'tutorials/science28/catalog.json'))
 const { films, boards, frames, bundles } = course
+assert.deepEqual(bundles.map(b => b.kind), ['practice'])
 const site = 'https://figure.test'
 const cdn = new URL(frames).origin
 const assets = path => join(dir, 'tutorial-assets', path)

@@ -112,10 +112,7 @@ for (const film of course) {
   }))
 }
 copy('practice/reference/rock.png', 'assets/rock.png')
-const bundles = []
-for (const kind of ['practice', 'steps']) {
-  const file = 'FigureStudio-Science28-' + kind + '.zip'
-  bundles.push({ kind, url: await verify(file), bytes: statSync(join(source, file)).size })
-}
+const archive = 'FigureStudio-Science28-practice.zip'
+const bundles = [{ kind: 'practice', url: await verify(archive), bytes: statSync(join(source, archive)).size }]
 write('catalog.json', { films, boards, sources, bundles, frames: cdn + 'steps/' })
 console.log('Exported', films.length, 'films,', boards.length, 'boards and', boards.reduce((a, b) => a + b.length, 0), 'actions.')

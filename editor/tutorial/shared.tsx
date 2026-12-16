@@ -42,12 +42,12 @@ export function Footer() {
     <footer id="downloads" className="learn-footer">
       <div>
         <h2>실습 자료 다운로드</h2>
-        <p>압축을 풀고 index.html을 열면 인터넷 없이도 실습할 수 있습니다. 영상은 이 페이지에서 볼 수 있습니다.</p>
+        <p>편집용 도판과 입력 자료를 내려받을 수 있습니다. 단계별 조작 화면은 웹에서 확인하세요.</p>
       </div>
       <div className="bundle-list">
         {bundles.map(b => (
           <a className="control" key={b.kind} href={b.url + '?download=1'} download>
-            {b.kind === 'steps' ? '조작 화면 포함' : '편집용 자료만'}
+            편집용 자료
             <span>{Math.round(b.bytes / 1e6)} MB</span><Download />
           </a>
         ))}
