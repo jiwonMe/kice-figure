@@ -50,7 +50,7 @@ type Props = {
   hits: Hit[]
   step: number
   external?: () => Boundary[]
-  grid?: boolean
+  grid?: number
   select: (ids: string[]) => void
   selected: string[]
   pick: (hit: Hit) => void
@@ -725,7 +725,7 @@ export function MathPaper(props: Props) {
     : undefined
   const target = (name && ins.labels[name.id] && centerOf(ins.labels[name.id])) ||
     (name && ins.points[name.id]) || { x: scene.width / 2, y: scene.height / 2 }
-  const spacing = (c?.scale ?? 1) * (step || 1)
+  const spacing = (c?.scale ?? 1) * (props.grid || 1)
   const origin = c?.canvas({ x: 0, y: 0 })
   const id = props.direct ? 'paper-direct' : 'paper-studio'
   return (
@@ -759,7 +759,7 @@ export function MathPaper(props: Props) {
         onContextMenu={menu}
         onDoubleClick={startLabel}
       >
-        {!direct && props.grid && origin && spacing * z >= 5 && (
+        {!direct && !!props.grid && origin && spacing * z >= 5 && (
           <>
             <defs>
               <pattern

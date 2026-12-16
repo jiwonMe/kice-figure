@@ -1,4 +1,13 @@
-import { CodeXml, FunctionSquare, Layers3, Link2, LocateFixed, Settings2 } from 'lucide-react'
+import {
+  CodeXml,
+  FunctionSquare,
+  Layers3,
+  Link2,
+  LocateFixed,
+  Settings2,
+  DraftingCompass,
+  ChevronRight,
+} from 'lucide-react'
 import { Pick } from '../properties/DialFields'
 import { Section } from '../properties/PropertyControls'
 import { PointSlot } from './PointInspector'
@@ -15,6 +24,7 @@ type Actions = {
   draft: MathDraft
   source: (line: number) => void
   choose: (ids: string[]) => void
+  construct?: () => void
 }
 
 function Links({ ids, choose }: { ids: string[]; choose: Actions['choose'] }) {
@@ -41,7 +51,7 @@ function Links({ ids, choose }: { ids: string[]; choose: Actions['choose'] }) {
   )
 }
 
-export function SelectionPanel({ draft: d, source, choose }: Actions) {
+export function SelectionPanel({ draft: d, source, choose, construct }: Actions) {
   const {
     selected: ids,
     source: s,
@@ -69,6 +79,11 @@ export function SelectionPanel({ draft: d, source, choose }: Actions) {
       {!single && (
         <Section name="선택한 요소" icon={Layers3} summary={ids.length + '개'}>
           <Links ids={ids} choose={choose} />
+          {construct && (
+            <button className="ms-construct" data-property-name="선택으로 작도" onClick={construct}>
+              <DraftingCompass /> 선택으로 작도 <ChevronRight />
+            </button>
+          )}
           {!shared && <p>우클릭으로 선택한 점을 잇거나 중점과 원 등을 만들 수 있어요.</p>}
         </Section>
       )}

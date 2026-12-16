@@ -2,7 +2,7 @@ import { useState, useRef, useLayoutEffect, useEffect, type KeyboardEvent } from
 import { construct, ready, type Hit, type Tool } from '../../src/math/construction'
 import { removeRows, translate } from '../../src/math/edit'
 import { liveIds } from '../../src/math/manipulate'
-import { hitsFromSelection } from '../../src/math/selection'
+import { buildWithPoints, hitsFromSelection, pointTools } from '../../src/math/selection'
 import { length } from '../../src/math/coordinates'
 import { pointKinds } from '../../src/math/source'
 import { shortcuts } from './MathTools'
@@ -12,6 +12,7 @@ import type { Session } from './MathProvider'
 
 export function useStudio(d: MathDraft, session: Session, close: () => void) {
   const [tool, choose] = useState<Tool>('select')
+  const [palette, browse] = useState<Tool | 'all' | 'selection'>()
   const [hits, step] = useState<Hit[]>([])
   const [panel, setPanel] = useState<NonNullable<Session['panel']>>(session.panel ?? 'design')
   const [code, write] = useState<string>()
@@ -20,6 +21,16 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
   const [hand, palm] = useState(false)
   const [space, hold] = useState(false)
   const [labels, label] = useState(true)
+  const [grid, display] = useState(false)
+  const [gridSnap, magnet] = useState(false)
+  function displayGrid(visible: boolean) {
+    if (!visible) magnet(false)
+    display(visible)
+  }
+  function snapGrid(on: boolean) {
+    if (on) display(true)
+    magnet(on)
+  }
   const [repeat, keep] = useState(false)
   const [menu, context] = useState<MathMenu>()
   const [epoch, bump] = useState(0)
@@ -35,6 +46,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
   }
   const reset = () => {
     choose('select')
+    browse(undefined)
     step([])
     setGraph(false)
     palm(false)
@@ -191,8 +203,30 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
   function fromSelection(t: Tool) {
     return d.result ? hitsFromSelection(d.source, d.result, ids, t) : []
   }
+  const selectedPoints = ids.length >= 2 && ids.every((id) => pointKinds.has(d.source.byId.get(id)?.kind ?? ''))
+  const candidates: Tool[] = !d.result || panel !== 'design' || d.busy ? [] : selectedPoints
+    ? pointTools(ids.length)
+    : ids.length === 2
+      ? (['intersect', 'foot', 'parallel', 'perpendicular', 'reflect', 'parabola'] as Tool[]).filter(
+          (t) => fromSelection(t).length,
+        )
+      : []
+  function constructSelected(t: Tool) {
+    if (!candidates.includes(t) || !d.result) return
+    reset()
+    show(false)
+    if (!selectedPoints) return finish(t, fromSelection(t))
+    try {
+      const next = buildWithPoints(d.mark.dsl, d.source, d.result, ids, t, { label: labels })
+      if (next.dsl === d.mark.dsl) select(next.ids)
+      else void d.edit(next, { arrange: true })
+    } catch (error) {
+      d.report(error)
+    }
+  }
   function escape() {
     if (question) return ask(undefined)
+    if (palette) return browse(undefined)
     if (menu) return context(undefined)
     if (d.renaming) return d.rename(undefined)
     if (side && matchMedia('(max-width: 900px)').matches) return show(false)
@@ -232,7 +266,12 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
       return
     }
     if (changed) return
-    if (mod && k === 'z') {
+    if (!e.altKey && ((mod && (e.code === 'KeyK' || k === 'k')) || (!mod && k === '/'))) {
+      e.preventDefault()
+      e.stopPropagation()
+      context(undefined)
+      browse('all')
+    } else if (mod && k === 'z') {
       e.preventDefault()
       if (!d.busy) {
         reset()
@@ -293,6 +332,10 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
   }, [])
   return {
     root,
+    palette,
+    browse,
+    candidates,
+    constructSelected,
     tool,
     activate,
     select,
@@ -329,6 +372,10 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     question,
     ask,
     epoch,
+    grid,
+    gridSnap,
+    displayGrid,
+    snapGrid,
     labels,
     label,
     repeat,

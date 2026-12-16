@@ -1,6 +1,7 @@
 import { ArrowUp, Baseline, CircleDot, Eye, EyeOff, PaintBucket, Spline, type LucideIcon } from 'lucide-react'
 import { Section } from '../../properties/PropertyControls'
-import { Pick, Toggle } from '../../properties/DialFields'
+import { Pick } from '../../properties/DialFields'
+import { StudioSwitch as Toggle } from './StudioSwitch'
 import { displayLabel, rowLabel, updateLabel } from '../../../src/math/edit'
 import {
   pointKinds,

@@ -1,4 +1,4 @@
-import { CheckBox } from '@/components/ui/check'
+import { AidBar } from './inspector/StudioSwitch'
 import { MathDials } from './MathDials'
 import { useRef, useState } from 'react'
 import {
@@ -20,7 +20,6 @@ import {
   Minus,
   Maximize,
   LoaderCircle,
-  Grid2X2,
   Scan,
   MousePointer2,
   Trash,
@@ -67,8 +66,6 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
   const pointView = usePointView()
   const [saving, wait] = useState(false)
   const [roomy, expand] = useState(false)
-  const [grid, display] = useState(false)
-  const [snap, magnet] = useState(false)
   const [download, list] = useState(false)
   const [details, detail] = useState(false)
   const file = useRef<HTMLInputElement>(null)
@@ -180,6 +177,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             data-ui-hint="실행 취소 · ⌘Z"
             disabled={!d.canUndo || busy || s.changed}
             onClick={() => {
+              s.root.current?.focus({ preventScroll: true })
               s.reset()
               void d.undo()
             }}
@@ -191,6 +189,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             data-ui-hint="다시 실행 · ⇧⌘Z"
             disabled={!d.canRedo || busy || s.changed}
             onClick={() => {
+              s.root.current?.focus({ preventScroll: true })
               s.reset()
               void d.redo()
             }}
@@ -249,55 +248,13 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
           </button>
         </header>
         <StudioBody draft={d} control={control}>
-          <MathTools
-            tool={s.tool}
-            choose={s.activate}
-            graph={s.openGraph}
-            isGraph={s.graph}
-            examples={() => s.tab('examples')}
-            axes={axes}
-            hasAxes={hasAxes}
-            hand={hand}
-            pan={() => {
-              s.reset()
-              s.palm(!s.hand)
-            }}
-          />
+          <MathTools state={s} selected={ids} axes={axes} hasAxes={hasAxes} hand={hand} />
           <section className="ms-work" aria-label="수학 작업 영역">
             <div className="ms-options">
               <b>{hand ? '이동' : s.graph ? '함수' : tools[s.tool]}</b>
               <i />
               <PointSnapSwitch />
-              <button
-                aria-label="작도 격자"
-                data-ui-hint="작도 격자 · 인쇄되지 않음"
-                aria-pressed={grid}
-                onClick={() => {
-                  if (grid) magnet(false)
-                  display(!grid)
-                }}
-              >
-                <Grid2X2 />
-                <span>격자</span>
-              </button>
-              <label>
-                <CheckBox
-                  aria-label="격자에 맞추기"
-                  checked={snap}
-                  onCheckedChange={(checked) => {
-                    magnet(checked)
-                    if (checked) display(true)
-                  }}
-                />
-                맞춤
-              </label>
-              <label>
-                <CheckBox checked={s.labels} onCheckedChange={s.label} />점 이름
-              </label>
-              <label>
-                <CheckBox checked={s.repeat} onCheckedChange={s.keep} />
-                연속
-              </label>
+              <AidBar state={s} />
               <span className="ms-space" />
               <button className="ms-mobile" aria-label="작도 속성 패널" onClick={() => s.show(!s.side)}>
                 <Settings2 />
@@ -377,8 +334,8 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                     context={s.context}
                     commit={d.edit}
                     warn={d.report}
-                    grid={grid}
-                    step={snap ? spacing : 0}
+                    grid={s.grid ? spacing : 0}
+                    step={s.gridSnap ? spacing : 0}
                     escape={s.epoch}
                     labels={s.labels}
                     rename={d.rename}
@@ -496,6 +453,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                 key={ids[0]}
                 draft={d}
                 choose={s.selectPanel}
+                construct={s.candidates.length ? () => s.browse('selection') : undefined}
                 source={s.source}
               />
             )}

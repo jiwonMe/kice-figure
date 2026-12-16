@@ -213,3 +213,47 @@
  .math-inspector .km-tabs [role=group] button{padding-inline:7px}
  .math-inspector .km-tabs .property-tools button,.math-inspector .km-tabs .ms-mobile{width:25px}
 }
+
+
+.math-inspector .ms-switch {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:var(--dial-row-height);
+  border-radius:var(--dial-radius);
+  padding:0 10px;
+  background-color:var(--dial-surface);
+  color:var(--dial-text-label);
+  font-size:12.5px
+}
+.math-inspector .ms-switch:hover{background-color:var(--dial-surface-hover)}
+.ms-assists {
+  display:flex;
+  flex:none;
+  gap:2px;
+  align-items:center;
+  background:#0002;
+  padding:2px;
+  border-radius:8px
+}
+.ms-dialog .ms-assists button {
+  padding-inline:8px;
+  color:#c6c6cc;
+  gap:5px;
+  border-radius:6px
+}
+.ms-dialog .ms-assists button:hover{background:#ffffff12;color:white}
+.ms-dialog .ms-assists button[aria-pressed=true] {color:#99d7ff;background:#0d99ff30}
+@container math-options (max-width:660px){
+  .ms-dialog .ms-assists button {width:28px;padding:0}
+  .ms-assists button span {display:none}
+}
+@container math-options (max-width:320px){
+  .ms-dialog .ms-options button {padding-inline:0;min-height:28px}
+  .ms-dialog .ms-options button:not(.km-fit) {width:26px}
+}
+@container math-options (max-width:270px){
+  .ms-assists {gap:0;padding:1px}
+  .ms-dialog .ms-options button:not(.km-fit) {width:23px}
+}

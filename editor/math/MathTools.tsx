@@ -4,15 +4,19 @@ import {
   FunctionSquare,
   LayoutGrid,
   Hand,
-  Check,
+  Search,
   Type,
   Sigma,
   PaintBucket,
   type LucideIcon,
   ChartNoAxesCombined,
 } from 'lucide-react'
-import { tools, type Tool } from '../../src/math/construction'
+import { tools, instruction, type Tool } from '../../src/math/construction'
 import { useState } from 'react'
+import { pointTools, rolesOf } from '../../src/math/selection'
+import type { Studio } from './inspector/StudioPanel'
+import { ToolMenu, type MenuItem } from './tools/ToolMenu'
+
 const groups: Array<[Tool, Tool[]]> = [
   [
     'point',
@@ -107,21 +111,105 @@ export function Glyph({ tool }: { tool: Tool }) {
     </svg>
   )
 }
+
+const synonyms: Partial<Record<Tool, string>> = {
+  point: '자유점 꼭짓점',
+  pointOn: '선 위 원 위 곡선 위',
+  midpoint: '이등분점',
+  division: '비율',
+  externalDivision: '비율',
+  intersect: '만나는 점 교차점',
+  foot: '수직 정사영',
+  centroid: '중선 무게 중심',
+  reflect: '대칭 이동',
+  dashed: '보조선 파선',
+  perpendicular: '수선',
+  bisector: '이등분선',
+  tangent: '기울기',
+  polygon: '사각형 오각형',
+  projectX: 'x축 투영 수선의 발',
+  projectY: 'y축 투영 수선의 발',
+  fill: '색칠 채우기 넓이 영역',
+  hatch: '채우기 사선 음영',
+  text: '텍스트 라벨',
+  formula: 'LaTeX 수학식',
+}
 type Props = {
-  tool: Tool
-  choose: (t: Tool) => void
-  graph: () => void
-  isGraph: boolean
-  examples: () => void
+  state: Studio
+  selected: string[]
   axes: () => void
   hasAxes: boolean
-  pan: () => void
   hand: boolean
 }
-export function MathTools({ tool, choose, graph, isGraph, examples, axes, hasAxes, pan, hand }: Props) {
-  const [open, show] = useState<Tool>()
+export function MathTools({ state: s, selected, axes, hasAxes, hand }: Props) {
+  const { tool, palette: open, browse: show, graph: isGraph, openGraph: graph, activate: choose } = s
+  const examples = () => s.tab('examples')
+  const pan = () => {
+    s.reset()
+    s.palm(!s.hand)
+  }
   const [used, last] = useState<Partial<Record<Tool, Tool>>>({})
   const active = hand || isGraph ? undefined : tool
+  function activate(t: Tool) {
+    const root = groups.find(([main, extra]) => main === t || extra.includes(t))?.[0]
+    if (root) last({ ...used, [root]: t })
+    choose(t)
+  }
+  function items(): MenuItem[] {
+    const entries = (Object.keys(tools) as Tool[]).map<MenuItem>((t) => ({
+      id: t,
+      name: tools[t],
+      icon: <Glyph tool={t} />,
+      shortcut: shortcuts[t],
+      active: active === t,
+      hint: instruction(t, 0),
+      keywords: synonyms[t],
+      run: () => activate(t),
+      ...(s.candidates.includes(t) && {
+        build: () => s.constructSelected(t),
+        roles: pointTools(selected.length).includes(t) ? rolesOf(t, selected) : selected.join(' · '),
+      }),
+    }))
+    entries.splice(1, 0, {
+      id: 'pan',
+      name: '이동',
+      icon: <Hand />,
+      active: hand,
+      hint: '드래그해 화면 이동 · 두 번 클릭해 화면에 맞추기',
+      keywords: '손바닥 hand',
+      shortcut: 'H',
+      run: pan,
+    })
+    entries.push(
+      {
+        id: 'function',
+        name: '함수',
+        icon: <FunctionSquare />,
+        active: isGraph,
+        keywords: '그래프 이차함수 삼각함수 정의역',
+        hint: '함수식과 정의역을 입력해 그립니다.',
+        run: graph,
+      },
+      {
+        id: 'axes',
+        name: '좌표축',
+        icon: <ChartNoAxesCombined />,
+        active: hasAxes,
+        keywords: '좌표평면 x축 y축',
+        hint: hasAxes ? '좌표축 숨기기' : '좌표축 표시',
+        run: axes,
+      },
+      {
+        id: 'examples',
+        name: '예제',
+        icon: <LayoutGrid />,
+        keywords: '기출 수능 평가원',
+        hint: '기출 도판과 주제별 작도 예시를 찾습니다.',
+        run: examples,
+      },
+    )
+    return entries
+  }
   const button = (t: Tool) => (
     <button
       type="button"
@@ -129,25 +217,37 @@ export function MathTools({ tool, choose, graph, isGraph, examples, axes, hasAxe
       data-ui-hint={tools[t] + (shortcuts[t] ? ' · ' + shortcuts[t] : '')}
       aria-label={tools[t]}
       aria-pressed={active === t}
-      onClick={() => {
-        show(undefined)
-        choose(t)
-      }}
+      onClick={() => choose(t)}
     >
       <Glyph tool={t} />
-      <span>{tools[t]}</span>
+      <span>{t === 'fill' ? '음영' : tools[t]}</span>
     </button>
   )
   return (
     <nav className="km-tools" aria-label="작도 도구">
-      {open && <div className="ms-scrim" onPointerDown={() => show(undefined)} />}
+      <button
+        className="ms-search-tools"
+        aria-expanded={open === 'all'}
+        aria-label="도구 찾기"
+        data-ui-hint="도구 찾기 · / 또는 ⌘/Ctrl K"
+        aria-keyshortcuts="/ Control+k Meta+k"
+        onClick={() => show('all')}
+      >
+        <Search />
+        <span>도구 찾기</span>
+      </button>
       {button('select')}
-      <button aria-label="이동 도구" aria-pressed={hand} data-ui-hint="작도판 이동 · H 또는 스페이스바" onClick={pan}>
+      <button
+        aria-label="이동 도구"
+        aria-pressed={hand}
+        data-ui-hint="작도판 이동 · H 또는 스페이스바"
+        onClick={pan}
+      >
         <Hand />
         <span>이동</span>
       </button>
       <hr />
-      {groups.map(([root, extra], i) => {
+      {groups.map(([root, extra]) => {
         const group = [root, ...extra]
         const shown = active && group.includes(active) ? active : (used[root] ?? root)
         return (
@@ -165,31 +265,10 @@ export function MathTools({ tool, choose, graph, isGraph, examples, axes, hasAxe
               data-ui-hint={group.map((t) => tools[t]).join(' · ')}
               aria-expanded={open === root}
               className="ms-tools-more"
-              onClick={() => show(open === root ? undefined : root)}
+              onClick={() => show(root)}
             >
               <ChevronRight />
             </button>
-            {open === root && (
-              <div role="menu" className={'km-pop ms-tool-pop' + (i >= 3 ? ' ms-lower' : '')}>
-                {group.map((t) => (
-                  <button
-                    role="menuitem"
-                    data-mtool={t}
-                    key={t}
-                    onClick={() => {
-                      choose(t)
-                      last({ ...used, [root]: t })
-                      show(undefined)
-                    }}
-                  >
-                    <Glyph tool={t} />
-                    {tools[t]}
-                    <span className="ms-space" />
-                    {active === t ? <Check /> : <kbd>{shortcuts[t]}</kbd>}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
         )
       })}
@@ -209,6 +288,21 @@ export function MathTools({ tool, choose, graph, isGraph, examples, axes, hasAxe
         <LayoutGrid />
         <span>예제</span>
       </button>
+
+      {open && (
+        <ToolMenu
+          key={open}
+          mode={open}
+          selection={selected}
+          entries={items()}
+          group={
+            open === 'all' || open === 'selection'
+              ? []
+              : [open, ...(groups.find(([root]) => root === open)?.[1] ?? [])]
+          }
+          close={() => show(undefined)}
+        />
+      )}
     </nav>
   )
 }

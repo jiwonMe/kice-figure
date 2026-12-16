@@ -1,4 +1,4 @@
-import { CodeXml, DraftingCompass, Layers3, Trash2, X, WandSparkles } from 'lucide-react'
+import { CodeXml, DraftingCompass, Grid2X2, Layers3, Trash2, X, WandSparkles } from 'lucide-react'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { PropertyPanel, PropertyTools, Section } from '../../properties/PropertyControls'
 import { propertyPage } from '../../panel-memory'
@@ -11,6 +11,7 @@ import { MathExamples } from '../MathExamples'
 import { FunctionForm } from './FunctionForm'
 import { Elements } from './Elements'
 import { SceneControls } from './SceneControls'
+import { aids, StudioSwitch } from './StudioSwitch'
 import { ElementIcon } from './ElementIcon'
 import './panel.css'
 
@@ -156,6 +157,21 @@ export function StudioPanel({ draft: d, state: s, children }: Props & { children
             )}
             {children}
             <SceneControls draft={d} initial={d.baseline} />
+            <Section
+              name="작도 보조"
+              icon={Grid2X2}
+              open={false}
+              summary={
+                aids(s)
+                  .filter((q) => q.checked)
+                  .map((q) => q.short)
+                  .join(' · ') || '꺼짐'
+              }
+            >
+              {aids(s).map(({ label, checked, hint, onChange }) => (
+                <StudioSwitch key={label} {...{ label, checked, hint, onChange }} />
+              ))}
+            </Section>
           </div>
           <Elements draft={d} state={s} />
         </>

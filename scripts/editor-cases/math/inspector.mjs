@@ -48,6 +48,91 @@ const begin = async (page, el, dx) => {
   await page.mouse.move(x + dx, y, {steps: 6});
 };
 export default {
+  async mathToolMenu({page, wait, shot}) {
+    const {dialog, button, row, title} = await studio(page);
+    const lookup = dialog.getByRole("combobox", {name: "작도 도구 검색"});
+    await page.keyboard.press("/");
+    await lookup.fill("ㅅㅅㅇㅂ");
+    const item = (key) => dialog.locator('.ms-tool-menu [data-mtool="' + key + '"]');
+    await item("foot").waitFor();
+    await lookup.press("Enter");
+    await lookup.waitFor({state: "hidden"});
+    assert.equal(await dialog.locator("nav [data-mtool=foot]").getAttribute("aria-pressed"), "true");
+    await page.keyboard.press("Escape");
+    await row("A").click();
+    await row("B").click({modifiers: ["Shift"]});
+    await button("선택으로 작도").click();
+    await item("midpoint").waitFor();
+    assert.equal(await item("intersect").count(), 0);
+    await shot("math-tool-choices");
+    await lookup.fill("중점");
+    await lookup.press("Enter");
+    await row("M").waitFor();
+    assert.equal(await title.innerText(), "M");
+    await button("작도 실행 취소", dialog).click();
+    await row("M").waitFor({state: "hidden"});
+    await page.keyboard.press("Control+k");
+    await lookup.fill("circle");
+    await item("circle").waitFor();
+    await wait();
+    await shot("math-tool-query");
+    await lookup.press("Shift+Enter");
+    await wait(300);
+    await button("원문").click();
+    const dsl = await dialog.getByLabel("KICEDraw 원문").inputValue();
+    assert.match(dsl, /Circle\(.*center=A, through=B/);
+    assert.doesNotMatch(dsl, /MidPoint/);
+    await button("디자인").click();
+    await button("점 도구 더 보기", dialog).click();
+    await lookup.press("Escape");
+    await lookup.waitFor({state: "hidden"});
+    assert(await dialog.isVisible());
+    await button("도구 찾기", dialog).click();
+    await lookup.fill("zz-no-tool");
+    await lookup.press("Enter");
+    assert(await lookup.isVisible());
+    await lookup.fill("함수");
+    await lookup.press("Enter");
+    await dialog.getByLabel("함수식", {exact: true}).waitFor();
+  },
+  async mathPanelAids({page, wait, shot}) {
+    const {dialog, panel, button, row} = await studio(page);
+    const bar = dialog.getByRole("group", {name: "작도 보조 도구"});
+    const option = (name) => panel.getByRole("switch", {name, exact: true});
+    const toggle = (name) => button(name, bar);
+    const check = async (name, on) => {
+      assert.equal(await toggle(name).getAttribute("aria-pressed"), String(on));
+      assert.equal(await option(name).getAttribute("aria-checked"), String(on));
+    };
+    await panel.locator("[data-section-trigger]").filter({hasText: "작도 보조"}).click();
+    await check("작도 격자", false);
+    await toggle("격자에 맞추기").click();
+    await check("작도 격자", true);
+    await check("격자에 맞추기", true);
+    const grid = dialog.locator(".mc-surface pattern").first();
+    const spacing = await grid.getAttribute("width");
+    await option("격자에 맞추기").click();
+    await check("격자에 맞추기", false);
+    await check("작도 격자", true);
+    assert.equal(await grid.getAttribute("width"), spacing);
+    await toggle("새 점 이름 표시").click();
+    await check("새 점 이름 표시", false);
+    await option("연속 작도").click();
+    await check("연속 작도", true);
+    await shot("math-panel-aids");
+    await option("격자에 맞추기").click();
+    await option("작도 격자").click();
+    await check("격자에 맞추기", false);
+    await grid.waitFor({state: "detached"});
+    await row("A").click();
+    await row("B").click({modifiers: ["Control"]});
+    await button("도구 찾기", dialog).click();
+    await dialog.getByRole("combobox", {name: "작도 도구 검색"}).fill("중점");
+    await dialog.getByRole("menuitem", {name: "선택으로 중점 만들기"}).click();
+    await row("M").waitFor();
+    await wait();
+    await checkPanel(panel);
+  },
   async mathPanelFind({page, wait, shot}) {
     const {dialog, panel, button, field} = await studio(page, "math=mathAxes");
     await button("모든 섹션 접기").click();
@@ -210,6 +295,10 @@ export default {
       await wait();
       await checkPanel(panel);
       assert(await panel.isVisible());
+      const layout = await dialog
+        .locator(".ms-options")
+        .evaluate((el) => [el.scrollWidth - el.clientWidth, el.clientHeight]);
+      assert(layout[0] <= 1 && layout[1] < 53, [width, height, layout].join(" / "));
       if (width === 844) await shot("math-panel-landscape");
     }
     await page.setViewportSize({width: 390, height: 844});

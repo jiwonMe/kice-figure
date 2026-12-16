@@ -1,0 +1,148 @@
+.ms-dialog .km-tools {
+ --sub:#b2b2b9;
+ background:#252527;
+ padding-inline:6px;
+ color:#e5e5e9;
+}
+.km-tools .ms-search-tools[aria-keyshortcuts]::before {content:none}
+.km-tools .ms-search-tools{color:#d3d3da;background:#ffffff0a}
+.km-tools > button,.km-tools .ms-toolset > button[data-mtool]{border-radius:8px}
+.km-tools .ms-toolset > button[aria-pressed=true], .km-tools > button[aria-pressed=true]{
+  background:#0d99ff30;
+  color:#93d7ff
+}
+.km-tools .ms-toolset:has(:focus-visible) {outline:1.5px solid #68bdff;outline-offset:-1px;border-radius:8px}
+.km-tools .ms-toolset > button.ms-tools-more{
+ width:17px;
+ right:-2px;
+ border-radius:0 7px 7px 0;
+}
+.km-tools .ms-toolset > button.ms-tools-more:enabled:is(:hover,[aria-expanded=true]){
+ background:#ffffff14;
+ color:#fff
+}
+.ms-tool-menu{
+ position:absolute;
+ z-index:16;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ max-height:min(536px,calc(100% - 70px));
+ width:min(279px,calc(100% - 84px));
+ border-radius:13px;
+ border:1px solid #ffffff19;
+ background:#262628;
+ box-shadow:0 4px 48px #0006,0 3px 7px #0004;
+ font:490 12.5px/1.45 var(--font);
+}
+.ms-dialog .ms-tool-menu svg{flex:none;width:16px;height:16px}
+.ms-tool-menu .ms-tool-search{
+ display:flex;align-items:center;gap:7px;
+ flex:none;
+ margin:9px 9px 0;
+ border-radius:8px;
+ background:#ffffff0c;
+ padding:4px 5px 4px 9px;
+ color:var(--sub)
+}
+.ms-tool-search:focus-within{box-shadow:inset 0 0 0 1.25px var(--km-blue)}
+.ms-tool-search input{
+ min-width:0;flex:1;
+ height:25px;
+ color:white;
+ outline:0;
+ font-size:12.5px;
+ user-select:text;
+ background:transparent
+}
+.ms-tool-search input::placeholder{color:#ababaf}
+.ms-tool-menu .ms-tool-search button {
+ width:23px;
+ min-height:23px;
+ padding:0
+}
+.ms-tool-caption {
+ display:flex;align-items:center;gap:6px;justify-content:space-between;
+ padding:11px 14px 6px;
+ color:var(--sub);
+ font-size:11.5px
+}
+.ms-tool-caption b{font-weight:560;color:#d0d0d6;flex:none}
+.ms-tool-caption span{
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap
+}
+.ms-tool-menu [role=menu]{
+ overflow:auto;
+ padding:0 6px 6px;
+ overscroll-behavior:contain;
+ min-height:0;
+ scroll-padding:4px;
+}
+.ms-tool-menu [role=menu] p{padding:12px}
+.ms-dialog .ms-tool-menu [role=menuitem]{
+ display:flex;
+ width:100%;
+ gap:9px;
+ min-height:33px;
+ padding-inline:9px;
+ font-size:12.5px;
+ border-radius:7px;
+ justify-content:start;
+ text-align:left;
+ color:#e7e7ed
+}
+.ms-tool-menu [role=menuitem]>span{margin-right:auto}
+.ms-tool-menu [role=menuitem] svg{color:#bcbcc4}
+.ms-tool-menu small,.ms-tool-menu kbd{color:var(--sub);font:450 11px/1.3 var(--font);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ms-dialog .ms-tool-menu [role=menuitem][data-focus=true]{background:#0d99ff36;color:#fff}
+.ms-dialog .ms-tool-menu [role=menuitem][data-focus=true] :is(svg,kbd,small){color:#acdfff}
+.ms-tool-help{
+ display:grid;
+ gap:7px;
+ color:var(--sub);
+ background:#ffffff04;
+ padding:9px 14px 11px;
+ border-top:1px solid #ffffff14;
+ flex:none;
+ word-break:keep-all;
+ font-size:11.5px;
+}
+.ms-tool-help > span{min-height:32px;display:flex;align-items:center}
+.ms-dialog .ms-construct{
+ display:flex;
+ justify-content:start;
+ padding:5px 8px;
+ min-height:32px;
+ gap:6px;
+ border-radius:8px;
+ background:#0d99ff21;
+ color:#9ed8ff
+}
+.ms-dialog .ms-construct:hover{background:#0d99ff36;color:#c3e8ff}
+.ms-dialog .ms-construct svg:last-child{margin-left:auto;color:inherit}
+.ms-dialog .ms-construct svg{width:14px;height:14px}
+.ms-tool-row{display:flex;gap:2px}
+.ms-tool-row button[data-mtool]{flex:1;min-width:0}
+.ms-dialog .ms-tool-row button.ms-create-from{
+  width:32px;flex:none;justify-content:center;padding:0;
+  background:#0d99ff18;color:#9ed8ff
+}
+.ms-tool-row .ms-create-from svg{color:inherit}
+.ms-dialog .ms-tool-row button.ms-create-from:hover{background:#0d99ff44;color:#fff}
+.ms-tool-help small {display:flex;gap:5px;align-items:center}
+.ms-tool-help kbd {padding:1px 5px;border:1px solid #ffffff24;border-radius:4px;color:#ddd}
+.ms-tool-help small kbd:first-of-type:not(:first-child) {margin-left:auto}
+.ms-tool-help kbd:nth-child(2){margin-left:8px}
+.ms-tool-menu .ms-tool-help svg{width:13px;height:13px;color:#92d3ff}
+@media(max-width:640px){
+ .km-tools .ms-toolset > button.ms-tools-more {width:21px;right:-4px}
+ .ms-tool-menu{width:min(285px,calc(100% - 76px))}
+ .ms-tool-menu [role=menuitem]{min-height:37px}
+}
+@media(max-height:600px){
+ .ms-tool-menu{max-height:calc(100% - 18px)}
+ .ms-tool-help{padding-block:5px}
+ .ms-tool-help > span{min-height:0}
+}
