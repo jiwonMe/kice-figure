@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {dialsFor, labelPt} from "../../src/math/dials.js";
+import {automaticLength, updateLabel} from "../../src/math/edit.js";
 import {mathPresets} from "../../src/math/presets.js";
 import {renderMathSync} from "../../src/math/render.js";
 import {inspectMath} from "../../src/math/inspect.js";
@@ -108,4 +109,62 @@ test("multi-selection cannot replace a dependent style with a number, regardless
   const edges = dialsFor(line, ["BC", "AB"]);
   assert(!edges.numbers.some((q) => q.name === "선 굵기"));
   assert.equal(readSource(edges.switches[0].set(true)).notes.get("AB")?.fields.lineWidth, formula);
+});
+
+test("segment and vector labels can switch between hidden, manual and measured on the printed sheet", () => {
+  for (const kind of ["Segment", "Vector"]) {
+    const dsl = mathPresets.mathTriangle.dsl.replace("AB: Segment", "AB: " + kind);
+    const manual = updateLabel(dsl, "AB", "7");
+    assert(output(manual).inspection.labels.AB);
+    const moved = setAnnotation(manual, "AB", {
+      labelAnchor: '"end"',
+      labelSide: '"right"',
+      labelOffset: 0,
+      lineWidth: 2,
+    });
+    const next = updateLabel(moved, "AB", "$x$");
+    assert.deepEqual({...readSource(next).notes.get("AB")!.fields}, {
+      ...readSource(moved).notes.get("AB")!.fields,
+      label: '"$x$"',
+    });
+    assert(output(next).inspection.labels.AB);
+    const off = updateLabel(next, "AB", "");
+    assert(!output(off).inspection.labels.AB);
+    assert.equal(readSource(off).notes.get("AB")?.fields.lineWidth, "2");
+    const measured = updateLabel(off, "AB", "", true);
+    const s = readSource(measured);
+    assert(automaticLength(s, s.byId.get("AB")!));
+    assert(output(measured).inspection.labels.AB);
+    const sized = dialsFor(measured, ["AB"])
+      .numbers.find((n) => n.name === "글자 크기 pt")!
+      .set(11);
+    assert(output(sized).inspection.labels.AB.width > output(measured).inspection.labels.AB.width);
+    assert(!output(updateLabel(sized, "AB", "")).inspection.labels.AB);
+  }
+});
+
+test("default hatch settings, angles, spacing and opacity all affect printed vector strokes", () => {
+  const dsl = mathPresets.mathArea.dsl;
+  const solid = dialsFor(dsl, ["shade"]);
+  assert(!solid.numbers.some((n) => n.name === "빗금 각도"));
+  const hatch = solid.switches.find((sw) => sw.name === "빗금")!.set(true);
+  const numbers = dialsFor(hatch, ["shade"]).numbers;
+  const get = (name: string) => numbers.find((n) => n.name === name)!;
+  const stroke = (dsl: string) => {
+    const item = output(dsl).scene.items[0];
+    assert(item.kind === "path");
+    return item;
+  };
+  assert.equal(get("빗금 각도").value, 45);
+  assert.equal(get("빗금 간격").value, 6);
+  const line = stroke(hatch);
+  assert.notEqual(stroke(get("빗금 각도").set(0)).d, line.d);
+  assert.notEqual(stroke(get("빗금 간격").set(4)).d, line.d);
+  assert.equal(line.stroke, "#000000");
+  const half = get("불투명도").set(0.5);
+  assert.equal(stroke(half).stroke, "#808080");
+  assert.equal(stroke(half).d, line.d);
+  assert.match(half, /fillColor=0, fillOpacity=0.5/);
+  const expression = hatch.replace('pattern="hatch"', 'pattern="hatch", patternSpacing=$' + "{rootX}");
+  assert(!dialsFor(expression, ["shade"]).numbers.some((n) => n.name === "빗금 간격"));
 });

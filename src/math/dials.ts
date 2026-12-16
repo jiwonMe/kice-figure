@@ -12,7 +12,7 @@ import {
   type Fields,
 } from "./source.js";
 import {readLights, circleFill, setLight, defaultLight, radialControl} from "./lighting.js";
-import {rowLabel, setAxes} from "./edit.js";
+import {automaticLength, rowLabel, setAxes} from "./edit.js";
 import {inputsOf, setInputs} from "./parameters.js";
 import {relationControls} from "./relations/controls.js";
 import type {Positions} from "./relations/locus.js";
@@ -45,8 +45,6 @@ const variables: Record<string, [string, Bounds]> = {
   width: ["폭", positive],
   height: ["높이", positive],
   fillOpacity: ["불투명도", [0, 1, 0.01]],
-  patternSpacing: ["빗금 간격", positive],
-  patternAngle: ["빗금 각도", degrees],
   tMin: ["t 시작", both],
   tMax: ["t 끝", both],
   seedX: ["음영 X", both],
@@ -199,7 +197,7 @@ export function dialsFor(dsl: string, ids: string[], positions?: Positions, vari
         for (const [k, name] of controls) add(name, +f[k], both, (v) => setFields(dsl, q.id, {[k]: tidy(v)}));
       }
       for (const [key, [name, bounds]] of Object.entries(variables)) {
-        if (f[key] == null) continue;
+        if (f[key] == null || (key === "fillOpacity" && q.kind === "FillRegion")) continue;
         if (key === "angle" && q.kind === "ArcEnd") {
           add(
             "회전각 °",
@@ -250,16 +248,29 @@ export function dialsFor(dsl: string, ids: string[], positions?: Positions, vari
         set: (on) => annotate({lineDash: on ? "[4,3]" : undefined}),
       });
     }
-    if (rows.every((r) => !!rowLabel(s, r)))
+    if (rows.every((r) => !!rowLabel(s, r) || automaticLength(s, r)))
       shared("글자 크기 pt", [2, 100, 0.1], (r) => labelPt(s, r), resizeLabel, "글자 pt");
-    if (same("FillRegion") && rows.length > 1)
+    if (same("FillRegion")) {
       shared(
         "불투명도",
         [0, 1, 0.01],
-        (r) => +r.fields.fillOpacity,
+        (r) => +(r.fields.fillOpacity ?? (unquote(r.fields.pattern) === "hatch" ? 1 : 0.3)),
         (out, r, fillOpacity) => setFields(out, r.id, {fillOpacity}),
       );
-    if (same("FillRegion"))
+      if (rows.every((r) => unquote(r.fields.pattern) === "hatch")) {
+        shared(
+          "빗금 간격",
+          [2, 100, 0.25],
+          (r) => +(r.fields.patternSpacing ?? 6),
+          (out, r, patternSpacing) => setFields(out, r.id, {patternSpacing}),
+        );
+        shared(
+          "빗금 각도",
+          degrees,
+          (r) => +(r.fields.patternAngle ?? 45),
+          (out, r, patternAngle) => setFields(out, r.id, {patternAngle}),
+        );
+      }
       switches.push({
         name: "빗금",
         active: unquote(f.pattern) === "hatch",
@@ -276,6 +287,7 @@ export function dialsFor(dsl: string, ids: string[], positions?: Positions, vari
             dsl,
           ),
       });
+    }
     if (same("Function"))
       for (const [k, name] of [
         ["startMark", "시작점 열기"],

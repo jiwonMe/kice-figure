@@ -213,6 +213,109 @@ export default {
     await search.waitFor({state: "hidden"});
     await checkPanel(panel);
   },
+  async mathPanelLabels({page, wait, shot}) {
+    const {dialog, panel, row, field, button} = await studio(page);
+    await row("AB").click();
+    const label = dialog.locator('[data-mid="AB"][data-part="label"]');
+    const text = panel.getByRole("textbox", {name: "라벨", exact: true});
+    const auto = panel.getByRole("switch", {name: "선분 길이 자동 표시"});
+    await write(text, "7");
+    await label.waitFor();
+    await field("라벨 간격").waitFor();
+    assert.equal(await auto.count(), 0);
+    await write(field("라벨 간격"), "25/2");
+    await wait(260);
+    assert.equal(await field("라벨 간격").inputValue(), "12.5");
+    await text.fill("8");
+    await text.press("Escape");
+    assert.equal(await text.inputValue(), "7");
+    await write(text, "");
+    await label.waitFor({state: "detached"});
+    await auto.click();
+    await label.waitFor();
+    await field("라벨 간격").scrollIntoViewIfNeeded();
+    assert.equal(await auto.getAttribute("aria-checked"), "true");
+    await shot("math-panel-measure");
+    await label.dblclick();
+    const input = dialog.locator(".mc-inline");
+    await input.waitFor();
+    await write(input, "$a$");
+    await auto.waitFor({state: "detached"});
+    assert.equal(await text.inputValue(), "$a$");
+    await checkPanel(panel);
+    await button("작도 실행 취소", dialog).click();
+    await auto.waitFor();
+    assert.equal(await auto.getAttribute("aria-checked"), "true");
+    await auto.click();
+    await label.waitFor({state: "detached"});
+  },
+  async mathPanelFill({page, wait, shot}) {
+    const {dialog, panel, row, field, button} = await studio(page, "math=mathArea");
+    await row("shade").click();
+    const opacity = field("불투명도");
+    assert.equal(await opacity.inputValue(), "16");
+    await opacity.press("ArrowUp");
+    await opacity.press("Enter");
+    await wait(330);
+    assert.equal(await opacity.inputValue(), "17");
+    await button("빗금").click();
+    const angle = field("빗금 각도"),
+      spacing = field("빗금 간격");
+    await angle.waitFor();
+    assert.equal(await angle.inputValue(), "45");
+    assert.equal(await spacing.inputValue(), "6");
+    await write(spacing, "9/2");
+    await wait(300);
+    assert.equal(await spacing.inputValue(), "4.5");
+    await write(opacity, "50%");
+    await wait(320);
+    assert.equal(await opacity.inputValue(), "50");
+    const dial = panel.locator(".angle-surface").first();
+    await dial.scrollIntoViewIfNeeded();
+    const r = await dial.boundingBox();
+    await page.mouse.move(r.x + r.width - 2, r.y + r.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(r.x + r.width / 2, r.y + r.height - 2, {steps: 5});
+    assert.notEqual(await angle.inputValue(), "45");
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    await wait();
+    assert.equal(await angle.inputValue(), "45");
+    await write(angle, "135");
+    await wait(320);
+    await checkPanel(panel);
+    await shot("math-panel-fill");
+    await button("원문").click();
+    const s = await dialog.getByLabel("KICEDraw 원문").inputValue();
+    assert.match(s, /patternAngle=135/);
+    assert.match(s, /patternSpacing=4\.5/);
+    assert.match(s, /fillOpacity=0\.5/);
+    assert.match(s, /seedX=\$\{midX\}/);
+  },
+  async mathPanelMultiFill({page, wait}) {
+    const {dialog, row, button, field} = await studio(page, "math=mathArea");
+    const code = dialog.getByLabel("KICEDraw 원문");
+    await button("원문").click();
+    await code.fill(
+      (await code.inputValue()) +
+        "\nsecond: FillRegion(seedX=4.5, seedY=1, visible=true, fillColor=0, fillOpacity=0.72)",
+    );
+    await button("원문 적용").click();
+    await wait(370);
+    await button("디자인").click();
+    await row("shade").click();
+    await row("second").click({modifiers: ["Shift"]});
+    const alpha = field("불투명도");
+    assert.equal(await alpha.getAttribute("aria-valuetext"), "혼합 · 16 – 72%");
+    await alpha.press("ArrowUp");
+    await wait(300);
+    assert.equal(await alpha.getAttribute("aria-valuetext"), "혼합 · 17 – 73%");
+    await write(alpha, "32%");
+    await wait(300);
+    assert.equal(await alpha.getAttribute("aria-valuetext"), "32%");
+    await button("원문").click();
+    assert.equal((await code.inputValue()).match(/fillOpacity=0\.32/g)?.length, 2);
+  },
   async mathPanelNumber({page, wait, shot}) {
     const {dialog, panel, button, field, row, point} = await studio(page);
     await row("A").click();

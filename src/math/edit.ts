@@ -92,7 +92,17 @@ export function rowLabel(s: Source, q: Declaration) {
   );
 }
 export const displayLabel = (v: string) => v.replace(/^\$\\mathrm\{([A-Za-z0-9]+)\}\$$/u, "$1");
-export function updateLabel(dsl: string, id: string, raw: string) {
+export function automaticLength(s: Source, q: Declaration) {
+  const a = s.notes.get(q.id)?.fields;
+  return (
+    (q.kind === "Segment" || q.kind === "Vector") &&
+    !rowLabel(s, q) &&
+    a?.labelAnchor != null &&
+    a.labelSide != null &&
+    a.labelOffset != null
+  );
+}
+export function updateLabel(dsl: string, id: string, raw: string, length = false) {
   const s = readSource(dsl),
     q = s.byId.get(id);
   if (!q) throw Error(id + " 객체를 찾을 수 없습니다.");
@@ -112,6 +122,13 @@ export function updateLabel(dsl: string, id: string, raw: string) {
     visible: true,
     label: text ? (upright ? quote(pointLabel(text)) : value) : undefined,
     ...(point && {labelPosition: note?.labelPosition ?? '"top"', pointSize: note?.pointSize ?? 0}),
+    // ClassGeo requires all three placement fields for a segment label. Keeping
+    // them after deleting the text requests a computed length, even on vectors.
+    ...((q.kind === "Segment" || q.kind === "Vector") && {
+      labelAnchor: text || length ? (note?.labelAnchor ?? '"middle"') : undefined,
+      labelSide: text || length ? (note?.labelSide ?? '"left"') : undefined,
+      labelOffset: text || length ? (note?.labelOffset ?? 10) : undefined,
+    }),
   });
 }
 

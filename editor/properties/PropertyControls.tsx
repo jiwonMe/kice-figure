@@ -116,14 +116,14 @@ type Scrub = {
 export function Numeric({
   chip,
   dial,
-  mixed,
+  mixed: sourceMixed,
   value: raw,
   name,
   bounds: range,
   change: write,
   onGestureEnd,
   allowFraction = false,
-  keyStep,
+  keyStep: sourceStep,
 }: {
   value: number
   name: string
@@ -137,13 +137,30 @@ export function Numeric({
   allowFraction?: boolean
   keyStep?: number
 }) {
-  const reveal = useProperty({ kind: 'number', name, value: raw, bounds: range, mixed, change: write })
+  const reveal = useProperty({
+    kind: 'number',
+    name,
+    value: raw,
+    bounds: range,
+    mixed: sourceMixed,
+    change: write,
+  })
   // Keep normalized alpha in the document and on the property store. Convert
   // only the display, drag, expression and keyboard units at the input edge.
-  const percent = !mixed && name.endsWith('불투명도') && range[0] === 0 && range[1] === 1
-  const value = percent ? Number((raw * 100).toFixed(10)) : raw
-  const bounds: typeof range = percent ? [0, 100, 100 * range[2]] : range
-  const change: typeof write = percent ? (v, key) => write(Number((v / 100).toFixed(12)), key) : write
+  const percent = name.endsWith('불투명도') && range[0] === 0 && range[1] === 1
+  const display = (n: number) => (percent ? Number((n * 100).toFixed(10)) : n)
+  const store = (n: number) => Number((n / 100).toFixed(12))
+  const value = display(raw)
+  const bounds: typeof range = percent ? [0, 100, display(range[2])] : range
+  const change: typeof write = percent ? (v, key) => write(store(v), key) : write
+  const keyStep = sourceStep == null ? undefined : display(sourceStep)
+  const mixed: MixedNumbers | undefined =
+    percent && sourceMixed
+      ? {
+          range: [display(sourceMixed.range[0]), display(sourceMixed.range[1])],
+          shift: (by, key) => sourceMixed.shift(store(by), key),
+        }
+      : sourceMixed
   const [draft, setDraft] = useState<string>()
   const [focused, focus] = useState(false)
   const [moving, drag] = useState(false)
@@ -311,7 +328,7 @@ export function Numeric({
         aria-label={chip ? '캔버스 ' + name : name}
         aria-invalid={invalid || undefined}
         aria-valuenow={value}
-        aria-valuetext={mixed ? '혼합 · ' + span : percent ? value + '%' : undefined}
+        aria-valuetext={mixed ? '혼합 · ' + span + (percent ? '%' : '') : percent ? value + '%' : undefined}
         placeholder={mixed ? (moving ? span : '혼합') : undefined}
         aria-valuemin={Math.min(value, lo)}
         aria-valuemax={Math.max(value, hi)}
@@ -346,7 +363,8 @@ export function Numeric({
             e.preventDefault()
             const from = (draft !== undefined ? parse(draft) : undefined) ?? value
             const jump = e.shiftKey ? 10 : e.altKey ? 0.1 : 1
-            const delta = (e.key === 'ArrowUp' ? 1 : -1) * (keyStep ?? Math.max(step, Math.min(1, step * 10))) * jump
+            const delta =
+              (e.key === 'ArrowUp' ? 1 : -1) * (keyStep ?? Math.max(step, Math.min(1, step * 10))) * jump
             if (mixed && draft === undefined) return mixed.shift(delta)
             const next = clamp(from + delta)
             change(next)

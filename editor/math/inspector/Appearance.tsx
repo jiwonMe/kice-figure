@@ -2,7 +2,7 @@ import { ArrowUp, Baseline, CircleDot, Eye, EyeOff, PaintBucket, Spline, type Lu
 import { Section } from '../../properties/PropertyControls'
 import { Pick } from '../../properties/DialFields'
 import { StudioSwitch as Toggle } from './StudioSwitch'
-import { displayLabel, rowLabel, updateLabel } from '../../../src/math/edit'
+import { automaticLength, displayLabel, rowLabel, updateLabel } from '../../../src/math/edit'
 import {
   pointKinds,
   quote,
@@ -161,6 +161,7 @@ export function Appearance({ draft: d, rows, numbers, switches }: Props) {
     .map(Number)
   const pointSize = byName('점 크기')
   const segment = only && ['Segment', 'Vector'].includes(q.kind)
+  const measured = segment && automaticLength(s, q)
   const segmentGap = +(note(q).labelOffset ?? 10)
   const angleGap = +(q.fields.labelOffset ?? 10)
   const labelPosition = options(rows, (r) => unquote(note(r).labelPosition ?? '"top"'))
@@ -246,6 +247,7 @@ export function Appearance({ draft: d, rows, numbers, switches }: Props) {
           icon={pointSize ? CircleDot : Baseline}
           summary={
             label ||
+            (measured ? '자동' : undefined) ||
             (pointSize
               ? pointSize.mixed
                 ? '혼합'
@@ -259,8 +261,16 @@ export function Appearance({ draft: d, rows, numbers, switches }: Props) {
             <TextField
               name={q.kind === 'Text' ? '내용' : '라벨'}
               value={label}
-              hint="A 또는 $x^2$"
+              hint={measured ? '길이 자동 표시 중' : 'A 또는 $x^2$'}
               save={(v) => edit(() => updateLabel(dsl, q.id, v))}
+            />
+          )}
+          {segment && !label && (
+            <Toggle
+              label={q.kind === 'Vector' ? '벡터 크기 자동 표시' : '선분 길이 자동 표시'}
+              hint="두 점 사이의 거리를 작도 좌표로 표시합니다. 직접 입력한 라벨이 우선합니다."
+              checked={measured}
+              onChange={(on) => edit(() => updateLabel(dsl, q.id, '', on))}
             />
           )}
           {control('글자 크기 pt')}
@@ -272,7 +282,7 @@ export function Appearance({ draft: d, rows, numbers, switches }: Props) {
               change={(v) => edit(() => annotate({ labelPosition: quote(v) }))}
             />
           )}
-          {!!label && segment && (
+          {(!!label || measured) && segment && (
             <>
               <Pick
                 label="라벨 기준"

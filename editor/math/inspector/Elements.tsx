@@ -5,7 +5,7 @@ import { propertyMatcher } from '../../properties/property-index'
 import { hasRelations, relations, describeRelation } from '../../../src/math/relations/spec'
 import { toggleIds } from '../../../src/math/manipulate'
 import { isFree } from '../../../src/math/source'
-import { rowLabel, displayLabel, kindTitle } from '../../../src/math/edit'
+import { automaticLength, rowLabel, displayLabel, kindTitle } from '../../../src/math/edit'
 import type { MathDraft } from '../useMathDraft'
 import { usePointView } from '../PointView'
 import { ElementIcon } from './ElementIcon'
@@ -21,7 +21,7 @@ function rowsFor(source: MathDraft['source']) {
     .map((q) => {
       const bound = linked.has(q.id)
       const kind = isFree(q) && bound ? '조건이 있는 점' : kindTitle(q)
-      const label = displayLabel(rowLabel(source, q))
+      const label = automaticLength(source, q) ? '길이 자동' : displayLabel(rowLabel(source, q))
       const name = labels.get(q.id) ?? q.id
       const hidden = source.notes.get(q.id)?.fields.visible === 'false' || q.fields.visible === 'false'
       return { q, bound, kind, label, name, hidden }

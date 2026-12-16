@@ -273,6 +273,19 @@ export function engineInput(source: Source, engine: "upmath" | "mathjax") {
     if (/^\s*@(let|solve)\s*:/.test(line) && line.includes("#")) return fragments(line, "#")[0];
     return line;
   });
+  // The print preset makes hatched strokes opaque, even with a fillOpacity.
+  // Composite the ink onto paper before print conversion. Preserve the source,
+  // line numbers, and any expressions controlled by the solver.
+  for (const q of source.rows) {
+    const f = q.fields;
+    if (q.kind !== "FillRegion" || unquote(f.pattern) !== "hatch") continue;
+    const opacity = +f.fillOpacity,
+      color = +(f.fillColor ?? 2328304);
+    if (!(opacity >= 0 && opacity < 1 && Number.isInteger(color))) continue;
+    const tone = ((color >> 16) & 255) * 0.2126 + ((color >> 8) & 255) * 0.7152 + (color & 255) * 0.0722;
+    const gray = Math.round(255 - opacity * (255 - tone));
+    lines[q.index] = formatRow(q, {fillColor: gray * 0x010101, fillOpacity: 1});
+  }
   if (!lines.some((t) => t.trim() && !t.trim().startsWith("#"))) throw Error("도면에 점이나 경로를 추가하세요.");
   const where = source.meta.get("mathRenderer")?.index ?? source.meta.get("printWidthMm")?.index;
   const directive = '@mathRenderer: "' + engine + '"';
