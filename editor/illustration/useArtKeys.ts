@@ -41,8 +41,8 @@ export function useArtKeys(s: Ink, a: Art, save: () => void, blocked: boolean) {
     else if (mod) return
     else if (k === ' ' && !(e.target as Element).matches('button:focus-visible')) s.hold(true)
     else if (k === '0') s.reset()
-    else if (k === '=' || k === '+') s.magnify(Math.min(16, s.zoom * 1.2))
-    else if (k === '-') s.magnify(Math.max(0.16, s.zoom / 1.2))
+    else if (k === '=' || k === '+') s.camera.current?.magnify(1.2)
+    else if (k === '-') s.camera.current?.magnify(1 / 1.2)
     else if (k === 'w') s.mode(s.view === 'print' ? 'edit' : 'print')
     else if (tool) s.activate(tool)
     else if (s.view !== 'edit') return

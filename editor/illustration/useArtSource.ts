@@ -121,7 +121,7 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
   }
   function file(f: File, what = target.current) {
     return run('이미지를 여는 중', async (signal) => {
-      const art = await prepareImage(f, false, what === 'ref' ? 1800 : 4096)
+      const art = await prepareImage(f, what === 'ref' ? 'reference' : 'plate')
       signal.throwIfAborted()
       if (what === 'ref') {
         ref(art.url)
@@ -172,7 +172,7 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
       return
     }
     return run('삽화 요청을 준비하는 중', async (signal) => {
-      const input = reference ? (await prepareImage(reference, false, 1800)).url : undefined
+      const input = reference ? (await prepareImage(reference, 'reference')).url : undefined
       signal.throwIfAborted()
       const job = illustrationPrompt(prompt, style, !!input, arrows)
       work(input ? '참고 그림을 바탕으로 다시 그리는 중' : '평가원식 삽화를 그리는 중')
@@ -181,7 +181,7 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
         const raw = await connection.run({ prompt: job, reference: input, ratio, resolution }, signal)
         signal.throwIfAborted()
         work('인쇄용 흑백으로 정리하는 중')
-        const art = await prepareImage(raw, true)
+        const art = await prepareImage(raw, 'exam')
         signal.throwIfAborted()
         offer(art, true)
         metric('Illustration API', { wire, result: input ? 'edited' : 'created' })

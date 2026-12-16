@@ -35,7 +35,7 @@ import {
   type MouseEvent,
 } from 'react'
 import { ContextMenu } from 'radix-ui'
-import { koreaMap } from '../../src/maps/korea-map'
+import { flushSync } from 'react-dom'
 import { WaterPreview } from './WaterChooser'
 import { InlinePlace } from './PlaceLabel'
 import { InlineReadout } from './ReadoutControls'
@@ -50,10 +50,12 @@ import { junctionOwner } from '../../src/maps/map-junction'
 import { mapItems } from '../../src/maps/map-labels'
 import { cardViewport } from '../../src/maps/card-edit'
 import { pinLocation } from '../../src/maps/pin-coordinates'
-import { worldMap } from '../../src/maps/world-map'
 import { fontOf, mapRound, moveMap, type MapPoint } from '../../src/maps/map-edit'
 import { inBox, marquee, type MapPart, type MapTarget } from '../../src/maps/map-drag'
-import { coarse, paint, type MapMark } from './map-preview'
+import type { MapMark } from './map-preview'
+import { MapLayer, Terrain } from './MapLayer'
+import { canTrack } from './vector-camera'
+import { projectionQueue } from './projection-queue'
 import { RouteGrips } from './RouteControls'
 import { Areas, Markers, MapFurniture, InlineLabel } from './MapOverlay'
 import { Context, Tools, ZoomTools } from './MapTools'
@@ -62,12 +64,16 @@ import { DistrictOverlay, DistrictInput } from './DistrictOverlay'
 import { styleDistrict } from './district-actions'
 import { modifier, toggle, union, type Studio } from './useMapStudio'
 
+type CameraChange = { map: MapMark; key?: string }
+type CameraView = CameraChange & { base: MapMark; prior?: CameraChange[] }
+type ContinuePan = { map: MapMark; resume(map?: MapMark): void }
 type Gesture = {
   pointer: number
   touch: boolean
   at: MapPoint
   target: MapTarget
   start: MapMark
+  continuation?: ContinuePan
   ids: string[]
   add: boolean
   moved: boolean
@@ -79,14 +85,6 @@ type Gesture = {
 }
 type Sample = ReturnType<typeof mapSample>
 type Ghost = RoutePoint & { contact?: Snap }
-const Layer = memo(function Layer({ m, quick }: { m: MapMark; quick: boolean }) {
-  const g = useRef<SVGGElement>(null)
-  useLayoutEffect(() => {
-    const layer = m.type === 'worldMap' ? worldMap(m, quick ? coarse : undefined) : koreaMap(m)
-    paint(g.current!, layer.marks ?? [])
-  }, [m, quick])
-  return <g ref={g} pointerEvents="none" data-map-layer="true" />
-})
 function local(el: SVGSVGElement, e: { clientX: number; clientY: number }) {
   const pos = new DOMPoint(e.clientX, e.clientY).matrixTransform(el.getScreenCTM()!.inverse())
   return { x: pos.x, y: pos.y }
@@ -103,11 +101,37 @@ function hit(el: EventTarget | null): MapTarget {
     normal: item?.dataset.x == null ? undefined : { x: Number(item.dataset.x), y: Number(item.dataset.y) },
   }
 }
+// Keep the hit paths mounted during a camera gesture. Their positions are
+// stale until projection settles, so the parent hides them as one group.
+const MapTargets = memo(function MapTargets({ s, u, select }: { s: Studio; u: number; select: boolean }) {
+  const { m } = s
+  return (
+    <>
+      <Areas s={s} />
+      {select && (
+        <>
+          <ZonePaths m={m} s={s} u={u} />
+          <RoutePaths m={m} s={s} u={u} />
+          <RouteGrips m={m} u={u} />
+        </>
+      )}
+      <Markers s={s} items={overviewItems(m, s.items)} u={u} />
+      <MapFurniture m={m} u={u} />
+      <PieKeyOverlay s={s} />
+      <WindLegendOverlay s={s} />
+      <DetailOverlay s={s} u={u} />
+      <DistrictOverlay s={s} u={u} />
+      {m.type === 'koreaMap' && <LensOverlay m={m} s={s} u={u} />}
+    </>
+  )
+})
+
 export function MapCanvas({ s }: { s: Studio }) {
   const { m, mode } = s
   const host = useRef<HTMLDivElement>(null)
   const svg = useRef<SVGSVGElement>(null)
   const gesture = useRef<Gesture | undefined>(undefined)
+  const recheck = useRef<Event | undefined>(undefined)
   const contextTarget = useRef<{ target: MapTarget; x: number; y: number; time: number } | undefined>(undefined)
   const next = useRef<Sample | undefined>(undefined)
   const frame = useRef(0)
@@ -117,6 +141,8 @@ export function MapCanvas({ s }: { s: Studio }) {
   const [ghost, aim] = useState<Ghost>()
   const [rightClick, setRightClick] = useState<{ point: MapPoint; part: MapPart }>()
   const [gesturePreview, show] = useState<MapMark>()
+  const projectPan = useRef<((map: MapMark) => void) | undefined>(undefined)
+  const continuePan = useRef<(() => ContinuePan | undefined) | undefined>(undefined)
   const preview = gesturePreview ?? s.cardDraft
   const [spot, point] = useState<MapPoint>()
   const [z, fit] = useState(1)
@@ -134,7 +160,11 @@ export function MapCanvas({ s }: { s: Studio }) {
   const lining = tool === 'border' && mode === 'edit' && m.type === 'worldMap'
   const frontier = useDrawnGrip(s)
   const view = preview ?? frontier?.preview ?? (lining ? s.border.preview : undefined) ?? draft
-  const fast = s.zooming || !!(preview && (g?.target.part === 'pan' || g?.target.part.startsWith('detail')))
+  // A wheel preview has no pointer gesture. Keep it local to this canvas
+  // so the studio can retain its hit geometry until the view is committed.
+  const zooming = !!gesturePreview && !g
+  const fast = zooming || !!(preview && (g?.target.part === 'pan' || g?.target.part.startsWith('detail')))
+  const terrain = !print && s.atlas.ready && canTrack(view)
   const multiple = (e: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean }) => modifier(e) || s.additive
   const editingHub = s.editId.startsWith('hub:')
   const editingBadge = s.editId.startsWith('badge:')
@@ -154,7 +184,7 @@ export function MapCanvas({ s }: { s: Studio }) {
           Math.abs(pos[1]).toFixed(m.type === 'koreaMap' ? 4 : 1) + '°' + (pos[1] >= 0 ? 'N' : 'S'),
         ].join('  ')
       : ''
-  function cancel() {
+  function release() {
     if (frame.current) cancelAnimationFrame(frame.current)
     frame.current = 0
     next.current = undefined
@@ -167,6 +197,11 @@ export function MapCanvas({ s }: { s: Studio }) {
     point(undefined)
     trace([])
     aim(undefined)
+  }
+  function cancel() {
+    const held = gesture.current?.continuation
+    release()
+    held?.resume()
   }
   const fitSource = s.cardDraft ?? m
   const fitItems = useMemo(
@@ -189,48 +224,139 @@ export function MapCanvas({ s }: { s: Studio }) {
     return () => observer.disconnect()
   }, [fitWidth, fitHeight])
   useEffect(() => {
-    let timer = 0
     const el = svg.current!
+    let timer = 0, wheelFrame = 0
+    let zoom: CameraView | undefined
+    const queue = projectionQueue()
+    function stopFrames() {
+      window.clearTimeout(timer)
+      cancelAnimationFrame(wheelFrame)
+      wheelFrame = 0
+    }
+    function remember({ prior, map, key }: CameraView) {
+      return [...(prior ?? []).slice(-79), { map, key }]
+    }
+    function settle() {
+      if (!zoom) return
+      const { base, map, key, prior } = zoom
+      const studio = state.current
+      zoom = undefined
+      stopFrames()
+      if (studio.m === base) {
+        // React batches the history writes. Only the final camera needs
+        // hit paths, but each completed pan still has its own undo step.
+        for (const step of prior ?? []) studio.change(step.map, studio.ids, step.key)
+        studio.change(map, studio.ids, key)
+      }
+      show(undefined)
+    }
+    function project() {
+      const view = zoom
+      if (!view) return
+      const { base, map } = view
+      if (map.type !== 'worldMap' || base.type !== 'worldMap' || !canTrack(map)) return settle()
+      queue.run({
+        map,
+        redraw: Math.abs(map.scale / base.scale - 1) > 1e-8,
+        current: () => zoom === view,
+        commit: settle,
+      })
+    }
+    projectPan.current = (map) => {
+      zoom = { base: state.current.m, map }
+      show(map)
+      project()
+    }
+    // A second pan can start while the worker is projecting the previous
+    // one. Keep the current view on screen and invalidate that reply. On
+    // Escape, only discard the unfinished gesture.
+    continuePan.current = () => {
+      const held = zoom
+      if (!held || held.base !== state.current.m) return
+      zoom = undefined
+      stopFrames()
+      show(held.map)
+      return {
+        map: held.map,
+        resume(map) {
+          zoom = map ? { base: held.base, map, prior: remember(held) } : { ...held }
+          show(zoom.map)
+          project()
+        },
+      }
+    }
+    // A save, undo or new drag must see even the last wheel delta before
+    // the idle timer. Do not rebuild the inspector/history for each sample.
+    function flush(e: Event) {
+      if (!zoom) return
+      const studio = state.current
+      if (e instanceof KeyboardEvent && ['Shift', 'Alt', 'Control', 'Meta', ' '].includes(e.key)) return
+      if (e instanceof window.PointerEvent && e.isPrimary && e.target instanceof Node && el.contains(e.target) &&
+          (e.button === 1 || (e.button === 0 && (studio.space || studio.tool === 'hand'))) &&
+          !studio.editId && zoom.base === studio.m && zoom.map.type === 'worldMap' && canTrack(zoom.map)) return
+      // Pointer targeting has already happened on the temporary sheet.
+      // Resolve it again after the committed hit regions have mounted.
+      if (e.type === 'pointerdown' && e.target === el) recheck.current = e
+      flushSync(settle)
+    }
     function wheel(e: WheelEvent) {
       const studio = state.current
       if (studio.mode === 'print' || studio.editId || gesture.current) return
-      if (studio.cancelDrag.current) {
-        e.preventDefault()
-        return
-      }
       e.preventDefault()
-      const p = local(el, e)
+      if (studio.cancelDrag.current) return
       const pixels = e.deltaY * (e.deltaMode ? 16 : 1)
       const factor = Math.exp(Math.max(-0.55, Math.min(0.55, -pixels * 0.002)))
       if (factor === 1) return
-      studio.spin(true)
-      const detail = studio.m.type === 'worldMap' ? detailAt(studio.m, p) : lensAt(studio.m, p)
-      if (detail >= 0 && studio.m.type === 'worldMap') {
+      const p = local(el, e)
+      const base = studio.m
+      const m = zoom?.base === base ? zoom.map : base
+      const prior = zoom?.base === base ? zoom.key ? zoom.prior : remember(zoom) : undefined
+      const detail = m.type === 'worldMap' ? detailAt(m, p) : lensAt(m, p)
+      if (!zoom && studio.hover) studio.highlight('')
+      if (detail >= 0 && m.type === 'worldMap') {
         studio.focusDetail(detail)
-        studio.change(zoomDetail(studio.m, detail, factor, p), studio.ids, 'detail-wheel-' + detail)
-      } else if (detail >= 0 && studio.m.type === 'koreaMap') {
+        zoom = { base, map: zoomDetail(m, detail, factor, p), key: 'detail-wheel-' + detail }
+      } else if (detail >= 0 && m.type === 'koreaMap') {
         studio.focusDetail(detail)
-        studio.change(zoomLens(studio.m, detail, factor, p), studio.ids, 'lens-wheel-' + detail)
-      } else studio.change(moveMap(studio.m, p, p, factor), studio.ids, 'wheel')
-      studio.highlight('')
+        zoom = { base, map: zoomLens(m, detail, factor, p), key: 'lens-wheel-' + detail }
+      } else zoom = { base, map: moveMap(m, p, p, factor), key: 'wheel', prior }
+      if (!wheelFrame) wheelFrame = requestAnimationFrame(() => {
+        wheelFrame = 0
+        if (zoom?.base === state.current.m) show(zoom.map)
+      })
       window.clearTimeout(timer)
-      timer = window.setTimeout(() => state.current.spin(false), 140)
+      timer = window.setTimeout(project, 140)
+    }
+    function blur() {
+      if (gesture.current) state.current.cancelDrag.current?.()
+      settle()
     }
     el.addEventListener('wheel', wheel, { passive: false })
+    window.addEventListener('pointerdown', flush, true)
+    window.addEventListener('keydown', flush, true)
+    window.addEventListener('blur', blur)
     return () => {
       el.removeEventListener('wheel', wheel)
-      window.clearTimeout(timer)
+      window.removeEventListener('pointerdown', flush, true)
+      window.removeEventListener('keydown', flush, true)
+      window.removeEventListener('blur', blur)
+      continuePan.current = projectPan.current = undefined
+      queue.dispose()
+      stopFrames()
       cancelAnimationFrame(frame.current)
       state.current.cancelDrag.current = null
     }
   }, [])
   function down(e: PointerEvent<SVGSVGElement>) {
     contextTarget.current = undefined
-    if (print || s.zooming || !e.isPrimary || gesture.current) return
+    if (print || !e.isPrimary || gesture.current) return
+    if (zooming && e.button !== 1 && tool !== 'hand') return
+    const here = hit(recheck.current === e.nativeEvent ? document.elementFromPoint(e.clientX, e.clientY) : e.target)
+    recheck.current = undefined
     // Browsers can round contextmenu coordinates to whole CSS pixels. Near a
     // boundary that can put the menu in a different region than pointerdown.
     if (e.button === 2)
-      contextTarget.current = { target: hit(e.target), x: e.clientX, y: e.clientY, time: e.timeStamp }
+      contextTarget.current = { target: here, x: e.clientX, y: e.clientY, time: e.timeStamp }
     if (e.button > 1) return
     if (s.editId) {
       const focused = document.activeElement
@@ -240,7 +366,6 @@ export function MapCanvas({ s }: { s: Studio }) {
     e.preventDefault()
     e.currentTarget.focus({ preventScroll: true })
     const at = local(e.currentTarget, e)
-    const here = hit(e.target)
     const inside = here.detail
     let target: MapTarget = here
     if (lensPart(here.part)) s.focusDetail(Number(here.id))
@@ -273,12 +398,14 @@ export function MapCanvas({ s }: { s: Studio }) {
               : tool === 'point' || tool === 'route'
                 ? 'place'
                 : 'box'
+    const continuation = target.part === 'pan' ? continuePan.current?.() : undefined
     const start = {
       pointer: e.pointerId,
       touch: e.pointerType === 'touch',
       at,
       target,
-      start: m,
+      start: continuation?.map ?? m,
+      continuation,
       ids: s.ids,
       add: multiple(e),
       moved: false,
@@ -355,7 +482,7 @@ export function MapCanvas({ s }: { s: Studio }) {
     }
   }, [])
   function move(e: PointerEvent<SVGSVGElement>) {
-    if (print || s.zooming) return
+    if (print || (zooming && !gesture.current)) return
     const g = gesture.current,
       p = local(e.currentTarget, e)
     if (!g) {
@@ -397,7 +524,12 @@ export function MapCanvas({ s }: { s: Studio }) {
     const at = g.at,
       p = local(e.currentTarget, e)
     const { part, id } = g.target
-    cancel()
+    release()
+    if (g.continuation) {
+      g.continuation.resume(g.moved ? moveOnMap(s, g, zf, mapSample(p, e)) : undefined)
+      if (g.moved) s.feature('drag')
+      return
+    }
     if (g.action === 'ink' && g.samples) {
       if (g.moved) {
         const end = s.pen.snap(p, 1 / zf, e)
@@ -449,7 +581,8 @@ export function MapCanvas({ s }: { s: Studio }) {
               !s.ids.includes(id)
             ? [id]
             : s.ids
-      s.change(map, part === 'district' ? [] : selected)
+      if (part === 'pan' && map.type === 'worldMap' && canTrack(map) && projectPan.current) projectPan.current(map)
+      else s.change(map, part === 'district' ? [] : selected)
       if (part === 'district') s.selectDistricts([id])
       s.feature('drag')
     } else if (g.moved && g.action === 'box') {
@@ -593,6 +726,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                 transform: shiftX || shiftY ? `translate(${shiftX * zf}px,${shiftY * zf}px)` : undefined,
               }}
             >
+              {terrain && <Terrain m={view} quick={fast} z={zf} origin={m} paths={s.paths} />}
               <svg
                 ref={svg}
                 className="ms-sheet"
@@ -763,13 +897,13 @@ export function MapCanvas({ s }: { s: Studio }) {
                       pointerEvents="none"
                     />
                   )}
-                {s.atlas.ready &&
+                {terrain ? null : s.atlas.ready &&
                 view.type === 'worldMap' &&
                 view.divisions?.country === 'world' &&
                 !coordinateGrid(view) ? (
                   <ProvinceMotion m={view} quick={fast} />
                 ) : (
-                  <Layer
+                  <MapLayer
                     m={
                       s.atlas.ready
                         ? view
@@ -791,24 +925,10 @@ export function MapCanvas({ s }: { s: Studio }) {
                   </>
                 )}
                 {scope && lining && s.atlas.ready && <BoundarySurface s={s} m={m} u={1 / zf} />}
-                {scope && !lining && (tool !== 'paint' || mode !== 'edit') && (
-                  <>
-                    <Areas s={s} />
-                    {tool === 'select' && (
-                      <>
-                        <ZonePaths m={m} s={s} u={1 / zf} />
-                        <RoutePaths m={m} s={s} u={1 / zf} />
-                        <RouteGrips m={m} u={1 / zf} />
-                      </>
-                    )}
-                    <Markers s={s} items={overviewItems(m, s.items)} u={1 / zf} />
-                    <MapFurniture m={m} u={1 / zf} />
-                    <PieKeyOverlay s={s} />
-                    <WindLegendOverlay s={s} />
-                    <DetailOverlay s={s} u={1 / zf} />
-                    <DistrictOverlay s={s} u={1 / zf} />
-                    {m.type === 'koreaMap' && <LensOverlay m={m} s={s} u={1 / zf} />}
-                  </>
+                {(scope || (terrain && fast)) && !lining && (tool !== 'paint' || mode !== 'edit') && (
+                  <g display={scope ? undefined : 'none'}>
+                    <MapTargets s={s} u={1 / zf} select={tool === 'select'} />
+                  </g>
                 )}
                 {scope && m.type === 'worldMap' && s.waterFocus && <WaterPreview m={m} focus={s.waterFocus} />}
                 {!print && !fast && tool === 'select' && (!preview || g?.road) && (

@@ -6,6 +6,7 @@ import {
   layerLocks,
   setLayerLocks,
   lockOwner,
+  orderedLayers,
   selectLayers,
   layerRange,
   canUngroup,
@@ -53,6 +54,16 @@ const group = (marks: unknown[], x = 0, y = 0) => ({
 const figure = (...marks: unknown[]) => assertFigureSchema({figureVersion: 1, page: {width: 220, height: 150}, marks});
 const contents = (d: FigureSpec, scope = "") => node(d, scope).marks.map((m: RecordNode) => m.name ?? m.type);
 const empty = new Set<string>();
+
+test("batch selection preserves the order of repeated, nested and superseded picks", () => {
+  const ids = ["", "0", "0.1", "0.1.1", "0.2", "0.10", "1", "10"];
+  for (const a of ids) for (const b of ids) for (const c of ids) for (const d of ids) {
+    const picks = [a, b, c, d];
+    assert.deepEqual(orderedLayers(picks), picks.reduce<string[]>((out, id) => addLayer(out, id), []));
+  }
+  const siblings = Array.from({length: 1000}, (_, i) => "2." + i);
+  assert.deepEqual(orderedLayers([...siblings, "0", "2", "2.9", ...siblings]), ["0", ...siblings]);
+});
 
 test("additive, range and deep selections never contain both an ancestor and its child", () => {
   const d = figure(group([rect("a"), rect("b"), rect("c")]), rect("d"), rect("e"));

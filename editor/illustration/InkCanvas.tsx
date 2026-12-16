@@ -1,7 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { Minus, Plus, Maximize2 } from 'lucide-react'
 import type { BitmapPlateMark as Plate, DiagramPoint as Point } from '../../src/types'
 import { plateGeometry } from '../../src/illustration/bitmap-geometry'
+import { displayImages } from '../canvas/display-images'
 import type { Size } from '../../src/illustration/bitmap-edit'
 import type { Ink } from './useInk'
 import { InkNote } from './InkNote'
@@ -68,6 +69,9 @@ function Inline({ s, m, i, z, origin }: { s: Ink; m: Plate; i: number; z: number
 }
 export function InkCanvas({ s, m, page }: { s: Ink; m: Plate; page: Size }) {
   const host = useRef<HTMLDivElement>(null)
+  const board = useRef<SVGSVGElement>(null)
+  useLayoutEffect(() => displayImages(board.current!), [m.url])
+  const [camera, aim] = useState({ zoom: 1, x: 0, y: 0 })
   const [size, set] = useState<Size>({ width: 1, height: 1 })
   useLayoutEffect(() => {
     const el = host.current!
@@ -79,21 +83,25 @@ export function InkCanvas({ s, m, page }: { s: Ink; m: Plate; page: Size }) {
   }, [])
   const { width: w, height: h } = size
   const fit = Math.max(0.0001, Math.min((w - 38) / m.width, (h - 88) / m.height))
-  const z = fit * s.zoom
+  const z = fit * camera.zoom
   const cx = w / 2,
     cy = h / 2 - 20
-  const x = cx - (m.width * z) / 2 + s.pan.x,
-    y = cy - (m.height * z) / 2 + s.pan.y
-  const { guide, menu, popup, area, events } = useInkGestures(s, m, z, { x, y })
+  const x = cx - (m.width * z) / 2 + camera.x,
+    y = cy - (m.height * z) / 2 + camera.y
+  const slide = (p: Point) => aim(c => ({ ...c, ...p }))
+  const { guide, menu, popup, area, events, draft } = useInkGestures(s, m, z, { x, y }, camera, slide)
   const edit = s.view === 'edit'
-  const active = s.draft ?? m
+  const active = draft ?? m
   const tool = s.holding || !edit ? 'hand' : s.tool
-  function zoom(factor: number, p = { x: cx, y: cy }) {
-    const next = Math.max(0.16, Math.min(16, s.zoom * factor))
-    const k = next / s.zoom
-    s.slide({ x: (p.x - cx) * (1 - k) + s.pan.x * k, y: (p.y - cy) * (1 - k) + s.pan.y * k })
-    s.magnify(next)
+  function zoom(factor: number, p: Point = { x: cx, y: cy }) {
+    aim(c => {
+      const zoom = Math.max(0.16, Math.min(16, c.zoom * factor))
+      if (zoom === c.zoom) return c
+      const k = zoom / c.zoom
+      return { zoom, x: (p.x - cx) * (1 - k) + c.x * k, y: (p.y - cy) * (1 - k) + c.y * k }
+    })
   }
+  useImperativeHandle(s.camera, () => ({ reset: () => aim({ zoom: 1, x: 0, y: 0 }), magnify: zoom }), [cx, cy])
   useEffect(() => {
     const el = host.current!
     function wheel(e: WheelEvent) {
@@ -110,9 +118,13 @@ export function InkCanvas({ s, m, page }: { s: Ink; m: Plate; page: Size }) {
   })
   return (
     <div ref={host} className="ink-viewport" data-tool={tool}>
-      <svg width="100%" height="100%" aria-label="삽화 주석 캔버스" className="ink-board" {...events}>
+      <div
+        aria-hidden="true"
+        className="ink-paper"
+        style={{ left: x - m.x * z, top: y - m.y * z, width: page.width * z, height: page.height * z }}
+      />
+      <svg ref={board} width="100%" height="100%" aria-label="삽화 주석 캔버스" className="ink-board" {...events}>
         <g transform={`translate(${x},${y}) scale(${z})`}>
-          <rect className="ink-paper" x={-m.x} y={-m.y} width={page.width} height={page.height} fill="#fff" />
           <image
             href={m.url}
             width={m.width}
@@ -167,7 +179,7 @@ export function InkCanvas({ s, m, page }: { s: Ink; m: Plate; page: Size }) {
           <Minus />
         </button>
         <button data-ui-hint="" aria-description="기본 배율로" onClick={s.reset}>
-          {Math.round(s.zoom * 100)}%
+          {Math.round(camera.zoom * 100)}%
         </button>
         <button data-ui-hint="" aria-label="확대" onClick={() => zoom(1.25)}>
           <Plus />

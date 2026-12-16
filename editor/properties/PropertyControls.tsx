@@ -188,6 +188,26 @@ export function Numeric({
     const rounded = !allowFraction && !percent && step >= 1 ? Math.round(v) : Number(v.toFixed(10))
     return Math.min(Math.max(hi, value), Math.max(Math.min(lo, value), rounded))
   }
+  function sample(e: Pick<PointerEvent, 'clientX' | 'altKey' | 'shiftKey'>) {
+    const s = scrub.current
+    if (!s) return
+    const dx = e.clientX - s.x
+    if (!s.moved && Math.abs(dx) < 2) return
+    s.moved = true
+    const factor = e.shiftKey ? 10 : e.altKey ? 0.1 : 1
+    const delta = Math.round(dx * factor) * step
+    if (s.mixed) {
+      if (s.last === s.start + delta) return
+      s.last = s.start + delta
+      s.mixed.shift(delta, s.key)
+      return
+    }
+    const next = clamp(s.start + delta)
+    if (s.last === next) return
+    s.last = next
+    setDraft(String(next))
+    change(next, s.key)
+  }
   function cancel() {
     const gesture = scrub.current
     if (!gesture) return
@@ -282,29 +302,11 @@ export function Numeric({
           }
           drag(true)
         }}
-        onPointerMove={(e) => {
-          const s = scrub.current
-          if (!s) return
-          const dx = e.clientX - s.x
-          if (!s.moved && Math.abs(dx) < 2) return
-          s.moved = true
-          const factor = e.shiftKey ? 10 : e.altKey ? 0.1 : 1
-          const delta = Math.round(dx * factor) * step
-          if (s.mixed) {
-            if (s.last === s.start + delta) return
-            s.last = s.start + delta
-            s.mixed.shift(delta, s.key)
-            return
-          }
-          const next = clamp(s.start + delta)
-          if (s.last === next) return
-          s.last = next
-          setDraft(String(next))
-          change(next, s.key)
-        }}
+        onPointerMove={sample}
         onPointerCancel={cancel}
         onLostPointerCapture={cancel}
-        onPointerUp={() => {
+        onPointerUp={(e) => {
+          sample(e)
           const s = scrub.current
           if (!s) return
           scrub.current = null
@@ -317,7 +319,7 @@ export function Numeric({
           }
         }}
       >
-        <span>{chip ?? name}</span>
+        <span className="num-label">{chip ?? name}</span>
         {!chip && !coordinate && compact !== name && <b aria-hidden="true">{compact}</b>}
       </span>
       {mode === 'stepper' && <StepButton {...accessories} direction={-1} />}

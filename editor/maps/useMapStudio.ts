@@ -141,7 +141,6 @@ export function useMapStudio(
   const [sectionOpen, openSection] = useState(false)
   const [panel, side] = useState<'regions' | 'options' | 'canvas'>('canvas')
   const [space, hold] = useState(false)
-  const [zooming, spin] = useState(false)
   const [routeStart, from] = useState<number>()
   const search = useRef<HTMLInputElement>(null)
   const cancelDrag = useRef<(() => void) | null>(null)
@@ -157,8 +156,8 @@ export function useMapStudio(
   const names = useMemo(() => new Map(places.map((p) => [p.id, p])), [places])
   const rows = useMemo(() => new Map(rowsOf(m).map((r) => [r.id, resolveCategory(r, m.categories)])), [m])
   const paths = useMemo(
-    () => (m.type === 'koreaMap' ? koreaPaths(m) : zooming ? [] : worldPaths(m)),
-    [m, zooming, atlas.ready],
+    () => (m.type === 'koreaMap' ? koreaPaths(m) : worldPaths(m)),
+    [m, atlas.ready],
   )
   const items = useMemo(() => mapItems(m, paths), [m, paths])
   const byId = useMemo(() => new Map(items.map((q) => [q.id, q])), [items])
@@ -662,8 +661,6 @@ export function useMapStudio(
     cancelPen,
     feature,
     atlas,
-    zooming,
-    spin,
     ids,
     districts,
     selectDistricts,
@@ -678,7 +675,7 @@ export function useMapStudio(
     drawBoundary,
     enlarge,
     enclose,
-    canEnclose: !!ids.length && !drawing && atlas.ready && !zooming,
+    canEnclose: !!ids.length && !drawing && atlas.ready,
     enlargeLabel,
     enlargeSelection,
     detailIndex,

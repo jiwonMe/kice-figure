@@ -8,6 +8,8 @@
 
 체크아웃에서 `npm ci` 후 `npm run dev`로 실행한다. React + TypeScript, shadcn/ui, DialKit을 사용한다. `npm run editor:check`는 에디터 타입 검사, `npm run editor:build`는 원본 기출 이미지까지 포함한 정적 빌드(`dist/editor`), `npm run editor:preview`는 빌드 결과 확인용이다.
 
+`npm run editor:perf -- --check`로 레이어 이동·크기 조절, 속성 입력, 이미지, 작도, 지도 편집 중의 화면 갱신 속도를 검사한다. [편집 성능과 화질 확인](docs/editor-performance.md)에 프레임별 검사와 이미지 원본 보존 테스트를 정리했다.
+
 - 새 문서는 빈 아트보드에서 시작한다. 아트보드의 빠른 추가, 하단 **+ 추가**, 레이어 옆 **+** 또는 단축키 **I**로 지도, 그래프, 표, 도형, 텍스트, 이미지 등을 삽입한다. 추가한 오브젝트는 현재 아트보드에서 독립적으로 편집되고 실행 취소할 수 있다.
 - **통합과학**에서 [통합과학 1·2 실험 18개](examples/illustrations/integrated/README.md)를 열고 장치를 끌거나 그래프에서 측정 지점을 고른다. **도판에 넣기**로 장치·그래프·측정표를 함께 넣은 뒤 실험 조건을 다시 바꿀 수 있다. 넣기 전에 닫은 실험은 같은 파일 탭에서 [**I → 실험 이어서 하기**](docs/inspector.md)로 다시 연다. **그룹 해제**로 개별 요소를 편집하거나 **I → 실험 부품**에서 [부품 25개](examples/illustrations/integrated/parts.svg)를 따로 꺼낸다.
 - **노면 응답 실험실**에서 한 바퀴가 받치는 차체 질량, 스프링 강성, 감쇠비와 주행 조건을 바꾸며 차체의 응답을 비교한다. 차체와 바퀴, 용수철, 그래프 두 개와 결과표를 [한 그룹으로 넣을 수 있다](examples/illustrations/suspension/README.md).

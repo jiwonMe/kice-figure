@@ -473,7 +473,7 @@ export function applyTypography(svg: string, vegaSpec: Spec): string {
   const settings = printSettings(vegaSpec);
   const measurementMarks: unknown = isRecord(vegaSpec.usermeta) && vegaSpec.usermeta.kiceFigureMeasurementMarks;
   const names = Array.isArray(measurementMarks) ? measurementMarks : [];
-  if (!settings && !names.length && !svg.includes('<tspan x="0" dy="')) return svg;
+  if (!names.length && (!svg.includes("<text") || (!settings && !svg.includes('<tspan x="0" dy="')))) return svg;
   const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
   // Vega needs these nodes' live bounds for layout. Once positions are final,
   // omit the duplicate text from document search, copy/paste and SVG imports.

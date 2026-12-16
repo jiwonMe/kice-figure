@@ -75,7 +75,10 @@
   cursor: grabbing;
 }
 .ink-paper {
-  filter: drop-shadow(0 0 1px #0002) drop-shadow(0 3px 6px #0001);
+  position: absolute;
+  pointer-events: none;
+  background: white;
+  box-shadow: 0 0 1px #0002, 0 3px 6px #0001;
 }
 .ink-board .art-note[data-active='false']:hover .art-hit {
   stroke: #0d99ff26;

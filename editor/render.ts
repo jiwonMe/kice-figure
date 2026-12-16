@@ -7,22 +7,40 @@ import type { TextSources } from '../src/print/text-source'
 import type { FigureMark } from '../src/types'
 import { loader, parse, View } from 'vega'
 import DOMPurify from 'dompurify'
+import { compactImages, type ImageSources } from './canvas/display-images'
 import { compileFigureInput, type MarkSources } from '../src/compile'
 import { renderPrintView, applyTypography } from '../src/print/typography'
-import { child, node, type Document } from './model'
+import { printPage } from '../src/workspace/artboard'
+import { child, node, type Change, type Document, type Path, type RecordNode } from './model'
 
-type Scene = { name?: string; items: GroupItem[] }
+type Scene = { name?: string; marktype?: string; items: GroupItem[] }
 type GroupItem = { items: Scene[]; context?: { scales: Record<string, { value: Scale }> } }
 export type Scale = ((n: number) => number) & { invert?: (n: number) => number }
 export type Drawing = {
   svg: string
+  display?: { svg: string; sources: ImageSources }
   text?: LabelMap
   width: number
   height: number
   scales: Map<string, Scale>
-  // Absolute coordinates for map moves since the last Vega render. Frames
-  // share the immutable SVG string; undo only needs the previous positions.
-  positions?: ReadonlyMap<string, { x: number; y: number }>
+  // A lowered group has an absolute origin. A primitive retains its path
+  // coordinates and gets an offset relative to the last full Vega render.
+  positions?: ReadonlyMap<string, { x: number; y: number; offset?: boolean }>
+}
+
+// The SVG renderer only needs a URL and dimensions for fixed-size images.
+// Re-decoding each data URI in a new Image makes Vega wait for an extra
+// resource poll, even when the same pixels are already on the board.
+function embeddedImages(scene: Scene) {
+  if (scene.marktype === 'group') {
+    for (const group of scene.items) for (const mark of group.items) embeddedImages(mark)
+  } else if (scene.marktype === 'image') {
+    for (const item of scene.items as unknown as { url?: string; width?: number; height?: number; image?: unknown }[]) {
+      const { url, width, height } = item
+      if (width && height && typeof url === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(url))
+        item.image = { src: url, url, width, height, complete: true }
+    }
+  }
 }
 
 // Annotate the evaluated scene (not the spec): names used by expressions and
@@ -60,7 +78,8 @@ export async function draw(doc: Document): Promise<Drawing> {
   const sources: MarkSources = new Map(),
     scales: Drawing['scales'] = new Map()
   const origins: TextSources = new Map()
-  const spec = compileFigureInput(doc, sources, origins, math)
+  const compact = compactImages(doc)
+  const spec = compileFigureInput(compact?.doc ?? doc, sources, origins, math)
   const labels = labelRecorder(doc, origins)
   const local = loader()
   local.sanitize = async (uri) => {
@@ -79,6 +98,7 @@ export async function draw(doc: Document): Promise<Drawing> {
     await view.runAsync()
     if (failure) throw failure
     const root = (view.scenegraph() as unknown as { root: Scene }).root
+    embeddedImages(root)
     annotate(root.items[0], doc, sources, scales, labels)
     const output = applyTypography(await renderPrintView(view, spec), spec)
     if (failure) throw failure
@@ -90,7 +110,8 @@ export async function draw(doc: Document): Promise<Drawing> {
     })
     const size = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)
     return {
-      svg,
+      svg: compact ? compact.inline(svg) : svg,
+      display: compact && { svg, sources: compact.sources },
       text: labels.bindings,
       width: Number(size?.[1] ?? doc.page?.width),
       height: Number(size?.[2] ?? doc.page?.height),
@@ -116,11 +137,51 @@ export function drawingElement(svg: string, hidden: Set<string>, text?: LabelMap
   }
   return wrapper.firstElementChild as SVGSVGElement
 }
-export function positionMaps(svg: SVGSVGElement, positions: Drawing['positions']) {
+const literalAxis = (path: Path, axis: 'x' | 'y') =>
+  path.length === 6 && path[2] === 'encode' && path[3] === 'update' && path[4] === axis && path[5] === 'value'
+
+// A rigid move on fixed paper does not need to decode images, compile the
+// untouched marks, or replace their SVG. Fall back to draw() for anything
+// with dependencies, partial coordinates, or layout-changing attributes.
+export function moveDrawing(source: Document, drawing: Drawing, changes: Change[]): Drawing | undefined {
+  if (!printPage(source) || source.layout || !changes.length || changes.length % 2) return
+  const positions = new Map(drawing.positions)
+  for (let i = 0; i < changes.length; i += 2) {
+    const [px, x] = changes[i], [py, y] = changes[i + 1]
+    if (typeof x !== 'number' || !Number.isFinite(x) || typeof y !== 'number' || !Number.isFinite(y)) return
+    const index = px[1]
+    if (px[0] !== 'marks' || py[0] !== 'marks' || typeof index !== 'number' || py[1] !== index) return
+    const id = String(index)
+    const m: RecordNode | undefined = source.marks?.[index]
+    if (!m || (m.name && source.marks?.length !== 1)) return
+    if (m.type === 'bitmapPlate') {
+      if (px.length !== 3 || py.length !== 3 || px[2] !== 'x' || py[2] !== 'y') return
+      positions.set(id, { x, y })
+      continue
+    }
+    if (!['rect', 'symbol', 'image'].includes(m.type) || m.from || m.transform || m.clip || m.anchor || m.name) return
+    if (!literalAxis(px, 'x') || !literalAxis(py, 'y')) return
+    const fixed: RecordNode | undefined = m.encode?.update
+    if (typeof fixed?.x?.value !== 'number' || typeof fixed.y?.value !== 'number' ||
+        m.encode.enter || fixed.x2 || fixed.y2 || fixed.xc || fixed.yc ||
+        !Object.values(fixed).every(v => v && Object.keys(v).length === 1 && Object.hasOwn(v, 'value'))) return
+    const before = drawing.positions?.get(id)
+    const dx = (before?.x ?? 0) + (x - fixed.x.value)
+    const dy = (before?.y ?? 0) + (y - fixed.y.value)
+    if (!Number.isFinite(dx) || !Number.isFinite(dy)) return
+    positions.set(id, { x: dx, y: dy, offset: true })
+  }
+  return { ...drawing, positions }
+}
+
+export function positionLayers(svg: SVGSVGElement, positions: Drawing['positions']) {
   const restore: Array<() => void> = []
-  if (!positions) return
-  for (const [id, { x, y }] of positions) {
-    for (const group of svg.querySelectorAll(`[data-layer="${id}"] > g`)) {
+  if (!positions?.size) return
+  for (const layer of svg.querySelectorAll<SVGGElement>('[data-layer]')) {
+    const position = positions.get(layer.dataset.layer!)
+    if (!position) continue
+    const { x, y, offset } = position
+    for (const group of offset ? [layer] : layer.querySelectorAll(':scope > g')) {
       const prev = group.getAttribute('transform')
       restore.push(() => {
         if (prev === null) group.removeAttribute('transform')
@@ -135,7 +196,7 @@ export function positionMaps(svg: SVGSVGElement, positions: Drawing['positions']
 }
 export function exportSVG(drawing: Drawing, hidden: Set<string>) {
   const el = drawingElement(drawing.svg, hidden)
-  positionMaps(el, drawing.positions)
+  positionLayers(el, drawing.positions)
   for (const group of el.querySelectorAll('[data-layer]')) {
     if (group.getAttribute('display') === 'none') group.remove()
     group.removeAttribute('data-layer')

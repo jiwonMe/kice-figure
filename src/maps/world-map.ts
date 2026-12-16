@@ -13,11 +13,10 @@ import {countryIds, visibleCountries, scopedBackground} from "./world-scope.js";
 import {scopedBorders} from "./world-borders.js";
 import {drawnBoundaries, hasDrawnBoundary} from "./boundaries/drawn.js";
 import {zoneMarks} from "./zones/paint.js";
-import {routeMarks} from "./map-routes.js";
+import {mapObservations} from "./map-observations.js";
 import {pinLegendMarks} from "./pin-legend.js";
-import {scaledPin, validatePinScale} from "./pin-scale.js";
-import {pinMarks} from "./map-symbols.js";
-import {mapPath} from "./map-path.js";
+import {validatePinScale} from "./pin-scale.js";
+import {mapPath, measurePolygons} from "./map-path.js";
 import {MapCards} from "./map-cards.js";
 import {categoryMarks} from "./categories/key.js";
 import {MapPatterns} from "./map-patterns.js";
@@ -28,7 +27,7 @@ import atlas from "world-atlas/countries-10m.json" with {type: "json"};
 import type {GroupMark, Mark} from "vega";
 
 import type {WorldMapMark} from "./world-types.js";
-import {mapProjection, onGlobe, ovalProjection, radial} from "./world-projection.js";
+import {mapProjection, ovalProjection, radial} from "./world-projection.js";
 import {coordinateGrid} from "./coordinate-grid.js";
 import {coordinateSheet} from "./coordinate-sheet.js";
 import {graticuleMarks} from "./graticules.js";
@@ -132,6 +131,13 @@ function viewKey(m: WorldMapMark) {
 }
 export type CountryPath = {id: string; x: number; y: number; d: string};
 const countryPaths = new Map<string, CountryPath[]>();
+/** Also accepts a complete set projected off the UI thread. */
+export function rememberWorldPaths(m: WorldMapMark, paths: CountryPath[]) {
+  const key = viewKey(m);
+  countryPaths.delete(key);
+  if (countryPaths.size >= 3) countryPaths.delete(countryPaths.keys().next().value!);
+  countryPaths.set(key, paths);
+}
 // Hit regions and printed labels use the same clipped geography and centroid.
 // Only build the full set in the map editor, never for a style-only edit.
 export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
@@ -141,30 +147,26 @@ export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
   const allow = visibleCountries(m);
   const previous = countryPaths.get(key);
   if (previous) return ids ? previous.filter((r) => ids.includes(r.id)) : previous;
-  const path = mapPath(mapProjection(m), m.detail, m.islandMinArea);
+  const measure = measurePolygons(mapPath(mapProjection(m), m.detail, m.islandMinArea));
   const byId = new Map<string, CountryPath>();
   const largest = new Map<string, number>();
   for (const f of geography(joinedAtlas(topology, m.joins)).countries) {
     const id = f.id;
     if (typeof id !== "string" || (allow && !allow.includes(id)) || (ids && !ids.includes(id))) continue;
-    const d = path(f);
-    if (!d) continue;
-    const area = path.area(f);
+    const shape = measure(f);
+    if (!shape) continue;
+    const {d, area, center: [x, y]} = shape;
     const prev = byId.get(id);
     if (prev && largest.get(id)! >= area) {
       prev.d += d;
       continue;
     }
-    const [x, y] = path.centroid(f);
     if (!Number.isFinite(x + y)) continue;
     largest.set(id, area);
     byId.set(id, {id, x, y, d: (prev?.d ?? "") + d});
   }
   const all = [...byId.values()];
-  if (!ids) {
-    if (countryPaths.size >= 3) countryPaths.delete(countryPaths.keys().next().value!);
-    countryPaths.set(key, all);
-  }
+  if (!ids) rememberWorldPaths(m, all);
   return all;
 }
 const val = <const T>(value: T) => ({value});
@@ -214,6 +216,52 @@ export function worldLandPath(m: WorldMapMark) {
   if (m.divisions?.isolate && m.divisions.country !== "world") return divisionView(m, viewKey(m)).land;
   return worldBackground(m).cached.land;
 }
+/** Frame-anchored annotation, independent of the projected coast. */
+function equatorMarks(m: WorldMapMark): Mark[] {
+  const marks: Mark[] = [];
+  const {equator, height} = m;
+  const ink = m.stroke ?? "#111111", size = m.fontSize ?? 24;
+  function line(x: number, y: number, x2: number, y2: number) {
+    marks.push({
+      type: "rule",
+      encode: {
+        update: {x: val(x), y: val(y), x2: val(x2), y2: val(y2), stroke: val(ink), strokeWidth: val(0.85)},
+      },
+    });
+  }
+  function label(x: number, y: number, text: string, fontSize: number) {
+    marks.push({
+      type: "text",
+      encode: {
+        update: {
+          x: val(x),
+          y: val(y),
+          text: val(text),
+          fontSize: val(fontSize),
+          align: val("center"),
+          baseline: val("middle"),
+          font: val("kice:math"),
+          fill: val(ink),
+        },
+      },
+    });
+  }
+  if (
+    m.equatorLabel &&
+    !m.graticules?.some((g) => g.axis === "lat" && g.degrees === 0 && g.label !== "") &&
+    !radial(m) &&
+    m.projection !== "conic" &&
+    equator >= 0 &&
+    equator <= height
+  ) {
+    const side = m.equatorSide === "right" ? -1 : 1;
+    const x = side > 0 ? 0 : m.width;
+    line(x, equator, x + side * 7, equator);
+    label(x + side * 17, equator, "0°", size * 0.75);
+  }
+  return marks;
+}
+
 export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested = false): GroupMark {
   validatePinScale(m);
   const plane = coordinateGrid(m);
@@ -225,7 +273,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
   }
   // The coarse atlas omits small areas and differs in how it assigns IDs.
   if (m.joins?.length) previewAtlas = undefined;
-  const {width, height, equator} = m;
+  const {width, height} = m;
   const {source, projection, path, geo, overrides, separate, key, cached, allow} = worldBackground(m, previewAtlas);
   const ink = m.stroke ?? "#111111",
     weight = m.strokeWidth ?? 0.65,
@@ -239,14 +287,8 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
   const sphere = radial(m) || ovalProjection(m) ? path({type: "Sphere"}) : undefined;
   if (sphere === null) marks.length = 0;
   if (sphere) marks[0] = {type: "path", encode: {update: {path: val(sphere), fill: val(m.waterFill ?? "#e6e6e6")}}};
-  const visiblePins = (m.pins ?? []).flatMap((pin) => {
-    if (!onGlobe(m, pin.lon, pin.lat)) return [];
-    const [x, y] = projection([pin.lon, pin.lat])!;
-    return x < 0 || y < 0 || x > width || y > height ? [] : [{pin: scaledPin(m, pin), x, y}];
-  });
-  const underlays = visiblePins.flatMap(({pin, x, y}) =>
-    pin.area?.underlay ? pinMarks(pin, x, y, size, ink, "area") : [],
-  );
+  const observations = mapObservations(m, projection);
+  const {underlays} = observations;
   const isolate = !!m.divisions?.isolate && m.divisions.country !== "world";
   if (m.zones?.length || hasDrawnBoundary(m)) {
     const land = isolate ? divisionView(m, viewKey(m)).land : cached.land;
@@ -325,56 +367,52 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
     }
   }
   if (lakesOnTop) water({...m, rivers: undefined});
-  if (m.grid) marks.push(...worldGrid(m, key));
+  return worldForeground(m, labels, {marks, observations, cards, key, nested, sphere});
+}
+
+/** Combine fixed-size ink with optional precomputed geography, using the
+ * same projection, clipping and stacking rules for editing and print. */
+export function worldForeground(
+  m: WorldMapMark,
+  labels: Mark[] = [],
+  base?: {
+    marks: Mark[];
+    observations: ReturnType<typeof mapObservations>;
+    cards: MapCards;
+    key: string;
+    nested: boolean;
+    sphere?: string | null;
+  },
+): GroupMark {
+  const {width, height} = m;
+  const ink = m.stroke ?? "#111111";
+  const marks = base?.marks ?? [];
+  const cards = base?.cards ?? new MapCards(m);
+  const nested = base?.nested ?? false;
+  const sphere = base ? base.sphere : radial(m) || ovalProjection(m)
+    ? mapPath(mapProjection(m), m.detail, m.islandMinArea)({type: "Sphere"})
+    : undefined;
+  if (m.grid) marks.push(...worldGrid(m, base?.key ?? viewKey(m)));
   const references = graticuleMarks(m);
   marks.push(...references.lines);
   marks.push(...labels);
-  function line(x: number, y: number, x2: number, y2: number) {
+  marks.push(...equatorMarks(m));
+  marks.push(...(base?.observations ?? mapObservations(m)).marks(cards));
+  marks.push(...mapLegend(m.classes), ...pinLegendMarks(m), ...worldBarMarks(m));
+  if (m.frameStyle) marks.push(...boundaryFrame(m, sphere));
+  else if (sphere && m.frame !== false)
     marks.push({
-      type: "rule",
-      encode: {
-        update: {x: val(x), y: val(y), x2: val(x2), y2: val(y2), stroke: val(ink), strokeWidth: val(0.85)},
-      },
-    });
-  }
-  function label(x: number, y: number, text: string, fontSize: number) {
-    marks.push({
-      type: "text",
+      type: "path",
       encode: {
         update: {
-          x: val(x),
-          y: val(y),
-          text: val(text),
-          fontSize: val(fontSize),
-          align: val("center"),
-          baseline: val("middle"),
-          font: val("kice:math"),
-          fill: val(ink),
+          path: val(sphere),
+          fill: val("transparent"),
+          stroke: val(ink),
+          strokeWidth: val(m.strokeWidth ?? 0.65),
+          strokeJoin: val("round"),
         },
       },
     });
-  }
-  if (
-    m.equatorLabel &&
-    !m.graticules?.some((g) => g.axis === "lat" && g.degrees === 0 && g.label !== "") &&
-    !radial(m) &&
-    m.projection !== "conic" &&
-    equator >= 0 &&
-    equator <= height
-  ) {
-    const side = m.equatorSide === "right" ? -1 : 1;
-    const x = side > 0 ? 0 : m.width;
-    line(x, equator, x + side * 7, equator);
-    label(x + side * 17, equator, "0°", size * 0.75);
-  }
-  for (const route of m.routes ?? []) marks.push(...routeMarks(m, projection, route));
-  for (const {pin, x, y} of visiblePins) {
-    marks.push(...pinMarks(pin, x, y, size, ink, pin.area?.underlay ? "caption" : "all"));
-    cards.add(pin, x, y, size);
-  }
-  marks.push(...mapLegend(m.classes), ...pinLegendMarks(m), ...worldBarMarks(m));
-  if (m.frameStyle) marks.push(...boundaryFrame(m, sphere));
-  else if (sphere && m.frame !== false) outline(sphere, "transparent");
   else if (sphere === undefined && m.frame !== false)
     marks.push({
       type: "rect",

@@ -1,6 +1,6 @@
 import { node, parent, type Document } from '../model'
 import { scienceKind } from '../science-catalog'
-import { canUngroup, containsLayer, addLayer } from '../../src/workspace/layer-selection'
+import { canUngroup, includesLayer, orderedLayers } from '../../src/workspace/layer-selection'
 import { edgeDistances, insideMarquee, unionBounds, type LayerBox, type LayerBounds } from '../../src/workspace/layer-geometry'
 import type { Handle } from './gizmo'
 import { Badge, formatSize } from './GripPrimitives'
@@ -8,10 +8,10 @@ import { gripBox, pickHandle, resolveParts, type PartPick } from './selection'
 
 // Browser getBBox() includes invisible texture strokes beyond a clip path.
 // Use the path used for clipping while measuring the scene, never in exports.
-export function measureClippedArt(svg: SVGSVGElement, measure: () => void) {
+export function measureClippedArt(svg: SVGSVGElement, measure: () => void, root: SVGElement = svg) {
   const restore: Array<() => void> = []
   try {
-    for (const group of svg.querySelectorAll<SVGGElement>('g.mark-group[clip-path]')) {
+    for (const group of root.querySelectorAll<SVGGElement>('g.mark-group[clip-path]')) {
       const id = /^url\(#([^)]+)\)$/.exec(group.getAttribute('clip-path') ?? '')?.[1]
       const clip = id && svg.getElementById(id)
       if (
@@ -37,11 +37,12 @@ export function measureClippedArt(svg: SVGSVGElement, measure: () => void) {
 }
 
 /** Read each rendered layer once, even when it lowered to several Vega marks. */
-export function layerBounds(doc: Document, svg: SVGSVGElement, z: number): LayerBounds {
+export function layerBounds(doc: Document, svg: SVGSVGElement, z: number, selected?: Set<string>): LayerBounds {
   const base = svg.getBoundingClientRect(),
     bounds: LayerBounds = new Map(),
     inverse = svg.getScreenCTM()?.inverse()
   for (const el of svg.querySelectorAll<SVGGElement>('[data-layer]')) {
+    if (selected && !selected.has(el.dataset.layer!)) continue
     if (el.closest('[display="none"]') || !el.getClientRects().length) continue
     const id = el.getAttribute('data-layer')!,
       mark = node(doc, id)
@@ -143,19 +144,28 @@ export function marquee(
   contain: boolean,
 ): Marquee {
   const rect = { x: Math.min(x, x + dx), y: Math.min(y, y + dy), w: Math.abs(dx), h: Math.abs(dy) }
-  const keys = [...bounds.keys()]
-  const branches = new Set(keys.map(parent))
-  const hits = keys.filter(
-    (id) => (deep ? !branches.has(id) : !id.includes('.')) && insideMarquee(bounds.get(id)!, rect, contain),
-  )
-  return { rect, ids: hits.reduce((out, k) => addLayer(out, k, true), prev) }
+  const branches = deep && new Set(Array.from(bounds.keys(), parent))
+  const hits: string[] = []
+  // Top-level layers (or leaf layers for a deep selection) are unique.
+  // Toggle existing picks once instead of copying all previous hits per box.
+  const remaining = prev.length ? new Set(prev) : undefined
+  for (const [id, box] of bounds) {
+    if (!id || (branches ? branches.has(id) : id.includes('.'))) continue
+    if (insideMarquee(box, rect, contain) && !remaining?.delete(id)) hits.push(id)
+  }
+  return { rect, ids: remaining ? orderedLayers([...remaining, ...hits]) : deep ? orderedLayers(hits) : hits }
 }
 
 export function selectionTargets(bounds: LayerBounds, keys: string[]) {
   const boxes = keys.map((k) => bounds.get(k)).filter((b): b is LayerBox => !!b)
-  const peers = [...bounds]
-    .filter(([id]) => !keys.some((k) => containsLayer(k, id) || containsLayer(id, k)))
-    .map(([, b]) => b)
+  const selected = new Set(keys), ancestors = new Set<string>()
+  for (const key of keys) {
+    for (let id = parent(key); id; id = parent(id)) ancestors.add(id)
+  }
+  const peers: LayerBox[] = []
+  for (const [id, box] of bounds) {
+    if (!ancestors.has(id) && !includesLayer(id, selected)) peers.push(box)
+  }
   return { boxes, frame: unionBounds(boxes), peers }
 }
 function outline(box: LayerBox, z: number, inset: number, css: string) {
@@ -168,6 +178,16 @@ function outline(box: LayerBox, z: number, inset: number, css: string) {
       height={box.h * z + inset * 2}
     />
   )
+}
+// These outlines are visual only. One vector path avoids mounting and
+// diffing thousands of SVG groups as the marquee crosses a row of marks.
+function layerOutlines(boxes: LayerBox[], z: number, inset: number) {
+  let path = ''
+  for (const b of boxes) {
+    const w = b.w * z + 2 * inset, h = b.h * z + 2 * inset
+    path += `M${b.x * z - inset} ${b.y * z - inset}h${w}v${h}h${-w}Z`
+  }
+  return path ? <path className="multi-outline" d={path} /> : null
 }
 export function SelectionOverlay({
   bounds,
@@ -205,7 +225,7 @@ export function SelectionOverlay({
   if (draft)
     return (
       <>
-        {draft.ids.map((k) => bounds.has(k) && <g key={k}>{outline(bounds.get(k)!, z, 2, 'multi-outline')}</g>)}
+        {layerOutlines(draft.ids.map(k => bounds.get(k)).filter((b): b is LayerBox => !!b), z, 2)}
         {draft.boxes?.map((b, i) => (
           <g key={i}>
             {b.w || b.h ? (
@@ -237,15 +257,9 @@ export function SelectionOverlay({
   return (
     <g className={layer ? 'layer-batch' : 'part-batch'}>
       {layer && outline(frame, z, 4, 'multi-active')}
-      {boxes.map((b, i) => (
-        <g key={i}>
-          {b.w || b.h ? (
-            outline(b, z, 1.5, 'multi-outline')
-          ) : (
-            <circle className="multi-node" cx={b.x * z} cy={b.y * z} r={3.75} />
-          )}
-        </g>
-      ))}
+      {layerOutlines(boxes.filter(b => b.w || b.h), z, 1.5)}
+      {boxes.map((b, i) => !b.w && !b.h &&
+        <circle key={i} className="multi-node" cx={b.x * z} cy={b.y * z} r={3.75} />)}
       {resize ?? (
         <>
           {outline(frame, z, 4, layer ? 'multi-outline' : 'multi-detail')}

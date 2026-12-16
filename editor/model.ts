@@ -10,44 +10,7 @@ import { at, child, parent, markPath, node, type Change, type Path, type RecordN
 export { at, child, parent, markPath, node, type Change, type Path, type RecordNode }
 export type Update = (changes: Change[], mergeKey?: string) => void
 export const round = (v: number) => Math.round(v * 1000) / 1000
-export function apply(doc: Document, changes: Change[]): Document {
-  const next = structuredClone(doc)
-  for (const [path, value] of changes) {
-    let obj: RecordNode = next
-    for (const key of path.slice(0, -1)) {
-      if (!Object.hasOwn(obj, key))
-        Object.defineProperty(obj, key, { value: {}, writable: true, configurable: true, enumerable: true })
-      obj = obj[key]
-    }
-    const field = path.at(-2)
-    // A chart's width/height controls its plot as well as its transparent hit area.
-    // Preserve its right/bottom inset when resizing via either the inspector or the handle.
-    if (
-      (field === 'width' || field === 'height') &&
-      path.at(-1) === 'value' &&
-      path.at(-4) === 'encode' &&
-      typeof value === 'number'
-    ) {
-      const group = at(next, path.slice(0, -4))
-      const edge = field === 'width' ? 'right' : 'bottom'
-      const start = field === 'width' ? 'left' : 'top'
-      if (
-        group.type === 'group' &&
-        typeof group.plot?.[edge] === 'number' &&
-        typeof group.plot[start] === 'number' &&
-        typeof obj.value === 'number'
-      ) {
-        const inset = obj.value - group.plot[edge]
-        const end = Math.max(group.plot[start] + 1, value - inset)
-        group.plot[edge] = round(end)
-        obj.value = round(end + inset)
-        continue
-      }
-    }
-    obj[path.at(-1)!] = value
-  }
-  return next
-}
+export { apply } from '../src/workspace/apply.js'
 export function lookup(doc: Document, id: string, key: 'data' | 'scales', name?: string): Path | undefined {
   if (!name) return
   let scope = parent(id)

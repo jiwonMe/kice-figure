@@ -166,6 +166,8 @@ test("locked, bound and missing layers decline the entire resize", () => {
   }
   assert.equal(layerResize(doc(rect(), rect()), ["0", "1"], new Map([["1", frame]])), undefined);
   assert.equal(layerResize(doc(group([rect()])), ["0", "0.0"], boxes), undefined);
+  assert.equal(layerResize(doc(group([rect()])), ["0.0", "0"], boxes), undefined);
+  assert.equal(layerResize(doc(rect()), ["0", "0"], boxes), undefined);
 });
 
 test("transform origin keeps each of the nine reference points fixed and page-fit respects the aspect ratio", () => {

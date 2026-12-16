@@ -24,7 +24,28 @@
   background: white;
   box-shadow: 0 3px 12px #0003;
 }
+/* The terrain, fixed ink and interactive sheet share one local viewBox. */
+.ms-terrain,
+.ms-terrain div,
+.ms-terrain svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ms-terrain > div {
+  overflow: hidden;
+  /* Keep the viewport separate from the coast when zooming across the
+     full-world width. A changing clip otherwise rerasterizes every path. */
+  will-change: transform;
+}
+.ms-terrain [data-map-camera] {
+  will-change: transform;
+  transform-origin: 0 0;
+}
 .ms-sheet {
+  position: relative;
   width: 100%;
   height: 100%;
   touch-action: none;

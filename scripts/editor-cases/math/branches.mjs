@@ -61,7 +61,7 @@ export default {
     await h("P").click();
     await button.waitFor();
     assert.equal((await button.innerText()).trim(), "2/3");
-    const variable = page.locator(".mc-inspector").getByText("변수 가운데 교점 X", {exact: true});
+    const variable = page.locator(".mc-inspector").getByRole("spinbutton", {name: "변수 가운데 교점 X", exact: true});
     await variable.waitFor();
     const handle = page.locator(".canvas-properties .num-handle > span").filter({hasText: /^가운데 X$/});
     await handle.waitFor();

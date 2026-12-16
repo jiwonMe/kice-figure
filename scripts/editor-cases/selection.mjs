@@ -3,12 +3,16 @@ import assert from "node:assert/strict";
 const multiFrame = ".gizmo .layer-batch .multi-active";
 
 // Capture the last drag sample plus every painted position up to four
-// frames after the replacement SVG. A final DOM assertion misses a brief
+// frames after the drop. A final DOM assertion misses a brief
 // return to the original coordinates, or a frame with an empty overlay.
 async function releaseBatch(page, layers, dx, dy) {
   const selectors = [...layers.map((l) => l.selector), multiFrame, ".board"];
   await page.evaluate((selectors) => {
     const old = document.querySelector(".drawing > svg");
+    // Literal coordinates can be committed on the original SVG. In that
+    // case the temporary CSS translations must all have been retired.
+    const moving = [...old.querySelectorAll("g[style]")].filter(el => el.style.translate);
+    const committed = () => !old.isConnected || (moving.length && moving.every(el => !el.style.translate));
     const read = () =>
       selectors.map((sel) => {
         const rect = document.querySelector(sel)?.getBoundingClientRect();
@@ -19,7 +23,8 @@ async function releaseBatch(page, layers, dx, dy) {
       let settled = 0;
       const sample = () => {
         frames.push(read());
-        if (!old.isConnected && ++settled >= 4) resolve(frames);
+        settled = committed() ? settled + 1 : 0;
+        if (settled >= 4) resolve(frames);
         else if (frames.length > 120) resolve([]);
         else requestAnimationFrame(sample);
       };
@@ -28,7 +33,7 @@ async function releaseBatch(page, layers, dx, dy) {
   }, selectors);
   await page.mouse.up();
   const frames = await page.evaluate(() => window.dragFrames);
-  assert.ok(frames.length >= 5, "The dropped drawing must replace the preview");
+  assert.ok(frames.length >= 5, "The dropped drawing must retire the temporary translation");
   const [target] = frames;
   for (const [i, {before, fixed}] of layers.entries()) {
     assert.ok(

@@ -1,7 +1,7 @@
 import type { BitmapPlateMark as Plate, PlateNote, PlateTool } from '../../src/illustration/bitmap-types'
 import { plateGeometry } from '../../src/illustration/bitmap-geometry'
 import { shiftNote } from '../../src/illustration/bitmap-edit'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { Session } from './IllustrationProvider'
 
 type Edit = { m?: Plate; ids: number[] }
@@ -19,12 +19,10 @@ export function useInk(session: Session) {
   })
   const [tool, choose] = useState<Tool>('select')
   const [view, changeView] = useState<'edit' | 'print' | 'original'>('edit')
-  const [draft, show] = useState<Plate>()
   const [side, panel] = useState<Side>(session.initial ? 'layers' : 'generate')
   const [compact, section] = useState<'canvas' | 'left' | 'right'>(session.initial ? 'canvas' : 'left')
   const [inline, edit] = useState<number>()
-  const [zoom, magnify] = useState(1)
-  const [pan, slide] = useState({ x: 0, y: 0 })
+  const camera = useRef<{ reset(): void; magnify(factor: number): void }>(null)
   const [holding, hold] = useState(false)
   const [repeat, keep] = useState(true)
   const [snap, magnet] = useState(true)
@@ -35,10 +33,11 @@ export function useInk(session: Session) {
   const free = ids.filter((i) => !m?.notes[i].locked && !m?.notes[i].hidden)
   const current = ids.length === 1 ? m?.notes[ids[0]] : undefined
   function select(ids: number[]) {
-    set((h) => ({ ...h, now: { ...h.now, ids: [...new Set(ids)] }, merge: undefined }))
+    const next = [...new Set(ids)]
+    set(h => !h.merge && next.length === h.now.ids.length && next.every((id, i) => h.now.ids[i] === id)
+      ? h : { ...h, now: { ...h.now, ids: next }, merge: undefined })
   }
   function change(m: Plate, ids?: number[], merge?: string) {
-    show(undefined)
     set((h) => ({
       past: merge && merge === h.merge ? h.past : [...h.past.slice(-59), h.now],
       now: { m, ids: ids ?? h.now.ids },
@@ -48,7 +47,6 @@ export function useInk(session: Session) {
   }
   function step(back = true) {
     edit(undefined)
-    show(undefined)
     set((h) =>
       back
         ? h.past.length
@@ -122,8 +120,7 @@ export function useInk(session: Session) {
     section('left')
   }
   function reset() {
-    slide({ x: 0, y: 0 })
-    magnify(1)
+    camera.current?.reset()
   }
   function load(plate: Plate, resumed = false) {
     if (resumed) set({ past: [], now: { m: plate, ids: [] }, future: [] })
@@ -160,8 +157,6 @@ export function useInk(session: Session) {
     activate,
     view,
     mode,
-    draft,
-    show,
     side,
     panel,
     left,
@@ -169,10 +164,7 @@ export function useInk(session: Session) {
     section,
     inline,
     edit,
-    zoom,
-    magnify,
-    pan,
-    slide,
+    camera,
     holding,
     hold,
     repeat,

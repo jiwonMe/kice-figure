@@ -79,6 +79,20 @@ function library(): Plugin {
 }
 export default defineConfig({
   root,
+  css: {
+    postcss: {
+      plugins: [{
+        postcssPlugin: 'editor-dialkit-controls',
+        Rule(rule) {
+          // We use individual controls, never DialKit's animation folders.
+          // Their :has() + wildcard rules invalidate every layer on DOM edits.
+          if (rule.selector.includes(':has(') && /\.dialkit-(?:spring|easing)-viz\b/.test(rule.selector)) {
+            rule.remove()
+          }
+        },
+      }],
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),

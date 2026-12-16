@@ -2,7 +2,7 @@ import {trackWidth} from "../graphics/route-stroke.js";
 import {scaleMap} from "../maps/map-size.js";
 import type {MapObject} from "../maps/map-places.js";
 import {markPath, node, parent, type Change, type RecordNode} from "./figure-path.js";
-import {canUngroup, containsLayer} from "./layer-selection.js";
+import {canUngroup, includesLayer} from "./layer-selection.js";
 import {layerMotion, unionBounds, type LayerBounds, type LayerBox} from "./layer-geometry.js";
 import {resizeBounds} from "../drawing/shape-transform.js";
 
@@ -269,6 +269,8 @@ export type LayerResize = {
 };
 export function layerResize(doc: unknown, ids: string[], bounds: LayerBounds): LayerResize | undefined {
   if (!ids.length) return;
+  const selected = new Set(ids);
+  if (selected.size !== ids.length) return;
   const items: {id: string; origin: Point}[] = [];
   const boxes: LayerBox[] = [];
   let uniform = false;
@@ -276,7 +278,7 @@ export function layerResize(doc: unknown, ids: string[], bounds: LayerBounds): L
     const box = bounds.get(id),
       origin = parentOrigin(doc, id),
       kind = mode(node(doc, id));
-    if (!box || !origin || !kind || items.some((i) => containsLayer(id, i.id) || containsLayer(i.id, id))) return;
+    if (!box || !origin || !kind || includesLayer(parent(id), selected)) return;
     if (kind === "uniform") uniform = true;
     boxes.push(box);
     items.push({id, origin});

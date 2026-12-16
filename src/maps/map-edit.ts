@@ -16,6 +16,7 @@ import {
 import {geoBounds} from "d3-geo";
 import {coordinateGrid, fitCoordinates, panCoordinateGrid, gridCamera} from "./coordinate-grid.js";
 import {locationAt, radial, clipRadius, ovalProjection} from "./world-projection.js";
+import {koreaCamera} from "./korea-geography.js";
 import {koreaLayout, type KoreaMapMark} from "./korea-map.js";
 import {countryExtent, mapProjection, type WorldMapMark, type MapPin} from "./world-map.js";
 import {type MapRegion} from "./map-regions.js";
@@ -87,7 +88,7 @@ export function groundPoint(m: MapObject, p: MapPoint) {
 // require a longitude solve as a horizontal shift also changes the projected y.
 export function moveMap(m: MapObject, at: MapPoint, to: MapPoint, factor = 1): MapObject {
   if (m.type === "koreaMap") {
-    const {view, transform} = koreaLayout(m);
+    const {view, transform} = koreaCamera(m);
     const km = Math.min(5000, Math.max(0.05, view.km / factor));
     const [east, north] = transform.invert([
       at.x + ((m.width / 2 - to.x) * km) / view.km,

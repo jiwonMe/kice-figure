@@ -879,7 +879,7 @@ export default {
     await field(modal, "AI 주석 요청").fill("A에 지시선 한 개, 점선과 점을 표시");
     await shot("note-request");
     await button(modal, "주석 제안받기");
-    const boxes = modal.locator(".note-suggestions input");
+    const boxes = modal.locator(".note-suggestions").getByRole("checkbox");
     await boxes.first().waitFor();
     assert.equal(await boxes.count(), 3);
     assert.equal(log.length, 1);
@@ -914,7 +914,7 @@ export default {
     assert.equal(m.notes.length, 6);
     assert.equal(m.notes[4].text, "A 지점");
     assert.equal(m.notes[5].kind, "line");
-    assert.equal(m.url.length, source.length);
+    assert(m.url === JSON.parse(readFileSync("examples/illustrations/coast.figure.json", "utf8")).marks[0].url);
     assert.equal(log.length, 1);
   },
   async aiCityRoute({page, json, shot}) {

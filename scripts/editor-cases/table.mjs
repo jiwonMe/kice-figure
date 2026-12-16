@@ -145,7 +145,8 @@ export default {
     await page.getByRole("menuitem", {name: "모서리 가리기"}).hover();
     await page.getByRole("menuitem", {name: "B2부터 오른쪽 아래"}).waitFor();
     await press("Escape");
-    await press("Escape");
+    // Escape closes the whole menu. A second press can deselect the table.
+    await page.getByRole("menu", {name: "표 편집", exact: true}).waitFor({state: "hidden"});
     await select("D3");
     await cell("D3").click({button: "right"});
     await page.getByRole("menuitem", {name: "모서리 가리기"}).hover();

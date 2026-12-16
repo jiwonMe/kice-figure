@@ -1,7 +1,8 @@
-import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import path from "node:path";
 import fs from "node:fs";
+import {launchEditorBrowser, serveEditor} from "./editor-cases/static-files.mjs";
+import editMotion from "./editor-cases/edit-motion.mjs";
 import isolines from "./editor-cases/isolines.mjs";
 import canvasProperties from "./editor-cases/canvas-properties.mjs";
 import sections from "./editor-cases/sections.mjs";
@@ -81,6 +82,7 @@ const tests = {
   ...profile,
   ...seismic,
   ...gridMap,
+  ...editMotion,
   ...isolines,
   ...canvasProperties,
   ...illustration,
@@ -110,43 +112,29 @@ const tests = {
 };
 const requested = process.argv.slice(2);
 for (const name of requested) assert(Object.hasOwn(tests, name), "Unknown editor test " + name);
-const directory = path.resolve("dist/editor");
+const directory = path.resolve(process.env.EDITOR_BUILD || "dist/editor");
 const dir = path.resolve("test-results/science-editor");
 fs.mkdirSync(dir, {recursive: true});
-const browser = await chromium.launch();
+const browser = await launchEditorBrowser();
 
 // Exercise the built application in isolated documents, including local fonts
 // and the compiled library. No external resources or development server.
-async function check(name) {
+async function check(name, imageCase) {
   const context = await browser.newContext({
     viewport: {width: 1390, height: 935},
+    deviceScaleFactor: imageCase?.dpr ?? (name === "editImageAppearance" ? 2 : 1),
     acceptDownloads: true,
     hasTouch: ["canvasPinch", "tableTouch", "panelPhone", "quickPhone", "tracePhone", "libraryPhone", "selectTouch", "suspensionPhone", "integratedPhone", "mathAxisPhone", "mathAttachPhone", "mathSnapTouch", "mathHoldPhone", "mathGroupPhone", "mathPanelPhone", "mathSheetResize", "mathRulePhone", "mathBranchPhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
   });
   const page = await context.newPage();
   const errors = [];
   const expected = [];
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(imageCase?.large ? 30000 : 8000);
   page.on("console", (m) => {
     if (m.type() === "error") errors.push({url: m.location().url, text: m.text()});
   });
   page.on("pageerror", (e) => errors.push(e.message));
-  await context.route("**/*", async (route) => {
-    const u = new URL(route.request().url());
-    if (u.hostname === "fonts.googleapis.com") return route.fulfill({contentType: "text/css", body: ""});
-    // Simulate the production origin entirely on disk. Never contact the live
-    // application or the analytics service from the browser suite.
-    if (name === "usageAnalytics" && u.origin === "https://kice-figure.vercel.app") {
-      if (u.pathname === "/_vercel/insights/script.js")
-        return route.fulfill({contentType: "text/javascript", body: "/* inspect the SDK queue */"});
-    } else if (u.hostname !== "figure.test") return route.abort();
-    const file = path.resolve(
-      directory,
-      u.pathname === "/" ? "index.html" : decodeURIComponent(u.pathname.slice(1)),
-    );
-    if (!file.startsWith(directory + path.sep) || !fs.existsSync(file)) return route.abort();
-    await route.fulfill({path: file});
-  });
+  await serveEditor(context, directory, name);
   const click = async (text) => page.getByText(text, {exact: true}).first().click();
   const shot = async (name) => page.screenshot({path: path.join(dir, name + ".png")});
   const wait = async (ms = 160) => page.waitForTimeout(ms);
@@ -214,6 +202,7 @@ async function check(name) {
     await page.locator(".insert-trigger").waitFor();
     await tests[name]({
       page,
+      imageCase,
       expectConsoleError: (url, text) => expected.push({url, text}),
       fresh,
       wait,
@@ -242,7 +231,13 @@ async function check(name) {
   }
 }
 try {
-  for (const name of requested.length ? requested : Object.keys(tests)) await check(name);
+  for (const name of requested.length ? requested : Object.keys(tests)) {
+    if (name === "editImageAppearance" && process.env.EDITOR_IMAGE_MATRIX === "1") {
+      for (const dpr of [1, 2]) for (const large of [false, true]) for (const zoom of [0.85, 1, 1.137, 1.25]) {
+        await check(name, {dpr, large, zoom});
+      }
+    } else await check(name);
+  }
 } finally {
   await browser.close();
 }

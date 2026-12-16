@@ -1,16 +1,14 @@
 import type {GroupMark, Mark} from "vega";
-import {koreaLayout, koreaAttribution, allRegions, type KoreaInset, type KoreaView} from "./korea-geography.js";
+import {koreaCamera, koreaLayout, koreaAttribution, allRegions, type KoreaInset, type KoreaView} from "./korea-geography.js";
 import {categoryMarks} from "./categories/key.js";
 import {lensMarks} from "./lens/paint.js";
 import type {MapLens} from "./lens/model.js";
 import {districtMarks, type DistrictView} from "./district-view.js";
 import {koreaRiverMarks, riverAttribution} from "./korea-water.js";
 import {northAttribution} from "./korea-peninsula.js";
-import {koreaProjector} from "./pin-coordinates.js";
+import {mapObservations} from "./map-observations.js";
 import {pinLegendMarks} from "./pin-legend.js";
-import {scaledPin, validatePinScale} from "./pin-scale.js";
-import {pinMarks} from "./map-symbols.js";
-import {routeMarks} from "./map-routes.js";
+import {validatePinScale} from "./pin-scale.js";
 import {drawnBoundaries, hasDrawnBoundary} from "./boundaries/drawn.js";
 import {zoneMarks} from "./zones/paint.js";
 import type {MapPin, MapRoute, MapZone} from "./world-types.js";
@@ -127,13 +125,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
       cards.add(row, x, y, m.fontSize ?? 18);
     }
   }
-  const project = koreaProjector(m);
-  const size = m.fontSize ?? 18,
-    ink = m.stroke ?? "#111111";
-  const pins = (m.pins ?? []).flatMap((pin) => {
-    const [x, y] = project([pin.lon, pin.lat]);
-    return x >= 0 && y >= 0 && x <= m.width && y <= m.height ? [{pin: scaledPin(m, pin), x, y}] : [];
-  });
+  const observations = mapObservations(m);
   marks.push(...patterns.marks());
   const edges = m.zones?.length && !coast ? paths.map((p) => p.d).join("") : "";
   if (m.zones?.length) marks.push(...zoneMarks(m, coast || edges));
@@ -141,7 +133,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
     const mask = coast || edges || paths.map((p) => p.d).join("");
     marks.push(...drawnBoundaries(m, mask));
   }
-  for (const {pin, x, y} of pins) if (pin.area?.underlay) marks.push(...pinMarks(pin, x, y, size, ink, "area"));
+  marks.push(...observations.underlays);
   const thin = {stroke: m.stroke ?? "#222222", strokeWidth: m.strokeWidth ?? 0.7, dash: undefined};
   for (const [path, style] of [
     [layout.context, thin],
@@ -191,11 +183,29 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
       },
     });
   }
-  for (const route of m.routes ?? []) marks.push(...routeMarks(m, undefined, route));
-  for (const {pin, x, y} of pins) {
-    marks.push(...pinMarks(pin, x, y, size, ink, pin.area?.underlay ? "caption" : "all"));
-    cards.add(pin, x, y, size);
-  }
+  return {
+    type: "group",
+    ...(m.name && !m.symbolDescriptions && {name: m.name}),
+    description: [
+      koreaAttribution,
+      (m.rivers || m.districtView?.rivers) && riverAttribution,
+      m.peninsula && northAttribution,
+    ]
+      .filter(Boolean)
+      .join(" · "),
+    encode: {update: {x: val(m.x), y: val(m.y), width: val(m.width), height: val(m.height)}},
+    marks: [...marks, ...koreaForeground(m, labels, {observations, cards, scale})],
+  };
+}
+
+/** The frame, point symbols and keys must not scale with a moving base map. */
+export function koreaForeground(
+  m: KoreaMapMark,
+  labels: Mark[] = [],
+  base?: {observations: ReturnType<typeof mapObservations>; cards: MapCards; scale: number},
+): Mark[] {
+  const cards = base?.cards ?? new MapCards(m);
+  const marks = (base?.observations ?? mapObservations(m)).marks(cards);
   if (m.frameWidth)
     marks.push({
       type: "rect",
@@ -211,27 +221,15 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
         },
       },
     });
-  if (m.scaleBar) labels.push(...scaleMarks(m.scaleBar, m.scaleBar.km * scale));
-  return {
-    type: "group",
-    ...(m.name && !m.symbolDescriptions && {name: m.name}),
-    description: [
-      koreaAttribution,
-      (m.rivers || m.districtView?.rivers) && riverAttribution,
-      m.peninsula && northAttribution,
-    ]
-      .filter(Boolean)
-      .join(" · "),
-    encode: {update: {x: val(m.x), y: val(m.y), width: val(m.width), height: val(m.height)}},
-    marks: [
-      ...marks,
-      ...labels,
-      ...mapLegend(m.classes),
-      ...pinLegendMarks(m),
-      ...cards.marks,
-      ...(m.districtView ? districtMarks(m, m.districtView, koreaMap) : []),
-      ...(m.lenses?.length ? lensMarks(m, koreaMap) : []),
-      ...categoryMarks(m),
-    ],
-  };
+  marks.push(...labels);
+  if (m.scaleBar) marks.push(...scaleMarks(m.scaleBar, m.scaleBar.km * (base?.scale ?? koreaCamera(m).scale)));
+  return [
+    ...marks,
+    ...mapLegend(m.classes),
+    ...pinLegendMarks(m),
+    ...cards.marks,
+    ...(m.districtView ? districtMarks(m, m.districtView, koreaMap) : []),
+    ...(m.lenses?.length ? lensMarks(m, koreaMap) : []),
+    ...categoryMarks(m),
+  ];
 }

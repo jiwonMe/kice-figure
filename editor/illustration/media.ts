@@ -34,23 +34,40 @@ export async function imageCanvas(input: string | Blob, limit = 4096) {
     if (typeof input !== 'string') URL.revokeObjectURL(url)
   }
 }
-export function exportPixels(canvas: HTMLCanvasElement, alpha = true): Bitmap {
-  let url = canvas.toDataURL('image/png')
-  if (url.length > 4_800_000 && !alpha) url = canvas.toDataURL('image/jpeg', 0.96)
-  if (!url.startsWith('data:image/') || url.length > 16_000_000)
-    throw Error('이미지가 너무 큽니다. 해상도를 낮춰 주세요.')
-  return { url, width: canvas.width, height: canvas.height }
+const documentLimit = 16_000_000
+const dataUrlLength = (blob: Blob) => `data:${blob.type};base64,`.length + 4 * Math.ceil(blob.size / 3)
+async function exportPixels(canvas: HTMLCanvasElement, jpegAbove?: number): Promise<Bitmap> {
+  const { width, height } = canvas
+  const encode = (type: string) => new Promise<Blob>((resolve, reject) =>
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(Error('그림을 저장할 수 없습니다.')), type, 0.96),
+  )
+  // Keep the full PNG for editing. Only read pixels back to check for
+  // transparency when an opaque image actually needs JPEG compression.
+  let blob = await encode('image/png')
+  if (jpegAbove && dataUrlLength(blob) > jpegAbove) {
+    const { data } = canvas.getContext('2d')!.getImageData(0, 0, width, height)
+    let i = 3
+    while (i < data.length && data[i] === 255) i += 4
+    if (i >= data.length) blob = await encode('image/jpeg')
+  }
+  if (dataUrlLength(blob) > documentLimit) throw Error('이미지가 너무 큽니다. 해상도를 낮춰 주세요.')
+  const url = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result as string)
+    reader.onerror = () => reject(Error('그림을 읽을 수 없습니다.'))
+    reader.readAsDataURL(blob)
+  })
+  return { url, width, height }
 }
-export async function prepareImage(input: string | Blob, exam = false, limit?: number): Promise<Bitmap> {
-  const { canvas, ctx } = await imageCanvas(input, limit)
-  // Re-encode file pixels locally. Never pass camera metadata or a filename on to a provider.
-  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height)
-  if (exam) {
+export async function prepareImage(input: string | Blob, mode: 'plate' | 'exam' | 'reference' = 'plate'): Promise<Bitmap> {
+  const { canvas, ctx } = await imageCanvas(input, mode === 'reference' ? 1800 : 4096)
+  // Re-encode locally. Never pass camera metadata or a filename on to a provider.
+  if (mode === 'exam') {
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height)
     prepareInk(pixels, 'gray')
     ctx.putImageData(pixels, 0, 0)
   }
-  const alpha = pixels.data.some((v, i) => i % 4 === 3 && v !== 255)
-  return exportPixels(canvas, alpha)
+  return exportPixels(canvas, mode === 'reference' ? 4_800_000 : documentLimit)
 }
 export async function processArt(m: Plate, mode: Tone | 'trim'): Promise<Plate> {
   const { canvas, ctx } = await imageCanvas(m.url)
@@ -65,7 +82,7 @@ export async function processArt(m: Plate, mode: Tone | 'trim'): Promise<Plate> 
     canvas.width = rect.width
     canvas.height = rect.height
     ctx.putImageData(crop, 0, 0)
-    const { url } = exportPixels(canvas)
+    const { url } = await exportPixels(canvas)
     const next = {
       ...m,
       url,
@@ -79,7 +96,7 @@ export async function processArt(m: Plate, mode: Tone | 'trim'): Promise<Plate> 
   if (!prepareInk(pixels, mode))
     throw Error(mode === 'cutout' ? '가장자리에 제거할 흰 배경이 없습니다.' : '이미 처리된 그림입니다.')
   ctx.putImageData(pixels, 0, 0)
-  return { ...m, url: exportPixels(canvas).url }
+  return { ...m, url: (await exportPixels(canvas)).url }
 }
 export function remapPlate(before: Plate, after: Plate): Plate {
   const move = (p: Point) => {

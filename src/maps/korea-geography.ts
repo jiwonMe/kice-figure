@@ -379,6 +379,13 @@ export function koreaLayout(m: KoreaMapMark) {
   }
   return v;
 }
+// A moving camera already has an explicit centre and scale. Reprojecting
+// every district just to invert one cursor position is unnecessary.
+export function koreaCamera(m: KoreaMapMark) {
+  if (!m.view) return koreaLayout(m);
+  const transform = projection(m, []);
+  return {view: m.view, transform, scale: transform.scale() * 1000};
+}
 export function koreaPaths(m: KoreaMapMark) {
   return koreaLayout(m).paths;
 }

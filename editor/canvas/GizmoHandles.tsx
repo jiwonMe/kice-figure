@@ -1394,8 +1394,8 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
     </g>
   })}
   {tip&&readout?.link&&<LinkTrace link={readout.link} x={tip.x} y={tip.y} z={z}/>}
-  {live&&readout&&<Badge kind="readout" x={readout.x+(readout.x+badgeWidth(live)+14<width ? 1 : -1)*(14+badgeWidth(live)/2)}
-    y={readout.y+25} limit={width} text={live}/>}
+  <Badge kind="readout" x={live&&readout ? readout.x+(readout.x+badgeWidth(live)+14<width ? 1 : -1)*(14+badgeWidth(live)/2) : 0}
+    y={readout ? readout.y+25 : 0} limit={width} text={live || ''}/>
   {showHint&&<GripHint key={hover.index} x={hover.x} y={hover.y} name={tip.label}
     details={hint(showHint,tip.label,tip.focus)} value={valueOf(showHint,tip)}/>}
   </>

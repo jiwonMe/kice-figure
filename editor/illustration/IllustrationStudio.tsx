@@ -49,7 +49,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
   const planning = !!m && s.side === 'notes'
   const reviewing = planning && !!plan.proposal
   const preview = m && reviewing && !plan.original ? { ...m, notes: [...m.notes, ...plan.selected] } : m
-  const view = planning ? { ...s, view: 'print' as const, draft: undefined, inline: undefined } : s
+  const view = planning ? { ...s, view: 'print' as const, inline: undefined } : s
   const [roomy, resize] = useState(false)
   const [confirm, ask] = useState(false)
   const [placing, place] = useState(false)

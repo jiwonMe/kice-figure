@@ -5,6 +5,39 @@ export type CommitResult = Promise<boolean> | undefined
 export type CommitChanges = (changes: Change[], mergeKey?: string) => CommitResult
 export type Drop = (write: () => CommitResult, clear: () => void) => void
 
+// Layer transforms use absolute offsets from pointerdown. A fast pen can
+// send many positions before the display refreshes. Only apply the latest
+// one, and never let its callback run after release or cancellation.
+type Transform<E> = (dx: number, dy: number, event: E) => void
+export function frameGesture<E>(handlers: { move: Transform<E>; finish: Transform<E>; cancel(): void }) {
+  let frame = 0
+  let sample: Parameters<Transform<E>> | undefined
+  function stop() {
+    cancelAnimationFrame(frame)
+    frame = 0
+    sample = undefined
+  }
+  return {
+    move(...args: Parameters<Transform<E>>) {
+      sample = args
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        if (sample) handlers.move(...sample)
+        sample = undefined
+      })
+    },
+    finish(...args: Parameters<Transform<E>>) {
+      stop()
+      handlers.finish(...args)
+    },
+    cancel() {
+      stop()
+      handlers.cancel()
+    },
+  }
+}
+
 // The renderer can take several frames, especially with embedded images. A
 // successful write queues a new document, but does not mean React has put its
 // SVG on screen. Retire the preview in that very same layout pass.

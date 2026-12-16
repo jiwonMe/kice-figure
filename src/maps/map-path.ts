@@ -1,4 +1,4 @@
-import {geoPath, type GeoStream, type GeoStreamWrapper} from "d3-geo";
+import {geoPath, geoStream, type GeoStream, type GeoStreamWrapper} from "d3-geo";
 
 // Simplify after projection and clipping, never in degrees: an enlarged inlet
 // must regain its vertices. Preserve short rings (islands) and line endpoints.
@@ -86,4 +86,37 @@ export function mapPath(projection: GeoStreamWrapper, tolerance = 0.08, minArea 
       });
     },
   }).digits(2);
+}
+
+// Hit testing needs a path, its area and its centroid. Project, clip and
+// simplify once. D3 then measures the same unrounded coordinates that it
+// serializes, including holes and polygons split by the antimeridian.
+export function measurePolygons(path: ReturnType<typeof mapPath>) {
+  const projection = path.projection<GeoStreamWrapper>();
+  const planar = geoPath().digits(path.digits());
+  return (feature: Parameters<typeof geoStream>[0]) => {
+    const coordinates: number[][][][] = [];
+    let polygon: number[][][], ring: number[][];
+    geoStream(feature, projection.stream({
+      polygonStart() {
+        polygon = [];
+        coordinates.push(polygon);
+      },
+      lineStart() {
+        ring = [];
+        polygon.push(ring);
+      },
+      point(x, y) {
+        ring.push([x, y]);
+      },
+      lineEnd() {
+        if (ring.length) ring.push(ring[0]);
+      },
+      polygonEnd() {},
+    }));
+    const geometry = {type: "MultiPolygon" as const, coordinates};
+    const d = planar(geometry);
+    if (!d) return;
+    return {d, area: planar.area(geometry), center: planar.centroid(geometry)};
+  };
 }

@@ -1,5 +1,5 @@
 import {koreaMetres, koreaDegrees} from "./korea-tm.js";
-import {koreaLayout, type KoreaInset} from "./korea-geography.js";
+import {koreaCamera, koreaLayout, type KoreaInset} from "./korea-geography.js";
 import type {KoreaMapMark} from "./korea-map.js";
 import type {MapObject} from "./map-places.js";
 import {mapProjection, onGlobe, locationAt} from "./world-projection.js";
@@ -10,8 +10,11 @@ const inside = ({x, y, width, height}: KoreaInset, [u, v]: Pair) =>
 
 // Use the same inset transforms as the SGIS polygons for both directions.
 // Moving an inset or changing its padding reprojects its observations too.
+function pinView(m: KoreaMapMark) {
+  return m.insets?.length ? koreaLayout(m) : {...koreaCamera(m), insetViews: []};
+}
 export function koreaProjector(m: KoreaMapMark) {
-  const {transform, insetViews} = koreaLayout(m);
+  const {transform, insetViews} = pinView(m);
   return (ll: Pair): Pair => {
     const v = koreaMetres(...ll);
     for (const {frame, project} of insetViews) {
@@ -22,7 +25,7 @@ export function koreaProjector(m: KoreaMapMark) {
   };
 }
 export function koreaLocation(m: KoreaMapMark, x: number, y: number) {
-  const {transform, insetViews} = koreaLayout(m);
+  const {transform, insetViews} = pinView(m);
   const f = insetViews.find((q) => inside(q.frame, [x, y]))?.project ?? transform;
   const metres = f.invert([x, y]);
   return metres ? koreaDegrees(...metres) : undefined;

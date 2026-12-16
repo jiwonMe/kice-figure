@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Frame, Scaling, Scan, MoveDiagonal2 } from 'lucide-react'
 import { pageMotion, edges, contentBox, type PageEdge } from '../../src/workspace/artboard'
 import type { LayerBox, LayerBounds } from '../../src/workspace/layer-geometry'
@@ -105,16 +105,13 @@ export function BoardCaption({
 export function PageHandles({ doc, z, draft }: { doc: Document; z: number; draft?: LayerBox }) {
   const page = doc.page!
   const { x, y, w, h } = draft ?? { x: 0, y: 0, w: page.width, h: page.height }
-  const canMove = !!pageMotion(doc)
+  const canMove = useMemo(() => !!pageMotion(doc), [doc])
   const hint = 'Shift 비율 유지 · Alt 중심 기준 · Ctrl/⌘ 소수 단위'
   return (
     <g className="paper-handles" transform={'translate(' + x * z + ' ' + y * z + ')'}>
-      {draft && (
-        <>
-          <rect width={w * z} height={h * z} fill="#0d99ff09" stroke="currentColor" strokeWidth="1.5" />
-          <Badge x={(w * z) / 2} y={h * z + 21} kind="readout" text={formatSize(w) + ' × ' + formatSize(h)} />
-        </>
-      )}
+      <rect display={draft ? undefined : 'none'} width={w * z} height={h * z}
+        fill="#0d99ff09" stroke="currentColor" strokeWidth="1.5" />
+      <Badge x={(w * z) / 2} y={h * z + 21} kind="readout" text={draft ? formatSize(w) + ' × ' + formatSize(h) : ''} />
       {(Object.keys(edges) as PageEdge[]).map((side) => {
         const corner = side.length === 2
         if (!canMove && (side.includes('w') || side.includes('n'))) return null

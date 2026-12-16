@@ -11,7 +11,9 @@ import { Rulers } from './Rulers'
 import { emptyRulers, type RulerState } from '../../src/drawing/ruler-guides'
 import {layerResize} from '../../src/workspace/layer-resize'
 import { FrameSize, ResizeFrame, resizeGesture } from './LayerResize'
-import { useDropPreview, type CommitChanges, type CommitResult } from './useDropPreview'
+import { frameGesture, useDropPreview, type CommitChanges, type CommitResult } from './useDropPreview'
+import { translateLayers } from './translate-layers'
+import { displayImages } from './display-images'
 import { copyDrag } from './copy-drag'
 import { PathBar } from '../drawing/PathTools'
 import { planPiece, PieceDrop, type DropPlan } from '../assets/PieceDrop'
@@ -78,7 +80,7 @@ import { addLayer, hiddenLayer } from '../../src/workspace/layer-selection'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { BoardCaption, PageHandles, type FitPage } from './Artboard'
 import { printPage, pageMotion, pageChanges, stretchPage, type PageEdge } from '../../src/workspace/artboard'
-import type { LayerBox } from '../../src/workspace/layer-geometry'
+import type { LayerBounds, LayerBox } from '../../src/workspace/layer-geometry'
 import { Cable, DraftingCompass } from 'lucide-react'
 import { useCanvasZoom } from './useCanvasZoom'
 import { Toolbar, ZoomMenu } from './ViewTools'
@@ -94,9 +96,10 @@ import {kitAt,kitCellText} from '../probability/kit-text'
 import {CanvasProperties} from './CanvasProperties'
 import { GizmoHandles } from './GizmoHandles'
 import { gizmo, movement, type Drag } from './gizmo'
-import { drawingElement, positionMaps, type Drawing } from '../render'
+import { drawingElement, positionLayers, type Drawing } from '../render'
 import { mapPreview, type MapMark } from '../maps/map-preview'
-import type { MapDraft } from '../maps/useMapEdit'
+import { usePreview, type Previews } from './useGestureEdit'
+import { layerPreview } from './layer-preview'
 import { useMaps } from '../maps/MapProvider'
 import { markPath, node, round, type Document, type Tool, type Update } from '../model'
 import { useWireTool } from '../circuits/useWireTool'
@@ -136,8 +139,8 @@ interface StageProps {
   warn: (text: string) => void
   hidden: Set<string>
   update: Update
-  startPointEdit: (key: string) => () => void
-  mapDraft?: MapDraft
+  discardEdit: (key: string) => void
+  previews: Previews
   placeMap: (id: string, x: number, y: number, key: string) => CommitResult
   tool: Tool
   setTool: (t: Tool) => void
@@ -170,7 +173,7 @@ export function Stage({
   style,
   selectionTools: t,
   batchUpdate,
-  startPointEdit,
+  discardEdit,
   doc,
   drawing,
   id,
@@ -183,7 +186,7 @@ export function Stage({
   warn,
   hidden,
   update,
-  mapDraft,
+  previews,
   placeMap,
   tool,
   setTool,
@@ -193,7 +196,8 @@ export function Stage({
   more,
 }: StageProps) {
   const board = useRef<HTMLDivElement>(null),
-    guides = useRef<SVGSVGElement>(null)
+    guides = useRef<SVGSVGElement>(null),
+    selectedInk = useRef<SVGGElement>(null)
   const host = useRef<HTMLDivElement>(null),
     layer = useRef<HTMLDivElement>(null),
     gesture = useRef<Gesture | null>(null)
@@ -205,8 +209,7 @@ export function Stage({
   const toggleRulers = () => setRulers((q) => ({ ...q, visible: !q.visible }))
   const [drop, outlineDrop] = useState<{ x: number; y: number; plan?: DropPlan; saved?: ElementInfo }>()
   const [viewport, resize] = useState({ w: 0, h: 0 }),
-    [zoom, setZoom] = useState<number | null>(memory.zoom ?? null),
-    [pan, move] = useState(memory.pan ?? { x: 0, y: 0 })
+    [{ zoom, pan }, setCamera] = useState({ zoom: memory.zoom ?? null, pan: memory.pan ?? { x: 0, y: 0 } })
   useLayoutEffect(() => {
     Object.assign(memory, { zoom, pan, grid, rulers })
     saveView()
@@ -216,7 +219,7 @@ export function Stage({
   const gripHint = useGripHint()
   const [readout, setReadout] = useState<DragReadout>()
   const [activeHandle, setActiveHandle] = useState<number>()
-  const [selection, show] = useState<ReturnType<typeof gizmo>>({ boxes: [], handles: [] })
+  const [selection, show] = useState<ReturnType<typeof gizmo> & { affected?: LayerBounds }>({ boxes: [], handles: [] })
   const [editing, write] = useState<TextHit>()
   const newText = useRef<{ source: Document; layer: string; flowIndex?: number; address?: string; grid?:Cell; kitIndex?: number } | undefined>(
     undefined,
@@ -323,15 +326,19 @@ export function Stage({
     warn,
   })
   const circuitSelected = node(doc, id)?.type === 'circuit'
-  const displayed = wire.sample ?? drawing.svg
+  const sample = usePreview(previews, doc, id)
+  // Numeric page edits use the same live print boundary as edge drags.
+  const sheet = sample?.kind === 'paper' ? { x: 0, y: 0, w: sample.w, h: sample.h } : pageDraft
+  const draft = sample?.kind === 'paper' ? undefined : sample
+  const artwork = draft?.kind === 'page' ? draft.drawing : drawing
+  const display = wire.sample ? undefined : artwork.display
+  const displayed = wire.sample ?? display?.svg ?? artwork.svg
+  const locks = t.locks.size ? t.locks : undefined
   const svg = useMemo(
-    () => drawingElement(displayed, hidden, wire.sample ? undefined : drawing.text, t.locks),
-    [displayed, hidden, wire.sample, drawing.text, t.locks],
+    () => drawingElement(displayed, hidden, wire.sample ? undefined : artwork.text, locks),
+    [displayed, hidden, wire.sample, artwork.text, locks],
   )
-  const navigation = useCanvasZoom(viewport, { zoom, pan }, z, (next) => {
-    setZoom(next.zoom)
-    move(next.pan)
-  })
+  const navigation = useCanvasZoom(viewport, { zoom, pan }, z, setCamera)
   const { reset, restore } = navigation
   function focusSelection() {
     const { frame, boxes } = selectionTargets(t.bounds.current, t.ids)
@@ -350,9 +357,14 @@ export function Stage({
     })
   }
   function magnify(factor: number, x = 0, y = 0) {
-    const next = Math.max(0.05, Math.min(10, z * factor))
-    setZoom(next)
-    move({ x: x + ((pan.x - x) * next) / z, y: y + ((pan.y - y) * next) / z })
+    // Trackpads deliver several events before React paints. Compose their
+    // scales and pivots so none of the high-frequency deltas are lost.
+    setCamera(({ zoom, pan }) => {
+      const from = Math.max(0.05, zoom ?? fit)
+      const next = Math.max(0.05, Math.min(10, from * factor))
+      if (next === from) return { zoom, pan }
+      return { zoom: next, pan: { x: x + ((pan.x - x) * next) / from, y: y + ((pan.y - y) * next) / from } }
+    })
   }
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([entry]) =>
@@ -362,11 +374,18 @@ export function Stage({
     return () => observer.disconnect()
   }, [])
   useLayoutEffect(() => {
+    const release = displayImages(svg, display?.sources)
     layer.current!.replaceChildren(svg)
-  }, [svg])
-  useLayoutEffect(() => positionMaps(svg, drawing.positions), [svg, drawing.positions])
+    return release
+  }, [svg, display])
+  // A wire candidate is freshly rendered from the current document, so
+  // applying the previous drawing's offsets would move its siblings twice.
+  const placements = wire.sample ? undefined : artwork.positions
+  useLayoutEffect(() => positionLayers(svg, placements), [svg, placements])
   useLayoutEffect(() => {
     pins.current = collectPins(svg, doc, tool)
+  }, [svg, doc, tool])
+  useLayoutEffect(() => {
     let ink: Boundary[] | undefined
     surfaces.current = () => (ink ??= boardBoundaries(svg, doc, z, { width, height, rulers: snapLines }))
   }, [svg, doc, tool, z, width, height, rulers])
@@ -424,11 +443,13 @@ export function Stage({
   // Ordinary selection exposes the outer corners alongside the native
   // controls. S still isolates the whole layer for precision scaling.
   const canScaleDirect = !focusPart && !focusWire && activeHandle === undefined &&
-    !mapDraft && (selection.frame || table?.type === 'mathDiagram' || table?.type === 'image')
+    !draft && (selection.frame || table?.type === 'mathDiagram' || table?.type === 'image')
   const directSize = canScaleDirect ? t.directSize : undefined
   const scalePlan = t.sizing ?? directSize
+  const affected = bulk && draft ? selection.affected : undefined
+  const batchFrame = affected?.size && scalePlan ? selectionTargets(affected, t.ids).frame : undefined
   const cornerPlan = !scalePlan && !focusPart && !focusWire && activeHandle === undefined &&
-    !mapDraft && t.directSize && selection.boxes[0] ? (
+    !draft && t.directSize && selection.boxes[0] ? (
       table?.type==='worldMap'||table?.type==='koreaMap'
         ? layerResize(doc,[id],new Map([[id,selection.boxes[0]]]))
         : table?.type==='rect'||table?.type==='text'? t.directSize:undefined
@@ -616,21 +637,53 @@ export function Stage({
     : table?.type === 'isolineMap'
     ? (t.parts.length ? t.parts.map(p => p.focus) : [focusPart ?? '']).join('|')
     : undefined
+  const isolated = draft?.kind === 'layer'
+  const liveLayer = useMemo(() => isolated ? layerPreview(svg) : undefined, [isolated, svg])
+  useLayoutEffect(() => () => liveLayer?.clear(), [liveLayer])
   useLayoutEffect(() => {
-    if (mapDraft) liveMap?.show(node(mapDraft.doc, id) as MapMark, mapDraft.moveOnly)
+    if (draft?.kind === 'layer') liveLayer?.show(draft)
+    if (draft?.kind === 'map') liveMap?.show(node(draft.doc, id) as MapMark, draft.moveOnly)
     else liveMap?.clear()
-    const measure = () =>
+  }, [liveLayer, id, liveMap, draft])
+  // Layer bounds are in SVG units. A zoom, a selection change or a transient
+  // edit only needs the active handles, not a walk of the entire document.
+  const measured = useRef<{ svg: SVGSVGElement; drawing: Drawing } | undefined>(undefined)
+  useLayoutEffect(() => {
+    const measure = () => {
+      const previous = measured.current?.svg === svg ? measured.current.drawing : undefined
+      const refresh = !draft && previous !== artwork
+      const active = !refresh && !bulk && id ? svg.querySelector<SVGGElement>(`[data-layer="${id}"]`) : null
       measureClippedArt(svg, () => {
-        if (!mapDraft) {
-          t.bounds.current = layerBounds(doc, svg, z)
-          if (id || bulk) t.readBounds(t.bounds.current)
+        if (refresh) {
+          // Frames sharing the SVG and scale map differ only in top-level
+          // placements. Undo may remove an offset, so include both sets.
+          if (previous?.scales === artwork.scales && previous.positions !== artwork.positions) {
+            const moved = new Set([...(previous.positions?.keys() ?? []), ...(artwork.positions?.keys() ?? [])])
+            for (const key of moved) {
+              if (previous.positions?.get(key) === artwork.positions?.get(key)) moved.delete(key)
+            }
+            const bounds = new Map(t.bounds.current)
+            for (const key of moved) bounds.delete(key)
+            for (const [key, box] of layerBounds(doc, svg, z, moved)) bounds.set(key, box)
+            t.bounds.current = bounds
+          } else t.bounds.current = layerBounds(doc, svg, z)
+          measured.current = { svg, drawing: artwork }
         }
-        show(bulk ? { handles: [], boxes: [] } : gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z, contourKeys?.split('|')))
-      })
+        if (!draft && (id || bulk)) t.readBounds(t.bounds.current)
+        if (bulk) {
+          const affected = draft && layerBounds(draft.doc, svg, z, new Set(t.ids))
+          show({ handles: [], boxes: [], affected })
+        } else show(gizmo(draft?.doc ?? doc, id, artwork, svg, z, contourKeys?.split('|')))
+      }, active ?? svg)
+    }
+    function fontsLoaded() {
+      measured.current = undefined
+      measure()
+    }
     measure()
-    document.fonts.addEventListener('loadingdone', measure)
-    return () => document.fonts.removeEventListener('loadingdone', measure)
-  }, [doc, id, drawing, svg, z, liveMap, mapDraft, bulk, t.bounds, contourKeys])
+    document.fonts.addEventListener('loadingdone', fontsLoaded)
+    return () => document.fonts.removeEventListener('loadingdone', fontsLoaded)
+  }, [doc, id, artwork, svg, z, draft, bulk, t.bounds, contourKeys])
   useEffect(() => {
     const wheel = (e: WheelEvent) => {
       if ((e.target as Element).closest('.plot-ink[data-paste]')) return
@@ -638,7 +691,8 @@ export function Stage({
       if (gesture.current || dropPreview.pending.current || wire.isOpen || typing) return
       const rect = host.current!.getBoundingClientRect()
       if (!e.ctrlKey && !e.metaKey && (e.deltaX || e.shiftKey)) {
-        move((p) => ({ x: p.x - (e.deltaX || e.deltaY), y: p.y - (e.shiftKey ? 0 : e.deltaY) }))
+        const dx = e.deltaX || e.deltaY, dy = e.shiftKey ? 0 : e.deltaY
+        setCamera(({ zoom, pan }) => ({ zoom, pan: { x: pan.x - dx, y: pan.y - dy } }))
         return
       }
       magnify(
@@ -768,9 +822,11 @@ export function Stage({
   // A gesture retains its original coordinates, but edits the latest frame
   // (selection can change on pointerdown, before the first pointermove).
   const commit = useRef(update)
+  const writeDrop = useRef(batchUpdate)
   useLayoutEffect(() => {
     commit.current = update
-  }, [update])
+    writeDrop.current = batchUpdate
+  }, [update, batchUpdate])
   function cancelGesture() {
     setActiveHandle(undefined)
     setReadout(undefined)
@@ -783,9 +839,8 @@ export function Stage({
     window.addEventListener('blur', cancelGesture)
     return () => {
       window.removeEventListener('blur', cancelGesture)
-      // Non-map handles redraw the document on every sample and must keep
-      // their pointer capture across renders. Only transient translations
-      // depend on the exact DOM nodes that were present at pointerdown.
+      // A dependent preview can replace the SVG. Keep its handle captured.
+      // Translations depend on the nodes present at pointerdown.
       if (gesture.current?.cancel) {
         gesture.current.cancel()
         gesture.current = null
@@ -796,6 +851,14 @@ export function Stage({
     const rect = svg.getBoundingClientRect(),
       a = (x - rect.x) / z,
       b = (y - rect.y) / z
+    // The selection tint can cover the whole page. Only the controls need
+    // to repaint as the pointer crosses objects, including the first row.
+    const ink = selectedInk.current!
+    ink.style.willChange = 'transform'
+    const clear = () => {
+      ink.style.removeProperty('will-change')
+      paintSweep(undefined)
+    }
     const choose = (dx: number, dy: number) => {
       if (deep && t.inside) {
         const draft = partMarquee(selection.handles, t.parts, add, contain, {
@@ -812,18 +875,32 @@ export function Stage({
     gesture.current = {
       x,
       y,
-      cancel: () => paintSweep(undefined),
-      move: (dx, dy) => {
-        if (Math.hypot(dx, dy) * z >= 3) paintSweep(choose(dx, dy))
-      },
-      finish: (dx, dy) => {
-        paintSweep(undefined)
-        if (Math.hypot(dx, dy) * z >= 3) {
-          const draft = choose(dx, dy)
-          if (draft.parts) t.select(partSelection(id, draft.parts))
-          else t.choose(draft.ids)
-        } else if (!add) select(deep && t.inside ? id : '')
-      },
+      ...frameGesture({
+        cancel: clear,
+        move: (dx, dy) => {
+          const draft = Math.hypot(dx, dy) * z >= 3 ? choose(dx, dy) : undefined
+          flushSync(() => paintSweep(draft))
+        },
+        finish: (dx, dy) => {
+          clear()
+          if (Math.hypot(dx, dy) * z >= 3) {
+            const draft = choose(dx, dy)
+            if (draft.parts) t.select(partSelection(id, draft.parts))
+            else t.choose(draft.ids)
+          } else if (!add) select(deep && t.inside ? id : '')
+        },
+      }),
+    }
+  }
+  function translation(x: number, y: number, ids: string[], drag: Drag) {
+    return {
+      x,
+      y,
+      ...translateLayers(
+        svg, board.current!, selectedInk.current!, ids, z, selectionTargets(t.bounds.current, ids), snapLines,
+        (lines) => setReadout(lines.length ? { x: 0, y: 0, lines } : undefined),
+        drag, (changes) => writeDrop.current(changes), dropPreview.drop,
+      ),
     }
   }
   function batchGesture(x: number, y: number) {
@@ -832,40 +909,7 @@ export function Stage({
       warn('선택한 레이어 중 데이터로 위치가 결정되는 항목이 있어 함께 이동할 수 없습니다.')
       return
     }
-    const { frame, peers } = selectionTargets(t.bounds.current, t.ids)
-    const elements = t.ids.flatMap((key) =>
-      Array.from(svg.querySelectorAll<SVGGElement>('[data-layer="' + key + '"]')),
-    )
-    const group = guides.current!.querySelector<SVGGElement>('.layer-batch')
-    const clear = () => {
-      for (const el of elements) el.style.removeProperty('translate')
-      group?.style.removeProperty('translate')
-      setReadout(undefined)
-    }
-    const motion = (dx: number, dy: number, e: PointerEvent<HTMLDivElement>) =>
-      snapLayerMotion(frame, peers, dx, dy, z, e.shiftKey, e.ctrlKey || e.metaKey, snapLines)
-    function previewMove(q: ReturnType<typeof motion>) {
-      for (const el of elements) el.style.translate = q.dx + 'px ' + q.dy + 'px'
-      if (group) group.style.translate = q.dx * z + 'px ' + q.dy * z + 'px'
-    }
-    gesture.current = {
-      x,
-      y,
-      cancel: clear,
-      move: (dx, dy, e) => {
-        if (Math.hypot(dx, dy) * z < 2) return clear()
-        const q = motion(dx, dy, e)
-        previewMove(q)
-        setReadout({ x: 0, y: 0, lines: q.lines })
-      },
-      finish: (dx, dy, e) => {
-        if (Math.hypot(dx, dy) * z < 2) return clear()
-        const q = motion(dx, dy, e)
-        if (!q.dx && !q.dy) return clear()
-        previewMove(q)
-        dropPreview.drop(() => batchUpdate(drag(q.dx, q.dy)), clear)
-      },
-    }
+    gesture.current = translation(x, y, t.ids, drag)
   }
   function handleAt(e: React.MouseEvent<HTMLDivElement>, target?:Element|null) {
     const key = (target ?? e.target as Element).closest('[data-handle]')?.getAttribute('data-handle') ?? null
@@ -1005,7 +1049,7 @@ export function Stage({
         },
         finish: (dx, dy) => {
           cancel()
-          move({ x: pan.x + dx * z, y: pan.y + dy * z })
+          setCamera({ zoom, pan: { x: pan.x + dx * z, y: pan.y + dy * z } })
         },
       }
       return
@@ -1349,11 +1393,15 @@ export function Stage({
         }
         return
       }
+      if (whole && !singleToggle && !map && layerMotion(doc, [key])) {
+        gesture.current = translation(x, y, [key], drag)
+        return
+      }
       let moved = false
       gesture.current = {
         x,
         y,
-        rollback: point || (map && grip) ? startPointEdit(token) : undefined,
+        rollback: () => discardEdit(token),
         modifiers: (e) => {
           if (!latest) return
           const {dx, dy, event} = latest
@@ -1363,6 +1411,7 @@ export function Stage({
           })
         },
         move: (dx, dy, e) => {
+          if (!moved && Math.hypot(dx, dy) * z <= 1) return
           // Keep a group drag together, but let a click drill into a single handle.
           if ((extend || join) && !moved && Math.hypot(dx, dy) * z < 4) return
           if (delayed) {
@@ -1399,7 +1448,7 @@ export function Stage({
             commit.current(typeof handle.click === 'function' ? handle.click() : handle.click)
           else if (handle?.visual && (moved || Math.hypot(dx, dy) * z > 1)) move(dx, dy, e, true)
           else if (range && !moved && Math.hypot(dx, dy) * z < 4) select(key, range)
-          else if ((map || hit || moveWhole) && (moved || Math.hypot(dx, dy) * z > 1)) move(dx, dy, e, true)
+          else if (moved || Math.hypot(dx, dy) * z > 1) move(dx, dy, e, true)
         },
       }
     }
@@ -1435,7 +1484,7 @@ export function Stage({
       setActiveHandle(undefined)
       setReadout(undefined)
       g.finish?.(dx, dy, e)
-    } else if (g.cancel || Math.hypot(dx, dy) * z > 1) g.move?.(dx, dy, e)
+    } else if (g.cancel || g.rollback || Math.hypot(dx, dy) * z > 1) g.move?.(dx, dy, e)
   }
   function assetDrop(
     e: React.DragEvent<HTMLDivElement>,
@@ -1476,6 +1525,7 @@ export function Stage({
     <div
       ref={host}
       className={'stage ' + (grid && !preview ? 'dots' : '')}
+      data-sizing={resizeDraft || batchFrame ? true : undefined}
       onPointerDown={start}
       onDoubleClick={doubleClick}
       onContextMenu={context}
@@ -1538,8 +1588,8 @@ export function Stage({
       >
         {!preview && (
           <BoardCaption
-            width={width}
-            height={height}
+            width={sheet?.w ?? width}
+            height={sheet?.h ?? height}
             select={() => select('')}
             bounds={t.bounds.current}
             fit={nativePage && tool === 'select' && !typing ? fitPage : undefined}
@@ -1592,6 +1642,7 @@ export function Stage({
           )}
         {editableMath && mathOrigin && (
           <MathLayer
+            svg={svg}
             mark={table as MathDiagramMark}
             key={id}
             origin={mathOrigin}
@@ -1629,73 +1680,75 @@ export function Stage({
         {!preview && !typing && (
           <svg ref={guides} className="gizmo" width={w} height={h} {...gripHint.events}>
             {!resizeDraft && !sweep && !space && !readout && tool === 'select' && gripHint.hint}
-            {tool === 'select' && !plot.active && (
-              <SelectionOverlay
-                bounds={t.bounds.current}
-                ids={t.ids}
-                parts={t.parts}
-                handles={selection.handles}
-                z={z}
-                limit={w}
-                draft={sweep}
-                resize={
-                  scalePlan && (
-                    <ResizeFrame plan={scalePlan} box={resizeDraft} z={z} limit={w} update={batchUpdate}
-                      direct={directSize ? {handles: selection.frame ? selection.handles : [], pad: selection.frame ? 4 : 0} : undefined}
-                    />
-                  )
-                }
-              />
-            )}
-            {tool === 'select' &&
-              !plot.active &&
-              !sweep &&
-              !scalePlan &&
-              selection.boxes.map(({ x, y, w, h }, i) => (
-                <rect
-                  key={i}
-                  x={x * z}
-                  y={y * z}
-                  width={w * z}
-                  height={h * z}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1}
-                />
-              ))}
-            {tool === 'select' && !plot.active && !sweep && cornerPlan && (
-              <FrameSize plan={cornerPlan} z={z} limit={w} update={batchUpdate} handles={selection.handles}/>
-            )}
-            {tool === 'select' && !plot.active && !sweep && !scalePlan && selection.frame && (
-              <SelectionFrame
-                box={selection.frame}
-                handles={selection.handles}
-                z={z}
-                detail={!!focusPart || activeHandle !== undefined}
-                limit={w}
-              />
-            )}
-            {tool === 'select' && !id && !plot.active && !sweep && nativePage && (
-              <PageHandles doc={doc} z={z} draft={pageDraft} />
-            )}
-            {readout && <GuideLines lines={readout.lines} z={z} />}
-            {tool === 'select' && !t.framing && !resizeDraft && !plot.active && !sweep && !focusWire && !(directSize && !selection.frame) && (
-              <g className="object-grips">
-                <GizmoHandles
-                  toggle={(h) => t.select(togglePart({ id, focusPart, parts: t.parts }, h))}
+            <g ref={selectedInk}>
+              {tool === 'select' && !plot.active && (
+                <SelectionOverlay
+                  bounds={affected ?? t.bounds.current}
+                  ids={t.ids}
                   parts={t.parts}
-                  readout={readout}
-                  width={w}
                   handles={selection.handles}
-                  active={activeHandle}
-                  circuit={circuitSelected}
                   z={z}
-                  focusPart={focusPart}
-                  select={(part) => select(id, part)}
-                  update={update}
+                  limit={w}
+                  draft={sweep}
+                  resize={
+                    scalePlan && (
+                      <ResizeFrame plan={scalePlan} box={resizeDraft ?? batchFrame} z={z} limit={w} update={batchUpdate}
+                        direct={directSize ? {handles: selection.frame ? selection.handles : [], pad: selection.frame ? 4 : 0} : undefined}
+                      />
+                    )
+                  }
                 />
-              </g>
-            )}
+              )}
+              {tool === 'select' &&
+                !plot.active &&
+                !sweep &&
+                !scalePlan &&
+                selection.boxes.map(({ x, y, w, h }, i) => (
+                  <rect
+                    key={i}
+                    x={x * z}
+                    y={y * z}
+                    width={w * z}
+                    height={h * z}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1}
+                  />
+                ))}
+              {tool === 'select' && !plot.active && !sweep && cornerPlan && (
+                <FrameSize plan={cornerPlan} z={z} limit={w} update={batchUpdate} handles={selection.handles}/>
+              )}
+              {tool === 'select' && !plot.active && !sweep && !scalePlan && selection.frame && (
+                <SelectionFrame
+                  box={selection.frame}
+                  handles={selection.handles}
+                  z={z}
+                  detail={!!focusPart || activeHandle !== undefined}
+                  limit={w}
+                />
+              )}
+              {tool === 'select' && !id && !plot.active && !sweep && nativePage && (
+                <PageHandles doc={doc} z={z} draft={sheet} />
+              )}
+              {tool === 'select' && !t.framing && !resizeDraft && !plot.active && !sweep && !focusWire && !(directSize && !selection.frame) && (
+                <g className="object-grips">
+                  <GizmoHandles
+                    toggle={(h) => t.select(togglePart({ id, focusPart, parts: t.parts }, h))}
+                    parts={t.parts}
+                    readout={readout}
+                    width={w}
+                    handles={selection.handles}
+                    active={activeHandle}
+                    circuit={circuitSelected}
+                    z={z}
+                    focusPart={focusPart}
+                    select={(part) => select(id, part)}
+                    update={update}
+                  />
+                </g>
+              )}
+            </g>
+            <GuideLines lines={readout?.lines} z={z} />
             {readout?.snap && (
               <g transform={'scale(' + z + ')'}>
                 <SnapOverlay snap={readout.snap} z={z} />

@@ -437,7 +437,7 @@ export default {
     await page.mouse.move(corner.x + 90, corner.y + 21, {steps: 4});
     await wait();
     await shot("resize-preview");
-    assert.match(await frame().locator("text").textContent(), /%/);
+    assert.match(await frame().locator("text:visible").textContent(), /%/);
     await key("Escape");
     await page.mouse.up();
     assert.deepEqual(await json(), bigger);

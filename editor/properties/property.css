@@ -5,7 +5,9 @@
   align-items: center;
   gap: 6px;
 }
-.fields:has(> .numeric-field + .numeric-field) > * {
+/* grid-column only applies in a grid. A wildcard behind :has() makes
+   Chromium invalidate unrelated layers when the inspector changes. */
+.fields > * {
   grid-column: 1/-1;
   min-width: 0;
 }
@@ -102,10 +104,10 @@
     justify-content: center;
     padding-inline: 6px 2px;
   }
-  & .num-handle > span:not(:only-child) {
+  & .num-handle > .num-label:not(:only-child) {
     display: none;
   }
-  & .num-handle > :is(b, span:only-child) {
+  & .num-handle > :is(b, .num-label:only-child) {
     display: block;
     font-weight: 500;
     overflow: hidden;

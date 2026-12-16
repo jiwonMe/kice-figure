@@ -7,7 +7,7 @@ import type { EditScope } from '../../src/assistant/patch'
 import { currentSelection, locateSelection, focusCrop, type CurrentSelection } from './selectionContext'
 import type { Frame } from '../workspace/useDocuments'
 import type { FocusContext } from '../../src/assistant/protocol'
-import { drawingElement, positionMaps, type Drawing } from '../render'
+import { drawingElement, positionLayers, type Drawing } from '../render'
 import type { RenderCheck } from '../../src/assistant/engine'
 
 type Box = { x: number; y: number; w: number; h: number; label: string; index: string }
@@ -94,7 +94,7 @@ export async function sampleImage(src: string, signal: AbortSignal, side = 560) 
 }
 function paper(drawing: Drawing, hidden: Set<string>) {
   const svg = drawingElement(drawing.svg, hidden, drawing.text)
-  positionMaps(svg, drawing.positions)
+  positionLayers(svg, drawing.positions)
   svg.querySelectorAll('[data-layer][display="none"]').forEach((el) => el.remove())
   svg.setAttribute('width', String(drawing.width))
   svg.setAttribute('height', String(drawing.height))

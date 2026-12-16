@@ -44,7 +44,7 @@ export function useArtDraft(s: Ink, a: Art, page: Size) {
     window.addEventListener('beforeunload', warn)
     return () => window.removeEventListener('beforeunload', warn)
   }, [status])
-  // Writes are serialized. A drag only changes s.draft until the pointer is released.
+  // Writes are serialized. The canvas keeps drag previews local until release.
   function write() {
     const st = store.current
     const n = ++st.generation

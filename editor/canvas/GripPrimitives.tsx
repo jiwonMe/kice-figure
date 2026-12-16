@@ -42,18 +42,20 @@ export function RotationGrip({ angle = 0 }: { angle?: number }) {
     </g>
   )
 }
-export function GuideLines({ lines, z }: { lines: GuideLine[]; z: number }) {
-  return (
-    <g className="smart-guides">
-      {lines.map(({ x, y, x2, y2 }, i) => (
-        <g key={i}>
-          <line x1={x * z} y1={y * z} x2={x2 * z} y2={y2 * z} />
-          <path transform={'translate(' + x * z + ' ' + y * z + ')'} d="M-3,-3L3,3M-3,3L3,-3" />
-          <path transform={'translate(' + x2 * z + ' ' + y2 * z + ')'} d="M-3,-3L3,3M-3,3L3,-3" />
-        </g>
-      ))}
-    </g>
-  )
+// Keep the two axis guides mounted. Adding/removing SVG elements on a
+// snap can invalidate :has() styles across the entire editor and layer list.
+export function GuideLines({ lines = [], z }: { lines?: GuideLine[]; z: number }) {
+  return Array.from({ length: Math.max(2, lines.length) }, (_, i) => {
+    const line = lines[i]
+    const { x, y, x2, y2 } = line ?? { x: 0, y: 0, x2: 0, y2: 0 }
+    return (
+      <g key={i} className={line ? 'smart-guides' : undefined} display={line ? undefined : 'none'}>
+        <line x1={x * z} y1={y * z} x2={x2 * z} y2={y2 * z} />
+        <path transform={'translate(' + x * z + ' ' + y * z + ')'} d="M-3,-3L3,3M-3,3L3,-3" />
+        <path transform={'translate(' + x2 * z + ' ' + y2 * z + ')'} d="M-3,-3L3,3M-3,3L3,-3" />
+      </g>
+    )
+  })
 }
 export const formatSize = (n: number) =>
   String(Math.abs(n - Math.round(n)) < 0.015 ? Math.round(n) : Number(n.toFixed(2)))
@@ -86,10 +88,11 @@ export function Badge({
   const width = badgeWidth(text)
   const at = limit && width < limit ? Math.max(width / 2, Math.min(limit - width / 2, x)) : x
   return (
-    <g className={'grip-badge ' + kind} transform={'translate(' + at + ' ' + y + ')'}>
+    <g className={text ? 'grip-badge ' + kind : undefined} display={text ? undefined : 'none'}
+      transform={'translate(' + at + ' ' + y + ')'}>
       <rect x={-width / 2} y={-10} width={width} height={20} rx={3} />
       <text textAnchor="middle" y={4}>
-        {text}
+        {text || ' '}
       </text>
     </g>
   )

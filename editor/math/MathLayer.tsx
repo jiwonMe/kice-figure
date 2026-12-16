@@ -1,5 +1,5 @@
 import type { Boundary } from '../../src/graphics/snap/pick'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { MathDiagramMark as Sheet, Vec } from '../../src/math/types'
 import { markPath } from '../model'
 import type { CommitChanges } from '../canvas/useDropPreview'
@@ -9,6 +9,7 @@ import { usePointView } from './PointView'
 import { MathPaper } from './MathPaper'
 
 export function MathLayer({
+  svg,
   mark,
   origin,
   external,
@@ -17,6 +18,7 @@ export function MathLayer({
   update,
   warn,
 }: {
+  svg: SVGSVGElement
   mark: Sheet
   origin: Vec
   external: () => Boundary[]
@@ -25,6 +27,10 @@ export function MathLayer({
   update: CommitChanges
   warn: (s: string) => void
 }) {
+  const ink = useMemo(
+    () => svg.querySelector<SVGGElement>(`[data-layer="${id}"]`),
+    [svg, id],
+  )
   const output = peekMath(mark)
   const [renaming, rename] = useState<string>()
   const math = useMathActions()
@@ -37,6 +43,7 @@ export function MathLayer({
         choices={math.choices}
         pointView={view}
         direct
+        ink={ink}
         external={external}
         mark={mark}
         output={output}

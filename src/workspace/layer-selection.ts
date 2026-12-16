@@ -5,7 +5,16 @@ import type {FigureMark, FigureSpec} from "../types.js";
 export type LayerDrop = {target: string; edge: "above" | "below"};
 export type LayerCommand = "delete" | "duplicate" | "up" | "down" | "front" | "back" | "group" | "ungroup";
 export const containsLayer = (id: string, child: string) => id === child || child.startsWith(id + ".");
-export const hiddenLayer = (id: string, hidden: Set<string>) => [...hidden].some((k) => containsLayer(k, id));
+/** Look up dotted ancestors, independent of the number of selected or hidden layers. */
+export function includesLayer(id: string, ids: ReadonlySet<string>) {
+  if (!ids.size) return false;
+  if (ids.has(id)) return true;
+  for (let i = id.indexOf("."); i >= 0; i = id.indexOf(".", i + 1)) {
+    if (ids.has(id.slice(0, i))) return true;
+  }
+  return false;
+}
+export const hiddenLayer = includesLayer;
 export const sameParent = (ids: string[]) => !!ids.length && ids.every((id) => parent(id) === parent(ids[0]));
 /** Return the outermost lock so a single unlock never opens a nested lock as well. */
 export function layerLocks(doc: FigureSpec) {
@@ -42,8 +51,22 @@ export function addLayer(ids: string[], id: string, toggle = false) {
   if (toggle && ids.includes(id)) return ids.filter((k) => k !== id);
   return [...ids.filter((k) => !containsLayer(k, id) && !containsLayer(id, k)), id];
 }
+// Equivalent to adding the ids in order. Even a group later replaced by
+// one of its children must still suppress its earlier descendants.
+export function orderedLayers(ids: string[]) {
+  const later = new Set<string>(), ancestors = new Set<string>();
+  const result: string[] = [];
+  for (let i = ids.length - 1; i >= 0; i--) {
+    const id = ids[i];
+    if (!id || later.has(id)) continue;
+    if (!ancestors.has(id) && !includesLayer(id, later)) result.push(id);
+    later.add(id);
+    for (let j = id.indexOf("."); j >= 0; j = id.indexOf(".", j + 1)) ancestors.add(id.slice(0, j));
+  }
+  return result.reverse();
+}
 export function selectLayers(doc: FigureSpec, ids: string[]) {
-  return ids.reduce<string[]>((out, id) => (id && node(doc, id) ? addLayer(out, id) : out), []);
+  return orderedLayers(ids.filter((id) => id && node(doc, id)));
 }
 export function layerRange(a: string, b: string, visible: string[]) {
   if (!a || !b || parent(a) !== parent(b)) return [b];

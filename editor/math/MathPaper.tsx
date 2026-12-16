@@ -36,6 +36,7 @@ import { EdgeRelations } from './relations/EdgeRelations'
 import { GroupMotionPicker } from './GroupMotionPicker'
 import { MotionPicker } from './MotionPicker'
 import type { DrivePreview } from './DriveOptions'
+import { MathPreview } from './MathPreview'
 import { MathInk, MathGizmos, Sketch } from './MathInk'
 import { DiagramError, loadMath, previewMath, type Output } from './math-runtime'
 import { frameOption, nearbyOption, possiblyClipped, type EditOption } from './frame-recovery'
@@ -61,6 +62,7 @@ type Props = {
   rename: (id?: string) => void
   renaming?: string
   direct?: boolean
+  ink?: SVGGElement | null
   pointView?: PointView
   labels?: boolean
   disabled?: boolean
@@ -82,6 +84,7 @@ type Action = {
   prev: string[]
   moved?: boolean
   last?: { p: Vec; keys: Keys }
+  queued?: Keys & { clientX: number; clientY: number }
   multi: boolean
   origin: Output
 }
@@ -149,7 +152,10 @@ export function MathPaper(props: Props) {
   const [drill, dive] = useState(false)
   useEffect(() => {
     const key = (e: KeyboardEvent) => dive(e.ctrlKey || e.metaKey)
-    const reset = () => dive(false)
+    const reset = () => {
+      dive(false)
+      if (action.current) stop()
+    }
     window.addEventListener('keydown', key)
     window.addEventListener('keyup', key)
     window.addEventListener('blur', reset)
@@ -186,7 +192,10 @@ export function MathPaper(props: Props) {
     magnet.targets,
   )
   const queue = useRef<{ busy: boolean; next?: { dsl: Intent; alignment?: Alignment } }>({ busy: false }).current
+  const movement = useRef(0)
   function stop() {
+    cancelAnimationFrame(movement.current)
+    movement.current = 0
     gripHint.clear()
     magnet.clear()
     expand(false)
@@ -209,6 +218,7 @@ export function MathPaper(props: Props) {
   }, [output, tool, props.escape])
   useEffect(
     () => () => {
+      cancelAnimationFrame(movement.current)
       action.current = undefined
       queue.next = undefined
       version.current++
@@ -461,18 +471,39 @@ export function MathPaper(props: Props) {
     e.currentTarget.setPointerCapture(e.pointerId)
   }
   function update(e: Pointer<SVGSVGElement>, finish = false) {
-    const a = action.current,
-      p = pos(e.currentTarget, e)
+    const a = action.current
     if (!a) {
       const h = handleAt(e)
       aim(h?.id)
       if (c && !skip && tool !== 'select') {
+        const p = pos(e.currentTarget, e)
         placement.current = { p, h, pointerType: e.pointerType }
         point(c.canvas(worldPoint(e, p, h)))
       }
       return
     }
     e.stopPropagation()
+    if (finish) {
+      cancelAnimationFrame(movement.current)
+      movement.current = 0
+      a.queued = undefined
+      moveTo(a, pos(e.currentTarget, e), e, true)
+      return
+    }
+    // Read bounds, solve snapping and build the new DSL at most once per
+    // display frame. The final pointerup above is always applied immediately.
+    const { clientX, clientY, ctrlKey, metaKey, shiftKey, pointerType } = e
+    a.queued = { clientX, clientY, ctrlKey, metaKey, shiftKey, pointerType }
+    if (movement.current) return
+    movement.current = requestAnimationFrame(() => {
+      movement.current = 0
+      const sample = a.queued
+      a.queued = undefined
+      if (a !== action.current || !paper.current || !sample) return
+      moveTo(a, pos(paper.current, sample), sample, false)
+    })
+  }
+  function moveTo(a: Action, p: Vec, e: Keys, finish: boolean) {
     if (!a.moved && length(p, a.from) * z < 3) {
       if (finish) {
         const id = a.handle?.id
@@ -607,8 +638,19 @@ export function MathPaper(props: Props) {
   // guide and preview that will be committed on pointerup.
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
+      if (e.type === 'keydown' && e.key === 'Escape' && action.current) {
+        e.preventDefault()
+        e.stopPropagation()
+        stop()
+        return
+      }
       if (e.repeat || !['Shift', 'Control', 'Meta'].includes(e.key)) return
       const a = action.current
+      if (a?.queued) {
+        // A modifier may change after pointermove but before its frame.
+        a.queued = { ...a.queued, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey }
+        return
+      }
       if (!a && placement.current && c && !skip && tool !== 'select') {
         const { p, h, pointerType } = placement.current
         point(c.canvas(worldPoint({ pointerType, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey }, p, h)))
@@ -715,6 +757,7 @@ export function MathPaper(props: Props) {
   const highlight = focus && ins.points[focus]
   const displayed = draft ?? positionPreview
   const visible = displayed ?? output
+  const visibleSource = useMemo(() => displayed ? readSource(displayed.dsl) : src, [displayed, src])
   const activeDrive = selectedPoint && choice(selectedPoint, guides.get(selectedPoint.id))
   const locks =
     holdPreview ??
@@ -749,6 +792,7 @@ export function MathPaper(props: Props) {
           if (action.current) update(e, true)
         }}
         onPointerCancel={stop}
+        onLostPointerCapture={() => { if (action.current) stop() }}
         onPointerLeave={() => {
           if (!action.current) {
             aim(undefined)
@@ -777,13 +821,11 @@ export function MathPaper(props: Props) {
             <rect width={scene.width} height={scene.height} fill={'url(#' + id + ')'} pointerEvents="none" />
           </>
         )}
-        {direct && displayed && (
-          <rect width={scene.width} height={scene.height} fill="white" pointerEvents="none" />
-        )}
-        {(!direct || displayed) && <MathInk scene={visible.scene} />}
+        {!direct && <MathInk scene={visible.scene} />}
+        {direct && displayed && props.ink && <MathPreview target={props.ink} scene={visible.scene} />}
         {!initial && tool === 'select' && src.meta.has('axes') && (
           <AxisGrips
-            source={displayed ? readSource(visible.dsl) : src}
+            source={visibleSource}
             output={visible}
             z={z}
             show={drill || (!direct && !selected.length)}

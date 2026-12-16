@@ -1,3 +1,4 @@
+import { usePreview, type Previews } from './canvas/useGestureEdit'
 import { chartPanels } from '../src/charts/comparison-sheet'
 import { ComparisonControls, RepeatChart } from './charts/ComparisonControls'
 import { RouteControls } from './diagrams/route-strip/RouteControls'
@@ -1233,7 +1234,8 @@ export function Inspector({
   sizing,
   memory,
   fitPage,
-  doc,
+  doc: source,
+  previews,
   id,
   update,
   action,
@@ -1247,10 +1249,12 @@ export function Inspector({
   sizing?: SelectionTools['sizing']
   memory: PanelMemory
   doc: Document
+  previews: Previews
   id: string
   update: Update
   action: (cmd: string) => void
 }) {
+  const doc = usePreview(previews, source, id)?.doc ?? source
   const selectedPart = focusPart
   const hasData = offersDataTab(doc, id)
   const [dataRequested, set] = useState(

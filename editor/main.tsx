@@ -27,14 +27,14 @@ import { Button } from './components/ui/button'
 import { Dialog, DialogTitle, DialogDescription, DialogContent } from './components/ui/dialog'
 import { apply, download, label, markPath, node, parent, type Document, type Tool } from './model'
 import { initAnalytics, useDocumentEvents, editorError, workspaceEvent } from './workspace/analytics'
-import { draw, exportSVG, imageMark, type Drawing } from './render'
+import { draw, exportSVG, imageMark, moveDrawing, type Drawing } from './render'
 import type { CommitChanges } from './canvas/useDropPreview'
 import { useSelection } from './canvas/useSelection'
 import { MultiInspector, SelectionMenu } from './canvas/SelectionTools'
 import { ArrangePanels } from './workspace/ArrangePanels'
 import type { GridSource } from '../src/workspace/panel-grid'
 import { layerSelection, type Selection } from './canvas/selection'
-import { useMapEdit } from './maps/useMapEdit'
+import { useGestureEdit } from './canvas/useGestureEdit'
 import { legendForMap } from '../src/maps/map-key'
 import { MathProvider, useMathDialog } from './math/MathProvider'
 import { IllustrationProvider, useIllustrationDialog } from './illustration/IllustrationProvider'
@@ -121,8 +121,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const [left, toggleLeft] = useState(innerWidth >= 760),
     [right, toggleRight] = useState(innerWidth >= 950)
   const input = useRef<HTMLInputElement>(null),
-    version = useRef(0),
-    latestEdit = useRef({ token: 0, key: '' })
+    version = useRef(0)
   const undo = useRef<Frame[]>([]),
     redo = useRef<Frame[]>([]),
     merge = useRef({ key: '', time: 0 })
@@ -192,26 +191,6 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     if (tool === 'wire' || frame.focusWire) setTool('select')
     warn('')
   }
-  // Direct point edits re-render the document on each sample. Keep the
-  // two short history lists so Escape also restores redo and the oldest
-  // undo entry when the stack was already full.
-  function startPointEdit(key: string) {
-    const past = undo.current.slice(), future = redo.current.slice()
-    return () => {
-      discardMapDrag(key)
-      if (latestEdit.current.key !== key || latestEdit.current.token !== version.current) return
-      version.current++
-      loading.current = undefined
-      if (merge.current.key === key) {
-        const frame = undo.current.at(-1)
-        undo.current = past
-        redo.current = future
-        merge.current.key = ''
-        if (frame) set(frame)
-      }
-      warn('')
-    }
-  }
   async function change(
     doc: Document,
     id = state!.id,
@@ -223,7 +202,6 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   ) {
     if (!state) return false
     const token = ++version.current
-    latestEdit.current = { token, key }
     try {
       const prepared = developSurveys(syncChartEdits(state.doc, doc))
       if (prepared !== doc) {
@@ -298,9 +276,11 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     return change(doc, id, key, state.hidden, { ...state.drawing, positions })
   }
   const commit: CommitChanges = (changes, key) => {
-    if (state && changes.length) return change(apply(state.doc, changes), state.id, key)
+    if (!state || !changes.length) return
+    const placed = key ? undefined : moveDrawing(state.doc, state.drawing, changes)
+    return change(apply(state.doc, changes), state.id, key, state.hidden, placed)
   }
-  const { update, draft, discardMapDrag } = useMapEdit(state.doc, state.id, commit, active)
+  const { update, store, discard } = useGestureEdit(state.doc, state.id, commit, active)
   function editCircuit(id: string, mark: CircuitMark, part?: string) {
     if (part) setTool('select')
     if (state) void change(apply(state.doc, [[markPath(id), mark]]), id, '', state.hidden, undefined, part ?? '')
@@ -450,7 +430,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     select: pick,
     save: (next, selected, hidden) =>
       change(next, selected.id, '', hidden, undefined, selected.focusPart ?? '', selected),
-    update: commit,
+    update,
     warn,
     activatePen: () => setTool('pen'),
     cutWire,
@@ -916,7 +896,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                 help={() => showHelp(true)}
                 selectionTools={selectionTools}
                 batchUpdate={commit}
-                startPointEdit={startPointEdit}
+                discardEdit={discard}
                 editPart={(part, next, owner = state.id) =>
                   void change(
                     apply(state.doc, [[markPath(owner), next]]),
@@ -928,7 +908,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                   )
                 }
                 setTool={chooseTool}
-                mapDraft={draft}
+                previews={store}
                 placeMap={placeMap}
                 style={style}
                 add={(m) => add(m, true)}
@@ -978,7 +958,8 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                 <MultiInspector
                   tools={selectionTools}
                   doc={state.doc}
-                  update={commit}
+                  previews={store}
+                  update={update}
                   json={() => action('json')}
                 />
               )}
@@ -991,7 +972,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                   memory={panels}
                   fitPage={fitContent}
                   {...state}
-                  doc={draft?.doc ?? state.doc}
+                  previews={store}
                   action={action}
                   selectPart={(part, next) => {
                     if (next)

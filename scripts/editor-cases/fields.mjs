@@ -241,7 +241,7 @@ export default {
     assert.equal((await get()).turns[0].speaker,"B");
   },
   async dialogueGroup({page, insert, json, wait, shot}) {
-    await insert("표");
+    await insert("자료표");
     await insert("설명 카드");
     const before=await json();
     await page.keyboard.press("Control+a");
@@ -274,7 +274,7 @@ export default {
   },
   async paperGroup({page, insert, wait, json, shot}) {
     await insert("설명 카드");
-    await insert("표");
+    await insert("자료표");
     const before = await json();
     assert.equal(before.marks.at(-1).type, "table");
     await page.keyboard.press("Control+a");

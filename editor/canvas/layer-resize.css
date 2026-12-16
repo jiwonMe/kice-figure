@@ -39,7 +39,7 @@
 .stage:has(.size-button[data-state='open']) .canvas-properties {
   visibility: hidden;
 }
-.layer-batch:has(.resize-frame[data-preview]) > g:not(.resize-frame) {
+.stage[data-sizing] .layer-batch > g:not(.resize-frame) {
   visibility: hidden;
 }
 .direct-frame,

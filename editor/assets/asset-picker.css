@@ -151,7 +151,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.insert-dialog .insert-list section:has([data-asset^='math.']) > div {
+.insert-dialog .insert-list section > div:has(> [data-asset^='math.']) {
   grid-template-columns: repeat(auto-fill, minmax(min(143px, 100%), 1fr));
 }
 .insert-list [data-asset^='math.'] .asset-preview {

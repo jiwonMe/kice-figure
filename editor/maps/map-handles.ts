@@ -37,10 +37,9 @@ import {
 } from '../../src/maps/map-labels'
 import { rowsOf, type MapPoint } from '../../src/maps/map-edit'
 import { dragMap, type MapPart } from '../../src/maps/map-drag'
-import { scaleMap } from '../../src/maps/map-size'
 import type { Path } from '../model'
 import type { Handle } from '../canvas/gizmo'
-import type { MapMark } from './map-preview'
+import { resizeMap, type MapMark } from './map-preview'
 
 type Control = Exclude<MapPart, 'pinRadius' | 'region' | 'pan' | 'background'> | 'frame'
 export type MapGripShape = {
@@ -95,7 +94,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         const factor = Math.max(0.01, 1 + (w * m.width + h * m.height) / (m.width ** 2 + m.height ** 2))
         const next = shift
           ? { ...m, width: Math.max(1, m.width + w), height: Math.max(1, m.height + h) }
-          : scaleMap(m, factor)
+          : resizeMap(m, factor)
         next.x += (m.width - next.width) * (alt ? 0.5 : at.x ? 0 : 1)
         next.y += (m.height - next.height) * (alt ? 0.5 : at.y ? 0 : 1)
         return [[base, next]]

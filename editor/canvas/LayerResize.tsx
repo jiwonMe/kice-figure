@@ -1,4 +1,5 @@
-import type { CommitChanges, Drop } from './useDropPreview'
+import { frameGesture, type CommitChanges, type Drop } from './useDropPreview'
+import { transformTargets } from './translate-layers'
 import { useState } from 'react'
 import { Popover } from 'radix-ui'
 import { Link2, Unlink2, Maximize } from 'lucide-react'
@@ -137,8 +138,8 @@ export function ResizeFrame({
         height={b.h * z + 2 * pad}
         className="frame-stroke"
       />
-      {!box &&
-        grips.map(([sx, sy, title], i) => {
+      <g display={box ? 'none' : undefined}>
+        {grips.map(([sx, sy, title], i) => {
           const side = !sx || !sy
           if (side && (direct || plan.uniform || tiny || (!sx ? b.w : b.h) * z < 36)) return null
           const x = (b.x + ((sx + 1) * b.w) / 2) * z + sx * (pad + (tiny ? 7 : 0)),
@@ -188,11 +189,9 @@ export function ResizeFrame({
             </g>
           )
         })}
-      {box ? (
-        <Badge x={(b.x + b.w / 2) * z} y={(b.y + b.h) * z + 19 + pad} limit={limit} text={text} />
-      ) : (
         <FrameSize plan={plan} update={update} z={z} limit={limit} handles={direct?.handles} />
-      )}
+      </g>
+      <Badge x={(b.x + b.w / 2) * z} y={(b.y + b.h) * z + 19 + pad} limit={limit} text={text} />
     </g>
   )
 }
@@ -209,13 +208,10 @@ export function resizeGesture(
   drop: Drop,
 ) {
   const [sx, sy] = grips[index]
-  const members = plan.items.flatMap(({ id, origin }) =>
-    Array.from(svg.querySelectorAll<SVGGElement>('[data-layer="' + id + '"]'), (el) => ({
-      el,
-      origin,
-      initial: el.getAttribute('transform'),
-    })),
-  )
+  const origins = new Map(plan.items.map(({ id, origin }) => [id, origin]))
+  const members = transformTargets(svg, origins).map(({ el, id }) => ({
+    el, origin: origins.get(id)!, initial: el.getAttribute('transform'),
+  }))
   const at = (dx: number, dy: number, e: Keys) =>
     dragResize(plan, sx, sy, dx, dy, e.shiftKey, e.altKey, e.ctrlKey || e.metaKey)
   const cancel = () => {
@@ -225,34 +221,38 @@ export function resizeGesture(
     }
     show()
   }
-  return {
+  function paint(q: LayerBox) {
+    for (const { el, origin, initial } of members) {
+      const { x, y } = resizeOffset(plan.frame, q, origin)
+      el.setAttribute(
+        'transform',
+        'translate(' +
+          x +
+          ' ' +
+          y +
+          ') scale(' +
+          q.w / plan.frame.w +
+          ' ' +
+          q.h / plan.frame.h +
+          ') ' +
+          (initial ?? ''),
+      )
+    }
+    show(q)
+  }
+  return frameGesture<Keys>({
     cancel,
     move(dx: number, dy: number, e: Keys) {
       if (Math.hypot(dx, dy) * z < 1) return cancel()
-      const q = at(dx, dy, e)
-      for (const { el, origin, initial } of members) {
-        const { x, y } = resizeOffset(plan.frame, q, origin)
-        el.setAttribute(
-          'transform',
-          'translate(' +
-            x +
-            ' ' +
-            y +
-            ') scale(' +
-            q.w / plan.frame.w +
-            ' ' +
-            q.h / plan.frame.h +
-            ') ' +
-            (initial ?? ''),
-        )
-      }
-      show(q)
+      paint(at(dx, dy, e))
     },
     finish(dx: number, dy: number, e: Keys) {
       if (Math.hypot(dx, dy) * z < 1) return cancel()
-      drop(() => update(plan.apply(at(dx, dy, e))), cancel)
+      const q = at(dx, dy, e)
+      paint(q)
+      drop(() => update(plan.apply(q)), cancel)
     },
-  }
+  })
 }
 
 export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update }) {

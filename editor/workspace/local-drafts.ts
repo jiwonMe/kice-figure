@@ -74,7 +74,7 @@ function writeDraft(session: Session, content: Content, title: string, ref?: Ref
   }
   const kept = savedSource(ref)
   const body = { doc, hidden: Array.from(hidden), reference: kept?.local ? { ...kept, src: '' } : kept }
-  return transaction<Entry>(true, (index, figures, done) => {
+  const persist = (preview?: Blob) => transaction<Entry>(true, (index, figures, done) => {
     const request = index.get(session.id)
     request.onsuccess = () => {
       // Concurrent changes must never replace a newer edit from another tab.
@@ -88,12 +88,20 @@ function writeDraft(session: Session, content: Content, title: string, ref?: Ref
         width: drawing.width,
         height: drawing.height,
         count: doc.marks?.length ?? 0,
-        thumbnail,
+        thumbnail: preview,
       }
       index.put(meta)
       figures.put(body, meta.id)
       done(meta)
     }
+  })
+  return persist(thumbnail).catch(error => {
+    // Private WebKit sessions can reject IndexedDB Blobs. Retry the atomic
+    // save without its optional preview, keeping the document intact.
+    if (thumbnail && error instanceof DOMException && error.name === 'UnknownError' && /Blob/i.test(error.message)) {
+      return persist()
+    }
+    throw error
   })
 }
 export function useLocalDrafts(content: Content | undefined, title: string, ref: Reference | undefined) {

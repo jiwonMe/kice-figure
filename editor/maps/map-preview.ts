@@ -1,4 +1,5 @@
 import { atlasReady } from './atlas'
+import { scaleMap } from '../../src/maps/map-size'
 import atlas from 'world-atlas/countries-110m.json' with { type: 'json' }
 import { worldMap, type WorldMapMark } from '../../src/maps/world-map'
 import { koreaMap, type KoreaMapMark } from '../../src/maps/korea-map'
@@ -159,20 +160,33 @@ export function paint(parent: SVGElement, marks: Mark[]) {
   if (gradients) parent.append(gradients)
 }
 
+// A corner drag scales all paper lengths together. Keep the factor outside
+// the authoring data so it can never be serialized or confused with changing
+// the viewport width or height independently from the inspector.
+const factors = new WeakMap<MapMark, number>()
+export function resizeMap(mark: MapMark, factor: number) {
+  const next = scaleMap(mark, factor)
+  factors.set(next, factor)
+  return next
+}
+
 // Keep the committed layer intact: cancelling or switching documents only
 // removes the temporary sibling. Moving an entire map needs no new paths.
 export function mapPreview(svg: SVGSVGElement, id: string, original: MapMark) {
   const layers = Array.from(svg.querySelectorAll<SVGGElement>(`[data-layer="${id}"]`))
+  const transforms = layers.map(el => el.getAttribute('transform'))
   const overlay = document.createElementNS(ns, 'svg')
   overlay.style.pointerEvents = 'none'
   const contents = document.createElementNS(ns, 'g')
   overlay.append(contents)
   const copies: SVGSVGElement[] = []
   function clear() {
-    for (const el of layers) {
+    layers.forEach((el, i) => {
       el.style.removeProperty('visibility')
-      el.removeAttribute('transform')
-    }
+      const before = transforms[i]
+      if (before == null) el.removeAttribute('transform')
+      else attr(el, 'transform', before)
+    })
     overlay.remove()
     contents.replaceChildren()
     for (const el of copies) el.remove()
@@ -181,8 +195,11 @@ export function mapPreview(svg: SVGSVGElement, id: string, original: MapMark) {
   return {
     clear,
     show(m: MapMark, moveOnly: boolean) {
-      if (moveOnly) {
-        for (const el of layers) attr(el, 'transform', `translate(${m.x - original.x} ${m.y - original.y})`)
+      const k = moveOnly ? 1 : factors.get(m)
+      if (k) {
+        if (overlay.parentElement) clear()
+        const offset = `translate(${m.x - k * original.x} ${m.y - k * original.y}) scale(${k})`
+        layers.forEach((el, i) => attr(el, 'transform', offset + (transforms[i] ?? '')))
         return
       }
       if (!overlay.parentElement) {

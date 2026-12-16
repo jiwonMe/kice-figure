@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
@@ -34,8 +35,11 @@ const hit = (target: EventTarget) => {
   const v = (target as Element).closest<SVGElement>('[data-note]')
   return v ? Number(v.dataset.note) : undefined
 }
-export function useInkGestures(s: Ink, m: Plate, z: number, origin: Point) {
+export function useInkGestures(s: Ink, m: Plate, z: number, origin: Point, pan: Point, slide: (p: Point) => void) {
   const stroke = useRef<Stroke | undefined>(undefined)
+  const frame = useRef(0)
+  // Keep movement out of the studio, layer list, history and autosave.
+  const [draft, show] = useState<Plate>()
   const [area, marquee] = useState<ReturnType<typeof box>>()
   const [menu, popup] = useState<Point>()
   const [guide, mark] = useState<Point>()
@@ -68,16 +72,21 @@ export function useInkGestures(s: Ink, m: Plate, z: number, origin: Point) {
     mark(undefined)
     return p
   }
-  function xy(e: ReactPointerEvent<SVGSVGElement>) {
-    const r = e.currentTarget.getBoundingClientRect()
+  function xy(e: ReactPointerEvent<SVGSVGElement>, board = e.currentTarget) {
+    const r = board.getBoundingClientRect()
     return { x: (e.clientX - r.left - origin.x) / z, y: (e.clientY - r.top - origin.y) / z }
   }
   function reset() {
+    cancelAnimationFrame(frame.current)
     stroke.current = undefined
     marquee(undefined)
-    s.show(undefined)
+    show(undefined)
     mark(undefined)
   }
+  useLayoutEffect(() => {
+    if (stroke.current) reset()
+    return () => cancelAnimationFrame(frame.current)
+  }, [m, s.view, s.tool])
   function lose(e: ReactPointerEvent<SVGSVGElement>) {
     if (stroke.current?.pointer === e.pointerId) reset()
   }
@@ -137,13 +146,13 @@ export function useInkGestures(s: Ink, m: Plate, z: number, origin: Point) {
       clone: e.altKey && index !== undefined && ids.length + m.notes.length <= 512,
       tool,
       shift: mod,
-      pan: s.pan,
+      pan,
       pointer: e.pointerId,
     }
     if (tool === 'hand') e.preventDefault()
     e.currentTarget.setPointerCapture(e.pointerId)
   }
-  function move(e: ReactPointerEvent<SVGSVGElement>, end = false) {
+  function move(e: ReactPointerEvent<SVGSVGElement>, board: SVGSVGElement, end: boolean) {
     const g = stroke.current
     if (!g) {
       if (
@@ -152,7 +161,7 @@ export function useInkGestures(s: Ink, m: Plate, z: number, origin: Point) {
         !s.holding &&
         ['leader', 'point', 'arrow', 'line', 'dimension'].includes(s.tool)
       )
-        near(xy(e), e, true)
+        near(xy(e, board), e, true)
       return
     }
     if (g.pointer !== e.pointerId) return
@@ -161,10 +170,10 @@ export function useInkGestures(s: Ink, m: Plate, z: number, origin: Point) {
       dy = (e.clientY - g.client.y) / z
     const dragged = Math.hypot(dx, dy) * z >= 3
     if (tool === 'hand') {
-      s.slide({ x: g.pan.x + dx * z, y: g.pan.y + dy * z })
+      slide({ x: g.pan.x + dx * z, y: g.pan.y + dy * z })
     } else if (tool !== 'select') {
       if (m.notes.length >= 512) return reset()
-      const q = dragged ? near(xy(e), e, ['line', 'arrow', 'dimension'].includes(tool)) : p
+      const q = dragged ? near(xy(e, board), e, ['line', 'arrow', 'dimension'].includes(tool)) : p
       const newNote = insertNote(m, tool, p, q, tool === 'dimension' ? 'ℓ' : nextLabel(s), e.shiftKey)
       const next = { ...m, notes: [...m.notes, newNote] }
       if (end) {
@@ -172,9 +181,9 @@ export function useInkGestures(s: Ink, m: Plate, z: number, origin: Point) {
         s.panel('layers')
         if (!s.repeat || tool === 'label') s.activate('select')
         if (tool === 'label') s.edit(m.notes.length)
-      } else s.show(next)
+      } else show(next)
     } else if (index === undefined) {
-      const range = box(p, xy(e))
+      const range = box(p, xy(e, board))
       if (dragged) {
         marquee(range)
         const selected = m.notes.flatMap((n, i) => {
@@ -210,9 +219,17 @@ export function useInkGestures(s: Ink, m: Plate, z: number, origin: Point) {
         ? [...m.notes, ...g.ids.map((i) => changed(m.notes[i]))]
         : m.notes.map((n, i) => (selected.has(i) ? changed(n) : n))
       if (end) s.change({ ...m, notes }, g.clone ? g.ids.map((_, j) => m.notes.length + j) : g.ids)
-      else s.show({ ...m, notes })
-    } else if (!end) s.show(undefined)
+      else show({ ...m, notes })
+    } else if (!end) show(undefined)
     if (end) reset()
+  }
+  function track(e: ReactPointerEvent<SVGSVGElement>, end = false) {
+    const board = e.currentTarget
+    if (!stroke.current) return move(e, board, end)
+    if (stroke.current.pointer !== e.pointerId) return
+    cancelAnimationFrame(frame.current)
+    if (end) move(e, board, true)
+    else frame.current = requestAnimationFrame(() => move(e, board, false))
   }
   function context(e: ReactMouseEvent) {
     e.preventDefault()
@@ -245,14 +262,15 @@ export function useInkGestures(s: Ink, m: Plate, z: number, origin: Point) {
     }
   }
   return {
+    draft,
     menu,
     popup,
     guide,
     area,
     events: {
       onPointerDown: start,
-      onPointerMove: (e: ReactPointerEvent<SVGSVGElement>) => move(e),
-      onPointerUp: (e: ReactPointerEvent<SVGSVGElement>) => move(e, true),
+      onPointerMove: (e: ReactPointerEvent<SVGSVGElement>) => track(e),
+      onPointerUp: (e: ReactPointerEvent<SVGSVGElement>) => track(e, true),
       onPointerCancel: lose,
       onLostPointerCapture: lose,
       onPointerLeave: () => {

@@ -5,6 +5,7 @@ import { useLab } from '../physics/suspension/LabProvider'
 import type { SuspensionLabMark } from '../../src/physics/suspension/types'
 import { PlotLinkMenu } from '../charts/PlotLinks'
 import { SelectionSize } from './LayerResize'
+import { usePreview, type Previews } from './useGestureEdit'
 import { SectionMenu } from '../math/sections/SectionControls'
 import type { Solid } from '../../src/math/sections/types'
 import { PinMenu, PinBatch } from '../maps/PagePins'
@@ -417,15 +418,18 @@ export function SelectionMenu({
 
 export function MultiInspector({
   tools: t,
-  doc,
+  doc: source,
+  previews,
   update,
   json,
 }: {
   tools: SelectionTools
   doc: Document
+  previews: Previews
   update: Update
   json: () => void
 }) {
+  const doc = usePreview(previews, source)?.doc ?? source
   const { ids, parts, inside, spacing } = t
   const gridCells = t.grid && parts.length > 0 && parts.every((p) => p.focus.startsWith('gCell:'))
   const gapLabel = spacing?.vertical ? '세로 간격' : '가로 간격'
