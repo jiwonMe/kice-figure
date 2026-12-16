@@ -12,6 +12,7 @@ import type { ExamplesPage } from './ExampleIndex'
 import { SourceEditor, type SourceView } from './SourceEditor'
 import { StudioDivider } from './StudioDivider'
 import { FunctionForm } from './FunctionForm'
+import { RestoreMenu } from './RestoreMenu'
 import { Elements } from './Elements'
 import { SceneControls } from './SceneControls'
 import { aids, StudioSwitch } from './StudioSwitch'
@@ -22,6 +23,8 @@ export type Studio = ReturnType<typeof useStudio>
 type Props = { draft: MathDraft; state: Studio }
 
 function SelectionTitle({ draft: d, state: s }: Props) {
+  const [restoring, restore] = useState(false)
+  const blocked = d.busy || s.changed
   const ids = d.selected
   const q = d.source.byId.get(ids[0])
   const multiple = ids.length > 1
@@ -33,13 +36,22 @@ function SelectionTitle({ draft: d, state: s }: Props) {
         : kindTitle(q)
   const title = multiple ? ids.length + '개 선택' : (q?.id ?? '작도판')
   return (
-    <div className="ms-identity">
+    <div
+      className="ms-identity"
+      onContextMenu={(e) => {
+        if (blocked) return
+        e.stopPropagation()
+        e.preventDefault()
+        restore(true)
+      }}
+    >
       <span aria-hidden="true">{multiple ? <Layers3 /> : q ? <ElementIcon row={q} /> : <DraftingCompass />}</span>
       <b data-ui-hint={title} data-hint-overflow="">
         {title}
       </b>
       {kind && <small>{kind}</small>}
       <span className="ms-space" />
+      <RestoreMenu draft={d} disabled={blocked} open={restoring} show={restore} />
       {q ? (
         <>
           <button aria-label="선택한 원문 보기" data-ui-hint="" onClick={() => s.source(q.index)}>

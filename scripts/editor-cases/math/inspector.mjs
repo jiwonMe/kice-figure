@@ -214,6 +214,53 @@ export default {
     await search.waitFor({state: "hidden"});
     await checkPanel(panel);
   },
+  async mathPanelRestore({page, wait, shot}) {
+    const {dialog, panel, row, title, button, field} = await studio(page, "math=mathCuboid");
+    const trigger = button("설정 복원");
+    const menu = page.getByRole("menu", {name: "설정 복원 범위", exact: true});
+    const reset = (name) => menu.getByRole("menuitem", {name: name + " 복원", exact: true});
+    await row("AB").click();
+    await row("DH").click({modifiers: ["Shift"]});
+    assert.equal(await title.textContent(), "2개 선택");
+    const thickness = field("선 굵기"),
+      print = field("인쇄 폭 mm");
+    const initial = await thickness.getAttribute("aria-valuetext");
+    assert.match(initial, /혼합.+1.06.+2.08/);
+    const mm = await print.inputValue();
+    await write(thickness, "4");
+    await wait(320);
+    await button("실선").click();
+    await wait(300);
+    await write(print, "94");
+    await wait(300);
+    await title.click({button: "right"});
+    await menu.waitFor();
+    await reset("선 굵기와 점선").waitFor();
+    assert.equal(await menu.getByRole("menuitem").count(), 2);
+    await wait();
+    await shot("math-panel-restore");
+    await reset("선 굵기와 점선").click();
+    await menu.waitFor({state: "hidden"});
+    await wait(320);
+    assert.equal(await thickness.getAttribute("aria-valuetext"), initial);
+    assert.equal(await print.inputValue(), "94");
+    await button("작도 실행 취소", dialog).click();
+    await wait(360);
+    assert.equal(await thickness.inputValue(), "4");
+    assert.equal(await button("실선").getAttribute("aria-pressed"), "true");
+    await trigger.click();
+    await reset("인쇄와 수식").click();
+    await wait(320);
+    assert.equal(await print.inputValue(), mm);
+    assert.equal(await thickness.inputValue(), "4");
+    await trigger.click();
+    await menu.waitFor();
+    assert.equal(await menu.getByRole("menuitem").count(), 1);
+    await page.keyboard.press("Escape");
+    await menu.waitFor({state: "hidden"});
+    assert.equal(await title.textContent(), "2개 선택");
+    await checkPanel(panel);
+  },
   async mathPanelLabels({page, wait, shot}) {
     const {dialog, panel, row, field, button} = await studio(page);
     await row("AB").click();
@@ -702,6 +749,32 @@ export default {
     assert.equal(await query.inputValue(), "");
     await checkPanel(panel);
   },
+  async mathPanelNarrow({page, wait, shot}) {
+    const {panel, dialog, row, title, button} = await studio(page, "math=mathLimits");
+    const splitter = dialog.getByRole("separator", {name: "작도 패널 너비"});
+    await splitter.press("Home");
+    await row("f").click();
+    await wait();
+    await checkPanel(panel);
+    const group = panel.locator(".ms-function-ends");
+    const widths = await group
+      .getByRole("button")
+      .evaluateAll((els) => els.map((el) => el.scrollWidth - el.clientWidth));
+    assert(widths.length === 6 && widths.every((w) => w <= 1), JSON.stringify(widths));
+    await shot("math-panel-narrow");
+    await row("P").click();
+    await wait();
+    await checkPanel(panel);
+    assert((await title.boundingBox()).width >= 7);
+    await button("예제").click();
+    await button("기출").click();
+    await wait();
+    await checkPanel(panel);
+    await button("원문").click();
+    await splitter.press("Home");
+    await wait();
+    await checkPanel(panel);
+  },
   async mathPanelResize({page, wait, shot}) {
     const {dialog, panel, button, row} = await studio(page);
     await row("B").click();
@@ -772,6 +845,20 @@ export default {
     await wait(340);
     assert((await point("A").boundingBox()).x > start.x + 18);
     assert(await panel.isVisible());
+    await button("설정 복원").tap();
+    const restore = page.getByRole("menuitem", {name: "위치 복원", exact: true});
+    await restore.waitFor();
+    await wait();
+    const action = await restore.boundingBox();
+    assert(action.x >= 0 && action.x + action.width <= 390 && action.height >= 38);
+    await shot("math-panel-touch-restore");
+    await restore.tap();
+    await restore.waitFor({state: "hidden"});
+    await wait(350);
+    closeTo((await point("A").boundingBox()).x, start.x);
+    await button("작도 실행 취소", dialog).tap();
+    await wait(310);
+    assert((await point("A").boundingBox()).x > start.x + 18);
     await button("여러 요소 선택").tap();
     await row("B").tap();
     assert.equal(await title.textContent(), "2개 선택");

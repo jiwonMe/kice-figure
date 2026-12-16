@@ -4,6 +4,7 @@ import { Section } from '../../properties/PropertyControls'
 import { Pick } from '../../properties/DialFields'
 import { StudioSwitch as Toggle } from './StudioSwitch'
 import { inputsOf, setInputs, setSlider } from '../../../src/math/parameters'
+import { originalInputs } from '../../../src/math/restore'
 import { axesInfo, axisNames, endpoints, setAxisName, stretchAxis } from '../../../src/math/axes'
 import { quote, readSource, setDirective, splitArguments, tidy, unquote } from '../../../src/math/source'
 import { setAxes, setFrame } from '../../../src/math/edit'
@@ -20,19 +21,14 @@ function Parameters({ draft: d, initial }: { draft: MathDraft; initial: string }
   if (!items.size) return null
   const ids = d.selected
   const dsl = d.mark.dsl
-  const edited = [...items].flatMap(([name, item]) => {
-    const v = original.get(name)?.value
-    return v === undefined || v === item.value || (item.slider && (v < item.slider.lo || v > item.slider.hi))
-      ? []
-      : [[name, v] as const]
-  })
+  const edited = originalInputs(items, original)
   const reset = (values: Record<string, number>) => void d.edit(() => ({ dsl: setInputs(dsl, values), ids }))
   return (
     <Section name="문제의 변수" icon={SlidersHorizontal} summary={items.size + '개'} keepMounted>
       {[...items].map(([name, item]) => {
         const slider = item.slider
         const step = 10 ** (Math.floor(Math.log10(Math.abs(item.value) || 1)) - 2)
-        const before = edited.find(([k]) => k === name)?.[1]
+        const before = edited.get(name)
         return (
           <div className="ms-variable" key={name} data-related={active?.includes(name) || undefined}>
             <ParameterRange
@@ -63,11 +59,11 @@ function Parameters({ draft: d, initial }: { draft: MathDraft; initial: string }
           </div>
         )
       })}
-      {edited.length > 1 && (
+      {edited.size > 1 && (
         <div data-property-actions="" className="ms-quick">
           <button onClick={() => reset(Object.fromEntries(edited))}>
             <RotateCcw />
-            변수 {edited.length}개 초기화
+            변수 {edited.size}개 초기화
           </button>
         </div>
       )}
