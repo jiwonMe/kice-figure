@@ -6,7 +6,7 @@ const connected = (page, name) => page.getByRole("button", {name, exact: true});
 const button = (page, name) => connected(page, name).click();
 const field = (page, name) => page.getByLabel(name, {exact: true});
 async function start(page) {
-  await page.goto("https://figure.test/");
+  await page.goto("https://figure.test/?editor");
   await page.locator(".ai-quick").click();
   await page.locator(".ai-panel").waitFor();
 }
@@ -421,7 +421,7 @@ export default {
     await shot("iso-ai-edited");
   },
   async aiMath({page, wait, shot, json}){
-    await page.goto("https://figure.test/");
+    await page.goto("https://figure.test/?editor");
     const replaceSheet = value=>replace("/marks/0/dsl",value);
     const log=await service(page,i=>[
       {summary:"수선이 있는 삼각형을 그렸습니다.",patch:[add({preset:"mathTriangle",set:{dsl:{points:{A:[-0.5,4]},labels:{H:"D"}}}})]},
@@ -641,7 +641,7 @@ export default {
     assert.equal((await json()).marks[0].dsl,before);
   },
   async aiMathAttach({page,shot,json,wait}) {
-    await page.goto("https://figure.test/");
+    await page.goto("https://figure.test/?editor");
     const dsl = readFileSync("test/math/fixtures/snap-axes.kicedraw", "utf8").replace("FreePoint(-1.8, 2.1)", "FreePoint(2, 0)");
     await page.getByLabel("JSON 파일 열기").setInputFiles({
       name: "절편.kicedraw", mimeType: "text/plain", buffer: Buffer.from(dsl),
@@ -1004,7 +1004,7 @@ export default {
         ? {patch: [add({preset: "trajectory", set: {mistyped: "secret-value"}})]}
         : {summary: "private-text", patch: [add(element("비공개 문항"))]},
     );
-    await page.goto(host + "?diagnostic=private#private");
+    await page.goto(host + "?editor&diagnostic=private#private");
     await page.locator(".insert-trigger").waitFor();
     await wait();
     assert.equal(await injected(), 1);

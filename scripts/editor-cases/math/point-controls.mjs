@@ -31,7 +31,7 @@ export default {
     const saved = (await get()).dsl;
     assert.match(saved, /# drag Q: \[@slope\]/);
     await page.locator(".file-tab.active[data-status=saved]").waitFor();
-    await page.goto("http://figure.test/");
+    await page.goto("http://figure.test/?editor");
     await page.locator(".insert-trigger").waitFor();
     await wait(350);
     assert.equal((await get()).dsl, saved);

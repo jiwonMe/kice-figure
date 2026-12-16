@@ -37,7 +37,7 @@ THE SOFTWARE.
 
 ## World map
 
-Map geometry: [Natural Earth](https://www.naturalearthdata.com/) (public domain), distributed as [world-atlas](https://github.com/topojson/world-atlas) 2.0.2, countries-10m.json and countries-110m.json (interactive preview).
+Map geometry: [Natural Earth](https://www.naturalearthdata.com/) (public domain), distributed as [world-atlas](https://github.com/topojson/world-atlas) 2.0.2, countries-10m.json, countries-110m.json (interactive preview) and land-50m.json (homepage globe).
 
 Copyright 2013-2019 Michael Bostock
 

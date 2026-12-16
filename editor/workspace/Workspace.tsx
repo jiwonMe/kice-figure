@@ -8,6 +8,7 @@ import {
   Sparkles,
   FileImage,
   History,
+  House,
   Save,
   FileJson,
   FolderOpen,
@@ -211,6 +212,10 @@ export function FileBar({
             <DropdownMenuItem onSelect={help}>
               <Keyboard />
               키보드 단축키<DropdownMenuShortcut>?</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <a href="/"><House />Figure Studio 홈</a>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

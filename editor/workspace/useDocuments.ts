@@ -18,7 +18,7 @@ import { failStartup, showStartup } from '../startup'
 import { initialLayer, type FigureFormat } from '../science-catalog'
 import {
   caption,
-  clearExampleLink,
+  clearEntryLink,
   linkedExample,
   loadLibrary,
   readEntry,
@@ -31,6 +31,7 @@ export type Frame = Selection & { doc: Document; drawing: Drawing; hidden: Set<s
 export const blank: Document = { figureVersion: 1, page: { width: 660, height: 353 }, marks: [] }
 type Seed = {
   entry?: EntryPoint
+  library?: { query: string }
   empty?: boolean
   title: string
   frame: Frame
@@ -234,6 +235,12 @@ export function useDocuments() {
       })
     async function fromLink() {
       if (!link) return
+      if (link.mode === 'open' && !link.math && link.id === 'world-globe') {
+        showStartup('세계지도 예제를 여는 중…', count + 1, total)
+        const tab = await prepare('세계지리 · 정사 도법', import('../../examples/world-globe.figure.json').then(m => m.default))
+        tab.seed.entry = 'example'
+        return tab
+      }
       if (link.math) {
         showStartup('수학 작도 예제를 여는 중…', count + 1, total)
         const { mathExample } = await import('../math/files')
@@ -309,7 +316,6 @@ export function useDocuments() {
           editorError('library')
           warn('연결된 도판을 열 수 없습니다. 기출 라이브러리에서 다시 선택하세요.')
         }
-        if (live) clearExampleLink()
       }
       if (!tabs.length) {
         showStartup('새 아트보드를 만드는 중…', total - 2, total)
@@ -317,7 +323,11 @@ export function useDocuments() {
       }
       if (!live) return
       showStartup('작업 화면을 준비하는 중…', total - 1, total)
-      dispatch({ type: 'startup', tabs, active: active || tabs[0].id })
+      const selected = tabs.find(tab => tab.id === active) ?? tabs[0]
+      const library = new URLSearchParams(location.search).get('library')
+      if (library !== null) selected.seed.library = { query: library.trim().slice(0, 160) }
+      clearEntryLink()
+      dispatch({ type: 'startup', tabs, active: selected.id })
     }
     void start().catch((e) => {
       if (live) failStartup(e)

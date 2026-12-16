@@ -134,7 +134,7 @@ export default {
       await page.goto(base + query);
       await page.locator(".insert-trigger").waitFor();
       await wait(400);
-      assert.equal(page.url(), base);
+      assert.equal(page.url(), base + "editor");
     };
     await open("?figure=" + id);
     assert.equal(await tabs.count(), 1);
@@ -176,14 +176,14 @@ export default {
     await card.click({button: "right"});
     await page.getByRole("menuitem", {name: "기출 링크 복사"}).click();
     await page.getByText("기출 도판 링크를 복사했습니다.").waitFor();
-    assert.equal(await page.evaluate(() => window.copied), base + "?figure=" + id);
+    assert.equal(await page.evaluate(() => window.copied), base + "editor?figure=" + id);
     await card.hover();
     await page.locator(".library-item").filter({has: card}).getByRole("button", {name: /작업$/}).click();
     await wait();
     await shot("library-actions");
     await page.getByRole("menuitem", {name: "백지로 시작하는 링크 복사"}).click();
     await page.getByText("원본과 백지를 여는 링크를 복사했습니다.").waitFor();
-    assert.equal(await page.evaluate(() => window.copied), base + "?recreate=" + id);
+    assert.equal(await page.evaluate(() => window.copied), base + "editor?recreate=" + id);
     await search.fill("검색결과없음1234");
     await page.getByRole("button", {name: "검색과 필터 지우기"}).click();
     assert.equal(await search.inputValue(), "");

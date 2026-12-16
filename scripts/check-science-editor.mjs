@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import fs from "node:fs";
 import {launchEditorBrowser, serveEditor} from "./editor-cases/static-files.mjs";
+import home from "./editor-cases/home.mjs";
 import editMotion from "./editor-cases/edit-motion.mjs";
 import isolines from "./editor-cases/isolines.mjs";
 import canvasProperties from "./editor-cases/canvas-properties.mjs";
@@ -57,6 +58,7 @@ import searchSelect from "./editor-cases/search-select.mjs";
 import {selectChoice} from "./editor-cases/select.mjs";
 
 const tests = {
+  ...home,
   ...quickSearch,
   ...searchSelect,
   ...math,
@@ -124,7 +126,7 @@ async function check(name, imageCase) {
     viewport: {width: 1390, height: 935},
     deviceScaleFactor: imageCase?.dpr ?? (name === "editImageAppearance" ? 2 : 1),
     acceptDownloads: true,
-    hasTouch: ["canvasPinch", "tableTouch", "panelPhone", "quickPhone", "tracePhone", "libraryPhone", "selectTouch", "suspensionPhone", "integratedPhone", "mathAxisPhone", "mathAttachPhone", "mathSnapTouch", "mathHoldPhone", "mathGroupPhone", "mathPanelPhone", "mathSheetResize", "mathRulePhone", "mathBranchPhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
+    hasTouch: ["homePhone", "canvasPinch", "tableTouch", "panelPhone", "quickPhone", "tracePhone", "libraryPhone", "selectTouch", "suspensionPhone", "integratedPhone", "mathAxisPhone", "mathAttachPhone", "mathSnapTouch", "mathHoldPhone", "mathGroupPhone", "mathPanelPhone", "mathSheetResize", "mathRulePhone", "mathBranchPhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
   });
   const page = await context.newPage();
   const errors = [];
@@ -198,8 +200,9 @@ async function check(name, imageCase) {
     await wait();
   };
   try {
-    await page.goto("http://figure.test/");
-    await page.locator(".insert-trigger").waitFor();
+    const landing = Object.hasOwn(home, name);
+    await page.goto("http://figure.test/" + (landing ? "" : "editor"));
+    await page.locator(landing ? ".playground" : ".insert-trigger").waitFor();
     await tests[name]({
       page,
       imageCase,

@@ -50,7 +50,7 @@ export async function readOriginal(r: Entry, thumbnail?: HTMLImageElement): Prom
 }
 
 export function libraryLink(id: string, mode: OpenMode) {
-  const url = new URL('/', location.origin)
+  const url = new URL('/editor', location.origin)
   url.searchParams.set(mode === 'open' ? 'figure' : 'recreate', id)
   return url.href
 }
@@ -62,12 +62,14 @@ export function linkedExample() {
   const id = params.get(mode === 'open' ? 'figure' : 'recreate')
   return id === null ? undefined : { mode, id }
 }
-export function clearExampleLink() {
+// Keep reload in the workspace after a one-time entry action has been handled.
+export function clearEntryLink() {
   const url = new URL(location.href)
-  url.searchParams.delete('math')
-  url.searchParams.delete('figure')
-  url.searchParams.delete('recreate')
-  history.replaceState(history.state, '', url)
+  url.pathname = '/editor'
+  for (const key of ['editor', 'math', 'figure', 'recreate', 'new', 'library']) {
+    if (url.searchParams.has(key)) url.searchParams.delete(key)
+  }
+  if (url.href !== location.href) history.replaceState(history.state, '', url)
 }
 
 export async function loadLibrary(): Promise<Entry[]> {

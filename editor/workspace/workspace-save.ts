@@ -107,11 +107,6 @@ export function useWorkspaceSave(deck: Documents) {
     flush()
   }, [deck, flush])
   useEffect(() => {
-    const url = new URL(location.href)
-    if (url.searchParams.has('new')) {
-      url.searchParams.delete('new')
-      history.replaceState(history.state, '', url)
-    }
     const storage = (e: StorageEvent) => {
       if (!e.key || e.key === preference) enable(enabled())
     }

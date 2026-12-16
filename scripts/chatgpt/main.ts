@@ -16,7 +16,7 @@ try {
     console.log(
       "✦ KICE Figure Studio · ChatGPT 연결 준비 완료\n" +
         hostedStudio +
-        " 에서 AI 도구를 열어 계정을 연결하세요.\n이 터미널을 열어 두세요. 종료하려면 Ctrl+C를 누르세요.",
+        "/editor 에서 AI 도구를 열어 계정을 연결하세요.\n이 터미널을 열어 두세요. 종료하려면 Ctrl+C를 누르세요.",
     );
   });
 } catch {

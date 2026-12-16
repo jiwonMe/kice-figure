@@ -104,8 +104,8 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       drafts.backedUp()
     }
   }
-  const [library, setLibrary] = useState<false | LibraryMode>(false),
-    [librarySearch, startSearch] = useState<{ query: string; preview?: number }>(),
+  const [library, setLibrary] = useState<false | LibraryMode>(seed.library ? 'open' : false),
+    [librarySearch, startSearch] = useState<{ query: string; preview?: number } | undefined>(seed.library),
     [code, edit] = useState<string>(),
     [error, warn] = useState('')
   useEffect(() => {

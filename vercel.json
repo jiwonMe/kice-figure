@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run editor:build",
-  "outputDirectory": "dist/editor"
+  "outputDirectory": "dist/editor",
+  "rewrites": [
+    { "source": "/editor", "destination": "/index.html" },
+    { "source": "/editor/", "destination": "/index.html" }
+  ]
 }
