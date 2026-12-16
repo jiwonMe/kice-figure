@@ -64,9 +64,18 @@
   margin-right:4px;
 }
 .ms-identity > span:first-child svg{width:15px;height:15px}
-.ms-identity > :is(b,small){min-width:0;overflow:hidden;text-overflow:ellipsis}
-.ms-identity > b{font-weight:630;font-size:13px}
-.ms-identity > small{color:var(--sub);font-size:11.5px;margin-left:3px;flex:none;max-width:42%}
+/* Let the kind move below the identifier before shortening either one. */
+.ms-identity-name {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:1px 5px;
+  min-width:0;
+  line-height:1.35;
+}
+.ms-identity-name > :is(b,small){max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ms-identity-name > b{font-weight:630;font-size:13px}
+.ms-identity-name > small{color:var(--sub);font-size:11.5px}
 .math-inspector .ms-identity button,.math-inspector .sheet-title button,.math-inspector .km-tabs .ms-mobile {
   flex:none;
   width:26px;

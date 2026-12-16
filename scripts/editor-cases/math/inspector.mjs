@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
 
 async function studio(page, scene = "math=mathTriangle") {
   await page.goto("http://figure.test/?" + scene);
@@ -846,6 +847,40 @@ export default {
     await button("모든 예제 보기").click();
     await wait();
     assert.equal(await query.inputValue(), "");
+    await checkPanel(panel);
+  },
+  async mathPanelIdentity({page, wait, shot}) {
+    const {panel, dialog, row, title, button} = await studio(page, "math=mathLoci");
+    const heading = panel.locator(".ms-identity");
+    const kind = heading.locator("small");
+    const icon = heading.locator("svg[data-kind]");
+    await dialog.getByRole("separator", {name: "작도 패널 너비"}).press("Home");
+    await row("xStart").click();
+    await wait();
+    assert.equal(await title.innerText(), "xStart");
+    assert.equal(await kind.innerText(), "수식으로 정한 점");
+    for (const el of [title, kind]) {
+      const fits = await el.evaluate((node) => node.scrollWidth <= node.clientWidth + 1);
+      assert(fits, await el.innerText());
+    }
+    assert.equal(await icon.getAttribute("data-kind"), "bound");
+    await checkPanel(panel);
+    await shot("math-panel-identity");
+    await button("원문").click();
+    await dialog.getByLabel("KICEDraw 원문").fill(await readFile("test/math/fixtures/relations.kicedraw", "utf8"));
+    await button("원문 적용").click();
+    await wait(370);
+    await button("디자인").click();
+    for (const [id, description, type] of [
+      ["D", "조건이 있는 점", "bound"],
+      ["B", "자유점", "free"],
+    ]) {
+      await row(id).click();
+      assert.equal(await title.innerText(), id);
+      assert.equal(await kind.innerText(), description);
+      assert.equal(await icon.getAttribute("data-kind"), type);
+      assert.equal(await row(id).locator("svg[data-kind]").getAttribute("data-kind"), type);
+    }
     await checkPanel(panel);
   },
   async mathPanelNarrow({page, wait, shot}) {

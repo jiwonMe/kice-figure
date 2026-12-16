@@ -1,10 +1,7 @@
 import { CodeXml, DraftingCompass, Grid2X2, Layers3, Trash2, X, WandSparkles } from 'lucide-react'
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { PropertyPanel, PropertyTools, Section } from '../../properties/PropertyControls'
 import { propertyPage } from '../../panel-memory'
-import { kindTitle } from '../../../src/math/edit'
-import { relationDial } from '../../../src/math/dials'
-import { referencePoints } from '../usePointMotions'
 import type { MathDraft } from '../useMathDraft'
 import type { useStudio } from '../useStudio'
 import { MathExamples } from '../MathExamples'
@@ -14,7 +11,7 @@ import { StudioDivider } from './StudioDivider'
 import { focusField } from './focusField'
 import { FunctionForm } from './FunctionForm'
 import { RestoreMenu } from './RestoreMenu'
-import { Elements } from './Elements'
+import { elementRows, Elements, type ElementRows } from './Elements'
 import { SceneControls } from './SceneControls'
 import { aids, StudioSwitch } from './StudioSwitch'
 import { ElementIcon } from './ElementIcon'
@@ -23,18 +20,13 @@ import './panel.css'
 export type Studio = ReturnType<typeof useStudio>
 type Props = { draft: MathDraft; state: Studio }
 
-function SelectionTitle({ draft: d, state: s }: Props) {
+function SelectionTitle({ draft: d, state: s, rows }: Props & { rows: ElementRows }) {
   const [restoring, restore] = useState(false)
   const blocked = d.busy || s.changed
   const ids = d.selected
   const q = d.source.byId.get(ids[0])
   const multiple = ids.length > 1
-  const kind =
-    !q || multiple
-      ? ''
-      : q.kind === 'FreePoint' && relationDial(d.source, q.id, referencePoints(d.source, d.result)) !== undefined
-        ? '조건이 있는 점'
-        : kindTitle(q)
+  const active = !q || multiple ? undefined : rows.find((row) => row.q.id === q.id)
   const title = multiple ? ids.length + '개 선택' : (q?.id ?? '작도판')
   return (
     <div
@@ -46,11 +38,19 @@ function SelectionTitle({ draft: d, state: s }: Props) {
         restore(true)
       }}
     >
-      <span aria-hidden="true">{multiple ? <Layers3 /> : q ? <ElementIcon row={q} /> : <DraftingCompass />}</span>
-      <b data-ui-hint={title} data-hint-overflow="">
-        {title}
-      </b>
-      {kind && <small>{kind}</small>}
+      <span aria-hidden="true">
+        {multiple ? <Layers3 /> : q ? <ElementIcon row={q} linked={active?.bound} /> : <DraftingCompass />}
+      </span>
+      <div className="ms-identity-name">
+        <b data-ui-hint={title} data-hint-overflow="">
+          {title}
+        </b>
+        {active && (
+          <small data-ui-hint={active.kind} data-hint-overflow="">
+            {active.kind}
+          </small>
+        )}
+      </div>
       <span className="ms-space" />
       <RestoreMenu draft={d} disabled={blocked} open={restoring} show={restore} />
       {q ? (
@@ -100,6 +100,7 @@ export function StudioPanel({ draft: d, state: s, children }: Props & { children
   const scroll = useRef<HTMLDivElement>(null)
   const focus = s.graph ? 'function' : d.selected.join(' ')
   const design = s.panel === 'design'
+  const rows = useMemo(() => (design ? elementRows(d.source) : []), [d.source, design])
   useLayoutEffect(() => {
     page.top = 0
     scroll.current?.scrollTo({ top: 0 })
@@ -138,7 +139,7 @@ export function StudioPanel({ draft: d, state: s, children }: Props & { children
           <MathExamples draft={d} load={s.load} page={examples} />
         ) : (
           <>
-            <SelectionTitle draft={d} state={s} />
+            <SelectionTitle draft={d} state={s} rows={rows} />
             <div className="scroll ms-scroll" ref={scroll}>
               {s.graph && (
                 <Section name="새 함수와 정의역" keepMounted>
@@ -167,7 +168,7 @@ export function StudioPanel({ draft: d, state: s, children }: Props & { children
                 ))}
               </Section>
             </div>
-            <Elements draft={d} state={s} />
+            <Elements draft={d} state={s} rows={rows} />
           </>
         )}
       </PropertyPanel>

@@ -12,7 +12,7 @@ import { ElementIcon } from './ElementIcon'
 import type { Studio } from './StudioPanel'
 import './elements.css'
 
-function rowsFor(source: MathDraft['source']) {
+export function elementRows(source: MathDraft['source']) {
   const conditions = hasRelations(source) ? relations(source) : []
   const linked = new Set(conditions.map((r) => r.target))
   const labels = new Map(conditions.map((r) => [r.row.id, describeRelation(r)]))
@@ -27,7 +27,8 @@ function rowsFor(source: MathDraft['source']) {
       return { q, bound, kind, label, name, hidden }
     })
 }
-export function Elements({ draft: d, state: s }: { draft: MathDraft; state: Studio }) {
+export type ElementRows = ReturnType<typeof elementRows>
+export function Elements({ draft: d, state: s, rows }: { draft: MathDraft; state: Studio; rows: ElementRows }) {
   const { section, trigger, expand } = useSection(true, '요소')
   const [large, size] = useState(false)
   const [batch, selectMany] = useState(false)
@@ -36,7 +37,6 @@ export function Elements({ draft: d, state: s }: { draft: MathDraft; state: Stud
   const list = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const find = useRef<HTMLButtonElement>(null)
-  const rows = useMemo(() => rowsFor(d.source), [d.source])
   const multi = batch && rows.length > 1
   const picked = useRef<string | undefined>(undefined)
   const matches = useMemo(() => {
