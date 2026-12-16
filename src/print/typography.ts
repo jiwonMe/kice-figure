@@ -51,6 +51,9 @@ type PrintMetadata = {kiceFigureTypography?: string; kiceFigureGothicFont?: stri
 type NumericFace = {font: string; marker: string; optical: boolean};
 type PrintSettings = {faces: PrintFaces; subscript: Subscript; number?: NumericFace};
 type GlyphRun = {data: string; family: string; script?: string; slant?: string};
+type StyledRun = {
+  data: string; fontFamily: string; letterSpacing?: string; baselineShift?: string; fontStyle?: string; fontSize?: string;
+};
 const defaultSubscript: Subscript = {size: 0.72, dropEm: 0.24};
 const horizontalScale = 0.92;
 const mathTracking = -0.03;
@@ -203,26 +206,33 @@ const serifTags = /\([가나다라마바사아자차카타파하ㄱ-ㅎ]\)|[\u21
 const needsCjkFace = /[\p{Script=Hangul}\p{Script=Han}℃％]/u;
 const mathChar = /[a-zA-Z0-9\p{Script=Greek}\p{Sm}\u{1d400}-\u{1d7ff}%∣|·]/u;
 
-function appendRun(parent: Element, {data, family, script, slant}: GlyphRun, {subscript, faces}: PrintSettings, opticalNumber = false): void {
-  const doc = parent.ownerDocument;
-  if (!doc) throw new Error("Expected an SVG element attached to its document");
-  const span = doc.createElementNS(svgNamespace, "tspan");
-  span.setAttribute("font-family", family);
+function styleRun({data, family, script, slant}: GlyphRun, {subscript, faces}: PrintSettings, opticalNumber: boolean): StyledRun {
+  let letterSpacing: string | undefined, baselineShift: string | undefined, fontSize: string | undefined;
   if (opticalNumber || family === math || family === italic) {
-    span.setAttribute("letter-spacing", mathTracking + "em");
-    span.setAttribute("baseline-shift", "-0.035em");
+    letterSpacing = mathTracking + "em";
+    baselineShift = "-0.035em";
   } else if (family === faces.body && family !== gothic) {
-    span.setAttribute("baseline-shift", "-0.05em");
+    baselineShift = "-0.05em";
   }
-  if (slant) span.setAttribute("font-style", slant);
   if (script) {
     // baseline-shift is relative to the smaller run's em, positive upward.
     // A local shift also restores the normal baseline for the next Vega line.
     const raise = script === "^" ? 0.34 : -subscript.dropEm;
     const size = script === "^" ? 0.72 : subscript.size;
-    span.setAttribute("font-size", Number((100 * size).toFixed(5)) + "%");
-    span.setAttribute("baseline-shift", Number((raise / size - 0.035).toFixed(5)) + "em");
+    fontSize = Number((100 * size).toFixed(5)) + "%";
+    baselineShift = Number((raise / size - 0.035).toFixed(5)) + "em";
   }
+  return {data, fontFamily: family, letterSpacing, baselineShift, fontStyle: slant, fontSize};
+}
+
+function appendRun(parent: Element, {data, fontFamily, letterSpacing, baselineShift, fontStyle, fontSize}: StyledRun): void {
+  const doc = parent.ownerDocument!;
+  const span = doc.createElementNS(svgNamespace, "tspan");
+  span.setAttribute("font-family", fontFamily);
+  if (letterSpacing) span.setAttribute("letter-spacing", letterSpacing);
+  if (baselineShift) span.setAttribute("baseline-shift", baselineShift);
+  if (fontStyle) span.setAttribute("font-style", fontStyle);
+  if (fontSize) span.setAttribute("font-size", fontSize);
   span.appendChild(doc.createTextNode(data));
   parent.appendChild(span);
 }
@@ -409,18 +419,44 @@ export async function withTypographyMeasurement<T>(vegaSpec: Spec, render: () =>
   return scope.run(settings, render);
 }
 
+function labelFace(face: string, settings: PrintSettings): {font: string; runs?: (content: string) => StyledRun[]} {
+  if (face === settings.faces.native) return {font: settings.faces.body};
+  const number = settings.number && face === settings.number.marker ? settings.number : undefined;
+  if (number ? !number.optical : !settings.faces.printFamilies.has(face)) return {font: number?.font ?? face};
+  return {
+    font: number?.font ?? face,
+    runs(content: string) {
+      const runs = number ? [{data: content, family: number.font}] : lineRuns(content, settings.faces, face);
+      return runs.map(run => styleRun(run, settings, !!number));
+    }
+  };
+}
+
+function labelScale(text: string) {
+  return circled.test(text.trim()) ? 1 : horizontalScale;
+}
+
+/** Resolve a single live label using the same runs as SVG export, without a Vega render. */
+export function labelTypesetter(font: string, preset?: TypographyPreset) {
+  const settings = preset && printSettings(configureTypography({}, preset));
+  const base = settings && Object.hasOwn(settings.faces.roles, font) ? settings.faces.roles[font] : font;
+  return (lines: string[]) => {
+    const family = settings?.number && usesNumberFont({font, text: lines}, settings.faces.automatic)
+      ? settings.number.marker : base;
+    const face = settings ? labelFace(family, settings) : {font};
+    const scale = face.runs ? labelScale(lines.join("")) : 1;
+    const rows: StyledRun[][] = lines.map(line => face.runs?.(line) ?? [{data: line, fontFamily: face.font}]);
+    return {font: face.font, scale, lines: rows};
+  };
+}
+
 function typeset(text: Element, settings: PrintSettings): void {
   const face = text.getAttribute("font-family");
-  if (face === settings.faces.native) {
-    text.setAttribute("font-family", settings.faces.body);
-    return;
-  }
-  const number = settings.number && face === settings.number.marker ? settings.number : undefined;
-  if (number) {
-    text.setAttribute("font-family", number.font);
-    if (!number.optical) return;
-  } else if (!face || !settings.faces.printFamilies.has(face)) return;
-  const compress = !circled.test((text.textContent ?? "").trim());
+  if (!face) return;
+  const layout = labelFace(face, settings);
+  if (layout.font !== face) text.setAttribute("font-family", layout.font);
+  if (!layout.runs) return;
+  const scale = labelScale(text.textContent ?? "");
   // Vega emits one tspan per line. Format the runs within each line before
   // making the individual baselines explicit in the exported document.
   const lines = Array.from(text.childNodes).filter(
@@ -428,13 +464,12 @@ function typeset(text: Element, settings: PrintSettings): void {
   for (const line of lines.length ? lines : [text]) {
     const content = line.textContent ?? "";
     line.textContent = "";
-    const runs = number ? [{data: content, family: number.font}] : lineRuns(content, settings.faces, face ?? undefined);
-    for (const run of runs) appendRun(line, run, settings, number?.optical);
+    for (const run of layout.runs(content)) appendRun(line, run);
   }
-  if (compress) {
+  if (scale !== 1) {
     // Vega translates the local origin to the text anchor before rotation/dx/dy.
     const transform = text.getAttribute("transform") ?? "";
-    text.setAttribute("transform", (transform + ` scale(${horizontalScale},1)`).trim());
+    text.setAttribute("transform", (transform + ` scale(${scale},1)`).trim());
   }
 }
 

@@ -826,6 +826,7 @@ h1 {
 .home-download h2 { font-size: clamp(44px, 4.5vw, 66px); margin: 13px 0 21px; }
 .home-download p { color: #636363; line-height: 1.65; text-wrap: pretty; }
 .home-download > div:first-child p { max-width: 340px; font-size: 17px; }
+.home-download p + p { margin-top: 12px; }
 .download-info, .download-info a, .download-files a, .download-files a > span:last-child {
   display: flex;
   align-items: center;

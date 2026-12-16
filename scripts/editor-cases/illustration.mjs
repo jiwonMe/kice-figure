@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {textPoint} from "./inline-geometry.mjs";
 import {mapPhoto} from './map-photo.mjs';
 import fs from "node:fs";
 import {readChoices, selectChoice} from "./select.mjs";
@@ -194,7 +195,7 @@ export default {
     const ready = (p) => studio(p).locator('.art-backup[aria-label="임시 저장됨"]').waitFor({state: "attached"});
     const label = (p) => studio(p).locator('[data-note="0"] [data-type="caption"] text').first();
     const rename = async (p, word) => {
-      await label(p).dblclick();
+      await p.mouse.dblclick(...await textPoint(label(p)));
       const field = studio(p).getByLabel("주석 글자 편집");
       await field.fill(word);
       await field.press("Enter");
@@ -381,12 +382,23 @@ export default {
     assert.equal((await entries.nth(0).textContent()).trim(), "B");
     await page.keyboard.press("Escape");
     const text = dlg.locator('[data-note="5"] [data-type="caption"] text');
-    await text.dblclick();
+    const caption = () => text.evaluate(t => {
+      const {x, y, width, height} = t.getBBox();
+      return [t.outerHTML, x, y, width, height];
+    });
+    const original = await caption();
+    await page.mouse.dblclick(...await textPoint(text));
     const field = dlg.getByLabel("주석 글자 편집");
+    await field.waitFor();
+    assert.deepEqual(await caption(), original);
+    await field.click();
     await field.fill("B 지점");
+    const draft = await caption();
+    assert.match(draft[0], /B 지점/);
     await field.press("Enter");
     await text.filter({hasText: "B 지점"}).waitFor();
-    await text.click({button: "right"});
+    assert.deepEqual(await caption(), draft);
+    await page.mouse.click(...await textPoint(text), {button: "right"});
     await dlg.getByRole("menu").getByText("꺾은선").click();
     await dlg.locator('[data-note="5"] [data-handle="via"]').waitFor();
     await shot("ink-bends");

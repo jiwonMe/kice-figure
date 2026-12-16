@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {inlineGeometry, textPoint} from "./inline-geometry.mjs";
 
 const multiFrame = ".gizmo .layer-batch .multi-active";
 
@@ -66,6 +67,7 @@ async function captureLayers(page, selectors, fixed = []) {
   );
 }
 export default {
+  inlineGeometry,
   async dropVectors({page, wait}) {
     const board = await page.locator(".board").boundingBox();
     const pt = (x, y) => [board.x + (x * board.width) / 660, board.y + (y * board.width) / 660];
@@ -433,9 +435,7 @@ export default {
     const edit = page.getByRole("textbox", {name: "라벨 편집"});
     const printed = (v, i = 0) => page.locator(".drawing text").filter({hasText: v}).nth(i);
     const dbl = async (el) => {
-      const b = await el.boundingBox();
-      assert(b);
-      await page.mouse.dblclick(b.x + b.width / 2, b.y + b.height / 2);
+      await page.mouse.dblclick(...await textPoint(el));
       await edit.waitFor();
       assert.equal(
         await edit.evaluate((t) => t.selectionEnd - t.selectionStart),
@@ -474,12 +474,12 @@ export default {
     const n = (await get()).nodes;
     assert.equal(n[2].label.text, "B");
     assert.equal(n[3].label.text, "반복");
-    const rect = await printed("반복").boundingBox();
-    await page.mouse.click(rect.x + rect.width / 2, rect.y + rect.height / 2, {button: "right"});
+    const [x, y] = await textPoint(printed("반복"));
+    await page.mouse.click(x, y, {button: "right"});
     await page.getByRole("menuitem", {name: /텍스트 편집/}).click();
     await edit.waitFor();
     await edit.fill("다른 값");
-    await page.mouse.click(rect.x - 128, rect.y - 180);
+    await page.mouse.click(x - 128, y - 180);
     await wait(320);
     assert.equal((await get()).nodes[3].label.text, "다른 값");
     await fresh();
@@ -525,9 +525,7 @@ export default {
     const field = page.getByRole("textbox", {name: "라벨 편집"});
     const dbl = async (value, i = 0) => {
       const el = page.locator(".drawing text").filter({hasText: value}).nth(i);
-      const b = await el.boundingBox();
-      assert(b, String(value));
-      await page.mouse.dblclick(b.x + b.width / 2, b.y + b.height / 2);
+      await page.mouse.dblclick(...await textPoint(el));
       await field.waitFor();
       return field.inputValue();
     };

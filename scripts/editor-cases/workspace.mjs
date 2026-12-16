@@ -1,6 +1,7 @@
 import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 import {selectChoice} from "./select.mjs";
+import {textPoint} from "./inline-geometry.mjs";
 
 export default {
   async zoomRegion({page, insert, wait, json, shot}) {
@@ -1467,8 +1468,7 @@ export default {
     const label = page.getByRole("textbox", {name: "라벨 편집"});
     const text = (word) => page.locator(".drawing text[data-label-index]").filter({hasText: word}).first();
     const edit = async (w) => {
-      const r = await text(w).boundingBox();
-      await page.mouse.dblclick(r.x + r.width / 2, r.y + r.height / 2);
+      await page.mouse.dblclick(...await textPoint(text(w)));
       await label.waitFor();
     };
     await page.keyboard.press("Shift+t");
@@ -1527,8 +1527,7 @@ export default {
     const align = (title) => actions.getByRole("button", {name: title + " 정렬", exact: true});
     const text = (word) => page.locator(".drawing text[data-label-index]").filter({hasText: word}).first();
     const edit = async (word) => {
-      const r = await text(word).boundingBox();
-      await page.mouse.dblclick(r.x + r.width / 2, r.y + r.height / 2);
+      await page.mouse.dblclick(...await textPoint(text(word)));
       await label.waitFor();
     };
     await page.keyboard.press("f");
@@ -1541,7 +1540,7 @@ export default {
     await wait(280);
     const first = (await get()).nodes[0];
     assert.equal(first.label.align, "left");
-    const left = async (w) => (await text(w).boundingBox()).x;
+    const left = w => text(w).evaluate(t => t.getStartPositionOfChar(0).matrixTransform(t.getScreenCTM()).x);
     assert(Math.abs((await left("마찰")) - (await left("구간"))) < 4);
     await edit("구간");
     await label.press("Control+Alt+r");
@@ -2219,8 +2218,7 @@ export default {
     assert.match(await family(label), /^Pretendard Variable,/);
     assert.doesNotMatch(await label.getAttribute("transform"), /scale/);
     assert((await label.boundingBox()).width > width * 1.065);
-    const rect = await label.boundingBox();
-    await page.mouse.dblclick(rect.x + rect.width / 2, rect.y + rect.height / 2);
+    await page.mouse.dblclick(...await textPoint(label));
     await edit.fill("시간 간격");
     assert.equal(await page.locator(".text-tools").getByRole("button", {name: "아래 첨자"}).count(), 0);
     await edit.press("Enter");
@@ -2233,6 +2231,7 @@ export default {
   },
   async typeset({page, shot, json, wait}) {
     const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    const end = process.platform === "darwin" ? "Meta+ArrowRight" : "End";
     const tool = (name) => page.locator(".text-tools").getByRole("button", {name, exact: true});
     const b = await page.locator(".board").boundingBox();
     await page.keyboard.press("t");
@@ -2242,7 +2241,7 @@ export default {
     await edit.press("Shift+ArrowLeft");
     await tool("아래 첨자").click();
     assert.equal(await edit.inputValue(), "H_{2}O");
-    await edit.press("End");
+    await edit.press(end);
     await edit.press("Space");
     await tool("기호 삽입").click();
     await shot("text-symbols");
@@ -2270,7 +2269,7 @@ export default {
     await page.keyboard.insertText("v");
     await edit.press("Shift+ArrowLeft");
     await edit.press("Control+i");
-    await edit.press("End");
+    await edit.press(end);
     await wait(170);
     await shot("text-fraction");
     assert.equal(await edit.inputValue(), "\\frac{3}{7}*v*");

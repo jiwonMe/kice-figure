@@ -9,9 +9,10 @@ import type { MapObject } from '../../src/maps/map-places'
 import { formatSelection, nextOperand, type LabelStyle } from '../../src/print/label-format'
 import type { Alignment } from './LabelAlignment'
 import { LabelToolbar } from './LabelToolbar'
+import { glyphLayout, InlineGlyphs, liveGlyphs } from './InlineGlyphs'
 import { replaceSets } from '../../src/diagrams/venn-edit'
 import type { SetDiagramMark } from '../../src/types'
-import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { assertFigureSchema } from '../../src/validate'
 import { setRadarValue } from '../../src/charts/radar-data'
 import type { RadarChartMark } from '../../src/charts/radar-types'
@@ -130,6 +131,11 @@ function dimensions(hit: TextHit, doc: Document) {
   const fragments = Array.from(
     source.querySelectorAll<SVGGraphicsElement>('[data-label-index="' + key + '"]'),
   ).filter(shown)
+  const owner = at(doc, binding.path.slice(0, -1))
+  const vertical = owner?.type === 'verticalText' && binding.path.at(-1) === 'text'
+  const block = binding.alignment === 'block'
+  const live = glyphLayout(hit, doc, fragments)
+  if (live) return live
   const svg = source.getBoundingClientRect(),
     t = target.getScreenCTM()!
   if (hit.cell) {
@@ -137,9 +143,11 @@ function dimensions(hit: TextHit, doc: Document) {
     const style = getComputedStyle(target)
     return {
       fragments,
+      glyphs: undefined,
       x: c.x,
       y: c.y,
       fs: c.fs,
+      stretch: 1,
       ratio: c.ratio,
       angle: 0,
       lineHeight: c.lineHeight,
@@ -155,7 +163,7 @@ function dimensions(hit: TextHit, doc: Document) {
     }
   }
   const angle = Math.atan2(t.b, t.a),
-    scale = Math.hypot(t.a, t.b)
+    scale = Math.hypot(t.c, t.d)
   const u = Math.cos(angle),
     v = Math.sin(angle)
   let left = Infinity,
@@ -179,15 +187,14 @@ function dimensions(hit: TextHit, doc: Document) {
         bottom = Math.max(bottom, dy)
       }
   }
-  const owner = at(doc, binding.path.slice(0, -1))
-  const vertical = owner?.type === 'verticalText' && binding.path.at(-1) === 'text'
-  const style = getComputedStyle(target)
-  const block = binding.alignment === 'block'
-  const anchor = block
-    ? 'middle'
-    : text.length === 1 || binding.alignment === 'anchor' || binding.path.at(-1) === 'value'
-      ? style.textAnchor
-      : 'middle'
+  const style = getComputedStyle(text[0] ?? target)
+  const align = binding.textStyle?.align
+  let anchor = 'middle'
+  if (!block && (text.length === 1 || binding.alignment === 'anchor' || binding.path.at(-1) === 'value')) {
+    // Positioning script runs turns every SVG fragment into a start-anchored
+    // text. Keep the alignment of the authored label in source-edit mode.
+    anchor = align && text.length > 1 ? {left: 'start', right: 'end', center: 'middle'}[align] : style.textAnchor
+  }
   const ratio = anchor === 'start' ? 0 : anchor === 'end' ? 1 : 0.5
   const fs = Math.max(12, parseFloat(style.fontSize) * scale)
   const w = block && owner?.box?.width ? owner.box.width * scale : 0
@@ -202,6 +209,7 @@ function dimensions(hit: TextHit, doc: Document) {
   const leading = Number(owner?.leading ?? owner?.lineHeight)
   return {
     fragments,
+    glyphs: undefined,
     x: cx * u - (vertical ? top : cy) * v,
     y: cx * v + (vertical ? top : cy) * u,
     vertical,
@@ -211,6 +219,7 @@ function dimensions(hit: TextHit, doc: Document) {
     angle,
     ratio,
     fs,
+    stretch: Math.hypot(t.a, t.b) / scale,
     minWidth: Math.max(inside, right - left),
     family: style.fontFamily,
     fontWeight: style.fontWeight,
@@ -341,7 +350,26 @@ export function InlineText({
     !!(doc.page || doc.typography) &&
     (hit.cell !== undefined ||
       /SM JGothic|SM JMyungJo|Latin Modern Math/.test(hit.target.getAttribute('font-family') ?? ''))
-  const [layout] = useState(() => dimensions(hit, doc))
+  const [layout, setLayout] = useState(() => dimensions(hit, doc))
+  useLayoutEffect(() => {
+    const svg = hit.source
+    let bounds = svg.getBoundingClientRect()
+    function measure() {
+      if (hit.target.isConnected) setLayout(dimensions(hit, doc))
+    }
+    const resize = new ResizeObserver(() => {
+      const next = svg.getBoundingClientRect()
+      if (next.width === bounds.width && next.height === bounds.height) return
+      bounds = next
+      measure()
+    })
+    resize.observe(svg)
+    document.fonts.addEventListener('loadingdone', measure)
+    return () => {
+      resize.disconnect()
+      document.fonts.removeEventListener('loadingdone', measure)
+    }
+  }, [hit, doc])
   const native = path.at(-1) === 'value' && path.at(-2) === 'text' && node(doc, id).type === 'text'
   const block = hit.binding.alignment === 'block'
   const initial: Alignment | undefined = native
@@ -354,6 +382,14 @@ export function InlineText({
       ? (owner?.align ?? 'center')
       : undefined
   const [align, changeAlign] = useState<Alignment | undefined>(initial)
+  const { glyphs } = layout
+  const label = useMemo(() => glyphs && liveGlyphs(glyphs, value, align), [glyphs, value, align])
+  const rows = value.split('\n').length
+  const offset = glyphs && !glyphs.fixedFirst ? (glyphs.rows - rows) * layout.lineHeight / 2 : 0
+  const center = glyphs
+    ? glyphs.center + (layout.vertical ? -layout.fs / 2 : offset + (rows - 1) * layout.lineHeight / 2)
+    : 0
+  const ink = useRef<SVGGElement>(null)
   const field = useRef<HTMLTextAreaElement>(null),
     composing = useRef(false),
     done = useRef(false)
@@ -373,7 +409,7 @@ export function InlineText({
     input.focus({ preventScroll: true })
     if (hit.seed !== undefined) input.setSelectionRange(hit.seed.length, hit.seed.length)
     else input.select()
-  }, [layout])
+  }, [])
   useLayoutEffect(() => {
     const input = field.current!,
       ruler = measure.current!
@@ -382,9 +418,13 @@ export function InlineText({
       input.style.width = Math.ceil(Math.max(layout.lineHeight, ruler.offsetWidth + 3)) + 'px'
       return
     }
-    input.style.width = Math.ceil(Math.max(ruler.offsetWidth + 4, layout.minWidth + 3, layout.fs * 0.85)) + 'px'
-    input.style.height = Math.ceil(layout.lineHeight * value.split('\n').length) + 'px'
-  }, [value, layout])
+    const width = parseFloat(getComputedStyle(ruler).width)
+    const printed = ink.current && glyphs ? ink.current.getBBox().width * glyphs.scaleX : 0
+    const scale = printed && width ? printed / width : layout.stretch
+    input.style.width = Math.max(width + 4, layout.minWidth / scale, layout.fs * 0.85) + 'px'
+    input.style.height = layout.lineHeight * rows + 'px'
+    input.style.transform = 'scaleX(' + scale + ')'
+  }, [value, layout, label, rows, glyphs])
   function finish(save: boolean, move?: boolean) {
     if (done.current) return
     const applying = save && (value !== originalText || align !== initial)
@@ -516,7 +556,7 @@ export function InlineText({
   }
   const q = layout
   const ratio = align && !block ? (align === 'left' ? 0 : align === 'right' ? 1 : 0.5) : q.ratio
-  return (
+  const editor = (
     <div
       className="inline-anchor"
       style={{ left: q.x, top: q.y, transform: 'rotate(' + q.angle + 'rad)' }}
@@ -527,12 +567,13 @@ export function InlineText({
       <div
         className="inline-field"
         style={{
+          top: center,
           transform: q.vertical ? 'translateX(-50%)' : 'translate(' + -ratio * 100 + '%,-50%)',
           writingMode: q.vertical ? 'vertical-rl' : undefined,
           textOrientation: q.vertical ? 'upright' : undefined,
           wordSpacing: q.vertical ? q.wordGap - q.fs : undefined,
-          letterSpacing: q.vertical ? q.spacing : undefined,
-          fontFamily: q.family,
+          letterSpacing: q.vertical ? q.spacing : label?.letterSpacing,
+          fontFamily: label?.family ?? q.family,
           fontSize: q.fs,
           fontWeight: q.fontWeight,
           fontStyle: q.fontStyle,
@@ -548,11 +589,12 @@ export function InlineText({
         </span>
         <textarea
           aria-label="라벨 편집"
+          className={label ? 'inline-live' : undefined}
           ref={field}
           style={
             q.vertical
               ? { writingMode: 'vertical-rl', textOrientation: 'upright', wordSpacing: 'inherit' }
-              : undefined
+              : { transformOrigin: ratio * 100 + '% 50%' }
           }
           rows={1}
           wrap="off"
@@ -586,7 +628,7 @@ export function InlineText({
         style={{
           top: q.vertical
             ? Math.max(q.fs * 1.1, q.height, (value.length + 1) * (q.fs + q.spacing)) + 9
-            : (q.lineHeight * value.split('\n').length) / 2 + 11,
+            : center + (q.lineHeight * rows) / 2 + 11,
         }}
       >
         {error || (
@@ -606,5 +648,11 @@ export function InlineText({
         )}
       </div>
     </div>
+  )
+  return (
+    <>
+      {glyphs && label && <InlineGlyphs {...{glyphs, label, ratio, offset, ink}} />}
+      {editor}
+    </>
   )
 }

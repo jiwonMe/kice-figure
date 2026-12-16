@@ -12,15 +12,17 @@ type Props = Size & {
   active: boolean
   handles: boolean
   editable: boolean
-  editing: boolean
 }
 const family = {
   'kice:gothic': '"SM JGothic10 Std", AppleGothic, Pretendard, sans-serif',
   'kice:serif': '"SM JMyungJo Std", AppleMyungjo, "Noto Serif KR", serif',
   'kice:math': '"Latin Modern Math", "STIX Two Text", "Times New Roman", serif',
 }
+export function captionFamily(font: string) {
+  return family[font as keyof typeof family]
+}
 export const InkNote = memo(function InkNote(p: Props) {
-  const { n, i, z, active, handles, editable, editing } = p
+  const { n, i, z, active, handles, editable } = p
   const { ink, label, grips } = plateGeometry(p, n)
   const canSelect = editable && !n.locked
   const a = grips.a,
@@ -57,26 +59,24 @@ export const InkNote = memo(function InkNote(p: Props) {
             stroke={active ? '#0d99ff' : 'none'}
             strokeWidth={1 / z}
           />
-          {!editing && (
-            <text
-              textAnchor="middle"
-              dominantBaseline="central"
-              fontSize={label.size}
-              fill={label.color}
-              fontFamily={family[label.font as keyof typeof family]}
-              fontStyle={label.italic ? 'italic' : undefined}
-              stroke={label.halo ? 'white' : undefined}
-              strokeWidth={label.halo * 2}
-              strokeLinejoin="round"
-              paintOrder="stroke"
-            >
-              {label.lines.map((line, j) => (
-                <tspan key={j} x={label.x} y={label.y + (j - (label.lines.length - 1) / 2) * label.lineHeight}>
-                  {line}
-                </tspan>
-              ))}
-            </text>
-          )}
+          <text
+            textAnchor="middle"
+            dominantBaseline="central"
+            fontSize={label.size}
+            fill={label.color}
+            fontFamily={captionFamily(label.font)}
+            fontStyle={label.italic ? 'italic' : undefined}
+            stroke={label.halo ? 'white' : undefined}
+            strokeWidth={label.halo * 2}
+            strokeLinejoin="round"
+            paintOrder="stroke"
+          >
+            {label.lines.map((line, j) => (
+              <tspan key={j} x={label.x} y={label.y + (j - (label.lines.length - 1) / 2) * label.lineHeight}>
+                {line}
+              </tspan>
+            ))}
+          </text>
         </g>
       )}
       {canSelect && (

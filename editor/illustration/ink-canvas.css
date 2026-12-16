@@ -90,7 +90,6 @@
 .art-studio textarea.ink-inline {
   position: absolute;
   transform: translate(-50%, -50%);
-  line-height: 1.23;
   border-radius: 1px;
   padding: 3px 4px;
   resize: none;
@@ -99,11 +98,17 @@
   min-height: 0;
   outline: 1.5px solid #0d99ff;
   max-width: 100%;
-  background: #fffe;
-  color: #111;
+  background: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: #0d99ff;
   color-scheme: light;
   overflow: hidden;
   user-select: text;
+}
+.art-studio textarea.ink-inline::selection {
+  background: #0d99ff4d;
+  color: transparent;
 }
 .ink-toolbar,
 .ink-zoom {

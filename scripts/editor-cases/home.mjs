@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 
 const home = "http://figure.test/";
 const button = (page, name) => page.getByRole("button", {name, exact: true});
@@ -36,13 +37,14 @@ export default {
   async homeDownloads({page, shot}) {
     const section = page.getByRole("region", {name: "앱 다운로드"});
     const releases = "https://github.com/jiwonMe/figure-studio-releases/releases";
-    const version = "0.1.1";
+    const {version} = JSON.parse(readFileSync(new URL("../../desktop/package.json", import.meta.url), "utf8"));
     const files = releases + "/download/v" + version + "/";
     await page.emulateMedia({reducedMotion: "reduce"});
     await page.evaluate(() => document.fonts.ready);
     const jump = link(page, "앱 다운로드");
     await jump.click();
     assert.equal(page.url(), home + "#download");
+    assert.equal(await section.locator(".download-version").innerText(), `Figure Studio ${version} 프리뷰`);
     assert.match(await section.innerText(), /Apple 공증 전.*자체 서명/);
     assert.equal(await link(page, "릴리스 노트").getAttribute("href"), releases + "/tag/v" + version);
     assert.equal(await link(page, "SHA-256 체크섬").getAttribute("href"), files + "SHA256SUMS.txt");

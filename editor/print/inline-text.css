@@ -47,6 +47,20 @@
   color: inherit;
   background: #0d99ff4d;
 }
+.inline-glyphs {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+  white-space: pre;
+}
+.inline-field textarea.inline-live,
+.inline-field textarea.inline-live::selection {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
 .inline-field textarea[aria-invalid='true'] {
   outline-color: #f24822;
 }

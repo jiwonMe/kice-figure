@@ -6,7 +6,15 @@ import type { MoleculeMark } from '../../src/chemistry/chemistry-types'
 import { defaultLabelText, textAlignmentMode, type TextAlignmentMode, type TextSources } from '../../src/print/text-source'
 import { at, lookup, markPath, node, type Document, type Path, type RecordNode } from '../model'
 
-export type LabelBinding = { path: Path; id: string; value: string; outlined?: boolean; alignment?: TextAlignmentMode }
+export type LabelBinding = {
+  path: Path
+  id: string
+  value: string
+  outlined?: boolean
+  alignment?: TextAlignmentMode
+  // The SVG may already have replaced the base font with a numeric or math face.
+  textStyle?: { font: string; lineHeight: number; align?: 'left' | 'center' | 'right' }
+}
 export type LabelMap = { labels: LabelBinding[]; groups: (number | undefined)[][] }
 type Scene = { name?: string; marktype?: string; items: RecordNode[] }
 
@@ -171,7 +179,15 @@ export function labelRecorder(doc: Document, origins: TextSources) {
         const ids = scene.items.map((item, i) => {
           if (item.opacity === 0 || item.fillOpacity === 0) return
           const path = source ?? origins.get(key + ':' + i) ?? pathFor(item, i, branch, scene.marktype)
-          return path && keyOf(path, id, String(item.text ?? ''))
+          const index = path && keyOf(path, id, String(item.text ?? ''))
+          if (index !== undefined && scene.marktype === 'text') {
+            labels[index].textStyle ??= {
+              font: item.font ?? 'sans-serif',
+              lineHeight: item.lineHeight ?? (item.fontSize ?? 11) + 2,
+              align: item.align,
+            }
+          }
+          return index
         })
         if (ids.some((v) => v !== undefined)) {
           const group = groups.push(ids) - 1

@@ -1,15 +1,16 @@
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { createPortal } from 'react-dom'
 import { Minus, Plus, Maximize2 } from 'lucide-react'
 import type { BitmapPlateMark as Plate, DiagramPoint as Point } from '../../src/types'
 import { plateGeometry } from '../../src/illustration/bitmap-geometry'
 import { displayImages } from '../canvas/display-images'
 import type { Size } from '../../src/illustration/bitmap-edit'
 import type { Ink } from './useInk'
-import { InkNote } from './InkNote'
+import { captionFamily, InkNote } from './InkNote'
 import { InkMenu } from './InkMenu'
 import { useInkGestures } from './useInkGestures'
 
-function Inline({ s, m, i, z, origin }: { s: Ink; m: Plate; i: number; z: number; origin: Point }) {
+function Inline({ s, m, i, z, origin, host }: { s: Ink; m: Plate; i: number; z: number; origin: Point; host: HTMLElement }) {
   const box = useRef<HTMLTextAreaElement>(null)
   const note = m.notes[i]
   const [value, type] = useState(note && 'text' in note ? note.text : '')
@@ -19,14 +20,17 @@ function Inline({ s, m, i, z, origin }: { s: Ink; m: Plate; i: number; z: number
     box.current?.select()
   }, [])
   if (!note || !('text' in note)) return null
-  const q = plateGeometry(m, { ...note, text: value }).label!
-  const fs = Math.max(13, q.size * z)
+  const draft = { ...note, text: value }
+  const q = plateGeometry(m, draft).label!
   const style: CSSProperties = {
     left: origin.x + q.x * z,
     top: origin.y + q.y * z,
-    fontSize: fs,
-    width: Math.max(70, (q.width * fs) / q.size + fs + 18),
-    height: q.lines.length * fs * 1.23 + 8,
+    fontSize: q.size * z,
+    fontFamily: captionFamily(q.font),
+    fontStyle: q.italic ? 'italic' : 'normal',
+    lineHeight: q.lineHeight * z + 'px',
+    width: Math.max(70, (q.width + q.size) * z + 18),
+    height: q.lines.length * q.lineHeight * z + 8,
   }
   function stop(save: boolean) {
     if (ended.current) return
@@ -34,14 +38,19 @@ function Inline({ s, m, i, z, origin }: { s: Ink; m: Plate; i: number; z: number
     if (save && 'text' in note && value !== note.text) s.apply((n) => ({ ...n, text: value }), [i])
     s.edit(undefined)
   }
-  return (
+  const input = (
     <textarea
       className="ink-inline"
       ref={box}
       value={value}
       style={style}
+      wrap="off"
+      spellCheck={false}
       maxLength={2048}
       aria-label="주석 글자 편집"
+      onPointerDown={(e) => e.stopPropagation()}
+      onDoubleClick={(e) => e.stopPropagation()}
+      onContextMenu={(e) => e.stopPropagation()}
       onBlur={() => stop(true)}
       onChange={(e) => type(e.target.value)}
       onKeyDown={(e) => {
@@ -65,6 +74,25 @@ function Inline({ s, m, i, z, origin }: { s: Ink; m: Plate; i: number; z: number
         }
       }}
     />
+  )
+  // Keep the draft in the same SVG slot so the caption, halo, frame and
+  // leader all follow the edited text without pushing an undo step per key.
+  return (
+    <>
+      <InkNote
+        n={draft}
+        i={i}
+        z={z}
+        width={m.width}
+        height={m.height}
+        fontSize={m.fontSize}
+        strokeWidth={m.strokeWidth}
+        active={false}
+        handles={false}
+        editable={false}
+      />
+      {createPortal(input, host)}
+    </>
   )
 }
 export function InkCanvas({ s, m, page }: { s: Ink; m: Plate; page: Size }) {
@@ -147,7 +175,9 @@ export function InkCanvas({ s, m, page }: { s: Ink; m: Plate; page: Size }) {
           {s.view !== 'original' &&
             active.notes.map(
               (n, i) =>
-                !n.hidden && (
+                !n.hidden && (s.inline === i && host.current ? (
+                  <Inline key={i} m={m} s={s} i={i} z={z} origin={{ x, y }} host={host.current} />
+                ) : (
                   <InkNote
                     key={i}
                     n={n}
@@ -160,9 +190,8 @@ export function InkCanvas({ s, m, page }: { s: Ink; m: Plate; page: Size }) {
                     active={edit && s.free.includes(i)}
                     handles={edit && s.free.length === 1 && s.free[0] === i}
                     editable={tool === 'select'}
-                    editing={s.inline === i}
                   />
-                ),
+                )),
             )}
           {area && <rect {...area} fill="#0d99ff1c" stroke="#0d99ff" strokeWidth={1 / z} />}
           {guide && (
@@ -173,7 +202,6 @@ export function InkCanvas({ s, m, page }: { s: Ink; m: Plate; page: Size }) {
           )}
         </g>
       </svg>
-      {s.inline !== undefined && <Inline key={s.inline} m={m} s={s} i={s.inline} z={z} origin={{ x, y }} />}
       <div className="ink-zoom">
         <button data-ui-hint="" aria-label="축소" onClick={() => zoom(1 / 1.25)}>
           <Minus />

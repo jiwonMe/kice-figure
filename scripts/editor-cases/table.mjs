@@ -502,7 +502,7 @@ export default {
     assert.equal(await count(), 6);
     await page.locator(".table-outlet [data-cell=B2]").click();
     assert.equal(await cell("B2").getAttribute("aria-selected"), "true");
-    await page.locator(".table-outlet [data-cell=D3]").click({modifiers: ["Control"]});
+    await page.locator(".table-outlet [data-cell=D3]").click({modifiers: ["ControlOrMeta"]});
     assert.equal(await count(), 2);
     await shot("table-sidebar-sync");
     const result = await get();

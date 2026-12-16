@@ -71,7 +71,7 @@ export function LabelToolbar({
     const observer = new ResizeObserver(place)
     for (const el of [bar, anchor, host]) observer.observe(el)
     return () => observer.disconnect()
-  }, [host, field])
+  }, [host, field, align])
   return createPortal(
     <div
       ref={toolbar}

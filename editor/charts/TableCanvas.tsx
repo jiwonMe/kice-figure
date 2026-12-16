@@ -67,7 +67,7 @@ function cellHit(p: Props, cell: GridCell, edit: Editing): TextHit | undefined {
       actual?.key ??
       bindings?.labels.findIndex((q) => q.id === id && JSON.stringify(q.path) === JSON.stringify(path)) ??
       -1,
-    binding: { id, path, value },
+    binding: { id, path, value, textStyle: actual?.binding.textStyle },
     target,
     seed: edit.seed,
     cell: diagonalEditor(cell, edit.half, origin, z) ?? {
