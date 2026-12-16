@@ -92,18 +92,21 @@ export function StudioPanel({ draft: d, state: s, children }: Props & { children
     scroll.current?.scrollTo({ top: 0 })
   }, [focus, page])
   useLayoutEffect(() => {
-    if (!s.graph || !design) return
-    // Invoking the function tool should also reopen a previously folded form.
-    const form = scroll.current?.querySelector<HTMLElement>('.ms-function')
-    form
-      ?.closest('[data-property-section]')
+    const name = s.graph ? '함수식' : s.field
+    if (!name || !design) return
+    // Repeating a tool or following a moved axis label reopens its controls.
+    const input = scroll.current?.querySelector<HTMLInputElement>('input[aria-label="' + CSS.escape(name) + '"]')
+    if (!input) return
+    input
+      .closest('[data-property-section]')
       ?.querySelector<HTMLButtonElement>('[data-section-trigger][aria-expanded="false"]')
       ?.click()
-    const handle = requestAnimationFrame(() =>
-      form?.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true }),
-    )
+    const handle = requestAnimationFrame(() => {
+      input.focus({ preventScroll: true })
+      input.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    })
     return () => cancelAnimationFrame(handle)
-  }, [s.graph, s.epoch, design])
+  }, [s.graph, s.epoch, s.field, design])
   return (
     <>
       <StudioDivider panel={s.panel} />
@@ -137,7 +140,11 @@ export function StudioPanel({ draft: d, state: s, children }: Props & { children
                 </Section>
               )}
               {children}
-              <SceneControls draft={d} initial={d.baseline} />
+              <SceneControls
+                draft={d}
+                initial={d.baseline}
+                choose={(ids) => s.selectPanel(ids, { field: '글자 X' })}
+              />
               <Section
                 name="작도 보조"
                 icon={Grid2X2}

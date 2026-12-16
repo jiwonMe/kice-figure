@@ -257,3 +257,15 @@
   .ms-assists {gap:0;padding:1px}
   .ms-dialog .ms-options button:not(.km-fit) {width:23px}
 }
+
+.math-inspector .ms-caption{display:flex; gap:5px;align-items:stretch; min-width:0}
+.math-inspector .ms-caption .km-field{flex:1; min-width:0}
+.math-inspector .ms-caption button {
+  flex:0 0 32px;
+  padding:0;
+  border-radius:var(--dial-radius);
+  background:#0d99ff17;
+  color:var(--accent)
+}
+.math-inspector .ms-caption button:hover{background:#0d99ff30}
+.math-inspector .ms-caption button svg{width:15px;height:15px}

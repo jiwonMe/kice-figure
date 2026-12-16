@@ -149,6 +149,7 @@ export default {
     await query.fill("인쇄 폭");
     await query.press("Enter");
     const mm = field("인쇄 폭 mm");
+    assert.equal(await panel.locator(".num-handle").getByText("인쇄 폭 mm", {exact: true}).count(), 1);
     await wait();
     assert(await focus(mm));
     await write(mm, "265/4");
@@ -248,6 +249,46 @@ export default {
     assert.equal(await auto.getAttribute("aria-checked"), "true");
     await auto.click();
     await label.waitFor({state: "detached"});
+  },
+  async mathPanelAxisNames({page, wait, drag, shot}) {
+    const {panel, dialog, title, button} = await studio(page, "math=mathAxes");
+    const part = (id, type) => dialog.locator('[data-mid="' + id + '"][data-part="' + type + '"]');
+    const input = (name) => panel.getByRole("textbox", {name, exact: true});
+    await button("좌표축 범위와 이름").click();
+    await drag(part("yLabel", "axisLabel"), 14, 17);
+    await part("axis_yLabel", "label").waitFor();
+    const yName = input("세로축 이름");
+    assert.equal(await yName.inputValue(), "$y$");
+    const y = part("axis_yLabel", "label");
+    const center = async () => {
+      const b = await y.boundingBox();
+      return [b.x + b.width / 2, b.y + b.height / 2];
+    };
+    const [x0, y0] = await center();
+    await write(yName, "$v$");
+    await wait(320);
+    assert.equal(await yName.inputValue(), "$v$");
+    const [x1, y1] = await center();
+    closeTo(x0, x1);
+    closeTo(y0, y1);
+    assert.equal(await part("yLabel", "axisLabel").count(), 0);
+    await write(input("가로축 이름"), "$t_1$");
+    await part("axis_xLabel", "label").waitFor();
+    const toggle = panel.getByRole("switch", {name: "원점과 축 이름"});
+    await toggle.click();
+    await y.waitFor({state: "detached"});
+    await toggle.click();
+    await y.waitFor();
+    assert.equal(await yName.inputValue(), "$v$");
+    await input("원점 이름").scrollIntoViewIfNeeded();
+    await wait();
+    await checkPanel(panel);
+    await shot("math-panel-axis-names");
+    await button("세로축 이름 위치 편집").click();
+    assert.equal(await title.textContent(), "axis_yLabel");
+    await wait();
+    assert(await focus(panel.getByRole("spinbutton", {name: "글자 X"})));
+    assert.equal(await input("내용").inputValue(), "$v$");
   },
   async mathPanelInline({page, wait, shot}) {
     const {dialog, panel, button, row} = await studio(page, "math=mathVector");
@@ -449,6 +490,33 @@ export default {
     await button("함수 변경 버리기", dialog).click();
     await dialog.locator(".ms-context").waitFor();
     assert.equal(await title.textContent(), "B");
+  },
+  async mathGraphSwitch({page, wait}) {
+    const {panel, dialog, button, title} = await studio(page, "math=mathLimits");
+    await button("함수", dialog).click();
+    const formula = panel.getByLabel("함수식", {exact: true});
+    assert.equal(await formula.inputValue(), "");
+    const path = dialog.locator("[data-mid=f][data-part=body]").first();
+    const [x, y] = await path.evaluate((el) => {
+      const p = el.getPointAtLength(0.35 * el.getTotalLength()).matrixTransform(el.getScreenCTM());
+      return [p.x, p.y];
+    });
+    await page.mouse.click(x, y);
+    await wait();
+    assert.equal(await title.textContent(), "f");
+    assert.equal(await formula.count(), 1);
+    assert.equal(await formula.inputValue(), "x/2+2");
+    await formula.fill("sin(");
+    await panel.getByRole("alert").first().waitFor();
+    assert(await button("함수 수정").isDisabled());
+    await formula.press("Escape");
+    assert.equal(await formula.inputValue(), "x/2+2");
+    await button("함수", dialog).click();
+    await formula.fill("sin(x)");
+    await dialog.locator(".ms-trial[data-preview=true]").waitFor();
+    await formula.press("Escape");
+    assert.equal(await dialog.locator(".ms-trial").count(), 0);
+    assert(await button("작도 실행 취소", dialog).isDisabled());
   },
   async mathPanelFormula({page, wait, shot}) {
     const {dialog, panel, row, button} = await studio(page, "math=mathLimits");

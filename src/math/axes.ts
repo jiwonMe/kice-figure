@@ -1,6 +1,6 @@
 import {appendDeclarations, freeId, quote, readSource, splitArguments, tidy, unquote, type Source} from "./source.js";
 import {coordinates} from "./coordinates.js";
-import {setAxes} from "./edit.js";
+import {axisText, displayLabel, rowLabel, setAxes, updateLabel} from "./edit.js";
 import type {Frame, Vec} from "./types.js";
 
 export const endpoints = ["xMin", "xMax", "yMin", "yMax"] as const;
@@ -63,11 +63,17 @@ export function editAxisLabel(
   // For a rename keep the axis's own dynamic caption. A freely positioned
   // or typeset label becomes an ordinary editable Text in the same DSL.
   const custom = name && (delta || (name.startsWith("$") && name.endsWith("$")));
-  const base = setAxes(dsl, true, {[key]: quote(custom ? "" : name)});
+  let base = setAxes(dsl, true, {[key]: quote(custom ? "" : name)});
   if (!custom) return {dsl: base, ids: []};
   const c = coordinates(frame, view);
   const p = c.world({x: box.x + box.width / 2 + (delta?.x ?? 0), y: box.y + box.height / 2 + (delta?.y ?? 0)});
   const id = freeId(readSource(dsl), "axis_" + key);
+  const prefix = "# kice axis " + key + ": ";
+  if (id !== "axis_" + key || base.includes(prefix)) {
+    const lines = readSource(base).lines.filter((line) => !line.startsWith(prefix));
+    if (id !== "axis_" + key) lines.splice(lines.findIndex((line) => line.startsWith("@axes:")) + 1, 0, prefix + id);
+    base = lines.join("\n");
+  }
   const math = name.length > 2 && name.startsWith("$") && name.endsWith("$");
   const latin = /^[a-zA-Z]$/.test(name);
   const text = latin ? (key === "originLabel" ? "$\\mathrm{" + name + "}$" : "$" + name + "$") : name;
@@ -83,4 +89,47 @@ export function editAxisLabel(
     (math || latin) +
     ", fontSize=14)";
   return {dsl: appendDeclarations(base, [], [row]), ids: [id]};
+}
+
+/** The inspector and the canvas edit the same label, even after it has
+ * been placed by hand or moved to avoid a collision with the origin. */
+export function axisNames(s: Source) {
+  const fields = splitArguments(s.meta.get("axes")?.value ?? "").fields;
+  return (Object.keys(captions) as CaptionKey[]).map((key) => {
+    const name = fields[key] == null ? captions[key] : unquote(fields[key]);
+    const placed = name === "" ? axisText(s, key) : undefined;
+    return {key, value: placed ? displayLabel(rowLabel(s, placed)) : name, id: placed?.id};
+  });
+}
+type Layout = {labels: Frame[]; inspection: {frame?: Frame}; scene: {width: number; height: number}};
+export function setAxisName(dsl: string, key: CaptionKey, raw: string, layout?: Layout) {
+  const s = readSource(dsl);
+  const {value, id} = axisNames(s).find((item) => item.key === key)!;
+  const name = raw.trim();
+  if (value === name) return dsl;
+  if (id) return updateLabel(dsl, id, name);
+  if (name.length < 3 || !name.startsWith("$") || !name.endsWith("$")) return setAxes(dsl, true, {[key]: quote(name)});
+  const axes = axesInfo(s, layout?.labels ?? []);
+  const frame = layout?.inspection.frame ?? s.frame;
+  if (!layout || !frame || !axes) throw Error("축 이름에 수식을 넣으려면 좌표축과 작도 영역을 먼저 설정하세요.");
+  let caption = axes.labels.find((v) => v.key === key);
+  if (!caption) {
+    // Empty captions have no rendered box. Start at the corresponding
+    // axis tip and leave space for its arrow, as on a new drawing.
+    const {xMax, yMax} = axes.bounds;
+    const c = coordinates(frame, layout.scene);
+    const p = c.canvas({x: key === "xLabel" ? xMax : 0, y: key === "yLabel" ? yMax : 0});
+    const gap = Math.max(12, layout.scene.width * 0.02);
+    caption = {
+      key,
+      value,
+      box: {
+        x: p.x + (key === "originLabel" ? -gap : gap),
+        y: p.y + (key === "yLabel" ? -gap : gap),
+        width: 0,
+        height: 0,
+      },
+    };
+  }
+  return editAxisLabel(dsl, caption, frame, layout.scene, name).dsl;
 }

@@ -96,7 +96,7 @@ export function Elements({ draft: d, state: s }: { draft: MathDraft; state: Stud
   }
   function context(id: string, x: number, y: number) {
     const ids = d.selected.includes(id) ? d.selected : [id]
-    s.selectPanel(ids, { x, y, ids, hit: { id, x: 0, y: 0 } })
+    s.selectPanel(ids, { menu: { x, y, ids, hit: { id, x: 0, y: 0 } } })
   }
   function keyboard(e: KeyboardEvent) {
     if (e.nativeEvent.isComposing || e.keyCode === 229) return

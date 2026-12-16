@@ -215,6 +215,19 @@ export function expandFrame(dsl: string, frame: Frame, factor = 1.2) {
     height: height * factor,
   });
 }
+// A moved caption becomes a Text row. If its conventional ID was taken,
+// remember the allocated ID without giving it a new meaning in ClassGeo.
+export function axisText(s: Source, key: string) {
+  const prefix = "# kice axis " + key + ": ";
+  const id =
+    s.lines
+      .find((line) => line.startsWith(prefix))
+      ?.slice(prefix.length)
+      .trim() ?? "axis_" + key;
+  const row = s.byId.get(id);
+  return row?.kind === "Text" ? row : undefined;
+}
+
 export function setAxes(dsl: string, enabled: boolean, update: Fields = {}) {
   const s = readSource(dsl),
     f = s.frame ?? {x: -5, y: -3.5, width: 10, height: 7};
@@ -237,12 +250,8 @@ export function setAxes(dsl: string, enabled: boolean, update: Fields = {}) {
   else if (saved >= 0 && !axes) s.lines[saved] = "@axes: " + formatFields(fields);
   const visible = enabled && String(fields.showLabels) !== "false";
   for (const name of ["xLabel", "yLabel", "originLabel"]) {
-    const q = s.byId.get("axis_" + name);
-    if (
-      q?.kind === "Text" &&
-      fields[name] === '""' &&
-      (!enabled || saved >= 0 || Object.hasOwn(update, "showLabels"))
-    ) {
+    const q = axisText(s, name);
+    if (q && fields[name] === '""' && (!enabled || saved >= 0 || Object.hasOwn(update, "showLabels"))) {
       s.lines[q.index] = formatRow(q, {visible});
     }
   }

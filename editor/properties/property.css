@@ -102,10 +102,10 @@
     justify-content: center;
     padding-inline: 6px 2px;
   }
-  & .num-handle > span {
+  & .num-handle > span:not(:only-child) {
     display: none;
   }
-  & .num-handle > b {
+  & .num-handle > :is(b, span:only-child) {
     display: block;
     font-weight: 500;
     overflow: hidden;

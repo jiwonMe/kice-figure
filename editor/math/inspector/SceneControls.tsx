@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
-import { Axis3D, Crop, Plus, Printer, RotateCcw, SlidersHorizontal } from 'lucide-react'
+import { Axis3D, Crop, Move, Plus, Printer, RotateCcw, SlidersHorizontal } from 'lucide-react'
 import { Section } from '../../properties/PropertyControls'
 import { Pick } from '../../properties/DialFields'
 import { StudioSwitch as Toggle } from './StudioSwitch'
 import { inputsOf, setInputs, setSlider } from '../../../src/math/parameters'
-import { axesInfo, endpoints, stretchAxis } from '../../../src/math/axes'
+import { axesInfo, axisNames, endpoints, setAxisName, stretchAxis } from '../../../src/math/axes'
 import { quote, readSource, setDirective, splitArguments, tidy, unquote } from '../../../src/math/source'
 import { setAxes, setFrame } from '../../../src/math/edit'
 import { useActiveVariables } from '../PointInspector'
@@ -75,7 +75,15 @@ function Parameters({ draft: d, initial }: { draft: MathDraft; initial: string }
   )
 }
 
-export function SceneControls({ draft: d, initial }: { draft: MathDraft; initial: string }) {
+export function SceneControls({
+  draft: d,
+  initial,
+  choose,
+}: {
+  draft: MathDraft
+  initial: string
+  choose: (ids: string[]) => void
+}) {
   const {
     source: s,
     mark: { dsl },
@@ -134,15 +142,28 @@ export function SceneControls({ draft: d, initial }: { draft: MathDraft; initial
             onChange={(v) => change(() => setAxes(dsl, true, { showLabels: v }))}
           />
           {axesFields.showLabels !== 'false' &&
-            (['xLabel', 'yLabel', 'originLabel'] as const).map((key, i) => (
-              <TextField
-                key={key}
-                name={['가로축 이름', '세로축 이름', '원점 이름'][i]}
-                value={axesFields[key] === undefined ? ['x', 'y', 'O'][i] : unquote(axesFields[key])}
-                hint="표시 안 함"
-                save={(v) => change(() => setAxes(dsl, true, { [key]: quote(v) }))}
-              />
-            ))}
+            axisNames(s).map(({ key, value, id }, i) => {
+              const title = ['가로축 이름', '세로축 이름', '원점 이름'][i]
+              return (
+                <div key={key} className="ms-caption">
+                  <TextField
+                    name={title}
+                    value={value}
+                    hint="표시 안 함"
+                    save={(v) => change(() => setAxisName(dsl, key, v, d.result))}
+                  />
+                  {id && (
+                    <button
+                      aria-label={title + ' 위치 편집'}
+                      data-ui-hint="직접 배치한 글자 · 위치와 크기 편집"
+                      onClick={() => choose([id])}
+                    >
+                      <Move />
+                    </button>
+                  )}
+                </div>
+              )
+            })}
         </Section>
       )}
       <Section

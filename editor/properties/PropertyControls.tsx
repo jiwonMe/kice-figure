@@ -318,7 +318,7 @@ export function Numeric({
         }}
       >
         <span>{chip ?? name}</span>
-        <b aria-hidden="true">{chip ?? (coordinate ? name : compact)}</b>
+        {!chip && !coordinate && compact !== name && <b aria-hidden="true">{compact}</b>}
       </span>
       {mode === 'stepper' && <StepButton {...accessories} direction={-1} />}
       <input

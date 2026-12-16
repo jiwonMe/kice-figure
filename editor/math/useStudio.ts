@@ -21,6 +21,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
   const [code, write] = useState<string>()
   const [side, show] = useState(false)
   const [graph, setGraph] = useState(false)
+  const [field, revealField] = useState<string>()
   const [hand, palm] = useState(false)
   const [space, hold] = useState(false)
   const [labels, label] = useState(true)
@@ -44,6 +45,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
   const ids = d.selected
   const rows = d.source.rows.filter((q) => q.kind !== 'Annotation')
   const select = (next: string[]) => {
+    if (next.length) setGraph(false)
     d.select(next)
     context(undefined)
   }
@@ -52,6 +54,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     browse(undefined)
     step([])
     setGraph(false)
+    revealField(undefined)
     palm(false)
     context(undefined)
     bump((v) => v + 1)
@@ -115,13 +118,14 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
       root.current?.focus({ preventScroll: true })
     })
   }
-  function selectPanel(next: string[], menu?: MathMenu) {
+  function selectPanel(next: string[], options?: { menu?: MathMenu; field?: string }) {
     discard(() => {
       reset()
       setPanel('design')
       d.warn(undefined)
       select(next)
-      if (menu) context(menu)
+      if (options?.menu) context(options.menu)
+      if (options?.field) revealField(options.field)
       show(true)
     })
   }
@@ -369,6 +373,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     panel,
     tab,
     graph,
+    field,
     openGraph,
     side,
     show,
