@@ -25,6 +25,8 @@ export function ParameterRange({ item, children, save }: Props) {
               : title + '에 조절 범위 설정'
           }
           data-active={!!slider || open}
+          data-property-name={title + ' 조절 범위'}
+          data-property-kind="action"
           aria-expanded={open}
           onClick={() => show(!open)}
         >
@@ -66,6 +68,7 @@ function RangeForm({
   return (
     <form
       className="ms-range-form"
+      data-escape-local=""
       aria-label={item.title + ' 범위 설정'}
       onSubmit={(e) => {
         e.preventDefault()

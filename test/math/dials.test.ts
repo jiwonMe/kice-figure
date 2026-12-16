@@ -4,7 +4,7 @@ import {dialsFor, labelPt} from "../../src/math/dials.js";
 import {mathPresets} from "../../src/math/presets.js";
 import {renderMathSync} from "../../src/math/render.js";
 import {inspectMath} from "../../src/math/inspect.js";
-import {readSource} from "../../src/math/source.js";
+import {readSource, setAnnotation} from "../../src/math/source.js";
 import {moveHandle} from "../../src/math/manipulate.js";
 import {coordinates} from "../../src/math/coordinates.js";
 import {inputsOf, setInputs} from "../../src/math/parameters.js";
@@ -69,4 +69,43 @@ test("division, homothety and arc endpoints retain their construction under a po
     assert.equal(readSource(dsl).byId.get(id)?.kind, readSource(next).byId.get(id)?.kind);
     assert.deepEqual(after.inspection.points.B, r.inspection.points.B);
   }
+});
+
+test("scrubbing different stroke widths preserves their offsets even at a limit; entry unifies them", () => {
+  const dsl = setAnnotation(setAnnotation(mathPresets.mathTriangle.dsl, "AB", {lineWidth: 1}), "AH", {lineWidth: 3});
+  const d = dialsFor(dsl, ["AB", "AH"]);
+  const widths = d.numbers.find((q) => q.name === "선 굵기")!;
+  assert.deepEqual(widths.mixed?.range, [1, 3]);
+  assert.equal(d.switches.find((q) => q.name === "점선")?.mixed, true);
+  const read = (dsl: string) => {
+    const s = readSource(dsl);
+    return ["AB", "AH"].map((k) => Number(s.notes.get(k)!.fields.lineWidth));
+  };
+  assert.equal(widths.mixed!.shift(0), dsl);
+  assert.deepEqual(read(widths.mixed!.shift(-100)), [0.05, 2.05]);
+  assert.deepEqual(read(widths.mixed!.shift(0.5)), [1.5, 3.5]);
+  assert.deepEqual(read(widths.mixed!.shift(99)), [48, 50]);
+  assert.deepEqual(read(widths.set(2.25)), [2.25, 2.25]);
+  assert.deepEqual(dialsFor(dsl, ["AH", "AB"]).numbers[0].mixed?.range, [1, 3]);
+  output(widths.mixed!.shift(0.5));
+});
+
+test("multi-selection cannot replace a dependent style with a number, regardless of selection order", () => {
+  const formula = "$" + "{x}";
+  const dsl = setAnnotation(mathPresets.mathTriangle.dsl, "B", {
+    pointSize: formula,
+    labelDistance: formula,
+    labelSize: formula,
+  });
+  for (const ids of [
+    ["A", "B"],
+    ["B", "A"],
+  ]) {
+    const d = dialsFor(dsl, ids);
+    for (const name of ["점 크기", "라벨 간격", "글자 크기 pt"]) assert(!d.numbers.some((q) => q.name === name));
+  }
+  const line = setAnnotation(dsl, "AB", {lineWidth: formula});
+  const edges = dialsFor(line, ["BC", "AB"]);
+  assert(!edges.numbers.some((q) => q.name === "선 굵기"));
+  assert.equal(readSource(edges.switches[0].set(true)).notes.get("AB")?.fields.lineWidth, formula);
 });

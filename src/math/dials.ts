@@ -18,8 +18,15 @@ import {relationControls} from "./relations/controls.js";
 import type {Positions} from "./relations/locus.js";
 import {inputWriter, pointMotions} from "./motion/inputs.js";
 type Bounds = [number, number, number];
-export type Dial = {name: string; chip: string; value: number; bounds: Bounds; set: (value: number) => string};
-export type Switch = {name: string; active: boolean; set: (enabled: boolean) => string};
+export type Dial = {
+  name: string;
+  chip: string;
+  value: number;
+  bounds: Bounds;
+  set: (value: number) => string;
+  mixed?: {range: [number, number]; shift: (delta: number) => string};
+};
+export type Switch = {name: string; active: boolean; mixed?: boolean; set: (enabled: boolean) => string};
 const both: Bounds = [-1e5, 1e5, 0.05];
 const positive: Bounds = [0.0001, 1e5, 0.05];
 const degrees: Bounds = [-360, 360, 1];
@@ -106,6 +113,31 @@ export function dialsFor(dsl: string, ids: string[], positions?: Positions, vari
   function add(name: string, value: number, bounds: Bounds, set: Dial["set"], chip = name) {
     if (Number.isFinite(value)) numbers.push({name, chip, value, bounds, set});
   }
+  // Relative gestures move the whole range together. An explicit entry
+  // unifies the values. Never erase a formula to edit a numeric neighbour.
+  function shared(
+    name: string,
+    bounds: Bounds,
+    read: (row: Declaration) => number,
+    write: (out: string, row: Declaration, n: number) => string,
+    chip = name,
+  ) {
+    const values = rows.map(read);
+    if (!values.every(Number.isFinite)) return;
+    const min = Math.min(...values),
+      max = Math.max(...values);
+    const apply = (at: (index: number) => number) => rows.reduce((out, row, i) => write(out, row, tidy(at(i))), dsl);
+    const dial: Dial = {name, chip, value: values[0], bounds, set: (n) => apply(() => n)};
+    if (min !== max)
+      dial.mixed = {
+        range: [min, max],
+        shift: (delta) => {
+          const by = Math.min(Math.max(0, bounds[1] - max), Math.max(Math.min(0, bounds[0] - min), delta));
+          return by === 0 ? dsl : apply((i) => values[i] + by);
+        },
+      };
+    numbers.push(dial);
+  }
   const annotate = (fields: Fields) => rows.reduce((out, r) => setAnnotation(out, r.id, fields), dsl);
   const same = (kind: string) => rows.every((r) => r.kind === kind);
   if (q) {
@@ -190,34 +222,57 @@ export function dialsFor(dsl: string, ids: string[], positions?: Positions, vari
       }
     }
     if (rows.every((r) => pointKinds.has(r.kind))) {
-      add("점 크기", pointSize(s, q), [0, 30, 0.1], (v) => annotate({pointSize: tidy(v)}));
+      shared(
+        "점 크기",
+        [0, 30, 0.1],
+        (r) => pointSize(s, r),
+        (out, r, pointSize) => setAnnotation(out, r.id, {pointSize}),
+      );
       if (rows.some((r) => rowLabel(s, r)))
-        add("라벨 간격", +(note.labelDistance ?? 10), [0, 400, 0.5], (v) => annotate({labelDistance: tidy(v)}));
+        shared(
+          "라벨 간격",
+          [0, 400, 0.5],
+          (r) => +(s.notes.get(r.id)?.fields.labelDistance ?? 10),
+          (out, r, labelDistance) => setAnnotation(out, r.id, {labelDistance}),
+        );
     }
     if (rows.every((r) => pathKinds.has(r.kind))) {
-      add("선 굵기", lineWidth(s, q), [0.05, 50, 0.05], (v) => annotate({lineWidth: tidy(v)}));
+      shared(
+        "선 굵기",
+        [0.05, 50, 0.05],
+        (r) => lineWidth(s, r),
+        (out, r, lineWidth) => setAnnotation(out, r.id, {lineWidth}),
+      );
       switches.push({
         name: "점선",
         active: !!note.lineDash,
+        mixed: rows.some((r) => !!s.notes.get(r.id)?.fields.lineDash !== !!note.lineDash),
         set: (on) => annotate({lineDash: on ? "[4,3]" : undefined}),
       });
     }
     if (rows.every((r) => !!rowLabel(s, r)))
-      add(
-        "글자 크기 pt",
-        labelPt(s, q),
-        [2, 100, 0.1],
-        (v) => rows.reduce((out, r) => resizeLabel(out, r, v), dsl),
-        "글자 pt",
+      shared("글자 크기 pt", [2, 100, 0.1], (r) => labelPt(s, r), resizeLabel, "글자 pt");
+    if (same("FillRegion") && rows.length > 1)
+      shared(
+        "불투명도",
+        [0, 1, 0.01],
+        (r) => +r.fields.fillOpacity,
+        (out, r, fillOpacity) => setFields(out, r.id, {fillOpacity}),
       );
     if (same("FillRegion"))
       switches.push({
         name: "빗금",
         active: unquote(f.pattern) === "hatch",
+        mixed: rows.some((r) => (unquote(r.fields.pattern) === "hatch") !== (unquote(f.pattern) === "hatch")),
         set: (on) =>
           rows.reduce(
             (out, r) =>
-              setFields(out, r.id, on ? {pattern: '"hatch"', fillOpacity: 1} : {pattern: '"solid"', fillOpacity: 0.16}),
+              setFields(out, r.id, {
+                pattern: on ? '"hatch"' : '"solid"',
+                ...((r.fields.fillOpacity == null || Number.isFinite(+r.fields.fillOpacity)) && {
+                  fillOpacity: on ? 1 : 0.16,
+                }),
+              }),
             dsl,
           ),
       });

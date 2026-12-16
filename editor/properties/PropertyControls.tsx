@@ -121,6 +121,9 @@ export function Numeric({
   name,
   bounds: range,
   change: write,
+  onGestureEnd,
+  allowFraction = false,
+  keyStep,
 }: {
   value: number
   name: string
@@ -129,6 +132,10 @@ export function Numeric({
   mixed?: MixedNumbers
   bounds: [number, number, number]
   change: (v: number, key?: string) => void
+  /** Solver-backed controls can preview movement and commit once on release. */
+  onGestureEnd?: (commit: boolean) => void
+  allowFraction?: boolean
+  keyStep?: number
 }) {
   const reveal = useProperty({ kind: 'number', name, value: raw, bounds: range, mixed, change: write })
   // Keep normalized alpha in the document and on the property store. Convert
@@ -161,13 +168,14 @@ export function Numeric({
   const [lo, hi, step] = scrub.current?.range ?? bounds
   const clamp = (v: number) => {
     // Inspector precision can exceed the gesture step for imported data.
-    const rounded = !percent && step >= 1 ? Math.round(v) : Number(v.toFixed(10))
+    const rounded = !allowFraction && !percent && step >= 1 ? Math.round(v) : Number(v.toFixed(10))
     return Math.min(Math.max(hi, value), Math.max(Math.min(lo, value), rounded))
   }
   function cancel() {
     const gesture = scrub.current
     if (!gesture) return
-    if (gesture.moved) {
+    if (onGestureEnd) onGestureEnd(false)
+    else if (gesture.moved) {
       if (gesture.mixed) gesture.mixed.shift(0, gesture.key)
       else live.current(gesture.start, gesture.key)
     }
@@ -202,7 +210,7 @@ export function Numeric({
   const panel = useInspector()
   const mode = chip || !panel || mixed ? 'plain' : (dial ?? numberMode(name, bounds))
   const ratio = Math.max(0, Math.min(1, ((parsed ?? value) - lo) / (hi - lo || 1)))
-  const accessories = { name, value, bounds, change }
+  const accessories = { name, value, bounds, change, onGestureEnd }
   const span = mixed?.range.map((n) => Number(n.toFixed(4))).join(' – ')
   return (
     <div
@@ -283,6 +291,7 @@ export function Numeric({
           const s = scrub.current
           if (!s) return
           scrub.current = null
+          onGestureEnd?.(s.moved)
           drag(false)
           setDraft(undefined)
           if (!s.moved) {
@@ -337,7 +346,7 @@ export function Numeric({
             e.preventDefault()
             const from = (draft !== undefined ? parse(draft) : undefined) ?? value
             const jump = e.shiftKey ? 10 : e.altKey ? 0.1 : 1
-            const delta = (e.key === 'ArrowUp' ? 1 : -1) * Math.max(step, Math.min(1, step * 10)) * jump
+            const delta = (e.key === 'ArrowUp' ? 1 : -1) * (keyStep ?? Math.max(step, Math.min(1, step * 10))) * jump
             if (mixed && draft === undefined) return mixed.shift(delta)
             const next = clamp(from + delta)
             change(next)

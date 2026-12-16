@@ -11,6 +11,9 @@ export function BranchField({ ids }: { ids: string[] }) {
     <button
       type="button"
       className="mc-branch-field"
+      data-property-name={label + ' 위치'}
+      data-property-value={order + ' / ' + options.length}
+      data-property-kind="choice"
       aria-label={branch.id + ' ' + label + ' 위치 · ' + order + ' / ' + options.length}
       data-ui-hint="" aria-description="도판에서 위치 후보 선택"
       onClick={branch.open}

@@ -1,9 +1,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
-import { useActiveVariables } from './PointInspector'
-import { referencePoints } from './usePointMotions'
-import { dialsFor } from '../../src/math/dials'
-import { Numeric } from '../properties/PropertyControls'
+import { StudioNumber, useStudioDials } from './inspector/StudioNumber'
 import type { MathDraft } from './useMathDraft'
 import './math-dials.css'
 
@@ -21,10 +18,9 @@ export function MathDials({
   useLayoutEffect(() => {
     if (root.current) root.current.scrollLeft = 0
   }, [focus])
-  const variables = useActiveVariables(d.selected)
+  const { numbers, switches, count } = useStudioDials()
   if (!enabled) return children
   const ids = d.selected
-  const { numbers, switches, count } = dialsFor(d.mark.dsl, ids, referencePoints(d.source, d.result), variables)
   if ((!numbers.length && !ids.length) || (!numbers.length && !switches.length)) return children
   function send(next: () => string, key?: string) {
     void d.edit(() => ({ dsl: next(), ids }), { merge: key })
@@ -50,18 +46,15 @@ export function MathDials({
           if (e.deltaY && !e.ctrlKey && !e.metaKey) e.currentTarget.scrollLeft += e.deltaY
         }}
       >
-        {numbers.map(({ name, chip, bounds, value, set }) => (
-          <Numeric
-            key={name}
-            name={name}
-            chip={chip}
-            bounds={bounds}
-            value={value}
-            change={(v, merge) => send(() => set(v), merge ?? ids.join(':') + '-' + name)}
-          />
+        {numbers.map((dial) => (
+          <StudioNumber key={dial.name} {...dial} />
         ))}
-        {switches.map(({ name, active, set }) => (
-          <button key={name} aria-pressed={active} onClick={() => send(() => set(!active))}>
+        {switches.map(({ name, active, set, mixed }) => (
+          <button
+            key={name}
+            aria-pressed={mixed ? 'mixed' : active}
+            onClick={() => send(() => set(mixed || !active))}
+          >
             {name}
           </button>
         ))}

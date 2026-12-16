@@ -1,0 +1,63 @@
+.ms-layers{
+  display:flex;
+  flex-direction:column;
+  flex:none;
+  max-height:min(38%,350px);
+  min-height:0;
+  padding-bottom:env(safe-area-inset-bottom);
+  border-top:1px solid #ffffff1c;
+  background:#232325;
+}
+.math-inspector .ms-layers .sheet-title {
+  border:0;
+  min-height:40px;
+}
+.math-inspector .ms-layers .sheet-title [data-section-trigger]{width:auto;gap:6px;padding-inline:2px 4px}
+.ms-layers .sheet-title small{color:var(--sub);font-size:11.5px;font-weight:470}
+.ms-layers .sheet-title svg{color:#bfc0c7}
+.ms-layers .sheet-title [aria-expanded=false] svg:last-child{rotate:-90deg}
+.ms-layers .sheet-title .ms-find-element[aria-pressed=true]{background:#0d99ff1e}
+.ms-layers .sheet-title .ms-find-element[aria-pressed=true] svg{color:var(--accent)}
+.ms-layers [aria-keyshortcuts]::before{content:none}
+.ms-layers[data-large]{max-height:64%}
+.ms-layers[data-large] [aria-label='요소 목록 줄이기'] svg {rotate:180deg}
+.ms-layers:has(.ms-search) {max-height:max(166px,43%)}
+.ms-layers[data-large]:has(.ms-search){max-height:64%}
+.ms-layers .ms-search {margin:0 10px 6px;padding:0 3px 0 7px;height:32px;border-radius:8px}
+.math-inspector .ms-layers .ms-search button {padding:0;min-height:22px;width:22px}
+.math-inspector .ms-layers .ms-search svg {width:14px;height:14px}
+.math-inspector .ms-layers p {font-size:12px;color:var(--sub);padding:0 var(--panel-x) 14px}
+.ms-elements {
+  position:relative;
+  overflow:auto;
+  min-height:0;
+  padding:0 7px 8px;
+  overscroll-behavior:contain;
+  outline:none;
+  scroll-padding:3px;
+}
+.math-inspector .ms-elements button {
+  display:flex;
+  width:100%;
+  gap:8px;
+  color:#eeeef2;
+  min-height:29px;
+  padding:4px 8px;
+  justify-content:flex-start;
+  text-align:left;
+}
+.math-inspector .ms-elements button[aria-pressed=true] {background:#0d99ff33;color:#f4faff}
+.math-inspector .ms-elements button[aria-pressed=true]:hover {background:#0d99ff45}
+.math-inspector .ms-elements button[data-active=true]{box-shadow:inset 0 0 0 1px var(--blue)}
+.math-inspector .ms-elements svg {width:13px;height:13px;flex:none;color:#c1c1ca}
+.math-inspector .ms-elements svg[data-kind=free]{color:#82c8ff}
+.math-inspector .ms-elements svg[data-kind=bound]{color:#c8aaff}
+.ms-elements :is(b,em,span){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ms-elements b{font:500 12.5px/1.4 var(--font);margin-right:auto}
+.ms-elements em{color:var(--sub);max-width:40%;font:italic 12px Georgia,serif}
+.ms-elements button span:last-child{flex:none;max-width:43%;color:#acacb5;font-weight:440;font-size:11.5px}
+.ms-elements button[aria-pressed=true] span:last-child{color:#c3e4ff}
+@media(max-height:540px){
+ .ms-layers{max-height:31%}
+ .math-inspector .ms-layers .sheet-title{min-height:32px}
+}

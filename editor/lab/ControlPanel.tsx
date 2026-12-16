@@ -23,7 +23,7 @@ type Props = {
 export function ControlPanel({ className, page, reset, options, description, tabs, children }: Props) {
   const [open, setOpen] = useState(false)
   return (
-    <PropertyPanel lab page={page} className={className}>
+    <PropertyPanel studio="lab" page={page} className={className}>
       <div className="lab-panel-heading">
         {tabs}
         <h3>

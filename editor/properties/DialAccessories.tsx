@@ -21,10 +21,16 @@ export function numberMode(name: string, [lo, hi, step]: Bounds): NumberMode {
     return 'stepper'
   return lo >= 0 && hi > lo && hi <= 100 && (step < 1 || lo === 0) ? 'slider' : 'plain'
 }
-type Props = { name: string; value: number; bounds: Bounds; change: (n: number, key?: string) => void }
+type Props = {
+  name: string
+  value: number
+  bounds: Bounds
+  change: (n: number, key?: string) => void
+  onGestureEnd?: (commit: boolean) => void
+}
 type Orbit = { start: number; current: number; centerX: number; centerY: number; last: number; key: string }
 const bearing = (x: number, y: number) => (Math.atan2(x, -y) * 180) / Math.PI
-export function AngleDial({ name, value, bounds: [lo, hi, step], change }: Props) {
+export function AngleDial({ name, value, bounds: [lo, hi, step], change, onGestureEnd }: Props) {
   const drag = useRef<Orbit | null>(null)
   const live = useRef(change)
   live.current = change
@@ -35,7 +41,8 @@ export function AngleDial({ name, value, bounds: [lo, hi, step], change }: Props
     if (!d) return
     drag.current = null
     show(undefined)
-    if (d.last !== d.start) live.current(d.start, d.key)
+    if (onGestureEnd) onGestureEnd(false)
+    else if (d.last !== d.start) live.current(d.start, d.key)
   }
   useEffect(() => {
     if (!active) return
@@ -97,6 +104,7 @@ export function AngleDial({ name, value, bounds: [lo, hi, step], change }: Props
       }}
       onPointerMove={move}
       onPointerUp={() => {
+        if (drag.current) onGestureEnd?.(drag.current.last !== drag.current.start)
         drag.current = null
         show(undefined)
       }}

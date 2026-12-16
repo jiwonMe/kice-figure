@@ -5,18 +5,19 @@ import { readSource } from '../../src/math/source'
 import type { Edit } from '../../src/math/edit'
 import { DiagramError, loadMath, peekMath, type Output } from './math-runtime'
 
-type Step = { dsl: string; ids: string[] }
+type Step = { dsl: string; ids: string[]; baseline: string }
 type Pending = {
   origin?: boolean
   arrange?: boolean
   intersection?: { x: number; y: number; tolerance?: number }
   refresh?: boolean
+  load?: boolean
   restore?: 'undo' | 'redo'
   merge?: string
 }
 export const message = (e: unknown) => (e instanceof Error ? e.message : String(e))
 export function useMathDraft(initial: Sheet, focus?: string) {
-  const [snapshot, set] = useState<Step>({ dsl: initial.dsl, ids: focus ? [focus] : [] })
+  const [snapshot, set] = useState<Step>({ dsl: initial.dsl, ids: focus ? [focus] : [], baseline: initial.dsl })
   const [result, draw] = useState<Output | undefined>(() => peekMath(initial))
   const [error, warn] = useState<DiagramError>()
   const [busy, wait] = useState(!result)
@@ -72,7 +73,11 @@ export function useMathDraft(initial: Sheet, focus?: string) {
       history.when = performance.now()
       const available = readSource(ready.dsl).byId
       const ids = proposed.ids.filter((key) => available.has(key))
-      set({ dsl: ready.dsl, ids })
+      // A newly loaded example has its own reset values. Undo also restores
+      // the baseline, even when both documents use the same variable names.
+      const baseline = options.load ? ready.dsl :
+        'baseline' in proposed && typeof proposed.baseline === 'string' ? proposed.baseline : snapshot.baseline
+      set({ dsl: ready.dsl, ids, baseline })
       draw(ready)
       if (proposed.rename) rename(proposed.rename)
       return ready
@@ -112,6 +117,7 @@ export function useMathDraft(initial: Sheet, focus?: string) {
     redo,
     canUndo: !!history.back.length,
     canRedo: !!history.forward.length,
+    baseline: snapshot.baseline,
     dirty: mark.dsl !== initial.dsl,
     renaming,
     rename,

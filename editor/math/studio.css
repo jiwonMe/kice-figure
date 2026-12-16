@@ -67,7 +67,7 @@
   outline-offset: -2px;
 }
 .ms-dialog button[aria-pressed='true'],
-.ms-dialog button[aria-expanded='true']:where(:not(.search-select)) {
+.ms-dialog button[aria-expanded='true']:where(:not(.search-select, [data-section-trigger], .ms-find-element)) {
   background: #0c4b76;
   color: #e8f5ff;
 }
@@ -89,7 +89,7 @@
   background: #c34634;
 }
 .ms-dialog
-  :where(button, header, .km-section, .ms-search, .km-foot, .ms-notice, .km-hint, .km-empty, .ms-load)
+  :where(button, header, .ms-search, .km-foot, .ms-notice, .km-hint, .km-empty, .ms-load)
   svg:not(.mc-surface) {
   width: 16px;
   height: 16px;
@@ -503,7 +503,7 @@
   background: #ffffff0f;
 }
 .ms-side {
-  width: clamp(252px, 22vw, 321px);
+  width: clamp(282px, 23vw, 348px);
   flex: none;
   min-height: 0;
   display: flex;
@@ -514,23 +514,6 @@
 .ms-side:has(.ms-editor) {
   width: clamp(330px, 37vw, 680px);
 }
-.km-tabs {
-  padding: 7px 10px;
-  gap: 3px;
-  border-bottom: 1px solid var(--ms-hair);
-}
-.km-tabs button {
-  padding: 4px 9px;
-  min-height: 27px;
-  color: var(--sub);
-}
-.km-tabs button[aria-pressed='true'] {
-  color: white;
-  background: #ffffff14;
-}
-.km-tabs button svg {
-  width: 14px;
-}
 .ms-scroll,
 .ms-examples {
   overflow-y: auto;
@@ -539,17 +522,12 @@
   flex: 1;
   min-height: 0;
 }
-.km-section,
 .ms-examples {
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 12px 13px;
   border-bottom: 1px solid var(--ms-hair);
-}
-.ms-dialog .km-section .km-section {
-  padding: 8px 0;
-  border: none;
 }
 .ms-dialog .ms-quick {
   color: var(--sub);
@@ -637,75 +615,6 @@
 .ms-dialog .km-toggle {
   justify-content: space-between;
   padding: 2px;
-}
-.km-section details > * {
-  margin-bottom: 6px;
-}
-.km-section summary {
-  font-size: 11.5px;
-  color: #ccc;
-  cursor: pointer;
-  padding-bottom: 4px;
-}
-.ms-dialog button.ms-section-open {
-  justify-content: flex-start;
-  padding-left: 0;
-  color: #c1c1c1;
-}
-.ms-sub {
-  color: var(--sub);
-  font-size: 11px;
-  font-weight: 400;
-}
-.ms-elements {
-  overflow: auto;
-  min-height: 30px;
-  max-height: clamp(150px, 31vh, 420px);
-  margin-inline: -5px;
-}
-.ms-dialog .ms-elements button {
-  display: flex;
-  width: 100%;
-  gap: 9px;
-  justify-content: flex-start;
-  font-weight: 400;
-  padding-block: 4px;
-  min-height: 28px;
-}
-.ms-elements b {
-  font-size: 12px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-weight: 500;
-  flex: 1;
-  text-align: left;
-}
-.ms-elements button > span:last-child {
-  font-size: 11px;
-  color: #b8b8b8;
-}
-.ms-elements button[aria-pressed='true'] > span:last-child {
-  color: #d7e9ff;
-}
-.ms-elements button > span:first-child {
-  width: 9px;
-  height: 9px;
-  border: 1.45px solid #79bdff;
-  border-radius: 5px;
-  flex: none;
-}
-.ms-elements button > span:first-child.ms-link {
-  border-color: var(--ms-violet);
-  border-radius: 1px;
-  transform: rotate(45deg);
-  width: 8px;
-  height: 8px;
-}
-.ms-elements button > span:first-child.ms-dash {
-  height: 1px;
-  transform: rotate(-35deg);
-  border: none;
-  background: #bcbcbc;
 }
 .ms-editor {
   flex: 1;
@@ -823,7 +732,7 @@
     z-index: 6;
     display: none;
     box-shadow: -4px 0 10px #0003;
-    width: min(85vw, 310px);
+    width: min(90vw, 336px);
   }
   .ms-side:has(.ms-editor) {
     width: min(90vw, 500px);

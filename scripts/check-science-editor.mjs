@@ -15,6 +15,7 @@ import mathBranches from "./editor-cases/math/branches.mjs";
 import mathRelations from "./editor-cases/math/relations.mjs";
 import snapping from "./editor-cases/math/snapping.mjs";
 import heldMotion from "./editor-cases/math/holds.mjs";
+import mathPanel from "./editor-cases/math/inspector.mjs";
 import pointInspector from "./editor-cases/math/point-inspector.mjs";
 import pointScrub from "./editor-cases/math/point-scrub.mjs";
 import pointControls from "./editor-cases/math/point-controls.mjs";
@@ -61,6 +62,7 @@ const tests = {
   ...pointSelection,
   ...pointControls,
   ...pointScrub,
+  ...mathPanel,
   ...pointInspector,
   ...heldMotion,
   ...snapping,
@@ -119,7 +121,7 @@ async function check(name) {
   const context = await browser.newContext({
     viewport: {width: 1390, height: 935},
     acceptDownloads: true,
-    hasTouch: ["canvasPinch", "tableTouch", "panelPhone", "quickPhone", "tracePhone", "libraryPhone", "selectTouch", "suspensionPhone", "integratedPhone", "mathAxisPhone", "mathAttachPhone", "mathSnapTouch", "mathHoldPhone", "mathGroupPhone", "mathRulePhone", "mathBranchPhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
+    hasTouch: ["canvasPinch", "tableTouch", "panelPhone", "quickPhone", "tracePhone", "libraryPhone", "selectTouch", "suspensionPhone", "integratedPhone", "mathAxisPhone", "mathAttachPhone", "mathSnapTouch", "mathHoldPhone", "mathGroupPhone", "mathPanelPhone", "mathRulePhone", "mathBranchPhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
   });
   const page = await context.newPage();
   const errors = [];

@@ -129,6 +129,8 @@ export function PointInspector({
             <button
               type="button"
               data-ui-hint="" aria-description={id + '의 좌표로 이동 · ' + coordinatesText}
+              data-property-name={id + '의 좌표 입력'}
+              data-property-value={coordinatesText}
               aria-label={id + '의 좌표 입력'}
               onClick={() => position('coordinates')}
             >
@@ -143,6 +145,9 @@ export function PointInspector({
         <button
           type="button"
           className="mc-drive-choice"
+          data-property-name={id + ' 이동 기준'}
+          data-property-value={caption}
+          data-property-kind="choice"
           aria-label={help}
           data-ui-hint="" aria-description={help + ' · 도판에서 선택'}
           onClick={menu}
@@ -161,6 +166,7 @@ export function PointInspector({
           <button
             type="button"
             className="mc-drive-setup"
+            data-property-name={id + '의 드래그 설정'}
             aria-label={id + '의 드래그 설정 열기'}
             data-ui-hint="" aria-description="드래그할 때 바꿀 값 선택"
             onClick={() => position('drag')}

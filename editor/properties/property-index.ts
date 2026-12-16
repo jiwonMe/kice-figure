@@ -76,6 +76,12 @@ const synonyms: [RegExp, string][] = [
   [/정렬|맞춤/, 'align 정렬 맞춤'],
   [/무늬|격자|나뭇결/, 'pattern 패턴 무늬'],
   [/화살표|화살촉/, 'arrow 화살표 화살촉'],
+  [/라벨|레이블/, 'label 라벨 레이블 이름 표기'],
+  [/수식조판/, 'upmath mathjax 수식렌더러 조판'],
+  [/좌표축/, 'axes 축 x축 y축 좌표평면'],
+  [/인쇄폭/, '인쇄 너비 폭 출력크기 mm print width'],
+  [/정의역/, '함수 구간 범위 domain'],
+  [/실선|점선|선종류/, '선모양 선스타일 파선 보조선 dash'],
   [/구형명암|선형$/, '그라데이션 그라디언트 gradient'],
 ]
 /** The side inspector and canvas popover should agree about the names and

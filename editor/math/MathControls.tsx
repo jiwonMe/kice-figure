@@ -106,6 +106,7 @@ export function MathControls(props: ScienceProps<Sheet>) {
               name={d.name.startsWith('변수 ') ? '변수 ' + d.chip : d.name}
               value={d.value}
               bounds={d.bounds}
+              mixed={d.mixed && { range: d.mixed.range, shift: (n, k) => set(() => d.mixed!.shift(n), k) }}
               change={(v, k) => set(() => d.set(v), k)}
             />
           ))}

@@ -96,7 +96,10 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     })
   }
   function selectPanel(next: string[]) {
-    activate('select')
+    if (panel === 'design') {
+      reset()
+      d.warn(undefined)
+    } else activate('select')
     select(next)
     show(true)
   }
@@ -111,7 +114,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
   }
   function load(dsl: string) {
     discard(() => {
-      void d.edit({ dsl, ids: [] }).then((r) => {
+      void d.edit({ dsl, ids: [] }, { load: true }).then((r) => {
         if (r) {
           activate('select')
           write(undefined)
@@ -200,10 +203,28 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     requestClose()
   }
   function key(e: KeyboardEvent) {
-    if (e.nativeEvent.isComposing || question) return
+    if (e.defaultPrevented || e.nativeEvent.isComposing || question) return
     const k = e.key.toLowerCase(),
       mod = e.ctrlKey || e.metaKey
-    if ((e.target as Element).closest('textarea,input,select,[role=combobox]')) {
+    const target = e.target as Element
+    if (mod && (e.code === 'KeyF' || k === 'f') && !e.altKey && panel !== 'source') {
+      e.preventDefault()
+      e.stopPropagation()
+      if (e.shiftKey) tab('design')
+      else show(true)
+      requestAnimationFrame(() => {
+        const side = root.current?.querySelector('.ms-side')
+        const input = side?.querySelector<HTMLInputElement>(
+          e.shiftKey ? '.property-finder input' : '.property-finder input, .ms-search input',
+        )
+        if (input) {
+          input.focus()
+          input.select()
+        } else side?.querySelector<HTMLButtonElement>(e.shiftKey ? '.property-find' : '.ms-find-element')?.click()
+      })
+      return
+    }
+    if (target.closest('textarea,input,select,[role=combobox],[role=slider]')) {
       if (mod && e.key === 'Enter' && panel === 'source') {
         e.preventDefault()
         void editCode()
@@ -237,7 +258,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     } else if (k === 'f2' && ids.length === 1) {
       e.preventDefault()
       d.rename(ids[0])
-    } else if (k.startsWith('arrow') && ids.length) {
+    } else if (k.startsWith('arrow') && ids.length && !target.closest('.ms-side')) {
       e.preventDefault()
       const delta = e.shiftKey ? 0.5 : mod ? 0.01 : 0.1
       const x = k === 'arrowleft' ? -delta : k === 'arrowright' ? delta : 0

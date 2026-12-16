@@ -104,6 +104,9 @@ export function PointScrub({ inspector, id, mark, source, fields, preview, propo
               if (highlight && field.input.owner !== '@' && field.input.owner !== id) highlight(field.input.owner)
             }}
             onPointerLeave={() => highlight?.()}
+            data-property-name={inspector ? field.name : undefined}
+            data-property-value={inspector ? text : undefined}
+            data-property-kind={inspector ? 'number' : undefined}
             data-active={active || undefined}
             data-invalid={!!problem || undefined}
             aria-label={id + (inspector ? ' 연결값 · ' : ' ') + field.name + ' 조절'}

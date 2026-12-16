@@ -1,0 +1,215 @@
+/* One panel shell for design, source and examples. Canvas and list pan independently. */
+.math-inspector.dialkit-root.dialkit-panel-controls {
+ --surface: #252527;
+ --sub: #aaaab2;
+ --blue: var(--km-blue);
+ --accent: #84ceff;
+ --dial-radius: 9px;
+ --dial-row-height: 35px;
+ --panel-x: 13px;
+ --control-gap: 7px;
+ position: relative;
+ overflow: hidden;
+ color: var(--dial-text-primary);
+ font-variant-numeric: tabular-nums;
+}
+.math-inspector .property-content {overflow:hidden}
+.math-inspector .km-tabs {
+  gap:4px;
+  padding:8px 9px;
+  flex:none;
+  border-bottom:1px solid var(--row-line)
+}
+.math-inspector .km-tabs [role='group']{
+  display:flex;
+  align-items:center;
+  gap:2px;
+  padding:3px;
+  background:#0003;
+  border-radius:9px
+}
+.math-inspector .km-tabs [role='group'] button {
+  font-size:12px;
+  min-height:25px;
+  padding:3px 9px;
+  color:var(--sub);
+  gap:4px;
+  border-radius:6px
+}
+.math-inspector .km-tabs [role='group'] button[aria-pressed=true]{
+  color:#fff;
+  background:#ffffff1c;
+  box-shadow:0 1px 3px #0002,inset 0 0 0 1px #ffffff05;
+}
+.math-inspector .km-tabs [role='group'] svg{width:13px;height:13px;}
+.math-inspector .ms-identity,.math-inspector .sheet-title {
+  flex:none;
+  display:flex;
+  align-items:center;
+  gap:3px;
+  padding:0 9px 0 var(--panel-x);
+  min-height:46px;
+  white-space:nowrap;
+  border-bottom:1px solid var(--row-line)
+}
+.ms-identity > span:first-child{
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:24px;
+  height:24px;
+  background:#0d99ff1f;
+  color:var(--accent);
+  border-radius:7px;
+  margin-right:4px;
+}
+.ms-identity > span:first-child svg{width:15px;height:15px}
+.ms-identity > :is(b,small){min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ms-identity > b{font-weight:630;font-size:13px}
+.ms-identity > small{color:var(--sub);font-size:11.5px;margin-left:3px;flex:none;max-width:42%}
+.math-inspector .ms-identity button,.math-inspector .sheet-title button,.math-inspector .km-tabs .ms-mobile {
+  flex:none;
+  width:26px;
+  padding:0;
+  color:var(--sub);
+  min-height:26px;
+}
+.math-inspector :is(.ms-identity,.sheet-title,.km-tabs) button svg{width:15px;height:15px}
+.math-inspector :is(.ms-identity,.sheet-title,.property-tools) button:enabled:hover{color:white}
+.math-inspector .ms-identity .ms-delete:hover:enabled {background:#ff676717;color:#ffa1a8}
+.math-inspector .ms-identity .ms-arrange{width:auto;gap:5px;padding:0 6px;font-size:11.5px}
+.math-inspector .ms-arrange svg{width:14px;height:14px}
+.math-inspector .ms-scroll{
+  overflow-anchor:none;
+  scroll-padding:9px;
+  padding:0 0 10px;
+  outline:0;
+}
+.math-inspector .props{
+  border:none;
+  border-bottom:1px solid var(--row-line);
+  padding:8px var(--panel-x) 12px
+}
+.math-inspector .props:has(>[aria-expanded=false]){padding-block:6px}
+.math-inspector .props > button,.math-inspector .sheet-title button[data-section-trigger]{
+  width:100%;
+  justify-content:flex-start;
+  padding:2px;
+  gap:7px;
+  font-size:12.5px;
+  font-weight:600;
+  color:#eeeef1;
+  min-height:27px;
+}
+.math-inspector .props > button[aria-expanded=false]{color:#c4c5cb}
+.math-inspector .props > button .section-icon{width:15px;height:15px;rotate:none;color:#bfc0c7}
+.math-inspector .props > button svg:last-child,.math-inspector .sheet-title button[data-section-trigger] svg:last-child{
+  width:14px;
+  height:14px;
+  margin-left:auto;
+  color:var(--sub)
+}
+.math-inspector .section-summary {flex:1;margin-right:0;text-align:right}
+.math-inspector .props .fields,.math-inspector .ms-function{gap:var(--control-gap);min-width:0}
+.math-inspector .props .fields{margin-top:6px}
+.math-inspector .props p{font:440 12px/1.6 var(--font);color:var(--sub);margin:0 2px}
+.math-inspector .ms-function{display:grid;grid-template-columns:minmax(0,1fr)}
+.math-inspector .ms-function .km-actions{margin:0;justify-content:flex-end}
+.math-inspector .km-field {
+  height:var(--dial-row-height);
+  border-radius:var(--dial-radius);
+  background-color:var(--dial-surface);
+  color:var(--dial-text-label);
+  font:500 12.5px/18px var(--font);
+  padding:0 10px;
+  border:0
+}
+.math-inspector .km-field:hover{background-color:var(--dial-surface-hover)}
+.math-inspector .km-field:focus-within{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.math-inspector .km-field input {text-align:right;font:inherit;user-select:text}
+.math-inspector .km-field input:focus,.math-inspector .ms-function > .km-field input{text-align:left}
+.math-inspector .km-field input::placeholder {color:var(--sub);font-size:12px}
+.math-inspector .ms-pair > :only-child{grid-column:1/-1}
+.math-inspector .ms-pair .numeric-field .num-handle {flex:none;max-width:58%}
+.math-inspector .ms-pair .numeric-field input{width:0;flex:1;margin-right:3px}
+.math-inspector .ms-pair .numeric-field :is(.num-handle span,.num-handle b){font-size:11.7px}
+.math-inspector .ms-pair .science-select {padding:0 5px 0 9px}
+.math-inspector .ms-pair .science-select .search-select{min-width:0}
+.math-inspector .ms-quick button{
+ color:var(--dial-text-label);
+ background-color:var(--dial-surface);
+ min-height:26px;
+ border-radius:6px;
+ max-width:100%;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+.math-inspector .ms-links{max-height:93px;overflow:auto;overscroll-behavior:contain;min-width:0}
+.math-inspector .ms-links button{display:block;max-width:100%;min-width:28px;color:var(--accent);background:#0d99ff17}
+.ms-related {display:flex;gap:8px;align-items:center;color:var(--sub);font-size:12px;}
+.ms-related > span{flex:none}
+.math-inspector .ms-scroll>.ms-quick{padding:10px var(--panel-x)}
+.math-inspector .mc-drive-panel{margin-bottom:0}
+.math-inspector .ms-variable{position:relative;min-width:0}
+.math-inspector .ms-variable[data-related] .num-handle span{color:var(--accent)}
+.math-inspector .ms-parameter-row{align-items:start;grid-template-columns:minmax(0,1fr) 32px;gap:5px}
+.math-inspector .ms-parameter-row>button,.math-inspector .ms-eye,.math-inspector .ms-reset-value{
+  padding:0;
+  border-radius:var(--dial-radius);
+  height:var(--dial-row-height);
+  color:var(--sub);
+  background:var(--dial-surface)
+}
+.math-inspector .ms-parameter-row>button[data-active=true]{color:var(--accent);background:#0d99ff17}
+.math-inspector .ms-variable:has(.ms-reset-value) .numeric-field{padding-right:25px}
+.math-inspector .ms-reset-value{position:absolute;right:40px;top:5px;width:23px;height:24px;min-height:24px;background:transparent;color:var(--accent)}
+.math-inspector .ms-variable:has(.ms-track) .ms-reset-value{top:3px}
+.math-inspector .ms-reset-value:enabled:hover{background:#ffffff12}
+.math-inspector .ms-reset-value svg{width:13px}
+.math-inspector .ms-track{
+  --accent:var(--blue);
+  display:grid;
+  gap:0;
+  background-color:var(--dial-surface);
+  border-radius:var(--dial-radius);
+  padding:0 7px 5px;
+  min-width:0;
+}
+.math-inspector .ms-track .numeric-field{margin-inline:-7px;width:calc(100% + 14px);background-color:transparent;min-height:30px;height:30px}
+.math-inspector .ms-track .ui-slider {--accent:#c9c9d1;height:18px}
+.ms-track > div:last-child{display:flex;justify-content:space-between;color:var(--sub);font-size:10.5px;padding-inline:3px}
+.math-inspector .ms-track [data-thumb]{width:9px;height:9px}
+.ms-stroke{display:flex;gap:5px}
+.ms-stroke .ms-eye{flex:none;width:34px}
+.math-inspector .ms-choice{
+  display:flex;flex:1;align-items:center;justify-content:space-between;min-width:0;
+  gap:5px;color:var(--dial-text-label);font-size:12px;padding:4px 4px 4px 10px;
+  background:var(--dial-surface);border-radius:var(--dial-radius)
+}
+.ms-choice > div{display:flex;gap:2px}
+.math-inspector .ms-choice button{color:var(--sub);font-size:11.5px;min-height:27px;gap:6px;padding:3px 7px}
+.math-inspector .ms-choice button[aria-pressed=true]{background:#ffffff1c;color:white;box-shadow:0 1px 3px #0002}
+.ms-choice i{display:block;width:19px;border-top:1.5px solid currentColor}
+.ms-choice i[data-sample='line1']{border-top:1.5px dashed currentColor}
+.ms-choice i[data-sample^='fill']{height:12px;width:12px;border:1px solid currentColor;border-radius:2px;background:#ffffff50}
+.ms-choice i[data-sample='fill1']{background:repeating-linear-gradient(135deg,transparent 0 2px,currentColor 2px 3px)}
+.ms-directions{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;padding:6px 7px 6px 10px;color:var(--dial-text-label);font-size:12.5px;
+ background:var(--dial-surface);border-radius:var(--dial-radius)
+}
+.ms-directions small{display:block;color:var(--sub);font-size:11px;margin-top:4px}
+.ms-directions [role=group]{
+ display:grid;grid-template-columns:repeat(3,25px);gap:1px;
+ padding:2px;background:#0002;border-radius:8px;align-items:center;justify-items:center
+}
+.math-inspector .ms-directions button{width:25px;min-height:22px;padding:0;color:var(--sub);border-radius:5px}
+.math-inspector .ms-directions button[aria-pressed=true]{background:#0d99ff40;color:#acf}
+.math-inspector .ms-directions button svg{width:13px;height:13px}
+.ms-directions i{width:5px;height:5px;border-radius:50%;background:#f3f3f4}
+@media(max-width:900px){
+ .math-inspector.ms-side.dialkit-root{position:absolute}
+ .math-inspector .km-tabs{padding-inline:6px;gap:2px}
+ .math-inspector .km-tabs [role=group] button{padding-inline:7px}
+ .math-inspector .km-tabs .property-tools button,.math-inspector .km-tabs .ms-mobile{width:25px}
+}

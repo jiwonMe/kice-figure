@@ -8,6 +8,7 @@ type SliderProps = Omit<ComponentPropsWithoutRef<'span'>, 'onChange'> & {
   step?: number | 'any'
   disabled?: boolean
   onValueChange: (value: number, gesture?: string) => void
+  onGestureEnd?: (commit: boolean) => void
 }
 type Gesture = { id: number; key: string; initial: number; last: number; left: number; width: number }
 
@@ -18,6 +19,7 @@ export function Slider({
   step = 1,
   value,
   onValueChange,
+  onGestureEnd,
   className = '',
   title,
   disabled,
@@ -49,7 +51,9 @@ export function Slider({
   function cancel() {
     const g = drag.current
     drag.current = null
-    if (g && g.initial !== g.last) onValueChange(g.initial, g.key)
+    if (!g) return
+    if (onGestureEnd) onGestureEnd(false)
+    else if (g.initial !== g.last) onValueChange(g.initial, g.key)
   }
   return (
     <span
@@ -86,6 +90,7 @@ export function Slider({
         if (e.pointerId !== drag.current?.id) return
         move(e)
         drag.current = null
+        onGestureEnd?.(true)
         onPointerUp?.(e)
       }}
       onKeyDown={(e) => {

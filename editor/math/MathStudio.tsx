@@ -4,7 +4,6 @@ import { useRef, useState } from 'react'
 import {
   Check,
   ChevronDown,
-  CodeXml,
   DraftingCompass,
   FileDown,
   FolderOpen,
@@ -41,10 +40,12 @@ import { useMathDraft } from './useMathDraft'
 import { useStudio, usePaperView } from './useStudio'
 import { readMathFile, exportSource, exportPng, exportSvg } from './files'
 import { MathPaper } from './MathPaper'
+import { usePointView } from './PointView'
 import { MathTools } from './MathTools'
-import { ScenePanel, ElementList, SelectionPanel, FunctionForm } from './MathProperties'
-import { MathExamples } from './MathExamples'
+import { SelectionPanel } from './MathProperties'
 import './studio.css'
+import { StudioPanel } from './inspector/StudioPanel'
+import { StudioBody, useNumberEdits } from './inspector/StudioNumber'
 
 type Props = {
   session: Session
@@ -57,10 +58,13 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
   const d = useMathDraft(session.initial, session.target),
     s = useStudio(d, session, close),
     v = usePaperView()
-  const { result: o, source, mark, busy, selected: ids } = d
+  const { control, preview } = useNumberEdits(d)
+  const { source, mark, busy, selected: ids } = d
+  const o = preview ?? d.result
   const stage = v.ref
   const { choices } = useMathActions()
   const fresh = useDriveChoices()
+  const pointView = usePointView()
   const [saving, wait] = useState(false)
   const [roomy, expand] = useState(false)
   const [grid, display] = useState(false)
@@ -87,7 +91,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
     if (saving || busy) return
     wait(true)
     try {
-      const ready = s.changed ? await s.editCode() : o
+      const ready = s.changed ? await s.editCode() : d.result
       if (!ready || !ready.scene.items.length) {
         if (ai && !s.changed && !session.path && !d.dirty) {
           close()
@@ -150,6 +154,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
           e.preventDefault()
           if (e.isComposing) return
           const el = e.target as HTMLElement
+          if (el.closest('.property-finder, .numeric-field, [data-escape-local]')) return
           if (el.closest('.mc-inline')) {
             d.rename(undefined)
             return
@@ -243,7 +248,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             <X />
           </button>
         </header>
-        <div className="ms-main">
+        <StudioBody draft={d} control={control}>
           <MathTools
             tool={s.tool}
             choose={s.activate}
@@ -362,6 +367,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                     choices={session.path ? choices : fresh}
                     mark={mark}
                     output={o}
+                    pointView={pointView}
                     z={z}
                     selected={ids}
                     select={s.select}
@@ -484,74 +490,17 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
           {s.side && (
             <button aria-label="작도 속성 숨기기" className="ms-side-mask" onClick={() => s.show(false)} />
           )}
-          <aside className="ms-side">
-            <div className="km-tabs">
-              {(['design', 'source', 'examples'] as const).map((k, i) => (
-                <button key={k} aria-pressed={s.panel === k} onClick={() => s.tab(k)}>
-                  {i === 1 && <CodeXml />}
-                  {['디자인', '원문', '예제'][i]}
-                </button>
-              ))}
-              <span className="ms-space" />
-              <button className="ms-mobile" onClick={() => s.show(false)}>
-                <X />
-              </button>
-            </div>
-            {s.panel === 'source' ? (
-              <div className="ms-editor">
-                <div className="km-actions">
-                  <button
-                    disabled={!s.changed}
-                    onClick={() => {
-                      s.write(undefined)
-                      d.cancel()
-                    }}
-                  >
-                    되돌리기
-                  </button>
-                  <button
-                    className="km-primary"
-                    disabled={busy || !s.changed}
-                    data-ui-hint="⌘/Ctrl + Enter"
-                    onClick={() => void s.editCode()}
-                  >
-                    원문 적용
-                  </button>
-                </div>
-                <textarea
-                  ref={s.textarea}
-                  wrap="off"
-                  aria-label="KICEDraw 원문"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  value={s.code ?? d.mark.dsl}
-                  onChange={(e) => {
-                    d.cancel()
-                    s.write(e.target.value)
-                  }}
-                />
-                <span>KICEDraw · {(s.code ?? mark.dsl).split('\n').length}행 · Ctrl / ⌘ + Enter</span>
-              </div>
-            ) : s.panel === 'examples' ? (
-              <MathExamples draft={d} load={s.load} />
-            ) : (
-              <div className="ms-scroll">
-                {s.graph && <FunctionForm draft={d} close={s.reset} />}
-                {ids.length > 0 && (
-                  <SelectionPanel
-                    key={ids[0]}
-                    draft={d}
-                    remove={s.remove}
-                    choose={s.selectPanel}
-                    source={s.source}
-                  />
-                )}
-                <ElementList draft={d} choose={s.selectPanel} source={s.source} />
-                <ScenePanel draft={d} source={s.source} />
-              </div>
+          <StudioPanel draft={d} state={s}>
+            {ids.length > 0 && (
+              <SelectionPanel
+                key={ids[0]}
+                draft={d}
+                choose={s.selectPanel}
+                source={s.source}
+              />
             )}
-          </aside>
-        </div>
+          </StudioPanel>
+        </StudioBody>
         {(menu || download) && (
           <div
             className="ms-scrim"
