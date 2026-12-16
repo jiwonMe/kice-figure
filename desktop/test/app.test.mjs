@@ -143,13 +143,7 @@ test("native file commands, isolated renderer and desktop ↔ MCP round trip", {
     assert.equal(JSON.parse(await readFile(copy, "utf8")).marks[0].type, "mathDiagram");
     await page.goto("figure-studio://app/");
     await page.locator(".open-editor").waitFor();
-    await app.evaluate(({shell}) => { shell.openExternal = async url => { globalThis.lastLink = url; }; });
-    const download = page.locator(".download-files a").first();
-    await download.click();
-    const url = await app.evaluate(() => globalThis.lastLink);
-    assert.equal(url, await download.getAttribute("href"));
-    assert.match(url, /^https:\/\/github\.com\/jiwonMe\/figure-studio-releases\/releases\/download\//);
-    assert.equal(page.url(), "figure-studio://app/");
+    assert.equal(await page.locator(".download-files a, a[href='#download']").count(), 0);
     await menu("로컬 MCP 서버…");
     await test.waitFor();
     assert.equal(page.url(), "figure-studio://app/editor");

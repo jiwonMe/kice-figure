@@ -141,8 +141,7 @@ function show() {
   web.setWindowOpenHandler(({url}) => {
     if (!URL.canParse(url)) return {action: "deny"};
     const target = new URL(url);
-    if (target.protocol === "https:" && !target.username && !target.password &&
-        (externalSites.has(target.host) || target.href.startsWith("https://github.com/jiwonMe/figure-studio-releases/releases/")))
+    if (target.protocol === "https:" && externalSites.has(target.host) && !target.username && !target.password)
       void shell.openExternal(target.href);
     return {action: "deny"};
   });
