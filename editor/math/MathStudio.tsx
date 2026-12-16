@@ -134,6 +134,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
         className="ms-dialog"
         data-roomy={roomy}
         data-side={s.side}
+        data-studio-panel={s.panel}
         tabIndex={-1}
         onOpenAutoFocus={(e) => {
           e.preventDefault()
@@ -256,7 +257,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               <PointSnapSwitch />
               <AidBar state={s} />
               <span className="ms-space" />
-              <button className="ms-mobile" aria-label="작도 속성 패널" onClick={() => s.show(!s.side)}>
+              <button className="ms-mobile" aria-label="작도 속성 패널" aria-expanded={s.side} onClick={() => s.show(!s.side)}>
                 <Settings2 />
               </button>
               <button

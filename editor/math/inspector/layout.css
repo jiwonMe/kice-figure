@@ -1,0 +1,99 @@
+.ms-divider {
+  display:none;
+  position:relative;
+  touch-action:none;
+  user-select:none;
+  outline:0;
+  z-index:7;
+}
+.ms-divider::after,.ms-divider::before {
+  content:'';
+  position:absolute;
+}
+.ms-divider::after {background:transparent}
+.ms-divider:is(:hover,:focus-visible,[data-dragging])::after {background:var(--km-blue)}
+@media(min-width:901px){
+  .ms-dialog .math-inspector.ms-side {
+    width:clamp(282px,var(--ms-panel-width,clamp(282px,23vw,348px)),min(480px,100% - 405px));
+  }
+  .ms-dialog .math-inspector.ms-side:has(.ms-editor){
+    width:clamp(330px,var(--ms-panel-width,clamp(330px,37vw,680px)),min(740px,100% - 405px));
+  }
+  .ms-divider[aria-orientation=vertical]{
+    display:block;
+    flex:0 0 8px;
+    margin-inline:-4px;
+    cursor:col-resize;
+  }
+  .ms-divider::after {inset:0 3px}
+}
+@media(min-width:700px) and (max-width:900px), (max-width:699px) and (min-height:600px){
+  .ms-dialog[data-side=true][data-studio-panel=design] :is(.ms-side-mask, .km-hint:has(.ms-dials)){display:none}
+  /* Reserve room for the 36px point toolbar at fit zoom, even before selection. */
+  .ms-dialog[data-side=true][data-studio-panel=design] .km-area {
+    padding-bottom:24px;
+    container-type:inline-size;
+  }
+  .ms-dialog[data-side=true][data-studio-panel=design] .km-area .mc-motion-bar {
+    max-width:calc(100cqi - 16px)
+  }
+  .ms-dialog[data-side=true] .math-inspector.ms-side:has(.ms-scroll){
+    position:relative;
+    inset:auto;
+    box-shadow:none;
+    width:clamp(282px,36vw,315px)
+  }
+}
+@media(max-width:699px) and (min-height:600px) {
+  .ms-dialog[data-side=true][data-studio-panel=design] .ms-main{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) 19px var(--ms-panel-height,54%);
+  }
+  .ms-dialog[data-side=true] .ms-divider[aria-orientation=horizontal] {
+    display:block;
+    grid-column:1/-1;
+    background:var(--panel);
+    cursor:row-resize;
+    border-top:1px solid var(--ms-hair);
+    box-shadow:0 -5px 12px #0002;
+  }
+  .ms-divider::before {inset:-3px 0}
+  .ms-divider::after{
+    height:4px;
+    width:42px;
+    top:calc(50% - 2px);
+    left:calc(50% - 21px);
+    border-radius:8px;
+    background:#88888e;
+  }
+  .ms-dialog[data-side=true] .math-inspector.ms-side:has(.ms-scroll){
+    grid-column:1/-1;
+    width:auto;
+    min-width:0;
+    border:0;
+  }
+  .ms-dialog[data-side=true][data-studio-panel=design] {
+    .km-tools{overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;min-height:0}
+    .km-tools > :is(button,.ms-toolset){height:42px;flex:none}
+    .km-tools > hr{flex:none}
+    .km-foot:not(:has(button)){display:none}
+    .km-tabs{padding-block:0 6px}
+    .km-tabs [role=group] button{min-height:29px}
+    .ms-identity{min-height:40px}
+    .ms-layers:not([data-large]):not(:has(.ms-search)){max-height:32%}
+    .ms-layers[data-large]{max-height:55%}
+    .ms-layers:has(.ms-search){max-height:50%}
+    .ms-layers .sheet-title{min-height:35px}
+    .ms-elements button{min-height:32px}
+    .ms-directions [role=group]{grid-template-columns:repeat(3,30px)}
+    .ms-directions button{width:30px;min-height:26px}
+  }
+}
+@container math-options (max-width:440px) {
+  .ms-options b, .ms-options i, .ms-options .km-fit svg {display:none}
+  .ms-dialog .ms-options button.km-fit {min-width:36px}
+}
+@container math-options (max-width:340px) {
+  .ms-dialog .ms-options button:not(.km-fit) {padding:0}
+}

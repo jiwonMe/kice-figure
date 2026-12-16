@@ -8,6 +8,7 @@ import { referencePoints } from '../usePointMotions'
 import type { MathDraft } from '../useMathDraft'
 import type { useStudio } from '../useStudio'
 import { MathExamples } from '../MathExamples'
+import { StudioDivider } from './StudioDivider'
 import { FunctionForm } from './FunctionForm'
 import { Elements } from './Elements'
 import { SceneControls } from './SceneControls'
@@ -127,55 +128,59 @@ export function StudioPanel({ draft: d, state: s, children }: Props & { children
     scroll.current?.scrollTo({ top: 0 })
   }, [focus, page])
   return (
-    <PropertyPanel key={s.panel} studio="math" className="ms-side" page={design ? page : undefined}>
-      <div className="km-tabs">
-        <div role="group" aria-label="작도 패널">
-          {(['design', 'source', 'examples'] as const).map((k, i) => (
-            <button key={k} aria-pressed={s.panel === k} onClick={() => s.tab(k)}>
-              {i === 1 && <CodeXml />}
-              {['디자인', '원문', '예제'][i]}
-            </button>
-          ))}
-        </div>
-        {design ? <PropertyTools /> : <span className="ms-space" />}
-        <button className="ms-mobile" aria-label="작도 패널 닫기" data-ui-hint="" onClick={() => s.show(false)}>
-          <X />
-        </button>
-      </div>
-      {s.panel === 'source' ? (
-        <SourceEditor draft={d} state={s} />
-      ) : s.panel === 'examples' ? (
-        <MathExamples draft={d} load={s.load} />
-      ) : (
-        <>
-          <SelectionTitle draft={d} state={s} />
-          <div className="scroll ms-scroll" ref={scroll}>
-            {s.graph && (
-              <Section name="새 함수와 정의역" keepMounted>
-                <FunctionForm draft={d} close={s.reset} />
-              </Section>
-            )}
-            {children}
-            <SceneControls draft={d} initial={d.baseline} />
-            <Section
-              name="작도 보조"
-              icon={Grid2X2}
-              open={false}
-              summary={
-                aids(s)
-                  .filter((q) => q.checked)
-                  .map((q) => q.short)
-                  .join(' · ') || '꺼짐'
-              }
-            >
-              {aids(s).map(({ label, checked, hint, onChange }) => (
-                <StudioSwitch key={label} {...{ label, checked, hint, onChange }} />
-              ))}
-            </Section>
+    <>
+      <StudioDivider panel={s.panel} />
+      {design && <StudioDivider horizontal panel={s.panel} />}
+      <PropertyPanel key={s.panel} studio="math" className="ms-side" page={design ? page : undefined}>
+        <div className="km-tabs">
+          <div role="group" aria-label="작도 패널">
+            {(['design', 'source', 'examples'] as const).map((k, i) => (
+              <button key={k} aria-pressed={s.panel === k} onClick={() => s.tab(k)}>
+                {i === 1 && <CodeXml />}
+                {['디자인', '원문', '예제'][i]}
+              </button>
+            ))}
           </div>
-          <Elements draft={d} state={s} />
-        </>
-      )}
-    </PropertyPanel>
+          {design ? <PropertyTools /> : <span className="ms-space" />}
+          <button className="ms-mobile" aria-label="작도 패널 닫기" data-ui-hint="" onClick={() => s.show(false)}>
+            <X />
+          </button>
+        </div>
+        {s.panel === 'source' ? (
+          <SourceEditor draft={d} state={s} />
+        ) : s.panel === 'examples' ? (
+          <MathExamples draft={d} load={s.load} />
+        ) : (
+          <>
+            <SelectionTitle draft={d} state={s} />
+            <div className="scroll ms-scroll" ref={scroll}>
+              {s.graph && (
+                <Section name="새 함수와 정의역" keepMounted>
+                  <FunctionForm draft={d} close={s.reset} />
+                </Section>
+              )}
+              {children}
+              <SceneControls draft={d} initial={d.baseline} />
+              <Section
+                name="작도 보조"
+                icon={Grid2X2}
+                open={false}
+                summary={
+                  aids(s)
+                    .filter((q) => q.checked)
+                    .map((q) => q.short)
+                    .join(' · ') || '꺼짐'
+                }
+              >
+                {aids(s).map(({ label, checked, hint, onChange }) => (
+                  <StudioSwitch key={label} {...{ label, checked, hint, onChange }} />
+                ))}
+              </Section>
+            </div>
+            <Elements draft={d} state={s} />
+          </>
+        )}
+      </PropertyPanel>
+    </>
   )
 }

@@ -380,6 +380,98 @@ export default {
     await shot("math-panel-vars");
     await checkPanel(panel);
   },
+  async mathPanelResize({page, wait, shot}) {
+    const {dialog, panel, button, row} = await studio(page);
+    await row("B").click();
+    await row("B").press("ArrowDown");
+    assert(await focus(row("C")));
+    await row("C").press("Shift+F10");
+    await dialog.locator(".ms-context").waitFor();
+    await page.keyboard.press("Escape");
+    await dialog.locator(".ms-context").waitFor({state: "detached"});
+    await row("B").click();
+    const width = async () => (await panel.boundingBox()).width;
+    const splitter = dialog.getByRole("separator", {name: "작도 패널 너비"});
+    const old = await width();
+    await begin(page, splitter, -60);
+    await wait();
+    closeTo(await width(), old + 60);
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    await wait();
+    closeTo(await width(), old);
+    await begin(page, splitter, -60);
+    await page.mouse.up();
+    await wait();
+    closeTo(await width(), old + 60);
+    await button("원문").click();
+    await splitter.press("End");
+    await wait();
+    assert((await width()) > old + 80);
+    await button("디자인").click();
+    await wait();
+    closeTo(await width(), old + 60);
+    await splitter.press("Shift+ArrowLeft");
+    await wait();
+    closeTo(await width(), old + 70);
+    assert.equal(await panel.getByRole("spinbutton", {name: "점 X", exact: true}).inputValue(), "-3.3");
+    await shot("math-panel-wide");
+    await splitter.dblclick();
+    await wait();
+    closeTo(await width(), old);
+    await button("원문").click();
+    await splitter.press("Enter");
+    await checkPanel(panel);
+  },
+  async mathSheetResize({page, wait, shot}) {
+    await page.setViewportSize({width: 390, height: 844});
+    const {dialog, panel, button, row, point, title, field} = await studio(page);
+    await button("작도 속성 패널", dialog).tap();
+    await row("B").tap();
+    const splitter = dialog.getByRole("separator", {name: "작도 패널 높이"});
+    await wait();
+    const size = async () => (await panel.boundingBox()).height;
+    const orig = await size();
+    const box = await splitter.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2, box.y - 40, {steps: 5});
+    await page.mouse.up();
+    await wait();
+    assert((await size()) > orig + 30);
+    await shot("math-panel-sheet");
+    await splitter.press("Enter");
+    await wait();
+    closeTo(await size(), orig);
+    await point("A").tap();
+    assert.equal(await title.textContent(), "A");
+    const start = await point("A").boundingBox();
+    await write(field("점 X"), "2");
+    await wait(340);
+    assert((await point("A").boundingBox()).x > start.x + 18);
+    assert(await panel.isVisible());
+    await button("여러 요소 선택").tap();
+    await row("B").tap();
+    assert.equal(await title.textContent(), "2개 선택");
+    await row("A").tap();
+    assert.equal(await title.textContent(), "B");
+    await row("C").tap();
+    await row("A").tap();
+    await wait();
+    const floating = await dialog.locator(".mc-motion-bar").boundingBox();
+    const paper = await dialog.locator(".mc-surface").boundingBox();
+    assert(floating.y >= paper.y + paper.height && floating.y + floating.height <= (await splitter.boundingBox()).y);
+    await shot("math-panel-multi-touch");
+    assert.equal(await title.textContent(), "3개 선택");
+    await button("여러 요소 선택").tap();
+    await button("도구 찾기", dialog).tap();
+    const tools = dialog.getByRole("combobox", {name: "작도 도구 검색"});
+    await tools.fill("중점");
+    const item = dialog.locator(".ms-tool-menu [data-mtool=midpoint]");
+    await item.tap();
+    await panel.waitFor({state: "hidden"});
+    await checkPanel(dialog);
+  },
   async mathPanelPhone({page, wait, shot}) {
     await page.setViewportSize({width: 390, height: 844});
     const {dialog, panel, button, row, title} = await studio(page);
@@ -402,7 +494,23 @@ export default {
         .locator(".ms-options")
         .evaluate((el) => [el.scrollWidth - el.clientWidth, el.clientHeight]);
       assert(layout[0] <= 1 && layout[1] < 53, [width, height, layout].join(" / "));
+      const drawing = await dialog.locator(".mc-surface").boundingBox();
+      const side = await panel.boundingBox();
+      assert(drawing.width >= 120 && drawing.height >= 80, JSON.stringify({width, drawing}));
+      assert(
+        drawing.x + drawing.width <= side.x || drawing.y + drawing.height <= side.y,
+        JSON.stringify({width, drawing, side}),
+      );
+      if (width <= 900) {
+        const bar = await dialog.locator(".mc-motion-bar").boundingBox();
+        const area = await dialog.locator(".km-area").boundingBox();
+        assert(
+          bar.y >= drawing.y + drawing.height && bar.y + bar.height <= area.y + area.height + 1,
+          JSON.stringify({width, bar, drawing, area}),
+        );
+      }
       if (width === 844) await shot("math-panel-landscape");
+      if (width === 320) await shot("math-panel-small");
     }
     await page.setViewportSize({width: 390, height: 844});
     await button("작도 패널 닫기").click();

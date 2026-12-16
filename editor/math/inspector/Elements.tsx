@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronsUp, Layers3, Search, X, EyeOff, WandSparkles } from 'lucide-react'
+import { Check, ChevronDown, ChevronsUp, ListChecks, Layers3, Search, X, EyeOff, WandSparkles } from 'lucide-react'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useSection } from '../../properties/PropertyNavigation'
 import { propertyMatcher } from '../../properties/property-index'
@@ -30,12 +30,15 @@ function rowsFor(source: MathDraft['source']) {
 export function Elements({ draft: d, state: s }: { draft: MathDraft; state: Studio }) {
   const { section, trigger, expand } = useSection(true, '요소')
   const [large, size] = useState(false)
+  const [batch, selectMany] = useState(false)
   const [query, search] = useState<string>()
   const [index, move] = useState(0)
   const list = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const find = useRef<HTMLButtonElement>(null)
   const rows = useMemo(() => rowsFor(d.source), [d.source])
+  const multi = batch && rows.length > 1
+  const picked = useRef<string | undefined>(undefined)
   const matches = useMemo(() => {
     if (!query?.trim()) return rows
     const rank = propertyMatcher(query)
@@ -60,7 +63,11 @@ export function Elements({ draft: d, state: s }: { draft: MathDraft; state: Stud
     const root = list.current
     if (!root) return
     // Keep the scroll change local to the list, even when the page is in a dialog.
-    const el = filtering ? root.children[current] : root.querySelector('[aria-pressed=true]')
+    const target = picked.current ?? d.selected.at(-1)
+    picked.current = undefined
+    const el = filtering
+      ? root.children[current]
+      : root.children[matches.findIndex((item) => item.q.id === target)]
     if (!(el instanceof HTMLElement)) return
     const top = el.offsetTop,
       bottom = top + el.offsetHeight
@@ -83,15 +90,23 @@ export function Elements({ draft: d, state: s }: { draft: MathDraft; state: Stud
     find.current?.focus({ preventScroll: true })
   }
   function choose(id: string, e: { metaKey: boolean; ctrlKey: boolean; shiftKey: boolean }) {
-    s.selectPanel(toggleIds(d.selected, id, e.metaKey || e.ctrlKey || e.shiftKey))
+    if (filtering) move(matches.findIndex((item) => item.q.id === id))
+    else picked.current = id
+    s.selectPanel(toggleIds(d.selected, id, multi || e.metaKey || e.ctrlKey || e.shiftKey))
+  }
+  function context(id: string, x: number, y: number) {
+    const ids = d.selected.includes(id) ? d.selected : [id]
+    s.selectPanel(ids)
+    s.context({ x, y, ids, hit: { id, x: 0, y: 0 } })
   }
   function keyboard(e: KeyboardEvent) {
     if (e.nativeEvent.isComposing || e.keyCode === 229) return
     const searchInput = e.target === input.current
-    if (e.key === 'Escape' && filtering) {
+    if (e.key === 'Escape' && (filtering || multi)) {
       e.preventDefault()
       e.stopPropagation()
-      close()
+      if (filtering) close()
+      else selectMany(false)
       return
     }
     if (!matches.length) return
@@ -100,12 +115,19 @@ export function Elements({ draft: d, state: s }: { draft: MathDraft; state: Stud
       e.stopPropagation()
       if (!active || e.repeat) return
       choose(active, e)
-      if (!e.metaKey && !e.ctrlKey && !e.shiftKey) close()
+      if (!multi && !e.metaKey && !e.ctrlKey && !e.shiftKey) close()
       return
     }
     const row = (e.target as Element).closest<HTMLElement>('[data-element]')
     if (!row && !searchInput) return
     const start = searchInput ? current : Number(row!.dataset.element)
+    if (row && ((e.shiftKey && e.key === 'F10') || e.key === 'ContextMenu')) {
+      e.preventDefault()
+      e.stopPropagation()
+      const b = row.getBoundingClientRect()
+      context(matches[start].q.id, b.left + 20, b.bottom)
+      return
+    }
     if (!['ArrowDown', 'ArrowUp'].includes(e.key) && (searchInput || !['Home', 'End'].includes(e.key))) return
     e.preventDefault()
     e.stopPropagation()
@@ -124,6 +146,8 @@ export function Elements({ draft: d, state: s }: { draft: MathDraft; state: Stud
       ref={section}
       className="ms-layers"
       data-property-section="요소"
+      data-escape-local={filtering || multi ? '' : undefined}
+      data-multi={multi || undefined}
       data-property-value={rows.length + '개'}
       data-large={(large && expand) || undefined}
       data-expanded={expand}
@@ -134,7 +158,7 @@ export function Elements({ draft: d, state: s }: { draft: MathDraft; state: Stud
           <Layers3 />
           요소
           <small>
-            {filtering ? matches.length + ' / ' : ''}
+            {filtering ? matches.length + ' / ' : multi ? d.selected.length + ' / ' : ''}
             {rows.length}
           </small>
           <ChevronDown />
@@ -149,6 +173,17 @@ export function Elements({ draft: d, state: s }: { draft: MathDraft; state: Stud
             onClick={() => void d.edit({ dsl: d.mark.dsl, ids: d.selected }, { arrange: true })}
           >
             <WandSparkles />
+          </button>
+        )}
+        {expand && rows.length > 1 && (
+          <button
+            className="ms-select-many"
+            aria-label="여러 요소 선택"
+            aria-pressed={multi}
+            data-ui-hint={multi ? '여러 요소 선택 마치기 · Esc' : '여러 요소 선택 · 한 번씩 눌러 추가하거나 해제'}
+            onClick={() => selectMany(!multi)}
+          >
+            <ListChecks />
           </button>
         )}
         {expand && rows.length > 3 && (
@@ -211,7 +246,11 @@ export function Elements({ draft: d, state: s }: { draft: MathDraft; state: Stud
                 data-active={(filtering && active === q.id) || undefined}
                 aria-pressed={d.selected.includes(q.id)}
                 data-ui-hint={d.source.lines[q.index]}
-                aria-description="두 번 클릭해 원문 보기 · Shift 또는 Ctrl로 다중 선택"
+                aria-description={
+                  multi
+                    ? '눌러서 선택에 추가하거나 해제'
+                    : '두 번 클릭해 원문 보기 · Shift 또는 Ctrl/⌘로 다중 선택'
+                }
                 onPointerEnter={(e) => {
                   if (e.pointerType !== 'touch') highlight(q.id)
                 }}
@@ -229,17 +268,16 @@ export function Elements({ draft: d, state: s }: { draft: MathDraft; state: Stud
                   if (!e.ctrlKey || !e.detail) choose(q.id, e)
                 }}
                 onDoubleClick={(e) => {
-                  if (!e.ctrlKey && !e.metaKey && !e.shiftKey) s.source(q.index)
+                  if (!multi && !e.ctrlKey && !e.metaKey && !e.shiftKey) s.source(q.index)
                 }}
                 onContextMenu={(e) => {
                   e.preventDefault()
                   e.stopPropagation()
                   if (e.ctrlKey) return
-                  const ids = d.selected.includes(q.id) ? d.selected : [q.id]
-                  s.selectPanel(ids)
-                  s.context({ x: e.clientX, y: e.clientY, ids, hit: { id: q.id, x: 0, y: 0 } })
+                  context(q.id, e.clientX, e.clientY)
                 }}
               >
+                {multi && <i aria-hidden="true">{d.selected.includes(q.id) && <Check />}</i>}
                 <ElementIcon row={q} linked={bound} />
                 <b>{name}</b>
                 {label && label !== name && <em>{label}</em>}

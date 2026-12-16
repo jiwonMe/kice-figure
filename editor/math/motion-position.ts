@@ -38,6 +38,7 @@ type View = {
   right: number
   bottom: number
   avoid: Sample[]
+  split: boolean
   window: Pick<DOMRect, 'left' | 'right' | 'top' | 'bottom'>
 }
 
@@ -89,6 +90,8 @@ export function useMotionPosition(
           bottom: innerHeight - 12 - origin.top,
         },
         avoid,
+        split:
+          area.matches('.km-area') && clip.width < 500 && parseFloat(getComputedStyle(area).paddingBottom) > 0,
       })
     }
     measure()
@@ -222,6 +225,12 @@ function motionPosition(
       return { left, top, cost: score + border * 15 + index * 3 + Math.abs(dy) * 0.4 }
     })
     .sort((a, b) => a.cost - b.cost)[0]
+  // A split mobile canvas leaves a strip below the drawing. With room there,
+  // keep the tools stationary as the selected points move or change.
+  if (view?.split && view.bottom >= height + h + 4) {
+    best.top = view.bottom - h
+    best.left = (view.left + view.right - span) / 2
+  }
   // Estimate the fully expanded panel, including a ratio entry. Prefer
   // the side with room to see both the original and the proposed geometry.
   const preferred = best.top + h / 2 < y ? 'top' : 'bottom'

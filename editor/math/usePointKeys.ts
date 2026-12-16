@@ -53,7 +53,7 @@ export function usePointKeys({
         e.isComposing ||
         !(target instanceof Element) ||
         target.closest(
-          'input,textarea,select,[role=combobox],[contenteditable=true],[role=slider],[role=menu],.mc-position-panel',
+          'input,textarea,select,[role=combobox],[contenteditable=true],[role=slider],[role=menu],[role=separator],.ms-side,.mc-position-panel',
         )
       )
         return

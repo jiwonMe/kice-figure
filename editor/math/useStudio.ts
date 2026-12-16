@@ -297,7 +297,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     } else if (k === 'f2' && ids.length === 1) {
       e.preventDefault()
       d.rename(ids[0])
-    } else if (k.startsWith('arrow') && ids.length && !target.closest('.ms-side')) {
+    } else if (k.startsWith('arrow') && ids.length && !target.closest('.ms-side, .ms-divider')) {
       e.preventDefault()
       const delta = e.shiftKey ? 0.5 : mod ? 0.01 : 0.1
       const x = k === 'arrowleft' ? -delta : k === 'arrowright' ? delta : 0
@@ -390,7 +390,9 @@ export function usePaperView() {
   const drag = useRef<{ x: number; y: number } | undefined>(undefined)
   useLayoutEffect(() => {
     if (!el) return
-    const observer = new ResizeObserver(() => measure({ w: el.clientWidth, h: el.clientHeight }))
+    const observer = new ResizeObserver(([{ contentRect }]) =>
+      measure({ w: contentRect.width, h: contentRect.height }),
+    )
     observer.observe(el)
     return () => observer.disconnect()
   }, [el])
