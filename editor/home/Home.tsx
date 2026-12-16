@@ -5,6 +5,12 @@ import { Explore } from './Explore'
 import { Downloads } from './Downloads'
 import { Canvas } from './Canvas'
 import { examples } from './examples'
+import megastudy from './art/logos/megastudy.svg'
+import sdij from './art/logos/sdij.svg'
+import mimac from './art/logos/mimac.svg'
+import etoos from './art/logos/etoos.svg'
+import seoul from './art/logos/seoul.webp'
+import gyeonggi from './art/logos/gyeonggi.webp'
 import './home.css'
 
 function Brand() {
@@ -109,6 +115,22 @@ function Introduction() {
   )
 }
 
+function Organizations() {
+  return (
+    <section className="home-organizations" aria-labelledby="organizations-title">
+      <h2 id="organizations-title">Figure Studio를 사용하는 곳들</h2>
+      <div>
+        <img src={megastudy} alt="메가스터디" width={148} height={32} />
+        <img src={sdij} alt="시대인재" width={97} height={25} />
+        <img src={mimac} alt="대성마이맥" width={156} height={19} />
+        <img src={etoos} alt="이투스" width={96} height={24} />
+        <img src={seoul} alt="서울특별시교육청" width={156} height={35} />
+        <img src={gyeonggi} alt="경기도교육청" width={150} height={43} />
+      </div>
+    </section>
+  )
+}
+
 function Home() {
   const guide = useRef<HTMLDialogElement>(null)
   const [helpOpen, setHelpOpen] = useState(false)
@@ -130,6 +152,7 @@ function Home() {
       <main>
         <Introduction />
         <Canvas help={help} running={playing && !helpOpen} playback={<PlaybackButton {...playback} />} />
+        {!window.figureStudio && <Organizations />}
         <Explore />
         {!window.figureStudio && <Downloads />}
       </main>

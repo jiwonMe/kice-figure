@@ -13,6 +13,26 @@ async function ready(page, suffix = "") {
 const center = locator => locator.evaluate(el => el.scrollIntoView({block: "center", behavior: "instant"}));
 
 export default {
+  async homeOrganizations({page, shot}) {
+    const section = page.getByRole("region", {name: "Figure Studio를 사용하는 곳들"});
+    const logos = section.getByRole("img");
+    assert.deepEqual(await logos.evaluateAll(images => images.map(img => img.alt)),
+      ["메가스터디", "시대인재", "대성마이맥", "이투스", "서울특별시교육청", "경기도교육청"]);
+    await logos.evaluateAll(images => Promise.all(images.map(img => img.decode())));
+    for (const [width, columns] of [[1390, 6], [768, 3], [390, 2], [320, 2]]) {
+      await page.setViewportSize({width, height: 844});
+      await center(section);
+      const rows = await logos.evaluateAll(images => images.map(img => {
+        const box = img.getBoundingClientRect();
+        if (!getComputedStyle(img).filter.includes("grayscale(1)") || box.width === 0 ||
+          box.left < 0 || box.right > innerWidth) return null;
+        return Math.round(box.y + box.height / 2);
+      }));
+      assert(!rows.includes(null));
+      assert.equal(new Set(rows).size, 6 / columns);
+      if (width === 1390 || width === 390) await shot(width === 1390 ? "home-organizations" : "home-organizations-phone");
+    }
+  },
   async homeDownloads({page, shot}) {
     const section = page.getByRole("region", {name: "앱 다운로드"});
     const releases = "https://github.com/jiwonMe/figure-studio-releases/releases";
@@ -57,7 +77,7 @@ export default {
       const meta = key => doc.querySelector(`meta[property="${key}"], meta[name="${key}"]`)?.content;
       const image = new URL(meta("og:image"));
       const png = new Image();
-      png.src = image.pathname;
+      png.src = image.pathname + image.search;
       await png.decode();
       return {
         canonical: doc.querySelector('link[rel="canonical"]')?.href,
@@ -65,16 +85,19 @@ export default {
         dimensions: [Number(meta("og:image:width")), Number(meta("og:image:height"))],
         actual: [png.naturalWidth, png.naturalHeight],
         title: doc.title, ogTitle: meta("og:title"), alt: meta("og:image:alt"),
-        twitter: meta("twitter:image"), card: meta("twitter:card"),
+        secure: meta("og:image:secure_url"), twitter: meta("twitter:image"),
+        twitterAlt: meta("twitter:image:alt"), card: meta("twitter:card"),
       };
     });
     assert.equal(info.canonical, "https://kice-figure.vercel.app/");
     assert.equal(info.url, info.canonical);
-    assert.equal(info.image, info.canonical + "og-image.png");
+    assert.equal(info.image, info.canonical + "og-image.png?v=2");
+    assert.equal(info.secure, info.image);
     assert.equal(info.twitter, info.image);
+    assert.equal(info.twitterAlt, info.alt);
     assert.equal(info.card, "summary_large_image");
     assert.equal(info.title, info.ogTitle);
-    assert.match(info.alt, /Figure Studio/);
+    assert.match(info.alt, /Figure Studio.*문항에 꼭 맞는 도판을 그리세요/);
     assert.equal(info.type, "image/png");
     assert.deepEqual(info.dimensions, [1200, 630]);
     assert.deepEqual(info.actual, info.dimensions);
@@ -96,11 +119,12 @@ export default {
     await ready(page);
   },
   async homeDirectory({page, shot}) {
-    const links = page.locator(".subject-strip a");
-    assert.equal(await links.count(), 8);
+    assert.equal(await page.getByRole("heading", {name: "과목별 기출 도판"}).count(), 0);
+    assert.equal(await page.locator('a[href^="/editor?library="]').count(), 0);
     const search = page.getByRole("searchbox", {name: "기출 도판 검색"});
     const field = page.getByRole("textbox", {name: "기출 검색"});
-    await link(page, "세계지리").click();
+    await search.fill("세계지리");
+    await button(page, "기출 검색").click();
     await ready(page);
     await field.waitFor();
     assert.equal(await field.inputValue(), "세계지리");

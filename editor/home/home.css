@@ -598,39 +598,51 @@ h1 {
   *, *::before, *::after { transition-duration: 0s !important; }
 }
 
-/* Subject index */
-.subject-strip {
-  margin: clamp(80px, 7.5vw, 112px) auto clamp(120px, 11.5vw, 172px);
+/* Organizations using Figure Studio */
+.home-organizations {
+  width: min(88%, 1160px);
+  margin: clamp(72px, 7.5vw, 112px) auto 0;
   text-align: center;
-  width: min(92%, 1110px);
 }
-.subject-strip h2 {
-  font-size: 14px;
-  font-weight: 460;
-  letter-spacing: -.015em;
+.home-organizations h2 {
   color: var(--quiet);
+  font-size: 16px;
+  font-weight: 520;
+  letter-spacing: -.025em;
 }
-.subject-strip > div {
-  margin-top: 25px;
+.home-organizations > div {
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: clamp(23px, 3.1vw, 45px);
+  justify-content: space-between;
+  gap: 4%;
+  max-width: 1090px;
+  margin: 35px auto 0;
 }
-.subject-strip a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  color: #747474;
-  font-size: clamp(17px, 1.4vw, 21px);
-  font-weight: 620;
-  letter-spacing: -.045em;
-  white-space: nowrap;
-  min-height: 40px;
-  transition: color .2s;
+.home-organizations img {
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  filter: grayscale(1) contrast(.36) brightness(1.12);
 }
-.subject-strip a:hover { color: var(--ink); }
+@media (max-width: 970px) {
+  .home-organizations > div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    max-width: 620px;
+    gap: 32px 5vw;
+  }
+}
+@media (max-width: 630px) {
+  .home-organizations { margin-top: 60px; }
+  .home-organizations h2 { font-size: 15px; }
+  .home-organizations > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 370px;
+    margin-top: 30px;
+    gap: 27px 7vw;
+  }
+}
 
 /* Drag a live control on an example. */
 .explore {
@@ -639,7 +651,7 @@ h1 {
   align-items: center;
   gap: min(6vw, 80px);
   width: min(84%, 1160px);
-  margin: 0 auto clamp(120px, 13vw, 196px);
+  margin: clamp(112px, 10.5vw, 160px) auto clamp(120px, 13vw, 196px);
   scroll-margin-top: max(50px, 50svh - 290px);
 }
 .explore h2, .library-search h2 { font-size: clamp(48px, 5.05vw, 74px); font-weight: 550; }
@@ -847,16 +859,11 @@ h1 {
 }
 
 @media (max-width: 970px) {
-  .subject-strip > div { display: grid; grid-template-columns: repeat(4, 1fr); width: min(100%, 620px); margin-inline: auto; gap: 16px; }
   .explore { width: 90%; gap: 4.6vw; grid-template-columns: .9fr 1.45fr; }
   .study-figure { padding-inline: 6%; }
 }
 @media (max-width: 760px) {
-  .subject-strip { margin-block: 72px 104px; }
-  .subject-strip > div { max-width: 500px; gap: 12px 0; }
-  .subject-strip a { font-size: 15px; flex-direction: column; gap: 5px; }
-  .subject-strip svg { width: 23px; height: 23px; }
-  .explore { display: block; margin-bottom: 92px; max-width: 530px; scroll-margin-top: 50px; }
+  .explore { display: block; margin-block: 92px; max-width: 530px; scroll-margin-top: 50px; }
   .explore h2, .library-search h2 { text-align: center; font-size: clamp(32px, 8.7vw, 46px); }
   .explore h2 br { display: none; }
   .study-options { display: flex; align-items: center; justify-content: space-around; gap: 4px; margin: 26px 0 20px; }

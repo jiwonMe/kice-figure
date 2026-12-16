@@ -28,6 +28,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
+## Homepage logos
+
+홈페이지의 로고는 [메가스터디](https://corp.megastudy.net/subvision/cibi), [시대인재](https://www.sdij.com/), [대성마이맥](https://cdnimg.mimacstudy.com/FRONT/common/ds_Logo.svg), [이투스](https://img.etoos.com/enp/front/main/2027/web/logo.svg), [서울특별시교육청](https://www.sen.go.kr/www/office/symbol/symbol.jsp), [경기도교육청](https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?mi=10102&nttSn=1027056)의 공식 자료를 웹용으로 최적화하고 CSS로 회색조를 적용한 것입니다.
+
 ## South Korea administrative boundaries
 
 본 데이터는 통계청 통계지리정보서비스(SGIS, https://sgis.kostat.go.kr)에서 공공누리 제1유형으로 개방한 행정동 경계를 가공한 것이며(가공: vuski/admdongkor, https://github.com/vuski/admdongkor), CC BY 4.0으로 배포됩니다.

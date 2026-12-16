@@ -1,37 +1,14 @@
 import { useState } from 'react'
-import {
-  ArrowRight, ArrowUp, ArrowUpRight, Atom, ChartNoAxesCombined, Dna, Earth, FlaskConical,
-  Map, Orbit, RotateCcw, Search, Sigma,
-} from 'lucide-react'
+import { ArrowRight, ArrowUp, ArrowUpRight, RotateCcw, Search } from 'lucide-react'
 import { examples } from './examples'
 import { gesture } from './Gizmo'
 import landscape from './art/river-valley.webp'
-
-const subjects = [
-  ['수학', Sigma], ['물리학', Atom], ['화학', FlaskConical], ['생명과학', Dna],
-  ['지구과학', Orbit], ['한국지리', Map], ['세계지리', Earth], ['경제', ChartNoAxesCombined],
-] as const
 
 const studies = {
   graph: { name: '함수 그래프', control: '곡선의 높이', text: '곡선의 꼭대기를 위아래로 움직이면 두 영역의 넓이가 함께 바뀝니다.' },
   prism: { name: '입체도형', control: '기둥의 회전 각도', text: '점 C를 좌우로 움직여 정육각기둥을 돌려 보세요. 단면과 가려진 모서리도 따라 움직입니다.' },
   titration: { name: '실험 장치', control: '삼각 플라스크의 액면 높이', text: '물방울 모양의 점을 위로 끌면 뷰렛의 액면은 내려가고 플라스크의 액면은 올라갑니다.' },
   globe: { name: '세계지도', control: '출발점의 위치', text: '출발점 A를 좌우로 옮기면 지구 표면을 따라 B까지의 최단 경로가 다시 그려집니다.' },
-}
-
-function Subjects() {
-  return (
-    <section className="subject-strip" aria-labelledby="subjects-title">
-      <h2 id="subjects-title">과목별 기출 도판</h2>
-      <div>
-        {subjects.map(([name, Icon]) => (
-          <a key={name} href={'/editor?library=' + encodeURIComponent(name)}>
-            <Icon size={25} strokeWidth={1.8} />{name}
-          </a>
-        ))}
-      </div>
-    </section>
-  )
 }
 
 function Demonstration() {
@@ -97,7 +74,6 @@ function LibrarySearch() {
 export function Explore() {
   return (
     <>
-      <Subjects />
       <Demonstration />
       <LibrarySearch />
     </>

@@ -7,47 +7,49 @@ import {serveEditor} from "./editor-cases/static-files.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const output = resolve(root, "editor/public");
-const built = resolve(root, "dist/editor");
-const browser = await chromium.launch();
+const built = resolve(root, process.env.EDITOR_BUILD || "dist/editor");
+// Repaint the whole map so previous animation frames don't affect the PNG.
+const browser = await chromium.launch({args: ["--disable-partial-raster"]});
 try {
   const context = await browser.newContext({
     viewport: {width: 1200, height: 630},
     deviceScaleFactor: 1,
-    reducedMotion: "reduce",
+    reducedMotion: "no-preference",
   });
   await serveEditor(context, built);
   const page = await context.newPage();
+  // Hold the first gesture on the Seoul pin, before the route starts moving.
+  await page.clock.install({time: new Date(2026, 0, 1)});
+  await page.clock.pauseAt(new Date(2026, 0, 1, 0, 0, 1));
   await page.goto("http://figure.test/");
-  await page.locator(".introduction").waitFor();
-  await page.evaluate(() => {
-    const title = document.querySelector(".introduction h1");
-    document.querySelector(".introduction p").textContent = title.innerText.replace(/\s+/g, " ");
-    title.replaceWith(document.querySelector(".wordmark"));
-  });
+  await page.locator(".introduction").evaluate(intro => intro.prepend(document.querySelector(".home-header .wordmark")));
   await page.addStyleTag({content: `
-    .home-header, .home-footer, .home-primary, .canvas-heading, .home-help,
-    main > section:not(.introduction, .playground), .sheet-name, .home-dock i, .home-dock i ~ button { display: none; }
-    .introduction { padding: 27px 0 31px; }
-    .wordmark { display: flex; width: max-content; margin: auto; font-size: 78px; font-weight: 685;
-      line-height: 1.11; gap: 13px; letter-spacing: -.06em; }
-    .wordmark svg { width: 86px; height: 86px; }
-    .introduction p { margin: 10px auto 0; width: max-content; font-size: 28px; font-weight: 495;
-      letter-spacing: -.047em; line-height: 1.2; color: #555; }
-    .playground { width: 1100px; height: 425px; }
-    .home-dock { padding: 5px; bottom: 10px; gap: 4px; }
+    .home-header, .home-footer, .introduction p, .home-primary, .canvas-heading, .home-help,
+    main > section:not(.introduction, .playground), .sheet-name { display: none; }
+    .introduction { padding: 22px 0 24px; }
+    .wordmark { display: flex; width: max-content; margin: auto; font-size: 36px; line-height: 1.1; gap: 8px; }
+    .wordmark svg { width: 40px; height: 40px; }
+    .introduction h1 { width: max-content; margin: 14px auto 0; font-size: 60px; }
+    .playground { width: 1100px; height: 370px; }
+    .home-dock { padding: 5px; bottom: 9px; gap: 4px; }
     .home-dock button { width: 33px; height: 30px; }
-    .globe { width: 47%; top: 46%; }
-    .graph { width: 22.5%; left: 10%; top: 49%; }
-    .prism { width: 17.3%; top: 24%; left: 90%; }
-    .titration { width: 17.1%; top: 74%; left: 88%; }
-    .specimen .presenter { opacity: 0; }
-    .specimen.globe .presenter { opacity: 1; --rest-x: 70%; --rest-y: 53%; }
-    .presenter svg { width: 37px; }
-    .presenter b { font-size: 17px; }
+    .specimen { animation: none; }
+    .globe { width: 40.7%; top: 45%; }
+    .atlas-title { font-size: 4.6cqw; }
+    .graph { width: 20.8%; left: 9.6%; }
+    .prism { width: 16.4%; top: 26%; left: 89.5%; }
+    .titration { width: 16%; top: 74%; left: 87.5%; }
+    .globe .presenter svg { width: 34px; }
+    .globe .presenter b { font-size: 16px; margin-left: 4px; }
+    .globe .demo-guides path:not(.rail) { stroke-width: 2px; }
+    .globe .demo-handle circle:first-child { r: 12px; opacity: .8; }
   `});
+  await page.clock.runFor(960);
+  await page.locator(".globe .demo-handle").waitFor();
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator(".specimen .sample-art").count(), 4);
-  const safe = await page.locator(".introduction .wordmark, .introduction p, .globe, .home-dock").evaluateAll(nodes =>
+  assert.equal(await page.locator(".home-organizations:visible").count(), 0);
+  const safe = await page.locator(".introduction .wordmark, .introduction h1, .globe, .home-dock").evaluateAll(nodes =>
     nodes.every(node => {
       const box = node.getBoundingClientRect();
       return box.left >= 285 && box.right <= 915 && box.top >= 0 && box.bottom <= 630;
