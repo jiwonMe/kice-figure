@@ -1,3 +1,4 @@
+import { tutorialFigures, tutorials } from './tutorial/build.ts'
 import { illustrationPreviews } from './illustration/sample-previews.ts'
 import { buildImageIndex } from './build-visual-index.ts'
 import { buildCompanion, creationModule } from '../scripts/chatgpt/bundle.ts'
@@ -17,7 +18,7 @@ const repo = resolve(root, '..')
 
 // The checkout may use NFC or NFD filenames. Keep static URLs independent
 // of local filenames, and only expose files named in the reference index.
-function library(): Plugin {
+function library(web: boolean): Plugin {
   const { rows, fixtures: examples, ids, original } = referenceInventory(repo)
   const files = new Map<string, string>()
   const names = new Set(ids)
@@ -47,7 +48,7 @@ function library(): Plugin {
     files.set(name + '.figure.json', resolve(repo, 'examples/illustrations', name + '.figure.json'))
   }
   const thumbs = illustrationPreviews(repo)
-  const manifest = JSON.stringify(catalog)
+  const manifest = JSON.stringify(web ? [...catalog, ...tutorialFigures(files)] : catalog)
   let signatures: string | undefined
   const visual = () => (signatures ??= buildImageIndex(files, repo))
   return {
@@ -96,7 +97,8 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     tailwindcss(),
-    library(),
+    library(mode !== 'desktop'),
+    mode !== 'desktop' && tutorials(),
     assetPreviews(),
     {
       name: 'local-chatgpt-companion',
@@ -134,5 +136,11 @@ export default defineConfig(({ mode }) => ({
   },
   worker: { format: 'es' },
   server: { fs: { allow: [repo] } },
-  build: { outDir: resolve(repo, 'dist/editor'), emptyOutDir: true },
+  build: {
+    outDir: resolve(repo, 'dist/editor'),
+    emptyOutDir: true,
+    rolldownOptions: mode === 'desktop' ? {} : {
+      input: { index: resolve(root, 'index.html'), tutorial: resolve(root, 'tutorial.html') },
+    },
+  },
 }))

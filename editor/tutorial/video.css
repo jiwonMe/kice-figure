@@ -1,0 +1,201 @@
+.watch-heading { margin-bottom: 22px; }
+.watch-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 22.5vw, 352px);
+  gap: clamp(16px, 1.9vw, 30px);
+}
+.watch-main { min-width: 0; }
+.movie {
+  background: white;
+  box-shadow: 0 2px 7px #15151505, 0 0 0 1px var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  scroll-margin-top: 12px;
+}
+.picture { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #f6f6f6; }
+.picture video { display: block; width: 100%; height: 100%; position: absolute; inset: 0; cursor: pointer; }
+.picture .start {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(48px, 5.4vw, 80px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #202020ed;
+  color: white;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 8px #18181924, 0 0 0 1px #fff2;
+  transform: translate(-50%, -50%);
+  transition: background .15s, scale .15s;
+}
+.picture .start:hover { background: var(--accent); }
+.learn .picture .start svg { width: 39%; height: 39%; margin-left: 2px; }
+.movie-error { position: absolute; inset: 0; background: #edededee; display: flex; justify-content: center; align-content: center; flex-wrap: wrap; gap: 14px; }
+.movie-error span { text-align: center; width: 100%; }
+.movie-controls { padding: 0 16px 12px; position: relative; }
+.movie-row { display: flex; align-items: center; gap: clamp(7px, .75vw, 14px); user-select: none; }
+.movie-row time { font-size: 14px; font-weight: 560; white-space: nowrap; }
+.movie-row time span { color: var(--quiet); font-weight: 480; }
+.movie-row .round.play { background: var(--ink); color: white; }
+.movie-row .round.play:hover { background: #424242; }
+.movie-row .round.speaker { margin-right: -8px; }
+.learn .movie-row .rates { margin-left: auto; padding: 3px; border-radius: 11px; }
+.learn .movie-row .rates > * { padding-inline: 11px; font-size: 13px; min-height: 29px; border-radius: 8px; }
+.movie-row .pace {
+  color: #494949;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 545;
+  white-space: nowrap;
+  font-size: 13px;
+  min-height: 36px;
+  border-radius: 9px;
+}
+.movie-row .pace i {
+  display: block;
+  width: 30px;
+  height: 18px;
+  background: #d3d3d5;
+  border-radius: 20px;
+  padding: 3px;
+  transition: background .16s;
+}
+.movie-row .pace i::before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 100%;
+  background: white;
+  box-shadow: 0 1px 2px #0002;
+  transition: transform .16s;
+}
+.movie-row .pace[aria-pressed=true] { color: var(--accent); }
+.movie-row .pace[aria-pressed=true] i { background: var(--accent); }
+.movie-row .pace[aria-pressed=true] i::before { transform: translateX(12px); }
+.movie .buffer:not(:empty) {
+  position: absolute;
+  right: 8px;
+  bottom: calc(100% - 5px);
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  background: #27252fef;
+  color: white;
+  pointer-events: none;
+}
+.movie:has(.pace[data-waiting=true]) .buffer:not(:empty) { clip-path: inset(50%); }
+.movie:has(.pace[data-waiting=true]) .play { background: var(--accent); box-shadow: 0 0 0 4px #6453d51f; }
+.track {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  touch-action: none;
+  border-radius: 5px;
+}
+.track.volume { flex: 0 1 68px; min-width: 38px; }
+.track .rail { position: relative; width: 100%; height: 4px; background: #e6e6e6; border-radius: 99px; }
+.track.scrub .rail { height: 5px; }
+.track .rail > * { position: absolute; }
+.track .rail i { height: 100%; border-radius: inherit; background: var(--ink); }
+.track.scrub .rail i, .track.scrub .rail b { background: var(--accent); }
+.track .rail b { width: 11px; height: 11px; translate: -50% -50%; top: 50%; border-radius: 50%; background: var(--ink); }
+.track .rail em { height: 100%; width: 2px; background: white; }
+.hover-time { position: absolute; transform: translateX(-50%); top: -22px; padding: 3px 8px; border-radius: 6px; background: var(--ink); color: white; font-size: 12px; }
+.movie:is(:fullscreen, .maxed) {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+}
+.movie:is(:fullscreen, .maxed) .picture { flex: 1 1 0; min-height: 0; background: #161616; }
+.movie:is(:fullscreen, .maxed) .movie-controls { margin: 0 auto; width: min(100%, 1500px); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+.watch-note { padding: 24px 3px 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 20px; }
+.watch-note h2 { margin-top: 4px; font-size: 24px; }
+.watch-note p { grid-column: 1/-1; font-size: 16px; min-height: 3.3em; }
+.explain-links { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 6px; }
+.explain-links .primary { margin-left: 4px; }
+.watch-hints { display: flex; align-items: start; gap: 8px 14px; flex-wrap: wrap; margin: 13px 3px 0; font-size: 13px; }
+.learn .watch-tip { color: var(--quiet); }
+.watch-hints a { color: var(--accent); line-height: 1.65; }
+.watch-hints a:hover { text-decoration: underline; }
+.playlist {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  overflow: hidden;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px var(--line);
+  padding: 0 0 10px;
+}
+.playlist .pair { margin: 0 20px; padding-block: 20px 16px; border-bottom: 1px solid var(--line); }
+.playlist h2 { font-size: 18px; }
+.playlist .pair span { color: var(--quiet); font-size: 13px; }
+.playlist-scroll { flex: 1; height: 0; position: relative; overflow: auto; padding: 8px; scrollbar-width: thin; }
+.playlist-scroll a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 11px 13px;
+  min-height: 48px;
+  border-radius: 14px;
+}
+.playlist-scroll a:hover { background: #f8f8f8; }
+.playlist-scroll a[aria-current] { background: #f0edfe; color: #5341be; }
+.playlist-scroll a[aria-current] :is(small, time) { color: #6553cc; }
+.playlist-scroll time { color: var(--quiet); font-size: 13px; font-weight: 520; }
+.playlist-scroll small { display: block; font-size: 12px; margin-bottom: 1px; }
+.playlist-scroll b { display: block; font-size: 15px; font-weight: 560; }
+.learn .playlist-scroll svg { margin-left: auto; width: 13px; height: 13px; }
+
+@media (min-width: 901px) and (max-height: 810px) {
+  .learn:has(.watch-desk) .learn-header { margin-bottom: 7px; height: 60px; }
+  .watch-heading { margin-bottom: 16px; }
+  .watch-heading h1 { font-size: 27px; }
+  .movie:not(.maxed, :fullscreen) .picture { max-height: max(360px, 100svh - 224px); }
+}
+@media (min-width: 901px) and (max-width: 1110px) {
+  .movie-row { gap: 6px; }
+  .learn .movie-row .rates > * { padding-inline: 7px; }
+  .movie-row .volume { display: none; }
+  .movie-row .round.speaker { margin-right: 0; }
+}
+@media (max-width: 900px) {
+  .watch-desk { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .playlist-scroll { flex: none; height: auto; }
+  .watch-note p { min-height: 0; }
+}
+@media (max-width: 670px) {
+  .movie-controls { padding: 0 12px 10px; }
+  .movie-row { display: grid; grid-template-columns: 36px 1fr auto 36px 36px; gap: 6px; }
+  .movie-row .volume { display: none; }
+  .movie-row .round.speaker { margin-right: 0; }
+  .movie-row .rates { grid-area: 2 / 1 / 3 / 4; justify-self: start; }
+  .movie-row .pace { grid-area: 2 / 3 / 3 / 6; justify-self: end; }
+  .learn .movie-row .rates { margin-left: 0; }
+  .learn .movie-row .rates > * { padding-inline: 10px; }
+  .watch-heading { margin-bottom: 18px; }
+  .movie { border-radius: 15px; }
+  .watch-note { display: flex; flex-direction: column; align-items: stretch; padding: 21px 0 0; }
+  .watch-note p { font-size: 15px; }
+  .watch-note .primary { margin-left: auto; }
+  .explain-links { margin-top: 5px; }
+  .playlist { border-radius: 17px; }
+  .watch-tip { display: none; }
+}
+@media (max-width: 370px) {
+  .learn .movie-row .rates > * { padding-inline: 7px; }
+  .movie-row .pace, .movie-row time { font-size: 12px; }
+  .movie-row { gap: 3px; }
+}

@@ -4,6 +4,10 @@
   "outputDirectory": "dist/editor",
   "rewrites": [
     { "source": "/editor", "destination": "/index.html" },
-    { "source": "/editor/", "destination": "/index.html" }
+    { "source": "/editor/", "destination": "/index.html" },
+    { "source": "/tutorial", "destination": "/tutorial.html" },
+    { "source": "/tutorial/", "destination": "/tutorial.html" },
+    { "source": "/tutorial/practice", "destination": "/tutorial.html" },
+    { "source": "/tutorial/practice/", "destination": "/tutorial.html" }
   ]
 }

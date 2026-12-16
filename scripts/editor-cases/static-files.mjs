@@ -2,6 +2,10 @@ import path from "node:path";
 import fs from "node:fs";
 import {chromium, webkit} from "playwright";
 
+const {rewrites} = JSON.parse(fs.readFileSync(new URL("../../vercel.json", import.meta.url), "utf8"));
+const routes = new Map(rewrites.map(({source, destination}) => [source, destination]));
+routes.set("/", "/index.html");
+
 export function launchEditorBrowser() {
   const engine = process.env.EDITOR_BROWSER || "chromium";
   if (engine === "chromium") return chromium.launch();
@@ -27,7 +31,7 @@ export async function serveEditor(context, directory, name) {
     } else if (u.hostname !== "figure.test") return route.abort();
     const file = path.resolve(
       directory,
-      ["/", "/editor", "/editor/"].includes(u.pathname) ? "index.html" : decodeURIComponent(u.pathname.slice(1)),
+      decodeURIComponent((routes.get(u.pathname) ?? u.pathname).slice(1)),
     );
     if (!file.startsWith(directory + path.sep) || !fs.existsSync(file)) return route.abort();
     await route.fulfill({path: file});

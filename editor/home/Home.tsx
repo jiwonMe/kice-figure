@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, Menu, Pause, Play, Plus, X } from 'lucide-react'
+import { Brand } from './Brand'
 import { Explore } from './Explore'
 import { Downloads } from './Downloads'
 import { Canvas } from './Canvas'
@@ -12,17 +13,6 @@ import etoos from './art/logos/etoos.svg'
 import seoul from './art/logos/seoul.webp'
 import gyeonggi from './art/logos/gyeonggi.webp'
 import './home.css'
-
-function Brand() {
-  return (
-    <a className="wordmark" href="/" aria-label="Figure Studio 홈">
-      <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true">
-        <path fill="currentColor" d="M3 6a3 3 0 0 1 3-3h19l-4.2 6H9v12l-6 5zM11 11h9l-4 6h-5z" />
-      </svg>
-      Figure Studio
-    </a>
-  )
-}
 
 type Playback = { playing: boolean; togglePlayback: () => void }
 
@@ -94,6 +84,7 @@ function Navigation({ guide, playback }: { guide: () => void; playback: Playback
               ))}
             </div>
           </div>
+          {!window.figureStudio && <a href="#tutorials" onClick={close}>튜토리얼</a>}
           <a href="#library" onClick={close}>기출 라이브러리</a>
           <button onClick={() => { close(); guide() }}>사용 가이드</button>
           {!window.figureStudio && <a href="#download" onClick={close}>앱 다운로드</a>}
@@ -172,6 +163,7 @@ function Home() {
           <p><a href="/editor?new">새 도판 만들기</a>로 시작해 <kbd>I</kbd>를 누르면 그래프, 지도, 실험 장치 등을 넣을 수 있습니다. <a href="/editor?library">기출 라이브러리</a>에서는 과목과 문항 번호로 찾을 수 있습니다.</p>
           <h3>편집하고 내보내세요</h3>
           <p>도판을 선택해 손잡이를 끌거나 속성에서 값을 바꾸세요. 내보내기에서 인쇄용 SVG를 받을 수 있습니다. 이 브라우저에 저장한 작업은 편집기 메뉴의 최근 문서에서 다시 열 수 있습니다.</p>
+          {!window.figureStudio && <p className="guide-tutorial"><a href="/tutorial">통합과학 튜토리얼 영상</a>과 <a href="/tutorial/practice">실습 자료</a>로 한 단계씩 따라 그려 보세요.</p>}
           <a href="/editor" className="home-primary">편집기 열기 <ArrowRight size={18} /></a>
         </div>
       </dialog>

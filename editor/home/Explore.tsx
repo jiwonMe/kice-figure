@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArrowRight, ArrowUp, ArrowUpRight, RotateCcw, Search } from 'lucide-react'
+import { Tutorials } from './Tutorials'
 import { examples } from './examples'
 import { gesture } from './Gizmo'
 import landscape from './art/river-valley.webp'
@@ -75,6 +76,7 @@ export function Explore() {
   return (
     <>
       <Demonstration />
+      {!window.figureStudio && <Tutorials />}
       <LibrarySearch />
     </>
   )
