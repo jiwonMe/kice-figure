@@ -1,4 +1,5 @@
 import { useState, useRef, useLayoutEffect, useEffect, type KeyboardEvent } from 'react'
+import { fillInside } from '../../src/math/fill-controls'
 import { construct, ready, type Hit, type Tool } from '../../src/math/construction'
 import { removeRows, translate } from '../../src/math/edit'
 import { liveIds } from '../../src/math/manipulate'
@@ -14,6 +15,7 @@ import type { MathDraft } from './useMathDraft'
 import type { Session } from './MathProvider'
 
 export function useStudio(d: MathDraft, session: Session, close: () => void) {
+  const [boundaries, bound] = useState<string[]>()
   const [tool, choose] = useState<Tool>('select')
   const [palette, browse] = useState<Tool | 'all' | 'selection'>()
   const [hits, step] = useState<Hit[]>([])
@@ -50,6 +52,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     context(undefined)
   }
   const reset = () => {
+    bound(undefined)
     choose('select')
     browse(undefined)
     step([])
@@ -129,6 +132,11 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
       show(true)
     })
   }
+  function fillSelection() {
+    activate('fill')
+    bound(ids)
+    select(ids)
+  }
   function openGraph() {
     discard(() => {
       reset()
@@ -178,14 +186,23 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
   function finish(t: Tool, points: Hit[]) {
     context(undefined)
     void d
-      .edit(() => construct(d.mark.dsl, t, points, { label: labels }), {
-        arrange: true,
-        intersection: t === 'intersect' ? points.at(-1) : undefined,
-      })
+      .edit(
+        () =>
+          t === 'fill' && boundaries
+            ? fillInside(d.mark.dsl, boundaries, points[0])
+            : construct(d.mark.dsl, t, points, { label: labels }),
+        {
+          arrange: true,
+          intersection: t === 'intersect' ? points.at(-1) : undefined,
+        },
+      )
       .then((r) => {
         if (!r) return
         step([])
-        if (!repeat || t === 'text' || t === 'formula') choose('select')
+        if (!repeat || t === 'text' || t === 'formula') {
+          choose('select')
+          bound(undefined)
+        } else if (boundaries) select(boundaries)
       })
   }
   function pick(hit: Hit) {
@@ -367,6 +384,8 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     candidates,
     constructSelected,
     tool,
+    boundaries,
+    fillSelection,
     activate,
     select,
     selectPanel,

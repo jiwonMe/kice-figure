@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { MathDiagramMark as Sheet } from '../../src/math/types'
+import { tracingStyles } from '../../src/math/tracing'
 import { clearOrigin } from '../../src/math/origin'
 import { readSource } from '../../src/math/source'
 import type { Edit } from '../../src/math/edit'
@@ -16,7 +17,7 @@ type Pending = {
   merge?: string
 }
 export const message = (e: unknown) => (e instanceof Error ? e.message : String(e))
-export function useMathDraft(initial: Sheet, focus?: string) {
+export function useMathDraft(initial: Sheet, focus?: string, trace = false) {
   const [snapshot, set] = useState<Step>({ dsl: initial.dsl, ids: focus ? [focus] : [], baseline: initial.dsl })
   const [result, draw] = useState<Output | undefined>(() => peekMath(initial))
   const [error, warn] = useState<DiagramError>()
@@ -49,7 +50,9 @@ export function useMathDraft(initial: Sheet, focus?: string) {
       const proposed = typeof next === 'function' ? next() : next
       const at = options.intersection
       const meeting = at && { intersection: proposed.ids[0], at: { x: at.x, y: at.y }, tolerance: at.tolerance }
-      let ready = await loadMath({ ...initial, dsl: proposed.dsl }, options.refresh, options.arrange, meeting)
+      const dsl = trace && (options.arrange || options.origin)
+        ? tracingStyles(source, proposed.dsl) : proposed.dsl
+      let ready = await loadMath({ ...initial, dsl }, options.refresh, options.arrange, meeting)
       if (id !== seq.current) return
       if (options.arrange || options.origin) {
         const clean = clearOrigin(ready)

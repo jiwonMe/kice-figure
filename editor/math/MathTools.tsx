@@ -35,7 +35,7 @@ const groups: Array<[Tool, Tool[]]> = [
   ],
   ['segment', ['line', 'ray', 'vector', 'dashed', 'parallel', 'perpendicular', 'bisector', 'tangent']],
   ['triangle', ['polygon', 'circumcircle', 'incircle']],
-  ['circle', ['arc', 'ellipse', 'hyperbola', 'parabola']],
+  ['circle', ['arc', 'ellipse', 'cylinder', 'hyperbola', 'parabola']],
   ['angle', ['right', 'projectX', 'projectY']],
   ['fill', ['hatch']],
 ]
@@ -81,6 +81,7 @@ const paths: Partial<Record<Tool, string>> = {
   polygon: 'M3 8L14 3 21 9 17 20H6Z',
   circle: 'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0M12 12l7-5M12 12h.1',
   arc: 'M4 20A16 16 0 0 1 20 4M20 4V20H4',
+  cylinder: 'M3 6a9 4 0 1 0 18 0a9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6M3 18l2-2m3-1.5 2-.3m4 0 2 .3m3 1.5 2 2',
   ellipse: 'M22 12a10 6.5 0 1 0-20 0 10 6.5 0 1 0 20 0M6 12h.1M18 12h.1',
   parabola: 'M3 4Q12 37 21 4',
   hyperbola: 'M4 3Q15 12 4 21M20 3Q9 12 20 21',

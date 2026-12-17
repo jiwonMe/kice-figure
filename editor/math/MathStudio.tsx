@@ -1,4 +1,6 @@
 import { AidBar } from './inspector/StudioSwitch'
+import { AxisRegistration } from './AxisRegistration'
+import { Eye, EyeOff, Axis3D } from 'lucide-react'
 import { MathDials } from './MathDials'
 import { useRef, useState } from 'react'
 import {
@@ -55,7 +57,7 @@ type Props = {
   assistant: (ids?: string[]) => void
 }
 export default function MathStudio({ session, page, apply, close, assistant }: Props) {
-  const d = useMathDraft(session.initial, session.target),
+  const d = useMathDraft(session.initial, session.target, !!session.reference),
     s = useStudio(d, session, close),
     v = usePaperView()
   const { control, preview } = useNumberEdits(d)
@@ -67,6 +69,9 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
   const pointView = usePointView()
   const [saving, wait] = useState(false)
   const [roomy, expand] = useState(false)
+  const [tracing, trace] = useState(true)
+  const [ruler, measure] = useState<number>()
+  const registering = ruler === s.epoch && !s.rows.length && !s.changed
   const [download, list] = useState(false)
   const [details, detail] = useState(false)
   const file = useRef<HTMLInputElement>(null)
@@ -119,7 +124,9 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
     s.context(undefined)
     list(false)
   }
-  const hint = hand ? '드래그로 작도판 이동 · 두 번 클릭해 화면에 맞추기' : instruction(s.tool, s.hits.length)
+  const hint = hand ? '드래그로 작도판 이동 · 두 번 클릭해 화면에 맞추기'
+    : s.boundaries ? '선택한 선으로 둘러싸인 영역 안쪽을 클릭하세요 · Esc 취소'
+    : instruction(s.tool, s.hits.length)
   const menu = s.menu
   const target = source.byId.get(ids[0])
   return (
@@ -162,7 +169,8 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             el.blur()
             return
           }
-          if (download) list(false)
+          if (registering) measure(undefined)
+          else if (download) list(false)
           else if (!saving) s.escape()
         }}
       >
@@ -255,6 +263,27 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             <div className="ms-options">
               <b>{hand ? '이동' : s.graph ? '함수' : tools[s.tool]}</b>
               <i />
+              {session.reference && (
+                <>
+                  <button aria-label="작도 원본" title="참고용 원본 보이기 · 저장 및 인쇄에서 제외" aria-pressed={tracing} onClick={() => trace(!tracing)}>
+                    {tracing ? <Eye /> : <EyeOff />}<span>원본</span>
+                  </button>
+                  {!s.rows.length && (
+                    <button aria-label="축 맞추기" title="원점과 한 단위 길이로 좌표축 맞추기" aria-pressed={registering}
+                      disabled={busy || s.changed}
+                      onClick={() => {
+                        if (registering) measure(undefined)
+                        else {
+                          s.activate('select')
+                          trace(true)
+                          measure(s.epoch + 1)
+                        }
+                      }}>
+                      <Axis3D /><span>축 맞추기</span>
+                    </button>
+                  )}
+                </>
+              )}
               <PointSnapSwitch />
               <AidBar state={s} />
               <span className="ms-space" />
@@ -336,6 +365,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                     context={s.context}
                     commit={d.edit}
                     warn={d.report}
+                    underlay={tracing ? session.reference : undefined}
                     grid={s.grid ? spacing : 0}
                     step={s.gridSnap ? spacing : 0}
                     escape={s.epoch}
@@ -344,7 +374,8 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                     renaming={d.renaming}
                     disabled={s.changed || busy || hand}
                   />
-                  {!painted && s.tool === 'select' && !s.graph && (
+                  {registering && <AxisRegistration draft={d} done={() => measure(undefined)} />}
+                  {!painted && !registering && !(session.reference && tracing) && s.tool === 'select' && !s.graph && (
                     <div className="km-empty">
                       <DraftingCompass />
                       <strong>무엇을 그릴까요?</strong>
@@ -459,6 +490,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               <SelectionPanel
                 formula={s.formula}
                 key={ids[0]}
+                fill={s.boundaries ? undefined : s.fillSelection}
                 draft={d}
                 choose={s.selectPanel}
                 construct={s.candidates.length ? () => s.browse('selection') : undefined}

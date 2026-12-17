@@ -1,3 +1,5 @@
+import { tracingSheet } from '../../src/math/tracing'
+import type { Reference } from '../assets/Reference'
 import { PointViewProvider } from './PointView'
 import { createContext, lazy, Suspense, useContext, useState, useLayoutEffect, type ReactNode } from 'react'
 import type { MathDiagramMark as Sheet, Vec } from '../../src/math/types'
@@ -8,6 +10,7 @@ import { mathMark, mathPresets } from '../../src/math/presets'
 const Studio = lazy(() => import('./MathStudio'))
 export type Session = {
   initial: Sheet
+  reference?: string
   path?: Path
   target?: string
   panel?: 'source' | 'examples' | 'design'
@@ -47,7 +50,9 @@ export function useMathActions() {
   return value
 }
 type Page = { width: number; height: number }
-export function useMathDialog(page: Page, layer: string) {
+export function useMathDialog(page: Page, layer: string, image?: Reference, empty = false) {
+  const reference = image && !image.hidden && page.width === image.width && page.height === image.height
+    ? image.src : undefined
   const [selected, select] = useState<string[]>([])
   const choices = useDriveChoices(layer)
   useLayoutEffect(() => {
@@ -59,11 +64,19 @@ export function useMathDialog(page: Page, layer: string) {
     selected,
     select,
     start: (where, content = mathPresets.mathBlank.dsl) => {
+      if (reference && empty && content === mathPresets.mathBlank.dsl && !where) {
+        const initial: Sheet = { type: 'mathDiagram', x: 0, y: 0, width: page.width, dsl: tracingSheet(content, page) }
+        open({ initial, reference })
+        return
+      }
       const at = where ?? { x: page.width / 2, y: page.height / 2 }
       const unit = Math.min(page.width / 660, page.height / 353)
       open({ at, initial: mathMark(content, at.x, at.y, unit) })
     },
-    edit: (initial, path, target, panel) => open({ initial, path, target, panel }),
+    edit: (initial, path, target, panel) => open({
+      initial, path, target, panel,
+      reference: initial.x === 0 && initial.y === 0 && initial.width === page.width ? reference : undefined,
+    }),
   }
 
   return { session, open, actions, layer }

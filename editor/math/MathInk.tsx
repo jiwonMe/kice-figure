@@ -1,3 +1,5 @@
+import { domainGrip } from '../../src/math/function-grips'
+import { rimLayout } from '../../src/math/spatial/rims'
 import { fillOffsets } from '../../src/math/fill-handles'
 import { pointStack } from '../../src/math/motion/stack'
 import { automaticPoints, type ControlDisplay } from '../../src/math/motion/visibility'
@@ -86,6 +88,21 @@ export function Sketch({
   const points = hits.map(c.canvas),
     origin = points[0]
   const path = cursor ? [...points, cursor] : points
+  if (tool === 'cylinder' && path.length > 1) {
+    const { x, y, width: rx, depth: ry, height } = rimLayout(path[0], path[1], path[2], true)
+    const top = y - height
+    return (
+      <g pointerEvents="none" stroke={blue} strokeWidth={1.45 / z} fill="none">
+        <ellipse cx={x} cy={top} rx={rx} ry={ry} fill="#0d99ff0e" />
+        <path d={`M${x - rx} ${top}V${y}A${rx} ${ry} 0 0 0 ${x + rx} ${y}V${top}`} />
+        <path d={`M${x - rx} ${y}A${rx} ${ry} 0 0 1 ${x + rx} ${y}`} strokeDasharray={4 / z} />
+        {path.slice(0, 2).map((p, i) => (
+          <circle key={i} cx={p.x} cy={p.y} r={4 / z} fill={i === hits.length ? 'white' : blue} />
+        ))}
+        {hits.length === 2 && <circle cx={x} cy={y + ry} r={5 / z} fill="white" />}
+      </g>
+    )
+  }
   const circle = ['circle', 'arc'].includes(tool)
   return (
     <g pointerEvents="none" stroke={blue} strokeWidth={1.3 / z} fill="none">
@@ -164,14 +181,10 @@ function specialHandles(
     if (q.kind === 'Function' && (direct || active.has(id)) && Number.isFinite(+f.xMin + +f.xMax)) {
       const d = ins.paths[id]
       if (!d) continue
-      const ends = d.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi)?.map(Number)
-      if (ends?.length && ends.length >= 4) {
-        for (const side of ['xMin', 'xMax'] as const) {
-          const start = side === 'xMin'
-          const pt = { x: ends[start ? 0 : ends.length - 2], y: ends[start ? 1 : ends.length - 1] }
-          if (Math.abs(c.canvas({ x: +f[side], y: 0 }).x - pt.x) < 0.45)
-            push(side, pt, start ? '정의역 시작' : '정의역 끝')
-        }
+      for (const side of ['xMin', 'xMax'] as const) {
+        const start = side === 'xMin'
+        const pt = domainGrip(d, start, c.canvas({ x: +f[side], y: 0 }).x, scene)
+        if (pt) push(side, pt, start ? '정의역 시작' : '정의역 끝')
       }
     }
   }

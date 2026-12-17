@@ -11,6 +11,7 @@ import {
   type Fields,
   type Source,
 } from "./source.js";
+import {drawCylinder, cylinderRim} from "./spatial/rims.js";
 import {axisPath} from "./axes.js";
 import type {Edit} from "./edit.js";
 import {length} from "./coordinates.js";
@@ -45,6 +46,7 @@ export const tools = {
   circumcircle: "외접원",
   incircle: "내접원",
   ellipse: "타원",
+  cylinder: "원기둥",
   hyperbola: "쌍곡선",
   parabola: "포물선",
   angle: "각",
@@ -88,6 +90,7 @@ export function ready(tool: Tool, hits: Hit[], source?: Source) {
     case "circumcircle":
     case "incircle":
     case "ellipse":
+    case "cylinder":
     case "hyperbola":
       return hits.length === 3;
     case "foot":
@@ -115,6 +118,12 @@ export function instruction(tool: Tool, n: number) {
   if (["text", "formula"].includes(tool)) return "작도판에서 입력할 위치를 클릭하세요";
   if (["fill", "hatch"].includes(tool)) return "색칠할 닫힌 영역의 안쪽을 클릭하세요";
   if (["circle", "arc"].includes(tool)) return n ? "원이 지날 점 선택" : "중심을 클릭하세요";
+  if (tool === "cylinder")
+    return [
+      "윗면과 왼쪽 모선이 만나는 점 선택",
+      "아래 밑면과 오른쪽 모선이 만나는 점 선택",
+      "아래 밑면의 맨 아래를 클릭해 타원의 깊이 정하기",
+    ][n];
   if (["ellipse", "hyperbola"].includes(tool)) return ["한 초점 선택", "다른 초점 선택", "곡선이 지날 점 선택"][n];
   if (["angle", "right", "bisector"].includes(tool))
     return ["각의 한 변 위의 점 선택", "각의 꼭짓점 선택", "나머지 변 위의 점 선택"][n];
@@ -166,6 +175,7 @@ export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options
   if (tool === "point" && hits[0]?.id && pathKinds.has(source.byId.get(hits[0].id)?.kind ?? "")) tool = "pointOn";
   if (tool === "select" || (tool === "polygon" ? hits.length < 3 : !ready(tool, hits, source)))
     throw Error("필요한 점이나 경로를 먼저 선택하세요.");
+  if (tool === "cylinder") return drawCylinder(dsl, hits);
   const objects: string[] = [],
     notes: string[] = [];
   const ids = new Set(source.byId.keys());
@@ -277,7 +287,9 @@ export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options
     case "point":
       return done(a);
     case "pointOn":
-      return done(point("PointOnPath", [a], {t: tidy(options.t ?? seed.t ?? 0.5)}, "P", "top-right"));
+      return done(
+        point("PointOnPath", [a], {t: tidy(options.t ?? seed.t ?? 0.5)}, cylinderRim(source, a) ? undefined : "P", "top-right"),
+      );
     case "line":
     case "ray":
     case "vector":

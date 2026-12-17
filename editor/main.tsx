@@ -80,7 +80,6 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const [style, setStyle] = useState(defaults)
   const illustrations = useIllustrationDialog(state)
   const lab = useLabDialog(state.drawing, seed.labs, desk.autosave.changed)
-  const math = useMathDialog(state.drawing, state.id)
   const [arranging, arrange] = useState<GridSource>()
   const [searching, showSearch] = useState(false)
   const [inserting, showInsert] = useState(false)
@@ -91,6 +90,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const [zoomHost, attachZoom] = useState<HTMLDivElement | null>(null)
   const imageInput = useRef<HTMLInputElement>(null)
   const [reference, refer] = useState<Reference | undefined>(seed.reference)
+  const math = useMathDialog(state.drawing, state.id, reference, !state.doc.marks?.length)
   const drafts = useLocalDrafts(state, file, reference)
   useLayoutEffect(() => {
     drafts.start(seed.frame, seed.title, seed.reference, seed.resume)

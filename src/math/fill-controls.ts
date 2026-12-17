@@ -1,7 +1,38 @@
 import {numericExpression} from "../workspace/numeric-expression.js";
 import {translate} from "./edit.js";
-import {formatRow, quote, readSource, tidy, unquote, type Declaration} from "./source.js";
+import {
+  formatRow,
+  pathKinds,
+  quote,
+  readSource,
+  setFields,
+  tidy,
+  unquote,
+  type Declaration,
+  type Source,
+} from "./source.js";
+import {construct} from "./construction.js";
 import type {Vec} from "./types.js";
+
+export function canBoundFill(s: Source, ids: string[]) {
+  return (
+    ids.length > 0 &&
+    ids.every((id) => {
+      const q = s.byId.get(id);
+      const note = s.notes.get(id)?.fields;
+      return q && pathKinds.has(q.kind) && note?.visible !== "false" && note?.isGuide !== "true";
+    })
+  );
+}
+
+/** Use just the paths picked by the author. Other ink (including coordinate
+ * axes and graphs inside a shape) must not subdivide this fill. */
+export function fillInside(dsl: string, paths: string[], seed: Vec) {
+  if (!canBoundFill(readSource(dsl), paths)) throw Error("경계로 사용할 선을 다시 선택하세요.");
+  const edit = construct(dsl, "fill", [seed]);
+  const boundaries = quote([...new Set(paths)].join(" "));
+  return {...edit, dsl: setFields(edit.dsl, edit.ids[0], {boundaries})};
+}
 
 export function fillTone(row: Declaration) {
   const hatch = unquote(row.fields.pattern) === "hatch";

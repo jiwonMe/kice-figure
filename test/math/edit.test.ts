@@ -47,6 +47,7 @@ const cfg: Partial<Record<Tool, Hit[]>> = {
   bisector: [a, b, c],
   circle: [{x: -0.1, y: 0}, a],
   arc: [{x: -0.1, y: 0}, a],
+  cylinder: [a, c, {x: 1, y: -2.5}],
   ellipse: [
     {x: -2, y: 0},
     {x: 2, y: 0},

@@ -9,6 +9,8 @@ import {
   ChevronRight,
 } from 'lucide-react'
 import { Section } from '../properties/PropertyControls'
+import { rimActions } from '../../src/math/spatial/rims'
+import { canBoundFill } from '../../src/math/fill-controls'
 import { PointSlot } from './PointInspector'
 import { BranchField } from './branches/BranchField'
 import { pointKinds, unquote } from '../../src/math/source'
@@ -52,13 +54,20 @@ function Links({ ids, choose }: { ids: string[]; choose: Actions['choose'] }) {
   )
 }
 
-export function SelectionPanel({ formula, draft: d, source, choose, construct }: Actions) {
+export function SelectionPanel({
+  formula,
+  draft: d,
+  source,
+  choose,
+  construct,
+  fill,
+}: Actions & { fill?: () => void }) {
   const { selected: ids, source: s } = d
   const { numbers, switches } = useStudioDials()
   const q = s.byId.get(ids[0])
   if (!q) return null
 
-  const { kind } = q
+  const { id, kind } = q
   const rows = ids.flatMap((k) => s.byId.get(k) ?? [])
   const dials = numbers.filter((v) => !v.name.startsWith('변수 '))
   const single = ids.length === 1
@@ -70,7 +79,7 @@ export function SelectionPanel({ formula, draft: d, source, choose, construct }:
   const connected = parents.length > 0
   const shared = dials.length || switches.some((v) => v.name === '점선' || v.name === '빗금')
   const related = single && (connected || location)
-
+  const rim = rimActions(s, id)
   return (
     <>
       {!single && (
@@ -81,8 +90,32 @@ export function SelectionPanel({ formula, draft: d, source, choose, construct }:
               <DraftingCompass /> 선택으로 작도 <ChevronRight />
             </button>
           )}
-          {!shared && <p>우클릭으로 선택한 점을 잇거나 중점과 원 등을 만들 수 있어요.</p>}
+          {canBoundFill(s, ids) ? (
+            <>
+              <div className="km-actions">
+                <button className="km-primary" disabled={!fill || d.busy} onClick={fill}>
+                  선택한 선으로 채우기
+                </button>
+              </div>
+              <p>
+                {fill
+                  ? '선택한 선만 경계로 사용합니다. 안쪽의 다른 선과 좌표축은 무시합니다.'
+                  : '색칠할 영역 안쪽을 클릭하세요.'}
+              </p>
+            </>
+          ) : (
+            <p>우클릭으로 선택한 점을 잇거나 중점과 원 등을 만들 수 있어요.</p>
+          )}
         </Section>
+      )}
+      {rim.length > 0 && (
+        <div className="ms-quick">
+          {rim.map(({ title, create }) => (
+            <button key={title} disabled={d.busy} onClick={() => void d.edit(create, { arrange: true })}>
+              {title}
+            </button>
+          ))}
+        </div>
       )}
 
       {single && graph && (

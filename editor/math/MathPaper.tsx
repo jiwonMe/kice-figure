@@ -53,6 +53,7 @@ type Props = {
   step: number
   external?: () => Boundary[]
   grid?: number
+  underlay?: string
   select: (ids: string[]) => void
   selected: string[]
   pick: (hit: Hit) => void
@@ -804,6 +805,12 @@ export function MathPaper(props: Props) {
         onContextMenu={menu}
         onDoubleClick={startLabel}
       >
+        {!direct && props.underlay && (
+          <image
+            href={props.underlay} width={scene.width} height={scene.height} opacity={0.35}
+            aria-hidden="true" pointerEvents="none" preserveAspectRatio="xMidYMid meet"
+          />
+        )}
         {!direct && !!props.grid && origin && spacing * z >= 5 && (
           <>
             <defs>
