@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { ArrowUpRight, Download, Laptop, Monitor, Terminal } from 'lucide-react'
 
 // Pin the files and notes together. GitHub's "latest" URL skips prereleases.
-const version = '0.1.2'
+const version = '0.1.3'
 const releases = 'https://github.com/jiwonMe/figure-studio-releases/releases'
 const files = `${releases}/download/v${version}/`
 const packages = [

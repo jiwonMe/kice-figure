@@ -726,6 +726,22 @@ export function MapCanvas({ s }: { s: Studio }) {
                 transform: shiftX || shiftY ? `translate(${shiftX * zf}px,${shiftY * zf}px)` : undefined,
               }}
             >
+              {(fitWidth > m.width || fitHeight > m.height) &&
+                fitItems.some((q) => q.row.card || q.pin?.placeLabel) && (
+                  <div
+                    data-card-paper=""
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      pointerEvents: 'none',
+                      background: '#fff',
+                      left: ((m.width - fitWidth) / 2 - shiftX) * zf - 8,
+                      top: ((m.height - fitHeight) / 2 - shiftY) * zf - 8,
+                      width: fitWidth * zf + 16,
+                      height: fitHeight * zf + 16,
+                    }}
+                  />
+                )}
               {terrain && <Terrain m={view} quick={fast} z={zf} origin={m} paths={s.paths} />}
               <svg
                 ref={svg}
@@ -885,18 +901,6 @@ export function MapCanvas({ s }: { s: Studio }) {
                   }
                 }}
               >
-                {(fitWidth > m.width || fitHeight > m.height) &&
-                  fitItems.some((q) => q.row.card || q.pin?.placeLabel) && (
-                    <rect
-                      data-card-paper=""
-                      x={(m.width - fitWidth) / 2 - shiftX - 8 / zf}
-                      y={(m.height - fitHeight) / 2 - shiftY - 8 / zf}
-                      width={fitWidth + 16 / zf}
-                      height={fitHeight + 16 / zf}
-                      fill="#fff"
-                      pointerEvents="none"
-                    />
-                  )}
                 {terrain ? null : s.atlas.ready &&
                 view.type === 'worldMap' &&
                 view.divisions?.country === 'world' &&
