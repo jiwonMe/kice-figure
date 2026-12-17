@@ -10,7 +10,7 @@
 
 Windows x64·ARM64와 macOS Intel·Apple Silicon에서 Figure Studio를 실행할 수 있다. 앱에서 **연결 → 로컬 MCP 서버**를 열면 JSON과 Codex용 TOML 설정을 복사하고 연결을 테스트할 수 있다. 앱을 닫아도 MCP 클라이언트가 내장 서버를 실행한다.
 
-MCP에서 `search_elements`로 앱의 전용 요소를 찾고 `get_element`로 구조를 확인한 뒤 `create_figure`로 조립한다. 앱 내장 서버는 편집할 수 있는 도판을 새 탭에서 열고 PNG 미리보기를 반환한다.
+MCP에서 `search_elements`로 앱의 전용 요소를 찾고 `get_element`로 구조를 확인한 뒤 `create_figure`로 조립한다. 앱 내장 서버는 편집할 수 있는 도판을 새 탭에서 열고 PNG 미리보기를 반환한다. `inspect_figure`와 `edit_figure`로 특정 레이어만 수정할 수 있다. **현재 탭 편집 허용**을 누르면 `get_canvas`와 `edit_canvas`로 현재 도판을 직접 편집하고 실행 취소할 수 있다.
 
 **연결 → ChatGPT 연결**에서 기본 브라우저로 로그인한다. 앱이 연결 프로그램을 내장하고 있어 별도 설치나 터미널 실행이 필요 없다. 창을 옮기려면 문서 탭 옆의 빈 곳을 드래그한다.
 

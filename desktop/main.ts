@@ -3,6 +3,7 @@ import {app, BrowserWindow, dialog, ipcMain, Menu, protocol, session, shell,
 import {join, resolve} from "node:path";
 import {assets, origin, ownPage, scheme} from "./protocol.js";
 import {clearFiles, openFiles, saveFile} from "./files.js";
+import {canvasHost} from "./canvas.js";
 import {check, connection, workspace} from "./connection.js";
 import {chatGPT, stopChatGPT} from "./chatgpt.js";
 import {displayed, displaySwitch, receivePresentation, requestId} from "./presentation.js";
@@ -51,7 +52,15 @@ async function flush() {
   if (files.length) send({files});
 }
 
+const canvas = canvasHost(app.getPath("userData"), send);
 function installBridge() {
+  ipcMain.handle("studio:canvas", (event, enabled) => {
+    sender(event);
+    return canvas.enable(enabled === true);
+  });
+  ipcMain.on("studio:canvas-reply", (event, id, state) => {
+    if (authorized(event)) canvas.reply(id, state);
+  });
   ipcMain.on("studio:displayed", (event, id, ok) => {
     if (authorized(event)) displayed(id, ok === true);
   });
@@ -151,6 +160,7 @@ function show() {
   web.on("did-start-navigation", (_event, url, same, main) => {
     if (!main || same) return;
     ready = false;
+    void canvas.enable(false);
     clearFiles();
     if (ownPage(url) && new URL(url).pathname === "/") win.setTitle("Figure Studio");
   });
@@ -162,7 +172,7 @@ function show() {
     });
     if (answer === 1) event.preventDefault();
   });
-  win.on("closed", () => { window = undefined; ready = false; commands.length = 0; clearFiles(); stopChatGPT(); });
+  win.on("closed", () => { void canvas.enable(false); window = undefined; ready = false; commands.length = 0; clearFiles(); stopChatGPT(); });
   win.once("ready-to-show", () => win.show());
   void win.loadURL(origin + "/editor");
 }

@@ -6,9 +6,12 @@ import {figureView} from "../view.js";
 import {compileFigureInput} from "../../src/compile.js";
 import {applyTypography, renderPrintView, withTypographyMeasurement} from "../../src/print/typography.js";
 import {limit} from "../shared.js";
+import {edit, inspect, type Edit} from "./editing.js";
 import {compose, type Composition} from "./author.js";
 
 export type Task = {operation: "validate" | "compile" | "svg" | "png"; figure: unknown}
+  | {operation: "inspect"; figure: unknown; layer?: string; offset: number; count: number}
+  | {operation: "edit"; figure: unknown; change: Edit; hidden?: string[]}
   | {operation: "compose"; figure: Composition};
 export type Reply = ({value: string} | {error: string}) & {recycle?: boolean};
 
@@ -35,7 +38,10 @@ async function preview(svg: string) {
 
 // Synchronous compilation uses the bundled formula cache and local MathJax.
 // Never let a figure supply a data loader, filesystem location or fetch URL.
-async function draw({operation, figure}: Task) {
+async function draw(task: Task) {
+  if (task.operation === "inspect") return JSON.stringify(inspect(task.figure, task.layer, task.offset, task.count));
+  if (task.operation === "edit") return JSON.stringify(edit(task.figure, task.change, new Set(task.hidden)));
+  const {operation, figure} = task;
   if (operation === "compose") return JSON.stringify(compose(figure));
   const spec = compileFigureInput(figure);
   let failure: unknown;

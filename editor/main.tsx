@@ -212,6 +212,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     placed?: Drawing,
     focusPart = id === state?.id ? state.focusPart : undefined,
     pick?: Selection,
+    validEdit?: () => boolean,
   ) {
     if (!state) return false
     const token = ++version.current
@@ -222,7 +223,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         placed = undefined
       }
       const drawing = placed ?? (doc === state.doc ? state.drawing : await (loading.current = draw(doc)))
-      if (token !== version.current) return false
+      if (token !== version.current || (validEdit && !validEdit())) return false
       if (
         !key ||
         key !== merge.current.key ||
@@ -723,6 +724,11 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     saveFile,
     exportSVG: saveSVG,
     exportJSON: saveJSON,
+    canvasEdit: (doc, valid) => {
+      if (loading.current || comparing || lab.actions.pending.size || !valid()) return Promise.resolve(false)
+      const id = initialLayer(doc.marks ?? [])
+      return change(doc, id, '', state.hidden, undefined, '', { id }, valid)
+    },
     snapshot: () => ({
       title: file,
       frame: state,

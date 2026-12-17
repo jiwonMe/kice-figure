@@ -84,7 +84,7 @@ test("native file commands, isolated renderer and desktop ↔ MCP round trip", {
     const config = page.getByRole("textbox", {name: "MCP 설정"});
     const test = page.getByRole("button", {name: "연결 테스트"});
     await test.click();
-    await page.getByText(/연결 성공 · 도구 12개/).waitFor();
+    await page.getByText(/연결 성공 · 도구 16개/).waitFor();
     const params = JSON.parse(await config.inputValue()).mcpServers["figure-studio"];
     const folder = params.args.at(-1);
     assert.equal(folder, await realpath(join(profile, "MCP")));
@@ -101,6 +101,7 @@ test("native file commands, isolated renderer and desktop ↔ MCP round trip", {
     await page.getByText(/사본을 공유 폴더/).waitFor();
     const {json, close, invalid} = await connect(params);
     try {
+      await invalid("get_canvas");
       const {files} = await json("list_figures");
       assert.equal(files.length, 1);
       const figure = await json("get_figure", {file: files[0].name});
@@ -120,8 +121,30 @@ test("native file commands, isolated renderer and desktop ↔ MCP round trip", {
       await tab("원본");
       assert.equal((await json("show_figure", {file: background.file})).opened, true);
       await tab("순환과 표");
+      await menu("로컬 MCP 서버…");
+      await page.getByRole("button", {name: "현재 탭 편집 허용"}).click();
+      await page.locator(".mcp-dialog").waitFor({state: "detached"});
+      const state = await json("get_canvas", {preview: true});
+      assert.equal(state.layers[1].type, "table");
+      const patch = [{op: "replace", path: "/marks/1/rows/0/cells/0", value: "수정"}];
+      const edit = {revision: state.revision, change: {patch}};
+      const next = await json("edit_canvas", edit);
+      assert.notEqual(next.revision, state.revision);
+      await invalid("edit_canvas", edit);
+      const cell = async () => (await json("get_canvas", {layer: "1"})).mark.rows[0].cells[0];
+      assert.equal(await cell(), "수정");
+      await page.keyboard.press(process.platform === "darwin" ? "Meta+z" : "Control+z");
+      await delay(150);
+      assert.equal(await cell(), "㉠");
+      await page.locator(".mcp-live").click();
+      await invalid("get_canvas");
+      await menu("로컬 MCP 서버…");
+      await page.getByRole("button", {name: "현재 탭 편집 허용"}).click();
+      await page.locator(".mcp-dialog").waitFor({state: "detached"});
+      await cell();
       await menu("탭 닫기");
       await tab("원본");
+      await invalid("get_canvas");
     } finally { await close(); }
     await menu("로컬 MCP 서버…");
     await page.getByRole("button", {name: "공유 폴더 새로고침"}).click();

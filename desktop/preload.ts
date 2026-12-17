@@ -4,6 +4,8 @@ import type {DesktopEvent, StudioDesktop} from "./api.js";
 // No ipcRenderer, filesystem paths supplied by the page, or arbitrary channels.
 const bridge: StudioDesktop = {
   chatGPT: () => ipcRenderer.invoke("studio:chatgpt"),
+  enableCanvas: enabled => ipcRenderer.invoke("studio:canvas", enabled),
+  canvasReply: (id, state) => ipcRenderer.send("studio:canvas-reply", id, state),
   displayed: (id, ok) => ipcRenderer.send("studio:displayed", id, ok),
   subscribe(receive) {
     const listener = (_: unknown, event: DesktopEvent) => receive(event);

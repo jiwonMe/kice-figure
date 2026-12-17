@@ -1,7 +1,10 @@
-import { useEffect, useEffectEvent, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Check, Copy, FileJson, FolderOpen, LoaderCircle, Plug, RefreshCw, Send } from 'lucide-react'
 import type { ConnectionInfo, DesktopEvent, OpenFile } from '../../desktop/api'
 import type { DocumentWorkspace } from '../workspace/useDocuments'
+import { edit } from '../../desktop/mcp/editing'
+import { layerIds } from '../canvas/selection'
+import type { Frame } from '../workspace/useDocuments'
 import { ConnectionDialog } from '../ai/ConnectionDialog'
 import { useConnection } from '../ai/connection'
 import { Button } from '../components/ui/button'
@@ -15,7 +18,56 @@ export function importFiles(desk: DocumentWorkspace, files: OpenFile[]) {
 export function Desktop({ desk }: { desk: DocumentWorkspace }) {
   const [visible, show] = useState<'mcp' | 'chatgpt'>()
   const ai = useConnection()
+  const [sharing, share] = useState<string>()
+  const live = useRef<{ tab: string; frame?: Frame; revision?: string } | undefined>(undefined)
+  const writing = useRef(false)
+  async function toggle() {
+    const tab = desk.current?.id
+    if (!tab) return
+    const enable = !live.current
+    live.current = enable ? { tab } : undefined
+    share(enable ? tab : undefined)
+    try { await window.figureStudio!.enableCanvas(enable) }
+    catch (e) { live.current = undefined; share(undefined); throw e }
+  }
+  useEffect(() => {
+    if (sharing && sharing !== desk.current?.id) {
+      live.current = undefined
+      share(undefined)
+      void window.figureStudio!.enableCanvas(false)
+    }
+  }, [desk.current?.id, sharing])
+  const canvas = useEffectEvent(async (event: Extract<DesktopEvent, {canvas: string}>) => {
+    const reply = window.figureStudio!.canvasReply
+    const session = live.current
+    const tab = desk.current
+    if (!session || !tab || tab.id !== session.tab || !tab.control.current || writing.current)
+      return reply(event.canvas)
+    const snapshot = () => tab.control.current?.snapshot().frame
+    const frame = snapshot()!
+    const valid = () => live.current === session && frame === snapshot()
+    try {
+      if (event.edit) {
+        if (!session.revision || session.revision !== event.edit.revision || session.frame !== frame ||
+          document.querySelector('[role="dialog"]')) return reply(event.canvas)
+        writing.current = true
+        const doc = edit(frame.doc, event.edit.change, frame.hidden)
+        if (!await tab.control.current.canvasEdit(doc, valid)) return reply(event.canvas)
+        for (let i = 0; i < 60 && valid(); i++) await new Promise(requestAnimationFrame)
+        if (snapshot() === frame) return reply(event.canvas)
+      }
+      const next = snapshot()
+      if (live.current !== session || !next) return reply(event.canvas)
+      if (session.frame !== next) {
+        session.frame = next
+        session.revision = crypto.randomUUID()
+      }
+      reply(event.canvas, { revision: session.revision!, figure: next.doc, hidden: [...next.hidden], selected: layerIds(next) })
+    } catch { reply(event.canvas) }
+    finally { writing.current = false }
+  })
   const receive = useEffectEvent((event: DesktopEvent) => {
+    if ('canvas' in event) { void canvas(event); return }
     if ('presentation' in event) {
       if (visible === 'mcp') show(undefined)
       const { name, text } = event.file
@@ -60,10 +112,13 @@ export function Desktop({ desk }: { desk: DocumentWorkspace }) {
   const close = () => show(undefined)
   if (visible === 'chatgpt' && !ai.loading)
     return <ConnectionDialog value={{ ...ai, channel: 'chatgpt' }} close={close} saved={close} />
-  return visible === 'mcp' ? <McpDialog desk={desk} close={close} /> : null
+  if (visible === 'mcp') return <McpDialog desk={desk} close={close} sharing={!!sharing} toggle={toggle} />
+  return sharing ? <button className="mcp-live" onClick={() => void toggle()}>MCP 편집 중 · 공유 종료</button> : null
 }
 
-function McpDialog({ desk, close }: { desk: DocumentWorkspace; close: () => void }) {
+function McpDialog({ desk, close, sharing, toggle }: {
+  desk: DocumentWorkspace; close: () => void; sharing: boolean; toggle: () => Promise<void>
+}) {
   const studio = window.figureStudio!
   const [info, update] = useState<ConnectionInfo>()
   const [mode, select] = useState<'json' | 'toml'>('json')
@@ -116,6 +171,16 @@ function McpDialog({ desk, close }: { desk: DocumentWorkspace; close: () => void
         </section>
         <section>
           <div className="mcp-line">
+            <h3>실시간 편집</h3>
+            <Button size="sm" variant="secondary" disabled={!!busy || !desk.current} onClick={() => run('canvas', async () => {
+              await toggle()
+              if (!sharing) close()
+            })}>{sharing ? '공유 종료' : '현재 탭 편집 허용'}</Button>
+          </div>
+          <p>허용하면 연결한 AI가 숨긴 레이어를 포함한 현재 도판을 읽고 직접 수정합니다. 탭을 전환하면 공유가 끝납니다. 변경은 실행 취소할 수 있습니다.</p>
+        </section>
+        <section>
+          <div className="mcp-line">
             <h3>공유 폴더</h3>
             <Button variant="ghost" size="xs" disabled={!!busy} onClick={() => run('folder', studio.showFolder)}>
               <FolderOpen />폴더 열기
@@ -124,7 +189,7 @@ function McpDialog({ desk, close }: { desk: DocumentWorkspace; close: () => void
               <RefreshCw className={busy === 'load' ? 'animate-spin' : ''} />
             </Button>
           </div>
-          <p>AI가 만든 도판은 새 편집 탭에서 열립니다. AI는 이 폴더의 Figure JSON만 읽을 수 있습니다. 현재 도판을 보내면 숨긴 레이어도 공유됩니다.</p>
+          <p>AI가 만든 도판은 새 편집 탭에서 열립니다. 실시간 편집을 끄면 이 폴더의 Figure JSON만 공유합니다. 현재 도판을 보내면 숨긴 레이어도 공유됩니다.</p>
           <div className="mcp-files scroll">
             {info && !info.files.length && <span>아직 공유한 도판이 없습니다.</span>}
             {info?.files.map(({ name, modified }) =>
