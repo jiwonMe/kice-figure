@@ -49,11 +49,10 @@ export default {
     assert.equal(await link(page, "릴리스 노트").getAttribute("href"), releases + "/tag/v" + version);
     assert.equal(await link(page, "SHA-256 체크섬").getAttribute("href"), files + "SHA256SUMS.txt");
     const downloads = section.locator(".download-files a");
-    assert.equal(await section.locator('a[target="_blank"][rel~="noopener"]').count(), 5);
+    assert.equal(await section.locator('a[target="_blank"][rel~="noopener"]').count(), 4);
     assert.deepEqual(await downloads.evaluateAll(nodes => nodes.map(a => a.href)), [
       files + "Figure-Studio-" + version + "-mac-universal.dmg",
       files + "Figure-Studio-" + version + "-windows-x64-arm64.exe",
-      files + "Figure-Studio-MCP-" + version + ".zip",
     ]);
     await shot("home-download");
     for (const width of [980, 821, 390, 320]) {

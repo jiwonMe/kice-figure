@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ArrowUpRight, Download, Laptop, Monitor, Terminal } from 'lucide-react'
+import { ArrowUpRight, Download, Laptop, Monitor } from 'lucide-react'
 
 // Pin the files and notes together. GitHub's "latest" URL skips prereleases.
 const version = '0.1.3'
@@ -8,7 +8,6 @@ const files = `${releases}/download/v${version}/`
 const packages = [
   { label: 'macOS', icon: Laptop, detail: 'Apple Silicon · Intel', format: 'DMG', file: `Figure-Studio-${version}-mac-universal.dmg` },
   { label: 'Windows', icon: Monitor, detail: 'x64 · ARM64', format: 'EXE', file: `Figure-Studio-${version}-windows-x64-arm64.exe` },
-  { label: 'MCP 서버 단독', icon: Terminal, detail: 'Node.js 22.12 이상', format: 'ZIP', file: `Figure-Studio-MCP-${version}.zip` },
 ]
 
 export function Downloads() {
