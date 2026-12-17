@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="320" viewBox="0 0 560 320">
+  <radialGradient id="paper" cx="85%" cy="100%" r="73%">
+    <stop stop-color="#e9e3fc"/><stop offset="1" stop-color="#fafaf8"/>
+  </radialGradient>
+  <rect width="560" height="320" fill="url(#paper)"/>
+  <g fill="#19191b" font-family="Pretendard">
+    <path transform="translate(176 45) scale(1.2)" d="M3 6a3 3 0 0 1 3-3h19l-4.2 6H9v12l-6 5zM11 11h9l-4 6h-5z"/>
+    <text x="214" y="73" font-size="30" font-weight="700" letter-spacing="-1">Figure Studio</text>
+    <text x="280" y="108" font-size="15" text-anchor="middle" fill="#56545f">Figure Studio를 응용 프로그램 폴더로 드래그하세요.</text>
+  </g>
+  <g fill="none" stroke="#6453d5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M251 198H314L302 186M314 198L302 210"/><circle cx="248" cy="198" r="3"/>
+  </g>
+</svg>

@@ -30,6 +30,16 @@ const suffix = release ? "" : test ? "-test" : "-local";
 const name = "Figure-Studio-" + pkg.version;
 await mkdir(output, {recursive: true});
 await writeFile(icon, new Resvg(await readFile(join(projectDir, "icon.svg"))).render().asPng());
+const background = join(dist, "dmg.png");
+if (mac && !values.dir) {
+  const svg = await readFile(join(projectDir, "dmg.svg"));
+  const fontFiles = ["Regular", "Bold"].map(weight =>
+    join(projectDir, `../node_modules/pretendard/dist/public/static/Pretendard-${weight}.otf`));
+  for (const scale of [1, 2]) {
+    const image = new Resvg(svg, {font: {fontFiles, loadSystemFonts: false}, fitTo: {mode: "zoom", value: scale}});
+    await writeFile(scale === 1 ? background : join(dist, "dmg@2x.png"), image.render().asPng());
+  }
+}
 const targets = mac
   ? Platform.MAC.createTarget(values.dir ? "dir" : "dmg", Arch.universal)
   : Platform.WINDOWS.createTarget(values.dir ? "dir" : "nsis", Arch.x64, Arch.arm64);
@@ -54,7 +64,10 @@ const config = {
     identity: mac ? macIdentity(release, test) : null, type: test ? "development" : "distribution",
     hardenedRuntime: test || release, entitlements, entitlementsInherit: entitlements, notarize: release,
   },
-  dmg: {sign: release, writeUpdateInfo: false},
+  dmg: {
+    sign: release, writeUpdateInfo: false, background, iconSize: 80, iconTextSize: 13,
+    contents: [{x: 142, y: 198}, {x: 418, y: 198, type: "link", path: "/Applications"}],
+  },
   win: {
     icon, signExecutable: test || release,
     signtoolOptions: {signingHashAlgorithms: ["sha256"], ...(release && {certificateSha1: process.env.WIN_CSC_SHA1})},

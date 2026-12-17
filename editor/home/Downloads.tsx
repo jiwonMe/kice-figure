@@ -37,7 +37,7 @@ export function Downloads() {
             </a>
           ))}
         </div>
-        <p className="download-warning">테스트 버전입니다. macOS 앱은 Apple 공증 전이며 Windows 앱은 자체 서명되어 있어 설치나 실행이 제한될 수 있습니다.</p>
+        <p className="download-warning">macOS 앱과 DMG는 Apple 공증을 받았습니다. Windows 설치 파일은 자체 서명된 테스트 버전으로, 설치나 실행이 제한될 수 있습니다.</p>
       </div>
     </section>
   )
