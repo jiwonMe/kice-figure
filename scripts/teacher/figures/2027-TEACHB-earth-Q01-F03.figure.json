@@ -1,0 +1,246 @@
+{
+  "figureVersion": 1,
+  "description": "초동 분포의 모식도. 압축 영역을 이루는 두 경계의 폭은 구 반지름에 대한 비율.",
+  "page": {
+    "width": 647,
+    "height": 448
+  },
+  "background": "white",
+  "signals": [
+    {
+      "name": "radius",
+      "value": 202.5,
+      "description": "진원구 반지름"
+    },
+    {
+      "name": "west",
+      "value": 0.53,
+      "description": "압축역 왼쪽 폭 비율"
+    },
+    {
+      "name": "east",
+      "value": 0.78,
+      "description": "압축역 오른쪽 폭 비율"
+    },
+    {
+      "name": "tilt",
+      "value": 0,
+      "description": "분포의 회전각(°)"
+    }
+  ],
+  "data": [],
+  "scales": [],
+  "marks": [
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 321.5
+          },
+          "y": {
+            "value": 231.5
+          },
+          "outerRadius": {
+            "signal": "(radius)*1"
+          },
+          "fill": {
+            "value": null
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.2
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M0 -1 C'+(-west*1.33333)+' -0.56 '+(-west*1.33333)+' 0.56 0 1 C'+(east*1.33333)+' 0.56 '+(east*1.33333)+' -0.56 0 -1Z'"
+          },
+          "x": {
+            "value": 321.5
+          },
+          "y": {
+            "value": 231.5
+          },
+          "angle": {
+            "signal": "tilt"
+          },
+          "scaleX": {
+            "signal": "radius"
+          },
+          "scaleY": {
+            "signal": "radius"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 84
+          },
+          "y": {
+            "value": 50
+          },
+          "text": {
+            "value": "팽창"
+          },
+          "fontSize": {
+            "value": 74
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 563
+          },
+          "y": {
+            "value": 50
+          },
+          "text": {
+            "value": "압축"
+          },
+          "fontSize": {
+            "value": 74
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 109
+          },
+          "y": {
+            "value": 103
+          },
+          "x2": {
+            "signal": "(321.5-radius*(1+west)/2)*1"
+          },
+          "y2": {
+            "value": 156
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 538
+          },
+          "y": {
+            "value": 103
+          },
+          "x2": {
+            "signal": "(321.5+radius*east*.67)*1"
+          },
+          "y2": {
+            "value": 179
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 8
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 538
+          },
+          "y": {
+            "value": 103
+          },
+          "x2": {
+            "signal": "(321.5+radius*east*.67)*1"
+          },
+          "y2": {
+            "value": 179
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 2391,
+    "height": 1054
+  },
+  "background": "white",
+  "description": "지중해 주변과 두 해협. 내장 지도를 이용한 재구성으로 투영·해안선과 확대도 범위는 원도와 차이가 있음. 확대도의 lon·lat·zoom과 개요도 축척을 편집 가능.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 244.726,
+      "y": 292.546,
+      "width": 1876.232,
+      "height": 748.242,
+      "centralMeridian": 14.9,
+      "equator": 1597.751,
+      "scale": 30.098,
+      "strokeWidth": 2.813,
+      "frame": true,
+      "borders": false,
+      "detail": 3.797,
+      "islandMinArea": 71.216721,
+      "waterFill": "#e6e6e6",
+      "landFill": "white",
+      "projection": "equirectangular",
+      "stretchY": 1.025,
+      "pins": [
+        {
+          "lat": 36,
+          "lon": -5.6,
+          "label": "",
+          "symbol": "none",
+          "area": {
+            "rx": 59.072,
+            "ry": 59.072,
+            "edge": "dashed"
+          },
+          "strokeWidth": 7.876
+        },
+        {
+          "lat": 41.1,
+          "lon": 29,
+          "label": "",
+          "symbol": "none",
+          "area": {
+            "rx": 59.072,
+            "ry": 59.072,
+            "edge": "dashed"
+          },
+          "strokeWidth": 7.876
+        }
+      ],
+      "enlargements": [
+        {
+          "x": -59.072,
+          "y": -61.885,
+          "width": 351.618,
+          "height": 351.618,
+          "cornerRadius": 174.402,
+          "lon": -5.6,
+          "lat": 35.98,
+          "zoom": 21,
+          "links": "none",
+          "sourceFrame": false,
+          "labels": "overview",
+          "strokeWidth": 4.219
+        },
+        {
+          "x": 1324.895,
+          "y": -250.352,
+          "width": 351.618,
+          "height": 351.618,
+          "cornerRadius": 174.402,
+          "lon": 29,
+          "lat": 41.1,
+          "zoom": 25,
+          "links": "none",
+          "sourceFrame": false,
+          "labels": "overview",
+          "strokeWidth": 4.219
+        }
+      ],
+      "scaleBar": {
+        "x": 1589.312,
+        "y": 714.487,
+        "km": 500,
+        "fontSize": 53.446,
+        "strokeWidth": 5.626
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 118.144
+          },
+          "y": {
+            "value": 568.214
+          },
+          "text": {
+            "value": "(  ㉠  )"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 67.511
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 115.331
+          },
+          "y": {
+            "value": 661.041
+          },
+          "text": {
+            "value": "해협"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 67.511
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2278.482
+          },
+          "y": {
+            "value": 644.164
+          },
+          "text": {
+            "value": "(  ㉡  )"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 67.511
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2137.835
+          },
+          "y": {
+            "value": 47.82
+          },
+          "text": {
+            "value": "보스포루스"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 67.511
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2137.835
+          },
+          "y": {
+            "value": 132.208
+          },
+          "text": {
+            "value": "해협"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 67.511
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 379.747
+          },
+          "y": {
+            "value": 773.559
+          },
+          "text": {
+            "value": "대서양"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 67.511
+          },
+          "fontStyle": {
+            "value": "italic"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 132.208
+          },
+          "y": {
+            "value": 509.142
+          },
+          "x2": {
+            "value": 362.869
+          },
+          "y2": {
+            "value": 413.502
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.813
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1845.289
+          },
+          "y": {
+            "value": 163.151
+          },
+          "x2": {
+            "value": 1935.304
+          },
+          "y2": {
+            "value": 70.324
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.813
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1842.476
+          },
+          "y": {
+            "value": 531.646
+          },
+          "x2": {
+            "value": 2157.526
+          },
+          "y2": {
+            "value": 644.164
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.813
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "field": "x"
+          },
+          "y": {
+            "field": "y"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 14.065
+          },
+          "interpolate": {
+            "value": "basis"
+          }
+        }
+      },
+      "from": {
+        "data": "westernInset"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 438.819
+          },
+          "y": {
+            "value": 604.782
+          },
+          "shape": {
+            "value": "triangle-up"
+          },
+          "angle": {
+            "value": -20
+          },
+          "size": {
+            "value": 2563.7006890000002
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "field": "x"
+          },
+          "y": {
+            "field": "y"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 14.065
+          },
+          "interpolate": {
+            "value": "basis"
+          }
+        }
+      },
+      "from": {
+        "data": "easternInset"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1609.002
+          },
+          "y": {
+            "value": 382.56
+          },
+          "shape": {
+            "value": "triangle-up"
+          },
+          "angle": {
+            "value": 45
+          },
+          "size": {
+            "value": 2563.7006890000002
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    }
+  ],
+  "data": [
+    {
+      "name": "westernInset",
+      "values": [
+        {
+          "x": 568.214,
+          "y": 731.365
+        },
+        {
+          "x": 503.516,
+          "y": 714.487
+        },
+        {
+          "x": 461.322,
+          "y": 666.667
+        },
+        {
+          "x": 438.819,
+          "y": 604.782
+        }
+      ]
+    },
+    {
+      "name": "easternInset",
+      "values": [
+        {
+          "x": 1561.182,
+          "y": 545.711
+        },
+        {
+          "x": 1549.931,
+          "y": 469.761
+        },
+        {
+          "x": 1578.06,
+          "y": 410.689
+        },
+        {
+          "x": 1609.002,
+          "y": 382.56
+        }
+      ]
+    }
+  ]
+}

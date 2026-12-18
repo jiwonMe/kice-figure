@@ -1,0 +1,369 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1845,
+    "height": 1547
+  },
+  "background": "white",
+  "description": "구심력 실험 그래프. 추의 무게에 대한 주기의 제곱의 역수. 점의 값은 원도 눈금으로부터 읽은 근삿값이며 별도의 단위를 가정하지 않았다.",
+  "marks": [
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "weight",
+            "field": "tick"
+          },
+          "x2": {
+            "scale": "weight",
+            "field": "tick"
+          },
+          "y": {"value": 1344.6794},
+          "y2": {"value": 140.0029},
+          "strokeWidth": {"value": 2.4962},
+          "stroke": {"value": "#000"},
+          "strokeDash": {
+            "value": [
+              12.1553,
+              8.6824
+            ]
+          }
+        }
+      },
+      "from": {
+        "data": "weightTicks"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "weight",
+            "field": "tick"
+          },
+          "y": {"value": 1393.5176},
+          "text": {"signal": "format(datum.tick,'.1f')"},
+          "fontSize": {"value": 78.1412},
+          "baseline": {"value": "middle"},
+          "align": {"value": "center"},
+          "fill": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "weightTicks"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 328.8441},
+          "x2": {"value": 1677.8647},
+          "y": {
+            "scale": "inversePeriodSquared",
+            "field": "tick"
+          },
+          "y2": {
+            "scale": "inversePeriodSquared",
+            "field": "tick"
+          },
+          "strokeWidth": {"value": 2.4962},
+          "stroke": {"value": "#000"},
+          "strokeDash": {
+            "value": [
+              12.1553,
+              8.6824
+            ]
+          }
+        }
+      },
+      "from": {
+        "data": "inversePeriodSquaredTicks"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 262.6412},
+          "y": {
+            "scale": "inversePeriodSquared",
+            "field": "tick"
+          },
+          "text": {"signal": "format(datum.tick,'.1f')"},
+          "fontSize": {"value": 78.1412},
+          "baseline": {"value": "middle"},
+          "align": {"value": "center"},
+          "fill": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "inversePeriodSquaredTicks"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 328.8441},
+          "y": {"value": 1344.6794},
+          "x2": {"signal": "((151.5)-14.06*cos(atan2((5)-(619.5),(151.5)-(151.5))))*2.1705882"},
+          "y2": {"signal": "((5)-14.06*sin(atan2((5)-(619.5),(151.5)-(151.5))))*2.1705882"},
+          "strokeWidth": {"value": 3.2559},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {"value": 328.8441},
+          "y": {"value": 10.8529},
+          "angle": {"signal": "(atan2((5)-(619.5),(151.5)-(151.5)))*180/PI"},
+          "path": {"value": "M0,0 L-41.24,13.20 Q-23.51,0 -41.24,-13.20Z"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 327.7588},
+          "y": {"value": 1344.6794},
+          "x2": {"signal": "((843)-14.06*cos(atan2((619.5)-(619.5),(843)-(151))))*2.1705882"},
+          "y2": {"signal": "((619.5)-14.06*sin(atan2((619.5)-(619.5),(843)-(151))))*2.1705882"},
+          "strokeWidth": {"value": 3.2559},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {"value": 1829.8059},
+          "y": {"value": 1344.6794},
+          "angle": {"signal": "(atan2((619.5)-(619.5),(843)-(151)))*180/PI"},
+          "path": {"value": "M0,0 L-41.24,13.20 Q-23.51,0 -41.24,-13.20Z"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 288.6882},
+          "y": {"value": 1393.5176},
+          "text": {"value": "0"},
+          "fontSize": {"value": 78.1412},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1677.8647},
+          "y": {"value": 1489.0235},
+          "text": {"value": "추의 무게"},
+          "fontSize": {"value": 73.8},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 97.6765},
+          "y": {"value": 54.2647},
+          "text": {"value": "1"},
+          "fontSize": {"value": 78.1412},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 15.1941},
+          "y": {"value": 108.5294},
+          "x2": {"value": 182.3294},
+          "y2": {"value": 108.5294},
+          "strokeWidth": {"value": 3.4729},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 97.6765},
+          "y": {"value": 171.4765},
+          "text": {"value": "주기^{2}"},
+          "fontSize": {"value": 71.6294},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "weight",
+            "field": "weight"
+          },
+          "y": {
+            "scale": "inversePeriodSquared",
+            "field": "inversePeriodSquared"
+          },
+          "strokeWidth": {"value": 7.0544},
+          "stroke": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "experiment"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "weight",
+            "field": "weight"
+          },
+          "y": {
+            "scale": "inversePeriodSquared",
+            "field": "inversePeriodSquared"
+          },
+          "shape": {"value": "circle"},
+          "size": {"value": 570.0858},
+          "fill": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "experiment"
+      }
+    }
+  ],
+  "data": [
+    {
+      "name": "experiment",
+      "values": [
+        {
+          "weight": 0.2,
+          "inversePeriodSquared": 0.5
+        },
+        {
+          "weight": 0.4,
+          "inversePeriodSquared": 1.4
+        },
+        {
+          "weight": 0.6,
+          "inversePeriodSquared": 1.8
+        },
+        {
+          "weight": 0.8,
+          "inversePeriodSquared": 2.73
+        },
+        {
+          "weight": 1.0,
+          "inversePeriodSquared": 3.11
+        }
+      ]
+    },
+    {
+      "name": "weightTicks",
+      "values": [
+        {
+          "tick": 0.2
+        },
+        {
+          "tick": 0.4
+        },
+        {
+          "tick": 0.6
+        },
+        {
+          "tick": 0.8
+        },
+        {
+          "tick": 1.0
+        },
+        {
+          "tick": 1.2
+        }
+      ]
+    },
+    {
+      "name": "inversePeriodSquaredTicks",
+      "values": [
+        {
+          "tick": 0.5
+        },
+        {
+          "tick": 1.0
+        },
+        {
+          "tick": 1.5
+        },
+        {
+          "tick": 2.0
+        },
+        {
+          "tick": 2.5
+        },
+        {
+          "tick": 3.0
+        },
+        {
+          "tick": 3.5
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "weight",
+      "type": "linear",
+      "domain": [
+        0,
+        1.2
+      ],
+      "range": [
+        328.844,
+        1677.865
+      ]
+    },
+    {
+      "name": "inversePeriodSquared",
+      "type": "linear",
+      "domain": [
+        0,
+        3.5
+      ],
+      "range": [
+        1344.679,
+        140.003
+      ]
+    }
+  ]
+}

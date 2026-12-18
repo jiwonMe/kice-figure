@@ -1,0 +1,1452 @@
+{
+  "figureVersion": 1,
+  "description": "대기 조건 비교 모식도. 회색 농도와 층 두께는 시각적 구분용으로 실제 고도나 온실 기체 농도가 아님.",
+  "page": {
+    "width": 2247,
+    "height": 1116
+  },
+  "background": "white",
+  "signals": [
+    {
+      "name": "surface",
+      "value": 249,
+      "description": "지표 양끝의 높이 위치"
+    },
+    {
+      "name": "bulge",
+      "value": 27,
+      "description": "지표면 중앙의 솟은 정도"
+    },
+    {
+      "name": "thickness",
+      "value": 89,
+      "description": "대기층 도식 두께"
+    },
+    {
+      "name": "shade",
+      "value": 0.15,
+      "description": "온실 기체 증가 시 음영 불투명도"
+    }
+  ],
+  "data": [],
+  "scales": [],
+  "marks": [
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M0 0Q145 '+(-2*bulge)+' 290 0'+'V'+(311-(surface))+'H0Z'"
+          },
+          "x": {
+            "value": 12.21195
+          },
+          "y": {
+            "signal": "(surface)*2.44239"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.44239
+          },
+          "scaleY": {
+            "value": 2.44239
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "fill": {
+            "value": "#7e7e7e"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fillOpacity": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M0 0Q145 '+(-2*bulge)+' 290 0'"
+          },
+          "x": {
+            "value": 12.21195
+          },
+          "y": {
+            "signal": "(surface)*2.44239"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.44239
+          },
+          "scaleY": {
+            "value": 2.44239
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "fill": {
+            "value": null
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 622.80945
+          },
+          "y": {
+            "signal": "((surface+311)/2-5)*2.44239"
+          },
+          "text": {
+            "value": "지표"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 14.65434
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 622.80945
+          },
+          "y": {
+            "signal": "((surface+311)/2-5)*2.44239"
+          },
+          "text": {
+            "value": "지표"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 12.21195
+          },
+          "y": {
+            "value": 12.21195
+          },
+          "x2": {
+            "value": 720.50505
+          },
+          "y2": {
+            "value": 1102.73908
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.44239
+          },
+          "fill": {
+            "value": null
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 12.21195
+          },
+          "y": {
+            "value": 759.58329
+          },
+          "x2": {
+            "value": 720.50505
+          },
+          "y2": {
+            "value": 759.58329
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.44239
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 366.3585
+          },
+          "y": {
+            "value": 78.15648
+          },
+          "text": {
+            "value": "유입량 (      ) 방출량"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 622.80945
+          },
+          "y": {
+            "value": 256.45095
+          },
+          "text": {
+            "value": "우주"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 366.3585
+          },
+          "y": {
+            "value": 827.97021
+          },
+          "text": {
+            "value": "지구에 대기가"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 366.3585
+          },
+          "y": {
+            "value": 928.1082
+          },
+          "text": {
+            "value": "존재하지 않을"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 366.3585
+          },
+          "y": {
+            "value": 1028.24619
+          },
+          "text": {
+            "value": "경우"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M0 0Q145 '+(-2*bulge)+' 290 0'+'V'+(311-(surface-thickness))+'H0Z'"
+          },
+          "x": {
+            "value": 768.13166
+          },
+          "y": {
+            "signal": "(surface-thickness)*2.44239"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.44239
+          },
+          "scaleY": {
+            "value": 2.44239
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fillOpacity": {
+            "value": 0.1
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M0 0Q145 '+(-2*bulge)+' 290 0'"
+          },
+          "x": {
+            "value": 768.13166
+          },
+          "y": {
+            "signal": "(surface-thickness)*2.44239"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.44239
+          },
+          "scaleY": {
+            "value": 2.44239
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "fill": {
+            "value": null
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeDash": {
+            "value": [
+              12.21195,
+              9.76956
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1378.72915
+          },
+          "y": {
+            "signal": "(surface-thickness/2-14)*2.44239"
+          },
+          "text": {
+            "value": "대기"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 14.65434
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1378.72915
+          },
+          "y": {
+            "signal": "(surface-thickness/2-14)*2.44239"
+          },
+          "text": {
+            "value": "대기"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M0 0Q145 '+(-2*bulge)+' 290 0'+'V'+(311-(surface))+'H0Z'"
+          },
+          "x": {
+            "value": 768.13166
+          },
+          "y": {
+            "signal": "(surface)*2.44239"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.44239
+          },
+          "scaleY": {
+            "value": 2.44239
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "fill": {
+            "value": "#7e7e7e"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fillOpacity": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M0 0Q145 '+(-2*bulge)+' 290 0'"
+          },
+          "x": {
+            "value": 768.13166
+          },
+          "y": {
+            "signal": "(surface)*2.44239"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.44239
+          },
+          "scaleY": {
+            "value": 2.44239
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "fill": {
+            "value": null
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1378.72915
+          },
+          "y": {
+            "signal": "((surface+311)/2-5)*2.44239"
+          },
+          "text": {
+            "value": "지표"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 14.65434
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1378.72915
+          },
+          "y": {
+            "signal": "((surface+311)/2-5)*2.44239"
+          },
+          "text": {
+            "value": "지표"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 768.13166
+          },
+          "y": {
+            "value": 12.21195
+          },
+          "x2": {
+            "value": 1476.42476
+          },
+          "y2": {
+            "value": 1102.73908
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.44239
+          },
+          "fill": {
+            "value": null
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 768.13166
+          },
+          "y": {
+            "value": 759.58329
+          },
+          "x2": {
+            "value": 1476.42476
+          },
+          "y2": {
+            "value": 759.58329
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.44239
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1122.27821
+          },
+          "y": {
+            "value": 78.15648
+          },
+          "text": {
+            "value": "유입량 (      ) 방출량"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1378.72915
+          },
+          "y": {
+            "value": 256.45095
+          },
+          "text": {
+            "value": "우주"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1122.27821
+          },
+          "y": {
+            "value": 878.03921
+          },
+          "text": {
+            "value": "지구에 대기가"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1122.27821
+          },
+          "y": {
+            "value": 978.17719
+          },
+          "text": {
+            "value": "존재하는 경우"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M0 0Q145 '+(-2*bulge)+' 290 0'+'V'+(311-(surface-thickness))+'H0Z'"
+          },
+          "x": {
+            "value": 1524.05136
+          },
+          "y": {
+            "signal": "(surface-thickness)*2.44239"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.44239
+          },
+          "scaleY": {
+            "value": 2.44239
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fillOpacity": {
+            "signal": "shade"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M0 0Q145 '+(-2*bulge)+' 290 0'"
+          },
+          "x": {
+            "value": 1524.05136
+          },
+          "y": {
+            "signal": "(surface-thickness)*2.44239"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.44239
+          },
+          "scaleY": {
+            "value": 2.44239
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "fill": {
+            "value": null
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeDash": {
+            "value": [
+              12.21195,
+              9.76956
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2134.64886
+          },
+          "y": {
+            "signal": "(surface-thickness/2-14)*2.44239"
+          },
+          "text": {
+            "value": "대기"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 14.65434
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2134.64886
+          },
+          "y": {
+            "signal": "(surface-thickness/2-14)*2.44239"
+          },
+          "text": {
+            "value": "대기"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M0 0Q145 '+(-2*bulge)+' 290 0'+'V'+(311-(surface))+'H0Z'"
+          },
+          "x": {
+            "value": 1524.05136
+          },
+          "y": {
+            "signal": "(surface)*2.44239"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.44239
+          },
+          "scaleY": {
+            "value": 2.44239
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "fill": {
+            "value": "#7e7e7e"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fillOpacity": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M0 0Q145 '+(-2*bulge)+' 290 0'"
+          },
+          "x": {
+            "value": 1524.05136
+          },
+          "y": {
+            "signal": "(surface)*2.44239"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.44239
+          },
+          "scaleY": {
+            "value": 2.44239
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "fill": {
+            "value": null
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2134.64886
+          },
+          "y": {
+            "signal": "((surface+311)/2-5)*2.44239"
+          },
+          "text": {
+            "value": "지표"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 14.65434
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2134.64886
+          },
+          "y": {
+            "signal": "((surface+311)/2-5)*2.44239"
+          },
+          "text": {
+            "value": "지표"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1524.05136
+          },
+          "y": {
+            "value": 12.21195
+          },
+          "x2": {
+            "value": 2232.34446
+          },
+          "y2": {
+            "value": 1102.73908
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.44239
+          },
+          "fill": {
+            "value": null
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1524.05136
+          },
+          "y": {
+            "value": 759.58329
+          },
+          "x2": {
+            "value": 2232.34446
+          },
+          "y2": {
+            "value": 759.58329
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.44239
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1878.19791
+          },
+          "y": {
+            "value": 78.15648
+          },
+          "text": {
+            "value": "유입량 (      ) 방출량"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2134.64886
+          },
+          "y": {
+            "value": 256.45095
+          },
+          "text": {
+            "value": "우주"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1878.19791
+          },
+          "y": {
+            "value": 827.97021
+          },
+          "text": {
+            "value": "지구 대기의"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1878.19791
+          },
+          "y": {
+            "value": 928.1082
+          },
+          "text": {
+            "value": "온실 기체 농도가"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1878.19791
+          },
+          "y": {
+            "value": 1028.24619
+          },
+          "text": {
+            "value": "증가했을 경우"
+          },
+          "fontSize": {
+            "value": 70.82931
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    }
+  ]
+}

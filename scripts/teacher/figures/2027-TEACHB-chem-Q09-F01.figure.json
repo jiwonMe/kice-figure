@@ -1,0 +1,613 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1568,
+    "height": 988
+  },
+  "background": "white",
+  "description": "카르노 순환 T–S 도표. 생략된 축의 표시 구간에서 엔트로피를 선형 대응시켰다. 저온 a는 미지수이고 위치는 도판 단위다. 고온 표기는 원도의 상단 등온선에 대응한다.",
+  "signals": [
+    {
+      "name": "entropyLeft",
+      "value": 20,
+      "description": "A·D 엔트로피 (J/K)"
+    },
+    {
+      "name": "entropyRight",
+      "value": 40,
+      "description": "B·C 엔트로피 (J/K)"
+    },
+    {
+      "name": "hotKelvin",
+      "value": 800,
+      "description": "상단 온도 표기 (K)"
+    },
+    {
+      "name": "hotY",
+      "value": 213,
+      "description": "고온 등온선 위치"
+    },
+    {
+      "name": "coldY",
+      "value": 609,
+      "description": "저온 a 등온선 위치"
+    }
+  ],
+  "scales": [
+    {
+      "name": "entropy",
+      "type": "linear",
+      "domain": [
+        20,
+        40
+      ],
+      "range": [
+        596,
+        1179
+      ],
+      "zero": false,
+      "nice": false
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 233.5},
+          "y": {"value": 45},
+          "x2": {"value": 233.5},
+          "y2": {"value": 848},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 233.5},
+          "y": {"value": 846.5},
+          "x2": {"value": 1527},
+          "y2": {"value": 846.5},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": 233.5,
+      "y": 17,
+      "direction": "up",
+      "shape": "curved",
+      "length": 42,
+      "width": 25
+    },
+    {
+      "type": "arrowhead",
+      "x": 1556,
+      "y": 846.5,
+      "direction": "right",
+      "shape": "curved",
+      "length": 42,
+      "width": 25
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 214},
+          "y": {"value": 754},
+          "x2": {"value": 253},
+          "y2": {"value": 781},
+          "strokeWidth": {"value": 0},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 291},
+          "y": {"value": 826},
+          "x2": {"value": 329},
+          "y2": {"value": 864},
+          "strokeWidth": {"value": 0},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M216 760q8 -10 18 0t17 0"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.5}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M216 774q8 -10 18 0t17 0"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.5}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M302 828q10 9 0 18t0 18"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.5}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M316 828q10 9 0 18t0 18"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 40},
+          "y": {"value": 50},
+          "text": {"value": "T"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 84},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 153},
+          "y": {"value": 50},
+          "text": {"value": "(K)"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 82},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 204},
+          "y": {"value": 877},
+          "text": {"value": "0"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 80},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1287},
+          "y": {"value": 925},
+          "text": {"value": "S"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 82},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1400},
+          "y": {"value": 925},
+          "text": {"value": "(JK"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 82},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1497},
+          "y": {"value": 898},
+          "text": {"value": "−1"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 47},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1540},
+          "y": {"value": 925},
+          "text": {"value": ")"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 82},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',entropyLeft)"},
+          "y": {"value": 137},
+          "x2": {"signal": "scale('entropy',entropyLeft)"},
+          "y2": {"value": 846},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "strokeDash": {
+            "value": [
+              13,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',entropyLeft)"},
+          "y": {"value": 892},
+          "text": {"signal": "entropyLeft"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',entropyRight)"},
+          "y": {"value": 137},
+          "x2": {"signal": "scale('entropy',entropyRight)"},
+          "y2": {"value": 846},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "strokeDash": {
+            "value": [
+              13,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',entropyRight)"},
+          "y": {"value": 892},
+          "text": {"signal": "entropyRight"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 233.5},
+          "y": {"signal": "hotY"},
+          "x2": {"value": 1556},
+          "y2": {"signal": "hotY"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "strokeDash": {
+            "value": [
+              13,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 233.5},
+          "y": {"signal": "coldY"},
+          "x2": {"value": 1556},
+          "y2": {"signal": "coldY"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "strokeDash": {
+            "value": [
+              13,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 165},
+          "y": {"signal": "hotY"},
+          "text": {"signal": "hotKelvin"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 80},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 201},
+          "y": {"signal": "coldY"},
+          "text": {"value": "a"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 82},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',entropyLeft)"},
+          "y": {"signal": "hotY"},
+          "x2": {"signal": "scale('entropy',entropyRight)"},
+          "y2": {"signal": "hotY"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 5}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M0 0 Q-27.500000000000004 -3.7199999999999998 -50 -15.5 L-41.5 0 L-50 15.5 Q-27.500000000000004 3.7199999999999998 0 0Z"},
+          "x": {"signal": "scale('entropy',entropyRight)"},
+          "y": {"signal": "hotY"},
+          "strokeWidth": {"value": 0},
+          "fill": {"value": "black"},
+          "angle": {"value": 0}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',entropyRight)"},
+          "y": {"signal": "hotY"},
+          "x2": {"signal": "scale('entropy',entropyRight)"},
+          "y2": {"signal": "coldY"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 5}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M0 0 Q-27.500000000000004 -3.7199999999999998 -50 -15.5 L-41.5 0 L-50 15.5 Q-27.500000000000004 3.7199999999999998 0 0Z"},
+          "x": {"signal": "scale('entropy',entropyRight)"},
+          "y": {"signal": "coldY"},
+          "strokeWidth": {"value": 0},
+          "fill": {"value": "black"},
+          "angle": {"value": 90}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',entropyRight)"},
+          "y": {"signal": "coldY"},
+          "x2": {"signal": "scale('entropy',entropyLeft)"},
+          "y2": {"signal": "coldY"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 5}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M0 0 Q-27.500000000000004 -3.7199999999999998 -50 -15.5 L-41.5 0 L-50 15.5 Q-27.500000000000004 3.7199999999999998 0 0Z"},
+          "x": {"signal": "scale('entropy',entropyLeft)"},
+          "y": {"signal": "coldY"},
+          "strokeWidth": {"value": 0},
+          "fill": {"value": "black"},
+          "angle": {"value": 180}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',entropyLeft)"},
+          "y": {"signal": "coldY"},
+          "x2": {"signal": "scale('entropy',entropyLeft)"},
+          "y2": {"signal": "hotY"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 5}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M0 0 Q-27.500000000000004 -3.7199999999999998 -50 -15.5 L-41.5 0 L-50 15.5 Q-27.500000000000004 3.7199999999999998 0 0Z"},
+          "x": {"signal": "scale('entropy',entropyLeft)"},
+          "y": {"signal": "hotY"},
+          "strokeWidth": {"value": 0},
+          "fill": {"value": "black"},
+          "angle": {"value": 270}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',entropyLeft)-44"},
+          "y": {"signal": "hotY-48"},
+          "text": {"value": "A"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',entropyRight)+46"},
+          "y": {"signal": "hotY-48"},
+          "text": {"value": "B"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',entropyRight)+45"},
+          "y": {"signal": "coldY+49"},
+          "text": {"value": "C"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',entropyLeft)-44"},
+          "y": {"signal": "coldY+49"},
+          "text": {"value": "D"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',(entropyLeft+entropyRight)/2)"},
+          "y": {"signal": "hotY-63"},
+          "text": {"value": "(가)"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',entropyRight)+95"},
+          "y": {"signal": "(coldY+hotY)/2"},
+          "text": {"value": "(나)"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',(entropyLeft+entropyRight)/2)"},
+          "y": {"signal": "coldY+62"},
+          "text": {"value": "(다)"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('entropy',entropyLeft)-94"},
+          "y": {"signal": "(coldY+hotY)/2"},
+          "text": {"value": "(라)"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    }
+  ]
+}

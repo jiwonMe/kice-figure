@@ -1,0 +1,461 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1862,
+    "height": 1232
+  },
+  "background": "white",
+  "description": "초기 농도 대비 비율의 지수 감소 모형. 원도에 주어진 기준 비율과 두 도달 시간으로 곡선을 계산한 근사이며 독립적인 측정 자료가 아니다.",
+  "signals": [
+    {
+      "name": "ratio",
+      "bind": {"input": "range", "min": 0.01, "max": 0.95, "step": 0.01},
+      "value": 0.2,
+      "description": "기준 농도비 (0~1 사이)"
+    },
+    {
+      "name": "timeT1",
+      "bind": {"input": "range", "min": 1, "max": 48, "step": 0.1},
+      "value": 30,
+      "description": "T₁에서 기준 비율 도달 시간 (s)"
+    },
+    {
+      "name": "timeT2",
+      "bind": {"input": "range", "min": 1, "max": 48, "step": 0.1},
+      "value": 10,
+      "description": "T₂에서 기준 비율 도달 시간 (s)"
+    }
+  ],
+  "data": [
+    {
+      "name": "times",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": 50.1,
+          "step": 0.25,
+          "as": "second"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "seconds",
+      "type": "linear",
+      "domain": [
+        0,
+        50
+      ],
+      "range": [
+        264,
+        1637.5
+      ],
+      "zero": false,
+      "nice": false
+    },
+    {
+      "name": "fraction",
+      "type": "linear",
+      "domain": [
+        0,
+        1
+      ],
+      "range": [
+        1107,
+        235
+      ],
+      "zero": false,
+      "nice": false
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 264},
+          "y": {"value": 41},
+          "x2": {"value": 264},
+          "y2": {"value": 1108.5},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 264},
+          "y": {"value": 1107},
+          "x2": {"value": 1818},
+          "y2": {"value": 1107},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": 264,
+      "y": 18,
+      "direction": "up",
+      "shape": "curved",
+      "length": 40,
+      "width": 24
+    },
+    {
+      "type": "arrowhead",
+      "x": 1842,
+      "y": 1107,
+      "direction": "right",
+      "shape": "curved",
+      "length": 40,
+      "width": 24
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 264},
+          "y": {"signal": "scale('fraction',ratio)"},
+          "x2": {"signal": "scale('seconds',max(timeT1,timeT2))"},
+          "y2": {"signal": "scale('fraction',ratio)"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "strokeDash": {
+            "value": [
+              13,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 184},
+          "y": {"signal": "scale('fraction',ratio)"},
+          "text": {"signal": "ratio"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 80},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 209},
+          "y": {"value": 235},
+          "text": {"value": "1"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 80},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 236},
+          "y": {"value": 1140},
+          "text": {"value": "0"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 80},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1726},
+          "y": {"value": 1172},
+          "text": {"value": "시간(s)"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 76},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('seconds',timeT1)"},
+          "y": {"signal": "scale('fraction',ratio)"},
+          "x2": {"signal": "scale('seconds',timeT1)"},
+          "y2": {"value": 1107},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "strokeDash": {
+            "value": [
+              13,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('seconds',timeT1)"},
+          "y": {"value": 1083},
+          "x2": {"signal": "scale('seconds',timeT1)"},
+          "y2": {"value": 1107},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('seconds',timeT1)"},
+          "y": {"value": 1150},
+          "text": {"signal": "timeT1"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 80},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "times"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "seconds",
+            "field": "second"
+          },
+          "y": {"signal": "scale('fraction',pow(ratio,datum.second/timeT1))"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 7}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('seconds',timeT1)+(-174)"},
+          "y": {"signal": "scale('fraction',ratio)-130"},
+          "text": {"value": "T"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 72},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('seconds',timeT1)+(-131)"},
+          "y": {"signal": "scale('fraction',ratio)-103"},
+          "text": {"value": "1"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 42},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('seconds',timeT1)+(-74)"},
+          "y": {"signal": "scale('fraction',ratio)-131"},
+          "text": {"value": "K"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 80},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('seconds',timeT2)"},
+          "y": {"signal": "scale('fraction',ratio)"},
+          "x2": {"signal": "scale('seconds',timeT2)"},
+          "y2": {"value": 1107},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "strokeDash": {
+            "value": [
+              13,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('seconds',timeT2)"},
+          "y": {"value": 1083},
+          "x2": {"signal": "scale('seconds',timeT2)"},
+          "y2": {"value": 1107},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('seconds',timeT2)"},
+          "y": {"value": 1150},
+          "text": {"signal": "timeT2"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 80},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "times"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "seconds",
+            "field": "second"
+          },
+          "y": {"signal": "scale('fraction',pow(ratio,datum.second/timeT2))"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 7}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('seconds',timeT2)+(-30)"},
+          "y": {"signal": "scale('fraction',ratio)-130"},
+          "text": {"value": "T"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 72},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('seconds',timeT2)+(13)"},
+          "y": {"signal": "scale('fraction',ratio)-103"},
+          "text": {"value": "2"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 42},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('seconds',timeT2)+(70)"},
+          "y": {"signal": "scale('fraction',ratio)-131"},
+          "text": {"value": "K"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 80},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 12},
+          "y": {"value": 98},
+          "x2": {"value": 165},
+          "y2": {"value": 98},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 86},
+          "y": {"value": 50},
+          "text": {"value": "[A]"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 83},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 86},
+          "y": {"value": 151},
+          "text": {"value": "[A]"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 83},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 150},
+          "y": {"value": 173},
+          "text": {"value": "0"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 46},
+          "fill": {"value": "black"}
+        }
+      }
+    }
+  ]
+}

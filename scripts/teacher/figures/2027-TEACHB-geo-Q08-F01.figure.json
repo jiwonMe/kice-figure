@@ -1,0 +1,824 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1779,
+    "height": 1361
+  },
+  "background": "white",
+  "description": "강수 시작부터의 경과 시간과 유량·강수량을 축 길이에 대한 상대값(0~100)으로 재구성. 눈금이 없어 실측 시간·유량 단위가 아님.",
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "timeAxis",
+            "field": "start"
+          },
+          "x2": {
+            "scale": "timeAxis",
+            "field": "end"
+          },
+          "y": {
+            "scale": "levelAxis",
+            "field": "level"
+          },
+          "y2": {
+            "value": 1019.89
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.512
+          },
+          "fill": {
+            "value": "#b3b3b3"
+          }
+        }
+      },
+      "from": {
+        "data": "rain"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 250.525
+          },
+          "y": {
+            "value": 1021.355
+          },
+          "x2": {
+            "value": 250.525
+          },
+          "y2": {
+            "value": 29.301
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.93
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 250.525
+          },
+          "y": {
+            "value": 29.301
+          },
+          "shape": {
+            "value": "triangle-right"
+          },
+          "angle": {
+            "value": -90.0
+          },
+          "size": {
+            "value": 1121.379169
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 249.06
+          },
+          "y": {
+            "value": 1019.89
+          },
+          "x2": {
+            "value": 1745.513
+          },
+          "y2": {
+            "value": 1019.89
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.93
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1745.513
+          },
+          "y": {
+            "value": 1019.89
+          },
+          "shape": {
+            "value": "triangle-right"
+          },
+          "angle": {
+            "value": 0.0
+          },
+          "size": {
+            "value": 1121.379169
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 250.525
+          },
+          "y": {
+            "value": 1126.002
+          },
+          "x2": {
+            "value": 250.525
+          },
+          "y2": {
+            "value": 1033.913
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.93
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 250.525
+          },
+          "y": {
+            "value": 1033.913
+          },
+          "shape": {
+            "value": "triangle-right"
+          },
+          "angle": {
+            "value": -90.0
+          },
+          "size": {
+            "value": 630.7632249999999
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 249.06
+          },
+          "y": {
+            "value": 1186.698
+          },
+          "text": {
+            "value": "강수 시작"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.16
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1611.565
+          },
+          "y": {
+            "value": 1086.236
+          },
+          "text": {
+            "value": "경과 시간"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.16
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 117.205
+          },
+          "y": {
+            "value": 54.416
+          },
+          "text": {
+            "value": "유량"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.16
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 117.205
+          },
+          "y": {
+            "value": 142.32
+          },
+          "text": {
+            "value": "또는"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.16
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 117.205
+          },
+          "y": {
+            "value": 228.131
+          },
+          "text": {
+            "value": "강수량"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.16
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1142.746
+          },
+          "y": {
+            "value": 29.301
+          },
+          "x2": {
+            "value": 1749.699
+          },
+          "y2": {
+            "value": 316.034
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.512
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1186.698
+          },
+          "y": {
+            "value": 60.695
+          },
+          "x2": {
+            "value": 1278.787
+          },
+          "y2": {
+            "value": 119.298
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.512
+          },
+          "fill": {
+            "value": "#b3b3b3"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1316.46
+          },
+          "y": {
+            "value": 89.996
+          },
+          "text": {
+            "value": "강수량"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.881
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "timeAxis",
+            "field": "time"
+          },
+          "y": {
+            "scale": "levelAxis",
+            "field": "level"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.593
+          },
+          "interpolate": {
+            "value": "monotone"
+          }
+        }
+      },
+      "from": {
+        "data": "flowA"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1186.698
+          },
+          "y": {
+            "value": 186.272
+          },
+          "x2": {
+            "value": 1278.787
+          },
+          "y2": {
+            "value": 186.272
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.488
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1316.46
+          },
+          "y": {
+            "value": 179.993
+          },
+          "text": {
+            "value": "A 시기의 유량"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.881
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "timeAxis",
+            "field": "time"
+          },
+          "y": {
+            "scale": "levelAxis",
+            "field": "level"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.593
+          },
+          "strokeDash": {
+            "value": [
+              16.744,
+              8.372
+            ]
+          },
+          "interpolate": {
+            "value": "monotone"
+          }
+        }
+      },
+      "from": {
+        "data": "flowB"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1186.698
+          },
+          "y": {
+            "value": 265.804
+          },
+          "x2": {
+            "value": 1278.787
+          },
+          "y2": {
+            "value": 265.804
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.488
+          },
+          "strokeDash": {
+            "value": [
+              16.744,
+              8.372
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1316.46
+          },
+          "y": {
+            "value": 265.804
+          },
+          "text": {
+            "value": "B 시기의 유량"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.881
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 906.244
+          },
+          "y": {
+            "value": 1310.181
+          },
+          "text": {
+            "value": "* A 시기, B 시기는 각각 도시화 이전, 도시화 이후 중 하나임."
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 60.695
+          }
+        }
+      }
+    }
+  ],
+  "scales": [
+    {
+      "name": "timeAxis",
+      "type": "linear",
+      "domain": [
+        0,
+        100
+      ],
+      "range": [
+        250.525,
+        1758.071
+      ],
+      "zero": false
+    },
+    {
+      "name": "levelAxis",
+      "type": "linear",
+      "domain": [
+        0,
+        100
+      ],
+      "range": [
+        1019.89,
+        16.744
+      ],
+      "zero": false
+    }
+  ],
+  "data": [
+    {
+      "name": "rain",
+      "values": [
+        {
+          "start": 0.0,
+          "end": 4.95,
+          "level": 51.3
+        },
+        {
+          "start": 5.9,
+          "end": 10.850000000000001,
+          "level": 57.2
+        },
+        {
+          "start": 11.8,
+          "end": 16.75,
+          "level": 34.2
+        }
+      ]
+    },
+    {
+      "name": "flowA",
+      "values": [
+        {
+          "time": 0.042,
+          "level": 0.063
+        },
+        {
+          "time": 3.79,
+          "level": 6.948
+        },
+        {
+          "time": 6.15,
+          "level": 13.415
+        },
+        {
+          "time": 8.649,
+          "level": 24.056
+        },
+        {
+          "time": 10.593,
+          "level": 36.783
+        },
+        {
+          "time": 11.842,
+          "level": 52.639
+        },
+        {
+          "time": 13.369,
+          "level": 69.122
+        },
+        {
+          "time": 14.758,
+          "level": 76.841
+        },
+        {
+          "time": 16.563,
+          "level": 81.223
+        },
+        {
+          "time": 18.367,
+          "level": 82.474
+        },
+        {
+          "time": 20.172,
+          "level": 81.431
+        },
+        {
+          "time": 22.81,
+          "level": 75.798
+        },
+        {
+          "time": 26.42,
+          "level": 63.488
+        },
+        {
+          "time": 31.556,
+          "level": 48.675
+        },
+        {
+          "time": 37.943,
+          "level": 34.696
+        },
+        {
+          "time": 45.856,
+          "level": 22.178
+        },
+        {
+          "time": 52.797,
+          "level": 13.415
+        },
+        {
+          "time": 60.155,
+          "level": 6.322
+        },
+        {
+          "time": 66.542,
+          "level": 2.358
+        },
+        {
+          "time": 72.373,
+          "level": 0.063
+        }
+      ]
+    },
+    {
+      "name": "flowB",
+      "values": [
+        {
+          "time": 0.042,
+          "level": 0.063
+        },
+        {
+          "time": 4.068,
+          "level": 4.861
+        },
+        {
+          "time": 9.066,
+          "level": 12.789
+        },
+        {
+          "time": 13.231,
+          "level": 21.97
+        },
+        {
+          "time": 17.396,
+          "level": 34.905
+        },
+        {
+          "time": 22.532,
+          "level": 50.762
+        },
+        {
+          "time": 26.003,
+          "level": 57.855
+        },
+        {
+          "time": 29.196,
+          "level": 60.985
+        },
+        {
+          "time": 31.556,
+          "level": 61.193
+        },
+        {
+          "time": 34.749,
+          "level": 59.733
+        },
+        {
+          "time": 38.637,
+          "level": 54.934
+        },
+        {
+          "time": 46.411,
+          "level": 40.33
+        },
+        {
+          "time": 54.047,
+          "level": 28.646
+        },
+        {
+          "time": 63.071,
+          "level": 18.423
+        },
+        {
+          "time": 71.54,
+          "level": 10.703
+        },
+        {
+          "time": 81.119,
+          "level": 3.818
+        },
+        {
+          "time": 89.31,
+          "level": 0.063
+        }
+      ]
+    }
+  ]
+}

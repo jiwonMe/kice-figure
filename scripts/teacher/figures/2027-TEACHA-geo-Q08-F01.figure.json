@@ -1,0 +1,144 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 2214,
+    "height": 1148
+  },
+  "background": "white",
+  "description": "세계지도 투영. 메르카토르 도법의 적도 표준선을 위도 0°에 연결. 내장 지도 기반으로 원도와 해안선의 세부와 극지 절단 범위가 다름.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 13.024,
+      "y": 13.024,
+      "width": 1935.296,
+      "height": 1121.326,
+      "centralMeridian": 0,
+      "equator": 565.221,
+      "scale": 5.376,
+      "strokeWidth": 2.605,
+      "frame": true,
+      "borders": false,
+      "detail": 3.516,
+      "islandMinArea": 61.058596,
+      "waterFill": "#e6e6e6",
+      "landFill": "white",
+      "projection": "mercator",
+      "graticules": [
+        {
+          "axis": "lat",
+          "degrees": 0,
+          "label": "",
+          "strokeWidth": 8.335,
+          "stroke": "black"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2005.624
+          },
+          "y": {
+            "value": 575.64
+          },
+          "text": {
+            "value": "0°"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 78.141
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2099.393
+          },
+          "y": {
+            "value": 768.388
+          },
+          "text": {
+            "value": "표준선"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 67.722
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1992.6
+          },
+          "y": {
+            "value": 765.784
+          },
+          "x2": {
+            "value": 1826.29
+          },
+          "y2": {
+            "value": 592.136
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.647
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1826.29
+          },
+          "y": {
+            "value": 592.136
+          },
+          "shape": {
+            "value": "triangle-right"
+          },
+          "angle": {
+            "value": -133.76359239714387
+          },
+          "size": {
+            "value": 976.937536
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,874 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 989,
+    "height": 1073
+  },
+  "background": "white",
+  "description": "원운동 실험 장치 모식도. 투영한 궤도 위에서 고무마개의 위치와 연결 줄의 방향을 함께 계산한다. 손 모양과 금속·고무의 표면은 단순화했으며 길이는 도면 단위이다.",
+  "signals": [
+    {
+      "name": "radius",
+      "value": 363,
+      "description": "원운동 궤도의 가로 반경"
+    },
+    {
+      "name": "aspect",
+      "value": 0.316,
+      "description": "투영 타원의 단축/장축 비"
+    },
+    {
+      "name": "phase",
+      "value": -57,
+      "description": "마개의 궤도 위 매개각 (°)"
+    },
+    {
+      "name": "tubeLength",
+      "value": 395,
+      "description": "관 길이 (도면 단위)"
+    },
+    {
+      "name": "dropLength",
+      "value": 105,
+      "description": "관 아래 줄 길이 (도면 단위)"
+    },
+    {
+      "name": "ry",
+      "update": "radius*aspect"
+    },
+    {
+      "name": "xPlug",
+      "update": "373+radius*cos(phase*PI/180)"
+    },
+    {
+      "name": "yPlug",
+      "update": "208+ry*sin(phase*PI/180)"
+    },
+    {
+      "name": "bearing",
+      "update": "atan2(yPlug-208,xPlug-373)"
+    },
+    {
+      "name": "base",
+      "update": "208+tubeLength"
+    },
+    {
+      "name": "hook",
+      "update": "base+dropLength"
+    }
+  ],
+  "marks": [
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "((373)+(radius)*cos(((PI)+(datum.i/128)*((2*PI)-(PI)))))*1.3246914"},
+          "y": {"signal": "((208)+(ry)*sin(((PI)+(datum.i/128)*((2*PI)-(PI)))))*1.3246914"},
+          "strokeWidth": {"value": 3.2455},
+          "stroke": {"value": "#000"},
+          "strokeDash": {
+            "value": [
+              13.2469,
+              7.9481
+            ]
+          }
+        }
+      },
+      "from": {
+        "data": "samples"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 760.3729},
+          "y": {"value": 47.6889},
+          "text": {"value": "고무마개"},
+          "fontSize": {"value": 71.5333},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "(datum.x)*1.3246914"},
+          "y": {"signal": "(datum.y)*1.3246914"},
+          "interpolate": {"value": "basis"},
+          "strokeWidth": {"value": 2.5169},
+          "stroke": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "palm"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "(datum.x)*1.3246914"},
+          "y": {"signal": "(datum.y)*1.3246914"},
+          "interpolate": {"value": "basis"},
+          "strokeWidth": {"value": 2.5169},
+          "stroke": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "grip"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "(datum.x)*1.3246914"},
+          "y": {"signal": "(datum.y)*1.3246914"},
+          "interpolate": {"value": "basis"},
+          "strokeWidth": {"value": 2.5169},
+          "stroke": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "finger0"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "(datum.x)*1.3246914"},
+          "y": {"signal": "(datum.y)*1.3246914"},
+          "interpolate": {"value": "basis"},
+          "strokeWidth": {"value": 2.5169},
+          "stroke": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "finger1"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "(datum.x)*1.3246914"},
+          "y": {"signal": "(datum.y)*1.3246914"},
+          "interpolate": {"value": "basis"},
+          "strokeWidth": {"value": 2.5169},
+          "stroke": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "finger2"
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 475.5642},
+          "y": {"value": 275.5358},
+          "x2": {"value": 511.3309},
+          "y2": {"signal": "(base)*1.3246914"},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "#ddd"
+                },
+                {
+                  "offset": 0.5,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "#ddd"
+                }
+              ]
+            }
+          },
+          "strokeWidth": {"value": 2.5169},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "((372.5)+(13.5)*cos(((0)+(datum.i/128)*((PI)-(0)))))*1.3246914"},
+          "y": {"signal": "((base)+(3.2)*sin(((0)+(datum.i/128)*((PI)-(0)))))*1.3246914"},
+          "strokeWidth": {"value": 2.5169},
+          "stroke": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "samples"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 476.8889},
+          "y": {"signal": "(base)*1.3246914"},
+          "x2": {"value": 510.0062},
+          "y2": {"signal": "(base)*1.3246914"},
+          "strokeWidth": {"value": 2.7819},
+          "stroke": {"value": "#efefef"}
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "((372.5)+(13.5)*cos(((0)+(datum.i/128)*((2*PI)-(0)))))*1.3246914"},
+          "y": {"signal": "((208)+(4.3)*sin(((0)+(datum.i/128)*((2*PI)-(0)))))*1.3246914"},
+          "strokeWidth": {"value": 2.6494},
+          "stroke": {"value": "#000"},
+          "fill": {"value": "#fff"}
+        }
+      },
+      "from": {
+        "data": "samples"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "((373)+(radius)*cos(((0)+(datum.i/128)*((PI)-(0)))))*1.3246914"},
+          "y": {"signal": "((208)+(ry)*sin(((0)+(datum.i/128)*((PI)-(0)))))*1.3246914"},
+          "strokeWidth": {"value": 3.2455},
+          "stroke": {"value": "#000"},
+          "strokeDash": {
+            "value": [
+              13.2469,
+              7.9481
+            ]
+          }
+        }
+      },
+      "from": {
+        "data": "samples"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 494.1099},
+          "y": {"value": 275.5358},
+          "x2": {"signal": "(xPlug)*1.3246914"},
+          "y2": {"signal": "(yPlug)*1.3246914"},
+          "strokeWidth": {"value": 3.378},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {"signal": "(xPlug)*1.3246914"},
+          "y": {"signal": "(yPlug)*1.3246914"},
+          "path": {"value": "M-26.494,-37.091 L27.819,-27.819 Q41.065,0.0 27.819,27.819 L-26.494,37.091Z"},
+          "angle": {"signal": "bearing*180/PI"},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "#aaa"
+                },
+                {
+                  "offset": 0.3333333333333333,
+                  "color": "#777"
+                },
+                {
+                  "offset": 0.6666666666666666,
+                  "color": "#ddd"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "#bbb"
+                }
+              ],
+              "x1": 0,
+              "x2": 0,
+              "y1": 0,
+              "y2": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {"signal": "(xPlug-21*cos(bearing))*1.3246914"},
+          "y": {"signal": "(yPlug-21*sin(bearing))*1.3246914"},
+          "path": {"value": "M0.0,-37.091 C11.922,-37.091 11.922,37.091 0.0,37.091 C-11.922,37.091 -11.922,-37.091 0.0,-37.091Z"},
+          "angle": {"signal": "bearing*180/PI"},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "#aaa"
+                },
+                {
+                  "offset": 0.3333333333333333,
+                  "color": "#777"
+                },
+                {
+                  "offset": 0.6666666666666666,
+                  "color": "#ddd"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "#bbb"
+                }
+              ],
+              "x1": 0,
+              "x2": 0,
+              "y1": 0,
+              "y2": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 494.1099},
+          "y": {"value": 275.5358},
+          "x2": {"signal": "(xPlug-21*cos(bearing))*1.3246914"},
+          "y2": {"signal": "(yPlug-21*sin(bearing))*1.3246914"},
+          "strokeWidth": {"value": 3.378},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "(datum.x)*1.3246914"},
+          "y": {"signal": "(datum.y)*1.3246914"},
+          "interpolate": {"value": "basis"},
+          "fill": {"value": "#fff"},
+          "strokeWidth": {"value": 2.6494},
+          "stroke": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "thumb"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "(datum.x)*1.3246914"},
+          "y": {"signal": "(datum.y)*1.3246914"},
+          "interpolate": {"value": "basis"},
+          "fill": {"value": "#fff"},
+          "strokeWidth": {"value": 2.5169},
+          "stroke": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "nail"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 596.1111},
+          "y": {"signal": "(base-74)*1.3246914"},
+          "text": {"value": "관"},
+          "fontSize": {"value": 72.858},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 493.4475},
+          "y": {"signal": "(base)*1.3246914"},
+          "x2": {"value": 493.4475},
+          "y2": {"signal": "(hook)*1.3246914"},
+          "strokeWidth": {"value": 2.4507},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 463.642},
+          "y": {"signal": "(base+42)*1.3246914"},
+          "x2": {"value": 533.8506},
+          "y2": {"signal": "(base+49)*1.3246914"},
+          "fill": {"value": "#aaa"},
+          "strokeWidth": {"value": 2.3844},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 460.9926},
+          "y": {"signal": "(base+47)*1.3246914"},
+          "x2": {"value": 536.5},
+          "y2": {"signal": "(base+62)*1.3246914"},
+          "fill": {"value": "#777"},
+          "strokeWidth": {"value": 2.5169},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {"value": 527.2272},
+          "y": {"signal": "(base+55)*1.3246914"},
+          "shape": {"value": "circle"},
+          "size": {"value": 71.8769},
+          "fill": {"value": "#ddd"},
+          "strokeWidth": {"value": 1.5234},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 631.8778},
+          "y": {"signal": "(base+52)*1.3246914"},
+          "text": {"value": "집게"},
+          "fontSize": {"value": 72.858},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "(372.5-8*cos(PI*1.5*(datum.i/128)))*1.3246914"},
+          "y": {"signal": "(hook+5-8*sin(PI*1.5*(datum.i/128))+10*pow((datum.i/128),4))*1.3246914"},
+          "strokeWidth": {"value": 4.504},
+          "stroke": {"value": "#666"}
+        }
+      },
+      "from": {
+        "data": "samples"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 493.4475},
+          "y": {"signal": "(hook+21)*1.3246914"},
+          "x2": {"value": 493.4475},
+          "y2": {"signal": "(hook+76)*1.3246914"},
+          "strokeWidth": {"value": 3.9741},
+          "stroke": {"value": "#666"}
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "((372.5)+(7)*cos(((-PI/2)+(datum.i/128)*((-2*PI)-(-PI/2)))))*1.3246914"},
+          "y": {"signal": "((hook+83)+(7)*sin(((-PI/2)+(datum.i/128)*((-2*PI)-(-PI/2)))))*1.3246914"},
+          "strokeWidth": {"value": 4.3715},
+          "stroke": {"value": "#666"}
+        }
+      },
+      "from": {
+        "data": "samples"
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 462.3173},
+          "y": {"signal": "(hook+23)*1.3246914"},
+          "x2": {"value": 524.5778},
+          "y2": {"signal": "(hook+60)*1.3246914"},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "#222"
+                },
+                {
+                  "offset": 0.3333333333333333,
+                  "color": "#eee"
+                },
+                {
+                  "offset": 0.6666666666666666,
+                  "color": "#888"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "#222"
+                }
+              ]
+            }
+          },
+          "strokeWidth": {"value": 0.0}
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "((372.5)+(23.5)*cos(((0)+(datum.i/128)*((PI)-(0)))))*1.3246914"},
+          "y": {"signal": "((hook+60)+(7)*sin(((0)+(datum.i/128)*((PI)-(0)))))*1.3246914"},
+          "strokeWidth": {"value": 1.987},
+          "stroke": {"value": "#666"},
+          "fill": {"value": "#888"}
+        }
+      },
+      "from": {
+        "data": "samples"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "((372.5)+(23.5)*cos(((0)+(datum.i/128)*((2*PI)-(0)))))*1.3246914"},
+          "y": {"signal": "((hook+23)+(8)*sin(((0)+(datum.i/128)*((2*PI)-(0)))))*1.3246914"},
+          "strokeWidth": {"value": 1.6559},
+          "stroke": {"value": "#fff"},
+          "fill": {"value": "#666"}
+        }
+      },
+      "from": {
+        "data": "samples"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 596.1111},
+          "y": {"signal": "(hook+42)*1.3246914"},
+          "text": {"value": "추"},
+          "fontSize": {"value": 72.858},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    }
+  ],
+  "data": [
+    {
+      "name": "samples",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": 129,
+          "as": "i"
+        }
+      ]
+    },
+    {
+      "name": "palm",
+      "values": [
+        {
+          "x": 258,
+          "y": 419
+        },
+        {
+          "x": 304,
+          "y": 394
+        },
+        {
+          "x": 337,
+          "y": 378
+        },
+        {
+          "x": 356,
+          "y": 385
+        },
+        {
+          "x": 395,
+          "y": 394
+        },
+        {
+          "x": 411,
+          "y": 424
+        },
+        {
+          "x": 424,
+          "y": 457
+        },
+        {
+          "x": 403,
+          "y": 452
+        },
+        {
+          "x": 390,
+          "y": 431
+        },
+        {
+          "x": 373,
+          "y": 416
+        },
+        {
+          "x": 347,
+          "y": 409
+        },
+        {
+          "x": 330,
+          "y": 417
+        },
+        {
+          "x": 324,
+          "y": 434
+        }
+      ]
+    },
+    {
+      "name": "grip",
+      "values": [
+        {
+          "x": 340,
+          "y": 404
+        },
+        {
+          "x": 331,
+          "y": 413
+        },
+        {
+          "x": 327,
+          "y": 436
+        },
+        {
+          "x": 329,
+          "y": 465
+        },
+        {
+          "x": 328,
+          "y": 482
+        },
+        {
+          "x": 353,
+          "y": 470
+        },
+        {
+          "x": 361,
+          "y": 485
+        },
+        {
+          "x": 389,
+          "y": 474
+        },
+        {
+          "x": 399,
+          "y": 455
+        },
+        {
+          "x": 405,
+          "y": 436
+        },
+        {
+          "x": 400,
+          "y": 426
+        }
+      ]
+    },
+    {
+      "name": "finger0",
+      "values": [
+        {
+          "x": 344,
+          "y": 405
+        },
+        {
+          "x": 343,
+          "y": 424
+        },
+        {
+          "x": 337,
+          "y": 447
+        },
+        {
+          "x": 368,
+          "y": 472
+        },
+        {
+          "x": 394,
+          "y": 466
+        }
+      ]
+    },
+    {
+      "name": "finger1",
+      "values": [
+        {
+          "x": 348,
+          "y": 409
+        },
+        {
+          "x": 347,
+          "y": 424
+        },
+        {
+          "x": 341,
+          "y": 447
+        },
+        {
+          "x": 372,
+          "y": 472
+        },
+        {
+          "x": 398,
+          "y": 462
+        }
+      ]
+    },
+    {
+      "name": "finger2",
+      "values": [
+        {
+          "x": 352,
+          "y": 413
+        },
+        {
+          "x": 351,
+          "y": 424
+        },
+        {
+          "x": 345,
+          "y": 447
+        },
+        {
+          "x": 376,
+          "y": 472
+        },
+        {
+          "x": 402,
+          "y": 458
+        }
+      ]
+    },
+    {
+      "name": "thumb",
+      "values": [
+        {
+          "x": 317,
+          "y": 417
+        },
+        {
+          "x": 350,
+          "y": 433
+        },
+        {
+          "x": 372,
+          "y": 434
+        },
+        {
+          "x": 407,
+          "y": 437
+        },
+        {
+          "x": 410,
+          "y": 462
+        },
+        {
+          "x": 373,
+          "y": 460
+        },
+        {
+          "x": 340,
+          "y": 458
+        },
+        {
+          "x": 321,
+          "y": 471
+        },
+        {
+          "x": 301,
+          "y": 479
+        },
+        {
+          "x": 279,
+          "y": 477
+        }
+      ]
+    },
+    {
+      "name": "nail",
+      "values": [
+        {
+          "x": 389,
+          "y": 441
+        },
+        {
+          "x": 405,
+          "y": 439
+        },
+        {
+          "x": 409,
+          "y": 451
+        },
+        {
+          "x": 402,
+          "y": 458
+        },
+        {
+          "x": 385,
+          "y": 459
+        },
+        {
+          "x": 386,
+          "y": 443
+        },
+        {
+          "x": 389,
+          "y": 441
+        }
+      ]
+    }
+  ]
+}

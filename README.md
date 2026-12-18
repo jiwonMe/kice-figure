@@ -2,6 +2,8 @@
 
 수능 수학·탐구 도판을 JSON으로 기술하고 SVG로 출력하는 TypeScript 라이브러리다. 명세에 원자료, 계산 방법, 척도, 축, 범례, 표식을 기록한다. 컴파일러가 표준 Vega 6 JSON을 만들고 Vega가 좌표 계산과 렌더링을 맡는다.
 
+[중등임용 도판 86개](https://kice-figure.vercel.app/editor?library=중등임용) · 2027학년도 수학·사회·과학 7과목의 벡터 재구성본을 편집한다. [원본과 로컬에서 비교하기](scripts/teacher/README.md)
+
 [과목별 도판 목차](examples/README.md)에서 기출 파일과 원본을 찾을 수 있다. [사회탐구 지도 모음](examples/catalog/social/maps.md)의 **편집**으로 도판을 열거나 **백지**로 원본을 보며 새로 그린다. 소스, 테스트와 새 요소를 추가하는 순서는 [프로젝트 길잡이](docs/project-layout.md)를 참고한다.
 
 ## 데스크톱 앱과 로컬 MCP 서버

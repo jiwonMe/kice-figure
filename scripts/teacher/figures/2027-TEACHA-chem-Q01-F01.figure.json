@@ -1,0 +1,481 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1076,
+    "height": 450
+  },
+  "background": "white",
+  "description": "두 구형 기체 용기와 콕의 단면 모식도. 반지름과 관 폭은 도판 단위이며 부피 측정값이 아니다.",
+  "signals": [
+    {
+      "name": "radiusA",
+      "value": 206.5,
+      "description": "A 반지름"
+    },
+    {
+      "name": "radiusB",
+      "value": 206.5,
+      "description": "B 반지름"
+    },
+    {
+      "name": "tubeWidth",
+      "value": 62,
+      "description": "연결관 폭"
+    },
+    {
+      "name": "valveX",
+      "value": 546,
+      "description": "콕의 중심 위치"
+    }
+  ],
+  "marks": [
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {"value": 219.7},
+          "y": {"value": 230.2},
+          "shape": {"value": "circle"},
+          "size": {"signal": "4*pow(radiusA,2)"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 219.7},
+          "y": {"value": 230},
+          "text": {"value": "A"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 84},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {"value": 856},
+          "y": {"value": 230.2},
+          "shape": {"value": "circle"},
+          "size": {"signal": "4*pow(radiusB,2)"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 856},
+          "y": {"value": 230},
+          "text": {"value": "B"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 84},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"signal": "219.7+sqrt(radiusA*radiusA-tubeWidth*tubeWidth/4)-2"},
+          "y": {"signal": "230.2-tubeWidth/2"},
+          "x2": {"signal": "856-sqrt(radiusB*radiusB-tubeWidth*tubeWidth/4)+2"},
+          "y2": {"signal": "230.2+tubeWidth/2"},
+          "strokeWidth": {"value": 0},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "219.7+sqrt(radiusA*radiusA-tubeWidth*tubeWidth/4)-1.6"},
+          "y": {"signal": "230.2-tubeWidth/2"},
+          "x2": {"signal": "856-sqrt(radiusB*radiusB-tubeWidth*tubeWidth/4)+1.6"},
+          "y2": {"signal": "230.2-tubeWidth/2"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "219.7+sqrt(radiusA*radiusA-tubeWidth*tubeWidth/4)-1.6"},
+          "y": {"signal": "230.2+tubeWidth/2"},
+          "x2": {"signal": "856-sqrt(radiusB*radiusB-tubeWidth*tubeWidth/4)+1.6"},
+          "y2": {"signal": "230.2+tubeWidth/2"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"signal": "valveX+(-12)"},
+          "y": {"value": 301},
+          "x2": {"signal": "valveX+12"},
+          "y2": {"value": 319},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1,
+              "y2": 0,
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "white"
+                },
+                {
+                  "offset": 0.3333333333333333,
+                  "color": "#f6f6f6"
+                },
+                {
+                  "offset": 0.6666666666666666,
+                  "color": "#cecece"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "#c7c7c7"
+                }
+              ]
+            }
+          },
+          "cornerRadius": {"value": 9}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"signal": "valveX+(-15)"},
+          "y": {"value": 284},
+          "x2": {"signal": "valveX+15"},
+          "y2": {"value": 301},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1,
+              "y2": 0,
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "white"
+                },
+                {
+                  "offset": 0.3333333333333333,
+                  "color": "#f6f6f6"
+                },
+                {
+                  "offset": 0.6666666666666666,
+                  "color": "#cecece"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "#c7c7c7"
+                }
+              ]
+            }
+          },
+          "cornerRadius": {"value": 0}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"signal": "valveX+(-7)"},
+          "y": {"value": 113},
+          "x2": {"signal": "valveX+7"},
+          "y2": {"value": 160},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1,
+              "y2": 0,
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "white"
+                },
+                {
+                  "offset": 0.3333333333333333,
+                  "color": "#f6f6f6"
+                },
+                {
+                  "offset": 0.6666666666666666,
+                  "color": "#cecece"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "#c7c7c7"
+                }
+              ]
+            }
+          },
+          "cornerRadius": {"value": 0}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"signal": "valveX+(-8)"},
+          "y": {"value": 101},
+          "x2": {"signal": "valveX+8"},
+          "y2": {"value": 150},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1,
+              "y2": 0,
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "white"
+                },
+                {
+                  "offset": 0.3333333333333333,
+                  "color": "#f6f6f6"
+                },
+                {
+                  "offset": 0.6666666666666666,
+                  "color": "#cecece"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "#c7c7c7"
+                }
+              ]
+            }
+          },
+          "cornerRadius": {"value": 8}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"signal": "valveX+(-28)"},
+          "y": {"value": 157},
+          "x2": {"signal": "valveX+28"},
+          "y2": {"value": 168},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1,
+              "y2": 0,
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "white"
+                },
+                {
+                  "offset": 0.3333333333333333,
+                  "color": "#f6f6f6"
+                },
+                {
+                  "offset": 0.6666666666666666,
+                  "color": "#cecece"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "#c7c7c7"
+                }
+              ]
+            }
+          },
+          "cornerRadius": {"value": 0}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"signal": "valveX+(-38)"},
+          "y": {"value": 168},
+          "x2": {"signal": "valveX+38"},
+          "y2": {"value": 180},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1,
+              "y2": 0,
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "white"
+                },
+                {
+                  "offset": 0.3333333333333333,
+                  "color": "#f6f6f6"
+                },
+                {
+                  "offset": 0.6666666666666666,
+                  "color": "#cecece"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "#c7c7c7"
+                }
+              ]
+            }
+          },
+          "cornerRadius": {"value": 0}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"signal": "valveX+(-28)"},
+          "y": {"value": 279},
+          "x2": {"signal": "valveX+28"},
+          "y2": {"value": 290},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1,
+              "y2": 0,
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "white"
+                },
+                {
+                  "offset": 0.3333333333333333,
+                  "color": "#f6f6f6"
+                },
+                {
+                  "offset": 0.6666666666666666,
+                  "color": "#cecece"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "#c7c7c7"
+                }
+              ]
+            }
+          },
+          "cornerRadius": {"value": 0}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M-27 180H27L22 279H-22Z"},
+          "x": {"signal": "valveX"},
+          "y": {"value": 0},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1,
+              "y2": 0,
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "white"
+                },
+                {
+                  "offset": 0.3333333333333333,
+                  "color": "#f6f6f6"
+                },
+                {
+                  "offset": 0.6666666666666666,
+                  "color": "#cecece"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "#c7c7c7"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M-14 241a13.5 16 0 1 0 27 0a13.5 16 0 1 0 -27 0Z"},
+          "x": {"signal": "valveX"},
+          "y": {"value": 0},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.6},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "valveX"},
+          "y": {"value": 49},
+          "text": {"value": "콕"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 70},
+          "fill": {"value": "black"}
+        }
+      }
+    }
+  ]
+}

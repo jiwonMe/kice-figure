@@ -1,0 +1,454 @@
+{
+  "figureVersion": 1,
+  "description": "단층면·보조면은 진원 중심에서 항상 직교. 각도와 기호 크기는 도식용.",
+  "page": {
+    "width": 1108,
+    "height": 743
+  },
+  "background": "white",
+  "signals": [
+    {
+      "name": "dip",
+      "value": 51,
+      "description": "단층면의 그림상 경사각(°)"
+    },
+    {
+      "name": "radius",
+      "value": 142,
+      "description": "진원구 반지름"
+    },
+    {
+      "name": "depth",
+      "value": 272,
+      "description": "지표에서 진원까지의 도식 거리"
+    },
+    {
+      "name": "offsetB",
+      "value": 386,
+      "description": "관측소 B의 수평 거리"
+    }
+  ],
+  "data": [],
+  "scales": [],
+  "marks": [
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 12.0435
+          },
+          "y": {
+            "value": 137.2959
+          },
+          "x2": {
+            "value": 1095.9585
+          },
+          "y2": {
+            "value": 137.2959
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.13131
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-17 0V-43H17V0ZM0 0V-9M-6 -9V-33H6V-9ZM0 -33V-43M-6 -20H-3L-1 -29L2 -15L4 -21H11V-43"
+          },
+          "x": {
+            "value": 554.001
+          },
+          "y": {
+            "value": 137.2959
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.20435
+          },
+          "scaleY": {
+            "value": 1.20435
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          },
+          "fill": {
+            "value": null
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 554.001
+          },
+          "y": {
+            "value": 37.33485
+          },
+          "text": {
+            "value": "A"
+          },
+          "fontSize": {
+            "value": 80.69145
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-17 0V-43H17V0ZM0 0V-9M-6 -9V-33H6V-9ZM0 -33V-43M-6 -20H-3L-1 -29L2 -15L4 -21H11V-43"
+          },
+          "x": {
+            "signal": "(460+offsetB)*1.20435"
+          },
+          "y": {
+            "value": 137.2959
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.20435
+          },
+          "scaleY": {
+            "value": 1.20435
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          },
+          "fill": {
+            "value": null
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(460+offsetB)*1.20435"
+          },
+          "y": {
+            "value": 37.33485
+          },
+          "text": {
+            "value": "B"
+          },
+          "fontSize": {
+            "value": 80.69145
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 554.001
+          },
+          "y": {
+            "signal": "(114+depth)*1.20435"
+          },
+          "outerRadius": {
+            "signal": "(radius)*1.20435"
+          },
+          "fill": {
+            "value": null
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 4.09479
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(460+-1.88*radius*cos((0-dip)*PI/180))*1.20435"
+          },
+          "y": {
+            "signal": "(114+depth+-1.88*radius*sin((0-dip)*PI/180))*1.20435"
+          },
+          "x2": {
+            "signal": "(460+1.88*radius*cos((0-dip)*PI/180))*1.20435"
+          },
+          "y2": {
+            "signal": "(114+depth+1.88*radius*sin((0-dip)*PI/180))*1.20435"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 7.2261
+          },
+          "strokeDash": {
+            "value": [
+              50.5827,
+              8.43045,
+              13.24785,
+              8.43045
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(460+-1.48*radius*cos((0-dip)*PI/180))*1.20435"
+          },
+          "y": {
+            "signal": "(114+depth+-1.48*radius*sin((0-dip)*PI/180))*1.20435"
+          },
+          "x2": {
+            "signal": "(460+-1.48*radius*cos((0-dip)*PI/180)-31)*1.20435"
+          },
+          "y2": {
+            "signal": "(114+depth+-1.48*radius*sin((0-dip)*PI/180)-28)*1.20435"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4087
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(460+-1.48*radius*cos((0-dip)*PI/180)-99)*1.20435"
+          },
+          "y": {
+            "signal": "(114+depth+-1.48*radius*sin((0-dip)*PI/180)-68)*1.20435"
+          },
+          "text": {
+            "value": "단층면"
+          },
+          "fontSize": {
+            "value": 72.261
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(460+-1.88*radius*cos((90-dip)*PI/180))*1.20435"
+          },
+          "y": {
+            "signal": "(114+depth+-1.88*radius*sin((90-dip)*PI/180))*1.20435"
+          },
+          "x2": {
+            "signal": "(460+1.88*radius*cos((90-dip)*PI/180))*1.20435"
+          },
+          "y2": {
+            "signal": "(114+depth+1.88*radius*sin((90-dip)*PI/180))*1.20435"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.52914
+          },
+          "strokeDash": {
+            "value": [
+              50.5827,
+              8.43045,
+              13.24785,
+              8.43045
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(460+1.41*radius*cos((90-dip)*PI/180))*1.20435"
+          },
+          "y": {
+            "signal": "(114+depth+1.41*radius*sin((90-dip)*PI/180))*1.20435"
+          },
+          "x2": {
+            "signal": "(460+1.41*radius*cos((90-dip)*PI/180)+31)*1.20435"
+          },
+          "y2": {
+            "signal": "(114+depth+1.41*radius*sin((90-dip)*PI/180)-28)*1.20435"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4087
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(460+1.41*radius*cos((90-dip)*PI/180)+101)*1.20435"
+          },
+          "y": {
+            "signal": "(114+depth+1.41*radius*sin((90-dip)*PI/180)-68)*1.20435"
+          },
+          "text": {
+            "value": "보조면"
+          },
+          "fontSize": {
+            "value": 72.261
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M93.15 0Q17.1265 4.2213 67.907 35.64034Q12.37909 10.96691 40.84704 59.17714Q7.48373 19.73296 11.06025 91.08927Q-2.2862 18.82855 -29.24232 77.10567Q-9.04172 13.09919 -51.79923 45.89012Q-17.90167 9.39552 -85.34771 21.03633Q-20.21746 0 -85.34772 -21.03631Q-14.09354 -7.39686 -51.79924 -45.89011Q-10.77439 -15.6094 -29.24233 -77.10565Q-2.54386 -20.95053 11.06022 -91.08928Q5.86455 -15.46357 40.84702 -59.17716Q13.20302 -11.69686 67.90697 -35.64035Q20.80194 -5.12722 93.15 -0.00003Z"
+          },
+          "x": {
+            "value": 554.001
+          },
+          "y": {
+            "signal": "(114+depth)*1.20435"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.20435
+          },
+          "scaleY": {
+            "value": 1.20435
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.9
+          },
+          "fill": {
+            "value": "black"
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    }
+  ]
+}

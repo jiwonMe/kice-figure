@@ -1,0 +1,384 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1576,
+    "height": 621
+  },
+  "description": "열매의 외과피·중과피·내과피. 표면 질감을 단순화했다. 원도의 구조를 재구성한 모식도이며, 명시된 눈금 외 도형 크기와 배치는 실측값이 아니다.",
+  "background": "white",
+  "signals": [
+    {
+      "name": "stoneScale",
+      "value": 1,
+      "description": "내과피 크기 배율"
+    },
+    {
+      "name": "fleshScale",
+      "value": 1,
+      "description": "중과피 내부 영역 배율"
+    }
+  ],
+  "marks": [
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-152 0C-145 -110 -66 -161 7 -138C96 -157 163 -69 151 12Q140 152 13 126C-68 162 -163 104 -152 0Z"
+          },
+          "x": {
+            "value": 335.9368
+          },
+          "y": {
+            "value": 317.2737
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.6
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#c1c1c1"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.0737
+          },
+          "scaleY": {
+            "value": 2.0737
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-152 0C-145 -110 -66 -161 7 -138C96 -157 163 -69 151 12Q140 152 13 126C-68 162 -163 104 -152 0Z"
+          },
+          "x": {
+            "value": 949.7474
+          },
+          "y": {
+            "value": 329.7158
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.7
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#aaa"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.0737
+          },
+          "scaleY": {
+            "value": 2.0737
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-148.0  7.0 Q-139.0  -96.0  -20.0  -113.0 Q108.0  -154.0  150.0  -21.0 Q164.0  77.0  88.0  118.0 Q44.0  130.0  8.0  88.0 Q-65.0  177.0  -138.0  65.0 Q-151.0  34.0  -148.0  7.0 Z"
+          },
+          "x": {
+            "value": 949.7474
+          },
+          "y": {
+            "value": 325.5684
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.5
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#fff"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(fleshScale)*2.0736842"
+          },
+          "scaleY": {
+            "signal": "(fleshScale)*2.0736842"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-12.0  -77.0 Q60.0  -47.0  57.0  5.0 C52.0  52.0  3.0  56.0  12.0  85.0 L-2.0  85.0 C5.0  63.0  -61.0  55.0  -56.0  -16.0 Q-56.0  -47.0  -12.0  -77.0 Z"
+          },
+          "x": {
+            "value": 953.8947
+          },
+          "y": {
+            "value": 358.7474
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.5
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#eee"
+                },
+                {
+                  "offset": 1,
+                  "color": "#777"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(stoneScale)*2.0736842"
+          },
+          "scaleY": {
+            "signal": "(stoneScale)*2.0736842"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 976.7053
+          },
+          "y": {
+            "value": 62.2105
+          },
+          "x2": {
+            "value": 1335.4526
+          },
+          "y2": {
+            "value": 62.2105
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.6958
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1352.0421
+          },
+          "y": {
+            "value": 62.2105
+          },
+          "text": {
+            "value": "외과피"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 70.5053
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Apple SD Gothic Neo"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1082.4632
+          },
+          "y": {
+            "value": 209.4421
+          },
+          "x2": {
+            "value": 1335.4526
+          },
+          "y2": {
+            "value": 209.4421
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.6958
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1352.0421
+          },
+          "y": {
+            "value": 209.4421
+          },
+          "text": {
+            "value": "중과피"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 70.5053
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Apple SD Gothic Neo"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 976.7053
+          },
+          "y": {
+            "value": 358.7474
+          },
+          "x2": {
+            "value": 1335.4526
+          },
+          "y2": {
+            "value": 358.7474
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.6958
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1352.0421
+          },
+          "y": {
+            "value": 358.7474
+          },
+          "text": {
+            "value": "내과피"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 70.5053
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Apple SD Gothic Neo"
+          }
+        }
+      }
+    }
+  ]
+}

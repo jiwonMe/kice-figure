@@ -1,0 +1,790 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 2508,
+    "height": 1949
+  },
+  "background": "white",
+  "description": "공에 작용하는 힘에 관한 학생 응답 비교. 각 셀의 up, down은 위·아래 화살표 길이(0은 없음)이며 측정한 힘이 아니다.",
+  "signals": [
+    {
+      "name": "radius",
+      "value": 59,
+      "description": "공 반지름"
+    },
+    {
+      "name": "arrowScale",
+      "value": 1,
+      "description": "화살표 길이 배율"
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 11
+          },
+          "width": {
+            "value": 2480
+          },
+          "height": {
+            "value": 331
+          },
+          "fill": {
+            "value": "#e6e6e6"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 11
+          },
+          "x2": {
+            "value": 14
+          },
+          "y2": {
+            "value": 1937
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 369.5
+          },
+          "y": {
+            "value": 11
+          },
+          "x2": {
+            "value": 369.5
+          },
+          "y2": {
+            "value": 1937
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1078
+          },
+          "y": {
+            "value": 177
+          },
+          "x2": {
+            "value": 1078
+          },
+          "y2": {
+            "value": 1937
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1786
+          },
+          "y": {
+            "value": 177
+          },
+          "x2": {
+            "value": 1786
+          },
+          "y2": {
+            "value": 1937
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2494
+          },
+          "y": {
+            "value": 11
+          },
+          "x2": {
+            "value": 2494
+          },
+          "y2": {
+            "value": 1937
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 11
+          },
+          "x2": {
+            "value": 2494
+          },
+          "y2": {
+            "value": 11
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 369.5
+          },
+          "y": {
+            "value": 177
+          },
+          "x2": {
+            "value": 2494
+          },
+          "y2": {
+            "value": 177
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 342
+          },
+          "x2": {
+            "value": 2494
+          },
+          "y2": {
+            "value": 342
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 875
+          },
+          "x2": {
+            "value": 2494
+          },
+          "y2": {
+            "value": 875
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 1406.5
+          },
+          "x2": {
+            "value": 2494
+          },
+          "y2": {
+            "value": 1406.5
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 1937
+          },
+          "x2": {
+            "value": 2494
+          },
+          "y2": {
+            "value": 1937
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.3
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 191
+          },
+          "y": {
+            "value": 173
+          },
+          "text": {
+            "value": "응답 유형"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1432
+          },
+          "y": {
+            "value": 92
+          },
+          "text": {
+            "value": "공에 작용하는 힘"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 724
+          },
+          "y": {
+            "value": 259
+          },
+          "text": {
+            "value": "올라갈 때"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1432
+          },
+          "y": {
+            "value": 259
+          },
+          "text": {
+            "value": "최고점에 있는 순간"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2140
+          },
+          "y": {
+            "value": 259
+          },
+          "text": {
+            "value": "내려올 때"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 191
+          },
+          "y": {
+            "value": 605
+          },
+          "text": {
+            "value": "(가)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 191
+          },
+          "y": {
+            "value": 1137
+          },
+          "text": {
+            "value": "(나)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 191
+          },
+          "y": {
+            "value": 1672
+          },
+          "text": {
+            "value": "(다)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x"
+          },
+          "y": {
+            "signal": "datum.y"
+          },
+          "x2": {
+            "signal": "datum.x"
+          },
+          "y2": {
+            "signal": "datum.y-datum.up*arrowScale+35"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 12.6
+          },
+          "opacity": {
+            "signal": "datum.up>0 ? 1 : 0"
+          }
+        }
+      },
+      "from": {
+        "data": "forces"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x"
+          },
+          "y": {
+            "signal": "datum.y-datum.up*arrowScale"
+          },
+          "angle": {
+            "value": -90
+          },
+          "path": {
+            "value": "M0 0L-63 -25.5L-51.66 0L-63 25.5Z"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "opacity": {
+            "signal": "datum.up>0 ? 1 : 0"
+          }
+        }
+      },
+      "from": {
+        "data": "forces"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x"
+          },
+          "y": {
+            "signal": "datum.y"
+          },
+          "x2": {
+            "signal": "datum.x"
+          },
+          "y2": {
+            "signal": "datum.y+datum.down*arrowScale-35"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 12.6
+          },
+          "opacity": {
+            "signal": "datum.down>0 ? 1 : 0"
+          }
+        }
+      },
+      "from": {
+        "data": "forces"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x"
+          },
+          "y": {
+            "signal": "datum.y+datum.down*arrowScale"
+          },
+          "angle": {
+            "value": 90
+          },
+          "path": {
+            "value": "M0 0L-63 -25.5L-51.66 0L-63 25.5Z"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "opacity": {
+            "signal": "datum.down>0 ? 1 : 0"
+          }
+        }
+      },
+      "from": {
+        "data": "forces"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x"
+          },
+          "y": {
+            "signal": "datum.y"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "signal": "4*(radius)*(radius)"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "x1": 0.3,
+              "y1": 0.42,
+              "r1": 0,
+              "x2": 0.4,
+              "y2": 0.45,
+              "r2": 0.64,
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "white"
+                },
+                {
+                  "offset": 1,
+                  "color": "#bdbdbd"
+                }
+              ]
+            }
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 4.25
+          }
+        }
+      },
+      "from": {
+        "data": "forces"
+      }
+    }
+  ],
+  "data": [
+    {
+      "name": "forces",
+      "values": [
+        {
+          "response": "가",
+          "phase": "상승",
+          "x": 722.5,
+          "y": 608.5,
+          "up": 176,
+          "down": 0
+        },
+        {
+          "response": "가",
+          "phase": "최고점",
+          "x": 1432,
+          "y": 608.5,
+          "up": 0,
+          "down": 0
+        },
+        {
+          "response": "가",
+          "phase": "하강",
+          "x": 2140,
+          "y": 608.5,
+          "up": 0,
+          "down": 176
+        },
+        {
+          "response": "나",
+          "phase": "상승",
+          "x": 722.5,
+          "y": 1186,
+          "up": 271,
+          "down": 176
+        },
+        {
+          "response": "나",
+          "phase": "최고점",
+          "x": 1432,
+          "y": 1186,
+          "up": 176,
+          "down": 176
+        },
+        {
+          "response": "나",
+          "phase": "하강",
+          "x": 2140,
+          "y": 1186,
+          "up": 129,
+          "down": 176
+        },
+        {
+          "response": "다",
+          "phase": "상승",
+          "x": 722.5,
+          "y": 1672,
+          "up": 0,
+          "down": 176
+        },
+        {
+          "response": "다",
+          "phase": "최고점",
+          "x": 1432,
+          "y": 1672,
+          "up": 0,
+          "down": 176
+        },
+        {
+          "response": "다",
+          "phase": "하강",
+          "x": 2140,
+          "y": 1672,
+          "up": 0,
+          "down": 176
+        }
+      ]
+    }
+  ]
+}

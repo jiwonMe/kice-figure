@@ -1,0 +1,1100 @@
+{
+  "figureVersion": 1,
+  "description": "남중 고도와 지평선·천정의 관계. 각 별은 관측자 O를 중심으로 천구 위에 위치.",
+  "page": {
+    "width": 2250,
+    "height": 916
+  },
+  "background": "white",
+  "signals": [
+    {
+      "name": "altA",
+      "bind": {"input": "range", "min": 0, "max": 90, "step": 0.1},
+      "value": 90,
+      "description": "별 A 고도(°)"
+    },
+    {
+      "name": "altB",
+      "bind": {"input": "range", "min": 0, "max": 90, "step": 0.1},
+      "value": 60,
+      "description": "별 B 고도(°)"
+    },
+    {
+      "name": "radius",
+      "value": 176,
+      "description": "천구 반지름"
+    }
+  ],
+  "data": [],
+  "scales": [],
+  "marks": [
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 487.90717
+          },
+          "y": {
+            "value": 662.77115
+          },
+          "outerRadius": {
+            "signal": "(radius)*2.44565"
+          },
+          "fill": {
+            "value": null
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 4.15761
+          },
+          "startAngle": {
+            "value": -1.5707963267948966
+          },
+          "endAngle": {
+            "value": 1.5707963267948966
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 487.90717
+          },
+          "y": {
+            "value": 662.77115
+          },
+          "x2": {
+            "value": 487.90717
+          },
+          "y2": {
+            "signal": "(271-radius)*2.44565"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.44565
+          },
+          "strokeDash": {
+            "value": [
+              12.22825,
+              7.33695
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 487.90717
+          },
+          "y": {
+            "value": 662.77115
+          },
+          "x2": {
+            "signal": "(199.5-radius*cos(altA*PI/180))*2.44565"
+          },
+          "y2": {
+            "signal": "(271-radius*sin(altA*PI/180))*2.44565"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.44565
+          },
+          "strokeDash": {
+            "value": [
+              12.22825,
+              7.33695
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(199.5-radius*cos(altA*PI/180))*2.44565"
+          },
+          "y": {
+            "signal": "(271-radius*sin(altA*PI/180))*2.44565"
+          },
+          "outerRadius": {
+            "value": 12.22825
+          },
+          "fill": {
+            "value": "black"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 487.90717
+          },
+          "y": {
+            "signal": "(248-radius)*2.44565"
+          },
+          "text": {
+            "value": "Z"
+          },
+          "fontSize": {
+            "value": 80.70645
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(199.5+(-1)*(radius+10))*2.44565"
+          },
+          "y": {
+            "value": 721.46675
+          },
+          "text": {
+            "value": "S"
+          },
+          "fontSize": {
+            "value": 80.70645
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(199.5+(0)*(radius+10))*2.44565"
+          },
+          "y": {
+            "value": 721.46675
+          },
+          "text": {
+            "value": "O"
+          },
+          "fontSize": {
+            "value": 80.70645
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(199.5+(1)*(radius+10))*2.44565"
+          },
+          "y": {
+            "value": 721.46675
+          },
+          "text": {
+            "value": "N"
+          },
+          "fontSize": {
+            "value": 80.70645
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 487.90717
+          },
+          "y": {
+            "value": 851.0862
+          },
+          "text": {
+            "value": "(가)"
+          },
+          "fontSize": {
+            "value": 83.1521
+          },
+          "font": {
+            "value": "kice:serif"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(199.5-radius*cos(altA*PI/180))*2.44565"
+          },
+          "y": {
+            "signal": "(271-radius*sin(altA*PI/180))*2.44565"
+          },
+          "x2": {
+            "signal": "(199.5-radius*cos(altA*PI/180)+(-34))*2.44565"
+          },
+          "y2": {
+            "signal": "(271-radius*sin(altA*PI/180)-16)*2.44565"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.69022
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(199.5-radius*cos(altA*PI/180)+(-68))*2.44565"
+          },
+          "y": {
+            "signal": "(271-radius*sin(altA*PI/180)-30)*2.44565"
+          },
+          "text": {
+            "value": "별 A"
+          },
+          "fontSize": {
+            "value": 73.3695
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1746.1941
+          },
+          "y": {
+            "value": 662.77115
+          },
+          "outerRadius": {
+            "signal": "(radius)*2.44565"
+          },
+          "fill": {
+            "value": null
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 4.15761
+          },
+          "startAngle": {
+            "value": -1.5707963267948966
+          },
+          "endAngle": {
+            "value": 1.5707963267948966
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1746.1941
+          },
+          "y": {
+            "value": 662.77115
+          },
+          "x2": {
+            "value": 1746.1941
+          },
+          "y2": {
+            "signal": "(271-radius)*2.44565"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.44565
+          },
+          "strokeDash": {
+            "value": [
+              12.22825,
+              7.33695
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1746.1941
+          },
+          "y": {
+            "value": 662.77115
+          },
+          "x2": {
+            "signal": "(714-radius*cos(altB*PI/180))*2.44565"
+          },
+          "y2": {
+            "signal": "(271-radius*sin(altB*PI/180))*2.44565"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.44565
+          },
+          "strokeDash": {
+            "value": [
+              12.22825,
+              7.33695
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(714-radius*cos(altB*PI/180))*2.44565"
+          },
+          "y": {
+            "signal": "(271-radius*sin(altB*PI/180))*2.44565"
+          },
+          "outerRadius": {
+            "value": 12.22825
+          },
+          "fill": {
+            "value": "black"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1746.1941
+          },
+          "y": {
+            "signal": "(248-radius)*2.44565"
+          },
+          "text": {
+            "value": "Z"
+          },
+          "fontSize": {
+            "value": 80.70645
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(714+(-1)*(radius+10))*2.44565"
+          },
+          "y": {
+            "value": 721.46675
+          },
+          "text": {
+            "value": "S"
+          },
+          "fontSize": {
+            "value": 80.70645
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(714+(0)*(radius+10))*2.44565"
+          },
+          "y": {
+            "value": 721.46675
+          },
+          "text": {
+            "value": "O"
+          },
+          "fontSize": {
+            "value": 80.70645
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(714+(1)*(radius+10))*2.44565"
+          },
+          "y": {
+            "value": 721.46675
+          },
+          "text": {
+            "value": "N"
+          },
+          "fontSize": {
+            "value": 80.70645
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1746.1941
+          },
+          "y": {
+            "value": 851.0862
+          },
+          "text": {
+            "value": "(나)"
+          },
+          "fontSize": {
+            "value": 83.1521
+          },
+          "font": {
+            "value": "kice:serif"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(714-radius*cos(altB*PI/180))*2.44565"
+          },
+          "y": {
+            "signal": "(271-radius*sin(altB*PI/180))*2.44565"
+          },
+          "x2": {
+            "signal": "(714-radius*cos(altB*PI/180)+(0))*2.44565"
+          },
+          "y2": {
+            "signal": "(271-radius*sin(altB*PI/180)-28)*2.44565"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.69022
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(714-radius*cos(altB*PI/180)+(0))*2.44565"
+          },
+          "y": {
+            "signal": "(271-radius*sin(altB*PI/180)-49)*2.44565"
+          },
+          "text": {
+            "value": "별 B"
+          },
+          "fontSize": {
+            "value": 73.3695
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1746.1941
+          },
+          "y": {
+            "value": 662.77115
+          },
+          "innerRadius": {
+            "value": 68.4782
+          },
+          "outerRadius": {
+            "value": 70.92385
+          },
+          "startAngle": {
+            "value": -1.5707963267948966
+          },
+          "endAngle": {
+            "signal": "-PI/2+altB*PI/180"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(714-53*cos(altB*PI/360))*2.44565"
+          },
+          "y": {
+            "signal": "(271-42*sin(altB*PI/360))*2.44565"
+          },
+          "text": {
+            "signal": "altB+'°'"
+          },
+          "fontSize": {
+            "value": 75.81515
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 913.45028
+          },
+          "y": {
+            "value": 12.22825
+          },
+          "x2": {
+            "value": 1320.651
+          },
+          "y2": {
+            "value": 403.53225
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.44565
+          },
+          "fill": {
+            "value": null
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 973.3687
+          },
+          "y": {
+            "value": 75.81515
+          },
+          "text": {
+            "value": "O"
+          },
+          "fontSize": {
+            "value": 78.2608
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1151.90115
+          },
+          "y": {
+            "value": 75.81515
+          },
+          "text": {
+            "value": ":  관측자"
+          },
+          "fontSize": {
+            "value": 70.92385
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 973.3687
+          },
+          "y": {
+            "value": 163.85855
+          },
+          "text": {
+            "value": "N"
+          },
+          "fontSize": {
+            "value": 78.2608
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1151.90115
+          },
+          "y": {
+            "value": 163.85855
+          },
+          "text": {
+            "value": ":  북점"
+          },
+          "fontSize": {
+            "value": 70.92385
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 973.3687
+          },
+          "y": {
+            "value": 251.90195
+          },
+          "text": {
+            "value": "S"
+          },
+          "fontSize": {
+            "value": 78.2608
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1151.90115
+          },
+          "y": {
+            "value": 251.90195
+          },
+          "text": {
+            "value": ":  남점"
+          },
+          "fontSize": {
+            "value": 70.92385
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 973.3687
+          },
+          "y": {
+            "value": 339.94535
+          },
+          "text": {
+            "value": "Z"
+          },
+          "fontSize": {
+            "value": 78.2608
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1151.90115
+          },
+          "y": {
+            "value": 339.94535
+          },
+          "text": {
+            "value": ":  천정"
+          },
+          "fontSize": {
+            "value": 70.92385
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    }
+  ]
+}

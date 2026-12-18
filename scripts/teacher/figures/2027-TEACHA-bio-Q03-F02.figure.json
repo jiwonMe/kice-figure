@@ -1,0 +1,558 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 945,
+    "height": 709
+  },
+  "description": "코끼리 사진을 성체와 새끼의 크기 관계 중심으로 재구성. 배경과 피부 묘사 생략. 원도의 구조를 재구성한 모식도이며, 명시된 눈금 외 도형 크기와 배치는 실측값이 아니다.",
+  "background": "white",
+  "signals": [
+    {
+      "name": "calfScale",
+      "value": 0.34,
+      "description": "성체 대비 새끼의 그림 배율"
+    },
+    {
+      "name": "adultScale",
+      "value": 1,
+      "description": "성체 배율"
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "width": {
+            "value": 945.0
+          },
+          "height": {
+            "value": 708.75
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#e1e1e1"
+                }
+              ]
+            }
+          },
+          "strokeWidth": {
+            "value": 0.0
+          },
+          "cornerRadius": {
+            "value": 0.0
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 284.7434
+          },
+          "width": {
+            "value": 945.0
+          },
+          "height": {
+            "value": 424.0066
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#ddd"
+                }
+              ]
+            }
+          },
+          "strokeWidth": {
+            "value": 0.0
+          },
+          "cornerRadius": {
+            "value": 0.0
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M17 -190Q-8 -150 17 -29L25 -48Q8 -93 17 -190Z"
+          },
+          "x": {
+            "value": 327.0197
+          },
+          "y": {
+            "value": 552.0789
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.6666666666666667
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#aaa"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(adultScale)*1.2434211"
+          },
+          "scaleY": {
+            "signal": "(adultScale)*1.2434211"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M24 -144L35 0H75Q50 -12 60 -100H169L147 0H185L209 -151Z"
+          },
+          "x": {
+            "value": 327.0197
+          },
+          "y": {
+            "value": 552.0789
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.6666666666666667
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#777"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(adultScale)*1.2434211"
+          },
+          "scaleY": {
+            "signal": "(adultScale)*1.2434211"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M12 -120Q-31 -293 182 -260Q339 -305 346 -142Q312 -18 374 -48L381 -39Q302 -7 318 -160L246 -167L226 -15L244 0H197L202 -115Q159 -79 115 -86L151 0H108Q90 -89 55 -91Q20 -90 12 -120Z"
+          },
+          "x": {
+            "value": 327.0197
+          },
+          "y": {
+            "value": 552.0789
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.6666666666666667
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#eee"
+                },
+                {
+                  "offset": 1,
+                  "color": "#777"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(adultScale)*1.2434211"
+          },
+          "scaleY": {
+            "signal": "(adultScale)*1.2434211"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M209 -260Q153 -166 250 -164Q287 -92 271 -229Z"
+          },
+          "x": {
+            "value": 327.0197
+          },
+          "y": {
+            "value": 552.0789
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.6666666666666667
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#aaa"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(adultScale)*1.2434211"
+          },
+          "scaleY": {
+            "signal": "(adultScale)*1.2434211"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M311 -151Q345 -83 413 -113Q350 -66 311 -151Z"
+          },
+          "x": {
+            "value": 327.0197
+          },
+          "y": {
+            "value": 552.0789
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.6666666666666667
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#fff"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(adultScale)*1.2434211"
+          },
+          "scaleY": {
+            "signal": "(adultScale)*1.2434211"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M301 -203Q308 -210 313 -201Q309 -197 301 -203Z"
+          },
+          "x": {
+            "value": 327.0197
+          },
+          "y": {
+            "value": 552.0789
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.6666666666666667
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#111"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(adultScale)*1.2434211"
+          },
+          "scaleY": {
+            "signal": "(adultScale)*1.2434211"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M17 -190Q-8 -150 17 -29L25 -48Q8 -93 17 -190Z"
+          },
+          "x": {
+            "value": 53.4671
+          },
+          "y": {
+            "value": 525.9671
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.6666666666666667
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#aaa"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(calfScale)*1.2434211"
+          },
+          "scaleY": {
+            "signal": "(calfScale)*1.2434211"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M24 -144L35 0H75Q50 -12 60 -100H169L147 0H185L209 -151Z"
+          },
+          "x": {
+            "value": 53.4671
+          },
+          "y": {
+            "value": 525.9671
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.6666666666666667
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#777"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(calfScale)*1.2434211"
+          },
+          "scaleY": {
+            "signal": "(calfScale)*1.2434211"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M12 -120Q-31 -293 182 -260Q339 -305 346 -142Q312 -18 374 -48L381 -39Q302 -7 318 -160L246 -167L226 -15L244 0H197L202 -115Q159 -79 115 -86L151 0H108Q90 -89 55 -91Q20 -90 12 -120Z"
+          },
+          "x": {
+            "value": 53.4671
+          },
+          "y": {
+            "value": 525.9671
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.6666666666666667
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#eee"
+                },
+                {
+                  "offset": 1,
+                  "color": "#777"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(calfScale)*1.2434211"
+          },
+          "scaleY": {
+            "signal": "(calfScale)*1.2434211"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M209 -260Q153 -166 250 -164Q287 -92 271 -229Z"
+          },
+          "x": {
+            "value": 53.4671
+          },
+          "y": {
+            "value": 525.9671
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.6666666666666667
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#aaa"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(calfScale)*1.2434211"
+          },
+          "scaleY": {
+            "signal": "(calfScale)*1.2434211"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M301 -203Q308 -210 313 -201Q309 -197 301 -203Z"
+          },
+          "x": {
+            "value": 53.4671
+          },
+          "y": {
+            "value": 525.9671
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.6666666666666667
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#111"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(calfScale)*1.2434211"
+          },
+          "scaleY": {
+            "signal": "(calfScale)*1.2434211"
+          }
+        }
+      }
+    }
+  ]
+}

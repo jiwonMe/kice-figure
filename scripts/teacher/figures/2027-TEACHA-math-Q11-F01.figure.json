@@ -1,0 +1,753 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1625,
+    "height": 1295
+  },
+  "background": "white",
+  "description": "타원 γ(t)=(a cos t,b sin t,0)의 법평면에 놓인 반지름 r의 원들이 만드는 관면. Γ±는 z=±r의 교선이다. 조판용 시점과 음영, 외곽 및 가려짐은 원 도판에 맞춘 근사 투영이며 실제 원근 투영이 아니다.",
+  "signals": [
+    {
+      "name": "a",
+      "bind": {"input": "range", "min": 2.6, "max": 3.2, "step": 0.01},
+      "value": 3,
+      "description": "중심 타원 장반경"
+    },
+    {
+      "name": "b",
+      "bind": {"input": "range", "min": 1.9, "max": 2.1, "step": 0.01},
+      "value": 2,
+      "description": "중심 타원 단반경"
+    },
+    {
+      "name": "r",
+      "bind": {"input": "range", "min": 0.25, "max": 1.1, "step": 0.01},
+      "value": 1,
+      "description": "법단면 원의 반지름 (0 < r < b²/a)"
+    },
+    {
+      "name": "zoom",
+      "bind": {"input": "range", "min": 0.5, "max": 1, "step": 0.01},
+      "value": 1,
+      "description": "투영 배율"
+    },
+    {
+      "name": "rx",
+      "update": "zoom*210*b"
+    },
+    {
+      "name": "ry",
+      "update": "zoom*94*a"
+    },
+    {
+      "name": "dz",
+      "update": "zoom*155*r"
+    },
+    {
+      "name": "outerX",
+      "update": "rx+zoom*210*r"
+    },
+    {
+      "name": "outerY",
+      "update": "ry+zoom*210*r"
+    },
+    {
+      "name": "hole",
+      "update": "max(0,ry-zoom*212*r)"
+    },
+    {
+      "name": "hx",
+      "update": "min(rx*0.78,zoom*225*sqrt(max(0,hole/70)))"
+    },
+    {
+      "name": "cx",
+      "update": "661-zoom*65*a"
+    },
+    {
+      "name": "cy",
+      "update": "646+zoom*83*a"
+    }
+  ],
+  "marks": [
+    {
+      "type": "path",
+      "name": "관면 바깥 윤곽",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "661"
+          },
+          "y": {
+            "signal": "646"
+          },
+          "path": {
+            "signal": "'M '+(-(outerX))+' 0 A '+(outerX)+' '+(outerY)+' 0 1 0 '+(outerX)+' 0 A '+(outerX)+' '+(outerY)+' 0 1 0 '+(-(outerX))+' 0 Z'"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "x1": 0.5,
+              "y1": 0.33,
+              "x2": 0.5,
+              "y2": 0.45,
+              "r2": 0.59,
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#bcbcbc"
+                },
+                {
+                  "offset": 0.38,
+                  "color": "#dcdcdc"
+                },
+                {
+                  "offset": 0.64,
+                  "color": "#ffffff"
+                },
+                {
+                  "offset": 0.85,
+                  "color": "#cccccc"
+                },
+                {
+                  "offset": 1,
+                  "color": "#f5f5f5"
+                }
+              ]
+            }
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 6
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "name": "아래 교선",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "661"
+          },
+          "y": {
+            "signal": "646+dz"
+          },
+          "path": {
+            "signal": "'M '+(-(rx))+' 0 A '+(rx)+' '+(ry)+' 0 1 0 '+(rx)+' 0 A '+(rx)+' '+(ry)+' 0 1 0 '+(-(rx))+' 0 Z'"
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "stroke": {
+            "value": "#555"
+          },
+          "strokeWidth": {
+            "value": 6
+          },
+          "opacity": {
+            "value": 0.37
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "name": "위 교선과 안쪽 면",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "661"
+          },
+          "y": {
+            "signal": "646-dz"
+          },
+          "path": {
+            "signal": "'M '+(-(rx))+' 0 A '+(rx)+' '+(ry)+' 0 1 0 '+(rx)+' 0 A '+(rx)+' '+(ry)+' 0 1 0 '+(-(rx))+' 0 Z'"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "x1": 0.5,
+              "y1": 0.33,
+              "x2": 0.5,
+              "y2": 0.45,
+              "r2": 0.59,
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#999999"
+                },
+                {
+                  "offset": 0.72,
+                  "color": "#cacaca"
+                },
+                {
+                  "offset": 1,
+                  "color": "#cacaca"
+                }
+              ]
+            }
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 6
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "name": "안쪽 개구부",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 661
+          },
+          "y": {
+            "value": 646
+          },
+          "path": {
+            "signal": "'M '+(-hx)+' 0 Q 0 '+(-2*hole)+' '+hx+' 0 Q 0 '+(2*hole)+' '+(-hx)+' 0 Z'"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 6
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "name": "법단면 실선",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx"
+          },
+          "y": {
+            "signal": "cy"
+          },
+          "angle": {
+            "value": 7
+          },
+          "path": {
+            "signal": "'M 0 '+(-210*r*zoom)+' A '+(83*r*zoom)+' '+(210*r*zoom)+' 0 0 0 0 '+(210*r*zoom)"
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 7
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "name": "법단면 숨은선",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx"
+          },
+          "y": {
+            "signal": "cy"
+          },
+          "angle": {
+            "value": 7
+          },
+          "path": {
+            "signal": "'M 0 '+(-210*r*zoom)+' A '+(83*r*zoom)+' '+(210*r*zoom)+' 0 0 1 0 '+(210*r*zoom)"
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 3
+          },
+          "strokeDash": {
+            "value": [
+              13,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "innerLeader",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1016
+          },
+          "y": {
+            "value": 119
+          },
+          "x2": {
+            "signal": "661+rx*.36"
+          },
+          "y2": {
+            "signal": "646-dz-ry*.44"
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "inner",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1009
+          },
+          "y": {
+            "value": 60
+          },
+          "text": {
+            "value": "S"
+          },
+          "fontSize": {
+            "value": 102
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Times New Roman"
+          },
+          "fill": {
+            "value": "#191919"
+          },
+          "fontStyle": {
+            "value": "italic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "innerIndex",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1060
+          },
+          "y": {
+            "value": 97
+          },
+          "text": {
+            "value": "0"
+          },
+          "fontSize": {
+            "value": 64
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Times New Roman"
+          },
+          "fill": {
+            "value": "#191919"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "upperLeader",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1373
+          },
+          "y": {
+            "value": 213
+          },
+          "x2": {
+            "signal": "661+rx*cos(.31)"
+          },
+          "y2": {
+            "signal": "646-dz-ry*sin(.31)"
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "upper",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1431
+          },
+          "y": {
+            "value": 184
+          },
+          "text": {
+            "value": "Γ"
+          },
+          "fontSize": {
+            "value": 102
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Times New Roman"
+          },
+          "fill": {
+            "value": "#191919"
+          },
+          "fontStyle": {
+            "value": "italic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "upperIndex",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1482
+          },
+          "y": {
+            "value": 221
+          },
+          "text": {
+            "value": "+"
+          },
+          "fontSize": {
+            "value": 64
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Times New Roman"
+          },
+          "fill": {
+            "value": "#191919"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "outerLeader",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1498
+          },
+          "y": {
+            "value": 532
+          },
+          "x2": {
+            "signal": "661+outerX*.83"
+          },
+          "y2": {
+            "signal": "646+.14*outerY"
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "outer",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1546
+          },
+          "y": {
+            "value": 527
+          },
+          "text": {
+            "value": "S"
+          },
+          "fontSize": {
+            "value": 102
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Times New Roman"
+          },
+          "fill": {
+            "value": "#191919"
+          },
+          "fontStyle": {
+            "value": "italic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "outerIndex",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1597
+          },
+          "y": {
+            "value": 564
+          },
+          "text": {
+            "value": "1"
+          },
+          "fontSize": {
+            "value": 64
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Times New Roman"
+          },
+          "fill": {
+            "value": "#191919"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "lowerLeader",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1199
+          },
+          "y": {
+            "value": 1132
+          },
+          "x2": {
+            "signal": "661+rx*cos(.68)"
+          },
+          "y2": {
+            "signal": "646+dz+ry*sin(.68)"
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "lower",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1253
+          },
+          "y": {
+            "value": 1165
+          },
+          "text": {
+            "value": "Γ"
+          },
+          "fontSize": {
+            "value": 102
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Times New Roman"
+          },
+          "fill": {
+            "value": "#191919"
+          },
+          "fontStyle": {
+            "value": "italic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "lowerIndex",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1304
+          },
+          "y": {
+            "value": 1202
+          },
+          "text": {
+            "value": "−"
+          },
+          "fontSize": {
+            "value": 64
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Times New Roman"
+          },
+          "fill": {
+            "value": "#191919"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "sectionLeader",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 151
+          },
+          "y": {
+            "value": 1174
+          },
+          "x2": {
+            "signal": "cx-83*r*zoom*cos(.122)"
+          },
+          "y2": {
+            "signal": "cy-83*r*zoom*sin(.122)"
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "section",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 98
+          },
+          "y": {
+            "value": 1215
+          },
+          "text": {
+            "value": "C"
+          },
+          "fontSize": {
+            "value": 102
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Times New Roman"
+          },
+          "fill": {
+            "value": "#191919"
+          },
+          "fontStyle": {
+            "value": "italic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "sectionIndex",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 149
+          },
+          "y": {
+            "value": 1252
+          },
+          "text": {
+            "value": "0"
+          },
+          "fontSize": {
+            "value": 64
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Times New Roman"
+          },
+          "fill": {
+            "value": "#191919"
+          }
+        }
+      }
+    }
+  ]
+}

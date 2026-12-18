@@ -1,0 +1,186 @@
+[
+  {
+    "code": "math", "subject": "수학", "area": "수학", "part": "A",
+    "url": "https://cdn.kice.re.kr/27middle-im/27middle-im_3_2a.pdf",
+    "sha256": "fd77e816071b9959b7e18c38f31d5e78579ea41d83fdd7a6a82977c69355f788",
+    "panels": [
+      {"page":3,"question":5,"images":[1,2],"title":"수업 자료"},
+      {"page":3,"question":5,"images":[3],"title":"수업 활동"},
+      {"page":6,"question":11,"images":[1,2],"title":"회전면과 곡선"}
+    ]
+  },
+  {
+    "code": "math", "subject": "수학", "area": "수학", "part": "B",
+    "url": "https://cdn.kice.re.kr/27middle-im/27middle-im_3_3b.pdf",
+    "sha256": "e500db20e32b8cbc2903d58e8e6eabdb9b4137b7e6494c92aee0a6070ce22237",
+    "panels": [
+      {"page":1,"question":1,"images":[1,2],"title":"수업 자료"},
+      {"page":2,"question":3,"images":[1],"title":"외부의 점과 원"},
+      {"page":2,"question":3,"images":[2],"title":"보조원과 두 접선"},
+      {"page":2,"question":3,"images":[3],"title":"접점과 반지름"},
+      {"page":3,"question":5,"images":[1],"title":"학습 기록"},
+      {"page":3,"question":5,"images":[2],"title":"단계 흐름도"}
+    ]
+  },
+  {
+    "code": "physics", "subject": "물리", "area": "과학", "part": "A",
+    "url": "https://cdn.kice.re.kr/27middle-im/27middle-im_4_2a.pdf",
+    "sha256": "e64cb061d857b50a0d2680c092a8b30a83a34d6677775033e36a62e9b196977a",
+    "panels": [
+      {"page":1,"question":2,"images":[1,2],"title":"용수철과 감쇠 진동"},
+      {"page":2,"question":3,"images":[1,2],"title":"구의 굴절과 반사"},
+      {"page":2,"question":4,"images":[3],"title":"입자 운동"},
+      {"page":3,"question":5,"images":[2,3],"title":"원운동 실험 장치"},
+      {"page":3,"question":5,"images":[1],"title":"구심력 실험 그래프"},
+      {"page":5,"question":8,"images":[1,2],"title":"막대의 회전"},
+      {"page":6,"question":9,"images":[1],"title":"이상 기체의 압력과 부피 순환"},
+      {"page":6,"question":10,"images":[2],"title":"자기장과 원형 도선"},
+      {"page":7,"question":12,"images":[1],"title":"이중 슬릿 간섭"}
+    ]
+  },
+  {
+    "code": "physics", "subject": "물리", "area": "과학", "part": "B",
+    "url": "https://cdn.kice.re.kr/27middle-im/27middle-im_4_3b.pdf",
+    "sha256": "80bcb19cdee7162be3223d0fcc4d031fedd967ba369f195756d96b79e88d2557",
+    "panels": [
+      {"page":1,"question":1,"images":[1],"title":"자기장 벡터"},
+      {"page":1,"question":2,"images":[2],"title":"두 점광원"},
+      {"page":2,"question":3,"images":[1],"title":"운동 비교"},
+      {"page":5,"question":6,"images":[1],"title":"충돌 전후"},
+      {"page":5,"question":7,"images":[2],"title":"경사면 위의 원판"},
+      {"page":6,"question":8,"images":[1],"title":"저항과 전지 회로"},
+      {"page":6,"question":9,"images":[2,3],"title":"행성과 궤도"},
+      {"page":7,"question":10,"images":[1],"title":"도체 구와 두 겹의 유전체"}
+    ]
+  },
+  {
+    "code": "chem", "subject": "화학", "area": "과학", "part": "A",
+    "url": "https://cdn.kice.re.kr/27middle-im/27middle-im_5_2a.pdf",
+    "sha256": "01175de1c9d0e5d90e4076ce006b43a1df7c3f91093e5777f9544ad81edc5b96",
+    "panels": [
+      {"page":1,"question":1,"images":[1],"title":"기체 용기"},
+      {"page":1,"question":2,"images":[2],"title":"시간에 따른 농도"},
+      {"page":2,"question":4,"images":[1],"title":"전기분해 장치 1"},
+      {"page":2,"question":4,"images":[2],"title":"전기분해 장치 2"},
+      {"page":4,"question":8,"images":[1],"title":"분자 궤도"}
+    ]
+  },
+  {
+    "code": "chem", "subject": "화학", "area": "과학", "part": "B",
+    "url": "https://cdn.kice.re.kr/27middle-im/27middle-im_5_3b.pdf",
+    "sha256": "47e41034986e1555e4cbb0b7e2d119a82e7c45822ed5ea6e3fd6b023e2010c7d",
+    "panels": [
+      {"page":1,"question":1,"images":[1],"title":"적외선 스펙트럼"},
+      {"page":1,"question":1,"images":[2,3],"title":"핵자기 공명 스펙트럼"},
+      {"page":4,"question":7,"images":[1],"title":"오겔 도표"},
+      {"page":4,"question":8,"images":[2],"title":"질소 산소 결합 차수"},
+      {"page":5,"question":9,"images":[1],"title":"카르노 순환"}
+    ]
+  },
+  {
+    "code": "bio", "subject": "생물", "area": "과학", "part": "A",
+    "url": "https://cdn.kice.re.kr/27middle-im/27middle-im_6_2a.pdf",
+    "sha256": "dd864d0875e94445a4ef3aa3546411dcfa6b618dae668ec6f11c14734edab68f",
+    "panels": [
+      {"page":1,"question":1,"images":[1],"title":"균류 구조"},
+      {"page":1,"question":1,"images":[2],"title":"균류 생활사"},
+      {"page":1,"question":2,"images":[3],"title":"열매 구조 1"},
+      {"page":1,"question":2,"images":[4],"title":"열매 구조 2"},
+      {"page":2,"question":3,"images":[1],"title":"생물 생활사 비교 1"},
+      {"page":2,"question":3,"images":[2],"title":"생물 생활사 비교 2"},
+      {"page":2,"question":4,"images":[3,4],"title":"조류 구조"},
+      {"page":5,"question":8,"images":[1,2],"title":"세포막 모식도"},
+      {"page":6,"question":9,"images":[1,2],"title":"DNA 수선 모식도 1"},
+      {"page":6,"question":9,"images":[3],"title":"DNA 수선 모식도 2"},
+      {"page":6,"question":10,"images":[4,5],"title":"전기영동 분포"},
+      {"page":7,"question":12,"images":[1,2],"title":"면역세포 모식도"}
+    ]
+  },
+  {
+    "code": "bio", "subject": "생물", "area": "과학", "part": "B",
+    "url": "https://cdn.kice.re.kr/27middle-im/27middle-im_6_3b.pdf",
+    "sha256": "926b04db9afd5f324aa7e0b658039598efbf0ec083642d2836ae9b529eedd5a9",
+    "panels": [
+      {"page":1,"question":1,"images":[1],"title":"뉴클레오솜"},
+      {"page":1,"question":2,"images":[2,3],"title":"소장 융모"},
+      {"page":4,"question":6,"images":[1],"title":"염색체 모식도"},
+      {"page":5,"question":8,"images":[1,2],"title":"기공과 시간 그래프"},
+      {"page":6,"question":9,"images":[1,2],"title":"광합성 그래프"},
+      {"page":6,"question":10,"images":[3,4],"title":"세포 반응 모식도"}
+    ]
+  },
+  {
+    "code": "earth", "subject": "지구과학", "area": "과학", "part": "A",
+    "url": "https://cdn.kice.re.kr/27middle-im/27middle-im_7_2a.pdf",
+    "sha256": "f57a25f95755a585a36da4302e30b25ce19fda582bb4a7ddde17c3ba7f3a5f66",
+    "panels": [
+      {"page":1,"question":2,"images":[1],"title":"중력 이상"},
+      {"page":2,"question":3,"images":[1],"title":"항성의 초점과 행성의 타원 궤도"},
+      {"page":2,"question":4,"images":[2],"title":"편서풍 파동"},
+      {"page":3,"question":5,"images":[1],"title":"해수 실험 장치"},
+      {"page":4,"question":6,"images":[1],"title":"별의 등급과 분광형"},
+      {"page":5,"question":8,"images":[1],"title":"지층 사진"},
+      {"page":6,"question":9,"images":[1,2],"title":"해류와 속도"},
+      {"page":6,"question":10,"images":[3,4],"title":"상태 변화 그래프"},
+      {"page":7,"question":11,"images":[1],"title":"해류의 궤적"}
+    ]
+  },
+  {
+    "code": "earth", "subject": "지구과학", "area": "과학", "part": "B",
+    "url": "https://cdn.kice.re.kr/27middle-im/27middle-im_7_3b.pdf",
+    "sha256": "b82e685e591525a66ad6172db8362af5f3b3633fa1fac4afa6ae100d31c0ff83",
+    "panels": [
+      {"page":1,"question":1,"images":[1],"title":"지진파 전파"},
+      {"page":1,"question":1,"images":[2],"title":"단층면"},
+      {"page":1,"question":1,"images":[3],"title":"초동 분포"},
+      {"page":3,"question":5,"images":[1,2],"title":"대기와 지표"},
+      {"page":4,"question":6,"images":[1],"title":"하성 퇴적 환경"},
+      {"page":4,"question":7,"images":[2],"title":"별의 흡수 스펙트럼"},
+      {"page":5,"question":8,"images":[1,2],"title":"광물의 상평형"},
+      {"page":6,"question":10,"images":[1],"title":"천구와 별의 위치"},
+      {"page":6,"question":11,"images":[2,3],"title":"성층권 단면도"}
+    ]
+  },
+  {
+    "code": "social", "subject": "일반사회", "area": "사회", "part": "A",
+    "url": "https://cdn.kice.re.kr/27middle-im/27middle-im_8_2a.pdf",
+    "sha256": "ed4d5f96724d470a3b482ed5d191b4dc912b8c4abef3fc09f25c065338ac03b1",
+    "panels": [
+      {"page":3,"question":5,"clip":[97,225,409,606],"title":"교수 학습 및 평가 계획"}
+    ]
+  },
+  {
+    "code": "social", "subject": "일반사회", "area": "사회", "part": "B",
+    "url": "https://cdn.kice.re.kr/27middle-im/27middle-im_8_3b.pdf",
+    "sha256": "1ccca4921c9c3767c353ce3be914acd0effebdbf65c90bab044e01a455d0cadf",
+    "panels": [
+      {"page":3,"question":5,"clip":[105,616,402,823],"title":"가치 탐구 단계"}
+    ]
+  },
+  {
+    "code": "geo", "subject": "지리", "area": "사회", "part": "A",
+    "url": "https://cdn.kice.re.kr/27middle-im/27middle-im_10_2a.pdf",
+    "sha256": "a4e99389df8acd8c1432e322b4b0c3a80f7c111d708901d605148dc55de4bd59",
+    "panels": [
+      {"page":1,"question":1,"images":[1,2],"title":"종족 마을 경관"},
+      {"page":2,"question":3,"images":[1],"title":"주향 이동 단층"},
+      {"page":2,"question":4,"images":[2],"title":"세계 소득 변화"},
+      {"page":3,"question":6,"images":[1],"title":"젠트리피케이션"},
+      {"page":4,"question":7,"images":[1],"title":"하계망의 발달"},
+      {"page":4,"question":8,"images":[2,3],"title":"세계지도 투영"},
+      {"page":7,"question":12,"images":[1,2],"title":"기후 그래프"}
+    ]
+  },
+  {
+    "code": "geo", "subject": "지리", "area": "사회", "part": "B",
+    "url": "https://cdn.kice.re.kr/27middle-im/27middle-im_10_3b.pdf",
+    "sha256": "227cfc94d7d0f644b9c3c0689f49687d8b93e777c7d6f0cf7c5e14ea3df8cf82",
+    "panels": [
+      {"page":1,"question":2,"images":[1],"title":"공간 단위와 경계 설정 효과"},
+      {"page":3,"question":5,"images":[1],"title":"시기별 지형 형성 비교"},
+      {"page":3,"question":6,"images":[2,3],"title":"인구 변화 모형"},
+      {"page":5,"question":8,"images":[1,2],"title":"강수량과 유량"},
+      {"page":7,"question":11,"images":[1,2],"title":"지중해 연안 지도"}
+    ]
+  }
+]

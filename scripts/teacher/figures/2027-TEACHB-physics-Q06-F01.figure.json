@@ -1,0 +1,615 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1284,
+    "height": 461
+  },
+  "background": "white",
+  "description": "중성 파이온 붕괴 전과 후. 두 광자는 x축을 따라 반대 방향으로 진행한다. 파형과 화살표 길이는 모식적이다.",
+  "signals": [
+    {
+      "name": "radius",
+      "value": 35,
+      "description": "파이온 반지름"
+    },
+    {
+      "name": "flight",
+      "value": 214,
+      "description": "입사 방향 화살표 길이 (중심 기준)"
+    },
+    {
+      "name": "waveHeight",
+      "value": 19.5,
+      "description": "광자 파형 진폭"
+    },
+    {
+      "name": "pitchLeft",
+      "value": 42.5,
+      "description": "γ₂ 파형 주기 길이"
+    },
+    {
+      "name": "pitchRight",
+      "value": 42.5,
+      "description": "γ₁ 파형 주기 길이"
+    },
+    {
+      "name": "separation",
+      "value": 74.6,
+      "description": "두 파형 사이 간격"
+    }
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 139
+          },
+          "y": {
+            "value": 49
+          },
+          "text": {
+            "value": "붕괴 전"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1013
+          },
+          "y": {
+            "value": 49
+          },
+          "text": {
+            "value": "붕괴 후"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 37
+          },
+          "y": {
+            "value": 221
+          },
+          "text": {
+            "value": "*π*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 89
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 79
+          },
+          "y": {
+            "value": 192
+          },
+          "text": {
+            "value": "0"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 60
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 55
+          },
+          "y": {
+            "value": 397
+          },
+          "text": {
+            "value": "*m*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 85
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 54
+          },
+          "y": {
+            "value": 327
+          },
+          "x2": {
+            "signal": "(54+flight)-28.05*cos((0)*PI/180)"
+          },
+          "y2": {
+            "signal": "(327)-28.05*sin((0)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.8
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "54+flight"
+          },
+          "y": {
+            "value": 327
+          },
+          "angle": {
+            "value": 0
+          },
+          "path": {
+            "value": "M0 0L-51 -13.5L-51 0L-51 13.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 54
+          },
+          "y": {
+            "value": 327
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "signal": "4*(radius)*(radius)"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "x1": 0.3,
+              "y1": 0.42,
+              "r1": 0,
+              "x2": 0.4,
+              "y2": 0.45,
+              "r2": 0.64,
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "white"
+                },
+                {
+                  "offset": 1,
+                  "color": "#bdbdbd"
+                }
+              ]
+            }
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.4
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 383
+          },
+          "y": {
+            "value": 409.5
+          },
+          "x2": {
+            "signal": "(573)-22.55*cos((0)*PI/180)"
+          },
+          "y2": {
+            "signal": "(409.5)-22.55*sin((0)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.3
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 573
+          },
+          "y": {
+            "value": 409.5
+          },
+          "angle": {
+            "value": 0
+          },
+          "path": {
+            "value": "M0 0L-41 -12.5L-32.8 0L-41 12.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 612
+          },
+          "y": {
+            "value": 401
+          },
+          "text": {
+            "value": "*x*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 87
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1013-(separation/2+datum.cycle*pitchLeft)"
+          },
+          "y": {
+            "signal": "329+waveHeight*sin(datum.cycle*2*PI)*min(1,(3.75-datum.cycle)*2)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.8
+          }
+        }
+      },
+      "from": {
+        "data": "phase"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1013-(separation/2+3.75*pitchLeft)"
+          },
+          "y": {
+            "value": 329
+          },
+          "x2": {
+            "signal": "(1013-(separation/2+3.75*pitchLeft)-63)-28.05*cos((180)*PI/180)"
+          },
+          "y2": {
+            "signal": "(329)-28.05*sin((180)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.8
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1013-(separation/2+3.75*pitchLeft)-63"
+          },
+          "y": {
+            "value": 329
+          },
+          "angle": {
+            "value": 180
+          },
+          "path": {
+            "value": "M0 0L-51 -14.0L-51 0L-51 14.0Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1013-(separation/2+1.65*pitchLeft)"
+          },
+          "y": {
+            "value": 210
+          },
+          "text": {
+            "value": "*γ*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 79
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1013-(separation/2+1.65*pitchLeft)+36"
+          },
+          "y": {
+            "value": 248
+          },
+          "text": {
+            "value": "2"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 60
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1013+(separation/2+datum.cycle*pitchRight)"
+          },
+          "y": {
+            "signal": "329+waveHeight*sin(datum.cycle*2*PI)*min(1,(3.75-datum.cycle)*2)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.8
+          }
+        }
+      },
+      "from": {
+        "data": "phase"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1013+(separation/2+3.75*pitchRight)"
+          },
+          "y": {
+            "value": 329
+          },
+          "x2": {
+            "signal": "(1013+(separation/2+3.75*pitchRight)+63)-28.05*cos((0)*PI/180)"
+          },
+          "y2": {
+            "signal": "(329)-28.05*sin((0)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.8
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1013+(separation/2+3.75*pitchRight)+63"
+          },
+          "y": {
+            "value": 329
+          },
+          "angle": {
+            "value": 0
+          },
+          "path": {
+            "value": "M0 0L-51 -14.0L-51 0L-51 14.0Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1013+(separation/2+1.65*pitchRight)"
+          },
+          "y": {
+            "value": 210
+          },
+          "text": {
+            "value": "*γ*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 79
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1013+(separation/2+1.65*pitchRight)+36"
+          },
+          "y": {
+            "value": 248
+          },
+          "text": {
+            "value": "1"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 60
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    }
+  ],
+  "data": [
+    {
+      "name": "phase",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": 3.751,
+          "step": 0.025,
+          "as": "cycle"
+        }
+      ]
+    }
+  ]
+}

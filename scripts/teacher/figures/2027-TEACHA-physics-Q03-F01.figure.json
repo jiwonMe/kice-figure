@@ -1,0 +1,586 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1725,
+    "height": 1578
+  },
+  "background": "white",
+  "description": "구의 굴절·내부 반사 모식도. 입사각과 굴절률 비로 스넬 법칙과 반사 법칙을 적용하여 세 교점과 편향각 D를 계산한다. 초기 각과 굴절률 비는 원도 형태에 맞춘 예시이며 측정값이 아니다.",
+  "signals": [
+    {
+      "name": "radius",
+      "bind": {"input": "range", "min": 90, "max": 231, "step": 0.1},
+      "value": 203.7,
+      "description": "구 반지름 (도면 단위)"
+    },
+    {
+      "name": "incidence",
+      "bind": {"input": "range", "min": 1, "max": 89, "step": 0.1},
+      "value": 70,
+      "description": "입사각 θ (°)"
+    },
+    {
+      "name": "indexRatio",
+      "bind": {"input": "range", "min": 1, "max": 3, "step": 0.001},
+      "value": 1.293,
+      "description": "굴절률 비 n (1 이상)"
+    },
+    {
+      "name": "theta",
+      "update": "incidence*PI/180"
+    },
+    {
+      "name": "phi",
+      "update": "asin(sin(theta)/indexRatio)"
+    },
+    {
+      "name": "a",
+      "update": "theta-PI"
+    },
+    {
+      "name": "b",
+      "update": "a+PI-2*phi"
+    },
+    {
+      "name": "e",
+      "update": "b+PI-2*phi"
+    },
+    {
+      "name": "departure",
+      "update": "e+theta"
+    },
+    {
+      "name": "ax",
+      "update": "297+radius*cos(a)"
+    },
+    {
+      "name": "ay",
+      "update": "415.5+radius*sin(a)"
+    },
+    {
+      "name": "bx",
+      "update": "297+radius*cos(b)"
+    },
+    {
+      "name": "by",
+      "update": "415.5+radius*sin(b)"
+    },
+    {
+      "name": "ex",
+      "update": "297+radius*cos(e)"
+    },
+    {
+      "name": "ey",
+      "update": "415.5+radius*sin(e)"
+    },
+    {
+      "name": "crossX",
+      "update": "ex+(ay-ey)*cos(departure)/max(0.0001,sin(departure))"
+    }
+  ],
+  "marks": [
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {"value": 602.7353},
+          "y": {"value": 843.2206},
+          "shape": {"value": "circle"},
+          "size": {"signal": "pow(2*2.0294118*(radius),2)"},
+          "fill": {"value": "#e6e6e6"},
+          "strokeWidth": {"value": 3.2471},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 62.9118},
+          "y": {"value": 843.2206},
+          "x2": {"signal": "((810)-15.54*cos(atan2((415.5)-(415.5),(810)-(31))))*2.0294118"},
+          "y2": {"signal": "((415.5)-15.54*sin(atan2((415.5)-(415.5),(810)-(31))))*2.0294118"},
+          "strokeWidth": {"value": 3.2471},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {"value": 1643.8236},
+          "y": {"value": 843.2206},
+          "angle": {"signal": "(atan2((415.5)-(415.5),(810)-(31)))*180/PI"},
+          "path": {"value": "M0,0 L-42.62,13.64 Q-24.29,0 -42.62,-13.64Z"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 602.7353},
+          "y": {"value": 1566.7059},
+          "x2": {"signal": "((297)-15.54*cos(atan2((21)-(772),(297)-(297))))*2.0294118"},
+          "y2": {"signal": "((21)-15.54*sin(atan2((21)-(772),(297)-(297))))*2.0294118"},
+          "strokeWidth": {"value": 3.2471},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {"value": 602.7353},
+          "y": {"value": 42.6176},
+          "angle": {"signal": "(atan2((21)-(772),(297)-(297)))*180/PI"},
+          "path": {"value": "M0,0 L-42.62,13.64 Q-24.29,0 -42.62,-13.64Z"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1619.4706},
+          "y": {"value": 880.7647},
+          "text": {"value": "*x*"},
+          "fontSize": {"value": 85.2353},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 572.2941},
+          "y": {"value": 62.9118},
+          "text": {"value": "*y*"},
+          "fontSize": {"value": 85.2353},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 558.0882},
+          "y": {"value": 886.853},
+          "text": {"value": "O"},
+          "fontSize": {"value": 85.2353},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 379.5},
+          "y": {"value": 1073.5588},
+          "text": {"value": "*n*"},
+          "fontSize": {"value": 85.2353},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {"value": 602.7353},
+          "y": {"value": 843.2206},
+          "shape": {"value": "circle"},
+          "size": {"value": 807.2284},
+          "fill": {"value": "#000"},
+          "strokeWidth": {"value": 0.0}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 602.7353},
+          "y": {"value": 843.2206},
+          "x2": {"signal": "(297+(radius+132)*cos(a))*2.0294118"},
+          "y2": {"signal": "(415.5+(radius+132)*sin(a))*2.0294118"},
+          "strokeWidth": {"value": 2.5368},
+          "stroke": {"value": "#000"},
+          "strokeDash": {
+            "value": [
+              12.1765,
+              8.1176
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "(297+(radius/2+-3)*cos(a)-(-9)*sin(a))*2.0294118"},
+          "y": {"signal": "(415.5+(radius/2+-3)*sin(a)+(-9)*cos(a))*2.0294118"},
+          "x2": {"signal": "(297+(radius/2+-3)*cos(a)-(9)*sin(a))*2.0294118"},
+          "y2": {"signal": "(415.5+(radius/2+-3)*sin(a)+(9)*cos(a))*2.0294118"},
+          "strokeWidth": {"value": 3.0441},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "(297+(radius/2+3)*cos(a)-(-9)*sin(a))*2.0294118"},
+          "y": {"signal": "(415.5+(radius/2+3)*sin(a)+(-9)*cos(a))*2.0294118"},
+          "x2": {"signal": "(297+(radius/2+3)*cos(a)-(9)*sin(a))*2.0294118"},
+          "y2": {"signal": "(415.5+(radius/2+3)*sin(a)+(9)*cos(a))*2.0294118"},
+          "strokeWidth": {"value": 3.0441},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 602.7353},
+          "y": {"value": 843.2206},
+          "x2": {"signal": "(297+(radius+0)*cos(b))*2.0294118"},
+          "y2": {"signal": "(415.5+(radius+0)*sin(b))*2.0294118"},
+          "strokeWidth": {"value": 2.5368},
+          "stroke": {"value": "#000"},
+          "strokeDash": {
+            "value": [
+              12.1765,
+              8.1176
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "(297+(radius/2+-3)*cos(b)-(-9)*sin(b))*2.0294118"},
+          "y": {"signal": "(415.5+(radius/2+-3)*sin(b)+(-9)*cos(b))*2.0294118"},
+          "x2": {"signal": "(297+(radius/2+-3)*cos(b)-(9)*sin(b))*2.0294118"},
+          "y2": {"signal": "(415.5+(radius/2+-3)*sin(b)+(9)*cos(b))*2.0294118"},
+          "strokeWidth": {"value": 3.0441},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "(297+(radius/2+3)*cos(b)-(-9)*sin(b))*2.0294118"},
+          "y": {"signal": "(415.5+(radius/2+3)*sin(b)+(-9)*cos(b))*2.0294118"},
+          "x2": {"signal": "(297+(radius/2+3)*cos(b)-(9)*sin(b))*2.0294118"},
+          "y2": {"signal": "(415.5+(radius/2+3)*sin(b)+(9)*cos(b))*2.0294118"},
+          "strokeWidth": {"value": 3.0441},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 602.7353},
+          "y": {"value": 843.2206},
+          "x2": {"signal": "(297+(radius+65)*cos(e))*2.0294118"},
+          "y2": {"signal": "(415.5+(radius+65)*sin(e))*2.0294118"},
+          "strokeWidth": {"value": 2.5368},
+          "stroke": {"value": "#000"},
+          "strokeDash": {
+            "value": [
+              12.1765,
+              8.1176
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "(297+(radius/2+-3)*cos(e)-(-9)*sin(e))*2.0294118"},
+          "y": {"signal": "(415.5+(radius/2+-3)*sin(e)+(-9)*cos(e))*2.0294118"},
+          "x2": {"signal": "(297+(radius/2+-3)*cos(e)-(9)*sin(e))*2.0294118"},
+          "y2": {"signal": "(415.5+(radius/2+-3)*sin(e)+(9)*cos(e))*2.0294118"},
+          "strokeWidth": {"value": 3.0441},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "(297+(radius/2+3)*cos(e)-(-9)*sin(e))*2.0294118"},
+          "y": {"signal": "(415.5+(radius/2+3)*sin(e)+(-9)*cos(e))*2.0294118"},
+          "x2": {"signal": "(297+(radius/2+3)*cos(e)-(9)*sin(e))*2.0294118"},
+          "y2": {"signal": "(415.5+(radius/2+3)*sin(e)+(9)*cos(e))*2.0294118"},
+          "strokeWidth": {"value": 3.0441},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "(ax)*2.0294118"},
+          "y": {"signal": "(ay)*2.0294118"},
+          "x2": {"value": 1643.8236},
+          "y2": {"signal": "(ay)*2.0294118"},
+          "strokeWidth": {"value": 2.6382},
+          "stroke": {"value": "#000"},
+          "strokeDash": {
+            "value": [
+              12.1765,
+              8.1176
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "(ex+250*cos(departure))*2.0294118"},
+          "y": {"signal": "(ey+250*sin(departure))*2.0294118"},
+          "x2": {"signal": "(crossX-88*cos(departure))*2.0294118"},
+          "y2": {"signal": "(ay-88*sin(departure))*2.0294118"},
+          "strokeWidth": {"value": 2.5368},
+          "stroke": {"value": "#000"},
+          "strokeDash": {
+            "value": [
+              12.1765,
+              8.1176
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 62.9118},
+          "y": {"signal": "(ay)*2.0294118"},
+          "x2": {"signal": "(ax)*2.0294118"},
+          "y2": {"signal": "(ay)*2.0294118"},
+          "strokeWidth": {"value": 8.1176},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {"signal": "((ax+40)/2)*2.0294118"},
+          "y": {"signal": "(ay)*2.0294118"},
+          "angle": {"value": 0},
+          "path": {"value": "M0,0 L-48.71,15.59 Q-27.76,0 -48.71,-15.59Z"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "(ax)*2.0294118"},
+          "y": {"signal": "(ay)*2.0294118"},
+          "x2": {"signal": "(bx)*2.0294118"},
+          "y2": {"signal": "(by)*2.0294118"},
+          "strokeWidth": {"value": 8.1176},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {"signal": "(ax*.475+bx*.525)*2.0294118"},
+          "y": {"signal": "(ay*.475+by*.525)*2.0294118"},
+          "angle": {"signal": "atan2(by-ay,bx-ax)*180/PI"},
+          "path": {"value": "M0,0 L-48.71,15.59 Q-27.76,0 -48.71,-15.59Z"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "(bx)*2.0294118"},
+          "y": {"signal": "(by)*2.0294118"},
+          "x2": {"signal": "(ex)*2.0294118"},
+          "y2": {"signal": "(ey)*2.0294118"},
+          "strokeWidth": {"value": 8.1176},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {"signal": "(bx*.475+ex*.525)*2.0294118"},
+          "y": {"signal": "(by*.475+ey*.525)*2.0294118"},
+          "angle": {"signal": "atan2(ey-by,ex-bx)*180/PI"},
+          "path": {"value": "M0,0 L-48.71,15.59 Q-27.76,0 -48.71,-15.59Z"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "(ex)*2.0294118"},
+          "y": {"signal": "(ey)*2.0294118"},
+          "x2": {"signal": "((ex+199*cos(departure))-18.5*cos(atan2((ey+199*sin(departure))-(ey),(ex+199*cos(departure))-(ex))))*2.0294118"},
+          "y2": {"signal": "((ey+199*sin(departure))-18.5*sin(atan2((ey+199*sin(departure))-(ey),(ex+199*cos(departure))-(ex))))*2.0294118"},
+          "strokeWidth": {"value": 8.1176},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {"signal": "(ex+199*cos(departure))*2.0294118"},
+          "y": {"signal": "(ey+199*sin(departure))*2.0294118"},
+          "angle": {"signal": "(atan2((ey+199*sin(departure))-(ey),(ex+199*cos(departure))-(ex)))*180/PI"},
+          "path": {"value": "M0,0 L-50.74,16.24 Q-28.92,0 -50.74,-16.24Z"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "((ax)+(35)*cos(((-PI)+(datum.i/128)*((a)-(-PI)))))*2.0294118"},
+          "y": {"signal": "((ay)+(35)*sin(((-PI)+(datum.i/128)*((a)-(-PI)))))*2.0294118"},
+          "strokeWidth": {"value": 2.8412},
+          "stroke": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "samples"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "((ax)+(37)*cos(((theta-phi)+(datum.i/128)*((theta)-(theta-phi)))))*2.0294118"},
+          "y": {"signal": "((ay)+(37)*sin(((theta-phi)+(datum.i/128)*((theta)-(theta-phi)))))*2.0294118"},
+          "strokeWidth": {"value": 2.8412},
+          "stroke": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "samples"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "((crossX)+(20)*cos(((0)+(datum.i/128)*((departure)-(0)))))*2.0294118"},
+          "y": {"signal": "((ay)+(20)*sin(((0)+(datum.i/128)*((departure)-(0)))))*2.0294118"},
+          "strokeWidth": {"value": 2.8412},
+          "stroke": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "samples"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "(ax-43)*2.0294118"},
+          "y": {"signal": "(ay-30)*2.0294118"},
+          "text": {"value": "*θ*"},
+          "fontSize": {"value": 85.2353},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "(ax+37)*2.0294118"},
+          "y": {"signal": "(ay+44)*2.0294118"},
+          "text": {"value": "*ϕ*"},
+          "fontSize": {"value": 85.2353},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "(crossX+14)*2.0294118"},
+          "y": {"signal": "(ay+38)*2.0294118"},
+          "text": {"value": "*D*"},
+          "fontSize": {"value": 85.2353},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    }
+  ],
+  "data": [
+    {
+      "name": "samples",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": 129,
+          "as": "i"
+        }
+      ]
+    }
+  ]
+}

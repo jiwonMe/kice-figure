@@ -1,0 +1,253 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 2531,
+    "height": 3225
+  },
+  "background": "white",
+  "description": "수학적 지식 형성 과정 · (가)~(라) 설명 요약. 카드 자료의 행·열과 내용, 간격 및 본문 글씨 크기 편집.",
+  "signals": [
+    {
+      "name": "gap",
+      "value": 42,
+      "description": "카드 간격"
+    },
+    {
+      "name": "bodySize",
+      "value": 76,
+      "description": "본문 글씨 크기"
+    }
+  ],
+  "data": [
+    {
+      "name": "cards",
+      "values": [
+        {
+          "col": 0,
+          "row": 0,
+          "title": "(가)",
+          "content": "형식화한 지식이 타당한지\n확인한다. 표현한 정보로\n다른 사람과 소통하고,\n자기 주장을 뒷받침할\n논거를 찾는다."
+        },
+        {
+          "col": 1,
+          "row": 0,
+          "title": "(나)",
+          "content": "수학적 지식을 드러내지\n않고 문제 풀이에 쓴다.\n학습자는 상황을 분석해\n자신만의 암묵적 규칙을\n구성한다."
+        },
+        {
+          "col": 0,
+          "row": 1,
+          "title": "(다)",
+          "content": "학생들이 합의한 지식을\n공식적으로 인정한다.\n새 개념을 기존 지식과\n연결하여 수학적 개념으로\n정착시킨다."
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "title": "(라)",
+          "content": "암묵적인 수학 지식을\n의식적으로 표현한다.\n정보와 규칙을 학생끼리\n공유할 수 있도록 말이나\n기호로 나타낸다."
+        }
+      ],
+      "transform": [
+        {
+          "type": "formula",
+          "as": "x",
+          "expr": "10+datum.col*(2511+gap)/2"
+        },
+        {
+          "type": "formula",
+          "as": "y",
+          "expr": "12+datum.row*(3201+gap)/2"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "name": "카드 바탕",
+      "from": {
+        "data": "cards"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "field": "x"
+          },
+          "y": {
+            "field": "y"
+          },
+          "width": {
+            "signal": "(2511-gap)/2"
+          },
+          "height": {
+            "signal": "(3201-gap)/2"
+          },
+          "fill": {
+            "value": "#e9e9e9"
+          },
+          "cornerRadius": {
+            "value": 82
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 4
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "카드 안쪽",
+      "from": {
+        "data": "cards"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x+50"
+          },
+          "y": {
+            "signal": "datum.y+50"
+          },
+          "width": {
+            "signal": "(2511-gap)/2-100"
+          },
+          "height": {
+            "signal": "(3201-gap)/2-100"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "cornerRadius": {
+            "value": 63
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 25
+          },
+          "strokeDash": {
+            "value": [
+              8,
+              13
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "제목 배경",
+      "from": {
+        "data": "cards"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x+(2511-gap)/4-202"
+          },
+          "y": {
+            "signal": "datum.y+152"
+          },
+          "width": {
+            "value": 404
+          },
+          "height": {
+            "value": 110
+          },
+          "fill": {
+            "value": "#d9d9d9"
+          },
+          "cornerRadius": {
+            "value": 56
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "구분",
+      "from": {
+        "data": "cards"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x+(2511-gap)/4"
+          },
+          "y": {
+            "signal": "datum.y+205"
+          },
+          "text": {
+            "field": "title"
+          },
+          "fontSize": {
+            "value": 74
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "AppleGothic, Times New Roman"
+          },
+          "fill": {
+            "value": "#191919"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "단계 설명",
+      "from": {
+        "data": "cards"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x+117"
+          },
+          "y": {
+            "signal": "datum.y+424"
+          },
+          "text": {
+            "field": "content"
+          },
+          "fontSize": {
+            "signal": "bodySize"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "AppleGothic, Times New Roman"
+          },
+          "fill": {
+            "value": "#191919"
+          },
+          "lineBreak": {
+            "value": "\n"
+          },
+          "lineHeight": {
+            "signal": "bodySize*1.86"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
-import { caption, readFigure, type Entry, type LibraryMode } from './library-data'
+import { caption, openLabel, readFigure, type Entry, type LibraryMode } from './library-data'
 import { draw, type Drawing } from '../render'
 import './library-preview.css'
 
@@ -66,12 +66,12 @@ export function LibraryPreview({
   toggle,
 }: Props) {
   const [requested, view] = useState<View>('original')
-  const current = row.editable ? requested : 'original'
+  const current = row.editable && !row.vectorPreview ? requested : 'original'
   const [split, divide] = useState(50)
   const loaded = useDrawing(row.id, current !== 'original')
   const image = useRef<HTMLImageElement>(null)
   const use = (mode: LibraryMode) => image.current && choose(row, image.current, mode)
-  const open = row.editable ? '도판 열기' : '이미지로 열기'
+  const open = openLabel(row)
   return (
     <Dialog open onOpenChange={(v) => !v && close()}>
       <DialogContent
@@ -110,7 +110,9 @@ export function LibraryPreview({
           <div>
             <DialogTitle>{caption(row)}</DialogTitle>
             <DialogDescription>
-              {row.sub} · {row.id.split('-').at(-1)} · {row.editable ? '요소별 편집 가능' : '이미지'}
+              {row.sub} · {row.id.split('-').at(-1)} · {row.parameterCount
+                ? `속성 → 도판 변수 ${row.parameterCount}개`
+                : row.editable ? '요소별 편집 가능' : row.pixelLayers ? `픽셀 레이어 ${row.pixelLayers}개` : '이미지'}
             </DialogDescription>
           </div>
           <button className="peek-star" aria-pressed={saved} aria-label="즐겨찾기" onClick={toggle}>
@@ -122,11 +124,13 @@ export function LibraryPreview({
         </div>
         <div className="peek-nav">
           <div className="peek-views" role="group" aria-label="비교 방식">
-            <button aria-pressed={current === 'original'} onClick={() => view('original')}>
-              <Eye />
-              원본
-            </button>
-            {row.editable && (
+            {row.vectorPreview ? <span>벡터 재구성본</span> : (
+              <button aria-pressed={current === 'original'} onClick={() => view('original')}>
+                <Eye />
+                원본
+              </button>
+            )}
+            {row.editable && !row.vectorPreview && (
               <>
                 <button aria-pressed={current === 'render'} onClick={() => view('render')}>
                   <FilePenLine />
@@ -162,7 +166,7 @@ export function LibraryPreview({
           </div>
         </div>
         <div className="peek-page" data-view={current}>
-          <img ref={image} key={row.id} alt={caption(row) + ' 원본'} src={'/library/' + row.id + '.png'} />
+          <img ref={image} key={row.id} alt={caption(row) + (row.vectorPreview ? ' 재구성본' : ' 원본')} src={'/library/' + row.id + '.png'} />
           {current !== 'original' &&
             (loaded?.drawing ? (
               <>
@@ -198,7 +202,7 @@ export function LibraryPreview({
         <div className="peek-actions">
           <button data-primary={intent === 'reference'} onClick={() => use('reference')}>
             <Layers2 />
-            원본만 참조
+            {row.vectorPreview ? '재구성본 참조' : '원본만 참조'}
           </button>
           <button data-primary={intent === 'blank'} onClick={() => use('blank')}>
             <PencilRuler />

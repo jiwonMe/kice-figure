@@ -1,0 +1,692 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1618,
+    "height": 1618
+  },
+  "background": "white",
+  "description": "도체 구 및 동심 유전체 단면. 반지름은 도판상 길이이며 0 < a₀ < a₁ < a₂ 순으로 편집한다.",
+  "signals": [
+    {
+      "name": "a0",
+      "bind": {"input": "range", "min": 100, "max": 349, "step": 1},
+      "value": 265,
+      "description": "도체 반지름 a₀"
+    },
+    {
+      "name": "a1",
+      "bind": {"input": "range", "min": 350, "max": 610, "step": 1},
+      "value": 530,
+      "description": "유전체 Ⅰ 바깥 반지름 a₁"
+    },
+    {
+      "name": "a2",
+      "bind": {"input": "range", "min": 615, "max": 800, "step": 1},
+      "value": 795,
+      "description": "유전체 Ⅱ 바깥 반지름 a₂"
+    }
+  ],
+  "marks": [
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 809
+          },
+          "y": {
+            "value": 809
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "signal": "4*(a2)*(a2)"
+          },
+          "fill": {
+            "value": "#cbcbcb"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 4.2
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 809
+          },
+          "y": {
+            "value": 809
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "signal": "4*(a1)*(a1)"
+          },
+          "fill": {
+            "value": "#e6e6e6"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 4.2
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 809
+          },
+          "y": {
+            "value": 809
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "signal": "4*(a0)*(a0)"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 4.2
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 809
+          },
+          "y": {
+            "value": 809
+          },
+          "x2": {
+            "signal": "809-a0*cos(0*PI/180)"
+          },
+          "y2": {
+            "signal": "809-a0*sin(0*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 4.2
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 809
+          },
+          "y": {
+            "value": 809
+          },
+          "x2": {
+            "signal": "809-a1*cos(32.1*PI/180)"
+          },
+          "y2": {
+            "signal": "809-a1*sin(32.1*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 4.2
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 809
+          },
+          "y": {
+            "value": 809
+          },
+          "x2": {
+            "signal": "809-a2*cos(64.3*PI/180)"
+          },
+          "y2": {
+            "signal": "809-a2*sin(64.3*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 4.2
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "809-a0*0.53"
+          },
+          "y": {
+            "value": 850
+          },
+          "text": {
+            "value": "*a*_{0}"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "809-0.67*a1"
+          },
+          "y": {
+            "signal": "809-0.30*a1"
+          },
+          "text": {
+            "value": "*a*_{1}"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 22
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "white"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "809-0.67*a1"
+          },
+          "y": {
+            "signal": "809-0.30*a1"
+          },
+          "text": {
+            "value": "*a*_{1}"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "809-0.42*a2"
+          },
+          "y": {
+            "signal": "809-0.71*a2"
+          },
+          "text": {
+            "value": "*a*_{2}"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 22
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "white"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "809-0.42*a2"
+          },
+          "y": {
+            "signal": "809-0.71*a2"
+          },
+          "text": {
+            "value": "*a*_{2}"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "809+0.43*a0"
+          },
+          "y": {
+            "signal": "809-0.28*a0"
+          },
+          "text": {
+            "value": "*Q*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "809+0.43*a0+41"
+          },
+          "y": {
+            "signal": "832-0.28*a0"
+          },
+          "text": {
+            "value": "0"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 46
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 824
+          },
+          "y": {
+            "signal": "809+0.49*a0"
+          },
+          "text": {
+            "value": "도체"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 65
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 825
+          },
+          "y": {
+            "signal": "799+(a1+a0)/2"
+          },
+          "text": {
+            "value": "유전체 Ⅰ"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 65
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 22
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "white"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 825
+          },
+          "y": {
+            "signal": "799+(a1+a0)/2"
+          },
+          "text": {
+            "value": "유전체 Ⅰ"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 65
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "809+0.815*(a1+a0)/2"
+          },
+          "y": {
+            "signal": "809+0.54*(a1+a0)/2"
+          },
+          "text": {
+            "value": "*ε*_{1}"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 22
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "white"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "809+0.815*(a1+a0)/2"
+          },
+          "y": {
+            "signal": "809+0.54*(a1+a0)/2"
+          },
+          "text": {
+            "value": "*ε*_{1}"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 825
+          },
+          "y": {
+            "signal": "799+(a2+a1)/2"
+          },
+          "text": {
+            "value": "유전체 Ⅱ"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 65
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 22
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "white"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 825
+          },
+          "y": {
+            "signal": "799+(a2+a1)/2"
+          },
+          "text": {
+            "value": "유전체 Ⅱ"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 65
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "809+0.815*(a2+a1)/2"
+          },
+          "y": {
+            "signal": "809+0.54*(a2+a1)/2"
+          },
+          "text": {
+            "value": "*ε*_{2}"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 22
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "white"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "809+0.815*(a2+a1)/2"
+          },
+          "y": {
+            "signal": "809+0.54*(a2+a1)/2"
+          },
+          "text": {
+            "value": "*ε*_{2}"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    }
+  ]
+}

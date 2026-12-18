@@ -1,0 +1,3425 @@
+{
+  "figureVersion": 1,
+  "description": "위도와 로그 기압 축으로 원도를 읽어 재구성. 등온위선과 2 PVU 경계 및 지점 위치는 근사 도식이며 관측 자료 아님.",
+  "page": {
+    "width": 2101,
+    "height": 1300
+  },
+  "background": "white",
+  "signals": [
+    {
+      "name": "ALat",
+      "value": 50.2,
+      "description": "A 위도(°N)"
+    },
+    {
+      "name": "APressure",
+      "value": 264,
+      "description": "A 기압(hPa)"
+    },
+    {
+      "name": "BLat",
+      "value": 50,
+      "description": "B 위도(°N)"
+    },
+    {
+      "name": "BPressure",
+      "value": 351,
+      "description": "B 기압(hPa)"
+    },
+    {
+      "name": "CLat",
+      "value": 43.6,
+      "description": "C 위도(°N)"
+    },
+    {
+      "name": "CPressure",
+      "value": 386,
+      "description": "C 기압(hPa)"
+    },
+    {
+      "name": "jetLat",
+      "value": 39.93,
+      "description": "jet 위도(°N)"
+    },
+    {
+      "name": "jetPressure",
+      "value": 250,
+      "description": "jet 기압(hPa)"
+    }
+  ],
+  "data": [
+    {
+      "name": "theta280",
+      "values": [
+        {
+          "latitude": 66.9559,
+          "pressure": 997.45332
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 933.4685
+        }
+      ]
+    },
+    {
+      "name": "theta290",
+      "values": [
+        {
+          "latitude": 48.69132,
+          "pressure": 997.45332
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 623.91777
+        }
+      ]
+    },
+    {
+      "name": "theta300",
+      "values": [
+        {
+          "latitude": 29.97155,
+          "pressure": 997.45332
+        },
+        {
+          "latitude": 47.43954,
+          "pressure": 708.7586
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 408.59748
+        }
+      ]
+    },
+    {
+      "name": "theta310",
+      "values": [
+        {
+          "latitude": 29.97155,
+          "pressure": 723.36534
+        },
+        {
+          "latitude": 46.30156,
+          "pressure": 501.05945
+        },
+        {
+          "latitude": 48.86202,
+          "pressure": 466.53207
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 287.39007
+        }
+      ]
+    },
+    {
+      "name": "theta320",
+      "values": [
+        {
+          "latitude": 29.97155,
+          "pressure": 506.19627
+        },
+        {
+          "latitude": 40.89616,
+          "pressure": 388.28203
+        },
+        {
+          "latitude": 42.60313,
+          "pressure": 473.72469
+        },
+        {
+          "latitude": 43.96871,
+          "pressure": 485.95966
+        },
+        {
+          "latitude": 45.84637,
+          "pressure": 443.33612
+        },
+        {
+          "latitude": 48.40683,
+          "pressure": 316.6312
+        }
+      ]
+    },
+    {
+      "name": "theta330",
+      "values": [
+        {
+          "latitude": 29.97155,
+          "pressure": 347.07299
+        },
+        {
+          "latitude": 39.18919,
+          "pressure": 274.49738
+        },
+        {
+          "latitude": 42.60313,
+          "pressure": 402.39369
+        },
+        {
+          "latitude": 44.1963,
+          "pressure": 414.89691
+        },
+        {
+          "latitude": 48.52063,
+          "pressure": 294.81254
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 254.282
+        }
+      ]
+    },
+    {
+      "name": "theta340",
+      "values": [
+        {
+          "latitude": 29.97155,
+          "pressure": 236.75974
+        },
+        {
+          "latitude": 38.6202,
+          "pressure": 186.29895
+        },
+        {
+          "latitude": 39.81508,
+          "pressure": 240.40992
+        },
+        {
+          "latitude": 41.57895,
+          "pressure": 324.80889
+        },
+        {
+          "latitude": 43.91181,
+          "pressure": 356.0369
+        },
+        {
+          "latitude": 48.23613,
+          "pressure": 259.52247
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 230.79886
+        }
+      ]
+    },
+    {
+      "name": "theta350",
+      "values": [
+        {
+          "latitude": 29.97155,
+          "pressure": 156.64115
+        },
+        {
+          "latitude": 35.77525,
+          "pressure": 131.03475
+        },
+        {
+          "latitude": 38.90469,
+          "pressure": 151.14786
+        },
+        {
+          "latitude": 40.61166,
+          "pressure": 251.70158
+        },
+        {
+          "latitude": 42.88762,
+          "pressure": 307.08929
+        },
+        {
+          "latitude": 47.83784,
+          "pressure": 237.97027
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 210.55548
+        }
+      ]
+    },
+    {
+      "name": "theta360",
+      "values": [
+        {
+          "latitude": 29.97155,
+          "pressure": 109.61427
+        },
+        {
+          "latitude": 35.88905,
+          "pressure": 109.05668
+        },
+        {
+          "latitude": 39.01849,
+          "pressure": 135.79706
+        },
+        {
+          "latitude": 40.89616,
+          "pressure": 242.87458
+        },
+        {
+          "latitude": 42.71693,
+          "pressure": 273.10105
+        },
+        {
+          "latitude": 47.43954,
+          "pressure": 222.70491
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 192.08765
+        }
+      ]
+    },
+    {
+      "name": "theta370",
+      "values": [
+        {
+          "latitude": 36.40114,
+          "pressure": 100
+        },
+        {
+          "latitude": 39.58748,
+          "pressure": 133.05494
+        },
+        {
+          "latitude": 41.12376,
+          "pressure": 220.44493
+        },
+        {
+          "latitude": 42.77383,
+          "pressure": 235.55538
+        },
+        {
+          "latitude": 47.21195,
+          "pressure": 203.17145
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 176.13561
+        }
+      ]
+    },
+    {
+      "name": "theta380",
+      "values": [
+        {
+          "latitude": 37.76671,
+          "pressure": 100
+        },
+        {
+          "latitude": 39.64438,
+          "pressure": 128.3888
+        },
+        {
+          "latitude": 41.52205,
+          "pressure": 198.05622
+        },
+        {
+          "latitude": 43.45661,
+          "pressure": 207.35859
+        },
+        {
+          "latitude": 47.43954,
+          "pressure": 188.20887
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 163.16409
+        }
+      ]
+    },
+    {
+      "name": "theta390",
+      "values": [
+        {
+          "latitude": 38.6771,
+          "pressure": 100
+        },
+        {
+          "latitude": 40.15647,
+          "pressure": 134.41901
+        },
+        {
+          "latitude": 41.63585,
+          "pressure": 178.85113
+        },
+        {
+          "latitude": 43.45661,
+          "pressure": 187.25148
+        },
+        {
+          "latitude": 47.21195,
+          "pressure": 173.46132
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 149.61403
+        }
+      ]
+    },
+    {
+      "name": "theta400",
+      "values": [
+        {
+          "latitude": 39.35989,
+          "pressure": 100
+        },
+        {
+          "latitude": 40.38407,
+          "pressure": 133.73524
+        },
+        {
+          "latitude": 42.37553,
+          "pressure": 164.83683
+        },
+        {
+          "latitude": 44.3101,
+          "pressure": 169.95866
+        },
+        {
+          "latitude": 47.21195,
+          "pressure": 160.68675
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 137.89067
+        }
+      ]
+    },
+    {
+      "name": "theta410",
+      "values": [
+        {
+          "latitude": 39.87198,
+          "pressure": 100
+        },
+        {
+          "latitude": 40.61166,
+          "pressure": 126.43945
+        },
+        {
+          "latitude": 42.66003,
+          "pressure": 148.85296
+        },
+        {
+          "latitude": 44.59459,
+          "pressure": 151.92066
+        },
+        {
+          "latitude": 47.04125,
+          "pressure": 141.452
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 128.3888
+        }
+      ]
+    },
+    {
+      "name": "theta420",
+      "values": [
+        {
+          "latitude": 40.21337,
+          "pressure": 100
+        },
+        {
+          "latitude": 41.18065,
+          "pressure": 118.93359
+        },
+        {
+          "latitude": 43.00142,
+          "pressure": 130.36819
+        },
+        {
+          "latitude": 46.87055,
+          "pressure": 124.51971
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 110.73803
+        }
+      ]
+    },
+    {
+      "name": "theta430",
+      "values": [
+        {
+          "latitude": 40.44097,
+          "pressure": 100
+        },
+        {
+          "latitude": 42.37553,
+          "pressure": 112.4453
+        },
+        {
+          "latitude": 44.2532,
+          "pressure": 114.76268
+        },
+        {
+          "latitude": 47.32575,
+          "pressure": 109.05668
+        },
+        {
+          "latitude": 55.8606,
+          "pressure": 100
+        }
+      ]
+    },
+    {
+      "name": "theta440",
+      "values": [
+        {
+          "latitude": 59.33144,
+          "pressure": 109.61427
+        },
+        {
+          "latitude": 66.67141,
+          "pressure": 100
+        }
+      ]
+    },
+    {
+      "name": "boundary2PVU",
+      "values": [
+        {
+          "latitude": 29.97155,
+          "pressure": 116.532
+        },
+        {
+          "latitude": 36.34424,
+          "pressure": 159.05612
+        },
+        {
+          "latitude": 39.81508,
+          "pressure": 198.05622
+        },
+        {
+          "latitude": 40.66856,
+          "pressure": 217.09788
+        },
+        {
+          "latitude": 39.92888,
+          "pressure": 240.40992
+        },
+        {
+          "latitude": 40.27027,
+          "pressure": 303.97299
+        },
+        {
+          "latitude": 41.92034,
+          "pressure": 471.31492
+        },
+        {
+          "latitude": 44.0256,
+          "pressure": 508.78439
+        },
+        {
+          "latitude": 45.96017,
+          "pressure": 471.31492
+        },
+        {
+          "latitude": 48.46373,
+          "pressure": 308.6594
+        },
+        {
+          "latitude": 49.14651,
+          "pressure": 308.6594
+        },
+        {
+          "latitude": 56.54339,
+          "pressure": 307.08929
+        },
+        {
+          "latitude": 69.97155,
+          "pressure": 299.35773
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "lat",
+      "type": "linear",
+      "domain": [
+        30,
+        70
+      ],
+      "range": [
+        396.22195,
+        2001.66305
+      ],
+      "zero": false,
+      "nice": false
+    },
+    {
+      "name": "hPa",
+      "type": "log",
+      "domain": [
+        100,
+        1000
+      ],
+      "range": [
+        50.2414,
+        1081.33195
+      ],
+      "zero": false,
+      "nice": false
+    }
+  ],
+  "marks": [
+    {
+      "type": "line",
+      "from": {
+        "data": "theta280"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta290"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta300"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta310"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta320"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta330"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta340"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta350"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta360"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta370"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta380"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta390"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta400"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta410"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta420"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta430"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "theta440"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "boundary2PVU"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "field": "latitude"
+          },
+          "y": {
+            "scale": "hPa",
+            "field": "pressure"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.8511
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1927.4428
+          },
+          "y": {
+            "value": 1029.9487
+          },
+          "text": {
+            "value": "280"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -16
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 11.4185
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1927.4428
+          },
+          "y": {
+            "value": 1029.9487
+          },
+          "text": {
+            "value": "280"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -16
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1788.1371
+          },
+          "y": {
+            "value": 929.4659
+          },
+          "text": {
+            "value": "290"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -16
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 11.4185
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1788.1371
+          },
+          "y": {
+            "value": 929.4659
+          },
+          "text": {
+            "value": "290"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -16
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1619.1433
+          },
+          "y": {
+            "value": 792.4439
+          },
+          "text": {
+            "value": "300"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -16
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 11.4185
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1619.1433
+          },
+          "y": {
+            "value": 792.4439
+          },
+          "text": {
+            "value": "300"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -16
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1484.405
+          },
+          "y": {
+            "value": 653.1382
+          },
+          "text": {
+            "value": "310"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -16
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 11.4185
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1484.405
+          },
+          "y": {
+            "value": 653.1382
+          },
+          "text": {
+            "value": "310"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -16
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1801.8393
+          },
+          "y": {
+            "value": 486.4281
+          },
+          "text": {
+            "value": "320"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -6
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 11.4185
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1801.8393
+          },
+          "y": {
+            "value": 486.4281
+          },
+          "text": {
+            "value": "320"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -6
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1895.471
+          },
+          "y": {
+            "value": 390.5127
+          },
+          "text": {
+            "value": "340"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -6
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 11.4185
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1895.471
+          },
+          "y": {
+            "value": 390.5127
+          },
+          "text": {
+            "value": "340"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -6
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1705.9239
+          },
+          "y": {
+            "value": 337.9876
+          },
+          "text": {
+            "value": "360"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -6
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 11.4185
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1705.9239
+          },
+          "y": {
+            "value": 337.9876
+          },
+          "text": {
+            "value": "360"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -6
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1813.2578
+          },
+          "y": {
+            "value": 251.207
+          },
+          "text": {
+            "value": "380"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -6
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 11.4185
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1813.2578
+          },
+          "y": {
+            "value": 251.207
+          },
+          "text": {
+            "value": "380"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -6
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1619.1433
+          },
+          "y": {
+            "value": 210.1004
+          },
+          "text": {
+            "value": "400"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -6
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 11.4185
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1619.1433
+          },
+          "y": {
+            "value": 210.1004
+          },
+          "text": {
+            "value": "400"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -6
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1523.2279
+          },
+          "y": {
+            "value": 93.6317
+          },
+          "text": {
+            "value": "420"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -6
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 11.4185
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1523.2279
+          },
+          "y": {
+            "value": 93.6317
+          },
+          "text": {
+            "value": "420"
+          },
+          "fontSize": {
+            "value": 66.2273
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": -6
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 396.22195
+          },
+          "y": {
+            "value": 50.2414
+          },
+          "x2": {
+            "value": 2001.66305
+          },
+          "y2": {
+            "value": 1081.33195
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.19718
+          },
+          "fill": {
+            "value": null
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 372.2431
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 100
+          },
+          "x2": {
+            "value": 395.0801
+          },
+          "y2": {
+            "scale": "hPa",
+            "value": 100
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 358.5409
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 100
+          },
+          "text": {
+            "value": "100"
+          },
+          "fontSize": {
+            "value": 77.6458
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 372.2431
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 200
+          },
+          "x2": {
+            "value": 395.0801
+          },
+          "y2": {
+            "scale": "hPa",
+            "value": 200
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 358.5409
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 200
+          },
+          "text": {
+            "value": "200"
+          },
+          "fontSize": {
+            "value": 77.6458
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 372.2431
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 300
+          },
+          "x2": {
+            "value": 395.0801
+          },
+          "y2": {
+            "scale": "hPa",
+            "value": 300
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 358.5409
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 300
+          },
+          "text": {
+            "value": "300"
+          },
+          "fontSize": {
+            "value": 77.6458
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 372.2431
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 400
+          },
+          "x2": {
+            "value": 395.0801
+          },
+          "y2": {
+            "scale": "hPa",
+            "value": 400
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 358.5409
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 400
+          },
+          "text": {
+            "value": "400"
+          },
+          "fontSize": {
+            "value": 77.6458
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 372.2431
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 500
+          },
+          "x2": {
+            "value": 395.0801
+          },
+          "y2": {
+            "scale": "hPa",
+            "value": 500
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 358.5409
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 500
+          },
+          "text": {
+            "value": "500"
+          },
+          "fontSize": {
+            "value": 77.6458
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 372.2431
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 700
+          },
+          "x2": {
+            "value": 395.0801
+          },
+          "y2": {
+            "scale": "hPa",
+            "value": 700
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 358.5409
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 700
+          },
+          "text": {
+            "value": "700"
+          },
+          "fontSize": {
+            "value": 77.6458
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 372.2431
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 850
+          },
+          "x2": {
+            "value": 395.0801
+          },
+          "y2": {
+            "scale": "hPa",
+            "value": 850
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 358.5409
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 850
+          },
+          "text": {
+            "value": "850"
+          },
+          "fontSize": {
+            "value": 77.6458
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 372.2431
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 1000
+          },
+          "x2": {
+            "value": 395.0801
+          },
+          "y2": {
+            "scale": "hPa",
+            "value": 1000
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 358.5409
+          },
+          "y": {
+            "scale": "hPa",
+            "value": 1000
+          },
+          "text": {
+            "value": "1000"
+          },
+          "fontSize": {
+            "value": 77.6458
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "value": 30
+          },
+          "y": {
+            "value": 1082.4738
+          },
+          "x2": {
+            "scale": "lat",
+            "value": 30
+          },
+          "y2": {
+            "value": 1105.3108
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "value": 30
+          },
+          "y": {
+            "value": 1150.9848
+          },
+          "text": {
+            "value": "30"
+          },
+          "fontSize": {
+            "value": 75.3621
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "value": 40
+          },
+          "y": {
+            "value": 1082.4738
+          },
+          "x2": {
+            "scale": "lat",
+            "value": 40
+          },
+          "y2": {
+            "value": 1105.3108
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "value": 40
+          },
+          "y": {
+            "value": 1150.9848
+          },
+          "text": {
+            "value": "40"
+          },
+          "fontSize": {
+            "value": 75.3621
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "value": 50
+          },
+          "y": {
+            "value": 1082.4738
+          },
+          "x2": {
+            "scale": "lat",
+            "value": 50
+          },
+          "y2": {
+            "value": 1105.3108
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "value": 50
+          },
+          "y": {
+            "value": 1150.9848
+          },
+          "text": {
+            "value": "50"
+          },
+          "fontSize": {
+            "value": 75.3621
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "value": 60
+          },
+          "y": {
+            "value": 1082.4738
+          },
+          "x2": {
+            "scale": "lat",
+            "value": 60
+          },
+          "y2": {
+            "value": 1105.3108
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "value": 60
+          },
+          "y": {
+            "value": 1150.9848
+          },
+          "text": {
+            "value": "60"
+          },
+          "fontSize": {
+            "value": 75.3621
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "value": 70
+          },
+          "y": {
+            "value": 1082.4738
+          },
+          "x2": {
+            "scale": "lat",
+            "value": 70
+          },
+          "y2": {
+            "value": 1105.3108
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lat",
+            "value": 70
+          },
+          "y": {
+            "value": 1150.9848
+          },
+          "text": {
+            "value": "70°N"
+          },
+          "fontSize": {
+            "value": 75.3621
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1198.9425
+          },
+          "y": {
+            "value": 1244.6165
+          },
+          "text": {
+            "value": "위도"
+          },
+          "fontSize": {
+            "value": 70.7947
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 107.3339
+          },
+          "y": {
+            "value": 470.4422
+          },
+          "text": {
+            "value": "기"
+          },
+          "fontSize": {
+            "value": 70.7947
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 107.3339
+          },
+          "y": {
+            "value": 557.2228
+          },
+          "text": {
+            "value": "압"
+          },
+          "fontSize": {
+            "value": 70.7947
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 111.9013
+          },
+          "y": {
+            "value": 655.4219
+          },
+          "text": {
+            "value": "(hPa)"
+          },
+          "fontSize": {
+            "value": 75.3621
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('lat',ALat)"
+          },
+          "y": {
+            "signal": "scale('hPa',APressure)"
+          },
+          "outerRadius": {
+            "value": 11.4185
+          },
+          "fill": {
+            "value": "black"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(scale('lat',ALat)/2.2837+(20))*2.2837"
+          },
+          "y": {
+            "signal": "scale('hPa',APressure)"
+          },
+          "text": {
+            "value": "A"
+          },
+          "fontSize": {
+            "value": 77.6458
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 11.4185
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(scale('lat',ALat)/2.2837+(20))*2.2837"
+          },
+          "y": {
+            "signal": "scale('hPa',APressure)"
+          },
+          "text": {
+            "value": "A"
+          },
+          "fontSize": {
+            "value": 77.6458
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('lat',BLat)"
+          },
+          "y": {
+            "signal": "scale('hPa',BPressure)"
+          },
+          "outerRadius": {
+            "value": 11.4185
+          },
+          "fill": {
+            "value": "black"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(scale('lat',BLat)/2.2837+(20))*2.2837"
+          },
+          "y": {
+            "signal": "scale('hPa',BPressure)"
+          },
+          "text": {
+            "value": "B"
+          },
+          "fontSize": {
+            "value": 77.6458
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 11.4185
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(scale('lat',BLat)/2.2837+(20))*2.2837"
+          },
+          "y": {
+            "signal": "scale('hPa',BPressure)"
+          },
+          "text": {
+            "value": "B"
+          },
+          "fontSize": {
+            "value": 77.6458
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('lat',CLat)"
+          },
+          "y": {
+            "signal": "scale('hPa',CPressure)"
+          },
+          "outerRadius": {
+            "value": 11.4185
+          },
+          "fill": {
+            "value": "black"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(scale('lat',CLat)/2.2837+(-20))*2.2837"
+          },
+          "y": {
+            "signal": "scale('hPa',CPressure)"
+          },
+          "text": {
+            "value": "C"
+          },
+          "fontSize": {
+            "value": 77.6458
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "value": 11.4185
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(scale('lat',CLat)/2.2837+(-20))*2.2837"
+          },
+          "y": {
+            "signal": "scale('hPa',CPressure)"
+          },
+          "text": {
+            "value": "C"
+          },
+          "fontSize": {
+            "value": 77.6458
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('lat',jetLat)"
+          },
+          "y": {
+            "signal": "scale('hPa',jetPressure)"
+          },
+          "outerRadius": {
+            "value": 29.6881
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('lat',jetLat)"
+          },
+          "y": {
+            "signal": "scale('hPa',jetPressure)"
+          },
+          "outerRadius": {
+            "value": 9.1348
+          },
+          "fill": {
+            "value": "black"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 396.22195
+          },
+          "y": {
+            "value": 842.6853
+          },
+          "x2": {
+            "value": 876.9408
+          },
+          "y2": {
+            "value": 1081.33195
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.2837
+          },
+          "fill": {
+            "value": "white"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 420.2008
+          },
+          "y": {
+            "value": 890.643
+          },
+          "x2": {
+            "value": 520.6836
+          },
+          "y2": {
+            "value": 890.643
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.96881
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 420.2008
+          },
+          "y": {
+            "value": 961.4377
+          },
+          "x2": {
+            "value": 520.6836
+          },
+          "y2": {
+            "value": 961.4377
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.8511
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 470.4422
+          },
+          "y": {
+            "value": 1032.2324
+          },
+          "outerRadius": {
+            "value": 29.6881
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.74044
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 470.4422
+          },
+          "y": {
+            "value": 1032.2324
+          },
+          "outerRadius": {
+            "value": 9.1348
+          },
+          "fill": {
+            "value": "black"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 543.5206
+          },
+          "y": {
+            "value": 890.643
+          },
+          "text": {
+            "value": "등온위선(K)"
+          },
+          "fontSize": {
+            "value": 54.8088
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 543.5206
+          },
+          "y": {
+            "value": 961.4377
+          },
+          "text": {
+            "value": "2 PVU"
+          },
+          "fontSize": {
+            "value": 54.8088
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 543.5206
+          },
+          "y": {
+            "value": 1032.2324
+          },
+          "text": {
+            "value": "제트 축"
+          },
+          "fontSize": {
+            "value": 54.8088
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    }
+  ]
+}

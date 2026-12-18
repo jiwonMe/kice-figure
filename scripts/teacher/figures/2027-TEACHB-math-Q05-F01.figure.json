@@ -1,0 +1,190 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 2480,
+    "height": 1441
+  },
+  "background": "white",
+  "description": "클립이 꽂힌 학습 기록지 · PDF에 별도 인쇄된 두 관점을 표로 요약. 원본 PNG는 배경만 포함. 겹친 장수 및 간격, 클립 위치와 각도 편집.",
+  "signals": [
+    {
+      "name": "sheets",
+      "bind": {"input": "range", "min": 1, "max": 5, "step": 1},
+      "value": 3,
+      "description": "용지 장수 (1~5)"
+    },
+    {
+      "name": "shift",
+      "bind": {"input": "range", "min": 0, "max": 17, "step": 1},
+      "value": 17,
+      "description": "한 장의 어긋남"
+    },
+    {
+      "name": "clipX",
+      "value": 210,
+      "description": "클립 중심 가로 위치"
+    },
+    {
+      "name": "tilt",
+      "bind": {"input": "range", "min": 10, "max": 65, "step": 1},
+      "value": 36,
+      "description": "클립 기울기 (도)"
+    }
+  ],
+  "data": [
+    {
+      "name": "stack",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": {
+            "signal": "sheets-1"
+          },
+          "stop": -1,
+          "step": -1,
+          "as": "layer"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "name": "기록지 묶음",
+      "from": {
+        "data": "stack"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "13+shift*datum.layer"
+          },
+          "y": {
+            "signal": "45+shift*datum.layer"
+          },
+          "width": {
+            "signal": "2454-shift*(sheets-1)"
+          },
+          "height": {
+            "signal": "1384-shift*(sheets-1)"
+          },
+          "fill": {
+            "signal": "datum.layer===0?'white':'#e1e1e1'"
+          },
+          "cornerRadius": {
+            "value": 0
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 4
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "name": "클립13",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "clipX"
+          },
+          "y": {
+            "value": 45
+          },
+          "angle": {
+            "signal": "tilt"
+          },
+          "path": {
+            "value": "M 36 -26 C 17 -56 -35 -52 -35 -10 V 179 A 36 36 0 0 0 37 179 V 28"
+          },
+          "stroke": {
+            "value": "#444"
+          },
+          "strokeWidth": {
+            "value": 13
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "name": "클립8",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "clipX"
+          },
+          "y": {
+            "value": 45
+          },
+          "angle": {
+            "signal": "tilt"
+          },
+          "path": {
+            "value": "M 36 -26 C 17 -56 -35 -52 -35 -10 V 179 A 36 36 0 0 0 37 179 V 28"
+          },
+          "stroke": {
+            "value": "#bfbfbf"
+          },
+          "strokeWidth": {
+            "value": 8
+          }
+        }
+      }
+    },
+    {
+      "type": "table",
+      "name": "수 개념 형성 관점",
+      "x": 80,
+      "y": 230,
+      "columns": [
+        {
+          "width": 410
+        },
+        {
+          "width": 1850
+        }
+      ],
+      "rows": [
+        {
+          "height": 470,
+          "cells": [
+            {
+              "text": "(1) 경험론",
+              "fill": "white",
+              "padding": 10
+            },
+            {
+              "text": "사물의 구체적인 성질에서 공통점을 찾고\n이를 추상화하여 수 개념을 얻는다.",
+              "align": "left",
+              "padding": 36
+            }
+          ]
+        },
+        {
+          "height": 590,
+          "cells": [
+            {
+              "text": "(2) 관념론",
+              "fill": "white",
+              "padding": 10
+            },
+            {
+              "text": "수 개념의 기초는 경험에 앞서 주어진다.\n그 관념을 출발점으로 추론하여\n수 개념을 구성한다.",
+              "align": "left",
+              "padding": 36
+            }
+          ]
+        }
+      ],
+      "fit": true,
+      "strokeWidth": 0,
+      "fontSize": 91,
+      "lineHeight": 154,
+      "padding": 10
+    }
+  ]
+}

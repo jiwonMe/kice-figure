@@ -26,6 +26,14 @@ const physics = {
   sub: "운동",
   terms: "",
 };
+test('teacher exam aliases distinguish the two papers from the CSAT', () => {
+  const a = {...row, id: '2027-TEACHA-math-Q03-F01', subject: '수학', exam: 'TEACHA', number: 3};
+  const b = {...a, id: '2027-TEACHB-math-Q03-F01', exam: 'TEACHB'};
+  const find = libraryIndex([row, a, b], () => []);
+  assert.deepEqual(find({query: '27중등임용 수학 3번'}), [a, b]);
+  assert.deepEqual(find({query: '임용고사 전공B'}), [b]);
+  assert.deepEqual(find({exam: 'TEACHA'}), [a]);
+});
 const other = {...physics, subject: "물리학Ⅱ", id: "2025-JUN-physics2-Q01-F02", editable: false};
 const search = libraryIndex(
   [{...row, placement: "부도구", mode: "관계", sub: "예·아니요"}, physics, other, row],

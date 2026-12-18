@@ -1,0 +1,254 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 2480,
+    "height": 3047
+  },
+  "background": "white",
+  "description": "스프링 수첩 · PDF의 수업 계획을 편집 가능한 표로 요약. 원본 PNG는 배경만 포함. 제본 고리 수와 제본 여백에 맞춰 타공과 고리를 배치.",
+  "signals": [
+    {
+      "name": "rings",
+      "bind": {"input": "range", "min": 2, "max": 32, "step": 1},
+      "value": 25,
+      "description": "제본 고리 수 (양의 정수)"
+    },
+    {
+      "name": "margin",
+      "bind": {"input": "range", "min": 65, "max": 340, "step": 1},
+      "value": 111,
+      "description": "양쪽 제본 여백"
+    }
+  ],
+  "data": [
+    {
+      "name": "binding",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": {
+            "signal": "rings"
+          },
+          "as": "i"
+        },
+        {
+          "type": "formula",
+          "as": "cx",
+          "expr": "margin+datum.i*(2458-2*margin)/max(1,rings-1)"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "name": "종이 그림자",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 32
+          },
+          "y": {
+            "value": 77
+          },
+          "width": {
+            "value": 2433
+          },
+          "height": {
+            "value": 2958
+          },
+          "fill": {
+            "value": "#999"
+          },
+          "cornerRadius": {
+            "value": 27
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 3
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "기록지",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 57
+          },
+          "width": {
+            "value": 2430
+          },
+          "height": {
+            "value": 2955
+          },
+          "fill": {
+            "value": "white"
+          },
+          "cornerRadius": {
+            "value": 26
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 4
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "제본 구멍",
+      "from": {
+        "data": "binding"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.cx-19"
+          },
+          "y": {
+            "value": 98
+          },
+          "width": {
+            "value": 38
+          },
+          "height": {
+            "value": 29
+          },
+          "fill": {
+            "value": "#555"
+          },
+          "cornerRadius": {
+            "value": 4
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 3
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "name": "철사 고리",
+      "from": {
+        "data": "binding"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "field": "cx"
+          },
+          "y": {
+            "value": 0
+          },
+          "path": {
+            "value": "M -9 112 C -35 -24 5 -24 6 55 M 10 112 C -16 -24 24 -24 25 55"
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 9
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "table",
+      "name": "이차방정식 수업 계획",
+      "x": 81,
+      "y": 245,
+      "columns": [
+        {
+          "width": 277
+        },
+        {
+          "width": 2010
+        }
+      ],
+      "rows": [
+        {
+          "height": 410,
+          "cells": [
+            {
+              "text": "성취\n기준",
+              "fill": "#e5e5e5",
+              "padding": 10
+            },
+            {
+              "text": "[10공수1-02-02] 이차방정식의 실근과 허근을\n이해하고, 판별식으로 근을 판별한다.",
+              "align": "left",
+              "padding": 36
+            }
+          ]
+        },
+        {
+          "height": 480,
+          "cells": [
+            {
+              "text": "학습\n목표",
+              "fill": "#e5e5e5",
+              "padding": 10
+            },
+            {
+              "text": "○ 실근과 허근의 의미를 설명하고 근을 구한다.\n○ 판별식과 근의 관계를 설명한다.",
+              "align": "left",
+              "padding": 36
+            }
+          ]
+        },
+        {
+          "height": 470,
+          "cells": [
+            {
+              "text": "개인\n과제",
+              "fill": "#e5e5e5",
+              "padding": 10
+            },
+            {
+              "text": "2x² − 6x + 5 = 0의 근을 구하고,\n각각 실근인지 허근인지 구분해 보자.",
+              "align": "left",
+              "padding": 36
+            }
+          ]
+        },
+        {
+          "height": 1260,
+          "cells": [
+            {
+              "text": "모둠\n활동",
+              "fill": "#e5e5e5",
+              "padding": 10
+            },
+            {
+              "text": "두 명이 한 모둠이 되어 대화방에서 활동한다.\n\n1. 이차방정식을 하나 만들어 공유한다.\n2. 한 명은 판별식으로 근의 종류를 판단한다.\n3. 다른 한 명은 근의 공식으로 확인한다.\n4. 두 결과를 비교하고 그 이유를 토의한다.",
+              "align": "left",
+              "padding": 36
+            }
+          ]
+        }
+      ],
+      "fit": true,
+      "strokeWidth": 4,
+      "fontSize": 86,
+      "lineHeight": 146,
+      "padding": 10
+    }
+  ]
+}

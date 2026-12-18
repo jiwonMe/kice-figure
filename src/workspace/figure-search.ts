@@ -37,6 +37,8 @@ const examAliases: Record<string, string> = {
   JUN: "6월 모의평가 6모 6평",
   SEP: "9월 모의평가 9모 9평",
   SAMPLE: "예시문항 예비문항",
+  TEACHA: "중등임용 전공A 중등교사임용시험 임용고사",
+  TEACHB: "중등임용 전공B 중등교사임용시험 임용고사",
 };
 const normalize = (s: string) =>
   s
@@ -49,7 +51,7 @@ function keywords(query: string) {
   const text = query
     .normalize("NFKC")
     .toLowerCase()
-    .replace(/(^|\s)(20\d{2}|2\d)(?:학년도|년도|년)?(?=\s|수능|[69](?:월|모|평)|$)/g, "$1$2 ")
+    .replace(/(^|\s)(20\d{2}|2\d)(?:학년도|년도|년)?(?=\s|수능|(?:중등)?임용|[69](?:월|모|평)|$)/g, "$1$2 ")
     .replace(/([가-힣])([0-9]{1,2}번)(?=\s|$)/g, "$1 $2");
   return text
     .split(/[\s,]+/)

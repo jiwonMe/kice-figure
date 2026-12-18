@@ -1,0 +1,3315 @@
+{
+  "figureVersion": 1,
+  "description": "크산토필 함량과 광량. 점은 인쇄 그래프 눈금에서 읽은 근사치이며 곡선은 보간값으로 원시 측정값이 아니다. 구조식은 고리와 결합 관계를 나타내며 결합 길이나 각도의 실측치가 아니다.",
+  "page": {
+    "width": 1627,
+    "height": 3724
+  },
+  "background": "white",
+  "signals": [
+    {
+      "name": "bondSpacing",
+      "value": 17.2,
+      "description": "탄소 사슬 결합의 수평 간격"
+    },
+    {
+      "name": "ringScale",
+      "value": 1,
+      "description": "말단 고리의 표시 배율"
+    }
+  ],
+  "data": [
+    {
+      "name": "pigmentA",
+      "values": [
+        {
+          "hour": 5.75,
+          "content": 92.7
+        },
+        {
+          "hour": 6.67,
+          "content": 89.3
+        },
+        {
+          "hour": 8.75,
+          "content": 60
+        },
+        {
+          "hour": 9.93,
+          "content": 50
+        },
+        {
+          "hour": 12,
+          "content": 47
+        },
+        {
+          "hour": 14.65,
+          "content": 57.5
+        },
+        {
+          "hour": 15.5,
+          "content": 67.5
+        },
+        {
+          "hour": 16.85,
+          "content": 80
+        },
+        {
+          "hour": 18.45,
+          "content": 84.3
+        }
+      ]
+    },
+    {
+      "name": "combined",
+      "values": [
+        {
+          "hour": 5.45,
+          "content": 10
+        },
+        {
+          "hour": 6.3,
+          "content": 13
+        },
+        {
+          "hour": 11,
+          "content": 37
+        },
+        {
+          "hour": 12,
+          "content": 40
+        },
+        {
+          "hour": 14.1,
+          "content": 31.5
+        },
+        {
+          "hour": 15.1,
+          "content": 24
+        },
+        {
+          "hour": 15.45,
+          "content": 22
+        },
+        {
+          "hour": 16.8,
+          "content": 16
+        },
+        {
+          "hour": 18.35,
+          "content": 12
+        }
+      ]
+    },
+    {
+      "name": "light",
+      "values": [
+        {
+          "hour": 5.75,
+          "PAR": 0
+        },
+        {
+          "hour": 6.45,
+          "PAR": 0
+        },
+        {
+          "hour": 8.47,
+          "PAR": 1020
+        },
+        {
+          "hour": 10.33,
+          "PAR": 1820
+        },
+        {
+          "hour": 11.48,
+          "PAR": 1860
+        },
+        {
+          "hour": 14.65,
+          "PAR": 1425
+        },
+        {
+          "hour": 15.8,
+          "PAR": 1270
+        },
+        {
+          "hour": 16.92,
+          "PAR": 615
+        },
+        {
+          "hour": 18,
+          "PAR": 55
+        }
+      ]
+    },
+    {
+      "name": "daylightFit",
+      "values": [
+        {
+          "hour": 6.45,
+          "PAR": 0
+        },
+        {
+          "hour": 7.4,
+          "PAR": 900
+        },
+        {
+          "hour": 8.75,
+          "PAR": 1425
+        },
+        {
+          "hour": 10,
+          "PAR": 1760
+        },
+        {
+          "hour": 12,
+          "PAR": 1900
+        },
+        {
+          "hour": 14,
+          "PAR": 1750
+        },
+        {
+          "hour": 15.5,
+          "PAR": 1350
+        },
+        {
+          "hour": 16.8,
+          "PAR": 710
+        },
+        {
+          "hour": 17.55,
+          "PAR": 0
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "hour",
+      "type": "linear",
+      "domain": [
+        6,
+        18
+      ],
+      "range": [
+        362.4123,
+        1249.1659
+      ],
+      "zero": false
+    },
+    {
+      "name": "content",
+      "type": "linear",
+      "domain": [
+        0,
+        100
+      ],
+      "range": [
+        1537.0395,
+        161.9289
+      ],
+      "zero": false
+    },
+    {
+      "name": "PAR",
+      "type": "linear",
+      "domain": [
+        0,
+        2000
+      ],
+      "range": [
+        1537.0395,
+        377.8341
+      ],
+      "zero": false
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 290.4439
+          },
+          "y": {
+            "value": 161.9289
+          },
+          "x2": {
+            "value": 1321.1343
+          },
+          "y2": {
+            "value": 1537.0395
+          },
+          "strokeWidth": {
+            "value": 3.8555
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "fill": {
+            "value": "white"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "hour",
+            "value": 6
+          },
+          "y": {
+            "value": 1537.0395
+          },
+          "x2": {
+            "scale": "hour",
+            "value": 6
+          },
+          "y2": {
+            "value": 1513.9068
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "hour",
+            "value": 6
+          },
+          "y": {
+            "value": 1606.4376
+          },
+          "text": {
+            "value": "06:00"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "hour",
+            "value": 12
+          },
+          "y": {
+            "value": 1537.0395
+          },
+          "x2": {
+            "scale": "hour",
+            "value": 12
+          },
+          "y2": {
+            "value": 1513.9068
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "hour",
+            "value": 12
+          },
+          "y": {
+            "value": 1606.4376
+          },
+          "text": {
+            "value": "12:00"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "hour",
+            "value": 18
+          },
+          "y": {
+            "value": 1537.0395
+          },
+          "x2": {
+            "scale": "hour",
+            "value": 18
+          },
+          "y2": {
+            "value": 1513.9068
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "hour",
+            "value": 18
+          },
+          "y": {
+            "value": 1606.4376
+          },
+          "text": {
+            "value": "18:00"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 290.4439
+          },
+          "y": {
+            "scale": "content",
+            "value": 0
+          },
+          "x2": {
+            "value": 313.5766
+          },
+          "y2": {
+            "scale": "content",
+            "value": 0
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 275.0221
+          },
+          "y": {
+            "scale": "content",
+            "value": 0
+          },
+          "text": {
+            "value": "0"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "right"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 290.4439
+          },
+          "y": {
+            "scale": "content",
+            "value": 20
+          },
+          "x2": {
+            "value": 313.5766
+          },
+          "y2": {
+            "scale": "content",
+            "value": 20
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 275.0221
+          },
+          "y": {
+            "scale": "content",
+            "value": 20
+          },
+          "text": {
+            "value": "20"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "right"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 290.4439
+          },
+          "y": {
+            "scale": "content",
+            "value": 40
+          },
+          "x2": {
+            "value": 313.5766
+          },
+          "y2": {
+            "scale": "content",
+            "value": 40
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 275.0221
+          },
+          "y": {
+            "scale": "content",
+            "value": 40
+          },
+          "text": {
+            "value": "40"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "right"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 290.4439
+          },
+          "y": {
+            "scale": "content",
+            "value": 60
+          },
+          "x2": {
+            "value": 313.5766
+          },
+          "y2": {
+            "scale": "content",
+            "value": 60
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 275.0221
+          },
+          "y": {
+            "scale": "content",
+            "value": 60
+          },
+          "text": {
+            "value": "60"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "right"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 290.4439
+          },
+          "y": {
+            "scale": "content",
+            "value": 80
+          },
+          "x2": {
+            "value": 313.5766
+          },
+          "y2": {
+            "scale": "content",
+            "value": 80
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 275.0221
+          },
+          "y": {
+            "scale": "content",
+            "value": 80
+          },
+          "text": {
+            "value": "80"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "right"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 290.4439
+          },
+          "y": {
+            "scale": "content",
+            "value": 100
+          },
+          "x2": {
+            "value": 313.5766
+          },
+          "y2": {
+            "scale": "content",
+            "value": 100
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 275.0221
+          },
+          "y": {
+            "scale": "content",
+            "value": 100
+          },
+          "text": {
+            "value": "100"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "right"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1321.1343
+          },
+          "y": {
+            "scale": "PAR",
+            "value": 0
+          },
+          "x2": {
+            "value": 1298.0016
+          },
+          "y2": {
+            "scale": "PAR",
+            "value": 0
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1336.5561
+          },
+          "y": {
+            "scale": "PAR",
+            "value": 0
+          },
+          "text": {
+            "value": "0"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "left"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1321.1343
+          },
+          "y": {
+            "scale": "PAR",
+            "value": 500
+          },
+          "x2": {
+            "value": 1298.0016
+          },
+          "y2": {
+            "scale": "PAR",
+            "value": 500
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1336.5561
+          },
+          "y": {
+            "scale": "PAR",
+            "value": 500
+          },
+          "text": {
+            "value": "500"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "left"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1321.1343
+          },
+          "y": {
+            "scale": "PAR",
+            "value": 1000
+          },
+          "x2": {
+            "value": 1298.0016
+          },
+          "y2": {
+            "scale": "PAR",
+            "value": 1000
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1336.5561
+          },
+          "y": {
+            "scale": "PAR",
+            "value": 1000
+          },
+          "text": {
+            "value": "1000"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "left"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1321.1343
+          },
+          "y": {
+            "scale": "PAR",
+            "value": 1500
+          },
+          "x2": {
+            "value": 1298.0016
+          },
+          "y2": {
+            "scale": "PAR",
+            "value": 1500
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1336.5561
+          },
+          "y": {
+            "scale": "PAR",
+            "value": 1500
+          },
+          "text": {
+            "value": "1500"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "left"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1321.1343
+          },
+          "y": {
+            "scale": "PAR",
+            "value": 2000
+          },
+          "x2": {
+            "value": 1298.0016
+          },
+          "y2": {
+            "scale": "PAR",
+            "value": 2000
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1336.5561
+          },
+          "y": {
+            "scale": "PAR",
+            "value": 2000
+          },
+          "text": {
+            "value": "2000"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "left"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 46.2654
+          },
+          "y": {
+            "value": 848.1991
+          },
+          "text": {
+            "value": "크산토필 함량"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 66.8278
+          },
+          "angle": {
+            "value": -90
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 131.0853
+          },
+          "y": {
+            "value": 848.1991
+          },
+          "text": {
+            "value": "[mmol(mol Chl a+b)⁻¹]"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "font": {
+            "value": "STIX Two Text, serif"
+          },
+          "fontSize": {
+            "value": 64.2575
+          },
+          "angle": {
+            "value": -90
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1567.8831
+          },
+          "y": {
+            "value": 848.1991
+          },
+          "text": {
+            "value": "PAR(μmol m⁻² s⁻¹)"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "font": {
+            "value": "STIX Two Text, serif"
+          },
+          "fontSize": {
+            "value": 66.8278
+          },
+          "angle": {
+            "value": 90
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 807.0742
+          },
+          "y": {
+            "value": 1714.3902
+          },
+          "text": {
+            "value": "하루 중 시간"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 71.9684
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 807.0742
+          },
+          "y": {
+            "value": 48.8357
+          },
+          "text": {
+            "value": "(가)"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 79.6793
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 807.0742
+          },
+          "y": {
+            "value": 2056.2401
+          },
+          "text": {
+            "value": "(나)"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 79.6793
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "hour",
+            "field": "hour"
+          },
+          "y": {
+            "scale": "content",
+            "field": "content"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.6828
+          },
+          "interpolate": {
+            "value": "monotone"
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      },
+      "from": {
+        "data": "pigmentA"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "hour",
+            "field": "hour"
+          },
+          "y": {
+            "scale": "content",
+            "field": "content"
+          },
+          "size": {
+            "value": 799.3794928899999
+          },
+          "shape": {
+            "value": "square"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      },
+      "from": {
+        "data": "pigmentA"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "hour",
+            "field": "hour"
+          },
+          "y": {
+            "scale": "content",
+            "field": "content"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.6828
+          },
+          "interpolate": {
+            "value": "monotone"
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      },
+      "from": {
+        "data": "combined"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "hour",
+            "field": "hour"
+          },
+          "y": {
+            "scale": "content",
+            "field": "content"
+          },
+          "size": {
+            "value": 799.3794928899999
+          },
+          "shape": {
+            "value": "triangle-up"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      },
+      "from": {
+        "data": "combined"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "hour",
+            "field": "hour"
+          },
+          "y": {
+            "scale": "PAR",
+            "field": "PAR"
+          },
+          "size": {
+            "value": 799.3794928899999
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      },
+      "from": {
+        "data": "light"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "hour",
+            "field": "hour"
+          },
+          "y": {
+            "scale": "PAR",
+            "field": "PAR"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.6828
+          },
+          "interpolate": {
+            "value": "monotone"
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      },
+      "from": {
+        "data": "daylightFit"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 465.2243
+          },
+          "y": {
+            "value": 398.3965
+          },
+          "x2": {
+            "value": 550.0442
+          },
+          "y2": {
+            "value": 331.5687
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 876.4724
+          },
+          "y": {
+            "value": 457.5134
+          },
+          "x2": {
+            "value": 961.2923
+          },
+          "y2": {
+            "value": 390.6856
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 557.7551
+          },
+          "y": {
+            "value": 1200.3302
+          },
+          "x2": {
+            "value": 622.0126
+          },
+          "y2": {
+            "value": 1298.0016
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5703
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1015.2686
+          },
+          "y": {
+            "value": 375.2638
+          },
+          "text": {
+            "value": "빛"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 69.3981
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 807.0742
+          },
+          "y": {
+            "value": 1344.267
+          },
+          "text": {
+            "value": "안테라크산틴"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 69.3981
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 807.0742
+          },
+          "y": {
+            "value": 1434.2275
+          },
+          "text": {
+            "value": "+제아크산틴"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 69.3981
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 668.278
+          },
+          "y": {
+            "value": 318.7172
+          },
+          "text": {
+            "value": "(       )"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-14 0A14 14 0 1 1 14 0A14 14 0 1 1 -14 0Z"
+          },
+          "x": {
+            "value": 668.278
+          },
+          "y": {
+            "value": 318.7172
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.5703
+          },
+          "scaleY": {
+            "value": 2.5703
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.8
+          },
+          "fill": {
+            "value": "white"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 668.278
+          },
+          "y": {
+            "value": 318.7172
+          },
+          "text": {
+            "value": "ㄱ"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 56.1354
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 807.0742
+          },
+          "y": {
+            "value": 2362.1058
+          },
+          "text": {
+            "value": "(       )"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-14 0A14 14 0 1 1 14 0A14 14 0 1 1 -14 0Z"
+          },
+          "x": {
+            "value": 807.0742
+          },
+          "y": {
+            "value": 2362.1058
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.5703
+          },
+          "scaleY": {
+            "value": 2.5703
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.8
+          },
+          "fill": {
+            "value": "white"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 807.0742
+          },
+          "y": {
+            "value": 2362.1058
+          },
+          "text": {
+            "value": "ㄱ"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 56.1354
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L1 -10L2 0L3 -10L4 0L5 -10L6 0L7 -10L8 0L9 -10L10 0L11 -10L12 0L13 -10L14 0L15 -10L16 0L17 -10L18 0L19 -10M1 -6.5l.85 8.5M3 -6.5l.85 8.5M5 -6.5l.85 8.5M7 -6.5l.85 8.5M9 -6.5l.85 8.5M11 -6.5l.85 8.5M13 -6.5l.85 8.5M15 -6.5l.85 8.5M17 -6.5l.85 8.5M3 -10V-24M7 -10V-24M12 0V14M16 0V14"
+          },
+          "x": {
+            "signal": "(314-9.5*bondSpacing)*2.5703002"
+          },
+          "y": {
+            "value": 2272.1453
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(bondSpacing)*2.5703002"
+          },
+          "scaleY": {
+            "value": 2.5703
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.18
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L-18 -10L-36 0V22L-18 32L0 22ZM-36 22L-48 29M-18 -10L-31 -18M-18 -10L-5 -18M0 22L12 29M0 0L13 7M0 22L13 15"
+          },
+          "x": {
+            "signal": "(314-9.5*bondSpacing)*2.5703002"
+          },
+          "y": {
+            "value": 2272.1453
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(ringScale)*2.5703002"
+          },
+          "scaleY": {
+            "signal": "(ringScale)*2.5703002"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1.6
+          },
+          "fill": {
+            "value": "#ccc"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(314-9.5*bondSpacing-(78)*ringScale)*2.5703002"
+          },
+          "y": {
+            "value": 2369.8167
+          },
+          "text": {
+            "value": "HO"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(314-9.5*bondSpacing+(28)*ringScale)*2.5703002"
+          },
+          "y": {
+            "value": 2305.5592
+          },
+          "text": {
+            "value": "O"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L-18 -10L-36 0V22L-18 32L0 22ZM-36 22L-48 29M-18 -10L-31 -18M-18 -10L-5 -18M0 22L12 29M0 0L13 7M0 22L13 15"
+          },
+          "x": {
+            "signal": "(314+9.5*bondSpacing)*2.5703002"
+          },
+          "y": {
+            "value": 2246.4423
+          },
+          "angle": {
+            "value": 180
+          },
+          "scaleX": {
+            "signal": "(ringScale)*2.5703002"
+          },
+          "scaleY": {
+            "signal": "(ringScale)*2.5703002"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1.6
+          },
+          "fill": {
+            "value": "#ccc"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(314+9.5*bondSpacing-(-78)*ringScale)*2.5703002"
+          },
+          "y": {
+            "value": 2148.7709
+          },
+          "text": {
+            "value": "OH"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(314+9.5*bondSpacing+(-28)*ringScale)*2.5703002"
+          },
+          "y": {
+            "value": 2213.0284
+          },
+          "text": {
+            "value": "O"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 776.2306
+          },
+          "y": {
+            "value": 2791.346
+          },
+          "x2": {
+            "value": 776.2306
+          },
+          "y2": {
+            "value": 2476.33
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.8555
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L-12 -5.04L-9.0 0L-12 5.04Z"
+          },
+          "x": {
+            "value": 776.2306
+          },
+          "y": {
+            "value": 2457.207
+          },
+          "angle": {
+            "value": -90.0
+          },
+          "scaleX": {
+            "value": 2.5703
+          },
+          "scaleY": {
+            "value": 2.5703
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 837.9179
+          },
+          "y": {
+            "value": 2457.207
+          },
+          "x2": {
+            "value": 837.9179
+          },
+          "y2": {
+            "value": 2772.2229
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.8555
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L-12 -5.04L-9.0 0L-12 5.04Z"
+          },
+          "x": {
+            "value": 837.9179
+          },
+          "y": {
+            "value": 2791.346
+          },
+          "angle": {
+            "value": 90.0
+          },
+          "scaleX": {
+            "value": 2.5703
+          },
+          "scaleY": {
+            "value": 2.5703
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-30 40C-7 20 -7 -20 -30 -42M30 -42C7 -20 7 20 30 40M-30 -42L-25 -31L-20 -37ZM30 40L25 29L20 35Z"
+          },
+          "x": {
+            "value": 807.0742
+          },
+          "y": {
+            "value": 2626.8468
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.5703
+          },
+          "scaleY": {
+            "value": 2.5703
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1.6
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-14 0A14 14 0 1 1 14 0A14 14 0 1 1 -14 0Z"
+          },
+          "x": {
+            "value": 660.5671
+          },
+          "y": {
+            "value": 2626.8468
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.5703
+          },
+          "scaleY": {
+            "value": 2.5703
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.8
+          },
+          "fill": {
+            "value": "white"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 660.5671
+          },
+          "y": {
+            "value": 2626.8468
+          },
+          "text": {
+            "value": "ㄴ"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 56.1354
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1112.94
+          },
+          "y": {
+            "value": 2626.8468
+          },
+          "text": {
+            "value": "아스코르브산"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 66.8278
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 634.8641
+          },
+          "y": {
+            "value": 2495.7615
+          },
+          "text": {
+            "value": "H₂O"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "font": {
+            "value": "STIX Two Text, serif"
+          },
+          "fontSize": {
+            "value": 77.109
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 588.5987
+          },
+          "y": {
+            "value": 2765.643
+          },
+          "text": {
+            "value": "2H+O₂"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "font": {
+            "value": "STIX Two Text, serif"
+          },
+          "fontSize": {
+            "value": 77.109
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 956.1517
+          },
+          "y": {
+            "value": 2495.7615
+          },
+          "text": {
+            "value": "2H"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 77.109
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 976.7141
+          },
+          "y": {
+            "value": 2765.643
+          },
+          "text": {
+            "value": "H₂O"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "font": {
+            "value": "STIX Two Text, serif"
+          },
+          "fontSize": {
+            "value": 77.109
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L1 -10L2 0L3 -10L4 0L5 -10L6 0L7 -10L8 0L9 -10L10 0L11 -10L12 0L13 -10L14 0L15 -10L16 0L17 -10L18 0L19 -10M1 -6.5l.85 8.5M3 -6.5l.85 8.5M5 -6.5l.85 8.5M7 -6.5l.85 8.5M9 -6.5l.85 8.5M11 -6.5l.85 8.5M13 -6.5l.85 8.5M15 -6.5l.85 8.5M17 -6.5l.85 8.5M3 -10V-24M7 -10V-24M12 0V14M16 0V14"
+          },
+          "x": {
+            "signal": "(314-9.5*bondSpacing)*2.5703002"
+          },
+          "y": {
+            "value": 2922.4313
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(bondSpacing)*2.5703002"
+          },
+          "scaleY": {
+            "value": 2.5703
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.18
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L-18 -10L-36 0V22L-18 32L0 22ZM-36 22L-48 29M-18 -10L-31 -18M-18 -10L-5 -18M0 22L12 29M0 0L13 7M0 22L13 15"
+          },
+          "x": {
+            "signal": "(314-9.5*bondSpacing)*2.5703002"
+          },
+          "y": {
+            "value": 2922.4313
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(ringScale)*2.5703002"
+          },
+          "scaleY": {
+            "signal": "(ringScale)*2.5703002"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1.6
+          },
+          "fill": {
+            "value": "#ccc"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(314-9.5*bondSpacing-(78)*ringScale)*2.5703002"
+          },
+          "y": {
+            "value": 3020.1027
+          },
+          "text": {
+            "value": "HO"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(314-9.5*bondSpacing+(28)*ringScale)*2.5703002"
+          },
+          "y": {
+            "value": 2955.8452
+          },
+          "text": {
+            "value": "O"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L-18 -10L-36 0V22L-18 32L0 22ZM-36 22L-48 29M-18 -10L-31 -18M-18 -10L-5 -18M0 22L12 29M-3 2V20"
+          },
+          "x": {
+            "signal": "(314+9.5*bondSpacing)*2.5703002"
+          },
+          "y": {
+            "value": 2896.7283
+          },
+          "angle": {
+            "value": 180
+          },
+          "scaleX": {
+            "signal": "(ringScale)*2.5703002"
+          },
+          "scaleY": {
+            "signal": "(ringScale)*2.5703002"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1.6
+          },
+          "fill": {
+            "value": "#ccc"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(314+9.5*bondSpacing-(-78)*ringScale)*2.5703002"
+          },
+          "y": {
+            "value": 2799.0569
+          },
+          "text": {
+            "value": "OH"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 807.0742
+          },
+          "y": {
+            "value": 3017.5324
+          },
+          "text": {
+            "value": "안테라크산틴"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 69.3981
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 776.2306
+          },
+          "y": {
+            "value": 3441.6319
+          },
+          "x2": {
+            "value": 776.2306
+          },
+          "y2": {
+            "value": 3126.6159
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.8555
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L-12 -5.04L-9.0 0L-12 5.04Z"
+          },
+          "x": {
+            "value": 776.2306
+          },
+          "y": {
+            "value": 3107.4929
+          },
+          "angle": {
+            "value": -90.0
+          },
+          "scaleX": {
+            "value": 2.5703
+          },
+          "scaleY": {
+            "value": 2.5703
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 837.9179
+          },
+          "y": {
+            "value": 3107.4929
+          },
+          "x2": {
+            "value": 837.9179
+          },
+          "y2": {
+            "value": 3422.5089
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.8555
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L-12 -5.04L-9.0 0L-12 5.04Z"
+          },
+          "x": {
+            "value": 837.9179
+          },
+          "y": {
+            "value": 3441.6319
+          },
+          "angle": {
+            "value": 90.0
+          },
+          "scaleX": {
+            "value": 2.5703
+          },
+          "scaleY": {
+            "value": 2.5703
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-30 40C-7 20 -7 -20 -30 -42M30 -42C7 -20 7 20 30 40M-30 -42L-25 -31L-20 -37ZM30 40L25 29L20 35Z"
+          },
+          "x": {
+            "value": 807.0742
+          },
+          "y": {
+            "value": 3277.1327
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.5703
+          },
+          "scaleY": {
+            "value": 2.5703
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1.6
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-14 0A14 14 0 1 1 14 0A14 14 0 1 1 -14 0Z"
+          },
+          "x": {
+            "value": 660.5671
+          },
+          "y": {
+            "value": 3277.1327
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.5703
+          },
+          "scaleY": {
+            "value": 2.5703
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.8
+          },
+          "fill": {
+            "value": "white"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 660.5671
+          },
+          "y": {
+            "value": 3277.1327
+          },
+          "text": {
+            "value": "ㄴ"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 56.1354
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1112.94
+          },
+          "y": {
+            "value": 3277.1327
+          },
+          "text": {
+            "value": "아스코르브산"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 66.8278
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 634.8641
+          },
+          "y": {
+            "value": 3146.0474
+          },
+          "text": {
+            "value": "H₂O"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "font": {
+            "value": "STIX Two Text, serif"
+          },
+          "fontSize": {
+            "value": 77.109
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 588.5987
+          },
+          "y": {
+            "value": 3415.9289
+          },
+          "text": {
+            "value": "2H+O₂"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "font": {
+            "value": "STIX Two Text, serif"
+          },
+          "fontSize": {
+            "value": 77.109
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 956.1517
+          },
+          "y": {
+            "value": 3146.0474
+          },
+          "text": {
+            "value": "2H"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 77.109
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 976.7141
+          },
+          "y": {
+            "value": 3415.9289
+          },
+          "text": {
+            "value": "H₂O"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "font": {
+            "value": "STIX Two Text, serif"
+          },
+          "fontSize": {
+            "value": 77.109
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L1 -10L2 0L3 -10L4 0L5 -10L6 0L7 -10L8 0L9 -10L10 0L11 -10L12 0L13 -10L14 0L15 -10L16 0L17 -10L18 0L19 -10M1 -6.5l.85 8.5M3 -6.5l.85 8.5M5 -6.5l.85 8.5M7 -6.5l.85 8.5M9 -6.5l.85 8.5M11 -6.5l.85 8.5M13 -6.5l.85 8.5M15 -6.5l.85 8.5M17 -6.5l.85 8.5M3 -10V-24M7 -10V-24M12 0V14M16 0V14"
+          },
+          "x": {
+            "signal": "(314-9.5*bondSpacing)*2.5703002"
+          },
+          "y": {
+            "value": 3572.7172
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(bondSpacing)*2.5703002"
+          },
+          "scaleY": {
+            "value": 2.5703
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.18
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L-18 -10L-36 0V22L-18 32L0 22ZM-36 22L-48 29M-18 -10L-31 -18M-18 -10L-5 -18M0 22L12 29M-3 2V20"
+          },
+          "x": {
+            "signal": "(314-9.5*bondSpacing)*2.5703002"
+          },
+          "y": {
+            "value": 3572.7172
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(ringScale)*2.5703002"
+          },
+          "scaleY": {
+            "signal": "(ringScale)*2.5703002"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1.6
+          },
+          "fill": {
+            "value": "#ccc"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(314-9.5*bondSpacing-(78)*ringScale)*2.5703002"
+          },
+          "y": {
+            "value": 3670.3886
+          },
+          "text": {
+            "value": "HO"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L-18 -10L-36 0V22L-18 32L0 22ZM-36 22L-48 29M-18 -10L-31 -18M-18 -10L-5 -18M0 22L12 29M-3 2V20"
+          },
+          "x": {
+            "signal": "(314+9.5*bondSpacing)*2.5703002"
+          },
+          "y": {
+            "value": 3547.0142
+          },
+          "angle": {
+            "value": 180
+          },
+          "scaleX": {
+            "signal": "(ringScale)*2.5703002"
+          },
+          "scaleY": {
+            "signal": "(ringScale)*2.5703002"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1.6
+          },
+          "fill": {
+            "value": "#ccc"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(314+9.5*bondSpacing-(-78)*ringScale)*2.5703002"
+          },
+          "y": {
+            "value": 3449.3428
+          },
+          "text": {
+            "value": "OH"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 74.5387
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 807.0742
+          },
+          "y": {
+            "value": 3667.8183
+          },
+          "text": {
+            "value": "제아크산틴"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 69.3981
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    }
+  ]
+}

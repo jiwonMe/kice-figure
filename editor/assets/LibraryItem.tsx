@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Ellipsis, Star, Expand, Layers2, FolderOpen, ExternalLink, PencilRuler, Link, Copy } from 'lucide-react'
+import { Ellipsis, Star, Download, Expand, Layers2, FolderOpen, ExternalLink, PencilRuler, Link, Copy } from 'lucide-react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -7,7 +7,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../components/ui/dropdown-menu'
-import { caption, libraryLink, type Entry, type LibraryMode, type OpenMode } from './library-data'
+import { caption, libraryLink, openLabel, type Entry, type LibraryMode, type OpenMode } from './library-data'
 import './library-item.css'
 
 type Props = {
@@ -16,20 +16,20 @@ type Props = {
   saved: boolean
   toggle: () => void
   preview: () => void
-  choose: (row: Entry, img: HTMLImageElement, mode?: LibraryMode) => void
+  choose: (row: Entry, img: HTMLImageElement, mode?: LibraryMode | 'layers') => void
   copied: (message: string, manual?: string) => void
 }
 export function LibraryItem({ row, badge, choose, copied, saved, toggle, preview }: Props) {
   const [menu, showMenu] = useState(false)
   const thumbnail = useRef<HTMLImageElement>(null)
-  function select(mode?: LibraryMode) {
+  function select(mode?: LibraryMode | 'layers') {
     if (thumbnail.current) choose(row, thumbnail.current, mode)
   }
   async function copy(mode: OpenMode) {
     const href = libraryLink(row.id, mode)
     try {
       await navigator.clipboard.writeText(href)
-      copied(mode === 'blank' ? '원본과 백지를 여는 링크를 복사했습니다.' : '기출 도판 링크를 복사했습니다.')
+      copied(mode === 'blank' ? '참조 도판과 백지를 여는 링크를 복사했습니다.' : '기출 도판 링크를 복사했습니다.')
     } catch {
       copied('아래 링크를 선택해 복사하세요.', href)
     }
@@ -106,16 +106,30 @@ export function LibraryItem({ row, badge, choose, copied, saved, toggle, preview
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => select('open')}>
             <FolderOpen />
-            {row.editable ? '도판 열기' : '이미지로 열기'}
+            {openLabel(row)}
           </DropdownMenuItem>
+          {row.pixelLayers && row.editable && (
+            <DropdownMenuItem onSelect={() => select('layers')}>
+              <Layers2 />
+              원본 픽셀 레이어로 열기
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem onSelect={() => select('blank')}>
             <PencilRuler />
             백지에서 그리기
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => select('reference')}>
             <Layers2 />
-            원본만 참조
+            {row.vectorPreview ? '재구성본 참조' : '원본만 참조'}
           </DropdownMenuItem>
+          {row.pixelLayers && (
+            <DropdownMenuItem asChild>
+              <a href={'/library/' + row.id + '.png'} download={row.id + '.png'}>
+                <Download />
+                원본 크기 PNG 저장
+              </a>
+            </DropdownMenuItem>
+          )}
           {row.paper && (
             <DropdownMenuItem asChild>
               <a href={row.paper} rel="noreferrer" target="_blank">

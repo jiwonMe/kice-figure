@@ -1,0 +1,334 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1666,
+    "height": 960
+  },
+  "background": "white",
+  "description": "입자 운동을 투영한 모식도. 장·단반경과 궤도 위의 위치각으로 중심 대칭인 두 입자와 연결선·각도 표시를 배치한다. φ는 투영된 각으로 실측값이 아니다.",
+  "signals": [
+    {
+      "name": "orbitRadius",
+      "value": 334,
+      "description": "궤도의 가로 반경"
+    },
+    {
+      "name": "tiltRatio",
+      "value": 0.233,
+      "description": "투영 타원의 단축/장축 비"
+    },
+    {
+      "name": "phase",
+      "value": 71.4,
+      "description": "궤도 매개각 (°)"
+    },
+    {
+      "name": "particleRadius",
+      "value": 24.3,
+      "description": "입자 반지름"
+    },
+    {
+      "name": "ry",
+      "update": "orbitRadius*tiltRatio"
+    },
+    {
+      "name": "dx",
+      "update": "orbitRadius*cos(phase*PI/180)"
+    },
+    {
+      "name": "dy",
+      "update": "ry*sin(phase*PI/180)"
+    },
+    {
+      "name": "azimuth",
+      "update": "atan2(dy,dx)"
+    }
+  ],
+  "marks": [
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "((414)+(orbitRadius)*cos(((0)+(datum.i/128)*((2*PI)-(0)))))*1.96"},
+          "y": {"signal": "((272)+(ry)*sin(((0)+(datum.i/128)*((2*PI)-(0)))))*1.96"},
+          "strokeWidth": {"value": 2.548},
+          "stroke": {"value": "#000"},
+          "strokeDash": {
+            "value": [
+              12.348,
+              8.232
+            ]
+          }
+        }
+      },
+      "from": {
+        "data": "samples"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 11.76},
+          "y": {"value": 533.12},
+          "x2": {"signal": "((844)-15.54*cos(atan2((272)-(272),(844)-(6))))*1.96"},
+          "y2": {"signal": "((272)-15.54*sin(atan2((272)-(272),(844)-(6))))*1.96"},
+          "strokeWidth": {"value": 3.136},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {"value": 1654.24},
+          "y": {"value": 533.12},
+          "angle": {"signal": "(atan2((272)-(272),(844)-(6)))*180/PI"},
+          "path": {"value": "M0,0 L-41.16,13.17 Q-23.46,0 -41.16,-13.17Z"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 811.44},
+          "y": {"value": 948.64},
+          "x2": {"signal": "((414)-15.54*cos(atan2((22)-(484),(414)-(414))))*1.96"},
+          "y2": {"signal": "((22)-15.54*sin(atan2((22)-(484),(414)-(414))))*1.96"},
+          "strokeWidth": {"value": 3.136},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {"value": 811.44},
+          "y": {"value": 43.12},
+          "angle": {"signal": "(atan2((22)-(484),(414)-(414)))*180/PI"},
+          "path": {"value": "M0,0 L-41.16,13.17 Q-23.46,0 -41.16,-13.17Z"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 1244.6},
+          "y": {"value": 282.24},
+          "x2": {"signal": "((142)-15.54*cos(atan2((430)-(144),(142)-(635))))*1.96"},
+          "y2": {"signal": "((430)-15.54*sin(atan2((430)-(144),(142)-(635))))*1.96"},
+          "strokeWidth": {"value": 3.136},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {"value": 278.32},
+          "y": {"value": 842.8},
+          "angle": {"signal": "(atan2((430)-(144),(142)-(635)))*180/PI"},
+          "path": {"value": "M0,0 L-41.16,13.17 Q-23.46,0 -41.16,-13.17Z"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 780.08},
+          "y": {"value": 54.88},
+          "text": {"value": "*z*"},
+          "fontSize": {"value": 82.32},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1630.72},
+          "y": {"value": 576.24},
+          "text": {"value": "*y*"},
+          "fontSize": {"value": 82.32},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 305.76},
+          "y": {"value": 864.36},
+          "text": {"value": "*x*"},
+          "fontSize": {"value": 82.32},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 846.72},
+          "y": {"value": 468.44},
+          "text": {"value": "O"},
+          "fontSize": {"value": 82.32},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "(414-dx)*1.96"},
+          "y": {"signal": "(272-dy)*1.96"},
+          "x2": {"signal": "(414+dx)*1.96"},
+          "y2": {"signal": "(272+dy)*1.96"},
+          "strokeWidth": {"value": 8.036},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {"signal": "(414+dx)*1.96"},
+          "y": {"signal": "(272+dy)*1.96"},
+          "shape": {"value": "circle"},
+          "size": {"signal": "pow(2*1.96*(particleRadius),2)"},
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "x1": 0.38,
+              "y1": 0.32,
+              "x2": 0.38,
+              "y2": 0.32,
+              "r1": 0,
+              "r2": 0.6,
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#b5b5b5"
+                }
+              ]
+            }
+          },
+          "strokeWidth": {"value": 3.332},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {"signal": "(414-dx)*1.96"},
+          "y": {"signal": "(272-dy)*1.96"},
+          "shape": {"value": "circle"},
+          "size": {"signal": "pow(2*1.96*(particleRadius),2)"},
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "x1": 0.38,
+              "y1": 0.32,
+              "x2": 0.38,
+              "y2": 0.32,
+              "r1": 0,
+              "r2": 0.6,
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#b5b5b5"
+                }
+              ]
+            }
+          },
+          "strokeWidth": {"value": 3.332},
+          "stroke": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {"signal": "((414)+(33.5)*cos(((2.616)+(datum.i/128)*((azimuth)-(2.616)))))*1.96"},
+          "y": {"signal": "((272)+(33.5)*sin(((2.616)+(datum.i/128)*((azimuth)-(2.616)))))*1.96"},
+          "strokeWidth": {"value": 2.744},
+          "stroke": {"value": "#000"}
+        }
+      },
+      "from": {
+        "data": "samples"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {"signal": "(414+33.5*cos(azimuth))*1.96"},
+          "y": {"signal": "(272+33.5*sin(azimuth))*1.96"},
+          "angle": {"signal": "azimuth*180/PI-77"},
+          "path": {"value": "M0,0 L-29.40,9.41 Q-16.76,0 -29.40,-9.41Z"},
+          "fill": {"value": "#000"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 764.4},
+          "y": {"value": 629.16},
+          "text": {"value": "*ϕ*"},
+          "fontSize": {"value": 72.52},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#000"}
+        }
+      }
+    }
+  ],
+  "data": [
+    {
+      "name": "samples",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": 129,
+          "as": "i"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1468 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 2477,
+    "height": 959
+  },
+  "background": "white",
+  "description": "두 점광원과 단일 슬릿의 회절 모식도. 화면상 거리 s는 소각 근사 dL/f에 연동한다. 도판 축척 및 회절폭은 원본의 시각적 비율을 나타내며 실측치가 아니다.",
+  "signals": [
+    {
+      "name": "focal",
+      "value": 362,
+      "description": "초점 거리 f (도판 단위)"
+    },
+    {
+      "name": "spacing",
+      "value": 46.7,
+      "description": "광원 간격 d"
+    },
+    {
+      "name": "aperture",
+      "value": 103,
+      "description": "슬릿 폭 a"
+    },
+    {
+      "name": "screenDistance",
+      "value": 1556,
+      "description": "슬릿과 스크린 사이 거리 L"
+    },
+    {
+      "name": "lensRadius",
+      "value": 193.5,
+      "description": "렌즈 반높이"
+    },
+    {
+      "name": "peakHeight",
+      "value": 423,
+      "description": "회절 무늬 표시 높이"
+    },
+    {
+      "name": "halfWidth",
+      "value": 80,
+      "description": "기준 배치에서 첫 영점까지 거리"
+    },
+    {
+      "name": "lensX",
+      "update": "134+focal"
+    },
+    {
+      "name": "slitX",
+      "update": "lensX+341.5"
+    },
+    {
+      "name": "screenX",
+      "update": "slitX+screenDistance"
+    },
+    {
+      "name": "axisY",
+      "update": "522.5"
+    },
+    {
+      "name": "peakGap",
+      "update": "spacing*screenDistance/focal"
+    },
+    {
+      "name": "spread",
+      "update": "halfWidth*screenDistance/1556*103/aperture"
+    },
+    {
+      "name": "upper",
+      "update": "axisY-aperture/2"
+    },
+    {
+      "name": "lower",
+      "update": "axisY+aperture/2"
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 134
+          },
+          "y": {
+            "value": 416
+          },
+          "x2": {
+            "value": 134
+          },
+          "y2": {
+            "value": 927
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "lensX"
+          },
+          "y": {
+            "signal": "axisY+lensRadius+12"
+          },
+          "x2": {
+            "signal": "lensX"
+          },
+          "y2": {
+            "value": 927
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "screenX"
+          },
+          "y": {
+            "value": 12
+          },
+          "x2": {
+            "signal": "screenX"
+          },
+          "y2": {
+            "value": 947
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 134
+          },
+          "y": {
+            "signal": "axisY"
+          },
+          "x2": {
+            "signal": "screenX+69"
+          },
+          "y2": {
+            "signal": "axisY"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          },
+          "strokeDash": {
+            "value": [
+              17,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "slitX"
+          },
+          "y": {
+            "value": 12
+          },
+          "x2": {
+            "signal": "slitX"
+          },
+          "y2": {
+            "signal": "upper"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 15.8
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "slitX"
+          },
+          "y": {
+            "signal": "lower"
+          },
+          "x2": {
+            "signal": "slitX"
+          },
+          "y2": {
+            "value": 947
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 15.8
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M'+lensX+' '+(axisY-lensRadius)+' a18 '+lensRadius+' 0 1 0 0 '+(2*lensRadius)+' a18 '+lensRadius+' 0 1 0 0 '+(-2*lensRadius)+'Z'"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "lensX"
+          },
+          "y": {
+            "signal": "axisY-lensRadius+17"
+          },
+          "x2": {
+            "signal": "lensX+52"
+          },
+          "y2": {
+            "value": 246
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "lensX+52"
+          },
+          "y": {
+            "value": 201
+          },
+          "text": {
+            "value": "렌즈"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 134
+          },
+          "y": {
+            "signal": "axisY"
+          },
+          "x2": {
+            "signal": "lensX"
+          },
+          "y2": {
+            "signal": "axisY+lensRadius"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          },
+          "strokeDash": {
+            "value": [
+              9,
+              6
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "lensX"
+          },
+          "y": {
+            "signal": "axisY+lensRadius"
+          },
+          "x2": {
+            "signal": "slitX"
+          },
+          "y2": {
+            "signal": "axisY+lensRadius"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          },
+          "strokeDash": {
+            "value": [
+              9,
+              6
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 134
+          },
+          "y": {
+            "signal": "axisY+spacing"
+          },
+          "x2": {
+            "signal": "lensX"
+          },
+          "y2": {
+            "signal": "axisY+lensRadius"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          },
+          "strokeDash": {
+            "value": [
+              25,
+              8,
+              5,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "lensX"
+          },
+          "y": {
+            "signal": "axisY+lensRadius"
+          },
+          "x2": {
+            "signal": "slitX"
+          },
+          "y2": {
+            "signal": "axisY+lensRadius-spacing*(slitX-lensX)/focal"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          },
+          "strokeDash": {
+            "value": [
+              25,
+              8,
+              5,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 134
+          },
+          "y": {
+            "signal": "axisY"
+          },
+          "x2": {
+            "signal": "lensX"
+          },
+          "y2": {
+            "signal": "axisY-lensRadius"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          },
+          "strokeDash": {
+            "value": [
+              9,
+              6
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "lensX"
+          },
+          "y": {
+            "signal": "axisY-lensRadius"
+          },
+          "x2": {
+            "signal": "slitX"
+          },
+          "y2": {
+            "signal": "axisY-lensRadius"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          },
+          "strokeDash": {
+            "value": [
+              9,
+              6
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 134
+          },
+          "y": {
+            "signal": "axisY+spacing"
+          },
+          "x2": {
+            "signal": "lensX"
+          },
+          "y2": {
+            "signal": "axisY-lensRadius"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          },
+          "strokeDash": {
+            "value": [
+              25,
+              8,
+              5,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "lensX"
+          },
+          "y": {
+            "signal": "axisY-lensRadius"
+          },
+          "x2": {
+            "signal": "slitX"
+          },
+          "y2": {
+            "signal": "axisY-lensRadius-spacing*(slitX-lensX)/focal"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          },
+          "strokeDash": {
+            "value": [
+              25,
+              8,
+              5,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 134
+          },
+          "y": {
+            "signal": "axisY"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 576
+          },
+          "fill": {
+            "value": "black"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 43
+          },
+          "y": {
+            "signal": "axisY"
+          },
+          "x2": {
+            "value": 114
+          },
+          "y2": {
+            "signal": "axisY"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 134
+          },
+          "y": {
+            "signal": "axisY+spacing"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 576
+          },
+          "fill": {
+            "value": "black"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 43
+          },
+          "y": {
+            "signal": "axisY+spacing"
+          },
+          "x2": {
+            "value": 114
+          },
+          "y2": {
+            "signal": "axisY+spacing"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 78
+          },
+          "y": {
+            "signal": "axisY-107"
+          },
+          "x2": {
+            "signal": "(78)-16.5*cos((90)*PI/180)"
+          },
+          "y2": {
+            "signal": "(axisY)-16.5*sin((90)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 78
+          },
+          "y": {
+            "signal": "axisY"
+          },
+          "angle": {
+            "value": 90
+          },
+          "path": {
+            "value": "M0 0L-30 -9.5L-24 0L-30 9.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 78
+          },
+          "y": {
+            "signal": "axisY+spacing+107"
+          },
+          "x2": {
+            "signal": "(78)-16.5*cos((-90)*PI/180)"
+          },
+          "y2": {
+            "signal": "(axisY+spacing)-16.5*sin((-90)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 78
+          },
+          "y": {
+            "signal": "axisY+spacing"
+          },
+          "angle": {
+            "value": -90
+          },
+          "path": {
+            "value": "M0 0L-30 -9.5L-24 0L-30 9.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "slitX+52"
+          },
+          "y": {
+            "signal": "upper-107"
+          },
+          "x2": {
+            "signal": "(slitX+52)-16.5*cos((90)*PI/180)"
+          },
+          "y2": {
+            "signal": "(upper)-16.5*sin((90)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "slitX+52"
+          },
+          "y": {
+            "signal": "upper"
+          },
+          "angle": {
+            "value": 90
+          },
+          "path": {
+            "value": "M0 0L-30 -9.5L-24 0L-30 9.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "slitX+52"
+          },
+          "y": {
+            "signal": "lower+107"
+          },
+          "x2": {
+            "signal": "(slitX+52)-16.5*cos((-90)*PI/180)"
+          },
+          "y2": {
+            "signal": "(lower)-16.5*sin((-90)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "slitX+52"
+          },
+          "y": {
+            "signal": "lower"
+          },
+          "angle": {
+            "value": -90
+          },
+          "path": {
+            "value": "M0 0L-30 -9.5L-24 0L-30 9.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 34
+          },
+          "y": {
+            "signal": "axisY-58"
+          },
+          "text": {
+            "value": "*d*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "slitX+90"
+          },
+          "y": {
+            "signal": "upper-63"
+          },
+          "text": {
+            "value": "*a*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "slitX+16"
+          },
+          "y": {
+            "signal": "upper"
+          },
+          "x2": {
+            "signal": "slitX+87"
+          },
+          "y2": {
+            "signal": "upper"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "slitX+16"
+          },
+          "y": {
+            "signal": "lower"
+          },
+          "x2": {
+            "signal": "slitX+87"
+          },
+          "y2": {
+            "signal": "lower"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 134
+          },
+          "y": {
+            "value": 896
+          },
+          "x2": {
+            "signal": "lensX"
+          },
+          "y2": {
+            "value": 896
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 134
+          },
+          "y": {
+            "value": 896
+          },
+          "angle": {
+            "value": 180
+          },
+          "path": {
+            "value": "M0 0L-30 -9.5L-24 0L-30 9.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "lensX"
+          },
+          "y": {
+            "value": 896
+          },
+          "angle": {
+            "value": 0
+          },
+          "path": {
+            "value": "M0 0L-30 -9.5L-24 0L-30 9.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(134+lensX)/2"
+          },
+          "y": {
+            "value": 844
+          },
+          "text": {
+            "value": "*f*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "slitX+8"
+          },
+          "y": {
+            "value": 896
+          },
+          "x2": {
+            "signal": "screenX"
+          },
+          "y2": {
+            "value": 896
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "slitX+8"
+          },
+          "y": {
+            "value": 896
+          },
+          "angle": {
+            "value": 180
+          },
+          "path": {
+            "value": "M0 0L-30 -9.5L-24 0L-30 9.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "screenX"
+          },
+          "y": {
+            "value": 896
+          },
+          "angle": {
+            "value": 0
+          },
+          "path": {
+            "value": "M0 0L-30 -9.5L-24 0L-30 9.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(slitX+8+screenX)/2"
+          },
+          "y": {
+            "value": 844
+          },
+          "text": {
+            "value": "*L*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "slitX+screenDistance*0.43"
+          },
+          "y": {
+            "signal": "axisY"
+          },
+          "x2": {
+            "signal": "slitX+screenDistance*0.43-42"
+          },
+          "y2": {
+            "value": 604
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "slitX+screenDistance*0.40"
+          },
+          "y": {
+            "value": 654
+          },
+          "text": {
+            "value": "슬릿 중심선"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "screenX"
+          },
+          "y": {
+            "signal": "axisY+35"
+          },
+          "x2": {
+            "signal": "screenX+35"
+          },
+          "y2": {
+            "signal": "axisY+35"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "screenX+35"
+          },
+          "y": {
+            "signal": "axisY+35"
+          },
+          "x2": {
+            "signal": "screenX+35"
+          },
+          "y2": {
+            "signal": "axisY"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "screenX-peakHeight-83"
+          },
+          "y": {
+            "signal": "axisY"
+          },
+          "x2": {
+            "signal": "screenX-peakHeight-12"
+          },
+          "y2": {
+            "signal": "axisY"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "screenX-peakHeight-83"
+          },
+          "y": {
+            "signal": "axisY-peakGap"
+          },
+          "x2": {
+            "signal": "screenX-peakHeight-12"
+          },
+          "y2": {
+            "signal": "axisY-peakGap"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "screenX-peakHeight-48"
+          },
+          "y": {
+            "signal": "axisY-peakGap"
+          },
+          "x2": {
+            "signal": "screenX-peakHeight-48"
+          },
+          "y2": {
+            "signal": "axisY"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.4
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "screenX-peakHeight-48"
+          },
+          "y": {
+            "signal": "axisY-peakGap"
+          },
+          "angle": {
+            "value": -90
+          },
+          "path": {
+            "value": "M0 0L-30 -9.5L-24 0L-30 9.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "screenX-peakHeight-48"
+          },
+          "y": {
+            "signal": "axisY"
+          },
+          "angle": {
+            "value": 90
+          },
+          "path": {
+            "value": "M0 0L-30 -9.5L-24 0L-30 9.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "screenX-peakHeight-79"
+          },
+          "y": {
+            "signal": "axisY-peakGap/2"
+          },
+          "text": {
+            "value": "*s*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "screenX-peakHeight*datum.intensity"
+          },
+          "y": {
+            "signal": "axisY+spread*datum.phase"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 4.8
+          }
+        }
+      },
+      "from": {
+        "data": "diffraction"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "screenX-peakHeight*datum.intensity"
+          },
+          "y": {
+            "signal": "axisY-peakGap+spread*datum.phase"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 4.8
+          }
+        }
+      },
+      "from": {
+        "data": "diffraction"
+      }
+    }
+  ],
+  "data": [
+    {
+      "name": "diffraction",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": -3.25,
+          "stop": 3.26,
+          "step": 0.01,
+          "as": "phase"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.phase == 0 ? 1 : pow(sin(PI*datum.phase)/(PI*datum.phase),2)",
+          "as": "intensity"
+        }
+      ]
+    }
+  ]
+}

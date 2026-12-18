@@ -1,0 +1,5914 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 2457,
+    "height": 3223
+  },
+  "background": "white",
+  "description": "네 지점의 월 강수량(mm)과 월평균 기온(°C)은 그래프에서 추정한 예시이며 관측 원자료가 아님. 누적 강수량, 최저 강수량, 연평균 기온과 월별 편차는 월 자료에서 계산. 원도에 명시된 요약값을 기준으로 근사치를 조정함.",
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 13.23
+          },
+          "y": {
+            "value": 13.23
+          },
+          "x2": {
+            "value": 2445.66
+          },
+          "y2": {
+            "value": 2944.62
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1229.445
+          },
+          "y": {
+            "value": 13.23
+          },
+          "x2": {
+            "value": 1229.445
+          },
+          "y2": {
+            "value": 2944.62
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 13.23
+          },
+          "y": {
+            "value": 1466.64
+          },
+          "x2": {
+            "value": 2445.66
+          },
+          "y2": {
+            "value": 1466.64
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 597.24
+          },
+          "y": {
+            "value": 102.06
+          },
+          "text": {
+            "value": "(가)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 79.38
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 139.86
+          },
+          "y": {
+            "value": 198.45
+          },
+          "text": {
+            "value": "(°C)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 77.49
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1134.0
+          },
+          "y": {
+            "value": 198.45
+          },
+          "text": {
+            "value": "(mm)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 73.71
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 281.61
+          },
+          "x2": {
+            "value": 1038.555
+          },
+          "y2": {
+            "value": 1055.565
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 1055.565
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 1055.565
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 1055.565
+          },
+          "text": {
+            "value": "−10"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 958.821
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 958.821
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 958.821
+          },
+          "text": {
+            "value": "−5"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 862.076
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 862.076
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 862.076
+          },
+          "text": {
+            "value": "0"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 765.332
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 765.332
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 765.332
+          },
+          "text": {
+            "value": "5"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 668.587
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 668.587
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 668.587
+          },
+          "text": {
+            "value": "10"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 571.843
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 571.843
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 571.843
+          },
+          "text": {
+            "value": "15"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 475.099
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 475.099
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 475.099
+          },
+          "text": {
+            "value": "20"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 378.354
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 378.354
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 378.354
+          },
+          "text": {
+            "value": "25"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 281.61
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 281.61
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 281.61
+          },
+          "text": {
+            "value": "30"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1014.93
+          },
+          "y": {
+            "value": 1055.565
+          },
+          "x2": {
+            "value": 1037.61
+          },
+          "y2": {
+            "value": 1055.565
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1058.4
+          },
+          "y": {
+            "value": 1055.565
+          },
+          "text": {
+            "value": "0"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1014.93
+          },
+          "y": {
+            "value": 926.572
+          },
+          "x2": {
+            "value": 1037.61
+          },
+          "y2": {
+            "value": 926.572
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1058.4
+          },
+          "y": {
+            "value": 926.572
+          },
+          "text": {
+            "value": "500"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1014.93
+          },
+          "y": {
+            "value": 797.58
+          },
+          "x2": {
+            "value": 1037.61
+          },
+          "y2": {
+            "value": 797.58
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1058.4
+          },
+          "y": {
+            "value": 797.58
+          },
+          "text": {
+            "value": "1,000"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1014.93
+          },
+          "y": {
+            "value": 668.587
+          },
+          "x2": {
+            "value": 1037.61
+          },
+          "y2": {
+            "value": 668.587
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1058.4
+          },
+          "y": {
+            "value": 668.587
+          },
+          "text": {
+            "value": "1,500"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1014.93
+          },
+          "y": {
+            "value": 539.595
+          },
+          "x2": {
+            "value": 1037.61
+          },
+          "y2": {
+            "value": 539.595
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1058.4
+          },
+          "y": {
+            "value": 539.595
+          },
+          "text": {
+            "value": "2,000"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1014.93
+          },
+          "y": {
+            "value": 410.602
+          },
+          "x2": {
+            "value": 1037.61
+          },
+          "y2": {
+            "value": 410.602
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1058.4
+          },
+          "y": {
+            "value": 410.602
+          },
+          "text": {
+            "value": "2,500"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1014.93
+          },
+          "y": {
+            "value": 281.61
+          },
+          "x2": {
+            "value": 1037.61
+          },
+          "y2": {
+            "value": 281.61
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1058.4
+          },
+          "y": {
+            "value": 281.61
+          },
+          "text": {
+            "value": "3,000"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "xc": {
+            "scale": "monthA",
+            "field": "month"
+          },
+          "width": {
+            "value": 58.59
+          },
+          "y": {
+            "scale": "rainA",
+            "field": "cumulative"
+          },
+          "y2": {
+            "value": 1055.565
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.646
+          },
+          "fill": {
+            "value": "#e5e5e5"
+          }
+        }
+      },
+      "from": {
+        "data": "climateA"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "monthA",
+            "field": "month"
+          },
+          "y": {
+            "scale": "degreeA",
+            "field": "deviation"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.804
+          },
+          "interpolate": {
+            "value": "linear"
+          }
+        }
+      },
+      "from": {
+        "data": "climateA"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "monthA",
+            "field": "month"
+          },
+          "y": {
+            "scale": "degreeA",
+            "field": "deviation"
+          },
+          "size": {
+            "value": 567.11
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.591
+          }
+        }
+      },
+      "from": {
+        "data": "climateA"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "monthA",
+            "field": "month"
+          },
+          "y": {
+            "value": 1134.945
+          },
+          "text": {
+            "field": "month"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      },
+      "from": {
+        "data": "climateA"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1109.43
+          },
+          "y": {
+            "value": 1134.945
+          },
+          "text": {
+            "value": "(월)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.26
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 189.0
+          },
+          "y": {
+            "value": 315.63
+          },
+          "x2": {
+            "value": 652.05
+          },
+          "y2": {
+            "value": 527.31
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.457
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 211.68
+          },
+          "y": {
+            "value": 345.87
+          },
+          "x2": {
+            "value": 283.5
+          },
+          "y2": {
+            "value": 393.12
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.457
+          },
+          "fill": {
+            "value": "#e5e5e5"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 306.18
+          },
+          "y": {
+            "value": 368.55
+          },
+          "text": {
+            "value": "누적 강수량"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 62.37
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 245.7
+          },
+          "y": {
+            "value": 474.39
+          },
+          "size": {
+            "value": 567.11
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.402
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 283.5
+          },
+          "y": {
+            "value": 474.39
+          },
+          "text": {
+            "value": "기온 편차"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 62.37
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 1282.365
+          },
+          "text": {
+            "signal": "'• 연평균 기온 :  ' + format(data('climateA')[0].annual, '.1f') + '°C'"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.26
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 1384.425
+          },
+          "text": {
+            "signal": "'• 최소우월 강수량 :  ' + format(data('climateA')[0].driest, '.1f') + 'mm'"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.26
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1814.4
+          },
+          "y": {
+            "value": 102.06
+          },
+          "text": {
+            "value": "(나)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 79.38
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1357.02
+          },
+          "y": {
+            "value": 198.45
+          },
+          "text": {
+            "value": "(°C)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 77.49
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2351.16
+          },
+          "y": {
+            "value": 198.45
+          },
+          "text": {
+            "value": "(mm)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 73.71
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 281.61
+          },
+          "x2": {
+            "value": 2255.715
+          },
+          "y2": {
+            "value": 1055.565
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 1055.565
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 1055.565
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 1055.565
+          },
+          "text": {
+            "value": "−10"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 958.821
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 958.821
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 958.821
+          },
+          "text": {
+            "value": "−5"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 862.076
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 862.076
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 862.076
+          },
+          "text": {
+            "value": "0"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 765.332
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 765.332
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 765.332
+          },
+          "text": {
+            "value": "5"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 668.587
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 668.587
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 668.587
+          },
+          "text": {
+            "value": "10"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 571.843
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 571.843
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 571.843
+          },
+          "text": {
+            "value": "15"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 475.099
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 475.099
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 475.099
+          },
+          "text": {
+            "value": "20"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 378.354
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 378.354
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 378.354
+          },
+          "text": {
+            "value": "25"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 281.61
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 281.61
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 281.61
+          },
+          "text": {
+            "value": "30"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2232.09
+          },
+          "y": {
+            "value": 1055.565
+          },
+          "x2": {
+            "value": 2254.77
+          },
+          "y2": {
+            "value": 1055.565
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2275.56
+          },
+          "y": {
+            "value": 1055.565
+          },
+          "text": {
+            "value": "0"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2232.09
+          },
+          "y": {
+            "value": 926.572
+          },
+          "x2": {
+            "value": 2254.77
+          },
+          "y2": {
+            "value": 926.572
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2275.56
+          },
+          "y": {
+            "value": 926.572
+          },
+          "text": {
+            "value": "500"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2232.09
+          },
+          "y": {
+            "value": 797.58
+          },
+          "x2": {
+            "value": 2254.77
+          },
+          "y2": {
+            "value": 797.58
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2275.56
+          },
+          "y": {
+            "value": 797.58
+          },
+          "text": {
+            "value": "1,000"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2232.09
+          },
+          "y": {
+            "value": 668.587
+          },
+          "x2": {
+            "value": 2254.77
+          },
+          "y2": {
+            "value": 668.587
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2275.56
+          },
+          "y": {
+            "value": 668.587
+          },
+          "text": {
+            "value": "1,500"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2232.09
+          },
+          "y": {
+            "value": 539.595
+          },
+          "x2": {
+            "value": 2254.77
+          },
+          "y2": {
+            "value": 539.595
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2275.56
+          },
+          "y": {
+            "value": 539.595
+          },
+          "text": {
+            "value": "2,000"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2232.09
+          },
+          "y": {
+            "value": 410.602
+          },
+          "x2": {
+            "value": 2254.77
+          },
+          "y2": {
+            "value": 410.602
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2275.56
+          },
+          "y": {
+            "value": 410.602
+          },
+          "text": {
+            "value": "2,500"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2232.09
+          },
+          "y": {
+            "value": 281.61
+          },
+          "x2": {
+            "value": 2254.77
+          },
+          "y2": {
+            "value": 281.61
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2275.56
+          },
+          "y": {
+            "value": 281.61
+          },
+          "text": {
+            "value": "3,000"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "xc": {
+            "scale": "monthB",
+            "field": "month"
+          },
+          "width": {
+            "value": 58.59
+          },
+          "y": {
+            "scale": "rainB",
+            "field": "cumulative"
+          },
+          "y2": {
+            "value": 1055.565
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.646
+          },
+          "fill": {
+            "value": "#e5e5e5"
+          }
+        }
+      },
+      "from": {
+        "data": "climateB"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "monthB",
+            "field": "month"
+          },
+          "y": {
+            "scale": "degreeB",
+            "field": "deviation"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.804
+          },
+          "interpolate": {
+            "value": "linear"
+          }
+        }
+      },
+      "from": {
+        "data": "climateB"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "monthB",
+            "field": "month"
+          },
+          "y": {
+            "scale": "degreeB",
+            "field": "deviation"
+          },
+          "size": {
+            "value": 567.11
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.591
+          }
+        }
+      },
+      "from": {
+        "data": "climateB"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "monthB",
+            "field": "month"
+          },
+          "y": {
+            "value": 1134.945
+          },
+          "text": {
+            "field": "month"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      },
+      "from": {
+        "data": "climateB"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2326.59
+          },
+          "y": {
+            "value": 1134.945
+          },
+          "text": {
+            "value": "(월)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.26
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1406.16
+          },
+          "y": {
+            "value": 315.63
+          },
+          "x2": {
+            "value": 1869.21
+          },
+          "y2": {
+            "value": 527.31
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.457
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1428.84
+          },
+          "y": {
+            "value": 345.87
+          },
+          "x2": {
+            "value": 1500.66
+          },
+          "y2": {
+            "value": 393.12
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.457
+          },
+          "fill": {
+            "value": "#e5e5e5"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1523.34
+          },
+          "y": {
+            "value": 368.55
+          },
+          "text": {
+            "value": "누적 강수량"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 62.37
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1462.86
+          },
+          "y": {
+            "value": 474.39
+          },
+          "size": {
+            "value": 567.11
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.402
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1500.66
+          },
+          "y": {
+            "value": 474.39
+          },
+          "text": {
+            "value": "기온 편차"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 62.37
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 1282.365
+          },
+          "text": {
+            "signal": "'• 연평균 기온 :  ' + format(data('climateB')[0].annual, '.1f') + '°C'"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.26
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 1384.425
+          },
+          "text": {
+            "signal": "'• 최소우월 강수량 :  ' + format(data('climateB')[0].driest, '.1f') + 'mm'"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.26
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 597.24
+          },
+          "y": {
+            "value": 1583.82
+          },
+          "text": {
+            "value": "(다)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 79.38
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 139.86
+          },
+          "y": {
+            "value": 1680.21
+          },
+          "text": {
+            "value": "(°C)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 77.49
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1134.0
+          },
+          "y": {
+            "value": 1680.21
+          },
+          "text": {
+            "value": "(mm)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 73.71
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 1763.37
+          },
+          "x2": {
+            "value": 1038.555
+          },
+          "y2": {
+            "value": 2537.325
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 2537.325
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 2537.325
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 2537.325
+          },
+          "text": {
+            "value": "−10"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 2440.581
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 2440.581
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 2440.581
+          },
+          "text": {
+            "value": "−5"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 2343.836
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 2343.836
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 2343.836
+          },
+          "text": {
+            "value": "0"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 2247.092
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 2247.092
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 2247.092
+          },
+          "text": {
+            "value": "5"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 2150.347
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 2150.347
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 2150.347
+          },
+          "text": {
+            "value": "10"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 2053.603
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 2053.603
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 2053.603
+          },
+          "text": {
+            "value": "15"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 1956.859
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 1956.859
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 1956.859
+          },
+          "text": {
+            "value": "20"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 1860.114
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 1860.114
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 1860.114
+          },
+          "text": {
+            "value": "25"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154.98
+          },
+          "y": {
+            "value": 1763.37
+          },
+          "x2": {
+            "value": 177.66
+          },
+          "y2": {
+            "value": 1763.37
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 1763.37
+          },
+          "text": {
+            "value": "30"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1014.93
+          },
+          "y": {
+            "value": 2537.325
+          },
+          "x2": {
+            "value": 1037.61
+          },
+          "y2": {
+            "value": 2537.325
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1058.4
+          },
+          "y": {
+            "value": 2537.325
+          },
+          "text": {
+            "value": "0"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1014.93
+          },
+          "y": {
+            "value": 2408.332
+          },
+          "x2": {
+            "value": 1037.61
+          },
+          "y2": {
+            "value": 2408.332
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1058.4
+          },
+          "y": {
+            "value": 2408.332
+          },
+          "text": {
+            "value": "500"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1014.93
+          },
+          "y": {
+            "value": 2279.34
+          },
+          "x2": {
+            "value": 1037.61
+          },
+          "y2": {
+            "value": 2279.34
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1058.4
+          },
+          "y": {
+            "value": 2279.34
+          },
+          "text": {
+            "value": "1,000"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1014.93
+          },
+          "y": {
+            "value": 2150.347
+          },
+          "x2": {
+            "value": 1037.61
+          },
+          "y2": {
+            "value": 2150.347
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1058.4
+          },
+          "y": {
+            "value": 2150.347
+          },
+          "text": {
+            "value": "1,500"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1014.93
+          },
+          "y": {
+            "value": 2021.355
+          },
+          "x2": {
+            "value": 1037.61
+          },
+          "y2": {
+            "value": 2021.355
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1058.4
+          },
+          "y": {
+            "value": 2021.355
+          },
+          "text": {
+            "value": "2,000"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1014.93
+          },
+          "y": {
+            "value": 1892.362
+          },
+          "x2": {
+            "value": 1037.61
+          },
+          "y2": {
+            "value": 1892.362
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1058.4
+          },
+          "y": {
+            "value": 1892.362
+          },
+          "text": {
+            "value": "2,500"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1014.93
+          },
+          "y": {
+            "value": 1763.37
+          },
+          "x2": {
+            "value": 1037.61
+          },
+          "y2": {
+            "value": 1763.37
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1058.4
+          },
+          "y": {
+            "value": 1763.37
+          },
+          "text": {
+            "value": "3,000"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "xc": {
+            "scale": "monthC",
+            "field": "month"
+          },
+          "width": {
+            "value": 58.59
+          },
+          "y": {
+            "scale": "rainC",
+            "field": "cumulative"
+          },
+          "y2": {
+            "value": 2537.325
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.646
+          },
+          "fill": {
+            "value": "#e5e5e5"
+          }
+        }
+      },
+      "from": {
+        "data": "climateC"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "monthC",
+            "field": "month"
+          },
+          "y": {
+            "scale": "degreeC",
+            "field": "deviation"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.804
+          },
+          "interpolate": {
+            "value": "linear"
+          }
+        }
+      },
+      "from": {
+        "data": "climateC"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "monthC",
+            "field": "month"
+          },
+          "y": {
+            "scale": "degreeC",
+            "field": "deviation"
+          },
+          "size": {
+            "value": 567.11
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.591
+          }
+        }
+      },
+      "from": {
+        "data": "climateC"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "monthC",
+            "field": "month"
+          },
+          "y": {
+            "value": 2616.705
+          },
+          "text": {
+            "field": "month"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      },
+      "from": {
+        "data": "climateC"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1109.43
+          },
+          "y": {
+            "value": 2616.705
+          },
+          "text": {
+            "value": "(월)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.26
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 189.0
+          },
+          "y": {
+            "value": 1797.39
+          },
+          "x2": {
+            "value": 652.05
+          },
+          "y2": {
+            "value": 2009.07
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.457
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 211.68
+          },
+          "y": {
+            "value": 1827.63
+          },
+          "x2": {
+            "value": 283.5
+          },
+          "y2": {
+            "value": 1874.88
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.457
+          },
+          "fill": {
+            "value": "#e5e5e5"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 306.18
+          },
+          "y": {
+            "value": 1850.31
+          },
+          "text": {
+            "value": "누적 강수량"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 62.37
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 245.7
+          },
+          "y": {
+            "value": 1956.15
+          },
+          "size": {
+            "value": 567.11
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.402
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 283.5
+          },
+          "y": {
+            "value": 1956.15
+          },
+          "text": {
+            "value": "기온 편차"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 62.37
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 2764.125
+          },
+          "text": {
+            "signal": "'• 연평균 기온 :  ' + format(data('climateC')[0].annual, '.1f') + '°C'"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.26
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 143.64
+          },
+          "y": {
+            "value": 2866.185
+          },
+          "text": {
+            "signal": "'• 최소우월 강수량 :  ' + format(data('climateC')[0].driest, '.1f') + 'mm'"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.26
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1814.4
+          },
+          "y": {
+            "value": 1583.82
+          },
+          "text": {
+            "value": "(라)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 79.38
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1357.02
+          },
+          "y": {
+            "value": 1680.21
+          },
+          "text": {
+            "value": "(°C)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 77.49
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2351.16
+          },
+          "y": {
+            "value": 1680.21
+          },
+          "text": {
+            "value": "(mm)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 73.71
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 1763.37
+          },
+          "x2": {
+            "value": 2255.715
+          },
+          "y2": {
+            "value": 2537.325
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 2537.325
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 2537.325
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 2537.325
+          },
+          "text": {
+            "value": "−10"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 2440.581
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 2440.581
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 2440.581
+          },
+          "text": {
+            "value": "−5"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 2343.836
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 2343.836
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 2343.836
+          },
+          "text": {
+            "value": "0"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 2247.092
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 2247.092
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 2247.092
+          },
+          "text": {
+            "value": "5"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 2150.347
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 2150.347
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 2150.347
+          },
+          "text": {
+            "value": "10"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 2053.603
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 2053.603
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 2053.603
+          },
+          "text": {
+            "value": "15"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 1956.859
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 1956.859
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 1956.859
+          },
+          "text": {
+            "value": "20"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 1860.114
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 1860.114
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 1860.114
+          },
+          "text": {
+            "value": "25"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1372.14
+          },
+          "y": {
+            "value": 1763.37
+          },
+          "x2": {
+            "value": 1394.82
+          },
+          "y2": {
+            "value": 1763.37
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 1763.37
+          },
+          "text": {
+            "value": "30"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 71.82
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2232.09
+          },
+          "y": {
+            "value": 2537.325
+          },
+          "x2": {
+            "value": 2254.77
+          },
+          "y2": {
+            "value": 2537.325
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2275.56
+          },
+          "y": {
+            "value": 2537.325
+          },
+          "text": {
+            "value": "0"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2232.09
+          },
+          "y": {
+            "value": 2408.332
+          },
+          "x2": {
+            "value": 2254.77
+          },
+          "y2": {
+            "value": 2408.332
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2275.56
+          },
+          "y": {
+            "value": 2408.332
+          },
+          "text": {
+            "value": "500"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2232.09
+          },
+          "y": {
+            "value": 2279.34
+          },
+          "x2": {
+            "value": 2254.77
+          },
+          "y2": {
+            "value": 2279.34
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2275.56
+          },
+          "y": {
+            "value": 2279.34
+          },
+          "text": {
+            "value": "1,000"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2232.09
+          },
+          "y": {
+            "value": 2150.347
+          },
+          "x2": {
+            "value": 2254.77
+          },
+          "y2": {
+            "value": 2150.347
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2275.56
+          },
+          "y": {
+            "value": 2150.347
+          },
+          "text": {
+            "value": "1,500"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2232.09
+          },
+          "y": {
+            "value": 2021.355
+          },
+          "x2": {
+            "value": 2254.77
+          },
+          "y2": {
+            "value": 2021.355
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2275.56
+          },
+          "y": {
+            "value": 2021.355
+          },
+          "text": {
+            "value": "2,000"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2232.09
+          },
+          "y": {
+            "value": 1892.362
+          },
+          "x2": {
+            "value": 2254.77
+          },
+          "y2": {
+            "value": 1892.362
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2275.56
+          },
+          "y": {
+            "value": 1892.362
+          },
+          "text": {
+            "value": "2,500"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2232.09
+          },
+          "y": {
+            "value": 1763.37
+          },
+          "x2": {
+            "value": 2254.77
+          },
+          "y2": {
+            "value": 1763.37
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.835
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2275.56
+          },
+          "y": {
+            "value": 1763.37
+          },
+          "text": {
+            "value": "3,000"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "xc": {
+            "scale": "monthD",
+            "field": "month"
+          },
+          "width": {
+            "value": 58.59
+          },
+          "y": {
+            "scale": "rainD",
+            "field": "cumulative"
+          },
+          "y2": {
+            "value": 2537.325
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.646
+          },
+          "fill": {
+            "value": "#e5e5e5"
+          }
+        }
+      },
+      "from": {
+        "data": "climateD"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "monthD",
+            "field": "month"
+          },
+          "y": {
+            "scale": "degreeD",
+            "field": "deviation"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.804
+          },
+          "interpolate": {
+            "value": "linear"
+          }
+        }
+      },
+      "from": {
+        "data": "climateD"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "monthD",
+            "field": "month"
+          },
+          "y": {
+            "scale": "degreeD",
+            "field": "deviation"
+          },
+          "size": {
+            "value": 567.11
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.591
+          }
+        }
+      },
+      "from": {
+        "data": "climateD"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "monthD",
+            "field": "month"
+          },
+          "y": {
+            "value": 2616.705
+          },
+          "text": {
+            "field": "month"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.04
+          }
+        }
+      },
+      "from": {
+        "data": "climateD"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2326.59
+          },
+          "y": {
+            "value": 2616.705
+          },
+          "text": {
+            "value": "(월)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.26
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1406.16
+          },
+          "y": {
+            "value": 1797.39
+          },
+          "x2": {
+            "value": 1869.21
+          },
+          "y2": {
+            "value": 2009.07
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.457
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1428.84
+          },
+          "y": {
+            "value": 1827.63
+          },
+          "x2": {
+            "value": 1500.66
+          },
+          "y2": {
+            "value": 1874.88
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.457
+          },
+          "fill": {
+            "value": "#e5e5e5"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1523.34
+          },
+          "y": {
+            "value": 1850.31
+          },
+          "text": {
+            "value": "누적 강수량"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 62.37
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1462.86
+          },
+          "y": {
+            "value": 1956.15
+          },
+          "size": {
+            "value": 567.11
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.402
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1500.66
+          },
+          "y": {
+            "value": 1956.15
+          },
+          "text": {
+            "value": "기온 편차"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 62.37
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 2764.125
+          },
+          "text": {
+            "signal": "'• 연평균 기온 :  ' + format(data('climateD')[0].annual, '.1f') + '°C'"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.26
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1360.8
+          },
+          "y": {
+            "value": 2866.185
+          },
+          "text": {
+            "signal": "'• 최소우월 강수량 :  ' + format(data('climateD')[0].driest, '.1f') + 'mm'"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.26
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 73.71
+          },
+          "y": {
+            "value": 3014.55
+          },
+          "text": {
+            "value": "* 누적 강수량 = 1월부터 해당 월까지의 강수량을 합한 값임."
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 62.37
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 30.24
+          },
+          "y": {
+            "value": 3118.5
+          },
+          "text": {
+            "value": "* * 기온 편차 = 해당 월 평균 기온 − 연평균 기온"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 62.37
+          }
+        }
+      }
+    }
+  ],
+  "scales": [
+    {
+      "name": "monthA",
+      "type": "linear",
+      "domain": [
+        1,
+        12
+      ],
+      "range": [
+        206.01,
+        988.47
+      ],
+      "zero": false
+    },
+    {
+      "name": "rainA",
+      "type": "linear",
+      "domain": [
+        0,
+        3000
+      ],
+      "range": [
+        1055.565,
+        281.61
+      ],
+      "zero": false
+    },
+    {
+      "name": "degreeA",
+      "type": "linear",
+      "domain": [
+        -10,
+        30
+      ],
+      "range": [
+        1055.565,
+        281.61
+      ],
+      "zero": false
+    },
+    {
+      "name": "monthB",
+      "type": "linear",
+      "domain": [
+        1,
+        12
+      ],
+      "range": [
+        1423.17,
+        2205.63
+      ],
+      "zero": false
+    },
+    {
+      "name": "rainB",
+      "type": "linear",
+      "domain": [
+        0,
+        3000
+      ],
+      "range": [
+        1055.565,
+        281.61
+      ],
+      "zero": false
+    },
+    {
+      "name": "degreeB",
+      "type": "linear",
+      "domain": [
+        -10,
+        30
+      ],
+      "range": [
+        1055.565,
+        281.61
+      ],
+      "zero": false
+    },
+    {
+      "name": "monthC",
+      "type": "linear",
+      "domain": [
+        1,
+        12
+      ],
+      "range": [
+        206.01,
+        988.47
+      ],
+      "zero": false
+    },
+    {
+      "name": "rainC",
+      "type": "linear",
+      "domain": [
+        0,
+        3000
+      ],
+      "range": [
+        2537.325,
+        1763.37
+      ],
+      "zero": false
+    },
+    {
+      "name": "degreeC",
+      "type": "linear",
+      "domain": [
+        -10,
+        30
+      ],
+      "range": [
+        2537.325,
+        1763.37
+      ],
+      "zero": false
+    },
+    {
+      "name": "monthD",
+      "type": "linear",
+      "domain": [
+        1,
+        12
+      ],
+      "range": [
+        1423.17,
+        2205.63
+      ],
+      "zero": false
+    },
+    {
+      "name": "rainD",
+      "type": "linear",
+      "domain": [
+        0,
+        3000
+      ],
+      "range": [
+        2537.325,
+        1763.37
+      ],
+      "zero": false
+    },
+    {
+      "name": "degreeD",
+      "type": "linear",
+      "domain": [
+        -10,
+        30
+      ],
+      "range": [
+        2537.325,
+        1763.37
+      ],
+      "zero": false
+    }
+  ],
+  "data": [
+    {
+      "name": "climateA",
+      "values": [
+        {
+          "month": 1,
+          "temperature": 28.27,
+          "rainfall": 465
+        },
+        {
+          "month": 2,
+          "temperature": 28.07,
+          "rainfall": 411
+        },
+        {
+          "month": 3,
+          "temperature": 28.27,
+          "rainfall": 316
+        },
+        {
+          "month": 4,
+          "temperature": 28.27,
+          "rainfall": 108
+        },
+        {
+          "month": 5,
+          "temperature": 26.97,
+          "rainfall": 20
+        },
+        {
+          "month": 6,
+          "temperature": 25.17,
+          "rainfall": 0
+        },
+        {
+          "month": 7,
+          "temperature": 24.77,
+          "rainfall": 0
+        },
+        {
+          "month": 8,
+          "temperature": 25.47,
+          "rainfall": 3
+        },
+        {
+          "month": 9,
+          "temperature": 27.67,
+          "rainfall": 15
+        },
+        {
+          "month": 10,
+          "temperature": 28.97,
+          "rainfall": 70
+        },
+        {
+          "month": 11,
+          "temperature": 29.27,
+          "rainfall": 143
+        },
+        {
+          "month": 12,
+          "temperature": 28.87,
+          "rainfall": 269
+        }
+      ],
+      "transform": [
+        {
+          "type": "window",
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "rainfall"
+          ],
+          "frame": [
+            null,
+            0
+          ],
+          "sort": {
+            "field": "month"
+          },
+          "as": [
+            "cumulative"
+          ]
+        },
+        {
+          "type": "joinaggregate",
+          "ops": [
+            "mean",
+            "min"
+          ],
+          "fields": [
+            "temperature",
+            "rainfall"
+          ],
+          "as": [
+            "annual",
+            "driest"
+          ]
+        },
+        {
+          "type": "formula",
+          "expr": "datum.temperature - datum.annual",
+          "as": "deviation"
+        }
+      ]
+    },
+    {
+      "name": "climateB",
+      "values": [
+        {
+          "month": 1,
+          "temperature": 24.68,
+          "rainfall": 0.5
+        },
+        {
+          "month": 2,
+          "temperature": 26.58,
+          "rainfall": 2
+        },
+        {
+          "month": 3,
+          "temperature": 28.68,
+          "rainfall": 7.5
+        },
+        {
+          "month": 4,
+          "temperature": 30.98,
+          "rainfall": 10
+        },
+        {
+          "month": 5,
+          "temperature": 29.98,
+          "rainfall": 295
+        },
+        {
+          "month": 6,
+          "temperature": 27.38,
+          "rainfall": 575
+        },
+        {
+          "month": 7,
+          "temperature": 26.88,
+          "rainfall": 644
+        },
+        {
+          "month": 8,
+          "temperature": 26.78,
+          "rainfall": 565
+        },
+        {
+          "month": 9,
+          "temperature": 27.48,
+          "rainfall": 368
+        },
+        {
+          "month": 10,
+          "temperature": 27.58,
+          "rainfall": 226
+        },
+        {
+          "month": 11,
+          "temperature": 27.58,
+          "rainfall": 71
+        },
+        {
+          "month": 12,
+          "temperature": 25.38,
+          "rainfall": 9
+        }
+      ],
+      "transform": [
+        {
+          "type": "window",
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "rainfall"
+          ],
+          "frame": [
+            null,
+            0
+          ],
+          "sort": {
+            "field": "month"
+          },
+          "as": [
+            "cumulative"
+          ]
+        },
+        {
+          "type": "joinaggregate",
+          "ops": [
+            "mean",
+            "min"
+          ],
+          "fields": [
+            "temperature",
+            "rainfall"
+          ],
+          "as": [
+            "annual",
+            "driest"
+          ]
+        },
+        {
+          "type": "formula",
+          "expr": "datum.temperature - datum.annual",
+          "as": "deviation"
+        }
+      ]
+    },
+    {
+      "name": "climateC",
+      "values": [
+        {
+          "month": 1,
+          "temperature": 16.42,
+          "rainfall": 15
+        },
+        {
+          "month": 2,
+          "temperature": 17.42,
+          "rainfall": 25
+        },
+        {
+          "month": 3,
+          "temperature": 18.42,
+          "rainfall": 55
+        },
+        {
+          "month": 4,
+          "temperature": 18.62,
+          "rainfall": 70
+        },
+        {
+          "month": 5,
+          "temperature": 18.82,
+          "rainfall": 110
+        },
+        {
+          "month": 6,
+          "temperature": 17.42,
+          "rainfall": 135
+        },
+        {
+          "month": 7,
+          "temperature": 16.22,
+          "rainfall": 240
+        },
+        {
+          "month": 8,
+          "temperature": 16.22,
+          "rainfall": 265
+        },
+        {
+          "month": 9,
+          "temperature": 16.52,
+          "rainfall": 150
+        },
+        {
+          "month": 10,
+          "temperature": 16.52,
+          "rainfall": 50
+        },
+        {
+          "month": 11,
+          "temperature": 16.02,
+          "rainfall": 20
+        },
+        {
+          "month": 12,
+          "temperature": 15.42,
+          "rainfall": 7
+        }
+      ],
+      "transform": [
+        {
+          "type": "window",
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "rainfall"
+          ],
+          "frame": [
+            null,
+            0
+          ],
+          "sort": {
+            "field": "month"
+          },
+          "as": [
+            "cumulative"
+          ]
+        },
+        {
+          "type": "joinaggregate",
+          "ops": [
+            "mean",
+            "min"
+          ],
+          "fields": [
+            "temperature",
+            "rainfall"
+          ],
+          "as": [
+            "annual",
+            "driest"
+          ]
+        },
+        {
+          "type": "formula",
+          "expr": "datum.temperature - datum.annual",
+          "as": "deviation"
+        }
+      ]
+    },
+    {
+      "name": "climateD",
+      "values": [
+        {
+          "month": 1,
+          "temperature": 24.65,
+          "rainfall": 15
+        },
+        {
+          "month": 2,
+          "temperature": 24.75,
+          "rainfall": 16
+        },
+        {
+          "month": 3,
+          "temperature": 22.95,
+          "rainfall": 19
+        },
+        {
+          "month": 4,
+          "temperature": 19.65,
+          "rainfall": 30
+        },
+        {
+          "month": 5,
+          "temperature": 16.15,
+          "rainfall": 80
+        },
+        {
+          "month": 6,
+          "temperature": 13.95,
+          "rainfall": 125
+        },
+        {
+          "month": 7,
+          "temperature": 12.95,
+          "rainfall": 135
+        },
+        {
+          "month": 8,
+          "temperature": 13.45,
+          "rainfall": 117
+        },
+        {
+          "month": 9,
+          "temperature": 14.65,
+          "rainfall": 78
+        },
+        {
+          "month": 10,
+          "temperature": 17.15,
+          "rainfall": 34
+        },
+        {
+          "month": 11,
+          "temperature": 20.15,
+          "rainfall": 32
+        },
+        {
+          "month": 12,
+          "temperature": 22.75,
+          "rainfall": 9.3
+        }
+      ],
+      "transform": [
+        {
+          "type": "window",
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "rainfall"
+          ],
+          "frame": [
+            null,
+            0
+          ],
+          "sort": {
+            "field": "month"
+          },
+          "as": [
+            "cumulative"
+          ]
+        },
+        {
+          "type": "joinaggregate",
+          "ops": [
+            "mean",
+            "min"
+          ],
+          "fields": [
+            "temperature",
+            "rainfall"
+          ],
+          "as": [
+            "annual",
+            "driest"
+          ]
+        },
+        {
+          "type": "formula",
+          "expr": "datum.temperature - datum.annual",
+          "as": "deviation"
+        }
+      ]
+    }
+  ]
+}

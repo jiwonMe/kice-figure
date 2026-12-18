@@ -1,0 +1,152 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 996,
+    "height": 740
+  },
+  "background": "white",
+  "description": "정량 눈금이 없는 상대 비교. height는 원도에서 잰 막대 높이(px)입니다.",
+  "data": [
+    {
+      "name": "comparison",
+      "values": [
+        {
+          "category": "A 시기",
+          "height": 183.55
+        },
+        {
+          "category": "B 시기",
+          "height": 502.7
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "stage",
+      "type": "band",
+      "domain": {
+        "data": "comparison",
+        "field": "category"
+      },
+      "range": [256, 864],
+      "paddingInner": 0.644561
+    },
+    {
+      "name": "amount",
+      "type": "linear",
+      "domain": [0, 700],
+      "range": [636, -64]
+    }
+  ],
+  "marks": [
+    {
+      "type": "barSeries",
+      "from": {
+        "data": "comparison"
+      },
+      "category": {
+        "scale": "stage",
+        "field": "category"
+      },
+      "valueScale": "amount",
+      "series": [
+        {
+          "field": "height",
+          "fill": "#e5e5e5"
+        }
+      ],
+      "strokeWidth": 2.5
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 175.1},
+          "y": {"value": 12},
+          "x2": {"value": 175.1},
+          "y2": {"value": 636},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 173.45},
+          "y": {"value": 636},
+          "x2": {"value": 985},
+          "y2": {"value": 636},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "comparison"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "stage",
+            "field": "category",
+            "band": 0.5
+          },
+          "y": {"value": 682},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 78},
+          "text": {
+            "field": "category"
+          },
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 560},
+          "y": {"value": 636},
+          "x2": {"value": 560},
+          "y2": {"value": 612},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 87},
+          "y": {"value": 62},
+          "text": {"value": "높음"},
+          "fontSize": {"value": 78},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 87},
+          "y": {"value": 558},
+          "text": {"value": "낮음"},
+          "fontSize": {"value": 78},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "black"}
+        }
+      }
+    }
+  ]
+}

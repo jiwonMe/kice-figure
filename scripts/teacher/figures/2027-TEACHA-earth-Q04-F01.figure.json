@@ -1,0 +1,866 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1497,
+    "height": 1061
+  },
+  "description": "편서풍과 등지위고도선 모식도. 기압 중심과 파동의 위치는 도판상 상대 좌표이며 실제 위치나 고도 측정값이 아니다.",
+  "background": "white",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(datum.x)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(datum.y-230))*2.2343284"
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.905
+          }
+        }
+      },
+      "from": {
+        "data": "northFlow"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(datum.x)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(datum.y-230))*2.2343284"
+          },
+          "shape": {
+            "value": "M-0.55,-0.38 L0.55,0 L-0.55,0.38 L-0.27,0 Z"
+          },
+          "angle": {
+            "signal": "datum.direction"
+          },
+          "size": {
+            "value": 5770.985089
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      },
+      "from": {
+        "data": "northFlowArrows"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(datum.x)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(datum.y-230))*2.2343284"
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.905
+          }
+        }
+      },
+      "from": {
+        "data": "middleFlow"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(datum.x)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(datum.y-230))*2.2343284"
+          },
+          "shape": {
+            "value": "M-0.55,-0.38 L0.55,0 L-0.55,0.38 L-0.27,0 Z"
+          },
+          "angle": {
+            "signal": "datum.direction"
+          },
+          "size": {
+            "value": 5770.985089
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      },
+      "from": {
+        "data": "middleFlowArrows"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(datum.x)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(datum.y-230))*2.2343284"
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.905
+          }
+        }
+      },
+      "from": {
+        "data": "southFlow"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(datum.x)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(datum.y-230))*2.2343284"
+          },
+          "shape": {
+            "value": "M-0.55,-0.38 L0.55,0 L-0.55,0.38 L-0.27,0 Z"
+          },
+          "angle": {
+            "signal": "datum.direction"
+          },
+          "size": {
+            "value": 5770.985089
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      },
+      "from": {
+        "data": "southFlowArrows"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(highX)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(148-230))*2.2343284"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 25879.8
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.905
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(highX)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(154-230))*2.2343284"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "signal": "4*(36 + 25.5*spacing)*(36 + 25.5*spacing)*4.992223"
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.905
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(highX)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(148-230))*2.2343284"
+          },
+          "text": {
+            "value": "H"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 80.436
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(westX)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(315-230))*2.2343284"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 18576.054
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.905
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(westX)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(307-230))*2.2343284"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "signal": "4*(30.5 + 18.5*spacing)*(30.5 + 18.5*spacing)*4.992223"
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.905
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(westX)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(315-230))*2.2343284"
+          },
+          "text": {
+            "value": "L₁"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 80.436
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(eastX)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(315-230))*2.2343284"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 18576.054
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.905
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(eastX)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(307-230))*2.2343284"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "signal": "4*(30.5 + 18.5*spacing)*(30.5 + 18.5*spacing)*4.992223"
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.905
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(eastX)*2.2343284"
+          },
+          "y": {
+            "signal": "(230+amp*(315-230))*2.2343284"
+          },
+          "text": {
+            "value": "L₂"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 80.436
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M'+1429.97+' '+136.294+'L'+1429.97+' '+13.406+'L'+1391.987+' '+91.607+'L'+1450.079+' '+91.607"
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 4.245
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 35.749
+          },
+          "y": {
+            "value": 1009.916
+          },
+          "x2": {
+            "value": 138.528
+          },
+          "y2": {
+            "value": 1009.916
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.905
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 158.637
+          },
+          "y": {
+            "value": 1009.916
+          },
+          "text": {
+            "value": "등지위고도선"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 62.561
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    }
+  ],
+  "signals": [
+    {
+      "name": "amp",
+      "value": 1,
+      "description": "파동의 남북 진폭 배율"
+    },
+    {
+      "name": "highX",
+      "value": 333,
+      "description": "고기압 중심 가로 위치"
+    },
+    {
+      "name": "westX",
+      "value": 224,
+      "description": "서쪽 저기압 중심 가로 위치"
+    },
+    {
+      "name": "eastX",
+      "value": 438,
+      "description": "동쪽 저기압 중심 가로 위치"
+    },
+    {
+      "name": "spacing",
+      "value": 1,
+      "description": "닫힌 등지위고도선 간격 배율"
+    }
+  ],
+  "data": [
+    {
+      "name": "northFlow",
+      "values": [
+        {
+          "x": 6,
+          "y": 120
+        },
+        {
+          "x": 58,
+          "y": 138
+        },
+        {
+          "x": 102,
+          "y": 144
+        },
+        {
+          "x": 158,
+          "y": 138
+        },
+        {
+          "x": 211,
+          "y": 115
+        },
+        {
+          "x": 280,
+          "y": 68
+        },
+        {
+          "x": 330,
+          "y": 49
+        },
+        {
+          "x": 370,
+          "y": 52
+        },
+        {
+          "x": 404,
+          "y": 69
+        },
+        {
+          "x": 462,
+          "y": 103
+        },
+        {
+          "x": 525,
+          "y": 126
+        },
+        {
+          "x": 590,
+          "y": 133
+        },
+        {
+          "x": 664,
+          "y": 127
+        }
+      ]
+    },
+    {
+      "name": "northFlowArrows",
+      "values": [
+        {
+          "x": 102,
+          "y": 144,
+          "direction": 2
+        },
+        {
+          "x": 404,
+          "y": 69,
+          "direction": 33
+        },
+        {
+          "x": 590,
+          "y": 133,
+          "direction": 0
+        }
+      ]
+    },
+    {
+      "name": "middleFlow",
+      "values": [
+        {
+          "x": 6,
+          "y": 187
+        },
+        {
+          "x": 46,
+          "y": 200
+        },
+        {
+          "x": 83,
+          "y": 221
+        },
+        {
+          "x": 121,
+          "y": 260
+        },
+        {
+          "x": 156,
+          "y": 336
+        },
+        {
+          "x": 190,
+          "y": 365
+        },
+        {
+          "x": 232,
+          "y": 370
+        },
+        {
+          "x": 268,
+          "y": 357
+        },
+        {
+          "x": 287,
+          "y": 325
+        },
+        {
+          "x": 285,
+          "y": 280
+        },
+        {
+          "x": 263,
+          "y": 226
+        },
+        {
+          "x": 248,
+          "y": 184
+        },
+        {
+          "x": 254,
+          "y": 133
+        },
+        {
+          "x": 286,
+          "y": 93
+        },
+        {
+          "x": 329,
+          "y": 74
+        },
+        {
+          "x": 375,
+          "y": 82
+        },
+        {
+          "x": 408,
+          "y": 110
+        },
+        {
+          "x": 424,
+          "y": 150
+        },
+        {
+          "x": 416,
+          "y": 191
+        },
+        {
+          "x": 377,
+          "y": 280
+        },
+        {
+          "x": 376,
+          "y": 319
+        },
+        {
+          "x": 394,
+          "y": 353
+        },
+        {
+          "x": 435,
+          "y": 373
+        },
+        {
+          "x": 476,
+          "y": 364
+        },
+        {
+          "x": 511,
+          "y": 327
+        },
+        {
+          "x": 540,
+          "y": 260
+        },
+        {
+          "x": 592,
+          "y": 204
+        },
+        {
+          "x": 630,
+          "y": 181
+        },
+        {
+          "x": 664,
+          "y": 169
+        }
+      ]
+    },
+    {
+      "name": "middleFlowArrows",
+      "values": [
+        {
+          "x": 83,
+          "y": 221,
+          "direction": 36
+        },
+        {
+          "x": 263,
+          "y": 226,
+          "direction": -113
+        },
+        {
+          "x": 408,
+          "y": 110,
+          "direction": 52
+        },
+        {
+          "x": 376,
+          "y": 319,
+          "direction": 81
+        },
+        {
+          "x": 592,
+          "y": 204,
+          "direction": -31
+        }
+      ]
+    },
+    {
+      "name": "southFlow",
+      "values": [
+        {
+          "x": 6,
+          "y": 321
+        },
+        {
+          "x": 80,
+          "y": 331
+        },
+        {
+          "x": 126,
+          "y": 349
+        },
+        {
+          "x": 176,
+          "y": 385
+        },
+        {
+          "x": 228,
+          "y": 400
+        },
+        {
+          "x": 300,
+          "y": 389
+        },
+        {
+          "x": 328,
+          "y": 389
+        },
+        {
+          "x": 360,
+          "y": 394
+        },
+        {
+          "x": 409,
+          "y": 411
+        },
+        {
+          "x": 462,
+          "y": 415
+        },
+        {
+          "x": 526,
+          "y": 395
+        },
+        {
+          "x": 591,
+          "y": 341
+        },
+        {
+          "x": 650,
+          "y": 289
+        },
+        {
+          "x": 664,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "name": "southFlowArrows",
+      "values": [
+        {
+          "x": 80,
+          "y": 331,
+          "direction": 17
+        },
+        {
+          "x": 328,
+          "y": 389,
+          "direction": 4
+        },
+        {
+          "x": 591,
+          "y": 341,
+          "direction": -42
+        }
+      ]
+    }
+  ]
+}

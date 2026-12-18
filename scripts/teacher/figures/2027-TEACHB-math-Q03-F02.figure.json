@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1156,
+    "height": 816
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1156,
+      "dsl": "@version: \"1.1.0\"\n@mathRenderer: \"mathjax\"\n@printWidthMm: 48.89\n@frame: x=-8.791, y=-4.078, width=11.56, height=8.16\nO: FreePoint(0, 0)\nP: FreePoint(-7.853, 0)\nR: FreePoint(0, 2.618)\nc: Circle(center=O, through=R)\nM: MidPoint(P, O)\naux: Circle(center=M, through=P)\nPO: Segment(P -> O)\nA: Tangent(P, Circle(center=O, through=R), index=0)\nEA: DirectionalOffset(A, P -> A, offset=3.332)\nOA: Segment(O -> A)\nPEA: Segment(P -> EA)\nlabelA: DirectionalOffset(A, P -> O, offset=0.207)\nB: Tangent(P, Circle(center=O, through=R), index=1)\nEB: DirectionalOffset(B, P -> B, offset=3.332)\nOB: Segment(O -> B)\nPEB: Segment(P -> EB)\nlabelB: DirectionalOffset(B, P -> O, offset=0.207)\n---annotations---\nann_O: Annotation(O, visible=true, pointSize=3.37, label=\"$\\mathrm{O}$\", labelPosition=\"right\", labelDistance=10.6, labelSize=30.5)\nann_P: Annotation(P, visible=true, pointSize=3.37, label=\"$\\mathrm{P}$\", labelPosition=\"left\", labelDistance=8.6, labelSize=30.5)\nann_R: Annotation(R, visible=true, pointSize=0)\nann_c: Annotation(c, visible=true, lineWidth=2.13)\nann_M: Annotation(M, visible=true, pointSize=3.37)\nann_aux: Annotation(aux, visible=true, lineWidth=1.065)\nann_PO: Annotation(PO, visible=true, lineWidth=1.065)\nann_A: Annotation(A, visible=true, pointSize=0)\nann_labelA: Annotation(labelA, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top\", labelDistance=12.85, labelSize=30.5)\nann_EA: Annotation(EA, visible=true, pointSize=0)\nann_OA: Annotation(OA, visible=true, lineWidth=1.065)\nann_PEA: Annotation(PEA, visible=true, lineWidth=1.065)\nrightA: AngleAnnotation(O, A, P, visible=true, markKind=\"right\", radius=29, lineWidth=1.065)\nann_B: Annotation(B, visible=true, pointSize=0)\nann_labelB: Annotation(labelB, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"bottom\", labelDistance=12.7, labelSize=30.5)\nann_EB: Annotation(EB, visible=true, pointSize=0)\nann_OB: Annotation(OB, visible=true, lineWidth=1.065)\nann_PEB: Annotation(PEB, visible=true, lineWidth=1.065)\nrightB: AngleAnnotation(O, B, P, visible=true, markKind=\"right\", radius=29, lineWidth=1.065)\n"
+    }
+  ]
+}

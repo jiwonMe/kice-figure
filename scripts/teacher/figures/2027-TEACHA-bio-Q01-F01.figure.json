@@ -1,0 +1,529 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1007,
+    "height": 811
+  },
+  "description": "균사 분지, 격벽과 핵. 격벽 위치와 회전은 septa, 핵 위치는 nuclei에 지정한다. 원도의 구조를 재구성한 모식도이며, 명시된 눈금 외 도형 크기와 배치는 실측값이 아니다.",
+  "background": "white",
+  "signals": [
+    {
+      "name": "nucleusRadius",
+      "value": 9.3,
+      "description": "핵 반지름"
+    },
+    {
+      "name": "poreRatio",
+      "value": 0.31,
+      "description": "격벽에 대한 구멍의 상대 길이"
+    }
+  ],
+  "data": [
+    {
+      "name": "septa",
+      "values": [
+        {
+          "x": 170,
+          "y": 294,
+          "angle": -7,
+          "r": 44
+        },
+        {
+          "x": 260,
+          "y": 278,
+          "angle": -12,
+          "r": 45
+        },
+        {
+          "x": 405,
+          "y": 249,
+          "angle": -24,
+          "r": 46
+        },
+        {
+          "x": 562,
+          "y": 151,
+          "angle": -23,
+          "r": 43
+        },
+        {
+          "x": 732,
+          "y": 112,
+          "angle": -6,
+          "r": 44
+        },
+        {
+          "x": 337,
+          "y": 325,
+          "angle": 89,
+          "r": 45
+        },
+        {
+          "x": 261,
+          "y": 475,
+          "angle": 102,
+          "r": 46
+        },
+        {
+          "x": 489,
+          "y": 274,
+          "angle": 57,
+          "r": 46
+        }
+      ]
+    },
+    {
+      "name": "nuclei",
+      "values": [
+        {
+          "x": 90,
+          "y": 309
+        },
+        {
+          "x": 216,
+          "y": 285
+        },
+        {
+          "x": 327,
+          "y": 258
+        },
+        {
+          "x": 467,
+          "y": 193
+        },
+        {
+          "x": 649,
+          "y": 117
+        },
+        {
+          "x": 302,
+          "y": 400
+        },
+        {
+          "x": 225,
+          "y": 547
+        },
+        {
+          "x": 547,
+          "y": 360
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M728 68C558 72 437 201 355 217S4 255 10 316S290 304 290 325C290 347 128 591 200 602Q248 620 387 316Q422 267 464 313C513 375 596 494 620 454Q648 424 525 244Q524 182 736 155"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#eee"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.325
+          },
+          "scaleY": {
+            "value": 1.325
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-1 0A1 1 0 1 0 1 0A1 1 0 1 0 -1 0Z"
+          },
+          "x": {
+            "signal": "(datum.x)*1.325"
+          },
+          "y": {
+            "signal": "(datum.y)*1.325"
+          },
+          "stroke": {
+            "value": "#666"
+          },
+          "strokeWidth": {
+            "value": 0.21333333333333337
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "angle": {
+            "signal": "datum.angle"
+          },
+          "scaleX": {
+            "signal": "(18)*1.325"
+          },
+          "scaleY": {
+            "signal": "(datum.r)*1.325"
+          }
+        }
+      },
+      "from": {
+        "data": "septa"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-1 0A1 1 0 1 0 1 0A1 1 0 1 0 -1 0Z"
+          },
+          "x": {
+            "signal": "(datum.x)*1.325"
+          },
+          "y": {
+            "signal": "(datum.y)*1.325"
+          },
+          "strokeWidth": {
+            "value": 0.0
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#bbb"
+          },
+          "angle": {
+            "signal": "datum.angle"
+          },
+          "scaleX": {
+            "signal": "(5.7)*1.325"
+          },
+          "scaleY": {
+            "signal": "(datum.r*poreRatio)*1.325"
+          }
+        }
+      },
+      "from": {
+        "data": "septa"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-1 0A1 1 0 1 0 1 0A1 1 0 1 0 -1 0Z"
+          },
+          "x": {
+            "signal": "(datum.x)*1.325"
+          },
+          "y": {
+            "signal": "(datum.y)*1.325"
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.24000000000000002
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#eee"
+                },
+                {
+                  "offset": 1,
+                  "color": "#777"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(nucleusRadius)*1.325"
+          },
+          "scaleY": {
+            "signal": "(nucleusRadius)*1.325"
+          }
+        }
+      },
+      "from": {
+        "data": "nuclei"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 596.25
+          },
+          "y": {
+            "value": 53.0
+          },
+          "text": {
+            "value": "세포벽"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 71.55
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Apple SD Gothic Neo"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 597.575
+          },
+          "y": {
+            "value": 90.1
+          },
+          "x2": {
+            "value": 647.925
+          },
+          "y2": {
+            "value": 186.825
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.65
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 135.15
+          },
+          "y": {
+            "value": 188.15
+          },
+          "text": {
+            "value": "핵"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 71.55
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Apple SD Gothic Neo"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 140.45
+          },
+          "y": {
+            "value": 237.175
+          },
+          "x2": {
+            "signal": "(data(\"nuclei\")[0].x)*1.325"
+          },
+          "y2": {
+            "signal": "(data(\"nuclei\")[0].y-nucleusRadius)*1.325"
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.5175
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 140.45
+          },
+          "y": {
+            "value": 237.175
+          },
+          "x2": {
+            "signal": "(data(\"nuclei\")[1].x)*1.325"
+          },
+          "y2": {
+            "signal": "(data(\"nuclei\")[1].y-nucleusRadius)*1.325"
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.5175
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 857.275
+          },
+          "y": {
+            "value": 397.5
+          },
+          "x2": {
+            "value": 678.4
+          },
+          "y2": {
+            "value": 351.125
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.65
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-28 0A28 28 0 1 0 28 0A28 28 0 1 0 -28 0Z"
+          },
+          "x": {
+            "value": 912.925
+          },
+          "y": {
+            "value": 401.475
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.9
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#fff"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.325
+          },
+          "scaleY": {
+            "value": 1.325
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 912.925
+          },
+          "y": {
+            "value": 401.475
+          },
+          "text": {
+            "value": "ㄱ"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 59.36
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Apple SD Gothic Neo"
+          }
+        }
+      }
+    }
+  ]
+}

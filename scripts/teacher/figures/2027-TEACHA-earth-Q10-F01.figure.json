@@ -1,0 +1,1588 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 2570,
+    "height": 1533
+  },
+  "description": "An 성분과 온도에 따른 사장석 상평형도. 곡선은 인쇄 도판의 근사 보간이며 1400 ℃의 교점 조성과 A의 초기 조건을 편집할 수 있다.",
+  "background": "white",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 310.701
+          },
+          "y": {
+            "value": 43.345
+          },
+          "x2": {
+            "value": 2412.731
+          },
+          "y2": {
+            "value": 1202.53
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.836
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*datum.i)*3.8358209"
+          },
+          "y": {
+            "value": 43.345
+          },
+          "x2": {
+            "signal": "(81+5.48*datum.i)*3.8358209"
+          },
+          "y2": {
+            "value": 1202.53
+          },
+          "stroke": {
+            "value": "#777"
+          },
+          "strokeWidth": {
+            "value": 1.841
+          }
+        }
+      },
+      "from": {
+        "data": "gridAn"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 310.701
+          },
+          "y": {
+            "signal": "(305.5-(datum.i-1100)*.5884)*3.8358209"
+          },
+          "x2": {
+            "value": 2412.731
+          },
+          "y2": {
+            "signal": "(305.5-(datum.i-1100)*.5884)*3.8358209"
+          },
+          "stroke": {
+            "value": "#777"
+          },
+          "strokeWidth": {
+            "value": 1.841
+          }
+        }
+      },
+      "from": {
+        "data": "gridT"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 295.358
+          },
+          "y": {
+            "value": 1175.679
+          },
+          "text": {
+            "value": "1100"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 76.716
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 310.701
+          },
+          "y": {
+            "value": 1171.843
+          },
+          "x2": {
+            "value": 341.388
+          },
+          "y2": {
+            "value": 1171.843
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.069
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 295.358
+          },
+          "y": {
+            "value": 949.979
+          },
+          "text": {
+            "value": "1200"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 76.716
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 310.701
+          },
+          "y": {
+            "value": 946.144
+          },
+          "x2": {
+            "value": 341.388
+          },
+          "y2": {
+            "value": 946.144
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.069
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 295.358
+          },
+          "y": {
+            "value": 724.28
+          },
+          "text": {
+            "value": "1300"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 76.716
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 310.701
+          },
+          "y": {
+            "value": 720.444
+          },
+          "x2": {
+            "value": 341.388
+          },
+          "y2": {
+            "value": 720.444
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.069
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 295.358
+          },
+          "y": {
+            "value": 498.58
+          },
+          "text": {
+            "value": "1400"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 76.716
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 310.701
+          },
+          "y": {
+            "value": 494.744
+          },
+          "x2": {
+            "value": 341.388
+          },
+          "y2": {
+            "value": 494.744
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.069
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 295.358
+          },
+          "y": {
+            "value": 272.88
+          },
+          "text": {
+            "value": "1500"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 76.716
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 310.701
+          },
+          "y": {
+            "value": 269.044
+          },
+          "x2": {
+            "value": 341.388
+          },
+          "y2": {
+            "value": 269.044
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.069
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 295.358
+          },
+          "y": {
+            "value": 47.181
+          },
+          "text": {
+            "value": "1600"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 76.716
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 310.701
+          },
+          "y": {
+            "value": 43.345
+          },
+          "x2": {
+            "value": 341.388
+          },
+          "y2": {
+            "value": 43.345
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.069
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('composition',datum.celsius==1400?liquidAn:datum.An)"
+          },
+          "y": {
+            "scale": "temperature",
+            "field": "celsius"
+          },
+          "interpolate": {
+            "value": "monotone"
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.904
+          }
+        }
+      },
+      "from": {
+        "data": "liquidus"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('composition',datum.celsius==1400?solidAn:datum.An)"
+          },
+          "y": {
+            "scale": "temperature",
+            "field": "celsius"
+          },
+          "interpolate": {
+            "value": "monotone"
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.904
+          }
+        }
+      },
+      "from": {
+        "data": "solidus"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*0)*3.8358209"
+          },
+          "y": {
+            "value": 1269.657
+          },
+          "text": {
+            "signal": "0+''"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 80.552
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*liquidAn)*3.8358209"
+          },
+          "y": {
+            "value": 1269.657
+          },
+          "text": {
+            "signal": "liquidAn+''"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 80.552
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*liquidAn)*3.8358209"
+          },
+          "y": {
+            "value": 494.821
+          },
+          "x2": {
+            "signal": "(81+5.48*liquidAn)*3.8358209"
+          },
+          "y2": {
+            "value": 1200.612
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.836
+          },
+          "strokeDash": {
+            "value": [
+              11.507,
+              7.672
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*an)*3.8358209"
+          },
+          "y": {
+            "value": 1269.657
+          },
+          "text": {
+            "signal": "an+''"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 80.552
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*an)*3.8358209"
+          },
+          "y": {
+            "value": 494.821
+          },
+          "x2": {
+            "signal": "(81+5.48*an)*3.8358209"
+          },
+          "y2": {
+            "value": 1200.612
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.836
+          },
+          "strokeDash": {
+            "value": [
+              11.507,
+              7.672
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*solidAn)*3.8358209"
+          },
+          "y": {
+            "value": 1269.657
+          },
+          "text": {
+            "signal": "solidAn+''"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 80.552
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*solidAn)*3.8358209"
+          },
+          "y": {
+            "value": 494.821
+          },
+          "x2": {
+            "signal": "(81+5.48*solidAn)*3.8358209"
+          },
+          "y2": {
+            "value": 1200.612
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.836
+          },
+          "strokeDash": {
+            "value": [
+              11.507,
+              7.672
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*100)*3.8358209"
+          },
+          "y": {
+            "value": 1269.657
+          },
+          "text": {
+            "signal": "100+''"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 80.552
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 310.701
+          },
+          "y": {
+            "value": 494.821
+          },
+          "x2": {
+            "signal": "(81+5.48*liquidAn)*3.8358209"
+          },
+          "y2": {
+            "value": 494.821
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.836
+          },
+          "strokeDash": {
+            "value": [
+              11.507,
+              7.672
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*liquidAn)*3.8358209"
+          },
+          "y": {
+            "value": 494.821
+          },
+          "x2": {
+            "signal": "(81+5.48*solidAn)*3.8358209"
+          },
+          "y2": {
+            "value": 494.821
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.904
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*an)*3.8358209"
+          },
+          "y": {
+            "signal": "(305.5-(initialT-1100)*.5884)*3.8358209"
+          },
+          "x2": {
+            "signal": "(81+5.48*an)*3.8358209"
+          },
+          "y2": {
+            "value": 471.806
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.137
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*an)*3.8358209"
+          },
+          "y": {
+            "value": 467.97
+          },
+          "shape": {
+            "value": "M-0.55,-0.38 L0.55,0 L-0.55,0.38 L-0.27,0 Z"
+          },
+          "angle": {
+            "value": 90
+          },
+          "size": {
+            "value": 5885.344655999999
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*an)*3.8358209"
+          },
+          "y": {
+            "signal": "(305.5-(initialT-1100)*.5884)*3.8358209"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 529.644
+          },
+          "fill": {
+            "value": "black"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*an+(15))*3.8358209"
+          },
+          "y": {
+            "signal": "(305.5-(initialT-1100)*.5884+(0))*3.8358209"
+          },
+          "text": {
+            "value": "A"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 84.388
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*liquidAn)*3.8358209"
+          },
+          "y": {
+            "value": 494.821
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 529.644
+          },
+          "fill": {
+            "value": "black"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*liquidAn+(-12))*3.8358209"
+          },
+          "y": {
+            "signal": "(129+(-13))*3.8358209"
+          },
+          "text": {
+            "value": "L₁"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 84.388
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*solidAn)*3.8358209"
+          },
+          "y": {
+            "value": 494.821
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 529.644
+          },
+          "fill": {
+            "value": "black"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(81+5.48*solidAn+(14))*3.8358209"
+          },
+          "y": {
+            "signal": "(129+(12))*3.8358209"
+          },
+          "text": {
+            "value": "S₁"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 84.388
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 836.209
+          },
+          "y": {
+            "value": 218.642
+          },
+          "text": {
+            "value": "액체"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.881
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1852.701
+          },
+          "y": {
+            "value": 187.955
+          },
+          "text": {
+            "value": "액상선"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.881
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": -14
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2059.836
+          },
+          "y": {
+            "value": 329.881
+          },
+          "text": {
+            "value": "고상선"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.881
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": -29
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1430.761
+          },
+          "y": {
+            "value": 552.358
+          },
+          "text": {
+            "value": "액체＋사장석"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.881
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2052.164
+          },
+          "y": {
+            "value": 790.179
+          },
+          "text": {
+            "value": "사장석"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.881
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 76.716
+          },
+          "y": {
+            "value": 525.507
+          },
+          "text": {
+            "value": "온"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.881
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 76.716
+          },
+          "y": {
+            "value": 617.567
+          },
+          "text": {
+            "value": "도"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.881
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 76.716
+          },
+          "y": {
+            "value": 709.627
+          },
+          "text": {
+            "value": "(℃)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.881
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1361.716
+          },
+          "y": {
+            "value": 1380.896
+          },
+          "text": {
+            "value": "An 성분의 질량 백분율(wt%)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 76.716
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 310.701
+          },
+          "y": {
+            "value": 1388.567
+          },
+          "text": {
+            "value": "조장석(Ab)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 65.209
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 310.701
+          },
+          "y": {
+            "value": 1472.955
+          },
+          "text": {
+            "value": "NaAlSi₃O₈"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 69.045
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2374.373
+          },
+          "y": {
+            "value": 1388.567
+          },
+          "text": {
+            "value": "회장석(An)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 65.209
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2374.373
+          },
+          "y": {
+            "value": 1480.627
+          },
+          "text": {
+            "value": "CaAl₂Si₂O₈"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 69.045
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    }
+  ],
+  "signals": [
+    {
+      "name": "an",
+      "value": 60,
+      "description": "A의 An 질량 백분율 (wt%)"
+    },
+    {
+      "name": "initialT",
+      "value": 1550,
+      "description": "A의 초기 온도 (℃)"
+    },
+    {
+      "name": "liquidAn",
+      "value": 35,
+      "description": "1400℃ 액상 조성 (wt%)"
+    },
+    {
+      "name": "solidAn",
+      "value": 75,
+      "description": "1400℃ 고상 조성 (wt%)"
+    }
+  ],
+  "scales": [
+    {
+      "name": "composition",
+      "type": "linear",
+      "zero": false,
+      "domain": [
+        0,
+        100
+      ],
+      "range": [
+        310.701,
+        2412.731
+      ]
+    },
+    {
+      "name": "temperature",
+      "type": "linear",
+      "zero": false,
+      "domain": [
+        1100,
+        1600
+      ],
+      "range": [
+        1171.843,
+        43.345
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "gridAn",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 5,
+          "stop": 100,
+          "step": 5,
+          "as": "i"
+        }
+      ]
+    },
+    {
+      "name": "gridT",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 1100,
+          "stop": 1600,
+          "step": 50,
+          "as": "i"
+        }
+      ]
+    },
+    {
+      "name": "liquidus",
+      "values": [
+        {
+          "An": 0,
+          "celsius": 1119
+        },
+        {
+          "An": 4,
+          "celsius": 1198
+        },
+        {
+          "An": 9,
+          "celsius": 1264
+        },
+        {
+          "An": 15,
+          "celsius": 1310
+        },
+        {
+          "An": 23,
+          "celsius": 1353
+        },
+        {
+          "An": 35,
+          "celsius": 1400
+        },
+        {
+          "An": 48,
+          "celsius": 1441
+        },
+        {
+          "An": 65,
+          "celsius": 1488
+        },
+        {
+          "An": 85,
+          "celsius": 1532
+        },
+        {
+          "An": 100,
+          "celsius": 1553
+        }
+      ]
+    },
+    {
+      "name": "solidus",
+      "values": [
+        {
+          "An": 0,
+          "celsius": 1119
+        },
+        {
+          "An": 15,
+          "celsius": 1162
+        },
+        {
+          "An": 30,
+          "celsius": 1212
+        },
+        {
+          "An": 45,
+          "celsius": 1268
+        },
+        {
+          "An": 60,
+          "celsius": 1329
+        },
+        {
+          "An": 75,
+          "celsius": 1400
+        },
+        {
+          "An": 89,
+          "celsius": 1478
+        },
+        {
+          "An": 100,
+          "celsius": 1553
+        }
+      ]
+    }
+  ]
+}

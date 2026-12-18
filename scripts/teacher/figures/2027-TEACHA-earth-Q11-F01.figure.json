@@ -1,0 +1,1681 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1499,
+    "height": 1393
+  },
+  "description": "해류의 궤적. 동서·남북 위치는 원본 축에 맞춘 곡선 제어점의 근삿값(m)으로, 관측 시계열이 아니다. 회전과 크기는 원점을 기준으로 적용한다.",
+  "background": "white",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 355.532
+          },
+          "y": {
+            "value": 13.212
+          },
+          "x2": {
+            "value": 1485.788
+          },
+          "y2": {
+            "value": 1172.295
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.363
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 377.152
+          },
+          "y": {
+            "value": 1172.295
+          },
+          "x2": {
+            "value": 377.152
+          },
+          "y2": {
+            "value": 1196.317
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 331.51
+          },
+          "y": {
+            "value": 1138.663
+          },
+          "x2": {
+            "value": 355.532
+          },
+          "y2": {
+            "value": 1138.663
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 377.152
+          },
+          "y": {
+            "value": 1234.753
+          },
+          "text": {
+            "value": "−400"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 74.47
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 321.901
+          },
+          "y": {
+            "value": 1138.663
+          },
+          "text": {
+            "value": "−400"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 74.47
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 508.675
+          },
+          "y": {
+            "value": 1172.295
+          },
+          "x2": {
+            "value": 508.675
+          },
+          "y2": {
+            "value": 1196.317
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 331.51
+          },
+          "y": {
+            "value": 1005.039
+          },
+          "x2": {
+            "value": 355.532
+          },
+          "y2": {
+            "value": 1005.039
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 640.198
+          },
+          "y": {
+            "value": 1172.295
+          },
+          "x2": {
+            "value": 640.198
+          },
+          "y2": {
+            "value": 1196.317
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 331.51
+          },
+          "y": {
+            "value": 871.414
+          },
+          "x2": {
+            "value": 355.532
+          },
+          "y2": {
+            "value": 871.414
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 640.198
+          },
+          "y": {
+            "value": 1234.753
+          },
+          "text": {
+            "value": "−200"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 74.47
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 321.901
+          },
+          "y": {
+            "value": 871.414
+          },
+          "text": {
+            "value": "−200"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 74.47
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 771.721
+          },
+          "y": {
+            "value": 1172.295
+          },
+          "x2": {
+            "value": 771.721
+          },
+          "y2": {
+            "value": 1196.317
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 331.51
+          },
+          "y": {
+            "value": 737.789
+          },
+          "x2": {
+            "value": 355.532
+          },
+          "y2": {
+            "value": 737.789
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 903.244
+          },
+          "y": {
+            "value": 1172.295
+          },
+          "x2": {
+            "value": 903.244
+          },
+          "y2": {
+            "value": 1196.317
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 331.51
+          },
+          "y": {
+            "value": 604.164
+          },
+          "x2": {
+            "value": 355.532
+          },
+          "y2": {
+            "value": 604.164
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 903.244
+          },
+          "y": {
+            "value": 1234.753
+          },
+          "text": {
+            "value": "0"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 74.47
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 321.901
+          },
+          "y": {
+            "value": 604.164
+          },
+          "text": {
+            "value": "0"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 74.47
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1034.766
+          },
+          "y": {
+            "value": 1172.295
+          },
+          "x2": {
+            "value": 1034.766
+          },
+          "y2": {
+            "value": 1196.317
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 331.51
+          },
+          "y": {
+            "value": 470.539
+          },
+          "x2": {
+            "value": 355.532
+          },
+          "y2": {
+            "value": 470.539
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1166.289
+          },
+          "y": {
+            "value": 1172.295
+          },
+          "x2": {
+            "value": 1166.289
+          },
+          "y2": {
+            "value": 1196.317
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 331.51
+          },
+          "y": {
+            "value": 336.915
+          },
+          "x2": {
+            "value": 355.532
+          },
+          "y2": {
+            "value": 336.915
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1166.289
+          },
+          "y": {
+            "value": 1234.753
+          },
+          "text": {
+            "value": "200"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 74.47
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 321.901
+          },
+          "y": {
+            "value": 336.915
+          },
+          "text": {
+            "value": "200"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 74.47
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1297.812
+          },
+          "y": {
+            "value": 1172.295
+          },
+          "x2": {
+            "value": 1297.812
+          },
+          "y2": {
+            "value": 1196.317
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 331.51
+          },
+          "y": {
+            "value": 203.29
+          },
+          "x2": {
+            "value": 355.532
+          },
+          "y2": {
+            "value": 203.29
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1429.335
+          },
+          "y": {
+            "value": 1172.295
+          },
+          "x2": {
+            "value": 1429.335
+          },
+          "y2": {
+            "value": 1196.317
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 331.51
+          },
+          "y": {
+            "value": 69.665
+          },
+          "x2": {
+            "value": 355.532
+          },
+          "y2": {
+            "value": 69.665
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.402
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1429.335
+          },
+          "y": {
+            "value": 1234.753
+          },
+          "text": {
+            "value": "400"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 74.47
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 321.901
+          },
+          "y": {
+            "value": 69.665
+          },
+          "text": {
+            "value": "400"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 74.47
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 920.059
+          },
+          "y": {
+            "value": 1335.647
+          },
+          "text": {
+            "value": "동서 방향 위치(m)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 74.47
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 72.067
+          },
+          "y": {
+            "value": 331.51
+          },
+          "text": {
+            "value": "남"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.067
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 72.067
+          },
+          "y": {
+            "value": 393.968
+          },
+          "text": {
+            "value": "북"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.067
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 72.067
+          },
+          "y": {
+            "value": 509.276
+          },
+          "text": {
+            "value": "방"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.067
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 72.067
+          },
+          "y": {
+            "value": 586.147
+          },
+          "text": {
+            "value": "향"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.067
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 72.067
+          },
+          "y": {
+            "value": 689.444
+          },
+          "text": {
+            "value": "위"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.067
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 72.067
+          },
+          "y": {
+            "value": 754.304
+          },
+          "text": {
+            "value": "치"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.067
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 72.067
+          },
+          "y": {
+            "value": 850.394
+          },
+          "text": {
+            "value": "(m)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 72.067
+          },
+          "fill": {
+            "value": "black"
+          },
+          "angle": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('east',factor*(datum.east*cos(turn*PI/180)-datum.north*sin(turn*PI/180)))"
+          },
+          "y": {
+            "signal": "scale('north',factor*(datum.north*cos(turn*PI/180)+datum.east*sin(turn*PI/180)))"
+          },
+          "interpolate": {
+            "value": "catmull-rom"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.726
+          }
+        }
+      },
+      "from": {
+        "data": "track"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('east',factor*(datum.east*cos(turn*PI/180)-datum.north*sin(turn*PI/180)))"
+          },
+          "y": {
+            "signal": "scale('north',factor*(datum.north*cos(turn*PI/180)+datum.east*sin(turn*PI/180)))"
+          },
+          "size": {
+            "value": 577.056484
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      },
+      "from": {
+        "data": "endpoint"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('east',factor*(datum.east*cos(turn*PI/180)-datum.north*sin(turn*PI/180)))"
+          },
+          "y": {
+            "signal": "scale('north',factor*(datum.north*cos(turn*PI/180)+datum.east*sin(turn*PI/180)))"
+          },
+          "shape": {
+            "value": "M-0.55,-0.38 L0.55,0 L-0.55,0.38 L-0.27,0 Z"
+          },
+          "angle": {
+            "signal": "atan2(datum.py-datum.ny,datum.ex-datum.px)*180/PI-turn"
+          },
+          "size": {
+            "value": 6670.968976
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      },
+      "from": {
+        "data": "arrow"
+      }
+    }
+  ],
+  "signals": [
+    {
+      "name": "turn",
+      "value": 0,
+      "description": "원점 주위 반시계 회전 (도)"
+    },
+    {
+      "name": "factor",
+      "value": 1,
+      "description": "궤적 배율"
+    }
+  ],
+  "scales": [
+    {
+      "name": "east",
+      "type": "linear",
+      "zero": false,
+      "domain": [
+        -400,
+        400
+      ],
+      "range": [
+        377.152,
+        1429.335
+      ]
+    },
+    {
+      "name": "north",
+      "type": "linear",
+      "zero": false,
+      "domain": [
+        -400,
+        400
+      ],
+      "range": [
+        1138.663,
+        69.665
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "track",
+      "values": [
+        {
+          "east": 0.0,
+          "north": 0.0,
+          "endpoint": true,
+          "arrow": false
+        },
+        {
+          "east": 89.5,
+          "north": 0.9,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": 175.3,
+          "north": -13.5,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 226.5,
+          "north": -51.2,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 211.9,
+          "north": -98.0,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": 131.5,
+          "north": -160.9,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 31.1,
+          "north": -177.1,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -71.2,
+          "north": -153.7,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -155.3,
+          "north": -87.2,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": -193.6,
+          "north": -4.5,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -186.3,
+          "north": 96.2,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -142.5,
+          "north": 155.5,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -54.8,
+          "north": 182.5,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 71.2,
+          "north": 146.5,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": 131.5,
+          "north": 80.0,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 149.8,
+          "north": -2.7,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 129.7,
+          "north": -81.8,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 85.8,
+          "north": -119.6,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 11.0,
+          "north": -133.9,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -63.9,
+          "north": -107.0,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -113.2,
+          "north": -47.6,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -131.5,
+          "north": 51.2,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": -109.6,
+          "north": 128.5,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -47.5,
+          "north": 193.3,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 31.1,
+          "north": 213.0,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 104.1,
+          "north": 187.9,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 155.3,
+          "north": 133.9,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 184.5,
+          "north": 71.0,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": 195.4,
+          "north": -29.7,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 177.2,
+          "north": -132.1,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 129.7,
+          "north": -196.9,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 43.8,
+          "north": -232.8,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -51.1,
+          "north": -220.2,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": -149.8,
+          "north": -166.3,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -215.5,
+          "north": -80.0,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -242.9,
+          "north": 13.5,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -226.5,
+          "north": 135.7,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": -179.0,
+          "north": 209.4,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -82.2,
+          "north": 268.8,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 16.4,
+          "north": 284.9,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 133.3,
+          "north": 263.4,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 237.4,
+          "north": 189.7,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 294.1,
+          "north": 89.0,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 306.8,
+          "north": -13.5,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 286.8,
+          "north": -124.9,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 215.5,
+          "north": -232.8,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": 120.5,
+          "north": -292.1,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 27.4,
+          "north": -308.3,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -93.2,
+          "north": -292.1,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -204.6,
+          "north": -234.6,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -288.6,
+          "north": -144.7,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -325.1,
+          "north": -31.5,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -319.6,
+          "north": 110.6,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": -275.8,
+          "north": 222.0,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -190.0,
+          "north": 310.1,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -74.9,
+          "north": 360.4,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 49.3,
+          "north": 364.0,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 166.2,
+          "north": 335.3,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 277.6,
+          "north": 276.0,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": 352.5,
+          "north": 180.7,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 392.7,
+          "north": 65.6,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 389.0,
+          "north": -72.8,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 337.9,
+          "north": -218.4,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 259.4,
+          "north": -308.3,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 135.2,
+          "north": -367.6,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 11.0,
+          "north": -378.4,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -111.4,
+          "north": -351.5,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -215.5,
+          "north": -293.9,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": -306.8,
+          "north": -202.2,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -361.6,
+          "north": -112.4,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -389.0,
+          "north": 6.3,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -381.7,
+          "north": 133.9,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -332.4,
+          "north": 234.6,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": -237.4,
+          "north": 299.3,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": -85.8,
+          "north": 322.7,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": 45.7,
+          "north": 288.5,
+          "endpoint": false,
+          "arrow": false
+        },
+        {
+          "east": 149.8,
+          "north": 213.0,
+          "endpoint": false,
+          "arrow": true
+        },
+        {
+          "east": 210.0,
+          "north": 137.5,
+          "endpoint": true,
+          "arrow": false
+        }
+      ],
+      "transform": [
+        {
+          "type": "window",
+          "ops": [
+            "lead",
+            "lead",
+            "lag",
+            "lag"
+          ],
+          "fields": [
+            "east",
+            "north",
+            "east",
+            "north"
+          ],
+          "as": [
+            "ex",
+            "ny",
+            "px",
+            "py"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "endpoint",
+      "source": "track",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.endpoint"
+        }
+      ]
+    },
+    {
+      "name": "arrow",
+      "source": "track",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.arrow"
+        }
+      ]
+    }
+  ]
+}

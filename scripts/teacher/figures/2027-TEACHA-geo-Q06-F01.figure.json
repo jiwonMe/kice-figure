@@ -1,0 +1,865 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1307,
+    "height": 1317
+  },
+  "background": "white",
+  "description": "젠트리피케이션. 시간과 금액의 눈금이 없어 두 축 모두 도판 내 상대 위치(0~100)로 표현. 각 곡선은 편집 가능한 모식적 변곡점 자료.",
+  "marks": [
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 113.786
+          },
+          "y": {
+            "value": 12.301
+          },
+          "x2": {
+            "value": 113.786
+          },
+          "y2": {
+            "value": 1193.214
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.075
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 112.248
+          },
+          "y": {
+            "value": 1193.214
+          },
+          "x2": {
+            "value": 1294.699
+          },
+          "y2": {
+            "value": 1193.214
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.075
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "timeAxis",
+            "field": "time"
+          },
+          "y": {
+            "scale": "levelAxis",
+            "field": "level"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.612
+          },
+          "strokeDash": {
+            "value": [
+              16.914,
+              7.688
+            ]
+          },
+          "interpolate": {
+            "value": "monotone"
+          }
+        }
+      },
+      "from": {
+        "data": "curveA"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 447.455
+          },
+          "y": {
+            "value": 230.647
+          },
+          "x2": {
+            "value": 508.961
+          },
+          "y2": {
+            "value": 167.604
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.46
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 538.176
+          },
+          "y": {
+            "value": 129.162
+          },
+          "text": {
+            "value": "A"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 81.495
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "timeAxis",
+            "field": "time"
+          },
+          "y": {
+            "scale": "levelAxis",
+            "field": "level"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.612
+          },
+          "interpolate": {
+            "value": "monotone"
+          }
+        }
+      },
+      "from": {
+        "data": "curveB"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 276.776
+          },
+          "y": {
+            "value": 524.338
+          },
+          "x2": {
+            "value": 336.745
+          },
+          "y2": {
+            "value": 464.369
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.46
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 362.885
+          },
+          "y": {
+            "value": 425.928
+          },
+          "text": {
+            "value": "B"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 81.495
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "timeAxis",
+            "field": "time"
+          },
+          "y": {
+            "scale": "levelAxis",
+            "field": "level"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.612
+          },
+          "strokeDash": {
+            "value": [
+              7.688,
+              6.151
+            ]
+          },
+          "interpolate": {
+            "value": "monotone"
+          }
+        }
+      },
+      "from": {
+        "data": "curveC"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1068.665
+          },
+          "y": {
+            "value": 591.994
+          },
+          "x2": {
+            "value": 1017.922
+          },
+          "y2": {
+            "value": 527.413
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.46
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 994.858
+          },
+          "y": {
+            "value": 496.66
+          },
+          "text": {
+            "value": "C"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 81.495
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "timeAxis",
+            "field": "time"
+          },
+          "y": {
+            "scale": "levelAxis",
+            "field": "level"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.612
+          },
+          "strokeDash": {
+            "value": [
+              38.441,
+              7.688,
+              9.226,
+              7.688
+            ]
+          },
+          "interpolate": {
+            "value": "monotone"
+          }
+        }
+      },
+      "from": {
+        "data": "curveD"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 870.308
+          },
+          "y": {
+            "value": 914.9
+          },
+          "x2": {
+            "value": 830.329
+          },
+          "y2": {
+            "value": 956.416
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.46
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 801.114
+          },
+          "y": {
+            "value": 984.094
+          },
+          "text": {
+            "value": "D"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 81.495
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 56.893
+          },
+          "y": {
+            "value": 439.767
+          },
+          "text": {
+            "value": "금"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 70.732
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 56.893
+          },
+          "y": {
+            "value": 524.338
+          },
+          "text": {
+            "value": "액"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 70.732
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 56.893
+          },
+          "y": {
+            "value": 645.812
+          },
+          "text": {
+            "value": "달"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 70.732
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 56.893
+          },
+          "y": {
+            "value": 725.769
+          },
+          "text": {
+            "value": "러"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 70.732
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 56.893
+          },
+          "y": {
+            "value": 593.532
+          },
+          "text": {
+            "value": "("
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 66.119
+          },
+          "angle": {
+            "value": 90
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 56.893
+          },
+          "y": {
+            "value": 778.049
+          },
+          "text": {
+            "value": ")"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 66.119
+          },
+          "angle": {
+            "value": 90
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 704.242
+          },
+          "y": {
+            "value": 1257.795
+          },
+          "text": {
+            "value": "(건축일로부터) 시간"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 70.732
+          }
+        }
+      }
+    }
+  ],
+  "scales": [
+    {
+      "name": "timeAxis",
+      "type": "linear",
+      "domain": [
+        0,
+        100
+      ],
+      "range": [
+        113.786,
+        1294.699
+      ],
+      "zero": false
+    },
+    {
+      "name": "levelAxis",
+      "type": "linear",
+      "domain": [
+        0,
+        100
+      ],
+      "range": [
+        1193.214,
+        12.301
+      ],
+      "zero": false
+    }
+  ],
+  "data": [
+    {
+      "name": "curveA",
+      "values": [
+        {
+          "time": 0.0,
+          "level": 88.802
+        },
+        {
+          "time": 4.427,
+          "level": 92.057
+        },
+        {
+          "time": 10.286,
+          "level": 94.141
+        },
+        {
+          "time": 16.146,
+          "level": 92.839
+        },
+        {
+          "time": 21.875,
+          "level": 88.802
+        },
+        {
+          "time": 28.255,
+          "level": 81.51
+        },
+        {
+          "time": 33.984,
+          "level": 72.917
+        },
+        {
+          "time": 39.583,
+          "level": 62.63
+        },
+        {
+          "time": 45.573,
+          "level": 50.911
+        },
+        {
+          "time": 51.042,
+          "level": 42.448
+        },
+        {
+          "time": 57.422,
+          "level": 35.677
+        },
+        {
+          "time": 65.885,
+          "level": 29.948
+        },
+        {
+          "time": 75.13,
+          "level": 25.651
+        },
+        {
+          "time": 83.854,
+          "level": 22.917
+        },
+        {
+          "time": 93.88,
+          "level": 20.964
+        },
+        {
+          "time": 100.0,
+          "level": 20.573
+        }
+      ]
+    },
+    {
+      "name": "curveB",
+      "values": [
+        {
+          "time": 0.0,
+          "level": 62.891
+        },
+        {
+          "time": 4.427,
+          "level": 62.24
+        },
+        {
+          "time": 9.896,
+          "level": 59.635
+        },
+        {
+          "time": 13.802,
+          "level": 56.641
+        },
+        {
+          "time": 17.448,
+          "level": 52.083
+        },
+        {
+          "time": 20.573,
+          "level": 46.484
+        },
+        {
+          "time": 24.349,
+          "level": 37.891
+        },
+        {
+          "time": 28.255,
+          "level": 31.901
+        },
+        {
+          "time": 33.594,
+          "level": 26.302
+        },
+        {
+          "time": 40.885,
+          "level": 20.964
+        },
+        {
+          "time": 48.307,
+          "level": 16.927
+        },
+        {
+          "time": 56.38,
+          "level": 13.542
+        },
+        {
+          "time": 65.885,
+          "level": 10.547
+        },
+        {
+          "time": 78.255,
+          "level": 7.943
+        },
+        {
+          "time": 91.276,
+          "level": 6.38
+        },
+        {
+          "time": 100.0,
+          "level": 6.12
+        }
+      ]
+    },
+    {
+      "name": "curveC",
+      "values": [
+        {
+          "time": 0.0,
+          "level": 27.214
+        },
+        {
+          "time": 16.667,
+          "level": 32.161
+        },
+        {
+          "time": 35.286,
+          "level": 37.891
+        },
+        {
+          "time": 51.042,
+          "level": 42.708
+        },
+        {
+          "time": 67.188,
+          "level": 47.396
+        },
+        {
+          "time": 80.859,
+          "level": 50.911
+        },
+        {
+          "time": 91.276,
+          "level": 52.865
+        },
+        {
+          "time": 100.0,
+          "level": 53.906
+        }
+      ]
+    },
+    {
+      "name": "curveD",
+      "values": [
+        {
+          "time": 0.0,
+          "level": 27.214
+        },
+        {
+          "time": 7.943,
+          "level": 29.297
+        },
+        {
+          "time": 17.708,
+          "level": 31.25
+        },
+        {
+          "time": 27.474,
+          "level": 32.161
+        },
+        {
+          "time": 32.552,
+          "level": 32.292
+        },
+        {
+          "time": 39.844,
+          "level": 31.901
+        },
+        {
+          "time": 46.354,
+          "level": 30.599
+        },
+        {
+          "time": 54.297,
+          "level": 27.865
+        },
+        {
+          "time": 64.062,
+          "level": 23.568
+        },
+        {
+          "time": 75.13,
+          "level": 19.531
+        },
+        {
+          "time": 86.068,
+          "level": 16.146
+        },
+        {
+          "time": 94.531,
+          "level": 14.193
+        },
+        {
+          "time": 100.0,
+          "level": 13.672
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,798 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 982,
+    "height": 914
+  },
+  "background": "white",
+  "description": "자기장과 자기 모멘트. 투영도상의 방향과 길이로 구성한 모식도이며 θ, φ의 실제 공간각을 수치로 지시하지 않는다.",
+  "signals": [
+    {
+      "name": "tilt",
+      "value": 39.7,
+      "description": "지면에서 z축과 μ가 이루는 각 (도)"
+    },
+    {
+      "name": "projectionAngle",
+      "value": 40.2,
+      "description": "지면에서 수평 투영선이 y축 아래로 향하는 각 (도)"
+    },
+    {
+      "name": "moment",
+      "value": 551.5,
+      "description": "μ 화살표 길이"
+    },
+    {
+      "name": "fieldLength",
+      "value": 142,
+      "description": "B 화살표 길이"
+    },
+    {
+      "name": "t",
+      "update": "tilt*PI/180"
+    },
+    {
+      "name": "p",
+      "update": "projectionAngle*PI/180"
+    },
+    {
+      "name": "tx",
+      "update": "378+moment*sin(t)"
+    },
+    {
+      "name": "ty",
+      "update": "581-moment*cos(t)"
+    },
+    {
+      "name": "py",
+      "update": "581+(tx-378)*tan(p)"
+    },
+    {
+      "name": "az",
+      "update": "atan2(282,-366)"
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 378
+          },
+          "y": {
+            "value": 581
+          },
+          "x2": {
+            "signal": "(970)-22.55*cos((0)*PI/180)"
+          },
+          "y2": {
+            "signal": "(581)-22.55*sin((0)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.2
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 970
+          },
+          "y": {
+            "value": 581
+          },
+          "angle": {
+            "value": 0
+          },
+          "path": {
+            "value": "M0 0L-41 -12.5L-32.8 0L-41 12.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 378
+          },
+          "y": {
+            "value": 581
+          },
+          "x2": {
+            "signal": "(378)-22.55*cos((-90)*PI/180)"
+          },
+          "y2": {
+            "signal": "(30)-22.55*sin((-90)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.2
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 378
+          },
+          "y": {
+            "value": 30
+          },
+          "angle": {
+            "value": -90
+          },
+          "path": {
+            "value": "M0 0L-41 -12.5L-32.8 0L-41 12.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 378
+          },
+          "y": {
+            "value": 581
+          },
+          "x2": {
+            "signal": "(12)-22.55*cos((az*180/PI)*PI/180)"
+          },
+          "y2": {
+            "signal": "(863)-22.55*sin((az*180/PI)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.2
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 12
+          },
+          "y": {
+            "value": 863
+          },
+          "angle": {
+            "signal": "az*180/PI"
+          },
+          "path": {
+            "value": "M0 0L-41 -12.5L-32.8 0L-41 12.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 82
+          },
+          "y": {
+            "value": 852
+          },
+          "text": {
+            "value": "*x*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 936
+          },
+          "y": {
+            "value": 620
+          },
+          "text": {
+            "value": "*y*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 425
+          },
+          "y": {
+            "value": 53
+          },
+          "text": {
+            "value": "*z*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 334
+          },
+          "y": {
+            "value": 557
+          },
+          "text": {
+            "value": "O"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 378
+          },
+          "y": {
+            "value": 581
+          },
+          "x2": {
+            "signal": "tx"
+          },
+          "y2": {
+            "signal": "py"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.2
+          },
+          "strokeDash": {
+            "value": [
+              13,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "tx"
+          },
+          "y": {
+            "signal": "ty"
+          },
+          "x2": {
+            "signal": "tx"
+          },
+          "y2": {
+            "signal": "py"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          },
+          "strokeDash": {
+            "value": [
+              13,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "tx-41*cos(p)"
+          },
+          "y": {
+            "signal": "py-41*sin(p)"
+          },
+          "x2": {
+            "signal": "tx-41*cos(p)"
+          },
+          "y2": {
+            "signal": "py-41*sin(p)-43"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "tx-41*cos(p)"
+          },
+          "y": {
+            "signal": "py-41*sin(p)-43"
+          },
+          "x2": {
+            "signal": "tx"
+          },
+          "y2": {
+            "signal": "py-43"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 378
+          },
+          "y": {
+            "value": 581
+          },
+          "x2": {
+            "signal": "(tx)-55.55*cos((tilt-90)*PI/180)"
+          },
+          "y2": {
+            "signal": "(ty)-55.55*sin((tilt-90)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 16.5
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "tx"
+          },
+          "y": {
+            "signal": "ty"
+          },
+          "angle": {
+            "signal": "tilt-90"
+          },
+          "path": {
+            "value": "M0 0L-101 -41.0L-80.8 0L-101 41.0Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 195
+          },
+          "y": {
+            "value": 306
+          },
+          "x2": {
+            "signal": "(195)-27.5*cos((-90)*PI/180)"
+          },
+          "y2": {
+            "signal": "(306-fieldLength)-27.5*sin((-90)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 8
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 195
+          },
+          "y": {
+            "signal": "306-fieldLength"
+          },
+          "angle": {
+            "value": -90
+          },
+          "path": {
+            "value": "M0 0L-50 -20.5L-40 0L-50 20.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 261
+          },
+          "y": {
+            "value": 230
+          },
+          "text": {
+            "value": "*B*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 225
+          },
+          "y": {
+            "value": 173
+          },
+          "x2": {
+            "signal": "(296)-10.45*cos((0)*PI/180)"
+          },
+          "y2": {
+            "signal": "(173)-10.45*sin((0)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 296
+          },
+          "y": {
+            "value": 173
+          },
+          "angle": {
+            "value": 0
+          },
+          "path": {
+            "value": "M0 0L-19 -6.0L-15.2 0L-19 6.0Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "tx-49"
+          },
+          "y": {
+            "signal": "ty+189"
+          },
+          "text": {
+            "value": "*μ*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "tx-71"
+          },
+          "y": {
+            "signal": "ty+149"
+          },
+          "x2": {
+            "signal": "(tx-16)-10.45*cos((0)*PI/180)"
+          },
+          "y2": {
+            "signal": "(ty+149)-10.45*sin((0)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "tx-16"
+          },
+          "y": {
+            "signal": "ty+149"
+          },
+          "angle": {
+            "value": 0
+          },
+          "path": {
+            "value": "M0 0L-19 -6.0L-15.2 0L-19 6.0Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M378 420 A161 161 0 0 1 '+(378+161*sin(t))+' '+(581-161*cos(t))"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "378+161*sin(t)"
+          },
+          "y": {
+            "signal": "581-161*cos(t)"
+          },
+          "angle": {
+            "signal": "tilt"
+          },
+          "path": {
+            "value": "M0 0L-24 -8.5L-19.2 0L-24 8.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "378+211*sin(t/2)"
+          },
+          "y": {
+            "signal": "581-211*cos(t/2)"
+          },
+          "text": {
+            "value": "*θ*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M'+(378+141*cos(az))+' '+(581+141*sin(az))+' Q378 765 '+(378+137*cos(p))+' '+(581+137*sin(p))"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "378+137*cos(p)"
+          },
+          "y": {
+            "signal": "581+137*sin(p)"
+          },
+          "angle": {
+            "signal": "atan2(137*sin(p)-184,137*cos(p))*180/PI"
+          },
+          "path": {
+            "value": "M0 0L-24 -8.5L-19.2 0L-24 8.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 376
+          },
+          "y": {
+            "value": 773
+          },
+          "text": {
+            "value": "*ϕ*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    }
+  ]
+}

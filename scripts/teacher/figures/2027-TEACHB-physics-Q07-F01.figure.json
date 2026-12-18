@@ -1,0 +1,662 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1082,
+    "height": 861
+  },
+  "background": "white",
+  "description": "경사각을 따라 원판과 접점, 두 직각 및 평행한 힘의 방향을 작도한다. 화살표 길이는 모식적이다.",
+  "signals": [
+    {
+      "name": "slope",
+      "value": 30,
+      "description": "경사각 θ (도)"
+    },
+    {
+      "name": "radius",
+      "value": 190,
+      "description": "원판 반지름 R"
+    },
+    {
+      "name": "distance",
+      "value": 402,
+      "description": "빗면을 따라 잰 접점 거리"
+    },
+    {
+      "name": "pull",
+      "value": 508,
+      "description": "힘 F 화살표 길이"
+    },
+    {
+      "name": "friction",
+      "value": 239,
+      "description": "마찰력 f 화살표 길이"
+    },
+    {
+      "name": "accel",
+      "value": 119,
+      "description": "가속도 a 화살표 길이"
+    },
+    {
+      "name": "c",
+      "update": "cos(slope*PI/180)"
+    },
+    {
+      "name": "s",
+      "update": "sin(slope*PI/180)"
+    },
+    {
+      "name": "footX",
+      "update": "12+distance*c"
+    },
+    {
+      "name": "footY",
+      "update": "836.7-distance*s"
+    },
+    {
+      "name": "cx",
+      "update": "footX-radius*s"
+    },
+    {
+      "name": "cy",
+      "update": "footY-radius*c"
+    },
+    {
+      "name": "topX",
+      "update": "cx-radius*s"
+    },
+    {
+      "name": "topY",
+      "update": "cy-radius*c"
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 12
+          },
+          "y": {
+            "value": 836.7
+          },
+          "x2": {
+            "value": 1070
+          },
+          "y2": {
+            "value": 836.7
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.6
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 12
+          },
+          "y": {
+            "value": 836.7
+          },
+          "x2": {
+            "signal": "12+1059*c"
+          },
+          "y2": {
+            "signal": "836.7-1059*s"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.6
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M127 836.7 A115 115 0 0 0 '+(12+115*c)+' '+(836.7-115*s)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.6
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "12+155*cos(slope*PI/360)"
+          },
+          "y": {
+            "signal": "837-155*sin(slope*PI/360)"
+          },
+          "text": {
+            "value": "*θ*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx"
+          },
+          "y": {
+            "signal": "cy"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "signal": "4*(radius)*(radius)"
+          },
+          "fill": {
+            "value": "#e6e6e6"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.3
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx"
+          },
+          "y": {
+            "signal": "cy"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 576
+          },
+          "fill": {
+            "value": "black"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx"
+          },
+          "y": {
+            "signal": "cy"
+          },
+          "x2": {
+            "signal": "cx-radius*c"
+          },
+          "y2": {
+            "signal": "cy+radius*s"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.6
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "footX"
+          },
+          "y": {
+            "signal": "footY"
+          },
+          "x2": {
+            "signal": "topX-88*s"
+          },
+          "y2": {
+            "signal": "topY-88*c"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.6
+          },
+          "strokeDash": {
+            "value": [
+              14,
+              7
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx+45"
+          },
+          "y": {
+            "signal": "cy-31"
+          },
+          "text": {
+            "value": "O"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx-0.32*radius"
+          },
+          "y": {
+            "signal": "cy+0.475*radius"
+          },
+          "text": {
+            "value": "*R*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "topX"
+          },
+          "y": {
+            "signal": "topY"
+          },
+          "x2": {
+            "signal": "(topX+pull*c)-27.5*cos((-slope)*PI/180)"
+          },
+          "y2": {
+            "signal": "(topY-pull*s)-27.5*sin((-slope)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 8
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "topX+pull*c"
+          },
+          "y": {
+            "signal": "topY-pull*s"
+          },
+          "angle": {
+            "signal": "-slope"
+          },
+          "path": {
+            "value": "M0 0L-50 -20.5L-40 0L-50 20.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "topX-28*s"
+          },
+          "y": {
+            "signal": "topY-28*c"
+          },
+          "x2": {
+            "signal": "topX-28*s+28*c"
+          },
+          "y2": {
+            "signal": "topY-28*c-28*s"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.6
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "topX+28*c"
+          },
+          "y": {
+            "signal": "topY-28*s"
+          },
+          "x2": {
+            "signal": "topX-28*s+28*c"
+          },
+          "y2": {
+            "signal": "topY-28*c-28*s"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.6
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "topX+pull*c+42"
+          },
+          "y": {
+            "signal": "topY-pull*s-3"
+          },
+          "text": {
+            "value": "*F*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "footX"
+          },
+          "y": {
+            "signal": "footY"
+          },
+          "x2": {
+            "signal": "(footX+friction*c)-27.5*cos((-slope)*PI/180)"
+          },
+          "y2": {
+            "signal": "(footY-friction*s)-27.5*sin((-slope)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 8
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "footX+friction*c"
+          },
+          "y": {
+            "signal": "footY-friction*s"
+          },
+          "angle": {
+            "signal": "-slope"
+          },
+          "path": {
+            "value": "M0 0L-50 -20.5L-40 0L-50 20.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "footX-28*s"
+          },
+          "y": {
+            "signal": "footY-28*c"
+          },
+          "x2": {
+            "signal": "footX-28*s+28*c"
+          },
+          "y2": {
+            "signal": "footY-28*c-28*s"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.6
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "footX+28*c"
+          },
+          "y": {
+            "signal": "footY-28*s"
+          },
+          "x2": {
+            "signal": "footX-28*s+28*c"
+          },
+          "y2": {
+            "signal": "footY-28*c-28*s"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.6
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "footX+0.6*friction*c"
+          },
+          "y": {
+            "signal": "footY-0.6*friction*s+61"
+          },
+          "text": {
+            "value": "*f*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx+(radius+29)*c"
+          },
+          "y": {
+            "signal": "cy-(radius+29)*s"
+          },
+          "x2": {
+            "signal": "(cx+(radius+29+accel)*c)-27.5*cos((-slope)*PI/180)"
+          },
+          "y2": {
+            "signal": "(cy-(radius+29+accel)*s)-27.5*sin((-slope)*PI/180)"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 8
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx+(radius+29+accel)*c"
+          },
+          "y": {
+            "signal": "cy-(radius+29+accel)*s"
+          },
+          "angle": {
+            "signal": "-slope"
+          },
+          "path": {
+            "value": "M0 0L-50 -20.5L-40 0L-50 20.5Z"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx+(radius+29+accel*0.6)*c"
+          },
+          "y": {
+            "signal": "cy-(radius+29+accel*0.6)*s+45"
+          },
+          "text": {
+            "value": "*a*"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 82
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    }
+  ]
+}

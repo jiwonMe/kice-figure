@@ -201,7 +201,7 @@ export function MathExamples({ draft: d, load, page }: Props) {
           </SearchSelect>
           <SearchSelect aria-label="기출 시험" value={exam} onValueChange={(exam) => filter({ exam })}>
             <option value="">모든 시험</option>
-            {Object.entries(exams).map(([v, title]) => (
+            {Object.entries(exams).filter(([v]) => papers?.some(({ source }) => 'paper' in source && source.paper.exam === v)).map(([v, title]) => (
               <option value={v} key={v}>
                 {title}
               </option>

@@ -25,7 +25,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../compon
 import { Input } from '../components/ui/input'
 import { Button } from '../components/ui/button'
 import { readReference, type ReferenceImage } from './Reference'
-import { exams, readEntry, readOriginal, recordChoice, type Entry, type LibraryMode } from './library-data'
+import { exams, readEntry, readFigure, readOriginal, recordChoice, type Entry, type LibraryMode } from './library-data'
 
 const formats = { geographic: '좌표 지도', circuit: '회로도', mathDiagram: '수학 작도', ...scienceFormats }
 const catalogs = new WeakMap<Entry[], ReturnType<typeof libraryIndex<Entry>>>()
@@ -71,7 +71,11 @@ export function Library({
     return () => window.clearTimeout(timer)
   }, [copied])
 
-  async function choose(r: Entry, thumbnail: HTMLImageElement, mode: LibraryMode = intent) {
+  async function choose(r: Entry, thumbnail: HTMLImageElement, mode: LibraryMode | 'layers' = intent) {
+    if (mode === 'layers') {
+      shelves.visit(r.id)
+      return open(r.id + '-layers', readFigure(r.id + '.layers'))
+    }
     recordChoice(r, mode)
     if (mode === 'open') {
       shelves.visit(r.id)
@@ -325,7 +329,7 @@ export function Library({
                   .sort()
                   .reverse(),
               )}
-              {filter('전체 시험', exam, setExam, Object.keys(exams))}
+              {filter('전체 시험', exam, setExam, Object.keys(exams).filter((key) => rows.some((row) => row.exam === key)))}
               {filter('전체 형식', kind, setKind, ['JSON', ...Object.values(formats), '이미지'])}
             </div>
             <div className="summary">
@@ -402,8 +406,8 @@ export function Library({
                       : r.format
                         ? formats[r.format]
                         : r.editable
-                          ? 'JSON'
-                          : '이미지'
+                          ? r.parameterCount ? `변수 ${r.parameterCount}개` : 'JSON'
+                          : r.pixelLayers ? `픽셀 ${r.pixelLayers}층` : '이미지'
                   }
                 />
               ))}

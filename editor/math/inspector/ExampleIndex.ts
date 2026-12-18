@@ -37,7 +37,7 @@ const examNames: Record<string, string> = { JUN: '6평 6모', SEP: '9평 9모', 
 export async function paperSamples(): Promise<Sample[]> {
   const data = await loadLibrary()
   return data
-    .filter((a) => a.editable && a.mode === '수학' && (a.formats ?? [a.format]).includes('mathDiagram'))
+    .filter((a) => a.editable && (a.mode === '수학' || a.mode === '중등임용 수학') && (a.formats ?? [a.format]).includes('mathDiagram'))
     .sort((a, b) => b.year - a.year || a.number - b.number)
     .map((paper) => ({
       key: paper.id,

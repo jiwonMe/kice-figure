@@ -1,0 +1,296 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1583,
+    "height": 826
+  },
+  "background": "white",
+  "description": "a–e 공통선과 c에서 만나는 네 저항, 두 전지. R과 기전력의 배수는 소자 라벨에, 접속과 극성은 회로 소자에 지정한다. 전류 화살표는 기준 방향이다.",
+  "marks": [
+    {
+      "type": "circuit",
+      "nodes": [
+        {
+          "id": "a",
+          "x": 128,
+          "y": 775.5,
+          "dot": 14
+        },
+        {
+          "id": "b",
+          "x": 128,
+          "y": 137,
+          "dot": 14
+        },
+        {
+          "id": "c",
+          "x": 767,
+          "y": 137,
+          "dot": 14
+        },
+        {
+          "id": "d",
+          "x": 1406.5,
+          "y": 137,
+          "dot": 14
+        },
+        {
+          "id": "e",
+          "x": 1406.5,
+          "y": 775.5,
+          "dot": 14
+        }
+      ],
+      "wires": [
+        {
+          "id": "common",
+          "from": "a",
+          "to": "e"
+        }
+      ],
+      "strokeWidth": 4.2,
+      "components": [
+        {
+          "id": "Rbc",
+          "kind": "resistor",
+          "from": "b",
+          "to": "c",
+          "length": 138,
+          "amplitude": 28.5,
+          "turns": 3,
+          "lineWidth": 5.8,
+          "flip": false,
+          "placement": {
+            "at": 0.366
+          },
+          "label": {
+            "text": "*R*",
+            "fontSize": 82,
+            "dx": 0,
+            "dy": -84
+          }
+        },
+        {
+          "id": "Rcd",
+          "kind": "resistor",
+          "from": "c",
+          "to": "d",
+          "length": 138,
+          "amplitude": 28.5,
+          "turns": 3,
+          "lineWidth": 5.8,
+          "flip": false,
+          "placement": {
+            "at": 0.634
+          },
+          "label": {
+            "text": "2*R*",
+            "fontSize": 82,
+            "dx": 0,
+            "dy": -84
+          }
+        },
+        {
+          "id": "Rac",
+          "kind": "resistor",
+          "from": "a",
+          "to": "c",
+          "length": 138,
+          "amplitude": 28.5,
+          "turns": 3,
+          "lineWidth": 5.8,
+          "flip": false,
+          "placement": {
+            "at": 0.424
+          },
+          "label": {
+            "text": "4*R*",
+            "fontSize": 82,
+            "dx": 59,
+            "dy": 54
+          }
+        },
+        {
+          "id": "Rce",
+          "kind": "resistor",
+          "from": "c",
+          "to": "e",
+          "length": 138,
+          "amplitude": 28.5,
+          "turns": 3,
+          "lineWidth": 5.8,
+          "flip": true,
+          "placement": {
+            "at": 0.576
+          },
+          "label": {
+            "text": "2*R*",
+            "fontSize": 82,
+            "dx": -69,
+            "dy": 54
+          }
+        },
+        {
+          "id": "Eba",
+          "kind": "battery",
+          "from": "b",
+          "to": "a",
+          "positive": "from",
+          "gap": 26,
+          "plateLength": 95,
+          "shortLength": 47.5,
+          "lineWidth": 10,
+          "longWidth": 5.8,
+          "labels": [
+            {
+              "text": "*ℰ*",
+              "fontSize": 82,
+              "dx": -91,
+              "dy": 0
+            },
+            {
+              "text": "+",
+              "fontSize": 82,
+              "dx": -50,
+              "dy": -88
+            },
+            {
+              "text": "−",
+              "fontSize": 82,
+              "dx": -50,
+              "dy": 76
+            }
+          ]
+        },
+        {
+          "id": "Ede",
+          "kind": "battery",
+          "from": "d",
+          "to": "e",
+          "positive": "from",
+          "gap": 34,
+          "plateLength": 121,
+          "shortLength": 60.5,
+          "lineWidth": 10,
+          "longWidth": 5.8,
+          "labels": [
+            {
+              "text": "2*ℰ*",
+              "fontSize": 82,
+              "dx": 121,
+              "dy": 0
+            },
+            {
+              "text": "+",
+              "fontSize": 82,
+              "dx": 47,
+              "dy": -88
+            },
+            {
+              "text": "−",
+              "fontSize": 82,
+              "dx": 47,
+              "dy": 76
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "text": "a",
+          "x": 75,
+          "y": 775,
+          "fontSize": 82
+        },
+        {
+          "text": "b",
+          "x": 75,
+          "y": 128,
+          "fontSize": 82
+        },
+        {
+          "text": "c",
+          "x": 767,
+          "y": 84,
+          "fontSize": 82
+        },
+        {
+          "text": "d",
+          "x": 1458,
+          "y": 128,
+          "fontSize": 82
+        },
+        {
+          "text": "e",
+          "x": 1458,
+          "y": 775,
+          "fontSize": 82
+        },
+        {
+          "text": "*I*_{1}",
+          "x": 630,
+          "y": 65,
+          "fontSize": 82
+        },
+        {
+          "text": "*I*_{2}",
+          "x": 670,
+          "y": 316,
+          "fontSize": 82
+        },
+        {
+          "text": "*I*_{3}",
+          "x": 909,
+          "y": 65,
+          "fontSize": 82
+        },
+        {
+          "text": "*I*_{4}",
+          "x": 863,
+          "y": 316,
+          "fontSize": 82
+        },
+        {
+          "kind": "arrow",
+          "x": 587,
+          "y": 137,
+          "x2": 646,
+          "y2": 137,
+          "strokeWidth": 4.2,
+          "headLength": 41,
+          "headWidth": 29
+        },
+        {
+          "kind": "arrow",
+          "x": 947,
+          "y": 137,
+          "x2": 888,
+          "y2": 137,
+          "strokeWidth": 4.2,
+          "headLength": 41,
+          "headWidth": 29
+        },
+        {
+          "kind": "arrow",
+          "x": 658,
+          "y": 246,
+          "x2": 617,
+          "y2": 287,
+          "strokeWidth": 4.2,
+          "headLength": 41,
+          "headWidth": 29
+        },
+        {
+          "kind": "arrow",
+          "x": 876,
+          "y": 246,
+          "x2": 917,
+          "y2": 287,
+          "strokeWidth": 4.2,
+          "headLength": 41,
+          "headWidth": 29
+        }
+      ]
+    }
+  ]
+}

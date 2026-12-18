@@ -1,0 +1,166 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1436,
+    "height": 911
+  },
+  "background": "white",
+  "description": "정량 눈금이 없는 상대 비교. height는 원도에서 잰 막대 높이(px)입니다.",
+  "data": [
+    {
+      "name": "comparison",
+      "values": [
+        {
+          "category": "(가)",
+          "height": 408.35
+        },
+        {
+          "category": "(나)",
+          "height": 460.6
+        },
+        {
+          "category": "(다)",
+          "height": 614.1
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "stage",
+      "type": "band",
+      "domain": {
+        "data": "comparison",
+        "field": "category"
+      },
+      "range": [511, 1280.7],
+      "paddingInner": 0.649977
+    },
+    {
+      "name": "amount",
+      "type": "linear",
+      "domain": [0, 700],
+      "range": [784.3, 84.29999999999995]
+    }
+  ],
+  "marks": [
+    {
+      "type": "barSeries",
+      "from": {
+        "data": "comparison"
+      },
+      "category": {
+        "scale": "stage",
+        "field": "category"
+      },
+      "valueScale": "amount",
+      "series": [
+        {
+          "field": "height",
+          "fill": "#8c8c8c"
+        }
+      ],
+      "strokeWidth": 2.5
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 368.1},
+          "y": {"value": 48},
+          "x2": {"value": 368.1},
+          "y2": {"value": 784.3},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 366.45000000000005},
+          "y": {"value": 784.3},
+          "x2": {"value": 1424},
+          "y2": {"value": 784.3},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "comparison"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "stage",
+            "field": "category",
+            "band": 0.5
+          },
+          "y": {"value": 850},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 84},
+          "text": {
+            "field": "category"
+          },
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": 368.1,
+      "y": 17,
+      "direction": "up",
+      "shape": "curved",
+      "length": 41,
+      "width": 25
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 176},
+          "y": {"value": 52},
+          "text": {"value": "N−O"},
+          "fontSize": {"value": 82},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 178},
+          "y": {"value": 136},
+          "text": {"value": "결합 차수"},
+          "fontSize": {"value": 78},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 328},
+          "y": {"value": 762},
+          "text": {"value": "0"},
+          "fontSize": {"value": 82},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "black"}
+        }
+      }
+    }
+  ]
+}

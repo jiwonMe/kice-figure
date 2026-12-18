@@ -1,0 +1,1561 @@
+{
+  "figureVersion": 1,
+  "description": "뉴클레오솜 모식도. 히스톤과 DNA의 상대적 크기 및 감김은 그림을 위한 투영이며 분자 치수나 결합 수를 의미하지 않는다.",
+  "page": {
+    "width": 1291,
+    "height": 978
+  },
+  "background": "white",
+  "signals": [
+    {
+      "name": "coreScale",
+      "value": 1,
+      "description": "히스톤 및 감긴 DNA의 공통 배율"
+    },
+    {
+      "name": "strandWidth",
+      "value": 29,
+      "description": "DNA 가닥의 표시 굵기"
+    },
+    {
+      "name": "topOffset",
+      "value": 0,
+      "description": "중앙 뉴클레오솜의 가로 이동"
+    }
+  ],
+  "data": [
+    {
+      "name": "nucleosomes",
+      "values": [
+        {
+          "x": 136,
+          "y": 516
+        },
+        {
+          "x": 398,
+          "y": 226
+        },
+        {
+          "x": 675,
+          "y": 514
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M212 607C 327 524 173 456 267 397 Q '+(383+topOffset)+' 315 '+(384+topOffset)+' 288'"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*1.11"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M212 607C 327 524 173 456 267 397 Q '+(383+topOffset)+' 315 '+(384+topOffset)+' 288'"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#aaa"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*1"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M212 607C 327 524 173 456 267 397 Q '+(383+topOffset)+' 315 '+(384+topOffset)+' 288'"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#c8c8c8"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.88"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M212 607C 327 524 173 456 267 397 Q '+(383+topOffset)+' 315 '+(384+topOffset)+' 288'"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#ddd"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.72"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M212 607C 327 524 173 456 267 397 Q '+(383+topOffset)+' 315 '+(384+topOffset)+' 288'"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#eee"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.54"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M212 607C 327 524 173 456 267 397 Q '+(383+topOffset)+' 315 '+(384+topOffset)+' 288'"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#f6f6f6"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.33"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M212 607C 327 524 173 456 267 397 Q '+(383+topOffset)+' 315 '+(384+topOffset)+' 288'"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.13"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M'+(470+topOffset)+' 274 C '+(443+topOffset)+' 365 663 360 615 438'"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*1.11"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M'+(470+topOffset)+' 274 C '+(443+topOffset)+' 365 663 360 615 438'"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#aaa"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*1"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M'+(470+topOffset)+' 274 C '+(443+topOffset)+' 365 663 360 615 438'"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#c8c8c8"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.88"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M'+(470+topOffset)+' 274 C '+(443+topOffset)+' 365 663 360 615 438'"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#ddd"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.72"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M'+(470+topOffset)+' 274 C '+(443+topOffset)+' 365 663 360 615 438'"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#eee"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.54"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M'+(470+topOffset)+' 274 C '+(443+topOffset)+' 365 663 360 615 438'"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#f6f6f6"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.33"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "'M'+(470+topOffset)+' 274 C '+(443+topOffset)+' 365 663 360 615 438'"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.13"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M18 356Q100 405 68 449M787 449Q738 379 847 342"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*1.11"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M18 356Q100 405 68 449M787 449Q738 379 847 342"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#aaa"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*1"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M18 356Q100 405 68 449M787 449Q738 379 847 342"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#c8c8c8"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.88"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M18 356Q100 405 68 449M787 449Q738 379 847 342"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#ddd"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.72"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M18 356Q100 405 68 449M787 449Q738 379 847 342"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#eee"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.54"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M18 356Q100 405 68 449M787 449Q738 379 847 342"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "#f6f6f6"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.33"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M18 356Q100 405 68 449M787 449Q738 379 847 342"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.13"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-77 0A77 103 0 1 1 77 0A77 103 0 1 1 -77 0Z"
+          },
+          "x": {
+            "signal": "(datum.x+(datum.y<300?topOffset:0)+50*coreScale)*1.5011628"
+          },
+          "y": {
+            "signal": "(datum.y+3*coreScale)*1.5011628"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "scaleY": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1.6
+          },
+          "fill": {
+            "value": "#999"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      },
+      "from": {
+        "data": "nucleosomes"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-69 -65C-120 60 -55 135 22 107C89 88 110 -18 68 -76C42 -115 0 -121 -26 -96Q-45 -80 -46 -50"
+          },
+          "x": {
+            "signal": "(datum.x+(datum.y<300?topOffset:0))*1.5011628"
+          },
+          "y": {
+            "signal": "(datum.y)*1.5011628"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "scaleY": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*1.11"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      },
+      "from": {
+        "data": "nucleosomes"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-69 -65C-120 60 -55 135 22 107C89 88 110 -18 68 -76C42 -115 0 -121 -26 -96Q-45 -80 -46 -50"
+          },
+          "x": {
+            "signal": "(datum.x+(datum.y<300?topOffset:0))*1.5011628"
+          },
+          "y": {
+            "signal": "(datum.y)*1.5011628"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "scaleY": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "stroke": {
+            "value": "#aaa"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*1"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      },
+      "from": {
+        "data": "nucleosomes"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-69 -65C-120 60 -55 135 22 107C89 88 110 -18 68 -76C42 -115 0 -121 -26 -96Q-45 -80 -46 -50"
+          },
+          "x": {
+            "signal": "(datum.x+(datum.y<300?topOffset:0))*1.5011628"
+          },
+          "y": {
+            "signal": "(datum.y)*1.5011628"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "scaleY": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "stroke": {
+            "value": "#c8c8c8"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.88"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      },
+      "from": {
+        "data": "nucleosomes"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-69 -65C-120 60 -55 135 22 107C89 88 110 -18 68 -76C42 -115 0 -121 -26 -96Q-45 -80 -46 -50"
+          },
+          "x": {
+            "signal": "(datum.x+(datum.y<300?topOffset:0))*1.5011628"
+          },
+          "y": {
+            "signal": "(datum.y)*1.5011628"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "scaleY": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "stroke": {
+            "value": "#ddd"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.72"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      },
+      "from": {
+        "data": "nucleosomes"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-69 -65C-120 60 -55 135 22 107C89 88 110 -18 68 -76C42 -115 0 -121 -26 -96Q-45 -80 -46 -50"
+          },
+          "x": {
+            "signal": "(datum.x+(datum.y<300?topOffset:0))*1.5011628"
+          },
+          "y": {
+            "signal": "(datum.y)*1.5011628"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "scaleY": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "stroke": {
+            "value": "#eee"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.54"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      },
+      "from": {
+        "data": "nucleosomes"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-69 -65C-120 60 -55 135 22 107C89 88 110 -18 68 -76C42 -115 0 -121 -26 -96Q-45 -80 -46 -50"
+          },
+          "x": {
+            "signal": "(datum.x+(datum.y<300?topOffset:0))*1.5011628"
+          },
+          "y": {
+            "signal": "(datum.y)*1.5011628"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "scaleY": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "stroke": {
+            "value": "#f6f6f6"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.33"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      },
+      "from": {
+        "data": "nucleosomes"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-69 -65C-120 60 -55 135 22 107C89 88 110 -18 68 -76C42 -115 0 -121 -26 -96Q-45 -80 -46 -50"
+          },
+          "x": {
+            "signal": "(datum.x+(datum.y<300?topOffset:0))*1.5011628"
+          },
+          "y": {
+            "signal": "(datum.y)*1.5011628"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "scaleY": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "stroke": {
+            "value": "white"
+          },
+          "strokeWidth": {
+            "signal": "strandWidth*0.13"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      },
+      "from": {
+        "data": "nucleosomes"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-71 0A71 97 0 1 1 71 0A71 97 0 1 1 -71 0Z"
+          },
+          "x": {
+            "signal": "(datum.x+(datum.y<300?topOffset:0))*1.5011628"
+          },
+          "y": {
+            "signal": "(datum.y)*1.5011628"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "scaleY": {
+            "signal": "(coreScale)*1.5011628"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1.8
+          },
+          "fill": {
+            "value": "#e6e6e6"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      },
+      "from": {
+        "data": "nucleosomes"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-7 0A7 15 0 1 1 7 0A7 15 0 1 1 -7 0Z"
+          },
+          "x": {
+            "value": 27.0209
+          },
+          "y": {
+            "value": 534.414
+          },
+          "angle": {
+            "value": 33
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1.7
+          },
+          "fill": {
+            "value": "#ddd"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 642.4977
+          },
+          "y": {
+            "value": 48.0372
+          },
+          "text": {
+            "value": "뉴클레오솜"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 72.0558
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-100 21V0H102V21"
+          },
+          "x": {
+            "signal": "(428+topOffset)*1.5011628"
+          },
+          "y": {
+            "value": 108.0837
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1.8
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 261.2023
+          },
+          "y": {
+            "value": 222.1721
+          },
+          "text": {
+            "value": "중심"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 72.0558
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 261.2023
+          },
+          "y": {
+            "value": 303.2349
+          },
+          "text": {
+            "value": "히스톤"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 72.0558
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 375.2907
+          },
+          "y": {
+            "value": 312.2419
+          },
+          "x2": {
+            "signal": "(398+topOffset-71*coreScale)*1.5011628"
+          },
+          "y2": {
+            "value": 339.2628
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.7021
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -115H22V115H0"
+          },
+          "x": {
+            "signal": "(546+topOffset)*1.5011628"
+          },
+          "y": {
+            "value": 336.2605
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1.8
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1049.3128
+          },
+          "y": {
+            "value": 330.2558
+          },
+          "text": {
+            "value": "중심 DNA"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 73.557
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M458 358L447 377L569 452L581 433M505 412L475 459"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 1.8
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-24 0A24 24 0 1 1 24 0A24 24 0 1 1 -24 0Z"
+          },
+          "x": {
+            "value": 672.5209
+          },
+          "y": {
+            "value": 719.057
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.5012
+          },
+          "scaleY": {
+            "value": 1.5012
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.8
+          },
+          "fill": {
+            "value": "white"
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 672.5209
+          },
+          "y": {
+            "value": 719.057
+          },
+          "text": {
+            "value": "ㄱ"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 56.2035
+          },
+          "angle": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    }
+  ]
+}

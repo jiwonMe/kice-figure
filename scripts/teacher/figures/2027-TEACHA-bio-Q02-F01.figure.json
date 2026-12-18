@@ -1,0 +1,531 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1502,
+    "height": 921
+  },
+  "description": "열매 외관과 종단면. 융합된 포의 표면 질감은 생략했다. 원도의 구조를 재구성한 모식도이며, 명시된 눈금 외 도형 크기와 배치는 실측값이 아니다.",
+  "background": "white",
+  "signals": [
+    {
+      "name": "seedScale",
+      "value": 1,
+      "description": "종자 상대 크기"
+    },
+    {
+      "name": "cupScale",
+      "value": 1,
+      "description": "융합된 포 크기 배율"
+    }
+  ],
+  "marks": [
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M33 201Q47 80 113 47L154 25Q168 18 186 34Q253 91 235 223Z"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.9
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#bbb"
+                },
+                {
+                  "offset": 1,
+                  "color": "#888"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.9763
+          },
+          "scaleY": {
+            "value": 1.9763
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M257 251Q251 89 347 40L374 21Q390 -2 405 27Q518 89 462 268Z"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.8
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#aaa"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.9763
+          },
+          "scaleY": {
+            "value": 1.9763
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-101.0  104.0 Q-113.0  -90.0  12.0  -113.0 Q148.0  -106.0  93.0  111.0 Z"
+          },
+          "x": {
+            "value": 721.3553
+          },
+          "y": {
+            "value": 300.4
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.4666666666666666
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#fff"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(seedScale)*1.9763158"
+          },
+          "scaleY": {
+            "signal": "(seedScale)*1.9763158"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-30 -13L-28 80Q0 90 27 77L31 -10Z"
+          },
+          "x": {
+            "value": 203.5605
+          },
+          "y": {
+            "value": 731.2368
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.6
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#eee"
+                },
+                {
+                  "offset": 1,
+                  "color": "#777"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 10
+          },
+          "scaleX": {
+            "value": 1.9763
+          },
+          "scaleY": {
+            "value": 1.9763
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-32 -6L-32 41Q0 53 33 40L34 -8Z"
+          },
+          "x": {
+            "value": 699.6158
+          },
+          "y": {
+            "value": 788.55
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1.6
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#eee"
+                },
+                {
+                  "offset": 1,
+                  "color": "#777"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 4
+          },
+          "scaleX": {
+            "value": 1.9763
+          },
+          "scaleY": {
+            "value": 1.9763
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-117 -65Q-112 -106 -99 -85Q-89 -97 -74 -92Q-59 -103 -47 -91Q-35 -101 -23 -92Q-12 -98 1 -91Q16 -98 21 -91Q37 -98 41 -90Q53 -101 64 -90Q78 -102 91 -92Q107 -107 115 -72Q138 79 36 94Q-123 112 -117 -65Z"
+          },
+          "x": {
+            "value": 249.0158
+          },
+          "y": {
+            "value": 561.2737
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.5
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#aaa"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 9
+          },
+          "scaleX": {
+            "signal": "(cupScale)*1.9763158"
+          },
+          "scaleY": {
+            "signal": "(cupScale)*1.9763158"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-117 -65Q-112 -106 -99 -85Q-89 -97 -74 -92Q-59 -103 -47 -91Q-35 -101 -23 -92Q-12 -98 1 -91Q16 -98 21 -91Q37 -98 41 -90Q53 -101 64 -90Q78 -102 91 -92Q107 -107 115 -72Q138 79 36 94Q-123 112 -117 -65Z"
+          },
+          "x": {
+            "value": 711.4737
+          },
+          "y": {
+            "value": 638.35
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.5
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#aaa"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 5
+          },
+          "scaleX": {
+            "signal": "(cupScale)*1.9763158"
+          },
+          "scaleY": {
+            "signal": "(cupScale)*1.9763158"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 867.6026
+          },
+          "y": {
+            "value": 118.5789
+          },
+          "x2": {
+            "value": 1162.0737
+          },
+          "y2": {
+            "value": 118.5789
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.7668
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1179.8605
+          },
+          "y": {
+            "value": 118.5789
+          },
+          "text": {
+            "value": "과피"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 69.1711
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Apple SD Gothic Neo"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 776.6921
+          },
+          "y": {
+            "value": 300.4
+          },
+          "x2": {
+            "value": 1162.0737
+          },
+          "y2": {
+            "value": 300.4
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.7668
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1179.8605
+          },
+          "y": {
+            "value": 300.4
+          },
+          "text": {
+            "value": "종자"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 69.1711
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Apple SD Gothic Neo"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 776.6921
+          },
+          "y": {
+            "value": 650.2079
+          },
+          "x2": {
+            "value": 1162.0737
+          },
+          "y2": {
+            "value": 650.2079
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.7668
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1179.8605
+          },
+          "y": {
+            "value": 650.2079
+          },
+          "text": {
+            "value": "융합된 포"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 69.1711
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Apple SD Gothic Neo"
+          }
+        }
+      }
+    }
+  ]
+}

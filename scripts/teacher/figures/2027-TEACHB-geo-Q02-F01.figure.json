@@ -1,0 +1,1354 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1777,
+    "height": 1106
+  },
+  "background": "white",
+  "description": "공간 단위와 경계 설정 효과. 동일한 점 자료를 다섯 구역에 공유. 위치는 구역 내 상대 좌표이며, 두 분할 비율에 따라 아래 경계의 접점도 함께 이동.",
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 12.544
+          },
+          "y": {
+            "value": 340.766
+          },
+          "x2": {
+            "value": 493.379
+          },
+          "y2": {
+            "value": 769.336
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "12.544+datum.east*2.090588235294118"
+          },
+          "y": {
+            "signal": "340.766+datum.south*2.090588235294118"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "size": {
+            "signal": "pow(2*radius*2.090588235294118,2)"
+          }
+        }
+      },
+      "from": {
+        "data": "locations"
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 754.702
+          },
+          "y": {
+            "value": 13.589
+          },
+          "x2": {
+            "value": 1235.538
+          },
+          "y2": {
+            "value": 442.159
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "754.702+480.835*splitX"
+          },
+          "y": {
+            "value": 13.589
+          },
+          "x2": {
+            "signal": "754.702+480.835*splitX"
+          },
+          "y2": {
+            "value": 442.159
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 754.702
+          },
+          "y": {
+            "signal": "13.589+428.571*splitY"
+          },
+          "x2": {
+            "value": 1235.538
+          },
+          "y2": {
+            "signal": "13.589+428.571*splitY"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "754.702+datum.east*2.090588235294118"
+          },
+          "y": {
+            "signal": "13.589+datum.south*2.090588235294118"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "size": {
+            "signal": "pow(2*radius*2.090588235294118,2)"
+          }
+        }
+      },
+      "from": {
+        "data": "locations"
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1282.576
+          },
+          "y": {
+            "value": 13.589
+          },
+          "x2": {
+            "value": 1763.411
+          },
+          "y2": {
+            "value": 442.159
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1402.785
+          },
+          "y": {
+            "value": 13.589
+          },
+          "x2": {
+            "value": 1402.785
+          },
+          "y2": {
+            "value": 442.159
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1282.576
+          },
+          "y": {
+            "value": 120.731
+          },
+          "x2": {
+            "value": 1763.411
+          },
+          "y2": {
+            "value": 120.731
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1522.994
+          },
+          "y": {
+            "value": 13.589
+          },
+          "x2": {
+            "value": 1522.994
+          },
+          "y2": {
+            "value": 442.159
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1282.576
+          },
+          "y": {
+            "value": 227.874
+          },
+          "x2": {
+            "value": 1763.411
+          },
+          "y2": {
+            "value": 227.874
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1643.202
+          },
+          "y": {
+            "value": 13.589
+          },
+          "x2": {
+            "value": 1643.202
+          },
+          "y2": {
+            "value": 442.159
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1282.576
+          },
+          "y": {
+            "value": 335.017
+          },
+          "x2": {
+            "value": 1763.411
+          },
+          "y2": {
+            "value": 335.017
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1282.576+datum.east*2.090588235294118"
+          },
+          "y": {
+            "signal": "13.589+datum.south*2.090588235294118"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "size": {
+            "signal": "pow(2*radius*2.090588235294118,2)"
+          }
+        }
+      },
+      "from": {
+        "data": "locations"
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 754.702
+          },
+          "y": {
+            "value": 663.762
+          },
+          "x2": {
+            "value": 1235.538
+          },
+          "y2": {
+            "value": 1092.332
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "754.702+480.835*splitX"
+          },
+          "y": {
+            "value": 663.762
+          },
+          "x2": {
+            "signal": "754.702+480.835*splitX"
+          },
+          "y2": {
+            "value": 1092.332
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 754.702
+          },
+          "y": {
+            "signal": "663.762+428.571*splitY"
+          },
+          "x2": {
+            "value": 1235.538
+          },
+          "y2": {
+            "signal": "663.762+428.571*splitY"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 754.702
+          },
+          "y": {
+            "value": 789.197
+          },
+          "x2": {
+            "value": 894.772
+          },
+          "y2": {
+            "value": 789.197
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 894.772
+          },
+          "y": {
+            "value": 789.197
+          },
+          "x2": {
+            "value": 894.772
+          },
+          "y2": {
+            "value": 663.762
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1235.538
+          },
+          "y": {
+            "value": 722.298
+          },
+          "x2": {
+            "value": 1126.827
+          },
+          "y2": {
+            "value": 722.298
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1126.827
+          },
+          "y": {
+            "value": 722.298
+          },
+          "x2": {
+            "value": 1126.827
+          },
+          "y2": {
+            "value": 818.465
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1126.827
+          },
+          "y": {
+            "value": 818.465
+          },
+          "x2": {
+            "value": 1235.538
+          },
+          "y2": {
+            "value": 818.465
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 878.047
+          },
+          "y": {
+            "signal": "663.762+428.571*splitY"
+          },
+          "x2": {
+            "value": 878.047
+          },
+          "y2": {
+            "value": 1054.702
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 878.047
+          },
+          "y": {
+            "value": 1054.702
+          },
+          "x2": {
+            "signal": "754.702+480.835*splitX"
+          },
+          "y2": {
+            "value": 1054.702
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1091.287
+          },
+          "y": {
+            "signal": "663.762+428.571*splitY"
+          },
+          "x2": {
+            "value": 1091.287
+          },
+          "y2": {
+            "value": 1002.437
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1091.287
+          },
+          "y": {
+            "value": 1002.437
+          },
+          "x2": {
+            "value": 1168.639
+          },
+          "y2": {
+            "value": 1002.437
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1168.639
+          },
+          "y": {
+            "value": 1002.437
+          },
+          "x2": {
+            "value": 1168.639
+          },
+          "y2": {
+            "signal": "663.762+428.571*splitY"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "754.702+datum.east*2.090588235294118"
+          },
+          "y": {
+            "signal": "663.762+datum.south*2.090588235294118"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "size": {
+            "signal": "pow(2*radius*2.090588235294118,2)"
+          }
+        }
+      },
+      "from": {
+        "data": "locations"
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1282.576
+          },
+          "y": {
+            "value": 663.762
+          },
+          "x2": {
+            "value": 1763.411
+          },
+          "y2": {
+            "value": 1092.332
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1282.576+480.835*splitX"
+          },
+          "y": {
+            "value": 663.762
+          },
+          "x2": {
+            "signal": "1282.576+480.835*splitX"
+          },
+          "y2": {
+            "value": 1092.332
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1282.576
+          },
+          "y": {
+            "signal": "663.762+428.571*splitY"
+          },
+          "x2": {
+            "value": 1763.411
+          },
+          "y2": {
+            "signal": "663.762+428.571*splitY"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1382.924
+          },
+          "y": {
+            "signal": "663.762+428.571*splitY"
+          },
+          "x2": {
+            "value": 1382.924
+          },
+          "y2": {
+            "value": 753.657
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1382.924
+          },
+          "y": {
+            "value": 753.657
+          },
+          "x2": {
+            "signal": "1282.576+480.835*splitX"
+          },
+          "y2": {
+            "value": 753.657
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1282.576+480.835*splitX"
+          },
+          "y": {
+            "value": 736.932
+          },
+          "x2": {
+            "value": 1631.704
+          },
+          "y2": {
+            "value": 736.932
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1631.704
+          },
+          "y": {
+            "value": 736.932
+          },
+          "x2": {
+            "value": 1631.704
+          },
+          "y2": {
+            "value": 833.099
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1631.704
+          },
+          "y": {
+            "value": 833.099
+          },
+          "x2": {
+            "signal": "1282.576+480.835*splitX"
+          },
+          "y2": {
+            "value": 833.099
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1282.576
+          },
+          "y": {
+            "value": 916.723
+          },
+          "x2": {
+            "value": 1399.649
+          },
+          "y2": {
+            "value": 916.723
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1399.649
+          },
+          "y": {
+            "value": 916.723
+          },
+          "x2": {
+            "value": 1399.649
+          },
+          "y2": {
+            "value": 1092.332
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1282.576+480.835*splitX"
+          },
+          "y": {
+            "value": 1002.437
+          },
+          "x2": {
+            "value": 1600.345
+          },
+          "y2": {
+            "value": 1002.437
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1600.345
+          },
+          "y": {
+            "value": 1002.437
+          },
+          "x2": {
+            "value": 1600.345
+          },
+          "y2": {
+            "signal": "663.762+428.571*splitY"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1282.576+datum.east*2.090588235294118"
+          },
+          "y": {
+            "signal": "663.762+datum.south*2.090588235294118"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "size": {
+            "signal": "pow(2*radius*2.090588235294118,2)"
+          }
+        }
+      },
+      "from": {
+        "data": "locations"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 252.961
+          },
+          "y": {
+            "value": 336.585
+          },
+          "x2": {
+            "value": 252.961
+          },
+          "y2": {
+            "value": 227.874
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 250.871
+          },
+          "y": {
+            "value": 227.874
+          },
+          "x2": {
+            "value": 696.166
+          },
+          "y2": {
+            "value": 227.874
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.927
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 696.166
+          },
+          "y": {
+            "value": 227.874
+          },
+          "shape": {
+            "value": "triangle-right"
+          },
+          "angle": {
+            "value": 0.0
+          },
+          "size": {
+            "value": 856.6158240000001
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 252.961
+          },
+          "y": {
+            "value": 769.336
+          },
+          "x2": {
+            "value": 252.961
+          },
+          "y2": {
+            "value": 877.002
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.136
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 250.871
+          },
+          "y": {
+            "value": 877.002
+          },
+          "x2": {
+            "value": 696.166
+          },
+          "y2": {
+            "value": 877.002
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.927
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 696.166
+          },
+          "y": {
+            "value": 877.002
+          },
+          "shape": {
+            "value": "triangle-right"
+          },
+          "angle": {
+            "value": 0.0
+          },
+          "size": {
+            "value": 856.6158240000001
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 478.745
+          },
+          "y": {
+            "value": 137.979
+          },
+          "text": {
+            "value": "(  ㉡  ) 효과"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.808
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 472.473
+          },
+          "y": {
+            "value": 934.493
+          },
+          "text": {
+            "value": "경계 설정 효과"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 62.718
+          }
+        }
+      }
+    }
+  ],
+  "signals": [
+    {
+      "name": "splitX",
+      "bind": {"input": "range", "min": 0.15, "max": 0.85, "step": 0.01},
+      "value": 0.5,
+      "description": "세로 경계 위치 비율"
+    },
+    {
+      "name": "splitY",
+      "bind": {"input": "range", "min": 0.15, "max": 0.85, "step": 0.01},
+      "value": 0.5,
+      "description": "가로 경계 위치 비율"
+    },
+    {
+      "name": "radius",
+      "bind": {"input": "range", "min": 2, "max": 10, "step": 0.1},
+      "value": 5.8,
+      "description": "점 반지름 (도판 좌표)"
+    }
+  ],
+  "data": [
+    {
+      "name": "locations",
+      "values": [
+        {
+          "east": 16,
+          "south": 13
+        },
+        {
+          "east": 47,
+          "south": 37
+        },
+        {
+          "east": 98,
+          "south": 20
+        },
+        {
+          "east": 171,
+          "south": 12
+        },
+        {
+          "east": 159,
+          "south": 46
+        },
+        {
+          "east": 198,
+          "south": 39
+        },
+        {
+          "east": 220,
+          "south": 39
+        },
+        {
+          "east": 211,
+          "south": 54
+        },
+        {
+          "east": 106,
+          "south": 59
+        },
+        {
+          "east": 55,
+          "south": 67
+        },
+        {
+          "east": 28,
+          "south": 78
+        },
+        {
+          "east": 12,
+          "south": 89
+        },
+        {
+          "east": 127,
+          "south": 85
+        },
+        {
+          "east": 152,
+          "south": 75
+        },
+        {
+          "east": 49,
+          "south": 108
+        },
+        {
+          "east": 78,
+          "south": 116
+        },
+        {
+          "east": 99,
+          "south": 116
+        },
+        {
+          "east": 90,
+          "south": 135
+        },
+        {
+          "east": 73,
+          "south": 148
+        },
+        {
+          "east": 178,
+          "south": 120
+        },
+        {
+          "east": 178,
+          "south": 141
+        },
+        {
+          "east": 207,
+          "south": 135
+        },
+        {
+          "east": 178,
+          "south": 175
+        },
+        {
+          "east": 28,
+          "south": 174
+        },
+        {
+          "east": 78,
+          "south": 193
+        }
+      ]
+    }
+  ]
+}

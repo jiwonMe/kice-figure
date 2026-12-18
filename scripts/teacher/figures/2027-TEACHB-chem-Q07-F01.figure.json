@@ -1,0 +1,819 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1508,
+    "height": 1177
+  },
+  "background": "white",
+  "description": "오겔 도표. 선의 상대 분리와 휨은 원도에서 읽은 도판상의 거리이며 실제 에너지 측정값이 아니다. 네 항의 분기는 Δ=0의 두 모항을 기준으로 연결된다.",
+  "signals": [
+    {
+      "name": "parentP",
+      "value": 313,
+      "description": "⁴P 기준 위치"
+    },
+    {
+      "name": "parentF",
+      "value": 544,
+      "description": "⁴F 기준 위치"
+    },
+    {
+      "name": "splitA",
+      "value": 407,
+      "description": "A₂g 분리 폭"
+    },
+    {
+      "name": "splitT2",
+      "value": 84,
+      "description": "T₂g 분리 폭"
+    },
+    {
+      "name": "splitT1",
+      "value": 205,
+      "description": "T₁g(F) 오른쪽 분리 폭"
+    },
+    {
+      "name": "bending",
+      "value": 110,
+      "description": "T₁g(P) 왼쪽 휨"
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 113},
+          "y": {"value": 93},
+          "x2": {"value": 113},
+          "y2": {"value": 1037},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": 113,
+      "y": 65,
+      "direction": "up",
+      "shape": "curved",
+      "length": 40,
+      "width": 24
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 163},
+          "y": {"value": 1068.5},
+          "x2": {"value": 1445},
+          "y2": {"value": 1068.5},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": 137,
+      "y": 1068.5,
+      "direction": "left",
+      "shape": "curved",
+      "length": 40,
+      "width": 24
+    },
+    {
+      "type": "arrowhead",
+      "x": 1473,
+      "y": 1068.5,
+      "direction": "right",
+      "shape": "curved",
+      "length": 40,
+      "width": 24
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 775.5},
+          "y": {"value": 65},
+          "x2": {"value": 775.5},
+          "y2": {"value": 1068.5},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "strokeDash": {
+            "value": [
+              13,
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 46},
+          "y": {"value": 99},
+          "text": {"value": "에"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 71},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 46},
+          "y": {"value": 173},
+          "text": {"value": "너"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 71},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 46},
+          "y": {"value": 247},
+          "text": {"value": "지"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 71},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 256},
+          "y": {"value": 1119},
+          "text": {"value": "Δ"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 80},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 775},
+          "y": {"value": 1119},
+          "text": {"value": "0"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 80},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1371},
+          "y": {"value": 1119},
+          "text": {"value": "Δ"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 80},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 185},
+          "y": {"signal": "parentF+splitA"},
+          "x2": {"value": 1365},
+          "y2": {"signal": "parentF-splitA"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 6.7}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 185},
+          "y": {"signal": "parentF+splitT2"},
+          "x2": {"value": 1365},
+          "y2": {"signal": "parentF-splitT2"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 6.7}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"signal": "'M185 '+(parentP-bending)+'Q480 '+(parentP)+' 775 '+(parentP)+'Q1030 '+(parentP)+' 1362 '+(parentP-bending*0.8)+''"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 6.7}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"signal": "'M185 '+(parentF-splitT1*0.6)+'Q382 '+(parentF-splitT1*0.62)+' 541 '+(parentF-splitT1*0.4)+'L775 '+(parentF)+'L1362 '+(parentF+splitT1)+''"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 6.7}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 805},
+          "y": {"signal": "parentP-51-28"},
+          "text": {"value": "4"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 55},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 840},
+          "y": {"signal": "parentP-51"},
+          "text": {"value": "P"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 85},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 805},
+          "y": {"signal": "parentF+84-28"},
+          "text": {"value": "4"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 55},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 840},
+          "y": {"signal": "parentF+84"},
+          "text": {"value": "F"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 85},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 208},
+          "y": {"signal": "parentP-bending-51-28"},
+          "text": {"value": "4"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 55},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 243},
+          "y": {"signal": "parentP-bending-51"},
+          "text": {"value": "T"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 85},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 295},
+          "y": {"signal": "parentP-bending-51+24"},
+          "text": {"value": "1g"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 56},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 346},
+          "y": {"signal": "parentP-bending-51"},
+          "text": {"value": "("},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 82},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 382},
+          "y": {"signal": "parentP-bending-51"},
+          "text": {"value": "P"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 84},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 433},
+          "y": {"signal": "parentP-bending-51"},
+          "text": {"value": ")"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 82},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 208},
+          "y": {"signal": "parentF-splitT1*0.6-76-28"},
+          "text": {"value": "4"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 55},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 243},
+          "y": {"signal": "parentF-splitT1*0.6-76"},
+          "text": {"value": "T"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 85},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 295},
+          "y": {"signal": "parentF-splitT1*0.6-76+24"},
+          "text": {"value": "1g"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 56},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 346},
+          "y": {"signal": "parentF-splitT1*0.6-76"},
+          "text": {"value": "("},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 82},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 382},
+          "y": {"signal": "parentF-splitT1*0.6-76"},
+          "text": {"value": "F"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 84},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 433},
+          "y": {"signal": "parentF-splitT1*0.6-76"},
+          "text": {"value": ")"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 82},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 208},
+          "y": {"signal": "parentF+splitT2+71-28"},
+          "text": {"value": "4"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 55},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 243},
+          "y": {"signal": "parentF+splitT2+71"},
+          "text": {"value": "T"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 85},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 295},
+          "y": {"signal": "parentF+splitT2+71+24"},
+          "text": {"value": "2g"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 56},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 231},
+          "y": {"signal": "parentF+splitA+25-28"},
+          "text": {"value": "4"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 55},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 266},
+          "y": {"signal": "parentF+splitA+25"},
+          "text": {"value": "A"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 85},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 318},
+          "y": {"signal": "parentF+splitA+25+24"},
+          "text": {"value": "2g"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 56},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1382},
+          "y": {"signal": "parentF-splitA-25-28"},
+          "text": {"value": "4"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 55},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1417},
+          "y": {"signal": "parentF-splitA-25"},
+          "text": {"value": "A"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 85},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1469},
+          "y": {"signal": "parentF-splitA-25+24"},
+          "text": {"value": "2g"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 56},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1250},
+          "y": {"signal": "parentP-bending*0.8+86-28"},
+          "text": {"value": "4"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 55},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1285},
+          "y": {"signal": "parentP-bending*0.8+86"},
+          "text": {"value": "T"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 85},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1337},
+          "y": {"signal": "parentP-bending*0.8+86+24"},
+          "text": {"value": "1g"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 56},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1388},
+          "y": {"signal": "parentP-bending*0.8+86"},
+          "text": {"value": "("},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 82},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1424},
+          "y": {"signal": "parentP-bending*0.8+86"},
+          "text": {"value": "P"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 84},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1475},
+          "y": {"signal": "parentP-bending*0.8+86"},
+          "text": {"value": ")"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 82},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1382},
+          "y": {"signal": "parentF-splitT2-14-28"},
+          "text": {"value": "4"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 55},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1417},
+          "y": {"signal": "parentF-splitT2-14"},
+          "text": {"value": "T"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 85},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1469},
+          "y": {"signal": "parentF-splitT2-14+24"},
+          "text": {"value": "2g"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 56},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1245},
+          "y": {"signal": "parentF+splitT1+54-28"},
+          "text": {"value": "4"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 55},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1280},
+          "y": {"signal": "parentF+splitT1+54"},
+          "text": {"value": "T"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 85},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1332},
+          "y": {"signal": "parentF+splitT1+54+24"},
+          "text": {"value": "1g"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 56},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1383},
+          "y": {"signal": "parentF+splitT1+54"},
+          "text": {"value": "("},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 82},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1419},
+          "y": {"signal": "parentF+splitT1+54"},
+          "text": {"value": "F"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 84},
+          "fill": {"value": "black"},
+          "fontStyle": {"value": "italic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1470},
+          "y": {"signal": "parentF+splitT1+54"},
+          "text": {"value": ")"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 82},
+          "fill": {"value": "black"}
+        }
+      }
+    }
+  ]
+}

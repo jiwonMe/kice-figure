@@ -127,16 +127,16 @@ export function elementType(value: unknown): ElementType {
   return (tool as readonly string[]).includes(value) ? (value as ElementType) : "other";
 }
 export function subjectArea(subject: string): Dimensions<"Library Pick">["subject"] {
-  if (["수학 예시문항", "수학 공통", "확률과 통계", "미적분", "기하"].includes(subject)) return "math";
+  if (["수학", "수학 예시문항", "수학 공통", "확률과 통계", "미적분", "기하"].includes(subject)) return "math";
   return /한국지리/.test(subject)
     ? "korean-geo"
     : /세계지리/.test(subject)
       ? "world-geo"
       : /한국사|동아시아사|세계사/.test(subject)
         ? "history"
-        : /윤리|정치|사회|경제/.test(subject)
+        : /윤리|정치|사회|경제|지리/.test(subject)
           ? "society"
-          : /지구과학|물리|화학|생명과학/.test(subject)
+          : /지구과학|물리|화학|생명과학|생물/.test(subject)
             ? "science"
             : "other";
 }

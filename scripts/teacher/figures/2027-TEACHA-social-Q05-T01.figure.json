@@ -1,0 +1,147 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1301,
+    "height": 1588
+  },
+  "background": "white",
+  "description": "지방 자치 수업 계획 · 성취기준, 목표, 교수 학습 및 평가 내용 요약. 표의 병합 셀과 단계별 문구 편집 가능.",
+  "marks": [
+    {
+      "name": "교수 학습 및 평가 계획",
+      "type": "table",
+      "x": 6,
+      "y": 6,
+      "columns": [
+        {
+          "width": 130
+        },
+        {
+          "width": 130
+        },
+        {
+          "width": 1029
+        }
+      ],
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "성취\n기준",
+              "rowSpan": 1,
+              "fill": "#e5e5e5",
+              "font": "AppleGothic",
+              "padding": 4
+            },
+            {
+              "text": "[9사(일사)04-03] 지방 자치가 민주주의에 미치는\n영향을 설명하고, 지역 문제 해결을 위한 시민 참여\n활동을 계획한다.",
+              "colSpan": 2,
+              "align": "left",
+              "padding": 14
+            }
+          ],
+          "height": 260
+        },
+        {
+          "cells": [
+            {
+              "text": "학습\n목표",
+              "rowSpan": 1,
+              "fill": "#e5e5e5",
+              "font": "AppleGothic",
+              "padding": 4
+            },
+            {
+              "text": "○ 지방자치제도의 의미와 특징을 설명한다.\n○ 지역 문제 해결에 필요한 참여 활동을\n   계획한다.\n○ 지역사회 문제에 관심을 갖고 해결에\n   적극적으로 참여한다.",
+              "colSpan": 2,
+              "align": "left",
+              "padding": 14
+            }
+          ],
+          "height": 416
+        },
+        {
+          "cells": [
+            {
+              "text": "교수\n학습\n계획",
+              "rowSpan": 4,
+              "fill": "#e5e5e5",
+              "font": "AppleGothic",
+              "padding": 4
+            },
+            "도입",
+            {
+              "text": "학습 주제에 대한 관심을 이끌고\n목표를 안내한다.",
+              "colSpan": 1,
+              "align": "left",
+              "padding": 14
+            }
+          ],
+          "height": 180
+        },
+        {
+          "cells": [
+            {
+              "text": "전개",
+              "rowSpan": 2
+            },
+            {
+              "text": "지방자치제도의 의미와 특징을 설명한다.",
+              "colSpan": 1,
+              "align": "left",
+              "padding": 14
+            }
+          ],
+          "height": 101
+        },
+        {
+          "cells": [
+            {
+              "text": "문제해결학습 모형에 따라 모둠별로\n지역 문제의 해결책과 참여 계획을 짠다.",
+              "colSpan": 1,
+              "align": "left",
+              "padding": 14
+            }
+          ],
+          "height": 180
+        },
+        {
+          "cells": [
+            "정리",
+            {
+              "text": "학습 결과를 평가한다.",
+              "colSpan": 1,
+              "align": "left",
+              "padding": 14
+            }
+          ],
+          "height": 102
+        },
+        {
+          "cells": [
+            {
+              "text": "평가\n계획",
+              "rowSpan": 1,
+              "fill": "#e5e5e5",
+              "font": "AppleGothic",
+              "padding": 4
+            },
+            {
+              "text": "○ 내용 : 지방자치제도의 의미와 특징\n○ 방법 : 지필 평가\n○ 결과 해석 : ㉠ 학급 내 점수를 서열화해\n   학생별 등수를 확인한다.",
+              "colSpan": 2,
+              "align": "left",
+              "padding": 14
+            }
+          ],
+          "height": 337
+        }
+      ],
+      "fit": true,
+      "strokeWidth": 2,
+      "fontSize": 50,
+      "lineHeight": 76,
+      "padding": 4
+    }
+  ],
+  "typography": "kice-print"
+}

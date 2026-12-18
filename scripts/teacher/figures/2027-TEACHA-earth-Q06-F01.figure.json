@@ -1,0 +1,526 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 2271,
+    "height": 946
+  },
+  "description": "별의 분광형과 절대 등급. 변환 열과 중간 생략 행은 원문대로 비워 두었다.",
+  "background": "white",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 13.558
+          },
+          "y": {
+            "value": 13.558
+          },
+          "x2": {
+            "value": 2257.442
+          },
+          "y2": {
+            "value": 932.127
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.39
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 64.401
+          },
+          "y": {
+            "value": 57.622
+          },
+          "x2": {
+            "value": 650.794
+          },
+          "y2": {
+            "value": 172.867
+          },
+          "fill": {
+            "value": "#b2b2b2"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.0
+          },
+          "cornerRadiusTopLeft": {
+            "value": 23.727
+          },
+          "cornerRadiusTopRight": {
+            "value": 23.727
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 660.963
+          },
+          "y": {
+            "value": 57.622
+          },
+          "x2": {
+            "value": 1247.355
+          },
+          "y2": {
+            "value": 172.867
+          },
+          "fill": {
+            "value": "#b2b2b2"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.0
+          },
+          "cornerRadiusTopLeft": {
+            "value": 23.727
+          },
+          "cornerRadiusTopRight": {
+            "value": 23.727
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1257.524
+          },
+          "y": {
+            "value": 57.622
+          },
+          "x2": {
+            "value": 1610.037
+          },
+          "y2": {
+            "value": 172.867
+          },
+          "fill": {
+            "value": "#b2b2b2"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.0
+          },
+          "cornerRadiusTopLeft": {
+            "value": 23.727
+          },
+          "cornerRadiusTopRight": {
+            "value": 23.727
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1616.816
+          },
+          "y": {
+            "value": 57.622
+          },
+          "x2": {
+            "value": 2206.599
+          },
+          "y2": {
+            "value": 172.867
+          },
+          "fill": {
+            "value": "#b2b2b2"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.0
+          },
+          "cornerRadiusTopLeft": {
+            "value": 23.727
+          },
+          "cornerRadiusTopRight": {
+            "value": 23.727
+          }
+        }
+      }
+    },
+    {
+      "type": "table",
+      "x": 64.401,
+      "y": 57.622,
+      "columns": [
+        {
+          "width": 589.782
+        },
+        {
+          "width": 599.951
+        },
+        {
+          "width": 362.682
+        },
+        {
+          "width": 589.782
+        }
+      ],
+      "rows": [
+        {
+          "height": 115.245,
+          "cells": [
+            {
+              "text": "별 이름",
+              "borders": {
+                "left": {
+                  "style": "none"
+                },
+                "right": {
+                  "style": "none"
+                },
+                "top": {
+                  "style": "none"
+                },
+                "bottom": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 74.57
+            },
+            {
+              "text": "분광형",
+              "borders": {
+                "left": {
+                  "style": "none"
+                },
+                "right": {
+                  "style": "none"
+                },
+                "top": {
+                  "style": "none"
+                },
+                "bottom": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 74.57
+            },
+            {
+              "text": "변환",
+              "borders": {
+                "left": {
+                  "style": "none"
+                },
+                "right": {
+                  "style": "none"
+                },
+                "top": {
+                  "style": "none"
+                },
+                "bottom": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 74.57
+            },
+            {
+              "text": "절대 등급",
+              "borders": {
+                "left": {
+                  "style": "none"
+                },
+                "right": {
+                  "style": "none"
+                },
+                "top": {
+                  "style": "none"
+                },
+                "bottom": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 74.57
+            }
+          ]
+        },
+        {
+          "height": 142.361,
+          "cells": [
+            {
+              "text": "① 데네브",
+              "borders": {
+                "left": {
+                  "style": "none"
+                },
+                "top": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "left",
+              "padding": 30.506,
+              "fontSize": 74.57
+            },
+            {
+              "text": "A2",
+              "borders": {
+                "top": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            },
+            {
+              "text": "",
+              "borders": {
+                "top": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            },
+            {
+              "text": -8.7,
+              "borders": {
+                "right": {
+                  "style": "none"
+                },
+                "top": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            }
+          ]
+        },
+        {
+          "height": 142.361,
+          "cells": [
+            {
+              "text": "② 리겔",
+              "borders": {
+                "left": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "left",
+              "padding": 30.506,
+              "fontSize": 74.57
+            },
+            {
+              "text": "B8",
+              "borders": {},
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            },
+            {
+              "text": "",
+              "borders": {},
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            },
+            {
+              "text": -6.7,
+              "borders": {
+                "right": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            }
+          ]
+        },
+        {
+          "height": 142.361,
+          "cells": [
+            {
+              "text": "③ 안타레스",
+              "borders": {
+                "left": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "left",
+              "padding": 30.506,
+              "fontSize": 74.57
+            },
+            {
+              "text": "M1",
+              "borders": {},
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            },
+            {
+              "text": "",
+              "borders": {},
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            },
+            {
+              "text": -5.8,
+              "borders": {
+                "right": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            }
+          ]
+        },
+        {
+          "height": 142.361,
+          "cells": [
+            {
+              "text": "⋮",
+              "borders": {
+                "left": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 74.57
+            },
+            {
+              "text": "⋮",
+              "borders": {},
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            },
+            {
+              "text": "⋮",
+              "borders": {},
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            },
+            {
+              "text": "⋮",
+              "borders": {
+                "right": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            }
+          ]
+        },
+        {
+          "height": 142.361,
+          "cells": [
+            {
+              "text": "㉚ 알데바란",
+              "borders": {
+                "left": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "left",
+              "padding": 30.506,
+              "fontSize": 74.57
+            },
+            {
+              "text": "K5",
+              "borders": {},
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            },
+            {
+              "text": "",
+              "borders": {},
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            },
+            {
+              "text": -0.6,
+              "borders": {
+                "right": {
+                  "style": "none"
+                }
+              },
+              "fill": "transparent",
+              "align": "center",
+              "padding": 30.506,
+              "fontSize": 81.349
+            }
+          ]
+        }
+      ],
+      "strokeWidth": 3.39
+    }
+  ]
+}

@@ -1,0 +1,1036 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 2146,
+    "height": 1793
+  },
+  "background": "white",
+  "description": "인구 변화 모형. time은 연도, level은 눈금 없는 세로축에서의 상대 위치(0~100)로서 관측량 또는 예측치가 아님.",
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 86.85
+          },
+          "y": {
+            "value": 13.381
+          },
+          "x2": {
+            "value": 1936.954
+          },
+          "y2": {
+            "value": 1687.513
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.156
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "timeAxis",
+            "field": "time"
+          },
+          "y": {
+            "scale": "levelAxis",
+            "field": "level"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.817
+          },
+          "interpolate": {
+            "value": "monotone"
+          }
+        }
+      },
+      "from": {
+        "data": "population"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "timeAxis",
+            "field": "time"
+          },
+          "y": {
+            "scale": "levelAxis",
+            "field": "level"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.69
+          },
+          "strokeDash": {
+            "value": [
+              25.247,
+              12.624
+            ]
+          },
+          "interpolate": {
+            "value": "monotone"
+          }
+        }
+      },
+      "from": {
+        "data": "foodPerPerson"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "timeAxis",
+            "field": "time"
+          },
+          "y": {
+            "scale": "levelAxis",
+            "field": "level"
+          },
+          "stroke": {
+            "value": "#333"
+          },
+          "strokeWidth": {
+            "value": 10.099
+          },
+          "interpolate": {
+            "value": "monotone"
+          }
+        }
+      },
+      "from": {
+        "data": "industryPerPerson"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "timeAxis",
+            "field": "time"
+          },
+          "y": {
+            "scale": "levelAxis",
+            "field": "level"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.817
+          },
+          "strokeDash": {
+            "value": [
+              37.871,
+              10.099,
+              5.049,
+              10.099
+            ]
+          },
+          "interpolate": {
+            "value": "monotone"
+          }
+        }
+      },
+      "from": {
+        "data": "pollution"
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "timeAxis",
+            "field": "time"
+          },
+          "y": {
+            "scale": "levelAxis",
+            "field": "level"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.564
+          },
+          "interpolate": {
+            "value": "monotone"
+          }
+        }
+      },
+      "from": {
+        "data": "resources"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "timeAxis",
+            "field": "time"
+          },
+          "y": {
+            "scale": "levelAxis",
+            "field": "level"
+          },
+          "size": {
+            "value": 349.05
+          },
+          "fill": {
+            "value": "white"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.525
+          }
+        }
+      },
+      "from": {
+        "data": "resources"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1011.902
+          },
+          "y": {
+            "value": 1663.781
+          },
+          "x2": {
+            "value": 1011.902
+          },
+          "y2": {
+            "value": 1686.504
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.525
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 489.793
+          },
+          "y": {
+            "value": 1466.854
+          },
+          "x2": {
+            "value": 525.139
+          },
+          "y2": {
+            "value": 1522.398
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.525
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 944.24
+          },
+          "y": {
+            "value": 224.699
+          },
+          "text": {
+            "value": "자원"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 61.855
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1653.682
+          },
+          "y": {
+            "value": 626.127
+          },
+          "text": {
+            "value": "인구"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 61.855
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 366.082
+          },
+          "y": {
+            "value": 1194.186
+          },
+          "text": {
+            "value": "1인당 식량 생산량"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 61.855
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 643.8
+          },
+          "y": {
+            "value": 1567.842
+          },
+          "text": {
+            "value": "1인당 공업 생산량"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 61.855
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1603.188
+          },
+          "y": {
+            "value": 1158.84
+          },
+          "text": {
+            "value": "공해(환경 오염)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 61.855
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 86.85
+          },
+          "y": {
+            "value": 1736.998
+          },
+          "text": {
+            "value": "1900"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 75.741
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1011.902
+          },
+          "y": {
+            "value": 1736.998
+          },
+          "text": {
+            "value": "2000"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 75.741
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1936.449
+          },
+          "y": {
+            "value": 1736.998
+          },
+          "text": {
+            "value": "2100"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 75.741
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2070.259
+          },
+          "y": {
+            "value": 1736.998
+          },
+          "text": {
+            "value": "(년)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.167
+          }
+        }
+      }
+    }
+  ],
+  "scales": [
+    {
+      "name": "timeAxis",
+      "type": "linear",
+      "domain": [
+        1900,
+        2100
+      ],
+      "range": [
+        86.85,
+        1936.954
+      ],
+      "zero": false
+    },
+    {
+      "name": "levelAxis",
+      "type": "linear",
+      "domain": [
+        0,
+        100
+      ],
+      "range": [
+        1687.513,
+        13.381
+      ],
+      "zero": false
+    }
+  ],
+  "data": [
+    {
+      "name": "population",
+      "values": [
+        {
+          "time": 1899.891,
+          "level": 10.164
+        },
+        {
+          "time": 1917.904,
+          "level": 11.522
+        },
+        {
+          "time": 1937.555,
+          "level": 14.538
+        },
+        {
+          "time": 1958.024,
+          "level": 19.062
+        },
+        {
+          "time": 1976.037,
+          "level": 25.094
+        },
+        {
+          "time": 1992.959,
+          "level": 32.484
+        },
+        {
+          "time": 2007.969,
+          "level": 41.231
+        },
+        {
+          "time": 2019.705,
+          "level": 49.676
+        },
+        {
+          "time": 2032.806,
+          "level": 60.383
+        },
+        {
+          "time": 2041.812,
+          "level": 66.415
+        },
+        {
+          "time": 2049.181,
+          "level": 68.376
+        },
+        {
+          "time": 2055.731,
+          "level": 66.265
+        },
+        {
+          "time": 2064.192,
+          "level": 58.423
+        },
+        {
+          "time": 2074.563,
+          "level": 49.374
+        },
+        {
+          "time": 2085.207,
+          "level": 42.588
+        },
+        {
+          "time": 2099.945,
+          "level": 36.103
+        }
+      ]
+    },
+    {
+      "name": "foodPerPerson",
+      "values": [
+        {
+          "time": 1899.891,
+          "level": 20.118
+        },
+        {
+          "time": 1913.81,
+          "level": 21.626
+        },
+        {
+          "time": 1940.557,
+          "level": 23.285
+        },
+        {
+          "time": 1949.29,
+          "level": 24.642
+        },
+        {
+          "time": 1962.118,
+          "level": 28.11
+        },
+        {
+          "time": 1976.583,
+          "level": 33.69
+        },
+        {
+          "time": 1992.959,
+          "level": 41.381
+        },
+        {
+          "time": 2002.511,
+          "level": 45.453
+        },
+        {
+          "time": 2010.153,
+          "level": 46.81
+        },
+        {
+          "time": 2013.974,
+          "level": 46.207
+        },
+        {
+          "time": 2017.522,
+          "level": 43.04
+        },
+        {
+          "time": 2023.253,
+          "level": 32.333
+        },
+        {
+          "time": 2030.895,
+          "level": 21.927
+        },
+        {
+          "time": 2038.264,
+          "level": 15.443
+        },
+        {
+          "time": 2048.362,
+          "level": 10.466
+        },
+        {
+          "time": 2057.369,
+          "level": 8.053
+        },
+        {
+          "time": 2066.648,
+          "level": 7.299
+        },
+        {
+          "time": 2075.382,
+          "level": 7.902
+        },
+        {
+          "time": 2091.485,
+          "level": 10.315
+        },
+        {
+          "time": 2099.945,
+          "level": 10.466
+        }
+      ]
+    },
+    {
+      "name": "industryPerPerson",
+      "values": [
+        {
+          "time": 1899.891,
+          "level": 3.68
+        },
+        {
+          "time": 1914.629,
+          "level": 5.339
+        },
+        {
+          "time": 1927.729,
+          "level": 8.204
+        },
+        {
+          "time": 1943.832,
+          "level": 13.181
+        },
+        {
+          "time": 1958.57,
+          "level": 19.364
+        },
+        {
+          "time": 1973.854,
+          "level": 26.753
+        },
+        {
+          "time": 1986.954,
+          "level": 33.69
+        },
+        {
+          "time": 1999.782,
+          "level": 40.477
+        },
+        {
+          "time": 2007.697,
+          "level": 43.643
+        },
+        {
+          "time": 2011.517,
+          "level": 44.096
+        },
+        {
+          "time": 2016.157,
+          "level": 42.889
+        },
+        {
+          "time": 2020.251,
+          "level": 38.818
+        },
+        {
+          "time": 2025.71,
+          "level": 31.881
+        },
+        {
+          "time": 2031.714,
+          "level": 25.999
+        },
+        {
+          "time": 2040.175,
+          "level": 20.872
+        },
+        {
+          "time": 2048.635,
+          "level": 17.705
+        },
+        {
+          "time": 2060.644,
+          "level": 15.443
+        },
+        {
+          "time": 2071.561,
+          "level": 14.689
+        },
+        {
+          "time": 2099.945,
+          "level": 14.387
+        }
+      ]
+    },
+    {
+      "name": "pollution",
+      "values": [
+        {
+          "time": 1899.891,
+          "level": 0.362
+        },
+        {
+          "time": 1944.105,
+          "level": 0.965
+        },
+        {
+          "time": 1964.301,
+          "level": 1.418
+        },
+        {
+          "time": 1980.404,
+          "level": 2.926
+        },
+        {
+          "time": 1995.142,
+          "level": 5.791
+        },
+        {
+          "time": 2006.332,
+          "level": 9.561
+        },
+        {
+          "time": 2014.52,
+          "level": 14.236
+        },
+        {
+          "time": 2021.07,
+          "level": 20.118
+        },
+        {
+          "time": 2027.074,
+          "level": 28.864
+        },
+        {
+          "time": 2030.349,
+          "level": 32.182
+        },
+        {
+          "time": 2033.624,
+          "level": 32.635
+        },
+        {
+          "time": 2036.627,
+          "level": 31.579
+        },
+        {
+          "time": 2040.448,
+          "level": 27.206
+        },
+        {
+          "time": 2047.271,
+          "level": 17.403
+        },
+        {
+          "time": 2053.548,
+          "level": 9.712
+        },
+        {
+          "time": 2061.736,
+          "level": 4.132
+        },
+        {
+          "time": 2071.561,
+          "level": 1.568
+        },
+        {
+          "time": 2086.572,
+          "level": 0.211
+        },
+        {
+          "time": 2099.945,
+          "level": 0.06
+        }
+      ]
+    },
+    {
+      "name": "resources",
+      "values": [
+        {
+          "time": 1899.891,
+          "level": 100.0
+        },
+        {
+          "time": 1903.712,
+          "level": 99.985
+        },
+        {
+          "time": 1911.354,
+          "level": 99.955
+        },
+        {
+          "time": 1918.996,
+          "level": 99.744
+        },
+        {
+          "time": 1926.638,
+          "level": 99.291
+        },
+        {
+          "time": 1934.279,
+          "level": 98.537
+        },
+        {
+          "time": 1941.648,
+          "level": 97.632
+        },
+        {
+          "time": 1949.017,
+          "level": 96.426
+        },
+        {
+          "time": 1956.386,
+          "level": 95.069
+        },
+        {
+          "time": 1963.483,
+          "level": 93.41
+        },
+        {
+          "time": 1970.033,
+          "level": 91.449
+        },
+        {
+          "time": 1976.583,
+          "level": 89.036
+        },
+        {
+          "time": 1982.314,
+          "level": 86.473
+        },
+        {
+          "time": 1987.773,
+          "level": 83.456
+        },
+        {
+          "time": 1992.686,
+          "level": 80.139
+        },
+        {
+          "time": 1996.779,
+          "level": 76.519
+        },
+        {
+          "time": 2000.055,
+          "level": 72.749
+        },
+        {
+          "time": 2003.33,
+          "level": 68.828
+        },
+        {
+          "time": 2006.059,
+          "level": 64.907
+        },
+        {
+          "time": 2008.515,
+          "level": 60.986
+        },
+        {
+          "time": 2010.699,
+          "level": 56.914
+        },
+        {
+          "time": 2012.336,
+          "level": 52.843
+        },
+        {
+          "time": 2013.974,
+          "level": 48.62
+        },
+        {
+          "time": 2015.611,
+          "level": 44.548
+        },
+        {
+          "time": 2016.976,
+          "level": 40.326
+        },
+        {
+          "time": 2018.614,
+          "level": 36.103
+        },
+        {
+          "time": 2019.978,
+          "level": 32.031
+        },
+        {
+          "time": 2021.616,
+          "level": 27.809
+        },
+        {
+          "time": 2023.526,
+          "level": 23.888
+        },
+        {
+          "time": 2026.255,
+          "level": 19.816
+        },
+        {
+          "time": 2029.531,
+          "level": 15.895
+        },
+        {
+          "time": 2033.624,
+          "level": 12.426
+        },
+        {
+          "time": 2038.537,
+          "level": 9.26
+        },
+        {
+          "time": 2044.541,
+          "level": 6.696
+        },
+        {
+          "time": 2051.365,
+          "level": 4.585
+        },
+        {
+          "time": 2058.188,
+          "level": 3.076
+        },
+        {
+          "time": 2065.83,
+          "level": 1.87
+        },
+        {
+          "time": 2073.199,
+          "level": 1.116
+        },
+        {
+          "time": 2080.841,
+          "level": 0.513
+        },
+        {
+          "time": 2088.483,
+          "level": 0.211
+        },
+        {
+          "time": 2096.124,
+          "level": 0.06
+        },
+        {
+          "time": 2099.945,
+          "level": 0.06
+        }
+      ]
+    }
+  ]
+}

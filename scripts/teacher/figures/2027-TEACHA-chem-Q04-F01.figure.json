@@ -1,0 +1,685 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 805,
+    "height": 1371
+  },
+  "background": "white",
+  "description": "Pt와 Cu 전극을 사용한 전기분해 장치 모식도. 액면 높이는 원도의 부피에 비례하게 근사하며 실제 용기 치수를 의미하지 않는다.",
+  "signals": [
+    {
+      "name": "molarity",
+      "bind": {"input": "range", "min": 0.001, "max": 1, "step": 0.001},
+      "value": 0.01,
+      "description": "금속 이온 몰 농도 (M)"
+    },
+    {
+      "name": "volumeML",
+      "bind": {"input": "range", "min": 70, "max": 220, "step": 1},
+      "value": 200,
+      "description": "용액 부피 (mL)"
+    },
+    {
+      "name": "metalX",
+      "value": 679,
+      "description": "금속 전극 중심"
+    },
+    {
+      "name": "depthY",
+      "value": 1162,
+      "description": "전극 하단 위치"
+    },
+    {
+      "name": "meterRadius",
+      "value": 71,
+      "description": "계기 반지름"
+    },
+    {
+      "name": "metal",
+      "value": "Cu",
+      "description": "전극 원소 기호"
+    },
+    {
+      "name": "charge",
+      "bind": {"input": "range", "min": 1, "max": 4, "step": 1},
+      "value": 2,
+      "description": "금속 이온 전하수"
+    }
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 472},
+          "y": {"value": 48},
+          "text": {"value": "전원 공급 장치"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 72},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 119},
+          "y": {"value": 205},
+          "text": {"value": "전류계"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 72},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 471},
+          "y": {"value": 564},
+          "text": {"value": "전압계"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 72},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"signal": "'M263 625V195Q263 154 302 154H436 M514 154H'+(metalX-40)+' Q'+(metalX)+' 154 '+(metalX)+' 195V600'"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 6.4}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 263},
+          "y": {"value": 447},
+          "x2": {"signal": "metalX"},
+          "y2": {"value": 447},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 6.4}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 436},
+          "y": {"value": 107},
+          "x2": {"value": 436},
+          "y2": {"value": 201},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 6}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 462},
+          "y": {"value": 130},
+          "x2": {"value": 462},
+          "y2": {"value": 178},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 10}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 488},
+          "y": {"value": 107},
+          "x2": {"value": 488},
+          "y2": {"value": 201},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 6}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 514},
+          "y": {"value": 130},
+          "x2": {"value": 514},
+          "y2": {"value": 178},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 10}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 552},
+          "y": {"value": 215},
+          "x2": {"value": 411},
+          "y2": {"value": 103},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M0 0 Q-17.6 -2.4 -32 -10.0 L-26.56 0 L-32 10.0 Q-17.6 2.4 0 0Z"},
+          "x": {"value": 397},
+          "y": {"value": 93},
+          "strokeWidth": {"value": 0},
+          "fill": {"value": "black"},
+          "angle": {"value": 218}
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {"value": 263},
+          "y": {"value": 315},
+          "shape": {"value": "circle"},
+          "size": {"signal": "4*pow(meterRadius,2)"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 4.4},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 263},
+          "y": {"value": 315},
+          "text": {"value": "A"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 83},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {"signal": "0.5*(metalX+263)"},
+          "y": {"value": 447},
+          "shape": {"value": "circle"},
+          "size": {"signal": "4*pow(meterRadius,2)"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 4.4},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "0.5*(metalX+263)"},
+          "y": {"value": 447},
+          "text": {"value": "V"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 83},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 232},
+          "y": {"value": 582},
+          "x2": {"value": 232},
+          "y2": {"value": 433},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.6}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": 232,
+      "y": 414,
+      "direction": "up",
+      "shape": "curved",
+      "length": 31,
+      "width": 20
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "metalX+31"},
+          "y": {"value": 416},
+          "x2": {"signal": "metalX+31"},
+          "y2": {"value": 567},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.6}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M0 0 Q-17.05 -2.4 -31 -10.0 L-25.73 0 L-31 10.0 Q-17.05 2.4 0 0Z"},
+          "x": {"signal": "metalX+31"},
+          "y": {"value": 585},
+          "strokeWidth": {"value": 0},
+          "fill": {"value": "black"},
+          "angle": {"value": 90}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 163},
+          "y": {"value": 499},
+          "text": {"value": "e"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 202},
+          "y": {"value": 464},
+          "text": {"value": "−"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 45},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "metalX+64"},
+          "y": {"value": 467},
+          "text": {"value": "e"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "metalX+64+39"},
+          "y": {"value": 432},
+          "text": {"value": "−"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 45},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 98},
+          "y": {"value": 622},
+          "text": {"value": "Pt"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 82},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 145},
+          "y": {"value": 629},
+          "x2": {"value": 235},
+          "y2": {"value": 694},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M0 0 Q-17.6 -2.4 -32 -10.0 L-26.56 0 L-32 10.0 Q-17.6 2.4 0 0Z"},
+          "x": {"value": 252},
+          "y": {"value": 705},
+          "strokeWidth": {"value": 0},
+          "fill": {"value": "black"},
+          "angle": {"value": 35}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M164 709V1288A307.5 69 0 0 0 779 1288V709"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.2}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"signal": "'M174 '+(1288-volumeML*2.2)+'V1288A297 61 0 0 0 768 1288V'+(1288-volumeML*2.2)+'Z'"},
+          "strokeWidth": {"value": 0},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1,
+              "y2": 0,
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "#e6e6e6"
+                },
+                {
+                  "offset": 0.25,
+                  "color": "#f9f9f9"
+                },
+                {
+                  "offset": 0.5,
+                  "color": "white"
+                },
+                {
+                  "offset": 0.75,
+                  "color": "#f9f9f9"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "#e6e6e6"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M164 1288A307.5 69 0 0 1 779 1288"},
+          "stroke": {"value": "#888"},
+          "strokeWidth": {"value": 2}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M174 0A297 61 0 1 1 768 0A297 61 0 1 1 174 0Z"},
+          "x": {"value": 0},
+          "y": {"signal": "1288-volumeML*2.2"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "y1": 0,
+              "x2": 0,
+              "y2": 1,
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "#e6e6e6"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "white"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M164.0 709A307.5 69 0 0 1 779.0 709"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M175.0 709A296.5 61 0 0 1 768.0 709"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"signal": "'M253 623V'+(depthY)+'q10 4 20 0V623Z'"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1,
+              "y2": 0,
+              "stops": [
+                {
+                  "offset": 0.0,
+                  "color": "white"
+                },
+                {
+                  "offset": 0.3333333333333333,
+                  "color": "#f6f6f6"
+                },
+                {
+                  "offset": 0.6666666666666666,
+                  "color": "#cecece"
+                },
+                {
+                  "offset": 1.0,
+                  "color": "#c7c7c7"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M253 623a10 3 0 1 1 20 0a10 3 0 1 1 -20 0Z"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "fill": {"value": "#ddd"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"signal": "'M-46 596L-33 593L46 607V'+(depthY-5)+'L33 '+(depthY+5)+'L-46 '+(depthY-9)+'Z'"},
+          "x": {"signal": "metalX"},
+          "y": {"value": 0},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "fill": {"value": "#d9d9d9"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"signal": "'M33 610L46 607V'+(depthY-5)+'L33 '+(depthY+5)+'Z'"},
+          "x": {"signal": "metalX"},
+          "y": {"value": 0},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5},
+          "fill": {"value": "#b5b5b5"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "metalX-46"},
+          "y": {"value": 596},
+          "x2": {"signal": "metalX+33"},
+          "y2": {"value": 610},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "metalX-7"},
+          "y": {"value": 686},
+          "text": {"signal": "metal"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 60},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M164 709A307.5 69 0 0 0 779 709L768 709A296.5 61 0 0 1 175 709Z"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.2},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {"value": "M174 0A297 61 0 0 0 768 0"},
+          "x": {"value": 0},
+          "y": {"signal": "1288-volumeML*2.2"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.4}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "charge==1?453:439"},
+          "y": {"value": 981},
+          "text": {"signal": "metal"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "charge==1?524:518"},
+          "y": {"value": 953},
+          "text": {"signal": "(charge==1?'':charge)+'+'"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 48},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 472},
+          "y": {"value": 1077},
+          "text": {"signal": "molarity+'M'"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 472},
+          "y": {"value": 1172},
+          "text": {"signal": "volumeML+' mL'"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 81},
+          "fill": {"value": "black"}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1288 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1432,
+    "height": 1737
+  },
+  "description": "단백질 2차원 전기영동. bands와 spots의 pH는 눈금에서 읽은 근삿값, migration은 겔 윗면에서 아래쪽으로 잰 상대 이동 거리이다. 분자량은 표시하지 않았다. 원도의 구조를 재구성한 모식도이며, 명시된 눈금 외 도형 크기와 배치는 실측값이 아니다.",
+  "background": "white",
+  "signals": [
+    {
+      "name": "spotRadius",
+      "value": 4.3,
+      "description": "단백질 반점 반지름"
+    },
+    {
+      "name": "bandWidth",
+      "value": 8.6,
+      "description": "띠의 기본 폭"
+    }
+  ],
+  "data": [
+    {
+      "name": "spots",
+      "values": [
+        {
+          "protein": "1",
+          "pH": 4.321,
+          "migration": 0.123
+        },
+        {
+          "protein": "2",
+          "pH": 5.732,
+          "migration": 0.123
+        },
+        {
+          "protein": "3",
+          "pH": 7.489,
+          "migration": 0.0568
+        },
+        {
+          "protein": "4",
+          "pH": 6.214,
+          "migration": 0.1735
+        },
+        {
+          "protein": "5",
+          "pH": 9.25,
+          "migration": 0.1735
+        },
+        {
+          "protein": "a",
+          "pH": 4.636,
+          "migration": 0.2366
+        },
+        {
+          "protein": "7",
+          "pH": 9.25,
+          "migration": 0.2366
+        },
+        {
+          "protein": "8",
+          "pH": 5.732,
+          "migration": 0.3028
+        },
+        {
+          "protein": "9",
+          "pH": 7.982,
+          "migration": 0.3044
+        },
+        {
+          "protein": "10",
+          "pH": 7.982,
+          "migration": 0.3975
+        },
+        {
+          "protein": "11",
+          "pH": 7.05,
+          "migration": 0.4606
+        },
+        {
+          "protein": "12",
+          "pH": 4.312,
+          "migration": 0.5331
+        },
+        {
+          "protein": "13",
+          "pH": 6.243,
+          "migration": 0.53
+        },
+        {
+          "protein": "b",
+          "pH": 8.625,
+          "migration": 0.5858
+        },
+        {
+          "protein": "15",
+          "pH": 7.05,
+          "migration": 0.7224
+        },
+        {
+          "protein": "16",
+          "pH": 9.25,
+          "migration": 0.7981
+        },
+        {
+          "protein": "17",
+          "pH": 4.955,
+          "migration": 0.9464
+        }
+      ]
+    },
+    {
+      "name": "bands",
+      "values": [
+        {
+          "pH": 4.321,
+          "widthFactor": 1
+        },
+        {
+          "pH": 4.643,
+          "widthFactor": 0.7
+        },
+        {
+          "pH": 4.929,
+          "widthFactor": 0.65
+        },
+        {
+          "pH": 5.75,
+          "widthFactor": 1.1
+        },
+        {
+          "pH": 6.214,
+          "widthFactor": 1
+        },
+        {
+          "pH": 7.045,
+          "widthFactor": 1
+        },
+        {
+          "pH": 7.482,
+          "widthFactor": 0.7
+        },
+        {
+          "pH": 7.982,
+          "widthFactor": 1
+        },
+        {
+          "pH": 8.589,
+          "widthFactor": 0.65
+        },
+        {
+          "pH": 9.232,
+          "widthFactor": 1.1
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 22.0571
+          },
+          "y": {
+            "value": 49.6286
+          },
+          "text": {
+            "value": "단백질 혼합물"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 71.6857
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Apple SD Gothic Neo"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 118.5571
+          },
+          "y": {
+            "value": 104.7714
+          },
+          "x2": {
+            "value": 118.5571
+          },
+          "y2": {
+            "value": 239.8714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 3.5843
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 115.8
+          },
+          "y": {
+            "value": 239.8714
+          },
+          "x2": {
+            "value": 204.0286
+          },
+          "y2": {
+            "value": 239.8714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 3.5843
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0.0  0.0 L-12.0  -5.25 L-9.75  0.0 L-12.0  5.25 Z"
+          },
+          "x": {
+            "value": 220.5714
+          },
+          "y": {
+            "value": 239.8714
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#111"
+          },
+          "angle": {
+            "value": 0.0
+          },
+          "scaleX": {
+            "value": 2.7571
+          },
+          "scaleY": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 700.3143
+          },
+          "y": {
+            "value": 402.5429
+          },
+          "x2": {
+            "value": 700.3143
+          },
+          "y2": {
+            "value": 484.1543
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 7.1686
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0.0  0.0 L-12.8  -5.6 L-10.4  0.0 L-12.8  5.6 Z"
+          },
+          "x": {
+            "value": 700.3143
+          },
+          "y": {
+            "value": 501.8
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#111"
+          },
+          "angle": {
+            "value": 90.0
+          },
+          "scaleX": {
+            "value": 2.7571
+          },
+          "scaleY": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M60 281L68 275H453V619L445 625Z"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#bbb"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.7571
+          },
+          "scaleY": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M60 281H82V308H424V281H445V625H60Z"
+          },
+          "x": {
+            "value": 0.0
+          },
+          "y": {
+            "value": 0.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#e9e9e9"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.7571
+          },
+          "scaleY": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1169.0286
+          },
+          "y": {
+            "value": 774.7571
+          },
+          "x2": {
+            "value": 1191.0857
+          },
+          "y2": {
+            "value": 758.2143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1226.9286
+          },
+          "y": {
+            "value": 774.7571
+          },
+          "x2": {
+            "value": 1248.9857
+          },
+          "y2": {
+            "value": 758.2143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 226.0857
+          },
+          "y": {
+            "value": 774.7571
+          },
+          "x2": {
+            "value": 245.3857
+          },
+          "y2": {
+            "value": 758.2143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -11H336C339 -11 339 11 336 11H0Z"
+          },
+          "x": {
+            "value": 237.1143
+          },
+          "y": {
+            "value": 239.8714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#999"
+                },
+                {
+                  "offset": 0.5,
+                  "color": "#eee"
+                },
+                {
+                  "offset": 1,
+                  "color": "#999"
+                }
+              ],
+              "x1": 0,
+              "x2": 0,
+              "y1": 0,
+              "y2": 1
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.7571
+          },
+          "scaleY": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-3.3 0A3.3 11 0 1 0 3.3 0A3.3 11 0 1 0 -3.3 0Z"
+          },
+          "x": {
+            "value": 237.1143
+          },
+          "y": {
+            "value": 239.8714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.7571
+          },
+          "scaleY": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-.5 -11C-.2 -5 -.2 5 -.5 11H.5C.8 5 .8 -5 .5 -11Z"
+          },
+          "x": {
+            "signal": "(scale('acidity',datum.pH)/2.757142857142857)*2.7571429"
+          },
+          "y": {
+            "value": 239.8714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.3
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#777"
+                },
+                {
+                  "offset": 0.5,
+                  "color": "#ccc"
+                },
+                {
+                  "offset": 1,
+                  "color": "#777"
+                }
+              ],
+              "x1": 0,
+              "x2": 0,
+              "y1": 0,
+              "y2": 1
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(bandWidth*datum.widthFactor)*2.7571429"
+          },
+          "scaleY": {
+            "value": 2.7571
+          }
+        }
+      },
+      "from": {
+        "data": "bands"
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -11H336C339 -11 339 11 336 11H0Z"
+          },
+          "x": {
+            "value": 237.1143
+          },
+          "y": {
+            "value": 818.8714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#999"
+                },
+                {
+                  "offset": 0.5,
+                  "color": "#eee"
+                },
+                {
+                  "offset": 1,
+                  "color": "#999"
+                }
+              ],
+              "x1": 0,
+              "x2": 0,
+              "y1": 0,
+              "y2": 1
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.7571
+          },
+          "scaleY": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-3.3 0A3.3 11 0 1 0 3.3 0A3.3 11 0 1 0 -3.3 0Z"
+          },
+          "x": {
+            "value": 237.1143
+          },
+          "y": {
+            "value": 818.8714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.7571
+          },
+          "scaleY": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-.5 -11C-.2 -5 -.2 5 -.5 11H.5C.8 5 .8 -5 .5 -11Z"
+          },
+          "x": {
+            "signal": "(scale('acidity',datum.pH)/2.757142857142857)*2.7571429"
+          },
+          "y": {
+            "value": 818.8714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.3
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#777"
+                },
+                {
+                  "offset": 0.5,
+                  "color": "#ccc"
+                },
+                {
+                  "offset": 1,
+                  "color": "#777"
+                }
+              ],
+              "x1": 0,
+              "x2": 0,
+              "y1": 0,
+              "y2": 1
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(bandWidth*datum.widthFactor)*2.7571429"
+          },
+          "scaleY": {
+            "value": 2.7571
+          }
+        }
+      },
+      "from": {
+        "data": "bands"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 237.1143
+          },
+          "y": {
+            "value": 325.3429
+          },
+          "text": {
+            "value": "pH 4.0"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 71.6857
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Times New Roman"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 267.4429
+          },
+          "y": {
+            "value": 766.4857
+          },
+          "text": {
+            "value": "pH 4.0"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 71.6857
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": -90
+          },
+          "font": {
+            "value": "Times New Roman"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 700.3143
+          },
+          "y": {
+            "value": 766.4857
+          },
+          "text": {
+            "value": "pH 7.0"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 71.6857
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": -90
+          },
+          "font": {
+            "value": "Times New Roman"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1163.5143
+          },
+          "y": {
+            "value": 325.3429
+          },
+          "text": {
+            "value": "pH 10.0"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 71.6857
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Times New Roman"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1122.1571
+          },
+          "y": {
+            "value": 766.4857
+          },
+          "text": {
+            "value": "pH 10.0"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 71.6857
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": -90
+          },
+          "font": {
+            "value": "Times New Roman"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1293.1
+          },
+          "y": {
+            "value": 874.0143
+          },
+          "text": {
+            "value": "−"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 96.5
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Latin Modern Math"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1293.1
+          },
+          "y": {
+            "value": 1681.8571
+          },
+          "text": {
+            "value": "+"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 99.2571
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Times New Roman"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "acidity",
+            "field": "pH"
+          },
+          "y": {
+            "scale": "travel",
+            "field": "migration"
+          },
+          "size": {
+            "signal": "pow(spotRadius*5.514285714285714,2)"
+          },
+          "fill": {
+            "value": "#000"
+          }
+        }
+      },
+      "from": {
+        "data": "spots"
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 102.0143
+          },
+          "y": {
+            "value": 1290.3429
+          },
+          "x2": {
+            "signal": "(scale('acidity',data('spots')[5].pH)/2.757142857142857)*2.7571429"
+          },
+          "y2": {
+            "signal": "(scale('travel',data('spots')[5].migration)/2.757142857142857)*2.7571429"
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-12.7 0A12.7 12.7 0 1 0 12.7 0A12.7 12.7 0 1 0 -12.7 0Z"
+          },
+          "x": {
+            "value": 55.1429
+          },
+          "y": {
+            "value": 1309.6429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.9
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#fff"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.7571
+          },
+          "scaleY": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 55.1429
+          },
+          "y": {
+            "value": 1309.6429
+          },
+          "text": {
+            "value": "a"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 56.0251
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Times New Roman"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1328.9429
+          },
+          "y": {
+            "value": 1362.0286
+          },
+          "x2": {
+            "signal": "(scale('acidity',data('spots')[13].pH)/2.757142857142857)*2.7571429"
+          },
+          "y2": {
+            "signal": "(scale('travel',data('spots')[13].migration)/2.757142857142857)*2.7571429"
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-12.7 0A12.7 12.7 0 1 0 12.7 0A12.7 12.7 0 1 0 -12.7 0Z"
+          },
+          "x": {
+            "value": 1378.5714
+          },
+          "y": {
+            "value": 1362.0286
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.9
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#fff"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.7571
+          },
+          "scaleY": {
+            "value": 2.7571
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1378.5714
+          },
+          "y": {
+            "value": 1362.0286
+          },
+          "text": {
+            "value": "b"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 56.0251
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Times New Roman"
+          }
+        }
+      }
+    }
+  ],
+  "scales": [
+    {
+      "name": "acidity",
+      "type": "linear",
+      "domain": [
+        4,
+        10
+      ],
+      "range": [
+        237.1143,
+        1163.5143
+      ],
+      "zero": false
+    },
+    {
+      "name": "travel",
+      "type": "linear",
+      "domain": [
+        0,
+        1
+      ],
+      "range": [
+        849.2,
+        1723.2143
+      ],
+      "zero": false
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1238,
+    "height": 864
+  },
+  "background": "white",
+  "description": "노인 연령 기준을 둘러싼 가치 탐구 · 단계별 질문의 요지를 정리한 표.",
+  "marks": [
+    {
+      "name": "가치 탐구 단계",
+      "type": "table",
+      "x": 6,
+      "y": 6,
+      "columns": [
+        {
+          "width": 283
+        },
+        {
+          "width": 943
+        }
+      ],
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "정의와 개념의\n명확화 단계",
+              "rowSpan": 1,
+              "fill": "#e5e5e5",
+              "font": "AppleGothic",
+              "padding": 4
+            },
+            {
+              "text": "① 노인의 연령 기준은 몇 세인가?\n② 현행 기준은 국가 재정에 어떤\n    영향을 주는가?",
+              "colSpan": 1,
+              "align": "left",
+              "padding": 14
+            }
+          ],
+          "height": 232
+        },
+        {
+          "cells": [
+            {
+              "text": "사실 확인과\n경험적\n증명 단계",
+              "rowSpan": 1,
+              "fill": "#e5e5e5",
+              "font": "AppleGothic",
+              "padding": 4
+            },
+            {
+              "text": "③ 한국의 노년부양비율은 OECD\n    회원국 중 어느 수준인가?\n④ 전체 인구 중 노인이 차지하는\n    비율은 얼마인가?",
+              "colSpan": 1,
+              "align": "left",
+              "padding": 14
+            }
+          ],
+          "height": 310
+        },
+        {
+          "cells": [
+            {
+              "text": "가치갈등\n해결 단계",
+              "rowSpan": 1,
+              "fill": "#e5e5e5",
+              "font": "AppleGothic",
+              "padding": 4
+            },
+            {
+              "text": "⑤ 기준 연령을 구체적으로 몇 세까지\n    높이는가?\n⑥ 노인 복지와 국가 재정 건전성 중\n    무엇이 우선인가?",
+              "colSpan": 1,
+              "align": "left",
+              "padding": 14
+            }
+          ],
+          "height": 310
+        }
+      ],
+      "fit": true,
+      "strokeWidth": 2,
+      "fontSize": 44,
+      "lineHeight": 68,
+      "padding": 4
+    }
+  ],
+  "typography": "kice-print"
+}

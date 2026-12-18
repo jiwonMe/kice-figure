@@ -1,3 +1,4 @@
+import { figureParameters } from '../src/workspace/figure-parameters'
 import { usePreview, type Previews } from './canvas/useGestureEdit'
 import { chartPanels } from '../src/charts/comparison-sheet'
 import { ComparisonControls, RepeatChart } from './charts/ComparisonControls'
@@ -1255,6 +1256,7 @@ export function Inspector({
   action: (cmd: string) => void
 }) {
   const doc = usePreview(previews, source, id)?.doc ?? source
+  const parameters = useMemo(() => figureParameters(doc), [doc])
   const selectedPart = focusPart
   const hasData = offersDataTab(doc, id)
   const [dataRequested, set] = useState(
@@ -1306,6 +1308,19 @@ export function Inspector({
         }}
       />
       <div className="scroll">
+        {!dataTab && !sizing?.single && parameters.length > 0 && (
+          <Section name="도판 변수" summary={parameters.length + '개'}>
+            {doc.description && <p className="science-help">{doc.description}</p>}
+            {parameters.map(({ key, path, label, value, options, bounds }) =>
+              options ? (
+                <SelectControl key={key} label={label} value={String(value)} options={options}
+                  onChange={(next) => update([[path, next]])} />
+              ) : (
+                <Field key={key} doc={doc} path={path} field={key} name={label} update={update} bounds={bounds} />
+              ),
+            )}
+          </Section>
+        )}
         {m.imprint && !dataTab && <ImprintControl id={id} imprint={m.imprint} update={update} />}
         {isLinked(m) && !dataTab && <LinkedProperties key={id} mark={m} id={id} update={update} />}
         {sizing && !dataTab && <SelectionSize plan={sizing} update={update} />}

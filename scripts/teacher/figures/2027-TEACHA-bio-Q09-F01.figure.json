@@ -1,0 +1,6886 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1205,
+    "height": 1908
+  },
+  "description": "티민 2량체와 절제 수선 단계. 나선의 반복은 염기 수를 뜻하지 않는다. 원도의 구조를 재구성한 모식도이며, 명시된 눈금 외 도형 크기와 배치는 실측값이 아니다.",
+  "background": "white",
+  "signals": [
+    {
+      "name": "helixHeight",
+      "value": 1,
+      "description": "이중나선 높이 배율"
+    },
+    {
+      "name": "uvrScale",
+      "value": 1,
+      "description": "Uvr 단백질 크기 배율"
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 602.6857
+          },
+          "y": {
+            "value": 369.4857
+          },
+          "x2": {
+            "value": 602.6857
+          },
+          "y2": {
+            "value": 463.3714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 8.1771
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L-16 -7L-13 0L-16 7Z"
+          },
+          "x": {
+            "value": 602.6857
+          },
+          "y": {
+            "value": 487.6
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#111"
+          },
+          "angle": {
+            "value": 90.0
+          },
+          "scaleX": {
+            "value": 3.0286
+          },
+          "scaleY": {
+            "value": 3.0286
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 602.6857
+          },
+          "y": {
+            "value": 769.2571
+          },
+          "x2": {
+            "value": 602.6857
+          },
+          "y2": {
+            "value": 863.1429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 8.1771
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L-16 -7L-13 0L-16 7Z"
+          },
+          "x": {
+            "value": 602.6857
+          },
+          "y": {
+            "value": 887.3714
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#111"
+          },
+          "angle": {
+            "value": 90.0
+          },
+          "scaleX": {
+            "value": 3.0286
+          },
+          "scaleY": {
+            "value": 3.0286
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 602.6857
+          },
+          "y": {
+            "value": 1172.0571
+          },
+          "x2": {
+            "value": 602.6857
+          },
+          "y2": {
+            "value": 1265.9429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 8.1771
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L-16 -7L-13 0L-16 7Z"
+          },
+          "x": {
+            "value": 602.6857
+          },
+          "y": {
+            "value": 1290.1714
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#111"
+          },
+          "angle": {
+            "value": 90.0
+          },
+          "scaleX": {
+            "value": 3.0286
+          },
+          "scaleY": {
+            "value": 3.0286
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 602.6857
+          },
+          "y": {
+            "value": 1547.6
+          },
+          "x2": {
+            "value": 602.6857
+          },
+          "y2": {
+            "value": 1641.4857
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 8.1771
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 0L-16 -7L-13 0L-16 7Z"
+          },
+          "x": {
+            "value": 602.6857
+          },
+          "y": {
+            "value": 1665.7143
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#111"
+          },
+          "angle": {
+            "value": 90.0
+          },
+          "scaleX": {
+            "value": 3.0286
+          },
+          "scaleY": {
+            "value": 3.0286
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 12.1143
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 12.1143
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 81.7714
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 81.7714
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 151.4286
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 151.4286
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 221.0857
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 221.0857
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 290.7429
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 290.7429
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 360.4
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 360.4
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 430.0571
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 430.0571
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 499.7143
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 499.7143
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 569.3714
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-8 10C12 -40 24 -31 37 9L28 10C12 -17 13 -27 0 10Z"
+          },
+          "x": {
+            "value": 569.3714
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 639.0286
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 639.0286
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 708.6857
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 708.6857
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 778.3429
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 778.3429
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 848.0
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 848.0
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 917.6571
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 917.6571
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 987.3143
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 987.3143
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 1056.9714
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 1056.9714
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 1126.6286
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 1126.6286
+          },
+          "y": {
+            "value": 248.3429
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 12.1143
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 12.1143
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 81.7714
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 81.7714
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 151.4286
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 151.4286
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 221.0857
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 221.0857
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 290.7429
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 290.7429
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 360.4
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 360.4
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 430.0571
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 430.0571
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 499.7143
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 499.7143
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 569.3714
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-8 10C12 -40 24 -31 37 9L28 10C12 -17 13 -27 0 10Z"
+          },
+          "x": {
+            "value": 569.3714
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 639.0286
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 639.0286
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 708.6857
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 708.6857
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 778.3429
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 778.3429
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 848.0
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 848.0
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 917.6571
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 917.6571
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 987.3143
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 987.3143
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 1056.9714
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 1056.9714
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 1126.6286
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 1126.6286
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-38 0A38 15 0 1 0 38 0A38 15 0 1 0 -38 0Z"
+          },
+          "x": {
+            "value": 639.0286
+          },
+          "y": {
+            "value": 1066.0571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#eee"
+                },
+                {
+                  "offset": 1,
+                  "color": "#777"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 3.0286
+          },
+          "scaleY": {
+            "value": 3.0286
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-39 0A39 11 0 1 0 39 0A39 11 0 1 0 -39 0Z"
+          },
+          "x": {
+            "value": 639.0286
+          },
+          "y": {
+            "value": 1044.8571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 3.0286
+          },
+          "scaleY": {
+            "value": 3.0286
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 12.1143
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 12.1143
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 81.7714
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 81.7714
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 151.4286
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 151.4286
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 221.0857
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 221.0857
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 290.7429
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 290.7429
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 360.4
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 360.4
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 430.0571
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 430.0571
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 499.7143
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 569.3714
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-8 10C12 -40 24 -31 37 9L28 10C12 -17 13 -27 0 10Z"
+          },
+          "x": {
+            "value": 569.3714
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 639.0286
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 639.0286
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 708.6857
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 778.3429
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 778.3429
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 848.0
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 848.0
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 917.6571
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 917.6571
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 987.3143
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 987.3143
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 1056.9714
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 1056.9714
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 1126.6286
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 1126.6286
+          },
+          "y": {
+            "value": 1023.6571
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 12.1143
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 12.1143
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 81.7714
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 81.7714
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 151.4286
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 151.4286
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 221.0857
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 221.0857
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 290.7429
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 290.7429
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 360.4
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 360.4
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 430.0571
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 430.0571
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 499.7143
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 569.3714
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 639.0286
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 708.6857
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 708.6857
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 778.3429
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 778.3429
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 848.0
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 848.0
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 917.6571
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 917.6571
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 987.3143
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 987.3143
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 1056.9714
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 1056.9714
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 1126.6286
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 1126.6286
+          },
+          "y": {
+            "value": 1411.3143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 12.1143
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 12.1143
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 81.7714
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 81.7714
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 151.4286
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 151.4286
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 221.0857
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 221.0857
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 290.7429
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 290.7429
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 360.4
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 360.4
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 430.0571
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 430.0571
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 499.7143
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 499.7143
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 569.3714
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 569.3714
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 639.0286
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 639.0286
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 708.6857
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 708.6857
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 778.3429
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 778.3429
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 848.0
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 848.0
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 917.6571
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 917.6571
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 987.3143
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 987.3143
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 1056.9714
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 1056.9714
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 12C9 12 12 -12 23 -12L30 -12C19 -12 15 12 7 12Z"
+          },
+          "x": {
+            "value": 1126.6286
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#888"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M0 -12C9 -12 12 12 23 12L30 12C19 12 15 -12 7 -12Z"
+          },
+          "x": {
+            "value": 1126.6286
+          },
+          "y": {
+            "value": 1798.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.8333333333333334
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": "#eee"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 2.9831
+          },
+          "scaleY": {
+            "signal": "(helixHeight)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-1 0A1 1 0 1 0 1 0A1 1 0 1 0 -1 0Z"
+          },
+          "x": {
+            "value": 639.0286
+          },
+          "y": {
+            "value": 666.2857
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.07333333333333335
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#eee"
+                },
+                {
+                  "offset": 1,
+                  "color": "#777"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(15*uvrScale)*3.0285714"
+          },
+          "scaleY": {
+            "signal": "(9*uvrScale)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-1 0A1 1 0 1 0 1 0A1 1 0 1 0 -1 0Z"
+          },
+          "x": {
+            "value": 639.0286
+          },
+          "y": {
+            "value": 1056.9714
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 0.07333333333333335
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#eee"
+                },
+                {
+                  "offset": 1,
+                  "color": "#777"
+                }
+              ]
+            }
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(15*uvrScale)*3.0285714"
+          },
+          "scaleY": {
+            "signal": "(8*uvrScale)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M-9 0C-12 -28 9 -29 8 -4M-9 7C-7 29 9 25 8 4"
+          },
+          "x": {
+            "value": 581.4857
+          },
+          "y": {
+            "value": 636.0
+          },
+          "stroke": {
+            "value": "#888"
+          },
+          "strokeWidth": {
+            "value": 8.666666666666666
+          },
+          "strokeJoin": {
+            "value": "round"
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "signal": "(uvrScale)*3.0285714"
+          },
+          "scaleY": {
+            "signal": "(uvrScale)*3.0285714"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 448.2286
+          },
+          "y": {
+            "value": 499.7143
+          },
+          "text": {
+            "value": "UvrA"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 84.8
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Times New Roman"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 814.6857
+          },
+          "y": {
+            "value": 745.0286
+          },
+          "text": {
+            "value": "UvrB"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 84.8
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Times New Roman"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 869.2
+          },
+          "y": {
+            "value": 1150.8571
+          },
+          "text": {
+            "value": "UvrC"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 84.8
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Times New Roman"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 826.8
+          },
+          "y": {
+            "value": 99.9429
+          },
+          "text": {
+            "value": "티민 2량체"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 72.6857
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 0
+          },
+          "font": {
+            "value": "Apple SD Gothic Neo"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 708.6857
+          },
+          "y": {
+            "value": 145.3714
+          },
+          "x2": {
+            "value": 660.2286
+          },
+          "y2": {
+            "value": 202.9143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 3.0286
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 466.4
+          },
+          "y": {
+            "value": 533.0286
+          },
+          "x2": {
+            "value": 554.2286
+          },
+          "y2": {
+            "value": 572.4
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 3.0286
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 675.3714
+          },
+          "y": {
+            "value": 693.5429
+          },
+          "x2": {
+            "value": 717.7714
+          },
+          "y2": {
+            "value": 732.9143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 3.0286
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 723.8286
+          },
+          "y": {
+            "value": 1096.3429
+          },
+          "x2": {
+            "value": 769.2571
+          },
+          "y2": {
+            "value": 1135.7143
+          },
+          "stroke": {
+            "value": "#111"
+          },
+          "strokeWidth": {
+            "value": 3.0286
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 523.9429
+          },
+          "y": {
+            "value": 954.0
+          },
+          "text": {
+            "value": "✂"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 75.7143
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 115
+          },
+          "font": {
+            "value": "STIX Two Math"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 748.0571
+          },
+          "y": {
+            "value": 954.0
+          },
+          "text": {
+            "value": "✂"
+          },
+          "fill": {
+            "value": "#000"
+          },
+          "fontSize": {
+            "value": 75.7143
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "angle": {
+            "value": 115
+          },
+          "font": {
+            "value": "STIX Two Math"
+          }
+        }
+      }
+    }
+  ]
+}

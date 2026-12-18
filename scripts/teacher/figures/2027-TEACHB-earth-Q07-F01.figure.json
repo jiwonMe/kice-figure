@@ -1,0 +1,606 @@
+{
+  "figureVersion": 1,
+  "description": "별의 흡수 스펙트럼. 3960, 3970 Å 눈금 기준으로 읽은 근사 선위치이며 상대 세기는 도식 단위, 선폭과 윤곽은 모식 함수로 복원.",
+  "page": {
+    "width": 1572,
+    "height": 983
+  },
+  "background": "white",
+  "signals": [
+    {
+      "name": "lineA",
+      "value": 3957.5,
+      "description": "(가) 중심 파장(Å)"
+    },
+    {
+      "name": "lineB",
+      "value": 3968.45,
+      "description": "(나) 중심 파장(Å)"
+    },
+    {
+      "name": "wide",
+      "value": 3968.7,
+      "description": "넓은 흡수대 중심(Å)"
+    },
+    {
+      "name": "breadth",
+      "value": 4.9,
+      "description": "넓은 흡수대 폭(Å)"
+    },
+    {
+      "name": "depthA",
+      "value": 57,
+      "description": "(가) 흡수 깊이(도식)"
+    },
+    {
+      "name": "depthB",
+      "value": 88,
+      "description": "(나) 흡수 깊이(도식)"
+    },
+    {
+      "name": "depthWide",
+      "value": 101,
+      "description": "넓은 흡수대 깊이(도식)"
+    }
+  ],
+  "data": [
+    {
+      "name": "spectrum",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 3952.12,
+          "stop": 3979.19,
+          "step": 0.01,
+          "as": "angstrom"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "lambda",
+      "type": "linear",
+      "domain": [
+        3952.12,
+        3979.18
+      ],
+      "range": [
+        245.19845,
+        1559.18875
+      ],
+      "zero": false,
+      "nice": false
+    }
+  ],
+  "marks": [
+    {
+      "type": "line",
+      "from": {
+        "data": "spectrum"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lambda",
+            "field": "angstrom"
+          },
+          "y": {
+            "signal": "(151+depthWide*exp(-0.5*pow(abs(datum.angstrom-wide)/breadth,2.6))+depthA/(1+pow((datum.angstrom-lineA)/0.051,2))+depthB/(1+pow((datum.angstrom-lineB)/0.044,2)))*1.7087"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.49306
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 245.19845
+          },
+          "y": {
+            "value": 13.6696
+          },
+          "x2": {
+            "value": 1559.18875
+          },
+          "y2": {
+            "value": 769.76935
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 3.07566
+          },
+          "fill": {
+            "value": null
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lambda",
+            "value": 3960
+          },
+          "y": {
+            "value": 746.7019
+          },
+          "x2": {
+            "scale": "lambda",
+            "value": 3960
+          },
+          "y2": {
+            "value": 770.6237
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.56305
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lambda",
+            "value": 3960
+          },
+          "y": {
+            "value": 821.8847
+          },
+          "text": {
+            "value": "3960"
+          },
+          "fontSize": {
+            "value": 78.6002
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lambda",
+            "value": 3970
+          },
+          "y": {
+            "value": 746.7019
+          },
+          "x2": {
+            "scale": "lambda",
+            "value": 3970
+          },
+          "y2": {
+            "value": 770.6237
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.56305
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "lambda",
+            "value": 3970
+          },
+          "y": {
+            "value": 821.8847
+          },
+          "text": {
+            "value": "3970"
+          },
+          "fontSize": {
+            "value": 78.6002
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 835.5543
+          },
+          "y": {
+            "value": 922.698
+          },
+          "text": {
+            "value": "파장"
+          },
+          "fontSize": {
+            "value": 75.1828
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 979.0851
+          },
+          "y": {
+            "value": 922.698
+          },
+          "text": {
+            "value": "(Å)"
+          },
+          "fontSize": {
+            "value": 75.1828
+          },
+          "font": {
+            "value": "kice:math"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 117.9003
+          },
+          "y": {
+            "value": 189.6657
+          },
+          "text": {
+            "value": "상대적"
+          },
+          "fontSize": {
+            "value": 68.348
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 117.9003
+          },
+          "y": {
+            "value": 278.5181
+          },
+          "text": {
+            "value": "세기"
+          },
+          "fontSize": {
+            "value": 68.348
+          },
+          "font": {
+            "value": "kice:gothic"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "encode": {
+        "update": {
+          "path": {
+            "value": "M67 77V31L57 37L69 8L81 37L71 31V77Z"
+          },
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "angle": {
+            "value": 0
+          },
+          "scaleX": {
+            "value": 1.7087
+          },
+          "scaleY": {
+            "value": 1.7087
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0
+          },
+          "fill": {
+            "value": "black"
+          },
+          "strokeJoin": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(scale('lambda',lineA)/1.7087)*1.7087"
+          },
+          "y": {
+            "signal": "(151+depthWide*exp(-0.5*pow(abs((lineA)-wide)/breadth,2.6))+depthA/(1+pow(((lineA)-lineA)/0.051,2))+depthB/(1+pow(((lineA)-lineB)/0.044,2)))*1.7087"
+          },
+          "x2": {
+            "signal": "(scale('lambda',lineA)/1.7087+-28.8)*1.7087"
+          },
+          "y2": {
+            "signal": "(151+depthWide*exp(-0.5*pow(abs((lineA)-wide)/breadth,2.6))+depthA/(1+pow(((lineA)-lineA)/0.051,2))+depthB/(1+pow(((lineA)-lineB)/0.044,2))+43)*1.7087"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.56305
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(scale('lambda',lineA)/1.7087+-72)*1.7087"
+          },
+          "y": {
+            "signal": "(151+depthWide*exp(-0.5*pow(abs((lineA)-wide)/breadth,2.6))+depthA/(1+pow(((lineA)-lineA)/0.051,2))+depthB/(1+pow(((lineA)-lineB)/0.044,2))+50)*1.7087"
+          },
+          "text": {
+            "value": "(가)"
+          },
+          "fontSize": {
+            "value": 80.3089
+          },
+          "font": {
+            "value": "kice:serif"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(scale('lambda',lineB)/1.7087)*1.7087"
+          },
+          "y": {
+            "signal": "(151+depthWide*exp(-0.5*pow(abs((lineB)-wide)/breadth,2.6))+depthA/(1+pow(((lineB)-lineA)/0.051,2))+depthB/(1+pow(((lineB)-lineB)/0.044,2)))*1.7087"
+          },
+          "x2": {
+            "signal": "(scale('lambda',lineB)/1.7087+-28.8)*1.7087"
+          },
+          "y2": {
+            "signal": "(151+depthWide*exp(-0.5*pow(abs((lineB)-wide)/breadth,2.6))+depthA/(1+pow(((lineB)-lineA)/0.051,2))+depthB/(1+pow(((lineB)-lineB)/0.044,2))+43)*1.7087"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.56305
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(scale('lambda',lineB)/1.7087+-72)*1.7087"
+          },
+          "y": {
+            "signal": "(151+depthWide*exp(-0.5*pow(abs((lineB)-wide)/breadth,2.6))+depthA/(1+pow(((lineB)-lineA)/0.051,2))+depthB/(1+pow(((lineB)-lineB)/0.044,2))+50)*1.7087"
+          },
+          "text": {
+            "value": "(나)"
+          },
+          "fontSize": {
+            "value": 80.3089
+          },
+          "font": {
+            "value": "kice:serif"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(scale('lambda',wide+breadth*.73)/1.7087)*1.7087"
+          },
+          "y": {
+            "signal": "(151+depthWide*exp(-0.5*pow(abs((wide+breadth*.73)-wide)/breadth,2.6))+depthA/(1+pow(((wide+breadth*.73)-lineA)/0.051,2))+depthB/(1+pow(((wide+breadth*.73)-lineB)/0.044,2)))*1.7087"
+          },
+          "x2": {
+            "signal": "(scale('lambda',wide+breadth*.73)/1.7087+30.400000000000002)*1.7087"
+          },
+          "y2": {
+            "signal": "(151+depthWide*exp(-0.5*pow(abs((wide+breadth*.73)-wide)/breadth,2.6))+depthA/(1+pow(((wide+breadth*.73)-lineA)/0.051,2))+depthB/(1+pow(((wide+breadth*.73)-lineB)/0.044,2))+30)*1.7087"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.56305
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(scale('lambda',wide+breadth*.73)/1.7087+76)*1.7087"
+          },
+          "y": {
+            "signal": "(151+depthWide*exp(-0.5*pow(abs((wide+breadth*.73)-wide)/breadth,2.6))+depthA/(1+pow(((wide+breadth*.73)-lineA)/0.051,2))+depthB/(1+pow(((wide+breadth*.73)-lineB)/0.044,2))+37)*1.7087"
+          },
+          "text": {
+            "value": "(다)"
+          },
+          "fontSize": {
+            "value": 80.3089
+          },
+          "font": {
+            "value": "kice:serif"
+          },
+          "angle": {
+            "value": 0
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    }
+  ]
+}

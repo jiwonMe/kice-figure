@@ -1,0 +1,121 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1962,
+    "height": 1094
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 981,
+      "y": 546.8,
+      "strokeWidth": 6.8,
+      "fontSize": 73,
+      "orbits": [
+        {
+          "id": "path",
+          "rx": 703.5,
+          "ry": 419.25
+        }
+      ],
+      "bodies": [
+        {
+          "id": "star",
+          "kind": "globe",
+          "at": {
+            "orbit": "path",
+            "angle": "focus-"
+          },
+          "radius": 48,
+          "strokeWidth": 6.8,
+          "label": "항성",
+          "dy": -113,
+          "dx": 0
+        },
+        {
+          "id": "closest",
+          "at": {
+            "orbit": "path",
+            "angle": 180
+          },
+          "kind": "hidden",
+          "label": "근성점",
+          "dx": -139,
+          "dy": -192
+        }
+      ],
+      "guides": [
+        {
+          "strokeWidth": 3.3,
+          "from": {
+            "x": -969,
+            "y": 0
+          },
+          "to": {
+            "x": 969,
+            "y": 0
+          }
+        },
+        {
+          "strokeWidth": 3.3,
+          "from": {
+            "x": 0,
+            "y": -535
+          },
+          "to": {
+            "x": 0,
+            "y": 535
+          }
+        },
+        {
+          "strokeWidth": 2.5,
+          "from": {
+            "x": -843,
+            "y": -135
+          },
+          "to": {
+            "x": -715,
+            "y": -10
+          },
+          "kind": "arrow",
+          "headSize": 30
+        },
+        {
+          "strokeWidth": 8.2,
+          "from": {
+            "orbit": "path",
+            "angle": "center"
+          },
+          "to": {
+            "orbit": "path",
+            "angle": 0
+          },
+          "kind": "double",
+          "headSize": 50,
+          "label": "5 AU",
+          "dx": 0,
+          "dy": 52,
+          "fontSize": 82
+        },
+        {
+          "strokeWidth": 8.2,
+          "from": {
+            "orbit": "path",
+            "angle": "center"
+          },
+          "to": {
+            "orbit": "path",
+            "angle": 90
+          },
+          "kind": "double",
+          "headSize": 50,
+          "label": "3 AU",
+          "dx": 130,
+          "dy": -2,
+          "fontSize": 82
+        }
+      ]
+    }
+  ]
+}

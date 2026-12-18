@@ -18,12 +18,18 @@ export type Entry = {
   sub: string
   placement: string
   editable: boolean
+  pixelLayers?: number
+  vectorPreview?: boolean
+  parameterCount?: number
   format?: FigureFormat
   formats?: FigureFormat[]
   evidence: string
   terms?: string
 }
-export const exams: Record<string, string> = { CSAT: '수능', JUN: '6월 모의평가', SEP: '9월 모의평가', SAMPLE: '예시문항' }
+export const exams: Record<string, string> = {
+  CSAT: '수능', JUN: '6월 모의평가', SEP: '9월 모의평가', SAMPLE: '예시문항',
+  TEACHA: '중등임용 전공A', TEACHB: '중등임용 전공B',
+}
 export const caption = (e: Entry) => e.label ?? `${e.year} ${exams[e.exam]} · ${e.exam === 'SAMPLE' ? '수학' : e.subject} ${e.number}번`
 export async function readFigure(id: string) {
   const res = await fetch('/library/' + id + '.json')
@@ -40,7 +46,10 @@ export function recordChoice(entry: Entry, mode: LibraryMode) {
   })
 }
 
-export const readEntry = (r: Entry) => (r.editable ? readFigure(r.id) : imageDocument(r.id))
+export const readEntry = (r: Entry) =>
+  r.editable ? readFigure(r.id) : r.pixelLayers ? readFigure(r.id + '.layers') : imageDocument(r.id)
+export const openLabel = (r: Entry) =>
+  r.editable ? '도판 열기' : r.pixelLayers ? '원본 픽셀 레이어로 열기' : '이미지로 열기'
 export async function readOriginal(r: Entry, thumbnail?: HTMLImageElement): Promise<ReferenceImage> {
   const img = thumbnail ?? new Image()
   const src = '/library/' + r.id + '.png'

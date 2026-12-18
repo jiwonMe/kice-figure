@@ -1,0 +1,1710 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1616,
+    "height": 1322
+  },
+  "background": "white",
+  "description": "세계 소득 변화. 세계 소득분위별 누적 증가율(%)은 인쇄된 점에서 읽은 근사값이며 원자료가 아님. 표식과 글자는 해당 분위에 연동.",
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 247.153
+          },
+          "y": {
+            "value": 50.381
+          },
+          "x2": {
+            "value": 1506.492
+          },
+          "y2": {
+            "value": 1120.744
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.852
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 235.746
+          },
+          "y": {
+            "value": 1120.744
+          },
+          "text": {
+            "value": "−20"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 74.146
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 235.746
+          },
+          "y": {
+            "value": 942.35
+          },
+          "text": {
+            "value": "0"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 74.146
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 247.153
+          },
+          "y": {
+            "value": 942.35
+          },
+          "x2": {
+            "value": 1505.732
+          },
+          "y2": {
+            "value": 942.35
+          },
+          "stroke": {
+            "value": "#666"
+          },
+          "strokeWidth": {
+            "value": 2.376
+          },
+          "strokeDash": {
+            "value": [
+              13.308,
+              7.605
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 247.153
+          },
+          "y": {
+            "value": 942.35
+          },
+          "x2": {
+            "value": 269.967
+          },
+          "y2": {
+            "value": 942.35
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.852
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 247.153
+          },
+          "y": {
+            "value": 1167.322
+          },
+          "text": {
+            "value": "0"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 74.146
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 235.746
+          },
+          "y": {
+            "value": 763.956
+          },
+          "text": {
+            "value": "20"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 74.146
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 247.153
+          },
+          "y": {
+            "value": 763.956
+          },
+          "x2": {
+            "value": 1505.732
+          },
+          "y2": {
+            "value": 763.956
+          },
+          "stroke": {
+            "value": "#666"
+          },
+          "strokeWidth": {
+            "value": 2.376
+          },
+          "strokeDash": {
+            "value": [
+              13.308,
+              7.605
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 247.153
+          },
+          "y": {
+            "value": 763.956
+          },
+          "x2": {
+            "value": 269.967
+          },
+          "y2": {
+            "value": 763.956
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.852
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 499.021
+          },
+          "y": {
+            "value": 1167.322
+          },
+          "text": {
+            "value": "20"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 74.146
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 499.021
+          },
+          "y": {
+            "value": 51.332
+          },
+          "x2": {
+            "value": 499.021
+          },
+          "y2": {
+            "value": 1119.793
+          },
+          "stroke": {
+            "value": "#666"
+          },
+          "strokeWidth": {
+            "value": 2.376
+          },
+          "strokeDash": {
+            "value": [
+              13.308,
+              7.605
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 499.021
+          },
+          "y": {
+            "value": 1119.793
+          },
+          "x2": {
+            "value": 499.021
+          },
+          "y2": {
+            "value": 1096.979
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.852
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 235.746
+          },
+          "y": {
+            "value": 585.562
+          },
+          "text": {
+            "value": "40"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 74.146
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 247.153
+          },
+          "y": {
+            "value": 585.562
+          },
+          "x2": {
+            "value": 1505.732
+          },
+          "y2": {
+            "value": 585.562
+          },
+          "stroke": {
+            "value": "#666"
+          },
+          "strokeWidth": {
+            "value": 2.376
+          },
+          "strokeDash": {
+            "value": [
+              13.308,
+              7.605
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 247.153
+          },
+          "y": {
+            "value": 585.562
+          },
+          "x2": {
+            "value": 269.967
+          },
+          "y2": {
+            "value": 585.562
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.852
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 750.889
+          },
+          "y": {
+            "value": 1167.322
+          },
+          "text": {
+            "value": "40"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 74.146
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 750.889
+          },
+          "y": {
+            "value": 51.332
+          },
+          "x2": {
+            "value": 750.889
+          },
+          "y2": {
+            "value": 1119.793
+          },
+          "stroke": {
+            "value": "#666"
+          },
+          "strokeWidth": {
+            "value": 2.376
+          },
+          "strokeDash": {
+            "value": [
+              13.308,
+              7.605
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 750.889
+          },
+          "y": {
+            "value": 1119.793
+          },
+          "x2": {
+            "value": 750.889
+          },
+          "y2": {
+            "value": 1096.979
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.852
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 235.746
+          },
+          "y": {
+            "value": 407.169
+          },
+          "text": {
+            "value": "60"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 74.146
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 247.153
+          },
+          "y": {
+            "value": 407.169
+          },
+          "x2": {
+            "value": 1505.732
+          },
+          "y2": {
+            "value": 407.169
+          },
+          "stroke": {
+            "value": "#666"
+          },
+          "strokeWidth": {
+            "value": 2.376
+          },
+          "strokeDash": {
+            "value": [
+              13.308,
+              7.605
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 247.153
+          },
+          "y": {
+            "value": 407.169
+          },
+          "x2": {
+            "value": 269.967
+          },
+          "y2": {
+            "value": 407.169
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.852
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1002.757
+          },
+          "y": {
+            "value": 1167.322
+          },
+          "text": {
+            "value": "60"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 74.146
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1002.757
+          },
+          "y": {
+            "value": 51.332
+          },
+          "x2": {
+            "value": 1002.757
+          },
+          "y2": {
+            "value": 1119.793
+          },
+          "stroke": {
+            "value": "#666"
+          },
+          "strokeWidth": {
+            "value": 2.376
+          },
+          "strokeDash": {
+            "value": [
+              13.308,
+              7.605
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1002.757
+          },
+          "y": {
+            "value": 1119.793
+          },
+          "x2": {
+            "value": 1002.757
+          },
+          "y2": {
+            "value": 1096.979
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.852
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 235.746
+          },
+          "y": {
+            "value": 228.775
+          },
+          "text": {
+            "value": "80"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 74.146
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 247.153
+          },
+          "y": {
+            "value": 228.775
+          },
+          "x2": {
+            "value": 1505.732
+          },
+          "y2": {
+            "value": 228.775
+          },
+          "stroke": {
+            "value": "#666"
+          },
+          "strokeWidth": {
+            "value": 2.376
+          },
+          "strokeDash": {
+            "value": [
+              13.308,
+              7.605
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 247.153
+          },
+          "y": {
+            "value": 228.775
+          },
+          "x2": {
+            "value": 269.967
+          },
+          "y2": {
+            "value": 228.775
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.852
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1254.624
+          },
+          "y": {
+            "value": 1167.322
+          },
+          "text": {
+            "value": "80"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 74.146
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1254.624
+          },
+          "y": {
+            "value": 51.332
+          },
+          "x2": {
+            "value": 1254.624
+          },
+          "y2": {
+            "value": 1119.793
+          },
+          "stroke": {
+            "value": "#666"
+          },
+          "strokeWidth": {
+            "value": 2.376
+          },
+          "strokeDash": {
+            "value": [
+              13.308,
+              7.605
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1254.624
+          },
+          "y": {
+            "value": 1119.793
+          },
+          "x2": {
+            "value": 1254.624
+          },
+          "y2": {
+            "value": 1096.979
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.852
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 235.746
+          },
+          "y": {
+            "value": 50.381
+          },
+          "text": {
+            "value": "100"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 74.146
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1506.492
+          },
+          "y": {
+            "value": 1167.322
+          },
+          "text": {
+            "value": "100"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 74.146
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 77.948
+          },
+          "y": {
+            "value": 133.082
+          },
+          "text": {
+            "value": "실"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.442
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 77.948
+          },
+          "y": {
+            "value": 207.228
+          },
+          "text": {
+            "value": "질"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.442
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 77.948
+          },
+          "y": {
+            "value": 313.694
+          },
+          "text": {
+            "value": "소"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.442
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 77.948
+          },
+          "y": {
+            "value": 389.741
+          },
+          "text": {
+            "value": "득"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.442
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 77.948
+          },
+          "y": {
+            "value": 463.887
+          },
+          "text": {
+            "value": "의"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.442
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 77.948
+          },
+          "y": {
+            "value": 572.254
+          },
+          "text": {
+            "value": "누"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.442
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 77.948
+          },
+          "y": {
+            "value": 646.4
+          },
+          "text": {
+            "value": "적"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.442
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 77.948
+          },
+          "y": {
+            "value": 749.064
+          },
+          "text": {
+            "value": "증"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.442
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 77.948
+          },
+          "y": {
+            "value": 825.111
+          },
+          "text": {
+            "value": "가"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.442
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 77.948
+          },
+          "y": {
+            "value": 899.256
+          },
+          "text": {
+            "value": "율"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 68.442
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 76.047
+          },
+          "y": {
+            "value": 981.007
+          },
+          "text": {
+            "value": "(%)"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 74.146
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 874.541
+          },
+          "y": {
+            "value": 1268.085
+          },
+          "text": {
+            "value": "글로벌 소득분위"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 66.541
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 247.153
+          },
+          "y": {
+            "value": 1268.085
+          },
+          "text": {
+            "value": "최하위"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.64
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1501.929
+          },
+          "y": {
+            "value": 1268.085
+          },
+          "text": {
+            "value": "최상위"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 64.64
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 461.986
+          },
+          "y": {
+            "value": 1266.184
+          },
+          "x2": {
+            "value": 375.482
+          },
+          "y2": {
+            "value": 1266.184
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.662
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 375.482
+          },
+          "y": {
+            "value": 1266.184
+          },
+          "shape": {
+            "value": "triangle-right"
+          },
+          "angle": {
+            "value": 180.0
+          },
+          "size": {
+            "value": 813.276324
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1285.195
+          },
+          "y": {
+            "value": 1266.184
+          },
+          "x2": {
+            "value": 1369.798
+          },
+          "y2": {
+            "value": 1266.184
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.662
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 1369.798
+          },
+          "y": {
+            "value": 1266.184
+          },
+          "shape": {
+            "value": "triangle-right"
+          },
+          "angle": {
+            "value": 0.0
+          },
+          "size": {
+            "value": 813.276324
+          },
+          "fill": {
+            "value": "black"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "percentile",
+            "field": "percentile"
+          },
+          "y": {
+            "scale": "growth",
+            "field": "growth"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.844
+          },
+          "interpolate": {
+            "value": "linear"
+          }
+        }
+      },
+      "from": {
+        "data": "income"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "percentile",
+            "field": "percentile"
+          },
+          "y": {
+            "scale": "growth",
+            "field": "growth"
+          },
+          "size": {
+            "value": 573.84
+          },
+          "fill": {
+            "value": "black"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 0.0
+          }
+        }
+      },
+      "from": {
+        "data": "income"
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "percentile",
+            "field": "percentile"
+          },
+          "y": {
+            "scale": "growth",
+            "field": "growth"
+          },
+          "size": {
+            "value": 8327.66
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 6.464
+          },
+          "strokeDash": {
+            "value": [
+              13.308,
+              7.605
+            ]
+          }
+        }
+      },
+      "from": {
+        "data": "focus"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "percentile",
+            "field": "percentile"
+          },
+          "y": {
+            "scale": "growth",
+            "field": "growth"
+          },
+          "text": {
+            "field": "label"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 79.849
+          },
+          "dx": {
+            "signal": "datum.dx*1.901"
+          },
+          "dy": {
+            "signal": "datum.dy*1.901"
+          }
+        }
+      },
+      "from": {
+        "data": "focus"
+      }
+    }
+  ],
+  "scales": [
+    {
+      "name": "percentile",
+      "type": "linear",
+      "domain": [
+        0,
+        100
+      ],
+      "range": [
+        247.153,
+        1506.492
+      ],
+      "zero": false
+    },
+    {
+      "name": "growth",
+      "type": "linear",
+      "domain": [
+        -20,
+        100
+      ],
+      "range": [
+        1120.744,
+        50.381
+      ],
+      "zero": false
+    }
+  ],
+  "data": [
+    {
+      "name": "income",
+      "values": [
+        {
+          "percentile": 5,
+          "growth": -2.4,
+          "label": "A",
+          "dx": 49,
+          "dy": -35
+        },
+        {
+          "percentile": 10,
+          "growth": 49.5,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 15,
+          "growth": 56.4,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 20,
+          "growth": 64.8,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 25,
+          "growth": 68,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 30,
+          "growth": 66.2,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 35,
+          "growth": 69.1,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 40,
+          "growth": 71.8,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 45,
+          "growth": 71.2,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 50,
+          "growth": 80,
+          "label": "B",
+          "dx": 0,
+          "dy": -51
+        },
+        {
+          "percentile": 55,
+          "growth": 66.7,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 60,
+          "growth": 70,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 65,
+          "growth": 61.5,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 70,
+          "growth": 38.6,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 75,
+          "growth": -4,
+          "label": "C",
+          "dx": 17,
+          "dy": -46
+        },
+        {
+          "percentile": 80,
+          "growth": -1.4,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 85,
+          "growth": 6.4,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 90,
+          "growth": 18.4,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 95,
+          "growth": 30.2,
+          "label": "",
+          "dx": 0,
+          "dy": -46
+        },
+        {
+          "percentile": 100,
+          "growth": 59.7,
+          "label": "D",
+          "dx": -25,
+          "dy": -46
+        }
+      ]
+    },
+    {
+      "name": "focus",
+      "source": "income",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.label != \"\""
+        }
+      ]
+    }
+  ]
+}

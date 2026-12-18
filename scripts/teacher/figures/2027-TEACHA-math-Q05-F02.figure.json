@@ -1,0 +1,308 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 2518,
+    "height": 1648
+  },
+  "background": "white",
+  "description": "복소수 계수 이차방정식 대화 요약 · 학생 발언의 오류와 응답 빈칸을 보존. 말풍선 위치와 크기, 본문 편집.",
+  "signals": [
+    {
+      "name": "letterSize",
+      "value": 72,
+      "description": "대화 글씨 크기"
+    }
+  ],
+  "data": [
+    {
+      "name": "chat",
+      "values": [
+        {
+          "speaker": "A",
+          "y": 91,
+          "w": 1620,
+          "h": 151,
+          "message": "이차방정식 x² − 4ix − 13 = 0을 만들었어."
+        },
+        {
+          "speaker": "B",
+          "y": 282,
+          "w": 1685,
+          "h": 262,
+          "message": "근의 공식으로 풀면 x = 2i ± 3이네.\n두 허근을 갖는데 판별식의 값은 얼마야?"
+        },
+        {
+          "speaker": "A",
+          "y": 584,
+          "w": 805,
+          "h": 151,
+          "message": "판별식은 36이야."
+        },
+        {
+          "speaker": "B",
+          "y": 776,
+          "w": 1575,
+          "h": 260,
+          "message": "배운 내용과 다른 것 같아. 다시 확인해 봐.\n오늘 배운 내용에 따르면 (      ㉡      )."
+        },
+        {
+          "speaker": "A",
+          "y": 1075,
+          "w": 1620,
+          "h": 484,
+          "message": "나도 그렇게 생각해. 선생님도 ㉢ 방정식\nx² − 4ix − 13 = 0은 적절하지 않다고 하셔.\n새 이차방정식 (      ㉣      )(으)로 바꿔서\n다시 해 보자."
+        }
+      ],
+      "transform": [
+        {
+          "type": "formula",
+          "as": "x",
+          "expr": "datum.speaker==='A'?398:2139-datum.w"
+        },
+        {
+          "type": "formula",
+          "as": "cy",
+          "expr": "datum.y+datum.h/2"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "name": "대화창 테두리",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 13
+          },
+          "y": {
+            "value": 13
+          },
+          "width": {
+            "value": 2491
+          },
+          "height": {
+            "value": 1621
+          },
+          "fill": {
+            "value": "#ccc"
+          },
+          "cornerRadius": {
+            "value": 145
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 5
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "흰 여백",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 23
+          },
+          "y": {
+            "value": 23
+          },
+          "width": {
+            "value": 2471
+          },
+          "height": {
+            "value": 1601
+          },
+          "fill": {
+            "value": "white"
+          },
+          "cornerRadius": {
+            "value": 136
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "대화창",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 51
+          },
+          "y": {
+            "value": 51
+          },
+          "width": {
+            "value": 2415
+          },
+          "height": {
+            "value": 1545
+          },
+          "fill": {
+            "value": "#ccc"
+          },
+          "cornerRadius": {
+            "value": 108
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 4
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "말풍선",
+      "from": {
+        "data": "chat"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "field": "x"
+          },
+          "y": {
+            "field": "y"
+          },
+          "width": {
+            "field": "w"
+          },
+          "height": {
+            "field": "h"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "cornerRadius": {
+            "value": 36
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 4
+          }
+        }
+      }
+    },
+    {
+      "type": "path",
+      "name": "발화 방향",
+      "from": {
+        "data": "chat"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.speaker==='A'?datum.x+3:datum.x+datum.w-3"
+          },
+          "y": {
+            "field": "cy"
+          },
+          "path": {
+            "signal": "datum.speaker==='A'?'M 0 -12 Q -30 -5 -60 -12 Q -30 18 0 15':'M 0 -12 Q 30 -5 60 -12 Q 30 18 0 15'"
+          },
+          "stroke": {
+            "value": "#191919"
+          },
+          "strokeWidth": {
+            "value": 4
+          },
+          "fill": {
+            "value": "white"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "학생",
+      "from": {
+        "data": "chat"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.speaker==='A'?199:2322"
+          },
+          "y": {
+            "field": "cy"
+          },
+          "text": {
+            "signal": "'학생 '+datum.speaker"
+          },
+          "fontSize": {
+            "value": 78
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "AppleGothic, Times New Roman"
+          },
+          "fill": {
+            "value": "#191919"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "발언",
+      "from": {
+        "data": "chat"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x+34"
+          },
+          "y": {
+            "signal": "datum.y+77"
+          },
+          "text": {
+            "field": "message"
+          },
+          "fontSize": {
+            "signal": "letterSize"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "AppleGothic, Times New Roman"
+          },
+          "fill": {
+            "value": "#191919"
+          },
+          "lineBreak": {
+            "value": "\n"
+          },
+          "lineHeight": {
+            "value": 111
+          }
+        }
+      }
+    }
+  ]
+}

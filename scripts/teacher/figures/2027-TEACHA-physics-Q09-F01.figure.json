@@ -1,0 +1,307 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1212,
+    "height": 1526
+  },
+  "background": "white",
+  "description": "부피 배수를 바꾸면 A와 부피 눈금이, 압력 간격을 바꾸면 C와 p₁ 눈금이 함께 움직입니다. 압력은 상대 높이이며 p₁의 실제 값은 정하지 않습니다.",
+  "signals": [
+    {"name": "volumeRatio", "description": "A의 부피 (V₀ 배수)", "value": 8, "bind": {"input": "range", "min": 3, "max": 9, "step": 0.1}},
+    {"name": "pressureSpan", "description": "압력 간격 배율", "value": 1, "bind": {"input": "range", "min": 0.25, "max": 1.15, "step": 0.01}},
+    {"name": "ax", "update": "scale('V',volumeRatio)"},
+    {"name": "bx", "update": "scale('V',1)"},
+    {"name": "by", "update": "scale('p',0)"},
+    {"name": "cy", "update": "scale('p',pressureSpan)"},
+    {"name": "diagonal", "update": "atan2(ax-bx,cy-by)"}
+  ],
+  "plot": {
+    "left": 93.15,
+    "bottom": 1412.9,
+    "right": 1188,
+    "top": 38
+  },
+  "data": [
+    {
+      "name": "states",
+      "values": [
+        {"state": "A", "dx": 52, "dy": 5},
+        {"state": "B", "dx": 41, "dy": 54},
+        {"state": "C", "dx": 55, "dy": -9}
+      ],
+      "transform": [
+        {"type": "formula", "as": "V", "expr": "datum.state==='A' ? volumeRatio : 1"},
+        {"type": "formula", "as": "p", "expr": "datum.state==='C' ? pressureSpan : 0"}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "V",
+      "type": "linear",
+      "domain": [1, 8],
+      "range": [278.18, 904.8],
+      "zero": false
+    },
+    {
+      "name": "p",
+      "type": "linear",
+      "domain": [0, 1],
+      "range": [1228.2, 291.65]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 93.15},
+          "y": {"value": 1412.9},
+          "x2": {"value": 1158},
+          "y2": {"value": 1412.9},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 93.15},
+          "y": {"value": 1412.9},
+          "x2": {"value": 93.15},
+          "y2": {"value": 69},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": 1187.6,
+      "y": 1412.9,
+      "direction": "right",
+      "shape": "curved",
+      "length": 41,
+      "width": 25
+    },
+    {
+      "type": "arrowhead",
+      "x": 93.15,
+      "y": 38,
+      "direction": "up",
+      "shape": "curved",
+      "length": 41,
+      "width": 25
+    },
+    {
+      "type": "axisBreak",
+      "orient": "horizontal",
+      "start": 75,
+      "end": 111.5,
+      "at": 1320.6,
+      "phase": 0.25,
+      "amplitude": 4.6,
+      "gap": 10.7,
+      "strokeWidth": 3.3
+    },
+    {
+      "type": "axisBreak",
+      "orient": "vertical",
+      "start": 1395,
+      "end": 1431,
+      "at": 185.5,
+      "phase": 0.25,
+      "amplitude": 4.6,
+      "gap": 10.7,
+      "strokeWidth": 3.3
+    },
+    {
+      "type": "plotSeries",
+      "from": {
+        "data": "states"
+      },
+      "x": "V",
+      "y": "p",
+      "projections": {
+        "left": {
+          "reduce": "min",
+          "encode": {
+            "stroke": {"value": "black"},
+            "strokeWidth": {"value": 2.5},
+            "strokeDash": {
+              "value": [12.5, 8.3]
+            }
+          }
+        },
+        "bottom": {
+          "reduce": "min",
+          "encode": {
+            "stroke": {"value": "black"},
+            "strokeWidth": {"value": 2.5},
+            "strokeDash": {
+              "value": [12.5, 8.3]
+            }
+          }
+        }
+      },
+      "line": {
+        "encode": {
+          "interpolate": {"value": "linear-closed"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 6.8}
+        }
+      },
+      "points": {
+        "encode": {
+          "fill": {"value": "black"},
+          "size": {"value": 576},
+          "strokeWidth": {"value": 0}
+        }
+      },
+      "labels": {
+        "text": {
+          "field": "state"
+        },
+        "encode": {
+          "dx": {
+            "field": "dx"
+          },
+          "dy": {
+            "field": "dy"
+          },
+          "fontSize": {"value": 82},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"signal": "(ax+bx)/2-28"},
+      "y": {"signal": "by"},
+      "direction": "left",
+      "shape": "curved",
+      "length": 56,
+      "width": 35
+    },
+    {
+      "type": "arrowhead",
+      "x": {"signal": "bx"},
+      "y": {"signal": "(by+cy)/2-28"},
+      "direction": "up",
+      "shape": "curved",
+      "length": 56,
+      "width": 35
+    },
+    {
+      "type": "arrowhead",
+      "x": {"signal": "(ax+bx)/2+28*sin(diagonal)"},
+      "y": {"signal": "(by+cy)/2-28*cos(diagonal)"},
+      "direction": {"signal": "diagonal*180/PI"},
+      "shape": "curved",
+      "length": 56,
+      "width": 35
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 34},
+          "y": {"value": 57},
+          "text": {"value": "*p*"},
+          "fontSize": {"value": 82},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 44},
+          "y": {"signal": "cy"},
+          "text": {"value": "*p*_{1}"},
+          "fontSize": {"value": 82},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 44},
+          "y": {"signal": "by-11"},
+          "text": {"value": "*p*_{0}"},
+          "fontSize": {"value": 82},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 65},
+          "y": {"value": 1445},
+          "text": {"value": "0"},
+          "fontSize": {"value": 82},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "bx"},
+          "y": {"value": 1464},
+          "text": {"value": "*V*_{0}"},
+          "fontSize": {"value": 82},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "ax"},
+          "y": {"value": 1464},
+          "text": {"signal": "volumeRatio+'*V*_{0}'"},
+          "fontSize": {"value": 82},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 1167},
+          "y": {"value": 1464},
+          "text": {"value": "*V*"},
+          "fontSize": {"value": 82},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "black"}
+        }
+      }
+    }
+  ]
+}

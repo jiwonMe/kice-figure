@@ -1,0 +1,85 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1897,
+    "height": 192
+  },
+  "background": "white",
+  "description": "모호한 전체에서 시작하는 세 단계 · 단계 이름과 위치, 노드 간 연결 편집.",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "name": "단계 흐름도",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 4,
+      "nodes": [
+        {
+          "id": "step0",
+          "x": 262,
+          "y": 96,
+          "width": 496,
+          "height": 166,
+          "corner": 35,
+          "label": {
+            "text": "모호한 전체",
+            "fontSize": 80,
+            "font": "AppleGothic"
+          }
+        },
+        {
+          "id": "step1",
+          "x": 949,
+          "y": 96,
+          "width": 496,
+          "height": 166,
+          "corner": 35,
+          "label": {
+            "text": "2단계",
+            "fontSize": 80,
+            "font": "AppleGothic"
+          }
+        },
+        {
+          "id": "step2",
+          "x": 1636,
+          "y": 96,
+          "width": 496,
+          "height": 166,
+          "corner": 35,
+          "label": {
+            "text": "3단계",
+            "fontSize": 80,
+            "font": "AppleGothic"
+          }
+        }
+      ],
+      "links": [
+        {
+          "id": "link0",
+          "from": "step0",
+          "to": "step1",
+          "exit": "right",
+          "entry": "left",
+          "startGap": 58,
+          "endGap": 58,
+          "headSize": 34,
+          "headWidth": 46,
+          "strokeWidth": 20
+        },
+        {
+          "id": "link1",
+          "from": "step1",
+          "to": "step2",
+          "exit": "right",
+          "entry": "left",
+          "startGap": 58,
+          "endGap": 58,
+          "headSize": 34,
+          "headWidth": 46,
+          "strokeWidth": 20
+        }
+      ]
+    }
+  ]
+}

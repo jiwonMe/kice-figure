@@ -3,14 +3,16 @@ import { illustrationPreviews } from './illustration/sample-previews.ts'
 import { buildImageIndex } from './build-visual-index.ts'
 import { buildCompanion, creationModule } from '../scripts/chatgpt/bundle.ts'
 import { mapTerms } from '../src/assistant/geography.ts'
+import { figureParameters } from '../src/workspace/figure-parameters.ts'
 import { figureTerms } from '../src/assistant/references.ts'
 import { assetPreviews } from './assets/asset-previews.ts'
 import { figureFormats } from './science-catalog.ts'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import type { Entry } from './assets/library-data'
 import { referenceInventory } from '../scripts/references/inventory.ts'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const root = import.meta.dirname
@@ -18,32 +20,54 @@ const repo = resolve(root, '..')
 
 // The checkout may use NFC or NFD filenames. Keep static URLs independent
 // of local filenames, and only expose files named in the reference index.
-function library(web: boolean): Plugin {
+function library(web: boolean, local: boolean): Plugin {
   const { rows, fixtures: examples, ids, original } = referenceInventory(repo)
   const files = new Map<string, string>()
-  const names = new Set(ids)
+  // KICE teacher originals are opt-in, local study material, never build assets.
+  const teacher = resolve(repo, 'test-results/teacher')
+  const teacherIndex = resolve(teacher, 'index.json')
+  const previews = resolve(repo, 'scripts/teacher/previews')
+  const withOriginals = local && existsSync(teacherIndex)
+  const extra: Omit<Entry, 'editable'>[] = web
+    ? JSON.parse(readFileSync(withOriginals ? teacherIndex : resolve(previews, 'index.json'), 'utf8'))
+    : []
+  const drawings = new Map(ids.map((id) => [id, resolve(examples, id + '.figure.json')]))
+  for (const { id } of extra) {
+    if (!/^2027-TEACH[AB]-[a-z]+-Q\d{2}-[FT]\d{2}$/.test(id)) throw Error('Invalid teacher reference ID')
+    files.set(id + '.png', resolve(withOriginals ? teacher : previews, id + '.png'))
+    drawings.set(id, resolve(repo, 'scripts/teacher/figures', id + '.figure.json'))
+    if (withOriginals) files.set(id + '.layers.json', resolve(teacher, id + '.layers.json'))
+  }
+  const parameterCounts = new Map<string, number>()
   const formats = new Map<string, string[]>()
   const terms = new Map<string, string>()
-  for (const id of names) {
-    const doc = JSON.parse(readFileSync(resolve(examples, id + '.figure.json'), 'utf8'))
+  for (const [id, path] of drawings) {
+    files.set(id + '.json', path)
+    const doc = JSON.parse(readFileSync(path, 'utf8'))
     const types = figureFormats(doc.marks ?? [])
-    terms.set(id, [figureTerms(doc.marks ?? []), mapTerms(doc.marks ?? [])].filter(Boolean).join(' '))
+    const parameters = id.includes('-TEACH') ? figureParameters(doc) : []
+    if (parameters.length) parameterCounts.set(id, parameters.length)
+    terms.set(id, [figureTerms(doc.marks ?? []), mapTerms(doc.marks ?? []), ...parameters.map(p => p.label)].filter(Boolean).join(' '))
     if (types.length) formats.set(id, types)
   }
-  const catalog = rows.map((entry) => {
-    const { id, file: _file, ...row } = entry
-    files.set(id + '.png', resolve(repo, original(entry)))
-    if (names.has(id)) files.set(id + '.json', resolve(examples, id + '.figure.json'))
+  const sources = rows.map((entry) => {
+    files.set(entry.id + '.png', resolve(repo, original(entry)))
+    const { file: _file, ...row } = entry
+    return row
+  })
+  const catalog = [...sources, ...extra].map((row) => {
+    const { id } = row
     return {
       ...row,
       id,
-      editable: names.has(id),
+      editable: files.has(id + '.json'),
       terms: terms.get(id),
+      parameterCount: parameterCounts.get(id),
       format: formats.get(id)?.[0],
       formats: formats.get(id),
     }
   })
-  if ([...names].some((id) => !files.has(id + '.json'))) throw Error('Unindexed figure in examples/reference')
+  if (ids.some((id) => !files.has(id + '.png'))) throw Error('Unindexed figure in examples/reference')
   for (const name of ['coast', 'cart', 'finno-korean']) {
     files.set(name + '.figure.json', resolve(repo, 'examples/illustrations', name + '.figure.json'))
   }
@@ -78,7 +102,7 @@ function library(web: boolean): Plugin {
     },
   }
 }
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, command, isPreview }) => ({
   root,
   css: {
     postcss: {
@@ -97,7 +121,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     tailwindcss(),
-    library(mode !== 'desktop'),
+    library(mode !== 'desktop', command === 'serve' && !isPreview),
     mode !== 'desktop' && tutorials(),
     assetPreviews(),
     {
