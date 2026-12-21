@@ -1,19 +1,29 @@
 import type { MathDiagramMark as Sheet } from '../../src/math/types'
-import { readSource, checkWidth, maxSourceLength } from '../../src/math/source'
+import { readSource, checkWidth, maxSourceLength, setDirective } from '../../src/math/source'
+import { readSharedSource } from '../../src/math/shared-source'
 import { download } from '../model'
-import { loadMath, peekMath, type Output } from './math-runtime'
+import { loadMath, peekMath, previewMath, type Output } from './math-runtime'
 
 export function readMathFile(file: File) {
   if (file.size > maxSourceLength * 4) throw Error('수학 원본은 60,000자까지 열 수 있습니다.')
   return file.text().then((t) => t.replace(/^\uFEFF/, '').trimEnd())
 }
-export async function mathDocument(raw: string) {
+export async function mathDocument(raw: string, shared = false) {
   const mm = checkWidth(readSource(raw).mm)
   const width = Math.round((mm * 300) / 25.4)
   const m: Sheet = { type: 'mathDiagram', x: 0, y: 0, width, dsl: raw }
+  // Opening a link does not grant permission to send an unfamiliar formula
+  // to Upmath. Keep the installed outlines, or use local MathJax if needed.
+  if (shared && (await previewMath(m, raw)).scene.fallback)
+    m.dsl = setDirective(raw, 'mathRenderer', '"mathjax"')
   const { scene, dsl } = await loadMath(m)
   m.dsl = dsl
   return { figureVersion: 1, page: { width, height: Math.round(scene.height) }, background: 'white', marks: [m] }
+}
+export async function sharedMathExample(hash: string) {
+  const source = await readSharedSource(hash)
+  const code = /^#\s*@code:\s*([A-Z]{2,4}-\d{2})\s*$/m.exec(source)?.[1]
+  return { title: code ? 'KICEDraw · ' + code : 'KICEDraw', figure: await mathDocument(source, true) }
 }
 export async function mathExample(code: string) {
   const { mathEntry } = await import('../../src/math/library')

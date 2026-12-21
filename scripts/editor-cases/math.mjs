@@ -1,7 +1,25 @@
 import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
+import {gzipSync} from "node:zlib";
 
 export default {
+  async mathKicedrawLink({page, get}) {
+    const open = async (dsl) => {
+      const hash = "#kicedraw=v1." + gzipSync(dsl).toString("base64url");
+      await page.goto("http://figure.test/editor?new" + hash);
+      await page.locator(".mc-direct [data-part=axisLabel]").first().waitFor();
+      await page.waitForURL("http://figure.test/editor");
+      return get();
+    };
+    const source = '# @code: CAL-03\n@printWidthMm: 78\n@axes: xMin=-3, xMax=4, yMin=-5, yMax=4\n' +
+      '# 새 조건\n@let: rightRoot = 2.4\nf: Function("(x+1)*(x-${rightRoot})", xMin=-2, xMax=3)';
+    const mark = await open(source);
+    assert.equal(mark.dsl, source);
+    assert.equal(mark.width, Math.round(78 * 300 / 25.4));
+    const fallback = await open(source + '\n---annotations---\nt: Text(x=0, y=1, text="$k_{97343}$", isLatex=true)');
+    assert.match(fallback.dsl, /@mathRenderer: "mathjax"/);
+    assert.match(fallback.dsl, /rightRoot = 2.4/);
+  },
   async mathAxes({page, wait, drag, get, shot}) {
     await page.goto("http://figure.test/?math=mathAxes");
     const part = (id, k) => page.locator('.mc-direct [data-part="' + k + '"][data-mid="' + id + '"]');

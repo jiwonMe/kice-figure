@@ -3,6 +3,7 @@ import { imageDocument } from '../render'
 import type { ReferenceImage } from './Reference'
 import { subjectArea } from '../../src/workspace/product-events'
 import { metric } from '../workspace/analytics'
+import { sharedSourcePrefix } from '../../src/math/shared-source'
 
 export type Entry = {
   id: string
@@ -67,6 +68,8 @@ export function libraryLink(id: string, mode: OpenMode) {
 
 export function linkedExample() {
   const params = new URL(location.href).searchParams
+  if (location.hash.startsWith(sharedSourcePrefix))
+    return { mode: 'open' as const, id: 'KICEDraw', math: true, shared: location.hash }
   if (params.has('math')) return { mode: 'open' as const, id: params.get('math')!, math: true }
   const mode: OpenMode = params.has('recreate') ? 'blank' : 'open'
   const id = params.get(mode === 'open' ? 'figure' : 'recreate')
@@ -76,6 +79,7 @@ export function linkedExample() {
 export function clearEntryLink() {
   const url = new URL(location.href)
   url.pathname = '/editor'
+  if (url.hash.startsWith(sharedSourcePrefix)) url.hash = ''
   for (const key of ['editor', 'math', 'figure', 'recreate', 'new', 'library']) {
     if (url.searchParams.has(key)) url.searchParams.delete(key)
   }

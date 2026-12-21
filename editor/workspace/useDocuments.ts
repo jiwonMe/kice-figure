@@ -245,9 +245,9 @@ export function useDocuments() {
         return tab
       }
       if (link.math) {
-        showStartup('수학 작도 예제를 여는 중…', count + 1, total)
-        const { mathExample } = await import('../math/files')
-        const { title, figure } = await mathExample(link.id)
+        showStartup(link.shared ? 'KICEDraw 도면을 여는 중…' : '수학 작도 예제를 여는 중…', count + 1, total)
+        const { mathExample, sharedMathExample } = await import('../math/files')
+        const { title, figure } = link.shared ? await sharedMathExample(link.shared) : await mathExample(link.id)
         const tab = await prepare(title, Promise.resolve(figure))
         tab.seed.entry = 'example'
         return tab
@@ -317,7 +317,9 @@ export function useDocuments() {
         } catch {
           if (!live) return
           editorError('library')
-          warn('연결된 도판을 열 수 없습니다. 기출 라이브러리에서 다시 선택하세요.')
+          warn(link.shared
+            ? 'KICEDraw 도면을 열 수 없습니다. 전체 링크를 다시 복사하거나 .kicedraw 원본을 열어 주세요.'
+            : '연결된 도판을 열 수 없습니다. 기출 라이브러리에서 다시 선택하세요.')
         }
       }
       if (!tabs.length) {
