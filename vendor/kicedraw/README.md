@@ -1,10 +1,11 @@
 # KICEDraw Playground
 
-[공개된 ClassGeo 브라우저 엔진과 고지문](https://github.com/jiwonMe/kicedraw-skills/tree/b9f289156a3168ddbeeb92b528ed1d9475275011/web/public/playground-engine)을 사용한다. [준비 스크립트](../../scripts/math/prepare-engine.mjs)가 빌드 전에 이 폴더의 캐시, 인접한 `kicedraw-skills` 체크아웃, 고정된 공개 버전을 차례로 확인하고 두 파일의 SHA-256을 검증한다.
+[KICEDraw 1.1.2의 ClassGeo 브라우저 엔진과 고지문](https://github.com/jiwonMe/kicedraw-skills/tree/3234ae2c96a93e2a89efddda0b09a74724ac10ba/web/public/playground-engine)을 사용한다. [준비 스크립트](../../scripts/math/prepare-engine.mjs)가 빌드 전에 이 폴더의 캐시, 인접한 `kicedraw-skills` 체크아웃, 고정된 공개 버전을 차례로 확인하고 두 파일의 SHA-256을 검증한다.
+
+공개 엔진이 내보내는 `viewport`를 사용해 인쇄와 같은 좌표계로 편집한다. 수능 프리셋에서 영문 한 글자인 축 이름은 수식 이탤릭체로, 원점은 정체로 조판한 벡터 윤곽을 사용한다.
 
 준비할 때 아래 변경을 적용하고 각 단계의 SHA-256을 검사한다.
 
-- 내보내기 결과에 ClassGeo가 이미 계산한 `viewport`를 포함한다. 프레임·축·자유점이 없는 도면에서도 인쇄와 같은 좌표계로 편집할 수 있다.
 - 함수와 직선·원·다른 함수의 교점을 구할 때 이웃한 탐색 구간은 정확히 같은 경계를 공유한다. `(min + i * step) + step`과 `min + (i + 1) * step` 사이에서 근을 놓쳐 두 교점이 한 점으로 합쳐지는 문제를 방지한다. 마지막 구간에는 정의역의 오른쪽 끝을 쓴다. [교점 회귀 검사](../../test/math/intersection-grid.test.ts)에서 소수인 근의 위치와 순서를 확인한다.
 - 엔진에 포함된 Upmath SVG 파서를 통해 인쇄용 수식을 등록할 수 있게 한다. 기존 엔진에 있는 수식이 우선한다.
 

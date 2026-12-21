@@ -1,6 +1,17 @@
-import {appendDeclarations, freeId, quote, readSource, splitArguments, tidy, unquote, type Source} from "./source.js";
+import {
+  appendDeclarations,
+  axisLetter,
+  axisText,
+  freeId,
+  quote,
+  readSource,
+  splitArguments,
+  tidy,
+  unquote,
+  type Source,
+} from "./source.js";
 import {coordinates} from "./coordinates.js";
-import {axisText, displayLabel, rowLabel, setAxes, updateLabel} from "./edit.js";
+import {displayLabel, rowLabel, setAxes, updateLabel} from "./edit.js";
 import type {Frame, Vec} from "./types.js";
 
 export const endpoints = ["xMin", "xMax", "yMin", "yMax"] as const;
@@ -74,9 +85,8 @@ export function editAxisLabel(
     if (id !== "axis_" + key) lines.splice(lines.findIndex((line) => line.startsWith("@axes:")) + 1, 0, prefix + id);
     base = lines.join("\n");
   }
-  const math = name.length > 2 && name.startsWith("$") && name.endsWith("$");
-  const latin = /^[a-zA-Z]$/.test(name);
-  const text = latin ? (key === "originLabel" ? "$\\mathrm{" + name + "}$" : "$" + name + "$") : name;
+  const text = axisLetter(key, name);
+  const math = text.length > 2 && text.startsWith("$") && text.endsWith("$");
   const row =
     id +
     ": Text(x=" +
@@ -86,7 +96,7 @@ export function editAxisLabel(
     ", text=" +
     quote(text) +
     ", visible=true, isLatex=" +
-    (math || latin) +
+    math +
     ", fontSize=14)";
   return {dsl: appendDeclarations(base, [], [row]), ids: [id]};
 }

@@ -263,6 +263,29 @@ export function setAnnotation(dsl: string, id: string, fields: Fields) {
   );
 }
 
+// A moved caption becomes a Text row. If its conventional ID was taken,
+// the editor records the allocated ID without changing ClassGeo syntax.
+export function axisText(s: Source, key: string) {
+  const prefix = "# kice axis " + key + ": ";
+  const id = s.lines.find((line) => line.startsWith(prefix))?.slice(prefix.length).trim() ?? "axis_" + key;
+  const row = s.byId.get(id);
+  return row?.kind === "Text" ? row : undefined;
+}
+
+export function axisLetter(key: string, name: string) {
+  if (!/^[A-Za-z]$/.test(name)) return name;
+  return key === "originLabel" ? pointLabel(name) : "$" + name + "$";
+}
+
+export function placedAxisLabel(s: Source, row: Declaration, name: string) {
+  const axes = s.meta.get("axes");
+  if (!axes || !/^[A-Za-z]$/.test(name)) return name;
+  const {fields} = splitArguments(axes.value);
+  for (const key of ["xLabel", "yLabel", "originLabel"])
+    if (fields[key] === '""' && axisText(s, key) === row) return axisLetter(key, name);
+  return name;
+}
+
 /** The runtime accepts the print width as an option. Blank its directive in
  * place to preserve diagnostic line numbers. */
 export function engineInput(source: Source, engine: "upmath" | "mathjax") {
@@ -273,11 +296,19 @@ export function engineInput(source: Source, engine: "upmath" | "mathjax") {
     if (/^\s*@(let|solve)\s*:/.test(line) && line.includes("#")) return fragments(line, "#")[0];
     return line;
   });
-  // The print preset makes hatched strokes opaque, even with a fillOpacity.
-  // Composite the ink onto paper before print conversion. Preserve the source,
-  // line numbers, and any expressions controlled by the solver.
   for (const q of source.rows) {
     const f = q.fields;
+    // Older files can contain a moved axis caption retyped as plain text.
+    // Restore its math style for rendering without rewriting the source.
+    if (q.kind === "Text" && f.isLatex !== "true") {
+      const raw = unquote(f.text);
+      const text = placedAxisLabel(source, q, raw);
+      if (text !== raw) lines[q.index] = formatRow(q, {text: quote(text), isLatex: true});
+      continue;
+    }
+    // The print preset makes hatched strokes opaque, even with a fillOpacity.
+    // Composite the ink onto paper before print conversion. Preserve the source,
+    // line numbers, and any expressions controlled by the solver.
     if (q.kind !== "FillRegion" || unquote(f.pattern) !== "hatch") continue;
     const opacity = +f.fillOpacity,
       color = +(f.fillColor ?? 2328304);

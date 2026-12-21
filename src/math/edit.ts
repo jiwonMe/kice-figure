@@ -1,9 +1,11 @@
 import {
   appendDeclarations,
+  axisText,
   formatFields,
   formatRow,
   freeId,
   isFree,
+  placedAxisLabel,
   pointKinds,
   pointLabel,
   quote,
@@ -106,7 +108,7 @@ export function updateLabel(dsl: string, id: string, raw: string, length = false
   const s = readSource(dsl),
     q = s.byId.get(id);
   if (!q) throw Error(id + " 객체를 찾을 수 없습니다.");
-  const text = raw.trim();
+  const text = q.kind === "Text" ? placedAxisLabel(s, q, raw.trim()) : raw.trim();
   const math = text.startsWith("$") && text.endsWith("$") && text.length > 2;
   const value = quote(text);
   if (q.kind === "Text") {
@@ -215,19 +217,6 @@ export function expandFrame(dsl: string, frame: Frame, factor = 1.2) {
     height: height * factor,
   });
 }
-// A moved caption becomes a Text row. If its conventional ID was taken,
-// remember the allocated ID without giving it a new meaning in ClassGeo.
-export function axisText(s: Source, key: string) {
-  const prefix = "# kice axis " + key + ": ";
-  const id =
-    s.lines
-      .find((line) => line.startsWith(prefix))
-      ?.slice(prefix.length)
-      .trim() ?? "axis_" + key;
-  const row = s.byId.get(id);
-  return row?.kind === "Text" ? row : undefined;
-}
-
 export function setAxes(dsl: string, enabled: boolean, update: Fields = {}) {
   const s = readSource(dsl),
     f = s.frame ?? {x: -5, y: -3.5, width: 10, height: 7};

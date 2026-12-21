@@ -8,14 +8,14 @@ import {setTimeout as delay} from "node:timers/promises";
 
 setDefaultAutoSelectFamilyAttemptTimeout(3500);
 
-const revision = "b9f289156a3168ddbeeb92b528ed1d9475275011";
+const revision = "3234ae2c96a93e2a89efddda0b09a74724ac10ba";
 const release = "web/public/playground-engine";
 const target = resolve(import.meta.dirname, "../../vendor/kicedraw");
 const sibling = resolve(target, "../../../kicedraw-skills", release);
 const url = "https://raw.githubusercontent.com/jiwonMe/kicedraw-skills/" + revision + "/" + release + "/";
 const hashes = {
-  "classgeo.mjs": "b9bc1cc11974bbd6d9795e1ade8884303a85910f87aa2bc74d408fbd2d938bc8",
-  "NOTICE.txt": "a49f5d337f70840b50b59590faa864f02d0f0154a6e1e94a73d513b1ad552fcd",
+  "classgeo.mjs": "d3552c246bc712d1d2ee965df31c44a71f982c52e35bd2477dde204232ddd92f",
+  "NOTICE.txt": "7755a38883ff26e947773527b3b8b2acd5372286f9af5901e55fdf4fcfb0f456",
 };
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 async function local(path, expected) {
@@ -39,7 +39,7 @@ async function download(name, retry = true) {
 // used in both the function/circle and function/function scans.
 const scans = [
   ["u<a;u++){let h=e.min+u*Q,f=h+Q,p=T(h)", "u<a;u++){let h=e.min+u*Q,f=u+1===a?e.max:e.min+(u+1)*Q,p=T(h)", 1],
-  ["Q<i;Q++){let T=e.min+Q*s,l=T+s,u=a(T)", "Q<i;Q++){let T=e.min+Q*s,l=Q+1===i?e.max:e.min+(Q+1)*s,u=a(T)", 2],
+  ["Q<r;Q++){let T=e.min+Q*s,l=T+s,u=a(T)", "Q<r;Q++){let T=e.min+Q*s,l=Q+1===r?e.max:e.min+(Q+1)*s,u=a(T)", 2],
 ];
 function tuneGrid(source) {
   for (const [old, replacement, count] of scans) {
@@ -49,20 +49,17 @@ function tuneGrid(source) {
   return source;
 }
 
-// The public exporter computes the final viewport, then drops it from
-// its return value. Keep that same transform for editor hit testing. The
-// original DSL stays untouched. Pin BOTH sides of the
-// change so an upstream update cannot silently break coordinate mapping.
-const adaptedHash = "c73b8af36f166dc89425d4471a50f6cb06712b5b990c92326c4353c0284595ee";
-const gridHash = "5bad44cc82b0beabb2e009257ef73a9de561304db62b73027cca39e2b99862e4";
-const viewportHash = "4abafc3666f84c99252d8a2371aab58204cc287726856c75fb256e3dfdce7a55";
+// The public build now returns the export viewport and outlines axis
+// captions itself. Pin the two remaining local adaptations separately.
+const adaptedHash = "2aa4c27b60a8ca0326b1a5c5de17ea05e5bbb9290c2939bbd05244ac55359695";
+const gridHash = "09c40361df60c46d4e21974747514e500746986fe2509841cbee5769d181497e";
 
 // Pass the same geometry-only parser used by the online renderer. Neither
 // the original response nor its script or network references are retained.
 const formulaAdapter = [
   "export function registerPrintFormula(formula, source){",
-  "const ink=uA(source);",
-  "if(!wd.has(formula))wd.set(formula,ink);",
+  "const ink=yA(source);",
+  "if(!Gd.has(formula))Gd.set(formula,ink);",
   "return ink;",
   "}",
 ].join("");
@@ -75,11 +72,7 @@ function adaptEngine(bytes) {
   return patched;
 }
 function fixGrid(bytes) {
-  const before = "return{svg:V,width:x.outWidth";
-  const after = "return{svg:V,viewport:x.exportViewport,width:x.outWidth";
-  const viewport = Buffer.from(bytes).toString("utf8").replace(before, after);
-  if (hash(viewport) !== viewportHash) throw Error("Review KICEDraw viewport adapter for " + revision);
-  const patched = Buffer.from(tuneGrid(viewport));
+  const patched = Buffer.from(tuneGrid(Buffer.from(bytes).toString("utf8")));
   if (hash(patched) !== gridHash) throw Error("Review KICEDraw intersection adapter for " + revision);
   return patched;
 }
@@ -89,7 +82,7 @@ async function prepare([name, expected]) {
   if (await local(path, engine ? adaptedHash : expected)) return;
   // Also accept a previously cached, verified upstream build offline.
   let bytes =
-    (engine && ((await local(path, gridHash)) || (await local(path, viewportHash)) || (await local(path, expected)))) ||
+    (engine && ((await local(path, gridHash)) || (await local(path, expected)))) ||
     (await local(resolve(sibling, name), expected));
   if (!bytes) {
     bytes = await download(name);

@@ -6,6 +6,13 @@ export default {
     await page.goto("http://figure.test/?math=mathAxes");
     const part = (id, k) => page.locator('.mc-direct [data-part="' + k + '"][data-mid="' + id + '"]');
     const sheet = async () => (await get()).dsl;
+    await part("xLabel", "axisLabel").waitFor();
+    const saved = page.waitForEvent("download");
+    await page.locator(".mc-inspector").getByRole("button", {name: "SVG", exact: true}).click();
+    const svg = await readFile(await (await saved).path(), "utf8");
+    assert.doesNotMatch(svg, /<text\b/);
+    assert.equal(svg.match(/data-math-renderer="upmath"/g)?.length, 3);
+    await shot("math-axis-outlines");
     await part("xLabel", "axisLabel").dblclick();
     const input = page.locator(".mc-inline");
     await input.fill("t");

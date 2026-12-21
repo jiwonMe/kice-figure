@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import {DOMParser} from "@xmldom/xmldom";
 import {axesInfo, axisNames, editAxisLabel, setAxisName, stretchAxis} from "../../src/math/axes.js";
-import {setAxes} from "../../src/math/edit.js";
+import {setAxes, updateLabel} from "../../src/math/edit.js";
 import {inspectMath} from "../../src/math/inspect.js";
 import {clearOrigin} from "../../src/math/origin.js";
 import {mathPresets} from "../../src/math/presets.js";
@@ -14,6 +15,52 @@ function output(dsl: string) {
   return {dsl, ...r, inspection: inspectMath(m, r), axes: axesInfo(readSource(dsl), r.labels)};
 }
 const blank = mathPresets.mathAxes.dsl;
+test("axis labels have the same portable outlines as math x, y and upright O in both renderers", () => {
+  const glyphs = (svg: string) =>
+    Array.from(new DOMParser().parseFromString(svg, "image/svg+xml").documentElement!.getElementsByTagName("svg"))
+      .map((g) => Array.from(g.getElementsByTagName("path"), (p) => p.getAttribute("d")));
+  for (const renderer of ["upmath", "mathjax"]) {
+    const dsl = `@mathRenderer: "${renderer}"\n${blank}`;
+    const axes = output(dsl);
+    const formulas = output(
+      setAxes(dsl, true, {showLabels: false}) +
+        '\n---annotations---\nx1: Text(x=1, y=1, text="$x$", isLatex=true)' +
+        '\ny1: Text(x=2, y=1, text="$y$", isLatex=true)' +
+        '\no1: Text(x=3, y=1, text="$\\mathrm{O}$", isLatex=true)',
+    );
+    assert.equal(axes.scene.renderer, renderer);
+    assert.equal(axes.labels.length, 3);
+    assert(axes.scene.items.every((q) => q.kind === "path"));
+    const outlines = glyphs(axes.svg);
+    assert.equal(outlines.length, 3);
+    assert(outlines.every((paths) => paths.length > 0));
+    assert.deepEqual(outlines, glyphs(formulas.svg));
+    assert.deepEqual(
+      axes.axes!.labels.map((c) => c.value),
+      ["x", "y", "O"],
+    );
+    for (const b of axes.labels) {
+      assert(b.width > 0 && b.height > 0 && b.x >= 0 && b.y >= 0);
+      assert(b.x + b.width <= axes.scene.width && b.y + b.height <= axes.scene.height);
+    }
+  }
+});
+
+test("editing a moved axis name as a bare letter keeps its math style and position", () => {
+  const a = output(blank);
+  const moved = editAxisLabel(blank, a.axes!.labels[0], a.inspection.frame!, a.scene, "x", {x: -12, y: 6});
+  const b = output(moved.dsl);
+  const renamed = output(setAxisName(b.dsl, "xLabel", "y", b));
+  const restored = output(updateLabel(renamed.dsl, moved.ids[0], "x"));
+  assert.deepEqual(restored.scene.items, b.scene.items);
+  assert.deepEqual(restored.labels, b.labels);
+  const {text, isLatex} = readSource(renamed.dsl).byId.get(moved.ids[0])!.fields;
+  assert.equal(text, '"$y$"');
+  assert.equal(isLatex, "true");
+  const plain = b.dsl.replace('text="$x$"', 'text="x"').replace("isLatex=true", "isLatex=false");
+  assert.deepEqual(output(plain).scene.items, b.scene.items);
+});
+
 test("axis grips snap the selected endpoint only and preserve increasing bounds", () => {
   const a = output(stretchAxis(blank, "xMax", 3.67, 0.25));
   assert.deepEqual(a.axes?.bounds, {xMin: -4.5, xMax: 3.75, yMin: -3, yMax: 2.8});
@@ -83,6 +130,8 @@ test("a preexisting Text with the conventional axis id is not changed by edit, h
   assert.equal(output(off).labels.length, 1);
   const changed = setAxisName(b.dsl, "xLabel", "t", b);
   assert(changed.includes(other));
+  assert.equal(readSource(changed).byId.get("axis_xLabel2")!.fields.text, '"$t$"');
+  assert.deepEqual(output(changed).scene.items, b.scene.items);
   assert.equal(output(changed).labels.length, 4);
   const empty = setAxisName(changed, "xLabel", "", b);
   assert(empty.includes(other));

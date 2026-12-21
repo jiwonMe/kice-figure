@@ -2,7 +2,7 @@
 
 ## KICEDraw
 
-Our math library includes [KICEDraw catalogue and reproduction examples](https://github.com/jiwonMe/kicedraw-skills/tree/b9f289156a3168ddbeeb92b528ed1d9475275011/skills/kicedraw/references) with their original print widths. The editor uses the [KICEDraw Playground engine](https://github.com/jiwonMe/kicedraw-skills/tree/b9f289156a3168ddbeeb92b528ed1d9475275011/web/public/playground-engine). See [the engine's notices](https://github.com/jiwonMe/kicedraw-skills/blob/b9f289156a3168ddbeeb92b528ed1d9475275011/web/public/playground-engine/NOTICE.txt) and [build instructions](vendor/kicedraw/README.md).
+Our math library includes [KICEDraw catalogue and reproduction examples](https://github.com/jiwonMe/kicedraw-skills/tree/b9f289156a3168ddbeeb92b528ed1d9475275011/skills/kicedraw/references) with their original print widths. The editor uses the [KICEDraw Playground engine](https://github.com/jiwonMe/kicedraw-skills/tree/3234ae2c96a93e2a89efddda0b09a74724ac10ba/web/public/playground-engine). See [the engine's notices](https://github.com/jiwonMe/kicedraw-skills/blob/3234ae2c96a93e2a89efddda0b09a74724ac10ba/web/public/playground-engine/NOTICE.txt) and [build instructions](vendor/kicedraw/README.md).
 
 ### svgpath
 
