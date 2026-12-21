@@ -45,15 +45,17 @@ export default {
     await jump.click();
     assert.equal(page.url(), home + "#download");
     assert.equal(await section.locator(".download-version").innerText(), `Figure Studio ${version} 프리뷰`);
-    assert.match(await section.innerText(), /Apple 공증 전.*자체 서명/);
+    assert.match(await section.innerText(), /Apple 공증을 받았습니다/);
+    assert.doesNotMatch(await section.innerText(), /자체 서명|테스트 버전|EXE/);
     assert.equal(await link(page, "릴리스 노트").getAttribute("href"), releases + "/tag/v" + version);
     assert.equal(await link(page, "SHA-256 체크섬").getAttribute("href"), files + "SHA256SUMS.txt");
     const downloads = section.locator(".download-files a");
     assert.equal(await section.locator('a[target="_blank"][rel~="noopener"]').count(), 4);
-    assert.deepEqual(await downloads.evaluateAll(nodes => nodes.map(a => a.href)), [
-      files + "Figure-Studio-" + version + "-mac-universal.dmg",
-      files + "Figure-Studio-" + version + "-windows-x64-arm64.exe",
-    ]);
+    assert.equal(await link(section, "macOS 다운로드, Apple Silicon · Intel, DMG").getAttribute("href"),
+      files + "Figure-Studio-" + version + "-mac-universal.dmg");
+    const windows = link(section, "Windows 다운로드, x64, Microsoft Store");
+    assert.equal(await windows.getAttribute("href"), "https://apps.microsoft.com/detail/9p74d0qjkvvm?hl=ko-KR&gl=KR");
+    assert.match(await windows.innerText(), /Microsoft Store/);
     await shot("home-download");
     for (const width of [980, 821, 390, 320]) {
       await page.setViewportSize({width, height: 844});

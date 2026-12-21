@@ -1,13 +1,19 @@
 import { useEffect } from 'react'
 import { ArrowUpRight, Download, Laptop, Monitor } from 'lucide-react'
 
-// Pin the files and notes together. GitHub's "latest" URL skips prereleases.
+// Pin the DMG and notes together. GitHub's "latest" URL skips prereleases.
 const version = '0.1.4'
 const releases = 'https://github.com/jiwonMe/figure-studio-releases/releases'
 const files = `${releases}/download/v${version}/`
 const packages = [
-  { label: 'macOS', icon: Laptop, detail: 'Apple Silicon · Intel', format: 'DMG', file: `Figure-Studio-${version}-mac-universal.dmg` },
-  { label: 'Windows', icon: Monitor, detail: 'x64 · ARM64', format: 'EXE', file: `Figure-Studio-${version}-windows-x64-arm64.exe` },
+  {
+    label: 'macOS', icon: Laptop, detail: 'Apple Silicon · Intel', action: 'DMG', actionIcon: Download,
+    href: `${files}Figure-Studio-${version}-mac-universal.dmg`,
+  },
+  {
+    label: 'Windows', icon: Monitor, detail: 'x64', action: 'Microsoft Store', actionIcon: ArrowUpRight,
+    href: 'https://apps.microsoft.com/detail/9p74d0qjkvvm?hl=ko-KR&gl=KR',
+  },
 ]
 
 export function Downloads() {
@@ -29,15 +35,15 @@ export function Downloads() {
       </div>
       <div>
         <div className="download-files">
-          {packages.map(({ label, icon: Icon, detail, format, file }) => (
-            <a key={file} href={files + file} target="_blank" rel="noopener noreferrer" aria-label={`${label} 다운로드, ${detail}, ${format}`}>
+          {packages.map(({ label, icon: Icon, detail, action, actionIcon: ActionIcon, href }) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} 다운로드, ${detail}, ${action}`}>
               <Icon size={25} strokeWidth={1.7} />
               <span>{label}<small>{detail}</small></span>
-              <span>{format} <Download size={18} /></span>
+              <span>{action} <ActionIcon size={18} /></span>
             </a>
           ))}
         </div>
-        <p className="download-warning">macOS 앱과 DMG는 Apple 공증을 받았습니다. Windows 설치 파일은 자체 서명된 테스트 버전으로, 설치나 실행이 제한될 수 있습니다.</p>
+        <p className="download-warning">macOS 앱과 DMG는 Apple 공증을 받았습니다.</p>
       </div>
     </section>
   )

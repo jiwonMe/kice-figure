@@ -853,7 +853,8 @@ h1 {
 .download-files a > span:last-child { gap: 12px; margin-left: auto; letter-spacing: 0; }
 .download-files a:is(:hover, :focus-visible) { color: var(--accent); }
 .download-files a > span svg { transition: transform .2s; }
-.download-files a:hover > span svg { transform: translateY(3px); }
+.download-files a:hover > span .lucide-download { transform: translateY(3px); }
+.download-files a:hover > span .lucide-arrow-up-right { transform: translate(2px, -2px); }
 .download-warning { font-size: 14px; margin-top: 17px; }
 @media (max-width: 760px) {
   .home-download { width: min(88%, 480px); grid-template-columns: 1fr; gap: 28px; padding-block: 72px; }
