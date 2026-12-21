@@ -303,7 +303,8 @@ export default {
     const part = (id, type) => dialog.locator('[data-mid="' + id + '"][data-part="' + type + '"]');
     const input = (name) => panel.getByRole("textbox", {name, exact: true});
     await button("좌표축 범위와 이름").click();
-    await drag(part("yLabel", "axisLabel"), 14, 17);
+    const nativeY = await part("yLabel", "axisLabel").boundingBox();
+    await drag(part("yLabel", "axisLabel"), -18, 17);
     await part("axis_yLabel", "label").waitFor();
     const yName = input("세로축 이름");
     assert.equal(await yName.inputValue(), "$y$");
@@ -313,6 +314,8 @@ export default {
       return [b.x + b.width / 2, b.y + b.height / 2];
     };
     const [x0, y0] = await center();
+    closeTo(x0, nativeY.x + nativeY.width / 2 - 18);
+    closeTo(y0, nativeY.y + nativeY.height / 2 + 17);
     await write(yName, "$v$");
     await wait(320);
     assert.equal(await yName.inputValue(), "$v$");

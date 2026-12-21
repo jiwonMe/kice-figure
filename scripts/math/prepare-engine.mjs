@@ -8,14 +8,14 @@ import {setTimeout as delay} from "node:timers/promises";
 
 setDefaultAutoSelectFamilyAttemptTimeout(3500);
 
-const revision = "3234ae2c96a93e2a89efddda0b09a74724ac10ba";
+const revision = "cd03c8b1f8d68b9f11b335639e3a11f375af2b64";
 const release = "web/public/playground-engine";
 const target = resolve(import.meta.dirname, "../../vendor/kicedraw");
 const sibling = resolve(target, "../../../kicedraw-skills", release);
 const url = "https://raw.githubusercontent.com/jiwonMe/kicedraw-skills/" + revision + "/" + release + "/";
 const hashes = {
-  "classgeo.mjs": "d3552c246bc712d1d2ee965df31c44a71f982c52e35bd2477dde204232ddd92f",
-  "NOTICE.txt": "7755a38883ff26e947773527b3b8b2acd5372286f9af5901e55fdf4fcfb0f456",
+  "classgeo.mjs": "590c0e7219625a65327fd4962099080117cf7c5ee5db8e1c6e7145c5aaf32439",
+  "NOTICE.txt": "aab40ec099b04e935699c426523f8a63565ff019cac87e7783eaa83b4e173429",
 };
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 async function local(path, expected) {
@@ -51,15 +51,15 @@ function tuneGrid(source) {
 
 // The public build now returns the export viewport and outlines axis
 // captions itself. Pin the two remaining local adaptations separately.
-const adaptedHash = "2aa4c27b60a8ca0326b1a5c5de17ea05e5bbb9290c2939bbd05244ac55359695";
-const gridHash = "09c40361df60c46d4e21974747514e500746986fe2509841cbee5769d181497e";
+const adaptedHash = "57308acc1cc8a442f4c0a6ee6bc9265f0956c9fa3f4fc064e86b5f3e561549a5";
+const gridHash = "08c39ae585d5e26eeb89eb548c5a1618f59b9c829ee53549bc6763fe6d9cf26b";
 
 // Pass the same geometry-only parser used by the online renderer. Neither
 // the original response nor its script or network references are retained.
 const formulaAdapter = [
   "export function registerPrintFormula(formula, source){",
-  "const ink=yA(source);",
-  "if(!Gd.has(formula))Gd.set(formula,ink);",
+  "const ink=bA(source);",
+  "if(!qd.has(formula))qd.set(formula,ink);",
   "return ink;",
   "}",
 ].join("");

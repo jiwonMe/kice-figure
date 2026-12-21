@@ -2,12 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {DOMParser} from "@xmldom/xmldom";
 import {axesInfo, axisNames, editAxisLabel, setAxisName, stretchAxis} from "../../src/math/axes.js";
+import {coordinates} from "../../src/math/coordinates.js";
 import {setAxes, updateLabel} from "../../src/math/edit.js";
 import {inspectMath} from "../../src/math/inspect.js";
 import {clearOrigin} from "../../src/math/origin.js";
 import {mathPresets} from "../../src/math/presets.js";
 import {renderMathSync} from "../../src/math/render.js";
-import {readSource} from "../../src/math/source.js";
+import {readSource, setDirective} from "../../src/math/source.js";
 
 function output(dsl: string) {
   const m = {type: "mathDiagram" as const, x: 0, y: 0, width: 750, dsl};
@@ -43,6 +44,39 @@ test("axis labels have the same portable outlines as math x, y and upright O in 
       assert(b.width > 0 && b.height > 0 && b.x >= 0 && b.y >= 0);
       assert(b.x + b.width <= axes.scene.width && b.y + b.height <= axes.scene.height);
     }
+  }
+});
+
+test("print spacing follows the exam plots across sheet widths and both typesetters", () => {
+  for (const renderer of ["upmath", "mathjax"]) {
+    for (const width of [45, 60, 90]) {
+      const dsl = setDirective(setDirective(blank, "mathRenderer", '"' + renderer + '"'), "printWidthMm", width);
+      const a = output(dsl);
+      const {xMax, yMax} = a.axes!.bounds;
+      const c = coordinates(a.inspection.frame!, a.scene);
+      const tip = c.canvas({x: xMax, y: yMax});
+      const origin = c.canvas({x: 0, y: 0});
+      const [x, y, o] = a.labels;
+      const mm = (d: number) => (d * width) / a.scene.width;
+      assert(Math.abs(mm(tip.x - x.x - x.width)) < 0.1);
+      assert(Math.abs(mm(x.y - origin.y) - 1.3) < 0.1);
+      assert(Math.abs(mm(origin.x - y.x - y.width) - 0.8) < 0.1);
+      assert(Math.abs(mm(y.y - tip.y) - 0.2) < 0.1);
+      assert(Math.abs(mm(origin.x - o.x - o.width) - 0.8) < 0.1);
+      assert(Math.abs(mm(o.y - origin.y) - 0.8) < 0.1);
+    }
+  }
+});
+
+test("cleared names restored as formulas start at the same print positions", () => {
+  const original = output(blank);
+  for (const {key, value, box} of original.axes!.labels) {
+    const cleared = output(setAxisName(blank, key, "", original));
+    const formula = key === "originLabel" ? "$\\mathrm{O}$" : "$" + value + "$";
+    const restored = output(setAxisName(cleared.dsl, key, formula, cleared));
+    const placed = restored.labels.at(-1)!;
+    assert(Math.abs(placed.x + placed.width / 2 - box.x - box.width / 2) < 2);
+    assert(Math.abs(placed.y + placed.height / 2 - box.y - box.height / 2) < 2);
   }
 });
 
@@ -90,14 +124,26 @@ test("native captions stay bound, free or typeset captions hide and return with 
   assert.match(off, /axis_xLabel: Text\(.*visible=false/);
   assert.equal(output(setAxes(off, true)).labels.length, 3);
 });
-test("auto placement moves a colliding O once and respects a manually placed or renamed origin", () => {
-  assert.equal(clearOrigin(output(blank)), undefined);
+test("a native O avoids the graph without detaching from the origin", () => {
+  const empty = output(blank);
+  assert.equal(clearOrigin(empty), undefined);
   const sine = blank + '\nf: Function("sin(x)", xMin=-4, xMax=4)\n';
-  const adjusted = clearOrigin(output(sine));
+  const plot = output(sine);
+  const o = coordinates(plot.inspection.frame!, plot.scene).canvas({x: 0, y: 0});
+  assert(empty.labels[2].x + empty.labels[2].width < o.x);
+  assert(plot.labels[2].x > o.x && plot.labels[2].y > o.y);
+  assert.equal(clearOrigin(plot), undefined);
+  assert.deepEqual(axisNames(readSource(sine))[2], {key: "originLabel", value: "O", id: undefined});
+});
+
+test("the editor can clear a crowded origin once and respects a manually placed or renamed caption", () => {
+  // Both diagonals reach into all four positions immediately beside the origin.
+  const crowded = blank + '\nf: Function("x", xMin=-0.25, xMax=0.25)\ng: Function("-x", xMin=-0.25, xMax=0.25)';
+  const adjusted = clearOrigin(output(crowded));
   assert(adjusted);
   assert.match(adjusted, /axis_originLabel: Text/);
   assert.equal(clearOrigin(output(adjusted)), undefined);
-  assert.equal(clearOrigin(output(setAxes(sine, true, {originLabel: '"P"'}))), undefined);
+  assert.equal(clearOrigin(output(setAxes(crowded, true, {originLabel: '"P"'}))), undefined);
 });
 
 test("renaming an axis in the inspector edits its positioned caption in place, including formulas", () => {

@@ -1,8 +1,10 @@
 # KICEDraw Playground
 
-[KICEDraw 1.1.2의 ClassGeo 브라우저 엔진과 고지문](https://github.com/jiwonMe/kicedraw-skills/tree/3234ae2c96a93e2a89efddda0b09a74724ac10ba/web/public/playground-engine)을 사용한다. [준비 스크립트](../../scripts/math/prepare-engine.mjs)가 빌드 전에 이 폴더의 캐시, 인접한 `kicedraw-skills` 체크아웃, 고정된 공개 버전을 차례로 확인하고 두 파일의 SHA-256을 검증한다.
+[KICEDraw 1.1.3의 ClassGeo 브라우저 엔진과 고지문](https://github.com/jiwonMe/kicedraw-skills/tree/cd03c8b1f8d68b9f11b335639e3a11f375af2b64/web/public/playground-engine)을 사용한다. [준비 스크립트](../../scripts/math/prepare-engine.mjs)가 빌드 전에 이 폴더의 캐시, 인접한 `kicedraw-skills` 체크아웃, 고정된 공개 버전을 차례로 확인하고 두 파일의 SHA-256을 검증한다.
 
 공개 엔진이 내보내는 `viewport`를 사용해 인쇄와 같은 좌표계로 편집한다. 수능 프리셋에서 영문 한 글자인 축 이름은 수식 이탤릭체로, 원점은 정체로 조판한 벡터 윤곽을 사용한다.
+
+축 이름의 기본 간격은 [2023~2027학년도 수능·모의평가 도판](../../reference/math/README.md)에서 두 축 이름을 분리해 잴 수 있는 39개의 중앙값에 맞췄다. [2027학년도 수능 공통 4번](../../reference/math/2027/2027-CSAT-math_common-Q04-F01.png)처럼 *x*의 오른쪽 끝은 화살촉 끝에 맞추고 위쪽은 가로축에서 약 1.3 mm 띄운다. *y*의 오른쪽 끝은 세로축에서 왼쪽으로 약 0.8 mm, 위쪽은 화살촉 끝에서 아래로 약 0.2 mm 떨어진다. O는 39개 중 32개에서 원점 왼쪽 아래에 놓였다. [출력 검사](../../test/math/axes.test.ts)에서 인쇄 폭과 수식 조판 방식을 바꿔도 이 간격이 유지되는지 확인한다.
 
 준비할 때 아래 변경을 적용하고 각 단계의 SHA-256을 검사한다.
 

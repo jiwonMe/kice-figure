@@ -12,6 +12,12 @@ export default {
     const svg = await readFile(await (await saved).path(), "utf8");
     assert.doesNotMatch(svg, /<text\b/);
     assert.equal(svg.match(/data-math-renderer="upmath"/g)?.length, 3);
+    const xTip = await part("xMax", "axisEnd").boundingBox();
+    const yTip = await part("yMax", "axisEnd").boundingBox();
+    const xName = await part("xLabel", "axisLabel").boundingBox();
+    const yName = await part("yLabel", "axisLabel").boundingBox();
+    assert(xName.y > xTip.y + xTip.height / 2 && xName.x + xName.width < xTip.x + xTip.width);
+    assert(yName.x + yName.width < yTip.x + yTip.width / 2 && yName.y > yTip.y);
     await shot("math-axis-outlines");
     await part("xLabel", "axisLabel").dblclick();
     const input = page.locator(".mc-inline");
@@ -224,7 +230,10 @@ export default {
     await modal.locator("form button[type=submit]").click();
     await modal.locator("[data-mid=f][data-part=body]").waitFor();
     await wait();
-    await modal.locator('[data-mid="axis_originLabel"][data-part="label"]').waitFor();
+    const origin = modal.locator('[data-mid="originLabel"][data-part="axisLabel"]');
+    await origin.waitFor();
+    const vertical = await modal.locator('[data-mid="yMax"][data-part="axisEnd"]').boundingBox();
+    assert((await origin.boundingBox()).x > vertical.x + vertical.width / 2);
     await shot("math-function");
     await btn("예제").click();
     await modal.getByLabel("작도 예제 검색").fill("2028 19번");

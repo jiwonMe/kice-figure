@@ -2,6 +2,7 @@ import {
   appendDeclarations,
   axisLetter,
   axisText,
+  checkWidth,
   freeId,
   quote,
   readSource,
@@ -124,18 +125,19 @@ export function setAxisName(dsl: string, key: CaptionKey, raw: string, layout?: 
   if (!layout || !frame || !axes) throw Error("축 이름에 수식을 넣으려면 좌표축과 작도 영역을 먼저 설정하세요.");
   let caption = axes.labels.find((v) => v.key === key);
   if (!caption) {
-    // Empty captions have no rendered box. Start at the corresponding
-    // axis tip and leave space for its arrow, as on a new drawing.
+    // A deleted caption has no measured box. Approximate the 9pt glyph
+    // centre in print mm when the inspector restores it as a formula.
     const {xMax, yMax} = axes.bounds;
     const c = coordinates(frame, layout.scene);
     const p = c.canvas({x: key === "xLabel" ? xMax : 0, y: key === "yLabel" ? yMax : 0});
-    const gap = Math.max(12, layout.scene.width * 0.02);
+    const unitsPerMm = layout.scene.width / checkWidth(s.mm);
+    const [dx, dy] = {xLabel: [0.95, 2.1], yLabel: [1.65, 1.3], originLabel: [2.05, 2.05]}[key];
     caption = {
       key,
       value,
       box: {
-        x: p.x + (key === "originLabel" ? -gap : gap),
-        y: p.y + (key === "yLabel" ? -gap : gap),
+        x: p.x + (p.x < (dx + 1) * unitsPerMm ? dx : -dx) * unitsPerMm,
+        y: p.y + (layout.scene.height - p.y < (dy + 1.3) * unitsPerMm ? -dy : dy) * unitsPerMm,
         width: 0,
         height: 0,
       },
