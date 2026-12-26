@@ -2263,5 +2263,6 @@
  "레이어 ID를 확인하세요.": "Check the layer ID.",
  "수정 명령이 8 MiB를 넘습니다.": "The edit command exceeds 8 MiB.",
  "도판이 변경되었습니다. get_canvas로 다시 확인하세요.": "The figure has changed. Check again with get_canvas.",
- "이용 약관": "Terms of use"
+ "이용 약관": "Terms of use",
+ "개인정보 처리방침": "Privacy Policy"
 }

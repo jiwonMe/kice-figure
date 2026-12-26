@@ -102,10 +102,10 @@ function library(web: boolean, local: boolean): Plugin {
     },
   }
 }
-// Vercel serves the language-specific terms without the extension (vercel.json).
+// Vercel serves the language-specific legal pages without the extension (vercel.json).
 function legalPages(): Plugin {
   const clean = (req: { url?: string }, _res: unknown, next: () => void) => {
-    req.url = req.url?.replace(/^\/(ko|en)\/terms(?=$|\?)/, '/$1/terms.html')
+    req.url = req.url?.replace(/^\/(ko|en)\/(terms|privacy)(?=$|\?)/, '/$1/$2.html')
     next()
   }
   return {

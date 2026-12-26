@@ -158,6 +158,8 @@ function Home() {
         <div>
           <a href={(window.figureStudio ? 'https://www.kiceditor.com' : '') + `/${locale()}/terms`}
             target={window.figureStudio ? '_blank' : undefined} rel="noopener noreferrer">{t('이용 약관')}</a>
+          <a href={(window.figureStudio ? 'https://www.kiceditor.com' : '') + `/${locale()}/privacy`}
+            target={window.figureStudio ? '_blank' : undefined} rel="noopener noreferrer">{t('개인정보 처리방침')}</a>
           <a href="#top">{t('맨 위로 ↑')}</a>
         </div>
       </footer>

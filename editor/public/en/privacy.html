@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Figure Studio</title>
+<meta name="description" content="What information Figure Studio processes and what leaves your device">
+<link rel="canonical" href="https://www.kiceditor.com/en/privacy">
+<link rel="alternate" hreflang="ko" href="https://www.kiceditor.com/ko/privacy">
+<link rel="alternate" hreflang="en" href="https://www.kiceditor.com/en/privacy">
+<link rel="alternate" hreflang="x-default" href="https://www.kiceditor.com/en/privacy">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #1e1e1e; color: #e8e8ea; font: 16px/1.75 "Pretendard", system-ui, -apple-system, sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+  header, footer { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0; font-size: 14px; }
+  footer { margin-top: 64px; border-top: 1px solid #38383b; color: #a7a7ad; }
+  a { color: #63b3ff; text-underline-offset: 3px; }
+  header a, footer a { text-decoration: none; }
+  h1 { margin: 48px 0 4px; font-size: 34px; line-height: 1.25; letter-spacing: -0.02em; }
+  h2 { margin: 44px 0 10px; font-size: 19px; line-height: 1.4; }
+  .date { color: #a7a7ad; font-size: 14px; margin: 0; }
+  .summary { margin-top: 28px; padding: 6px 22px; border: 1px solid #38383b; border-radius: 10px; background: #252527; }
+  li { margin: 6px 0; }
+  .table { overflow-x: auto; }
+  table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid #38383b; padding: 8px 10px; text-align: left; vertical-align: top; }
+  ul { padding-left: 22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="/?lang=en">Figure Studio</a><a href="/ko/privacy" hreflang="ko" lang="ko">한국어</a></header>
+<main>
+<h1>Privacy Policy</h1>
+<p class="date">Effective December 26, 2026</p>
+<div class="summary"><ul><li>There are no accounts and no server that keeps your figures.</li><li>Figures and settings are saved in your browser or on your device.</li><li>If you use AI features, your request and images are sent to the AI provider you connect.</li><li>The website collects cookie-free visit and feature statistics, which you can turn off in the editor.</li><li>This is a translation. If it differs from the <a href="/ko/privacy">Korean version</a>, the Korean version prevails.</li></ul></div>
+<section id="scope"><h2>1. What this policy covers</h2><p>This policy applies to the Figure Studio website and web editor, the macOS and Windows apps, the local MCP server and the ChatGPT connector. The operator is the GitHub account <a href="https://github.com/jiwonMe">jiwonMe</a>. See also the <a href="/en/terms">Terms of Use</a>.</p></section>
+<section id="server"><h2>2. Information processed for the operator</h2><div class="table"><table><tr><th>Information</th><th>Purpose</th><th>Where and how long</th></tr><tr><td>Access logs (IP address, browser information, requested address and time)</td><td>Serving and securing the website</td><td>Under the policy of Vercel, the hosting provider</td></tr><tr><td>Visit and feature-usage statistics</td><td>Deciding what to improve</td><td>Vercel Web Analytics; retention under Vercel’s policy</td></tr><tr><td>Questions you send by email</td><td>Answering you</td><td>Until handled, or longer where the law requires</td></tr><tr><td>What you write in GitHub Issues</td><td>Answering you</td><td>Published publicly on GitHub and kept until deleted</td></tr></table></div><p>There is no sign-up, payment or advertising, and personal information is not sold.</p></section>
+<section id="analytics"><h2>3. Usage statistics</h2><p><a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a> uses no cookies. The editor sends only predefined items, such as opening a document, the first edit, an export, the kind of element added and the outcome category of an AI request. File names, figure content, search queries, attachments, error text, API addresses and keys, and account information are not sent.</p><p>You can turn this off under <strong>Figure Studio menu → Usage statistics settings</strong>. The editor sends no statistics when your browser signals Do Not Track or GPC. The macOS and Windows apps send no usage statistics.</p></section>
+<section id="device"><h2>4. Information saved on your device</h2><p>The following stays in your browser or on your device and is not sent to the operator.</p><ul><li>Figures in progress, autosaves, recent documents and saved elements</li><li>Settings such as language, layout and the statistics opt-out, and recently used actions</li><li>API keys you choose to save (encrypted in the browser)</li><li>For a ChatGPT connection, login tokens and the account name and identifier (the app protects them with operating-system encryption; the web connector stores a file in the <code>.kice-figure</code> folder in your home directory)</li><li>A random safety identifier for image generation</li></ul><p>Clearing the site data in your browser or deleting the app data removes them. Use <strong>Sign out</strong> on the connection screen to remove a ChatGPT connection.</p></section>
+<section id="ai"><h2>5. What AI features send</h2><p>AI features are optional. Once connected, your request, figure data and rendered images, information about the selection, and attached or reference images are sent to the provider you choose (OpenAI, or an API or image server you enter). They do not pass through an operator server.</p><p><strong>By default, a photo is sent to the connected model as soon as you attach it</strong>, to extract search terms for past exam figures. You can change this setting to send it only with a generation request, or turn it off.</p><p>Image generation requests may carry a random ID used to prevent abuse. Each provider’s policy governs retention and training use (for example, the <a href="https://openai.com/policies/privacy-policy/">OpenAI privacy policy</a>). Avoid putting other people’s personal information in figures or images.</p></section>
+<section id="other"><h2>6. Other outside transfers</h2><ul><li>Formula typesetting: by default, the source of a formula that is not already cached is sent to i.upmath.me. Switching the typesetting setting to MathJax keeps it on your device.</li><li>Local MCP server: an outside AI client you connect receives tool results, figures in the shared folder and the contents of a tab you allow it to edit, including hidden layers.</li><li>Outside links and downloads: GitHub, the Microsoft Store and exam source sites apply their own policies.</li></ul></section>
+<section id="abroad"><h2>7. Transfers outside Korea</h2><div class="table"><table><tr><th>Recipient</th><th>Country</th><th>What and when</th><th>Purpose</th></tr><tr><td>Vercel Inc.</td><td>United States and others</td><td>Access logs and usage statistics, over the network while you use the website</td><td>Hosting and statistics</td></tr><tr><td>GitHub, Inc.</td><td>United States and others</td><td>What you write in Issues and download access information, when you use those features</td><td>Support and file distribution</td></tr></table></div><p>You can turn statistics off as described above. To avoid sending website access logs, use the desktop app instead. Transfers to AI and typesetting providers go directly from your device when you use those features.</p></section>
+<section id="rights"><h2>8. Your rights</h2><p>You may ask to access, correct, delete or stop the processing of information about you by emailing <a href="mailto:park@jiwon.me">park@jiwon.me</a>. Statistics do not identify people, so it may be impossible to single out your records. In Korea you can also contact the Personal Information Infringement Report Center (call 118).</p></section>
+<section id="children"><h2>9. Children under 14</h2><p>The service does not knowingly collect personal information from children under 14. AI providers apply their own age requirements.</p></section>
+<section id="contact"><h2>10. Contact</h2><p>Privacy officer: Jiwon Park (박지원)<br>Email: <a href="mailto:park@jiwon.me">park@jiwon.me</a></p></section>
+<section id="changes"><h2>11. Changes to this policy</h2><p>Changes are posted on this page with their effective date. Changes that add information collected or purposes are announced 7 days in advance.</p></section>
+</main>
+<footer><span>© 2026 Figure Studio</span><a href="/?lang=en">Home</a></footer>
+</div>
+</body>
+</html>

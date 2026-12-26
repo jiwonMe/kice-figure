@@ -4,11 +4,15 @@
   "outputDirectory": "dist/editor",
   "redirects": [
     { "source": "/terms", "has": [{ "type": "header", "key": "accept-language", "value": "ko.*" }], "destination": "/ko/terms", "permanent": false },
-    { "source": "/terms", "destination": "/en/terms", "permanent": false }
+    { "source": "/terms", "destination": "/en/terms", "permanent": false },
+    { "source": "/privacy", "has": [{ "type": "header", "key": "accept-language", "value": "ko.*" }], "destination": "/ko/privacy", "permanent": false },
+    { "source": "/privacy", "destination": "/en/privacy", "permanent": false }
   ],
   "rewrites": [
     { "source": "/ko/terms", "destination": "/ko/terms.html" },
     { "source": "/en/terms", "destination": "/en/terms.html" },
+    { "source": "/ko/privacy", "destination": "/ko/privacy.html" },
+    { "source": "/en/privacy", "destination": "/en/privacy.html" },
     { "source": "/editor", "destination": "/index.html" },
     { "source": "/editor/", "destination": "/index.html" },
     { "source": "/tutorial", "destination": "/tutorial.html" },
