@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { useBoundaryTool } from './boundaries/useBoundaryTool'
 import { useMapPaint } from './categories/useMapPaint'
 import { resolveCategory } from '../../src/maps/categories/model'
@@ -59,7 +60,7 @@ import type { MapRegion } from '../../src/maps/map-regions'
 
 export const sequences = [
   ['latin', 'A · B · C'],
-  ['korean', '(가) · (나) · (다)'],
+  ['korean', tr('(가) · (나) · (다)')],
   ['jamo', '㉠ · ㉡ · ㉢'],
   ['circle', '① · ② · ③'],
   ['number', '1 · 2 · 3'],
@@ -183,18 +184,18 @@ export function useMapStudio(
       if (paths.length) {
         const name =
           paths.length > 1
-            ? '분기점 ' + (i + 1)
+            ? tr('분기점 {0}', (i + 1))
             : m.routes![paths[0] - 1].boundary
-              ? '경계선 ' + paths[0] + (m.routes![paths[0] - 1].from === i ? ' 시작점' : ' 끝점')
-              : '노선 ' + paths[0] + (m.routes![paths[0] - 1].from === i ? ' 출발점' : ' 도착점')
+              ? tr('경계선 {0}{1}', paths[0], (m.routes![paths[0] - 1].from === i ? tr(' 시작점') : tr(' 끝점')))
+              : tr('노선 {0}{1}', paths[0], (m.routes![paths[0] - 1].from === i ? tr(' 출발점') : tr(' 도착점')))
         return full ? name + ' · ' + pin.lon.toFixed(4) + '°, ' + pin.lat.toFixed(4) + '°' : name
       }
     }
     const city = pin && atCity(pin)
     if (city) return full ? city.name + ' · ' + city.country : city.name
     if (pin && full)
-      return '지점 ' + (pinIndex(id) + 1) + ' · ' + pin.lon.toFixed(4) + '°, ' + pin.lat.toFixed(4) + '°'
-    return pinIndex(id) >= 0 ? '지점 ' + (pinIndex(id) + 1) : id
+      return tr('지점 {0} · {1}°, {2}°', (pinIndex(id) + 1), pin.lon.toFixed(4), pin.lat.toFixed(4))
+    return pinIndex(id) >= 0 ? tr('지점 {0}', (pinIndex(id) + 1)) : id
   }
   const label = (id: string) => {
     if (pinIndex(id) >= 0) return m.pins?.[pinIndex(id)]?.label
@@ -296,7 +297,7 @@ export function useMapStudio(
     if (tool === 'border' && t !== 'border' && cancelDrag.current) cancelDrag.current()
     if ((t === 'detail' || t === 'paint') && m.type === 'worldMap' && coordinateGrid(m)) return
     if (t === 'detail' && ((m.type === 'worldMap' ? m.enlargements : m.lenses)?.length ?? 0) >= 8) {
-      notify('확대도는 여덟 개까지 놓을 수 있습니다.')
+      notify(tr('확대도는 여덟 개까지 놓을 수 있습니다.'))
       return
     }
     if (drawing && tool === t) {
@@ -375,7 +376,7 @@ export function useMapStudio(
     if (tool === 'stamp' && pinIndex(id) < 0 && !mod) {
       if (label(id)) {
         select([id])
-        notify('이미 기호가 있습니다. 더블클릭해 수정하세요.')
+        notify(tr('이미 기호가 있습니다. 더블클릭해 수정하세요.'))
         return
       }
       feature('stamp')
@@ -390,7 +391,7 @@ export function useMapStudio(
       return
     }
     select(mod || additive ? toggle(ids, id) : [id])
-    if (fromList && !byId.has(id)) notify('도곽 밖의 지역입니다. 범위를 넓혀 확인하세요.')
+    if (fromList && !byId.has(id)) notify(tr('도곽 밖의 지역입니다. 범위를 넓혀 확인하세요.'))
   }
   function remove() {
     change(removeMapItems(m, ids), [])
@@ -408,7 +409,7 @@ export function useMapStudio(
     feature('arrange')
     change(arrangeLabels(m, items, targets))
     const count = targets.filter((id) => byId.has(id)).length
-    notify(count ? count + '개 기호의 위치를 정리했습니다.' : '도곽 안에 정리할 기호가 없습니다.')
+    notify(count ? tr('{0}개 기호의 위치를 정리했습니다.', count) : tr('도곽 안에 정리할 기호가 없습니다.'))
   }
   function frame() {
     if (!regions.length && points.length) {
@@ -432,14 +433,14 @@ export function useMapStudio(
     feature('route')
     const routes = m.routes ?? []
     if (routes.some((r) => (r.from === routeStart && r.to === i) || (r.from === i && r.to === routeStart)))
-      notify('두 지점 사이에 이미 경로가 있습니다.')
+      notify(tr('두 지점 사이에 이미 경로가 있습니다.'))
     else change({ ...m, routes: [...routes, { from: routeStart, to: i }] }, ['pin:' + routeStart, 'pin:' + i])
     from(i)
   }
   function addPoint(pos: { x: number; y: number }, area?: { rx: number; ry: number }) {
     const ll = groundPoint(m, m.type === 'worldMap' ? mapPosition(m, pos) : lensPosition(m, pos))
     if (!ll) {
-      notify('유효한 경위도 안에 지점을 찍어 주세요.')
+      notify(tr('유효한 경위도 안에 지점을 찍어 주세요.'))
       return
     }
     feature(tool === 'route' ? 'route' : 'point')
@@ -462,20 +463,20 @@ export function useMapStudio(
   function enclose() {
     const next = encloseSelection(m, ids, paths, items)
     if (next === m) {
-      notify('같은 지도 안에서 여백이 있는 지역이나 지점을 선택해 주세요. 삽도는 따로 묶을 수 있습니다.')
+      notify(tr('같은 지도 안에서 여백이 있는 지역이나 지점을 선택해 주세요. 삽도는 따로 묶을 수 있습니다.'))
       return
     }
     feature('zone')
     switchTool('select')
     change(next, [], undefined, undefined, { zone: next.zones!.length - 1, points: [] })
-    notify('점선으로 묶었습니다. 선 위의 점을 끌어 모양을 다듬어 보세요.')
+    notify(tr('점선으로 묶었습니다. 선 위의 점을 끌어 모양을 다듬어 보세요.'))
   }
   const enlargeLabel =
     m.type === 'koreaMap'
-      ? '원형 확대도 만들기'
+      ? tr('원형 확대도 만들기')
       : points.length
-        ? '선택 지점 확대도 만들기'
-        : '선택 지역 확대도 만들기'
+        ? tr('선택 지점 확대도 만들기')
+        : tr('선택 지역 확대도 만들기')
   function enlargeSelection() {
     const box =
       m.type === 'koreaMap'
@@ -484,7 +485,7 @@ export function useMapStudio(
           ? pointWindow(m, points, items)
           : regionWindow(m, regions, paths)
     if (!box) {
-      notify('선택이 전도를 벗어나거나 너무 넓습니다. 지도 범위를 조정한 뒤 다시 시도하세요.')
+      notify(tr('선택이 전도를 벗어나거나 너무 넓습니다. 지도 범위를 조정한 뒤 다시 시도하세요.'))
       return
     }
     enlarge(box, !points.length)
@@ -495,8 +496,8 @@ export function useMapStudio(
       if (next === m) {
         notify(
           (m.lenses?.length ?? 0) >= 8
-            ? '확대도는 여덟 개까지 놓을 수 있습니다.'
-            : '지도 안에서 더 좁은 범위를 선택하세요.',
+            ? tr('확대도는 여덟 개까지 놓을 수 있습니다.')
+            : tr('지도 안에서 더 좁은 범위를 선택하세요.'),
         )
         return
       }
@@ -511,8 +512,8 @@ export function useMapStudio(
     if (next === m) {
       notify(
         (m.enlargements?.length ?? 0) >= 8
-          ? '확대도는 여덟 개까지 놓을 수 있습니다.'
-          : '지도 안에서 확대할 범위를 지정하세요.',
+          ? tr('확대도는 여덟 개까지 놓을 수 있습니다.')
+          : tr('지도 안에서 확대할 범위를 지정하세요.'),
       )
       return
     }
@@ -534,7 +535,7 @@ export function useMapStudio(
     const id = 'pin:' + i
     if (old >= 0 && map === m) {
       pick(id, multiple)
-      if (tool !== 'route') notify(name + ' 지점이 이미 있습니다.')
+      if (tool !== 'route') notify(tr('{0} 지점이 이미 있습니다.', name))
       return
     }
     const size = fontOf(m)
@@ -577,7 +578,7 @@ export function useMapStudio(
       change(issues.has(id) ? arrangeLabels(added, items, [id]) : added, selection)
     }
     if (tool === 'route') from(i)
-    if (map !== m) notify(name + ' 지점이 보이도록 지도 중심을 옮겼습니다.')
+    if (map !== m) notify(tr('{0} 지점이 보이도록 지도 중심을 옮겼습니다.', name))
   }
   function showOnly(ids: string[] = []) {
     if (m.type !== 'worldMap') return
@@ -586,7 +587,7 @@ export function useMapStudio(
     change(ids.length ? frameCountries(next, ids) : next, [])
     highlight('')
     setTool('select')
-    notify(ids.length ? '선택한 국가만 표시합니다. 숨긴 국가의 표시는 보관됩니다.' : '모든 국가를 복원했습니다.')
+    notify(ids.length ? tr('선택한 국가만 표시합니다. 숨긴 국가의 표시는 보관됩니다.') : tr('모든 국가를 복원했습니다.'))
   }
   function background(ids: string[], hidden: boolean) {
     if (m.type !== 'worldMap' || !ids.length) return
@@ -597,8 +598,8 @@ export function useMapStudio(
     setTool('select')
     notify(
       hidden
-        ? ids.length + '개국을 숨겼습니다. 왼쪽에서 국가별로 복원할 수 있습니다.'
-        : '국가와 저장된 표시를 복원했습니다.',
+        ? tr('{0}개국을 숨겼습니다. 왼쪽에서 국가별로 복원할 수 있습니다.', ids.length)
+        : tr('국가와 저장된 표시를 복원했습니다.'),
     )
   }
   function worldLayer(codes?: string[], fit = false) {

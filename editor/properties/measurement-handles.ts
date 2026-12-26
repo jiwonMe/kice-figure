@@ -1,8 +1,10 @@
+import { t } from '../../src/i18n/index'
 import type { DiagramPoint as Point, DiagramGuide, DiagramAngleGuide } from '../../src/graphics/diagram-types'
 import { between, directionOf, offsetPoint } from '../../src/graphics/diagram-vector'
 import { degrees, orbitArc } from '../../src/earth/orbit-geometry'
 import { dimensionBaseline, dimensionEnds } from '../../src/graphics/diagram-dimension'
 import { guideStroke } from '../../src/drawing/guide-geometry'
+import { settleArc } from '../../src/drawing/length-arc'
 import { offsetGrip } from './label-handles'
 import { dragAngle } from '../canvas/gizmo-alignment'
 import type { Handle, Drag } from '../canvas/gizmo'
@@ -54,7 +56,7 @@ export function measurementHandles<T>(
   for (const [i, { a, b, guide: g, originA = a, originB = b }] of guides.entries()) {
     const focus = 'guides:' + i,
       p = [...base, 'guides', i],
-      label = '보조선 ' + (i + 1)
+      label = t('보조선 {0}', (i + 1))
     const size = g.fontSize ?? fs
     const baseline = dimensionBaseline(a, b, g, fs)
     const dim = g.kind === 'dimension' ? dimensionEnds(a, b, { ...g, baseline }) : undefined
@@ -74,7 +76,7 @@ export function measurementHandles<T>(
         ...end,
         focus,
         showFor: [focus],
-        label: guides.length === 1 ? '치수선 위치' : label + ' 치수선 위치',
+        label: guides.length === 1 ? t('치수선 위치') : t('{0} 치수선 위치', label),
         cursor,
         visual: {
           kind: 'dimensionSlide',
@@ -114,14 +116,14 @@ export function measurementHandles<T>(
       const alongCursor = normalCursor === 'ns-resize' ? 'ew-resize' : 'ns-resize'
       if (repeat) {
         const { radius, coils, lead, wave } = repeat
-        const n = wave ? '물결선' : '용수철'
+        const n = wave ? t('물결선') : t('용수철')
         const count = (by: number) =>
           [[[...p, 'coils'], Math.min(128, Math.max(1, coils + Math.round(by)))]] satisfies ReturnType<Drag>
         ends.push(
           {
             ...shared,
             ...offsetPoint(mid, angle + 90, radius),
-            label: label + (wave ? ' 진폭' : ' 용수철 반지름'),
+            label: label + (wave ? t(' 진폭') : t(' 용수철 반지름')),
             cursor: normalCursor,
             visual: { kind: 'strokeControl', mode: 'radius', value: radius, span: len - 2 * lead, angle: -angle },
             drag: (x, y) => [[[...p, 'radius'], Math.max(0.05, round(radius - across(x, y)))]],
@@ -130,7 +132,7 @@ export function measurementHandles<T>(
           {
             ...shared,
             ...offsetPoint(mid, angle - 90, radius),
-            label: label + (wave ? ' 파동 수' : ' 감은 횟수'),
+            label: label + (wave ? t(' 파동 수') : t(' 감은 횟수')),
             cursor: alongCursor,
             visual: { kind: 'strokeControl', mode: 'coils', value: coils, span: len, angle: -angle },
             drag: (x, y) => count(along(x, y) / 8),
@@ -139,17 +141,37 @@ export function measurementHandles<T>(
           {
             ...shared,
             ...repeat.start,
-            label: label + ' ' + n + ' 직선 길이',
+            label: t('{0} {1} 직선 길이', label, n),
             cursor: alongCursor,
             visual: { kind: 'strokeControl', mode: 'lead', value: lead, span: radius, angle: -angle },
             drag: (x, y) => [[[...p, 'lead'], round(Math.min(0.45 * len, Math.max(0, lead + along(x, y))))]],
           },
         )
+      } else if (stroke.arc) {
+        const { side, across: half, broken } = stroke.arc
+        const height = (v: number) => (Math.abs(v) < 0.5 ? side * 0.5 : round(v))
+        ends.push({
+          ...shared,
+          ...mid,
+          label: t('{0} 호 높이', label),
+          cursor: normalCursor,
+          visual: {
+            kind: 'strokeControl',
+            mode: 'bend',
+            settles: true,
+            angle: -angle,
+            span: len,
+            value: bend,
+            lift: g.label ? side * (broken ? half + size * 0.6 : 2 * half + size * 0.85) : 0,
+          },
+          drag: (x, y, shift) => [[p, shift ? settleArc(g) : { ...g, bend: height(bend + across(x, y)) }]],
+          nudge: (x, y) => [[[...p, 'bend'], height(bend + x + y)]],
+        })
       } else {
         ends.push({
           ...shared,
           ...mid,
-          label: label + ' 휘어짐',
+          label: t('{0} 휘어짐', label),
           cursor: normalCursor,
           visual: {
             kind: 'strokeControl',
@@ -168,7 +190,7 @@ export function measurementHandles<T>(
           ends.push({
             ...shared,
             ...front,
-            label: label + ' 화살촉 크기',
+            label: t('{0} 화살촉 크기', label),
             cursor: 'grab',
             visual: { kind: 'strokeControl', mode: 'head', angle: 180 - back, span: len, value: head },
             drag: (x, y) => [[[...p, 'headSize'], round(Math.min(500, Math.max(0.5, head + alongTip(x, y))))]],
@@ -185,7 +207,7 @@ export function measurementHandles<T>(
       ends.push({
         ...point,
         focus,
-        label: label + (key === 'from' ? ' 시작점' : ' 끝점'),
+        label: label + (key === 'from' ? t(' 시작점') : t(' 끝점')),
         showFor: [focus],
         cursor: 'crosshair',
         visual: {
@@ -209,11 +231,11 @@ export function measurementHandles<T>(
       ends.push(
         offsetGrip(
           { text: g.label, dx: g.dx, dy: g.dy },
-          mid,
+          stroke?.arc?.tag ?? mid,
           size,
           p,
           focus,
-          label + ' 표기',
+          t('{0} 표기', label),
           dim?.vertical ? -size : 0,
           dim && !dim.vertical && !dim.aligned ? size * 0.85 : 0,
         ),
@@ -222,7 +244,7 @@ export function measurementHandles<T>(
   for (const [i, { p: origin, a, b, item: g }] of angles.entries()) {
     const focus = 'angles:' + i,
       p = [...base, 'angles', i],
-      label = '각도 표시 ' + (i + 1),
+      label = t('각도 표시 {0}', (i + 1)),
       r = g.radius
     const start = directionOf(origin, a),
       sweep = degrees(directionOf(origin, b) - start + 180) - 180
@@ -255,7 +277,7 @@ export function measurementHandles<T>(
           g.fontSize ?? fs,
           p,
           focus,
-          label + ' 표기',
+          t('{0} 표기', label),
         ),
       )
     for (const [key, q] of [
@@ -267,7 +289,7 @@ export function measurementHandles<T>(
       ends.push({
         ...q,
         focus,
-        label: label + ' ' + { vertex: '꼭짓점', from: '시작점', to: '끝점' }[key],
+        label: label + ' ' + { vertex: t('꼭짓점'), from: t('시작점'), to: t('끝점') }[key],
         showFor: [focus],
         cursor: 'crosshair',
         visual: { kind: 'opticalPoint' },

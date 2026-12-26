@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { Minus, Plus, Maximize2 } from 'lucide-react'
@@ -47,7 +48,7 @@ function Inline({ s, m, i, z, origin, host }: { s: Ink; m: Plate; i: number; z: 
       wrap="off"
       spellCheck={false}
       maxLength={2048}
-      aria-label="주석 글자 편집"
+      aria-label={t('주석 글자 편집')}
       onPointerDown={(e) => e.stopPropagation()}
       onDoubleClick={(e) => e.stopPropagation()}
       onContextMenu={(e) => e.stopPropagation()}
@@ -151,7 +152,7 @@ export function InkCanvas({ s, m, page }: { s: Ink; m: Plate; page: Size }) {
         className="ink-paper"
         style={{ left: x - m.x * z, top: y - m.y * z, width: page.width * z, height: page.height * z }}
       />
-      <svg ref={board} width="100%" height="100%" aria-label="삽화 주석 캔버스" className="ink-board" {...events}>
+      <svg ref={board} width="100%" height="100%" aria-label={t('삽화 주석 캔버스')} className="ink-board" {...events}>
         <g transform={`translate(${x},${y}) scale(${z})`}>
           <image
             href={m.url}
@@ -203,16 +204,16 @@ export function InkCanvas({ s, m, page }: { s: Ink; m: Plate; page: Size }) {
         </g>
       </svg>
       <div className="ink-zoom">
-        <button data-ui-hint="" aria-label="축소" onClick={() => zoom(1 / 1.25)}>
+        <button data-ui-hint="" aria-label={t('축소')} onClick={() => zoom(1 / 1.25)}>
           <Minus />
         </button>
-        <button data-ui-hint="" aria-description="기본 배율로" onClick={s.reset}>
+        <button data-ui-hint="" aria-description={t('기본 배율로')} onClick={s.reset}>
           {Math.round(camera.zoom * 100)}%
         </button>
-        <button data-ui-hint="" aria-label="확대" onClick={() => zoom(1.25)}>
+        <button data-ui-hint="" aria-label={t('확대')} onClick={() => zoom(1.25)}>
           <Plus />
         </button>
-        <button data-ui-hint="" aria-label="화면에 맞춤" onClick={s.reset}>
+        <button data-ui-hint="" aria-label={t('화면에 맞춤')} onClick={s.reset}>
           <Maximize2 />
         </button>
       </div>

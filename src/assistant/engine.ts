@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {objectTurn} from "./objects.js";
 import type {ObjectRequest} from "./object-design.js";
 import {describeZones} from "./zone-context.js";
@@ -104,7 +105,7 @@ export function describe(doc: FigureSpec, scope: EditScope = {}, budget = 100000
   return JSON.stringify({page, totalLayers: data.marks.length, layerSummary: entries}, scrub);
 }
 function message(e: unknown) {
-  return (e instanceof Error ? e.message : "변경안을 도판으로 만들지 못했습니다.").slice(0, 650);
+  return (e instanceof Error ? e.message : t('변경안을 도판으로 만들지 못했습니다.')).slice(0, 650);
 }
 export function visibleChange(reply: ReturnType<typeof parseResult>) {
   return !!(reply.base || reply.figure || reply.patch.length || reply.compose !== undefined);
@@ -194,12 +195,12 @@ export async function generateFigure<T>(run: Engine<T>) {
       if (design) {
         category = "patch";
         next = design.apply(raw.text);
-        if (!next) return {attempt, valid, tokens, report: "현재 요소의 구성을 유지합니다."};
+        if (!next) return {attempt, valid, tokens, report: t('현재 요소의 구성을 유지합니다.')};
         finished = !design.review;
       } else {
         const reply = parseResult(raw.text);
         category = "patch";
-        if (!visibleChange(reply)) return {attempt, valid, tokens, report: reply.summary || "현재 구성을 유지합니다."};
+        if (!visibleChange(reply)) return {attempt, valid, tokens, report: reply.summary || t('현재 구성을 유지합니다.')};
         next = await applyResolvedResult(current, reply, scope, editable, run.create);
         finished = reply.done;
       }
@@ -211,7 +212,7 @@ export async function generateFigure<T>(run: Engine<T>) {
       signal.throwIfAborted();
       const repeated = seen.has(rendered.image);
       if (review && repeated) {
-        report = "이미 검토한 모습과 같아 추가 요청을 멈췄습니다.";
+        report = t('이미 검토한 모습과 같아 추가 요청을 멈췄습니다.');
         break;
       }
       current = next.doc;

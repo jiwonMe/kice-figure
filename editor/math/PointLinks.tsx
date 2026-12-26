@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useMemo, useState } from 'react'
 import { Link2, Unlink2, Spline, Crosshair } from 'lucide-react'
 import { attachPoint, linkQuery, type Attachment, type LinkQuery } from '../../src/math/snapping/link'
@@ -70,14 +71,14 @@ export function PointLinkItems({ links, apply }: Props) {
   return (
     <>
       <DropdownMenuLabel>
-        {id} · {linked ? '작도 관계 변경' : '맞춘 위치에 연결'}
+        {id} · {linked ? t('작도 관계 변경') : t('맞춘 위치에 연결')}
       </DropdownMenuLabel>
       {options.map((link, i) => {
         const cross = link.kind === 'Intersect'
         const free = link.kind === 'FreePoint'
         const Icon = free ? Unlink2 : cross ? Crosshair : Spline
-        const name = free ? '자유점으로 바꾸기' : cross ? '교점에 연결' : '경로 위에 연결'
-        const target = free ? '현재 위치 유지' : link.paths.map(links.title).join(' × ')
+        const name = free ? t('자유점으로 바꾸기') : cross ? t('교점에 연결') : t('경로 위에 연결')
+        const target = free ? t('현재 위치 유지') : link.paths.map(links.title).join(' × ')
         return (
           <DropdownMenuItem
             key={i}
@@ -113,11 +114,11 @@ export function PointLinkButton({
   open,
   set,
 }: Props & { place: Placement; open: boolean; set: (v: boolean) => void }) {
-  const name = links.id + (links.linked ? ' 작도 관계 변경' : ' 경로·교점 연결')
+  const name = links.id + (links.linked ? t(' 작도 관계 변경') : t(' 경로·교점 연결'))
   const hasMeet = links.options.some((q) => q.kind === 'Intersect')
   const title = links.linked
-    ? '작도 관계 변경 · 자유점으로 풀기'
-    : (hasMeet ? '교점에 연결' : '경로 위에 연결') + ' · 도형을 움직이면 점이 따라갑니다'
+    ? t('작도 관계 변경 · 자유점으로 풀기')
+    : t('{0} · 도형을 움직이면 점이 따라갑니다', (hasMeet ? t('교점에 연결') : t('경로 위에 연결')))
   return (
     <DropdownMenu modal={false} open={open} onOpenChange={set}>
       <DropdownMenuTrigger asChild>
@@ -143,7 +144,7 @@ export function PointLinkButton({
         onCloseAutoFocus={(e) => e.preventDefault()}
       >
         <PointLinkItems links={links} apply={apply} />
-        <p>연결한 도형을 옮기면 점도 따라갑니다.</p>
+        <p>{t('연결한 도형을 옮기면 점도 따라갑니다.')}</p>
       </DropdownMenuContent>
     </DropdownMenu>
   )

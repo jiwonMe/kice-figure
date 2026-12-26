@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { NumberInput } from '@/components/ui/number-input'
 import { CheckBox } from '@/components/ui/check'
 import { SearchSelect } from '@/components/ui/search-select'
@@ -38,16 +39,16 @@ type Close = { close: () => void }
 export function ObservationButton({ compact, ...props }: Props & { compact?: boolean }) {
   const [open, show] = useState(false)
   const rows = props.m.grid?.values
-  const label = compact ? '관측값으로 등치선 만들기' : rows ? '저장된 관측표 편집' : '관측표로 그리기'
+  const label = compact ? t('관측값으로 등치선 만들기') : rows ? t('저장된 관측표 편집') : t('관측표로 그리기')
   return (
     <>
       <button
         onClick={() => show(true)}
         aria-label={label}
-        data-ui-hint="" aria-description="관측값을 붙여 넣고 등치선 간격과 수치를 조정하세요"
+        data-ui-hint="" aria-description={t('관측값을 붙여 넣고 등치선 간격과 수치를 조정하세요')}
       >
         <TableProperties />
-        <span>{compact ? '관측표' : label}</span>
+        <span>{compact ? t('관측표') : label}</span>
         {!compact && rows && (
           <small>
             {rows.length} × {rows[0].length}
@@ -72,16 +73,16 @@ function GoToCell({ rows, jump }: { rows: string[][]; jump: (p: Point) => void }
   }
   return (
     <label className="ob-goto">
-      셀로 이동
+      {t('셀로 이동')}
       <input
-        aria-label="셀로 이동"
+        aria-label={t('셀로 이동')}
         placeholder="A1"
         value={key}
         autoComplete="off"
         maxLength={12}
         spellCheck={false}
         aria-invalid={!!key && !valid}
-        data-ui-hint={key && !valid ? '표 안의 셀 주소를 입력하세요' : '셀 주소를 쓰고 Enter'}
+        data-ui-hint={key && !valid ? t('표 안의 셀 주소를 입력하세요') : t('셀 주소를 쓰고 Enter')}
         onChange={(e) => type(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
@@ -95,7 +96,7 @@ function GoToCell({ rows, jump }: { rows: string[][]; jump: (p: Point) => void }
           }
         }}
       />
-      <button data-ui-hint="" aria-label="해당 셀 선택" disabled={!valid} onClick={open}>
+      <button data-ui-hint="" aria-label={t('해당 셀 선택')} disabled={!valid} onClick={open}>
         <CornerDownLeft />
       </button>
     </label>
@@ -130,7 +131,7 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
       size = gridRange(grid.values)
       return { result: applyGrid(relief?.next ?? m, grid, mode), size }
     } catch (e) {
-      return { size, error: e instanceof Error ? e.message : '표를 확인하세요.' }
+      return { size, error: e instanceof Error ? e.message : t('표를 확인하세요.') }
     }
   }, [sheet, mode, m, relief])
   const { result, size } = preview
@@ -146,7 +147,7 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
       <NumberInput
         name={title}
         min={min}
-        placeholder={key === 'start' ? '자동' : undefined}
+        placeholder={key === 'start' ? t('자동') : undefined}
         optional={key === 'start'}
         integer={key === 'majorEvery'}
         value={sheet[key]}
@@ -189,42 +190,42 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
         <div className="ob-heading">
           <DialogTitle>
             <TableProperties />
-            관측값으로 등치선 만들기
+            {t('관측값으로 등치선 만들기')}
           </DialogTitle>
           <DialogDescription>
-            왼쪽 위가 A1입니다. 미리보기에서 위치를 누르면 해당 셀로 이동합니다.
+            {t('왼쪽 위가 A1입니다. 미리보기에서 위치를 누르면 해당 셀로 이동합니다.')}
           </DialogDescription>
         </div>
         <div className="ob-content">
           <div className="ob-data">
             <div className="ob-space">
-              <div className="ob-modes" role="group" aria-label="자료 입력 방식">
+              <div className="ob-modes" role="group" aria-label={t('자료 입력 방식')}>
                 <button
                   aria-pressed={raw == null}
                   disabled={raw != null && (!matrix || big)}
                   onClick={() => {
                     if (matrix) patch({ raw: undefined, rows: asRows(matrix) })
                   }}
-                  data-ui-hint="" aria-description={big ? '관측표는 65,536칸까지 사용할 수 있습니다' : '개별 셀과 범위 편집'}
+                  data-ui-hint="" aria-description={big ? t('관측표는 65,536칸까지 사용할 수 있습니다') : t('개별 셀과 범위 편집')}
                 >
-                  <Table2 />표
+                  <Table2 />{t('표')}
                 </button>
                 <button
                   aria-pressed={raw != null}
                   onClick={() => {
                     if (raw == null) patch({ raw: asText(sheet.rows) })
                   }}
-                  data-ui-hint="" aria-description="자료 전체를 붙여넣거나 교체"
+                  data-ui-hint="" aria-description={t('자료 전체를 붙여넣거나 교체')}
                 >
                   <ClipboardPaste />
-                  텍스트 붙여넣기
+                  {t('텍스트 붙여넣기')}
                 </button>
               </div>
-              <div className="ob-sample" role="group" aria-label="예시 자료">
-                예시
+              <div className="ob-sample" role="group" aria-label={t('예시 자료')}>
+                {t('예시')}
                 {Object.keys(samples).map((name) => (
                   <button onClick={() => replace(loadSheet(samples[name]))} key={name}>
-                    {name}
+                    {t(name)}
                   </button>
                 ))}
               </div>
@@ -241,18 +242,18 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
                 <textarea
                   autoFocus
                   spellCheck={false}
-                  aria-label="관측값 붙여넣기"
+                  aria-label={t('관측값 붙여넣기')}
                   placeholder={'10, 12, 14\n8, 10, 12'}
                   value={raw}
                   onFocus={(e) => e.target.select()}
                   onChange={(e) => patch({ raw: e.target.value })}
                 />
-                <small>행과 열 이름을 빼고 숫자만 넣으세요. 탭, 쉼표, 공백으로 열을 구분합니다.</small>
+                <small>{t('행과 열 이름을 빼고 숫자만 넣으세요. 탭, 쉼표, 공백으로 열을 구분합니다.')}</small>
               </div>
             ) : (
               <div onFocus={(e) => focus(e.target.dataset.cell)} onBlur={() => focus(undefined)}>
                 <Grid
-                  title="관측값 표"
+                  title={t('관측값 표')}
                   windowed
                   key={revision}
                   jump={jump}
@@ -268,30 +269,30 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
             <div className="ob-space ob-meta">
               <span>
                 {size
-                  ? size.rows + '행 × ' + size.cols + '열  ·  ' + size.min + ' ~ ' + size.max + sheet.unit
-                  : '관측값'}
+                  ? t('{0}행 × {1}열  ·  {2} ~ {3}{4}', size.rows, size.cols, size.min, size.max, sheet.unit)
+                  : t('관측값')}
               </span>
               {raw == null && <GoToCell key={revision} rows={sheet.rows} jump={go} />}
               <button
-                data-ui-hint="" aria-description="편집을 시작했을 때의 표와 설정으로 돌아갑니다"
+                data-ui-hint="" aria-description={t('편집을 시작했을 때의 표와 설정으로 돌아갑니다')}
                 onClick={() => {
                   replace(loadSheet(m.grid ?? samples.기온))
                 }}
               >
                 <RotateCcw />
-                되돌리기
+                {t('되돌리기')}
               </button>
             </div>
             <div className="ob-settings">
               <div className="ob-fields">
-                {num('step', '수치 간격', 0)}
-                {num('start', '첫 수치')}
-                {num('majorEvery', '굵은 선 주기', 1)}
+                {num('step', t('수치 간격'), 0)}
+                {num('start', t('첫 수치'))}
+                {num('majorEvery', t('굵은 선 주기'), 1)}
                 <label>
-                  단위
+                  {t('단위')}
                   <input
                     value={sheet.unit}
-                    placeholder="없음"
+                    placeholder={t('없음')}
                     maxLength={20}
                     onChange={(e) => patch({ unit: e.target.value })}
                   />
@@ -299,25 +300,25 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
               </div>
               <div className="ob-options">
                 <label>
-                  수치 표시
+                  {t('수치 표시')}
                   <SearchSelect
-                    aria-label="수치 표시"
+                    aria-label={t('수치 표시')}
                     value={sheet.labels}
                     onValueChange={(next) => patch({ labels: next as Draft['labels'] })}
                   >
-                    {sheet.survey?.geo?.tags?.length ? <option value="tags">기출 위치</option> : null}
-                    <option value="auto">여백에 맞춰</option>
-                    <option value="major">굵은 선만</option>
-                    <option value="none">표시 안 함</option>
+                    {sheet.survey?.geo?.tags?.length ? <option value="tags">{t('기출 위치')}</option> : null}
+                    <option value="auto">{t('여백에 맞춰')}</option>
+                    <option value="major">{t('굵은 선만')}</option>
+                    <option value="none">{t('표시 안 함')}</option>
                   </SearchSelect>
                 </label>
                 <label>
                   <CheckBox checked={sheet.smooth} onCheckedChange={(checked) => patch({ smooth: checked })} />
-                  부드러운 선
+                  {t('부드러운 선')}
                 </label>
-                <label data-ui-hint="안으로 갈수록 값이 낮아지는 고리에 짧은 내리막 선을 추가합니다">
+                <label data-ui-hint={t('안으로 갈수록 값이 낮아지는 고리에 짧은 내리막 선을 추가합니다')}>
                   <CheckBox checked={sheet.hollows} onCheckedChange={(checked) => patch({ hollows: checked })} />
-                  함몰지 표시
+                  {t('함몰지 표시')}
                 </label>
               </div>
             </div>
@@ -350,8 +351,7 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
               m.annotations?.length) ? (
               <div className="ob-route">
                 <small data-warning="true">
-                  적용하면 이 지도의 선, 지점, 구역과 주석이 선택한 지형과 축척으로 교체됩니다. 다른 레이어는
-                  유지됩니다.
+                  {t('적용하면 이 지도의 선, 지점, 구역과 주석이 선택한 지형과 축척으로 교체됩니다. 다른 레이어는 유지됩니다.')}
                 </small>
               </div>
             ) : (
@@ -359,25 +359,23 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
               m.lines.length > 0 && (
                 <div className="ob-route">
                   <label>
-                    기존 선 처리
+                    {t('기존 선 처리')}
                     <SearchSelect
-                      aria-label="기존 선 처리"
+                      aria-label={t('기존 선 처리')}
                       value={mode}
                       onValueChange={(next) => choose(next as GridMode)}
                     >
-                      <option value="revise">{changed ? '표에서 만든 선만 갱신' : '직접 그린 선 유지'}</option>
-                      {changed > 0 && <option value="add">모든 선을 유지하고 추가</option>}
-                      <option value="replace">모든 선 교체</option>
+                      <option value="revise">{changed ? t('표에서 만든 선만 갱신') : t('직접 그린 선 유지')}</option>
+                      {changed > 0 && <option value="add">{t('모든 선을 유지하고 추가')}</option>}
+                      <option value="replace">{t('모든 선 교체')}</option>
                     </SearchSelect>
                   </label>
                   <small data-warning={mode === 'replace'}>
                     {mode === 'replace'
-                      ? m.lines.length + '개 선을 모두 교체합니다. 지점과 지도 표시는 유지됩니다.'
+                      ? t('{0}개 선을 모두 교체합니다. 지점과 지도 표시는 유지됩니다.', m.lines.length)
                       : changed && mode === 'revise'
-                        ? '표에서 만든 ' +
-                          changed +
-                          '개 선은 이후 편집한 모양까지 다시 그립니다. 직접 그린 선은 유지합니다.'
-                        : '기존 ' + m.lines.length + '개 선과 관측점을 그대로 둡니다.'}
+                        ? t('표에서 만든 {0}개 선은 이후 편집한 모양까지 다시 그립니다. 직접 그린 선은 유지합니다.', changed)
+                        : t('기존 {0}개 선과 관측점을 그대로 둡니다.', m.lines.length)}
                   </small>
                 </div>
               )
@@ -385,11 +383,11 @@ function ObservationDialog({ m, typography, save, close }: Props & Close) {
           </div>
         </div>
         <div className="ob-footer">
-          <span>⌘ / Ctrl + Enter로 적용</span>
-          <button onClick={close}>취소</button>
+          <span>{t('⌘ / Ctrl + Enter로 적용')}</span>
+          <button onClick={close}>{t('취소')}</button>
           <button className="ob-primary" ref={apply} disabled={!result || loading} onClick={finish}>
             <Check />
-            등치선 적용
+            {t('등치선 적용')}
           </button>
         </div>
       </DialogContent>

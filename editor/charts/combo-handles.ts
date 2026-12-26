@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { slideComboAnchor } from '../../src/charts/combo-curve'
 import { comboCurve, comboLayout, type ComboSample } from '../../src/charts/combo-geometry'
 import { moveComboValue, resizeCombo } from '../../src/charts/combo-edit'
@@ -33,7 +34,7 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
       bodies.push({
         ...first,
         focus: seriesKey,
-        label: s.name + ' 연결선',
+        label: tr('{0} 연결선', s.name),
         cursor: 'pointer',
         visual: { kind: 'curveTrace', d, x: first.x, y: first.y, dense: true },
         drag: () => [],
@@ -45,14 +46,14 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
         const name = (m.categories[i].replaceAll('\n', '') || i + 1) + ' · ' + s.name
         const focus = 'value:' + j + ':' + i
         const drag = edit(q)
-        const handle = { x, y, drag, focus, label: name + ' 값', cursor: 'ns-resize' }
+        const handle = { x, y, drag, focus, label: tr('{0} 값', name), cursor: 'ns-resize' }
         if (s.kind === 'bar') {
           const h = Math.abs(q.base - y)
           if (h)
             bodies.push({
               ...handle,
               y: (q.base + y) / 2,
-              label: name + ' 막대',
+              label: tr('{0} 막대', name),
               visual: { kind: 'columnBody', width: bar, height: h, horizontal: false, value },
             })
           corners.push({
@@ -64,7 +65,7 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
             y: (q.base + y) / 2,
             focus,
             showFor: [focus],
-            label: name + ' 막대 너비',
+            label: tr('{0} 막대 너비', name),
             cursor: 'ew-resize',
             visual: { kind: 'columnWidth', horizontal: false, span: h, value: bar },
             drag: (dx, _, shift) => {
@@ -85,7 +86,7 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
       }
     if (s.label && anchor) {
       const path = [...base, 'series', j]
-      const name = offsetGrip(s.label, anchor, fs, [...path, 'label'], seriesKey, s.name + ' 이름표', fs * 1.4, 0)
+      const name = offsetGrip(s.label, anchor, fs, [...path, 'label'], seriesKey, tr('{0} 이름표', s.name), fs * 1.4, 0)
       const u = name.x - anchor.x,
         v = name.y - anchor.y
       labels.push(
@@ -95,7 +96,7 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
           y: anchor.y,
           focus: seriesKey,
           showFor: [seriesKey],
-          label: s.name + ' 이름표 연결점',
+          label: tr('{0} 이름표 연결점', s.name),
           cursor: 'ew-resize',
           visual: { kind: 'comboAnchor', dx: u, dy: v, at: anchor.at, title: m.categories[Math.round(anchor.at)] },
           drag: (dx, _dy, shift, free) => {
@@ -119,10 +120,10 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
     if (!scale || !a || a.hidden) continue
     const left = side === 'left',
       x = left ? 0 : width
-    const title = left ? '왼쪽' : '오른쪽'
+    const title = left ? tr('왼쪽') : tr('오른쪽')
     if (a.title)
       labels.push({
-        ...offsetGrip(a.title, titles[side], fs, [...base, side, 'title'], side, title + ' 축 제목'),
+        ...offsetGrip(a.title, titles[side], fs, [...base, side, 'title'], side, tr('{0} 축 제목', title)),
         showFor: undefined,
       })
     for (const max of [false, true]) {
@@ -154,7 +155,7 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
         y: max ? -height : 0,
         focus: side,
         cursor: 'ns-resize',
-        label: title + ' 축 ' + (max ? '최댓값' : '최솟값'),
+        label: tr('{0} 축 {1}', title, (max ? tr('최댓값') : tr('최솟값'))),
         visual: { kind: 'comboLimit', left, max, value, span: height },
         drag: input,
       })
@@ -169,7 +170,7 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
           fs,
           [...base, key],
           'chart',
-          key === 'title' ? '그래프 제목' : '범주축 제목',
+          key === 'title' ? tr('그래프 제목') : tr('범주축 제목'),
         ),
         showFor: undefined,
       })
@@ -180,7 +181,7 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
       x,
       y,
       focus: 'cut',
-      label: '생략선 위치',
+      label: tr('생략선 위치'),
       cursor: 'ns-resize',
       visual: { kind: 'columnBreak', horizontal: false, x, y, value: m.cut.at, d },
       drag: (_, dy, shift) => [
@@ -199,7 +200,7 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
     labels.push({
       x,
       y,
-      label: '범주 이름 위치',
+      label: tr('범주 이름 위치'),
       focus: 'categories',
       cursor: 'ns-resize',
       visual: { kind: 'comboCategories', width, x, bottom: -y, zero: zero - y },
@@ -219,7 +220,7 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
     labels.push({
       x: q.x,
       y: q.y - l.groupSize * 0.85,
-      label: q.text + ' 묶음 제목 간격',
+      label: tr('{0} 묶음 제목 간격', q.text),
       focus: 'categories',
       cursor: 'ns-resize',
       visual: { kind: 'comboHeading', width: q.right - q.left },
@@ -231,12 +232,12 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
       ],
     })
   }
-  if (l.keys) labels.push(seriesLegendHandle(l.keys, base, '복합 그래프 범례'))
+  if (l.keys) labels.push(seriesLegendHandle(l.keys, base, tr('복합 그래프 범례')))
   corners.push({
     x: width,
     y: -height,
     focus: 'chart',
-    label: '복합 그래프 크기',
+    label: tr('복합 그래프 크기'),
     cursor: 'nesw-resize',
     visual: { kind: 'frameCorner', w: width, h: height, left: false, top: true },
     drag: (dx, dy, shift) => {

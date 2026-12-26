@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useRef, useState } from 'react'
 import { useProperty } from './property-store'
 import { parsePaint, PaintButton } from './PaintPicker'
@@ -23,14 +24,14 @@ export function PaintField({
       className="paint-field"
       data-property-name={name}
       data-property-kind="paint"
-      data-property-value={mixed ? '혼합' : (hex ?? value)}
+      data-property-value={mixed ? t('혼합') : (hex ?? value)}
       data-inspector-field=""
     >
       <span>{name}</span>
       <div className="paint-value" data-invalid={(draft !== undefined && !valid(draft)) || undefined}>
         <PaintButton
           className="paint-chip checker"
-          label={name + ' 색상 선택'}
+          label={t('{0} 색상 선택', name)}
           value={value}
           alpha
           change={change}
@@ -43,7 +44,7 @@ export function PaintField({
         <input
           spellCheck={false}
           value={draft ?? (mixed ? '' : hex && hex !== 'none' ? hex.slice(1).toUpperCase() : value)}
-          placeholder="혼합"
+          placeholder={t('혼합')}
           aria-label={name}
           onChange={(e) => edit(e.target.value)}
           onFocus={(e) => {

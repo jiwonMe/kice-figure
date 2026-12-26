@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {FigureMark} from "../types.js";
 import {placeInFrame} from "../workspace/layer-resize.js";
 import {camera, meterDevice, scope, thermometerDevice} from "./apparatus.js";
@@ -62,7 +63,7 @@ export function makePart(id: PartId, cx: number, cy: number, unit = 1): FigureMa
   const p = new Picture(), {name, w, h, build} = parts[id];
   build(p);
   const marks = p.finish();
-  if (marks.length !== 1) throw Error(name + " 부품을 확인해 주세요.");
+  if (marks.length !== 1) throw Error(t('{0} 부품을 확인해 주세요.', name));
   return placeInFrame(marks[0], {x: 0, y: 0, w, h},
     {x: cx - w * unit / 2, y: cy - h * unit / 2, w: unit * w, h: unit * h}, {x: 0, y: 0});
 }

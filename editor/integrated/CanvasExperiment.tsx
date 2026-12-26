@@ -1,8 +1,10 @@
+import { t } from '../../src/i18n/index'
 import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react'
 import {Check, FlaskConical, Pause, Play, SkipBack} from 'lucide-react'
 import type {LinkedGroup} from '../../src/authoring/custom/object'
 import {isRoadLab, laboratoryState, playbackFrames, roadSettings, updateLaboratory, updateRoad} from '../../src/integrated/linked'
-import {atFraction, formatPosition, fractionAt} from '../../src/integrated/model'
+import {positionLabel} from './controls'
+import {atFraction, fractionAt} from '../../src/integrated/model'
 import {fixed} from '../../src/physics/suspension/model'
 import {duration} from '../../src/physics/suspension/types'
 import {useLab} from '../physics/suspension/LabProvider'
@@ -83,23 +85,23 @@ export function CanvasExperiment({group, id, svg, update}: Props) {
       update([[markPath(id), next]])
     } catch (e) { fail((e as Error).message) }
   }
-  const toggle = player.playing ? '캔버스 일시정지' : '캔버스 재생'
+  const toggle = player.playing ? t('캔버스 일시정지') : t('캔버스 재생')
   return <div className="lab-quick">
     {visible && <button aria-label={toggle} data-ui-hint={toggle} onClick={() => {report(''); player.toggle()}}>
       {player.playing ? <Pause /> : <Play />}
     </button>}
     {active && <>
       <LiveScene group={group} id={id} svg={svg} position={current} fail={fail} />
-      <button aria-label="저장된 장면으로" data-ui-hint="저장된 장면으로" onClick={() => player.seek(start)}>
-        <SkipBack />{road ? fixed(current, 3) + ' s' : formatPosition(initial.experiment, current)}
+      <button aria-label={t('저장된 장면으로')} data-ui-hint={t('저장된 장면으로')} onClick={() => player.seek(start)}>
+        <SkipBack />{road ? fixed(current, 3) + ' s' : positionLabel(initial.experiment, current)}
       </button>
-      <button aria-label="현재 장면 적용" data-ui-hint="현재 장면 적용" onClick={apply}><Check /></button>
+      <button aria-label={t('현재 장면 적용')} data-ui-hint={t('현재 장면 적용')} onClick={apply}><Check /></button>
     </>}
     {error && <span role="alert" className="lab-quick-error" title={error}>{error}</span>}
-    <button aria-label="실험실 열기" data-ui-hint={road ? '노면 응답 실험실 열기' : '통합과학 실험실 열기'} onClick={() => {
+    <button aria-label={t('실험실 열기')} data-ui-hint={road ? t('노면 응답 실험실 열기') : t('통합과학 실험실 열기')} onClick={() => {
       player.seek(player.time)
       if (road) lab.edit({...initial, time: current}, markPath(id), group)
       else lab.editScience(group, markPath(id), current)
-    }}><FlaskConical />실험실</button>
+    }}><FlaskConical />{t('실험실')}</button>
   </div>
 }

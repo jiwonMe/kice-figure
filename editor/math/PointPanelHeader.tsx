@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { GripVertical } from 'lucide-react'
 import type { Vec } from '../../src/math/types'
@@ -57,8 +58,8 @@ export function PointPanelHeader({ children }: { children: ReactNode }) {
       <button
         type="button"
         className="mc-move-panel"
-        aria-label="입력창 이동"
-        data-ui-hint="" aria-description="드래그해서 이동 · 두 번 눌러 초기화"
+        aria-label={t('입력창 이동')}
+        data-ui-hint="" aria-description={t('드래그해서 이동 · 두 번 눌러 초기화')}
         onKeyDown={(e) => {
           const { x, y } = offset.current
           const step = e.shiftKey ? 30 : 8

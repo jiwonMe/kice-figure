@@ -1,10 +1,11 @@
+import { t, locale } from '../../../src/i18n/index'
 import { mathLibrary, type MathEntry } from '../../../src/math/library'
 import { isMathPreset } from '../../../src/math/presets'
 import { previewPath } from '../../assets/asset-groups'
 import { caption, exams, loadLibrary, type Entry } from '../../assets/library-data'
 import { propertyMatcher } from '../../properties/property-index'
 
-export const categories = { all: '전체', start: '시작', paper: '기출', catalogue: '주제별', exam: '작도 예시' }
+export const categories = { all: t('전체'), start: t('시작'), paper: t('기출'), catalogue: t('주제별'), exam: t('작도 예시') }
 export type Filters = { group: keyof typeof categories; year: string; exam: string; query: string }
 export const initialFilters: Filters = { group: 'all', year: '', exam: '', query: '' }
 
@@ -26,14 +27,15 @@ export type ExamplesPage = {
 
 const templates: Sample[] = mathLibrary.map((e) => ({
   key: e.code,
-  title: e.title,
+  title: t(e.title),
   caption: categories[e.category] + ' · ' + e.code,
-  details: e.summary,
+  // Search matches the Korean title too.
+  details: locale() === 'ko' ? e.summary : e.summary + ' ' + e.title,
   thumbnail: e.code === 'mathBlank' ? undefined : previewPath(isMathPreset(e.code) ? e.code : `math.${e.code}`),
   source: { example: e },
 }))
 
-const examNames: Record<string, string> = { JUN: '6평 6모', SEP: '9평 9모', SAMPLE: '예비문항 예시 수능' }
+const examNames: Record<string, string> = { JUN: t('6평 6모'), SEP: t('9평 9모'), SAMPLE: t('예비문항 예시 수능') }
 export async function paperSamples(): Promise<Sample[]> {
   const data = await loadLibrary()
   return data
@@ -46,7 +48,7 @@ export async function paperSamples(): Promise<Sample[]> {
       details: [
         paper.sub,
         paper.terms,
-        paper.year + '학년도',
+        t('{0}학년도', paper.year),
         paper.exam,
         exams[paper.exam],
         examNames[paper.exam],

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useState } from 'react'
 import { Columns3, Rows3, TableCellsSplit, Trash2, Plus, Keyboard } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../../components/ui/dialog'
@@ -9,45 +10,45 @@ import type { TableSession } from './useTableSession'
 
 const groups = [
   [
-    '셀과 셀 블록',
+    t('셀과 셀 블록'),
     [
-      ['셀 블록 · 범위 확장 · 전체', 'F5', '×1–3'],
-      ['커서부터 범위 확장', 'Shift', 'F5'],
-      ['열 · 행 선택', 'F7', 'F8'],
-      ['블록에서 범위 확장', 'F3'],
-      ['블록 해제', 'Esc'],
+      [t('셀 블록 · 범위 확장 · 전체'), 'F5', '×1–3'],
+      [t('커서부터 범위 확장'), 'Shift', 'F5'],
+      [t('열 · 행 선택'), 'F7', 'F8'],
+      [t('블록에서 범위 확장'), 'F3'],
+      [t('블록 해제'), 'Esc'],
     ],
   ],
   [
-    '블록 편집',
+    t('블록 편집'),
     [
-      ['셀 합치기 · 나누기', 'M', 'S'],
-      ['너비 · 높이 같게', 'W', 'H'],
-      ['테두리 · 배경색', 'L', 'C'],
-      ['자동 채우기', 'A'],
-      ['행·열 추가', 'Alt', 'Insert'],
-      ['행·열 삭제', 'Alt', 'Delete'],
+      [t('셀 합치기 · 나누기'), 'M', 'S'],
+      [t('너비 · 높이 같게'), 'W', 'H'],
+      [t('테두리 · 배경색'), 'L', 'C'],
+      [t('자동 채우기'), 'A'],
+      [t('행·열 추가'), 'Alt', 'Insert'],
+      [t('행·열 삭제'), 'Alt', 'Delete'],
     ],
   ],
   [
-    '크기와 순서',
+    t('크기와 순서'),
     [
-      ['행·열 크기 변경', 'Ctrl', '방향키'],
-      ['표 크기를 유지하며 변경', 'Alt', '방향키'],
-      ['선택 셀만 변경', 'Shift', '방향키'],
-      ['행·열 순서 이동', 'Alt', 'Shift', '방향키'],
-      ['행·열 머리글 선택 후 복제', 'Ctrl', 'D'],
+      [t('행·열 크기 변경'), 'Ctrl', t('방향키')],
+      [t('표 크기를 유지하며 변경'), 'Alt', t('방향키')],
+      [t('선택 셀만 변경'), 'Shift', t('방향키')],
+      [t('행·열 순서 이동'), 'Alt', 'Shift', t('방향키')],
+      [t('행·열 머리글 선택 후 복제'), 'Ctrl', 'D'],
     ],
   ],
   [
-    '입력과 이동',
+    t('입력과 이동'),
     [
-      ['셀 입력', 'Enter'],
-      ['줄바꿈', 'Shift', 'Enter'],
-      ['선택한 셀에 동시 입력', 'Ctrl', 'Enter'],
-      ['다음 셀 · 이전 셀', 'Tab', 'Shift Tab'],
-      ['밑줄', 'Ctrl', 'U'],
-      ['값을 아래 · 오른쪽으로 복사', 'Ctrl D', 'Ctrl R'],
+      [t('셀 입력'), 'Enter'],
+      [t('줄바꿈'), 'Shift', 'Enter'],
+      [t('선택한 셀에 동시 입력'), 'Ctrl', 'Enter'],
+      [t('다음 셀 · 이전 셀'), 'Tab', 'Shift Tab'],
+      [t('밑줄'), 'Ctrl', 'U'],
+      [t('값을 아래 · 오른쪽으로 복사'), 'Ctrl D', 'Ctrl R'],
     ],
   ],
 ] as const
@@ -56,10 +57,10 @@ function Shortcuts() {
   return (
     <>
       <DialogTitle>
-        <Keyboard />표 단축키
+        <Keyboard />{t('표 단축키')}
       </DialogTitle>
       <DialogDescription>
-        셀을 선택하고 F5로 한글식 셀 블록을 켜세요. 글자를 입력할 때는 영문 키도 그대로 입력됩니다.
+        {t('셀을 선택하고 F5로 한글식 셀 블록을 켜세요. 글자를 입력할 때는 영문 키도 그대로 입력됩니다.')}
       </DialogDescription>
       <div className="table-key-grid">
         {groups.map(([title, keys]) => (
@@ -77,8 +78,7 @@ function Shortcuts() {
         ))}
       </div>
       <p className="table-key-note">
-        Mac에서는 fn + F5를 써 보세요. 행·열 추가와 삭제는 Ctrl + I, Ctrl + ⌫로도 열 수 있습니다. 일반 선택에서
-        Shift + 방향키는 범위를 넓힙니다.
+        {t('Mac에서는 fn + F5를 써 보세요. 행·열 추가와 삭제는 Ctrl + I, Ctrl + ⌫로도 열 수 있습니다. 일반 선택에서 Shift + 방향키는 범위를 넓힙니다.')}
       </p>
     </>
   )
@@ -123,17 +123,17 @@ function Operation({ s, close }: { s: TableSession; close: () => void }) {
     : removing
       ? list.length <= limit - (pairs ? 2 : 1)
       : good(n, pairs ? Math.min(100, 256 - limit) : 100)
-  const line = col ? '열' : '행',
-    side = before ? (col ? '왼쪽' : '위쪽') : col ? '오른쪽' : '아래쪽'
+  const line = col ? t('열') : t('행'),
+    side = before ? (col ? t('왼쪽') : t('위쪽')) : col ? t('오른쪽') : t('아래쪽')
   const title = pairs
     ? removing
-      ? '거리표 항목 삭제'
-      : '거리표 항목 추가'
+      ? t('거리표 항목 삭제')
+      : t('거리표 항목 추가')
     : split
-      ? '셀 나누기'
+      ? t('셀 나누기')
       : removing
-        ? '행·열 삭제'
-        : '행·열 추가'
+        ? t('행·열 삭제')
+        : t('행·열 추가')
   function submit() {
     if (!valid) return
     const ok = split ? s.divide(r, c) : s.line(axis, removing ? 'delete' : before ? 'before' : 'after', n)
@@ -163,22 +163,22 @@ function Operation({ s, close }: { s: TableSession; close: () => void }) {
         {pairs
           ? trackLabel(axis, list) +
             (removing
-              ? '의 항목과 그 항목이 포함된 값을 모두 삭제합니다.'
-              : ' ' + side + '에 새 항목을 넣고 반대쪽 축에도 한 칸씩 추가합니다.')
+              ? t('의 항목과 그 항목이 포함된 값을 모두 삭제합니다.')
+              : t(' {0}에 새 항목을 넣고 반대쪽 축에도 한 칸씩 추가합니다.', side))
           : split
-            ? s.label + '의 각 셀을 균등하게 나눕니다. 내용은 첫 칸에 남습니다.'
+            ? t('{0}의 각 셀을 균등하게 나눕니다. 내용은 첫 칸에 남습니다.', s.label)
             : removing
-              ? trackLabel(axis, list) + '과 해당 내용을 삭제합니다.'
-              : trackLabel(axis, list) + ' ' + side + '에 새 ' + line + '을 넣습니다.'}
+              ? t('{0}과 해당 내용을 삭제합니다.', trackLabel(axis, list))
+              : t('{0} {1}에 새 {2}을 넣습니다.', trackLabel(axis, list), side, line)}
       </DialogDescription>
       {split ? (
         <div className="table-split">
           <SplitPreview rows={r} cols={c} />
           <div>
             <label>
-              행
+              {t('행')}
               <NumberInput
-                name="나눌 행 수"
+                name={t('나눌 행 수')}
                 value={rows}
                 preview={height}
                 min={1}
@@ -188,7 +188,7 @@ function Operation({ s, close }: { s: TableSession; close: () => void }) {
               />
             </label>
             <label>
-              열<NumberInput name="나눌 열 수" value={cols} preview={width} min={1} max={32} integer />
+              {t('열')}<NumberInput name={t('나눌 열 수')} value={cols} preview={width} min={1} max={32} integer />
             </label>
           </div>
           <div className="table-switches">
@@ -219,26 +219,26 @@ function Operation({ s, close }: { s: TableSession; close: () => void }) {
           <div className="table-switches">
             <button type="button" aria-pressed={!col} onClick={() => track('row')}>
               <Rows3 />
-              {pairs ? '행 기준' : '행'}
+              {pairs ? t('행 기준') : t('행')}
             </button>
             <button type="button" aria-pressed={col} onClick={() => track('col')}>
               <Columns3 />
-              {pairs ? '열 기준' : '열'}
+              {pairs ? t('열 기준') : t('열')}
             </button>
           </div>
           {!removing && (
             <div className="add-tracks">
               <div className="table-switches">
                 <button type="button" aria-pressed={before} onClick={() => place(true)}>
-                  {col ? '왼쪽' : '위쪽'}
+                  {col ? t('왼쪽') : t('위쪽')}
                 </button>
                 <button type="button" aria-pressed={!before} onClick={() => place(false)}>
-                  {col ? '오른쪽' : '아래쪽'}
+                  {col ? t('오른쪽') : t('아래쪽')}
                 </button>
               </div>
               <label>
-                개수
-                <NumberInput name="추가할 개수" value={count} preview={quantity} min={1} max={100} integer />
+                {t('개수')}
+                <NumberInput name={t('추가할 개수')} value={count} preview={quantity} min={1} max={100} integer />
               </label>
             </div>
           )}
@@ -248,13 +248,13 @@ function Operation({ s, close }: { s: TableSession; close: () => void }) {
         <p role="alert">
           {pairs
             ? removing
-              ? '항목을 2개 이상 남겨 주세요.'
-              : '한 번에 100개, 전체 256개까지 추가할 수 있습니다.'
+              ? t('항목을 2개 이상 남겨 주세요.')
+              : t('한 번에 100개, 전체 256개까지 추가할 수 있습니다.')
             : split
-              ? '행 또는 열을 두 개 이상으로 나누세요.'
+              ? t('행 또는 열을 두 개 이상으로 나누세요.')
               : removing
-                ? '마지막 행과 열은 삭제할 수 없습니다.'
-                : '1~100 사이의 수를 입력하세요.'}
+                ? t('마지막 행과 열은 삭제할 수 없습니다.')
+                : t('1~100 사이의 수를 입력하세요.')}
         </p>
       )}
       <div className="table-confirm">
@@ -265,15 +265,15 @@ function Operation({ s, close }: { s: TableSession; close: () => void }) {
               if (s.split()) close()
             }}
           >
-            기존 병합 해제
+            {t('기존 병합 해제')}
           </button>
         )}
         <span />
         <button type="button" onClick={close}>
-          취소
+          {t('취소')}
         </button>
         <button type="submit" disabled={!valid} data-danger={removing}>
-          {split ? '나누기' : removing ? '삭제' : '추가'}
+          {split ? t('나누기') : removing ? t('삭제') : t('추가')}
           <kbd aria-hidden="true">↵</kbd>
         </button>
       </div>

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { GridMapMark as Grid } from '../../../src/maps/grid/types'
 import type { GridLayout } from '../../../src/maps/grid/layout'
 import { contourKey, knotKey, labelKey, gridPart } from '../../../src/maps/grid/edit'
@@ -23,12 +24,12 @@ export function gridContourHandles(m: Grid, g: GridLayout, i: number, base: Path
     const src = panel.contours![j],
       where = [...base, 'panels', i, 'contours', j]
     const key = contourKey(i, j),
-      label = i + 1 + '번 지도 등고선 ' + (src.value || src.id),
+      label = t('{0}번 지도 등고선 {1}', i + 1, (src.value || src.id)),
       mid = l.ruler.at(0.5)
     const visual: GridGripShape = {
       kind: 'gridGrip',
       part: 'line',
-      tip: '등고선 이동 · 선택하면 제어점 표시',
+      tip: t('등고선 이동 · 선택하면 제어점 표시'),
       value: src.value ?? src.id,
       d: l.ruler.d,
       offset: mid,
@@ -43,12 +44,12 @@ export function gridContourHandles(m: Grid, g: GridLayout, i: number, base: Path
         x: x + v.x,
         y: v.y,
         focus: labelKey(i, j, k),
-        label: label + ' 수치 ' + (k + 1),
+        label: t('{0} 수치 {1}', label, (k + 1)),
         cursor: 'move',
         visual: {
           kind: 'gridGrip',
           part: 'label',
-          tip: '선을 따라 이동 · Alt 자유 배치 · 더블클릭 값 편집',
+          tip: t('선을 따라 이동 · Alt 자유 배치 · 더블클릭 값 편집'),
           value: Math.round(v.at * 100) + '%',
           width: v.width,
           height: v.height,
@@ -72,13 +73,13 @@ export function gridContourHandles(m: Grid, g: GridLayout, i: number, base: Path
       points.push({
         x: x + v.x,
         y: v.y,
-        label: label + ' 제어점 ' + (k + 1),
+        label: t('{0} 제어점 {1}', label, (k + 1)),
         focus: knotKey(i, j, k),
         cursor: 'move',
         visual: {
           kind: 'gridGrip',
           part: 'knot',
-          tip: '곡선 모양 조절 · Shift 방향 고정',
+          tip: t('곡선 모양 조절 · Shift 방향 고정'),
           value: old.x.toFixed(2) + ' · ' + old.y.toFixed(2),
         },
         drag: (dx, dy, shift, free) => {

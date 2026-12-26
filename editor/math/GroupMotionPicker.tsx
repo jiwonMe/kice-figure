@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { HoldAction, type HoldTools } from './holds/HoldAction'
 import { maxHeld, withoutHold } from '../../src/math/motion/hold'
 import { LockKeyhole, ChevronLeft, ChevronRight } from 'lucide-react'
@@ -109,7 +110,7 @@ export function GroupMotionPicker({
     focus()
     inspect()
   }
-  const name = '점 ' + selected.length + '개 이동 기준'
+  const name = t('점 {0}개 이동 기준', selected.length)
   return (
     <div
       ref={bar}
@@ -134,7 +135,7 @@ export function GroupMotionPicker({
               className="mc-motion"
               style={{ flex: 1, minWidth: 0 }}
               aria-label={name}
-              data-ui-hint="" aria-description="선택한 점별로 이동 기준 설정 (Shift F10)"
+              data-ui-hint="" aria-description={t('선택한 점별로 이동 기준 설정 (Shift F10)')}
               data-slot="point-drivers"
             >
               <Link2 aria-hidden />
@@ -160,7 +161,7 @@ export function GroupMotionPicker({
             {chosen ? (
               <>
                 <DropdownMenuItem
-                  aria-label="점 목록으로 돌아가기"
+                  aria-label={t('점 목록으로 돌아가기')}
                   onSelect={(e) => {
                     e.preventDefault()
                     back()
@@ -187,7 +188,7 @@ export function GroupMotionPicker({
                     row = source.byId.get(id)!
                   const group = choice(m, drivers.get(id))
                   const local = group && !group.support && dimension(m, row)
-                  const caption = local ? local[0] : (group?.caption ?? group?.name ?? '고정')
+                  const caption = local ? local[0] : (group?.caption ?? group?.name ?? t('고정'))
                   const label = (
                     <>
                       <span>{id}</span>
@@ -204,7 +205,7 @@ export function GroupMotionPicker({
                     return (
                       <DropdownMenuItem
                         key={id}
-                        aria-label={id + ' 이동 기준 · ' + caption}
+                        aria-label={t('{0} 이동 기준 · {1}', id, caption)}
                         onSelect={(e) => {
                           e.preventDefault()
                           focus(id)
@@ -229,7 +230,7 @@ export function GroupMotionPicker({
                         if (on) focus(id)
                       }}
                     >
-                      <DropdownMenuSubTrigger aria-label={id + ' 이동 기준 · ' + caption}>
+                      <DropdownMenuSubTrigger aria-label={t('{0} 이동 기준 · {1}', id, caption)}>
                         {label}
                       </DropdownMenuSubTrigger>
                       <DropdownMenuPortal>
@@ -254,19 +255,19 @@ export function GroupMotionPicker({
                 {canHold && (
                   <DropdownMenuItem onSelect={() => setHold(true)}>
                     <LockKeyhole />
-                    다른 점 고정
+                    {t('다른 점 고정')}
                   </DropdownMenuItem>
                 )}
                 {rules.visible && (
                   <DropdownMenuItem onSelect={editRules}>
                     <RelationIcon />
-                    작도 조건
+                    {t('작도 조건')}
                   </DropdownMenuItem>
                 )}
                 {canLink && (
                   <DropdownMenuItem onSelect={startLink}>
                     <Link2 aria-hidden />
-                    좌표 연결
+                    {t('좌표 연결')}
                   </DropdownMenuItem>
                 )}
                 <ReleaseLinks
@@ -279,13 +280,13 @@ export function GroupMotionPicker({
                 />
                 <DropdownMenuItem onSelect={more}>
                   <ListPlus />
-                  여러 점 선택
+                  {t('여러 점 선택')}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   disabled={!selected.some((id) => drivers.has(id))}
                   onSelect={() => reset(selected)}
                 >
-                  <RotateCcw aria-hidden /> 기본 이동 기준으로
+                  <RotateCcw aria-hidden />{t(' 기본 이동 기준으로')}
                 </DropdownMenuItem>
               </>
             )}
@@ -317,7 +318,7 @@ export function GroupMotionPicker({
           className="mc-position-button"
           onClick={more}
           data-ui-hint=""
-          aria-label="여러 점 선택"
+          aria-label={t('여러 점 선택')}
         >
           <ListPlus />
         </button>

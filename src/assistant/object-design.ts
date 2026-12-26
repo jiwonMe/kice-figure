@@ -7,6 +7,7 @@ export type ObjectRequest = {
   current?: string;
   attachments?: string[];
   image?: string;
+  language?: "en";
 };
 export function objectInstructions(mode: ObjectRequest["mode"]) {
   const common =

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { FractionMark } from '../../src/types'
 import { fractionSpacing } from '../../src/print/fraction'
 import type { Handle, Box } from '../canvas/gizmo'
@@ -17,7 +18,7 @@ export function fractionHandles(m: FractionMark, p: Path, line: Box) {
     list.push({
       x,
       y: y + offset,
-      label: (up ? '분자' : '분모') + ' 간격',
+      label: t('{0} 간격', (up ? t('분자') : t('분모'))),
       cursor: 'ns-resize',
       visual: { kind: 'ratioGrip', mode: 'space', span: line.w, sign, value: distance, offset },
       drag: (_, dy, match) => {
@@ -32,7 +33,7 @@ export function fractionHandles(m: FractionMark, p: Path, line: Box) {
   list.push({
     x: line.x + line.w,
     y,
-    label: '분수선 길이',
+    label: t('분수선 길이'),
     cursor: 'ew-resize',
     visual: { kind: 'ratioGrip', mode: 'padding', span: line.w, sign: 1, value: padding, offset: 0 },
     drag: (dx, _, reset) => [
@@ -42,7 +43,7 @@ export function fractionHandles(m: FractionMark, p: Path, line: Box) {
   list.push({
     x: line.x,
     y,
-    label: '분수선 굵기',
+    label: t('분수선 굵기'),
     cursor: 'ns-resize',
     visual: { kind: 'ratioGrip', mode: 'ink', span: line.w, sign: -1, value: strokeWidth, offset: 0 },
     drag: (_, dy, shift) => [

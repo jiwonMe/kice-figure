@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {feature, mesh} from "topojson-client";
 import type {GeometryCollection, Topology} from "topojson-specification";
 import {divisionData} from "./division-store.js";
@@ -11,7 +12,7 @@ export function divisionsLoaded(m: WorldMapMark) {
 
 function unpack(country: string) {
   const data = divisionData(country);
-  if (!data) throw Error("주·도 경계를 불러오는 중입니다.");
+  if (!data) throw Error(t('주·도 경계를 불러오는 중입니다.'));
   const [arcs, parts, cuts = []] = data;
   const rows = divisionRows(country);
   const units: GeometryCollection = {

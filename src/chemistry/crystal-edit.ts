@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {CellPoint, CrystalSite, CrystalCellMark, CrystalSection} from "./crystal-types.js";
 import type {Path} from "../workspace/figure-path.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
@@ -133,7 +134,7 @@ export function cellSheet(m: CrystalCellMark, path: Path, i: number): Sheet {
           const j = row + k,
             x = col + h;
           if (!pts[j] || x >= (s.molecule ? 5 : 3) || !raw.trim() || !Number.isFinite(+raw))
-            throw Error(address(j, x) + " 위치와 방향은 숫자로 입력하세요.");
+            throw Error(tr('{0} 위치와 방향은 숫자로 입력하세요.', address(j, x)));
           if (x < 3) {
             const p = cellPoints(v)[j];
             p[x] = +raw;

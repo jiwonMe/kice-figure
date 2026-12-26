@@ -31,6 +31,14 @@ export interface NerveFiber {
   hollow?: boolean;
   strokeWidth?: number;
   coreWidth?: number;
+  /** Number per axon, between the initial segment and terminal. A relay starts another axon. */
+  myelinCount?: number;
+  /** Display dimensions, in print units independent of the distance ruler. */
+  myelinHeight?: number;
+  myelinGap?: number;
+  myelinFill?: string;
+  /** Optional peripheral Schwann cell nuclei. */
+  schwannNuclei?: boolean;
   features?: FiberFeature[];
 }
 export interface FiberSite {

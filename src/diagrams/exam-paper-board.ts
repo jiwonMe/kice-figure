@@ -72,6 +72,27 @@ export function drawBoard(p: DiagramPainter, m: ExamPaperMark, face: Face, size:
   const {width: w, height: h, stroke: ink = "#111111", strokeWidth: sw = 1, fill = "#ffffff"} = m;
   const {style, inset, top, bottom} = face;
   if (style === "screen") return rollerScreen(p, m, face, size);
+  if (style === "panel") {
+    // The interactive display of the 2028 sample items: a rounded rim and a
+    // shallow tray of slots that hangs below its right half.
+    const body = h - size * 1.1,
+      grey = m.pageFill ?? "#c8c8c8",
+      tray = Math.min(size * 7.6, w * 0.22),
+      x = w * 0.84 - tray;
+    p.path(
+      `M${x},${body}v${size * 0.62}q0,${size * 0.48} ${size * 0.48},${size * 0.48}h${tray - size * 0.96}q${size * 0.48},0 ${size * 0.48},${-size * 0.48}v${-size * 0.62}Z`,
+      sw,
+      grey,
+      ink,
+    );
+    for (let i = 0; i < 4; i++) {
+      const u = x + tray * (0.1 + i * 0.215);
+      p.line(u, body + size * 0.55, u + tray * 0.15, body + size * 0.55, size * 0.26, "#4c4c4c");
+    }
+    p.frame(w / 2, body / 2, {width: w, height: body, corner: m.corner || size * 0.92}, sw, grey, ink);
+    p.rect(inset, top, w - 2 * inset, h - top - bottom, sw * 0.7, fill, ink);
+    return;
+  }
   if (style === "whiteboard") {
     const edge = h - 2.57 * size;
     p.rect(size, 0, w - 2 * size, edge, sw, m.pageFill ?? "#b2b2b2", ink);

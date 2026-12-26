@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { DrawingGuideMark } from '../../src/drawing/guide-types'
 import { guideCount } from '../../src/drawing/guide-edit'
 import { measurementHandles, moved } from '../properties/measurement-handles'
@@ -21,7 +22,7 @@ export function guideHandles(m: DrawingGuideMark, base: Path): Handle[] {
         fs,
         [...base, 'formula'],
         'formula',
-        m.formula.leader ? '설명 글자' : '수식',
+        m.formula.leader ? t('설명 글자') : t('수식'),
       ),
     )
     if (m.formula.leader) {
@@ -30,7 +31,7 @@ export function guideHandles(m: DrawingGuideMark, base: Path): Handle[] {
         x: 0,
         y: 0,
         focus: 'formula',
-        label: '지시선 끝점',
+        label: t('지시선 끝점'),
         cursor: 'crosshair',
         visual: { kind: 'opticalPoint' },
         drag: (dx, dy) => [
@@ -43,7 +44,7 @@ export function guideHandles(m: DrawingGuideMark, base: Path): Handle[] {
     }
   }
   for (const [i, a] of (m.angles ?? []).entries()) {
-    const vertex = ends.find((h) => h.focus === 'angles:' + i && h.label.endsWith('꼭짓점'))
+    const vertex = ends.find((h) => h.focus === 'angles:' + i && h.label.endsWith(t('꼭짓점')))
     if (vertex) {
       vertex.drag = (dx, dy) => [
         [

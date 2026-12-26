@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {withReadout} from "./pin-readout.js";
 import {makePinScale, type ScaleMode} from "./pin-scale-edit.js";
 import {validatePinScale} from "./pin-scale.js";
@@ -69,13 +70,13 @@ export function readPinData(m: MapObject, raw: string, fit = false, mode?: Scale
   const head = matrix[0]?.map(column) ?? [];
   const header = head.includes("lon") || head.includes("lat");
   if (matrix.length > 1000 + (header ? 1 : 0)) {
-    errors.push("한 번에 1,000행까지 붙여 넣을 수 있습니다.");
+    errors.push(tr("한 번에 1,000행까지 붙여 넣을 수 있습니다."));
     return result;
   }
   if (header) {
-    if (!head.includes("lon") || !head.includes("lat")) errors.push("경도와 위도 열이 모두 필요합니다.");
-    if (head.some((c) => !c)) errors.push("머리글에는 순번, 기호, 경도, 위도, 반지름, 값, 구간만 쓸 수 있습니다.");
-    if (new Set(head).size !== head.length) errors.push("같은 열을 두 번 넣었습니다.");
+    if (!head.includes("lon") || !head.includes("lat")) errors.push(tr("경도와 위도 열이 모두 필요합니다."));
+    if (head.some((c) => !c)) errors.push(tr("머리글에는 순번, 기호, 경도, 위도, 반지름, 값, 구간만 쓸 수 있습니다."));
+    if (new Set(head).size !== head.length) errors.push(tr("같은 열을 두 번 넣었습니다."));
     if (errors.length) return result;
   }
   const old = m.pins ?? [];
@@ -90,19 +91,19 @@ export function readPinData(m: MapObject, raw: string, fit = false, mode?: Scale
         ? ["lon", "lat"]
         : ["label", "lon", "lat", "radius"];
     const cell = (key: Column) => cells[cols.indexOf(key)]?.trim() ?? "";
-    const error = (message: string) => errors.push(line + "행 · " + message);
+    const error = (message: string) => errors.push(tr("{0}행 · {1}", line, message));
     if (cells.length > cols.length) {
-      error("열 수를 확인하세요. 쉼표가 든 기호는 따옴표로 감쌉니다.");
+      error(tr("열 수를 확인하세요. 쉼표가 든 기호는 따옴표로 감쌉니다."));
       continue;
     }
     const row = cell("row");
     const i = row ? Number(row) - 1 : pins.length;
     if (row && (!/^\d+$/.test(row) || !old[i])) {
-      error("현재 지도에 없는 순번입니다. 새 지점은 순번을 비워 두세요.");
+      error(tr("현재 지도에 없는 순번입니다. 새 지점은 순번을 비워 두세요."));
       continue;
     }
     if (replaced.has(i)) {
-      error("같은 순번을 두 번 지정했습니다.");
+      error(tr("같은 순번을 두 번 지정했습니다."));
       continue;
     }
     const lon = parseCoordinate(cell("lon"), "lon");
@@ -115,34 +116,34 @@ export function readPinData(m: MapObject, raw: string, fit = false, mode?: Scale
         Math.abs(lon) <= 90;
       error(
         flipped
-          ? "위도가 범위를 벗어났습니다. 경도와 위도 순서를 확인하세요."
+          ? tr("위도가 범위를 벗어났습니다. 경도와 위도 순서를 확인하세요.")
           : lon === undefined
-            ? "경도는 동서 180° 이내입니다."
-            : "위도는 남북 90° 이내입니다.",
+            ? tr("경도는 동서 180° 이내입니다.")
+            : tr("위도는 남북 90° 이내입니다."),
       );
       continue;
     }
     const size = cell("radius");
     if (size && (!/^(?:\d+\.?\d*|\.\d+)$/.test(size) || !Number.isFinite(+size) || +size <= 0)) {
-      error("반지름은 0보다 큰 숫자로 입력하세요.");
+      error(tr("반지름은 0보다 큰 숫자로 입력하세요."));
       continue;
     }
     const value = cell("value").replace(/^\d{1,3}(,\d{3})+(\.\d+)?$/, (s) => s.replaceAll(",", ""));
     const band = cell("band");
     if (value && band) {
-      error("값과 구간 중 하나만 입력하세요.");
+      error(tr("값과 구간 중 하나만 입력하세요."));
       continue;
     }
     if (value && (!/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value) || !Number.isFinite(+value))) {
-      error("값은 0 이상의 숫자입니다.");
+      error(tr("값은 0 이상의 숫자입니다."));
       continue;
     }
     if (band && !/^[1-9]$/.test(band)) {
-      error("구간 번호는 1~9 사이의 정수입니다.");
+      error(tr("구간 번호는 1~9 사이의 정수입니다."));
       continue;
     }
     if ((band || value) && old[i]?.area) {
-      error("영역을 점으로 바꾼 뒤 값을 넣으세요.");
+      error(tr("영역을 점으로 바꾼 뒤 값을 넣으세요."));
       continue;
     }
     const pin: MapPin = {
@@ -179,7 +180,7 @@ export function readPinData(m: MapObject, raw: string, fit = false, mode?: Scale
         );
       validatePinScale(next);
     } catch (e) {
-      errors.push(e instanceof Error ? e.message : "지점 기호 설정을 확인하세요.");
+      errors.push(e instanceof Error ? e.message : tr("지점 기호 설정을 확인하세요."));
       return result;
     }
   }
@@ -189,7 +190,7 @@ export function readPinData(m: MapObject, raw: string, fit = false, mode?: Scale
   for (const e of entries) {
     const [x, y] = project([e.pin.lon, e.pin.lat]);
     if (!Number.isFinite(x + y) && m.type === "koreaMap") {
-      errors.push(e.line + "행 · 한국 지도에 투영할 수 없습니다. 세계 지도를 사용하세요.");
+      errors.push(tr("{0}행 · 한국 지도에 투영할 수 없습니다. 세계 지도를 사용하세요.", e.line));
     }
     if (!(x >= 0 && x <= map.width && y >= 0 && y <= map.height)) {
       e.outside = true;

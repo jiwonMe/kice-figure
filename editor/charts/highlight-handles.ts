@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { signalHighlight } from '../../src/charts/signal-highlight'
 import type { SignalHighlight } from '../../src/charts/signal-types'
 import type { DiagramPoint } from '../../src/graphics/diagram-types'
@@ -16,7 +17,7 @@ export function highlightHandles(
   fs: number,
 ): Handle[] {
   const { center, d, project, local } = signalHighlight(at, h)
-  const label = name + ' 강조 타원'
+  const label = t('{0} 강조 타원', name)
   const angle = h.angle ?? 0
   const handles: Handle[] = [
     {
@@ -44,7 +45,7 @@ export function highlightHandles(
         focus,
         showFor,
         cursor: wide ? 'ew-resize' : 'ns-resize',
-        label: label + (wide ? ' 너비' : ' 높이') + ' · Shift로 비율 고정',
+        label: t('{0}{1} · Shift로 비율 고정', label, (wide ? t(' 너비') : t(' 높이'))),
         visual: { kind: 'deviceEdge', angle: angle + (wide ? 0 : 90), value: 2 * h[axis] },
         drag(dx, dy, shift) {
           const q = local({ x: pos.x + dx, y: pos.y + dy })
@@ -70,7 +71,7 @@ export function highlightHandles(
     focus,
     showFor,
     cursor: 'grab',
-    label: label + ' 회전',
+    label: t('{0} 회전', label),
     visual: { kind: 'rotate', angle: angle - 90, value: angle },
     drag(dx, dy, shift) {
       const a = (Math.atan2(turn.x + dx - center.x, center.y - turn.y - dy) * 180) / Math.PI

@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { dragAngle } from '../canvas/gizmo-alignment'
 import type { EnergyLevelsMark } from '../../src/chemistry/energy-types'
 import type { DiagramPoint } from '../../src/graphics/diagram-types'
@@ -29,7 +30,7 @@ export function energyHandles(m: EnergyLevelsMark, base: Path): Handle[] {
     const bounds = levelRange(m, i)
     const set = (v: number) => clamp(round(v), bounds.min, bounds.max)
     const drag: Drag = (_, v) => [[[...p, 'y'], set(y + v)]]
-    const name = '준위 ' + l.id
+    const name = tr('준위 {0}', l.id)
     const state = energyState(l)
     if (m.radial) {
       const theta = start + sweep / 2,
@@ -45,7 +46,7 @@ export function energyHandles(m: EnergyLevelsMark, base: Path): Handle[] {
         ...pt,
         focus,
         cursor: 'grab',
-        label: name + ' 반지름',
+        label: tr('{0} 반지름', name),
         visual: { kind: 'radialLevel', start, sweep, radius, angle: theta },
         grab: from,
         drag: from(0, 0),
@@ -57,7 +58,7 @@ export function energyHandles(m: EnergyLevelsMark, base: Path): Handle[] {
         tips.push({
           ...point,
           focus,
-          label: name + ' 전자',
+          label: tr('{0} 전자', name),
           cursor: 'grab',
           visual: { kind: 'body', radius: e.radius ?? fs * 0.21, angle: e.angle, tangent: 90 - e.angle },
           drag: (u, v, snap) => [
@@ -77,16 +78,16 @@ export function energyHandles(m: EnergyLevelsMark, base: Path): Handle[] {
       rows.push({
         x: (x + b.x) / 2,
         y,
-        label: name + ' 높이',
+        label: tr('{0} 높이', name),
         focus,
         cursor: 'ns-resize',
         drag,
         visual: { kind: 'level', length: span, extra, hidden: l.pattern === 'hidden', value: y },
       })
     }
-    if (l.energy) labels.push(offsetGrip(l.energy, a, fs, [...p, 'energy'], focus, name + ' 에너지 표기', -fs))
+    if (l.energy) labels.push(offsetGrip(l.energy, a, fs, [...p, 'energy'], focus, tr('{0} 에너지 표기', name), -fs))
     if (state) {
-      const h = offsetGrip(state, b, fs, [...p, 'state'], focus, name + ' 기호', fs * 1.18)
+      const h = offsetGrip(state, b, fs, [...p, 'state'], focus, tr('{0} 기호', name), fs * 1.18)
       if (!l.state) {
         const drag = h.drag
         h.drag = (u, v) => [[[...p, 'state', 'text'], state.text], ...drag(u, v)]
@@ -102,7 +103,7 @@ export function energyHandles(m: EnergyLevelsMark, base: Path): Handle[] {
     const dir = b.side === 'above' ? -1 : 1
     bands.push({
       ...center,
-      label: '에너지띠 ' + b.id,
+      label: tr('에너지띠 {0}', b.id),
       focus,
       cursor: 'ew-resize',
       visual: { kind: 'band', width: b.width, height: b.height },
@@ -111,7 +112,7 @@ export function energyHandles(m: EnergyLevelsMark, base: Path): Handle[] {
     tips.push({
       x: center.x,
       y: at + dir * b.height,
-      label: b.id + ' 띠 높이',
+      label: tr('{0} 띠 높이', b.id),
       focus,
       showFor,
       cursor: 'ns-resize',
@@ -121,7 +122,7 @@ export function energyHandles(m: EnergyLevelsMark, base: Path): Handle[] {
     tips.push({
       x: b.x + b.width,
       y: center.y,
-      label: b.id + ' 띠 너비',
+      label: tr('{0} 띠 너비', b.id),
       focus,
       showFor,
       cursor: 'ew-resize',
@@ -133,20 +134,20 @@ export function energyHandles(m: EnergyLevelsMark, base: Path): Handle[] {
         ...at,
         focus,
         showFor,
-        label: b.id + ' ' + (dir < 0 ? '전자' : '양공') + ' ' + (j + 1),
+        label: b.id + ' ' + (dir < 0 ? tr('전자') : tr('양공')) + ' ' + (j + 1),
         cursor: 'ew-resize',
         visual: { kind: 'body', radius, tangent: 0 },
         drag: (u) => [[[...p, 'carriers', j], clamp(round(b.carriers![j] + u / b.width), 0, 1)]],
       }),
     )
-    if (b.label) labels.push(offsetGrip(b.label, center, fs * 0.85, [...p, 'label'], focus, b.id + ' 띠 이름'))
+    if (b.label) labels.push(offsetGrip(b.label, center, fs * 0.85, [...p, 'label'], focus, tr('{0} 띠 이름', b.id)))
   })
   layout.transitions.forEach(({ from, to, mid, length, direction, angle, photon, labelDy }, i) => {
     const t = m.transitions![i],
       p = [...base, 'transitions', i],
       focus = 'transitions:' + t.id,
       showFor = [focus]
-    const name = '전이 ' + t.id
+    const name = tr('전이 {0}', t.id)
     const set = (v: number) => [[[...p, 'angle'], round(arcPosition(v, start, sweep))]] satisfies ReturnType<Drag>
     const drag: Drag = m.radial
       ? (u, v, snap) => set(dragAngle(directionOf(c, shift(mid, u, v)), snap))
@@ -169,7 +170,7 @@ export function energyHandles(m: EnergyLevelsMark, base: Path): Handle[] {
       ...mid,
       focus,
       cursor: m.radial ? 'grab' : 'ew-resize',
-      label: name + (m.radial ? ' 각도' : ' 위치'),
+      label: name + (m.radial ? tr(' 각도') : tr(' 위치')),
       visual: {
         kind: 'transition',
         angle: -direction,
@@ -193,7 +194,7 @@ export function energyHandles(m: EnergyLevelsMark, base: Path): Handle[] {
         focus,
         showFor,
         cursor: 'grab',
-        label: name + (end === 'from' ? ' 출발 준위' : ' 도착 준위'),
+        label: name + (end === 'from' ? tr(' 출발 준위') : tr(' 도착 준위')),
         visual: {
           kind: 'transitionEnd',
           tip: end === 'to' || !!t.double,
@@ -206,9 +207,9 @@ export function energyHandles(m: EnergyLevelsMark, base: Path): Handle[] {
       })
     }
     if (t.label)
-      labels.push(offsetGrip(t.label, mid, fs, [...p, 'label'], focus, name + ' 이름', fs * 0.51, labelDy))
+      labels.push(offsetGrip(t.label, mid, fs, [...p, 'label'], focus, tr('{0} 이름', name), fs * 0.51, labelDy))
     if (t.endLabel)
-      labels.push(offsetGrip(t.endLabel, to, fs, [...p, 'endLabel'], focus, name + ' 도착 표기', 0, fs))
+      labels.push(offsetGrip(t.endLabel, to, fs, [...p, 'endLabel'], focus, tr('{0} 도착 표기', name), 0, fs))
     if (t.photon) {
       const q = t.photon,
         tail = q.incoming ? photon.tip : photon.tail,
@@ -221,7 +222,7 @@ export function energyHandles(m: EnergyLevelsMark, base: Path): Handle[] {
         focus,
         showFor,
         cursor: 'grab',
-        label: name + ' 빛의 방향',
+        label: tr('{0} 빛의 방향', name),
         visual: { kind: 'photon', angle: -a, incoming: !!q.incoming, length: q.length ?? fs * 1.4 },
         click: [[[...k, 'incoming'], !q.incoming]],
         drag: (u, v) => [
@@ -235,12 +236,12 @@ export function energyHandles(m: EnergyLevelsMark, base: Path): Handle[] {
         focus,
         showFor,
         cursor: 'grab',
-        label: name + ' 광자 위치',
+        label: tr('{0} 광자 위치', name),
         visual: { kind: 'body', radius: 3, tangent: -direction },
         drag: (u, v) => [[[...k, 'at'], clamp(round((q.at ?? 0.5) + along(u, v) / length), 0, 1)]],
       })
       if (q.label)
-        labels.push(offsetGrip(q.label, photon.tip, fs, [...k, 'label'], focus, name + ' 광자 표기', fs * 0.69))
+        labels.push(offsetGrip(q.label, photon.tip, fs, [...k, 'label'], focus, tr('{0} 광자 표기', name), fs * 0.69))
     }
   })
   m.breaks?.forEach((b, i) => {
@@ -249,7 +250,7 @@ export function energyHandles(m: EnergyLevelsMark, base: Path): Handle[] {
       x: b.x + b.width / 2,
       y: b.y,
       focus: 'breaks:' + i,
-      label: '생략선 ' + (i + 1),
+      label: tr('생략선 {0}', (i + 1)),
       cursor: 'move',
       visual: { kind: 'energyBreak', length: b.width },
       drag: (u, v) => [

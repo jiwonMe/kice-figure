@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { ArrowDown, ArrowUp, Columns2, Crosshair, Plus, Trash2 } from 'lucide-react'
 import { onDial, resizeSpinner, spinnerLayout, spinnerLimit, turn } from '../../../src/diagrams/spinner/geometry'
 import type { ExamSpinnerMark as Spinner, SpinnerSlice } from '../../../src/diagrams/spinner/types'
@@ -48,7 +49,7 @@ export function SpinnerControls(props: ScienceProps<Spinner>) {
   }
   return (
     <>
-      <Section name="칸 편집" summary={active + 1 + ' / ' + n + '칸'}>
+      <Section name={t('칸 편집')} summary={t('{0} / {1}칸', active + 1, n)}>
         <div className="spinner-overview">
           <svg viewBox="-61 -61 122 122" aria-hidden="true">
             {sectors.map((q) => {
@@ -77,22 +78,22 @@ export function SpinnerControls(props: ScienceProps<Spinner>) {
           </svg>
           <div>
             <strong>
-              {active + 1} / {n}칸
+              {t('{0} / {1}칸', active + 1, n)}
             </strong>
             <span>
               {Math.round(span * 10) / 10}° · {Math.round((span / 3.6) * 10) / 10}%
             </span>
-            <button onClick={pointTo} title="화살표를 선택한 칸의 중심으로 돌립니다">
+            <button onClick={pointTo} title={t('화살표를 선택한 칸의 중심으로 돌립니다')}>
               <Crosshair size={14} />
-              여기 가리키기
+              {t('여기 가리키기')}
             </button>
           </div>
         </div>
-        <div className="spinner-choices" role="group" aria-label="편집할 칸">
+        <div className="spinner-choices" role="group" aria-label={t('편집할 칸')}>
           {sectors.map(({ slice: s, i }) => (
             <button
               key={i}
-              aria-label={`${i + 1}번 칸 편집`}
+              aria-label={t('{0}번 칸 편집', i + 1)}
               aria-pressed={active === i}
               title={[s.title, s.text].filter(Boolean).join(' ')}
               onClick={() => pick(i)}
@@ -100,19 +101,19 @@ export function SpinnerControls(props: ScienceProps<Spinner>) {
               {s.title || i + 1}
             </button>
           ))}
-          <button aria-label="칸 추가" title="마지막에 한 칸 추가" disabled={n >= spinnerLimit} onClick={add}>
+          <button aria-label={t('칸 추가')} title={t('마지막에 한 칸 추가')} disabled={n >= spinnerLimit} onClick={add}>
             <Plus size={14} />
           </button>
         </div>
-        {text([...path, 'title'], '칸 제목')}
-        {text([...path, 'text'], '칸 문구')}
-        {num([...path, 'weight'], '칸 비율', 1, 0.01, 10000, 0.1)}
-        {text([...path, 'fill'], '칸 배경', '#ffffff')}
+        {text([...path, 'title'], t('칸 제목'))}
+        {text([...path, 'text'], t('칸 문구'))}
+        {num([...path, 'weight'], t('칸 비율'), 1, 0.01, 10000, 0.1)}
+        {text([...path, 'fill'], t('칸 배경'), '#ffffff')}
         <div className="science-row spinner-actions">
-          <button onClick={() => move(-1)} aria-label="이전 순서로" title="이전 순서로">
+          <button onClick={() => move(-1)} aria-label={t('이전 순서로')} title={t('이전 순서로')}>
             <ArrowUp />
           </button>
-          <button onClick={() => move(1)} aria-label="다음 순서로" title="다음 순서로">
+          <button onClick={() => move(1)} aria-label={t('다음 순서로')} title={t('다음 순서로')}>
             <ArrowDown />
           </button>
           <button
@@ -124,64 +125,64 @@ export function SpinnerControls(props: ScienceProps<Spinner>) {
             }
           >
             <Columns2 />
-            균등 분할
+            {t('균등 분할')}
           </button>
           <button
             className="remove"
             onClick={remove}
             disabled={n <= 2}
-            title="선택한 칸 삭제"
-            aria-label="칸 삭제"
+            title={t('선택한 칸 삭제')}
+            aria-label={t('칸 삭제')}
           >
             <Trash2 />
           </button>
         </div>
         {label.scale < 0.75 && (
           <p className="science-help">
-            문구를 {Math.round(label.scale * 100)}%로 줄였습니다. 줄을 나누거나 칸의 비율을 늘리면 글자가 커집니다.
+            {t('문구를 {0}%로 줄였습니다. 줄을 나누거나 칸의 비율을 늘리면 글자가 커집니다.', Math.round(label.scale * 100))}
           </p>
         )}
         <p className="science-help">
-          글자를 두 번 눌러 수정하세요. 원 둘레에서 T는 문구를 옮기고, 점은 두 칸의 비율을 바꿉니다.
+          {t('글자를 두 번 눌러 수정하세요. 원 둘레에서 T는 문구를 옮기고, 점은 두 칸의 비율을 바꿉니다.')}
         </p>
       </Section>
-      <Section name="원판과 화살표" summary={'반지름 ' + round(r) + ' · ' + round(angle) + '°'}>
+      <Section name={t('원판과 화살표')} summary={t('반지름 {0} · {1}°', round(r), round(angle))}>
         <Numeric
-          name="반지름"
+          name={t('반지름')}
           value={r}
           bounds={[10, 4000, 0.1]}
           change={(v, key) => update([[base, resizeSpinner(m, v)]], key)}
         />
-        {num(['angle'], '원판 각도', angle, -360, 360, 1)}
-        {toggle(['showPointer'], '화살표', true)}
+        {num(['angle'], t('원판 각도'), angle, -360, 360, 1)}
+        {toggle(['showPointer'], t('화살표'), true)}
         {m.showPointer !== false && (
           <>
-            {num(['pointer'], '화살표 방향', pointer, -360, 360, 1)}
-            {toggle(['stand'], '화살표 받침', true)}
+            {num(['pointer'], t('화살표 방향'), pointer, -360, 360, 1)}
+            {toggle(['stand'], t('화살표 받침'), true)}
           </>
         )}
-        {num(['rim'], '테두리 폭', rim, 0, r * 0.3)}
-        {num(['shadow'], '그림자', 0, 0, r * 0.4)}
-        {num(['strokeWidth'], '선 굵기', pen, 0.1, 40)}
-        {text(['stroke'], '선 색상', '#101010')}
+        {num(['rim'], t('테두리 폭'), rim, 0, r * 0.3)}
+        {num(['shadow'], t('그림자'), 0, 0, r * 0.4)}
+        {num(['strokeWidth'], t('선 굵기'), pen, 0.1, 40)}
+        {text(['stroke'], t('선 색상'), '#101010')}
       </Section>
-      <Section name="문구 배치" summary={'본문 ' + round(fs)}>
-        {toggle(['fit'], '칸에 맞춰 축소', true)}
-        {num(['titleSize'], '제목 크기', fs * 1.14, 1, 150)}
-        {num(['fontSize'], '본문 크기', fs, 1, 150)}
-        {num(['leading'], '줄 간격', fs * 1.25, 1, 300)}
+      <Section name={t('문구 배치')} summary={t('본문 {0}', round(fs))}>
+        {toggle(['fit'], t('칸에 맞춰 축소'), true)}
+        {num(['titleSize'], t('제목 크기'), fs * 1.14, 1, 150)}
+        {num(['fontSize'], t('본문 크기'), fs, 1, 150)}
+        {num(['leading'], t('줄 간격'), fs * 1.25, 1, 300)}
         <CoordinatePad
-          name="칸 문구 위치 조절"
+          name={t('칸 문구 위치 조절')}
           point={{ x: slice.dx ?? 0, y: slice.dy ?? 0 }}
           x={[0, -r, r, 0.1]}
           y={[0, -r, r, 0.1]}
           change={({ x, y }, key) => update([[[...base, ...path], { ...slice, dx: x, dy: y }]], key)}
         >
-          {num([...path, 'dx'], '가로 이동', 0, -r, r)}
-          {num([...path, 'dy'], '세로 이동', 0, -r, r)}
+          {num([...path, 'dx'], t('가로 이동'), 0, -r, r)}
+          {num([...path, 'dy'], t('세로 이동'), 0, -r, r)}
         </CoordinatePad>
         <div className="science-row">
-          <button onClick={() => set(path, { ...slice, dx: 0, dy: 0 })}>문구 가운데 맞춤</button>
+          <button onClick={() => set(path, { ...slice, dx: 0, dy: 0 })}>{t('문구 가운데 맞춤')}</button>
         </div>
       </Section>
     </>

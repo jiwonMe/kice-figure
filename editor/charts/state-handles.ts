@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { StatePathMark } from '../../src/charts/state-types'
 import { stateLayout } from '../../src/charts/state-geometry'
 import { directedHandles } from '../drawing/directed-handles'
@@ -24,24 +25,24 @@ export function stateHandles(m: StatePathMark, base: Path) {
     y: 0,
     focus: 'origin',
     cursor: 'move',
-    label: '그래프 원점',
+    label: t('그래프 원점'),
     drag: move,
     visual: { kind: 'axisOrigin' },
   }
   if (m.origin)
     labels.push(
-      offsetGrip(m.origin, origin, fs, [...base, 'origin'], 'origin', '원점 표기', -fs * 0.47, fs * 0.51),
+      offsetGrip(m.origin, origin, fs, [...base, 'origin'], 'origin', t('원점 표기'), -fs * 0.47, fs * 0.51),
     )
   for (const { axis, horizontal, tip, gap } of axes) {
     const focus = horizontal ? 'xAxis' : 'yAxis',
-      name = horizontal ? '가로축' : '세로축',
+      name = horizontal ? t('가로축') : t('세로축'),
       cursor = horizontal ? 'ew-resize' : 'ns-resize'
     const p = [...base, focus],
       r = (axis.breakSize ?? fs * 0.47) / 2
     ticks.push({
       ...tip,
       focus,
-      label: name + ' 길이',
+      label: t('{0} 길이', name),
       cursor,
       visual: { kind: 'axis', angle: horizontal ? 0 : -90, length: axis.length, value: axis.length },
       drag: (x, y) => [
@@ -56,7 +57,7 @@ export function stateHandles(m: StatePathMark, base: Path) {
         ...gap,
         focus,
         cursor,
-        label: name + ' 생략 기호',
+        label: t('{0} 생략 기호', name),
         visual: { kind: 'axisBreak', horizontal, at: axis.breakAt! },
         drag: (x, y) => [
           [
@@ -73,7 +74,7 @@ export function stateHandles(m: StatePathMark, base: Path) {
           fs * 0.88,
           [...p, 'title'],
           focus,
-          name + ' 제목',
+          t('{0} 제목', name),
           horizontal ? -fs * 0.73 : -fs * 1.12,
           horizontal ? fs * 0.72 : fs * 0.47,
         ),
@@ -90,7 +91,7 @@ export function stateHandles(m: StatePathMark, base: Path) {
   for (const [i, { point, p, x, y, footX, footY }] of points.entries()) {
     const focus = 'points:' + point.id,
       path = [...base, 'points', i],
-      name = '상태 ' + point.id
+      name = t('상태 {0}', point.id)
     const change = (horizontal: boolean, amount: number): ReturnType<Drag> => {
       const owner = horizontal ? x : y
       if (amount === 0) return []
@@ -113,17 +114,17 @@ export function stateHandles(m: StatePathMark, base: Path) {
       drag: (u, v) => [...change(true, u), ...change(false, v)],
     })
     if (point.label)
-      labels.push(offsetGrip(point.label, p, fs, [...path, 'label'], focus, name + ' 표기', 0, -fs * 0.74))
+      labels.push(offsetGrip(point.label, p, fs, [...path, 'label'], focus, t('{0} 표기', name), 0, -fs * 0.74))
     for (const k of ['xGuide', 'yGuide'] as const) {
       const g = point[k]
       if (!g) continue
       const h = k === 'xGuide',
         foot = h ? footX : footY,
-        which = h ? ' 가로축' : ' 세로축'
+        which = h ? t(' 가로축') : t(' 세로축')
       ticks.push({
         ...foot,
         focus,
-        label: name + which + ' 눈금',
+        label: t('{0}{1} 눈금', name, which),
         cursor: h ? 'ew-resize' : 'ns-resize',
         visual: { kind: 'axisFoot', horizontal: h, value: h ? x.value : y.value, span: h ? p.y : p.x },
         drag: (u, v) => change(h, h ? u : v),
@@ -136,7 +137,7 @@ export function stateHandles(m: StatePathMark, base: Path) {
             fs,
             [...path, k, 'label'],
             focus,
-            name + which + ' 표기',
+            t('{0}{1} 표기', name, which),
             h ? 0 : -fs * 0.7,
             h ? fs * 0.79 : 0,
           ),

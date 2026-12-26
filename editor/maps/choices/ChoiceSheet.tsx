@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { memo, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Minus, Plus, RotateCcw, Move } from 'lucide-react'
 import {
@@ -96,7 +97,7 @@ function Panel({ map, name, value, hover, selected, select, edit }: PanelProps) 
       <rect
         ref={hit}
         role="button"
-        aria-label={name + ' 지도 구도'}
+        aria-label={t('{0} 지도 구도', name)}
         aria-pressed={selected}
         aria-describedby="choice-camera-help"
         tabIndex={0}
@@ -176,7 +177,7 @@ export function ChoiceSheet({
         <svg
           viewBox={'0 0 ' + layout.width + ' ' + layout.height}
           role="group"
-          aria-label="학생용 지도 보기 미리보기"
+          aria-label={t('학생용 지도 보기 미리보기')}
         >
           {paper && (
             <>
@@ -234,14 +235,14 @@ export function ChoiceSheet({
       </div>
       <div className="ms-row ms-choice-adjust">
         <Move />
-        <small id="choice-camera-help" data-ui-hint="방향키로 이동 · Shift로 크게 이동 · + / − 확대·축소 · 0 맞춤">
-          지도 드래그 · 휠 확대 · 더블클릭으로 맞춤
+        <small id="choice-camera-help" data-ui-hint={t('방향키로 이동 · Shift로 크게 이동 · + / − 확대·축소 · 0 맞춤')}>
+          {t('지도 드래그 · 휠 확대 · 더블클릭으로 맞춤')}
         </small>
         <span data-ui-hint={names[i]}>
           {layout.tiles[i].symbol} {names[i]}
         </span>
         <button
-          aria-label="선택 지도 축소"
+          aria-label={t('선택 지도 축소')}
           disabled={camera.zoom <= 0.55}
           onClick={() => edit((c) => zoomChoice(c, 1 / 1.12))}
         >
@@ -249,15 +250,15 @@ export function ChoiceSheet({
         </button>
         <output>{Math.round(camera.zoom * 100)}%</output>
         <button
-          aria-label="선택 지도 확대"
+          aria-label={t('선택 지도 확대')}
           disabled={camera.zoom >= 3.5}
           onClick={() => edit((c) => zoomChoice(c, 1.12))}
         >
           <Plus />
         </button>
         <button
-          aria-label="선택 지도 구도 초기화"
-          data-ui-hint="" aria-description="이 지도 맞춤 (0)"
+          aria-label={t('선택 지도 구도 초기화')}
+          data-ui-hint="" aria-description={t('이 지도 맞춤 (0)')}
           disabled={!options.cameras?.[key]}
           onClick={() => edit(() => fittedCamera)}
         >

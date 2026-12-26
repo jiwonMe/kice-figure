@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { Slider } from '@/components/ui/slider'
 import { useMemo, useState } from 'react'
 import { Check, ChevronDown, PaintBucket, X } from 'lucide-react'
@@ -38,12 +39,12 @@ export function FillPicker(props: Props) {
   if (!placement) return null
   const label =
     ids.length > 1
-      ? '음영 ' + ids.length + '개'
+      ? t('음영 {0}개', ids.length)
       : tone.hatch
-        ? '빗금'
+        ? t('빗금')
         : tone.percent == null
-          ? '음영'
-          : '음영 ' + tone.percent + '%'
+          ? t('음영')
+          : t('음영 {0}%', tone.percent)
   return (
     <div
       ref={bar}
@@ -58,9 +59,9 @@ export function FillPicker(props: Props) {
           <button
             type="button"
             className="mc-motion"
-            aria-label="음영 설정"
+            aria-label={t('음영 설정')}
             data-slot="fill-motion"
-            data-ui-hint="" aria-description="음영 위치와 불투명도"
+            data-ui-hint="" aria-description={t('음영 위치와 불투명도')}
           >
             <PaintBucket />
             <span>{label}</span>
@@ -70,7 +71,7 @@ export function FillPicker(props: Props) {
         <Popover.Portal>
           <Popover.Content
             className="mc-position-panel mc-fill-panel"
-            aria-label="음영 조절"
+            aria-label={t('음영 조절')}
             side={placement.side}
             align={placement.align}
             sideOffset={placement.offset}
@@ -122,7 +123,7 @@ function FillForm({ ids, source, output, mark, preview, apply, expand }: Props) 
     mark,
     edit,
     preview,
-    '닫힌 영역 안에 기준점을 놓아 주세요.',
+    t('닫힌 영역 안에 기준점을 놓아 주세요.'),
   )
   function close() {
     expand(false)
@@ -141,13 +142,13 @@ function FillForm({ ids, source, output, mark, preview, apply, expand }: Props) 
       }}
     >
       <PointPanelHeader>
-        <strong>{multiple ? '음영 ' + ids.length + '개' : '음영'}</strong>
-        <small>{linked ? '수식 연동' : first.id}</small>
-        <button type="button" data-ui-hint="" aria-description="닫기 (Esc)" aria-label="음영 설정 닫기" onClick={close}>
+        <strong>{multiple ? t('음영 {0}개', ids.length) : t('음영')}</strong>
+        <small>{linked ? t('수식 연동') : first.id}</small>
+        <button type="button" data-ui-hint="" aria-description={t('닫기 (Esc)')} aria-label={t('음영 설정 닫기')} onClick={close}>
           <X />
         </button>
       </PointPanelHeader>
-      <div className="mc-entry-mode" role="group" aria-label="채움 방식">
+      <div className="mc-entry-mode" role="group" aria-label={t('채움 방식')}>
         {[false, true].map((hatch) => (
           <button
             key={String(hatch)}
@@ -163,7 +164,7 @@ function FillForm({ ids, source, output, mark, preview, apply, expand }: Props) 
             }}
           >
             <i data-hatch={hatch} />
-            {hatch ? '빗금' : '회색'}
+            {hatch ? t('빗금') : t('회색')}
           </button>
         ))}
       </div>
@@ -173,15 +174,15 @@ function FillForm({ ids, source, output, mark, preview, apply, expand }: Props) 
           max={100}
           step={0.1}
           value={opacity}
-          aria-label="음영 불투명도"
+          aria-label={t('음영 불투명도')}
           onValueChange={(v) => change('percent', String(v))}
         />
         <label>
           <input
             type="text"
-            aria-label="불투명도 수치"
+            aria-label={t('불투명도 수치')}
             value={draft.percent ?? (mixedOpacity ? '' : String(tone.percent ?? ''))}
-            placeholder={mixedOpacity ? '혼합' : '자동'}
+            placeholder={mixedOpacity ? t('혼합') : t('자동')}
             onFocus={(e) => e.currentTarget.select()}
             maxLength={128}
             onChange={(e) => change('percent', e.target.value)}
@@ -208,20 +209,20 @@ function FillForm({ ids, source, output, mark, preview, apply, expand }: Props) 
         {problem ??
           error ??
           (pending
-            ? '영역 확인 중…'
+            ? t('영역 확인 중…')
             : multiple
-              ? '첫 기준점에 맞춰 같은 거리만큼 옮깁니다.'
+              ? t('첫 기준점에 맞춰 같은 거리만큼 옮깁니다.')
               : linked
-                ? '수식을 유지하고 이동량만 더합니다.'
-                : '채울 영역 안의 기준점입니다.')}
+                ? t('수식을 유지하고 이동량만 더합니다.')
+                : t('채울 영역 안의 기준점입니다.'))}
       </div>
       <footer>
         <button type="button" onClick={close}>
-          취소
+          {t('취소')}
         </button>
         <button type="submit" className="mc-position-apply" disabled={same || !next || !!error}>
           <Check />
-          적용
+          {t('적용')}
         </button>
       </footer>
     </form>

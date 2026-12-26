@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {ColumnChartMark as Chart, ColumnSeries, ColumnValue} from "./column-types.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
 import {displayShare, percentage, rowTotal, liftShares} from "./column-share.js";
@@ -22,9 +23,9 @@ export function columnValues(m: Chart) {
     let cumulative = 0;
     let up = base,
       down = base;
-    if (group.values.length !== m.series.length) throw Error("각 범주의 막대 수를 계열 수와 맞추세요.");
+    if (group.values.length !== m.series.length) throw Error(tr('각 범주의 막대 수를 계열 수와 맞추세요.'));
     return group.values.map((cell, j) => {
-      if (!Number.isFinite(cell.value)) throw RangeError("막대 값을 숫자로 입력하세요.");
+      if (!Number.isFinite(cell.value)) throw RangeError(tr('막대 값을 숫자로 입력하세요.'));
       if (total !== undefined) {
         const start = percentage(cumulative, total);
         cumulative += cell.value;
@@ -107,9 +108,9 @@ export function columnLayout(m: Chart) {
     sw = m.strokeWidth ?? 1;
   const n = m.groups.length,
     count = m.series.length;
-  if (!n || !count || count * n > 4096) throw RangeError("막대는 1개 이상 4096개 이하로 구성하세요.");
-  if (new Set(m.series.map((s) => s.id)).size !== count) throw Error("계열 이름은 서로 달라야 합니다.");
-  if (omitted(base)) throw RangeError("기준값을 생략할 수 없습니다.");
+  if (!n || !count || count * n > 4096) throw RangeError(tr('막대는 1개 이상 4096개 이하로 구성하세요.'));
+  if (new Set(m.series.map((s) => s.id)).size !== count) throw Error(tr('계열 이름은 서로 달라야 합니다.'));
+  if (omitted(base)) throw RangeError(tr('기준값을 생략할 수 없습니다.'));
   const p = (u: number, v: number): Point => (horizontal ? {x: v, y: -u} : {x: u, y: -v});
   const project = (dx: number, dy: number) => (horizontal ? {u: -dy, v: dx} : {u: dx, v: -dy});
   const pitch = extent / n,
@@ -129,8 +130,8 @@ export function columnLayout(m: Chart) {
     const bars = row.map(({start, end, cell, j}) => {
       const series = m.series[j];
       const along = u + (j - (count - 1) / 2) * (sideBySide === 1 ? 0 : barWidth + gap);
-      if (end < min || end > max) throw RangeError("모든 막대 값이 수치축 범위에 들어오도록 설정하세요.");
-      if (omitted(end)) throw RangeError("막대 끝의 값이 있는 구간은 생략할 수 없습니다.");
+      if (end < min || end > max) throw RangeError(tr('모든 막대 값이 수치축 범위에 들어오도록 설정하세요.'));
+      if (omitted(end)) throw RangeError(tr('막대 끝의 값이 있는 구간은 생략할 수 없습니다.'));
       const low = level(start),
         high = level(end),
         len = Math.abs(high - low);

@@ -1,15 +1,16 @@
+import { t } from "../i18n/index.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
 import {measurement, mid, onImage, onPage, plateGeometry} from "./bitmap-geometry.js";
 import type {BitmapPlateMark as Plate, PlateNote, PlateTool} from "./bitmap-types.js";
 export const plateLabels: Record<PlateTool, string> = {
-  label: "글자",
-  leader: "지시선",
-  point: "점",
-  line: "보조선",
-  arrow: "화살표",
-  dimension: "치수선",
-  box: "사각 강조틀",
-  ellipse: "원형 강조틀",
+  label: t("글자"),
+  leader: t("지시선"),
+  point: t("점"),
+  line: t("보조선"),
+  arrow: t("화살표"),
+  dimension: t("치수선"),
+  box: t("사각 강조틀"),
+  ellipse: t("원형 강조틀"),
 };
 export type Size = {width: number; height: number};
 export type GripKey = "a" | "b" | "via" | "offset" | "move";
@@ -141,12 +142,12 @@ export function noteGrips(m: Plate, n: PlateNote) {
   const points: {key: GripKey; pt: Point; name: string}[] = [];
   if (b) {
     points.push(
-      {key: "a", pt: a, name: n.kind === "leader" ? "가리키는 곳" : "시작점"},
-      {key: "b", pt: b, name: n.kind === "leader" ? "글자 위치" : "끝점"},
+      {key: "a", pt: a, name: t(n.kind === "leader" ? "가리키는 곳" : "시작점")},
+      {key: "b", pt: b, name: t(n.kind === "leader" ? "글자 위치" : "끝점")},
     );
-    if (via) points.push({key: "via", pt: via, name: "curve" in n && n.curve ? "곡률" : "꺾임"});
-    if (offset) points.push({key: "offset", pt: offset, name: "치수선 간격"});
-  } else points.push({key: "a", pt: a, name: n.kind === "point" ? "점 위치" : "글자 위치"});
+    if (via) points.push({key: "via", pt: via, name: t("curve" in n && n.curve ? "곡률" : "꺾임")});
+    if (offset) points.push({key: "offset", pt: offset, name: t("치수선 간격")});
+  } else points.push({key: "a", pt: a, name: t(n.kind === "point" ? "점 위치" : "글자 위치")});
   return points;
 }
 export function noteIndex(m: Plate, id: string) {

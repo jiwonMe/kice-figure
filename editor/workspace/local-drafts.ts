@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { localFigures, unique } from './local-figures'
 import { useEffect, useRef, useState } from 'react'
 import type { Document } from '../model'
@@ -32,7 +33,7 @@ export async function loadDraft(id: string) {
       data = figures.get(id)
     data.onsuccess = () => done(meta.result && data.result ? { ...meta.result, ...data.result } : undefined)
   })
-  if (!draft) throw Error('문서를 찾지 못했습니다. 다른 탭에서 삭제되었을 수 있습니다.')
+  if (!draft) throw Error(t('문서를 찾지 못했습니다. 다른 탭에서 삭제되었을 수 있습니다.'))
   return draft
 }
 export async function deleteDraft(meta: DraftInfo) {
@@ -45,7 +46,7 @@ export async function deleteDraft(meta: DraftInfo) {
       done(true)
     }
   })
-  if (!removed) throw Error('다른 탭에서 문서를 변경했습니다. 목록을 다시 열어 확인하세요.')
+  if (!removed) throw Error(t('다른 탭에서 문서를 변경했습니다. 목록을 다시 열어 확인하세요.'))
 }
 
 type Session = {

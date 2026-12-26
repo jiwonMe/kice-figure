@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { fractionSpacing } from '../../src/print/fraction'
 import { verticalRows } from '../../src/print/vertical-text'
 import { cellGrid } from '../../src/charts/table-compose'
@@ -102,11 +103,11 @@ export function DrawingPreview({ mark, z }: { mark: FigureMark; z: number }) {
         fill={mark.fill ?? '#222'}
       >
         <text fontSize={f.fontSize} y={f.numeratorBaseline}>
-          분자
+          {t('분자')}
         </text>
         <line x1={-r} x2={r} stroke={mark.fill ?? 'black'} strokeWidth={f.strokeWidth} />
         <text fontSize={f.denominatorSize} y={f.denominatorBaseline}>
-          분모
+          {t('분모')}
         </text>
       </g>
     )

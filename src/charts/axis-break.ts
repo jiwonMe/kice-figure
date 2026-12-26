@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
 import {xy} from "../graphics/projected.js";
 
@@ -11,11 +12,11 @@ export const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.mi
 export const compact = (v: number) => Number(v.toPrecision(11));
 
 export function axisRange(min: number, max: number, range: number, baseline?: number, cut?: AxisCut) {
-  if (!(max > min && range > 0)) throw RangeError("수치축의 최댓값이 최솟값보다 커야 합니다.");
+  if (!(max > min && range > 0)) throw RangeError(tr('수치축의 최댓값이 최솟값보다 커야 합니다.'));
   const base = baseline ?? clamp(0, min, max);
-  if (base < min || base > max) throw RangeError("기준값을 수치축 범위 안에 놓으세요.");
+  if (base < min || base > max) throw RangeError(tr('기준값을 수치축 범위 안에 놓으세요.'));
   if (cut && !(cut.at > 0 && cut.at < 1 && min < cut.low && cut.low < cut.high && cut.high < max))
-    throw new AxisBreakError("생략하는 구간을 수치축 안에 놓으세요.");
+    throw new AxisBreakError(tr('생략하는 구간을 수치축 안에 놓으세요.'));
   const omitted = (value: number) => !!cut && value > cut.low && value < cut.high;
   const split = (cut?.at ?? 0.5) * range;
   const level = (v: number) =>

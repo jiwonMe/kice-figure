@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useState } from 'react'
 import { Table2, Undo2, Redo2 } from 'lucide-react'
 import { Grid } from '../../charts/Spreadsheet'
@@ -30,9 +31,9 @@ export function MatrixButton(props: Props) {
   const [open, set] = useState(false)
   return (
     <>
-      <button className="linked-grid-open" onClick={() => set(true)} aria-label={props.field.label + ' 표로 편집'}>
+      <button className="linked-grid-open" onClick={() => set(true)} aria-label={t('{0} 표로 편집', props.field.label)}>
         <Table2 />
-        <span>{props.field.label}</span>표 편집
+        <span>{props.field.label}</span>{t('표 편집')}
       </button>
       {open && <Edit {...props} close={() => set(false)} />}
     </>
@@ -56,7 +57,7 @@ function Edit({ field: f, value, update, close, headers }: Props & { close: () =
     write: ({ row, col }, values) => {
       const height = Math.max(h, row + values.length),
         width = Math.max(w, col + Math.max(...values.map((q) => q.length)))
-      if (height > max || width > cols) throw Error('최대 ' + max + '행, ' + cols + '열까지 입력할 수 있습니다.')
+      if (height > max || width > cols) throw Error(t('최대 {0}행, {1}열까지 입력할 수 있습니다.', max, cols))
       return commit(
         Array.from({ length: height }, (_, r) =>
           Array.from({ length: width }, (_, c) => values[r - row]?.[c - col] ?? draft[r]?.[c] ?? ''),
@@ -68,7 +69,7 @@ function Edit({ field: f, value, update, close, headers }: Props & { close: () =
     resizeColumns: f.columns
       ? undefined
       : (i) => {
-          if (i === undefined && w >= cols) throw Error('열은 최대 ' + cols + '개까지입니다.')
+          if (i === undefined && w >= cols) throw Error(t('열은 최대 {0}개까지입니다.', cols))
           return commit(draft.map((q) => (i === undefined ? [...q, ''] : q.filter((_, j) => i !== j))))
         },
   }
@@ -112,10 +113,10 @@ function Edit({ field: f, value, update, close, headers }: Props & { close: () =
       >
         <DialogTitle>{f.label}</DialogTitle>
         <DialogDescription>
-          표에서 복사한 값을 붙여넣으세요. Enter로 아래로, Tab으로 오른쪽으로 이동합니다.
+          {t('표에서 복사한 값을 붙여넣으세요. Enter로 아래로, Tab으로 오른쪽으로 이동합니다.')}
         </DialogDescription>
         <Grid
-          title={f.label + ' 입력표'}
+          title={t('{0} 입력표', f.label)}
           sheet={sheet}
           maxCells={h * cols}
           update={(changes) => {
@@ -128,20 +129,20 @@ function Edit({ field: f, value, update, close, headers }: Props & { close: () =
           }}
         />
         <div className="linked-sheet-actions">
-          <button disabled={!undo.length} onClick={back} aria-label="표 입력 취소">
+          <button disabled={!undo.length} onClick={back} aria-label={t('표 입력 취소')}>
             <Undo2 />
           </button>
-          <button disabled={!redo.length} onClick={forward} aria-label="표 입력 다시 실행">
+          <button disabled={!redo.length} onClick={forward} aria-label={t('표 입력 다시 실행')}>
             <Redo2 />
           </button>
           {problem ? (
             <span role="alert">{problem}</span>
           ) : (
             <span>
-              {h}행 · {w}열
+              {t('{0}행 · {1}열', h, w)}
             </span>
           )}
-          <button onClick={close}>취소</button>
+          <button onClick={close}>{t('취소')}</button>
           <button
             disabled={!!problem}
             onClick={() => {
@@ -150,7 +151,7 @@ function Edit({ field: f, value, update, close, headers }: Props & { close: () =
               else close()
             }}
           >
-            표 적용
+            {t('표 적용')}
           </button>
         </div>
       </DialogContent>

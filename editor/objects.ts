@@ -1,3 +1,4 @@
+import { t } from '../src/i18n/index'
 import {pairGrid} from '../src/charts/table/pair-edit'
 import {choiceGrid} from '../src/charts/choices/edit'
 import { linkedObject } from '../src/authoring/custom/object'
@@ -31,6 +32,7 @@ import {makeSpinner} from '../src/diagrams/spinner/geometry'
 import {makePresenter} from '../src/diagrams/presenter/geometry'
 import type {PresenterPose} from '../src/diagrams/presenter/types'
 import {makeExamPaper} from '../src/diagrams/exam-paper-edit'
+import {makePlanSheet} from '../src/diagrams/plan-sheet'
 import {rainPanels,siteClimates} from '../src/charts/comparison-presets'
 import {makeMonthly,makeClimateDelta,makeAnnual,makeGrouped,makeClimate,makeDemographic,makeComposition} from '../src/charts/combo-presets'
 import {makeCombo} from '../src/charts/combo-edit'
@@ -122,6 +124,7 @@ export type ObjectKind =
   | 'shareChart'
   | 'rainPanels'
   | 'readingPassage'
+  | 'planSheet'
   | 'siteClimates'
   | 'monthlyChart'
   | 'climateDelta'
@@ -541,6 +544,7 @@ export function createObject(
     case 'bubbleChart':
       return makeBubble(cx,cy,unit)
     case 'readingPassage': return makeReadingPassage(cx,cy,unit)
+    case 'planSheet': return makePlanSheet(cx,cy,unit)
     case 'newsClip':
       return makeNewsClip(cx,cy,unit)
     case 'examDialogue':
@@ -695,6 +699,10 @@ export function createObject(
       }
     case 'circuit':
       return { type: kind, x: 0, y: 0, strokeWidth: 1.5, nodes: [], wires: [], components: [] }
+    case 'lipidMembrane':
+      return {type:kind,x:cx,y:cy,width:size(248),height:size(60),count:16}
+    case 'haworth':
+      return {type:kind,x:cx,y:cy,radius:size(78),sugar:'glucose',anomer:'alpha',numbers:'ends'}
     case 'electronShell':
       return {
         type: kind,
@@ -751,5 +759,5 @@ export function createObject(
     case 'rule':
       return primitive(kind, cx - size(62), cy, size(124), 0)
   }
-  throw Error('등록되지 않은 실험 요소입니다.')
+  throw Error(t('등록되지 않은 실험 요소입니다.'))
 }

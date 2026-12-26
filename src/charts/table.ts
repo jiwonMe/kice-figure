@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {pairLayout} from "./table/pairs.js";
 import {tearLayout, tornTableInk} from "./table/tear.js";
 import {borderInk, type BorderCell} from "./table/border-ink.js";
@@ -63,7 +64,7 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
   }
   const fixedHeight = tops.at(-1)!;
   const pairs = pairLayout(mark, starts, tops);
-  if (mark.tear && (mark.from || mark.choices)) throw Error("고정 자료표에서만 모서리를 가릴 수 있습니다.");
+  if (mark.tear && (mark.from || mark.choices)) throw Error(t('고정 자료표에서만 모서리를 가릴 수 있습니다.'));
   const tear = mark.tear && tearLayout(mark.tear, starts, tops);
   const totalHeight = mark.from
     ? `${fixedHeight} + ${step} * length(data(${JSON.stringify(mark.from.data)}))`

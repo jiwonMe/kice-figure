@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {MapObject} from "../map-places.js";
 
 export type WindRose = {
@@ -65,13 +66,13 @@ export function validateWind(m: MapObject) {
       windRings(s) > 5 ||
       !(windZero(s) >= 0 && windZero(s) <= 0.8))
   )
-    throw Error("풍향도 반경과 눈금 간격은 양수, 기준원은 1~5개, 중심 공백은 0~80%로 입력하세요.");
+    throw Error(t('풍향도 반경과 눈금 간격은 양수, 기준원은 1~5개, 중심 공백은 0~80%로 입력하세요.'));
   for (const pin of m.pins ?? []) {
     const p = pin.windRose;
     if (!p) continue;
-    if (!s) throw Error("풍향도가 있는 지도에는 공통 눈금 windStyle이 필요합니다.");
+    if (!s) throw Error(t('풍향도가 있는 지도에는 공통 눈금 windStyle이 필요합니다.'));
     if (![8, 16].includes(p.values.length) || p.values.some((v) => !Number.isFinite(v) || v < 0 || v > 100))
-      throw Error("풍향별 관측 비율은 북쪽부터 시계 방향으로 8개 또는 16개, 각각 0~100%를 입력하세요.");
+      throw Error(t('풍향별 관측 비율은 북쪽부터 시계 방향으로 8개 또는 16개, 각각 0~100%를 입력하세요.'));
   }
 }
 export function scaleWind(m: MapObject, px: (v: number) => number) {

@@ -1,3 +1,4 @@
+import {promoteGroupBlends} from "./blend.js";
 import type {AsyncLocalStorage} from "node:async_hooks";
 import {DOMParser, XMLSerializer, type Element} from "@xmldom/xmldom";
 import {positionScriptRuns} from "./script-runs.js";
@@ -178,7 +179,7 @@ export async function renderPrintView(view: View, spec: Spec): Promise<string> {
     await view.runAsync();
     preparePrintScene(view, spec);
   }
-  return view.toSVG();
+  return promoteGroupBlends(await view.toSVG());
 }
 
 /** Apply the numeric face to the evaluated scene before SVG serialization. */

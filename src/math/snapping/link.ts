@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {closestPoint, closeTo, crossings, type Edge} from "../../graphics/snap/edges.js";
 import type {Boundary} from "../../graphics/snap/pick.js";
 import {axisPath} from "../axes.js";
@@ -100,7 +101,7 @@ export function linkQuery(s: Source, v: View, id: string, z: number, targets: ()
 
 export function attachPoint(s: Source, id: string, link: Attachment) {
   const row = s.byId.get(id);
-  if (!row || !canConnect(s, id)) throw Error("점의 작도식과 이동 기준을 확인하세요.");
+  if (!row || !canConnect(s, id)) throw Error(tr('점의 작도식과 이동 기준을 확인하세요.'));
   if (
     link.paths.length &&
     (new Set(link.paths).size !== link.paths.length ||
@@ -109,7 +110,7 @@ export function attachPoint(s: Source, id: string, link: Attachment) {
       ) ||
       linkedPoints(s, link.paths).includes(id))
   )
-    throw Error("이 점을 기준으로 그린 경로에는 연결할 수 없습니다.");
+    throw Error(tr('이 점을 기준으로 그린 경로에는 연결할 수 없습니다.'));
   const args =
     link.kind === "FreePoint"
       ? [String(link.at.x), String(link.at.y)]

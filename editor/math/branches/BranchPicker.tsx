@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { usePointView } from '../PointView'
 import { useLayoutEffect, useMemo, useState, useRef, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
@@ -37,10 +38,10 @@ type Props = {
 const round = (v: number) => Number(v.toFixed(4))
 const problem = (e: unknown) => {
   const issue = e instanceof DiagramError && e.issues?.[0]
-  if (!issue) return '이 위치에서는 연결한 작도를 완성할 수 없습니다.'
+  if (!issue) return t('이 위치에서는 연결한 작도를 완성할 수 없습니다.')
   const subject = issue.objectId ? issue.objectId + ' · ' : ''
-  if (issue.message.includes('닫힌 면')) return subject + '음영의 경계가 열립니다. 다른 위치를 선택하세요.'
-  if (issue.message.includes('기하 관계')) return subject + '연결된 점을 만들 수 없습니다. 다른 위치를 선택하세요.'
+  if (issue.message.includes('닫힌 면')) return t('{0}음영의 경계가 열립니다. 다른 위치를 선택하세요.', subject)
+  if (issue.message.includes('기하 관계')) return t('{0}연결된 점을 만들 수 없습니다. 다른 위치를 선택하세요.', subject)
   return subject + issue.message
 }
 
@@ -51,7 +52,7 @@ export function BranchPicker(props: Props) {
     exposeBranch({ id, choices, open: () => set(true) })
     return () => exposeBranch()
   }, [exposeBranch, id, choices, set])
-  const label = id + ' ' + choices.label + ' 위치 선택'
+  const label = t('{0} {1} 위치 선택', id, choices.label)
   const position = choices.options.findIndex((q) => q.index === choices.current)
   return (
     <Popover.Root open={opened} onOpenChange={set}>
@@ -128,9 +129,9 @@ function BranchOptions({ id, source, choices, output, z, bar, place, mark, set, 
     <>
       <PointPanelHeader>
         <strong>
-          {id} · {label} 위치
+          {t('{0} · {1} 위치', id, label)}
         </strong>
-        <button type="button" data-ui-hint="" aria-description="닫기 (Esc)" aria-label="위치 선택 닫기" onClick={() => set(false)}>
+        <button type="button" data-ui-hint="" aria-description={t('닫기 (Esc)')} aria-label={t('위치 선택 닫기')} onClick={() => set(false)}>
           <X />
         </button>
       </PointPanelHeader>
@@ -138,7 +139,7 @@ function BranchOptions({ id, source, choices, output, z, bar, place, mark, set, 
         className="mc-branch-options"
         ref={row}
         role="group"
-        aria-label={label + ' 후보'}
+        aria-label={t('{0} 후보', label)}
         onKeyDown={(e) => {
           if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
             e.preventDefault()
@@ -157,7 +158,7 @@ function BranchOptions({ id, source, choices, output, z, bar, place, mark, set, 
               type="button"
               key={b.index}
               aria-pressed={index === b.index}
-              aria-label={label + ' ' + (i + 1) + (b.peer ? ' · ' + b.peer + '와 맞바꾸기' : '')}
+              aria-label={label + ' ' + (i + 1) + (b.peer ? t(' · {0}와 맞바꾸기', b.peer) : '')}
               data-hover={hover === b.index || undefined}
               onPointerEnter={() => aim(b.index)}
               onPointerLeave={() => aim(undefined)}
@@ -168,14 +169,14 @@ function BranchOptions({ id, source, choices, output, z, bar, place, mark, set, 
                 ({round(b.x)}, {round(b.y)})
               </span>
               {b.index === current ? (
-                <small>현재</small>
+                <small>{t('현재')}</small>
               ) : b.peer ? (
                 <small>
                   <ArrowRightLeft />
                   {b.peer}
                 </small>
               ) : outside ? (
-                <small>범위 밖</small>
+                <small>{t('범위 밖')}</small>
               ) : null}
             </button>
           )
@@ -183,21 +184,21 @@ function BranchOptions({ id, source, choices, output, z, bar, place, mark, set, 
       </div>
       <div role="status" className="mc-position-info" data-alert={!!error || undefined}>
         {!selected
-          ? '도판의 번호나 목록에서 고르세요.'
+          ? t('도판의 번호나 목록에서 고르세요.')
           : pending
-            ? '연결된 작도 확인 중…'
+            ? t('연결된 작도 확인 중…')
             : (error ??
               (chosen.peer
-                ? id + '와 ' + chosen.peer + '의 위치를 맞바꿉니다.'
-                : '연결된 작도를 함께 조절합니다.'))}
+                ? t('{0}와 {1}의 위치를 맞바꿉니다.', id, chosen.peer)
+                : t('연결된 작도를 함께 조절합니다.')))}
       </div>
       <footer>
         <button type="button" onClick={() => set(false)}>
-          취소
+          {t('취소')}
         </button>
         <button type="button" className="mc-position-apply" disabled={!next} onClick={save}>
           <Check />
-          {clipped ? '여백 확인' : chosen.peer ? '맞바꾸기' : '적용'}
+          {clipped ? t('여백 확인') : chosen.peer ? t('맞바꾸기') : t('적용')}
         </button>
       </footer>
       {bar.current &&

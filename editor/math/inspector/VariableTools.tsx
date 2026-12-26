@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useState, type RefObject } from 'react'
 import { ChevronDown, Variable } from 'lucide-react'
 import { insertVariable } from '../../../src/math/formula-input'
@@ -44,11 +45,11 @@ export function VariableTools({ input, model: m, busy }: Props) {
           <DropdownMenuTrigger
             type="button"
             disabled={busy}
-            aria-label="상수를 변수로 만들기"
-            data-ui-hint="함수 모양을 유지하면서 선택한 숫자를 변수로 연결"
+            aria-label={t('상수를 변수로 만들기')}
+            data-ui-hint={t('함수 모양을 유지하면서 선택한 숫자를 변수로 연결')}
           >
             <Variable />
-            상수 연결
+            {t('상수 연결')}
             <ChevronDown />
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -56,16 +57,16 @@ export function VariableTools({ input, model: m, busy }: Props) {
             align="start"
             collisionPadding={10}
             onKeyDown={(e) => e.stopPropagation()}
-            aria-label="변수로 바꿀 숫자"
+            aria-label={t('변수로 바꿀 숫자')}
             aria-labelledby={undefined}
           >
-            <DropdownMenuLabel>변수로 바꿀 숫자</DropdownMenuLabel>
-            <div className="mc-constant-hint">선택한 숫자를 ‘문제의 변수’에서 조절할 수 있습니다.</div>
+            <DropdownMenuLabel>{t('변수로 바꿀 숫자')}</DropdownMenuLabel>
+            <div className="mc-constant-hint">{t('선택한 숫자를 ‘문제의 변수’에서 조절할 수 있습니다.')}</div>
             {m.constants.map((item, i) => (
               <DropdownMenuItem
                 key={item.variable}
                 className="mc-constant"
-                aria-label={i + 1 + '번째 상수 ' + item.text + ' 연결'}
+                aria-label={t('{0}번째 상수 {1} 연결', i + 1, item.text)}
                 aria-description={item.expr}
                 onSelect={() => void connect(item)}
               >
@@ -80,13 +81,13 @@ export function VariableTools({ input, model: m, busy }: Props) {
       {m.variables.length > 0 && (
         <SearchSelect
           value=""
-          aria-label="기존 변수 넣기"
+          aria-label={t('기존 변수 넣기')}
           onValueChange={insert}
           disabled={busy}
-          title="함수식의 커서 위치나 선택한 부분에 기존 변수 넣기"
+          title={t('함수식의 커서 위치나 선택한 부분에 기존 변수 넣기')}
         >
           <option value="" disabled>
-            변수 넣기
+            {t('변수 넣기')}
           </option>
           {m.variables.map(([name, item]) => (
             <option key={name} value={name} title={name + ' = ' + item.value}>

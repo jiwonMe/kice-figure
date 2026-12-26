@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {offsetPoint} from "../graphics/diagram-vector.js";
 import type {DiagramPoint} from "../graphics/diagram-types.js";
 import type {WindFieldMark, WindSample} from "./wind-types.js";
@@ -25,8 +26,8 @@ export function windLayout(m: WindFieldMark) {
   const rows = samples.length,
     cols = samples[0]?.length ?? 0,
     barb = m.mode === "barb";
-  if (!cols || samples.some((row) => row.length !== cols)) throw RangeError("관측 격자의 열 개수가 일치해야 합니다.");
-  if (rows * cols > 8192) throw RangeError("관측 지점을 8192개 이하로 나누세요.");
+  if (!cols || samples.some((row) => row.length !== cols)) throw RangeError(t('관측 격자의 열 개수가 일치해야 합니다.'));
+  if (rows * cols > 8192) throw RangeError(t('관측 지점을 8192개 이하로 나누세요.'));
   const width = (cols - 1) * pitchX,
     height = (rows - 1) * pitchY;
   const arrow = (pt: DiagramPoint, angle: number, speed: number, pivot: number) => {
@@ -53,7 +54,7 @@ export function windLayout(m: WindFieldMark) {
     const count = Math.round((speed * divisions) / barbUnit),
       full = Math.floor(count / divisions),
       short = count % divisions;
-    if (count > 32 * divisions) throw RangeError("한 지점에 긴 깃을 32개까지 표시할 수 있습니다.");
+    if (count > 32 * divisions) throw RangeError(t('한 지점에 긴 깃을 32개까지 표시할 수 있습니다.'));
     const a = center,
       b = offsetPoint(center, angle, staff);
     let shaft = speed ? polyline(a, b) : "",

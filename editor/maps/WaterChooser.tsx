@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchField } from '@/components/ui/search-field'
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Search, X, Check, ChevronDown, ChevronRight, Minus } from 'lucide-react'
@@ -87,9 +88,9 @@ export function WaterChooser({ m, type, name, set, focus }: Props) {
       <div className="ms-filter">
         <Search />
         <SearchField
-          clearLabel="검색어 지우기"
-          placeholder={name + ' 이름 검색'}
-          name={name + ' 이름 검색'}
+          clearLabel={t('검색어 지우기')}
+          placeholder={t('{0} 이름 검색', name)}
+          name={t('{0} 이름 검색', name)}
           value={query}
           onValueChange={(text) => {
             filter(text)
@@ -114,7 +115,7 @@ export function WaterChooser({ m, type, name, set, focus }: Props) {
                 remove(c)
               }}
               {...preview(c.names.filter((n) => names.includes(n)))}
-              aria-label={c.label + ' 빼기'}
+              aria-label={t('{0} 빼기', c.label)}
             >
               {c.label}
               {count(c) < c.names.length && ' ' + count(c) + '/' + c.names.length}
@@ -123,7 +124,7 @@ export function WaterChooser({ m, type, name, set, focus }: Props) {
           ))}
         </div>
       )}
-      <div className="ms-water-list" role="group" aria-label={name + ' 직접 선택'}>
+      <div className="ms-water-list" role="group" aria-label={t('{0} 직접 선택', name)}>
         {results.slice(0, more).map((row) => {
           const n = count(row),
             mixed = n > 0 && n < row.names.length,
@@ -134,7 +135,7 @@ export function WaterChooser({ m, type, name, set, focus }: Props) {
                 <button
                   aria-pressed={mixed ? 'mixed' : n > 0}
                   aria-label={row.label}
-                  data-ui-hint="" aria-description={mixed ? '나머지 구간도 선택' : row.names.join(' · ')}
+                  data-ui-hint="" aria-description={mixed ? t('나머지 구간도 선택') : row.names.join(' · ')}
                   onClick={() => {
                     focus()
                     toggle(row)
@@ -143,29 +144,28 @@ export function WaterChooser({ m, type, name, set, focus }: Props) {
                 >
                   {mixed ? <Minus /> : n > 0 && <Check />}
                   <span>{row.label}</span>
-                  {!row.visible && <small>도곽 밖</small>}
+                  {!row.visible && <small>{t('도곽 밖')}</small>}
                 </button>
                 {row.names.length > 1 && (
                   <button
                     aria-expanded={expanded}
-                    aria-label={row.label + ' 구간 선택'}
-                    data-ui-hint="" aria-description="이름별로 구간을 선택하고 지도에서 미리 보세요"
+                    aria-label={t('{0} 구간 선택', row.label)}
+                    data-ui-hint="" aria-description={t('이름별로 구간을 선택하고 지도에서 미리 보세요')}
                     onClick={() => {
                       focus()
                       expand(expanded ? '' : row.label)
                     }}
                   >
-                    {mixed ? n + '/' : ''}
-                    {row.names.length}구간{expanded ? <ChevronDown /> : <ChevronRight />}
+                    {t('{0}{1}구간', mixed ? n + '/' : '', row.names.length)}{expanded ? <ChevronDown /> : <ChevronRight />}
                   </button>
                 )}
               </div>
               {expanded && (
-                <div className="ms-water-reaches" role="group" aria-label={row.label + ' 구간'}>
+                <div className="ms-water-reaches" role="group" aria-label={t('{0} 구간', row.label)}>
                   {row.names.map((n) => (
                     <button
                       key={n}
-                      data-ui-hint="" aria-description="지도에서 미리 보기 · Alt+클릭으로 이 구간만"
+                      data-ui-hint="" aria-description={t('지도에서 미리 보기 · Alt+클릭으로 이 구간만')}
                       aria-label={row.label + ' · ' + n}
                       aria-pressed={names.includes(n)}
                       onClick={(e) => {
@@ -176,19 +176,19 @@ export function WaterChooser({ m, type, name, set, focus }: Props) {
                     >
                       {names.includes(n) && <Check />}
                       <span>{n}</span>
-                      {!row.visibleNames.includes(n) && <small>도곽 밖</small>}
+                      {!row.visibleNames.includes(n) && <small>{t('도곽 밖')}</small>}
                     </button>
                   ))}
                   {row.visibleNames.length > 0 && row.visibleNames.length < row.names.length && (
                     <button
-                      aria-label={row.label + ' 도곽 안 구간만 선택'}
+                      aria-label={t('{0} 도곽 안 구간만 선택', row.label)}
                       onClick={() => {
                         focus()
                         set(chooseWater(names, row.names, row.visibleNames))
                       }}
                       {...preview(row.visibleNames)}
                     >
-                      도곽 안 구간만 선택
+                      {t('도곽 안 구간만 선택')}
                     </button>
                   )}
                 </div>
@@ -197,15 +197,15 @@ export function WaterChooser({ m, type, name, set, focus }: Props) {
           )
         })}
         {!results.length ? (
-          <p>다른 이름이나 영문명으로 검색해 보세요.</p>
+          <p>{t('다른 이름이나 영문명으로 검색해 보세요.')}</p>
         ) : results.length > more ? (
-          <button onClick={() => limit(more + 60)}>더 보기</button>
+          <button onClick={() => limit(more + 60)}>{t('더 보기')}</button>
         ) : null}
       </div>
       <div className="ms-row">
-        <small>{current.length ? current.length + '개 선택' : name + '을 선택하세요'}</small>
+        <small>{current.length ? t('{0}개 선택', current.length) : t('{0}을 선택하세요', name)}</small>
         <button className="ms-field" onClick={() => set(undefined)}>
-          등급으로 표시
+          {t('등급으로 표시')}
         </button>
       </div>
     </div>

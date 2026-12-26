@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {patchRows, rowsOf, withRows} from "../map-edit.js";
 import type {MapObject} from "../map-places.js";
 import type {MapRegion} from "../map-regions.js";
@@ -88,7 +89,7 @@ export function collectCategories(m: MapObject): MapObject {
     const key = sampleStyle(style);
     let id = byStyle.get(key);
     if (!id) {
-      if (groups.length >= 64) throw new Error("분류가 64개를 넘습니다. 비슷한 색을 먼저 합쳐 주세요.");
+      if (groups.length >= 64) throw new Error(t('분류가 64개를 넘습니다. 비슷한 색을 먼저 합쳐 주세요.'));
       const g = newCategory(m, groups, style);
       id = g.id;
       groups.push(g);

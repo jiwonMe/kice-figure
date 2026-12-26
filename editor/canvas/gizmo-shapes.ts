@@ -156,12 +156,12 @@ export type StripShape =
  | {kind:'stripSite';radius:number;tick:number;tail:number;value:number}
  | {kind:'stripRungs';count:number;pitch:number;height:number}
 export type LivingShape =
- | {kind:'cladeNode';root:boolean;children:[number,number][];count:number;value:number}
+ | {kind:'cladeNode';horizontal:boolean;root:boolean;children:[number,number][];count:number;value:number}
  | {kind:'siteSlot';w:number;h:number;enabled:boolean}
  | {kind:'filamentEdge';length:number;ratio:number;rows:number;pitch:number;thick:boolean;sign:number;mirror:number}
  | {kind:'columnGrip';height:number;value:number;pair?:number}
  | {kind:'rowInterval';value:number;extent:number;count?:number}
- | {kind:'cladeLabel';w:number;h:number;name:string;index:number}
+ | {kind:'cladeLabel';horizontal:boolean;w:number;h:number;name:string;index:number}
 export type FlowShape =
  | {kind:'flowSpacing';angle:number;separation:number;half:number}
  | {kind:'flowJunction';value:number;angle:number}
@@ -376,7 +376,7 @@ export type GizmoShape =
   | {kind:'bubbleBase';vertical:boolean;span:number;at:number}
   | {kind:'boxRound';radius:number;max:number}
   | {kind:'valueEdge';share?:number;other?:number;vertical:boolean;span:number;value:number;baseline:number}
-  | {kind:'strokeControl';mode:'bend'|'radius'|'lead'|'coils'|'head';angle:number;value:number;span:number;lift?:number}
+  | {kind:'strokeControl';mode:'bend'|'radius'|'lead'|'coils'|'head';angle:number;value:number;span:number;lift?:number;settles?:boolean}
   | {kind:'dimensionSlide';angle:number;span:number;value:number}
   | {kind:'tableEdge';column:boolean;span:number;value:number;runs?:[number,number][];lift?:number}
   | {kind:'frameCorner';left:boolean;top:boolean;w:number;h:number}

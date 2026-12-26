@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {decodeAnswer} from "../../assistant/decode.js";
 import {presets, relatedPresets} from "../../assistant/native.js";
 import type {PresetFactory} from "../../assistant/patch.js";
@@ -177,7 +178,7 @@ export function valuesRequest(
 }
 function answer(text: string) {
   const data = decodeAnswer(text);
-  ensure(object(data), "요소를 나타내는 JSON 객체 한 개가 필요합니다.");
+  ensure(object(data), tr('요소를 나타내는 JSON 객체 한 개가 필요합니다.'));
   if (typeof data.error === "string") throw Error(data.error.slice(0, 240));
   inspectJson(data);
   return data;
@@ -196,13 +197,13 @@ export function readValues(text: string, t: CustomTool): Call["args"] {
   return Object.fromEntries(entries);
 }
 function applyEdits(current: ToolSpec, list: unknown[]) {
-  ensure(list.length > 0 && list.length <= 80, "한 번에 수정할 수 있는 항목은 80개입니다.");
+  ensure(list.length > 0 && list.length <= 80, tr('한 번에 수정할 수 있는 항목은 80개입니다.'));
   const result = structuredClone(current);
   for (const step of list) {
     keys(step, ["path", "value", "remove", "op"], "요소 수정");
     ensure(
       typeof step.path === "string" && step.path.startsWith("/") && step.path.length <= 300,
-      "수정 경로를 확인하세요.",
+      tr('수정 경로를 확인하세요.'),
     );
     const path = step.path
       .slice(1)
@@ -212,21 +213,21 @@ function applyEdits(current: ToolSpec, list: unknown[]) {
     for (const [i, k] of path.entries()) {
       ensure(
         k !== "" && !["constructor", "prototype", "__proto__"].includes(k) && object(v),
-        "요소 수정 경로를 확인하세요. 목록은 전체를 교체하세요.",
+        tr('요소 수정 경로를 확인하세요. 목록은 전체를 교체하세요.'),
       );
       if (i === path.length - 1) {
         if (step.remove === true || step.op === "remove") {
-          ensure(Object.hasOwn(v, k), k + " 항목이 없습니다.");
+          ensure(Object.hasOwn(v, k), tr('{0} 항목이 없습니다.', k));
           delete v[k];
         } else {
           ensure(
             (step.op === undefined || step.op === "add" || step.op === "replace") && Object.hasOwn(step, "value"),
-            k + "에 새 값을 지정하세요.",
+            tr('{0}에 새 값을 지정하세요.', k),
           );
           v[k] = step.value;
         }
       } else {
-        ensure(Object.hasOwn(v, k), "기존 경로를 찾을 수 없습니다. " + step.path);
+        ensure(Object.hasOwn(v, k), tr('기존 경로를 찾을 수 없습니다. {0}', step.path));
         v = v[k];
       }
     }
@@ -266,7 +267,7 @@ export function readDesign(text: string, current?: ToolSpec) {
   const raw = answer(text);
   const edits = raw.edits ?? raw.patch;
   if (Array.isArray(edits)) {
-    ensure(current, "새 요소는 완전한 명세로 작성해야 합니다.");
+    ensure(current, tr('새 요소는 완전한 명세로 작성해야 합니다.'));
     return readSpec(applyEdits(current, edits)).spec;
   }
   return centerDial(readSpec(raw.spec ?? raw).spec);

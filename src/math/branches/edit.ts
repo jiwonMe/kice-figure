@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {setFields, type Declaration, type Source} from "../source.js";
 import type {Vec} from "../types.js";
 
@@ -29,7 +30,7 @@ export function branchSpec(row: Declaration) {
   if (!/^\d+$/.test(index)) return;
   const limit = count[row.kind as keyof typeof count];
   if (+index >= limit) return;
-  const label = row.kind === "Intersect" ? "교점" : row.kind === "AsymptotePoint" ? "점근선 방향" : "접점";
+  const label = t(row.kind === "Intersect" ? "교점" : row.kind === "AsymptotePoint" ? "점근선 방향" : "접점");
   return {label, current: +index, limit};
 }
 
@@ -59,15 +60,15 @@ export function branchOwners(s: Source, row: Declaration) {
 export function chooseBranch(s: Source, id: string, next: number, peer?: string) {
   const row = s.byId.get(id);
   const spec = row && branchSpec(row);
-  if (!row || !spec) throw Error(id + "의 위치 후보를 바꿀 수 없습니다.");
-  if (!Number.isInteger(next) || next < 0 || next >= spec.limit) throw Error(spec.label + " 번호를 확인하세요.");
+  if (!row || !spec) throw Error(t('{0}의 위치 후보를 바꿀 수 없습니다.', id));
+  if (!Number.isInteger(next) || next < 0 || next >= spec.limit) throw Error(t('{0} 번호를 확인하세요.', spec.label));
   const before = s.lines.join("\n");
   if (next === spec.current) return before;
   const others = branchOwners(s, row).get(next) ?? [];
-  if (others.length > 1) throw Error("같은 후보에 여러 점이 연결되어 있습니다.");
+  if (others.length > 1) throw Error(t('같은 후보에 여러 점이 연결되어 있습니다.'));
   if (others[0] !== peer)
     throw Error(
-      others.length ? others[0] + "와 위치를 맞바꿀지 확인하세요." : "같은 작도식의 점만 맞바꿀 수 있습니다.",
+      others.length ? t('{0}와 위치를 맞바꿀지 확인하세요.', others[0]) : t('같은 작도식의 점만 맞바꿀 수 있습니다.'),
     );
   let dsl = setFields(before, id, {index: next});
   if (!peer) return dsl;

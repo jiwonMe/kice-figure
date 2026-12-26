@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useState } from 'react'
 import { Table2, Plus, Trash2, ChevronDown, FileSpreadsheet, X } from 'lucide-react'
@@ -28,7 +29,7 @@ export function MapClassesPanel({ s }: { s: Studio }) {
       <section className="ms-section">
         <h3>
           <Table2 />
-          단계구분도
+          {t('단계구분도')}
         </h3>
         <button
           className="ms-field"
@@ -38,11 +39,11 @@ export function MapClassesPanel({ s }: { s: Studio }) {
           }}
         >
           <Plus />
-          수치 구간 만들기
+          {t('수치 구간 만들기')}
         </button>
         <button className="ms-field" onClick={() => s.data(true)}>
           <FileSpreadsheet />
-          자료 붙여넣기
+          {t('자료 붙여넣기')}
         </button>
       </section>
     )
@@ -50,29 +51,29 @@ export function MapClassesPanel({ s }: { s: Studio }) {
     <details className="ms-accordion" open>
       <summary>
         <ChevronDown />
-        단계구분도<small>{c.colors.length}구간</small>
+        {t('단계구분도')}<small>{t('{0}구간', c.colors.length)}</small>
       </summary>
       <section className="ms-section">
         <button className="ms-field" onClick={() => s.data(true)}>
           <FileSpreadsheet />
-          자료 붙여넣기
+          {t('자료 붙여넣기')}
         </button>
         {s.regions.length === 1 && (
           <div className="ms-row">
             <b>{s.title(s.regions[0])}</b>
             <Measure
-              name="자료 값"
+              name={t('자료 값')}
               min={-1e9}
               max={1e9}
               value={active?.value ?? 0}
               onChange={(value, k) => s.style({ value, fill: undefined }, k)}
             />
             {active?.value !== undefined ? (
-              <button data-ui-hint="" aria-label="자료 값 지우기" onClick={() => s.style({ value: undefined })}>
+              <button data-ui-hint="" aria-label={t('자료 값 지우기')} onClick={() => s.style({ value: undefined })}>
                 <X />
               </button>
             ) : (
-              <button data-ui-hint="" aria-description="0으로 입력" onClick={() => s.style({ value: 0, fill: undefined })}>
+              <button data-ui-hint="" aria-description={t('0으로 입력')} onClick={() => s.style({ value: 0, fill: undefined })}>
                 0
               </button>
             )}
@@ -80,44 +81,44 @@ export function MapClassesPanel({ s }: { s: Studio }) {
         )}
         <div className="ms-row">
           <SearchSelect
-            aria-label="구간 계산법"
+            aria-label={t('구간 계산법')}
             value={method}
             onValueChange={(next) => methodOf(next as typeof method)}
           >
-            <option value="equal">등간격</option>
-            <option value="quantile">분위수</option>
+            <option value="equal">{t('등간격')}</option>
+            <option value="quantile">{t('분위수')}</option>
           </SearchSelect>
           <button className="ms-field" disabled={new Set(values).size < 2} onClick={() => rebin(c.colors.length)}>
-            구간 재계산
+            {t('구간 재계산')}
           </button>
         </div>
         {c.colors.map((color, i) => (
           <div className="ms-bin" key={i}>
             <Swatch
               color={color}
-              label={i + 1 + '번째 음영'}
+              label={t('{0}번째 음영', i + 1)}
               change={(v) => set({ ...c, colors: c.colors.with(i, v) }, 'color' + i)}
             />
             {i > 0 ? (
               <Measure
-                name={'경계 ' + i}
+                name={t('경계 {0}', i)}
                 min={c.breaks[i - 2] ?? -1e9}
                 max={c.breaks[i] ?? 1e9}
                 value={c.breaks[i - 1]}
                 onChange={(v, k) => {
                   if ((i > 1 && c.breaks[i - 2] >= v) || (i < c.breaks.length && v >= c.breaks[i])) {
-                    s.notify('경계값은 작은 수부터 입력하세요.')
+                    s.notify(t('경계값은 작은 수부터 입력하세요.'))
                     return
                   }
                   set({ ...c, breaks: c.breaks.with(i - 1, v) }, k)
                 }}
               />
             ) : (
-              <span>첫 구간</span>
+              <span>{t('첫 구간')}</span>
             )}
             {c.legend ? (
               <LabelField
-                label={'범례 ' + (i + 1)}
+                label={t('범례 {0}', (i + 1))}
                 value={c.legend.labels?.[i] ?? ''}
                 placeholder={binLabel(c.breaks, i)}
                 change={(text) => {
@@ -148,7 +149,7 @@ export function MapClassesPanel({ s }: { s: Studio }) {
               })
             }
           >
-            − 구간
+            {t('− 구간')}
           </button>
           <button
             className="ms-field"
@@ -162,21 +163,21 @@ export function MapClassesPanel({ s }: { s: Studio }) {
               })
             }
           >
-            + 구간
+            {t('+ 구간')}
           </button>
         </div>
         <Toggle checked={!!c.legend} change={(v) => set({ ...c, legend: v ? defaultLegend(m) : undefined })}>
-          범례 표시
+          {t('범례 표시')}
         </Toggle>
         {c.legend && (
           <Measure
             value={c.legend.fontSize ?? 13}
-            name="범례 글자"
+            name={t('범례 글자')}
             onChange={(fontSize, key) => set({ ...c, legend: { ...c.legend!, fontSize } }, key)}
           />
         )}
         <button className="ms-danger" onClick={clear}>
-          <Trash2 />값 지우고 음영만 남기기
+          <Trash2 />{t('값 지우고 음영만 남기기')}
         </button>
       </section>
     </details>

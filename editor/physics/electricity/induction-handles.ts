@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { frameSides, inductionLayout } from '../../../src/physics/electricity/induction-geometry'
 import { resizeLoop } from '../../../src/physics/electricity/induction-edit'
 import type { InductionLoopMark, LoopSide, LoopRotation } from '../../../src/physics/electricity/induction-types'
@@ -10,18 +11,18 @@ import { round, type Path } from '../../model'
 import type { Handle, Drag } from '../../canvas/gizmo'
 
 export const loopEdgeNames: Record<LoopSide, string> = {
-  top: '윗변',
-  right: '오른쪽 변',
-  bottom: '아랫변',
-  left: '왼쪽 변',
-  arc: '원호',
-  return: '반대편 원호',
-  start: '시작 반지름',
-  end: '끝 반지름',
-  center: '중심',
-  inset: '안쪽 변',
-  stepTop: '파인 곳 윗변',
-  stepBottom: '파인 곳 아랫변',
+  top: tr('윗변'),
+  right: tr('오른쪽 변'),
+  bottom: tr('아랫변'),
+  left: tr('왼쪽 변'),
+  arc: tr('원호'),
+  return: tr('반대편 원호'),
+  start: tr('시작 반지름'),
+  end: tr('끝 반지름'),
+  center: tr('중심'),
+  inset: tr('안쪽 변'),
+  stepTop: tr('파인 곳 윗변'),
+  stepBottom: tr('파인 곳 아랫변'),
 }
 
 const moved = (q: Point, x: number, y: number) => ({ x: q.x + x, y: q.y + y })
@@ -62,7 +63,7 @@ export function inductionHandles(m: InductionLoopMark, base: Path) {
       ...c,
       focus,
       cursor: 'move',
-      label: name + '고리 위치',
+      label: tr('{0}고리 위치', name),
       visual: { kind: 'loopBody', ...c, d: f.outline, ghost: !!p.dash, peer },
       drag: (x, y) => [
         [[...path, 'x'], round(c.x + x)],
@@ -83,7 +84,7 @@ export function inductionHandles(m: InductionLoopMark, base: Path) {
         focus,
         showFor: visible,
         cursor: 'grab',
-        label: name + '고리 회전',
+        label: tr('{0}고리 회전', name),
         visual: { kind: 'rotate', angle: -directionOf(c, q), value: angle },
         grab: rotate,
         drag: rotate(0, 0),
@@ -152,7 +153,7 @@ export function inductionHandles(m: InductionLoopMark, base: Path) {
           ...sensor.center,
           focus,
           showFor,
-          label: name + 'LED 위치',
+          label: tr('{0}LED 위치', name),
           cursor: 'ew-resize',
           visual: { kind: 'loopPin', angle: -angle, value: sensor.spec.at ?? 0.5, edge: 'LED' },
           drag: (x, y) => [
@@ -167,7 +168,7 @@ export function inductionHandles(m: InductionLoopMark, base: Path) {
               fs,
               [...sp, 'sensor', 'label'],
               focus,
-              name + 'LED 표기',
+              tr('{0}LED 표기', name),
               0,
               -fs * 1.4,
             ),
@@ -183,7 +184,7 @@ export function inductionHandles(m: InductionLoopMark, base: Path) {
           focus,
           showFor: visible,
           cursor: 'crosshair',
-          label: name + (key === 'radius' ? '반지름' : '반대편 반지름'),
+          label: name + (key === 'radius' ? tr('반지름') : tr('반대편 반지름')),
           visual: { kind: 'radius', radius: value, angle: -angle - at },
           drag: (x, y) => [[[...sp, key], Math.max(1, round(length(c, moved(pos, x, y))))]],
         })
@@ -197,7 +198,7 @@ export function inductionHandles(m: InductionLoopMark, base: Path) {
           focus,
           showFor: visible,
           cursor: 'crosshair',
-          label: name + '중심각',
+          label: tr('{0}중심각', name),
           visual: { kind: 'sector', span: r, value: s.sweep, angle: 180 - angle - s.sweep },
           drag: (x, y, shift) => [
             [
@@ -213,7 +214,7 @@ export function inductionHandles(m: InductionLoopMark, base: Path) {
         pos = k === 'marker' ? marker : callout
       if (!anchor || !pos) continue
       const a = [...path, k],
-        title = name + (k === 'marker' ? '기준점' : '지시선')
+        title = name + (k === 'marker' ? tr('기준점') : tr('지시선'))
       const horizontal = ['top', 'bottom', 'stepTop', 'stepBottom'].includes(anchor.edge)
       pins.push({
         ...pos,
@@ -251,7 +252,7 @@ export function inductionHandles(m: InductionLoopMark, base: Path) {
             fs,
             [...a, 'label'],
             focus,
-            title + ' 표기',
+            tr('{0} 표기', title),
             k === 'marker' ? -fs * 0.59 : 0,
             k === 'marker' ? 0 : -fs * 1.4,
           ),
@@ -264,7 +265,7 @@ export function inductionHandles(m: InductionLoopMark, base: Path) {
         ...end,
         focus,
         showFor: visible,
-        label: name + '속도',
+        label: tr('{0}속도', name),
         cursor: 'crosshair',
         visual: {
           kind: 'vector',
@@ -284,7 +285,7 @@ export function inductionHandles(m: InductionLoopMark, base: Path) {
         },
       })
       if (v.label)
-        labels.push(offsetGrip(v.label, mid, fs, [...t, 'label'], focus, name + '속도 표기', 0, -fs * 0.57))
+        labels.push(offsetGrip(v.label, mid, fs, [...t, 'label'], focus, tr('{0}속도 표기', name), 0, -fs * 0.57))
     }
     if (rotation) {
       const g = rotationGrips(rotation, c, [...path, 'rotation'], name, focus, visible, fs)
@@ -302,13 +303,13 @@ export function inductionHandles(m: InductionLoopMark, base: Path) {
         focus,
         showFor,
         cursor: 'grab',
-        label: name + loopEdgeNames[v.side] + ' 치수 위치',
+        label: tr('{0}{1} 치수 위치', name, loopEdgeNames[v.side]),
         visual: { kind: 'deviceEdge', angle: -normal, value: v.distance },
         drag: (x, y) => [[[...pathD, 'distance'], round(v.distance + x * u.x + y * u.y)]],
       })
       if (v.label)
         labels.push(
-          offsetGrip(v.label, mid, fs, [...pathD, 'label'], focus, name + loopEdgeNames[v.side] + ' 치수 표기'),
+          offsetGrip(v.label, mid, fs, [...pathD, 'label'], focus, tr('{0}{1} 치수 표기', name, loopEdgeNames[v.side])),
         )
     }
   }
@@ -335,7 +336,7 @@ export function rotationGrips(
     ...mid,
     focus,
     showFor,
-    label: name + '회전 화살표 반지름',
+    label: tr('{0}회전 화살표 반지름', name),
     cursor: 'grab',
     visual: { kind: 'angleArc', d, ...mid, angle: -directionOf(c, mid), radius: v.radius, sweep: v.sweep },
     drag: radius(mid),
@@ -345,7 +346,7 @@ export function rotationGrips(
     ...end,
     focus,
     showFor: visible,
-    label: name + '회전 방향',
+    label: tr('{0}회전 방향', name),
     cursor: 'crosshair',
     visual: { kind: 'direction', angle: -(offset + v.start + v.sweep + Math.sign(v.sweep) * 90), value: v.sweep },
     click: () => [[t, { ...v, start: degrees(v.start + v.sweep), sweep: -v.sweep }]],
@@ -356,7 +357,7 @@ export function rotationGrips(
     },
   }
   const label = v.label
-    ? offsetGrip(v.label, mid, fs, [...t, 'label'], focus, name + '회전 표기', 0, -fs * labelGap)
+    ? offsetGrip(v.label, mid, fs, [...t, 'label'], focus, tr('{0}회전 표기', name), 0, -fs * labelGap)
     : undefined
   return { arc, arrow, label }
 }

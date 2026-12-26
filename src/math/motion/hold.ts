@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {Source} from "../source.js";
 import type {Drive, Input, Motion, Motions} from "./inputs.js";
 
@@ -7,7 +8,7 @@ const hold = /^\s*#\s*hold\s+([a-zA-Z_]\w*)\s*:\s*([a-zA-Z_]\w*(?:\s*,\s*[a-zA-Z
 export const maxHeld = 5;
 export const holdName = "다른 점 고정";
 export const holdCaption = (ids: string[]) =>
-  ids.length > 2 ? ids[0] + " 외 " + (ids.length - 1) + "점 고정" : ids.join(" · ") + " 고정";
+  ids.length > 2 ? t("{0} 외 {1}점 고정", ids[0], ids.length - 1) : t("{0} 고정", ids.join(" · "));
 function parse(line: string) {
   const found = line.match(hold);
   if (found) return {id: found[1], held: found[2].split(",").map((v) => v.trim())};
@@ -61,9 +62,9 @@ export function heldDrive(motions: Motions, id: string, held: string[]): Drive |
 }
 export function setHold(s: Source, motions: Motions, id: string, held?: string[]) {
   const at = s.byId.get(id)?.index;
-  if (at === undefined || !motions.has(id)) throw Error("옮길 점을 다시 선택하세요.");
+  if (at === undefined || !motions.has(id)) throw Error(t('옮길 점을 다시 선택하세요.'));
   if (held && !heldDrive(motions, id, held))
-    throw Error("옮길 점에 쓸 수 있는 연결값이 없습니다. 고정할 점을 줄이거나 옮길 점을 바꿔 주세요.");
+    throw Error(t('옮길 점에 쓸 수 있는 연결값이 없습니다. 고정할 점을 줄이거나 옮길 점을 바꿔 주세요.'));
   return s.lines
     .flatMap((line, index) => {
       if (isHoldFor(line, id)) return [];

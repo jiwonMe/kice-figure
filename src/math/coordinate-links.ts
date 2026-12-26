@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {hasRelations, relations} from "./relations/spec.js";
 import {formatRow, readSource, type Source} from "./source.js";
 import {linkedPoints} from "./dependencies.js";
@@ -64,8 +65,8 @@ export function linkableAxes(s: Source, ids: string[]) {
 export function linkCoordinates(s: Source, ids: string[], axis: LinkAxis, align = false) {
   const eligible = linkableAxes(s, ids);
   if (!["x", "y", "xy"].includes(axis) || ![...axis].every((key) => eligible.includes(key as Axis)))
-    throw Error("선택한 점마다 숫자로 지정한 좌표만 연결할 수 있습니다.");
-  if (align && axis === "xy") throw Error("정렬할 축을 하나만 고르세요.");
+    throw Error(t('선택한 점마다 숫자로 지정한 좌표만 연결할 수 있습니다.'));
+  if (align && axis === "xy") throw Error(t('정렬할 축을 하나만 고르세요.'));
   const rows = ids.map((id) => s.byId.get(id)!);
   const reserved = new Set(s.lines.join("\n").match(/[a-zA-Z_]\w*/g));
   const lines = s.lines.slice();
@@ -88,7 +89,7 @@ export function linkCoordinates(s: Source, ids: string[], axis: LinkAxis, align 
     const other = axis === "x" ? 1 : 0;
     const values = rows.map((q) => q.positional[other]).map((v) => (finite(v) ? String(Number(v)) : v));
     if (new Set(values).size !== values.length)
-      throw Error("정렬하면 두 점이 겹칩니다. 간격을 유지하거나 다른 축을 선택하세요.");
+      throw Error(t('정렬하면 두 점이 겹칩니다. 간격을 유지하거나 다른 축을 선택하세요.'));
   }
   for (const q of rows) {
     const p = q.positional.slice();
@@ -121,7 +122,7 @@ function release(s: Source, link: CoordinateLink) {
     const row = s.byId.get(id)!;
     const p = row.positional.slice();
     const value = base + parameter.value;
-    if (!Number.isFinite(value)) throw Error(id + "의 좌표를 확인하세요.");
+    if (!Number.isFinite(value)) throw Error(t('{0}의 좌표를 확인하세요.', id));
     p[j] = String(value);
     lines[row.index] = formatRow(row, {}, p);
   }
@@ -151,7 +152,7 @@ function release(s: Source, link: CoordinateLink) {
 
 export function releaseCoordinates(s: Source, name: string) {
   const link = coordinateLinks(s).find((l) => l.name === name);
-  if (!link) throw Error("좌표 연결을 다시 선택하세요.");
+  if (!link) throw Error(t('좌표 연결을 다시 선택하세요.'));
   return release(s, link);
 }
 

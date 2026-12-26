@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useState } from 'react'
 import { ChevronDown, Mountain } from 'lucide-react'
 import type { DiagramPoint as Point } from '../../../src/graphics/diagram-types'
@@ -35,13 +36,13 @@ export function SurveyPosition({ m, point, move }: { m: Field; point: Point; mov
       {move ? (
         <>
           <Numeric
-            name="경도"
+            name={t('경도')}
             bounds={[b.west, b.east, 0.00001]}
             value={fix(v.lon)}
             change={(lon) => move({ ...point, x: round(p.point({ ...v, lon }).x) })}
           />
           <Numeric
-            name="위도"
+            name={t('위도')}
             bounds={[b.south, b.north, 0.00001]}
             value={fix(v.lat)}
             change={(lat) => move({ ...point, y: round(p.point({ ...v, lat }).y) })}
@@ -49,17 +50,17 @@ export function SurveyPosition({ m, point, move }: { m: Field; point: Point; mov
         </>
       ) : (
         <p className="science-help">
-          경도 {fix(v.lon)}° · 위도 {fix(v.lat)}°
+          {t('경도 {0}° · 위도 {1}°', fix(v.lon), fix(v.lat))}
         </p>
       )}
       <p
         className="survey-alt"
-        data-ui-hint="관측표의 인접한 네 값을 보간합니다. 선만 움직이면 표에 기록된 값은 그대로입니다."
+        data-ui-hint={t('관측표의 인접한 네 값을 보간합니다. 선만 움직이면 표에 기록된 값은 그대로입니다.')}
       >
         <Mountain />
         {value == null
-          ? '관측표 범위 밖'
-          : (dem ? '표고 약 ' : '보간값 약 ') +
+          ? t('관측표 범위 밖')
+          : (dem ? t('표고 약 ') : t('보간값 약 ')) +
             Number(value.toFixed(dem ? 1 : 3)) +
             (dem ? ' m' : (grid.unit ?? ''))}
       </p>
@@ -72,18 +73,18 @@ export function SurveySource({ grid }: { grid: Pick<ObservationGrid, 'geo'> }) {
   if (!g) return null
   return (
     <div className="survey-source">
-      <button aria-expanded={open} onClick={() => show(!open)} data-ui-hint="" aria-description="표고 자료와 좌표 범위 확인">
+      <button aria-expanded={open} onClick={() => show(!open)} data-ui-hint="" aria-description={t('표고 자료와 좌표 범위 확인')}>
         <Mountain />
-        {g.source || '경위도 범위'}
+        {g.source || t('경위도 범위')}
         <ChevronDown />
       </button>
       {open && (
         <div>
           <p>
-            경도 {fix(g.west)}° – {fix(g.east)}°<br />
-            위도 {fix(g.south)}° – {fix(g.north)}°
+            {t('경도 {0}° – {1}°', fix(g.west), fix(g.east))}<br />
+            {t('위도 {0}° – {1}°', fix(g.south), fix(g.north))}
           </p>
-          <p>WGS84 기준입니다. 지표·수목·건물 높이가 함께 반영될 수 있어 측량 기준으로 쓸 수 없습니다.</p>
+          <p>{t('WGS84 기준입니다. 지표·수목·건물 높이가 함께 반영될 수 있어 측량 기준으로 쓸 수 없습니다.')}</p>
           {g.credit && <p lang="en">{g.credit}</p>}
           {g.notice && <p lang="en">{g.notice}</p>}
         </div>

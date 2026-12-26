@@ -55,12 +55,16 @@ import classroom from "./editor-cases/classroom.mjs";
 import tables from "./editor-cases/table.mjs";
 import quickSearch from "./editor-cases/quick-search.mjs";
 import searchSelect from "./editor-cases/search-select.mjs";
+import layerBlend from "./editor-cases/layer-blend.mjs";
+import cladeChecks from "./editor-cases/cladogram.mjs";
 import {selectChoice} from "./editor-cases/select.mjs";
 
 const tests = {
   ...home,
   ...quickSearch,
   ...searchSelect,
+  ...layerBlend,
+  ...cladeChecks,
   ...math,
   ...pointSelection,
   ...pointControls,
@@ -123,6 +127,7 @@ const browser = await launchEditorBrowser();
 // and the compiled library. No external resources or development server.
 async function check(name, imageCase) {
   const context = await browser.newContext({
+    locale: "ko-KR",
     viewport: {width: 1390, height: 935},
     deviceScaleFactor: imageCase?.dpr ?? (name === "editImageAppearance" ? 2 : 1),
     acceptDownloads: true,

@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {address, type Sheet} from "../../workspace/sheet.js";
 import type {Path} from "../../workspace/figure-path.js";
 import {nextId} from "../../science-edit.js";
@@ -39,7 +40,7 @@ export function routeSheet(m: Strip, base: Path, i: number): Sheet {
     write({row, col}, matrix) {
       const end = row + matrix.length;
       if (end > routeStops || matrix.some((r) => col + r.length > headers.length))
-        throw Error("지점은 한 경로에 " + routeStops + "개까지 넣을 수 있습니다. 표의 행과 열을 확인하세요.");
+        throw Error(t('지점은 한 경로에 {0}개까지 넣을 수 있습니다. 표의 행과 열을 확인하세요.', routeStops));
       const next = structuredClone(m);
       extend(next, i, end);
       const r = next.rows[i];
@@ -57,13 +58,13 @@ export function routeSheet(m: Strip, base: Path, i: number): Sheet {
             }
             const n = Number(value.replace(/%$/, "").trim());
             if (!idx || idx === r.stops.length - 1) {
-              if (n !== (idx ? 100 : 0)) throw Error(cell + " 출발은 0, 도착은 100입니다.");
+              if (n !== (idx ? 100 : 0)) throw Error(t('{0} 출발은 0, 도착은 100입니다.', cell));
               return;
             }
-            if (!(n > 0 && n < 100)) throw Error(cell + " 출발지에서부터의 비율을 0과 100 사이로 입력하세요.");
+            if (!(n > 0 && n < 100)) throw Error(t('{0} 출발지에서부터의 비율을 0과 100 사이로 입력하세요.', cell));
             p.at = n / 100;
           } else {
-            if (!idx && key === "distance" && value) throw Error(cell + " 출발지의 앞 구간은 비워 두세요.");
+            if (!idx && key === "distance" && value) throw Error(t('{0} 출발지의 앞 구간은 비워 두세요.', cell));
             if (value) p[key] = {...p[key], text: value};
             else delete p[key];
           }

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useState } from 'react'
 import type { TypographyPreset } from '../../src/types'
 import type { Update } from '../model'
@@ -8,18 +9,18 @@ import './page-typography.css'
 
 type Options = Exclude<TypographyPreset, string>
 const hangul: [string, string][] = [
-  ['', '기본 · SM중고딕'],
+  ['', t('기본 · SM중고딕')],
   ['AppleGothic', 'AppleGothic'],
   ['Pretendard Variable', 'Pretendard Variable'],
-  ['KoPubWorldDotum', 'KoPubWorld돋움체'],
+  ['KoPubWorldDotum', t('KoPubWorld돋움체')],
   ['Noto Sans KR', 'Noto Sans KR'],
-  ['Malgun Gothic', '맑은 고딕'],
+  ['Malgun Gothic', t('맑은 고딕')],
 ]
 const numbers: [string, string][] = [
-  ['', '자동 · 수식'],
-  ['kice:serif', '명조'],
-  ['kice:gothic', '한글과 같은 고딕'],
-  ['kice:math', '수식'],
+  ['', t('자동 · 수식')],
+  ['kice:serif', t('명조')],
+  ['kice:gothic', t('한글과 같은 고딕')],
+  ['kice:math', t('수식')],
   ['Latin Modern Math', 'Latin Modern Math'],
   ['Times New Roman', 'Times New Roman'],
 ]
@@ -44,7 +45,7 @@ function FontChoice({
       <Pick
         label={label}
         value={editing ? 'custom' : value}
-        options={[...choices, ['custom', '직접 입력…']]}
+        options={[...choices, ['custom', t('직접 입력…')]]}
         change={(next) => {
           edit(next === 'custom')
           if (next !== 'custom') set(next)
@@ -54,8 +55,8 @@ function FontChoice({
         <input
           autoFocus
           className="font-name"
-          aria-label={label + ' 글꼴 이름'}
-          placeholder="설치한 글꼴의 영문 이름"
+          aria-label={t('{0} 글꼴 이름', label)}
+          placeholder={t('설치한 글꼴의 영문 이름')}
           defaultValue={value.startsWith('kice:') ? '' : value}
           onKeyDown={(event) => {
             if (event.nativeEvent.isComposing) return
@@ -89,33 +90,33 @@ export function PageTypography({ typography, update }: { typography?: Typography
     update([[['typography'], Object.keys(next).length === 1 ? 'kice-print' : next]])
   }
   return (
-    <Section name="도판 글꼴">
+    <Section name={t('도판 글꼴')}>
       <PrintSample typography={typography} />
       <FontChoice
-        label="한글 고딕"
+        label={t('한글 고딕')}
         options={hangul}
         value={current.gothicFont ?? ''}
         set={(gothicFont) => apply({ gothicFont })}
       />
       <FontChoice
-        label="숫자"
+        label={t('숫자')}
         options={numbers}
         value={face}
         set={(font) => apply({ numberFont: font && metrics === 'print' ? { font, metrics } : font })}
       />
       {face && (
         <Pick
-          label="숫자 장평"
+          label={t('숫자 장평')}
           value={metrics}
           options={[
-            ['native', '원폭 · 100%'],
-            ['print', '인쇄 · 92%'],
+            ['native', t('원폭 · 100%')],
+            ['print', t('인쇄 · 92%')],
           ]}
           change={(next) => apply({ numberFont: next === 'native' ? face : { font: face, metrics: 'print' } })}
         />
       )}
       <p className="science-help">
-        숫자 설정은 눈금처럼 숫자만 있는 라벨에 적용됩니다. 설치되지 않은 글꼴은 대체 글꼴로 표시됩니다.
+        {t('숫자 설정은 눈금처럼 숫자만 있는 라벨에 적용됩니다. 설치되지 않은 글꼴은 대체 글꼴로 표시됩니다.')}
       </p>
     </Section>
   )

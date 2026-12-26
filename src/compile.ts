@@ -76,6 +76,8 @@ import {cladogram} from "./biology/cladogram.js";
 import {locusTrack} from "./biology/locus-track.js";
 import {sarcomere} from "./biology/sarcomere.js";
 import {electronShell} from "./chemistry/electron-shell.js";
+import {lipidMembrane} from "./biology/lipid-membrane.js";
+import {haworth} from "./chemistry/haworth.js";
 import {molecule} from "./chemistry/molecule.js";
 import {table} from "./charts/table.js";
 import {sectorPattern} from "./charts/sector-pattern.js";
@@ -281,6 +283,9 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
   const sources: number[] | undefined = context.sources ? [] : undefined;
   for (const [index, mark] of scope.marks.entries()) {
     const where = path + "[" + index + "]";
+    const start = marks.length;
+    const {blendMode} = mark;
+    delete mark.blendMode;
     if (mark.type === "group") {
       compileScope(mark, scales, where + ".marks", context);
       // This group now contains only lowered marks and native scale ranges.
@@ -451,6 +456,10 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
     } else if (mark.type === "plateauSeries") {
       if (!scales.has(mark.x.scale) || !scales.has(mark.y.scale)) throw new TypeError(where + " requires x and y scales in scope");
       emit(plateauSeries(mark, allocate));
+    } else if (mark.type === "lipidMembrane") {
+      emit(lipidMembrane(mark));
+    } else if (mark.type === "haworth") {
+      emit(haworth(mark));
     } else if (mark.type === "molecule") {
       emit(molecule(mark));
     } else if (mark.type === "electronShell") {
@@ -506,6 +515,16 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       for (const item of legend.marks) emit(item);
     } else {
       emit(mark);
+    }
+    // Lower after expansion so native marks, composite science plates and
+    // data-bound groups can all use the same authoring property.
+    if (blendMode !== undefined) {
+      for (let i = start; i < marks.length; ++i) {
+        const out = marks[i];
+        const encode = out.encode ??= {};
+        const update = encode.update ??= {};
+        update.blend = {value: blendMode === "normal" ? null : blendMode};
+      }
     }
     if (sources) while (sources.length < marks.length) sources.push(index);
   }

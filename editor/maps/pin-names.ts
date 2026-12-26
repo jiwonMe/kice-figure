@@ -1,11 +1,12 @@
+import { t } from '../../src/i18n/index'
 export const shapeNames = {
-  dot: '원',
-  ring: '고리',
-  capital: '수도',
-  square: '사각형',
-  diamond: '마름모',
-  triangle: '삼각형',
-  star: '별',
-  none: '글자만',
+  dot: t('원'),
+  ring: t('고리'),
+  capital: t('수도'),
+  square: t('사각형'),
+  diamond: t('마름모'),
+  triangle: t('삼각형'),
+  star: t('별'),
+  none: t('글자만'),
 }
-export const edgeNames = { dashed: '점선', solid: '실선', soft: '부드러운 음영', none: '채우기만' }
+export const edgeNames = { dashed: t('점선'), solid: t('실선'), soft: t('부드러운 음영'), none: t('채우기만') }

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useContext, useRef, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { PropertyGroup, PropertySource, useProperty, type MixedNumbers } from './property-store'
 import { TextControl } from 'dialkit'
@@ -97,9 +98,10 @@ export function InspectorText({
   )
 }
 const shortName = (name: string) => {
-  if (['가로 크기', '너비', '폭'].includes(name)) return 'W'
-  if (['세로 크기', '높이'].includes(name)) return 'H'
-  if (['가로 이동', '세로 이동'].includes(name)) return name === '가로 이동' ? 'ΔX' : 'ΔY'
+  if ([t('가로 크기'), t('너비'), t('폭')].includes(name)) return 'W'
+  if ([t('세로 크기'), t('높이')].includes(name)) return 'H'
+  if (name === t('가로 이동')) return 'ΔX'
+  if (name === t('세로 이동')) return 'ΔY'
   if (/(^| )[XY]$/.test(name)) return name.slice(-1)
   return name
 }
@@ -147,7 +149,7 @@ export function Numeric({
   })
   // Keep normalized alpha in the document and on the property store. Convert
   // only the display, drag, expression and keyboard units at the input edge.
-  const percent = name.endsWith('불투명도') && range[0] === 0 && range[1] === 1
+  const percent = /(?:불투명도|opacity)$/i.test(name) && range[0] === 0 && range[1] === 1
   const display = (n: number) => (percent ? Number((n * 100).toFixed(10)) : n)
   const store = (n: number) => Number((n / 100).toFixed(12))
   const value = display(raw)
@@ -175,10 +177,10 @@ export function Numeric({
   const live = useRef(change)
   live.current = change
   const compact = shortName(name)
-  const coordinate = (compact === 'X' || compact === 'Y') && name.length > 1 && !name.startsWith('위치 ')
+  const coordinate = (compact === 'X' || compact === 'Y') && name.length > 1 && !name.startsWith(t('위치 '))
   const paired =
     !chip &&
-    !name.startsWith('변수 ') &&
+    !name.startsWith(t('변수 {0}', '')) &&
     !(coordinate && name.length > 5) &&
     ['X', 'Y', 'W', 'H', 'ΔX', 'ΔY'].includes(compact)
   const parse = (s: string) => numericExpression(percent ? s.replace(/[%％]\s*$/, '') : s)
@@ -255,13 +257,13 @@ export function Numeric({
       data-property-name={name}
       data-dial={mode}
       data-property-value={
-        mixed ? '혼합' : Number(value.toFixed(4)) + (percent ? '%' : mode === 'angle' ? '°' : '')
+        mixed ? t('혼합') : Number(value.toFixed(4)) + (percent ? '%' : mode === 'angle' ? '°' : '')
       }
       data-inspector-field={paired ? undefined : ''}
       data-pair={paired ? compact : undefined}
       data-percent={percent || undefined}
       data-chip={chip}
-      data-ui-hint={chip ? name + ' · 드래그해 조절 · 클릭해 입력 · Shift 10배 · Alt 정밀' : undefined}
+      data-ui-hint={chip ? t('{0} · 드래그해 조절 · 클릭해 입력 · Shift 10배 · Alt 정밀', name) : undefined}
       data-scrub={moving || undefined}
       data-mixed={mixed ? '' : undefined}
       data-invalid={invalid || undefined}
@@ -272,10 +274,7 @@ export function Numeric({
       <span
         className="num-handle"
         data-ui-hint={
-          name +
-          (mixed ? ' · ' + span + ' · 드래그하면 차이 유지 · 입력하면 같은 값 적용' : ' · 좌우로 드래그') +
-          ' · Shift 10배 · Alt 미세 조정' +
-          (reveal ? ' · 우클릭으로 도판 옆에 고정' : '')
+          t('{0}{1} · Shift 10배 · Alt 미세 조정{2}', name, (mixed ? t(' · {0} · 드래그하면 차이 유지 · 입력하면 같은 값 적용', span) : t(' · 좌우로 드래그')), (reveal ? t(' · 우클릭으로 도판 옆에 고정') : ''))
         }
         onContextMenu={
           reveal
@@ -327,18 +326,18 @@ export function Numeric({
         ref={input}
         inputMode="decimal"
         role="spinbutton"
-        aria-label={chip ? '캔버스 ' + name : name}
+        aria-label={chip ? t('캔버스 {0}', name) : name}
         aria-invalid={invalid || undefined}
         aria-valuenow={value}
-        aria-valuetext={mixed ? '혼합 · ' + span + (percent ? '%' : '') : percent ? value + '%' : undefined}
-        placeholder={mixed ? (moving ? span : '혼합') : undefined}
+        aria-valuetext={mixed ? t('혼합 · {0}{1}', span, (percent ? '%' : '')) : percent ? value + '%' : undefined}
+        placeholder={mixed ? (moving ? span : t('혼합')) : undefined}
         aria-valuemin={Math.min(value, lo)}
         aria-valuemax={Math.max(value, hi)}
         data-ui-hint={name}
         aria-description={
           mixed
-            ? '드래그와 방향키로 차이 유지 · 직접 입력해 같은 값 적용'
-            : '수치나 계산식 입력 · Shift 10배 · Alt 미세 조정'
+            ? t('드래그와 방향키로 차이 유지 · 직접 입력해 같은 값 적용')
+            : t('수치나 계산식 입력 · Shift 10배 · Alt 미세 조정')
         }
         spellCheck={false}
         value={

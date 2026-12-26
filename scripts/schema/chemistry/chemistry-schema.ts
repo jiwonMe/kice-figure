@@ -35,6 +35,14 @@ export function chemistryDefinitions() {
         samples:{type:"array",uniqueItems:true,items:number},
         stroke:string,strokeWidth:positive,strokeDash:{type:"array",items:{type:"number",minimum:0}}})
     },["type","from","x","y"]),
+    haworth:object({
+      type:{const:"haworth"},annotations,name:string,x:number,y:number,radius:positive,
+      sugar:{enum:["glucose","galactose","mannose","fructose","nAcetylglucosamine","nAcetylmuramicAcid","ribose","deoxyribose"]},
+      anomer:{enum:["alpha","beta"]},inverted:boolean,carbons:boolean,hydrogens:boolean,
+      numbers:{enum:["none","all","ends","prime"]},fontSize:positive,strokeWidth:positive,accent:string,
+      openSites:{type:"array",uniqueItems:true,items:{type:"integer",minimum:1,maximum:6}},
+      emphasize:{type:"array",uniqueItems:true,items:{type:"integer",minimum:1,maximum:6}}
+    },["type","x","y","radius","sugar","anomer"]),
     molecule:{oneOf:[
       object({...mol,...formula},["type","x","y","spacing","chain"]),
       object({...mol,structures:list(object(formula,["chain"])),panelGap:number,

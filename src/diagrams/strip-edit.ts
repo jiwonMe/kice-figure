@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {IntervalStripMark, StripAnchor, StripRow, StripSpan} from "./strip-types.js";
 import {stripLayout} from "./strip-geometry.js";
 import {nextId, scienceSheet} from "../science-edit.js";
@@ -223,7 +224,7 @@ export function stripSheets(m: IntervalStripMark, base: Path, i: number) {
       {key: "highlight", name: "밝은 색", optional: true},
     ],
     (bands) => {
-      if (bands.some((q) => (q.gap ?? 0) < 0)) throw Error("간격은 음수가 될 수 없습니다.");
+      if (bands.some((q) => (q.gap ?? 0) < 0)) throw Error(tr('간격은 음수가 될 수 없습니다.'));
       stripLayout({...m, rows: m.rows.map((r, k) => (k === i ? {...r, bands} : r))});
     },
   );

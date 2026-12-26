@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { memo, useId } from 'react'
 import { ArrowLeftRight, Bookmark, BookOpen, ChevronDown, GitCompare, SlidersHorizontal } from 'lucide-react'
 import { SearchSelect } from '../components/ui/search-select'
@@ -60,7 +61,7 @@ function Parameter({
       initial={c.initial}
       value={value}
       reference={reference}
-      sliderLabel={c.label + ' 슬라이더'}
+      sliderLabel={t('{0} 슬라이더', c.label)}
       bound={(n) => boundControl(c, n)}
       change={(n, key) => tune(c.key, n, key)}
     />
@@ -88,30 +89,30 @@ export const Conditions = memo(function Conditions({
     <ControlPanel
       className="science-controls"
       page={page}
-      description="실험 조건과 비교 기준을 기본 상태로 복원"
+      description={t('실험 조건과 비교 기준을 기본 상태로 복원')}
       reset={() => change({ settings: initialSettings(id), baseline: undefined })}
       options={[
         {
-          name: '장치와 변수만',
-          detail: '비교 기준과 기록 유지',
+          name: t('장치와 변수만'),
+          detail: t('비교 기준과 기록 유지'),
           disabled: !changed.length,
           apply: () => change({ settings: initialSettings(id) }),
         },
         {
-          name: '비교 기준만',
-          detail: '기준선 숨기고 비교 해제',
+          name: t('비교 기준만'),
+          detail: t('기준선 숨기고 비교 해제'),
           disabled: !baseline,
           apply: () => change({ baseline: undefined }),
         },
         {
-          name: '측정 기록만',
-          detail: '자동 측정표로 복원',
+          name: t('측정 기록만'),
+          detail: t('자동 측정표로 복원'),
           disabled: !lab.readings?.length,
           apply: () => change({ readings: undefined }),
         },
         {
-          name: '전체 설정 초기화',
-          detail: '기록과 도판 구성 포함',
+          name: t('전체 설정 초기화'),
+          detail: t('기록과 도판 구성 포함'),
           disabled: !changed.length && !baseline && !lab.readings?.length && lab.output === 'all',
           apply: () =>
             change({ settings: initialSettings(id), baseline: undefined, readings: undefined, output: 'all' }),
@@ -119,9 +120,9 @@ export const Conditions = memo(function Conditions({
       ]}
     >
       <Section
-        name="장치와 변수"
+        name={t('장치와 변수')}
         icon={SlidersHorizontal}
-        summary={changed.length ? changed.length + '개 변경' : '기본값'}
+        summary={changed.length ? t('{0}개 변경', changed.length) : t('기본값')}
         keepMounted
       >
         <div className="lab-stack">
@@ -131,20 +132,20 @@ export const Conditions = memo(function Conditions({
         </div>
       </Section>
       <Section
-        name="조건 비교"
+        name={t('조건 비교')}
         icon={GitCompare}
-        summary={!baseline ? '꺼짐' : differences.length ? differences.length + '개 다름' : '일치'}
+        summary={!baseline ? t('꺼짐') : differences.length ? t('{0}개 다름', differences.length) : t('일치')}
         keepMounted
       >
         {!baseline ? (
           <>
-            <p>기준을 저장한 뒤 조건을 바꾸면 그래프에서 차이를 확인할 수 있습니다.</p>
+            <p>{t('기준을 저장한 뒤 조건을 바꾸면 그래프에서 차이를 확인할 수 있습니다.')}</p>
             <div className="lab-buttons" data-property-actions="">
               <button onClick={() => change({ baseline: settings })}>
                 <Bookmark />
-                기준 저장
+                {t('기준 저장')}
               </button>
-              <button onClick={() => change({ baseline: { ...settings, ...comparison } })}>예시 비교</button>
+              <button onClick={() => change({ baseline: { ...settings, ...comparison } })}>{t('예시 비교')}</button>
             </div>
           </>
         ) : (
@@ -152,46 +153,46 @@ export const Conditions = memo(function Conditions({
             {differences.length ? (
               <LabComparison
                 rows={differences.map((c) => ({
-                  name: c.label,
+                  name: t(c.label),
                   reference: valueLabel(c, baseline[c.key]),
                   current: valueLabel(c, settings[c.key]),
                   restore: () => tune(c.key, baseline[c.key]),
                 }))}
               />
             ) : (
-              <p>기준과 같습니다. 조건을 바꾸면 두 그래프에 기준선이 남습니다.</p>
+              <p>{t('기준과 같습니다. 조건을 바꾸면 두 그래프에 기준선이 남습니다.')}</p>
             )}
             <div className="lab-buttons" data-property-actions="">
               <button disabled={!differences.length} onClick={() => change({ baseline: settings })}>
                 <Bookmark />
-                기준 갱신
+                {t('기준 갱신')}
               </button>
               <button
                 disabled={!differences.length}
                 onClick={() => change({ settings: baseline, baseline: settings })}
               >
                 <ArrowLeftRight />
-                맞바꾸기
+                {t('맞바꾸기')}
               </button>
             </div>
             <button
               className="lab-quiet"
-              data-property-name="비교 해제"
+              data-property-name={t('비교 해제')}
               onClick={() => change({ baseline: undefined })}
             >
-              비교 해제
+              {t('비교 해제')}
             </button>
           </>
         )}
       </Section>
-      <Section name="탐구 안내" icon={BookOpen}>
-        <p>{tryIt}</p>
+      <Section name={t('탐구 안내')} icon={BookOpen}>
+        <p>{t(tryIt)}</p>
         <details className="science-guide">
           <summary>
-            계산 가정
+            {t('계산 가정')}
             <ChevronDown />
           </summary>
-          <p>{assumptions}</p>
+          <p>{t(assumptions)}</p>
         </details>
       </Section>
     </ControlPanel>

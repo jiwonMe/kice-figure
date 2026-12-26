@@ -1,3 +1,4 @@
+import {t} from "../i18n/index.js";
 import type {RecordNode} from "../workspace/figure-path.js";
 import type {ContourDrawingMark, DrawingContour} from "./contour-types.js";
 import type {CurveKnot as Knot} from "../graphics/cubic.js";
@@ -176,7 +177,7 @@ export function primitiveOutline(m: RecordNode): ContourDrawingMark | undefined 
   if (!knots) return;
   const shape: DrawingContour = {
     id: "S1",
-    title: type === "rule" ? "직선" : type === "rect" ? "사각형" : "기호",
+    title: type === "rule" ? t("직선") : type === "rect" ? t("사각형") : t("기호"),
     knots,
     closed: type !== "rule",
   };

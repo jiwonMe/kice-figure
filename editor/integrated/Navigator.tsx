@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { memo, useId, useLayoutEffect, useRef, useState } from 'react'
 import {
   Activity,
@@ -51,10 +52,18 @@ const searchIndex = quickIndex(
     const { title, terms, controls, standard } = definition(id)
     return {
       id,
-      title,
+      title: t(title),
       section: '에셋' as const,
       group: topic(id),
-      aliases: [terms, standard, '통합과학' + course(id), ...controls.map((c) => c.label)].join(' '),
+      aliases: [
+        title,
+        terms,
+        t(terms),
+        t(topic(id)),
+        standard,
+        t('통합과학{0}', course(id)),
+        ...controls.flatMap((c) => [c.label, t(c.label)]),
+      ].join(' '),
     }
   }),
 )
@@ -122,16 +131,16 @@ export const Navigator = memo(function Navigator({
     else list.current?.scrollTo(0, 0)
   }, [term, book])
   return (
-    <nav className="science-nav" aria-label="실험 목록">
+    <nav className="science-nav" aria-label={t('실험 목록')}>
       <div className="science-search">
         <Search />
         <input
           ref={input}
           type="text"
           value={query}
-          aria-label="실험 검색"
+          aria-label={t('실험 검색')}
           aria-keyshortcuts="Control+f Meta+f"
-          placeholder="실험·변수 검색"
+          placeholder={t('실험·변수 검색')}
           autoComplete="off"
           spellCheck={false}
           aria-controls={listId}
@@ -162,7 +171,7 @@ export const Navigator = memo(function Navigator({
               change('')
               input.current?.focus()
             }}
-            aria-label="검색어 지우기"
+            aria-label={t('검색어 지우기')}
           >
             <X />
           </button>
@@ -180,25 +189,25 @@ export const Navigator = memo(function Navigator({
               change('')
             }}
           >
-            통합과학 {n}
+            {t('통합과학 {0}', n)}
           </button>
         ))}
         <button
           aria-pressed={editedOnly}
-          aria-label="변경한 실험"
-          aria-description={changed.size + '개 · 조건, 측정 지점 또는 도판 구성을 바꾼 실험'}
-          data-ui-hint="이번에 변경한 실험만 보기"
+          aria-label={t('변경한 실험')}
+          aria-description={t('{0}개 · 조건, 측정 지점 또는 도판 구성을 바꾼 실험', changed.size)}
+          data-ui-hint={t('이번에 변경한 실험만 보기')}
           onClick={() => {
             select('edited')
             change('')
           }}
         >
-          변경됨 <span>{changed.size}</span>
+          {t('변경됨 ')}<span>{changed.size}</span>
         </button>
       </div>
       {term && (
         <span className="science-match-count" role="status">
-          전체 실험에서 {shown.length}개
+          {t('전체 실험에서 {0}개', shown.length)}
         </span>
       )}
       <div
@@ -236,8 +245,8 @@ export const Navigator = memo(function Navigator({
                 <button
                   className="science-topic"
                   aria-expanded={!closed}
-                  aria-label={group}
-                  data-ui-hint={group + ' · Alt를 누르고 클릭하면 모든 단원이 함께 접히거나 펼쳐집니다'}
+                  aria-label={t(group)}
+                  data-ui-hint={t('{0} · Alt를 누르고 클릭하면 모든 단원이 함께 접히거나 펼쳐집니다', t(group))}
                   onClick={(e) => {
                     const next = new Set(collapsed)
                     const subjects = e.altKey ? ids.map(topic) : [group]
@@ -246,7 +255,7 @@ export const Navigator = memo(function Navigator({
                   }}
                 >
                   <ChevronDown />
-                  {group}
+                  {t(group)}
                   <small>{items.length}</small>
                 </button>
               )}
@@ -260,18 +269,18 @@ export const Navigator = memo(function Navigator({
                       className="science-experiment"
                       data-experiment={key}
                       data-highlighted={term && i === active ? '' : undefined}
-                      aria-label={definition(key).title}
+                      aria-label={t(definition(key).title)}
                       aria-current={id === key ? 'true' : undefined}
                       data-edited={changed.has(key) ? '' : undefined}
-                      aria-description={changed.has(key) ? '변경한 실험' : undefined}
+                      aria-description={changed.has(key) ? t('변경한 실험') : undefined}
                       onClick={(e) => go(key, e.detail === 0)}
                     >
                       <Icon />
                       <span>
-                        {definition(key).title}
+                        {t(definition(key).title)}
                         {flat && (
                           <small>
-                            통합과학 {course(key)} · {topic(key)}
+                            {t('통합과학 {0} · {1}', course(key), t(topic(key)))}
                           </small>
                         )}
                       </span>
@@ -283,9 +292,9 @@ export const Navigator = memo(function Navigator({
         })}
         {!ids.length &&
           (editedOnly ? (
-            <p>조건을 바꾸거나 측정 지점을 기록하면 이곳에서 다시 열 수 있습니다.</p>
+            <p>{t('조건을 바꾸거나 측정 지점을 기록하면 이곳에서 다시 열 수 있습니다.')}</p>
           ) : (
-            <p>일치하는 실험이 없습니다. 장치나 변수 이름으로 검색해 보세요.</p>
+            <p>{t('일치하는 실험이 없습니다. 장치나 변수 이름으로 검색해 보세요.')}</p>
           ))}
       </div>
     </nav>

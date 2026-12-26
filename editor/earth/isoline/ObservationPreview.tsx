@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { type MouseEvent, useMemo, useEffect, useRef, useState } from 'react'
 import { Grid2x2 } from 'lucide-react'
 import { draw, drawingElement } from '../../render'
@@ -38,7 +39,7 @@ export function ObservationPreview({ m, typography, active, count, jump }: Props
         holder.current?.replaceChildren(svg)
         fail('')
       } catch (e) {
-        if (!closed) fail(e instanceof Error ? e.message : '미리보기를 열 수 없습니다.')
+        if (!closed) fail(e instanceof Error ? e.message : t('미리보기를 열 수 없습니다.'))
       }
     }, 90)
     return () => {
@@ -91,14 +92,14 @@ export function ObservationPreview({ m, typography, active, count, jump }: Props
   return (
     <div className="ob-visual">
       <div className="ob-space">
-        <b>인쇄 미리보기</b>
+        <b>{t('인쇄 미리보기')}</b>
         <button
           aria-pressed={show}
           onClick={() => toggle(!show)}
-          data-ui-hint="" aria-description={stride > 1 ? '관측 위치 일부를 생략합니다' : '파란 관측 위치는 인쇄되지 않습니다'}
+          data-ui-hint="" aria-description={stride > 1 ? t('관측 위치 일부를 생략합니다') : t('파란 관측 위치는 인쇄되지 않습니다')}
         >
           <Grid2x2 />
-          관측 위치
+          {t('관측 위치')}
         </button>
       </div>
       <div className="ob-window">
@@ -106,7 +107,7 @@ export function ObservationPreview({ m, typography, active, count, jump }: Props
           <div className="ob-render" ref={holder} />
           <svg
             className="ob-points"
-            aria-label="인쇄에서 제외할 관측 위치"
+            aria-label={t('인쇄에서 제외할 관측 위치')}
             viewBox={'0 0 ' + width + ' ' + height}
             onMouseMove={(e) => {
               const p = closest(e)
@@ -133,14 +134,14 @@ export function ObservationPreview({ m, typography, active, count, jump }: Props
         <>
           <div className="ob-space ob-meta">
             <span>
-              {count}개 선 생성 · {m.lines.length}개 표시
+              {t('{0}개 선 생성 · {1}개 표시', count, m.lines.length)}
             </span>
             <small>
               {show
                 ? stride > 1
-                  ? '관측 위치 일부는 생략합니다'
-                  : '파란 위치는 인쇄되지 않습니다'
-                : '적용 후 선과 수치를 직접 조절할 수 있습니다'}
+                  ? t('관측 위치 일부는 생략합니다')
+                  : t('파란 위치는 인쇄되지 않습니다')
+                : t('적용 후 선과 수치를 직접 조절할 수 있습니다')}
             </small>
           </div>
           <div className="ob-cursor">
@@ -150,7 +151,7 @@ export function ObservationPreview({ m, typography, active, count, jump }: Props
                 {readout}
               </>
             ) : (
-              <>위치를 누르면 해당 관측값을 편집합니다</>
+              <>{t('위치를 누르면 해당 관측값을 편집합니다')}</>
             )}
           </div>
         </>

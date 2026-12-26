@@ -1,4 +1,5 @@
-import {cladeLayout} from "./living-geometry.js";
+import { t } from "../i18n/index.js";
+import {cladeKey, cladeLayout} from "./living-geometry.js";
 import type {Clade, CladogramMark, LocusTrackMark, SarcomereMark} from "./living-types.js";
 import {address, columnName, type Sheet} from "../workspace/sheet.js";
 import type {Path} from "../workspace/figure-path.js";
@@ -22,34 +23,37 @@ export function livingPart(m: LivingMark, key: string) {
   }
 }
 
-function changeNode(value: Clade, path: string, replace: (q: Clade) => Clade): Clade {
-  if (!path) return replace(value);
-  if (typeof value === "string") throw RangeError("Invalid branch");
-  const pair: [Clade, Clade] = [...value],
-    k = path[0] === "0" ? 0 : 1;
-  pair[k] = changeNode(pair[k], path.slice(1), replace);
-  return pair;
+function changeNode(value: Clade, path: number[], replace: (q: Clade) => Clade): Clade {
+  if (!path.length) return replace(value);
+  const [index, ...rest] = path;
+  if (typeof value === "string" || !value[index]) throw RangeError("Invalid branch");
+  const next: typeof value = [...value];
+  next[index] = changeNode(next[index], rest, replace);
+  return next;
 }
-function withTree(m: CladogramMark, path: string, replace: (q: Clade) => Clade): CladogramMark {
-  const tree = changeNode(m.tree, path, replace);
+function withTree(m: CladogramMark, key: string, replace: (q: Clade) => Clade): CladogramMark {
+  const site = cladeLayout(m).sites.find(s => s.key === key);
+  if (!site) throw RangeError("Invalid branch");
+  const tree = changeNode(m.tree, site.path, replace);
   return typeof tree === "string" ? m : {...m, tree};
 }
-export function splitClade(m: CladogramMark, path: string) {
+export function splitClade(m: CladogramMark, key: string, sameNode = false) {
   const names = new Set(cladeLayout(m).tips.map((q) => q.value));
   let i = 0;
   while (names.has(columnName(i))) i++;
-  return withTree(m, path, (q) => [q, columnName(i)]);
+  return withTree(m, key, (q) =>
+    sameNode && typeof q !== "string" ? [...q, columnName(i)] : [q, columnName(i)]);
 }
-export function flipClade(m: CladogramMark, path: string) {
-  return withTree(m, path, (q) => (typeof q === "string" ? q : [q[1], q[0]]));
+export function flipClade(m: CladogramMark, key: string) {
+  return withTree(m, key, q => typeof q === "string" ? q : [...q].reverse() as typeof q);
 }
 export function moveCladeLabel(m: CladogramMark, from: number, to: number) {
   const {tips} = cladeLayout(m);
   if (from === to || !tips[from] || !tips[to]) return m;
-  const names = tips.map((q) => q.value);
+  const names = tips.map(q => q.value);
   names.splice(to, 0, ...names.splice(from, 1));
   let i = 0;
-  const apply = (q: Clade): Clade => (typeof q === "string" ? names[i++] : [apply(q[0]), apply(q[1])]);
+  const apply = (q: Clade): Clade => typeof q === "string" ? names[i++] : q.map(apply) as typeof q;
   return withTree(m, "", apply);
 }
 export function renameLocus(m: LocusTrackMark, i: number, v: string) {
@@ -134,15 +138,19 @@ export function removeLivingPart<T extends LivingMark>(m: T, key: string): T {
     }
   }
   if (m.type === "cladogram" && part.site?.key) {
-    const path = part.site.key;
-    return withTree(m, path.slice(0, -1), (q) => (typeof q === "string" ? q : q[path.endsWith("0") ? 1 : 0])) as T;
+    const path = part.site.path;
+    return withTree(m, cladeKey(path.slice(0, -1)), (q) => {
+      if (typeof q === "string") return q;
+      const rest = q.filter((_, i) => i !== path.at(-1));
+      return rest.length === 1 ? rest[0] : rest as typeof q;
+    }) as T;
   }
   return m;
 }
 
 export function locusSheet(m: LocusTrackMark, path: Path): Sheet {
   return {
-    headers: ["유전자", ...m.sites],
+    headers: [t("유전자"), ...m.sites],
     rows: m.rows.map((q) => [{value: q.gene}, ...m.sites.map((s) => ({value: +q.sites.includes(s)}))]),
     write({row, col}, matrix) {
       const rows = structuredClone(m.rows);
@@ -151,12 +159,12 @@ export function locusSheet(m: LocusTrackMark, path: Path): Sheet {
           const x = col + k,
             y = row + j,
             q = rows[y];
-          if (!q || x > m.sites.length) throw Error(address(y, x) + " 범위를 벗어났습니다.");
+          if (!q || x > m.sites.length) throw Error(t('{0} 범위를 벗어났습니다.', address(y, x)));
           if (!x) {
-            if (!v.trim()) throw Error(address(y, x) + " 유전자 이름을 입력하세요.");
+            if (!v.trim()) throw Error(t('{0} 유전자 이름을 입력하세요.', address(y, x)));
             q.gene = v.trim();
           } else {
-            if (!["", "0", "1"].includes(v.trim())) throw Error(address(y, x) + " 1 또는 0을 입력하세요.");
+            if (!["", "0", "1"].includes(v.trim())) throw Error(t('{0} 1 또는 0을 입력하세요.', address(y, x)));
             q.sites = m.sites.filter((s, i) => (x === i + 1 ? v.trim() === "1" : q.sites.includes(s)));
           }
         }),
@@ -169,15 +177,15 @@ export function locusSheet(m: LocusTrackMark, path: Path): Sheet {
 export function cladeSheet(m: CladogramMark, path: Path): Sheet {
   const {tips} = cladeLayout(m);
   return {
-    headers: ["말단 이름"],
+    headers: [t("말단 이름")],
     rows: tips.map((q) => [{value: q.value as string}]),
     write({row, col}, matrix) {
       let next = m;
       matrix.forEach((line, j) =>
         line.forEach((name, i) => {
           const q = tips[row + j];
-          if (!q || i + col) throw Error(address(row + j, i + col) + " 범위를 벗어났습니다.");
-          if (!name.trim()) throw Error(address(row + j, 0) + " 말단 이름을 입력하세요.");
+          if (!q || i + col) throw Error(t('{0} 범위를 벗어났습니다.', address(row + j, i + col)));
+          if (!name.trim()) throw Error(t('{0} 말단 이름을 입력하세요.', address(row + j, 0)));
           next = withTree(next, q.key, () => name.trim());
         }),
       );

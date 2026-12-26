@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {parseClipboard} from "../../workspace/sheet.js";
 import {
   cellGrid,
@@ -20,7 +21,7 @@ export function setCellValues(mark: TableMark, cells: GridCell[], value: string)
 /** A single value goes only to the selected anchors (including disconnected
  * selections). Larger rectangles tile exactly or expand once from the corner. */
 export function pasteCells(mark: TableMark, cells: GridCell[], text: string): TableEdit {
-  if (!cells.length) throw Error("먼저 붙여넣을 셀을 선택하세요.");
+  if (!cells.length) throw Error(t('먼저 붙여넣을 셀을 선택하세요.'));
   const values = parseClipboard(text);
   const w = values.reduce((max, row) => Math.max(row.length, max), 0);
   if (w === 1 && values.length === 1)
@@ -28,7 +29,7 @@ export function pasteCells(mark: TableMark, cells: GridCell[], text: string): Ta
   const rect = selectionRect(cells);
   const grid = cellGrid(mark);
   const allPairs = !!mark.pairs && cells.length === grid.cells.length;
-  if (!rect.full && !allPairs) throw Error("여러 값을 붙여넣을 때는 연속된 범위를 선택하세요.");
+  if (!rect.full && !allPairs) throw Error(t('여러 값을 붙여넣을 때는 연속된 범위를 선택하세요.'));
   const tiled =
     !allPairs &&
     rect.rowSpan % values.length === 0 &&
@@ -107,7 +108,7 @@ export function seriesValue(first: string, second: string, i: number) {
 }
 
 export function fillCells(mark: TableMark, cells: GridCell[], direction: FillDirection, series = false) {
-  if (cells.length < 2) throw Error("채울 셀을 두 개 이상 선택하세요.");
+  if (cells.length < 2) throw Error(t('채울 셀을 두 개 이상 선택하세요.'));
   const down = direction === "down";
   const lines = new Map<number, GridCell[]>();
   for (const cell of cells) {
@@ -130,8 +131,8 @@ export function fillCells(mark: TableMark, cells: GridCell[], direction: FillDir
   if (!values.size)
     throw Error(
       series
-        ? "첫 셀에 값 하나를 입력하거나 연속된 값 둘과 빈칸을 선택하세요."
-        : "한 줄 또는 한 칸 안에서 채울 범위를 선택하세요.",
+        ? t('첫 셀에 값 하나를 입력하거나 연속된 값 둘과 빈칸을 선택하세요.')
+        : t('한 줄 또는 한 칸 안에서 채울 범위를 선택하세요.'),
     );
   return editCells(mark, cells, (cell, q) => (values.has(q.id) ? replaceText(cell, values.get(q.id)!) : cell));
 }

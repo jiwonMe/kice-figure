@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {InkPattern} from "../../drawing/pattern-motifs.js";
 import type {MapRegion} from "../map-regions.js";
 import {withTextOrigin} from "../../print/text-source.js";
@@ -33,13 +34,13 @@ export interface MapCategories {
 export function resolveCategory(row: MapRegion, categories?: MapCategories): MapRegion {
   if (!row.category) return row;
   const group = categories?.groups.find((g) => g.id === row.category);
-  if (!group) throw new Error("지도에 정의되지 않은 분류입니다. " + row.category);
+  if (!group) throw new Error(t('지도에 정의되지 않은 분류입니다. {0}', row.category));
   return withTextOrigin(row, {...row, fill: group.fill, pattern: group.pattern});
 }
 export function checkCategoryIds(categories: MapCategories) {
   const seen = new Set<string>();
   for (const g of categories.groups) {
-    if (seen.has(g.id)) throw new Error("지도 분류 ID가 중복됩니다. " + g.id);
+    if (seen.has(g.id)) throw new Error(t('지도 분류 ID가 중복됩니다. {0}', g.id));
     seen.add(g.id);
   }
 }

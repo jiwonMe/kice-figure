@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useEffect, useMemo, useState, type PointerEvent } from 'react'
 import { Check, CircleDot, Focus, Spline, PaintBucket, MousePointer2, Route, Undo2 } from 'lucide-react'
 import { type GridMapMark as Grid, type GridDot, type GridFill, maxGridDots } from '../../../src/maps/grid/types'
@@ -24,14 +25,14 @@ import { round } from '../../model'
 const tools = [
   [
     'fill',
-    '칠하기',
+    t('칠하기'),
     PaintBucket,
-    '무늬를 고르고 한 칸을 누르거나 모서리까지 끌어 칠하세요. Alt를 누르면 칠한 무늬만 지웁니다.',
+    t('무늬를 고르고 한 칸을 누르거나 모서리까지 끌어 칠하세요. Alt를 누르면 칠한 무늬만 지웁니다.'),
   ],
-  ['dot', '분포점', CircleDot, '한 지도를 눌러 점을 찍으세요. Shift를 누르면 칸의 중심에 놓습니다.'],
-  ['target', '기준점', Focus, '모든 지도에 같은 지점을 표시합니다. Ctrl/⌘를 누르면 격자에 붙지 않습니다.'],
-  ['road', '도로', Route, '지도 안의 가로·세로 경계를 눌러 도로를 놓으세요.'],
-  ['line', '등고선', Spline, '끌어 그리거나 점을 차례로 찍고 Enter로 마치세요. Ctrl/⌘로 격자 맞춤을 끕니다.'],
+  ['dot', t('분포점'), CircleDot, t('한 지도를 눌러 점을 찍으세요. Shift를 누르면 칸의 중심에 놓습니다.')],
+  ['target', t('기준점'), Focus, t('모든 지도에 같은 지점을 표시합니다. Ctrl/⌘를 누르면 격자에 붙지 않습니다.')],
+  ['road', t('도로'), Route, t('지도 안의 가로·세로 경계를 눌러 도로를 놓으세요.')],
+  ['line', t('등고선'), Spline, t('끌어 그리거나 점을 차례로 찍고 Enter로 마치세요. Ctrl/⌘로 격자 맞춤을 끕니다.')],
 ] as const
 type Mode = (typeof tools)[number][0]
 type Press = PointerEvent<HTMLDivElement>
@@ -201,11 +202,11 @@ export function useGridInk({ m, id, svg, z, editPart, warn }: Options) {
       className="float plot-ink grid-ink"
       data-slot="plot-ink"
       role="group"
-      aria-label="격자 지도 도구"
+      aria-label={t('격자 지도 도구')}
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div className="plot-ink-row">
-        <button data-ui-hint="" aria-description="선택 · Esc" aria-label="격자 선택" aria-pressed={!mode} onClick={stop}>
+        <button data-ui-hint="" aria-description={t('선택 · Esc')} aria-label={t('격자 선택')} aria-pressed={!mode} onClick={stop}>
           <MousePointer2 />
         </button>
         <i />
@@ -229,14 +230,14 @@ export function useGridInk({ m, id, svg, z, editPart, warn }: Options) {
           </button>
         ))}
         {path && (
-          <button aria-label="마지막 제어점 취소" data-ui-hint="" onClick={back}>
+          <button aria-label={t('마지막 제어점 취소')} data-ui-hint="" onClick={back}>
             <Undo2 />
           </button>
         )}
         {active && (
-          <button className="plot-submit" aria-label="격자 도구 완료" onClick={finish}>
+          <button className="plot-submit" aria-label={t('격자 도구 완료')} onClick={finish}>
             <Check />
-            완료
+            {t('완료')}
           </button>
         )}
       </div>
@@ -263,9 +264,9 @@ export function useGridInk({ m, id, svg, z, editPart, warn }: Options) {
     const hint =
       ghost &&
       (ghost.cells
-        ? colors[ghost.ink ?? ''] + ' · ' + ghost.cells.length + '칸'
+        ? t('{0} · {1}칸', colors[ghost.ink ?? ''], ghost.cells.length)
         : q
-          ? q.at + (q.axis === 'x' ? '열' : '행') + ' 뒤'
+          ? t('{0}{1} 뒤', q.at, (q.axis === 'x' ? t('열') : t('행')))
           : round(ghost.point.c) + ' · ' + round(ghost.point.r))
     const perPanel = mode === 'target' || mode === 'road'
     return (

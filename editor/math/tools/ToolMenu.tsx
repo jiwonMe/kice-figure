@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Check, CornerDownLeft, Plus, Search, X } from 'lucide-react'
 import { propertyMatcher } from '../../properties/property-index'
@@ -53,7 +54,7 @@ export function ToolMenu({ entries, mode, group, selection, close }: Props) {
   )
   const pos = Math.max(0, Math.min(visible.length - 1, index))
   const active = visible[pos]
-  const title = build ? '선택으로 작도' : currentGroup ? tools[mode] + ' 도구' : '작도 도구'
+  const title = build ? t('선택으로 작도') : currentGroup ? t('{0} 도구', tools[mode]) : t('작도 도구')
   useLayoutEffect(() => {
     const box = root.current
     if (!box) return
@@ -137,13 +138,13 @@ export function ToolMenu({ entries, mode, group, selection, close }: Props) {
           <input
             ref={input}
             role="combobox"
-            aria-label="작도 도구 검색"
+            aria-label={t('작도 도구 검색')}
             aria-haspopup="menu"
             aria-controls={list}
             aria-expanded
             aria-autocomplete="list"
             aria-activedescendant={active ? list + '-' + pos : undefined}
-            placeholder={build ? '가능한 작도 찾기' : '도구 이름이나 초성 검색'}
+            placeholder={build ? t('가능한 작도 찾기') : t('도구 이름이나 초성 검색')}
             autoComplete="off"
             spellCheck={false}
             value={query}
@@ -153,13 +154,13 @@ export function ToolMenu({ entries, mode, group, selection, close }: Props) {
               if (results.current) results.current.scrollTop = 0
             }}
           />
-          <button type="button" aria-label="도구 목록 닫기" data-ui-hint="닫기 · Esc" onClick={close}>
+          <button type="button" aria-label={t('도구 목록 닫기')} data-ui-hint={t('닫기 · Esc')} onClick={close}>
             <X />
           </button>
         </div>
         <div className="ms-tool-caption">
           <b>{title}</b>
-          <span>{build ? selection.join(' · ') : query ? visible.length + '개 결과' : visible.length + '개'}</span>
+          <span>{build ? selection.join(' · ') : query ? t('{0}개 결과', visible.length) : t('{0}개', visible.length)}</span>
         </div>
         <div id={list} ref={results} role="menu" aria-label={title}>
           {visible.map((entry, i) => (
@@ -197,9 +198,9 @@ export function ToolMenu({ entries, mode, group, selection, close }: Props) {
                   type="button"
                   role="menuitem"
                   className="ms-create-from"
-                  aria-label={'선택으로 ' + entry.name + ' 만들기'}
+                  aria-label={t('선택으로 {0} 만들기', entry.name)}
                   aria-description={entry.roles}
-                  data-ui-hint={(entry.roles ? entry.roles + ' · ' : '') + '선택으로 ' + entry.name + ' 만들기'}
+                  data-ui-hint={t('{0}선택으로 {1} 만들기', (entry.roles ? entry.roles + ' · ' : ''), entry.name)}
                   tabIndex={-1}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => select(entry, true)}
@@ -209,20 +210,20 @@ export function ToolMenu({ entries, mode, group, selection, close }: Props) {
               )}
             </div>
           ))}
-          {!visible.length && <p>일치하는 도구가 없습니다.</p>}
+          {!visible.length && <p>{t('일치하는 도구가 없습니다.')}</p>}
         </div>
         {active && (
           <div className="ms-tool-help">
             {build ? (
               <small>
-                <kbd>Enter</kbd> 작도 <kbd>Esc</kbd> 닫기
+                <kbd>Enter</kbd>{t(' 작도 ')}<kbd>Esc</kbd>{t(' 닫기')}
               </small>
             ) : (
               <>
                 <span>{active.hint}</span>
                 {visible.some((entry) => entry.build) && (
                   <small>
-                    <Plus /> 선택한 요소로 작도 <kbd>Shift</kbd>
+                    <Plus />{t(' 선택한 요소로 작도 ')}<kbd>Shift</kbd>
                     <CornerDownLeft />
                   </small>
                 )}

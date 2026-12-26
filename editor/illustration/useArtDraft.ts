@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Size } from '../../src/illustration/bitmap-edit'
 import {
@@ -80,13 +81,13 @@ export function useArtDraft(s: Ink, a: Art, page: Size) {
     await st.pending
     if (keep) {
       if (st.failed || !st.saved)
-        throw Error('초안을 저장하지 못했습니다. 삽화를 도판에 넣거나 저장 공간을 확인하세요.')
+        throw Error(t('초안을 저장하지 못했습니다. 삽화를 도판에 넣거나 저장 공간을 확인하세요.'))
       return
     }
     if (st.saved) await forgetIllustration(st.saved.meta)
   }
   function resume(meta: Entry) {
-    return a.run('삽화 초안을 여는 중', async (signal) => {
+    return a.run(t('삽화 초안을 여는 중'), async (signal) => {
       const st = store.current
       await st.pending
       try {
@@ -96,7 +97,7 @@ export function useArtDraft(s: Ink, a: Art, page: Size) {
         st.saved = saved
         s.load(m, true)
         a.show(saved.snapshot.candidate)
-        a.notify('주석과 그림을 불러왔습니다. 적용하면 새 레이어로 들어갑니다.')
+        a.notify(t('주석과 그림을 불러왔습니다. 적용하면 새 레이어로 들어갑니다.'))
       } finally {
         refresh()
       }
@@ -105,9 +106,9 @@ export function useArtDraft(s: Ink, a: Art, page: Size) {
   async function remove(meta: Entry) {
     try {
       const removed = await forgetIllustration(meta)
-      if (!removed) a.warn('다른 창에서 바뀐 초안입니다. 다시 확인하세요.')
+      if (!removed) a.warn(t('다른 창에서 바뀐 초안입니다. 다시 확인하세요.'))
     } catch {
-      a.warn('초안을 삭제하지 못했습니다. 저장 공간을 확인하세요.')
+      a.warn(t('초안을 삭제하지 못했습니다. 저장 공간을 확인하세요.'))
     }
     refresh()
   }

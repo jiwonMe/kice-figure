@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { createContext, lazy, Suspense, useContext, useState, type ReactNode } from 'react'
 import type { BitmapPlateMark as Plate, DiagramPoint } from '../../src/types'
 import type { Size } from '../../src/illustration/bitmap-edit'
@@ -21,7 +22,7 @@ type Actions = {
 const Context = createContext<Actions | null>(null)
 export function useIllustrations() {
   const value = useContext(Context)
-  if (!value) throw Error('삽화 편집기를 열 수 없습니다.')
+  if (!value) throw Error(t('삽화 편집기를 열 수 없습니다.'))
   return value
 }
 // Only literal, embedded images from the image importer are eligible. Don't
@@ -95,7 +96,7 @@ export function IllustrationProvider({
         <Suspense
           fallback={
             <div role="status" className="fixed inset-0 z-50 grid place-items-center bg-black/40 text-white">
-              삽화 편집기 준비 중…
+              {t('삽화 편집기 준비 중…')}
             </div>
           }
         >

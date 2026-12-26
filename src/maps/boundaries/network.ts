@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {mesh} from "topojson-client";
 import type {GeometryCollection, GeometryObject, Topology} from "topojson-specification";
 import {subdivisionCode} from "../division-index.js";
@@ -15,7 +16,7 @@ export const pairId = (a: string, b: string) => (a < b ? a + "/" + b : b + "/" +
 export function edgeIds(id: string): CountryPair {
   const pair = id.split("/");
   if (pair.length !== 2 || pair[0] === pair[1] || !(pair.every(countryCode) || pair.every(subdivisionCode)))
-    throw new TypeError("올바른 경계선 ID가 아닙니다. " + id);
+    throw new TypeError(t('올바른 경계선 ID가 아닙니다. {0}', id));
   return [pair[0], pair[1]];
 }
 type Link = SharedEdge & {arcs: number[]; line?: ReturnType<typeof mesh>};
@@ -83,9 +84,9 @@ export function overrideIndex(m: WorldMapMark, codes: readonly string[]) {
   for (const q of m.borderOverrides ?? []) {
     const [a, b] = q.ids;
     if (q.ids.length !== 2 || a === b || !codes.includes(a) || !codes.includes(b))
-      throw new TypeError("국경선은 서로 다른 두 국가의 코드로 지정하세요. " + q.ids.join(", "));
+      throw new TypeError(t('국경선은 서로 다른 두 국가의 코드로 지정하세요. {0}', q.ids.join(", ")));
     const id = pairId(a, b);
-    if (overrides.has(id)) throw new TypeError("같은 국경선이 두 번 지정되었습니다. " + id);
+    if (overrides.has(id)) throw new TypeError(t('같은 국경선이 두 번 지정되었습니다. {0}', id));
     overrides.set(id, q);
   }
   return overrides;

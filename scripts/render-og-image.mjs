@@ -12,6 +12,7 @@ const built = resolve(root, process.env.EDITOR_BUILD || "dist/editor");
 const browser = await chromium.launch({args: ["--disable-partial-raster"]});
 try {
   const context = await browser.newContext({
+    locale: 'ko-KR',
     viewport: {width: 1200, height: 630},
     deviceScaleFactor: 1,
     reducedMotion: "no-preference",

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useRef, useState } from 'react'
 import { Slider } from '@/components/ui/slider'
 import { Pick, Toggle } from '../DialFields'
@@ -17,7 +18,7 @@ function ListInput({ f, value, set }: FieldProps) {
     <label className="linked-list">
       <span>
         {f.label}
-        <small>쉼표로 구분</small>
+        <small>{t('쉼표로 구분')}</small>
       </span>
       <textarea
         rows={2}
@@ -83,7 +84,7 @@ function FieldEditor({ f, value, set }: FieldProps) {
       />
       {f.slider !== undefined && (
         <Slider
-          aria-label={name + ' 슬라이더'}
+          aria-label={t('{0} 슬라이더', name)}
           min={f.min!}
           max={f.max!}
           step={f.slider}

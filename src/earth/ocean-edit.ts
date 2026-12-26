@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {changeTangent, splitSegment, type CurveKnot} from "../graphics/cubic.js";
 import {oceanLayout, oceanSurface} from "./ocean-geometry.js";
 import type {OceanAnchor, OceanWaveMark} from "./ocean-types.js";
@@ -118,14 +119,14 @@ export function particleSheet(m: OceanWaveMark, base: Path): Sheet {
     m.particles ?? [],
     [...base, "particles"],
     [
-      {key: "id", name: "물 입자", locked: true},
-      {key: "phase", name: "위상", numeric: true},
-      {key: "rx", name: "가로 반지름", numeric: true},
-      {key: "ry", name: "세로 반지름", numeric: true, optional: true},
-      {key: "depth", name: "아래로", numeric: true, optional: true},
+      {key: "id", name: t("물 입자"), locked: true},
+      {key: "phase", name: t("위상"), numeric: true},
+      {key: "rx", name: t("가로 반지름"), numeric: true},
+      {key: "ry", name: t("세로 반지름"), numeric: true, optional: true},
+      {key: "depth", name: t("아래로"), numeric: true, optional: true},
     ],
     (particles) => {
-      if (particles.some((p) => p.rx <= 0 || (p.ry ?? 1) <= 0)) throw Error("궤도 반지름은 양수로 입력하세요.");
+      if (particles.some((p) => p.rx <= 0 || (p.ry ?? 1) <= 0)) throw Error(t('궤도 반지름은 양수로 입력하세요.'));
       oceanLayout({...m, particles});
     },
   );
@@ -135,12 +136,12 @@ export function oceanCurveSheet(knots: CurveKnot[], path: Path) {
     knots,
     path,
     [
-      {key: "x", name: "가로", numeric: true},
-      {key: "y", name: "깊이", numeric: true},
+      {key: "x", name: t("가로"), numeric: true},
+      {key: "y", name: t("깊이"), numeric: true},
     ],
     (rows) => {
       if (rows.some((k, i) => i > 0 && k.x <= rows[i - 1].x))
-        throw new RangeError("단면의 가로 위치를 왼쪽부터 순서대로 입력하세요.");
+        throw new RangeError(t('단면의 가로 위치를 왼쪽부터 순서대로 입력하세요.'));
     },
   );
 }

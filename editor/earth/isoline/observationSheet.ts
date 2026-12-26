@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { address, columnName, type Sheet } from '../../../src/workspace/sheet'
 import type { ObservationGrid } from '../../../src/earth/isoline/types'
 import { observationNumber, readGrid } from '../../../src/earth/isoline/grid'
@@ -87,7 +88,7 @@ export function parseSheet(draft: Draft): ObservationGrid {
       : rows.map((r, i) =>
           r.map((v, j) => {
             const n = observationNumber(v)
-            if (!Number.isFinite(n)) throw Error(address(i, j) + '에 단위 없이 숫자만 입력하세요.')
+            if (!Number.isFinite(n)) throw Error(t('{0}에 단위 없이 숫자만 입력하세요.', address(i, j)))
             return n
           }),
         )
@@ -111,7 +112,7 @@ export function observationSheet(matrix: string[][]): Sheet {
     w = matrix[0].length
   const change = (rows: string[][]): ReturnType<Sheet['write']> => [[['rows'], rows]]
   const resize = (rows: number, cols: number) => {
-    if (rows * cols > maxCells) throw Error('관측표는 65,536칸까지 사용할 수 있습니다.')
+    if (rows * cols > maxCells) throw Error(t('관측표는 65,536칸까지 사용할 수 있습니다.'))
     return Array.from({ length: rows }, (_, i) => Array.from({ length: cols }, (_, j) => matrix[i]?.[j] ?? ''))
   }
   return {

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { CheckBox } from '@/components/ui/check'
 import { useState } from 'react'
 import { ArrowLeft, Check, ChevronRight, Settings2, Sparkles } from 'lucide-react'
@@ -46,16 +47,16 @@ export function useNotePlanner(s: Ink, a: Art, page: Size) {
     )
     back()
     s.activate('select')
-    a.notify('주석 ' + selected.length + '개를 추가했습니다. 손잡이를 끌거나 글자를 더블클릭해 다듬으세요.')
+    a.notify(t('주석 {0}개를 추가했습니다. 손잡이를 끌거나 글자를 더블클릭해 다듬으세요.', selected.length))
   }
   function generate() {
     const ai = a.connection.ai
     if (!m || !ai.configured || !request.trim() || proposal) return
-    return a.run('그림에서 주석을 붙일 곳을 찾는 중', async (signal) => {
+    return a.run(t('그림에서 주석을 붙일 곳을 찾는 중'), async (signal) => {
       if (ai.channel === 'chatgpt') {
         const status = await accountStatus(undefined, signal)
         if (!status.imageNotes)
-          throw Error('AI 주석을 지원하는 새 연결 프로그램이 필요합니다. 도판 AI 연결 설정에서 업데이트하세요.')
+          throw Error(t('AI 주석을 지원하는 새 연결 프로그램이 필요합니다. 도판 AI 연결 설정에서 업데이트하세요.'))
       }
       const { canvas, ctx } = await imageCanvas(m.url, 1152)
       ctx.globalCompositeOperation = 'destination-over'
@@ -71,8 +72,8 @@ export function useNotePlanner(s: Ink, a: Art, page: Size) {
       if (!notes.length) {
         a.notify(
           skipped
-            ? '도판에 맞는 주석을 찾지 못했습니다. 기존 그림을 유지했습니다.'
-            : '추가로 표시할 지점이 없습니다. 대상을 더 구체적으로 적어 보세요.',
+            ? t('도판에 맞는 주석을 찾지 못했습니다. 기존 그림을 유지했습니다.')
+            : t('추가로 표시할 지점이 없습니다. 대상을 더 구체적으로 적어 보세요.'),
         )
         return
       }
@@ -84,38 +85,38 @@ export function useNotePlanner(s: Ink, a: Art, page: Size) {
 }
 type Planner = ReturnType<typeof useNotePlanner>
 const presets = [
-  ['기호 A·B·C', '주요 부분 세 곳을 왼쪽부터 A, B, C로 표시하고 지시선을 연결해 줘.'],
-  ['명칭 표시', '그림에서 명확히 식별되는 주요 부분 세 곳에 짧은 한글 명칭과 지시선을 달아 줘.'],
-  ['보조선', '그림에서 주요 대상의 위치와 높이를 비교할 수 있도록 기준이 되는 수평·수직 점선을 넣어 줘.'],
+  [t('기호 A·B·C'), t('주요 부분 세 곳을 왼쪽부터 A, B, C로 표시하고 지시선을 연결해 줘.')],
+  [t('명칭 표시'), t('그림에서 명확히 식별되는 주요 부분 세 곳에 짧은 한글 명칭과 지시선을 달아 줘.')],
+  [t('보조선'), t('그림에서 주요 대상의 위치와 높이를 비교할 수 있도록 기준이 되는 수평·수직 점선을 넣어 줘.')],
 ] as const
 export function NotePlanner({ a, p }: { a: Art; p: Planner }) {
   const [settings, show] = useState(false)
   const ai = a.connection.ai
   const draft = p.proposal
-  const model = ai.configured ? modelName(ai) : '도판 AI 연결'
+  const model = ai.configured ? modelName(ai) : t('도판 AI 연결')
   const host = ai.channel === 'chatgpt' ? 'ChatGPT' : new URL(ai.base).hostname
   return (
     <div className="art-stack note-planner">
       <header className="art-heading">
-        <button onClick={p.back} aria-label="주석 초안 닫기" data-ui-hint="" aria-description="레이어로 돌아가기">
+        <button onClick={p.back} aria-label={t('주석 초안 닫기')} data-ui-hint="" aria-description={t('레이어로 돌아가기')}>
           <ArrowLeft />
         </button>
         <h3>
           <Sparkles />
-          AI 주석 초안
+          {t('AI 주석 초안')}
         </h3>
       </header>
       {draft ? (
         <>
-          <b role="status">주석 {draft.items.length}개 제안</b>
-          <p>넣을 항목을 선택하세요. 지시선이 정확한 지점을 향하는지 확인하세요.</p>
+          <b role="status">{t('주석 {0}개 제안', draft.items.length)}</b>
+          <p>{t('넣을 항목을 선택하세요. 지시선이 정확한 지점을 향하는지 확인하세요.')}</p>
           <div className="note-suggestions">
             {draft.items.map((n, i) => {
               const Icon = toolGlyph(n.kind)
               return (
                 <label key={i} data-keep={draft.included[i]}>
                   <CheckBox
-                    aria-label={plateLabel(n) + ' 제안 ' + (i + 1)}
+                    aria-label={t('{0} 제안 {1}', plateLabel(n), (i + 1))}
                     checked={draft.included[i]}
                     onCheckedChange={() => p.toggle(i)}
                   />
@@ -128,33 +129,33 @@ export function NotePlanner({ a, p }: { a: Art; p: Planner }) {
               )
             })}
           </div>
-          {!!draft.skipped && <small>중복되거나 사용할 수 없는 주석 {draft.skipped}개는 제외했습니다.</small>}
+          {!!draft.skipped && <small>{t('중복되거나 사용할 수 없는 주석 {0}개는 제외했습니다.', draft.skipped)}</small>}
           <button className="art-primary" disabled={!p.selected.length} onClick={p.accept}>
             <Check />
-            선택한 주석 {p.selected.length}개 넣기
+            {t('선택한 주석 {0}개 넣기', p.selected.length)}
           </button>
           <button className="art-subtle" onClick={p.back}>
-            초안 버리기
+            {t('초안 버리기')}
           </button>
-          <small>삽화에 넣은 뒤에도 위치와 문구를 바꿀 수 있습니다. 한 번에 실행 취소할 수 있습니다.</small>
+          <small>{t('삽화에 넣은 뒤에도 위치와 문구를 바꿀 수 있습니다. 한 번에 실행 취소할 수 있습니다.')}</small>
         </>
       ) : (
         <>
-          <button className="art-server" aria-label="주석용 도판 AI 연결 설정" onClick={() => show(true)}>
+          <button className="art-server" aria-label={t('주석용 도판 AI 연결 설정')} onClick={() => show(true)}>
             <Settings2 />
             <span>
               <b>{model}</b>
-              <small>{ai.configured ? host : '이미지를 읽을 수 있는 모델을 연결하세요'}</small>
+              <small>{ai.configured ? host : t('이미지를 읽을 수 있는 모델을 연결하세요')}</small>
             </span>
             <ChevronRight />
           </button>
           <label className="art-prompt">
-            표시할 내용
+            {t('표시할 내용')}
             <textarea
-              aria-label="AI 주석 요청"
+              aria-label={t('AI 주석 요청')}
               rows={5}
               maxLength={1500}
-              placeholder="예) 수레의 왼쪽 바퀴와 오른쪽 바퀴에 A, B를 표시해 줘."
+              placeholder={t('예) 수레의 왼쪽 바퀴와 오른쪽 바퀴에 A, B를 표시해 줘.')}
               value={p.request}
               onChange={(e) => p.type(e.target.value)}
               onKeyDown={(e) => {
@@ -171,21 +172,21 @@ export function NotePlanner({ a, p }: { a: Art; p: Planner }) {
                 <button
                   onClick={() =>
                     p.type(
-                      '가장 넓은 두 육지 영역의 안쪽에 옅은 쪽은 (가), 진한 쪽은 (나)로 표시해 줘. 지시선을 쓰지 말고 해안과 경계선을 피해서 배치해 줘.',
+                      t('가장 넓은 두 육지 영역의 안쪽에 옅은 쪽은 (가), 진한 쪽은 (나)로 표시해 줘. 지시선을 쓰지 말고 해안과 경계선을 피해서 배치해 줘.'),
                     )
                   }
                 >
-                  영역 (가)·(나)
+                  {t('영역 (가)·(나)')}
                 </button>
                 {isHyperwar(a.prompt) && (
                   <button
                     onClick={() =>
                       p.type(
-                        '가상 지도야. 북서쪽 옅은 영역에는 핀란드 제국, 중앙의 진한 영역에는 한국 제국을 지시선 없이 표시해 줘.',
+                        t('가상 지도야. 북서쪽 옅은 영역에는 핀란드 제국, 중앙의 진한 영역에는 한국 제국을 지시선 없이 표시해 줘.'),
                       )
                     }
                   >
-                    두 제국 이름
+                    {t('두 제국 이름')}
                   </button>
                 )}
               </>
@@ -202,11 +203,11 @@ export function NotePlanner({ a, p }: { a: Art; p: Planner }) {
             onClick={() => (ai.configured ? void p.generate() : show(true))}
           >
             <Sparkles />
-            {ai.configured ? '주석 제안받기' : '도판 AI 연결하기'}
+            {ai.configured ? t('주석 제안받기') : t('도판 AI 연결하기')}
           </button>
-          <p>그림은 그대로 두고 편집 가능한 지시선과 글자, 보조선을 제안합니다.</p>
+          <p>{t('그림은 그대로 두고 편집 가능한 지시선과 글자, 보조선을 제안합니다.')}</p>
           <small>
-            {ai.configured ? host : '도판 AI'}에 축소한 그림과 요청, 표시 중인 주석 문구 전송 · 이미지 판독 1회
+            {t('{0}에 축소한 그림과 요청, 표시 중인 주석 문구 전송 · 이미지 판독 1회', ai.configured ? host : t('도판 AI'))}
           </small>
         </>
       )}

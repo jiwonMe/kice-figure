@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { memo } from 'react'
 import { plateGeometry } from '../../src/illustration/bitmap-geometry'
 import type { PlateNote } from '../../src/illustration/bitmap-types'
@@ -115,14 +116,14 @@ export const InkNote = memo(function InkNote(p: Props) {
               if (!p || (!b && key === 'a' && n.kind === 'label') || (secondText && key === 'b')) return null
               const target = (key === 'a' && n.kind === 'leader') || n.kind === 'point'
               const name = target
-                ? '가리키는 곳'
+                ? t('가리키는 곳')
                 : key === 'via'
-                  ? '지시선 꺾임'
+                  ? t('지시선 꺾임')
                   : key === 'offset'
-                    ? '치수선 간격'
+                    ? t('치수선 간격')
                     : key === 'a'
-                      ? '시작점'
-                      : '끝점'
+                      ? t('시작점')
+                      : t('끝점')
               return (
                 <g
                   key={key}

@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {child, markPath, node, parent, type Change, type RecordNode} from "./figure-path.js";
 import {markTranslation} from "./layer-geometry.js";
 import type {FigureMark, FigureSpec} from "../types.js";
@@ -158,7 +159,7 @@ export function layerClipboard(doc: FigureSpec, ids: string[], hidden: Set<strin
 export function pasteLayers(doc: FigureSpec, clip: ReturnType<typeof layerClipboard>, scope: string, offset: Offset = 12) {
   const next = structuredClone(doc);
   const root = node(next, scope);
-  if (!root || (scope && root.type !== "group")) throw Error("붙여넣을 그룹을 선택하세요.");
+  if (!root || (scope && root.type !== "group")) throw Error(t('붙여넣을 그룹을 선택하세요.'));
   const list: Item[] = (root.marks ??= []);
   const ids = clip.marks.map((_, i) => child(scope, list.length + i));
   list.push(...copySiblings(clip.marks, list, offset));

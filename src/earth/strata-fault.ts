@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {HorizonLayout} from "./strata-geometry.js";
 import type {StrataMark} from "./strata-types.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
@@ -24,12 +25,12 @@ export function faultGeometry(m: StrataMark, contacts: HorizonLayout[]) {
   if (!f) return;
   const first = m.beds.findIndex((v) => v.id === f.first),
     last = m.beds.findIndex((v) => v.id === f.last);
-  if (first < 0 || last < first) throw Error("단층이 가로지르는 지층의 순서를 확인해 주세요.");
+  if (first < 0 || last < first) throw Error(tr('단층이 가로지르는 지층의 순서를 확인해 주세요.'));
   const width = m.width,
     top = contacts[first],
     bottom = contacts[last + 1],
     dy = f.throw ?? 0;
-  if ([f.startX, f.endX].some((v) => v < 0 || v > width)) throw Error("단층의 양끝은 단면의 너비 안에 있어야 합니다.");
+  if ([f.startX, f.endX].some((v) => v < 0 || v > width)) throw Error(tr('단층의 양끝은 단면의 너비 안에 있어야 합니다.'));
   function exit(x: number, i: number, t: number | undefined, normal: number) {
     const u = x === 0 || x === width ? (t ?? normal) : normal;
     return {x, y: contacts[i].at(x) * (1 - u) + contacts[i + 1].at(x) * u};
@@ -39,9 +40,9 @@ export function faultGeometry(m: StrataMark, contacts: HorizonLayout[]) {
   const w = end.x - start.x,
     h = end.y - start.y,
     len = Math.hypot(w, h);
-  if (h < 0.001) throw Error("단층의 아래쪽 끝을 위쪽 끝보다 낮게 놓아 주세요.");
+  if (h < 0.001) throw Error(tr('단층의 아래쪽 끝을 위쪽 끝보다 낮게 놓아 주세요.'));
   const dx = f.along ? (dy * w) / h : 0;
-  if (Math.abs(dx) > width * 4) throw Error("단층 기울기에 비해 낙차가 큽니다.");
+  if (Math.abs(dx) > width * 4) throw Error(tr('단층 기울기에 비해 낙차가 큽니다.'));
   const localX = (x: number) => Math.max(0, Math.min(width, x - dx));
   function shifted(line: HorizonLayout, dy: number) {
     const knots = line.knots.map((p) => ({...p, x: p.x + dx, y: p.y + dy}));

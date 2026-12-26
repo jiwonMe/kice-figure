@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {DiagramPoint as Point} from "./diagram-types.js";
 import {cubicSegment, curvePath, type CurveKnot} from "./cubic.js";
 
@@ -36,7 +37,7 @@ function part(s: Span, a: number, b: number) {
 /** Normalized arc-length lookup shared by print, label placement, attached
  * points and pointer projection. Keep the real cubics for the drawn paths. */
 export function curveRuler(knots: CurveKnot[], closed = false) {
-  if (knots.length < 2) throw Error("선을 그리려면 두 점 이상이 필요합니다.");
+  if (knots.length < 2) throw Error(tr('선을 그리려면 두 점 이상이 필요합니다.'));
   const loop = closed ? [...knots, knots[0]] : knots;
   const spans = loop.slice(1).map((k, i) => cubicSegment(loop[i], k));
   const d = curvePath(loop) + (closed ? "Z" : "");

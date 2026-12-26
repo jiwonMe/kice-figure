@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {MotionBody, MotionTrackMark} from "../../physics/mechanics/motion-types.js";
 import {choice, ensure, flag, names, numberField, numbers, optional} from "../fields.js";
 import {defineTool} from "../model.js";
@@ -41,15 +42,15 @@ export const collision = defineTool({
   draw({masses, velocities, restitution, names, display, hide, object, titles, showMass}) {
     ensure(
       masses.every((m) => m >= 0.01 && m <= 999 && Math.abs(m * 100 - Math.round(m * 100)) < 1e-8),
-      "질량은 0.01~999 kg 범위에서 소수 둘째 자리까지 입력하세요.",
+      t('질량은 0.01~999 kg 범위에서 소수 둘째 자리까지 입력하세요.'),
     );
     ensure(
       velocities.every((v) => Math.abs(v) <= 999 && Math.abs(v * 100 - Math.round(v * 100)) < 1e-8),
-      "속도는 −999~999 m/s 범위에서 소수 둘째 자리까지 입력하세요.",
+      t('속도는 −999~999 m/s 범위에서 소수 둘째 자리까지 입력하세요.'),
     );
     ensure(
       velocities[0] > velocities[1],
-      "두 물체가 가까워져야 합니다. 왼쪽 속도가 오른쪽 속도보다 커야 하며, 왼쪽으로 갈 때는 음수로 적으세요.",
+      t('두 물체가 가까워져야 합니다. 왼쪽 속도가 오른쪽 속도보다 커야 하며, 왼쪽으로 갈 때는 음수로 적으세요.'),
     );
     const post = collisionResult(masses, velocities, restitution);
     const states = display === "both" ? [false, true] : [display === "after"];

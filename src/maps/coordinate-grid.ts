@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {CoordinateGrid, Graticule, WorldMapMark} from "./world-types.js";
 const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, v));
 const rounded = (n: number) => +n.toFixed(7);
@@ -46,7 +47,7 @@ export function gridRows(g: CoordinateGrid): Graticule[] {
   for (const axis of ["lat", "lon"] as const) {
     const lat = axis === "lat";
     const interval = lat ? (g.latitude ?? 30) : (g.longitude ?? 60);
-    if (interval < 5 || !isFinite(interval)) throw RangeError("좌표망 간격은 5° 이상으로 설정하세요.");
+    if (interval < 5 || !isFinite(interval)) throw RangeError(tr('좌표망 간격은 5° 이상으로 설정하세요.'));
     const limit = lat ? 90 : 180;
     const degrees = new Set([-limit, limit, 0]);
     for (let n = interval; n < limit - 1e-5; n += interval) {

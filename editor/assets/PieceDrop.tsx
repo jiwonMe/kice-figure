@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { isPiece, makePiece, placePiece, type Assembly } from '../../src/apparatus/piece-compose'
 import { apparatusLayout } from '../../src/apparatus/apparatus-geometry'
 import { glassLayout } from '../../src/apparatus/glass-geometry'
@@ -41,7 +42,7 @@ export function planPiece(
   const piece = makePiece(key, 0, 0, unit)
   const outline =
     piece.type === 'glassware' ? glassLayout(piece).vessels[0].outline : apparatusLayout(piece).units[0].outline
-  return { hint: '새 레이어', origin: at, outline }
+  return { hint: tr('새 레이어'), origin: at, outline }
 }
 export function PieceDrop({ plan, at, z, width }: { plan: DropPlan; at: Point; z: number; width: number }) {
   const { origin, outline, base, target, hint, edit } = plan
@@ -69,7 +70,7 @@ export function PieceDrop({ plan, at, z, width }: { plan: DropPlan; at: Point; z
         y={Math.max(13, at.y - 39)}
         limit={width}
         kind="readout"
-        text={hint + (edit ? ' · Alt 새 레이어' : '')}
+        text={hint + (edit ? tr(' · Alt 새 레이어') : '')}
       />
     </g>
   )

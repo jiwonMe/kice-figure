@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {BobPosition, PendulumMark} from "./pendulum-types.js";
 import type {Path} from "../../workspace/figure-path.js";
 import {nextId, scienceSheet} from "../../science-edit.js";
@@ -129,8 +130,8 @@ export function pendulumSheet(m: PendulumMark, base: Path) {
       {key: "dot", name: "점 크기", numeric: true, optional: true},
     ],
     (rows) => {
-      if (rows.some((p) => Math.abs(p.angle) > 180)) throw Error("각도는 −180°와 180° 사이로 입력하세요.");
-      if (rows.some((p) => (p.radius ?? 1) <= 0 || (p.dot ?? 1) <= 0)) throw Error("반지름은 양수로 입력하세요.");
+      if (rows.some((p) => Math.abs(p.angle) > 180)) throw Error(t('각도는 −180°와 180° 사이로 입력하세요.'));
+      if (rows.some((p) => (p.radius ?? 1) <= 0 || (p.dot ?? 1) <= 0)) throw Error(t('반지름은 양수로 입력하세요.'));
       pendulumLayout({...m, positions: rows});
     },
   );

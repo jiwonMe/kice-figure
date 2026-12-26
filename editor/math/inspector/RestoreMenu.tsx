@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useMemo } from 'react'
 import { RotateCcw } from 'lucide-react'
 import {
@@ -31,7 +32,7 @@ export function RestoreMenu({ draft: d, disabled, open, show }: Props) {
   const item = ({ name, detail, apply }: RestoreOption) => (
     <DropdownMenuItem
       key={name}
-      aria-label={name + ' 복원'}
+      aria-label={t('{0} 복원', name)}
       aria-description={detail}
       onSelect={() => {
         show(false)
@@ -46,46 +47,46 @@ export function RestoreMenu({ draft: d, disabled, open, show }: Props) {
     <DropdownMenu open={open && !disabled} onOpenChange={show}>
       <DropdownMenuTrigger
         disabled={disabled}
-        aria-label="설정 복원"
+        aria-label={t('설정 복원')}
         data-changed={options.length > 0 || undefined}
-        data-ui-hint="처음 값으로 복원할 설정 선택 · 제목 우클릭"
+        data-ui-hint={t('처음 값으로 복원할 설정 선택 · 제목 우클릭')}
       >
         <RotateCcw />
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
         className="ms-restore-menu"
-        aria-label="설정 복원 범위"
+        aria-label={t('설정 복원 범위')}
         aria-labelledby={undefined}
         onKeyDown={(event) => event.stopPropagation()}
         collisionPadding={10}
       >
         {selection.length > 0 && (
           <>
-            <DropdownMenuLabel>선택한 요소</DropdownMenuLabel>
+            <DropdownMenuLabel>{t('선택한 요소')}</DropdownMenuLabel>
             {selection.map(item)}
           </>
         )}
         {selection.length > 0 && board.length > 0 && <DropdownMenuSeparator />}
         {board.length > 0 && (
           <>
-            <DropdownMenuLabel>작도판</DropdownMenuLabel>
+            <DropdownMenuLabel>{t('작도판')}</DropdownMenuLabel>
             {board.map(item)}
           </>
         )}
         {options.length ? (
           <p>
-            작도판이나 예제를 열었을 때의 값으로
+            {t('작도판이나 예제를 열었을 때의 값으로')}
             <br />
-            선택한 항목만 되돌립니다.
+            {t('선택한 항목만 되돌립니다.')}
           </p>
         ) : (
           <p>
-            복원할 설정이 없습니다.
+            {t('복원할 설정이 없습니다.')}
             <br />
             {d.selected.length
-              ? '처음부터 있던 요소의 위치와 서식을 바꿔 보세요.'
-              : '수정한 요소를 고르면 위치와 서식도 복원할 수 있습니다.'}
+              ? t('처음부터 있던 요소의 위치와 서식을 바꿔 보세요.')
+              : t('수정한 요소를 고르면 위치와 서식도 복원할 수 있습니다.')}
           </p>
         )}
       </DropdownMenuContent>

@@ -1,3 +1,4 @@
+import { locale, t } from '../../src/i18n/index'
 import { outputMode } from '../../src/assistant/output'
 import { apiKey, apiBase, type Configuration, type Connection } from './connection'
 import {
@@ -21,9 +22,9 @@ type AccountStatus = {
 type Progress = (characters: number) => void
 const offline = () =>
   new ProviderError('unavailable', window.figureStudio
-    ? '내장 ChatGPT 연결을 시작하지 못했습니다. 기기의 로그인 정보 저장소를 확인한 후 다시 시도하세요.'
-    : '이 기기의 ChatGPT 연결 프로그램을 실행하고 로컬 네트워크 접근을 허용하세요.')
-const timeout = () => new ProviderError('interrupted', '응답을 기다리다 시간이 초과됐습니다. 다시 시도하세요.')
+    ? t('내장 ChatGPT 연결을 시작하지 못했습니다. 기기의 로그인 정보 저장소를 확인한 후 다시 시도하세요.')
+    : t('이 기기의 ChatGPT 연결 프로그램을 실행하고 로컬 네트워크 접근을 허용하세요.'))
+const timeout = () => new ProviderError('interrupted', t('응답을 기다리다 시간이 초과됐습니다. 다시 시도하세요.'))
 function localError(data: { error?: { kind: ProviderError['kind']; message: string } }) {
   if (data.error) throw new ProviderError(data.error.kind, data.error.message)
 }
@@ -70,10 +71,10 @@ export const planModels = async (account: string, signal?: AbortSignal) =>
 export async function connectAccount(id: string | undefined, signal: AbortSignal) {
   const desktop = window.figureStudio
   const popup = desktop ? null : window.open('about:blank', '_blank', 'popup=yes,width=560,height=760')
-  if (!popup && !desktop) throw Error('로그인 팝업을 열 수 없습니다. 이 사이트에서 팝업을 허용해 주세요.')
+  if (!popup && !desktop) throw Error(t('로그인 팝업을 열 수 없습니다. 이 사이트에서 팝업을 허용해 주세요.'))
   if (popup) {
     popup.opener = null
-    popup.document.body.textContent = 'Figure Studio · ChatGPT 연결 준비 중…'
+    popup.document.body.textContent = t('Figure Studio · ChatGPT 연결 준비 중…')
   }
   let attempt: string | undefined
   try {
@@ -89,7 +90,7 @@ export async function connectAccount(id: string | undefined, signal: AbortSignal
       const next = await accountStatus(attempt, signal)
       if (next.login === 'complete' && next.active) return next
       if (next.login === 'failed')
-        throw Error('계정을 연결하지 못했습니다. 로그인과 ChatGPT 플랜 사용 권한을 확인해 주세요.')
+        throw Error(t('계정을 연결하지 못했습니다. 로그인과 ChatGPT 플랜 사용 권한을 확인해 주세요.'))
     }
     throw timeout()
   } catch (e) {
@@ -118,7 +119,7 @@ async function fromLocal(c: Configuration, request: ModelRequest, progress: Prog
         if (typeof msg.characters === 'number') progress(msg.characters)
         if (typeof msg.data?.text === 'string') return msg.data as Completion
       }
-      if (done) throw new ProviderError('interrupted', '연결 프로그램이 작업을 끝내기 전에 응답이 끊겼습니다.')
+      if (done) throw new ProviderError('interrupted', t('연결 프로그램이 작업을 끝내기 전에 응답이 끊겼습니다.'))
     }
   } finally {
     await reader.cancel().catch(() => {})
@@ -144,7 +145,7 @@ async function direct(address: string, key: string, signal: AbortSignal, body?: 
     if (signal.aborted) throw signal.reason
     throw new ProviderError(
       'unavailable',
-      '서버에 연결할 수 없습니다. Base URL과 브라우저 요청 허용(CORS) 여부를 확인하세요.',
+      t('서버에 연결할 수 없습니다. Base URL과 브라우저 요청 허용(CORS) 여부를 확인하세요.'),
     )
   }
 }
@@ -169,6 +170,10 @@ export async function complete(
   const signal = AbortSignal.any([cancel, limit])
   try {
     signal.throwIfAborted()
+    // The connector runs outside this page, so the request carries the language.
+    if (locale() === 'en' && (request.stage === 'compose' || request.stage === 'review' ||
+      request.stage === 'repair' || request.stage === 'object-design'))
+      request = { ...request, language: 'en' }
     if (c.channel === 'chatgpt') return await fromLocal(c, request, progress, signal)
     const base = apiBase(c.base)
     const credential = await apiKey(c.access, base)
@@ -182,14 +187,14 @@ export async function complete(
     )
     const completion = await readCompletion(result, c.wire, progress)
     if (credential.length >= 8 && completion.text.includes(credential))
-      throw new ProviderError('response', '민감한 정보가 포함된 응답을 차단했습니다. 연결 설정을 확인하세요.')
+      throw new ProviderError('response', t('민감한 정보가 포함된 응답을 차단했습니다. 연결 설정을 확인하세요.'))
     return completion
   } catch (e) {
     if (limit.aborted) throw timeout()
     if (cancel.aborted) throw cancel.reason
     if (e instanceof ProviderError) throw e
     if (e instanceof TypeError)
-      throw new ProviderError('interrupted', '모델과의 연결이 끊겼습니다. 서버와 네트워크 상태를 확인해 주세요.')
+      throw new ProviderError('interrupted', t('모델과의 연결이 끊겼습니다. 서버와 네트워크 상태를 확인해 주세요.'))
     throw e
   }
 }

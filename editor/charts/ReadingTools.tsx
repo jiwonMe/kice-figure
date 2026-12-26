@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { ScanLine, Minus, MoveVertical } from 'lucide-react'
 import { plotLabels, pointNames, pointName, type PointNames } from '../../src/charts/plot-points'
 import { signalLayout } from '../../src/charts/signal-geometry'
@@ -25,9 +26,9 @@ export function ReadingMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button data-ui-hint="" aria-description="눈금을 끌어 그래프와 만나는 지점 찾기" aria-label="교점 읽기">
+        <button data-ui-hint="" aria-description={t('눈금을 끌어 그래프와 만나는 지점 찾기')} aria-label={t('교점 읽기')}>
           <ScanLine />
-          <span>교점 읽기</span>
+          <span>{t('교점 읽기')}</span>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="selection-menu">
@@ -44,12 +45,12 @@ export function ReadingMenu({
                 {axis === 'xAxis' ? (
                   <>
                     <MoveVertical />
-                    X값 고정 · 세로 점선
+                    {t('X값 고정 · 세로 점선')}
                   </>
                 ) : (
                   <>
                     <Minus />
-                    Y값 고정 · 가로 점선
+                    {t('Y값 고정 · 가로 점선')}
                   </>
                 )}
               </DropdownMenuItem>
@@ -87,7 +88,7 @@ export function ReadingFields({
   return (
     <>
       <Toggle
-        label="교점 읽기"
+        label={t('교점 읽기')}
         checked={!!r}
         onChange={(v) =>
           v ? set(p, { dot: fs * 0.145, dash: [fs * 0.18, fs * 0.115], strokeWidth: fs * 0.04 }) : clear(p)
@@ -105,23 +106,23 @@ export function ReadingFields({
                 </div>
               ))
             ) : (
-              <p>선과 만나는 곳이 없습니다. 축 위의 손잡이를 끌어 보세요.</p>
+              <p>{t('선과 만나는 곳이 없습니다. 축 위의 손잡이를 끌어 보세요.')}</p>
             )}
-            {hits && hits.length > 12 && <p>외 {hits.length - 12}개</p>}
+            {hits && hits.length > 12 && <p>{t('외 {0}개', hits.length - 12)}</p>}
           </div>
           <Pick
-            label="읽을 계열"
+            label={t('읽을 계열')}
             value={r.series ?? ''}
-            options={[['', '모든 계열'], ...list.map((s) => [s.id, s.id] as [string, string])]}
+            options={[['', t('모든 계열')], ...list.map((s) => [s.id, s.id] as [string, string])]}
             change={(v) => (v ? set([...p, 'series'], v) : clear([...p, 'series']))}
           />
           {(!!marks.length || !!r.markers) && (
             <Pick
-              label="교점 이름"
+              label={t('교점 이름')}
               value={selected}
               options={[...(selected === 'manual' ? ['manual'] : []), ...names]
                 .filter((v) => marks.length || v === 'none' || v === selected)
-                .map((k) => [k, k === 'manual' ? '직접 편집' : pointNames[k as PointNames]])}
+                .map((k) => [k, k === 'manual' ? t('직접 편집') : t(pointNames[k as PointNames])])}
               change={(key) => {
                 if (key === 'manual') return
                 if (key === 'none') return clear([...p, 'markers'])
@@ -135,11 +136,11 @@ export function ReadingFields({
               }}
             />
           )}
-          {toggle([...p, 'nearest'], '가장 가까운 교점만')}
-          {toggle([...p, 'project'], '반대쪽 축까지 투영')}
+          {toggle([...p, 'nearest'], t('가장 가까운 교점만'))}
+          {toggle([...p, 'project'], t('반대쪽 축까지 투영'))}
           {r.project && (!!r.labels || !!hits?.length) && (
             <Toggle
-              label="교점 값 표시"
+              label={t('교점 값 표시')}
               checked={!!r.labels}
               onChange={(v) =>
                 v
@@ -151,12 +152,12 @@ export function ReadingFields({
               }
             />
           )}
-          {num([...p, 'dot'], '교점 반지름', 0, 0, 30)}
-          {num([...p, 'strokeWidth'], '점선 굵기', 0.91, 0.05, 20)}
+          {num([...p, 'dot'], t('교점 반지름'), 0, 0, 30)}
+          {num([...p, 'strokeWidth'], t('점선 굵기'), 0.91, 0.05, 20)}
           {tick.label?.text !== '{value}' && (
             <div className="science-row">
               <button onClick={() => set([...path, 'label'], { ...tick.label, text: '{value}' })}>
-                눈금 값 자동 표시
+                {t('눈금 값 자동 표시')}
               </button>
             </div>
           )}

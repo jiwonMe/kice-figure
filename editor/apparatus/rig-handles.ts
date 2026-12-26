@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { offsetPoint, directionOf } from '../../src/graphics/diagram-vector'
 import { degrees, rad } from '../../src/earth/orbit-geometry'
 import { dragAngle } from '../canvas/gizmo-alignment'
@@ -31,7 +32,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
     if (s.length > 0 || u.hang.at !== 'hook') {
       const grip: Handle = {
         ...b,
-        label: name + ' 매단 길이',
+        label: t('{0} 매단 길이', name),
         focus,
         cursor: 'ns-resize',
         visual: {
@@ -49,7 +50,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
           ...mid,
           focus,
           showFor,
-          label: name + ' 용수철 폭',
+          label: t('{0} 용수철 폭', name),
           cursor: 'ew-resize',
           visual: { kind: 'spring', radius, coils, length, angle: -angle, d, ...mid },
           drag: (dx, dy) => [
@@ -67,7 +68,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
           fs,
           [...p, 'hang', 'label'],
           focus,
-          name + ' 연결 표기',
+          t('{0} 연결 표기', name),
           (u.hang.kind === 'spring' ? s.radius : 0) + fs * 0.72,
           0,
         ),
@@ -85,7 +86,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
           items.push({
             ...pos,
             focus,
-            label: name + ' 전하 부호',
+            label: t('{0} 전하 부호', name),
             cursor: 'grab',
             visual: { kind: 'surfaceCharge', positive: r.positive, spacing: r.spacing, normal, sites },
             click: () => [[[...c, 'sign'], r.positive ? 'negative' : 'positive']],
@@ -112,7 +113,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
               ...tip,
               focus,
               showFor,
-              label: name + ' 막대 회전',
+              label: t('{0} 막대 회전', name),
               cursor: 'grab',
               visual: { kind: 'rotate', angle: -a, value: a },
               drag: turn(0, 0),
@@ -122,7 +123,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
               ...tip,
               focus,
               showFor,
-              label: name + ' 막대 길이',
+              label: t('{0} 막대 길이', name),
               cursor: 'grab',
               visual: { kind: 'deviceEdge', angle: -a, value: w },
               drag: (dx, dy) => [[[...p, 'width'], positive(w + dx * Math.cos(a * rad) - dy * Math.sin(a * rad))]],
@@ -131,7 +132,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
               ...r.at(w * 0.35, r.r),
               focus,
               showFor,
-              label: name + ' 막대 굵기',
+              label: t('{0} 막대 굵기', name),
               cursor: 'grab',
               visual: { kind: 'deviceEdge', angle: -a - 90, value: h },
               drag: (dx, dy) => [
@@ -145,7 +146,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
             ...at,
             focus,
             showFor,
-            label: name + ' 구 반지름',
+            label: t('{0} 구 반지름', name),
             cursor: 'crosshair',
             visual: { kind: 'radius', radius: r.r, angle: -45 },
             drag: (dx, dy) => {
@@ -161,7 +162,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
                 y: y - r.stand / 2,
                 focus,
                 showFor,
-                label: name + ' 받침 높이',
+                label: t('{0} 받침 높이', name),
                 cursor: 'ns-resize',
                 visual: { kind: 'clamp', up: r.stand / 2, down: r.stand / 2 },
                 drag: (_, dy) => [[[...p, 'height'], Math.max(w, round(h - dy))]],
@@ -171,7 +172,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
                 y: y - r.ledge / 2,
                 focus,
                 showFor,
-                label: name + ' 받침 너비',
+                label: t('{0} 받침 너비', name),
                 cursor: 'ew-resize',
                 visual: { kind: 'deviceEdge', angle: 0, value: r.foot },
                 drag: (dx) => [[[...p, 'pedestal', 'foot'], positive(r.foot + dx * 2)]],
@@ -186,7 +187,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
         const count = (n: number) => Math.max(1, Math.min(400, Math.round(n)))
         if (r.rim) items.push({
           x: r.right, y: r.center.y, focus,
-          label: name + ' 코일 감은 수',
+          label: t('{0} 코일 감은 수', name),
           cursor: 'ns-resize',
           drag: (_, dy) => [[[...p, 'coil', 'turns'], count(turns - dy * Math.max(1, turns / h))]],
           nudge: (dx, dy) => [[[...p, 'coil', 'turns'], count(turns + dx - dy)]],
@@ -194,21 +195,21 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
         else items.push({
           ...knob,
           focus,
-          label: name + ' 코일 감은 수',
+          label: t('{0} 코일 감은 수', name),
           cursor: 'ew-resize',
           visual: { kind: 'coilPitch', pitch, turns, left: left - knob.x, right: r.right - knob.x },
           drag: (dx) => [[[...p, 'coil', 'turns'], count(0.5 + (w - depth * 2) / Math.max(0.1, pitch + dx))]],
           nudge: (dx, dy) => [[[...p, 'coil', 'turns'], count(turns + dx - dy)]],
         })
         for (const [tip, key, title] of [
-          [a, 'startLead', '왼쪽'],
-          [b, 'endLead', '오른쪽'],
+          [a, 'startLead', t('왼쪽')],
+          [b, 'endLead', t('오른쪽')],
         ] as const) {
           items.push({
             ...tip,
             focus,
             showFor,
-            label: name + ' ' + title + ' 단자',
+            label: t('{0} {1} 단자', name, title),
             cursor: 'ns-resize',
             visual: { kind: 'cablePlug', linked: false, angle: 90 },
             drag: (_, dy) => [[[...p, 'coil', key], Math.max(0, round(r[key] + dy))]],
@@ -222,7 +223,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
           ...hook,
           focus,
           cursor: 'ew-resize',
-          label: name + ' 걸이 위치',
+          label: t('{0} 걸이 위치', name),
           visual: { kind: 'standHook', left: hook.x - start, right: end - hook.x, reach },
           drag: (dx) => [[[...p, 'stand', 'reach'], round(Math.max(x - end, Math.min(x - start, reach - dx)))]],
         })
@@ -231,7 +232,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
           y: rail,
           focus,
           cursor: 'ns-resize',
-          label: name + ' 고정쇠 높이',
+          label: t('{0} 고정쇠 높이', name),
           visual: { kind: 'clamp', up: h - altitude, down: altitude },
           drag: (_, dy) => [[[...p, 'stand', 'altitude'], Math.max(r.bar, Math.min(h, round(altitude - dy)))]],
         })
@@ -240,7 +241,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
           y,
           focus,
           showFor,
-          label: name + ' 받침 너비',
+          label: t('{0} 받침 너비', name),
           cursor: 'ew-resize',
           visual: { kind: 'platform', width: foot },
           drag: (dx) => [[[...p, 'stand', 'foot'], positive(foot + dx * 2)]],
@@ -250,7 +251,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
           y: rail,
           focus,
           showFor,
-          label: name + ' 가로대 길이',
+          label: t('{0} 가로대 길이', name),
           cursor: 'ew-resize',
           visual: { kind: 'deviceEdge', angle: 0, value: w },
           drag: (dx) => [
@@ -267,7 +268,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
           y,
           focus,
           showFor,
-          label: name + ' 도르래 반지름과 연동',
+          label: t('{0} 도르래 반지름과 연동', name),
           cursor: 'ns-resize',
           visual: { kind: 'pulleyRim', linked: !!u.coupled, radius: r.r },
           click: () => [[[...p, 'coupled'], !u.coupled]],
@@ -289,7 +290,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
           y: r.edge,
           focus,
           cursor: 'ns-resize',
-          label: name + ' 저울 늘어난 길이',
+          label: t('{0} 저울 늘어난 길이', name),
           visual: { kind: 'springEnd', width: w, travel: r.extension },
           drag: (_, dy) => [[[...p, 'gauge', 'extension'], Math.max(0, round(r.extension + dy))]],
         })
@@ -304,7 +305,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
             y: y - h,
             focus,
             showFor,
-            label: name + ' 저울판 너비',
+            label: t('{0} 저울판 너비', name),
             cursor: 'ew-resize',
             visual: { kind: 'platform', width: w * plate },
             drag: (dx) => [[[...p, 'scale', 'plate'], Math.min(1, Math.max(0.01, round(plate + (dx * 2) / w)))]],
@@ -314,7 +315,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
           y: readout.y,
           focus,
           showFor,
-          label: name + (column ? ' 표시창 위치' : ' 표시창 너비'),
+          label: name + (column ? t(' 표시창 위치') : t(' 표시창 너비')),
           cursor: column ? 'move' : 'ew-resize',
           visual: { kind: 'scalePanel', movable: column, width: displayWidth, height: displayHeight },
           drag: (dx, dy) =>
@@ -333,7 +334,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
               displayHeight * 0.815,
               [...p, 'scale', 'reading'],
               focus,
-              name + ' 측정값',
+              t('{0} 측정값', name),
             ),
           )
         break
@@ -349,7 +350,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
             y: seam.y + (horizontal ? 0 : offset),
             focus,
             showFor,
-            label: name + ' 자석 극 전환',
+            label: t('{0} 자석 극 전환', name),
             cursor: horizontal ? 'ew-resize' : 'ns-resize',
             visual: { kind: 'magnetSplit', vertical: !horizontal, span: width, value: split, first },
             click: [[[...p, 'magnet', 'first'], first === 'N' ? 'S' : 'N']],
@@ -367,7 +368,7 @@ export function rigHandles(m: ApparatusSceneMark, units: ApparatusFrame[], i: nu
             y: horizontal ? y - h / 2 : y - h - arc,
             focus,
             showFor,
-            label: name + ' 단면 깊이',
+            label: t('{0} 단면 깊이', name),
             cursor: horizontal ? 'ew-resize' : 'ns-resize',
             visual: { kind: 'endCap', horizontal, width, arc },
             drag: (dx, dy) => [[[...p, 'cylinder', 'arc'], positive(arc + (horizontal ? dx : -dy))]],

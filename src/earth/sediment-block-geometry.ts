@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {SedimentBlockMark, SedimentBed, SedimentKind} from "./sediment-block-types.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
 
@@ -68,21 +69,21 @@ export function blockGeometry(m: SedimentBlockMark) {
   const top = (x: number, y: number) =>
     span ? point(x + (y * (depth + (width - x) * (m.taper ?? 0))) / span, (-y * rise) / span) : point(x, 0);
   const cap = polygon([point(0, 0), point(width, 0), top(width, span), top(0, span)]);
-  if (!m.beds.length || m.beds.length > 32) throw RangeError("퇴적층은 1개에서 32개까지 구성할 수 있습니다.");
+  if (!m.beds.length || m.beds.length > 32) throw RangeError(tr('퇴적층은 1개에서 32개까지 구성할 수 있습니다.'));
   let height = 0,
     budget = 0;
   const ids = new Set<string>();
   const layers = m.beds.map((bed, i) => {
-    if (ids.has(bed.id)) throw Error("퇴적층 이름이 겹칩니다. " + bed.id);
+    if (ids.has(bed.id)) throw Error(tr('퇴적층 이름이 겹칩니다. {0}', bed.id));
     ids.add(bed.id);
     const y = height,
       h = bed.height,
       style = bedStyle(bed, sw);
     if (h <= 0 || style.spacing <= 0 || !Number.isFinite(style.spacing))
-      throw RangeError("층 두께와 무늬 간격은 양수로 입력하세요.");
+      throw RangeError(tr('층 두께와 무늬 간격은 양수로 입력하세요.'));
     if (["graded", "ripples"].includes(bed.kind))
       budget += (Math.ceil((width + span) / style.spacing) + 6) * style.rows;
-    if (budget > 18000) throw RangeError("퇴적 구조 무늬가 너무 많습니다. 간격을 넓히거나 줄 수를 줄여 주세요.");
+    if (budget > 18000) throw RangeError(tr('퇴적 구조 무늬가 너무 많습니다. 간격을 넓히거나 줄 수를 줄여 주세요.'));
     const y2 = (height += h);
     const face = polygon([point(0, y), point(width, y), point(width, y2), point(0, y2)]);
     const wall = polygon([point(width, y), side(span, y), side(span, y2), point(width, y2)]);
@@ -93,7 +94,7 @@ export function blockGeometry(m: SedimentBlockMark) {
     return {bed, i, y, h, y2, style, stroke, face, wall, edge, center, label};
   });
   if (!Number.isFinite(width + height + depth + rise) || Math.max(width, height, depth, rise) > 1e6)
-    throw Error("퇴적 단면의 크기를 확인하세요.");
+    throw Error(tr('퇴적 단면의 크기를 확인하세요.'));
   return {
     width,
     height,
@@ -120,7 +121,7 @@ export function repeatAt(lo: number, hi: number, spacing: number, offset: number
   const k = Math.ceil((lo - offset) / spacing);
   const count = Math.floor((hi - offset) / spacing) - k + 1;
   if (!Number.isSafeInteger(k) || !Number.isSafeInteger(count) || spacing <= 0 || count > max)
-    throw Error("무늬 간격을 더 넓혀 주세요.");
+    throw Error(tr('무늬 간격을 더 넓혀 주세요.'));
   return Array.from({length: Math.max(0, count)}, (_, i) => offset + (k + i) * spacing);
 }
 
@@ -167,7 +168,7 @@ export function rippleTraces(g: BlockGeometry, layer: BedLayout) {
   } = layer;
   const rate = layer.bed.sideRate ?? 0.32;
   const stations = repeatAt(-spacing, w + span * rate, spacing, offset);
-  if (stations.length * rows > 7500) throw Error("연흔 수가 많습니다. 간격을 더 넓혀 주세요.");
+  if (stations.length * rows > 7500) throw Error(tr('연흔 수가 많습니다. 간격을 더 넓혀 주세요.'));
   const face: string[] = [],
     wall: string[] = [];
   for (let j = 0; j < rows; j++) {

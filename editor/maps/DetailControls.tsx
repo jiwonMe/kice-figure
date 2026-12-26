@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { cornerOf, nearestCorner } from '../../src/maps/enlargement-frame'
 import { fitMapWindows } from '../../src/maps/map-envelope'
@@ -32,7 +33,7 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
     <section className="ms-section ms-details">
       <h3>
         <ScanSearch />
-        확대도 {list.length > 0 && <small>{list.length}개</small>}
+        {t('확대도 ')}{list.length > 0 && <small>{t('{0}개', list.length)}</small>}
       </h3>
       <button
         aria-pressed={s.tool === 'detail'}
@@ -41,27 +42,27 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
         onClick={() => s.setTool(s.tool === 'detail' ? 'select' : 'detail')}
       >
         <ZoomIn />
-        {s.tool === 'detail' ? '확대 범위 선택 취소' : '확대할 범위 그리기'}
+        {s.tool === 'detail' ? t('확대 범위 선택 취소') : t('확대할 범위 그리기')}
         <kbd>Z</kbd>
       </button>
-      {s.tool === 'detail' && <p>전도에서 확대할 부분을 드래그하세요. 지점과 경로는 두 지도에 함께 표시됩니다.</p>}
+      {s.tool === 'detail' && <p>{t('전도에서 확대할 부분을 드래그하세요. 지점과 경로는 두 지도에 함께 표시됩니다.')}</p>}
       {q && (
         <>
           <div className="ms-row">
             <SearchSelect
-              aria-label="편집할 확대도"
+              aria-label={t('편집할 확대도')}
               value={i}
               onValueChange={(next) => s.focusDetail(Number(next))}
             >
               {list.map((_, k) => (
                 <option key={k} value={k}>
-                  {'확대도 ' + (k + 1)}
+                  {t('확대도 {0}', (k + 1))}
                 </option>
               ))}
             </SearchSelect>
             <button
               data-ui-hint=""
-              aria-label="확대도 삭제"
+              aria-label={t('확대도 삭제')}
               onClick={() => {
                 s.change(removeDetail(m, i))
                 s.focusDetail(Math.max(0, i - 1))
@@ -70,18 +71,18 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               <Trash2 />
             </button>
           </div>
-          <div className="ms-segments" role="group" aria-label="확대도 배치">
+          <div className="ms-segments" role="group" aria-label={t('확대도 배치')}>
             <button onClick={() => place('inside')}>
               <Scan />
-              안쪽
+              {t('안쪽')}
             </button>
             <button onClick={() => place('right')}>
               <MoveRight />
-              오른쪽
+              {t('오른쪽')}
             </button>
             <button onClick={() => place('below')}>
               <MoveDown />
-              아래
+              {t('아래')}
             </button>
           </div>
           <div className="ms-row">
@@ -92,12 +93,12 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               }
             >
               <Scan />
-              가까운 모서리에 맞춤
+              {t('가까운 모서리에 맞춤')}
             </button>
           </div>
           <div className="ms-duo">
             <Measure
-              name="모서리 반경"
+              name={t('모서리 반경')}
               value={cornerOf(q)}
               min={0}
               max={Math.min(q.width, q.height) / 2}
@@ -105,7 +106,7 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               onChange={(cornerRadius, k) => change({ cornerRadius }, k)}
             />
             <Measure
-              name="바깥 여백"
+              name={t('바깥 여백')}
               value={q.margin ?? 0}
               min={0}
               max={Math.max(m.width, m.height)}
@@ -116,16 +117,16 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
           {fitted !== m && (
             <button className="ms-field" onClick={() => s.change(fitted)}>
               <Scan />
-              지도와 확대도를 용지에 맞추기
+              {t('지도와 확대도를 용지에 맞추기')}
             </button>
           )}
           {!visibleSource(m, q) && (
             <button className="ms-field" onClick={frame}>
-              확대 범위를 지도 중앙으로
+              {t('확대 범위를 지도 중앙으로')}
             </button>
           )}
           <Measure
-            name="확대 배율"
+            name={t('확대 배율')}
             min={1}
             max={512}
             step={0.1}
@@ -135,7 +136,7 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
           />
           <div className="ms-duo">
             <Measure
-              name="창 너비"
+              name={t('창 너비')}
               value={q.width}
               min={8}
               max={4096}
@@ -143,7 +144,7 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               onChange={(width, k) => change({ width }, k)}
             />
             <Measure
-              name="창 높이"
+              name={t('창 높이')}
               value={q.height}
               min={8}
               max={4096}
@@ -158,9 +159,9 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
             update={(scaleBar, k) => change({ scaleBar }, k)}
           />
           <label className="ms-row">
-            지점 기호
+            {t('지점 기호')}
             <SearchSelect
-              aria-label="확대도 지점 기호"
+              aria-label={t('확대도 지점 기호')}
               value={q.labels ?? 'detail'}
               onValueChange={(next) =>
                 change({
@@ -169,9 +170,9 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
                 })
               }
             >
-              <option value="detail">확대도에만</option>
-              <option value="both">양쪽 모두</option>
-              <option value="overview">전도에만</option>
+              <option value="detail">{t('확대도에만')}</option>
+              <option value="both">{t('양쪽 모두')}</option>
+              <option value="overview">{t('전도에만')}</option>
             </SearchSelect>
           </label>
           {!!m.pins?.length && (
@@ -179,7 +180,7 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               checked={q.overviewPins === false}
               change={(v) => change({ overviewPins: v ? false : undefined, ...(v && { labels: 'detail' }) })}
             >
-              전도에서 범위 안의 점·영역 숨기기
+              {t('전도에서 범위 안의 점·영역 숨기기')}
             </Toggle>
           )}
           {q.overviewPins !== false && !m.pinScale && !!m.pins?.length && (
@@ -188,11 +189,11 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
                 checked={q.overviewRadius != null}
                 change={(v) => change({ overviewRadius: v ? (m.fontSize ?? 24) * 0.13 : undefined })}
               >
-                전도의 점 크기 따로 설정
+                {t('전도의 점 크기 따로 설정')}
               </Toggle>
               {q.overviewRadius != null && (
                 <Measure
-                  name="전도 반지름"
+                  name={t('전도 반지름')}
                   value={q.overviewRadius}
                   min={0.1}
                   max={150}
@@ -202,19 +203,19 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
             </>
           )}
           <label className="ms-row">
-            연결선
+            {t('연결선')}
             <SearchSelect
-              aria-label="확대도 연결선"
+              aria-label={t('확대도 연결선')}
               value={q.links ?? 'dash'}
               onValueChange={(next) => change({ links: next as MapEnlargement['links'] })}
             >
-              <option value="dash">점선</option>
-              <option value="line">실선</option>
-              <option value="none">없음</option>
+              <option value="dash">{t('점선')}</option>
+              <option value="line">{t('실선')}</option>
+              <option value="none">{t('없음')}</option>
             </SearchSelect>
           </label>
           <Toggle checked={q.sourceFrame !== false} change={(sourceFrame) => change({ sourceFrame })}>
-            전도에 범위 표시
+            {t('전도에 범위 표시')}
           </Toggle>
           {q.sourceFrame !== false && (
             <>
@@ -222,11 +223,11 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
                 checked={!!q.sourceDot}
                 change={(on) => change({ sourceDot: on ? Math.min(3.5, (m.fontSize ?? 24) * 0.15) : undefined })}
               >
-                작은 지역은 중심점으로 표시
+                {t('작은 지역은 중심점으로 표시')}
               </Toggle>
               {q.sourceDot && (
                 <Measure
-                  name="중심점 반지름"
+                  name={t('중심점 반지름')}
                   value={q.sourceDot}
                   min={0.1}
                   max={150}
@@ -237,7 +238,7 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
           )}
           {q.links !== 'none' && (
             <Measure
-              name="연결선 굵기"
+              name={t('연결선 굵기')}
               min={0.1}
               max={12}
               value={q.linkWidth ?? q.strokeWidth ?? 0.9}
@@ -245,10 +246,10 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
             />
           )}
           <details className="ms-accordion">
-            <summary>정밀 조정</summary>
+            <summary>{t('정밀 조정')}</summary>
             <div className="ms-duo">
               <Measure
-                name="범위 경도"
+                name={t('범위 경도')}
                 value={q.lon}
                 min={-180}
                 max={180}
@@ -256,7 +257,7 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
                 onChange={(lon, k) => change({ lon }, k)}
               />
               <Measure
-                name="범위 위도"
+                name={t('범위 위도')}
                 value={q.lat}
                 min={-90}
                 max={90}
@@ -264,7 +265,7 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
                 onChange={(lat, k) => change({ lat }, k)}
               />
               <Measure
-                name="창 X"
+                name={t('창 X')}
                 value={q.x}
                 min={-8192}
                 max={8192}
@@ -272,7 +273,7 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
                 onChange={(x, k) => change({ x }, k)}
               />
               <Measure
-                name="창 Y"
+                name={t('창 Y')}
                 value={q.y}
                 min={-8192}
                 max={8192}
@@ -281,17 +282,17 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               />
             </div>
             <Measure
-              name="테두리 굵기"
+              name={t('테두리 굵기')}
               value={q.strokeWidth ?? 0.9}
               min={0.1}
               max={12}
               onChange={(strokeWidth, k) => change({ strokeWidth }, k)}
             />
             <small>
-              전도 범위 {b.width.toFixed(1)} × {b.height.toFixed(1)}
+              {t('전도 범위 {0} × {1}', b.width.toFixed(1), b.height.toFixed(1))}
             </small>
           </details>
-          <small>테두리로 창을 옮기고 안쪽을 끌어 지도를 이동하세요. 휠로 배율을 바꿀 수 있습니다.</small>
+          <small>{t('테두리로 창을 옮기고 안쪽을 끌어 지도를 이동하세요. 휠로 배율을 바꿀 수 있습니다.')}</small>
         </>
       )}
     </section>

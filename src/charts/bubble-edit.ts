@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {parseClipboard, address, type Sheet} from "../workspace/sheet.js";
 import type {Path} from "../workspace/figure-path.js";
 import {compact, clamp} from "./column-geometry.js";
@@ -159,17 +160,17 @@ function check(row: number, col: number, text: string) {
   const v = readChartNumber(text, row, col);
   if (v === null || (col === 3 && v < 0) || Math.abs(v) > 1e12)
     throw Error(
-      address(row, col) + "의 " + (col === 3 ? "크기 값은 0 이상이어야 합니다." : "좌표에 숫자를 입력하세요."),
+      t('{0}의 {1}', address(row, col), (col === 3 ? t('크기 값은 0 이상이어야 합니다.') : t('좌표에 숫자를 입력하세요.'))),
     );
   return v;
 }
 function fillPoints(m: Chart, row: number, col: number, values: string[][]) {
   const points = m.points.slice();
-  if (values.length + row > 512) throw Error("거품 그래프에는 최대 512개 원을 넣을 수 있습니다.");
+  if (values.length + row > 512) throw Error(t('거품 그래프에는 최대 512개 원을 넣을 수 있습니다.'));
   for (const [dr, line] of values.entries()) {
     const i = dr + row;
-    if (m.dotRadius && line.length + col > 3) throw Error("산점도는 기호, 가로 값, 세로 값 세 열로 붙여넣으세요.");
-    if (line.length + col > 4) throw Error("기호, 가로 값, 세로 값, 크기 값 네 열까지 넣을 수 있습니다.");
+    if (m.dotRadius && line.length + col > 3) throw Error(t('산점도는 기호, 가로 값, 세로 값 세 열로 붙여넣으세요.'));
+    if (line.length + col > 4) throw Error(t('기호, 가로 값, 세로 값, 크기 값 네 열까지 넣을 수 있습니다.'));
     const p: BubblePoint = {
       ...(points[i] ?? {
         x: m.xAxis.min ?? 0,
@@ -192,10 +193,10 @@ export function bubbleSheet(m: Chart, path: Path): Sheet {
   const write = (next: Chart) => [[path, next]] as ReturnType<Sheet["write"]>;
   return {
     headers: [
-      "기호",
-      m.xAxis.title?.text.replaceAll("\n", "") || "가로 값",
-      m.yAxis.title?.text.replaceAll("\n", "") || "세로 값",
-      ...(m.dotRadius ? [] : [m.legend?.title?.text.replaceAll("\n", "") || "크기 값"]),
+      t("기호"),
+      m.xAxis.title?.text.replaceAll("\n", "") || t("가로 값"),
+      m.yAxis.title?.text.replaceAll("\n", "") || t("세로 값"),
+      ...(m.dotRadius ? [] : [m.legend?.title?.text.replaceAll("\n", "") || t("크기 값")]),
     ],
     rows: m.points.map((p) => [
       {value: p.label?.text ?? ""},
@@ -213,9 +214,9 @@ export function readBubbleTable(m: Chart, raw: string) {
   if (m.dotRadius) {
     if (rows.length && rows.every((r) => r.length === 2)) for (const r of rows) r.unshift("");
     else if (!rows.length || rows.some((r) => r.length !== 3))
-      throw Error("가로 값, 세로 값 두 열 또는 맨 앞에 기호를 더한 세 열을 붙여넣으세요.");
+      throw Error(t('가로 값, 세로 값 두 열 또는 맨 앞에 기호를 더한 세 열을 붙여넣으세요.'));
   } else if (!rows.length || rows.some((r) => r.length !== 4))
-    throw Error("기호, 가로 값, 세로 값, 크기 값 네 열을 붙여넣으세요.");
+    throw Error(t('기호, 가로 값, 세로 값, 크기 값 네 열을 붙여넣으세요.'));
   const header =
     rows.length > 1 &&
     rows[0]

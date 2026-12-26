@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {FigureMark, FigureSpec} from "../types.js";
 import {assertFigureSchema} from "../validate.js";
 import {authorTool} from "./catalog.js";
@@ -10,14 +11,14 @@ function checked<T>(i: number, run: () => T) {
   try {
     return run();
   } catch (e) {
-    throw Error(i + 1 + "번째 그림 · " + (e instanceof Error ? e.message : "입력값을 확인하세요."));
+    throw Error(tr('{0}번째 그림 · {1}', i + 1, (e instanceof Error ? e.message : tr('입력값을 확인하세요.'))));
   }
 }
 function prepare(value: unknown, i: number, local?: ReadonlyMap<string, Tool>) {
   return checked(i, () => {
     keys(value, ["tool", "args", "caption"], "그림");
     const t = typeof value.tool === "string" && (authorTool(value.tool) ?? local?.get(value.tool));
-    ensure(t, "문항에 사용할 요소 종류를 확인하세요.");
+    ensure(t, tr('문항에 사용할 요소 종류를 확인하세요.'));
     const {args, paint} = t.prepare(value.args ?? {});
     const caption = value.caption === undefined ? "" : shortText("그림 기호", "", 18).read(value.caption);
     const call: Call = {tool: t.id, args, ...(caption && {caption})};
@@ -28,7 +29,7 @@ function prepare(value: unknown, i: number, local?: ReadonlyMap<string, Tool>) {
           const panel = paint(calls);
           ensure(
             [panel.width, panel.height].every((n) => Number.isFinite(n) && n > 0 && n < 4096),
-            "그림 크기를 확인하세요.",
+            tr('그림 크기를 확인하세요.'),
           );
           return {call, title: t.title, ...panel, width: Math.max(panel.width, caption.length * 19)};
         }),
@@ -44,7 +45,7 @@ export function place(m: FigureMark, x: number, y: number): FigureMark {
     root.y = clean(y + root.y);
   } else {
     const e = root.encode?.update;
-    ensure(e && Number.isFinite(e.x?.value) && Number.isFinite(e.y?.value), "위치가 없는 요소입니다.");
+    ensure(e && Number.isFinite(e.x?.value) && Number.isFinite(e.y?.value), tr('위치가 없는 요소입니다.'));
     e.x = {value: clean(x + e.x.value)};
     e.y = {value: clean(y + e.y.value)};
     if (e.x2?.value !== undefined) e.x2 = {value: clean(x + e.x2.value)};
@@ -59,7 +60,7 @@ export function compose(raw: unknown, local?: ReadonlyMap<string, Tool>): {doc: 
   keys(raw, ["panels", "columns"], "창작 도판");
   ensure(
     Array.isArray(raw.panels) && raw.panels.length >= 1 && raw.panels.length <= maxPanels,
-    "한 번에 그림을 1~6개 구성할 수 있습니다.",
+    tr('한 번에 그림을 1~6개 구성할 수 있습니다.'),
   );
   const prepared = raw.panels.map((q, i) => prepare(q, i, local));
   const calls = prepared.map((p) => p.call);
@@ -103,6 +104,6 @@ export function layoutPanels(panels: PlacedPanel[], columns: number, margin = 0)
     y += height + (withCaptions ? captionGap : 0) + (r === rows - 1 ? margin : gap);
   }
   const height = Math.ceil(y);
-  ensure(height <= 8192 && width <= 8192, "그림 수나 배치할 열 수를 조정하세요.");
+  ensure(height <= 8192 && width <= 8192, tr('그림 수나 배치할 열 수를 조정하세요.'));
   return {width, height, marks, checks, warnings};
 }

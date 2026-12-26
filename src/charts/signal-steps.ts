@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {SignalPlotMark, StepTrace, StepInterval, SignalKnot} from "./signal-types.js";
 import type {Path} from "../workspace/figure-path.js";
 import {address, display, type Sheet} from "../workspace/sheet.js";
@@ -33,7 +34,7 @@ export function stepGeometry(s: StepTrace, axis = 0) {
     const start = prev?.end ?? s.start,
       end = item.end,
       level = item.startValue ?? item.value;
-    if (!(end > start)) throw RangeError("구간 끝값은 시작값보다 커야 합니다.");
+    if (!(end > start)) throw RangeError(t('구간 끝값은 시작값보다 커야 합니다.'));
     const a: SignalKnot = {x: start, y: level},
       b: SignalKnot = {x: end, y: item.value};
     const mid = {x: (start + end) / 2, y: (level + item.value) / 2};
@@ -108,7 +109,7 @@ export function stepSheet(s: StepTrace, path: Path): Sheet {
   ]);
   return {
     rows,
-    headers: ["시작", "끝", "높이", "시작 높이", "끝 눈금", "표기"],
+    headers: [t("시작"), t("끝"), t("높이"), t("시작 높이"), t("끝 눈금"), t("표기")],
     append: () => {
       const prev = stepGeometry(s).intervals.at(-1)!;
       return [
@@ -126,7 +127,7 @@ export function stepSheet(s: StepTrace, path: Path): Sheet {
           const y = row + j,
             x = col + i,
             where = address(y, x);
-          if (x < 0 || x > 5 || y < 0 || y > next.intervals.length) throw Error(where + " 표 범위를 확인하세요.");
+          if (x < 0 || x > 5 || y < 0 || y > next.intervals.length) throw Error(t('{0} 표 범위를 확인하세요.', where));
           if (x !== 0 && rows[y] && display(rows[y][x].value) === raw) return;
           if (!next.intervals[y]) next.intervals.push({end: NaN, value: NaN});
           const q = next.intervals[y];
@@ -137,16 +138,16 @@ export function stepSheet(s: StepTrace, path: Path): Sheet {
           } else if (x === 3 && !raw) delete q.startValue;
           else {
             const v = Number(raw);
-            if (!raw.trim() || !Number.isFinite(v)) throw Error(where + " 숫자를 입력하세요.");
+            if (!raw.trim() || !Number.isFinite(v)) throw Error(t('{0} 숫자를 입력하세요.', where));
             if (x === 0) {
-              if (y && v !== next.intervals[y - 1].end) throw Error(where + " 앞 구간의 끝을 수정하세요.");
+              if (y && v !== next.intervals[y - 1].end) throw Error(t('{0} 앞 구간의 끝을 수정하세요.', where));
               if (!y) next.start = v;
             } else q[x === 1 ? "end" : x === 2 ? "value" : "startValue"] = v;
           }
         }),
       );
       if (next.intervals.some((q) => !Number.isFinite(q.value) || !Number.isFinite(q.end)))
-        throw Error("끝과 높이를 함께 입력하세요.");
+        throw Error(t('끝과 높이를 함께 입력하세요.'));
       stepGeometry(next);
       return [[path, next]];
     },

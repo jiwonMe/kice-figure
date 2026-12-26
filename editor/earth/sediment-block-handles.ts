@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { SedimentBlockMark } from '../../src/earth/sediment-block-types'
 import {
   blockGeometry,
@@ -38,14 +39,14 @@ export function sedimentBlockHandles(m: SedimentBlockMark, base: Path) {
   for (const layer of layers) {
     const { bed, face, wall, i, y, y2, h, center, style: s } = layer
     const focus = 'bed:' + bed.id
-    const name = i + 1 + '층 ' + structureTitles[bed.kind]
+    const name = tr('{0}층 {1}', i + 1, tr(structureTitles[bed.kind]))
     const path = [...base, 'beds', i]
     faces.push({
       ...center,
       focus,
       drag: whole,
       cursor: 'move',
-      label: name + ' 면',
+      label: tr('{0} 면', name),
       visual: {
         kind: 'blockFace',
         ...center,
@@ -60,14 +61,14 @@ export function sedimentBlockHandles(m: SedimentBlockMark, base: Path) {
       x: width / 2,
       y: y2,
       focus: index,
-      label: i + 1 + '층 아래 경계',
+      label: tr('{0}층 아래 경계', i + 1),
       cursor: 'ns-resize',
       handlesAlt: true,
       visual: { kind: 'bedEdge', width, depth, rise, thickness: h, last: i === layers.length - 1 },
       jointDrag: { group: 'seams', index: i, move },
       drag: move([i]),
     })
-    if (bed.label) labels.push(offsetGrip(bed.label, layer.label, fs, [...path, 'label'], focus, name + ' 기호'))
+    if (bed.label) labels.push(offsetGrip(bed.label, layer.label, fs, [...path, 'label'], focus, tr('{0} 기호', name)))
     if (bed.pattern)
       detail.push(
         ...patternHandles(
@@ -112,8 +113,8 @@ export function sedimentBlockHandles(m: SedimentBlockMark, base: Path) {
         grip(
           'slope',
           point(limit(t.end, 0, width), y2),
-          '기울기',
-          '끝을 옮겨 방향과 기울기 설정',
+          tr('기울기'),
+          tr('끝을 옮겨 방향과 기울기 설정'),
           run,
           (dx, _, shift, free) => [[[...path, 'run'], snap(run + dx, shift, free)]],
           t.curve,
@@ -122,8 +123,8 @@ export function sedimentBlockHandles(m: SedimentBlockMark, base: Path) {
         grip(
           'curve',
           point(limit(arc.mid.x, 0, width), arc.mid.y),
-          '휘어짐',
-          '위아래로 끌기 · Shift 10%씩',
+          tr('휘어짐'),
+          tr('위아래로 끌기 · Shift 10%씩'),
           curvature * 100,
           (_, dy, shift, free) => {
             const k = shift && !free ? 10 : 1000
@@ -137,8 +138,8 @@ export function sedimentBlockHandles(m: SedimentBlockMark, base: Path) {
           grip(
             'start',
             point(a.x, y),
-            a.i + 1 + '번 시작점',
-            '각 시작점 이동 · Shift로 함께 이동',
+            tr('{0}번 시작점', a.i + 1),
+            tr('각 시작점 이동 · Shift로 함께 이동'),
             a.x,
             (dx, _, shift) =>
               shift ? [[[...path, 'starts'], slideStarts(bed, dx)]] : [[[...path, 'starts', a.i], fix(a.x + dx)]],
@@ -150,8 +151,8 @@ export function sedimentBlockHandles(m: SedimentBlockMark, base: Path) {
         grip(
           'phase',
           point(u, y),
-          '시작점',
-          '무늬 전체를 좌우로 이동',
+          tr('시작점'),
+          tr('무늬 전체를 좌우로 이동'),
           offset,
           (dx, _, shift, free) => [[[...path, 'offset'], snap(offset + dx, shift, free)]],
           line(point(u, y), point(u + spacing, y)),
@@ -163,8 +164,8 @@ export function sedimentBlockHandles(m: SedimentBlockMark, base: Path) {
       grip(
         'grain',
         a,
-        '아래 입자 크기',
-        '좌우로 끌어 굵은 입자 지름 조절',
+        tr('아래 입자 크기'),
+        tr('좌우로 끌어 굵은 입자 지름 조절'),
         size,
         (dx, _, shift, free) => [[[...path, 'size'], limit(snap(size + dx, shift, free), 0.25, width)]],
         line(point(a.x - size / 2, a.y), point(a.x + size / 2, a.y)),
@@ -181,8 +182,8 @@ export function sedimentBlockHandles(m: SedimentBlockMark, base: Path) {
       grip(
         bed.kind === 'cracks' ? 'crack' : 'height',
         tip,
-        bed.kind === 'cracks' ? '갈라진 깊이' : '골 깊이',
-        '위아래로 끌기 · Shift로 5씩 조절',
+        bed.kind === 'cracks' ? tr('갈라진 깊이') : tr('골 깊이'),
+        tr('위아래로 끌기 · Shift로 5씩 조절'),
         relief,
         (_, dy, shift, free) => [[[...path, 'relief'], limit(snap(relief + dy, shift, free), 0, h * (1 - level))]],
         line(point(x, v), tip),
@@ -195,8 +196,8 @@ export function sedimentBlockHandles(m: SedimentBlockMark, base: Path) {
       grip(
         'row',
         point(x, Math.min(y2, v + s.rowGap)),
-        '줄 간격',
-        '위아래로 끌어 줄 간격 조절',
+        tr('줄 간격'),
+        tr('위아래로 끌어 줄 간격 조절'),
         s.rowGap,
         (_, dy, shift, free) => [[[...path, 'rowGap'], limit(snap(s.rowGap + dy, shift, free), 0.25, h)]],
         line(point(x, v), point(x, v + s.rowGap)),
@@ -210,8 +211,8 @@ export function sedimentBlockHandles(m: SedimentBlockMark, base: Path) {
       grip(
         'pitch',
         point(u, v),
-        '무늬 간격',
-        '이전 무늬를 기준으로 간격 조절',
+        tr('무늬 간격'),
+        tr('이전 무늬를 기준으로 간격 조절'),
         spacing,
         (dx, _, shift, free) => {
           const pitch = limit(
@@ -232,14 +233,14 @@ export function sedimentBlockHandles(m: SedimentBlockMark, base: Path) {
   edges.push({
     ...w,
     focus: 'block',
-    label: '퇴적층 너비',
+    label: tr('퇴적층 너비'),
     cursor: 'ew-resize',
     visual: {
       kind: 'bedControl',
       part: 'width',
       ...w,
       d: line(point(width, 0), point(width, height)),
-      hint: '좌우로 끌기',
+      hint: tr('좌우로 끌기'),
       value: width,
     },
     drag: (dx, _, shift, free) => [[[...base, 'width'], Math.max(8, snap(width + dx, shift, free))]],
@@ -248,7 +249,7 @@ export function sedimentBlockHandles(m: SedimentBlockMark, base: Path) {
   edges.push({
     ...corner,
     focus: 'block',
-    label: '퇴적층 입체 모서리',
+    label: tr('퇴적층 입체 모서리'),
     cursor: 'move',
     visual: {
       kind: 'bedControl',
@@ -257,7 +258,7 @@ export function sedimentBlockHandles(m: SedimentBlockMark, base: Path) {
       d: line(point(width, 0), corner) + line(corner, g.top(0, span)),
       value: depth,
       aux: rise,
-      hint: '오른쪽 위로 끌어 입체로 · Shift 각도 유지',
+      hint: tr('오른쪽 위로 끌어 입체로 · Shift 각도 유지'),
     },
     drag: (dx, dy, shift, free) => {
       const q = shiftProjection(m, dx, dy, shift && !free)
@@ -268,6 +269,6 @@ export function sedimentBlockHandles(m: SedimentBlockMark, base: Path) {
     },
   })
   if (m.caption)
-    labels.push(offsetGrip(m.caption, g.caption, fs, [...base, 'caption'], 'caption', '퇴적 구조 아래 기호'))
+    labels.push(offsetGrip(m.caption, g.caption, fs, [...base, 'caption'], 'caption', tr('퇴적 구조 아래 기호')))
   return [...faces, ...edges, ...detail, ...labels]
 }

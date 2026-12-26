@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { CheckBox } from '@/components/ui/check'
 import { useEffect, useRef, useState } from 'react'
 import { Check, LayoutGrid, LoaderCircle, RotateCcw, X } from 'lucide-react'
@@ -28,16 +29,16 @@ type Props = {
 function presets({ repeat, initial: { count } }: GridSource): [string, number, number, PanelSettings['label']?][] {
   if (repeat)
     return [
-      ['2개 비교', 2, 2, 'hangul'],
-      ['3개 비교', 3, 3, 'hangul'],
+      [t('2개 비교'), 2, 2, 'hangul'],
+      [t('3개 비교'), 3, 3, 'hangul'],
       ['2 × 2', 4, 2, 'none'],
-      ['5지선다', 5, 3, 'numbers'],
+      [t('5지선다'), 5, 3, 'numbers'],
     ]
   const lines: [string, number, number][] = [
-    ['가로 한 줄', count, count],
-    ['세로 한 줄', count, 1],
+    [t('가로 한 줄'), count, count],
+    [t('세로 한 줄'), count, 1],
   ]
-  if (count > 2) lines.push(['격자', count, Math.ceil(Math.sqrt(count))])
+  if (count > 2) lines.push([t('격자'), count, Math.ceil(Math.sqrt(count))])
   return lines
 }
 
@@ -66,7 +67,7 @@ export function ArrangePanels({ source, close, apply }: Props) {
         show({ settings, sources, panel, drawing })
       } catch (e) {
         if (!cancelled)
-          show({ settings, sources, error: e instanceof Error ? e.message : '배치를 확인할 수 없어요.' })
+          show({ settings, sources, error: e instanceof Error ? e.message : t('배치를 확인할 수 없어요.') })
       }
     }, 55)
     return () => {
@@ -101,7 +102,7 @@ export function ArrangePanels({ source, close, apply }: Props) {
     save(true)
     try {
       if (await apply(ready.panel, ready.drawing)) close()
-      else fail('배치를 적용하지 못했어요. 선택한 레이어를 다시 확인해 주세요.')
+      else fail(t('배치를 적용하지 못했어요. 선택한 레이어를 다시 확인해 주세요.'))
     } finally {
       save(false)
     }
@@ -145,11 +146,11 @@ export function ArrangePanels({ source, close, apply }: Props) {
       >
         <div className="pl-heading">
           <LayoutGrid />
-          <DialogTitle>비교·선택지 배치</DialogTitle>
+          <DialogTitle>{t('비교·선택지 배치')}</DialogTitle>
           <DialogDescription>
-            {repeat ? '선택한 레이어를 반복해서 배치합니다.' : count + '개 레이어를 선택한 순서로 배치합니다.'}
+            {repeat ? t('선택한 레이어를 반복해서 배치합니다.') : t('{0}개 레이어를 선택한 순서로 배치합니다.', count)}
           </DialogDescription>
-          <button disabled={saving} aria-label="배치 창 닫기" onClick={close}>
+          <button disabled={saving} aria-label={t('배치 창 닫기')} onClick={close}>
             <X />
           </button>
         </div>
@@ -191,7 +192,7 @@ export function ArrangePanels({ source, close, apply }: Props) {
                         width: (w / board.w) * 100 + '%',
                         height: (h / board.h) * 100 + '%',
                       }}
-                      aria-label={i + 1 + '번 칸'}
+                      aria-label={t('{0}번 칸', i + 1)}
                       aria-pressed={first === i}
                       onClick={() => swap(i)}
                     />
@@ -202,50 +203,50 @@ export function ArrangePanels({ source, close, apply }: Props) {
               {!latest ? (
                 <>
                   <LoaderCircle className="animate-spin" />
-                  미리보기 준비 중
+                  {t('미리보기 준비 중')}
                 </>
               ) : error ? (
                 <span role="alert">{error}</span>
               ) : repeat ? (
-                '배치 후 각 칸의 내용을 따로 편집할 수 있어요.'
+                t('배치 후 각 칸의 내용을 따로 편집할 수 있어요.')
               ) : first === undefined ? (
-                '두 칸을 차례로 눌러 위치를 바꿔 보세요.'
+                t('두 칸을 차례로 눌러 위치를 바꿔 보세요.')
               ) : (
-                first + 1 + '번 칸과 위치를 바꿀 칸을 선택하세요.'
+                t('{0}번 칸과 위치를 바꿀 칸을 선택하세요.', first + 1)
               )}
             </div>
           </div>
           <div className="pl-settings">
             <Pick
-              label="배치 영역"
+              label={t('배치 영역')}
               value={area}
               change={(v) => patch({ area: v as PanelSettings['area'] })}
               options={[
-                ['page', '도판 전체'],
-                ['selection', '선택 영역 안'],
+                ['page', t('도판 전체')],
+                ['selection', t('선택 영역 안')],
               ]}
             />
             <div className="pl-pair">
               {repeat ? (
                 <Numeric
-                  name="개수"
+                  name={t('개수')}
                   value={count}
                   bounds={[2, maxPanels, 1]}
                   change={(n) => patch({ count: n, columns: Math.min(n, columns) })}
                 />
               ) : (
-                <span>총 {count}개</span>
+                <span>{t('총 {0}개', count)}</span>
               )}
               <Numeric
-                name="열 수"
+                name={t('열 수')}
                 value={columns}
                 bounds={[1, count, 1]}
                 change={(columns) => patch({ columns })}
               />
             </div>
             <div className="pl-pair">
-              <Numeric name="간격" value={gap} bounds={[0, limit, 1]} change={(gap) => patch({ gap })} />
-              <Numeric name="여백" value={margin} bounds={[0, limit, 1]} change={(margin) => patch({ margin })} />
+              <Numeric name={t('간격')} value={gap} bounds={[0, limit, 1]} change={(gap) => patch({ gap })} />
+              <Numeric name={t('여백')} value={margin} bounds={[0, limit, 1]} change={(margin) => patch({ margin })} />
             </div>
             {!!(count % columns) && (
               <label className="pl-check">
@@ -253,31 +254,31 @@ export function ArrangePanels({ source, close, apply }: Props) {
                   checked={centerEnd}
                   onCheckedChange={(checked) => patch({ centerEnd: checked })}
                 />
-                마지막 줄 가운데 정렬
+                {t('마지막 줄 가운데 정렬')}
               </label>
             )}
             <div className="pl-rule" />
             <Pick
-              label="크기"
+              label={t('크기')}
               value={fit}
               change={(v) => patch({ fit: v as PanelSettings['fit'] })}
               options={(
                 [
-                  ['shrink', '넘칠 때만 축소'],
-                  ['same', repeat ? '칸에 맞추기' : '같은 비율로 조절'],
-                  ['each', '각 칸에 맞추기'],
+                  ['shrink', t('넘칠 때만 축소')],
+                  ['same', repeat ? t('칸에 맞추기') : t('같은 비율로 조절')],
+                  ['each', t('각 칸에 맞추기')],
                 ] as [string, string][]
               ).slice(0, repeat ? 2 : 3)}
             />
             <Pick
-              label="번호"
-              options={Object.entries(panelLabels)}
+              label={t('번호')}
+              options={Object.entries(panelLabels).map(([key, name]): [string, string] => [key, t(name)])}
               value={label}
               change={(v) => patch({ label: v as PanelSettings['label'] })}
             />
             {label !== 'none' && (
               <Numeric
-                name="번호 크기"
+                name={t('번호 크기')}
                 value={numberSize}
                 bounds={[1, limit, 1]}
                 change={(numberSize) => patch({ numberSize })}
@@ -288,19 +289,19 @@ export function ArrangePanels({ source, close, apply }: Props) {
         <div className="pl-actions">
           <button disabled={saving} onClick={reset}>
             <RotateCcw />
-            초기화
+            {t('초기화')}
           </button>
           <button disabled={saving} onClick={close}>
-            취소
+            {t('취소')}
           </button>
           <button
             className="pl-apply"
             disabled={!ready || saving}
             onClick={commit}
             aria-keyshortcuts="Control+Enter Meta+Enter"
-            data-ui-hint="" aria-description="배치하기 (⌘/Ctrl + Enter)"
+            data-ui-hint="" aria-description={t('배치하기 (⌘/Ctrl + Enter)')}
           >
-            {saving ? <LoaderCircle className="animate-spin" /> : <Check />}배치하기
+            {saving ? <LoaderCircle className="animate-spin" /> : <Check />}{t('배치하기')}
           </button>
         </div>
       </DialogContent>

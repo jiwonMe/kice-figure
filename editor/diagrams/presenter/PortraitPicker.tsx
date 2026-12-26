@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Check, Expand, Search, Star, UsersRound } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
@@ -22,7 +23,7 @@ function favorites(): PresenterPose[] {
     return []
   }
 }
-const labels: Record<string, string> = { '': '전체', saved: '즐겨찾기', ...portraitGroups }
+const labels: Record<string, string> = { '': tr('전체'), saved: tr('즐겨찾기'), ...Object.fromEntries(Object.entries(portraitGroups).map(([k, v]) => [k, tr(v)])) }
 type Props = {
   mark: Presenter
   choose: (pose: PresenterPose) => void
@@ -72,7 +73,7 @@ function PortraitGrid({ items, facing, selected, focus, click, apply, wide, save
     <div
       className="portrait-list scroll"
       role="group"
-      aria-label="인물 고르기"
+      aria-label={tr('인물 고르기')}
       ref={ref}
       onPointerLeave={() => focus()}
       onBlur={(e) => {
@@ -85,9 +86,9 @@ function PortraitGrid({ items, facing, selected, focus, click, apply, wide, save
           <button
             type="button"
             key={pose}
-            title={q.title}
+            title={tr(q.title)}
             data-portrait={pose}
-            aria-label={q.title}
+            aria-label={tr(q.title)}
             aria-pressed={selected === pose}
             tabIndex={current === pose ? 0 : -1}
             onPointerEnter={(e) => {
@@ -99,7 +100,7 @@ function PortraitGrid({ items, facing, selected, focus, click, apply, wide, save
             onDoubleClick={() => apply?.(pose)}
           >
             <PortraitPreview pose={pose} facing={facing} texture={false} />
-            {wide && <span className="portrait-tile-name">{q.title}</span>}
+            {wide && <span className="portrait-tile-name">{tr(q.title)}</span>}
             {saved.includes(pose) && <Star className="portrait-saved" size={12} fill="currentColor" />}
             {selected === pose && <Check className="portrait-selected" size={13} strokeWidth={2.5} />}
           </button>
@@ -144,11 +145,11 @@ export function PortraitPicker({ mark: m, choose }: Props) {
     if (!open) select(m.pose)
   }, [m.pose, open])
   const field = (wide: boolean) => (
-    <div className="portrait-search" data-property-name={wide ? undefined : '인물 검색'} data-property-kind="text">
+    <div className="portrait-search" data-property-name={wide ? undefined : tr('인물 검색')} data-property-kind="text">
       <Search size={14} />
       <SearchField
-        name={wide ? '확대 목록에서 인물 검색' : '인물 검색'}
-        placeholder={wide ? '이름, 동작, 과목, 문항 번호로 검색' : '동작, 과목, 연도'}
+        name={wide ? tr('확대 목록에서 인물 검색') : tr('인물 검색')}
+        placeholder={wide ? tr('이름, 동작, 과목, 문항 번호로 검색') : tr('동작, 과목, 연도')}
         value={query}
         onValueChange={(q) => {
           search(q)
@@ -193,15 +194,15 @@ export function PortraitPicker({ mark: m, choose }: Props) {
     ) : (
       <div role="status" className="portrait-empty">
         {favoriteOnly && !saved.length
-          ? '별을 눌러 자주 쓰는 인물을 모아 보세요.'
-          : '조건에 맞는 인물이 없습니다.'}
+          ? tr('별을 눌러 자주 쓰는 인물을 모아 보세요.')
+          : tr('조건에 맞는 인물이 없습니다.')}
         <button
           onClick={() => {
             filter('')
             search('')
           }}
         >
-          전체 인물 보기
+          {tr('전체 인물 보기')}
         </button>
       </div>
     )
@@ -217,14 +218,14 @@ export function PortraitPicker({ mark: m, choose }: Props) {
       ink={m.ink}
       shading={m.shading}
       texture={m.texture}
-      alt={p.title}
+      alt={tr(p.title)}
     />
   )
   const saveFavorite = (
     <button
       type="button"
-      aria-label="인물 즐겨찾기"
-      data-ui-hint={starred ? '즐겨찾기 해제' : '즐겨찾기에 추가'}
+      aria-label={tr('인물 즐겨찾기')}
+      data-ui-hint={starred ? tr('즐겨찾기 해제') : tr('즐겨찾기에 추가')}
       aria-pressed={starred}
       onClick={star}
     >
@@ -234,8 +235,8 @@ export function PortraitPicker({ mark: m, choose }: Props) {
   const detail = (
     <>
       <div className="portrait-caption">
-        <strong data-ui-hint={p.title} data-hint-overflow="">
-          {p.title}
+        <strong data-ui-hint={tr(p.title)} data-hint-overflow="">
+          {tr(p.title)}
         </strong>
         {open && (
           <span>
@@ -254,8 +255,8 @@ export function PortraitPicker({ mark: m, choose }: Props) {
         <button
           type="button"
           className="portrait-preview"
-          aria-label="인물 목록 크게 보기"
-          data-ui-hint="크게 보고 인물 교체하기"
+          aria-label={tr('인물 목록 크게 보기')}
+          data-ui-hint={tr('크게 보고 인물 교체하기')}
           aria-haspopup="dialog"
           onClick={fullGallery}
         >
@@ -266,7 +267,7 @@ export function PortraitPicker({ mark: m, choose }: Props) {
           {detail}
           <div>
             <button type="button" onClick={fullGallery} aria-haspopup="dialog">
-              <UsersRound size={13} /> 전체 보기
+              <UsersRound size={13} />{tr(' 전체 보기')}
             </button>
             {saveFavorite}
           </div>
@@ -275,7 +276,7 @@ export function PortraitPicker({ mark: m, choose }: Props) {
       <div className="portrait-filters">
         {field(false)}
         <SearchSelect
-          aria-label="인물 분류"
+          aria-label={tr('인물 분류')}
           value={group}
           onValueChange={(v) => {
             filter(v)
@@ -291,7 +292,7 @@ export function PortraitPicker({ mark: m, choose }: Props) {
       </div>
       <div className="portrait-match-count" aria-live="polite">
         <span>
-          {items.length}개{group || query ? ' / ' + poses.length + '개' : ''}
+          {tr('{0}개{1}', items.length, group || query ? tr(' / {0}개', poses.length) : '')}
         </span>
         <button
           onClick={() => {
@@ -301,7 +302,7 @@ export function PortraitPicker({ mark: m, choose }: Props) {
           aria-pressed={favoriteOnly}
         >
           <Star />
-          즐겨찾기 {saved.length}
+          {tr('즐겨찾기 {0}', saved.length)}
         </button>
       </div>
       {results()}
@@ -321,13 +322,13 @@ export function PortraitPicker({ mark: m, choose }: Props) {
         >
           <DialogTitle>
             <UsersRound />
-            기출 인물 삽화 <span>{items.length}</span>
+            {tr('기출 인물 삽화 ')}<span>{items.length}</span>
           </DialogTitle>
           <DialogDescription className="sr-only">
-            인물을 골라 미리 보고 두 번 클릭해 변경합니다. 방향키로도 살펴볼 수 있습니다.
+            {tr('인물을 골라 미리 보고 두 번 클릭해 변경합니다. 방향키로도 살펴볼 수 있습니다.')}
           </DialogDescription>
           {field(true)}
-          <div className="portrait-tabs scroll" role="group" aria-label="역할로 찾기">
+          <div className="portrait-tabs scroll" role="group" aria-label={tr('역할로 찾기')}>
             {Object.entries(labels).map(([k, t]) => (
               <button
                 key={k}
@@ -368,7 +369,7 @@ export function PortraitPicker({ mark: m, choose }: Props) {
                   ))}
               </div>
               <button className="portrait-apply" disabled={!current} onClick={() => current && apply(current)}>
-                {current === m.pose ? '선택 완료' : '이 인물로 변경'}
+                {current === m.pose ? tr('선택 완료') : tr('이 인물로 변경')}
               </button>
             </aside>
           </div>

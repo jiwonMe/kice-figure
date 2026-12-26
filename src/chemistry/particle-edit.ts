@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {ParticleItem, ParticleSceneMark} from "./particle-types.js";
 import {particleLayout} from "./particle-geometry.js";
 import {address, type Sheet} from "../workspace/sheet.js";
@@ -125,22 +126,22 @@ export function particleSheet(m: ParticleSceneMark, base: Path): Sheet {
             y = row + j,
             where = address(y, x),
             v = raw.trim();
-          if (x > 6 || y > 10000) throw Error(where + " 범위를 확인하세요.");
+          if (x > 6 || y > 10000) throw Error(tr('{0} 범위를 확인하세요.', where));
           while (items.length <= y) items.push({id: nextId(items, "P"), x: 0, y: 0, species: m.species[0].id});
           const q = items[y];
           if (x === 0) {
-            if (v !== q.id) throw Error(where + " 입자 ID는 연결에 쓰입니다.");
+            if (v !== q.id) throw Error(tr('{0} 입자 ID는 연결에 쓰입니다.', where));
           } else if (x === 1) {
-            if (!m.species.some((t) => t.id === v)) throw Error(where + " 등록된 입자 종류를 입력하세요.");
+            if (!m.species.some((t) => t.id === v)) throw Error(tr('{0} 등록된 입자 종류를 입력하세요.', where));
             q.species = v;
           } else if (x === 4 || x === 5) {
-            if (x === 4 && v && !m.frames?.some((t) => t.id === v)) throw Error(where + " 등록된 구역을 입력하세요.");
+            if (x === 4 && v && !m.frames?.some((t) => t.id === v)) throw Error(tr('{0} 등록된 구역을 입력하세요.', where));
             const key = x === 4 ? "frame" : "cluster";
             if (v) q[key] = v;
             else delete q[key];
           } else if (x === 6 && !v) delete q.radius;
           else {
-            if (!v || !Number.isFinite(+v) || (x === 6 && +v <= 0)) throw Error(where + " 수치를 확인하세요.");
+            if (!v || !Number.isFinite(+v) || (x === 6 && +v <= 0)) throw Error(tr('{0} 수치를 확인하세요.', where));
             q[x === 2 ? "x" : x === 3 ? "y" : "radius"] = +v;
           }
         }),

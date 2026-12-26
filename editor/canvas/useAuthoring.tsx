@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { outlineEdges } from '../../src/graphics/snap/outline'
 import type { Boundary, Snap } from '../../src/graphics/snap/pick'
 import { pointMagnet, type PointKeys as Keys } from './snapping/point'
@@ -29,6 +30,7 @@ import { isDrawTool, round, type Tool } from '../model'
 import { Badge, formatSize, GuideLines } from './GripPrimitives'
 import { DrawingPreview } from '../drawing/DrawingPreview'
 import type { GuideLine } from './gizmo-alignment'
+import { outerSide } from '../../src/drawing/length-arc'
 
 type Press = PointerEvent<HTMLDivElement>
 type Target = Point & { lines: GuideLine[]; pin?: Pin; snap?: Snap }
@@ -114,7 +116,7 @@ function PenPreview({
         ))}
       </g>
       {hover && <GuideLines lines={hover.lines} z={z} />}
-      {closing && <Badge x={closing.x * z} y={closing.y * z - 24} text="경로 닫기" />}
+      {closing && <Badge x={closing.x * z} y={closing.y * z - 24} text={t('경로 닫기')} />}
     </g>
   )
 }
@@ -196,7 +198,7 @@ export function useAuthoring({
     const path = curvePath(points)
     return {
       id: '@pen',
-      label: '펜 경로',
+      label: t('펜 경로'),
       kind: 'line',
       path,
       edges: outlineEdges(path, 0.012 / z),
@@ -250,7 +252,7 @@ export function useAuthoring({
     if (resume) {
       if (points.length > 1 || closed) extend(resume.focus, resume.change(points, closed), resume.layer)
       else cancel()
-    } else add(decorate(outlineMark(points, closed, '펜 경로', unit), style, unit), false)
+    } else add(decorate(outlineMark(points, closed, t('펜 경로'), unit), style, unit), false)
     clear()
   }
   const undo = () => {
@@ -295,7 +297,7 @@ export function useAuthoring({
     if (keys.shiftKey && anchor) return { ...(snap ? snap.at : constrain(p, anchor)), lines: [], snap }
     const q = snapToInk(p, bounds.current, points, z, keys, pins.current, rulers, snap)
     if (!points.length && !keys.altKey && q.pin?.end && q.pin.layer === id)
-      q.pin = { ...q.pin, name: q.pin.name + ' · 이어 그리기' }
+      q.pin = { ...q.pin, name: t('{0} · 이어 그리기', q.pin.name) }
     return q
   }
   function move(p: Point, keys: Keys) {
@@ -382,7 +384,7 @@ export function useAuthoring({
           if (samples.length < 2) return
           const closed = samples.length > 5 && length(samples[0], samples.at(-1)!) * z < 7
           const knots = pencilKnots(samples, z, closed)
-          add(decorate(outlineMark(knots, closed && knots.length >= 3, '연필 경로', unit), style, unit), false)
+          add(decorate(outlineMark(knots, closed && knots.length >= 3, t('연필 경로'), unit), style, unit), false)
         },
       }
     }
@@ -412,9 +414,16 @@ export function useAuthoring({
         (event.altKey && tool === 'rule') || (event.altKey && (tool === 'rect' || tool === 'strataBox')),
       )
       const mark = makeDrawing(tool, x, y, u, v, unit, style, event.shiftKey, event.altKey)
+      const arc = mark.type === 'drawingGuide' ? mark.guides?.[0] : undefined
+      if (arc?.kind === 'lengthArc') {
+        // Sides may be one polygon or separate strokes on other layers.
+        const right = outerSide({ x, y }, { x: x + u, y: y + v }, surfaces.current(), 1.5 / z) > 0
+        if (right === event.altKey) delete arc.invert
+        else arc.invert = true
+      }
       const label =
         mark.type === 'pendulum'
-          ? '실 ' + formatSize(mark.length) + ' · 수직 기준 ' + formatSize(mark.positions[0].angle) + '°'
+          ? t('실 {0} · 수직 기준 {1}°', formatSize(mark.length), formatSize(mark.positions[0].angle))
           : line
             ? formatSize(Math.hypot(u, v)) + ' · ' + formatSize((-Math.atan2(v, u) * 180) / Math.PI) + '°'
             : tool === 'circle'
@@ -549,18 +558,17 @@ export function useAuthoring({
       {tool === 'pen' && points.length ? (
         <>
           <span>
-            {resume ? '이어 그리기 · ' : ''}
-            {total}개 점
+            {t('{0}{1}개 점', resume ? t('이어 그리기 · ') : '', total)}
           </span>
-          <button data-ui-hint="" aria-label="마지막 점 취소 (Backspace)" onClick={undo}>
+          <button data-ui-hint="" aria-label={t('마지막 점 취소 (Backspace)')} onClick={undo}>
             <Undo2 />
           </button>
           <button disabled={total < 3} onClick={() => finish(true)}>
-            경로 닫기
+            {t('경로 닫기')}
           </button>
           <button disabled={total < 2} onClick={() => finish()}>
             <Check />
-            완료
+            {t('완료')}
             <CornerDownLeft />
           </button>
         </>
@@ -568,7 +576,7 @@ export function useAuthoring({
         <span>{hint}</span>
       )}
       {usesPoints && <PointSnapSwitch />}
-      <button data-ui-hint="" aria-label="그리기 취소 (Esc)" onClick={close}>
+      <button data-ui-hint="" aria-label={t('그리기 취소 (Esc)')} onClick={close}>
         <X />
       </button>
     </div>

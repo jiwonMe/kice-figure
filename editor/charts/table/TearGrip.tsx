@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { useRef, useState, type PointerEvent } from 'react'
 import { Scissors } from 'lucide-react'
 import { address } from '../../../src/workspace/cell-address'
@@ -72,13 +73,13 @@ export function TearGrip({ s, z, tear, layout }: Props) {
             />
           </svg>
           <span className="tear-tip" style={{ left: pending.x * z, top: pending.y * z }}>
-            {pending.key}부터 가리기
+            {tr('{0}부터 가리기', pending.key)}
           </span>
         </>
       )}
       {layout.handles.map((q) => {
         const id = keys[q.index],
-          label = '찢김 시작점 ' + id
+          label = tr('찢김 시작점 {0}', id)
         return (
           <button
             key={q.index}
@@ -88,7 +89,7 @@ export function TearGrip({ s, z, tear, layout }: Props) {
             aria-label={label}
             data-table-selection=""
             data-ui-hint={label}
-            aria-description="셀 경계로 끌기 · 방향키 이동 · Shift로 축 고정 · Delete로 해제"
+            aria-description={tr('셀 경계로 끌기 · 방향키 이동 · Shift로 축 고정 · Delete로 해제')}
             style={{ left: q.x * z, top: q.y * z }}
             onPointerDown={(e) => {
               if (!e.isPrimary || e.button !== 0) return

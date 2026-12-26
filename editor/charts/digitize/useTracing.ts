@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { useState } from 'react'
 import { findAxes, type Ink, type PlotBox } from '../../../src/charts/digitize/ink'
 import type { PickedTrace, TraceMethod, AxisMode } from '../../../src/charts/digitize/chart'
@@ -59,7 +60,7 @@ export function useTracing(ink: Ink) {
   function resetBox() {
     const { box, mode } = fresh(ink, axes)
     record({ box, mode })
-    if (!axes) tell('축을 찾지 못했습니다. 모서리를 끌어 범위를 지정하세요.')
+    if (!axes) tell(tr('축을 찾지 못했습니다. 모서리를 끌어 범위를 지정하세요.'))
   }
   function patch(id: string, values?: Partial<PickedTrace>) {
     record({
@@ -93,14 +94,14 @@ export function useTracing(ink: Ink) {
       return
     }
     if (Math.hypot(last.x - p.x, last.y - p.y) < 2) {
-      tell('조금 더 떨어진 지점을 찍어 주세요.')
+      tell(tr('조금 더 떨어진 지점을 찍어 주세요.'))
       return
     }
     let knots = [...pending, p]
     if (tool === 'curve') {
       const path = followStroke(ink, last, p, step.box)
       if (!path) {
-        tell('선이 끊겨 있어요. 선 위의 가까운 점을 찍거나 직선 도구를 선택하세요.')
+        tell(tr('선이 끊겨 있어요. 선 위의 가까운 점을 찍거나 직선 도구를 선택하세요.'))
         return
       }
       const segment = fitStroke(path, Math.max(1.2, Math.max(ink.width, ink.height) * 0.0017))

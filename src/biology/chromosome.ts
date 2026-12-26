@@ -44,9 +44,12 @@ export function chromosomeSet(m: ChromosomeSetMark) {
         p.path(rod.ends, w, fill);
         centromere(rod.center);
       }
+      // More distal segments take precedence, independently of input order.
+      const tips = item.loci.filter((l) => l.tip).sort((a, b) => Math.abs(a.y) - Math.abs(b.y));
+      for (const l of tips) p.path(l.tip, w, l.spec.tipFill);
       for (const {spec: l, targets} of item.loci)
         for (const t of targets) {
-          p.path(t.line, l.width ?? w);
+          if (item.half || t.sign === -1) p.path(t.line, l.width ?? w);
           notes.push(() => offsetLabel(p, t.label, t.pos, fs, t.dx));
         }
     } else {

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useState } from 'react'
 import { Calculator, Rows3 } from 'lucide-react'
 import { Numeric, Section } from '../properties/PropertyControls'
@@ -26,23 +27,23 @@ export function NormalTableControls({ mark: m, base, update }: { mark: TableMark
   const values = draft ?? labels.join(', ')
   const sequence = (v = start, d = step, k = n, key?: string) => save(zSteps(v, d, k), digits, key)
   return (
-    <Section name="표준정규분포표">
+    <Section name={t('표준정규분포표')}>
       {regular && n > 0 && (
         <>
           <Numeric
-            name="처음 z"
+            name={t('처음 z')}
             value={start}
             bounds={[0, 9, 0.1]}
             change={(v, key) => sequence(v, step, n, key)}
           />
           <Numeric
-            name="z 간격"
+            name={t('z 간격')}
             value={step}
             bounds={[0.001, 3, 0.1]}
             change={(v, key) => sequence(start, Math.max(0.001, v), n, key)}
           />
           <Numeric
-            name="값 개수"
+            name={t('값 개수')}
             value={n}
             bounds={[1, 40, 1]}
             change={(v, key) => sequence(start, step, v, key)}
@@ -50,13 +51,13 @@ export function NormalTableControls({ mark: m, base, update }: { mark: TableMark
         </>
       )}
       {valid && n > 0 && (
-        <Numeric name="소수 자릿수" value={digits} bounds={[1, 6, 1]} change={(v, key) => save(labels, v, key)} />
+        <Numeric name={t('소수 자릿수')} value={digits} bounds={[1, 6, 1]} change={(v, key) => save(labels, v, key)} />
       )}
       <label className="text-xs text-muted-foreground">
-        행별 z값
+        {t('행별 z값')}
         <textarea
           className="kit-data mt-1"
-          aria-label="행별 z값"
+          aria-label={t('행별 z값')}
           rows={2}
           value={values}
           onChange={(e) => {
@@ -80,12 +81,12 @@ export function NormalTableControls({ mark: m, base, update }: { mark: TableMark
       <div className="science-row">
         <button onClick={() => save(values.trim().split(/[,\s]+/))}>
           <Calculator />
-          확률 다시 계산
+          {t('확률 다시 계산')}
         </button>
         {!regular && (
           <button onClick={() => save(zSteps(0.5, 0.5, 6))}>
             <Rows3 />
-            등간격
+            {t('등간격')}
           </button>
         )}
       </div>
@@ -96,8 +97,8 @@ export function NormalTableControls({ mark: m, base, update }: { mark: TableMark
       ) : (
         <p className="science-help">
           {draft == null && matches
-            ? '0에서 z까지의 확률입니다. z값을 쉼표나 줄바꿈으로 구분하세요.'
-            : '위 값을 확인하고 다시 계산하면 오른쪽 확률 열이 바뀝니다.'}
+            ? t('0에서 z까지의 확률입니다. z값을 쉼표나 줄바꿈으로 구분하세요.')
+            : t('위 값을 확인하고 다시 계산하면 오른쪽 확률 열이 바뀝니다.')}
         </p>
       )}
     </Section>

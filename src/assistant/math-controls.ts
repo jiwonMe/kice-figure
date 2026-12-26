@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {describeLocation} from "./math-branches.js";
 import {describeConditions} from "./math-relations.js";
 import type {Positions} from "../math/relations/locus.js";
@@ -105,11 +106,11 @@ export function editMathGrips(dsl: string, changes: [string, unknown][], positio
     const fields = object(patch) ? Object.keys(patch) : [];
     const motion = motions.get(id);
     if (!motion || !object(patch) || !fields.length || fields.length > 32)
-      throw Error(id + "의 연결값을 항목과 숫자로 지정하세요.");
+      throw Error(t('{0}의 연결값을 항목과 숫자로 지정하세요.', id));
     const group = motion.drives
       .map((d) => controlValues(source, id, d))
       .find((group) => fields.every((field) => group.some((c) => controlKey(c.input) === field)));
-    if (!group) throw Error(id + "의 이동 기준에 없는 연결값입니다. 해당 점의 입력 항목을 확인하세요.");
+    if (!group) throw Error(t('{0}의 이동 기준에 없는 연결값입니다. 해당 점의 입력 항목을 확인하세요.', id));
     for (const v of group) {
       const token = controlKey(v.input);
       // Include an unmodified second ratio term for the external-division check.
@@ -117,15 +118,15 @@ export function editMathGrips(dsl: string, changes: [string, unknown][], positio
       if (!selected && source.byId.get(v.input.owner)?.kind !== "Division") continue;
       const number = patch[token];
       if (selected && (typeof number !== "number" || !Number.isFinite(number)))
-        throw Error(token + "에 유한한 숫자를 입력하세요.");
+        throw Error(t('{0}에 유한한 숫자를 입력하세요.', token));
       const prev = collected.get(token);
       const raw = selected ? String(number) : undefined;
-      if (prev?.raw != null && raw != null && prev.raw !== raw) throw Error(token + "에 여러 값을 지정할 수 없습니다.");
+      if (prev?.raw != null && raw != null && prev.raw !== raw) throw Error(t('{0}에 여러 값을 지정할 수 없습니다.', token));
       for (const owner of [v.input.owner, v.input.peer]) {
         if (!owner) continue;
         const k = owner + "." + v.input.field;
         if (owners.has(k) && owners.get(k) !== token)
-          throw Error("같은 점의 좌표와 이동량을 동시에 변경할 수 없습니다.");
+          throw Error(t('같은 점의 좌표와 이동량을 동시에 변경할 수 없습니다.'));
         owners.set(k, token);
       }
       collected.set(token, {value: v, raw: raw ?? prev?.raw});

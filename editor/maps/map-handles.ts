@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { editablePoint } from '../../src/maps/pin-selection'
 import { pinGauges } from '../../src/maps/pin-grips'
 import { categoryKey } from '../../src/maps/categories/key'
@@ -144,8 +145,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           'graticule',
           String(i),
           at,
-          degreeText(g) + (lat ? ' 위선 위치' : ' 경선 위치'),
-          '이동 1° · Shift 5° · Ctrl/⌘ 0.01°',
+          degreeText(g) + (lat ? t(' 위선 위치') : t(' 경선 위치')),
+          t('이동 1° · Shift 5° · Ctrl/⌘ 0.01°'),
           degreeText(g),
           { angle: lat ? 0 : 90 },
           lat ? 'ns-resize' : 'ew-resize',
@@ -155,20 +156,20 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           'graticuleLabel',
           String(i),
           label,
-          text + ' 위경선 기호',
-          '기호 이동 · Shift 방향 고정 · 두 번 클릭해 이름 수정',
+          t('{0} 위경선 기호', text),
+          t('기호 이동 · Shift 방향 고정 · 두 번 클릭해 이름 수정'),
           degreeText(g),
           { width: label.w, height: label.h, angle:label.angle },
         )
       if (text && !coordinateGrid(m)){
         const knob=captionHandle(label,1/z,m)
-        grip('graticuleAngle',String(i),knob,text+' 위경선 기호 회전',
-          '회전 · Shift 15° · Ctrl/⌘ 0.1°',f(label.angle)+'°',{angle:label.angle,dx:knob.sign},'grab')
+        grip('graticuleAngle',String(i),knob,t('{0} 위경선 기호 회전', text),
+          t('회전 · Shift 15° · Ctrl/⌘ 0.1°'),f(label.angle)+'°',{angle:label.angle,dx:knob.sign},'grab')
       }
       for (const end of ends) {
         grip(end.part,String(i),end,
-          degreeText(g)+(end.i?' 기준선 끝점':' 기준선 시작점'),
-          '구간 조절 · Shift 5° · Ctrl/⌘ 0.01°',f(end.degrees)+'°',{ angle:lat?0:90 },lat?'ew-resize':'ns-resize')
+          degreeText(g)+(end.i?t(' 기준선 끝점'):t(' 기준선 시작점')),
+          t('구간 조절 · Shift 5° · Ctrl/⌘ 0.01°'),f(end.degrees)+'°',{ angle:lat?0:90 },lat?'ew-resize':'ns-resize')
       }
     }
   const windLegend = windKey(m.windStyle)
@@ -177,8 +178,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       'windKey',
       '',
       center(windLegend.box),
-      '풍향 범례',
-      '끌어서 이동 · 지도 편집에서 문구 수정',
+      t('풍향 범례'),
+      t('끌어서 이동 · 지도 편집에서 문구 수정'),
       location(windLegend.box),
       { width: windLegend.box.width, height: windLegend.box.height },
     )
@@ -188,26 +189,26 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       'pieKey',
       '',
       center(key.box),
-      '구성비 범례',
-      '끌어서 이동 · 두 번 클릭해 항목 이름 수정',
+      t('구성비 범례'),
+      t('끌어서 이동 · 두 번 클릭해 항목 이름 수정'),
       location(key.box),
       { width: key.box.width, height: key.box.height },
     )
   const scaleKey = pinLegendLayout(m)
   if (scaleKey)
-    grip('pinLegend', '', center(scaleKey), '지점 범례', '범례 이동 · Shift 방향 고정', location(scaleKey), {
+    grip('pinLegend', '', center(scaleKey), t('지점 범례'), t('범례 이동 · Shift 방향 고정'), location(scaleKey), {
       width: scaleKey.width,
       height: scaleKey.height,
     })
   const category=categoryKey(m)
   if(category){
     const b=category.box
-    grip('categoryLegend','',center(b),'분류 범례 이동','테두리를 끌어 이동 · 두 번 클릭해 글자 수정',location(b),{width:b.width,height:b.height})
-    grip('categorySize','',{x:b.x+b.width,y:b.y+b.height},'분류 범례 크기','글자와 견본 크기 조정 · Shift 정수 단위',f(category.layout.fs)+' px',{},'nwse-resize')
+    grip('categoryLegend','',center(b),t('분류 범례 이동'),t('테두리를 끌어 이동 · 두 번 클릭해 글자 수정'),location(b),{width:b.width,height:b.height})
+    grip('categorySize','',{x:b.x+b.width,y:b.y+b.height},t('분류 범례 크기'),t('글자와 견본 크기 조정 · Shift 정수 단위'),f(category.layout.fs)+' px',{},'nwse-resize')
   }
   const legend = legendBox(m)
   if (legend)
-    grip('legend', '', center(legend), '지도 범례', '범례를 끌어서 이동', location(legend), {
+    grip('legend', '', center(legend), t('지도 범례'), t('범례를 끌어서 이동'), location(legend), {
       width: legend.width,
       height: legend.height,
     })
@@ -215,14 +216,14 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
     const info = mapBarLayout(view)
     if (!info) return
     const { bar, width, rect } = info
-    const tag = detail == null ? '' : '확대도 ' + (detail + 1) + ' · '
+    const tag = detail == null ? '' : t('확대도 {0} · ', (detail + 1))
     const c = center(rect)
     grip(
       'scale',
       '',
       { x: c.x + offset.x, y: c.y + offset.y },
-      tag + '축척 위치',
-      '축척과 숫자를 함께 이동',
+      t('{0}축척 위치', tag),
+      t('축척과 숫자를 함께 이동'),
       location(bar),
       { width: rect.width, height: rect.height },
       'move',
@@ -232,8 +233,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       'km',
       '',
       { x: offset.x + bar.x + width, y: offset.y + bar.y },
-      tag + '축척 거리',
-      '축척 거리 지정 · Alt로 세밀하게 조절',
+      t('{0}축척 거리', tag),
+      t('축척 거리 지정 · Alt로 세밀하게 조절'),
       bar.km + ' km',
       { width },
       'ew-resize',
@@ -244,16 +245,16 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
   if (m.type === 'koreaMap') {
     for (const [i,q] of (m.lenses ?? []).entries()) {
       const origin = lensSource(m,q)
-      const name = '원형 확대도 ' + (i + 1) + ' · '
+      const name = t('원형 확대도 {0} · ', (i + 1))
       const size = q.radius * 2
       const diameter = origin.radius * 2
       const id = String(i)
       if (origin.visible)
-        grip('lensSource',id,origin,name+'원본 위치','작은 원을 끌어 확대할 지역 변경',location(origin),{width:diameter,height:diameter})
-      grip('lensMove',id,q,name+'창 이동','테두리를 끌어 확대도 이동',location(q),{width:size,height:size})
+        grip('lensSource',id,origin,t('{0}원본 위치', name),t('작은 원을 끌어 확대할 지역 변경'),location(origin),{width:diameter,height:diameter})
+      grip('lensMove',id,q,t('{0}창 이동', name),t('테두리를 끌어 확대도 이동'),location(q),{width:size,height:size})
       const a=q.radius / Math.SQRT2
-      grip('lensRadius',id,{x:q.x+a,y:q.y+a},name+'크기','확대 범위 고정 · Alt 배율 고정',f(size)+' px',{},'nwse-resize')
-      grip('lensZoom',id,{x:q.x+a,y:q.y-a},name+'배율','오른쪽 위로 끌어 확대 · Shift 0.5배씩',f(q.zoom)+'×',{},'nesw-resize')
+      grip('lensRadius',id,{x:q.x+a,y:q.y+a},t('{0}크기', name),t('확대 범위 고정 · Alt 배율 고정'),f(size)+' px',{},'nwse-resize')
+      grip('lensZoom',id,{x:q.x+a,y:q.y-a},t('{0}배율', name),t('오른쪽 위로 끌어 확대 · Shift 0.5배씩'),f(q.zoom)+'×',{},'nesw-resize')
     }
     const detail = m.districtView
     const link = detail && districtLink(m, detail)?.arrow
@@ -262,8 +263,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         'districtBend',
         'district',
         link.grip,
-        '확대 화살표',
-        '드래그하여 화살표 굽히기 · Shift 직선',
+        t('확대 화살표'),
+        t('드래그하여 화살표 굽히기 · Shift 직선'),
         f((detail?.bend ?? 0.16) * 100) + '%',
         { angle: (Math.atan2(link.dy, link.dx) * 180) / Math.PI },
       )
@@ -272,13 +273,13 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         'districtDock',
         'district',
         link.end,
-        '확대 화살촉',
-        '확대도 테두리를 따라 끌기 · Shift로 가운데 맞춤',
+        t('확대 화살촉'),
+        t('확대도 테두리를 따라 끌기 · Shift로 가운데 맞춤'),
         location(link.end),
       )
     for (const box of [...(m.insets ?? []), ...(detail ? [{ ...detail, area: 'district' as const }] : [])]) {
-      const name = box.area === 'district' ? '시군구 확대도' : insetTitle[box.area] + ' 삽도'
-      grip('inset', box.area, center(box), name + ' 위치', '테두리를 끌어서 ' + name + ' 이동', location(box), {
+      const name = box.area === 'district' ? t('시군구 확대도') : t('{0} 삽도', t(insetTitle[box.area]))
+      grip('inset', box.area, center(box), t('{0} 위치', name), t('테두리를 끌어서 {0} 이동', name), location(box), {
         width: box.width,
         height: box.height,
       })
@@ -286,8 +287,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         'corner',
         box.area,
         { x: box.x + box.width, y: box.y + box.height },
-        name + ' 크기',
-        '삽도 크기 · Shift로 비율 해제',
+        t('{0} 크기', name),
+        t('삽도 크기 · Shift로 비율 해제'),
         size(box),
         {},
         'nwse-resize',
@@ -305,9 +306,9 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           'bend',
           String(i),
           g.mid,
-          '경로 ' + (i + 1) + ' 휨',
-          '경로 가운데를 끌어 휘기 · Shift 5씩 · Alt 직선',
-          r.mode === 'curve' ? f(g.bend) : r.mode === 'straight' ? '직선' : '대권 경로',
+          t('경로 {0} 휨', (i + 1)),
+          t('경로 가운데를 끌어 휘기 · Shift 5씩 · Alt 직선'),
+          r.mode === 'curve' ? f(g.bend) : r.mode === 'straight' ? t('직선') : t('대권 경로'),
           { angle: g.angle },
         )
     }
@@ -318,14 +319,14 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
   const paths = !rows.length ? [] : m.type === 'koreaMap' ? koreaPaths(m) : worldPaths(m, rows)
   const items = overviewItems(m, mapItems(m, paths))
   function itemHandles(items: MapItem[], detail?: number) {
-    const head = detail == null ? '' : '확대도 ' + (detail + 1) + ' · '
+    const head = detail == null ? '' : t('확대도 {0} · ', (detail + 1))
     const put = (...params: Parameters<typeof grip>) => {
       const [part, id, at, label, tip, value, shape, cursor, target] = params
       grip(part, id, at, head + label, tip, value, shape, cursor, { ...target, detail })
     }
     for (const { id, x, y, pin } of items)
       if (pin) {
-        const name = pin.placeLabel?.text || pin.label || '지점 ' + (pinIndex(id) + 1)
+        const name = pin.placeLabel?.text || pin.label || t('지점 {0}', (pinIndex(id) + 1))
         const pos =
           f(Math.abs(pin.lat)) +
           '°' +
@@ -341,7 +342,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         const radius = area ? Math.max(16 / z, area.rx) : 0
         const dx = radius * Math.cos(angle),
           dy = radius * Math.sin(angle)
-        put('point', id, { x: x - dx, y: y - dy }, name + ' 위치', '경위도 이동 · ' + pos, pos, {
+        put('point', id, { x: x - dx, y: y - dy }, t('{0} 위치', name), t('경위도 이동 · {0}', pos), pos, {
           dx,
           dy,
           width: area?.rx ?? pin.radius ?? 5,
@@ -361,8 +362,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           }
           for (const a of pinGauges(m, pin, { x, y }, 1 / z)) {
             const angle = Math.atan2(a.direction.y, a.direction.x) * 180 / Math.PI
-            const label = a.part === 'pinCore' ? '안쪽 점 비율' : '점 반경'
-            grip(a.part, id, a.at, head + name + ' ' + label, a.title + ' · Alt 정밀 조절', a.value,
+            const label = a.part === 'pinCore' ? t('안쪽 점 비율') : t('점 반경')
+            grip(a.part, id, a.at, head + name + ' ' + label, t('{0} · Alt 정밀 조절', a.title), a.value,
               { angle, stem:a.stem }, a.cursor, { detail, normal:a.direction, scale:z })
             const gauge = handles[handles.length - 1]
             gauge.showFor = [id]
@@ -381,8 +382,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
             axis,
             id,
             at,
-            name + (twist ? ' 영역 회전' : axis === 'rx' ? ' 가로 반경' : ' 세로 반경'),
-            twist ? '범위 회전 · Shift로 15°씩' : '타원 축을 따라 크기 조절',
+            name + (twist ? t(' 영역 회전') : axis === 'rx' ? t(' 가로 반경') : t(' 세로 반경')),
+            twist ? t('범위 회전 · Shift로 15°씩') : t('타원 축을 따라 크기 조절'),
             twist ? f(area.angle ?? 0) + '°' : 'R ' + f(area[axis]),
             { angle: deg, width: d },
             twist ? 'grab' : 'crosshair',
@@ -400,8 +401,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
               'leaderTip',
               entry.id,
               p,
-              (entry.row.label ?? entry.id) + ' 지시선 끝점 ' + (tip + 1),
-              '구역 안에서 이동 · Shift 축 고정 · Alt 자동',
+              t('{0} 지시선 끝점 {1}', (entry.row.label ?? entry.id), (tip + 1)),
+              t('구역 안에서 이동 · Shift 축 고정 · Alt 자동'),
               location(p),
               {},
               'crosshair',
@@ -416,8 +417,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
             'hubLabel',
             entry.id,
             caption,
-            caption.label + ' 공통 기호',
-            '기호만 이동 · 더블클릭해 수정 · Shift 축 고정 · Alt 위치 초기화',
+            t('{0} 공통 기호', caption.label),
+            t('기호만 이동 · 더블클릭해 수정 · Shift 축 고정 · Alt 위치 초기화'),
             location(caption),
             { width: caption.box.width, height: caption.box.height, dx: caption.dx, dy: caption.dy },
           )
@@ -427,15 +428,15 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           'leaderJoint',
           entry.id,
           joint.elbow,
-          entry.row.leaderHub ? '공통 연결점' : '갈래 연결점',
-          entry.row.leaderHub ? '함께 옮기기 · Shift 방향 고정 · Alt 한 갈래 분리' : '끌어서 이동 · Shift 축 고정',
+          entry.row.leaderHub ? t('공통 연결점') : t('갈래 연결점'),
+          entry.row.leaderHub ? t('함께 옮기기 · Shift 방향 고정 · Alt 한 갈래 분리') : t('끌어서 이동 · Shift 축 고정'),
           location(joint.elbow),
           { arms: arms(entry), fork: true, angle: (Math.atan2(joint.dir.y, joint.dir.x) * 180) / Math.PI },
         )
         continue
       }
       if (entry.pin?.windRose && m.windStyle) {
-        const name = entry.pin.label || '지점 ' + (pinIndex(entry.id) + 1)
+        const name = entry.pin.label || t('지점 {0}', (pinIndex(entry.id) + 1))
         const { g, grips } = windControls(m.windStyle, entry.pin.windRose, entry, z)
         for (const c of grips) {
           if ((c.part === 'windValue' || c.part === 'windZero') && g.r * z < 58) continue
@@ -444,7 +445,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
             entry.id,
             c,
             name + ' ' + c.title,
-            c.part === 'windValue' ? '드래그 · Shift 1%씩 · Alt 합계 유지' : c.hint,
+            c.part === 'windValue' ? t('드래그 · Shift 1%씩 · Alt 합계 유지') : c.hint,
             c.value,
             { width: c.size ?? 0, angle: c.angle, stem: c.stem },
             c.cursor,
@@ -453,7 +454,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         }
       }
       if (entry.pin?.pie && m.pieStyle) {
-        const name = entry.pin.label || '지점 ' + (pinIndex(entry.id) + 1)
+        const name = entry.pin.label || t('지점 {0}', (pinIndex(entry.id) + 1))
         for (const c of pieControls(m.pieStyle, entry.pin.pie, entry, z).grips)
           put(
             c.part,
@@ -474,8 +475,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           'placeLabel',
           entry.id,
           center(b),
-          site.row.label + ' 지명',
-          '끌어서 이동 · Shift 방향 고정 · Alt 초기화 · 두 번 클릭해 수정',
+          t('{0} 지명', site.row.label),
+          t('끌어서 이동 · Shift 방향 고정 · Alt 초기화 · 두 번 클릭해 수정'),
           site.row.label ?? '',
           { width: b.width, height: b.height, dx: site.dx, dy: site.dy },
         )
@@ -487,8 +488,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           'readout',
           entry.id,
           center(valueBox),
-          (entry.pin.label || '지점 ' + (pinIndex(entry.id) + 1)) + ' 수치 상자',
-          '끌어서 이동 · Shift 방향 고정 · Alt 초기화 · 두 번 클릭해 수정',
+          t('{0} 수치 상자', (entry.pin.label || t('지점 {0}', (pinIndex(entry.id) + 1)))),
+          t('끌어서 이동 · Shift 방향 고정 · Alt 초기화 · 두 번 클릭해 수정'),
           readoutText(entry.pin),
           { width: valueBox.width, height: valueBox.height },
         )
@@ -499,8 +500,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         'label',
         entry.id,
         center(b),
-        (text || '설명 카드') + ' 라벨',
-        '끌어서 이동 · 더블클릭해 수정 · Alt 자동 지시선 끄기',
+        t('{0} 라벨', (text || t('설명 카드'))),
+        t('끌어서 이동 · 더블클릭해 수정 · Alt 자동 지시선 끄기'),
         '↔ ' + f(entry.dx) + '  ↕ ' + f(entry.dy),
         {
           width: b.width,
@@ -516,8 +517,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           'leaderJoint',
           entry.id,
           leader.elbow,
-          text + ' 지시선 연결점',
-          '꺾이는 위치 · Shift ¼씩 · Alt 자동',
+          t('{0} 지시선 연결점', text),
+          t('꺾이는 위치 · Shift ¼씩 · Alt 자동'),
           f(leader.run),
           {
             fork: entry.row.leaderStyle === 'fork',
@@ -534,8 +535,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           'cardWidth',
           entry.id,
           { x: b.x + b.width, y: q.y },
-          tag + ' 카드 너비',
-          '상자 오른쪽을 끌어 줄 바꿈 · Alt 양쪽',
+          t('{0} 카드 너비', tag),
+          t('상자 오른쪽을 끌어 줄 바꿈 · Alt 양쪽'),
           f(b.width),
           {},
           'ew-resize',
@@ -547,8 +548,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
             'cardTitleGap',
             entry.id,
             { x: q.x + x, y: q.y + y },
-            tag + ' 제목 아래 간격',
-            '위아래로 끌어 제목 간격 · Shift 정수 · Alt 초기화',
+            t('{0} 제목 아래 간격', tag),
+            t('위아래로 끌어 제목 간격 · Shift 정수 · Alt 초기화'),
             f(gap),
             { height: gap },
             'ns-resize',
@@ -562,8 +563,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
             'cardDock',
             entry.id,
             { x: q.x + x, y: q.y + y },
-            tag + ' 지시선 연결 위치',
-            '변을 따라 옮기기 · Shift ¼씩 · Alt 자동',
+            t('{0} 지시선 연결 위치', tag),
+            t('변을 따라 옮기기 · Shift ¼씩 · Alt 자동'),
             f(dock.at * 100) + '%',
             { angle },
             'grab',
@@ -574,8 +575,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
             'cardBadge',
             entry.id,
             { x: q.x + badge.x, y: q.y + badge.y },
-            tag + ' 카드 번호',
-            '번호 이동 · Shift 모서리 맞춤',
+            t('{0} 카드 번호', tag),
+            t('번호 이동 · Shift 모서리 맞춤'),
             tag,
             { width: badge.r },
           )
@@ -587,7 +588,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
   if (m.type === 'worldMap' && !coordinateGrid(m))
     m.enlargements?.forEach((b, i) => {
       if (!onGlobe(m, b.lon, b.lat)) return
-      const tag = '확대도 ' + (i + 1)
+      const tag = t('확대도 {0}', (i + 1))
       const source = visibleSource(m, b)
       boxes.push({ x: x + b.x, y: y + b.y, w: b.width, h: b.height })
       const frame = (box: MapBox, small: boolean) => {
@@ -595,8 +596,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           small ? 'detailSource' : 'detailWindow',
           String(i),
           center(box),
-          tag + (small ? ' 범위 이동' : ' 위치'),
-          small ? '전도에서 확대 범위 이동 · Shift 방향 고정' : '테두리로 확대도 이동 · Shift 방향 고정',
+          tag + (small ? t(' 범위 이동') : t(' 위치')),
+          small ? t('전도에서 확대 범위 이동 · Shift 방향 고정') : t('테두리로 확대도 이동 · Shift 방향 고정'),
           location(box),
           {
             width: box.width,
@@ -610,8 +611,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
           small ? 'detailZoom' : 'detailCorner',
           String(i),
           { x: box.x + box.width, y: box.y + box.height },
-          tag + (small ? ' 배율' : ' 크기'),
-          small ? '확대 범위 조절 · 중심 고정' : '확대도 크기 · Shift 비율 해제',
+          tag + (small ? t(' 배율') : t(' 크기')),
+          small ? t('확대 범위 조절 · 중심 고정') : t('확대도 크기 · Shift 비율 해제'),
           small ? f(b.zoom) + '×' : size(box),
           {},
           'nwse-resize',
@@ -623,8 +624,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         'detailRound',
         String(i),
         radiusHandle(b, 1 / z),
-        tag + ' 모서리 반경',
-        '모서리 반경 조절 · Shift 4단위 맞춤',
+        t('{0} 모서리 반경', tag),
+        t('모서리 반경 조절 · Shift 4단위 맞춤'),
         f(cornerOf(b)),
         {},
         'nwse-resize',
@@ -634,17 +635,17 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
     })
   // Keep a stable order across live previews, including the original SE grip.
   for (const [u, v, side] of [
-    [0, 0, '왼쪽 위 '],
-    [1, 0, '오른쪽 위 '],
-    [0, 1, '왼쪽 아래 '],
+    [0, 0, t('왼쪽 위 ')],
+    [1, 0, t('오른쪽 위 ')],
+    [0, 1, t('왼쪽 아래 ')],
     [1, 1, ''],
   ] as const)
     grip(
       'frame',
       '',
       { x: u * m.width, y: v * m.height },
-      side + '도곽 크기',
-      '지도 크기 · Shift 도곽만 · Alt 중심 기준',
+      t('{0}도곽 크기', side),
+      t('지도 크기 · Shift 도곽만 · Alt 중심 기준'),
       size(m),
       {},
       u === v ? 'nwse-resize' : 'nesw-resize',

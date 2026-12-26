@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { FigureMark } from '../../../src/types'
 import type { PresenterPose, PortraitLayer } from '../../../src/diagrams/presenter/types'
 import { poseInfo } from '../../../src/diagrams/presenter/geometry'
@@ -10,7 +11,7 @@ const pending = new Map<string, Promise<void>>()
 
 export function portraitDrawing(pose: PresenterPose): PortraitLayer[] {
   const drawing = art.get(pose)
-  if (!drawing) throw new Error('인물 원화를 불러오지 못했습니다. ' + poseInfo(pose).title)
+  if (!drawing) throw new Error(t('인물 원화를 불러오지 못했습니다. {0}', t(poseInfo(pose).title)))
   return drawing
 }
 
@@ -20,7 +21,7 @@ export async function loadPortrait(pose: PresenterPose) {
   if (portraitReady(pose)) return
   const pack = poseInfo(pose)?.pack
   const loader = chunks[`../../../src/diagrams/presenter/art/${pack}.json`]
-  if (!loader) throw new Error('등록되지 않은 인물 삽화입니다.')
+  if (!loader) throw new Error(t('등록되지 않은 인물 삽화입니다.'))
   let task = pending.get(pack)
   if (!task) {
     task = loader()

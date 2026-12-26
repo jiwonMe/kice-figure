@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {parseClipboard, clipboardField} from "../../workspace/sheet.js";
 import {countries, mapPlaces, placeName, lookupPlaces, type MapObject, type Place} from "../map-places.js";
 import {divisionParent} from "../division-index.js";
@@ -69,14 +70,14 @@ function qualify(m: MapObject, lookup: ReturnType<typeof lookupPlaces>, name: st
 const lookupCountry = lookupPlaces(countries);
 function explain(matches: Place[], withDivisions: boolean) {
   return matches.length
-    ? "이름이 겹칩니다. 코드를 입력하세요. " +
+    ? tr("이름이 겹칩니다. 코드를 입력하세요. ") +
         matches
           .slice(0, 4)
           .map((p) => placeName(p) + " (" + p.id + ")")
           .join(", ")
     : withDivisions
-      ? "현재 범위에서 주·도를 찾을 수 없습니다. 국가와 지역 코드를 확인하세요."
-      : "현재 지도의 범위와 행정 단위를 확인하세요.";
+      ? tr("현재 범위에서 주·도를 찾을 수 없습니다. 국가와 지역 코드를 확인하세요.")
+      : tr("현재 지도의 범위와 행정 단위를 확인하세요.");
 }
 /** Resolve the complete sheet before editing. A shared colour change affects
  * every member, so it is opt-in even when the table includes a fill column. */
@@ -88,14 +89,14 @@ export function readCategoryTable(m: MapObject, raw: string, options: ImportOpti
   const matrix = cells(raw);
   const header = isCategoryTable(raw);
   if (matrix.length > 5000 + Number(header)) {
-    errors.push("한 번에 5,000행까지 입력하세요.");
+    errors.push(tr("한 번에 5,000행까지 입력하세요."));
     return report;
   }
   const columns = header ? matrix[0].map(field) : (["name", "group", "fill", "label"] as Field[]);
   if (header) {
     for (const [i, k] of columns.entries()) {
-      if (!k && matrix[0][i].trim()) errors.push("알 수 없는 열입니다. " + matrix[0][i].trim());
-      if (k && columns.indexOf(k) !== i) errors.push("두 번 들어간 열입니다. " + matrix[0][i].trim());
+      if (!k && matrix[0][i].trim()) errors.push(tr("알 수 없는 열입니다. {0}", matrix[0][i].trim()));
+      if (k && columns.indexOf(k) !== i) errors.push(tr("두 번 들어간 열입니다. {0}", matrix[0][i].trim()));
     }
     if (errors.length) return report;
   }
@@ -114,13 +115,13 @@ export function readCategoryTable(m: MapObject, raw: string, options: ImportOpti
         ? val("parent")
         : "";
     const group = keyOf(val("group"));
-    const prefix = i + 1 + "행 · " + (name || "지역 없음") + " · ";
+    const prefix = tr("{0}행 · {1} · ", i + 1, name || tr("지역 없음"));
     if (row.some((v, j) => v.trim() && !columns[j])) {
-      errors.push(prefix + "열 이름과 순서를 확인하세요.");
+      errors.push(prefix + tr("열 이름과 순서를 확인하세요."));
       return;
     }
     if (!name || !group) {
-      errors.push(prefix + "지역과 분류를 모두 적으세요. 분류만 지우려면 - 를 입력하세요.");
+      errors.push(prefix + tr("지역과 분류를 모두 적으세요. 분류만 지우려면 - 를 입력하세요."));
       return;
     }
     const matches = qualify(m, lookup, name, parent);
@@ -131,13 +132,13 @@ export function readCategoryTable(m: MapObject, raw: string, options: ImportOpti
     const p = matches[0];
     const found = entries.get(p.id);
     if (found) {
-      errors.push(prefix + found.line + "행과 같은 지역입니다.");
+      errors.push(prefix + tr("{0}행과 같은 지역입니다.", found.line));
       return;
     }
     const value = val("fill");
     const fill = colorCode(value);
     if (value && !fill) {
-      errors.push(prefix + "색은 #777 또는 #777777처럼 적으세요.");
+      errors.push(prefix + tr("색은 #777 또는 #777777처럼 적으세요."));
       return;
     }
     const entry: CategoryEntry = {
@@ -152,20 +153,20 @@ export function readCategoryTable(m: MapObject, raw: string, options: ImportOpti
     if (!drafts.has(group)) drafts.set(group, {members: []});
     const draft = drafts.get(group)!;
     if (fill && draft.fill && fill !== draft.fill)
-      errors.push(prefix + group + "에 두 가지 색이 지정됐습니다. " + draft.members[0].line + "행부터 확인하세요.");
+      errors.push(prefix + tr("{0}에 두 가지 색이 지정됐습니다. {1}행부터 확인하세요.", group, draft.members[0].line));
     if (fill) draft.fill = fill;
     draft.members.push(entry);
   });
   if (!entries.size || errors.length) return report;
   if (drafts.size > 64) {
-    errors.push("분류를 64개 이하로 줄여 주세요.");
+    errors.push(tr("분류를 64개 이하로 줄여 주세요."));
     return report;
   }
   const seen = new Set<string>();
   for (const [text, {fill, members}] of drafts) {
     const existing = groups.slice(0, firstNew).filter((g) => keyOf(g.text) === text);
     if (existing.length > 1) {
-      errors.push(members[0].line + "행 · 기존 지도에서 같은 이름의 분류가 여러 개입니다. " + text);
+      errors.push(tr("{0}행 · 기존 지도에서 같은 이름의 분류가 여러 개입니다. {1}", members[0].line, text));
       continue;
     }
     let g = existing[0];
@@ -183,7 +184,7 @@ export function readCategoryTable(m: MapObject, raw: string, options: ImportOpti
     for (const row of members) row.group = g;
   }
   if (groups.length > 64)
-    errors.push("기존 분류를 포함해 64개까지 만들 수 있습니다. 사용하지 않는 분류를 합치거나 지워 주세요.");
+    errors.push(tr("기존 분류를 포함해 64개까지 만들 수 있습니다. 사용하지 않는 분류를 합치거나 지워 주세요."));
   if (errors.length) return report;
   report.added = groups.length - firstNew;
   const withData = patchRows(m, [...entries.keys()], (row) => {

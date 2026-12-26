@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchField } from '@/components/ui/search-field'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
@@ -108,7 +109,7 @@ export function MathExamples({ draft: d, load, page }: Props) {
     try {
       const sheet = (await readFigure(paper.id)).marks?.find((a: { type: string }) => a.type === 'mathDiagram')
       if (!pane.current?.isConnected) return
-      if (!sheet?.dsl) throw Error('이 그림은 기출 패널에서 열 수 있습니다.')
+      if (!sheet?.dsl) throw Error(t('이 그림은 기출 패널에서 열 수 있습니다.'))
       recordChoice(paper, 'open')
       load(sheet.dsl)
     } catch (e) {
@@ -168,20 +169,20 @@ export function MathExamples({ draft: d, load, page }: Props) {
       className="ms-examples"
       ref={pane}
       onKeyDown={keyboard}
-      aria-label="작도 예제"
+      aria-label={t('작도 예제')}
       data-escape-local={large ? '' : undefined}
     >
       <div className="ms-search" data-escape-local="">
         <Search />
         <SearchField
-          name="작도 예제 검색"
+          name={t('작도 예제 검색')}
           value={query}
-          placeholder="삼각형, 2028 19번, ㅍㅁㅅ"
+          placeholder={t('삼각형, 2028 19번, ㅍㅁㅅ')}
           onValueChange={(query) => filter({ query })}
         />
       </div>
       {!large && (
-        <div role="group" aria-label="작도 예제 종류" className="ms-example-groups">
+        <div role="group" aria-label={t('작도 예제 종류')} className="ms-example-groups">
           {groups.map((k) => (
             <button type="button" key={k} aria-pressed={group === k} onClick={() => filter({ group: k })}>
               {categories[k]}
@@ -191,16 +192,16 @@ export function MathExamples({ draft: d, load, page }: Props) {
       )}
       {!large && group === 'paper' && (
         <div className="ms-example-filters">
-          <SearchSelect aria-label="기출 학년도" value={year} onValueChange={(year) => filter({ year })}>
-            <option value="">전체 학년도</option>
+          <SearchSelect aria-label={t('기출 학년도')} value={year} onValueChange={(year) => filter({ year })}>
+            <option value="">{t('전체 학년도')}</option>
             {years.map((y) => (
               <option key={y} value={y}>
-                {y}학년도
+                {t('{0}학년도', y)}
               </option>
             ))}
           </SearchSelect>
-          <SearchSelect aria-label="기출 시험" value={exam} onValueChange={(exam) => filter({ exam })}>
-            <option value="">모든 시험</option>
+          <SearchSelect aria-label={t('기출 시험')} value={exam} onValueChange={(exam) => filter({ exam })}>
+            <option value="">{t('모든 시험')}</option>
             {Object.entries(exams).filter(([v]) => papers?.some(({ source }) => 'paper' in source && source.paper.exam === v)).map(([v, title]) => (
               <option value={v} key={v}>
                 {title}
@@ -213,24 +214,24 @@ export function MathExamples({ draft: d, load, page }: Props) {
       {large && entry ? (
         <div className="ms-example-detail">
           <div>
-            <button className="ms-back" onClick={back} data-ui-hint="목록으로 · Esc">
+            <button className="ms-back" onClick={back} data-ui-hint={t('목록으로 · Esc')}>
               <ArrowLeft />
-              목록
+              {t('목록')}
             </button>
             <span aria-live="polite">
               {active + 1} / {rows.length}
             </span>
             <button
-              aria-label="이전 예제"
-              data-ui-hint="이전 예제 · ←"
+              aria-label={t('이전 예제')}
+              data-ui-hint={t('이전 예제 · ←')}
               disabled={rows.length === 1}
               onClick={() => choose(active - 1)}
             >
               <ChevronLeft />
             </button>
             <button
-              aria-label="다음 예제"
-              data-ui-hint="다음 예제 · →"
+              aria-label={t('다음 예제')}
+              data-ui-hint={t('다음 예제 · →')}
               disabled={rows.length === 1}
               onClick={() => choose(active + 1)}
             >
@@ -241,12 +242,12 @@ export function MathExamples({ draft: d, load, page }: Props) {
             {entry.thumbnail ? <img alt={entry.title} src={entry.thumbnail} /> : <DraftingCompass />}
             <small>{entry.caption}</small>
             <h3>{entry.title}</h3>
-            {'paper' in entry.source && <p>{entry.source.paper.sub}</p>}
+            {'paper' in entry.source && <p>{t(entry.source.paper.sub)}</p>}
           </article>
           <button className="km-primary" disabled={busy} onClick={() => void open(entry)}>
-            {pending ? <LoaderCircle className="animate-spin" /> : <Check />}작도판에서 열기
+            {pending ? <LoaderCircle className="animate-spin" /> : <Check />}{t('작도판에서 열기')}
           </button>
-          <p>현재 작도를 교체합니다. 실행 취소로 복원할 수 있어요.</p>
+          <p>{t('현재 작도를 교체합니다. 실행 취소로 복원할 수 있어요.')}</p>
         </div>
       ) : (
         <>
@@ -256,19 +257,19 @@ export function MathExamples({ draft: d, load, page }: Props) {
             </span>
           )}
           <div className="ms-results">
-            <span aria-live="polite">{rows.length}개</span>
-            <small>Enter 열기 · Shift + Enter 미리보기</small>
+            <span aria-live="polite">{t('{0}개', rows.length)}</span>
+            <small>{t('Enter 열기 · Shift + Enter 미리보기')}</small>
           </div>
           {showPapers && failed && (
             <div className="ms-library-error" role="status">
-              기출을 불러오지 못했어요.
+              {t('기출을 불러오지 못했어요.')}
               <button
                 onClick={() => {
                   report(false)
                   retry((n) => n + 1)
                 }}
               >
-                다시 시도
+                {t('다시 시도')}
               </button>
             </div>
           )}
@@ -289,7 +290,7 @@ export function MathExamples({ draft: d, load, page }: Props) {
                     void open(item)
                   }}
                   data-ui-hint={item.title + ' · ' + item.caption}
-                  aria-description="현재 작도를 교체합니다. 실행 취소로 복원할 수 있어요."
+                  aria-description={t('현재 작도를 교체합니다. 실행 취소로 복원할 수 있어요.')}
                 >
                   {item.thumbnail ? <img loading="lazy" src={item.thumbnail} alt="" /> : <DraftingCompass />}
                   <span>
@@ -299,8 +300,8 @@ export function MathExamples({ draft: d, load, page }: Props) {
                 </button>
                 <button
                   className="ms-inspect-example"
-                  aria-label={item.title + ' 미리보기'}
-                  data-ui-hint="크게 보기 · Shift + Enter"
+                  aria-label={t('{0} 미리보기', item.title)}
+                  data-ui-hint={t('크게 보기 · Shift + Enter')}
                   onClick={() => {
                     move(i)
                     enlarge(true)
@@ -315,18 +316,18 @@ export function MathExamples({ draft: d, load, page }: Props) {
               (showPapers && !papers ? (
                 !failed && (
                   <p role="status">
-                    <LoaderCircle className="animate-spin" /> 기출을 불러오는 중
+                    <LoaderCircle className="animate-spin" />{t(' 기출을 불러오는 중')}
                   </p>
                 )
               ) : (
                 <div className="ms-empty-results">
                   <SearchX />
-                  <p>조건에 맞는 작도가 없습니다.</p>
-                  <button onClick={() => filter(initialFilters)}>모든 예제 보기</button>
+                  <p>{t('조건에 맞는 작도가 없습니다.')}</p>
+                  <button onClick={() => filter(initialFilters)}>{t('모든 예제 보기')}</button>
                 </div>
               ))}
           </div>
-          <p className="ms-sample-tip">선택하면 현재 작도가 바뀝니다. 실행 취소로 복원할 수 있어요.</p>
+          <p className="ms-sample-tip">{t('선택하면 현재 작도가 바뀝니다. 실행 취소로 복원할 수 있어요.')}</p>
         </>
       )}
     </section>

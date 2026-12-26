@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useMemo, useRef, useState } from 'react'
 import type { MapObject } from '../../../src/maps/map-places'
 import { regionFill } from '../../../src/maps/map-regions'
@@ -93,7 +94,7 @@ export function useMapPaint({ m, paths, change, select, selectDistricts, notify,
     }
     const next = paintRegions(m, set, regular, erase ? undefined : target, local)
     if (next === m) {
-      if (!erase && emptyOnly && regular.length + local.length === 0) notify('빈 곳만 칠하기가 켜져 있습니다.')
+      if (!erase && emptyOnly && regular.length + local.length === 0) notify(t('빈 곳만 칠하기가 켜져 있습니다.'))
       return
     }
     shade()
@@ -103,12 +104,12 @@ export function useMapPaint({ m, paths, change, select, selectDistricts, notify,
     const row = rowFor(hit)
     if (row?.category) {
       pick(row.category)
-      notify('같은 분류로 이어서 칠할 수 있습니다.')
+      notify(t('같은 분류로 이어서 칠할 수 있습니다.'))
       return
     }
     const fill = row && regionFill(row, m.classes)
     if (!fill && !row?.pattern) {
-      notify('색이나 무늬가 있는 지역을 선택하세요.')
+      notify(t('색이나 무늬가 있는 지역을 선택하세요.'))
       return
     }
     const style = { fill: fill ?? m.landFill ?? '#ffffff', pattern: row?.pattern }
@@ -118,7 +119,7 @@ export function useMapPaint({ m, paths, change, select, selectDistricts, notify,
   }
   function add(style?: Pick<MapCategory, 'fill' | 'pattern'>) {
     if (set.groups.length >= 64) {
-      notify('분류가 64개입니다. 비슷한 항목을 먼저 합쳐 주세요.')
+      notify(t('분류가 64개입니다. 비슷한 항목을 먼저 합쳐 주세요.'))
       return
     }
     const group = newCategory(m, set.groups, style)
@@ -150,11 +151,11 @@ export function useMapPaint({ m, paths, change, select, selectDistricts, notify,
       return
     }
     if (!ids.length) {
-      notify('현재 지도에서 이 분류에 속하는 지역이 없습니다.')
+      notify(t('현재 지도에서 이 분류에 속하는 지역이 없습니다.'))
       return
     }
     select(ids)
-    if (local.length) notify('기본 지도 지역을 선택했습니다. 확대도의 자치구는 별도로 선택하세요.')
+    if (local.length) notify(t('기본 지도 지역을 선택했습니다. 확대도의 자치구는 별도로 선택하세요.'))
   }
   function applyPreset(id: MapPalette) {
     save(applyPalette(m, set, id))
@@ -164,12 +165,12 @@ export function useMapPaint({ m, paths, change, select, selectDistricts, notify,
     try {
       const next = collectCategories(m)
       if (next === m) {
-        notify('아직 분류하지 않은 지역의 색과 무늬가 없습니다.')
+        notify(t('아직 분류하지 않은 지역의 색과 무늬가 없습니다.'))
         return
       }
       change(next, [])
       pick(next.categories!.groups[m.categories?.groups.length ?? 0]?.id ?? next.categories!.groups[0].id)
-      notify('같은 음영과 무늬를 묶었습니다. 이름을 바꿔 범례를 완성하세요.')
+      notify(t('같은 음영과 무늬를 묶었습니다. 이름을 바꿔 범례를 완성하세요.'))
     } catch (e) {
       notify((e as Error).message)
     }
@@ -208,7 +209,7 @@ export function useMapPaint({ m, paths, change, select, selectDistricts, notify,
       const group = set.groups[n]
       if (group) {
         pick(group.id)
-        notify(group.text + ' 선택')
+        notify(t('{0} 선택', group.text))
       }
       return true
     }

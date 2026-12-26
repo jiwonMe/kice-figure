@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { Check } from 'lucide-react'
 import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 
@@ -176,10 +177,10 @@ export function useChoiceList(
       </div>
       <span role="status" className={items.length ? 'sr-only' : 'choice-empty'}>
         {items.length
-          ? items.length + '개 항목'
+          ? t('{0}개 항목', items.length)
           : editable
-            ? '검색 결과가 없습니다. 입력한 값을 그대로 사용할 수 있어요.'
-            : '검색 결과가 없습니다'}
+            ? t('검색 결과가 없습니다. 입력한 값을 그대로 사용할 수 있어요.')
+            : t('검색 결과가 없습니다')}
       </span>
     </>
   )

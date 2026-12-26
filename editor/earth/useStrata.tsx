@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { PointerEvent } from 'react'
 import { Spline, ChartNoAxesColumn, Check, Plus, Split, Waves, Diamond, SwatchBook, Type } from 'lucide-react'
 import { ClippedGrip } from '../drawing/ProfileGrip'
@@ -78,7 +79,7 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
         y: r.body.anchor.y,
         d: r.body.spine,
         lines: r.body.faces,
-        title: '암맥 너비 ' + round(r.body.spec.sections[0].width),
+        title: tr('암맥 너비 {0}', round(r.body.spec.sections[0].width)),
       }
     }
     if (mode === 'fault') {
@@ -123,7 +124,7 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
         y: visible?.y ?? line.at(p.x),
         d: line.d,
         lines: layout.lines[k],
-        title: '굴곡점',
+        title: tr('굴곡점'),
       }
     }
     const target = bedAt(scene.contacts, scene.fault, a)
@@ -187,17 +188,17 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
     <div
       className="float plot-ink strata-ink"
       role="group"
-      aria-label="지층 도구"
+      aria-label={tr('지층 도구')}
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div className="plot-ink-row">
         {(
           [
-            ['split', '경계 넣기', Split],
-            ['bend', '굴곡점 넣기', Waves],
-            ['fault', m.fault ? '단층 다시 긋기' : '단층 긋기', ChartNoAxesColumn],
-            ['intrude', '암맥 그리기', Spline],
-            ['fragment', '암편 놓기', Diamond],
+            ['split', tr('경계 넣기'), Split],
+            ['bend', tr('굴곡점 넣기'), Waves],
+            ['fault', m.fault ? tr('단층 다시 긋기') : tr('단층 긋기'), ChartNoAxesColumn],
+            ['intrude', tr('암맥 그리기'), Spline],
+            ['fragment', tr('암편 놓기'), Diamond],
           ] as const
         ).map(([key, title, Icon]) => (
           <button
@@ -217,7 +218,7 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
         <i />
         <button
           data-ui-hint=""
-          aria-label="단면 아래 한 층 추가"
+          aria-label={tr('단면 아래 한 층 추가')}
           onClick={() => {
             finish()
             const { key, next } = appendBed(m)
@@ -225,11 +226,11 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
           }}
         >
           <Plus />
-          <span>한 층</span>
+          <span>{tr('한 층')}</span>
         </button>
         <button
           data-ui-hint=""
-          aria-label={intrusion ? '선택한 암맥 무늬' : '선택한 지층 무늬'}
+          aria-label={intrusion ? tr('선택한 암맥 무늬') : tr('선택한 지층 무늬')}
           onClick={() => {
             finish()
             const shared = bodyPart && scene?.bodies[bodyPart.i]?.source?.bed
@@ -239,11 +240,11 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
           }}
         >
           <SwatchBook />
-          <span>무늬</span>
+          <span>{tr('무늬')}</span>
         </button>
         <button
-          aria-label={intrusion ? '암맥 이름 표시' : '지층 이름 표시'}
-          data-ui-hint="" aria-description={(intrusion ? '암맥' : '지층') + ' 이름 표시 후 더블클릭해 편집'}
+          aria-label={intrusion ? tr('암맥 이름 표시') : tr('지층 이름 표시')}
+          data-ui-hint="" aria-description={tr('{0} 이름 표시 후 더블클릭해 편집', (intrusion ? tr('암맥') : tr('지층')))}
           onClick={() => {
             finish()
             if (intrusion && bodyPart) {
@@ -263,10 +264,10 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
           }}
         >
           <Type />
-          <span>이름</span>
+          <span>{tr('이름')}</span>
         </button>
         {mode && (
-          <button className="plot-submit" aria-label="지층 편집 완료" data-ui-hint="" aria-description="완료" onClick={finish}>
+          <button className="plot-submit" aria-label={tr('지층 편집 완료')} data-ui-hint="" aria-description={tr('완료')} onClick={finish}>
             <Check />
           </button>
         )}
@@ -275,15 +276,15 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
         <div className="plot-ink-row plot-style">
           <small>
             {mode === 'intrude'
-              ? '양 끝을 드래그 · Shift 수직 · 만든 뒤 각 높이에서 폭 조절'
+              ? tr('양 끝을 드래그 · Shift 수직 · 만든 뒤 각 높이에서 폭 조절')
               : mode === 'fault'
-                ? '위 경계에서 아래 경계까지 드래그 · Shift 수직'
+                ? tr('위 경계에서 아래 경계까지 드래그 · Shift 수직')
                 : mode === 'fragment'
-                  ? i + 1 + '층에서 온 암편 · 클릭 또는 드래그'
+                  ? tr('{0}층에서 온 암편 · 클릭 또는 드래그', i + 1)
                   : mode === 'split'
-                    ? '클릭 수평 · 드래그 경사 · Shift 경계 따라 나누기'
-                    : '경계에서 굴곡을 만들 곳을 끄세요'}{' '}
-            {mode !== 'fault' && '· Alt 연속 '}· 우클릭 완료
+                    ? tr('클릭 수평 · 드래그 경사 · Shift 경계 따라 나누기')
+                    : tr('경계에서 굴곡을 만들 곳을 끄세요')}{' '}
+            {mode !== 'fault' && tr('· Alt 연속 ')}{tr('· 우클릭 완료')}
           </small>
         </div>
       )}

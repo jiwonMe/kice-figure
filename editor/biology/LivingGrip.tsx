@@ -12,7 +12,7 @@ export function LivingGrip({ shape: s, z }: { shape: LivingShape; z: number }) {
           <rect x={-w / 2} y={-h / 2} width={w} height={h} className="handle-target" />
           <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={1} className="part-outline" />
           <path d={'M' + -Math.min(w / 2, 8) + ',' + (h / 2 + 2) + 'h' + Math.min(w, 16)} className="part-line" />
-          <g transform={'translate(0 ' + (-h / 2 - 6) + ')'}>{across}</g>
+          <g transform={s.horizontal ? 'translate(' + (w / 2 + 7) + ' 0) rotate(90)' : 'translate(0 ' + (-h / 2 - 6) + ')'}>{across}</g>
         </>
       )
     }
@@ -20,7 +20,9 @@ export function LivingGrip({ shape: s, z }: { shape: LivingShape; z: number }) {
       return (
         <>
           {s.children.map(([x, y], i) => (
-            <line key={i} x2={x * z} y2={y * z} className="part-line" />
+            s.horizontal
+              ? <path key={i} d={'M0,0V' + y * z + 'H' + x * z} className="part-line" fill="none" />
+              : <line key={i} x2={x * z} y2={y * z} className="part-line" />
           ))}
           <circle r={11} className="handle-target" />
           <NodeGrip r={s.root ? 5.8 : 4.4} />

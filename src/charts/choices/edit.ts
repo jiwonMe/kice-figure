@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {cellGrid, cellValue} from "../table-compose.js";
 import type {TableMark, TableCell} from "../table-types.js";
 import {choiceStart, choiceNumber} from "./layout.js";
@@ -58,7 +59,7 @@ export function moveChoices(m: TableMark, indices: number[], destination: number
       (q) => q.rowSpan > 1 && q.row + q.rowSpan > Math.min(low, destination) && q.row <= Math.max(high, destination),
     )
   )
-    throw Error("여러 행에 걸친 셀은 병합을 해제한 뒤 순서를 바꿔 주세요.");
+    throw Error(tr('여러 행에 걸친 셀은 병합을 해제한 뒤 순서를 바꿔 주세요.'));
   const selected = new Set(ids);
   const to = destination - ids.filter((i) => i < destination).length + (destination > low ? 1 : 0);
   const rows = m.rows.filter((_, i) => !selected.has(i));
@@ -75,11 +76,11 @@ export function choiceIssues(m: TableMark) {
   for (let i = first; i < m.rows.length; i++) {
     const values = m.rows[i].cells.map(clean);
     const n = choiceNumber(m.choices, i - first);
-    if (!values.length || values.some((t) => !t)) issues.push({row: i, message: n + " 빈칸이 있습니다."});
+    if (!values.length || values.some((t) => !t)) issues.push({row: i, message: tr("{0} 빈칸이 있습니다.", n)});
     else {
       const key = JSON.stringify(values);
       const earlier = seen.get(key);
-      if (earlier) issues.push({row: i, message: n + " 조합이 " + earlier + "과 같습니다."});
+      if (earlier) issues.push({row: i, message: tr("{0} 조합이 {1}과 같습니다.", n, earlier)});
       else seen.set(key, n);
     }
   }
@@ -89,19 +90,19 @@ export function choiceIssues(m: TableMark) {
 /** Fill only missing symbols. Candidates rotate across the supplied order
  * for a spread among columns. Never rewrite the author's fixed cells. */
 export function completeChoices(m: TableMark, bank: string[]) {
-  if (!m.choices || !m.rows?.length) throw Error("선택지 표를 먼저 선택해 주세요.");
+  if (!m.choices || !m.rows?.length) throw Error(tr('선택지 표를 먼저 선택해 주세요.'));
   const g = cellGrid(m),
     first = choiceStart(m.choices);
   const symbols = [...new Set(bank.map((s) => s.trim()).filter(Boolean))];
-  if (symbols.length < g.columns.length) throw Error("열 개수만큼 서로 다른 기호가 필요합니다.");
+  if (symbols.length < g.columns.length) throw Error(tr('열 개수만큼 서로 다른 기호가 필요합니다.'));
   if (g.columns.length > 6 || symbols.length > 24 || g.rows.length - first > 50)
-    throw Error("조합 채우기는 6열, 50행, 기호 24개까지 가능합니다.");
+    throw Error(tr('조합 채우기는 6열, 50행, 기호 24개까지 가능합니다.'));
   if (
     g.cells.some(
       (q) => q.rowSpan > 1 || q.colSpan > 1 || (q.row >= first && typeof q.cell === "object" && !("text" in q.cell)),
     )
   )
-    throw Error("셀 병합, 분수, 대각선을 해제한 뒤 조합을 채워 주세요.");
+    throw Error(tr('셀 병합, 분수, 대각선을 해제한 뒤 조합을 채워 주세요.'));
   const data = g.rows.map((row) => row.cells.map((c) => cellValue(c).trim()));
   const taken = new Set(
     data
@@ -112,7 +113,7 @@ export function completeChoices(m: TableMark, bank: string[]) {
   const empty = data
     .map((row, i) => ({i, row, slots: row.filter((x) => !x).length}))
     .filter((q) => q.i >= first && q.slots);
-  if (!empty.length) throw Error("빈 선택지가 없습니다. 채울 셀을 비워 주세요.");
+  if (!empty.length) throw Error(tr('빈 선택지가 없습니다. 채울 셀을 비워 주세요.'));
   // N available combinations per row suffice for N incomplete rows.
   // Keep them bounded even for large symbol lists. An augmenting path lets
   // a later, more constrained row displace a prior provisional choice.
@@ -153,7 +154,7 @@ export function completeChoices(m: TableMark, bank: string[]) {
     return false;
   };
   for (const i of options.keys())
-    if (!place(i, new Set())) throw Error("서로 다른 조합이 부족합니다. 기호를 더 추가하거나 빈 행을 줄여 주세요.");
+    if (!place(i, new Set())) throw Error(tr('서로 다른 조합이 부족합니다. 기호를 더 추가하거나 빈 행을 줄여 주세요.'));
   for (const [key, i] of owner) data[empty[i].i] = JSON.parse(key);
   const rows = g.rows.map((row, i) => ({
     ...row,

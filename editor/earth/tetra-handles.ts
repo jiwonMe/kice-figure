@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { TetrahedralNetMark } from '../../src/earth/tetra-types'
 import { tetraLayout, tetraAxis } from '../../src/earth/tetra-geometry'
 import { changeTetra, shiftVertices } from '../../src/earth/tetra-edit'
@@ -15,7 +16,7 @@ export function tetraHandles(m: TetrahedralNetMark, base: Path) {
   const owner = new Map(units.map((q) => [q.key, q]))
   for (const { key, x, y, points, row, chain, path } of units) {
     const focus = 'unit:' + key,
-      label = chain + 1 + '줄 ' + (row + 1) + '단 사면체'
+      label = t('{0}줄 {1}단 사면체', chain + 1, (row + 1))
     tiles.push({
       x,
       y,
@@ -40,7 +41,7 @@ export function tetraHandles(m: TetrahedralNetMark, base: Path) {
       x: v.x,
       y: v.y,
       focus,
-      label: (peers.length === 2 ? '공유 산소 ' : '산소 ') + v.key,
+      label: (peers.length === 2 ? t('공유 산소 ') : t('산소 ')) + v.key,
       cursor: 'move',
       showFor: [focus, ...v.units.map((k) => 'unit:' + k)],
       visual: { kind: 'tetraOxygen', r: oxygen, peers, dx: v.shift.x, dy: v.shift.y },
@@ -60,7 +61,7 @@ export function tetraHandles(m: TetrahedralNetMark, base: Path) {
     ]
     tools.push({
       ...point,
-      label: rows ? '사슬 길이' : '사슬 줄 수',
+      label: rows ? t('사슬 길이') : t('사슬 줄 수'),
       focus,
       showFor,
       cursor: 'grab',
@@ -85,7 +86,7 @@ export function tetraHandles(m: TetrahedralNetMark, base: Path) {
     pitch = axis(-radius * factor - oxygen - 8, 0)
   tools.push({
     ...pitch,
-    label: '사면체 크기',
+    label: t('사면체 크기'),
     focus,
     showFor,
     cursor: 'grab',
@@ -99,7 +100,7 @@ export function tetraHandles(m: TetrahedralNetMark, base: Path) {
     ...top,
     focus,
     showFor,
-    label: '사슬 회전',
+    label: t('사슬 회전'),
     cursor: 'grab',
     visual: { kind: 'rotate', angle: rotation - 90, value: rotation },
     drag: (x, y, shift) => {
@@ -110,7 +111,7 @@ export function tetraHandles(m: TetrahedralNetMark, base: Path) {
   })
   if (m.caption)
     tools.push({
-      ...offsetGrip(m.caption, caption, fs, [...base, 'caption'], focus, '구조 이름', 0, fs * 0.86),
+      ...offsetGrip(m.caption, caption, fs, [...base, 'caption'], focus, t('구조 이름'), 0, fs * 0.86),
       showFor: undefined,
     })
   return [...tools, ...tiles, ...knobs]

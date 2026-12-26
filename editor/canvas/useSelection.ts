@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { atomSelection } from '../../src/chemistry/clusters'
 import type { ParticleSceneMark } from '../../src/chemistry/particle-types'
 import {panelSource, type GridSource} from '../../src/workspace/panel-grid'
@@ -292,7 +293,7 @@ export function useSelection({
   function editPins(action:Parameters<typeof editPoints>[2]){
     if (!atlas||!pinIds) return
     const result=editPoints(atlas,pinIds,action)
-    if(!result&&action==='duplicate')return warn('지도를 조금 축소한 뒤 지점을 복제하세요.')
+    if(!result&&action==='duplicate')return warn(t('지도를 조금 축소한 뒤 지점을 복제하세요.'))
     applyMapEdit(result)
   }
   const zone=atlas&&zoneSelectionOf(atlas,parts.map(q=>q.focus))
@@ -308,8 +309,8 @@ export function useSelection({
   function editZone(action:Parameters<typeof editZonePart>[2],point?:MenuSite['local']){
     if(!atlas||!zone)return
     const result=editZonePart(atlas,zone,action,point)
-    if(!result&&action==='remove')return warn('영역에는 꼭짓점이 세 개 이상 필요합니다. 영역 전체를 선택하면 한 번에 지울 수 있습니다.')
-    if(!result&&action==='insert')return warn('두 꼭짓점 사이의 경계를 눌러 주세요. 한 영역에 500개까지 둘 수 있습니다.')
+    if(!result&&action==='remove')return warn(t('영역에는 꼭짓점이 세 개 이상 필요합니다. 영역 전체를 선택하면 한 번에 지울 수 있습니다.'))
+    if(!result&&action==='insert')return warn(t('두 꼭짓점 사이의 경계를 눌러 주세요. 한 영역에 500개까지 둘 수 있습니다.'))
     applyMapEdit(result)
   }
   const journey=ids.length===1&&mark?.type==='routeStrip'?mark as RouteStripMark:undefined
@@ -362,7 +363,7 @@ export function useSelection({
       nextDoc,
       partSelection(
         state.id,
-        roots.map((k) => ({ focus: 'nodes:' + k, kind: 'flowNode', label: k + ' 도형 이동' })),
+        roots.map((k) => ({ focus: 'nodes:' + k, kind: 'flowNode', label: t('{0} 도형 이동', k) })),
       ),
       hidden,
     )
@@ -580,7 +581,7 @@ export function useSelection({
         return perform('delete')
       const next = removeParts(doc, state)
       if (!next) {
-        warn('이 선택에는 유지해야 하는 요소가 있습니다. 선택 범위를 확인하세요.')
+        warn(t('이 선택에는 유지해야 하는 요소가 있습니다. 선택 범위를 확인하세요.'))
         return
       }
       return save(next, { id: state.id }, hidden)
@@ -597,7 +598,7 @@ export function useSelection({
       if(field&&isoIds.length)return editField(duplicateContours(field,isoIds,false))
       if(kit&&cells.length===parts.length){
         const next=duplicateItems(kit,cells)
-        if(!next)return warn('한 배열에 100개까지 넣을 수 있습니다.')
+        if(!next)return warn(t('한 배열에 100개까지 넣을 수 있습니다.'))
         return save(apply(doc,[[markPath(state.id),next]]),partSelection(state.id,cells.map((_,i)=>({
           kind:'kitGrip',focus:itemId(kit.items.length+i)
         }))),hidden)
@@ -609,7 +610,7 @@ export function useSelection({
       if (flow && flowNodes) return pasteFlow(flow, flowFragment(flow, selectedNodes), 12)
       const next = duplicateNotes(doc, state)
       if (next) return save(next.doc, next.pick, hidden)
-      return warn('이 요소는 따로 복제할 수 없습니다. Esc로 도판 전체를 선택하세요.')
+      return warn(t('이 요소는 따로 복제할 수 없습니다. Esc로 도판 전체를 선택하세요.'))
     }
     if (cmd === 'sameKind') {
       const ref = parts.at(-1)
@@ -645,7 +646,7 @@ export function useSelection({
         if (cmd === 'copy') return
         if (fragment.nodes.length === flow.nodes.length) {
           if (flow.annotations?.length)
-            return warn('주석이 있는 순서도를 통째로 잘라내려면 도판 전체를 선택하세요.')
+            return warn(t('주석이 있는 순서도를 통째로 잘라내려면 도판 전체를 선택하세요.'))
           return perform('delete')
         }
         const next = removeParts(

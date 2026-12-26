@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { PlotSeriesMark } from '../../src/types'
 import type { Handle } from '../canvas/gizmo'
 import type { Scale } from '../render'
@@ -54,7 +55,7 @@ export function plotHandles(
     out.push({
       x: x + ox,
       y: y + oy,
-      label: '계열 전체 이동',
+      label: t('계열 전체 이동'),
       cursor: 'move',
       visual: { kind: 'curveTrace', motion: 'move', d, x, y, dense: points.length > 40 },
       drag: (dx, dy, shift) => {
@@ -75,7 +76,7 @@ export function plotHandles(
       x: ox + x,
       y: oy + y,
       cursor: 'move',
-      label: '데이터 ' + (i + 1) + '번 점',
+      label: t('데이터 {0}번 점', (i + 1)),
       visual: { kind: 'curveKnot', index: i, smooth: !!m.points, dense, data: { x: u, y: v } },
       drag: (dx, dy) => [[[...path, i], moved(dx, dy)]],
     })

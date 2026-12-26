@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import {
@@ -30,14 +31,14 @@ import './tile-editor.css'
 
 type Props = { value: InkPattern; radius: number; save: (next: InkPattern) => void }
 const names: Record<StampKind, string> = {
-  dot: '점',
-  ring: '고리',
-  cross: '십자',
-  vee: 'V자',
-  bar: '선분',
-  diamond: '마름모',
-  triangle: '삼각형',
-  square: '정사각형',
+  dot: tr('점'),
+  ring: tr('고리'),
+  cross: tr('십자'),
+  vee: tr('V자'),
+  bar: tr('선분'),
+  diamond: tr('마름모'),
+  triangle: tr('삼각형'),
+  square: tr('정사각형'),
 }
 const all = (s: PatternStamp[]) => s.map((_, i) => i)
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n))
@@ -58,9 +59,9 @@ export function TileEditor(props: Props) {
   return (
     <>
       <div className="science-row">
-        <button onClick={() => show(true)} aria-label="반복 무늬 편집">
+        <button onClick={() => show(true)} aria-label={tr('반복 무늬 편집')}>
           <Grid2X2 />
-          반복 무늬 편집 · {(props.value.symbols ?? tileSeeds).length}개
+          {tr('반복 무늬 편집 · {0}개', (props.value.symbols ?? tileSeeds).length)}
         </button>
       </div>
       {open && <TileDialog {...props} close={() => show(false)} />}
@@ -340,7 +341,7 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
       className="tile-canvas"
       viewBox="0 0 422 312"
       role="application"
-      aria-label="한 칸 무늬 편집"
+      aria-label={tr('한 칸 무늬 편집')}
       tabIndex={0}
       style={{ cursor: tool ? 'crosshair' : 'default' }}
       onContextMenu={(e) => {
@@ -395,7 +396,7 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
           <circle
             key={i}
             data-index={i}
-            aria-label={'기호 ' + (i + 1) + ' ' + names[q.kind]}
+            aria-label={tr('기호 {0} {1}', (i + 1), names[q.kind])}
             cx={x}
             cy={y}
             r={radius}
@@ -418,7 +419,7 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
               <g
                 data-grip="angle"
                 transform={'translate(0 ' + (-r - 27) + ')'}
-                aria-label="선택 기호 회전"
+                aria-label={tr('선택 기호 회전')}
                 style={{ cursor: 'grab' }}
               >
                 <circle data-grip="angle" r={9} fill="white" />
@@ -431,7 +432,7 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
             transform="translate(-6)"
             data-grip="size"
             fill="white"
-            aria-label="선택 기호 크기"
+            aria-label={tr('선택 기호 크기')}
             style={{ cursor: 'ew-resize' }}
           />
         </g>
@@ -480,7 +481,7 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
       >
         <DialogTitle>
           <Grid2X2 />
-          반복 무늬{' '}
+          {tr('반복 무늬 ')}
           <small>
             {symbols.length} / {symbolLimit}
           </small>
@@ -489,8 +490,8 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
           <div className="tile-panel">
             <div className="tile-tools">
               <button
-                data-ui-hint="" aria-description="선택 · V"
-                aria-label="기호 선택 도구"
+                data-ui-hint="" aria-description={tr('선택 · V')}
+                aria-label={tr('기호 선택 도구')}
                 aria-pressed={!tool}
                 onClick={() => choose(undefined)}
               >
@@ -499,8 +500,8 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
               {stampKinds.map((k) => (
                 <button
                   key={k}
-                  data-ui-hint="" aria-description={names[k] + ' 놓기 · Shift 연속 추가'}
-                  aria-label={names[k] + ' 놓기'}
+                  data-ui-hint="" aria-description={tr('{0} 놓기 · Shift 연속 추가', names[k])}
+                  aria-label={tr('{0} 놓기', names[k])}
                   disabled={symbols.length >= symbolLimit}
                   aria-pressed={tool === k}
                   onClick={() => {
@@ -513,8 +514,8 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
               ))}
               <span />
               <button
-                aria-label="격자에 맞추기"
-                data-ui-hint="" aria-description="격자에 맞추기 · Ctrl로 전환"
+                aria-label={tr('격자에 맞추기')}
+                data-ui-hint="" aria-description={tr('격자에 맞추기 · Ctrl로 전환')}
                 aria-pressed={snap}
                 onClick={() => grid(!snap)}
               >
@@ -528,44 +529,44 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
               <ContextMenu.Portal>
                 <ContextMenu.Content className="tile-menu" onCloseAutoFocus={focus}>
                   <ContextMenu.Item onSelect={() => select(all(symbols))}>
-                    모두 선택 <small>⌘ / Ctrl A</small>
+                    {tr('모두 선택 ')}<small>⌘ / Ctrl A</small>
                   </ContextMenu.Item>
                   <ContextMenu.Item disabled={!canCopy} onSelect={duplicate}>
-                    기호 복제 <small>⌘ / Ctrl D</small>
+                    {tr('기호 복제 ')}<small>⌘ / Ctrl D</small>
                   </ContextMenu.Item>
                   <ContextMenu.Item disabled={!first} onSelect={rotate}>
-                    시계 방향 90° 회전
+                    {tr('시계 방향 90° 회전')}
                   </ContextMenu.Item>
                   <ContextMenu.Item disabled={!first} onSelect={() => mirror(false)}>
-                    좌우 반전
+                    {tr('좌우 반전')}
                   </ContextMenu.Item>
                   <ContextMenu.Item disabled={!first} onSelect={() => mirror(true)}>
-                    상하 반전
+                    {tr('상하 반전')}
                   </ContextMenu.Item>
                   <ContextMenu.Separator />
                   <ContextMenu.Item disabled={!first} onSelect={drop}>
-                    기호 삭제 <small>Delete</small>
+                    {tr('기호 삭제 ')}<small>Delete</small>
                   </ContextMenu.Item>
                 </ContextMenu.Content>
               </ContextMenu.Portal>
             </ContextMenu.Root>
             <DialogDescription>
               {tool
-                ? names[tool] + '을 놓을 위치를 클릭하세요. Shift를 누르면 이어서 놓습니다.'
-                : '흰 영역을 편집하면 주변에도 반복됩니다. Shift나 Ctrl로 여러 기호를 선택하고 Alt로 끌어 복제하세요.'}
+                ? tr('{0}을 놓을 위치를 클릭하세요. Shift를 누르면 이어서 놓습니다.', names[tool])
+                : tr('흰 영역을 편집하면 주변에도 반복됩니다. Shift나 Ctrl로 여러 기호를 선택하고 Alt로 끌어 복제하세요.')}
             </DialogDescription>
           </div>
           <aside>
-            <h4>반복 간격</h4>
+            <h4>{tr('반복 간격')}</h4>
             <div className="tile-pair">
               <Numeric
-                name="가로"
+                name={tr('가로')}
                 value={pitch}
                 bounds={[minimum, Math.max(300, minimum), 0.1]}
                 change={(pitch, key) => change({ ...state, pitch }, key)}
               />
               <Numeric
-                name="세로"
+                name={tr('세로')}
                 value={spacing}
                 bounds={[minimum, Math.max(300, minimum), 0.1]}
                 change={(spacing, key) => change({ ...state, spacing }, key)}
@@ -578,25 +579,25 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
                   change({ ...state, spacing: Math.max(spacing, minimum), pitch: Math.max(pitch, minimum) })
                 }
               >
-                촘촘한 무늬 간격 늘리기
+                {tr('촘촘한 무늬 간격 늘리기')}
               </button>
             )}
             <div className="tile-section">
               <h4>
-                {first ? (ids.length === 1 ? names[first.kind] : '기호 ' + ids.length + '개') : '기호 선택'}
-                <button onClick={() => select(all(symbols))}>모두 선택</button>
+                {first ? (ids.length === 1 ? names[first.kind] : tr('기호 {0}개', ids.length)) : tr('기호 선택')}
+                <button onClick={() => select(all(symbols))}>{tr('모두 선택')}</button>
               </h4>
               {first ? (
                 <div className="tile-edit">
                   <label>
-                    모양
+                    {tr('모양')}
                     <SearchSelect
-                      aria-label="기호 모양"
+                      aria-label={tr('기호 모양')}
                       value={ids.every((i) => symbols[i].kind === first.kind) ? first.kind : ''}
                       onValueChange={(next) => edit((q) => ({ ...q, kind: next as StampKind }))}
                     >
                       <option disabled value="">
-                        혼합
+                        {tr('혼합')}
                       </option>
                       {stampKinds.map((k) => (
                         <option value={k} key={k}>
@@ -622,70 +623,70 @@ function TileDialog({ value, radius, save, close }: Props & { close: () => void 
                     </div>
                   )}
                   <Numeric
-                    name="기호 배율"
+                    name={tr('기호 배율')}
                     value={first.scale ?? 1}
                     bounds={[0.1, 8, 0.05]}
                     change={(scale, k) => edit((q) => ({ ...q, scale }), k)}
                   />
                   <Numeric
-                    name="기호 회전"
+                    name={tr('기호 회전')}
                     value={first.angle ?? 0}
                     bounds={[-360, 360, 1]}
                     change={(angle, k) => edit((q) => ({ ...q, angle }), k)}
                   />
                   <div className="tile-tools">
-                    <button onClick={duplicate} disabled={!canCopy} aria-label="기호 복제" data-ui-hint="" aria-description="복제">
+                    <button onClick={duplicate} disabled={!canCopy} aria-label={tr('기호 복제')} data-ui-hint="" aria-description={tr('복제')}>
                       <CopyPlus />
                     </button>
-                    <button onClick={rotate} aria-label="기호 90도 회전" data-ui-hint="" aria-description="90° 회전">
+                    <button onClick={rotate} aria-label={tr('기호 90도 회전')} data-ui-hint="" aria-description={tr('90° 회전')}>
                       <RotateCw />
                     </button>
-                    <button onClick={() => mirror(false)} aria-label="기호 좌우 반전" data-ui-hint="" aria-description="좌우 반전">
+                    <button onClick={() => mirror(false)} aria-label={tr('기호 좌우 반전')} data-ui-hint="" aria-description={tr('좌우 반전')}>
                       <FlipHorizontal2 />
                     </button>
-                    <button onClick={() => mirror(true)} aria-label="기호 상하 반전" data-ui-hint="" aria-description="상하 반전">
+                    <button onClick={() => mirror(true)} aria-label={tr('기호 상하 반전')} data-ui-hint="" aria-description={tr('상하 반전')}>
                       <FlipVertical2 />
                     </button>
                     <span />
-                    <button onClick={drop} aria-label="기호 삭제" data-ui-hint="" aria-description="삭제">
+                    <button onClick={drop} aria-label={tr('기호 삭제')} data-ui-hint="" aria-description={tr('삭제')}>
                       <Trash2 />
                     </button>
                   </div>
-                  {ids.length > 1 && <p>첫 기호의 수치입니다. 입력한 값은 함께 적용됩니다.</p>}
+                  {ids.length > 1 && <p>{tr('첫 기호의 수치입니다. 입력한 값은 함께 적용됩니다.')}</p>}
                 </div>
               ) : (
-                <p>기호를 선택하거나 흰 영역을 드래그하세요. 가장자리를 넘으면 반대쪽으로 이어집니다.</p>
+                <p>{tr('기호를 선택하거나 흰 영역을 드래그하세요. 가장자리를 넘으면 반대쪽으로 이어집니다.')}</p>
               )}
             </div>
             <div className="tile-tools tile-history">
               <button
                 disabled={!history.back.length}
-                aria-label="무늬 실행 취소"
+                aria-label={tr('무늬 실행 취소')}
                 onClick={() => step(true)}
-                data-ui-hint="" aria-description="실행 취소"
+                data-ui-hint="" aria-description={tr('실행 취소')}
               >
                 <Undo2 />
               </button>
               <button
                 disabled={!history.forward.length}
-                aria-label="무늬 다시 실행"
+                aria-label={tr('무늬 다시 실행')}
                 onClick={() => step(false)}
-                data-ui-hint="" aria-description="다시 실행"
+                data-ui-hint="" aria-description={tr('다시 실행')}
               >
                 <Redo2 />
               </button>
               <span />
               <button onClick={() => change({ ...state, symbols: [], ids: [] })} disabled={!symbols.length}>
-                모두 지우기
+                {tr('모두 지우기')}
               </button>
             </div>
           </aside>
         </div>
         <footer>
-          <button onClick={close}>취소</button>
+          <button onClick={close}>{tr('취소')}</button>
           <button className="apply" onClick={commit} disabled={!safe || !symbols.length}>
             <Check />
-            무늬 적용
+            {tr('무늬 적용')}
           </button>
         </footer>
       </DialogContent>

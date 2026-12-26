@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {TraceArm} from "./locus.js";
 import {measure} from "./measure.js";
 import type {Source} from "../source.js";
@@ -45,7 +46,7 @@ export function studyHold(s: Source, width: number, id: string, d: Drive): Drive
 export function solveHeldMotion(s: Source, m: MathDiagramMark, req: MotionRequest, d: Drive): Response {
   const id = req.ids[0],
     probe = heldProbe(s, m.width, id, d);
-  if (!probe) throw Error("고정할 점의 위치를 확인할 수 없습니다.");
+  if (!probe) throw Error(tr('고정할 점의 위치를 확인할 수 없습니다.'));
   return heldStep(s, m, req, d, probe);
 }
 function heldStep(
@@ -72,7 +73,7 @@ function heldStep(
     dsl: m.dsl,
     distance: 0,
     error: error(start),
-    detail: d.caption! + " · 남은 이동 방향을 확인하세요",
+    detail: tr("{0} · 남은 이동 방향을 확인하세요", d.caption!),
   });
   let values = original,
     current = start;
@@ -146,7 +147,7 @@ function heldStep(
   if (distance < threshold) return idle();
   capture?.(current);
   const dsl = capture ? m.dsl : solvedSource(inputWriter(s, inputs)(values));
-  return {dsl, distance, error: error(current), detail: d.caption! + " · " + id + " 이동"};
+  return {dsl, distance, error: error(current), detail: tr("{0} · {1} 이동", d.caption!, id)};
 }
 
 /** Short screen-space guides use the same constrained solve as a drag.

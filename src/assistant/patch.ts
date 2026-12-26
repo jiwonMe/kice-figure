@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {positionPortrait} from "./portraits.js";
 import type {ExamPresenterMark} from "../diagrams/presenter/types.js";
 import type {Creation} from "./creation.js";
@@ -77,32 +78,32 @@ const roots = new Set([
 ]);
 const badText = /(?:javascript:|data:[\w+.-]+\/|url\s*\(|https?:\/\/|<\/?(?:script|iframe|svg)\b)/i;
 function examine(v: unknown, depth = 0) {
-  if (depth > 42) throw Error("도판의 중첩 단계가 너무 많습니다.");
+  if (depth > 42) throw Error(t('도판의 중첩 단계가 너무 많습니다.'));
   if (typeof v === "string" && (v.length > 24000 || badText.test(v)))
-    throw Error("그림에 외부 자료나 실행 코드를 추가할 수 없습니다.");
-  if (typeof v === "number" && (!Number.isFinite(v) || Math.abs(v) > 1e12)) throw Error("숫자 범위를 확인하세요.");
+    throw Error(t('그림에 외부 자료나 실행 코드를 추가할 수 없습니다.'));
+  if (typeof v === "number" && (!Number.isFinite(v) || Math.abs(v) > 1e12)) throw Error(t('숫자 범위를 확인하세요.'));
   if (!v || typeof v !== "object") return;
-  if (object(v) && v.type === "image") throw Error("새 도판에는 편집할 수 있는 도형을 사용하세요.");
-  if (Array.isArray(v) && v.length > 6000) throw Error("한 배열의 항목 수가 너무 많습니다.");
+  if (object(v) && v.type === "image") throw Error(t('새 도판에는 편집할 수 있는 도형을 사용하세요.'));
+  if (Array.isArray(v) && v.length > 6000) throw Error(t('한 배열의 항목 수가 너무 많습니다.'));
   for (const [key, value] of Object.entries(v)) {
-    if (dangerous.has(key) || readonly.has(key)) throw Error(key + " 값을 변경할 수 없습니다.");
+    if (dangerous.has(key) || readonly.has(key)) throw Error(t('{0} 값을 변경할 수 없습니다.', key));
     examine(value, depth + 1);
   }
 }
 function pointer(raw: string) {
   if (typeof raw !== "string" || !raw.startsWith("/") || raw.length > 550 || /~(?![01])/.test(raw))
-    throw Error("수정 위치는 /marks/0/x 같은 JSON Pointer로 지정하세요.");
+    throw Error(t('수정 위치는 /marks/0/x 같은 JSON Pointer로 지정하세요.'));
   const parts = raw
     .slice(1)
     .split("/")
     .map((k) => k.replaceAll("~1", "/").replaceAll("~0", "~"));
   if (!roots.has(parts[0]) || parts.length > 40 || parts.some((k) => !k || readonly.has(k) || dangerous.has(k)))
-    throw Error("수정할 수 없는 위치입니다. " + raw);
+    throw Error(t('수정할 수 없는 위치입니다. {0}', raw));
   return parts;
 }
 function arrayKey(k: string, len: number, add: boolean) {
   if (add && k === "-") return len;
-  if (!/^(0|[1-9]\d*)$/.test(k) || Number(k) >= len + Number(add)) throw Error("배열 위치를 찾을 수 없습니다. " + k);
+  if (!/^(0|[1-9]\d*)$/.test(k) || Number(k) >= len + Number(add)) throw Error(t('배열 위치를 찾을 수 없습니다. {0}', k));
   return Number(k);
 }
 function step(raw: unknown, index: number): StepChange {
@@ -113,14 +114,14 @@ function step(raw: unknown, index: number): StepChange {
     typeof path !== "string" ||
     (raw.op !== "remove" && !Object.hasOwn(raw, "value"))
   )
-    throw Error(index + 1 + "번째 수정에 op, path와 필요한 value가 있어야 합니다.");
+    throw Error(t('{0}번째 수정에 op, path와 필요한 value가 있어야 합니다.', index + 1));
   return {op: raw.op, path, ...(raw.op !== "remove" ? {value: raw.value} : {})};
 }
 export function parseResult(text: string): Result {
   let obj = decodeAnswer(text);
   if (typeof obj === "string" && /^[\[{]/.test(obj.trim())) obj = decodeAnswer(obj);
   if (Array.isArray(obj)) obj = {patch: obj};
-  if (!object(obj)) throw Error("도판 수정 응답은 JSON 객체여야 합니다.");
+  if (!object(obj)) throw Error(t('도판 수정 응답은 JSON 객체여야 합니다.'));
   if (Array.isArray(obj.panels) && !obj.panels.length && obj.done === true && !obj.patch) obj = {summary: obj.summary, done: true, patch: []};
   else if (obj.tool && !obj.compose && !obj.patch && !obj.base && !obj.figure){
     const {summary,done,...call}=obj;
@@ -144,13 +145,13 @@ export function parseResult(text: string): Result {
   let patch = data.patch ?? data.operations ?? [];
   if (typeof patch === "string") patch = decodeAnswer(patch);
   if (object(patch) && patch.op && patch.path) patch = [patch];
-  if (!Array.isArray(patch) || patch.length > 160) throw Error("수정 명령은 최대 160개의 배열로 작성하세요.");
+  if (!Array.isArray(patch) || patch.length > 160) throw Error(t('수정 명령은 최대 160개의 배열로 작성하세요.'));
   const base = typeof data.base === "string" && data.base ? data.base : undefined;
-  if (data.figure && base) throw Error("figure와 base 중 하나만 지정하세요.");
-  if(data.compose!==undefined&&patch.length)throw Error('창작 원고와 수정 명령은 한 번에 적용할 수 없습니다.');
-  if(data.compose!==undefined&&(base||data.figure))throw Error('문항 조건과 base 또는 figure는 한 번에 사용할 수 없습니다.');
+  if (data.figure && base) throw Error(t('figure와 base 중 하나만 지정하세요.'));
+  if(data.compose!==undefined&&patch.length)throw Error(t('창작 원고와 수정 명령은 한 번에 적용할 수 없습니다.'));
+  if(data.compose!==undefined&&(base||data.figure))throw Error(t('문항 조건과 base 또는 figure는 한 번에 사용할 수 없습니다.'));
   if (!patch.length && !data.figure && !base && data.compose===undefined && data.done !== true)
-    throw Error("변경안이 없습니다. 도판 수정 명령을 보내세요.");
+    throw Error(t('변경안이 없습니다. 도판 수정 명령을 보내세요.'));
   const summary = typeof data.summary === "string" ? data.summary.trim().slice(0, 360) : "";
   return {patch: patch.map(step), figure: data.figure, base, summary, done: data.done === true,...(data.compose!==undefined&&{compose:data.compose})};
 }
@@ -166,15 +167,15 @@ export function expandMark(raw: unknown, create?: PresetFactory, page?: FigureSp
   if (!object(raw)) return raw;
   if (Object.hasOwn(raw, "preset")) {
     const {preset, at, set} = raw;
-    if (typeof preset !== "string" || !create) throw Error("사용 가능한 전용 요소 이름을 확인하세요.");
+    if (typeof preset !== "string" || !create) throw Error(t('사용 가능한 전용 요소 이름을 확인하세요.'));
     if (at !== undefined && (!object(at) || !Number.isFinite(at.x) || !Number.isFinite(at.y)))
-      throw Error("요소 삽입 위치의 x, y를 숫자로 지정하세요.");
+      throw Error(t('요소 삽입 위치의 x, y를 숫자로 지정하세요.'));
     if (set !== undefined && (!object(set) || Object.hasOwn(set, "type") || Object.hasOwn(set, "marks")))
-      throw Error("set에는 변경할 전용 요소의 속성만 지정하세요.");
+      throw Error(t('set에는 변경할 전용 요소의 속성만 지정하세요.'));
     if (Object.keys(raw).some((k) => !["preset", "at", "set"].includes(k)))
-      throw Error("preset, at, set만 쓸 수 있습니다. 덮어쓸 속성은 set에 넣으세요.");
+      throw Error(t('preset, at, set만 쓸 수 있습니다. 덮어쓸 속성은 set에 넣으세요.'));
     const value = create(preset, at, page);
-    if (!object(value)) throw Error("에디터에 등록된 전용 요소를 선택하세요. " + preset);
+    if (!object(value)) throw Error(t('에디터에 등록된 전용 요소를 선택하세요. {0}', preset));
     const mark = {...structuredClone(value), ...set};
     if (value.type === "examPresenter" && set) positionPortrait(value as ExamPresenterMark, mark, set);
     if (value.type === "isolineMap" && object(set?.grid) && set?.lines == null) {
@@ -243,7 +244,7 @@ function applyStep(
       return prefix.every((key, i) => parts[i] === key) && (parts.length > prefix.length || op === "replace");
     })
   )
-    throw Error("선택한 레이어 내부만 변경할 수 있습니다. " + path);
+    throw Error(t('선택한 레이어 내부만 변경할 수 있습니다. {0}', path));
   let cur: RecordNode = doc;
   for (const [i,key] of parts.slice(0, -1).entries()) {
     if(cur?.type==="terrainProfile"&&key==="points")resolveProfileWind(cur as TerrainProfileMark,parts.slice(i),op);
@@ -252,7 +253,7 @@ function applyStep(
       examine(value);
       if(writeGridSlot(cur as GridMapMark,parts.slice(i),value))return;
     }
-    if (!cur || typeof cur !== "object" || !Object.hasOwn(cur, key)) throw Error("상위 항목이 없습니다. " + path);
+    if (!cur || typeof cur !== "object" || !Object.hasOwn(cur, key)) throw Error(t('상위 항목이 없습니다. {0}', path));
     if (key === "grid" && cur.type === "isolineMap") sheets.add(cur);
     if (cur.type === "signalPlot" && !charts.has(cur)) charts.set(cur, structuredClone(cur) as SignalPlotMark);
     cur = cur[key];
@@ -300,7 +301,7 @@ function applyStep(
     }
   }
   if (!cur || typeof cur !== "object" || (!add && !Object.hasOwn(cur, key)))
-    throw Error("해당 경로가 없습니다. " + path);
+    throw Error(t('해당 경로가 없습니다. {0}', path));
   let value = change.value;
   if (op !== "remove") {
     examine(value);
@@ -308,7 +309,7 @@ function applyStep(
       return stage(cur as MathDiagramMark, value, path);
     if (parts.at(-2) === "marks") value = expandMark(value, create, doc.page, stage);
     if (key === "marks" && Array.isArray(value)) value = value.map((v) => expandMark(v, create, doc.page, stage));
-    if (key === "type" && value === "image") throw Error("새 도판은 벡터 도형으로 작성하세요.");
+    if (key === "type" && value === "image") throw Error(t('새 도판은 벡터 도형으로 작성하세요.'));
   }
   if (Array.isArray(cur)) {
     const index = arrayKey(key, cur.length, add);
@@ -363,7 +364,7 @@ export function applyResult(
   create?: PresetFactory,
 ): Proposal {
   const result = draft(doc, reply, scope, refs, create, false).next();
-  if (!result.done) throw Error("점 이동에는 작도 엔진이 필요합니다.");
+  if (!result.done) throw Error(t('점 이동에는 작도 엔진이 필요합니다.'));
   return result.value;
 }
 export async function applyResolvedResult(...args: Parameters<typeof applyResult>): Promise<Proposal> {
@@ -398,9 +399,9 @@ function* draft(
   const stage: StageMath = (mark, raw, path) => {
     const {move, ...recipe} = raw;
     if (recipe.attach !== undefined && move !== undefined)
-      throw Error("점을 연결할 때는 위치를 동시에 옮길 수 없습니다.");
+      throw Error(t('점을 연결할 때는 위치를 동시에 옮길 수 없습니다.'));
     const operation = movement(recipe.hold, move);
-    if (move !== undefined && !resolve) throw Error("점 이동에는 작도 엔진이 필요합니다.");
+    if (move !== undefined && !resolve) throw Error(t('점 이동에는 작도 엔진이 필요합니다.'));
     mark.dsl = editMath(
       mark.dsl,
       recipe,
@@ -422,26 +423,26 @@ function* draft(
   let next = structuredClone(doc);
   const creating = scope.creation && isEmpty(doc) ? scope.creation : undefined;
   if (creating && (base || reply.figure))
-    throw Error("창작 문항은 요청한 조건에 맞춰 새 요소로 구성하세요.");
-  if (creating?.exclusive && reply.compose === undefined) throw Error("문항의 조건에 맞춰 요소를 구성하세요.");
+    throw Error(t('창작 문항은 요청한 조건에 맞춰 새 요소로 구성하세요.'));
+  if (creating?.exclusive && reply.compose === undefined) throw Error(t('문항의 조건에 맞춰 요소를 구성하세요.'));
   let work: RecordOfWork | undefined;
   if (base || reply.figure || reply.compose !== undefined) {
-    if (!isEmpty(doc) || scope.selected?.length) throw Error("기존 도판에서는 전체 교체 대신 patch로 수정하세요.");
+    if (!isEmpty(doc) || scope.selected?.length) throw Error(t('기존 도판에서는 전체 교체 대신 patch로 수정하세요.'));
     if (reply.compose !== undefined) {
       examine(reply.compose);
       const original = compose(reply.compose);
       if (creating?.exclusive && original.work.plan.panels.some((p) => !creating.tools.includes(p.tool)))
-        throw Error("선택한 창작 문항에 지정된 요소만 사용할 수 있습니다.");
+        throw Error(t('선택한 창작 문항에 지정된 요소만 사용할 수 있습니다.'));
       next = original.doc;
       work = original.work;
     } else if (base) {
       const sample = refs.get(base);
-      if (!sample) throw Error("참고 목록에 있는 편집 가능한 도판 ID를 사용하세요.");
+      if (!sample) throw Error(t('참고 목록에 있는 편집 가능한 도판 ID를 사용하세요.'));
       next = structuredClone(sample);
     } else {
       const f = structuredClone(reply.figure);
       examine(f);
-      if (!object(f) || !Array.isArray(f.marks)) throw Error("새 도판에는 marks 배열이 필요합니다.");
+      if (!object(f) || !Array.isArray(f.marks)) throw Error(t('새 도판에는 marks 배열이 필요합니다.'));
       next = validateDraft({
         figureVersion: 1,
         ...(!f.page && !f.width ? {page: doc.page} : {}),
@@ -460,13 +461,10 @@ function* draft(
       applyStep(next, item, scope, sheets, charts, stage, create);
       yield* flush();
     } catch (e) {
-      const message = e instanceof Error ? e.message : "변경할 수 없습니다.";
+      const message = e instanceof Error ? e.message : t('변경할 수 없습니다.');
       throw Error(
-        index +
-          1 +
-          "번째 수정 · " +
-          message +
-          (message.includes(item.path) ? "" : " (" + item.path.slice(0, 110) + ")"),
+        t('{0}번째 수정 · {1}{2}', index +
+          1, message, (message.includes(item.path) ? "" : " (" + item.path.slice(0, 110) + ")")),
       );
     }
   }
@@ -493,20 +491,20 @@ function* draft(
   const out = developSurveys(checked);
   const page = out.page;
   if (page && [page.width, page.height].some((x) => x <= 0 || x > 8192))
-    throw Error("아트보드 한 변은 8192 이내로 지정하세요.");
+    throw Error(t('아트보드 한 변은 8192 이내로 지정하세요.'));
   if ((out.marks?.length ?? 0) > Math.max(350, doc.marks?.length ?? 0))
-    throw Error("너무 많은 레이어입니다. 관련 요소를 하나의 과학 오브젝트로 구성하세요.");
+    throw Error(t('너무 많은 레이어입니다. 관련 요소를 하나의 과학 오브젝트로 구성하세요.'));
   for (const id of new Set([...layerLocks(doc), ...(scope.hidden ?? [])])) {
     if (JSON.stringify(node(out, id)) !== JSON.stringify(node(doc, id)))
-      throw Error("잠겼거나 숨겨진 레이어를 수정하거나 순서를 바꿀 수 없습니다. " + id);
+      throw Error(t('잠겼거나 숨겨진 레이어를 수정하거나 순서를 바꿀 수 없습니다. {0}', id));
   }
   if (fixed.size) {
     const current = protectedNotes(out);
     for (const [plate, notes] of fixed)
-      if (current.get(plate) !== notes) throw Error("잠그거나 숨긴 삽화 주석은 수정하거나 삭제할 수 없습니다.");
+      if (current.get(plate) !== notes) throw Error(t('잠그거나 숨긴 삽화 주석은 수정하거나 삭제할 수 없습니다.'));
   }
-  if (isEmpty(out) && isEmpty(doc)) throw Error("빈 아트보드입니다. 새 요소를 추가하세요.");
+  if (isEmpty(out) && isEmpty(doc)) throw Error(t('빈 아트보드입니다. 새 요소를 추가하세요.'));
   if (JSON.stringify(out) === JSON.stringify(doc))
-    throw Error("수정 전후가 같습니다. 확인이 끝났다면 done을 true로 보내세요.");
+    throw Error(t('수정 전후가 같습니다. 확인이 끝났다면 done을 true로 보내세요.'));
   return {doc: out, summary, changes, base, ...(work && {work})};
 }

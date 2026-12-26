@@ -18,14 +18,18 @@ function boardFace(m: ExamPaperMark, size: number) {
         ? cap + size
         : style === "whiteboard"
           ? size * 2
-          : Math.min(size * 1.28, w * 0.45, h * 0.45);
+          : style === "panel"
+            ? size
+            : Math.min(size * 1.28, w * 0.45, h * 0.45);
   const top = style === "screen" ? roller + (pull === "bar" ? size * 1.084 : 0) : style === "frame" ? inset : size;
   const bottom =
     style === "screen"
       ? foot + size * (pull === "loop" ? 0.75 : pull === "ring" ? 1.038 : 1)
       : style === "whiteboard"
         ? size * 3.57
-        : top;
+        : style === "panel"
+          ? size * 2.1
+          : top;
   return {inset, top, bottom, roller, cap, foot, style, pull};
 }
 export function paperLayout(m: ExamPaperMark) {
@@ -38,7 +42,7 @@ export function paperLayout(m: ExamPaperMark) {
   const bindingRow = binding === "wire" || binding === "ring";
   const framed = binding === "board";
   const style = framed ? m.boardStyle : undefined;
-  const maxSize = style === "whiteboard" ? 0.17 : style === "screen" || style === "monitor" ? 0.2 : framed ? 0.45 : 0.8;
+  const maxSize = style === "whiteboard" ? 0.17 : style === "screen" || style === "monitor" || style === "panel" ? 0.2 : framed ? 0.45 : 0.8;
   const defaultSize =
     style === "monitor"
       ? 12
@@ -46,6 +50,8 @@ export function paperLayout(m: ExamPaperMark) {
         ? 6
         : style === "whiteboard"
           ? 7
+          : style === "panel"
+            ? 9
           : framed
             ? 16
             : binding === "clip"

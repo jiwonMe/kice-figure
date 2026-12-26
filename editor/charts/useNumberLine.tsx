@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useEffect, useState, type PointerEvent } from 'react'
 import {
@@ -23,14 +24,14 @@ import { useLayerOrigin } from '../canvas/useLayerOrigin'
 type Name = Exclude<PointNames, 'coords'>
 type Press = PointerEvent<HTMLDivElement>
 const modes = [
-  ['dot', '점', CircleDot],
-  ['open', '빈 점', Circle],
-  ['tick', '눈금', SeparatorVertical],
-  ['interval', '구간', Minus],
-  ['bars', '평행선', BetweenHorizontalStart],
-  ['bracket', '괄호', Brackets],
-  ['box', '상자', RectangleHorizontal],
-  ['arrows', '길이', ArrowLeftRight],
+  ['dot', t('점'), CircleDot],
+  ['open', t('빈 점'), Circle],
+  ['tick', t('눈금'), SeparatorVertical],
+  ['interval', t('구간'), Minus],
+  ['bars', t('평행선'), BetweenHorizontalStart],
+  ['bracket', t('괄호'), Brackets],
+  ['box', t('상자'), RectangleHorizontal],
+  ['arrows', t('길이'), ArrowLeftRight],
 ] as const
 type Sample = { from: number; to: number; offset: number }
 function RulerPreview({
@@ -227,7 +228,7 @@ export function useNumberLine({
       className="float plot-ink ruler-ink"
       data-slot="plot-ink"
       role="group"
-      aria-label="수직선에 추가"
+      aria-label={t('수직선에 추가')}
       onPointerDown={(e) => e.stopPropagation()}
       onWheel={(e) => e.stopPropagation()}
     >
@@ -236,7 +237,7 @@ export function useNumberLine({
           <button
             key={k}
             aria-pressed={k === mode}
-            aria-label={label + ' 놓기'}
+            aria-label={t('{0} 놓기', label)}
             data-ui-hint=""
             onClick={() => {
               choose(mode === k ? undefined : k)
@@ -250,8 +251,8 @@ export function useNumberLine({
         {active && (
           <button
             className="plot-submit"
-            data-ui-hint="" aria-description="추가 마치기 (Enter)"
-            aria-label="수직선 편집 완료"
+            data-ui-hint="" aria-description={t('추가 마치기 (Enter)')}
+            aria-label={t('수직선 편집 완료')}
             onClick={finish}
           >
             <Check />
@@ -261,19 +262,18 @@ export function useNumberLine({
       {mode && (
         <div className="plot-ink-row plot-style">
           {(mode === 'dot' || mode === 'open') && (
-            <SearchSelect value={names} aria-label="점 이름" onValueChange={(next) => setNames(next as Name)}>
+            <SearchSelect value={names} aria-label={t('점 이름')} onValueChange={(next) => setNames(next as Name)}>
               {Object.entries(pointNames)
                 .filter(([k]) => k !== 'coords')
                 .map(([k, name]) => (
                   <option key={k} value={k}>
-                    {name}
+                    {t(name)}
                   </option>
                 ))}
             </SearchSelect>
           )}
           <small>
-            {isLinePoint(mode) ? '축 위를 클릭' : '시작점에서 끝점까지 드래그'} · Shift 10등분 · Ctrl/⌘ 자유 배치 ·
-            우클릭 완료
+            {t('{0} · Shift 10등분 · Ctrl/⌘ 자유 배치 · 우클릭 완료', isLinePoint(mode) ? t('축 위를 클릭') : t('시작점에서 끝점까지 드래그'))}
           </small>
         </div>
       )}

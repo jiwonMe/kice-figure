@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type MouseEvent } from 'react'
 import type { CommitChanges } from '../../canvas/useDropPreview'
 import { mirrorPairs } from '../../../src/charts/table/pair-edit'
@@ -229,7 +230,7 @@ export function useTableSession(props: TableProps) {
         focus()
       return true
     } catch (error) {
-      warn(error instanceof Error ? error.message : '표를 수정할 수 없습니다.')
+      warn(error instanceof Error ? error.message : t('표를 수정할 수 없습니다.'))
       return false
     }
   }
@@ -272,7 +273,7 @@ export function useTableSession(props: TableProps) {
         }
         const edge = tearLayout(tear, grid.xs, grid.ys)
         if (cells.every((q) => edge.covered(q.row, q.col, q.colSpan)))
-          throw Error('표 전체가 가려져요. 시작할 셀을 옮겨 주세요.')
+          throw Error(t('표 전체가 가려져요. 시작할 셀을 옮겨 주세요.'))
         next.tear = setTearAddresses(
           tear,
           edge.handles.map((q) => address(q.row, q.col)),
@@ -288,12 +289,12 @@ export function useTableSession(props: TableProps) {
     if (add && m.tear) {
       const keys = tearAddresses(m.tear)
       if (keys.length >= 16) {
-        note('찢김은 16곳까지 지정할 수 있습니다.')
+        note(t('찢김은 16곳까지 지정할 수 있습니다.'))
         return
       }
       const next = setTearAddresses(m.tear, [...keys, start])
       if (tearLayout(next, grid.xs, grid.ys).handles.length <= keys.length) {
-        note('기존 가림과 겹치지 않는 셀을 선택하세요.')
+        note(t('기존 가림과 겹치지 않는 셀을 선택하세요.'))
         return
       }
       setTear(next)
@@ -356,9 +357,9 @@ export function useTableSession(props: TableProps) {
     )
   }
   function merge() {
-    if (m.pairs) return note('거리표에서는 항목마다 한 칸씩 사용합니다.')
+    if (m.pairs) return note(t('거리표에서는 항목마다 한 칸씩 사용합니다.'))
     if (!canMerge) {
-      note('붙어 있는 셀을 직사각형으로 선택하세요.')
+      note(t('붙어 있는 셀을 직사각형으로 선택하세요.'))
       return
     }
     change(
@@ -395,7 +396,7 @@ export function useTableSession(props: TableProps) {
     e.stopPropagation()
     e.clipboardData.setData('text/plain', copyTableRange(grid, selected))
     if (cut) clear()
-    note((cut ? '잘라낸' : '복사한') + ' 셀 ' + selected.length + '개')
+    note(t('{0} 셀 {1}개', (cut ? t('잘라낸') : t('복사한')), selected.length))
   }
   function paste(raw: string) {
     if (raw && selected.length) selectResult(() => pasteCells(m, selected, raw))
@@ -420,7 +421,7 @@ export function useTableSession(props: TableProps) {
       const moved = moveChoices(m, indices, destination)
       if (moved) structure('row', () => moved)
     } catch (error) {
-      warn(error instanceof Error ? error.message : '선택지 순서를 바꿀 수 없습니다.')
+      warn(error instanceof Error ? error.message : t('선택지 순서를 바꿀 수 없습니다.'))
     }
   }
   const diagonal = active && diagonalOf(active.cell)

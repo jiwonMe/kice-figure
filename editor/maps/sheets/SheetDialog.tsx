@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { Slider } from '@/components/ui/slider'
 import { useCallback, useMemo, useState } from 'react'
 import { Check, Table2, Redo2, Undo2, X } from 'lucide-react'
@@ -42,7 +43,7 @@ export function SheetDialog({ s, creating, apply }: Props) {
     try {
       return { layout: mapSheet(m, sheet, box, paths) }
     } catch (e) {
-      return { error: e instanceof Error ? e.message : '배치를 확인하세요.' }
+      return { error: e instanceof Error ? e.message : t('배치를 확인하세요.') }
     }
   }, [m, sheet, box, paths])
   const layout = view.layout
@@ -92,30 +93,30 @@ export function SheetDialog({ s, creating, apply }: Props) {
       >
         <DialogTitle>
           <Table2 />
-          지도와 자료표 만들기
-          <button aria-label="자료표 설정 닫기" onClick={leave}>
+          {t('지도와 자료표 만들기')}
+          <button aria-label={t('자료표 설정 닫기')} onClick={leave}>
             <X />
           </button>
         </DialogTitle>
         <DialogDescription>
-          기호와 자료를 함께 배치합니다. 적용한 뒤에는 지도와 표를 각각 편집할 수 있습니다.
+          {t('기호와 자료를 함께 배치합니다. 적용한 뒤에는 지도와 표를 각각 편집할 수 있습니다.')}
         </DialogDescription>
         <div className="msw-body">
-          <section className="msw-left" aria-label="자료 배치">
+          <section className="msw-left" aria-label={t('자료 배치')}>
             {layout ? (
-              <FigureProof label="학생용 지도와 자료표 미리보기" layout={layout} report={report} />
+              <FigureProof label={t('학생용 지도와 자료표 미리보기')} layout={layout} report={report} />
             ) : (
               <div className="msw-proof" />
             )}
             <div className="msw-position">
               <div className="msw-side">
-                표 위치
-                <div role="group" aria-label="표 위치">
+                {t('표 위치')}
+                <div role="group" aria-label={t('표 위치')}>
                   {(
                     [
-                      ['left', '왼쪽'],
-                      ['right', '오른쪽'],
-                      ['bottom', '아래'],
+                      ['left', t('왼쪽')],
+                      ['right', t('오른쪽')],
+                      ['bottom', t('아래')],
                     ] as const
                   ).map(([side, text]) => (
                     <button key={side} aria-pressed={sheet.side === side} onClick={() => patch({ side })}>
@@ -125,11 +126,11 @@ export function SheetDialog({ s, creating, apply }: Props) {
                 </div>
               </div>
               <label>
-                표 비중
+                {t('표 비중')}
                 <Slider
                   min={26}
                   max={74}
-                  aria-label="표 비중"
+                  aria-label={t('표 비중')}
                   value={Math.round(sheet.ratio * 100)}
                   onDoubleClick={() => patch({ ratio: 0.5 })}
                   onValueChange={(v) => patch({ ratio: v / 100 })}
@@ -139,21 +140,21 @@ export function SheetDialog({ s, creating, apply }: Props) {
             </div>
             <div className="msw-flags">
               <Toggle checked={sheet.shade} change={(shade) => patch({ shade })}>
-                선택 지역 회색 채우기
+                {t('선택 지역 회색 채우기')}
               </Toggle>
               <Toggle checked={sheet.paper} change={(paper) => patch({ paper })}>
-                자료지
+                {t('자료지')}
               </Toggle>
               {sheet.kind === 'trip' && (
                 <Toggle checked={sheet.answers} change={(answers) => patch({ answers })}>
-                  방문 지역 답란
+                  {t('방문 지역 답란')}
                 </Toggle>
               )}
             </div>
           </section>
-          <section className="msw-form" aria-label="표 작성">
+          <section className="msw-form" aria-label={t('표 작성')}>
             <div className="msw-toolbar">
-              <div className="msw-kinds" role="group" aria-label="표 양식">
+              <div className="msw-kinds" role="group" aria-label={t('표 양식')}>
                 {kinds.map((k) => (
                   <button
                     key={k}
@@ -164,12 +165,12 @@ export function SheetDialog({ s, creating, apply }: Props) {
                       draft.choose(k)
                     }}
                   >
-                    {sheetTitles[k]}
+                    {t(sheetTitles[k])}
                   </button>
                 ))}
               </div>
               <button
-                aria-label="표 실행 취소"
+                aria-label={t('표 실행 취소')}
                 data-ui-hint=""
                 disabled={paste || !draft.before.length}
                 onClick={() => {
@@ -180,7 +181,7 @@ export function SheetDialog({ s, creating, apply }: Props) {
                 <Undo2 />
               </button>
               <button
-                aria-label="표 다시 실행"
+                aria-label={t('표 다시 실행')}
                 data-ui-hint=""
                 disabled={paste || !draft.after.length}
                 onClick={() => {
@@ -193,25 +194,25 @@ export function SheetDialog({ s, creating, apply }: Props) {
             </div>
             <div className="msw-meta">
               <label>
-                제목
+                {t('제목')}
                 <input
                   value={sheet.title}
-                  placeholder="제목 없음"
+                  placeholder={t('제목 없음')}
                   onChange={(e) => patch({ title: e.target.value })}
                 />
               </label>
               <label>
-                기호
+                {t('기호')}
                 <SearchSelect
-                  aria-label="지도와 표 기호"
+                  aria-label={t('지도와 표 기호')}
                   value={sheet.symbol}
                   onValueChange={(v) => patch({ symbol: v as SheetSymbol })}
                 >
                   <option value="latin">A B C</option>
-                  <option value="korean">(가) (나) (다)</option>
+                  <option value="korean">{t('(가) (나) (다)')}</option>
                   <option value="circle">① ② ③</option>
                   <option value="jamo">㉠ ㉡ ㉢</option>
-                  {existing && <option value="existing">현재 기호</option>}
+                  {existing && <option value="existing">{t('현재 기호')}</option>}
                 </SearchSelect>
               </label>
             </div>
@@ -232,12 +233,12 @@ export function SheetDialog({ s, creating, apply }: Props) {
           {error ? (
             <p role="alert">{error}</p>
           ) : (
-            <small>{paste ? '표 반영 후 미리보기를 확인하세요.' : '한 번에 실행 취소할 수 있습니다.'}</small>
+            <small>{paste ? t('표 반영 후 미리보기를 확인하세요.') : t('한 번에 실행 취소할 수 있습니다.')}</small>
           )}
-          <button onClick={leave}>취소</button>
+          <button onClick={leave}>{t('취소')}</button>
           <button disabled={!allowed} className="ms-primary" onClick={submit} data-ui-hint="" aria-description="Ctrl/⌘ Enter">
             <Check />
-            {creating ? '도판에 추가' : '지도와 표로 교체'}
+            {creating ? t('도판에 추가') : t('지도와 표로 교체')}
           </button>
         </footer>
       </DialogContent>

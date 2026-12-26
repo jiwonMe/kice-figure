@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {
   appendDeclarations,
   formatFields,
@@ -17,7 +18,7 @@ import type {Edit} from "./edit.js";
 import {length} from "./coordinates.js";
 import type {Vec} from "./types.js";
 
-export const tools = {
+export const toolNames = {
   select: "선택",
   point: "점",
   pointOn: "경로 위의 점",
@@ -58,7 +59,10 @@ export const tools = {
   text: "글자",
   formula: "수식",
 } as const;
-export type Tool = keyof typeof tools;
+export const tools = Object.fromEntries(
+  Object.entries(toolNames).map(([k, v]) => [k, tr(v)]),
+) as Record<keyof typeof toolNames, string>;
+export type Tool = keyof typeof toolNames;
 export type Hit = Vec & {id?: string; t?: number; withPath?: string; tolerance?: number};
 export type Slot = "point" | "base" | "path" | "seed";
 export function nextSlot(tool: Tool, count: number): Slot {
@@ -107,36 +111,36 @@ export function ready(tool: Tool, hits: Hit[], source?: Source) {
   }
 }
 export function instruction(tool: Tool, n: number) {
-  if (tool === "select") return "점을 드래그해 이동 · 라벨은 더블클릭 · Shift로 여러 개 선택";
-  if (tool === "point") return "작도판을 클릭해 점 놓기 · 곡선을 클릭하면 경로에 연결";
-  if (tool === "pointOn") return "점이 놓일 경로나 곡선을 클릭하세요";
-  if (tool === "polygon") return n > 2 ? "첫 점을 누르거나 Enter로 다각형 닫기" : "꼭짓점을 순서대로 선택하세요";
+  if (tool === "select") return tr("점을 드래그해 이동 · 라벨은 더블클릭 · Shift로 여러 개 선택");
+  if (tool === "point") return tr("작도판을 클릭해 점 놓기 · 곡선을 클릭하면 경로에 연결");
+  if (tool === "pointOn") return tr("점이 놓일 경로나 곡선을 클릭하세요");
+  if (tool === "polygon") return n > 2 ? tr("첫 점을 누르거나 Enter로 다각형 닫기") : tr("꼭짓점을 순서대로 선택하세요");
   if (tool === "intersect")
-    return n ? "다른 경로나 좌표축을 선택하세요" : "교점을 클릭하거나 두 경로를 차례로 선택하세요 · 좌표축 포함";
-  if (tool === "tangent") return n ? "원을 선택하거나 함수 또는 이차곡선 선택" : "접선을 그을 바깥 점 선택";
-  if (["projectX", "projectY"].includes(tool)) return "투영할 점 선택 · 점선과 발을 함께 그립니다";
-  if (["text", "formula"].includes(tool)) return "작도판에서 입력할 위치를 클릭하세요";
-  if (["fill", "hatch"].includes(tool)) return "색칠할 닫힌 영역의 안쪽을 클릭하세요";
-  if (["circle", "arc"].includes(tool)) return n ? "원이 지날 점 선택" : "중심을 클릭하세요";
+    return n ? tr("다른 경로나 좌표축을 선택하세요") : tr("교점을 클릭하거나 두 경로를 차례로 선택하세요 · 좌표축 포함");
+  if (tool === "tangent") return n ? tr("원을 선택하거나 함수 또는 이차곡선 선택") : tr("접선을 그을 바깥 점 선택");
+  if (["projectX", "projectY"].includes(tool)) return tr("투영할 점 선택 · 점선과 발을 함께 그립니다");
+  if (["text", "formula"].includes(tool)) return tr("작도판에서 입력할 위치를 클릭하세요");
+  if (["fill", "hatch"].includes(tool)) return tr("색칠할 닫힌 영역의 안쪽을 클릭하세요");
+  if (["circle", "arc"].includes(tool)) return n ? tr("원이 지날 점 선택") : tr("중심을 클릭하세요");
   if (tool === "cylinder")
     return [
-      "윗면과 왼쪽 모선이 만나는 점 선택",
-      "아래 밑면과 오른쪽 모선이 만나는 점 선택",
-      "아래 밑면의 맨 아래를 클릭해 타원의 깊이 정하기",
+      tr("윗면과 왼쪽 모선이 만나는 점 선택"),
+      tr("아래 밑면과 오른쪽 모선이 만나는 점 선택"),
+      tr("아래 밑면의 맨 아래를 클릭해 타원의 깊이 정하기"),
     ][n];
-  if (["ellipse", "hyperbola"].includes(tool)) return ["한 초점 선택", "다른 초점 선택", "곡선이 지날 점 선택"][n];
+  if (["ellipse", "hyperbola"].includes(tool)) return [tr("한 초점 선택"), tr("다른 초점 선택"), tr("곡선이 지날 점 선택")][n];
   if (["angle", "right", "bisector"].includes(tool))
-    return ["각의 한 변 위의 점 선택", "각의 꼭짓점 선택", "나머지 변 위의 점 선택"][n];
+    return [tr("각의 한 변 위의 점 선택"), tr("각의 꼭짓점 선택"), tr("나머지 변 위의 점 선택")][n];
   if (["foot", "parallel", "perpendicular", "reflect", "parabola"].includes(tool))
     return [
-      tool === "parabola" ? "초점을 선택하세요" : "기준이 될 점 선택",
-      "기준 선을 클릭하거나 두 점 중 첫 점 선택",
-      "기준 선의 두 번째 점 선택",
+      tool === "parabola" ? tr("초점을 선택하세요") : tr("기준이 될 점 선택"),
+      tr("기준 선을 클릭하거나 두 점 중 첫 점 선택"),
+      tr("기준 선의 두 번째 점 선택"),
     ][n];
   if (tool === "division" || tool === "externalDivision")
-    return n ? "두 번째 점 선택 · 처음 비율은 2 ∶ 1" : "비율의 기준이 될 첫 번째 점 선택";
-  if (tool === "rotate") return n ? "회전 중심 선택" : "회전할 점 선택";
-  return n + 1 + "번째 점을 놓거나 기존 점 선택 · Shift로 방향 고정";
+    return n ? tr("두 번째 점 선택 · 처음 비율은 2 ∶ 1") : tr("비율의 기준이 될 첫 번째 점 선택");
+  if (tool === "rotate") return n ? tr("회전 중심 선택") : tr("회전할 점 선택");
+  return tr("{0}번째 점을 놓거나 기존 점 선택 · Shift로 방향 고정", n + 1);
 }
 
 const baseKinds = new Set(["Line", "Segment", "Vector", "Ray"]);
@@ -174,7 +178,7 @@ export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options
   const source = readSource(dsl);
   if (tool === "point" && hits[0]?.id && pathKinds.has(source.byId.get(hits[0].id)?.kind ?? "")) tool = "pointOn";
   if (tool === "select" || (tool === "polygon" ? hits.length < 3 : !ready(tool, hits, source)))
-    throw Error("필요한 점이나 경로를 먼저 선택하세요.");
+    throw Error(tr('필요한 점이나 경로를 먼저 선택하세요.'));
   if (tool === "cylinder") return drawCylinder(dsl, hits);
   const objects: string[] = [],
     notes: string[] = [];
@@ -215,7 +219,7 @@ export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options
     return id;
   }
   function connect(a: string, b: string, kind = "Segment", dashed = false) {
-    if (a === b) throw Error("서로 다른 두 점을 선택하세요.");
+    if (a === b) throw Error(tr('서로 다른 두 점을 선택하세요.'));
     if (options.reuse) {
       const match = source.rows.find((q) => {
         if (q.kind !== kind) return false;
@@ -278,7 +282,7 @@ export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options
       pole ? "bottom-left" : side,
     );
   });
-  if (new Set(pts).size !== pts.length) throw Error("서로 다른 점이나 경로를 선택하세요.");
+  if (new Set(pts).size !== pts.length) throw Error(tr('서로 다른 점이나 경로를 선택하세요.'));
   const [a, b, c] = pts,
     ba = source.byId.get(b);
   const base = ba && baseKinds.has(ba.kind) ? ba.positional[0] : b + " -> " + c;
@@ -347,8 +351,8 @@ export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options
     case "externalDivision": {
       const [m, n] = options.ratio ?? [2, 1];
       const external = tool === "externalDivision";
-      if (![m, n].every((v) => v > 0 && Number.isFinite(v))) throw Error("비율에 양수를 입력하세요.");
-      if (external && m === n) throw Error("외분비의 두 값은 서로 달라야 합니다.");
+      if (![m, n].every((v) => v > 0 && Number.isFinite(v))) throw Error(tr('비율에 양수를 입력하세요.'));
+      if (external && m === n) throw Error(tr('외분비의 두 값은 서로 달라야 합니다.'));
       return done(point("Division", pts, {m, n, kind: external ? "external" : "internal"}, "M", "bottom"));
     }
     case "intersect":
@@ -357,7 +361,7 @@ export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options
     case "projectY":
     case "foot": {
       const axis = tool === "foot" ? null : tool === "projectX" ? "x" : "y";
-      if (axis && !source.meta.has("axes")) throw Error("먼저 좌표축을 켜세요.");
+      if (axis && !source.meta.has("axes")) throw Error(tr('먼저 좌표축을 켜세요.'));
       const anchor = axis ? "Axis(" + axis + ")" : base;
       const h = point("Projection", [a + " onto " + anchor], {}, "H", axis === "y" ? "left" : "bottom");
       connect(a, h, "Segment", true);
@@ -367,7 +371,7 @@ export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options
     }
     case "tangent": {
       const type = ba?.kind;
-      if (!ba || !type) throw Error("접선을 그을 경로를 선택하세요.");
+      if (!ba || !type) throw Error(tr('접선을 그을 경로를 선택하세요.'));
       let kind: string,
         arg: string = b;
       if (type === "Circle" || type === "QuadraticFD") {
@@ -376,7 +380,7 @@ export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options
       } else if (["Function", "FunctionGraph"].includes(type)) kind = "FuncTangent";
       else if (["Ellipse", "Hyperbola", "Conic5"].includes(type)) kind = "ConicTangent";
       else if (type === "Quadratic") kind = "QuadTangent";
-      else throw Error("원, 함수 그래프 또는 이차곡선을 선택하세요.");
+      else throw Error(tr('원, 함수 그래프 또는 이차곡선을 선택하세요.'));
       const t = point(kind, [a, arg], {index}, "T", "top-right");
       connect(a, t);
       return done(t);
@@ -385,9 +389,9 @@ export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options
     case "angle": {
       const [p, v, q] = hits;
       const span = length(p, v) * length(v, q);
-      if (span < 1e-8) throw Error("각을 이루는 세 점을 확인하세요.");
+      if (span < 1e-8) throw Error(tr('각을 이루는 세 점을 확인하세요.'));
       if (tool === "right" && Math.abs((p.x - v.x) * (q.x - v.x) + (p.y - v.y) * (q.y - v.y)) / span > 1e-4)
-        throw Error("직각이 아닙니다. 수선의 발을 작도하거나 각 도구를 사용하세요.");
+        throw Error(tr('직각이 아닙니다. 수선의 발을 작도하거나 각 도구를 사용하세요.'));
       return done(
         note(
           "angle",

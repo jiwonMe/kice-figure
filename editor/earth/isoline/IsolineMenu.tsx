@@ -1,3 +1,4 @@
+import { t as translate } from '../../../src/i18n/index'
 import {
   Circle,
   CircleDashed,
@@ -41,7 +42,7 @@ export function IsolineMenu({ tools: t }: { tools: SelectionTools }) {
         return (
           <DropdownMenuItem key={action.icon} onSelect={() => t.editField(action.run())}>
             <Icon />
-            {action.text}
+            {translate(action.text)}
           </DropdownMenuItem>
         )
       })}

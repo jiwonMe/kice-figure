@@ -1,3 +1,5 @@
+import { t } from '../src/i18n/index'
+import { sanitizeLayerSVG } from '../src/print/blend'
 import { prepareMath } from '../src/math/prepare'
 import { prepareImprints } from './print/imprint-store'
 import { preparePortraits } from './diagrams/presenter/portrait-library'
@@ -84,7 +86,7 @@ export async function draw(doc: Document): Promise<Drawing> {
   const labels = labelRecorder(doc, origins)
   const local = loader()
   local.sanitize = async (uri) => {
-    if (!/^data:image\/(png|jpeg|webp);base64,/i.test(uri)) throw Error('내장 이미지 형식만 지원합니다.')
+    if (!/^data:image\/(png|jpeg|webp);base64,/i.test(uri)) throw Error(t('내장 이미지 형식만 지원합니다.'))
     return { href: uri }
   }
   const view = figureView(spec, local)
@@ -103,12 +105,12 @@ export async function draw(doc: Document): Promise<Drawing> {
     annotate(root.items[0], doc, sources, scales, labels)
     const output = applyTypography(await renderPrintView(view, spec), spec)
     if (failure) throw failure
-    const svg = DOMPurify.sanitize(output, {
+    const svg = sanitizeLayerSVG(output, (value) => DOMPurify.sanitize(value, {
       USE_PROFILES: { svg: true, svgFilters: true },
       FORBID_TAGS: ['style', 'a'],
       FORBID_ATTR: ['style'],
       ADD_DATA_URI_TAGS: ['image'],
-    })
+    }))
     const size = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)
     return {
       svg: compact ? compact.inline(svg) : svg,
@@ -206,14 +208,14 @@ export function exportSVG(drawing: Drawing, hidden: Set<string>) {
 }
 export async function imageDocument(id: string): Promise<Document> {
   const response = await fetch(`/library/${id}.png`)
-  if (!response.ok) throw Error('이미지를 불러오지 못했습니다.')
+  if (!response.ok) throw Error(t('이미지를 불러오지 못했습니다.'))
   const mark = await imageMark(await response.blob())
   const { width, height } = mark.encode.update
   return { figureVersion: 1, page: { width: width.value, height: height.value }, marks: [mark] }
 }
 export async function imageMark(blob: Blob, page?: Pick<Drawing, 'width' | 'height'>) {
   if (!['image/png', 'image/jpeg', 'image/webp'].includes(blob.type))
-    throw Error('지원하지 않는 이미지 형식입니다.')
+    throw Error(t('지원하지 않는 이미지 형식입니다.'))
   const url = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader()
     reader.onload = () => resolve(String(reader.result))

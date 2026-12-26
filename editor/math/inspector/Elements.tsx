@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { Check, ChevronDown, ChevronsUp, ListChecks, Layers3, Search, X, EyeOff, WandSparkles } from 'lucide-react'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useSection } from '../../properties/PropertyNavigation'
@@ -20,8 +21,8 @@ export function elementRows(source: MathDraft['source']) {
     .filter((q) => q.kind !== 'Annotation')
     .map((q) => {
       const bound = linked.has(q.id)
-      const kind = isFree(q) && bound ? '조건이 있는 점' : kindTitle(q)
-      const label = automaticLength(source, q) ? '길이 자동' : displayLabel(rowLabel(source, q))
+      const kind = isFree(q) && bound ? t('조건이 있는 점') : kindTitle(q)
+      const label = automaticLength(source, q) ? t('길이 자동') : displayLabel(rowLabel(source, q))
       const name = labels.get(q.id) ?? q.id
       const hidden = source.notes.get(q.id)?.fields.visible === 'false' || q.fields.visible === 'false'
       return { q, bound, kind, label, name, hidden }
@@ -29,7 +30,7 @@ export function elementRows(source: MathDraft['source']) {
 }
 export type ElementRows = ReturnType<typeof elementRows>
 export function Elements({ draft: d, state: s, rows }: { draft: MathDraft; state: Studio; rows: ElementRows }) {
-  const { section, trigger, expand } = useSection(true, '요소')
+  const { section, trigger, expand } = useSection(true, t('요소'))
   const [large, size] = useState(false)
   const [batch, selectMany] = useState(false)
   const [query, search] = useState<string>()
@@ -47,7 +48,7 @@ export function Elements({ draft: d, state: s, rows }: { draft: MathDraft; state
         item,
         score: rank(
           item.name,
-          [item.label, item.kind, item.q.kind, item.q.id, item.hidden ? '숨김' : ''].join(' '),
+          [item.label, item.kind, item.q.kind, item.q.id, item.hidden ? t('숨김') : ''].join(' '),
         ),
       }))
       .filter(({ score }) => score >= 0)
@@ -144,18 +145,18 @@ export function Elements({ draft: d, state: s, rows }: { draft: MathDraft; state
     <section
       ref={section}
       className="ms-layers"
-      data-property-section="요소"
+      data-property-section={t('요소')}
       data-escape-local={filtering || multi ? '' : undefined}
       data-multi={multi || undefined}
-      data-property-value={rows.length + '개'}
+      data-property-value={t('{0}개', rows.length)}
       data-large={(large && expand) || undefined}
       data-expanded={expand}
       onKeyDown={keyboard}
     >
       <div className="sheet-title">
-        <button type="button" {...trigger} aria-label="요소">
+        <button type="button" {...trigger} aria-label={t('요소')}>
           <Layers3 />
-          요소
+          {t('요소')}
           <small>
             {filtering ? matches.length + ' / ' : multi ? d.selected.length + ' / ' : ''}
             {rows.length}
@@ -166,8 +167,8 @@ export function Elements({ draft: d, state: s, rows }: { draft: MathDraft; state
         {d.selected.length > 0 && (
           <button
             className="ms-tidy"
-            aria-label="라벨 정리"
-            data-ui-hint="겹친 라벨과 여백을 자동으로 정리"
+            aria-label={t('라벨 정리')}
+            data-ui-hint={t('겹친 라벨과 여백을 자동으로 정리')}
             disabled={d.busy}
             onClick={() => void d.edit({ dsl: d.mark.dsl, ids: d.selected }, { arrange: true })}
           >
@@ -177,9 +178,9 @@ export function Elements({ draft: d, state: s, rows }: { draft: MathDraft; state
         {expand && rows.length > 1 && (
           <button
             className="ms-select-many"
-            aria-label="여러 요소 선택"
+            aria-label={t('여러 요소 선택')}
             aria-pressed={multi}
-            data-ui-hint={multi ? '여러 요소 선택 마치기 · Esc' : '여러 요소 선택 · 한 번씩 눌러 추가하거나 해제'}
+            data-ui-hint={multi ? t('여러 요소 선택 마치기 · Esc') : t('여러 요소 선택 · 한 번씩 눌러 추가하거나 해제')}
             onClick={() => selectMany(!multi)}
           >
             <ListChecks />
@@ -187,7 +188,7 @@ export function Elements({ draft: d, state: s, rows }: { draft: MathDraft; state
         )}
         {expand && rows.length > 3 && (
           <button
-            aria-label={large ? '요소 목록 줄이기' : '요소 목록 넓히기'}
+            aria-label={large ? t('요소 목록 줄이기') : t('요소 목록 넓히기')}
             data-ui-hint=""
             onClick={() => size(!large)}
           >
@@ -197,8 +198,8 @@ export function Elements({ draft: d, state: s, rows }: { draft: MathDraft; state
         <button
           className="ms-find-element"
           ref={find}
-          aria-label="요소 찾기"
-          data-ui-hint="요소 찾기 · ⌘/Ctrl F"
+          aria-label={t('요소 찾기')}
+          data-ui-hint={t('요소 찾기 · ⌘/Ctrl F')}
           aria-keyshortcuts="Control+f Meta+f"
           aria-pressed={filtering}
           onClick={filtering ? close : open}
@@ -211,8 +212,8 @@ export function Elements({ draft: d, state: s, rows }: { draft: MathDraft; state
           <Search />
           <input
             ref={input}
-            aria-label="요소 검색"
-            placeholder="이름, 라벨, 종류 검색"
+            aria-label={t('요소 검색')}
+            placeholder={t('이름, 라벨, 종류 검색')}
             autoComplete="off"
             spellCheck={false}
             value={query}
@@ -222,14 +223,14 @@ export function Elements({ draft: d, state: s, rows }: { draft: MathDraft; state
               highlight()
             }}
           />
-          <button onClick={close} aria-label="요소 검색 닫기" data-ui-hint="닫기 · Esc">
+          <button onClick={close} aria-label={t('요소 검색 닫기')} data-ui-hint={t('닫기 · Esc')}>
             <X />
           </button>
         </div>
       )}
       {expand &&
         (!matches.length ? (
-          <p>{rows.length ? '일치하는 요소가 없습니다.' : '점을 놓거나 함수를 그리면 여기에 표시됩니다.'}</p>
+          <p>{rows.length ? t('일치하는 요소가 없습니다.') : t('점을 놓거나 함수를 그리면 여기에 표시됩니다.')}</p>
         ) : (
           <div
             ref={list}
@@ -247,8 +248,8 @@ export function Elements({ draft: d, state: s, rows }: { draft: MathDraft; state
                 data-ui-hint={d.source.lines[q.index]}
                 aria-description={
                   multi
-                    ? '눌러서 선택에 추가하거나 해제'
-                    : '두 번 클릭해 원문 보기 · Shift 또는 Ctrl/⌘로 다중 선택'
+                    ? t('눌러서 선택에 추가하거나 해제')
+                    : t('두 번 클릭해 원문 보기 · Shift 또는 Ctrl/⌘로 다중 선택')
                 }
                 onPointerEnter={(e) => {
                   if (e.pointerType !== 'touch') highlight(q.id)
@@ -280,7 +281,7 @@ export function Elements({ draft: d, state: s, rows }: { draft: MathDraft; state
                 <ElementIcon row={q} linked={bound} />
                 <b>{name}</b>
                 {label && label !== name && <em>{label}</em>}
-                {hidden && <EyeOff aria-label="숨김" />}
+                {hidden && <EyeOff aria-label={t('숨김')} />}
                 <span>{kind}</span>
               </button>
             ))}

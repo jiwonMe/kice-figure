@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {geoIdentity, geoPath, geoStream} from "d3-geo";
 import {feature, merge, mesh} from "topojson-client";
 import type {Topology, GeometryCollection, Polygon, MultiPolygon} from "topojson-specification";
@@ -65,7 +66,7 @@ export function allRegions(level: KoreaMapMark["level"]): RegionInfo[] {
   return (cached ??= geometry()).city;
 }
 export function koreaScope(m: KoreaMapMark) {
-  if (m.province && m.provinces) throw Error("시도 합성 범위와 단일 시도 중 하나만 지정하세요.");
+  if (m.province && m.provinces) throw Error(t('시도 합성 범위와 단일 시도 중 하나만 지정하세요.'));
   const scope = m.provinces ?? (m.province ? [m.province] : provinces.map((p) => p.id));
   if (!scope.length || scope.some((id) => !provinces.some((p) => p.id === id)))
     throw Error("Unknown province: " + scope.join(", "));
@@ -177,13 +178,13 @@ function project(m: KoreaMapMark) {
   const all = (cached ??= geometry())[m.level] as Area[];
   const src = all.filter((r) => scope.includes(r.id.slice(0, 2)) && (!m.include || m.include.includes(r.id)));
   if (!src.length || (m.include && m.include.some((id) => !src.some((r) => r.id === id))))
-    throw Error("지도 범위의 행정구역 코드를 확인하세요.");
+    throw Error(t('지도 범위의 행정구역 코드를 확인하세요.'));
   const insets = m.insets ?? [];
   const areas = new Set(insets.map((q) => q.area));
-  if (areas.size !== insets.length) throw Error("같은 지역의 삽도는 한 번만 넣을 수 있습니다.");
+  if (areas.size !== insets.length) throw Error(t('같은 지역의 삽도는 한 번만 넣을 수 있습니다.'));
   const parts = (key?: string) => src.map((q) => cluster(q, areas, key)).filter((q): q is ShapeFrame => !!q);
   const main = (areas.size ? parts() : src).map((r) => simplifyIslands(r, m.islandMinKm2 ?? 0));
-  if (!main.length) throw Error("주 지도에 표시할 지역을 남겨 두세요.");
+  if (!main.length) throw Error(t('주 지도에 표시할 지역을 남겨 두세요.'));
   const pen =
     m.peninsula && !m.include && scope.length === provinces.length
       ? peninsulaLand(outlineSource(main.flatMap((r) => regionMembers(m.level, r.id))))
@@ -275,7 +276,7 @@ function project(m: KoreaMapMark) {
             return {...part, cx, cy};
           })
         : selected;
-    if (!q.length) throw Error("현재 지도에 " + insetTitle[b.area] + " 경계가 없습니다.");
+    if (!q.length) throw Error(t('현재 지도에 {0} 경계가 없습니다.', t(insetTitle[b.area])));
     const inset = geoIdentity().reflectY(true);
     const pad = Math.min(
       b.padding ?? (b.area === "dokdo" ? 0.34 : 0.24) * Math.min(b.width, b.height),

@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {FigureGroupMark, FigureMark, FigureTextMark} from "../types.js";
 import type {ExamPaperMark} from "../diagrams/exam-paper-types.js";
 import {formatSequence, frameCountries, rowsOf} from "./map-edit.js";
@@ -139,7 +140,7 @@ function choiceMap(
 const val = <const T>(value: T) => ({value});
 export function mapChoices(source: MapObject, groups: string[][], box: MapBox, opts: ChoiceOptions) {
   const count = groups.length;
-  if (!validPanelCount(count) || groups.some((g) => !g.length)) throw Error("비교할 지역을 2~12개로 나누세요.");
+  if (!validPanelCount(count) || groups.some((g) => !g.length)) throw Error(t('비교할 지역을 2~12개로 나누세요.'));
   const cols = Math.max(1, Math.min(count, Math.round(opts.columns)));
   const rows = Math.ceil(count / cols);
   const unit = Math.min(box.width / 620, box.height / (rows * 128 + 40));

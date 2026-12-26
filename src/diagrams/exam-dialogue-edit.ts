@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {DialogueTurn, ExamDialogueMark as Dialogue, FigureSlot} from "./exam-dialogue-types.js";
 import type {Sheet} from "../workspace/sheet.js";
 import type {Path} from "../workspace/figure-path.js";
@@ -88,7 +89,7 @@ export function dialogueSheet(m: Dialogue, path: Path): Sheet {
       data.forEach((line, i) => {
         const index = row + i;
         if (col < 0 || col + line.length > (passage ? 1 : 2) || index < 0 || index > turns.length)
-          throw Error(passage ? "한 열에 문단 하나씩 붙여 넣으세요." : "화자와 발언 두 열을 확인하세요.");
+          throw Error(passage ? tr('한 열에 문단 하나씩 붙여 넣으세요.') : tr('화자와 발언 두 열을 확인하세요.'));
         const entry = turns[index] ?? (turns[index] = {text: ""});
         line.forEach((v, j) => (entry[!passage && col + j === 0 ? "speaker" : "text"] = v));
       });

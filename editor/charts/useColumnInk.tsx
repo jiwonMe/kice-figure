@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { ChartPaste } from './ChartPaste'
 import { useEffect, useState, type PointerEvent } from 'react'
@@ -234,7 +235,7 @@ export function useColumnInk({
       data-slot="plot-ink"
       data-paste={table !== undefined || undefined}
       role="group"
-      aria-label="막대그래프 편집"
+      aria-label={t('막대그래프 편집')}
       onPointerDown={(e) => e.stopPropagation()}
       onWheel={(e) => e.stopPropagation()}
     >
@@ -242,38 +243,38 @@ export function useColumnInk({
         <>
           <div className="plot-ink-row">
             <button
-              aria-label="막대 그리기"
+              aria-label={t('막대 그리기')}
               data-ui-hint=""
               aria-pressed={painting}
               onClick={() => (painting ? finish() : select(id, 'paint'))}
             >
               <ChartColumn />
-              <span>막대 그리기</span>
+              <span>{t('막대 그리기')}</span>
             </button>
             <i />
-            <button aria-label="막대 범주 추가" data-ui-hint="" aria-description="범주 추가" onClick={() => add('group')}>
+            <button aria-label={t('막대 범주 추가')} data-ui-hint="" aria-description={t('범주 추가')} onClick={() => add('group')}>
               <Rows2 />
-              <span>범주 +</span>
+              <span>{t('범주 +')}</span>
             </button>
-            <button aria-label="막대 계열 추가" data-ui-hint="" aria-description="계열 추가" onClick={() => add('series')}>
+            <button aria-label={t('막대 계열 추가')} data-ui-hint="" aria-description={t('계열 추가')} onClick={() => add('series')}>
               <Columns2 />
-              <span>계열 +</span>
+              <span>{t('계열 +')}</span>
             </button>
             {m.series.length > 1 && (
               <button
-                aria-label="누적 막대"
-                data-ui-hint="" aria-description="누적 막대 전환"
+                aria-label={t('누적 막대')}
+                data-ui-hint="" aria-description={t('누적 막대 전환')}
                 aria-pressed={m.mode === 'stacked'}
                 onClick={() => editPart(same, arrangeColumns(m, m.mode === 'stacked' ? 'grouped' : 'stacked'))}
               >
                 <ChartColumnStacked />
-                <span>누적</span>
+                <span>{t('누적')}</span>
               </button>
             )}
             {m.series.length > 1 && (
               <button
-                aria-label="100% 누적 막대"
-                data-ui-hint="" aria-description={hasNegative ? '음수는 구성비로 표시할 수 없습니다' : '합계를 100%로 맞춰 구성비 비교'}
+                aria-label={t('100% 누적 막대')}
+                data-ui-hint="" aria-description={hasNegative ? t('음수는 구성비로 표시할 수 없습니다') : t('합계를 100%로 맞춰 구성비 비교')}
                 aria-pressed={m.mode === 'percent'}
                 disabled={hasNegative}
                 onClick={() => editPart(same, arrangeColumns(m, m.mode === 'percent' ? 'grouped' : 'percent'))}
@@ -282,8 +283,8 @@ export function useColumnInk({
               </button>
             )}
             <button
-              aria-label="가로 막대"
-              data-ui-hint="" aria-description="가로 막대 전환"
+              aria-label={t('가로 막대')}
+              data-ui-hint="" aria-description={t('가로 막대 전환')}
               aria-pressed={!!m.horizontal}
               onClick={() => editPart(same, arrangeColumns(m, m.mode ?? 'grouped', !m.horizontal))}
             >
@@ -291,7 +292,7 @@ export function useColumnInk({
             </button>
             <i />
             <button
-              aria-label="표 붙여넣기"
+              aria-label={t('표 붙여넣기')}
               data-ui-hint=""
               onClick={() => {
                 leave()
@@ -299,12 +300,12 @@ export function useColumnInk({
               }}
             >
               <ClipboardPaste />
-              <span>표 붙여넣기</span>
+              <span>{t('표 붙여넣기')}</span>
             </button>
             {painting && (
-              <button className="plot-submit" aria-label="막대 그리기 완료" data-ui-hint="" aria-description="완료 (Enter)" onClick={finish}>
+              <button className="plot-submit" aria-label={t('막대 그리기 완료')} data-ui-hint="" aria-description={t('완료 (Enter)')} onClick={finish}>
                 <Check />
-                <span>완료</span>
+                <span>{t('완료')}</span>
               </button>
             )}
           </div>
@@ -312,7 +313,7 @@ export function useColumnInk({
             <div className="column-hint">
               {stacked && m.series.length > 1 && (
                 <SearchSelect
-                  aria-label="그릴 계열"
+                  aria-label={t('그릴 계열')}
                   value={j}
                   onValueChange={(next) => {
                     choose(+next)
@@ -326,19 +327,19 @@ export function useColumnInk({
                   ))}
                 </SearchSelect>
               )}
-              <small>막대 끝을 클릭하거나 드래그 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절</small>
+              <small>{t('막대 끝을 클릭하거나 드래그 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절')}</small>
             </div>
           )}
         </>
       ) : (
         <ChartPaste
-          name="막대 데이터 붙여넣기"
+          name={t('막대 데이터 붙여넣기')}
           value={table}
           error={error}
           close={close}
           apply={finish}
-          hint="스프레드시트에서 표를 복사하세요. 첫 열은 범주, 첫 행은 계열 이름으로 쓸 수 있습니다. 숫자만 넣으면 기존 범주 이름을 유지합니다."
-          placeholder={'범주\t봄\t가을\n서울\t24\t17\n부산\t52\t41'}
+          hint={t('스프레드시트에서 표를 복사하세요. 첫 열은 범주, 첫 행은 계열 이름으로 쓸 수 있습니다. 숫자만 넣으면 기존 범주 이름을 유지합니다.')}
+          placeholder={t('범주\t봄\t가을\n서울\t24\t17\n부산\t52\t41')}
           change={(text) => {
             write({ source: m, text })
             report('')

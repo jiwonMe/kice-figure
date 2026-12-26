@@ -1,3 +1,4 @@
+import { localeTag, t as tr } from "../i18n/index.js";
 import {parseClipboard, clipboardField} from "../workspace/sheet.js";
 import {type MapObject, placeName, lookupPlaces, mapPlaces} from "./map-places.js";
 import {patchRows, rowsOf, fontOf} from "./map-edit.js";
@@ -70,15 +71,15 @@ export function readMapData(m: MapObject, raw: string) {
   const multi = m.type === "worldMap" && m.divisions?.country === "world";
   const limit = multi ? 5000 : 1000;
   if (matrix.length > limit + (header ? 1 : 0))
-    return {errors: [`한 번에 ${limit.toLocaleString("ko-KR")}행까지 붙여 넣을 수 있습니다.`], entries, map: m};
+    return {errors: [tr("한 번에 {0}행까지 붙여 넣을 수 있습니다.", limit.toLocaleString(localeTag()))], entries, map: m};
   const lookup = lookupPlaces(places);
   matrix.forEach((line, i) => {
     const cells = line.map((x) => x.trim());
     if ((header && !i) || cells.every((x) => !x)) return;
     const [name, x = "", y = ""] = cells;
-    const prefix = i + 1 + "행 · " + (name || "지명 없음") + " · ";
+    const prefix = tr("{0}행 · {1} · ", i + 1, name || tr("지명 없음"));
     if (cells.length > 3 || (!x && !y)) {
-      errors.push(prefix + "지명과 값 또는 기호를 입력하세요.");
+      errors.push(prefix + tr("지명과 값 또는 기호를 입력하세요."));
       return;
     }
     const found = lookup(
@@ -89,19 +90,19 @@ export function readMapData(m: MapObject, raw: string) {
         prefix +
           (found.length
             ? m.type === "worldMap" && m.divisions
-              ? "행정구역 코드를 적어 주세요. " +
+              ? tr("행정구역 코드를 적어 주세요. ") +
                 found
                   .slice(0, 3)
                   .map((p) => placeName(p) + "(" + p.id + ")")
                   .join(", ")
-              : "시도를 함께 적어 주세요. " + found.slice(0, 3).map(placeName).join(", ")
-            : "현재 범위와 단위를 확인하세요."),
+              : tr("시도를 함께 적어 주세요. ") + found.slice(0, 3).map(placeName).join(", ")
+            : tr("현재 범위와 단위를 확인하세요.")),
       );
       return;
     }
     const id = found[0].id;
     if (entries.has(id)) {
-      errors.push(prefix + "이미 입력한 지역입니다.");
+      errors.push(prefix + tr("이미 입력한 지역입니다."));
       return;
     }
     const value = (labelFirst ? y : x)
@@ -109,7 +110,7 @@ export function readMapData(m: MapObject, raw: string) {
       .replace(/%$/, "");
     const label = labelFirst ? x : y;
     if (value && (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(value) || !Number.isFinite(Number(value)))) {
-      errors.push(prefix + "자료 값은 숫자로 적고, 기호는 별도 열에 적어 주세요.");
+      errors.push(prefix + tr("자료 값은 숫자로 적고, 기호는 별도 열에 적어 주세요."));
       return;
     }
     entries.set(id, {...(value && {value: Number(value)}), ...(label && {label})});

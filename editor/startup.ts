@@ -1,3 +1,4 @@
+import { t } from '../src/i18n/index'
 // The loading screen lives outside the React root so it survives the first render.
 const screen = document.getElementById('startup')!
 const bar = screen.querySelector<HTMLElement>('[role="progressbar"]')!
@@ -13,7 +14,7 @@ export function showStartup(message: string, completed: number, total: number) {
 
 export function finishStartup() {
   if (!screen.isConnected) return
-  showStartup('준비 완료', 1, 1)
+  showStartup(t('준비 완료'), 1, 1)
   screen.style.pointerEvents = 'none'
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     screen.remove()

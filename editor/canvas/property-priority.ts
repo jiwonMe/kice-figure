@@ -1,3 +1,4 @@
+import { locale, t as tr } from '../../src/i18n/index'
 import { keyOf, type SourceField } from '../properties/property-store'
 import type { LayerBox } from '../../src/workspace/layer-geometry'
 
@@ -48,6 +49,8 @@ const priority: Record<string, string> = {
   glassware: '지름|높이|수위 비율|관 지름',
   fieldDiagram: '반지름|세로 반지름|기울기 (°)',
   fieldLines: '축 회전|축 방향 길이|수직 방향 길이',
+  lipidMembrane: '막 두께|막 너비|한 층의 분자 수',
+  haworth: '고리 반지름|글자 크기|선 굵기',
   molecule: '원자 간격|전자 반지름|선 굵기',
   electronShell: '첫 껍질 반지름|껍질 간격|전자 반지름',
   orbitalBoxes: '칸 너비|칸 높이|묶음 간격',
@@ -76,7 +79,7 @@ const priority: Record<string, string> = {
   orbitSystem: '위치각 (°)|반지름|자전축 기울기 (°)',
   naturalSymbols: '폭|높이|회전각|반복 개수',
 }
-const short: Record<string, string> = {
+const shortSource: Record<string, string> = {
   '차속 (km/h)': '차속',
   '높이 (mm)': '높이',
   '스프링 강성 (kN/m)': '강성',
@@ -108,28 +111,34 @@ const short: Record<string, string> = {
   '겹친 장수': '장수',
   '기본 선 굵기': '선 굵기',
 }
+// Both sides are translated so that they match the inspector's labels.
+const short = new Map(Object.entries(shortSource).map(([name, chip]) => [tr(name), tr(chip)]))
 export function shortTitle(name: string) {
   const t =
-    short[name] ??
+    short.get(name) ??
     name
-      .replace(/^(기본|변수) /, '')
+      .replace(/^(?:기본|변수|Default|Variable) (.)/, (_, first: string) => first.toUpperCase())
       .replace(/\s*\(°\)|\s*°$/, '')
-      .replace(/ 교점 ([XY])$/, ' $1')
-  return t.length > 6 ? t.slice(0, 5) + '…' : t
+      .replace(/ (?:교점|intersection) ([XY])$/i, ' $1')
+  // Latin letters are about half as wide as Hangul.
+  const max = locale() === 'ko' ? 6 : 10
+  return t.length > max ? t.slice(0, max - 1) + '…' : t
 }
 export function primaryFields(all: SourceField[], type: string, inside: boolean, pins: string[]) {
-  const order = (priority[type] ?? '').split('|')
+  const order = (priority[type] ?? '').split('|').map((name) => tr(name))
   const used = new Set<string>()
   const rank = (q: SourceField) => {
     const i = pins.indexOf(keyOf(q))
     if (i >= 0) return i - 100
-    if (type === 'mathDiagram' && q.group === '작도 선택' && q.kind === 'number') return -40
-    if (type === 'mathDiagram' && q.name.startsWith('변수 ')) return -20
+    if (type === 'mathDiagram' && q.group === tr('작도 선택') && q.kind === 'number') return -40
+    if (type === 'mathDiagram' && q.name.startsWith(tr('변수 {0}', ''))) return -20
     if (q.kind !== 'number') return 100
     const n = order.indexOf(q.name)
     if (n >= 0) return n
-    if (/^(위치 |기준 |원점 )?[XY]$|가로 이동|세로 이동/.test(q.name)) return 60
-    if (/굵기|간격|길이|지름|각도|너비|크기|높이|개수|회전|두께|폭/.test(q.name)) return 20
+    if (/^(위치 |기준 |원점 |Position |Reference |Origin )?[XY]$/.test(q.name)) return 60
+    if ([tr('가로 이동'), tr('세로 이동')].includes(q.name)) return 60
+    if (/굵기|간격|길이|지름|각도|너비|크기|높이|개수|회전|두께|폭|thickness|spacing|gap|length|diameter|angle|width|size|height|count|rotat/i.test(q.name))
+      return 20
     return 30
   }
   const list = all.filter((q) => q.kind === 'number' || pins.includes(keyOf(q)))

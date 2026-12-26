@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {chooseBranch, branchSpec, type Branches} from "../math/branches/edit.js";
 import {readSource, setFields} from "../math/source.js";
 import {check, number, text, entries} from "./math-contract.js";
@@ -28,30 +29,30 @@ export const locationGuide =
 export function editLocations(dsl: string, raw: unknown, known?: Locations) {
   const used = new Set<string>();
   const changes = entries(raw);
-  if (!changes.length) throw Error("위치를 바꿀 작도점을 지정하세요.");
+  if (!changes.length) throw Error(t('위치를 바꿀 작도점을 지정하세요.'));
   for (const [id, value] of changes) {
     const s = readSource(dsl);
     const row = s.byId.get(id);
     const b = known?.get(id);
     if (!b || !row || branchSpec(row)?.current !== b.current)
-      throw Error(id + "의 위치 후보를 확인할 수 없습니다. 도판에서 해당 점을 다시 선택하세요.");
+      throw Error(t('{0}의 위치 후보를 확인할 수 없습니다. 도판에서 해당 점을 다시 선택하세요.', id));
     let n: number, peer: string | undefined;
     if (typeof value === "number") n = number(value);
     else {
-      check(value, ["number", "swap"], "위치 선택");
+      check(value, ["number", "swap"], t('위치 선택'));
       n = number(value.number);
       if (value.swap !== undefined) peer = text(value.swap);
     }
     const site = b.options[n - 1];
-    if (!Number.isInteger(n) || n < 1 || !site) throw Error(id + "의 " + b.label + " 번호를 확인하세요.");
-    if (site.blocked) throw Error(id + "의 " + n + "번 위치에서는 연결된 작도를 완성할 수 없습니다.");
+    if (!Number.isInteger(n) || n < 1 || !site) throw Error(t('{0}의 {1} 번호를 확인하세요.', id, b.label));
+    if (site.blocked) throw Error(t('{0}의 {1}번 위치에서는 연결된 작도를 완성할 수 없습니다.', id, n));
     if (site.peer !== peer)
       throw Error(
         site.peer
-          ? id + "와 " + site.peer + "의 위치를 맞바꾸도록 지정하세요."
-          : "빈 위치 또는 현재 위치에는 맞바꿀 점을 지정할 수 없습니다.",
+          ? t('{0}와 {1}의 위치를 맞바꾸도록 지정하세요.', id, site.peer)
+          : t('빈 위치 또는 현재 위치에는 맞바꿀 점을 지정할 수 없습니다.'),
       );
-    if (used.has(id) || (peer && used.has(peer))) throw Error("두 점을 맞바꿀 때는 한 쌍을 한 번만 지정하세요.");
+    if (used.has(id) || (peer && used.has(peer))) throw Error(t('두 점을 맞바꿀 때는 한 쌍을 한 번만 지정하세요.'));
     used.add(id);
     if (peer) used.add(peer);
     dsl = chooseBranch(s, id, site.index, peer);

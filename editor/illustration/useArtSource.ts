@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useRef, useState } from 'react'
 import { fitPlate, replaceArt, type Size } from '../../src/illustration/bitmap-edit'
 import type { Tone } from '../../src/illustration/pixels'
@@ -74,7 +75,7 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
     control.current?.abort()
     control.current = null
     work(undefined)
-    notify('요청을 중지했습니다. 제공처에서 이미 처리 중이면 요금이 발생할 수 있습니다.')
+    notify(t('요청을 중지했습니다. 제공처에서 이미 처리 중이면 요금이 발생할 수 있습니다.'))
   }
   async function run(label: string, fn: (signal: AbortSignal) => Promise<void>) {
     if (control.current) return
@@ -86,7 +87,7 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
     try {
       await fn(ctrl.signal)
     } catch (e) {
-      if (!ctrl.signal.aborted) warn(e instanceof Error ? e.message : '그림을 준비하지 못했습니다.')
+      if (!ctrl.signal.aborted) warn(e instanceof Error ? e.message : t('그림을 준비하지 못했습니다.'))
     } finally {
       if (control.current === ctrl) {
         control.current = null
@@ -103,9 +104,9 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
     notify(
       generated
         ? style === 'territory'
-          ? '세력도 완성 · AI 주석 초안에서 두 지역의 이름이나 기호를 넣어 보세요.'
-          : '흑백 삽화 완성 · 대상을 눌러 지시선을 그려 보세요.'
-        : '그림을 넣었습니다. 아래 도구로 주석을 추가하세요.',
+          ? t('세력도 완성 · AI 주석 초안에서 두 지역의 이름이나 기호를 넣어 보세요.')
+          : t('흑백 삽화 완성 · 대상을 눌러 지시선을 그려 보세요.')
+        : t('그림을 넣었습니다. 아래 도구로 주석을 추가하세요.'),
     )
   }
   function accept(preserve: boolean) {
@@ -117,10 +118,10 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
     }
     s.load(next)
     show(undefined)
-    notify(preserve ? '배경을 교체했습니다. 지시선의 접점을 확인하세요.' : '배경과 주석을 새로 시작합니다.')
+    notify(preserve ? t('배경을 교체했습니다. 지시선의 접점을 확인하세요.') : t('배경과 주석을 새로 시작합니다.'))
   }
   function file(f: File, what = target.current) {
-    return run('이미지를 여는 중', async (signal) => {
+    return run(t('이미지를 여는 중'), async (signal) => {
       const art = await prepareImage(f, what === 'ref' ? 'reference' : 'plate')
       signal.throwIfAborted()
       if (what === 'ref') {
@@ -132,31 +133,31 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
   function selection() {
     const frame = session.selection
     if (!frame) return
-    return run('선택한 부분을 가져오는 중', async (signal) => {
+    return run(t('선택한 부분을 가져오는 중'), async (signal) => {
       const { selectionArtwork } = await import('../ai/proof')
       const url = await selectionArtwork(frame, signal)
       signal.throwIfAborted()
-      if (!url) throw Error('선택한 요소가 종이 안에 있는지 확인해 주세요.')
+      if (!url) throw Error(t('선택한 요소가 종이 안에 있는지 확인해 주세요.'))
       ref(url)
     })
   }
   function annotate() {
     if (!reference) return
-    return run('참고 이미지를 여는 중', async (signal) => {
+    return run(t('참고 이미지를 여는 중'), async (signal) => {
       const art = await prepareImage(reference)
       signal.throwIfAborted()
       offer(art)
     })
   }
   function sample(i: number) {
-    return run('예시를 여는 중', async (signal) => {
+    return run(t('예시를 여는 중'), async (signal) => {
       const plate = await readSample(i, page, session.at)
       signal.throwIfAborted()
       s.load(plate)
     })
   }
   function process(mode: Tone | 'trim') {
-    return run('그림을 정리하는 중', async (signal) => {
+    return run(t('그림을 정리하는 중'), async (signal) => {
       if (!h) return
       const next = await processArt(h, mode)
       signal.throwIfAborted()
@@ -171,16 +172,16 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
       s.left('settings')
       return
     }
-    return run('삽화 요청을 준비하는 중', async (signal) => {
+    return run(t('삽화 요청을 준비하는 중'), async (signal) => {
       const input = reference ? (await prepareImage(reference, 'reference')).url : undefined
       signal.throwIfAborted()
       const job = illustrationPrompt(prompt, style, !!input, arrows)
-      work(input ? '참고 그림을 바탕으로 다시 그리는 중' : '평가원식 삽화를 그리는 중')
+      work(input ? t('참고 그림을 바탕으로 다시 그리는 중') : t('평가원식 삽화를 그리는 중'))
       const { wire } = connection.current
       try {
         const raw = await connection.run({ prompt: job, reference: input, ratio, resolution }, signal)
         signal.throwIfAborted()
-        work('인쇄용 흑백으로 정리하는 중')
+        work(t('인쇄용 흑백으로 정리하는 중'))
         const art = await prepareImage(raw, 'exam')
         signal.throwIfAborted()
         offer(art, true)

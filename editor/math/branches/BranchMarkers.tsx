@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { Branches } from '../../../src/math/branches/edit'
 import { coordinates } from '../../../src/math/coordinates'
 import type { Output } from '../math-runtime'
@@ -63,11 +64,11 @@ export function BranchMarkers({ output, choices, z, offset, active, hover, aim, 
             key={b.index}
             tabIndex={-1}
             data-branch-pick={b.index}
-            aria-label={choices.label + ' ' + (i + 1) + ' 미리보기'}
+            aria-label={t('{0} {1} 미리보기', choices.label, (i + 1))}
             aria-pressed={b.index === active}
             data-current={b.index === choices.current || undefined}
             data-hover={hover === b.index || undefined}
-            data-ui-hint="" aria-description={b.peer ? b.peer + '와 위치 맞바꾸기' : choices.label + ' ' + (i + 1)}
+            data-ui-hint="" aria-description={b.peer ? t('{0}와 위치 맞바꾸기', b.peer) : choices.label + ' ' + (i + 1)}
             onPointerDown={(e) => {
               e.stopPropagation()
               e.preventDefault()

@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { dimensionHandle } from '../properties/measurement-handles'
 import { dragAngle } from '../canvas/gizmo-alignment'
 import type { Orbit, OrbitSystemMark } from '../../src/earth/orbit-types'
@@ -44,7 +45,7 @@ export function orbitHandles(m: OrbitSystemMark, base: Path): Handle[] {
     tracks.push({
       ...c,
       focus,
-      label: '궤도 ' + o.id + ' 이동',
+      label: tr('궤도 {0} 이동', o.id),
       cursor: 'move',
       visual: { kind: 'orbit', rx: a, ry: b, rotation },
       drag: (u, v) => [
@@ -52,7 +53,7 @@ export function orbitHandles(m: OrbitSystemMark, base: Path): Handle[] {
         [[...p, 'cy'], round(c.y + v)],
       ],
     })
-    grips.push(...ellipseHandles(o, p, focus, showFor, { minimum: smallest, rotationLabel: '궤도 기울기' }))
+    grips.push(...ellipseHandles(o, p, focus, showFor, { minimum: smallest, rotationLabel: tr('궤도 기울기') }))
     o.arrows?.forEach((arrow, j) => {
       const { x, y, drag, nudge, tangent } = along(o, arrow.angle, [...p, 'arrows', j, 'angle'], arrow.offset)
       grips.push({
@@ -62,7 +63,7 @@ export function orbitHandles(m: OrbitSystemMark, base: Path): Handle[] {
         nudge,
         focus: 'arrow:' + j + ':' + o.id,
         cursor: 'grab',
-        label: '공전 방향 ' + o.id + ' ' + (j + 1),
+        label: tr('공전 방향 {0} {1}', o.id, (j + 1)),
         click: [[[...p, 'clockwise'], !o.clockwise]],
         visual: { kind: 'direction', angle: tangent + (o.clockwise ? 180 : 0), value: arrow.angle },
       })
@@ -71,7 +72,7 @@ export function orbitHandles(m: OrbitSystemMark, base: Path): Handle[] {
   layout.guides.forEach(({ from, to }, i) => {
     const g = m.guides![i]
     if (g.kind !== 'dimension') return
-    grips.push(dimensionHandle(base, i, fs, g, from, to, '거리 표시'))
+    grips.push(dimensionHandle(base, i, fs, g, from, to, tr('거리 표시')))
   })
   layout.sectors.forEach(({ orbit: o, origin, from, to }, i) => {
     for (const side of ['from', 'to'] as const) {
@@ -83,7 +84,7 @@ export function orbitHandles(m: OrbitSystemMark, base: Path): Handle[] {
         y,
         nudge,
         drag,
-        label: '부채꼴 ' + (i + 1) + (side === 'from' ? ' 시작' : ' 끝'),
+        label: tr('부채꼴 {0}{1}', (i + 1), (side === 'from' ? tr(' 시작') : tr(' 끝'))),
         cursor: 'grab',
         focus: 'sectors:' + i,
         visual: {
@@ -109,7 +110,7 @@ export function orbitHandles(m: OrbitSystemMark, base: Path): Handle[] {
         x,
         y,
         focus,
-        label: '천체 ' + name,
+        label: tr('천체 {0}', name),
         cursor: 'grab',
         drag,
         nudge,
@@ -123,7 +124,7 @@ export function orbitHandles(m: OrbitSystemMark, base: Path): Handle[] {
         x,
         y,
         focus,
-        label: '천체 ' + name,
+        label: tr('천체 {0}', name),
         cursor: 'move',
         visual: { kind: 'body', radius },
         drag: (u, v) => [
@@ -141,7 +142,7 @@ export function orbitHandles(m: OrbitSystemMark, base: Path): Handle[] {
         y: y + dy,
         focus,
         showFor: [focus],
-        label: '천체 이름 이동',
+        label: tr('천체 이름 이동'),
         cursor: 'move',
         visual: {
           kind: 'annotation',

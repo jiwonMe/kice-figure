@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {trackWidth} from "../../graphics/route-stroke.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 import type {MapObject} from "../map-places.js";
@@ -37,9 +38,9 @@ export function routeGauges(m: MapObject, r: MapRoute, unit: number, g = routePa
       value: +value.toFixed(2) + suffix,
     };
   }
-  const result = [grip("routeWidth", side, r.boundary ? "경계선 굵기" : "노선 굵기", width)];
-  if (r.track === "double") result.push(grip("trackGap", -side, "이중선 안쪽 폭", 100 * (r.innerRatio ?? 0.56), "%"));
-  if (r.track === "rail") result.push(grip("trackGap", -side, "침목 간격", r.tieSpacing ?? width * 4.4));
+  const result = [grip("routeWidth", side, r.boundary ? t("경계선 굵기") : t("노선 굵기"), width)];
+  if (r.track === "double") result.push(grip("trackGap", -side, t("이중선 안쪽 폭"), 100 * (r.innerRatio ?? 0.56), "%"));
+  if (r.track === "rail") result.push(grip("trackGap", -side, t("침목 간격"), r.tieSpacing ?? width * 4.4));
   return result.filter((q) => inSheet(m, q.at));
 }
 /** Keep drag sensitivity stable when zoom changes. The normal and origin

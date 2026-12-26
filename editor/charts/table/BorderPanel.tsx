@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useState } from 'react'
 import { Popover } from 'radix-ui'
 import { X, RotateCcw, Eraser, Grid2x2 } from 'lucide-react'
@@ -8,19 +9,19 @@ import { PaintButton } from '../../properties/PaintPicker'
 import type { TableSession } from './useTableSession'
 
 const sides = [
-  ['top', '위쪽', 'M3 3H21'],
-  ['bottom', '아래쪽', 'M3 21H21'],
-  ['left', '왼쪽', 'M3 3V21'],
-  ['right', '오른쪽', 'M21 3V21'],
-  ['horizontal', '안쪽 가로', 'M3 12H21'],
-  ['vertical', '안쪽 세로', 'M12 3V21'],
+  ['top', t('위쪽'), 'M3 3H21'],
+  ['bottom', t('아래쪽'), 'M3 21H21'],
+  ['left', t('왼쪽'), 'M3 3V21'],
+  ['right', t('오른쪽'), 'M21 3V21'],
+  ['horizontal', t('안쪽 가로'), 'M3 12H21'],
+  ['vertical', t('안쪽 세로'), 'M12 3V21'],
 ] as const
 const pens = [
-  ['solid', '실선'],
-  ['dashed', '파선'],
-  ['dotted', '점선'],
-  ['double', '이중선'],
-  ['none', '선 지우기'],
+  ['solid', t('실선')],
+  ['dashed', t('파선')],
+  ['dotted', t('점선')],
+  ['double', t('이중선')],
+  ['none', t('선 지우기')],
 ] as const
 function Edges({ target }: { target: BorderTarget }) {
   const all = target === 'all'
@@ -56,9 +57,9 @@ export function BorderPanel({ s }: { s: TableSession }) {
     <Popover.Root open={s.borders} onOpenChange={s.borderPanel}>
       <Popover.Trigger
         type="button"
-        aria-label="셀 테두리"
+        aria-label={t('셀 테두리')}
         data-ui-hint=""
-        aria-description="선 종류와 위치 · 셀 블록 L"
+        aria-description={t('선 종류와 위치 · 셀 블록 L')}
       >
         <Grid2x2 />
       </Popover.Trigger>
@@ -69,7 +70,7 @@ export function BorderPanel({ s }: { s: TableSession }) {
           collisionPadding={12}
           sideOffset={10}
           className="table-popover"
-          aria-label="셀 테두리 설정"
+          aria-label={t('셀 테두리 설정')}
           data-slot="cell-borders"
           onPointerDown={(e) => e.stopPropagation()}
           onKeyDown={(e) => e.stopPropagation()}
@@ -79,9 +80,9 @@ export function BorderPanel({ s }: { s: TableSession }) {
           }}
         >
           <div className="cell-pop-head">
-            <strong>셀 테두리</strong>
+            <strong>{t('셀 테두리')}</strong>
             <span>{s.label}</span>
-            <Popover.Close aria-label="테두리 닫기">
+            <Popover.Close aria-label={t('테두리 닫기')}>
               <X />
             </Popover.Close>
           </div>
@@ -116,7 +117,7 @@ export function BorderPanel({ s }: { s: TableSession }) {
           </div>
           <div className="cell-line-props">
             <PaintButton
-              label="셀 테두리 색"
+              label={t('셀 테두리 색')}
               value={color}
               change={(c) => {
                 ink(c)
@@ -127,9 +128,9 @@ export function BorderPanel({ s }: { s: TableSession }) {
               {color}
             </PaintButton>
             <label>
-              굵기
+              {t('굵기')}
               <NumberInput
-                name="셀 테두리 굵기"
+                name={t('셀 테두리 굵기')}
                 value={width}
                 min={0.1}
                 max={32}
@@ -142,11 +143,11 @@ export function BorderPanel({ s }: { s: TableSession }) {
             </label>
           </div>
           <div className="cell-edge-grid">
-            {([['all', '전체'], ['outside', '바깥쪽'], ['inside', '안쪽'], ...sides] as const).map(
+            {([['all', t('전체')], ['outside', t('바깥쪽')], ['inside', t('안쪽')], ...sides] as const).map(
               ([target, title]) => (
                 <button
                   key={target}
-                  aria-label={title + ' 테두리'}
+                  aria-label={t('{0} 테두리', title)}
                   disabled={s.selected.length < 2 && ['inside', 'horizontal', 'vertical'].includes(target)}
                   data-current={recent === target}
                   onClick={() => draw(target)}
@@ -165,9 +166,9 @@ export function BorderPanel({ s }: { s: TableSession }) {
               }}
             >
               <RotateCcw />
-              기본 선 복원
+              {t('기본 선 복원')}
             </button>
-            <Popover.Close>완료</Popover.Close>
+            <Popover.Close>{t('완료')}</Popover.Close>
           </div>
         </Popover.Content>
       </Popover.Portal>

@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { useMemo } from 'react'
 import { type Source } from '../../src/math/source'
 import { labelPt, lineWidth, pointSize } from '../../src/math/dials'
@@ -11,37 +12,37 @@ import { offsetAxis, localPoint } from '../../src/math/motion/local'
 const marks = {
   lightFocus: {
     cursor: 'move',
-    title: '명암 중심 · 밝은 곳 이동 · Shift 5%씩',
+    title: tr('명암 중심 · 밝은 곳 이동 · Shift 5%씩'),
     d: 'M3 0A3 3 0 1 0 -3 0A3 3 0 1 0 3 0M0 -4V-5M0 4V5M4 0H5M-4 0H-5M3 3L4 4M-3 -3L-4 -4M-3 3L-4 4M3 -3L4 -4',
   },
   lightRadius: {
     cursor: 'ew-resize',
-    title: '명암 반경 · 끌어서 밝은 범위 변경 · Shift 5%씩',
+    title: tr('명암 반경 · 끌어서 밝은 범위 변경 · Shift 5%씩'),
     d: 'M-5 0H5M-3 -2L-5 0 -3 2M3 -2L5 0 3 2',
   },
   direction: {
     cursor: 'grab',
-    title: '방향 회전 · 거리를 유지한 채 회전 · Shift 15°씩',
+    title: tr('방향 회전 · 거리를 유지한 채 회전 · Shift 15°씩'),
     d: 'M-4 -1 A4 4 0 1 1 -2 3 M-4 -4 V-1 H-1',
   },
   depth: {
     cursor: 'nesw-resize',
-    title: '깊이 Y · 대각선으로 끌어 깊이 조절 · Shift 0.5씩',
+    title: tr('깊이 Y · 대각선으로 끌어 깊이 조절 · Shift 0.5씩'),
     d: 'M-4 4L4 -4 M1 -4H4V-1 M-1 4H-4V1',
   },
   labelSize: {
     cursor: 'nesw-resize',
-    title: '글자 크기 · 바깥으로 끌어 확대',
+    title: tr('글자 크기 · 바깥으로 끌어 확대'),
     d: 'M-4 4 4 -4M-4 1V4H-1 M1 -4H4V-1',
   },
   pointSize: {
     cursor: 'ew-resize',
-    title: '점 크기 · 끌어 조절 · 두 번 클릭해 숨기거나 표시',
+    title: tr('점 크기 · 끌어 조절 · 두 번 클릭해 숨기거나 표시'),
     d: 'M-4 0H4M-2 -2L-4 0 -2 2M2 -2L4 0 2 2',
   },
   lineWidth: {
     cursor: 'ns-resize',
-    title: '선 굵기 · 위로 끌어 굵게 · 두 번 클릭해 점선 전환',
+    title: tr('선 굵기 · 위로 끌어 굵게 · 두 번 클릭해 점선 전환'),
     d: 'M-4 -3H4 M-4 0H4 M-4 3H4 M-4 4H4',
   },
 }

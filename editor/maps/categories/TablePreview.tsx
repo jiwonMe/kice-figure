@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import type { CategoryImport } from '../../../src/maps/categories/table'
 import { mapPalettes, type MapPalette } from '../../../src/maps/categories/palette'
@@ -32,7 +33,7 @@ export function categorySample(s: Studio) {
     ...new Set([...preferred.flatMap((id) => available.filter((p) => p.id === id)), ...available]),
   ].slice(0, 4)
   return [
-    '코드\t지역\t분류\t기호',
+    t('코드\t지역\t분류\t기호'),
     ...list.map((p, j) =>
       [p.id, placeName(p), ['(가)', '(나)', '(가)', '(다)'][j], String.fromCharCode(65 + j)].join('\t'),
     ),
@@ -48,12 +49,12 @@ export function TablePreview({ table, viewport: v, edit }: Props) {
           className="ms-row mc-sheet-row"
           key={r.id}
           type="button"
-          data-ui-hint="" aria-description={r.line + '행 · ' + r.where + ' · ' + r.id + ' · 입력 위치로 이동'}
+          data-ui-hint="" aria-description={t('{0}행 · {1} · {2} · 입력 위치로 이동', r.line, r.where, r.id)}
           onClick={() => edit(r.line)}
         >
           {r.group ? <PaintChip g={r.group} /> : <i />}
           <b>{r.where}</b>
-          <span>{r.group?.text ?? '해제'}</span>
+          <span>{r.group?.text ?? t('해제')}</span>
           <em>{r.label}</em>
         </button>
       ))}
@@ -75,32 +76,32 @@ export function TableOptions({ table, palette, pick, replace, overwrite, legend,
   return (
     <>
       <div className="ms-row mc-import-style">
-        <SearchSelect value={palette} aria-label="새 분류 팔레트" onValueChange={(v) => pick(v as MapPalette)}>
+        <SearchSelect value={palette} aria-label={t('새 분류 팔레트')} onValueChange={(v) => pick(v as MapPalette)}>
           {(Object.keys(mapPalettes) as MapPalette[]).map((k) => (
             <option value={k} key={k}>
-              {mapPalettes[k].name}
+              {t(mapPalettes[k].name)}
             </option>
           ))}
         </SearchSelect>
         <Toggle checked={legend} change={keyOn}>
-          분류 범례 표시
+          {t('분류 범례 표시')}
         </Toggle>
       </div>
       {!!table.conflicts.length && (
         <div className="mc-import-conflict">
           <Toggle checked={replace} change={overwrite}>
-            같은 분류의 기존 색도 표에 맞춰 변경
+            {t('같은 분류의 기존 색도 표에 맞춰 변경')}
           </Toggle>
           <small>
             {table.conflicts.slice(0, 4).join(', ')}
-            {table.conflicts.length > 4 ? ' 외 ' + (table.conflicts.length - 4) + '개' : ''} ·{' '}
-            {replace ? '표에 없는 지역에도 새 색을 적용합니다.' : '지도에 있던 색을 유지합니다.'}
+            {table.conflicts.length > 4 ? t(' 외 {0}개', (table.conflicts.length - 4)) : ''} ·{' '}
+            {replace ? t('표에 없는 지역에도 새 색을 적용합니다.') : t('지도에 있던 색을 유지합니다.')}
           </small>
         </div>
       )}
       {table.repeats && (
         <small className="ms-warn">
-          같은 색과 무늬를 쓰는 분류가 있습니다. 색상 열에 다른 색을 지정해 보세요.
+          {t('같은 색과 무늬를 쓰는 분류가 있습니다. 색상 열에 다른 색을 지정해 보세요.')}
         </small>
       )}
     </>

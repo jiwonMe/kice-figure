@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {relationControls, type RelationAxis} from "../relations/controls.js";
 import {place, type Positions} from "../relations/locus.js";
 import {applyHolds} from "./hold.js";
@@ -184,7 +185,7 @@ export function driveCaption(d: Drive) {
   const first = d.inputs[0];
   if (first?.peer) return first.owner + " · " + first.peer;
   if (d.support && d.inputs.length === 1 && first.owner !== "@" && first.field === "radius")
-    return first.owner + " 반지름";
+    return t("{0} 반지름", first.owner);
   const linked = [...new Set(d.inputs.map((q) => (q.owner === "@" ? (q.title ?? q.field) : q.owner)))];
   return linked.length > 1 ? linked.join(" · ") : (d.inputs[0]?.title ?? d.name);
 }

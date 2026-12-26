@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { kindTitle } from '../../src/math/edit'
 import { length } from '../../src/math/coordinates'
 import { coordinateLinks } from '../../src/math/coordinate-links'
@@ -31,60 +32,59 @@ export function motionCursor(motion: Motion, name?: string) {
 export function motionHint(motion: Motion, q: Declaration, name?: string) {
   const mode = choice(motion, name)
   const drive = mode?.caption ?? mode?.name
-  const menu = motion.drives.length > 1 ? ' · 우클릭으로 이동 기준 선택' : ' · 우클릭으로 좌표 입력'
+  const menu = motion.drives.length > 1 ? t(' · 우클릭으로 이동 기준 선택') : t(' · 우클릭으로 좌표 입력')
   const grip = mode?.inputs[0]
   if (mode?.held)
     return [
       mode.caption!,
-      mode.inactive ? '고정할 점을 줄이거나 이동 기준을 바꾸세요' : q.id + '을 옮길 때만 적용' + menu,
+      mode.inactive ? t('고정할 점을 줄이거나 이동 기준을 바꾸세요') : t('{0}을 옮길 때만 적용{1}', q.id, menu),
     ]
   if (grip?.owner === q.id && grip.relation)
     return [
       grip.title!,
-      ('radius' in grip.relation.track ? '길이를 유지하며 회전' : '표시된 방향으로 이동') + menu,
+      ('radius' in grip.relation.track ? t('길이를 유지하며 회전') : t('표시된 방향으로 이동')) + menu,
     ]
-  if (mode?.inactive) return ['현재 위치 고정', '다른 이동 기준을 선택하세요' + menu]
+  if (mode?.inactive) return [t('현재 위치 고정'), t('다른 이동 기준을 선택하세요{0}', menu)]
   if (mode?.custom && motion.local === 'free' && mode.inputs.length === 1)
-    return [mode.inputs[0].field === 'x' ? '가로 이동' : '세로 이동', '선택한 축만 이동' + menu]
+    return [mode.inputs[0].field === 'x' ? t('가로 이동') : t('세로 이동'), t('선택한 축만 이동{0}', menu)]
   switch (mode?.support ? undefined : motion.local) {
     case 'free':
-      return ['점 이동', 'Shift 방향 고정 · Ctrl/⌘ 맞춤 해제 · 과녁 버튼으로 좌표 입력']
+      return [t('점 이동'), t('Shift 방향 고정 · Ctrl/⌘ 맞춤 해제 · 과녁 버튼으로 좌표 입력')]
     case 'path':
-      return ['경로를 따라 이동', 'Shift 간격 맞춤 · 경로 유지' + menu]
+      return [t('경로를 따라 이동'), t('Shift 간격 맞춤 · 경로 유지{0}', menu)]
     case 'turn':
-      return ['회전', 'Shift 15°씩 · 중심과 반지름 유지' + menu]
+      return [t('회전'), t('Shift 15°씩 · 중심과 반지름 유지{0}', menu)]
     case 'division':
-      return [external(q) ? '외분비 조절' : '내분비 조절', 'Shift 10%씩 · 양 끝점 유지' + menu]
+      return [external(q) ? t('외분비 조절') : t('내분비 조절'), t('Shift 10%씩 · 양 끝점 유지{0}', menu)]
     case 'dilate':
-      return ['배율 조절', 'Shift 0.1씩 · 중심 유지' + menu]
+      return [t('배율 조절'), t('Shift 0.1씩 · 중심 유지{0}', menu)]
     case 'offset':
-      return [kindTitle(q), '방향을 따라 거리 조절 · Shift 0.5씩' + menu]
+      return [kindTitle(q), t('방향을 따라 거리 조절 · Shift 0.5씩{0}', menu)]
     case 'space':
       return [
-        '공간의 점',
-        '끌어서 X와 Z 조절 · 대각선 손잡이로 깊이 Y 조절' +
-          (motion.drives.length > 1 ? ' · 우클릭으로 이동 기준 선택' : ''),
+        t('공간의 점'),
+        t('끌어서 X와 Z 조절 · 대각선 손잡이로 깊이 Y 조절{0}', (motion.drives.length > 1 ? t(' · 우클릭으로 이동 기준 선택') : '')),
       ]
   }
   if (motion.prospective && motion.constants?.length === 1) {
     const item = motion.constants[0]
-    return ['함수와 함께 이동', '끌어서 ' + item.curve + '의 ' + item.text + ' 조절 · 우클릭으로 먼저 연결']
+    return [t('함수와 함께 이동'), t('끌어서 {0}의 {1} 조절 · 우클릭으로 먼저 연결', item.curve, item.text)]
   }
   if (!drive && motion.branches)
     return [
-      motion.branches.label + ' 위치 선택',
-      '점 옆 번호나 우클릭으로 후보 ' + motion.branches.options.length + '곳 확인',
+      t('{0} 위치 선택', motion.branches.label),
+      t('점 옆 번호나 우클릭으로 후보 {0}곳 확인', motion.branches.options.length),
     ]
   if (!drive)
     return [
       kindTitle(q),
       motion.constants?.length
-        ? '우클릭으로 함수의 상수를 연결하면 점을 끌 수 있어요'
-        : '고정된 작도 관계 · 두 번 클릭해 라벨 편집',
+        ? t('우클릭으로 함수의 상수를 연결하면 점을 끌 수 있어요')
+        : t('고정된 작도 관계 · 두 번 클릭해 라벨 편집'),
     ]
   return [
-    (q.kind === 'FreePoint' ? '조건에 맞춰' : kindTitle(q)) + ' 이동',
-    drive + ' 연동' + menu + ' · Shift 방향 고정',
+    t('{0} 이동', (q.kind === 'FreePoint' ? t('조건에 맞춰') : kindTitle(q))),
+    t('{0} 연동{1} · Shift 방향 고정', drive, menu),
   ]
 }
 function grip(id: string | undefined, z: number) {
@@ -92,8 +92,8 @@ function grip(id: string | undefined, z: number) {
   return {
     'data-mid': id,
     'data-part': 'locus',
-    'aria-label': id + ' 이동 경로',
-    'aria-description': '누른 위치로 이동 · 끌어서 조절 · Ctrl/⌘ 아래 경로 선택',
+    'aria-label': t('{0} 이동 경로', id),
+    'aria-description': t('누른 위치로 이동 · 끌어서 조절 · Ctrl/⌘ 아래 경로 선택'),
     className: 'mc-trace-hit',
     strokeWidth: 12 / z,
     pointerEvents: 'stroke' as const,

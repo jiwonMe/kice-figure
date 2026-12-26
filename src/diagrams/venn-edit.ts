@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {encloseSets} from "./venn-universe.js";
 import type {SetDiagramMark, DiagramSet, DiagramRegion} from "../types.js";
 import {regionAnchor} from "./set-diagram.js";
@@ -38,7 +39,7 @@ export function replaceSets(m: SetDiagramMark, sets: DiagramSet[]) {
     sets.some((s) => !s.name.trim()) ||
     new Set(sets.map((s) => s.name)).size !== sets.length
   )
-    throw Error("집합마다 서로 다른 이름을 입력하세요.");
+    throw Error(tr('집합마다 서로 다른 이름을 입력하세요.'));
   const map = new Map(m.sets.map((s, i) => [s.name, sets[i].name]));
   return {...m, sets, regions: m.regions.map((r) => ({...r, members: r.members.map((k) => map.get(k) ?? k)}))};
 }
@@ -89,11 +90,11 @@ export function vennSheet(m: SetDiagramMark, base: Path): Sheet {
             where = address(y, x),
             field = fields[x],
             s = sets[y];
-          if (!s || !field) throw Error(where + " 범위를 확인하세요.");
+          if (!s || !field) throw Error(tr('{0} 범위를 확인하세요.', where));
           if (field === "name") s.name = raw.trim();
           else {
             if (!raw.trim() || !Number.isFinite(+raw) || ((field === "rx" || field === "ry") && +raw <= 0))
-              throw Error(where + " 수치를 확인하세요.");
+              throw Error(tr('{0} 수치를 확인하세요.', where));
             s[field] = +raw;
           }
         }),

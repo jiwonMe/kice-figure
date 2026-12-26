@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { IntervalStripMark } from '../../src/diagrams/strip-types'
 import { stripLayout } from '../../src/diagrams/strip-geometry'
 import { stripLimit, stripSnap, toggleReading } from '../../src/diagrams/strip-edit'
@@ -21,7 +22,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
     lines.push({
       ...center,
       focus,
-      label: '바깥 타원',
+      label: tr('바깥 타원'),
       cursor: 'move',
       visual: { kind: 'orbit', rx: env.rx, ry: env.ry, rotation: 0 },
       drag: (x, y) => [
@@ -38,7 +39,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
         y: center.y + (x ? 0 : -length),
         focus,
         showFor: [focus],
-        label: '타원 ' + (x ? '가로' : '세로') + ' 반지름',
+        label: tr('타원 {0} 반지름', (x ? tr('가로') : tr('세로'))),
         cursor: x ? 'ew-resize' : 'ns-resize',
         visual: { kind: 'semiaxis', axis, length, angle: x ? 0 : -90 },
         drag: (u, v) => [[[...p, k], Math.max(1, round(length + (x ? u : -v)))]],
@@ -52,7 +53,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
           fs,
           [...p, 'label'],
           focus,
-          '타원 표기',
+          tr('타원 표기'),
           0,
           fs * 0.8,
         ),
@@ -68,7 +69,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
     const move: Drag = (_, y) => [[[...p, 'y'], round(r.y + y)]]
     for (const [j, t] of bands.entries()) {
       const focus = axis ? row : keys[j],
-        name = axis ? r.id + ' 시간축' : r.id + ' 띠 ' + (j + 1)
+        name = axis ? tr('{0} 시간축', r.id) : tr('{0} 띠 {1}', r.id, (j + 1))
       lines.push({
         ...t.mid,
         focus,
@@ -78,14 +79,14 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
         visual: { kind: 'stripBand', ...t.mid, d: t.d, axis, from: edges[j], to: edges[j + 1] },
       })
       if (t.spec.label)
-        notes.push(offsetGrip(t.spec.label, t.mid, fs, [...p, 'bands', j, 'label'], focus, name + ' 표기'))
+        notes.push(offsetGrip(t.spec.label, t.mid, fs, [...p, 'bands', j, 'label'], focus, tr('{0} 표기', name)))
     }
     if (!axis)
       parts.push({
         x: left - g.cap,
         y: r.y,
         focus: row,
-        label: r.id + ' 행 이동',
+        label: tr('{0} 행 이동', r.id),
         cursor: 'ns-resize',
         drag: move,
         visual: { kind: 'fiberLine', width: 0, radius: 4, ruler: true },
@@ -94,7 +95,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
     if (r.label) {
       const q = axis ? end : at(mid.x, half)
       notes.push({
-        ...offsetGrip(r.label, q, fs, [...p, 'label'], row, r.id + ' 행 표기', axis ? -fs * 0.8 : 0, fs * 0.98),
+        ...offsetGrip(r.label, q, fs, [...p, 'label'], row, tr('{0} 행 표기', r.id), axis ? -fs * 0.8 : 0, fs * 0.98),
         showFor,
       })
     }
@@ -105,7 +106,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
       parts.push({
         ...mid,
         focus: row,
-        label: r.id + ' 결과 화살표',
+        label: tr('{0} 결과 화살표', r.id),
         cursor: 'move',
         visual: { kind: 'transfer', angle: 0, length },
         drag: (u, v) => [
@@ -123,7 +124,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
         stops.push({
           ...(a ? start : end),
           focus: row,
-          label: r.id + ' 결과 ' + (a ? '시작점' : '끝점'),
+          label: tr('{0} 결과 {1}', r.id, (a ? tr('시작점') : tr('끝점'))),
           cursor: 'ew-resize',
           showFor,
           visual: { kind: 'noteEnd', angle: 0, arrow: !a, length },
@@ -132,12 +133,12 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
       }
       if (q.label)
         notes.push({
-          ...offsetGrip(q.label, mid, fs, [...k, 'label'], row, r.id + ' 과정 표기', 0, -fs * 0.75),
+          ...offsetGrip(q.label, mid, fs, [...k, 'label'], row, tr('{0} 과정 표기', r.id), 0, -fs * 0.75),
           showFor: undefined,
         })
       if (q.target)
         notes.push({
-          ...offsetGrip(q.target, end, fs, [...k, 'target'], row, r.id + ' 결과 표기', fs * 2.49),
+          ...offsetGrip(q.target, end, fs, [...k, 'target'], row, tr('{0} 결과 표기', r.id), fs * 2.49),
           showFor: undefined,
         })
     }
@@ -148,7 +149,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
     parts.push({
       ...at(mid.x, -half),
       focus: row,
-      label: r.id + ' 두께',
+      label: tr('{0} 두께', r.id),
       cursor: 'ns-resize',
       showFor,
       visual: { kind: 'deviceEdge', angle: 90, value: h },
@@ -170,7 +171,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
       parts.push({
         ...pos,
         focus: j && !axis ? keys[j - 1] : row,
-        label: r.id + ' 경계 ' + j,
+        label: tr('{0} 경계 {1}', r.id, j),
         cursor: 'ew-resize',
         showFor: terminal ? showFor : undefined,
         visual: {
@@ -196,7 +197,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
           focus: row,
           showFor: [row],
           cursor: 'ns-resize',
-          label: r.id + { out: ' 왼쪽 접선', in: ' 오른쪽 접선', end: ' 끝 높이' }[k],
+          label: r.id + { out: tr(' 왼쪽 접선'), in: tr(' 오른쪽 접선'), end: tr(' 끝 높이') }[k],
           visual:
             k === 'end'
               ? { kind: 'deviceEdge', angle: 90, value: y }
@@ -216,7 +217,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
         y: c.y,
         focus: row,
         showFor,
-        label: r.id + (l ? ' 왼쪽' : ' 오른쪽') + ' 꼬임 길이',
+        label: tr('{0}{1} 꼬임 길이', r.id, (l ? tr(' 왼쪽') : tr(' 오른쪽'))),
         cursor: 'ew-resize',
         visual: { kind: 'deviceEdge', value: q.length, angle: l ? 180 : 0 },
         drag: (x) => [[[...p, key, 'length'], Math.max(1, round(q.length + s * x))]],
@@ -236,7 +237,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
       ...between(start, finish),
       focus,
       showFor: [focus],
-      label: row.r.id + ' 연결선 수',
+      label: tr('{0} 연결선 수', row.r.id),
       cursor: 'ew-resize',
       visual: { kind: 'stripRungs', count: spec.count, pitch, height: finish.y - start.y },
       drag: (x) => [[path, change(x / Math.max(2, pitch * 0.48))]],
@@ -247,11 +248,11 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
     const { spec: s, a, b, d, mid, gap, sign, dy, row } = g,
       p = [...base, 'spans', i],
       focus = 'spans:' + i,
-      name = '구간 ' + (i + 1)
+      name = tr('구간 {0}', (i + 1))
     spreads.push({
       ...mid,
       focus,
-      label: name + ' 간격',
+      label: tr('{0} 간격', name),
       cursor: 'ns-resize',
       visual: { kind: 'stripSpan', ...mid, d, gap, sign },
       drag: (_, y) => [[[...p, 'gap'], Math.max(0, round(gap + sign * y))]],
@@ -264,14 +265,14 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
         ...q,
         focus,
         showFor: [focus],
-        label: name + (side === 'from' ? ' 시작점' : ' 끝점'),
+        label: name + (side === 'from' ? tr(' 시작점') : tr(' 끝점')),
         cursor: 'ew-resize',
         visual: { kind: 'stripEnd', value: at, bound, dy: row.at(at * unit, sign * row.half).y - q.y, sign },
         drag: (x, _, free) => [[[...p, side], stripSnap(m, i, side, at + x / unit, !free)]],
         nudge: (x) => [[[...p, side], stripSnap(m, i, side, at + x / unit, false)]],
       })
     }
-    if (s.label) notes.push(offsetGrip(s.label, mid, fs, [...p, 'label'], focus, name + ' 표기', 0, dy))
+    if (s.label) notes.push(offsetGrip(s.label, mid, fs, [...p, 'label'], focus, tr('{0} 표기', name), 0, dy))
   }
   for (const [i, { spec: s, row, pos, tick, tail, top, bottom, sign, stripes }] of sites.entries()) {
     const focus = 'sites:' + s.id,
@@ -292,7 +293,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
           y,
           focus,
           cursor: 'ew-resize',
-          label: s.id + ' · ' + stripe.row + ' 판독선',
+          label: tr('{0} · {1} 판독선', s.id, stripe.row),
           drag,
           visual: { kind: 'stripReading', x, y, d: stripe.path, enabled: stripe.enabled, value: s.at },
           click: [[[...p, 'reading', 'rows'], toggleReading(reading.rows, stripe.row)]],
@@ -302,7 +303,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
         x: pos.x + reading.width / 2,
         y: pos.y + row.half,
         focus,
-        label: s.id + ' 판독선 폭',
+        label: tr('{0} 판독선 폭', s.id),
         showFor: [focus],
         cursor: 'ew-resize',
         visual: { kind: 'deviceEdge', angle: 0, value: reading.width },
@@ -315,7 +316,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
         x: pos.x,
         y: pos.y - distance,
         focus,
-        label: s.id + ' 지점',
+        label: tr('{0} 지점', s.id),
         cursor: 'ew-resize',
         drag,
         visual: { kind: 'stripPointer', distance, length: s.arrow, value: s.at },
@@ -324,7 +325,7 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
       sitesUI.push({
         ...pos,
         focus,
-        label: s.id + ' 지점',
+        label: tr('{0} 지점', s.id),
         cursor: 'ew-resize',
         drag,
         visual: { kind: 'stripSite', radius: s.radius ?? 0, value: s.at, tick, tail },
@@ -335,14 +336,14 @@ export function stripHandles(m: IntervalStripMark, base: Path) {
         y: pos.y + tail,
         focus,
         showFor: [focus],
-        label: s.id + ' 지시선 길이',
+        label: tr('{0} 지시선 길이', s.id),
         cursor: 'ns-resize',
         visual: { kind: 'deviceEdge', angle: sign * 90, value: s.arrow },
         drag: (_, v) => [[[...p, 'arrow'], Math.max(1, round(s.arrow! + sign * v))]],
       })
-    if (s.label) notes.push(offsetGrip(s.label, pos, fs, [...p, 'label'], focus, s.id + ' 윗글', 0, top))
+    if (s.label) notes.push(offsetGrip(s.label, pos, fs, [...p, 'label'], focus, tr('{0} 윗글', s.id), 0, top))
     if (s.caption)
-      notes.push(offsetGrip(s.caption, pos, fs, [...p, 'caption'], focus, s.id + ' 아랫글', 0, bottom))
+      notes.push(offsetGrip(s.caption, pos, fs, [...p, 'caption'], focus, tr('{0} 아랫글', s.id), 0, bottom))
   }
   return [...lines, ...spreads, ...notes, ...parts, ...sitesUI, ...stops]
 }

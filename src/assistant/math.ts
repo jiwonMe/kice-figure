@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {attachmentExample, editAttachment, type PointAttachments} from "./math-attachments.js";
 import {heldPoints} from "../math/motion/hold.js";
 import {editHolds} from "./math-movement.js";
@@ -44,16 +45,16 @@ function applyRows(dsl: string, rows: string[]) {
     notes: string[] = [];
   for (const row of rows) {
     const q = declaration(row);
-    if (!q || used.has(q.id)) throw Error("작도식을 확인하세요. 한 줄에 한 ID를 사용하세요. " + row.slice(0, 70));
-    if (Object.hasOwn(titles, q.kind)) throw Error("행 대신 relations에 작도 조건을 지정하세요.");
+    if (!q || used.has(q.id)) throw Error(t('작도식을 확인하세요. 한 줄에 한 ID를 사용하세요. {0}', row.slice(0, 70)));
+    if (Object.hasOwn(titles, q.kind)) throw Error(t('행 대신 relations에 작도 조건을 지정하세요.'));
     if (bound.has(q.id))
-      throw Error(q.id + "는 작도 조건을 따르는 점입니다. controls로 조절하거나 먼저 조건을 해제하세요.");
+      throw Error(t('{0}는 작도 조건을 따르는 점입니다. controls로 조절하거나 먼저 조건을 해제하세요.', q.id));
     used.add(q.id);
     const prev = s.byId.get(q.id);
     if (prev) {
-      if (q.kind !== prev.kind) throw Error(q.id + "의 기존 작도 관계를 유지하거나 새 ID를 사용하세요.");
+      if (q.kind !== prev.kind) throw Error(t('{0}의 기존 작도 관계를 유지하거나 새 ID를 사용하세요.', q.id));
       if (branchSpec(prev) && (prev.fields.index ?? "0") !== (q.fields.index ?? "0"))
-        throw Error(q.id + "의 위치는 도판에서 해당 점을 선택하고 locations로 바꾸세요.");
+        throw Error(t('{0}의 위치는 도판에서 해당 점을 선택하고 locations로 바꾸세요.', q.id));
       s.lines[prev.index] = row + (q.comment ? "" : prev.comment);
     } else if (
       ["Annotation", "Text", "AngleAnnotation", "FillRegion", "LengthAnnotation", "TickAnnotation"].includes(q.kind)
@@ -74,20 +75,20 @@ function styleOf(raw: unknown) {
         fields[k] = number(v);
         break;
       case "labelPosition":
-        if (!directions.some((q) => q === v)) throw Error("라벨 방향을 확인하세요.");
+        if (!directions.some((q) => q === v)) throw Error(t('라벨 방향을 확인하세요.'));
         fields[k] = quote(v);
         break;
       case "lineDash":
         if (!Array.isArray(v) || v.length > 8 || v.some((n) => number(n) <= 0))
-          throw Error("점선은 [4,3], 실선은 []로 지정하세요.");
+          throw Error(t('점선은 [4,3], 실선은 []로 지정하세요.'));
         fields[k] = v.length ? JSON.stringify(v) : undefined;
         break;
       case "visible":
-        if (typeof v !== "boolean") throw Error("visible은 true 또는 false입니다.");
+        if (typeof v !== "boolean") throw Error(t('visible은 true 또는 false입니다.'));
         fields[k] = v;
         break;
       default:
-        throw Error("지원하지 않는 작도 서식입니다. " + k);
+        throw Error(t('지원하지 않는 작도 서식입니다. {0}', k));
     }
   }
   return fields;
@@ -130,23 +131,23 @@ export function editMath(
       "axes",
       "remove",
     ],
-    "작도 수정",
+    t('작도 수정'),
   );
   if (raw.attach !== undefined) {
-    check(raw, ["attach"], "점 연결");
+    check(raw, ["attach"], t('점 연결'));
     return editAttachment(dsl, raw.attach, attachments);
   }
   if (raw.locations !== undefined) dsl = editLocations(dsl, raw.locations, locations);
   if (raw.frame !== undefined) {
     const {frame} = raw;
-    if (!Array.isArray(frame) || frame.length !== 4) throw Error("작도 범위는 [x,y,너비,높이]로 입력하세요.");
+    if (!Array.isArray(frame) || frame.length !== 4) throw Error(t('작도 범위는 [x,y,너비,높이]로 입력하세요.'));
     const [x, y, width, height] = frame.map(number);
     dsl = setFrame(dsl, {x, y, width, height});
   }
   if (raw.axes !== undefined) {
     if (typeof raw.axes === "boolean") dsl = setAxes(dsl, raw.axes);
     else {
-      check(raw.axes, ["xMin", "xMax", "yMin", "yMax"], "좌표축");
+      check(raw.axes, ["xMin", "xMax", "yMin", "yMax"], t('좌표축'));
       dsl = setAxes(dsl, true, Object.fromEntries(entries(raw.axes).map(([k, v]) => [k, number(v)])));
     }
   }
@@ -158,34 +159,31 @@ export function editMath(
   if (raw.controls !== undefined) dsl = editMathGrips(dsl, entries(raw.controls), positions);
   if (raw.rows !== undefined) dsl = applyRows(dsl, list(raw.rows));
   for (const [id, v] of entries(raw.points)) {
-    if (!/^[a-zA-Z_]\w*$/.test(id) || !Array.isArray(v) || v.length !== 2) throw Error("점은 ID와 [x,y]로 지정하세요.");
+    if (!/^[a-zA-Z_]\w*$/.test(id) || !Array.isArray(v) || v.length !== 2) throw Error(t('점은 ID와 [x,y]로 지정하세요.'));
     const source = readSource(dsl),
       q = source.byId.get(id);
     const coords = v.map((n) => String(number(n)));
     if (q && relations(source).some((r) => r.target === id))
-      throw Error(id + "는 작도 조건을 따르는 점입니다. controls로 조절하거나 먼저 조건을 해제하세요.");
+      throw Error(t('{0}는 작도 조건을 따르는 점입니다. controls로 조절하거나 먼저 조건을 해제하세요.', id));
     if (q && !isFree(q)) {
       const parents = linkedPoints(source, [id]).filter((k) => isFree(source.byId.get(k)!));
       throw Error(
-        id +
-          "는 종속 객체입니다. " +
-          (parents.length ? "기준점 " + parents.join(", ") : "기준점 또는 변수") +
-          "를 변경하세요.",
+        t('{0}는 종속 객체입니다. {1}를 변경하세요.', id, (parents.length ? t('기준점 {0}', parents.join(", ")) : t('기준점 또는 변수'))),
       );
     }
     dsl = q ? setFields(dsl, id, {}, coords) : appendDeclarations(dsl, [id + ": FreePoint(" + coords.join(", ") + ")"]);
   }
   for (const [id, v] of entries(raw.functions)) {
-    if (!/^[a-zA-Z_]\w*$/.test(id)) throw Error("함수 ID는 영문자로 시작하세요.");
+    if (!/^[a-zA-Z_]\w*$/.test(id)) throw Error(t('함수 ID는 영문자로 시작하세요.'));
     const q = readSource(dsl).byId.get(id);
     const arg = typeof v === "string" ? {formula: v} : v;
-    check(arg, ["formula", "xMin", "xMax"], "함수");
+    check(arg, ["formula", "xMin", "xMax"], t('함수'));
     const formula = text(arg.formula ?? unquote(q?.positional[0]));
     if (!q) {
       dsl = makeFunction(dsl, formula, [number(arg.xMin), number(arg.xMax)], undefined, {}, id).dsl;
       continue;
     }
-    if (q.kind !== "Function" || !normalizeFormula(formula)) throw Error("함수의 ID와 식을 확인하세요. " + id);
+    if (q.kind !== "Function" || !normalizeFormula(formula)) throw Error(t('함수의 ID와 식을 확인하세요. {0}', id));
     const fields: Fields = {};
     if (arg.xMin !== undefined) fields.xMin = number(arg.xMin);
     if (arg.xMax !== undefined) fields.xMax = number(arg.xMax);
@@ -195,22 +193,22 @@ export function editMath(
   for (const [id, v] of entries(raw.labels)) dsl = updateLabel(dsl, id, text(v));
   for (const [id, v] of entries(raw.style)) {
     const q = readSource(dsl).byId.get(id);
-    if (!q || q.section !== "objects") throw Error("선·점 서식을 바꿀 객체 ID를 확인하세요. " + id);
+    if (!q || q.section !== "objects") throw Error(t('선·점 서식을 바꿀 객체 ID를 확인하세요. {0}', id));
     dsl = setAnnotation(dsl, id, styleOf(v));
   }
   if (raw.remove !== undefined) {
     const ids = list(raw.remove);
     const source = readSource(dsl);
-    if (ids.some((id) => !source.byId.has(id))) throw Error("지울 객체의 ID를 확인하세요.");
+    if (ids.some((id) => !source.byId.has(id))) throw Error(t('지울 객체의 ID를 확인하세요.'));
     const next = removeRows(dsl, ids);
-    if (next.affected.length) throw Error("함께 삭제할 종속 객체도 지정하세요. " + next.affected.join(", "));
+    if (next.affected.length) throw Error(t('함께 삭제할 종속 객체도 지정하세요. {0}', next.affected.join(", ")));
     dsl = next.dsl;
   }
   if (raw.links !== undefined) dsl = linkPoints(dsl, raw.links);
   if (raw.relations !== undefined) dsl = editRelations(dsl, raw.relations);
   if (raw.drag !== undefined) dsl = editDefaults(dsl, raw.drag);
   if (raw.hold !== undefined) dsl = editHolds(dsl, raw.hold, positions);
-  if (dsl.length > maxSourceLength) throw Error("수학 도면의 원문은 60,000자까지 지원합니다.");
+  if (dsl.length > maxSourceLength) throw Error(t('수학 도면의 원문은 60,000자까지 지원합니다.'));
   return dsl;
 }
 function sampleValue(v: number, min?: number, max?: number, step?: number) {

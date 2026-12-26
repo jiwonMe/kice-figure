@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {address, type Sheet} from "../../workspace/sheet.js";
 import type {Path} from "../../workspace/figure-path.js";
 import {checkProfile, round} from "./geometry.js";
@@ -24,7 +25,7 @@ function extend(m: Profile, count: number): Profile {
 /** Validate the entire paste once. This permits a new row order or scale
  * without an invalid intermediate point or losing a linked guide's ID. */
 export function profileSheet(m: Profile, base: Path): Sheet {
-  const headers = ["이름", "가로 (%)", "고도", "관측값"];
+  const headers = [t("이름"), t("가로 (%)"), t("고도"), t("관측값")];
   return {
     headers,
     rows: m.points.map((p) => [
@@ -36,7 +37,7 @@ export function profileSheet(m: Profile, base: Path): Sheet {
     write({row, col}, matrix) {
       const end = row + matrix.length;
       if (end > maxSites || matrix.some((r) => col + r.length > headers.length))
-        throw Error("단면 지점은 " + maxSites + "개까지 입력할 수 있습니다. 붙여넣을 행과 열을 확인하세요.");
+        throw Error(t('단면 지점은 {0}개까지 입력할 수 있습니다. 붙여넣을 행과 열을 확인하세요.', maxSites));
       const next = structuredClone(extend(m, end));
       matrix.forEach((values, r) => {
         const i = r + row,
@@ -52,9 +53,9 @@ export function profileSheet(m: Profile, base: Path): Sheet {
           } else {
             const cleaned = v.replace(j === 1 ? /\s*%$/ : /\s*m$/i, "").replace(/[−–]/g, "-");
             const n = Number(cleaned);
-            if (!cleaned.trim() || !Number.isFinite(n)) throw Error(cell + " " + headers[j] + "에 숫자를 입력하세요.");
+            if (!cleaned.trim() || !Number.isFinite(n)) throw Error(t('{0} {1}에 숫자를 입력하세요.', cell, headers[j]));
             if (j === 1) {
-              if (n < 0 || n > 100) throw Error(cell + " 가로 위치는 0~100% 사이여야 합니다.");
+              if (n < 0 || n > 100) throw Error(t('{0} 가로 위치는 0~100% 사이여야 합니다.', cell));
               p.at = round(n / 100);
             } else p.elevation = n;
           }
@@ -62,9 +63,9 @@ export function profileSheet(m: Profile, base: Path): Sheet {
       });
       for (const [i, p] of next.points.entries()) {
         if (i && p.at <= next.points[i - 1].at)
-          throw Error(address(i - 1, 1) + "과 " + address(i, 1) + " 가로 위치를 왼쪽부터 증가하도록 입력하세요.");
+          throw Error(t('{0}과 {1} 가로 위치를 왼쪽부터 증가하도록 입력하세요.', address(i - 1, 1), address(i, 1)));
         if (p.elevation < (m.datum ?? 0) || p.elevation > m.ceiling)
-          throw Error(address(i, 2) + " 고도는 " + (m.datum ?? 0) + "~" + m.ceiling + " 사이여야 합니다.");
+          throw Error(t('{0} 고도는 {1}~{2} 사이여야 합니다.', address(i, 2), (m.datum ?? 0), m.ceiling));
       }
       checkProfile(next);
       return [[base, next]];

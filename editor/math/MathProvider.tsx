@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { tracingSheet } from '../../src/math/tracing'
 import type { Reference } from '../assets/Reference'
 import { PointViewProvider } from './PointView'
@@ -46,7 +47,7 @@ type MathActions = {
 const Context = createContext<MathActions | null>(null)
 export function useMathActions() {
   const value = useContext(Context)
-  if (!value) throw Error('수학 편집기 외부에서 호출할 수 없습니다.')
+  if (!value) throw Error(t('수학 편집기 외부에서 호출할 수 없습니다.'))
   return value
 }
 type Page = { width: number; height: number }
@@ -104,7 +105,7 @@ export function MathProvider({
         <Suspense
           fallback={
             <div role="status" className="fixed inset-0 z-50 grid place-items-center bg-black/40 text-white">
-              수학 작도 준비 중…
+              {t('수학 작도 준비 중…')}
             </div>
           }
         >

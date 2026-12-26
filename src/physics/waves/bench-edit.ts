@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {BenchKind, BenchAnchor, OpticalBenchMark} from "./bench-types.js";
 import {benchLayout} from "./bench-geometry.js";
 import {nextId, scienceSheet} from "../../science-edit.js";
@@ -108,9 +109,9 @@ export function benchSheet(m: OpticalBenchMark, base: Path): Sheet {
       parts.forEach((part, i) => {
         const r = values[i],
           old = rows[i];
-        if (r.width <= 0) throw Error("부품의 폭은 양수입니다.");
+        if (r.width <= 0) throw Error(t('부품의 폭은 양수입니다.'));
         if (!["object", "image", "point", "illumination"].includes(r.kind) && r.height <= 0)
-          throw Error("장치의 높이는 양수입니다.");
+          throw Error(t('장치의 높이는 양수입니다.'));
         for (const k of ["at", "height", "width", "offset"] as const) if (r[k] !== old[k]) part[k] = r[k];
         if (r.label) part.label = {...part.label, text: r.label};
         else delete part.label;

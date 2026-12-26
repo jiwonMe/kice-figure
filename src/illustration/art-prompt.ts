@@ -1,10 +1,11 @@
+import { t } from "../i18n/index.js";
 import {imaginary, isHyperwar, territoryRequest} from "../assistant/territories.js";
 export const artStyles = {
-  exam: "평가원 선화",
-  apparatus: "실험 장치",
-  nature: "자연·지형",
-  action: "사물·동작",
-  territory: "세력도·영역 지도",
+  exam: t("평가원 선화"),
+  apparatus: t("실험 장치"),
+  nature: t("자연·지형"),
+  action: t("사물·동작"),
+  territory: t("세력도·영역 지도"),
 } as const;
 export type ArtStyle = keyof typeof artStyles;
 export const suggestedArtStyle = (s: string): ArtStyle => (territoryRequest(s) ? "territory" : "exam");
@@ -22,8 +23,8 @@ const disciplines: Record<ArtStyle, string> = {
 /** Labels and directions that have to remain editable belong to the vector pass. */
 export function illustrationPrompt(text: string, style: ArtStyle, reference: boolean, keepArrows = false) {
   const brief = text.trim();
-  if (!brief && !reference) throw Error("그릴 대상을 입력하거나 참고 이미지를 넣어 주세요.");
-  if (brief.length > 5200) throw Error("삽화 설명을 5,200자 이내로 줄여 주세요.");
+  if (!brief && !reference) throw Error(t('그릴 대상을 입력하거나 참고 이미지를 넣어 주세요.'));
+  if (brief.length > 5200) throw Error(t('삽화 설명을 5,200자 이내로 줄여 주세요.'));
   const map = style === "territory" || (style === "exam" && territoryRequest(brief));
   return [
     "Produce the artwork layer of an original Korean CSAT (KICE) exam illustration. It must remain clear when printed small in black and white.",

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { Toggle } from '../properties/DialFields'
 import { Plus, Trash2 } from 'lucide-react'
 import type { SignalPlotMark } from '../../src/charts/signal-types'
@@ -7,7 +8,7 @@ import { controls, Pick, type ScienceProps } from '../properties/ScienceFields'
 import { OffsetFields } from '../properties/OffsetFields'
 import { formatSize } from '../canvas/GripPrimitives'
 
-const joins = { axis: '가로축까지 점선', jump: '높이 차이만 점선', solid: '실선으로 연결', gap: '끊기' }
+const joins = { axis: t('가로축까지 점선'), jump: t('높이 차이만 점선'), solid: t('실선으로 연결'), gap: t('끊기') }
 export function StepFields(props: ScienceProps<SignalPlotMark> & { i: number; j?: number }) {
   const { i, j, mark: m, selectPart } = props
   const fields = controls(props),
@@ -23,10 +24,10 @@ export function StepFields(props: ScienceProps<SignalPlotMark> & { i: number; j?
   const y = (m.yAxis.max - (m.yAxis.min ?? 0)) / 1000
   const select = (
     <Pick
-      label="구간 선택"
+      label={t('구간 선택')}
       value={j === undefined ? '' : String(j)}
       options={[
-        ['', '계단 전체'],
+        ['', t('계단 전체')],
         ...intervals.map(({ i, start, end }): [string, string] => [
           String(i),
           i + 1 + ' · ' + formatSize(start) + ' – ' + formatSize(end),
@@ -52,7 +53,7 @@ export function StepFields(props: ScienceProps<SignalPlotMark> & { i: number; j?
         {select}
         {num(
           j ? [...p, 'intervals', j - 1, 'end'] : [...p, 'start'],
-          '구간 시작',
+          t('구간 시작'),
           start,
           intervals[j - 1]
             ? intervals[j - 1].start + Math.min(range, (start - intervals[j - 1].start) * 0.01)
@@ -60,17 +61,17 @@ export function StepFields(props: ScienceProps<SignalPlotMark> & { i: number; j?
           end - range,
           range,
         )}
-        {num([...path, 'end'], '구간 끝', end, start + range, high - Math.min(range, (high - end) * 0.01), range)}
+        {num([...path, 'end'], t('구간 끝'), end, start + range, high - Math.min(range, (high - end) * 0.01), range)}
         {num(
           [...path, 'value'],
-          '높이',
+          t('높이'),
           q.value,
           Math.min(m.yAxis.min ?? 0, q.value),
           Math.max(m.yAxis.max, q.value),
           y,
         )}
         <Toggle
-          label="경사 구간"
+          label={t('경사 구간')}
           checked={q.startValue !== undefined}
           onChange={(on) =>
             on
@@ -79,15 +80,15 @@ export function StepFields(props: ScienceProps<SignalPlotMark> & { i: number; j?
           }
         />
         {q.startValue !== undefined &&
-          num([...path, 'startValue'], '시작 높이', q.startValue, m.yAxis.min ?? 0, m.yAxis.max, y)}
-        {fields.optional([...path, 'join'], '끝 경계선', joins, '전체 설정')}
-        {toggle([...path, 'dashed'], '구간을 점선으로 표시')}
-        {toggle([...path, 'project'], '세로축에 투영')}
+          num([...path, 'startValue'], t('시작 높이'), q.startValue, m.yAxis.min ?? 0, m.yAxis.max, y)}
+        {fields.optional([...path, 'join'], t('끝 경계선'), joins, t('전체 설정'))}
+        {toggle([...path, 'dashed'], t('구간을 점선으로 표시'))}
+        {toggle([...path, 'project'], t('세로축에 투영'))}
         <OffsetFields
           fields={fields}
           p={[...path, 'label']}
           value={q.label}
-          label="구간 표기"
+          label={t('구간 표기')}
           fs={fs}
           dy={-fs * 0.74}
         />
@@ -95,18 +96,18 @@ export function StepFields(props: ScienceProps<SignalPlotMark> & { i: number; j?
           fields={fields}
           p={[...path, 'tick']}
           value={q.tick}
-          label="끝 눈금"
+          label={t('끝 눈금')}
           fs={fs}
           dy={fs * 0.71}
         />
         <div className="science-row">
           <button onClick={() => replace(j, false)}>
             <Plus />
-            구간 나누기
+            {t('구간 나누기')}
           </button>
           <button disabled={intervals.length < 2} className="remove" onClick={() => replace(j, true)}>
             <Trash2 />
-            구간 합치기
+            {t('구간 합치기')}
           </button>
         </div>
       </>
@@ -116,34 +117,33 @@ export function StepFields(props: ScienceProps<SignalPlotMark> & { i: number; j?
     <>
       {select}
       <p className="science-help">
-        가로선을 끌어 높이를 바꾸고 마름모를 끌어 이웃한 두 구간의 경계를 옮깁니다. Shift를 누르면 눈금 맞춤을
-        해제합니다.
+        {t('가로선을 끌어 높이를 바꾸고 마름모를 끌어 이웃한 두 구간의 경계를 옮깁니다. Shift를 누르면 눈금 맞춤을 해제합니다.')}
       </p>
-      {choose([...p, 'join'], '경계선', joins)}
-      {toggle([...p, 'projectStart'], '시작점에서 가로축까지')}
-      {num([...p, 'strokeWidth'], '계단 선 굵기', m.strokeWidth ?? 2.55, 0.1, 25)}
-      {text([...p, 'stroke'], '계단 선 색', 'black')}
-      {num([...p, 'guideWidth'], '안내선 굵기', 0.91, 0.1, 12)}
+      {choose([...p, 'join'], t('경계선'), joins)}
+      {toggle([...p, 'projectStart'], t('시작점에서 가로축까지'))}
+      {num([...p, 'strokeWidth'], t('계단 선 굵기'), m.strokeWidth ?? 2.55, 0.1, 25)}
+      {text([...p, 'stroke'], t('계단 선 색'), 'black')}
+      {num([...p, 'guideWidth'], t('안내선 굵기'), 0.91, 0.1, 12)}
       <Toggle
-        label="점선 간격 설정"
+        label={t('점선 간격 설정')}
         checked={!!s.guideDash}
         onChange={(on) => (on ? set([...p, 'guideDash'], [4.5, 3]) : clear([...p, 'guideDash']))}
       />
       {s.guideDash && (
         <>
-          {num([...p, 'guideDash', 0], '점선 길이', 4.5, 0.1, 40)}
-          {num([...p, 'guideDash', 1], '점선 간격', 3, 0.1, 40)}
+          {num([...p, 'guideDash', 0], t('점선 길이'), 4.5, 0.1, 40)}
+          {num([...p, 'guideDash', 1], t('점선 간격'), 3, 0.1, 40)}
         </>
       )}
-      <OffsetFields fields={fields} p={[...p, 'label']} value={s.label} label="계열 이름" fs={fs} dx={fs * 0.6} />
+      <OffsetFields fields={fields} p={[...p, 'label']} value={s.label} label={t('계열 이름')} fs={fs} dx={fs * 0.6} />
       <div className="science-row">
         <button onClick={() => replace(intervals.length - 1, false)}>
           <Plus />
-          구간 나누기
+          {t('구간 나누기')}
         </button>
         <button onClick={() => selectPart('origin', removeSignalPart(m, focus))} className="remove">
           <Trash2 />
-          계열 삭제
+          {t('계열 삭제')}
         </button>
       </div>
     </>

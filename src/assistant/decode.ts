@@ -1,15 +1,16 @@
+import { t } from '../i18n/index.js';
 /** Conservative cleanup for provider formatting only. Do not manufacture
  * missing values, close a truncated patch or execute a JS expression. */
 export function decodeAnswer(text: string): unknown {
   const raw = text.trim();
-  if (!raw || raw.length > 360000) throw Error("응답이 비어 있거나 너무 깁니다. 작은 단위로 수정하세요.");
+  if (!raw || raw.length > 360000) throw Error(t('응답이 비어 있거나 너무 깁니다. 작은 단위로 수정하세요.'));
   try {
     return JSON.parse(raw);
   } catch {
     /* Some models surround JSON with prose. */
   }
   const start = raw.search(/[\[{]/);
-  const invalid = () => Error("완전한 JSON 응답 한 개가 필요합니다. 따옴표와 괄호를 확인하세요.");
+  const invalid = () => Error(t('완전한 JSON 응답 한 개가 필요합니다. 따옴표와 괄호를 확인하세요.'));
   if (start === -1) throw invalid();
   let out = "",
     quoted = false,
@@ -57,11 +58,11 @@ export function decodeAnswer(text: string): unknown {
         const at = /position (\d+)/.exec(e instanceof Error ? e.message : "");
         if (!at) throw invalid();
         const lines = out.slice(0, Number(at[1])).split("\n");
-        throw Error("JSON " + lines.length + "행 " + (lines.at(-1)!.length + 1) + "열에서 형식을 확인하세요.");
+        throw Error(t('JSON {0}행 {1}열에서 형식을 확인하세요.', lines.length, (lines.at(-1)!.length + 1)));
       }
     }
   }
-  throw Error("JSON 응답이 끝나기 전에 잘렸습니다. 작은 단위로 나누거나 누락된 부분을 직접 채워 주세요.");
+  throw Error(t('JSON 응답이 끝나기 전에 잘렸습니다. 작은 단위로 나누거나 누락된 부분을 직접 채워 주세요.'));
 }
 /** Convert only unambiguous object-key / array-index notations. The normal
  * path allowlist and selected-layer check still run on the converted path. */

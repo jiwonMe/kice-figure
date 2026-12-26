@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {Placement, type XY} from "./placement.js";
 import {defineTool} from "../model.js";
 import {choice, ensure, flag, numberField} from "../fields.js";
@@ -36,8 +37,8 @@ export const tangents = defineTool({
     area: choice("음영", {none: "없음", tip: "원 밖 두 접선 사이", sector: "작은 부채꼴", cap: "작은 활꼴"}, "none"),
   },
   draw({radius: r, distance: d, names, radii, chord, axis, area}) {
-    ensure(d > r, "두 접선을 그으려면 OP가 반지름보다 길어야 합니다.");
-    ensure(d / r >= 1.045 && d / r <= 6.5, "접점과 선이 구별되도록 OP는 반지름의 1.045~6.5배로 정해 주세요.");
+    ensure(d > r, t('두 접선을 그으려면 OP가 반지름보다 길어야 합니다.'));
+    ensure(d / r >= 1.045 && d / r <= 6.5, t('접점과 선이 구별되도록 OP는 반지름의 1.045~6.5배로 정해 주세요.'));
     const [o, p, a, b] = distinct(names);
     const spokes = radii || area === "sector",
       join = chord || area === "cap";
@@ -107,7 +108,7 @@ export const commonChord = defineTool({
   draw({left: l, right: r, distance: d, names, centers, chord, radii, area}) {
     ensure(
       Math.abs(l - r) < d && l + r > d,
-      "두 교점이 생기려면 중심 거리가 반지름의 차보다 크고 합보다 작아야 합니다.",
+      t('두 교점이 생기려면 중심 거리가 반지름의 차보다 크고 합보다 작아야 합니다.'),
     );
     const [o, p, a, b] = distinct(names);
     const radius = Math.max(l, r),
@@ -115,7 +116,7 @@ export const commonChord = defineTool({
       height = Math.sqrt(l * l - x * x);
     ensure(
       Math.min(d, height, l, r) / (l + d + r) > 0.056,
-      "교점과 중심의 위치가 인쇄에서 구별되도록 비율을 조정해 주세요.",
+      t('교점과 중심의 위치가 인쇄에서 구별되도록 비율을 조정해 주세요.'),
     );
     const seed = area === "both" ? "${(l+d-r)/2}" : area === "left" ? "${(d-r-l)/2}" : "${(l+d+r)/2}";
     const size = centers || radii !== "none" ? 0 : 2.2;

@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { dimensionHandle } from '../../properties/measurement-handles'
 import type { OpticalBenchMark, BenchKind } from '../../../src/physics/waves/bench-types'
 import { graphicOutline } from '../../canvas/graphic-outline'
@@ -10,19 +11,19 @@ import { round, type Path } from '../../model'
 import { offsetGrip } from '../../properties/label-handles'
 
 export const benchKinds: Record<BenchKind, string> = {
-  lens: '렌즈',
-  object: '물체',
-  image: '상',
-  point: '표지점',
-  lamp: '광원',
-  screen: '스크린',
-  target: '물체판',
-  eye: '눈',
-  magnifier: '돋보기',
-  slit: '슬릿',
-  laser: '레이저',
-  sensor: '광센서',
-  illumination: '입사광',
+  lens: tr('렌즈'),
+  object: tr('물체'),
+  image: tr('상'),
+  point: tr('표지점'),
+  lamp: tr('광원'),
+  screen: tr('스크린'),
+  target: tr('물체판'),
+  eye: tr('눈'),
+  magnifier: tr('돋보기'),
+  slit: tr('슬릿'),
+  laser: tr('레이저'),
+  sensor: tr('광센서'),
+  illumination: tr('입사광'),
 }
 
 export function benchHandles(m: OpticalBenchMark, base: Path) {
@@ -41,14 +42,14 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
     y,
     focus: 'axis',
     cursor: 'move',
-    label: rail ? '광학대 이동' : '광축 이동',
+    label: rail ? tr('광학대 이동') : tr('광축 이동'),
     visual: { kind: 'track', length: m.length },
     drag: move,
   })
   edges.push({
     x: m.length + (rail?.skew ?? 0),
     y,
-    label: '광축 길이',
+    label: tr('광축 길이'),
     cursor: 'ew-resize',
     focus: 'axis',
     visual: { kind: 'length', vertical: false, value: m.length },
@@ -62,7 +63,7 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
         fs * 0.87,
         [...base, 'axis', 'label'],
         'axis',
-        '축 이름',
+        tr('축 이름'),
         -fs * 1.04,
       ),
     )
@@ -72,7 +73,7 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
       y: rail.top,
       focus: 'axis',
       showFor: ['axis'],
-      label: '레일 높이',
+      label: tr('레일 높이'),
       cursor: 'ns-resize',
       visual: { kind: 'length', vertical: true, value: rail.top },
       drag: (_, v) => [[[...base, 'rail', 'top'], round(rail.top + v)]],
@@ -83,7 +84,7 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
       mid = between(a, b)
     const path = [...base, 'guides', i]
     if (g.kind === 'dimension') {
-      const bar = dimensionHandle(base, i, fs, g, a, b, '거리선')
+      const bar = dimensionHandle(base, i, fs, g, a, b, tr('거리선'))
       items.push(bar)
       if (g.label)
         labels.push(
@@ -93,7 +94,7 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
             g.fontSize ?? fs,
             path,
             focus,
-            '거리 표기 ' + (i + 1),
+            tr('거리 표기 {0}', (i + 1)),
             vertical ? -(g.fontSize ?? fs) : 0,
             vertical || g.axis === 'aligned' ? 0 : (g.fontSize ?? fs) * 0.85,
           ),
@@ -110,7 +111,7 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
         ...mid,
         focus,
         cursor: 'move',
-        label: '광선 ' + (i + 1),
+        label: tr('광선 {0}', (i + 1)),
         visual: {
           kind: 'noteStroke',
           length: Math.hypot(a.x - b.x, a.y - b.y),
@@ -128,7 +129,7 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
           ...(k === 'from' ? a : b),
           focus,
           showFor: [focus],
-          label: '광선 ' + (i + 1) + (k === 'from' ? ' 시작' : ' 끝'),
+          label: tr('광선 {0}{1}', (i + 1), (k === 'from' ? tr(' 시작') : tr(' 끝'))),
           cursor: 'move',
           visual: { kind: 'opticalPoint' },
           drag: (u, v) => [[[...path, k], lift(k, u, v)]],
@@ -194,7 +195,7 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
             focus,
             cursor,
             showFor: rail ? [focus] : undefined,
-            label: t.id + (sign < 0 ? ' 슬릿 위쪽' : ' 슬릿 아래쪽'),
+            label: t.id + (sign < 0 ? tr(' 슬릿 위쪽') : tr(' 슬릿 아래쪽')),
             visual: { kind: 'slitSpacing', value: sep, angle, edge: false, sign, gap },
             drag: (u, v) => set(2 * sign * value(u, v)),
             nudge: (u, v) => set(u - v),
@@ -211,7 +212,7 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
         cursor,
         focus,
         showFor: [focus],
-        label: t.id + ' 슬릿 폭',
+        label: tr('{0} 슬릿 폭', t.id),
         visual: { kind: 'slitSpacing', value: gap, angle, edge: true, sign: -1, gap },
         drag: (u, v) => set(-2 * value(u, v)),
         nudge: (u, v) => set(u - v),
@@ -223,7 +224,7 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
         ...b.tip,
         focus,
         cursor: 'ns-resize',
-        label: t.id + ' 화살표 높이',
+        label: tr('{0} 화살표 높이', t.id),
         visual: { kind: 'heightTip', height },
         drag: (_, v) => set(height - v),
         click: set(-height),
@@ -236,7 +237,7 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
         cursor: 'ns-resize',
         focus,
         showFor: t.kind === 'lens' ? undefined : [focus],
-        label: t.id + ' 높이',
+        label: tr('{0} 높이', t.id),
         visual: { kind: 'length', value: height, vertical: true },
         drag: (_, v) => [
           [
@@ -251,7 +252,7 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
         cursor: 'ew-resize',
         focus,
         showFor: [focus],
-        label: t.id + (t.kind === 'lens' ? ' 렌즈 두께' : ' 폭'),
+        label: t.id + (t.kind === 'lens' ? tr(' 렌즈 두께') : tr(' 폭')),
         visual: { kind: 'length', value: width, vertical: false },
         drag: (u) => [[[...p, 'width'], Math.max(0.5, round(width + 2 * u))]],
       })
@@ -264,14 +265,14 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
           fs,
           [...p, 'label'],
           focus,
-          t.id + ' 부품 이름',
+          tr('{0} 부품 이름', t.id),
           0,
           b.bottom - b.y + fs * 0.68,
         ),
       )
     if (t.axisLabel)
       labels.push(
-        offsetGrip(t.axisLabel, { x, y: 0 }, fs, [...p, 'axisLabel'], focus, t.id + ' 축 표기', 0, fs * 0.72),
+        offsetGrip(t.axisLabel, { x, y: 0 }, fs, [...p, 'axisLabel'], focus, tr('{0} 축 표기', t.id), 0, fs * 0.72),
       )
   }
   if (construction && m.construction) {
@@ -284,7 +285,7 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
         ] satisfies ReturnType<Drag>
       edges.push({
         ...(right ? construction.right : construction.left),
-        label: right ? '오른쪽 초점' : '왼쪽 초점',
+        label: right ? tr('오른쪽 초점') : tr('왼쪽 초점'),
         focus: 'construction',
         cursor: 'ew-resize',
         drag: apply,
@@ -300,7 +301,7 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
           fs,
           [...base, 'construction', 'imageLabel'],
           'construction',
-          '계산된 상 표기',
+          tr('계산된 상 표기'),
           0,
           -Math.sign(image.height) * fs * 0.7,
         ),

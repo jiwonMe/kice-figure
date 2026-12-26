@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import type { RailCircuitMark, RailProbe } from '../../../src/physics/electricity/rail-types'
 import type { DiagramPoint as Point } from '../../../src/graphics/diagram-types'
 import { between, directionOf, offsetPoint } from '../../../src/graphics/diagram-vector'
@@ -72,14 +73,14 @@ export function railHandles(m: RailCircuitMark, base: Path) {
         focus,
         showFor: [focus],
         cursor: 'grab',
-        visual: { kind: 'loopPin', edge: '기준점', angle: -axis, value: q.spec.at },
+        visual: { kind: 'loopPin', edge: tr('기준점'), angle: -axis, value: q.spec.at },
         drag: (x, y, shift) => {
           const f = q.spec.at + delta(axis, x, y) / len
           return [[[...path, 'at'], Math.max(0, Math.min(1, shift ? Math.round(f * 10) / 10 : round(f)))]]
         },
       })
     if (q.spec.label)
-      labels.push(offsetGrip(q.spec.label, q, fs, [...path, 'label'], focus, label + ' 표기', fs * 0.58))
+      labels.push(offsetGrip(q.spec.label, q, fs, [...path, 'label'], focus, tr('{0} 표기', label), fs * 0.58))
   }
   function gap(from: number, to: number, g: number, p: Path, name: string) {
     const at = from + (to - from) * 0.54,
@@ -103,9 +104,9 @@ export function railHandles(m: RailCircuitMark, base: Path) {
       grab: (x, y) => drag(moved(q, x, y)),
     })
   }
-  gap(0, s?.at ?? 1, m.gap, [...base, 'gap'], s ? '첫 구간 간격' : '레일 간격')
+  gap(0, s?.at ?? 1, m.gap, [...base, 'gap'], s ? tr('첫 구간 간격') : tr('레일 간격'))
   if (step && s) {
-    gap(s.at, 1, s.gap, [...base, 'step', 'gap'], '둘째 구간 간격')
+    gap(s.at, 1, s.gap, [...base, 'step', 'gap'], tr('둘째 구간 간격'))
     const u = step.probe?.spec.at === 0.5 ? 0.77 : 0.5,
       q = between(step.a, step.b, u)
     slide(
@@ -113,12 +114,12 @@ export function railHandles(m: RailCircuitMark, base: Path) {
       q,
       'track',
       [...base, 'step', 'at'],
-      '단차 위치',
+      tr('단차 위치'),
       polyline(step.a, step.b),
       [(s.gap - m.gap) * u, (s.gap - m.gap) * (u - 1)],
       0.001,
     )
-    if (step.probe) probe(step.probe, step.a, step.b, 'track', [...base, 'step', 'probe'], '단차 기준점')
+    if (step.probe) probe(step.probe, step.a, step.b, 'track', [...base, 'step', 'probe'], tr('단차 기준점'))
   }
   const tp = [...base, 'track'],
     center = { x: 0, y: 0 }
@@ -126,7 +127,7 @@ export function railHandles(m: RailCircuitMark, base: Path) {
     rails.push({
       ...point(1, 0),
       ...shared,
-      label: '레일 길이',
+      label: tr('레일 길이'),
       cursor: 'ew-resize',
       visual: { kind: 'deviceEdge', angle: 0, value: t.length },
       drag: (x) => [[[...tp, 'length'], positive(t.length + x)]],
@@ -147,7 +148,7 @@ export function railHandles(m: RailCircuitMark, base: Path) {
         ...p,
         ...shared,
         cursor: 'crosshair',
-        label: '안쪽 반지름',
+        label: tr('안쪽 반지름'),
         visual: { kind: 'radius', angle: -angle(0.63), radius: t.innerRadius },
         drag: (x, y) => [[[...tp, 'innerRadius'], positive(dist(center, moved(p, x, y)))]],
       },
@@ -155,7 +156,7 @@ export function railHandles(m: RailCircuitMark, base: Path) {
         ...start,
         ...shared,
         cursor: 'grab',
-        label: '레일 회전',
+        label: tr('레일 회전'),
         visual: { kind: 'rotate', angle: -angle(0), value: angle(0) },
         drag: turn(0, 0),
         grab: turn,
@@ -164,7 +165,7 @@ export function railHandles(m: RailCircuitMark, base: Path) {
         ...end,
         ...shared,
         cursor: 'crosshair',
-        label: '레일 중심각',
+        label: tr('레일 중심각'),
         visual: { kind: 'sector', angle: 180 - angle(1), span: t.innerRadius + spacing(1), value: t.sweep },
         drag: (x, y, shift) => [
           [
@@ -181,13 +182,13 @@ export function railHandles(m: RailCircuitMark, base: Path) {
   for (const [i, d] of measures.entries()) {
     const focus = 'measures:' + i,
       p = [...base, 'measures', i],
-      label = '치수 ' + (i + 1)
+      label = tr('치수 {0}', (i + 1))
     const anchor = between(d.a, d.b, 0.23)
-    slide(d.spec.at, anchor, focus, [...p, 'at'], label + ' 위치', polyline(d.a, d.b), [
+    slide(d.spec.at, anchor, focus, [...p, 'at'], tr('{0} 위치', label), polyline(d.a, d.b), [
       0.23 * d.length,
       -0.77 * d.length,
     ])
-    if (d.spec.label) labels.push(offsetGrip(d.spec.label, d.mid, fs, [...p, 'label'], focus, label + ' 표기'))
+    if (d.spec.label) labels.push(offsetGrip(d.spec.label, d.mid, fs, [...p, 'label'], focus, tr('{0} 표기', label)))
   }
   if (resistor) {
     const { mid, d, spec: r, at, length, angle: a } = resistor,
@@ -198,7 +199,7 @@ export function railHandles(m: RailCircuitMark, base: Path) {
     sliders.push({
       ...mid,
       focus,
-      label: '저항 위치',
+      label: tr('저항 위치'),
       cursor: radial ? 'grab' : 'ew-resize',
       visual: { ...mid, kind: 'railResistor', length, d, radial, offset, at, angle: -a },
       drag: (x, y, shift) =>
@@ -206,13 +207,13 @@ export function railHandles(m: RailCircuitMark, base: Path) {
           ? [[[...p, 'offset'], round(offset + delta(a - 90, x, y))]]
           : [[[...p, 'at'], moveOnRail(t, at, mid, x, y, shift, inset)]],
     })
-    if (r.label) labels.push(offsetGrip(r.label, mid, fs, [...p, 'label'], focus, '저항 표기', 0, fs * 0.99))
+    if (r.label) labels.push(offsetGrip(r.label, mid, fs, [...p, 'label'], focus, tr('저항 표기'), 0, fs * 0.99))
     pins.push({
       ...offsetPoint(mid, a, length / 2),
       focus,
       showFor: [focus],
       cursor: 'ew-resize',
-      label: '저항 길이',
+      label: tr('저항 길이'),
       visual: { kind: 'deviceEdge', angle: -a, value: length },
       drag: (x, y) => [
         [
@@ -231,7 +232,7 @@ export function railHandles(m: RailCircuitMark, base: Path) {
     const showFor = [focus]
     const u = r.probe && Math.abs(r.probe.at - 0.5) < 0.12 ? 0.29 : 0.5
     const pos = between(b.lo, b.hi, u)
-    slide(r.at, pos, focus, [...path, 'at'], name + '막대 위치', polyline(b.start, b.end), [
+    slide(r.at, pos, focus, [...path, 'at'], tr('{0}막대 위치', name), polyline(b.start, b.end), [
       span * u,
       span * (u - 1),
     ])
@@ -240,14 +241,14 @@ export function railHandles(m: RailCircuitMark, base: Path) {
       ...b.end,
       focus,
       showFor,
-      label: name + '막대 여분',
+      label: tr('{0}막대 여분', name),
       cursor: 'grab',
       visual: { kind: 'deviceEdge', angle: -a, value: over },
       drag: (x, y) => [[[...path, 'overhang'], Math.max(0, round(over + delta(a, x, y)))]],
     })
     if (r.label)
-      labels.push(offsetGrip(r.label, b.label, fs, [...path, 'label'], focus, name + '이름', 0, -fs * 0.71))
-    if (b.probe) probe(b.probe, b.lo, b.hi, focus, [...path, 'probe'], name + '기준점')
+      labels.push(offsetGrip(r.label, b.label, fs, [...path, 'label'], focus, tr('{0}이름', name), 0, -fs * 0.71))
+    if (b.probe) probe(b.probe, b.lo, b.hi, focus, [...path, 'probe'], tr('{0}기준점', name))
     if (velocity) {
       const { end, spec: v, mid, dir } = velocity,
         p = [...path, 'velocity']
@@ -255,7 +256,7 @@ export function railHandles(m: RailCircuitMark, base: Path) {
         ...end,
         focus,
         cursor: 'grab',
-        label: name + '속도',
+        label: tr('{0}속도', name),
         visual: {
           kind: 'vector',
           value: v.length,
@@ -273,7 +274,7 @@ export function railHandles(m: RailCircuitMark, base: Path) {
         },
       })
       if (v.label)
-        labels.push(offsetGrip(v.label, mid, fs, [...p, 'label'], focus, name + '속도 표기', 0, -fs * 0.6))
+        labels.push(offsetGrip(v.label, mid, fs, [...p, 'label'], focus, tr('{0}속도 표기', name), 0, -fs * 0.6))
     }
     if (turn) {
       const g = rotationGrips(turn, turn.c, [...path, 'turn'], name, focus, ['', 'track', focus], fs, a, 0.59)
@@ -289,7 +290,7 @@ export function railHandles(m: RailCircuitMark, base: Path) {
         focus,
         showFor,
         cursor: 'grab',
-        label: name + '각도 표시 반지름',
+        label: tr('{0}각도 표시 반지름', name),
         visual: {
           kind: 'angleArc',
           ...mid,
@@ -300,7 +301,7 @@ export function railHandles(m: RailCircuitMark, base: Path) {
         },
         drag: (x, y) => [[[...p, 'radius'], positive(dist(center, moved(mid, x, y)))]],
       })
-      if (v.label) labels.push(offsetGrip(v.label, mid, fs, [...p, 'label'], focus, name + '각도 표기', fs * 0.5))
+      if (v.label) labels.push(offsetGrip(v.label, mid, fs, [...p, 'label'], focus, tr('{0}각도 표기', name), fs * 0.5))
     }
   }
   return [...rails, ...sliders, ...labels, ...pins, ...arrows]

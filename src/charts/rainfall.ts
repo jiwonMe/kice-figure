@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {niceStep} from "./numeric-axis.js";
 import {signalAxes} from "./signal-scales.js";
 import type {SignalPlotMark as Plot, SampleTrace} from "./signal-types.js";
@@ -29,22 +30,22 @@ export function rainfallSheet(m: Plot, base: Path, cumulative = false): Sheet {
     rows,
     write({row, col}, matrix) {
       if (!matrix.length || !matrix[0].length || matrix.some((q) => q.length !== matrix[0].length))
-        throw Error("빈 행 없이 열 수를 맞춰 주세요.");
+        throw Error(t('빈 행 없이 열 수를 맞춰 주세요.'));
       let cells = matrix;
       if (row === 0 && col === 0) {
         const first = cells[0].map((v) => v.trim());
         const header = first[0] === "월" || first.every((v) => /기온|강수량|누적/.test(v));
         if (header) {
           if (first[0] === "월" && (first.length < 3 || first.length % 2 === 0))
-            throw Error("월 다음에 각 지점의 강수량과 기온 두 열을 넣으세요.");
+            throw Error(t('월 다음에 각 지점의 강수량과 기온 두 열을 넣으세요.'));
           const order = first.slice(Number(first[0] === "월"));
           if (order.some((q, j) => (j % 2 === 0 ? /기온/.test(q) : /강수량|누적/.test(q))))
-            throw Error("각 지점을 강수량, 기온 순서로 넣으세요.");
+            throw Error(t('각 지점을 강수량, 기온 순서로 넣으세요.'));
           if (!cumulative && order.some((q) => q.includes("누적")))
-            throw Error("누적 강수량 입력으로 전환한 후 붙여넣으세요.");
+            throw Error(t('누적 강수량 입력으로 전환한 후 붙여넣으세요.'));
           cells = cells.slice(1);
         }
-        if (!cells.length) throw Error("제목 아래에 월별 관측값을 넣으세요.");
+        if (!cells.length) throw Error(t('제목 아래에 월별 관측값을 넣으세요.'));
         // Accept a left month column from a spreadsheet, but never silently
         // shift a partial series from another month into January.
         if (
@@ -56,13 +57,13 @@ export function rainfallSheet(m: Plot, base: Path, cumulative = false): Sheet {
         ) {
           cells = cells.map((r, i) => {
             if (!/^\s*\d+\s*월?\s*$/.test(r[0]) || parseInt(r[0]) !== i + 1)
-              throw Error(i + 1 + "월부터 차례대로 입력하세요.");
+              throw Error(t('{0}월부터 차례대로 입력하세요.', i + 1));
             return r.slice(1);
           });
         }
       }
       if (row < 0 || row + cells.length > 12 || col < 0 || col + cells[0].length > headers.length)
-        throw Error("지점마다 강수량과 기온 두 열씩, 1월부터 12월까지 입력하세요.");
+        throw Error(t('지점마다 강수량과 기온 두 열씩, 1월부터 12월까지 입력하세요.'));
       const next = rows.map((line) => line.map((v) => v.value));
       const changed = new Set<number>();
       cells.forEach((line, j) =>
@@ -71,7 +72,7 @@ export function rainfallSheet(m: Plot, base: Path, cumulative = false): Sheet {
             b = col + k;
           const value = readChartNumber(text, a, b);
           if (value == null || (b % 2 === 0 && value < 0))
-            throw Error(address(a, b) + "에 " + (b % 2 === 0 ? "0 이상의 강수량" : "기온") + "을 입력하세요.");
+            throw Error(t('{0}에 {1}을 입력하세요.', address(a, b), (b % 2 === 0 ? t('0 이상의 강수량') : t('기온'))));
           if (value === next[a][b]) return;
           next[a][b] = value;
           changed.add(b);
@@ -85,9 +86,9 @@ export function rainfallSheet(m: Plot, base: Path, cumulative = false): Sheet {
         const knots = s.knots.map((k, j) => {
           const amount = next[j][2 * i];
           if (rain && (amount < 0 || (cumulative && amount < total)))
-            throw Error(s.id + " " + (j + 1) + "월의 강수량을 확인하세요. 누적 강수량은 줄어들 수 없습니다.");
+            throw Error(t('{0} {1}월의 강수량을 확인하세요. 누적 강수량은 줄어들 수 없습니다.', s.id, (j + 1)));
           if (rain) total = cumulative ? amount : precise(total + amount);
-          if (!Number.isFinite(total)) throw Error("누적값이 너무 큽니다.");
+          if (!Number.isFinite(total)) throw Error(t('누적값이 너무 큽니다.'));
           return {...k, x: rain ? total : k.x, y: next[j][2 * i + 1]};
         });
         return [[[...base, "series", m.series.indexOf(s), "knots"], knots] as Change];

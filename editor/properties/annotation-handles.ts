@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { DiagramAnnotation } from '../../src/graphics/diagram-types'
 import type { FigureMark } from '../../src/types'
 import { calloutGeometry } from '../../src/graphics/callout'
@@ -12,11 +13,11 @@ export type ScienceMark = Extract<FigureMark, { type: ScienceKind }>
 export const annotationName = (n: DiagramAnnotation) =>
   'kind' in n
     ? n.kind === 'line'
-      ? '선분'
+      ? t('선분')
       : n.kind === 'north'
-        ? '방위표'
-        : '화살표'
-    : n.text.replace(/\n/g, ' ') || '빈 글자'
+        ? t('방위표')
+        : t('화살표')
+    : n.text.replace(/\n/g, ' ') || t('빈 글자')
 // Family members have user-defined, unprefixed IDs.
 export function annotationKey(m: ScienceMark, i: number) {
   let key = 'annotation:' + i
@@ -34,7 +35,7 @@ export function annotationHandles(m: ScienceMark, base: Path) {
   for (const [i, n] of (m.annotations ?? []).entries()) {
     const path = [...base, 'annotations', i],
       focus = annotationKey(m, i),
-      label = '주석 ' + (i + 1) + ' ' + annotationName(n)
+      label = t('주석 {0} {1}', (i + 1), annotationName(n))
     if (!('kind' in n)) {
       const size = n.fontSize ?? 26,
         b = labelBox(n, n, size),
@@ -73,7 +74,7 @@ export function annotationHandles(m: ScienceMark, base: Path) {
           focus,
           showFor: [focus],
           cursor: 'grab',
-          label: label + ' 회전',
+          label: t('{0} 회전', label),
           visual: { kind: 'rotate', angle: angle - 90, value: angle },
           grab: turn,
           drag: turn(0, 0),
@@ -92,7 +93,7 @@ export function annotationHandles(m: ScienceMark, base: Path) {
           y: y - h / 2 + inset,
           focus,
           showFor: [focus],
-          label: label + ' 둥근 모서리',
+          label: t('{0} 둥근 모서리', label),
           cursor: 'nwse-resize',
           visual: { kind: 'boxRound', radius: c.corner, max },
           drag: (dx, dy) => [[[...bp, 'corner'], Math.min(max, Math.max(0, round(c.corner + (dx + dy) / 2)))]],
@@ -103,7 +104,7 @@ export function annotationHandles(m: ScienceMark, base: Path) {
             ...c.base,
             focus,
             showFor: [focus],
-            label: label + ' 꼬리 시작점',
+            label: t('{0} 꼬리 시작점', label),
             cursor: c.vertical ? 'ns-resize' : 'ew-resize',
             visual: { kind: 'bubbleBase', vertical: c.vertical, span: c.width, at: c.at },
             drag: (dx, dy) => [
@@ -114,7 +115,7 @@ export function annotationHandles(m: ScienceMark, base: Path) {
             ...c.tip,
             focus,
             showFor: [focus],
-            label: label + ' 꼬리 끝점',
+            label: t('{0} 꼬리 끝점', label),
             cursor: 'crosshair',
             visual: {
               kind: 'bubbleTip',
@@ -148,7 +149,7 @@ export function annotationHandles(m: ScienceMark, base: Path) {
             focus,
             showFor: [focus],
             cursor: vertical ? 'ns-resize' : 'ew-resize',
-            label: label + (vertical ? ' 상자 높이' : ' 상자 너비'),
+            label: label + (vertical ? t(' 상자 높이') : t(' 상자 너비')),
             visual: { kind: 'length', vertical, value: v },
             drag: (dx, dy) => [[[...path, 'box', field], Math.max(1, round(v + 2 * (vertical ? dy : dx)))]],
           })
@@ -184,7 +185,7 @@ export function annotationHandles(m: ScienceMark, base: Path) {
           ...p,
           focus,
           showFor: [focus],
-          label: label + (tip ? ' 끝점' : ' 시작점'),
+          label: label + (tip ? t(' 끝점') : t(' 시작점')),
           cursor: 'crosshair',
           visual: {
             kind: 'noteEnd',

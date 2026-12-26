@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {DiagramPoint} from "../../graphics/diagram-types.js";
 import {nextId, scienceSheet} from "../../science-edit.js";
 import type {Path} from "../../workspace/figure-path.js";
@@ -280,8 +281,8 @@ export function waveSheet(m: WavefrontMark, base: Path): Sheet {
       const sources = view.write(at, matrix)[0][1] as WaveSource[];
       for (const s of sources) {
         if (!(s.wavelength > 0) || !Number.isInteger(s.count) || s.count < 1 || s.count > 256)
-          throw Error("파장은 양수, 파면 수는 1~256의 정수로 입력하세요.");
-        if (s.kind === "circular" && s.angle !== undefined) throw Error("진행 방향은 평면파에서 지정합니다.");
+          throw Error(tr('파장은 양수, 파면 수는 1~256의 정수로 입력하세요.'));
+        if (s.kind === "circular" && s.angle !== undefined) throw Error(tr('진행 방향은 평면파에서 지정합니다.'));
       }
       const next = replaceWaveSources(m, sources);
       waveLayout(next);

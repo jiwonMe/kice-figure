@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {MapPin} from "./world-types.js";
 import type {MapObject} from "./map-places.js";
 import {areaRadius, type AreaScale} from "../charts/area-key.js";
@@ -55,9 +56,9 @@ export function validatePinScale(m: MapObject) {
   if (!s) return;
   if (s.mode === "area") areaRadius(s, s.referenceValue);
   if (s.mode === "bands") {
-    if (!s.bands.length || s.bands.length > 9) throw Error("지점 기호 구간은 1~9개입니다.");
+    if (!s.bands.length || s.bands.length > 9) throw Error(t('지점 기호 구간은 1~9개입니다.'));
     for (let i = 1; i < s.bands.length; i++)
-      if (!(s.bands[i].min > s.bands[i - 1].min)) throw Error("구간 시작값은 작은 값부터 순서대로 정하세요.");
+      if (!(s.bands[i].min > s.bands[i - 1].min)) throw Error(t('구간 시작값은 작은 값부터 순서대로 정하세요.'));
   }
   for (const [i, p] of (m.pins ?? []).entries()) {
     if (
@@ -68,9 +69,9 @@ export function validatePinScale(m: MapObject) {
         p.band < 1 ||
         p.band > s.bands.length)
     )
-      throw Error(i + 1 + "번째 지점의 값과 구간 번호 중 하나만 입력하고 구간 번호를 확인하세요.");
+      throw Error(t('{0}번째 지점의 값과 구간 번호 중 하나만 입력하고 구간 번호를 확인하세요.', i + 1));
     if (p.value !== undefined && !(Number.isFinite(p.value) && p.value >= 0))
-      throw Error(i + 1 + "번째 지점의 값은 0 이상이어야 합니다.");
+      throw Error(t('{0}번째 지점의 값은 0 이상이어야 합니다.', i + 1));
     if (s.mode === "area" && p.value !== undefined) areaRadius(s, p.value);
   }
 }

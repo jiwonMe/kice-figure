@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {readSource, type Source} from "./source.js";
 
 export type Slider = {lo: number; hi: number; step: number};
@@ -7,16 +8,16 @@ export type Parameter = {value: number; index: number; title: string; head: stri
 // Never let a malformed or stale range trap an imported construction.
 const sliderLine = /^\s*#\s*slider\s+([a-zA-Z_]\w*)\s*:\s*(.*?)\s*$/;
 export function sliderError(v: Slider, current: number) {
-  if (![v.lo, v.hi, v.step, v.hi - v.lo].every(Number.isFinite)) return "숫자로 범위와 간격을 입력하세요.";
-  if (v.lo >= v.hi) return "최댓값은 최솟값보다 커야 합니다.";
-  if (current < v.lo || current > v.hi) return "현재 값 " + current + "을 범위에 포함하세요.";
+  if (![v.lo, v.hi, v.step, v.hi - v.lo].every(Number.isFinite)) return t("숫자로 범위와 간격을 입력하세요.");
+  if (v.lo >= v.hi) return t("최댓값은 최솟값보다 커야 합니다.");
+  if (current < v.lo || current > v.hi) return t("현재 값 {0}을 범위에 포함하세요.", current);
   if (v.step <= 0 || v.step > v.hi - v.lo || v.lo + v.step === v.lo || v.hi - v.step === v.hi)
-    return "간격은 0보다 크고 범위 이내여야 합니다.";
+    return t("간격은 0보다 크고 범위 이내여야 합니다.");
 }
 export function setSlider(dsl: string, name: string, slider?: Slider) {
   const s = readSource(dsl),
     item = inputsOf(s).get(name);
-  if (!item) throw Error("독립 변수를 선택하세요.");
+  if (!item) throw Error(t('독립 변수를 선택하세요.'));
   if (slider) {
     const error = sliderError(slider, item.value);
     if (error) throw Error(error);
@@ -93,10 +94,10 @@ export function setInputs(dsl: string, values: Record<string, number>) {
     inputs = inputsOf(s);
   for (const [id, value] of Object.entries(values)) {
     const q = inputs.get(id);
-    if (!q) throw Error("수치로 정한 독립 변수만 바꿀 수 있습니다. " + id);
-    if (!Number.isFinite(value)) throw Error("변수에 숫자를 입력하세요. " + id);
+    if (!q) throw Error(t('수치로 정한 독립 변수만 바꿀 수 있습니다. {0}', id));
+    if (!Number.isFinite(value)) throw Error(t('변수에 숫자를 입력하세요. {0}', id));
     if (q.slider && (value < q.slider.lo || value > q.slider.hi))
-      throw Error(q.title + "에 " + q.slider.lo + " 이상 " + q.slider.hi + " 이하로 입력하세요.");
+      throw Error(t('{0}에 {1} 이상 {2} 이하로 입력하세요.', q.title, q.slider.lo, q.slider.hi));
     s.lines[q.index] = q.head + value + q.end;
   }
   return s.lines.join("\n");

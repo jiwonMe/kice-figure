@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {numericExpression} from "../workspace/numeric-expression.js";
 import {translate} from "./edit.js";
 import {
@@ -28,7 +29,7 @@ export function canBoundFill(s: Source, ids: string[]) {
 /** Use just the paths picked by the author. Other ink (including coordinate
  * axes and graphs inside a shape) must not subdivide this fill. */
 export function fillInside(dsl: string, paths: string[], seed: Vec) {
-  if (!canBoundFill(readSource(dsl), paths)) throw Error("경계로 사용할 선을 다시 선택하세요.");
+  if (!canBoundFill(readSource(dsl), paths)) throw Error(t('경계로 사용할 선을 다시 선택하세요.'));
   const edit = construct(dsl, "fill", [seed]);
   const boundaries = quote([...new Set(paths)].join(" "));
   return {...edit, dsl: setFields(edit.dsl, edit.ids[0], {boundaries})};
@@ -45,20 +46,20 @@ export function editFills(dsl: string, ids: string[], start: Vec, change: ShadeC
   function value(raw: string | undefined, name: string) {
     if (!raw?.trim()) return;
     const n = numericExpression(raw);
-    if (n == null) throw Error(name + "에 숫자나 계산식을 입력하세요.");
+    if (n == null) throw Error(t('{0}에 숫자나 계산식을 입력하세요.', name));
     return n;
   }
   const x = value(change.x, "X") ?? start.x,
     y = value(change.y, "Y") ?? start.y;
   const percent = value(change.percent, "불투명도");
-  if (percent != null && (percent < 0 || percent > 100)) throw Error("불투명도는 0~100%로 입력하세요.");
+  if (percent != null && (percent < 0 || percent > 100)) throw Error(t('불투명도는 0~100%로 입력하세요.'));
   const delta = {x: x - start.x, y: y - start.y};
   const moved = delta.x || delta.y ? translate(dsl, ids, delta) : dsl;
   const s = readSource(moved);
   let changed = false;
   for (const id of ids) {
     const row = s.byId.get(id);
-    if (!row || row.kind !== "FillRegion") throw Error("음영을 선택하세요.");
+    if (!row || row.kind !== "FillRegion") throw Error(t('음영을 선택하세요.'));
     const prior = fillTone(row);
     const tone = change.hatch != null && change.hatch !== prior.hatch;
     const opacity = percent ?? (tone ? (change.hatch ? 100 : 16) : undefined);

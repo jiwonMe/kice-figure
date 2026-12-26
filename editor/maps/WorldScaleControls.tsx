@@ -1,3 +1,4 @@
+import { t, localeTag } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { Ruler, RotateCcw } from 'lucide-react'
 import type { WorldMapMark, WorldScaleBar } from '../../src/maps/world-types'
@@ -17,13 +18,13 @@ export function WorldScaleControls({
   update: (bar?: WorldScaleBar, key?: string) => void
 }) {
   const bar = view.scaleBar
-  const title = detail ? '확대도' : '전도'
+  const title = detail ? t('확대도') : t('전도')
   const info = bar && worldBarLayout(view)
   const change = (p: Partial<WorldScaleBar>, key?: string) => bar && update({ ...bar, ...p }, key)
   const fit = () => {
     const next = defaultWorldBar(view)
     if (!next) {
-      s.notify('축척을 놓을 수 있는 지도가 보이지 않습니다. 지도 범위를 먼저 맞춰 주세요.')
+      s.notify(t('축척을 놓을 수 있는 지도가 보이지 않습니다. 지도 범위를 먼저 맞춰 주세요.'))
       return
     }
     update({ ...next, framed: bar?.framed, compact: bar?.compact })
@@ -37,7 +38,7 @@ export function WorldScaleControls({
   return (
     <>
       <Toggle checked={!!bar} change={(v) => (v ? fit() : update())}>
-        {title} 축척
+        {t('{0} 축척', title)}
       </Toggle>
       {bar && (
         <>
@@ -45,19 +46,19 @@ export function WorldScaleControls({
             <Ruler />
             <SearchSelect
               value={bar.km == null ? 'auto' : 'fixed'}
-              aria-label={title + ' 축척 방식'}
+              aria-label={t('{0} 축척 방식', title)}
               onValueChange={(next) => change({ km: next === 'fixed' ? (km ?? 50) : undefined })}
             >
-              <option value="auto">거리 자동</option>
-              <option value="fixed">거리 고정</option>
+              <option value="auto">{t('거리 자동')}</option>
+              <option value="fixed">{t('거리 고정')}</option>
             </SearchSelect>
-            <button data-ui-hint="" aria-label={title + ' 축척 다시 맞추기'} onClick={fit}>
+            <button data-ui-hint="" aria-label={t('{0} 축척 다시 맞추기', title)} onClick={fit}>
               <RotateCcw />
             </button>
           </div>
           {bar.km != null ? (
             <Measure
-              name={title + ' 거리'}
+              name={t('{0} 거리', title)}
               value={bar.km}
               unit="km"
               min={0.001}
@@ -67,18 +68,17 @@ export function WorldScaleControls({
             />
           ) : (
             info && (
-              <small>현재 위치에서 {info.bar.km.toLocaleString('ko-KR', { maximumFractionDigits: 3 })} km</small>
+              <small>{t('현재 위치에서 {0} km', info.bar.km.toLocaleString(localeTag(), { maximumFractionDigits: 3 }))}</small>
             )
           )}
           {(!info || cramped) && (
             <p role="status">
-              {info ? '축척 글자가 겹치거나 도곽 밖으로 나갑니다.' : '이 위치에서는 축척을 그릴 수 없습니다.'}{' '}
-              거리를 조절하거나 다시 맞추세요.
+              {t('{0} 거리를 조절하거나 다시 맞추세요.', info ? t('축척 글자가 겹치거나 도곽 밖으로 나갑니다.') : t('이 위치에서는 축척을 그릴 수 없습니다.'))}
             </p>
           )}
           <div className="ms-duo">
             <Measure
-              name={title + ' 축척 글자'}
+              name={t('{0} 축척 글자', title)}
               value={bar.fontSize ?? 15}
               min={1}
               max={140}
@@ -86,7 +86,7 @@ export function WorldScaleControls({
               onChange={(fontSize, k) => change({ fontSize }, k)}
             />
             <Measure
-              name={title + ' 축척 굵기'}
+              name={t('{0} 축척 굵기', title)}
               value={bar.strokeWidth ?? 1.15}
               min={0.05}
               max={12}
@@ -95,12 +95,12 @@ export function WorldScaleControls({
             />
           </div>
           <Toggle checked={!!bar.compact} change={(compact) => change({ compact })}>
-            {title} 축척 거리만 표시
+            {t('{0} 축척 거리만 표시', title)}
           </Toggle>
           <Toggle checked={!!bar.framed} change={(framed) => change({ framed })}>
-            {title} 축척 흰 상자
+            {t('{0} 축척 흰 상자', title)}
           </Toggle>
-          <small>막대를 끌어 옮기세요. 끝점을 끌면 거리가 고정됩니다. 양 끝점 사이의 구면 거리 기준입니다.</small>
+          <small>{t('막대를 끌어 옮기세요. 끝점을 끌면 거리가 고정됩니다. 양 끝점 사이의 구면 거리 기준입니다.')}</small>
         </>
       )}
     </>

@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { manometerLayout } from '../../src/apparatus/manometer-geometry'
 import type { ManometerMark, TubeAnchor } from '../../src/apparatus/manometer-types'
 import type { DiagramPoint } from '../../src/graphics/diagram-types'
@@ -47,7 +48,7 @@ export function manometerHandles(m: ManometerMark, base: Path) {
     const { flask: u, x, y, w, h, r, outline, gas, liquid, stop } = f
     const path = [...base, 'flasks', i],
       focus = 'flasks:' + u.id,
-      name = '플라스크 ' + u.id,
+      name = tr('플라스크 {0}', u.id),
       showFor = [focus]
     shapes.push({
       x,
@@ -65,7 +66,7 @@ export function manometerHandles(m: ManometerMark, base: Path) {
       x: x + r,
       y,
       focus,
-      label: name + ' 지름',
+      label: tr('{0} 지름', name),
       showFor,
       cursor: 'ew-resize',
       visual: { kind: 'radius', angle: 0, radius: r },
@@ -77,7 +78,7 @@ export function manometerHandles(m: ManometerMark, base: Path) {
         y: stop,
         focus,
         showFor,
-        label: name + ' 목 길이',
+        label: tr('{0} 목 길이', name),
         cursor: 'ns-resize',
         visual: { kind: 'tubeMouth', width: f.neckWidth, rim: true, height: f.neck },
         drag: (_, dy) => [[[...path, 'neck'], Math.max(0.1, round(f.neck - dy))]],
@@ -89,7 +90,7 @@ export function manometerHandles(m: ManometerMark, base: Path) {
         ...q,
         focus,
         showFor,
-        label: name + ' 깔때기 높이',
+        label: tr('{0} 깔때기 높이', name),
         cursor: 'ns-resize',
         visual: { kind: 'tubeMouth', width, rim: true, height },
         drag: (_, dy) => [[[...path, 'funnel', 'height'], Math.max(0.1, round(height - dy))]],
@@ -99,7 +100,7 @@ export function manometerHandles(m: ManometerMark, base: Path) {
         y: q.y + height * 0.25,
         focus,
         showFor,
-        label: name + ' 깔때기 너비',
+        label: tr('{0} 깔때기 너비', name),
         cursor: 'ew-resize',
         visual: { kind: 'deviceEdge', angle: 0, value: width },
         drag: (dx) => [[[...path, 'funnel', 'width'], Math.max(0.1, round(width + 2 * dx))]],
@@ -108,7 +109,7 @@ export function manometerHandles(m: ManometerMark, base: Path) {
         x: q.x,
         y: q.y + height * 0.557,
         focus,
-        label: name + ' 깔때기 꼭지',
+        label: tr('{0} 깔때기 꼭지', name),
         cursor: 'pointer',
         visual: { kind: 'valve', angle: 90, size: w * 0.086, open: !closed },
         drag: () => [],
@@ -122,7 +123,7 @@ export function manometerHandles(m: ManometerMark, base: Path) {
             fs,
             [...path, 'funnel', 'label'],
             focus,
-            name + ' 깔때기 표기',
+            tr('{0} 깔때기 표기', name),
             fs * 1.62,
             0,
           ),
@@ -138,7 +139,7 @@ export function manometerHandles(m: ManometerMark, base: Path) {
         y: f.surface,
         focus,
         showFor,
-        label: name + ' 액면',
+        label: tr('{0} 액면', name),
         cursor: 'ns-resize',
         visual: {
           kind: 'liquidLevel',
@@ -151,15 +152,15 @@ export function manometerHandles(m: ManometerMark, base: Path) {
         drag: (_, dy) => [[[...path, 'level'], Math.max(0, Math.min(1, round(u.level! - dy / h)))]],
       })
     }
-    if (u.gas) labels.push(offsetGrip(u.gas, gas, fs, [...path, 'gas'], focus, name + ' 기체 표기'))
-    if (u.liquid) labels.push(offsetGrip(u.liquid, liquid, fs, [...path, 'liquid'], focus, name + ' 액체 표기'))
+    if (u.gas) labels.push(offsetGrip(u.gas, gas, fs, [...path, 'gas'], focus, tr('{0} 기체 표기', name)))
+    if (u.liquid) labels.push(offsetGrip(u.liquid, liquid, fs, [...path, 'liquid'], focus, tr('{0} 액체 표기', name)))
   }
   for (const [i, f] of tubes.entries()) {
     const { tube: t, d, pins, rx, ry, x, y, r } = f
     const p = [...base, 'tubes', i],
       focus = 'tubes:' + t.id,
       showFor = [focus, 'left:' + t.id, 'right:' + t.id],
-      name = 'U자관 ' + t.id
+      name = tr('U자관 {0}', t.id)
     shapes.push({
       ...pins.middle,
       focus,
@@ -181,26 +182,26 @@ export function manometerHandles(m: ManometerMark, base: Path) {
       ...pins.bottom,
       focus,
       showFor,
-      label: name + ' 굽은 부분 깊이',
+      label: tr('{0} 굽은 부분 깊이', name),
       cursor: 'ns-resize',
       visual: { kind: 'tubeBend', width: t.span + t.bore, depth: ry + r },
       drag: (_, dy) => [[[...p, 'drop'], Math.max(r + 0.05, round(ry + dy))]],
     })
     if (t.label)
       labels.push(
-        offsetGrip(t.label, pins.bottom, fs * 0.89, [...p, 'label'], focus, name + ' 설명', 0, fs * 1.13),
+        offsetGrip(t.label, pins.bottom, fs * 0.89, [...p, 'label'], focus, tr('{0} 설명', name), 0, fs * 1.13),
       )
     for (const a of f.arms) {
       const { side, arm, link, surface, top } = a,
         sign = side === 'left' ? -1 : 1,
-        n = t.id + (sign < 0 ? ' 왼쪽' : ' 오른쪽')
+        n = t.id + (sign < 0 ? tr(' 왼쪽') : tr(' 오른쪽'))
       const key = side + ':' + t.id,
         path = [...p, side]
       const { lo, hi } = levelRange(t, side)
       levels.push({
         ...surface,
         focus: key,
-        label: n + ' 액면',
+        label: tr('{0} 액면', n),
         cursor: 'ns-resize',
         visual: {
           kind: 'liquidLevel',
@@ -219,7 +220,7 @@ export function manometerHandles(m: ManometerMark, base: Path) {
         y,
         focus,
         showFor,
-        label: n + ' 관 간격',
+        label: tr('{0} 관 간격', n),
         cursor: 'ew-resize',
         visual: { kind: 'tubeSpan', width: t.bore, other: -sign * t.span },
         drag: (dx) => {
@@ -235,7 +236,7 @@ export function manometerHandles(m: ManometerMark, base: Path) {
           ...top,
           focus: key,
           showFor,
-          label: n + ' 관 높이',
+          label: tr('{0} 관 높이', n),
           cursor: 'ns-resize',
           visual: { kind: 'tubeMouth', width: t.bore, rim: arm.end === 'rim', height: arm.height },
           drag: (_, dy) => [[[...path, 'height'], Math.max(0.1, arm.level, round(arm.height - dy))]],
@@ -246,7 +247,7 @@ export function manometerHandles(m: ManometerMark, base: Path) {
           y: y - arm.height * 0.235,
           focus,
           showFor,
-          label: name + ' 관 굵기',
+          label: tr('{0} 관 굵기', name),
           cursor: 'ew-resize',
           visual: { kind: 'tubeBore', width: t.bore },
           drag: (dx) => [
@@ -254,7 +255,7 @@ export function manometerHandles(m: ManometerMark, base: Path) {
           ],
         })
       if (link?.spec.valve) {
-        valve([...path, 'link'], key, n + ' 꼭지', link.valve, link.a, link.b, link.spec, r * 2)
+        valve([...path, 'link'], key, tr('{0} 꼭지', n), link.valve, link.a, link.b, link.spec, r * 2)
         if (link.spec.label)
           labels.push(
             offsetGrip(
@@ -263,24 +264,24 @@ export function manometerHandles(m: ManometerMark, base: Path) {
               fs * 0.84,
               [...path, 'link', 'label'],
               key,
-              n + ' 꼭지 표기',
+              tr('{0} 꼭지 표기', n),
               0,
               fs * 1.63,
             ),
           )
       }
       if (arm.label)
-        labels.push(offsetGrip(arm.label, top, fs, [...path, 'label'], key, n + ' 표기', 0, -fs * 0.87))
+        labels.push(offsetGrip(arm.label, top, fs, [...path, 'label'], key, tr('{0} 표기', n), 0, -fs * 0.87))
     }
   }
   for (const [i, f] of bridges.entries()) {
     const p = [...base, 'bridges', i],
       focus = 'bridges:' + f.bridge.id,
-      name = '연결 꼭지 ' + f.bridge.id
+      name = tr('연결 꼭지 {0}', f.bridge.id)
     valve(p, focus, name, f.valve, f.a, f.b, f.bridge, f.bridge.width * 1.4)
     if (f.bridge.label)
       labels.push(
-        offsetGrip(f.bridge.label, f.valve, fs * 0.86, [...p, 'label'], focus, name + ' 표기', 0, fs * 1.6),
+        offsetGrip(f.bridge.label, f.valve, fs * 0.86, [...p, 'label'], focus, tr('{0} 표기', name), 0, fs * 1.6),
       )
   }
   return [...shapes, ...measures.paths, ...ends, ...labels, ...measures.ends, ...levels, ...valves]

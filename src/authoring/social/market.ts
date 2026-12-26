@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {defineTool, clean} from "../model.js";
 import {choice, ensure, numberField, optional, flag} from "../fields.js";
 import {label, plot} from "../plot.js";
@@ -26,14 +27,14 @@ export const market = defineTool({
   },
   draw({a, b, c, d, shift, delta, projection, shared}, peers) {
     if (!delta) shift = "none";
-    ensure(shift !== "none" || delta === 0, "수직 이동을 적용할 곡선을 선택하세요.");
+    ensure(shift !== "none" || delta === 0, tr('수직 이동을 적용할 곡선을 선택하세요.'));
     const f = a + (shift === "demand" ? delta : 0),
       g = c + (shift === "supply" ? delta : 0);
     const x = (a - c) / (b + d),
       y = a - b * x,
       x1 = (f - g) / (b + d),
       y1 = f - b * x1;
-    ensure(Math.min(x, x1, y, y1) > 0, "두 곡선이 만나는 곳의 가격과 수량이 모두 양수여야 합니다.");
+    ensure(Math.min(x, x1, y, y1) > 0, tr('두 곡선이 만나는 곳의 가격과 수량이 모두 양수여야 합니다.'));
     const related = shared ? peers.filter((p) => p.shared && p.a === a && p.b === b && p.c === c && p.d === d) : [];
     const bounds = related.map((p) => {
       const z = a + (p.shift === "demand" ? p.delta : 0);

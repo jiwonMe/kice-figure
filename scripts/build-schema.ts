@@ -1,3 +1,4 @@
+import {blendModes} from "../src/print/blend.js";
 import {vennSchema} from "./schema/diagrams/venn-schema.js";
 import {tableSchema} from "./schema/charts/table-schema.js";
 import {mapDefinitions} from "./schema/maps/map-schema.js";
@@ -372,7 +373,9 @@ export function buildFigureSchema() {
   // Layer locks belong to the authoring document only. Some mark families
   // use a closed oneOf for variants, so opt in on each closed object.
   const lock = {type: "boolean", description: "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."};
-  defs.mark.properties.locked = lock;
+  defs.kiceBlendMode = {type: "string", enum: [...blendModes], default: "normal", description: "아래 레이어와 색을 합성하는 방식."};
+  const layerProperties = {locked: lock, blendMode: ref("kiceBlendMode")};
+  Object.assign(defs.mark.properties, layerProperties);
   // Only groups can contain values shared across children. Drawing the marks
   // requires no expression evaluation. readSpec verifies edits separately.
   const spec = object({
@@ -385,9 +388,9 @@ export function buildFigureSchema() {
     parameters: object({scale: positive, spec}, ["scale", "spec"])
   }});
   let items: SchemaNode = {if: {properties: {type: {const: "group"}}}, then: ref("markGroup"), else: ref("markVisual")};
-  for (const type of [...Object.keys(scienceDefinitions), "circuit", "koreaMap", "worldMap", "barSeries", "sectorPattern", "sarcomere", "locusTrack", "cladogram", "plateauSeries", "molecule", "electronShell", "table", "nodeLink", "pointLinks", "ordinalCube", "setDiagram", "timeline", "arrowhead", "axisBreak", "footnotes", "fraction", "hatch", "interval", "intervalGuide", "plotAxis", "plotFrame", "plotGuide", "plotSeries", "stipple", "swatchLegend", "verticalText"]) {
+  for (const type of [...Object.keys(scienceDefinitions), "circuit", "koreaMap", "worldMap", "barSeries", "sectorPattern", "sarcomere", "locusTrack", "cladogram", "plateauSeries", "lipidMembrane", "haworth", "molecule", "electronShell", "table", "nodeLink", "pointLinks", "ordinalCube", "setDiagram", "timeline", "arrowhead", "axisBreak", "footnotes", "fraction", "hatch", "interval", "intervalGuide", "plotAxis", "plotFrame", "plotGuide", "plotSeries", "stipple", "swatchLegend", "verticalText"]) {
     const variants = (defs[type].oneOf ?? [defs[type]]) as {properties: Properties}[];
-    for (const variant of variants) variant.properties.locked = lock;
+    for (const variant of variants) Object.assign(variant.properties, layerProperties);
     items = {if: {properties: {type: {const: type}}, required: ["type"]}, then: ref(type), else: items};
   }
   // The root and group scopes point to this same mark array.

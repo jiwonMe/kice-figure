@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useRef, useState } from 'react'
 import { ScrollText, Circle, Diamond, RectangleHorizontal, Type, X } from 'lucide-react'
 import type { NodeShape } from '../../src/diagrams/flow-compose'
@@ -6,12 +7,12 @@ import type { Document } from '../model'
 export type CreateConnected = (shape: NodeShape) => { part: string; mark: FlowDiagramMark }
 export type FlowOffer = { source: Document; id: string; x: number; y: number; create: CreateConnected }
 const choices = [
-  ['box', '과정', RectangleHorizontal],
-  ['diamond', '판단', Diamond],
-  ['ellipse', '타원', Circle],
-  ['pill', '시작과 끝', RectangleHorizontal],
-  ['text', '텍스트', Type],
-  ['document', '결론', ScrollText],
+  ['box', t('과정'), RectangleHorizontal],
+  ['diamond', t('판단'), Diamond],
+  ['ellipse', t('타원'), Circle],
+  ['pill', t('시작과 끝'), RectangleHorizontal],
+  ['text', t('텍스트'), Type],
+  ['document', t('결론'), ScrollText],
 ] as const
 export function FlowChoice({
   menu,
@@ -79,7 +80,7 @@ export function FlowChoice({
       <div
         ref={box}
         role="menu"
-        aria-label="이어서 그리기"
+        aria-label={t('이어서 그리기')}
         className="flow-offer float"
         style={{
           left: 'clamp(5px, ' + (menu.x - 168) + 'px, 100% - 341px)',
@@ -87,8 +88,8 @@ export function FlowChoice({
         }}
       >
         <div>
-          <strong>이어서 그리기</strong>
-          <button onClick={close} aria-label="연결 취소">
+          <strong>{t('이어서 그리기')}</strong>
+          <button onClick={close} aria-label={t('연결 취소')}>
             <X />
           </button>
         </div>

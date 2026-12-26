@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { degrees, rad } from '../../src/earth/orbit-geometry'
 import { circleArc, radialAngle, radialLayout, radialPoint, signedTurn } from '../../src/charts/radial-geometry'
 import { resizeBand, resizeSlice } from '../../src/charts/radial-edit'
@@ -29,7 +30,7 @@ export function radialHandles(m: RadialDiagramMark, base: Path) {
   for (const band of bands) {
     const { i, inner, outer } = band
     for (const { j, path, mid, share, anchor, label, begin, span } of band.slices) {
-      const title = i + 1 + '층 ' + (j + 1) + '구간',
+      const title = tr('{0}층 {1}구간', i + 1, (j + 1)),
         focus = 'slice:' + i + ':' + j,
         p = [...base, 'bands', i, 'slices', j]
       all.push(focus)
@@ -41,7 +42,7 @@ export function radialHandles(m: RadialDiagramMark, base: Path) {
         visual: { kind: 'ringSlice', x: mid.x, y: mid.y, d: path, share },
         drag: move,
       })
-      if (label) notes.push(offsetGrip(label, anchor, fs, [...p, 'label'], focus, title + ' 표기'))
+      if (label) notes.push(offsetGrip(label, anchor, fs, [...p, 'label'], focus, tr('{0} 표기', title)))
       if (j === 0) continue
       const point = radialPoint(outer, begin)
       const previous = band.slices[j - 1]
@@ -52,7 +53,7 @@ export function radialHandles(m: RadialDiagramMark, base: Path) {
       seams.push({
         ...point,
         focus,
-        label: title + ' 시작 경계',
+        label: tr('{0} 시작 경계', title),
         cursor: 'grab',
         visual: {
           kind: 'ringSeam',
@@ -104,13 +105,13 @@ export function radialHandles(m: RadialDiagramMark, base: Path) {
       nudge: (x, y) => change(x - y),
     })
   }
-  ring(0, r, '바깥 반지름', controlAngle(0.27), (d) => [[[...base, 'radius'], Math.max(0.1, round(r + d))]])
+  ring(0, r, tr('바깥 반지름'), controlAngle(0.27), (d) => [[[...base, 'radius'], Math.max(0.1, round(r + d))]])
   if (hole)
-    ring(-1, hole, '안쪽 반지름', controlAngle(0.74), (d) => [
+    ring(-1, hole, tr('안쪽 반지름'), controlAngle(0.74), (d) => [
       [[...base, 'hole'], clamp(+((hole + d) / r).toFixed(4), 0.01, 0.99)],
     ])
   for (const { i, inner } of bands.slice(1))
-    ring(i, inner, i + 1 + '층 안쪽 경계', controlAngle(i % 2 ? 0.92 : 0.08), (d) => [
+    ring(i, inner, tr('{0}층 안쪽 경계', i + 1), controlAngle(i % 2 ? 0.92 : 0.08), (d) => [
       [[...base, 'bands'], resizeBand(m, i, d)],
     ])
   if (m.cycle && hole > 0) {
@@ -121,7 +122,7 @@ export function radialHandles(m: RadialDiagramMark, base: Path) {
     ]
     pins.push({
       ...radialPoint(hole - w, angle),
-      label: '순환 화살표 너비',
+      label: tr('순환 화살표 너비'),
       cursor: 'grab',
       focus: 'diagram',
       showFor: all,
@@ -142,7 +143,7 @@ export function radialHandles(m: RadialDiagramMark, base: Path) {
         ...p,
         focus: 'diagram',
         showFor: all,
-        label: first ? '원형 구간 회전' : '전체 중심각',
+        label: first ? tr('원형 구간 회전') : tr('전체 중심각'),
         cursor: 'grab',
         visual: {
           kind: 'ringSeam',
@@ -160,7 +161,7 @@ export function radialHandles(m: RadialDiagramMark, base: Path) {
   for (const { q, i, radius, begin, end, mid, anchor, d } of guides) {
     const p = [...base, 'guides', i],
       focus = 'guide:' + i,
-      title = '바깥 원호 ' + (i + 1),
+      title = tr('바깥 원호 {0}', (i + 1)),
       showFor = [focus]
     arcs.push({
       ...mid,
@@ -183,7 +184,7 @@ export function radialHandles(m: RadialDiagramMark, base: Path) {
       if (first && Math.abs(q.sweep) === 360) continue
       pins.push({
         ...pt,
-        label: title + (first ? ' 시작점' : ' 끝점'),
+        label: title + (first ? tr(' 시작점') : tr(' 끝점')),
         cursor: 'grab',
         focus,
         showFor,
@@ -192,11 +193,11 @@ export function radialHandles(m: RadialDiagramMark, base: Path) {
         nudge: (x, y) => set(x - y),
       })
     }
-    if (q.label) notes.push(offsetGrip(q.label, anchor, fs, [...p, 'label'], focus, title + ' 글자'))
+    if (q.label) notes.push(offsetGrip(q.label, anchor, fs, [...p, 'label'], focus, tr('{0} 글자', title)))
   }
   if (m.center)
     notes.push({
-      ...offsetGrip(m.center, { x: 0, y: 0 }, fs, [...base, 'center'], 'center', '가운데 글자'),
+      ...offsetGrip(m.center, { x: 0, y: 0 }, fs, [...base, 'center'], 'center', tr('가운데 글자')),
       showFor: undefined,
     })
   if (m.caption)
@@ -207,7 +208,7 @@ export function radialHandles(m: RadialDiagramMark, base: Path) {
         fs,
         [...base, 'caption'],
         'caption',
-        '원형 도표 제목',
+        tr('원형 도표 제목'),
         0,
         fs * 0.95,
       ),

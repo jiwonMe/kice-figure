@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.js'
 import { columnName, address, type Point } from './cell-address.js'
 import { diagonalText, readDiagonal } from '../charts/table-diagonal.js'
 import { pairOffset } from '../charts/table/pairs.js'
@@ -52,11 +53,11 @@ function convert(text: string, sample: Scalar, position: string) {
     const normalized = text
       .trim()
       .replace(/^(?=[+-]?\d{1,3}(,\d{3})+(\.\d+)?$).+$/, (s) => s.replaceAll(',', ''))
-    if (!normalized || !Number.isFinite(Number(normalized))) throw Error(`${position}: 숫자를 입력하세요.`)
+    if (!normalized || !Number.isFinite(Number(normalized))) throw Error(t('{0}: 숫자를 입력하세요.', position))
     return Number(normalized)
   }
   if (typeof sample === 'boolean') {
-    if (!/^(true|false)$/i.test(text)) throw Error(`${position}: true 또는 false를 입력하세요.`)
+    if (!/^(true|false)$/i.test(text)) throw Error(t('{0}: true 또는 false를 입력하세요.', position))
     return text.toLowerCase() === 'true'
   }
   return text
@@ -143,22 +144,22 @@ export function recordSheet(doc: Document, path: Path, mode: RecordMode = 'data'
     matrix.forEach((line, dy) => {
       const y = row + dy
       if (!next[y]) {
-        if (complex && mode === 'data') throw Error('복합 데이터에는 행을 추가할 수 없습니다.')
+        if (complex && mode === 'data') throw Error(t('복합 데이터에는 행을 추가할 수 없습니다.'))
         next[y] = empty(y)
       }
       const record = next[y]
       if (mode === 'pins') {
         const value = line[keys.indexOf('value') - col]?.trim()
         const band = line[keys.indexOf('band') - col]?.trim()
-        if (value && band) throw Error(`${y + 1}행에 값과 구간 중 하나만 입력하세요.`)
+        if (value && band) throw Error(t('{0}행에 값과 구간 중 하나만 입력하세요.', y + 1))
       }
       line.forEach((text, dx) => {
         const x = col + dx,
           key = keys[x],
           pos = address(y, x)
-        if (key === undefined) throw Error(`${pos}: 데이터 열 수를 초과했습니다.`)
+        if (key === undefined) throw Error(t('{0}: 데이터 열 수를 초과했습니다.', pos))
         if (rows[y] && text === display(rows[y]?.[x]?.value)) return
-        if (rows[y]?.[x]?.locked) throw Error(`${pos}: 복합 값은 세부 설정에서 편집하세요.`)
+        if (rows[y]?.[x]?.locked) throw Error(t('{0}: 복합 값은 세부 설정에서 편집하세요.', pos))
         if (!text && mode !== 'data' && !(mode === 'pins' && ['lon', 'lat', 'label'].includes(key))) {
           delete record[key]
           return
@@ -172,12 +173,12 @@ export function recordSheet(doc: Document, path: Path, mode: RecordMode = 'data'
         if (mode === 'pins' && key === 'value') delete record.band
         if (mode === 'pins' && key === 'band') delete record.value
       })
-      if (mode === 'regions' && !record.id) throw Error('지역 코드를 입력하세요.')
+      if (mode === 'regions' && !record.id) throw Error(t('지역 코드를 입력하세요.'))
     })
     return [[path, next]]
   }
   return {
-    headers: keys.map((k) => (Object.hasOwn(labels, k) ? labels[k] : k)),
+    headers: keys.map((k) => (Object.hasOwn(labels, k) ? t(labels[k]) : k)),
     rows,
     write,
     append: editableRows ? () => [[path, [...records, empty(records.length)]]] : undefined,
@@ -244,8 +245,8 @@ export function tableSheet(doc: Document, path: Path): Sheet | undefined {
     write({ row, col }, matrix) {
       const next = structuredClone(original)
       const width = Math.max(columns.length, ...matrix.map((line) => line.length + col))
-      if (width > columns.length && !canResize) throw Error('표의 열 범위를 초과했습니다.')
-      if (row + matrix.length > rows.length && !regular) throw Error('표의 행 범위를 초과했습니다.')
+      if (width > columns.length && !canResize) throw Error(t('표의 열 범위를 초과했습니다.'))
+      if (row + matrix.length > rows.length && !regular) throw Error(t('표의 행 범위를 초과했습니다.'))
       if (width > columns.length) for (const r of next) while (r.cells.length < width) r.cells.push('')
       matrix.forEach((line, dy) => {
         const y = row + dy
@@ -254,8 +255,8 @@ export function tableSheet(doc: Document, path: Path): Sheet | undefined {
           const x = col + dx,
             i = regular ? x : indices[y][x]
           if (i === undefined || i < 0) {
-            if (text && mark.pairs) throw Error(`${address(y, x)}는 거리표의 빈 영역입니다.`)
-            if (text) throw Error(`${address(y, x)}: 병합된 셀입니다.`)
+            if (text && mark.pairs) throw Error(t('{0}는 거리표의 빈 영역입니다.', address(y, x)))
+            if (text) throw Error(t('{0}: 병합된 셀입니다.', address(y, x)))
             return
           }
           const cell = next[y].cells[i]
@@ -264,7 +265,7 @@ export function tableSheet(doc: Document, path: Path): Sheet | undefined {
             cell.diagonal = readDiagonal(text,cell.diagonal)
           } else if (typeof cell === 'object' && 'fraction' in cell) {
             const parts = text.split('/')
-            if (parts.length !== 2) throw Error(`${address(y, x)}: 분자/분모 형식으로 입력하세요.`)
+            if (parts.length !== 2) throw Error(t('{0}: 분자/분모 형식으로 입력하세요.', address(y, x)))
             cell.fraction = [parts[0], parts[1]]
           } else {
             const prev = typeof cell === 'object' ? cell.text : cell

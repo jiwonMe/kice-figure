@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { useEffect, useMemo, useState, type PointerEvent } from 'react'
 import {
   ArrowDownToLine,
@@ -37,15 +38,15 @@ type Ghost = {
   fill?: boolean
 }
 const modes = [
-  ['extend', Route, '연장', '다음 꼭짓점을 클릭 · Shift 15° 단위'],
-  ['block', Box, '물체', '경로 위를 클릭 · Ctrl/⌘ 자유 배치'],
-  ['ball', Circle, '공', '경로 위를 클릭 · Ctrl/⌘ 자유 배치'],
-  ['band', ScanLine, '마찰', '경로를 따라 드래그해 구간 지정'],
-  ['dot', CircleDot, '위치점', '표시할 위치를 클릭'],
-  ['wheel', Disc, '도르래', '축을 놓을 곳에서 바퀴 중심까지 드래그'],
-  ['load', ArrowDownToLine, '매달기', '도르래 아래 왼쪽 또는 오른쪽을 클릭'],
-  ['cord', Waypoints, '실', '시작 물체 → 도르래 → 끝 물체 · Shift 반대쪽'],
-  ['prior', SquareDashed, '이전 위치', '이전 위치를 클릭해 점선으로 복사 · Ctrl/⌘ 자유 배치'],
+  ['extend', Route, tr('연장'), tr('다음 꼭짓점을 클릭 · Shift 15° 단위')],
+  ['block', Box, tr('물체'), tr('경로 위를 클릭 · Ctrl/⌘ 자유 배치')],
+  ['ball', Circle, tr('공'), tr('경로 위를 클릭 · Ctrl/⌘ 자유 배치')],
+  ['band', ScanLine, tr('마찰'), tr('경로를 따라 드래그해 구간 지정')],
+  ['dot', CircleDot, tr('위치점'), tr('표시할 위치를 클릭')],
+  ['wheel', Disc, tr('도르래'), tr('축을 놓을 곳에서 바퀴 중심까지 드래그')],
+  ['load', ArrowDownToLine, tr('매달기'), tr('도르래 아래 왼쪽 또는 오른쪽을 클릭')],
+  ['cord', Waypoints, tr('실'), tr('시작 물체 → 도르래 → 끝 물체 · Shift 반대쪽')],
+  ['prior', SquareDashed, tr('이전 위치'), tr('이전 위치를 클릭해 점선으로 복사 · Ctrl/⌘ 자유 배치')],
 ] as const
 type Props = {
   doc: Document
@@ -120,9 +121,9 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn, focus
     const hub = l.wheels.find((t) => distance(t.center, local) < t.w.radius + 10 / z)
     const point = hitBody?.center ?? hub?.center ?? local
     if (!from) {
-      if (!hitBody) return { hint: '시작 물체 선택', pin: local, path: '' }
+      if (!hitBody) return { hint: tr('시작 물체 선택'), pin: local, path: '' }
       return {
-        hint: hitBody.id + '에서 시작',
+        hint: tr('{0}에서 시작', hitBody.id),
         pin: point,
         path: hitBody.outline,
         trail: { from: hitBody.id, via: [] },
@@ -135,7 +136,7 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn, focus
     if (hitBody && hitBody.id !== from) {
       const r = joinIncline(m, from, hitBody.id, via)
       return {
-        hint: from + ' → ' + hitBody.id + ' 연결',
+        hint: tr('{0} → {1} 연결', from, hitBody.id),
         pin: point,
         path: inclineLayout(r.next).cords.at(-1)!.d,
         ...r,
@@ -144,13 +145,13 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn, focus
     if (hub && via.at(-1)?.wheel !== hub.id) {
       const next = [...via, { wheel: hub.id, reverse: shift }]
       return {
-        hint: hub.id + (shift ? ' 반대쪽' : ' 통과'),
+        hint: hub.id + (shift ? tr(' 반대쪽') : tr(' 통과')),
         pin: point,
         path: shape() + hub.d,
         trail: { from, via: next },
       }
     }
-    return { hint: '도르래 또는 끝 물체 선택', pin: point, path: shape() }
+    return { hint: tr('도르래 또는 끝 물체 선택'), pin: point, path: shape() }
   }
   function plan(q?: Cursor, start?: Cursor): Ghost | undefined {
     if (!m || !l || !q || !mode) return
@@ -159,7 +160,7 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn, focus
       if (!source) return
       const result = priorInclineBody(m, source.id, q.at, q.local, q.free)
       const b = inclineLayout(result.next).bodies.at(-1)!
-      return { ...result, path: b.outline, pin: b.center, hint: source.id + ' · 이전 위치' }
+      return { ...result, path: b.outline, pin: b.center, hint: tr('{0} · 이전 위치', source.id) }
     }
     let pin = l.profile.resolve(q.at).a
     const last = m.knots.at(-1)!
@@ -177,30 +178,30 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn, focus
     const r = addIncline(m, mode, anchor, mode === 'band' && moved ? q.at : undefined, free)
     const layout = inclineLayout(r.next)
     let path = '',
-      hint = '위치 ' + Number(q.at.toFixed(3))
+      hint = tr('위치 {0}', Number(q.at.toFixed(3)))
     if (mode === 'extend') {
       path = polyline(last, pin)
       hint = round(directionOf(last, pin)) + '°'
     } else if (mode === 'band') {
       path = layout.bands.at(-1)!.d
-      hint = '마찰 구간'
+      hint = tr('마찰 구간')
     } else if (mode === 'wheel') {
       const t = layout.wheels.at(-1)!
       path = t.bar + t.d
       pin = t.center
-      hint = '도르래 축'
+      hint = tr('도르래 축')
     } else if (mode === 'dot') {
-      hint = '위치점 · ' + Number(q.at.toFixed(3))
+      hint = tr('위치점 · {0}', Number(q.at.toFixed(3)))
     } else {
       const b = layout.bodies.at(-1)!
       path = b.outline
       if (b.tie) {
         pin = b.center
         path += polyline(b.tie, b.top)
-        hint = b.hang?.side === 'left' ? '왼쪽에 매달기' : '오른쪽에 매달기'
+        hint = b.hang?.side === 'left' ? tr('왼쪽에 매달기') : tr('오른쪽에 매달기')
       } else if (loose) {
         pin = q.local
-        hint = '자유 배치'
+        hint = tr('자유 배치')
       } else hint = b.id + ' · ' + Number(b.angle.toFixed(1)) + '°'
     }
     return { ...r, pin, path, hint, fill: mode !== 'extend' }
@@ -226,7 +227,7 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn, focus
           editPart(result.key, result.next)
           finish()
         } else if (result?.trail) route(result.trail)
-        else if (mode === 'cord') warn(result?.hint ?? '시작 물체를 선택하세요')
+        else if (mode === 'cord') warn(result?.hint ?? tr('시작 물체를 선택하세요'))
       },
     }
   }
@@ -299,7 +300,7 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn, focus
     <div
       className="float plot-ink incline-tools"
       role="group"
-      aria-label="빗면에 추가"
+      aria-label={tr('빗면에 추가')}
       data-slot="incline-tools"
       onPointerDown={(e) => e.stopPropagation()}
     >
@@ -308,15 +309,15 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn, focus
           if (key === 'prior' && !source) return null
           const reason =
             key === 'load' && !l.wheels.length
-              ? '도르래를 먼저 놓으세요'
+              ? tr('도르래를 먼저 놓으세요')
               : key === 'cord' && l.bodies.length < 2
-                ? '물체를 두 개 이상 놓으세요'
+                ? tr('물체를 두 개 이상 놓으세요')
                 : ''
           return (
             <button
               key={key}
               type="button"
-              aria-label={title + ' 놓기'}
+              aria-label={tr('{0} 놓기', title)}
               data-ui-hint="" aria-description={title + ' · ' + (reason || tip)}
               aria-pressed={mode === key}
               disabled={!!reason}
@@ -334,11 +335,11 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn, focus
           <>
             <i />
             {trail.from && (
-              <button data-ui-hint="" aria-description="한 단계 뒤로 · Backspace" aria-label="직전 연결점 취소" onClick={undo}>
+              <button data-ui-hint="" aria-description={tr('한 단계 뒤로 · Backspace')} aria-label={tr('직전 연결점 취소')} onClick={undo}>
                 <Undo2 />
               </button>
             )}
-            <button aria-label="놓기 취소" data-ui-hint="" aria-description="취소 · Esc" onClick={finish}>
+            <button aria-label={tr('놓기 취소')} data-ui-hint="" aria-description={tr('취소 · Esc')} onClick={finish}>
               <X />
             </button>
           </>
@@ -354,7 +355,7 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn, focus
                   <ChevronRight />
                 </strong>
               ))}
-              도르래 또는 끝 물체 선택 · Shift 반대쪽
+              {tr('도르래 또는 끝 물체 선택 · Shift 반대쪽')}
             </>
           ) : (
             modes.find((t) => t[0] === mode)?.[3]

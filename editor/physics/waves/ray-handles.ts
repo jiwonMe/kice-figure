@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { dimensionHandle } from '../../properties/measurement-handles'
 import type { DiagramPoint } from '../../../src/graphics/diagram-types'
 import type { RayAnchor, RayDiagramMark } from '../../../src/physics/waves/ray-types'
@@ -73,7 +74,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
       d,
       'medium',
       focus,
-      '매질 ' + area.id,
+      tr('매질 {0}', area.id),
       move((next, u, v) => {
         const a = next.media![i]
         if ('polygon' in a) for (const t of new Set(a.polygon)) moveAnchor(next, t, u, v)
@@ -90,7 +91,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
         markers.push({
           ...p,
           cursor: 'move',
-          label: area.id + ' 꼭짓점 ' + (j + 1),
+          label: tr('{0} 꼭짓점 {1}', area.id, (j + 1)),
           focus,
           showFor: [focus],
           visual: { kind: 'opticalPoint' },
@@ -98,7 +99,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
         })
       })
     if (area.label)
-      labels.push(offsetGrip(area.label, center, fs, [...base, 'media', i, 'label'], focus, area.id + ' 이름'))
+      labels.push(offsetGrip(area.label, center, fs, [...base, 'media', i, 'label'], focus, tr('{0} 이름', area.id)))
   }
   for (const [i, { edge, s, d, mid }] of boundaries.entries()) {
     const focus = 'boundaries:' + edge.id,
@@ -108,7 +109,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
       d,
       'boundary',
       focus,
-      '경계면 ' + edge.id,
+      tr('경계면 {0}', edge.id),
       move((next, u, v) => {
         const e = next.boundaries![i]
         if (e.kind === 'line') {
@@ -124,7 +125,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
         ...surfacePoint(s, angle),
         cursor: 'nesw-resize',
         focus,
-        label: edge.id + ' 곡률 반지름',
+        label: tr('{0} 곡률 반지름', edge.id),
         showFor: edge.hidden ? [focus] : undefined,
         visual: { kind: 'radius', angle: -angle, radius: s.radius },
         drag: (u, v) => [[[...p, 'radius'], Math.max(1, round(s.radius + along(angle, u, v)))]],
@@ -137,7 +138,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
           ...a,
           focus,
           cursor: 'move',
-          label: edge.id + (k === 'from' ? ' 시작점' : ' 끝점'),
+          label: edge.id + (k === 'from' ? tr(' 시작점') : tr(' 끝점')),
           showFor: [focus],
           visual: { kind: 'opticalPoint' },
           drag: move((next, u, v) => {
@@ -151,7 +152,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
   for (const [i, { guide, a, b }] of guides.entries()) {
     const focus = 'guides:' + i
     if (guide.kind === 'dimension') {
-      markers.push(dimensionHandle(base, i, fs, guide, a, b, '거리선'))
+      markers.push(dimensionHandle(base, i, fs, guide, a, b, tr('거리선')))
     } else {
       for (const k of ['from', 'to'] as const) {
         const ref = guide[k]
@@ -160,7 +161,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
         markers.push({
           ...(k === 'from' ? a : b),
           cursor: 'move',
-          label: '보조선 ' + (i + 1) + (k === 'from' ? ' 시작점' : ' 끝점'),
+          label: tr('보조선 {0}{1}', (i + 1), (k === 'from' ? tr(' 시작점') : tr(' 끝점'))),
           focus,
           showFor: [focus],
           visual: { kind: 'opticalPoint' },
@@ -182,7 +183,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
       d,
       'ray',
       focus,
-      '광선 ' + ray.id,
+      tr('광선 {0}', ray.id),
       move((next, u, v) => {
         for (const id of new Set(ray.via)) moveNode(next, id, u, v)
       }),
@@ -199,7 +200,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
         ...offsetPoint(tip, angle, -inset),
         cursor: 'grab',
         focus,
-        label: ray.id + ' 화살촉 ' + (j + 1),
+        label: tr('{0} 화살촉 {1}', ray.id, (j + 1)),
         showFor: at > 0 ? undefined : [],
         visual: { kind: 'rayHead', angle: -angle, at, inset, size },
         click: () => [[p, reverseRay(ray)]],
@@ -215,7 +216,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
         cursor: 'move',
         focus,
         showFor: [focus],
-        label: ray.id + ' 광원 길이',
+        label: tr('{0} 광원 길이', ray.id),
         visual: { kind: 'emitter', angle: -angle, width, length },
         drag: (u, v) => [[[...p, 'emitter', 'length'], Math.max(1, round(length - along(angle, u, v)))]],
       })
@@ -230,7 +231,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
       ...mid,
       cursor: 'grab',
       focus,
-      label: '각도 표시 ' + (i + 1),
+      label: tr('각도 표시 {0}', (i + 1)),
       showFor: item.square ? [focus] : undefined,
       visual: { kind: 'angleArc', d, ...mid, radius: item.radius, angle: -angle, sweep },
       drag: (u, v) => set(along(angle, u, v)),
@@ -241,7 +242,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
         dy = item.dy ?? 0
       const text = item.label === 'auto' ? Math.abs(sweep).toFixed(1) + '°' : item.label
       labels.push(
-        offsetGrip({ text, dx, dy }, { x: label.x - dx, y: label.y - dy }, size, p, focus, '각도 표기 ' + (i + 1)),
+        offsetGrip({ text, dx, dy }, { x: label.x - dx, y: label.y - dy }, size, p, focus, tr('각도 표기 {0}', (i + 1))),
       )
     }
   }
@@ -256,7 +257,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
       ...p,
       focus,
       cursor: 'move',
-      label: ('on' in n ? '경계점 ' : '광학점 ') + n.id,
+      label: ('on' in n ? tr('경계점 ') : tr('광학점 ')) + n.id,
       drag,
       visual: {
         kind: 'opticalPoint',
@@ -289,7 +290,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
           ...pos,
           focus,
           showFor: length ? [focus] : [],
-          label: n.id + (k === 'forward' ? ' 법선 앞쪽' : ' 법선 뒤쪽'),
+          label: n.id + (k === 'forward' ? tr(' 법선 앞쪽') : tr(' 법선 뒤쪽')),
           cursor: 'grab',
           visual: { kind: 'normalEnd', angle: -a, length },
           drag: (u, v) => apply(along(a, u, v)),
@@ -298,7 +299,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
       }
     }
     if (n.label)
-      labels.push(offsetGrip(n.label, p, fs, [...baseP, 'label'], focus, n.id + ' 지점 표기', 0, -fs * 0.68))
+      labels.push(offsetGrip(n.label, p, fs, [...baseP, 'label'], focus, tr('{0} 지점 표기', n.id), 0, -fs * 0.68))
   }
   for (const [i, shape] of layout.objects.entries()) {
     const { prop: o, pivot, angle, outline } = shape
@@ -312,7 +313,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
         outline,
         'medium',
         focus,
-        '관찰자 ' + o.id,
+        tr('관찰자 {0}', o.id),
         move((next, u, v) => moveAnchor(next, next.objects![i].at, u, v)),
       )
       const size = shape.prop.size
@@ -320,7 +321,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
         ...q(-20, 0),
         focus,
         showFor,
-        label: o.id + ' 눈 크기',
+        label: tr('{0} 눈 크기', o.id),
         cursor: 'ew-resize',
         visual: { kind: 'deviceEdge', angle: -angle, value: size },
         drag: (u, v) => [[[...p, 'size'], Math.max(0.1, round(size - along(angle, u, v) * 1.8))]],
@@ -330,7 +331,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
         ...tip,
         focus,
         showFor,
-        label: o.id + ' 눈 회전',
+        label: tr('{0} 눈 회전', o.id),
         cursor: 'grab',
         visual: { kind: 'rotate', angle: -angle, value: angle },
         drag: (x, y, lock) => [[[...p, 'angle'], dragAngle(directionOf(pivot, shift(tip, x, y)), lock)]],
@@ -343,7 +344,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
       outline,
       'medium',
       focus,
-      '굴절 물체 ' + prop.id,
+      tr('굴절 물체 {0}', prop.id),
       move((next, u, v) => {
         const obj = next.objects![i]
         if (obj.kind !== 'eye') for (const a of new Set([obj.at, obj.image, obj.end])) moveAnchor(next, a, u, v)
@@ -356,7 +357,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
         ...ref,
         focus,
         showFor,
-        label: prop.id + { at: ' 경계점', image: ' 겉보기 끝', end: ' 위쪽 끝' }[key],
+        label: prop.id + { at: tr(' 경계점'), image: tr(' 겉보기 끝'), end: tr(' 위쪽 끝') }[key],
         cursor: 'move',
         visual: { kind: 'opticalPoint' },
         drag: (u, v, lock) => {
@@ -381,7 +382,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
       ...shaft(0.5, 1),
       focus,
       showFor,
-      label: o.id + ' 두께',
+      label: tr('{0} 두께', o.id),
       cursor: 'nesw-resize',
       visual: { kind: 'deviceEdge', angle: 90 - angle, value: width },
       drag: (u, v) => [[[...p, 'width'], Math.max(0.1, round(width + 2 * along(angle - 90, u, v)))]],
@@ -390,7 +391,7 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
       markers.push({
         ...extension.q,
         focus,
-        label: o.id + ' 연장선 끝',
+        label: tr('{0} 연장선 끝', o.id),
         cursor: 'grab',
         visual: { kind: 'normalEnd', angle: 180 - angle, length: prop.extension! },
         drag: (u, v) => [[[...p, 'extension'], Math.max(0.1, round(prop.extension! - along(angle, u, v)))]],

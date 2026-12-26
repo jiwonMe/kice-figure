@@ -1,9 +1,10 @@
+import { t as tr } from '../../src/i18n/index'
 import {memo, useEffect, useMemo, useRef, useState, type PointerEvent} from 'react'
 import type {Panel} from '../../src/authoring/model'
 import {assemble} from '../../src/integrated/assembly'
 import {definition, type LabState} from '../../src/integrated/catalog'
-import {boundControl, fineStep, valueLabel} from './controls'
-import {atFraction, formatted, formatPosition, fractionAt, type Run} from '../../src/integrated/model'
+import {boundControl, fineStep, positionLabel, valueLabel} from './controls'
+import {atFraction, formatted, fractionAt, type Run} from '../../src/integrated/model'
 import {sceneWidth, sceneHeight, type Target} from '../../src/integrated/picture'
 import {chartFrame, graphs} from '../../src/integrated/results'
 import {draw} from '../render'
@@ -39,8 +40,8 @@ function Hotspot({target: t, state, seek, tune, focus}: Omit<Props, 'run'> & {
   const id = state.experiment, {controls, axis} = definition(id)
   const c = controls.find(c => c.key === t.key), horizontal = t.direction === 'x'
   const value = c ? state.settings[t.key] : state.position
-  const title = c?.label ?? axis.label
-  const hint = c ? valueLabel(c, value) : formatPosition(id, value)
+  const title = tr(c?.label ?? axis.label)
+  const hint = c ? valueLabel(c, value) : positionLabel(id, value)
   const min = c?.min ?? axis.from, max = c?.max ?? axis.to, step = c?.step ?? (max - min) / axis.intervals
   function set(value: number, gesture?: string) {
     if (c) tune(t.key, boundControl(c, value), gesture)
@@ -72,10 +73,10 @@ function Hotspot({target: t, state, seek, tune, focus}: Omit<Props, 'run'> & {
     else if (c?.options) set((value + 1) % c.options.length)
     else if (c) focus(t.key)
   }
-  const choice = t.select === undefined ? undefined : title + ' ' + t.select + (c?.unit ?? '')
-  return <button className="science-hit" data-hit={t.key} aria-label={choice ?? title + ' 직접 조절'}
+  const choice = t.select === undefined ? undefined : title + ' ' + t.select + tr(c?.unit ?? '')
+  return <button className="science-hit" data-hit={t.key} aria-label={choice ?? tr('{0} 직접 조절', title)}
     aria-pressed={choice ? t.select === value : undefined} data-ui-hint={choice ?? title + ' · ' + hint}
-    aria-description={choice ? '클릭해서 선택합니다.' : c?.options ? '클릭하면 다음 항목으로 바뀝니다.' : (horizontal ? '좌우' : '상하') + '로 끌어 조절합니다.'}
+    aria-description={choice ? tr('클릭해서 선택합니다.') : c?.options ? tr('클릭하면 다음 항목으로 바뀝니다.') : tr('{0}로 끌어 조절합니다.', (horizontal ? tr('좌우') : tr('상하')))}
     style={{left: t.x / sceneWidth * 100 + '%', top: t.y / sceneHeight * 100 + '%',
       width: t.w / sceneWidth * 100 + '%', height: t.h / sceneHeight * 100 + '%',
       cursor: choice || c?.options ? 'pointer' : horizontal ? 'ew-resize' : 'ns-resize'}}
@@ -122,7 +123,7 @@ function Hotspot({target: t, state, seek, tune, focus}: Omit<Props, 'run'> & {
 }
 
 const Background = memo(function Background({panel}: {panel: Panel; identity: string}) {
-  return <Paper panel={panel} title="실험 배경" />
+  return <Paper panel={panel} title={tr('실험 배경')} />
 }, (a, b) => a.identity === b.identity)
 
 export function Apparatus({state, run, seek, tune, focus}: Props & {tune: Tune; focus: (key: string) => void}) {
@@ -133,7 +134,7 @@ export function Apparatus({state, run, seek, tune, focus}: Props & {tune: Tune; 
   return <div className="science-scene">
     {backdrop && <Background panel={{width, height, marks: marks.slice(0, backdrop.count)}}
       identity={state.experiment + ':' + backdrop.key} />}
-    <Paper panel={foreground} title="실험 장치" overlay={!!backdrop} />
+    <Paper panel={foreground} title={tr('실험 장치')} overlay={!!backdrop} />
     {panel.targets.map((t, i) => <Hotspot key={t.key + i} state={state} target={t} seek={seek} tune={tune} focus={focus} />)}
   </div>
 }
@@ -162,13 +163,13 @@ export function Plots({state, run, baseline, seek}: Props & {baseline?: Run}) {
     {charts.map((panel, i) => {
       const m = panel.marks[0]
       return <div className="science-chart" key={i}>
-        <Paper panel={panel} title={q[i].label + ' 그래프'} />
+        <Paper panel={panel} title={tr('{0} 그래프', tr(q[i].label))} />
         <svg viewBox={'0 0 ' + panel.width + ' ' + panel.height}>
           <line x1={col} x2={col} y1={y} y2={y + h} stroke="#2688dc" strokeWidth={1.5} strokeDasharray="5 4" />
           <circle cx={col} cy={m.y - m.yAxis.unit * values[i] * panel.factor} r={5} fill="#0a80d6" stroke="white" strokeWidth={1.8} />
           <rect x={x} width={w} y={y - 8} height={h + 16} fill="transparent" role="slider" tabIndex={0}
-            aria-label={q[i].label + ' 탐색'} aria-valuemin={axis.from} aria-valuemax={axis.to}
-            aria-valuenow={position} aria-valuetext={formatPosition(id, position)}
+            aria-label={tr('{0} 탐색', tr(q[i].label))} aria-valuemin={axis.from} aria-valuemax={axis.to}
+            aria-valuenow={position} aria-valuetext={positionLabel(id, position)}
             style={{cursor: 'crosshair', touchAction: 'none'}}
             onPointerDown={e => {
               if (e.button || !e.isPrimary) return
@@ -194,8 +195,8 @@ export function Plots({state, run, baseline, seek}: Props & {baseline?: Run}) {
         </svg>
       </div>
     })}
-    {hover !== undefined && <output className="science-readout">{formatPosition(id, at)}
-      {values.slice(0, 2).map((v, i) => <span key={i}>{q[i].label} {formatted(q[i], v, at)} {q[i].unit}</span>)}
+    {hover !== undefined && <output className="science-readout">{positionLabel(id, at)}
+      {values.slice(0, 2).map((v, i) => <span key={i}>{tr(q[i].label)} {formatted(q[i], v, at)} {tr(q[i].unit)}</span>)}
     </output>}
   </div>
 }

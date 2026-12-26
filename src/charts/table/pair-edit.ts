@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {TableMark, TablePairs, TableCell} from "../table-types.js";
 import type {CellGrid} from "../table-compose.js";
 import {pairColumn} from "./pairs.js";
@@ -28,7 +29,7 @@ export function pairGrid(cx: number, cy: number, unit = 1): Extract<TableMark, {
 }
 
 export function mirrorPairs(mark: TableMark): TableMark {
-  if (!mark.pairs || !mark.rows) throw Error("거리표를 선택하세요.");
+  if (!mark.pairs || !mark.rows) throw Error(t('거리표를 선택하세요.'));
   const pairs: TablePairs = {...mark.pairs, side: mark.pairs.side === "right" ? "left" : "right"};
   const rows = mark.rows.map((q) => ({...q, cells: q.cells.slice().reverse()}));
   // A short column list starts on the left. Expand it before reversing.
@@ -46,9 +47,9 @@ export function mirrorPairs(mark: TableMark): TableMark {
 export function arrangePairs(mark: TableMark, grid: CellGrid, axis: "row" | "col", indices: number[]): TableMark {
   const {pairs} = mark;
   const n = grid.rows.length;
-  if (!pairs) throw Error("거리표를 선택하세요.");
-  if (indices.length < 2 || indices.length > 256) throw Error("거리표 항목은 2~256개까지 둘 수 있습니다.");
-  if (indices.some((i) => !Number.isInteger(i) || i < -1 || i >= n)) throw Error("거리표의 항목을 확인하세요.");
+  if (!pairs) throw Error(t('거리표를 선택하세요.'));
+  if (indices.length < 2 || indices.length > 256) throw Error(t('거리표 항목은 2~256개까지 둘 수 있습니다.'));
+  if (indices.some((i) => !Number.isInteger(i) || i < -1 || i >= n)) throw Error(t('거리표의 항목을 확인하세요.'));
   const order =
     axis === "col" && pairs.side === "right"
       ? indices

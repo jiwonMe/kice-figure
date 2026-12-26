@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {GroupMark, Mark} from "vega";
 import {koreaLayout, koreaRegions, provinces, regionMembers} from "./korea-geography.js";
 import {localFrame, insideFrame, cornerOf} from "./enlargement-frame.js";
@@ -52,8 +53,8 @@ export function newDistrictView(m: KoreaMapMark, province = possibleDistricts(m)
 // One local coordinate system for Vega, SVG hit regions and the district list.
 // A window is a new auto-fit, independent of any rotation or pan on the mainland.
 export function districtMap(m: KoreaMapMark, q: DistrictView): KoreaMapMark {
-  if (!possibleDistricts(m).some((p) => p.id === q.province)) throw Error("확대할 시도가 본지도 범위에 없습니다.");
-  if (q.regions?.some((r) => !r.id.startsWith(q.province))) throw Error("확대도에 속하지 않는 시군구가 있습니다.");
+  if (!possibleDistricts(m).some((p) => p.id === q.province)) throw Error(t('확대할 시도가 본지도 범위에 없습니다.'));
+  if (q.regions?.some((r) => !r.id.startsWith(q.province))) throw Error(t('확대도에 속하지 않는 시군구가 있습니다.'));
   const size = Math.min(q.width, q.height);
   const inset = Math.min(size * 0.46, Math.max(q.padding ?? size * 0.04, cornerOf(q) * (1 - Math.SQRT1_2)));
   return {

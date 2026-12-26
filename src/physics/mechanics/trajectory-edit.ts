@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {TrajectoryMark as Motion, TrajectoryPoint, TrajectoryArc, TrajectorySymbol} from "./trajectory-types.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 import type {Path} from "../../workspace/figure-path.js";
@@ -222,10 +223,10 @@ export function sampleTimes(
   kind: TrajectorySymbol = "ghost",
   spacing: "time" | "distance" = "time",
 ) {
-  if (!Number.isInteger(intervals) || intervals < 1 || intervals > 60) throw Error("구간 수는 1~60 사이의 정수입니다.");
+  if (!Number.isInteger(intervals) || intervals < 1 || intervals > 60) throw Error(t('구간 수는 1~60 사이의 정수입니다.'));
   const {curves, points} = trajectoryLayout(m);
   const curve = curves.find((c) => c.arc.id === id);
-  if (!curve) throw Error("표시할 경로를 선택하세요.");
+  if (!curve) throw Error(t('표시할 경로를 선택하세요.'));
   const asTime = spacing === "distance" ? distanceToTime(curve) : (v: number) => v;
   const occupied = points.filter((q) => q.kind !== "none" && (q.kind === "direction") === (kind === "direction"));
   const added: TrajectoryPoint[] = [];
@@ -310,25 +311,25 @@ export function trajectorySheet(m: Motion, base: Path): Sheet {
             throw Error(address(i, c) + " " + v);
           };
           if (c === 0) {
-            if (!m.arcs.some((a) => a.id === text)) invalid("경로 이름을 확인하세요.");
+            if (!m.arcs.some((a) => a.id === text)) invalid(t('경로 이름을 확인하세요.'));
             p.arc = text;
           } else if (c === 1) {
             if (text === "최고점") p.at = "peak";
             else if (text.trim() && Number.isFinite(num) && num >= 0 && num <= 100) p.at = num / 100;
-            else invalid("0~100 사이의 수나 최고점을 입력하세요.");
+            else invalid(t('0~100 사이의 수나 최고점을 입력하세요.'));
           } else if (c === 2) {
             if (text) p.label = {...p.label, text};
             else delete p.label;
           } else if (c === 3) {
             if (!text.trim()) delete p.vector;
-            else if (!Number.isFinite(num) || !num) invalid("0 이외의 길이를 입력하세요.");
+            else if (!Number.isFinite(num) || !num) invalid(t('0 이외의 길이를 입력하세요.'));
             else p.vector = {...p.vector, length: num};
           } else if (c === 4) {
             if (text) {
               p.vector ??= {length: 1.65 * (m.fontSize ?? 22)};
               p.vector.label = {...p.vector.label, text};
             } else if (p.vector) delete p.vector.label;
-          } else invalid("열 수를 확인하세요.");
+          } else invalid(t('열 수를 확인하세요.'));
         });
       });
       return [[base, {...m, points}]];

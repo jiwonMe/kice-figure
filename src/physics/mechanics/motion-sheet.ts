@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {Path} from "../../workspace/figure-path.js";
 import type {MotionTrackMark} from "./motion-types.js";
 import {motionLayout} from "./motion-geometry.js";
@@ -38,10 +39,10 @@ export function motionSheet(m: MotionTrackMark, base: Path): Sheet {
         const r = values[i],
           old = rows[i];
         if (r.x !== old.x) {
-          if (r.support) throw Error("붙어 있는 물체는 " + r.support + "의 위치를 변경하거나 접촉을 해제하세요.");
+          if (r.support) throw Error(t('붙어 있는 물체는 {0}의 위치를 변경하거나 접촉을 해제하세요.', r.support));
           b.at = r.x;
         }
-        if (r.width <= 0 || r.height <= 0) throw Error("물체의 너비와 세로 크기는 양수입니다.");
+        if (r.width <= 0 || r.height <= 0) throw Error(t('물체의 너비와 세로 크기는 양수입니다.'));
         if (r.lift !== old.lift) b.lift = r.lift;
         if (r.width !== old.width) b.width = r.width;
         if (r.height !== old.height || (r.width !== old.width && !b.height)) b.height = r.height;
@@ -50,9 +51,9 @@ export function motionSheet(m: MotionTrackMark, base: Path): Sheet {
           if (text) b[key] = {...b[key], text};
           else delete b[key];
         }
-        if (r.length === 0) throw Error("화살표를 없애려면 길이를 비우세요.");
+        if (r.length === 0) throw Error(t('화살표를 없애려면 길이를 비우세요.'));
         if (r.length === undefined) {
-          if (r.arrow && r.arrow !== old.arrow) throw Error("화살표 길이를 먼저 입력하세요.");
+          if (r.arrow && r.arrow !== old.arrow) throw Error(t('화살표 길이를 먼저 입력하세요.'));
           delete b.arrow;
         } else {
           b.arrow = {...b.arrow, length: r.length};

@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { ParticleSceneMark } from '../../src/chemistry/particle-types'
 import { particleLayout } from '../../src/chemistry/particle-geometry'
 import { rotateCluster } from '../../src/chemistry/clusters'
@@ -28,7 +29,7 @@ export function particleHandles(m: ParticleSceneMark, base: Path, z = 1) {
       x: q.x,
       y: q.y,
       focus,
-      label: name + ' 구역',
+      label: tr('{0} 구역', name),
       cursor: 'move',
       visual: { kind: 'sampleFrame', d, x: q.x, y: q.y, w: q.width, h: q.height },
       drag: (x, y) => [
@@ -36,10 +37,10 @@ export function particleHandles(m: ParticleSceneMark, base: Path, z = 1) {
         [[...p, 'y'], round(q.y + y)],
       ],
     })
-    if (q.label) labels.push(offsetGrip(q.label, q, fs, [...p, 'label'], focus, name + ' 구역 표기'))
+    if (q.label) labels.push(offsetGrip(q.label, q, fs, [...p, 'label'], focus, tr('{0} 구역 표기', name)))
     if (q.caption)
       labels.push({
-        ...offsetGrip(q.caption, at(0, 1), fs, [...p, 'caption'], focus, name + ' 제목', 0, fs * 0.94),
+        ...offsetGrip(q.caption, at(0, 1), fs, [...p, 'caption'], focus, tr('{0} 제목', name), 0, fs * 0.94),
         showFor: undefined,
       })
     for (const axis of ['width', 'height', 'skew'] as const) {
@@ -52,7 +53,7 @@ export function particleHandles(m: ParticleSceneMark, base: Path, z = 1) {
         ...at(w ? 1 : 0, h ? 1 : skew ? -1 : 0),
         focus,
         showFor,
-        label: name + (w ? ' 너비' : h ? ' 높이' : ' 윗변 기울기'),
+        label: name + (w ? tr(' 너비') : h ? tr(' 높이') : tr(' 윗변 기울기')),
         cursor: h ? 'ns-resize' : 'ew-resize',
         visual: { kind: 'sampleEdge', angle: h ? 90 : 0, value, skew },
         drag: (dx, dy, lock) => {
@@ -83,7 +84,7 @@ export function particleHandles(m: ParticleSceneMark, base: Path, z = 1) {
           [...base, 'guides', i, 'wave'],
           angle,
           'guides:' + i,
-          '보조선 ' + (i + 1),
+          tr('보조선 {0}', (i + 1)),
         ),
       )
     }
@@ -93,10 +94,10 @@ export function particleHandles(m: ParticleSceneMark, base: Path, z = 1) {
       focus = 'guides:' + i,
       side = angle + 90,
       r = dots.radius + 18 / z
-    const title = '보조선 ' + (i + 1)
+    const title = tr('보조선 {0}', (i + 1))
     if (guide.dots.tag)
       labels.push({
-        ...offsetGrip(guide.dots.tag, dots.tag, fs, [...p, 'tag'], focus, title + ' 결합 표기', fs * 2, -fs * 2),
+        ...offsetGrip(guide.dots.tag, dots.tag, fs, [...p, 'tag'], focus, tr('{0} 결합 표기', title), fs * 2, -fs * 2),
         showFor: undefined,
       })
     grips.push({
@@ -104,7 +105,7 @@ export function particleHandles(m: ParticleSceneMark, base: Path, z = 1) {
       focus,
       showFor: [focus],
       cursor: 'grab',
-      label: title + ' 점 크기',
+      label: tr('{0} 점 크기', title),
       visual: { kind: 'bondSize', r, angle: side, dot: dots.radius },
       drag: (dx, dy) => [
         [
@@ -133,7 +134,7 @@ export function particleHandles(m: ParticleSceneMark, base: Path, z = 1) {
       x,
       y,
       focus,
-      label: name + ' 입자',
+      label: tr('{0} 입자', name),
       cursor: 'move',
       visual: { kind: 'sampleBody', d, x, y, r, peers },
       drag: move(false),
@@ -156,7 +157,7 @@ export function particleHandles(m: ParticleSceneMark, base: Path, z = 1) {
       ...offsetPoint(t, a, r),
       focus,
       showFor,
-      label: name + ' 반지름',
+      label: tr('{0} 반지름', name),
       cursor: 'grab',
       visual: { kind: 'sampleRadius', r, angle: -a, shared },
       drag: (u, v) => size(u * Math.cos(a * rad) - v * Math.sin(a * rad)),
@@ -173,7 +174,7 @@ export function particleHandles(m: ParticleSceneMark, base: Path, z = 1) {
         ...handle,
         focus,
         showFor,
-        label: name + ' 묶음 회전',
+        label: tr('{0} 묶음 회전', name),
         cursor: 'grab',
         visual: { kind: 'sampleRotate', angle: rotation, r: reach },
         drag: (u, v, shift) =>
@@ -185,7 +186,7 @@ export function particleHandles(m: ParticleSceneMark, base: Path, z = 1) {
         focus,
         showFor,
         cursor: 'move',
-        label: name + ' 개별 이동',
+        label: tr('{0} 개별 이동', name),
         visual: { kind: 'sampleSolo', angle: -axis },
         drag: move(true),
       })
@@ -199,7 +200,7 @@ export function particleHandles(m: ParticleSceneMark, base: Path, z = 1) {
           focus,
           showFor,
           cursor: 'grab',
-          label: name + (orbit ? ' 전자 위치' : '이동선'),
+          label: name + (orbit ? tr(' 전자 위치') : tr('이동선')),
           visual: { kind: 'sampleOrbit', r: len, angle, satellite: orbit },
           drag: (u, v, lock) => {
             const pt = { x: tip.x + u, y: tip.y + v },
@@ -211,7 +212,7 @@ export function particleHandles(m: ParticleSceneMark, base: Path, z = 1) {
           },
         })
       }
-    if (q.label) labels.push(offsetGrip(q.label, t, fs, [...p, 'label'], focus, name + ' 표기', 0, r + fs * 0.78))
+    if (q.label) labels.push(offsetGrip(q.label, t, fs, [...p, 'label'], focus, tr('{0} 표기', name), 0, r + fs * 0.78))
   }
   return [...boundaries, ...measure.paths, ...sites, ...labels, ...measure.ends, ...grips]
 }

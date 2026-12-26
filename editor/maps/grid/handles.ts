@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { GridMapMark as Grid, GridDot } from '../../../src/maps/grid/types'
 import { gridLayout } from '../../../src/maps/grid/layout'
 import { cellKey, panelKey, dotKey, targetKey, onGrid, resizeGrid, setRoad } from '../../../src/maps/grid/edit'
@@ -65,12 +66,12 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
     ...write(['x'], round(m.x + (shift && Math.abs(dx) < Math.abs(dy) ? 0 : dx))),
     ...write(['y'], round(m.y + (shift && Math.abs(dx) >= Math.abs(dy) ? 0 : dy))),
   ]
-  const names = (i: number) => i + 1 + '번 지도'
+  const names = (i: number) => t('{0}번 지도', i + 1)
   // A stable order keeps repeat handles under the pointer while cell count changes.
   for (const vertical of [false, true]) {
     const n = vertical ? m.rows : m.columns,
       pitch = vertical ? h : w
-    const axis = vertical ? '세로' : '가로',
+    const axis = vertical ? t('세로') : t('가로'),
       angle = vertical ? 90 : 0
     const direction = vertical ? 'ns-resize' : 'ew-resize'
     const edit = (delta: number) =>
@@ -79,13 +80,15 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
       primary,
       vertical ? X.size / 2 : width + 18 / z,
       vertical ? height + 18 / z : height * 0.33,
-      (vertical ? '행' : '열') + ' 수 조절',
+      vertical ? t('행 수 조절') : t('열 수 조절'),
       direction,
       {
         part: 'repeat',
         angle,
-        tip: '끌어 ' + (vertical ? '행' : '열') + ' 추가·삭제 · 줄이면 바깥 자료도 함께 지워집니다',
-        value: n + (vertical ? '행' : '열'),
+        tip: vertical
+          ? t('끌어 행 추가·삭제 · 줄이면 바깥 자료도 함께 지워집니다')
+          : t('끌어 열 추가·삭제 · 줄이면 바깥 자료도 함께 지워집니다'),
+        value: vertical ? t('{0}행', n) : t('{0}열', n),
       },
       (dx, dy) => edit(Math.round((vertical ? dy : dx) / (pitch * (vertical ? 1 : panels.length)))),
       { ...whole, nudge: (dx, dy) => edit(Math.sign(vertical ? dy : dx)) },
@@ -94,9 +97,9 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
       primary,
       vertical ? X.size * 0.74 : width,
       vertical ? height : height * 0.68,
-      axis + ' 칸 크기',
+      t('{0} 칸 크기', axis),
       direction,
-      { part: 'size', angle, tip: '모든 지도의 칸 크기 · Shift 정사각형', value: px(pitch) },
+      { part: 'size', angle, tip: t('모든 지도의 칸 크기 · Shift 정사각형'), value: px(pitch) },
       (dx, dy, shift) => {
         const v = Math.max(2, round(pitch + (vertical ? dy : dx / panels.length) / n))
         const changes = write([vertical ? 'cellHeight' : 'cellWidth'], v)
@@ -111,18 +114,18 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
     primary,
     -15 / z,
     height / 2,
-    '격자 지도 이동',
+    t('격자 지도 이동'),
     'move',
-    { part: 'move', tip: '지도 전체 이동 · Shift 방향 고정', value: px(m.x) + ' · ' + px(m.y) },
+    { part: 'move', tip: t('지도 전체 이동 · Shift 방향 고정'), value: px(m.x) + ' · ' + px(m.y) },
     move,
   )
   put(
     primary,
     width,
     Math.min(height * 0.16, 28 / z),
-    '격자 값 글자 크기',
+    t('격자 값 글자 크기'),
     'ns-resize',
-    { part: 'font', tip: '위로 끌어 글자 확대 · Shift 5씩', value: px(fs) },
+    { part: 'font', tip: t('위로 끌어 글자 확대 · Shift 5씩'), value: px(fs) },
     (_, dy, shift) => write(['fontSize'], above(fs - dy, shift)),
     whole,
   )
@@ -130,7 +133,7 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
   const mark = (i: number, q: GridDot, j: number, shared: boolean) => {
     const p = g.at(q),
       focus = shared ? targetKey(j) : dotKey(i, j),
-      label = (shared ? '공통 기준점 ' : names(i) + ' 분포점 ') + (j + 1)
+      label = (shared ? t('공통 기준점 ') : t('{0} 분포점 ', names(i))) + (j + 1)
     const path = shared ? ['targets', j] : ['panels', i, 'dots', j],
       radius = shared ? g.target : g.dot
     const x = panels[i].x + p.x
@@ -154,9 +157,9 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
         part: shared ? 'target' : 'dot',
         radius,
         tip: shared
-          ? '모든 지도의 기준점 이동 · Ctrl/⌘ 자유 이동 · Shift 방향 고정'
-          : '분포점 이동 · Shift 방향 고정',
-        value: '열 ' + round(q.c) + ' · 행 ' + round(q.r),
+          ? t('모든 지도의 기준점 이동 · Ctrl/⌘ 자유 이동 · Shift 방향 고정')
+          : t('분포점 이동 · Shift 방향 고정'),
+        value: t('열 {0} · 행 ', round(q.c)) + round(q.r),
       },
       drag,
       { focus, nudge: (dx, dy) => drag(dx, dy, false, true) },
@@ -165,9 +168,9 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
       details,
       x + radius + 12 / z,
       p.y,
-      (shared ? '기준점' : '분포점') + ' 반지름',
+      t('{0} 반지름', (shared ? t('기준점') : t('분포점'))),
       'ew-resize',
-      { part: 'radius', radius, tip: '같은 종류의 점 크기 조절', value: px(radius) },
+      { part: 'radius', radius, tip: t('같은 종류의 점 크기 조절'), value: px(radius) },
       (dx) => write([shared ? 'targetRadius' : 'dotRadius'], above(radius + dx)),
       { showFor: [focus], keepSelection: true },
     )
@@ -184,9 +187,9 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
         primary,
         x - before / 2,
         height / 2,
-        i + '–' + (i + 1) + '번 지도 간격',
+        t('{0}–{1}번 지도 간격', i, (i + 1)),
         'ew-resize',
-        { part: 'gap', width: before, height, tip: '간격 조절 · Shift 모든 간격 맞춤', value: px(before) },
+        { part: 'gap', width: before, height, tip: t('간격 조절 · Shift 모든 간격 맞춤'), value: px(before) },
         (dx, _, shift) => target(Math.max(0, round(before + (2 * dx) / (shift ? 2 * i - 1 : 1))), !!shift),
         { showFor: ['', scope, panelKey(i - 1)] },
       )
@@ -196,13 +199,13 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
         primary,
         x + X.size / 2,
         -g.titleGap,
-        names(i) + ' 제목',
+        t('{0} 제목', names(i)),
         'ns-resize',
         {
           part: 'title',
           width: X.size,
           height: g.titleSize,
-          tip: '제목 간격 · 더블클릭으로 문구 편집',
+          tip: t('제목 간격 · 더블클릭으로 문구 편집'),
           value: px(g.titleGap),
         },
         (_, dy) => write(['titleGap'], Math.max(g.titleSize / 2, round(g.titleGap - dy))),
@@ -213,9 +216,9 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
         primary,
         keyX - 8 / z,
         keyY,
-        names(i) + ' 범례 위치',
+        t('{0} 범례 위치', names(i)),
         'move',
-        { part: 'key', tip: '지도 아래 범례 이동', value: px(keyX - x) + ' · ' + px(keyY - height) },
+        { part: 'key', tip: t('지도 아래 범례 이동'), value: px(keyX - x) + ' · ' + px(keyY - height) },
         (dx, dy) => [
           ...write(['panels', i, 'keyX'], round(keyX - x + dx)),
           ...write(['panels', i, 'keyGap'], round(keyY - height + dy)),
@@ -235,15 +238,15 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
         marks,
         cx,
         cy,
-        '공통 도로 위치',
+        t('공통 도로 위치'),
         direction,
         {
           part: 'road',
           width: roadWidth,
           height: across ? X.size : height,
           angle,
-          tip: '칸 경계로 끌어 모든 도로 이동 · 선택 후 굵기 조절',
-          value: m.road.at + (across ? '행' : '열') + ' 뒤',
+          tip: t('칸 경계로 끌어 모든 도로 이동 · 선택 후 굵기 조절'),
+          value: t('{0}{1} 뒤', m.road.at, across ? t('행') : t('열')),
         },
         (dx, dy) => shiftBy(Math.round((across ? dy : dx) / pitch)),
         { focus: 'gRoad', nudge: (dx, dy) => shiftBy(Math.sign(across ? dy : dx)) },
@@ -253,9 +256,9 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
         details,
         cx + (across ? 0 : a),
         cy + (across ? a : 0),
-        '도로 너비',
+        t('도로 너비'),
         direction,
-        { part: 'weight', angle, tip: '모든 지도에 같은 너비 적용', value: px(roadWidth) },
+        { part: 'weight', angle, tip: t('모든 지도에 같은 너비 적용'), value: px(roadWidth) },
         (dx, dy) => write(['road', 'width'], above(roadWidth + (across ? dy : dx) / (across ? 1 : i + 1))),
         { showFor: ['gRoad'], keepSelection: true },
       )
@@ -264,7 +267,7 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
       for (let c = 0; c < m.columns; c++) {
         const a = g.cell(c, r),
           focus = cellKey({ i, c, r }),
-          label = names(i) + ' ' + (r + 1) + '행 ' + (c + 1) + '열'
+          label = t('{0} {1}행 {2}열', names(i), (r + 1), (c + 1))
         put(
           cells,
           x + a.x,
@@ -275,7 +278,7 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
             part: 'cell',
             width: w,
             height: h,
-            tip: '끌어 범위 선택 · 더블클릭 입력 · 우클릭 채우기 · Alt 전체 이동',
+            tip: t('끌어 범위 선택 · 더블클릭 입력 · 우클릭 채우기 · Alt 전체 이동'),
             value: String(panel.values?.[r]?.[c] ?? ''),
           },
           () => [],
@@ -287,9 +290,9 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
         details,
         x + X.size + 10 / z,
         -g.titleGap,
-        '제목 글자 크기',
+        t('제목 글자 크기'),
         'ns-resize',
-        { part: 'font', tip: '위로 끌어 각 지도의 제목 확대', value: px(g.titleSize) },
+        { part: 'font', tip: t('위로 끌어 각 지도의 제목 확대'), value: px(g.titleSize) },
         (_, dy) => write(['titleSize'], above(g.titleSize - dy)),
         { showFor: [scope], keepSelection: true },
       )
@@ -302,9 +305,9 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
       details,
       width / 2,
       g.legendY,
-      '공통 범례 간격',
+      t('공통 범례 간격'),
       'ns-resize',
-      { part: 'key', tip: '위아래로 끌어 공통 범례 이동', value: px(g.legendGap) },
+      { part: 'key', tip: t('위아래로 끌어 공통 범례 이동'), value: px(g.legendGap) },
       (_, dy) => write(['legendGap'], round(g.legendGap + dy)),
       { ...whole, keepSelection: true },
     )
@@ -314,12 +317,12 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
       marks,
       x,
       y,
-      '축척 위치',
+      t('축척 위치'),
       'move',
       {
         part: 'scale',
         angle: dir === 1 ? 0 : 90,
-        tip: '아래나 바깥으로 끌어 축척 간격 · 더블클릭으로 거리 편집',
+        tip: t('아래나 바깥으로 끌어 축척 간격 · 더블클릭으로 거리 편집'),
         value: px(offset),
       },
       (dx, dy) => write(['scale', 'offset'], above(offset + (Math.abs(dx) > Math.abs(dy) ? dx * dir : dy))),
@@ -329,9 +332,9 @@ export function gridHandles(m: Grid, base: Path, z = 1, focused?: string[]): Han
       details,
       x + (dir * 16) / z,
       y,
-      '축척 글자 크기',
+      t('축척 글자 크기'),
       'ns-resize',
-      { part: 'font', tip: '위로 끌어 축척 글자 확대', value: px(size) },
+      { part: 'font', tip: t('위로 끌어 축척 글자 확대'), value: px(size) },
       (_, dy) => write(['scale', 'fontSize'], above(size - dy)),
       { showFor: ['gScale'], keepSelection: true },
     )

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { pieControls, type PiePart } from '../../src/maps/pie-controls'
 import { pieKey, pieLayout } from '../../src/maps/pie-geometry'
 import { changePies, renameSeries } from '../../src/maps/pie-edit'
@@ -109,7 +110,7 @@ export function PieKeyOverlay({ s }: { s: Studio }) {
           height={q.h}
           vectorEffect="non-scaling-stroke"
         >
-          <title>{q.entry.text} · 끌어서 범례 이동 · 더블클릭해 편집</title>
+          <title>{t('{0} · 끌어서 범례 이동 · 더블클릭해 편집', q.entry.text)}</title>
         </rect>
       ))}
     </g>
@@ -128,7 +129,7 @@ export function InlinePie({ s, z }: { s: Studio; z: number }) {
     if (!q || !k) return null
     return (
       <MapTextInput
-        title="구성비 항목 이름"
+        title={t('구성비 항목 이름')}
         original={q.entry.text}
         size={q.size}
         z={z}
@@ -151,7 +152,7 @@ export function InlinePie({ s, z }: { s: Studio; z: number }) {
   const original = q?.label?.text ?? p.center?.text ?? ''
   return (
     <MapTextInput
-      title={q ? '원그래프 수치 문구' : '원그래프 가운데 문구'}
+      title={q ? t('원그래프 수치 문구') : t('원그래프 가운데 문구')}
       original={original}
       size={b?.size ?? p.center?.fontSize ?? l.fs}
       z={z}

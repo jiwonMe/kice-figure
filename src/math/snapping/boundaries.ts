@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {circleEdge, polyline, type Edge} from "../../graphics/snap/edges.js";
 import {outlineEdges} from "../../graphics/snap/outline.js";
 import type {Boundary} from "../../graphics/snap/pick.js";
@@ -108,7 +109,7 @@ export function sheetBorder(w: number, h: number, origin: Vec = {x: 0, y: 0}): B
     {x: x + w, y: y + h},
     {x, y: y + h},
   ];
-  return {kind: "border", label: "작도판 가장자리", id: "@border", edges: polyline(vertices, true), vertices};
+  return {kind: "border", label: t("작도판 가장자리"), id: "@border", edges: polyline(vertices, true), vertices};
 }
 
 export function mathBoundaries(s: Source, v: View, z: number) {
@@ -123,7 +124,7 @@ export function mathBoundaries(s: Source, v: View, z: number) {
       const path = pathBoundary(s, row, v, paths[id], z);
       if (path.edges.length) items.push(path);
     } else if (points[id] && pointKinds.has(kind) && note?.pointSize !== "0") {
-      items.push({id, kind: "point", label: "점 " + id, edges: [], vertices: [points[id]]});
+      items.push({id, kind: "point", label: t("점 {0}", id), edges: [], vertices: [points[id]]});
     }
   }
   const a = axesInfo(s, [])?.bounds;

@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {mesh} from "topojson-client";
 import type {Mark} from "vega";
 import neighbours from "../data/divisions/neighbours.json" with {type: "json"};
@@ -67,13 +68,13 @@ function editsByCountry(opts: MapDivisions, countries: Map<string, string>) {
       id = pairId(a, b);
     const code = opts.country === "world" ? divisionParent(a) : divisionKey(opts);
     if (!code || a === b || edit.ids.length !== 2 || (opts.country === "world" && divisionParent(b) !== code))
-      throw new TypeError("주·도 경계는 같은 국가의 서로 다른 두 지역으로 지정하세요. " + id);
+      throw new TypeError(t('주·도 경계는 같은 국가의 서로 다른 두 지역으로 지정하세요. {0}', id));
     // Validate off-sheet settings without loading an excluded country.
     if (!pairIndex(code).has(id) || (countries.has(code) && !links(code).has(id)))
-      throw new TypeError("맞닿은 두 지역만 경계를 설정할 수 있습니다. " + id);
+      throw new TypeError(t('맞닿은 두 지역만 경계를 설정할 수 있습니다. {0}', id));
     let pairs = byCode.get(code);
     if (!pairs) byCode.set(code, (pairs = new Map()));
-    if (pairs.has(id)) throw new TypeError("같은 주·도 경계가 두 번 지정되었습니다. " + id);
+    if (pairs.has(id)) throw new TypeError(t('같은 주·도 경계가 두 번 지정되었습니다. {0}', id));
     pairs.set(id, edit);
   }
   return byCode;

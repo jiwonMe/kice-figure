@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {arcRoute} from "../../graphics/routed-path.js";
 import {between, directionOf, offsetPoint} from "../../graphics/diagram-vector.js";
 import {signedTurn} from "../../charts/radial-geometry.js";
@@ -180,12 +181,12 @@ export function trajectoryLayout(m: TrajectoryMark) {
     sw = m.strokeWidth ?? 1.15;
   const curves = m.arcs.map(trajectoryArc);
   if (!curves.length || new Set(m.arcs.map((q) => q.id)).size !== curves.length)
-    throw Error("운동 경로마다 고유한 이름이 필요합니다.");
+    throw Error(tr('운동 경로마다 고유한 이름이 필요합니다.'));
   const defaultRadius = (kind: TrajectorySymbol) =>
     fs * (kind === "dot" ? 0.17 : kind === "none" ? 0 : kind === "direction" ? 0.25 : 0.39);
   const points = (m.points ?? []).map((p, i) => {
     const curve = curves.find((c) => c.arc.id === p.arc);
-    if (!curve) throw Error("위치점에 해당하는 운동 경로가 없습니다.");
+    if (!curve) throw Error(tr('위치점에 해당하는 운동 경로가 없습니다.'));
     const time = p.at === "peak" ? curve.peak : p.at,
       pin = curve.at(time),
       kind = p.kind ?? "dot";

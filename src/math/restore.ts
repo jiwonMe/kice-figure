@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {axesInfo, endpoints} from "./axes.js";
 import {automaticLength, rowLabel, setAxes} from "./edit.js";
 import {inputsOf, setInputs, type Parameter} from "./parameters.js";
@@ -25,10 +26,10 @@ export function originalInputs(current: Map<string, Parameter>, initial: Map<str
 }
 
 const groups = {
-  coordinates: "위치",
-  stroke: "선 굵기와 점선",
-  labels: "점과 라벨 서식",
-  fill: "채우기와 빗금",
+  coordinates: t("위치"),
+  stroke: t("선 굵기와 점선"),
+  labels: t("점과 라벨 서식"),
+  fill: t("채우기와 빗금"),
 };
 type Group = keyof typeof groups;
 export type RestoreOption = {
@@ -122,7 +123,7 @@ function selectionOptions(s: Source, original: Source, ids: string[]) {
     if (!lines) continue;
     options.push({
       name: groups[key],
-      detail: lines.size + "개 요소",
+      detail: t("{0}개 요소", lines.size),
       selection: true,
       apply: () =>
         s.lines
@@ -142,15 +143,15 @@ export function restoreOptions(s: Source, original: Source, ids: string[]): Rest
   const variables = originalInputs(inputsOf(s), inputsOf(original));
   if (variables.size)
     options.push({
-      name: "문제의 변수",
-      detail: variables.size + "개 값",
+      name: t("문제의 변수"),
+      detail: t("{0}개 값", variables.size),
       selection: false,
       apply: () => setInputs(dsl(), Object.fromEntries(variables)),
     });
   const axes = axesInfo(s, [])?.bounds,
     old = axesInfo(original, [])?.bounds;
   if (axes && old && endpoints.some((k) => axes[k] !== old[k]))
-    options.push({name: "좌표축 범위", detail: "x축 · y축", selection: false, apply: () => setAxes(dsl(), true, old)});
+    options.push({name: t("좌표축 범위"), detail: t("x축 · y축"), selection: false, apply: () => setAxes(dsl(), true, old)});
   const changes = (key: string) => {
     const a = s.meta.get(key)?.value;
     const b = original.meta.get(key)?.value;
@@ -158,16 +159,16 @@ export function restoreOptions(s: Source, original: Source, ids: string[]): Rest
   };
   if (changes("frame"))
     options.push({
-      name: "작도 영역",
-      detail: original.frame ? "위치와 크기" : "자동 맞춤",
+      name: t("작도 영역"),
+      detail: t(original.frame ? "위치와 크기" : "자동 맞춤"),
       selection: false,
       apply: () => setDirective(dsl(), "frame", original.meta.get("frame")?.value),
     });
   const print = ["printWidthMm", "mathRenderer"].filter(changes);
   if (print.length)
     options.push({
-      name: "인쇄와 수식",
-      detail: print.map((key) => (key === "printWidthMm" ? original.mm + " mm" : "수식 조판")).join(" · "),
+      name: t("인쇄와 수식"),
+      detail: print.map((key) => (key === "printWidthMm" ? original.mm + " mm" : t("수식 조판"))).join(" · "),
       selection: false,
       apply: () => print.reduce((out, key) => setDirective(out, key, original.meta.get(key)?.value), dsl()),
     });

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useState, useMemo } from 'react'
 import { ArrowLeftRight, ArrowUpDown, ClipboardPaste, Copy, Plus, Grid2x2, Check } from 'lucide-react'
 import { DialogTitle, DialogDescription } from '../../components/ui/dialog'
@@ -21,9 +22,9 @@ export function PairControls({ s }: { s: TableSession }) {
   async function copyMatrix() {
     try {
       await navigator.clipboard.writeText(pairMatrix(m))
-      notify('대칭 행렬을 복사했습니다')
+      notify(t('대칭 행렬을 복사했습니다'))
     } catch {
-      notify('복사하려면 거리 행렬 창을 여세요')
+      notify(t('복사하려면 거리 행렬 창을 여세요'))
     }
   }
   const selectLabels = () => {
@@ -36,32 +37,32 @@ export function PairControls({ s }: { s: TableSession }) {
       <div className="pair-summary">
         <button
           data-ui-hint=""
-          aria-label="항목 이름 모두 선택"
-          aria-description="대각선 이름의 글꼴과 채우기를 함께 조절합니다"
+          aria-label={t('항목 이름 모두 선택')}
+          aria-description={t('대각선 이름의 글꼴과 채우기를 함께 조절합니다')}
           onClick={selectLabels}
         >
           <Grid2x2 />
-          {n}항목 · {(n * (n - 1)) / 2}쌍
+          {t('{0}항목 · {1}쌍', n, (n * (n - 1)) / 2)}
         </button>
         <span />
-        <button aria-label="항목 추가" data-ui-hint="" disabled={n >= 256} onClick={() => s.add('row')}>
+        <button aria-label={t('항목 추가')} data-ui-hint="" disabled={n >= 256} onClick={() => s.add('row')}>
           <Plus />
         </button>
-        <button aria-label="거리 행렬 붙여넣기" data-ui-hint="" onClick={() => s.open('matrix')}>
+        <button aria-label={t('거리 행렬 붙여넣기')} data-ui-hint="" onClick={() => s.open('matrix')}>
           <ClipboardPaste />
         </button>
-        <button aria-label="대칭 행렬 복사" data-ui-hint="" onClick={copyMatrix} onBlur={() => notify(undefined)}>
-          {copied?.startsWith('대칭') ? <Check /> : <Copy />}
+        <button aria-label={t('대칭 행렬 복사')} data-ui-hint="" onClick={copyMatrix} onBlur={() => notify(undefined)}>
+          {copied === t('대칭 행렬을 복사했습니다') ? <Check /> : <Copy />}
         </button>
       </div>
       {copied && <p role="status">{copied}</p>}
       {s.pairNames.length === 2 && (
         <div className="pair-path">
-          <button aria-label={label(s.pairNames[1]) + ' 이름 선택'} onClick={() => s.jump(s.pairNames[1].id)}>
+          <button aria-label={t('{0} 이름 선택', label(s.pairNames[1]))} onClick={() => s.jump(s.pairNames[1].id)}>
             {label(s.pairNames[1])}
           </button>
           <ArrowLeftRight />
-          <button aria-label={label(s.pairNames[0]) + ' 이름 선택'} onClick={() => s.jump(s.pairNames[0].id)}>
+          <button aria-label={t('{0} 이름 선택', label(s.pairNames[0]))} onClick={() => s.jump(s.pairNames[0].id)}>
             {label(s.pairNames[0])}
           </button>
         </div>
@@ -88,13 +89,13 @@ export function PairControls({ s }: { s: TableSession }) {
                   )),
                 )}
               </svg>
-              {left ? '왼쪽' : '오른쪽'} 계단
+              {t('{0} 계단', left ? t('왼쪽') : t('오른쪽'))}
             </button>
           )
         })}
         <PaintButton
-          label="항목 기본 배경색"
-          title="항목 기본 배경색"
+          label={t('항목 기본 배경색')}
+          title={t('항목 기본 배경색')}
           className="pair-fill"
           value={fill}
           change={(labelFill, key) => edit({ labelFill }, key)}
@@ -107,7 +108,7 @@ export function PairControls({ s }: { s: TableSession }) {
         {(['gapX', 'gapY'] as const).map((k) => {
           const x = k === 'gapX'
           const Icon = x ? ArrowLeftRight : ArrowUpDown
-          const name = (x ? '가로' : '세로') + ' 간격'
+          const name = t('{0} 간격', (x ? t('가로') : t('세로')))
           return (
             <div key={k}>
               <Icon />
@@ -134,7 +135,7 @@ export function MatrixDialog({ s, close }: { s: TableSession; close: () => void 
     try {
       return { matrix: readPairMatrix(raw) }
     } catch (e) {
-      return { error: e instanceof Error ? e.message : '항목과 값을 확인하세요.' }
+      return { error: e instanceof Error ? e.message : t('항목과 값을 확인하세요.') }
     }
   }, [raw])
   const { matrix, error } = result
@@ -152,25 +153,24 @@ export function MatrixDialog({ s, close }: { s: TableSession; close: () => void 
     <>
       <DialogTitle>
         <ClipboardPaste />
-        거리 행렬 붙여넣기
+        {t('거리 행렬 붙여넣기')}
       </DialogTitle>
       <DialogDescription>
-        스프레드시트의 첫 행과 첫 열에 같은 항목 이름을 넣어 함께 복사하세요. 양쪽 값이 같거나 한쪽이 비어 있으면
-        한 쌍으로 합칩니다.
+        {t('스프레드시트의 첫 행과 첫 열에 같은 항목 이름을 넣어 함께 복사하세요. 양쪽 값이 같거나 한쪽이 비어 있으면 한 쌍으로 합칩니다.')}
       </DialogDescription>
       <div className="matrix-tools">
-        <button onClick={() => set(example)}>예시 채우기</button>
-        <button onClick={() => set(pairMatrix(s.m))}>현재 표 불러오기</button>
+        <button onClick={() => set(example)}>{t('예시 채우기')}</button>
+        <button onClick={() => set(pairMatrix(s.m))}>{t('현재 표 불러오기')}</button>
         <span />
         <button onClick={() => set('')} disabled={!raw}>
-          입력 비우기
+          {t('입력 비우기')}
         </button>
       </div>
       <textarea
         autoFocus
         spellCheck={false}
         value={raw}
-        aria-label="거리 행렬 원본"
+        aria-label={t('거리 행렬 원본')}
         placeholder={example}
         onChange={(e) => set(e.target.value)}
         onKeyDown={(e) => {
@@ -183,7 +183,7 @@ export function MatrixDialog({ s, close }: { s: TableSession; close: () => void 
       {error && <p role="alert">{error}</p>}
       {matrix && (
         <>
-          <div className="matrix-preview" aria-label="거리표 미리보기">
+          <div className="matrix-preview" aria-label={t('거리표 미리보기')}>
             {matrix.data.slice(0, 7).map((line, i) => (
               <div key={i} data-side={s.m.pairs?.side}>
                 {line.map((v, j) => (
@@ -193,21 +193,20 @@ export function MatrixDialog({ s, close }: { s: TableSession; close: () => void 
                 ))}
               </div>
             ))}
-            {matrix.data.length > 7 && <small>외 {matrix.data.length - 7}항목</small>}
+            {matrix.data.length > 7 && <small>{t('외 {0}항목', matrix.data.length - 7)}</small>}
           </div>
           <p role="status">
-            기존 {s.grid.rows.length}항목을 {matrix.labels.length}항목 ·{' '}
-            {(matrix.labels.length * (matrix.labels.length - 1)) / 2}쌍으로 교체합니다.
+            {t('기존 {0}항목을 {1}항목 · {2}쌍으로 교체합니다.', s.grid.rows.length, matrix.labels.length, (matrix.labels.length * (matrix.labels.length - 1)) / 2)}
           </p>
         </>
       )}
       <div className="table-confirm">
         <span />
         <button type="button" onClick={close}>
-          취소
+          {t('취소')}
         </button>
         <button type="submit" onClick={apply} disabled={!matrix}>
-          거리표 적용<kbd aria-hidden="true">⌘/Ctrl ↵</kbd>
+          {t('거리표 적용')}<kbd aria-hidden="true">⌘/Ctrl ↵</kbd>
         </button>
       </div>
     </>

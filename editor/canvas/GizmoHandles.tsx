@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SharedGrip } from '../properties/linked/SharedGrip'
 import { snapCaption } from './snapping/SnapOverlay'
 import {BitmapGrip} from '../illustration/BitmapGrip'
@@ -685,299 +686,299 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'kitGrip':
     case 'cardGrip':return shape.tip
     case 'mapGrip':return shape.tip
-    case 'bubbleTip':return shape.active?'말풍선 꼬리 끝 · 다른 변으로 끌어 방향 바꾸기':'상자 밖으로 끌어서 꼬리 표시'
-    case 'bubbleBase':return '변을 따라 꼬리 시작 위치 조절'
-    case 'boxRound':return '모서리 반지름 · 대각선으로 드래그'
-    case 'ratioGrip':return label+(shape.mode==='space'?' · Shift 위아래 같게':shape.mode==='padding'?' · Shift 기본 여백':' · 상하로 끌기')
-    case 'typeSpacing':return label+' · 끌어서 조절 · Shift 기본 간격'
-    case 'timeArc':return label+' · Alt 전체 이동'
-    case 'timeEnd':return label+' · Ctrl/⌘ 연결 분리 · Shift 방향 고정'
-    case 'timeBend':return label+' · 드래그로 곡률 변경 · Shift 15°씩'
-    case 'timeHeight':return label+(shape.axis==='xy'?' · 끌어 자유 곡선으로 변경':shape.axis==='x'?' · Ctrl/⌘ 방향 고정 해제':' · Ctrl/⌘ 좌우로 휘기')
-    case 'timeSample':return label+' · 경로를 따라 이동 · Shift 10%씩'
-    case 'timeVector':return label+' · 반대쪽으로 끌어 방향 반전 · Ctrl/⌘ 각도 변경'
-    case 'timeContact':return label+' · 경로 위의 점을 중심으로 회전 · Shift 15°씩'
+    case 'bubbleTip':return shape.active?t('말풍선 꼬리 끝 · 다른 변으로 끌어 방향 바꾸기'):t('상자 밖으로 끌어서 꼬리 표시')
+    case 'bubbleBase':return t('변을 따라 꼬리 시작 위치 조절')
+    case 'boxRound':return t('모서리 반지름 · 대각선으로 드래그')
+    case 'ratioGrip':return label+(shape.mode==='space'?t(' · Shift 위아래 같게'):shape.mode==='padding'?t(' · Shift 기본 여백'):t(' · 상하로 끌기'))
+    case 'typeSpacing':return t('{0} · 끌어서 조절 · Shift 기본 간격', label)
+    case 'timeArc':return t('{0} · Alt 전체 이동', label)
+    case 'timeEnd':return t('{0} · Ctrl/⌘ 연결 분리 · Shift 방향 고정', label)
+    case 'timeBend':return t('{0} · 드래그로 곡률 변경 · Shift 15°씩', label)
+    case 'timeHeight':return label+(shape.axis==='xy'?t(' · 끌어 자유 곡선으로 변경'):shape.axis==='x'?t(' · Ctrl/⌘ 방향 고정 해제'):t(' · Ctrl/⌘ 좌우로 휘기'))
+    case 'timeSample':return t('{0} · 경로를 따라 이동 · Shift 10%씩', label)
+    case 'timeVector':return t('{0} · 반대쪽으로 끌어 방향 반전 · Ctrl/⌘ 각도 변경', label)
+    case 'timeContact':return t('{0} · 경로 위의 점을 중심으로 회전 · Shift 15°씩', label)
     case 'timeRadius':return label+' · '+formatSize(shape.value)
     case 'rulerSpine':return label
-    case 'rulerTip':return label+' · Shift 중심 고정'
-    case 'rulerMark':return label+' · '+formatSize(shape.value)+' · Ctrl/⌘ 자유 이동'
+    case 'rulerTip':return t('{0} · Shift 중심 고정', label)
+    case 'rulerMark':return t('{0} · {1} · Ctrl/⌘ 자유 이동', label, formatSize(shape.value))
     case 'markSize':
     case 'rangeEnd':
     case 'rangeSize':return label+' · '+formatSize(shape.value)
-    case 'rangeLink':return label+' · 확대 전 구간을 옮깁니다'
-    case 'rangeBand':return label+' · Shift 방향 고정'
+    case 'rangeLink':return t('{0} · 확대 전 구간을 옮깁니다', label)
+    case 'rangeBand':return t('{0} · Shift 방향 고정', label)
     case 'radarGrip':return label+' · '+shape.tip
-    case 'bubbleCenter':return label+' · 좌표 이동 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절'
-    case 'bubbleRadius':return shape.fixed?'다이아몬드를 끌어 모든 점 크기 조절':shape.scale?'기준 반지름 · 모든 원과 범례를 함께 확대·축소':label+' · 둘레를 끌어 이 원의 크기 값 조절'
-    case 'comboAnchor':return label+' · 좌우로 끌기 · Shift 관측값에 맞춤 · Ctrl/⌘ 이름표 함께 이동'
-    case 'comboCategories':return label+' · 0선 또는 아래쪽으로 끌기 · Shift 가까운 쪽에 맞춤 · Ctrl/⌘ 간격만 조절'
-    case 'comboHeading':return label+' · 위아래로 끌어 묶음 제목을 함께 이동 · Shift 기본 간격'
-    case 'comboNode':return label+' · '+formatSize(shape.value)+' · 세로로 끌기 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절'
-    case 'comboLimit':return label+' · '+formatSize(shape.value)+' · 세로로 끌어 범위 조절'
-    case 'columnBody':return shape.share!==undefined?label+' · 인접 구간과 비율 조절 · Shift로 여러 막대 선택':label+' · 끌어서 높이 변경 · Shift로 여러 막대 선택'
-    case 'columnWidth':return '끌어서 막대 너비 변경 · Shift 자동 배치'
-    case 'columnGroup':return label+' · 끌어서 범주 이동 · Shift로 원래 위치'
-    case 'columnBreak':return '물결선을 끌어서 생략 위치 조절'
-    case 'keySwatch':return label+' · 다른 항목으로 끌어 순서 바꾸기'
-    case 'calloutEnd':return shape.row ? '지시선 연결 줄 · Shift 자동' : '지시선 시작 간격 · Shift 중심'
-    case 'categoryNotch':return '범주 사이 구분선 길이 · Shift 기본 길이'
-    case 'keyWidth':return '범례 너비 변경 · Shift 자동 너비'
-    case 'columnLegend':return '범례 이동'
-    case 'valueEdge':return shape.share!==undefined?label+' · 양옆 합계 유지 · Shift 눈금 맞춤 · Ctrl 미세 조절':label+' · 끌어서 값 변경'
-    case 'strokeControl':return label+({bend:' · 가운데를 당겨 휘기 · Shift 직선',radius:' · 위아래로 끌어 폭 변경',coils:' · 좌우로 끌어 횟수 변경',lead:' · 안쪽으로 끌어 양쪽 여백 늘리기',head:' · 화살촉 끝에서 멀어지면 커집니다'}[shape.mode])
-    case 'dimensionSlide':return label+' · 끌어서 치수선 간격 조절'
+    case 'bubbleCenter':return t('{0} · 좌표 이동 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절', label)
+    case 'bubbleRadius':return shape.fixed?t('다이아몬드를 끌어 모든 점 크기 조절'):shape.scale?t('기준 반지름 · 모든 원과 범례를 함께 확대·축소'):t('{0} · 둘레를 끌어 이 원의 크기 값 조절', label)
+    case 'comboAnchor':return t('{0} · 좌우로 끌기 · Shift 관측값에 맞춤 · Ctrl/⌘ 이름표 함께 이동', label)
+    case 'comboCategories':return t('{0} · 0선 또는 아래쪽으로 끌기 · Shift 가까운 쪽에 맞춤 · Ctrl/⌘ 간격만 조절', label)
+    case 'comboHeading':return t('{0} · 위아래로 끌어 묶음 제목을 함께 이동 · Shift 기본 간격', label)
+    case 'comboNode':return t('{0} · {1} · 세로로 끌기 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절', label, formatSize(shape.value))
+    case 'comboLimit':return t('{0} · {1} · 세로로 끌어 범위 조절', label, formatSize(shape.value))
+    case 'columnBody':return shape.share!==undefined?t('{0} · 인접 구간과 비율 조절 · Shift로 여러 막대 선택', label):t('{0} · 끌어서 높이 변경 · Shift로 여러 막대 선택', label)
+    case 'columnWidth':return t('끌어서 막대 너비 변경 · Shift 자동 배치')
+    case 'columnGroup':return t('{0} · 끌어서 범주 이동 · Shift로 원래 위치', label)
+    case 'columnBreak':return t('물결선을 끌어서 생략 위치 조절')
+    case 'keySwatch':return t('{0} · 다른 항목으로 끌어 순서 바꾸기', label)
+    case 'calloutEnd':return shape.row ? t('지시선 연결 줄 · Shift 자동') : t('지시선 시작 간격 · Shift 중심')
+    case 'categoryNotch':return t('범주 사이 구분선 길이 · Shift 기본 길이')
+    case 'keyWidth':return t('범례 너비 변경 · Shift 자동 너비')
+    case 'columnLegend':return t('범례 이동')
+    case 'valueEdge':return shape.share!==undefined?t('{0} · 양옆 합계 유지 · Shift 눈금 맞춤 · Ctrl 미세 조절', label):t('{0} · 끌어서 값 변경', label)
+    case 'strokeControl':return label+({bend:shape.settles?t(' · 당겨서 높이 변경 · Shift 자동 높이'):t(' · 가운데를 당겨 휘기 · Shift 직선'),radius:t(' · 위아래로 끌어 폭 변경'),coils:t(' · 좌우로 끌어 횟수 변경'),lead:t(' · 안쪽으로 끌어 양쪽 여백 늘리기'),head:t(' · 화살촉 끝에서 멀어지면 커집니다')}[shape.mode])
+    case 'dimensionSlide':return t('{0} · 끌어서 치수선 간격 조절', label)
     case 'tableEdge':return label+' · '+formatSize(shape.value)
-    case 'frameCorner':return '그래프 영역 크기 조절'
-    case 'curveTrace':return shape.motion==='phase'?label+' · 위상과 기준 높이 이동 · Shift로 ¼주기씩':
-      shape.motion==='vertical'?label+' · Shift로 수직 이동':shape.motion==='move'?label+' · Shift로 축 고정':label
-    case 'signalProbe':return label+' · 파형을 따라 이동 · Shift로 ¼주기씩'
-    case 'legendSort':return '끌어서 범례 순서 변경'
-    case 'loopBody':return label+' · Shift로 수직 또는 수평 이동'
-    case 'loopExtent':return label+(shape.copies>1?' · 모든 위치에 적용':'')+' · Shift로 비율 유지'
-    case 'loopPin':return label+' · 연결된 선을 따라 이동'
-    case 'stripBand':return label+' · 위아래로 끌어 행 이동'
-    case 'stripEdge':return label+' · 경계 이동 · Shift로 정수 맞춤'
-    case 'stripSpan':return label+' · 띠에서 거리 조절'
-    case 'stripEnd':return label+' · 경계나 지점에 연결 · Shift로 해제'
-    case 'stripReading':return label+' · 클릭하여 '+(shape.enabled?'숨기기':'표시')+' · 끌어서 열 이동'
-    case 'stripPointer':return label+' · 끌어서 판독 위치 조절'
-    case 'stripSite':return label+' · 연결한 구간도 이동'
-    case 'stripRungs':return label+' · 가로로 끌어 칸 수 변경'
-    case 'siteSlot':return label+(shape.enabled?' · 눌러 비우기':' · 눌러 채우기')
-    case 'cladeNode':return label+' · 클릭해 두 갈래 교환 · 세로로 끌어 높이 조절'
-    case 'cladeLabel':return label+' · 가로로 끌어 말단 순서 변경'
-    case 'filamentEdge':return label+' · 대칭으로 조절 · Shift로 5%씩'
-    case 'columnGrip':return label+' · 모든 행에 적용'
-    case 'rowInterval':return label+(shape.count?' · 가로로 끌어 줄 수 변경':' · 세로로 끌어 간격 변경')
-    case 'flowSpacing':return label+' · 양방향 화살표를 대칭으로 조절'
-    case 'flowJunction':return label+' · 본선을 따라 분기점 이동 · Shift로 ¼씩'
-    case 'flowNode':return shape.angle!==undefined?label+' · 원을 따라 이동 · Shift로 15°씩':label+' · Shift로 축 고정 · 선택하면 연결점 표시'
-    case 'flowLine':return shape.pair?label+' · 두 선 함께 이동 · Shift로 5씩 · 삼각형으로 간격 조절':shape.radius?label+' · 순환 경로 반지름':label+' · 선택해 연결 변경 · 끌어 휘기'
-    case 'flowPort':return label+' · 클릭해 추가 · 끌어 연결 · Shift로 꺾기'
-    case 'flowDock':return label+' · 다른 도형이나 변으로 끌어 연결'
-    case 'flowWave':return label+' · 위아래로 조절 · Shift로 5%씩'
-    case 'flowBend':return label+' · 선을 따라 꺾이는 위치 조절'
-    case 'flowEdge':return label+' · Shift로 비율 고정'
-    case 'cellVector':return label+' · Shift로 방향 고정'
-    case 'cellSite':return label+' · 끌어서 배치 · Shift로 절반 눈금에 맞춤'
-    case 'cellRadius':return label+' · 같은 그룹에 적용'
-    case 'cellMolecule':return label+' · Shift로 15°씩 회전'
-    case 'cellMeasure':return label+' · 양 끝을 따라 평행 이동'
-    case 'cutPlane':return label+' · 끌어서 평행 이동'
-    case 'cutVertex':return label+' · Shift로 절반 눈금에 맞춤'
-    case 'latticeSite':return label+' · 이동하면 결합이 따라옵니다'
-    case 'latticeBond':return label+' · 끌어 두 입자 함께 이동'
-    case 'latticeLayer':return label+' · 반복되는 층을 함께 조절'
-    case 'latticeWidth':return label+' · 결합선 굵기'
-    case 'latticeScale':return label+' · 비율 유지'
-    case 'tetraTile':return label+' · 공유 산소 '+shape.shared+'개'
-    case 'tetraOxygen':return label+(shape.peers.length===2?' · 이웃한 두 사면체에 적용':' · 끌어서 배치')
-    case 'tetraRepeat':return label+' · 화살표 방향으로 끌기'
-    case 'tetraPitch':return label+' · 사슬 간격을 함께 조절'
+    case 'frameCorner':return t('그래프 영역 크기 조절')
+    case 'curveTrace':return shape.motion==='phase'?t('{0} · 위상과 기준 높이 이동 · Shift로 ¼주기씩', label):
+      shape.motion==='vertical'?t('{0} · Shift로 수직 이동', label):shape.motion==='move'?t('{0} · Shift로 축 고정', label):label
+    case 'signalProbe':return t('{0} · 파형을 따라 이동 · Shift로 ¼주기씩', label)
+    case 'legendSort':return t('끌어서 범례 순서 변경')
+    case 'loopBody':return t('{0} · Shift로 수직 또는 수평 이동', label)
+    case 'loopExtent':return t('{0}{1} · Shift로 비율 유지', label, (shape.copies>1?t(' · 모든 위치에 적용'):''))
+    case 'loopPin':return t('{0} · 연결된 선을 따라 이동', label)
+    case 'stripBand':return t('{0} · 위아래로 끌어 행 이동', label)
+    case 'stripEdge':return t('{0} · 경계 이동 · Shift로 정수 맞춤', label)
+    case 'stripSpan':return t('{0} · 띠에서 거리 조절', label)
+    case 'stripEnd':return t('{0} · 경계나 지점에 연결 · Shift로 해제', label)
+    case 'stripReading':return t('{0} · 클릭하여 {1} · 끌어서 열 이동', label, (shape.enabled?t('숨기기'):t('표시')))
+    case 'stripPointer':return t('{0} · 끌어서 판독 위치 조절', label)
+    case 'stripSite':return t('{0} · 연결한 구간도 이동', label)
+    case 'stripRungs':return t('{0} · 가로로 끌어 칸 수 변경', label)
+    case 'siteSlot':return label+(shape.enabled?t(' · 눌러 비우기'):t(' · 눌러 채우기'))
+    case 'cladeNode':return t('{0} · 클릭해 갈래 순서 반전 · {1}', label, (shape.horizontal?t('가로로 끌어 너비 조절'):t('세로로 끌어 높이 조절')))
+    case 'cladeLabel':return t('{0}{1}로 끌어 말단 순서 변경', label, (shape.horizontal?t(' · 세로'):t(' · 가로')))
+    case 'filamentEdge':return t('{0} · 대칭으로 조절 · Shift로 5%씩', label)
+    case 'columnGrip':return t('{0} · 모든 행에 적용', label)
+    case 'rowInterval':return label+(shape.count?t(' · 가로로 끌어 줄 수 변경'):t(' · 세로로 끌어 간격 변경'))
+    case 'flowSpacing':return t('{0} · 양방향 화살표를 대칭으로 조절', label)
+    case 'flowJunction':return t('{0} · 본선을 따라 분기점 이동 · Shift로 ¼씩', label)
+    case 'flowNode':return shape.angle!==undefined?t('{0} · 원을 따라 이동 · Shift로 15°씩', label):t('{0} · Shift로 축 고정 · 선택하면 연결점 표시', label)
+    case 'flowLine':return shape.pair?t('{0} · 두 선 함께 이동 · Shift로 5씩 · 삼각형으로 간격 조절', label):shape.radius?t('{0} · 순환 경로 반지름', label):t('{0} · 선택해 연결 변경 · 끌어 휘기', label)
+    case 'flowPort':return t('{0} · 클릭해 추가 · 끌어 연결 · Shift로 꺾기', label)
+    case 'flowDock':return t('{0} · 다른 도형이나 변으로 끌어 연결', label)
+    case 'flowWave':return t('{0} · 위아래로 조절 · Shift로 5%씩', label)
+    case 'flowBend':return t('{0} · 선을 따라 꺾이는 위치 조절', label)
+    case 'flowEdge':return t('{0} · Shift로 비율 고정', label)
+    case 'cellVector':return t('{0} · Shift로 방향 고정', label)
+    case 'cellSite':return t('{0} · 끌어서 배치 · Shift로 절반 눈금에 맞춤', label)
+    case 'cellRadius':return t('{0} · 같은 그룹에 적용', label)
+    case 'cellMolecule':return t('{0} · Shift로 15°씩 회전', label)
+    case 'cellMeasure':return t('{0} · 양 끝을 따라 평행 이동', label)
+    case 'cutPlane':return t('{0} · 끌어서 평행 이동', label)
+    case 'cutVertex':return t('{0} · Shift로 절반 눈금에 맞춤', label)
+    case 'latticeSite':return t('{0} · 이동하면 결합이 따라옵니다', label)
+    case 'latticeBond':return t('{0} · 끌어 두 입자 함께 이동', label)
+    case 'latticeLayer':return t('{0} · 반복되는 층을 함께 조절', label)
+    case 'latticeWidth':return t('{0} · 결합선 굵기', label)
+    case 'latticeScale':return t('{0} · 비율 유지', label)
+    case 'tetraTile':return t('{0} · 공유 산소 {1}개', label, shape.shared)
+    case 'tetraOxygen':return label+(shape.peers.length===2?t(' · 이웃한 두 사면체에 적용'):t(' · 끌어서 배치'))
+    case 'tetraRepeat':return t('{0} · 화살표 방향으로 끌기', label)
+    case 'tetraPitch':return t('{0} · 사슬 간격을 함께 조절', label)
     case 'ringSlice':return label+' · '+formatSize(shape.share*100)+'%'
-    case 'ringSeam':return label+' · Shift로 15°씩 이동'
-    case 'ringBand':return label+' · 원을 따라 크기 조절'
-    case 'ringThickness':return label+' · 안쪽 화살표 굵기'
-    case 'ringGuide':return label+' · 중심부터 거리 조절'
-    case 'ringGuideTip':return label+' · 원호 길이 조절'
-    case 'vennSet':return label+' · 테두리를 끌어 이동'
-    case 'vennRadius':return label+' · Shift로 비율 유지'
-    case 'vennTitle':return label+' · 타원을 따라 이동'
-    case 'vennArea':return label+' · 영역 안의 표기 이동'
-    case 'cloudLayer':return label+' · '+shape.count+'개'
-    case 'cloudRadius':return label+' · Shift로 비율 유지'
-    case 'cloudSpread':return label+' · 밀도가 퍼지는 정도'
-    case 'cloudAxis':return label+' · Shift로 15°씩 회전'
-    case 'spinBox':return label+' · '+(shape.value||'빈 칸')
-    case 'spinArrow':return label+' · 클릭으로 뒤집기, 끌어 이동'
+    case 'ringSeam':return t('{0} · Shift로 15°씩 이동', label)
+    case 'ringBand':return t('{0} · 원을 따라 크기 조절', label)
+    case 'ringThickness':return t('{0} · 안쪽 화살표 굵기', label)
+    case 'ringGuide':return t('{0} · 중심부터 거리 조절', label)
+    case 'ringGuideTip':return t('{0} · 원호 길이 조절', label)
+    case 'vennSet':return t('{0} · 테두리를 끌어 이동', label)
+    case 'vennRadius':return t('{0} · Shift로 비율 유지', label)
+    case 'vennTitle':return t('{0} · 타원을 따라 이동', label)
+    case 'vennArea':return t('{0} · 영역 안의 표기 이동', label)
+    case 'cloudLayer':return t('{0} · {1}개', label, shape.count)
+    case 'cloudRadius':return t('{0} · Shift로 비율 유지', label)
+    case 'cloudSpread':return t('{0} · 밀도가 퍼지는 정도', label)
+    case 'cloudAxis':return t('{0} · Shift로 15°씩 회전', label)
+    case 'spinBox':return label+' · '+(shape.value||t('빈 칸'))
+    case 'spinArrow':return t('{0} · 클릭으로 뒤집기, 끌어 이동', label)
     case 'spinAdd':return label
-    case 'spinGap':return label+' · 두 묶음 사이 조절'
-    case 'spinEdge':return label+' · 모든 칸에 적용'
-    case 'sampleFrame':return label+' · 테두리로 구역 이동'
+    case 'spinGap':return t('{0} · 두 묶음 사이 조절', label)
+    case 'spinEdge':return t('{0} · 모든 칸에 적용', label)
+    case 'sampleFrame':return t('{0} · 테두리로 구역 이동', label)
     case 'sampleEdge':return label
-    case 'sampleBody':return label+(shape.peers?' · 묶음 이동':' · 입자 이동')
-    case 'sampleRadius':return label+(shape.shared?' · 같은 종류에 적용':' · 개별 크기')
-    case 'sampleRotate':return '묶음 회전 · Shift로 15°씩 회전'
-    case 'bondSize':return '점선 결합 · 드래그로 점 크기 조절'
-    case 'sampleSolo':return label+' · 이 입자만 이동'
-    case 'sampleOrbit':return label+' · 방향과 길이 조절'
+    case 'sampleBody':return label+(shape.peers?t(' · 묶음 이동'):t(' · 입자 이동'))
+    case 'sampleRadius':return label+(shape.shared?t(' · 같은 종류에 적용'):t(' · 개별 크기'))
+    case 'sampleRotate':return t('묶음 회전 · Shift로 15°씩 회전')
+    case 'bondSize':return t('점선 결합 · 드래그로 점 크기 조절')
+    case 'sampleSolo':return t('{0} · 이 입자만 이동', label)
+    case 'sampleOrbit':return t('{0} · 방향과 길이 조절', label)
     case 'surfaceGrip':return label+' · '+shape.hint
     case 'bedControl':return label+' · '+shape.hint
-    case 'bedEdge':return label+(shape.last?' · 블록 아래쪽 크기':' · 드래그로 위아래 두께 조절 · Alt로 아래층 밀기')
-    case 'blockFace':return label+' · 클릭해 구조 조절 · 우클릭으로 분할'
-    case 'periodCell':return label+' · 선택 후 경계를 드래그'
-    case 'periodBreak':return label+(shape.shared?' · Shift로 분리':' · 주변 경계에 맞춤')
-    case 'periodSize':return label+' 조절'
-    case 'timeTick':return label+' · 축을 따라 이동'
-    case 'naturalKnot':return label+' · Shift로 한 축에 고정'
-    case 'naturalItem':return label+' · 드래그로 이동 · Shift로 한 묶음에서 분리 이동'
-    case 'naturalAxis':return label+' · Shift로 비율 고정'
-    case 'treeCrown':return '잎이 시작하는 높이 조절'
-    case 'naturalSpread':return label+' · Shift로 수평 또는 수직 정렬'
-    case 'naturalCount':return '배열 끝을 끌어 개수 조절'
-    case 'grainDetail':return '표면의 굴곡 조절'
-    case 'cupStem':return label+' · 좌우로 위치, 위아래로 뚜껑 위 길이 조절'
-    case 'cupTip':return label+' · 위아래로 잠기는 깊이 조절'
-    case 'cupReading':return '온도계 액주 · 드래그로 표시 높이 조절'
-    case 'glassGraduations':return '위아래로 끌어 눈금 수 조절'
-    case 'glassClamp':return '클램프 높이와 지지대 위치 조절'
-    case 'glassBody':return label+' · 드래그로 용기 이동'
-    case 'glassRim':return label+' · 바닥을 고정하고 위아래로 조절'
-    case 'glassDepth':return label+' · 입구와 수면의 원근 조절'
-    case 'glassLevel':return label+' · Shift로 다른 용기에 맞추지 않고 이동'
-    case 'glassWidth':return label+' · 중심 기준으로 조절'
-    case 'glassBase':return label+' · 높이 조절'
-    case 'glassBed':return '퇴적 알갱이 크기 조절'
-    case 'glassTap':return shape.closed===undefined?'밸브 위치와 관의 높이 조절':'클릭으로 꼭지 열기 · 닫기, 드래그로 이동'
-    case 'glassLift':return '첨가물의 투입 높이 조절'
-    case 'glassRuler':return '치수선 위치 조절'
-    case 'stepPlateau':return label+' · 높이 조절 · Shift로 자유 이동'
-    case 'stepSeam':return label+' · 경계 이동 · Shift로 눈금 맞춤 해제'
-    case 'stepRamp':return label+' · 기울기 조절'
-    case 'windArrow':return label+' · '+formatSize(shape.angle)+'° · '+formatSize(shape.value)+(shape.barb?' · 풍향 회전':' · 회전과 세기')
+    case 'bedEdge':return label+(shape.last?t(' · 블록 아래쪽 크기'):t(' · 드래그로 위아래 두께 조절 · Alt로 아래층 밀기'))
+    case 'blockFace':return t('{0} · 클릭해 구조 조절 · 우클릭으로 분할', label)
+    case 'periodCell':return t('{0} · 선택 후 경계를 드래그', label)
+    case 'periodBreak':return label+(shape.shared?t(' · Shift로 분리'):t(' · 주변 경계에 맞춤'))
+    case 'periodSize':return t('{0} 조절', label)
+    case 'timeTick':return t('{0} · 축을 따라 이동', label)
+    case 'naturalKnot':return t('{0} · Shift로 한 축에 고정', label)
+    case 'naturalItem':return t('{0} · 드래그로 이동 · Shift로 한 묶음에서 분리 이동', label)
+    case 'naturalAxis':return t('{0} · Shift로 비율 고정', label)
+    case 'treeCrown':return t('잎이 시작하는 높이 조절')
+    case 'naturalSpread':return t('{0} · Shift로 수평 또는 수직 정렬', label)
+    case 'naturalCount':return t('배열 끝을 끌어 개수 조절')
+    case 'grainDetail':return t('표면의 굴곡 조절')
+    case 'cupStem':return t('{0} · 좌우로 위치, 위아래로 뚜껑 위 길이 조절', label)
+    case 'cupTip':return t('{0} · 위아래로 잠기는 깊이 조절', label)
+    case 'cupReading':return t('온도계 액주 · 드래그로 표시 높이 조절')
+    case 'glassGraduations':return t('위아래로 끌어 눈금 수 조절')
+    case 'glassClamp':return t('클램프 높이와 지지대 위치 조절')
+    case 'glassBody':return t('{0} · 드래그로 용기 이동', label)
+    case 'glassRim':return t('{0} · 바닥을 고정하고 위아래로 조절', label)
+    case 'glassDepth':return t('{0} · 입구와 수면의 원근 조절', label)
+    case 'glassLevel':return t('{0} · Shift로 다른 용기에 맞추지 않고 이동', label)
+    case 'glassWidth':return t('{0} · 중심 기준으로 조절', label)
+    case 'glassBase':return t('{0} · 높이 조절', label)
+    case 'glassBed':return t('퇴적 알갱이 크기 조절')
+    case 'glassTap':return shape.closed===undefined?t('밸브 위치와 관의 높이 조절'):t('클릭으로 꼭지 열기 · 닫기, 드래그로 이동')
+    case 'glassLift':return t('첨가물의 투입 높이 조절')
+    case 'glassRuler':return t('치수선 위치 조절')
+    case 'stepPlateau':return t('{0} · 높이 조절 · Shift로 자유 이동', label)
+    case 'stepSeam':return t('{0} · 경계 이동 · Shift로 눈금 맞춤 해제', label)
+    case 'stepRamp':return t('{0} · 기울기 조절', label)
+    case 'windArrow':return label+' · '+formatSize(shape.angle)+'° · '+formatSize(shape.value)+(shape.barb?t(' · 풍향 회전'):t(' · 회전과 세기'))
     case 'windPitch':return label+' · '+formatSize(shape.value)
-    case 'windSpeed':return label+' · 긴 깃 '+Math.floor(shape.count/shape.divisions)+'개 · 짧은 깃 '+shape.count%shape.divisions+'개'
-    case 'windSite':return label+' · 격자 기준 위치 보정'
-    case 'windScale':return label+(shape.tip?' · 모든 화살표의 배율':' · 위치')
-    case 'resizeSide':return label+(shape.page?' · Shift 비율 고정':' · Shift 비율 고정 · Alt 중심 기준')
-    case 'lineEnd':return label+' · Shift 45° 단위'
-    case 'fillet':return label+' · 안쪽으로 드래그'
-    case 'fontScale':return label+' · Shift 정수 단위'
-    case 'colorGrip':return label+(shape.mode==='point'||shape.mode==='radius'?' · Shift로 10%씩 조절':' · Shift로 15°씩 회전')
-    case 'lightSource':return label+' · 밝은 부분을 드래그하세요'
-    case 'dashPhase':return label+' · 선을 따라 패턴 이동'
-    case 'symbolRadius':return label+' · 중심에서 크기 변경'
-    case 'slopeContact':return label+' · 모서리나 가운데로 끌어 기준점 변경'
-    case 'slopeBody':return label+(shape.mode==='rail'?' · 경로를 따라 이동 · Shift로 분리':shape.mode==='rope'?' · 실 길이 조절 · Shift로 분리':' · 끌어서 이동')
-    case 'slopeWheel':return label+' · 중심을 끌어 축 옮기기'
-    case 'slopeNode':return label+' · 경로를 따라 위치 변경'
-    case 'slopeCut':return label+' · 끌어서 실 길이 조절'
-    case 'slopeGrade':return label+' · 끌어서 경사 조절 · Shift 15° 단위'
-    case 'slopeSize':return label+(['width','height'].includes(shape.mode)&&/너비|높이/.test(label)?' · Shift 비율 유지':' · 끌어서 조절')
-    case 'slopeStrip':return label+' · 경로 위에서 구간 이동'
-    case 'centromere':return label+' · 이동하거나 클릭해서 편집'
-    case 'armTip':return label+' · Shift로 15°씩 조절'
-    case 'armBend':return label+' · 양쪽으로 끌어서 휘기'
-    case 'geneBand':return label+' · 염색체를 따라 이동'
-    case 'cellCorner':return '세포막 곡률 · Shift로 타원 복원'
-    case 'spindlePole':return label+' · 방추사 연결점 이동'
-    case 'fiberGuide':return label+' · 아래 눈금과 연결된 표기도 이동'
-    case 'fiberLine':return label+' · 위아래로 끌기'
-    case 'fiberFeature':return label+' · 지점 또는 구간 가운데에 맞춤 · Shift로 해제'
-    case 'fiberTip':return label+' · 섬유 범위 조절'
-    case 'fiberScale':return '전체 눈금 간격 조절'
-    case 'pivot':return '회전축과 진자 전체 이동'
-    case 'bob':return label+' · Shift로 15°씩 회전'
-    case 'tether':return '실을 따라 끌어서 모든 위치의 길이 조절'
-    case 'railSlide':return label+(shape.sweep?' · Shift로 15°씩 회전':' · Shift로 10%씩 이동')
-    case 'railGap':return label+' · 접점과 치수 함께 변경'
-    case 'railResistor':return shape.radial?'끌어서 저항의 연결선 길이 변경':'끌어서 저항 위치 변경'
-    case 'fluxPole':return '양쪽을 함께 끌어 간격 조절'
-    case 'fluxEdge':return label+' · 양쪽 대칭 조절'
-    case 'fluxAnchor':return '선을 따라 연결점 이동'
-    case 'surfaceCharge':return '클릭으로 부호 반전 · 끌어서 표면과의 거리 조절'
-    case 'hanger':return label+(shape.peer?' · 양쪽 길이 연동':' · 위아래로 끌기')
-    case 'coilPitch':return '코일 간격을 끌어 감은 수 조절'
-    case 'standHook':return '가로대를 따라 걸이 이동'
-    case 'clamp':return '스탠드 높이 조절'
-    case 'pulleyRim':return '끌어서 반지름 변경 · 클릭해서 실 길이 연동 '+(shape.linked?'해제':'설정')
-    case 'springEnd':return '용수철저울의 아래 고리를 끌어 늘리기'
-    case 'platform':return '저울판 너비 조절'
-    case 'scalePanel':return shape.movable?'표시창 기둥 위치와 높이':'표시창 너비 조절'
-    case 'magnetSplit':return '클릭해서 N극과 S극 교환 · 끌어서 경계 이동'
-    case 'endCap':return '원기둥 단면의 깊이'
-    case 'liquidLevel':return label+(shape.peer?' · 두 액면 연동':' · 상하로 이동')
-    case 'tubeMouth':return label+' · 높이 '+formatSize(shape.height)
-    case 'tubeSpan':return label+' · 관 사이 거리 '+formatSize(Math.abs(shape.other))
-    case 'deviceBody':return label+(shape.support?' · '+shape.support+' 위에 연결됨':' · 끌어서 이동')
-    case 'deviceDepth':return '뒷모서리를 끌어 원근 조절 · Shift로 15°씩 회전'
-    case 'cablePlug':return label+' · 장치 단자로 끌어서 연결'
-    case 'stateNode':return label+'  ('+formatSize(shape.x)+', '+formatSize(shape.y)+')'+(shape.linked.length?' · 연결된 축 함께 이동':'')
-    case 'pathArrow':return '클릭해서 방향 전환 · 끌어서 화살촉 이동'
-    case 'axisCross':return label+' · '+formatSize(shape.value)+' · Shift 눈금 맞춤 · Ctrl/⌘ 자유 이동'
+    case 'windSpeed':return t('{0} · 긴 깃 {1}개 · 짧은 깃 {2}개', label, Math.floor(shape.count/shape.divisions), shape.count%shape.divisions)
+    case 'windSite':return t('{0} · 격자 기준 위치 보정', label)
+    case 'windScale':return label+(shape.tip?t(' · 모든 화살표의 배율'):t(' · 위치'))
+    case 'resizeSide':return label+(shape.page?t(' · Shift 비율 고정'):t(' · Shift 비율 고정 · Alt 중심 기준'))
+    case 'lineEnd':return t('{0} · Shift 45° 단위', label)
+    case 'fillet':return t('{0} · 안쪽으로 드래그', label)
+    case 'fontScale':return t('{0} · Shift 정수 단위', label)
+    case 'colorGrip':return label+(shape.mode==='point'||shape.mode==='radius'?t(' · Shift로 10%씩 조절'):t(' · Shift로 15°씩 회전'))
+    case 'lightSource':return t('{0} · 밝은 부분을 드래그하세요', label)
+    case 'dashPhase':return t('{0} · 선을 따라 패턴 이동', label)
+    case 'symbolRadius':return t('{0} · 중심에서 크기 변경', label)
+    case 'slopeContact':return t('{0} · 모서리나 가운데로 끌어 기준점 변경', label)
+    case 'slopeBody':return label+(shape.mode==='rail'?t(' · 경로를 따라 이동 · Shift로 분리'):shape.mode==='rope'?t(' · 실 길이 조절 · Shift로 분리'):t(' · 끌어서 이동'))
+    case 'slopeWheel':return t('{0} · 중심을 끌어 축 옮기기', label)
+    case 'slopeNode':return t('{0} · 경로를 따라 위치 변경', label)
+    case 'slopeCut':return t('{0} · 끌어서 실 길이 조절', label)
+    case 'slopeGrade':return t('{0} · 끌어서 경사 조절 · Shift 15° 단위', label)
+    case 'slopeSize':return label+(['width','height'].includes(shape.mode)&&/너비|높이|width|height/i.test(label)?t(' · Shift 비율 유지'):t(' · 끌어서 조절'))
+    case 'slopeStrip':return t('{0} · 경로 위에서 구간 이동', label)
+    case 'centromere':return t('{0} · 이동하거나 클릭해서 편집', label)
+    case 'armTip':return t('{0} · Shift로 15°씩 조절', label)
+    case 'armBend':return t('{0} · 양쪽으로 끌어서 휘기', label)
+    case 'geneBand':return t('{0} · 염색체를 따라 이동', label)
+    case 'cellCorner':return t('세포막 곡률 · Shift로 타원 복원')
+    case 'spindlePole':return t('{0} · 방추사 연결점 이동', label)
+    case 'fiberGuide':return t('{0} · 아래 눈금과 연결된 표기도 이동', label)
+    case 'fiberLine':return t('{0} · 위아래로 끌기', label)
+    case 'fiberFeature':return t('{0} · 지점 또는 구간 가운데에 맞춤 · Shift로 해제', label)
+    case 'fiberTip':return t('{0} · 섬유 범위 조절', label)
+    case 'fiberScale':return t('전체 눈금 간격 조절')
+    case 'pivot':return t('회전축과 진자 전체 이동')
+    case 'bob':return t('{0} · Shift로 15°씩 회전', label)
+    case 'tether':return t('실을 따라 끌어서 모든 위치의 길이 조절')
+    case 'railSlide':return label+(shape.sweep?t(' · Shift로 15°씩 회전'):t(' · Shift로 10%씩 이동'))
+    case 'railGap':return t('{0} · 접점과 치수 함께 변경', label)
+    case 'railResistor':return shape.radial?t('끌어서 저항의 연결선 길이 변경'):t('끌어서 저항 위치 변경')
+    case 'fluxPole':return t('양쪽을 함께 끌어 간격 조절')
+    case 'fluxEdge':return t('{0} · 양쪽 대칭 조절', label)
+    case 'fluxAnchor':return t('선을 따라 연결점 이동')
+    case 'surfaceCharge':return t('클릭으로 부호 반전 · 끌어서 표면과의 거리 조절')
+    case 'hanger':return label+(shape.peer?t(' · 양쪽 길이 연동'):t(' · 위아래로 끌기'))
+    case 'coilPitch':return t('코일 간격을 끌어 감은 수 조절')
+    case 'standHook':return t('가로대를 따라 걸이 이동')
+    case 'clamp':return t('스탠드 높이 조절')
+    case 'pulleyRim':return t('끌어서 반지름 변경 · 클릭해서 실 길이 연동 {0}', (shape.linked?t('해제'):t('설정')))
+    case 'springEnd':return t('용수철저울의 아래 고리를 끌어 늘리기')
+    case 'platform':return t('저울판 너비 조절')
+    case 'scalePanel':return shape.movable?t('표시창 기둥 위치와 높이'):t('표시창 너비 조절')
+    case 'magnetSplit':return t('클릭해서 N극과 S극 교환 · 끌어서 경계 이동')
+    case 'endCap':return t('원기둥 단면의 깊이')
+    case 'liquidLevel':return label+(shape.peer?t(' · 두 액면 연동'):t(' · 상하로 이동'))
+    case 'tubeMouth':return t('{0} · 높이 {1}', label, formatSize(shape.height))
+    case 'tubeSpan':return t('{0} · 관 사이 거리 {1}', label, formatSize(Math.abs(shape.other)))
+    case 'deviceBody':return label+(shape.support?t(' · {0} 위에 연결됨', shape.support):t(' · 끌어서 이동'))
+    case 'deviceDepth':return t('뒷모서리를 끌어 원근 조절 · Shift로 15°씩 회전')
+    case 'cablePlug':return t('{0} · 장치 단자로 끌어서 연결', label)
+    case 'stateNode':return label+'  ('+formatSize(shape.x)+', '+formatSize(shape.y)+')'+(shape.linked.length?t(' · 연결된 축 함께 이동'):'')
+    case 'pathArrow':return t('클릭해서 방향 전환 · 끌어서 화살촉 이동')
+    case 'axisCross':return t('{0} · {1} · Shift 눈금 맞춤 · Ctrl/⌘ 자유 이동', label, formatSize(shape.value))
     case 'plotSide':return label+' · '+formatSize(shape.offset)
     case 'axisFoot':return label+'  '+formatSize(shape.value)
-    case 'axisOrigin':return '원점을 끌어 그래프 이동'
-    case 'intrusionEdge':return label+' · 당겨 한쪽만 조절 · Shift로 중심 유지'
-    case 'intrusionPin':return label+(shape.edge?' · 다른 경계로 끌기 · Shift 높이 고정':' · 휘기 · Shift 수평')
-    case 'faultLine':return '단층 · 좌우로 이동 · 선택하면 낙차와 양 끝을 바꿀 수 있습니다'
-    case 'faultPin':return label+' · 경계나 측면으로 끌기 · Shift 수직'
-    case 'faultShift':return '오른쪽 지층을 위아래로 이동 · Shift로 5씩'
-    case 'bedLine':return label+' · 위아래로 이동 · 선택해 굴곡과 경사 편집'
-    case 'bedEnd':return label+' · 세로로 끌어 경사 조절'
-    case 'inkGrip':return label+(shape.mode==='angle'?' · Shift로 15°씩 회전':shape.mode==='origin'?' · 끌어 무늬 이동 · Shift로 한 방향만':' · 끌어 간격 조절 · Shift로 정수 맞춤')
-    case 'gradientStop':return shape.radial?'방사형 그라데이션의 시작점':'그라데이션 회전 · Shift로 15°씩 조절'
-    case 'contourPath':return label+(shape.group?' · '+shape.group+' 함께 이동':' · 끌어서 이동')
+    case 'axisOrigin':return t('원점을 끌어 그래프 이동')
+    case 'intrusionEdge':return t('{0} · 당겨 한쪽만 조절 · Shift로 중심 유지', label)
+    case 'intrusionPin':return label+(shape.edge?t(' · 다른 경계로 끌기 · Shift 높이 고정'):t(' · 휘기 · Shift 수평'))
+    case 'faultLine':return t('단층 · 좌우로 이동 · 선택하면 낙차와 양 끝을 바꿀 수 있습니다')
+    case 'faultPin':return t('{0} · 경계나 측면으로 끌기 · Shift 수직', label)
+    case 'faultShift':return t('오른쪽 지층을 위아래로 이동 · Shift로 5씩')
+    case 'bedLine':return t('{0} · 위아래로 이동 · 선택해 굴곡과 경사 편집', label)
+    case 'bedEnd':return t('{0} · 세로로 끌어 경사 조절', label)
+    case 'inkGrip':return label+(shape.mode==='angle'?t(' · Shift로 15°씩 회전'):shape.mode==='origin'?t(' · 끌어 무늬 이동 · Shift로 한 방향만'):t(' · 끌어 간격 조절 · Shift로 정수 맞춤'))
+    case 'gradientStop':return shape.radial?t('방사형 그라데이션의 시작점'):t('그라데이션 회전 · Shift로 15°씩 조절')
+    case 'contourPath':return label+(shape.group?t(' · {0} 함께 이동', shape.group):t(' · 끌어서 이동'))
     case 'curveCenter':return label
-    case 'curveAdd':return '점 추가 · 끌어서 새 점 이동'
-    case 'curveKnot':return shape.data?label+'   ('+formatSize(shape.data.x)+', '+formatSize(shape.data.y)+')'+(shape.data.linkX&&shape.data.linkY?' · X와 Y 연결':shape.data.linkX?' · X값 연결':shape.data.linkY?' · Y값 연결':''):label+(focus?.startsWith('knots:')?' · 더블클릭으로 모서리와 곡선 전환':' · 끌어서 점 이동')
-    case 'curveTangent':return label+' · Shift 15° 회전 · Alt 한쪽만 변경'
-    case 'waveHeight':return shape.amplitude!==undefined?'진폭 '+formatSize(shape.amplitude):'진폭 '+formatSize(shape.height)+' · 파고 '+formatSize(shape.height*2)
-    case 'wavePeriod':return shape.period!==undefined?'주기 '+formatSize(shape.period)+(shape.fraction&&shape.fraction<1?' · 1/'+Math.round(1/shape.fraction)+'주기 표시':''):'파장 '+formatSize(shape.length)
-    case 'waterParticle':return label+' · Shift로 ¼ 주기씩 이동'
-    case 'sounding':return label+' · 수심 '+formatSize(shape.depth)
-    case 'soundMouth':return '눌러서 방향 변경 · 끌어서 나팔 길이 조절'
-    case 'soundArc':return (shape.gap?'첫 파면 거리 ':'음파 간격 ')+formatSize(shape.pitch)
-    case 'soundSpread':return '음파 호의 각도 '+formatSize(shape.spread*2)+'°'
-    case 'waveFront':return label+(shape.move?' · 파원 이동':' · λ '+formatSize(shape.spacing)+' · 끌어서 파장 조절')
-    case 'wavePoint':return label+(shape.mode==='free'?' · Shift로 파면에 연결':shape.mode==='joint'?' · 교점으로 이동 · Shift로 분리':' · 파면 위 이동 · Shift로 분리')
-    case 'waveSource':return label+' · 끌어서 파원 이동'
-    case 'waveEdge':return label+' · 끌어서 매질 두께 조절'
-    case 'fringeAnchor':return '기준 밝은 띠를 끌어서 무늬 이동'
-    case 'fringePitch':return '무늬 간격 '+formatSize(shape.period)
-    case 'sample':return label+' · '+formatSize(shape.order)+'차 · Shift로 반 주기씩 이동'
+    case 'curveAdd':return t('점 추가 · 끌어서 새 점 이동')
+    case 'curveKnot':return shape.data?label+'   ('+formatSize(shape.data.x)+', '+formatSize(shape.data.y)+')'+(shape.data.linkX&&shape.data.linkY?t(' · X와 Y 연결'):shape.data.linkX?t(' · X값 연결'):shape.data.linkY?t(' · Y값 연결'):''):label+(focus?.startsWith('knots:')?t(' · 더블클릭으로 모서리와 곡선 전환'):t(' · 끌어서 점 이동'))
+    case 'curveTangent':return t('{0} · Shift 15° 회전 · Alt 한쪽만 변경', label)
+    case 'waveHeight':return shape.amplitude!==undefined?t('진폭 {0}', formatSize(shape.amplitude)):t('진폭 {0} · 파고 {1}', formatSize(shape.height), formatSize(shape.height*2))
+    case 'wavePeriod':return shape.period!==undefined?t('주기 {0}{1}', formatSize(shape.period), (shape.fraction&&shape.fraction<1?t(' · 1/{0}주기 표시', Math.round(1/shape.fraction)):'')):t('파장 {0}', formatSize(shape.length))
+    case 'waterParticle':return t('{0} · Shift로 ¼ 주기씩 이동', label)
+    case 'sounding':return t('{0} · 수심 {1}', label, formatSize(shape.depth))
+    case 'soundMouth':return t('눌러서 방향 변경 · 끌어서 나팔 길이 조절')
+    case 'soundArc':return (shape.gap?t('첫 파면 거리 '):t('음파 간격 '))+formatSize(shape.pitch)
+    case 'soundSpread':return t('음파 호의 각도 {0}°', formatSize(shape.spread*2))
+    case 'waveFront':return label+(shape.move?t(' · 파원 이동'):t(' · λ {0} · 끌어서 파장 조절', formatSize(shape.spacing)))
+    case 'wavePoint':return label+(shape.mode==='free'?t(' · Shift로 파면에 연결'):shape.mode==='joint'?t(' · 교점으로 이동 · Shift로 분리'):t(' · 파면 위 이동 · Shift로 분리'))
+    case 'waveSource':return t('{0} · 끌어서 파원 이동', label)
+    case 'waveEdge':return t('{0} · 끌어서 매질 두께 조절', label)
+    case 'fringeAnchor':return t('기준 밝은 띠를 끌어서 무늬 이동')
+    case 'fringePitch':return t('무늬 간격 {0}', formatSize(shape.period))
+    case 'sample':return t('{0} · {1}차 · Shift로 반 주기씩 이동', label, formatSize(shape.order))
     case 'slitSpacing':return label+' · '+formatSize(shape.value)
-    case 'benchPart':return label+' · 광축 위 위치 '+formatSize(shape.at)
-    case 'heightTip':return '끝을 끌어 높이 조절 · 클릭해서 방향 반전'
-    case 'focalPoint':return '초점거리 '+formatSize(shape.distance)+' · 양쪽 초점 함께 이동'
-    case 'noteEnd':return label+' · Shift로 15°씩 회전'
-    case 'opticalPoint':return label+(shape.surface?' · '+shape.surface+' 위에서 이동':' · 끌어서 이동')
-    case 'rayHead':return '클릭해서 광선 반전 · 끌어서 화살촉 이동'
-    case 'angleArc':return formatSize(Math.abs(shape.sweep))+'° · 끌어서 호 크기 조절'
+    case 'benchPart':return t('{0} · 광축 위 위치 {1}', label, formatSize(shape.at))
+    case 'heightTip':return t('끝을 끌어 높이 조절 · 클릭해서 방향 반전')
+    case 'focalPoint':return t('초점거리 {0} · 양쪽 초점 함께 이동', formatSize(shape.distance))
+    case 'noteEnd':return t('{0} · Shift로 15°씩 회전', label)
+    case 'opticalPoint':return label+(shape.surface?t(' · {0} 위에서 이동', shape.surface):t(' · 끌어서 이동'))
+    case 'rayHead':return t('클릭해서 광선 반전 · 끌어서 화살촉 이동')
+    case 'angleArc':return t('{0}° · 끌어서 호 크기 조절', formatSize(Math.abs(shape.sweep)))
     case 'normalEnd':return label+' · '+formatSize(shape.length)
-    case 'emitter':return '광원 길이 '+formatSize(shape.length)
-    case 'track':return '수평면 전체 이동'
-    case 'sliderBody':return label+(shape.linked?' · 붙은 물체 함께 이동':' · 수평 이동')
-    case 'motionArrow':return '클릭해서 반전 · 끝을 끌어 길이 조절'
-    case 'motionInterval':return label+' · 양 끝을 끌어 구간 조절'
-    case 'spring':return '용수철 '+shape.coils+'회 · 끌어서 폭 조절'
-    case 'turn':return '곡선 반지름 '+formatSize(shape.radius)
-    case 'bond':return ['','단일','이중','삼중'][shape.order]+' 결합 · 클릭해서 차수 변경'
-    case 'chemicalSite':return label+' · '+({stretch:'원자 간격',move:'분자 이동',branch:'가지 이동'})[shape.action]
-    case 'lonePair':return label+(shape.present?' 빼기':' 넣기')
-    case 'addBranch':return label+' · 끌어서 배치'
-    case 'shell':return '전자 '+shape.electrons+'개 · 반지름 '+Number(shape.radius.toFixed(1))
-    case 'electron':return (shape.present?'전자 빼기':'전자 채우기')+' · 끌어서 회전'
-    case 'sharedPair':return '공유 전자쌍 '+shape.count+'개 · 끌어서 간격 조정'
+    case 'emitter':return t('광원 길이 {0}', formatSize(shape.length))
+    case 'track':return t('수평면 전체 이동')
+    case 'sliderBody':return label+(shape.linked?t(' · 붙은 물체 함께 이동'):t(' · 수평 이동'))
+    case 'motionArrow':return t('클릭해서 반전 · 끝을 끌어 길이 조절')
+    case 'motionInterval':return t('{0} · 양 끝을 끌어 구간 조절', label)
+    case 'spring':return t('용수철 {0}회 · 끌어서 폭 조절', shape.coils)
+    case 'turn':return t('곡선 반지름 {0}', formatSize(shape.radius))
+    case 'bond':return t('{0} 결합 · 클릭해서 차수 변경', ['',t('단일'),t('이중'),t('삼중')][shape.order])
+    case 'chemicalSite':return label+' · '+({stretch:t('원자 간격'),move:t('분자 이동'),branch:t('가지 이동')})[shape.action]
+    case 'lonePair':return label+(shape.present?t(' 빼기'):t(' 넣기'))
+    case 'addBranch':return t('{0} · 끌어서 배치', label)
+    case 'shell':return t('전자 {0}개 · 반지름 {1}', shape.electrons, Number(shape.radius.toFixed(1)))
+    case 'electron':return t('{0} · 끌어서 회전', (shape.present?t('전자 빼기'):t('전자 채우기')))
+    case 'sharedPair':return t('공유 전자쌍 {0}개 · 끌어서 간격 조정', shape.count)
     case 'gap':return label+' · '+Number(shape.width.toFixed(1))
-    case 'wavelength':return '기준 파장 '+shape.value
-    case 'spectralLine':return 'λ '+shape.value+(shape.locked?' · 기준선 연결':'')
+    case 'wavelength':return t('기준 파장 {0}', shape.value)
+    case 'spectralLine':return 'λ '+shape.value+(shape.locked?t(' · 기준선 연결'):'')
     case 'level':return label+'  '+Number(shape.value.toFixed(1))
     case 'radialLevel':return label+'  '+Number(shape.radius.toFixed(1))
-    case 'transition':return shape.from+(shape.double?' ↔ ':' → ')+shape.to+' · 끌어서 '+(shape.radial?'각도':'위치')+' 조절'
-    case 'transitionEnd':return shape.level+' · 다른 준위에 놓기'+(shape.tip?' · 클릭해서 반전':'')
-    case 'photon':return (shape.incoming?'입사':'방출')+' · 클릭해서 방향 전환'
+    case 'transition':return t('{0}{1}{2} · 끌어서 {3} 조절', shape.from, (shape.double?' ↔ ':' → '), shape.to, (shape.radial?t('각도'):t('위치')))
+    case 'transitionEnd':return t('{0} · 다른 준위에 놓기{1}', shape.level, (shape.tip?t(' · 클릭해서 반전'):''))
+    case 'photon':return t('{0} · 클릭해서 방향 전환', (shape.incoming?t('입사'):t('방출')))
     case 'particle':return label+'  ('+Number(shape.x.toFixed(3))+', '+Number(shape.y.toFixed(3))+')'
-    case 'rippleHeight':return '마루를 끌어 진폭 변경'
-    case 'ripplePitch':return '한 파장 너비를 끌어 물결 수 변경'
-    case 'vectorTrail':return label+' · 벡터 방향으로 이동'
-    case 'vector':return '길이 '+Number(shape.value.toFixed(3))+' · '+Number((-shape.angle).toFixed(1))+'°'
+    case 'rippleHeight':return t('마루를 끌어 진폭 변경')
+    case 'ripplePitch':return t('한 파장 너비를 끌어 물결 수 변경')
+    case 'vectorTrail':return t('{0} · 벡터 방향으로 이동', label)
+    case 'vector':return t('길이 {0} · {1}°', Number(shape.value.toFixed(3)), Number((-shape.angle).toFixed(1)))
     case 'axis':return label+'  '+Number(shape.value.toFixed(2))
-    case 'parallelArrow':return '당겨서 '+shape.count+'개 화살표 회전 · 클릭해서 반전'
-    case 'momentNeedle':return '끌어서 방향 조절 · 클릭해서 '+(shape.angle===null?'표시':'숨기기')
-    case 'fieldCell':return label+(shape.visible?' · 클릭해서 숨기기':' · 클릭해서 표시')
-    case 'fieldSign':return '클릭해서 자기장 방향 전환'
-    case 'current':return '클릭해서 전류 반전 · 끌어서 이동'
+    case 'parallelArrow':return t('당겨서 {0}개 화살표 회전 · 클릭해서 반전', shape.count)
+    case 'momentNeedle':return t('끌어서 방향 조절 · 클릭해서 {0}', (shape.angle===null?t('표시'):t('숨기기')))
+    case 'fieldCell':return label+(shape.visible?t(' · 클릭해서 숨기기'):t(' · 클릭해서 표시'))
+    case 'fieldSign':return t('클릭해서 자기장 방향 전환')
+    case 'current':return t('클릭해서 전류 반전 · 끌어서 이동')
     case 'orbit':return label+'  '+Math.round(shape.rx)+' × '+Math.round(shape.ry)
     case 'semiaxis':return label+'  '+Number(shape.length.toFixed(1))
     case 'body':return label+(shape.angle===undefined?'':'  '+Number(shape.angle.toFixed(1))+'°')
-    case 'direction':return '클릭해서 방향 반전 · '+Number(shape.value.toFixed(1))+'°'
+    case 'direction':return t('클릭해서 방향 반전 · {0}°', Number(shape.value.toFixed(1)))
     case 'rotate':
     case 'sector':return label+'  '+Number(shape.value.toFixed(1))+'°'
     case 'beakerLip':
     case 'beakerRadius':return label+' '+formatSize(shape.value)
-    case 'divider':return shape.liquid?'채운 높이 '+formatSize((1-shape.fraction)*100)+'%':label+'  '+Number((shape.fraction*100).toFixed(1))+'%'+(shape.locked?' · 고정 장치':'')
-    case 'valve':return (shape.open?'닫기':'열기')+' · 끌어서 위치 조절'
+    case 'divider':return shape.liquid?t('채운 높이 {0}%', formatSize((1-shape.fraction)*100)):label+'  '+Number((shape.fraction*100).toFixed(1))+'%'+(shape.locked?t(' · 고정 장치'):'')
+    case 'valve':return t('{0} · 끌어서 위치 조절', (shape.open?t('닫기'):t('열기')))
     case 'vessel':return label+'  '+Math.round(shape.width)+' × '+Math.round(shape.height)
     case 'radius':return label+'  '+Number(shape.radius.toFixed(1))
     default:return label
@@ -1007,25 +1008,25 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'bubbleTip':return '↔ '+formatSize(-s.dx)+'  ↕ '+formatSize(-s.dy)
     case 'bubbleBase':return formatSize(s.at*100)+'%'
     case 'boxRound':return 'R '+formatSize(s.radius)
-    case 'strokeControl':return formatSize(s.value)+(s.mode==='coils'?'회':'')
+    case 'strokeControl':return formatSize(s.value)+(s.mode==='coils'?t('회'):'')
     case 'columnGroup':
     case 'columnBreak':return formatSize(s.value*100)+'%'
-    case 'keySwatch':return s.position+'번째'
-    case 'calloutEnd':return s.row ? s.row+'행' : formatSize(s.length)
+    case 'keySwatch':return t('{0}번째', s.position)
+    case 'calloutEnd':return s.row ? t('{0}행', s.row) : formatSize(s.length)
     case 'categoryNotch':return formatSize(s.length)
     case 'keyWidth':return formatSize(s.width)
     case 'columnLegend':return xy
     case 'timeArc':
     case 'timeEnd':return xy
     case 'timeBend':return formatSize(s.value)+'°'+(s.radius?' · R '+formatSize(s.radius):'')
-    case 'timeHeight':return '높이 '+formatSize(s.rise)+' · 가로 '+formatSize(s.sway)
+    case 'timeHeight':return t('높이 {0} · 가로 {1}', formatSize(s.rise), formatSize(s.sway))
     case 'timeVector':return formatSize(Math.abs(s.length))+' · '+degree(s.angle)
-    case 'timeSample':return (s.peak?'최고점 · ':'')+formatSize(s.time*100)+'%'
+    case 'timeSample':return (s.peak?t('최고점 · '):'')+formatSize(s.time*100)+'%'
     case 'timeContact':return formatSize(s.angle)+'°'
     case 'timeRadius':return 'R '+formatSize(s.value)
     case 'rulerSpine':
     case 'rangeLink':return xy
-    case 'rangeBand':return '거리 '+formatSize(s.offset)
+    case 'rangeBand':return t('거리 {0}', formatSize(s.offset))
     case 'rulerMark':
     case 'rulerTip':
     case 'markSize':
@@ -1035,8 +1036,8 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'typeSpacing':return formatSize(s.value)
     case 'radarGrip':return formatSize(s.value)+(s.part==='rotate'?'°':s.part==='edge'?'%':'')
     case 'bubbleCenter':return '('+formatSize(s.x)+', '+formatSize(s.y)+')'+(s.fixed?'':' · '+formatSize(s.value))
-    case 'bubbleRadius':return (s.fixed?'점 반지름 ':s.scale?'기준 반지름 ':'크기 값 ')+formatSize(s.value)
-    case 'comboAnchor':return Number.isInteger(s.at)?s.title:formatSize(s.at+1)+'번째'
+    case 'bubbleRadius':return (s.fixed?t('점 반지름 '):s.scale?t('기준 반지름 '):t('크기 값 '))+formatSize(s.value)
+    case 'comboAnchor':return Number.isInteger(s.at)?s.title:t('{0}번째', formatSize(s.at+1))
     case 'comboNode':
     case 'comboLimit':
     case 'columnWidth':
@@ -1045,25 +1046,25 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'columnBody':return s.share===undefined?formatSize(s.value):formatSize(s.share)+'% · '+formatSize(s.value)
     case 'valueEdge':return s.share===undefined?formatSize(s.value):formatSize(s.share)+'%  ↔  '+formatSize(s.other??0)+'%'
     case 'frameCorner':return formatSize(s.w)+' × '+formatSize(s.h)
-    case 'legendSort':return s.rank+'번'
+    case 'legendSort':return t('{0}번', s.rank)
     case 'stripBand':return formatSize(s.from)+' – '+formatSize(s.to)
     case 'stripEdge':
     case 'stripReading':case 'stripPointer':
-    case 'stripSite':return '위치 '+formatSize(s.value)
-    case 'stripSpan':return '간격 '+formatSize(s.gap)
-    case 'stripEnd':return (s.bound?'연결 ':'위치 ')+formatSize(s.value)
-    case 'stripRungs':return s.count+'칸'
-    case 'cladeLabel':return s.name+' · '+s.index+'번째'
-    case 'cladeNode':return '높이 '+formatSize(s.value)+' · 말단 '+s.count+'개'
-    case 'siteSlot':return s.enabled?'있음':'없음'
+    case 'stripSite':return t('위치 {0}', formatSize(s.value))
+    case 'stripSpan':return t('간격 {0}', formatSize(s.gap))
+    case 'stripEnd':return (s.bound?t('연결 '):t('위치 '))+formatSize(s.value)
+    case 'stripRungs':return t('{0}칸', s.count)
+    case 'cladeLabel':return t('{0} · {1}번째', s.name, s.index)
+    case 'cladeNode':return t('{0}{1} · 말단 {2}개', (s.horizontal?t('너비 '):t('높이 ')), formatSize(s.value), s.count)
+    case 'siteSlot':return s.enabled?t('있음'):t('없음')
     case 'filamentEdge':return formatSize(s.length)+' · '+formatSize(s.ratio*100)+'%'
     case 'columnGrip':return formatSize(s.value)
-    case 'rowInterval':return s.count?s.count+'줄':formatSize(s.value)
-    case 'flowSpacing':return '간격 '+formatSize(s.separation)
+    case 'rowInterval':return s.count?t('{0}줄', s.count):formatSize(s.value)
+    case 'flowSpacing':return t('간격 {0}', formatSize(s.separation))
     case 'flowJunction':return formatSize(s.value*100)+'%'
     case 'flowNode':return s.angle===undefined?xy:degree(s.angle)
-    case 'flowLine':return s.pair?'이동 '+formatSize(s.offset??0)+' · 간격 '+formatSize(s.pair):s.radius?'R '+formatSize(s.radius):'길이 '+formatSize(s.length)
-    case 'flowPort':return '놓을 도형을 선택하세요'
+    case 'flowLine':return s.pair?t('이동 {0} · 간격 {1}', formatSize(s.offset??0), formatSize(s.pair)):s.radius?'R '+formatSize(s.radius):t('길이 {0}', formatSize(s.length))
+    case 'flowPort':return t('놓을 도형을 선택하세요')
     case 'flowDock':return s.name
     case 'flowWave':return Math.round(s.depth*1000)/10+'%'
     case 'flowBend':return formatSize(s.value)
@@ -1076,12 +1077,12 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'cellMolecule':return degree(-s.angle)+'   '+formatSize(s.length)
     case 'latticeSite':return 'X '+formatSize(s.x)+'  Y '+formatSize(s.y)
     case 'latticeBond':return formatSize(s.length)
-    case 'latticeLayer':return s.count+'층   '+formatSize(s.length)
+    case 'latticeLayer':return t('{0}층   {1}', s.count, formatSize(s.length))
     case 'latticeWidth':return formatSize(s.width)
     case 'latticeScale':return formatSize(s.value*100)+'%'
     case 'tetraTile':return xy
     case 'tetraOxygen':return 'ΔX '+formatSize(s.dx)+'  ΔY '+formatSize(s.dy)
-    case 'tetraRepeat':return s.value+(s.rows?'단':'줄')
+    case 'tetraRepeat':return s.value+(s.rows?t('단'):t('줄'))
     case 'tetraPitch':return formatSize(s.value)
     case 'ringSlice':return formatSize(s.share*100)+'%'
     case 'ringSeam':return s.role==='divider'?formatSize(s.value*100)+'%':degree(s.value)
@@ -1097,9 +1098,9 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'cloudRadius':return 'R '+formatSize(s.value)
     case 'cloudSpread':return formatSize(s.value*100)+'%'
     case 'cloudAxis':return formatSize(s.length)+'   '+degree(s.angle)
-    case 'spinBox':return s.value||'빈 칸'
+    case 'spinBox':return s.value||t('빈 칸')
     case 'spinArrow':return s.up?'↑':'↓'
-    case 'spinAdd':return s.up?'↑ 추가':'↓ 추가'
+    case 'spinAdd':return s.up?t('↑ 추가'):t('↓ 추가')
     case 'spinGap':return formatSize(s.gap)
     case 'spinEdge':return formatSize(s.value)
     case 'sampleFrame':return formatSize(s.w)+' × '+formatSize(s.h)
@@ -1110,37 +1111,37 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'bondSize':return formatSize(s.dot)
     case 'sampleSolo':return xy
     case 'sampleOrbit':return degree(s.angle)+'   '+formatSize(s.r)
-    case 'surfaceGrip':return (s.part==='site'?'조각 ':'')+formatSize(s.value)+(s.unit??'')
+    case 'surfaceGrip':return (s.part==='site'?t('조각 '):'')+formatSize(s.value)+(s.unit??'')
     case 'bedControl':return formatSize(s.value)+(s.aux!==undefined?' × '+formatSize(s.aux):s.part==='curve'?'%':'')
-    case 'bedEdge':return '두께 '+formatSize(s.thickness)
+    case 'bedEdge':return t('두께 {0}', formatSize(s.thickness))
     case 'blockFace':return s.name
     case 'periodCell':return formatSize(s.from)+' – '+formatSize(s.to)
-    case 'periodBreak':return (s.shared?'공유 경계 ':'경계 ')+formatSize(s.value)
+    case 'periodBreak':return (s.shared?t('공유 경계 '):t('경계 '))+formatSize(s.value)
     case 'periodSize':case 'timeTick':return formatSize(s.value)
     case 'naturalKnot':return (s.index+1)+' / '+s.length+' · '+formatSize(h.x)+', '+formatSize(h.y)
-    case 'naturalItem':return s.copies>1?s.copies+'개 · '+formatSize(h.x)+', '+formatSize(h.y):formatSize(h.x)+', '+formatSize(h.y)
+    case 'naturalItem':return s.copies>1?t('{0}개 · {1}, {2}', s.copies, formatSize(h.x), formatSize(h.y)):formatSize(h.x)+', '+formatSize(h.y)
     case 'naturalAxis':return formatSize(s.size)
     case 'treeCrown':case 'grainDetail':return formatSize(s.value*100)+'%'
-    case 'naturalCount':return s.count+'개'
-    case 'naturalSpread':return '간격 '+formatSize(Math.hypot(s.dx,s.dy))
+    case 'naturalCount':return t('{0}개', s.count)
+    case 'naturalSpread':return t('간격 {0}', formatSize(Math.hypot(s.dx,s.dy)))
     case 'cupStem':return Math.round(s.lift*100)+'%'
-    case 'cupTip':return Math.round(s.depth*100)+'% · '+(s.immersed?'액체 안':'액체 밖')
+    case 'cupTip':return Math.round(s.depth*100)+'% · '+(s.immersed?t('액체 안'):t('액체 밖'))
     case 'cupReading':return Math.round(s.value*100)+'%'
-    case 'glassGraduations':return s.count+'칸'
+    case 'glassGraduations':return t('{0}칸', s.count)
     case 'glassClamp':return formatSize(s.width)
     case 'glassBody':return formatSize(s.w)+' × '+formatSize(s.h)
     case 'glassRim':return formatSize(s.dy)
     case 'glassDepth':return formatSize(s.depth)
-    case 'glassLevel':return (s.bed?'퇴적층 ':'수면 ')+formatSize(s.value*100)+'%'
+    case 'glassLevel':return (s.bed?t('퇴적층 '):t('수면 '))+formatSize(s.value*100)+'%'
     case 'glassWidth':return formatSize(s.r*(s.wall?1:2))
     case 'glassBase':return formatSize(s.h)
     case 'glassBed':return formatSize(s.size)
-    case 'glassTap':return s.closed===undefined?formatSize(s.value*100)+'%':s.closed?'닫힘':'열림'
+    case 'glassTap':return s.closed===undefined?formatSize(s.value*100)+'%':s.closed?t('닫힘'):t('열림')
     case 'glassLift':return formatSize(s.lift)
     case 'glassRuler':return formatSize(s.height)
-    case 'stepPlateau':return formatSize(s.from)+' – '+formatSize(s.to)+'   높이 '+formatSize(s.value)
-    case 'stepSeam':return '경계 '+formatSize(s.value)
-    case 'stepRamp':return '시작 높이 '+formatSize(s.value)
+    case 'stepPlateau':return t('{0} – {1}   높이 {2}', formatSize(s.from), formatSize(s.to), formatSize(s.value))
+    case 'stepSeam':return t('경계 {0}', formatSize(s.value))
+    case 'stepRamp':return t('시작 높이 {0}', formatSize(s.value))
     case 'windArrow':return degree(s.angle)+'   '+formatSize(s.value)
     case 'windPitch':
     case 'windSpeed':return formatSize(s.value)
@@ -1154,29 +1155,29 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'lightSource':return Math.round(s.px*100)+'% · '+Math.round(s.py*100)+'%'
     case 'dashPhase':return formatSize(s.phase)
     case 'symbolRadius':return formatSize(2*s.rx)+' × '+formatSize(2*s.ry)
-    case 'slopeContact':return s.value<0?'왼쪽':s.value>0?'오른쪽':'가운데'
-    case 'slopeBody':return s.mode==='air'?xy:s.mode==='rail'?'위치 '+formatSize(s.value):'실 '+formatSize(s.value)
+    case 'slopeContact':return s.value<0?t('왼쪽'):s.value>0?t('오른쪽'):t('가운데')
+    case 'slopeBody':return s.mode==='air'?xy:s.mode==='rail'?t('위치 {0}', formatSize(s.value)):t('실 {0}', formatSize(s.value))
     case 'slopeCut':return formatSize(s.value*100)+'%'
     case 'slopeGrade':return formatSize(s.angle)+'° · '+formatSize(s.length)
     case 'slopeWheel':return 'R '+formatSize(s.r)
     case 'slopeSize':return formatSize(s.value)
     case 'slopeNode':return xy
-    case 'slopeStrip':return '폭 '+formatSize(s.value)
+    case 'slopeStrip':return t('폭 {0}', formatSize(s.value))
     case 'cellCorner':return formatSize(s.value*100)+'%'
     case 'spindlePole':
     case 'centromere':return 'X '+formatSize(h.x)+'  Y '+formatSize(h.y)
-    case 'armTip':return '길이 '+formatSize(s.length)
-    case 'armBend':return '굽힘 '+formatSize(s.value)
+    case 'armTip':return t('길이 {0}', formatSize(s.length))
+    case 'armBend':return t('굽힘 {0}', formatSize(s.value))
     case 'geneBand':return formatSize(s.at*100)+'%'
     case 'fiberLine':return 'Y '+formatSize(h.y)
     case 'fiberGuide':
     case 'fiberTip':
-    case 'fiberFeature':return '거리 '+formatSize(s.value)
-    case 'fiberScale':return '단위 길이 '+formatSize(s.unit)
-    case 'tether':return '실 길이 '+formatSize(s.length)
+    case 'fiberFeature':return t('거리 {0}', formatSize(s.value))
+    case 'fiberScale':return t('단위 길이 {0}', formatSize(s.unit))
+    case 'tether':return t('실 길이 {0}', formatSize(s.length))
     case 'bob':return degree(s.angle)
     case 'railSlide':return s.sweep?degree(s.at*s.sweep):formatSize(s.at*100)+'%'
-    case 'railGap':return '간격 '+formatSize(s.gap)
+    case 'railGap':return t('간격 {0}', formatSize(s.gap))
     case 'railResistor':return s.radial?formatSize(s.offset):formatSize(s.at*100)+'%'
     case 'loopExtent':return formatSize(s.value)
     case 'loopPin':return s.edge+' '+formatSize(s.value*100)+'%'
@@ -1186,7 +1187,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'surfaceCharge':return (s.positive?'＋':'−')+'  '+formatSize(s.spacing)
     case 'hanger':return formatSize(s.value)+(s.peer?'  ↕  '+formatSize(s.peer.length):'')
     case 'clamp':return '↕ '+formatSize(s.down)
-    case 'coilPitch':return s.turns+'회'
+    case 'coilPitch':return t('{0}회', s.turns)
     case 'standHook':return '↔ '+formatSize(s.reach)
     case 'pulleyRim':return 'R '+formatSize(s.radius)
     case 'springEnd':return '+ '+formatSize(s.travel)
@@ -1201,40 +1202,40 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'tubeBend':return formatSize(s.depth)
     case 'deviceEdge':return formatSize(s.value)
     case 'deviceDepth':return formatSize(s.dx)+' × '+formatSize(-s.dy)
-    case 'cablePlug':return s.name??'연결 해제'
+    case 'cablePlug':return s.name??t('연결 해제')
     case 'stateNode':return 'X '+formatSize(s.x)+'   Y '+formatSize(s.y)
     case 'axisCross':return formatSize(s.value)
     case 'plotSide':return formatSize(s.offset)
     case 'axisFoot':return formatSize(s.value)
     case 'pathArrow':return formatSize(s.at*100)+'%'
-    case 'plotCut':return formatSize(s.value)+(s.mode==='waves'?'개':s.mode==='span'?'%':'')
+    case 'plotCut':return formatSize(s.value)+(s.mode==='waves'?t('개'):s.mode==='span'?'%':'')
     case 'axisBreak':return formatSize(s.at)
     case 'signalProbe':return 'X '+formatSize(s.x)+'   Y '+formatSize(s.y)
-    case 'intrusionEdge':return '너비 '+formatSize(s.width)
+    case 'intrusionEdge':return t('너비 {0}', formatSize(s.width))
     case 'intrusionPin':return xy
     case 'faultLine':return formatSize(s.angle)+'°'
     case 'faultPin':return 'X '+formatSize(s.value)
-    case 'faultShift':return '낙차 '+formatSize(s.value)
+    case 'faultShift':return t('낙차 {0}', formatSize(s.value))
     case 'bedLine':return 'Y '+formatSize(s.y)
     case 'bedEnd':return 'Y '+formatSize(s.value)
     case 'inkGrip':return s.mode==='origin'?'':formatSize(s.value)+(s.mode==='angle'?'°':' px')
     case 'gradientStop':return s.radial?formatSize(s.value*100)+'%':formatSize(s.value)+'°'
     case 'curveKnot':return s.data?'X '+formatSize(s.data.x)+'   Y '+formatSize(s.data.y):xy
     case 'curveTangent':return degree(s.angle)+'   '+formatSize(Math.hypot(s.dx,s.dy))
-    case 'waveHeight':return s.amplitude!==undefined?'진폭 '+formatSize(s.amplitude):'진폭 '+formatSize(s.height)+' · 파고 '+formatSize(s.height*2)
-    case 'wavePeriod':return s.period!==undefined?'주기 '+formatSize(s.period):'λ '+formatSize(s.length)
+    case 'waveHeight':return s.amplitude!==undefined?t('진폭 {0}', formatSize(s.amplitude)):t('진폭 {0} · 파고 {1}', formatSize(s.height), formatSize(s.height*2))
+    case 'wavePeriod':return s.period!==undefined?t('주기 {0}', formatSize(s.period)):'λ '+formatSize(s.length)
     case 'waterParticle':return formatSize(s.phase)+' λ'
-    case 'sounding':return 'X '+formatSize(s.at)+'   깊이 '+formatSize(s.depth)
-    case 'soundMouth':return '길이 '+formatSize(s.depth)
-    case 'soundArc':return (s.gap?'거리 ':'간격 ')+formatSize(s.pitch)
+    case 'sounding':return t('X {0}   깊이 {1}', formatSize(s.at), formatSize(s.depth))
+    case 'soundMouth':return t('길이 {0}', formatSize(s.depth))
+    case 'soundArc':return (s.gap?t('거리 '):t('간격 '))+formatSize(s.pitch)
     case 'soundSpread':return degree(s.spread*2)
     case 'waveFront':return s.move?xy:'λ '+formatSize(s.spacing)
-    case 'waveEdge':return '경계 '+formatSize(s.value)
+    case 'waveEdge':return t('경계 {0}', formatSize(s.value))
     case 'waveField':return formatSize(s.width)+' × '+formatSize(s.height)
-    case 'fringeAnchor':return '이동 '+formatSize(s.value)
+    case 'fringeAnchor':return t('이동 {0}', formatSize(s.value))
     case 'fringePitch':return 'Δx '+formatSize(s.period)
-    case 'slitSpacing':return (s.edge?'폭 ':'d ')+formatSize(s.value)
-    case 'sample':return formatSize(s.order)+'차'
+    case 'slitSpacing':return (s.edge?t('폭 '):'d ')+formatSize(s.value)
+    case 'sample':return t('{0}차', formatSize(s.order))
     case 'benchPart':return 'X '+formatSize(s.at)
     case 'heightTip':return 'h '+formatSize(s.height)
     case 'focalPoint':return 'f '+formatSize(s.distance)
@@ -1258,9 +1259,9 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'direction':return degree(s.value)
     case 'electron':return degree(s.angle)
     case 'parallelArrow':return degree(s.angle)
-    case 'momentNeedle':return s.angle===null?'미표시':degree(s.angle)
-    case 'rippleHeight':return '진폭 '+formatSize(s.height)
-    case 'ripplePitch':return s.cycles+'회  λ '+formatSize(s.length)
+    case 'momentNeedle':return s.angle===null?t('미표시'):degree(s.angle)
+    case 'rippleHeight':return t('진폭 {0}', formatSize(s.height))
+    case 'ripplePitch':return t('{0}회  λ {1}', s.cycles, formatSize(s.length))
     case 'vectorTrail':return formatSize(s.value)
     case 'vector':return formatSize(s.value)+'   '+degree(-s.angle)
     case 'particle':return formatSize(s.x)+' , '+formatSize(s.y)

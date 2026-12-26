@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {benchLayout} from "../../physics/waves/bench-geometry.js";
 import type {OpticalBenchMark} from "../../physics/waves/bench-types.js";
 import type {PendulumMark} from "../../physics/mechanics/pendulum-types.js";
@@ -50,7 +51,7 @@ export const lens = defineTool({
     const unit = 393 / (left + right);
     ensure(
       Math.min(focal, u) * unit >= 26 && (!full || infinity || Math.abs(v) * unit >= 20),
-      "각 거리가 구별되지 않습니다. 초점 부근은 장치만 보이도록 설정하세요.",
+      t('각 거리가 구별되지 않습니다. 초점 부근은 장치만 보이도록 설정하세요.'),
     );
     const focus = unit * focal,
       axis = left * unit + 30,
@@ -61,7 +62,7 @@ export const lens = defineTool({
     const h = height ? unit * height : Math.min(61, 135 / factor);
     ensure(
       h >= 8 && h * factor <= 430 && (!full || infinity || h * nh > 6),
-      "물체나 상이 매우 작거나 큽니다. 높이를 0으로 두어 자동 조절하거나 거리를 확인하세요.",
+      t('물체나 상이 매우 작거나 큽니다. 높이를 0으로 두어 자동 조절하거나 거리를 확인하세요.'),
     );
     const radius = Math.max(73, h + 26);
     const name = convex ? "볼록 렌즈" : "오목 렌즈";
@@ -106,7 +107,7 @@ export const lens = defineTool({
     const projection = benchLayout(m).construction;
     ensure(
       !full || !projection || projection.status === "infinity" || projection.visible,
-      "상 위치를 광축 안에 놓을 수 없습니다.",
+      t('상 위치를 광축 안에 놓을 수 없습니다.'),
     );
     const limits = [-radius - (labels ? 32 : 4), radius + 4];
     if (reserve && projection?.image) limits.push(projection.image.tip.y + (v > 0 ? 1 : -1) * (labels ? 36 : 5));

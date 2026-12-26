@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { Copy, Plus, Trash2 } from 'lucide-react'
 import { Toggle } from '../properties/DialFields'
 import type { GlasswareMark, GlassKind } from '../../src/apparatus/glass-types'
@@ -29,11 +30,11 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
   const part = glassPart(m, id)!
   const { kind, i } = part
   const { vessels, bridges, fs, sw } = glassLayout(m)
-  const choices = Object.entries(glassNames) as [GlassKind, string][]
-  const options: [string, string][] = [['diagram', '전체 배치']]
-  for (const [j, { q }] of vessels.entries()) options.push(['vessels:' + j, q.id + ' · ' + glassNames[q.kind]])
+  const choices = (Object.entries(glassNames) as [GlassKind, string][]).map(([k, v]): [GlassKind, string] => [k, tr(v)])
+  const options: [string, string][] = [['diagram', tr('전체 배치')]]
+  for (const [j, { q }] of vessels.entries()) options.push(['vessels:' + j, q.id + ' · ' + tr(glassNames[q.kind])])
   for (const { i, q } of bridges)
-    options.push(['bridges:' + i, '연결관 ' + (i + 1) + ' · ' + q.from + ' – ' + q.to])
+    options.push(['bridges:' + i, tr('연결관 {0} · {1} – {2}', (i + 1), q.from, q.to)])
   const insert = (kind: GlassKind, copy?: number) => {
     const { key, next } = addGlass(m, kind, copy)
     selectPart(key, next)
@@ -63,11 +64,11 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
   }
   const actions = (copy?: GlassKind) => (
     <div className="science-row">
-      <button onClick={() => selectPart('diagram')}>전체 배치</button>
+      <button onClick={() => selectPart('diagram')}>{tr('전체 배치')}</button>
       {copy && (
         <button onClick={() => insert(copy, i)}>
           <Copy />
-          복제
+          {tr('복제')}
         </button>
       )}
       <button
@@ -76,7 +77,7 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
         onClick={() => selectPart('diagram', removeGlassPart(m, id))}
       >
         <Trash2 />
-        삭제
+        {tr('삭제')}
       </button>
     </div>
   )
@@ -90,7 +91,7 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
     return (
       <>
         <div className="science-row">
-          <button onClick={() => selectPart('vessels:' + i)}>← {t.q.id} 용기로 돌아가기</button>
+          <button onClick={() => selectPart('vessels:' + i)}>{tr('← {0} 용기로 돌아가기', t.q.id)}</button>
         </div>
         {item.type === 'particleScene' ? (
           <ParticleControls mark={item} {...props} selectPart={select} />
@@ -103,9 +104,9 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
   if (dataTab)
     return (
       <>
-        <Spreadsheet title="유리 용기와 수위" sheet={glassSheet(m, base)} update={update} />
+        <Spreadsheet title={tr('유리 용기와 수위')} sheet={glassSheet(m, base)} update={update} />
         <p className="science-help">
-          수위 비율은 바닥에서 입구까지를 0–1로 나타냅니다. 둥근 플라스크의 높이는 지름을 따릅니다.
+          {tr('수위 비율은 바닥에서 입구까지를 0–1로 나타냅니다. 둥근 플라스크의 높이는 지름을 따릅니다.')}
         </p>
         {add}
       </>
@@ -120,32 +121,32 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
         {(['from', 'to'] as const).map((k) => (
           <Pick
             key={k}
-            label={k === 'from' ? '연결 시작' : '연결 끝'}
+            label={k === 'from' ? tr('연결 시작') : tr('연결 끝')}
             value={q[k]}
             options={vessels
               .filter((t) => t.q.id !== q[k === 'from' ? 'to' : 'from'])
-              .map((t) => [t.q.id, t.q.id + ' · ' + glassNames[t.q.kind]])}
+              .map((t) => [t.q.id, t.q.id + ' · ' + tr(glassNames[t.q.kind])])}
             change={(v) => set([...p, k], v)}
           />
         ))}
-        {num([...p, 'at'], '연결관 높이 비율', 0.18, 0, 1, 0.01)}
-        {num([...p, 'tap'], '밸브 위치', 0.5, 0, 1, 0.01)}
-        {num([...p, 'bore'], '관 지름', b.bore, 0.1, 100)}
-        {toggle([...p, 'closed'], '밸브 닫기')}
+        {num([...p, 'at'], tr('연결관 높이 비율'), 0.18, 0, 1, 0.01)}
+        {num([...p, 'tap'], tr('밸브 위치'), 0.5, 0, 1, 0.01)}
+        {num([...p, 'bore'], tr('관 지름'), b.bore, 0.1, 100)}
+        {toggle([...p, 'closed'], tr('밸브 닫기'))}
         <OffsetFields
           fields={fields}
           p={[...p, 'label']}
-          label="밸브 이름"
+          label={tr('밸브 이름')}
           value={q.label}
           fs={fs}
           dy={-b.bore * 1.89}
           leader
         />
-        {q.difference && num([...p, 'differenceOffset'], '수위차 치수선 위치', 0, -200, 200)}
+        {q.difference && num([...p, 'differenceOffset'], tr('수위차 치수선 위치'), 0, -200, 200)}
         <OffsetFields
           fields={fields}
           p={[...p, 'difference']}
-          label="수위차 표시"
+          label={tr('수위차 표시')}
           value={q.difference}
           fs={fs}
           dx={fs * 1.19}
@@ -192,7 +193,7 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
     return (
       <>
         <Pick
-          label="용기 종류"
+          label={tr('용기 종류')}
           value={q.kind}
           options={choices}
           change={(kind) => set([], changeGlassKind(m, i, kind as GlassKind))}
@@ -201,27 +202,27 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
         {q.contents ? (
           <>
             <div className="science-row">
-              <button onClick={() => selectPart('contents:' + i + ':diagram')}>내용물 편집</button>
+              <button onClick={() => selectPart('contents:' + i + ':diagram')}>{tr('내용물 편집')}</button>
               <button className="remove" onClick={() => clear([...p, 'contents'])}>
                 <Trash2 />
-                비우기
+                {tr('비우기')}
               </button>
             </div>
             <Pick
-              label="내용물 기준"
+              label={tr('내용물 기준')}
               value={q.contents.anchor}
               options={
                 bed
                   ? [
-                      ['center', '중심'],
-                      ['surface', '수면'],
-                      ['bed', '퇴적층'],
-                      ['base', '바닥'],
+                      ['center', tr('중심')],
+                      ['surface', tr('수면')],
+                      ['bed', tr('퇴적층')],
+                      ['base', tr('바닥')],
                     ]
                   : [
-                      ['center', '중심'],
-                      ['surface', '수면'],
-                      ['base', '바닥'],
+                      ['center', tr('중심')],
+                      ['surface', tr('수면')],
+                      ['base', tr('바닥')],
                     ]
               }
               change={(v) => set([], pinContents(m, i, v as 'center' | 'surface' | 'bed' | 'base'))}
@@ -244,7 +245,7 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
               }
             >
               <Plus />
-              입자
+              {tr('입자')}
             </button>
             <button
               onClick={() =>
@@ -265,71 +266,71 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
               }
             >
               <Plus />
-              자갈
+              {tr('자갈')}
             </button>
           </div>
         )}
         {bulb ? (
           <Numeric
-            name="지름"
+            name={tr('지름')}
             value={w}
             bounds={[1, 600, 0.1]}
             change={(v) => set(p, { ...q, width: v, height: v }, true)}
           />
         ) : (
           <>
-            {num([...p, 'width'], '지름', w, 0.1, 640)}
-            {num([...p, 'height'], '높이', h, 0.1, 720)}
+            {num([...p, 'width'], tr('지름'), w, 0.1, 640)}
+            {num([...p, 'height'], tr('높이'), h, 0.1, 720)}
           </>
         )}
-        {num([...p, 'level'], '수위 비율', 0, 0, 1, 0.01)}
-        {choose([...p, 'shade'], '명암', { light: '밝게', dark: '어둡게', none: '단색' })}
-        {text([...p, 'fill'], '액체 색', q.shade === 'dark' ? '#aaa' : '#dedede')}
-        {(t.beaker || t.dish) && text([...p, 'baseFill'], '용기 바닥 색', q.shade === 'dark' ? '#888' : '#eee')}
+        {num([...p, 'level'], tr('수위 비율'), 0, 0, 1, 0.01)}
+        {choose([...p, 'shade'], tr('명암'), { light: tr('밝게'), dark: tr('어둡게'), none: tr('단색') })}
+        {text([...p, 'fill'], tr('액체 색'), q.shade === 'dark' ? '#aaa' : '#dedede')}
+        {(t.beaker || t.dish) && text([...p, 'baseFill'], tr('용기 바닥 색'), q.shade === 'dark' ? '#888' : '#eee')}
         {flask && (
           <>
-            {num([...p, 'neck'], '목 길이', t.neck, 0.1, 360)}
-            {num([...p, 'neckWidth'], '목 지름', t.nr * 2, 0.1, w * 0.86)}
-            {choose([...p, 'stopper'], '마개', { glass: '유리', rubber: '고무', open: '열림' })}
+            {num([...p, 'neck'], tr('목 길이'), t.neck, 0.1, 360)}
+            {num([...p, 'neckWidth'], tr('목 지름'), t.nr * 2, 0.1, w * 0.86)}
+            {choose([...p, 'stopper'], tr('마개'), { glass: tr('유리'), rubber: tr('고무'), open: tr('열림') })}
           </>
         )}
         {kit && (
           <>
-            {toggle([...thermal, 'probe'], '온도계', true)}
+            {toggle([...thermal, 'probe'], tr('온도계'), true)}
             {kit.probe && (
               <>
                 {!kit.probe.immersed && (
                   <p className="science-help" role="status">
-                    온도계 끝이 액체 밖에 있어요. 끝점을 아래로 내리거나 수위를 높여 주세요.
+                    {tr('온도계 끝이 액체 밖에 있어요. 끝점을 아래로 내리거나 수위를 높여 주세요.')}
                   </p>
                 )}
-                {num([...thermal, 'column'], '온도계 액주 비율', kit.probe.column, 0, 1, 0.01)}
-                {num([...thermal, 'probeDepth'], '온도계 삽입 비율', kit.probe.depth, 0.15, 0.99, 0.01)}
+                {num([...thermal, 'column'], tr('온도계 액주 비율'), kit.probe.column, 0, 1, 0.01)}
+                {num([...thermal, 'probeDepth'], tr('온도계 삽입 비율'), kit.probe.depth, 0.15, 0.99, 0.01)}
               </>
             )}
-            {toggle([...thermal, 'stirrer'], '젓개', true)}
+            {toggle([...thermal, 'stirrer'], tr('젓개'), true)}
             {kit.stirrer &&
-              num([...thermal, 'stirrerDepth'], '젓개 삽입 비율', kit.stirrer.depth, 0.15, 0.99, 0.01)}
+              num([...thermal, 'stirrerDepth'], tr('젓개 삽입 비율'), kit.stirrer.depth, 0.15, 0.99, 0.01)}
             {kit.stirrer &&
               kit.probe &&
               Math.abs(kit.stirrer.x - kit.probe.x) < (kit.probe.r + kit.stirrer.r) * 2.4 && (
                 <p className="science-help" role="status">
-                  온도계와 젓개가 겹쳐요. 위쪽 손잡이를 좌우로 옮겨 주세요.
+                  {tr('온도계와 젓개가 겹쳐요. 위쪽 손잡이를 좌우로 옮겨 주세요.')}
                 </p>
               )}
             {(kit.probe || kit.stirrer) && (
               <details className="science-detail">
-                <summary>뚜껑 위 위치와 길이</summary>
+                <summary>{tr('뚜껑 위 위치와 길이')}</summary>
                 {kit.probe && (
                   <>
-                    {num([...thermal, 'probeOffset'], '온도계 좌우 위치', kit.probe.offset, -0.8, 0.8, 0.01)}
-                    {num([...thermal, 'probeLift'], '온도계 노출 비율', kit.probe.lift, 0.12, 1.5, 0.01)}
+                    {num([...thermal, 'probeOffset'], tr('온도계 좌우 위치'), kit.probe.offset, -0.8, 0.8, 0.01)}
+                    {num([...thermal, 'probeLift'], tr('온도계 노출 비율'), kit.probe.lift, 0.12, 1.5, 0.01)}
                   </>
                 )}
                 {kit.stirrer && (
                   <>
-                    {num([...thermal, 'stirrerOffset'], '젓개 좌우 위치', kit.stirrer.offset, -0.8, 0.8, 0.01)}
-                    {num([...thermal, 'stirrerLift'], '젓개 노출 비율', kit.stirrer.lift, 0.12, 1.5, 0.01)}
+                    {num([...thermal, 'stirrerOffset'], tr('젓개 좌우 위치'), kit.stirrer.offset, -0.8, 0.8, 0.01)}
+                    {num([...thermal, 'stirrerLift'], tr('젓개 노출 비율'), kit.stirrer.lift, 0.12, 1.5, 0.01)}
                   </>
                 )}
               </details>
@@ -338,36 +339,36 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
         )}
         {!flask && !kit && (
           <>
-            <Toggle label="퇴적층" checked={!!bed} onChange={setBed} />
+            <Toggle label={tr('퇴적층')} checked={!!bed} onChange={setBed} />
             {bed && (
               <>
-                {num([...p, 'bed', 'level'], '퇴적층 높이 비율', bed.level, 0, 1, 0.01)}
+                {num([...p, 'bed', 'level'], tr('퇴적층 높이 비율'), bed.level, 0, 1, 0.01)}
                 <Pick
-                  label="퇴적층 무늬"
+                  label={tr('퇴적층 무늬')}
                   value={bed.texture ?? 'grains'}
-                  options={Object.entries(glassTextures)}
+                  options={Object.entries(glassTextures).map(([k, v]): [string, string] => [k, tr(v)])}
                   change={(v) => set([...p, 'bed', 'texture'], v)}
                 />
                 {bed.texture !== 'solid' && (
                   <>
-                    {num([...p, 'bed', 'size'], '알갱이 크기', bedSize, w / 67, w)}
-                    {num([...p, 'bed', 'seed'], '모양 번호', 167, 0, 9999, 1)}
+                    {num([...p, 'bed', 'size'], tr('알갱이 크기'), bedSize, w / 67, w)}
+                    {num([...p, 'bed', 'seed'], tr('모양 번호'), 167, 0, 9999, 1)}
                   </>
                 )}
                 {text(
                   [...p, 'bed', 'fill'],
-                  '퇴적층 색',
+                  tr('퇴적층 색'),
                   bed.texture === 'sand' ? '#ddd' : bed.texture === 'pores' ? '#bfbfbf' : '#b8b8b8',
                 )}
                 {text(
                   [...p, 'bed', 'surfaceFill'],
-                  '윗면 색',
+                  tr('윗면 색'),
                   bed.texture === 'solid' ? (bed.fill ?? '#b8b8b8') : '#e0e0e0',
                 )}
               </>
             )}
             <Toggle
-              label="첨가물과 화살표"
+              label={tr('첨가물과 화살표')}
               checked={!!a}
               onChange={(on) =>
                 on ? set([...p, 'addition'], { width: w * 0.16, lift: w * 0.36 }) : clear([...p, 'addition'])
@@ -375,41 +376,41 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
             />
             {a && (
               <>
-                {num([...p, 'addition', 'lift'], '첨가물 높이', a.lift, 0.1, 350)}
-                {num([...p, 'addition', 'width'], '첨가물 너비', a.width, 0.1, w)}
-                {text([...p, 'addition', 'fill'], '첨가물 색', '#eee')}
+                {num([...p, 'addition', 'lift'], tr('첨가물 높이'), a.lift, 0.1, 350)}
+                {num([...p, 'addition', 'width'], tr('첨가물 너비'), a.width, 0.1, w)}
+                {text([...p, 'addition', 'fill'], tr('첨가물 색'), '#eee')}
               </>
             )}
           </>
         )}
         <Pick
-          label="높이 치수선"
+          label={tr('높이 치수선')}
           value={r?.part ?? ''}
           options={
             bed
               ? [
-                  ['', '없음'],
-                  ['liquid', '수면'],
-                  ['bed', '퇴적층'],
+                  ['', tr('없음')],
+                  ['liquid', tr('수면')],
+                  ['bed', tr('퇴적층')],
                 ]
               : [
-                  ['', '없음'],
-                  ['liquid', '수면'],
+                  ['', tr('없음')],
+                  ['liquid', tr('수면')],
                 ]
           }
           change={dim}
         />
         {r && (
           <>
-            {num([...p, 'measure', 'offset'], '치수선 거리', r.offset, -300, 300)}
-            {num([...p, 'measure', 'headSize'], '화살촉 길이', fs * 0.43, 0.1, 60)}
-            {num([...p, 'measure', 'extension'], '보조선 연장', fs * 0.44, 0, 120)}
-            {num([...p, 'measure', 'strokeWidth'], '치수선 굵기', t.stroke * 0.73, 0.1, 12)}
+            {num([...p, 'measure', 'offset'], tr('치수선 거리'), r.offset, -300, 300)}
+            {num([...p, 'measure', 'headSize'], tr('화살촉 길이'), fs * 0.43, 0.1, 60)}
+            {num([...p, 'measure', 'extension'], tr('보조선 연장'), fs * 0.44, 0, 120)}
+            {num([...p, 'measure', 'strokeWidth'], tr('치수선 굵기'), t.stroke * 0.73, 0.1, 12)}
           </>
         )}
         {!kit && (
           <Toggle
-            label="뷰렛 설치"
+            label={tr('뷰렛 설치')}
             checked={!!q.burette}
             onChange={(on) => {
               if (!on) return clear([...p, 'burette'])
@@ -429,21 +430,21 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
         )}
         {t.burette && (
           <details className="science-detail" open>
-            <summary>뷰렛과 받침대</summary>
-            {num([...p, 'burette', 'height'], '뷰렛 길이', t.burette.h, 0.1, 900)}
-            {num([...p, 'burette', 'width'], '뷰렛 지름', t.burette.r * 2, 0.1, 140)}
-            {num([...p, 'burette', 'lift'], '꼭지 높이', t.burette.s.lift, -90, 350)}
-            {num([...p, 'burette', 'offset'], '가로 이동', 0, -340, 340)}
-            {num([...p, 'burette', 'valveWidth'], '꼭지 폭', t.burette.valveWidth, 0.1, 200)}
-            {num([...p, 'burette', 'tip'], '끝관 길이', t.burette.end - t.burette.tap, 0.1, 140)}
-            {num([...p, 'burette', 'level'], '뷰렛 액면 비율', 0.68, 0, 1, 0.01)}
-            {num([...p, 'burette', 'divisions'], '눈금 수', 40, 1, 256, 1)}
-            {choose([...p, 'burette', 'side'], '눈금 방향', { left: '왼쪽', right: '오른쪽' })}
-            {toggle([...p, 'burette', 'closed'], '꼭지 닫기')}
-            {!q.burette?.closed && num([...p, 'burette', 'drops'], '물방울 수', 0, 0, 32, 1)}
-            {text([...p, 'burette', 'fill'], '뷰렛 용액 색', '#cecece')}
+            <summary>{tr('뷰렛과 받침대')}</summary>
+            {num([...p, 'burette', 'height'], tr('뷰렛 길이'), t.burette.h, 0.1, 900)}
+            {num([...p, 'burette', 'width'], tr('뷰렛 지름'), t.burette.r * 2, 0.1, 140)}
+            {num([...p, 'burette', 'lift'], tr('꼭지 높이'), t.burette.s.lift, -90, 350)}
+            {num([...p, 'burette', 'offset'], tr('가로 이동'), 0, -340, 340)}
+            {num([...p, 'burette', 'valveWidth'], tr('꼭지 폭'), t.burette.valveWidth, 0.1, 200)}
+            {num([...p, 'burette', 'tip'], tr('끝관 길이'), t.burette.end - t.burette.tap, 0.1, 140)}
+            {num([...p, 'burette', 'level'], tr('뷰렛 액면 비율'), 0.68, 0, 1, 0.01)}
+            {num([...p, 'burette', 'divisions'], tr('눈금 수'), 40, 1, 256, 1)}
+            {choose([...p, 'burette', 'side'], tr('눈금 방향'), { left: tr('왼쪽'), right: tr('오른쪽') })}
+            {toggle([...p, 'burette', 'closed'], tr('꼭지 닫기'))}
+            {!q.burette?.closed && num([...p, 'burette', 'drops'], tr('물방울 수'), 0, 0, 32, 1)}
+            {text([...p, 'burette', 'fill'], tr('뷰렛 용액 색'), '#cecece')}
             <Toggle
-              label="받침대 표시"
+              label={tr('받침대 표시')}
               checked={!!t.burette.stand}
               onChange={(on) =>
                 on ? set([...p, 'burette', 'stand'], { offset: -w * 1.1 }) : clear([...p, 'burette', 'stand'])
@@ -451,37 +452,37 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
             />
             {t.burette.stand && (
               <>
-                {num([...p, 'burette', 'stand', 'offset'], '받침대 위치', -w * 1.1, -500, 500)}
-                {num([...p, 'burette', 'stand', 'at'], '클램프 위치', 0.45, 0, 1, 0.01)}
-                {num([...p, 'burette', 'stand', 'diameter'], '지지대 지름', t.burette.stand.diameter, 0.1, 80)}
-                {num([...p, 'burette', 'stand', 'baseOffset'], '밑판 중심 이동', -w * 0.09, -400, 400)}
-                {num([...p, 'burette', 'stand', 'baseGap'], '밑판 아래 여백', w * 0.09, -140, 360)}
-                {num([...p, 'burette', 'stand', 'baseWidth'], '받침대 폭', t.burette.stand.width, 0.1, 850)}
-                {num([...p, 'burette', 'stand', 'baseDepth'], '받침대 깊이', t.burette.stand.depth, 0.1, 240)}
+                {num([...p, 'burette', 'stand', 'offset'], tr('받침대 위치'), -w * 1.1, -500, 500)}
+                {num([...p, 'burette', 'stand', 'at'], tr('클램프 위치'), 0.45, 0, 1, 0.01)}
+                {num([...p, 'burette', 'stand', 'diameter'], tr('지지대 지름'), t.burette.stand.diameter, 0.1, 80)}
+                {num([...p, 'burette', 'stand', 'baseOffset'], tr('밑판 중심 이동'), -w * 0.09, -400, 400)}
+                {num([...p, 'burette', 'stand', 'baseGap'], tr('밑판 아래 여백'), w * 0.09, -140, 360)}
+                {num([...p, 'burette', 'stand', 'baseWidth'], tr('받침대 폭'), t.burette.stand.width, 0.1, 850)}
+                {num([...p, 'burette', 'stand', 'baseDepth'], tr('받침대 깊이'), t.burette.stand.depth, 0.1, 240)}
               </>
             )}
           </details>
         )}
         <details className="science-detail">
-          <summary>용기와 층 표기</summary>
+          <summary>{tr('용기와 층 표기')}</summary>
           {details}
         </details>
         <details className="science-detail">
-          <summary>유리와 원근</summary>
-          {num([...p, 'depth'], '입구 타원 반경', depth, 0.1, t.nr * 0.98)}
-          {num([...p, 'wall'], '벽 두께', t.wall, 0, Math.min(t.r * 0.4, t.nr * 0.78))}
-          {num([...p, 'strokeWidth'], '선 굵기', t.stroke, 0.1, 16)}
-          {t.beaker && choose([...p, 'spout'], '주둥이', { left: '왼쪽', right: '오른쪽', none: '없음' })}
-          {num([...p, 'x'], '중심 X', q.x)}
-          {num([...p, 'y'], '입구 Y', q.y)}
+          <summary>{tr('유리와 원근')}</summary>
+          {num([...p, 'depth'], tr('입구 타원 반경'), depth, 0.1, t.nr * 0.98)}
+          {num([...p, 'wall'], tr('벽 두께'), t.wall, 0, Math.min(t.r * 0.4, t.nr * 0.78))}
+          {num([...p, 'strokeWidth'], tr('선 굵기'), t.stroke, 0.1, 16)}
+          {t.beaker && choose([...p, 'spout'], tr('주둥이'), { left: tr('왼쪽'), right: tr('오른쪽'), none: tr('없음') })}
+          {num([...p, 'x'], tr('중심 X'), q.x)}
+          {num([...p, 'y'], tr('입구 Y'), q.y)}
         </details>
       </>
     )
   }
   return (
     <>
-      <Section name="유리 용기와 퇴적층">
-        <Pick label="편집 대상" value={id} options={options} change={(v) => selectPart(v)} />
+      <Section name={tr('유리 용기와 퇴적층')}>
+        <Pick label={tr('편집 대상')} value={id} options={options} change={(v) => selectPart(v)} />
         {kind === 'vessels' ? (
           vessel()
         ) : kind === 'bridges' ? (
@@ -489,34 +490,33 @@ export function GlassControls(props: ScienceProps<GlasswareMark>) {
         ) : (
           <>
             <p className="science-help">
-              물방울로 수위를, 자갈 표시로 퇴적층 높이를 조절하세요. 다른 용기와 수위를 맞추려면 가까이 끌어
-              놓습니다.
+              {tr('물방울로 수위를, 자갈 표시로 퇴적층 높이를 조절하세요. 다른 용기와 수위를 맞추려면 가까이 끌어 놓습니다.')}
             </p>
             {add}
             <details className="science-detail">
-              <summary>예시 배치로 교체</summary>
+              <summary>{tr('예시 배치로 교체')}</summary>
               <div className="science-row">
                 <button onClick={() => selectPart('vessels:0', makeTitration(m.x, m.y, fs / 20))}>
-                  뷰렛과 삼각 플라스크
+                  {tr('뷰렛과 삼각 플라스크')}
                 </button>
-                <button onClick={() => selectPart('vessels:0', makeCalorimeter(m.x, m.y, fs / 20))}>열량계</button>
-                <button onClick={() => selectPart('diagram', makeGlass(m.x, m.y, fs / 20))}>비커와 퇴적층</button>
+                <button onClick={() => selectPart('vessels:0', makeCalorimeter(m.x, m.y, fs / 20))}>{tr('열량계')}</button>
+                <button onClick={() => selectPart('diagram', makeGlass(m.x, m.y, fs / 20))}>{tr('비커와 퇴적층')}</button>
               </div>
             </details>
             <div className="science-row">
               <button disabled={bridges.length >= (vessels.length * (vessels.length - 1)) / 2} onClick={join}>
                 <Plus />
-                연결관 추가
+                {tr('연결관 추가')}
               </button>
             </div>
           </>
         )}
       </Section>
-      <Section name="배치와 인쇄" open={false}>
-        {num(['x'], '원점 X')}
-        {num(['y'], '원점 Y')}
-        {num(['fontSize'], '글자 크기', fs, 0.1, 110)}
-        {num(['strokeWidth'], '기본 선 굵기', sw, 0.1, 16)}
+      <Section name={tr('배치와 인쇄')} open={false}>
+        {num(['x'], tr('원점 X'))}
+        {num(['y'], tr('원점 Y'))}
+        {num(['fontSize'], tr('글자 크기'), fs, 0.1, 110)}
+        {num(['strokeWidth'], tr('기본 선 굵기'), sw, 0.1, 16)}
       </Section>
     </>
   )

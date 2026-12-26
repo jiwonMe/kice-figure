@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {
   appendDeclarations,
   axisLetter,
@@ -52,7 +53,7 @@ export function axisPath(s: Source, id: string) {
   const fields = splitArguments(s.meta.get("axes")!.value).fields;
   const text = unquote(fields[axis + "Label"] ?? axis).trim();
   const name = /^[A-Za-z가-힣0-9]{1,8}$/.test(text) ? text : axis;
-  return {expression: "Axis(" + axis + ")", label: name + "축"};
+  return {expression: "Axis(" + axis + ")", label: t("{0}축", name)};
 }
 export function stretchAxis(dsl: string, key: Endpoint, value: number, step: number) {
   const bounds = axesInfo(readSource(dsl), [])?.bounds;
@@ -122,7 +123,7 @@ export function setAxisName(dsl: string, key: CaptionKey, raw: string, layout?: 
   if (name.length < 3 || !name.startsWith("$") || !name.endsWith("$")) return setAxes(dsl, true, {[key]: quote(name)});
   const axes = axesInfo(s, layout?.labels ?? []);
   const frame = layout?.inspection.frame ?? s.frame;
-  if (!layout || !frame || !axes) throw Error("축 이름에 수식을 넣으려면 좌표축과 작도 영역을 먼저 설정하세요.");
+  if (!layout || !frame || !axes) throw Error(t('축 이름에 수식을 넣으려면 좌표축과 작도 영역을 먼저 설정하세요.'));
   let caption = axes.labels.find((v) => v.key === key);
   if (!caption) {
     // A deleted caption has no measured box. Approximate the 9pt glyph

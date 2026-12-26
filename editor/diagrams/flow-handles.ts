@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { extendFlow, type NodeShape } from '../../src/diagrams/flow-compose'
 import { degrees } from '../../src/earth/orbit-geometry'
 import {
@@ -19,7 +20,7 @@ import { offsetGrip } from '../properties/label-handles'
 import { round, type Path } from '../model'
 import type { Drag, Handle, LinkDrop } from '../canvas/gizmo'
 
-const sideNames = { left: '왼쪽', right: '오른쪽', top: '위쪽', bottom: '아래쪽' }
+const sideNames = { left: tr('왼쪽'), right: tr('오른쪽'), top: tr('위쪽'), bottom: tr('아래쪽') }
 const angle = (side: FlowSide) => ({ right: 0, bottom: 90, left: 180, top: 270 })[side]
 const name = (q: FlowFrame) => q.n.label?.text.replaceAll('\n', ' ') || q.n.id
 
@@ -74,8 +75,8 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         text: target
           ? name(route.from) + ' → ' + name(route.to)
           : offer
-            ? '놓아서 새 도형 선택'
-            : '다른 도형에 놓아 연결',
+            ? tr('놓아서 새 도형 선택')
+            : tr('다른 도형에 놓아 연결'),
       }
       return { preview, offer, apply: target ? { part: key, mark: next } : undefined }
     }
@@ -95,7 +96,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
       x: ring.x,
       y: ring.y,
       focus,
-      label: '순환 경로 중심',
+      label: tr('순환 경로 중심'),
       cursor: 'move',
       visual: { kind: 'curveCenter' },
       drag: move,
@@ -105,7 +106,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
       y: ring.y,
       focus,
       showFor: [focus],
-      label: '순환 경로 이동',
+      label: tr('순환 경로 이동'),
       cursor: 'move',
       visual: { kind: 'orbit', rx: r, ry: r, rotation: 0 },
       drag: move,
@@ -115,7 +116,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
       y: ring.y,
       focus,
       showFor: [focus],
-      label: '순환 경로 반지름',
+      label: tr('순환 경로 반지름'),
       cursor: 'ew-resize',
       visual: { kind: 'semiaxis', axis: 'x', angle: 0, length: r },
       drag: (x) => [[[...p, 'radius'], Math.max(1, round(r + x))]],
@@ -124,7 +125,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
       ...pt,
       focus,
       showFor: [focus],
-      label: '순환 경로 회전',
+      label: tr('순환 경로 회전'),
       cursor: 'grab',
       visual: { kind: 'rotate', angle: -rotate, value: rotate },
       drag: (x, y, lock) => {
@@ -156,7 +157,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
     shapes.push({
       x,
       y,
-      label: n.id + ' 도형 이동',
+      label: tr('{0} 도형 이동', n.id),
       cursor: 'move',
       focus,
       drag,
@@ -176,7 +177,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
       },
     })
     if (n.caption)
-      notes.push(offsetGrip(n.caption, q, fs, [...p, 'caption'], focus, n.id + ' 바깥 표기', 0, h + fs * 0.76))
+      notes.push(offsetGrip(n.caption, q, fs, [...p, 'caption'], focus, tr('{0} 바깥 표기', n.id), 0, h + fs * 0.76))
     for (const side of flowSides) {
       const pt = port(side),
         s = sideSign(side),
@@ -195,7 +196,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         ...pt,
         focus,
         showFor,
-        label: id + ' 크기',
+        label: tr('{0} 크기', id),
         cursor: horizontal ? 'ew-resize' : 'ns-resize',
         visual: { kind: 'flowEdge', value: n[k], angle: angle(side), span },
         drag: (dx, dy, uniform) => {
@@ -216,7 +217,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
           ...pt,
           focus,
           showFor,
-          label: id + ' 연결점',
+          label: tr('{0} 연결점', id),
           cursor: 'crosshair',
           drag: () => [],
           linkDrop: drop(pt, q, side),
@@ -229,7 +230,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         ...q.paper.crest,
         focus,
         showFor,
-        label: n.id + ' 물결 깊이',
+        label: tr('{0} 물결 깊이', n.id),
         cursor: 'ns-resize',
         visual: { kind: 'flowWave', depth },
         drag: (_, dy, lock) => {
@@ -246,7 +247,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         ...tip,
         focus,
         showFor,
-        label: n.id + ' 꼬리 끝',
+        label: tr('{0} 꼬리 끝', n.id),
         cursor: 'move',
         visual: { kind: 'curveTangent', dx: tip.x - root.x, dy: tip.y - root.y, angle: 0 },
         drag: (u, v) => [[[...p, 'tail'], { x: round(tip.x - x + u), y: round(tip.y - y + v) }]],
@@ -260,7 +261,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         y: y - h + inset,
         focus,
         showFor,
-        label: n.id + ' 모서리 반지름',
+        label: tr('{0} 모서리 반지름', n.id),
         cursor: 'nwse-resize',
         visual: { kind: 'boxRound', radius, max: Math.min(w, h) },
         drag: (dx, dy) => [[[...p, 'corner'], Math.max(0, Math.min(w, h, round(radius + (dx + dy) / 2)))]],
@@ -275,7 +276,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
     for (const [j, { path: r, spec: s }] of q.branches.entries()) {
       const target = 'branch:' + i + ':' + j,
         bp = [...p, 'branches', j],
-        id = e.id + ' 가지 ' + (j + 1)
+        id = tr('{0} 가지 {1}', e.id, (j + 1))
       const show = [target],
         move: Drag = (x, y, lock) => {
           const at = projectRoute(q, { x: r.a.x + x, y: r.a.y + y })
@@ -294,7 +295,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
       pins.push({
         ...r.a,
         focus: target,
-        label: id + ' 분기점',
+        label: tr('{0} 분기점', id),
         showFor: [focus, target],
         cursor: 'grab',
         drag: move,
@@ -304,7 +305,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         ...r.handle,
         focus: target,
         showFor: show,
-        label: id + ' 굽힘',
+        label: tr('{0} 굽힘', id),
         cursor: 'move',
         drag,
         visual: { kind: 'flowBend', angle: -directionOf(r.a, r.b) + 90, corner: false, value: r.bend },
@@ -314,7 +315,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
           ...r.b,
           focus: target,
           showFor: show,
-          label: id + ' 끝점',
+          label: tr('{0} 끝점', id),
           cursor: 'move',
           visual: {
             kind: 'flowDock',
@@ -329,7 +330,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         })
       if (s.label)
         notes.push({
-          ...offsetGrip(s.label, r.anchor(s.label), fs, [...bp, 'label'], target, id + ' 표기', 0, -fs * 0.72),
+          ...offsetGrip(s.label, r.anchor(s.label), fs, [...bp, 'label'], target, tr('{0} 표기', id), 0, -fs * 0.72),
           showFor: undefined,
         })
     }
@@ -394,7 +395,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         ...q.elbow,
         focus,
         showFor,
-        label: title + ' 다음 꺾임',
+        label: tr('{0} 다음 꺾임', title),
         cursor: firstX ? 'ns-resize' : 'ew-resize',
         drag: secondary,
         visual: { kind: 'flowBend', value: e.secondBend ?? 0, corner: true, angle: firstX ? 90 : 0 },
@@ -402,7 +403,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
     lines.push({
       ...mid,
       focus,
-      label: title + ' 연결선',
+      label: tr('{0} 연결선', title),
       cursor: route === 'viaX' ? 'ew-resize' : route === 'viaY' ? 'ns-resize' : 'move',
       visual: {
         kind: 'flowLine',
@@ -435,7 +436,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         fs,
         [...p, k],
         focus,
-        title + (k === 'label' ? ' 표기' : ' 보조 표기'),
+        title + (k === 'label' ? tr(' 표기') : tr(' 보조 표기')),
         dx,
         dy,
       )
@@ -447,7 +448,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         ...mid,
         focus,
         showFor,
-        label: title + ' 두 선 간격',
+        label: tr('{0} 두 선 간격', title),
         cursor: Math.abs(normal.x) > 0.7 ? 'ew-resize' : 'ns-resize',
         grab: (x, y) => spacing(x * normal.x + y * normal.y > 0 ? 1 : -1),
         drag: spacing(1),
@@ -458,7 +459,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         ...mid,
         focus,
         showFor,
-        label: title + ' 반지름',
+        label: tr('{0} 반지름', title),
         cursor: 'move',
         drag: radial(mid),
         visual: { kind: 'semiaxis', length: ring!.radius * scale, angle: -directionOf(ring!, mid), axis: 'x' },
@@ -468,7 +469,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         ...pin,
         focus,
         showFor,
-        label: title + ' 굽힘',
+        label: tr('{0} 굽힘', title),
         cursor: corner ? 'move' : Math.abs(normal.x) > 0.7 ? 'ew-resize' : 'ns-resize',
         drag: curve,
         visual: {
@@ -487,7 +488,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         ...pt,
         focus,
         showFor,
-        label: title + (start ? ' 출발점' : ' 도착점'),
+        label: title + (start ? tr(' 출발점') : tr(' 도착점')),
         cursor: 'crosshair',
         drag: () => [],
         linkDrop: drop(pt, other, { index: i, end }),

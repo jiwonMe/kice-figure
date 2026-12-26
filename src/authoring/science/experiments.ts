@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {laboratoryPanel} from "../../integrated/assembly.js";
 import {assetFor, definition, experimentIds, outputs, topic, type Control, type ExperimentId, type LabState} from "../../integrated/catalog.js";
 import {heading, positionAt} from "../../integrated/model.js";
@@ -28,12 +29,12 @@ export function decodeLab(id: ExperimentId, args: Call["args"]): LabState {
   const {controls} = definition(id);
   const values = (prefix: string) => Object.fromEntries(controls.map(c => {
     const n = Number(args[prefix + c.key] ?? c.initial);
-    ensure(Number.isFinite(n) && n >= c.min && n <= c.max, c.label + " 범위를 확인해 주세요.");
-    ensure(c.key !== "ions" || n % 2 === 0, "처음 양이온 수는 짝수로 입력하세요.");
+    ensure(Number.isFinite(n) && n >= c.min && n <= c.max, t('{0} 범위를 확인해 주세요.', c.label));
+    ensure(c.key !== "ions" || n % 2 === 0, t('처음 양이온 수는 짝수로 입력하세요.'));
     return [c.key, n];
   }));
   const readings = args.readings as number[] | undefined;
-  if (readings) ensure(readings.every(x => positionAt(id, x) === x), "실험 범위 안의 측정 지점을 입력하세요.");
+  if (readings) ensure(readings.every(x => positionAt(id, x) === x), t('실험 범위 안의 측정 지점을 입력하세요.'));
   return {experiment: id, settings: values(""), position: positionAt(id, Number(args.position)),
     output: (args.output ?? "all") as LabState["output"], ...(args.compare && {baseline: values("ref_")}),
     ...(readings?.length && {readings})};

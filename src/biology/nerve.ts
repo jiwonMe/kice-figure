@@ -27,10 +27,24 @@ export function nerveDiagram(m: NerveDiagramMark) {
     label(q.label, end, 0, fs * 0.52);
     if (tick) label(display, tick, 0, fs * 0.62);
   }
-  for (const {spec: f, start, cell, terminal, line, scale: s, sw, features, labelX} of rows) {
+  for (const {spec: f, start, cell, terminal, line, scale: s, sw, features, sheaths, labelX} of rows) {
     if (line) {
       p.path(line, sw);
       if (f.coreWidth) p.path(line, f.coreWidth, undefined, "white");
+    }
+    for (const wrap of sheaths) {
+      const {x, y, width, height} = wrap;
+      const pen = Math.min(1.23, height * 0.095);
+      p.path(wrap.d, pen, f.myelinFill ?? "#eeeeee");
+      if (height > sw * 1.7) {
+        const r = width / 2 - height * 0.07;
+        p.line(x - r, y, x + r, y, Math.min(sw, height * 0.26));
+        if (f.coreWidth) p.line(x - r, y, x + r, y, Math.min(f.coreWidth, height * 0.17), "white");
+      }
+      if (f.schwannNuclei && width >= 1.5 * height) {
+        const center = {x: x + width * 0.12, y: y - height * 0.33};
+        p.circle(center.x, center.y, height * 0.12, 0, "#666666");
+      }
     }
     function neuron(body: NonNullable<typeof cell>, scale: number) {
       p.path(body.body, Math.min(1.28, scale * (f.variant === 4 ? 0.92 : 1.37)), "white");

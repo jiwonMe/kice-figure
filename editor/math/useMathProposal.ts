@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { usePreviewQueue } from './usePreviewQueue'
 import { useState } from 'react'
 import type { Edit } from '../../src/math/edit'
@@ -42,7 +43,7 @@ export function useMathProposal(
           edit,
           clipped,
           problem: clipped
-            ? '도판 여백을 늘려 작도를 확인할 수 있습니다.'
+            ? t('도판 여백을 늘려 작도를 확인할 수 있습니다.')
             : typeof message === 'function'
               ? message(err)
               : message,

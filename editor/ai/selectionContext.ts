@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import {pointSelection} from '../../src/maps/pin-selection'
 import {zoneIndices} from '../../src/maps/zones/edit'
 import {zonePartOf,zoneSelectionOf} from '../../src/maps/zones/parts'
@@ -50,12 +51,12 @@ export function currentSelection(frame: Frame, mathIds: string[] = [], preferred
   const single = math.length
     ? math.join(', ')
     : frame.focusWire
-      ? '도선 구간'
+      ? t('도선 구간')
       : parts.length > 1
-        ? parts.length + '개 요소'
+        ? t('{0}개 요소', parts.length)
         : parts[0]?.label || parts[0]?.focus
   const caption =
-    ids.length > 1 ? ids.length + '개 레이어' : single ? names[0] + ' · ' + readable(single) : names[0]
+    ids.length > 1 ? t('{0}개 레이어', ids.length) : single ? names[0] + ' · ' + readable(single) : names[0]
   const drives = new Map<string, string>()
   for (const id of math) {
     const name = preferred?.get(id)
@@ -265,7 +266,7 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
           index:area.zone,vertexCount:area.row.vertices.length,mode:area.row.mode??'curve',clip:area.row.clip??'land',
           pattern:area.row.pattern?.kind,vertex:area.point==null?undefined:area.row.vertices[area.point],
         }}:{}),
-        ...(road?{route:{from:road.r.from,to:road.r.to,viaCount:road.r.via?.length??0,boundary:road.r.boundary,track:road.r.track??'단선',site:road.site!=null?road.r.via?.[road.site-1]:undefined}}:{}),
+        ...(road?{route:{from:road.r.from,to:road.r.to,viaCount:road.r.via?.length??0,boundary:road.r.boundary,track:road.r.track??t('단선'),site:road.site!=null?road.r.via?.[road.site-1]:undefined}}:{}),
         ...(m.type==='terrainProfile'?{profile:profileSelection(m as TerrainProfileMark,q.focus)}:{}),
         ...(grid?.kind==='cell'?{cell:{
           panel:grid.i,row:grid.r,column:grid.c,

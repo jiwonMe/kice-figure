@@ -17,6 +17,8 @@ export interface ChromosomeArm extends DiagramPoint {
 export interface ChromosomeLocus {
   /** −1 is the top, 0 the centromere and +1 the bottom of the pair. */
   at: number;
+  /** Paint the arm between the locus and its telomere, e.g. after crossing over. */
+  tipFill?: string;
   left?: OffsetLabel;
   right?: OffsetLabel;
   width?: number;
@@ -35,7 +37,14 @@ export type Chromosome = DiagramPoint & {
   strands?: Partial<Record<"left" | "right", {out?: DiagramPoint; in?: DiagramPoint}>>;
 } & (
     | {kind: "arms"; arms: ChromosomeArm[]; neck?: number}
-    | {kind: "pair"; upper: number; lower: number; separation: number; loci?: ChromosomeLocus[]}
+    | {
+        kind: "pair";
+        upper: number;
+        lower: number;
+        /** Separation of the two chromatids. Zero draws one unreplicated rod. */
+        separation: number;
+        loci?: ChromosomeLocus[];
+      }
   );
 export interface SpindlePole extends DiagramPoint {
   size?: number;

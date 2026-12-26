@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { Plus } from 'lucide-react'
@@ -48,7 +49,7 @@ function Grip({ s, z, box }: { box: ReturnType<typeof selectionRect> } & Props) 
     try {
       return { plan: extendSelection(grid, selected, aim.axis, aim.to, aim.repeat) }
     } catch (err) {
-      return { error: err instanceof Error ? err.message : '채울 범위를 확인하세요.' }
+      return { error: err instanceof Error ? err.message : tr('채울 범위를 확인하세요.') }
     }
   }, [grid, selected, aim])
   function clear() {
@@ -113,7 +114,7 @@ function Grip({ s, z, box }: { box: ReturnType<typeof selectionRect> } & Props) 
         s.choose(g.range(begin, end), begin, end, 'block')
       },
     )
-    if (ok && count) s.note(count + '개 셀을 채웠습니다.')
+    if (ok && count) s.note(tr('{0}개 셀을 채웠습니다.', count))
   }
   const plan = preview?.plan
   const overflow = plan && plan.targets.length > 500 ? selectionRect(plan.targets.map((t) => t.cell)) : undefined
@@ -149,9 +150,9 @@ function Grip({ s, z, box }: { box: ReturnType<typeof selectionRect> } & Props) 
         className="table-fill-grip"
         data-table-selection=""
         data-dragging={!!pointer || undefined}
-        aria-label="드래그로 셀 채우기"
-        data-ui-hint="끌어서 자동 채우기"
-        aria-description="Ctrl 또는 ⌘를 누르면 선택한 값을 반복합니다. Esc로 취소합니다."
+        aria-label={tr('드래그로 셀 채우기')}
+        data-ui-hint={tr('끌어서 자동 채우기')}
+        aria-description={tr('Ctrl 또는 ⌘를 누르면 선택한 값을 반복합니다. Esc로 취소합니다.')}
         style={{ left: right * z, top: bottom * z }}
         onPointerDown={(e) => {
           if (e.button !== 0 || !e.isPrimary) return
@@ -174,7 +175,7 @@ function Grip({ s, z, box }: { box: ReturnType<typeof selectionRect> } & Props) 
         onClick={(e) => {
           if (!e.detail) {
             s.focus()
-            s.note('채울 범위까지 선택한 뒤 셀 블록에서 A를 누르세요.')
+            s.note(tr('채울 범위까지 선택한 뒤 셀 블록에서 A를 누르세요.'))
           }
         }}
       >
@@ -195,19 +196,19 @@ function Grip({ s, z, box }: { box: ReturnType<typeof selectionRect> } & Props) 
               (plan ? (
                 <>
                   <strong>
-                    {plan.series ? '연속 채우기' : '반복 채우기'} · {plan.targets.length}셀
+                    {tr('{0} · {1}셀', plan.series ? tr('연속 채우기') : tr('반복 채우기'), plan.targets.length)}
                   </strong>
                   <b>{plan.targets.at(-1)?.value}</b>
                   <span>
                     {plan.overwrite
-                      ? plan.overwrite + '개 값 덮어쓰기 · Esc 취소'
+                      ? tr('{0}개 값 덮어쓰기 · Esc 취소', plan.overwrite)
                       : plan.series
-                        ? 'Ctrl / ⌘로 반복'
-                        : 'Esc 취소'}
+                        ? tr('Ctrl / ⌘로 반복')
+                        : tr('Esc 취소')}
                   </span>
                 </>
               ) : (
-                '원하는 방향으로 끌어 채우기'
+                tr('원하는 방향으로 끌어 채우기')
               ))}
           </div>,
           document.body,

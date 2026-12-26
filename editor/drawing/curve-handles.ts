@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { changeTangent, curvePath, cubicSegment, type CurveKnot } from '../../src/graphics/cubic'
 import { directionOf, offsetPoint } from '../../src/graphics/diagram-vector'
 import { dragAngle } from '../canvas/gizmo-alignment'
@@ -46,7 +47,7 @@ export function curveHandles(
       y: k.y,
       cursor: lock ? 'ns-resize' : 'move',
       focus,
-      label: label + '번 점',
+      label: t('{0}번 점', label),
       showFor: options.always ? undefined : linked,
       visual: { kind: 'curveKnot', smooth: k.smooth, index: i },
       drag: (u, v, shift) => {
@@ -73,7 +74,7 @@ export function curveHandles(
         focus,
         showFor: [focus],
         cursor: 'crosshair',
-        label: label + (side === 'out' ? '번 나가는 접선' : '번 들어오는 접선'),
+        label: label + (side === 'out' ? t('번 나가는 접선') : t('번 들어오는 접선')),
         visual: { kind: 'curveTangent', dx: vec.x, dy: vec.y, angle: directionOf({ x: 0, y: 0 }, vec) },
         drag: (u, v, shift, _, independent) => {
           let q = { x: round(vec.x + u), y: round(vec.y + v) }

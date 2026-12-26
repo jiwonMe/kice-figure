@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {bindings, hasRelations, numericPoints, relations} from "./spec.js";
 import {parameter, rail, type Rail, type Positions} from "./locus.js";
 import {isFree, type Source} from "../source.js";
@@ -30,7 +31,7 @@ export function relationControls(s: Source, known?: Positions) {
       owner,
       field: circle ? "bearing" : "reach",
       value: parameter(track, pts.get(owner)!),
-      title: circle ? origin + " 중심 방향각" : origin + owner + (angle ? " 길이" : " 위치"),
+      title: circle ? t("{0} 중심 방향각", origin) : t(angle ? "{0} 길이" : "{0} 위치", origin + owner),
       ...(angle && {lo: 1e-7}),
       relation: {track, origin},
     };

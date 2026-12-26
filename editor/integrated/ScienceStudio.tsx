@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import {useCallback, useMemo, useRef, useState, type KeyboardEvent} from 'react'
 import {
   Check, ChevronDown, Download, FileImage, FileSpreadsheet, FileType, FlaskConical, Frame, Maximize2,
@@ -118,15 +119,15 @@ function Experiment({session, view, nav, apply, close, collect, full, expand, sw
     try {
       player.seek(player.time)
       if (kind === 'insert') {
-        if (await apply(state) === false) throw Error('도판에 적용할 수 없습니다. 조건을 확인해 주세요.')
+        if (await apply(state) === false) throw Error(t('도판에 적용할 수 없습니다. 조건을 확인해 주세요.'))
         close(true)
       } else if (kind === 'csv') {
-        download(title + '.csv', toCsv(id, settings, baseline), 'text/csv;charset=utf-8')
+        download(t(title) + '.csv', toCsv(id, settings, baseline), 'text/csv;charset=utf-8')
       } else {
-        await saveDrawing(title, await drawPanel(preview(state)), kind)
+        await saveDrawing(t(title), await drawPanel(preview(state)), kind)
       }
     } catch (e) {
-      report(e instanceof Error ? e.message : '실험 결과를 저장하지 못했습니다.')
+      report(e instanceof Error ? e.message : t('실험 결과를 저장하지 못했습니다.'))
     } finally { saveBusy(false) }
   }
 
@@ -180,69 +181,69 @@ function Experiment({session, view, nav, apply, close, collect, full, expand, sw
           showConditions(false)
         }
       }}>
-      <DialogDescription className="sr-only">실험 도구를 끌거나 조건을 바꾸고 측정값과 그래프, 표를 도판에 넣을 수 있습니다.</DialogDescription>
+      <DialogDescription className="sr-only">{t('실험 도구를 끌거나 조건을 바꾸고 측정값과 그래프, 표를 도판에 넣을 수 있습니다.')}</DialogDescription>
       <header className="lab-header">
-        {!existing && <button className="science-open-list" aria-label="실험 목록" aria-expanded={list}
+        {!existing && <button className="science-open-list" aria-label={t('실험 목록')} aria-expanded={list}
           onClick={() => {showList(!list); showConditions(false)}}><PanelLeft /></button>}
-        <DialogTitle><FlaskConical />통합과학 실험실</DialogTitle>
+        <DialogTitle><FlaskConical />{t('통합과학 실험실')}</DialogTitle>
         <div className="lab-history">
-          <button aria-label="실험 실행 취소" disabled={!canUndo} onClick={undo} data-ui-hint="실행 취소 (⌘ Z)"><Undo2 /></button>
-          <button aria-label="실험 다시 실행" disabled={!canRedo} onClick={redo} data-ui-hint="다시 실행 (⇧ ⌘ Z)"><Redo2 /></button>
+          <button aria-label={t('실험 실행 취소')} disabled={!canUndo} onClick={undo} data-ui-hint={t('실행 취소 (⌘ Z)')}><Undo2 /></button>
+          <button aria-label={t('실험 다시 실행')} disabled={!canRedo} onClick={redo} data-ui-hint={t('다시 실행 (⇧ ⌘ Z)')}><Redo2 /></button>
         </div>
         <div className="lab-spacer" />
         <DropdownMenu>
-          <DropdownMenuTrigger className="lab-output" aria-label="도판 구성" data-ui-hint={'도판 구성 · ' + outputs[output]}>
-            <Frame /><span>{outputs[output]}</span><ChevronDown />
+          <DropdownMenuTrigger className="lab-output" aria-label={t('도판 구성')} data-ui-hint={t('도판 구성 · {0}', t(outputs[output]))}>
+            <Frame /><span>{t(outputs[output])}</span><ChevronDown />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="lab-menu">
             {(Object.keys(outputs) as LabState['output'][]).map(k =>
               <DropdownMenuItem key={k} onSelect={() => change({output: k})}>
-                {outputs[k]}{output === k && <Check className="ml-auto" />}
+                {t(outputs[k])}{output === k && <Check className="ml-auto" />}
               </DropdownMenuItem>)}
           </DropdownMenuContent>
         </DropdownMenu>
         <DropdownMenu>
-          <DropdownMenuTrigger disabled={busy} aria-label="실험 결과 내보내기" data-ui-hint="결과 내보내기"><Download /></DropdownMenuTrigger>
+          <DropdownMenuTrigger disabled={busy} aria-label={t('실험 결과 내보내기')} data-ui-hint={t('결과 내보내기')}><Download /></DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="lab-menu">
-            <DropdownMenuItem onSelect={() => void save('png')}><FileImage />도판 PNG</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => void save('svg')}><FileType />도판 SVG</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => void save('csv')}><FileSpreadsheet />전체 측정값 CSV</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => void save('png')}><FileImage />{t('도판 PNG')}</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => void save('svg')}><FileType />{t('도판 SVG')}</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => void save('csv')}><FileSpreadsheet />{t('전체 측정값 CSV')}</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
-        <button className="lab-expand" aria-label={full ? '창 크기 복원' : '창 최대화'} onClick={() => expand(!full)}>
+        <button className="lab-expand" aria-label={full ? t('창 크기 복원') : t('창 최대화')} onClick={() => expand(!full)}>
           {full ? <Minimize2 /> : <Maximize2 />}</button>
         <button className="lab-primary" disabled={busy} onClick={() => void save('insert')}>
-          <Check /><span>도판에 </span>{existing ? '적용' : '넣기'}
+          <Check /><span>{t('도판에 ')}</span>{existing ? t('적용') : t('넣기')}
         </button>
-        <button aria-label="실험실 닫기" data-ui-hint="닫기 (Esc)" disabled={busy} onClick={() => close()}><X /></button>
+        <button aria-label={t('실험실 닫기')} data-ui-hint={t('닫기 (Esc)')} disabled={busy} onClick={() => close()}><X /></button>
       </header>
       <div className="science-bench" {...links}>
         {!existing && <Navigator id={id} choose={choose} memory={nav} edited={edited} />}
         <div className="science-work">
           <div className="science-intro">
-            <div><span>통합과학 {course(id)}</span><span>{topic(id)}</span></div>
-            <h3>{title}
-              <button className="science-zoom" aria-label={zoom ? '장치 전체 보기' : '장치 확대'} aria-pressed={zoom}
-                data-ui-hint={zoom ? '장치 전체 보기' : '장치 확대'} onClick={() => magnify(!zoom)}>
+            <div><span>{t('통합과학 {0}', course(id))}</span><span>{t(topic(id))}</span></div>
+            <h3>{t(title)}
+              <button className="science-zoom" aria-label={zoom ? t('장치 전체 보기') : t('장치 확대')} aria-pressed={zoom}
+                data-ui-hint={zoom ? t('장치 전체 보기') : t('장치 확대')} onClick={() => magnify(!zoom)}>
                 {zoom ? <ZoomOut /> : <ZoomIn />}
               </button>
             </h3>
-            <p>{question}</p>
-            <button aria-label="실험 조건 열기" className="science-open-controls" aria-expanded={conditions}
-              onClick={() => {showConditions(!conditions); showList(false)}}><SlidersHorizontal />조건</button>
+            <p>{t(question)}</p>
+            <button aria-label={t('실험 조건 열기')} className="science-open-controls" aria-expanded={conditions}
+              onClick={() => {showConditions(!conditions); showList(false)}}><SlidersHorizontal />{t('조건')}</button>
           </div>
           <div className="science-scroll" data-zoom={zoom} tabIndex={zoom ? 0 : undefined}
-            aria-label={zoom ? '확대한 실험 장치' : undefined}>
+            aria-label={zoom ? t('확대한 실험 장치') : undefined}>
             <Apparatus state={state} run={run} seek={seek} tune={tune} focus={focus} />
           </div>
           <Transport id={id} run={run} player={player} position={position} seek={seek} />
           <Notebook state={state} run={run} baseline={refRun} change={change} seek={seek} preview={preview} />
         </div>
-        {(list || conditions) && <button className="science-shade" aria-label="패널 닫기"
+        {(list || conditions) && <button className="science-shade" aria-label={t('패널 닫기')}
           onClick={() => {showList(false); showConditions(false)}} />}
         <Conditions lab={m} page={page} change={change} tune={tune} />
       </div>
-      {error && <div role="alert" className="lab-error">{error}<button aria-label="오류 닫기" onClick={() => report('')}><X /></button></div>}
+      {error && <div role="alert" className="lab-error">{error}<button aria-label={t('오류 닫기')} onClick={() => report('')}><X /></button></div>}
     </DialogContent>
   </Dialog>
 }

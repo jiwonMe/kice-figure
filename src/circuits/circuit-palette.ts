@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {CircuitInline, CircuitMark, CircuitPoint, CircuitWire} from "./circuit-types.js";
 import {componentSpan, distance, placementSegment, wirePoints} from "./circuit-geometry.js";
 import {freeSpan, type WireHit} from "./circuit-edit.js";
@@ -28,7 +29,7 @@ function nextId(mark: CircuitMark, kind: Kind) {
 
 function wireFor(mark: CircuitMark, id: string): CircuitWire {
   const wire = mark.wires?.find((w) => w.id === id) ?? mark.components.find((c) => c.id === id);
-  if (!wire || !("from" in wire)) throw Error("도선을 찾을 수 없습니다.");
+  if (!wire || !("from" in wire)) throw Error(t('도선을 찾을 수 없습니다.'));
   return wire;
 }
 

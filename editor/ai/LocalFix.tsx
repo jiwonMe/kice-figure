@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useRef, useState } from 'react'
 import { Check, CodeXml, LoaderCircle, RefreshCw, RotateCcw, FileJson2 } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog'
@@ -47,7 +48,7 @@ export function LocalFix({
       const version = await recovery.run(text, signal)
       if (!signal.aborted) show(version)
     } catch (e) {
-      if (!signal.aborted) notify(e instanceof Error ? e.message : '적용할 수 없는 변경입니다.')
+      if (!signal.aborted) notify(e instanceof Error ? e.message : t('적용할 수 없는 변경입니다.'))
     } finally {
       if (!signal.aborted) check(false)
     }
@@ -59,9 +60,9 @@ export function LocalFix({
   })
   return (
     <>
-      <button className="ai-link" onClick={() => toggle(true)} data-ui-hint="" aria-description="브라우저에서 변경안을 다시 검사합니다">
+      <button className="ai-link" onClick={() => toggle(true)} data-ui-hint="" aria-description={t('브라우저에서 변경안을 다시 검사합니다')}>
         <CodeXml />
-        직접 수정
+        {t('직접 수정')}
       </button>
       <Dialog
         open={open}
@@ -76,34 +77,34 @@ export function LocalFix({
         <DialogContent className="ai-config ai-fix" onOpenAutoFocus={(e) => e.preventDefault()}>
           <DialogTitle>
             <FileJson2 />
-            변경안 직접 수정
+            {t('변경안 직접 수정')}
           </DialogTitle>
           <div className="ai-config-scroll">
             <DialogDescription>
-              브라우저 안에서 검사하고 그립니다. 추가 모델 요청이나 토큰 사용이 없습니다.
+              {t('브라우저 안에서 검사하고 그립니다. 추가 모델 요청이나 토큰 사용이 없습니다.')}
             </DialogDescription>
             <div className="ai-fix-bar">
               <button type="button" onClick={() => reset(pretty(value))}>
                 <RotateCcw />
-                받은 응답 복원
+                {t('받은 응답 복원')}
               </button>
               <button type="button" onClick={() => reset(pretty(text))}>
-                JSON 정리
+                {t('JSON 정리')}
               </button>
               {examples.map((x) => (
                 <button
                   type="button"
-                  data-ui-hint="" aria-description="이 예시로 작성 시작"
+                  data-ui-hint="" aria-description={t('이 예시로 작성 시작')}
                   key={x.key}
                   onClick={() => reset(pretty(x.patch))}
                 >
-                  {Object.hasOwn(presets, x.key) ? presets[x.key as keyof typeof presets] : x.key} 예시
+                  {t('{0} 예시', Object.hasOwn(presets, x.key) ? presets[x.key as keyof typeof presets] : x.key)}
                 </button>
               ))}
             </div>
             <textarea
               value={text}
-              aria-label="AI 변경안 JSON"
+              aria-label={t('AI 변경안 JSON')}
               spellCheck={false}
               autoCapitalize="off"
               autoComplete="off"
@@ -123,16 +124,16 @@ export function LocalFix({
             )}
             {result && (
               <div className="ai-fix-preview">
-                <img src={result.image} alt="직접 수정한 도판 미리보기" />
+                <img src={result.image} alt={t('직접 수정한 도판 미리보기')} />
                 <span>
                   <Check />
-                  검사 통과 · {result.changes.length}개 수정
+                  {t('검사 통과 · {0}개 수정', result.changes.length)}
                 </span>
               </div>
             )}
             {recovery.hints && (
               <details>
-                <summary>사용 가능한 명령과 도판 속성</summary>
+                <summary>{t('사용 가능한 명령과 도판 속성')}</summary>
                 <pre>{recovery.hints}</pre>
               </details>
             )}
@@ -146,12 +147,12 @@ export function LocalFix({
                 toggle(false)
               }}
             >
-              닫기
+              {t('닫기')}
             </button>
             {result ? (
               <button className="ai-accept-local" onClick={() => accept(result)}>
                 <Check />
-                시안에 추가
+                {t('시안에 추가')}
               </button>
             ) : (
               <button
@@ -160,7 +161,7 @@ export function LocalFix({
                 disabled={busy || !text.trim()}
                 data-ui-hint="" aria-description="⌘ / Ctrl Enter"
               >
-                {busy ? <LoaderCircle className="ai-spin" /> : <RefreshCw />}검사 및 미리보기
+                {busy ? <LoaderCircle className="ai-spin" /> : <RefreshCw />}{t('검사 및 미리보기')}
               </button>
             )}
           </div>

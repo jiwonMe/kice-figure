@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {FiberFeature, FiberAnchor, NerveDiagramMark, NerveFiber} from "./nerve-types.js";
 import {nerveLayout} from "./nerve-geometry.js";
 import {nextId, scienceSheet} from "../science-edit.js";
@@ -160,26 +161,26 @@ export function nerveSheets(m: NerveDiagramMark, base: Path) {
     m.sites,
     [...base, "sites"],
     [
-      {key: "id", name: "기준점", locked: true},
-      {key: "at", name: "거리", numeric: true},
-      {key: "above", name: "위 여백", numeric: true, optional: true},
-      {key: "below", name: "아래 여백", numeric: true, optional: true},
+      {key: "id", name: t("기준점"), locked: true},
+      {key: "at", name: t("거리"), numeric: true},
+      {key: "above", name: t("위 여백"), numeric: true, optional: true},
+      {key: "below", name: t("아래 여백"), numeric: true, optional: true},
     ],
     (rows) => {
-      if (rows.some((r) => (r.above ?? 0) < 0 || (r.below ?? 0) < 0)) throw Error("여백은 0 이상으로 입력하세요.");
+      if (rows.some((r) => (r.above ?? 0) < 0 || (r.below ?? 0) < 0)) throw Error(t('여백은 0 이상으로 입력하세요.'));
     },
   );
   const rows = scienceSheet(
     m.fibers,
     [...base, "fibers"],
     [
-      {key: "id", name: "섬유", locked: true},
-      {key: "y", name: "높이", numeric: true},
-      {key: "start", name: "시작", numeric: true},
-      {key: "end", name: "끝", numeric: true},
+      {key: "id", name: t("섬유"), locked: true},
+      {key: "y", name: t("높이"), numeric: true},
+      {key: "start", name: t("시작"), numeric: true},
+      {key: "end", name: t("끝"), numeric: true},
     ],
     (fibers) => {
-      if (fibers.some((f) => f.start >= f.end)) throw Error("끝은 시작보다 오른쪽이어야 합니다.");
+      if (fibers.some((f) => f.start >= f.end)) throw Error(t('끝은 시작보다 오른쪽이어야 합니다.'));
     },
   );
   return {sites, rows};

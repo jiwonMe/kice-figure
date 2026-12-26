@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useState, type ReactNode } from 'react'
 import { SlidersHorizontal } from 'lucide-react'
 import { type Parameter, type Slider, sliderError } from '../../src/math/parameters'
@@ -18,14 +19,14 @@ export function ParameterRange({ item, children, save }: Props) {
         {children}
         <button
           type="button"
-          aria-label={title + ' 조절 범위'}
+          aria-label={t('{0} 조절 범위', title)}
           data-ui-hint="" aria-description={
             slider
-              ? title + ' 조절 범위 · ' + slider.lo + ' ~ ' + slider.hi + ' · ' + slider.step + '씩'
-              : title + '에 조절 범위 설정'
+              ? t('{0} 조절 범위 · {1} ~ {2} · {3}씩', title, slider.lo, slider.hi, slider.step)
+              : t('{0}에 조절 범위 설정', title)
           }
           data-active={!!slider || open}
-          data-property-name={title + ' 조절 범위'}
+          data-property-name={t('{0} 조절 범위', title)}
           data-property-kind="action"
           aria-expanded={open}
           onClick={() => show(!open)}
@@ -46,7 +47,7 @@ export function ParameterRange({ item, children, save }: Props) {
     </div>
   )
 }
-const titles = { lo: '최소', hi: '최대', step: '간격' }
+const titles = { lo: t('최소'), hi: t('최대'), step: t('간격') }
 function RangeForm({
   item,
   cancel,
@@ -69,7 +70,7 @@ function RangeForm({
     <form
       className="ms-range-form"
       data-escape-local=""
-      aria-label={item.title + ' 범위 설정'}
+      aria-label={t('{0} 범위 설정', item.title)}
       onSubmit={(e) => {
         e.preventDefault()
         if (!error) apply(next)
@@ -99,19 +100,19 @@ function RangeForm({
         ))}
       </div>
       <div role="status" data-error={!!error}>
-        {error ?? '점을 끌 때 이 범위와 간격을 사용합니다.'}
+        {error ?? t('점을 끌 때 이 범위와 간격을 사용합니다.')}
       </div>
       <div className="ms-range-actions">
         {item.slider && (
           <button type="button" onClick={() => apply()}>
-            범위 해제
+            {t('범위 해제')}
           </button>
         )}
         <button type="button" onClick={cancel}>
-          취소
+          {t('취소')}
         </button>
         <button type="submit" className="km-primary" disabled={!!error}>
-          적용
+          {t('적용')}
         </button>
       </div>
     </form>

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { MathDiagramMark } from '../../src/math/types'
 import { peekMath } from '../math/math-runtime'
 import { mathFocus, bindChoices } from './mathFocus'
@@ -45,13 +46,13 @@ function warnings(root: SVGSVGElement, width: number, height: number) {
   for (const box of labels.values()) {
     const { x, y, w, h, label } = box
     if (x < -0.75 || y < -1.4 || x + w > width + 0.75 || y + h > height + 1.4)
-      notes.push('글자가 도판 바깥으로 나갈 수 있음 · ' + label)
+      notes.push(t('글자가 도판 바깥으로 나갈 수 있음 · {0}', label))
     for (const q of outlines) {
       const cross = Math.min(x + w, q.x + q.w) - Math.max(x, q.x)
       const overlap = Math.min(y + h, q.y + q.h) - Math.max(y, q.y)
       if (cross <= 1 || overlap <= 1 || q.label === label) continue
       if (cross * overlap > 0.28 * Math.min(w * h, q.w * q.h))
-        notes.push('글자가 겹칠 수 있음 · ' + label + ' / ' + q.label)
+        notes.push(t('글자가 겹칠 수 있음 · {0} / {1}', label, q.label))
       if (notes.length >= 7) break
     }
     outlines.push(box)
@@ -66,18 +67,18 @@ async function raster(source: string, limit: number, signal: AbortSignal) {
   try {
     await img.decode()
   } catch {
-    throw Error('도판 이미지를 준비하지 못했습니다.')
+    throw Error(t('도판 이미지를 준비하지 못했습니다.'))
   }
   signal.throwIfAborted()
   const w = img.naturalWidth,
     h = img.naturalHeight
-  if (!w || !h) throw Error('도판 크기를 측정할 수 없습니다.')
+  if (!w || !h) throw Error(t('도판 크기를 측정할 수 없습니다.'))
   const scale = Math.min(2.5, limit / Math.max(w, h))
   const canvas = document.createElement('canvas')
   canvas.width = Math.max(1, Math.round(w * scale))
   canvas.height = Math.max(1, Math.round(h * scale))
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw Error('브라우저에서 이미지를 만들 수 없습니다.')
+  if (!ctx) throw Error(t('브라우저에서 이미지를 만들 수 없습니다.'))
   ctx.fillStyle = '#fff'
   ctx.fillRect(0, 0, canvas.width, canvas.height)
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
@@ -89,7 +90,7 @@ const encode = (canvas: HTMLCanvasElement) => {
 }
 export async function sampleImage(src: string, signal: AbortSignal, side = 560) {
   if (!src.startsWith('blob:') && !src.startsWith('/library/') && !src.startsWith('data:image/'))
-    throw Error('지원하지 않는 참조 이미지입니다.')
+    throw Error(t('지원하지 않는 참조 이미지입니다.'))
   return encode((await raster(src, side, signal)).canvas)
 }
 function paper(drawing: Drawing, hidden: Set<string>) {
@@ -204,7 +205,7 @@ export async function inspectRender(
   signal.throwIfAborted()
   const { width, height } = drawing
   if (!width || !height || width > 8192 || height > 8192)
-    throw Error('AI 미리보기에서는 한 변이 8192 이하인 아트보드를 사용할 수 있습니다.')
+    throw Error(t('AI 미리보기에서는 한 변이 8192 이하인 아트보드를 사용할 수 있습니다.'))
   const { svg, holder } = paper(drawing, hidden)
   const source = URL.createObjectURL(
     new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }),
@@ -229,9 +230,9 @@ export async function inspectRender(
         if (j < top) top = j
         if (j > bottom) bottom = j
       }
-    if (right < 0) notes.push('표시되는 요소가 없습니다.')
+    if (right < 0) notes.push(t('표시되는 요소가 없습니다.'))
     else if (left === 0 || right === w - 1 || top === 0 || bottom === h - 1)
-      notes.push('도형이 도판 끝에 닿습니다. 의도한 여백인지 확인')
+      notes.push(t('도형이 도판 끝에 닿습니다. 의도한 여백인지 확인'))
     return { drawing, image: encode(canvas), notes }
   } finally {
     holder.remove()

@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { useState, useEffect, useRef, type PointerEvent, type MouseEvent } from 'react'
 import { Copy, Lock, LockOpen, Ruler, Trash2, MoveHorizontal, MoveVertical, Settings2, EyeOff } from 'lucide-react'
 import {
@@ -22,7 +23,7 @@ import { numericExpression } from '../../src/workspace/numeric-expression'
 import './rulers.css'
 
 const rim = 20
-const titles = { x: '세로 안내선', y: '가로 안내선' }
+const titles = { x: tr('세로 안내선'), y: tr('가로 안내선') }
 const pos = (line: RulerGuide) => line.axis.toUpperCase() + ' ' + line.at
 type Site = { x: number; y: number; i: number }
 type Drag = {
@@ -227,7 +228,7 @@ export function Rulers({ state, change, z, w, h, origin, art, bounds, active }: 
             className="manual-guide"
             aria-label={label}
             tabIndex={disabled ? -1 : 0}
-            data-ui-hint="" aria-description={label + ' · 더블클릭으로 위치 입력 · Alt 드래그로 복제 · 우클릭으로 관리'}
+            data-ui-hint="" aria-description={tr('{0} · 더블클릭으로 위치 입력 · Alt 드래그로 복제 · 우클릭으로 관리', label)}
             data-pass={disabled || undefined}
             style={{
               [line.axis === 'x' ? 'left' : 'top']: p,
@@ -256,7 +257,7 @@ export function Rulers({ state, change, z, w, h, origin, art, bounds, active }: 
       })}
       {(['x', 'y'] as const).map((axis) => {
         const x = axis === 'x'
-        const title = x ? '위쪽 눈금자' : '왼쪽 눈금자'
+        const title = x ? tr('위쪽 눈금자') : tr('왼쪽 눈금자')
         return (
           <button
             type="button"
@@ -266,9 +267,8 @@ export function Rulers({ state, change, z, w, h, origin, art, bounds, active }: 
             aria-label={title}
             data-ui-hint="" aria-description={
               locked
-                ? '안내선 잠김 · 우클릭으로 해제'
-                : (x ? '아래로 끌어 가로' : '오른쪽으로 끌어 세로') +
-                  ' 안내선 만들기 · Shift 10단위 · Ctrl/⌘ 자유 배치'
+                ? tr('안내선 잠김 · 우클릭으로 해제')
+                : tr('{0} 안내선 만들기 · Shift 10단위 · Ctrl/⌘ 자유 배치', (x ? tr('아래로 끌어 가로') : tr('오른쪽으로 끌어 세로')))
             }
             onPointerDown={(e) => begin(e, x ? 'y' : 'x')}
             onClick={(e) => {
@@ -282,7 +282,7 @@ export function Rulers({ state, change, z, w, h, origin, art, bounds, active }: 
       <button
         type="button"
         className="ruler-corner"
-        aria-label="눈금자와 안내선 설정"
+        aria-label={tr('눈금자와 안내선 설정')}
         data-ui-hint=""
         onClick={(e) => context(e)}
       >
@@ -295,7 +295,7 @@ export function Rulers({ state, change, z, w, h, origin, art, bounds, active }: 
           data-guide-axis={drag.axis}
           style={{ [drag.axis === 'x' ? 'left' : 'top']: screen(drag.axis, drag.at) }}
         >
-          <span>{drag.remove ? '놓아서 삭제' : (drag.copy ? '복제 · ' : '') + pos(drag)}</span>
+          <span>{drag.remove ? tr('놓아서 삭제') : (drag.copy ? tr('복제 · ') : '') + pos(drag)}</span>
         </div>
       )}
       {edit != null && chosen && (
@@ -318,7 +318,7 @@ export function Rulers({ state, change, z, w, h, origin, art, bounds, active }: 
             inputMode="decimal"
             value={value}
             aria-invalid={draft === undefined}
-            aria-label={titles[chosen.axis] + ' 위치'}
+            aria-label={tr('{0} 위치', titles[chosen.axis])}
             onChange={(e) => text(e.target.value)}
             onFocus={(e) => e.target.select()}
             onKeyDown={(e) => {
@@ -357,25 +357,25 @@ export function Rulers({ state, change, z, w, h, origin, art, bounds, active }: 
             className="selection-menu"
             align="start"
             collisionPadding={10}
-            aria-label="안내선 메뉴"
+            aria-label={tr('안내선 메뉴')}
             onCloseAutoFocus={(e) => e.preventDefault()}
           >
             <DropdownMenuLabel>
-              {current ? titles[current.axis] + ' · ' + pos(current) : '눈금자와 안내선'}
+              {current ? titles[current.axis] + ' · ' + pos(current) : tr('눈금자와 안내선')}
             </DropdownMenuLabel>
             {current && !locked && (
               <>
                 <DropdownMenuItem onSelect={() => field(site.i)}>
                   <Settings2 />
-                  위치 입력<DropdownMenuShortcut>↵</DropdownMenuShortcut>
+                  {tr('위치 입력')}<DropdownMenuShortcut>↵</DropdownMenuShortcut>
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => command(current.axis, site.i)}>
                   <Copy />
-                  안내선 복제
+                  {tr('안내선 복제')}
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => save(site.i)}>
                   <Trash2 />
-                  안내선 삭제<DropdownMenuShortcut>⌫</DropdownMenuShortcut>
+                  {tr('안내선 삭제')}<DropdownMenuShortcut>⌫</DropdownMenuShortcut>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
               </>
@@ -384,27 +384,27 @@ export function Rulers({ state, change, z, w, h, origin, art, bounds, active }: 
               <>
                 <DropdownMenuItem onSelect={() => startEdit('x')}>
                   <MoveHorizontal />
-                  세로 안내선 추가
+                  {tr('세로 안내선 추가')}
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => startEdit('y')}>
                   <MoveVertical />
-                  가로 안내선 추가
+                  {tr('가로 안내선 추가')}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
               </>
             )}
             <DropdownMenuItem onSelect={() => change({ ...state, locked: !locked })}>
               {locked ? <LockOpen /> : <Lock />}
-              {locked ? '안내선 잠금 해제' : '안내선 잠금'}
+              {locked ? tr('안내선 잠금 해제') : tr('안내선 잠금')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => change({ ...state, visible: false })}>
               <EyeOff />
-              눈금자와 안내선 숨기기<DropdownMenuShortcut>⇧U</DropdownMenuShortcut>
+              {tr('눈금자와 안내선 숨기기')}<DropdownMenuShortcut>⇧U</DropdownMenuShortcut>
             </DropdownMenuItem>
             {!locked && !!lines.length && (
               <DropdownMenuItem onSelect={() => change({ ...state, lines: [] })}>
                 <Trash2 />
-                안내선 모두 삭제
+                {tr('안내선 모두 삭제')}
               </DropdownMenuItem>
             )}
           </DropdownMenuContent>

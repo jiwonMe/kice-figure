@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { isoArea } from '../../../src/earth/isoline/areas'
 import type { StudyLayout } from '../../../src/graphics/study-area'
 import type { DiagramPoint as Point } from '../../../src/graphics/diagram-types'
@@ -22,7 +23,7 @@ export function areaHandles(study: StudyLayout, base: Path, z: number) {
     const { area: a, x, y, angle } = r
     const key = [...base, 'areas', i],
       focus = isoArea(i)
-    const name = a.id + ' 비교 구역'
+    const name = t('{0} 비교 구역', a.id)
     const write = (p: Path, v: unknown): ReturnType<Drag> => [[[...key, ...p], v]]
     const move: Drag = (u, v, shift, _, independent) => {
       const { dx, dy } = constrain(u, v, shift)
@@ -47,7 +48,7 @@ export function areaHandles(study: StudyLayout, base: Path, z: number) {
         width: r.width,
         height: r.height,
         stroke: r.stroke,
-        tip: '테두리로 이동 · Alt는 이름표 고정 · Shift로 여러 구역 선택',
+        tip: t('테두리로 이동 · Alt는 이름표 고정 · Shift로 여러 구역 선택'),
         value: pair(2 * a.rx, 2 * a.ry) + ' · ' + round(angle) + '°',
       },
     })
@@ -87,14 +88,14 @@ export function areaHandles(study: StudyLayout, base: Path, z: number) {
         x: caption.x,
         y: caption.y,
         focus,
-        label: name + ' 이름표',
+        label: t('{0} 이름표', name),
         cursor: 'move',
         visual: {
           kind: 'isoLabel',
           width,
           height,
           angle: 0,
-          tip: '드래그로 지시선 연결 · 더블클릭으로 문구 수정',
+          tip: t('드래그로 지시선 연결 · 더블클릭으로 문구 수정'),
           value: l.text,
         },
         drag: (u, v, shift) => {
@@ -104,15 +105,15 @@ export function areaHandles(study: StudyLayout, base: Path, z: number) {
       })
       const along = { x: caption.x + width / 2 + 11 / z, y: caption.y }
       if (Math.hypot(caption.x - x, caption.y - y) > Math.max(a.rx, a.ry) + 6 / z || a.rx > width / 2 + 32 / z)
-        knob(along, '글자 크기', '좌우로 끌어 이름표 크기 조절', String(round(size)), 'width', 0, (u, _, shift) =>
+        knob(along, t('글자 크기'), t('좌우로 끌어 이름표 크기 조절'), String(round(size)), 'width', 0, (u, _, shift) =>
           write(['label', 'fontSize'], Math.max(2, shift ? Math.round(size + u * 0.5) : round(size + u * 0.5))),
         )
       const joint = caption.joint
       if (l.leader !== false && joint && caption.members.length > 1)
         knob(
           joint,
-          '지시선 분기점',
-          '여러 선이 만나는 점 조절',
+          t('지시선 분기점'),
+          t('여러 선이 만나는 점 조절'),
           coord(joint),
           'attach',
           0,
@@ -132,11 +133,11 @@ export function areaHandles(study: StudyLayout, base: Path, z: number) {
       const tip = r.pos(horiz ? direction : 0, horiz ? 0 : direction)
       if (link && Math.hypot(link.dock.x - tip.x, link.dock.y - tip.y) * z < 19) return
       const v = a[axis]
-      const title = (horiz ? '가로' : '세로') + (direction === 1 ? ' +' : ' −')
+      const title = (horiz ? t('가로') : t('세로')) + (direction === 1 ? ' +' : ' −')
       knob(
         tip,
         title,
-        '드래그해 크기 조절 · Shift는 비율 유지',
+        t('드래그해 크기 조절 · Shift는 비율 유지'),
         round(2 * v) + '',
         'stretch',
         theta,
@@ -181,8 +182,8 @@ export function areaHandles(study: StudyLayout, base: Path, z: number) {
     const baseAngle = degrees(Math.atan2(rotate.y - y, rotate.x - x))
     knob(
       rotate,
-      '회전',
-      '회전 · Shift는 15°씩',
+      t('회전'),
+      t('회전 · Shift는 15°씩'),
       round(angle) + '°',
       'rotate',
       angle + 90 + degrees(Math.atan2(sy, sx)),
@@ -200,8 +201,8 @@ export function areaHandles(study: StudyLayout, base: Path, z: number) {
       }
       knob(
         dock,
-        '지시선 연결점',
-        '테두리를 따라 지시선 끝 이동 · Shift 15°씩',
+        t('지시선 연결점'),
+        t('테두리를 따라 지시선 끝 이동 · Shift 15°씩'),
         round(port(dock)) + '°',
         'attach',
         0,

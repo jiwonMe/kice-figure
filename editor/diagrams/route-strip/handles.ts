@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { routeLayout } from '../../../src/diagrams/route-strip/layout'
 import { routeTotal } from '../../../src/diagrams/route-strip/distance'
 import {
@@ -88,7 +89,7 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
   )
   const half = g.height / 2
   for (const { row, dir, stops, legs, labels: captions, i, y, headLength, neck, path, branch } of g.rows) {
-    const name = '경로 ' + (i + 1)
+    const name = tr('경로 {0}', (i + 1))
     const key = rowKey(i)
     const pathOf = (j: number) => [...base, 'rows', i, 'stops', j]
     const show = [key, ...legs.map((l) => legKey(i, l.j)), ...stops.map((s) => stopKey(i, s.j))]
@@ -100,22 +101,22 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
       links,
       start,
       'row',
-      name + ' 이동',
-      '위아래로 경로 이동 · Shift 기본 행으로 복귀 · Alt 전체 이동',
+      tr('{0} 이동', name),
+      tr('위아래로 경로 이동 · Shift 기본 행으로 복귀 · Alt 전체 이동'),
       routeTotal(row) ?? fmt(y),
       drop,
       { focus: key, cursor: 'ns-resize' },
       { dir, path, origin: start, open: !!branch || !!g.line },
     )
     for (const { j, mid, room, distance } of legs) {
-      const leg = name + ' 구간 ' + j
+      const leg = tr('{0} 구간 {1}', name, j)
       grip(
         links,
         mid,
         'leg',
         leg,
-        '구간 선택 · 거리 글자 더블클릭 · 우클릭으로 경유지 추가',
-        distance?.text ?? '거리 없음',
+        tr('구간 선택 · 거리 글자 더블클릭 · 우클릭으로 경유지 추가'),
+        distance?.text ?? tr('거리 없음'),
         drop,
         { focus: legKey(i, j), cursor: 'ns-resize' },
         { width: Math.max(0, room), height: Math.max(g.height, 10 / z) },
@@ -132,8 +133,8 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         dials,
         { x: mid.x, y: y + (below ? -1 : 1) * (half + 12 / z) },
         'add',
-        leg + '에 경유지 추가',
-        '클릭해 반으로 나누기 · 좌우로 끌어 분할 위치 변경',
+        tr('{0}에 경유지 추가', leg),
+        tr('클릭해 반으로 나누기 · 좌우로 끌어 분할 위치 변경'),
         distance?.text ?? leg,
         (dx) => add(dx),
         {
@@ -156,17 +157,17 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         )
         return [...write(['width'], width), ...(left ? write(['x'], round(m.x + m.width - width)) : [])]
       }
-      const caption = name + ' ' + (end ? (j ? (g.hub ? '합류점' : '도착지') : '출발지') : '경유지 ' + j)
+      const caption = name + ' ' + (end ? (j ? (g.hub ? tr('합류점') : tr('도착지')) : tr('출발지')) : tr('경유지 {0}', j))
       grip(
         stations,
         center,
         bend ? 'bend' : end ? 'end' : 'stop',
         caption,
         bend
-          ? '좌우로 꺾이는 위치 조절 · 공통 도착지는 고정'
+          ? tr('좌우로 꺾이는 위치 조절 · 공통 도착지는 고정')
           : end
-            ? '좌우로 전체 너비 조절 · 더블클릭해 글자 편집'
-            : '좌우로 이동 · Shift 5% 단위 · Ctrl/⌘ 맞춤 해제',
+            ? tr('좌우로 전체 너비 조절 · 더블클릭해 글자 편집')
+            : tr('좌우로 이동 · Shift 5% 단위 · Ctrl/⌘ 맞춤 해제'),
         end ? fmt(g.width) : fmt(100 * at) + '%',
         bend && g.hub
           ? (dx, _dy, shift) => {
@@ -195,8 +196,8 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         dials,
         { x: center.x, y: y + k * radius },
         'radius',
-        caption + ' 반지름',
-        '위아래로 크기 조절 · Shift 같은 종류의 지점 모두 조절',
+        tr('{0} 반지름', caption),
+        tr('위아래로 크기 조절 · Shift 같은 종류의 지점 모두 조절'),
         'R ' + fmt(radius),
         (_, dy, shift) => {
           const size = fit(radius + k * dy)
@@ -220,11 +221,11 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
       const nameOf =
         field === 'label'
           ? g.hub?.squareStops
-            ? '기호 안 글자'
-            : '원 안 글자'
+            ? tr('기호 안 글자')
+            : tr('원 안 글자')
           : field === 'distance'
-            ? '거리'
-            : '지점명'
+            ? tr('거리')
+            : tr('지점명')
       const grip = offsetGrip(
         text,
         origin,
@@ -249,8 +250,8 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         dials,
         top,
         'wing',
-        name + ' 화살촉 폭',
-        '화살표와 직각으로 끌어 폭 조절',
+        tr('{0} 화살촉 폭', name),
+        tr('화살표와 직각으로 끌어 폭 조절'),
         fmt(g.headWidth),
         (dx, dy) => write(['hub', 'headWidth'], fit(g.headWidth - 2 * (dx * normal.x + dy * normal.y), g.height)),
         { ...dial, cursor: cursor === 'ew-resize' ? 'ns-resize' : 'ew-resize' },
@@ -259,8 +260,8 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         dials,
         bottom,
         'head',
-        name + ' 화살촉 길이',
-        '화살표 방향으로 끌어 길이 조절',
+        tr('{0} 화살촉 길이', name),
+        tr('화살표 방향으로 끌어 길이 조절'),
         fmt(h.headLength),
         (dx, dy) => write(['hub', 'headLength'], fit(h.headLength - (dx * u.x + dy * u.y))),
         { ...dial, cursor },
@@ -270,8 +271,8 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         dials,
         { x: neck, y: y + (sign * g.headWidth) / 2 },
         'wing',
-        name + ' 화살촉 폭',
-        '위아래로 화살촉 폭 조절',
+        tr('{0} 화살촉 폭', name),
+        tr('위아래로 화살촉 폭 조절'),
         fmt(g.headWidth),
         (_, dy) => write(['headWidth'], fit(g.headWidth + sign * dy * 2, g.height)),
         { ...dial, cursor: 'ns-resize' },
@@ -280,8 +281,8 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         dials,
         { x: neck, y: y - (sign * g.headWidth) / 2 },
         'head',
-        name + ' 화살촉 길이',
-        '좌우로 화살촉 길이 조절',
+        tr('{0} 화살촉 길이', name),
+        tr('좌우로 화살촉 길이 조절'),
         fmt(headLength),
         (dx) => write(['headLength'], fit(headLength - dir * dx)),
         { ...dial, cursor: 'ew-resize' },
@@ -294,8 +295,8 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         dials,
         { x: roomy.mid.x, y: y - half },
         'shaft',
-        name + (g.line ? ' 측선 굵기' : ' 화살표 두께'),
-        '위아래로 몸통 두께 조절',
+        name + (g.line ? tr(' 측선 굵기') : tr(' 화살표 두께')),
+        tr('위아래로 몸통 두께 조절'),
         fmt(g.height),
         (_, dy) =>
           write(
@@ -308,8 +309,8 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
       dials,
       { x: side - dir * margin, y: y + 19 / z },
       'reverse',
-      name + ' 방향 반전',
-      '지점 순서와 거리를 유지하고 반대로 그리기',
+      tr('{0} 방향 반전', name),
+      tr('지점 순서와 거리를 유지하고 반대로 그리기'),
       row.reverse ? '←' : '→',
       () => [],
       {
@@ -334,8 +335,8 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
       stations,
       center,
       'hub',
-      '공통 도착지',
-      '더블클릭 이름 편집 · Shift 축 고정 · Ctrl/⌘ 중앙 맞춤 해제',
+      tr('공통 도착지'),
+      tr('더블클릭 이름 편집 · Shift 축 고정 · Ctrl/⌘ 중앙 맞춤 해제'),
       g.hub.label.text,
       moveHub,
       { focus: hubKey },
@@ -345,8 +346,8 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
       dials,
       { x: center.x + radius, y: center.y },
       'radius',
-      '공통 도착지 반지름',
-      '좌우로 도착지 원 크기 조절',
+      tr('공통 도착지 반지름'),
+      tr('좌우로 도착지 원 크기 조절'),
       'R ' + fmt(radius),
       (dx) => write(['hub', 'radius'], fit(radius + dx)),
       { cursor: 'ew-resize', keepSelection: true },
@@ -356,8 +357,8 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
       dials,
       { x: center.x, y: center.y + radius + gap },
       'shaft',
-      '화살촉과 원 간격',
-      '점선 가이드로 도착지와 화살표 사이의 여백 조절',
+      tr('화살촉과 원 간격'),
+      tr('점선 가이드로 도착지와 화살표 사이의 여백 조절'),
       fmt(gap),
       dragGap,
       { cursor: 'ns-resize', keepSelection: true, showFor: [hubKey] },
@@ -371,8 +372,8 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
       dials,
       { x: -Math.max(...spans) - 16 / z, y: (g.rows[0].y + g.rows[i].y) / 2 },
       'gap',
-      '전체 경로 간격',
-      '위아래로 모든 경로 간격 조절',
+      tr('전체 경로 간격'),
+      tr('위아래로 모든 경로 간격 조절'),
       fmt(g.gap),
       (_, dy) => write(['rowGap'], fit(g.gap + dy)),
       { cursor: 'ns-resize', keepSelection: true },
@@ -385,7 +386,7 @@ export function routeStripHandles(m: Strip, base: Path, z: number): Handle[] {
         x: x + width * (wide ? 1 : 0.5),
         y: y + height * (wide ? 0.5 : 1),
         cursor: wide ? 'ew-resize' : 'ns-resize',
-        label: wide ? '범례 좌우 여백' : '범례 상하 여백',
+        label: wide ? tr('범례 좌우 여백') : tr('범례 상하 여백'),
         focus: rowKey(0),
         visual: { kind: 'deviceEdge', angle: wide ? 0 : 90, value: wide ? px : py },
         drag(dx, dy, shift) {

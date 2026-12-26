@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {isLinked, linkedObject, previewLayers, redrawGroup, type LinkedGroup} from "../authoring/custom/object.js";
 import type {Node, ToolSpec} from "../authoring/custom/spec.js";
 import {decodeLab, experimentFields} from "../authoring/science/experiments.js";
@@ -35,7 +36,7 @@ export function isLaboratory(mark: unknown): mark is ExperimentGroup {
 export function laboratoryState(mark: LinkedGroup) {
   const {spec} = mark.parameters;
   const id = experimentFor(spec.elements.assembly?.type ?? "");
-  if (!id) throw Error("통합과학 실험을 찾을 수 없습니다.");
+  if (!id) throw Error(t('통합과학 실험을 찾을 수 없습니다.'));
   return decodeLab(id, spec.state);
 }
 export function laboratoryObject(state: LabState, center?: {x: number; y: number}, page?: {width: number; height: number}) {

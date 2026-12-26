@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {RadialDiagramMark, RadialBand} from "./radial-types.js";
 import {radialLayout} from "./radial-geometry.js";
 import {address, type Sheet} from "../workspace/sheet.js";
@@ -141,7 +142,7 @@ export function resizeBand(m: RadialDiagramMark, i: number, change: number) {
 export function radialSheet(m: RadialDiagramMark, base: Path, i: number): Sheet {
   const {slices} = m.bands[i];
   return {
-    headers: ["구간", "값", "채우기"],
+    headers: [tr("구간"), tr("값"), tr("채우기")],
     rows: slices.map((q) => [{value: q.label?.text ?? ""}, {value: q.value}, {value: q.fill ?? ""}]),
     write({row, col}, matrix) {
       const next = structuredClone(slices);
@@ -150,14 +151,14 @@ export function radialSheet(m: RadialDiagramMark, base: Path, i: number): Sheet 
           const x = col + k,
             y = row + j,
             where = address(y, x);
-          if (x > 2 || y >= slices.length + 128) throw Error(where + " 범위를 확인하세요.");
+          if (x > 2 || y >= slices.length + 128) throw Error(tr('{0} 범위를 확인하세요.', where));
           while (next.length <= y) next.push({value: 1});
           const q = next[y];
           if (x === 0) {
             if (raw || q.label?.percent) q.label = {...q.label, text: raw};
             else delete q.label;
           } else if (x === 1) {
-            if (!Number.isFinite(+raw) || +raw <= 0) throw Error(where + " 0보다 큰 값을 입력하세요.");
+            if (!Number.isFinite(+raw) || +raw <= 0) throw Error(tr('{0} 0보다 큰 값을 입력하세요.', where));
             q.value = +raw;
           } else if (raw.trim()) q.fill = raw.trim();
           else delete q.fill;

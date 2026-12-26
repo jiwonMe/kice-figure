@@ -71,6 +71,7 @@ export function chromosomeFrame(q: Chromosome, fs: number) {
     return {...common, kind: q.kind, spec: q, arms, extent, outline} as const;
   }
   if (Math.min(q.upper, q.lower) <= radius) throw RangeError("Both chromosome arms must extend beyond the centromere");
+  if (q.separation < 0) throw new RangeError("Chromatid separation cannot be negative");
   const half = q.separation / 2;
   const capsule = (x: number, from: number, to: number) => {
     const r = Math.min(w / 2, (to - from) / 2);
@@ -79,10 +80,34 @@ export function chromosomeFrame(q: Chromosome, fs: number) {
       "M" + xy(at(x - r, from + r)) + corner(from + r, 180) + "L" + xy(at(x + r, to - r)) + corner(to - r, 0) + "Z"
     );
   };
-  const rods = [-half, half].map((dx) => {
+  const offsets = half === 0 ? [0] : [-half, half];
+  const rods = offsets.map((dx) => {
     const ends = capsule(dx, -q.upper, -radius) + capsule(dx, radius, q.lower);
     return {center: at(dx, 0), ends};
   });
+  // Intersect a capsule with the half plane beyond the crossover. Keep the
+  // true rounded contour even while a locus is dragged through a curved end.
+  const terminal = (x: number, y: number) => {
+    const sign = Math.sign(y), end = sign < 0 ? q.upper : q.lower;
+    const cut = Math.max(radius, Math.abs(y));
+    if (!sign || cut >= end) return "";
+    const cr = Math.min(r, (end - radius) / 2);
+    const near = radius + cr, far = end - cr;
+    const arc = (center: number, start: number, sweep: number) =>
+      projectedArc((u, v) => at(x + cr * u, sign * (center + cr * v)), start, sweep, true);
+    const theta = (d: number) => Math.asin(Math.min(1, Math.max(-1, d / cr))) / rad;
+    if (cut > far) {
+      const a = theta(cut - far);
+      return "M" + xy(at(x + cr * Math.cos(a * rad), sign * cut)) + arc(far, a, 180 - 2 * a) + "Z";
+    }
+    const a = theta(Math.min(0, cut - near));
+    let path = "M" + xy(at(x + cr * Math.cos(a * rad), sign * cut));
+    if (a < 0) path += arc(near, a, -a);
+    path += "L" + xy(at(x + cr, sign * far)) + arc(far, 0, 180);
+    path += "L" + xy(at(x - cr, sign * Math.max(near, cut)));
+    if (a < 0) path += arc(near, 180, -a);
+    return path + "Z";
+  };
   const loci = (q.loci ?? []).map((spec) => {
     const y = spec.at * (spec.at < 0 ? q.upper : q.lower);
     const targets = ([-1, 1] as const).map((sign) => {
@@ -91,7 +116,8 @@ export function chromosomeFrame(q: Chromosome, fs: number) {
       const dx = sign * ((label?.circle ?? fs * 0.36) + r + fs * 0.18);
       return {sign, pos, label, dx, line: polyline(at(sign * half - r, y), at(sign * half + r, y))};
     });
-    return {spec, targets, y, mid: at(0, y)};
+    const tip = spec.tipFill ? offsets.map((x) => terminal(x, y)).join("") : "";
+    return {spec, targets, y, mid: at(0, y), tip};
   });
   const outline = rods.map((r) => r.ends).join("");
   return {...common, kind: q.kind, spec: q, rods, loci, half, outline, extent: Math.max(q.upper, q.lower)} as const;

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { defaultBoundary } from '../../../src/maps/boundaries/drawn'
 import type { MapRoute } from '../../../src/maps/world-types'
 import { useState } from 'react'
@@ -97,10 +98,10 @@ export function useMapPen(
     if (next === m) {
       notify(
         zone
-          ? '일직선 위에 있지 않은 점을 세 개 이상 찍으세요.'
+          ? t('일직선 위에 있지 않은 점을 세 개 이상 찍으세요.')
           : draft.length < 2
-            ? '출발점과 도착점을 차례로 찍으세요.'
-            : '두 끝점이 겹칩니다. Ctrl이나 ⌘를 누르면 자동 연결을 끌 수 있습니다.',
+            ? t('출발점과 도착점을 차례로 찍으세요.')
+            : t('두 끝점이 겹칩니다. Ctrl이나 ⌘를 누르면 자동 연결을 끌 수 있습니다.'),
       )
       return false
     }
@@ -118,10 +119,10 @@ export function useMapPen(
     }
     if (sites.length >= limit)
       return notify(
-        zone ? '한 영역의 꼭짓점은 500개까지입니다.' : '경유점이 500개입니다. 이 노선을 끝낸 뒤 이어서 그리세요.',
+        zone ? t('한 영역의 꼭짓점은 500개까지입니다.') : t('경유점이 500개입니다. 이 노선을 끝낸 뒤 이어서 그리세요.'),
       )
     const p = captureSite(m, q)
-    if (!p) return notify('지도 안을 눌러 지점을 추가하세요.')
+    if (!p) return notify(t('지도 안을 눌러 지점을 추가하세요.'))
     notify('')
     record({ sites: [...sites, p], undone: [] })
   }
@@ -132,11 +133,11 @@ export function useMapPen(
     if (zone && path.length > 1 && gap(path.at(-1)!, points[0] ?? path[0]) < 8 * u) path.pop()
     if (draft.length + path.length > limit)
       return notify(
-        zone ? '한 영역의 꼭짓점은 500개까지입니다.' : '한 노선의 경유점은 500개까지입니다. 구간을 나눠 그리세요.',
+        zone ? t('한 영역의 꼭짓점은 500개까지입니다.') : t('한 노선의 경유점은 500개까지입니다. 구간을 나눠 그리세요.'),
       )
     for (const q of path) {
       const p = captureSite(m, q)
-      if (!p) return notify('지도 밖으로 나간 획입니다. 지도 안에서 다시 그리세요.')
+      if (!p) return notify(t('지도 밖으로 나간 획입니다. 지도 안에서 다시 그리세요.'))
       const prev = draft.at(-1)
       if (prev?.lon === p.lon && prev.lat === p.lat) continue
       draft.push(p)

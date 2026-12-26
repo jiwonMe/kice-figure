@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {parentsOf} from "../edit.js";
 import {formatRow, readSource, type Declaration, type Source} from "../source.js";
 
@@ -84,12 +85,12 @@ export function connectConstant(dsl: string, item: Constant): string {
   const {curve, arg, expr, start, text, variable} = item;
   const row = source.byId.get(curve);
   if (!row || row.positional[arg] !== '"' + expr + '"' || expr.slice(start, start + text.length) !== text)
-    throw Error("함수식이 바뀌었습니다. 점을 다시 선택하세요.");
+    throw Error(t('함수식이 바뀌었습니다. 점을 다시 선택하세요.'));
   const args = row.positional.slice();
   args[arg] = '"' + expr.slice(0, start) + "(${" + variable + "})" + expr.slice(start + text.length) + '"';
   const sections = joinedSections(source, row);
   if ((item.sections ?? []).join(",") !== sections.join(","))
-    throw Error("면의 경계가 바뀌었습니다. 점을 다시 선택하세요.");
+    throw Error(t('면의 경계가 바뀌었습니다. 점을 다시 선택하세요.'));
   for (const id of [curve, ...sections]) {
     const piece = source.byId.get(id)!;
     source.lines[piece.index] = formatRow(piece, {}, args);

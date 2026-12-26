@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useState } from 'react'
 import { CircleAlert, ListOrdered, Table2, WandSparkles, Rows3 } from 'lucide-react'
 import type { TableChoices, TableMark } from '../../../src/charts/table-types'
@@ -23,11 +24,11 @@ export function ChoiceControls({ mark: m, base, update }: Props) {
     return (
       <div className="science-row">
         <button
-          data-ui-hint="" aria-description="첫 줄은 머리글, 나머지 행은 번호가 붙은 선택지로 표시합니다"
+          data-ui-hint="" aria-description={t('첫 줄은 머리글, 나머지 행은 번호가 붙은 선택지로 표시합니다')}
           onClick={() => write({ ...m, choices: m.rows!.length === 1 ? { header: false } : {} })}
         >
           <ListOrdered />
-          선택지 표로 표시
+          {t('선택지 표로 표시')}
         </button>
       </div>
     )
@@ -47,14 +48,14 @@ export function ChoiceControls({ mark: m, base, update }: Props) {
       const bank = symbols.includes(',') ? symbols.split(',') : symbols.split(/\s+/)
       write(completeChoices(m, bank))
     } catch (e) {
-      notify(e instanceof Error ? e.message : '기호와 선택지 조합을 확인해 주세요.')
+      notify(e instanceof Error ? e.message : t('기호와 선택지 조합을 확인해 주세요.'))
     }
   }
   return (
-    <Section name={'선택지 ' + count + '개'}>
-      <p className="science-help">번호를 끌거나 Alt + ↑↓로 순서를 바꾸세요. Shift로 범위를 고를 수 있습니다.</p>
+    <Section name={t('선택지 {0}개', count)}>
+      <p className="science-help">{t('번호를 끌거나 Alt + ↑↓로 순서를 바꾸세요. Shift로 범위를 고를 수 있습니다.')}</p>
       <SelectControl
-        label="선택지 번호"
+        label={t('선택지 번호')}
         value={c.numbering ?? 'circled'}
         options={[
           { value: 'circled', label: '①  ②  ③' },
@@ -64,9 +65,9 @@ export function ChoiceControls({ mark: m, base, update }: Props) {
         ]}
         onChange={(v) => patch({ numbering: v as TableChoices['numbering'] })}
       />
-      <Toggle label="첫 행은 머리글" checked={headings} onChange={(header) => patch({ header })} />
+      <Toggle label={t('첫 행은 머리글')} checked={headings} onChange={(header) => patch({ header })} />
       <Numeric
-        name="선택지 행 높이"
+        name={t('선택지 행 높이')}
         bounds={[2, 500, 0.5]}
         value={h}
         change={(rowHeight, key) =>
@@ -85,13 +86,13 @@ export function ChoiceControls({ mark: m, base, update }: Props) {
         }
       />
       <Numeric
-        name="번호 간격"
+        name={t('번호 간격')}
         bounds={[0, 500, 0.5]}
         value={gap}
         change={(numberGap, key) => patch({ numberGap }, key)}
       />
       <Numeric
-        name="번호 크기"
+        name={t('번호 크기')}
         bounds={[1, 250, 0.5]}
         value={size}
         change={(numberSize, key) => patch({ numberSize }, key)}
@@ -99,13 +100,13 @@ export function ChoiceControls({ mark: m, base, update }: Props) {
       {headings && (
         <>
           <Numeric
-            name="머리글 밑줄 길이"
+            name={t('머리글 밑줄 길이')}
             bounds={[0, 1600, 0.5]}
             value={c.underlineWidth ?? fs * 2.24}
             change={(underlineWidth, key) => patch({ underlineWidth }, key)}
           />
           <Numeric
-            name="밑줄 위치"
+            name={t('밑줄 위치')}
             bounds={[-200, 200, 0.5]}
             value={c.underlineOffset ?? fs * 0.72}
             change={(underlineOffset, key) => patch({ underlineOffset }, key)}
@@ -113,11 +114,11 @@ export function ChoiceControls({ mark: m, base, update }: Props) {
         </>
       )}
       <div className="choice-bank">
-        <label htmlFor="choice-bank">조합에 쓸 기호</label>
+        <label htmlFor="choice-bank">{t('조합에 쓸 기호')}</label>
         <input
           id="choice-bank"
           value={symbols}
-          placeholder="A B C D 또는 서울, 부산, 대전"
+          placeholder={t('A B C D 또는 서울, 부산, 대전')}
           onChange={(e) => {
             setSymbols(e.target.value)
             notify('')
@@ -129,23 +130,23 @@ export function ChoiceControls({ mark: m, base, update }: Props) {
             }
           }}
         />
-        <p className="science-help">띄어쓰기나 쉼표로 구분하세요. 입력한 칸은 유지합니다.</p>
+        <p className="science-help">{t('띄어쓰기나 쉼표로 구분하세요. 입력한 칸은 유지합니다.')}</p>
         <div className="science-row">
           <button
             onClick={() => {
               try {
                 write(editTableLine(m, 'row', m.rows!.length))
               } catch (e) {
-                notify(e instanceof Error ? e.message : '표에 행을 추가할 수 없습니다.')
+                notify(e instanceof Error ? e.message : t('표에 행을 추가할 수 없습니다.'))
               }
             }}
           >
             <Rows3 />
-            선택지 추가
+            {t('선택지 추가')}
           </button>
           <button onClick={fill}>
             <WandSparkles />
-            빈칸 채우기
+            {t('빈칸 채우기')}
           </button>
         </div>
       </div>
@@ -162,12 +163,12 @@ export function ChoiceControls({ mark: m, base, update }: Props) {
             {issue.message}
           </div>
         ))}
-        {issues.length > 3 && <small>확인할 선택지가 {issues.length - 3}개 더 있습니다.</small>}
+        {issues.length > 3 && <small>{t('확인할 선택지가 {0}개 더 있습니다.', issues.length - 3)}</small>}
       </div>
       <div className="science-row">
         <button onClick={() => write(withoutChoiceNumbers(m))}>
           <Table2 />
-          일반 표로 표시
+          {t('일반 표로 표시')}
         </button>
       </div>
     </Section>

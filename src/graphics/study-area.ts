@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {ellipsePath, polyline} from "./projected.js";
 import type {DiagramPoint as Point} from "./diagram-types.js";
 import type {DiagramPainter} from "./diagram.js";
@@ -71,12 +72,12 @@ export function studyRing(area: StudyArea, fs: number) {
 
 export function studyLayout(areas: StudyArea[], fs: number) {
   const index = new Map(areas.map((a, i) => [a.id, i]));
-  if (index.size !== areas.length) throw Error("비교 구역의 이름이 중복됩니다.");
+  if (index.size !== areas.length) throw Error(t('비교 구역의 이름이 중복됩니다.'));
   const rings = areas.map((a) => studyRing(a, fs));
   const groups = rings.map(() => [] as number[]);
   const hosts = areas.map(({share}, i) => {
     const k = share != null ? index.get(share) : i;
-    if (k == null || areas[k].share != null) throw Error("구역 이름표는 같은 지도에서 독립된 구역과 연결하세요.");
+    if (k == null || areas[k].share != null) throw Error(t('구역 이름표는 같은 지도에서 독립된 구역과 연결하세요.'));
     groups[k].push(i);
     return k;
   });

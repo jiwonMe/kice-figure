@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useRef } from 'react'
 import type { FigureMark, TypographyPreset } from '../../src/types'
 import { draw, drawingElement } from '../render'
@@ -83,7 +84,7 @@ export function PrintSample({
       ref={holder}
       className={sample ? 'page-font-sample' : 'math-sample'}
       aria-label={
-        sample ? '도판 글꼴 미리보기' : cell ? (table ? '셀 미리보기' : '본문 미리보기') : '수식 미리보기'
+        sample ? t('도판 글꼴 미리보기') : cell ? (table ? t('셀 미리보기') : t('본문 미리보기')) : t('수식 미리보기')
       }
       style={{ height }}
     />

@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {FigureMark, FigureSpec} from "../types.js";
 import {child, node, parent} from "./figure-path.js";
 import {printPage} from "./artboard.js";
@@ -98,7 +99,7 @@ export function panelGrid(input: GridSource, s: PanelSettings): GridPanel {
     margin < 0 ||
     numberSize <= 0
   )
-    throw new RangeError("배치 수와 간격을 확인해 주세요.");
+    throw new RangeError(t('배치 수와 간격을 확인해 주세요.'));
   const rows = Math.ceil(count / columns);
   const frame = s.area === "selection" ? input.selection : input.board;
   const side = label === "numbers" ? numberSize * 1.34 : 0;
@@ -108,7 +109,7 @@ export function panelGrid(input: GridSource, s: PanelSettings): GridPanel {
   const a = w - side,
     b = h - under;
   if (Math.min(a, b) < 4 || (side && h < numberSize) || (under && w < numberSize * 2.1))
-    throw new RangeError("칸이 너무 작아요. 간격이나 여백, 글자 크기를 줄여 주세요.");
+    throw new RangeError(t('칸이 너무 작아요. 간격이나 여백, 글자 크기를 줄여 주세요.'));
   const sizes = sources.map(({box}) => Math.min(a / box.w, b / box.h));
   const common = Math.min(s.fit === "shrink" ? 1 : Infinity, ...sizes);
   const doc = structuredClone(input.doc);

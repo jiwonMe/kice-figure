@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {OxygenShift, TetrahedralNetMark} from "./tetra-types.js";
 import {tetraAxis, tetraLayout, tetraPattern, unitKey, vertexKey, type Oxygen} from "./tetra-geometry.js";
 import type {Path} from "../workspace/figure-path.js";
@@ -76,7 +77,7 @@ export function shiftVertices(m: TetrahedralNetMark, points: Oxygen[], dx: numbe
 export function tetraSheet(m: TetrahedralNetMark, path: Path): Sheet {
   const {vertices} = tetraLayout(m);
   return {
-    headers: ["주소", "공유 수", "이동 X", "이동 Y"],
+    headers: [tr("주소"), tr("공유 수"), tr("이동 X"), tr("이동 Y")],
     rows: vertices.map((q) => [
       {value: q.key, locked: true},
       {value: q.units.length, locked: true},
@@ -91,12 +92,12 @@ export function tetraSheet(m: TetrahedralNetMark, path: Path): Sheet {
             y = row + j,
             q = vertices[y],
             where = address(y, x);
-          if (!q || x > 3) throw Error(where + " 사슬의 길이와 줄 수를 확인하세요.");
+          if (!q || x > 3) throw Error(tr('{0} 사슬의 길이와 줄 수를 확인하세요.', where));
           if (x < 2) {
-            if (raw !== (x ? String(q.units.length) : q.key)) throw Error(where + " 공유 정보는 구조에서 계산합니다.");
+            if (raw !== (x ? String(q.units.length) : q.key)) throw Error(tr('{0} 공유 정보는 구조에서 계산합니다.', where));
             return;
           }
-          if (!raw.trim() || !Number.isFinite(+raw)) throw Error(where + " 이동 거리를 숫자로 입력하세요.");
+          if (!raw.trim() || !Number.isFinite(+raw)) throw Error(tr('{0} 이동 거리를 숫자로 입력하세요.', where));
           const t = shifts.get(q.key) ?? {u: q.u, v: q.v, x: 0, y: 0};
           t[x === 2 ? "x" : "y"] = +raw;
           shifts.set(q.key, t);

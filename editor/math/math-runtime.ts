@@ -1,3 +1,4 @@
+import { locale, t } from '../../src/i18n/index'
 import type { Diagnostic, MathDiagramMark, MathScene } from '../../src/math/types'
 import type { Motion } from '../../src/math/motion/inputs'
 import type { MotionRequest } from '../../src/math/motion/solve'
@@ -66,6 +67,7 @@ function reset(message: string) {
 
 function build() {
   const w = new Worker(new URL('./math.worker.ts', import.meta.url), { type: 'module' })
+  if (locale() !== 'ko') w.postMessage({ locale: locale() })
   w.onmessage = ({ data }: MessageEvent<Reply>) => {
     if ('links' in data || linkStudies.has(data.id)) {
       linkStudies.get(data.id)?.('links' in data ? data.links : [])
@@ -109,7 +111,7 @@ function build() {
     }
   }
   w.onmessageerror = w.onerror = () => {
-    if (w === worker) reset('작도 엔진을 불러오지 못했습니다. 다시 실행하세요.')
+    if (w === worker) reset(t('작도 엔진을 불러오지 못했습니다. 다시 실행하세요.'))
   }
   return w
 }
@@ -156,7 +158,7 @@ export function loadMath(
       reject,
       timer: setTimeout(() => {
         // An offline link must not block the tab. Keep the original DSL intact.
-        job.timer = setTimeout(() => reset('도면 계산이 너무 오래 걸립니다. 식이나 반복 횟수를 확인하세요.'), 6000)
+        job.timer = setTimeout(() => reset(t('도면 계산이 너무 오래 걸립니다. 식이나 반복 횟수를 확인하세요.')), 6000)
         send(true)
       }, 8000),
     }
@@ -169,6 +171,6 @@ export function loadMath(
 export const loadMathScene = async (m: MathDiagramMark) => (await loadMath(m)).scene
 export function mathScene(m: MathDiagramMark): MathScene {
   const result = peekMath(m)
-  if (!result) throw new Error('수학 도면을 준비하고 있습니다.')
+  if (!result) throw new Error(t('수학 도면을 준비하고 있습니다.'))
   return result.scene
 }

@@ -1,3 +1,4 @@
+import { t, localeTag } from '../../src/i18n/index'
 import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, CornerDownLeft, History, Images, Search, X } from 'lucide-react'
 import { actionHistory, quickIndex, scopes, type SearchScope } from '../../src/workspace/quick-search'
@@ -17,7 +18,7 @@ function history(used?: string) {
     return []
   }
 }
-const verbs = { 작업: '실행', 레이어: '선택', 에셋: '삽입', 기출: '미리보기', 탭: '전환' }
+const verbs = { 작업: t('실행'), 레이어: t('선택'), 에셋: t('삽입'), 기출: t('미리보기'), 탭: t('전환') }
 function suggestions(
   find: ReturnType<typeof quickIndex<Action>>,
   c: QuickContext,
@@ -38,10 +39,10 @@ function suggestions(
     title:
       names[index] +
       (names.indexOf(names[index]) !== names.lastIndexOf(names[index])
-        ? ' · ' + entry.id.replace(/^.*-([TF])0*(\d+)$/, (_, type, n) => (type === 'T' ? '표 ' : '그림 ') + n)
+        ? ' · ' + entry.id.replace(/^.*-([TF])0*(\d+)$/, (_, type, n) => (type === 'T' ? t('표 ') : t('그림 ')) + n)
         : ''),
     section: '기출',
-    group: entry.editable ? '편집 가능' : '원본 이미지',
+    group: entry.editable ? t('편집 가능') : t('원본 이미지'),
     note: entry.sub + ' · ' + entry.id,
     image: '/library/' + entry.id + '.png',
     Icon: Images,
@@ -50,8 +51,8 @@ function suggestions(
   if (results.length < matches.length)
     results.push({
       id: 'exam:more',
-      title: '기출 ' + matches.length.toLocaleString('ko') + '개 모두 보기',
-      group: '라이브러리',
+      title: t('기출 {0}개 모두 보기', matches.length.toLocaleString(localeTag())),
+      group: t('라이브러리'),
       section: '기출',
       Icon: ArrowRight,
       run: () => c.library(query),
@@ -115,9 +116,9 @@ export function QuickSearch({ context: c, close }: { context: QuickContext; clos
           if (e.isComposing || e.keyCode === 229) e.preventDefault()
         }}
       >
-        <DialogTitle className="sr-only">빠른 검색</DialogTitle>
+        <DialogTitle className="sr-only">{t('빠른 검색')}</DialogTitle>
         <DialogDescription className="sr-only">
-          초성이나 이름으로 검색하고 위아래 방향키와 Enter로 선택하세요.
+          {t('초성이나 이름으로 검색하고 위아래 방향키와 Enter로 선택하세요.')}
         </DialogDescription>
         <div className="qs-input">
           <Search />
@@ -130,9 +131,9 @@ export function QuickSearch({ context: c, close }: { context: QuickContext; clos
             spellCheck={false}
             aria-controls={id}
             aria-activedescendant={item ? rowId(index) : undefined}
-            aria-label="빠른 검색"
+            aria-label={t('빠른 검색')}
             value={query}
-            placeholder="도구, 에셋, 기출, 레이어 검색"
+            placeholder={t('도구, 에셋, 기출, 레이어 검색')}
             onChange={(e) => reset(e.target.value)}
             onKeyDown={(e) => {
               if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return
@@ -164,7 +165,7 @@ export function QuickSearch({ context: c, close }: { context: QuickContext; clos
           {query && (
             <button
               type="button"
-              aria-label="검색어 지우기"
+              aria-label={t('검색어 지우기')}
               onClick={() => {
                 reset('')
                 input.current?.focus()
@@ -173,20 +174,20 @@ export function QuickSearch({ context: c, close }: { context: QuickContext; clos
               <X />
             </button>
           )}
-          <button type="button" className="qs-close" onClick={close} aria-label="빠른 검색 닫기">
+          <button type="button" className="qs-close" onClick={close} aria-label={t('빠른 검색 닫기')}>
             <kbd>Esc</kbd>
           </button>
         </div>
-        <div className="qs-scopes" role="group" aria-label="검색 범위">
+        <div className="qs-scopes" role="group" aria-label={t('검색 범위')}>
           {scopes.map((s, i) => (
             <button
               type="button"
               key={s}
-              data-ui-hint="" aria-description={s + ' · Alt ' + (i + 1)}
+              data-ui-hint="" aria-description={t(s) + ' · Alt ' + (i + 1)}
               aria-pressed={s === scope}
               onClick={() => focus(s)}
             >
-              {s}
+              {t(s)}
             </button>
           ))}
         </div>
@@ -195,7 +196,7 @@ export function QuickSearch({ context: c, close }: { context: QuickContext; clos
           role="listbox"
           id={id}
           ref={list}
-          aria-label="검색 결과"
+          aria-label={t('검색 결과')}
           onScroll={(e) => {
             const el = e.currentTarget
             if (limit < matches.length && el.scrollHeight - el.scrollTop - el.clientHeight < 160) show(limit + 40)
@@ -228,9 +229,9 @@ export function QuickSearch({ context: c, close }: { context: QuickContext; clos
                   </span>
                 )}
                 <span className="qs-title">{title}</span>
-                {used && <History className="qs-recent" aria-label="최근 사용" />}
+                {used && <History className="qs-recent" aria-label={t('최근 사용')} />}
                 <span className="qs-tag">
-                  {section === '에셋' ? '에셋 · ' : section === '레이어' ? '레이어 · ' : ''}
+                  {section === '에셋' ? t('에셋 · ') : section === '레이어' ? t('레이어 · ') : ''}
                   {group}
                 </span>
                 {shortcut ? <kbd>{shortcut}</kbd> : <CornerDownLeft className="qs-return" />}
@@ -241,7 +242,7 @@ export function QuickSearch({ context: c, close }: { context: QuickContext; clos
         {!item && (
           <div className="qs-empty" role="status">
             <strong>
-              {!query && scope === '레이어' ? '선택할 수 있는 레이어가 없어요' : '일치하는 결과가 없어요'}
+              {!query && scope === '레이어' ? t('선택할 수 있는 레이어가 없어요') : t('일치하는 결과가 없어요')}
             </strong>
             <button
               onClick={() => {
@@ -249,7 +250,7 @@ export function QuickSearch({ context: c, close }: { context: QuickContext; clos
                 input.current?.focus()
               }}
             >
-              {scope === '전체' ? '검색어 지우기' : '전체에서 검색'}
+              {scope === '전체' ? t('검색어 지우기') : t('전체에서 검색')}
             </button>
           </div>
         )}
@@ -257,15 +258,15 @@ export function QuickSearch({ context: c, close }: { context: QuickContext; clos
           <span>
             {item?.note ??
               (item?.section === '에셋'
-                ? '현재 아트보드에 삽입'
+                ? t('현재 아트보드에 삽입')
                 : item?.section === '레이어'
-                  ? '현재 도판에서 선택'
-                  : '↑ ↓  이동')}
+                  ? t('현재 도판에서 선택')
+                  : t('↑ ↓  이동'))}
           </span>
           {item && (
             <span>
               <CornerDownLeft />
-              {item.id === 'exam:more' ? '열기' : verbs[item.section]}
+              {item.id === 'exam:more' ? t('열기') : verbs[item.section]}
             </span>
           )}
         </div>

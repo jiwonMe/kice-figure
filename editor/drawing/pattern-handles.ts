@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { minTileStep } from '../../src/drawing/pattern-tile'
 import type { DiagramPoint } from '../../src/graphics/diagram-types'
 import { hasColumns, inkAngle, inkPitch, type InkPattern } from '../../src/drawing/pattern-motifs'
@@ -40,7 +41,7 @@ export function patternHandles(
     {
       ...common,
       ...a,
-      label: name + ' 무늬 회전',
+      label: t('{0} 무늬 회전', name),
       cursor: 'grab',
       drag: (x, y, shift) =>
         rotate(
@@ -68,7 +69,7 @@ export function patternHandles(
     handles.push({
       ...common,
       ...q,
-      label: name + (horizontal ? ' 무늬 가로 간격' : ' 무늬 세로 간격'),
+      label: name + (horizontal ? t(' 무늬 가로 간격') : t(' 무늬 세로 간격')),
       cursor:
         Math.abs(c) > 0.8
           ? horizontal
@@ -92,7 +93,7 @@ export function patternHandles(
   handles.push({
     ...common,
     ...origin,
-    label: name + ' 무늬 시작점',
+    label: t('{0} 무늬 시작점', name),
     cursor: 'move',
     visual: { kind: 'inkGrip', mode: 'origin', angle, extent: 0, value: v },
     drag,

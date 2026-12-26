@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { RegionLayer } from '../RegionLayer'
 import {
   useEffect,
@@ -156,13 +157,13 @@ export function PaintSurface({ s, u }: { s: Studio; u: number }) {
     const q = gesture.current
     if (!q) return
     if (q.kind === 'polygon' && q.points.length < 3) {
-      s.notify('세 점 이상 찍어 주세요.')
+      s.notify(t('세 점 이상 찍어 주세요.'))
       return
     }
     const hits = shapeHits(layers, q, true)
     clear()
     if (hits.size) p.assign([...hits.values()], q.erase, q.group, true)
-    else if (q.kind !== 'free') s.notify('선택 범위 안에 지역 중심점이 없습니다.')
+    else if (q.kind !== 'free') s.notify(t('선택 범위 안에 지역 중심점이 없습니다.'))
   }
   const key = useEffectEvent((e: KeyboardEvent) => {
     const q = gesture.current

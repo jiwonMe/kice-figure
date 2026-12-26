@@ -1700,6 +1700,96 @@ export default {
     assert.equal((await json()).marks.length, 4);
     await shot("stroke-linked");
   },
+  async lengthArcs({page, wait, click, shot, json, h, drag}) {
+    const b = await page.locator(".drawing>svg").boundingBox(),
+      z = b.width / 660;
+    const pos = (x, y) => [b.x + x * z, b.y + y * z];
+    const stroke = async (from, to, preview) => {
+      await page.mouse.move(...pos(...from));
+      await page.mouse.down();
+      await page.mouse.move(...pos(...to), {steps: 9});
+      if (preview) await shot(preview);
+      await page.mouse.up();
+      await wait(260);
+    };
+    const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    const arcs = async () => (await json()).marks.filter((m) => m.guides?.[0].kind === "lengthArc");
+    const [a, c, d] = [
+      [90, 260],
+      [330, 260],
+      [90, 90],
+    ];
+    for (const [from, to] of [
+      [a, c],
+      [c, d],
+      [d, a],
+    ]) {
+      await page.keyboard.press("l");
+      await stroke(from, to);
+    }
+    // Whichever way a side is measured, its arc leaves the triangle. The
+    // length is typed straight after drawing.
+    for (const [from, to, text] of [
+      [a, c, "4"],
+      [d, c, "5"],
+      [d, a, "3"],
+    ]) {
+      await page.keyboard.press("Shift+d");
+      await stroke(from, to, text === "5" && "length-arc-preview");
+      await edit.fill(text);
+      await edit.press("Enter");
+      await wait(220);
+    }
+    const sides = await arcs();
+    assert.deepEqual(
+      sides.map((m) => m.guides[0].label),
+      ["4", "5", "3"],
+    );
+    assert.deepEqual(
+      sides.map((m) => !!m.guides[0].invert),
+      [true, false, true],
+    );
+    assert(sides.every((m) => m.guides[0].bend === undefined));
+    await shot("length-arc-triangle");
+    const grip = h("보조선 1 호 높이");
+    await drag(grip, -26 * z, 0);
+    const high = (await arcs())[2].guides[0];
+    assert(high.bend > 25);
+    await page.keyboard.down("Shift");
+    await drag(grip, 12 * z, 0);
+    await page.keyboard.up("Shift");
+    const settled = (await arcs())[2].guides[0];
+    assert.deepEqual([settled.bend, settled.invert], [undefined, true]);
+    await click("반대쪽으로");
+    await wait();
+    assert.equal((await arcs())[2].guides[0].invert, undefined);
+    const height = page.getByRole("spinbutton", {name: "호 높이", exact: true}).first();
+    await height.fill("30");
+    await height.press("Enter");
+    await wait();
+    assert.equal((await arcs())[2].guides[0].bend, -30);
+    await click("높이 자동");
+    await wait();
+    assert.equal((await arcs())[2].guides[0].bend, undefined);
+    // Alt puts a new arc on the other side. A free segment bulges upwards.
+    for (const alt of [false, true]) {
+      await page.keyboard.press("Shift+d");
+      if (alt) await page.keyboard.down("Alt");
+      await stroke([420, 120], [580, 120]);
+      if (alt) await page.keyboard.up("Alt");
+      await page.keyboard.press("Escape");
+      await wait();
+      assert.equal(!!(await arcs()).at(-1).guides[0].invert, alt);
+    }
+    await page.keyboard.press("Shift+d");
+    await stroke([440, 250], [462, 250]);
+    await edit.fill("\\frac{1}{2}");
+    await edit.press("Enter");
+    await wait();
+    await page.locator(".board-label").click();
+    await wait();
+    await shot("length-arc-all");
+  },
   async linkedGuide({page, wait, shot, h, drag, json, get}) {
     const b = await page.locator(".drawing>svg").boundingBox(),
       z = b.width / 660;

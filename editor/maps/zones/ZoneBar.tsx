@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import {
   Check,
   Undo2,
@@ -28,35 +29,35 @@ export function ZoneBar({ s }: { s: Studio }) {
   const z = drawing ? pen.wash : zone.row!
   const patch = drawing ? pen.shade : zone.patch
   const hint = drawing
-    ? pen.sites.length + '점'
+    ? t('{0}점', pen.sites.length)
     : zone.points.length
-      ? zone.points.length + '점 선택'
+      ? t('{0}점 선택', zone.points.length)
       : zone.ids.length > 1
-        ? zone.ids.length + '개 영역'
-        : '영역 ' + (zone.index + 1)
+        ? t('{0}개 영역', zone.ids.length)
+        : t('영역 {0}', (zone.index + 1))
   const plane = s.m.type === 'worldMap' && coordinateGrid(s.m)
   const land = z.clip !== 'none'
   return (
     <div
       className="ms-road-bar ms-wash-bar"
       role="toolbar"
-      aria-label={drawing ? '영역 그리기 도구' : '선택 영역 도구'}
+      aria-label={drawing ? t('영역 그리기 도구') : t('선택 영역 도구')}
     >
       <span className="ms-road-count">{hint}</span>
       {!plane && (
         <button
-          aria-label="육지만 채우기"
+          aria-label={t('육지만 채우기')}
           aria-pressed={land}
-          data-ui-hint="" aria-description="육지만 채우기 · 해안선에 맞춰 자릅니다"
+          data-ui-hint="" aria-description={t('육지만 채우기 · 해안선에 맞춰 자릅니다')}
           onClick={() => patch({ clip: land ? 'none' : 'land' })}
         >
           <Waves />
-          <span>{land ? '육지만' : '바다 포함'}</span>
+          <span>{land ? t('육지만') : t('바다 포함')}</span>
         </button>
       )}
       <button
-        aria-label="영역 빗금"
-        data-ui-hint="" aria-description="빗금 켜기 또는 끄기"
+        aria-label={t('영역 빗금')}
+        data-ui-hint="" aria-description={t('빗금 켜기 또는 끄기')}
         aria-pressed={z.pattern?.kind === 'hatch'}
         onClick={() =>
           patch(
@@ -76,9 +77,9 @@ export function ZoneBar({ s }: { s: Studio }) {
         </svg>
       </button>
       <button
-        aria-label="영역 번짐"
+        aria-label={t('영역 번짐')}
         aria-pressed={!!z.feather}
-        data-ui-hint="" aria-description="부드럽게 번지는 음영"
+        data-ui-hint="" aria-description={t('부드럽게 번지는 음영')}
         onClick={() =>
           patch(
             z.feather
@@ -93,33 +94,33 @@ export function ZoneBar({ s }: { s: Studio }) {
       {drawing ? (
         <>
           <button
-            data-ui-hint="" aria-description="직전 점 지우기 · Backspace"
-            aria-label="직전 점 지우기"
+            data-ui-hint="" aria-description={t('직전 점 지우기 · Backspace')}
+            aria-label={t('직전 점 지우기')}
             onClick={() => pen.step()}
             disabled={!pen.sites.length}
           >
             <Undo2 />
           </button>
-          <button data-ui-hint="" aria-description="그리기 취소 · Esc" aria-label="영역 그리기 취소" onClick={s.cancelPen}>
+          <button data-ui-hint="" aria-description={t('그리기 취소 · Esc')} aria-label={t('영역 그리기 취소')} onClick={s.cancelPen}>
             <X />
           </button>
           <button
             className="ms-pen-done"
-            data-ui-hint="" aria-description="영역 완료 · Enter"
-            aria-label="영역 완료"
+            data-ui-hint="" aria-description={t('영역 완료 · Enter')}
+            aria-label={t('영역 완료')}
             disabled={pen.sites.length < 3}
             onClick={() => pen.complete()}
           >
             <Check />
-            <span>완료</span>
+            <span>{t('완료')}</span>
           </button>
         </>
       ) : (
         <>
           {!!zone.points.length && (
             <button
-              data-ui-hint="" aria-description="모서리와 곡선 전환 · Alt+클릭"
-              aria-label="꼭짓점 모서리"
+              data-ui-hint="" aria-description={t('모서리와 곡선 전환 · Alt+클릭')}
+              aria-label={t('꼭짓점 모서리')}
               aria-pressed={zone.corner}
               onClick={zone.toggleCorner}
             >
@@ -128,22 +129,22 @@ export function ZoneBar({ s }: { s: Studio }) {
           )}
           <button
             data-ui-hint=""
-            aria-label="같은 스타일로 그리기"
+            aria-label={t('같은 스타일로 그리기')}
             onClick={() => s.setTool('zone', zone.wash())}
           >
             <Plus />
           </button>
-          <button data-ui-hint="" aria-description="영역 복제 · Ctrl/⌘+D" aria-label="영역 복제" onClick={zone.duplicate}>
+          <button data-ui-hint="" aria-description={t('영역 복제 · Ctrl/⌘+D')} aria-label={t('영역 복제')} onClick={zone.duplicate}>
             <Copy />
           </button>
           <button
-            data-ui-hint="" aria-description={zone.points.length ? '선택한 꼭짓점 삭제' : '선택한 영역 삭제'}
-            aria-label="선택 삭제"
+            data-ui-hint="" aria-description={zone.points.length ? t('선택한 꼭짓점 삭제') : t('선택한 영역 삭제')}
+            aria-label={t('선택 삭제')}
             onClick={() => zone.remove()}
           >
             <Trash2 />
           </button>
-          <button data-ui-hint="" aria-description="선택 해제" aria-label="영역 선택 해제" onClick={() => s.select([])}>
+          <button data-ui-hint="" aria-description={t('선택 해제')} aria-label={t('영역 선택 해제')} onClick={() => s.select([])}>
             <X />
           </button>
         </>
@@ -182,27 +183,27 @@ export function ZoneContext({
         }}
       >
         <ContextMenu.Label>
-          {drawing ? '영역 그리기' : z.ids.length > 1 ? z.ids.length + '개 영역' : zoneName(z.row!, z.index)}
+          {drawing ? t('영역 그리기') : z.ids.length > 1 ? t('{0}개 영역', z.ids.length) : zoneName(z.row!, z.index)}
         </ContextMenu.Label>
         {drawing ? (
           <>
-            {item(Check, '영역 완료', () => pen.complete(), 'Enter', pen.sites.length < 3)}
-            {item(Undo2, '직전 점 지우기', () => pen.step(), '⌫', !pen.sites.length)}
-            {item(X, '그리기 취소', s.cancelPen, 'Esc')}
+            {item(Check, t('영역 완료'), () => pen.complete(), 'Enter', pen.sites.length < 3)}
+            {item(Undo2, t('직전 점 지우기'), () => pen.step(), '⌫', !pen.sites.length)}
+            {item(X, t('그리기 취소'), s.cancelPen, 'Esc')}
           </>
         ) : (
           <>
-            {hit.part === 'zoneEdge' && item(Plus, '여기에 꼭짓점 추가', () => z.insert(z.index, hit.point))}
+            {hit.part === 'zoneEdge' && item(Plus, t('여기에 꼭짓점 추가'), () => z.insert(z.index, hit.point))}
             {!!z.points.length && (
               <>
                 {item(
                   z.corner ? Spline : CornerDownRight,
-                  z.corner ? '부드러운 점으로' : '모서리로',
+                  z.corner ? t('부드러운 점으로') : t('모서리로'),
                   z.toggleCorner,
                 )}
                 {item(
                   Trash2,
-                  '꼭짓점 ' + z.points.length + '개 삭제',
+                  t('꼭짓점 {0}개 삭제', z.points.length),
                   () => z.remove(),
                   '⌫',
                   z.row!.vertices.length - z.points.length < 3,
@@ -210,23 +211,23 @@ export function ZoneContext({
                 <ContextMenu.Separator />
               </>
             )}
-            {item(UnfoldHorizontal, '꼭짓점 모두 선택', z.selectAll, '⌘A')}
-            {item(Layers, '같은 스타일로 그리기', () => s.setTool('zone', z.wash()))}
-            {item(Copy, '영역 복제', z.duplicate, '⌘D')}
+            {item(UnfoldHorizontal, t('꼭짓점 모두 선택'), z.selectAll, '⌘A')}
+            {item(Layers, t('같은 스타일로 그리기'), () => s.setTool('zone', z.wash()))}
+            {item(Copy, t('영역 복제'), z.duplicate, '⌘D')}
             {z.ids.length === 1 && (
               <>
                 {item(
                   BringToFront,
-                  '앞으로 한 단계',
+                  t('앞으로 한 단계'),
                   () => z.layer(1),
                   undefined,
                   z.index === s.m.zones!.length - 1,
                 )}
-                {item(SendToBack, '뒤로 한 단계', () => z.layer(-1), undefined, !z.index)}
+                {item(SendToBack, t('뒤로 한 단계'), () => z.layer(-1), undefined, !z.index)}
               </>
             )}
             <ContextMenu.Separator />
-            {item(Trash2, '영역 전체 삭제', () => z.remove(true))}
+            {item(Trash2, t('영역 전체 삭제'), () => z.remove(true))}
           </>
         )}
       </ContextMenu.Content>

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { Handle } from '../../canvas/gizmo'
 import { round, type Path } from '../../model'
 import type { ExamPresenterMark as Presenter } from '../../../src/diagrams/presenter/types'
@@ -18,13 +19,13 @@ export function presenterHandles(m: Presenter, base: Path): Handle[] {
     {
       x: center.x,
       y: 0,
-      label: '인물 비율 조절',
+      label: t('인물 비율 조절'),
       cursor: 'ns-resize',
       handlesAlt: true,
       visual: {
         kind: 'presenterGrip',
         part: 'size',
-        tip: '아래를 고정하고 확대·축소 · Shift 10%씩' + (tip ? ' · Alt 손끝 고정' : ''),
+        tip: t('아래를 고정하고 확대·축소 · Shift 10%씩{0}', (tip ? t(' · Alt 손끝 고정') : '')),
         value: Math.round(scale * 100) + '% · ' + round(m.height) + ' px',
         width,
       },
@@ -38,14 +39,14 @@ export function presenterHandles(m: Presenter, base: Path): Handle[] {
     {
       x: center.x,
       y: m.height,
-      label: '인물 좌우 반전',
+      label: t('인물 좌우 반전'),
       cursor: 'pointer',
       click: flip,
       visual: {
         kind: 'presenterGrip',
         part: 'flip',
-        tip: '클릭해서 좌우 반전',
-        value: facing === 'left' ? '왼쪽' : '오른쪽',
+        tip: t('클릭해서 좌우 반전'),
+        value: facing === 'left' ? t('왼쪽') : t('오른쪽'),
         width,
       },
       drag(dx) {
@@ -56,12 +57,12 @@ export function presenterHandles(m: Presenter, base: Path): Handle[] {
   if (tip)
     grips.push({
       ...tip,
-      label: '손끝 위치',
+      label: t('손끝 위치'),
       cursor: 'move',
       visual: {
         kind: 'presenterGrip',
         part: 'target',
-        tip: '가리킬 곳으로 손끝 이동 · Shift 한 축',
+        tip: t('가리킬 곳으로 손끝 이동 · Shift 한 축'),
         value: round(m.x + tip.x) + ' , ' + round(m.y + tip.y),
         width,
       },

@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {SignalAxis, SignalPlotMark, SignalTrace, SignalTick} from "../charts/signal-types.js";
 import type {OffsetLabel} from "../graphics/diagram-label.js";
 import {ensure} from "./fields.js";
@@ -21,7 +22,7 @@ export function plot(
 ): Panel {
   const dx = x.max - (x.min ?? 0),
     dy = y.max - (y.min ?? 0);
-  ensure(dx > 0 && dy > 0, "자료의 가로축과 세로축 범위를 확인하세요.");
+  ensure(dx > 0 && dy > 0, t('자료의 가로축과 세로축 범위를 확인하세요.'));
   const unitX = w / dx,
     unitY = h / dy;
   const left = 68,

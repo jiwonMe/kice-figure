@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { primitiveOutline, patternOutline } from '../../src/drawing/primitive-outline'
 import type { FigureMark } from '../../src/types'
 import { PatternSwatches } from './PatternFields'
@@ -92,14 +93,14 @@ const large: [number, number, number] = [-100000, 100000, 0.1]
 const unit: [number, number, number] = [0, 1, 0.01]
 const length: [number, number, number] = [0.1, 100000, 0.1]
 const shapes: [string, string][] = [
-  ['circle', '원'],
-  ['square', '정사각형'],
-  ['diamond', '마름모'],
-  ['cross', '십자'],
-  ['triangle-up', '삼각형 위'],
-  ['triangle-down', '삼각형 아래'],
-  ['triangle-left', '삼각형 왼쪽'],
-  ['triangle-right', '삼각형 오른쪽'],
+  ['circle', t('원')],
+  ['square', t('정사각형')],
+  ['diamond', t('마름모')],
+  ['cross', t('십자')],
+  ['triangle-up', t('삼각형 위')],
+  ['triangle-down', t('삼각형 아래')],
+  ['triangle-left', t('삼각형 왼쪽')],
+  ['triangle-right', t('삼각형 오른쪽')],
 ]
 
 export function PrimitiveControls({
@@ -186,30 +187,30 @@ export function PrimitiveControls({
   return (
     <>
       <Section
-        name={box ? '위치와 크기' : line ? '선의 양 끝점' : '위치'}
+        name={box ? t('위치와 크기') : line ? t('선의 양 끝점') : t('위치')}
         summary={
           box ? round(v('width', 80)) + ' × ' + round(v('height', 50)) : 'X ' + round(v('x')) + '  Y ' + round(v('y'))
         }
       >
-        {num('x', line ? '시작 X' : 'X')}
-        {num('y', line ? '시작 Y' : 'Y')}
+        {num('x', line ? t('시작 X') : 'X')}
+        {num('y', line ? t('시작 Y') : 'Y')}
         {box && (
           <>
-            {num('width', '너비', 80, length)}
-            {num('height', '높이', 50, length)}
-            {num('cornerRadius', '모서리 반경', 0, [0, Math.min(v('width'), v('height')) / 2, 0.1])}
+            {num('width', t('너비'), 80, length)}
+            {num('height', t('높이'), 50, length)}
+            {num('cornerRadius', t('모서리 반경'), 0, [0, Math.min(v('width'), v('height')) / 2, 0.1])}
           </>
         )}
         {symbol && (
           <>
             <Pick
-              label="모양"
+              label={t('모양')}
               value={v('shape', 'circle') === 'triangle' ? 'triangle-up' : v('shape', 'circle')}
               options={shapes}
               change={(s) => set('shape', s)}
             />
             <Numeric
-              name={v('shape', 'circle') === 'circle' ? '반지름' : '반쪽 크기'}
+              name={v('shape', 'circle') === 'circle' ? t('반지름') : t('반쪽 크기')}
               value={r}
               bounds={length}
               change={(n, k) => set('size', round(4 * n * n), k)}
@@ -218,17 +219,17 @@ export function PrimitiveControls({
         )}
         {line && (
           <>
-            {num('x2', '끝 X')}
-            {num('y2', '끝 Y')}
+            {num('x2', t('끝 X'))}
+            {num('y2', t('끝 Y'))}
           </>
         )}
-        {text && num('angle', '회전', 0, [-360, 360, 0.1])}
-        {num('opacity', '불투명도', 1, unit)}
+        {text && num('angle', t('회전'), 0, [-360, 360, 0.1])}
+        {num('opacity', t('불투명도'), 1, unit)}
       </Section>
       {text && (
-        <Section name="텍스트" summary={'크기 ' + round(size)}>
+        <Section name={t('텍스트')} summary={t('크기 {0}', round(size))}>
           <InspectorText
-            name="내용"
+            name={t('내용')}
             value={v('text', '')}
             change={(s) => {
               const edits: import('../model').Change[] = [[key('text'), s]]
@@ -237,63 +238,63 @@ export function PrimitiveControls({
             }}
           />
           <Pick
-            label="글꼴"
+            label={t('글꼴')}
             value={face}
             options={[
               ...(!['kice:gothic', 'kice:gothic-native', 'kice:serif', 'kice:math'].includes(face)
                 ? [[face, face] as [string, string]]
                 : []),
-              ['kice:gothic', '고딕'],
-              ['kice:gothic-native', '고딕 · 원폭'],
-              ['kice:serif', '명조'],
-              ['kice:math', '수식'],
+              ['kice:gothic', t('고딕')],
+              ['kice:gothic-native', t('고딕 · 원폭')],
+              ['kice:serif', t('명조')],
+              ['kice:math', t('수식')],
             ]}
             change={(s) => set('font', s)}
           />
-          {num('fontSize', '글자 크기', 18, [0.5, 1000, 0.1])}
-          {num('lineHeight', '줄 높이', Math.round(size * 1.2), length)}
+          {num('fontSize', t('글자 크기'), 18, [0.5, 1000, 0.1])}
+          {num('lineHeight', t('줄 높이'), Math.round(size * 1.2), length)}
           <div className="format-sets">
             {segment([
-              ['굵게', Bold, bold, () => set('fontWeight', bold ? 'normal' : 'bold')],
-              ['기울임꼴', Italic, italic, () => set('fontStyle', italic ? 'normal' : 'italic')],
+              [t('굵게'), Bold, bold, () => set('fontWeight', bold ? 'normal' : 'bold')],
+              [t('기울임꼴'), Italic, italic, () => set('fontStyle', italic ? 'normal' : 'italic')],
             ])}
             {segment([
-              ['왼쪽 정렬', AlignLeft, align === 'left', () => set('align', 'left')],
-              ['가운데 정렬', AlignCenter, align === 'center', () => set('align', 'center')],
-              ['오른쪽 정렬', AlignRight, align === 'right', () => set('align', 'right')],
+              [t('왼쪽 정렬'), AlignLeft, align === 'left', () => set('align', 'left')],
+              [t('가운데 정렬'), AlignCenter, align === 'center', () => set('align', 'center')],
+              [t('오른쪽 정렬'), AlignRight, align === 'right', () => set('align', 'right')],
             ])}
           </div>
           <Pick
-            label="기준선"
+            label={t('기준선')}
             value={v('baseline', 'alphabetic')}
             options={[
-              ['top', '위쪽'],
-              ['middle', '가운데'],
-              ['alphabetic', '글자 기준선'],
-              ['bottom', '아래쪽'],
+              ['top', t('위쪽')],
+              ['middle', t('가운데')],
+              ['alphabetic', t('글자 기준선')],
+              ['bottom', t('아래쪽')],
             ]}
             change={(s) => set('baseline', s)}
           />
-          {paint('fill', '글자 색상', '#222222')}
+          {paint('fill', t('글자 색상'), '#222222')}
           <p className="science-help">
             {face === 'kice:gothic-native'
-              ? '원폭은 입력한 글자를 그대로 표시합니다. 첨자를 넣으려면 고딕을 선택하세요.'
-              : '글자를 더블클릭해 기호와 첨자를 넣을 수 있습니다.'}
+              ? t('원폭은 입력한 글자를 그대로 표시합니다. 첨자를 넣으려면 고딕을 선택하세요.')
+              : t('글자를 더블클릭해 기호와 첨자를 넣을 수 있습니다.')}
           </p>
         </Section>
       )}
       {(box || symbol) && (
         <Section
-          name="채우기"
-          summary={fillMode === 'none' ? '없음' : fillMode === 'solid' ? fill : radial ? '구형 명암' : '선형'}
+          name={t('채우기')}
+          summary={fillMode === 'none' ? t('없음') : fillMode === 'solid' ? fill : radial ? t('구형 명암') : t('선형')}
         >
           <div className="format-group fill-kinds">
             {(
               [
-                ['none', '없음'],
-                ['solid', '단색'],
-                ['linear', '선형'],
-                ['radial', '구형 명암'],
+                ['none', t('없음')],
+                ['solid', t('단색')],
+                ['linear', t('선형')],
+                ['radial', t('구형 명암')],
               ] as const
             ).map(([mode, name]) => (
               <button key={mode} aria-label={name} aria-pressed={fillMode === mode} onClick={() => style(mode)}>
@@ -314,7 +315,7 @@ export function PrimitiveControls({
                     {(['x1', 'y1', 'r2'] as const).map((a) => (
                       <Numeric
                         key={a}
-                        name={a === 'x1' ? '광원 X' : a === 'y1' ? '광원 Y' : '명암 반경'}
+                        name={a === 'x1' ? t('광원 X') : a === 'y1' ? t('광원 Y') : t('명암 반경')}
                         value={fill[a] ?? 0.5}
                         bounds={a === 'r2' ? [0.01, 2, 0.01] : unit}
                         change={(val, merge) => update([[[...key('fill'), a], val]], merge)}
@@ -323,18 +324,18 @@ export function PrimitiveControls({
                   </>
                 ) : (
                   <div className="gradient-direction">
-                    <button onClick={() => direction(true)}>가로 방향</button>
-                    <button onClick={() => direction(false)}>세로 방향</button>
+                    <button onClick={() => direction(true)}>{t('가로 방향')}</button>
+                    <button onClick={() => direction(false)}>{t('세로 방향')}</button>
                   </div>
                 )}
               </>
             ) : (
-              paint('fill', '채우기', '#d9d9d9')
+              paint('fill', t('채우기'), '#d9d9d9')
             ))}
-          {fillMode !== 'none' && num('fillOpacity', '채움 불투명도', 1, unit)}
+          {fillMode !== 'none' && num('fillOpacity', t('채움 불투명도'), 1, unit)}
           {outline?.shapes[0].closed && (
             <>
-              <p className="science-help">무늬를 선택하면 윤곽선과 무늬를 따로 편집할 수 있습니다.</p>
+              <p className="science-help">{t('무늬를 선택하면 윤곽선과 무늬를 따로 편집할 수 있습니다.')}</p>
               <PatternSwatches
                 onPick={(kind) => kind && selectPart('pattern:S1', patternOutline(outline, kind))}
               />
@@ -344,32 +345,32 @@ export function PrimitiveControls({
       )}
       {!text && (
         <Section
-          name="선"
+          name={t('선')}
           summary={
             v('stroke', 'none') === 'none'
-              ? '없음'
-              : (dash.length ? '점선' : '실선') + ' · ' + round(v('strokeWidth', 1))
+              ? t('없음')
+              : (dash.length ? t('점선') : t('실선')) + ' · ' + round(v('strokeWidth', 1))
           }
         >
           {outline && (
             <div className="science-row">
               <button
                 onClick={() => selectPart('shapes:S1', outline)}
-                data-ui-hint="" aria-description="점을 추가하거나 접선을 끌어 모양을 바꿉니다"
+                data-ui-hint="" aria-description={t('점을 추가하거나 접선을 끌어 모양을 바꿉니다')}
               >
-                윤곽선으로 변환
+                {t('윤곽선으로 변환')}
               </button>
             </div>
           )}
-          {paint('stroke', '선 색상', '#000000')}
-          {num('strokeWidth', '선 두께', 1, [0, 100, 0.05])}
+          {paint('stroke', t('선 색상'), '#000000')}
+          {num('strokeWidth', t('선 두께'), 1, [0, 100, 0.05])}
           <div className="format-group strokes">
             {(
               [
-                ['실선', []],
-                ['점선', [5, 4]],
-                ['짧은 점선', [2, 2]],
-                ['일점쇄선', [8, 3, 2, 3]],
+                [t('실선'), []],
+                [t('점선'), [5, 4]],
+                [t('짧은 점선'), [2, 2]],
+                [t('일점쇄선'), [8, 3, 2, 3]],
               ] as [string, number[]][]
             ).map(([name, pattern]) => {
               const active = !pattern.length
@@ -402,7 +403,7 @@ export function PrimitiveControls({
               {dash.map((n, i) => (
                 <Numeric
                   key={i}
-                  name={['선 길이', '공백', '짧은 선', '두 번째 공백'][i] ?? '간격 ' + (i + 1)}
+                  name={[t('선 길이'), t('공백'), t('짧은 선'), t('두 번째 공백')][i] ?? t('간격 {0}', (i + 1))}
                   value={n}
                   bounds={[0.1, 500, 0.1]}
                   change={(next, k) =>
@@ -416,20 +417,20 @@ export function PrimitiveControls({
               ))}
             </div>
           )}
-          {dash.length > 0 && num('strokeDashOffset', '점선 시작 위치', 0, [-10000, 10000, 0.1])}
+          {dash.length > 0 && num('strokeDashOffset', t('점선 시작 위치'), 0, [-10000, 10000, 0.1])}
           {(line || dash.length > 0) && (
             <Pick
-              label="끝 모양"
+              label={t('끝 모양')}
               value={cap}
               options={[
-                ['butt', '평평하게'],
-                ['round', '둥글게'],
-                ['square', '네모로 연장'],
+                ['butt', t('평평하게')],
+                ['round', t('둥글게')],
+                ['square', t('네모로 연장')],
               ]}
               change={(v) => set('strokeCap', v)}
             />
           )}
-          {num('strokeOpacity', '선 불투명도', 1, unit)}
+          {num('strokeOpacity', t('선 불투명도'), 1, unit)}
         </Section>
       )}
     </>

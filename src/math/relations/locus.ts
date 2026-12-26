@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {Vec} from "../types.js";
 import type {Relation} from "./spec.js";
 import {relationError} from "./spec.js";
@@ -36,7 +37,7 @@ export function rail(r: Relation, points: Positions): Rail {
   const list = r.ids.map((id) => points.get(id)!);
   const end = r.end!;
   const direction = (v: Vec) => {
-    if (len(v) < eps) relationError(r.row, "기준이 되는 두 점이 겹칩니다.");
+    if (len(v) < eps) relationError(r.row, tr('기준이 되는 두 점이 겹칩니다.'));
     return unit(v);
   };
   if (r.kind === "FixedAngle" || r.kind === "EqualAngle") {
@@ -44,7 +45,7 @@ export function rail(r: Relation, points: Positions): Rail {
       other = 3 - i;
     const center = list[i + 1];
     const value = r.kind === "FixedAngle" ? r.value : angle(list[other], list[other + 1], list[other + 2]);
-    if (!Number.isFinite(value)) relationError(r.row, "기준각의 두 점이 겹칩니다.");
+    if (!Number.isFinite(value)) relationError(r.row, tr('기준각의 두 점이 겹칩니다.'));
     const u = direction(sub(list[2 * i + 2 - end], center));
     const sign = cross(u, sub(list[end], center)) < 0 ? -1 : 1;
     const co = Math.cos(value),
@@ -57,7 +58,7 @@ export function rail(r: Relation, points: Positions): Rail {
   const d = direction(v);
   if (r.kind === "EqualLength" || r.kind === "RatioLength") {
     const radius = len(v) * (end < 2 ? r.value : 1 / r.value);
-    if (!Number.isFinite(radius) || radius < eps) relationError(r.row, "길이가 너무 작거나 큽니다.");
+    if (!Number.isFinite(radius) || radius < eps) relationError(r.row, tr('길이가 너무 작거나 큽니다.'));
     return {center, radius};
   }
   return {center, axis: r.kind === "ParallelConstraint" ? d : normal(d), ray: false};

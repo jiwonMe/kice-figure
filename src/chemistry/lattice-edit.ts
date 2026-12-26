@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {LatticeNetworkMark, LatticeNode, LatticeLayers} from "./lattice-types.js";
 import {latticeProject, latticeVisible, bondKey, latticeLayout} from "./lattice-geometry.js";
 import {address, type Sheet} from "../workspace/sheet.js";
@@ -83,14 +84,14 @@ export function latticeSheet(m: LatticeNetworkMark, path: Path): Sheet {
             x = col + i,
             q = nodes[y],
             where = address(y, x);
-          if (!q || x > 3) throw Error(where + " 먼저 입자를 추가하세요.");
+          if (!q || x > 3) throw Error(tr('{0} 먼저 입자를 추가하세요.', where));
           if (x === 0) {
-            if (raw !== q.id) throw Error(where + " ID는 변경할 수 없습니다.");
+            if (raw !== q.id) throw Error(tr('{0} ID는 변경할 수 없습니다.', where));
           } else if (x === 1) {
-            if (!m.styles.some((k) => k.id === raw.trim())) throw Error(where + " 등록된 입자 종류를 입력하세요.");
+            if (!m.styles.some((k) => k.id === raw.trim())) throw Error(tr('{0} 등록된 입자 종류를 입력하세요.', where));
             q.style = raw.trim();
           } else {
-            if (!raw.trim() || !Number.isFinite(+raw)) throw Error(where + " 숫자를 입력하세요.");
+            if (!raw.trim() || !Number.isFinite(+raw)) throw Error(tr('{0} 숫자를 입력하세요.', where));
             q[x === 2 ? "x" : "y"] = +raw;
           }
         }),

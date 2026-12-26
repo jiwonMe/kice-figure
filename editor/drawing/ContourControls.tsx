@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { GradientEditor } from './GradientEditor'
 import { PaintField } from '../properties/PaintField'
 import { PatternFields } from './PatternFields'
@@ -22,14 +23,14 @@ import { Spreadsheet } from '../charts/Spreadsheet'
 import type { Path } from '../model'
 
 const palette: Record<string, string> = {
-  white: '흰색',
-  '#eee': '아주 밝은 회색',
-  '#ddd': '밝은 회색',
-  '#bdbdbd': '연회색',
-  '#999': '회색',
-  '#777': '진회색',
-  '#555': '짙은 회색',
-  black: '검정',
+  white: t('흰색'),
+  '#eee': t('아주 밝은 회색'),
+  '#ddd': t('밝은 회색'),
+  '#bdbdbd': t('연회색'),
+  '#999': t('회색'),
+  '#777': t('진회색'),
+  '#555': t('짙은 회색'),
+  black: t('검정'),
 }
 export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
   const { mark: m, base, update, focusPart, selectPart, dataTab } = props
@@ -47,7 +48,7 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
     'shapes:' + r.id,
     r.title ? r.title + ' · ' + r.id : r.id,
   ])
-  const points = s.knots.map((_, n): [string, string] => ['knots:' + i + ':' + n, n + 1 + '번 점'])
+  const points = s.knots.map((_, n): [string, string] => ['knots:' + i + ':' + n, t('{0}번 점', n + 1)])
   const add = (mode: Parameters<typeof addContour>[1]) => {
     const { next, key } = addContour(m, mode, i)
     selectPart(key, next)
@@ -69,9 +70,9 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
   )
   const picker = (
     <Pick
-      label="윤곽"
+      label={t('윤곽')}
       value={kind === 'drawing' && !dataTab ? 'drawing' : focus}
-      options={dataTab ? options : [['drawing', '삽화 전체'], ...options]}
+      options={dataTab ? options : [['drawing', t('삽화 전체')], ...options]}
       change={(v) => selectPart(v)}
     />
   )
@@ -79,19 +80,19 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
     <div className="science-row">
       <button onClick={() => add('line')}>
         <Plus />
-        곡선
+        {t('곡선')}
       </button>
       <button onClick={() => add('box')}>
-        <Plus />면
+        <Plus />{t('면')}
       </button>
       <button onClick={() => add('ellipse')}>
         <Plus />
-        타원
+        {t('타원')}
       </button>
       {kind !== 'drawing' && (
         <button onClick={() => add('copy')}>
           <Copy />
-          복제
+          {t('복제')}
         </button>
       )}
     </div>
@@ -103,16 +104,15 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
         {extras}
         <Spreadsheet title={s.title ?? s.id} sheet={contourSheet(s, [...base, ...p, 'knots'])} update={update} />
         <p className="science-help">
-          X와 Y는 점 위치입니다. 진입·출발 접선은 점에서 끝까지의 상대 거리입니다. 두 칸을 모두 비우면 해당 접선이
-          사라집니다.
+          {t('X와 Y는 점 위치입니다. 진입·출발 접선은 점에서 끝까지의 상대 거리입니다. 두 칸을 모두 비우면 해당 접선이 사라집니다.')}
         </p>
       </>
     )
   const pointPicker = (
     <Pick
-      label="편집할 점"
+      label={t('편집할 점')}
       value={kind === 'knots' ? key : focus}
-      options={[[focus, '윤곽 전체'], ...points]}
+      options={[[focus, t('윤곽 전체')], ...points]}
       change={(v) => selectPart(v)}
     />
   )
@@ -124,7 +124,7 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
   function color(name: string, field: 'stroke' | 'fill' | 'endFill') {
     const value = s[field] ?? (field === 'stroke' ? 'black' : '')
     const options = Object.entries(palette)
-    if (field !== 'stroke') options.unshift(['', '없음'])
+    if (field !== 'stroke') options.unshift(['', t('없음')])
     if (value && !palette[value]) options.push([value, value])
     return (
       <Pick
@@ -159,45 +159,44 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
   }
   return (
     <>
-      <Section name="과학 삽화와 윤곽선">
+      <Section name={t('과학 삽화와 윤곽선')}>
         {picker}
         {extras}
       </Section>
       {kind === 'drawing' ? (
-        <Section name="삽화 전체">
+        <Section name={t('삽화 전체')}>
           <p className="science-help">
-            윤곽을 선택한 뒤 점과 접선을 끌어 형태를 바꾸세요. 선 위의 +를 누르면 형태를 유지하면서 새 점이
-            생깁니다.
+            {t('윤곽을 선택한 뒤 점과 접선을 끌어 형태를 바꾸세요. 선 위의 +를 누르면 형태를 유지하면서 새 점이 생깁니다.')}
           </p>
-          {num(['x'], '기준 X')}
-          {num(['y'], '기준 Y')}
-          {num(['strokeWidth'], '기본 굵기', 1.1, 0, 20)}
-          {num(['fontSize'], '기본 글자 크기', fs, 1, 100)}
+          {num(['x'], t('기준 X'))}
+          {num(['y'], t('기준 Y'))}
+          {num(['strokeWidth'], t('기본 굵기'), 1.1, 0, 20)}
+          {num(['fontSize'], t('기본 글자 크기'), fs, 1, 100)}
         </Section>
       ) : kind === 'pattern' ? (
-        <Section name="무늬 편집" key={key}>
+        <Section name={t('무늬 편집')} key={key}>
           {pattern}
         </Section>
       ) : kind === 'gradient' ? (
-        <Section name="그라데이션" key={key}>
+        <Section name={t('그라데이션')} key={key}>
           <p className="science-help">
-            선 끝을 돌려 색이 흐르는 방향을 바꿉니다. 방사형에서는 마름모를 끌어 가운데 색의 범위를 정합니다.
+            {t('선 끝을 돌려 색이 흐르는 방향을 바꿉니다. 방사형에서는 마름모를 끌어 가운데 색의 범위를 정합니다.')}
           </p>
           <Pick
-            label="채우기 방식"
+            label={t('채우기 방식')}
             value={s.radialStart === undefined ? 'linear' : 'radial'}
             options={[
-              ['linear', '선형'],
-              ['radial', '방사형'],
+              ['linear', t('선형')],
+              ['radial', t('방사형')],
             ]}
             change={(v) => (v === 'linear' ? clear([...p, 'radialStart']) : set([...p, 'radialStart'], 0.55))}
           />
           {s.radialStart !== undefined && s.closed && (
             <>
-              {toggle([...p, 'followContour'], '윤곽을 따라 채우기')}
+              {toggle([...p, 'followContour'], t('윤곽을 따라 채우기'))}
               {s.followContour && !shapes[i].follows && (
                 <p className="science-help">
-                  가운데에서 한 방향으로 윤곽이 여러 번 만나는 형태라 타원형 음영을 사용합니다.
+                  {t('가운데에서 한 방향으로 윤곽이 여러 번 만나는 형태라 타원형 음영을 사용합니다.')}
                 </p>
               )}
             </>
@@ -207,34 +206,34 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
             change={(stops, merge) => update([[[...base, ...p], setContourColors(s, stops)]], merge)}
           />
           {s.radialStart !== undefined
-            ? num([...p, 'radialStart'], '가운데 색 범위', 0.5, 0, 1, 0.001)
-            : num([...p, 'angle'], '그라데이션 각도 °', -90, -360, 360)}
+            ? num([...p, 'radialStart'], t('가운데 색 범위'), 0.5, 0, 1, 0.001)
+            : num([...p, 'angle'], t('그라데이션 각도 °'), -90, -360, 360)}
           <div className="science-row">
-            <button onClick={() => selectPart(focus)}>윤곽 편집</button>
+            <button onClick={() => selectPart(focus)}>{t('윤곽 편집')}</button>
             <button className="remove" onClick={() => selectPart(focus, removeContourPart(m, key))}>
               <Trash2 />
-              그라데이션 삭제
+              {t('그라데이션 삭제')}
             </button>
           </div>
         </Section>
       ) : kind === 'knots' ? (
-        <Section name={(s.title ?? s.id) + ' · ' + (j + 1) + '번 점'} key={key}>
+        <Section name={t('{0} · {1}번 점', (s.title ?? s.id), (j + 1))} key={key}>
           {pointPicker}
-          {num([...at, 'x'], '위치 X')}
-          {num([...at, 'y'], '위치 Y')}
+          {num([...at, 'x'], t('위치 X'))}
+          {num([...at, 'y'], t('위치 Y'))}
           <div className="science-row">
-            <button onClick={() => set(p, editContourKnot(s, j, 'smooth'))}>곡선으로</button>
-            <button onClick={() => set(p, editContourKnot(s, j, 'corner'))}>접선 제거</button>
+            <button onClick={() => set(p, editContourKnot(s, j, 'smooth'))}>{t('곡선으로')}</button>
+            <button onClick={() => set(p, editContourKnot(s, j, 'corner'))}>{t('접선 제거')}</button>
             {(s.closed || j < s.knots.length - 1) && (
               <button onClick={insert}>
                 <Plus />
-                다음 중간점
+                {t('다음 중간점')}
               </button>
             )}
           </div>
           {k.in && k.out && (
             <Toggle
-              label="양쪽 접선 연결"
+              label={t('양쪽 접선 연결')}
               checked={!!k.smooth}
               onChange={(v) => set(p, editContourKnot(s, j, v ? 'smooth' : 'free'))}
             />
@@ -243,37 +242,37 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
             (side) =>
               k[side] && (
                 <details key={side} className="science-detail">
-                  <summary>{side === 'in' ? '진입' : '출발'} 접선</summary>
-                  {num([...at, side, 'x'], '상대 X', 0, -500, 500)}
-                  {num([...at, side, 'y'], '상대 Y', 0, -500, 500)}
+                  <summary>{t('{0} 접선', side === 'in' ? t('진입') : t('출발'))}</summary>
+                  {num([...at, side, 'x'], t('상대 X'), 0, -500, 500)}
+                  {num([...at, side, 'y'], t('상대 Y'), 0, -500, 500)}
                 </details>
               ),
           )}
-          <p className="science-help">접선의 끝을 끌어 곡선을 바꾸세요. Shift를 누르면 15°씩 회전합니다.</p>
+          <p className="science-help">{t('접선의 끝을 끌어 곡선을 바꾸세요. Shift를 누르면 15°씩 회전합니다.')}</p>
           <div className="science-row">
             <button
               className="remove"
               disabled={s.knots.length <= 2}
               onClick={() => selectPart(focus, removeContourPart(m, key))}
             >
-              <Trash2 />점 삭제
+              <Trash2 />{t('점 삭제')}
             </button>
           </div>
         </Section>
       ) : (
         <Section name={s.title ?? s.id} key={key}>
           {pointPicker}
-          {optional([...p, 'title'], '이름', s.title)}
-          {optional([...p, 'group'], '그룹', s.group)}
+          {optional([...p, 'title'], t('이름'), s.title)}
+          {optional([...p, 'group'], t('그룹'), s.group)}
           {s.group && (
             <p className="science-help">
-              같은 그룹 이름을 가진 윤곽이 함께 움직입니다. 가운데 십자 손잡이는 이 윤곽만 옮깁니다.
+              {t('같은 그룹 이름을 가진 윤곽이 함께 움직입니다. 가운데 십자 손잡이는 이 윤곽만 옮깁니다.')}
             </p>
           )}
-          {toggle([...p, 'closed'], '닫힌 윤곽')}
+          {toggle([...p, 'closed'], t('닫힌 윤곽'))}
           {width > 0.01 && (
             <Numeric
-              name="너비"
+              name={t('너비')}
               value={width}
               bounds={[0.01, 1800, 0.01]}
               change={(v) => transform(v / width, 1)}
@@ -281,51 +280,51 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
           )}
           {height > 0.01 && (
             <Numeric
-              name="높이"
+              name={t('높이')}
               value={height}
               bounds={[0.01, 1200, 0.01]}
               change={(v) => transform(1, v / height)}
             />
           )}
           <div className="science-row">
-            <button onClick={() => transform(-1, 1)}>좌우 반전</button>
-            <button onClick={() => transform(1, -1)}>상하 반전</button>
+            <button onClick={() => transform(-1, 1)}>{t('좌우 반전')}</button>
+            <button onClick={() => transform(1, -1)}>{t('상하 반전')}</button>
             <button disabled={i >= m.shapes.length - 1} onClick={() => order(1)}>
-              앞으로
+              {t('앞으로')}
             </button>
             <button disabled={!i} onClick={() => order(-1)}>
-              뒤로
+              {t('뒤로')}
             </button>
           </div>
-          {color('선 색', 'stroke')}
-          {num([...p, 'strokeWidth'], '선 굵기', m.strokeWidth ?? 1.1, 0, 20)}
+          {color(t('선 색'), 'stroke')}
+          {num([...p, 'strokeWidth'], t('선 굵기'), m.strokeWidth ?? 1.1, 0, 20)}
           <Toggle
-            label="점선"
+            label={t('점선')}
             checked={!!s.dash}
             onChange={(v) => (v ? set([...p, 'dash'], [5, 3]) : clear([...p, 'dash']))}
           />
           {s.dash && (
             <>
-              {num([...p, 'dash', 0], '점선 길이', 5, 0.05, 120)}
-              {s.dash.length > 1 && num([...p, 'dash', 1], '점선 간격', 3, 0.05, 120)}
-              {num([...p, 'dashOffset'], '점선 시작 위치', 0, -200, 200)}
+              {num([...p, 'dash', 0], t('점선 길이'), 5, 0.05, 120)}
+              {s.dash.length > 1 && num([...p, 'dash', 1], t('점선 간격'), 3, 0.05, 120)}
+              {num([...p, 'dashOffset'], t('점선 시작 위치'), 0, -200, 200)}
             </>
           )}
           {(!s.closed || s.dash) &&
-            choose([...p, 'strokeCap'], '선 끝 모양', { round: '둥글게', butt: '평평하게', square: '사각형' })}
+            choose([...p, 'strokeCap'], t('선 끝 모양'), { round: t('둥글게'), butt: t('평평하게'), square: t('사각형') })}
           {s.knots.length >= 3 &&
-            choose([...p, 'strokeJoin'], '모서리 모양', { round: '둥글게', miter: '각지게', bevel: '깎기' })}
-          {s.strokeOpacity !== undefined && num([...p, 'strokeOpacity'], '선 불투명도', 1, 0, 1, 0.01)}
-          {color('채우기', 'fill')}
-          {s.fill && s.fillOpacity !== undefined && num([...p, 'fillOpacity'], '채움 불투명도', 1, 0, 1, 0.01)}
+            choose([...p, 'strokeJoin'], t('모서리 모양'), { round: t('둥글게'), miter: t('각지게'), bevel: t('깎기') })}
+          {s.strokeOpacity !== undefined && num([...p, 'strokeOpacity'], t('선 불투명도'), 1, 0, 1, 0.01)}
+          {color(t('채우기'), 'fill')}
+          {s.fill && s.fillOpacity !== undefined && num([...p, 'fillOpacity'], t('채움 불투명도'), 1, 0, 1, 0.01)}
           {s.fill && (
             <PaintField
-              name="면 색상"
+              name={t('면 색상')}
               value={s.fill}
               change={(fill, merge) => update([[[...base, ...p, 'fill'], fill]], merge)}
             />
           )}
-          {s.fill && color('그라데이션 끝', 'endFill')}
+          {s.fill && color(t('그라데이션 끝'), 'endFill')}
           {pattern}
           {s.closed && (!s.fill || !s.endFill) && (
             <div className="science-row">
@@ -341,17 +340,17 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
                   })
                 }
               >
-                그라데이션 추가
+                {t('그라데이션 추가')}
               </button>
             </div>
           )}
           {s.fill && s.endFill && (
             <div className="science-row">
-              <button onClick={() => selectPart('gradient:' + s.id)}>그라데이션 편집</button>
+              <button onClick={() => selectPart('gradient:' + s.id)}>{t('그라데이션 편집')}</button>
             </div>
           )}
-          {num([...p, 'opacity'], '불투명도', 1, 0, 1, 0.01)}
-          <OffsetFields fields={fields} value={s.label} label="설명" p={[...p, 'label']} fs={fs} leader />
+          {num([...p, 'opacity'], t('불투명도'), 1, 0, 1, 0.01)}
+          <OffsetFields fields={fields} value={s.label} label={t('설명')} p={[...p, 'label']} fs={fs} leader />
           <div className="science-row">
             <button
               className="remove"
@@ -359,7 +358,7 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
               onClick={() => selectPart('drawing', removeContourPart(m, key))}
             >
               <Trash2 />
-              윤곽 삭제
+              {t('윤곽 삭제')}
             </button>
           </div>
         </Section>

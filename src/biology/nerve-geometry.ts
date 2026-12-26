@@ -125,11 +125,32 @@ export function nerveLayout(m: NerveDiagramMark) {
     const relays = features.filter((f) => f.kind === "relay").sort((a, b) => a.pos.x - b.pos.x);
     let cursor = cell?.exit ?? start;
     let line = "";
+    const count = spec.myelinCount ?? 0;
+    const depth = spec.myelinHeight ?? 9 * s, gap = spec.myelinGap ?? 4 * s;
+    if (!Number.isInteger(count) || count < 0 || count > 64 || !(depth > 0) || !(gap >= 0))
+      throw new RangeError("Invalid myelin count, height or nodal gap");
+    const sheaths: {x: number; y: number; width: number; height: number; d: string}[] = [];
+    // Lay out each axon separately so no wrap crosses a synapse or cell body.
+    function extend(tip: DiagramPoint) {
+      const length = tip.x - cursor.x;
+      if (length <= 0) return;
+      line += polyline(cursor, tip);
+      if (!count) return;
+      const inset = Math.min(length * 0.1, Math.max(depth * 0.64, 5 * s));
+      const span = length - 2 * inset;
+      const space = Math.min(gap, (span / count) * 0.55);
+      const width = (span - (count - 1) * space) / count;
+      const height = Math.min(depth, width);
+      for (let n = 0; n < count; n++) {
+        const x = cursor.x + inset + width / 2 + n * (width + space);
+        sheaths.push({x, y, width, height, d: boxPath({x, y}, width, height, height * 0.43)});
+      }
+    }
     for (const relay of relays) {
-      if (relay.tip.x > cursor.x) line += polyline(cursor, relay.tip);
+      extend(relay.tip);
       cursor = relay.cell.exit;
     }
-    if (end.x > cursor.x) line += polyline(cursor, end);
+    extend(end);
     return {
       spec,
       start,
@@ -140,6 +161,7 @@ export function nerveLayout(m: NerveDiagramMark) {
       sw,
       cell,
       terminal,
+      sheaths,
       line,
       features,
       labelX: plain ? -fs * 0.52 : -s * 20 - fs * 0.54,

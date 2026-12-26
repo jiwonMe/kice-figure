@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { PendulumMark } from '../../../src/physics/mechanics/pendulum-types'
 import { pendulumLayout, swingPoint } from '../../../src/physics/mechanics/pendulum-geometry'
 import { directionOf, offsetPoint } from '../../../src/graphics/diagram-vector'
@@ -27,7 +28,7 @@ export function pendulumHandles(m: PendulumMark, base: Path) {
     handles.push({
       ...mid,
       focus,
-      label: '궤적 반경',
+      label: t('궤적 반경'),
       cursor: 'grab',
       showFor: [focus],
       visual: { kind: 'angleArc', ...mid, radius, sweep, d, angle: -directionOf(origin, mid) },
@@ -39,7 +40,7 @@ export function pendulumHandles(m: PendulumMark, base: Path) {
       handles.push({
         ...tip,
         focus,
-        label: '궤적 방향',
+        label: t('궤적 방향'),
         cursor: 'grab',
         visual: { kind: 'direction', angle: 90 - arc.end - Math.sign(sweep) * 90, value: sweep },
         click: () => [[p, { ...q, from: q.to, to: q.from, trimStart: q.trimEnd ?? 0, trimEnd: q.trimStart ?? 0 }]],
@@ -66,7 +67,7 @@ export function pendulumHandles(m: PendulumMark, base: Path) {
       ...vertical.tip,
       focus: 'pivot',
       showFor: ['pivot'],
-      label: '수직 기준선 길이',
+      label: t('수직 기준선 길이'),
       cursor: 'ns-resize',
       visual: { kind: 'deviceEdge', angle: 90, value: vertical.tip.y },
       drag: (_, y) => [[[...base, 'vertical', 'length'], Math.max(1, round(vertical.tip.y + y))]],
@@ -74,11 +75,11 @@ export function pendulumHandles(m: PendulumMark, base: Path) {
   for (const [i, h] of heights.entries()) {
     const focus = 'heights:' + i,
       p = [...base, 'heights', i],
-      name = '높이 ' + (i + 1)
+      name = t('높이 {0}', (i + 1))
     handles.push({
       ...h.mid,
       focus,
-      label: name + ' 치수선',
+      label: t('{0} 치수선', name),
       cursor: 'ew-resize',
       visual: { kind: 'transfer', angle: 90, length: Math.max(12, h.length) },
       drag: (x) => [[[...p, 'x'], round(h.spec.x + x)]],
@@ -88,13 +89,13 @@ export function pendulumHandles(m: PendulumMark, base: Path) {
         ...h.b,
         focus,
         showFor: [focus],
-        label: name + ' 기준면',
+        label: t('{0} 기준면', name),
         cursor: 'ns-resize',
         visual: { kind: 'deviceEdge', angle: 90, value: h.b.y },
         drag: (_, y) => [[[...p, 'to'], round(h.b.y + y)]],
       })
     if (h.spec.label)
-      tags.push(offsetGrip(h.spec.label, h.mid, fs, [...p, 'label'], focus, name + ' 표기', fs * 0.62))
+      tags.push(offsetGrip(h.spec.label, h.mid, fs, [...p, 'label'], focus, t('{0} 표기', name), fs * 0.62))
   }
   for (const [i, s] of positions.entries()) {
     const { spec: q, bob, half, r, measure, indicator } = s
@@ -115,7 +116,7 @@ export function pendulumHandles(m: PendulumMark, base: Path) {
     handles.push({
       ...half,
       focus,
-      label: name + '실 길이',
+      label: t('{0}실 길이', name),
       cursor: 'grab',
       visual: { kind: 'tether', angle: 90 - q.angle, length },
       drag: (x, y) => [
@@ -127,7 +128,7 @@ export function pendulumHandles(m: PendulumMark, base: Path) {
       ...bob,
       focus,
       cursor: 'grab',
-      label: name + '추 각도',
+      label: t('{0}추 각도', name),
       visual: { kind: 'bob', angle: q.angle, radius: r, length, ghost: !!q.ghost },
       drag: turn(bob),
       grab: (x, y) => turn(moved(bob, x, y)),
@@ -139,16 +140,16 @@ export function pendulumHandles(m: PendulumMark, base: Path) {
       ...pos,
       focus,
       showFor,
-      label: name + '추 반지름',
+      label: t('{0}추 반지름', name),
       cursor: 'crosshair',
       visual: { kind: 'radius', radius: r, angle: -a },
       drag: (x, y) => [
         [[...(q.radius === undefined ? base : p), 'radius'], Math.max(0.1, round(r + x * u.x + y * u.y))],
       ],
     })
-    if (q.label) tags.push(offsetGrip(q.label, bob, fs, [...p, 'label'], focus, name + '이름', 0, r + fs * 0.59))
+    if (q.label) tags.push(offsetGrip(q.label, bob, fs, [...p, 'label'], focus, t('{0}이름', name), 0, r + fs * 0.59))
     if (q.caption)
-      tags.push(offsetGrip(q.caption, bob, fs, [...p, 'caption'], focus, name + '보조 표기', 0, -r - fs * 0.59))
+      tags.push(offsetGrip(q.caption, bob, fs, [...p, 'caption'], focus, t('{0}보조 표기', name), 0, -r - fs * 0.59))
     if (measure) {
       const { spec: d, mid, normal } = measure,
         u = offsetPoint(origin, normal, 1)
@@ -158,11 +159,11 @@ export function pendulumHandles(m: PendulumMark, base: Path) {
         focus,
         showFor,
         cursor: 'grab',
-        label: name + '실 길이 치수선',
+        label: t('{0}실 길이 치수선', name),
         visual: { kind: 'deviceEdge', angle: -normal, value: d.bend },
         drag: (x, y) => [[[...p, 'measure', 'bend'], round(d.bend + (x * u.x + y * u.y) / 0.75)]],
       })
-      if (d.label) tags.push(offsetGrip(d.label, mid, fs, [...p, 'measure', 'label'], focus, name + '길이 표기'))
+      if (d.label) tags.push(offsetGrip(d.label, mid, fs, [...p, 'measure', 'label'], focus, t('{0}길이 표기', name)))
     }
     if (indicator) {
       const { mid, spec: v, d } = indicator
@@ -170,21 +171,21 @@ export function pendulumHandles(m: PendulumMark, base: Path) {
         ...mid,
         focus,
         showFor,
-        label: name + '각도 호',
+        label: t('{0}각도 호', name),
         cursor: 'grab',
         visual: { kind: 'angleArc', ...mid, angle: 90 - q.angle / 2, radius: v.radius, d, sweep: q.angle },
         drag: (x, y) => [[[...p, 'angleMark', 'radius'], Math.max(1, round(dist(moved(mid, x, y))))]],
       })
       if (v.label)
         tags.push(
-          offsetGrip(v.label, mid, fs, [...p, 'angleMark', 'label'], focus, name + '각도 표기', 0, fs * 0.72),
+          offsetGrip(v.label, mid, fs, [...p, 'angleMark', 'label'], focus, t('{0}각도 표기', name), 0, fs * 0.72),
         )
     }
   }
   nodes.push({
     ...origin,
     focus: 'pivot',
-    label: '진자 회전축',
+    label: t('진자 회전축'),
     cursor: 'move',
     visual: { kind: 'pivot' },
     drag: (x, y) => [

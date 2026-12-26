@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {parseClipboard} from "../workspace/sheet.js";
 import {address} from "../workspace/sheet.js";
 
@@ -8,7 +9,7 @@ export function readChartNumber(v: string, row: number, col: number) {
     .replace(/^([+-]?\d{1,3})(,\d{3})+(\.\d+)?$/, (s) => s.replaceAll(",", ""));
   if (!raw) return null;
   const value = Number(raw);
-  if (!Number.isFinite(value)) throw Error(address(row, col) + "에는 숫자나 빈칸을 입력하세요.");
+  if (!Number.isFinite(value)) throw Error(t('{0}에는 숫자나 빈칸을 입력하세요.', address(row, col)));
   return value;
 }
 
@@ -22,8 +23,8 @@ export function readSeriesTable<T extends {name: string}>(
 ) {
   const read = readChartNumber;
   let input = parseClipboard(raw, raw.includes("\t") ? "\t" : ",").filter((r) => r.some((v) => v.trim()));
-  if (!input.length || input[0].length < 2) throw Error("첫 열에 범주, 다음 열부터 값을 넣어 주세요.");
-  if (input.some((r) => r.length !== input[0].length)) throw Error("모든 행의 열 수를 맞추세요.");
+  if (!input.length || input[0].length < 2) throw Error(t('첫 열에 범주, 다음 열부터 값을 넣어 주세요.'));
+  if (input.some((r) => r.length !== input[0].length)) throw Error(t('모든 행의 열 수를 맞추세요.'));
   if (transpose) input = input[0].map((_, i) => input.map((row) => row[i]));
   const cols = input[0].length - 1;
   const header =

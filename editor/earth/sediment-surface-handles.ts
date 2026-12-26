@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { SedimentSurfaceMark as Surface } from '../../src/earth/sediment-surface-types'
 import {
   dishSites,
@@ -60,8 +61,8 @@ export function sedimentSurfaceHandles(m: Surface, base: Path) {
       turnX,
       turnY,
       angle,
-      g.dish ? '시료 회전' : '지표 방향',
-      '드래그로 회전 · Shift 15°씩',
+      g.dish ? tr('시료 회전') : tr('지표 방향'),
+      tr('드래그로 회전 · Shift 15°씩'),
       (dx, dy, shift) => set(['angle'], turn(angle, reach, dx, dy, shift)),
       angle,
       'M' + xy(c) + 'L' + xy(point(turnX, turnY)),
@@ -85,8 +86,8 @@ export function sedimentSurfaceHandles(m: Surface, base: Path) {
         at.x,
         at.y,
         i + 1,
-        i + 1 + '번 건열 조각',
-        '중심을 끌어 주변 균열 조절 · Shift로 여러 조각 선택',
+        tr('{0}번 건열 조각', i + 1),
+        tr('중심을 끌어 주변 균열 조절 · Shift로 여러 조각 선택'),
         move([i]),
         0,
         undefined,
@@ -101,8 +102,8 @@ export function sedimentSurfaceHandles(m: Surface, base: Path) {
       cx - g.radius,
       c.y,
       g.rim,
-      '시료 가장자리',
-      '용기와 시료 사이의 여백',
+      tr('시료 가장자리'),
+      tr('용기와 시료 사이의 여백'),
       (dx) => set(['rim'], limit(g.rim + dx, 0, w * 0.36)),
       0,
       ellipse(c, g.radius, g.ry),
@@ -119,8 +120,8 @@ export function sedimentSurfaceHandles(m: Surface, base: Path) {
           target.x,
           target.y,
           v.level * 100,
-          '퇴적물 높이',
-          '위아래로 끌어 시료 두께 조절',
+          tr('퇴적물 높이'),
+          tr('위아래로 끌어 시료 두께 조절'),
           (_, dy, shift) => {
             const k = shift ? 10 : 1000
             return set(['fillLevel'], limit(Math.round((v.level - dy / (v.depth * 0.93)) * k) / k, 0, 1))
@@ -137,8 +138,8 @@ export function sedimentSurfaceHandles(m: Surface, base: Path) {
         ox + v.cx,
         oy + v.top,
         v.opening * 100,
-        '용기 입구 기울기',
-        '위에서 본 원과 옆에서 본 타원 사이 조절',
+        tr('용기 입구 기울기'),
+        tr('위에서 본 원과 옆에서 본 타원 사이 조절'),
         (_, dy, shift) => {
           const k = shift ? 10 : 1000
           return set(
@@ -160,8 +161,8 @@ export function sedimentSurfaceHandles(m: Surface, base: Path) {
         side.x + w,
         side.y + side.g.cy,
         side.x - w,
-        '두 관찰면 사이 간격',
-        '옆면을 좌우로 이동',
+        tr('두 관찰면 사이 간격'),
+        tr('옆면을 좌우로 이동'),
         (dx) => set(['profile', 'gap'], Math.max(0, side.x - w + dx)),
         0,
         'M' + w + ',' + h / 2 + 'H' + side.x,
@@ -180,8 +181,8 @@ export function sedimentSurfaceHandles(m: Surface, base: Path) {
       lamp.x,
       lamp.y,
       g.azimuth,
-      '빛이 오는 방향',
-      '태양을 돌려 굴곡의 명암을 살리기 · Shift 15°씩',
+      tr('빛이 오는 방향'),
+      tr('태양을 돌려 굴곡의 명암을 살리기 · Shift 15°씩'),
       (dx, dy, shift) => set(['azimuth'], turn(g.azimuth, radius, -dx, -dy, shift)),
       g.azimuth,
       'M' + xy(c) + 'L' + xy(lamp),
@@ -196,8 +197,8 @@ export function sedimentSurfaceHandles(m: Surface, base: Path) {
       pitch.x,
       pitch.y,
       spacing,
-      g.waves ? '연흔 간격' : '건열 간격',
-      '양쪽 화살표를 끌어 간격 조절',
+      g.waves ? tr('연흔 간격') : tr('건열 간격'),
+      tr('양쪽 화살표를 끌어 간격 조절'),
       (dx, dy, shift) => {
         const raw = spacing - ys * dx + xs * dy
         return set(['spacing'], limit(shift ? Math.round(raw) : raw, Math.min(w, h) / 65, Math.min(w, h) * 0.45))
@@ -212,8 +213,8 @@ export function sedimentSurfaceHandles(m: Surface, base: Path) {
       c.x,
       c.y,
       g.phase,
-      '무늬 위치',
-      '사각형 안에서 무늬만 이동',
+      tr('무늬 위치'),
+      tr('사각형 안에서 무늬만 이동'),
       (dx, dy) => set(['phase'], g.phase - (-ys * dx + xs * dy)),
       angle,
       undefined,
@@ -222,6 +223,6 @@ export function sedimentSurfaceHandles(m: Surface, base: Path) {
     )
   }
   if (m.caption)
-    controls.push(offsetGrip(m.caption, g.caption, g.fs, [...base, 'caption'], 'caption', '시료 제목'))
+    controls.push(offsetGrip(m.caption, g.caption, g.fs, [...base, 'caption'], 'caption', tr('시료 제목')))
   return controls
 }

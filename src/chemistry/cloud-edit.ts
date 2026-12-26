@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {CloudSample, PointCloudMark} from "./cloud-types.js";
 import {cloudSamples} from "./cloud-geometry.js";
 import {address, type Sheet} from "../workspace/sheet.js";
@@ -50,9 +51,9 @@ export function cloudSheet(m: PointCloudMark, base: Path, i: number, start = 0):
           const x = col + k,
             y = start + row + j,
             where = address(y, x);
-          if (x > 2 || y >= 20000) throw Error(where + " 범위를 확인하세요.");
+          if (x > 2 || y >= 20000) throw Error(t('{0} 범위를 확인하세요.', where));
           if (!raw.trim() || !Number.isFinite(+raw) || (x === 2 && +raw <= 0))
-            throw Error(where + " 수치를 확인하세요.");
+            throw Error(t('{0} 수치를 확인하세요.', where));
           while (next.length <= y) next.push([0, 0]);
           next[y][x] = +raw;
         }),

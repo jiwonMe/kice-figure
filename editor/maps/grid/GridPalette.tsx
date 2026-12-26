@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { useState } from 'react'
 import { PaintBucket, ArrowDown01, Eraser, Check, WholeWord, PanelsTopLeft, CircleDot, Focus } from 'lucide-react'
 import {
@@ -22,36 +23,36 @@ import { Section } from '../../properties/PropertyControls'
 import './grid.css'
 
 export const colors: Record<GridFill, string> = {
-  '': '흰색',
-  gray: '회색',
-  light: '연한 회색',
-  black: '검정',
-  hatch: '사선',
-  lines: '가로줄',
-  cross: '교차선',
+  '': tr('흰색'),
+  gray: tr('회색'),
+  light: tr('연한 회색'),
+  black: tr('검정'),
+  hatch: tr('사선'),
+  lines: tr('가로줄'),
+  cross: tr('교차선'),
 }
 export const symbols: Record<GridSymbol, string> = {
-  white: '흰색',
-  gray: '회색',
-  light: '연한 회색',
-  black: '검정',
-  hatch: '사선',
-  lines: '가로줄',
-  cross: '교차선',
-  dot: '분포점',
-  target: '기준점',
-  road: '도로',
+  white: tr('흰색'),
+  gray: tr('회색'),
+  light: tr('연한 회색'),
+  black: tr('검정'),
+  hatch: tr('사선'),
+  lines: tr('가로줄'),
+  cross: tr('교차선'),
+  dot: tr('분포점'),
+  target: tr('기준점'),
+  road: tr('도로'),
 }
 export function Swatch({ fill }: { fill: GridFill }) {
   return <span className="grid-swatch" data-fill={fill} aria-hidden="true" />
 }
 export function GridPalette({ fill, set }: { fill?: GridFill; set: (k: GridFill) => void }) {
   return (
-    <div className="grid-palette" role="group" aria-label="격자 채우기">
+    <div className="grid-palette" role="group" aria-label={tr('격자 채우기')}>
       {gridFills.map((k) => (
         <button
           key={k}
-          aria-label={colors[k] + ' 채우기'}
+          aria-label={tr('{0} 채우기', colors[k])}
           data-ui-hint="" aria-description={colors[k]}
           aria-pressed={k === fill}
           onClick={() => set(k)}
@@ -92,7 +93,7 @@ export function GridMenu({ tools: t, update }: Props) {
     <>
       <DropdownMenuSub>
         <DropdownMenuSubTrigger>
-          <PaintBucket />칸 채우기
+          <PaintBucket />{tr('칸 채우기')}
         </DropdownMenuSubTrigger>
         <DropdownMenuSubContent className="selection-menu">
           {gridFills.map((k) => (
@@ -108,12 +109,12 @@ export function GridMenu({ tools: t, update }: Props) {
         <>
           <DropdownMenuItem onSelect={() => save(sequence(m, items))}>
             <ArrowDown01 />
-            1부터 번호 매기기
+            {tr('1부터 번호 매기기')}
           </DropdownMenuItem>
           {items.length <= 26 && (
             <DropdownMenuItem onSelect={() => save(sequence(m, items, true))}>
               <WholeWord />
-              A부터 기호 넣기
+              {tr('A부터 기호 넣기')}
             </DropdownMenuItem>
           )}
         </>
@@ -123,11 +124,11 @@ export function GridMenu({ tools: t, update }: Props) {
             disabled={(m.panels[here.i].dots?.length ?? 0) >= maxGridDots}
             onSelect={() => place(false)}
           >
-            <CircleDot />칸 중앙에 분포점
+            <CircleDot />{tr('칸 중앙에 분포점')}
           </DropdownMenuItem>
           <DropdownMenuItem disabled={(m.targets?.length ?? 0) >= maxGridDots} onSelect={() => place(true)}>
             <Focus />
-            모든 지도에 기준점
+            {tr('모든 지도에 기준점')}
           </DropdownMenuItem>
         </>
       )}
@@ -144,11 +145,11 @@ export function GridMenu({ tools: t, update }: Props) {
           }}
         >
           <PanelsTopLeft />
-          다른 지도의 같은 칸 선택
+          {tr('다른 지도의 같은 칸 선택')}
         </DropdownMenuItem>
       )}
       <DropdownMenuItem onSelect={() => save(paintCells(m, items, { value: '' }))}>
-        <Eraser />칸 내용만 지우기
+        <Eraser />{tr('칸 내용만 지우기')}
       </DropdownMenuItem>
     </>
   )
@@ -164,11 +165,11 @@ export function GridBatch({ tools: t, update }: Props) {
   if (!items.length || items.length !== t.parts.length) return null
   const save = (n: Grid) => update([[markPath(t.ids[0]), n]])
   return (
-    <Section name={'선택한 ' + items.length + '칸'} summary="채우기 · 번호 매기기">
+    <Section name={tr('선택한 {0}칸', items.length)} summary={tr('채우기 · 번호 매기기')}>
       <div className="grid-batch">
         <GridPalette fill={common(m, items)} set={(fill) => save(paintCells(m, items, { fill }))} />
         <form
-          data-property-name="선택 칸에 넣을 값"
+          data-property-name={tr('선택 칸에 넣을 값')}
           data-property-kind="text"
           onSubmit={(e) => {
             e.preventDefault()
@@ -176,28 +177,28 @@ export function GridBatch({ tools: t, update }: Props) {
           }}
         >
           <input
-            placeholder="같은 값 입력"
-            aria-label="선택 칸에 넣을 값"
+            placeholder={tr('같은 값 입력')}
+            aria-label={tr('선택 칸에 넣을 값')}
             value={value}
             onChange={(e) => write(e.target.value)}
           />
-          <button type="submit" data-ui-hint="" aria-label="선택한 모든 칸에 적용">
+          <button type="submit" data-ui-hint="" aria-label={tr('선택한 모든 칸에 적용')}>
             <Check />
           </button>
         </form>
         <div className="science-row">
           <button onClick={() => save(sequence(m, items))}>
             <ArrowDown01 />
-            번호 매기기
+            {tr('번호 매기기')}
           </button>
           {items.length <= 26 && (
             <button onClick={() => save(sequence(m, items, true))}>
               <WholeWord />
-              A부터
+              {tr('A부터')}
             </button>
           )}
         </div>
-        <p>위에서 아래로, 같은 행은 왼쪽부터 값을 넣습니다.</p>
+        <p>{tr('위에서 아래로, 같은 행은 왼쪽부터 값을 넣습니다.')}</p>
       </div>
     </Section>
   )

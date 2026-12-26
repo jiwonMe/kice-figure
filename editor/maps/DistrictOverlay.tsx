@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { districtMap, districtLink } from '../../src/maps/district-view'
 import { koreaPaths } from '../../src/maps/korea-map'
 import { mapItems, labelBox } from '../../src/maps/map-labels'
@@ -26,7 +27,7 @@ export function DistrictOverlay({ s, u }: { s: Studio; u: number }) {
         className="ms-drag-box"
         vectorEffect="non-scaling-stroke"
       >
-        <title>확대도 이동</title>
+        <title>{t('확대도 이동')}</title>
       </rect>
       {select && (
         <g transform={`translate(${child.x} ${child.y})`}>
@@ -40,7 +41,7 @@ export function DistrictOverlay({ s, u }: { s: Studio; u: number }) {
               d={p.d}
               vectorEffect="non-scaling-stroke"
             >
-              <title>{p.name} · 더블클릭으로 기호 편집</title>
+              <title>{t('{0} · 더블클릭으로 기호 편집', p.name)}</title>
             </path>
           ))}
           {mapItems(child, paths)
@@ -54,7 +55,7 @@ export function DistrictOverlay({ s, u }: { s: Studio; u: number }) {
                 {...labelBox(item)}
                 vectorEffect="non-scaling-stroke"
               >
-                <title>기호 이동 · 더블클릭으로 편집</title>
+                <title>{t('기호 이동 · 더블클릭으로 편집')}</title>
               </rect>
             ))}
         </g>
@@ -70,7 +71,7 @@ export function DistrictOverlay({ s, u }: { s: Studio; u: number }) {
         className="ms-edge"
         vectorEffect="non-scaling-stroke"
       >
-        <title>테두리를 끌어 확대도 이동</title>
+        <title>{t('테두리를 끌어 확대도 이동')}</title>
       </rect>
       <rect
         x={q.x}
@@ -89,7 +90,7 @@ export function DistrictOverlay({ s, u }: { s: Studio; u: number }) {
         r={4.5 * u}
         vectorEffect="non-scaling-stroke"
       >
-        <title>확대도 크기 · Shift 자유 비율</title>
+        <title>{t('확대도 크기 · Shift 자유 비율')}</title>
       </circle>
       {link && (
         <g
@@ -100,7 +101,7 @@ export function DistrictOverlay({ s, u }: { s: Studio; u: number }) {
         >
           <path fill="transparent" d="M-9 -9H9V9H-9Z" />
           <path stroke="#0d99ff" strokeWidth={1.5} fill="white" d="M0 -5L5 0L0 5L-5 0Z" />
-          <title>테두리를 따라 화살촉 이동 · Shift 가운데 맞춤</title>
+          <title>{t('테두리를 따라 화살촉 이동 · Shift 가운데 맞춤')}</title>
         </g>
       )}
       {link && (
@@ -113,7 +114,7 @@ export function DistrictOverlay({ s, u }: { s: Studio; u: number }) {
           style={{ cursor: 'move' }}
           vectorEffect="non-scaling-stroke"
         >
-          <title>화살표를 끌어 굽히기 · Shift 직선</title>
+          <title>{t('화살표를 끌어 굽히기 · Shift 직선')}</title>
         </circle>
       )}
     </g>
@@ -130,7 +131,7 @@ export function DistrictInput({ s, z }: { s: Studio; z: number }) {
   if (!p) return null
   return (
     <MapTextInput
-      title="확대도 기호 편집"
+      title={t('확대도 기호 편집')}
       original={row?.label ?? ''}
       x={child.x + p.x + (row?.dx ?? 0)}
       y={child.y + p.y + (row?.dy ?? 0)}

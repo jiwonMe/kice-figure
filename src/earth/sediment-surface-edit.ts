@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {SedimentSurfaceMark as Surface, SurfaceKind} from "./sediment-surface-types.js";
 import {surfaceLayout, dishSites, sideView} from "./sediment-surface-geometry.js";
 import {fix, limit, point} from "./sediment-block-geometry.js";
@@ -83,7 +84,7 @@ export function removeSedimentSurfacePart(m: Surface, key: string) {
   return q;
 }
 export function addSite(sites: Point[]) {
-  if (sites.length >= 144) throw RangeError("한 용기에 144개의 조각까지 배치할 수 있습니다.");
+  if (sites.length >= 144) throw RangeError(t('한 용기에 144개의 조각까지 배치할 수 있습니다.'));
   // Split the largest open area rather than adding coincident handles.
   let at = point(0.5, 0.5),
     best = -1;
@@ -104,21 +105,21 @@ export function siteSheet(m: Surface, base: Path): Sheet {
   const sites = m.sites ?? dishSites(surfaceLayout(m));
   const changes = (q: Point[]) => [[[...base, "sites"], q]] as ReturnType<Sheet["write"]>;
   return {
-    headers: ["가로 (%)", "세로 (%)"],
+    headers: [t("가로 (%)"), t("세로 (%)")],
     rows: sites.map((p) => [{value: fix(p.x * 100)}, {value: fix(p.y * 100)}]),
     append: () => changes(addSite(sites)),
     removeRow: (i) => changes(sites.length > 2 ? sites.filter((_, k) => k !== i) : sites),
     write: ({row, col}, rows) => {
       let points = structuredClone(sites);
       if (row + rows.length > 144 || rows.some((r) => r.length + col > 2))
-        throw Error("조각 위치는 두 열, 144행 이내로 입력하세요.");
+        throw Error(t('조각 위치는 두 열, 144행 이내로 입력하세요.'));
       while (points.length < row + rows.length) points = addSite(points);
       rows.forEach((r, i) =>
         r.forEach((s, j) => {
           const text = s.trim().replace(/[%％]$/, "");
           const value = Number(text);
           if (!text || !Number.isFinite(value) || value < 0 || value > 100)
-            throw Error(address(row + i, col + j) + "에 0~100 범위의 값을 입력하세요.");
+            throw Error(t('{0}에 0~100 범위의 값을 입력하세요.', address(row + i, col + j)));
           points[row + i][j + col ? "y" : "x"] = value / 100;
         }),
       );

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useSyncExternalStore } from 'react'
 import { apiBase, credentialStore, type Handle } from './credential-store'
 export { apiBase, matches } from './credential-store'
@@ -75,8 +76,8 @@ export async function saveConnection(c: Configuration, key?: string, remember = 
   const base = apiBase(c.base)
   const model = c.model.trim(),
     planModel = c.planModel.trim()
-  if (!validModel(c.channel === 'api' ? model : planModel)) throw Error('사용할 모델을 입력해 주세요.')
-  if (c.channel === 'chatgpt' && !c.account) throw Error('먼저 ChatGPT에 로그인해 주세요.')
+  if (!validModel(c.channel === 'api' ? model : planModel)) throw Error(t('사용할 모델을 입력해 주세요.'))
+  if (c.channel === 'chatgpt' && !c.account) throw Error(t('먼저 ChatGPT에 로그인해 주세요.'))
   const old = config.access
   const next = await keys.save<Connection>(
     old,

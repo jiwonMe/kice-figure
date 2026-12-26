@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { dimensionHandle } from '../../properties/measurement-handles'
 import { rippleHandles } from '../../drawing/ripple-handles'
 import { offsetGrip } from '../../properties/label-handles'
@@ -44,7 +45,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
       ...tip,
       focus: key,
       cursor: key === 'xAxis' ? 'ew-resize' : 'ns-resize',
-      label: key[0] + '축 끝',
+      label: t('{0}축 끝', key[0]),
       visual: { kind: 'axis', angle: -angle, length: unit * (a.max - a.min), value: a.max },
       drag: (u, v) => [[[...base, key, 'max'], Math.max(a.min + 0.05, round(a.max + dot(u, v, angle) / unit))]],
     })
@@ -55,7 +56,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
     const focus = 'regions:' + i
     edges.unshift({
       ...center,
-      label: '자기장 영역 ' + (i + 1),
+      label: t('자기장 영역 {0}', (i + 1)),
       focus,
       cursor: 'move',
       drag: translate(path, r),
@@ -76,7 +77,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
         ...mid,
         focus,
         showFor,
-        label: '영역 반지름 ' + (i + 1),
+        label: t('영역 반지름 {0}', (i + 1)),
         cursor: 'crosshair',
         visual: { kind: 'radius', radius: distance(mid), angle: -directionOf(center, mid) },
         drag: (x, y) => {
@@ -104,7 +105,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
           focus,
           showFor,
           cursor: 'grab',
-          label: '영역 회전 ' + (i + 1),
+          label: t('영역 회전 {0}', (i + 1)),
           visual: { kind: 'rotate', angle: -directionOf(center, tip), value: start },
           drag: rotate(0, 0),
           grab: rotate,
@@ -114,7 +115,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
           focus,
           showFor,
           cursor: 'crosshair',
-          label: '영역 중심각 ' + (i + 1),
+          label: t('영역 중심각 {0}', (i + 1)),
           visual: { kind: 'sector', span: distance(end), angle: 180 - directionOf(center, end), value: sweep },
           drag: (x, y, shift) => {
             const a = unproject(shifted(end, x, y)).angle
@@ -131,7 +132,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
       tips.push({
         ...corners[2],
         focus,
-        label: '영역 크기 ' + (i + 1),
+        label: t('영역 크기 {0}', (i + 1)),
         cursor: 'nwse-resize',
         visual: { kind: 'corner' },
         drag: (u, v) => {
@@ -145,14 +146,14 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
         },
       })
     if (r.label)
-      tags.push(offsetGrip({ ...r, text: r.label }, center, fs, path, focus, '영역 ' + (i + 1) + ' 표기'))
+      tags.push(offsetGrip({ ...r, text: r.label }, center, fs, path, focus, t('영역 {0} 표기', (i + 1))))
     if (r.direction === 'parallel') {
       for (const [k, { a, b, length }] of arrows.entries()) {
         const rotate = (value: number): ReturnType<Drag> => [[[...path, 'angle'], round(degrees(value))]]
         tips.push({
           ...b,
           focus,
-          label: '평행 화살표 ' + (i + 1) + ' · ' + (k + 1),
+          label: t('평행 화살표 {0} · {1}', (i + 1), (k + 1)),
           cursor: 'grab',
           visual: { kind: 'parallelArrow', angle, count: arrows.length, length },
           click: rotate(angle + 180),
@@ -175,7 +176,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
         tips.push({
           ...q,
           focus,
-          label: i + 1 + '번 영역 ' + (row + 1) + '행 ' + (col + 1) + '열 자기 모멘트',
+          label: t('{0}번 영역 {1}행 {2}열 자기 모멘트', i + 1, (row + 1), (col + 1)),
           cursor: 'grab',
           visual: { kind: 'momentNeedle', radius, angle: v },
           click: () => rotate(v === null ? angle : null),
@@ -190,7 +191,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
           ...q,
           focus,
           showFor: [focus],
-          label: i + 1 + '번 영역 ' + (row + 1) + '행 ' + (col + 1) + '열 기호',
+          label: t('{0}번 영역 {1}행 {2}열 기호', i + 1, (row + 1), (col + 1)),
           cursor: 'pointer',
           visual: { kind: 'fieldCell', size: r.symbolSize ?? fs * 0.41, visible, dot: r.direction === 'out' },
           drag: translate(path, r),
@@ -204,7 +205,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
       tips.push({
         ...pos,
         focus,
-        label: '자기장 방향 ' + (i + 1),
+        label: t('자기장 방향 {0}', (i + 1)),
         cursor: 'pointer',
         visual: { kind: 'fieldSign', direction: r.direction },
         drag: translate(path, r),
@@ -221,7 +222,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
       objects.push({
         ...path.center,
         focus,
-        label: '원형 도선 ' + w.id,
+        label: t('원형 도선 {0}', w.id),
         cursor: 'move',
         drag: translate([...p, 'center'], w.center),
         visual: { kind: 'orbit', rx: o.rx, ry: o.ry, rotation: o.rotation },
@@ -232,7 +233,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
             unit,
             keys: ['radius', 'radiusY'],
             minimum: unit * 0.01,
-            rotationLabel: w.id + ' 도선 기울기',
+            rotationLabel: t('{0} 도선 기울기', w.id),
           }),
         )
       } else {
@@ -241,7 +242,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
         tips.push({
           ...pt,
           focus,
-          label: '도선 ' + w.id + ' 반지름',
+          label: t('도선 {0} 반지름', w.id),
           cursor: 'nesw-resize',
           visual: { kind: 'radius', angle: -theta, radius: w.radius * unit },
           drag: (u, v) => [[[...p, 'radius'], Math.max(0.02, round(w.radius + dot(u, v, theta) / unit))]],
@@ -255,7 +256,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
         ...path.center,
         focus,
         visual: { kind: 'wire', length: path.length, angle: -path.angle },
-        label: '직선 도선 ' + w.id,
+        label: t('직선 도선 {0}', w.id),
         cursor: 'move',
         drag: (u, v) => [...a(u, v), ...b(u, v)],
       })
@@ -267,7 +268,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
           focus,
           showFor: [focus],
           cursor: 'grab',
-          label: '도선 ' + w.id + (end === 'from' ? ' 시작' : ' 끝'),
+          label: t('도선 {0}{1}', w.id, (end === 'from' ? t(' 시작') : t(' 끝'))),
           visual: { kind: 'wireEnd', angle },
           drag: (u, v) => {
             const pos = invert(shifted(path[end], u, v))
@@ -283,7 +284,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
       tips.push({
         ...pivot,
         focus: 'current:' + w.id,
-        label: '전류 ' + w.id,
+        label: t('전류 {0}', w.id),
         cursor: 'grab',
         visual: { kind: 'current', angle: -angle, length: Math.hypot(to.x - from.x, to.y - from.y) },
         click: [[[...changes, 'reverse'], !c.reverse]],
@@ -317,7 +318,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
     const r = pointRadius(m, q)
     if (q.label)
       tags.push(
-        offsetGrip({ ...q, text: q.label }, pos, fs, p, 'point:' + q.id, q.id + ' 이름', 0, -r - fs * 0.63),
+        offsetGrip({ ...q, text: q.label }, pos, fs, p, 'point:' + q.id, t('{0} 이름', q.id), 0, -r - fs * 0.63),
       )
     if (q.second?.label)
       tags.push(
@@ -327,7 +328,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
           fs,
           [...p, 'second'],
           'point:' + q.id,
-          q.id + ' 보조 표기',
+          t('{0} 보조 표기', q.id),
           0,
           r + fs * 0.63,
         ),
@@ -335,7 +336,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
     markers.push({
       ...pos,
       focus: 'point:' + q.id,
-      label: '지점 ' + q.id,
+      label: t('지점 {0}', q.id),
       cursor: motion === 'free' ? 'move' : motion === 'x' ? 'ew-resize' : 'ns-resize',
       visual: {
         kind: 'particle',
@@ -365,7 +366,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
           fs,
           p,
           focus,
-          '벡터 ' + (i + 1) + ' 표기',
+          t('벡터 {0} 표기', (i + 1)),
           0,
           -fs * 0.66,
         ),
@@ -384,7 +385,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
       ...end,
       focus,
       cursor: 'grab',
-      label: '벡터 ' + (i + 1) + ' 방향과 크기',
+      label: t('벡터 {0} 방향과 크기', (i + 1)),
       visual: { kind: 'vector', angle: theta, length, value: v.length, head: v.headSize ?? fs * 0.47 },
       drag,
       nudge: (u, y) =>
@@ -393,7 +394,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
           : [[[...p, 'angle'], round(degrees(v.angle - y))]],
     })
     const showFor = [focus],
-      name = '벡터 ' + (i + 1)
+      name = t('벡터 {0}', (i + 1))
     if (v.ripple && ripple) tips.push(...rippleHandles(ripple, v.ripple, [...p, 'ripple'], v.angle, focus, name))
     if (v.trail && trail)
       for (const k of ['back', 'forward'] as const) {
@@ -404,7 +405,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
           focus,
           showFor,
           cursor: 'grab',
-          label: name + (k === 'back' ? ' 경로 뒤쪽' : ' 경로 앞쪽'),
+          label: name + (k === 'back' ? t(' 경로 뒤쪽') : t(' 경로 앞쪽')),
           visual: { kind: 'vectorTrail', angle: -a, length: unit * value, value },
           drag: (x, y) => [[[...p, 'trail', k], Math.max(0, fine(value + dot(x, y, a) / unit))]],
         })
@@ -414,7 +415,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
         ...origin,
         focus,
         showFor: [focus],
-        label: '벡터 ' + (i + 1) + ' 시작점',
+        label: t('벡터 {0} 시작점', (i + 1)),
         cursor: 'move',
         visual: { kind: 'body', radius: 3 },
         drag: translate([...p, 'from'], v.from),
@@ -423,7 +424,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
   })
   m.guides?.forEach((g, i) => {
     if (g.kind !== 'dimension') return
-    edges.push(dimensionHandle(base, i, fs, g, plane.resolve(g.from), plane.resolve(g.to), '거리 표시'))
+    edges.push(dimensionHandle(base, i, fs, g, plane.resolve(g.from), plane.resolve(g.to), t('거리 표시')))
   })
   return [...edges, ...objects, ...tags, ...markers, ...tips]
 }

@@ -6,6 +6,7 @@ export type Command = "new" | "open" | "save" | "saveAs" | "svg" | "close" | "li
 export type DesktopEvent = {command: Command} | {files: OpenFile[]} | {presentation: string; file: OpenFile};
 export type ConnectionInfo = {json: string; toml: string; folder: string; files: SharedFile[]};
 export interface StudioDesktop {
+  locale?(value: string): void;
   chatGPT: () => Promise<{base: string; key: string}>;
   displayed: (id: string, ok: boolean) => void;
   subscribe: (receive: (event: DesktopEvent) => void) => () => void;

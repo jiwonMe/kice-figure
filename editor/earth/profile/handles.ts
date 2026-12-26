@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { DiagramPoint as Point } from '../../../src/graphics/diagram-types'
 import { delta } from '../../../src/graphics/geometry-clip'
 import { curvePath } from '../../../src/graphics/cubic'
@@ -117,8 +118,8 @@ export function profileHandles(m: Profile, base: Path, z: number): Handle[] {
       { x, y: l.y },
       'level',
       levelKey(i),
-      '고도선 ' + (i + 1),
-      l.guide.site ? l.guide.site + ' 지점과 고도선 함께 이동' : '위아래로 고도 변경 · Shift 정수로 맞추기',
+      t('고도선 {0}', (i + 1)),
+      l.guide.site ? t('{0} 지점과 고도선 함께 이동', l.guide.site) : t('위아래로 고도 변경 · Shift 정수로 맞추기'),
       fmt(l.value),
       drag,
       { d: 'M' + -x + ' 0H' + (l.x - x), linked: !!l.guide.site, extent: { x: -x, y: -2, w: l.x, h: 4 } },
@@ -137,8 +138,8 @@ export function profileHandles(m: Profile, base: Path, z: number): Handle[] {
       mid,
       'slope',
       key,
-      name + ' 경사면',
-      '함께 이동 · 더블클릭으로 곡선 위에 점 추가',
+      t('{0} 경사면', name),
+      t('함께 이동 · 더블클릭으로 곡선 위에 점 추가'),
       name,
       move([i, i + 1]),
       { d, extent: extent(mid, [s.segment.a, s.segment.b]) },
@@ -160,14 +161,14 @@ export function profileHandles(m: Profile, base: Path, z: number): Handle[] {
       const k = g.knots[j],
         p = m.points[j],
         ratio = p[prop] ?? smooth
-      const title = p.id + (j === i ? ' 오른쪽' : ' 왼쪽') + ' 기울기'
+      const title = t('{0}{1} 기울기', p.id, (j === i ? t(' 오른쪽') : t(' 왼쪽')))
       grip(
         controls,
         q,
         'tangent',
         undefined,
         title,
-        '손잡이를 끌어 곡률 조절 · Shift 수평',
+        t('손잡이를 끌어 곡률 조절 · Shift 수평'),
         fmt(ratio.run * 100) + '%  ' + fmt(ratio.rise * 100) + '%',
         (x, y, shift) =>
           write(['points', j, prop], moveControl(m, j, prop, offset(q, x, y), shift).points[j][prop]),
@@ -180,15 +181,15 @@ export function profileHandles(m: Profile, base: Path, z: number): Handle[] {
     const p = m.points[i],
       key = siteKey(i)
     const drag = move([i]),
-      value = '가로 ' + fmt(p.at * 100) + '%   고도 ' + fmt(p.elevation)
+      value = t('가로 {0}%   고도 {1}', fmt(p.at * 100), fmt(p.elevation))
     const r = hasDot(m, i) ? dotSize(m) : 0
     grip(
       sites,
       k,
       'site',
       key,
-      p.id + ' 지점',
-      '지점 이동 · Shift 축 고정 · Ctrl/⌘ 맞춤 해제',
+      t('{0} 지점', p.id),
+      t('지점 이동 · Shift 축 고정 · Ctrl/⌘ 맞춤 해제'),
       value,
       drag,
       { radius: r, to: { x: 0, y: m.height - k.y } },
@@ -201,8 +202,8 @@ export function profileHandles(m: Profile, base: Path, z: number): Handle[] {
         { x: k.x, y: k.y + h / 2 },
         'measure',
         measureKey(i),
-        p.id + ' 높이선',
-        '위아래로 지점 높이 변경',
+        t('{0} 높이선', p.id),
+        t('위아래로 지점 높이 변경'),
         fmt(p.elevation - (m.datum ?? 0)),
         (_, y, shift, precise) => drag(0, y, shift, precise),
         { d: 'M0 ' + -h / 2 + 'V' + h / 2, extent: { x: -2, y: -h / 2, w: 4, h } },
@@ -215,8 +216,8 @@ export function profileHandles(m: Profile, base: Path, z: number): Handle[] {
         { x: k.x - Math.max(r + 11 / z, 19 / z), y: k.y },
         'dot',
         undefined,
-        '지점 크기',
-        '좌우로 점 반지름 변경',
+        t('지점 크기'),
+        t('좌우로 점 반지름 변경'),
         fmt(r) + ' px',
         (dx, _, shift) => write(['dotRadius'], Math.max(0.25, shift ? Math.round(r - dx) : round(r - dx))),
         { radius: r },
@@ -241,7 +242,7 @@ export function profileHandles(m: Profile, base: Path, z: number): Handle[] {
     }
   for (const [index, f] of flows.entries()) {
     const key = windKey(index),
-      title = '바람 ' + (index + 1)
+      title = t('바람 {0}', (index + 1))
     const u = m.wind!.direction === 'left' ? -1 : 1
     const shift =
       (type: 'gap' | 'slide' | 'start' | 'end', at: Point): Drag =>
@@ -258,8 +259,8 @@ export function profileHandles(m: Profile, base: Path, z: number): Handle[] {
       'wind',
       key,
       title,
-      '끌어서 지표와 간격 조절 · Alt 비탈을 따라 이동',
-      '간격 ' + fmt(f.gap),
+      t('끌어서 지표와 간격 조절 · Alt 비탈을 따라 이동'),
+      t('간격 {0}', fmt(f.gap)),
       gap,
       { d: polyline(...f.line.map((p) => delta(p, f.mid))), extent: extent(f.mid, f.line) },
       {
@@ -274,8 +275,8 @@ export function profileHandles(m: Profile, base: Path, z: number): Handle[] {
       f.mid,
       'gap',
       undefined,
-      title + ' 간격',
-      '지표에 수직으로 간격 변경',
+      t('{0} 간격', title),
+      t('지표에 수직으로 간격 변경'),
       fmt(f.gap),
       gap,
       { angle, to: { x: -f.mid.normal.x * f.gap, y: -f.mid.normal.y * f.gap } },
@@ -292,8 +293,8 @@ export function profileHandles(m: Profile, base: Path, z: number): Handle[] {
         q,
         isTip ? 'end' : 'start',
         undefined,
-        title + (isTip ? ' 머리' : ' 꼬리'),
-        '능선을 따라 화살표 길이 조절',
+        title + (isTip ? t(' 머리') : t(' 꼬리')),
+        t('능선을 따라 화살표 길이 조절'),
         fmt(f.to - f.from) + ' px',
         shift(end ? 'end' : 'start', q),
         { angle: direction },
@@ -308,7 +309,7 @@ export function profileHandles(m: Profile, base: Path, z: number): Handle[] {
       fs,
       [...base, ...note.path],
       textKey(note.path),
-      note.title + ' 라벨',
+      t('{0} 라벨', note.title),
       note.dx,
       note.dy,
     )
@@ -321,8 +322,8 @@ export function profileHandles(m: Profile, base: Path, z: number): Handle[] {
     top,
     'height',
     undefined,
-    '단면 세로 배율',
-    '지면을 고정하고 세로 배율 변경',
+    t('단면 세로 배율'),
+    t('지면을 고정하고 세로 배율 변경'),
     fmt(m.height) + ' px',
     (_, dy, shift) => {
       const h = resize(shift ? Math.round(dy) : dy)
@@ -336,8 +337,8 @@ export function profileHandles(m: Profile, base: Path, z: number): Handle[] {
     offset(top, 0, 25 / z),
     'font',
     undefined,
-    '기본 글자 크기',
-    '위아래로 글자 크기 조절',
+    t('기본 글자 크기'),
+    t('위아래로 글자 크기 조절'),
     fmt(fs) + ' px',
     (_, dy, shift) => write(['fontSize'], Math.max(2, shift ? Math.round(fs - dy * 0.35) : round(fs - dy * 0.35))),
     {},
@@ -349,8 +350,8 @@ export function profileHandles(m: Profile, base: Path, z: number): Handle[] {
     offset(top, 0, 50 / z),
     'weight',
     undefined,
-    '능선 굵기',
-    '좌우로 선 굵기 조절',
+    t('능선 굵기'),
+    t('좌우로 선 굵기 조절'),
     fmt(sw) + ' px',
     (x, _, shift) => write(['strokeWidth'], Math.max(0, shift ? Math.round(sw + x / 14) : round(sw + x / 14))),
     {},

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { Plus, Trash2, ArrowLeft, ArrowRight, CopyPlus } from 'lucide-react'
 import { Numeric, Section, InspectorText } from '../../properties/PropertyControls'
 import { controls, Pick, type ScienceProps } from '../../properties/ScienceFields'
@@ -16,7 +17,7 @@ import {
 import { symbols } from './GridPalette'
 
 export const panelNames = (m: Grid): [string, string][] =>
-  m.panels.map((p, i) => [String(i), i + 1 + ' · ' + (p.title || '지도')])
+  m.panels.map((p, i) => [String(i), i + 1 + ' · ' + (p.title || t('지도'))])
 export function GridPanels(props: ScienceProps<Grid>) {
   const { mark: m, focusPart, selectPart, base, update, dataTab } = props
   const { text, num, change } = controls(props)
@@ -36,33 +37,33 @@ export function GridPanels(props: ScienceProps<Grid>) {
     append: m.rows < maxGridSide ? () => [[base, resizeGrid(m, m.rows + 1, m.columns)]] : undefined,
   }
   return (
-    <Section name={'비교 지도 · ' + m.panels.length + '장'}>
+    <Section name={t('비교 지도 · {0}장', m.panels.length)}>
       <Pick
-        label="편집할 지도"
+        label={t('편집할 지도')}
         value={String(i)}
         options={panelNames(m)}
         change={(v) => selectPart(panelKey(Number(v)))}
       />
       <div className="grid-map-actions">
-        <button aria-label="앞으로 이동" data-ui-hint="" aria-description="왼쪽으로" disabled={!i} onClick={() => move(i - 1)}>
+        <button aria-label={t('앞으로 이동')} data-ui-hint="" aria-description={t('왼쪽으로')} disabled={!i} onClick={() => move(i - 1)}>
           <ArrowLeft />
         </button>
         <button
-          aria-label="빈 지도 추가"
-          data-ui-hint="" aria-description="같은 범위의 빈 지도 추가"
+          aria-label={t('빈 지도 추가')}
+          data-ui-hint="" aria-description={t('같은 범위의 빈 지도 추가')}
           disabled={m.panels.length === maxPanels}
           onClick={() => add()}
         >
           <Plus />
-          추가
+          {t('추가')}
         </button>
-        <button aria-label="선택 지도 복제" disabled={m.panels.length === maxPanels} onClick={() => add(i)}>
+        <button aria-label={t('선택 지도 복제')} disabled={m.panels.length === maxPanels} onClick={() => add(i)}>
           <CopyPlus />
-          복제
+          {t('복제')}
         </button>
         <button
-          aria-label="뒤로 이동"
-          data-ui-hint="" aria-description="오른쪽으로"
+          aria-label={t('뒤로 이동')}
+          data-ui-hint="" aria-description={t('오른쪽으로')}
           disabled={i === m.panels.length - 1}
           onClick={() => move(i + 1)}
         >
@@ -70,7 +71,7 @@ export function GridPanels(props: ScienceProps<Grid>) {
         </button>
         <button
           data-danger
-          aria-label="선택 지도 삭제"
+          aria-label={t('선택 지도 삭제')}
           data-ui-hint=""
           disabled={m.panels.length === 1}
           onClick={() => move()}
@@ -78,9 +79,9 @@ export function GridPanels(props: ScienceProps<Grid>) {
           <Trash2 />
         </button>
       </div>
-      {text([...path, 'title'], '지도 제목')}
-      {text([...path, 'unit'], '단위 표기')}
-      {i > 0 && num([...path, 'gap'], '앞 지도와 간격', g.gap, 0, 500)}
+      {text([...path, 'title'], t('지도 제목'))}
+      {text([...path, 'unit'], t('단위 표기'))}
+      {i > 0 && num([...path, 'gap'], t('앞 지도와 간격'), g.gap, 0, 500)}
       {m.panels.length > 1 && (
         <button
           className="grid-link"
@@ -88,19 +89,19 @@ export function GridPanels(props: ScienceProps<Grid>) {
             change({ ...m, gap: g.panels[i || 1].before, panels: m.panels.map(({ gap: _, ...p }) => p) })
           }
         >
-          모든 지도 간격 맞추기
+          {t('모든 지도 간격 맞추기')}
         </button>
       )}
       {dataTab ? (
         <>
-          <Spreadsheet title={(p.title || i + 1 + '번 지도') + ' · 칸 값'} sheet={sheet} update={update} />
+          <Spreadsheet title={t('{0} · 칸 값', (p.title || t('{0}번 지도', i + 1)))} sheet={sheet} update={update} />
           <p className="grid-map-note">
-            표를 복사해 붙여넣으면 범위가 자동으로 늘어납니다. 모든 지도는 같은 행과 열을 씁니다.
+            {t('표를 복사해 붙여넣으면 범위가 자동으로 늘어납니다. 모든 지도는 같은 행과 열을 씁니다.')}
           </p>
         </>
       ) : (
         <p className="grid-map-note">
-          제목과 칸을 더블클릭해 직접 입력하세요. <strong>데이터</strong>에서 표 전체를 편집할 수 있습니다.
+          {t('제목과 칸을 더블클릭해 직접 입력하세요. ')}<strong>{t('데이터')}</strong>{t('에서 표 전체를 편집할 수 있습니다.')}
         </p>
       )}
     </Section>
@@ -121,20 +122,20 @@ export function GridKeys({ props, shared }: { props: ScienceProps<Grid>; shared:
       true,
     )
   const add = (symbol: GridSymbol) => set(path, [...list, { symbol, text: symbols[symbol] }])
-  const title = shared ? '공통 범례' : i + 1 + '번 지도 범례'
+  const title = shared ? t('공통 범례') : t('{0}번 지도 범례', i + 1)
   return (
     <Section name={title} open={!!list.length && props.dataTab}>
       {list.map((key, j) => (
         <div className="grid-map-entry" key={j}>
           <div className="grid-map-item">
             <Pick
-              label={'기호 ' + (j + 1)}
+              label={t('기호 {0}', (j + 1))}
               value={key.symbol}
               options={Object.entries(symbols)}
               change={(v) => change(j, { symbol: v as GridSymbol })}
             />
             <button
-              aria-label={title + ' ' + (j + 1) + ' 삭제'}
+              aria-label={t('{0} {1} 삭제', title, (j + 1))}
               onClick={() =>
                 set(
                   path,
@@ -145,17 +146,17 @@ export function GridKeys({ props, shared }: { props: ScienceProps<Grid>; shared:
               <Trash2 />
             </button>
           </div>
-          <InspectorText name={'설명 ' + (j + 1)} value={key.text} change={(text) => change(j, { text })} />
+          <InspectorText name={t('설명 {0}', (j + 1))} value={key.text} change={(text) => change(j, { text })} />
         </div>
       ))}
       <div className="science-row">
         <button
-          aria-label={title + ' 항목 추가'}
+          aria-label={t('{0} 항목 추가', title)}
           disabled={list.length >= 24}
           onClick={() => add(list.length ? 'hatch' : 'gray')}
         >
           <Plus />
-          항목 추가
+          {t('항목 추가')}
         </button>
         {!list.length && (
           <button
@@ -174,17 +175,17 @@ export function GridKeys({ props, shared }: { props: ScienceProps<Grid>; shared:
               )
             }}
           >
-            사용한 기호 가져오기
+            {t('사용한 기호 가져오기')}
           </button>
         )}
       </div>
       {!!list.length &&
         (shared ? (
-          num(['legendGap'], '아래 간격', g.keySize * 0.9)
+          num(['legendGap'], t('아래 간격'), g.keySize * 0.9)
         ) : (
           <>
-            {num(['panels', i, 'keyX'], '범례 X', 0)}
-            {num(['panels', i, 'keyGap'], '범례 Y', g.keySize * 1.04)}
+            {num(['panels', i, 'keyX'], t('범례 X'), 0)}
+            {num(['panels', i, 'keyGap'], t('범례 Y'), g.keySize * 1.04)}
           </>
         ))}
     </Section>
@@ -197,7 +198,7 @@ export function GridSize(props: ScienceProps<Grid>) {
     g = gridLayout(m)
   const count = (rows: boolean) => (
     <Numeric
-      name={rows ? '행 수' : '열 수'}
+      name={rows ? t('행 수') : t('열 수')}
       value={rows ? m.rows : m.columns}
       bounds={[1, maxGridSide, 1]}
       change={(v, k) => {
@@ -206,27 +207,27 @@ export function GridSize(props: ScienceProps<Grid>) {
     />
   )
   return (
-    <Section name="공통 격자" summary={m.rows + '행 · ' + m.columns + '열'}>
+    <Section name={t('공통 격자')} summary={t('{0}행 · {1}열', m.rows, m.columns)}>
       {count(true)}
       {count(false)}
       <div className="grid-pair">
         <Numeric
-          name="칸 너비"
+          name={t('칸 너비')}
           value={g.w}
           bounds={[1, 500, 0.1]}
           change={(cellWidth, key) => update([[base, { ...m, cellWidth, cellHeight: g.h }]], key)}
         />
-        {num(['cellHeight'], '칸 높이', g.h, 1, 500)}
+        {num(['cellHeight'], t('칸 높이'), g.h, 1, 500)}
       </div>
       {g.w !== g.h && (
         <button className="grid-link" onClick={() => change({ ...m, cellHeight: g.w })}>
-          정사각형 칸으로 맞추기
+          {t('정사각형 칸으로 맞추기')}
         </button>
       )}
-      {m.panels.length > 1 && num(['gap'], '지도 간격', g.gap, 0, 500)}
-      {num(['fontSize'], '글자 크기', g.fs, 1, 150)}
+      {m.panels.length > 1 && num(['gap'], t('지도 간격'), g.gap, 0, 500)}
+      {num(['fontSize'], t('글자 크기'), g.fs, 1, 150)}
       <p className="grid-map-note">
-        행·열을 줄이면 범위 밖의 값과 점이 지워집니다. 실행 취소로 복구할 수 있습니다.
+        {t('행·열을 줄이면 범위 밖의 값과 점이 지워집니다. 실행 취소로 복구할 수 있습니다.')}
       </p>
     </Section>
   )

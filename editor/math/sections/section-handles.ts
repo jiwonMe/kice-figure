@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import type { Drag, Handle } from '../../canvas/gizmo'
 import type { Change, Path } from '../../model'
 import type { DiagramPoint as Point } from '../../../src/graphics/diagram-types'
@@ -76,10 +77,10 @@ export function sectionHandles(m: Solid, base: Path) {
     place(
       q,
       'label',
-      labelNames[q.role] + ' 라벨',
+      tr('{0} 라벨', labelNames[q.role]),
       'move',
       move,
-      '끌어 이동 · 더블클릭 편집 · Shift 방향 고정',
+      tr('끌어 이동 · 더블클릭 편집 · Shift 방향 고정'),
       q.text.replaceAll('$', ''),
       { size: m.fontSize ?? 22 },
       { focus: 'caption:' + q.role },
@@ -90,14 +91,14 @@ export function sectionHandles(m: Solid, base: Path) {
     place(
       slice.front,
       'slice',
-      '단면 이동',
+      tr('단면 이동'),
       'ew-resize',
       (dx, dy, shift, ctrl, alt) => {
         if (alt) return tone(dy, 'sliceTone')
         const t = portion + (component(dx, dy, X) / extent) * (ctrl ? 0.1 : 1)
         return [set('slice', clamp(snap(t, shift ? 0.1 : 0.0001), 0, 1))]
       },
-      '축을 따라 이동 · Shift 10%씩 · Alt 단면 농도 · Ctrl/⌘ 미세 조절',
+      tr('축을 따라 이동 · Shift 10%씩 · Alt 단면 농도 · Ctrl/⌘ 미세 조절'),
       'x = ' + short(slice.x) + ' · ' + percent(portion) + ' · ' + percent(m.sliceTone ?? 0.18),
       { angle: m.xAngle, path: slice.outline.map((p) => translate(p, slice.front)), track: track(slice.front) },
     )
@@ -118,10 +119,10 @@ export function sectionHandles(m: Solid, base: Path) {
     place(
       q.front,
       key,
-      left ? '구간 시작' : '구간 끝',
+      left ? tr('구간 시작') : tr('구간 끝'),
       'ew-resize',
       shiftEdge,
-      '끌어서 경계 이동 · Shift 0.5씩 · Alt 구간 이동 · Ctrl/⌘ 미세 조절',
+      tr('끌어서 경계 이동 · Shift 0.5씩 · Alt 구간 이동 · Ctrl/⌘ 미세 조절'),
       'x = ' + short(m[key]),
       { path: q.outline.map((p) => translate(p, q.front)), angle: m.xAngle, track: track(q.front) },
     )
@@ -133,7 +134,7 @@ export function sectionHandles(m: Solid, base: Path) {
     place(
       lift.peak,
       'height',
-      '높이 배율',
+      tr('높이 배율'),
       'ns-resize',
       (_dx, dy, shift, ctrl, alt) => {
         if (alt) return tone(dy, 'tone')
@@ -147,7 +148,7 @@ export function sectionHandles(m: Solid, base: Path) {
           ),
         ]
       },
-      '위아래로 높이 조절 · Shift 5씩 · Alt 입체 농도',
+      tr('위아래로 높이 조절 · Shift 5씩 · Alt 입체 농도'),
       short(m.zScale) + ' px · ' + percent(m.tone ?? 0.15),
       { track: [{ x: 0, y: 0 }, translate(root, lift.peak)] },
     )
@@ -163,7 +164,7 @@ export function sectionHandles(m: Solid, base: Path) {
         place(
           p,
           'guide',
-          (left ? '시작' : '끝') + ' 보조선 ' + (i ? '위' : '아래'),
+          tr('{0} 보조선 {1}', (left ? tr('시작') : tr('끝')), (i ? tr('위') : tr('아래'))),
           'nesw-resize',
           (dx, dy, shift, ctrl, alt) => {
             const v = Math.max(
@@ -174,8 +175,8 @@ export function sectionHandles(m: Solid, base: Path) {
               ? [set(key, v), set(i ? (left ? 'endAfter' : 'startAfter') : left ? 'endBefore' : 'startBefore', v)]
               : [set(key, v)]
           },
-          '보조선 연장 · Alt 양쪽 함께 · Shift 0.25씩',
-          short(original) + ' 단위',
+          tr('보조선 연장 · Alt 양쪽 함께 · Shift 0.25씩'),
+          tr('{0} 단위', short(original)),
           { track: [translate(anchor, p), { x: 0, y: 0 }], angle: -m.yAngle },
         )
       }
@@ -192,7 +193,7 @@ export function sectionHandles(m: Solid, base: Path) {
       place(
         p,
         'rotate',
-        horizontal ? '가로축 투영' : '깊이축 투영',
+        horizontal ? tr('가로축 투영') : tr('깊이축 투영'),
         'grab',
         (dx, dy, shift, ctrl, alt) => {
           const x = p.x + dx,
@@ -206,7 +207,7 @@ export function sectionHandles(m: Solid, base: Path) {
           const length = precise(Math.max(1, Math.hypot(x, y) / span))
           return [...(alt ? [] : [set(angle, deg)]), ...(ctrl ? [] : [set(scale, length)])]
         },
-        '방향과 배율 · Shift 15° · Ctrl/⌘ 각도만 · Alt 길이만',
+        tr('방향과 배율 · Shift 15° · Ctrl/⌘ 각도만 · Alt 길이만'),
         short(m[angle]) + '° · ' + short(m[scale]) + ' px',
         {
           angle: sign * m[angle],
@@ -230,11 +231,11 @@ export function sectionHandles(m: Solid, base: Path) {
   place(
     at,
     'kind',
-    '단면 모양',
+    tr('단면 모양'),
     'pointer',
     () => [],
-    '클릭하여 다음 모양 · 우클릭으로 선택',
-    sectionNames[m.section],
+    tr('클릭하여 다음 모양 · 우클릭으로 선택'),
+    tr(sectionNames[m.section]),
     { shape: m.section },
     { click: swap },
   )

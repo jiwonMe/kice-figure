@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { useEffect, useMemo, useState, type PointerEvent, type MouseEvent } from 'react'
 import { Check, CircleDashed, Circle, CopyPlus, MapPin, Plus, Spline, Type, Undo2, X } from 'lucide-react'
 import type { DiagramPoint as Point } from '../../../src/graphics/diagram-types'
@@ -37,17 +38,17 @@ type Props = {
   editPart: (key: string, m: Field) => void
 }
 const tools = [
-  ['draw', '선 그리기', Spline, '클릭으로 점을 잇거나 드래그로 그리세요. 첫 점을 누르면 고리가 됩니다.'],
-  ['ring', '고리', Circle, '중심에서 바깥으로 드래그하세요. Shift를 누르면 원이 됩니다.'],
+  ['draw', tr('선 그리기'), Spline, tr('클릭으로 점을 잇거나 드래그로 그리세요. 첫 점을 누르면 고리가 됩니다.')],
+  ['ring', tr('고리'), Circle, tr('중심에서 바깥으로 드래그하세요. Shift를 누르면 원이 됩니다.')],
   [
     'area',
-    '비교 구역',
+    tr('비교 구역'),
     CircleDashed,
-    '가운데에서 끌어 점선으로 둘러싸세요. 글자를 밖으로 옮기면 지시선이 이어집니다.',
+    tr('가운데에서 끌어 점선으로 둘러싸세요. 글자를 밖으로 옮기면 지시선이 이어집니다.'),
   ],
-  ['node', '제어점', Plus, '곡선을 눌러 모양을 유지한 채 점을 추가하세요.'],
-  ['site', '관측점', MapPin, '선을 누르면 연결되고 빈 곳을 누르면 자유 지점이 됩니다. Alt로 연결을 끕니다.'],
-  ['label', '수치', Type, '수치를 표시할 곳을 누르세요. 값을 바꾸려면 숫자를 더블클릭하세요.'],
+  ['node', tr('제어점'), Plus, tr('곡선을 눌러 모양을 유지한 채 점을 추가하세요.')],
+  ['site', tr('관측점'), MapPin, tr('선을 누르면 연결되고 빈 곳을 누르면 자유 지점이 됩니다. Alt로 연결을 끕니다.')],
+  ['label', tr('수치'), Type, tr('수치를 표시할 곳을 누르세요. 값을 바꾸려면 숫자를 더블클릭하세요.')],
 ] as const
 type Mode = (typeof tools)[number][0]
 type Ghost = {
@@ -181,7 +182,7 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
           point: p,
           knots,
           closed: loop,
-          text: knots.length + '점 · 놓아서 완료',
+          text: knots.length + tr('점 · 놓아서 완료'),
           edit: () => nextContour(m, knots, loop),
         }
       }
@@ -189,7 +190,7 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
         point: closed ? points[0] : p,
         knots,
         closed,
-        text: closed ? '고리 닫기' : knots.length + '점 · Enter 완료',
+        text: closed ? tr('고리 닫기') : knots.length + tr('점 · Enter 완료'),
         edit: closed ? () => nextContour(m, knots, true) : undefined,
       }
     }
@@ -197,26 +198,26 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
     const valid = near && near.distance * z < (mode === 'site' ? 10 : 18) && !(mode === 'site' && e.altKey)
     if (!valid || !near) {
       return mode === 'site'
-        ? { point: p, text: positionDescription(m, p) ?? '자유 지점', edit: () => addContourSite(m, p) }
-        : { point: p, text: '가까운 선을 선택하세요' }
+        ? { point: p, text: positionDescription(m, p) ?? tr('자유 지점'), edit: () => addContourSite(m, p) }
+        : { point: p, text: tr('가까운 선을 선택하세요') }
     }
     const { iLine: i, at: f } = near,
       l = g.lines[i],
       point = l.ruler.at(f)
-    const name = (l.q.value ? l.q.value + ' · ' : '') + (i + 1) + '번 선'
+    const name = tr('{0}{1}번 선', (l.q.value ? l.q.value + ' · ' : ''), (i + 1))
     if (mode === 'site')
       return {
         point,
         linked: i,
-        text: name + '에 연결' + (m.grid?.geo ? ' · ' + positionDescription(m, point) : ''),
+        text: tr('{0}에 연결', name) + (m.grid?.geo ? ' · ' + positionDescription(m, point) : ''),
         edit: () => addContourSite(m, siteLocation(g, p, Infinity)),
       }
-    if (mode === 'label') return { point, linked: i, text: name + ' 수치', edit: () => addContourValue(m, i, f) }
+    if (mode === 'label') return { point, linked: i, text: name + tr(' 수치'), edit: () => addContourValue(m, i, f) }
     const nearPoint = l.knots.some((q) => dist(q, point) * z <= 5)
     return {
       point,
       linked: i,
-      text: nearPoint ? '기존 제어점 선택' : name + '에 점 추가',
+      text: nearPoint ? tr('기존 제어점 선택') : name + tr('에 점 추가'),
       edit: () => insertContourPoint(m, i, f, 5 / z),
     }
   }
@@ -250,7 +251,7 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
       className="float plot-ink iso-ink"
       data-slot="plot-ink"
       role="group"
-      aria-label="등치선 도구"
+      aria-label={tr('등치선 도구')}
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div className="plot-ink-row">
@@ -275,29 +276,29 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
           <>
             <i />
             <button
-              aria-label="다음 등치선 복제"
-              data-ui-hint="" aria-description="수치 간격을 적용해 다음 선 만들기"
+              aria-label={tr('다음 등치선 복제')}
+              data-ui-hint="" aria-description={tr('수치 간격을 적용해 다음 선 만들기')}
               onClick={() => save(duplicateContours(m, [selected]))}
             >
               <CopyPlus />
-              <span>다음 선</span>
+              <span>{tr('다음 선')}</span>
             </button>
           </>
         )}
         {mode === 'draw' && (
           <>
             <i />
-            <button disabled={!points.length} data-ui-hint="" aria-label="마지막 점 취소" onClick={back}>
+            <button disabled={!points.length} data-ui-hint="" aria-label={tr('마지막 점 취소')} onClick={back}>
               <Undo2 />
             </button>
-            <button className="plot-submit" disabled={points.length < 2} onClick={finish} data-ui-hint="" aria-description="선 완성 · Enter">
+            <button className="plot-submit" disabled={points.length < 2} onClick={finish} data-ui-hint="" aria-description={tr('선 완성 · Enter')}>
               <Check />
-              완료
+              {tr('완료')}
             </button>
           </>
         )}
         {mode && (
-          <button aria-label="그리기 취소" onClick={stop} data-ui-hint="" aria-description="취소 · Esc">
+          <button aria-label={tr('그리기 취소')} onClick={stop} data-ui-hint="" aria-description={tr('취소 · Esc')}>
             <X />
           </button>
         )}

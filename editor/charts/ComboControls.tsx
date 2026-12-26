@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { Plus, Trash2, Scaling, Waves } from 'lucide-react'
 import { Toggle } from '../properties/DialFields'
 import { controls, Pick, type ScienceProps } from '../properties/ScienceFields'
@@ -25,8 +26,8 @@ import { nameComboSample } from '../../src/charts/combo-selection'
 import { comboLayout } from '../../src/charts/combo-geometry'
 import type { Path } from '../model'
 
-export const seriesKinds: Record<ComboKind, string> = { bar: '막대', line: '선', point: '점' }
-export const axisNames: Record<ComboSide, string> = { left: '왼쪽 축', right: '오른쪽 축' }
+export const seriesKinds: Record<ComboKind, string> = { bar: t('막대'), line: t('선'), point: t('점') }
+export const axisNames: Record<ComboSide, string> = { left: t('왼쪽 축'), right: t('오른쪽 축') }
 
 function lineStyle(dash: ComboSeries['dash']) {
   if (!dash?.length) return 'solid'
@@ -41,9 +42,9 @@ export function ComboControls(props: ScienceProps<Chart>) {
   if (dataTab)
     return (
       <>
-        <Spreadsheet title="복합 그래프 데이터" sheet={sheet} update={update} />
+        <Spreadsheet title={t('복합 그래프 데이터')} sheet={sheet} update={update} />
         <p className="science-help">
-          첫 열은 범주입니다. 빈 값은 표시하지 않습니다. 표 전체를 바꾸려면 위 도구에서 표 붙여넣기를 선택하세요.
+          {t('첫 열은 범주입니다. 빈 값은 표시하지 않습니다. 표 전체를 바꾸려면 위 도구에서 표 붙여넣기를 선택하세요.')}
         </p>
       </>
     )
@@ -56,13 +57,13 @@ export function ComboControls(props: ScienceProps<Chart>) {
   const s = m.series[j]
   const label = (i: number) => m.categories[i]?.replaceAll('\n', '') || String(i + 1)
   const options: [string, string][] = [
-    ['chart', '그래프 전체'],
-    ['left', '왼쪽 축'],
-    ['categories', '가로축·묶음'],
+    ['chart', t('그래프 전체')],
+    ['left', t('왼쪽 축')],
+    ['categories', t('가로축·묶음')],
   ]
-  if (m.right) options.push(['right', '오른쪽 축'])
-  if (m.cut) options.push(['cut', '축 생략선'])
-  if (m.legend) options.push(['legend', '범례'])
+  if (m.right) options.push(['right', t('오른쪽 축')])
+  if (m.cut) options.push(['cut', t('축 생략선')])
+  if (m.legend) options.push(['legend', t('범례')])
   m.series.forEach((s, index) =>
     options.push(['series:' + index, index + 1 + ' · ' + s.name + ' (' + axisNames[s.axis ?? 'left'] + ')']),
   )
@@ -71,14 +72,14 @@ export function ComboControls(props: ScienceProps<Chart>) {
   function remove(name: string, disabled = false) {
     return (
       <div className="science-row">
-        <button onClick={() => selectPart('chart')}>전체 보기</button>
+        <button onClick={() => selectPart('chart')}>{t('전체 보기')}</button>
         <button
           className="remove"
           disabled={disabled}
           onClick={() => selectPart('chart', removeComboPart(m, key))}
         >
           <Trash2 />
-          {name} 삭제
+          {t('{0} 삭제', name)}
         </button>
       </div>
     )
@@ -99,36 +100,36 @@ export function ComboControls(props: ScienceProps<Chart>) {
           {m.series
             .filter((s) => (s.axis ?? 'left') === side)
             .map((s) => s.name)
-            .join(' · ') || '연결된 계열 없음'}
+            .join(' · ') || t('연결된 계열 없음')}
         </p>
         {m.zeroLine === 'center' && !m.cut ? (
           <Numeric
-            name="양쪽 범위 ±"
+            name={t('양쪽 범위 ±')}
             bounds={[0.0001, 1e9, 0.1]}
             value={scale.max}
             change={(max) => change(fitCombo({ ...m, [side]: { ...axis, min: -max, max } }))}
           />
         ) : (
           <>
-            {num([side, 'min'], '최솟값', 0, -1e9, scale.max - 0.0001)}
-            {num([side, 'max'], '최댓값', 100, scale.min + 0.0001, 1e9)}
+            {num([side, 'min'], t('최솟값'), 0, -1e9, scale.max - 0.0001)}
+            {num([side, 'max'], t('최댓값'), 100, scale.min + 0.0001, 1e9)}
           </>
         )}
-        {num([side, 'step'], '눈금 간격', scale.step, 0.00001, 1e9)}
-        {num([side, 'subdivisions'], '눈금 사이 분할', 1, 1, 64, 1)}
+        {num([side, 'step'], t('눈금 간격'), scale.step, 0.00001, 1e9)}
+        {num([side, 'subdivisions'], t('눈금 사이 분할'), 1, 1, 64, 1)}
         {(axis.subdivisions ?? 1) > 1 &&
-          num([side, 'labelOffset'], '첫 숫자까지 칸 수', 0, 0, (axis.subdivisions ?? 1) - 1, 1)}
+          num([side, 'labelOffset'], t('첫 숫자까지 칸 수'), 0, 0, (axis.subdivisions ?? 1) - 1, 1)}
         {axis.labels && (
           <div className="science-row">
-            <button onClick={() => clear([side, 'labels'])}>직접 쓴 눈금 초기화</button>
+            <button onClick={() => clear([side, 'labels'])}>{t('직접 쓴 눈금 초기화')}</button>
           </div>
         )}
-        {num([side, 'tickLength'], '눈금 길이', fs * 0.34, 0, 200)}
-        {num([side, 'labelGap'], '글자 간격', fs * 0.18, -100, 200)}
-        {num([side, 'minLabelInset'], '최솟값 글자 올리기', 0, -100, 200)}
-        {toggle([side, 'hideZero'], '0 표기 숨기기')}
-        {toggle([side, 'hidden'], '이 축 숨기기')}
-        <OffsetFields fields={fields} p={[side, 'title']} label="축 제목" value={axis.title} fs={fs} />
+        {num([side, 'tickLength'], t('눈금 길이'), fs * 0.34, 0, 200)}
+        {num([side, 'labelGap'], t('글자 간격'), fs * 0.18, -100, 200)}
+        {num([side, 'minLabelInset'], t('최솟값 글자 올리기'), 0, -100, 200)}
+        {toggle([side, 'hideZero'], t('0 표기 숨기기'))}
+        {toggle([side, 'hidden'], t('이 축 숨기기'))}
+        <OffsetFields fields={fields} p={[side, 'title']} label={t('축 제목')} value={axis.title} fs={fs} />
         {side === 'right' && !m.series.some((s) => s.axis === 'right') && (
           <div className="science-row">
             <button
@@ -142,7 +143,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
               }}
             >
               <Trash2 />
-              오른쪽 축 삭제
+              {t('오른쪽 축 삭제')}
             </button>
           </div>
         )}
@@ -157,39 +158,39 @@ export function ComboControls(props: ScienceProps<Chart>) {
     )
     return (
       <>
-        {text([...p, 'name'], '계열 이름')}
+        {text([...p, 'name'], t('계열 이름'))}
         <Pick
-          label="표현"
+          label={t('표현')}
           options={Object.entries(seriesKinds)}
           value={s.kind}
           change={(v) => editSeries({ kind: v as ComboKind })}
         />
         <Pick
-          label="기준 축"
+          label={t('기준 축')}
           options={Object.entries(axisNames)}
           value={s.axis ?? 'left'}
           change={(v) => editSeries({ axis: v as ComboSide })}
         />
         {s.kind !== 'bar' && alignments.length > 0 && (
           <Pick
-            label="가로 위치"
+            label={t('가로 위치')}
             value={s.alignBar === undefined ? 'center' : String(s.alignBar)}
-            options={[['center', '범주 가운데'], ...alignments]}
+            options={[['center', t('범주 가운데')], ...alignments]}
             change={(v) => (v === 'center' ? clear([...p, 'alignBar']) : editSeries({ alignBar: Number(v) }))}
           />
         )}
         {s.kind === 'line' && (
           <>
-            {choose([...p, 'interpolation'], '연결', { linear: '직선', smooth: '곡선', step: '계단' })}
+            {choose([...p, 'interpolation'], t('연결'), { linear: t('직선'), smooth: t('곡선'), step: t('계단') })}
             <Pick
-              label="선 종류"
+              label={t('선 종류')}
               value={lineStyle(s.dash)}
               options={[
-                ['solid', '실선'],
-                ['dash', '파선'],
-                ['dots', '점선'],
-                ['chain', '일점쇄선'],
-                ['doubleChain', '이점쇄선'],
+                ['solid', t('실선')],
+                ['dash', t('파선')],
+                ['dots', t('점선')],
+                ['chain', t('일점쇄선')],
+                ['doubleChain', t('이점쇄선')],
               ]}
               change={(v) => {
                 if (v === 'solid') return clear([...p, 'dash'])
@@ -207,30 +208,30 @@ export function ComboControls(props: ScienceProps<Chart>) {
             />
             {!!s.dash?.length && (
               <>
-                {num([...p, 'dash', 0], '선 길이', 4, 0.05, 300, 0.1)}
-                {s.dash.length > 1 && num([...p, 'dash', 1], '빈 간격', 2, 0.05, 300, 0.1)}
-                {s.dash.length > 2 && num([...p, 'dash', 2], '짧은 선 길이', 1, 0.05, 300, 0.1)}
-                {s.dash.length > 3 && num([...p, 'dash', 3], '다음 간격', 2, 0.05, 300, 0.1)}
-                {s.dash.length === 6 && num([...p, 'dash', 4], '두 번째 짧은 선 길이', 1, 0.05, 300, 0.1)}
-                {s.dash.length === 6 && num([...p, 'dash', 5], '마지막 간격', 2, 0.05, 300, 0.1)}
+                {num([...p, 'dash', 0], t('선 길이'), 4, 0.05, 300, 0.1)}
+                {s.dash.length > 1 && num([...p, 'dash', 1], t('빈 간격'), 2, 0.05, 300, 0.1)}
+                {s.dash.length > 2 && num([...p, 'dash', 2], t('짧은 선 길이'), 1, 0.05, 300, 0.1)}
+                {s.dash.length > 3 && num([...p, 'dash', 3], t('다음 간격'), 2, 0.05, 300, 0.1)}
+                {s.dash.length === 6 && num([...p, 'dash', 4], t('두 번째 짧은 선 길이'), 1, 0.05, 300, 0.1)}
+                {s.dash.length === 6 && num([...p, 'dash', 5], t('마지막 간격'), 2, 0.05, 300, 0.1)}
               </>
             )}
           </>
         )}
         {s.kind !== 'bar' && (
           <>
-            {choose([...p, 'marker'], '점 모양', {
-              circle: '원',
-              square: '네모',
-              diamond: '마름모',
-              triangle: '삼각형',
+            {choose([...p, 'marker'], t('점 모양'), {
+              circle: t('원'),
+              square: t('네모'),
+              diamond: t('마름모'),
+              triangle: t('삼각형'),
             })}
-            {num([...p, 'radius'], '점 반지름', style.radius, 0, 100)}
+            {num([...p, 'radius'], t('점 반지름'), style.radius, 0, 100)}
           </>
         )}
-        {text([...p, 'fill'], s.kind === 'bar' ? '막대 색' : '점 색', style.fill)}
-        {text([...p, 'stroke'], '선 색', style.stroke)}
-        {num([...p, 'strokeWidth'], '선 두께', s.kind === 'point' ? 0 : style.strokeWidth, 0, 20, 0.05)}
+        {text([...p, 'fill'], s.kind === 'bar' ? t('막대 색') : t('점 색'), style.fill)}
+        {text([...p, 'stroke'], t('선 색'), style.stroke)}
+        {num([...p, 'strokeWidth'], t('선 두께'), s.kind === 'point' ? 0 : style.strokeWidth, 0, 20, 0.05)}
         {s.kind === 'bar' && (
           <PatternFields
             fields={fields}
@@ -239,10 +240,10 @@ export function ComboControls(props: ScienceProps<Chart>) {
             radius={Math.hypot(l.bar, m.height) / 2}
           />
         )}
-        {toggle([...p, 'showValues'], '값 표시')}
-        {m.legend && toggle([...p, 'hideLegend'], '범례에서 제외')}
+        {toggle([...p, 'showValues'], t('값 표시'))}
+        {m.legend && toggle([...p, 'hideLegend'], t('범례에서 제외'))}
         <OffsetFields
-          label="계열 이름표"
+          label={t('계열 이름표')}
           p={[...p, 'label']}
           fields={fields}
           value={s.label}
@@ -254,15 +255,15 @@ export function ComboControls(props: ScienceProps<Chart>) {
         {s.label && (
           <>
             <Pick
-              label="가리킬 값"
+              label={t('가리킬 값')}
               value={s.labelAt === undefined ? 'last' : String(s.labelAt)}
               options={[
-                ['last', '마지막 관측값'],
+                ['last', t('마지막 관측값')],
                 ...(s.labelAt !== undefined && !Number.isInteger(s.labelAt)
                   ? [
                       [
                         String(s.labelAt),
-                        '선 위 · ' + label(Math.floor(s.labelAt)) + ' ~ ' + label(Math.ceil(s.labelAt)),
+                        t('선 위 · {0} ~ {1}', label(Math.floor(s.labelAt)), label(Math.ceil(s.labelAt))),
                       ] as [string, string],
                     ]
                   : []),
@@ -273,11 +274,11 @@ export function ComboControls(props: ScienceProps<Chart>) {
               change={(v) => (v === 'last' ? clear([...p, 'labelAt']) : editSeries({ labelAt: Number(v) }))}
             />
             <p className="science-help">
-              이름표를 끌어 글자를 옮기고 연결 고리를 좌우로 끌어 가리킬 곳을 바꾸세요. Shift로 관측값에 맞춥니다.
+              {t('이름표를 끌어 글자를 옮기고 연결 고리를 좌우로 끌어 가리킬 곳을 바꾸세요. Shift로 관측값에 맞춥니다.')}
             </p>
           </>
         )}
-        {remove('계열', m.series.length === 1)}
+        {remove(t('계열'), m.series.length === 1)}
       </>
     )
   }
@@ -285,10 +286,10 @@ export function ComboControls(props: ScienceProps<Chart>) {
     return (
       <>
         <p className="science-help">
-          막대 끝이나 점을 위아래로 끌어 값을 바꿉니다. Shift는 눈금에, Ctrl/⌘는 포인터에 맞춥니다.
+          {t('막대 끝이나 점을 위아래로 끌어 값을 바꿉니다. Shift는 눈금에, Ctrl/⌘는 포인터에 맞춥니다.')}
         </p>
         <div className="science-row">
-          <button onClick={() => selectPart('left')}>왼쪽 축</button>
+          <button onClick={() => selectPart('left')}>{t('왼쪽 축')}</button>
           <button
             onClick={() =>
               m.right
@@ -296,15 +297,15 @@ export function ComboControls(props: ScienceProps<Chart>) {
                 : selectPart('right', keepComboBreak({ ...m, right: { max: 100, step: 20 } }))
             }
           >
-            {m.right ? '오른쪽 축' : '+ 오른쪽 축'}
+            {m.right ? t('오른쪽 축') : t('+ 오른쪽 축')}
           </button>
-          <button data-ui-hint="" aria-description="축을 자료 범위에 맞춤" onClick={() => change(fitCombo(m, true))}>
+          <button data-ui-hint="" aria-description={t('축을 자료 범위에 맞춤')} onClick={() => change(fitCombo(m, true))}>
             <Scaling />
-            맞춤
+            {t('맞춤')}
           </button>
         </div>
         <div className="science-row">
-          <button onClick={() => selectPart('categories')}>가로축·묶음</button>
+          <button onClick={() => selectPart('categories')}>{t('가로축·묶음')}</button>
           <button
             onClick={() =>
               selectPart(
@@ -314,10 +315,10 @@ export function ComboControls(props: ScienceProps<Chart>) {
                   : { ...m, ...(m.zeroLine === 'center' && { zeroLine: 'left' as const }), cut: comboBreak(m) },
               )
             }
-            data-ui-hint="" aria-description="자료가 없는 구간을 찾아 축을 줄입니다"
+            data-ui-hint="" aria-description={t('자료가 없는 구간을 찾아 축을 줄입니다')}
           >
             <Waves />
-            {m.cut ? '생략선 설정' : '축 생략'}
+            {m.cut ? t('생략선 설정') : t('축 생략')}
           </button>
         </div>
         {m.series.map((s, j) => (
@@ -328,13 +329,13 @@ export function ComboControls(props: ScienceProps<Chart>) {
           </div>
         ))}
         <Numeric
-          name="그림 너비"
+          name={t('그림 너비')}
           value={m.width}
           bounds={[10, 8000, 0.1]}
           change={(v) => change(resizeCombo(m, v, m.height))}
         />
         <Numeric
-          name="그림 높이"
+          name={t('그림 높이')}
           value={m.height}
           bounds={[10, 8000, 0.1]}
           change={(v) => change(resizeCombo(m, m.width, v))}
@@ -342,24 +343,24 @@ export function ComboControls(props: ScienceProps<Chart>) {
         {m.series.some((s) => s.kind === 'bar') && (
           <>
             <Toggle
-              label="막대 누적"
+              label={t('막대 누적')}
               checked={!!m.stacked}
               onChange={(stacked) => change(fitCombo({ ...m, stacked }))}
             />
-            {num(['barWidth'], '막대 너비', l.bar, 0.01, 1000)}
-            {num(['barGap'], '막대 사이', l.gap, 0, 500)}
+            {num(['barWidth'], t('막대 너비'), l.bar, 0.01, 1000)}
+            {num(['barGap'], t('막대 사이'), l.gap, 0, 500)}
           </>
         )}
-        {num(['inset'], '양끝 여백 (칸)', 0.5, 0, 5, 0.05)}
-        {choose(['frame'], '테두리', { box: '상자', open: '위쪽 열기', axes: '축만' })}
+        {num(['inset'], t('양끝 여백 (칸)'), 0.5, 0, 5, 0.05)}
+        {choose(['frame'], t('테두리'), { box: t('상자'), open: t('위쪽 열기'), axes: t('축만') })}
         <Pick
-          label="0 기준선"
+          label={t('0 기준선')}
           value={m.zeroLine ?? 'off'}
           options={[
-            ['off', '없음'],
-            ['left', '왼쪽 축'],
-            ...(m.right ? [['right', '오른쪽 축'] as [string, string]] : []),
-            ['center', m.cut ? '생략 해제 후 가운데 정렬' : m.right ? '두 축 가운데 맞춤' : '가운데 맞춤'],
+            ['off', t('없음')],
+            ['left', t('왼쪽 축')],
+            ...(m.right ? [['right', t('오른쪽 축')] as [string, string]] : []),
+            ['center', m.cut ? t('생략 해제 후 가운데 정렬') : m.right ? t('두 축 가운데 맞춤') : t('가운데 맞춤')],
           ]}
           change={(v) =>
             v === 'off' ? clear(['zeroLine']) : v === 'center' ? change(centerCombo(m)) : set(['zeroLine'], v)
@@ -367,16 +368,16 @@ export function ComboControls(props: ScienceProps<Chart>) {
         />
         {m.zeroLine && (
           <Toggle
-            label="0 기준선 점선"
+            label={t('0 기준선 점선')}
             checked={!!m.zeroDash?.length}
             onChange={(v) => (v ? set(['zeroDash'], [4 * sw, 2 * sw]) : clear(['zeroDash']))}
           />
         )}
-        {optional(['grid'], '격자 기준', m.right ? axisNames : { left: '왼쪽 축' })}
+        {optional(['grid'], t('격자 기준'), m.right ? axisNames : { left: t('왼쪽 축') })}
         {m.grid && (
           <>
             <Toggle
-              label="보조 눈금에도 격자"
+              label={t('보조 눈금에도 격자')}
               checked={!!m.gridMinor && (m[m.grid]?.subdivisions ?? 1) > 1}
               onChange={(v) => {
                 const side = m.grid!
@@ -386,24 +387,24 @@ export function ComboControls(props: ScienceProps<Chart>) {
                 else set(['gridMinor'], v)
               }}
             />
-            {num(['gridEvery'], '격자 간격 (칸)', 1, 1, 512, 1)}
-            {num(['gridWidth'], '격자 두께', sw * 0.7, 0, 10, 0.05)}
+            {num(['gridEvery'], t('격자 간격 (칸)'), 1, 1, 512, 1)}
+            {num(['gridWidth'], t('격자 두께'), sw * 0.7, 0, 10, 0.05)}
             <Toggle
-              label="격자 점선"
+              label={t('격자 점선')}
               checked={m.gridDash?.length !== 0}
               onChange={(v) => set(['gridDash'], v ? [4, 3] : [])}
             />
           </>
         )}
-        {optional(['categoryTicks'], '가로 눈금', { center: '범주 중앙', between: '범주 사이' })}
-        {num(['strokeWidth'], '테두리 두께', sw, 0.01, 20, 0.05)}
-        {num(['fontSize'], '기본 크기', fs, 1, 180)}
-        {num(['tickSize'], '수치 크기', fs, 1, 180)}
-        {num(['categorySize'], '범주 크기', fs, 1, 180)}
-        {num(['categoryGap'], '범주 간격', fs * 0.35, -50, 200)}
-        {num(['categoryLeading'], '범주 줄 간격', l.leading, 0.1, 200)}
-        <OffsetFields fields={fields} p={['title']} label="그래프 제목" value={m.title} fs={fs} />
-        <OffsetFields fields={fields} p={['categoryTitle']} label="가로축 단위" value={m.categoryTitle} fs={fs} />
+        {optional(['categoryTicks'], t('가로 눈금'), { center: t('범주 중앙'), between: t('범주 사이') })}
+        {num(['strokeWidth'], t('테두리 두께'), sw, 0.01, 20, 0.05)}
+        {num(['fontSize'], t('기본 크기'), fs, 1, 180)}
+        {num(['tickSize'], t('수치 크기'), fs, 1, 180)}
+        {num(['categorySize'], t('범주 크기'), fs, 1, 180)}
+        {num(['categoryGap'], t('범주 간격'), fs * 0.35, -50, 200)}
+        {num(['categoryLeading'], t('범주 줄 간격'), l.leading, 0.1, 200)}
+        <OffsetFields fields={fields} p={['title']} label={t('그래프 제목')} value={m.title} fs={fs} />
+        <OffsetFields fields={fields} p={['categoryTitle']} label={t('가로축 단위')} value={m.categoryTitle} fs={fs} />
         <div className="science-row">
           <button
             onClick={() =>
@@ -415,7 +416,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
                   })
             }
           >
-            {m.legend ? '범례 설정' : '+ 범례'}
+            {m.legend ? t('범례 설정') : t('+ 범례')}
           </button>
         </div>
       </>
@@ -425,36 +426,35 @@ export function ComboControls(props: ScienceProps<Chart>) {
     m.cut && (
       <>
         <p className="science-help">
-          각 축에서 생략할 값의 범위를 정합니다. 물결선을 끌면 위치가 바뀌고 Shift를 누르면 중앙에 맞습니다. 생략
-          구간에 새 자료를 입력하면 전체 축을 표시합니다.
+          {t('각 축에서 생략할 값의 범위를 정합니다. 물결선을 끌면 위치가 바뀌고 Shift를 누르면 중앙에 맞습니다. 생략 구간에 새 자료를 입력하면 전체 축을 표시합니다.')}
         </p>
-        {num(['cut', 'low'], m.right ? '왼쪽 생략 시작' : '생략 시작', 0, axes.left.min, m.cut.high)}
-        {num(['cut', 'high'], m.right ? '왼쪽 생략 끝' : '생략 끝', 0, m.cut.low, axes.left.max)}
+        {num(['cut', 'low'], m.right ? t('왼쪽 생략 시작') : t('생략 시작'), 0, axes.left.min, m.cut.high)}
+        {num(['cut', 'high'], m.right ? t('왼쪽 생략 끝') : t('생략 끝'), 0, m.cut.low, axes.left.max)}
         {m.cut.right && axes.right && (
           <>
-            {num(['cut', 'right', 'low'], '오른쪽 생략 시작', 0, axes.right.min, m.cut.right.high)}
-            {num(['cut', 'right', 'high'], '오른쪽 생략 끝', 0, m.cut.right.low, axes.right.max)}
+            {num(['cut', 'right', 'low'], t('오른쪽 생략 시작'), 0, axes.right.min, m.cut.right.high)}
+            {num(['cut', 'right', 'high'], t('오른쪽 생략 끝'), 0, m.cut.right.low, axes.right.max)}
           </>
         )}
         <div className="science-row">
-          <button onClick={() => change({ ...m, cut: { ...m.cut, ...comboBreak(m) } })}>빈 구간 다시 찾기</button>
+          <button onClick={() => change({ ...m, cut: { ...m.cut, ...comboBreak(m) } })}>{t('빈 구간 다시 찾기')}</button>
         </div>
         <AxisBreakFields num={num} fs={fs} sw={sw} />
-        {remove('생략선')}
+        {remove(t('생략선'))}
       </>
     )
   const legend = () => (
     <>
       <SeriesLegendFields fields={fields} fs={fs} legend={m.legend} keys={l.keys} bar />
-      {remove('범례')}
+      {remove(t('범례'))}
     </>
   )
   return (
-    <Section name="복합 그래프">
-      <Pick label="편집 대상" value={key} change={selectPart} options={options} />
+    <Section name={t('복합 그래프')}>
+      <Pick label={t('편집 대상')} value={key} change={selectPart} options={options} />
       <div className="science-row">
         {(Object.keys(seriesKinds) as ComboKind[]).map((type) => (
-          <button key={type} data-ui-hint="" aria-description={seriesKinds[type] + ' 계열 추가'} onClick={() => add(type)}>
+          <button key={type} data-ui-hint="" aria-description={t('{0} 계열 추가', seriesKinds[type])} onClick={() => add(type)}>
             <Plus />
             {seriesKinds[type]}
           </button>
@@ -462,34 +462,34 @@ export function ComboControls(props: ScienceProps<Chart>) {
       </div>
       {kind === 'value' && (
         <>
-          {text(['categories', i], '범주')}
+          {text(['categories', i], t('범주'))}
           <Numeric
-            name="관측값"
+            name={t('관측값')}
             value={s.values[i] ?? 0}
             bounds={[-1e9, 1e9, 0.1]}
             change={(v) => change(setComboValue(m, j, i, v))}
           />
           <Toggle
-            label="결측 처리"
+            label={t('결측 처리')}
             checked={s.values[i] === null}
             onChange={(v) => change(setComboValue(m, j, i, v ? null : 0))}
           />
           {s.values[i] !== null && (
             <div className="science-row">
               <button onClick={() => selectPart('series:' + j, nameComboSample(m, j, i))}>
-                {s.label ? '이름표를 이 값에 연결' : '이 값에 계열 이름 붙이기'}
+                {s.label ? t('이름표를 이 값에 연결') : t('이 값에 계열 이름 붙이기')}
               </button>
             </div>
           )}
           <button className="science-help" onClick={() => selectPart('group:' + i)}>
-            이 범주 편집
+            {t('이 범주 편집')}
           </button>
         </>
       )}
       {kind === 'group' && (
         <>
-          {text(['categories', i], '범주 이름')}
-          {remove('범주', m.categories.length === 1)}
+          {text(['categories', i], t('범주 이름'))}
+          {remove(t('범주'), m.categories.length === 1)}
         </>
       )}
       {kind === 'chart' ? (
@@ -513,7 +513,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
           }}
         >
           <Plus />
-          범주 추가
+          {t('범주 추가')}
         </button>
       </div>
     </Section>

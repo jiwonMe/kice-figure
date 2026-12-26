@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { patchStop } from '../../src/diagrams/route-strip/edit'
 import type { RouteStripMark } from '../../src/diagrams/route-strip/types'
 import { gridTextPath } from '../maps/grid/grid-text'
@@ -260,7 +261,7 @@ function edits(doc: Document, { id, path }: LabelBinding, raw: string) {
   }
   if ((m.type === 'comboChart' || m.type === 'radarChart') && path.at(-2) === 'values') {
     const n = raw.trim() ? Number(raw.trim().replace(/^−/, '-')) : null
-    if (n !== null && !Number.isFinite(n)) throw Error('관측값에는 숫자 또는 빈칸을 입력하세요.')
+    if (n !== null && !Number.isFinite(n)) throw Error(tr('관측값에는 숫자 또는 빈칸을 입력하세요.'))
     const j = Number(path.at(-3)), i = Number(path.at(-1))
     const next = m.type === 'comboChart' ? setComboValue(m as ComboChartMark, j, i, n) : setRadarValue(m as RadarChartMark, j, i, n)
     return [[markPath(id), next]] as Change[]
@@ -274,11 +275,11 @@ function edits(doc: Document, { id, path }: LabelBinding, raw: string) {
   if (m.type === 'columnChart' && path.at(-3) === 'values' && path.at(-1) === 'value') {
     if (m.mode === 'percent') {
       const input = raw.trim().replace(/[%％]$/, '').trim()
-      if (!input) throw Error('구성비를 입력하세요.')
+      if (!input) throw Error(tr('구성비를 입력하세요.'))
       return [[markPath(id), setPercent(m as ColumnChartMark, Number(path.at(-4)), Number(path.at(-2)), Number(input))]] as Change[]
     }
     const n = Number(raw.trim().replace(/^−/, '-'))
-    if (!raw.trim() || !Number.isFinite(n)) throw Error('막대 값에는 숫자를 입력하세요.')
+    if (!raw.trim() || !Number.isFinite(n)) throw Error(tr('막대 값에는 숫자를 입력하세요.'))
     return [
       [markPath(id), setColumnValue(m as ColumnChartMark, Number(path.at(-4)), Number(path.at(-2)), n)],
     ] as Change[]
@@ -431,7 +432,7 @@ export function InlineText({
     if (applying) {
       let changes: Change[]
       try {
-        if (layout.vertical && !value.trim()) throw Error('내용을 입력하세요.')
+        if (layout.vertical && !value.trim()) throw Error(tr('내용을 입력하세요.'))
         changes = value !== originalText ? edits(doc, hit.binding, value) : []
         if (align && align !== initial)
           changes.push(
@@ -445,8 +446,8 @@ export function InlineText({
           e instanceof Error && /^(집합|막대 값|자료가)/.test(e.message)
             ? e.message
             : value.trim()
-              ? '이 라벨의 입력 형식을 확인하세요.'
-              : '비워 둘 수 없는 라벨입니다.',
+              ? tr('이 라벨의 입력 형식을 확인하세요.')
+              : tr('비워 둘 수 없는 라벨입니다.'),
         )
         field.current?.focus({ preventScroll: true })
         return
@@ -588,7 +589,7 @@ export function InlineText({
           {value + '\u200b'}
         </span>
         <textarea
-          aria-label="라벨 편집"
+          aria-label={tr('라벨 편집')}
           className={label ? 'inline-live' : undefined}
           ref={field}
           style={
@@ -633,17 +634,17 @@ export function InlineText({
       >
         {error || (
           <>
-            Enter 완료
+            {tr('Enter 완료')}
             <span />
             {advance
-              ? tableKeys ? (tableKeys.fill ? 'Ctrl Enter 선택 범위에 입력 · Tab 다음 셀' : 'Tab 다음 셀 · Shift Tab 이전 · F5 셀 블록') : 'Tab 다음 라벨 · Shift Tab 이전'
+              ? tableKeys ? (tableKeys.fill ? tr('Ctrl Enter 선택 범위에 입력 · Tab 다음 셀') : tr('Tab 다음 셀 · Shift Tab 이전 · F5 셀 블록')) : tr('Tab 다음 라벨 · Shift Tab 이전')
               : q.vertical
-                ? '띄어쓰기로 단어 구분'
+                ? tr('띄어쓰기로 단어 구분')
                 : math && value.includes('\\frac{')
-                  ? 'Tab 분자 · 분모'
-                  : 'Shift ↵ 줄바꿈'}
+                  ? tr('Tab 분자 · 분모')
+                  : tr('Shift ↵ 줄바꿈')}
             <span />
-            Esc 취소
+            {tr('Esc 취소')}
           </>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {resolveLinked} from "./implicit.js";
 import {isFree, readSource, formatRow, type Source} from "../source.js";
 import {numericPoints, bindings, hasRelations, relations, relationError, type Relation} from "./spec.js";
@@ -10,7 +11,7 @@ function positions(source: Source, wanted: string[], rule: Relation): Positions 
   const missing = wanted.filter((id) => !known.has(id));
   if (missing.length) {
     const extra = observe(source, missing)([]);
-    if (!extra) relationError(rule.row, "기준점의 위치를 계산하지 못했습니다.");
+    if (!extra) relationError(rule.row, t('기준점의 위치를 계산하지 못했습니다.'));
     for (const [id, p] of extra) known.set(id, p);
   }
   return known;
@@ -48,7 +49,7 @@ export function resolveRelations(s: Source): Source {
       p,
       group.map((r) => rail(r, pts)),
     );
-    if (!next) relationError(group[0].row, id + "에서 조건을 함께 만족하는 위치가 없습니다.");
+    if (!next) relationError(group[0].row, t('{0}에서 조건을 함께 만족하는 위치가 없습니다.', id));
     if (next === p) continue;
     const q = s.byId.get(id)!;
     const lines = s.lines.slice();
@@ -59,7 +60,7 @@ export function resolveRelations(s: Source): Source {
   for (const r of rules) {
     const error = residual(r, pts);
     if (!Number.isFinite(error) || Math.abs(error) > 1e-6)
-      relationError(r.row, "입력한 작도 조건을 만족할 수 없습니다. 두 점의 위치와 기준 순서를 확인하세요.");
+      relationError(r.row, t('입력한 작도 조건을 만족할 수 없습니다. 두 점의 위치와 기준 순서를 확인하세요.'));
   }
   return s;
 }

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { Toggle } from '../properties/DialFields'
 import type { BondOrder, IonFrame } from '../../src/chemistry/chemistry-types'
 import type { Path } from '../model'
@@ -6,7 +7,7 @@ import { InspectorText } from '../properties/PropertyControls'
 
 export function Order({ value, onChange }: { value: BondOrder; onChange: (n: BondOrder) => void }) {
   return (
-    <div className="science-row" aria-label="결합 차수" role="group">
+    <div className="science-row" aria-label={t('결합 차수')} role="group">
       {([1, 2, 3] as const).map((n) => (
         <button key={n} aria-pressed={n === value} onClick={() => onChange(n)}>
           <svg viewBox="0 0 14 14" stroke="currentColor" strokeWidth="1.4">
@@ -15,7 +16,7 @@ export function Order({ value, onChange }: { value: BondOrder; onChange: (n: Bon
               return <line key={i} x1="1" x2="13" y1={y} y2={y} />
             })}
           </svg>
-          {['', '단일', '이중', '삼중'][n]}
+          {['', t('단일'), t('이중'), t('삼중')][n]}
         </button>
       ))}
     </div>
@@ -40,17 +41,17 @@ export function IonFields({
       <Toggle label={label} checked={!!value} onChange={(v) => (v ? set(p, { charge: -1 }) : clear(p))} />
       {value && (
         <>
-          {num([...p, 'charge'], '전하', -1, -8, 8, 1)}
-          {toggle([...p, 'brackets'], '대괄호', true)}
-          {num([...p, 'gap'], '주변 여백', size * 0.42, 0, 150)}
-          {num([...p, 'inset'], '좌우 여백', 0, -10, 100)}
-          {num([...p, 'fontSize'], '전하 크기', size, 1, 100)}
+          {num([...p, 'charge'], t('전하'), -1, -8, 8, 1)}
+          {toggle([...p, 'brackets'], t('대괄호'), true)}
+          {num([...p, 'gap'], t('주변 여백'), size * 0.42, 0, 150)}
+          {num([...p, 'inset'], t('좌우 여백'), 0, -10, 100)}
+          {num([...p, 'fontSize'], t('전하 크기'), size, 1, 100)}
           <InspectorText
-            name="이온 이름"
+            name={t('이온 이름')}
             value={value.label?.text ?? ''}
             change={(text) => (text ? set([...p, 'label', 'text'], text, true) : clear([...p, 'label']))}
           />
-          {value.label && num([...p, 'label', 'gap'], '이름 간격', size * 0.95, -50, 200)}
+          {value.label && num([...p, 'label', 'gap'], t('이름 간격'), size * 0.95, -50, 200)}
         </>
       )}
     </>

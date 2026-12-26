@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {Path} from "../../workspace/figure-path.js";
 import type {RailCircuitMark, RailTrack} from "./rail-types.js";
 import type {DiagramPoint} from "../../graphics/diagram-types.js";
@@ -95,8 +96,8 @@ export function railSheet(m: RailCircuitMark, base: Path) {
     ],
     (rods) => {
       if (rods.some((r) => (r.thickness ?? 1) <= 0 || (r.overhang ?? 0) < 0))
-        throw Error("굵기는 양수, 여분은 0 이상이어야 합니다.");
-      if (rods.some((r) => r.at < 0 || r.at > 1)) throw Error("막대 위치는 0과 1 사이로 입력하세요.");
+        throw Error(tr('굵기는 양수, 여분은 0 이상이어야 합니다.'));
+      if (rods.some((r) => r.at < 0 || r.at > 1)) throw Error(tr('막대 위치는 0과 1 사이로 입력하세요.'));
       railLayout({...m, rods});
     },
   );

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useMemo } from 'react'
 import { ChartColumn, ChartLine, ChartScatter } from 'lucide-react'
 import { useSeriesInk, type SeriesProps } from './useSeriesInk'
@@ -22,12 +23,12 @@ export function useComboInk(props: SeriesProps<Chart>) {
   const ref = focusPart && m ? comboPart(m, focusPart) : undefined
   return useSeriesInk<Chart, ComboSample>(props, {
     mark: m,
-    title: '복합 그래프',
+    title: t('복합 그래프'),
     series: ref?.kind === 'series' || ref?.kind === 'value' ? ref.j : undefined,
-    hint: '첫 열에 월·연령 등 범주를 넣으세요. 첫 행에 계열 이름이 있으면 같은 이름의 축과 스타일이 유지됩니다. 빈칸은 결측으로 처리됩니다.',
-    placeholder: '월\t기온\t강수량\n1\t-3\t28\n2\t1\t45',
-    instruction: '높이를 클릭하거나 끌기',
-    label: (m, j) => m.series[j].name + ' · ' + (m.series[j].axis === 'right' ? '오른쪽' : '왼쪽'),
+    hint: t('첫 열에 월·연령 등 범주를 넣으세요. 첫 행에 계열 이름이 있으면 같은 이름의 축과 스타일이 유지됩니다. 빈칸은 결측으로 처리됩니다.'),
+    placeholder: t('월\t기온\t강수량\n1\t-3\t28\n2\t1\t45'),
+    instruction: t('높이를 클릭하거나 끌기'),
+    label: (m, j) => m.series[j].name + ' · ' + (m.series[j].axis === 'right' ? t('오른쪽') : t('왼쪽')),
     category: (m, i) => m.categories[i],
     read(m, j, x, y, e, locked) {
       if (!layout) return
@@ -77,15 +78,15 @@ export function useComboInk(props: SeriesProps<Chart>) {
           {' '}
           {(
             [
-              ['bar', '막대', ChartColumn],
-              ['line', '선', ChartLine],
-              ['point', '점', ChartScatter],
+              ['bar', t('막대'), ChartColumn],
+              ['line', t('선'), ChartLine],
+              ['point', t('점'), ChartScatter],
             ] as const
           ).map(([kind, title, Icon]) => (
             <button
               key={kind}
               data-ui-hint=""
-              aria-label={title + ' 계열로 전환'}
+              aria-label={t('{0} 계열로 전환', title)}
               aria-pressed={series.kind === kind}
               onClick={() => switchKind(kind)}
             >

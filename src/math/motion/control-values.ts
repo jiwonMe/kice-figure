@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {parameter} from "../relations/locus.js";
 import {numericExpression} from "../../workspace/numeric-expression.js";
 import {inputsOf} from "../parameters.js";
@@ -18,13 +19,13 @@ const titles: Record<string, string> = {
   x: "X",
   y: "Y",
   z: "Z",
-  angle: "회전각",
-  t: "경로 위치 t",
-  m: "비율 m",
-  n: "비율 n",
-  factor: "배율",
-  radius: "반지름",
-  offset: "거리",
+  angle: t("회전각"),
+  t: t("경로 위치 t"),
+  m: t("비율 m"),
+  n: t("비율 n"),
+  factor: t("배율"),
+  radius: t("반지름"),
+  offset: t("거리"),
   a: "a",
 };
 
@@ -70,14 +71,14 @@ export function controlValues(source: Source, id: string, drive: Drive): Control
     const q = source.byId.get(owner);
     const prefix = owner === id ? "" : owner + " ";
     const name = prefix + (titles[field] ?? field);
-    if (peer) return {input, name: "이동량 Δ" + field.toUpperCase(), value: 0, step: 0.01, kind: "delta"};
+    if (peer) return {input, name: t("이동량 Δ{0}", field.toUpperCase()), value: 0, step: 0.01, kind: "delta"};
     if (field === "angle") {
       if (q?.kind === "ArcEnd")
         return {input, name, unit: "°", value: (value * 180) / Math.PI, kind: "degrees", step: 1};
       return {input, name, unit: "°", value, step: 1};
     }
     if (q?.kind === "Point3D")
-      return {input, name: prefix + ({x: "공간 X", y: "깊이 Y", z: "높이 Z"}[field] ?? field), value, step: 0.01};
+      return {input, name: prefix + ({x: t("공간 X"), y: t("깊이 Y"), z: t("높이 Z")}[field] ?? field), value, step: 0.01};
     return {input, name, value, step: field === "t" ? 0.005 : 0.01};
   });
 }
@@ -121,7 +122,7 @@ export function writeControlValues(source: Source, controls: ControlValue[], raw
   const values = controls.map(({input, name, value, kind}, index) => {
     const text = raw[index]?.trim();
     const parsed = text ? numericExpression(text) : value;
-    if (parsed === undefined) throw Error(name + "에 숫자나 계산식을 입력하세요.");
+    if (parsed === undefined) throw Error(t('{0}에 숫자나 계산식을 입력하세요.', name));
     const number =
       parsed === value
         ? input.value
@@ -130,16 +131,16 @@ export function writeControlValues(source: Source, controls: ControlValue[], raw
           : kind === "delta"
             ? input.value + parsed
             : parsed;
-    if (!Number.isFinite(number)) throw Error(name + " 값이 너무 큽니다.");
+    if (!Number.isFinite(number)) throw Error(t('{0} 값이 너무 큽니다.', name));
     const {owner, field, lo, hi} = input;
     if (number !== input.value && ((lo != null && number < lo) || (hi != null && number > hi))) {
-      if (lo != null && hi != null) throw Error(name + "에 " + lo + " 이상 " + hi + " 이하로 입력하세요.");
-      throw Error(name + "에 " + (lo != null ? lo + " 이상" : hi + " 이하") + "로 입력하세요.");
+      if (lo != null && hi != null) throw Error(t('{0}에 {1} 이상 {2} 이하로 입력하세요.', name, lo, hi));
+      throw Error(t('{0}에 {1}로 입력하세요.', name, (lo != null ? t('{0} 이상', lo) : t('{0} 이하', hi))));
     }
     if (field === "m") ratios.set(owner, number);
     if (field === "n" && ratios.get(owner) === number) {
       const q = source.byId.get(owner);
-      if (q?.kind === "Division" && external(q)) throw Error("외분비의 두 값은 서로 달라야 합니다.");
+      if (q?.kind === "Division" && external(q)) throw Error(t('외분비의 두 값은 서로 달라야 합니다.'));
     }
     return number;
   });

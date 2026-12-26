@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useRef, useState } from 'react'
 import { Popover } from 'radix-ui'
 import { createPortal } from 'react-dom'
@@ -91,7 +92,7 @@ export function WireMenu({
       />
       <Popover.Content
         role="menu"
-        aria-label="도선 편집"
+        aria-label={t('도선 편집')}
         className="wire-menu"
         side={side}
         sideOffset={side === 'top' || side === 'bottom' ? Math.min(45, offset) : offset}
@@ -117,7 +118,7 @@ export function WireMenu({
         }}
       >
         <div className="wire-menu-header">
-          소자 추가 <span>도선 위에 삽입</span>
+          {t('소자 추가 ')}<span>{t('도선 위에 삽입')}</span>
         </div>
         <div className="wire-menu-grid" tabIndex={-1} ref={list} onPointerLeave={() => hover()}>
           {parts.map((part) => (
@@ -141,15 +142,15 @@ export function WireMenu({
                     : undefined
                 }
               />
-              {circuitParts[part.kind][0]}
+              {t(circuitParts[part.kind][0])}
             </button>
           ))}
         </div>
-        {!parts.length && <p>공간이 부족합니다. 접속점이나 다른 소자에서 조금 더 떨어진 곳을 선택하세요.</p>}
+        {!parts.length && <p>{t('공간이 부족합니다. 접속점이나 다른 소자에서 조금 더 떨어진 곳을 선택하세요.')}</p>}
         {range && (
           <div className="wire-actions" onPointerEnter={() => hover()} onFocus={() => hover()}>
             <button type="button" role="menuitem" onClick={() => onRangeAction('select', range)}>
-              <Scissors /> 구간 선택
+              <Scissors />{t(' 구간 선택')}
             </button>
             <button
               type="button"
@@ -161,7 +162,7 @@ export function WireMenu({
               onBlur={() => highlightDelete(false)}
               onClick={() => onRangeAction('delete', range)}
             >
-              <Trash2 /> 구간 삭제
+              <Trash2 />{t(' 구간 삭제')}
             </button>
           </div>
         )}

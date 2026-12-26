@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { isLinked } from '../../src/authoring/custom/object'
 import { sharedHandles } from '../properties/linked/handles'
 import { layerOrigin } from './useLayerOrigin'
@@ -170,7 +171,7 @@ export function gizmo(
     if (num(x) && num(y)) handles.push({ x, y, label, cursor, drag, visual })
   }
   const direct = (x: number, y: number, xp: Path, yp: Path, x0 = x, y0 = y) =>
-    handle(ox + x, oy + y, '위치', 'move', (dx, dy) => [
+    handle(ox + x, oy + y, t('위치'), 'move', (dx, dy) => [
       [xp, round(x0 + dx)],
       [yp, round(y0 + dy)],
     ])
@@ -228,7 +229,7 @@ export function gizmo(
   if (m.type === 'koreaMap' || m.type === 'worldMap') return mapHandles(m as MapMark, p, ox, oy, z)
   if (m.type === 'circuit') {
     m.nodes.forEach((n: RecordNode, i: number) => {
-      handle(ox + (m.x ?? 0) + n.x, oy + (m.y ?? 0) + n.y, '접속점 ' + n.id, 'move', (dx, dy) => [
+      handle(ox + (m.x ?? 0) + n.x, oy + (m.y ?? 0) + n.y, t('접속점 {0}', n.id), 'move', (dx, dy) => [
         [[...p, 'nodes', i, 'x'], round(n.x + dx)],
         [[...p, 'nodes', i, 'y'], round(n.y + dy)],
       ])
@@ -252,7 +253,7 @@ export function gizmo(
       handle(
         x,
         y,
-        '열 너비',
+        t('열 너비'),
         'ew-resize',
         (dx) => {
           const w = Math.min(width + next - 1, Math.max(1, round(width + dx)))
@@ -271,7 +272,7 @@ export function gizmo(
       handle(
         ox + table.x,
         y,
-        '행 높이',
+        t('행 높이'),
         'ns-resize',
         (_, dy) => [[[...p, 'rows', i, 'height'], Math.max(1, round(h + dy))]],
         { kind: 'tableEdge', column: false, span: x - ox - table.x, value: h, runs: runs(false, i) },
@@ -280,7 +281,7 @@ export function gizmo(
     handle(
       x,
       oy + table.y,
-      '표 너비',
+      t('표 너비'),
       'ew-resize',
       (dx) => {
         const i = columns.length - 1,
@@ -346,7 +347,7 @@ export function gizmo(
             handle(
               ox + plot[x] + (m.type === 'group' ? (enc?.x?.value ?? 0) : 0),
               oy + plot[y] + (m.type === 'group' ? (enc?.y?.value ?? 0) : 0),
-              (top ? '위' : '아래') + (left ? ' 왼쪽' : ' 오른쪽') + ' 모서리',
+              t('{0}{1} 모서리', (top ? t('위') : t('아래')), (left ? t(' 왼쪽') : t(' 오른쪽'))),
               left === top ? 'nwse-resize' : 'nesw-resize',
               (dx, dy) => [
                 [[...path, x], bound(plot[x] + dx, otherX, left)],
@@ -371,13 +372,13 @@ export function gizmo(
     return result
   }
   if ((id || !printPage(doc)) && m.type !== 'table' && grow(0, 0).length)
-    handle(box.x + box.w, box.y + box.h, '크기', 'nwse-resize', grow)
+    handle(box.x + box.w, box.y + box.h, t('크기'), 'nwse-resize', grow)
   if (m.type === 'text' && num(enc?.fontSize?.value))
-    handle(box.x + box.w, box.y + box.h, '글자 크기', 'nwse-resize', (_, dy) => [
+    handle(box.x + box.w, box.y + box.h, t('글자 크기'), 'nwse-resize', (_, dy) => [
       [channel('fontSize'), Math.max(1, round(enc.fontSize.value + dy))],
     ])
   if (m.type === 'symbol' && num(enc?.size?.value) && !enc.size.scale)
-    handle(box.x + box.w, box.y + box.h, '크기', 'nwse-resize', (dx) => [
+    handle(box.x + box.w, box.y + box.h, t('크기'), 'nwse-resize', (dx) => [
       [channel('size'), round(Math.max(1, box.w + 2 * dx) ** 2)],
     ])
   for (const key of ['radius', 'spacing', 'rowHeight', 'outerRadius']) {

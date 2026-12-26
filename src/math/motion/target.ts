@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {coordinates} from "../coordinates.js";
 import {numericExpression} from "../../workspace/numeric-expression.js";
 import type {Frame, Vec} from "../types.js";
@@ -24,7 +25,7 @@ export function targetForPoint(
   for (const key of ["x", "y"] as const) {
     if (!raw[key].trim()) continue;
     const value = numericExpression(raw[key]);
-    if (value === undefined) throw Error(key.toUpperCase() + "에 숫자나 계산식을 입력하세요.");
+    if (value === undefined) throw Error(t('{0}에 숫자나 계산식을 입력하세요.', key.toUpperCase()));
     goal[key] = value;
   }
   if (goal.x === undefined && goal.y === undefined) return;
@@ -41,7 +42,7 @@ export function targetForWorld(
 ): Target {
   const end = coordinates(frame, view).canvas({x: goal.x ?? 0, y: goal.y ?? 0});
   const delta = {x: goal.x == null ? 0 : end.x - from.x, y: goal.y == null ? 0 : end.y - from.y};
-  if (!Number.isFinite(Math.hypot(delta.x, delta.y))) throw Error("좌표가 너무 큽니다.");
+  if (!Number.isFinite(Math.hypot(delta.x, delta.y))) throw Error(t('좌표가 너무 큽니다.'));
   return {
     goal,
     request: {

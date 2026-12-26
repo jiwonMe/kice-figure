@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { Map, PenLine } from 'lucide-react'
 import { SearchSelect } from '@/components/ui/search-select'
 import { drawnInk } from '../../../src/maps/boundaries/drawn'
@@ -10,13 +11,13 @@ export function StartBoundary({ s }: { s: Studio }) {
   const list = s.m.routes?.flatMap((r, i) => (r.boundary ? [i] : [])) ?? []
   return (
     <div className="mb-draw">
-      <button className="ms-field" aria-label="직접 경계 그리기" onClick={() => s.drawBoundary()} data-ui-hint="" aria-description="자유롭게 경계선 그리기 · Shift B">
+      <button className="ms-field" aria-label={t('직접 경계 그리기')} onClick={() => s.drawBoundary()} data-ui-hint="" aria-description={t('자유롭게 경계선 그리기 · Shift B')}>
         <PenLine />
-        직접 경계 그리기 <kbd>⇧ B</kbd>
+        {t('직접 경계 그리기 ')}<kbd>⇧ B</kbd>
       </button>
       {list.length > 0 && (
         <SearchSelect
-          aria-label="직접 그린 경계"
+          aria-label={t('직접 그린 경계')}
           value=""
           onValueChange={(n) => {
             if (n === '') return
@@ -24,10 +25,10 @@ export function StartBoundary({ s }: { s: Studio }) {
             s.road.focus(Number(n))
           }}
         >
-          <option value="">직접 그린 경계 {list.length}개</option>
+          <option value="">{t('직접 그린 경계 {0}개', list.length)}</option>
           {list.map((i) => (
             <option key={i} value={i}>
-              경계선 {i + 1} · {(s.m.routes![i].via?.length ?? 0) + 2}점
+              {t('경계선 {0} · {1}점', i + 1, (s.m.routes![i].via?.length ?? 0) + 2)}
             </option>
           ))}
         </SearchSelect>
@@ -45,29 +46,28 @@ export function BoundaryFields({ s }: { s: Studio }) {
   const grid = m.type === 'worldMap' && !!coordinateGrid(m)
   return (
     <>
-      <div className="ms-segments" role="group" aria-label="직접 경계 연결">
+      <div className="ms-segments" role="group" aria-label={t('직접 경계 연결')}>
         {(['straight', 'curve', 'greatCircle'] as const).map((mode, i) => (
           <button
             key={mode}
             aria-pressed={(style.mode ?? (m.type === 'worldMap' ? 'greatCircle' : 'straight')) === mode}
             onClick={() => patch({ mode, bend: undefined })}
           >
-            {['꺾은선', '곡선', '대권'][i]}
+            {[t('꺾은선'), t('곡선'), t('대권')][i]}
           </button>
         ))}
       </div>
       {!grid && (
         <Toggle checked={onLand} change={(on) => patch({ boundary: on ? 'land' : 'free' })}>
-          <Map /> 육지 안에서만
+          <Map />{t(' 육지 안에서만')}
         </Toggle>
       )}
       {drawing && (
         <p>
-          선을 따라 끌거나 점을 차례로 찍으세요.{' '}
-          {onLand && !grid ? '해안 밖으로 그어도 육지만 인쇄됩니다.' : '바다 위의 선도 인쇄됩니다.'}
+          {t('선을 따라 끌거나 점을 차례로 찍으세요. {0}', onLand && !grid ? t('해안 밖으로 그어도 육지만 인쇄됩니다.') : t('바다 위의 선도 인쇄됩니다.'))}
         </p>
       )}
-      <StrokeEditor name="직접 경계" ink={drawnInk(m, style)} patch={patch} />
+      <StrokeEditor name={t('직접 경계')} ink={drawnInk(m, style)} patch={patch} />
     </>
   )
 }

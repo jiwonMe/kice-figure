@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {Mark} from "vega";
 import {worldMap} from "./world-map.js";
 import {koreaMap} from "./korea-map.js";
@@ -47,7 +48,7 @@ function printedLines(m: MapObject) {
       if (mark.type === "rect") {
         const w = Number(attrs.width?.value),
           h = Number(attrs.height?.value);
-        if (w > 0 && h > 0) paths.push({id, label: "도곽", d: `M${x} ${y}h${w}v${h}h${-w}Z`});
+        if (w > 0 && h > 0) paths.push({id, label: tr("도곽"), d: `M${x} ${y}h${w}v${h}h${-w}Z`});
       } else {
         const a = Number(attrs.x2?.value ?? x),
           b = Number(attrs.y2?.value ?? y);
@@ -102,7 +103,7 @@ function localBoundaries(m: MapObject, outlines?: Stroke[], moving?: ReadonlySet
     if (!d) return;
     entries.push({id, label, kind, edges: outlineEdges(d, 0.15), vertices});
   };
-  for (const {id, d, label} of outlines ?? printedLines(m)) add("map-" + id, label ?? "지도 경계", d, "border");
+  for (const {id, d, label} of outlines ?? printedLines(m)) add("map-" + id, label ?? tr("지도 경계"), d, "border");
   m.routes?.forEach((r, i) => {
     // A shared endpoint moves all of its branches in the same gesture.
     if (omit.has("route-" + i) || pins.has(r.from) || pins.has(r.to)) return;
@@ -110,7 +111,7 @@ function localBoundaries(m: MapObject, outlines?: Stroke[], moving?: ReadonlySet
     if (g)
       add(
         "route-" + i,
-        "노선",
+        tr("노선"),
         g.d,
         "line",
         g.anchors.filter((p, i) => visibleSite(m, g.sites[i], p)),
@@ -122,7 +123,7 @@ function localBoundaries(m: MapObject, outlines?: Stroke[], moving?: ReadonlySet
     if (g)
       add(
         "zone-" + i,
-        "영역 경계",
+        tr("영역 경계"),
         g.d,
         "shape",
         g.anchors.filter((p, i) => visibleSite(m, z.vertices[i], p)),
@@ -131,7 +132,7 @@ function localBoundaries(m: MapObject, outlines?: Stroke[], moving?: ReadonlySet
   if (m.pins?.length && pins.size < m.pins.length)
     entries.push({
       id: "pin",
-      label: "지점",
+      label: tr("지점"),
       kind: "point",
       edges: [],
       vertices: projectSites(m, m.pins).filter((p, i) => !pins.has(i) && visibleSite(m, m.pins![i], p)),

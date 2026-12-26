@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { Toggle as ToggleField } from 'dialkit'
 import { useProperty } from './property-store'
@@ -10,7 +11,7 @@ export function Toggle(props: ComponentProps<typeof ToggleField>) {
       className="inspector-toggle"
       data-property-name={props.label}
       data-property-kind="flag"
-      data-property-value={props.checked ? '켜짐' : '꺼짐'}
+      data-property-value={props.checked ? t('켜짐') : t('꺼짐')}
       data-inspector-field=""
       role="group"
       aria-label={props.label}

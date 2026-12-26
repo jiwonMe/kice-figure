@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {pointLabel, type directions} from "../../math/source.js";
 import {ensure, shortText, optional} from "../fields.js";
 import {clean, type Panel} from "../model.js";
@@ -22,7 +23,7 @@ export function sheet({name, frame, objects, notes, declarations = [], checks, w
   const [x, y, w, h] = frame.map(clean);
   ensure(
     w > 0 && h > 0 && h / w <= 2.4 && w / h <= 4.5,
-    "그림이 너무 길거나 납작합니다. 조건과 인쇄 비율을 확인하세요.",
+    tr('그림이 너무 길거나 납작합니다. 조건과 인쇄 비율을 확인하세요.'),
   );
   const dsl = [
     '@version: "1.1.0"',
@@ -47,7 +48,7 @@ export const letters = (label: string, sample: string) =>
   optional(shortText(label, sample, sample.length, sample.length));
 export function distinct(raw: string) {
   const upper = raw.toUpperCase();
-  ensure(/^[A-Za-z]+$/.test(raw) && new Set(upper).size === raw.length, "점 이름은 서로 다른 영문자로 붙여 주세요.");
+  ensure(/^[A-Za-z]+$/.test(raw) && new Set(upper).size === raw.length, tr('점 이름은 서로 다른 영문자로 붙여 주세요.'));
   return upper.split("");
 }
 export const letValue = (k: string, n: number) => "@let: " + k + " = " + n;

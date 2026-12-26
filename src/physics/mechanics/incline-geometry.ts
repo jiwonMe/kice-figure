@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {InclineBand, InclineTrackMark, InclineBody, InclineCord} from "./incline-types.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 import {between, directionOf, offsetPoint} from "../../graphics/diagram-vector.js";
@@ -16,10 +17,10 @@ const orientation = (angle: number) => (angle > 90 ? angle - 180 : angle < -90 ?
 /** Segment-local positions remain stable as the grade or length changes. */
 export function inclineProfile(knots: CurveKnot[]) {
   const last = knots.length - 1;
-  if (last < 1) throw Error("빗면 경로에는 두 점 이상이 필요합니다.");
+  if (last < 1) throw Error(tr('빗면 경로에는 두 점 이상이 필요합니다.'));
   const segments = knots.slice(1).map((b, i) => cubicSegment(knots[i], b));
   function resolve(at: number) {
-    if (!Number.isFinite(at) || at < 0 || at > last) throw RangeError("물체나 구간의 위치가 경로 밖에 있습니다.");
+    if (!Number.isFinite(at) || at < 0 || at > last) throw RangeError(tr('물체나 구간의 위치가 경로 밖에 있습니다.'));
     const i = Math.min(last - 1, Math.floor(at)),
       q = segments[i],
       t = at - i;
@@ -106,10 +107,10 @@ function looseEnd(a: Point, b: Point, dir: number, curl: number, fs: number) {
 }
 function indexed<T extends {id: string}>(rows: T[]) {
   const table = new Map(rows.map((r) => [r.id, r]));
-  if (table.size !== rows.length) throw Error("장치 이름이 중복됩니다.");
+  if (table.size !== rows.length) throw Error(tr('장치 이름이 중복됩니다.'));
   return (id: string) => {
     const value = table.get(id);
-    if (!value) throw Error("존재하지 않는 연결 대상입니다. " + id);
+    if (!value) throw Error(tr('존재하지 않는 연결 대상입니다. {0}', id));
     return value;
   };
 }
@@ -202,7 +203,7 @@ export function inclineLayout(m: InclineTrackMark) {
     body = indexed(bodies);
   const terminal = (id: string | Point) => (typeof id === "string" ? body(id).center : id);
   function cordFrame(c: InclineCord) {
-    if (typeof c.from === "string" && c.from === c.to) throw Error("실의 양 끝에 서로 다른 물체를 선택하세요.");
+    if (typeof c.from === "string" && c.from === c.to) throw Error(tr('실의 양 끝에 서로 다른 물체를 선택하세요.'));
     const from = terminal(c.from),
       to = terminal(c.to);
     const stops = (c.via ?? []).map((v) => {
@@ -210,7 +211,7 @@ export function inclineLayout(m: InclineTrackMark) {
       return {center, r: contactRadius * (v.reverse ? -1 : 1)};
     });
     if (c.cut && (c.cut.segment > stops.length || c.cut.end < c.cut.start))
-      throw Error("실을 자를 구간과 양쪽 끝의 순서를 확인하세요.");
+      throw Error(tr('실을 자를 구간과 양쪽 끝의 순서를 확인하세요.'));
     const nodes = [{center: from, r: 0}, ...stops, {center: to, r: 0}];
     const spans = nodes.slice(1).map(({center, r}, i) => {
       const a = nodes[i];

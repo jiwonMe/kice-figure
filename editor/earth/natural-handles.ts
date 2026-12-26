@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { NaturalSymbolsMark } from '../../src/earth/natural-types'
 import { naturalLayout, naturalNames } from '../../src/earth/natural-geometry'
 import { limitNatural } from '../../src/earth/natural-edit'
@@ -21,7 +22,7 @@ export function naturalHandles(m: NaturalSymbolsMark, base: Path) {
     const focus = 'items:' + i,
       showFor = [focus],
       p = [...base, 'items', i],
-      name = naturalNames[q.kind] + ' ' + (i + 1)
+      name = t(naturalNames[q.kind]) + ' ' + (i + 1)
     const drag: Drag = (dx, dy, shift) =>
       items.flatMap(({ q: r, i: j }): ReturnType<Drag> => {
         if (i !== j && (shift || !q.group || r.group !== q.group)) return []
@@ -47,7 +48,7 @@ export function naturalHandles(m: NaturalSymbolsMark, base: Path) {
     })
     if (q.label)
       labels.push(
-        offsetGrip(q.label, first, fs, [...p, 'label'], focus, name + ' 표기', 0, height * 0.5 + fs * 0.75),
+        offsetGrip(q.label, first, fs, [...p, 'label'], focus, t('{0} 표기', name), 0, height * 0.5 + fs * 0.75),
       )
     for (const vertical of [false, true]) {
       const a = -angle - (vertical ? 90 : 0),
@@ -58,7 +59,7 @@ export function naturalHandles(m: NaturalSymbolsMark, base: Path) {
         focus,
         showFor,
         cursor: cursor(a),
-        label: name + (vertical ? ' 높이' : ' 폭'),
+        label: name + (vertical ? t(' 높이') : t(' 폭')),
         visual: { kind: 'naturalAxis', angle: a, size, other, vertical },
         drag: (dx, dy, shift) => {
           const r = project(dx, dy),
@@ -97,7 +98,7 @@ export function naturalHandles(m: NaturalSymbolsMark, base: Path) {
       ...corner,
       focus,
       showFor,
-      label: name + ' 회전',
+      label: t('{0} 회전', name),
       cursor: 'grab',
       visual: { kind: 'rotate', angle: -angle - 45, value: angle },
       drag: rotate(0, 0),
@@ -110,7 +111,7 @@ export function naturalHandles(m: NaturalSymbolsMark, base: Path) {
         focus,
         showFor,
         cursor: cursor(90 - angle),
-        label: name + ' 잎 높이',
+        label: t('{0} 잎 높이', name),
         visual: { kind: 'treeCrown', width, angle: -angle, value: crown },
         drag: (dx, dy) => [[[...p, 'crown'], +clamp(crown + project(dx, dy).y / height, 0.08, 1).toFixed(4)]],
       })
@@ -119,7 +120,7 @@ export function naturalHandles(m: NaturalSymbolsMark, base: Path) {
         ...at(-1, 0),
         focus,
         showFor,
-        label: name + ' 굴곡',
+        label: t('{0} 굴곡', name),
         cursor: cursor(-angle),
         visual: { kind: 'grainDetail', angle: -angle, value: variation },
         drag: (dx, dy) => [
@@ -136,7 +137,7 @@ export function naturalHandles(m: NaturalSymbolsMark, base: Path) {
           focus: key,
           showFor: [key],
           cursor: 'move',
-          label: name + ' 윤곽점 ' + (index + 1),
+          label: t('{0} 윤곽점 {1}', name, (index + 1)),
           visual: { kind: 'naturalKnot', index, length: vertices.length },
           drag: (dx, dy, shift) => {
             const relative = project(dx, dy)
@@ -167,7 +168,7 @@ export function naturalHandles(m: NaturalSymbolsMark, base: Path) {
       y: q.y + dy,
       focus,
       showFor,
-      label: name + ' 배열 간격',
+      label: t('{0} 배열 간격', name),
       cursor: 'move',
       visual: { kind: 'naturalSpread', dx, dy, count },
       drag: (x, y, shift) => {
@@ -190,7 +191,7 @@ export function naturalHandles(m: NaturalSymbolsMark, base: Path) {
       y: last.y + offset * uy,
       focus,
       showFor,
-      label: name + ' 반복 개수',
+      label: t('{0} 반복 개수', name),
       cursor: cursor(az / rad),
       visual: { kind: 'naturalCount', angle: az / rad, offset, count },
       drag: (x, y) => [[[...p, 'repeat', 'count'], step(x, y)]],

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useId, useMemo, useLayoutEffect, useRef } from 'react'
 import { paint } from '../map-preview'
 import { boundaryMarks } from '../../../src/maps/boundaries/lines'
@@ -40,7 +41,7 @@ export function RoutePaths({ m, s, u }: Props) {
                 strokeWidth={Math.max(11 * u, w + 6 * u)}
                 pointerEvents="stroke"
               />
-              <title>{'노선 ' + (i + 1) + ' · 클릭해 편집 · 더블클릭이나 드래그로 경유점 추가'}</title>
+              <title>{t('노선 {0} · 클릭해 편집 · 더블클릭이나 드래그로 경유점 추가', (i + 1))}</title>
             </g>
           )
         })}
@@ -63,7 +64,7 @@ export function RouteNodes({ m, s, u, moving }: Props & { moving?: MapTarget }) 
         if (!visibleSite(m, q, p)) return null
         const endpoint = i === 0 || i === g.sites.length - 1
         const selected = points.includes(i)
-        const title = endpoint ? (i ? '도착점' : '출발점') : '경유점 ' + i
+        const title = endpoint ? (i ? t('도착점') : t('출발점')) : t('경유점 {0}', i)
         const corner = !endpoint && (r.mode === 'straight' || q.corner)
         return (
           <g
@@ -79,9 +80,7 @@ export function RouteNodes({ m, s, u, moving }: Props & { moving?: MapTarget }) 
             transform={'translate(' + p.x + ' ' + p.y + ') scale(' + u + ')'}
           >
             <title>
-              {title +
-                ' · 드래그로 이동 · Shift 또는 Ctrl/⌘로 다중 선택' +
-                (endpoint ? '' : ' · Alt+클릭으로 모서리 전환')}
+              {t('{0} · 드래그로 이동 · Shift 또는 Ctrl/⌘로 다중 선택{1}', title, (endpoint ? '' : t(' · Alt+클릭으로 모서리 전환')))}
             </title>
             <SiteGlyph corner={corner} end={endpoint} show={!moving} />
             {moving?.part === 'waypoint' && moving.tip === i && (
@@ -117,7 +116,7 @@ export function RouteNodes({ m, s, u, moving }: Props & { moving?: MapTarget }) 
           style={{ cursor: Math.abs(a.dir.x) > 0.7 ? 'ew-resize' : 'ns-resize' }}
           transform={'translate(' + a.at.x + ' ' + a.at.y + ') scale(' + u + ')'}
         >
-          <title>{a.title + ' ' + a.value + ' · 드래그로 변경 · Shift로 큰 단위 · Alt로 정밀 조절'}</title>
+          <title>{t('{0} {1} · 드래그로 변경 · Shift로 큰 단위 · Alt로 정밀 조절', a.title, a.value)}</title>
           <GaugeGlyph angle={a.angle} arm={a.arm / u} gap={a.part === 'trackGap'} />
           <g
             className="ms-gauge-label ms-waypoint-value"
@@ -228,7 +227,7 @@ export function RouteInk({ m, s, u, ink, ghost }: Props & { ink: RoutePoint[]; g
             <g className="ms-waypoint-value" transform="translate(14 -25)">
               <rect width={69} height={22} rx={5} />
               <text x={34.5} y={15}>
-                지점 연결
+                {t('지점 연결')}
               </text>
             </g>
           )}

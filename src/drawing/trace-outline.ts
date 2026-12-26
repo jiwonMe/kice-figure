@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {contours} from "d3-contour";
 import {fitStroke} from "../charts/digitize/fit.js";
 import type {Ink} from "../charts/digitize/ink.js";
@@ -146,7 +147,7 @@ export function traceOutline(ink: Ink, box: Size & Point, shaded = false): Conto
   const shapes: DrawingContour[] = [];
   const isolines = contours().size([width, height]);
   let count = 0;
-  const tooBusy = () => Error("윤곽이 너무 많습니다. 영역을 나누거나 선화로 바꿔 보세요.");
+  const tooBusy = () => Error(t('윤곽이 너무 많습니다. 영역을 나누거나 선화로 바꿔 보세요.'));
   const small = pixels.length < 256 * 256;
   for (let i = 1; i < levels.length; i++) {
     const tone = levels[i],
@@ -184,9 +185,9 @@ export function traceOutline(ink: Ink, box: Size & Point, shaded = false): Conto
       count += knots.length;
       if (count > 14000 || shapes.length >= 900) throw tooBusy();
       const n = shapes.length + 1;
-      shapes.push({id: "S" + n, title: "윤곽 " + n, knots, closed: true, fill, strokeWidth: 0});
+      shapes.push({id: "S" + n, title: t("윤곽 {0}", n), knots, closed: true, fill, strokeWidth: 0});
     }
   }
-  if (!shapes.length) throw Error("선이 보이는 영역을 드래그해 주세요.");
-  return {type: "contourDrawing", name: "윤곽선", x: round(box.x), y: round(box.y), shapes};
+  if (!shapes.length) throw Error(t('선이 보이는 영역을 드래그해 주세요.'));
+  return {type: "contourDrawing", name: t("윤곽선"), x: round(box.x), y: round(box.y), shapes};
 }

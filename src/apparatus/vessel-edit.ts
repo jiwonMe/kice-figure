@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {Vessel, VesselDivider, VesselSystemMark} from "./vessel-types.js";
 import {axisLength, chambers, dividerThickness, vesselHeight} from "./vessel-geometry.js";
 import type {Sheet} from "../workspace/sheet.js";
@@ -28,7 +29,7 @@ export function beakerSheet(m: VesselSystemMark, base: Path): Sheet | undefined 
         try {
           chambers(v);
         } catch {
-          throw Error(row.id + "의 액면이 용기 안에 오도록 높이를 입력하세요.");
+          throw Error(tr('{0}의 액면이 용기 안에 오도록 높이를 입력하세요.', row.id));
         }
       }
       return [[[...base, "vessels"], next]];
@@ -50,7 +51,7 @@ export function addVessel(mark: VesselSystemMark, source: Vessel, shape: Vessel[
 
 export function withShape(v: Vessel, shape: Vessel["shape"]): Vessel {
   if (shape === "box") return {...v, shape, height: vesselHeight(v)};
-  if (v.dividers?.length) throw Error("칸을 모두 합치면 둥근 용기로 바꿀 수 있습니다.");
+  if (v.dividers?.length) throw Error(tr('칸을 모두 합치면 둥근 용기로 바꿀 수 있습니다.'));
   const {height, open, radius, lip, axis, ...rest} = v;
   return {...rest, shape};
 }
@@ -89,7 +90,7 @@ export function splitChamber(
 ): VesselSystemMark {
   const next = structuredClone(mark);
   const v = next.vessels[i];
-  if (v.shape !== "box" || !v.chambers[j]) throw Error("분할할 칸을 선택하세요.");
+  if (v.shape !== "box" || !v.chambers[j]) throw Error(tr('분할할 칸을 선택하세요.'));
   const ds = (v.dividers ??= []);
   const extent = axisLength(v);
   const start = j === 0 ? 0 : ds[j - 1].at + dividerThickness(v, ds[j - 1]) / (2 * extent);

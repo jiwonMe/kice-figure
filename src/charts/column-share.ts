@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {printLabelWidth} from "../print/typography.js";
 import {compact, clamp} from "./axis-break.js";
 import type {ColumnChartMark as Chart, ColumnValue} from "./column-types.js";
@@ -5,10 +6,10 @@ import type {ColumnChartMark as Chart, ColumnValue} from "./column-types.js";
 export function rowTotal(values: ColumnValue[]) {
   let total = 0;
   for (const c of values) {
-    if (!Number.isFinite(c.value) || c.value < 0) throw RangeError("100% 누적 막대에는 0 이상의 값을 입력하세요.");
+    if (!Number.isFinite(c.value) || c.value < 0) throw RangeError(t('100% 누적 막대에는 0 이상의 값을 입력하세요.'));
     total += c.value;
   }
-  if (!Number.isFinite(total)) throw RangeError("한 행의 합계가 너무 큽니다.");
+  if (!Number.isFinite(total)) throw RangeError(t('한 행의 합계가 너무 큽니다.'));
   return total;
 }
 export const percentage = (value: number, total: number) => (total ? compact((value / total) * 100) : 0);
@@ -61,11 +62,11 @@ export function shiftShares(values: ColumnValue[], indices: number[], delta: num
  * Preserve their relative weights and the row total. Data-sheet edits, in
  * contrast, always change the source amount directly. */
 export function setPercent(m: Chart, i: number, j: number, percent: number): Chart {
-  if (!Number.isFinite(percent) || percent < 0 || percent > 100) throw Error("비율은 0에서 100 사이로 입력하세요.");
+  if (!Number.isFinite(percent) || percent < 0 || percent > 100) throw Error(t('비율은 0에서 100 사이로 입력하세요.'));
   const groups = m.groups.slice(),
     group = groups[i],
     row = group.values;
-  if (row.length === 1 && percent !== 100) throw Error("비율을 나누려면 계열을 하나 더 추가하세요.");
+  if (row.length === 1 && percent !== 100) throw Error(t('비율을 나누려면 계열을 하나 더 추가하세요.'));
   const total = rowTotal(row) || 100;
   const rest = row.reduce((sum, c, k) => (k === j ? sum : sum + c.value), 0);
   const chosen = total * (percent / 100);

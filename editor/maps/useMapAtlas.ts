@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { divisionKey } from '../../src/maps/division-index'
 import { useEffect, useState } from 'react'
 import type { MapMark } from './map-preview'
@@ -33,7 +34,7 @@ export function useMapAtlas(m: MapMark) {
   return {
     ready,
     error: !ready && !!message,
-    notice: ready ? '' : message || (country ? '지역 경계를 불러오는 중…' : '하천 경계를 불러오는 중…'),
+    notice: ready ? '' : message || (country ? t('지역 경계를 불러오는 중…') : t('하천 경계를 불러오는 중…')),
     retry: () => retry((x) => x + 1),
   }
 }

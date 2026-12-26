@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { latticeLayout, latticeProject } from '../../src/chemistry/lattice-geometry'
 import { canLink, linkAtoms } from '../../src/chemistry/lattice-edit'
 import { degrees, rad } from '../../src/earth/orbit-geometry'
@@ -37,7 +38,7 @@ export function latticeHandles(m: LatticeNetworkMark, base: Path) {
       bonds.push({
         ...mid,
         focus,
-        label: title + ' 결합',
+        label: tr('{0} 결합', title),
         cursor: 'move',
         drag: move([a.i, b.i]),
         visual: { kind: 'latticeBond', length, angle },
@@ -48,7 +49,7 @@ export function latticeHandles(m: LatticeNetworkMark, base: Path) {
         focus,
         showFor: [focus],
         cursor: 'ns-resize',
-        label: title + ' 굵기',
+        label: tr('{0} 굵기', title),
         visual: { kind: 'latticeWidth', angle, length, width: w * k },
         drag: (u, v) => [
           [[...base, 'bonds', i, 'strokeWidth'], Math.max(0.1, round(w + (2 * (u * gx + v * gy)) / k))],
@@ -59,7 +60,7 @@ export function latticeHandles(m: LatticeNetworkMark, base: Path) {
       const { x, y, i, node, style, r } = q
       const focus = 'nodes:' + i + ':' + index,
         showFor = [focus],
-        title = (m.layers ? index + 1 + '층 ' : '') + node.id
+        title = (m.layers ? tr('{0}층 ', index + 1) : '') + node.id
       const neighbours = links
         .flatMap(({ a, b }) => (a === q ? [b] : b === q ? [a] : []))
         .map((v) => ({ x: v.x - x, y: v.y - y }))
@@ -67,7 +68,7 @@ export function latticeHandles(m: LatticeNetworkMark, base: Path) {
         x,
         y,
         cursor: 'move',
-        label: title + ' 입자',
+        label: tr('{0} 입자', title),
         focus,
         drag: move([i]),
         visual: { kind: 'latticeSite', r, x: node.x, y: node.y, neighbours },
@@ -86,7 +87,7 @@ export function latticeHandles(m: LatticeNetworkMark, base: Path) {
           angle: 0,
           d: 'M' + [x, y] + 'L' + [to.x, to.y],
           outline: target ? circle(target, target.r) : undefined,
-          text: target ? node.id + ' – ' + target.node.id : '같은 층의 다른 입자에 연결',
+          text: target ? node.id + ' – ' + target.node.id : tr('같은 층의 다른 입자에 연결'),
         }
         const result = target && linkAtoms(m, i, target.i)
         return { preview, apply: result ? { mark: result.next, part: result.key + ':' + index } : undefined }
@@ -96,7 +97,7 @@ export function latticeHandles(m: LatticeNetworkMark, base: Path) {
         y,
         focus,
         showFor,
-        label: title + ' 결합 추가',
+        label: tr('{0} 결합 추가', title),
         cursor: 'crosshair',
         visual: { kind: 'flowPort', angle: 0, radius: r },
         drag: () => [],
@@ -108,14 +109,14 @@ export function latticeHandles(m: LatticeNetworkMark, base: Path) {
         y: y - r,
         focus,
         showFor,
-        label: title + ' 반지름',
+        label: tr('{0} 반지름', title),
         cursor: 'ns-resize',
         visual: { kind: 'cellRadius', angle: -90, r },
         drag: (_, v) => [[p, Math.max(0.1, round(style.radius - v / k))]],
       })
       if (node.label)
         detail.push(
-          offsetGrip(node.label, q, fs, [...base, 'nodes', i, 'label'], focus, title + ' 표기', 0, -r - fs * 0.75),
+          offsetGrip(node.label, q, fs, [...base, 'nodes', i, 'label'], focus, tr('{0} 표기', title), 0, -r - fs * 0.75),
         )
     }
   }
@@ -128,7 +129,7 @@ export function latticeHandles(m: LatticeNetworkMark, base: Path) {
     y: box.top,
     focus,
     showFor,
-    label: '결합망 크기',
+    label: tr('결합망 크기'),
     cursor: 'nesw-resize',
     visual: { kind: 'latticeScale', angle: angle / rad, length, value: k },
     drag: (u, v) => [
@@ -146,7 +147,7 @@ export function latticeHandles(m: LatticeNetworkMark, base: Path) {
     ...origin,
     focus,
     showFor,
-    label: '결합망 회전',
+    label: tr('결합망 회전'),
     cursor: 'grab',
     visual: { kind: 'rotate', angle: rotation - 90, value: rotation },
     drag: (u, v, shift) => {
@@ -172,7 +173,7 @@ export function latticeHandles(m: LatticeNetworkMark, base: Path) {
       y: sheet.mid.y + d.y,
       focus: 'layers',
       showFor,
-      label: '층간 거리',
+      label: tr('층간 거리'),
       cursor: 'move',
       visual: { kind: 'latticeLayer', dx: d.x, dy: d.y, length: Math.hypot(d.x, d.y), count },
       drag: step([...base, 'layers'], l),
@@ -183,7 +184,7 @@ export function latticeHandles(m: LatticeNetworkMark, base: Path) {
         y: sheet.mid.y + d.y + st.y,
         focus: 'layers',
         showFor,
-        label: '짝수 층 어긋남',
+        label: tr('짝수 층 어긋남'),
         cursor: 'move',
         visual: { kind: 'latticeLayer', dx: st.x, dy: st.y, length: Math.hypot(st.x, st.y), count, stagger: true },
         drag: step([...base, 'layers', 'stagger'], l.stagger ?? { x: 0, y: 0 }),
@@ -191,7 +192,7 @@ export function latticeHandles(m: LatticeNetworkMark, base: Path) {
   }
   if (m.caption)
     controls.push({
-      ...offsetGrip(m.caption, caption, fs, [...base, 'caption'], 'diagram', '결합망 제목', 0, fs * 0.86),
+      ...offsetGrip(m.caption, caption, fs, [...base, 'caption'], 'diagram', tr('결합망 제목'), 0, fs * 0.86),
       showFor: undefined,
     })
   return [...bonds, ...balls, ...controls, ...detail]

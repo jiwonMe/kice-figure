@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useMemo } from 'react'
 import {
   ArrowDown,
@@ -50,17 +51,17 @@ export function offersDataTab(doc: Document, id: string) {
 }
 
 function layerTitle(m: RecordNode, id: string) {
-  if (!id) return '아트보드'
-  if (m.type === 'probabilityKit' && m.name) return m.name
+  if (!id) return t('아트보드')
+  if (m.type === 'probabilityKit' && m.name) return t(m.name)
   if (isLinked(m)) return m.name || m.parameters.spec.title
-  if (m.type === 'bubbleChart' && m.dotRadius) return '산점도'
+  if (m.type === 'bubbleChart' && m.dotRadius) return t('산점도')
   if (m.type === 'signalPlot') return signalName(m as SignalPlotMark)
   if (
     (m.type === 'glassware' && m.vessels?.length === 1) ||
     (['group', 'drawingGuide', 'contourDrawing'].includes(m.type) && !m.name)
   )
     return label(m, Number(id.split('.').at(-1)))
-  return names[m.type] ?? m.type ?? '아트보드'
+  return names[m.type] ? t(names[m.type]) : m.type ?? t('아트보드')
 }
 
 type Props = {
@@ -95,26 +96,28 @@ export function InspectorHeader({
   const title = layerTitle(m, id)
   const target = useMemo(() => {
     if (dataTab || resize) return
-    if (focusWire) return '도선 구간'
+    if (focusWire) return t('도선 구간')
     if (!focusPart) return
     if (m.type === 'circuit') return focusPart
-    return partHandles(doc, { id, focusPart })[0]?.label?.replace(/ (이동|조절)$/, '') || '선택한 부분'
+    return partHandles(doc, { id, focusPart })[0]
+      ?.label?.replace(/ (이동|조절)$| (move|adjust)$/i, '')
+      .replace(/^(?:move|adjust) (.)/i, (_, first: string) => first.toUpperCase()) || t('선택한 부분')
   }, [doc, id, focusPart, focusWire, resize, dataTab])
   return (
     <>
       <div className="tabs">
         <button aria-pressed={!dataTab} className={!dataTab ? 'active' : ''} onClick={() => switchTab(false)}>
           <SlidersHorizontal />
-          속성
+          {t('속성')}
         </button>
         {hasData && (
           <button aria-pressed={dataTab} className={dataTab ? 'active' : ''} onClick={() => switchTab(true)}>
             <Database />
-            데이터
+            {t('데이터')}
           </button>
         )}
         <PropertyTools />
-        <button data-ui-hint="JSON 편집" aria-label="JSON 편집" onClick={() => action('json')}>
+        <button data-ui-hint={t('JSON 편집')} aria-label={t('JSON 편집')} onClick={() => action('json')}>
           <CodeXml />
         </button>
       </div>
@@ -129,8 +132,8 @@ export function InspectorHeader({
           {target && (
             <button
               type="button"
-              aria-label="부분 선택 해제"
-              data-ui-hint={target + ' · 전체 속성으로 돌아가기'}
+              aria-label={t('부분 선택 해제')}
+              data-ui-hint={t('{0} · 전체 속성으로 돌아가기', target)}
               onClick={clear}
             >
               <ChevronLeft />
@@ -140,44 +143,44 @@ export function InspectorHeader({
         </div>
         {toggleFrame && (
           <button
-            aria-label="레이어 크기 조절"
+            aria-label={t('레이어 크기 조절')}
             aria-pressed={resize}
-            data-ui-hint="레이어 크기 조절"
+            data-ui-hint={t('레이어 크기 조절')}
             aria-description="S"
             className="frame-toggle"
             onClick={toggleFrame}
           >
             <Maximize2 />
-            <em>{resize ? '조절 완료' : '위치·크기'}</em>
+            <em>{resize ? t('조절 완료') : t('위치·크기')}</em>
           </button>
         )}
         {id && (
           <DropdownMenu>
-            <DropdownMenuTrigger aria-label="레이어 메뉴">
+            <DropdownMenuTrigger aria-label={t('레이어 메뉴')}>
               <Ellipsis />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onSelect={() => action('copy')}>
                 <Copy />
-                복제
+                {t('복제')}
               </DropdownMenuItem>
               {arrange && (
                 <DropdownMenuItem onSelect={arrange}>
                   <LayoutGrid />
-                  비교·선택지 배치
+                  {t('비교·선택지 배치')}
                 </DropdownMenuItem>
               )}
               <DropdownMenuItem onSelect={() => action('up')}>
                 <ArrowUp />
-                앞으로
+                {t('앞으로')}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => action('down')}>
                 <ArrowDown />
-                뒤로
+                {t('뒤로')}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => action('delete')}>
                 <Trash2 />
-                {focusWire ? '도선 구간 삭제' : '삭제'}
+                {focusWire ? t('도선 구간 삭제') : t('삭제')}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

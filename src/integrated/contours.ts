@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import svgpath from "svgpath";
 import type {ContourDrawingMark, DrawingContour} from "../drawing/contour-types.js";
 import type {CurveKnot} from "../graphics/cubic.js";
@@ -53,7 +54,7 @@ export function drawing(name: string, paths: Stroke[]): ContourDrawingMark {
           knots.push({...point(s[3], s[4]), in: point(2 * (s[1] - s[3]) / 3, 2 * (s[2] - s[4]) / 3)});
           break;
         case "Z": case "z": finish(true); break;
-        default: throw Error("지원하지 않는 경로 명령 " + s[0]);
+        default: throw Error(t('지원하지 않는 경로 명령 {0}', s[0]));
       }
     });
     finish();

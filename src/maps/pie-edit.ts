@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {mapItems, pinIndex} from "./map-labels.js";
 import {placeKey, placeStationCharts} from "./station-layout.js";
 import {mapRound} from "./map-edit.js";
@@ -56,18 +57,18 @@ export function pieData(m: MapObject, ids: string[]) {
 export function pastePies(m: MapObject, ids: string[], input: string) {
   const cols = m.pieStyle?.series.length;
   if (!cols || !ids.length || ids.some((id) => !m.pins?.[pinIndex(id)]?.pie))
-    throw Error("원그래프를 먼저 선택하세요.");
+    throw Error(t('원그래프를 먼저 선택하세요.'));
   const cells = parseClipboard(input, input.includes("\t") ? "\t" : ",");
-  if (cells.length !== ids.length) throw Error("선택 순서에 맞춰 " + ids.length + "행을 입력하세요.");
+  if (cells.length !== ids.length) throw Error(t('선택 순서에 맞춰 {0}행을 입력하세요.', ids.length));
   const table = cells.map((row, i) => {
-    if (row.length !== cols) throw Error(i + 1 + "행에 항목 " + cols + "개가 필요합니다.");
+    if (row.length !== cols) throw Error(t('{0}행에 항목 {1}개가 필요합니다.', i + 1, cols));
     return row.map((text, j) => {
       const raw = text
         .trim()
         .replace(/%$/, "")
         .replace(/^(\d{1,3})(,\d{3})+(\.\d+)?$/, (v) => v.replaceAll(",", ""));
       if (!raw || !Number.isFinite(+raw) || +raw < 0)
-        throw Error(i + 1 + "행 " + (j + 1) + "열에 0 이상의 수를 넣으세요.");
+        throw Error(t('{0}행 {1}열에 0 이상의 수를 넣으세요.', i + 1, (j + 1)));
       return +raw;
     });
   });

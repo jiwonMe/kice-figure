@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useId, useRef, useState } from 'react'
 import { ContextMenu } from 'radix-ui'
 import { RotateCcw } from 'lucide-react'
@@ -52,7 +53,7 @@ export function LabDial({
   const parsed = draft === undefined ? value : numericExpression(draft)
   const invalid = parsed === undefined || !Number.isFinite(parsed)
   const label = (n: number) => (unit ? n + ' ' + unit : String(n))
-  const hint = [description, min + ' – ' + label(max), reference === undefined ? '' : '기준 ' + label(reference)]
+  const hint = [description, min + ' – ' + label(max), reference === undefined ? '' : t('기준 {0}', label(reference))]
     .filter(Boolean)
     .join(' · ')
   const position = (v: number) => Math.min(100, Math.max(0, ((v - min) / (max - min)) * 100)) + '%'
@@ -91,9 +92,9 @@ export function LabDial({
           <ContextMenu.Trigger asChild>
             <button
               className="lab-scrub"
-              aria-label={name + ' 수치 편집'}
+              aria-label={t('{0} 수치 편집', name)}
               data-ui-hint={hint}
-              aria-description="클릭해 입력 · 좌우로 드래그 · Shift 10배 · Alt 미세 조절 · 우클릭으로 값 복원"
+              aria-description={t('클릭해 입력 · 좌우로 드래그 · Shift 10배 · Alt 미세 조절 · 우클릭으로 값 복원')}
               onClick={(e) => {
                 if (!e.detail) input.current?.focus()
               }}
@@ -146,18 +147,18 @@ export function LabDial({
             <ContextMenu.Content className="lab-dial-menu" collisionPadding={8}>
               <ContextMenu.Label>{name}</ContextMenu.Label>
               <ContextMenu.Item disabled={!modified} onSelect={() => change(initial)}>
-                초깃값 복원 <span>{label(initial)}</span>
+                {t('초깃값 복원 ')}<span>{label(initial)}</span>
               </ContextMenu.Item>
               {reference !== undefined && (
                 <ContextMenu.Item disabled={reference === value} onSelect={() => change(reference)}>
-                  기준값 적용 <span>{label(reference)}</span>
+                  {t('기준값 적용 ')}<span>{label(reference)}</span>
                 </ContextMenu.Item>
               )}
               <ContextMenu.Item disabled={value === min} onSelect={() => change(min)}>
-                최솟값 <span>{label(min)}</span>
+                {t('최솟값 ')}<span>{label(min)}</span>
               </ContextMenu.Item>
               <ContextMenu.Item disabled={value === max} onSelect={() => change(max)}>
-                최댓값 <span>{label(max)}</span>
+                {t('최댓값 ')}<span>{label(max)}</span>
               </ContextMenu.Item>
             </ContextMenu.Content>
           </ContextMenu.Portal>
@@ -166,8 +167,8 @@ export function LabDial({
           <button
             type="button"
             className="lab-restore"
-            aria-label={name + ' 초기화'}
-            data-ui-hint={'초깃값 ' + label(initial) + ' 복원'}
+            aria-label={t('{0} 초기화', name)}
+            data-ui-hint={t('초깃값 {0} 복원', label(initial))}
             onClick={() => change(initial)}
           >
             <RotateCcw />
@@ -181,7 +182,7 @@ export function LabDial({
             inputMode="decimal"
             data-number={field}
             role="spinbutton"
-            aria-label={name + ' 수치'}
+            aria-label={t('{0} 수치', name)}
             value={draft ?? (digits === undefined ? String(value) : value.toFixed(digits))}
             aria-valuemin={min}
             aria-valuemax={max}
@@ -238,7 +239,7 @@ export function LabDial({
           <i style={{ left: position(reference) }} aria-hidden="true" />
         )}
       </div>
-      {invalid && <small role="status">숫자나 계산식을 입력하세요</small>}
+      {invalid && <small role="status">{t('숫자나 계산식을 입력하세요')}</small>}
     </div>
   )
 }

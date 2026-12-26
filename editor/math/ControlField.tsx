@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { Slider } from '@/components/ui/slider'
 import { sliderValue } from '../../src/math/parameters'
 import './parameters.css'
@@ -31,7 +32,7 @@ export function ControlField({ field, raw, change }: Props) {
   }
   return (
     <>
-      <label className="mc-parameter-input" data-ui-hint={name + ' · 좌우로 끌기 · Shift 10배 · Alt 정밀 조절'}>
+      <label className="mc-parameter-input" data-ui-hint={t('{0} · 좌우로 끌기 · Shift 10배 · Alt 정밀 조절', name)}>
         <span
           className="mc-parameter-grip"
           onPointerDown={(e) => {
@@ -85,7 +86,7 @@ export function ControlField({ field, raw, change }: Props) {
       {range && (
         <div className="mc-param-track">
           <Slider
-            aria-label={name + ' 조절'}
+            aria-label={t('{0} 조절', name)}
             min={range.lo}
             max={range.hi}
             step="any"
@@ -99,7 +100,7 @@ export function ControlField({ field, raw, change }: Props) {
           />
           <div>
             <span>{range.lo}</span>
-            <span>{range.step}씩</span>
+            <span>{t('{0}씩', range.step)}</span>
             <span>{range.hi}</span>
           </div>
         </div>

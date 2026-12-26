@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { rigHandles } from './rig-handles'
 import { apparatusLabelY } from '../../src/apparatus/rig-geometry'
 import { apparatusLayout } from '../../src/apparatus/apparatus-geometry'
@@ -55,7 +56,7 @@ export function apparatusHandles(m: ApparatusSceneMark, base: Path) {
     layer.push({
       ...center,
       focus,
-      label: name + ' 장치',
+      label: tr('{0} 장치', name),
       cursor: 'move',
       drag,
       visual: { kind: 'deviceBody', d: outline, ...center, support: u.support, width: u.width, height: u.height },
@@ -86,37 +87,37 @@ export function apparatusHandles(m: ApparatusSceneMark, base: Path) {
         focus,
         showFor,
         cursor: 'grab',
-        label: name + ' 기울기',
+        label: tr('{0} 기울기', name),
         visual: { kind: 'rotate', angle: -angle + (meter ? 180 : 0), value: angle },
         grab: (x, y) => adjust(moved(tip, x, y)),
         drag: adjust(tip),
         nudge: (x, y) => [[[...p, 'angle'], round(degrees(angle + x - y))]],
       })
       if (meter) {
-        edge(tip, '길이', 180 - angle, u.height, (x, y) => change('height', len(pivot, moved(tip, x, y))))
-        edge(f.body(1, 0.36), '너비', 90 - angle, u.width, (x, y) =>
+        edge(tip, tr('길이'), 180 - angle, u.height, (x, y) => change('height', len(pivot, moved(tip, x, y))))
+        edge(f.body(1, 0.36), tr('너비'), 90 - angle, u.width, (x, y) =>
           change(
             'width',
             u.width + 2 * (x * Math.sin((angle * Math.PI) / 180) + y * Math.cos((angle * Math.PI) / 180)),
           ),
         )
       } else {
-        edge(f.pins.jack, '마이크 길이', 180 - angle, u.width, (x, y) =>
+        edge(f.pins.jack, tr('마이크 길이'), 180 - angle, u.width, (x, y) =>
           change('width', len(center, moved(f.pins.jack, x, y)) / 0.58),
         )
-        edge(center, '높이', 90, u.height, (_, y) => change('height', u.height - y / 0.745))
+        edge(center, tr('높이'), 90, u.height, (_, y) => change('height', u.height - y / 0.745))
       }
     } else if (u.kind !== 'metalSphere' && u.kind !== 'chargingRod') {
       const pc = u.kind === 'laptop'
       if (u.kind !== 'stand' && u.kind !== 'pulley') {
         const h = u.kind === 'magnet' ? 0.714 : 0.5
-        edge(pc ? f.lid(1, 0.5) : at(1, h), '너비', 0, u.width, (x) => change('width', u.width + 2 * x))
+        edge(pc ? f.lid(1, 0.5) : at(1, h), tr('너비'), 0, u.width, (x) => change('width', u.width + 2 * x))
       }
       if (u.kind !== 'floor' && u.kind !== 'ceiling') {
         const side = u.kind === 'magnet' || u.kind === 'cylinder' || u.kind === 'scale' ? 0.25 : 0.5
         const post = u.kind === 'stand'
         if (u.kind !== 'pulley' && u.kind !== 'springScale')
-          edge(pc ? seat : at(side, u.hang ? 0 : 1), '높이', 90, u.height, (_, y) =>
+          edge(pc ? seat : at(side, u.hang ? 0 : 1), tr('높이'), 90, u.height, (_, y) =>
             change(
               'height',
               Math.max(post && f.rig?.kind === 'stand' ? f.rig.altitude : 0.1, u.height + (u.hang ? y : -y)),
@@ -124,10 +125,10 @@ export function apparatusHandles(m: ApparatusSceneMark, base: Path) {
           )
       }
       if (u.legs)
-        edge({ ...at(0.925, 0, 0.046), y: at(0.925, 0, 0.046).y + u.legs }, '다리 길이', 90, u.legs, (_, y) =>
+        edge({ ...at(0.925, 0, 0.046), y: at(0.925, 0, 0.046).y + u.legs }, tr('다리 길이'), 90, u.legs, (_, y) =>
           change('legs', u.legs! + y),
         )
-      if (pc) edge(f.lid(0, 1), '화면 경사', 0, f.tilt, (x) => [[[...p, 'tilt'], round(f.tilt + x)]])
+      if (pc) edge(f.lid(0, 1), tr('화면 경사'), 0, f.tilt, (x) => [[[...p, 'tilt'], round(f.tilt + x)]])
       if (u.depth) {
         const d = u.depth,
           q = pc ? at(1, 0, 1) : at(u.backWidth ? 0 : d.x > 0 ? 1 : 0, 1, 1)
@@ -136,7 +137,7 @@ export function apparatusHandles(m: ApparatusSceneMark, base: Path) {
           focus,
           showFor,
           cursor: 'move',
-          label: name + ' 뒷모서리',
+          label: tr('{0} 뒷모서리', name),
           visual: { kind: 'deviceDepth', dx: d.x, dy: d.y },
           drag: (u, v, shift) => {
             let q = moved(d, u, v)
@@ -157,7 +158,7 @@ export function apparatusHandles(m: ApparatusSceneMark, base: Path) {
           ...mid,
           focus,
           showFor,
-          label: name + ' ' + (k ? '파면 간격 ' + k : '첫 파면'),
+          label: name + ' ' + (k ? tr('파면 간격 {0}', k) : tr('첫 파면')),
           cursor: 'ew-resize',
           visual: { kind: 'soundArc', ...mid, d, sign, pitch, gap: !k, primary: !k || k === f.arcs.length - 1 },
           drag: (x) => [
@@ -173,7 +174,7 @@ export function apparatusHandles(m: ApparatusSceneMark, base: Path) {
             focus,
             showFor,
             cursor: 'grab',
-            label: name + ' 소리 퍼짐각',
+            label: tr('{0} 소리 퍼짐각', name),
             visual: {
               kind: 'soundSpread',
               angle: -directionOf(a.center, a.end),
@@ -197,22 +198,22 @@ export function apparatusHandles(m: ApparatusSceneMark, base: Path) {
           })
       }
     if (u.backWidth && u.depth) {
-      edge(at(1, 1, 1), '뒷변 너비', 0, u.backWidth, (x) => change('backWidth', u.backWidth! + 2 * x))
+      edge(at(1, 1, 1), tr('뒷변 너비'), 0, u.backWidth, (x) => change('backWidth', u.backWidth! + 2 * x))
     }
     handles.push(...extras.items)
     labels.push(...extras.labels)
     if (u.label)
       labels.push(
-        offsetGrip(u.label, target, fs, [...p, 'label'], focus, name + ' 표기', 0, apparatusLabelY(u, fs)),
+        offsetGrip(u.label, target, fs, [...p, 'label'], focus, tr('{0} 표기', name), 0, apparatusLabelY(u, fs)),
       )
     if (u.caption)
-      labels.push(offsetGrip(u.caption, f.base, fs, [...p, 'caption'], focus, name + ' 설명', 0, fs * 0.81))
+      labels.push(offsetGrip(u.caption, f.base, fs, [...p, 'caption'], focus, tr('{0} 설명', name), 0, fs * 0.81))
   }
   for (const [i, { cable: c, knots }] of cables.entries()) {
     const p = [...base, 'cables', i],
       focus = 'cables:' + c.id,
       key = 'knots:' + i,
-      name = c.id + ' 연결선'
+      name = tr('{0} 연결선', c.id)
     const segments = knots.slice(1).map((b, j) => {
       const a = knots[j]
       return directedCurve({ id: c.id, from: '', to: '', out: a.out, in: b.in }, a, b, fs)
@@ -267,7 +268,7 @@ export function apparatusHandles(m: ApparatusSceneMark, base: Path) {
       }
       plugs.push({
         ...grip.knots[j],
-        label: name + (j ? ' 끝 단자' : ' 시작 단자'),
+        label: name + (j ? tr(' 끝 단자') : tr(' 시작 단자')),
         drag,
         nudge: (x, y) => [[[...p, side], moved(q, x, y)]],
         visual: {

@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {cellValue, editCells, replaceText, selectionRect, type GridCell, type CellGrid} from "../table-compose.js";
 import type {TableMark} from "../table-types.js";
 import {seriesValue} from "./fill.js";
@@ -34,7 +35,7 @@ export function extendSelection(
 ): Extension | undefined {
   if (!selection.length) return;
   const rect = selectionRect(selection);
-  if (!rect.full) throw Error("한 덩어리로 붙은 셀을 선택하세요.");
+  if (!rect.full) throw Error(tr('한 덩어리로 붙은 셀을 선택하세요.'));
   const vertical = axis === "row";
   const cross = vertical ? "col" : "row",
     crossSpan = vertical ? "colSpan" : "rowSpan",
@@ -49,7 +50,7 @@ export function extendSelection(
   const from = back ? start - 1 : stop;
   const cell = (n: number, k: number) => {
     const q = vertical ? grid.map[n][k] : grid.map[k][n];
-    if (!q) throw Error("거리표의 빈 영역까지 채울 수 없어요.");
+    if (!q) throw Error(tr('거리표의 빈 영역까지 채울 수 없어요.'));
     return q;
   };
   const last = cell(to, endCross - 1);
@@ -60,8 +61,8 @@ export function extendSelection(
   for (let k = rect[cross]; k < endCross; ) {
     const breadth = cell(start, k)[crossSpan];
     function check(q: GridCell) {
-      if (q[cross] !== k || q[crossSpan] !== breadth) throw Error("병합한 셀의 범위가 달라 채울 수 없어요.");
-      if (typeof q.cell === "object" && !("text" in q.cell)) throw Error("분수와 대각선 칸은 따로 입력하세요.");
+      if (q[cross] !== k || q[crossSpan] !== breadth) throw Error(tr('병합한 셀의 범위가 달라 채울 수 없어요.'));
+      if (typeof q.cell === "object" && !("text" in q.cell)) throw Error(tr('분수와 대각선 칸은 따로 입력하세요.'));
       return q;
     }
     const sample: GridCell[] = [];
@@ -75,7 +76,7 @@ export function extendSelection(
     for (let n = from, i = 0; step * (until - n) >= 0; i++) {
       const q = check(cell(n, k)),
         edge = q[axis] + (back ? 0 : q[span] - 1);
-      if (step * (edge - until) > 0) throw Error("병합한 셀의 끝까지 끌어 주세요.");
+      if (step * (edge - until) > 0) throw Error(tr('병합한 셀의 끝까지 끌어 주세요.'));
       const value = seq.at(i),
         previous = cellValue(q.cell);
       if (previous && previous !== value) overwrite++;

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { KeyboardEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { navigate, paired } from './selection'
@@ -123,11 +124,11 @@ export function tableKey(s: TableSession, e: KeyboardEvent, fromSheet = false) {
     const commands: Record<string, () => void> = {
       KeyM: s.merge,
       KeyS: () =>
-        s.m.pairs ? s.note('거리표는 행과 열이 함께 늘어납니다. Alt + Insert를 누르세요.') : s.open('split'),
+        s.m.pairs ? s.note(t('거리표는 행과 열이 함께 늘어납니다. Alt + Insert를 누르세요.')) : s.open('split'),
       KeyW: () => s.size('col', 'equal'),
       KeyH: () => s.size('row', 'equal'),
       KeyL: () =>
-        s.m.choices ? s.note('선택지 표의 구분선은 선택지 설정에서 바꿀 수 있어요.') : s.borderPanel(true),
+        s.m.choices ? s.note(t('선택지 표의 구분선은 선택지 설정에서 바꿀 수 있어요.')) : s.borderPanel(true),
       KeyC: () => s.color.current?.click(),
       KeyA: () => s.fill(),
     }

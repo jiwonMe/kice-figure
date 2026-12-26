@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { useState, useRef, useLayoutEffect, useEffect, type KeyboardEvent } from 'react'
 import { fillInside } from '../../src/math/fill-controls'
 import { construct, ready, type Hit, type Tool } from '../../src/math/construction'
@@ -67,10 +68,10 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
   function discard(fn: () => void) {
     if (!changed) return fn()
     ask({
-      title: formula.dirty ? '적용하지 않은 함수가 있습니다' : '적용하지 않은 원문이 있습니다',
-      body: formula.dirty ? '함수식과 정의역의 변경을 버리고 마지막 작도로 돌아갑니다.'
-        : '편집한 원문을 버리고 마지막으로 그려진 작도로 돌아갑니다.',
-      accept: formula.dirty ? '함수 변경 버리기' : '원문 변경 버리기',
+      title: formula.dirty ? tr('적용하지 않은 함수가 있습니다') : tr('적용하지 않은 원문이 있습니다'),
+      body: formula.dirty ? tr('함수식과 정의역의 변경을 버리고 마지막 작도로 돌아갑니다.')
+        : tr('편집한 원문을 버리고 마지막으로 그려진 작도로 돌아갑니다.'),
+      accept: formula.dirty ? tr('함수 변경 버리기') : tr('원문 변경 버리기'),
       ok: () => {
         if (formula.dirty) formula.cancel()
         write(undefined)
@@ -82,9 +83,9 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
   function requestClose() {
     if (!d.dirty && !changed && !d.busy) return close()
     ask({
-      title: '수학 작도를 닫을까요?',
-      body: '이 창에서 바꾼 내용이 도판에 반영되지 않습니다.',
-      accept: '변경 버리기',
+      title: tr('수학 작도를 닫을까요?'),
+      body: tr('이 창에서 바꾼 내용이 도판에 반영되지 않습니다.'),
+      accept: tr('변경 버리기'),
       ok: close,
     })
   }
@@ -172,13 +173,10 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     }
     if (next.affected.length)
       ask({
-        title: '연결된 요소도 삭제할까요?',
+        title: tr('연결된 요소도 삭제할까요?'),
         body:
-          next.affected.slice(0, 10).join(', ') +
-          ' 등 ' +
-          next.affected.length +
-          '개가 선택한 요소에 연결되어 있습니다.',
-        accept: '함께 삭제',
+          tr('{0} 등 {1}개가 선택한 요소에 연결되어 있습니다.', next.affected.slice(0, 10).join(', '), next.affected.length),
+        accept: tr('함께 삭제'),
         ok: run,
       })
     else run()
@@ -214,11 +212,11 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     )
       return finish(tool, hits)
     if (tool === 'intersect' && !hit.id) {
-      d.report('교점이나 선 위를 클릭하세요. 좌표축도 선택할 수 있습니다.')
+      d.report(tr('교점이나 선 위를 클릭하세요. 좌표축도 선택할 수 있습니다.'))
       return
     }
     if (hit.id && hits.some((h) => hit.id === h.id)) {
-      d.report('같은 요소를 선택했어요. 다른 점이나 선을 클릭하세요.')
+      d.report(tr('같은 요소를 선택했어요. 다른 점이나 선을 클릭하세요.'))
       return
     }
     if (tool === 'point' && hit.id && pointKinds.has(d.source.byId.get(hit.id)?.kind ?? '')) {

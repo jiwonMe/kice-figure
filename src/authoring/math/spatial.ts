@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {sectionExpression} from "../../math/sections/expression.js";
 import {sectionGeometry, sample} from "../../math/sections/geometry.js";
 import {sectionCaptions} from "../../math/sections/labels.js";
@@ -30,17 +31,17 @@ export const section = defineTool({
     limits: flag("구간과 보조선 표시", true),
   },
   draw({section, expression, start, end, slice, cut, formula, limits}) {
-    ensure(end - start >= 0.04, "구간 끝을 구간 시작보다 0.04 이상 크게 정하세요.");
-    ensure(!/k/i.test(expression), "식에 있는 k를 수로 바꿔 주세요.");
+    ensure(end - start >= 0.04, t('구간 끝을 구간 시작보다 0.04 이상 크게 정하세요.'));
+    ensure(!/k/i.test(expression), t('식에 있는 k를 수로 바꿔 주세요.'));
     const f = sectionExpression(expression);
     const values = sample(start, end, 300, (x) => f.value(x, 1)),
       peak = Math.max(...values);
     ensure(
       peak >= 0.001 && peak < 1e5 && values.every((v) => Number.isFinite(v) && v >= -1e-9),
-      "단면의 길이가 구간 전체에서 0 이상이고 유한해야 합니다.",
+      t('단면의 길이가 구간 전체에서 0 이상이고 유한해야 합니다.'),
     );
     const span = Math.max(0, end) - Math.min(0, start);
-    ensure((end - start) / span > 0.24, "구간 폭에 비해 원점이 너무 멉니다. 원점에 가까운 구간을 정해 주세요.");
+    ensure((end - start) / span > 0.24, t('구간 폭에 비해 원점이 너무 멉니다. 원점에 가까운 구간을 정해 주세요.'));
     const scale = 246 / span;
     const m: Solid = {
       type: "sectionSolid",
@@ -152,7 +153,7 @@ export const box = defineTool({
     const level = plane === "level",
       triangle = plane === "corner",
       diag = plane === "diagonal";
-    ensure(!tilt || tilt >= 16, "깊이 각도를 자동 또는 16° 이상으로 정하세요.");
+    ensure(!tilt || tilt >= 16, t('깊이 각도를 자동 또는 16° 이상으로 정하세요.'));
     const viewDegrees = tilt || viewAngle(width, depth, height, plane, ratio);
     const angle = (viewDegrees * Math.PI) / 180;
     const u = clean(0.72 * Math.cos(angle)),
@@ -162,7 +163,7 @@ export const box = defineTool({
     const view = frame(0, -height, width + x, y, 0.14);
     ensure(
       Math.min(width, 0.72 * depth, height) / Math.max(width + x, height + y) > 0.12,
-      "모서리 길이의 비가 너무 큽니다. 투영한 뒤 꼭짓점을 구별하기 어렵습니다.",
+      t('모서리 길이의 비가 너무 큽니다. 투영한 뒤 꼭짓점을 구별하기 어렵습니다.'),
     );
     const mm = 60,
       layout = new Placement(view, mm);

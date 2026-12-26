@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { SymbolLegendMark } from '../../src/diagrams/key-types'
 import { keyLayout, legendSymbols } from '../../src/diagrams/key-geometry'
 import { moveKeyEntry } from '../../src/diagrams/key-edit'
@@ -24,7 +25,7 @@ export function keyHandles(m: SymbolLegendMark, base: Path) {
       x: left + span / 2,
       y: midY,
       focus,
-      label: name + '범례 이동',
+      label: t('{0}범례 이동', name),
       cursor: 'move',
       visual: { kind: 'annotation', width: span, height: h },
       drag: move,
@@ -41,7 +42,7 @@ export function keyHandles(m: SymbolLegendMark, base: Path) {
         x,
         y,
         focus,
-        label: name + legendSymbols[e.symbol] + ' 순서',
+        label: t('{0}{1} 순서', name, t(legendSymbols[e.symbol])),
         cursor: 'grab',
         visual: { kind: 'legendSort', horizontal: !!horizontal, size: symbol, rank: i + 1 },
         drag: reorder,
@@ -58,7 +59,7 @@ export function keyHandles(m: SymbolLegendMark, base: Path) {
       focus,
       showFor,
       cursor: 'ew-resize',
-      label: name + '기호 크기',
+      label: t('{0}기호 크기', name),
       visual: { kind: 'deviceEdge', angle: 180, value: symbol },
       drag: (dx) => [[[...base, 'entries', i, 'size'], Math.max(0.1, round(symbol - 2 * dx))]],
     })
@@ -69,7 +70,7 @@ export function keyHandles(m: SymbolLegendMark, base: Path) {
         focus,
         showFor,
         cursor: 'ns-resize',
-        label: name + '견본 높이',
+        label: t('{0}견본 높이', name),
         visual: { kind: 'deviceEdge', angle: 90, value: r.symbolHeight },
         drag: (_dx, dy) => [[[...base, 'entries', i, 'height'], Math.max(0.1, round(r.symbolHeight + 2 * dy))]],
       })
@@ -79,7 +80,7 @@ export function keyHandles(m: SymbolLegendMark, base: Path) {
       focus,
       showFor,
       cursor: 'ew-resize',
-      label: name + '설명 들여쓰기',
+      label: t('{0}설명 들여쓰기', name),
       visual: { kind: 'deviceEdge', angle: 0, value: indent },
       drag: (dx) => [[[...base, 'indent'], Math.max(0.1, round(indent + dx))]],
     })
@@ -90,7 +91,7 @@ export function keyHandles(m: SymbolLegendMark, base: Path) {
         focus,
         showFor,
         cursor: 'ew-resize',
-        label: name + '구분자 위치',
+        label: t('{0}구분자 위치', name),
         visual: { kind: 'curveKnot', smooth: true, index: i },
         drag: (dx) => [[[...base, 'separatorAt'], round(separatorAt + dx)]],
       })
@@ -101,7 +102,7 @@ export function keyHandles(m: SymbolLegendMark, base: Path) {
         focus,
         showFor,
         cursor: horizontal ? 'ew-resize' : 'ns-resize',
-        label: name + '항목 간격',
+        label: t('{0}항목 간격', name),
         visual: { kind: 'deviceEdge', angle: horizontal ? 0 : 90, value: spacing },
         drag: (a, b) => [[[...base, 'spacing'], Math.max(0, round(spacing + (horizontal ? a : b) / i))]],
       })
@@ -115,7 +116,7 @@ export function keyHandles(m: SymbolLegendMark, base: Path) {
         y: box.y + box.height / 2,
         focus: 'legend',
         cursor: 'ew-resize',
-        label: '범례 좌우 여백',
+        label: t('범례 좌우 여백'),
         visual: { kind: 'deviceEdge', angle: 0, value: px },
         drag: (dx) => [[[...base, 'frame', 'paddingX'], Math.max(0, round(px + dx))]],
       },
@@ -124,7 +125,7 @@ export function keyHandles(m: SymbolLegendMark, base: Path) {
         y: box.y,
         focus: 'legend',
         cursor: 'ns-resize',
-        label: '범례 상하 여백',
+        label: t('범례 상하 여백'),
         visual: { kind: 'deviceEdge', angle: 270, value: py },
         drag: (_dx, dy) => [[[...base, 'frame', 'paddingY'], Math.max(0, round(py - dy))]],
       },

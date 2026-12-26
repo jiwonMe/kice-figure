@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { placeColumnKey } from '../../src/workspace/chart-panels'
 import { orderColumnKey } from '../../src/charts/column-key'
 import { ArrowLeft, ArrowRight, Plus, Trash2 } from 'lucide-react'
@@ -28,7 +29,7 @@ import {
 
 export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: number; height: number } }) {
   const { mark: m, base, update, selectPart, focusPart, dataTab } = props
-  if (dataTab) return <Spreadsheet title="막대 데이터" sheet={columnSheet(m, base)} update={update} />
+  if (dataTab) return <Spreadsheet title={tr('막대 데이터')} sheet={columnSheet(m, base)} update={update} />
   const fields = controls(props),
     { num, set, text, choose, toggle, clear, change } = fields
   const l = columnLayout(m),
@@ -36,31 +37,31 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
   const key = focusPart && columnPart(m, focusPart) ? focusPart : 'chart'
   const { kind, i, j } = columnPart(m, key)!
   const seriesName = (k: number) => m.series[k].label?.text || m.series[k].id
-  const groupName = (k: number) => m.groups[k].label?.text || '범주 ' + (k + 1)
+  const groupName = (k: number) => m.groups[k].label?.text || tr('범주 {0}', (k + 1))
   const options: [string, string][] = [
-    ['chart', '그래프 전체'],
-    ['axes', '축과 눈금'],
+    ['chart', tr('그래프 전체')],
+    ['axes', tr('축과 눈금')],
   ]
-  if (kind === 'paint') options.push(['paint', '막대 그리기'])
-  if (m.legend) options.push(['legend', '범례'])
-  if (m.cut) options.push(['cut', '축 생략선'])
-  if (m.title) options.push(['title', '그래프 제목'])
-  if (m.valueTitle) options.push(['valueTitle', '수치축 제목'])
-  if (m.groupTitle) options.push(['groupTitle', '범주축 제목'])
-  m.series.forEach((_, k) => options.push(['series:' + k, '계열 · ' + seriesName(k)]))
+  if (kind === 'paint') options.push(['paint', tr('막대 그리기')])
+  if (m.legend) options.push(['legend', tr('범례')])
+  if (m.cut) options.push(['cut', tr('축 생략선')])
+  if (m.title) options.push(['title', tr('그래프 제목')])
+  if (m.valueTitle) options.push(['valueTitle', tr('수치축 제목')])
+  if (m.groupTitle) options.push(['groupTitle', tr('범주축 제목')])
+  m.series.forEach((_, k) => options.push(['series:' + k, tr('계열 · {0}', seriesName(k))]))
   groups.forEach(({ i, bars }) => {
-    options.push(['group:' + i, '범주 · ' + groupName(i)])
+    options.push(['group:' + i, tr('범주 · {0}', groupName(i))])
     for (const b of bars) options.push(['cell:' + i + ':' + b.j, groupName(i) + ' · ' + seriesName(b.j)])
   })
-  m.ticks?.forEach((t, k) => options.push(['tick:' + k, '눈금 · ' + (t.label?.text || t.at)]))
+  m.ticks?.forEach((t, k) => options.push(['tick:' + k, tr('눈금 · {0}', (t.label?.text || t.at))]))
   const stacked = stackedColumns(m)
   const percent = m.mode === 'percent'
   const allowPercent = !m.groups.some((g) => g.values.some((c) => c.value < 0))
   const layoutOptions: [string, string][] = [
-    ['grouped', '나란히'],
-    ['stacked', '누적'],
+    ['grouped', tr('나란히')],
+    ['stacked', tr('누적')],
   ]
-  if (allowPercent) layoutOptions.push(['percent', '100% 누적'])
+  if (allowPercent) layoutOptions.push(['percent', tr('100% 누적')])
   const placeLabel = (i: number, j: number, side: number) => {
     const bar = groups[i].bars[j]
     const cell = bar.cell
@@ -87,14 +88,14 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
         disabled={(kind === 'group' && groups.length === 1) || (kind === 'series' && m.series.length === 1)}
       >
         <Trash2 />
-        {kind === 'cell' ? '값 지우기' : options.find(([v]) => v === key)?.[1] + ' 삭제'}
+        {kind === 'cell' ? tr('값 지우기') : tr('{0} 삭제', options.find(([v]) => v === key)?.[1])}
       </button>
     </div>
   )
   const v = (i: number, j: number) => (
     <Numeric
       key={i + '-' + j}
-      name={kind === 'cell' ? (percent ? '원자료 값' : '막대 값') : seriesName(j)}
+      name={kind === 'cell' ? (percent ? tr('원자료 값') : tr('막대 값')) : seriesName(j)}
       value={m.groups[i].values[j].value}
       bounds={[percent ? 0 : -1e12, 1e12, 0.1]}
       change={(n, k) => update([[base, setColumnValue(m, i, j, n)]], k)}
@@ -102,10 +103,10 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
   )
   const style = (path: Path, s: ColumnStyle, k: number, inherit?: ColumnStyle) => (
     <>
-      {text([...path, 'fill'], '막대 채우기', inherit?.fill ?? columnInk[k % columnInk.length])}
-      {text([...path, 'stroke'], '막대 테두리', inherit?.stroke ?? 'black')}
-      {num([...path, 'strokeWidth'], '테두리 굵기', inherit?.strokeWidth ?? sw, 0, 30, 0.05)}
-      {inherit?.pattern && !s.pattern && <p className="science-help">계열의 무늬를 사용합니다.</p>}
+      {text([...path, 'fill'], tr('막대 채우기'), inherit?.fill ?? columnInk[k % columnInk.length])}
+      {text([...path, 'stroke'], tr('막대 테두리'), inherit?.stroke ?? 'black')}
+      {num([...path, 'strokeWidth'], tr('테두리 굵기'), inherit?.strokeWidth ?? sw, 0, 30, 0.05)}
+      {inherit?.pattern && !s.pattern && <p className="science-help">{tr('계열의 무늬를 사용합니다.')}</p>}
       <PatternFields
         fields={fields}
         path={[...path, 'pattern']}
@@ -118,7 +119,7 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
     <OffsetFields
       fields={fields}
       p={[name]}
-      label={name === 'title' ? '그래프 제목' : name === 'valueTitle' ? '수치축 제목' : '범주축 제목'}
+      label={name === 'title' ? tr('그래프 제목') : name === 'valueTitle' ? tr('수치축 제목') : tr('범주축 제목')}
       fs={fs}
       dx={l[name].offset.x}
       dy={l[name].offset.y}
@@ -130,26 +131,26 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
   const addRow = limit + m.series.length <= 4096,
     addSeries = limit + m.groups.length <= 4096
   const pieces = (
-    <Section name="막대그래프">
-      <Pick value={key} label="편집할 부분" change={(k) => selectPart(k)} options={options} />
+    <Section name={tr('막대그래프')}>
+      <Pick value={key} label={tr('편집할 부분')} change={(k) => selectPart(k)} options={options} />
       <div className="science-row">
         <button onClick={() => selectPart('chart')} aria-pressed={kind === 'chart'}>
-          전체
+          {tr('전체')}
         </button>
         <button onClick={() => selectPart('axes')} aria-pressed={kind === 'axes'}>
-          축·눈금
+          {tr('축·눈금')}
         </button>
         <button
           aria-pressed={kind === 'legend'}
           onClick={() => selectPart('legend', m.legend ? undefined : showColumnLegend(m))}
         >
-          {!m.legend && <Plus />}범례
+          {!m.legend && <Plus />}{tr('범례')}
         </button>
         <button
           aria-pressed={kind === 'cut'}
           onClick={() => selectPart('cut', m.cut ? undefined : { ...m, cut: columnBreak(m) })}
         >
-          {!m.cut && <Plus />}축 생략
+          {!m.cut && <Plus />}{tr('축 생략')}
         </button>
       </div>
     </Section>
@@ -166,37 +167,36 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
             {percent && m.series.length > 1 && (
               <>
                 <Numeric
-                  name="구성비 (%)"
+                  name={tr('구성비 (%)')}
                   value={Number((bar.end - bar.start).toFixed(3))}
                   bounds={[0, 100, 0.1]}
                   change={(n, k) => update([[base, setPercent(m, i, j, n)]], k)}
                 />
                 <p className="science-help">
-                  합계 {Number(m.groups[i].values.reduce((s, c) => s + c.value, 0).toPrecision(8))} 중{' '}
-                  {displayShare(bar.end - bar.start)}입니다. 구성비를 입력하면 나머지 구간이 비례해서 바뀝니다.
+                  {tr('합계 {0} 중 {1}입니다. 구성비를 입력하면 나머지 구간이 비례해서 바뀝니다.', Number(m.groups[i].values.reduce((s, c) => s + c.value, 0).toPrecision(8)), displayShare(bar.end - bar.start))}
                 </p>
               </>
             )}
-            {!cell.label && toggle([...path, 'showValue'], '이 값 표시', !!m.showValues)}
+            {!cell.label && toggle([...path, 'showValue'], tr('이 값 표시'), !!m.showValues)}
             <OffsetFields
               fields={fields}
               p={[...path, 'label']}
-              label="값 대신 쓸 글자"
+              label={tr('값 대신 쓸 글자')}
               leader
               value={cell.label}
               fs={label.size}
               dx={label.offset.x}
               dy={label.offset.y}
             />
-            <div className="science-row" role="group" aria-label="막대 이름 위치">
-              <button onClick={() => placeLabel(i, j, -1)}>{horizontal ? '위로 빼기' : '왼쪽으로 빼기'}</button>
-              <button onClick={() => placeLabel(i, j, 1)}>{horizontal ? '아래로 빼기' : '오른쪽으로 빼기'}</button>
-              {cell.label && <button onClick={() => placeLabel(i, j, 0)}>기본 위치</button>}
+            <div className="science-row" role="group" aria-label={tr('막대 이름 위치')}>
+              <button onClick={() => placeLabel(i, j, -1)}>{horizontal ? tr('위로 빼기') : tr('왼쪽으로 빼기')}</button>
+              <button onClick={() => placeLabel(i, j, 1)}>{horizontal ? tr('아래로 빼기') : tr('오른쪽으로 빼기')}</button>
+              {cell.label && <button onClick={() => placeLabel(i, j, 0)}>{tr('기본 위치')}</button>}
             </div>
             {style(path, cell, j, series)}
             <div className="science-row">
-              <button onClick={() => selectPart('series:' + j)}>계열 서식</button>
-              <button onClick={() => selectPart('group:' + i)}>범주 편집</button>
+              <button onClick={() => selectPart('series:' + j)}>{tr('계열 서식')}</button>
+              <button onClick={() => selectPart('group:' + i)}>{tr('범주 편집')}</button>
               <button
                 onClick={() => {
                   const q = { ...cell }
@@ -207,7 +207,7 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
                   set(path, q)
                 }}
               >
-                계열 서식 복원
+                {tr('계열 서식 복원')}
               </button>
             </div>
             {drop}
@@ -217,17 +217,17 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
       case 'group': {
         const { group, dx, dy } = groups[i]
         return (
-          <Section name="범주">
+          <Section name={tr('범주')}>
             <OffsetFields
               fields={fields}
               p={['groups', i, 'label']}
               value={group.label}
-              label="범주 이름"
+              label={tr('범주 이름')}
               fs={fs}
               dx={dx}
               dy={dy}
             />
-            {num(['groups', i, 'at'], '축 위치', (i + 0.5) / groups.length, 0, 1, 0.005)}
+            {num(['groups', i, 'at'], tr('축 위치'), (i + 0.5) / groups.length, 0, 1, 0.005)}
             {group.values.map((_, k) => v(i, k))}
             {drop}
           </Section>
@@ -236,10 +236,10 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
       case 'series': {
         const s = m.series[i]
         return (
-          <Section name="계열 서식">
-            <OffsetFields fields={fields} p={['series', i, 'label']} value={s.label} label="계열 이름" fs={fs} />
+          <Section name={tr('계열 서식')}>
+            <OffsetFields fields={fields} p={['series', i, 'label']} value={s.label} label={tr('계열 이름')} fs={fs} />
             {style(['series', i], s, i)}
-            <p className="science-help">이 계열의 막대와 범례에 적용합니다. 개별 막대 서식은 유지됩니다.</p>
+            <p className="science-help">{tr('이 계열의 막대와 범례에 적용합니다. 개별 막대 서식은 유지됩니다.')}</p>
             {drop}
           </Section>
         )
@@ -250,47 +250,47 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
       case 'groupTitle':
         return (
           <>
-            <Section name="수치축">
+            <Section name={tr('수치축')}>
               {percent ? (
-                <p className="science-help">100% 누적 막대는 모든 행에 0~100% 공통 축을 씁니다.</p>
+                <p className="science-help">{tr('100% 누적 막대는 모든 행에 0~100% 공통 축을 씁니다.')}</p>
               ) : (
                 <>
-                  {num(['min'], '최솟값', 0, -1e12, l.max, 0.1)}
-                  {num(['max'], '최댓값', 0, l.min, 1e12, 0.1)}
-                  {num(['baseline'], '기준값', l.base, l.min, l.max, 0.1)}
+                  {num(['min'], tr('최솟값'), 0, -1e12, l.max, 0.1)}
+                  {num(['max'], tr('최댓값'), 0, l.min, 1e12, 0.1)}
+                  {num(['baseline'], tr('기준값'), l.base, l.min, l.max, 0.1)}
                   <div className="science-row">
-                    <button onClick={() => change(fitColumnDomain(m, true))}>값 범위에 맞추기</button>
-                    {m.baseline != null && <button onClick={() => clear(['baseline'])}>기준값 자동</button>}
+                    <button onClick={() => change(fitColumnDomain(m, true))}>{tr('값 범위에 맞추기')}</button>
+                    {m.baseline != null && <button onClick={() => clear(['baseline'])}>{tr('기준값 자동')}</button>}
                   </div>
                 </>
               )}
-              {choose(['frame'], '축 모양', {
-                axes: '축',
-                value: '수치축만',
-                box: '사각 테두리',
-                open: m.horizontal ? '오른쪽 열기' : '위쪽 열기',
-                none: '축 없음',
+              {choose(['frame'], tr('축 모양'), {
+                axes: tr('축'),
+                value: tr('수치축만'),
+                box: tr('사각 테두리'),
+                open: m.horizontal ? tr('오른쪽 열기') : tr('위쪽 열기'),
+                none: tr('축 없음'),
               })}
               {(!m.frame || m.frame === 'axes' || m.frame === 'value') && (
                 <>
-                  {toggle(['arrow'], '끝 화살표', true)}
-                  {m.arrow !== false && num(['headSize'], '화살촉 길이', fs * 0.6, 0.1, 100)}
+                  {toggle(['arrow'], tr('끝 화살표'), true)}
+                  {m.arrow !== false && num(['headSize'], tr('화살촉 길이'), fs * 0.6, 0.1, 100)}
                 </>
               )}
               {titles('title')}
               {titles('valueTitle')}
               {titles('groupTitle')}
             </Section>
-            <Section name="눈금">
-              {toggle(['grid'], '격자선')}
+            <Section name={tr('눈금')}>
+              {toggle(['grid'], tr('격자선'))}
               {m.grid && (
                 <>
                   <Pick
-                    label="격자 모양"
+                    label={tr('격자 모양')}
                     value={m.gridDash?.length ? 'dash' : 'solid'}
                     options={[
-                      ['solid', '실선'],
-                      ['dash', '점선'],
+                      ['solid', tr('실선')],
+                      ['dash', tr('점선')],
                     ]}
                     change={(v) =>
                       change({
@@ -300,19 +300,19 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
                       })
                     }
                   />
-                  {text(['gridStroke'], '격자 색', '#cdcdcd')}
-                  {num(['gridWidth'], '격자 두께', sw * 0.7, 0, 10, 0.05)}
+                  {text(['gridStroke'], tr('격자 색'), '#cdcdcd')}
+                  {num(['gridWidth'], tr('격자 두께'), sw * 0.7, 0, 10, 0.05)}
                 </>
               )}
-              {num(['tickLength'], '눈금 길이', fs * 0.35, 0, 100)}
+              {num(['tickLength'], tr('눈금 길이'), fs * 0.35, 0, 100)}
               {groups.length > 1 && (
                 <>
                   <Pick
-                    label="범주 구분선"
+                    label={tr('범주 구분선')}
                     value={m.categoryTickLength ? 'on' : 'off'}
                     options={[
-                      ['off', '없음'],
-                      ['on', '막대 사이'],
+                      ['off', tr('없음')],
+                      ['on', tr('막대 사이')],
                     ]}
                     change={(v) =>
                       v === 'on'
@@ -321,16 +321,16 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
                     }
                   />
                   {!!m.categoryTickLength &&
-                    num(['categoryTickLength'], '구분선 길이', fs * 0.35, 0, l.range, 0.5)}
+                    num(['categoryTickLength'], tr('구분선 길이'), fs * 0.35, 0, l.range, 0.5)}
                 </>
               )}
               {!m.ticks ? (
                 <>
-                  {num(['divisions'], '구간 수', 4, 0, 100, 1)}
+                  {num(['divisions'], tr('구간 수'), 4, 0, 100, 1)}
                   <div className="science-row">
-                    <button onClick={() => set(['ticks'], ticks)}>눈금 개별 편집</button>
+                    <button onClick={() => set(['ticks'], ticks)}>{tr('눈금 개별 편집')}</button>
                   </div>
-                  <p className="science-help">구간 수를 0으로 설정하면 눈금과 숫자를 숨깁니다.</p>
+                  <p className="science-help">{tr('구간 수를 0으로 설정하면 눈금과 숫자를 숨깁니다.')}</p>
                 </>
               ) : (
                 <>
@@ -352,9 +352,9 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
                       }}
                     >
                       <Plus />
-                      눈금
+                      {tr('눈금')}
                     </button>
-                    <button onClick={() => clear(['ticks'])}>자동 눈금으로 복원</button>
+                    <button onClick={() => clear(['ticks'])}>{tr('자동 눈금으로 복원')}</button>
                   </div>
                 </>
               )}
@@ -366,19 +366,19 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
           t = ticks[i],
           g = l.ticks.find((s) => s.i === i)
         return (
-          <Section name="눈금 편집">
-            {num([...q, 'at'], '눈금 값', 0, l.min, l.max, 0.1)}
+          <Section name={tr('눈금 편집')}>
+            {num([...q, 'at'], tr('눈금 값'), 0, l.min, l.max, 0.1)}
             <OffsetFields
               fields={fields}
               p={[...q, 'label']}
-              label="표시할 글자"
+              label={tr('표시할 글자')}
               fs={fs}
               value={t.label}
               dx={g?.dx}
               dy={g?.dy}
             />
-            {num([...q, 'length'], '눈금 길이', g?.length ?? 0, 0, 100)}
-            {choose([...q, 'side'], '방향', { positive: '안쪽', negative: '바깥쪽', both: '양쪽' })}
+            {num([...q, 'length'], tr('눈금 길이'), g?.length ?? 0, 0, 100)}
+            {choose([...q, 'side'], tr('방향'), { positive: tr('안쪽'), negative: tr('바깥쪽'), both: tr('양쪽') })}
             {drop}
           </Section>
         )
@@ -386,38 +386,38 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
       case 'legend':
         return (
           legend && (
-            <Section name="범례">
+            <Section name={tr('범례')}>
               <div className="science-row">
-                <button onClick={() => change(placeColumnKey(m, 'bottom', props.page))}>아래에 맞춤</button>
-                <button onClick={() => change(placeColumnKey(m, 'right', props.page))}>오른쪽에 맞춤</button>
+                <button onClick={() => change(placeColumnKey(m, 'bottom', props.page))}>{tr('아래에 맞춤')}</button>
+                <button onClick={() => change(placeColumnKey(m, 'right', props.page))}>{tr('오른쪽에 맞춤')}</button>
               </div>
               <p className="science-help">
-                표본을 다른 항목으로 끌면 범례 순서만 바뀝니다. Alt를 누르고 끌면 범례 전체가 이동합니다.
+                {tr('표본을 다른 항목으로 끌면 범례 순서만 바뀝니다. Alt를 누르고 끌면 범례 전체가 이동합니다.')}
               </p>
-              {num(['legend', 'columns'], '열 수', legend.columns, 1, Math.min(64, m.series.length), 1)}
-              {legend.columns > 1 && num(['legend', 'columnGap'], '열 간격', legend.gutter, 0, 200)}
-              {num(['legend', 'width'], '범례 너비', legend.width, legend.minimum, 5000)}
+              {num(['legend', 'columns'], tr('열 수'), legend.columns, 1, Math.min(64, m.series.length), 1)}
+              {legend.columns > 1 && num(['legend', 'columnGap'], tr('열 간격'), legend.gutter, 0, 200)}
+              {num(['legend', 'width'], tr('범례 너비'), legend.width, legend.minimum, 5000)}
               {m.legend?.width != null && (
                 <div className="science-row">
-                  <button onClick={() => clear(['legend', 'width'])}>너비 자동 맞춤</button>
+                  <button onClick={() => clear(['legend', 'width'])}>{tr('너비 자동 맞춤')}</button>
                 </div>
               )}
-              {num(['legend', 'x'], '위치 X', 0, -5000, 5000)}
-              {num(['legend', 'y'], '위치 Y', 0, -5000, 5000)}
-              {num(['legend', 'swatchWidth'], '표본 너비', legend.w, 0.1, 200)}
-              {num(['legend', 'swatchHeight'], '표본 높이', legend.h, 0.1, 200)}
-              {num(['legend', 'rowHeight'], '행 높이', legend.space, 0.1, 200)}
-              {num(['legend', 'padding'], '세로 여백', legend.pad, 0, 200)}
-              {num(['legend', 'paddingX'], '가로 여백', legend.padX, 0, 200)}
-              {num(['legend', 'gap'], '글자 간격', fs * 0.36, 0, 200)}
-              {toggle(['legend', 'frame'], '테두리 표시', true)}
+              {num(['legend', 'x'], tr('위치 X'), 0, -5000, 5000)}
+              {num(['legend', 'y'], tr('위치 Y'), 0, -5000, 5000)}
+              {num(['legend', 'swatchWidth'], tr('표본 너비'), legend.w, 0.1, 200)}
+              {num(['legend', 'swatchHeight'], tr('표본 높이'), legend.h, 0.1, 200)}
+              {num(['legend', 'rowHeight'], tr('행 높이'), legend.space, 0.1, 200)}
+              {num(['legend', 'padding'], tr('세로 여백'), legend.pad, 0, 200)}
+              {num(['legend', 'paddingX'], tr('가로 여백'), legend.padX, 0, 200)}
+              {num(['legend', 'gap'], tr('글자 간격'), fs * 0.36, 0, 200)}
+              {toggle(['legend', 'frame'], tr('테두리 표시'), true)}
               {m.legend?.frame !== false && (
                 <>
-                  {num(['legend', 'corner'], '모서리 반경', 0, 0, 100)}
-                  {num(['legend', 'strokeWidth'], '선 굵기', sw * 0.82, 0, 30)}
+                  {num(['legend', 'corner'], tr('모서리 반경'), 0, 0, 100)}
+                  {num(['legend', 'strokeWidth'], tr('선 굵기'), sw * 0.82, 0, 30)}
                 </>
               )}
-              {toggle(['legend', 'reverse'], '역순')}
+              {toggle(['legend', 'reverse'], tr('역순'))}
               {legend.entries.map(({ s, j, style }, i) => {
                 const move = (d: number) => {
                   const order = orderColumnKey(legend, i, i + d)
@@ -431,16 +431,16 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
                     </button>
                     <button
                       disabled={!i}
-                      aria-label={seriesName(j) + ' 범례 앞쪽으로'}
-                      data-ui-hint="" aria-description="앞쪽으로"
+                      aria-label={tr('{0} 범례 앞쪽으로', seriesName(j))}
+                      data-ui-hint="" aria-description={tr('앞쪽으로')}
                       onClick={() => move(-1)}
                     >
                       <ArrowLeft />
                     </button>
                     <button
                       disabled={i === legend.entries.length - 1}
-                      aria-label={seriesName(j) + ' 범례 뒤쪽으로'}
-                      data-ui-hint="" aria-description="뒤쪽으로"
+                      aria-label={tr('{0} 범례 뒤쪽으로', seriesName(j))}
+                      data-ui-hint="" aria-description={tr('뒤쪽으로')}
                       onClick={() => move(1)}
                     >
                       <ArrowRight />
@@ -456,7 +456,7 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
                       set(['legend'], rest)
                     }}
                   >
-                    계열 순서로 되돌리기
+                    {tr('계열 순서로 되돌리기')}
                   </button>
                 </div>
               )}
@@ -467,10 +467,10 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
       case 'cut':
         return (
           m.cut && (
-            <Section name="수치축 생략">
-              {num(['cut', 'low'], '생략 시작', 0, l.min, m.cut.high)}
-              {num(['cut', 'high'], '생략 끝', 0, m.cut.low, l.max)}
-              {choose(['cut', 'span'], '범위', { plot: '그래프 전체', bars: '막대와 축' })}
+            <Section name={tr('수치축 생략')}>
+              {num(['cut', 'low'], tr('생략 시작'), 0, l.min, m.cut.high)}
+              {num(['cut', 'high'], tr('생략 끝'), 0, m.cut.low, l.max)}
+              {choose(['cut', 'span'], tr('범위'), { plot: tr('그래프 전체'), bars: tr('막대와 축') })}
               <AxisBreakFields num={num} fs={fs} sw={sw} />
               {drop}
             </Section>
@@ -479,24 +479,23 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
       default:
         return (
           <>
-            <Section name="막대 배치">
+            <Section name={tr('막대 배치')}>
               <Pick
-                label="배치"
+                label={tr('배치')}
                 value={m.mode ?? 'grouped'}
                 options={layoutOptions}
                 change={(v) => change(arrangeColumns(m, v as NonNullable<Chart['mode']>))}
               />
               {!allowPercent && (
-                <p className="science-help">음수가 있는 데이터는 100% 누적을 사용할 수 없습니다.</p>
+                <p className="science-help">{tr('음수가 있는 데이터는 100% 누적을 사용할 수 없습니다.')}</p>
               )}
               {percent && (
                 <p className="science-help">
-                  표에는 원자료를 입력하세요. 구간 경계를 끌면 행 합계를 유지하며 양옆 값을 조절합니다. Shift로
-                  눈금에 맞추고 Ctrl로 미세 조절하세요.
+                  {tr('표에는 원자료를 입력하세요. 구간 경계를 끌면 행 합계를 유지하며 양옆 값을 조절합니다. Shift로 눈금에 맞추고 Ctrl로 미세 조절하세요.')}
                 </p>
               )}
               <Toggle
-                label="가로 방향"
+                label={tr('가로 방향')}
                 checked={horizontal}
                 onChange={(h) => change(arrangeColumns(m, m.mode ?? 'grouped', h))}
               />
@@ -506,14 +505,14 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
                   onClick={() => selectPart('group:' + groups.length, addColumn(m, 'group'))}
                 >
                   <Plus />
-                  범주 추가
+                  {tr('범주 추가')}
                 </button>
                 <button
                   disabled={!addSeries}
                   onClick={() => selectPart('series:' + m.series.length, addColumn(m, 'series'))}
                 >
                   <Plus />
-                  계열 추가
+                  {tr('계열 추가')}
                 </button>
               </div>
               <div className="science-row">
@@ -523,33 +522,32 @@ export function ColumnControls(props: ScienceProps<Chart> & { page?: { width: nu
                   </button>
                 ))}
               </div>
-              {num(['barWidth'], '막대 너비', l.barWidth, 0.1, 2000)}
-              {!stacked && m.series.length > 1 && num(['gap'], '계열 간격', l.gap, 0, 500)}
+              {num(['barWidth'], tr('막대 너비'), l.barWidth, 0.1, 2000)}
+              {!stacked && m.series.length > 1 && num(['gap'], tr('계열 간격'), l.gap, 0, 500)}
               <div className="science-row">
-                <button onClick={() => change(packColumns(m))}>너비와 간격 자동 맞춤</button>
+                <button onClick={() => change(packColumns(m))}>{tr('너비와 간격 자동 맞춤')}</button>
               </div>
-              {toggle(['showValues'], '막대에 값 표시')}
-              {m.showValues && num(['valueSize'], '숫자 크기', fs, 1, 150)}
+              {toggle(['showValues'], tr('막대에 값 표시'))}
+              {m.showValues && num(['valueSize'], tr('숫자 크기'), fs, 1, 150)}
               <p className="science-help">
-                막대 끝을 끌어 값을 바꾸고 더블클릭으로 글자와 숫자를 수정하세요. 데이터 탭에서 표 전체를 편집할 수
-                있습니다.
+                {tr('막대 끝을 끌어 값을 바꾸고 더블클릭으로 글자와 숫자를 수정하세요. 데이터 탭에서 표 전체를 편집할 수 있습니다.')}
               </p>
             </Section>
-            <Section name="그래프 크기">
+            <Section name={tr('그래프 크기')}>
               <Numeric
-                name="너비"
+                name={tr('너비')}
                 value={m.width}
                 bounds={[16, 8000, 1]}
                 change={(w, k) => update([[base, resizeColumnPlot(m, w, m.height)]], k)}
               />
               <Numeric
-                name="높이"
+                name={tr('높이')}
                 value={m.height}
                 bounds={[16, 8000, 1]}
                 change={(h, k) => update([[base, resizeColumnPlot(m, m.width, h)]], k)}
               />
-              {num(['fontSize'], '글자 크기', 18, 1, 150)}
-              {num(['strokeWidth'], '선 굵기', 1, 0.01, 50, 0.05)}
+              {num(['fontSize'], tr('글자 크기'), 18, 1, 150)}
+              {num(['strokeWidth'], tr('선 굵기'), 1, 0.01, 50, 0.05)}
             </Section>
           </>
         )

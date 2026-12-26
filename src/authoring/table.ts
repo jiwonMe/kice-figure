@@ -1,10 +1,11 @@
+import { t } from "../i18n/index.js";
 import type {TableCell, TableMark} from "../charts/table-types.js";
 import {printLabelWidth} from "../print/typography.js";
 import {ensure} from "./fields.js";
 import type {Panel} from "./model.js";
 
 export function gridTable(name: string, data: TableCell[][], headers = 1, left = 0, fs = 18): Panel {
-  ensure(data.length && data[0]?.length && data.every((r) => r.length === data[0].length), "표의 열 수를 맞추세요.");
+  ensure(data.length && data[0]?.length && data.every((r) => r.length === data[0].length), t('표의 열 수를 맞추세요.'));
   const columns = data[0].map((_, i) => {
     let width = 58;
     for (const r of data) {

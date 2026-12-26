@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {setAxes, setFrame} from "./edit.js";
 import {pathKinds, pointKinds, readSource, setAnnotation, setDirective, setFields, tidy, type Source} from "./source.js";
 import type {Vec} from "./types.js";
@@ -15,11 +16,11 @@ export function tracingSheet(blank: string, {width, height}: Size) {
 
 /** Register isotropic coordinates from two paper clicks. Ignore small deviations across the chosen axis. */
 export function registerAxes(dsl: string, paper: Size, origin: Vec, unit: Vec) {
-  if (readSource(dsl).rows.length) throw Error("도형을 그리기 전에 축을 맞춰 주세요.");
+  if (readSource(dsl).rows.length) throw Error(t('도형을 그리기 전에 축을 맞춰 주세요.'));
   const dx = Math.abs(unit.x - origin.x), dy = Math.abs(unit.y - origin.y);
   const px = Math.max(dx, dy);
   if (!Number.isFinite(px) || px < Math.min(paper.width, paper.height) / 80)
-    throw Error("원점에서 한 단위 떨어진 곳을 다시 클릭하세요.");
+    throw Error(t('원점에서 한 단위 떨어진 곳을 다시 클릭하세요.'));
   const x = -origin.x / px, y = (origin.y - paper.height) / px;
   const width = paper.width / px, height = paper.height / px;
   const pad = Math.min(width, height) * 0.03;

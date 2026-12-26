@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { BoundarySurface, BoundaryContext } from './boundaries/BoundarySurface'
 import { ProvinceMotion } from './divisions/ProvinceMotion'
 import { mapSample, moveOnMap } from './point-drag'
@@ -557,7 +558,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       const map = moveOnMap(s, g, zf, mapSample(p, e))
       if (g.zone) {
         if (map === g.start && g.start === m)
-          s.notify('영역을 지도 안에서 옮기세요. 지도를 축소하면 더 멀리 옮길 수 있습니다.')
+          s.notify(t('영역을 지도 안에서 옮기세요. 지도를 축소하면 더 멀리 옮길 수 있습니다.'))
         else s.change(map, [], undefined, undefined, g.zone)
         s.feature('zone')
         return
@@ -707,7 +708,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                   ? s.border.title(s.border.hot)
                   : s.border.caption
                 : s.cardDraft
-                  ? '카드 배치 미리 보기 · 클릭해 적용'
+                  ? t('카드 배치 미리 보기 · 클릭해 적용')
                   : hoverTip || coord || m.width.toFixed(0) + ' × ' + m.height.toFixed(0)}
             </span>
           )}
@@ -748,7 +749,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                 className="ms-sheet"
                 role="application"
                 data-card-preview={s.cardDraft ? true : undefined}
-                aria-label="지도 캔버스"
+                aria-label={t('지도 캔버스')}
                 tabIndex={0}
                 style={{
                   overflow:

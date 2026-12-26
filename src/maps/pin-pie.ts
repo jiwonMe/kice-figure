@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {InkPattern} from "../drawing/pattern-motifs.js";
 import type {MapObject} from "./map-places.js";
 
@@ -37,17 +38,17 @@ export type PinPie = {
 export function validatePies(m: MapObject) {
   const s = m.pieStyle;
   if (s) {
-    if (s.series.length < 2 || s.series.length > 10) throw Error("원그래프의 항목 수는 2~10개입니다.");
+    if (s.series.length < 2 || s.series.length > 10) throw Error(t('원그래프의 항목 수는 2~10개입니다.'));
     if (!(s.radius > 0 && (s.hole ?? 0) >= 0 && (s.hole ?? 0) <= 0.85))
-      throw Error("지점 원그래프의 크기와 안쪽 비율을 확인하세요.");
+      throw Error(t('지점 원그래프의 크기와 안쪽 비율을 확인하세요.'));
   }
   for (const [i, p] of (m.pins ?? []).entries()) {
     if (!p.pie) continue;
     if (!s || s.series.length !== p.pie.slices.length)
-      throw Error(i + 1 + "번째 지점의 원그래프와 범례의 항목 수가 다릅니다.");
+      throw Error(t('{0}번째 지점의 원그래프와 범례의 항목 수가 다릅니다.', i + 1));
     const total = p.pie.slices.reduce((sum, q) => sum + q.value, 0);
     if (!(total > 0 && Number.isFinite(total)) || p.pie.slices.some((q) => q.value < 0))
-      throw Error(i + 1 + "번째 원그래프에는 양수인 항목이 하나 이상 필요합니다. 음수는 사용할 수 없습니다.");
+      throw Error(t('{0}번째 원그래프에는 양수인 항목이 하나 이상 필요합니다. 음수는 사용할 수 없습니다.', i + 1));
   }
 }
 

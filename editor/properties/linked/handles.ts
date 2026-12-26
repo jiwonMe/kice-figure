@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import type { Handle } from '../../canvas/gizmo'
 import type { Path } from '../../model'
 import type { SharedShape, SharedGeometry } from './SharedGrip'
@@ -81,13 +82,13 @@ export function sharedHandles(m: LinkedGroup, path: Path, ox: number, oy: number
     const experiment = experimentFor(spec.elements.assembly.type)
     const key = experiment ? 'position' : 'time'
     const current = Number(state[key])
-    const axis = experiment ? definition(experiment).axis : { label: '시간', unit: 's' }
+    const axis = experiment ? definition(experiment).axis : { label: tr('시간'), unit: 's' }
     for (const plot of m.marks) {
       if (plot.type !== 'signalPlot' || !plot.xAxis.ticks?.some(t => t.reading?.series === 'current')) continue
       const x = plot.x + current * plot.xAxis.unit
       const y = plot.y - (plot.yAxis.min ?? 0) * plot.yAxis.unit
-      grip(key, plot.name + ' 측정 지점', x, y, { part: 'point', horizontal: true },
-        '좌우로 끌어 ' + axis.label + ' 조절', dx => current + dx / plot.xAxis.unit, ' ' + axis.unit)
+      grip(key, tr('{0} 측정 지점', plot.name), x, y, { part: 'point', horizontal: true },
+        tr('좌우로 끌어 {0} 조절', axis.label), dx => current + dx / plot.xAxis.unit, ' ' + axis.unit)
     }
     return handles
   }
@@ -106,16 +107,16 @@ export function sharedHandles(m: LinkedGroup, path: Path, ox: number, oy: number
       if (radius > 1)
         grip(
           'target',
-          '바늘 방향',
+          tr('바늘 방향'),
           arrow.x + x,
           arrow.y + y,
           { part: 'turn', angle, radius, step, full: true },
-          '바늘을 돌려 칸에 맞추기 · 클릭하면 한 칸씩 이동',
+          tr('바늘을 돌려 칸에 맞추기 · 클릭하면 한 칸씩 이동'),
           (dx, dy) =>
             Math.hypot(x + dx, y + dy) < radius * 0.13
               ? start
               : start + (Math.atan2(y + dy, x + dx) / rad - angle) / step,
-          '번째 칸',
+          tr('번째 칸'),
           n,
         )
     }
@@ -123,13 +124,13 @@ export function sharedHandles(m: LinkedGroup, path: Path, ox: number, oy: number
       radius = disk.radius + 6 / z
     grip(
       'n',
-      '회전판 칸 수',
+      tr('회전판 칸 수'),
       disk.x + radius * Math.cos(angle * rad),
       disk.y + radius * Math.sin(angle * rad),
       { part: 'sectors', angle, radius, step },
-      '좌우로 드래그해 등분 수 조절 · Shift로 두 칸씩',
+      tr('좌우로 드래그해 등분 수 조절 · Shift로 두 칸씩'),
       (dx, _dy, shift) => n + ((dx * z) / 17) * (shift ? 2 : 1),
-      '칸',
+      tr('칸'),
     )
   }
   const panels = spec.elements[spec.root].children!.map((k) => spec.elements[k])
@@ -159,11 +160,11 @@ export function sharedHandles(m: LinkedGroup, path: Path, ox: number, oy: number
       const available = span / fraction
       grip(
         key,
-        '물체와 렌즈 사이 거리 ' + lens,
+        tr('물체와 렌즈 사이 거리 {0}', lens),
         mark.x + L.at,
         mark.y + (L.height ?? 50) * 0.24,
         { part: 'lens', span },
-        '렌즈를 좌우로 움직여 물체 거리 조절',
+        tr('렌즈를 좌우로 움직여 물체 거리 조절'),
         (dx) => {
           const r = Math.min(0.999, Math.max(0.001, fraction + dx / available))
           return ((convex ? 1 : r) * f) / (1 - r)
@@ -179,11 +180,11 @@ export function sharedHandles(m: LinkedGroup, path: Path, ox: number, oy: number
       const tip = swingPoint(mark.length, b.angle)
       grip(
         key,
-        '진자 최대각 ' + pendulum,
+        tr('진자 최대각 {0}', pendulum),
         mark.x + tip.x,
         mark.y + tip.y,
         { part: 'turn', angle: 90 - b.angle, radius: mark.length, step: 15, full: false },
-        '원호를 따라 움직여 양 끝의 각도 조절',
+        tr('원호를 따라 움직여 양 끝의 각도 조절'),
         (dx, dy, shift) => {
           const a = Math.atan2(Math.abs(tip.x + dx), tip.y + dy) / rad
           return shift ? Math.round(a / 5) * 5 : a
@@ -219,7 +220,7 @@ export function sharedHandles(m: LinkedGroup, path: Path, ox: number, oy: number
           handles.push({
             x: x0 + mark.x + ux * r[0] + dx / z,
             y: y0 + mark.y - uy * value,
-            label: '측정값 ' + name + (plots.length > 1 ? ' · ' + plot : ''),
+            label: tr('측정값 {0}{1}', name, (plots.length > 1 ? ' · ' + plot : '')),
             keepSelection: true,
             cursor: 'ns-resize',
             visual: {
@@ -227,7 +228,7 @@ export function sharedHandles(m: LinkedGroup, path: Path, ox: number, oy: number
               part: 'datum',
               offset: dx,
               marker: col,
-              title: '위아래로 끌어 표와 그래프 조절 · Shift 눈금에 맞추기',
+              title: tr('위아래로 끌어 표와 그래프 조절 · Shift 눈금에 맞추기'),
               value: String(value),
             },
             drag: (_x, y, shift, precise) => move(value - (y * (precise ? 0.25 : 1)) / uy, shift),
@@ -260,7 +261,7 @@ export function sharedHandles(m: LinkedGroup, path: Path, ox: number, oy: number
           mark.x + ux * knot.x,
           mark.y - uy * knot.y,
           { part: 'point', horizontal: !!xKey },
-          xKey ? '좌우로 끌어 시간 조절' : '위아래로 끌어 측정값 조절',
+          xKey ? tr('좌우로 끌어 시간 조절') : tr('위아래로 끌어 측정값 조절'),
           (dx, dy) => value + (xKey ? (turn ? -dx : dx) / ux : -dy / uy),
         )
       }
@@ -284,7 +285,7 @@ export function sharedHandles(m: LinkedGroup, path: Path, ox: number, oy: number
         y = a.y * 0.28 + b.y * 0.72
       grip(
         key,
-        (demand ? '수요' : '공급') + ' 곡선 이동 ' + plot,
+        tr('{0} 곡선 이동 {1}', (demand ? tr('수요') : tr('공급')), plot),
         mark.x + x * ux,
         mark.y - y * uy,
         {
@@ -293,7 +294,7 @@ export function sharedHandles(m: LinkedGroup, path: Path, ox: number, oy: number
           dx: 0,
           dy: value * uy * (negative ? -1 : 1),
         },
-        '곡선을 위아래로 평행 이동 · 초기 균형은 유지',
+        tr('곡선을 위아래로 평행 이동 · 초기 균형은 유지'),
         (_dx, dy) => value + ((negative ? 1 : -1) * dy) / uy,
       )
     }

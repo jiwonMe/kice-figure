@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useRef, useState } from 'react'
 import { draw, drawingElement } from '../render'
 import type { FigureMark } from '../../src/types'
@@ -34,7 +35,7 @@ export function FigureProof<T extends ProofLayout>({
         set(layout)
         report(layout)
       } catch (e) {
-        if (live) report(layout, e instanceof Error ? e.message : '도판을 미리 보지 못했습니다.')
+        if (live) report(layout, e instanceof Error ? e.message : t('도판을 미리 보지 못했습니다.'))
       }
     }, 95)
     return () => {
@@ -45,7 +46,7 @@ export function FigureProof<T extends ProofLayout>({
   return (
     <div className="msw-proof" aria-busy={done !== layout}>
       <div className="msw-output" ref={host} role="img" aria-label={label} />
-      {done !== layout && <span>미리보기 갱신 중</span>}
+      {done !== layout && <span>{t('미리보기 갱신 중')}</span>}
     </div>
   )
 }

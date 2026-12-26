@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { VerticalTextMark } from '../../src/types'
 import { verticalRows } from '../../src/print/vertical-text'
 import type { Handle, Box } from '../canvas/gizmo'
@@ -39,11 +40,11 @@ export function verticalHandles(m: VerticalTextMark, p: Path, box: Box, ox: numb
       ],
     })
   }
-  add('size', '세로 글자 크기', 0, size, ['fontSize'], size)
+  add('size', t('세로 글자 크기'), 0, size, ['fontSize'], size)
   if (rows.length >= 2)
-    add('leading', '세로 글자 간격', rows.at(-1)!.offset, leading, ['lineHeight'], size, rows.length - 1, leading)
+    add('leading', t('세로 글자 간격'), rows.at(-1)!.offset, leading, ['lineHeight'], size, rows.length - 1, leading)
   if (spaces.length)
-    add('word', '단어 사이 여백', rows[spaces[0]].offset, wordGap, ['wordGap'], size / 3, 1, leading + wordGap)
-  if (suffix) add('unit', '아래 단위 간격', suffix.offset, gap, ['suffix', 'gap'], leading, 1, gap)
+    add('word', t('단어 사이 여백'), rows[spaces[0]].offset, wordGap, ['wordGap'], size / 3, 1, leading + wordGap)
+  if (suffix) add('unit', t('아래 단위 간격'), suffix.offset, gap, ['suffix', 'gap'], leading, 1, gap)
   return list
 }

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { TileEditor } from './TileEditor'
 import { minTileStep } from '../../src/drawing/pattern-tile'
 import { SlidersHorizontal, X } from 'lucide-react'
@@ -16,16 +17,16 @@ import type { CommonFields } from '../properties/OffsetFields'
 import type { Path } from '../model'
 
 const names: Record<InkKind, string> = {
-  hatch: '평행선',
-  dots: '점',
-  grain: '불규칙한 점',
-  fibers: '섬유',
-  brick: '벽돌',
-  crosses: '십자',
-  chevron: 'V자',
-  bars: '짧은 선',
-  pebbles: '자갈',
-  tile: '기호 타일',
+  hatch: t('평행선'),
+  dots: t('점'),
+  grain: t('불규칙한 점'),
+  fibers: t('섬유'),
+  brick: t('벽돌'),
+  crosses: t('십자'),
+  chevron: t('V자'),
+  bars: t('짧은 선'),
+  pebbles: t('자갈'),
+  tile: t('기호 타일'),
 }
 export const swatches: Record<InkKind, React.ReactNode> = {
   tile: (
@@ -55,8 +56,8 @@ export const swatches: Record<InkKind, React.ReactNode> = {
 }
 export function PatternSwatches({ value, onPick }: { value?: InkKind; onPick: (kind?: InkKind) => void }) {
   return (
-    <div className="ink-swatches" role="group" aria-label="무늬 견본">
-      <button data-ui-hint="" aria-label="무늬 없음" aria-pressed={!value} onClick={() => onPick()}>
+    <div className="ink-swatches" role="group" aria-label={t('무늬 견본')}>
+      <button data-ui-hint="" aria-label={t('무늬 없음')} aria-pressed={!value} onClick={() => onPick()}>
         <svg viewBox="0 0 36 20">
           <path d="M-4 22L40-2" stroke="#fa4545" strokeWidth="2" />
         </svg>
@@ -65,7 +66,7 @@ export function PatternSwatches({ value, onPick }: { value?: InkKind; onPick: (k
         <button
           key={kind}
           data-ui-hint="" aria-description={names[kind]}
-          aria-label={names[kind] + ' 무늬'}
+          aria-label={t('{0} 무늬', names[kind])}
           aria-pressed={value === kind}
           onClick={() => onPick(kind)}
         >
@@ -124,9 +125,9 @@ export function PatternFields({
   return (
     <>
       <Pick
-        label="무늬"
+        label={t('무늬')}
         value={v?.kind ?? ''}
-        options={[['', '없음'], ...inkKinds.map((kind): [string, string] => [kind, names[kind]])]}
+        options={[['', t('없음')], ...inkKinds.map((kind): [string, string] => [kind, names[kind]])]}
         change={(kind) => assign(kind ? (kind as InkKind) : undefined)}
       />
       <PatternSwatches value={v?.kind} onPick={assign} />
@@ -148,12 +149,12 @@ export function PatternFields({
                 {editing ? (
                   <>
                     <X />
-                    무늬 편집 완료
+                    {t('무늬 편집 완료')}
                   </>
                 ) : (
                   <>
                     <SlidersHorizontal />
-                    캔버스에서 무늬 조절
+                    {t('캔버스에서 무늬 조절')}
                   </>
                 )}
               </button>
@@ -161,43 +162,42 @@ export function PatternFields({
           )}
           {editing && (
             <p className="science-help">
-              가운데를 끌어 시작점을 옮기고 양쪽 화살표로 간격을 맞춥니다. 원을 돌리면 방향이 바뀝니다. Shift로
-              15°씩 회전합니다.
+              {t('가운데를 끌어 시작점을 옮기고 양쪽 화살표로 간격을 맞춥니다. 원을 돌리면 방향이 바뀝니다. Shift로 15°씩 회전합니다.')}
             </p>
           )}
           {num(
             [...q, 'spacing'],
-            hasColumns(v.kind) ? '세로 간격' : '간격',
+            hasColumns(v.kind) ? t('세로 간격') : t('간격'),
             7,
             minimum(v.kind),
             Math.max(150, r / 177),
           )}
           {hasColumns(v.kind) &&
-            num([...q, 'pitch'], '가로 간격', inkPitch(v), minimum(v.kind), Math.max(300, r / 177))}
-          {num([...q, 'angle'], '기울기', inkAngle(v), -360, 360)}
-          {num([...q, 'phase'], hasColumns(v.kind) ? '세로 시작 위치' : '시작 위치', 0, -200, 200)}
-          {hasColumns(v.kind) && num([...q, 'offset'], '가로 시작 위치', 0, -200, 200)}
+            num([...q, 'pitch'], t('가로 간격'), inkPitch(v), minimum(v.kind), Math.max(300, r / 177))}
+          {num([...q, 'angle'], t('기울기'), inkAngle(v), -360, 360)}
+          {num([...q, 'phase'], hasColumns(v.kind) ? t('세로 시작 위치') : t('시작 위치'), 0, -200, 200)}
+          {hasColumns(v.kind) && num([...q, 'offset'], t('가로 시작 위치'), 0, -200, 200)}
           {num(
             [...q, 'size'],
             v.kind === 'tile'
-              ? '점 반지름 · 선 굵기'
+              ? t('점 반지름 · 선 굵기')
               : v.kind === 'dots' || v.kind === 'grain'
-                ? '점 반지름'
-                : '선 굵기',
+                ? t('점 반지름')
+                : t('선 굵기'),
             1,
             0.01,
             16,
             0.05,
           )}
           {['tile', 'fibers', 'bars', 'crosses', 'pebbles', 'chevron'].includes(v.kind) &&
-            num([...q, 'length'], v.kind === 'fibers' ? '섬유 길이' : '기호 길이', inkLength(v), 0.1, 250)}
+            num([...q, 'length'], v.kind === 'fibers' ? t('섬유 길이') : t('기호 길이'), inkLength(v), 0.1, 250)}
           {['grain', 'fibers', 'pebbles'].includes(v.kind) && (
             <div className="science-row">
-              <button onClick={() => set([...q, 'seed'], (v.seed ?? 17) + 1)}>무늬 새로 섞기</button>
+              <button onClick={() => set([...q, 'seed'], (v.seed ?? 17) + 1)}>{t('무늬 새로 섞기')}</button>
             </div>
           )}
-          {num([...q, 'opacity'], '무늬 불투명도', 1, 0, 1, 0.01)}
-          {text([...q, 'color'], '무늬 색', 'black')}
+          {num([...q, 'opacity'], t('무늬 불투명도'), 1, 0, 1, 0.01)}
+          {text([...q, 'color'], t('무늬 색'), 'black')}
         </>
       )}
     </>

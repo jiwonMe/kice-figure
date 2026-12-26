@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { coordinateGrid, gridGuides, setGridGuides } from '../../src/maps/coordinate-grid'
 import { gridDegree } from '../../src/maps/coordinate-lines'
 import { graticuleLayout, degreeText, captionHandle } from '../../src/maps/graticule-layout'
@@ -19,7 +20,7 @@ export function GraticuleOverlay({ m, u }: { m: WorldMapMark; u: number }) {
             style={{ cursor: lat ? 'ns-resize' : 'ew-resize' }}
           >
             <title>
-              {degreeText(g)} {lat ? '위선' : '경선'} 이동 · Shift 5° · Ctrl/⌘ 0.01°
+              {t('{0} {1} 이동 · Shift 5° · Ctrl/⌘ 0.01°', degreeText(g), lat ? t('위선') : t('경선'))}
             </title>
             <rect x={-9} y={-9} width={18} height={18} fill="transparent" pointerEvents="all" />
             <path className="ms-ring" d="M-7 0H7 M-3 -3L0 -6L3 -3 M-3 3L0 6L3 3" style={{ strokeWidth: 1.5 }} />
@@ -37,7 +38,7 @@ export function GraticuleOverlay({ m, u }: { m: WorldMapMark; u: number }) {
             transform={'rotate(' + label.angle + ' ' + label.x + ' ' + label.y + ')'}
             vectorEffect="non-scaling-stroke"
           >
-            <title>{text} · 드래그로 기호 이동 · 두 번 클릭해 이름 수정</title>
+            <title>{t('{0} · 드래그로 기호 이동 · 두 번 클릭해 이름 수정', text)}</title>
           </rect>
         )}
         {text && !coordinateGrid(m) && (
@@ -47,7 +48,7 @@ export function GraticuleOverlay({ m, u }: { m: WorldMapMark; u: number }) {
             className="ms-guide-turn"
             transform={'translate(' + knob.x + ' ' + knob.y + ') scale(' + u + ')'}
           >
-            <title>{text} 회전 · Shift 15° · 두 번 클릭하면 수평</title>
+            <title>{t('{0} 회전 · Shift 15° · 두 번 클릭하면 수평', text)}</title>
             <circle r={10} fill="transparent" pointerEvents="all" />
             <path
               transform={'rotate(' + label.angle + ')'}
@@ -76,7 +77,7 @@ export function GraticuleOverlay({ m, u }: { m: WorldMapMark; u: number }) {
             style={{ cursor: lat ? 'ew-resize' : 'ns-resize' }}
           >
             <title>
-              {degreeText(g)} {end.i ? '끝점' : '시작점'} {end.degrees}° · Shift 5° · Ctrl/⌘ 0.01°
+              {degreeText(g)} {end.i ? t('끝점') : t('시작점')} {end.degrees}° · Shift 5° · Ctrl/⌘ 0.01°
             </title>
             <circle pointerEvents="all" fill="transparent" r={9} />
             <circle r={4} fill="white" stroke="#0d99ff" strokeWidth={1.5} />
@@ -102,7 +103,7 @@ export function InlineGraticule({ s, m, i, z }: { s: Studio; m: WorldMapMark; i:
   return (
     <MapTextInput
       original={text}
-      title="위경선 기호 편집"
+      title={t('위경선 기호 편집')}
       x={label.x}
       y={label.y}
       z={z}

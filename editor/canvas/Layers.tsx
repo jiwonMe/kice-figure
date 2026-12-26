@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { PanelMemory } from '../panel-memory'
 import { StartDrawing } from '../assets/StartDrawing'
 import type { Tool } from '../model'
@@ -104,6 +105,8 @@ const icons: Record<string, LucideIcon> = {
   pedigree: GitFork,
   vesselSystem: Cylinder,
   orbitSystem: Orbit,
+  lipidMembrane: Waypoints,
+  haworth: Waypoints,
   molecule: Waypoints,
   electronShell: Atom,
   energyLevels: BetweenHorizontalStart,
@@ -282,7 +285,7 @@ export function Layers({
   const rows: RowProps[] = []
   const query = search?.toLowerCase()
   function row(m: RecordNode, key = '', i = 0, depth = 0, muted = false) {
-    const text = key ? label(m, i) : '아트보드 1'
+    const text = key ? label(m, i) : tr('아트보드 1')
     const kids = m.marks as RecordNode[] | undefined
     const expanded = !closed.has(key) || !!search
     const off = hidden.has(key)
@@ -308,13 +311,13 @@ export function Layers({
     <aside className="left">
       <div className="file-tabs">
         <button aria-pressed={!assets} onClick={() => switchTab(false)}>
-          레이어
+          {tr('레이어')}
         </button>
         <button aria-pressed={assets} onClick={() => switchTab(true)}>
           <Component />
-          에셋
+          {tr('에셋')}
         </button>
-        <button aria-label="오브젝트 추가" data-ui-hint="" aria-description="오브젝트 추가 (I)" onClick={more}>
+        <button aria-label={tr('오브젝트 추가')} data-ui-hint="" aria-description={tr('오브젝트 추가 (I)')} onClick={more}>
           <Plus />
         </button>
       </div>
@@ -330,26 +333,26 @@ export function Layers({
           <div className="launch">
             <button onClick={library}>
               <LayoutGrid />
-              기출 라이브러리
+              {tr('기출 라이브러리')}
               <ChevronRight />
             </button>
           </div>
           <div className="layer-title">
-            레이어
+            {tr('레이어')}
             {!!id && (
               <button
-                data-ui-hint="" aria-description="내 요소에 저장 (Ctrl/⌘ Alt K)"
-                aria-label="내 요소에 저장"
+                data-ui-hint="" aria-description={tr('내 요소에 저장 (Ctrl/⌘ Alt K)')}
+                aria-label={tr('내 요소에 저장')}
                 onClick={() => tools.run('store')}
               >
                 <Component />
               </button>
             )}
-            <button data-ui-hint="" aria-label="레이어 검색" onClick={() => find(search === null ? '' : null)}>
+            <button data-ui-hint="" aria-label={tr('레이어 검색')} onClick={() => find(search === null ? '' : null)}>
               <Search />
             </button>
             <button
-              data-ui-hint="" aria-label={closed.size ? '모두 펼치기' : '모두 접기'}
+              data-ui-hint="" aria-label={closed.size ? tr('모두 펼치기') : tr('모두 접기')}
               onClick={() => set(closed.size ? new Set() : new Set(['', parent(id)]))}
             >
               {closed.size ? <ChevronsUpDown /> : <ChevronsDownUp />}
@@ -360,17 +363,17 @@ export function Layers({
               <Input
                 autoFocus
                 role="searchbox"
-                aria-label="레이어 검색"
+                aria-label={tr('레이어 검색')}
                 autoComplete="off"
                 spellCheck={false}
                 onKeyDown={(e) => {
                   if (e.key === 'Escape') find(null)
                 }}
-                placeholder="레이어 검색"
+                placeholder={tr('레이어 검색')}
                 value={search}
                 onChange={(e) => find(e.target.value)}
               />
-              <button aria-label="레이어 검색 닫기" onClick={() => find(null)}>
+              <button aria-label={tr('레이어 검색 닫기')} onClick={() => find(null)}>
                 <X />
               </button>
             </div>
@@ -481,7 +484,7 @@ function LayerList({ rows, closed, children }: { rows: RowProps[]; closed: Set<s
       onDragEndCapture={windowed ? () => setDrag(undefined) : undefined}
     >
       {windowed ? (
-        <div role="list" aria-label="레이어" style={{ position: 'relative', height: rows.length * rowHeight }}>
+        <div role="list" aria-label={tr('레이어')} style={{ position: 'relative', height: rows.length * rowHeight }}>
           {[...indices].sort((a, b) => a - b).map(i => {
             const row = rows[i]
             return (
@@ -501,7 +504,7 @@ function LayerList({ rows, closed, children }: { rows: RowProps[]; closed: Set<s
 const LayerRow = memo(function LayerRow({
   path: key, Icon, text, depth, owner, expanded, off, muted, primary, included, hovered, edge, searching, actions,
 }: RowProps) {
-  const lockTitle = !owner ? '레이어 잠금' : owner === key ? '잠금 해제' : '상위 그룹 잠금 해제'
+  const lockTitle = !owner ? tr('레이어 잠금') : owner === key ? tr('잠금 해제') : tr('상위 그룹 잠금 해제')
   return (
     <div
       data-locked={owner ? 'true' : undefined}
@@ -551,7 +554,7 @@ const LayerRow = memo(function LayerRow({
       {expanded !== undefined ? (
         <button
           className="expander"
-          data-ui-hint="" aria-label={expanded ? '접기' : '펼치기'}
+          data-ui-hint="" aria-label={expanded ? tr('접기') : tr('펼치기')}
           onClick={() => {
             const { closed, set } = actions.current
             const n = new Set(closed)
@@ -567,7 +570,7 @@ const LayerRow = memo(function LayerRow({
       )}
       <button
         className="name"
-        data-ui-hint="" aria-description={owner ? text + ' · 잠김' : text}
+        data-ui-hint="" aria-description={owner ? tr('{0} · 잠김', text) : text}
         aria-disabled={!!owner}
         draggable={!!key && !searching && !owner}
         onDragStart={(e) => {
@@ -618,7 +621,7 @@ const LayerRow = memo(function LayerRow({
       {key && (
         <button
           className={'visibility ' + (off ? 'off' : '')}
-          data-ui-hint="" aria-label={off ? '표시' : '숨기기'}
+          data-ui-hint="" aria-label={off ? tr('표시') : tr('숨기기')}
           onClick={() => actions.current.toggle(key)}
         >
           {off ? <EyeOff /> : <Eye />}

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { BitmapPlateMark as Plate } from '../../src/illustration/bitmap-types'
 import type { Size } from '../../src/illustration/bitmap-edit'
 import { layerResize } from '../../src/workspace/layer-resize'
@@ -96,9 +97,9 @@ export async function readIllustration(meta: Entry): Promise<Saved> {
       })
     }
   })
-  if (!snapshot) throw Error('다른 창에서 초안이 바뀌었습니다. 다시 선택하세요.')
+  if (!snapshot) throw Error(t('다른 창에서 초안이 바뀌었습니다. 다시 선택하세요.'))
   const { plate, page, candidate } = snapshot
-  if (plate.type !== 'bitmapPlate') throw Error('저장한 삽화를 읽을 수 없습니다.')
+  if (plate.type !== 'bitmapPlate') throw Error(t('저장한 삽화를 읽을 수 없습니다.'))
   const marks = [plate]
   if (candidate) {
     marks.push({

@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { SignalPlotMark } from '../../src/charts/signal-types'
 import { crossingStops, dragCrossing } from '../../src/charts/signal-crossing'
 import { maxBreakWaves } from '../../src/charts/signal-break'
@@ -28,7 +29,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
     tips: Handle[] = [],
     labels: Handle[] = []
   const keys = signalKeys(m)
-  if (keys) labels.push(seriesLegendHandle(keys, base, '그래프 범례'))
+  if (keys) labels.push(seriesLegendHandle(keys, base, tr('그래프 범례')))
   const measure = measurementHandles(base, fs, guides, [])
   const move: Drag = (x, y) => [
     [[...base, 'x'], precise(m.x + x)],
@@ -37,14 +38,14 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
   const root: Handle = {
     ...origin,
     focus: 'origin',
-    label: '그래프 기준점',
+    label: tr('그래프 기준점'),
     cursor: 'move',
     visual: { kind: 'axisOrigin' },
     drag: move,
   }
   if (m.origin)
     labels.push(
-      offsetGrip(m.origin, origin, fs, [...base, 'origin'], 'origin', '원점 표기', -fs * 0.54, fs * 0.64),
+      offsetGrip(m.origin, origin, fs, [...base, 'origin'], 'origin', tr('원점 표기'), -fs * 0.54, fs * 0.64),
     )
   for (const {
     axis,
@@ -61,7 +62,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
   } of axes) {
     if (axis.hidden) continue
     const p = [...base, ...axisPath],
-      name = 'id' in axis ? axis.id + ' 보조축' : h ? '가로축' : '세로축',
+      name = 'id' in axis ? tr('{0} 보조축', axis.id) : h ? tr('가로축') : tr('세로축'),
       cursor = h ? 'ew-resize' : 'ns-resize'
     const min = axis.min ?? 0,
       max = axis.max,
@@ -89,7 +90,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
         y,
         focus,
         showFor: [focus],
-        label: name + ' 교차 위치',
+        label: tr('{0} 교차 위치', name),
         cursor: h ? 'ns-resize' : 'ew-resize',
         visual: {
           kind: 'axisCross',
@@ -111,7 +112,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
         x: (tip.x + source.x) / 2,
         y: (tip.y + source.y) / 2,
         focus,
-        label: name + ' 간격',
+        label: tr('{0} 간격', name),
         cursor: h ? 'ns-resize' : 'ew-resize',
         visual: { kind: 'plotSide', horizontal: h, sign, length, offset },
         drag: (x, y) => [[[...p, 'offset'], precise(offset + sign * (h ? y : -x))]],
@@ -124,7 +125,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
         axesUI.push({
           ...b,
           focus,
-          label: name + (end ? ' 끝' : ' 시작'),
+          label: name + (end ? tr(' 끝') : tr(' 시작')),
           cursor,
           showFor: end ? undefined : [focus],
           visual: { kind: 'axis', angle: -directionOf(a, b), length, value: end ? max : min },
@@ -144,7 +145,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
           fs,
           [...p, 'title'],
           focus,
-          name + ' 제목',
+          tr('{0} 제목', name),
           h ? -fs * 0.62 : -sign * fs * 0.87,
           h ? sign * fs * 0.82 : fs * 0.43,
         ),
@@ -163,7 +164,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
         {
           ...along(0.5),
           focus,
-          label: name + ' 전체 생략선 위치',
+          label: tr('{0} 전체 생략선 위치', name),
           cursor,
           visual: visual('position', axis.breakAt),
           drag: moveCut,
@@ -172,7 +173,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
           ...along(1),
           focus,
           showFor,
-          label: name + ' 생략선 길이',
+          label: tr('{0} 생략선 길이', name),
           cursor: alongCursor,
           visual: visual('span', span),
           drag: (x, y) => [
@@ -183,7 +184,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
           ...along(0.24, -size * 0.5),
           focus,
           showFor,
-          label: name + ' 생략선 높이',
+          label: tr('{0} 생략선 높이', name),
           cursor,
           visual: visual('height', size),
           drag: (x, y) => [[[...p, 'breakSize'], Math.min(100, Math.max(2, precise(size - 2 * (h ? x : y))))]],
@@ -192,7 +193,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
           ...along(0.76),
           focus,
           showFor,
-          label: name + ' 물결 개수',
+          label: tr('{0} 물결 개수', name),
           cursor: alongCursor,
           visual: visual('waves', waves),
           drag: (x, y) => [
@@ -208,7 +209,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
         ...at(axis.breakAt),
         focus,
         cursor,
-        label: name + ' 생략 기호',
+        label: tr('{0} 생략 기호', name),
         visual: { kind: 'axisBreak', horizontal: h, at: axis.breakAt, slashes: axis.breakStyle === 'slashes' },
         drag: (x, y) => [[[...p, 'breakAt'], Math.max(min, Math.min(max, precise(axis.breakAt! + delta(x, y))))]],
       })
@@ -217,7 +218,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
       const path = [...p, 'ticks', i],
         key = 'ticks:' + focus + ':' + i
       const reading = layout.readings.get(tick)
-      const title = name + (reading ? ' 교점 읽기 ' : ' 눈금 ') + (i + 1)
+      const title = name + (reading ? tr(' 교점 읽기 ') : tr(' 눈금 ')) + (i + 1)
       const stops = reading?.hits.map((q) => q.distance)
       ticks.push({
         ...point,
@@ -241,7 +242,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
               fs,
               [...path, 'reading', 'markers', j],
               key,
-              title + ' 교점 ' + (j + 1) + ' 이름',
+              tr('{0} 교점 {1} 이름', title, (j + 1)),
               0,
               -fs * 0.77,
             ),
@@ -254,7 +255,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
               fs,
               [...path, 'reading', 'labels', j],
               key,
-              title + ' 교점 ' + (j + 1) + ' 표기',
+              tr('{0} 교점 {1} 표기', title, (j + 1)),
               hit.dx,
               hit.dy,
             ),
@@ -268,7 +269,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
             fs,
             [...path, 'label'],
             key,
-            title + ' 표기',
+            tr('{0} 표기', title),
             h ? 0 : -sign * fs * 0.77,
             h ? sign * fs * 0.71 : 0,
           ),
@@ -277,7 +278,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
   }
   for (const [i, { band: v, center, width, height, a, b }] of bands.entries()) {
     const focus = 'bands:' + i,
-      name = '강조 구간 ' + (i + 1),
+      name = tr('강조 구간 {0}', (i + 1)),
       p = [...base, 'bands', i]
     const h = v.axis === 'x',
       cursor = h ? 'ew-resize' : 'ns-resize'
@@ -301,7 +302,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
         y: h ? center.y : point.y,
         focus,
         showFor: [focus],
-        label: name + (begin ? ' 시작' : ' 끝'),
+        label: name + (begin ? tr(' 시작') : tr(' 끝')),
         cursor,
         visual: { kind: 'deviceEdge', angle: h ? 0 : 90, value: v[k] },
         drag: (x, y) => {
@@ -310,7 +311,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
         },
       })
     }
-    if (v.label) labels.push(offsetGrip(v.label, center, fs, [...p, 'label'], focus, name + ' 표기'))
+    if (v.label) labels.push(offsetGrip(v.label, center, fs, [...p, 'label'], focus, tr('{0} 표기', name)))
   }
   // Reveal the other curves' anchors while joining points on a compact plot.
   // Dense data plots still reveal only the active series.
@@ -322,7 +323,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
     const focus = 'series:' + s.id,
       p = [...base, 'series', i]
     const showFor = i === 0 ? ['', focus] : [focus]
-    if (s.label) labels.push(offsetGrip(s.label, label, fs, [...p, 'label'], focus, s.id + ' 계열 표기', fs * 0.6))
+    if (s.label) labels.push(offsetGrip(s.label, label, fs, [...p, 'label'], focus, tr('{0} 계열 표기', s.id), fs * 0.6))
     if (s.kind === 'steps') {
       const step = stepControls(m, s, layout, i, p, showFor)
       paths.push(...step.paths)
@@ -334,7 +335,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
       paths.push({
         ...pt,
         focus,
-        label: s.id + ' 파형',
+        label: tr('{0} 파형', s.id),
         cursor: 'move',
         visual: { kind: 'curveTrace', motion: 'phase', d, ...pt },
         drag: drift,
@@ -344,7 +345,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
       for (const [j, { knot: k, point, footX, footY }] of t.points.entries()) {
         const path = [...p, 'probes', j],
           id = 'probes:' + s.id + ':' + j,
-          name = s.id + ' 관측점 ' + (j + 1)
+          name = tr('{0} 관측점 {1}', s.id, (j + 1))
         if (k.highlight) tips.push(...highlightHandles(point, k.highlight, [...path, 'highlight'], id, name, fs))
         const drag: Drag = (dx, _, shift) => {
           let x = k.x + dx / layout.ux
@@ -363,7 +364,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
           visual: { kind: 'signalProbe', x: k.x, y: k.y, angle, span: footX.y - point.y, radius: k.dot ?? 0 },
         })
         if (k.label)
-          labels.push(offsetGrip(k.label, point, fs, [...path, 'label'], id, name + ' 표기', 0, -fs * 0.74))
+          labels.push(offsetGrip(k.label, point, fs, [...path, 'label'], id, tr('{0} 표기', name), 0, -fs * 0.74))
         if (k.xGuide?.label)
           labels.push(
             offsetGrip(
@@ -372,7 +373,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
               fs,
               [...path, 'xGuide', 'label'],
               id,
-              name + ' 가로축 표기',
+              tr('{0} 가로축 표기', name),
               0,
               fs * 0.76,
             ),
@@ -385,7 +386,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
               fs,
               [...path, 'yGuide', 'label'],
               id,
-              name + ' 세로축 표기',
+              tr('{0} 세로축 표기', name),
               -fs * 0.74,
             ),
           )
@@ -444,7 +445,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
         })
         if (k.label)
           labels.push({
-            ...offsetGrip(k.label, point, fs, [...a, 'label'], id, name + '번 표기', 0, -fs * 0.74),
+            ...offsetGrip(k.label, point, fs, [...a, 'label'], id, tr('{0}번 표기', name), 0, -fs * 0.74),
             showFor: undefined,
           })
         for (const key of ['xGuide', 'yGuide'] as const) {
@@ -453,7 +454,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
           const horizontal = key === 'xGuide',
             foot = horizontal ? footX : footY,
             axis = horizontal ? 'x' : 'y'
-          const title = name + '번 ' + axis + '축 투영'
+          const title = tr('{0}번 {1}축 투영', name, axis)
           ticks.push({
             ...foot,
             focus: id,
@@ -479,7 +480,7 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
                 fs,
                 [...a, key, 'label'],
                 id,
-                title + ' 표기',
+                tr('{0} 표기', title),
                 horizontal ? 0 : -fs * 0.74,
                 horizontal ? fs * 0.76 : 0,
               ),

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { ChevronDown, Search, X } from 'lucide-react'
 import { Popover } from 'radix-ui'
 import {
@@ -91,10 +92,10 @@ function ChoiceMenu(props: MenuProps) {
         <input
           ref={input}
           role="searchbox"
-          aria-label={name + ' 검색'}
+          aria-label={t('{0} 검색', name)}
           aria-controls={listId}
           aria-activedescendant={activeId}
-          placeholder={name + ' 검색'}
+          placeholder={t('{0} 검색', name)}
           autoComplete="off"
           spellCheck={false}
           value={query}
@@ -103,7 +104,7 @@ function ChoiceMenu(props: MenuProps) {
         {query && (
           <button
             type="button"
-            aria-label="검색어 지우기"
+            aria-label={t('검색어 지우기')}
             tabIndex={-1}
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => {
@@ -171,7 +172,7 @@ export function SearchSelect({
         }}
       >
         <span id={labelId} data-select-label="">
-          {current?.label ?? '항목 없음'}
+          {current?.label ?? t('항목 없음')}
         </span>
         <ChevronDown aria-hidden="true" data-select-chevron="" />
       </Popover.Trigger>

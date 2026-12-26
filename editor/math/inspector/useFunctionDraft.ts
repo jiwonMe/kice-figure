@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useCallback, useLayoutEffect, useMemo, useState } from 'react'
 import { makeFunction, normalizeFormula, setAxes, type Edit } from '../../../src/math/edit'
 import { quote, setFields, tidy, unquote, type Declaration, type Fields } from '../../../src/math/source'
@@ -57,7 +58,7 @@ function boundLinks(
     // written back into the source or used as exact validation limits.
     const point = points?.at(i === 0 ? 0 : -1)
     const x = point && frame && output ? coordinates(frame, output.scene).world(point).x : undefined
-    return { display: x == null ? expr : '≈ ' + Number(x.toFixed(4)), hint: '계산식 · ' + raw }
+    return { display: x == null ? expr : '≈ ' + Number(x.toFixed(4)), hint: t('계산식 · {0}', raw) }
   })
 }
 function propose(
@@ -69,11 +70,11 @@ function propose(
 ): Result {
   const { dsl } = d.mark
   const formula = normalizeFormula(values.expr)
-  if (!formula) return { warning: '함수식을 입력하세요.' }
+  if (!formula) return { warning: t('함수식을 입력하세요.') }
   const bounds = ends.map((name, i) => (linked[i] ? linked[i].exact : parseBound(values[name])))
-  if (bounds.some((v, i) => !linked[i] && v == null)) return { warning: '정의역에 숫자나 계산식을 입력하세요.' }
+  if (bounds.some((v, i) => !linked[i] && v == null)) return { warning: t('정의역에 숫자나 계산식을 입력하세요.') }
   const [lo, hi] = bounds
-  if (lo != null && hi != null && tidy(lo) >= tidy(hi)) return { warning: '정의역의 끝이 시작보다 커야 합니다.' }
+  if (lo != null && hi != null && tidy(lo) >= tidy(hi)) return { warning: t('정의역의 끝이 시작보다 커야 합니다.') }
   const fields: Fields = {}
   for (const field of markers)
     if (values[field] !== initial[field]) fields[field] = values[field] ? quote(values[field]) : undefined

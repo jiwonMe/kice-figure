@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { memo, useState, useEffect, useRef } from 'react'
 import { Check, Copy, Download, ImageOff } from 'lucide-react'
 import { poseInfo } from '../../../src/diagrams/presenter/geometry'
@@ -63,7 +64,7 @@ export const PortraitPreview = memo(function PortraitPreview({
     const failed = state?.pose === pose && state.failed
     return (
       <span ref={ref} className="portrait-wait" aria-busy={!failed}>
-        {failed && <ImageOff aria-label="원화를 불러오지 못했습니다" size={16} />}
+        {failed && <ImageOff aria-label={t('원화를 불러오지 못했습니다')} size={16} />}
       </span>
     )
   }
@@ -98,32 +99,32 @@ export function PortraitActions({ mark }: { mark: Presenter }) {
       show('failed')
     }
   }
-  const save = () => download(poseInfo(mark.pose).title + '.svg', portraitSVG(mark), 'image/svg+xml')
+  const save = () => download(t(poseInfo(mark.pose).title) + '.svg', portraitSVG(mark), 'image/svg+xml')
   return (
     <>
       <div className="science-row portrait-facing">
         <button
-          data-property-name="SVG 복사"
+          data-property-name={t('SVG 복사')}
           data-property-kind="action"
           onClick={copy}
-          data-ui-hint="선택한 인물만 벡터로 복사해 Figma에 붙여넣기"
+          data-ui-hint={t('선택한 인물만 벡터로 복사해 Figma에 붙여넣기')}
         >
           {result === 'copied' ? <Check size={14} /> : <Copy size={14} />}
-          {result === 'copied' ? '복사했어요' : 'SVG 복사'}
+          {result === 'copied' ? t('복사했어요') : t('SVG 복사')}
         </button>
         <button
-          data-property-name="SVG 저장"
+          data-property-name={t('SVG 저장')}
           data-property-kind="action"
           onClick={save}
-          data-ui-hint="선택한 인물만 투명 배경의 SVG로 저장"
+          data-ui-hint={t('선택한 인물만 투명 배경의 SVG로 저장')}
         >
           <Download size={14} />
-          SVG 저장
+          {t('SVG 저장')}
         </button>
       </div>
       {result === 'failed' && (
         <p role="status" className="science-help">
-          클립보드를 쓸 수 없습니다. SVG 저장을 사용하세요.
+          {t('클립보드를 쓸 수 없습니다. SVG 저장을 사용하세요.')}
         </p>
       )}
     </>

@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {coordinateGrid} from "./coordinate-grid.js";
 import {coordinateLines} from "./coordinate-lines.js";
 import {geoStream, type GeoStream, type GeoProjection} from "d3-geo";
@@ -20,7 +21,7 @@ function visibleSegments(project: ReturnType<typeof mapProjection>, g: Graticule
   const lat = g.axis === "lat",
     v = g.degrees;
   if (!Number.isFinite(v) || Math.abs(v) > (lat ? 90 : 180))
-    throw RangeError(lat ? "위도는 −90°부터 90°까지입니다." : "경도는 −180°부터 180°까지입니다.");
+    throw RangeError(lat ? tr('위도는 −90°부터 90°까지입니다.') : tr('경도는 −180°부터 180°까지입니다.'));
   const pieces: Segment[] = [];
   let current: Segment = [];
   const target: GeoStream = {
@@ -41,7 +42,7 @@ function visibleSegments(project: ReturnType<typeof mapProjection>, g: Graticule
   };
   const [a, b] = g.range ?? (lat ? [-180, 180] : [-89.9999982, 89.9999982]);
   if (!Number.isFinite(a + b) || Math.max(Math.abs(a), Math.abs(b)) > (lat ? 180 : 90) || a === b)
-    throw new RangeError("위경선 구간의 두 좌표를 확인하세요.");
+    throw new RangeError(tr('위경선 구간의 두 좌표를 확인하세요.'));
   const span = lat && b < a ? b - a + 360 || 360 : b - a;
   const count = Math.max(1, Math.ceil(Math.abs(span) / (lat ? 1 : 5)));
   const points = Array.from({length: count + 1}, (_, i) => {

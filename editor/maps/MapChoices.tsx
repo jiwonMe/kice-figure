@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { Slider } from '@/components/ui/slider'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useMemo, useRef, useState } from 'react'
@@ -21,8 +22,8 @@ import './map-choices.css'
 
 type Props = { s: Studio; box: MapBox; creating?: boolean; apply: (group: FigureGroupMark) => void }
 const arrangements = [
-  ['letter', 'ㄱ. ㄴ. ㄷ.'],
-  ['korean', '(가) (나) (다)'],
+  ['letter', tr('ㄱ. ㄴ. ㄷ.')],
+  ['korean', tr('(가) (나) (다)')],
   ['jamo', '㉠ ㉡ ㉢'],
   ['circle', '① ② ③'],
   ['latin', 'A B C'],
@@ -72,20 +73,20 @@ export function MapChoices({ s, box, creating, apply }: Props) {
       >
         <DialogTitle>
           <Columns3 />
-          지역 비교 보기
-          <button aria-label="보기 설정 닫기" onClick={() => s.choices(false)}>
+          {tr('지역 비교 보기')}
+          <button aria-label={tr('보기 설정 닫기')} onClick={() => s.choices(false)}>
             <X />
           </button>
         </DialogTitle>
         <DialogDescription>
-          선택한 지역마다 지도를 한 장씩 만듭니다. 보기 순서와 각 지도의 구도를 조정하세요.
+          {tr('선택한 지역마다 지도를 한 장씩 만듭니다. 보기 순서와 각 지도의 구도를 조정하세요.')}
         </DialogDescription>
-        <div className="ms-choice-presets ms-segments" role="group" aria-label="보기 형식">
+        <div className="ms-choice-presets ms-segments" role="group" aria-label={tr('보기 형식')}>
           {(
             [
-              ['list', 'ㄱ. ㄴ. 보기'],
-              ['number', '① ② 선택지'],
-              ['coordinates', '위경도 선택지'],
+              ['list', tr('ㄱ. ㄴ. 보기')],
+              ['number', tr('① ② 선택지')],
+              ['coordinates', tr('위경도 선택지')],
             ] as const
           )
             .filter(([id]) => id !== 'coordinates' || s.m.type === 'worldMap')
@@ -120,7 +121,7 @@ export function MapChoices({ s, box, creating, apply }: Props) {
         <div className="ms-choice-setup">
           <div className="ms-choice-order" onMouseLeave={() => highlight(-1)}>
             <strong>
-              보기 순서 <small>드래그 · Alt ↑ ↓</small>
+              {tr('보기 순서 ')}<small>{tr('드래그 · Alt ↑ ↓')}</small>
             </strong>
             {groups.map((ids, i) => {
               const name = names[i]
@@ -168,10 +169,10 @@ export function MapChoices({ s, box, creating, apply }: Props) {
                   <GripVertical />
                   <b>{layout.tiles[i].symbol}</b>
                   <span data-ui-hint={name}>{name}</span>
-                  <button aria-label={name + ' 앞으로'} disabled={!i} onClick={() => move(i, i - 1)}>
+                  <button aria-label={tr('{0} 앞으로', name)} disabled={!i} onClick={() => move(i, i - 1)}>
                     <ArrowUp />
                   </button>
-                  <button aria-label={name + ' 뒤로'} disabled={i === count - 1} onClick={() => move(i, i + 1)}>
+                  <button aria-label={tr('{0} 뒤로', name)} disabled={i === count - 1} onClick={() => move(i, i + 1)}>
                     <ArrowDown />
                   </button>
                 </div>
@@ -180,19 +181,19 @@ export function MapChoices({ s, box, creating, apply }: Props) {
           </div>
           <div className="ms-choice-style">
             <label>
-              제목
+              {tr('제목')}
               <input
-                aria-label="보기 제목"
-                placeholder="비우면 테두리 없음"
+                aria-label={tr('보기 제목')}
+                placeholder={tr('비우면 테두리 없음')}
                 maxLength={32}
                 value={options.title}
                 onChange={(e) => patch({ title: e.target.value })}
               />
             </label>
             <label>
-              기호
+              {tr('기호')}
               <SearchSelect
-                aria-label="보기 기호"
+                aria-label={tr('보기 기호')}
                 value={options.sequence}
                 onValueChange={(next) => patch({ sequence: next as ChoiceOptions['sequence'] })}
               >
@@ -204,23 +205,23 @@ export function MapChoices({ s, box, creating, apply }: Props) {
               </SearchSelect>
             </label>
             <label>
-              한 줄에
+              {tr('한 줄에')}
               <SearchSelect
-                aria-label="한 줄에 놓을 지도 수"
+                aria-label={tr('한 줄에 놓을 지도 수')}
                 value={options.columns}
                 onValueChange={(next) => patch({ columns: +next })}
               >
                 {groups.map((_, i) => (
                   <option key={i} value={i + 1}>
-                    {i + 1}개
+                    {tr('{0}개', i + 1)}
                   </option>
                 ))}
               </SearchSelect>
             </label>
             <label>
-              전체 배율
+              {tr('전체 배율')}
               <Slider
-                aria-label="보기 지도 확대"
+                aria-label={tr('보기 지도 확대')}
                 min={60}
                 max={125}
                 step={5}
@@ -231,13 +232,13 @@ export function MapChoices({ s, box, creating, apply }: Props) {
             </label>
             {s.m.type === 'worldMap' && (
               <div className="ms-choice-coords">
-                <span>위경도</span>
-                <div className="ms-segments" role="group" aria-label="위경도 표시">
+                <span>{tr('위경도')}</span>
+                <div className="ms-segments" role="group" aria-label={tr('위경도 표시')}>
                   {(
                     [
-                      ['none', '없음'],
-                      ['ticks', '눈금'],
-                      ['line', '점선'],
+                      ['none', tr('없음')],
+                      ['ticks', tr('눈금')],
+                      ['line', tr('점선')],
                     ] as const
                   ).map(([k, name]) => (
                     <button
@@ -264,36 +265,36 @@ export function MapChoices({ s, box, creating, apply }: Props) {
                     patch({ columns: choiceDefaults(next.length).columns })
                   }}
                 >
-                  같은 색·무늬끼리 묶기
+                  {tr('같은 색·무늬끼리 묶기')}
                 </Toggle>
               )}
             <Toggle checked={options.context} change={(context) => patch({ context })}>
-              {s.m.type === 'worldMap' ? '주변 국가 표시' : '주변 지역 표시'}
+              {s.m.type === 'worldMap' ? tr('주변 국가 표시') : tr('주변 지역 표시')}
             </Toggle>
             {s.m.type === 'worldMap' && options.context && (
               <Toggle
                 checked={!!options.regional}
                 change={(regional) => patch({ regional })}
-                tip="작은 나라와 주·도는 주변 지형이 더 잘 보이도록 배율을 조정합니다"
+                tip={tr('작은 나라와 주·도는 주변 지형이 더 잘 보이도록 배율을 조정합니다')}
               >
-                주변 지형 넓게 보기
+                {tr('주변 지형 넓게 보기')}
               </Toggle>
             )}
             <Toggle checked={options.uniform} change={(uniform) => patch({ uniform })}>
-              음영 한 가지로 통일
+              {tr('음영 한 가지로 통일')}
             </Toggle>
           </div>
         </div>
         <footer className="ms-row">
           <small>
             {creating
-              ? '지명과 지점, 범례를 뺀 지도와 기호를 한 그룹으로 추가합니다.'
-              : '현재 지도를 교체합니다. 지명·지점·범례는 빠지고, 실행 취소로 이전 지도를 복원할 수 있습니다.'}
+              ? tr('지명과 지점, 범례를 뺀 지도와 기호를 한 그룹으로 추가합니다.')
+              : tr('현재 지도를 교체합니다. 지명·지점·범례는 빠지고, 실행 취소로 이전 지도를 복원할 수 있습니다.')}
           </small>
-          <button onClick={() => s.choices(false)}>취소</button>
+          <button onClick={() => s.choices(false)}>{tr('취소')}</button>
           <button className="ms-primary" disabled={!s.atlas.ready} onClick={submit}>
             <Check />
-            {creating ? '보기 추가' : '보기로 교체'}
+            {creating ? tr('보기 추가') : tr('보기로 교체')}
           </button>
         </footer>
       </DialogContent>

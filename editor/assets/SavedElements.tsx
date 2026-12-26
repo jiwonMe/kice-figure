@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useState } from 'react'
 import { Check, ChevronRight, Component, Download, Ellipsis, Trash2 } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog'
@@ -47,7 +48,7 @@ export function ElementForm({ request, entry, close, saved }: FormProps) {
       })
       .catch(() => {
         if (live)
-          warn('선택한 레이어만으로 미리보기를 만들지 못했습니다. 연결된 레이어나 상위 그룹까지 함께 선택하세요.')
+          warn(t('선택한 레이어만으로 미리보기를 만들지 못했습니다. 연결된 레이어나 상위 그룹까지 함께 선택하세요.'))
       })
     return () => {
       live = false
@@ -72,7 +73,7 @@ export function ElementForm({ request, entry, close, saved }: FormProps) {
       close()
     } catch (e) {
       warn(
-        '내 요소를 변경하지 못했습니다. ' + (e instanceof Error ? e.message : '브라우저 저장 공간을 확인하세요.'),
+        t('내 요소를 변경하지 못했습니다. {0}', (e instanceof Error ? e.message : t('브라우저 저장 공간을 확인하세요.'))),
       )
     } finally {
       saving(false)
@@ -84,14 +85,14 @@ export function ElementForm({ request, entry, close, saved }: FormProps) {
       <DialogContent className="element-form">
         <DialogTitle>
           <Component />
-          {deleted ? '내 요소에서 삭제' : entry ? '요소 관리' : '내 요소에 저장'}
+          {deleted ? t('내 요소에서 삭제') : entry ? t('요소 관리') : t('내 요소에 저장')}
         </DialogTitle>
         <DialogDescription>
           {deleted
-            ? '“' + entry!.title + '”을 보관함에서 삭제합니다. 이미 캔버스에 추가한 복사본은 유지됩니다.'
+            ? t('“{0}”을 보관함에서 삭제합니다. 이미 캔버스에 추가한 복사본은 유지됩니다.', entry!.title)
             : entry
-              ? '이름을 바꾸거나 편집 가능한 파일로 내려받을 수 있습니다.'
-              : '이 브라우저의 모든 파일에서 에셋 → 내 요소로 꺼내 쓸 수 있습니다. 복사본은 따로 편집됩니다.'}
+              ? t('이름을 바꾸거나 편집 가능한 파일로 내려받을 수 있습니다.')
+              : t('이 브라우저의 모든 파일에서 에셋 → 내 요소로 꺼내 쓸 수 있습니다. 복사본은 따로 편집됩니다.')}
         </DialogDescription>
         <div className="element-image">
           <ElementPreview blob={entry?.preview ?? draft?.preview} />
@@ -100,15 +101,15 @@ export function ElementForm({ request, entry, close, saved }: FormProps) {
               {dims.width} × {dims.height}
             </small>
           ) : (
-            !error && '미리보기 준비 중…'
+            !error && t('미리보기 준비 중…')
           )}
         </div>
         {!deleted && (
           <label>
-            요소 이름
+            {t('요소 이름')}
             <Input
               autoFocus
-              aria-label="요소 이름"
+              aria-label={t('요소 이름')}
               value={title}
               onFocus={(e) => e.target.select()}
               onChange={(e) => setTitle(e.target.value)}
@@ -127,7 +128,7 @@ export function ElementForm({ request, entry, close, saved }: FormProps) {
                 variant="ghost"
                 size="icon-sm"
                 data-ui-hint=""
-                aria-label="요소 삭제"
+                aria-label={t('요소 삭제')}
                 disabled={busy}
                 onClick={() => confirm(true)}
               >
@@ -136,21 +137,21 @@ export function ElementForm({ request, entry, close, saved }: FormProps) {
               <Button
                 variant="ghost"
                 size="sm"
-                data-ui-hint="" aria-description="Figure JSON 다운로드"
+                data-ui-hint="" aria-description={t('Figure JSON 다운로드')}
                 disabled={busy}
                 onClick={() => void handle('download')}
               >
                 <Download />
-                JSON 받기
+                {t('JSON 받기')}
               </Button>
             </>
           )}
           <Button variant="outline" size="sm" disabled={busy} onClick={() => (deleted ? confirm(false) : close())}>
-            취소
+            {t('취소')}
           </Button>
           {deleted ? (
             <Button variant="destructive" size="sm" disabled={busy} onClick={() => void handle('remove')}>
-              삭제
+              {t('삭제')}
             </Button>
           ) : (
             <Button
@@ -160,7 +161,7 @@ export function ElementForm({ request, entry, close, saved }: FormProps) {
               onClick={() => void handle('save')}
             >
               <Check />
-              {entry ? '변경 저장' : '저장'}
+              {entry ? t('변경 저장') : t('저장')}
             </Button>
           )}
         </div>
@@ -182,11 +183,11 @@ export function ElementShelf({ entries, place, create, error, empty }: ShelfProp
   return (
     <section className="element-shelf">
       <button className="asset-title" aria-expanded={expanded} onClick={() => expand(!expanded)}>
-        <ChevronRight />내 요소<small>{entries.length}</small>
+        <ChevronRight />{t('내 요소')}<small>{entries.length}</small>
       </button>
       {expanded && (
         <>
-          {error && <p>브라우저 저장소를 열 수 없습니다.</p>}
+          {error && <p>{t('브라우저 저장소를 열 수 없습니다.')}</p>}
           {entries.length > 0 && (
             <div>
               {entries.map((item) => (
@@ -214,8 +215,8 @@ export function ElementShelf({ entries, place, create, error, empty }: ShelfProp
                   </button>
                   <button
                     className="element-more"
-                    data-ui-hint="" aria-description="요소 관리"
-                    aria-label={item.title + ' 관리'}
+                    data-ui-hint="" aria-description={t('요소 관리')}
+                    aria-label={t('{0} 관리', item.title)}
                     onClick={() => edit(item)}
                   >
                     <Ellipsis />
@@ -224,11 +225,11 @@ export function ElementShelf({ entries, place, create, error, empty }: ShelfProp
               ))}
             </div>
           )}
-          {empty && !error && !create && <p>레이어를 선택하고 우클릭해 저장하세요.</p>}
+          {empty && !error && !create && <p>{t('레이어를 선택하고 우클릭해 저장하세요.')}</p>}
           {create && (
             <button className="element-add" onClick={create}>
               <Component />
-              선택을 내 요소에 저장
+              {t('선택을 내 요소에 저장')}
             </button>
           )}
         </>

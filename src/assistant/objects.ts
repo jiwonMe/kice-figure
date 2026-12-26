@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {customTool} from "../authoring/custom/compile.js";
 import {dial, lensPair, markets, ramp, swingPair, measurement} from "../authoring/custom/examples.js";
 import {designRequest, readDesign, readValues, valuesRequest} from "../authoring/custom/generate.js";
@@ -104,7 +105,7 @@ function checkTarget(doc: FigureSpec, id: string, scope: EditScope) {
   for (const k of new Set([...layerLocks(doc), ...(scope.hidden ?? [])]))
     ensure(
       !containsLayer(id, k) && !containsLayer(k, id),
-      "선택한 그룹에 잠기거나 숨겨진 요소가 있습니다. 표시 상태와 잠금을 확인하세요.",
+      tr('선택한 그룹에 잠기거나 숨겨진 요소가 있습니다. 표시 상태와 잠금을 확인하세요.'),
     );
 }
 
@@ -176,16 +177,16 @@ export function objectTurn(ctx: Context): Action | undefined {
     const result = decodeAnswer(text);
     if (paths) {
       if (object(result) && result.done === true && result.edits === undefined) return;
-      keys(result, ["done", "edits"], "그림 검토");
-      ensure(Array.isArray(result.edits) && result.edits.length <= 12, "한 번에 12개 이내의 값을 수정하세요.");
+      keys(result, ["done", "edits"], tr('그림 검토'));
+      ensure(Array.isArray(result.edits) && result.edits.length <= 12, tr('한 번에 12개 이내의 값을 수정하세요.'));
       if (!result.edits.length) return;
       for (const edit of result.edits) {
-        keys(edit, ["path", "value"], "검토한 속성");
+        keys(edit, ["path", "value"], tr('검토한 속성'));
         ensure(
           typeof edit.path === "string" &&
             Object.hasOwn(paths, edit.path) &&
             typeof edit.value === typeof paths[edit.path],
-          "그림에 표시된 속성만 같은 형식으로 수정할 수 있습니다.",
+          tr('그림에 표시된 속성만 같은 형식으로 수정할 수 있습니다.'),
         );
       }
     }
@@ -205,7 +206,7 @@ export function objectTurn(ctx: Context): Action | undefined {
       if (JSON.stringify(mark) === JSON.stringify(selected.mark)) return;
     } else {
       const source = t && values ? {...t.spec, state: {...t.spec.state, ...values}} : readDesign(text);
-      ensure(Object.keys(source.state).length, "함께 바꿀 속성을 지정해 주세요.");
+      ensure(Object.keys(source.state).length, tr('함께 바꿀 속성을 지정해 주세요.'));
       const res = linkedObject(source, undefined, undefined, create);
       mark = res.mark;
       width = res.width;
@@ -234,9 +235,9 @@ export function objectTurn(ctx: Context): Action | undefined {
     const name = mark.name || def.title;
     const summary = selected
       ? changed.length
-        ? changed.join(", ") + " 속성을 반영했습니다."
-        : name + " 구성을 수정했습니다."
-      : "‘" + name + "’ 요소를 만들었습니다. 선택하면 공통 속성에서 값을 바꿀 수 있습니다.";
+        ? tr('{0} 속성을 반영했습니다.', changed.join(", "))
+        : tr('{0} 구성을 수정했습니다.', name)
+      : tr('‘{0}’ 요소를 만들었습니다. 선택하면 공통 속성에서 값을 바꿀 수 있습니다.', name);
     return {
       doc: assertFigureSchema(next),
       changes: [{op: selected ? "replace" : "add", path}],

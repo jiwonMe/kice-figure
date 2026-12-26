@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {decorateKnots, type PointFormat} from "./plot-points.js";
 import type {SampleTrace, SignalKnot, SignalPlotMark, SignalAxis} from "./signal-types.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
@@ -160,7 +161,7 @@ export function plotKnots(points: Point[], kind: PlotMethod): SignalKnot[] {
 
 export type InkStyle = PointFormat & {dot: boolean; dashed: boolean; stroke: string; width: number; radius: number};
 export function addPlotSeries(m: SignalPlotMark, points: Point[], kind: PlotMethod, style: InkStyle) {
-  if (points.length < (kind === "points" ? 1 : 2)) throw Error("점을 더 찍어 주세요.");
+  if (points.length < (kind === "points" ? 1 : 2)) throw Error(tr('점을 더 찍어 주세요.'));
   const id = nextId(m.series, "S");
   const s: SampleTrace = {
     id,
@@ -214,9 +215,9 @@ export function readCoordinates(text: string): Point[] {
     const data = line.split(/[,\s;]+/);
     if (i === 0 && data.length === 2 && data.every((s) => s !== "" && !Number.isFinite(Number(s)))) continue;
     if (data.length !== 2 || data.some((s) => !s || !Number.isFinite(Number(s))))
-      throw Error(i + 1 + "행의 X, Y 두 수를 확인하세요.");
+      throw Error(tr('{0}행의 X, Y 두 수를 확인하세요.', i + 1));
     points.push({x: Number(data[0]), y: Number(data[1])});
   }
-  if (!points.length) throw Error("X와 Y를 두 열로 입력하세요.");
+  if (!points.length) throw Error(tr('X와 Y를 두 열로 입력하세요.'));
   return points;
 }

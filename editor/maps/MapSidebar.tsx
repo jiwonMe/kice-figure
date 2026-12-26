@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { BoundaryList } from './boundaries/BoundaryList'
 import { useRowWindow } from './useRowWindow'
 import { SearchSelect } from '@/components/ui/search-select'
@@ -22,21 +23,22 @@ import {
   LocateFixed,
   CheckCheck,
 } from 'lucide-react'
-import { changeLevel, changeScope, showPeninsula, areaName, koreaGroups } from '../../src/maps/korea-edit'
+import { changeLevel, changeScope, showPeninsula, koreaGroups } from '../../src/maps/korea-edit'
 import { type KoreaMapMark, provinces } from '../../src/maps/korea-map'
 import { koreaScope } from '../../src/maps/korea-geography'
 import { visibleCountries } from '../../src/maps/world-scope'
 import { countries, mapPlaces, placeName, provinceNames, searchPlaces } from '../../src/maps/map-places'
 import { pinIndex } from '../../src/maps/map-labels'
 import { regionFill } from '../../src/maps/map-regions'
+import { areaLabel } from './area-label'
 import { projectionNames } from '../../src/maps/world-projection'
 import { changeProjection, fitWorld, frameCountries, worldViews } from '../../src/maps/map-edit'
 import { modifier, toggle, type Studio, union } from './useMapStudio'
 
 const levels = [
-  ['province', '시도'],
-  ['city', '시군'],
-  ['district', '시군구'],
+  ['province', tr('시도')],
+  ['city', tr('시군')],
+  ['district', tr('시군구')],
 ] as const
 function KoreaScope({ s, m }: { s: Studio; m: KoreaMapMark }) {
   const [manual, customize] = useState(false)
@@ -69,7 +71,7 @@ function KoreaScope({ s, m }: { s: Studio; m: KoreaMapMark }) {
     <>
       <div className="ms-row">
         <SearchSelect
-          aria-label="지도 범위"
+          aria-label={tr('지도 범위')}
           value={current}
           onValueChange={(next) => {
             const ids = next
@@ -79,20 +81,20 @@ function KoreaScope({ s, m }: { s: Studio; m: KoreaMapMark }) {
             } else if (ids !== 'current') commit(changeScope(m, ids ? ids.split(' ') : []))
           }}
         >
-          <option value="peninsula">한반도</option>
+          <option value="peninsula">{tr('한반도')}</option>
           {current !== 'peninsula' && !options.some((g) => g.ids.join(' ') === current) && (
-            <option value={current}>{areaName(m)}</option>
+            <option value={current}>{areaLabel(m)}</option>
           )}
           {options.map((g) => (
             <option key={g.name} value={g.ids.join(' ')}>
-              {g.name}
+              {tr(g.name)}
             </option>
           ))}
         </SearchSelect>
         <button
           className="ms-field"
-          data-ui-hint="" aria-description="여러 시도를 조합해 표시"
-          aria-label="시도 직접 조합"
+          data-ui-hint="" aria-description={tr('여러 시도를 조합해 표시')}
+          aria-label={tr('시도 직접 조합')}
           aria-pressed={manual}
           onClick={() => customize(!manual)}
         >
@@ -113,10 +115,10 @@ function KoreaScope({ s, m }: { s: Studio; m: KoreaMapMark }) {
               {provinceNames[p.id]}
             </button>
           ))}
-          <button onClick={() => commit(changeScope(m, []))}>전국</button>
+          <button onClick={() => commit(changeScope(m, []))}>{tr('전국')}</button>
         </div>
       )}
-      <div className="ms-segments" role="group" aria-label="행정구역 단위">
+      <div className="ms-segments" role="group" aria-label={tr('행정구역 단위')}>
         {levels.map(([key, name]) => (
           <button key={key} aria-pressed={m.level === key} onClick={() => level(key)}>
             {name}
@@ -125,16 +127,16 @@ function KoreaScope({ s, m }: { s: Studio; m: KoreaMapMark }) {
       </div>
       {pending && (
         <div className="ms-note" role="alert">
-          <p>단위가 바뀌면 {pending.conflicts.length}곳의 값이나 기호를 그대로 옮길 수 없습니다.</p>
+          <p>{tr('단위가 바뀌면 {0}곳의 값이나 기호를 그대로 옮길 수 없습니다.', pending.conflicts.length)}</p>
           <div className="ms-row">
-            <button onClick={() => offer(undefined)}>취소</button>
+            <button onClick={() => offer(undefined)}>{tr('취소')}</button>
             <button className="ms-primary" onClick={() => commit(pending.map)}>
-              제외하고 변경
+              {tr('제외하고 변경')}
             </button>
           </div>
         </div>
       )}
-      {m.level === 'city' && <small>특별시·광역시와 일반구가 있는 시는 하나로 표시합니다.</small>}
+      {m.level === 'city' && <small>{tr('특별시·광역시와 일반구가 있는 시는 하나로 표시합니다.')}</small>}
     </>
   )
 }
@@ -153,10 +155,10 @@ function WorldScope({ s }: { s: Studio }) {
   const background = (
     <div className="ms-segments">
       <button aria-pressed={!plane} onClick={() => show(false)}>
-        세계 지도
+        {tr('세계 지도')}
       </button>
       <button aria-pressed={plane} onClick={() => show(true)}>
-        경위도 좌표망
+        {tr('경위도 좌표망')}
       </button>
     </div>
   )
@@ -164,7 +166,7 @@ function WorldScope({ s }: { s: Studio }) {
     return (
       <>
         {background}
-        <small>도시를 검색하거나 좌표를 붙여 넣으세요. 세계 지도로 돌아가도 지점과 경로가 유지됩니다.</small>
+        <small>{tr('도시를 검색하거나 좌표를 붙여 넣으세요. 세계 지도로 돌아가도 지점과 경로가 유지됩니다.')}</small>
       </>
     )
   return (
@@ -173,22 +175,22 @@ function WorldScope({ s }: { s: Studio }) {
       <DivisionScope s={s} m={m} />
       {(m.include || m.exclude) && !m.divisions?.isolate && (
         <div className="ms-row">
-          <small>배경 {visibleCountries(m)?.length}개국</small>
+          <small>{tr('배경 ')}{visibleCountries(m)?.length}{tr('개국')}</small>
           <button className="ms-field" onClick={() => s.showOnly()}>
-            모든 국가 복원
+            {tr('모든 국가 복원')}
           </button>
         </div>
       )}
       {!!m.exclude?.length && !m.divisions?.isolate && (
         <SearchSelect
-          aria-label="숨긴 국가 복원"
+          aria-label={tr('숨긴 국가 복원')}
           value=""
           onValueChange={(id) => {
             if (id) s.background([String(id)], false)
           }}
         >
           <option value="" disabled>
-            숨긴 국가 {m.exclude.length}개 · 하나씩 복원
+            {tr('숨긴 국가 {0}개 · 하나씩 복원', m.exclude.length)}
           </option>
           {countries
             .filter((p) => m.exclude?.includes(p.id))
@@ -200,25 +202,27 @@ function WorldScope({ s }: { s: Studio }) {
         </SearchSelect>
       )}
       {!!m.exclude?.length && m.divisions && !m.divisions.isolate && (
-        <small>주·도를 켠 국가는 배경에서도 표시됩니다.</small>
+        <small>{tr('주·도를 켠 국가는 배경에서도 표시됩니다.')}</small>
       )}
       <SearchSelect
-        aria-label="세계 지도 범위"
+        aria-label={tr('세계 지도 범위')}
         value=""
         onValueChange={(next) => {
           if (next) s.change(fitWorld(m, next), [])
         }}
       >
         <option value="" disabled>
-          대륙·권역으로 이동
+          {tr('대륙·권역으로 이동')}
         </option>
         {Object.keys(worldViews).map((name) => (
-          <option key={name}>{name}</option>
+          <option key={name} value={name}>
+            {tr(name)}
+          </option>
         ))}
       </SearchSelect>
       <div className="ms-row">
         <SearchSelect
-          aria-label="투영법"
+          aria-label={tr('투영법')}
           value={m.projection ?? 'miller'}
           onValueChange={(next) => {
             const projection = next as NonNullable<typeof m.projection>
@@ -227,7 +231,7 @@ function WorldScope({ s }: { s: Studio }) {
         >
           {Object.entries(projectionNames).map(([value, label]) => (
             <option key={value} value={value}>
-              {label}
+              {tr(label)}
             </option>
           ))}
         </SearchSelect>
@@ -308,8 +312,8 @@ export function MapSidebar({ s }: { s: Studio }) {
     <section className="ms-section ms-scope">
       <h3>
         <MapPinned />
-        지도 범위
-        <button className="ms-minor" data-ui-hint="" aria-label="지역 패널 닫기" onClick={() => s.side('canvas')}>
+        {tr('지도 범위')}
+        <button className="ms-minor" data-ui-hint="" aria-label={tr('지역 패널 닫기')} onClick={() => s.side('canvas')}>
           <X />
         </button>
       </h3>
@@ -330,28 +334,28 @@ export function MapSidebar({ s }: { s: Studio }) {
         <div className="ms-tabs">
           <button aria-pressed={tab === 'all'} onClick={() => switchTo('all')}>
             {plane
-              ? '지점'
+              ? tr('지점')
               : korea
                 ? pins.length
-                  ? '지역·지점'
-                  : '지역'
+                  ? tr('지역·지점')
+                  : tr('지역')
                 : country
                   ? theme
-                    ? '권역'
-                    : '주·도'
-                  : '국가·지점'}
+                    ? tr('권역')
+                    : tr('주·도')
+                  : tr('국가·지점')}
           </button>
           {!korea && (
             <button aria-pressed={cities} onClick={() => switchTo('cities')}>
-              도시
+              {tr('도시')}
             </button>
           )}
           <button aria-pressed={only} onClick={() => switchTo('marked')}>
-            표시한 곳 <small>{marked.length}</small>
+            {tr('표시한 곳 ')}<small>{marked.length}</small>
           </button>
           <button
-            aria-label="목록에서 여러 지역 선택"
-            data-ui-hint="" aria-description="클릭할 때마다 선택 추가·해제"
+            aria-label={tr('목록에서 여러 지역 선택')}
+            data-ui-hint="" aria-description={tr('클릭할 때마다 선택 추가·해제')}
             aria-pressed={s.additive}
             onClick={() => s.multi(!s.additive)}
           >
@@ -363,19 +367,19 @@ export function MapSidebar({ s }: { s: Studio }) {
           <input
             ref={s.search}
             type="text"
-            aria-label="지명 검색"
+            aria-label={tr('지명 검색')}
             placeholder={
               korea
-                ? '지명 또는 지역 코드'
+                ? tr('지명 또는 지역 코드')
                 : cities
-                  ? '도시명 · 서울, Seoul'
+                  ? tr('도시명 · 서울, Seoul')
                   : plane
-                    ? '지점 번호 또는 기호'
+                    ? tr('지점 번호 또는 기호')
                     : country
                       ? theme
-                        ? '권역명 또는 코드'
-                        : '주·도명 또는 코드'
-                      : '국가명 또는 코드'
+                        ? tr('권역명 또는 코드')
+                        : tr('주·도명 또는 코드')
+                      : tr('국가명 또는 코드')
             }
             value={query}
             onChange={(e) => filter(e.target.value)}
@@ -399,7 +403,7 @@ export function MapSidebar({ s }: { s: Studio }) {
           />
           {query ? (
             <button
-              aria-label="지명 검색 지우기"
+              aria-label={tr('지명 검색 지우기')}
               onClick={() => {
                 filter('')
                 s.search.current?.focus()
@@ -414,17 +418,17 @@ export function MapSidebar({ s }: { s: Studio }) {
         {cities ? (
           <div className="ms-city-style ms-duo">
             <button aria-pressed={!asName} onClick={() => useName(false)}>
-              기호로 찍기
+              {tr('기호로 찍기')}
             </button>
             <button aria-pressed={asName} onClick={() => useName(true)}>
-              지명으로 찍기
+              {tr('지명으로 찍기')}
             </button>
           </div>
         ) : (
           query &&
           !!choices.length && (
             <div className="ms-row ms-result">
-              <small>{choices.length}곳</small>
+              <small>{tr('{0}곳', choices.length)}</small>
               {s.tool === 'paint' && s.paint.action !== 'sample' && matches.length > 0 && (
                 <button
                   onClick={() =>
@@ -434,7 +438,7 @@ export function MapSidebar({ s }: { s: Studio }) {
                     )
                   }
                 >
-                  {s.paint.action === 'erase' ? '결과 지우기' : '결과 칠하기'}
+                  {s.paint.action === 'erase' ? tr('결과 지우기') : tr('결과 칠하기')}
                 </button>
               )}
               <button
@@ -443,7 +447,7 @@ export function MapSidebar({ s }: { s: Studio }) {
                   s.select(choices)
                 }}
               >
-                결과 모두 선택
+                {tr('결과 모두 선택')}
               </button>
             </div>
           )
@@ -481,7 +485,7 @@ export function MapSidebar({ s }: { s: Studio }) {
                       }
                       if (!korea) s.change(frameCountries(m, [id]), [id])
                     }}
-                    data-ui-hint="" aria-description={s.title(id, true) + (place ? ' · ' + id : '') + (!s.byId.has(id) ? ' · 도곽 밖' : '')}
+                    data-ui-hint="" aria-description={s.title(id, true) + (place ? ' · ' + id : '') + (!s.byId.has(id) ? tr(' · 도곽 밖') : '')}
                   >
                     <span className="ms-order">
                       {index >= 0 ? (
@@ -508,8 +512,8 @@ export function MapSidebar({ s }: { s: Studio }) {
                   </button>
                   <button
                     className="ms-add"
-                    aria-label={s.title(id, true) + (index >= 0 ? ' 선택 해제' : ' 선택에 추가')}
-                    data-ui-hint="" aria-description={index >= 0 ? '선택 해제' : '선택에 추가'}
+                    aria-label={s.title(id, true) + (index >= 0 ? tr(' 선택 해제') : tr(' 선택에 추가'))}
+                    data-ui-hint="" aria-description={index >= 0 ? tr('선택 해제') : tr('선택에 추가')}
                     onClick={() => s.select(toggle(ids, id))}
                   >
                     {index >= 0 ? <X /> : <Plus />}
@@ -524,10 +528,10 @@ export function MapSidebar({ s }: { s: Studio }) {
           <div className="ms-empty">
             <p>
               {plane && !query && !cities
-                ? '지점 찍기(P)로 위치를 표시하거나 도시 탭에서 검색하세요.'
+                ? tr('지점 찍기(P)로 위치를 표시하거나 도시 탭에서 검색하세요.')
                 : only && !query
-                  ? '음영이나 기호를 지정하면 여기에 모입니다.'
-                  : '현재 범위에 검색 결과가 없습니다.'}
+                  ? tr('음영이나 기호를 지정하면 여기에 모입니다.')
+                  : tr('현재 범위에 검색 결과가 없습니다.')}
             </p>
             {fallback.map(({ p, level, name }) => (
               <button
@@ -537,7 +541,7 @@ export function MapSidebar({ s }: { s: Studio }) {
                   if (!korea) return
                   const result = changeLevel({ ...m, include: undefined }, level)
                   if (result.conflicts.length) {
-                    s.notify('값이 있는 지도입니다. 왼쪽 위에서 단위를 먼저 변경하세요.')
+                    s.notify(tr('값이 있는 지도입니다. 왼쪽 위에서 단위를 먼저 변경하세요.'))
                     return
                   }
                   s.feature('search')
@@ -562,12 +566,12 @@ export function MapSidebar({ s }: { s: Studio }) {
                 }}
               >
                 <Scan />
-                선택 지점 맞춤
+                {tr('선택 지점 맞춤')}
               </button>
-              <small>Shift로 여러 곳 선택</small>
+              <small>{tr('Shift로 여러 곳 선택')}</small>
             </>
           ) : (
-            <small>클릭 또는 Enter로 추가 · Shift로 여러 곳 선택</small>
+            <small>{tr('클릭 또는 Enter로 추가 · Shift로 여러 곳 선택')}</small>
           )
         ) : (
           <>
@@ -579,30 +583,30 @@ export function MapSidebar({ s }: { s: Studio }) {
               }}
               data-ui-hint="" aria-description={
                 korea && (!s.points.length || s.regions.length)
-                  ? '선택한 지역만 남기고 크기 맞추기'
+                  ? tr('선택한 지역만 남기고 크기 맞추기')
                   : s.regions.length
                     ? country
                       ? theme
-                        ? '선택한 권역에 도곽 맞추기'
-                        : '선택한 주·도에 도곽 맞추기'
-                      : '선택한 국가에 도곽 맞추기'
-                    : '선택한 지점과 이동 경로가 보이도록 도곽 맞추기'
+                        ? tr('선택한 권역에 도곽 맞추기')
+                        : tr('선택한 주·도에 도곽 맞추기')
+                      : tr('선택한 국가에 도곽 맞추기')
+                    : tr('선택한 지점과 이동 경로가 보이도록 도곽 맞추기')
               }
             >
               <Scan />
               {plane
-                ? '선택 지점 맞춤'
+                ? tr('선택 지점 맞춤')
                 : korea && (!s.points.length || s.regions.length)
-                  ? '선택 지역만 보기'
+                  ? tr('선택 지역만 보기')
                   : s.points.length && !s.regions.length
-                    ? '선택 지점 맞춤'
+                    ? tr('선택 지점 맞춤')
                     : country
-                      ? '선택 지역 확대'
-                      : '선택 국가 확대'}
+                      ? tr('선택 지역 확대')
+                      : tr('선택 국가 확대')}
             </button>
             <button onClick={() => s.data(true)}>
               <FileSpreadsheet />
-              자료 붙여넣기
+              {tr('자료 붙여넣기')}
             </button>
           </>
         )}

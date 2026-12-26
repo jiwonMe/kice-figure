@@ -1,3 +1,4 @@
+import { t as translate } from '../../../src/i18n/index'
 import {
   MapPinPlus,
   AlignVerticalJustifyCenter,
@@ -48,7 +49,7 @@ export function ProfileMenu({ tools: t }: { tools: SelectionTools }) {
         return (
           <DropdownMenuItem key={a.icon} onSelect={() => t.editProfile(a.run())}>
             <Icon />
-            {a.title}
+            {translate(a.title)}
           </DropdownMenuItem>
         )
       })}

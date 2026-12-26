@@ -1,3 +1,4 @@
+import {t} from "../i18n/index.js";
 import type {FigureSpec} from "../types.js";
 import type {ExamDialogueMark} from "../diagrams/exam-dialogue-types.js";
 import {dialogueLayout} from "../diagrams/exam-dialogue-layout.js";
@@ -36,7 +37,7 @@ export function dialogueAround(doc: FigureSpec, ids: string[], hidden: Set<strin
     const top = box.y - py;
     const backdrop: ExamDialogueMark = {
       type: "examDialogue",
-      name: "자료 대화문",
+      name: t("자료 대화문"),
       x: start - origin.x,
       y: top - origin.y,
       width,

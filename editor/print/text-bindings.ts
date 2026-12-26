@@ -158,14 +158,14 @@ export function labelRecorder(doc: Document, origins: TextSources) {
         else if (m.caption && m.caption.text === item.text) tail = ['caption', 'text']
       }
       if (m.type === 'cladogram' && tips?.[i] && datum?.label != null)
-        tail = ['tree', ...tips[i].key.split('').map(Number)]
+        tail = ['tree', ...tips[i].path]
       if (m.type === 'molecule' && datum?.symbol != null) tail = atomPath(m as MoleculeMark, branch, i)
       if (m.type === 'molecule' && m.structures?.[branch] && m.captions && /^\(.+\)$/.test(item.text))
         tail = ['structures', branch, 'caption', 'text']
       if (m.type === 'sarcomere' && datum?.text != null) {
         if (item.datum?.datum) tail = m.endLabels ? ['endLabels', i] : undefined
         else if (!i) tail = ['spanLabel']
-        else if (m.regionLabels) tail = ['regionLabels', i - 1]
+        else if (m.regionLabels) tail = ['regionLabels', datum.regionIndex ?? i - 1]
       }
       if (m.type === 'fraction' && kind === 'text') {
         const k = branch === 0 ? 'numerator' : 'denominator'

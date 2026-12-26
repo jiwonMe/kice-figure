@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useRef, useEffect, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { Grip, Plus } from 'lucide-react'
@@ -194,7 +195,7 @@ export function TableCanvas(props: Props) {
           tabIndex={0}
           ref={body}
           role="grid"
-          aria-label="표 셀"
+          aria-label={t('표 셀')}
           aria-multiselectable="true"
           aria-colcount={grid.columns.length}
           aria-rowcount={grid.rows.length}
@@ -259,14 +260,14 @@ export function TableCanvas(props: Props) {
               data-pair-cell={m.pairs ? c.id : undefined}
               data-related={(s.pairNames.length === 2 && s.pairNames.includes(c)) || undefined}
               data-masked={s.mask?.covered(c.row, c.col, c.colSpan) || undefined}
-              aria-description={cellValue(c.cell) || '빈 셀'}
+              aria-description={cellValue(c.cell) || t('빈 셀')}
               aria-colindex={c.col + 1}
               aria-rowindex={c.row + 1}
               aria-colspan={c.colSpan}
               aria-rowspan={c.rowSpan}
               style={style(c)}
-              data-ui-hint={c.id + ' · 더블클릭으로 입력'}
-              data-hint-caption="F5 셀 블록 · 우클릭 편집"
+              data-ui-hint={t('{0} · 더블클릭으로 입력', c.id)}
+              data-hint-caption={t('F5 셀 블록 · 우클릭 편집')}
             >
               {typeof c.cell === 'object' && 'diagonal' in c.cell && <DiagonalTargets value={c.cell.diagonal} />}
             </div>
@@ -297,8 +298,8 @@ export function TableCanvas(props: Props) {
           className="table-grab"
           style={{ top: -25 - lift }}
           data-layer={id}
-          aria-label="표 이동"
-          data-ui-hint="표 전체 이동 · 우클릭으로 레이어 메뉴"
+          aria-label={t('표 이동')}
+          data-ui-hint={t('표 전체 이동 · 우클릭으로 레이어 메뉴')}
         >
           <Grip />
         </span>
@@ -323,7 +324,7 @@ export function TableCanvas(props: Props) {
           <button
             className="table-plus add-column"
             data-ui-hint=""
-            aria-label="오른쪽에 열 추가"
+            aria-label={t('오른쪽에 열 추가')}
             onClick={() => s.add('col')}
           >
             <Plus />
@@ -332,7 +333,7 @@ export function TableCanvas(props: Props) {
         <button
           className="table-plus add-row"
           data-ui-hint=""
-          aria-label={m.pairs ? '거리표 끝에 항목 추가' : '아래에 행 추가'}
+          aria-label={m.pairs ? t('거리표 끝에 항목 추가') : t('아래에 행 추가')}
           onClick={() => s.add('row')}
         >
           <Plus />

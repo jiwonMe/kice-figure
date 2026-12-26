@@ -1,7 +1,9 @@
+import { t } from '../../src/i18n/index'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Numeric } from '../properties/PropertyControls'
 import { SearchSelect } from '@/components/ui/search-select'
-import { changeLevel, changeScope, showPeninsula, koreaGroups, areaName } from '../../src/maps/korea-edit'
+import { changeLevel, changeScope, showPeninsula, koreaGroups } from '../../src/maps/korea-edit'
+import { areaLabel } from './area-label'
 import { useState } from 'react'
 import { PaintField } from '../properties/PaintField'
 import { Slider } from 'dialkit'
@@ -25,7 +27,7 @@ import { binLabel, regionFill, type MapClasses, type MapRegion } from '../../src
 const selectClass = 'h-8 rounded bg-secondary px-2 w-full'
 type Props = { map: KoreaMapMark | WorldMapMark; base: Path; update: Update }
 
-const levelName = { province: '시도', city: '시군 · 광역시 통합', district: '시군구' }
+const levelName = { province: t('시도'), city: t('시군 · 광역시 통합'), district: t('시군구') }
 
 function NumberField({
   label,
@@ -51,7 +53,7 @@ export function MapLaunch({ map, base, update }: Props) {
     <>
       <Button size="sm" className="w-full" onClick={() => maps.edit(map, base, update)}>
         <MapPinned />
-        지도 편집
+        {t('지도 편집')}
       </Button>
       {(map.type === 'koreaMap' || !coordinateGrid(map)) && (
         <Button
@@ -61,7 +63,7 @@ export function MapLaunch({ map, base, update }: Props) {
           onClick={() => maps.edit(map, base, update, 'paint')}
         >
           <PaintBucket />
-          지역 색칠과 범례
+          {t('지역 색칠과 범례')}
         </Button>
       )}
       {!map.zones?.length && (
@@ -72,15 +74,15 @@ export function MapLaunch({ map, base, update }: Props) {
           onClick={() => maps.edit(map, base, update, 'zone')}
         >
           <Pentagon />
-          자유 영역 그리기
+          {t('자유 영역 그리기')}
         </Button>
       )}
       <Button size="sm" variant="outline" className="w-full" onClick={() => maps.legend(map)}>
         <ListTree />
-        범례 만들기
+        {t('범례 만들기')}
       </Button>
       <small className="text-muted-foreground">
-        지도를 더블클릭해 편집하세요. 범례는 현재 색과 기호를 복사한 독립 레이어입니다.
+        {t('지도를 더블클릭해 편집하세요. 범례는 현재 색과 기호를 복사한 독립 레이어입니다.')}
       </small>
     </>
   )
@@ -91,12 +93,12 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
   const rows = rowsOf(map)
   const path = [...base, ...(korea ? ['regions'] : regionKey(map))]
   const addLabel = korea
-    ? '지역 추가'
+    ? t('지역 추가')
     : map.divisions?.scheme
-      ? '권역 추가'
+      ? t('권역 추가')
       : map.divisions
-        ? '주·도 추가'
-        : '국가 추가'
+        ? t('주·도 추가')
+        : t('국가 추가')
   const classes = map.classes
   const [selected, select] = useState('')
   const [level, requestLevel] = useState<KoreaMapMark['level']>()
@@ -128,7 +130,7 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
         <>
           <SearchSelect
             className={selectClass}
-            aria-label="행정구역 단위"
+            aria-label={t('행정구역 단위')}
             value={map.level}
             onValueChange={(next) => {
               const result = changeLevel(map, next as KoreaMapMark['level'])
@@ -150,14 +152,13 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
               }}
             >
               <DialogContent className="max-h-[86dvh] gap-4 overflow-auto rounded-xl border-white/10 bg-[#2c2c2c] p-5 text-xs text-[#f5f5f5] sm:max-w-md">
-                <DialogTitle className="text-sm">{levelName[level]} 단위로 변경할까요?</DialogTitle>
+                <DialogTitle className="text-sm">{t('{0} 단위로 변경할까요?', levelName[level])}</DialogTitle>
                 <DialogDescription className="text-xs leading-relaxed text-[#c7c7c7]">
-                  다음 {pending.conflicts.length}곳은 현재 값이나 기호를 그대로 옮길 수 없습니다. 변경하면 옮길 수
-                  없는 설정만 제외됩니다.
+                  {t('다음 {0}곳은 현재 값이나 기호를 그대로 옮길 수 없습니다. 변경하면 옮길 수 없는 설정만 제외됩니다.', pending.conflicts.length)}
                 </DialogDescription>
                 <ul
                   className="grid max-h-[38dvh] gap-1 overflow-y-auto rounded-md bg-[#212121] p-2.5"
-                  aria-label="영향을 받는 지역"
+                  aria-label={t('영향을 받는 지역')}
                 >
                   {pending.conflicts.map((id) => (
                     <li key={id} className="px-1 py-0.5">
@@ -167,7 +168,7 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
                 </ul>
                 <div className="flex justify-end gap-2">
                   <Button size="sm" variant="secondary" onClick={() => requestLevel(undefined)}>
-                    취소
+                    {t('취소')}
                   </Button>
                   <Button
                     size="sm"
@@ -177,7 +178,7 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
                       update([[base, pending.map]])
                     }}
                   >
-                    설정 제외하고 변경
+                    {t('설정 제외하고 변경')}
                   </Button>
                 </div>
               </DialogContent>
@@ -185,7 +186,7 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
           )}
           <SearchSelect
             className={selectClass}
-            aria-label="시도 범위"
+            aria-label={t('시도 범위')}
             value={
               map.peninsula
                 ? 'peninsula'
@@ -199,16 +200,16 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
               ])
             }
           >
-            <option value="peninsula">한반도</option>
-            {map.include && <option value="custom">{areaName(map)}</option>}
+            <option value="peninsula">{t('한반도')}</option>
+            {map.include && <option value="custom">{areaLabel(map)}</option>}
             {map.provinces && !koreaGroups.some((g) => g.ids.join(' ') === map.provinces!.join(' ')) && (
-              <option value={map.provinces.join(' ')}>{areaName(map)}</option>
+              <option value={map.provinces.join(' ')}>{areaLabel(map)}</option>
             )}
             {koreaGroups
               .filter((g) => g.ids.length !== 1)
               .map((g) => (
                 <option key={g.name} value={g.ids.join(' ')}>
-                  {g.name}
+                  {t(g.name)}
                 </option>
               ))}
             {provinces.map((p) => (
@@ -217,7 +218,7 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
               </option>
             ))}
           </SearchSelect>
-          <small className="text-muted-foreground">2025. 1. 1. 기준 · 통계청 SGIS / admdongkor</small>
+          <small className="text-muted-foreground">{t('2025. 1. 1. 기준 · 통계청 SGIS / admdongkor')}</small>
         </>
       )}
       <SearchSelect value="" className={selectClass} aria-label={addLabel} onValueChange={add}>
@@ -236,7 +237,7 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
         <div className="fields" key={current.id}>
           <div className="flex items-center gap-2">
             <SearchSelect
-              aria-label="편집할 지역"
+              aria-label={t('편집할 지역')}
               className={selectClass}
               value={current.id}
               onValueChange={select}
@@ -247,47 +248,47 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
                 </option>
               ))}
             </SearchSelect>
-            <button data-ui-hint="" aria-label="지역 제거" onClick={() => update([[path, rows.filter((r) => r !== current)]])}>
+            <button data-ui-hint="" aria-label={t('지역 제거')} onClick={() => update([[path, rows.filter((r) => r !== current)]])}>
               <Trash2 />
             </button>
           </div>
           {!!map.categories && (
             <SearchSelect
-              aria-label="지역 분류"
+              aria-label={t('지역 분류')}
               value={current.category ?? ''}
               onValueChange={(id) => put({ ...current, category: id || undefined })}
             >
-              <option value="">분류 없음</option>
+              <option value="">{t('분류 없음')}</option>
               {map.categories.groups.map((g) => (
                 <option key={g.id} value={g.id}>
-                  {g.text || '이름 없음'}
+                  {g.text || t('이름 없음')}
                 </option>
               ))}
             </SearchSelect>
           )}
           {classes && (
             <Toggle
-              label="구간 색상 사용"
+              label={t('구간 색상 사용')}
               checked={current.fill === undefined && !current.category}
               onChange={setStyle}
             />
           )}
           {classes && !current.fill && !current.category ? (
             <NumberField
-              label="자료 값"
+              label={t('자료 값')}
               value={current.value ?? 0}
               change={(value, key) => put({ ...current, value }, key)}
             />
           ) : (
             <PaintField
-              name="채우기"
+              name={t('채우기')}
               value={resolveCategory(current, map.categories).fill ?? map.landFill ?? '#ffffff'}
               change={(fill) => put(editRegionStyle(map, current, { fill }), 'fill')}
             />
           )}
           <Input
-            aria-label="지역 라벨"
-            placeholder="라벨 (예: A)"
+            aria-label={t('지역 라벨')}
+            placeholder={t('라벨 (예: A)')}
             defaultValue={current.label}
             key={current.label}
             onBlur={(e) => {
@@ -301,7 +302,7 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
             (['dx', 'dy'] as const).map((k) => (
               <Slider
                 key={k}
-                label={k === 'dx' ? '라벨 X' : '라벨 Y'}
+                label={k === 'dx' ? t('라벨 X') : t('라벨 Y')}
                 min={-150}
                 max={150}
                 step={0.1}
@@ -330,16 +331,16 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
             update(edits)
           }}
         >
-          단계구분도 설정
+          {t('단계구분도 설정')}
         </Button>
       ) : (
         <>
-          <b className="mt-3">수치 구간</b>
+          <b className="mt-3">{t('수치 구간')}</b>
           {classes.colors.map((color, i) => (
             <div key={i} className="grid gap-1">
               {i > 0 && (
                 <NumberField
-                  label={`경계값 ${i}`}
+                  label={t('경계값 {0}', i)}
                   value={classes.breaks[i - 1]}
                   change={(v, key) => setClasses({ ...classes, breaks: classes.breaks.with(i - 1, v) }, key)}
                 />
@@ -371,12 +372,12 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
                   })
                 }}
               >
-                {plus ? '+ 구간' : '− 구간'}
+                {plus ? t('+ 구간') : t('− 구간')}
               </Button>
             ))}
           </div>
           <Toggle
-            label="범례 표시"
+            label={t('범례 표시')}
             checked={!!classes.legend}
             onChange={(on) => setClasses({ ...classes, legend: on ? { x: 8, y: 8 } : undefined })}
           />
@@ -384,7 +385,7 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
             (['x', 'y', 'fontSize'] as const).map((k) => (
               <Slider
                 key={k}
-                label={k === 'fontSize' ? '범례 글자 크기' : `범례 ${k.toUpperCase()}`}
+                label={k === 'fontSize' ? t('범례 글자 크기') : t('범례 {0}', k.toUpperCase())}
                 value={classes.legend![k] ?? 13}
                 min={k === 'fontSize' ? 4 : -100}
                 max={k === 'fontSize' ? 48 : Math.max(map.width, map.height)}
@@ -399,7 +400,7 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
               update([[base, clearMapClasses(map)]])
             }}
           >
-            색상만 남기고 구간 해제
+            {t('색상만 남기고 구간 해제')}
           </Button>
         </>
       )}

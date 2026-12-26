@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {MapPin} from "./world-types.js";
 import type {MapObject} from "./map-places.js";
 import {placeOffset} from "./place-label.js";
@@ -55,7 +56,7 @@ export function pinGauges(m: MapObject, pin: MapPin, p: Point, u: number): PinGa
       part: "pinSize",
       at: {x: p.x + side * (r + pad * u), y: p.y},
       direction: {x: side, y: 0},
-      title: "점 반경 · Shift 정수 단위",
+      title: t("점 반경 · Shift 정수 단위"),
       value: String(round(r)),
       stem: pad,
       cursor: "ew-resize",
@@ -73,7 +74,7 @@ export function pinGauges(m: MapObject, pin: MapPin, p: Point, u: number): PinGa
       part: "pinCore",
       at: {x: p.x, y: p.y + sign * (r + stem * u)},
       direction: {x: 0, y: sign},
-      title: "안쪽 점 비율 · Shift 10% 단위",
+      title: t("안쪽 점 비율 · Shift 10% 단위"),
       value: Math.round(ratio * 100) + "%",
       stem,
       cursor: "ns-resize",

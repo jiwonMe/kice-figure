@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { frameGesture, type CommitChanges, type Drop } from './useDropPreview'
 import { transformTargets } from './translate-layers'
 import { useState } from 'react'
@@ -15,16 +16,16 @@ import './layer-resize.css'
 
 type Keys = Pick<MouseEvent, 'shiftKey' | 'altKey' | 'ctrlKey' | 'metaKey'>
 const grips = [
-  [-1, -1, '왼쪽 위'],
-  [1, -1, '오른쪽 위'],
-  [-1, 1, '왼쪽 아래'],
-  [1, 1, '오른쪽 아래'],
-  [-1, 0, '왼쪽'],
-  [1, 0, '오른쪽'],
-  [0, -1, '위쪽'],
-  [0, 1, '아래쪽'],
+  [-1, -1, t('왼쪽 위')],
+  [1, -1, t('오른쪽 위')],
+  [-1, 1, t('왼쪽 아래')],
+  [1, 1, t('오른쪽 아래')],
+  [-1, 0, t('왼쪽')],
+  [1, 0, t('오른쪽')],
+  [0, -1, t('위쪽')],
+  [0, 1, t('아래쪽')],
 ] as const
-const name = (plan: LayerResize) => (plan.single ? '레이어' : plan.items.length === 1 ? '그룹' : '선택 영역')
+const name = (plan: LayerResize) => (plan.single ? t('레이어') : plan.items.length === 1 ? t('그룹') : t('선택 영역'))
 
 type SizePlan = LayerResize & { page?: { width: number; height: number }; link?: (next: boolean) => void }
 
@@ -45,7 +46,7 @@ export function FrameSize({
 }) {
   const [open, set] = useState(false)
   const b = plan.frame
-  const label = (plan.items.length > 1 ? plan.items.length + '개   ' : '') + sizeLabel(b.w, b.h, open)
+  const label = (plan.items.length > 1 ? t('{0}개   ', plan.items.length) : '') + sizeLabel(b.w, b.h, open)
   return (
     <Popover.Root open={open} onOpenChange={set}>
       <Popover.Trigger asChild>
@@ -54,8 +55,8 @@ export function FrameSize({
           role="button"
           tabIndex={0}
           data-slot="frame-measurement"
-          aria-label={name(plan) + ' 위치와 크기 편집'}
-          aria-description="클릭해 수치 입력"
+          aria-label={t('{0} 위치와 크기 편집', name(plan))}
+          aria-description={t('클릭해 수치 입력')}
           data-value={sizeLabel(b.w, b.h, true)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -74,7 +75,7 @@ export function FrameSize({
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
-          aria-label="위치와 크기 수치 편집"
+          aria-label={t('위치와 크기 수치 편집')}
           className="frame-size-popover"
           sideOffset={7}
           collisionPadding={12}
@@ -90,7 +91,7 @@ export function FrameSize({
           onOpenAutoFocus={(e) => {
             e.preventDefault()
             const dialog = e.target as HTMLElement
-            dialog.querySelector<HTMLInputElement>('input[aria-label="너비"]')?.focus({ preventScroll: true })
+            dialog.querySelector<HTMLInputElement>(`input[aria-label="${t('너비')}"]`)?.focus({ preventScroll: true })
           }}
           onCloseAutoFocus={(e) => e.preventDefault()}
         >
@@ -117,7 +118,7 @@ export function ResizeFrame({
   update: Update
 }) {
   const b = box ?? plan.frame
-  const sub = plan.uniform ? '비율 고정' : 'Shift 비율 고정'
+  const sub = plan.uniform ? t('비율 고정') : t('Shift 비율 고정')
   const text = box
     ? sizeLabel(b.w, b.h, true) +
       '  ·  ' +
@@ -152,7 +153,7 @@ export function ResizeFrame({
             )
           )
             return null
-          const label = name(plan) + ' ' + title + ' 크기'
+          const label = t('{0} {1} 크기', name(plan), title)
           const cursor = sx === 0 ? 'ns' : sy === 0 ? 'ew' : sx === sy ? 'nwse' : 'nesw'
           const a = !sx ? Math.max(7, (b.w * z) / 2 - 10) : side ? 5 : 8
           const c = !sy ? Math.max(7, (b.h * z) / 2 - 10) : side ? 5 : 8
@@ -165,7 +166,7 @@ export function ResizeFrame({
               data-resize-selection={i}
               data-value={sizeLabel(b.w, b.h, true)}
               className={side ? 'resize-grip frame-side' : 'resize-grip'}
-              aria-description={sub + ' · Alt 중심 기준 · Ctrl/⌘ 미세 조정'}
+              aria-description={t('{0} · Alt 중심 기준 · Ctrl/⌘ 미세 조정', sub)}
               transform={'translate(' + x + ' ' + y + ')'}
               style={{ cursor: cursor + '-resize' }}
               onKeyDown={(e) => {
@@ -258,15 +259,15 @@ export function resizeGesture(
 export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update }) {
   const [anchor, setAnchor] = useState(0)
   const names = [
-    '왼쪽 위',
-    '위 가운데',
-    '오른쪽 위',
-    '왼쪽 가운데',
-    '가운데',
-    '오른쪽 가운데',
-    '왼쪽 아래',
-    '아래 가운데',
-    '오른쪽 아래',
+    t('왼쪽 위'),
+    t('위 가운데'),
+    t('오른쪽 위'),
+    t('왼쪽 가운데'),
+    t('가운데'),
+    t('오른쪽 가운데'),
+    t('왼쪽 아래'),
+    t('아래 가운데'),
+    t('오른쪽 아래'),
   ]
   const fixed = plan.uniform,
     box = plan.frame
@@ -280,21 +281,21 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
   }
   const position = (
     <>
-      <Numeric name="위치 X" value={box.x} change={adjust('x')} bounds={[-100000, 100000, 0.5]} />
-      <Numeric name="위치 Y" value={box.y} change={adjust('y')} bounds={[-100000, 100000, 0.5]} />
+      <Numeric name={t('위치 X')} value={box.x} change={adjust('x')} bounds={[-100000, 100000, 0.5]} />
+      <Numeric name={t('위치 Y')} value={box.y} change={adjust('y')} bounds={[-100000, 100000, 0.5]} />
     </>
   )
   const panel = useInspector()
-  const title = name(plan) + ' 위치와 크기'
+  const title = t('{0} 위치와 크기', name(plan))
   const ratio = (
     <button
-      aria-label="가로세로 비율 고정"
+      aria-label={t('가로세로 비율 고정')}
       data-property-kind="flag"
-      data-property-name={plan.link ? '가로세로 비율 고정' : undefined}
+      data-property-name={plan.link ? t('가로세로 비율 고정') : undefined}
       aria-pressed={fixed}
       disabled={!plan.link}
       data-ui-hint=""
-      aria-description={!plan.link ? '문자와 도형의 비율을 유지합니다' : '가로세로 비율 고정'}
+      aria-description={!plan.link ? t('문자와 도형의 비율을 유지합니다') : t('가로세로 비율 고정')}
       onClick={() => plan.link?.(!fixed)}
     >
       {fixed ? <Link2 /> : <Unlink2 />}
@@ -310,7 +311,7 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
       )}
       {xMax > 1 && yMax > 1 ? (
         <CoordinatePad
-          name="아트보드 안에서 위치 조절"
+          name={t('아트보드 안에서 위치 조절')}
           point={box}
           x={[xMax / 2, 0, xMax, 0.5]}
           y={[yMax / 2, 0, yMax, 0.5]}
@@ -322,23 +323,23 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
         <div>{position}</div>
       )}
       <div className="size-vector">
-        <Numeric name="너비" value={box.w} change={adjust('w')} bounds={[1, 100000, 0.5]} />
+        <Numeric name={t('너비')} value={box.w} change={adjust('w')} bounds={[1, 100000, 0.5]} />
         {panel && ratio}
-        <Numeric name="높이" value={box.h} change={adjust('h')} bounds={[1, 100000, 0.5]} />
+        <Numeric name={t('높이')} value={box.h} change={adjust('h')} bounds={[1, 100000, 0.5]} />
       </div>
       <div className="scale-presets">
         <div
           className="scale-origin"
           role="group"
-          aria-label="수치 변경 기준점"
+          aria-label={t('수치 변경 기준점')}
           data-property-kind="choice"
-          data-property-name="크기 기준점"
+          data-property-name={t('크기 기준점')}
         >
           {names.map((label, i) => (
             <button
               key={i}
               data-ui-hint=""
-              aria-label={'크기 기준 · ' + label}
+              aria-label={t('크기 기준 · {0}', label)}
               aria-pressed={i === anchor}
               tabIndex={i === anchor ? 0 : -1}
               onKeyDown={(e) => {
@@ -362,7 +363,7 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
           <button
             key={n}
             data-ui-hint=""
-            aria-description={names[anchor] + ' 기준으로 ' + n * 100 + '% 크기'}
+            aria-description={t('{0} 기준으로 {1}% 크기', names[anchor], n * 100)}
             onClick={() => update(plan.apply(sizeAt(box, box.w * n, box.h * n, anchor)))}
           >
             {n * 100}%
@@ -370,11 +371,11 @@ export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update
         ))}
         {plan.page && (
           <button
-            aria-label="아트보드 안에 맞추기"
-            data-property-name="아트보드 안에 맞추기"
+            aria-label={t('아트보드 안에 맞추기')}
+            data-property-name={t('아트보드 안에 맞추기')}
             data-property-kind="action"
             data-ui-hint=""
-            aria-description="여백을 두고 아트보드 가운데에 맞추기"
+            aria-description={t('여백을 두고 아트보드 가운데에 맞추기')}
             onClick={() => update(plan.apply(fitInside(box, plan.page!)))}
           >
             <Maximize />

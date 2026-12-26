@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {layerMotion, unionBounds, type LayerBounds, type LayerBox, type LayerMove} from "./layer-geometry.js";
 import type {Change} from "./figure-path.js";
 import type {FigureSpec} from "../types.js";
@@ -64,10 +65,10 @@ export function stretchPage(
 }
 export function pageChanges(page: Page, box: LayerBox, move?: LayerMove): Change[] {
   if (!Number.isFinite(box.w + box.h + box.x + box.y) || box.w <= 0 || box.h <= 0)
-    throw Error("아트보드 크기를 확인하세요.");
+    throw Error(t('아트보드 크기를 확인하세요.'));
   if ((box.x || box.y) && !move)
     throw Error(
-      "좌표가 자동으로 정해지는 요소가 있어 왼쪽·위쪽 여백은 옮길 수 없습니다. 오른쪽이나 아래쪽으로 늘려 주세요.",
+      t('좌표가 자동으로 정해지는 요소가 있어 왼쪽·위쪽 여백은 옮길 수 없습니다. 오른쪽이나 아래쪽으로 늘려 주세요.'),
     );
   const out: Change[] = box.x || box.y ? move!(-box.x, -box.y) : [];
   if (box.w !== page.width) out.push([["page", "width"], box.w]);
@@ -89,9 +90,9 @@ export function contentBox(bounds: LayerBounds, margin = 0): LayerBox | undefine
   };
 }
 export function fitPage(doc: FigureSpec, bounds: LayerBounds, margin: number, extend = false): Change[] {
-  if (!printPage(doc) || !doc.page) throw Error("고정 크기 아트보드에서 여백을 맞출 수 있습니다.");
+  if (!printPage(doc) || !doc.page) throw Error(t('고정 크기 아트보드에서 여백을 맞출 수 있습니다.'));
   const b = contentBox(bounds, Math.max(0, margin));
-  if (!b) throw Error("표시된 레이어가 없습니다.");
+  if (!b) throw Error(t('표시된 레이어가 없습니다.'));
   const page = doc.page;
   const x = Math.min(0, b.x),
     y = Math.min(0, b.y);

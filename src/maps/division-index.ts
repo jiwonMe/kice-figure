@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import names from "./data/divisions/themes-index.json" with {type: "json"};
 import data from "./data/divisions/index.json" with {type: "json"};
 import {geoBounds} from "d3-geo";
@@ -34,19 +35,19 @@ export const divisionGroup = (codes?: readonly string[]) =>
 /** The atlas key identifies the geometry. Painting a row never refetches a chunk. */
 export function divisionKey(d: MapDivisions) {
   if (d.country === "world") {
-    if (d.scheme) throw new RangeError("세계 주·도 지도에서는 국가별 권역 구분을 함께 쓸 수 없습니다.");
+    if (d.scheme) throw new RangeError(t('세계 주·도 지도에서는 국가별 권역 구분을 함께 쓸 수 없습니다.'));
     if (d.countries && (!d.countries.length || d.countries.some((k) => !Object.hasOwn(index, k))))
-      throw new RangeError("주·도 경계가 없는 국가입니다. " + d.countries.join(", "));
+      throw new RangeError(t('주·도 경계가 없는 국가입니다. {0}', d.countries.join(", ")));
     return divisionGroup(d.countries);
   }
-  if (d.countries) throw new RangeError('여러 국가를 지정하려면 divisions.country를 "world"로 설정하세요.');
+  if (d.countries) throw new RangeError(t('여러 국가를 지정하려면 divisions.country를 "world"로 설정하세요.'));
   return d.scheme ? d.country + ":" + d.scheme : d.country;
 }
 export function divisionKeys(key: string): string[] {
   if (key === "world") return divisionCountries;
   if (!worldDivisions(key)) return [key];
   const ids = key.slice(6).split(",");
-  for (const id of ids) if (!Object.hasOwn(index, id)) throw new RangeError("주·도 경계가 없는 국가입니다. " + id);
+  for (const id of ids) if (!Object.hasOwn(index, id)) throw new RangeError(t('주·도 경계가 없는 국가입니다. {0}', id));
   return ids;
 }
 export function divisionOwners(d: MapDivisions) {
@@ -74,7 +75,7 @@ export function divisionEntry(country: string): IndexEntry {
     const [, bbox, units] = groups[country];
     return ["themes", bbox, units];
   }
-  if (!Object.hasOwn(index, country)) throw new RangeError("주·도 경계가 없는 국가입니다. " + country);
+  if (!Object.hasOwn(index, country)) throw new RangeError(t('주·도 경계가 없는 국가입니다. {0}', country));
   return index[country];
 }
 export const divisionZones = (country: string) => divisionEntry(country)[0];

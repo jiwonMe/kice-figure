@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 import type {Solid, SectionKind} from "./types.js";
 import {sectionExpression} from "./expression.js";
@@ -20,9 +21,9 @@ export function sectionArea(side: number, kind: SectionKind) {
  * moving cut. Angles are in screen coordinates, z grows upwards. */
 export function sectionGeometry(m: Solid) {
   const {start: a, end: b, xScale, yScale, zScale, xAngle, yAngle, section} = m;
-  if (!(a < b)) throw Error("구간 시작값을 끝값보다 작게 입력하세요.");
+  if (!(a < b)) throw Error(tr('구간 시작값을 끝값보다 작게 입력하세요.'));
   if (!(xScale > 0 && yScale > 0 && zScale > 0 && xAngle + yAngle >= 5))
-    throw Error("투영축이 겹치지 않게 각도를 조절하세요.");
+    throw Error(tr('투영축이 겹치지 않게 각도를 조절하세요.'));
   const X = step(xScale, xAngle),
     Y = step(yScale, -yAngle);
   const project = (x: number, y = 0, z = 0): Point => ({x: X.x * x + Y.x * y, y: X.y * x + Y.y * y - z * zScale});
@@ -32,9 +33,7 @@ export function sectionGeometry(m: Solid) {
     const value = v < 0 && v >= -1e-9 ? 0 : v;
     if (!(value >= 0 && Number.isFinite(value)) || Math.abs(value) * Math.max(yScale, zScale) > 1e6)
       throw Error(
-        "x = " +
-          Number(x.toPrecision(6)) +
-          "에서 유한하고 0 이상인 밑변 길이가 필요합니다. 함수식과 구간을 확인하세요.",
+        tr('x = {0}에서 유한하고 0 이상인 밑변 길이가 필요합니다. 함수식과 구간을 확인하세요.', Number(x.toPrecision(6))),
       );
     return value;
   }
@@ -66,7 +65,7 @@ export function sectionGeometry(m: Solid) {
     xMax = m.xMax ?? Math.max(0, curveMax) + 0.42;
   const yMin = m.yMin ?? -0.25,
     yMax = m.yMax ?? Math.max(1, start.side, end.side, slice.side) + 0.4;
-  if (xMin >= xMax || yMin >= yMax) throw Error("좌표축의 최솟값은 최댓값보다 작아야 합니다.");
+  if (xMin >= xMax || yMin >= yMax) throw Error(tr('좌표축의 최솟값은 최댓값보다 작아야 합니다.'));
   const limit = (x: number) => project(x, base(x));
   const axisX = [project(xMin), project(xMax)],
     axisY = [project(0, yMin), project(0, yMax)];

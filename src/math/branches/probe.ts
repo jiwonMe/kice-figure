@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {branchOwners, branchSpec, type Branches, type Branch} from "./edit.js";
 import {observe} from "../relations/geometry.js";
 import {readSource, setFields, type Source} from "../source.js";
@@ -35,12 +36,12 @@ export function chooseIntersection(dsl: string, {intersection: id, at, tolerance
   if (source.byId.get(id)?.kind !== "Intersect") return dsl;
   const roots = locateBranches(source, id, true);
   if (!roots) {
-    if (tolerance != null) throw Error("이 위치의 교점을 확인할 수 없습니다. 두 경로를 다시 선택하세요.");
+    if (tolerance != null) throw Error(t('이 위치의 교점을 확인할 수 없습니다. 두 경로를 다시 선택하세요.'));
     return dsl;
   }
   const gap = (q: Branch) => Math.hypot(q.x - at.x, q.y - at.y);
   const best = roots.options.reduce((a, b) => (gap(a) <= gap(b) ? a : b));
   if (tolerance != null && gap(best) > tolerance)
-    throw Error("가까운 교점이 없습니다. 두 경로가 실제로 만나는 위치를 선택하세요.");
+    throw Error(t('가까운 교점이 없습니다. 두 경로가 실제로 만나는 위치를 선택하세요.'));
   return best.index === roots.current ? dsl : setFields(dsl, id, {index: best.index});
 }

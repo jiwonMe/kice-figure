@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {InclineTrackMark, InclineBody, InclineSuspension, InclineCord} from "./incline-types.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 import {inclineLayout, inclineProfile} from "./incline-geometry.js";
@@ -112,7 +113,7 @@ export function measureIncline(
   const layout = inclineLayout(m),
     a = layout.anchor(from),
     b = layout.anchor(to);
-  if (distance(a, b) < 0.001) throw Error("서로 다른 두 점을 선택하세요.");
+  if (distance(a, b) < 0.001) throw Error(tr('서로 다른 두 점을 선택하세요.'));
   const entry = {...guide, from, to, fontSize: guide.fontSize ?? fontSize};
   if (guide.kind === "dimension")
     entry.baseline = (guide.baseline ?? 0) + (guide.axis === "aligned" ? 0 : guide.axis === "y" ? a.x : a.y);
@@ -227,7 +228,7 @@ export function addIncline(m: InclineTrackMark, kind: TrackAsset, at = 0.5, end?
     return {next, key: "wheels:" + id};
   }
   if (kind === "cord") {
-    if (bodies.length < 2) throw Error("실을 연결할 물체를 두 개 이상 추가하세요.");
+    if (bodies.length < 2) throw Error(tr('실을 연결할 물체를 두 개 이상 추가하세요.'));
     return joinIncline(
       m,
       bodies[0].id,
@@ -244,7 +245,7 @@ export function addIncline(m: InclineTrackMark, kind: TrackAsset, at = 0.5, end?
       free && wheels.length
         ? wheels.reduce((p, t) => (distance(free, t.center) < distance(free, p.center) ? t : p))
         : wheels.at(-1);
-    if (!w) throw Error("도르래를 먼저 추가하세요.");
+    if (!w) throw Error(tr('도르래를 먼저 추가하세요.'));
     const length = free ? Math.max(0, free.y - w.center.y - q.width / 2) : fs * 3.3;
     q.at = {pulley: w.id, side: free && free.x < w.center.x ? "left" : "right", length};
   }
@@ -252,7 +253,7 @@ export function addIncline(m: InclineTrackMark, kind: TrackAsset, at = 0.5, end?
   return {next, key: "bodies:" + id};
 }
 export function joinIncline(m: InclineTrackMark, from: string, to: string, via: InclineCord["via"] = []) {
-  if (from === to) throw Error("서로 다른 두 물체를 선택하세요.");
+  if (from === to) throw Error(tr('서로 다른 두 물체를 선택하세요.'));
   const id = nextId(m.cords ?? [], "R");
   const next = {...m, cords: [...(m.cords ?? []), {id, from, to, via}]};
   inclineLayout(next);
@@ -327,7 +328,7 @@ export function bindIncline(
       q.at = layout.profile.closest(b.local(offset, -b.height / 2)).at;
     } else {
       const w = wheel ? layout.wheel(wheel) : layout.wheels[0];
-      if (!w) throw Error("도르래를 먼저 추가하세요.");
+      if (!w) throw Error(tr('도르래를 먼저 추가하세요.'));
       q.at = {pulley: w.id, side: mode, length: Math.max(0, b.center.y - w.center.y - b.height / 2)};
     }
   }

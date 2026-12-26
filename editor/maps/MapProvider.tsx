@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { FigureGroupMark } from '../../src/types'
 import { composeKorea } from '../../src/maps/map-compose'
 import { createContext, lazy, Suspense, useContext, useState, type ReactNode } from 'react'
@@ -84,7 +85,7 @@ export function MapProvider({
               className="fixed inset-0 z-50 grid place-items-center bg-black/50 text-sm text-white"
               role="status"
             >
-              지도를 준비하고 있어요…
+              {t('지도를 준비하고 있어요…')}
             </div>
           }
         >

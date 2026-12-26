@@ -1,3 +1,4 @@
+import { t } from "../src/i18n/index";
 import {app, dialog, type BrowserWindow} from "electron";
 import {createHash, randomUUID} from "node:crypto";
 import {lstat, readFile, rename, rm, writeFile} from "node:fs/promises";
@@ -22,8 +23,8 @@ function remember(path: string, text: string, token = randomUUID() as string) {
 export async function openFiles(win: BrowserWindow, paths?: string[]) {
   const files: OpenFile[] = [];
   const selected = paths ?? (await dialog.showOpenDialog(win, {
-    title: "도판 열기", properties: ["openFile", "multiSelections"],
-    filters: [{name: "Figure JSON · 수학 원본", extensions: ["json", "kicedraw", "dsl"]}],
+    title: t('도판 열기'), properties: ["openFile", "multiSelections"],
+    filters: [{name: t('Figure JSON · 수학 원본'), extensions: ["json", "kicedraw", "dsl"]}],
   })).filePaths;
   const failures: string[] = [];
   for (const path of selected) {
@@ -37,7 +38,7 @@ export async function openFiles(win: BrowserWindow, paths?: string[]) {
     } catch { failures.push(basename(path)); }
   }
   if (failures.length) await dialog.showMessageBox(win, {
-    type: "warning", message: "도판을 열 수 없습니다.", detail: "128 MiB 이하의 일반 파일을 선택하세요.\n" + failures.join("\n"),
+    type: "warning", message: t('도판을 열 수 없습니다.'), detail: t('128 MiB 이하의 일반 파일을 선택하세요.\n{0}', failures.join("\n")),
   });
   return files;
 }
@@ -45,9 +46,9 @@ export async function openFiles(win: BrowserWindow, paths?: string[]) {
 export async function saveFile(win: BrowserWindow, input: SaveFile) {
   if (!input || typeof input.title !== "string" || typeof input.text !== "string" ||
       !["json", "svg"].includes(input.format) || Buffer.byteLength(input.text) > maxBytes)
-    throw Error("도판 파일의 크기 또는 형식을 확인하세요.");
+    throw Error(t('도판 파일의 크기 또는 형식을 확인하세요.'));
   const json = input.format === "json";
-  if (json && JSON.parse(input.text)?.figureVersion !== 1) throw Error("Figure v1 문서가 필요합니다.");
+  if (json && JSON.parse(input.text)?.figureVersion !== 1) throw Error(t('Figure v1 문서가 필요합니다.'));
   const previous = json && input.token ? handles.get(input.token) : undefined;
   let path = previous?.path;
   if (previous) {
@@ -55,9 +56,9 @@ export async function saveFile(win: BrowserWindow, input: SaveFile) {
       digest(await readFile(previous.path, "utf8")) === previous.hash).catch(() => false);
     if (!same) {
       const {response} = await dialog.showMessageBox(win, {
-        type: "warning", message: "원본이 앱 밖에서 변경되었거나 이동했습니다.",
-        detail: "변경된 파일을 보호하기 위해 새 이름으로 저장합니다.",
-        buttons: ["다른 이름으로 저장", "취소"], cancelId: 1,
+        type: "warning", message: t('원본이 앱 밖에서 변경되었거나 이동했습니다.'),
+        detail: t('변경된 파일을 보호하기 위해 새 이름으로 저장합니다.'),
+        buttons: [t('다른 이름으로 저장'), t('취소')], cancelId: 1,
       });
       if (response !== 0) return;
       path = undefined;
@@ -65,14 +66,14 @@ export async function saveFile(win: BrowserWindow, input: SaveFile) {
   }
   if (!path) {
     const result = await dialog.showSaveDialog(win, {
-      title: json ? "Figure JSON 저장" : "SVG 내보내기",
+      title: json ? t('Figure JSON 저장') : t('SVG 내보내기'),
       defaultPath: join(app.getPath("documents"), suggestedName(input.title) + (json ? ".figure.json" : ".svg")),
       filters: [{name: json ? "Figure JSON" : "SVG", extensions: [input.format]}],
       properties: ["createDirectory", "showOverwriteConfirmation"],
     });
     if (result.canceled || !result.filePath) return;
     path = result.filePath;
-    if (extname(path).toLowerCase() !== "." + input.format) throw Error("파일 확장자를 확인하세요.");
+    if (extname(path).toLowerCase() !== "." + input.format) throw Error(t('파일 확장자를 확인하세요.'));
   }
   const temp = join(dirname(path), ".figure-studio-" + randomUUID() + ".tmp");
   try {

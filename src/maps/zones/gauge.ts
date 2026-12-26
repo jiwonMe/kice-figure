@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 import type {MapObject} from "../map-places.js";
 import type {MapZone} from "../world-types.js";
@@ -52,7 +53,7 @@ export function zoneGauge(m: MapObject, z: MapZone, u: number) {
     angle,
     arm,
     amount,
-    label: z.pattern ? "무늬 각도와 간격" : "영역 번짐",
+    label: z.pattern ? t("무늬 각도와 간격") : t("영역 번짐"),
     value: z.pattern ? +angle.toFixed(1) + "° · " + +amount.toFixed(2) : +amount.toFixed(2) + " px",
   };
 }

@@ -1,3 +1,4 @@
+import {t} from "../../i18n/index.js";
 import {libraryIndex} from "../../workspace/figure-search.js";
 import {poseInfo, poses} from "./geometry.js";
 import type {PresenterPose} from "./types.js";
@@ -32,7 +33,7 @@ export function portraitEntry(id: PresenterPose) {
   const number = Number(q.slice(1));
   const mode = p.group as PortraitGroup;
   const sub = portraitGroups[mode];
-  const keywords = [terms[mode], p.keywords, p.source, p.hand ? "가리키기 손짓 손끝" : ""].join(" ");
+  const keywords = [terms[mode], p.keywords, t(p.title), t(p.subject), p.source, p.hand ? "가리키기 손짓 손끝" : ""].join(" ");
   return {
     id,
     mode,
@@ -42,7 +43,7 @@ export function portraitEntry(id: PresenterPose) {
     year: Number(year),
     exam,
     number,
-    sourceCaption: `${year} ${tests[exam]} · ${p.subject} ${number}번`,
+    sourceCaption: t("{0} {1} · {2} {3}번", year, t(tests[exam]), t(p.subject), number),
     terms: keywords,
     editable: true,
     placement: "인물",

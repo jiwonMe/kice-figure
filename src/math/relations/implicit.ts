@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {readSource, type Source} from "../source.js";
 import {pointMotions, keyOf, inputWriter, type Input} from "../motion/inputs.js";
 import {closestMotion} from "../motion/least-squares.js";
@@ -43,10 +44,10 @@ export function resolveLinked(s: Source, rules: Relation[]) {
   const first = rules[0];
   const original = inputs.map((q) => q.value);
   const initial = run(original);
-  if (!initial) relationError(first.row, "연결된 점의 위치를 확인할 수 없습니다.");
+  if (!initial) relationError(first.row, t('연결된 점의 위치를 확인할 수 없습니다.'));
   if (satisfied(rules, initial)) return s;
-  if (!inputs.length) relationError(first.row, "기준점을 유지하며 움직일 수 있는 값이 없습니다.");
-  if (inputs.length > 24) relationError(first.row, "서로 얽힌 조건을 나누어 추가하세요.");
+  if (!inputs.length) relationError(first.row, t('기준점을 유지하며 움직일 수 있는 값이 없습니다.'));
+  if (inputs.length > 24) relationError(first.row, t('서로 얽힌 조건을 나누어 추가하세요.'));
   // If the point can reach the closest location, this keeps other
   // independent coordinates fixed even near a horizontal tangent.
   let seed: number[] | undefined;
@@ -57,7 +58,7 @@ export function resolveLinked(s: Source, rules: Relation[]) {
       at,
       rules.map((r) => rail(r, initial)),
     );
-    if (!goal) relationError(first.row, id + "에서 조건을 함께 만족하는 위치가 없습니다.");
+    if (!goal) relationError(first.row, t('{0}에서 조건을 함께 만족하는 위치가 없습니다.', id));
     const solution = closestMotion(
       inputs,
       [goal.x - at.x, goal.y - at.y],
@@ -75,7 +76,7 @@ export function resolveLinked(s: Source, rules: Relation[]) {
   // but still intersect the requested line or circle farther along it.
   const differences = (pts: Positions) => rules.map((r) => residual(r, pts) * 100);
   const before = differences(initial);
-  if (!before.every(Number.isFinite)) relationError(first.row, "조건의 두 점이 겹칩니다.");
+  if (!before.every(Number.isFinite)) relationError(first.row, t('조건의 두 점이 겹칩니다.'));
   const solution = closestMotion(
     inputs,
     before.map((q) => -q),
@@ -89,6 +90,6 @@ export function resolveLinked(s: Source, rules: Relation[]) {
   );
   const next = run(solution.values);
   if (!next || !satisfied(rules, next))
-    relationError(first.row, "기존 작도를 유지하면서 이 조건을 만족할 수 없습니다.");
+    relationError(first.row, t('기존 작도를 유지하면서 이 조건을 만족할 수 없습니다.'));
   return readSource(inputWriter(s, inputs)(solution.values));
 }

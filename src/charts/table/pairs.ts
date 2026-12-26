@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {TableMark, TablePairs} from "../table-types.js";
 
 export function pairOffset(pairs: TablePairs | undefined, n: number, row: number) {
@@ -27,14 +28,14 @@ export function pairLayout(mark: TableMark, xs: number[], ys: number[]) {
   const {pairs, rows = []} = mark;
   if (!pairs) return;
   if (mark.choices || mark.from || mark.tear || mark.doubleRules)
-    throw Error("거리표는 고정 행과 단일 경계선으로 구성하세요.");
+    throw Error(t('거리표는 고정 행과 단일 경계선으로 구성하세요.'));
   if (rows.length < 2 || rows.length > 256 || rows.length + 1 !== xs.length)
-    throw Error("거리표는 행과 열 수가 같은 2~256개 항목으로 만드세요.");
+    throw Error(t('거리표는 행과 열 수가 같은 2~256개 항목으로 만드세요.'));
   rows.forEach((q, i) => {
     if (q.cells.length !== i + 1)
-      throw Error(`거리표 ${i + 1}행에는 ${i + 1}개의 셀이 필요합니다. 빈 삼각형은 생략하세요.`);
+      throw Error(t('거리표 {0}행에는 {1}개의 셀이 필요합니다. 빈 삼각형은 생략하세요.', i + 1, i + 1));
     if (q.cells.some((c) => typeof c === "object" && ((c.rowSpan ?? 1) !== 1 || (c.colSpan ?? 1) !== 1)))
-      throw Error("거리표에서는 셀을 합칠 수 없습니다.");
+      throw Error(t('거리표에서는 셀을 합칠 수 없습니다.'));
   });
   const x = pairTracks(xs, pairs.gapX),
     y = pairTracks(ys, pairs.gapY);

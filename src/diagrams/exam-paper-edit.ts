@@ -29,7 +29,7 @@ export function paperBinding(m: Paper, binding: Binding): Paper {
 }
 export function classroomBoard(m: Paper, style: NonNullable<Paper["boardStyle"]>): Paper {
   const {roller, screenPull, ...next} = m.binding === "board" ? m : paperBinding(m, "board");
-  const defaultSize = {frame: 16, monitor: 12, screen: 6, whiteboard: 7};
+  const defaultSize = {frame: 16, monitor: 12, panel: 9, screen: 6, whiteboard: 7};
   return {...next, boardStyle: style, size: r((defaultSize[style] * (m.fontSize ?? 20)) / 20)};
 }
 export function makeExamPaper(cx: number, cy: number, unit = 1): Paper {

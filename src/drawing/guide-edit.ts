@@ -8,6 +8,7 @@ export type GuideTool =
   | "spring"
   | "waveLine"
   | "dimension"
+  | "lengthArc"
   | "angle"
   | "formula"
   | "callout"
@@ -93,6 +94,11 @@ export function drawGuide(kind: GuideTool, x: number, y: number, dx: number, dy:
     g.label = "*d*";
     g.dx = 0;
     g.dy = 0;
+  } else if (kind === "lengthArc") {
+    g.kind = "lengthArc";
+    g.dash = [size(4), size(3)];
+    g.strokeWidth = size(0.9);
+    g.label = "*l*";
   } else if (kind === "spring" || kind === "waveLine") {
     g.kind = kind === "spring" ? "spring" : "wave";
     g.coils = kind === "spring" ? 7 : 4;

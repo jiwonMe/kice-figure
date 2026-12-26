@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { useMemo, useState } from 'react'
 import { PointPanelHeader } from './PointPanelHeader'
 import { Popover } from 'radix-ui'
@@ -37,8 +38,8 @@ type Props = ConstructionProps & {
 
 export function PointConstruction(props: Props) {
   const { open, expand, side, compact, selected } = props
-  const name = '점 ' + selected.length + '개로 작도'
-  const caption = '점 ' + selected.length + '개 좌표 연결'
+  const name = tr('점 {0}개로 작도', selected.length)
+  const caption = tr('점 {0}개 좌표 연결', selected.length)
   return (
     <Popover.Root open={open} onOpenChange={expand}>
       <Popover.Trigger asChild>
@@ -141,7 +142,7 @@ function ConstructionForm({
     mark,
     edit,
     preview,
-    '이 점들로 작도할 수 없습니다. 순서나 값을 확인하세요.',
+    tr('이 점들로 작도할 수 없습니다. 순서나 값을 확인하세요.'),
     addPoint && label,
   )
   const error = problem || failed
@@ -157,12 +158,12 @@ function ConstructionForm({
       }}
     >
       <PointPanelHeader>
-        <strong>선택한 점으로 작도</strong>
+        <strong>{tr('선택한 점으로 작도')}</strong>
         {startRules && (
           <button
             type="button"
             className="mc-rel-switch"
-            aria-label="작도 조건"
+            aria-label={tr('작도 조건')}
             data-ui-hint=""
             onClick={startRules}
           >
@@ -172,21 +173,21 @@ function ConstructionForm({
         {startLink && (
           <button type="button" className="mc-link-switch" onClick={startLink}>
             <Link2 aria-hidden />
-            좌표 연결
+            {tr('좌표 연결')}
           </button>
         )}
-        <button type="button" data-ui-hint="" aria-description="닫기 (Esc)" aria-label="작도 취소" onClick={close}>
+        <button type="button" data-ui-hint="" aria-description={tr('닫기 (Esc)')} aria-label={tr('작도 취소')} onClick={close}>
           <X />
         </button>
       </PointPanelHeader>
       <div className="mc-point-order">
-        <div aria-label="점 순서">
+        <div aria-label={tr('점 순서')}>
           {ids.map((id, i) => (
             <button
               type="button"
               key={id}
               data-ui-hint=""
-              aria-label={id + '부터 시작'}
+              aria-label={tr('{0}부터 시작', id)}
               onClick={() => reorder([...ids.slice(i), ...ids.slice(0, i)])}
             >
               <small>{i + 1}</small>
@@ -197,13 +198,13 @@ function ConstructionForm({
         <button
           type="button"
           data-ui-hint=""
-          aria-label="순서 뒤집기"
+          aria-label={tr('순서 뒤집기')}
           onClick={() => reorder([...ids].reverse())}
         >
           <ArrowRightLeft />
         </button>
       </div>
-      <div role="group" aria-label="작도 선택" className="mc-construct-tools">
+      <div role="group" aria-label={tr('작도 선택')} className="mc-construct-tools">
         {options.map((t) => (
           <button type="button" key={t} aria-pressed={tool === t} onClick={() => choose(t)}>
             <Glyph tool={t} />
@@ -217,7 +218,7 @@ function ConstructionForm({
           <label>
             m
             <input
-              aria-label="비율 m"
+              aria-label={tr('비율 m')}
               value={m}
               onFocus={(e) => e.currentTarget.select()}
               onChange={(e) => setM(e.currentTarget.value)}
@@ -228,7 +229,7 @@ function ConstructionForm({
           <label>
             n
             <input
-              aria-label="비율 n"
+              aria-label={tr('비율 n')}
               value={n}
               onFocus={(e) => e.currentTarget.select()}
               onChange={(e) => setN(e.currentTarget.value)}
@@ -239,9 +240,9 @@ function ConstructionForm({
       )}
       {tool === 'rotate' && (
         <label className="mc-rotation-entry">
-          회전각
+          {tr('회전각')}
           <input
-            aria-label="회전각"
+            aria-label={tr('회전각')}
             value={angle}
             onFocus={(e) => e.currentTarget.select()}
             onChange={(e) => rotate(e.currentTarget.value)}
@@ -253,10 +254,10 @@ function ConstructionForm({
       <div className="mc-position-info" role="status" data-alert={!!error || undefined}>
         {error ??
           (pending
-            ? '작도 확인 중…'
+            ? tr('작도 확인 중…')
             : same
-              ? '이미 있는 작도 · ' + edit?.ids.join(' · ')
-              : '미리보기 · ' + tools[tool])}
+              ? tr('이미 있는 작도 · {0}', edit?.ids.join(' · '))
+              : tr('미리보기 · {0}', tools[tool]))}
       </div>
       <footer>
         {addPoint && !same && (
@@ -264,28 +265,28 @@ function ConstructionForm({
             <button
               className="mc-name-option"
               type="button"
-              aria-label="점 표시"
+              aria-label={tr('점 표시')}
               aria-pressed={marker}
               onClick={() => toggle(!marker)}
             >
-              <span>{marker && <Check />}</span>점
+              <span>{marker && <Check />}</span>{tr('점')}
             </button>
             <button
               className="mc-name-option"
               type="button"
-              aria-label="점 이름"
+              aria-label={tr('점 이름')}
               aria-pressed={label}
               onClick={() => names(!label)}
             >
-              <span>{label && <Check />}</span>이름
+              <span>{label && <Check />}</span>{tr('이름')}
             </button>
           </div>
         )}
         <button type="button" onClick={close}>
-          취소
+          {tr('취소')}
         </button>
         <button type="submit" className="mc-position-apply" disabled={!next}>
-          {same ? '기존 요소 선택' : clipped ? '여백 확인' : '만들기'}
+          {same ? tr('기존 요소 선택') : clipped ? tr('여백 확인') : tr('만들기')}
         </button>
       </footer>
     </form>

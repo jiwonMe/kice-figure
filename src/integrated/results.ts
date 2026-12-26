@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {caption, ordered, yTick} from "../authoring/measure.js";
 import {type Panel} from "../authoring/model.js";
 import {label, plot} from "../authoring/plot.js";
@@ -152,7 +153,7 @@ export function readingsTable(state: LabState, run: Run): Panel {
 export function resultTable(name: string, headers: string[], data: string[][]): Panel {
   const panel = gridTable(name, [headers, ...data], 1, 0, 17);
   const m = panel.marks[0];
-  if (m.type !== "table" || !m.columns) throw Error("측정표를 구성할 수 없습니다.");
+  if (m.type !== "table" || !m.columns) throw Error(tr('측정표를 구성할 수 없습니다.'));
   const extra = (sceneWidth - 48 - panel.width) / m.columns.length;
   for (const col of m.columns) col.width = col.width! + extra;
   m.x = 26;

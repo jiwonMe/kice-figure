@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {FigureSpec} from "../types.js";
 import type {SignalPlotMark, SignalKnot, SignalTick} from "./signal-types.js";
 
@@ -67,7 +68,7 @@ function groups(items: Member[]) {
 const axes = ["x", "y"] as const;
 const conflict = (axis: Axis) =>
   Error(
-    "연결한 점의 " + (axis === "x" ? "가로" : "세로") + "값이 서로 다릅니다. 한 곳만 수정하거나 연결을 풀어 주세요.",
+    t('연결한 점의 {0}값이 서로 다릅니다. 한 곳만 수정하거나 연결을 풀어 주세요.', (axis === "x" ? t('가로') : t('세로'))),
   );
 
 /** Coordinate edits from the inspector, clipboard, direct manipulation and
@@ -156,7 +157,7 @@ export function plotLinkSelection(m: SignalPlotMark, keys: string[]) {
         for (const [key, group] of groups(all)) if (group.length === 1 && affected.has(key)) attach(group[0]);
         continue;
       }
-      if (!(axis === "x" ? x : y).ready) throw Error("같은 축의 점을 두 개 이상 선택해 주세요.");
+      if (!(axis === "x" ? x : y).ready) throw Error(t('같은 축의 점을 두 개 이상 선택해 주세요.'));
       const anchor = subset.find((q) => q.key === keys[0])!;
       const v = value(anchor);
       const chosen = new Set(subset.map(name).filter(Boolean));

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useId, useMemo } from 'react'
 import type { MapObject } from '../../../src/maps/map-places'
 import type { MapTarget } from '../../../src/maps/map-drag'
@@ -44,7 +45,7 @@ export function ZonePaths({ m, s, u }: Props) {
             active = s.zone.ids.includes(i)
           return (
             <g key={i} className="ms-zone-hit" data-active={active || undefined}>
-              <title>{zoneName(z, i) + ' · 드래그로 이동 · 경계선을 두 번 눌러 점 추가'}</title>
+              <title>{t('{0} · 드래그로 이동 · 경계선을 두 번 눌러 점 추가', zoneName(z, i))}</title>
               <path
                 data-ms="zone"
                 data-key={i}
@@ -131,12 +132,12 @@ export function ZoneNodes({ m, s, u, moving }: Props & { moving?: Drag }) {
               data-key={pick.zone}
               data-tip={i}
               role="button"
-              aria-label={'꼭짓점 ' + (i + 1)}
+              aria-label={t('꼭짓점 {0}', (i + 1))}
               aria-pressed={on}
               className="ms-via"
               transform={transform(p, u)}
             >
-              <title>{'꼭짓점 ' + (i + 1) + ' · Shift 또는 Ctrl/⌘로 다중 선택 · Alt+클릭으로 모서리 전환'}</title>
+              <title>{t('꼭짓점 {0} · Shift 또는 Ctrl/⌘로 다중 선택 · Alt+클릭으로 모서리 전환', (i + 1))}</title>
               <SiteGlyph corner={z.mode === 'straight' || v.corner} />
               <Readout
                 m={m}
@@ -159,7 +160,7 @@ export function ZoneNodes({ m, s, u, moving }: Props & { moving?: Drag }) {
           role="button"
           aria-label={gauge.label}
         >
-          <title>{gauge.label + ' · 당겨서 간격 변경 · 돌려서 회전 · Shift 15° · Alt 미세 조정'}</title>
+          <title>{t('{0} · 당겨서 간격 변경 · 돌려서 회전 · Shift 15° · Alt 미세 조정', gauge.label)}</title>
           <WashDial angle={gauge.angle} arm={gauge.arm / u} />
           <Readout m={m} u={u} p={gauge.at} hot={moving?.target.part === 'zoneInk'} value={gauge.value} />
         </g>
@@ -195,7 +196,7 @@ export function ZoneInk({ s, u, ink, ghost }: Props & { ink: RoutePoint[]; ghost
               <circle r={11} stroke="#0c8ce9" strokeWidth={1.8} fill="none" />
               <rect x={13} y={-12} width={58} height={23} rx={5} fill="#0c8ce9" />
               <text fill="white" fontSize={11} x={42} y={4} textAnchor="middle">
-                영역 닫기
+                {t('영역 닫기')}
               </text>
             </>
           )}

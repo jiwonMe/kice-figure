@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {isFree, pointKinds, type Source, type Declaration} from "../source.js";
 import type {Positions} from "./locus.js";
 import {linkedPoints} from "../dependencies.js";
@@ -9,12 +10,12 @@ export function numericPoints(s: Source): Positions {
 }
 
 export const titles = {
-  EqualLength: "같은 길이",
-  RatioLength: "길이의 비",
-  ParallelConstraint: "평행",
-  PerpendicularConstraint: "수직",
-  FixedAngle: "각도 고정",
-  EqualAngle: "같은 각",
+  EqualLength: t("같은 길이"),
+  RatioLength: t("길이의 비"),
+  ParallelConstraint: t("평행"),
+  PerpendicularConstraint: t("수직"),
+  FixedAngle: t("각도 고정"),
+  EqualAngle: t("같은 각"),
 } as const;
 export type RelationKind = keyof typeof titles;
 export type Relation = {
@@ -34,7 +35,7 @@ export const endpoints = (kind: RelationKind) =>
 export const isRelation = (q: Declaration) => q.section === "constraints" && Object.hasOwn(titles, q.kind);
 export const hasRelations = (s: Source) => s.rows.some(isRelation);
 export function relationError(row: Declaration, message: string): never {
-  throw Error(row.index + 1 + "행 · " + row.id + " · " + message);
+  throw Error(t('{0}행 · {1} · {2}', row.index + 1, row.id, message));
 }
 
 export function relationValue(row: Declaration) {
@@ -42,13 +43,13 @@ export function relationValue(row: Declaration) {
   if (row.kind === "FixedAngle") {
     const angle = f.rad !== undefined ? +f.rad : (+f.deg * Math.PI) / 180;
     if (!Number.isFinite(angle) || angle < 0 || angle > Math.PI)
-      relationError(row, "각도는 0°에서 180° 사이로 입력하세요.");
+      relationError(row, t('각도는 0°에서 180° 사이로 입력하세요.'));
     return angle;
   }
   if (row.kind === "RatioLength") {
     const ratio = f.r !== undefined ? +f.r : +f.n / +f.m;
     if (!Number.isFinite(ratio) || ratio <= 0 || (f.r === undefined && (+f.n <= 0 || +f.m <= 0)))
-      relationError(row, "길이의 비에 양수를 입력하세요.");
+      relationError(row, t('길이의 비에 양수를 입력하세요.'));
     return ratio;
   }
   return 1;
@@ -62,11 +63,11 @@ export function relations(s: Source): Relation[] {
     if (!isRelation(row)) continue;
     const ids = row.positional,
       kind = row.kind as RelationKind;
-    if (ids.length !== slots(kind)) relationError(row, titles[kind] + " 조건에 점 " + slots(kind) + "개가 필요합니다.");
+    if (ids.length !== slots(kind)) relationError(row, t('{0} 조건에 점 {1}개가 필요합니다.', titles[kind], slots(kind)));
     for (const id of ids) {
       const q = s.byId.get(id);
       if (!q || q.section !== "objects" || !pointKinds.has(q.kind))
-        relationError(row, "점 " + id + "의 선언을 확인하세요.");
+        relationError(row, t('점 {0}의 선언을 확인하세요.', id));
     }
     const value = relationValue(row);
     const end = endpoints(kind).find((i) => {

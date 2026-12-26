@@ -155,8 +155,10 @@
   <div id="root"></div>
   <script type="module">
     import { failStartup } from './startup.ts'
-    const page = document.documentElement.classList.contains('home') ? import('./home/Home.tsx') : import('./main.tsx')
-    page.catch(failStartup)
+    import { startLocale } from './i18n/boot.ts'
+    startLocale()
+      .then(() => document.documentElement.classList.contains('home') ? import('./home/Home.tsx') : import('./main.tsx'))
+      .catch(failStartup)
   </script>
   <script>
     // A deferred entry module cannot report its own download failure.

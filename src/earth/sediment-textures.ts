@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {seeded} from "../graphics/seeded.js";
 import {surfaceCells} from "../graphics/surface-cells.js";
 import {
@@ -19,7 +20,7 @@ export function gradedClasts(length: number, layer: BedLayout, at: Project, seed
     style: {size, spacing, offset, jitter, rows},
   } = layer;
   const slots = repeatAt(-spacing, length + spacing, spacing, offset);
-  if (slots.length * rows > 4096) throw RangeError("입자가 너무 많습니다. 줄 수를 줄이거나 간격을 넓혀 주세요.");
+  if (slots.length * rows > 4096) throw RangeError(tr('입자가 너무 많습니다. 줄 수를 줄이거나 간격을 넓혀 주세요.'));
   const rand = seeded(seed),
     paths: string[] = [];
   const noise = () => (rand() - 0.5) * jitter;

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useLayoutEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronDown, Link2, LocateFixed, LockKeyhole, Settings2 } from 'lucide-react'
@@ -104,13 +105,13 @@ export function PointInspector({
     current.inputs[0]?.relation
       ? value
       : value +
-        (new Set(current.inputs.map((q) => q.owner)).size > 1 || current.inputs[0]?.peer ? ' 함께 이동' : ' 이동')
-  const help = id + ' 이동 기준 선택 · ' + caption
+        (new Set(current.inputs.map((q) => q.owner)).size > 1 || current.inputs[0]?.peer ? t(' 함께 이동') : t(' 이동'))
+  const help = t('{0} 이동 기준 선택 · {1}', id, caption)
   return createPortal(
     <div
       className="mc-drive-panel"
       role="group"
-      aria-label={id + '의 이동과 연결값'}
+      aria-label={t('{0}의 이동과 연결값', id)}
       onPointerDown={(e) => e.stopPropagation()}
       onPointerMove={(e) => e.stopPropagation()}
       onPointerUp={(e) => e.stopPropagation()}
@@ -123,15 +124,15 @@ export function PointInspector({
       }}
     >
       <div className="mc-drive-caption">
-        <strong data-ui-hint={label}>{direct ? label : '작도 좌표'}</strong>
+        <strong data-ui-hint={label}>{direct ? label : t('작도 좌표')}</strong>
         {coordinatesText &&
           (canPosition ? (
             <button
               type="button"
-              data-ui-hint="" aria-description={id + '의 좌표로 이동 · ' + coordinatesText}
-              data-property-name={id + '의 좌표 입력'}
+              data-ui-hint="" aria-description={t('{0}의 좌표로 이동 · {1}', id, coordinatesText)}
+              data-property-name={t('{0}의 좌표 입력', id)}
               data-property-value={coordinatesText}
-              aria-label={id + '의 좌표 입력'}
+              aria-label={t('{0}의 좌표 입력', id)}
               onClick={() => position('coordinates')}
             >
               <LocateFixed aria-hidden />
@@ -145,11 +146,11 @@ export function PointInspector({
         <button
           type="button"
           className="mc-drive-choice"
-          data-property-name={id + ' 이동 기준'}
+          data-property-name={t('{0} 이동 기준', id)}
           data-property-value={caption}
           data-property-kind="choice"
           aria-label={help}
-          data-ui-hint="" aria-description={help + ' · 도판에서 선택'}
+          data-ui-hint="" aria-description={t('{0} · 도판에서 선택', help)}
           onClick={menu}
         >
           {current?.inactive || !canSwitch ? (
@@ -166,9 +167,9 @@ export function PointInspector({
           <button
             type="button"
             className="mc-drive-setup"
-            data-property-name={id + '의 드래그 설정'}
-            aria-label={id + '의 드래그 설정 열기'}
-            data-ui-hint="" aria-description="드래그할 때 바꿀 값 선택"
+            data-property-name={t('{0}의 드래그 설정', id)}
+            aria-label={t('{0}의 드래그 설정 열기', id)}
+            data-ui-hint="" aria-description={t('드래그할 때 바꿀 값 선택')}
             onClick={() => position('drag')}
           >
             <Settings2 aria-hidden />
@@ -180,16 +181,16 @@ export function PointInspector({
           type="button"
           className="mc-held-summary"
           onClick={changeHolds}
-          data-ui-hint="" aria-description={current.held.join(', ') + ' 위치 유지 · 고정할 점 변경'}
+          data-ui-hint="" aria-description={t('{0} 위치 유지 · 고정할 점 변경', current.held.join(', '))}
         >
           <LockKeyhole />
           {current.inactive
-            ? '이 조합에서는 이동 불가'
+            ? t('이 조합에서는 이동 불가')
             : current.axis
-              ? '한 방향으로 이동'
+              ? t('한 방향으로 이동')
               : current.axis === null
-                ? '두 방향으로 이동'
-                : '이동 방향 확인 중'}
+                ? t('두 방향으로 이동')
+                : t('이동 방향 확인 중')}
           <Settings2 />
         </button>
       )}

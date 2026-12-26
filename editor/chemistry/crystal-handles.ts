@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { cellAxes, crystalLayout } from '../../src/chemistry/crystal-geometry'
 import {
   dragCellAxis,
@@ -27,7 +28,7 @@ export function crystalHandles(m: CrystalCellMark, base: Path) {
     const angle = length ? Math.atan2(v.y, v.x) / rad : [0, 90, -45][i]
     axes.push({
       ...v,
-      label: axis + '축 투영',
+      label: tr('{0}축 투영', axis),
       focus: 'axis:' + i,
       showFor: ['', 'diagram', 'axis:0', 'axis:1', 'axis:2'],
       cursor: 'grab',
@@ -38,7 +39,7 @@ export function crystalHandles(m: CrystalCellMark, base: Path) {
   sections.forEach(({ q, mid, path, points }, i) => {
     const focus = 'sections:' + i,
       p = [...base, 'sections', i, 'points']
-    const label = '단면 ' + (i + 1)
+    const label = tr('단면 {0}', (i + 1))
     plane.push({
       ...mid,
       label,
@@ -51,7 +52,7 @@ export function crystalHandles(m: CrystalCellMark, base: Path) {
       const at = q.points[j]
       knobs.push({
         ...pt,
-        label: label + ' 꼭짓점 ' + (j + 1),
+        label: tr('{0} 꼭짓점 {1}', label, (j + 1)),
         cursor: 'move',
         focus,
         showFor: [focus],
@@ -64,7 +65,7 @@ export function crystalHandles(m: CrystalCellMark, base: Path) {
     const focus = 'sites:' + i + ':' + j,
       showFor = [focus],
       p = [...base, 'sites', i]
-    const label = '입자 ' + (i + 1) + '-' + (j + 1),
+    const label = tr('입자 {0}-{1}', (i + 1), (j + 1)),
       r = s.radius
     balls.push({
       ...center,
@@ -81,7 +82,7 @@ export function crystalHandles(m: CrystalCellMark, base: Path) {
     knobs.push({
       x: center.x + ux * r,
       y: center.y + uy * r,
-      label: label + ' 반지름',
+      label: tr('{0} 반지름', label),
       focus,
       showFor,
       cursor: 'nesw-resize',
@@ -101,7 +102,7 @@ export function crystalHandles(m: CrystalCellMark, base: Path) {
       ...end,
       focus,
       showFor,
-      label: label + ' 분자 방향',
+      label: tr('{0} 분자 방향', label),
       cursor: 'grab',
       visual: { kind: 'cellMolecule', length: extent, angle },
       drag: set,
@@ -113,7 +114,7 @@ export function crystalHandles(m: CrystalCellMark, base: Path) {
     const focus = 'dimensions:' + i,
       p = [...base, 'dimensions', i],
       d = m.dimensions![i]
-    const title = '길이 표시 ' + (i + 1)
+    const title = tr('길이 표시 {0}', (i + 1))
     notes.push({
       ...mid,
       focus,
@@ -123,11 +124,11 @@ export function crystalHandles(m: CrystalCellMark, base: Path) {
       drag: (x, y) => [[[...p, 'offset'], round(d.offset + x * normal.x + y * normal.y)]],
     })
     if (d.label)
-      notes.push(offsetGrip(d.label, mid, fs, [...p, 'label'], focus, title + ' 글자', label.x, label.y))
+      notes.push(offsetGrip(d.label, mid, fs, [...p, 'label'], focus, tr('{0} 글자', title), label.x, label.y))
   })
   labels.forEach((pt, i) => {
     const q = m.labels![i],
-      h = offsetGrip(q, pt, fs, [...base, 'labels', i], 'labels:' + i, q.text + ' 위치')
+      h = offsetGrip(q, pt, fs, [...base, 'labels', i], 'labels:' + i, tr('{0} 위치', q.text))
     notes.push({ ...h, showFor: undefined })
   })
   return [...plane, ...balls, ...notes, ...axes, ...knobs]

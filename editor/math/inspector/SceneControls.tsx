@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useMemo } from 'react'
 import { Axis3D, Crop, Move, Plus, Printer, RotateCcw, SlidersHorizontal } from 'lucide-react'
 import { Section } from '../../properties/PropertyControls'
@@ -24,7 +25,7 @@ function Parameters({ draft: d, initial }: { draft: MathDraft; initial: string }
   const edited = originalInputs(items, original)
   const reset = (values: Record<string, number>) => void d.edit(() => ({ dsl: setInputs(dsl, values), ids }))
   return (
-    <Section name="문제의 변수" icon={SlidersHorizontal} summary={items.size + '개'} keepMounted>
+    <Section name={t('문제의 변수')} icon={SlidersHorizontal} summary={t('{0}개', items.size)} keepMounted>
       {[...items].map(([name, item]) => {
         const slider = item.slider
         const step = 10 ** (Math.floor(Math.log10(Math.abs(item.value) || 1)) - 2)
@@ -54,8 +55,8 @@ function Parameters({ draft: d, initial }: { draft: MathDraft; initial: string }
             {before !== undefined && (
               <button
                 className="ms-reset-value"
-                data-ui-hint={item.title + ' 복원 · ' + before}
-                aria-label={item.title + ' 초기화'}
+                data-ui-hint={t('{0} 복원 · {1}', item.title, before)}
+                aria-label={t('{0} 초기화', item.title)}
                 onClick={() => reset({ [name]: before })}
               >
                 <RotateCcw />
@@ -68,7 +69,7 @@ function Parameters({ draft: d, initial }: { draft: MathDraft; initial: string }
         <div data-property-actions="" className="ms-quick">
           <button onClick={() => reset(Object.fromEntries(edited))}>
             <RotateCcw />
-            변수 {edited.size}개 초기화
+            {t('변수 {0}개 초기화', edited.size)}
           </button>
         </div>
       )}
@@ -100,15 +101,15 @@ export function SceneControls({
   return (
     <>
       <Parameters draft={d} initial={initial} />
-      <Section name="인쇄와 좌표축" icon={Printer} summary={s.mm + ' mm · 축 ' + (enabled ? '표시' : '숨김')}>
+      <Section name={t('인쇄와 좌표축')} icon={Printer} summary={t('{0} mm · 축 {1}', s.mm, (enabled ? t('표시') : t('숨김')))}>
         <StudioNumber
-          name="인쇄 폭 mm"
+          name={t('인쇄 폭 mm')}
           value={s.mm}
           bounds={[10, 300, 1]}
           set={(v) => setDirective(dsl, 'printWidthMm', v)}
         />
         <Toggle
-          label="좌표축"
+          label={t('좌표축')}
           checked={enabled}
           onChange={(on) =>
             change(() => setAxes(dsl, on, axesFields.visible === 'false' ? { visible: true } : {}), true)
@@ -117,7 +118,7 @@ export function SceneControls({
       </Section>
       {enabled && (
         <Section
-          name="좌표축 범위와 이름"
+          name={t('좌표축 범위와 이름')}
           icon={Axis3D}
           open={false}
           summary={limits ? 'x ' + limits.xMin + ' – ' + limits.xMax : undefined}
@@ -127,7 +128,7 @@ export function SceneControls({
               {endpoints.map((key, i) => (
                 <StudioNumber
                   key={key}
-                  name={['x 시작', 'x 끝', 'y 시작', 'y 끝'][i]}
+                  name={[t('x 시작'), t('x 끝'), t('y 시작'), t('y 끝')][i]}
                   value={limits[key]}
                   bounds={[-1e5, 1e5, 0.1]}
                   set={(v) => stretchAxis(dsl, key, v, 0)}
@@ -135,28 +136,28 @@ export function SceneControls({
               ))}
             </div>
           ) : (
-            <p>원문에 연결된 축 범위입니다. 변수나 원문에서 조절하세요.</p>
+            <p>{t('원문에 연결된 축 범위입니다. 변수나 원문에서 조절하세요.')}</p>
           )}
           <Toggle
-            label="원점과 축 이름"
+            label={t('원점과 축 이름')}
             checked={axesFields.showLabels !== 'false'}
             onChange={(v) => change(() => setAxes(dsl, true, { showLabels: v }))}
           />
           {axesFields.showLabels !== 'false' &&
             axisNames(s).map(({ key, value, id }, i) => {
-              const title = ['가로축 이름', '세로축 이름', '원점 이름'][i]
+              const title = [t('가로축 이름'), t('세로축 이름'), t('원점 이름')][i]
               return (
                 <div key={key} className="ms-caption">
                   <TextField
                     name={title}
                     value={value}
-                    hint="표시 안 함"
+                    hint={t('표시 안 함')}
                     save={(v) => change(() => setAxisName(dsl, key, v, d.result))}
                   />
                   {id && (
                     <button
-                      aria-label={title + ' 위치 편집'}
-                      data-ui-hint="직접 배치한 글자 · 위치와 크기 편집"
+                      aria-label={t('{0} 위치 편집', title)}
+                      data-ui-hint={t('직접 배치한 글자 · 위치와 크기 편집')}
                       onClick={() => choose([id])}
                     >
                       <Move />
@@ -168,7 +169,7 @@ export function SceneControls({
         </Section>
       )}
       <Section
-        name="작도 영역과 수식"
+        name={t('작도 영역과 수식')}
         icon={Crop}
         open={!s.frame}
         summary={renderer === 'mathjax' ? 'MathJax' : 'Upmath'}
@@ -177,7 +178,7 @@ export function SceneControls({
           {(['x', 'y', 'width', 'height'] as const).map((key, i) => (
             <StudioNumber
               key={key}
-              name={['왼쪽', '아래', '폭', '높이'][i]}
+              name={[t('왼쪽'), t('아래'), t('폭'), t('높이')][i]}
               value={tidy(frame[key])}
               bounds={[i < 2 ? -1e5 : 0.001, 1e5, 0.1]}
               set={(v) => setFrame(dsl, { ...frame, [key]: v })}
@@ -188,25 +189,25 @@ export function SceneControls({
           <div data-property-actions="" className="ms-quick">
             <button onClick={() => change(() => setFrame(dsl, frame))}>
               <Plus />
-              현재 영역 고정
+              {t('현재 영역 고정')}
             </button>
           </div>
         )}
         <Pick
-          label="수식 조판"
+          label={t('수식 조판')}
           value={renderer}
           change={(v) => {
             if (v !== renderer) change(() => setDirective(dsl, 'mathRenderer', quote(v)))
           }}
           options={[
-            ['upmath', 'Upmath 우선'],
-            ['mathjax', 'MathJax · 로컬'],
+            ['upmath', t('Upmath 우선')],
+            ['mathjax', t('MathJax · 로컬')],
           ]}
         />
         <p>
           {renderer === 'mathjax'
-            ? '이 기기에서 수식을 조판합니다.'
-            : '캐시에 없는 수식만 Upmath에 보냅니다. 연결이 끊기면 이 기기에서 MathJax로 조판합니다.'}
+            ? t('이 기기에서 수식을 조판합니다.')
+            : t('캐시에 없는 수식만 Upmath에 보냅니다. 연결이 끊기면 이 기기에서 MathJax로 조판합니다.')}
         </p>
       </Section>
     </>

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { axesInfo, endpoints } from '../../src/math/axes'
 import { coordinates } from '../../src/math/coordinates'
 import type { Source } from '../../src/math/source'
@@ -35,8 +36,8 @@ export function AxisGrips({
             }
             style={{ cursor: isX ? 'ew-resize' : 'ns-resize' }}
             pointerEvents="all"
-            aria-label={['x축 시작', 'x축 끝', 'y축 시작', 'y축 끝'][i]}
-            aria-description="끌어서 범위 조절 · Shift 0.5씩"
+            aria-label={[t('x축 시작'), t('x축 끝'), t('y축 시작'), t('y축 끝')][i]}
+            aria-description={t('끌어서 범위 조절 · Shift 0.5씩')}
             data-value={value}
           >
             <rect x={-9} y={-10} width={16} height={20} fill="transparent" />
@@ -75,8 +76,8 @@ export function AxisGrips({
           width={b.width + 4 / z}
           height={b.height + 4 / z}
           strokeWidth={1 / z}
-          aria-label={value + ' 축 라벨'}
-          aria-description="두 번 클릭해 수정 · 드래그해 독립 라벨로 이동"
+          aria-label={t('{0} 축 라벨', value)}
+          aria-description={t('두 번 클릭해 수정 · 드래그해 독립 라벨로 이동')}
         />
       ))}
     </g>

@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { BitmapPlateMark as Plate, PlateNote, PlateTool } from '../../src/illustration/bitmap-types'
 import { plateGeometry } from '../../src/illustration/bitmap-geometry'
 import { shiftNote } from '../../src/illustration/bitmap-edit'
@@ -188,5 +189,5 @@ export const sequences = {
 export function nextLabel(s: Ink) {
   const labels = sequences[s.sequence as keyof typeof sequences]
   const seen = new Set(s.m?.notes.flatMap((n) => ('text' in n ? [n.text] : [])))
-  return labels?.find((v) => !seen.has(v)) ?? '라벨'
+  return labels?.find((v) => !seen.has(v)) ?? tr('라벨')
 }

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useState, type PointerEvent } from 'react'
 import { Check, ClipboardPaste, Scaling, CirclePlus, Trash2 } from 'lucide-react'
 import { node, type Document } from '../model'
@@ -86,7 +87,7 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
       reset(false)
       finish()
     } catch (e) {
-      report(e instanceof Error ? e.message : '자료를 확인하세요.')
+      report(e instanceof Error ? e.message : t('자료를 확인하세요.'))
     }
   }
   const guides = active && mode === 'draw' && ghost && (
@@ -103,7 +104,7 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
           formatSize(ghost.point.x) +
           ', ' +
           formatSize(ghost.point.y) +
-          (m.dotRadius ? '' : ' · 크기 ' + formatSize(ghost.value))
+          (m.dotRadius ? '' : t(' · 크기 {0}', formatSize(ghost.value)))
         }
       />
     </g>
@@ -114,13 +115,13 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
       data-slot="plot-ink"
       data-paste={mode === 'paste' || undefined}
       role="group"
-      aria-label={m.dotRadius ? '산점도 편집' : '거품 그래프 편집'}
+      aria-label={m.dotRadius ? t('산점도 편집') : t('거품 그래프 편집')}
       onWheel={(e) => e.stopPropagation()}
       onPointerDown={(e) => e.stopPropagation()}
     >
       {mode === 'paste' ? (
         <ChartPaste
-          name={m.dotRadius ? '산점도 표 붙여넣기' : '거품 그래프 표 붙여넣기'}
+          name={m.dotRadius ? t('산점도 표 붙여넣기') : t('거품 그래프 표 붙여넣기')}
           value={input}
           change={(v) => {
             type(v)
@@ -131,21 +132,21 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
           apply={apply}
           hint={
             m.dotRadius
-              ? '가로 값 · 세로 값 두 열을 붙여넣으세요. 첫 열에 기호를 추가하거나 첫 행에 축 제목을 넣을 수 있어요.'
-              : '기호 · 가로 값 · 세로 값 · 크기 값 순서로 붙여넣으세요. 첫 행에 제목을 넣으면 축과 범례에 사용합니다.'
+              ? t('가로 값 · 세로 값 두 열을 붙여넣으세요. 첫 열에 기호를 추가하거나 첫 행에 축 제목을 넣을 수 있어요.')
+              : t('기호 · 가로 값 · 세로 값 · 크기 값 순서로 붙여넣으세요. 첫 행에 제목을 넣으면 축과 범례에 사용합니다.')
           }
           placeholder={
             m.dotRadius
-              ? '기호\t가로\t세로\nA\t12\t21\nB\t81\t25'
-              : '기호\t가로\t세로\t크기\nA\t10\t4\t800\nB\t14\t6\t1500'
+              ? t('기호\t가로\t세로\nA\t12\t21\nB\t81\t25')
+              : t('기호\t가로\t세로\t크기\nA\t10\t4\t800\nB\t14\t6\t1500')
           }
         />
       ) : (
         <>
           <div className="plot-ink-row column-hint">
             <button
-              data-ui-hint="" aria-description={m.dotRadius ? '클릭해 점 추가' : '클릭해 원 추가 · 드래그로 크기 지정'}
-              aria-label={m.dotRadius ? '점 찍기' : '원 그리기'}
+              data-ui-hint="" aria-description={m.dotRadius ? t('클릭해 점 추가') : t('클릭해 원 추가 · 드래그로 크기 지정')}
+              aria-label={m.dotRadius ? t('점 찍기') : t('원 그리기')}
               aria-pressed={active && !restart}
               onClick={() => {
                 if (active && !restart) finish()
@@ -156,11 +157,11 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
               }}
             >
               <CirclePlus />
-              {m.dotRadius ? '점 찍기' : '원 그리기'}
+              {m.dotRadius ? t('점 찍기') : t('원 그리기')}
             </button>
             <button
-              data-ui-hint="" aria-description={m.dotRadius ? '첫 점을 찍으면 예시 값을 비웁니다' : '첫 원을 놓으면 예시 값을 비웁니다'}
-              aria-label={m.dotRadius ? '처음부터 점 찍기' : '처음부터 원 그리기'}
+              data-ui-hint="" aria-description={m.dotRadius ? t('첫 점을 찍으면 예시 값을 비웁니다') : t('첫 원을 놓으면 예시 값을 비웁니다')}
+              aria-label={m.dotRadius ? t('처음부터 점 찍기') : t('처음부터 원 그리기')}
               aria-pressed={active && restart}
               onClick={() => {
                 if (active && restart) finish()
@@ -171,11 +172,11 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
               }}
             >
               <Trash2 />
-              새로 그리기
+              {t('새로 그리기')}
             </button>
             <button
-              data-ui-hint="" aria-description="입력한 값에 맞춰 축과 범례 조절"
-              aria-label="자료에 맞춤"
+              data-ui-hint="" aria-description={t('입력한 값에 맞춰 축과 범례 조절')}
+              aria-label={t('자료에 맞춤')}
               onClick={() => {
                 finish()
                 editPart('chart', fitBubble(m, true))
@@ -185,19 +186,19 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
             </button>
             <button
               data-ui-hint=""
-              aria-label="표 붙여넣기"
+              aria-label={t('표 붙여넣기')}
               onClick={() => {
                 leave()
                 choose('paste')
               }}
             >
-              <ClipboardPaste />표 붙여넣기
+              <ClipboardPaste />{t('표 붙여넣기')}
             </button>
             {active && (
               <button
                 className="plot-submit"
-                data-ui-hint="" aria-description="완료 · Esc"
-                aria-label={m.dotRadius ? '점 찍기 완료' : '원 그리기 완료'}
+                data-ui-hint="" aria-description={t('완료 · Esc')}
+                aria-label={m.dotRadius ? t('점 찍기 완료') : t('원 그리기 완료')}
                 onClick={finish}
               >
                 <Check />
@@ -206,8 +207,7 @@ export function useBubbleInk({ doc, id, svg, z, enabled, editPart }: Props) {
           </div>
           {active && (
             <small>
-              {restart ? '처음 놓을 때 기존 값이 지워집니다 · ' : ''}
-              {m.dotRadius ? '눌러서 점 추가' : '중심에서 둘레까지 끌기'} · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절
+              {t('{0}{1} · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절', restart ? t('처음 놓을 때 기존 값이 지워집니다 · ') : '', m.dotRadius ? t('눌러서 점 추가') : t('중심에서 둘레까지 끌기'))}
             </small>
           )}
         </>

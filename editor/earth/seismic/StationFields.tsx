@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { CircleDashed, CopyPlus, MessageSquareText, MoveUpRight, Ruler, Trash2, Waypoints } from 'lucide-react'
 import type { SeismicMapMark as MapMark } from '../../../src/earth/seismic/types'
 import { stationLimit } from '../../../src/earth/seismic/types'
@@ -29,30 +30,30 @@ export function StationFields({ i, ...props }: ScienceProps<MapMark> & { i: numb
     box = [...p, 'card']
   const label = s.label?.text ?? s.id
   const frame = (
-    <Section name="관측 정보 상자">
+    <Section name={t('관측 정보 상자')}>
       {card && (
         <>
-          {text([...box, 'text'], '관측 정보')}
-          {s.distance && <p className="science-help">{'{거리}'}를 넣으면 원의 크기에 맞춰 숫자가 바뀝니다.</p>}
-          {num([...box, 'width'], '상자 너비', fs * 9, 10, 2000)}
-          {num([...box, 'fontSize'], '상자 글자', fs, 2, 150)}
-          {choose([...box, 'align'], '정렬', { left: '왼쪽', center: '가운데', right: '오른쪽', justify: '양쪽' })}
-          {choose([...box, 'connector'], '지시선', {
-            line: '직선',
-            dashed: '점선',
-            elbow: '직각',
-            wedge: '말풍선',
+          {text([...box, 'text'], t('관측 정보'))}
+          {s.distance && <p className="science-help">{t('{거리}를 넣으면 원의 크기에 맞춰 숫자가 바뀝니다.')}</p>}
+          {num([...box, 'width'], t('상자 너비'), fs * 9, 10, 2000)}
+          {num([...box, 'fontSize'], t('상자 글자'), fs, 2, 150)}
+          {choose([...box, 'align'], t('정렬'), { left: t('왼쪽'), center: t('가운데'), right: t('오른쪽'), justify: t('양쪽') })}
+          {choose([...box, 'connector'], t('지시선'), {
+            line: t('직선'),
+            dashed: t('점선'),
+            elbow: t('직각'),
+            wedge: t('말풍선'),
           })}
-          {card.connector === 'wedge' && num([...box, 'tailWidth'], '꼬리 폭', fs * 0.72, 0.1, 200)}
+          {card.connector === 'wedge' && num([...box, 'tailWidth'], t('꼬리 폭'), fs * 0.72, 0.1, 200)}
           <details className="science-detail">
-            <summary>상자 위치와 여백</summary>
-            {num([...box, 'dx'], '가로 이동', 0, -2000, 2000)}
-            {num([...box, 'dy'], '세로 이동', 0, -2000, 2000)}
-            {num([...box, 'leading'], '줄 간격', fs * 1.3, 1, 200)}
-            {num([...box, 'paddingX'], '좌우 여백', fs * 0.58, 0, 200)}
-            {num([...box, 'paddingY'], '상하 여백', fs * 0.42, 0, 200)}
-            {num([...box, 'corner'], '모서리', 0, 0, 200)}
-            {text([...box, 'fill'], '상자 색상', '#ffffff')}
+            <summary>{t('상자 위치와 여백')}</summary>
+            {num([...box, 'dx'], t('가로 이동'), 0, -2000, 2000)}
+            {num([...box, 'dy'], t('세로 이동'), 0, -2000, 2000)}
+            {num([...box, 'leading'], t('줄 간격'), fs * 1.3, 1, 200)}
+            {num([...box, 'paddingX'], t('좌우 여백'), fs * 0.58, 0, 200)}
+            {num([...box, 'paddingY'], t('상하 여백'), fs * 0.42, 0, 200)}
+            {num([...box, 'corner'], t('모서리'), 0, 0, 200)}
+            {text([...box, 'fill'], t('상자 색상'), '#ffffff')}
           </details>
         </>
       )}
@@ -62,10 +63,10 @@ export function StationFields({ i, ...props }: ScienceProps<MapMark> & { i: numb
   return (
     <>
       {card && cardFocused && frame}
-      <Section name={s.id + ' 관측소'}>
+      <Section name={t('{0} 관측소', s.id)}>
         <OffsetFields
           fields={fields}
-          label="관측소 이름"
+          label={t('관측소 이름')}
           p={[...p, 'label']}
           value={s.label}
           fs={fs}
@@ -74,8 +75,8 @@ export function StationFields({ i, ...props }: ScienceProps<MapMark> & { i: numb
           circle
         />
         <div className="q-twin">
-          {num([...p, 'x'], '관측소 X', 0, -4000, 4000)}
-          {num([...p, 'y'], '관측소 Y', 0, -4000, 4000)}
+          {num([...p, 'x'], t('관측소 X'), 0, -4000, 4000)}
+          {num([...p, 'y'], t('관측소 Y'), 0, -4000, 4000)}
         </div>
         <div className="science-row">
           <button
@@ -87,17 +88,17 @@ export function StationFields({ i, ...props }: ScienceProps<MapMark> & { i: numb
             }
           >
             <CircleDashed />
-            거리 원
+            {t('거리 원')}
           </button>
           <button
             aria-pressed={!!card}
             onClick={() => selectPart(card ? siteKey(i) : cardKey(i), toggleCard(m, i))}
           >
             <MessageSquareText />
-            정보 상자
+            {t('정보 상자')}
           </button>
           <button
-            data-ui-hint="" aria-label="관측소 복제"
+            data-ui-hint="" aria-label={t('관측소 복제')}
             disabled={m.stations.length >= stationLimit}
             onClick={() => {
               const q = copyStations(m, [i])
@@ -108,7 +109,7 @@ export function StationFields({ i, ...props }: ScienceProps<MapMark> & { i: numb
           </button>
           <button
             className="remove"
-            data-ui-hint="" aria-label="관측소 삭제"
+            data-ui-hint="" aria-label={t('관측소 삭제')}
             disabled={m.stations.length <= 1}
             onClick={() => selectPart('', removeStation(m, s.id))}
           >
@@ -117,12 +118,12 @@ export function StationFields({ i, ...props }: ScienceProps<MapMark> & { i: numb
         </div>
         {s.distance != null && (
           <>
-            {num([...p, 'distance'], '진원 거리 (km)', 0, 0.001, 10000, 0.01)}
-            {num([...p, 'bearing'], '방향 (°)', 45, -360, 360)}
+            {num([...p, 'distance'], t('진원 거리 (km)'), 0, 0.001, 10000, 0.01)}
+            {num([...p, 'bearing'], t('방향 (°)'), 45, -360, 360)}
             <div className="science-row">
               <button aria-pressed={!!s.measure} onClick={() => change(setMeasurement(m, i))}>
                 <Ruler />
-                거리 호
+                {t('거리 호')}
               </button>
               <button
                 aria-pressed={!!s.ringLabel}
@@ -130,18 +131,18 @@ export function StationFields({ i, ...props }: ScienceProps<MapMark> & { i: numb
                   s.ringLabel ? clear([...p, 'ringLabel']) : fields.set([...p, 'ringLabel'], { text: label })
                 }
               >
-                <MoveUpRight />원 이름
+                <MoveUpRight />{t('원 이름')}
               </button>
             </div>
             {s.measure && (
               <>
-                {num([...p, 'measure', 'bend'], '호 높이', -fs * 0.75, -1000, 1000)}
+                {num([...p, 'measure', 'bend'], t('호 높이'), -fs * 0.75, -1000, 1000)}
                 <OffsetFields
                   p={[...p, 'measure', 'label']}
                   value={s.measure.label}
                   fs={fs}
                   fields={fields}
-                  label="거리 표시"
+                  label={t('거리 표시')}
                 />
               </>
             )}
@@ -151,7 +152,7 @@ export function StationFields({ i, ...props }: ScienceProps<MapMark> & { i: numb
                 value={s.ringLabel}
                 fs={fs}
                 fields={fields}
-                label="원 표기"
+                label={t('원 표기')}
                 leader
               />
             )}
@@ -160,10 +161,10 @@ export function StationFields({ i, ...props }: ScienceProps<MapMark> & { i: numb
         <div className="science-row">
           <button onClick={() => selectPart('quakePair:0', pairAt(m, i))}>
             <Waypoints />
-            다른 두 위치 비교
+            {t('다른 두 위치 비교')}
           </button>
         </div>
-        <p className="science-help">Alt를 누르고 관측소를 끌면 진앙을 고정한 채 거리가 바뀝니다.</p>
+        <p className="science-help">{t('Alt를 누르고 관측소를 끌면 진앙을 고정한 채 거리가 바뀝니다.')}</p>
       </Section>
       {card && !cardFocused && frame}
     </>
@@ -197,22 +198,22 @@ export function CandidateFields(props: ScienceProps<MapMark>) {
   }
   const fs = m.fontSize ?? 21
   return (
-    <Section name="대칭인 진앙 후보">
+    <Section name={t('대칭인 진앙 후보')}>
       {choose(
         ['candidates', 'station'],
-        '기준 관측소',
+        t('기준 관측소'),
         Object.fromEntries(m.stations.map((s) => [s.id, s.label?.text || s.id])),
       )}
-      {num(['candidates', 'distance'], '후보 거리 (km)', 20, 0.001, 10000, 0.01)}
-      {num(['candidates', 'bearing'], '후보 방향 (°)', 90, -360, 360)}
-      {num(['candidates', 'radius'], '별 크기', fs * 0.27, 0.1, 200)}
+      {num(['candidates', 'distance'], t('후보 거리 (km)'), 20, 0.001, 10000, 0.01)}
+      {num(['candidates', 'bearing'], t('후보 방향 (°)'), 90, -360, 360)}
+      {num(['candidates', 'radius'], t('별 크기'), fs * 0.27, 0.1, 200)}
       {[0, 1].map((j) => (
         <details className="science-detail" key={j}>
-          <summary>후보 {j + 1} 표기</summary>
+          <summary>{t('후보 {0} 표기', j + 1)}</summary>
           <OffsetFields
             p={['candidates', 'labels', j]}
             value={pair.labels?.[j]}
-            label="후보 이름"
+            label={t('후보 이름')}
             fs={fs}
             fields={fields}
             dx={fs * 0.83}
@@ -223,7 +224,7 @@ export function CandidateFields(props: ScienceProps<MapMark>) {
           <OffsetFields
             p={['candidates', 'notes', j]}
             value={pair.notes?.[j]}
-            label="거리 표기"
+            label={t('거리 표기')}
             fs={fs}
             fields={fields}
             dx={fs * 1.55}
@@ -240,7 +241,7 @@ export function CandidateFields(props: ScienceProps<MapMark>) {
           }}
         >
           <Trash2 />
-          후보 제거
+          {t('후보 제거')}
         </button>
       </div>
     </Section>

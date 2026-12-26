@@ -1,3 +1,4 @@
+import { t } from "../../src/i18n/index";
 import {readFileSync} from "node:fs";
 import {parseArgs} from "node:util";
 import {gunzipSync} from "node:zlib";
@@ -60,7 +61,7 @@ function loadLibrary() {
     documents: new Map(Object.entries(documents)),
     search(query: string, count: number) {
       const matches = find({query});
-      return matches.length ? matches.slice(0, count).map(item => ({item, reason: "검색어 일치"})) : similar(query, count);
+      return matches.length ? matches.slice(0, count).map(item => ({item, reason: t('검색어 일치')})) : similar(query, count);
     },
   };
 }
@@ -73,7 +74,7 @@ async function get(input: {figure?: unknown; id?: string; file?: unknown}) {
   if ([id, figure, file].filter(v => v !== undefined).length !== 1) throw Error(hint.trim());
   if (id !== undefined) {
     const doc = library().documents.get(id);
-    if (!doc) throw Error("기출 ID를 찾지 못했습니다. search_figures에 나온 ID를 사용하세요.");
+    if (!doc) throw Error(t('기출 ID를 찾지 못했습니다. search_figures에 나온 ID를 사용하세요.'));
     return doc;
   }
   if (typeof file === "string" && shared) {
@@ -82,14 +83,14 @@ async function get(input: {figure?: unknown; id?: string; file?: unknown}) {
       if (doc?.figureVersion !== 1) throw Error();
       return doc;
     }
-    catch { throw Error("공유 파일을 열 수 없습니다. list_figures에서 이름을 확인하세요."); }
+    catch { throw Error(t('공유 파일을 열 수 없습니다. list_figures에서 이름을 확인하세요.')); }
   }
-  if (Buffer.byteLength(JSON.stringify(figure)) > limit) throw Error("도판이 8 MiB를 넘습니다.");
+  if (Buffer.byteLength(JSON.stringify(figure)) > limit) throw Error(t('도판이 8 MiB를 넘습니다.'));
   return figure;
 }
 
 server.registerTool("search_figures", {
-  description: "Search editable Korean exam references by subject, year, question (e.g. 27 수능 물1 15번) or keywords. Returns IDs or similar results. For image reproduction use search_elements and create_figure.",
+  description: t('Search editable Korean exam references by subject, year, question (e.g. 27 수능 물1 15번) or keywords. Returns IDs or similar results. For image reproduction use search_elements and create_figure.'),
   inputSchema: z.strictObject({query: z.string().trim().min(1).max(500), limit: z.number().int().min(1).max(25).default(6)}),
   annotations: read,
 }, ({query, limit}) => json(library().search(query, limit).map(({item, reason}) => {
@@ -98,7 +99,7 @@ server.registerTool("search_figures", {
 })));
 
 const page = z.strictObject({width: z.number().positive().max(4096), height: z.number().positive().max(4096)})
-  .refine(p => p.width * p.height <= 8_000_000, "도판을 800만 화소 이내로 지정하세요.")
+  .refine(p => p.width * p.height <= 8_000_000, t('도판을 800만 화소 이내로 지정하세요.'))
   .default({width: 660, height: 353});
 const point = z.strictObject({x: z.number(), y: z.number()});
 const openOption = z.boolean().default(true).describe("Open a new editable tab in the bundled app. Set false for a background save.");
@@ -106,7 +107,7 @@ const filename = z.string().min(1).max(100).describe("New filename stem without 
 const image = (data: string) => ({type: "image" as const, mimeType: "image/png" as const, data});
 
 server.registerTool("search_elements", {
-  description: "First step for recreating an image. Find native editable editor presets by object, e.g. 순환 화살표와 표, flowDiagram, table, circuit, graph. Omit query to browse.",
+  description: t('First step for recreating an image. Find native editable editor presets by object, e.g. 순환 화살표와 표, flowDiagram, table, circuit, graph. Omit query to browse.'),
   inputSchema: z.strictObject({query: z.string().max(400).default(""), offset: z.number().int().nonnegative().default(0),
     limit: z.number().int().min(1).max(50).default(12)}), annotations: read,
 }, ({query, offset, limit}) => json(findElements(query, offset, limit)));
@@ -115,23 +116,19 @@ server.registerTool("get_element", {
   description: "Get a concrete editable mark from the same preset factory as the app. Inspect its fields and use it directly or override them with set in create_figure. at is the desired center.",
   inputSchema: z.strictObject({preset: z.string().min(1).max(100), page, at: point.optional()}), annotations: read,
 }, async ({preset, page, at}, {signal}) => {
-  if (!elements.has(preset)) throw Error("search_elements에서 전용 요소 이름을 확인하세요.");
+  if (!elements.has(preset)) throw Error(t('search_elements에서 전용 요소 이름을 확인하세요.'));
   const value = await run({operation: "compose", figure: {page, elements: [{preset, ...(at && {at})}]}}, signal);
   return json(JSON.parse(value).marks[0]);
 });
 
 async function present(name: string, content: string, signal: AbortSignal) {
-  if (!display) return {opened: false, message: "독립 서버로 저장했습니다. 앱에서 공유 파일을 열 수 있습니다."};
+  if (!display) return {opened: false, message: t('독립 서버로 저장했습니다. 앱에서 공유 파일을 열 수 있습니다.')};
   return await display(name, content, signal) ? {opened: true} :
-    {opened: false, message: "파일은 저장됐지만 앱에서 열기를 확인하지 못했습니다. show_figure로 다시 여세요."};
+    {opened: false, message: t('파일은 저장됐지만 앱에서 열기를 확인하지 못했습니다. show_figure로 다시 여세요.')};
 }
 
 server.registerTool("create_figure", {
-  description: "Create or reproduce a drawing with editable native elements. Returns a PNG for comparison." +
-    (shared ? " Saves a new .figure.json by default." : " Returns Figure v1 JSON.") +
-    (display ? " Opens it in Figure Studio by default." : "") +
-    " Supply [{preset:'flowCycle',at:{x:160,y:160},set:{...}}, {type:'table',x:340,y:65,width:280,rows:[{cells:['항목','값']}]}]. " +
-    "Use get_element first. Put labels on nodes and links. No tracing, bitmap copies or detached arrowheads.",
+  description: t('Create or reproduce a drawing with editable native elements. Returns a PNG for comparison.{0}{1} Supply [{preset:\'flowCycle\',at:{x:160,y:160},set:{...}}, {type:\'table\',x:340,y:65,width:280,rows:[{cells:[\'항목\',\'값\']}]}]. Use get_element first. Put labels on nodes and links. No tracing, bitmap copies or detached arrowheads.', (shared ? " Saves a new .figure.json by default." : " Returns Figure v1 JSON."), (display ? " Opens it in Figure Studio by default." : "")),
   inputSchema: z.strictObject({
     page, elements: z.array(z.record(z.string(), z.unknown())).min(1).max(256),
     description: z.string().max(1024).optional(),
@@ -141,7 +138,7 @@ server.registerTool("create_figure", {
   annotations: shared ? write : read,
 }, async ({page, elements, description, name, previewOnly, open}, {signal}) => {
   const input = {page, elements, description};
-  if (Buffer.byteLength(JSON.stringify(input)) > limit) throw Error("도판이 8 MiB를 넘습니다.");
+  if (Buffer.byteLength(JSON.stringify(input)) > limit) throw Error(t('도판이 8 MiB를 넘습니다.'));
   const encoded = await run({operation: "compose", figure: input}, signal);
   const figure = JSON.parse(encoded);
   const png = await run({operation: "png", figure}, signal);
@@ -151,7 +148,7 @@ server.registerTool("create_figure", {
   if (!shared || previewOnly) return {content: [...json({figure}).content, preview]};
   const content = encoded + "\n";
   signal.throwIfAborted();
-  const file = await shared.create(typeof name === "string" ? name : "도판-" + Date.now(), content);
+  const file = await shared.create(typeof name === "string" ? name : t('도판-{0}', Date.now()), content);
   const status = open === false ? {opened: false} : await present(file, content, signal);
   const types = figure.marks.map((m: {type: string}) => m.type);
   return {content: [...json({file, ...status, elements: types}).content, preview]};
@@ -166,7 +163,7 @@ server.registerTool("figure_schema", {
     required: schema.required, fields: Object.keys(schema.properties), definitions: Object.keys(schema.definitions),
     example: {figureVersion: 1, page: {width: 360, height: 220}, marks: []},
   });
-  if (!Object.hasOwn(schema.definitions, definition)) throw Error("정의 이름을 확인하세요.");
+  if (!Object.hasOwn(schema.definitions, definition)) throw Error(t('정의 이름을 확인하세요.'));
   return json(schema.definitions[definition]);
 });
 

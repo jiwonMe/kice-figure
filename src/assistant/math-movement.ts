@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {Positions} from "../math/relations/locus.js";
 import type {Frame, MathDiagramMark, MathInspection, MathScene, Vec} from "../math/types.js";
 import {readSource} from "../math/source.js";
@@ -24,19 +25,19 @@ export function movement(hold: unknown, move: unknown): MathOperation | undefine
     .map(([id]) => id);
   if (move === undefined) return verify.length ? {verify} : undefined;
   const points = entries(move);
-  if (points.length !== 1) throw Error("move에는 옮길 점 하나를 지정하세요. 여러 점은 순서대로 수정하세요.");
+  if (points.length !== 1) throw Error(t('move에는 옮길 점 하나를 지정하세요. 여러 점은 순서대로 수정하세요.'));
   const [id, axes] = points[0];
-  if (!validId.test(id)) throw Error("옮길 점의 ID를 확인하세요.");
-  check(axes, ["x", "y", "dx", "dy"], "점 이동");
+  if (!validId.test(id)) throw Error(t('옮길 점의 ID를 확인하세요.'));
+  check(axes, ["x", "y", "dx", "dy"], t('점 이동'));
   const relative = axes.dx !== undefined || axes.dy !== undefined;
   if (relative && (axes.x !== undefined || axes.y !== undefined))
-    throw Error("목표 좌표(x, y)와 이동량(dx, dy) 중 한 가지로 입력하세요.");
+    throw Error(t('목표 좌표(x, y)와 이동량(dx, dy) 중 한 가지로 입력하세요.'));
   const goal: Partial<Vec> = {};
   for (const axis of ["x", "y"] as const) {
     const value = axes[relative ? "d" + axis : axis];
     if (value !== undefined) goal[axis] = number(value);
   }
-  if (!Object.keys(goal).length) throw Error("옮길 점의 좌표나 이동량을 하나 이상 지정하세요.");
+  if (!Object.keys(goal).length) throw Error(t('옮길 점의 좌표나 이동량을 하나 이상 지정하세요.'));
   return {verify, move: {id, goal, relative}};
 }
 
@@ -56,7 +57,7 @@ export async function resolveMovement(
 ) {
   const start = await host.inspect(mark);
   const frame = start.inspection.frame;
-  if (!frame) throw Error("이 도판에서 점을 옮기려면 먼저 작도 범위를 지정하세요.");
+  if (!frame) throw Error(t('이 도판에서 점을 옮기려면 먼저 작도 범위를 지정하세요.'));
   const before = {...mark, dsl: start.dsl};
   const source = readSource(before.dsl);
   const ids = new Set(verify);
@@ -64,16 +65,16 @@ export async function resolveMovement(
   let drive: string | undefined;
   let held: string[] | undefined;
   for (const id of ids) {
-    if (!source.byId.has(id) || !start.inspection.points[id]) throw Error(id + " 점의 위치를 확인할 수 없습니다.");
+    if (!source.byId.has(id) || !start.inspection.points[id]) throw Error(t('{0} 점의 위치를 확인할 수 없습니다.', id));
     const motion = await host.study(before, frame, id);
-    if (!motion) throw Error(id + " 점의 이동 범위를 확인할 수 없습니다.");
-    if (motion.local === "space") throw Error("공간점은 연결값에서 좌표를 지정하세요.");
+    if (!motion) throw Error(t('{0} 점의 이동 범위를 확인할 수 없습니다.', id));
+    if (motion.local === "space") throw Error(t('공간점은 연결값에서 좌표를 지정하세요.'));
     const chosen = choice(motion, id === move?.id && !verify.includes(id) ? preferred : undefined);
     const expected = heldPoints(source, id);
     if ((verify.includes(id) || (expected && !preferred)) && !chosen?.held)
-      throw Error(id + "에 저장한 고정 조건을 확인하세요.");
+      throw Error(t('{0}에 저장한 고정 조건을 확인하세요.', id));
     if (!chosen || chosen.inactive)
-      throw Error(id + "는 현재 조건으로 옮길 수 없습니다. 고정할 점이나 이동 기준을 바꿔 주세요.");
+      throw Error(t('{0}는 현재 조건으로 옮길 수 없습니다. 고정할 점이나 이동 기준을 바꿔 주세요.', id));
     if (id === move?.id) {
       drive = chosen.name;
       held = chosen.held;
@@ -90,23 +91,18 @@ export async function resolveMovement(
   const {request} = targetForWorld(id, p, frame, start.scene, goal, drive);
   const result = await host.inspect(before, request);
   const after = result.inspection;
-  if (!after.frame || !after.points[id]) throw Error(id + " 이동 후 점의 위치를 확인할 수 없습니다.");
+  if (!after.frame || !after.points[id]) throw Error(t('{0} 이동 후 점의 위치를 확인할 수 없습니다.', id));
   const world = coordinates(after.frame, result.scene).world;
   const actual = world(after.points[id]);
   if (!reachedTarget(goal, actual))
     throw Error(
-      id +
-        "는 요청한 좌표에 도달하지 못했습니다. 현재 조건에서 계산한 위치는 (" +
-        actual.x +
-        ", " +
-        actual.y +
-        ")입니다. 한 축만 지정하거나 이동 기준을 바꿔 주세요.",
+      t('{0}는 요청한 좌표에 도달하지 못했습니다. 현재 조건에서 계산한 위치는 ({1}, {2})입니다. 한 축만 지정하거나 이동 기준을 바꿔 주세요.', id, actual.x, actual.y),
     );
   for (const key of held ?? []) {
     const old = start.inspection.points[key];
     const next = after.points[key];
     if (!old || !next || !reachedTarget(view.world(old), world(next)))
-      throw Error(key + "의 고정 위치를 유지할 수 없습니다.");
+      throw Error(t('{0}의 고정 위치를 유지할 수 없습니다.', key));
   }
   return result.dsl;
 }

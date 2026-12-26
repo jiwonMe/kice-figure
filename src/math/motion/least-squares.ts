@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {variations} from "./variations.js";
 import type {Input} from "./inputs.js";
 
@@ -42,7 +43,7 @@ export function closestMotion(
   const start = inputs.map((v) => v.value);
   let values = start;
   const initial = probe(values);
-  if (!initial || initial.length !== move.length) throw Error("선택한 점의 위치를 확인할 수 없습니다.");
+  if (!initial || initial.length !== move.length) throw Error(t('선택한 점의 위치를 확인할 수 없습니다.'));
   let current = initial;
   const target = move.map((v, i) => initial[i] + v);
   let error = norm2(move);

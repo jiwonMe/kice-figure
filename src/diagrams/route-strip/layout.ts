@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {RouteRow, RouteStripMark} from "./types.js";
 import {routeRows, routeStops} from "./types.js";
 import {labelBox, type OffsetLabel} from "../../graphics/diagram-label.js";
@@ -9,13 +10,13 @@ import {routeWeights} from "./distance.js";
 export function routePositions(row: RouteRow) {
   const stops = row.stops;
   if (stops.length < 2 || stops.length > routeStops || new Set(stops.map((s) => s.id)).size !== stops.length)
-    throw Error("한 경로에 서로 다른 ID의 지점을 2~" + routeStops + "개 넣으세요.");
+    throw Error(tr('한 경로에 서로 다른 ID의 지점을 2~{0}개 넣으세요.', routeStops));
   const last = stops.length - 1;
   if (stops[0].distance || (stops[0].at ?? 0) !== 0 || (stops[last].at ?? 1) !== 1)
-    throw Error("첫 지점에는 도착 거리를 넣을 수 없습니다. 경유지만 위치를 지정할 수 있습니다.");
+    throw Error(tr('첫 지점에는 도착 거리를 넣을 수 없습니다. 경유지만 위치를 지정할 수 있습니다.'));
   const weights = row.spacing === "distance" ? routeWeights(row) : undefined;
   if (row.spacing === "distance" && !weights)
-    throw Error("거리 비례 배치에는 한 가지 단위로 적은 양수만 쓸 수 있습니다.");
+    throw Error(tr('거리 비례 배치에는 한 가지 단위로 적은 양수만 쓸 수 있습니다.'));
   const sums = [0];
   for (let i = 1; i <= last; i++) sums.push(sums[i - 1] + (weights?.[i - 1] ?? 1));
   const positions = [0];
@@ -24,19 +25,19 @@ export function routePositions(row: RouteRow) {
     const at = i === last ? 1 : stops[i].at;
     if (at === undefined) continue;
     if (!(at > positions[prior] && at <= 1 && sums[i] > sums[prior] && Number.isFinite(sums[i])))
-      throw Error("경유지 위치는 출발지와 도착지 사이에서 오름차순으로 지정하세요.");
+      throw Error(tr('경유지 위치는 출발지와 도착지 사이에서 오름차순으로 지정하세요.'));
     for (let j = prior + 1; j < i; j++)
       positions[j] = positions[prior] + ((at - positions[prior]) * (sums[j] - sums[prior])) / (sums[i] - sums[prior]);
     positions[i] = at;
     prior = i;
   }
-  if (positions.some((t, j) => j > 0 && !(t > positions[j - 1]))) throw Error("서로 다른 지점 위치를 지정하세요.");
+  if (positions.some((t, j) => j > 0 && !(t > positions[j - 1]))) throw Error(tr('서로 다른 지점 위치를 지정하세요.'));
   return positions;
 }
 
 export function routeLayout(m: RouteStripMark) {
   if (!m.rows.length || m.rows.length > routeRows || new Set(m.rows.map((row) => row.id)).size !== m.rows.length)
-    throw Error("서로 다른 ID의 경로를 1~" + routeRows + "개 넣으세요.");
+    throw Error(tr('서로 다른 ID의 경로를 1~{0}개 넣으세요.', routeRows));
   const {width: w, fontSize: fs = 20, strokeWidth: sw = 1} = m;
   const line = m.hub ? undefined : m.line;
   const gap = m.rowGap ?? fs * 4.65,

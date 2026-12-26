@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { Handle } from '../../canvas/gizmo'
 import { round, type Path } from '../../model'
 import type { ExamSpinnerMark as Spinner } from '../../../src/diagrams/spinner/types'
@@ -32,15 +33,15 @@ export function spinnerHandles(m: Spinner, base: Path, z: number, focused?: stri
   const sizeAt = onDial(outer, 135)
   handles.push({
     ...sizeAt,
-    label: '회전판 크기',
+    label: t('회전판 크기'),
     cursor: 'nwse-resize',
     visual: {
       kind: 'spinnerGrip',
       part: 'radius',
       angle: 135,
       length: r,
-      tip: '가운데 고정 · Shift 10 px씩',
-      value: '지름 ' + round(2 * r) + ' px',
+      tip: t('가운데 고정 · Shift 10 px씩'),
+      value: t('지름 {0}', round(2 * r)) + ' px',
     },
     drag(dx, dy, shift) {
       const next = snap(r + (dx + dy) * Math.SQRT1_2, shift ? 10 : 0)
@@ -50,7 +51,7 @@ export function spinnerHandles(m: Spinner, base: Path, z: number, focused?: stri
   const ring = onDial(outer, 225)
   handles.push({
     ...ring,
-    label: '원판 돌리기',
+    label: t('원판 돌리기'),
     cursor: 'grab',
     handlesAlt: true,
     visual: {
@@ -58,7 +59,7 @@ export function spinnerHandles(m: Spinner, base: Path, z: number, focused?: stri
       part: 'disc',
       angle: 225,
       length: r,
-      tip: '원판만 돌리기 · Shift 15°씩 · Alt 초기화',
+      tip: t('원판만 돌리기 · Shift 15°씩 · Alt 초기화'),
       value: round(angle) + '°',
     },
     drag(dx, dy, shift, _precise, alt) {
@@ -68,7 +69,7 @@ export function spinnerHandles(m: Spinner, base: Path, z: number, focused?: stri
   if (m.showPointer !== false)
     handles.push({
       ...pivot,
-      label: '화살표 돌리기',
+      label: t('화살표 돌리기'),
       cursor: 'grab',
       handlesAlt: true,
       visual: {
@@ -76,7 +77,7 @@ export function spinnerHandles(m: Spinner, base: Path, z: number, focused?: stri
         part: 'pointer',
         angle: pointer,
         length: r * 1.089,
-        tip: 'Shift 칸 중심에 맞추기 · Alt 12시 방향',
+        tip: t('Shift 칸 중심에 맞추기 · Alt 12시 방향'),
         value: round(pointer) + '°',
       },
       drag(dx, dy, shift, _precise, alt) {
@@ -93,13 +94,13 @@ export function spinnerHandles(m: Spinner, base: Path, z: number, focused?: stri
     const percent = Math.round((span / 3.6) * 10) / 10 + '%'
     handles.push({
       ...point,
-      label: `${i + 1}번 칸 경계`,
+      label: t('{0}번 칸 경계', i + 1),
       cursor: 'grab',
       handlesAlt: true,
       visual: {
         kind: 'spinnerGrip',
         part: 'divider',
-        tip: '양옆 칸 비율 조절 · Shift 5°씩 · Alt 양쪽 균등',
+        tip: t('양옆 칸 비율 조절 · Shift 5°씩 · Alt 양쪽 균등'),
         value: round(span) + '° · ' + percent,
         angle: start,
         length: r,
@@ -117,7 +118,7 @@ export function spinnerHandles(m: Spinner, base: Path, z: number, focused?: stri
       handles.push({
         ...pin,
         focus,
-        label: `${i + 1}번 칸 문구`,
+        label: t('{0}번 칸 문구', i + 1),
         cursor: 'move',
         handlesAlt: true,
         visual: {
@@ -126,8 +127,8 @@ export function spinnerHandles(m: Spinner, base: Path, z: number, focused?: stri
           angle: mid,
           length: r,
           offset: { x: label.x - pin.x, y: label.y - pin.y },
-          tip: '클릭해 문구 선택 · 드래그해 이동 · Alt 가운데',
-          value: (slice.title || `${i + 1}번`) + ' · ' + percent,
+          tip: t('클릭해 문구 선택 · 드래그해 이동 · Alt 가운데'),
+          value: (slice.title || t('{0}번', i + 1)) + ' · ' + percent,
         },
         drag(dx, dy, shift, _precise, alt) {
           const x = (slice.dx ?? 0) + (shift && Math.abs(dy) > Math.abs(dx) ? 0 : dx)

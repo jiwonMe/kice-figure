@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {areaKey, areaRadius} from "./area-key.js";
 import {cutBand, AxisBreakError} from "./axis-break.js";
 import {numericScale} from "./numeric-axis.js";
@@ -21,9 +22,9 @@ export function bubbleLayout(m: Chart) {
   const points = m.points.map((item, i) => {
     const r = m.dotRadius ?? areaRadius(m, item.value);
     if (x.omitted?.(item.x) || y.omitted?.(item.y))
-      throw new AxisBreakError(i + 1 + "번째 점이 생략 구간 안에 있습니다. 생략 범위를 줄이세요.");
+      throw new AxisBreakError(t('{0}번째 점이 생략 구간 안에 있습니다. 생략 범위를 줄이세요.', i + 1));
     if (item.x < x.min || item.x > x.max || item.y < y.min || item.y > y.max)
-      throw new RangeError(i + 1 + "번째 원의 중심이 축 범위를 벗어납니다. 눈금을 데이터에 맞추세요.");
+      throw new RangeError(t('{0}번째 원의 중심이 축 범위를 벗어납니다. 눈금을 데이터에 맞추세요.', i + 1));
     const label = item.label;
     const text = label?.text
       .replaceAll("{x}", String(item.x))

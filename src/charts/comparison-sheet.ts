@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {FigureGroupMark} from "../types.js";
 import {canUngroup} from "../workspace/layer-selection.js";
 import type {Path} from "../workspace/figure-path.js";
@@ -146,7 +147,7 @@ export function comparisonSheet(group: ChartPanels, path: Path): Sheet | undefin
       if (!block.length) return [];
       const width = Math.max(0, ...block.map((v) => v.length));
       if (col + width > headers.length)
-        throw Error("비교표 열 수를 넘었습니다. 첫 열은 범주, 나머지는 그래프별 값입니다.");
+        throw Error(tr('비교표 열 수를 넘었습니다. 첫 열은 범주, 나머지는 그래프별 값입니다.'));
       let start = 1;
       return commit(
         sheets.map((s, j) => {

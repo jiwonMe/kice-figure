@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { StudioNumber, useStudioDials } from './inspector/StudioNumber'
@@ -30,12 +31,12 @@ export function MathDials({
   }
   const scroll = numbers.length + switches.length > 3
   return (
-    <div className="ms-dials" role="toolbar" aria-label="작도 바로 조절">
-      <strong data-ui-hint={ids.join(', ') || '수치로 정한 독립 변수'}>
-        {ids.length === 1 && count ? ids[0] : ids.length > 1 ? ids.length + '개' : '변수'}
+    <div className="ms-dials" role="toolbar" aria-label={t('작도 바로 조절')}>
+      <strong data-ui-hint={ids.join(', ') || t('수치로 정한 독립 변수')}>
+        {ids.length === 1 && count ? ids[0] : ids.length > 1 ? t('{0}개', ids.length) : t('변수')}
       </strong>
       {scroll && (
-        <button onClick={() => step(-145)} aria-label="앞 속성">
+        <button onClick={() => step(-145)} aria-label={t('앞 속성')}>
           <ChevronLeft />
         </button>
       )}
@@ -60,7 +61,7 @@ export function MathDials({
         ))}
       </div>
       {scroll && (
-        <button onClick={() => step(145)} aria-label="뒤 속성">
+        <button onClick={() => step(145)} aria-label={t('뒤 속성')}>
           <ChevronRight />
         </button>
       )}

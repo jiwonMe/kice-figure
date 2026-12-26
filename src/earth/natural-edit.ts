@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {NaturalKind, NaturalSymbol, NaturalSymbolsMark} from "./natural-types.js";
 import {naturalFrame, naturalLayout, vegetation} from "./natural-geometry.js";
 import {scienceSheet, nextId} from "../science-edit.js";
@@ -77,20 +78,20 @@ export function naturalSheet(m: NaturalSymbolsMark, base: Path) {
     [...base, "items"],
     [
       {key: "id", name: "ID", locked: true},
-      {key: "kind", name: "종류", locked: true},
+      {key: "kind", name: t("종류"), locked: true},
       {key: "x", name: "X", numeric: true},
       {key: "y", name: "Y", numeric: true},
-      {key: "width", name: "폭", numeric: true},
-      {key: "height", name: "높이", numeric: true},
-      {key: "angle", name: "각도", numeric: true, optional: true},
-      {key: "group", name: "묶음", optional: true},
-      {key: "seed", name: "모양 번호", numeric: true, optional: true},
+      {key: "width", name: t("폭"), numeric: true},
+      {key: "height", name: t("높이"), numeric: true},
+      {key: "angle", name: t("각도"), numeric: true, optional: true},
+      {key: "group", name: t("묶음"), optional: true},
+      {key: "seed", name: t("모양 번호"), numeric: true, optional: true},
     ],
     (items) => {
       for (const q of items) {
-        if (q.width <= 0 || q.height <= 0) throw Error("폭과 높이는 양수여야 합니다.");
-        if (q.seed !== undefined && !Number.isSafeInteger(q.seed)) throw Error("모양 번호는 정수로 입력하세요.");
-        if (q.group !== undefined && !q.group.trim()) throw Error("묶음 이름에 공백만 입력할 수 없습니다.");
+        if (q.width <= 0 || q.height <= 0) throw Error(t('폭과 높이는 양수여야 합니다.'));
+        if (q.seed !== undefined && !Number.isSafeInteger(q.seed)) throw Error(t('모양 번호는 정수로 입력하세요.'));
+        if (q.group !== undefined && !q.group.trim()) throw Error(t('묶음 이름에 공백만 입력할 수 없습니다.'));
       }
       naturalLayout({...m, items});
     },

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useEffect, useState, type PointerEvent, type MouseEvent } from 'react'
 import {
   CircleDashed,
@@ -89,7 +90,7 @@ export function useSeismicInk({ m, id, z, svg, keys, editPart, warn }: Options) 
     const a = site(e)
     if (!m || !a || !mode) return
     if (a.i < 0 && m.stations.length >= stationLimit) {
-      warn('관측소는 ' + stationLimit + '곳까지 놓을 수 있습니다.')
+      warn(t('관측소는 {0}곳까지 놓을 수 있습니다.', stationLimit))
       finish()
       return
     }
@@ -137,54 +138,54 @@ export function useSeismicInk({ m, id, z, svg, keys, editPart, warn }: Options) 
       className="float plot-ink quake-ink"
       data-slot="plot-ink"
       role="group"
-      aria-label="진앙 관측도 도구"
+      aria-label={t('진앙 관측도 도구')}
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div className="plot-ink-row">
-        <button data-ui-hint="" aria-description="선택 · Esc" aria-label="관측도 선택" aria-pressed={!mode} onClick={finish}>
+        <button data-ui-hint="" aria-description={t('선택 · Esc')} aria-label={t('관측도 선택')} aria-pressed={!mode} onClick={finish}>
           <MousePointer2 />
         </button>
         <i />
         <button
-          data-ui-hint="" aria-description="원하는 자리를 클릭 · Shift 연속 배치"
+          data-ui-hint="" aria-description={t('원하는 자리를 클릭 · Shift 연속 배치')}
           aria-pressed={add}
           disabled={ss.length >= stationLimit}
-          aria-label="관측소 찍기"
+          aria-label={t('관측소 찍기')}
           onClick={() => {
             leave()
             setMode(add ? undefined : 'station')
           }}
         >
           <MapPin />
-          <span>관측소</span>
+          <span>{t('관측소')}</span>
         </button>
         <button
-          data-ui-hint="" aria-description="관측소나 빈 곳에서 바깥으로 드래그"
+          data-ui-hint="" aria-description={t('관측소나 빈 곳에서 바깥으로 드래그')}
           aria-pressed={mode === 'circle'}
-          aria-label="거리 원 그리기"
+          aria-label={t('거리 원 그리기')}
           onClick={() => {
             leave()
             setMode(mode === 'circle' ? undefined : 'circle')
           }}
         >
           <CircleDashed />
-          <span>거리 원</span>
+          <span>{t('거리 원')}</span>
         </button>
         {active ? (
-          <button className="plot-submit" aria-label="관측 도구 완료" onClick={finish}>
+          <button className="plot-submit" aria-label={t('관측 도구 완료')} onClick={finish}>
             <Check />
-            완료
+            {t('완료')}
           </button>
         ) : (
           <>
             {i >= 0 && (
               <button
-                data-ui-hint="" aria-description={ss[i].card ? '선택한 정보 상자 제거' : '선택한 관측소에 설명 추가'}
+                data-ui-hint="" aria-description={ss[i].card ? t('선택한 정보 상자 제거') : t('선택한 관측소에 설명 추가')}
                 onClick={() => editPart(ss[i].card ? siteKey(i) : cardKey(i), toggleCard(m, i))}
                 aria-pressed={!!ss[i].card}
               >
                 <PanelTop />
-                <span>관측 정보</span>
+                <span>{t('관측 정보')}</span>
               </button>
             )}
             {(ids.length === 2 || ids.length === 3) && (
@@ -192,15 +193,15 @@ export function useSeismicInk({ m, id, z, svg, keys, editPart, warn }: Options) 
                 <i />
                 {invalid ? (
                   <button
-                    data-ui-hint="" aria-description="교점이 생기도록 진원 거리 재계산"
+                    data-ui-hint="" aria-description={t('교점이 생기도록 진원 거리 재계산')}
                     onClick={() => editPart('quakePoint', setStudy(m, ids, true))}
                   >
                     <RotateCcw />
-                    거리 맞추기
+                    {t('거리 맞추기')}
                   </button>
                 ) : hasStudy ? (
                   <button
-                    data-ui-hint="" aria-description="거리 원과 관측소를 두고 작도선만 없애기"
+                    data-ui-hint="" aria-description={t('거리 원과 관측소를 두고 작도선만 없애기')}
                     onClick={() => {
                       const next = { ...m }
                       delete next.construction
@@ -208,30 +209,30 @@ export function useSeismicInk({ m, id, z, svg, keys, editPart, warn }: Options) 
                     }}
                   >
                     <Unlink2 />
-                    <span>작도 해제</span>
+                    <span>{t('작도 해제')}</span>
                   </button>
                 ) : (
                   <button
-                    data-ui-hint="" aria-description="두 곳 또는 세 곳을 선택해 작도"
+                    data-ui-hint="" aria-description={t('두 곳 또는 세 곳을 선택해 작도')}
                     onClick={() => editPart('quakePoint', setStudy(m, ids))}
                   >
                     <LocateFixed />
-                    <span>{ids.length === 2 ? '공통현 작도' : '진앙 찾기'}</span>
+                    <span>{ids.length === 2 ? t('공통현 작도') : t('진앙 찾기')}</span>
                   </button>
                 )}
               </>
             )}
             <i />
             <button
-              data-ui-hint="" aria-description="도판 안에 맞추기 · 관측소 간 거리와 깊이 유지"
-              aria-label="도판 안에 맞추기"
+              data-ui-hint="" aria-description={t('도판 안에 맞추기 · 관측소 간 거리와 깊이 유지')}
+              aria-label={t('도판 안에 맞추기')}
               onClick={() => editPart('', fitStudy(m))}
             >
               <Scan />
             </button>
             <button
               data-ui-hint=""
-              aria-label="라벨 겹침 줄이기"
+              aria-label={t('라벨 겹침 줄이기')}
               onClick={() => editPart('', arrangeCaptions(m))}
             >
               <Tags />
@@ -241,8 +242,7 @@ export function useSeismicInk({ m, id, z, svg, keys, editPart, warn }: Options) 
       </div>
       {active && (
         <p className="plot-hint">
-          {add ? '관측할 곳을 클릭하세요. Ctrl/⌘로 정렬을 끕니다.' : '관측소나 빈 곳에서 끌어 거리 원을 그리세요.'}{' '}
-          Shift로 계속 놓기
+          {t('{0} Shift로 계속 놓기', add ? t('관측할 곳을 클릭하세요. Ctrl/⌘로 정렬을 끕니다.') : t('관측소나 빈 곳에서 끌어 거리 원을 그리세요.'))}
         </p>
       )}
     </div>
@@ -269,8 +269,8 @@ export function useSeismicInk({ m, id, z, svg, keys, editPart, warn }: Options) 
           ghost.km != null
             ? +ghost.km.toFixed(2) + ' km'
             : ghost.i >= 0
-              ? ss[ghost.i]?.id + ' 거리 원'
-              : '새 관측소'
+              ? t('{0} 거리 원', ss[ghost.i]?.id)
+              : t('새 관측소')
         }
       />
     </g>

@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {Frame} from "./types.js";
 
 export const maxSourceLength = 60_000;
@@ -194,7 +195,7 @@ export function isFree(q: Declaration) {
   return q.kind === "FreePoint" && q.positional.length === 2 && q.positional.every((v) => Number.isFinite(Number(v)));
 }
 export function checkWidth(mm: number) {
-  if (!Number.isFinite(mm) || mm < 10 || mm > 300) throw Error("인쇄 폭은 10~300mm 사이의 숫자로 입력하세요.");
+  if (!Number.isFinite(mm) || mm < 10 || mm > 300) throw Error(tr('인쇄 폭은 10~300mm 사이의 숫자로 입력하세요.'));
   return mm;
 }
 export function setDirective(dsl: string, key: string, value?: string | number) {
@@ -248,7 +249,7 @@ export function appendDeclarations(dsl: string, objects: string[], notes: string
 export function setFields(dsl: string, id: string, fields: Fields, positionals?: string[]) {
   const source = readSource(dsl),
     q = source.byId.get(id);
-  if (!q) throw Error("객체 " + id + "를 찾을 수 없습니다.");
+  if (!q) throw Error(tr('객체 {0}를 찾을 수 없습니다.', id));
   source.lines[q.index] = formatRow(q, fields, positionals);
   return source.lines.join("\n");
 }
@@ -317,7 +318,7 @@ export function engineInput(source: Source, engine: "upmath" | "mathjax") {
     const gray = Math.round(255 - opacity * (255 - tone));
     lines[q.index] = formatRow(q, {fillColor: gray * 0x010101, fillOpacity: 1});
   }
-  if (!lines.some((t) => t.trim() && !t.trim().startsWith("#"))) throw Error("도면에 점이나 경로를 추가하세요.");
+  if (!lines.some((t) => t.trim() && !t.trim().startsWith("#"))) throw Error(tr('도면에 점이나 경로를 추가하세요.'));
   const where = source.meta.get("mathRenderer")?.index ?? source.meta.get("printWidthMm")?.index;
   const directive = '@mathRenderer: "' + engine + '"';
   if (where === undefined) lines.unshift(directive);

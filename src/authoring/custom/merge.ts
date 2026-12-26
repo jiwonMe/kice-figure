@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {ensure, object} from "../fields.js";
 
 // Repeated scaling rounds coordinates to six decimals. It is still the same
@@ -27,7 +28,7 @@ const conflict = "직접 수정한 부분과 겹칩니다. 해당 수정을 되�
  * children take the new drawing. Two changes to the same value need a choice. */
 export function preserveEdits(base: unknown, live: unknown, next: unknown): unknown {
   if (same(base, next) || same(live, next)) return live;
-  if (object(live) && live.locked) throw Error("잠긴 하위 요소가 있습니다. 잠금을 해제한 뒤 다시 시도하세요.");
+  if (object(live) && live.locked) throw Error(t('잠긴 하위 요소가 있습니다. 잠금을 해제한 뒤 다시 시도하세요.'));
   if (same(base, live)) return next;
   if (Array.isArray(base) && Array.isArray(live) && Array.isArray(next)) {
     const b = ids(base),

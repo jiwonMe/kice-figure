@@ -1,3 +1,4 @@
+import { t as tr } from '../src/i18n/index'
 import {routeStripPart,removeRouteStripPart} from '../src/diagrams/route-strip/edit'
 import type {RouteStripMark} from '../src/diagrams/route-strip/types'
 import {routeStripHandles} from './diagrams/route-strip/handles'
@@ -375,7 +376,7 @@ function pedigreeHandles(m: PedigreeMark, base: Path): Handle[] {
     const lo=Math.min(y,(m.generations[row-1]??-Infinity)+m.size*1.35)
     const hi=Math.max(y,(m.generations[row+1]??Infinity)-m.size*1.35)
     handles.push({
-      x:start,y,cursor:'ns-resize',label:(row+1)+'세대 높이',
+      x:start,y,cursor:'ns-resize',label:tr('{0}세대 높이', (row+1)),
       visual:{kind:'generation',span:end-start,row:row+1},
       drag:(_,dy)=>[[[...base,'generations',row],round(clamp(y+dy,lo,hi))]]
     })
@@ -383,7 +384,7 @@ function pedigreeHandles(m: PedigreeMark, base: Path): Handle[] {
   pedigreeLayout(m).forEach(({x,y,xs,branchY,nextY},i)=>{
     if(xs.length<2)return
     const a=Math.min(x,...xs), b=Math.max(x,...xs)
-    handles.push({x:(a+b)/2,y:branchY,cursor:'ns-resize',label:'자녀 분기 위치',
+    handles.push({x:(a+b)/2,y:branchY,cursor:'ns-resize',label:tr('자녀 분기 위치'),
       visual:{kind:'branch',span:b-a},
       drag:(_,dy)=>[[[...base,'families',i,'branch'],round(clamp((branchY+dy-y)/(nextY-y),.05,.95))]]
     })
@@ -391,7 +392,7 @@ function pedigreeHandles(m: PedigreeMark, base: Path): Handle[] {
   m.members.forEach((member,i)=>{
     const shape=m.symbols.find(s=>s.id===member.symbol)?.shape??'unknown'
     handles.push({
-      x:member.x,y:m.generations[member.generation],label:'구성원 '+(member.label||member.id),
+      x:member.x,y:m.generations[member.generation],label:tr('구성원 {0}', (member.label||member.id)),
       cursor:'ew-resize',focus:member.id,
       visual:{kind:'member',shape,radius:shape==='unknown'?(m.fontSize??m.size*.7)*.48:m.size/2},
       drag:dx=>[[[...base,'members',i,'x'],round(member.x+dx)]]
@@ -402,7 +403,7 @@ function pedigreeHandles(m: PedigreeMark, base: Path): Handle[] {
     const rows=m.symbols.filter(s=>s.title)
     const width=size+gap+Math.max(0,...rows.map(s=>printLabelWidth(s.title,fontSize)))
     const height=size+Math.max(0,rows.length-1)*rowHeight
-    handles.push({x:x-size/2+width/2,y:y-size/2+height/2,cursor:'move',label:'범례 이동',
+    handles.push({x:x-size/2+width/2,y:y-size/2+height/2,cursor:'move',label:tr('범례 이동'),
       visual:{kind:'legend',width,height},drag:translate([...base,'legend'],m.legend)})
   }
   return handles
@@ -417,22 +418,22 @@ function vesselHandles(m:VesselSystemMark,base:Path):Handle[]{
     if(beaker){
       const {lip,radius}=profile
       const set=(field:'lip'|'radius',n:number)=>[[[...path,field],Math.max(.1,round(n))]] satisfies ReturnType<Handle['drag']>
-      grips.push({x:v.x+w+lip,y:v.y,focus,label:v.id+' 입구 벌어짐',showFor:[focus],cursor:'ew-resize',
+      grips.push({x:v.x+w+lip,y:v.y,focus,label:tr('{0} 입구 벌어짐', v.id),showFor:[focus],cursor:'ew-resize',
         visual:{kind:'beakerLip',value:lip},drag:dx=>set('lip',Math.min(w*.25,h*.25,lip+dx))})
-      grips.push({x:v.x+radius,y:v.y+h-radius,focus,label:v.id+' 바닥 둥글기',showFor:[focus],cursor:'nesw-resize',
+      grips.push({x:v.x+radius,y:v.y+h-radius,focus,label:tr('{0} 바닥 둥글기', v.id),showFor:[focus],cursor:'nesw-resize',
         visual:{kind:'beakerRadius',value:radius},drag:(dx,dy)=>set('radius',Math.min(w/2,h/2,radius+(dx-dy)/2))})
     }
-    bodies.push({x,y,cursor:'move',label:'용기 '+v.id+' 이동',focus,drag:translate(path,v),
+    bodies.push({x,y,cursor:'move',label:tr('용기 {0} 이동', v.id),focus,drag:translate(path,v),
       visual:{kind:'vessel',width:w,height:h,round:roundVessel,open:v.open,profile:beaker?{x,y,d:profile.outline()}:undefined}})
     chambers(v).forEach(({chamber:c,x,y,width,height},j)=>{
       if(!c.text)return
       const p=[...path,'chambers',j]
       grips.push(offsetGrip({...c,leading:c.lineHeight??m.lineHeight},{x:x+width/2,y:y+height/2},m.fontSize??28,p,focus,
-        v.id+' 용기 표기 '+(j+1)))
+        tr('{0} 용기 표기 {1}', v.id, (j+1))))
     })
     if(roundVessel){
       const u=Math.SQRT1_2
-      grips.push({x:x+u*w/2,y:y+u*w/2,focus,cursor:'nwse-resize',label:'용기 '+v.id+' 반지름',
+      grips.push({x:x+u*w/2,y:y+u*w/2,focus,cursor:'nwse-resize',label:tr('용기 {0} 반지름', v.id),
         visual:{kind:'radius',radius:w/2,angle:45},
         drag:(dx,dy)=>{
           const diameter=round(Math.max(2,(v.wall??0)*2+1,w+2*(dx+dy)*u))
@@ -446,7 +447,7 @@ function vesselHandles(m:VesselSystemMark,base:Path):Handle[]{
       const half=[0,...ds.map(d=>dividerThickness(v,d)/2),0]
       for(let k=1;k<positions.length;k++)minAxis=Math.max(minAxis,(half[k-1]+half[k]+.01)/(positions[k]-positions[k-1]))
       const min=(v.wall??0)*2+2
-      grips.push({x:v.x+w,y:v.y+h,focus,cursor:'nwse-resize',label:'용기 '+v.id+' 크기',visual:{kind:'corner'},
+      grips.push({x:v.x+w,y:v.y+h,focus,cursor:'nwse-resize',label:tr('용기 {0} 크기', v.id),visual:{kind:'corner'},
         drag:(dx,dy)=>[
           [[...path,'width'],round(Math.max(min,across(v)?minAxis:2,w+dx))],
           [[...path,'height'],round(Math.max(min,across(v)?2:minAxis,h+dy))]
@@ -455,7 +456,7 @@ function vesselHandles(m:VesselSystemMark,base:Path):Handle[]{
         const horizontal=!across(v),len=axisLength(v),bounds=dividerBounds(v,j)
         const p=[...path,'dividers',j], focus='d:'+j+':'+v.id
         grips.push({...dividerPoint(v,d),focus,cursor:horizontal?'ns-resize':'ew-resize',
-          label:v.id+' · '+({piston:'피스톤',surface:'경계면',wall:'칸막이'}[d.kind])+' '+(j+1),
+          label:v.id+' · '+({piston:tr('피스톤'),surface:tr('경계면'),wall:tr('칸막이')}[d.kind])+' '+(j+1),
           visual:{kind:'divider',horizontal,liquid:beaker&&d.kind==='surface',length:horizontal?dividerPoint(v,d,1).x-dividerPoint(v,d,0).x:h,thickness:dividerThickness(v,d),low:(bounds.min-d.at)*len,
             high:(bounds.max-d.at)*len,fraction:d.at,locked:!!d.lock,phase:d.kind==='surface'},
           drag:(dx,dy)=>{
@@ -465,7 +466,7 @@ function vesselHandles(m:VesselSystemMark,base:Path):Handle[]{
         if(d.label){
           const anchor=dividerPoint(v,d,d.label.along), {dx,dy,text,fontSize=(m.fontSize??28)*.8}=d.label
           const width=Math.max(fontSize,printLabelWidth(text,fontSize))
-          grips.push({x:anchor.x+dx+(dx<0?-1:1)*width/2,y:anchor.y+dy,focus,cursor:'move',label:'피스톤 설명 이동',
+          grips.push({x:anchor.x+dx+(dx<0?-1:1)*width/2,y:anchor.y+dy,focus,cursor:'move',label:tr('피스톤 설명 이동'),
             visual:{kind:'annotation',width,height:fontSize},
             drag:(u,t)=>[[[...p,'label','dx'],round(dx+u)],[[...p,'label','dy'],round(dy+t)]]})
         }
@@ -479,7 +480,7 @@ function vesselHandles(m:VesselSystemMark,base:Path):Handle[]{
     if(link.kind==='arrow'){
       const [a,b]=[link.from,link.to].map(id=>m.vessels.find(v=>v.id===id)!)
       const {start,end,mid,length}=vesselTransfer(ports,m.fontSize??28)
-      grips.push({...mid,focus,label:'상태 변화 화살표',cursor:vertical?'ew-resize':'ns-resize',
+      grips.push({...mid,focus,label:tr('상태 변화 화살표'),cursor:vertical?'ew-resize':'ns-resize',
         visual:{kind:'transfer',angle,length:Math.max(1,length)},
         drag:(u,v)=>[
           [[...path,'fromAt'],clamp(round((link.fromAt??.5)+(vertical?u/a.width:v/vesselHeight(a))),0,1)],
@@ -487,23 +488,23 @@ function vesselHandles(m:VesselSystemMark,base:Path):Handle[]{
         ]})
       for(const first of [true,false]){
         const k=first?'fromAt':'toAt',v=first?a:b
-        grips.push({...(first?start:end),focus,showFor:[focus],label:first?'상태 변화 시작점':'상태 변화 끝점',
+        grips.push({...(first?start:end),focus,showFor:[focus],label:first?tr('상태 변화 시작점'):tr('상태 변화 끝점'),
           cursor:vertical?'ew-resize':'ns-resize',visual:{kind:'noteEnd',angle,arrow:!first,length},
           drag:(x,y)=>[[[...path,k],clamp(round((link[k]??.5)+(vertical?x/v.width:y/vesselHeight(v))),0,1)]]})
       }
     }else{
-      grips.push({...center,focus,label:'꼭지 '+link.from+'–'+link.to,cursor:vertical?'ns-resize':'ew-resize',
+      grips.push({...center,focus,label:tr('꼭지 {0}–{1}', link.from, link.to),cursor:vertical?'ns-resize':'ew-resize',
         visual:{kind:'valve',angle:loop?0:angle,size:link.width??8,open:!!link.open},
         click:[[[...path,'open'],!link.open]],
         drag:(u,v)=>[[[...path,'at'],clamp(round((link.at??.5)+(u*dx+v*dy)/Math.max(1,len*len)),.1,.9)]]})
     }
     link.notes?.forEach((q,k)=>grips.push({
-      ...offsetGrip(q,center,link.fontSize??(m.fontSize??28)*.8,[...path,'notes',k],focus,'연결 표기 '+(k+1)),showFor:undefined
+      ...offsetGrip(q,center,link.fontSize??(m.fontSize??28)*.8,[...path,'notes',k],focus,tr('연결 표기 {0}', (k+1))),showFor:undefined
     }))
   })
   m.callouts?.forEach((note,i)=>{
     const fs=note.fontSize??(m.fontSize??28)*.8,lines=note.text.split('\n')
-    grips.push({x:note.x,y:note.y,focus:'callout:'+i,label:note.text+' 지시선',cursor:'move',
+    grips.push({x:note.x,y:note.y,focus:'callout:'+i,label:tr('{0} 지시선', note.text),cursor:'move',
       visual:{kind:'annotation',width:Math.max(fs,...lines.map(line=>printLabelWidth(line,fs))),height:fs*lines.length*1.24},
       drag:translate([...base,'callouts',i],note)})
   })
@@ -529,6 +530,25 @@ export function scienceHandles(mark:RecordNode, base:Path, z=1, focused?:string[
 }
 function objectHandles(mark:RecordNode, base:Path):Handle[]{
   switch(mark.type) {
+    case 'lipidMembrane': {
+      const a = (mark.angle ?? 0) * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a)
+      const circular = mark.form === 'vesicle'
+      const half = mark.width / 2, edge = mark.height / 2 + (circular ? half : 0)
+      const minHeight = mark.headRadius ? mark.headRadius * 4 + .1 : 1
+      return [
+        {x:0,y:0,label:tr('막 이동'),cursor:'move',drag:translate(base,mark as {x:number;y:number})},
+        {x:half*cos,y:half*sin,label:circular ? tr('중심선 지름') : tr('막 너비'),cursor:'ew-resize',
+          drag:(u,v)=>[[[...base,'width'],Math.max(circular ? mark.height+1 : 1,mark.width+2*(u*cos+v*sin))]]},
+        {x:edge*sin,y:-edge*cos,label:tr('막 두께'),cursor:'ns-resize',
+          drag:(u,v)=>[[[...base,'height'],Math.min(circular ? mark.width-.1 : 1e4,
+            Math.max(minHeight,mark.height+2*(u*sin-v*cos)))]]}
+      ]
+    }
+    case 'haworth': return [
+      {x:0,y:0,label:tr('고리 이동'),cursor:'move',drag:translate(base,mark as {x:number;y:number})},
+      {x:mark.radius,y:0,label:tr('고리 반지름'),cursor:'ew-resize',
+        drag:u=>[[[...base,'radius'],Math.max(10,Math.round((mark.radius+u)*10)/10)]]}
+    ]
     case 'molecule': return moleculeHandles(mark as MoleculeMark,base)
     case 'electronShell': return shellHandles(mark as ElectronShellMark,base)
     case 'energyLevels': return energyHandles(mark as EnergyLevelsMark,base)

@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {FringePatternMark, FringeStrip} from "./fringe-types.js";
 import {fringeLayout} from "./fringe-geometry.js";
 import type {Path} from "../../workspace/figure-path.js";
@@ -77,7 +78,7 @@ export function fringeSheet(m: FringePatternMark, base: Path): Sheet {
       const samples = structuredClone(m.samples ?? []);
       samples.forEach((s, i) => {
         const r = values[i];
-        if (r.dot <= 0) throw Error("점의 반지름은 양수입니다.");
+        if (r.dot <= 0) throw Error(t('점의 반지름은 양수입니다.'));
         s.at = r.at;
         if (r.offset !== rows[i].offset) s.offset = r.offset;
         if (r.dot !== rows[i].dot) s.dot = r.dot;

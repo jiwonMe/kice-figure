@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { DiagramPoint as Point } from '../../../src/graphics/diagram-types'
 import { between } from '../../../src/graphics/diagram-vector'
 import { cardLayout } from '../../../src/diagrams/card-layout'
@@ -42,8 +43,8 @@ export function mapHandles(m: MapMark, z: number, { grip, handles, above, surfac
       s,
       'station',
       key,
-      s.id + ' 관측소',
-      linked ? '끌어 이동 · Alt 진앙 고정 · Shift 축 고정' : '끌어 이동 · 우클릭으로 거리 원 추가',
+      t('{0} 관측소', s.id),
+      linked ? t('끌어 이동 · Alt 진앙 고정 · Shift 축 고정') : t('끌어 이동 · 우클릭으로 거리 원 추가'),
       xy(s),
       station,
       { radius: dotSize },
@@ -58,15 +59,15 @@ export function mapHandles(m: MapMark, z: number, { grip, handles, above, surfac
           return [...up('distance', next.distance), ...up('bearing', next.bearing ?? 45)]
         }
       const value = km(s.distance) + '   ' + num(s.bearing ?? 45) + '°'
-      const tip = '반지름과 방향 · Shift 1 km · Alt 거리 고정'
+      const tip = t('반지름과 방향 · Shift 1 km · Alt 거리 고정')
       const face = { angle: angled(s, edge), to: local(s, edge), radius: r }
       // Grab anywhere on the perimeter without pulling the circle to the default knob.
-      grip(surfaces, edge, 'ring', ring, s.id + ' 원 둘레', tip, value, rotate(edge), face, {
+      grip(surfaces, edge, 'ring', ring, t('{0} 원 둘레', s.id), tip, value, rotate(edge), face, {
         grab: (dx, dy) => rotate(plus(edge, dx, dy)),
         handlesAlt: true,
         cursor: 'crosshair',
       })
-      grip(handles, edge, 'radius', ring, s.id + ' 진원 거리', tip, value, rotate(edge), face, {
+      grip(handles, edge, 'radius', ring, t('{0} 진원 거리', s.id), tip, value, rotate(edge), face, {
         handlesAlt: true,
         cursor: 'crosshair',
       })
@@ -77,8 +78,8 @@ export function mapHandles(m: MapMark, z: number, { grip, handles, above, surfac
         plus(weight, -19 / z, 0),
         'weight',
         undefined,
-        '거리 원 선 굵기',
-        '좌우로 전체 원의 선 굵기 조절',
+        t('거리 원 선 굵기'),
+        t('좌우로 전체 원의 선 굵기 조절'),
         num(sw) + ' px',
         (dx, _, shift) => write(['strokeWidth'], Math.max(0.1, scaled(sw + dx / 14, shift))),
         { to: { x: 19 / z, y: 0 } },
@@ -94,8 +95,8 @@ export function mapHandles(m: MapMark, z: number, { grip, handles, above, surfac
           knob,
           'measure',
           arc,
-          s.id + ' 거리 호',
-          '곡선의 높이 · 중심선을 지나 반대쪽으로',
+          t('{0} 거리 호', s.id),
+          t('곡선의 높이 · 중심선을 지나 반대쪽으로'),
           num(bend) + ' px',
           (dx, dy) => write([...path, 'measure', 'bend'], round(bend + dot({ x: dx, y: dy }, q.n))),
           { angle: angled(q.center, q.label), to: local(q.label, knob) },
@@ -113,8 +114,8 @@ export function mapHandles(m: MapMark, z: number, { grip, handles, above, surfac
         center,
         'card',
         card,
-        s.id + ' 관측 정보',
-        '끌어 이동 · 더블클릭해 내용 수정',
+        t('{0} 관측 정보', s.id),
+        t('끌어 이동 · 더블클릭해 내용 수정'),
         xy(center),
         (dx, dy, shift) => {
           const p = plus({ x: box.dx, y: box.dy }, dx, dy, shift)
@@ -127,8 +128,8 @@ export function mapHandles(m: MapMark, z: number, { grip, handles, above, surfac
         plus(center, width / 2, 0),
         'size',
         card,
-        s.id + ' 정보 상자 폭',
-        '양쪽으로 너비 조절',
+        t('{0} 정보 상자 폭', s.id),
+        t('양쪽으로 너비 조절'),
         num(width) + ' px',
         (dx, _, shift) => write([...path, 'card', 'width'], Math.max(fs, scaled(width + 2 * dx, shift))),
         {},
@@ -145,8 +146,8 @@ export function mapHandles(m: MapMark, z: number, { grip, handles, above, surfac
       between(top, bottom),
       'north',
       'quakeNorth',
-      '방위표 이동',
-      '끌어서 방위표 위치 변경',
+      t('방위표 이동'),
+      t('끌어서 방위표 위치 변경'),
       xy(a),
       (dx, dy, shift) => write(['north'], { ...a, ...plus(a, dx, dy, shift) }),
       { width: a.height * 0.6, height: a.height },
@@ -156,8 +157,8 @@ export function mapHandles(m: MapMark, z: number, { grip, handles, above, surfac
       top,
       'size',
       'quakeNorth',
-      '방위표 높이',
-      '끝을 끌어 방위표 길이 변경',
+      t('방위표 높이'),
+      t('끝을 끌어 방위표 길이 변경'),
       num(a.height) + ' px',
       (_, dy, shift) => write(['north', 'height'], Math.max(3, scaled(a.height - dy, shift))),
       { angle: 90 },
@@ -172,8 +173,8 @@ export function mapHandles(m: MapMark, z: number, { grip, handles, above, surfac
       between(bar, plus(bar, width, 0)),
       'scale',
       'quakeBar',
-      '축척 이동',
-      '끌어서 위치 변경',
+      t('축척 이동'),
+      t('끌어서 위치 변경'),
       km(bar.km),
       (dx, dy, shift) => write(['scaleBar'], { ...bar, ...plus(bar, dx, dy, shift) }),
       { width, height: 20 / z },
@@ -183,8 +184,8 @@ export function mapHandles(m: MapMark, z: number, { grip, handles, above, surfac
       plus(bar, width, 0),
       'distance',
       'quakeBar',
-      '축척 길이',
-      '축척 변경 · Alt 거리 원을 두고 눈금값만 변경',
+      t('축척 길이'),
+      t('축척 변경 · Alt 거리 원을 두고 눈금값만 변경'),
       num(m.kmScale) + ' px/km',
       (dx, _, shift, __, alt) =>
         alt
@@ -203,8 +204,8 @@ export function mapHandles(m: MapMark, z: number, { grip, handles, above, surfac
         p,
         'candidate',
         'quakePair:' + i,
-        i + 1 + '번 진앙 후보',
-        '대칭으로 이동 · Shift 15° · Alt 거리 고정',
+        t('{0}번 진앙 후보', i + 1),
+        t('대칭으로 이동 · Shift 15° · Alt 거리 고정'),
         km(c.distance) + '   ' + num(c.bearing ?? 90) + '°',
         (dx, dy, shift, _, alt) => write(['candidates'], moveCandidate(m, i, plus(p, dx, dy), shift, alt)),
         { radius: c.radius ?? fs * 0.27, to: local(pair.ends[1 - i], p) },
@@ -222,8 +223,8 @@ export function mapHandles(m: MapMark, z: number, { grip, handles, above, surfac
         p,
         'foot',
         'quakeFoot',
-        '수선의 발',
-        '밑변을 따라 이동 · 두 거리와 교점 함께 조절',
+        t('수선의 발'),
+        t('밑변을 따라 이동 · 두 거리와 교점 함께 조절'),
         km(g.pair.t / m.kmScale),
         (dx, dy) => write([], moveFoot(m, plus(p, dx, dy))),
         {
@@ -238,8 +239,8 @@ export function mapHandles(m: MapMark, z: number, { grip, handles, above, surfac
       point,
       'epicentre',
       'quakePoint',
-      two ? '두 원의 교점' : '진앙 위치',
-      two ? '양쪽 거리 변경 · 밑변을 넘어 반대 교점으로' : '세 거리 함께 변경 · 진원 깊이 유지',
+      two ? t('두 원의 교점') : t('진앙 위치'),
+      two ? t('양쪽 거리 변경 · 밑변을 넘어 반대 교점으로') : t('세 거리 함께 변경 · 진원 깊이 유지'),
       xy(point),
       (dx, dy, shift) => write([], moveStudy(m, plus(point, dx, dy, shift))),
       { radius: dotSize, guide: g.stations.map((s) => local(s, point)) },
@@ -252,8 +253,8 @@ export function mapHandles(m: MapMark, z: number, { grip, handles, above, surfac
         plus(point, 0, h),
         'depth',
         'quakePoint',
-        '진원 깊이',
-        '진앙을 유지하며 세 거리 원 조절 · Shift 1 km',
+        t('진원 깊이'),
+        t('진앙을 유지하며 세 거리 원 조절 · Shift 1 km'),
         km(depth),
         (_, dy, shift) =>
           write(

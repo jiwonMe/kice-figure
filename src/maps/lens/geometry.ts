@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {KoreaMapMark} from "../korea-map.js";
 import {koreaLayout} from "../korea-geography.js";
 import {koreaMetres, koreaDegrees} from "../korea-tm.js";
@@ -6,7 +7,7 @@ import type {MapLens} from "./model.js";
 type Circle = {x: number; y: number; radius: number};
 export function lensSource(m: KoreaMapMark, q: MapLens) {
   const [east, north] = koreaMetres(q.lon, q.lat);
-  if (!Number.isFinite(east + north)) throw new RangeError("한국 지도 확대도의 경위도가 투영 범위 밖입니다.");
+  if (!Number.isFinite(east + north)) throw new RangeError(tr('한국 지도 확대도의 경위도가 투영 범위 밖입니다.'));
   const pair: [number, number] = [east, north];
   const g = koreaLayout(m);
   const inset = g.insetViews.find(({frame: f, project}) => {

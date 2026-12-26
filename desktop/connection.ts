@@ -1,3 +1,4 @@
+import { t } from "../src/i18n/index";
 import {app} from "electron";
 import {join} from "node:path";
 import {Client} from "@modelcontextprotocol/sdk/client/index.js";
@@ -41,7 +42,7 @@ export async function check() {
   try {
     await client.connect(transport, {timeout: 10000});
     const {tools} = await client.listTools(undefined, {timeout: 5000});
-    if (!tools.some(tool => tool.name === "save_figure")) throw Error("공유 폴더에 연결할 수 없습니다.");
+    if (!tools.some(tool => tool.name === "save_figure")) throw Error(t('공유 폴더에 연결할 수 없습니다.'));
     return tools.length;
   } finally { await client.close(); }
 }

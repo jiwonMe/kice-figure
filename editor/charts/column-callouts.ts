@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { captionElbow, labelBox, labelLines, type OffsetLabel } from '../../src/graphics/diagram-label'
 import type { DiagramPoint } from '../../src/graphics/diagram-types'
 import type { Handle } from '../canvas/gizmo'
@@ -25,7 +26,7 @@ export function calloutEnds(
     {
       ...a,
       ...common,
-      label: name + ' 지시선 시작',
+      label: t('{0} 지시선 시작', name),
       cursor: vertical ? 'ns-resize' : 'ew-resize',
       visual: { kind: 'calloutEnd', vertical, length },
       drag: (x, y, shift) => [
@@ -47,7 +48,7 @@ export function calloutEnds(
   result.push({
     ...tip,
     ...common,
-    label: name + ' 지시선 연결 줄',
+    label: t('{0} 지시선 연결 줄', name),
     cursor: 'ns-resize',
     visual: { kind: 'calloutEnd', vertical: true, length: 0, row },
     drag: (_, dy, shift) => {

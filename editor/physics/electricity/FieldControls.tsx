@@ -1,3 +1,5 @@
+import { localizedSheet } from '../localized-sheet'
+import { t as tr } from '../../../src/i18n/index'
 import { DimensionProjection } from '../../properties/MeasurementFields'
 import { Toggle } from '../../properties/DialFields'
 import { Plus, Trash2 } from 'lucide-react'
@@ -21,21 +23,21 @@ import type { Path } from '../../model'
 
 type Props = ScienceProps<FieldDiagramMark>
 const kinds = {
-  charge: '전하',
-  positive: '양전하',
-  negative: '음전하',
-  dot: '관측점',
-  into: '면 안쪽',
-  out: '면 바깥쪽',
-  hidden: '표기만',
-  sphere: '구체',
+  charge: tr('전하'),
+  positive: tr('양전하'),
+  negative: tr('음전하'),
+  dot: tr('관측점'),
+  into: tr('면 안쪽'),
+  out: tr('면 바깥쪽'),
+  hidden: tr('표기만'),
+  sphere: tr('구체'),
 }
 const directions = {
-  parallel: '평행 화살표',
-  moments: '자기 모멘트',
-  into: '면 안쪽 ×',
-  out: '면 바깥쪽 ●',
-  unknown: '방향 미표시',
+  parallel: tr('평행 화살표'),
+  moments: tr('자기 모멘트'),
+  into: tr('면 안쪽 ×'),
+  out: tr('면 바깥쪽 ●'),
+  unknown: tr('방향 미표시'),
 }
 
 function Data({ mark, base, update }: Props) {
@@ -43,32 +45,32 @@ function Data({ mark, base, update }: Props) {
     <>
       {mark.points.length > 0 && (
         <Spreadsheet
-          title="전하와 관측점"
+          title={tr('전하와 관측점')}
           update={update}
           sheet={scienceSheet(
             mark.points,
             [...base, 'points'],
             [
               { key: 'id', name: 'ID', locked: true },
-              { key: 'label', name: '표기', optional: true },
+              { key: 'label', name: tr('표기'), optional: true },
               { key: 'x', name: 'X', numeric: true },
               { key: 'y', name: 'Y', numeric: true },
-              { key: 'radius', name: '반지름', optional: true, numeric: true },
+              { key: 'radius', name: tr('반지름'), optional: true, numeric: true },
             ],
           )}
         />
       )}
       {!!mark.vectors?.length && (
         <Spreadsheet
-          title="벡터"
+          title={tr('벡터')}
           update={update}
           sheet={scienceSheet(
             mark.vectors,
             [...base, 'vectors'],
             [
-              { key: 'label', name: '표기', optional: true },
-              { key: 'angle', name: '방향 (°)', numeric: true },
-              { key: 'length', name: '길이', numeric: true },
+              { key: 'label', name: tr('표기'), optional: true },
+              { key: 'angle', name: tr('방향 (°)'), numeric: true },
+              { key: 'length', name: tr('길이'), numeric: true },
             ],
           )}
         />
@@ -78,16 +80,16 @@ function Data({ mark, base, update }: Props) {
           !!mark[k]?.ticks?.length && (
             <Spreadsheet
               key={k}
-              title={k[0] + '축 눈금'}
+              title={tr('{0}축 눈금', k[0])}
               update={update}
               sheet={scienceSheet(
                 mark[k]!.ticks!,
                 [...base, k, 'ticks'],
                 [
-                  { key: 'at', name: '위치', numeric: true },
-                  { key: 'label', name: '문구', optional: true },
-                  { key: 'dx', name: '문구 X', numeric: true, optional: true },
-                  { key: 'dy', name: '문구 Y', numeric: true, optional: true },
+                  { key: 'at', name: tr('위치'), numeric: true },
+                  { key: 'label', name: tr('문구'), optional: true },
+                  { key: 'dx', name: tr('문구 X'), numeric: true, optional: true },
+                  { key: 'dy', name: tr('문구 Y'), numeric: true, optional: true },
                 ],
               )}
             />
@@ -95,32 +97,32 @@ function Data({ mark, base, update }: Props) {
       )}
       {!!mark.wires?.length && (
         <Spreadsheet
-          title="도선"
+          title={tr('도선')}
           update={update}
           sheet={scienceSheet(
             mark.wires,
             [...base, 'wires'],
             [
               { key: 'id', name: 'ID', locked: true },
-              { key: 'label', name: '표기', optional: true },
-              { key: 'thickness', name: '굵기', optional: true, numeric: true },
+              { key: 'label', name: tr('표기'), optional: true },
+              { key: 'thickness', name: tr('굵기'), optional: true, numeric: true },
             ],
           )}
         />
       )}
       {!!mark.regions?.length && (
         <Spreadsheet
-          title="영역"
+          title={tr('영역')}
           update={update}
           sheet={scienceSheet(
             mark.regions,
             [...base, 'regions'],
             [
-              { key: 'label', name: '표기', optional: true },
+              { key: 'label', name: tr('표기'), optional: true },
               { key: 'x', name: 'X', numeric: true },
               { key: 'y', name: 'Y', numeric: true },
-              { key: 'width', name: '폭', numeric: true },
-              { key: 'height', name: '높이', numeric: true },
+              { key: 'width', name: tr('폭'), numeric: true },
+              { key: 'height', name: tr('높이'), numeric: true },
             ],
           )}
         />
@@ -130,19 +132,19 @@ function Data({ mark, base, update }: Props) {
           r.direction === 'moments' && (
             <Spreadsheet
               key={i}
-              title={'영역 ' + (i + 1) + ' · 자기 모멘트 방향'}
-              sheet={momentSheet(r, [...base, 'regions', i])}
+              title={tr('영역 {0} · 자기 모멘트 방향', (i + 1))}
+              sheet={localizedSheet(momentSheet(r, [...base, 'regions', i]))}
               update={update}
             />
           ),
       )}
       {mark.regions?.some((r) => r.direction === 'moments') && (
         <p className="science-help px-4">
-          위에서 아래로 각 행의 각도(°)를 입력하세요. 빈칸으로 지우면 원만 남습니다.
+          {tr('위에서 아래로 각 행의 각도(°)를 입력하세요. 빈칸으로 지우면 원만 남습니다.')}
         </p>
       )}
       <p className="science-help px-4">
-        좌표와 벡터 길이는 눈금 단위입니다. 반지름과 글자 크기는 인쇄 단위로 지정합니다.
+        {tr('좌표와 벡터 길이는 눈금 단위입니다. 반지름과 글자 크기는 인쇄 단위로 지정합니다.')}
       </p>
     </>
   )
@@ -157,25 +159,25 @@ function WireFields({ props, i }: { props: Props; i: number }) {
     c = [...p, 'current']
   const fs = mark.fontSize ?? 26
   return (
-    <Section name={(ring ? '원형' : '직선') + ' 도선 ' + w.id}>
-      {text([...p, 'label'], '표기')}
-      {num([...p, 'thickness'], '굵기', 5, 0.6, 20)}
-      {choose([...p, 'surface'], '표면', { tube: '외곽선', metal: '금속 음영', solid: '단색' })}
-      {(!w.surface || w.surface === 'tube') && num([...p, 'rimWidth'], '외곽선 굵기', 0.825, 0.1, 5)}
+    <Section name={tr('{0} 도선 {1}', (ring ? tr('원형') : tr('직선')), w.id)}>
+      {text([...p, 'label'], tr('표기'))}
+      {num([...p, 'thickness'], tr('굵기'), 5, 0.6, 20)}
+      {choose([...p, 'surface'], tr('표면'), { tube: tr('외곽선'), metal: tr('금속 음영'), solid: tr('단색') })}
+      {(!w.surface || w.surface === 'tube') && num([...p, 'rimWidth'], tr('외곽선 굵기'), 0.825, 0.1, 5)}
       {w.surface !== 'metal' &&
         optional(
           [...p, 'fill'],
-          '도선 색',
-          { '#fff': '흰색', '#ccc': '회색', '#777': '진회색', '#000': '검정' },
-          '기본',
+          tr('도선 색'),
+          { '#fff': tr('흰색'), '#ccc': tr('회색'), '#777': tr('진회색'), '#000': tr('검정') },
+          tr('기본'),
         )}
       {ring ? (
         <>
-          {num([...p, 'center', 'x'], '중심 X', 0, -5, 5, 0.01)}
-          {num([...p, 'center', 'y'], '중심 Y', 0, -5, 5, 0.01)}
-          {num([...p, 'radius'], '반지름', 1, 0.01, 6, 0.01)}
+          {num([...p, 'center', 'x'], tr('중심 X'), 0, -5, 5, 0.01)}
+          {num([...p, 'center', 'y'], tr('중심 Y'), 0, -5, 5, 0.01)}
+          {num([...p, 'radius'], tr('반지름'), 1, 0.01, 6, 0.01)}
           <Toggle
-            label="타원으로 투영"
+            label={tr('타원으로 투영')}
             checked={w.radiusY !== undefined}
             onChange={(on) => {
               const next = { ...w }
@@ -189,23 +191,23 @@ function WireFields({ props, i }: { props: Props; i: number }) {
           />
           {w.radiusY !== undefined && (
             <>
-              {num([...p, 'radiusY'], '세로 반지름', 1, 0.01, 6, 0.01)}
-              {num([...p, 'rotation'], '기울기 (°)', 0, -180, 360)}
+              {num([...p, 'radiusY'], tr('세로 반지름'), 1, 0.01, 6, 0.01)}
+              {num([...p, 'rotation'], tr('기울기 (°)'), 0, -180, 360)}
             </>
           )}
-          {toggle([...p, 'half'], '뒤쪽 점선')}
-          {w.half && num([...p, 'halfStart'], '앞면 시작각 (°)', 0, -180, 360)}
+          {toggle([...p, 'half'], tr('뒤쪽 점선'))}
+          {w.half && num([...p, 'halfStart'], tr('앞면 시작각 (°)'), 0, -180, 360)}
         </>
       ) : (
         <>
-          {num([...p, 'from', 'x'], '시작 X', 0, -5, 5, 0.01)}
-          {num([...p, 'from', 'y'], '시작 Y', 0, -5, 5, 0.01)}
-          {num([...p, 'to', 'x'], '끝 X', 0, -5, 5, 0.01)}
-          {num([...p, 'to', 'y'], '끝 Y', 0, -5, 5, 0.01)}
+          {num([...p, 'from', 'x'], tr('시작 X'), 0, -5, 5, 0.01)}
+          {num([...p, 'from', 'y'], tr('시작 Y'), 0, -5, 5, 0.01)}
+          {num([...p, 'to', 'x'], tr('끝 X'), 0, -5, 5, 0.01)}
+          {num([...p, 'to', 'y'], tr('끝 Y'), 0, -5, 5, 0.01)}
         </>
       )}
       <Toggle
-        label="전류 표시"
+        label={tr('전류 표시')}
         checked={!!w.current}
         onChange={(show) => {
           const next = { ...w }
@@ -216,17 +218,17 @@ function WireFields({ props, i }: { props: Props; i: number }) {
       />
       {w.current && (
         <>
-          {text([...c, 'label'], '전류 표기')}
-          {toggle([...c, 'reverse'], '전류 반전')}
-          {num([...c, 'at'], ring ? '위치각 (°)' : '위치', ring ? 60 : 0.5, 0, ring ? 360 : 1, ring ? 0.1 : 0.01)}
-          {num([...c, 'offset'], '도선과 간격', 12, -80, 80)}
-          {num([...c, 'length'], '화살표 길이', fs * 1.8, 2, 150)}
+          {text([...c, 'label'], tr('전류 표기'))}
+          {toggle([...c, 'reverse'], tr('전류 반전'))}
+          {num([...c, 'at'], ring ? tr('위치각 (°)') : tr('위치'), ring ? 60 : 0.5, 0, ring ? 360 : 1, ring ? 0.1 : 0.01)}
+          {num([...c, 'offset'], tr('도선과 간격'), 12, -80, 80)}
+          {num([...c, 'length'], tr('화살표 길이'), fs * 1.8, 2, 150)}
         </>
       )}
       <div className="science-row">
         <button className="remove" onClick={() => selectPart('', removeFieldPart(mark, 'wire:' + w.id))}>
           <Trash2 />
-          도선 삭제
+          {tr('도선 삭제')}
         </button>
       </div>
     </Section>
@@ -240,24 +242,24 @@ function AxisFields({ props, axis }: { props: Props; axis: 'xAxis' | 'yAxis' }) 
     ticks = a.ticks ?? [],
     name = axis[0]
   return (
-    <Section name={name + '축'}>
-      {text([axis, 'label'], '축 이름', '*' + name + '*')}
-      {num([axis, 'min'], '시작 좌표', 0, -20, a.max - 0.05, 0.05)}
-      {num([axis, 'max'], '끝 좌표', 0, a.min + 0.05, 20, 0.05)}
-      {num([axis, 'angle'], '축 방향 (°)', axis === 'xAxis' ? 0 : 90, -180, 180)}
+    <Section name={tr('{0}축', name)}>
+      {text([axis, 'label'], tr('축 이름'), '*' + name + '*')}
+      {num([axis, 'min'], tr('시작 좌표'), 0, -20, a.max - 0.05, 0.05)}
+      {num([axis, 'max'], tr('끝 좌표'), 0, a.min + 0.05, 20, 0.05)}
+      {num([axis, 'angle'], tr('축 방향 (°)'), axis === 'xAxis' ? 0 : 90, -180, 180)}
       <div className="science-row">
         <button
           onClick={() => set([axis, 'ticks'], [...ticks, { at: (ticks.at(-1)?.at ?? -1) + 1, label: '*d*' }])}
         >
           <Plus />
-          눈금 추가
+          {tr('눈금 추가')}
         </button>
       </div>
       {ticks.map((t, j) => (
-        <Section key={j} name={t.at + ' · ' + (t.label || '눈금')} open={false}>
-          {num([axis, 'ticks', j, 'at'], '위치', 0, -10, 10, 0.01)}
-          {text([axis, 'ticks', j, 'label'], '문구')}
-          {num([axis, 'ticks', j, 'length'], '길이', a.tickLength ?? 9, 0, 40)}
+        <Section key={j} name={t.at + ' · ' + (t.label || tr('눈금'))} open={false}>
+          {num([axis, 'ticks', j, 'at'], tr('위치'), 0, -10, 10, 0.01)}
+          {text([axis, 'ticks', j, 'label'], tr('문구'))}
+          {num([axis, 'ticks', j, 'length'], tr('길이'), a.tickLength ?? 9, 0, 40)}
           <div className="science-row">
             <button
               className="remove"
@@ -268,7 +270,7 @@ function AxisFields({ props, axis }: { props: Props; axis: 'xAxis' | 'yAxis' }) 
                 )
               }
             >
-              눈금 삭제
+              {tr('눈금 삭제')}
             </button>
           </div>
         </Section>
@@ -284,16 +286,16 @@ export function FieldControls(props: Props) {
   const { points, vectors = [], regions = [], wires = [], guides = [], angles = [], fontSize = 26 } = mark
   const options: [string, string][] = []
   points.forEach((q) => options.push(['point:' + q.id, q.id + ' · ' + kinds[q.kind ?? 'charge']]))
-  vectors.forEach((v, i) => options.push(['vectors:' + i, '벡터 ' + (i + 1) + ' ' + (v.label ?? '')]))
+  vectors.forEach((v, i) => options.push(['vectors:' + i, tr('벡터 {0} {1}', (i + 1), (v.label ?? ''))]))
   wires.forEach((w) => {
-    options.push(['wire:' + w.id, '도선 ' + w.id])
-    if (w.current) options.push(['current:' + w.id, '전류 ' + w.id])
+    options.push(['wire:' + w.id, tr('도선 {0}', w.id)])
+    if (w.current) options.push(['current:' + w.id, tr('전류 {0}', w.id)])
   })
-  regions.forEach((r, i) => options.push(['regions:' + i, '영역 ' + (i + 1) + ' ' + (r.label ?? '')]))
-  if (mark.xAxis) options.push(['xAxis', 'x축'])
-  if (mark.yAxis) options.push(['yAxis', 'y축'])
-  guides.forEach((_, i) => options.push(['guides:' + i, '보조선 ' + (i + 1)]))
-  angles.forEach((_, i) => options.push(['angles:' + i, '각도 ' + (i + 1)]))
+  regions.forEach((r, i) => options.push(['regions:' + i, tr('영역 {0} {1}', (i + 1), (r.label ?? ''))]))
+  if (mark.xAxis) options.push(['xAxis', tr('x축')])
+  if (mark.yAxis) options.push(['yAxis', tr('y축')])
+  guides.forEach((_, i) => options.push(['guides:' + i, tr('보조선 {0}', (i + 1))]))
+  angles.forEach((_, i) => options.push(['angles:' + i, tr('각도 {0}', (i + 1))]))
   const focus = focusPart ?? options[0]?.[0] ?? ''
   const sel = fieldPart(mark, focus)
   const q = sel?.kind === 'point' ? points[sel.i] : undefined
@@ -311,7 +313,7 @@ export function FieldControls(props: Props) {
       <>
         <Pick
           label={name}
-          options={[['', '좌표 지정'], ...ids]}
+          options={[['', tr('좌표 지정')], ...ids]}
           value={typeof a === 'string' ? a : ''}
           change={(id) => {
             if (id) set(k, id)
@@ -335,7 +337,7 @@ export function FieldControls(props: Props) {
       <div className="science-row">
         <button className="remove" onClick={() => selectPart('', removeFieldPart(mark, focus))}>
           <Trash2 />
-          {name} 삭제
+          {tr('{0} 삭제', name)}
         </button>
       </div>
     )
@@ -355,20 +357,20 @@ export function FieldControls(props: Props) {
           k = ['points', i]
         const r = pointRadius(mark, p)
         return (
-          <Section name={'지점 ' + p.id}>
-            {text([...k, 'label'], '표기')}
-            {choose([...k, 'kind'], '기호', kinds)}
+          <Section name={tr('지점 {0}', p.id)}>
+            {text([...k, 'label'], tr('표기'))}
+            {choose([...k, 'kind'], tr('기호'), kinds)}
             {choose(
               [...k, 'motion'],
-              '이동 범위',
-              { free: '평면', x: 'x축 방향', y: 'y축 방향' },
+              tr('이동 범위'),
+              { free: tr('평면'), x: tr('x축 방향'), y: tr('y축 방향') },
               fieldMotion(mark, p),
             )}
             {num([...k, 'x'], 'X', 0, -10, 10, 0.01)}
             {num([...k, 'y'], 'Y', 0, -10, 10, 0.01)}
-            {num([...k, 'radius'], '반지름', r, 0.5, 80)}
+            {num([...k, 'radius'], tr('반지름'), r, 0.5, 80)}
             <Toggle
-              label="점선 테두리"
+              label={tr('점선 테두리')}
               checked={!!p.dash}
               onChange={(on) => {
                 const next = { ...p }
@@ -377,11 +379,11 @@ export function FieldControls(props: Props) {
                 set(k, next)
               }}
             />
-            <Section name="글자 배치" open={false}>
-              {num([...k, 'dx'], '가로 보정', 0, -100, 100)}
-              {num([...k, 'dy'], '세로 보정', -r - fontSize * 0.63, -100, 100)}
+            <Section name={tr('글자 배치')} open={false}>
+              {num([...k, 'dx'], tr('가로 보정'), 0, -100, 100)}
+              {num([...k, 'dy'], tr('세로 보정'), -r - fontSize * 0.63, -100, 100)}
               <Toggle
-                label="글자 뒤 선 가리기"
+                label={tr('글자 뒤 선 가리기')}
                 checked={!!p.haloWidth}
                 onChange={(on) => {
                   const next = { ...p }
@@ -390,15 +392,15 @@ export function FieldControls(props: Props) {
                   set(k, next)
                 }}
               />
-              {text([...k, 'second', 'label'], '추가 표기')}
+              {text([...k, 'second', 'label'], tr('추가 표기'))}
               {p.second && (
                 <>
-                  {num([...k, 'second', 'dx'], '추가 X')}
-                  {num([...k, 'second', 'dy'], '추가 Y', r + fontSize * 0.63)}
+                  {num([...k, 'second', 'dx'], tr('추가 X'))}
+                  {num([...k, 'second', 'dy'], tr('추가 Y'), r + fontSize * 0.63)}
                 </>
               )}
             </Section>
-            {remove('지점')}
+            {remove(tr('지점'))}
           </Section>
         )
       }
@@ -406,15 +408,15 @@ export function FieldControls(props: Props) {
         const v = vectors[i],
           k = ['vectors', i]
         return (
-          <Section name={'벡터 ' + (i + 1)}>
-            {anchor([...k, 'from'], '시작점', v.from)}
-            {text([...k, 'label'], '표기')}
-            {num([...k, 'angle'], '방향 (°)', 0, 0, 360)}
-            {num([...k, 'length'], '길이', 1, 0.02, 10, 0.01)}
-            {num([...k, 'strokeWidth'], '두께', v.ripple ? 1 : 2.2, 0.2, 10)}
-            {num([...k, 'headSize'], '화살촉 크기', fontSize * 0.47, 0.1, 110)}
+          <Section name={tr('벡터 {0}', (i + 1))}>
+            {anchor([...k, 'from'], tr('시작점'), v.from)}
+            {text([...k, 'label'], tr('표기'))}
+            {num([...k, 'angle'], tr('방향 (°)'), 0, 0, 360)}
+            {num([...k, 'length'], tr('길이'), 1, 0.02, 10, 0.01)}
+            {num([...k, 'strokeWidth'], tr('두께'), v.ripple ? 1 : 2.2, 0.2, 10)}
+            {num([...k, 'headSize'], tr('화살촉 크기'), fontSize * 0.47, 0.1, 110)}
             <Toggle
-              label="빛의 물결 표시"
+              label={tr('빛의 물결 표시')}
               checked={!!v.ripple}
               onChange={(on) =>
                 on ? set([...k, 'ripple'], { cycles: 4, amplitude: fontSize * 0.14 }) : clear([...k, 'ripple'])
@@ -422,12 +424,12 @@ export function FieldControls(props: Props) {
             />
             {v.ripple && (
               <>
-                {num([...k, 'ripple', 'cycles'], '물결 수', 4, 1, 128, 1)}
-                {num([...k, 'ripple', 'amplitude'], '진폭', fontSize * 0.14, 0.1, 120)}
+                {num([...k, 'ripple', 'cycles'], tr('물결 수'), 4, 1, 128, 1)}
+                {num([...k, 'ripple', 'amplitude'], tr('진폭'), fontSize * 0.14, 0.1, 120)}
               </>
             )}
             <Toggle
-              label="입자 경로"
+              label={tr('입자 경로')}
               checked={!!v.trail}
               onChange={(on) =>
                 on ? set([...k, 'trail'], { back: v.length, forward: v.length * 2 }) : clear([...k, 'trail'])
@@ -435,13 +437,13 @@ export function FieldControls(props: Props) {
             />
             {v.trail && (
               <>
-                {num([...k, 'trail', 'back'], '뒤쪽 거리', v.length, 0, 20, 0.01)}
-                {num([...k, 'trail', 'forward'], '앞쪽 거리', v.length * 2, 0, 20, 0.01)}
-                {num([...k, 'trail', 'strokeWidth'], '경로 굵기', 1.48, 0.1, 10)}
+                {num([...k, 'trail', 'back'], tr('뒤쪽 거리'), v.length, 0, 20, 0.01)}
+                {num([...k, 'trail', 'forward'], tr('앞쪽 거리'), v.length * 2, 0, 20, 0.01)}
+                {num([...k, 'trail', 'strokeWidth'], tr('경로 굵기'), 1.48, 0.1, 10)}
               </>
             )}
             <Toggle
-              label="각도 표시"
+              label={tr('각도 표시')}
               checked={v.reference !== undefined}
               onChange={(on) => {
                 const next = { ...v }
@@ -454,12 +456,12 @@ export function FieldControls(props: Props) {
             />
             {v.reference !== undefined && (
               <>
-                {num([...k, 'reference'], '기준 방향 (°)', 0, 0, 360)}
-                {text([...k, 'angleLabel'], '각도 문구')}
-                {num([...k, 'angleRadius'], '호 반경', fontSize * 1.15, 1, 150)}
+                {num([...k, 'reference'], tr('기준 방향 (°)'), 0, 0, 360)}
+                {text([...k, 'angleLabel'], tr('각도 문구'))}
+                {num([...k, 'angleRadius'], tr('호 반경'), fontSize * 1.15, 1, 150)}
               </>
             )}
-            {remove('벡터')}
+            {remove(tr('벡터'))}
           </Section>
         )
       }
@@ -473,16 +475,16 @@ export function FieldControls(props: Props) {
           set(k, { ...r, columns, rows, moments: momentValues(r, columns, rows) }, true)
         const angle = r.angle ?? 90
         return (
-          <Section name={'자기장 영역 ' + (i + 1)}>
-            {text([...k, 'label'], '표기')}
-            {choose([...k, 'direction'], '방향', directions, 'unknown')}
+          <Section name={tr('자기장 영역 {0}', (i + 1))}>
+            {text([...k, 'label'], tr('표기'))}
+            {choose([...k, 'direction'], tr('방향'), directions, 'unknown')}
             <Pick
-              label="영역 모양"
+              label={tr('영역 모양')}
               value={!r.sector ? 'frame' : (r.sector.sweep ?? 360) === 360 ? 'circle' : 'sector'}
               options={[
-                ['frame', '사각형'],
-                ['circle', '원·타원'],
-                ['sector', '부채꼴'],
+                ['frame', tr('사각형')],
+                ['circle', tr('원·타원')],
+                ['sector', tr('부채꼴')],
               ]}
               change={(v) =>
                 v === 'frame'
@@ -492,37 +494,36 @@ export function FieldControls(props: Props) {
             />
             {r.sector && (r.sector.sweep ?? 360) < 360 && (
               <>
-                {num([...k, 'sector', 'start'], '시작 방향', 0, -360, 360)}
-                {num([...k, 'sector', 'sweep'], '중심각', 90, 0.1, 359.9)}
+                {num([...k, 'sector', 'start'], tr('시작 방향'), 0, -360, 360)}
+                {num([...k, 'sector', 'sweep'], tr('중심각'), 90, 0.1, 359.9)}
               </>
             )}
-            {choose([...k, 'border'], '테두리', {
-              dash: '긴 점선',
-              dot: '짧은 점선',
-              solid: '실선',
-              none: '없음',
+            {choose([...k, 'border'], tr('테두리'), {
+              dash: tr('긴 점선'),
+              dot: tr('짧은 점선'),
+              solid: tr('실선'),
+              none: tr('없음'),
             })}
-            {optional([...k, 'fill'], '영역 색', { '#eee': '옅은 회색', '#ccc': '회색', '#b3b3b3': '진한 회색' })}
+            {optional([...k, 'fill'], tr('영역 색'), { '#eee': tr('옅은 회색'), '#ccc': tr('회색'), '#b3b3b3': tr('진한 회색') })}
             {mode === 'parallel' && (
               <>
-                <p className="science-help">화살촉을 끌어 모든 화살표를 돌리세요. 클릭하면 방향이 반전됩니다.</p>
-                {num([...k, 'columns'], '화살표 수', 4, 1, 40, 1)}
-                {num([...k, 'angle'], '방향 °', 90, -360, 360, 1)}
-                {num([...k, 'symbolSize'], '화살촉 크기', fontSize * 0.46, 0.5, 90)}
-                {num([...k, 'symbolStrokeWidth'], '화살표 굵기', 1.6, 0.1, 20)}
+                <p className="science-help">{tr('화살촉을 끌어 모든 화살표를 돌리세요. 클릭하면 방향이 반전됩니다.')}</p>
+                {num([...k, 'columns'], tr('화살표 수'), 4, 1, 40, 1)}
+                {num([...k, 'angle'], tr('방향 °'), 90, -360, 360, 1)}
+                {num([...k, 'symbolSize'], tr('화살촉 크기'), fontSize * 0.46, 0.5, 90)}
+                {num([...k, 'symbolStrokeWidth'], tr('화살표 굵기'), 1.6, 0.1, 20)}
               </>
             )}
             {mode === 'moments' && (
               <>
                 <p className="science-help">
-                  원 안을 끌어 방향을 정하고 클릭해서 화살표를 숨기거나 표시하세요. 데이터 탭에서 각도를 붙여넣을
-                  수 있습니다.
+                  {tr('원 안을 끌어 방향을 정하고 클릭해서 화살표를 숨기거나 표시하세요. 데이터 탭에서 각도를 붙여넣을 수 있습니다.')}
                 </p>
-                <Numeric name="열 수" bounds={[1, 40, 1]} value={w} change={(n) => grid(n, h)} />
-                <Numeric name="행 수" bounds={[1, 40, 1]} value={h} change={(n) => grid(w, n)} />
-                {num([...k, 'angle'], '기준 방향 °', 90, -360, 360, 1)}
+                <Numeric name={tr('열 수')} bounds={[1, 40, 1]} value={w} change={(n) => grid(n, h)} />
+                <Numeric name={tr('행 수')} bounds={[1, 40, 1]} value={h} change={(n) => grid(w, n)} />
+                {num([...k, 'angle'], tr('기준 방향 °'), 90, -360, 360, 1)}
                 <div className="science-row">
-                  <button onClick={() => set([...k, 'moments'], Array(w * h).fill(angle))}>모두 정렬</button>
+                  <button onClick={() => set([...k, 'moments'], Array(w * h).fill(angle))}>{tr('모두 정렬')}</button>
                   <button
                     onClick={() =>
                       set(
@@ -531,67 +532,67 @@ export function FieldControls(props: Props) {
                       )
                     }
                   >
-                    모두 반전
+                    {tr('모두 반전')}
                   </button>
-                  <button onClick={() => set([...k, 'moments'], Array(w * h).fill(null))}>비우기</button>
+                  <button onClick={() => set([...k, 'moments'], Array(w * h).fill(null))}>{tr('비우기')}</button>
                 </div>
                 {optional(
                   [...k, 'momentFill'],
-                  '원 내부',
-                  { white: '흰색', '#eee': '옅은 회색', '#ccc': '회색', '#999': '진한 회색' },
-                  '기본',
+                  tr('원 내부'),
+                  { white: tr('흰색'), '#eee': tr('옅은 회색'), '#ccc': tr('회색'), '#999': tr('진한 회색') },
+                  tr('기본'),
                 )}
-                {num([...k, 'symbolSize'], '원 지름', fontSize * 0.91, 1, 120)}
-                {num([...k, 'symbolStrokeWidth'], '원과 화살표 굵기', 1.3, 0.1, 12)}
+                {num([...k, 'symbolSize'], tr('원 지름'), fontSize * 0.91, 1, 120)}
+                {num([...k, 'symbolStrokeWidth'], tr('원과 화살표 굵기'), 1.3, 0.1, 12)}
               </>
             )}
-            {num([...k, 'x'], '영역 X', 0, -12, 12, 0.01)}
-            {num([...k, 'y'], '영역 Y', 0, -12, 12, 0.01)}
-            {num([...k, 'width'], '폭', 2, 0.01, 12, 0.01)}
-            {num([...k, 'height'], '높이', 2, 0.01, 12, 0.01)}
+            {num([...k, 'x'], tr('영역 X'), 0, -12, 12, 0.01)}
+            {num([...k, 'y'], tr('영역 Y'), 0, -12, 12, 0.01)}
+            {num([...k, 'width'], tr('폭'), 2, 0.01, 12, 0.01)}
+            {num([...k, 'height'], tr('높이'), 2, 0.01, 12, 0.01)}
             {(mode === 'into' || mode === 'out') && (
               <>
                 <Numeric
-                  name="기호 열"
+                  name={tr('기호 열')}
                   value={r.columns ?? 2}
                   bounds={[1, 40, 1]}
                   change={(n) => set(k, resizeSymbolGrid(r, n, r.rows ?? 2), true)}
                 />
                 <Numeric
-                  name="기호 행"
+                  name={tr('기호 행')}
                   value={r.rows ?? 2}
                   bounds={[1, 40, 1]}
                   change={(n) => set(k, resizeSymbolGrid(r, r.columns ?? 2, n), true)}
                 />
                 <p className="science-help">
-                  기호를 클릭하면 해당 칸을 비웁니다. 빈 점선을 클릭하면 다시 표시합니다.
+                  {tr('기호를 클릭하면 해당 칸을 비웁니다. 빈 점선을 클릭하면 다시 표시합니다.')}
                 </p>
                 {!!r.hiddenSymbols?.length && (
                   <div className="science-row">
                     <button onClick={() => set([...k, 'hiddenSymbols'], [])}>
-                      숨긴 기호 {r.hiddenSymbols.length}개 복원
+                      {tr('숨긴 기호 {0}개 복원', r.hiddenSymbols.length)}
                     </button>
                   </div>
                 )}
-                {num([...k, 'topInset'], '위쪽 여백', r.insetY ?? 0.25, 0, 0.95, 0.001)}
-                {num([...k, 'symbolSize'], '기호 크기', fontSize * 0.41, 1, 40)}
+                {num([...k, 'topInset'], tr('위쪽 여백'), r.insetY ?? 0.25, 0, 0.95, 0.001)}
+                {num([...k, 'symbolSize'], tr('기호 크기'), fontSize * 0.41, 1, 40)}
               </>
             )}
             {mode && mode !== 'unknown' && (
               <>
                 {num(
                   [...k, 'insetX'],
-                  mode === 'parallel' ? '양 끝 여백' : '좌우 여백',
+                  mode === 'parallel' ? tr('양 끝 여백') : tr('좌우 여백'),
                   mode === 'parallel' ? 0.125 : mode === 'moments' ? 0.16 : 0.25,
                   0,
                   0.49,
                   0.001,
                 )}
                 {mode !== 'parallel' &&
-                  num([...k, 'insetY'], '상하 여백', mode === 'moments' ? 0.16 : 0.25, 0, 0.49, 0.001)}
+                  num([...k, 'insetY'], tr('상하 여백'), mode === 'moments' ? 0.16 : 0.25, 0, 0.49, 0.001)}
               </>
             )}
-            {remove('영역')}
+            {remove(tr('영역'))}
           </Section>
         )
       }
@@ -600,20 +601,20 @@ export function FieldControls(props: Props) {
         const a = mark[sel.kind]![i],
           k = [sel.kind, i]
         return (
-          <Section name={'보조 표시 ' + (i + 1)}>
+          <Section name={tr('보조 표시 {0}', (i + 1))}>
             {'vertex' in a ? (
               <>
-                {anchor([...k, 'vertex'], '꼭짓점', a.vertex)}
-                {num([...k, 'radius'], '호 반경', 20, 1, 200)}
-                {toggle([...k, 'square'], '직각')}
+                {anchor([...k, 'vertex'], tr('꼭짓점'), a.vertex)}
+                {num([...k, 'radius'], tr('호 반경'), 20, 1, 200)}
+                {toggle([...k, 'square'], tr('직각'))}
               </>
             ) : (
               <>
-                {choose([...k, 'kind'], '종류', {
-                  line: '직선',
-                  arrow: '화살표',
-                  double: '양방향',
-                  dimension: '치수선',
+                {choose([...k, 'kind'], tr('종류'), {
+                  line: tr('직선'),
+                  arrow: tr('화살표'),
+                  double: tr('양방향'),
+                  dimension: tr('치수선'),
                 })}
                 {a.kind === 'dimension' ? (
                   <>
@@ -627,14 +628,14 @@ export function FieldControls(props: Props) {
                     />
                   </>
                 ) : (
-                  num([...k, 'bend'], '휘어짐', 0, -80, 80)
+                  num([...k, 'bend'], tr('휘어짐'), 0, -80, 80)
                 )}
               </>
             )}
-            {anchor([...k, 'from'], '시작점', a.from)}
-            {anchor([...k, 'to'], '끝점', a.to)}
-            {text([...k, 'label'], '표기')}
-            {remove('보조 표시')}
+            {anchor([...k, 'from'], tr('시작점'), a.from)}
+            {anchor([...k, 'to'], tr('끝점'), a.to)}
+            {text([...k, 'label'], tr('표기'))}
+            {remove(tr('보조 표시'))}
           </Section>
         )
       }
@@ -660,39 +661,38 @@ export function FieldControls(props: Props) {
   }
   return (
     <>
-      <Section name="전기장과 자기장">
+      <Section name={tr('전기장과 자기장')}>
         <p className="science-help">
-          전하와 관측점을 끌어 위치를 바꾸세요. 화살촉으로 벡터의 길이와 방향을, 도선 양 끝으로 기울기를
-          조절합니다.
+          {tr('전하와 관측점을 끌어 위치를 바꾸세요. 화살촉으로 벡터의 길이와 방향을, 도선 양 끝으로 기울기를 조절합니다.')}
         </p>
         {!!options.length && (
-          <Pick label="선택" value={focus} options={options} change={(key) => selectPart(key)} />
+          <Pick label={tr('선택')} value={focus} options={options} change={(key) => selectPart(key)} />
         )}
         <div className="science-row">
           <button onClick={() => addPoint(false)}>
             <Plus />
-            전하
+            {tr('전하')}
           </button>
           <button onClick={() => addPoint(true)}>
             <Plus />
-            관측점
+            {tr('관측점')}
           </button>
           <button onClick={() => selectPart('vectors:' + vectors.length, addVector(mark, start))}>
             <Plus />
-            벡터
+            {tr('벡터')}
           </button>
         </div>
       </Section>
       {detail()}
-      <Section name="도선과 영역">
+      <Section name={tr('도선과 영역')}>
         <div className="science-row">
           <button onClick={() => conductor('straight')}>
             <Plus />
-            직선 도선
+            {tr('직선 도선')}
           </button>
           <button onClick={() => conductor('loop')}>
             <Plus />
-            원형 도선
+            {tr('원형 도선')}
           </button>
           <button
             onClick={() =>
@@ -703,7 +703,7 @@ export function FieldControls(props: Props) {
             }
           >
             <Plus />
-            자기장 영역
+            {tr('자기장 영역')}
           </button>
         </div>
         <div className="science-row">
@@ -719,7 +719,7 @@ export function FieldControls(props: Props) {
             }
           >
             <Plus />
-            균일한 장
+            {tr('균일한 장')}
           </button>
           <button
             onClick={() =>
@@ -733,23 +733,23 @@ export function FieldControls(props: Props) {
             }
           >
             <Plus />
-            자기 모멘트
+            {tr('자기 모멘트')}
           </button>
         </div>
       </Section>
-      <Section name="좌표와 보조선">
-        {num(['unit'], '눈금 간격', 60, 5, 300)}
-        {display('snap', '눈금 맞춤', 0.25)}
-        {mark.snap && num(['snap'], '이동 간격', 0.25, 0.01, 2, 0.01)}
-        {display('xAxis', 'x축', { min: -2.5, max: 2.5 })}
-        {display('yAxis', 'y축', { min: -1.5, max: 2.5 })}
-        {display('grid', '격자', { left: -2.2, right: 2.2, top: 2.2, bottom: -1.2 })}
+      <Section name={tr('좌표와 보조선')}>
+        {num(['unit'], tr('눈금 간격'), 60, 5, 300)}
+        {display('snap', tr('눈금 맞춤'), 0.25)}
+        {mark.snap && num(['snap'], tr('이동 간격'), 0.25, 0.01, 2, 0.01)}
+        {display('xAxis', tr('x축'), { min: -2.5, max: 2.5 })}
+        {display('yAxis', tr('y축'), { min: -1.5, max: 2.5 })}
+        {display('grid', tr('격자'), { left: -2.2, right: 2.2, top: 2.2, bottom: -1.2 })}
         {mark.grid && (
           <>
-            {num(['grid', 'left'], '왼쪽', -2, -10, mark.grid.right - 0.1)}
-            {num(['grid', 'right'], '오른쪽', 2, mark.grid.left + 0.1, 10)}
-            {num(['grid', 'bottom'], '아래', -2, -10, mark.grid.top - 0.1)}
-            {num(['grid', 'top'], '위', 2, mark.grid.bottom + 0.1, 10)}
+            {num(['grid', 'left'], tr('왼쪽'), -2, -10, mark.grid.right - 0.1)}
+            {num(['grid', 'right'], tr('오른쪽'), 2, mark.grid.left + 0.1, 10)}
+            {num(['grid', 'bottom'], tr('아래'), -2, -10, mark.grid.top - 0.1)}
+            {num(['grid', 'top'], tr('위'), 2, mark.grid.bottom + 0.1, 10)}
           </>
         )}
         <div className="science-row">
@@ -762,7 +762,7 @@ export function FieldControls(props: Props) {
             }
           >
             <Plus />
-            보조선
+            {tr('보조선')}
           </button>
           <button
             onClick={() =>
@@ -773,15 +773,15 @@ export function FieldControls(props: Props) {
             }
           >
             <Plus />
-            각도
+            {tr('각도')}
           </button>
         </div>
       </Section>
-      <Section name="배치와 인쇄" open={false}>
-        {num(['x'], '원점 X')}
-        {num(['y'], '원점 Y')}
-        {num(['fontSize'], '글자 크기', 26, 1, 80)}
-        {num(['strokeWidth'], '선 두께', 1.2, 0.1, 8)}
+      <Section name={tr('배치와 인쇄')} open={false}>
+        {num(['x'], tr('원점 X'))}
+        {num(['y'], tr('원점 Y'))}
+        {num(['fontSize'], tr('글자 크기'), 26, 1, 80)}
+        {num(['strokeWidth'], tr('선 두께'), 1.2, 0.1, 8)}
       </Section>
     </>
   )

@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {ensure} from "../fields.js";
 
 /** A deliberately small arithmetic grammar. Only numbers and numeric
@@ -46,7 +47,7 @@ const prec: Record<string, number> = {
 function checked(v: unknown): number {
   ensure(
     typeof v === "number" && Number.isFinite(v) && Math.abs(v) <= 1e12,
-    "유한한 수가 필요합니다. 입력값과 나눗셈, 제곱근을 확인하세요.",
+    tr('유한한 수가 필요합니다. 입력값과 나눗셈, 제곱근을 확인하세요.'),
   );
   return v;
 }
@@ -77,12 +78,12 @@ function apply(a: number, op: string, b: number) {
     case "!=":
       return +(a !== b);
     default:
-      throw Error("지원하지 않는 연산 기호입니다.");
+      throw Error(tr('지원하지 않는 연산 기호입니다.'));
   }
 }
 export type Scope = {state: Record<string, unknown>; i?: number; item?: unknown; budget?: {remaining: number}};
 export function calculate(raw: unknown, {state, i, item}: Scope) {
-  ensure(typeof raw === "string" && raw.length >= 1 && raw.length <= 240, "수식의 길이는 1~240자입니다.");
+  ensure(typeof raw === "string" && raw.length >= 1 && raw.length <= 240, tr('수식의 길이는 1~240자입니다.'));
   const expr = raw.replaceAll("−", "-").replaceAll("×", "*").replaceAll("÷", "/").trim();
   const token =
     /\s*(?:([0-9]+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[\p{L}_][\p{L}\p{N}_]*|==|!=|<=|>=|[+*/^%<>()\-,\[\]])/uy;
@@ -90,18 +91,18 @@ export function calculate(raw: unknown, {state, i, item}: Scope) {
   for (let offset = 0; offset < expr.length; ) {
     token.lastIndex = offset;
     const m = token.exec(expr);
-    ensure(m, "수식의 " + (offset + 1) + "번째 글자를 확인하세요.");
+    ensure(m, tr('수식의 {0}번째 글자를 확인하세요.', (offset + 1)));
     t.push(m[0].trim());
     offset = token.lastIndex;
   }
   let pos = 0;
   const eat = (key: string) => {
-    ensure(t[pos] === key, "수식에서 " + key + " 기호가 필요합니다.");
+    ensure(t[pos] === key, tr('수식에서 {0} 기호가 필요합니다.', key));
     pos++;
   };
   const read = (level = 1): number => {
     const key = t[pos++];
-    ensure(key, "수식에 값이 빠져 있습니다.");
+    ensure(key, tr('수식에 값이 빠져 있습니다.'));
     let n: number;
     if (key === "-" || key === "+") n = (key === "-" ? -1 : 1) * read(4);
     else if (key === "(") {
@@ -113,10 +114,10 @@ export function calculate(raw: unknown, {state, i, item}: Scope) {
       if (key === "len") {
         const k = t[pos++],
           v = k === "item" ? item : Object.hasOwn(state, k) ? state[k] : undefined;
-        ensure(Array.isArray(v) || typeof v === "string", "len에는 목록이나 문자열 입력 이름을 넣으세요.");
+        ensure(Array.isArray(v) || typeof v === "string", tr('len에는 목록이나 문자열 입력 이름을 넣으세요.'));
         n = v.length;
       } else {
-        ensure(Object.hasOwn(functions, key), key + " 함수는 지원하지 않습니다.");
+        ensure(Object.hasOwn(functions, key), tr('{0} 함수는 지원하지 않습니다.', key));
         const fn = functions[key],
           args = [read()];
         while (t[pos] === ",") {
@@ -124,7 +125,7 @@ export function calculate(raw: unknown, {state, i, item}: Scope) {
           args.push(read());
         }
         const [lo, hi] = Array.isArray(fn.arity) ? fn.arity : [fn.arity, fn.arity];
-        ensure(args.length >= lo && args.length <= hi, key + "의 인수 개수를 확인하세요.");
+        ensure(args.length >= lo && args.length <= hi, tr('{0}의 인수 개수를 확인하세요.', key));
         n = fn.run(...args);
       }
       eat(")");
@@ -139,14 +140,14 @@ export function calculate(raw: unknown, {state, i, item}: Scope) {
               : Object.hasOwn(state, key)
                 ? state[key]
                 : undefined;
-      ensure(v !== undefined, key + " 값을 찾을 수 없습니다.");
+      ensure(v !== undefined, tr('{0} 값을 찾을 수 없습니다.', key));
       while (t[pos] === "[") {
         pos++;
         const index = read();
         eat("]");
         ensure(
           Array.isArray(v) && Number.isInteger(index) && index >= 0 && index < v.length,
-          key + " 목록의 순번을 확인하세요. 첫 번째는 0입니다.",
+          tr('{0} 목록의 순번을 확인하세요. 첫 번째는 0입니다.', key),
         );
         v = v[index];
       }
@@ -161,6 +162,6 @@ export function calculate(raw: unknown, {state, i, item}: Scope) {
     return n;
   };
   const value = read();
-  ensure(pos === t.length, "수식 " + expr + "에서 " + (t[pos] ?? "") + " 앞의 연산 기호를 확인하세요.");
+  ensure(pos === t.length, tr('수식 {0}에서 {1} 앞의 연산 기호를 확인하세요.', expr, (t[pos] ?? "")));
   return value;
 }

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useMemo, useState, useRef } from 'react'
 import {
   ArrowDownToLine,
@@ -31,13 +32,13 @@ export function RangeBox({ s }: { s: TableSession }) {
   const [invalid, flag] = useState(false)
   return (
     <input
-      aria-label="셀 주소"
+      aria-label={t('셀 주소')}
       autoComplete="off"
       maxLength={24}
       spellCheck={false}
       className="cell-address"
-      data-ui-hint="주소로 선택"
-      aria-description="B2 또는 A1:C3 입력 후 Enter"
+      data-ui-hint={t('주소로 선택')}
+      aria-description={t('B2 또는 A1:C3 입력 후 Enter')}
       aria-invalid={invalid || undefined}
       value={draft ?? s.label}
       placeholder="A1"
@@ -69,7 +70,7 @@ function SizeField({ s, axis }: { s: TableSession; axis: TableAxis }) {
   const n = +sizes[indices[0]].toFixed(3)
   const mixed = indices.some((i) => Math.abs(sizes[i] - n) > 0.001)
   const horizontal = axis === 'col'
-  const [short, name, key] = horizontal ? ['열', '열 너비', 'W'] : ['행', '행 높이', 'H']
+  const [short, name, key] = horizontal ? [t('열'), t('열 너비'), 'W'] : [t('행'), t('행 높이'), 'H']
   const Axis = horizontal ? ArrowRightLeft : ArrowUpDown
   const Same = horizontal ? AlignHorizontalSpaceAround : AlignVerticalSpaceAround
   const Fit = horizontal ? UnfoldHorizontal : UnfoldVertical
@@ -80,7 +81,7 @@ function SizeField({ s, axis }: { s: TableSession; axis: TableAxis }) {
         {short}
       </span>
       <NumberInput
-        name={'선택 ' + name}
+        name={t('선택 {0}', name)}
         value={n}
         mixed={mixed}
         min={1}
@@ -88,15 +89,15 @@ function SizeField({ s, axis }: { s: TableSession; axis: TableAxis }) {
         commit={(v) => s.size(axis, { set: v }, 'field:' + axis + ':' + indices.join(','))}
       />
       <button
-        aria-label={name + ' 같게'}
+        aria-label={t('{0} 같게', name)}
         data-ui-hint=""
-        aria-description={'같은 크기로 분배 · 셀 블록 ' + key}
+        aria-description={t('같은 크기로 분배 · 셀 블록 {0}', key)}
         disabled={indices.length < 2}
         onClick={() => s.size(axis, 'equal')}
       >
         <Same />
       </button>
-      <button aria-label={'내용에 ' + name + ' 맞춤'} data-ui-hint="" onClick={() => s.size(axis, 'fit')}>
+      <button aria-label={t('내용에 {0} 맞춤', name)} data-ui-hint="" onClick={() => s.size(axis, 'fit')}>
         <Fit />
       </button>
     </div>
@@ -118,9 +119,9 @@ function Entry({ s }: { s: TableSession }) {
       <textarea
         rows={1}
         spellCheck={false}
-        aria-label={multiple ? '선택한 셀 내용' : '셀 내용'}
+        aria-label={multiple ? t('선택한 셀 내용') : t('셀 내용')}
         value={draft ?? (mixed ? '' : s.repeated)}
-        placeholder={mixed ? '여러 값 · 입력 시 일괄 변경' : '내용 입력'}
+        placeholder={mixed ? t('여러 값 · 입력 시 일괄 변경') : t('내용 입력')}
         onFocus={(e) => e.target.select()}
         onChange={(e) => write(e.target.value)}
         onBlur={apply}
@@ -137,7 +138,7 @@ function Entry({ s }: { s: TableSession }) {
       />
       <button
         data-ui-hint=""
-        aria-label={multiple ? '선택한 셀에 적용' : '셀에 적용'}
+        aria-label={multiple ? t('선택한 셀에 적용') : t('셀에 적용')}
         disabled={draft === undefined}
         onPointerDown={(e) => e.preventDefault()}
         onClick={() => s.focus()}
@@ -179,45 +180,45 @@ export function TablePanel({ s }: { s: TableSession }) {
         <button
           className="cell-state"
           data-ui-hint=""
-          aria-label="셀 블록 전환"
-          aria-description="F5 · 두 번 눌러 범위 확장 · 세 번 눌러 표 전체"
+          aria-label={t('셀 블록 전환')}
+          aria-description={t('F5 · 두 번 눌러 범위 확장 · 세 번 눌러 표 전체')}
           data-mode={s.mode}
           onClick={() => s.block()}
         >
           <ScanLine />
-          {active ? modes[s.mode] : '셀 블록'}
+          {active ? modes[s.mode] : t('셀 블록')}
           <kbd>F5</kbd>
         </button>
-        <button data-ui-hint="" aria-label="표 단축키 보기" onClick={() => s.open('shortcuts')}>
+        <button data-ui-hint="" aria-label={t('표 단축키 보기')} onClick={() => s.open('shortcuts')}>
           <Keyboard />
         </button>
       </div>
       {!active ? (
         <div className="cell-no-focus">
           <ScanLine />
-          표에서 편집할 셀을 선택하세요
+          {t('표에서 편집할 셀을 선택하세요')}
         </div>
       ) : writable ? (
         <Entry key={s.label + ':' + selected.length} s={s} />
       ) : (
         <button className="cell-pair" onClick={() => s.begin(active)}>
           <CaseUpper />
-          {s.diagonal ? '대각선 제목 편집' : s.fraction ? '분수 편집' : '현재 셀 편집'}
+          {s.diagonal ? t('대각선 제목 편집') : s.fraction ? t('분수 편집') : t('현재 셀 편집')}
           <kbd>Enter</kbd>
         </button>
       )}
       {s.m.pairs && <PairControls s={s} />}
-      {sheet && <Spreadsheet sheet={sheet} title="표 내용" update={s.update} link={link} />}
+      {sheet && <Spreadsheet sheet={sheet} title={t('표 내용')} update={s.update} link={link} />}
       {active && (
         <>
           {writable && (
             <div className="cell-token-row">
-              {['○', '×', '예', '아니요', '㉠'].map((v) => (
+              {['○', '×', t('예'), t('아니요'), '㉠'].map((v) => (
                 <button
                   key={v}
-                  aria-label={v + ' 입력'}
+                  aria-label={t('{0} 입력', v)}
                   data-ui-hint=""
-                  aria-description={many ? '선택한 셀에 일괄 입력' : '선택한 셀에 입력'}
+                  aria-description={many ? t('선택한 셀에 일괄 입력') : t('선택한 셀에 입력')}
                   aria-pressed={selected.every((c) => cellValue(c.cell) === v)}
                   onClick={() => s.setValue(v)}
                 >
@@ -234,16 +235,16 @@ export function TablePanel({ s }: { s: TableSession }) {
             <div className="cell-fill">
               <button
                 data-ui-hint=""
-                aria-label="자동 채우기"
-                aria-description="첫 두 값의 규칙에 맞춰 채우기 · 셀 블록 A"
+                aria-label={t('자동 채우기')}
+                aria-description={t('첫 두 값의 규칙에 맞춰 채우기 · 셀 블록 A')}
                 onClick={() => s.fill()}
               >
                 <Sparkle />
-                자동 채우기 <kbd>A</kbd>
+                {t('자동 채우기 ')}<kbd>A</kbd>
               </button>
               <button
                 data-ui-hint=""
-                aria-label="아래로 채우기"
+                aria-label={t('아래로 채우기')}
                 aria-description="Ctrl D"
                 disabled={s.indices('row').length < 2}
                 onClick={() => s.fill('down', false)}
@@ -252,7 +253,7 @@ export function TablePanel({ s }: { s: TableSession }) {
               </button>
               <button
                 data-ui-hint=""
-                aria-label="오른쪽으로 채우기"
+                aria-label={t('오른쪽으로 채우기')}
                 aria-description="Ctrl R"
                 disabled={s.indices('col').length < 2}
                 onClick={() => s.fill('right', false)}

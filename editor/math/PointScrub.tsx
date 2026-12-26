@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useMemo, useRef, useState, type PointerEvent as Pointer } from 'react'
 import { useGripHint } from '../canvas/GripHint'
 import { MoveHorizontal } from 'lucide-react'
@@ -47,7 +48,7 @@ export function PointScrub({ inspector, id, mark, source, fields, preview, propo
   const gesture = useRef<Gesture | undefined>(undefined)
   const [trial, setTrial] = useState<Trial>()
   const next = useMemo(() => (trial?.dsl ? { dsl: trial.dsl, ids: [id] } : undefined), [trial, id])
-  const { error, clipped } = useMathProposal(mark, next, preview, '이 값으로는 작도할 수 없습니다.')
+  const { error, clipped } = useMathProposal(mark, next, preview, t('이 값으로는 작도할 수 없습니다.'))
   const shown = useMemo(() => !trial && proposal && readSource(proposal.dsl), [trial, proposal])
   function cancel() {
     gesture.current = undefined
@@ -91,14 +92,14 @@ export function PointScrub({ inspector, id, mark, source, fields, preview, propo
         const active = trial?.index === index
         const n = active ? trial.value : shown ? displayedControl(shown, field) : field.value
         const text = Number(n.toPrecision(field.unit === '°' ? 4 : 5)) + (field.unit ?? '')
-        const problem = active && (trial.problem || (clipped ? '놓으면 여백을 확인합니다.' : error))
+        const problem = active && (trial.problem || (clipped ? t('놓으면 여백을 확인합니다.') : error))
         return (
           <button
             key={keyOf(field.input)}
             type="button"
             className={inspector ? 'mc-linked-value' : 'mc-point-value'}
             data-ui-hint={
-              inspector ? field.name + ' · 좌우로 끌기 · 클릭해서 입력 · Shift 10배 · Alt 미세 조정' : undefined
+              inspector ? t('{0} · 좌우로 끌기 · 클릭해서 입력 · Shift 10배 · Alt 미세 조정', field.name) : undefined
             }
             onPointerEnter={() => {
               if (highlight && field.input.owner !== '@' && field.input.owner !== id) highlight(field.input.owner)
@@ -109,8 +110,8 @@ export function PointScrub({ inspector, id, mark, source, fields, preview, propo
             data-property-kind={inspector ? 'number' : undefined}
             data-active={active || undefined}
             data-invalid={!!problem || undefined}
-            aria-label={id + (inspector ? ' 연결값 · ' : ' ') + field.name + ' 조절'}
-            aria-description={text + ' · 좌우로 끌기 · 클릭해서 입력 · Shift 10배 · Alt 미세 조정'}
+            aria-label={t('{0}{1}{2} 조절', id, (inspector ? t(' 연결값 · ') : ' '), field.name)}
+            aria-description={t('{0} · 좌우로 끌기 · 클릭해서 입력 · Shift 10배 · Alt 미세 조정', text)}
             data-value={Number(n.toPrecision(9)) + (field.unit ?? '')}
             onPointerDown={(e) => {
               if (e.button !== 0 || !e.isPrimary) return

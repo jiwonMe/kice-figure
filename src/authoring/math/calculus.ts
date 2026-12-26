@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {defineTool, clean} from "../model.js";
 import {choice, ensure, flag, numberField, optional, shortText} from "../fields.js";
 import {dash, distinct, letters, letValue, segment, shade, sheet, valueLabel} from "./construction.js";
@@ -28,12 +29,12 @@ export const parabolaTangent = defineTool({
   },
   scenario: {area: true},
   draw({a, h, k, px, py, side, names, area, labels}) {
-    ensure(Math.abs(a) > 0.0001, "이차항의 계수는 0이 아닌 수를 넣어 주세요.");
+    ensure(Math.abs(a) > 0.0001, tr('이차항의 계수는 0이 아닌 수를 넣어 주세요.'));
     const [p, l, r] = distinct(names);
     const y = (x: number) => a * (x - h) ** 2 + k;
     const delta = (y(px) - py) / a;
-    ensure(delta > 1e-5, "선택한 점에서 포물선에 서로 다른 두 실접선을 그을 수 없습니다.");
-    ensure(!area || side === "both", "두 접선 사이에 음영을 넣으려면 두 접선을 모두 표시하세요.");
+    ensure(delta > 1e-5, tr('선택한 점에서 포물선에 서로 다른 두 실접선을 그을 수 없습니다.'));
+    ensure(!area || side === "both", tr('두 접선 사이에 음영을 넣으려면 두 접선을 모두 표시하세요.'));
     const gap = Math.sqrt(delta),
       left = px - gap,
       right = px + gap;
@@ -41,7 +42,7 @@ export const parabolaTangent = defineTool({
       max = clean(Math.max(right, h) + gap * 0.35);
     const c = curve("f", "(" + a + ")*(x-(" + h + "))^2+(" + k + ")", min, max);
     const {view, axes, layout} = graphArea([c], [[px, py]]);
-    ensure(gap > view[2] * 0.06, "접점이 인쇄 크기에서 너무 가깝습니다. 계수와 외부점 좌표를 조정하세요.");
+    ensure(gap > view[2] * 0.06, tr('접점이 인쇄 크기에서 너무 가깝습니다. 계수와 외부점 좌표를 조정하세요.'));
     const objects = [
       'f: Function("(${a})*(x-(${h}))^2+(${k})", xMin=' + min + ", xMax=" + max + ")",
       "P: FreePoint(${px}, ${py})",
@@ -124,19 +125,19 @@ export const projection = defineTool({
   scenario: {labels: "symbol"},
   draw({f, minX, maxX, x, name, feet, labels}) {
     const [letter] = distinct(name);
-    ensure(x >= minX && x <= maxX, "점의 x좌표가 표시 구간에 있어야 합니다.");
+    ensure(x >= minX && x <= maxX, tr('점의 x좌표가 표시 구간에 있어야 합니다.'));
     const graph = curve("f", f, minX, maxX),
       y = graph.value(x);
-    ensure(Number.isFinite(y), "그 점에서는 함수값이 정의되지 않습니다.");
+    ensure(Number.isFinite(y), tr('그 점에서는 함수값이 정의되지 않습니다.'));
     const p: XY = [x, y];
     const {view, axes, layout} = graphArea([graph], [p]);
     const show = labels !== "none";
     const vertical = feet === "x" || feet === "both",
       horizontal = feet === "y" || feet === "both";
-    ensure(!show || vertical || horizontal, "좌표를 표시하려면 보조선을 선택하세요.");
+    ensure(!show || vertical || horizontal, tr('좌표를 표시하려면 보조선을 선택하세요.'));
     ensure(
       !(vertical || horizontal) || Math.min(Math.abs(x), Math.abs(y)) > view[2] * 0.064,
-      "축과 점의 간격이 좁습니다. 구간을 바꾸거나 보조선을 숨겨 주세요.",
+      tr('축과 점의 간격이 좁습니다. 구간을 바꾸거나 보조선을 숨겨 주세요.'),
     );
     const t = (x - minX) / (maxX - minX);
     const numeric = labels === "number";
@@ -163,7 +164,7 @@ export const projection = defineTool({
         const n = axis === "x" ? x : y;
         ensure(
           labels !== "number" || (clean(n) === n && String(n).length <= 6),
-          "좌표를 반올림하지 않도록 기호 표시를 선택하세요.",
+          tr('좌표를 반올림하지 않도록 기호 표시를 선택하세요.'),
         );
         notes.push(
           valueLabel(

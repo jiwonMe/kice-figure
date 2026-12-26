@@ -1,3 +1,4 @@
+import { t, locale, localeTag } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { LibraryPreview } from './LibraryPreview'
 import { libraryIndex } from '../../src/workspace/figure-search'
@@ -27,23 +28,26 @@ import { Button } from '../components/ui/button'
 import { readReference, type ReferenceImage } from './Reference'
 import { exams, readEntry, readFigure, readOriginal, recordChoice, type Entry, type LibraryMode } from './library-data'
 
-const formats = { geographic: '좌표 지도', circuit: '회로도', mathDiagram: '수학 작도', ...scienceFormats }
+// Korean names are the filter values; translate them only when shown.
+const formats = { geographic: '좌표 지도', circuit: '회로도', mathDiagram: '수학 작도', ...scienceFormats, bitmapPlate: '삽화·주석' }
 const catalogs = new WeakMap<Entry[], ReturnType<typeof libraryIndex<Entry>>>()
 export function findInLibrary(rows: Entry[]) {
   const cached = catalogs.get(rows)
   if (cached) return cached
   const search = libraryIndex(rows, (r) => {
     const keys = r.formats ?? (r.format ? [r.format] : [])
-    return [...keys, ...keys.map((f) => formats[f])]
+    const names = keys.map((f) => formats[f])
+    const translated = locale() === 'ko' ? [] : [...names, r.subject, r.mode, r.sub].map((name) => t(name))
+    return [...keys, ...names, ...translated]
   })
   catalogs.set(rows, search)
   return search
 }
 const unique = <T,>(items: T[]) => Array.from(new Set(items))
 const modesOfUse = [
-  ['open', '도판 열기', FolderOpen, '기존 도판을 열어 편집합니다. 이미지 도판은 한 장의 레이어로 열립니다.'],
-  ['blank', '백지에서 그리기', PencilRuler, '원본 크기의 빈 아트보드를 만들고 원본을 옆에 띄웁니다.'],
-  ['reference', '원본만 참조', Layers2, '지금 그리던 작업을 유지하면서 원본을 옆에 띄웁니다.'],
+  ['open', t('도판 열기'), FolderOpen, t('기존 도판을 열어 편집합니다. 이미지 도판은 한 장의 레이어로 열립니다.')],
+  ['blank', t('백지에서 그리기'), PencilRuler, t('원본 크기의 빈 아트보드를 만들고 원본을 옆에 띄웁니다.')],
+  ['reference', t('원본만 참조'), Layers2, t('지금 그리던 작업을 유지하면서 원본을 옆에 띄웁니다.')],
 ] as const
 export function Library({
   initialMode,
@@ -90,7 +94,7 @@ export function Library({
       }
     } catch {
       editorError('library')
-      warn('원본을 불러올 수 없습니다. 다시 선택해 주세요.')
+      warn(t('원본을 불러올 수 없습니다. 다시 선택해 주세요.'))
     }
   }
   const [mode, setMode] = useState(''),
@@ -115,7 +119,7 @@ export function Library({
   )
   const current = peek === undefined || !filtered.length ? undefined : Math.min(filtered.length - 1, peek)
   const hasFilters = !!(sub || subject || year || exam || kind || search)
-  const title = shelf === 'saved' ? '즐겨찾기' : shelf === 'recent' ? '최근 사용' : mode || '전체 기출'
+  const title = shelf === 'saved' ? t('즐겨찾기') : shelf === 'recent' ? t('최근 사용') : (mode ? t(mode) : t('전체 기출'))
   useEffect(() => setLimit(36), [mode, sub, subject, year, exam, kind, search, shelf])
   useEffect(() => {
     if (!filtered.length) preview(undefined)
@@ -195,7 +199,7 @@ export function Library({
         <option value="">{title}</option>
         {opts.map((v) => (
           <option key={v} value={v}>
-            {exams[v] ?? v}
+            {exams[v] ?? t(v)}
           </option>
         ))}
       </SearchSelect>
@@ -215,17 +219,17 @@ export function Library({
       >
         <header>
           <FolderOpen />
-          <DialogTitle>기출 라이브러리</DialogTitle>
+          <DialogTitle>{t('기출 라이브러리')}</DialogTitle>
           <Button variant="secondary" size="sm" onClick={upload}>
             <Upload />
-            JSON 열기
+            {t('JSON 열기')}
           </Button>
         </header>
         <DialogDescription className="sr-only">
-          기출을 선택해 편집을 시작합니다. 이미지는 원본 이미지 레이어로 열립니다.
+          {t('기출을 선택해 편집을 시작합니다. 이미지는 원본 이미지 레이어로 열립니다.')}
         </DialogDescription>
         <div className="reference-action">
-          <div className="reference-picks" aria-label="도판 사용 방법" role="group">
+          <div className="reference-picks" aria-label={t('도판 사용 방법')} role="group">
             {modesOfUse.map(([key, label, Icon]) => (
               <button
                 key={key}
@@ -245,7 +249,7 @@ export function Library({
             <>
               <Button variant="secondary" size="sm" className="load-source" asChild>
                 <label>
-                  <ImagePlus />내 이미지
+                  <ImagePlus />{t('내 이미지')}
                   <input
                     type="file"
                     hidden
@@ -271,20 +275,20 @@ export function Library({
           {error && <span role="alert">{error}</span>}
         </div>
         <div className="browse">
-          <nav aria-label="기출 모음">
+          <nav aria-label={t('기출 모음')}>
             <button className={!mode && !shelf ? 'chosen' : ''} onClick={() => browse('')}>
-              <LayoutGrid /> 전체 기출
+              <LayoutGrid />{t(' 전체 기출')}
             </button>
             <button className={shelf === 'saved' ? 'chosen' : ''} onClick={() => browse('', 'saved')}>
-              <Star /> 즐겨찾기 {!!shelves.saved.length && <small>{shelves.saved.length}</small>}
+              <Star />{t(' 즐겨찾기 ')}{!!shelves.saved.length && <small>{shelves.saved.length}</small>}
             </button>
             <button className={shelf === 'recent' ? 'chosen' : ''} onClick={() => browse('', 'recent')}>
-              <History /> 최근 사용
+              <History />{t(' 최근 사용')}
             </button>
             <div className="library-rule" />
             {modes.map((v) => (
               <button key={v} className={v === mode ? 'chosen' : ''} onClick={() => browse(v)}>
-                {v}
+                {t(v)}
               </button>
             ))}
           </nav>
@@ -294,15 +298,15 @@ export function Library({
                 <Search />
                 <Input
                   ref={searchBox}
-                  aria-label="기출 검색"
-                  placeholder="기출, 과목, 도판 유형 검색"
+                  aria-label={t('기출 검색')}
+                  placeholder={t('기출, 과목, 도판 유형 검색')}
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
                 {search ? (
                   <button
                     className="library-clear"
-                    aria-label="기출 검색어 지우기"
+                    aria-label={t('기출 검색어 지우기')}
                     onClick={() => {
                       setSearch('')
                       searchBox.current?.focus()
@@ -315,45 +319,45 @@ export function Library({
                 )}
               </div>
               {filter(
-                '전체 유형',
+                t('전체 유형'),
                 sub,
                 setSub,
                 unique(rows.filter((r) => !mode || mode === r.mode).map((r) => r.sub)),
               )}
-              {filter('전체 과목', subject, setSubject, unique(rows.map((r) => r.subject)).sort())}
+              {filter(t('전체 과목'), subject, setSubject, unique(rows.map((r) => r.subject)).sort())}
               {filter(
-                '전체 연도',
+                t('전체 연도'),
                 year,
                 setYear,
                 unique(rows.map((r) => String(r.year)))
                   .sort()
                   .reverse(),
               )}
-              {filter('전체 시험', exam, setExam, Object.keys(exams).filter((key) => rows.some((row) => row.exam === key)))}
-              {filter('전체 형식', kind, setKind, ['JSON', ...Object.values(formats), '이미지'])}
+              {filter(t('전체 시험'), exam, setExam, Object.keys(exams).filter((key) => rows.some((row) => row.exam === key)))}
+              {filter(t('전체 형식'), kind, setKind, ['JSON', ...Object.values(formats), '이미지'])}
             </div>
             <div className="summary">
               <strong role="status">
-                {title} · {filtered.length.toLocaleString()}
+                {title} · {filtered.length.toLocaleString(localeTag())}
               </strong>
               {(!kind || ['JSON', '이미지'].includes(kind)) && (
                 <button
                   className="library-editable"
-                  aria-label="편집 가능만 보기"
+                  aria-label={t('편집 가능만 보기')}
                   aria-pressed={kind === 'JSON'}
                   onClick={() => setKind(kind === 'JSON' ? '' : 'JSON')}
                 >
-                  <SquarePen /> 편집 가능
+                  <SquarePen />{t(' 편집 가능')}
                 </button>
               )}
               {hasFilters && (
                 <button className="library-reset" onClick={reset}>
-                  <RotateCcw /> 초기화
+                  <RotateCcw />{t(' 초기화')}
                 </button>
               )}
               {shelf === 'recent' && !!shelves.recent.length && (
                 <button className="library-reset" onClick={shelves.clearRecent}>
-                  기록 지우기
+                  {t('기록 지우기')}
                 </button>
               )}
               {copied ? (
@@ -364,7 +368,7 @@ export function Library({
                   {copied.manual && (
                     <input
                       readOnly
-                      aria-label="기출 링크"
+                      aria-label={t('기출 링크')}
                       value={copied.manual}
                       onFocus={(e) => e.target.select()}
                       onClick={(e) => e.currentTarget.select()}
@@ -374,13 +378,13 @@ export function Library({
               ) : (
                 <span className="library-hint">
                   {shelves.temporary ? (
-                    '이 창에서만 저장됩니다.'
+                    t('이 창에서만 저장됩니다.')
                   ) : intent !== 'open' ? (
-                    '참조 이미지는 내보내기에 포함되지 않습니다.'
+                    t('참조 이미지는 내보내기에 포함되지 않습니다.')
                   ) : (
                     <>
                       <kbd>↑</kbd>
-                      <kbd>↓</kbd> 이동 <kbd>Space</kbd> 미리보기
+                      <kbd>↓</kbd>{t(' 이동 ')}<kbd>Space</kbd>{t(' 미리보기')}
                     </>
                   )}
                 </span>
@@ -402,12 +406,12 @@ export function Library({
                   copied={(message, manual) => announce({ message, manual })}
                   badge={
                     r.formats?.some((f) => formats[f] === kind)
-                      ? kind
+                      ? t(kind)
                       : r.format
-                        ? formats[r.format]
+                        ? t(formats[r.format])
                         : r.editable
-                          ? r.parameterCount ? `변수 ${r.parameterCount}개` : 'JSON'
-                          : r.pixelLayers ? `픽셀 ${r.pixelLayers}층` : '이미지'
+                          ? r.parameterCount ? t('변수 {0}개', r.parameterCount) : 'JSON'
+                          : r.pixelLayers ? t('픽셀 {0}층', r.pixelLayers) : t('이미지')
                   }
                 />
               ))}
@@ -416,9 +420,9 @@ export function Library({
                   <p>
                     {shelf && !only?.length
                       ? shelf === 'saved'
-                        ? '기출 카드의 별을 눌러 자주 쓰는 도판을 모아 보세요.'
-                        : '사용한 기출이 여기에 표시됩니다.'
-                      : '검색 결과가 없습니다.'}
+                        ? t('기출 카드의 별을 눌러 자주 쓰는 도판을 모아 보세요.')
+                        : t('사용한 기출이 여기에 표시됩니다.')
+                      : t('검색 결과가 없습니다.')}
                   </p>
                   <Button
                     variant="secondary"
@@ -427,13 +431,13 @@ export function Library({
                       browse('')
                     }}
                   >
-                    {shelf && !only?.length ? '전체 기출 보기' : '검색과 필터 지우기'}
+                    {shelf && !only?.length ? t('전체 기출 보기') : t('검색과 필터 지우기')}
                   </Button>
                 </div>
               )}
               {limit < filtered.length && (
                 <Button className="col-span-full" variant="secondary" onClick={() => setLimit(limit + 48)}>
-                  더 보기
+                  {t('더 보기')}
                 </Button>
               )}
             </div>

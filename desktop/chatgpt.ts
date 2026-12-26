@@ -1,3 +1,4 @@
+import { t } from "../src/i18n/index";
 import {app, safeStorage, shell} from "electron";
 import {randomBytes} from "node:crypto";
 import {once} from "node:events";
@@ -7,7 +8,7 @@ import {companion} from "../scripts/chatgpt/server.js";
 import {origin} from "./protocol.js";
 
 async function start() {
-  if (!await safeStorage.isAsyncEncryptionAvailable()) throw Error("기기의 로그인 정보 저장소를 사용할 수 없습니다.");
+  if (!await safeStorage.isAsyncEncryptionAvailable()) throw Error(t('기기의 로그인 정보 저장소를 사용할 수 없습니다.'));
   const store = privateStore(join(app.getPath("userData"), "ChatGPT"), {
     encrypt: text => safeStorage.encryptStringAsync(text),
     decrypt: async bytes => (await safeStorage.decryptStringAsync(bytes)).result,
@@ -20,14 +21,14 @@ async function start() {
   const address = server.address();
   if (!address || typeof address === "string") {
     server.close();
-    throw Error("내장 연결 프로그램을 시작할 수 없습니다.");
+    throw Error(t('내장 연결 프로그램을 시작할 수 없습니다.'));
   }
   const base = "http://127.0.0.1:" + address.port;
   return {
     endpoint: {base, key},
     login(attempt: string) {
       if (typeof attempt !== "string" || !/^[\w-]{1,160}$/.test(attempt) ||
-          auth.status(origin, attempt).login !== "pending") throw Error("잘못된 로그인 요청입니다.");
+          auth.status(origin, attempt).login !== "pending") throw Error(t('잘못된 로그인 요청입니다.'));
       return shell.openExternal(base + "/start/" + attempt);
     },
     close() {

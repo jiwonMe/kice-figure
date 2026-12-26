@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {compact, clamp, axisRange, type AxisCut} from "./axis-break.js";
 import type {OffsetLabel} from "../graphics/diagram-label.js";
 export interface NumericAxis {
@@ -22,14 +23,14 @@ export interface NumericAxis {
 export function numericScale(axis: NumericAxis, extent: number, direction: 1 | -1 = 1, cut?: AxisCut) {
   const {min = 0, max} = axis;
   if (!(max > min && extent > 0 && Number.isFinite(extent) && Number.isFinite(max - min)))
-    throw RangeError("축 최댓값은 최솟값보다 커야 합니다.");
+    throw RangeError(t('축 최댓값은 최솟값보다 커야 합니다.'));
   const step = axis.step ?? (max - min) / 5;
   const s = axis.subdivisions ?? 1;
   const interval = step / s;
   const split = cut && axisRange(min, max, extent, undefined, cut);
   const visibleSpan = cut ? cut.low - min + (max - cut.high) : max - min;
   if (!(interval > 0 && visibleSpan / interval < 512 && (max - min) / interval < Number.MAX_SAFE_INTEGER))
-    throw RangeError("눈금이 너무 많습니다. 간격을 늘려 주세요.");
+    throw RangeError(t('눈금이 너무 많습니다. 간격을 늘려 주세요.'));
   const position = (value: number) =>
     value === min ? 0 : split ? direction * split.level(value) : (direction * extent * (value - min)) / (max - min);
   const invert = (px: number, high = false) =>

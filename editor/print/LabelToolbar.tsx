@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { LabelAlignment, type Alignment } from './LabelAlignment'
 import { createPortal } from 'react-dom'
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react'
@@ -7,11 +8,11 @@ import type { TypographyPreset } from '../../src/types'
 import { PrintSample } from './PrintSample'
 
 const rows = [
-  ['그리스 문자', 'α β γ δ ε θ λ μ ν ρ σ τ φ ω'],
-  ['대문자', 'Γ Δ Θ Λ Σ Φ Ψ Ω'],
-  ['수학 기호', '° ± − × ÷ ≈ ≠ ≤ ≥ ∞ √ π ∠ ⊥'],
-  ['화살표', '← → ↔ ↑ ↓ ⇒ ⇌ ⟶'],
-  ['도판 표기', '㉠ ㉡ ㉢ ㉣ ㉤ Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ ⓐ ⓑ ⓒ'],
+  [t('그리스 문자'), 'α β γ δ ε θ λ μ ν ρ σ τ φ ω'],
+  [t('대문자'), 'Γ Δ Θ Λ Σ Φ Ψ Ω'],
+  [t('수학 기호'), '° ± − × ÷ ≈ ≠ ≤ ≥ ∞ √ π ∠ ⊥'],
+  [t('화살표'), '← → ↔ ↑ ↓ ⇒ ⇌ ⟶'],
+  [t('도판 표기'), '㉠ ㉡ ㉢ ㉣ ㉤ Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ ⓐ ⓑ ⓒ'],
 ]
 type Props = {
   host: HTMLElement
@@ -76,7 +77,7 @@ export function LabelToolbar({
     <div
       ref={toolbar}
       role="toolbar"
-      aria-label="라벨 서식"
+      aria-label={t('라벨 서식')}
       className="text-tools"
       style={position}
       onPointerDown={(e) => {
@@ -92,7 +93,7 @@ export function LabelToolbar({
           {rows.map(([name, chars]) => (
             <div key={name} role="group" aria-label={name}>
               {chars.split(' ').map((c) => (
-                <button type="button" key={c} data-ui-hint="" aria-description={c + ' 삽입'} onClick={() => put(c)}>
+                <button type="button" key={c} data-ui-hint="" aria-description={t('{0} 삽입', c)} onClick={() => put(c)}>
                   {c}
                 </button>
               ))}
@@ -114,16 +115,16 @@ export function LabelToolbar({
           <>
             <button
               type="button"
-              aria-label="선택한 글자 답란"
-              data-ui-hint="" aria-description="선택한 글자를 답란으로 · 다시 누르면 해제"
+              aria-label={t('선택한 글자 답란')}
+              data-ui-hint="" aria-description={t('선택한 글자를 답란으로 · 다시 누르면 해제')}
               onClick={() => decorate('blank')}
             >
               <TextSelect />
             </button>
             <button
               type="button"
-              aria-label="선택한 글자 밑줄"
-              data-ui-hint="" aria-description="밑줄 (⌘ / Ctrl U)"
+              aria-label={t('선택한 글자 밑줄')}
+              data-ui-hint="" aria-description={t('밑줄 (⌘ / Ctrl U)')}
               onClick={() => decorate('underline')}
             >
               <Underline />
@@ -133,18 +134,18 @@ export function LabelToolbar({
         )}
         {print && (
           <>
-            <button type="button" aria-label="기울임" data-ui-hint="" aria-description="기울임 (⌘ / Ctrl I)" onClick={() => format('italic')}>
+            <button type="button" aria-label={t('기울임')} data-ui-hint="" aria-description={t('기울임 (⌘ / Ctrl I)')} onClick={() => format('italic')}>
               <Italic />
             </button>
             <button
               type="button"
-              aria-label="아래 첨자"
-              data-ui-hint="" aria-description="아래 첨자 (⌘ / Ctrl ,)"
+              aria-label={t('아래 첨자')}
+              data-ui-hint="" aria-description={t('아래 첨자 (⌘ / Ctrl ,)')}
               onClick={() => format('sub')}
             >
               <Subscript />
             </button>
-            <button type="button" aria-label="위 첨자" data-ui-hint="" aria-description="위 첨자 (⌘ / Ctrl .)" onClick={() => format('sup')}>
+            <button type="button" aria-label={t('위 첨자')} data-ui-hint="" aria-description={t('위 첨자 (⌘ / Ctrl .)')} onClick={() => format('sup')}>
               <Superscript />
             </button>
           </>
@@ -154,8 +155,8 @@ export function LabelToolbar({
             <button
               type="button"
               className="frac-button"
-              aria-label="분수 삽입"
-              data-ui-hint="" aria-description="분수 · Tab으로 분자와 분모 이동"
+              aria-label={t('분수 삽입')}
+              data-ui-hint="" aria-description={t('분수 · Tab으로 분자와 분모 이동')}
               onClick={() => format('fraction')}
             >
               <span>a</span>
@@ -164,8 +165,8 @@ export function LabelToolbar({
             <button
               type="button"
               className="vector-button"
-              aria-label="벡터 삽입"
-              data-ui-hint="" aria-description="벡터 표기"
+              aria-label={t('벡터 삽입')}
+              data-ui-hint="" aria-description={t('벡터 표기')}
               onClick={() => format('vector')}
             >
               v
@@ -175,8 +176,8 @@ export function LabelToolbar({
         <button
           type="button"
           className="symbol-button"
-          aria-label="기호 삽입"
-          data-ui-hint="" aria-description="그리스 문자와 기호"
+          aria-label={t('기호 삽입')}
+          data-ui-hint="" aria-description={t('그리스 문자와 기호')}
           aria-expanded={symbols}
           onClick={() => toggle(!symbols)}
         >
@@ -185,16 +186,16 @@ export function LabelToolbar({
         <i />
         <button
           type="button"
-          data-ui-hint="" aria-description="라벨 수정 취소 (Esc)"
-          aria-label="라벨 수정 취소"
+          data-ui-hint="" aria-description={t('라벨 수정 취소 (Esc)')}
+          aria-label={t('라벨 수정 취소')}
           onClick={() => finish(false)}
         >
           <X />
         </button>
         <button
           type="button"
-          data-ui-hint="" aria-description="라벨 수정 완료 (Enter)"
-          aria-label="라벨 수정 완료"
+          data-ui-hint="" aria-description={t('라벨 수정 완료 (Enter)')}
+          aria-label={t('라벨 수정 완료')}
           className="commit-text"
           onClick={() => finish(true)}
         >

@@ -1,10 +1,11 @@
+import { t } from '../../../src/i18n/index'
 import { useSyncExternalStore } from 'react'
 import { Magnet, Check } from 'lucide-react'
 import { DropdownMenuItem } from '../../components/ui/dropdown-menu'
 
 const key = 'kice-figure:point-snap'
-const label = '선·도형·교점에 맞추기'
-const tip = label + ' · 가장자리 포함 · Ctrl/⌘를 누른 채 드래그하면 일시 해제'
+const label = t('선·도형·교점에 맞추기')
+const tip = t('{0} · 가장자리 포함 · Ctrl/⌘를 누른 채 드래그하면 일시 해제', label)
 const listeners = new Set<() => void>()
 function read() {
   try {

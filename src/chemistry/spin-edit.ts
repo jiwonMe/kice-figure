@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {OrbitalBoxesMark} from "./spin-types.js";
 import {address, type Sheet} from "../workspace/sheet.js";
 import type {Path} from "../workspace/figure-path.js";
@@ -80,7 +81,7 @@ export function spinSheet(m: OrbitalBoxesMark, base: Path): Sheet {
           const x = col + k,
             y = row + j,
             where = address(y, x);
-          if (x > 64 || y >= 256) throw Error(where + " 범위를 확인하세요.");
+          if (x > 64 || y >= 256) throw Error(t('{0} 범위를 확인하세요.', where));
           while (next.length <= y) next.push({boxes: [""]});
           const g = next[y];
           if (!x) {
@@ -89,7 +90,7 @@ export function spinSheet(m: OrbitalBoxesMark, base: Path): Sheet {
             return;
           }
           const value = raw.replace(/[ +]/g, (q) => (q === "+" ? "↑" : "")).replace(/[−-]/g, "↓");
-          if (!/^[↑↓]{0,8}$/.test(value)) throw Error(where + " ↑, ↓ 또는 +, - 기호를 입력하세요.");
+          if (!/^[↑↓]{0,8}$/.test(value)) throw Error(t('{0} ↑, ↓ 또는 +, - 기호를 입력하세요.', where));
           while (g.boxes.length < x) g.boxes.push("");
           g.boxes[x - 1] = value;
         }),

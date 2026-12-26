@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { rippleGeometry } from '../../src/drawing/ripple'
 import { rad } from '../../src/earth/orbit-geometry'
 import { round, type Path } from '../model'
@@ -21,7 +22,7 @@ export function rippleHandles(
       focus,
       showFor,
       cursor: 'grab',
-      label: name + ' 진폭',
+      label: t('{0} 진폭', name),
       visual: { kind: 'rippleHeight', height: amplitude, angle },
       drag: (x, y) => [[[...p, 'amplitude'], Math.max(0.1, round(amplitude + project(x, y, direction + 90)))]],
     },
@@ -30,7 +31,7 @@ export function rippleHandles(
       focus,
       showFor,
       cursor: 'grab',
-      label: name + ' 물결 수',
+      label: t('{0} 물결 수', name),
       visual: { kind: 'ripplePitch', length: w.period, cycles, angle },
       drag: (x, y) => {
         const period = Math.max(w.length / 128, w.period + project(x, y, direction))

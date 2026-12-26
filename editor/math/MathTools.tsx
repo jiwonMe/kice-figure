@@ -1,3 +1,4 @@
+import { t as tr, locale } from '../../src/i18n/index'
 import {
   MousePointer2,
   ChevronRight,
@@ -11,7 +12,7 @@ import {
   type LucideIcon,
   ChartNoAxesCombined,
 } from 'lucide-react'
-import { tools, instruction, type Tool } from '../../src/math/construction'
+import { tools, toolNames, instruction, type Tool } from '../../src/math/construction'
 import { useState } from 'react'
 import { pointTools, rolesOf } from '../../src/math/selection'
 import type { Studio } from './inspector/StudioPanel'
@@ -135,6 +136,12 @@ const synonyms: Partial<Record<Tool, string>> = {
   text: '텍스트 라벨',
   formula: 'LaTeX 수학식',
 }
+/** Search accepts the Korean words as well as the translated ones. */
+function searchWords(tool: Tool) {
+  const words = synonyms[tool]
+  if (locale() === 'ko') return words
+  return [words && tr(words), words, toolNames[tool]].filter(Boolean).join(' ')
+}
 type Props = {
   state: Studio
   selected: string[]
@@ -164,7 +171,7 @@ export function MathTools({ state: s, selected, axes, hasAxes, hand }: Props) {
       shortcut: shortcuts[t],
       active: active === t,
       hint: instruction(t, 0),
-      keywords: synonyms[t],
+      keywords: searchWords(t),
       run: () => activate(t),
       ...(s.candidates.includes(t) && {
         build: () => s.constructSelected(t),
@@ -173,39 +180,39 @@ export function MathTools({ state: s, selected, axes, hasAxes, hand }: Props) {
     }))
     entries.splice(1, 0, {
       id: 'pan',
-      name: '이동',
+      name: tr('이동'),
       icon: <Hand />,
       active: hand,
-      hint: '드래그해 화면 이동 · 두 번 클릭해 화면에 맞추기',
-      keywords: '손바닥 hand',
+      hint: tr('드래그해 화면 이동 · 두 번 클릭해 화면에 맞추기'),
+      keywords: tr('손바닥 hand'),
       shortcut: 'H',
       run: pan,
     })
     entries.push(
       {
         id: 'function',
-        name: '함수',
+        name: tr('함수'),
         icon: <FunctionSquare />,
         active: isGraph,
-        keywords: '그래프 이차함수 삼각함수 정의역',
-        hint: '함수식과 정의역을 입력해 그립니다.',
+        keywords: tr('그래프 이차함수 삼각함수 정의역'),
+        hint: tr('함수식과 정의역을 입력해 그립니다.'),
         run: graph,
       },
       {
         id: 'axes',
-        name: '좌표축',
+        name: tr('좌표축'),
         icon: <ChartNoAxesCombined />,
         active: hasAxes,
-        keywords: '좌표평면 x축 y축',
-        hint: hasAxes ? '좌표축 숨기기' : '좌표축 표시',
+        keywords: tr('좌표평면 x축 y축'),
+        hint: hasAxes ? tr('좌표축 숨기기') : tr('좌표축 표시'),
         run: axes,
       },
       {
         id: 'examples',
-        name: '예제',
+        name: tr('예제'),
         icon: <LayoutGrid />,
-        keywords: '기출 수능 평가원',
-        hint: '기출 도판과 주제별 작도 예시를 찾습니다.',
+        keywords: tr('기출 수능 평가원'),
+        hint: tr('기출 도판과 주제별 작도 예시를 찾습니다.'),
         run: examples,
       },
     )
@@ -221,31 +228,31 @@ export function MathTools({ state: s, selected, axes, hasAxes, hand }: Props) {
       onClick={() => choose(t)}
     >
       <Glyph tool={t} />
-      <span>{t === 'fill' ? '음영' : tools[t]}</span>
+      <span>{t === 'fill' ? tr('음영') : tools[t]}</span>
     </button>
   )
   return (
-    <nav className="km-tools" aria-label="작도 도구">
+    <nav className="km-tools" aria-label={tr('작도 도구')}>
       <button
         className="ms-search-tools"
         aria-expanded={open === 'all'}
-        aria-label="도구 찾기"
-        data-ui-hint="도구 찾기 · / 또는 ⌘/Ctrl K"
+        aria-label={tr('도구 찾기')}
+        data-ui-hint={tr('도구 찾기 · / 또는 ⌘/Ctrl K')}
         aria-keyshortcuts="/ Control+k Meta+k"
         onClick={() => show('all')}
       >
         <Search />
-        <span>도구 찾기</span>
+        <span>{tr('도구 찾기')}</span>
       </button>
       {button('select')}
       <button
-        aria-label="이동 도구"
+        aria-label={tr('이동 도구')}
         aria-pressed={hand}
-        data-ui-hint="작도판 이동 · H 또는 스페이스바"
+        data-ui-hint={tr('작도판 이동 · H 또는 스페이스바')}
         onClick={pan}
       >
         <Hand />
-        <span>이동</span>
+        <span>{tr('이동')}</span>
       </button>
       <hr />
       {groups.map(([root, extra]) => {
@@ -262,7 +269,7 @@ export function MathTools({ state: s, selected, axes, hasAxes, hand }: Props) {
           >
             {button(shown)}
             <button
-              aria-label={tools[root] + ' 도구 더 보기'}
+              aria-label={tr('{0} 도구 더 보기', tools[root])}
               data-ui-hint={group.map((t) => tools[t]).join(' · ')}
               aria-expanded={open === root}
               className="ms-tools-more"
@@ -274,20 +281,20 @@ export function MathTools({ state: s, selected, axes, hasAxes, hand }: Props) {
         )
       })}
       <hr />
-      <button data-ui-hint="함수 그리기" aria-label="함수" aria-pressed={isGraph} onClick={graph}>
+      <button data-ui-hint={tr('함수 그리기')} aria-label={tr('함수')} aria-pressed={isGraph} onClick={graph}>
         <FunctionSquare />
-        <span>함수</span>
+        <span>{tr('함수')}</span>
       </button>
-      <button data-ui-hint="좌표축 표시" aria-label="좌표축 표시" aria-pressed={hasAxes} onClick={axes}>
+      <button data-ui-hint={tr('좌표축 표시')} aria-label={tr('좌표축 표시')} aria-pressed={hasAxes} onClick={axes}>
         <ChartNoAxesCombined />
-        <span>좌표축</span>
+        <span>{tr('좌표축')}</span>
       </button>
       {button('text')}
       {button('formula')}
       <hr />
-      <button data-ui-hint="작도 예제" onClick={examples}>
+      <button data-ui-hint={tr('작도 예제')} onClick={examples}>
         <LayoutGrid />
-        <span>예제</span>
+        <span>{tr('예제')}</span>
       </button>
 
       {open && (

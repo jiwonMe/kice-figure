@@ -6,7 +6,10 @@ export function filamentLayout(m: SarcomereMark) {
     halfThick = (width * thick) / 2,
     spacing = height / (rows - 1);
   const gap = m.dimensionGap ?? fs * 0.46,
-    separated = m.measure === "filament";
+    separated = m.measure === "filament",
+    bands = m.measure === "bands",
+    // The H zone is the portion of the A band without any thin filaments.
+    hWidth = Math.max(0, Math.min(width - 2 * a, 2 * halfThick));
   return {
     fs,
     width,
@@ -19,7 +22,9 @@ export function filamentLayout(m: SarcomereMark) {
     thickEnd: width / 2 + halfThick,
     gap,
     separated,
-    upper: -gap - (separated ? fs * 1.48 : 0),
+    bands,
+    hWidth,
+    upper: -gap - (separated || (bands && hWidth > 0) ? fs * 1.48 : 0),
     lower: height + gap,
   };
 }
@@ -48,30 +53,51 @@ export function locusLayout(m: LocusTrackMark) {
   });
   return {x, y, fs, h, width, height, gap, columns, rows};
 }
-export type CladeSite = {key: string; value: Clade; from: number; to: number; x: number; y: number};
+export type CladeSite = {
+  key: string; path: number[]; value: Clade; from: number; to: number; x: number; y: number; level: number;
+};
+
+// Retain the original binary keys (e.g. "010"). Brackets distinguish a single
+// two-digit child index from nested indices. Editors use path for JSON updates.
+export function cladeKey(path: number[]) {
+  return path.map(i => i < 10 ? String(i) : "[" + i + "]").join("");
+}
+
 export function cladeLayout(m: CladogramMark) {
   const {tree, width, height, fontSize: fs = 24, stem = height * 0.45, labelGap = 6} = m;
   const tips: CladeSite[] = [],
     sites: CladeSite[] = [],
     branches: {child: CladeSite; parent: CladeSite}[] = [];
-  // Equal-slope branches meet halfway between the two outermost descendants.
-  function visit(value: Clade, key: string): CladeSite {
-    const q = {key, value, from: tips.length, to: tips.length, x: 0, y: 0};
+  const horizontal = m.layout === "horizontal";
+  function visit(value: Clade, path: number[]): CladeSite {
+    const q = {key: cladeKey(path), path, value, from: tips.length, to: tips.length, x: 0, y: tips.length, level: 0};
     sites.push(q);
     if (typeof value === "string") tips.push(q);
     else {
-      const left = visit(value[0], key + "0"),
-        right = visit(value[1], key + "1");
-      q.to = right.to;
-      branches.push({child: left, parent: q}, {child: right, parent: q});
+      if (value.length < 2) throw new RangeError("cladogram needs at least two descendants for each split");
+      const children = value.map((v, i) => visit(v, [...path, i]));
+      for (const child of children) {
+        q.level = Math.max(q.level, child.level + 1);
+        branches.push({child, parent: q});
+      }
+      const last = children[children.length - 1];
+      q.to = last.to;
+      q.y = (children[0].y + last.y) / 2;
     }
     return q;
   }
-  const root = visit(tree, "");
+  const root = visit(tree, []);
   const intervals = tips.length - 1;
   for (const q of sites) {
-    q.x = ((q.from + q.to) * width) / (2 * intervals);
-    q.y = ((q.to - q.from) * height) / intervals;
+    if (horizontal) {
+      // Lay out by topology only, not by divergence time. A multifurcation
+      // gets a single shared vertical junction, without extra ancestors.
+      q.x = width * (root.level - q.level) / root.level;
+      q.y = q.y * height / intervals;
+    } else {
+      q.x = ((q.from + q.to) * width) / (2 * intervals);
+      q.y = ((q.to - q.from) * height) / intervals;
+    }
   }
-  return {root, sites, tips, branches, fs, stem, labelGap};
+  return {root, sites, tips, branches, fs, stem, labelGap, horizontal};
 }

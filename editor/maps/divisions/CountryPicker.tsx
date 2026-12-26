@@ -1,3 +1,4 @@
+import { t, localeTag } from '../../../src/i18n/index'
 import { CheckBox } from '@/components/ui/check'
 import { useMemo, useState } from 'react'
 import { Check, Globe2, Scan, Search, X } from 'lucide-react'
@@ -20,18 +21,18 @@ import './countries.css'
 export const available = countries.filter((p) => divisionCountries.includes(p.id))
 const names = new Map(available.map((p) => [p.id, p.name]))
 const zones: [Zone, string][] = [
-  ['asia', '아시아'],
-  ['europe', '유럽'],
-  ['africa', '아프리카'],
-  ['north-america', '북아메리카'],
-  ['south-america', '남아메리카'],
-  ['oceania', '오세아니아'],
-  ['islands', '도서 지역'],
+  ['asia', t('아시아')],
+  ['europe', t('유럽')],
+  ['africa', t('아프리카')],
+  ['north-america', t('북아메리카')],
+  ['south-america', t('남아메리카')],
+  ['oceania', t('오세아니아')],
+  ['islands', t('도서 지역')],
 ]
 const clusters = [
-  ['동아시아', ['156', '392', '408', '410', '496', '158']],
-  ['북미 3국', ['124', '840', '484']],
-  ['한반도', ['410', '408']],
+  [t('동아시아'), ['156', '392', '408', '410', '496', '158']],
+  [t('북미 3국'), ['124', '840', '484']],
+  [t('한반도'), ['410', '408']],
 ] as const
 
 function Overview({
@@ -62,7 +63,7 @@ function Overview({
     <svg
       viewBox="0 0 404 194"
       className="mc-preview"
-      aria-label="선택한 국가 미리보기"
+      aria-label={t('선택한 국가 미리보기')}
       onPointerLeave={() => highlight('')}
     >
       {shapes.map(({ d, id }, i) => (
@@ -135,14 +136,14 @@ export function CountryPicker({ s, m, close }: Props) {
         <header>
           <DialogTitle>
             <Globe2 />
-            주·도를 표시할 국가
+            {t('주·도를 표시할 국가')}
           </DialogTitle>
-          <button aria-label="국가 선택 닫기" onClick={close}>
+          <button aria-label={t('국가 선택 닫기')} onClick={close}>
             <X />
           </button>
         </header>
         <DialogDescription>
-          지도나 목록에서 여러 나라를 골라 한 장에 표시합니다. 숨긴 주·도의 색과 기호는 보관됩니다.
+          {t('지도나 목록에서 여러 나라를 골라 한 장에 표시합니다. 숨긴 주·도의 색과 기호는 보관됩니다.')}
         </DialogDescription>
         <div className="mc-body">
           <div className="mc-view">
@@ -150,20 +151,20 @@ export function CountryPicker({ s, m, close }: Props) {
             <div className="mc-hint">
               {hint ? (
                 <>
-                  {hint} · {divisionRows(hover).length}개 행정구역
+                  {t('{0} · {1}개 행정구역', hint, divisionRows(hover).length)}
                 </>
               ) : (
-                '작은 섬이나 국가는 목록에서 찾아보세요.'
+                t('작은 섬이나 국가는 목록에서 찾아보세요.')
               )}
             </div>
             <div className="mc-group">
               <button aria-pressed={all} onClick={() => replace(divisionCountries, false)}>
-                전 세계
+                {t('전 세계')}
               </button>
               {zones.map(([id, label]) => (
                 <button
                   key={id}
-                  data-ui-hint="" aria-description={label + ' · Shift로 추가'}
+                  data-ui-hint="" aria-description={t('{0} · Shift로 추가', label)}
                   onClick={(e) =>
                     replace(
                       divisionCountries.filter((k) => divisionZones(k) === id),
@@ -177,11 +178,11 @@ export function CountryPicker({ s, m, close }: Props) {
             </div>
             <div className="mc-group">
               {clusters.map(([title, ids]) => (
-                <button key={title} onClick={(e) => replace(ids, e.shiftKey)} data-ui-hint="" aria-description={title + ' · Shift로 추가'}>
+                <button key={title} onClick={(e) => replace(ids, e.shiftKey)} data-ui-hint="" aria-description={t('{0} · Shift로 추가', title)}>
                   {title}
                 </button>
               ))}
-              <small>Shift로 범위 추가</small>
+              <small>{t('Shift로 범위 추가')}</small>
             </div>
           </div>
           <div className="mc-pick">
@@ -190,8 +191,8 @@ export function CountryPicker({ s, m, close }: Props) {
               <input
                 autoFocus
                 value={query}
-                aria-label="주·도 국가 검색"
-                placeholder="국가명 또는 코드"
+                aria-label={t('주·도 국가 검색')}
+                placeholder={t('국가명 또는 코드')}
                 onChange={(e) => filter(e.target.value)}
                 onKeyDown={(e) => {
                   if (
@@ -208,14 +209,14 @@ export function CountryPicker({ s, m, close }: Props) {
                 }}
               />
               {query && (
-                <button onClick={() => filter('')} aria-label="국가 검색 지우기">
+                <button onClick={() => filter('')} aria-label={t('국가 검색 지우기')}>
                   <X />
                 </button>
               )}
             </div>
             <div className="mc-tools">
               <button aria-pressed={marked} onClick={() => only(!marked)}>
-                선택한 국가 {selected.size}
+                {t('선택한 국가 {0}', selected.size)}
               </button>
               {query ? (
                 <button
@@ -227,11 +228,11 @@ export function CountryPicker({ s, m, close }: Props) {
                   }
                   disabled={!choices.length}
                 >
-                  결과 추가
+                  {t('결과 추가')}
                 </button>
               ) : (
                 <button onClick={() => replace([], false)} disabled={!selected.size}>
-                  모두 해제
+                  {t('모두 해제')}
                 </button>
               )}
             </div>
@@ -252,23 +253,23 @@ export function CountryPicker({ s, m, close }: Props) {
                 </button>
               ))}
               {!choices.length && (
-                <small>{marked ? '선택한 국가가 없습니다.' : '일치하는 국가가 없습니다.'}</small>
+                <small>{marked ? t('선택한 국가가 없습니다.') : t('일치하는 국가가 없습니다.')}</small>
               )}
             </div>
           </div>
         </div>
         <footer>
-          <label data-ui-hint="적용할 때 선택한 국가가 보이도록 이동">
+          <label data-ui-hint={t('적용할 때 선택한 국가가 보이도록 이동')}>
             <CheckBox checked={fit} onCheckedChange={frame} />
             <Scan />
-            도곽 맞춤
+            {t('도곽 맞춤')}
           </label>
           <span>
-            {selected.size}개 국가·지역 · 주·도 {count.toLocaleString('ko-KR')}곳
+            {t('{0}개 국가·지역 · 주·도 {1}곳', selected.size, count.toLocaleString(localeTag()))}
           </span>
-          <button onClick={close}>취소</button>
+          <button onClick={close}>{t('취소')}</button>
           <button className="ms-primary" onClick={apply} disabled={!selected.size}>
-            범위 적용
+            {t('범위 적용')}
           </button>
         </footer>
       </DialogContent>

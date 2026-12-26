@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useState } from 'react'
 import { ChevronDown, Plus, Trash2, RotateCcw } from 'lucide-react'
@@ -42,49 +43,49 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
     <details className="ms-detail">
       <summary>
         <ChevronDown />
-        위경선·도곽 눈금 <small>{rows.length ? rows.length + '개' : '개별 설정'}</small>
+        {t('위경선·도곽 눈금 ')}<small>{rows.length ? t('{0}개', rows.length) : t('개별 설정')}</small>
       </summary>
       <div className="ms-duo">
         <button className="ms-field" onClick={() => add('lat')} disabled={rows.length >= 72}>
           <Plus />
-          위선 추가
+          {t('위선 추가')}
         </button>
         <button className="ms-field" onClick={() => add('lon')} disabled={rows.length >= 72}>
           <Plus />
-          경선 추가
+          {t('경선 추가')}
         </button>
       </div>
       <div className="ms-duo">
         <button
           className="ms-field"
-          data-ui-hint="" aria-description="23.5°N, 적도, 23.5°S 중 없는 위선 추가"
+          data-ui-hint="" aria-description={t('23.5°N, 적도, 23.5°S 중 없는 위선 추가')}
           onClick={() => add('tropics')}
           disabled={rows.length > 69}
         >
-          적도·회귀선
+          {t('적도·회귀선')}
         </button>
         <button
           className="ms-field"
-          data-ui-hint="" aria-description="30°N, 0°, 30°S 중 없는 위선의 눈금 추가"
+          data-ui-hint="" aria-description={t('30°N, 0°, 30°S 중 없는 위선의 눈금 추가')}
           onClick={() => add('ticks')}
           disabled={rows.length > 69}
         >
-          30° 간격 눈금
+          {t('30° 간격 눈금')}
         </button>
       </div>
       {g && (
         <>
           <div className="ms-row">
-            <SearchSelect aria-label="편집할 위경선" value={i} onValueChange={(next) => activate(+next)}>
+            <SearchSelect aria-label={t('편집할 위경선')} value={i} onValueChange={(next) => activate(+next)}>
               {rows.map((q, j) => (
                 <option value={j} key={j}>
-                  {q.axis === 'lat' ? '위선' : '경선'} {degreeText(q)}
+                  {q.axis === 'lat' ? t('위선') : t('경선')} {degreeText(q)}
                   {q.label ? ' · ' + q.label : ''}
                 </option>
               ))}
             </SearchSelect>
             <button
-              aria-label="선택한 위경선 삭제"
+              aria-label={t('선택한 위경선 삭제')}
               data-ui-hint=""
               onClick={() => update(rows.filter((_, j) => j !== i))}
             >
@@ -93,7 +94,7 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
           </div>
           <div className="ms-duo">
             <Measure
-              name={lat ? '위도' : '경도'}
+              name={lat ? t('위도') : t('경도')}
               unit="°"
               value={g.degrees}
               min={lat ? -90 : -180}
@@ -102,16 +103,16 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               onChange={(degrees, k) => patch({ degrees }, k)}
             />
             <SearchSelect
-              aria-label="선과 눈금 표시"
+              aria-label={t('선과 눈금 표시')}
               value={g.mode ?? 'line'}
               onValueChange={(next) => {
                 const mode = next as Graticule['mode']
                 patch({ mode, ...(mode === 'ticks' && { along: undefined }) })
               }}
             >
-              <option value="line">선만</option>
-              <option value="ticks">눈금만</option>
-              <option value="both">선과 눈금</option>
+              <option value="line">{t('선만')}</option>
+              <option value="ticks">{t('눈금만')}</option>
+              <option value="both">{t('선과 눈금')}</option>
             </SearchSelect>
           </div>
           <div className="ms-row">
@@ -131,15 +132,15 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
                 )
               }
             >
-              일부 구간만 표시
+              {t('일부 구간만 표시')}
             </Toggle>
             {g.range && item && (
               <button
                 className="ms-link"
-                data-ui-hint="" aria-description="현재 화면에서 두 끝점 다시 잡기"
+                data-ui-hint="" aria-description={t('현재 화면에서 두 끝점 다시 잡기')}
                 onClick={() => patch({ range: localGraticuleRange(m, g) ?? g.range })}
               >
-                구간 맞춤
+                {t('구간 맞춤')}
               </button>
             )}
           </div>
@@ -149,7 +150,7 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
                 {([0, 1] as const).map((j) => (
                   <Measure
                     key={j}
-                    name={(j ? '끝 ' : '시작 ') + (lat ? '경도' : '위도')}
+                    name={(j ? t('끝 ') : t('시작 ')) + (lat ? t('경도') : t('위도'))}
                     unit="°"
                     min={lat ? -180 : -90}
                     max={lat ? 180 : 90}
@@ -163,17 +164,16 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
                 ))}
               </div>
               <small>
-                {lat ? '시작 경도에서 동쪽으로 그립니다. ' : ''}양 끝의 원을 끌어 조절하세요. Shift 5° · Ctrl/⌘
-                0.01°
+                {t('{0}양 끝의 원을 끌어 조절하세요. Shift 5° · Ctrl/⌘ 0.01°', lat ? t('시작 경도에서 동쪽으로 그립니다. ') : '')}
               </small>
             </>
           )}
           {!item && (
-            <small role="status">지도 범위 밖입니다. {lat ? '위도' : '경도'}나 지도 범위를 바꿔 주세요.</small>
+            <small role="status">{lat ? t('지도 범위 밖입니다. 위도나 지도 범위를 바꿔 주세요.') : t('지도 범위 밖입니다. 경도나 지도 범위를 바꿔 주세요.')}</small>
           )}
           <div className="ms-duo">
             <SearchSelect
-              aria-label="기호 기준점"
+              aria-label={t('기호 기준점')}
               value={along ? 'along' : (g.edge ?? 'start')}
               onValueChange={(next) => {
                 const edge = next
@@ -185,13 +185,13 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
                 })
               }}
             >
-              <option value="start">{lat ? '왼쪽' : '위쪽'} 끝</option>
-              <option value="end">{lat ? '오른쪽' : '아래쪽'} 끝</option>
-              {g.mode !== 'ticks' && <option value="along">선 위에</option>}
+              <option value="start">{t('{0} 끝', lat ? t('왼쪽') : t('위쪽'))}</option>
+              <option value="end">{t('{0} 끝', lat ? t('오른쪽') : t('아래쪽'))}</option>
+              {g.mode !== 'ticks' && <option value="along">{t('선 위에')}</option>}
             </SearchSelect>
             {along ? (
               <Measure
-                name="위치"
+                name={t('위치')}
                 min={0}
                 max={100}
                 unit="%"
@@ -201,43 +201,43 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               />
             ) : (
               <Toggle checked={!!g.outside} change={(outside) => patch({ outside })}>
-                도곽 바깥
+                {t('도곽 바깥')}
               </Toggle>
             )}
           </div>
           {ticks && (
             <div className="ms-duo">
               <Measure
-                name="눈금 길이"
+                name={t('눈금 길이')}
                 value={g.tickLength ?? fs * 0.47}
                 max={280}
                 onChange={(tickLength, k) => patch({ tickLength }, k)}
               />
               <Toggle checked={!!g.twin} change={(twin) => patch({ twin })}>
-                양 끝 눈금
+                {t('양 끝 눈금')}
               </Toggle>
             </div>
           )}
           <div className="ms-row">
             <input
-              aria-label="위경선 기호"
+              aria-label={t('위경선 기호')}
               className="ms-input"
               value={g.label ?? ''}
-              placeholder={g.label === '' ? '기호 숨김' : degreeText(g) + ' 자동'}
+              placeholder={g.label === '' ? t('기호 숨김') : t('{0} 자동', degreeText(g))}
               onChange={(e) => patch({ label: e.target.value }, 'name')}
             />
             <button
               className="ms-field"
-              aria-label="각도 자동 표시"
-              data-ui-hint="" aria-description="좌표에 따라 기호 자동 표시"
+              aria-label={t('각도 자동 표시')}
+              data-ui-hint="" aria-description={t('좌표에 따라 기호 자동 표시')}
               disabled={g.label === undefined}
               onClick={() => patch({ label: undefined })}
             >
-              자동
+              {t('자동')}
             </button>
             <button
               data-ui-hint=""
-              aria-label="기호 위치 초기화"
+              aria-label={t('기호 위치 초기화')}
               disabled={!g.dx && !g.dy}
               onClick={() => patch({ dx: undefined, dy: undefined })}
             >
@@ -245,9 +245,9 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
             </button>
           </div>
           <div className="ms-duo">
-            <Measure name="글자" value={fs} onChange={(fontSize, k) => patch({ fontSize }, k)} />
+            <Measure name={t('글자')} value={fs} onChange={(fontSize, k) => patch({ fontSize }, k)} />
             <Measure
-              name="흰 여백"
+              name={t('흰 여백')}
               min={0}
               value={g.haloWidth ?? fs * 0.2}
               onChange={(haloWidth, k) => patch({ haloWidth }, k)}
@@ -258,13 +258,13 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               checked={g.labelAngle === 'auto'}
               change={(v) => patch({ labelAngle: v ? 'auto' : undefined })}
             >
-              선 따라 회전
+              {t('선 따라 회전')}
             </Toggle>
             {g.labelAngle === 'auto' ? (
-              <small>{item ? Math.round(item.label.angle) + '°' : '자동'}</small>
+              <small>{item ? Math.round(item.label.angle) + '°' : t('자동')}</small>
             ) : (
               <Measure
-                name="기호 각도"
+                name={t('기호 각도')}
                 min={-360}
                 max={360}
                 step={1}
@@ -277,11 +277,11 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
           <div className="ms-row">
             <Swatch
               color={g.stroke ?? '#222222'}
-              label="기준선 색"
+              label={t('기준선 색')}
               change={(stroke) => patch({ stroke }, 'ink')}
             />
             <Measure
-              name="선 굵기"
+              name={t('선 굵기')}
               value={g.strokeWidth ?? 0.85}
               min={0}
               max={20}
@@ -290,12 +290,12 @@ export function GraticuleControls({ s, m }: { s: Studio; m: WorldMapMark }) {
             />
             {g.mode !== 'ticks' && (
               <Toggle checked={!!g.dash} change={(v) => patch({ dash: v ? [4, 2] : undefined })}>
-                점선
+                {t('점선')}
               </Toggle>
             )}
           </div>
           <small>
-            남위·서경은 음수로 입력하세요. 파란 화살표로 선을 옮기고, 기호는 두 번 클릭해 바꿀 수 있습니다.
+            {t('남위·서경은 음수로 입력하세요. 파란 화살표로 선을 옮기고, 기호는 두 번 클릭해 바꿀 수 있습니다.')}
           </small>
         </>
       )}

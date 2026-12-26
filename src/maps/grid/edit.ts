@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {
   maxGridSide,
   maxGridDots,
@@ -144,15 +145,15 @@ export function setRoad(m: Grid, axis?: "x" | "y", at?: number): Grid {
 export function addGridPoint(m: Grid, i: number, q: GridDot, shared: boolean) {
   const items = shared ? m.targets : m.panels[i]?.dots;
   if ((items?.length ?? 0) >= maxGridDots)
-    throw Error("점은 한 종류당 최대 " + maxGridDots + "개까지 놓을 수 있습니다.");
+    throw Error(tr('점은 한 종류당 최대 {0}개까지 놓을 수 있습니다.', maxGridDots));
   const a = [...(items ?? []), q],
     j = a.length - 1;
   return {next: shared ? {...m, targets: a} : panelEdit(m, i, {dots: a}), key: shared ? targetKey(j) : dotKey(i, j)};
 }
 export function addGridLine(m: Grid, i: number, points: GridDot[], value?: string) {
   const lines = m.panels[i].contours ?? [];
-  if (lines.length >= 64) throw Error("한 지도에는 등고선을 64개까지 그릴 수 있습니다.");
-  if (points.length < 2) throw Error("등고선에 점을 두 개 이상 찍어 주세요.");
+  if (lines.length >= 64) throw Error(tr('한 지도에는 등고선을 64개까지 그릴 수 있습니다.'));
+  if (points.length < 2) throw Error(tr('등고선에 점을 두 개 이상 찍어 주세요.'));
   let n = 1;
   while (lines.some((q) => q.id === "L" + n)) n++;
   const knots = points.map(({c, r}) => ({x: c, y: r}));
@@ -202,7 +203,7 @@ export function writeGrid(m: Grid, start: Cell, matrix: string[][]) {
     cols = matrix.reduce((n, row) => Math.max(n, row.length), 0);
   if (!rows || !cols) return m;
   if (start.r + rows > maxGridSide || start.c + cols > maxGridSide)
-    throw Error("자료가 " + maxGridSide + "행 " + maxGridSide + "열을 넘습니다. 붙여넣을 시작 칸과 범위를 확인하세요.");
+    throw Error(tr('자료가 {0}행 {1}열을 넘습니다. 붙여넣을 시작 칸과 범위를 확인하세요.', maxGridSide, maxGridSide));
   const grown = resizeGrid(m, Math.max(m.rows, rows + start.r), Math.max(m.columns, cols + start.c));
   const cells = gridRange(start, {i: start.i, r: start.r + rows - 1, c: start.c + cols - 1});
   return paintCells(grown, cells, (p) => ({value: matrix[p.r - start.r][p.c - start.c] ?? ""}));

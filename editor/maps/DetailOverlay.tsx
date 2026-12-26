@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { cornerOf, radiusHandle } from '../../src/maps/enlargement-frame'
 import type { MapEnlargement } from '../../src/maps/world-types'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
@@ -27,7 +28,7 @@ function Edges({
   if (source && view.sourceDot && view.sourceFrame !== false) {
     return (
       <g data-key={index} data-ms="detailSource" cursor="move" transform={`translate(${x + w / 2} ${y + h / 2})`}>
-        <title>확대 중심 이동 · Shift 방향 고정</title>
+        <title>{t('확대 중심 이동 · Shift 방향 고정')}</title>
         <circle r={Math.max(10 * u, view.sourceDot + 4 * u)} fill="transparent" />
         <circle r={view.sourceDot + 3.5 * u} className="ms-ring" />
         <path
@@ -53,7 +54,7 @@ function Edges({
         data-key={index}
         data-ms={b}
       >
-        <title>{source ? '확대 범위 이동' : '확대도 위치 이동'} · Shift 방향 고정</title>
+        <title>{t('{0} · Shift 방향 고정', source ? t('확대 범위 이동') : t('확대도 위치 이동'))}</title>
       </rect>
       {radius ? (
         <rect x={x} y={y} width={w} height={h} rx={radius} className="ms-ring" />
@@ -74,7 +75,7 @@ function Edges({
           data-ms="detailRound"
           cursor="nwse-resize"
         >
-          <title>모서리 반경 · Shift 4단위 맞춤</title>
+          <title>{t('모서리 반경 · Shift 4단위 맞춤')}</title>
           <circle r={9} fill="transparent" />
           <path d="M-6 1Q-6 -6 1 -6" fill="none" stroke="#0d99ff" strokeWidth="1.7" />
           <circle r={3.4} fill="white" stroke="#0d99ff" strokeWidth="1.6" />
@@ -86,7 +87,7 @@ function Edges({
         data-ms={source ? 'detailZoom' : 'detailCorner'}
         cursor="nwse-resize"
       >
-        <title>{source ? '표시 범위 크기 · 중심 고정' : '확대도 크기 · Shift 비율 해제'}</title>
+        <title>{source ? t('표시 범위 크기 · 중심 고정') : t('확대도 크기 · Shift 비율 해제')}</title>
         <circle r={10} fill="transparent" />
         {source ? (
           <>
@@ -122,7 +123,7 @@ export function DetailOverlay({ s, u }: { s: Studio; u: number }) {
               fill="transparent"
               cursor={s.tool === 'select' ? 'grab' : 'crosshair'}
             >
-              <title>안쪽 드래그로 지역 이동 · 휠로 배율 조절</title>
+              <title>{t('안쪽 드래그로 지역 이동 · 휠로 배율 조절')}</title>
             </rect>
             <Markers s={s} items={detailItems(m, i)} u={u} />
             {q.scaleBar && <ScaleOverlay m={detailMap(m, q)} u={u} x={x} y={y} />}

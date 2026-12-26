@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { createContext, useContext, useState, useLayoutEffect, type ReactNode } from 'react'
 import type { ControlDisplay } from '../../src/math/motion/visibility'
 
@@ -18,7 +19,7 @@ export type PointView = {
 const Context = createContext<PointView | null>(null)
 export function usePointView() {
   const value = useContext(Context)
-  if (!value) throw Error('작도점을 표시할 도판을 선택하세요.')
+  if (!value) throw Error(t('작도점을 표시할 도판을 선택하세요.'))
   return value
 }
 

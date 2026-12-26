@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { PointLinkButton, PointLinkItems, type PointLinks } from './PointLinks'
 import { HoldAction, type HoldTools } from './holds/HoldAction'
 import { LockKeyholeOpen } from 'lucide-react'
@@ -139,21 +140,21 @@ export function MotionPicker({
   const constants = m.constants ?? []
   const instant = m.prospective && constants[0]
   const value = instant
-    ? instant.curve + ' · ' + instant.text + ' 조절'
+    ? t('{0} · {1} 조절', instant.curve, instant.text)
     : current?.inactive
-      ? '고정 · 기준 변경'
+      ? t('고정 · 기준 변경')
       : local
         ? local.join(' ')
         : (current?.caption ??
           current?.name ??
-          (constants.length ? '상수 연결' : branches ? branches.label + ' 선택' : '위치 고정'))
+          (constants.length ? t('상수 연결') : branches ? t('{0} 선택', branches.label) : t('위치 고정')))
   const links = useMemo(
     () =>
       coordinateLinks(source)
         .filter((l) => l.offsets.has(m.id) && current?.inputs.some((p) => p.owner === '@' && p.field === l.name))
         .map((link) => {
           const others = [...link.offsets.keys()].filter((k) => k !== m.id)
-          const peers = others.length <= 2 ? others.join('·') : others.length + '개 점'
+          const peers = others.length <= 2 ? others.join('·') : t('{0}개 점', others.length)
           return peers + ' ' + link.axis.toUpperCase()
         })
         .join(' · '),
@@ -164,7 +165,7 @@ export function MotionPicker({
     : links && !current?.inactive
       ? links
       : current && !local && value.length > 11 && current.inputs.length > 1
-        ? new Set(current.inputs.map((q) => (q.owner === '@' ? q.field : q.owner))).size + '개 값'
+        ? t('{0}개 값', new Set(current.inputs.map((q) => (q.owner === '@' ? q.field : q.owner))).size)
         : value
   // Keep the trigger anchored to the original point while typing. The
   // displayed angle, ratio or t must follow the proposed construction.
@@ -238,7 +239,7 @@ export function MotionPicker({
             data-slot="point-motion"
             style={{ width: nameWidth }}
             aria-label={
-              m.id + ' 이동 기준 · ' + (readout ?? value) + (stacked ? ' · 겹친 점 ' + stack.length + '개' : '')
+              t('{0} 이동 기준 · {1}{2}', m.id, (readout ?? value), (stacked ? t(' · 겹친 점 {0}개', stack.length) : ''))
             }
             onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
@@ -249,18 +250,18 @@ export function MotionPicker({
             }}
             data-ui-hint="" aria-description={
               stacked
-                ? '겹친 점 선택 · Alt 클릭으로 전환'
+                ? t('겹친 점 선택 · Alt 클릭으로 전환')
                 : local
-                  ? '이동 기준 선택 · ' + value
+                  ? t('이동 기준 선택 · {0}', value)
                   : current
-                    ? m.id + ' 이동 · ' + value + (current.held ? '' : ' 연동')
+                    ? t('{0} 이동 · {1}{2}', m.id, value, (current.held ? '' : t(' 연동')))
                     : instant
-                      ? '점을 끌면 ' + instant.curve + '의 ' + instant.text + '을 함께 바꿉니다'
+                      ? t('점을 끌면 {0}의 {1}을 함께 바꿉니다', instant.curve, instant.text)
                       : constants.length
-                        ? '함수식의 숫자를 골라 끌어서 조절합니다'
+                        ? t('함수식의 숫자를 골라 끌어서 조절합니다')
                         : branches
-                          ? '후보를 골라 ' + branches.label + '의 위치를 바꿉니다'
-                          : '작도 관계로 위치가 정해진 점입니다'
+                          ? t('후보를 골라 {0}의 위치를 바꿉니다', branches.label)
+                          : t('작도 관계로 위치가 정해진 점입니다')
             }
           >
             {stacked ? (
@@ -293,7 +294,7 @@ export function MotionPicker({
               {stacked && m.local !== 'free' && m.id + ' · '}
               {caption}
             </span>
-            {!local && current && !current.inactive && !current.held && '연동'}
+            {!local && current && !current.inactive && !current.held && t('연동')}
             <ChevronDown aria-hidden />
           </button>
         </DropdownMenuTrigger>
@@ -309,7 +310,7 @@ export function MotionPicker({
           {stacked && (
             <>
               <DropdownMenuLabel>
-                겹친 점 {stack.length}개 <small className="mc-variable">Alt 클릭</small>
+                {t('겹친 점 {0}개 ', stack.length)}<small className="mc-variable">{t('Alt 클릭')}</small>
               </DropdownMenuLabel>
               {stack.map((id) => {
                 const row = source.byId.get(id)
@@ -319,13 +320,13 @@ export function MotionPicker({
                 return (
                   <DropdownMenuItem
                     key={id}
-                    aria-label={id + ' · ' + kindTitle(row) + ' 선택'}
+                    aria-label={t('{0} · {1} 선택', id, kindTitle(row))}
                     className="mc-stack-row"
                     onClick={(e) => pick(id, e.shiftKey || e.ctrlKey || e.metaKey)}
                   >
                     <Check style={{ visibility: id === m.id ? 'visible' : 'hidden' }} />
                     <span>{id}</span>
-                    {hidden && <EyeOff aria-label="인쇄에서 숨김" />}
+                    {hidden && <EyeOff aria-label={t('인쇄에서 숨김')} />}
                     <small className="mc-variable">{kindTitle(row)}</small>
                   </DropdownMenuItem>
                 )
@@ -334,38 +335,38 @@ export function MotionPicker({
             </>
           )}
           <DropdownMenuLabel>
-            {m.id} {m.local === 'free' ? '자유점' : '이동 기준'}
+            {m.id} {m.local === 'free' ? t('자유점') : t('이동 기준')}
           </DropdownMenuLabel>
           {current?.inactive && (
             <div className="mc-constant-hint">
-              지금은 저장한 값으로 이 점을 움직일 수 없어요. 다른 이동 기준을 선택하세요.
+              {t('지금은 저장한 값으로 이 점을 움직일 수 없어요. 다른 이동 기준을 선택하세요.')}
             </div>
           )}
           {!current && (
             <div className="mc-constant-hint">
               {held
-                ? '놓은 위치로 옮길 때 바꿀 상수를 선택하세요. Esc로 취소합니다.'
+                ? t('놓은 위치로 옮길 때 바꿀 상수를 선택하세요. Esc로 취소합니다.')
                 : instant
-                  ? '점을 끌면 이 값이 함께 바뀝니다. 먼저 연결해 수치를 입력할 수도 있어요.'
+                  ? t('점을 끌면 이 값이 함께 바뀝니다. 먼저 연결해 수치를 입력할 수도 있어요.')
                   : constants.length
-                    ? '상수를 선택하면 점을 끌어 그 값을 조절할 수 있어요.'
+                    ? t('상수를 선택하면 점을 끌어 그 값을 조절할 수 있어요.')
                     : branches
-                      ? '도판 위의 번호를 눌러 다른 위치를 고를 수 있어요.'
-                      : '연결된 식과 작도 조건에 따라 위치가 정해져요.'}
+                      ? t('도판 위의 번호를 눌러 다른 위치를 고를 수 있어요.')
+                      : t('연결된 식과 작도 조건에 따라 위치가 정해져요.')}
             </div>
           )}
           <DriveOptions inspect={inspect} m={m} row={row} drive={drive} ins={ins} choose={choose} />
           {current && constants.length > 0 && (
             <>
               <DropdownMenuSeparator />
-              <DropdownMenuLabel>함수 상수 연결</DropdownMenuLabel>
+              <DropdownMenuLabel>{t('함수 상수 연결')}</DropdownMenuLabel>
             </>
           )}
           {constants.map((item) => (
             <DropdownMenuItem
               key={item.variable}
               className="mc-constant"
-              aria-label={[item.curve, ...(item.sections ?? [])].join(' · ') + '의 ' + item.text + ' 연결'}
+              aria-label={t('{0}의 {1} 연결', [item.curve, ...(item.sections ?? [])].join(' · '), item.text)}
               onSelect={() => connect(item)}
             >
               <Variable aria-hidden />
@@ -378,32 +379,32 @@ export function MotionPicker({
           {branches && (
             <DropdownMenuItem onSelect={() => showBranches(true)}>
               <GitFork />
-              {branches.label} 위치 선택
-              <small className="mc-variable">{branches.options.length}곳</small>
+              {t('{0} 위치 선택', branches.label)}
+              <small className="mc-variable">{t('{0}곳', branches.options.length)}</small>
             </DropdownMenuItem>
           )}
           {canPosition && (
             <DropdownMenuItem onSelect={() => position('coordinates')}>
               <LocateFixed />
-              좌표로 이동
+              {t('좌표로 이동')}
             </DropdownMenuItem>
           )}
           {canAdjust && (
             <DropdownMenuItem onSelect={() => position('values')}>
               <SlidersHorizontal />
-              연결값 조절
+              {t('연결값 조절')}
             </DropdownMenuItem>
           )}
           {canHold && (
             <DropdownMenuItem onSelect={() => setHold(true)}>
               <LockKeyholeOpen />
-              {current?.held ? '고정할 점 변경' : '다른 점 고정'}
+              {current?.held ? t('고정할 점 변경') : t('다른 점 고정')}
             </DropdownMenuItem>
           )}
           {canSetDrag && (
             <DropdownMenuItem onSelect={() => position('drag')}>
               <ListChecks />
-              드래그 설정
+              {t('드래그 설정')}
             </DropdownMenuItem>
           )}
           <ReleaseLinks
@@ -417,20 +418,20 @@ export function MotionPicker({
           {rules.visible && (
             <DropdownMenuItem onSelect={() => rules.set(true)}>
               <RelationIcon />
-              작도 조건
+              {t('작도 조건')}
             </DropdownMenuItem>
           )}
           <DropdownMenuItem onSelect={more}>
             <ListPlus />
-            여러 점 선택
+            {t('여러 점 선택')}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={rename}>
             <TextCursorInput />
-            라벨 편집
+            {t('라벨 편집')}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={edit}>
             <PanelRight />
-            {direct ? '작도 편집' : '연결된 요소 보기'}
+            {direct ? t('작도 편집') : t('연결된 요소 보기')}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -438,8 +439,8 @@ export function MotionPicker({
         <button
           type="button"
           className="mc-drive-count"
-          aria-label={m.id + '의 연결값 ' + values.length + '개 조절'}
-          data-ui-hint="" aria-description={'연결값 조절 · ' + values.map((q) => q.name).join(', ')}
+          aria-label={t('{0}의 연결값 {1}개 조절', m.id, values.length)}
+          data-ui-hint="" aria-description={t('연결값 조절 · {0}', values.map((q) => q.name).join(', '))}
           aria-expanded={mode === 'values' && !open}
           onClick={() => position(mode === 'values' ? undefined : 'values')}
         >

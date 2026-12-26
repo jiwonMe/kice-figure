@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {MapObject} from "./map-places.js";
 import type {PinScale, PinBand} from "./pin-scale.js";
 import {niceStep} from "../charts/numeric-axis.js";
@@ -17,7 +18,7 @@ export function makePinScale(m: MapObject, mode: ScaleMode): PinScale {
     : {legend: {fontSize: Math.max(5, fs * 0.69)}, strokeWidth: Math.max(0.45, fs * 0.046)};
   const r = compact(Math.max(fs * 0.83, 1));
   if (mode === "area") {
-    if (order) throw Error("구간 번호만 있는 지점에 값을 입력한 뒤 비례원으로 바꾸세요.");
+    if (order) throw Error(tr('구간 번호만 있는 지점에 값을 입력한 뒤 비례원으로 바꾸세요.'));
     return {...style, mode, referenceValue: max || 100, referenceRadius: r};
   }
   const n = Math.max(3, order);

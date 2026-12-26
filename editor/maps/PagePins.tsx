@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { Circle, CircleDot, ListOrdered, MapPinned, MousePointer2 } from 'lucide-react'
 import { canChangeSymbol, patchPoints, pointSelection, setPointSymbol } from '../../src/maps/pin-selection'
 import { mapGlyphs, type MapPin } from '../../src/maps/world-types'
@@ -21,16 +22,16 @@ export function PinMenu({ tools: t }: { tools: SelectionTools }) {
       {all.every((p) => canChangeSymbol(atlas, p)) && (
         <DropdownMenuItem onSelect={() => editPins(capitals ? 'dot' : 'capital')}>
           {capitals ? <Circle /> : <CircleDot />}
-          {capitals ? '일반 점으로 바꾸기' : '수도 기호로 바꾸기'}
+          {capitals ? tr('일반 점으로 바꾸기') : tr('수도 기호로 바꾸기')}
         </DropdownMenuItem>
       )}
       <DropdownMenuItem onSelect={() => editPins('latin')}>
         <ListOrdered />
-        A, B, C로 기호 붙이기
+        {tr('A, B, C로 기호 붙이기')}
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={() => editPins('select')}>
         <MousePointer2 />
-        지도 지점 모두 선택
+        {tr('지도 지점 모두 선택')}
       </DropdownMenuItem>
     </>
   )
@@ -68,18 +69,18 @@ function PinProperties({
   const ratioMixed = points.some((q) => (q.coreRatio ?? 0.56) !== (pin.coreRatio ?? 0.56))
   const options = mapGlyphs.map((value) => ({ value, label: shapeNames[value] }))
   return (
-    <Section name={single ? '선택한 지점' : '선택한 지점 ' + indices.length + '개'} open>
+    <Section name={single ? tr('선택한 지점') : tr('선택한 지점 {0}개', indices.length)} open>
       {single ? (
         <>
-          <InspectorText name="지점 라벨" value={pin.label} change={(label) => set({ label }, 'label')} />
+          <InspectorText name={tr('지점 라벨')} value={pin.label} change={(label) => set({ label }, 'label')} />
           <Numeric
-            name="지점 경도"
+            name={tr('지점 경도')}
             value={pin.lon}
             bounds={[-180, 180, 0.0001]}
             change={(lon, k) => set({ lon }, k)}
           />
           <Numeric
-            name="지점 위도"
+            name={tr('지점 위도')}
             value={pin.lat}
             bounds={[-90, 90, 0.0001]}
             change={(lat, k) => set({ lat }, k)}
@@ -89,7 +90,7 @@ function PinProperties({
         batch && (
           <div className="science-row">
             <button onClick={() => batch('latin')}>A, B, C</button>
-            <button onClick={() => batch('korean')}>(가), (나)</button>
+            <button onClick={() => batch('korean')}>{tr('(가), (나)')}</button>
             <button onClick={() => batch('jamo')}>㉠, ㉡</button>
           </div>
         )
@@ -97,9 +98,9 @@ function PinProperties({
       {points.every((q) => canChangeSymbol(m, q)) && (
         <>
           <SelectControl
-            label="지점 기호"
+            label={tr('지점 기호')}
             value={shape}
-            options={multiple ? [{ value: '', label: '여러 기호' }, ...options] : options}
+            options={multiple ? [{ value: '', label: tr('여러 기호') }, ...options] : options}
             onChange={(value) => {
               const symbol = mapGlyphs.find((s) => s === value)
               if (symbol) set((q) => setPointSymbol(m, q, symbol))
@@ -107,7 +108,7 @@ function PinProperties({
           />
           {points.every((q) => q.symbol !== 'none') && (
             <Numeric
-              name={sizeMixed ? '첫 지점 반경' : '점 반경'}
+              name={sizeMixed ? tr('첫 지점 반경') : tr('점 반경')}
               value={pin.radius ?? 5}
               bounds={[0.1, 32768, 0.1]}
               change={(radius, k) => set({ radius }, k)}
@@ -115,12 +116,12 @@ function PinProperties({
           )}
           {sizeMixed && points.every((q) => q.symbol !== 'none') && (
             <div className="science-row">
-              <button onClick={() => set({ radius: pin.radius ?? 5 })}>반경을 첫 지점과 같게</button>
+              <button onClick={() => set({ radius: pin.radius ?? 5 })}>{tr('반경을 첫 지점과 같게')}</button>
             </div>
           )}
           {shape === 'capital' && (
             <Numeric
-              name={ratioMixed ? '첫 지점 비율 (%)' : '안쪽 점 비율 (%)'}
+              name={ratioMixed ? tr('첫 지점 비율 (%)') : tr('안쪽 점 비율 (%)')}
               value={mapRound((pin.coreRatio ?? 0.56) * 100)}
               bounds={[0, 100, 1]}
               change={(v, k) => set({ coreRatio: v / 100 }, k)}
@@ -128,7 +129,7 @@ function PinProperties({
           )}
           {shape === 'capital' && ratioMixed && (
             <div className="science-row">
-              <button onClick={() => set({ coreRatio: pin.coreRatio ?? 0.56 })}>안쪽 점을 첫 지점과 같게</button>
+              <button onClick={() => set({ coreRatio: pin.coreRatio ?? 0.56 })}>{tr('안쪽 점을 첫 지점과 같게')}</button>
             </div>
           )}
         </>
@@ -136,7 +137,7 @@ function PinProperties({
       <div className="science-row">
         <button onClick={() => maps.edit(m, base, update, undefined, { pins: indices })}>
           <MapPinned />
-          지도에서 선택 지점 편집
+          {tr('지도에서 선택 지점 편집')}
         </button>
       </div>
     </Section>

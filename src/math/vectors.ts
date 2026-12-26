@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {DOMParser, XMLSerializer, type Element as SvgNode} from "@xmldom/xmldom";
 import {lightRegions} from "./light-svg.js";
 import type {Light} from "./lighting.js";
@@ -46,7 +47,7 @@ function matrix(transform: string | null) {
         break;
       }
       default:
-        throw Error("처리할 수 없는 수학 도면 변환 " + op[1]);
+        throw Error(tr('처리할 수 없는 수학 도면 변환 {0}', op[1]));
     }
   }
   return m;
@@ -74,12 +75,12 @@ function geometry(e: SvgNode) {
       return "M" + [cx - rx, cy] + "A" + [rx, ry, 0, 1, 0, cx + rx, cy] + "A" + [rx, ry, 0, 1, 0, cx - rx, cy] + "Z";
     }
   }
-  throw Error("수학 도면에 지원되지 않는 요소가 있습니다. " + e.tagName);
+  throw Error(tr('수학 도면에 지원되지 않는 요소가 있습니다. {0}', e.tagName));
 }
 function paint(v: string | null, fallback?: string) {
   if (v === null || v === "inherit" || v === "currentColor") return fallback;
   if (v === "none" || v === "transparent") return undefined;
-  if (!/^#[\da-f]{3,8}$/i.test(v) && v !== "black" && v !== "white") throw Error("수학 도면의 색상 값을 확인하세요.");
+  if (!/^#[\da-f]{3,8}$/i.test(v) && v !== "black" && v !== "white") throw Error(tr('수학 도면의 색상 값을 확인하세요.'));
   return v;
 }
 type Style = {fill?: string; stroke?: string; sw: number; opacity: number};
@@ -126,7 +127,7 @@ export function vectors(
   openEnds = false,
   lights?: (Light | undefined)[],
 ) {
-  if (svg.length > 7_500_000) throw Error("수학 도면이 너무 복잡합니다. 곡선이나 음영을 분리하세요.");
+  if (svg.length > 7_500_000) throw Error(tr('수학 도면이 너무 복잡합니다. 곡선이나 음영을 분리하세요.'));
   const doc = new DOMParser().parseFromString(svg, "image/svg+xml"),
     root = doc.documentElement!;
   const lifted = openEnds && liftOpenEnds(root);
@@ -212,9 +213,9 @@ export function vectors(
     const raw = geometry(e);
     if (!raw) return;
     const path = svgpath(raw);
-    if (path.err) throw Error("경로를 해석하지 못했습니다. " + path.err.slice(0, 70));
+    if (path.err) throw Error(tr('경로를 해석하지 못했습니다. {0}', path.err.slice(0, 70)));
     const d = path.matrix(m).round(5).toString();
-    if (/NaN|Infinity/.test(d)) throw Error("도형 좌표의 범위를 확인하세요.");
+    if (/NaN|Infinity/.test(d)) throw Error(tr('도형 좌표의 범위를 확인하세요.'));
     if (targets && key) {
       targets.paths[key] = (targets.paths[key] ?? "") + d;
       return;

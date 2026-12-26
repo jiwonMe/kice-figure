@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { CheckBox } from '@/components/ui/check'
 import { frameKoreaPins, framePins } from '../../../src/maps/map-edit'
 import { koreaPaths } from '../../../src/maps/korea-map'
@@ -18,9 +19,9 @@ type Props = {
   apply: (group: FigureGroupMark) => void
 }
 const sides = [
-  ['top', '위'],
-  ['bottom', '아래'],
-  ['right', '오른쪽'],
+  ['top', t('위')],
+  ['bottom', t('아래')],
+  ['right', t('오른쪽')],
 ] as const
 
 export function SectionDialog({ s, selection: q, creating, apply }: Props) {
@@ -44,14 +45,14 @@ export function SectionDialog({ s, selection: q, creating, apply }: Props) {
     return { map, paths: worldPaths(map) }
   }, [zoom, m, q.from, q.to, s.paths])
   const [reverse, flip] = useState(false)
-  const title = (i: number) => m.pins?.[i]?.label || '지점 ' + (i + 1)
+  const title = (i: number) => m.pins?.[i]?.label || t('지점 {0}', (i + 1))
   const prepare = (inputs: ProfileInput) =>
     sectionSheet(printed.map, q, { ...inputs, place, reverse, guides }, box, printed.paths)
   const options = (
     <div className="el-section-options">
       <div className="el-row">
-        <span>단면도 위치</span>
-        <div role="group" className="el-segment" aria-label="단면도 위치">
+        <span>{t('단면도 위치')}</span>
+        <div role="group" className="el-segment" aria-label={t('단면도 위치')}>
           {sides.map(([v, name]) => (
             <button key={v} aria-pressed={place === v} onClick={() => choose(v)}>
               {name}
@@ -66,17 +67,17 @@ export function SectionDialog({ s, selection: q, creating, apply }: Props) {
           <strong>{title(reverse ? q.from : q.to)}</strong>
           <button onClick={() => flip(!reverse)}>
             <ArrowLeftRight />
-            방향 바꾸기
+            {t('방향 바꾸기')}
           </button>
         </div>
         <div className="el-row">
-          <span>지점 간 거리 약 {elevationValue(q.distance)} km</span>
+          <span>{t('지점 간 거리 약 {0} km', elevationValue(q.distance))}</span>
           <label>
             <CheckBox checked={zoom} onCheckedChange={frame} />
-            측선에 맞춤
+            {t('측선에 맞춤')}
           </label>
           <label>
-            <CheckBox checked={guides} onCheckedChange={connect} />양 끝 연결선
+            <CheckBox checked={guides} onCheckedChange={connect} />{t('양 끝 연결선')}
           </label>
         </div>
       </div>

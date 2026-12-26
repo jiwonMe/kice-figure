@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { dragNote, noteGrips, plateLabel, resizePlate } from '../../src/illustration/bitmap-edit'
 import { plateGeometry } from '../../src/illustration/bitmap-geometry'
 import type { BitmapPlateMark as Plate } from '../../src/illustration/bitmap-types'
@@ -21,11 +22,11 @@ export function bitmapHandles(m: Plate, base: Path): Handle[] {
     x: m.width,
     y: m.height,
     cursor: 'nwse-resize',
-    label: '삽화 크기',
+    label: t('삽화 크기'),
     visual: {
       kind: 'bitmapGrip',
       part: 'resize',
-      tip: '비율 유지 · Shift 자유 조절 · 주석 크기 유지',
+      tip: t('비율 유지 · Shift 자유 조절 · 주석 크기 유지'),
       value: round(m.width) + ' × ' + round(m.height),
     },
     drag: (dx, dy, shift) => {
@@ -47,7 +48,7 @@ export function bitmapHandles(m: Plate, base: Path): Handle[] {
       handles.push({
         x: bounds.x,
         y: bounds.y,
-        label: name + ' 전체 이동',
+        label: t('{0} 전체 이동', name),
         cursor: 'move',
         focus,
         drag: move,
@@ -59,7 +60,7 @@ export function bitmapHandles(m: Plate, base: Path): Handle[] {
           x: bounds.x,
           y: bounds.y,
           value: value(bounds),
-          tip: '선을 끌어 주석 전체 이동 · Shift 한 축',
+          tip: t('선을 끌어 주석 전체 이동 · Shift 한 축'),
         },
       })
     for (const { pt, key, name: title } of noteGrips(m, n)) {
@@ -84,7 +85,7 @@ export function bitmapHandles(m: Plate, base: Path): Handle[] {
           part,
           w: caption ? label.width : undefined,
           h: caption ? label.height : undefined,
-          tip: title + ' 조정 · Shift 방향 고정',
+          tip: t('{0} 조정 · Shift 방향 고정', title),
           value: value(pt),
         },
         drag: (dx, dy, shift) => [[path, dragNote(m, n, key, dx, dy, shift)]],

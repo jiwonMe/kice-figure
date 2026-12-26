@@ -49,6 +49,7 @@ MCP에서 `search_elements`로 앱의 전용 요소를 찾고 `get_element`로 �
 - 원형 손잡이는 점과 회전, 짧은 막대는 길이, 분홍색은 간격을 다룬다. 마우스를 잠시 올려 현재 값과 보조키를 확인한다. 지도는 모서리를 끌면 범례·기호를 함께 확대하고 Shift를 누르면 도곽만 조절한다.
 - 도판을 선택하면 **바로 조절**에서 자주 쓰는 속성이 나타난다. 좌우로 끌면 단계별로 바뀌고, 클릭하면 수치나 계산식을 입력할 수 있다. Alt를 누르면 더 작게, Shift를 누르면 더 크게 움직인다. 우측의 숫자 속성 이름을 우클릭하거나 바로 조절의 **…** 메뉴에서 핀을 눌러 도판 옆에 고정한다. 막대 왼쪽의 점 여섯 개를 끌어 자리를 바꾸거나 두 번 클릭해 선택 영역을 다시 따라가게 한다.
 - **선(L)** 또는 **펜(P)** 으로 점을 찍거나 끝점을 옮길 때, 붉은 윤곽은 선과 가장자리, **×**는 교점을 가리킨다. **Ctrl/⌘**를 누르는 동안 맞춤이 풀린다. 자석 버튼으로 설정을 바꾼다. [두 원과 공통현](https://kice-figure.vercel.app/?math=mathCrossing)에서 P와 Q를 끌어 [교점 맞추기](docs/math.md#선윤곽교점에-점-맞추기)를 시험할 수 있다.
+- **길이 호(Shift+D)** 로 변의 한쪽 끝에서 다른 쪽 끝까지 끈다. 점선 호가 도형 바깥쪽에 생기고 길이를 바로 입력할 수 있다. 그리면서 **Alt**를 누르면 반대쪽에 놓인다. 가운데 손잡이로 높이를 바꾸고 **Shift**를 누른 채 끌면 자동 높이로 돌아간다. 변이 짧으면 글자는 호 바깥에 놓인다.
 - **수학 작도**에서 [점과 선을 작도하고 관계를 유지한 채 움직인다](docs/math.md). 중점은 우클릭해 어느 끝점을 움직일지 고른다. **I → 정사각형 단면**에서 밑면 함수로 입체도형을 만든다.
 - **I → 확률과 통계**에서 행·열 카드, 타일, 공 주머니, 동전, 주사위, 원탁을 넣는다. **+**를 끌어 줄 수를 바꾸고 분홍색 손잡이로 간격을 조절한다. 빈칸도 더블클릭해 입력하고 Tab으로 이동한다. 두 항목을 Shift나 Ctrl/⌘로 선택해 자리를 교환하거나 여러 개를 이동하고 채색한다. [2028 예시 12번](examples/reference/2028-SAMPLE-math_sample-Q12-F01.figure.json) · [21번](examples/reference/2028-SAMPLE-math_sample-Q21-F01.figure.json) · [29번](examples/reference/2028-SAMPLE-math_sample-Q29-F01.figure.json)
 - **I → 빈 등치선 지도**에서 [관측표를 붙여 넣거나 직접 선을 그린다](docs/isolines.md). [실제 지형](docs/isolines.md#실제-지형에서-시작하기)에서 아부오름, 성인봉, 해안분지 등 일곱 지역의 표고와 축척을 불러온다. 등고선과 등온선의 수치·지점·접선, 함몰지 빗금, 방위표, 축척을 캔버스에서 바꿀 수 있다.
@@ -205,6 +206,23 @@ npm run render -- --portable examples/reference/2027-JUN-segyeji-Q05-F01.figure.
 
 누적은 `data[].transform`에서 시작값과 끝값을 만드는 연산이다. 나란한 위치는 `band`가 결정한다. 이 두 결정을 조합하면 한 연도 안에 단독 막대와 누적 막대를 함께 놓을 수 있다. 표준 Vega의 `line`, `symbol`, `rule`, `text`, `group` 등도 같은 문서에 넣을 수 있다. 중첩 그룹 안의 `interval`은 해당 그룹과 상위 그룹의 척도를 참조한다.
 
+### 레이어 혼합 모드
+
+편집기에서 레이어를 하나 이상 선택하고 **레이어 혼합 → 혼합 모드**를 연다.
+기본값인 **Normal · 표준**은 원래 색을 유지한다. 흑백 삽화의 먹선을 살리면서 특정 영역에 색을 입히려면 삽화 위에 연한 색 면을 올려 **Multiply · 곱하기**를 선택한다.
+안쪽 물체끼리 겹친 색을 한 번만 합성하려면 그룹을 만든 다음 그룹의 혼합 모드를 바꾼다.
+
+작성용 JSON에서는 각 표식 또는 그룹에 아래와 같이 지정한다. 생략하면 기존 Vega 인코딩을 유지한다.
+
+~~~json
+{"type":"rect","blendMode":"multiply","encode":{"update":{
+  "x":{"value":16},"y":{"value":20},"width":{"value":100},"height":{"value":36},"fill":{"value":"#aecfff"}
+}}}
+~~~
+
+지원 값은 normal, multiply, screen, overlay, darken, lighten, color-dodge, color-burn, hard-light, soft-light, difference, exclusion, hue, saturation, color, luminosity다.
+그룹 합성까지 보존하려면 내보내기 또는 라이브러리의 renderSVG를 사용한다. SVG를 다른 프로그램에서 열 때에는 CSS mix-blend-mode 지원 여부를 확인한다.
+
 ### 배치를 공유하는 법
 
 아래 명세에서 막대, 격자, 수치 라벨은 같은 척도를 사용한다. 원자료의 `점수`를 바꾸면 막대 끝과 라벨이 함께 움직인다.
@@ -354,7 +372,7 @@ npm run render -- --portable examples/reference/2027-JUN-segyeji-Q05-F01.figure.
 | `electronShell` | `shells:[2,8]`은 껍질별 전자 수다. 원본의 특정 자리만 채우려면 `{"slots":8,"occupied":[0,2,4]}`처럼 적는다. 0번은 위쪽이며 시계 방향으로 센다. 여러 원자·이온은 `atoms`에 나열해 껍질 구성을 공유하거나 원자별로 바꾼다. `charge`에 0이 아닌 정수를 주면 전하에 맞춰 괄호와 위첨자를 그린다. [양이온과 음이온의 전자 배치](examples/reference/2023-CSAT-chem1-Q03-F01.figure.json) |
 | `sarcomere` | 두 Z선 사이 거리를 1로 놓고 한쪽 가는 필라멘트 길이 `thin`(0 초과, 0.5 이하)과 중앙 굵은 필라멘트 길이 `thick`(0~1)을 적는다. 겹침과 측정 경계를 이 비율로 계산한다. `measure`는 기본 `"regions"` 또는 가는 필라멘트 길이를 따로 표시하는 `"filament"`다. [근육 원섬유 마디와 측정선](examples/reference/2023-CSAT-biology1-Q13-F01.figure.json) |
 | `locusTrack` | `sites`에 부위 이름을 순서대로 한 번 선언하고 `rows`에는 그 행에 있는 부위 이름과 유전자 표기만 적는다. `siteLayout`의 시작·간격·폭과 `promoter`의 시작·끝은 행 전체 폭에 대한 비율이다. 부위들은 겹치지 않게 프로모터 앞에, 유전자 표기는 프로모터 뒤에 놓인다. [세 행이 위치를 공유하는 유전자 구간도](examples/reference/2023-CSAT-biology2-Q14-F01.figure.json) |
-| `cladogram` | `tree:[["A","B"],"C"]`에서 문자열은 분류군, 길이 2인 배열은 같은 조상에서 갈라지는 두 자손이다. 나열 순서와 분기 구조로 가지의 접점·끝점을 구한다. [세 분류군의 계통수](examples/reference/2025-CSAT-biology2-Q14-F01.figure.json) |
+| `cladogram` | `tree:[["A","B"],"C"]`에서 문자열은 분류군, 각 배열은 공통 조상에서 갈라지는 둘 이상의 자손을 나타낸다. 분기 순서가 불명확할 때는 같은 배열에 세 자손 이상을 둔다. 기본값은 위로 뻗는 대각선이다. 가로형은 `layout:"horizontal"`로 지정한다. 분기점에서 **같은 분기점에 추가**를 누르면 다분기가 만들어진다. [세 분류군의 계통수](examples/reference/2025-CSAT-biology2-Q14-F01.figure.json) |
 | `nodeLink` | `nodes.data`의 기본 필드는 `id`·`x`·`y`, `edges.data`의 기본 필드는 `source`·`target`·`label`이다. 두 ID를 연결해 원의 경계에서 `gap`만큼 떨어진 화살표를 그린다. `laneOffset`은 진행 방향의 왼쪽으로 옮길 거리이며 음수도 쓸 수 있다. `criticismKey`에 범례와 예시 상자의 위치·크기를 주면 비판 기호 목록과 첫 화살표의 설명을 자료에서 만든다. [갑·을·병의 비판 방향망](examples/reference/2023-CSAT-saengwun-Q19-F01.figure.json) |
 | `setDiagram.legend.membershipLabels` | `true`이면 영역의 `members`와 집합 이름에서 고유·공통 입장 문구를 만든다. 원본 표현이 다른 행에만 `description`을 지정해 덮어쓴다. [세 집합 벤 도표와 입장 범례](examples/reference/2023-JUN-saengwun-Q19-F01.figure.json) |
 

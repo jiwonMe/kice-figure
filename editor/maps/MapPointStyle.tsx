@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { shapeNames, edgeNames } from './pin-names'
 import { SearchSelect } from '@/components/ui/search-select'
 import { setPointSymbol } from '../../src/maps/pin-selection'
@@ -46,12 +47,12 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
     <section className="ms-section">
       <h3>
         <MapPin />
-        지점 표시
+        {t('지점 표시')}
       </h3>
       {s.points.length === 1 && (
         <div className="ms-duo">
           <Measure
-            name="경도"
+            name={t('경도')}
             min={-180}
             max={180}
             step={m.type === 'koreaMap' ? 0.0001 : 0.01}
@@ -59,7 +60,7 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
             onChange={(lon, k) => update({ lon }, k)}
           />
           <Measure
-            name="위도"
+            name={t('위도')}
             min={-90}
             max={90}
             step={m.type === 'koreaMap' ? 0.0001 : 0.01}
@@ -80,7 +81,7 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
               )
             }
           >
-            점
+            {t('점')}
           </button>
           <button
             aria-pressed={!!area}
@@ -88,13 +89,13 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
               update((q) => (q.area ? {} : { area: defaults, fill: 'transparent', strokeWidth: undefined }))
             }
           >
-            타원 영역
+            {t('타원 영역')}
           </button>
         </div>
       )}
       {scaled ? null : area ? (
         <SearchSelect
-          aria-label="영역 표현"
+          aria-label={t('영역 표현')}
           value={edge}
           onValueChange={(next) => {
             const edge = next as Area['edge']
@@ -116,12 +117,12 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
           ))}
         </SearchSelect>
       ) : (
-        <div className="ms-segments ms-glyphs" role="group" aria-label="지점 모양">
+        <div className="ms-segments ms-glyphs" role="group" aria-label={t('지점 모양')}>
           {mapGlyphs.map((symbol) => (
             <button
               type="button"
               key={symbol}
-              aria-label={shapeNames[symbol] + ' 기호'}
+              aria-label={t('{0} 기호', shapeNames[symbol])}
               data-ui-hint="" aria-description={shapeNames[symbol]}
               aria-pressed={symbol === shape}
               onClick={() => update((q) => setPointSymbol(m,q,symbol))}
@@ -134,17 +135,17 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
       {area ? (
         <>
           <div className="ms-duo">
-            <Measure name="가로 반경" value={area.rx} max={m.width} onChange={(rx, k) => setArea({ rx }, k)} />
-            <Measure name="세로 반경" value={area.ry} max={m.height} onChange={(ry, k) => setArea({ ry }, k)} />
+            <Measure name={t('가로 반경')} value={area.rx} max={m.width} onChange={(rx, k) => setArea({ rx }, k)} />
+            <Measure name={t('세로 반경')} value={area.ry} max={m.height} onChange={(ry, k) => setArea({ ry }, k)} />
           </div>
           <Toggle
             checked={!!area.underlay}
             change={(underlay) => update((q) => (q.area ? { area: { ...q.area, underlay } } : {}))}
           >
-            음영 위에 해안선·국경선
+            {t('음영 위에 해안선·국경선')}
           </Toggle>
           <Measure
-            name="회전"
+            name={t('회전')}
             min={-180}
             max={180}
             value={area.angle ?? 0}
@@ -154,12 +155,12 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
         </>
       ) : (
         !hidden && (
-          <Measure name="점 반경" value={point.radius ?? 5} onChange={(radius, k) => update({ radius }, k)} />
+          <Measure name={t('점 반경')} value={point.radius ?? 5} onChange={(radius, k) => update({ radius }, k)} />
         )
       )}
       {shape === 'capital' && !area && (
         <Measure
-          name="안쪽 점 비율"
+          name={t('안쪽 점 비율')}
           unit="%"
           value={mapRound((point.coreRatio ?? 0.56) * 100)}
           min={0}
@@ -170,11 +171,11 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
       {point.leader && !point.card && (
         <>
           <Toggle checked={point.leaderGap !== undefined} change={(v) => update({ leaderGap: v ? 2 : undefined })}>
-            글자 폭에 맞춰 지시선 자르기
+            {t('글자 폭에 맞춰 지시선 자르기')}
           </Toggle>
           {point.leaderGap !== undefined && (
             <Measure
-              name="지시선과 글자 간격"
+              name={t('지시선과 글자 간격')}
               value={point.leaderGap}
               min={0}
               max={80}
@@ -186,20 +187,20 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
       {!hidden && (
         <div className="ms-row">
           <Swatch
-            label="지점 색"
+            label={t('지점 색')}
             color={point.fill ?? (soft ? '#777777' : shape === 'ring' ? '#ffffff' : '#111111')}
             change={(fill) => update({ fill }, 'point-color')}
           />
           {area && !soft && edge !== 'none' && (
             <button className="ms-field" onClick={() => update({ fill: 'transparent' })}>
-              비우기
+              {t('비우기')}
             </button>
           )}
           {soft || edge === 'none' ? (
-            <span>{soft ? '중심 색에서 투명하게' : '영역 내부 색'}</span>
+            <span>{soft ? t('중심 색에서 투명하게') : t('영역 내부 색')}</span>
           ) : (
             <Measure
-              name="기호 선"
+              name={t('기호 선')}
               min={0}
               value={
                 point.strokeWidth ??
@@ -231,7 +232,7 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
             s.change({ ...m, routes })
           }}
         >
-          선택 순서로 경로 연결
+          {t('선택 순서로 경로 연결')}
         </button>
       )}
     </section>

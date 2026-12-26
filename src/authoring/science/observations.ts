@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {signalKeys, withSignalLegend} from "../../charts/signal-legend.js";
 import type {SampleTrace, SignalKnot} from "../../charts/signal-types.js";
 import {printLabelWidth} from "../../print/typography.js";
@@ -24,11 +25,11 @@ export function tableMasks(raw: string, data: number[][]) {
     .toUpperCase()
     .split(/[,\s;，]+/)
     .filter(Boolean);
-  ensure(keys.length <= codes.length, "한 표에서 가릴 수 있는 칸은 14개입니다.");
+  ensure(keys.length <= codes.length, tr('한 표에서 가릴 수 있는 칸은 14개입니다.'));
   const set = new Map<string, string>();
   for (const k of keys) {
     const pos = readAddress(k);
-    ensure(pos && data[pos.row]?.[pos.col] !== undefined, "원자료에 없는 칸입니다. " + k + " 주소를 확인하세요.");
+    ensure(pos && data[pos.row]?.[pos.col] !== undefined, tr('원자료에 없는 칸입니다. {0} 주소를 확인하세요.', k));
     if (!set.has(k)) set.set(k, codes[set.size]);
   }
   return set;
@@ -38,15 +39,15 @@ export function tableMasks(raw: string, data: number[][]) {
 export function observationScale(ys: number[], low = 0, high = 0) {
   const bottom = Math.min(...ys, 0),
     top = Math.max(...ys, 0);
-  ensure(low <= 0 && high >= 0, "측정값 비교의 세로축에는 0이 포함되어야 합니다.");
+  ensure(low <= 0 && high >= 0, tr('측정값 비교의 세로축에는 0이 포함되어야 합니다.'));
   ensure(
     (!low || low <= bottom) && (!high || high >= top),
-    "측정값이 세로축을 벗어납니다. 경계를 0으로 설정하면 자동으로 맞춥니다.",
+    tr('측정값이 세로축을 벗어납니다. 경계를 0으로 설정하면 자동으로 맞춥니다.'),
   );
   const span = (high || top) - (low || bottom) || 1;
   const base = 10 ** Math.floor(Math.log10(span / 5));
   const step = clean(base * ([1, 2, 2.5, 5, 10].find((n) => n * base >= span / 5) ?? 10));
-  ensure(step > 0, "측정값의 단위를 조정하세요.");
+  ensure(step > 0, tr('측정값의 단위를 조정하세요.'));
   const min = low || clean(Math.floor(bottom / step) * step);
   const max = high || clean(Math.ceil(top / step) * step) || (min === 0 ? step * 5 : 0);
   const ticks = [];
@@ -59,7 +60,7 @@ function beside(table: Panel, chart: Panel, stack: boolean): Panel {
   const height = stack ? table.height + 24 + chart.height : Math.max(table.height, chart.height);
   const [t] = table.marks,
     [g] = chart.marks;
-  ensure(t.type === "table" && g.type === "signalPlot", "표와 그래프 배치를 확인하세요.");
+  ensure(t.type === "table" && g.type === "signalPlot", tr('표와 그래프 배치를 확인하세요.'));
   t.x += stack ? (width - table.width) / 2 : 0;
   t.y += stack ? 0 : (height - table.height) / 2;
   g.x += stack ? (width - chart.width) / 2 : width - chart.width;
@@ -95,20 +96,20 @@ export const observations = defineTool({
   scenario: {mask: "B3"},
   draw({data, horizontal, vertical, series, style, layout, mask, low, high, values}) {
     const count = data[0].length - 1;
-    ensure(count >= 1 && count <= 3, "가로축 한 열과 측정값 1~3열을 붙여 넣으세요.");
+    ensure(count >= 1 && count <= 3, tr('가로축 한 열과 측정값 1~3열을 붙여 넣으세요.'));
     const xs = data.map((row) => row[0]),
       ys = data.flatMap((row) => row.slice(1));
     ensure(
       data.flat().every((v) => clean(v) === v && caption(v).length <= 10),
-      "표의 수는 소수점 이하 6자리, 부호를 포함하여 10자까지입니다. 단위를 바꿔 주세요.",
+      tr('표의 수는 소수점 이하 6자리, 부호를 포함하여 10자까지입니다. 단위를 바꿔 주세요.'),
     );
     if (style !== "dots" && layout !== "table")
       ensure(
         xs.every((x, i) => !i || x > xs[i - 1]),
-        "꺾은선과 계단은 가로축이 증가해야 합니다. 순서가 자유로운 자료에는 산점도를 쓰세요.",
+        tr('꺾은선과 계단은 가로축이 증가해야 합니다. 순서가 자유로운 자료에는 산점도를 쓰세요.'),
       );
     const titles = Array.from({length: count}, (_, i) => series[i] || alpha[i]);
-    ensure(new Set(titles).size === count, "계열 이름을 서로 다르게 지정하세요.");
+    ensure(new Set(titles).size === count, tr('계열 이름을 서로 다르게 지정하세요.'));
     const hidden = tableMasks(mask, data);
     const grid = data.map((r, i) => r.map((v, j) => hidden.get(address(i, j)) ?? caption(v)));
     const header = [horizontal, ...titles.map((s) => (count === 1 ? vertical : s + "\n" + vertical))];
@@ -195,7 +196,7 @@ export const observations = defineTool({
       height,
     );
     const mark = graph.marks[0];
-    ensure(mark.type === "signalPlot", "자료 그래프를 확인하세요.");
+    ensure(mark.type === "signalPlot", tr('자료 그래프를 확인하세요.'));
     const pad = Math.ceil(
       Math.max(0, printLabelWidth(vertical, 18) / 2 - 64, ...ticks.map((t) => printLabelWidth(caption(t), 18) - 50)),
     );

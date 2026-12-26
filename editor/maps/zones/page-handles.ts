@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { Handle, Drag } from '../../canvas/gizmo'
 import type { Change, Path } from '../../model'
 import type { MapObject } from '../../../src/maps/map-places'
@@ -24,7 +25,7 @@ export function zoneHandles(m: MapObject, base: Path, z: number, ox: number, oy:
   for (const [i, row] of (m.zones ?? []).entries()) {
     const g = zonePath(m, row)
     if (!g) continue
-    const title = '영역 ' + (i + 1),
+    const title = t('영역 {0}', (i + 1)),
       focus = zoneKey(i)
     const showFor = [focus, ...row.vertices.map((_, j) => zoneKey(i, j))]
     const xs = g.anchors.map((p) => p.x),
@@ -43,7 +44,7 @@ export function zoneHandles(m: MapObject, base: Path, z: number, ox: number, oy:
       width: zoneWidth(row),
       clip: [m.width, m.height] as [number, number],
     }
-    const value = (row.name ? row.name + ' · ' : '') + '꼭짓점 ' + row.vertices.length + '개'
+    const value = t('{0}꼭짓점 {1}개', (row.name ? row.name + ' · ' : ''), row.vertices.length)
     const common = {
       ...at(center),
       focus,
@@ -54,13 +55,13 @@ export function zoneHandles(m: MapObject, base: Path, z: number, ox: number, oy:
       ...common,
       showFor,
       cursor: 'move',
-      label: title + ' 이동',
-      visual: mapGrip('zone', '드래그로 영역 이동 · Shift로 가로 또는 세로 고정', value, geometry),
+      label: t('{0} 이동', title),
+      visual: mapGrip('zone', t('드래그로 영역 이동 · Shift로 가로 또는 세로 고정'), value, geometry),
     })
     outlines.push({
       ...common,
       cursor: 'cell',
-      label: title + ' 경계',
+      label: t('{0} 경계', title),
       click: [],
       grab: (x, y) => {
         const add = insertVertex(m, i, { x: center.x + x, y: center.y + y })
@@ -68,7 +69,7 @@ export function zoneHandles(m: MapObject, base: Path, z: number, ox: number, oy:
         const drag: Drag = (dx, dy, shift) => edits(moveZones(add.next, add.pick, { x: dx, y: dy }, shift))
         return { drag, point: at(add.at) }
       },
-      visual: mapGrip('zoneEdge', '클릭해 꼭짓점 표시 · 경계 더블클릭이나 드래그로 점 추가', value, geometry),
+      visual: mapGrip('zoneEdge', t('클릭해 꼭짓점 표시 · 경계 더블클릭이나 드래그로 점 추가'), value, geometry),
     })
     const move =
       (points: number[]): Drag =>
@@ -82,12 +83,12 @@ export function zoneHandles(m: MapObject, base: Path, z: number, ox: number, oy:
         focus: showFor[j + 1],
         showFor,
         cursor: 'move',
-        label: title + ' 꼭짓점 ' + (j + 1),
+        label: t('{0} 꼭짓점 {1}', title, (j + 1)),
         drag: move([j]),
         jointDrag: { group: focus, index: j, move },
         visual: mapGrip(
           'zoneNode',
-          '드래그해 경계·교점에 맞추기 · Shift 또는 Ctrl/⌘ 클릭으로 여러 점 선택 · 두 번 눌러 모서리 전환',
+          t('드래그해 경계·교점에 맞추기 · Shift 또는 Ctrl/⌘ 클릭으로 여러 점 선택 · 두 번 눌러 모서리 전환'),
           +p.lon.toFixed(4) + '°  ' + +p.lat.toFixed(4) + '°',
           { corner: row.mode === 'straight' || p.corner },
         ),
@@ -117,7 +118,7 @@ export function zoneHandles(m: MapObject, base: Path, z: number, ox: number, oy:
         ),
       visual: mapGrip(
         'zoneInk',
-        (row.pattern ? '돌려서 각도 · 당겨서 간격' : '당겨서 번짐 폭') + ' · Shift로 큰 단위 · Alt로 미세 조절',
+        t('{0} · Shift로 큰 단위 · Alt로 미세 조절', (row.pattern ? t('돌려서 각도 · 당겨서 간격') : t('당겨서 번짐 폭'))),
         dial.value,
         { angle: dial.angle, stem: dial.arm },
       ),

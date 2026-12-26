@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { asDrawnBoundary } from '../../../src/maps/boundaries/drawn'
 import {
   branchRoute,
@@ -74,7 +75,7 @@ export function routeActions({ m, selected, select, change, notify }: Props) {
     const result = branchRoute(m, index, inner[0])
     if (!result) return
     change(result.map, ['pin:' + result.pin])
-    notify('두 구간이 같은 분기점을 공유합니다. 노선을 그릴 때 이 점에 끝을 붙일 수 있습니다.')
+    notify(t('두 구간이 같은 분기점을 공유합니다. 노선을 그릴 때 이 점에 끝을 붙일 수 있습니다.'))
   }
   function reverse() {
     if (row)
@@ -87,7 +88,7 @@ export function routeActions({ m, selected, select, change, notify }: Props) {
     if (!row) return
     if (!points.length || all) change(removeRoute(m, index), [])
     else if (inner.length) update(withoutSites(row, inner), [])
-    else notify('출발점과 도착점은 노선을 유지한 채 옮길 수 있습니다. 전체를 지우려면 노선 삭제를 누르세요.')
+    else notify(t('출발점과 도착점은 노선을 유지한 채 옮길 수 있습니다. 전체를 지우려면 노선 삭제를 누르세요.'))
   }
   function nudge(dx: number, dy: number) {
     if (!pick || !points.length) return
@@ -97,7 +98,7 @@ export function routeActions({ m, selected, select, change, notify }: Props) {
   function insert(index: number, q: MapPoint, corner = false) {
     const r = m.routes?.[index]
     const added = r && insertSite(m, r, q, corner)
-    if (!added) return notify('이 구간에는 경유점을 추가할 수 없습니다.')
+    if (!added) return notify(t('이 구간에는 경유점을 추가할 수 없습니다.'))
     change(setRoute(m, index, added.route), [], undefined, { route: index, points: [added.index] })
   }
   function selectAll() {

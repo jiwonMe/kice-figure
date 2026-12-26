@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {arrangePairs} from "./pair-edit.js";
 import {cellGrid, editTableLine, pack, type CellGrid, type TableSlot} from "../table-compose.js";
 import type {TableMark} from "../table-types.js";
@@ -9,7 +10,7 @@ function validLines(grid: CellGrid, axis: TableAxis, indices: number[]) {
   const count = axis === "row" ? grid.rows.length : grid.columns.length;
   const list = [...new Set(indices)].sort((a, b) => a - b);
   if (!list.length || list.some((i) => !Number.isInteger(i) || i < 0 || i >= count))
-    throw Error("행이나 열을 먼저 선택하세요.");
+    throw Error(t('행이나 열을 먼저 선택하세요.'));
   return {list, count};
 }
 
@@ -21,7 +22,7 @@ function ensureSize(g: CellGrid, axis: TableAxis, extra: number) {
       (axis === "row" ? g.columns.length : g.rows.length) >
     65536
   )
-    throw Error("표가 너무 큽니다. 추가할 개수를 줄여 주세요.");
+    throw Error(t('표가 너무 큽니다. 추가할 개수를 줄여 주세요.'));
 }
 
 export function changeTracks(
@@ -35,14 +36,14 @@ export function changeTracks(
   const {list, count} = validLines(grid, axis, indices);
   let next = mark;
   if (action === "delete") {
-    if (list.length >= count) throw Error("표에는 최소 한 행과 한 열이 필요합니다.");
+    if (list.length >= count) throw Error(t('표에는 최소 한 행과 한 열이 필요합니다.'));
     if (mark.pairs) {
       const order = Array.from({length: count}, (_, i) => i).filter((i) => !list.includes(i));
       next = arrangePairs(mark, grid, axis, order);
     } else for (let j = list.length - 1; j >= 0; j--) next = editTableLine(next, axis, list[j], true);
     return {mark: next, indices: [Math.min(count - list.length - 1, list[0])]};
   }
-  if (!Number.isInteger(n) || n < 1 || n > 100) throw Error("추가할 개수는 1~100 사이로 입력하세요.");
+  if (!Number.isInteger(n) || n < 1 || n > 100) throw Error(t('추가할 개수는 1~100 사이로 입력하세요.'));
   ensureSize(grid, axis, n);
   const at = action === "before" ? list[0] : list.at(-1)! + 1;
   if (mark.pairs) {
@@ -70,7 +71,7 @@ function arrange(mark: TableMark, g: CellGrid, axis: TableAxis, order: number[],
     for (let j = 1; j < c[span]; j++) {
       const next = positions.get(start + j)!;
       if (next.length !== dest.length || next.some((v, i) => v !== dest[i] + j))
-        throw Error("병합된 부분을 모두 포함하거나 병합을 해제하세요.");
+        throw Error(t('병합된 부분을 모두 포함하거나 병합을 해제하세요.'));
     }
     for (const at of dest) slots.push({...c, [axis]: at});
   }
@@ -101,9 +102,9 @@ export function moveTracks(mark: TableMark, axis: TableAxis, indices: number[], 
   const {list, count} = validLines(g, axis, indices);
   const selected = new Set(list);
   if (!Number.isInteger(destination) || destination < 0 || destination > count)
-    throw Error("표 안의 경계에 놓아 주세요.");
+    throw Error(t('표 안의 경계에 놓아 주세요.'));
   if (mark.choices && axis === "row" && Math.min(list[0], destination) < choiceStart(mark.choices))
-    throw Error("선택지 머리글은 첫 행에 두세요.");
+    throw Error(t('선택지 머리글은 첫 행에 두세요.'));
   const order = Array.from({length: count}, (_, i) => i).filter((i) => !selected.has(i));
   const at = destination - list.filter((k) => k < destination).length;
   order.splice(at, 0, ...list);

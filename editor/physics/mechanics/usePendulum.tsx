@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { PointerEvent } from 'react'
 import {
   Circle,
@@ -83,20 +84,20 @@ export function usePendulum({ doc, id, z, svg, enabled, focusPart, editPart }: P
     <div
       className="float plot-ink swing-ink"
       role="group"
-      aria-label="진자 도구"
+      aria-label={t('진자 도구')}
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div className="plot-ink-row">
         {(
           [
-            ['solid', '실선 추', Circle],
-            ['ghost', '점선 추', CircleDashed],
+            ['solid', t('실선 추'), Circle],
+            ['ghost', t('점선 추'), CircleDashed],
           ] as const
         ).map(([key, label, Icon]) => (
           <button
             key={key}
             data-ui-hint=""
-            aria-label={label + ' 놓기'}
+            aria-label={t('{0} 놓기', label)}
             aria-pressed={mode === key}
             onClick={() => {
               leave()
@@ -109,19 +110,19 @@ export function usePendulum({ doc, id, z, svg, enabled, focusPart, editPart }: P
         ))}
         <i />
         <button
-          data-ui-hint="" aria-description="회전축 바로 아래에 점선 추 놓기"
-          aria-label="최저점에 추 놓기"
+          data-ui-hint="" aria-description={t('회전축 바로 아래에 점선 추 놓기')}
+          aria-label={t('최저점에 추 놓기')}
           onClick={() => {
             finish()
             place(0)
           }}
         >
           <ArrowDownToLine />
-          <span>최저점</span>
+          <span>{t('최저점')}</span>
         </button>
         <button
-          data-ui-hint="" aria-description="선택한 추와 대칭인 위치에 점선 추 놓기"
-          aria-label="대칭 위치에 추 놓기"
+          data-ui-hint="" aria-description={t('선택한 추와 대칭인 위치에 점선 추 놓기')}
+          aria-label={t('대칭 위치에 추 놓기')}
           disabled={!pos.angle}
           onClick={() => {
             finish()
@@ -129,11 +130,11 @@ export function usePendulum({ doc, id, z, svg, enabled, focusPart, editPart }: P
           }}
         >
           <FlipHorizontal2 />
-          <span>대칭</span>
+          <span>{t('대칭')}</span>
         </button>
         <button
-          data-ui-hint="" aria-description="양 끝의 추 사이에 원호 그리기"
-          aria-label="원호 궤적 전환"
+          data-ui-hint="" aria-description={t('양 끝의 추 사이에 원호 그리기')}
+          aria-label={t('원호 궤적 전환')}
           disabled={!m.arc && !m.positions.some((q) => q.angle !== pos.angle)}
           aria-pressed={!!m.arc}
           onClick={() => {
@@ -142,36 +143,36 @@ export function usePendulum({ doc, id, z, svg, enabled, focusPart, editPart }: P
           }}
         >
           <Spline />
-          <span>궤적</span>
+          <span>{t('궤적')}</span>
         </button>
         <button
-          data-ui-hint="" aria-description="선택한 추의 실 길이 표기"
-          aria-label="실 길이 표기 전환"
+          data-ui-hint="" aria-description={t('선택한 추의 실 길이 표기')}
+          aria-label={t('실 길이 표기 전환')}
           aria-pressed={!!pos.measure}
           onClick={() => toggleDetail('measure')}
         >
           <Ruler />
-          <span>길이</span>
+          <span>{t('길이')}</span>
         </button>
         <button
-          data-ui-hint="" aria-description="수직선과 실 사이의 각도"
-          aria-label="추 각도 표기 전환"
+          data-ui-hint="" aria-description={t('수직선과 실 사이의 각도')}
+          aria-label={t('추 각도 표기 전환')}
           disabled={!pos.angle && !pos.angleMark}
           aria-pressed={!!pos.angleMark}
           onClick={() => toggleDetail('angleMark')}
         >
           <ChartNoAxesCombined />
-          <span>각도</span>
+          <span>{t('각도')}</span>
         </button>
         {mode && (
-          <button className="plot-submit" aria-label="진자 배치 완료" data-ui-hint="" aria-description="배치 마치기" onClick={finish}>
+          <button className="plot-submit" aria-label={t('진자 배치 완료')} data-ui-hint="" aria-description={t('배치 마치기')} onClick={finish}>
             <Check />
           </button>
         )}
       </div>
       {mode && (
         <div className="plot-ink-row plot-style">
-          <small>방향 클릭 · Shift 15°씩 · Ctrl/⌘ 정밀 배치 · Alt 연속 배치 · 우클릭 완료</small>
+          <small>{t('방향 클릭 · Shift 15°씩 · Ctrl/⌘ 정밀 배치 · Alt 연속 배치 · 우클릭 완료')}</small>
         </div>
       )}
     </div>

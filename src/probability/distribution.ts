@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {TableCell, TableMark, TableRow} from "../charts/table-types.js";
 const fixed = (x: number, d: number) => Number(x.toFixed(d));
 export const normalHead = ["$z$", "$\\mathrm{P}(0\\leq Z\\leq z)$"];
@@ -5,7 +6,7 @@ export const normalHead = ["$z$", "$\\mathrm{P}(0\\leq Z\\leq z)$"];
 /** Area between 0 and z. Integrate the density directly, avoiding subtraction
  * from a rounded CDF. At z >= 9 the unrepresented tail is below 2e-19. */
 export function normalArea(z: number) {
-  if (!Number.isFinite(z) || z < 0) throw Error("z는 0 이상의 수를 입력하세요.");
+  if (!Number.isFinite(z) || z < 0) throw Error(tr('z는 0 이상의 수를 입력하세요.'));
   if (z >= 9) return 0.5;
   const n = Math.max(32, Math.ceil(z * 48) * 2),
     step = z / n;
@@ -46,13 +47,13 @@ export function normalSettings(m: TableMark) {
   return {body, labels, digits, start, step, regular, matches, valid};
 }
 export function normalRows(values: readonly string[], digits: number, rows: TableRow[] = []): TableRow[] {
-  if (!Number.isInteger(digits) || digits < 1 || digits > 6) throw Error("확률의 소수 자릿수는 1~6으로 고릅니다.");
-  if (!values.length || values.length > 40) throw Error("z값을 1~40개 입력하세요.");
+  if (!Number.isInteger(digits) || digits < 1 || digits > 6) throw Error(tr('확률의 소수 자릿수는 1~6으로 고릅니다.'));
+  if (!values.length || values.length > 40) throw Error(tr('z값을 1~40개 입력하세요.'));
   return [
     rows[0] ?? {cells: [...normalHead]},
     ...values.map((v, i) => {
       const row = rows[i + 1];
-      if (!/^(?:\d+\.?\d*|\.\d+)$/.test(v)) throw Error(i + 1 + "번째 z값에 0 이상의 소수를 입력하세요.");
+      if (!/^(?:\d+\.?\d*|\.\d+)$/.test(v)) throw Error(tr('{0}번째 z값에 0 이상의 소수를 입력하세요.', i + 1));
       const p = normalArea(Number(v)).toFixed(digits);
       return {...row, cells: [write(row?.cells[0], v), write(row?.cells[1], p)]};
     }),

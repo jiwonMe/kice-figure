@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import {
   CodeXml,
   FunctionSquare,
@@ -38,7 +39,7 @@ function Links({ ids, choose }: { ids: string[]; choose: Actions['choose'] }) {
         <button
           type="button"
           key={id}
-          data-ui-hint={id + ' 선택'}
+          data-ui-hint={t('{0} 선택', id)}
           onPointerEnter={() => highlight(id)}
           onFocus={() => highlight(id)}
           onBlur={() => highlight()}
@@ -83,28 +84,28 @@ export function SelectionPanel({
   return (
     <>
       {!single && (
-        <Section name="선택한 요소" icon={Layers3} summary={ids.length + '개'}>
+        <Section name={t('선택한 요소')} icon={Layers3} summary={t('{0}개', ids.length)}>
           <Links ids={ids} choose={choose} />
           {construct && (
-            <button className="ms-construct" data-property-name="선택으로 작도" onClick={construct}>
-              <DraftingCompass /> 선택으로 작도 <ChevronRight />
+            <button className="ms-construct" data-property-name={t('선택으로 작도')} onClick={construct}>
+              <DraftingCompass />{t(' 선택으로 작도 ')}<ChevronRight />
             </button>
           )}
           {canBoundFill(s, ids) ? (
             <>
               <div className="km-actions">
                 <button className="km-primary" disabled={!fill || d.busy} onClick={fill}>
-                  선택한 선으로 채우기
+                  {t('선택한 선으로 채우기')}
                 </button>
               </div>
               <p>
                 {fill
-                  ? '선택한 선만 경계로 사용합니다. 안쪽의 다른 선과 좌표축은 무시합니다.'
-                  : '색칠할 영역 안쪽을 클릭하세요.'}
+                  ? t('선택한 선만 경계로 사용합니다. 안쪽의 다른 선과 좌표축은 무시합니다.')
+                  : t('색칠할 영역 안쪽을 클릭하세요.')}
               </p>
             </>
           ) : (
-            <p>우클릭으로 선택한 점을 잇거나 중점과 원 등을 만들 수 있어요.</p>
+            <p>{t('우클릭으로 선택한 점을 잇거나 중점과 원 등을 만들 수 있어요.')}</p>
           )}
         </Section>
       )}
@@ -119,13 +120,13 @@ export function SelectionPanel({
       )}
 
       {single && graph && (
-        <Section name="함수식과 정의역" icon={FunctionSquare} summary={unquote(q.positional[0])} keepMounted>
+        <Section name={t('함수식과 정의역')} icon={FunctionSquare} summary={unquote(q.positional[0])} keepMounted>
           <FunctionForm model={formula} busy={d.busy} />
         </Section>
       )}
       {single && location && (
         <Section
-          name="위치와 조건"
+          name={t('위치와 조건')}
           icon={LocateFixed}
           summary={connected ? parents.join(' · ') : shape.map((q) => q.value).join(', ')}
           keepMounted
@@ -141,7 +142,7 @@ export function SelectionPanel({
           ))}
           {connected && (
             <div className="ms-related">
-              <span>연결</span>
+              <span>{t('연결')}</span>
               <Links ids={parents} choose={choose} />
             </div>
           )}
@@ -149,16 +150,16 @@ export function SelectionPanel({
             <div className="ms-quick ms-derived" data-property-actions="">
               <button onClick={() => source(q.index)}>
                 <CodeXml />
-                원문에서 조건 보기
+                {t('원문에서 조건 보기')}
               </button>
             </div>
           )}
         </Section>
       )}
-      {single && !location && <Values name="모양과 크기" icon={Settings2} values={shape} />}
+      {single && !location && <Values name={t('모양과 크기')} icon={Settings2} values={shape} />}
       <Appearance draft={d} rows={rows} numbers={dials} switches={switches} />
       {related && !location && (
-        <Section name="연결된 요소" icon={Link2} summary={parents.join(' · ')}>
+        <Section name={t('연결된 요소')} icon={Link2} summary={parents.join(' · ')}>
           <Links ids={parents} choose={choose} />
         </Section>
       )}
@@ -166,7 +167,7 @@ export function SelectionPanel({
         <div className="ms-quick ms-derived" data-property-actions="">
           <button onClick={() => source(q.index)}>
             <CodeXml />
-            원문에서 조건 보기
+            {t('원문에서 조건 보기')}
           </button>
         </div>
       )}

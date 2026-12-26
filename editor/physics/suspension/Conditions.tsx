@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { memo, type ReactNode } from 'react'
 import {
   ArrowLeftRight,
@@ -60,20 +61,20 @@ function RoadChoice({ m, change }: { m: Lab; change: Change }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         className="lab-select"
-        aria-label="노면 선택"
-        data-property-name="노면 선택"
+        aria-label={t('노면 선택')}
+        data-property-name={t('노면 선택')}
         data-property-kind="choice"
-        data-property-value={roads[m.road]}
+        data-property-value={t(roads[m.road])}
       >
         <RoadIcon road={m.road} />
-        <span>{roads[m.road]}</span>
+        <span>{t(roads[m.road])}</span>
         <ChevronDown />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="lab-menu" aria-label="노면 종류">
+      <DropdownMenuContent align="start" className="lab-menu" aria-label={t('노면 종류')}>
         {(Object.keys(roads) as Road[]).map((key) => (
           <DropdownMenuItem key={key} onSelect={() => change({ road: key })}>
             <RoadIcon road={key} />
-            {roads[key]}
+            {t(roads[key])}
             {m.road === key && <Check className="ml-auto" />}
           </DropdownMenuItem>
         ))}
@@ -111,23 +112,23 @@ export const Conditions = memo(function Conditions({ m, initial, page, change, t
       field === 'dampingRatio' || +value.toFixed(2) !== value ? 3 : step < 1 || !Number.isInteger(value) ? 2 : 0
     const note =
       field === 'mass'
-        ? '한 바퀴'
+        ? t('한 바퀴')
         : field !== 'dampingRatio'
           ? undefined
           : value === 0
-            ? '무감쇠'
+            ? t('무감쇠')
             : value === 1
-              ? '임계 감쇠'
+              ? t('임계 감쇠')
               : value > 1
-                ? '과감쇠'
-                : '부족 감쇠'
+                ? t('과감쇠')
+                : t('부족 감쇠')
     return (
       <LabDial
         key={field}
         {...{ field, unit, min, max, step, value, digits, note }}
-        name={fieldLabel(field, m)}
+        name={t(fieldLabel(field, m))}
         initial={initial[field]}
-        description={field === 'mass' ? '한 바퀴가 받치는 차체 질량' : undefined}
+        description={field === 'mass' ? t('한 바퀴가 받치는 차체 질량') : undefined}
         reference={
           m.compare && (field === 'mass' || field === 'stiffness' || field === 'dampingRatio')
             ? m.reference[field]
@@ -144,50 +145,50 @@ export const Conditions = memo(function Conditions({ m, initial, page, change, t
       page={page}
       tabs={tabs}
       reset={() => change(inputs)}
-      description="차량과 주행 조건, 비교 기준을 원래대로 복원"
+      description={t('차량과 주행 조건, 비교 기준을 원래대로 복원')}
       options={[
-        option('차량 설정만', vehicleName(initial), car),
-        option('주행 조건만', roads[road] + ' · ' + speed + ' km/h', route),
-        option('비교 기준만', compare ? vehicleName(initial.reference) : '비교 해제', comparison),
-        option('전체 설정 초기화', '그래프와 도판 구성 포함', { ...inputs, view, layout, output }),
+        option(t('차량 설정만'), t(vehicleName(initial)), car),
+        option(t('주행 조건만'), t(roads[road]) + ' · ' + speed + ' km/h', route),
+        option(t('비교 기준만'), compare ? t(vehicleName(initial.reference)) : t('비교 해제'), comparison),
+        option(t('전체 설정 초기화'), t('그래프와 도판 구성 포함'), { ...inputs, view, layout, output }),
       ]}
     >
-      <Section name="차량 설정" icon={CarFront} summary={vehicle} keepMounted>
+      <Section name={t('차량 설정')} icon={CarFront} summary={t(vehicle)} keepMounted>
         <div
           className="lab-preset"
-          data-property-name="차량 유형"
+          data-property-name={t('차량 유형')}
           data-property-kind="choice"
-          data-property-value={vehicle}
+          data-property-value={t(vehicle)}
         >
           <SearchSelect
-            aria-label="차량 설정"
+            aria-label={t('차량 설정')}
             className="lab-select"
             value={vehicle}
             onValueChange={(name) => change(vehicles[name as keyof typeof vehicles])}
           >
-            {vehicle === '사용자 설정' && <option disabled>사용자 설정</option>}
+            {vehicle === '사용자 설정' && <option disabled value="사용자 설정">{t('사용자 설정')}</option>}
             {Object.keys(vehicles).map((name) => (
-              <option key={name}>{name}</option>
+              <option key={name} value={name}>{t(name)}</option>
             ))}
           </SearchSelect>
         </div>
         <div className="lab-stack">{carFields.map(dial)}</div>
       </Section>
-      <Section name="주행 조건" icon={Route} summary={roads[m.road] + ' · ' + m.speed + ' km/h'} keepMounted>
+      <Section name={t('주행 조건')} icon={Route} summary={t(roads[m.road]) + ' · ' + m.speed + ' km/h'} keepMounted>
         <RoadChoice m={m} change={change} />
         <div className="lab-stack">{driving.map(dial)}</div>
       </Section>
-      <Section name="기준과 비교" icon={GitCompare} summary={m.compare ? reference : '꺼짐'} keepMounted>
+      <Section name={t('기준과 비교')} icon={GitCompare} summary={m.compare ? t(reference) : t('꺼짐')} keepMounted>
         <div className="lab-comparison-row">
-          <span>{m.compare ? reference : '기준 차량 표시'}</span>
+          <span>{m.compare ? t(reference) : t('기준 차량 표시')}</span>
           <button
             role="switch"
             className="lab-switch"
             aria-checked={m.compare}
-            aria-label="기준과 비교"
-            data-property-name="기준 차량 표시"
+            aria-label={t('기준과 비교')}
+            data-property-name={t('기준 차량 표시')}
             data-property-kind="flag"
-            data-property-value={m.compare ? '켜짐' : '꺼짐'}
+            data-property-value={m.compare ? t('켜짐') : t('꺼짐')}
             onClick={() => change({ compare: !m.compare })}
           >
             <i />
@@ -197,7 +198,7 @@ export const Conditions = memo(function Conditions({ m, initial, page, change, t
           <>
             <LabComparison
               rows={carFields.map((field) => ({
-                name: field === 'mass' ? '질량 (kg)' : field === 'stiffness' ? '강성 (kN/m)' : '감쇠비',
+                name: field === 'mass' ? t('질량 (kg)') : field === 'stiffness' ? t('강성 (kN/m)') : t('감쇠비'),
                 reference: String(m.reference[field]),
                 current: String(m[field]),
                 restore: () => change({ [field]: m.reference[field] }),
@@ -206,12 +207,12 @@ export const Conditions = memo(function Conditions({ m, initial, page, change, t
             <div className="lab-buttons" data-property-actions="">
               <button disabled={same} onClick={() => change({ reference: suspensionOf(m) })}>
                 {same ? <Check /> : <ScanLine />}
-                {same ? '현재 차량이 기준입니다' : '현재 차량을 기준으로'}
+                {same ? t('현재 차량이 기준입니다') : t('현재 차량을 기준으로')}
               </button>
               {!same && (
                 <button
-                  aria-label="차량 조건 맞바꾸기"
-                  data-ui-hint="현재 차량과 기준 차량 맞바꾸기"
+                  aria-label={t('차량 조건 맞바꾸기')}
+                  data-ui-hint={t('현재 차량과 기준 차량 맞바꾸기')}
                   onClick={() => change({ ...m.reference, reference: suspensionOf(m) })}
                 >
                   <ArrowLeftRight />
@@ -220,8 +221,8 @@ export const Conditions = memo(function Conditions({ m, initial, page, change, t
               {reference !== '기본형' && (
                 <button
                   onClick={() => change({ reference: { ...vehicles['기본형'] } })}
-                  data-ui-hint="기본형을 비교 기준으로"
-                  aria-label="기본형을 비교 기준으로"
+                  data-ui-hint={t('기본형을 비교 기준으로')}
+                  aria-label={t('기본형을 비교 기준으로')}
                 >
                   <CornerDownLeft />
                 </button>

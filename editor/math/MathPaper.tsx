@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { usePointLinks } from './PointLinks'
 import { canEditLabel, labelPosition } from './labelEditing'
 import { SnapOverlay, snapCaption } from '../canvas/snapping/SnapOverlay'
@@ -248,14 +249,14 @@ export function MathPaper(props: Props) {
               measure(seedReadout(coordinates(frame, r.scene).world(seeds[handle.id])))
             if (typeof dsl !== 'string' && r.motion)
               measure(
-                r.motion.distance < 0.001 && !r.motion.choose ? '이 방향으로는 이동할 수 없어요' : r.motion.detail,
+                r.motion.distance < 0.001 && !r.motion.choose ? tr('이 방향으로는 이동할 수 없어요') : r.motion.detail,
               )
             alert('')
           }
         },
         (e) => {
           if (seq === version.current)
-            alert(possiblyClipped(e) ? '놓으면 필요한 여백을 확인합니다' : '이 위치에서는 작도할 수 없어요')
+            alert(possiblyClipped(e) ? tr('놓으면 필요한 여백을 확인합니다') : tr('이 위치에서는 작도할 수 없어요'))
         },
       )
       .finally(() => {
@@ -283,7 +284,7 @@ export function MathPaper(props: Props) {
         const changed = await commit({ dsl: result.dsl, ids })
         if (direct && changed && ids.some((id) => !src.byId.has(id))) select(ids)
       } else if (result.motion?.distance !== undefined && result.motion.distance < 0.001)
-        props.warn('이 방향으로는 움직이지 않습니다. 표시된 경로나 다른 이동 기준을 선택하세요.')
+        props.warn(tr('이 방향으로는 움직이지 않습니다. 표시된 경로나 다른 이동 기준을 선택하세요.'))
     } catch (e) {
       if (current() && frame && e instanceof DiagramError) {
         const dsl = typeof value === 'string' ? value : e.proposed
@@ -448,7 +449,7 @@ export function MathPaper(props: Props) {
     }
     if (tool !== 'select') {
       if (!c) {
-        props.warn('작도 영역을 먼저 설정하세요.')
+        props.warn(tr('작도 영역을 먼저 설정하세요.'))
         return
       }
       pick(worldPoint(e, p, h))
@@ -550,14 +551,14 @@ export function MathPaper(props: Props) {
       !functionConstants(src, h.id).length
     ) {
       if (finish) {
-        props.warn('이 점은 고정된 식과 조건으로 결정됩니다. 연결된 경로나 함수식을 편집하세요.')
+        props.warn(tr('이 점은 고정된 식과 조건으로 결정됩니다. 연결된 경로나 함수식을 편집하세요.'))
         stop()
       }
       return
     }
     if (!c) {
       if (finish) {
-        props.warn('기준점이 없는 도면입니다. 먼저 작도 영역을 지정하세요.')
+        props.warn(tr('기준점이 없는 도면입니다. 먼저 작도 영역을 지정하세요.'))
         stop()
       }
       return
@@ -785,7 +786,7 @@ export function MathPaper(props: Props) {
         ref={paper}
         {...gripHint.events}
         className="mc-surface"
-        aria-label={direct ? '도판 수학 손잡이' : '수학 작도판'}
+        aria-label={direct ? tr('도판 수학 손잡이') : tr('수학 작도판')}
         viewBox={'0 0 ' + scene.width + ' ' + scene.height}
         onPointerDown={down}
         onPointerMove={(e) => update(e)}
@@ -981,7 +982,7 @@ export function MathPaper(props: Props) {
             const held = waitingForConstant?.ids[0] === selectedPoint.id && waitingForConstant
             if (held) void submitEdit({ ...held, constant: item }, [selectedPoint.id], selectedPoint.id)
             else {
-              prefer(selectedPoint.id, '변수 ' + item.variable)
+              prefer(selectedPoint.id, tr('변수 {0}', item.variable))
               void submitEdit(connectConstant(output.dsl, item), [selectedPoint.id])
             }
           }}
@@ -1066,10 +1067,10 @@ function LabelInput({
     <input
       className="mc-inline"
       data-slot="math-label"
-      aria-label="작도 라벨 수정"
+      aria-label={tr('작도 라벨 수정')}
       autoFocus
       value={text}
-      placeholder="A 또는 $x^2$"
+      placeholder={tr('A 또는 $x^2$')}
       autoComplete="off"
       spellCheck={false}
       onChange={(e) => change(e.target.value)}

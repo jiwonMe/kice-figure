@@ -216,7 +216,7 @@ async function sample({x, y, map, math, wheel, property, paper, ink, direction, 
 
 async function measure(browser, name) {
   const test = cases[name];
-  const context = await browser.newContext({viewport: {width: 1390, height: 935}, deviceScaleFactor: dpr});
+  const context = await browser.newContext({locale: "ko-KR", viewport: {width: 1390, height: 935}, deviceScaleFactor: dpr});
   try {
     const page = await context.newPage();
     page.setDefaultTimeout(largeImage ? 30000 : 12000);

@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {FieldAnchor, FieldDiagramMark, FieldPoint, FieldVector, FieldWire, FieldRegion} from "./field-types.js";
 import type {Path} from "../../workspace/figure-path.js";
 import type {Sheet} from "../../workspace/sheet.js";
@@ -125,9 +126,9 @@ export function momentSheet(r: FieldRegion, path: Path): Sheet {
       const result = values.slice();
       for (const [j, line] of matrix.entries())
         for (const [i, raw] of line.entries()) {
-          if (i + col >= w || j + row >= h) throw Error("현재 자성체의 범위를 벗어났습니다.");
+          if (i + col >= w || j + row >= h) throw Error(t('현재 자성체의 범위를 벗어났습니다.'));
           const value = raw.trim() ? Number(raw) : null;
-          if (value !== null && !Number.isFinite(value)) throw Error("각도 또는 빈칸을 입력하세요.");
+          if (value !== null && !Number.isFinite(value)) throw Error(t('각도 또는 빈칸을 입력하세요.'));
           result[(j + row) * w + i + col] = value;
         }
       return [[[...path, "moments"], result]];

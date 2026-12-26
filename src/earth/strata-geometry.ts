@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {faultGeometry, type FaultLayout} from "./strata-fault.js";
 import type {Horizon, Intrusion, RockFragment, StrataMark} from "./strata-types.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
@@ -35,7 +36,7 @@ function extrema(a: number, b: number, u: number, v: number) {
 export function horizonLayout(profile: Horizon, width: number) {
   const controls = [point(0, profile.y), ...(profile.points ?? []), point(width, profile.endY ?? profile.y)];
   if (controls.length > 1026 || controls.some((p, i) => i && p.x - controls[i - 1].x < 1e-7))
-    throw Error("경계점은 왼쪽부터 단면 너비 안에 차례로 놓아 주세요.");
+    throw Error(tr('경계점은 왼쪽부터 단면 너비 안에 차례로 놓아 주세요.'));
   const slopes = controls.slice(1).map((q, i) => (q.y - controls[i].y) / (q.x - controls[i].x));
   const tangents = controls.map((_, i) => {
     const a = slopes[i - 1] ?? slopes[0],
@@ -46,7 +47,7 @@ export function horizonLayout(profile: Horizon, width: number) {
     period = profile.wavelength ?? width / 8,
     freq = wave ? (2 * Math.PI) / period : 0,
     phase = profile.phase ?? 0;
-  if (wave && width / period > 256) throw Error("굴곡 간격을 더 넓게 설정해 주세요.");
+  if (wave && width / period > 256) throw Error(tr('굴곡 간격을 더 넓게 설정해 주세요.'));
   const smooth = profile.smooth !== false && controls.length > 2;
   function evaluate(i: number, x: number) {
     const a = controls[i],
@@ -179,7 +180,7 @@ function intrusionLayout(m: StrataMark, spec: Intrusion, contacts: HorizonLayout
   const cut = spec.faulted ? fault : undefined;
   const first = cut?.first ?? m.beds.findIndex((v) => v.id === spec.first);
   const last = cut?.last ?? m.beds.findIndex((v) => v.id === spec.last);
-  if (first < 0 || last < first) throw Error("관입한 지층의 순서를 확인해 주세요.");
+  if (first < 0 || last < first) throw Error(tr('관입한 지층의 순서를 확인해 주세요.'));
   const top = contacts[first],
     bottom = contacts[last + 1],
     samples = spec.sections;
@@ -188,12 +189,12 @@ function intrusionLayout(m: StrataMark, spec: Intrusion, contacts: HorizonLayout
     samples.at(-1)!.at !== 1 ||
     samples.some((q) => q.width <= 0 || q.center < 0 || q.center > m.width)
   )
-    throw Error("암맥 위쪽은 0%, 아래쪽은 100%이며 중심은 단면 안에 있어야 합니다.");
+    throw Error(tr('암맥 위쪽은 0%, 아래쪽은 100%이며 중심은 단면 안에 있어야 합니다.'));
   const level = (i: number, x: number) => (cut ? undefined : fault?.contactAt(i, x)?.y) ?? contacts[i].at(x);
   const y = level(first, samples[0].center),
     endY = level(last + 1, samples.at(-1)!.center),
     height = endY - y;
-  if (height < 0.001) throw Error("암맥의 아래쪽을 시작점보다 낮게 놓아 주세요.");
+  if (height < 0.001) throw Error(tr('암맥의 아래쪽을 시작점보다 낮게 놓아 주세요.'));
   const profile = (key: "center" | "width") =>
     horizonLayout(
       {
@@ -273,7 +274,7 @@ export function strataLayout(m: StrataMark) {
     fs = m.fontSize ?? 20,
     sw = m.strokeWidth ?? 1.18;
   if (!beds.length || new Set(beds.map((b) => b.id)).size !== beds.length)
-    throw Error("각 지층에 서로 다른 이름이 필요합니다.");
+    throw Error(tr('각 지층에 서로 다른 이름이 필요합니다.'));
   const contacts = [m.surface ?? {y: 0}, ...beds.map((b) => b.bottom)].map((h) => horizonLayout(h, width));
   const fault = faultGeometry(m, contacts);
   const sections = beds.map((bed, i) => {
@@ -281,7 +282,7 @@ export function strataLayout(m: StrataMark) {
       bottom = contacts[i + 1];
     const thickness = bedThickness(top, bottom);
     if (thickness.min < -1e-6 || thickness.max < 1e-6)
-      throw Error((bed.title ?? bed.id) + "의 위아래 경계가 겹칩니다.");
+      throw Error(tr('{0}의 위아래 경계가 겹칩니다.', (bed.title ?? bed.id)));
     const d = top.d + "L" + bottom.back + "Z";
     const center = point(width / 2, (top.baseline(width / 2) + bottom.baseline(width / 2)) / 2);
     const origin = point(width / 2, (top.profile.y + bottom.profile.y) / 2);
@@ -294,10 +295,10 @@ export function strataLayout(m: StrataMark) {
     return {bed, top, bottom, thickness, d, center, origin, radius, faces};
   });
   const fragments = m.fragments ?? [];
-  if (new Set(fragments.map((f) => f.id)).size !== fragments.length) throw Error("암편 이름이 중복됩니다.");
+  if (new Set(fragments.map((f) => f.id)).size !== fragments.length) throw Error(tr('암편 이름이 중복됩니다.'));
   const pieces = fragments.map((f) => {
     const source = sections.find((s) => s.bed.id === f.source);
-    if (!source) throw Error("암편의 원래 지층을 지정해 주세요.");
+    if (!source) throw Error(tr('암편의 원래 지층을 지정해 주세요.'));
     return {...fragmentLayout(f), source};
   });
   const first = contacts[0],
@@ -311,6 +312,6 @@ export function strataLayout(m: StrataMark) {
     const source = spec.joinTop ? sections[body.first - 1] : undefined;
     return {...body, source};
   });
-  if (new Set(bodies.map((v) => v.spec.id)).size !== bodies.length) throw Error("암맥 이름이 중복됩니다.");
+  if (new Set(bodies.map((v) => v.spec.id)).size !== bodies.length) throw Error(tr('암맥 이름이 중복됩니다.'));
   return {contacts, sections, pieces, bodies, outline, sides, fs, sw, width, fault, lines};
 }

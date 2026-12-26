@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { areaPaths } from './venn-paths'
 import type { SetDiagramMark } from '../../src/types'
 import { regionAnchor, setTitlePosition } from '../../src/diagrams/set-diagram'
@@ -22,7 +23,7 @@ export function vennHandles(m: SetDiagramMark, base: Path): Handle[] {
       x,
       y,
       focus,
-      label: name + ' 집합',
+      label: t('{0} 집합', name),
       cursor: 'move',
       visual: { kind: 'vennSet', rx, ry, x, y },
       drag: (dx, dy) => [
@@ -37,7 +38,7 @@ export function vennHandles(m: SetDiagramMark, base: Path): Handle[] {
       labels.push({
         ...at,
         focus,
-        label: name + ' 이름 위치',
+        label: t('{0} 이름 위치', name),
         cursor: 'grab',
         visual: {
           kind: 'vennTitle',
@@ -57,10 +58,10 @@ export function vennHandles(m: SetDiagramMark, base: Path): Handle[] {
       })
     }
     for (const [side, u, v, angle] of [
-      ['오른쪽', 1, 0, 0],
-      ['아래', 0, 1, 90],
-      ['왼쪽', -1, 0, 180],
-      ['위', 0, -1, -90],
+      [t('오른쪽'), 1, 0, 0],
+      [t('아래'), 0, 1, 90],
+      [t('왼쪽'), -1, 0, 180],
+      [t('위'), 0, -1, -90],
     ] as const) {
       const value = u ? rx : ry
       const title = m.titles && labelBox({ text: name }, setTitlePosition(s, m.titles.dy), m.titles.fontSize ?? fs)
@@ -81,7 +82,7 @@ export function vennHandles(m: SetDiagramMark, base: Path): Handle[] {
         y: y + v * ry,
         focus,
         showFor: [focus],
-        label: name + ' ' + side + ' 반지름',
+        label: t('{0} {1} 반지름', name, side),
         cursor: u ? 'ew-resize' : 'ns-resize',
         visual: { kind: 'vennRadius', angle, value, clear },
         drag: (dx, dy, shift) => change(dx * u + dy * v, shift),
@@ -94,7 +95,7 @@ export function vennHandles(m: SetDiagramMark, base: Path): Handle[] {
     if (!anchor) continue
     const focus = 'region:' + i,
       p = [...base, 'regions', i],
-      name = r.members.join(' ∩ ') || '바깥'
+      name = r.members.join(' ∩ ') || t('바깥')
     const { bounds, clips } = areaPaths(m, r.members, anchor)
     const drag: Drag = (dx, dy) => [
       [[...p, 'dx'], round((r.dx ?? 0) + dx)],
@@ -103,21 +104,21 @@ export function vennHandles(m: SetDiagramMark, base: Path): Handle[] {
     areas.push({
       ...anchor,
       focus,
-      label: name + ' 영역',
+      label: t('{0} 영역', name),
       cursor: 'move',
       visual: { kind: 'vennArea', x: anchor.x, y: anchor.y, clips, bounds },
       drag,
     })
     if (r.label)
       labels.push({
-        ...offsetGrip({ text: r.label }, anchor, fs, p, focus, name + ' 대표 기호'),
+        ...offsetGrip({ text: r.label }, anchor, fs, p, focus, t('{0} 대표 기호', name)),
         showFor: undefined,
         drag,
       })
     r.notes?.forEach((n, j) => {
       const key = 'note:' + i + ':' + j
       labels.push({
-        ...offsetGrip(n, anchor, fs, [...p, 'notes', j], key, name + ' 표기 ' + (j + 1)),
+        ...offsetGrip(n, anchor, fs, [...p, 'notes', j], key, t('{0} 표기 {1}', name, (j + 1))),
         showFor: undefined,
       })
     })
@@ -130,7 +131,7 @@ export function vennHandles(m: SetDiagramMark, base: Path): Handle[] {
       x: b.x + b.width / 2,
       y: b.y + b.height / 2,
       focus,
-      label: '전체집합 테두리',
+      label: t('전체집합 테두리'),
       cursor: 'move',
       visual: { kind: 'vennFrame', width: b.width, height: b.height, corner: b.cornerRadius ?? 0 },
       drag: (dx, dy) => [
@@ -145,7 +146,7 @@ export function vennHandles(m: SetDiagramMark, base: Path): Handle[] {
           y: b.y + (bottom ? b.height : 0),
           focus,
           showFor: [focus],
-          label: '전체집합 ' + (right ? '오른쪽' : '왼쪽') + ' ' + (bottom ? '아래' : '위') + ' 크기',
+          label: t('전체집합 {0} {1} 크기', (right ? t('오른쪽') : t('왼쪽')), (bottom ? t('아래') : t('위'))),
           cursor: right === bottom ? 'nwse-resize' : 'nesw-resize',
           visual: { kind: 'frameCorner', left: !right, top: !bottom, w: b.width, h: b.height },
           drag: (dx, dy, shift) => {
@@ -189,7 +190,7 @@ export function vennHandles(m: SetDiagramMark, base: Path): Handle[] {
       x: l.x + l.width / 2,
       y: l.y + height / 2,
       focus: 'legend',
-      label: '범례 위치',
+      label: t('범례 위치'),
       cursor: 'move',
       visual: { kind: 'annotation', width: l.width, height },
       drag: (dx, dy) => [
@@ -202,7 +203,7 @@ export function vennHandles(m: SetDiagramMark, base: Path): Handle[] {
       y: l.y,
       focus: 'legend',
       showFor: ['legend'],
-      label: '범례 너비',
+      label: t('범례 너비'),
       cursor: 'ew-resize',
       visual: { kind: 'tableEdge', column: true, span: height, value: l.width },
       drag: (dx) => [[[...p, 'width'], Math.max(1, round(l.width + dx))]],

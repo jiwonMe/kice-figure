@@ -1,8 +1,9 @@
+import { t } from '../i18n/index.js';
 /** Insert an independent parameter without splitting a number, an existing
  * substitution or a function identifier. Parentheses keep negative values
  * well defined under powers. A typed multiplication remains a single '*'. */
 export function insertVariable(expr: string, variable: string, from: number, to: number) {
-  if (!/^[a-zA-Z_]\w*$/.test(variable)) throw Error("변수 이름을 확인하세요.");
+  if (!/^[a-zA-Z_]\w*$/.test(variable)) throw Error(t('변수 이름을 확인하세요.'));
   let start = Math.max(0, Math.min(from, expr.length)),
     end = Math.max(start, Math.min(to, expr.length));
   const prefix = expr.match(/^\s*(?:[yf]|[a-zA-Z_]\w*\(x\))\s*=\s*/)?.[0].length ?? 0;

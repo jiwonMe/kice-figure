@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {FlowShape, FlowDiagramMark, FlowNode, FlowSide} from "./flow-types.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
 import {appendFlowLink, releaseRing} from "./flow-edit.js";
@@ -68,7 +69,7 @@ export function extendFlow(
 ) {
   const {byId, fs, headSize} = flowLayout(m);
   const src = byId.get(from);
-  if (!src) throw Error("시작 도형을 찾을 수 없습니다.");
+  if (!src) throw Error(tr('시작 도형을 찾을 수 없습니다.'));
   const item = freshNode(shape, fs);
   const axis = sideAxis(exit),
     cross = axis === "x" ? "y" : "x";
@@ -96,7 +97,7 @@ export function flowFragment(source: FlowDiagramMark, ids: string[]): FlowDiagra
   const m = releaseRing(source);
   const {frames, byId} = flowLayout(m);
   const selected = new Set(ids);
-  if (!ids.length || ids.some((s) => !byId.has(s))) throw Error("복사할 도형을 선택하세요.");
+  if (!ids.length || ids.some((s) => !byId.has(s))) throw Error(tr('복사할 도형을 선택하세요.'));
   const nodes = frames.flatMap(({n, x, y}) => {
     for (let q: FlowNode | undefined = n; q; q = q.parent ? byId.get(q.parent)?.n : undefined) {
       if (!selected.has(q.id)) continue;

@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {
   componentSpan,
   distance,
@@ -27,7 +28,7 @@ function conductors(mark: CircuitMark) {
   const nodes = new Map(mark.nodes.map((n) => [n.id, n]));
   const lookup = (id: string) => {
     const n = nodes.get(id);
-    if (!n) throw Error(`접속점 ${id}을 찾을 수 없습니다.`);
+    if (!n) throw Error(tr('접속점 {0}을 찾을 수 없습니다.', id));
     return n;
   };
   const parts = new Map<string, (CircuitInline | CircuitTwoTerminal)[]>();
@@ -180,10 +181,10 @@ function checkedRange(mark: CircuitMark, {wire, segment, start, end}: WireRange)
     end > 1 ||
     (end - start) * length <= epsilon
   )
-    throw Error("유효한 도선 구간을 선택하세요.");
+    throw Error(tr('유효한 도선 구간을 선택하세요.'));
   const visible = visibleRange(c, segment, (start + end) / 2);
   if (!visible || (visible.start - start) * length > epsilon || (end - visible.end) * length > epsilon)
-    throw Error("소자 본체를 가로질러 도선을 삭제할 수 없습니다.");
+    throw Error(tr('소자 본체를 가로질러 도선을 삭제할 수 없습니다.'));
   return c;
 }
 
@@ -256,7 +257,7 @@ function setRoute(mark: CircuitMark, id: string, key: "viaX" | "viaY", value: nu
   const edge = (mark.wires?.find((w) => w.id === id) ?? mark.components.find((c) => c.id === id)) as
     | {id: string; route?: CircuitRoute}
     | undefined;
-  if (!edge) throw Error("도선을 찾을 수 없습니다.");
+  if (!edge) throw Error(tr('도선을 찾을 수 없습니다.'));
   const route = {...edge.route, [key]: value} as CircuitRoute;
   const wire = mark.wires?.findIndex((w) => w.id === id) ?? -1;
   if (mark.wires && wire >= 0) {
@@ -284,7 +285,7 @@ function nodeAt(
 /** The wire that begins at a node just created by a split. */
 function wireFrom(draft: CircuitMark, node: string) {
   const wire = draft.wires?.find((w) => w.from === node);
-  if (!wire) throw Error("도선 구간을 나우지 못했습니다.");
+  if (!wire) throw Error(tr('도선 구간을 나우지 못했습니다.'));
   return wire.id;
 }
 
@@ -301,10 +302,10 @@ export function insertPart(mark: CircuitMark, hit: WireHit, part: CircuitInline)
   const span = componentSpan(part);
   const space = available(c, hit);
   if (!c || !Number.isFinite(span) || span <= 0 || !space || span > space + epsilon) {
-    throw Error("소자를 놓을 공간이 부족합니다. 꺾임이나 다른 소자에서 더 떨어진 곳을 선택하세요.");
+    throw Error(tr('소자를 놓을 공간이 부족합니다. 꺾임이나 다른 소자에서 더 떨어진 곳을 선택하세요.'));
   }
   const used = ids(mark);
-  if (!part.id.trim() || used.has(part.id)) throw Error("중복되지 않는 소자 ID를 입력하세요.");
+  if (!part.id.trim() || used.has(part.id)) throw Error(tr('중복되지 않는 소자 ID를 입력하세요.'));
   used.add(part.id);
   let wire = c.edge.id;
   const result = {...mark, components: [...mark.components]};
@@ -314,7 +315,7 @@ export function insertPart(mark: CircuitMark, hit: WireHit, part: CircuitInline)
     const body = c.bodies[0];
     const length = distance(c.points[body.segment], c.points[body.segment + 1]);
     if (length * Math.min(body.at, 1 - body.at) + epsilon < body.radius)
-      throw Error("기존 소자가 도선 구간을 벗어납니다. 길이나 위치를 먼저 조정하세요.");
+      throw Error(tr('기존 소자가 도선 구간을 벗어납니다. 길이나 위치를 먼저 조정하세요.'));
     wire = nextId(used, "w");
     const host: CircuitWire = {id: wire, from, to};
     if (route) host.route = route;
@@ -413,7 +414,7 @@ function split(
     const {part} = body;
     const before = body.segment < segment || (body.segment === segment && body.at < start);
     const host = before ? left : right;
-    if (!host) throw Error("소자가 있는 구간은 삭제할 수 없습니다.");
+    if (!host) throw Error(tr('소자가 있는 구간은 삭제할 수 없습니다.'));
     const placement = {
       segment: body.segment - (before ? 0 : rightFirst),
       at: body.segment !== segment ? body.at : before ? body.at / start : (body.at - end) / (1 - end)
@@ -458,9 +459,9 @@ function overlaps(a: CircuitPoint, b: CircuitPoint, points: CircuitPoint[]) {
 }
 
 export function connectWire(mark: CircuitMark, start: CircuitPoint, end: CircuitPoint): CircuitMark {
-  if (!finite(start) || !finite(end) || distance(start, end) <= epsilon) throw Error("서로 다른 두 지점을 선택하세요.");
+  if (!finite(start) || !finite(end) || distance(start, end) <= epsilon) throw Error(tr('서로 다른 두 지점을 선택하세요.'));
   let edges = conductors(mark);
-  if (edges.some((c) => overlaps(start, end, c.points))) throw Error("기존 도선과 겹치는 구간이 있습니다.");
+  if (edges.some((c) => overlaps(start, end, c.points))) throw Error(tr('기존 도선과 겹치는 구간이 있습니다.'));
   const used = ids(mark);
   const draft = {...mark, nodes: [...mark.nodes], wires: [...(mark.wires ?? [])], components: [...mark.components]};
   function endpoint(point: CircuitPoint) {
@@ -468,7 +469,7 @@ export function connectWire(mark: CircuitMark, start: CircuitPoint, end: Circuit
     if (node && edges.some((c) => c.edge.from === node.id || c.edge.to === node.id)) return node.id;
     const hit = nearest(edges, point, epsilon);
     if (!hit && !node && nearest(edges, point, epsilon, true))
-      throw Error("소자 본체에는 도선을 연결할 수 없습니다. 양쪽 도선을 선택하세요.");
+      throw Error(tr('소자 본체에는 도선을 연결할 수 없습니다. 양쪽 도선을 선택하세요.'));
     const id = node?.id ?? nextId(used, "n");
     if (!node) draft.nodes.push({id, x: point.x, y: point.y});
     if (hit) {
@@ -486,7 +487,7 @@ export function connectWire(mark: CircuitMark, start: CircuitPoint, end: Circuit
   }
   const from = endpoint(start),
     to = endpoint(end);
-  if (from === to) throw Error("서로 다른 두 지점을 선택하세요.");
+  if (from === to) throw Error(tr('서로 다른 두 지점을 선택하세요.'));
   draft.wires.push({id: nextId(used, "w"), from, to});
   return draft;
 }
@@ -528,7 +529,7 @@ function slideLeg(mark: CircuitMark, c: Conductor, segment: number, ox: number, 
   const route = c.edge.route;
   const key = route && "viaX" in route ? "viaX" : route && "viaY" in route ? "viaY" : undefined;
   const value = key && routeValue(mark, c.edge.id, key);
-  if (!key || value === undefined) throw Error("이 도선 구간은 수직으로 이동할 수 없습니다.");
+  if (!key || value === undefined) throw Error(tr('이 도선 구간은 수직으로 이동할 수 없습니다.'));
   setRoute(draft, c.edge.id, key, tidy(value + (key === "viaX" ? ox : oy)));
   return {mark: draft, moved};
 }
@@ -716,14 +717,14 @@ function jogLeg(mark: CircuitMark, c: Conductor, range: WireRange, ox: number, o
   const {segment, start, end} = range;
   const length = legLength(c, segment);
   const count = c.points.length;
-  if (!mark.wires || !length) throw Error("이 도선 구간은 나누어 이동할 수 없습니다.");
+  if (!mark.wires || !length) throw Error(tr('이 도선 구간은 나누어 이동할 수 없습니다.'));
   const atStart = start * length <= epsilon,
     atEnd = (1 - end) * length <= epsilon;
   const draft = copy(mark) as CircuitMark & {wires: CircuitWire[]};
   const used = ids(mark);
   // Split the far boundary first so the near part keeps the original wire ID.
   let edge = conductorOf(draft, c.edge.id);
-  if (!edge) throw Error("도선 구간을 나누지 못했습니다.");
+  if (!edge) throw Error(tr('도선 구간을 나누지 못했습니다.'));
   let last = atEnd ? vertexNode(c.edge, count, segment + 1) : undefined;
   if (!last) {
     last = nodeAt(draft, used, edge, segment, end);
@@ -732,12 +733,12 @@ function jogLeg(mark: CircuitMark, c: Conductor, range: WireRange, ox: number, o
   let first = atStart ? vertexNode(c.edge, count, segment) : undefined;
   // The remaining piece spans only the first part of the leg.
   if (!first) first = nodeAt(draft, used, edge, segment, atEnd ? start : start / end);
-  if (first === last) throw Error("이동할 구간이 너무 짧습니다.");
+  if (first === last) throw Error(tr('이동할 구간이 너무 짧습니다.'));
   const id = atStart ? c.edge.id : wireFrom(draft, first);
   const wire = draft.wires.find((w) => w.id === id);
   const from = draft.nodes.find((n) => n.id === first),
     to = draft.nodes.find((n) => n.id === last);
-  if (!wire || !from || !to) throw Error("도선 구간을 나누지 못했습니다.");
+  if (!wire || !from || !to) throw Error(tr('도선 구간을 나누지 못했습니다.'));
   const bend = (p: CircuitPoint) => ({id: nextId(used, "n"), x: tidy(p.x + ox), y: tidy(p.y + oy)});
   const left = bend(from),
     right = bend(to);
@@ -761,7 +762,7 @@ export function slideWireSegment(
 ): CircuitMark {
   const c = conductorOf(mark, range.wire);
   const length = c && legLength(c, range.segment);
-  if (!c || !length) throw Error("이동할 도선 구간을 찾을 수 없습니다.");
+  if (!c || !length) throw Error(tr('이동할 도선 구간을 찾을 수 없습니다.'));
   const a = c.points[range.segment],
     b = c.points[range.segment + 1];
   const ux = (b.x - a.x) / length,

@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {cellGrid, editCells, type GridCell} from "../table-compose.js";
 import type {BorderSide, TableBorder, TableBorders, TableCell, TableMark} from "../table-types.js";
 
@@ -11,7 +12,7 @@ export function bordersOf(cell: TableCell): TableBorders | undefined {
 /** A side shared with several shorter sides may have a different line on
  * each subinterval. Assign the shortest owner, keeping changes local. */
 export function paintBorders(mark: TableMark, cells: GridCell[], target: BorderTarget, rule: TableBorder | undefined) {
-  if (mark.choices || mark.from) throw Error("일반 표에서 셀 테두리를 조절할 수 있습니다.");
+  if (mark.choices || mark.from) throw Error(t('일반 표에서 셀 테두리를 조절할 수 있습니다.'));
   const g = cellGrid(mark);
   const chosen = new Set(cells.map((c) => c.id));
   const updates = new Map<string, TableBorders>();

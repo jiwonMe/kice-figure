@@ -1,3 +1,5 @@
+import {matchLocale, setLocale, t, type Locale} from "../src/i18n/index";
+import {dictionary} from "../editor/i18n/dictionary";
 import {app, BrowserWindow, dialog, ipcMain, Menu, protocol, session, shell,
   type IpcMainEvent, type IpcMainInvokeEvent, type MenuItemConstructorOptions} from "electron";
 import {join, resolve} from "node:path";
@@ -27,7 +29,7 @@ function authorized(event: IpcMainEvent | IpcMainInvokeEvent) {
     event.senderFrame === window.webContents.mainFrame && ownPage(event.senderFrame.url);
 }
 function sender(event: IpcMainInvokeEvent) {
-  if (!authorized(event)) throw Error("이 창에서는 사용할 수 없는 작업입니다.");
+  if (!authorized(event)) throw Error(t('이 창에서는 사용할 수 없는 작업입니다.'));
   return window!;
 }
 
@@ -51,7 +53,14 @@ async function flush() {
   if (files.length) send({files});
 }
 
+const speak = (locale: Locale) => setLocale(locale, locale === "ko" ? {} : dictionary);
+
 function installBridge() {
+  ipcMain.on("studio:locale", (event, value) => {
+    if (!authorized(event) || (value !== "ko" && value !== "en")) return;
+    speak(value);
+    menus();
+  });
   ipcMain.on("studio:displayed", (event, id, ok) => {
     if (authorized(event)) displayed(id, ok === true);
   });
@@ -72,9 +81,9 @@ function installBridge() {
   ipcMain.handle("studio:share", async (event, title, text) => {
     sender(event);
     if (typeof title !== "string" || typeof text !== "string" || Buffer.byteLength(text) > limit)
-      throw Error("공유할 도판은 8 MiB까지 지원합니다.");
+      throw Error(t('공유할 도판은 8 MiB까지 지원합니다.'));
     if (JSON.parse(text)?.figureVersion !== 1)
-      throw Error("Figure JSON 문서가 필요합니다.");
+      throw Error(t('Figure JSON 문서가 필요합니다.'));
     const stamp = new Date().toISOString().replace(/[-:TZ.]/g, "");
     return (await workspace()).create(suggestedName(title) + "-" + stamp, text);
   });
@@ -96,24 +105,24 @@ function menus() {
   const action = (label: string, command: Command, accelerator?: string): MenuItemConstructorOptions =>
     ({label, accelerator, click: () => { commands.push(command); request([]); }});
   const items: MenuItemConstructorOptions[] = [
-    {label: "파일", submenu: [
-      action("새 도판", "new", "CmdOrCtrl+N"), action("열기…", "open", "CmdOrCtrl+O"),
-      action("기출 라이브러리", "library"), {type: "separator"},
-      action("저장", "save", "CmdOrCtrl+S"), action("다른 이름으로 저장…", "saveAs", "CmdOrCtrl+Shift+S"),
-      action("SVG 내보내기…", "svg", "CmdOrCtrl+Shift+E"), {type: "separator"},
-      action("탭 닫기", "close", "CmdOrCtrl+W"), mac ? {role: "close", label: "창 닫기", accelerator: "Cmd+Shift+W"}
-        : {role: "quit", label: "종료"},
+    {label: t('파일'), submenu: [
+      action(t('새 도판'), "new", "CmdOrCtrl+N"), action(t('열기…'), "open", "CmdOrCtrl+O"),
+      action(t('기출 라이브러리'), "library"), {type: "separator"},
+      action(t('저장'), "save", "CmdOrCtrl+S"), action(t('다른 이름으로 저장…'), "saveAs", "CmdOrCtrl+Shift+S"),
+      action(t('SVG 내보내기…'), "svg", "CmdOrCtrl+Shift+E"), {type: "separator"},
+      action(t('탭 닫기'), "close", "CmdOrCtrl+W"), mac ? {role: "close", label: t('창 닫기'), accelerator: "Cmd+Shift+W"}
+        : {role: "quit", label: t('종료')},
     ]},
-    {label: "편집", submenu: [
-      {role: "undo", label: "실행 취소"}, {role: "redo", label: "다시 실행"}, {type: "separator"},
-      {role: "cut", label: "잘라내기"}, {role: "copy", label: "복사"},
-      {role: "paste", label: "붙여넣기"}, {role: "selectAll", label: "모두 선택"},
+    {label: t('편집'), submenu: [
+      {role: "undo", label: t('실행 취소')}, {role: "redo", label: t('다시 실행')}, {type: "separator"},
+      {role: "cut", label: t('잘라내기')}, {role: "copy", label: t('복사')},
+      {role: "paste", label: t('붙여넣기')}, {role: "selectAll", label: t('모두 선택')},
     ]},
-    {label: "보기", submenu: [
-      {role: "resetZoom", label: "기본 크기"}, {role: "zoomIn", label: "확대"}, {role: "zoomOut", label: "축소"},
-      {role: "togglefullscreen", label: "전체 화면"},
+    {label: t('보기'), submenu: [
+      {role: "resetZoom", label: t('기본 크기')}, {role: "zoomIn", label: t('확대')}, {role: "zoomOut", label: t('축소')},
+      {role: "togglefullscreen", label: t('전체 화면')},
     ]},
-    {label: "연결", submenu: [action("ChatGPT 연결…", "chatgpt"), action("로컬 MCP 서버…", "mcp")]},
+    {label: t('연결'), submenu: [action(t('ChatGPT 연결…'), "chatgpt"), action(t('로컬 MCP 서버…'), "mcp")]},
   ];
   if (mac) items.unshift({role: "appMenu"});
   Menu.setApplicationMenu(Menu.buildFromTemplate(items));
@@ -156,9 +165,9 @@ function show() {
   });
   web.on("will-prevent-unload", event => {
     const answer = dialog.showMessageBoxSync(win, {
-      type: "warning", message: "저장이 끝나지 않은 도판이 있습니다.",
-      detail: "지금 닫으면 마지막 변경 사항이 사라질 수 있습니다.",
-      buttons: ["계속 편집", "저장하지 않고 닫기"], defaultId: 0, cancelId: 0,
+      type: "warning", message: t('저장이 끝나지 않은 도판이 있습니다.'),
+      detail: t('지금 닫으면 마지막 변경 사항이 사라질 수 있습니다.'),
+      buttons: [t('계속 편집'), t('저장하지 않고 닫기')], defaultId: 0, cancelId: 0,
     });
     if (answer === 1) event.preventDefault();
   });
@@ -189,6 +198,8 @@ else {
   app.on("activate", () => { if (installed) show(); });
   pending.push(...files(process.argv.slice(app.isPackaged ? 1 : 2), process.cwd()));
   void app.whenReady().then(async () => {
+    // The system language applies until the editor reports the chosen one.
+    speak(matchLocale(app.getLocale()));
     protocol.handle(scheme, await assets(join(__dirname, "editor")));
     const local = session.defaultSession;
     local.setPermissionCheckHandler((web, permission) =>
@@ -200,7 +211,7 @@ else {
     installed = true;
     show();
   }).catch(e => {
-    dialog.showErrorBox("Figure Studio를 시작할 수 없습니다.", String(e));
+    dialog.showErrorBox(t('Figure Studio를 시작할 수 없습니다.'), String(e));
     app.quit();
   });
 }

@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { ChromosomeSetMark } from '../../src/biology/chromosome-types'
 import { chromosomeLayout } from '../../src/biology/chromosome-geometry'
 import { nearestCurveParameter } from '../../src/drawing/directed-curve'
@@ -50,7 +51,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
       y: 0,
       focus,
       cursor: 'move',
-      label: '세포 전체 이동',
+      label: tr('세포 전체 이동'),
       visual: { kind: 'contourPath', x: 0, y: 0, d: cell.d, filled: false },
       drag: (x, y) => [
         [[...base, 'x'], round(m.x + x)],
@@ -69,7 +70,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
         focus,
         showFor,
         cursor: resize(a),
-        label: horizontal ? '세포 가로 반지름' : '세포 세로 반지름',
+        label: horizontal ? tr('세포 가로 반지름') : tr('세포 세로 반지름'),
         visual: { kind: 'semiaxis', axis, length, angle: -a },
         drag: (x, y, shift) => {
           const r = change(project(x, y, a))
@@ -93,7 +94,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
       ...cell.corner,
       focus,
       showFor,
-      label: '세포막 곡률',
+      label: tr('세포막 곡률'),
       cursor: 'nesw-resize',
       visual: { kind: 'cellCorner', value: cell.tension },
       drag: (x, y, shift) => [
@@ -106,7 +107,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
       ],
       nudge: (x, y) => [[[...p, 'tension'], slide(cell.tension + (x - y) * 0.01)]],
     })
-    grips.push(rotation({ x: 0, y: 0 }, end(135), angle, [...p, 'angle'], focus, '세포막 회전'))
+    grips.push(rotation({ x: 0, y: 0 }, end(135), angle, [...p, 'angle'], focus, tr('세포막 회전')))
   }
   if (m.label)
     labels.push({
@@ -116,7 +117,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
         fs,
         [...base, 'label'],
         'diagram',
-        '세포 표기',
+        tr('세포 표기'),
         0,
         fs * 0.76,
       ),
@@ -125,7 +126,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
   for (const { key, fibers } of poles)
     for (const { i, line } of fibers) {
       const part = 'strand:' + key + ':' + i
-      const name = m.chromosomes[i].id + (key === 'left' ? ' 왼쪽' : ' 오른쪽') + ' 방추사'
+      const name = tr('{0}{1} 방추사', m.chromosomes[i].id, (key === 'left' ? tr(' 왼쪽') : tr(' 오른쪽')))
       const g = directedHandles(line, [...base, 'chromosomes', i, 'strands', key], part, name, fs, {})
       bodies.push({ ...g.trace, showFor: ['spindle', 'chromosomes:' + m.chromosomes[i].id, part] })
       grips.push(...g.tangents)
@@ -137,7 +138,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
       y: q.y,
       focus: 'spindle',
       cursor: 'move',
-      label: (key === 'left' ? '왼쪽' : '오른쪽') + ' 방추극',
+      label: tr('{0} 방추극', (key === 'left' ? tr('왼쪽') : tr('오른쪽'))),
       visual: { kind: 'spindlePole', size },
       drag: (x, y) => [
         [[...path, 'x'], round(q.x + x)],
@@ -154,7 +155,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
     bodies.push({
       ...c,
       focus,
-      label: name + '동원체',
+      label: tr('{0}동원체', name),
       cursor: 'move',
       visual: { kind: 'centromere', ...c, d: item.outline, radius, half, angle },
       drag: (x, y) => [
@@ -163,12 +164,13 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
       ],
     })
     const rotationPoint = item.kind === 'pair' ? at(half + q.width * 0.5, -item.spec.upper) : at(0, -extent)
-    grips.push(rotation(c, rotationPoint, angle, [...path, 'angle'], focus, name + '회전'))
+    grips.push(rotation(c, rotationPoint, angle, [...path, 'angle'], focus, tr('{0}회전', name)))
     if (q.label)
-      labels.push(offsetGrip(q.label, c, fs, [...path, 'label'], focus, name + '이름', 0, -extent - fs * 0.64))
+      labels.push(offsetGrip(q.label, c, fs, [...path, 'label'], focus, tr('{0}이름', name), 0, -extent - fs * 0.64))
     if (item.kind === 'pair') {
       const { upper, lower, separation } = item.spec
       for (const key of ['upper', 'lower', 'separation'] as const) {
+        if (key === 'separation' && !separation) continue
         const split = key === 'separation',
           sign = key === 'upper' ? -1 : 1,
           a = split ? angle : angle - sign * 90
@@ -180,7 +182,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
           focus,
           showFor: [focus],
           cursor: resize(a),
-          label: name + { upper: '위팔 길이', lower: '아래팔 길이', separation: '염색체 간격' }[key],
+          label: name + { upper: tr('위팔 길이'), lower: tr('아래팔 길이'), separation: tr('염색체 간격') }[key],
           visual: { kind: 'deviceEdge', angle: -a, value: size },
           drag: (x, y) => [[[...path, key], value(project(x, y, a))]],
           nudge: (x, y) => [[[...path, key], value(x - y)]],
@@ -189,7 +191,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
       for (const [j, l] of item.loci.entries()) {
         const key = 'loci:' + i + ':' + j,
           p = [...path, 'loci', j],
-          label = name + '유전자좌 ' + (j + 1)
+          label = tr('{0}유전자좌 {1}', name, (j + 1))
         const delta = (v: number) => {
           const y = l.y + v
           return slide(y / (y < 0 ? upper : lower), -1)
@@ -214,7 +216,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
                 fs,
                 [...p, left ? 'left' : 'right'],
                 key,
-                label + (left ? ' 왼쪽' : ' 오른쪽'),
+                label + (left ? tr(' 왼쪽') : tr(' 오른쪽')),
                 t.dx,
               ),
               showFor: [focus, key],
@@ -226,7 +228,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
       for (const [j, arm] of item.arms.entries()) {
         const { tip, r, length, curve, mid, bend, normal, band } = arm,
           key = layer[j],
-          label = name + '팔 ' + (j + 1)
+          label = tr('{0}팔 {1}', name, (j + 1))
         const p = [...path, 'arms', j],
           showFor = [focus, key]
         const tipDrag: Drag = (dx, dy, shift) => {
@@ -240,7 +242,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
         }
         grips.push({
           ...tip,
-          label: label + ' 끝',
+          label: tr('{0} 끝', label),
           showFor: [focus, ...layer],
           focus: key,
           cursor: 'move',
@@ -257,7 +259,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
         const n = bend < 0 ? -1 : 1
         grips.push({
           ...mid,
-          label: label + ' 굽힘',
+          label: tr('{0} 굽힘', label),
           showFor: [key],
           focus: key,
           cursor: resize(normal),
@@ -271,7 +273,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
             ...pos,
             focus: key,
             showFor,
-            label: label + ' 띠',
+            label: tr('{0} 띠', label),
             cursor: resize(angle),
             visual: { kind: 'geneBand', at: b.at, span: r * 2, angle },
             drag: (x, y) => [
@@ -281,7 +283,7 @@ export function chromosomeHandles(m: ChromosomeSetMark, base: Path) {
           })
           if (b.label)
             labels.push({
-              ...offsetGrip(b.label, pos, fs, [...p, 'band', 'label'], key, label + ' 표기', 0, -fs * 0.68),
+              ...offsetGrip(b.label, pos, fs, [...p, 'band', 'label'], key, tr('{0} 표기', label), 0, -fs * 0.68),
               showFor,
             })
         }

@@ -1,3 +1,4 @@
+import {t} from "../i18n/index.js";
 import type {ComboChartMark as Chart} from "./combo-types.js";
 import {comboPart, updateComboSeries} from "./combo-edit.js";
 import {comboLayout} from "./combo-geometry.js";
@@ -39,7 +40,7 @@ export function comboSelection(m: Chart, focus: string[]) {
     const q = hits[0];
     if (q.kind !== "value" || m.series[q.j].values[q.i] === null) return;
     return {
-      title: m.series[q.j].label ? "이름표를 이 값에 연결" : "이 값에 계열 이름 붙이기",
+      title: m.series[q.j].label ? t("이름표를 이 값에 연결") : t("이 값에 계열 이름 붙이기"),
       icon: "label",
       apply: () => nameComboSample(m, q.j, q.i),
     };
@@ -50,7 +51,7 @@ export function comboSelection(m: Chart, focus: string[]) {
   const bar = bars[0];
   const reset = indices.every((j) => j === bar || m.series[j].alignBar === bar);
   return {
-    title: reset ? "범주 가운데로 정렬" : "선택한 막대에 점 맞추기",
+    title: reset ? t("범주 가운데로 정렬") : t("선택한 막대에 점 맞추기"),
     icon: "align",
     apply: () => {
       const next = structuredClone(m);

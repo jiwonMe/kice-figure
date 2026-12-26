@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { Studio } from './StudioPanel'
 import './layout.css'
@@ -66,7 +67,7 @@ export function StudioDivider({ panel, horizontal = false }: Props) {
     else if (style.getPropertyValue(property) !== drag.original)
       resize(parseFloat(style.getPropertyValue(property)), true)
   }
-  const name = horizontal ? '높이' : '너비'
+  const name = horizontal ? t('높이') : t('너비')
   return (
     <div
       ref={handle}
@@ -74,13 +75,13 @@ export function StudioDivider({ panel, horizontal = false }: Props) {
       tabIndex={0}
       className="ms-divider"
       data-escape-local=""
-      aria-label={'작도 패널 ' + name}
+      aria-label={t('작도 패널 {0}', name)}
       aria-orientation={horizontal ? 'horizontal' : 'vertical'}
       aria-valuemin={min}
       aria-valuemax={bounds.max}
       aria-valuenow={bounds.value}
       aria-valuetext={bounds.value + (horizontal ? '%' : ' px')}
-      data-ui-hint={'드래그로 패널 ' + name + ' 조절 · 더블클릭으로 초기화'}
+      data-ui-hint={t('드래그로 패널 {0} 조절 · 더블클릭으로 초기화', name)}
       onPointerDown={(e) => {
         if (e.button !== 0 || gesture.current) return
         e.preventDefault()

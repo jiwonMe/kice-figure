@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { MapPinPlus, Check } from 'lucide-react'
 import type { City } from '../../src/maps/world-cities'
 import type { Studio } from './useMapStudio'
@@ -8,8 +9,8 @@ export function CityResults({ s, cities, asName }: { s: Studio; cities: City[]; 
   if (!cities.length)
     return (
       <div className="ms-empty">
-        <p>일치하는 도시가 없습니다.</p>
-        <small>한글 또는 영문 이름을 입력하거나 지점 도구로 지도에 찍어 보세요.</small>
+        <p>{t('일치하는 도시가 없습니다.')}</p>
+        <small>{t('한글 또는 영문 이름을 입력하거나 지점 도구로 지도에 찍어 보세요.')}</small>
       </div>
     )
   return (
@@ -18,7 +19,7 @@ export function CityResults({ s, cities, asName }: { s: Studio; cities: City[]; 
         const { name, english, lon, lat, country } = city
         const pin = (m.pins ?? []).findIndex((p) => p.lon === lon && p.lat === lat)
         const id = 'pin:' + pin
-        const text = pin >= 0 ? '선택' : (asName ? '지명으로' : '기호로') + ' 추가'
+        const text = pin >= 0 ? t('선택') : t('{0} 추가', (asName ? t('지명으로') : t('기호로')))
         return (
           <div
             className="ms-place ms-city"
@@ -40,7 +41,7 @@ export function CityResults({ s, cities, asName }: { s: Studio; cities: City[]; 
                 <small>{country}</small>
                 <span>{english}</span>
               </span>
-              {pin >= 0 ? <strong>{s.label(id) || '표시됨'}</strong> : !asName ? <strong>{s.next}</strong> : null}
+              {pin >= 0 ? <strong>{s.label(id) || t('표시됨')}</strong> : !asName ? <strong>{s.next}</strong> : null}
             </button>
           </div>
         )

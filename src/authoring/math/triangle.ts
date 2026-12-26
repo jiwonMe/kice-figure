@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {choice, ensure, flag, numberField} from "../fields.js";
 import {defineTool} from "../model.js";
 import {
@@ -42,23 +43,23 @@ export const triangle = defineTool({
       median = line === "median",
       split = area === "left" || area === "right";
     const [a, b, c, h] = distinct(vertices + (auxiliary ? foot : ""));
-    ensure(ab + bc > ca && bc + ca > ab && ca + ab > bc, "두 변의 길이의 합이 나머지 변의 길이보다 커야 합니다.");
+    ensure(ab + bc > ca && bc + ca > ab && ca + ab > bc, tr('두 변의 길이의 합이 나머지 변의 길이보다 커야 합니다.'));
     const x = (ab * ab + bc * bc - ca * ca) / (2 * bc),
       y = Math.sqrt(Math.max(0, ab * ab - x * x));
     const span = Math.max(bc, x) - Math.min(0, x);
     ensure(
       y > span * 0.085 && Math.min(ab, bc, ca) > 0.095 * Math.max(span, y),
-      "세 변의 비가 너무 커서 꼭짓점을 구별하기 어렵습니다.",
+      tr('세 변의 비가 너무 커서 꼭짓점을 구별하기 어렵습니다.'),
     );
     const t = normal ? x : median ? bc / 2 : (bc * ab) / (ab + ca);
     const fold = normal && (t < 0 || t > bc);
     const near = normal && Math.min(Math.abs(t), Math.abs(bc - t)) < 1e-8 * span;
-    ensure(!near, "수선의 발이 밑변의 꼭짓점과 같습니다. 보조선 없음으로 바꾸세요.");
+    ensure(!near, tr('수선의 발이 밑변의 꼭짓점과 같습니다. 보조선 없음으로 바꾸세요.'));
     ensure(
       !normal || Math.min(Math.abs(t), Math.abs(bc - t)) > span * 0.065,
-      "수선의 발이 밑변 끝점과 너무 가깝습니다. 보조선을 숨기거나 길이를 조정하세요.",
+      tr('수선의 발이 밑변 끝점과 너무 가깝습니다. 보조선을 숨기거나 길이를 조정하세요.'),
     );
-    ensure(!split || (auxiliary && !fold), "양쪽을 나누어 칠하려면 밑변 안쪽을 지나는 보조선을 선택하세요.");
+    ensure(!split || (auxiliary && !fold), tr('양쪽을 나누어 칠하려면 밑변 안쪽을 지나는 보조선을 선택하세요.'));
     const expression = normal
       ? "Projection(A onto B -> C)"
       : median
@@ -81,7 +82,7 @@ export const triangle = defineTool({
       );
     ensure(
       !lengths || [ab, bc, ca].every((n) => String(n).length <= 6),
-      "길이를 표시할 때는 여섯 글자 이내로 입력하세요.",
+      tr('길이를 표시할 때는 여섯 글자 이내로 입력하세요.'),
     );
     return sheet({
       name: "세 변으로 작도한 삼각형",

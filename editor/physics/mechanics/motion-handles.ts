@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { dimensionHandle } from '../../properties/measurement-handles'
 import type { MotionTrackMark, MotionBody } from '../../../src/physics/mechanics/motion-types'
 import { motionBox, motionLayout } from '../../../src/physics/mechanics/motion-geometry'
@@ -28,7 +29,7 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
   ground.push({
     x: w / 2,
     y: 0,
-    label: '수평면 이동',
+    label: tr('수평면 이동'),
     cursor: 'move',
     focus: 'track',
     visual: { kind: 'track', length: w },
@@ -55,13 +56,13 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
       drag,
     })
   }
-  length(w, 0, false, w, 'track', '수평면 길이', (u) => [[[...base, 'length'], Math.max(1, round(w + u))]], true)
+  length(w, 0, false, w, 'track', tr('수평면 길이'), (u) => [[[...base, 'length'], Math.max(1, round(w + u))]], true)
   if (m.turnRadius) {
     const r = m.turnRadius
     items.push({
       x: w + r,
       y: -r,
-      label: '회전 구간 반지름',
+      label: tr('회전 구간 반지름'),
       cursor: 'ew-resize',
       focus: 'track',
       visual: { kind: 'turn', radius: r },
@@ -76,7 +77,7 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
       true,
       height,
       'track',
-      '도로 폭',
+      tr('도로 폭'),
       (_, v) => [[[...base, 'road', 'height'], Math.max(1, round(height - v))]],
       true,
     )
@@ -89,18 +90,18 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
         fs * 0.86,
         [...base, 'surface'],
         'track',
-        '수평면 이름',
+        tr('수평면 이름'),
         -1.32 * fs,
         fs * 0.68,
       ),
     )
   if (m.caption)
     labels.push(
-      offsetGrip(m.caption, { x: w / 2, y: 0 }, fs, [...base, 'caption'], 'track', '그림 설명', 0, fs * 2.1),
+      offsetGrip(m.caption, { x: w / 2, y: 0 }, fs, [...base, 'caption'], 'track', tr('그림 설명'), 0, fs * 2.1),
     )
   for (const [i, { guide, a, b }] of guides.entries()) {
     if (guide.kind !== 'dimension') continue
-    ground.push(dimensionHandle(base, i, fs, guide, a, b, '거리'))
+    ground.push(dimensionHandle(base, i, fs, guide, a, b, tr('거리')))
   }
   for (const [i, { item, box: b }] of intervals.entries()) {
     const path = [...base, 'intervals', i],
@@ -109,7 +110,7 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
       x: b.x,
       y: b.y,
       focus,
-      label: '구간 ' + (i + 1),
+      label: tr('구간 {0}', (i + 1)),
       cursor: 'ew-resize',
       visual: { kind: 'motionInterval', width: b.width, height: b.height },
       drag: (u) => [
@@ -124,13 +125,13 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
         false,
         item[k],
         focus,
-        '구간 ' + (i + 1) + (k === 'from' ? ' 시작' : ' 끝'),
+        tr('구간 {0}{1}', (i + 1), (k === 'from' ? tr(' 시작') : tr(' 끝'))),
         (u) => [[[...path, k], intervalEdge(item.from, item.to, k === 'from', round(item[k] + u))]],
         true,
       )
     if (item.label)
       labels.push(
-        offsetGrip(item.label, b, fs * 0.86, [...path, 'label'], focus, '구간 설명', 0, b.height / 2 + fs * 0.65),
+        offsetGrip(item.label, b, fs * 0.86, [...path, 'label'], focus, tr('구간 설명'), 0, b.height / 2 + fs * 0.65),
       )
   }
   for (const [i, { tick, start, end }] of ticks.entries()) {
@@ -140,7 +141,7 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
     ground.push({
       ...start,
       focus,
-      label: '눈금 ' + (i + 1),
+      label: tr('눈금 {0}', (i + 1)),
       cursor: 'ew-resize',
       visual: {
         kind: 'trackTick',
@@ -151,7 +152,7 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
       drag: (u) => [[[...path, 'at'], round(tick.at + u)]],
     })
     if (tick.label)
-      labels.push(offsetGrip(tick.label, start, fs, [...path, 'label'], focus, '눈금 표기', 0, fs * 0.9))
+      labels.push(offsetGrip(tick.label, start, fs, [...path, 'label'], focus, tr('눈금 표기'), 0, fs * 0.9))
   }
   for (const [i, { wall, box: b }] of walls.entries()) {
     const path = [...base, 'walls', i],
@@ -160,16 +161,16 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
     items.push({
       x: b.x,
       y: b.y,
-      label: '벽 ' + (i + 1),
+      label: tr('벽 {0}', (i + 1)),
       cursor: 'ew-resize',
       focus,
       visual: { kind: 'wall', left, width: b.width, height: b.height },
       drag: (u) => [[[...path, 'width'], Math.max(1, round(b.width + (left ? u : -u)))]],
     })
-    length(b.x, b.top, true, b.height, focus, '벽 높이', (_, v) => [
+    length(b.x, b.top, true, b.height, focus, tr('벽 높이'), (_, v) => [
       [[...path, 'height'], Math.max(1, round(b.height - v))],
     ])
-    if (wall.label) labels.push(offsetGrip(wall.label, b, fs * 0.88, [...path, 'label'], focus, '벽 이름'))
+    if (wall.label) labels.push(offsetGrip(wall.label, b, fs * 0.88, [...path, 'label'], focus, tr('벽 이름')))
   }
   for (const [i, { body, box: b, arrow }] of positions.entries()) {
     const path = [...base, 'bodies', i],
@@ -180,7 +181,7 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
     items.push({
       x,
       y,
-      label: '물체 ' + body.id,
+      label: tr('물체 {0}', body.id),
       cursor: 'ew-resize',
       focus,
       visual: {
@@ -202,7 +203,7 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
       focus,
       showFor: [focus],
       cursor: 'ns-resize',
-      label: body.id + ' 높이 이동',
+      label: tr('{0} 높이 이동', body.id),
       visual: { kind: 'lift', amount: lift },
       drag: (_, v) => [[[...path, 'lift'], round(lift - v)]],
     })
@@ -215,7 +216,7 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
         y: y - r * t,
         focus,
         showFor: [focus],
-        label: body.id + ' 반지름',
+        label: tr('{0} 반지름', body.id),
         cursor: 'nesw-resize',
         visual: { kind: 'radius', radius: r, angle },
         drag: (u, v) => {
@@ -234,13 +235,13 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
         false,
         width,
         focus,
-        body.id + ' 너비',
+        tr('{0} 너비', body.id),
         (u) => [
           [[...path, 'width'], Math.max(1, round(width + (side || 2) * u))],
           [[...path, 'height'], height],
         ],
       )
-      length(x, b.top, true, height, focus, body.id + ' 세로 크기', (_, v) => [
+      length(x, b.top, true, height, focus, tr('{0} 세로 크기', body.id), (_, v) => [
         [[...path, 'height'], Math.max(1, round(height - v))],
       ])
     }
@@ -252,7 +253,7 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
         y: side === 'top' ? b.bottom : y,
         focus,
         showFor: [focus],
-        label: body.id + ' 접촉 해제',
+        label: tr('{0} 접촉 해제', body.id),
         cursor: 'pointer',
         visual: { kind: 'contact', side },
         click: () => [[base, placeBody(m, i)]],
@@ -273,7 +274,7 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
           y: b.y,
           focus,
           showFor: [focus],
-          label: body.id + ' 접촉 고정',
+          label: tr('{0} 접촉 고정', body.id),
           cursor: 'pointer',
           visual: { kind: 'contact', side },
           click: () => [[base, placeBody(m, i, { body: neighbor.body.id, side })]],
@@ -294,13 +295,13 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
           fs,
           [...path, 'title'],
           focus,
-          body.id + ' 위쪽 표기',
+          tr('{0} 위쪽 표기', body.id),
           0,
           -height / 2 - fs * 0.6,
         ),
       )
     if (body.label && (body.label.dx || body.label.dy))
-      labels.push(offsetGrip(body.label, b, fs, [...path, 'label'], focus, body.id + ' 안쪽 표기'))
+      labels.push(offsetGrip(body.label, b, fs, [...path, 'label'], focus, tr('{0} 안쪽 표기', body.id)))
     if (arrow && body.arrow) {
       const { tip, mid, gap, vertical } = arrow,
         v = body.arrow,
@@ -311,7 +312,7 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
         ...tip,
         focus,
         cursor: vertical ? 'ns-resize' : 'ew-resize',
-        label: body.id + ' 화살표',
+        label: tr('{0} 화살표', body.id),
         visual: { kind: 'motionArrow', length: v.length, vertical, inward: !!v.inward },
         click: apply(-v.length),
         drag: (u, t) => apply(round(sweepArrow(v.length, vertical ? height : width, gap, vertical ? -t : u))),
@@ -325,7 +326,7 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
             fs,
             [...p, 'label'],
             focus,
-            body.id + ' 화살표 표기',
+            tr('{0} 화살표 표기', body.id),
             vertical ? fs * 0.8 : 0,
             vertical ? 0 : -fs * 0.69,
           ),
@@ -341,7 +342,7 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
     ]
     items.push({
       ...mid,
-      label: '용수철 ' + (i + 1),
+      label: tr('용수철 {0}', (i + 1)),
       focus: 'springs:' + i,
       cursor: Math.abs(Math.sin(angle)) > 0.7 ? 'ew-resize' : 'ns-resize',
       visual: { kind: 'spring', radius: item.radius, length, angle: (angle * 180) / Math.PI, coils },

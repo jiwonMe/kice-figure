@@ -1,4 +1,7 @@
-import type { Control } from '../../src/integrated/catalog'
+import { t } from '../../src/i18n/index'
+import type { Control, ExperimentId } from '../../src/integrated/catalog'
+import { definition } from '../../src/integrated/catalog'
+import { formatPosition } from '../../src/integrated/model'
 
 // A slider tick is a convenient increment. Direct input can use every
 // value allowed by the lab, including a gravity of 9.81 or 157 coil turns.
@@ -12,4 +15,11 @@ export function fineStep({ key, step }: Control) {
 }
 
 export const valueLabel = (c: Control, value: number) =>
-  c.options?.[value] ?? [value, c.unit].filter((v) => v !== '').join(' ')
+  c.options ? t(c.options[value]) : [value, t(c.unit)].filter((v) => v !== '').join(' ')
+
+/** formatPosition also draws into figures, so only its on-screen unit is translated. */
+export function positionLabel(id: ExperimentId, x: number) {
+  const { unit } = definition(id).axis,
+    text = formatPosition(id, x)
+  return unit && text.endsWith(' ' + unit) ? text.slice(0, -unit.length) + t(unit) : text
+}

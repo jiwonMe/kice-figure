@@ -1,3 +1,4 @@
+import { t as tr, localeTag } from '../../src/i18n/index'
 import { ControlHints } from '@/components/ui/control-hints'
 import {
   useEffect,
@@ -64,7 +65,7 @@ function LocalStatus({ desk }: { desk: DocumentWorkspace }) {
   const fork = current?.status === 'fork'
   const missing = autosave.problem
   const recent = current?.savedAt
-    ? new Date(current.savedAt).toLocaleTimeString('ko-KR', {
+    ? new Date(current.savedAt).toLocaleTimeString(localeTag(), {
         hour: 'numeric',
         minute: '2-digit',
         second: '2-digit',
@@ -81,34 +82,34 @@ function LocalStatus({ desk }: { desk: DocumentWorkspace }) {
             ? Check
             : HardDrive
   const text = failed
-    ? '저장 실패'
+    ? tr('저장 실패')
     : missing
-      ? '탭 복원 확인'
+      ? tr('탭 복원 확인')
       : writing
-        ? '저장 중'
+        ? tr('저장 중')
         : fork
-          ? '사본 저장됨'
+          ? tr('사본 저장됨')
           : autosave.restored
-            ? '탭 ' + autosave.restored + '개 복원됨'
+            ? tr('탭 {0}개 복원됨', autosave.restored)
             : current?.current
-              ? '자동 저장됨'
-              : '자동 저장'
+              ? tr('자동 저장됨')
+              : tr('자동 저장')
   const caption = failed
-    ? '이 파일을 닫기 전에 저장을 다시 시도하거나 JSON을 내려받으세요.'
+    ? tr('이 파일을 닫기 전에 저장을 다시 시도하거나 JSON을 내려받으세요.')
     : missing
-      ? '도판과 별개로 열린 탭 구성을 기록할 수 없습니다. 브라우저의 사이트 저장소 설정을 확인하세요.'
+      ? tr('도판과 별개로 열린 탭 구성을 기록할 수 없습니다. 브라우저의 사이트 저장소 설정을 확인하세요.')
       : writing
-        ? '변경 사항을 ' + storage + '에 저장하고 있습니다.'
+        ? tr('변경 사항을 {0}에 저장하고 있습니다.', storage)
         : fork
-          ? '다른 창에서 먼저 편집해 별도의 사본으로 보관했습니다.'
+          ? tr('다른 창에서 먼저 편집해 별도의 사본으로 보관했습니다.')
           : current?.current
-            ? storage + '에 저장됨' + (recent ? ' · ' + recent : '')
-            : '도판을 수정하면 ' + storage + '에 저장합니다.'
+            ? tr('{0}에 저장됨{1}', storage, (recent ? ' · ' + recent : ''))
+            : tr('도판을 수정하면 {0}에 저장합니다.', storage)
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         className="workspace-save"
-        aria-label="자동 저장 상태"
+        aria-label={tr('자동 저장 상태')}
         data-alert={!!failed || missing}
         data-ui-hint={caption}
       >
@@ -116,16 +117,16 @@ function LocalStatus({ desk }: { desk: DocumentWorkspace }) {
         <span role="status">{text}</span>
         <ChevronDown />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="studio-menu workspace-save-menu" aria-label="자동 저장">
+      <DropdownMenuContent align="end" className="studio-menu workspace-save-menu" aria-label={tr('자동 저장')}>
         <DropdownMenuLabel>
           <HardDrive />
-          {window.figureStudio ? '앱 자동 저장' : '브라우저 자동 저장'}
+          {window.figureStudio ? tr('앱 자동 저장') : tr('브라우저 자동 저장')}
         </DropdownMenuLabel>
         <p>{caption}</p>
         {failed && (
           <DropdownMenuItem onSelect={() => desk.activate(failed.id)}>
             <CircleAlert />
-            저장 실패한 탭으로 이동
+            {tr('저장 실패한 탭으로 이동')}
           </DropdownMenuItem>
         )}
         <DropdownMenuItem
@@ -135,26 +136,25 @@ function LocalStatus({ desk }: { desk: DocumentWorkspace }) {
           }}
         >
           <Save />
-          {window.figureStudio ? '앱에 지금 저장' : '지금 저장'}
+          {window.figureStudio ? tr('앱에 지금 저장') : tr('지금 저장')}
           {!window.figureStudio && (
             <DropdownMenuShortcut>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘S' : 'Ctrl S'}</DropdownMenuShortcut>
           )}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => current?.control.current?.recent()}>
           <History />
-          최근 문서 열기
+          {tr('최근 문서 열기')}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuCheckboxItem checked={autosave.reopen} onCheckedChange={(v) => autosave.toggle(v === true)}>
-          시작할 때 이전 탭 복원
+          {tr('시작할 때 이전 탭 복원')}
         </DropdownMenuCheckboxItem>
         <p>
-          탭 순서와 확대 위치, 안내선도 함께 기억합니다. {storage}의 데이터를 지우면 사라지므로 중요한 도판은 파일로
-          보관하세요.
+          {tr('탭 순서와 확대 위치, 안내선도 함께 기억합니다. {0}의 데이터를 지우면 사라지므로 중요한 도판은 파일로 보관하세요.', storage)}
         </p>
         <DropdownMenuItem onSelect={() => current?.control.current?.exportJSON()}>
           <FileDown />
-          JSON 파일로 내보내기
+          {tr('JSON 파일로 내보내기')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -315,41 +315,41 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
     <div className="document-tabs">
       <ControlHints />
       <DropdownMenu>
-        <DropdownMenuTrigger className="tab-action tab-list" data-ui-hint="열린 파일과 최근 탭" aria-label="탭 목록">
+        <DropdownMenuTrigger className="tab-action tab-list" data-ui-hint={tr('열린 파일과 최근 탭')} aria-label={tr('탭 목록')}>
           {desk.pending ? <LoaderCircle className="tab-spin" /> : <Files />}
           <ChevronDown />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="studio-menu all-tabs" aria-label="열린 파일">
+        <DropdownMenuContent align="start" className="studio-menu all-tabs" aria-label={tr('열린 파일')}>
           <DropdownMenuItem onSelect={desk.create}>
-            <FilePlus2 />새 탭<DropdownMenuShortcut>{mod}T</DropdownMenuShortcut>
+            <FilePlus2 />{tr('새 탭')}<DropdownMenuShortcut>{mod}T</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => current?.control.current?.openJSON()}>
             <Upload />
-            JSON 파일 열기 · 수학 원본<DropdownMenuShortcut>{mod}O</DropdownMenuShortcut>
+            {tr('JSON 파일 열기 · 수학 원본')}<DropdownMenuShortcut>{mod}O</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => current?.control.current?.library()}>
             <FolderOpen />
-            기출 라이브러리
+            {tr('기출 라이브러리')}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => current?.control.current?.recent()}>
             <History />
-            최근 문서
+            {tr('최근 문서')}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem
             onSelect={desk.saveSet}
             disabled={!!desk.pending}
-            data-ui-hint="현재 열린 파일과 탭 순서를 함께 저장합니다."
+            data-ui-hint={tr('현재 열린 파일과 탭 순서를 함께 저장합니다.')}
           >
             <SaveAll />
-            열린 탭 구성 저장<DropdownMenuShortcut>{mod}S</DropdownMenuShortcut>
+            {tr('열린 탭 구성 저장')}<DropdownMenuShortcut>{mod}S</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem disabled={!desk.tabSet.saved || !!desk.pending} onSelect={desk.openSet}>
             <PanelsTopLeft />
-            저장한 탭 열기{desk.tabSet.saved ? ' · ' + desk.tabSet.saved.files.length + '개' : ''}
+            {tr('저장한 탭 열기{0}', desk.tabSet.saved ? tr(' · {0}개', desk.tabSet.saved.files.length) : '')}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuLabel>열린 파일 {open.length}</DropdownMenuLabel>
+          <DropdownMenuLabel>{tr('열린 파일 {0}', open.length)}</DropdownMenuLabel>
           {open.map((tab, i) => (
             <DropdownMenuItem key={tab.id} data-ui-hint={tab.title} onSelect={() => activate(tab.id)}>
               {tab === current ? <Check /> : <Frame />}
@@ -360,7 +360,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
           {!!closed.length && (
             <>
               <DropdownMenuSeparator />
-              <DropdownMenuLabel>최근 닫은 탭</DropdownMenuLabel>
+              <DropdownMenuLabel>{tr('최근 닫은 탭')}</DropdownMenuLabel>
               {closed.map((tab, i) => (
                 <DropdownMenuItem key={tab.id} data-ui-hint={tab.title} onSelect={() => desk.restore(tab.id)}>
                   <RotateCcw />
@@ -376,7 +376,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
         className="tab-strip"
         ref={row}
         role="tablist"
-        aria-label="작업 파일"
+        aria-label={tr('작업 파일')}
         onDragOver={dragOver}
         onDragLeave={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) dropAt(undefined)
@@ -421,7 +421,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
             >
               {changing ? (
                 <input
-                  aria-label="탭 이름"
+                  aria-label={tr('탭 이름')}
                   autoFocus
                   maxLength={140}
                   defaultValue={tab.title}
@@ -468,7 +468,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
                   {tab.ai && tab.status !== 'failure' ? (
                     <Sparkles
                       className="tab-ai"
-                      aria-label={tab.ai === 'running' ? 'AI 작업 중' : 'AI 변경안 있음'}
+                      aria-label={tab.ai === 'running' ? tr('AI 작업 중') : tr('AI 변경안 있음')}
                     />
                   ) : (
                     <Icon className={tab.status === 'writing' ? 'tab-spin' : undefined} />
@@ -480,8 +480,8 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
                 <button
                   className="close-tab"
                   tabIndex={-1}
-                  aria-label={tab.display + ' 탭 닫기'}
-                  data-ui-hint={'탭 닫기 · ' + mod + 'W'}
+                  aria-label={tr('{0} 탭 닫기', tab.display)}
+                  data-ui-hint={tr('탭 닫기 · {0}W', mod)}
                   onClick={() => void desk.close([tab.id])}
                 >
                   <X />
@@ -493,8 +493,8 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
       </div>
       <button
         className="tab-action new-tab"
-        data-ui-hint={'새 탭 · ' + mod + 'T'}
-        aria-label="새 탭"
+        data-ui-hint={tr('새 탭 · {0}T', mod)}
+        aria-label={tr('새 탭')}
         onClick={(e) => {
           e.currentTarget.blur()
           void desk.create()
@@ -504,7 +504,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
       </button>
       <div
         className="empty-tab-space"
-        data-ui-hint={window.figureStudio ? undefined : '더블클릭해서 새 탭 열기'}
+        data-ui-hint={window.figureStudio ? undefined : tr('더블클릭해서 새 탭 열기')}
         onDoubleClick={window.figureStudio ? undefined : () => void desk.create()}
         onDragOver={(e) => {
           if (e.dataTransfer.types.includes('Files')) e.preventDefault()
@@ -514,19 +514,19 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
       <button
         type="button"
         className="tab-action workspace-search"
-        aria-label="빠른 검색"
+        aria-label={tr('빠른 검색')}
         aria-keyshortcuts="/"
-        data-ui-hint="도구, 기출, 레이어 검색 · /"
+        data-ui-hint={tr('도구, 기출, 레이어 검색 · /')}
         onClick={() => current?.control.current?.search()}
       >
         <Search />
-        <span>빠른 검색</span>
+        <span>{tr('빠른 검색')}</span>
         <kbd>/</kbd>
       </button>
       <LocalStatus desk={desk} />
       {!!desk.tabSet.success && (
         <div className="tab-saved" role="status" key={desk.tabSet.success}>
-          <Check />{storage}에 탭 {desk.tabSet.saved?.files.length}개를 저장했습니다.
+          <Check />{tr('{0}에 탭 {1}개를 저장했습니다.', storage, desk.tabSet.saved?.files.length)}
         </div>
       )}
       {site && target && (
@@ -554,50 +554,50 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
             className="studio-menu file-tab-menu"
             align="start"
             collisionPadding={9}
-            aria-label="탭 메뉴"
+            aria-label={tr('탭 메뉴')}
             onCloseAutoFocus={(e) => e.preventDefault()}
             onContextMenu={(e) => e.preventDefault()}
           >
             <DropdownMenuLabel>{target.display}</DropdownMenuLabel>
             <DropdownMenuItem onSelect={() => changeTitle(target.id)}>
               <PenLine />
-              이름 바꾸기<DropdownMenuShortcut>F2</DropdownMenuShortcut>
+              {tr('이름 바꾸기')}<DropdownMenuShortcut>F2</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => void desk.duplicate(target)}>
-              <CopyPlus />탭 복제
+              <CopyPlus />{tr('탭 복제')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => target.control.current?.exportJSON()}>
               <FileDown />
-              JSON 내보내기
+              {tr('JSON 내보내기')}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem disabled={at === 0} onSelect={() => desk.move(target.id, at - 1)}>
               <ArrowLeft />
-              왼쪽으로 이동
+              {tr('왼쪽으로 이동')}
             </DropdownMenuItem>
             <DropdownMenuItem disabled={at === open.length - 1} onSelect={() => desk.move(target.id, at + 1)}>
               <ArrowRight />
-              오른쪽으로 이동
+              {tr('오른쪽으로 이동')}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={() => void desk.close([target.id])}>
-              <X />탭 닫기<DropdownMenuShortcut>{mod}W</DropdownMenuShortcut>
+              <X />{tr('탭 닫기')}<DropdownMenuShortcut>{mod}W</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem
               disabled={open.length < 2}
               onSelect={() => void desk.close(open.filter((t) => t !== target).map((t) => t.id))}
             >
-              다른 탭 닫기
+              {tr('다른 탭 닫기')}
             </DropdownMenuItem>
             <DropdownMenuItem
               disabled={at === open.length - 1}
               onSelect={() => void desk.close(open.slice(at + 1).map((t) => t.id))}
             >
-              오른쪽 탭 닫기
+              {tr('오른쪽 탭 닫기')}
             </DropdownMenuItem>
             <DropdownMenuItem disabled={!closed.length} onSelect={() => desk.restore()}>
               <RotateCcw />
-              닫은 탭 다시 열기
+              {tr('닫은 탭 다시 열기')}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

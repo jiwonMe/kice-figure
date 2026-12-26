@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {clamp, compact} from "./axis-break.js";
 import {niceStep} from "./numeric-axis.js";
 import {readSeriesTable, readChartNumber} from "./chart-cells.js";
@@ -6,8 +7,8 @@ import type {Path} from "../workspace/figure-path.js";
 import type {Sheet} from "../workspace/sheet.js";
 
 function limit(n: number, k: number) {
-  if (n < 3 || n > 24) throw Error("축은 3~24개를 유지하세요. 첫 열에는 축 이름을 넣습니다.");
-  if (k < 1 || k > 64) throw Error("계열은 1~64개를 넣으세요.");
+  if (n < 3 || n > 24) throw Error(tr('축은 3~24개를 유지하세요. 첫 열에는 축 이름을 넣습니다.'));
+  if (k < 1 || k > 64) throw Error(tr('계열은 1~64개를 넣으세요.'));
 }
 export function fitRadar(m: Chart, fit = false) {
   const values = m.series.flatMap((t) => t.values.filter((n): n is number => n !== null));
@@ -77,7 +78,7 @@ export function eraseSpoke(m: Chart, i: number) {
 export function radarSheet(m: Chart, path: Path): Sheet {
   const write = (next: Chart) => [[path, fitRadar(next)]] as ReturnType<Sheet["write"]>;
   return {
-    headers: ["축", ...m.series.map((s) => s.name)],
+    headers: [tr("축"), ...m.series.map((s) => s.name)],
     rows: m.spokes.map((q, i) => [{value: q.text}, ...m.series.map((s) => ({value: s.values[i]}))]),
     append: () => (m.spokes.length === 24 ? [] : write(resizeSpokes(m, m.spokes.length + 1))),
     removeRow: (i) => (m.spokes.length <= 3 ? [] : write(eraseSpoke(m, i))),
@@ -91,7 +92,7 @@ export function radarSheet(m: Chart, path: Path): Sheet {
       const n = Math.max(m.spokes.length, row + data.length),
         count = Math.max(m.series.length, ...data.map((v) => v.length + col - 1));
       limit(n, count);
-      if (col < 0 || row < 0) throw Error("표 안의 셀에서 붙여넣으세요.");
+      if (col < 0 || row < 0) throw Error(tr('표 안의 셀에서 붙여넣으세요.'));
       let next = structuredClone(resizeSpokes(m, n));
       while (next.series.length < count) next = addRadarSeries(next);
       data.forEach((line, y) =>

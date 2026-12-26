@@ -41,12 +41,14 @@ export type DiagramAnnotation =
 export interface DiagramGuide<Anchor> {
   from: Anchor;
   to: Anchor;
-  kind?: "line" | "arrow" | "double" | "dimension" | "spring" | "wave";
+  /** `lengthArc` is the dashed arc over a side with its length written in the gap. */
+  kind?: "line" | "arrow" | "double" | "dimension" | "lengthArc" | "spring" | "wave";
   stroke?: string;
   /** Repeated shape amplitude, count and length of either straight end. */
   radius?: number;
   coils?: number;
   lead?: number;
+  /** Start a repeated shape on the other side, or bulge an automatic length arc to the right of travel. */
   invert?: boolean;
   baseline?: number;
   axis?: "x" | "y" | "aligned";
@@ -56,7 +58,8 @@ export interface DiagramGuide<Anchor> {
   strokeWidth?: number;
   dash?: number[];
   headSize?: number;
-  /** Signed sagitta at the midpoint of the chord. Positive is down for rightward lines. */
+  /** Signed sagitta at the midpoint of the chord. Positive is down for rightward lines.
+   * A length arc without it chooses a height that clears its label. */
   bend?: number;
   label?: string;
   dx?: number;

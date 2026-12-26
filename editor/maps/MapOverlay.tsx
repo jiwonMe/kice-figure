@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { categoryKey } from '../../src/maps/categories/key'
 import { placeItem } from '../../src/maps/place-label'
 import { readoutBox } from '../../src/maps/pin-readout'
@@ -37,13 +38,13 @@ function AreaGrips({ q, u }: { q: MapItem; u: number }) {
       <ellipse rx={rx} ry={ry} fill="none" />
       <path d={'M0,' + -ry + 'v' + -18 * u} fill="none" />
       <circle data-ms="rx" data-key={q.id} cx={rx} r={4 * u} cursor="ew-resize">
-        <title>가로 반경</title>
+        <title>{t('가로 반경')}</title>
       </circle>
       <circle data-ms="ry" data-key={q.id} cy={ry} r={4 * u} cursor="ns-resize">
-        <title>세로 반경</title>
+        <title>{t('세로 반경')}</title>
       </circle>
       <circle data-ms="rotate" data-key={q.id} cy={-ry - 18 * u} r={5 * u} cursor="grab">
-        <title>영역 회전 · Shift 15°</title>
+        <title>{t('영역 회전 · Shift 15°')}</title>
       </circle>
     </g>
   )
@@ -118,7 +119,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
             key={'hub:' + q.id}
             data-ms="hubLabel"
             data-key={q.id}
-            aria-label={c.label + ' 공통 기호'}
+            aria-label={t('{0} 공통 기호', c.label)}
             {...c.box}
             rx={1.4 * u}
             className="ms-label-hit"
@@ -147,7 +148,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
             key={q.id}
             data-ms="label"
             data-key={q.id}
-            aria-label={s.title(q.id) + ' 기호'}
+            aria-label={t('{0} 기호', s.title(q.id))}
             {...b}
             rx={1.4 * u}
             className="ms-label-hit"
@@ -165,14 +166,14 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
               key={'place-' + q.id}
               data-ms="placeLabel"
               data-key={q.id}
-              aria-label={name.row.label + ' 지명'}
+              aria-label={t('{0} 지명', name.row.label)}
               {...labelBox(name)}
               className="ms-label-hit"
               data-active={attention(q) || undefined}
               data-issue={s.issues.has(q.id) || undefined}
               vectorEffect="non-scaling-stroke"
             >
-              <title>끌어서 지명 이동 · Shift 방향 고정 · 두 번 클릭해 지명 수정</title>
+              <title>{t('끌어서 지명 이동 · Shift 방향 고정 · 두 번 클릭해 지명 수정')}</title>
             </rect>
           )
         )
@@ -185,14 +186,14 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
               key={'readout-' + q.id}
               data-ms="readout"
               data-key={q.id}
-              aria-label={s.title(q.id) + ' 수치 상자'}
+              aria-label={t('{0} 수치 상자', s.title(q.id))}
               {...box}
               className="ms-label-hit"
               data-active={attention(q) || undefined}
               data-issue={s.issues.has(q.id) || undefined}
               vectorEffect="non-scaling-stroke"
             >
-              <title>수치 상자 이동 · Shift 방향 고정 · 두 번 클릭해 문구 수정</title>
+              <title>{t('수치 상자 이동 · Shift 방향 고정 · 두 번 클릭해 문구 수정')}</title>
             </rect>
           )
         )
@@ -212,7 +213,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
                 cursor="crosshair"
                 transform={'translate(' + p.x + ' ' + p.y + ') scale(' + u + ')'}
               >
-                <title>{'지시선 끝점 ' + (i + 1) + ' · 구역 안에서 이동 · Shift 축 고정 · Alt 자동'}</title>
+                <title>{t('지시선 끝점 {0} · 구역 안에서 이동 · Shift 축 고정 · Alt 자동', (i + 1))}</title>
                 <LeaderTip studio />
               </g>
             ))
@@ -238,10 +239,10 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
                 >
                   <title>
                     {q.row.leaderHub
-                      ? '함께 옮기기 · Shift 방향 고정 · Alt 한 갈래 분리'
+                      ? t('함께 옮기기 · Shift 방향 고정 · Alt 한 갈래 분리')
                       : bareLeader(q.row)
-                        ? '갈래 연결점 이동 · Shift 축 고정'
-                        : '지시선 연결점 · Shift ¼씩 · Alt 자동'}
+                        ? t('갈래 연결점 이동 · Shift 축 고정')
+                        : t('지시선 연결점 · Shift ¼씩 · Alt 자동')}
                   </title>
                   <LeaderGrip
                     arms={arms(q)}
@@ -275,7 +276,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
                       ')'
                     }
                   >
-                    <title>제목 아래 간격 · Shift 정수 · Alt 초기화</title>
+                    <title>{t('제목 아래 간격 · Shift 정수 · Alt 초기화')}</title>
                     <HeadingGrip height={box.titleGrip.gap / u} studio />
                   </g>
                 )}
@@ -292,7 +293,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
                   stroke="var(--ms-blue)"
                   strokeWidth={1.5 * u}
                 >
-                  <title>카드 너비 · Alt 양쪽</title>
+                  <title>{t('카드 너비 · Alt 양쪽')}</title>
                 </rect>
                 {grip && (
                   <g
@@ -301,7 +302,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
                     cursor="grab"
                     transform={`translate(${q.x + q.dx + grip.x} ${q.y + q.dy + grip.y}) scale(${u})`}
                   >
-                    <title>지시선 연결 위치 · Shift ¼씩 · Alt 자동</title>
+                    <title>{t('지시선 연결 위치 · Shift ¼씩 · Alt 자동')}</title>
                     <ConnectionGrip angle={grip.angle} studio />
                   </g>
                 )}
@@ -316,7 +317,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
                     style={{ fill: 'transparent', stroke: 'var(--ms-blue)' }}
                     strokeWidth={1.5 * u}
                   >
-                    <title>번호 위치 · Shift 모서리 맞춤</title>
+                    <title>{t('번호 위치 · Shift 모서리 맞춤')}</title>
                   </circle>
                 )}
               </g>
@@ -333,7 +334,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
             cursor={a.cursor}
             transform={'translate(' + [a.at.x, a.at.y] + ') scale(' + u + ')'}
           >
-            <title>{a.title + ' · Alt 정밀 조절 · ' + a.value}</title>
+            <title>{t('{0} · Alt 정밀 조절 · {1}', a.title, a.value)}</title>
             <PinGaugeGlyph
               core={a.part === 'pinCore'}
               stem={a.stem}
@@ -350,8 +351,8 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
         >
           <title>
             {scale.mode === 'area'
-              ? '모든 비례원의 크기 조절 · Shift 정수 반경'
-              : '같은 구간의 원 크기 조절 · Shift 정수 반경'}
+              ? t('모든 비례원의 크기 조절 · Shift 정수 반경')
+              : t('같은 구간의 원 크기 조절 · Shift 정수 반경')}
           </title>
           <circle pointerEvents="none" fill="none" stroke="#0d99ff" strokeWidth={1.5} r={circle.radius / u} />
           <g transform={'translate(' + Math.max(12, circle.radius / u + 2) + ' 0)'}>
@@ -416,7 +417,7 @@ export function MapFurniture({ m, u, categoryOnly }: { m: MapMark; u: number; ca
               className="ms-edge"
               vectorEffect="non-scaling-stroke"
             >
-              <title>{insetTitle[q.area]} 삽도 이동</title>
+              <title>{t('{0} 삽도 이동', t(insetTitle[q.area]))}</title>
             </rect>
             <rect
               x={q.x}
@@ -435,14 +436,14 @@ export function MapFurniture({ m, u, categoryOnly }: { m: MapMark; u: number; ca
               r={4.4 * u}
               vectorEffect="non-scaling-stroke"
             >
-              <title>삽도 크기 · Shift 자유 비율</title>
+              <title>{t('삽도 크기 · Shift 자유 비율')}</title>
             </circle>
           </g>
         ))}
       {category && (
         <g className="ms-inset">
           <rect data-ms="categoryLegend" {...category} className="ms-drag-box" vectorEffect="non-scaling-stroke">
-            <title>분류 범례 이동 · 더블클릭해 편집</title>
+            <title>{t('분류 범례 이동 · 더블클릭해 편집')}</title>
           </rect>
           <circle
             data-ms="categorySize"
@@ -451,13 +452,13 @@ export function MapFurniture({ m, u, categoryOnly }: { m: MapMark; u: number; ca
             r={5 * u}
             vectorEffect="non-scaling-stroke"
           >
-            <title>분류 범례 크기</title>
+            <title>{t('분류 범례 크기')}</title>
           </circle>
         </g>
       )}
       {legend && (
         <rect data-ms="legend" {...legend} className="ms-drag-box" vectorEffect="non-scaling-stroke">
-          <title>범례 이동</title>
+          <title>{t('범례 이동')}</title>
         </rect>
       )}
       {key && (
@@ -470,7 +471,7 @@ export function MapFurniture({ m, u, categoryOnly }: { m: MapMark; u: number; ca
           className="ms-drag-box"
           vectorEffect="non-scaling-stroke"
         >
-          <title>지점 범례 이동 · Shift 방향 고정</title>
+          <title>{t('지점 범례 이동 · Shift 방향 고정')}</title>
         </rect>
       )}
       <ScaleOverlay m={m} u={u} />
@@ -499,7 +500,7 @@ export function InlineLabel({
   return (
     <MapTextInput
       original={original}
-      title={common ? '공통 기호 편집' : badge ? '지도 카드 번호 편집' : '지도 기호 편집'}
+      title={common ? t('공통 기호 편집') : badge ? t('지도 카드 번호 편집') : t('지도 기호 편집')}
       x={common?.x ?? item.x + item.dx + (disc?.x ?? 0)}
       y={common?.y ?? item.y + item.dy + (disc?.y ?? textCenter)}
       z={z}

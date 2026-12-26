@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { FringePatternMark, FringeStrip } from '../../../src/physics/waves/fringe-types'
 import { fringeLayout, sampleLayout } from '../../../src/physics/waves/fringe-geometry'
 import { round, type Path } from '../../model'
@@ -27,7 +28,7 @@ export function stripHandles(
     cursor: 'move',
     focus,
     showFor,
-    label: '무늬 이동',
+    label: t('무늬 이동'),
     visual: { kind: 'fringeStrip', width, height, vertical },
     drag: move,
   })
@@ -37,7 +38,7 @@ export function stripHandles(
     cursor: axis,
     focus,
     showFor,
-    label: '밝은 띠 기준점',
+    label: t('밝은 띠 기준점'),
     visual: { kind: 'fringeAnchor', span: vertical ? -span : span, vertical, value: phase },
     drag: (u, v) => [[[...p, 'phase'], round(phase + along(u, v))]],
   })
@@ -48,7 +49,7 @@ export function stripHandles(
     cursor: axis,
     focus,
     showFor,
-    label: '무늬 간격',
+    label: t('무늬 간격'),
     visual: { kind: 'fringePitch', period, vertical, sign },
     drag: (u, v) => set(sign * along(u, v)),
     nudge: (u, v) => set(u - v),
@@ -61,7 +62,7 @@ export function stripHandles(
       y: vert ? y + height : center.y,
       focus,
       showFor: [focus],
-      label: vert ? '무늬 높이' : '무늬 너비',
+      label: vert ? t('무늬 높이') : t('무늬 너비'),
       cursor: vert ? 'ns-resize' : 'ew-resize',
       visual: { kind: 'length', vertical: vert, value: v },
       drag: (du, dv) => [[[...p, key], Math.max(1, round(v + (vert ? dv * (nested ? 2 : 1) : du)))]],
@@ -74,14 +75,14 @@ export function stripHandles(
     handles.push({
       ...dimension.mid,
       cursor: vertical ? 'ew-resize' : 'ns-resize',
-      label: '간격 치수선',
+      label: t('간격 치수선'),
       focus: ref,
       showFor,
       visual: { kind: 'transfer', angle: vertical ? 90 : 0, length: distance },
       drag: (u, v) => [[[...p, 'measure', 'baseline'], round(mark.baseline + (vertical ? u : v))]],
     })
     if (mark.label)
-      handles.push(offsetGrip(mark.label, dimension.mid, fs, [...p, 'measure', 'label'], ref, '간격 표기'))
+      handles.push(offsetGrip(mark.label, dimension.mid, fs, [...p, 'measure', 'label'], ref, t('간격 표기')))
   }
   return handles
 }
@@ -100,7 +101,7 @@ export function fringeHandles(m: FringePatternMark, base: Path) {
     items.push({
       ...p,
       cursor: 'move',
-      label: '관측점 ' + s.id,
+      label: t('관측점 {0}', s.id),
       focus,
       visual: { kind: 'sample', radius: s.dot ?? fs * 0.16, order: s.at, vertical },
       drag: (u, v, lock) => {
@@ -112,11 +113,11 @@ export function fringeHandles(m: FringePatternMark, base: Path) {
       },
     })
     if (s.label)
-      items.push(offsetGrip(s.label, p, fs, [...path, 'label'], focus, s.id + ' 관측점 표기', 0, -fs * 0.78))
+      items.push(offsetGrip(s.label, p, fs, [...path, 'label'], focus, t('{0} 관측점 표기', s.id), 0, -fs * 0.78))
   }
   if (m.title)
     items.unshift({
-      ...offsetGrip(m.title, center, fs, [...base, 'title'], 'title', '무늬 이름', 0, -m.height / 2 - fs * 0.7),
+      ...offsetGrip(m.title, center, fs, [...base, 'title'], 'title', t('무늬 이름'), 0, -m.height / 2 - fs * 0.7),
       showFor: undefined,
     })
   return items

@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {Chromosome, ChromosomeSetMark} from "./chromosome-types.js";
 import {chromosomeFrame} from "./chromosome-geometry.js";
 import {nextId, scienceSheet} from "../science-edit.js";
@@ -140,17 +141,17 @@ export function chromosomeSheet(m: ChromosomeSetMark, base: Path) {
     m.chromosomes,
     [...base, "chromosomes"],
     [
-      {key: "id", name: "번호", locked: true},
+      {key: "id", name: t("번호"), locked: true},
       {key: "x", name: "X", numeric: true},
       {key: "y", name: "Y", numeric: true},
-      {key: "angle", name: "회전", numeric: true, optional: true},
-      {key: "width", name: "두께", numeric: true},
-      {key: "centerRadius", name: "동원체 반지름", numeric: true, optional: true},
+      {key: "angle", name: t("회전"), numeric: true, optional: true},
+      {key: "width", name: t("두께"), numeric: true},
+      {key: "centerRadius", name: t("동원체 반지름"), numeric: true, optional: true},
     ],
     (rows) => {
       for (const row of rows) {
         if (row.width <= 0 || (row.centerRadius ?? 0) < 0)
-          throw Error("두께는 양수, 동원체 반지름은 0 이상으로 입력하세요.");
+          throw Error(t('두께는 양수, 동원체 반지름은 0 이상으로 입력하세요.'));
         chromosomeFrame(row, m.fontSize ?? 26);
       }
     },

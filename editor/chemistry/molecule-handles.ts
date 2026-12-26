@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { BondOrder, MoleculeMark } from '../../src/chemistry/chemistry-types'
 import { moleculePanels, pairSides, structureLayout } from '../../src/chemistry/chemistry-geometry'
 import {
@@ -46,15 +47,7 @@ export function moleculeHandles(m: MoleculeMark, base: Path): Handle[] {
         y: mid.y,
         focus,
         label:
-          '결합 ' +
-          (panel + 1) +
-          ' · ' +
-          (i + 1) +
-          ' ' +
-          a.symbol +
-          '–' +
-          b.symbol +
-          (branch === 'above' ? ' 위' : branch ? ' 아래' : ''),
+          t('결합 {0} · {1} {2}–{3}{4}', (panel + 1), (i + 1), a.symbol, b.symbol, (branch === 'above' ? t(' 위') : branch ? t(' 아래') : '')),
         visual: {
           kind: 'bond',
           angle,
@@ -95,13 +88,7 @@ export function moleculeHandles(m: MoleculeMark, base: Path): Handle[] {
         y: q.y,
         focus,
         label:
-          '원자 ' +
-          (panel + 1) +
-          ' · ' +
-          (i + 1) +
-          ' ' +
-          q.symbol +
-          (branch === 'above' ? ' 위' : branch ? ' 아래' : ''),
+          t('원자 {0} · {1} {2}{3}', (panel + 1), (i + 1), q.symbol, (branch === 'above' ? t(' 위') : branch ? t(' 아래') : '')),
         visual: {
           kind: 'chemicalSite',
           size: fs,
@@ -119,14 +106,14 @@ export function moleculeHandles(m: MoleculeMark, base: Path): Handle[] {
         if (bondedSide(structure, i, branch, side)) continue
         if (m.lewis) {
           const present = !!q.lonePairs?.includes(side)
-          const label = { left: '왼쪽', right: '오른쪽', above: '위', below: '아래' }[side]
+          const label = { left: t('왼쪽'), right: t('오른쪽'), above: t('위'), below: t('아래') }[side]
           actions.push({
             x: x + q.x + u * distance,
             y: q.y + v * distance,
             focus,
             showFor: [focus],
             cursor: 'pointer',
-            label: q.symbol + ' ' + label + ' 비공유 전자쌍',
+            label: t('{0} {1} 비공유 전자쌍', q.symbol, label),
             visual: { kind: 'lonePair', angle: theta, present, gap: m.lewis.pairGap ?? fs * 0.41 },
             click: () => [[base, togglePair(m, sel, side)]],
             drag: (a, b) => [[[...base, 'lewis', 'distance'], Math.max(1, round(distance + a * u + b * v))]],
@@ -139,7 +126,7 @@ export function moleculeHandles(m: MoleculeMark, base: Path): Handle[] {
             focus,
             showFor: [focus],
             cursor: 'copy',
-            label: q.symbol + (side === 'above' ? ' 위쪽' : ' 아래쪽') + ' 가지 추가',
+            label: t('{0}{1} 가지 추가', q.symbol, (side === 'above' ? t(' 위쪽') : t(' 아래쪽'))),
             visual: { kind: 'addBranch', span: rowSpacing, up: side === 'above' },
             click: () => [[base, next()]],
             drag: (a, b) => [
@@ -163,7 +150,7 @@ export function moleculeHandles(m: MoleculeMark, base: Path): Handle[] {
       bonds.push({
         x: (start + end) / 2,
         y: 0,
-        label: '분자 간격 ' + panel,
+        label: t('분자 간격 {0}', panel),
         cursor: 'ew-resize',
         visual: { kind: 'gap', width: end - start },
         drag: (u) => [[[...base, 'panelGap'], round(end - start + u)]],

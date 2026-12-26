@@ -1,3 +1,4 @@
+import { t as translate } from '../../../src/i18n/index'
 import {
   MapPin,
   Move,
@@ -38,7 +39,7 @@ export function SeismicMenu({ tools: t }: { tools: SelectionTools }) {
         return (
           <DropdownMenuItem key={item.icon} onSelect={() => t.editQuake(item.run())}>
             <Icon />
-            {item.title}
+            {translate(item.title)}
           </DropdownMenuItem>
         )
       })}

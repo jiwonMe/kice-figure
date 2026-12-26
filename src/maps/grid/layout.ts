@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {withTextOrigin} from "../../print/text-source.js";
 import type {IsolineMapMark} from "../../earth/isoline/types.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
@@ -5,25 +6,25 @@ import {type GridDot, type GridMapMark as Grid, maxGridSide, maxPanels, maxGridD
 
 function verify(m: Grid) {
   if (![m.columns, m.rows].every((v) => Number.isInteger(v) && v > 0 && v <= maxGridSide))
-    throw Error("격자 크기는 1~" + maxGridSide + "칸입니다.");
-  if (!m.panels.length || m.panels.length > maxPanels) throw Error("비교 지도는 1~" + maxPanels + "장입니다.");
+    throw Error(tr('격자 크기는 1~{0}칸입니다.', maxGridSide));
+  if (!m.panels.length || m.panels.length > maxPanels) throw Error(tr('비교 지도는 1~{0}장입니다.', maxPanels));
   if (
     m.road &&
     (!Number.isInteger(m.road.at) || m.road.at < 1 || m.road.at >= (m.road.axis === "x" ? m.columns : m.rows))
   )
-    throw Error("도로는 지도 안의 두 칸 사이에 놓으세요.");
-  if (m.scale?.panel != null && !m.panels[m.scale.panel]) throw Error("축척을 놓을 지도가 없습니다.");
+    throw Error(tr('도로는 지도 안의 두 칸 사이에 놓으세요.'));
+  if (m.scale?.panel != null && !m.panels[m.scale.panel]) throw Error(tr('축척을 놓을 지도가 없습니다.'));
   function check(points: GridDot[] | undefined, name: string) {
     if (!points) return;
     if (points.length > maxGridDots || points.some((q) => !(q.c >= 0 && q.c <= m.columns && q.r >= 0 && q.r <= m.rows)))
-      throw Error(name + "의 점 개수나 위치가 격자 범위를 벗어납니다.");
+      throw Error(tr('{0}의 점 개수나 위치가 격자 범위를 벗어납니다.', name));
   }
   check(m.targets, "공통 기준점");
   for (const [i, t] of m.panels.entries()) {
     const name = i + 1 + "번 지도";
     for (const table of [t.values, t.fills])
       if (table && (table.length > m.rows || table.some((r) => r.length > m.columns)))
-        throw Error(name + "의 자료가 " + m.rows + "행 " + m.columns + "열을 넘습니다.");
+        throw Error(tr('{0}의 자료가 {1}행 {2}열을 넘습니다.', name, m.rows, m.columns));
     check(t.dots, name);
   }
 }

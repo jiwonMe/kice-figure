@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useLayoutEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent, type MouseEvent } from 'react'
 import { ChevronDown, Maximize2, Plus, Trash2, Table2 } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog'
@@ -54,7 +55,7 @@ export function Spreadsheet(props: Props) {
     <>
       <Table2 />
       <strong>{title}</strong>
-      <span aria-label={sheet.rows.length + '행 ' + sheet.headers.length + '열'}>
+      <span aria-label={t('{0}행 {1}열', sheet.rows.length, sheet.headers.length)}>
         {sheet.rows.length} × {sheet.headers.length}
       </span>
     </>
@@ -79,8 +80,8 @@ export function Spreadsheet(props: Props) {
         <button
           type="button"
           className="sheet-expand"
-          data-ui-hint={title + ' 크게 보기'}
-          aria-label="시트 확대"
+          data-ui-hint={t('{0} 크게 보기', title)}
+          aria-label={t('시트 확대')}
           aria-description={title}
           onClick={() => enlarge(true)}
         >
@@ -111,8 +112,7 @@ export function Spreadsheet(props: Props) {
           >
             <DialogTitle>{title}</DialogTitle>
             <DialogDescription>
-              Enter로 아래로, Tab으로 오른쪽으로 이동합니다. Shift와 방향키로 범위를 선택한 후 복사하거나
-              붙여넣으세요.
+              {t('Enter로 아래로, Tab으로 오른쪽으로 이동합니다. Shift와 방향키로 범위를 선택한 후 복사하거나 붙여넣으세요.')}
             </DialogDescription>
             <Grid {...props} cursor={cursor} />
           </DialogContent>
@@ -215,7 +215,7 @@ export function Grid({
         values.some((line) => line.length > 1000) ||
         values.length > 5000
       )
-        throw Error('붙여넣을 범위가 너무 큽니다.')
+        throw Error(t('붙여넣을 범위가 너무 큽니다.'))
       const changes = sheet.write(p, values)
       update(changes)
       report('')
@@ -364,9 +364,9 @@ export function Grid({
           )}
           <thead>
             <tr>
-              <th aria-label="행 번호">
+              <th aria-label={t('행 번호')}>
                 {link ? (
-                  <button type="button" aria-label="표 전체 선택" onClick={link.all}>
+                  <button type="button" aria-label={t('표 전체 선택')} onClick={link.all}>
                     #
                   </button>
                 ) : (
@@ -385,7 +385,7 @@ export function Grid({
                     {link ? (
                       <button
                         type="button"
-                        aria-label={'시트 ' + headers[i] + '열 선택'}
+                        aria-label={t('시트 {0}열 선택', headers[i])}
                         onClick={(e) => link.line('col', i, e)}
                       >
                         {headers[i]}
@@ -403,7 +403,7 @@ export function Grid({
               <tr>
                 <td colSpan={headers.length + 1}>
                   <button className="sheet-paste" onFocus={() => select(origin)}>
-                    여기에 데이터 붙여넣기
+                    {t('여기에 데이터 붙여넣기')}
                   </button>
                 </td>
               </tr>
@@ -423,7 +423,7 @@ export function Grid({
                     {link ? (
                       <button
                         type="button"
-                        aria-label={'시트 ' + (row + 1) + '행 선택'}
+                        aria-label={t('시트 {0}행 선택', (row + 1))}
                         onClick={(e) => link.line('row', row, e)}
                       >
                         {row + 1}
@@ -471,9 +471,9 @@ export function Grid({
                           data-cell={pos}
                           aria-label={pos + ' ' + headers[col]}
                           aria-description={
-                            link?.masked?.has(pos) ? '가려진 셀입니다. 인쇄할 때 표시되지 않습니다.' : undefined
+                            link?.masked?.has(pos) ? t('가려진 셀입니다. 인쇄할 때 표시되지 않습니다.') : undefined
                           }
-                          data-ui-hint={cell.locked ? '복합 값 · 세부 설정에서 편집' : value}
+                          data-ui-hint={cell.locked ? t('복합 값 · 세부 설정에서 편집') : value}
                           className={typeof cell.value === 'number' ? 'numeric' : ''}
                           readOnly={cell.locked}
                           value={draft?.pos === pos ? draft.text : value}
@@ -529,37 +529,37 @@ export function Grid({
       <div className="sheet-tools">
         <span>{rows.length ? active : '—'}</span>
         {sheet.append && (
-          <button data-ui-hint="" aria-description="행 추가" onClick={() => update(sheet.append!())}>
-            <Plus />행
+          <button data-ui-hint="" aria-description={t('행 추가')} onClick={() => update(sheet.append!())}>
+            <Plus />{t('행')}
           </button>
         )}
         {sheet.resizeColumns && rows.length * (headers.length + 1) <= maxCells && (
-          <button data-ui-hint="" aria-description="열 추가" onClick={() => update(sheet.resizeColumns!())}>
-            <Plus />열
+          <button data-ui-hint="" aria-description={t('열 추가')} onClick={() => update(sheet.resizeColumns!())}>
+            <Plus />{t('열')}
           </button>
         )}
         {sheet.removeRow && (
           <button
             data-ui-hint=""
-            aria-description="선택 행 삭제"
+            aria-description={t('선택 행 삭제')}
             onClick={() => {
               update(sheet.removeRow!(a.row))
               select(a)
             }}
           >
-            <Trash2 />행
+            <Trash2 />{t('행')}
           </button>
         )}
         {sheet.resizeColumns && headers.length > minColumns && (
           <button
             data-ui-hint=""
-            aria-description="선택 열 삭제"
+            aria-description={t('선택 열 삭제')}
             onClick={() => {
               update(sheet.resizeColumns!(a.col))
               select(a)
             }}
           >
-            <Trash2 />열
+            <Trash2 />{t('열')}
           </button>
         )}
       </div>

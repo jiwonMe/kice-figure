@@ -15,7 +15,7 @@ const nonnegative = {...number, minimum: 0};
 const band = object({at: fraction, width: positive, fill: id, label: offsetLabel}, ["at"]);
 const arm = object({...position, bend: number, width: positive, band}, ["x", "y"]);
 const locus = object(
-  {at: {...number, minimum: -1, maximum: 1}, left: offsetLabel, right: offsetLabel, width: positive},
+  {at: {...number, minimum: -1, maximum: 1}, left: offsetLabel, right: offsetLabel, width: positive, tipFill: id},
   ["at"],
 );
 const tangent = object(position, ["x", "y"]);
@@ -46,7 +46,7 @@ const chromosome = {
       [...required, "arms"],
     ),
     object(
-      {...shared, kind: {const: "pair"}, upper: positive, lower: positive, separation: positive, loci: list(locus)},
+      {...shared, kind: {const: "pair"}, upper: positive, lower: positive, separation: nonnegative, loci: list(locus)},
       [...required, "upper", "lower", "separation"],
     ),
   ],

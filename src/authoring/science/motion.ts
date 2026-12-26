@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {defineTool} from "../model.js";
 import {choice, ensure, flag, numberField, optional, rows} from "../fields.js";
 import {tickPositions, windowSize, caption, yTick} from "../measure.js";
@@ -38,7 +39,7 @@ export const motion = defineTool({
   draw({quantity, data, guides, values, dots, shared, ceiling}, peers) {
     ensure(
       data.every(([t], i) => t >= 0 && t <= 10000 && (!i || t > data[i - 1][0])),
-      "시간은 0~10,000초 범위에서 증가하는 순서로 입력하세요.",
+      tr('시간은 0~10,000초 범위에서 증가하는 순서로 입력하세요.'),
     );
     const times = data.map((q) => q[0]),
       ys = data.map((q) => q[1]);
@@ -61,7 +62,7 @@ export const motion = defineTool({
       uy = h / (maxY - minY);
     ensure(
       data.every((pair) => pair.every((n) => !n || Math.abs(n) >= 0.00001)),
-      "눈금을 읽을 수 있도록 시간이나 측정값 단위를 바꿔 주세요.",
+      tr('눈금을 읽을 수 있도록 시간이나 측정값 단위를 바꿔 주세요.'),
     );
     const labels = {velocity: "속도(m/s)", position: "위치(m)", acceleration: "가속도(m/s²)"};
     const tx = tickPositions(xs, ux, true),

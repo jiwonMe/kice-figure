@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useState, type KeyboardEvent } from 'react'
 import { ArrowDown, ArrowUp, ClipboardPaste, GripVertical, Plus, X } from 'lucide-react'
 import {
@@ -33,7 +34,7 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
       show(false)
       type('')
     } catch (e) {
-      error(e instanceof Error ? e.message : '표 형식을 확인해 주세요.')
+      error(e instanceof Error ? e.message : t('표 형식을 확인해 주세요.'))
     }
   }
   function navigate(e: KeyboardEvent<HTMLInputElement>, r: number, c: number) {
@@ -54,7 +55,7 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
     <div className="msw-grid">
       <div className="msw-grid-title">
         <strong>
-          선택 지역 <span>{names.length}</span>
+          {t('선택 지역 ')}<span>{names.length}</span>
         </strong>
         {!trip && !paste && (
           <button
@@ -67,7 +68,7 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
             }
           >
             <Plus />
-            항목
+            {t('항목')}
           </button>
         )}
         <button
@@ -78,24 +79,23 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
           }}
         >
           {paste ? <X /> : <ClipboardPaste />}
-          {paste ? '입력으로 돌아가기' : '표 붙여넣기'}
+          {paste ? t('입력으로 돌아가기') : t('표 붙여넣기')}
         </button>
       </div>
       {paste ? (
         <div className="msw-paste">
           <p>
-            첫 줄에는 항목 이름을, 첫 열에는 지역명이나 기호를 넣으세요. 지역명 없이 수치만 넣으면 아래 순서로
-            채워집니다.
+            {t('첫 줄에는 항목 이름을, 첫 열에는 지역명이나 기호를 넣으세요. 지역명 없이 수치만 넣으면 아래 순서로 채워집니다.')}
           </p>
           <small>{names.join(' → ')}</small>
           <textarea
             autoFocus
-            aria-label="지역 자료 붙여넣기"
+            aria-label={t('지역 자료 붙여넣기')}
             placeholder={[
-              '지역\t' + sheet.fields.map((q) => q.label).join('\t'),
+              t('지역\t{0}', sheet.fields.map((q) => q.label).join('\t')),
               ...names.map(
                 (name) =>
-                  name + '\t' + sheet.fields.map(() => (matrix ? '○' : trip ? '활동 내용' : '…')).join('\t'),
+                  name + '\t' + sheet.fields.map(() => (matrix ? '○' : trip ? t('활동 내용') : '…')).join('\t'),
               ),
             ].join('\n')}
             value={input}
@@ -112,7 +112,7 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
             }}
           />
           <button className="ms-primary" disabled={!input.trim()} onClick={() => load(input)}>
-            표 반영
+            {t('표 반영')}
           </button>
         </div>
       ) : (
@@ -129,12 +129,12 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
             >
               <thead>
                 <tr>
-                  <th>지역 · 기호</th>
+                  <th>{t('지역 · 기호')}</th>
                   {sheet.fields.map((f, j) => (
                     <th key={j} className={matrix ? 'is-toggle' : ''}>
                       <div>
                         <input
-                          aria-label={j + 1 + '번째 항목 이름'}
+                          aria-label={t('{0}번째 항목 이름', j + 1)}
                           value={f.label}
                           onChange={(e) => change(editSheetField(sheet, j, e.target.value))}
                           data-cell={'-1-' + j}
@@ -142,7 +142,7 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
                         />
                         {sheet.fields.length > 1 && (
                           <button
-                            aria-label={f.label + ' 항목 삭제'}
+                            aria-label={t('{0} 항목 삭제', f.label)}
                             onClick={() => change({ ...sheet, fields: sheet.fields.filter((_, k) => j !== k) })}
                           >
                             <X />
@@ -178,7 +178,7 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
                         <span
                           draggable
                           className="msw-grip"
-                          data-ui-hint="끌어 순서 변경"
+                          data-ui-hint={t('끌어 순서 변경')}
                           onDragStart={(e) => {
                             e.dataTransfer.setData('text/plain', id)
                             grab(i)
@@ -192,12 +192,12 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
                         </span>
                         <strong>{symbols[i]}</strong>
                         <span data-ui-hint={names[i]}>{names[i]}</span>
-                        <button disabled={!i} aria-label={names[i] + ' 위로'} onClick={() => move(i, i - 1)}>
+                        <button disabled={!i} aria-label={t('{0} 위로', names[i])} onClick={() => move(i, i - 1)}>
                           <ArrowUp />
                         </button>
                         <button
                           disabled={i + 1 === names.length}
-                          aria-label={names[i] + ' 아래로'}
+                          aria-label={t('{0} 아래로', names[i])}
                           onClick={() => move(i, i + 1)}
                         >
                           <ArrowDown />
@@ -214,7 +214,7 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
                             <button
                               className="msw-check"
                               aria-label={name}
-                              data-ui-hint="" aria-description="클릭하여 ○, ×, 빈칸 전환"
+                              data-ui-hint="" aria-description={t('클릭하여 ○, ×, 빈칸 전환')}
                               data-state={v}
                               onClick={() => update(v === '○' ? '×' : v === '×' ? '' : '○')}
                             >
@@ -225,7 +225,7 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
                               rows={2}
                               value={v}
                               aria-label={name}
-                              placeholder={i + 1 + '일 차 활동'}
+                              placeholder={t('{0}일 차 활동', i + 1)}
                               onChange={(e) => update(e.target.value)}
                             />
                           ) : (
@@ -248,8 +248,8 @@ export function SheetGrid({ sheet, names, symbols, places, change, error, paste,
           </div>
           <small>
             {matrix
-              ? '칸을 누르면 ○ → × → 빈칸 순으로 바뀝니다.'
-              : '지역을 끌어 순서를 바꿔도 입력값은 지역을 따라갑니다.'}
+              ? t('칸을 누르면 ○ → × → 빈칸 순으로 바뀝니다.')
+              : t('지역을 끌어 순서를 바꿔도 입력값은 지역을 따라갑니다.')}
           </small>
         </>
       )}

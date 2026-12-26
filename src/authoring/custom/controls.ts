@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {
   choice,
   ensure,
@@ -53,14 +54,14 @@ export function readControl(id: string, type: Control, p: Record<string, unknown
   if (object(p.value)) {
     keys(p.value, ["$bindState", "$state"], id + " 연결");
     const path = p.value.$bindState ?? p.value.$state;
-    ensure(typeof path === "string" && /^\/?[^/]+$/.test(path), "입력마다 최상위 경로 한 개를 연결하세요.");
+    ensure(typeof path === "string" && /^\/?[^/]+$/.test(path), t('입력마다 최상위 경로 한 개를 연결하세요.'));
     key = path.replace(/^\//, "");
   }
   identifier(key, "입력 이름");
-  ensure(!["i", "item", "pi", "PI", "π"].includes(key), "i, item, pi는 계산용 이름입니다. 입력 이름을 바꿔 주세요.");
+  ensure(!["i", "item", "pi", "PI", "π"].includes(key), t('i, item, pi는 계산용 이름입니다. 입력 이름을 바꿔 주세요.'));
   const name = shortText("입력 제목", "", 46, 1).read(p.label ?? key);
   const initial = Object.hasOwn(state, key) ? state[key] : (p.default ?? p.value);
-  ensure(initial !== undefined && !object(initial), name + "의 시작값을 state에 지정하세요.");
+  ensure(initial !== undefined && !object(initial), t('{0}의 시작값을 state에 지정하세요.', name));
   const count = (v: unknown, base: number, min = 0, max = 80) =>
     integer(name + " 개수", base, min, max).read(v ?? base);
   const num = (v: unknown, base: number) => numberField(name, base, -1e6, 1e6).read(v ?? base);
@@ -69,21 +70,21 @@ export function readControl(id: string, type: Control, p: Record<string, unknown
       let ceiling = p.max;
       if (object(ceiling)) {
         keys(ceiling, ["$state"], name + " 최댓값");
-        ensure(typeof ceiling.$state === "string", name + " 최댓값에 연결할 속성을 지정하세요.");
+        ensure(typeof ceiling.$state === "string", t('{0} 최댓값에 연결할 속성을 지정하세요.', name));
         const ref = ceiling.$state.replace(/^\//, "");
-        ensure(ref !== key && Object.hasOwn(state, ref), name + " 최댓값에 다른 속성을 연결하세요.");
+        ensure(ref !== key && Object.hasOwn(state, ref), t('{0} 최댓값에 다른 속성을 연결하세요.', name));
         ceiling = state[ref];
       }
       const min = num(p.min, type === "Slider" ? 0 : -100000),
         max = num(ceiling, type === "Slider" ? 100 : 100000);
-      ensure(min < max, name + "의 최솟값은 최댓값보다 작아야 합니다.");
+      ensure(min < max, t('{0}의 최솟값은 최댓값보다 작아야 합니다.', name));
       const whole = type === "Integer" || p.integer === true;
       const field = numberField(name, 0, min, max, whole);
       if (type === "Slider") {
         const step = num(p.step, whole ? 1 : Math.min(1, (max - min) / 100));
         ensure(
           step > 0 && step <= max - min && (!whole || Number.isInteger(step)),
-          name + " 슬라이더의 간격을 확인하세요.",
+          t('{0} 슬라이더의 간격을 확인하세요.', name),
         );
         field.slider = step;
       }
@@ -96,7 +97,7 @@ export function readControl(id: string, type: Control, p: Record<string, unknown
         : object(p.options)
           ? Object.entries(p.options)
           : [];
-      ensure(pairs.length >= 1 && pairs.length <= 32, name + "의 선택지 1~32개가 필요합니다.");
+      ensure(pairs.length >= 1 && pairs.length <= 32, t('{0}의 선택지 1~32개가 필요합니다.', name));
       const options: Record<string, string> = {};
       for (const [val, label] of pairs) {
         ensure(
@@ -104,7 +105,7 @@ export function readControl(id: string, type: Control, p: Record<string, unknown
             !Object.hasOwn(Object.prototype, val) &&
             val !== "prototype" &&
             !Object.hasOwn(options, val),
-          "중복되지 않는 선택지 키가 필요합니다.",
+          t('중복되지 않는 선택지 키가 필요합니다.'),
         );
         options[shortText(name, "", 36, 1).read(val)] = shortText(name, "", 50, 1).read(label);
       }
@@ -120,7 +121,7 @@ export function readControl(id: string, type: Control, p: Record<string, unknown
     if (type === "Names") return names(name, [], min, max, length);
     if (type === "Numbers") return numbers(name, [], min, max);
     if (type === "TableInput") return cells(name, [], min, max, count(p.maxColumns, 12, 1, 16), length);
-    ensure(type === "Data", "입력 종류를 확인하세요.");
+    ensure(type === "Data", t('입력 종류를 확인하세요.'));
     return rows(
       name,
       [],

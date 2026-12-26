@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { paintGrips } from './gradient-handles'
 import { resizeBounds, constrainLine } from '../../src/drawing/shape-transform'
 import type { Handle, Box, Drag } from '../canvas/gizmo'
@@ -11,14 +12,14 @@ const fixed = (v: number) => Number.isFinite(v) && v > 0
 function sizes(box: Box, z: number, isPage: boolean, assign: (next: Box) => Change[]) {
   const handles: Handle[] = []
   for (const [sx, sy, label] of [
-    [-1, 0, '왼쪽'],
-    [1, 0, '오른쪽'],
-    [0, -1, '위쪽'],
-    [0, 1, '아래쪽'],
-    [-1, -1, '왼쪽 위'],
-    [1, -1, '오른쪽 위'],
-    [-1, 1, '왼쪽 아래'],
-    [1, 1, '오른쪽 아래'],
+    [-1, 0, t('왼쪽')],
+    [1, 0, t('오른쪽')],
+    [0, -1, t('위쪽')],
+    [0, 1, t('아래쪽')],
+    [-1, -1, t('왼쪽 위')],
+    [1, -1, t('오른쪽 위')],
+    [-1, 1, t('왼쪽 아래')],
+    [1, 1, t('오른쪽 아래')],
   ] as const) {
     if (isPage && (sx < 0 || sy < 0)) continue
     if ((!sx && box.w * z < 28) || (!sy && box.h * z < 28)) continue
@@ -32,7 +33,7 @@ function sizes(box: Box, z: number, isPage: boolean, assign: (next: Box) => Chan
     handles.push({
       x: box.x + (box.w * (1 + sx)) / 2,
       y: box.y + (box.h * (1 + sy)) / 2,
-      label: (isPage ? '아트보드 ' : '') + label + ' 크기',
+      label: t('{0}{1} 크기', (isPage ? t('아트보드 ') : ''), label),
       visual: { kind: 'resizeSide', sx, sy, w: box.w, h: box.h, page: isPage },
       cursor: !sx ? 'ns-resize' : !sy ? 'ew-resize' : sx === sy ? 'nwse-resize' : 'nesw-resize',
       drag: drag(false),
@@ -71,7 +72,7 @@ export function primitiveHandles(m: RecordNode, p: Path, box: Box, ox: number, o
       handles.push({
         x: b.x + px * b.w,
         y: b.y + py * b.h,
-        label: '광원 위치',
+        label: t('광원 위치'),
         cursor: 'move',
         visual: { kind: 'lightSource', px, py, width: b.w, height: b.h },
         drag: (dx, dy) => [
@@ -89,7 +90,7 @@ export function primitiveHandles(m: RecordNode, p: Path, box: Box, ox: number, o
         handles.push({
           x: b.x + b.w / 2,
           y: b.y + (axis ? b.h / 2 : 0),
-          label: '점선 시작 위치',
+          label: t('점선 시작 위치'),
           cursor: 'grab',
           visual: { kind: 'dashPhase', angle: angle * degrees, phase },
           drag: (dx, dy, shift) => {
@@ -126,7 +127,7 @@ export function primitiveHandles(m: RecordNode, p: Path, box: Box, ox: number, o
       handles.push({
         x: b.x + offset,
         y: b.y + offset,
-        label: '모서리 반경',
+        label: t('모서리 반경'),
         cursor: 'nwse-resize',
         visual: { kind: 'fillet', radius, offset },
         drag: (dx, dy, shift) => {
@@ -152,7 +153,7 @@ export function primitiveHandles(m: RecordNode, p: Path, box: Box, ox: number, o
         {
           x: box.x + box.w,
           y: box.y + ry,
-          label: '기호 반지름',
+          label: t('기호 반지름'),
           cursor: 'ew-resize',
           visual: { kind: 'symbolRadius', rx, ry, value, circle: !enc.shape || enc.shape.value === 'circle' },
           drag: (dx, _, shift) => {
@@ -176,7 +177,7 @@ export function primitiveHandles(m: RecordNode, p: Path, box: Box, ox: number, o
       handles.push({
         x: ox + x,
         y: oy + y,
-        label: end ? '선 끝점' : '선 시작점',
+        label: end ? t('선 끝점') : t('선 시작점'),
         cursor: 'move',
         visual: { kind: 'lineEnd', angle, dx: u - x, dy: v - y, length: Math.hypot(x - u, y - v) },
         drag: (dx, dy, shift) => {
@@ -196,7 +197,7 @@ export function primitiveHandles(m: RecordNode, p: Path, box: Box, ox: number, o
       {
         x: box.x + box.w,
         y: box.y + box.h,
-        label: '글자 크기',
+        label: t('글자 크기'),
         cursor: 'nwse-resize',
         visual: { kind: 'fontScale', size },
         drag: (dx, dy, shift) => {
@@ -224,7 +225,7 @@ export function primitiveHandles(m: RecordNode, p: Path, box: Box, ox: number, o
       handles.push({
         x,
         y,
-        label: '글자 회전',
+        label: t('글자 회전'),
         cursor: 'crosshair',
         visual: { kind: 'rotate', angle: -90, value: angle },
         grab: rotate,

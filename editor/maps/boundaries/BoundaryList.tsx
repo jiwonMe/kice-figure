@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { Check, CheckCheck, EyeOff, LocateFixed, Scan, Search, Spline, X } from 'lucide-react'
 import { ContextMenu } from 'radix-ui'
@@ -52,12 +53,12 @@ export function BoundaryList({ s }: { s: Studio }) {
   return (
     <>
       <div className="ms-list-head">
-        <div className="ms-tabs" role="group" aria-label={category + ' 목록 범위'}>
+        <div className="ms-tabs" role="group" aria-label={t('{0} 목록 범위', category)}>
           {(
             [
-              ['all', '전체'],
-              ['here', '화면 안'],
-              ['edited', '수정됨'],
+              ['all', t('전체')],
+              ['here', t('화면 안')],
+              ['edited', t('수정됨')],
             ] as const
           ).map(([k, label]) => (
             <button key={k} aria-pressed={tab === k} onClick={() => filter(k)}>
@@ -65,9 +66,9 @@ export function BoundaryList({ s }: { s: Studio }) {
             </button>
           ))}
           <button
-            aria-label={'검색된 ' + category + ' 모두 선택'}
+            aria-label={t('검색된 {0} 모두 선택', category)}
             disabled={!rows.length}
-            data-ui-hint="" aria-description={rows.length + '개 ' + category + ' 선택'}
+            data-ui-hint="" aria-description={t('{0}개 {1} 선택', rows.length, category)}
             onClick={(e) =>
               b.select(
                 b.listLayer,
@@ -85,8 +86,8 @@ export function BoundaryList({ s }: { s: Studio }) {
           <Search />
           <input
             ref={s.search}
-            aria-label={category + ' 검색'}
-            placeholder={b.local ? '지역명 두 개 또는 코드' : '국가명 한 개 또는 두 개'}
+            aria-label={t('{0} 검색', category)}
+            placeholder={b.local ? t('지역명 두 개 또는 코드') : t('국가명 한 개 또는 두 개')}
             value={text}
             onChange={(e) => search(e.target.value)}
             onKeyDown={(e) => {
@@ -103,7 +104,7 @@ export function BoundaryList({ s }: { s: Studio }) {
           />
           {text ? (
             <button
-              aria-label={category + ' 검색 지우기'}
+              aria-label={t('{0} 검색 지우기', category)}
               onClick={() => {
                 search('')
                 s.search.current?.focus()
@@ -117,9 +118,9 @@ export function BoundaryList({ s }: { s: Studio }) {
         </div>
         <div className="mb-count">
           <span role="status">
-            {category} {rows.length}개
+            {t('{0} {1}개', category, rows.length)}
           </span>
-          <span>{selected.size ? selected.size + '개 선택' : '두 번 눌러 확대'}</span>
+          <span>{selected.size ? t('{0}개 선택', selected.size) : t('두 번 눌러 확대')}</span>
         </div>
       </div>
       <ContextMenu.Root>
@@ -129,12 +130,12 @@ export function BoundaryList({ s }: { s: Studio }) {
               <div className="ms-empty">
                 {text
                   ? b.local
-                    ? '맞닿은 지역을 찾을 수 없습니다.'
-                    : '일치하는 육상 국경선이 없습니다.'
+                    ? t('맞닿은 지역을 찾을 수 없습니다.')
+                    : t('일치하는 육상 국경선이 없습니다.')
                   : tab === 'here'
-                    ? '현재 도곽 안에 표시할 경계가 없습니다.'
-                    : '따로 설정한 선이 없습니다.'}
-                {tab !== 'all' && <button onClick={() => filter('all')}>전체에서 찾기</button>}
+                    ? t('현재 도곽 안에 표시할 경계가 없습니다.')
+                    : t('따로 설정한 선이 없습니다.')}
+                {tab !== 'all' && <button onClick={() => filter('all')}>{t('전체에서 찾기')}</button>}
               </div>
             )}
             {!!w.before && <div style={{ height: w.before }} />}
@@ -156,11 +157,7 @@ export function BoundaryList({ s }: { s: Studio }) {
                     aria-pressed={active}
                     aria-label={[q.group, q.name, category].filter(Boolean).join(' ')}
                     data-ui-hint="" aria-description={
-                      (q.group ? q.group + ' · ' : '') +
-                      q.name +
-                      (hidden ? ' · 인쇄에서 숨김' : '') +
-                      (!here ? ' · 지도 밖' : '') +
-                      ' · 두 번 눌러 확대'
+                      t('{0}{1}{2}{3} · 두 번 눌러 확대', (q.group ? q.group + ' · ' : ''), q.name, (hidden ? t(' · 인쇄에서 숨김') : ''), (!here ? t(' · 지도 밖') : ''))
                     }
                     onClick={(e) => pick(e, q.id)}
                     onDoubleClick={() => go(q.id)}
@@ -184,8 +181,8 @@ export function BoundaryList({ s }: { s: Studio }) {
                   </button>
                   <button
                     className="ms-add"
-                    aria-label={q.name + ' 확대'}
-                    data-ui-hint="" aria-description={b.local ? '두 지역이 보이도록 이동' : '두 나라가 보이도록 이동'}
+                    aria-label={t('{0} 확대', q.name)}
+                    data-ui-hint="" aria-description={b.local ? t('두 지역이 보이도록 이동') : t('두 나라가 보이도록 이동')}
                     onClick={() => go(q.id)}
                   >
                     <Scan />
@@ -207,7 +204,7 @@ export function BoundaryList({ s }: { s: Studio }) {
           }}
         >
           <Scan />
-          선택 {category} 확대
+          {t('선택 {0} 확대', category)}
         </button>
         <button
           onClick={() => {
@@ -216,7 +213,7 @@ export function BoundaryList({ s }: { s: Studio }) {
           }}
         >
           <Spline />
-          {selected.size ? '선택선 편집' : '기본선 설정'}
+          {selected.size ? t('선택선 편집') : t('기본선 설정')}
         </button>
       </div>
     </>

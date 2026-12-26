@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Popover } from 'radix-ui'
@@ -39,7 +40,7 @@ function TextField({ field: f }: { field: SourceField & { kind: 'text' } }) {
       <span>{f.name}</span>
       <input
         value={draft ?? f.value}
-        aria-label={'캔버스 ' + f.name}
+        aria-label={tr('캔버스 {0}', f.name)}
         onFocus={(e) => {
           cancel.current = false
           e.target.select()
@@ -66,7 +67,7 @@ function TextField({ field: f }: { field: SourceField & { kind: 'text' } }) {
   )
 }
 function Input({ field: f, chip = false }: { field: SourceField; chip?: boolean }) {
-  const label = '캔버스 ' + f.name
+  const label = tr('캔버스 {0}', f.name)
   if (f.kind === 'number')
     return (
       <Numeric
@@ -122,8 +123,8 @@ function Panel({ fields, pins, pin }: { fields: SourceField[]; pins: string[]; p
     <>
       <header>
         <SlidersHorizontal />
-        바로 조절
-        <Popover.Close aria-label="바로 조절 닫기">
+        {tr('바로 조절')}
+        <Popover.Close aria-label={tr('바로 조절 닫기')}>
           <X />
         </Popover.Close>
       </header>
@@ -131,9 +132,9 @@ function Panel({ fields, pins, pin }: { fields: SourceField[]; pins: string[]; p
         <label className="quick-search">
           <Search />
           <input
-            placeholder="속성 검색"
+            placeholder={tr('속성 검색')}
             value={query}
-            aria-label="캔버스 속성 검색"
+            aria-label={tr('캔버스 속성 검색')}
             onChange={(e) => search(e.target.value)}
           />
         </label>
@@ -153,8 +154,8 @@ function Panel({ fields, pins, pin }: { fields: SourceField[]; pins: string[]; p
                     <button
                       aria-pressed={checked}
                       className="quick-pin"
-                      aria-label={f.name + (checked ? ' 고정 해제' : ' 고정')}
-                      data-ui-hint="" aria-description={checked ? '고정 해제' : '도판 옆에 고정'}
+                      aria-label={f.name + (checked ? tr(' 고정 해제') : tr(' 고정'))}
+                      data-ui-hint="" aria-description={checked ? tr('고정 해제') : tr('도판 옆에 고정')}
                       onClick={() => pin(key)}
                     >
                       {checked ? <PinOff /> : <Pin />}
@@ -165,9 +166,9 @@ function Panel({ fields, pins, pin }: { fields: SourceField[]; pins: string[]; p
             })}
           </div>
         ))}
-        {!visible.length && <p>일치하는 속성이 없습니다.</p>}
+        {!visible.length && <p>{tr('일치하는 속성이 없습니다.')}</p>}
       </div>
-      <footer>제목을 끌어 조절하거나 숫자를 입력하세요.</footer>
+      <footer>{tr('제목을 끌어 조절하거나 숫자를 입력하세요.')}</footer>
     </>
   )
 }
@@ -180,7 +181,7 @@ function KitButtons({ tools: t, update, small }: { tools: SelectionTools; update
   const change = (key: KitAction) => save(applyKitAction(m, ids, key))
   if (!ids.length)
     return m.container === 'bag' || m.container === 'box' ? (
-      <button aria-label="내용물 자동 정돈" data-ui-hint="" aria-description="용기 안에 맞춤" onClick={() => change('fit')}>
+      <button aria-label={tr('내용물 자동 정돈')} data-ui-hint="" aria-description={tr('용기 안에 맞춤')} onClick={() => change('fit')}>
         <Scaling />
       </button>
     ) : null
@@ -189,12 +190,12 @@ function KitButtons({ tools: t, update, small }: { tools: SelectionTools; update
   return (
     <>
       {flip && (
-        <button aria-label="선택한 앞뒷면 뒤집기" data-ui-hint="" aria-description="앞뒷면 뒤집기" onClick={() => change('flip')}>
+        <button aria-label={tr('선택한 앞뒷면 뒤집기')} data-ui-hint="" aria-description={tr('앞뒷면 뒤집기')} onClick={() => change('flip')}>
           <FlipHorizontal2 />
         </button>
       )}
       {ids.length === 2 && (
-        <button aria-label="두 항목 자리 교환" data-ui-hint="" aria-description="두 자리 바꾸기" onClick={() => change('swap')}>
+        <button aria-label={tr('두 항목 자리 교환')} data-ui-hint="" aria-description={tr('두 자리 바꾸기')} onClick={() => change('swap')}>
           <ArrowLeftRight />
         </button>
       )}
@@ -204,7 +205,7 @@ function KitButtons({ tools: t, update, small }: { tools: SelectionTools; update
             <button
               key={k}
               data-ui-hint="" aria-description={shadeNames[k as keyof typeof shades]}
-              aria-label={'선택 채우기 ' + shadeNames[k as keyof typeof shades]}
+              aria-label={tr('선택 채우기 {0}', shadeNames[k as keyof typeof shades])}
               aria-pressed={ids.every((i) => m.items[i]?.shade === k)}
               onClick={() => save(colorItems(m, ids, k as keyof typeof shades))}
             >
@@ -323,7 +324,7 @@ export function CanvasProperties({ children, store, type, frame, z, tools: t, up
       className="canvas-properties"
       data-slot="canvas-properties"
       role="toolbar"
-      aria-label="선택한 요소 바로 조절"
+      aria-label={tr('선택한 요소 바로 조절')}
       data-small={small || undefined}
       data-folded={collapsed || undefined}
       ref={root}
@@ -354,7 +355,7 @@ export function CanvasProperties({ children, store, type, frame, z, tools: t, up
       {collapsed ? (
         <>
           {children}
-          <button onClick={() => toggle(false)} data-ui-hint="" aria-label="바로 조절 펼치기">
+          <button onClick={() => toggle(false)} data-ui-hint="" aria-label={tr('바로 조절 펼치기')}>
             <SlidersHorizontal />
           </button>
         </>
@@ -362,8 +363,8 @@ export function CanvasProperties({ children, store, type, frame, z, tools: t, up
         <>
           <button
             className="quick-grip"
-            aria-label="바로 조절 막대 이동"
-            data-ui-hint="" aria-description="드래그로 이동 · 두 번 클릭하면 선택을 따라가기"
+            aria-label={tr('바로 조절 막대 이동')}
+            data-ui-hint="" aria-description={tr('드래그로 이동 · 두 번 클릭하면 선택을 따라가기')}
             aria-pressed={!!manual}
             onPointerDown={(e) => {
               if (e.button !== 0) return
@@ -400,7 +401,7 @@ export function CanvasProperties({ children, store, type, frame, z, tools: t, up
           </button>
           <button
             className="quick-fold"
-            aria-label="바로 조절 접기"
+            aria-label={tr('바로 조절 접기')}
             data-ui-hint=""
             onClick={() => {
               toggle(true)
@@ -418,8 +419,8 @@ export function CanvasProperties({ children, store, type, frame, z, tools: t, up
           {t.canFrame && !t.inside && !small && (
             <button
               onClick={t.toggleFrame}
-              aria-label={t.framing ? '개별 조작점 보기' : '전체 크기 조절'}
-              data-ui-hint="" aria-description={t.framing ? '개별 조작점 보기 (S)' : '전체 크기 조절 (S)'}
+              aria-label={t.framing ? tr('개별 조작점 보기') : tr('전체 크기 조절')}
+              data-ui-hint="" aria-description={t.framing ? tr('개별 조작점 보기 (S)') : tr('전체 크기 조절 (S)')}
               aria-pressed={t.framing}
             >
               {t.framing ? <Minimize2 /> : <Maximize2 />}
@@ -427,7 +428,7 @@ export function CanvasProperties({ children, store, type, frame, z, tools: t, up
           )}
           {fields.length > 0 && (
             <Popover.Root open={open} onOpenChange={expand}>
-              <Popover.Trigger data-ui-hint="" aria-description="표시할 속성 선택" aria-label="캔버스 속성 더 보기">
+              <Popover.Trigger data-ui-hint="" aria-description={tr('표시할 속성 선택')} aria-label={tr('캔버스 속성 더 보기')}>
                 <Ellipsis />
               </Popover.Trigger>
               <Popover.Portal>
@@ -437,7 +438,7 @@ export function CanvasProperties({ children, store, type, frame, z, tools: t, up
                   className="canvas-property-panel"
                   sideOffset={7}
                   collisionPadding={12}
-                  aria-label="캔버스 속성"
+                  aria-label={tr('캔버스 속성')}
                   onKeyDown={(e) => {
                     if (e.key !== 'Escape') e.stopPropagation()
                   }}

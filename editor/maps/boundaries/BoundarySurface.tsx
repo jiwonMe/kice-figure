@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useId, useMemo, useState, type PointerEvent } from 'react'
 import { Check, ClipboardPaste, Copy, CornerUpLeft, Eye, EyeOff, Scan, Spline } from 'lucide-react'
 import { ContextMenu } from 'radix-ui'
@@ -111,36 +112,36 @@ export function BoundaryContext({ s, restore }: { s: Studio; restore: () => void
           <>
             <ContextMenu.Item onSelect={() => b.patch({ hidden: !b.selectionHidden })}>
               {b.selectionHidden ? <Eye /> : <EyeOff />}
-              선택 {b.category} {b.selectionHidden ? '표시' : '숨기기'}
+              {t('선택 {0} {1}', b.category, b.selectionHidden ? t('표시') : t('숨기기'))}
               <kbd>Delete</kbd>
             </ContextMenu.Item>
             <ContextMenu.Item onSelect={b.fit}>
               <Scan />
-              선택 {b.category}에 맞춤
+              {t('선택 {0}에 맞춤', b.category)}
             </ContextMenu.Item>
             <ContextMenu.Separator />
           </>
         )}
         <ContextMenu.Item onSelect={b.copy}>
-          <Copy />선 모양 복사<kbd>⇧⌘C</kbd>
+          <Copy />{t('선 모양 복사')}<kbd>⇧⌘C</kbd>
         </ContextMenu.Item>
         <ContextMenu.Item disabled={!b.clipboard} onSelect={b.paste}>
-          <ClipboardPaste />선 모양 붙여넣기<kbd>⇧⌘V</kbd>
+          <ClipboardPaste />{t('선 모양 붙여넣기')}<kbd>⇧⌘V</kbd>
         </ContextMenu.Item>
         <ContextMenu.Item onSelect={b.reset}>
           <CornerUpLeft />
-          {has ? (b.local ? '기본 경계로 되돌리기' : '기본 국경선으로 되돌리기') : '선 모양 초기화'}
+          {has ? (b.local ? t('기본 경계로 되돌리기') : t('기본 국경선으로 되돌리기')) : t('선 모양 초기화')}
         </ContextMenu.Item>
         <ContextMenu.Separator />
         {has && (
           <ContextMenu.Item onSelect={() => b.select(b.listLayer)}>
             <Spline />
-            기본선 편집
+            {t('기본선 편집')}
           </ContextMenu.Item>
         )}
         <ContextMenu.Item onSelect={() => s.setTool('select')}>
           <Check />
-          경계선 편집 완료
+          {t('경계선 편집 완료')}
         </ContextMenu.Item>
       </ContextMenu.Content>
     </ContextMenu.Portal>

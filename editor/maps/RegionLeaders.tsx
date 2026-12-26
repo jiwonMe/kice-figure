@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import {
   junctionOwner,
@@ -68,14 +69,14 @@ export function branches(s: Studio, id: string) {
 
 export function junctionAction(s: Studio) {
   const { byId, ids, m, items } = s
-  if (oneJunction(byId, ids)) return { title: '모은 지시선 해제', run: () => s.change(unjoinLeaders(m, ids)) }
+  if (oneJunction(byId, ids)) return { title: tr('모은 지시선 해제'), run: () => s.change(unjoinLeaders(m, ids)) }
   if (!canJoinLeaders(byId, ids)) return
   return {
-    title: '지시선 한곳에 모으기',
+    title: tr('지시선 한곳에 모으기'),
     run: () => {
       s.change(joinLeaders(m, items, ids))
       s.setTool('select')
-      s.notify('연결점을 더블클릭해 공통 기호를 넣으세요. Shift는 방향 고정, Alt는 한 갈래만 분리합니다.')
+      s.notify(tr('연결점을 더블클릭해 공통 기호를 넣으세요. Shift는 방향 고정, Alt는 한 갈래만 분리합니다.'))
     },
   }
 }
@@ -96,7 +97,7 @@ export function JoinLeaders({ s }: { s: Studio }) {
             }}
           >
             <Type />
-            {owner.row.leaderHub?.label ? '공통 기호 편집' : '공통 기호 넣기'}
+            {owner.row.leaderHub?.label ? tr('공통 기호 편집') : tr('공통 기호 넣기')}
           </button>
         </div>
       )}
@@ -126,24 +127,24 @@ export function RegionLeaders({ s }: { s: Studio }) {
       <div className="ms-row">
         {(
           [
-            ['straight', '직선', MoveUpRight],
-            ['elbow', '꺾은선', CornerUpRight],
-            ['fork', '갈래', GitFork],
+            ['straight', tr('직선'), MoveUpRight],
+            ['elbow', tr('꺾은선'), CornerUpRight],
+            ['fork', tr('갈래'), GitFork],
           ] as const
         ).map(([key, name, Icon]) => (
           <button
             type="button"
             className="ms-field"
             key={key}
-            aria-label={name + ' 지시선'}
+            aria-label={tr('{0} 지시선', name)}
             aria-pressed={mode === key}
             disabled={key === 'fork' && count < 2}
             data-ui-hint="" aria-description={
               key === 'fork'
                 ? count < 2
-                  ? '떨어진 구역이 보일 때 사용할 수 있습니다'
-                  : '떨어진 구역에 하나의 기호를 연결합니다'
-                : name + ' 지시선'
+                  ? tr('떨어진 구역이 보일 때 사용할 수 있습니다')
+                  : tr('떨어진 구역에 하나의 기호를 연결합니다')
+                : tr('{0} 지시선', name)
             }
             onClick={() => setLeader(s, key)}
           >
@@ -172,26 +173,26 @@ export function RegionLeaders({ s }: { s: Studio }) {
             )
           }
         >
-          글자 없이 갈래만
+          {tr('글자 없이 갈래만')}
         </Toggle>
       )}
       {showLines && !bareLeader(row) && (
         <label className="ms-row">
-          <span>연결할 줄</span>
+          <span>{tr('연결할 줄')}</span>
           <SearchSelect
-            aria-label="지시선을 연결할 줄"
+            aria-label={tr('지시선을 연결할 줄')}
             value={row.leaderLine && lines[row.leaderLine - 1]?.trim() ? row.leaderLine : 0}
             onValueChange={(next) => {
               const leaderLine = Number(next) || undefined
               s.change(changeLabels(m, ids, () => ({ leaderLine })))
             }}
           >
-            <option value={0}>전체 기호</option>
+            <option value={0}>{tr('전체 기호')}</option>
             {lines.map(
               (line, i) =>
                 line.trim() && (
                   <option key={i} value={i + 1}>
-                    {i + 1}행 · {line.slice(0, 18)}
+                    {tr('{0}행 · {1}', i + 1, line.slice(0, 18))}
                   </option>
                 ),
             )}
@@ -201,7 +202,7 @@ export function RegionLeaders({ s }: { s: Studio }) {
       {mode === 'fork' && (
         <div className="ms-row">
           <SearchSelect
-            aria-label="지시선 갈래 수"
+            aria-label={tr('지시선 갈래 수')}
             value={Math.min(Math.max(1, count), row.leaderCount ?? 2)}
             disabled={count < 2}
             onValueChange={(next) => {
@@ -211,11 +212,11 @@ export function RegionLeaders({ s }: { s: Studio }) {
           >
             {Array.from({ length: Math.max(1, count) }, (_, k) => (
               <option key={k} value={k + 1}>
-                {k === 0 ? '가장 큰 구역 한 곳' : '큰 구역 ' + (k + 1) + '곳'}
+                {k === 0 ? tr('가장 큰 구역 한 곳') : tr('큰 구역 {0}곳', (k + 1))}
               </option>
             ))}
           </SearchSelect>
-          <small>{count < 2 ? '도곽 안에 한 곳만 보입니다.' : '끝점을 끌어 구역 안에서 이동합니다.'}</small>
+          <small>{count < 2 ? tr('도곽 안에 한 곳만 보입니다.') : tr('끝점을 끌어 구역 안에서 이동합니다.')}</small>
         </div>
       )}
       {ids.some((id) => s.byId.get(id)?.row.leaderTips?.some(Boolean)) && (
@@ -223,14 +224,14 @@ export function RegionLeaders({ s }: { s: Studio }) {
           className="ms-field"
           onClick={() => s.change(changeLabels(m, ids, () => ({ leaderTips: undefined })))}
         >
-          끝점 자동 배치
+          {tr('끝점 자동 배치')}
         </button>
       )}
-      {mode !== 'fork' && !row.radius && row.leader && <small>파란 십자를 끌어 선 끝을 이동 · Alt 자동</small>}
+      {mode !== 'fork' && !row.radius && row.leader && <small>{tr('파란 십자를 끌어 선 끝을 이동 · Alt 자동')}</small>}
       {bareLeader(row) ? (
-        <small>파란 연결점을 끌어 이동 · Shift 축 고정 · 더블클릭해 기호 추가</small>
+        <small>{tr('파란 연결점을 끌어 이동 · Shift 축 고정 · 더블클릭해 기호 추가')}</small>
       ) : (
-        (mode === 'fork' || mode === 'elbow') && <small>파란 연결점을 끌어 위치 조절 · Shift ¼씩 · Alt 자동</small>
+        (mode === 'fork' || mode === 'elbow') && <small>{tr('파란 연결점을 끌어 위치 조절 · Shift ¼씩 · Alt 자동')}</small>
       )}
     </>
   )

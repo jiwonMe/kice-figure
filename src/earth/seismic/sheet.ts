@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {SeismicMapMark as MapMark} from "./types.js";
 import {stationLimit} from "./types.js";
 import {address, type Sheet} from "../../workspace/sheet.js";
@@ -7,7 +8,7 @@ import {removeStation} from "./edit.js";
 
 /** Keep station IDs independent of their captions so the construction survives renaming. */
 export function stationSheet(m: MapMark, base: Path): Sheet {
-  const headers = ["이름", "X", "Y", "거리 (km)", "방향 (°)"];
+  const headers = [t("이름"), "X", "Y", t("거리 (km)"), t("방향 (°)")];
   return {
     headers,
     rows: m.stations.map((s) => [
@@ -19,7 +20,7 @@ export function stationSheet(m: MapMark, base: Path): Sheet {
     ]),
     write({row, col}, rows) {
       if (row + rows.length > stationLimit || rows.some((r) => r.length + col > headers.length))
-        throw Error("관측소는 " + stationLimit + "곳까지 입력할 수 있습니다. 붙여넣을 행과 열을 확인하세요.");
+        throw Error(t('관측소는 {0}곳까지 입력할 수 있습니다. 붙여넣을 행과 열을 확인하세요.', stationLimit));
       let next = {...m, stations: m.stations.slice()};
       while (next.stations.length < row + rows.length) next = addStation(next)!.next;
       rows.forEach((values, k) => {
@@ -42,7 +43,7 @@ export function stationSheet(m: MapMark, base: Path): Sheet {
                 address(i, c) +
                   " " +
                   headers[c] +
-                  (c === 3 ? "에 양수를 입력하거나 비워 두세요." : "에 숫자를 입력하세요."),
+                  (c === 3 ? t('에 양수를 입력하거나 비워 두세요.') : t('에 숫자를 입력하세요.')),
               );
             if (c === 1) s.x = n;
             else if (c === 2) s.y = n;

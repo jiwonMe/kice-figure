@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {ManometerMark, PressureFlask, TubeAnchor, TubeSide, UTube} from "./manometer-types.js";
 import {manometerLayout, tubeDimensions} from "./manometer-geometry.js";
 import {scienceSheet, nextId} from "../science-edit.js";
@@ -158,10 +159,10 @@ export function manometerSheet(m: ManometerMark, base: Path): Sheet {
           a = t.left.level,
           b = t.right.level;
         const fail = (msg: string) => Error(t.id + " · " + msg);
-        if (bore <= 0) throw fail("관의 굵기는 0보다 커야 합니다.");
+        if (bore <= 0) throw fail(tr('관의 굵기는 0보다 커야 합니다.'));
         if (t.coupled) {
           if (a !== left && b !== right && Math.abs(left + right - a - b) > 0.000001)
-            throw fail("연동된 액면 높이의 합이 달라집니다.");
+            throw fail(tr('연동된 액면 높이의 합이 달라집니다.'));
           if (a === left) left = +(a + (b - right)).toFixed(10);
           else right = +(b + (a - left)).toFixed(10);
         }
@@ -169,7 +170,7 @@ export function manometerSheet(m: ManometerMark, base: Path): Sheet {
         try {
           tubeDimensions(next);
         } catch {
-          throw fail("액면 높이와 관의 굵기, 간격을 확인하세요.");
+          throw fail(tr('액면 높이와 관의 굵기, 간격을 확인하세요.'));
         }
         return next;
       });

@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {DiagramPoint} from "../graphics/diagram-types.js";
 import {labelBox, offsetLabel, type OffsetLabel} from "../graphics/diagram-label.js";
 import type {DiagramPainter} from "../graphics/diagram.js";
@@ -27,7 +28,7 @@ export interface AreaLegend extends DiagramPoint {
 export function areaRadius(s: AreaScale, value: number) {
   const r = s.referenceRadius * Math.sqrt(value / s.referenceValue);
   if (!Number.isFinite(r) || r > 32768 || value < 0 || !(s.referenceValue > 0 && s.referenceRadius > 0))
-    throw new RangeError("원 크기의 기준값과 반지름을 확인하세요.");
+    throw new RangeError(t('원 크기의 기준값과 반지름을 확인하세요.'));
   return r;
 }
 export function areaValue(s: AreaScale, radius: number) {

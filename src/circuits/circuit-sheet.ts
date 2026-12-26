@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.js'
 import type { CircuitInline, CircuitMark } from './circuit-types.js'
 import { withoutOrphanEndpoints } from './circuit-edit.js'
 import {
@@ -38,7 +39,7 @@ export function inlineRange(mark: CircuitMark, part: CircuitInline) {
 export function removeCircuitWire(mark: CircuitMark, base: Path, id: string): Change[] {
   const wire = mark.wires?.find((w) => w.id === id)
   if (!wire) return []
-  if (wireParts(mark, id).length) throw Error('도선 위의 소자를 먼저 옮기거나 삭제하세요.')
+  if (wireParts(mark, id).length) throw Error(t('도선 위의 소자를 먼저 옮기거나 삭제하세요.'))
   const wires = mark.wires!.filter((w) => w.id !== id)
   const nodes = withoutOrphanEndpoints({ ...mark, wires }, wire)
   const changes: Change[] = [[[...base, 'wires'], wires]]
@@ -65,25 +66,25 @@ export function circuitSheets(mark: CircuitMark, base: Path) {
               c = col + dx,
               pos = address(r, c)
             const cell = rows[r]?.[c]
-            if (!cell) throw Error(`${pos} 셀이 회로 표 범위를 벗어납니다.`)
+            if (!cell) throw Error(t('{0} 셀이 회로 표 범위를 벗어납니다.', pos))
             if (text === display(cell.value)) return
-            if (!cell.path) throw Error(`${pos} 셀은 읽기 전용입니다.`)
-            if (cell.ref === 'node' && !ids.has(text)) throw Error(`${pos}에 기존 접속점 ID를 입력하세요.`)
+            if (!cell.path) throw Error(t('{0} 셀은 읽기 전용입니다.', pos))
+            if (cell.ref === 'node' && !ids.has(text)) throw Error(t('{0}에 기존 접속점 ID를 입력하세요.', pos))
             const value = typeof cell.value === 'number' ? Number(text.trim()) : text
             if (typeof value === 'number' && (!text.trim() || !Number.isFinite(value)))
-              throw Error(`${pos}에 유효한 숫자를 입력하세요.`)
+              throw Error(t('{0}에 유효한 숫자를 입력하세요.', pos))
             if (cell.ref && cell.ref !== 'node') {
               const i = Number(cell.path[1])
               const part = moved.get(i) ?? mark.components[i]
-              if (!('wire' in part)) throw Error(`${pos}에 연결된 도선이 없습니다.`)
+              if (!('wire' in part)) throw Error(t('{0}에 연결된 도선이 없습니다.', pos))
               if (cell.ref === 'wire') {
-                if (!hosts.has(text)) throw Error(`${pos}에 기존 도선 ID를 입력하세요.`)
+                if (!hosts.has(text)) throw Error(t('{0}에 기존 도선 ID를 입력하세요.', pos))
                 moved.set(i, { ...part, wire: text })
               } else {
                 if (cell.ref === 'segment' && (!Number.isInteger(value) || +value < 0))
-                  throw Error(`${pos}에 0 이상의 구간 번호를 입력하세요.`)
+                  throw Error(t('{0}에 0 이상의 구간 번호를 입력하세요.', pos))
                 if (cell.ref === 'at' && (+value < 0 || +value > 1))
-                  throw Error(`${pos}에 0과 1 사이의 위치를 입력하세요.`)
+                  throw Error(t('{0}에 0과 1 사이의 위치를 입력하세요.', pos))
                 moved.set(i, { ...part, placement: { ...part.placement, [cell.ref]: value } })
               }
             }
@@ -101,7 +102,7 @@ export function circuitSheets(mark: CircuitMark, base: Path) {
             try {
               inlinePlacements(wirePoints(mark, wire), wire, wireParts(next, id))
             } catch {
-              throw Error(`${id}의 구간과 위치를 확인하세요. 소자가 도선을 벗어나거나 겹칩니다.`)
+              throw Error(t('{0}의 구간과 위치를 확인하세요. 소자가 도선을 벗어나거나 겹칩니다.', id))
             }
           }
         }

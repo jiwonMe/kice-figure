@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { RadarChartMark as Chart } from '../../src/charts/radar-types'
 import { radarLayout, radarDirection } from '../../src/charts/radar-geometry'
 import { growRadar, turnRadar, radarValue, radarLeader } from '../../src/charts/radar-edit'
@@ -31,7 +32,7 @@ export function radarHandles(m: Chart, base: Path): Handle[] {
       bodies.push({
         ...first,
         focus,
-        label: s.name + ' 연결선',
+        label: tr('{0} 연결선', s.name),
         cursor: 'pointer',
         drag: () => [],
         visual: { kind: 'curveTrace', d, x: first.x, y: first.y, dense: true },
@@ -47,11 +48,11 @@ export function radarHandles(m: Chart, base: Path): Handle[] {
           y,
           focus: 'value:' + j + ':' + i,
           cursor: cursor(a),
-          label: name + ' · ' + s.name + ' 값',
+          label: tr('{0} · {1} 값', name, s.name),
           visual: {
             kind: 'radarGrip',
             part: 'point',
-            tip: '축 방향으로 끌기 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절',
+            tip: tr('축 방향으로 끌기 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절'),
             a,
             back: q.distance * spoke.len,
             rest: (m.radius - q.distance) * spoke.len,
@@ -71,7 +72,7 @@ export function radarHandles(m: Chart, base: Path): Handle[] {
         fs,
         [...base, 'series', j, 'label'],
         focus,
-        s.name + ' 지시선 라벨',
+        tr('{0} 지시선 라벨', s.name),
         fs * 2,
         -fs * 1.6,
       )
@@ -81,12 +82,12 @@ export function radarHandles(m: Chart, base: Path): Handle[] {
           ...anchor,
           focus,
           showFor: [focus],
-          label: s.name + ' 지시선 끝',
+          label: tr('{0} 지시선 끝', s.name),
           cursor: 'crosshair',
           visual: {
             kind: 'radarGrip',
             part: 'edge',
-            tip: '선을 따라 이동 · Shift 변의 중점',
+            tip: tr('선을 따라 이동 · Shift 변의 중점'),
             u: label.x - anchor.x,
             v: label.y - anchor.y,
             value: (s.at ?? 0.5) * 100,
@@ -99,14 +100,14 @@ export function radarHandles(m: Chart, base: Path): Handle[] {
   }
   for (const { name, tip, i, dx, dy } of spokes) {
     labels.push({
-      ...offsetGrip(name, tip, fs, [...base, 'spokes', i], 'spoke:' + i, '축 이름 ' + (i + 1), dx, dy),
+      ...offsetGrip(name, tip, fs, [...base, 'spokes', i], 'spoke:' + i, tr('축 이름 {0}', (i + 1)), dx, dy),
       showFor: undefined,
     })
   }
   if (!m.axis.hidden) {
     if (m.axis.title)
       labels.push({
-        ...offsetGrip(m.axis.title, axisLine.end, fs, [...base, 'axis', 'title'], 'axis', '단위', fs * 1.9, 0),
+        ...offsetGrip(m.axis.title, axisLine.end, fs, [...base, 'axis', 'title'], 'axis', tr('단위'), fs * 1.9, 0),
         showFor: undefined,
       })
     for (const t of ticks)
@@ -115,7 +116,7 @@ export function radarHandles(m: Chart, base: Path): Handle[] {
           d = m.tickOffsets?.[key] ?? { x: 0, y: 0 }
         labels.push({
           ...t.labelAt,
-          label: '눈금 ' + t.label,
+          label: tr('눈금 {0}', t.label),
           focus: 'axis',
           showFor: ['axis'],
           cursor: 'move',
@@ -127,7 +128,7 @@ export function radarHandles(m: Chart, base: Path): Handle[] {
       }
   }
   if (l.keys) {
-    const k = seriesLegendHandle(l.keys, base, '방사형 그래프 범례')
+    const k = seriesLegendHandle(l.keys, base, tr('방사형 그래프 범례'))
     labels.push(
       m.autoLegend ? { ...k, drag: (dx, dy) => [...k.drag(dx, dy), [[...base, 'autoLegend'], false]] } : k,
     )
@@ -138,12 +139,12 @@ export function radarHandles(m: Chart, base: Path): Handle[] {
   grips.push({
     ...q.at(m.radius, offset),
     cursor: cursor(a),
-    label: '그래프 반지름',
+    label: tr('그래프 반지름'),
     focus: 'chart',
     visual: {
       kind: 'radarGrip',
       part: 'radius',
-      tip: '축 방향으로 크기 조절 · Shift 10단위',
+      tip: tr('축 방향으로 크기 조절 · Shift 10단위'),
       value: m.radius,
       a,
       offset,
@@ -160,13 +161,13 @@ export function radarHandles(m: Chart, base: Path): Handle[] {
   const p = v.at(ry)
   grips.push({
     ...p,
-    label: '그래프 회전',
+    label: tr('그래프 회전'),
     focus: 'chart',
     cursor: 'grab',
     visual: {
       kind: 'radarGrip',
       part: 'rotate',
-      tip: '중심을 기준으로 회전 · Shift 15°',
+      tip: tr('중심을 기준으로 회전 · Shift 15°'),
       a: degrees(v.unit) + 90,
       ...p,
       rx,

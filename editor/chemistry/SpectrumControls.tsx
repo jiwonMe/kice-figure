@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { Toggle } from '../properties/DialFields'
 import { Plus, Trash2 } from 'lucide-react'
 import type { SpectrumMark } from '../../src/chemistry/spectrum-types'
@@ -14,28 +15,28 @@ function Data({ mark, base, update }: Props) {
   return (
     <>
       <Spreadsheet
-        title="스펙트럼 띠"
+        title={tr('스펙트럼 띠')}
         update={update}
         sheet={scienceSheet(
           mark.rows,
           [...base, 'rows'],
           [
-            { key: 'id', name: '띠', locked: true },
-            { key: 'y', name: '위치 Y', numeric: true },
-            { key: 'height', name: '높이', numeric: true },
+            { key: 'id', name: tr('띠'), locked: true },
+            { key: 'y', name: tr('위치 Y'), numeric: true },
+            { key: 'height', name: tr('높이'), numeric: true },
           ],
         )}
       />
       {!!mark.references?.length && (
         <Spreadsheet
-          title="기준 파장"
+          title={tr('기준 파장')}
           update={update}
           sheet={scienceSheet(
             mark.references,
             [...base, 'references'],
             [
-              { key: 'id', name: '기준선', locked: true },
-              { key: 'at', name: '파장', numeric: true },
+              { key: 'id', name: tr('기준선'), locked: true },
+              { key: 'at', name: tr('파장'), numeric: true },
             ],
             (references) => spectrumLayout({ ...mark, references }),
           )}
@@ -50,15 +51,15 @@ function Data({ mark, base, update }: Props) {
           reference: typeof l.at === 'string' ? l.at : '',
         }))
         const sheet = scienceSheet(list, p, [
-          { key: 'id', name: '선', locked: true },
-          { key: 'wavelength', name: '파장', numeric: true },
-          { key: 'reference', name: '연결', locked: true },
-          { key: 'width', name: '두께', optional: true, numeric: true },
+          { key: 'id', name: tr('선'), locked: true },
+          { key: 'wavelength', name: tr('파장'), numeric: true },
+          { key: 'reference', name: tr('연결'), locked: true },
+          { key: 'width', name: tr('두께'), optional: true, numeric: true },
         ])
         return (
           <Spreadsheet
             key={row.id}
-            title={row.id + ' 분광선'}
+            title={tr('{0} 분광선', row.id)}
             update={update}
             sheet={{
               ...sheet,
@@ -66,7 +67,7 @@ function Data({ mark, base, update }: Props) {
                 const values = sheet.write(at, matrix)[0][1] as typeof list
                 const lines = values.map(({ wavelength, reference, ...l }) => {
                   if (reference && value(reference) !== wavelength)
-                    throw Error('연결된 선은 위의 기준 파장을 바꾸세요.')
+                    throw Error(tr('연결된 선은 위의 기준 파장을 바꾸세요.'))
                   return { ...l, at: reference || wavelength }
                 })
                 const rows = mark.rows.with(i, { ...row, lines })
@@ -90,15 +91,15 @@ export function SpectrumControls(props: Props) {
   const refOptions = references.map((r): [string, string] => [r.id, r.id + ' · ' + r.at])
   const choices: [string, string][] = []
   rows.forEach((r, i) => {
-    choices.push(['row:' + r.id, '띠 ' + r.id])
+    choices.push(['row:' + r.id, tr('띠 {0}', r.id)])
     r.lines.forEach((l, j) =>
-      choices.push(['line:' + i + ':' + l.id, r.id + ' · 선 ' + l.id + ' · ' + layout.sections[i].lines[j].at]),
+      choices.push(['line:' + i + ':' + l.id, tr('{0} · 선 {1} · {2}', r.id, l.id, layout.sections[i].lines[j].at)]),
     )
     r.ranges?.forEach((range, j) =>
       choices.push(['range:' + i + ':' + j, r.id + ' · ' + range.from + ' – ' + range.to]),
     )
   })
-  references.forEach((r) => choices.push(['ref:' + r.id, '기준 ' + r.id + ' · ' + r.at]))
+  references.forEach((r) => choices.push(['ref:' + r.id, tr('기준 {0} · {1}', r.id, r.at)]))
   const key = focusPart || choices[0][0]
   const sel = spectrumPart(mark, key)
   const i = sel && sel.kind !== 'reference' ? sel.i : 0
@@ -118,7 +119,7 @@ export function SpectrumControls(props: Props) {
           onClick={() => selectPart('', removeSpectrumPart(mark, key))}
         >
           <Trash2 />
-          {label} 삭제
+          {tr('{0} 삭제', label)}
         </button>
       </div>
     )
@@ -128,27 +129,27 @@ export function SpectrumControls(props: Props) {
     switch (sel.kind) {
       case 'row':
         return (
-          <Section name={'띠 ' + row.id}>
-            {text([...p, 'label', 'text'], '행 이름')}
-            {choose([...p, 'kind'], '종류', { absorption: '흡수 스펙트럼', emission: '방출 스펙트럼' })}
-            {num([...p, 'y'], '위치 Y')}
-            {num([...p, 'height'], '높이', 40, 1, 200)}
-            {remove('띠', rows.length === 1)}
+          <Section name={tr('띠 {0}', row.id)}>
+            {text([...p, 'label', 'text'], tr('행 이름'))}
+            {choose([...p, 'kind'], tr('종류'), { absorption: tr('흡수 스펙트럼'), emission: tr('방출 스펙트럼') })}
+            {num([...p, 'y'], tr('위치 Y'))}
+            {num([...p, 'height'], tr('높이'), 40, 1, 200)}
+            {remove(tr('띠'), rows.length === 1)}
           </Section>
         )
       case 'reference': {
         const k = ['references', sel.i],
           ref = references[sel.i]
         return (
-          <Section name={'기준선 ' + ref.id}>
-            {num([...k, 'at'], '기준 파장', min, min, max, step)}
-            {text([...k, 'label', 'text'], '문구')}
-            {toggle([...k, 'arrow'], '위쪽 화살표')}
-            {num([...k, 'strokeWidth'], '선 두께', 0.9, 0.1, 9)}
+          <Section name={tr('기준선 {0}', ref.id)}>
+            {num([...k, 'at'], tr('기준 파장'), min, min, max, step)}
+            {text([...k, 'label', 'text'], tr('문구'))}
+            {toggle([...k, 'arrow'], tr('위쪽 화살표'))}
+            {num([...k, 'strokeWidth'], tr('선 두께'), 0.9, 0.1, 9)}
             <p className="science-help">
-              기준선을 지우면 연결된 분광선은 현재 위치에 남고 간격 표시가 사라집니다.
+              {tr('기준선을 지우면 연결된 분광선은 현재 위치에 남고 간격 표시가 사라집니다.')}
             </p>
-            {remove('기준선')}
+            {remove(tr('기준선'))}
           </Section>
         )
       }
@@ -161,11 +162,11 @@ export function SpectrumControls(props: Props) {
           pos = layout.sections[i].lines[j]
         const options = refOptions.filter(([id]) => id !== l.at)
         return (
-          <Section name={row.id + ' · 분광선 ' + l.id}>
+          <Section name={tr('{0} · 분광선 {1}', row.id, l.id)}>
             {!!refOptions.length && (
               <Pick
-                label="위치 연결"
-                options={[['', '직접 지정'], ...refOptions]}
+                label={tr('위치 연결')}
+                options={[['', tr('직접 지정')], ...refOptions]}
                 value={linked ? String(l.at) : ''}
                 change={(id) => {
                   const next = { ...l, at: id || pos.at }
@@ -175,16 +176,16 @@ export function SpectrumControls(props: Props) {
               />
             )}
             {linked ? (
-              <p className="science-help">기준선과 연결된 분광선입니다. 끌면 기준선도 이동합니다.</p>
+              <p className="science-help">{tr('기준선과 연결된 분광선입니다. 끌면 기준선도 이동합니다.')}</p>
             ) : (
-              num([...k, 'at'], '파장', min, min, max, step)
+              num([...k, 'at'], tr('파장'), min, min, max, step)
             )}
-            {num([...k, 'width'], '선 두께', mark.lineWidth ?? 2.5, 0.1, 20)}
-            {text([...k, 'label', 'text'], '선 이름')}
+            {num([...k, 'width'], tr('선 두께'), mark.lineWidth ?? 2.5, 0.1, 20)}
+            {text([...k, 'label', 'text'], tr('선 이름'))}
             {!!options.length && (
               <Pick
-                label="간격 표시"
-                options={[['', '없음'], ...options]}
+                label={tr('간격 표시')}
+                options={[['', tr('없음')], ...options]}
                 value={sep?.reference ?? ''}
                 change={(id) => {
                   const next = { ...l }
@@ -196,18 +197,18 @@ export function SpectrumControls(props: Props) {
             )}
             {sep && (
               <>
-                <p className="science-help">파장 차 {Number(pos.measure!.delta.toPrecision(8))}</p>
-                {text([...k, 'separation', 'label', 'text'], '간격 문구')}
+                <p className="science-help">{tr('파장 차 {0}', Number(pos.measure!.delta.toPrecision(8)))}</p>
+                {text([...k, 'separation', 'label', 'text'], tr('간격 문구'))}
                 <Toggle
-                  label="절댓값 자동 표기"
+                  label={tr('절댓값 자동 표기')}
                   checked={sep.label?.text === 'auto'}
                   onChange={(v) => set([...k, 'separation', 'label', 'text'], v ? 'auto' : 'Δ*λ*')}
                 />
-                {num([...k, 'separation', 'dy'], '화살표 높이', 0, -row.height, row.height)}
-                {sep.label && num([...k, 'separation', 'label', 'dy'], '문구 보정', 0, -80, 80)}
+                {num([...k, 'separation', 'dy'], tr('화살표 높이'), 0, -row.height, row.height)}
+                {sep.label && num([...k, 'separation', 'label', 'dy'], tr('문구 보정'), 0, -80, 80)}
               </>
             )}
-            {remove('분광선')}
+            {remove(tr('분광선'))}
           </Section>
         )
       }
@@ -216,22 +217,22 @@ export function SpectrumControls(props: Props) {
           q = row.ranges![sel.j]
         const list = row.lines.map((l): [string, string] => [l.id, l.id + ' · ' + layout.value(l.at)])
         return (
-          <Section name={'분광선 구간 ' + (sel.j + 1)}>
+          <Section name={tr('분광선 구간 {0}', (sel.j + 1))}>
             <Pick
-              label="시작"
+              label={tr('시작')}
               options={list.filter(([id]) => id !== q.to)}
               value={q.from}
               change={(v) => set([...k, 'from'], v)}
             />
             <Pick
-              label="끝"
+              label={tr('끝')}
               options={list.filter(([id]) => id !== q.from)}
               value={q.to}
               change={(v) => set([...k, 'to'], v)}
             />
-            {text([...k, 'label', 'text'], '묶음 이름')}
-            {num([...k, 'height'], '높이', fs * 0.8, 1, 180)}
-            {remove('구간')}
+            {text([...k, 'label', 'text'], tr('묶음 이름'))}
+            {num([...k, 'height'], tr('높이'), fs * 0.8, 1, 180)}
+            {remove(tr('구간'))}
           </Section>
         )
       }
@@ -239,35 +240,35 @@ export function SpectrumControls(props: Props) {
   }
   return (
     <>
-      <Section name="스펙트럼">
+      <Section name={tr('스펙트럼')}>
         <p className="science-help">
-          선은 좌우로, 띠는 위아래로 끌어 옮깁니다. 보라색 기준선을 움직이면 연결된 파장과 간격이 함께 바뀝니다.
+          {tr('선은 좌우로, 띠는 위아래로 끌어 옮깁니다. 보라색 기준선을 움직이면 연결된 파장과 간격이 함께 바뀝니다.')}
         </p>
-        <Pick label="선택" value={key} options={choices} change={(s) => selectPart(s)} />
+        <Pick label={tr('선택')} value={key} options={choices} change={(s) => selectPart(s)} />
         <div className="science-row">
           <button onClick={() => add('row')}>
-            <Plus />띠
+            <Plus />{tr('띠')}
           </button>
           <button onClick={() => add('line')}>
             <Plus />
-            분광선
+            {tr('분광선')}
           </button>
           <button onClick={() => add('reference')}>
             <Plus />
-            기준선
+            {tr('기준선')}
           </button>
           <button disabled={row.lines.length < 2} onClick={() => add('range')}>
             <Plus />
-            구간
+            {tr('구간')}
           </button>
         </div>
       </Section>
       {fields()}
-      <Section name="파장과 눈금">
-        {num(['min'], '최솟값', 0, min - (max - min), max - step, step)}
-        {num(['max'], '최댓값', 1, min + step, max + (max - min), step)}
+      <Section name={tr('파장과 눈금')}>
+        {num(['min'], tr('최솟값'), 0, min - (max - min), max - step, step)}
+        {num(['max'], tr('최댓값'), 1, min + step, max + (max - min), step)}
         <Toggle
-          label="파장 간격 맞춤"
+          label={tr('파장 간격 맞춤')}
           checked={!!mark.step}
           onChange={(v) => {
             if (v) set(['step'], Number(((max - min) / 100).toPrecision(6)))
@@ -278,8 +279,8 @@ export function SpectrumControls(props: Props) {
             }
           }}
         />
-        {mark.step && num(['step'], '이동 간격', 1, (max - min) / 10000, (max - min) / 5, (max - min) / 10000)}
-        {text(['title', 'text'], '축 제목')}
+        {mark.step && num(['step'], tr('이동 간격'), 1, (max - min) / 10000, (max - min) / 5, (max - min) / 10000)}
+        {text(['title', 'text'], tr('축 제목'))}
         <div className="science-row">
           <button
             onClick={() =>
@@ -291,7 +292,7 @@ export function SpectrumControls(props: Props) {
               )
             }
           >
-            4등분 눈금
+            {tr('4등분 눈금')}
           </button>
           <button
             onClick={() => {
@@ -300,23 +301,23 @@ export function SpectrumControls(props: Props) {
               change(next)
             }}
           >
-            눈금 숨김
+            {tr('눈금 숨김')}
           </button>
         </div>
         {mark.ticks?.map((t, j) => (
-          <Section name={'눈금 ' + (j + 1)} open={false} key={j}>
-            {num(['ticks', j, 'at'], '파장', min, min, max, step)}
-            {text(['ticks', j, 'text'], '표기', String(t.at))}
+          <Section name={tr('눈금 {0}', (j + 1))} open={false} key={j}>
+            {num(['ticks', j, 'at'], tr('파장'), min, min, max, step)}
+            {text(['ticks', j, 'text'], tr('표기'), String(t.at))}
           </Section>
         ))}
       </Section>
-      <Section name="배치와 인쇄" open={false}>
-        {num(['x'], '위치 X')}
-        {num(['y'], '위치 Y')}
-        {num(['width'], '폭', 300, 10, 1200)}
-        {num(['lineWidth'], '분광선 두께', 2.5, 0.1, 15)}
-        {num(['strokeWidth'], '테두리', 1, 0.1, 10)}
-        {num(['fontSize'], '글자 크기', 26, 1, 80)}
+      <Section name={tr('배치와 인쇄')} open={false}>
+        {num(['x'], tr('위치 X'))}
+        {num(['y'], tr('위치 Y'))}
+        {num(['width'], tr('폭'), 300, 10, 1200)}
+        {num(['lineWidth'], tr('분광선 두께'), 2.5, 0.1, 15)}
+        {num(['strokeWidth'], tr('테두리'), 1, 0.1, 10)}
+        {num(['fontSize'], tr('글자 크기'), 26, 1, 80)}
       </Section>
     </>
   )

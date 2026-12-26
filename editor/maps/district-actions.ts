@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { editRegionStyle } from '../../src/maps/categories/edit'
 import type { Studio } from './useMapStudio'
 import { composeKorea } from '../../src/maps/map-compose'
@@ -44,7 +45,7 @@ export function styleDistrict(
   changeDistrict(s, { regions: rowsOf(rows) }, key)
 }
 export function districtTitle(ids: string[]) {
-  return ids.length > 1 ? ids.length + '곳 선택' : (districts.find((r) => r.id === ids[0])?.name ?? '시군구 선택')
+  return ids.length > 1 ? t('{0}곳 선택', ids.length) : (districts.find((r) => r.id === ids[0])?.name ?? t('시군구 선택'))
 }
 export function selectAllDistricts(s: Studio) {
   const m = s.m

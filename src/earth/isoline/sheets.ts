@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {address, type Sheet} from "../../workspace/sheet.js";
 import type {Path} from "../../workspace/figure-path.js";
 import type {IsolineMapMark as Field} from "./types.js";
@@ -6,7 +7,7 @@ import {isoKnot, removeIsolinePart} from "./edit.js";
 
 export function lineSheet(m: Field, base: Path): Sheet {
   return {
-    headers: ["수치", "표시 위치 (%)", "굵기"],
+    headers: [t("수치"), t("표시 위치 (%)"), t("굵기")],
     rows: m.lines.map((q) => [
       {value: q.value},
       {
@@ -20,7 +21,7 @@ export function lineSheet(m: Field, base: Path): Sheet {
     ]),
     write({row, col}, rows) {
       if (row + rows.length > m.lines.length || rows.some((r) => r.length + col > 3))
-        throw Error("그려진 선의 개수와 표의 열 수를 확인해 주세요.");
+        throw Error(t('그려진 선의 개수와 표의 열 수를 확인해 주세요.'));
       const lines = m.lines.slice();
       rows.forEach((r, k) => {
         const i = row + k,
@@ -36,7 +37,7 @@ export function lineSheet(m: Field, base: Path): Sheet {
           if (c === 1) {
             const values = text ? text.split(/[,，;\s]+/).map((s) => Number(s.replace(/[%％]$/, "")) / 100) : [];
             if (values.some((v) => !Number.isFinite(v) || v < 0 || v > 1))
-              throw Error(address(i, c) + "에 0~100 범위의 위치를 쉼표로 구분해 입력하세요.");
+              throw Error(t('{0}에 0~100 범위의 위치를 쉼표로 구분해 입력하세요.', address(i, c)));
             q.labels = values;
             return;
           }
@@ -45,7 +46,7 @@ export function lineSheet(m: Field, base: Path): Sheet {
             return;
           }
           const pen = Number(text);
-          if (!(pen > 0 && Number.isFinite(pen))) throw Error(address(i, c) + "에 0보다 큰 굵기를 입력하세요.");
+          if (!(pen > 0 && Number.isFinite(pen))) throw Error(t('{0}에 0보다 큰 굵기를 입력하세요.', address(i, c)));
           q.strokeWidth = pen;
         });
       });
@@ -67,7 +68,7 @@ export function knotSheet(m: Field, i: number, base: Path): Sheet {
     removeRow: q.knots.length > 2 ? (j) => [[base, removeIsolinePart(m, isoKnot(i, j))!]] : undefined,
     write({row, col}, rows) {
       if (row + rows.length > 4096 || rows.some((r) => r.length + col > 2))
-        throw Error("좌표는 X와 Y 두 열에 입력하세요. 최대 4096행입니다.");
+        throw Error(t('좌표는 X와 Y 두 열에 입력하세요. 최대 4096행입니다.'));
       const knots = [...q.knots];
       rows.forEach((r, k) => {
         const i = row + k,
@@ -75,7 +76,7 @@ export function knotSheet(m: Field, i: number, base: Path): Sheet {
         knots[i] = p;
         r.forEach((raw, j) => {
           const v = Number(raw);
-          if (!raw.trim() || !Number.isFinite(v)) throw Error(address(i, col + j) + "에 좌표를 숫자로 입력하세요.");
+          if (!raw.trim() || !Number.isFinite(v)) throw Error(t('{0}에 좌표를 숫자로 입력하세요.', address(i, col + j)));
           p[j + col ? "y" : "x"] = v;
         });
       });

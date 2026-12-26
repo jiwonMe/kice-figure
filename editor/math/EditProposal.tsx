@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useState } from 'react'
 import { Eye, LocateFixed, Scan, X } from 'lucide-react'
 import type { EditOption } from './frame-recovery'
@@ -27,13 +28,13 @@ export function EditProposal({ option, show, apply, dismiss }: Props) {
     >
       {frame ? <Scan aria-hidden /> : <LocateFixed aria-hidden />}
       <span>
-        {frame ? '인쇄 영역을 벗어났어요' : option.cause}
-        <small>{frame ? '인쇄 크기 유지 · 작도 범위 +' + option.percent + '%' : option.label}</small>
+        {frame ? t('인쇄 영역을 벗어났어요') : option.cause}
+        <small>{frame ? t('인쇄 크기 유지 · 작도 범위 +{0}%', option.percent) : option.label}</small>
       </span>
       <button
         type="button"
-        data-ui-hint="" aria-description={pinned ? '원본 보기' : '변경 미리보기'}
-        aria-label="변경 미리보기"
+        data-ui-hint="" aria-description={pinned ? t('원본 보기') : t('변경 미리보기')}
+        aria-label={t('변경 미리보기')}
         aria-pressed={pinned}
         onClick={() => {
           show(pinned ? undefined : option.result)
@@ -45,16 +46,16 @@ export function EditProposal({ option, show, apply, dismiss }: Props) {
       <button
         type="button"
         className="mc-confirm"
-        data-ui-hint="" aria-description="적용 (Enter)"
+        data-ui-hint="" aria-description={t('적용 (Enter)')}
         onMouseEnter={preview}
         onMouseLeave={reset}
         onFocus={preview}
         onBlur={reset}
         onClick={apply}
       >
-        {frame ? '여백 늘리고 적용' : '가까운 위치 적용'}
+        {frame ? t('여백 늘리고 적용') : t('가까운 위치 적용')}
       </button>
-      <button type="button" aria-label="변경 취소" data-ui-hint="" aria-description="변경 취소 (Esc)" onClick={dismiss}>
+      <button type="button" aria-label={t('변경 취소')} data-ui-hint="" aria-description={t('변경 취소 (Esc)')} onClick={dismiss}>
         <X />
       </button>
     </div>

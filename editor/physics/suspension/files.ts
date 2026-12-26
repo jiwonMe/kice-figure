@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { LinkedGroup } from '../../../src/authoring/custom/object'
 import { roadPanel, type RoadDraft as Lab } from '../../../src/integrated/road'
 import { updateRoad } from '../../../src/integrated/linked'
@@ -7,7 +8,7 @@ import { download } from '../../model'
 import { draw, exportSVG, type Drawing } from '../../render'
 
 export function saveCSV(m: Lab, result: Experiment) {
-  download('노면 응답-' + (m.view === 'time' ? '시간' : '주파수') + '.csv',
+  download(t('노면 응답-{0}.csv', (m.view === 'time' ? t('시간') : t('주파수'))),
     responseCSV(m, result), 'text/csv;charset=utf-8')
 }
 
@@ -20,7 +21,7 @@ export function roadPrintPanel(m: Lab, existing?: LinkedGroup) {
 /** Render through the same print pipeline as the editor. Use a fixed
  * resolution even when the selected layer is very small on the board. */
 export async function saveFigure(m: Lab, kind: 'png' | 'svg', existing?: LinkedGroup) {
-  const name = '노면 응답-' + (m.view === 'time' ? '시간' : '주파수')
+  const name = t('노면 응답-{0}', (m.view === 'time' ? t('시간') : t('주파수')))
   if (m.layout) {
     const {marks, ...page} = roadPrintPanel(m, existing)
     const drawing = await draw({figureVersion: 1, page, typography: 'kice-print', background: 'white', marks})
@@ -44,12 +45,12 @@ export async function saveDrawing(name: string, drawing: Drawing, kind: 'png' | 
     canvas.width = 2400
     canvas.height = Math.round(canvas.width * drawing.height / drawing.width)
     const context = canvas.getContext('2d')
-    if (!context) throw Error('PNG 변환을 시작할 수 없습니다.')
+    if (!context) throw Error(t('PNG 변환을 시작할 수 없습니다.'))
     context.fillStyle = 'white'
     context.fillRect(0, 0, canvas.width, canvas.height)
     context.drawImage(image, 0, 0, canvas.width, canvas.height)
     const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve))
-    if (!blob) throw Error('PNG를 만들 수 없습니다.')
+    if (!blob) throw Error(t('PNG를 만들 수 없습니다.'))
     const a = document.createElement('a')
     a.download = name + '.png'
     a.href = URL.createObjectURL(blob)

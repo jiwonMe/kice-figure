@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {SignalAxis, SignalPlotMark as Plot} from "./signal-types.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
 import {parseClipboard} from "../workspace/sheet.js";
@@ -40,22 +41,22 @@ export function readPlotTable(raw: string): Row[] {
       const isNumber = (s: string) => s.trim() && Number.isFinite(Number(s.replace("−", "-")));
       if (!isNumber(fields[0])) name = 0;
       else if (!isNumber(fields[2])) name = 2;
-      else throw Error("세 열을 붙여넣을 때는 첫 행에 이름, X, Y를 적어 주세요.");
+      else throw Error(tr('세 열을 붙여넣을 때는 첫 행에 이름, X, Y를 적어 주세요.'));
     }
   }
   if (x < 0) x = y >= 0 ? 3 - name - y : name === 0 ? 1 : 0;
   if (y < 0) y = 3 - name - x;
-  if (new Set([x, y, name]).size !== 3) throw Error("표의 첫 행에 이름, X, Y를 한 번씩 적어 주세요.");
+  if (new Set([x, y, name]).size !== 3) throw Error(tr('표의 첫 행에 이름, X, Y를 한 번씩 적어 주세요.'));
   const data: Row[] = [];
   for (const [i, cells] of rows.entries()) {
     if ((i === 0 && hasHeader) || cells.every((s) => !s.trim())) continue;
-    if (cells.length !== 3) throw Error(i + 1 + "행의 이름, X, Y 세 열을 확인하세요.");
+    if (cells.length !== 3) throw Error(tr('{0}행의 이름, X, Y 세 열을 확인하세요.', i + 1));
     const a = readChartNumber(cells[x], i, x),
       b = readChartNumber(cells[y], i, y);
-    if (a === null || b === null) throw Error(i + 1 + "행에 X와 Y를 모두 입력하세요.");
+    if (a === null || b === null) throw Error(tr('{0}행에 X와 Y를 모두 입력하세요.', i + 1));
     data.push({name: cells[name].trim(), x: a, y: b});
   }
-  if (!data.length) throw Error("제목 아래에 좌표를 입력하세요.");
+  if (!data.length) throw Error(tr('제목 아래에 좌표를 입력하세요.'));
   return data;
 }
 
@@ -86,9 +87,9 @@ export function fitPlane(m: Plot, data: Point[]): Plot {
       count = Math.ceil((peak * 1.025) / step);
     const max = compact(step * count);
     if (!(max >= peak && Number.isFinite(max) && count > 0 && count <= 12))
-      throw Error("축을 맞출 수 없습니다. 좌표의 단위를 확인하세요.");
+      throw Error(tr('축을 맞출 수 없습니다. 좌표의 단위를 확인하세요.'));
     const unit = compact((a.unit * a.max) / max);
-    if (!(unit > 0 && Number.isFinite(unit))) throw Error("좌표의 단위를 확인하세요.");
+    if (!(unit > 0 && Number.isFinite(unit))) throw Error(tr('좌표의 단위를 확인하세요.'));
     const digits = String(-max).length;
     const skip = Math.max(1, Math.ceil(((h ? Math.max(1.55, 0.52 * digits + 0.3) : 1.26) * fs) / (unit * step)));
     const ticks = Array.from({length: 2 * count + 1}, (_, i) => i - count)

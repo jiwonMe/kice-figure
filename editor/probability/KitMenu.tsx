@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import {
   ArrowLeftRight,
   ArrowDown01,
@@ -38,7 +39,7 @@ export function KitMenu({ m, ids, change }: { m: Kit; ids: number[]; change: (m:
         return (
           <DropdownMenuItem key={a} onSelect={() => change(applyKitAction(m, ids, a))}>
             <Icon />
-            {kitEdits[a]}
+            {t(kitEdits[a])}
           </DropdownMenuItem>
         )
       })}
@@ -46,7 +47,7 @@ export function KitMenu({ m, ids, change }: { m: Kit; ids: number[]; change: (m:
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
             <PaintBucket />
-            선택한 항목 채우기
+            {t('선택한 항목 채우기')}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent className="selection-menu">
             {Object.entries(shadeNames).map(([k, label]) => (
@@ -57,7 +58,7 @@ export function KitMenu({ m, ids, change }: { m: Kit; ids: number[]; change: (m:
             ))}
             <DropdownMenuItem onSelect={() => change(colorItems(m, ids))}>
               <RotateCcw />
-              자동 채우기
+              {t('자동 채우기')}
             </DropdownMenuItem>
           </DropdownMenuSubContent>
         </DropdownMenuSub>

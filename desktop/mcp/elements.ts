@@ -1,3 +1,4 @@
+import { t as tr } from "../../src/i18n/index";
 import {devicePieces, glassPieces, pieceTitle} from "../../src/apparatus/piece-compose.js";
 import {presets, relatedPresets} from "../../src/assistant/native.js";
 import {requestedTypes} from "../../src/assistant/references.js";
@@ -29,9 +30,9 @@ export function findElements(query: string, offset: number, count: number) {
 }
 
 type Mark = {type?: string; marks?: Mark[]};
-export const traceHelp = "그림을 경로나 이미지로 평면화하지 마세요. search_elements와 get_element로 전용 요소를 찾고 " +
-  "create_figure로 만드세요. 흐름도는 flowDiagram의 nodes, links, label, 표는 table의 rows와 cells, " +
-  "글자는 편집 가능한 text를 사용하세요. ㉠·㉡·ⓐ도 문자 그대로 지원합니다.";
+export const traceHelp = tr('그림을 경로나 이미지로 평면화하지 마세요. search_elements와 get_element로 전용 요소를 찾고 ') +
+  tr('create_figure로 만드세요. 흐름도는 flowDiagram의 nodes, links, label, 표는 table의 rows와 cells, ') +
+  tr('글자는 편집 가능한 text를 사용하세요. ㉠·㉡·ⓐ도 문자 그대로 지원합니다.');
 
 // Audit the source document only. Compiled Vega necessarily contains paths
 // even for native marks. Nested groups must not hide outlines or a bitmap.
@@ -50,9 +51,9 @@ export function drawingIssues(figure: unknown) {
     }
   }
   const warnings = [];
-  if (paths >= 3 || (paths && (heads || !native))) warnings.push("직접 지정한 path " + paths + "개");
-  if (heads >= 3) warnings.push("분리된 화살촉 " + heads + "개");
-  if (images && !native) warnings.push("편집 요소가 없는 이미지");
-  if (strokes >= 5 && !native && ordinary >= 2) warnings.push("기본 선과 상자로 조립한 도판");
+  if (paths >= 3 || (paths && (heads || !native))) warnings.push(tr('직접 지정한 path {0}개', paths));
+  if (heads >= 3) warnings.push(tr('분리된 화살촉 {0}개', heads));
+  if (images && !native) warnings.push(tr('편집 요소가 없는 이미지'));
+  if (strokes >= 5 && !native && ordinary >= 2) warnings.push(tr('기본 선과 상자로 조립한 도판'));
   return warnings;
 }

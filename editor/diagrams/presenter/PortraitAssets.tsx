@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useState } from 'react'
 import { ChevronRight } from 'lucide-react'
 import type { Insert } from '../../objects'
@@ -5,7 +6,7 @@ import { findPortraits, isPresenterPose, portraitEntry } from '../../../src/diag
 import type { PresenterPose } from '../../../src/diagrams/presenter/types'
 import { PortraitPreview } from './PortraitActions'
 
-export const portraitGroup = '기출 인물'
+export const portraitGroup = t('기출 인물')
 const mime = 'application/x-figure-portrait'
 
 export function portraitMatches(query: string, group: string) {
@@ -54,8 +55,8 @@ export function PortraitAssets({
                 type="button"
                 key={pose}
                 data-asset={'portrait-' + pose}
-                aria-label={p.title}
-                title={p.title + ' · ' + p.sourceCaption}
+                aria-label={t(p.title)}
+                title={t(p.title) + ' · ' + p.sourceCaption}
                 aria-current={!assetMime ? pose === active : undefined}
                 draggable={!!assetMime}
                 onDragStart={(e) => {
@@ -69,7 +70,7 @@ export function PortraitAssets({
                 <div className="asset-preview" aria-hidden="true">
                   <PortraitPreview pose={pose} />
                 </div>
-                <span>{p.title}</span>
+                <span>{t(p.title)}</span>
               </button>
             )
           })}

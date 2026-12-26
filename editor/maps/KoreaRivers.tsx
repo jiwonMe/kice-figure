@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchField } from '@/components/ui/search-field'
 import { useMemo, useRef, useState } from 'react'
 import { Check, ChevronDown, Search, Waves, X } from 'lucide-react'
@@ -21,7 +22,7 @@ const ink = '#252525'
 const blanks = '#ffffff'
 const names = (row: RiverInfo) => waterwayNames(row, provinceNames)
 const hint = (row: RiverInfo) =>
-  row.name + ' · ' + (row.national ? '국가하천' : '지방하천') + ' · ' + row.id + '\n' + names(row).join(', ')
+  row.name + ' · ' + (row.national ? t('국가하천') : t('지방하천')) + ' · ' + row.id + '\n' + names(row).join(', ')
 const compact = (s: string) => s.normalize('NFC').replace(/\s/g, '')
 function matches(rows: RiverInfo[], query: string) {
   const q = compact(query)
@@ -30,7 +31,7 @@ function matches(rows: RiverInfo[], query: string) {
   return rows
     .filter((r) => {
       if (r.name.includes(q) || r.id.includes(q)) return true
-      const fields = [r.name, r.id, r.national ? '국가하천' : '지방하천', ...names(r).map(compact)]
+      const fields = [r.name, r.id, r.national ? t('국가하천') : t('지방하천'), ...names(r).map(compact)]
       return keys.every((k) => fields.some((f) => f.includes(k)))
     })
     .sort(
@@ -62,7 +63,7 @@ export function KoreaRivers({ s, m }: Props) {
   const outside = ids.filter((id) => !idsHere.has(id))
   const focused = koreaLayout(m).scale > 2
   const choose = (next: string[]) => {
-    if (next.length > 500) return s.notify('한 지도에는 하천을 500개까지 표시할 수 있습니다.')
+    if (next.length > 500) return s.notify(t('한 지도에는 하천을 500개까지 표시할 수 있습니다.'))
     const updated = chooseRivers(m, next)
     if (next.length && !opt) {
       s.feature('water')
@@ -97,16 +98,16 @@ export function KoreaRivers({ s, m }: Props) {
             expand(true)
           }}
         >
-          <Waves /> 하천 표시
+          <Waves />{t(' 하천 표시')}
         </Toggle>
         <button
           className="ms-field"
           aria-expanded={open}
-          aria-label="하천 고르기"
+          aria-label={t('하천 고르기')}
           disabled={!count && !opt}
           onClick={() => expand(!open)}
         >
-          {opt ? ids.length + '개 선택' : count ? '고르기' : '범위 내 없음'}
+          {opt ? t('{0}개 선택', ids.length) : count ? t('고르기') : t('범위 내 없음')}
           <ChevronDown style={{ transform: open ? 'rotate(180deg)' : undefined }} />
         </button>
       </div>
@@ -118,21 +119,21 @@ export function KoreaRivers({ s, m }: Props) {
               type="button"
               disabled={!major.length}
               onClick={() => choose(major)}
-              data-ui-hint="" aria-description="이 범위의 한강·낙동강·금강·섬진강·영산강으로 교체"
+              data-ui-hint="" aria-description={t('이 범위의 한강·낙동강·금강·섬진강·영산강으로 교체')}
             >
-              5대강
+              {t('5대강')}
             </button>
             <button
               className="ms-field"
               type="button"
               disabled={!national.length}
               onClick={() => choose(national)}
-              data-ui-hint="" aria-description="범위 안의 국가하천으로 교체"
+              data-ui-hint="" aria-description={t('범위 안의 국가하천으로 교체')}
             >
-              국가하천 {national.length}
+              {t('국가하천 {0}', national.length)}
             </button>
             <button type="button" disabled={!opt} onClick={() => choose([])}>
-              모두 빼기
+              {t('모두 빼기')}
             </button>
           </div>
           {!!ids.length && (
@@ -145,7 +146,7 @@ export function KoreaRivers({ s, m }: Props) {
                     key={id}
                     onClick={() => choose(toggleCourse(ids, parts))}
                     data-ui-hint="" aria-description={parts.map(hint).join('\n')}
-                    aria-label={row.name + ' 빼기'}
+                    aria-label={t('{0} 빼기', row.name)}
                     data-outside={parts.some((p) => !idsHere.has(p.id))}
                   >
                     {row.name}
@@ -158,18 +159,18 @@ export function KoreaRivers({ s, m }: Props) {
           )}
           {!!outside.length && (
             <div className="ms-row">
-              <small>범위 밖 {outside.length}개</small>
+              <small>{t('범위 밖 {0}개', outside.length)}</small>
               <button className="ms-field" onClick={() => choose(ids.filter((id) => idsHere.has(id)))}>
-                범위 밖만 빼기
+                {t('범위 밖만 빼기')}
               </button>
             </div>
           )}
           <div className="ms-filter">
             <Search />
             <SearchField
-              clearLabel="하천 검색어 지우기"
-              placeholder="하천명 · 시군구 · 코드"
-              name="하천 찾기"
+              clearLabel={t('하천 검색어 지우기')}
+              placeholder={t('하천명 · 시군구 · 코드')}
+              name={t('하천 찾기')}
               value={query}
               onValueChange={(text) => {
                 filter(text)
@@ -184,7 +185,7 @@ export function KoreaRivers({ s, m }: Props) {
               }}
             />
           </div>
-          <div className="ms-water-list" role="group" aria-label="범위 안의 하천">
+          <div className="ms-water-list" role="group" aria-label={t('범위 안의 하천')}>
             {rows.slice(0, more).map((row) => {
               const pieces = courses.get(row.course)?.length ?? 1
               const places = names(row)
@@ -192,7 +193,7 @@ export function KoreaRivers({ s, m }: Props) {
               return (
                 <button
                   key={row.id}
-                  data-ui-hint="" aria-description={hint(row) + (pieces > 1 ? '\n클릭 · 이어진 ' + pieces + '구간 / Shift · 이 구간만' : '')}
+                  data-ui-hint="" aria-description={hint(row) + (pieces > 1 ? t('\n클릭 · 이어진 {0}구간 / Shift · 이 구간만', pieces) : '')}
                   aria-pressed={ids.includes(row.id)}
                   aria-label={row.name + ' · ' + location + ' · ' + row.id}
                   onClick={(e) => select(row, e.shiftKey)}
@@ -201,31 +202,31 @@ export function KoreaRivers({ s, m }: Props) {
                   <strong>{row.name}</strong>
                   <span>
                     {location}
-                    {places.length > 1 ? ' 외 ' + (places.length - 1) : ''}
+                    {places.length > 1 ? t(' 외 {0}', (places.length - 1)) : ''}
                   </span>
                   <small>
                     {pieces > 1 ? '×' + pieces + ' ' : ''}
-                    {row.national ? '국가' : '지방'}
+                    {row.national ? t('국가') : t('지방')}
                   </small>
                 </button>
               )
             })}
             {rows.length > more && (
               <button onClick={() => limit(more + 50)}>
-                더 보기 · {more} / {rows.length}
+                {t('더 보기 · {0} / {1}', more, rows.length)}
               </button>
             )}
-            {!rows.length && <p>이 범위에 일치하는 하천이 없습니다. 다른 시도를 선택하거나 이름을 줄여 보세요.</p>}
+            {!rows.length && <p>{t('이 범위에 일치하는 하천이 없습니다. 다른 시도를 선택하거나 이름을 줄여 보세요.')}</p>}
           </div>
-          {multiple && <small>× 숫자는 이어진 구간 수 · Shift로 한 구간만 선택</small>}
+          {multiple && <small>{t('× 숫자는 이어진 구간 수 · Shift로 한 구간만 선택')}</small>}
           {opt && (
             <>
               <div className="ms-row">
-                <span>표현</span>
+                <span>{t('표현')}</span>
                 <button
                   className="ms-field"
                   aria-pressed={fill === blanks && stroke !== fill}
-                  data-ui-hint="" aria-description="물은 흰색, 양쪽 강둑은 선으로 표시"
+                  data-ui-hint="" aria-description={t('물은 흰색, 양쪽 강둑은 선으로 표시')}
                   onClick={() =>
                     change({
                       fill: blanks,
@@ -235,41 +236,41 @@ export function KoreaRivers({ s, m }: Props) {
                     })
                   }
                 >
-                  양안선
+                  {t('양안선')}
                 </button>
                 <button
                   className="ms-field"
                   aria-pressed={fill === stroke}
-                  data-ui-hint="" aria-description="강을 선과 같은 색으로 채우기"
+                  data-ui-hint="" aria-description={t('강을 선과 같은 색으로 채우기')}
                   onClick={() => change({ fill: stroke, strokeWidth: opt.strokeWidth || 0.45, dash: undefined })}
                 >
-                  실선
+                  {t('실선')}
                 </button>
                 <button
                   className="ms-field"
                   aria-pressed={fill === '#bebebe' && opt.strokeWidth === 0}
                   onClick={() => change({ fill: '#bebebe', strokeWidth: 0, dash: undefined })}
                 >
-                  회색 면
+                  {t('회색 면')}
                 </button>
               </div>
               <div className="ms-row">
                 <Measure
-                  name="하천 굵기"
+                  name={t('하천 굵기')}
                   min={0}
                   max={10}
                   step={0.05}
                   value={opt.strokeWidth ?? 0.72}
                   onChange={(strokeWidth, k) => change({ strokeWidth }, k)}
                 />
-                <span>선</span>
+                <span>{t('선')}</span>
                 <Swatch
                   color={stroke}
-                  label="강둑 색"
+                  label={t('강둑 색')}
                   change={(v) => change({ stroke: v, ...(stroke === fill ? { fill: v } : {}) }, 'river-line')}
                 />
-                <span>면</span>
-                <Swatch color={fill} label="강물 색" change={(v) => change({ fill: v }, 'river-fill')} />
+                <span>{t('면')}</span>
+                <Swatch color={fill} label={t('강물 색')} change={(v) => change({ fill: v }, 'river-fill')} />
               </div>
               <Toggle
                 checked={!!opt.dash?.length}
@@ -280,11 +281,11 @@ export function KoreaRivers({ s, m }: Props) {
                   })
                 }
               >
-                강둑 점선
+                {t('강둑 점선')}
               </Toggle>
             </>
           )}
-          <small>하천정보관리 2026. 9. · 행정구역 안만 표시</small>
+          <small>{t('하천정보관리 2026. 9. · 행정구역 안만 표시')}</small>
         </div>
       )}
     </>

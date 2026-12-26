@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {
   appendDeclarations,
   axisText,
@@ -30,62 +31,62 @@ export {parentsOf, linkedPoints} from "./dependencies.js";
 
 export type Edit = {dsl: string; ids: string[]; rename?: string};
 export const objectNames: Record<string, string> = {
-  FreePoint: "자유점",
-  MidPoint: "중점",
-  Division: "내분·외분점",
-  Intersect: "교점",
-  Projection: "수선의 발",
-  ReflectPoint: "대칭점",
-  PointOnPath: "경로 위의 점",
-  ArcEnd: "호의 끝점",
-  ClosestPointOnPath: "경로 위의 최근접점",
-  VectorOffset: "벡터 방향의 점",
-  DirectionalOffset: "지정 방향의 점",
-  PathTangentOffset: "접선 방향의 점",
-  TangentLine: "접선 위의 점",
-  AsymptotePoint: "점근선 위의 점",
-  Centroid: "무게중심",
-  Orthocenter: "수심",
-  RotatePoint: "회전한 점",
-  DilatePoint: "확대·축소한 점",
-  TranslatePoint: "평행이동한 점",
-  Point3D: "공간의 점",
-  Tangent: "원의 접점",
-  ConicTangent: "이차곡선의 접점",
-  FuncTangent: "함수의 접점",
-  Line: "직선",
-  Segment: "선분",
-  Ray: "반직선",
-  Vector: "벡터",
-  Circle: "원",
-  Arc: "호",
-  Polygon: "다각형",
-  Circumcircle: "외접원",
-  Incircle: "내접원",
-  AngleBisector: "각의 이등분선",
-  PerpendicularLine: "수직선",
-  ParallelLine: "평행선",
-  Ellipse: "타원",
-  Hyperbola: "쌍곡선",
-  QuadraticFD: "포물선",
-  Function: "함수",
-  ParametricCurve: "매개변수 곡선",
-  AngleAnnotation: "각 표시",
-  Text: "글자·수식",
-  FillRegion: "음영",
-  Annotation: "표시",
-  Scene3D: "시점",
-  Plane: "평면",
-  Sphere: "구",
-  Cylinder: "원기둥",
-  Box: "직육면체",
-  Line3D: "공간 직선",
-  SpherePlane: "구의 단면",
+  FreePoint: t("자유점"),
+  MidPoint: t("중점"),
+  Division: t("내분·외분점"),
+  Intersect: t("교점"),
+  Projection: t("수선의 발"),
+  ReflectPoint: t("대칭점"),
+  PointOnPath: t("경로 위의 점"),
+  ArcEnd: t("호의 끝점"),
+  ClosestPointOnPath: t("경로 위의 최근접점"),
+  VectorOffset: t("벡터 방향의 점"),
+  DirectionalOffset: t("지정 방향의 점"),
+  PathTangentOffset: t("접선 방향의 점"),
+  TangentLine: t("접선 위의 점"),
+  AsymptotePoint: t("점근선 위의 점"),
+  Centroid: t("무게중심"),
+  Orthocenter: t("수심"),
+  RotatePoint: t("회전한 점"),
+  DilatePoint: t("확대·축소한 점"),
+  TranslatePoint: t("평행이동한 점"),
+  Point3D: t("공간의 점"),
+  Tangent: t("원의 접점"),
+  ConicTangent: t("이차곡선의 접점"),
+  FuncTangent: t("함수의 접점"),
+  Line: t("직선"),
+  Segment: t("선분"),
+  Ray: t("반직선"),
+  Vector: t("벡터"),
+  Circle: t("원"),
+  Arc: t("호"),
+  Polygon: t("다각형"),
+  Circumcircle: t("외접원"),
+  Incircle: t("내접원"),
+  AngleBisector: t("각의 이등분선"),
+  PerpendicularLine: t("수직선"),
+  ParallelLine: t("평행선"),
+  Ellipse: t("타원"),
+  Hyperbola: t("쌍곡선"),
+  QuadraticFD: t("포물선"),
+  Function: t("함수"),
+  ParametricCurve: t("매개변수 곡선"),
+  AngleAnnotation: t("각 표시"),
+  Text: t("글자·수식"),
+  FillRegion: t("음영"),
+  Annotation: t("표시"),
+  Scene3D: t("시점"),
+  Plane: t("평면"),
+  Sphere: t("구"),
+  Cylinder: t("원기둥"),
+  Box: t("직육면체"),
+  Line3D: t("공간 직선"),
+  SpherePlane: t("구의 단면"),
 };
 export function kindTitle(q: Declaration) {
   if (isRelation(q)) return titles[q.kind as RelationKind];
-  if (q.kind === "FreePoint" && !isFree(q)) return "수식으로 정한 점";
-  if (q.kind === "AngleAnnotation" && unquote(q.fields.markKind) === "right") return "직각 표시";
+  if (q.kind === "FreePoint" && !isFree(q)) return t("수식으로 정한 점");
+  if (q.kind === "AngleAnnotation" && unquote(q.fields.markKind) === "right") return t("직각 표시");
   return Object.hasOwn(objectNames, q.kind) ? objectNames[q.kind] : q.kind;
 }
 export function rowLabel(s: Source, q: Declaration) {
@@ -107,7 +108,7 @@ export function automaticLength(s: Source, q: Declaration) {
 export function updateLabel(dsl: string, id: string, raw: string, length = false) {
   const s = readSource(dsl),
     q = s.byId.get(id);
-  if (!q) throw Error(id + " 객체를 찾을 수 없습니다.");
+  if (!q) throw Error(t('{0} 객체를 찾을 수 없습니다.', id));
   const text = q.kind === "Text" ? placedAxisLabel(s, q, raw.trim()) : raw.trim();
   const math = text.startsWith("$") && text.endsWith("$") && text.length > 2;
   const value = quote(text);
@@ -203,7 +204,7 @@ export function moveable(q: Declaration) {
 export function setFrame(dsl: string, frame: Frame) {
   const {x, y, width, height} = frame;
   if (![x, y, width, height].every(Number.isFinite) || width <= 0 || height <= 0)
-    throw Error("프레임 크기를 확인하세요.");
+    throw Error(t('프레임 크기를 확인하세요.'));
   return setDirective(dsl, "frame", formatFields({x: tidy(x), y: tidy(y), width: tidy(width), height: tidy(height)}));
 }
 /** Reveal more of the same construction, keeping its centre, aspect ratio
@@ -269,11 +270,11 @@ export function makeFunction(
   const fn = id ?? freeId(s, preferredId);
   const [xMin, xMax] = range;
   const formula = normalizeFormula(expr);
-  if (!formula || !Number.isFinite(xMin + xMax) || xMax <= xMin) throw Error("함수식과 정의역의 시작·끝을 확인하세요.");
+  if (!formula || !Number.isFinite(xMin + xMax) || xMax <= xMin) throw Error(t('함수식과 정의역의 시작·끝을 확인하세요.'));
   const args = [quote(formula)],
     fields = {xMin: tidy(xMin), xMax: tidy(xMax), ...extra};
   if (id) {
-    if (s.byId.get(id)?.kind !== "Function") throw Error("함수를 선택하세요.");
+    if (s.byId.get(id)?.kind !== "Function") throw Error(t('함수를 선택하세요.'));
     return {dsl: setFields(dsl, id, fields, args), ids: [id]};
   }
   const obj = fn + ": Function(" + formatFields(fields, args) + ")";

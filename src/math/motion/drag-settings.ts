@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {isHoldFor, removesHold} from "./hold.js";
 import type {Source} from "../source.js";
 import type {Drive, Input, Motion, Motions} from "./inputs.js";
@@ -62,8 +63,8 @@ export function hasDragSetting(s: Source, id: string) {
 export function setDragSetting(s: Source, motion: Motion, keys?: string[]) {
   const id = motion.id;
   const row = s.byId.get(id);
-  if (!row) throw Error("조절할 작도점을 다시 선택하세요.");
-  if (keys && !resolve(motion, keys)) throw Error("겹치지 않는 입력값을 1개에서 24개까지 선택하세요.");
+  if (!row) throw Error(t('조절할 작도점을 다시 선택하세요.'));
+  if (keys && !resolve(motion, keys)) throw Error(t('겹치지 않는 입력값을 1개에서 24개까지 선택하세요.'));
   return s.lines
     .flatMap((line, index) => {
       // An explicit replacement takes precedence over the old inverse.
@@ -104,7 +105,7 @@ export function applyDragSettings(s: Source, motions: Motions) {
     );
     const group: Drive =
       index < 0
-        ? {name: "선택한 입력", custom: true, inputs, support: !!m.local, caption: savedCaption(inputs)}
+        ? {name: t("선택한 입력"), custom: true, inputs, support: !!m.local, caption: savedCaption(inputs)}
         : m.drives.splice(index, 1)[0];
     m.drives.unshift({...group, saved: true});
     m.primary = true;

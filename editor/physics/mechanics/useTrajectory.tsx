@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { usePlacement } from '../../canvas/usePlacement'
 import { useMemo, useState, type PointerEvent } from 'react'
 import {
@@ -30,13 +31,13 @@ import { node, round, type Document } from '../../model'
 type Press = PointerEvent<HTMLDivElement>
 type Mode = TrajectoryPlacement | 'arc'
 const modes = [
-  ['arc', '경로', Spline],
-  ['ball', '공', CircleDot],
-  ['outline', '빈 원', Circle],
-  ['ghost', '점선 원', CircleDashed],
-  ['dot', '위치점', Dot],
-  ['vector', '속도', ArrowUpRight],
-  ['direction', '방향', Navigation2],
+  ['arc', tr('경로'), Spline],
+  ['ball', tr('공'), CircleDot],
+  ['outline', tr('빈 원'), Circle],
+  ['ghost', tr('점선 원'), CircleDashed],
+  ['dot', tr('위치점'), Dot],
+  ['vector', tr('속도'), ArrowUpRight],
+  ['direction', tr('방향'), Navigation2],
 ] as const
 type Props = {
   doc: Document
@@ -76,11 +77,11 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
     const { curves, points, fs } = data
     if (mode === 'arc') {
       const next = curves.flatMap((c) => [c.a, c.b]).find((k) => !free && distance(k, p) * z <= 9) ?? p
-      if (!start) return { at: next, hint: '시작점에서 끝점까지 끌기' }
+      if (!start) return { at: next, hint: tr('시작점에서 끝점까지 끌기') }
       const dx = next.x - start.x,
         dy = next.y - start.y
       const len = Math.hypot(dx, dy)
-      if (len * z < 4) return { at: start, hint: '끝점까지 끌기' }
+      if (len * z < 4) return { at: start, hint: tr('끝점까지 끌기') }
       const theta = (Math.round((Math.atan2(dy, dx) * 4) / Math.PI) * Math.PI) / 4
       const end = e.shiftKey
         ? { x: round(start.x + len * Math.cos(theta)), y: round(start.y + len * Math.sin(theta)) }
@@ -89,7 +90,7 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
       return {
         at: placed.end,
         path: trajectoryArc(placed).path,
-        hint: '경로 추가',
+        hint: tr('경로 추가'),
         apply: () => {
           const result = addArc(m, placed)
           editPart(result.key, result.mark)
@@ -100,7 +101,7 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
     const c = curves
       .map((c) => ({ c, d: c.closest(p).distance }))
       .sort((a, b) => a.d - b.d || (a.c === curve ? -1 : b.c === curve ? 1 : 0))[0]
-    if (c.d * z > Math.max(42, fs * z * 1.4)) return { at: p, hint: '경로 가까이에 놓으세요.' }
+    if (c.d * z > Math.max(42, fs * z * 1.4)) return { at: p, hint: tr('경로 가까이에 놓으세요.') }
     const path = c.c
     const target = points
       .filter((pt) => pt.curve === path && distance(p, pt.anchor) * z < Math.max(10, pt.radius * z + 4))
@@ -120,10 +121,10 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
       hint:
         path.arc.id +
         ' · ' +
-        (t === 'peak' ? '최고점 · ' : '') +
+        (t === 'peak' ? tr('최고점 · ') : '') +
         +(u * 100).toFixed(2) +
         '%' +
-        (backwards ? ' · 반대 방향' : ''),
+        (backwards ? tr(' · 반대 방향') : ''),
       vector:
         mode === 'direction' && heading
           ? { ...heading.tip, angle: heading.angle }
@@ -159,14 +160,14 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
     <div
       className="float plot-ink trajectory-ink"
       role="group"
-      aria-label="운동 경로 도구"
+      aria-label={tr('운동 경로 도구')}
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div className="plot-ink-row">
         {modes.map(([k, name, Icon]) => (
           <button
             key={k}
-            aria-label={name + ' 놓기'}
+            aria-label={tr('{0} 놓기', name)}
             data-ui-hint=""
             aria-pressed={mode === k}
             onClick={() => {
@@ -181,18 +182,18 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
           </button>
         ))}
         <button
-          aria-label="같은 시간 간격으로 5등분"
-          data-ui-hint="" aria-description="선택한 경로를 같은 시간 간격으로 5등분"
+          aria-label={tr('같은 시간 간격으로 5등분')}
+          data-ui-hint="" aria-description={tr('선택한 경로를 같은 시간 간격으로 5등분')}
           onClick={() => {
             finish()
             editPart('arcs:' + curve.arc.id, sampleTimes(m, curve.arc.id, 5))
           }}
         >
           <Waypoints />
-          <span>5등분</span>
+          <span>{tr('5등분')}</span>
         </button>
         {mode && (
-          <button className="plot-submit" data-ui-hint="" aria-description="배치 마치기" aria-label="운동 경로 배치 완료" onClick={finish}>
+          <button className="plot-submit" data-ui-hint="" aria-description={tr('배치 마치기')} aria-label={tr('운동 경로 배치 완료')} onClick={finish}>
             <Check />
           </button>
         )}
@@ -202,14 +203,14 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
           {mode === 'arc' &&
             (
               [
-                ['straight', '직선'],
-                ['free', '포물선'],
-                ['circular', '원호'],
+                ['straight', tr('직선')],
+                ['free', tr('포물선')],
+                ['circular', tr('원호')],
               ] as const
             ).map(([k, title]) => (
               <button
                 key={k}
-                aria-label={title + ' 경로로 이어 그리기'}
+                aria-label={tr('{0} 경로로 이어 그리기', title)}
                 aria-pressed={shape === k}
                 onClick={() => {
                   leave()
@@ -221,12 +222,12 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
             ))}
           <small>
             {mode === 'arc'
-              ? '두 끝점 드래그 · Shift 45° · Ctrl/⌘ 자유 배치' + (shape === 'straight' ? '' : ' · Alt 반전')
-              : (mode === 'vector'
-                  ? '속도를 표시할 위치 클릭 · Shift 반대 방향'
+              ? tr('두 끝점 드래그 · Shift 45° · Ctrl/⌘ 자유 배치{0}', (shape === 'straight' ? '' : tr(' · Alt 반전')))
+              : tr('{0} · Alt 연속 배치 · 우클릭 완료', (mode === 'vector'
+                  ? tr('속도를 표시할 위치 클릭 · Shift 반대 방향')
                   : mode === 'direction'
-                    ? '경로 위 클릭 · Shift 반대 방향'
-                    : '경로 위 클릭 · Shift 10등분') + ' · Alt 연속 배치 · 우클릭 완료'}
+                    ? tr('경로 위 클릭 · Shift 반대 방향')
+                    : tr('경로 위 클릭 · Shift 10등분')))}
           </small>
         </div>
       )}

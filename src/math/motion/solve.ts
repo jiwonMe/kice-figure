@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {withoutHold} from "./hold.js";
 import {solveHeldMotion} from "./hold-solve.js";
 import {computedReferences} from "../relations/geometry.js";
@@ -36,11 +37,11 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
     // A choice between multiple coefficients always belongs to the author.
     const options =
       request.constant === "discover" ? (studyPoint(m, ids[0], frame)?.constants ?? []) : [request.constant];
-    if (!options.length) throw Error("이 점은 식과 작도 조건으로 위치가 정해집니다.");
+    if (!options.length) throw Error(t('이 점은 식과 작도 조건으로 위치가 정해집니다.'));
     if (options.length > 1)
       return {
         dsl: m.dsl,
-        detail: "놓고 조절할 상수를 선택하세요",
+        detail: t("놓고 조절할 상수를 선택하세요"),
         choose: true,
         error: Math.hypot(delta.x, delta.y),
         distance: 0,
@@ -49,7 +50,7 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
     const dsl = connectConstant(m.dsl, item);
     const result = solveMotion({...m, dsl}, {...request, constant: undefined, drive: "변수 " + item.variable});
     if (result.dsl === dsl) return {...result, dsl: m.dsl};
-    return {...result, detail: item.curve + "의 " + item.text + " → " + result.detail.split(" ").at(-1)};
+    return {...result, detail: t("{0}의 {1} → {2}", item.curve, item.text, result.detail.split(" ").at(-1))};
   }
   if (m.dsl.includes("---constraints---")) m = {...m, dsl: solvedSource(m.dsl)};
   const original = readSource(m.dsl);
@@ -72,8 +73,8 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
     s,
     list.flatMap((q) => q.group.inputs),
   );
-  if (!inputs.length) throw Error("이 점에는 조절할 수 있는 입력값이 없습니다.");
-  if (inputs.length > 24) throw Error("연동되는 값이 많습니다. 움직일 점을 나누어 선택하세요.");
+  if (!inputs.length) throw Error(t('이 점에는 조절할 수 있는 입력값이 없습니다.'));
+  if (inputs.length > 24) throw Error(t('연동되는 값이 많습니다. 움직일 점을 나누어 선택하세요.'));
   const targets = list.map((q) => q.id);
   let evaluate = measure(s, m.width, targets, fields);
   const probe = (values: number[]) => evaluate(expand(values));
@@ -118,7 +119,7 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
     const snapped = snapSliders(inputs, values);
     if (snapped !== values) {
       const point = probe(snapped);
-      if (!point) throw Error("이 간격에서는 해당 위치로 이동할 수 없습니다.");
+      if (!point) throw Error(t('이 간격에서는 해당 위치로 이동할 수 없습니다.'));
       values = snapped;
       const move = point.map((x, i) => x - at![i]);
       distance = Math.hypot(...move);

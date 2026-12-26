@@ -1,3 +1,4 @@
+import { setLocale, t, type Locale } from '../../src/i18n/index'
 import { chooseIntersection, type IntersectionAttempt } from '../../src/math/branches/probe'
 import { verifiedLinks } from '../../src/math/snapping/verify-links'
 import type { LinkQuery, Attachment } from '../../src/math/snapping/link'
@@ -34,9 +35,17 @@ export type Reply =
   | { id: number; value: Output }
   | { id: number; error: string; issues?: Diagnostic[]; proposed?: string }
 
-self.onmessage = async ({
-  data: { id, mark, local, arrange, motion, study, nearby, meeting, links, transient },
-}: MessageEvent<Request>) => {
+// A worker has its own module state, so the page sends it the language first.
+let translated: Promise<void> | undefined
+
+self.onmessage = async ({ data }: MessageEvent<Request | { locale: Locale }>) => {
+  if ('locale' in data) {
+    translated = import('../i18n/dictionary').then(({ dictionary }) => setLocale(data.locale, dictionary))
+    return
+  }
+  if (translated) await translated
+  const { id, mark: source, local, arrange, motion, study, nearby, meeting, links, transient } = data
+  let mark = source
   let reply: Reply
   try {
     if (links) {
@@ -54,7 +63,7 @@ self.onmessage = async ({
     if (meeting) mark = { ...mark, dsl: chooseIntersection(mark.dsl, meeting) }
     if (nearby) {
       const dsl = nearbyPointEdit(mark.dsl, nearby)
-      if (!dsl) throw Error('작도 가능한 위치를 찾지 못했습니다.')
+      if (!dsl) throw Error(t('작도 가능한 위치를 찾지 못했습니다.'))
       mark = { ...mark, dsl }
     }
     const moved = motion && solveMotion(mark, motion)
@@ -78,7 +87,7 @@ self.onmessage = async ({
   } catch (e) {
     reply = {
       id,
-      error: e instanceof Error ? e.message.slice(0, 1200) : '작도 오류가 발생했습니다.',
+      error: e instanceof Error ? e.message.slice(0, 1200) : t('작도 오류가 발생했습니다.'),
       issues: e instanceof ConstructionError ? e.errors : undefined,
       proposed: motion && !nearby ? mark.dsl : undefined,
     }

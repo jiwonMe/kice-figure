@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {LineString, MultiLineString, MultiPolygon, Position} from "geojson";
 import {geoPath} from "d3-geo";
 import data from "./data/peninsula.json" with {type: "json"};
@@ -24,7 +25,7 @@ function nearest(ring: Position[], end: Position) {
     }
   }
   // Fail visibly if a future source release changes the common endpoints.
-  if (best < 0 || min > 2500 ** 2) throw Error("한반도의 경계 접점을 찾지 못했습니다. 지도 범위를 확인하세요.");
+  if (best < 0 || min > 2500 ** 2) throw Error(t('한반도의 경계 접점을 찾지 못했습니다. 지도 범위를 확인하세요.'));
   return best;
 }
 const path = geoPath();

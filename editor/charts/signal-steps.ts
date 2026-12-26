@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { SignalPlotMark, StepTrace } from '../../src/charts/signal-types'
 import type { signalLayout } from '../../src/charts/signal-geometry'
 import { precise } from './signal-wave'
@@ -60,7 +61,7 @@ export function stepControls(
       ...point,
       focus: prev ? id(j - 1) : parent,
       showFor,
-      label: s.id + (j === 0 ? ' 시작점' : last ? ' 끝점' : ' 경계 ' + j),
+      label: s.id + (j === 0 ? tr(' 시작점') : last ? tr(' 끝점') : tr(' 경계 {0}', j)),
       cursor: 'ew-resize',
       visual: {
         kind: 'stepSeam',
@@ -78,7 +79,7 @@ export function stepControls(
   for (const { i: j, item, mid, a, b, start, end } of intervals) {
     const q = project(mid.x, mid.y),
       focus = id(j),
-      name = s.id + ' 구간 ' + (j + 1),
+      name = tr('{0} 구간 {1}', s.id, (j + 1)),
       path = [...edges, j]
     const tick = project(end, layout.y0),
       u = project(a.x, a.y),
@@ -90,7 +91,7 @@ export function stepControls(
     }
     paths.push({
       ...q,
-      label: name + ' 높이',
+      label: tr('{0} 높이', name),
       focus,
       cursor: 'ns-resize',
       visual: {
@@ -110,16 +111,16 @@ export function stepControls(
         ...u,
         focus,
         showFor: [focus],
-        label: name + ' 시작 높이',
+        label: tr('{0} 시작 높이', name),
         cursor: 'ns-resize',
         visual: { kind: 'stepRamp', value: a.y, dx: v.x - u.x, dy: v.y - u.y },
         drag: (_, y, shift) => adjust(y, true, shift ? 0 : 5),
         nudge: (_, y) => adjust(y, true, 0),
       })
     if (item.label)
-      labels.push(offsetGrip(item.label, q, fs, [...path, 'label'], focus, name + ' 표기', 0, -fs * 0.74))
+      labels.push(offsetGrip(item.label, q, fs, [...path, 'label'], focus, tr('{0} 표기', name), 0, -fs * 0.74))
     if (item.tick)
-      labels.push(offsetGrip(item.tick, tick, fs, [...path, 'tick'], focus, name + ' 끝 눈금', 0, fs * 0.71))
+      labels.push(offsetGrip(item.tick, tick, fs, [...path, 'tick'], focus, tr('{0} 끝 눈금', name), 0, fs * 0.71))
     seam(j + 1)
   }
   return { paths, nodes, labels }

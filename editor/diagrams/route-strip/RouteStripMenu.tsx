@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import {
   Merge,
   Split,
@@ -60,14 +61,14 @@ export function RouteStripMenu({ tools: t }: { tools: SelectionTools }) {
   const items = []
   if (m.hub || m.rows.length > 1)
     items.push(
-      menu(m.hub ? '도착지 분리' : '도착지 하나로 모으기', m.hub ? Split : Merge, () => ({
+      menu(m.hub ? tr('도착지 분리') : tr('도착지 하나로 모으기'), m.hub ? Split : Merge, () => ({
         next: toggleRouteHub(m),
         key: m.hub ? rowKey(i) : hubKey,
       })),
     )
   if (last?.kind === 'hub') {
     items.push(
-      menu('도착지 위치 초기화', RotateCcw, () => {
+      menu(tr('도착지 위치 초기화'), RotateCcw, () => {
         const { dy, reach, ...hub } = m.hub!
         return { next: { ...m, hub }, key: hubKey }
       }),
@@ -83,31 +84,31 @@ export function RouteStripMenu({ tools: t }: { tools: SelectionTools }) {
           : last?.kind === 'stop' || last?.kind === 'text'
             ? Math.min(j + 1, stops.length - 1)
             : legs.reduce((a, l) => (a.room > l.room ? a : l)).j
-      items.push(menu('경유지 추가', MapPinPlus, () => insertStop(m, i, leg)))
+      items.push(menu(tr('경유지 추가'), MapPinPlus, () => insertStop(m, i, leg)))
     }
     if (last?.kind === 'stop' && last.stop.label)
       items.push(
-        menu(g.hub?.squareStops ? '기호 안 글자 옮기기' : '원 안 글자 옮기기', CaseSensitive, () => ({
+        menu(g.hub?.squareStops ? tr('기호 안 글자 옮기기') : tr('원 안 글자 옮기기'), CaseSensitive, () => ({
           next: m,
           key: routeTextKey(i, j, 'label'),
         })),
       )
     if (last?.kind === 'text')
       items.push(
-        menu('글자 위치 초기화', RotateCcw, () => {
+        menu(tr('글자 위치 초기화'), RotateCcw, () => {
           const { dx, dy, ...label } = last.stop[last.field]!
           return { next: patchStop(m, i, j, { [last.field]: label }), key: keys[0] }
         }),
       )
     if (m.rows.length < routeRows) {
       items.push(
-        menu('경로 복제', Copy, () => addRoute(m, i, true)),
-        menu('빈 경로 추가', Plus, () => addRoute(m, i)),
+        menu(tr('경로 복제'), Copy, () => addRoute(m, i, true)),
+        menu(tr('빈 경로 추가'), Plus, () => addRoute(m, i)),
       )
     }
     if (last?.kind === 'row' && m.rows.length > 1)
       items.push(
-        menu('경로 삭제', Trash2, () => ({
+        menu(tr('경로 삭제'), Trash2, () => ({
           next: removeRouteStripPart(m, rowKey(i))!,
           key: rowKey(Math.max(0, i - 1)),
         })),
@@ -118,14 +119,14 @@ export function RouteStripMenu({ tools: t }: { tools: SelectionTools }) {
     const below = !selected.every((p) => p.stop.below)
     if (selected.some((p) => p.stop.caption))
       items.push(
-        menu(below ? '지점명을 아래로' : '지점명을 위로', below ? ArrowDownToLine : ArrowUpFromLine, () => ({
+        menu(below ? tr('지점명을 아래로') : tr('지점명을 위로'), below ? ArrowDownToLine : ArrowUpFromLine, () => ({
           next: selected.reduce((n, p) => patchStop(n, p.i, p.j, { below }), m),
           keys,
         })),
       )
     if (rows.length === selected.length && rows.length > 1)
       items.push(
-        menu('마지막 경유지에 세로 정렬', AlignCenterHorizontal, () => {
+        menu(tr('마지막 경유지에 세로 정렬'), AlignCenterHorizontal, () => {
           const x = stops[j].center.x
           return {
             next: selected.reduce(
@@ -142,10 +143,10 @@ export function RouteStripMenu({ tools: t }: { tools: SelectionTools }) {
           .filter((s) => !s.end && Math.abs(s.center.x - stops[j].center.x) < 0.1)
           .map((s) => stopKey(r.i, s.j)),
       )
-      if (linked.length > 1) items.push(menu('같은 열 경유지 선택', Columns3, () => ({ next: m, keys: linked })))
+      if (linked.length > 1) items.push(menu(tr('같은 열 경유지 선택'), Columns3, () => ({ next: m, keys: linked })))
     }
     items.push(
-      menu(selected.length > 1 ? '선택한 경유지 삭제' : '경유지 삭제', Trash2, () => ({
+      menu(selected.length > 1 ? tr('선택한 경유지 삭제') : tr('경유지 삭제'), Trash2, () => ({
         next: selected.sort((a, b) => b.j - a.j).reduce((n, p) => removeRouteStripPart(n, stopKey(p.i, p.j))!, m),
         key: rowKey(i),
       })),
@@ -153,7 +154,7 @@ export function RouteStripMenu({ tools: t }: { tools: SelectionTools }) {
   }
   if (parts.length > 1 && parts.every((p) => p.kind === 'leg'))
     items.push(
-      menu('선택한 구간 거리 지우기', Trash2, () => ({
+      menu(tr('선택한 구간 거리 지우기'), Trash2, () => ({
         next: parts.reduce((n, p) => removeRouteStripPart(n, legKey(p.i, p.j!))!, m),
         keys,
       })),
@@ -161,14 +162,14 @@ export function RouteStripMenu({ tools: t }: { tools: SelectionTools }) {
   const keep = keys.length ? keys : [rowKey(i)]
   if (rows.some((r) => m.rows[r].stops.length > 2)) {
     items.push(
-      menu('같은 간격으로 배치', MoveHorizontal, () => ({
+      menu(tr('같은 간격으로 배치'), MoveHorizontal, () => ({
         next: rows.reduce((n, r) => spaceRow(n, r), m),
         keys: keep,
       })),
     )
     if (rows.every((r) => routeWeights(m.rows[r])))
       items.push(
-        menu('거리 비례로 배치', UnfoldHorizontal, () => ({
+        menu(tr('거리 비례로 배치'), UnfoldHorizontal, () => ({
           next: rows.reduce((n, r) => spaceRow(n, r, 'distance'), m),
           keys: keep,
         })),
@@ -176,9 +177,9 @@ export function RouteStripMenu({ tools: t }: { tools: SelectionTools }) {
   }
   const fit = fitRouteWidth(m, g)
   if (fit > m.width + 0.1 && fit <= 10000)
-    items.push(menu('글자에 맞게 폭 넓히기', UnfoldHorizontal, () => ({ next: { ...m, width: fit }, keys: keep })))
+    items.push(menu(tr('글자에 맞게 폭 넓히기'), UnfoldHorizontal, () => ({ next: { ...m, width: fit }, keys: keep })))
   items.push(
-    menu('경로 방향 반전', ArrowLeftRight, () => ({
+    menu(tr('경로 방향 반전'), ArrowLeftRight, () => ({
       next: rows.reduce((n, r) => patchRow(n, r, { reverse: !m.rows[r].reverse }), m),
       keys: keep,
     })),

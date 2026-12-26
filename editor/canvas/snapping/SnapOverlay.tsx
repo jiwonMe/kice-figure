@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { edgePath } from '../../../src/graphics/snap/edges'
 import type { Snap } from '../../../src/graphics/snap/pick'
 
@@ -6,9 +7,9 @@ export function snapCaption(s: Snap) {
   const [a, b] = s.contacts.map((c) => c.target)
   if (s.kind === 'intersection')
     return (
-      '교점 · ' + (a.id === b.id ? [a] : [a, b]).map((t) => (t.id.startsWith('@') ? t.label : t.id)).join(' × ')
+      tr('교점 · {0}', (a.id === b.id ? [a] : [a, b]).map((t) => (t.id.startsWith('@') ? t.label : t.id)).join(' × '))
     )
-  if (s.kind === 'vertex') return '꼭짓점 · ' + a.label
+  if (s.kind === 'vertex') return tr('꼭짓점 · {0}', a.label)
   return a.label
 }
 /** Red alignment guides are in document space. The mark and its

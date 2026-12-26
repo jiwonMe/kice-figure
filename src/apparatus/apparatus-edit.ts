@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {
   ApparatusAnchor,
   ApparatusCable,
@@ -103,8 +104,8 @@ export function apparatusSheet(m: ApparatusSceneMark, base: Path): Sheet {
       const changes = sheet.write(start, matrix),
         units = changes[0][1] as ApparatusUnit[];
       for (const [i, u] of units.entries()) {
-        if (u.kind === "metalSphere" && u.height < u.width) throw Error("도체구의 전체 높이는 지름 이상이어야 합니다.");
-        if (u.width <= 0 || u.height <= 0) throw Error("너비와 높이는 양수로 입력하세요.");
+        if (u.kind === "metalSphere" && u.height < u.width) throw Error(tr('도체구의 전체 높이는 지름 이상이어야 합니다.'));
+        if (u.width <= 0 || u.height <= 0) throw Error(tr('너비와 높이는 양수로 입력하세요.'));
         if (!u.support && u.hang) {
           const q = apparatusLayout(m).units[i].base;
           delete u.hang;
@@ -118,11 +119,11 @@ export function apparatusSheet(m: ApparatusSceneMark, base: Path): Sheet {
           v = units[j];
         const total = a.y + b.y;
         if (a.y !== u.y && b.y !== v.y && Math.abs(u.y + v.y - total) > 1e-7)
-          throw Error("연동한 도르래의 양쪽 실 길이 합이 달라집니다.");
+          throw Error(tr('연동한 도르래의 양쪽 실 길이 합이 달라집니다.'));
         if (a.y === u.y) u.y = +(total - v.y).toFixed(8);
         else v.y = +(total - u.y).toFixed(8);
       }
-      if (units.some((u) => u.hang && u.y < 0)) throw Error("매단 물체의 거리는 0 이상이어야 합니다.");
+      if (units.some((u) => u.hang && u.y < 0)) throw Error(tr('매단 물체의 거리는 0 이상이어야 합니다.'));
       apparatusLayout({...m, units});
       return changes;
     },

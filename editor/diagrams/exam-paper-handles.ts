@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { limit, paperLayout } from '../../src/diagrams/exam-paper-geometry'
 import { moveBinding, resizePaper } from '../../src/diagrams/exam-paper-edit'
 import type { ExamPaperMark as Paper } from '../../src/diagrams/exam-paper-types'
@@ -69,9 +70,9 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
   add(
     'body',
     { x: w * 0.5, y: h * 0.5 },
-    '자료지 이동',
+    t('자료지 이동'),
     'move',
-    '가장자리를 끌어 자료지 이동 · Shift 한 축',
+    t('가장자리를 끌어 자료지 이동 · Shift 한 축'),
     round(w) + ' × ' + round(h),
     (dx, dy, shift) => {
       if (shift) Math.abs(dx) > Math.abs(dy) ? (dy = 0) : (dx = 0)
@@ -79,10 +80,10 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
     },
   )
   for (const [side, caption, x, y, a] of [
-    ['top', '위쪽', 0.5, 0, 0],
-    ['right', '오른쪽', 1, 0.5, 90],
-    ['bottom', '아래쪽', 0.5, 1, 180],
-    ['left', '왼쪽', 0, 0.5, -90],
+    ['top', t('위쪽'), 0.5, 0, 0],
+    ['right', t('오른쪽'), 1, 0.5, 90],
+    ['bottom', t('아래쪽'), 0.5, 1, 180],
+    ['left', t('왼쪽'), 0, 0.5, -90],
   ] as const) {
     const horizontal = x === 0.5
     add(
@@ -91,9 +92,9 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
         x: side === 'top' && m.title && Math.abs(q.titleX - w / 2) < w * 0.22 ? 0.78 * w : x * w,
         y: y * h,
       },
-      '자료지 ' + caption + ' 변',
+      t('자료지 {0} 변', caption),
       horizontal ? 'ns-resize' : 'ew-resize',
-      '크기 조절 · Shift 비율 유지 · Alt 중심 고정',
+      t('크기 조절 · Shift 비율 유지 · Alt 중심 고정'),
       pixels(horizontal ? h : w),
       (dx, dy, shift, _fine, alt) => [[base, resizePaper(m, side, dx, dy, shift, alt)]],
       undefined,
@@ -106,10 +107,10 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
     add(
       clip ? 'clip' : 'rings',
       pos,
-      clip ? '클립 옮기기' : '제본할 변',
+      clip ? t('클립 옮기기') : t('제본할 변'),
       'move',
-      '다른 변으로 이동 · Shift 현재 변에 고정',
-      { top: '위', right: '오른쪽', bottom: '아래', left: '왼쪽' }[edge],
+      t('다른 변으로 이동 · Shift 현재 변에 고정'),
+      { top: t('위'), right: t('오른쪽'), bottom: t('아래'), left: t('왼쪽') }[edge],
       (dx, dy, shift) => [[base, moveBinding(m, pos.x + dx, pos.y + dy, shift)]],
       'binding',
       angle,
@@ -119,9 +120,9 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
       add(
         'pull',
         pt,
-        '클립 길이',
+        t('클립 길이'),
         'nesw-resize',
-        '끝을 끌어 클립 길이 조절',
+        t('끝을 끌어 클립 길이 조절'),
         pixels(size),
         (dx, dy) => {
           const a = pt.x - pos.x,
@@ -136,9 +137,9 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
         add(
           'inset',
           xy(q.across - q.inset, q.diameter * 0.52),
-          '제본 양끝 여백',
+          t('제본 양끝 여백'),
           q.vertical ? 'ns-resize' : 'ew-resize',
-          '마지막 고리를 끌어 양끝 여백 조절 · Alt 자동',
+          t('마지막 고리를 끌어 양끝 여백 조절 · Alt 자동'),
           pixels(q.inset),
           (dx, dy, _shift, _fine, alt) => [
             [
@@ -157,10 +158,10 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
       add(
         'space',
         xy(q.inset + q.spacing, q.diameter * 0.52),
-        '제본 고리 간격',
+        t('제본 고리 간격'),
         q.vertical ? 'ns-resize' : 'ew-resize',
-        '고리 간격 조절 · Alt 자동 간격',
-        q.rings + '개',
+        t('고리 간격 조절 · Alt 자동 간격'),
+        t('{0}개', q.rings),
         (dx, dy, _shift, _fine, alt) => {
           const pitch = Math.max(1, q.spacing + (q.vertical ? dy : dx))
           const next = { ...m, rings: limit(Math.round((q.across - 2 * q.inset) / pitch) + 1, 2, 96) }
@@ -176,9 +177,9 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
     add(
       'fold',
       tip,
-      '종이 접기',
+      t('종이 접기'),
       a * b > 0 ? 'nwse-resize' : 'nesw-resize',
-      '대각선으로 끌어 접힌 모서리 조절',
+      t('대각선으로 끌어 접힌 모서리 조절'),
       pixels(size),
       (dx, dy) => [
         [[...base, 'size'], round(limit(size + (Math.sign(a) * dx + Math.sign(b) * dy) * 0.5, 3, 480))],
@@ -192,9 +193,9 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
     add(
       'board',
       style === 'frame' ? { x: size, y: size } : { x: inset, y: top },
-      '게시판 테두리',
+      t('게시판 테두리'),
       'nwse-resize',
-      '안쪽으로 끌어 테두리 두께 조절',
+      t('안쪽으로 끌어 테두리 두께 조절'),
       pixels(size),
       (dx, dy) => [[[...base, 'size'], round(limit(size + (slope * dx + dy) / (slope * slope + 1), 1, 480))]],
       'binding',
@@ -203,9 +204,9 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
       add(
         'roller',
         { x: w * 0.75, y: roller },
-        '스크린 봉 두께',
+        t('스크린 봉 두께'),
         'ns-resize',
-        '위아래로 끌어 봉과 손잡이 크기 조절',
+        t('위아래로 끌어 봉과 손잡이 크기 조절'),
         pixels(roller),
         (_, dy) => [[[...base, 'roller'], round(limit(roller + dy, 1, Math.min(w * 0.13, h * 0.15)))]],
         'binding',
@@ -216,9 +217,9 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
     add(
       'stack',
       { x: w + q.stack, y: h + q.stack },
-      '겹친 종이 간격',
+      t('겹친 종이 간격'),
       'nwse-resize',
-      '대각선으로 끌어 뒷장 간격 조절',
+      t('대각선으로 끌어 뒷장 간격 조절'),
       pixels(q.offset),
       (dx, dy) => [[[...base, 'offset'], round(limit(q.offset + ((dx + dy) * 0.5) / (q.pages - 1), 0, 100))]],
       'stack',
@@ -227,9 +228,9 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
     add(
       'rules',
       { x: w * 0.72, y: h * 0.5 + Math.min(h * 0.25, q.pitch) },
-      '종이 줄 간격',
+      t('종이 줄 간격'),
       'ns-resize',
-      '세로로 끌어 줄 간격 조절',
+      t('세로로 끌어 줄 간격 조절'),
       pixels(q.pitch),
       (_dx, dy) => [[[...base, 'pitch'], round(limit(q.pitch + dy, 1, 480))]],
       'ruling',
@@ -239,9 +240,9 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
     add(
       'header',
       { x: w * 0.5, y: band.bottom },
-      '자료지 제목 줄 높이',
+      t('자료지 제목 줄 높이'),
       'ns-resize',
-      '제목 아래 경계선 · Shift 5씩 · Alt 자동',
+      t('제목 아래 경계선 · Shift 5씩 · Alt 자동'),
       pixels(band.height),
       (_dx, dy, shift, _fine, alt) => {
         const h = band.height + dy
@@ -257,9 +258,9 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
     add(
       'title',
       { x: q.titleX, y: q.header || q.heading ? -15 : -q.fs * 0.6 - 6 },
-      '자료지 제목 위치',
+      t('자료지 제목 위치'),
       'ew-resize',
-      '제목 위치 조절 · Shift ¼씩 · Alt 가운데',
+      t('제목 위치 조절 · Shift ¼씩 · Alt 가운데'),
       Math.round((100 * q.titleX) / w) + '%',
       (dx, _dy, shift, _fine, alt) => {
         const f = (q.titleX + dx) / w

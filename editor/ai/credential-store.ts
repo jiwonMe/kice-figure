@@ -1,8 +1,9 @@
+import { t } from '../../src/i18n/index'
 import { localFigures, unique } from '../workspace/local-figures'
 export type Handle = { id: string; address: string; remember: boolean }
 type Vault = { key: CryptoKey; iv: Uint8Array<ArrayBuffer>; cipher: ArrayBuffer }
 export function apiBase(value: string) {
-  const hint = 'Base URL을 확인하세요. HTTPS 주소 또는 로컬 서버 주소를 입력하세요.'
+  const hint = t('Base URL을 확인하세요. HTTPS 주소 또는 로컬 서버 주소를 입력하세요.')
   let u: URL
   try {
     u = new URL(value.trim())
@@ -32,7 +33,7 @@ export function matches(h: Handle | undefined, base: string) {
 const encoder = new TextEncoder()
 async function seal(value: string, address: string): Promise<Vault> {
   if (!crypto.subtle)
-    throw Error('이 환경에서는 키를 암호화할 수 없습니다. HTTPS에서 열거나 이 창에서만 사용하세요.')
+    throw Error(t('이 환경에서는 키를 암호화할 수 없습니다. HTTPS에서 열거나 이 창에서만 사용하세요.'))
   const key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'])
   const iv = crypto.getRandomValues(new Uint8Array(12))
   const cipher = await crypto.subtle.encrypt(
@@ -68,7 +69,7 @@ export function credentialStore(name: string) {
         }
       } catch {}
     }
-    throw Error('저장한 키를 열 수 없습니다. 연결 설정에서 다시 입력해 주세요.')
+    throw Error(t('저장한 키를 열 수 없습니다. 연결 설정에서 다시 입력해 주세요.'))
   }
 
   async function load<T>() {
@@ -89,7 +90,7 @@ export function credentialStore(name: string) {
       vault: Vault | undefined
     if (key !== undefined) {
       const value = key.trim()
-      if (/[\r\n]/.test(value) || value.length > 8192) throw Error('API 키를 한 줄로 입력해 주세요.')
+      if (/[\r\n]/.test(value) || value.length > 8192) throw Error(t('API 키를 한 줄로 입력해 주세요.'))
       access = undefined
       if (value) {
         if (remember) vault = await seal(value, base)
@@ -107,7 +108,7 @@ export function credentialStore(name: string) {
       })
     } catch {
       if (vault || (old?.remember && old.id !== access?.id))
-        throw Error('브라우저에 키를 저장하거나 지울 수 없습니다. 저장소 설정을 확인하세요.')
+        throw Error(t('브라우저에 키를 저장하거나 지울 수 없습니다. 저장소 설정을 확인하세요.'))
       next.volatile = true
     }
     if (old && old.id !== access?.id) localKeys.delete(old.id)

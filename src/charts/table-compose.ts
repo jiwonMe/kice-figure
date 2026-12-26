@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {unformatCardText} from "../diagrams/card-text.js";
 import {diagonalText, readDiagonal} from "./table-diagonal.js";
 import {arrangePairs} from "./table/pair-edit.js";
@@ -53,7 +54,7 @@ export function cellValue(cell: TableCell) {
   return "text" in q ? String(q.text) : q.fraction.join("/");
 }
 export function cellGrid(mark: TableMark) {
-  if (!mark.rows?.length || mark.from) throw Error("고정된 표에서 셀을 편집할 수 있습니다.");
+  if (!mark.rows?.length || mark.from) throw Error(tr('고정된 표에서 셀을 편집할 수 있습니다.'));
   const columns = layoutColumns(mark),
     rows = mark.rows;
   const xs = [0],
@@ -182,10 +183,10 @@ export function replaceText(source: TableCell, text: string): TableCell {
   return typeof source === "object" ? {...prev, text: value} : value;
 }
 export function mergeCells(m: TableMark, cells: GridCell[]) {
-  if (m.pairs) throw Error("거리표의 각 칸은 항목 한 쌍을 나타내므로 합칠 수 없습니다.");
+  if (m.pairs) throw Error(tr('거리표의 각 칸은 항목 한 쌍을 나타내므로 합칠 수 없습니다.'));
   if (cells.length < 2) return m;
   const {row, col, rowSpan, colSpan, full} = selectionRect(cells);
-  if (!full) throw Error("하나의 직사각형 범위를 선택하세요.");
+  if (!full) throw Error(tr('하나의 직사각형 범위를 선택하세요.'));
   const grid = cellGrid(m),
     keys = new Set(cells.map((p) => p.id));
   const slots: TableSlot[] = grid.cells.filter((p) => !keys.has(p.id));
@@ -334,7 +335,7 @@ export function editTableLine(m: TableMark, axis: "row" | "col", index: number, 
   const n = row ? g.rows.length : g.columns.length;
   const delta = remove ? -1 : 1;
   if (index < 0 || index > n || !Number.isInteger(index) || (remove && (n <= 1 || index === n)))
-    throw Error("마지막 행이나 열은 삭제할 수 없습니다.");
+    throw Error(tr('마지막 행이나 열은 삭제할 수 없습니다.'));
   if (m.pairs) {
     const order=Array.from({length:n},(_,i)=>i);
     if(remove) order.splice(index,1);
@@ -426,14 +427,14 @@ export function pasteTableRange(m: TableMark, start: GridCell, raw: string) {
 export function pasteTableValues(m: TableMark, start: Pick<GridCell,"row"|"col">, values: string[][]) {
   const r = start.row + values.length,
     c = start.col + values.reduce((n, q) => Math.max(n, q.length), 0);
-  if (r * c > 65536) throw Error("붙여넣을 표 범위가 너무 큽니다.");
+  if (r * c > 65536) throw Error(tr('붙여넣을 표 범위가 너무 큽니다.'));
   let next = m;
   let g = cellGrid(next);
   if (c > g.columns.length || r > g.rows.length) {
-    if (m.pairs) throw Error("거리표에 항목을 추가한 뒤 붙여넣으세요.");
+    if (m.pairs) throw Error(tr('거리표에 항목을 추가한 뒤 붙여넣으세요.'));
     const cols = Math.max(c, g.columns.length),
       rows = Math.max(r, g.rows.length);
-    if (cols * rows > 65536) throw Error("붙여넣을 표 범위가 너무 큽니다.");
+    if (cols * rows > 65536) throw Error(tr('붙여넣을 표 범위가 너무 큽니다.'));
     const data = g.rows.map((v) => ({...v, cells: [...v.cells, ...Array(cols - g.columns.length).fill("")]}));
     const height = data.at(-1)?.height;
     while (data.length < rows) data.push({...(height !== undefined && {height}), cells: Array(cols).fill("")});
@@ -451,9 +452,9 @@ export function pasteTableValues(m: TableMark, start: Pick<GridCell,"row"|"col">
         x = start.col + j,
         q = g.map[y][x];
       if (!q) {
-        if (text) throw Error(address(y,x) + "는 거리표의 빈 영역입니다. 한쪽 삼각형만 붙여넣으세요.");
+        if (text) throw Error(tr('{0}는 거리표의 빈 영역입니다. 한쪽 삼각형만 붙여넣으세요.', address(y,x)));
       } else if (q.row !== y || q.col !== x) {
-        if (text) throw Error(address(y, x) + "은 병합된 셀입니다. 병합을 해제한 뒤 다시 붙여넣으세요.");
+        if (text) throw Error(tr('{0}은 병합된 셀입니다. 병합을 해제한 뒤 다시 붙여넣으세요.', address(y, x)));
       } else rows[y].cells[q.index] = replaceText(q.cell, text);
     }
   return {...next, rows};

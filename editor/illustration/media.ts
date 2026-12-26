@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { inkBounds, prepareInk, type Tone } from '../../src/illustration/pixels'
 import { fitPlate, type Size } from '../../src/illustration/bitmap-edit'
 import { onPage, onImage } from '../../src/illustration/bitmap-geometry'
@@ -10,23 +11,23 @@ export async function imageCanvas(input: string | Blob, limit = 4096) {
   const url = typeof input === 'string' ? input : URL.createObjectURL(input)
   try {
     if (typeof input === 'string' && !/^data:image\/(png|jpeg|webp);base64,/.test(url))
-      throw Error('내장된 그림만 열 수 있습니다.')
+      throw Error(t('내장된 그림만 열 수 있습니다.'))
     if (typeof input !== 'string' && (input.size > 20 * 1024 * 1024 || !supported.split(',').includes(input.type)))
-      throw Error('20MB 이하의 PNG, JPEG, WebP를 넣어 주세요.')
+      throw Error(t('20MB 이하의 PNG, JPEG, WebP를 넣어 주세요.'))
     const image = new Image()
     image.src = url
     await image.decode().catch(() => {
-      throw Error('그림 파일을 읽을 수 없습니다.')
+      throw Error(t('그림 파일을 읽을 수 없습니다.'))
     })
     const w = image.naturalWidth,
       h = image.naturalHeight
-    if (w * h > 50000000 || w < 1 || h < 1) throw Error('이미지 해상도를 낮춰 주세요.')
+    if (w * h > 50000000 || w < 1 || h < 1) throw Error(t('이미지 해상도를 낮춰 주세요.'))
     const k = Math.min(1, limit / Math.max(w, h), Math.sqrt(12_000_000 / (w * h)))
     const canvas = document.createElement('canvas')
     canvas.width = Math.max(1, Math.round(w * k))
     canvas.height = Math.max(1, Math.round(h * k))
     const ctx = canvas.getContext('2d', { willReadFrequently: true })
-    if (!ctx) throw Error('그림을 준비할 수 없습니다.')
+    if (!ctx) throw Error(t('그림을 준비할 수 없습니다.'))
     ctx.imageSmoothingQuality = 'high'
     ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
     return { canvas, ctx }
@@ -39,7 +40,7 @@ const dataUrlLength = (blob: Blob) => `data:${blob.type};base64,`.length + 4 * M
 async function exportPixels(canvas: HTMLCanvasElement, jpegAbove?: number): Promise<Bitmap> {
   const { width, height } = canvas
   const encode = (type: string) => new Promise<Blob>((resolve, reject) =>
-    canvas.toBlob(blob => blob ? resolve(blob) : reject(Error('그림을 저장할 수 없습니다.')), type, 0.96),
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(Error(t('그림을 저장할 수 없습니다.'))), type, 0.96),
   )
   // Keep the full PNG for editing. Only read pixels back to check for
   // transparency when an opaque image actually needs JPEG compression.
@@ -50,11 +51,11 @@ async function exportPixels(canvas: HTMLCanvasElement, jpegAbove?: number): Prom
     while (i < data.length && data[i] === 255) i += 4
     if (i >= data.length) blob = await encode('image/jpeg')
   }
-  if (dataUrlLength(blob) > documentLimit) throw Error('이미지가 너무 큽니다. 해상도를 낮춰 주세요.')
+  if (dataUrlLength(blob) > documentLimit) throw Error(t('이미지가 너무 큽니다. 해상도를 낮춰 주세요.'))
   const url = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader()
     reader.onload = () => resolve(reader.result as string)
-    reader.onerror = () => reject(Error('그림을 읽을 수 없습니다.'))
+    reader.onerror = () => reject(Error(t('그림을 읽을 수 없습니다.')))
     reader.readAsDataURL(blob)
   })
   return { url, width, height }
@@ -75,7 +76,7 @@ export async function processArt(m: Plate, mode: Tone | 'trim'): Promise<Plate> 
   if (mode === 'trim') {
     const rect = inkBounds(pixels)
     if (!rect || (rect.width === canvas.width && rect.height === canvas.height))
-      throw Error('더 줄일 흰 여백이 없습니다.')
+      throw Error(t('더 줄일 흰 여백이 없습니다.'))
     const sw = m.width / canvas.width,
       sh = m.height / canvas.height
     const crop = ctx.getImageData(rect.x, rect.y, rect.width, rect.height)
@@ -94,7 +95,7 @@ export async function processArt(m: Plate, mode: Tone | 'trim'): Promise<Plate> 
     return remapPlate(m, next)
   }
   if (!prepareInk(pixels, mode))
-    throw Error(mode === 'cutout' ? '가장자리에 제거할 흰 배경이 없습니다.' : '이미 처리된 그림입니다.')
+    throw Error(mode === 'cutout' ? t('가장자리에 제거할 흰 배경이 없습니다.') : t('이미 처리된 그림입니다.'))
   ctx.putImageData(pixels, 0, 0)
   return { ...m, url: (await exportPixels(canvas)).url }
 }
@@ -121,16 +122,16 @@ export function remapPlate(before: Plate, after: Plate): Plate {
   }
 }
 export const samples = [
-  { name: '해안 침식 지형', id: 'coast', item: 0 },
-  { name: '역학 수레 · 생성', id: 'cart', item: 0 },
-  { name: '역학 수레 · 수정', id: 'cart', item: 1 },
+  { name: t('해안 침식 지형'), id: 'coast', item: 0 },
+  { name: t('역학 수레 · 생성'), id: 'cart', item: 0 },
+  { name: t('역학 수레 · 수정'), id: 'cart', item: 1 },
 ] as const
 export async function readSample(index: number, page: Size, at?: Point) {
   const sample = samples[index]
   const res = await fetch('/library/' + sample.id + '.figure.json')
-  if (!res.ok) throw Error('예시 파일을 열지 못했습니다.')
+  if (!res.ok) throw Error(t('예시 파일을 열지 못했습니다.'))
   const m = assertFigureSchema(await res.json()).marks?.[sample.item]
-  if (m?.type !== 'bitmapPlate') throw Error('삽화 예시를 확인하세요.')
+  if (m?.type !== 'bitmapPlate') throw Error(t('삽화 예시를 확인하세요.'))
   const fit = fitPlate(page, m, m.url, at)
   const k = fit.width / m.width
   return {

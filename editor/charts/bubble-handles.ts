@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { BubbleChartMark as Chart } from '../../src/charts/bubble-types'
 import { printLabelWidth } from '../../src/print/typography'
 import { bubbleLayout, tickPosition } from '../../src/charts/bubble-geometry'
@@ -27,7 +28,7 @@ export function bubbleHandles(m: Chart, base: Path): Handle[] {
   for (const q of [...points].sort((a, b) => b.r - a.r)) {
     const { item, i, x, y, r } = q
     const focus = 'points:' + i
-    const name = q.label?.text || (m.dotRadius ? '점 ' : '원 ') + (i + 1)
+    const name = q.label?.text || (m.dotRadius ? t('점 ') : t('원 ')) + (i + 1)
     const path = [...base, 'points', i]
     const move: Drag = (dx, dy, shift, free) => {
       const pt = bubbleXY(m, x + dx, y + dy, shift, free)
@@ -41,7 +42,7 @@ export function bubbleHandles(m: Chart, base: Path): Handle[] {
       y,
       focus,
       cursor: 'move',
-      label: name + (m.dotRadius ? ' 점 위치' : ' 원 중심'),
+      label: name + (m.dotRadius ? t(' 점 위치') : t(' 원 중심')),
       visual: {
         kind: 'bubbleCenter',
         fixed: !!m.dotRadius,
@@ -61,7 +62,7 @@ export function bubbleHandles(m: Chart, base: Path): Handle[] {
         y,
         focus,
         cursor: 'ew-resize',
-        label: name + ' · 모든 점 반지름',
+        label: t('{0} · 모든 점 반지름', name),
         visual: { kind: 'bubbleRadius', fixed: true, radius: r, value: r, scale: true },
         showFor: [focus],
         drag: (dx, _, shift, free) => [
@@ -77,12 +78,12 @@ export function bubbleHandles(m: Chart, base: Path): Handle[] {
         y,
         focus,
         cursor: 'ew-resize',
-        label: name + ' 크기 값',
+        label: t('{0} 크기 값', name),
         visual: { kind: 'bubbleRadius', radius: r, value: item.value, scale: false },
         showFor: r < 6 ? [focus] : undefined,
         drag: (dx, _, shift, free) => [[[...path, 'value'], bubbleSize(m, r + dx, shift, free)]],
       })
-    if (q.label) add(offsetGrip(q.label, q, fs, [...path, 'label'], focus, name + ' 기호', 0, q.dy))
+    if (q.label) add(offsetGrip(q.label, q, fs, [...path, 'label'], focus, t('{0} 기호', name), 0, q.dy))
   }
   for (const { horizontal, x, y, d, cut } of breaks) {
     const id = horizontal ? 'xAxis' : 'yAxis'
@@ -90,7 +91,7 @@ export function bubbleHandles(m: Chart, base: Path): Handle[] {
       x,
       y,
       focus: id,
-      label: (horizontal ? '가로' : '세로') + '축 생략선 위치',
+      label: t('{0}축 생략선 위치', (horizontal ? t('가로') : t('세로'))),
       cursor: horizontal ? 'ew-resize' : 'ns-resize',
       visual: { kind: 'columnBreak', x, y, horizontal, d, value: cut.at },
       drag: (dx, dy, shift) => [
@@ -102,7 +103,7 @@ export function bubbleHandles(m: Chart, base: Path): Handle[] {
     })
   }
   for (const { id, axis, title, unit, horizontal, scale } of axes) {
-    const name = horizontal ? '가로' : '세로'
+    const name = horizontal ? t('가로') : t('세로')
     if (axis.hidden) continue
     const size = m.tickSize ?? fs
     for (const tick of scale.ticks) {
@@ -115,7 +116,7 @@ export function bubbleHandles(m: Chart, base: Path): Handle[] {
         focus: id,
         showFor: [id],
         cursor: 'move',
-        label: name + '축 눈금 ' + tick.value + ' 위치',
+        label: t('{0}축 눈금 {1} 위치', name, tick.value),
         visual: {
           kind: 'annotation',
           width: width + 3,
@@ -127,11 +128,11 @@ export function bubbleHandles(m: Chart, base: Path): Handle[] {
         ],
       })
     }
-    if (axis.title) add(offsetGrip(axis.title, title, fs, [...base, id, 'title'], id, name + '축 제목'))
-    if (axis.unit) add(offsetGrip(axis.unit, unit, fs, [...base, id, 'unit'], id, name + '축 단위'))
+    if (axis.title) add(offsetGrip(axis.title, title, fs, [...base, id, 'title'], id, t('{0}축 제목', name)))
+    if (axis.unit) add(offsetGrip(axis.unit, unit, fs, [...base, id, 'unit'], id, t('{0}축 단위', name)))
   }
-  if (m.origin) add(offsetGrip(m.origin, origin, m.tickSize ?? fs, [...base, 'origin'], 'origin', '원점 기호'))
-  if (m.title) add(offsetGrip(m.title, title, fs, [...base, 'title'], 'title', '그래프 제목'))
+  if (m.origin) add(offsetGrip(m.origin, origin, m.tickSize ?? fs, [...base, 'origin'], 'origin', t('원점 기호')))
+  if (m.title) add(offsetGrip(m.title, title, fs, [...base, 'title'], 'title', t('그래프 제목')))
   if (legend) {
     const { key: k, width, height, items } = legend
     const q = items[0]
@@ -139,7 +140,7 @@ export function bubbleHandles(m: Chart, base: Path): Handle[] {
       x: k.x + width / 2,
       y: k.y + height / 2,
       focus: 'legend',
-      label: '크기 범례 이동',
+      label: t('크기 범례 이동'),
       cursor: 'move',
       visual: { kind: 'columnLegend', width, height },
       drag: (dx, dy) => [
@@ -148,12 +149,12 @@ export function bubbleHandles(m: Chart, base: Path): Handle[] {
       ],
     })
     if (k.title)
-      add(offsetGrip(k.title, legend.title, legend.fs, [...base, 'legend', 'title'], 'legend', '크기 범례 제목'))
+      add(offsetGrip(k.title, legend.title, legend.fs, [...base, 'legend', 'title'], 'legend', t('크기 범례 제목')))
     radii.push({
       x: q.x + q.r,
       y: q.y,
       focus: 'scale',
-      label: '모든 원의 배율',
+      label: t('모든 원의 배율'),
       cursor: 'ew-resize',
       visual: { kind: 'bubbleRadius', radius: q.r, value: m.referenceRadius, scale: true },
       drag: (dx, _, shift, free) => {
@@ -167,7 +168,7 @@ export function bubbleHandles(m: Chart, base: Path): Handle[] {
     x: w,
     y: -h,
     focus: 'chart',
-    label: m.dotRadius ? '산점도 크기' : '거품 그래프 크기',
+    label: m.dotRadius ? t('산점도 크기') : t('거품 그래프 크기'),
     cursor: 'nesw-resize',
     visual: { kind: 'frameCorner', w, h, left: false, top: true },
     drag: (dx, dy, shift) => {

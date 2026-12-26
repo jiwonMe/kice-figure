@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useState } from 'react'
 import { assertFigureSchema } from '../../src/validate'
 import { cropElement, elementDraft, type ElementSpec } from '../../src/workspace/layer-element'
@@ -19,7 +20,7 @@ export type SaveRequest = { doc: Document; ids: string[]; hidden: Set<string>; t
 export type PlaceSaved = (info: ElementInfo, point?: { x: number; y: number }) => void
 const transaction = localFigures('kice-figure-elements')
 const changed = 'figure-elements-changed'
-export const elementGroup = '내 요소'
+export const elementGroup = t('내 요소')
 export const elementMime = 'application/x-figure-element'
 let dragged: ElementInfo | undefined
 export function dragElement(entry?: ElementInfo) {
@@ -44,7 +45,7 @@ export async function prepareElement({ doc, ids, hidden }: SaveRequest) {
   } finally {
     svg.remove()
   }
-  if (!box) throw Error('보이는 레이어를 선택해 주세요.')
+  if (!box) throw Error(t('보이는 레이어를 선택해 주세요.'))
   const figure = cropElement(draft, box)
   const preview = new Blob([exportSVG(await draw(figure), new Set())], { type: 'image/svg+xml' })
   return { figure, preview }
@@ -71,9 +72,9 @@ export async function loadElement(info: ElementInfo): Promise<ElementSpec> {
     const req = bodies.get(info.id)
     req.onsuccess = () => done(req.result)
   })
-  if (!raw) throw Error('이 요소가 삭제되었습니다. 내 요소 목록을 다시 열어 주세요.')
+  if (!raw) throw Error(t('이 요소가 삭제되었습니다. 내 요소 목록을 다시 열어 주세요.'))
   const doc = assertFigureSchema(raw)
-  if (!doc.page || doc.marks?.length !== 1) throw Error('저장된 요소를 읽을 수 없습니다.')
+  if (!doc.page || doc.marks?.length !== 1) throw Error(t('저장된 요소를 읽을 수 없습니다.'))
   // The shelf name also identifies new layers. Original canvas instances
   // stay independent when the user renames or removes a saved element.
   const layer = doc.marks[0]
@@ -93,7 +94,7 @@ export async function updateElement(info: ElementInfo, title: string | null) {
     }
   })
   window.dispatchEvent(new Event(changed))
-  if (!ok) throw Error('다른 창에서 목록이 변경되었습니다. 목록을 다시 확인하세요.')
+  if (!ok) throw Error(t('다른 창에서 목록이 변경되었습니다. 목록을 다시 확인하세요.'))
 }
 
 export function useElements(query: string, group: string) {

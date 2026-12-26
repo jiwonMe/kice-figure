@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchInput } from '@/components/ui/search-input'
 import { CheckBox } from '@/components/ui/check'
 import { SearchSelect } from '@/components/ui/search-select'
@@ -30,7 +31,7 @@ export const usageUrl = 'https://chatgpt.com/settings/usage'
 export function UsageLink() {
   return (
     <a className="ai-usage-link" href={usageUrl} rel="noreferrer" target="_blank">
-      사용량 관리 <ArrowUpRight />
+      {t('사용량 관리 ')}<ArrowUpRight />
     </a>
   )
 }
@@ -91,7 +92,7 @@ export function ConnectionDialog({
         fail(
           e instanceof Error && e.name !== 'TimeoutError'
             ? e.message
-            : '연결을 확인할 수 없습니다. 잠시 후 다시 시도하세요.',
+            : t('연결을 확인할 수 없습니다. 잠시 후 다시 시도하세요.'),
         )
     } finally {
       if (controller.current === op) {
@@ -110,7 +111,7 @@ export function ConnectionDialog({
     const models = await planModels(id, signal)
     if (signal.aborted) return
     list(models)
-    if (!models.length) throw Error('선택한 계정에 사용할 수 있는 모델이 없습니다.')
+    if (!models.length) throw Error(t('선택한 계정에 사용할 수 있는 모델이 없습니다.'))
     set((prev) => ({
       ...prev,
       account: id,
@@ -144,10 +145,10 @@ export function ConnectionDialog({
     void run('models', async (signal) => {
       const models = await compatibleModels(form, key, signal)
       if (signal.aborted) return
-      if (!models.length) throw Error('목록이 비어 있습니다. 모델 이름을 직접 입력할 수 있습니다.')
+      if (!models.length) throw Error(t('목록이 비어 있습니다. 모델 이름을 직접 입력할 수 있습니다.'))
       list(models)
       set((current) => (current.model.trim() ? current : { ...current, model: models[0].id }))
-      notify(models.length + '개 모델을 찾았습니다. 이미지 입력이 가능한 모델을 선택하세요.')
+      notify(t('{0}개 모델을 찾았습니다. 이미지 입력이 가능한 모델을 선택하세요.', models.length))
     })
   }
   function apply() {
@@ -163,7 +164,7 @@ export function ConnectionDialog({
           }
         : form
       if (!chat && !key?.trim() && !keep && new URL(apiBase(form.base)).hostname === 'api.openai.com')
-        throw Error('OpenAI API 키를 입력하거나 ChatGPT 계정을 선택하세요.')
+        throw Error(t('OpenAI API 키를 입력하거나 ChatGPT 계정을 선택하세요.'))
       await saveConnection(next, chat ? undefined : key, remember)
       saved()
     })
@@ -171,28 +172,27 @@ export function ConnectionDialog({
   const spinner = <LoaderCircle className="ai-spin" />
   const commandBox = desktop ? (
     <button className="ai-secondary" onClick={() => void checkPlan()} disabled={!!busy}>
-      {busy === 'status' ? spinner : <RefreshCw />}다시 연결
+      {busy === 'status' ? spinner : <RefreshCw />}{t('다시 연결')}
     </button>
   ) : (
     <div className="ai-local-info">
-      <p>ChatGPT 플랜을 쓰려면 이 기기에서 연결 프로그램을 실행하세요. 로그인 정보는 이 기기에만 저장됩니다.</p>
+      <p>{t('ChatGPT 플랜을 쓰려면 이 기기에서 연결 프로그램을 실행하세요. 로그인 정보는 이 기기에만 저장됩니다.')}</p>
       <a href={'/' + helper} download={helper}>
         <Download />
-        연결 프로그램 받기 <span>Node.js 22 이상</span>
+        {t('연결 프로그램 받기 ')}<span>{t('Node.js 22 이상')}</span>
       </a>
       <p>
-        다운로드한 폴더에서 아래 명령을 실행하고 터미널을 열어 두세요. 저장소에서는 <code>npm run chatgpt</code>를
-        사용할 수 있습니다.
+        {t('다운로드한 폴더에서 아래 명령을 실행하고 터미널을 열어 두세요. 저장소에서는 ')}<code>npm run chatgpt</code>{t('를 사용할 수 있습니다.')}
       </p>
       <button
         className="ai-command"
-        data-ui-hint="" aria-description="실행 명령 복사"
+        data-ui-hint="" aria-description={t('실행 명령 복사')}
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(command)
             copy(true)
           } catch {
-            fail('명령을 선택해 복사하세요.')
+            fail(t('명령을 선택해 복사하세요.'))
           }
         }}
       >
@@ -201,7 +201,7 @@ export function ConnectionDialog({
       </button>
       <button className="ai-secondary" onClick={() => void checkPlan()} disabled={!!busy}>
         <RefreshCw />
-        연결 프로그램 확인
+        {t('연결 프로그램 확인')}
       </button>
     </div>
   )
@@ -210,26 +210,24 @@ export function ConnectionDialog({
       {!desktop && info && (!info.structured || !info.imageNotes) && (
         <div className="ai-local-info">
           <p>
-            {info.structured
-              ? '삽화의 AI 주석 초안을 사용하려면'
+            {t('{0} 연결 프로그램을 업데이트하세요. 기존 프로그램을 종료하고 새 파일을 실행하면 로그인은 유지됩니다.', info.structured
+              ? t('삽화의 AI 주석 초안을 사용하려면')
               : info.imageQuery
-                ? '새 형식 검사와 AI 지침을 적용하려면'
-                : '첨부 이미지 검색과 새 AI 지침을 사용하려면'}{' '}
-            연결 프로그램을 업데이트하세요. 기존 프로그램을 종료하고 새 파일을 실행하면 로그인은 유지됩니다.
+                ? t('새 형식 검사와 AI 지침을 적용하려면')
+                : t('첨부 이미지 검색과 새 AI 지침을 사용하려면'))}
           </p>
           <a href={'/' + helper} download={helper}>
             <Download />
-            최신 연결 프로그램 받기
+            {t('최신 연결 프로그램 받기')}
           </a>
         </div>
       )}
       {active?.welcome ? (
         <div className="ai-welcome">
           <img src={logo} alt="" />
-          <h3>ChatGPT 플랜을 사용합니다</h3>
+          <h3>{t('ChatGPT 플랜을 사용합니다')}</h3>
           <p>
-            도판을 만들고 이미지를 검토할 때마다 플랜의 사용량 또는 크레딧이 차감될 수 있습니다. 설정에서 언제든지
-            사용량을 확인하고 연결을 해제할 수 있습니다.
+            {t('도판을 만들고 이미지를 검토할 때마다 플랜의 사용량 또는 크레딧이 차감될 수 있습니다. 설정에서 언제든지 사용량을 확인하고 연결을 해제할 수 있습니다.')}
           </p>
           <UsageLink />
           <button
@@ -242,7 +240,7 @@ export function ConnectionDialog({
               })
             }
           >
-            확인
+            {t('확인')}
           </button>
         </div>
       ) : (
@@ -268,30 +266,29 @@ export function ConnectionDialog({
                     setForm({ account: undefined, planModel: '' })
                     await showStatus(await accountStatus(undefined, signal), signal)
                     if (!revoked)
-                      notify('이 기기에서 로그아웃했습니다. 원격 연결 해제는 ChatGPT 설정에서 확인하세요.')
+                      notify(t('이 기기에서 로그아웃했습니다. 원격 연결 해제는 ChatGPT 설정에서 확인하세요.'))
                   })
                 }
               >
                 <LogOut />
-                로그아웃
+                {t('로그아웃')}
               </button>
             </div>
           ) : (
             <p className="ai-note">
-              {desktop ? '기본 브라우저에서 로그인하면 이 앱에 연결됩니다.' : 'API 키 없이 사용 가능한 ChatGPT 플랜으로 연결합니다.'}{' '}
-              계정과 워크스페이스의 사용 한도가 적용됩니다.
+              {t('{0} 계정과 워크스페이스의 사용 한도가 적용됩니다.', desktop ? t('기본 브라우저에서 로그인하면 이 앱에 연결됩니다.') : t('API 키 없이 사용 가능한 ChatGPT 플랜으로 연결합니다.'))}
             </p>
           )}
           {active && !choices.length && !busy && (
             <button className="ai-secondary" onClick={() => void checkPlan()}>
-              <RefreshCw />모델 목록 다시 불러오기
+              <RefreshCw />{t('모델 목록 다시 불러오기')}
             </button>
           )}
           {active && choices.length > 0 && (
             <label>
-              모델
+              {t('모델')}
               <SearchSelect
-                aria-label="ChatGPT 모델"
+                aria-label={t('ChatGPT 모델')}
                 value={form.planModel}
                 onValueChange={(next) => setForm({ planModel: next })}
               >
@@ -309,12 +306,12 @@ export function ConnectionDialog({
               .map((a, i) => (
                 <button className="ai-secondary" key={a.id} onClick={() => void login(a.id)} disabled={!!busy}>
                   <UserRound />
-                  {a.name} · 계정 {i + 1}로 계속
+                  {t('{0} · 계정 {1}로 계속', a.name, i + 1)}
                 </button>
               ))}
           {busy === 'login' ? (
             <button className="ai-secondary" onClick={stop}>
-              {spinner}로그인 기다리는 중 · 취소
+              {spinner}{t('로그인 기다리는 중 · 취소')}
             </button>
           ) : (
             <>
@@ -333,14 +330,14 @@ export function ConnectionDialog({
                 <details>
                   <summary>
                     <ChevronDown />
-                    연결 프로그램 안내
+                    {t('연결 프로그램 안내')}
                   </summary>
                   {commandBox}
                 </details>
               )}
             </>
           )}
-          {active && <p className="ai-note">다른 계정을 새로 연결하려면 Continue with ChatGPT를 선택하세요.</p>}
+          {active && <p className="ai-note">{t('다른 계정을 새로 연결하려면 Continue with ChatGPT를 선택하세요.')}</p>}
         </>
       )}
     </>
@@ -355,13 +352,13 @@ export function ConnectionDialog({
       <DialogContent className="ai-config" onOpenAutoFocus={(e) => e.preventDefault()}>
         <DialogTitle>
           <SlidersHorizontal />
-          AI 연결 설정
+          {t('AI 연결 설정')}
         </DialogTitle>
         <DialogDescription className="sr-only">
-          {desktop ? '이 앱' : '이 브라우저'}에서 사용할 계정이나 호환 서버, 이미지 모델을 지정합니다.
+          {t('{0}에서 사용할 계정이나 호환 서버, 이미지 모델을 지정합니다.', desktop ? t('이 앱') : t('이 브라우저'))}
         </DialogDescription>
         <div className="ai-config-scroll">
-          <div className="ai-segment" role="group" aria-label="연결 방식">
+          <div className="ai-segment" role="group" aria-label={t('연결 방식')}>
             {(['api', 'chatgpt'] as const).map((c) => (
               <button
                 key={c}
@@ -377,12 +374,12 @@ export function ConnectionDialog({
                 {c === 'api' ? (
                   <>
                     <KeyRound />
-                    OpenAI 호환 API
+                    {t('OpenAI 호환 API')}
                   </>
                 ) : (
                   <>
                     <UserRound />
-                    ChatGPT 계정
+                    {t('ChatGPT 계정')}
                   </>
                 )}
               </button>
@@ -409,15 +406,15 @@ export function ConnectionDialog({
                 />
               </label>
               <label>
-                API 키
+                {t('API 키')}
                 <span className="ai-key">
                   <input
-                    aria-label="API 키"
+                    aria-label={t('API 키')}
                     autoComplete="new-password"
                     spellCheck={false}
                     type={reveal ? 'text' : 'password'}
                     value={key ?? ''}
-                    placeholder={keep ? '저장된 키 사용 · 새 키로 바꾸려면 입력' : '서버에서 요구하는 경우 입력'}
+                    placeholder={keep ? t('저장된 키 사용 · 새 키로 바꾸려면 입력') : t('서버에서 요구하는 경우 입력')}
                     onChange={(e) => {
                       if (busy === 'models') stop()
                       list([])
@@ -425,11 +422,11 @@ export function ConnectionDialog({
                     }}
                   />
                   {keep ? (
-                    <button data-ui-hint="" aria-label="저장한 키 지우기" onClick={() => enter('')}>
+                    <button data-ui-hint="" aria-label={t('저장한 키 지우기')} onClick={() => enter('')}>
                       <X />
                     </button>
                   ) : (
-                    <button data-ui-hint="" aria-label={reveal ? '키 숨기기' : '입력한 키 보기'} onClick={() => see(!reveal)}>
+                    <button data-ui-hint="" aria-label={reveal ? t('키 숨기기') : t('입력한 키 보기')} onClick={() => see(!reveal)}>
                       {reveal ? <EyeOff /> : <Eye />}
                     </button>
                   )}
@@ -437,27 +434,27 @@ export function ConnectionDialog({
               </label>
               {value.access && !matches(value.access, form.base) && (
                 <p className="ai-note">
-                  서버가 바뀌어 이전 키는 전송하지 않습니다. 이대로 저장하면 이전 키가 삭제됩니다.
+                  {t('서버가 바뀌어 이전 키는 전송하지 않습니다. 이대로 저장하면 이전 키가 삭제됩니다.')}
                 </p>
               )}
               {key === '' && value.access && (
                 <p className="ai-note">
-                  저장할 때 기존 키를 지웁니다.{' '}
+                  {t('저장할 때 기존 키를 지웁니다. ')}
                   <button className="ai-link" onClick={() => enter(undefined)}>
-                    유지
+                    {t('유지')}
                   </button>
                 </p>
               )}
               {!keep && (
                 <label className="ai-check">
-                  <CheckBox checked={remember} onCheckedChange={persist} />{desktop ? '이 앱' : '이 브라우저'}에 키 저장
+                  <CheckBox checked={remember} onCheckedChange={persist} />{t('{0}에 키 저장', desktop ? t('이 앱') : t('이 브라우저'))}
                 </label>
               )}
               <div className="ai-config-row">
                 <label>
-                  API 방식
+                  {t('API 방식')}
                   <SearchSelect
-                    aria-label="API 방식"
+                    aria-label={t('API 방식')}
                     value={form.wire}
                     onValueChange={(next) => setForm({ wire: next as Connection['wire'] })}
                   >
@@ -467,30 +464,28 @@ export function ConnectionDialog({
                 </label>
                 <label className="ai-check">
                   <CheckBox checked={form.stream} onCheckedChange={(checked) => setForm({ stream: checked })} />
-                  스트리밍
+                  {t('스트리밍')}
                 </label>
               </div>
               <label>
-                이미지 입력 모델
+                {t('이미지 입력 모델')}
                 <span className="ai-model">
                   <SearchInput
-                    name="모델 이름"
-                    listLabel="사용 가능한 모델"
+                    name={t('모델 이름')}
+                    listLabel={t('사용 가능한 모델')}
                     value={form.model}
                     onValueChange={(model) => setForm({ model })}
                     loading={busy === 'models'}
                     suggestions={choices}
-                    placeholder="모델 ID 직접 입력"
+                    placeholder={t('모델 ID 직접 입력')}
                   />
                   <button className="ai-secondary" disabled={!!busy} onClick={loadModels}>
-                    {busy === 'models' ? spinner : <RefreshCw />}목록 불러오기
+                    {busy === 'models' ? spinner : <RefreshCw />}{t('목록 불러오기')}
                   </button>
                 </span>
               </label>
               <p className="ai-note">
-                키는 지정한 주소로만 전송됩니다. {desktop ? '앱은' : '이 사이트는'} 키를 암호화해 저장하고 사용할 때
-                복호화합니다. 공용 기기에서는 저장하지 마세요. 브라우저 요청(CORS)을 허용하는 서버가
-                필요합니다.
+                {t('키는 지정한 주소로만 전송됩니다. {0} 키를 암호화해 저장하고 사용할 때 복호화합니다. 공용 기기에서는 저장하지 마세요. 브라우저 요청(CORS)을 허용하는 서버가 필요합니다.', desktop ? t('앱은') : t('이 사이트는'))}
               </p>
             </>
           )}
@@ -506,54 +501,54 @@ export function ConnectionDialog({
           )}
           {setup && (
             <label>
-              응답 형식
+              {t('응답 형식')}
               <SearchSelect
-                aria-label="응답 형식"
+                aria-label={t('응답 형식')}
                 value={form.output}
                 onValueChange={(next) => setForm({ output: next as Connection['output'] })}
               >
-                <option value="auto">자동 · OpenAI 모델에 맞춤</option>
-                <option value="structured">구조화 출력 + JSON</option>
-                <option value="json">JSON 객체</option>
-                <option value="text">프롬프트만 사용</option>
+                <option value="auto">{t('자동 · OpenAI 모델에 맞춤')}</option>
+                <option value="structured">{t('구조화 출력 + JSON')}</option>
+                <option value="json">{t('JSON 객체')}</option>
+                <option value="text">{t('프롬프트만 사용')}</option>
               </SearchSelect>
               <span className="ai-note">
                 {form.output === 'auto'
-                  ? '지원하는 OpenAI 모델은 JSON 형식을 지정하고, 호환 서버는 기본적으로 프롬프트만 사용합니다.'
+                  ? t('지원하는 OpenAI 모델은 JSON 형식을 지정하고, 호환 서버는 기본적으로 프롬프트만 사용합니다.')
                   : form.output === 'structured'
-                    ? '라벨 변경과 이미지 검색에 JSON 스키마를 사용하고, 나머지 요청은 JSON 객체로 받습니다.'
+                    ? t('라벨 변경과 이미지 검색에 JSON 스키마를 사용하고, 나머지 요청은 JSON 객체로 받습니다.')
                     : form.output === 'json'
-                      ? 'JSON 모드를 지원하는 서버에서 선택하세요. 도판의 필드와 값은 기기에서 따로 검사합니다.'
-                      : '응답 형식 옵션을 지원하지 않는 모델에 적합합니다.'}
+                      ? t('JSON 모드를 지원하는 서버에서 선택하세요. 도판의 필드와 값은 기기에서 따로 검사합니다.')
+                      : t('응답 형식 옵션을 지원하지 않는 모델에 적합합니다.')}
               </span>
             </label>
           )}
           {setup && (
             <div className="ai-config-row ai-defaults">
               <label>
-                자동 이미지 검토
+                {t('자동 이미지 검토')}
                 <SearchSelect
-                  aria-label="자동 이미지 검토"
+                  aria-label={t('자동 이미지 검토')}
                   value={form.reviews}
                   onValueChange={(next) => setForm({ reviews: +next })}
                 >
                   {[0, 1, 2, 3, 4].map((i) => (
                     <option key={i} value={i}>
-                      {i ? '최대 ' + i + '회' : '생성만'}
+                      {i ? t('최대 {0}회', i) : t('생성만')}
                     </option>
                   ))}
                 </SearchSelect>
               </label>
               <label>
-                자동 참고 기출
+                {t('자동 참고 기출')}
                 <SearchSelect
-                  aria-label="자동 참고 기출"
+                  aria-label={t('자동 참고 기출')}
                   value={form.examples}
                   onValueChange={(next) => setForm({ examples: +next })}
                 >
                   {[0, 1, 2, 3].map((i) => (
                     <option key={i} value={i}>
-                      {i ? '최대 ' + i + '장' : '사용 안 함'}
+                      {i ? t('최대 {0}장', i) : t('사용 안 함')}
                     </option>
                   ))}
                 </SearchSelect>
@@ -562,34 +557,31 @@ export function ConnectionDialog({
           )}
           {setup && form.examples > 0 && (
             <label>
-              이미지에서 기출 검색어 추출
+              {t('이미지에서 기출 검색어 추출')}
               <SearchSelect
-                aria-label="이미지 검색 시점"
+                aria-label={t('이미지 검색 시점')}
                 value={form.lookup}
                 onValueChange={(next) => setForm({ lookup: next as Connection['lookup'] })}
               >
-                <option value="attach">첨부 즉시 · 모델 추가 요청</option>
-                <option value="submit">생성 요청 시 · 모델 추가 요청</option>
-                <option value="off">사용 안 함 · 로컬 유사도 검색만</option>
+                <option value="attach">{t('첨부 즉시 · 모델 추가 요청')}</option>
+                <option value="submit">{t('생성 요청 시 · 모델 추가 요청')}</option>
+                <option value="off">{t('사용 안 함 · 로컬 유사도 검색만')}</option>
               </SearchSelect>
             </label>
           )}
           {setup && form.examples > 0 && form.lookup !== 'off' && (
             <p className="ai-note">
-              자동 참고가 켜져 있으면 {form.lookup === 'attach' ? '이미지를 첨부할 때' : '생성 요청을 보낼 때'} 새
-              사진을 연결한 모델에 보내 검색어를 한 번 추출합니다. 추가 사용량이 발생합니다.
+              {t('자동 참고가 켜져 있으면 {0} 새 사진을 연결한 모델에 보내 검색어를 한 번 추출합니다. 추가 사용량이 발생합니다.', form.lookup === 'attach' ? t('이미지를 첨부할 때') : t('생성 요청을 보낼 때'))}
             </p>
           )}
           <div className="ai-config-privacy">
             <ShieldCheck />
             <p>
-              요청하면 입력 문장, 첨부 이미지, 현재 도판의 표시 이미지와 편집 데이터, 선택한 참고 자료가{' '}
-              {chat ? 'OpenAI' : '지정한 서버'}로 전송됩니다. 도판과 설정은 별도로 보관하며, 각 이미지 검토는 별도
-              요청입니다. 형식 오류가 발생하면 자동으로 재요청하지 않습니다.{' '}
-              {chat && <>{desktop ? '앱 설정' : '브라우저 설정'}을 지워도 기기의 계정은 유지됩니다. </>}
+              {t('요청하면 입력 문장, 첨부 이미지, 현재 도판의 표시 이미지와 편집 데이터, 선택한 참고 자료가 {0}로 전송됩니다. 도판과 설정은 별도로 보관하며, 각 이미지 검토는 별도 요청입니다. 형식 오류가 발생하면 자동으로 재요청하지 않습니다. ', chat ? 'OpenAI' : t('지정한 서버'))}
+              {chat && <>{t('{0}을 지워도 기기의 계정은 유지됩니다. ', desktop ? t('앱 설정') : t('브라우저 설정'))}</>}
               {chat && (
                 <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noreferrer">
-                  OpenAI 개인정보 처리방침
+                  {t('OpenAI 개인정보 처리방침')}
                 </a>
               )}
             </p>
@@ -608,12 +600,12 @@ export function ConnectionDialog({
                 })
               }}
             >
-              {confirm ? '한 번 더 눌러 초기화' : desktop ? '앱 연결 설정 초기화' : '브라우저 설정 초기화'}
+              {confirm ? t('한 번 더 눌러 초기화') : desktop ? t('앱 연결 설정 초기화') : t('브라우저 설정 초기화')}
             </button>
           )}
           <span className="spacer" />
           <button className="ai-secondary" disabled={writing} onClick={close}>
-            {desktop && !setup ? '닫기' : '취소'}
+            {desktop && !setup ? t('닫기') : t('취소')}
           </button>
           {(!desktop || setup) && (
             <button
@@ -621,7 +613,7 @@ export function ConnectionDialog({
               onClick={apply}
               disabled={!!busy || (chat && (!active || !!active.welcome || !form.planModel || !choices.length))}
             >
-              {busy === 'save' ? spinner : <Check />}연결 설정 저장
+              {busy === 'save' ? spinner : <Check />}{t('연결 설정 저장')}
             </button>
           )}
         </div>

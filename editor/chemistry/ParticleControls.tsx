@@ -1,3 +1,5 @@
+import { localizedSheet } from '../physics/localized-sheet'
+import { t as tr } from '../../src/i18n/index'
 import { Plus, Trash2, Copy, RotateCw, Ungroup } from 'lucide-react'
 import { Toggle } from '../properties/DialFields'
 import type { ParticleSceneMark } from '../../src/chemistry/particle-types'
@@ -24,15 +26,15 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
     fields = controls(props)
   const { num, clear, set, change, text, choose, toggle } = fields
   const { particles, frames, guides, resolve, fs, sw } = particleLayout(m)
-  const options: [string, string][] = [['diagram', '전체 배치']]
+  const options: [string, string][] = [['diagram', tr('전체 배치')]]
   const styleOptions = m.species.map((s, j): [string, string] => {
-    const label = s.id + ' · ' + particles.filter((t) => t.style === s).length + '개'
-    options.push(['species:' + j, '종류 ' + label])
+    const label = tr('{0} · {1}개', s.id, particles.filter((t) => t.style === s).length)
+    options.push(['species:' + j, tr('종류 {0}', label)])
     return [s.id, label]
   })
-  const frameOptions: [string, string][] = [['', '구역 밖']]
+  const frameOptions: [string, string][] = [['', tr('구역 밖')]]
   for (const [j, f] of frames.entries()) {
-    options.push(['frames:' + j, '구역 ' + f.q.id])
+    options.push(['frames:' + j, tr('구역 {0}', f.q.id)])
     frameOptions.push([f.q.id, f.q.id])
   }
   const ids = particles.map(({ q, i }): [string, string] => {
@@ -41,7 +43,7 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
     return [q.id, t]
   })
   for (const { guide: g, i } of guides)
-    options.push(['guides:' + i, (g.dots ? '점선 결합 ' : '보조선 ') + (i + 1) + (g.label ? ' · ' + g.label : '')])
+    options.push(['guides:' + i, (g.dots ? tr('점선 결합 ') : tr('보조선 ')) + (i + 1) + (g.label ? ' · ' + g.label : '')])
   const apply = ({ key, next }: { key: string; next: ParticleSceneMark }) => selectPart(key, next)
   const current = kind === 'particles' ? particles[i].q : undefined
   const add = (id = current?.species ?? m.species[0].id) =>
@@ -54,11 +56,11 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
     <div className="science-row">
       <button onClick={() => add(kind === 'species' ? m.species[i].id : undefined)}>
         <Plus />
-        입자 추가
+        {tr('입자 추가')}
       </button>
       <button onClick={addStyle}>
         <Plus />
-        종류 추가
+        {tr('종류 추가')}
       </button>
       <button
         onClick={() => {
@@ -70,7 +72,7 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
         }}
       >
         <Plus />
-        구역 추가
+        {tr('구역 추가')}
       </button>
       <button
         onClick={() => {
@@ -83,7 +85,7 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
         }}
       >
         <Plus />
-        경로 추가
+        {tr('경로 추가')}
       </button>
     </div>
   )
@@ -91,9 +93,9 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
     return (
       <>
         {steps}
-        <Spreadsheet title="입자와 위치" sheet={particleSheet(m, base)} update={update} />
+        <Spreadsheet title={tr('입자와 위치')} sheet={localizedSheet(particleSheet(m, base))} update={update} />
         <p className="science-help">
-          가로와 세로는 구역 중심을 기준으로 합니다. 반지름을 비우면 종류별 크기를 따릅니다.
+          {tr('가로와 세로는 구역 중심을 기준으로 합니다. 반지름을 비우면 종류별 크기를 따릅니다.')}
         </p>
         {styleOptions.map(([id, label]) => (
           <p key={id} className="science-help">
@@ -104,14 +106,14 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
     )
   const remove = (title: string, disabled = false) => (
     <div className="science-row">
-      <button onClick={() => selectPart('diagram')}>전체 배치</button>
+      <button onClick={() => selectPart('diagram')}>{tr('전체 배치')}</button>
       <button
         className="remove"
         disabled={disabled}
         onClick={() => selectPart('diagram', removeParticlePart(m, key))}
       >
         <Trash2 />
-        {title} 삭제
+        {tr('{0} 삭제', title)}
       </button>
     </div>
   )
@@ -122,37 +124,37 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
     return (
       <>
         <p className="science-help">
-          종류 {s.id}에 속하는 입자 {count}개의 모양을 조절합니다.
+          {tr('종류 {0}에 속하는 입자 {1}개의 모양을 조절합니다.', s.id, count)}
         </p>
-        {choose([...p, 'shape'], '기호', {
-          circle: '원',
-          square: '정사각형',
-          triangle: '삼각형',
-          positive: '양전하',
-          negative: '음전하',
-          point: '점',
-          star: '별',
+        {choose([...p, 'shape'], tr('기호'), {
+          circle: tr('원'),
+          square: tr('정사각형'),
+          triangle: tr('삼각형'),
+          positive: tr('양전하'),
+          negative: tr('음전하'),
+          point: tr('점'),
+          star: tr('별'),
         })}
-        {num([...p, 'radius'], '기본 반지름', s.radius, 0.1, 180)}
-        {text([...p, 'fill'], '채우기', s.shape === 'point' ? 'black' : 'white')}
-        {text([...p, 'stroke'], '윤곽선 색상', 'black')}
-        {num([...p, 'strokeWidth'], '윤곽선 두께', s.shape === 'point' ? 0 : sw, 0, 12, 0.05)}
+        {num([...p, 'radius'], tr('기본 반지름'), s.radius, 0.1, 180)}
+        {text([...p, 'fill'], tr('채우기'), s.shape === 'point' ? 'black' : 'white')}
+        {text([...p, 'stroke'], tr('윤곽선 색상'), 'black')}
+        {num([...p, 'strokeWidth'], tr('윤곽선 두께'), s.shape === 'point' ? 0 : sw, 0, 12, 0.05)}
         {(s.shape === 'positive' || s.shape === 'negative') &&
-          num([...p, 'signWidth'], '부호 굵기', Math.max(0.5, s.radius * 0.18), 0.01, 15, 0.05)}
+          num([...p, 'signWidth'], tr('부호 굵기'), Math.max(0.5, s.radius * 0.18), 0.01, 15, 0.05)}
         <Toggle
-          label="입체 음영"
+          label={tr('입체 음영')}
           checked={!!s.highlight}
           onChange={(v) => (v ? set([...p, 'highlight'], 'white') : clear([...p, 'highlight']))}
         />
-        {s.highlight && text([...p, 'highlight'], '밝은 색', 'white')}
+        {s.highlight && text([...p, 'highlight'], tr('밝은 색'), 'white')}
         <Toggle
-          label="중심점"
+          label={tr('중심점')}
           checked={!!s.centerDot}
           onChange={(v) => (v ? set([...p, 'centerDot'], s.radius * 0.18) : clear([...p, 'centerDot']))}
         />
-        {s.centerDot && num([...p, 'centerDot'], '중심점 반지름', s.radius * 0.18, 0.1, 28)}
+        {s.centerDot && num([...p, 'centerDot'], tr('중심점 반지름'), s.radius * 0.18, 0.1, 28)}
         <Toggle
-          label="전자 궤도"
+          label={tr('전자 궤도')}
           checked={!!s.orbit}
           onChange={(v) =>
             v ? set([...p, 'orbit'], { radius: s.radius * 2.2, dot: s.radius * 0.32 }) : clear([...p, 'orbit'])
@@ -160,12 +162,12 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
         />
         {s.orbit && (
           <>
-            {num([...p, 'orbit', 'radius'], '궤도 반지름', s.orbit.radius, 0.1, 300)}
-            {num([...p, 'orbit', 'dot'], '전자 반지름', s.orbit.dot, 0.1, 80)}
-            {num([...p, 'orbit', 'strokeWidth'], '궤도 굵기', s.strokeWidth ?? sw, 0.1, 10, 0.05)}
+            {num([...p, 'orbit', 'radius'], tr('궤도 반지름'), s.orbit.radius, 0.1, 300)}
+            {num([...p, 'orbit', 'dot'], tr('전자 반지름'), s.orbit.dot, 0.1, 80)}
+            {num([...p, 'orbit', 'strokeWidth'], tr('궤도 굵기'), s.strokeWidth ?? sw, 0.1, 10, 0.05)}
           </>
         )}
-        {remove('종류', count > 0 || m.species.length === 1)}
+        {remove(tr('종류'), count > 0 || m.species.length === 1)}
       </>
     )
   }
@@ -176,13 +178,13 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
     return (
       <>
         <Pick
-          label="입자 종류"
+          label={tr('입자 종류')}
           options={styleOptions}
           value={q.species}
           change={(v) => set([...p, 'species'], v)}
         />
         <div className="science-row">
-          <button onClick={() => selectPart('species:' + m.species.indexOf(s))}>종류별 모양 편집</button>
+          <button onClick={() => selectPart('species:' + m.species.indexOf(s))}>{tr('종류별 모양 편집')}</button>
           <button
             onClick={() => {
               const { keys, next } = active.duplicate()
@@ -190,26 +192,26 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
             }}
           >
             <Copy />
-            {active.grouped ? '묶음 복제' : '복제'}
+            {active.grouped ? tr('묶음 복제') : tr('복제')}
           </button>
         </div>
         {active.canRelease && (
           <div className="science-row">
             <button onClick={() => set(['particles'], rotateCluster(m, i, -15))}>
               <RotateCw />
-              15° 회전
+              {tr('15° 회전')}
             </button>
             <button onClick={() => change(active.group(true).next)}>
               <Ungroup />
-              묶음 해제
+              {tr('묶음 해제')}
             </button>
           </div>
         )}
         {particles.length > 1 && (
           <Pick
-            label="점선 결합"
+            label={tr('점선 결합')}
             value=""
-            options={[['', '입자 선택'], ...ids.filter(([id]) => id !== q.id)]}
+            options={[['', tr('입자 선택')], ...ids.filter(([id]) => id !== q.id)]}
             change={(id) => {
               const j = m.particles.findIndex((t) => t.id === id)
               if (j < 0) return
@@ -219,49 +221,49 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
           />
         )}
         <Pick
-          label="구역"
+          label={tr('구역')}
           options={frameOptions}
           value={q.frame ?? ''}
           change={(v) => change(attachParticle(m, i, v))}
         />
         <InspectorText
-          name="묶음 이름"
+          name={tr('묶음 이름')}
           value={q.cluster ?? ''}
           change={(v) => (v.trim() ? set([...p, 'cluster'], v, true) : clear([...p, 'cluster']))}
         />
         <p className="science-help">
           {active.grouped
-            ? '원형 화살표로 묶음을 돌리고 십자 손잡이로 원자 하나만 옮겨요.'
-            : 'Shift로 여러 입자를 고른 뒤 ⌘/Ctrl + G로 묶을 수 있어요.'}
+            ? tr('원형 화살표로 묶음을 돌리고 십자 손잡이로 원자 하나만 옮겨요.')
+            : tr('Shift로 여러 입자를 고른 뒤 ⌘/Ctrl + G로 묶을 수 있어요.')}
         </p>
-        {num([...p, 'x'], '가로 위치')}
-        {num([...p, 'y'], '세로 위치')}
+        {num([...p, 'x'], tr('가로 위치'))}
+        {num([...p, 'y'], tr('세로 위치'))}
         <Toggle
-          label="개별 크기"
+          label={tr('개별 크기')}
           checked={q.radius !== undefined}
           onChange={(v) => (v ? set([...p, 'radius'], r) : clear([...p, 'radius']))}
         />
         {q.radius
-          ? num([...p, 'radius'], '이 입자 반지름', r, 0.1, 320)
-          : num(['species', m.species.indexOf(s), 'radius'], '종류별 반지름', r, 0.1, 320)}
+          ? num([...p, 'radius'], tr('이 입자 반지름'), r, 0.1, 320)
+          : num(['species', m.species.indexOf(s), 'radius'], tr('종류별 반지름'), r, 0.1, 320)}
         <Toggle
-          label="이동선"
+          label={tr('이동선')}
           checked={!!q.trail}
           onChange={(v) => (v ? set([...p, 'trail'], { length: r * 1.34 }) : clear([...p, 'trail']))}
         />
-        {(q.trail || s.orbit) && num([...p, 'angle'], '방향', 0, -360, 360)}
+        {(q.trail || s.orbit) && num([...p, 'angle'], tr('방향'), 0, -360, 360)}
         {q.trail && (
           <>
-            {num([...p, 'trail', 'length'], '이동선 길이', r, 0.1, 150)}
-            {num([...p, 'trail', 'gap'], '이동선 간격', r * 0.46, 0, 80)}
+            {num([...p, 'trail', 'length'], tr('이동선 길이'), r, 0.1, 150)}
+            {num([...p, 'trail', 'gap'], tr('이동선 간격'), r * 0.46, 0, 80)}
             <Toggle
-              label="잔상 그라데이션"
+              label={tr('잔상 그라데이션')}
               checked={!!q.trail.soft}
               onChange={(v) => set([...p, 'trail'], { ...q.trail, soft: v, strokeWidth: v ? r * 2 : 0.76 })}
             />
             {num(
               [...p, 'trail', 'strokeWidth'],
-              '이동선 굵기',
+              tr('이동선 굵기'),
               q.trail.soft ? r * 2 : 0.76,
               0.1,
               Math.max(12, r * 4),
@@ -270,7 +272,7 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
           </>
         )}
         <OffsetFields
-          label="입자 표기"
+          label={tr('입자 표기')}
           fields={fields}
           p={[...p, 'label']}
           value={q.label}
@@ -279,7 +281,7 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
           circle
           leader
         />
-        {remove('입자')}
+        {remove(tr('입자'))}
       </>
     )
   }
@@ -288,26 +290,26 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
       p = ['frames', i]
     return (
       <>
-        {choose([...p, 'shape'], '구역 모양', { box: '사각형과 판', ellipse: '원과 타원' })}
-        {num([...p, 'width'], '너비', q.width, 0.1, 1500)}
-        {num([...p, 'height'], '높이', q.height, 0.1, 1500)}
-        {!oval && num([...p, 'skew'], '윗변 기울기')}
-        {num([...p, 'x'], '중심 X')}
-        {num([...p, 'y'], '중심 Y')}
-        {toggle([...p, 'clip'], '구역 밖 입자 자르기')}
-        {num([...p, 'strokeWidth'], '테두리', sw, 0, 15, 0.05)}
+        {choose([...p, 'shape'], tr('구역 모양'), { box: tr('사각형과 판'), ellipse: tr('원과 타원') })}
+        {num([...p, 'width'], tr('너비'), q.width, 0.1, 1500)}
+        {num([...p, 'height'], tr('높이'), q.height, 0.1, 1500)}
+        {!oval && num([...p, 'skew'], tr('윗변 기울기'))}
+        {num([...p, 'x'], tr('중심 X'))}
+        {num([...p, 'y'], tr('중심 Y'))}
+        {toggle([...p, 'clip'], tr('구역 밖 입자 자르기'))}
+        {num([...p, 'strokeWidth'], tr('테두리'), sw, 0, 15, 0.05)}
         <InspectorText
-          name="채우기"
+          name={tr('채우기')}
           value={q.fill ?? ''}
           change={(v) => (v.trim() ? set([...p, 'fill'], v, true) : clear([...p, 'fill']))}
         />
         <Toggle
-          label="점선"
+          label={tr('점선')}
           checked={!!q.dash}
           onChange={(v) => (v ? set([...p, 'dash'], [4, 3]) : clear([...p, 'dash']))}
         />
         <OffsetFields
-          label="안쪽 표기"
+          label={tr('안쪽 표기')}
           value={q.label}
           fields={fields}
           fs={fs}
@@ -316,7 +318,7 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
           leader
         />
         <OffsetFields
-          label="제목"
+          label={tr('제목')}
           value={q.caption}
           fields={fields}
           fs={fs}
@@ -324,7 +326,7 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
           dy={fs * 0.94}
           circle
         />
-        {remove('구역')}
+        {remove(tr('구역'))}
       </>
     )
   }
@@ -335,7 +337,7 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
       <>
         {(!g.kind || g.kind === 'line') && !g.wave && (
           <Toggle
-            label="점선 결합"
+            label={tr('점선 결합')}
             checked={!!g.dots}
             onChange={(on) =>
               on ? set([...p, 'dots'], { radius: fs * 0.065, spacing: fs * 0.26 }) : clear([...p, 'dots'])
@@ -344,9 +346,9 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
         )}
         {g.dots && (!g.kind || g.kind === 'line') && (
           <>
-            {num([...p, 'dots', 'radius'], '점 반지름', fs * 0.065, 0.1, 32, 0.1)}
+            {num([...p, 'dots', 'radius'], tr('점 반지름'), fs * 0.065, 0.1, 32, 0.1)}
             <Toggle
-              label="점 개수 고정"
+              label={tr('점 개수 고정')}
               checked={!!g.dots.count}
               onChange={(on) =>
                 on
@@ -355,12 +357,12 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
               }
             />
             {g.dots.count
-              ? num([...p, 'dots', 'count'], '점 개수', 3, 1, 128, 1)
-              : num([...p, 'dots', 'spacing'], '점 간격', g.dots.radius * 4, 0.1, 160, 0.1)}
+              ? num([...p, 'dots', 'count'], tr('점 개수'), 3, 1, 128, 1)
+              : num([...p, 'dots', 'spacing'], tr('점 간격'), g.dots.radius * 4, 0.1, 160, 0.1)}
             <OffsetFields
               fields={fields}
               p={[...p, 'dots', 'tag']}
-              label="결합 표기"
+              label={tr('결합 표기')}
               value={g.dots.tag}
               fs={fs}
               dx={fs * 2}
@@ -380,7 +382,7 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
           extra={(point, path) =>
             typeof point === 'string' || !frames.length ? null : (
               <Pick
-                label={path.at(-1) === 'from' ? '시작점 구역' : '끝점 구역'}
+                label={path.at(-1) === 'from' ? tr('시작점 구역') : tr('끝점 구역')}
                 value={point.frame ?? ''}
                 options={frameOptions}
                 change={(id) => {
@@ -396,16 +398,16 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
             )
           }
         />
-        {toggle([...p, 'foreground'], '입자 앞에 그리기', g.kind === 'dimension')}
+        {toggle([...p, 'foreground'], tr('입자 앞에 그리기'), g.kind === 'dimension')}
         {g.kind !== 'dimension' && (
           <>
-            {toggle([...p, 'surface'], '입자 가장자리에서 시작')}
-            {num([...p, 'startGap'], '시작 여백', 0, 0, 500)}
-            {num([...p, 'endGap'], '끝 여백', 0, 0, 500)}
+            {toggle([...p, 'surface'], tr('입자 가장자리에서 시작'))}
+            {num([...p, 'startGap'], tr('시작 여백'), 0, 0, 500)}
+            {num([...p, 'endGap'], tr('끝 여백'), 0, 0, 500)}
             {!g.dots && (!g.kind || g.kind === 'line' || g.kind === 'arrow') && (
               <>
                 <Toggle
-                  label="물결 경로"
+                  label={tr('물결 경로')}
                   checked={!!g.wave}
                   onChange={(v) =>
                     v ? set([...p, 'wave'], { cycles: 3, amplitude: fs * 0.15 }) : clear([...p, 'wave'])
@@ -413,21 +415,21 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
                 />
                 {g.wave && (
                   <>
-                    {num([...p, 'wave', 'cycles'], '물결 수', 3, 1, 128, 1)}
-                    {num([...p, 'wave', 'amplitude'], '진폭', 3, 0.1, 100)}
+                    {num([...p, 'wave', 'cycles'], tr('물결 수'), 3, 1, 128, 1)}
+                    {num([...p, 'wave', 'amplitude'], tr('진폭'), 3, 0.1, 100)}
                   </>
                 )}
               </>
             )}
           </>
         )}
-        {remove('보조선')}
+        {remove(tr('보조선'))}
       </>
     )
   }
   return (
-    <Section name="입자 모형과 경로">
-      <Pick label="편집 대상" value={key} options={options} change={selectPart} />
+    <Section name={tr('입자 모형과 경로')}>
+      <Pick label={tr('편집 대상')} value={key} options={options} change={selectPart} />
       {steps}
       {kind === 'particles' ? (
         body()
@@ -440,8 +442,7 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
       ) : (
         <>
           <p className="science-help">
-            입자를 선택하면 크기와 움직임을 조절할 수 있습니다. 구역의 테두리를 끌면 구역에 속한 입자들이 함께
-            움직입니다.
+            {tr('입자를 선택하면 크기와 움직임을 조절할 수 있습니다. 구역의 테두리를 끌면 구역에 속한 입자들이 함께 움직입니다.')}
           </p>
           <div className="science-row">
             {styleOptions.map(([id, v], i) => (
@@ -450,10 +451,10 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
               </button>
             ))}
           </div>
-          {num(['fontSize'], '글자 크기', fs, 1, 120)}
-          {num(['strokeWidth'], '선 굵기', sw, 0.1, 15, 0.05)}
-          {num(['x'], '전체 X')}
-          {num(['y'], '전체 Y')}
+          {num(['fontSize'], tr('글자 크기'), fs, 1, 120)}
+          {num(['strokeWidth'], tr('선 굵기'), sw, 0.1, 15, 0.05)}
+          {num(['x'], tr('전체 X'))}
+          {num(['y'], tr('전체 Y'))}
         </>
       )}
     </Section>

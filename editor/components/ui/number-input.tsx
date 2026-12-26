@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useRef, useState } from 'react'
 import { numericExpression } from '../../../src/workspace/numeric-expression'
 import './number-input.css'
@@ -67,19 +68,19 @@ export function NumberInput({
       aria-valuemin={min}
       aria-valuemax={max}
       aria-valuenow={empty ? undefined : n}
-      aria-valuetext={empty ? (mixed ? '혼합' : placeholder) : undefined}
+      aria-valuetext={empty ? (mixed ? t('혼합') : placeholder) : undefined}
       aria-invalid={invalid || undefined}
       inputMode={integer ? 'numeric' : 'decimal'}
       data-ui-hint={name}
       aria-description={
-        hint ?? (integer ? '정수 또는 계산식 · Shift 10배' : '수치 또는 계산식 · Shift 10배 · Alt 미세 조정')
+        hint ?? (integer ? t('정수 또는 계산식 · Shift 10배') : t('수치 또는 계산식 · Shift 10배 · Alt 미세 조정'))
       }
       autoComplete="off"
       spellCheck={false}
       maxLength={128}
       value={mixed && draft === undefined ? '' : text}
       disabled={disabled}
-      placeholder={mixed ? '혼합' : placeholder}
+      placeholder={mixed ? t('혼합') : placeholder}
       onFocus={(e) => {
         start.current = String(value)
         revert.current = false

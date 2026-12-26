@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
 import type {RadarChartMark as Chart, RadarSeries} from "./radar-types.js";
 import {numericScale} from "./numeric-axis.js";
@@ -85,8 +86,8 @@ export function radarLayout(m: Chart) {
   const {radius, series, axis, fontSize: fs = 17, strokeWidth: sw = 1, aspect = 1, numberSpoke = 0} = m;
   const n = m.spokes.length;
   if (n < 3 || n > 24 || numberSpoke < 0 || numberSpoke >= n)
-    throw RangeError("방사형 그래프의 축은 3~24개입니다. 눈금을 표시할 축을 확인하세요.");
-  if (!series.length || series.length > 64) throw RangeError("방사형 그래프의 계열은 1~64개입니다.");
+    throw RangeError(tr('방사형 그래프의 축은 3~24개입니다. 눈금을 표시할 축을 확인하세요.'));
+  if (!series.length || series.length > 64) throw RangeError(tr('방사형 그래프의 계열은 1~64개입니다.'));
   const scale = numericScale(axis, radius),
     tickSize = m.tickSize ?? fs * 0.91;
   const tickLength = axis.tickLength ?? fs * 0.4;
@@ -125,18 +126,18 @@ export function radarLayout(m: Chart) {
     return {...t, labelAt, marks, ring};
   });
   const traces = series.map((s, j) => {
-    if (s.values.length !== n) throw Error(s.name + " 계열에 축마다 값이나 빈칸을 하나씩 입력하세요.");
+    if (s.values.length !== n) throw Error(tr('{0} 계열에 축마다 값이나 빈칸을 하나씩 입력하세요.', s.name));
     const samples = s.values.map((v, i): RadarSample | undefined => {
       if (v === null) return;
       if (!Number.isFinite(v) || v < scale.min || v > scale.max)
-        throw RangeError(s.name + " · " + spokes[i].name.text + " 값을 축 범위 안에 놓으세요.");
+        throw RangeError(tr('{0} · {1} 값을 축 범위 안에 놓으세요.', s.name, spokes[i].name.text));
       const distance = scale.position(v);
       return {...spokes[i].at(distance), distance, value: v, i, j};
     });
     const edge = s.edge ?? 0,
       a = samples[edge],
       b = samples[(edge + 1) % n];
-    if (edge >= n) throw RangeError("지시선을 연결할 변을 확인하세요.");
+    if (edge >= n) throw RangeError(tr('지시선을 연결할 변을 확인하세요.'));
     const anchor = a && b ? between(a, b, s.at ?? 0.5) : (a ?? b ?? samples.find((q) => q));
     const d = radarPath(samples);
     return {s, j, samples, edge, anchor, d, style: radarStyle(s, j, fs, sw), closed: !samples.includes(undefined)};

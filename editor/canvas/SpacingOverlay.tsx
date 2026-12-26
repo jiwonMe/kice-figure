@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { spacingLayout, type LayerBox } from '../../src/workspace/layer-geometry'
 import { Badge, formatSize } from './GripPrimitives'
 
@@ -44,13 +45,13 @@ export function SpacingOverlay({
             tabIndex={0}
             role="slider"
             data-gap={i}
-            aria-description="드래그해 간격 조절 · Shift 10씩 · Ctrl/⌘ 미세 조정"
+            aria-description={t('드래그해 간격 조절 · Shift 10씩 · Ctrl/⌘ 미세 조정')}
             data-value={formatSize(pitch)}
             aria-valuenow={pitch}
             aria-valuemin={0}
             aria-valuemax={2000}
             aria-orientation={vertical ? 'vertical' : 'horizontal'}
-            aria-label={i + 1 + '번 ' + (vertical ? '세로' : '가로') + ' 간격'}
+            aria-label={t('{0}번 {1} 간격', i + 1, (vertical ? t('세로') : t('가로')))}
             style={{ cursor: vertical ? 'ns-resize' : 'ew-resize' }}
             onKeyDown={(e) => {
               const sign =

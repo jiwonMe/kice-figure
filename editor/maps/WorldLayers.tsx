@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { GraticuleControls } from './GraticuleControls'
 import { WaterChooser } from './WaterChooser'
@@ -13,7 +14,7 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
   function water(type: 'rivers' | 'lakes') {
     const layer = m[type]
     if (!layer) return
-    const name = type === 'rivers' ? '하천' : '호수'
+    const name = type === 'rivers' ? t('하천') : t('호수')
     const set = (patch: Partial<MapWater>, key?: string) => change({ [type]: { ...layer, ...patch } }, key)
     const lake = type === 'lakes'
     return (
@@ -21,28 +22,28 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
         <div className="ms-row ms-water" key={type}>
           <span className="ms-water-title">
             <Swatch
-              label={name + ' 색'}
+              label={t('{0} 색', name)}
               color={lake ? (layer.fill ?? m.waterFill ?? '#e6e6e6') : (layer.stroke ?? '#666666')}
               change={(v) => set(lake ? { fill: v } : { stroke: v }, type + '-color')}
             />
             {name}
           </span>
           <SearchSelect
-            aria-label={name + ' 표시 범위'}
+            aria-label={t('{0} 표시 범위', name)}
             value={layer.names ? 'choose' : (layer.rank ?? 3)}
             onValueChange={(next) => set(next === 'choose' ? { names: [] } : { rank: +next, names: undefined })}
           >
-            <option value={1}>주요</option>
-            <option value={3}>기본</option>
-            <option value={6}>상세</option>
-            <option value={10}>전체</option>
-            <option value="choose">직접 선택</option>
+            <option value={1}>{t('주요')}</option>
+            <option value={3}>{t('기본')}</option>
+            <option value={6}>{t('상세')}</option>
+            <option value={10}>{t('전체')}</option>
+            <option value="choose">{t('직접 선택')}</option>
             {layer.rank != null && ![1, 3, 6, 10].includes(layer.rank) && (
-              <option value={layer.rank}>{layer.rank}등급</option>
+              <option value={layer.rank}>{t('{0}등급', layer.rank)}</option>
             )}
           </SearchSelect>
           <Measure
-            name={name + ' 선'}
+            name={t('{0} 선', name)}
             value={layer.strokeWidth ?? (lake ? (m.strokeWidth ?? 0.65) : 0.65)}
             min={0}
             max={8}
@@ -52,7 +53,7 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
         </div>
         {lake && m.borders && (
           <Toggle checked={!!m.hideLakeBorders} change={(hideLakeBorders) => change({ hideLakeBorders })}>
-            호수 안 국경선 숨기기
+            {t('호수 안 국경선 숨기기')}
           </Toggle>
         )}
         {layer.names && (
@@ -66,7 +67,7 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
       {radial(m) && (
         <div className="ms-duo">
           <Measure
-            name="중심 위도"
+            name={t('중심 위도')}
             value={cameraLat(m)}
             min={-90}
             max={90}
@@ -74,7 +75,7 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
             onChange={(centerLatitude, k) => change({ centerLatitude }, k)}
           />
           <Measure
-            name="중심 경도"
+            name={t('중심 경도')}
             value={m.centralMeridian}
             min={-180}
             max={180}
@@ -85,7 +86,7 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
       )}
       {radial(m) && (
         <Measure
-          name="표시 반경"
+          name={t('표시 반경')}
           value={m.clipAngle ?? (m.projection === 'orthographic' ? 90 : 180)}
           min={1}
           max={m.projection === 'orthographic' ? 90 : 180}
@@ -102,10 +103,10 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
             change({ grid: v ? { latitude: 30, longitude: 30 } : undefined })
           }}
         >
-          위경선
+          {t('위경선')}
         </Toggle>
         <Toggle checked={m.frame !== false} change={(frame) => change({ frame })}>
-          도곽선
+          {t('도곽선')}
         </Toggle>
       </div>
       {grid && (
@@ -114,7 +115,7 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
             {(['latitude', 'longitude'] as const).map((id) => (
               <Measure
                 key={id}
-                name={id === 'latitude' ? '위선 간격' : '경선 간격'}
+                name={id === 'latitude' ? t('위선 간격') : t('경선 간격')}
                 value={grid[id] ?? 30}
                 min={0}
                 max={180}
@@ -126,23 +127,23 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
           </div>
           <div className="ms-row">
             <Toggle checked={!!grid.labels} change={(labels) => style({ labels })}>
-              각도 표시
+              {t('각도 표시')}
             </Toggle>
             <Toggle checked={!!grid.dash} change={(v) => style({ dash: v ? [3, 2] : undefined })}>
-              점선
+              {t('점선')}
             </Toggle>
           </div>
           <div className="ms-row">
             <label>
               <Swatch
-                label="위경선 색"
+                label={t('위경선 색')}
                 color={grid.stroke ?? '#888888'}
                 change={(stroke) => style({ stroke }, 'grid-ink')}
               />
-              위경선
+              {t('위경선')}
             </label>
             <Measure
-              name="위경선 굵기"
+              name={t('위경선 굵기')}
               min={0}
               max={8}
               step={0.05}
@@ -152,13 +153,13 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
           </div>
           {grid.labels && (
             <Measure
-              name="각도 글자"
+              name={t('각도 글자')}
               max={80}
               value={grid.fontSize ?? Math.min((m.fontSize ?? 24) * 0.69, 15)}
               onChange={(fontSize, k) => style({ fontSize }, k)}
             />
           )}
-          <small>간격을 0°로 두면 해당 방향만 숨깁니다.</small>
+          <small>{t('간격을 0°로 두면 해당 방향만 숨깁니다.')}</small>
         </>
       )}
       <GraticuleControls m={m} s={s} />
@@ -170,7 +171,7 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
             change({ rivers: v ? { rank: 3 } : undefined })
           }}
         >
-          하천
+          {t('하천')}
         </Toggle>
         <Toggle
           checked={!!m.lakes}
@@ -179,7 +180,7 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
             change({ lakes: v ? { rank: 3 } : undefined })
           }}
         >
-          호수
+          {t('호수')}
         </Toggle>
       </div>
       {water('rivers')}

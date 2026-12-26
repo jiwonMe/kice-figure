@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {nextId} from "../science-edit.js";
 import {address, type Sheet} from "../workspace/sheet.js";
 import type {Path} from "../workspace/figure-path.js";
@@ -50,7 +51,7 @@ export function changeStructure(b: SedimentBed, kind: SedimentKind): SedimentBed
   return {id, height, label, stroke, strokeWidth, pattern, fill, sideFill, seed, kind};
 }
 export function insertBed(m: Block, i: number, where: "below" | "split" | "copy", kind?: SedimentKind) {
-  if (m.beds.length >= 32) throw RangeError("한 블록에는 32층까지 만들 수 있습니다.");
+  if (m.beds.length >= 32) throw RangeError(tr('한 블록에는 32층까지 만들 수 있습니다.'));
   const beds = m.beds.slice(),
     src = beds[i],
     id = nextId(beds, "B");
@@ -105,10 +106,10 @@ export function slideStarts(b: SedimentBed, delta: number, pivot?: number, facto
 }
 export function sedimentSheet(m: Block, base: Path): Sheet {
   return {
-    headers: ["기호", "구조", "두께", "무늬 간격"],
+    headers: [tr("기호"), tr("구조"), tr("두께"), tr("무늬 간격")],
     rows: m.beds.map((b) => [
       {value: b.label?.text ?? ""},
-      {value: structureTitles[b.kind]},
+      {value: tr(structureTitles[b.kind])},
       {value: b.height},
       {value: fix(bedStyle(b, 1).spacing)},
     ]),
@@ -116,7 +117,7 @@ export function sedimentSheet(m: Block, base: Path): Sheet {
     append: () => [[base, insertBed(m, m.beds.length - 1, "below").next]],
     write: ({row, col}, rows) => {
       let q = structuredClone(m);
-      if (rows.some((r) => r.length + col > 4)) throw Error("기호, 구조, 두께, 무늬 간격 순서로 붙여 넣으세요.");
+      if (rows.some((r) => r.length + col > 4)) throw Error(tr('기호, 구조, 두께, 무늬 간격 순서로 붙여 넣으세요.'));
       while (q.beds.length < row + rows.length) q = insertBed(q, q.beds.length - 1, "below").next;
       rows.forEach((r, i) =>
         r.forEach((text, j) => {
@@ -130,15 +131,15 @@ export function sedimentSheet(m: Block, base: Path): Sheet {
             else delete b.label;
           } else if (k === 1) {
             const kind = structures.find(
-              (z) => z === t || structureTitles[z].replaceAll(" ", "") === t.replaceAll(" ", ""),
+              (z) => z === t || [structureTitles[z], tr(structureTitles[z])].some((v) => v.replaceAll(" ", "").toLowerCase() === t.replaceAll(" ", "").toLowerCase()),
             );
             if (!kind)
-              throw Error(a + "의 구조는 " + Object.values(structureTitles).join(", ") + " 중에서 입력하세요.");
+              throw Error(tr('{0}의 구조는 {1} 중에서 입력하세요.', a, Object.values(structureTitles).map((v) => tr(v)).join(", ")));
             q.beds[index] = changeStructure(b, kind);
           } else if (!t && k === 3) delete b.spacing;
           else {
             const n = Number(t);
-            if (!(n > 0 && Number.isFinite(n))) throw Error(a + "에는 0보다 큰 값을 입력하세요.");
+            if (!(n > 0 && Number.isFinite(n))) throw Error(tr('{0}에는 0보다 큰 값을 입력하세요.', a));
             if (k === 2) b.height = n;
             else {
               if (b.starts) b.starts = slideStarts(b, 0, 0, n / bedStyle(b, 1).spacing);

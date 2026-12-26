@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useState } from 'react'
 import { Expand, TableProperties } from 'lucide-react'
 import { describeProfile } from '../../../src/charts/elevation/data'
@@ -36,10 +37,10 @@ export function ElevationFields(props: ScienceProps<SignalPlotMark>) {
       <div className="science-row">
         <button onClick={() => show(true)}>
           <TableProperties />
-          단면 자료 편집
+          {t('단면 자료 편집')}
         </button>
-        <button onClick={() => change(fitElevation(m, i))} data-ui-hint="" aria-description="그래프 크기를 유지하면서 눈금을 다시 만듭니다">
-          <Expand />축 맞춤
+        <button onClick={() => change(fitElevation(m, i))} data-ui-hint="" aria-description={t('그래프 크기를 유지하면서 눈금을 다시 만듭니다')}>
+          <Expand />{t('축 맞춤')}
         </button>
       </div>
       {open && (
@@ -57,31 +58,31 @@ export function ElevationFields(props: ScienceProps<SignalPlotMark>) {
         />
       )}
       <Pick
-        label="단면 채우기"
+        label={t('단면 채우기')}
         value={profileInk(s)}
         options={elevationModes.map(([v, label]) => [v, label])}
         change={(v) => set(['series', i], tintProfile(s, v as ElevationInk, m.yAxis.min ?? 0))}
       />
       <div className="science-row">
-        <button onClick={() => selectPart('knots:' + s.id + ':' + high)}>최고 {elevationValue(maximum)} m</button>
-        <button onClick={() => selectPart('knots:' + s.id + ':' + low)}>최저 {elevationValue(minimum)} m</button>
+        <button onClick={() => selectPart('knots:' + s.id + ':' + high)}>{t('최고 {0} m', elevationValue(maximum))}</button>
+        <button onClick={() => selectPart('knots:' + s.id + ':' + low)}>{t('최저 {0} m', elevationValue(minimum))}</button>
       </div>
       {m.transect && (
         <details>
-          <summary>지도 연결선</summary>
+          <summary>{t('지도 연결선')}</summary>
           <Toggle
-            label="양 끝 연결선"
+            label={t('양 끝 연결선')}
             checked={!m.transect.hidden}
             onChange={(v) => set(['transect', 'hidden'], !v)}
           />
           {!m.transect.hidden && (
             <>
-              {text(['transect', 'stroke'], '연결선 색', 'black')}
-              {num(['transect', 'strokeWidth'], '연결선 굵기', fs * 0.045, 0.1, 30)}
-              {toggle(['transect', 'solid'], '실선')}
+              {text(['transect', 'stroke'], t('연결선 색'), 'black')}
+              {num(['transect', 'strokeWidth'], t('연결선 굵기'), fs * 0.045, 0.1, 30)}
+              {toggle(['transect', 'solid'], t('실선'))}
               {!m.transect.solid && (
                 <>
-                  {['연결선 길이', '연결선 간격'].map((name, j) => {
+                  {[t('연결선 길이'), t('연결선 간격')].map((name, j) => {
                     const dash = m.transect?.dash
                     const lengths = [dash?.[0] ?? fs * 0.23, dash?.[1] ?? fs * 0.13]
                     return (
@@ -107,7 +108,7 @@ export function ElevationFields(props: ScienceProps<SignalPlotMark>) {
                     set(['transect'], { ...r, from: r.to, to: r.from })
                   }}
                 >
-                  연결 방향 바꾸기
+                  {t('연결 방향 바꾸기')}
                 </button>
               </div>
             </>

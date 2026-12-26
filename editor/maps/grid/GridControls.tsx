@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { CircleDot, Focus, Trash2, Plus, Ruler } from 'lucide-react'
 import { controls, Pick, type ScienceProps } from '../../properties/ScienceFields'
 import { InspectorText, Numeric, Section } from '../../properties/PropertyControls'
@@ -37,24 +38,24 @@ export function GridControls(props: ScienceProps<Grid>) {
     <div className="science-row">
       <button disabled={(t.dots?.length ?? 0) >= maxGridDots} onClick={() => point(false)}>
         <CircleDot />
-        분포점 추가
+        {tr('분포점 추가')}
       </button>
       <button disabled={(m.targets?.length ?? 0) >= maxGridDots} onClick={() => point(true)}>
         <Focus />
-        기준점 추가
+        {tr('기준점 추가')}
       </button>
     </div>
   )
   const road = m.road
   const roadBox = (
-    <Section name="공통 도로" open={!!road || part?.kind === 'cell'}>
+    <Section name={tr('공통 도로')} open={!!road || part?.kind === 'cell'}>
       <Pick
-        label="도로 방향"
+        label={tr('도로 방향')}
         value={road?.axis ?? ''}
         options={[
-          ['', '없음'],
-          ...(m.columns > 1 ? [['x', '세로 도로'] as [string, string]] : []),
-          ...(m.rows > 1 ? [['y', '가로 도로'] as [string, string]] : []),
+          ['', tr('없음')],
+          ...(m.columns > 1 ? [['x', tr('세로 도로')] as [string, string]] : []),
+          ...(m.rows > 1 ? [['y', tr('가로 도로')] as [string, string]] : []),
         ]}
         change={(axis) => {
           const n = axis === 'x' ? m.columns : m.rows
@@ -66,44 +67,44 @@ export function GridControls(props: ScienceProps<Grid>) {
         <>
           {num(
             ['road', 'at'],
-            road.axis === 'x' ? '몇 열 뒤' : '몇 행 뒤',
+            road.axis === 'x' ? tr('몇 열 뒤') : tr('몇 행 뒤'),
             road.at,
             1,
             (road.axis === 'x' ? m.columns : m.rows) - 1,
             1,
           )}
-          {num(['road', 'width'], '도로 너비', g.roadWidth, 0.1, 100)}
-          <p className="grid-map-note">도로를 다른 경계로 끌면 모든 지도가 함께 바뀝니다.</p>
+          {num(['road', 'width'], tr('도로 너비'), g.roadWidth, 0.1, 100)}
+          <p className="grid-map-note">{tr('도로를 다른 경계로 끌면 모든 지도가 함께 바뀝니다.')}</p>
         </>
       )}
     </Section>
   )
   const scaleBox = (
-    <Section name="한 칸 축척" open={part?.kind === 'scale'}>
+    <Section name={tr('한 칸 축척')} open={part?.kind === 'scale'}>
       {!m.scale ? (
         <div className="science-row">
           <button onClick={() => selectPart('gScale', { ...m, scale: { text: '1 km', side: 'right' } })}>
             <Ruler />
-            축척 추가
+            {tr('축척 추가')}
           </button>
         </div>
       ) : (
         <>
-          {text(['scale', 'text'], '거리 표기')}
-          {choose(['scale', 'side'], '표시 방향', { left: '왼쪽 아래', right: '오른쪽 아래' }, 'left')}
+          {text(['scale', 'text'], tr('거리 표기'))}
+          {choose(['scale', 'side'], tr('표시 방향'), { left: tr('왼쪽 아래'), right: tr('오른쪽 아래') }, 'left')}
           <Pick
-            label="축척 지도"
+            label={tr('축척 지도')}
             value={m.scale.panel == null ? '' : String(m.scale.panel)}
-            options={[['', '바깥쪽 자동'], ...panelNames(m)]}
+            options={[['', tr('바깥쪽 자동')], ...panelNames(m)]}
             change={(v) => (v ? set(['scale', 'panel'], Number(v)) : clear(['scale', 'panel']))}
           />
-          {num(['scale', 'offset'], '축척 간격', g.scale!.offset, 0.1, 500)}
-          {num(['scale', 'fontSize'], '축척 글자', g.scale!.size, 1, 120)}
-          {toggle(['scale', 'arrows'], '양방향 화살표')}
+          {num(['scale', 'offset'], tr('축척 간격'), g.scale!.offset, 0.1, 500)}
+          {num(['scale', 'fontSize'], tr('축척 글자'), g.scale!.size, 1, 120)}
+          {toggle(['scale', 'arrows'], tr('양방향 화살표'))}
           <div className="science-row">
             <button className="remove" onClick={() => selectPart('', removeGridPart(m, 'gScale')!)}>
               <Trash2 />
-              축척 삭제
+              {tr('축척 삭제')}
             </button>
           </div>
         </>
@@ -116,25 +117,25 @@ export function GridControls(props: ScienceProps<Grid>) {
   const pointPath: Path = part?.kind === 'dot' ? ['panels', i, 'dots', part.j] : ['targets', part?.j ?? 0]
   const items = t.contours ?? []
   const contours = (
-    <Section name={'등고선 · ' + items.length} open={!!line}>
+    <Section name={tr('등고선 · {0}', items.length)} open={!!line}>
       {!!items.length && (
         <Pick
-          label="등고선"
+          label={tr('등고선')}
           value={activeLine ? String(activeLine.j) : ''}
-          options={[['', '선택'], ...items.map((q, j) => [String(j), q.value || q.id] as [string, string])]}
+          options={[['', tr('선택')], ...items.map((q, j) => [String(j), q.value || q.id] as [string, string])]}
           change={(v) => selectPart(v ? contourKey(i, Number(v)) : 'gPanel:' + i)}
         />
       )}
       {line && activeLine && (
         <>
-          {text([...path, 'value'], '등고선 수치')}
-          {num([...path, 'strokeWidth'], '등고선 굵기', g.sw * 1.35, 0.1, 16)}
-          {num([...path, 'fontSize'], '수치 크기', g.fs * 0.91, 1, 120)}
+          {text([...path, 'value'], tr('등고선 수치'))}
+          {num([...path, 'strokeWidth'], tr('등고선 굵기'), g.sw * 1.35, 0.1, 16)}
+          {num([...path, 'fontSize'], tr('수치 크기'), g.fs * 0.91, 1, 120)}
           {(line.labels ?? [0.5]).map((at, k) => (
             <Numeric
               key={k}
               value={at * 100}
-              name={k ? '숫자 ' + (k + 1) + ' 위치 %' : '숫자 위치 %'}
+              name={k ? tr('숫자 {0} 위치 %', (k + 1)) : tr('숫자 위치 %')}
               bounds={[0, 100, 0.1]}
               change={(v, key) =>
                 update(
@@ -149,26 +150,26 @@ export function GridControls(props: ScienceProps<Grid>) {
               }
             />
           ))}
-          {toggle([...path, 'follow'], '선을 따라 회전', line.angle == null)}
-          {!(line.follow ?? line.angle == null) && num([...path, 'angle'], '수치 각도', 0, -180, 180, 1)}
-          {toggle([...path, 'smooth'], '부드러운 곡선', true)}
-          {line.knots.length >= 3 && toggle([...path, 'closed'], '고리로 닫기')}
+          {toggle([...path, 'follow'], tr('선을 따라 회전'), line.angle == null)}
+          {!(line.follow ?? line.angle == null) && num([...path, 'angle'], tr('수치 각도'), 0, -180, 180, 1)}
+          {toggle([...path, 'smooth'], tr('부드러운 곡선'), true)}
+          {line.knots.length >= 3 && toggle([...path, 'closed'], tr('고리로 닫기'))}
           {activeLine.kind === 'knot' && (
             <>
-              {num([...path, 'knots', activeLine.k, 'x'], '제어점 X', 0, -24, 48, 0.01)}
-              {num([...path, 'knots', activeLine.k, 'y'], '제어점 Y', 0, -24, 48, 0.01)}
+              {num([...path, 'knots', activeLine.k, 'x'], tr('제어점 X'), 0, -24, 48, 0.01)}
+              {num([...path, 'knots', activeLine.k, 'y'], tr('제어점 Y'), 0, -24, 48, 0.01)}
             </>
           )}
           <div className="science-row">
             {line.labels?.length === 0 && (
-              <button onClick={() => change(changeLine(m, i, activeLine.j, { labels: [0.5] }))}>수치 표시</button>
+              <button onClick={() => change(changeLine(m, i, activeLine.j, { labels: [0.5] }))}>{tr('수치 표시')}</button>
             )}
             <button
               className="remove"
               onClick={() => selectPart('gPanel:' + i, removeGridPart(m, contourKey(i, activeLine.j))!)}
             >
               <Trash2 />
-              등고선 삭제
+              {tr('등고선 삭제')}
             </button>
           </div>
         </>
@@ -187,11 +188,11 @@ export function GridControls(props: ScienceProps<Grid>) {
           }
         >
           <Plus />
-          기본 곡선 추가
+          {tr('기본 곡선 추가')}
         </button>
       </div>
       <p className="grid-map-note">
-        복잡한 모양은 캔버스 위 등고선 도구로 점을 차례로 찍으세요. 곡선을 누르면 제어점이 나타납니다.
+        {tr('복잡한 모양은 캔버스 위 등고선 도구로 점을 차례로 찍으세요. 곡선을 누르면 제어점이 나타납니다.')}
       </p>
     </Section>
   )
@@ -207,9 +208,9 @@ export function GridControls(props: ScienceProps<Grid>) {
   return (
     <>
       {part?.kind === 'cell' && (
-        <Section name={part.r + 1 + '행 ' + (part.c + 1) + '열 · ' + (i + 1) + '번 지도'}>
+        <Section name={tr('{0}행 {1}열 · {2}번 지도', part.r + 1, (part.c + 1), (i + 1))}>
           <InspectorText
-            name="칸 값"
+            name={tr('칸 값')}
             value={String(t.values?.[part.r]?.[part.c] ?? '')}
             change={(value) => update([[base, paintCells(m, [part], { value })]], focusPart + '-value')}
           />
@@ -219,24 +220,23 @@ export function GridControls(props: ScienceProps<Grid>) {
           />
           {addons}
           <p className="grid-map-note">
-            끌어 범위를 잡거나 Shift·Ctrl/⌘로 더 고르세요. Tab으로 다음 칸을 입력합니다.
+            {tr('끌어 범위를 잡거나 Shift·Ctrl/⌘로 더 고르세요. Tab으로 다음 칸을 입력합니다.')}
           </p>
         </Section>
       )}
       {(part?.kind === 'target' || part?.kind === 'dot') && (
-        <Section name={(part.kind === 'target' ? '공통 기준점 ' : '분포점 ') + (part.j + 1)}>
-          {num([...pointPath, 'c'], '열 위치', 0, 0, m.columns, 0.01)}
-          {num([...pointPath, 'r'], '행 위치', 0, 0, m.rows, 0.01)}
+        <Section name={(part.kind === 'target' ? tr('공통 기준점 ') : tr('분포점 ')) + (part.j + 1)}>
+          {num([...pointPath, 'c'], tr('열 위치'), 0, 0, m.columns, 0.01)}
+          {num([...pointPath, 'r'], tr('행 위치'), 0, 0, m.rows, 0.01)}
           {part.kind === 'target'
-            ? num(['targetRadius'], '점 반지름', g.target, 0.3, 100)
-            : num(['dotRadius'], '점 반지름', g.dot, 0.3, 100)}
+            ? num(['targetRadius'], tr('점 반지름'), g.target, 0.3, 100)
+            : num(['dotRadius'], tr('점 반지름'), g.dot, 0.3, 100)}
           <p className="grid-map-note">
-            왼쪽 위가 (0, 0), 첫 칸의 중심은 (0.5, 0.5)입니다.{' '}
-            {part.kind === 'target' ? '모든 지도에서 같은 위치를 가리킵니다.' : '이 지도에만 표시합니다.'}
+            {tr('왼쪽 위가 (0, 0), 첫 칸의 중심은 (0.5, 0.5)입니다. {0}', part.kind === 'target' ? tr('모든 지도에서 같은 위치를 가리킵니다.') : tr('이 지도에만 표시합니다.'))}
           </p>
           <div className="science-row">
             <button className="remove" onClick={remove}>
-              <Trash2 />점 삭제
+              <Trash2 />{tr('점 삭제')}
             </button>
           </div>
         </Section>
@@ -251,14 +251,14 @@ export function GridControls(props: ScienceProps<Grid>) {
       {!line && contours}
       <GridKeys props={props} shared={false} />
       <GridKeys props={props} shared />
-      <Section name="글자와 선" open={false}>
-        {num(['titleSize'], '제목 크기', g.titleSize, 1, 120)}
-        {num(['unitSize'], '단위 크기', g.unitSize, 1, 120)}
-        {num(['titleGap'], '제목 간격', g.titleGap, 0.1, 250)}
-        {num(['keySize'], '범례 크기', g.keySize, 1, 120)}
-        {num(['strokeWidth'], '외곽선 굵기', g.sw, 0.05, 10)}
-        {num(['gridWidth'], '격자선 굵기', g.gw, 0.05, 10)}
-        {num(['hatchSpacing'], '무늬 간격', g.spacing, 0.5, 150)}
+      <Section name={tr('글자와 선')} open={false}>
+        {num(['titleSize'], tr('제목 크기'), g.titleSize, 1, 120)}
+        {num(['unitSize'], tr('단위 크기'), g.unitSize, 1, 120)}
+        {num(['titleGap'], tr('제목 간격'), g.titleGap, 0.1, 250)}
+        {num(['keySize'], tr('범례 크기'), g.keySize, 1, 120)}
+        {num(['strokeWidth'], tr('외곽선 굵기'), g.sw, 0.05, 10)}
+        {num(['gridWidth'], tr('격자선 굵기'), g.gw, 0.05, 10)}
+        {num(['hatchSpacing'], tr('무늬 간격'), g.spacing, 0.5, 150)}
       </Section>
     </>
   )

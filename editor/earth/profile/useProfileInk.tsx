@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useEffect, useState, type MouseEvent, type PointerEvent } from 'react'
 import {
   MousePointer2,
@@ -54,9 +55,9 @@ type Options = {
   edit: (e: ProfileEdit) => void
 }
 const help = {
-  plant: '원하는 높이를 클릭 · Shift 연속 배치 · Alt 이름 없이 추가',
-  level: '지점을 누르면 연결 · 빈 곳을 누르면 고정 · Shift 연속 배치',
-  wind: '비탈을 따라 드래그 · 겹치는 화살표만 교체 · Shift 계속 그리기',
+  plant: t('원하는 높이를 클릭 · Shift 연속 배치 · Alt 이름 없이 추가'),
+  level: t('지점을 누르면 연결 · 빈 곳을 누르면 고정 · Shift 연속 배치'),
+  wind: t('비탈을 따라 드래그 · 겹치는 화살표만 교체 · Shift 계속 그리기'),
 }
 
 export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
@@ -96,7 +97,7 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
     if (p?.kind !== 'slope') return
     const next = cutAt(m, p.i, at(e))
     if (next) edit(next)
-    else warn('두 지점 사이의 빈 곳을 더블클릭하세요.')
+    else warn(t('두 지점 사이의 빈 곳을 더블클릭하세요.'))
     return true
   }
   function locate(e: Press, start?: Point): { ghost: Ghost; result?: ProfileEdit } | undefined {
@@ -104,14 +105,14 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
     if (!m || !q || !mode) return
     if (mode === 'wind') {
       const painted = start && paintWind(m, start, q)
-      if (!painted) return { ghost: { p: q, text: start ? '조금 더 길게 끌기' : '바람 시작점' } }
+      if (!painted) return { ghost: { p: q, text: start ? t('조금 더 길게 끌기') : t('바람 시작점') } }
       const { next, index, flow: f } = painted
       const a = f.line[f.line.length - 2]
       return {
         ghost: {
           p: q,
           d: polyline(...f.line),
-          text: '바람  ' + Math.round(f.to - f.from) + ' px',
+          text: t('바람  {0}', Math.round(f.to - f.from)) + ' px',
           tip: { q: f.tip, angle: (Math.atan2(f.tip.y - a.y, f.tip.x - a.x) * 180) / Math.PI },
         },
         result: { next, key: windKey(index) },
@@ -123,19 +124,19 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
     const y = levelY(m, h),
       x = clamp(q.x, 0, m.width)
     const p = { x, y },
-      text = '고도 ' + +h.toFixed(3)
+      text = t('고도 {0}', +h.toFixed(3))
     if (mode === 'level') {
       const i = free ? -1 : profileKnots(m).findIndex((k) => Math.hypot(k.x - q.x, k.y - q.y) < 12 / z)
       const site = m.points[i]
       const next = addLevel(m, site?.id ?? h)
-      if (next === m) return { ghost: { p, text: site ? '이미 연결된 지점' : '고도선 수 한도' } }
+      if (next === m) return { ghost: { p, text: site ? t('이미 연결된 지점') : t('고도선 수 한도') } }
       const j = next.levels!.length - 1
       const level = profileGeometry(next).levels[j]
       return {
         ghost: {
           p: { x: site ? level.x : x, y: level.y },
           x: level.x,
-          text: site ? site.id + ' 지점에 연결' : text,
+          text: site ? site.id + t(' 지점에 연결') : text,
         },
         result: { next, key: levelKey(j) },
       }
@@ -145,7 +146,7 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
     return {
       ghost: {
         p,
-        text: result ? text : '옆으로 조금 이동',
+        text: result ? text : t('옆으로 조금 이동'),
         d: result ? curvePath(profileKnots(result.next)) : undefined,
         x: m.width,
       },
@@ -167,8 +168,8 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
         if (!set?.result) {
           warn(
             mode === 'wind'
-              ? '지표를 따라 화살표를 더 길게 끌어 주세요.'
-              : (set?.ghost.text ?? '단면 안에 위치를 지정하세요.'),
+              ? t('지표를 따라 화살표를 더 길게 끌어 주세요.')
+              : (set?.ghost.text ?? t('단면 안에 위치를 지정하세요.')),
           )
           return
         }
@@ -187,53 +188,53 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
     <div
       className="float plot-ink profile-ink"
       role="group"
-      aria-label="지형 단면 도구"
+      aria-label={t('지형 단면 도구')}
       data-slot="plot-ink"
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div className="plot-ink-row">
-        <button aria-label="단면 선택" aria-pressed={!active} data-ui-hint="" aria-description="선택 · Esc" onClick={finish}>
+        <button aria-label={t('단면 선택')} aria-pressed={!active} data-ui-hint="" aria-description={t('선택 · Esc')} onClick={finish}>
           <MousePointer2 />
         </button>
         <i />
         <button
           disabled={m.points.length >= maxSites}
-          aria-label="지점 찍기"
+          aria-label={t('지점 찍기')}
           aria-pressed={mode === 'plant'}
           data-ui-hint="" aria-description={help.plant}
           onClick={() => choose('plant')}
         >
           <MapPinPlus />
-          <span>지점</span>
+          <span>{t('지점')}</span>
         </button>
         <button
           disabled={(m.levels?.length ?? 0) >= maxLevels}
-          aria-label="고도선 그리기"
+          aria-label={t('고도선 그리기')}
           aria-pressed={mode === 'level'}
           data-ui-hint="" aria-description={help.level}
           onClick={() => choose('level')}
         >
           <ListPlus />
-          <span>고도선</span>
+          <span>{t('고도선')}</span>
         </button>
         <button
-          aria-label="바람 그리기"
+          aria-label={t('바람 그리기')}
           aria-pressed={mode === 'wind'}
           data-ui-hint="" aria-description={help.wind}
           onClick={() => choose('wind')}
         >
           <Wind />
-          <span>바람</span>
+          <span>{t('바람')}</span>
         </button>
         {active ? (
-          <button className="plot-submit" onClick={finish} data-ui-hint="" aria-description="완료 · Enter">
+          <button className="plot-submit" onClick={finish} data-ui-hint="" aria-description={t('완료 · Enter')}>
             <Check />
-            완료
+            {t('완료')}
           </button>
         ) : (
           <>
             {m.wind && (
-              <button aria-label="풍향 반전" data-ui-hint="" onClick={() => edit({ next: toggleWind(m), keys })}>
+              <button aria-label={t('풍향 반전')} data-ui-hint="" onClick={() => edit({ next: toggleWind(m), keys })}>
                 <ArrowLeftRight />
               </button>
             )}
@@ -241,15 +242,15 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
               <>
                 <i />
                 <button
-                  aria-label="비탈을 직선으로"
-                  data-ui-hint="" aria-description="직선으로 잇기"
+                  aria-label={t('비탈을 직선으로')}
+                  data-ui-hint="" aria-description={t('직선으로 잇기')}
                   onClick={() => edit({ next: shapeSlope(m, part.i, true), keys })}
                 >
                   <MoveUpRight />
                 </button>
                 <button
-                  aria-label="비탈을 곡선으로"
-                  data-ui-hint="" aria-description="부드러운 곡선으로 잇기"
+                  aria-label={t('비탈을 곡선으로')}
+                  data-ui-hint="" aria-description={t('부드러운 곡선으로 잇기')}
                   onClick={() => edit({ next: shapeSlope(m, part.i, false), keys })}
                 >
                   <Spline />
@@ -261,17 +262,17 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
                 <i />
                 <button
                   disabled={points.every((i) => m.points[i].elevation <= (m.datum ?? 0))}
-                  aria-label="높이 치수선"
+                  aria-label={t('높이 치수선')}
                   aria-pressed={points.every((i) => m.points[i].measure?.kind === 'dimension')}
-                  data-ui-hint="" aria-description="선택한 지점의 높이 표시"
+                  data-ui-hint="" aria-description={t('선택한 지점의 높이 표시')}
                   onClick={() => edit({ next: toggleMeasure(m, points, 'dimension'), keys })}
                 >
                   <ArrowUpDown />
                 </button>
                 {points.length > 1 && (
                   <button
-                    aria-label="고도 맞추기"
-                    data-ui-hint="" aria-description="마지막으로 선택한 지점에 고도 맞추기"
+                    aria-label={t('고도 맞추기')}
+                    data-ui-hint="" aria-description={t('마지막으로 선택한 지점에 고도 맞추기')}
                     onClick={() => edit({ next: matchHeights(m, points), keys })}
                   >
                     <AlignVerticalJustifyCenter />
@@ -280,8 +281,8 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
                 {points.length > 2 && (
                   <button
                     disabled={spaceSites(m, points) === m}
-                    aria-label="가로 간격 맞추기"
-                    data-ui-hint="" aria-description="가로 간격 같게"
+                    aria-label={t('가로 간격 맞추기')}
+                    data-ui-hint="" aria-description={t('가로 간격 같게')}
                     onClick={() => edit({ next: spaceSites(m, points), keys })}
                   >
                     <AlignHorizontalSpaceAround />
@@ -313,14 +314,14 @@ export function useProfileInk({ m, keys, svg, z, id, warn, edit }: Options) {
         strokeDasharray="4 4"
       />
       <text x={6} y={-6} fontSize="11" fill="#0786de">
-        {'고도 ' + m.ceiling}
+        {t('고도 {0}', m.ceiling)}
       </text>
       {empty && !active && m.width * z > 180 && m.height * z > 68 && (
         <g transform={'translate(' + (m.width * z) / 2 + ' ' + (m.height * z) / 2 + ')'}>
           <path d="M-22 1 C-11 1 -10 -15 0 -15 S10 1 22 1" fill="none" stroke="#0d99ff" strokeWidth={1.25} />
           <circle cx="0" cy="-15" r="3" fill="#fff" stroke="#0d99ff" strokeWidth={1.3} />
           <text textAnchor="middle" y="22" fontSize="12" fill="#41627a">
-            지점 도구로 첫 봉우리를 찍으세요
+            {t('지점 도구로 첫 봉우리를 찍으세요')}
           </text>
         </g>
       )}

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { memo, useRef, useState, type ReactNode } from 'react'
 import { MoveHorizontal } from 'lucide-react'
 import { limits, type RoadInput, type SuspensionLabMark as Lab } from '../../../src/physics/suspension/types'
@@ -60,7 +61,7 @@ export function RoadPaper({m, result, time, change, focus}: {
       if (d?.moved) change({[field]:d.value}, d.key)
     }
     return <rect x={x} y={y} width={width} height={height} rx="5" tabIndex={0} role="button"
-      className="lab-target" data-hit={field} aria-label={'그림에서 ' + name + ' 조절'}
+      className="lab-target" data-hit={field} aria-label={t('그림에서 {0} 조절', t(name))}
       onPointerEnter={() => highlight(field)} onPointerLeave={() => { if (!drag.current) highlight(undefined) }}
       onFocus={() => highlight(field)} onBlur={() => highlight(undefined)}
       onPointerDown={e => {
@@ -101,7 +102,7 @@ export function RoadPaper({m, result, time, change, focus}: {
   }
   return (
     <div className="lab-road">
-      <svg viewBox={'0 0 ' + sceneWidth + ' ' + sceneHeight} role="group" aria-label="주행 중인 자동차와 앞바퀴의 용수철·감쇠기 모형">
+      <svg viewBox={'0 0 ' + sceneWidth + ' ' + sceneHeight} role="group" aria-label={t('주행 중인 자동차와 앞바퀴의 용수철·감쇠기 모형')}>
         <VehicleScene m={m} result={result} time={time}>{({top, bottom}) => <>
           {handle('mass', 678, top - 29, 142, 31)}
           {handle('stiffness', 628, top + 2, 118, bottom - top - 3)}
@@ -110,8 +111,8 @@ export function RoadPaper({m, result, time, change, focus}: {
         </>}</VehicleScene>
       </svg>
       <div className="lab-distance" data-active={!!hot}>
-        {hot ? <><MoveHorizontal />{fields[hot][0]} {m[hot]} {fields[hot][1]}</> :
-          <><span>이동 거리</span> {fixed(time * m.speed / 3.6, 1)} m</>}
+        {hot ? <><MoveHorizontal />{t(fields[hot][0])} {m[hot]} {fields[hot][1]}</> :
+          <><span>{t('이동 거리')}</span> {fixed(time * m.speed / 3.6, 1)} m</>}
       </div>
     </div>
   )

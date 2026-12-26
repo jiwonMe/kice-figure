@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { useRef, useState } from 'react'
 import {
   Check,
@@ -58,12 +59,12 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
     place(true)
     try {
       assertFigureSchema({ figureVersion: 1, page: { width: page.width, height: page.height }, marks: [m] })
-      if (!(await apply(m))) throw Error('도판에 반영하지 못했습니다. 삽화는 이 창에 남아 있습니다.')
+      if (!(await apply(m))) throw Error(tr('도판에 반영하지 못했습니다. 삽화는 이 창에 남아 있습니다.'))
       await backup.finish().catch(() => {})
       close()
     } catch (e) {
       place(false)
-      a.warn(e instanceof Error ? e.message : '주석을 확인하세요.')
+      a.warn(e instanceof Error ? e.message : tr('주석을 확인하세요.'))
     }
   }
   async function exit(keep: boolean) {
@@ -77,7 +78,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
       place(false)
       ask(false)
       a.warn(
-        keep && e instanceof Error ? e.message : '저장된 초안을 삭제하지 못했습니다. 잠시 후 다시 시도하세요.',
+        keep && e instanceof Error ? e.message : tr('저장된 초안을 삭제하지 못했습니다. 잠시 후 다시 시도하세요.'),
       )
     }
   }
@@ -200,14 +201,14 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
         }}
       >
         <DialogDescription className="sr-only">
-          새 삽화를 생성하거나 기존 비트맵에 편집 가능한 라벨, 눈금, 보조선을 올립니다.
+          {tr('새 삽화를 생성하거나 기존 비트맵에 편집 가능한 라벨, 눈금, 보조선을 올립니다.')}
         </DialogDescription>
         <input
           hidden
           ref={a.source}
           type="file"
           accept={supported}
-          aria-label="삽화 파일"
+          aria-label={tr('삽화 파일')}
           onChange={(e) => {
             const f = e.target.files?.[0]
             e.target.value = ''
@@ -217,20 +218,20 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
         <header className="art-top">
           <DialogTitle>
             <ImageUp />
-            삽화·주석
+            {tr('삽화·주석')}
           </DialogTitle>
           <div className="art-row">
             <button
-              data-ui-hint="" aria-description="실행 취소"
-              aria-label="삽화 실행 취소"
+              data-ui-hint="" aria-description={tr('실행 취소')}
+              aria-label={tr('삽화 실행 취소')}
               disabled={!s.canUndo || !!a.progress || planning}
               onClick={() => s.step()}
             >
               <Undo2 />
             </button>
             <button
-              data-ui-hint="" aria-description="다시 실행"
-              aria-label="삽화 다시 실행"
+              data-ui-hint="" aria-description={tr('다시 실행')}
+              aria-label={tr('삽화 다시 실행')}
               disabled={!s.canRedo || !!a.progress || planning}
               onClick={() => s.step(false)}
             >
@@ -238,12 +239,12 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
             </button>
           </div>
           {m && !planning && (
-            <nav className="art-segment" aria-label="삽화 보기">
+            <nav className="art-segment" aria-label={tr('삽화 보기')}>
               {(
                 [
-                  ['edit', '편집'],
-                  ['print', '인쇄 미리보기'],
-                  ['original', '그림만'],
+                  ['edit', tr('편집')],
+                  ['print', tr('인쇄 미리보기')],
+                  ['original', tr('그림만')],
                 ] as const
               ).map(([view, t]) => (
                 <button key={view} aria-pressed={s.view === view} onClick={() => s.mode(view)}>
@@ -257,13 +258,13 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
             <button
               className="art-size-toggle"
               data-ui-hint=""
-              aria-label={roomy ? '기본 크기로' : '삽화 창 넓히기'}
+              aria-label={roomy ? tr('기본 크기로') : tr('삽화 창 넓히기')}
               aria-pressed={roomy}
               onClick={() => resize((v) => !v)}
             >
               {roomy ? <Shrink /> : <Expand />}
             </button>
-            <button onClick={leave} data-ui-hint="" aria-description="닫기" aria-label="삽화 닫기">
+            <button onClick={leave} data-ui-hint="" aria-description={tr('닫기')} aria-label={tr('삽화 닫기')}>
               <X />
             </button>
             <button
@@ -272,7 +273,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
               disabled={!m || placing || !!a.progress || !!a.candidate || reviewing}
             >
               <Check />
-              {session.initial ? '변경 적용' : '삽화 넣기'}
+              {session.initial ? tr('변경 적용') : tr('삽화 넣기')}
             </button>
           </div>
         </header>
@@ -282,11 +283,11 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
               <div className="art-switcher art-segment">
                 <button aria-pressed={s.side === 'generate'} onClick={() => s.left('generate')}>
                   <Sparkles />
-                  이미지 생성
+                  {tr('이미지 생성')}
                 </button>
                 <button aria-pressed={s.side === 'layers'} disabled={!m} onClick={() => s.left('layers')}>
                   <Layers />
-                  레이어
+                  {tr('레이어')}
                 </button>
               </div>
             )}
@@ -301,26 +302,26 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
               <>
                 <button className="plan-start" onClick={plan.open}>
                   <Sparkles />
-                  AI 주석 초안
+                  {tr('AI 주석 초안')}
                   <ChevronRight />
                 </button>
                 <InkList s={s} />
               </>
             )}
           </aside>
-          <section className="art-main" aria-label="삽화 작업 공간">
+          <section className="art-main" aria-label={tr('삽화 작업 공간')}>
             {preview ? <InkCanvas s={view} m={preview} page={page} /> : <EmptyArtwork a={a} />}
             {m && s.view === 'edit' && !planning && <InkToolbar s={s} />}
             {reviewing && (
               <div className="note-review">
-                <button onClick={plan.back}>취소</button>
+                <button onClick={plan.back}>{tr('취소')}</button>
                 <button aria-pressed={plan.original} onClick={() => plan.compare(!plan.original)}>
                   <Layers />
-                  {plan.original ? '제안 보기' : '적용 전 보기'}
+                  {plan.original ? tr('제안 보기') : tr('적용 전 보기')}
                 </button>
                 <button className="art-primary" onClick={plan.accept} disabled={!plan.selected.length}>
                   <Check />
-                  {plan.selected.length}개 적용
+                  {tr('{0}개 적용', plan.selected.length)}
                 </button>
               </div>
             )}
@@ -334,16 +335,16 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
         <nav className="art-mobile">
           <button aria-pressed={s.compact === 'left'} onClick={() => s.section('left')}>
             <Layers />
-            {planning ? 'AI 주석' : '이미지·레이어'}
+            {planning ? tr('AI 주석') : tr('이미지·레이어')}
           </button>
           <button aria-pressed={s.compact === 'canvas'} onClick={() => s.section('canvas')}>
             <MousePointer2 />
-            {planning ? '미리보기' : m ? '편집' : '예시·불러오기'}
+            {planning ? tr('미리보기') : m ? tr('편집') : tr('예시·불러오기')}
           </button>
           {m && !planning && (
             <button aria-pressed={s.compact === 'right'} onClick={() => s.section('right')}>
               <SlidersHorizontal />
-              속성
+              {tr('속성')}
             </button>
           )}
         </nav>
@@ -351,7 +352,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
           <div className="art-notice" role="alert">
             <AlertCircle />
             {a.alert}
-            <button data-ui-hint="" aria-label="오류 닫기" onClick={() => a.warn('')}>
+            <button data-ui-hint="" aria-label={tr('오류 닫기')} onClick={() => a.warn('')}>
               <X />
             </button>
           </div>
@@ -365,7 +366,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
         {placing && (
           <div className="art-screen" role="status">
             <div className="art-card">
-              <LoaderCircle className="animate-spin" /> 도판에 반영하는 중…
+              <LoaderCircle className="animate-spin" />{tr(' 도판에 반영하는 중…')}
             </div>
           </div>
         )}
@@ -377,11 +378,11 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
                 <LoaderCircle />
               </div>
               <b>{a.progress}</b>
-              <small>{a.elapsed}초 경과 · 완료되면 직접 검토하세요</small>
+              <small>{tr('{0}초 경과 · 완료되면 직접 검토하세요', a.elapsed)}</small>
               <div className="art-loading" />
               <button onClick={() => a.cancel()}>
                 <Square />
-                중지
+                {tr('중지')}
               </button>
             </div>
           </div>
@@ -390,33 +391,33 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
           <div className="art-screen">
             <div className="art-card art-stack">
               <div className="art-heading">
-                <b>그림 교체</b>
-                <button data-ui-hint="" aria-label="교체 취소" onClick={() => a.show(undefined)}>
+                <b>{tr('그림 교체')}</b>
+                <button data-ui-hint="" aria-label={tr('교체 취소')} onClick={() => a.show(undefined)}>
                   <X />
                 </button>
               </div>
               <div className="art-row">
                 {[m.url, a.candidate.url].map((url, i) => (
                   <figure key={i}>
-                    <img src={url} alt={i ? '새 그림' : '기존 그림'} />
-                    <figcaption>{i ? '새 그림' : '기존 그림'}</figcaption>
+                    <img src={url} alt={i ? tr('새 그림') : tr('기존 그림')} />
+                    <figcaption>{i ? tr('새 그림') : tr('기존 그림')}</figcaption>
                   </figure>
                 ))}
               </div>
               <p>
-                주석을 유지하면 새 그림의 같은 비율 위치에 놓입니다. 물체가 이동했다면 지시선 끝을 옮겨 주세요.
+                {tr('주석을 유지하면 새 그림의 같은 비율 위치에 놓입니다. 물체가 이동했다면 지시선 끝을 옮겨 주세요.')}
               </p>
               <div className="art-row">
                 <button className="art-subtle" onClick={() => a.show(undefined)}>
-                  취소
+                  {tr('취소')}
                 </button>
                 {m.notes.length > 0 && (
                   <button className="art-subtle" onClick={() => a.accept(false)}>
-                    주석 비우기
+                    {tr('주석 비우기')}
                   </button>
                 )}
                 <button className="art-primary" onClick={() => a.accept(true)}>
-                  {m.notes.length ? '주석 유지하고 교체' : '그림 교체'}
+                  {m.notes.length ? tr('주석 유지하고 교체') : tr('그림 교체')}
                 </button>
               </div>
             </div>
@@ -424,25 +425,25 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
         )}
         {confirm && (
           <div className="art-screen">
-            <div className="art-card art-stack" role="alertdialog" aria-label="편집 종료">
-              <b>삽화 편집을 마칠까요?</b>
+            <div className="art-card art-stack" role="alertdialog" aria-label={tr('편집 종료')}>
+              <b>{tr('삽화 편집을 마칠까요?')}</b>
               <p>
-                버리면 이 창에서 편집한 삽화와 임시 저장한 초안이 삭제됩니다.
-                {a.progress && ' 실행 중인 요청은 중지해도 요금이 발생할 수 있습니다.'}
+                {tr('버리면 이 창에서 편집한 삽화와 임시 저장한 초안이 삭제됩니다.')}
+                {a.progress && tr(' 실행 중인 요청은 중지해도 요금이 발생할 수 있습니다.')}
               </p>
               {backup.dirty && !a.progress && (
                 <button className="art-subtle" disabled={placing} onClick={() => void exit(true)}>
-                  초안으로 남기고 닫기
+                  {tr('초안으로 남기고 닫기')}
                 </button>
               )}
-              {reviewing && <small>아직 넣지 않은 AI 주석 제안은 초안에 포함되지 않습니다.</small>}
+              {reviewing && <small>{tr('아직 넣지 않은 AI 주석 제안은 초안에 포함되지 않습니다.')}</small>}
               <div className="art-row">
                 <button autoFocus className="art-primary" onClick={() => ask(false)}>
                   <ChevronLeft />
-                  계속 편집
+                  {tr('계속 편집')}
                 </button>
                 <button className="art-danger" disabled={placing} onClick={() => void exit(false)}>
-                  버리고 닫기
+                  {tr('버리고 닫기')}
                 </button>
               </div>
             </div>

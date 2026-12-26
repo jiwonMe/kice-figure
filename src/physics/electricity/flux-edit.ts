@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {FieldLine, FieldLinesMark, FluxAnchor} from "./flux-types.js";
 import type {DiagramPoint} from "../../graphics/diagram-types.js";
 import {fluxLayout, otherPole, reflections} from "./flux-geometry.js";
@@ -101,8 +102,8 @@ export function fluxSheet(m: FieldLinesMark, base: Path) {
     ],
     (lines) => {
       for (const c of lines) {
-        if ((c.at ?? 0) < 0 || (c.at ?? 0) > 1) throw Error("화살촉 위치는 0부터 1까지입니다.");
-        if ((c.headSize ?? 1) <= 0 || (c.strokeWidth ?? 1) <= 0) throw Error("화살촉 크기와 선 굵기는 양수입니다.");
+        if ((c.at ?? 0) < 0 || (c.at ?? 0) > 1) throw Error(t('화살촉 위치는 0부터 1까지입니다.'));
+        if ((c.headSize ?? 1) <= 0 || (c.strokeWidth ?? 1) <= 0) throw Error(t('화살촉 크기와 선 굵기는 양수입니다.'));
       }
     },
   );

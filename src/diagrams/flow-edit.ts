@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {degrees} from "../earth/orbit-geometry.js";
 import {directionOf} from "../graphics/diagram-vector.js";
 import {flowLayout, circularLink, sideAxis, sideSign, flowSides, type FlowFrame} from "./flow-geometry.js";
@@ -200,15 +201,15 @@ export function flowSheets(m: FlowDiagramMark, path: Path) {
             y = row + j,
             n = next[y],
             where = address(y, x);
-          if (!n || x > 5) throw Error(where + " 도형을 먼저 추가하세요.");
+          if (!n || x > 5) throw Error(tr('{0} 도형을 먼저 추가하세요.', where));
           if (x === 0) {
-            if (raw !== n.id) throw Error(where + " ID는 변경할 수 없습니다.");
+            if (raw !== n.id) throw Error(tr('{0} ID는 변경할 수 없습니다.', where));
           } else if (x === 1) {
             if (raw) n.label = {...n.label, text: raw};
             else delete n.label;
           } else {
             if (!raw.trim() || !Number.isFinite(+raw) || (x > 3 && +raw <= 0))
-              throw Error(where + " 올바른 위치 또는 크기를 입력하세요.");
+              throw Error(tr('{0} 올바른 위치 또는 크기를 입력하세요.', where));
             n[(["x", "y", "width", "height"] as const)[x - 2]] = +raw;
           }
         }),
@@ -232,14 +233,14 @@ export function flowSheets(m: FlowDiagramMark, path: Path) {
             y = row + j,
             e = next[y],
             where = address(y, x);
-          if (!e || x > 3) throw Error(where + " 연결선을 먼저 추가하세요.");
+          if (!e || x > 3) throw Error(tr('{0} 연결선을 먼저 추가하세요.', where));
           if (x === 0) {
-            if (e.id !== raw) throw Error(where + " ID는 변경할 수 없습니다.");
+            if (e.id !== raw) throw Error(tr('{0} ID는 변경할 수 없습니다.', where));
           } else if (x === 3) {
             if (raw) e.label = {...e.label, text: raw};
             else delete e.label;
           } else {
-            if (!m.nodes.some((q) => q.id === raw)) throw Error(where + " 도형 ID를 입력하세요.");
+            if (!m.nodes.some((q) => q.id === raw)) throw Error(tr('{0} 도형 ID를 입력하세요.', where));
             e[x === 1 ? "from" : "to"] = raw;
           }
         }),

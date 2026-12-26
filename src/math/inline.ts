@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import svgpath from "svgpath";
 import type {MathDiagramMark, MathScene, VectorShape} from "./types.js";
 import {quote} from "./source.js";
@@ -34,7 +35,7 @@ export type FormulaLoader = (raw: string) => MathScene;
 export function formulaInk(value: string, box: FormulaBox, load?: FormulaLoader): VectorShape[] {
   const scene = load?.(value) ?? mathScene(formulaMark(value));
   const ink = scene.singleLabel;
-  if (!ink || !scene.items.length) throw new Error("조판할 수식을 확인하세요.");
+  if (!ink || !scene.items.length) throw new Error(t('조판할 수식을 확인하세요.'));
   // Single-label frames have a fixed print scale. The two engines supply
   // distinct em metrics. Shrink uniformly to keep tall fractions in the cell.
   const scale = Math.min(

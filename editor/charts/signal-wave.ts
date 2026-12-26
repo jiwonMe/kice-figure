@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { PeriodicTrace } from '../../src/charts/signal-types'
 import { waveLimits } from '../../src/charts/signal-edit'
 import type { signalLayout } from '../../src/charts/signal-geometry'
@@ -50,7 +51,7 @@ export function waveControls(s: PeriodicTrace, f: Layout, i: number, p: Path, sh
   marks.push({
     ...project(x, offset + amplitude * factor),
     ...props,
-    label: s.id + ' 진폭',
+    label: tr('{0} 진폭', s.id),
     cursor: 'ns-resize',
     visual: { kind: 'waveHeight', height: Math.abs(height), sign: Math.sign(factor * uy), amplitude },
     drag: (_, v) => [[[...p, 'amplitude'], Math.max(0, precise(amplitude + v / (factor * uy)))]],
@@ -63,7 +64,7 @@ export function waveControls(s: PeriodicTrace, f: Layout, i: number, p: Path, sh
   marks.push({
     ...bracket,
     ...props,
-    label: s.id + ' 주기',
+    label: tr('{0} 주기', s.id),
     cursor: 'ew-resize',
     visual: { kind: 'wavePeriod', length: width * Math.abs(ux), sign: signX, period: L, fraction },
     drag: (dx) => [[[...p, 'period'], Math.max(minPeriod, precise(L + (2 * dx) / (ux * fraction)))]],
@@ -71,7 +72,7 @@ export function waveControls(s: PeriodicTrace, f: Layout, i: number, p: Path, sh
   for (const key of ['start', 'end'] as const) {
     const a = key === 'start',
       t = s[key],
-      name = a ? ' 시작' : ' 끝'
+      name = a ? tr(' 시작') : tr(' 끝')
     marks.push({
       ...project(t, y(t)),
       ...props,

@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {TableCell} from "../../charts/table-types.js";
 import type {SignalKnot, SignalPlotMark} from "../../charts/signal-types.js";
 import {normalRows, probabilityTable} from "../../probability/distribution.js";
@@ -44,18 +45,18 @@ export const normal = defineTool({
   draw({show, z, digits, interval}) {
     const graph = show !== "table",
       table = show !== "curve";
-    ensure(!table || z.length, "표에 넣을 z값을 지정하세요.");
+    ensure(!table || z.length, tr('표에 넣을 z값을 지정하세요.'));
     ensure(
       !table || z.every((x, i) => x >= 0 && x <= 8 && clean(x) === x && (!i || x > z[i - 1])),
-      "표의 z값은 0~8 사이에서 소수 여섯째 자리까지 오름차순으로 입력하세요.",
+      tr('표의 z값은 0~8 사이에서 소수 여섯째 자리까지 오름차순으로 입력하세요.'),
     );
-    ensure(!interval.length || graph, "음영 구간을 지정하려면 곡선을 켜세요.");
+    ensure(!interval.length || graph, tr('음영 구간을 지정하려면 곡선을 켜세요.'));
     ensure(
       !interval.length ||
         (interval.length === 2 &&
           interval[0] < interval[1] &&
           interval.every((x) => Math.abs(x) <= 3.2 && clean(x) === x)),
-      "음영 시작과 끝은 −3.2~3.2 안의 서로 다른 두 값으로 입력하세요.",
+      tr('음영 시작과 끝은 −3.2~3.2 안의 서로 다른 두 값으로 입력하세요.'),
     );
     const checks: string[] = [],
       marks = [];
@@ -71,7 +72,7 @@ export const normal = defineTool({
         Infinity,
       );
       const unitX = Math.max(53, 1 / gap);
-      ensure(unitX < 105, "음영 경계와 평균의 눈금이 겹칩니다. 두 눈금의 간격을 넓히세요.");
+      ensure(unitX < 105, tr('음영 경계와 평균의 눈금이 겹칩니다. 두 눈금의 간격을 넓히세요.'));
       const m: SignalPlotMark = {
         type: "signalPlot",
         name: "표준정규분포곡선",
@@ -125,7 +126,7 @@ function cell(raw: string) {
   const text = raw.replaceAll("−", "-").replace(/\s/g, "");
   const fraction = /^(-?\d{1,4})\/(\d{1,4})$/.exec(text);
   if (fraction) {
-    ensure(+fraction[2] > 0, "분모에 0을 쓸 수 없습니다.");
+    ensure(+fraction[2] > 0, tr('분모에 0을 쓸 수 없습니다.'));
     return {
       cell: {fraction: [fraction[1], fraction[2]]} as TableCell,
       number: +fraction[1] / +fraction[2],
@@ -135,10 +136,10 @@ function cell(raw: string) {
   if (text === "?" || !text) return {cell: "", width: 56};
   ensure(
     /^-?(?:\d+(?:\.\d+)?|(?:\d+)?[a-zA-Z](?:\^\d)?)(?:[+-](?:\d+|\d*[a-zA-Z]))?$/.test(text),
-    "정수, 소수, 분수(1/3), 기호(a, 2k, 1−p) 또는 빈칸(?)을 입력하세요.",
+    tr('정수, 소수, 분수(1/3), 기호(a, 2k, 1−p) 또는 빈칸(?)을 입력하세요.'),
   );
   const n = Number(text);
-  ensure(Number.isFinite(n) || /[a-z]/i.test(text), "수로만 된 식은 값을 계산해 입력하세요.");
+  ensure(Number.isFinite(n) || /[a-z]/i.test(text), tr('수로만 된 식은 값을 계산해 입력하세요.'));
   return {
     cell: "$" + text + "$",
     number: Number.isFinite(n) ? n : undefined,
@@ -161,17 +162,17 @@ export const discrete = defineTool({
     total: flag("합계 열 표시", true),
   },
   draw({symbol, outcomes, probabilities, total}) {
-    ensure(/^[a-z]$/i.test(symbol), "확률변수는 영문 한 글자로 적으세요.");
-    ensure(probabilities.length === outcomes.length, "값과 확률의 개수를 맞춰 주세요.");
+    ensure(/^[a-z]$/i.test(symbol), tr('확률변수는 영문 한 글자로 적으세요.'));
+    ensure(probabilities.length === outcomes.length, tr('값과 확률의 개수를 맞춰 주세요.'));
     const top = outcomes.map(cell),
       bottom = probabilities.map(cell);
     const present = top.filter((v) => v.cell !== "").map((v) => v.number ?? v.cell);
-    ensure(new Set(present).size === present.length, "각 확률변수의 값은 한 번만 입력하세요.");
+    ensure(new Set(present).size === present.length, tr('각 확률변수의 값은 한 번만 입력하세요.'));
     const all = bottom.every((v) => v.number !== undefined);
     const sum = bottom.reduce((v, t) => v + (t.number ?? 0), 0);
     ensure(
       bottom.every((v) => (v.number ?? 0) >= 0) && sum <= 1.0000001 && (!all || Math.abs(sum - 1) < 1e-7),
-      "각 확률은 0 이상이고 전체 확률의 합은 1이어야 합니다.",
+      tr('각 확률은 0 이상이고 전체 확률의 합은 1이어야 합니다.'),
     );
     const t = probabilityTable("distributionTable", 0, 0, 1);
     const sizes = [106, ...top.map((item, i) => Math.max(item.width, bottom[i].width)), ...(total ? [66] : [])];

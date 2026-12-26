@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { ExamCardMark } from '../../src/diagrams/card-types'
 import { cardDock, dockGrip, moveDock } from '../../src/diagrams/card-dock'
 import { adjustTitleGap, cardLayout } from '../../src/diagrams/card-layout'
@@ -20,7 +21,7 @@ export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
   out.push({
     x: 0,
     y: 0,
-    label: '설명 상자 이동',
+    label: t('설명 상자 이동'),
     cursor: 'move',
     focus: 'body',
     visual: { kind: 'annotation', width, height },
@@ -37,13 +38,13 @@ export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
     out.push({
       x: point.x,
       y: point.y,
-      label: '설명 지시점',
+      label: t('설명 지시점'),
       cursor: 'crosshair',
       focus: 'pointer',
       visual: {
         kind: 'cardGrip',
         part: 'pointer',
-        tip: '지시선 끝 이동 · Shift 15°씩',
+        tip: t('지시선 끝 이동 · Shift 15°씩'),
         radius: point.radius ?? 3.25,
         value: round(Math.hypot(point.x, point.y)) + ' px',
       },
@@ -65,13 +66,13 @@ export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
     out.push({
       x: badge.x,
       y: badge.y,
-      label: '순서 번호 이동',
+      label: t('순서 번호 이동'),
       cursor: 'move',
       focus: 'badge',
       visual: {
         kind: 'cardGrip',
         part: 'badge',
-        tip: '번호 이동 · Shift로 가장 가까운 모서리에 맞춤',
+        tip: t('번호 이동 · Shift로 가장 가까운 모서리에 맞춤'),
         radius: badge.r,
         value: m.badge!,
       },
@@ -85,7 +86,7 @@ export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
     out.push({
       x,
       y,
-      label: '제목 아래 간격',
+      label: t('제목 아래 간격'),
       cursor: 'ns-resize',
       focus: 'body',
       handlesAlt: true,
@@ -94,7 +95,7 @@ export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
         part: 'heading',
         radius: gap,
         value: String(round(gap)),
-        tip: '위아래로 끌어 제목 간격 · Shift 정수 · Alt 초기화',
+        tip: t('위아래로 끌어 제목 간격 · Shift 정수 · Alt 초기화'),
       },
       drag: (_dx, dy, shift, _precise, alt) => [[base, adjustTitleGap(m, box.fs, dy, !!shift, alt)]],
     })
@@ -104,7 +105,7 @@ export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
       x: (sign * width) / 2,
       y: 0,
       cursor: 'ew-resize',
-      label: sign < 0 ? '카드 왼쪽 너비' : '카드 오른쪽 너비',
+      label: sign < 0 ? t('카드 왼쪽 너비') : t('카드 오른쪽 너비'),
       focus: 'body',
       visual: { kind: 'deviceEdge', angle: sign < 0 ? 180 : 0, value: width },
       drag: (dx, _dy, _shift, _precise, alt) => {
@@ -128,7 +129,7 @@ export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
     x: 0,
     y: height / 2,
     cursor: 'ns-resize',
-    label: '카드 최소 높이',
+    label: t('카드 최소 높이'),
     focus: 'body',
     visual: { kind: 'deviceEdge', angle: 90, value: height },
     drag: (_, dy) => [[[...base, 'height'], Math.max(1, round(height + 2 * dy))]],
@@ -138,13 +139,13 @@ export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
     x: width / 2 - radius - 6,
     y: -height / 2 + radius + 6,
     cursor: 'nesw-resize',
-    label: '카드 모서리 반경',
+    label: t('카드 모서리 반경'),
     focus: 'body',
     visual: {
       kind: 'cardGrip',
       part: 'corner',
       radius,
-      tip: '안으로 끌어 모서리를 둥글게',
+      tip: t('안으로 끌어 모서리를 둥글게'),
       value: round(radius) + ' px',
     },
     drag: (dx, dy) => [
@@ -163,14 +164,14 @@ export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
         x: (point.x + dock.x) / 2 + (dock.vertical ? 0 : offset),
         y: (point.y + dock.y) / 2 + (dock.vertical ? offset : 0),
         cursor: dock.vertical ? 'ns-resize' : 'ew-resize',
-        label: '말풍선 꼬리 휘기',
+        label: t('말풍선 꼬리 휘기'),
         focus: 'attachment',
         visual: {
           kind: 'cardGrip',
           part: 'bend',
           radius: 4,
           angle: dock.vertical ? 90 : 0,
-          tip: '드래그해 꼬리 휘기 · Shift 5씩 · Alt 직선',
+          tip: t('드래그해 꼬리 휘기 · Shift 5씩 · Alt 직선'),
           value: round(bend) + ' px',
         },
         drag: (dx, dy, shift, _fine, alt) => {
@@ -183,7 +184,7 @@ export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
     out.push({
       x,
       y,
-      label: '지시선 연결 위치',
+      label: t('지시선 연결 위치'),
       cursor: 'grab',
       focus: 'attachment',
       visual: {
@@ -191,7 +192,7 @@ export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
         part: 'dock',
         radius: 4,
         angle,
-        tip: '변을 따라 옮기기 · Shift ¼씩 · Alt 자동',
+        tip: t('변을 따라 옮기기 · Shift ¼씩 · Alt 자동'),
         value: round(dock.at * 100) + '%',
       },
       drag: (dx, dy, shift, _precise, alt) => [

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { Slider } from '@/components/ui/slider'
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ScanLine, PenTool, HardDrive, Columns2, Eye, EyeOff, Image, Images, Layers2, Maximize, Minus, Plus, X } from 'lucide-react'
@@ -31,7 +32,7 @@ export const initialReference = (source: ReferenceImage): Reference => ({
 
 export async function readReference(file: File): Promise<ReferenceImage> {
   if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type))
-    throw new Error('PNG, JPEG 또는 WebP 파일을 선택하세요.')
+    throw new Error(t('PNG, JPEG 또는 WebP 파일을 선택하세요.'))
   const src = URL.createObjectURL(file)
   try {
     const image = new window.Image()
@@ -46,7 +47,7 @@ export async function readReference(file: File): Promise<ReferenceImage> {
     }
   } catch {
     URL.revokeObjectURL(src)
-    throw new Error('이미지를 열 수 없습니다.')
+    throw new Error(t('이미지를 열 수 없습니다.'))
   }
 }
 
@@ -81,53 +82,53 @@ export function CanvasSpace({
         </Suspense>
       )}
       {overlay && outline ? (
-        <div className="reference-tools" role="toolbar" aria-label="윤곽 따기">
+        <div className="reference-tools" role="toolbar" aria-label={t('윤곽 따기')}>
           <OutlineTools key={page.width + 'x' + page.height} image={outline} page={page} insert={insert} close={() => select(undefined)} />
         </div>
       ) : r && (
-        <div className="reference-tools" role="toolbar" aria-label="참조 이미지">
+        <div className="reference-tools" role="toolbar" aria-label={t('참조 이미지')}>
           <button
             className="source-name"
             onClick={replace}
-            data-ui-hint="" aria-description={r.name + ' · 다른 원본 선택'}
-            aria-label="다른 원본 선택"
+            data-ui-hint="" aria-description={t('{0} · 다른 원본 선택', r.name)}
+            aria-label={t('다른 원본 선택')}
           >
             <Images />
             <span>{r.caption ?? r.name}</span>
           </button>
           <div className="reference-modes">
             <button
-              aria-label="나란히"
-              data-ui-hint="" aria-description="원본과 작업물을 나란히 보기"
+              aria-label={t('나란히')}
+              data-ui-hint="" aria-description={t('원본과 작업물을 나란히 보기')}
               aria-pressed={!r.hidden && r.mode === 'beside'}
               onClick={() => patch({ mode: 'beside', hidden: false })}
             >
               <Columns2 />
-              <span>나란히</span>
+              <span>{t('나란히')}</span>
             </button>
             <button
-              aria-label="겹치기"
-              data-ui-hint="" aria-description="작업물 위에 원본 겹치기"
+              aria-label={t('겹치기')}
+              data-ui-hint="" aria-description={t('작업물 위에 원본 겹치기')}
               aria-pressed={!r.hidden && r.mode === 'trace'}
               onClick={() => patch({ mode: 'trace', hidden: false })}
             >
               <Layers2 />
-              <span>겹치기</span>
+              <span>{t('겹치기')}</span>
             </button>
           </div>
-          <button className="trace-launch" data-ui-hint="" aria-description="원본에서 그래프의 선과 점 따기" aria-label="그래프 따기" onClick={() => trace(true)}>
-            <ScanLine /><span>그래프 따기</span>
+          <button className="trace-launch" data-ui-hint="" aria-description={t('원본에서 그래프의 선과 점 따기')} aria-label={t('그래프 따기')} onClick={() => trace(true)}>
+            <ScanLine /><span>{t('그래프 따기')}</span>
           </button>
           {overlay && (
-            <button className="trace-launch" aria-label="윤곽 따기" data-ui-hint="" aria-description="원본의 한 부분을 편집 가능한 펜 경로로 따기"
+            <button className="trace-launch" aria-label={t('윤곽 따기')} data-ui-hint="" aria-description={t('원본의 한 부분을 편집 가능한 펜 경로로 따기')}
               onClick={() => select(pair.current?.querySelector<HTMLImageElement>('.trace-image') ?? undefined)}>
-              <PenTool /><span>윤곽 따기</span>
+              <PenTool /><span>{t('윤곽 따기')}</span>
             </button>
           )}
           {overlay && (
-            <label data-ui-hint="원본 불투명도">
+            <label data-ui-hint={t('원본 불투명도')}>
               <Slider
-                aria-label="원본 불투명도"
+                aria-label={t('원본 불투명도')}
                 min={0}
                 max={100}
                 step={1}
@@ -139,8 +140,8 @@ export function CanvasSpace({
             </label>
           )}
           <button
-            data-ui-hint="" aria-description={(r.hidden ? '원본 표시' : '원본 숨기기') + ' (Shift R)'}
-            aria-label={r.hidden ? '원본 표시' : '원본 숨기기'}
+            data-ui-hint="" aria-description={(r.hidden ? t('원본 표시') : t('원본 숨기기')) + ' (Shift R)'}
+            aria-label={r.hidden ? t('원본 표시') : t('원본 숨기기')}
             aria-pressed={r.hidden}
             onClick={() => patch({ hidden: !r.hidden })}
           >
@@ -149,16 +150,16 @@ export function CanvasSpace({
           {r.local && (
             <button
               className="keep-original"
-              aria-label="원본 이미지도 브라우저에 저장"
+              aria-label={t('원본 이미지도 브라우저에 저장')}
               aria-pressed={!!r.keep}
-              data-ui-hint="" aria-description={r.keep ? '원본 이미지 자동 저장 끄기' : '이 원본 이미지도 브라우저에 자동 저장'}
+              data-ui-hint="" aria-description={r.keep ? t('원본 이미지 자동 저장 끄기') : t('이 원본 이미지도 브라우저에 자동 저장')}
               onClick={() => patch({ keep: !r.keep })}
             >
               <HardDrive />
-              <span>{r.keep ? '원본 포함' : '원본도 저장'}</span>
+              <span>{r.keep ? t('원본 포함') : t('원본도 저장')}</span>
             </button>
           )}
-          <button data-ui-hint="" aria-label="원본 닫기" onClick={() => change()}>
+          <button data-ui-hint="" aria-label={t('원본 닫기')} onClick={() => change()}>
             <X />
           </button>
         </div>
@@ -201,7 +202,7 @@ function ReferencePane({ source, visible }: { source: ReferenceImage; visible: b
       <div
         className="reference-image"
         ref={area}
-        data-ui-hint="휠로 확대 · 드래그로 이동 · 더블클릭으로 맞추기"
+        data-ui-hint={t('휠로 확대 · 드래그로 이동 · 더블클릭으로 맞추기')}
         onPointerDown={(e) => {
           if (e.button !== 0 || !e.isPrimary) return
           e.currentTarget.setPointerCapture(e.pointerId)
@@ -217,23 +218,23 @@ function ReferencePane({ source, visible }: { source: ReferenceImage; visible: b
         <img
           draggable={false}
           src={source.src}
-          alt={source.name + ' 원본'}
+          alt={t('{0} 원본', source.name)}
           style={{ transform: 'translate(' + pose.x + 'px,' + pose.y + 'px) scale(' + pose.z + ')' }}
         />
       </div>
       <div className="reference-info">
         <Image />
-        원본
+        {t('원본')}
         <span>
           {source.width} × {source.height}
         </span>
-        <button data-ui-hint="" aria-label="원본 축소" onClick={() => zoom(0.8)}>
+        <button data-ui-hint="" aria-label={t('원본 축소')} onClick={() => zoom(0.8)}>
           <Minus />
         </button>
-        <button data-ui-hint="" aria-label="원본 맞추기" onClick={() => set(home)}>
+        <button data-ui-hint="" aria-label={t('원본 맞추기')} onClick={() => set(home)}>
           <Maximize />
         </button>
-        <button data-ui-hint="" aria-label="원본 확대" onClick={() => zoom(1.25)}>
+        <button data-ui-hint="" aria-label={t('원본 확대')} onClick={() => zoom(1.25)}>
           <Plus />
         </button>
       </div>

@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {categoryKey} from "./categories/key.js";
 import {overviewMap, detailMap} from "./world-enlargement.js";
 import {cornerOf, insideFrame, windowMat} from "./enlargement-frame.js";
@@ -275,33 +276,33 @@ export function labelIssues(m: MapObject, items: MapItem[]) {
     if (style) {
       const charts = view.items.flatMap((q) => (q.pin?.pie ? [{q, b: pieFootprint(style, q.pin.pie, q)}] : []));
       for (const [i, {q, b}] of charts.entries()) {
-        if (view.keys.some((k) => touches(b, k))) add(q.id, "범례·축척 겹침");
-        if (view.windows.some((k) => touches(b, k))) add(q.id, "확대도에 가림");
-        if (view.clipped && overflow(view, b.box) > q.size * 0.08) add(q.id, "도곽 밖");
+        if (view.keys.some((k) => touches(b, k))) add(q.id, tr("범례·축척 겹침"));
+        if (view.windows.some((k) => touches(b, k))) add(q.id, tr("확대도에 가림"));
+        if (view.clipped && overflow(view, b.box) > q.size * 0.08) add(q.id, tr("도곽 밖"));
         for (let j = 0; j < i; j++)
           if (chartsTouch(b, charts[j].b)) {
-            add(q.id, "원그래프 겹침");
-            add(charts[j].q.id, "원그래프 겹침");
+            add(q.id, tr("원그래프 겹침"));
+            add(charts[j].q.id, tr("원그래프 겹침"));
           }
         boxes.forEach((box, j) => {
-          if (touches(b, box)) add(labels[j].id, "원그래프 겹침");
+          if (touches(b, box)) add(labels[j].id, tr("원그래프 겹침"));
         });
       }
     }
     for (const [i, item] of labels.entries()) {
       const b = boxes[i];
-      if (item.row.card && !item.pin?.card?.coordinates && !item.row.label?.trim()) add(item.id, "빈 설명 카드");
-      if ((!item.row.card || view.clipped) && overflow(view, b) > item.size * 0.08) add(item.id, "도곽 밖");
-      if (view.windows.some((q) => overlap(q, b))) add(item.id, "확대도에 가림");
-      if (view.keys.some((l) => overlap(l, b))) add(item.id, "범례·축척 겹침");
+      if (item.row.card && !item.pin?.card?.coordinates && !item.row.label?.trim()) add(item.id, tr("빈 설명 카드"));
+      if ((!item.row.card || view.clipped) && overflow(view, b) > item.size * 0.08) add(item.id, tr("도곽 밖"));
+      if (view.windows.some((q) => overlap(q, b))) add(item.id, tr("확대도에 가림"));
+      if (view.keys.some((l) => overlap(l, b))) add(item.id, tr("범례·축척 겹침"));
       for (let j = 0; j < i; j++) {
         if (overlap(b, boxes[j]) > item.size ** 2 * 0.015) {
-          add(item.id, "글자 겹침");
-          add(labels[j].id, "글자 겹침");
+          add(item.id, tr("글자 겹침"));
+          add(labels[j].id, tr("글자 겹침"));
         }
         if (item.row.label && labels[j].row.label === item.row.label) {
-          add(item.id, "기호 중복");
-          add(labels[j].id, "기호 중복");
+          add(item.id, tr("기호 중복"));
+          add(labels[j].id, tr("기호 중복"));
         }
       }
     }

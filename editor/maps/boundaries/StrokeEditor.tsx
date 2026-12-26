@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useState } from 'react'
 import { ChevronDown, Plus, Minus, RotateCcw } from 'lucide-react'
 import type { MapBoundaryStyle } from '../../../src/maps/world-types'
@@ -7,13 +8,13 @@ import { Measure, Swatch, Toggle } from '../MapInputs'
 import './stroke.css'
 
 const titles: Record<DashKind, string> = {
-  solid: '실선',
-  dot: '점선',
-  dash: '파선',
-  long: '긴 파선',
-  dashDot: '일점쇄선',
-  dashTwoDots: '이점쇄선',
-  double: '이중선',
+  solid: t('실선'),
+  dot: t('점선'),
+  dash: t('파선'),
+  long: t('긴 파선'),
+  dashDot: t('일점쇄선'),
+  dashTwoDots: t('이점쇄선'),
+  double: t('이중선'),
 }
 
 export function StrokePreview({
@@ -75,20 +76,20 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
   return (
     <div className="mb-edit">
       <div className="mb-style-head">
-        <div className="mb-paper" data-ui-hint="선 모양 미리보기">
+        <div className="mb-paper" data-ui-hint={t('선 모양 미리보기')}>
           <StrokePreview ink={ink} zoom={width} />
         </div>
         {reset && (
           <button
             onClick={reset}
-            aria-label={name + ' 모양 초기화'}
-            data-ui-hint="" aria-description={selected ? '선택한 선에 기본 설정 사용' : '선 모양 초기화'}
+            aria-label={t('{0} 모양 초기화', name)}
+            data-ui-hint="" aria-description={selected ? t('선택한 선에 기본 설정 사용') : t('선 모양 초기화')}
           >
             <RotateCcw />
           </button>
         )}
       </div>
-      <div className="mb-presets" role="group" aria-label={name + ' 모양'}>
+      <div className="mb-presets" role="group" aria-label={t('{0} 모양', name)}>
         {dashKinds.map((kind) => {
           const base = { ...ink, stroke: '#eeeeee', strokeWidth: 1, opacity: 1, casing: undefined }
           const sample = { ...base, ...dashPreset(kind, base) }
@@ -110,9 +111,9 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
         })}
       </div>
       <div className="ms-row mb-color">
-        <Swatch label={name + ' 색'} color={ink.stroke} change={(stroke) => patch({ stroke }, 'color')} />
+        <Swatch label={t('{0} 색', name)} color={ink.stroke} change={(stroke) => patch({ stroke }, 'color')} />
         <Measure
-          name={name + ' 굵기'}
+          name={t('{0} 굵기', name)}
           min={0.05}
           max={32}
           step={0.05}
@@ -120,7 +121,7 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
           onChange={(strokeWidth, k) => patch({ strokeWidth }, k)}
         />
         <Measure
-          name="불투명도"
+          name={t('불투명도')}
           unit="%"
           value={+(ink.opacity * 100).toFixed(1)}
           min={0}
@@ -131,7 +132,7 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
       </div>
       <div className="ms-row">
         <Toggle checked={!!dash.length} change={(on) => patch({ dash: on ? [2, 1.5] : [] })}>
-          점선
+          {t('점선')}
         </Toggle>
         <Toggle
           checked={lined}
@@ -143,7 +144,7 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
             })
           }
         >
-          바깥 테두리
+          {t('바깥 테두리')}
         </Toggle>
       </div>
       {!!dash.length && (
@@ -151,7 +152,7 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
           {Array.from({ length: Math.ceil(values.length / 2) }, (_, i) => (
             <div className="ms-row" key={i}>
               <Measure
-                name={i ? '선 길이 ' + (i + 1) : '선 길이'}
+                name={i ? t('선 길이 {0}', (i + 1)) : t('선 길이')}
                 value={values[i * 2]}
                 min={0.01}
                 max={500}
@@ -159,7 +160,7 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
                 onChange={(v, k) => patch({ dash: changeDash(dash, i * 2, v) }, k)}
               />
               <Measure
-                name={i ? '선 간격 ' + (i + 1) : '선 간격'}
+                name={i ? t('선 간격 {0}', (i + 1)) : t('선 간격')}
                 value={values[i * 2 + 1] ?? values[i * 2]}
                 min={0.01}
                 max={500}
@@ -170,23 +171,23 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
           ))}
           <div className="ms-row mb-repeat">
             <Measure
-              name="시작 위치"
+              name={t('시작 위치')}
               value={ink.dashOffset}
               min={-1000}
               max={1000}
               onChange={(dashOffset, k) => patch({ dashOffset }, k)}
             />
             <button
-              data-ui-hint="" aria-description="마지막 선과 간격 삭제"
-              aria-label="점선 구간 삭제"
+              data-ui-hint="" aria-description={t('마지막 선과 간격 삭제')}
+              aria-label={t('점선 구간 삭제')}
               disabled={values.length <= 2}
               onClick={() => patch({ dash: values.slice(0, -2) })}
             >
               <Minus />
             </button>
             <button
-              data-ui-hint="" aria-description="선과 간격 추가"
-              aria-label="점선 구간 추가"
+              data-ui-hint="" aria-description={t('선과 간격 추가')}
+              aria-label={t('점선 구간 추가')}
               disabled={values.length > 14}
               onClick={() => patch({ dash: [...values, values[0], values[1]] })}
             >
@@ -199,12 +200,12 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
         <>
           <div className="ms-row">
             <Swatch
-              label="테두리 색"
+              label={t('테두리 색')}
               color={halo.stroke}
               change={(stroke) => patch({ casing: { ...halo, stroke } }, 'casing-color')}
             />
             <Measure
-              name="테두리 굵기"
+              name={t('테두리 굵기')}
               min={0.05}
               max={32}
               step={0.05}
@@ -214,28 +215,28 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
           </div>
           {!!dash.length && (
             <Toggle checked={!!halo.solid} change={(solid) => patch({ casing: { ...halo, solid } })}>
-              점선 간격에도 테두리 유지
+              {t('점선 간격에도 테두리 유지')}
             </Toggle>
           )}
         </>
       )}
       <button className="mb-more" aria-expanded={advanced} onClick={() => show(!advanced)}>
-        <ChevronDown />선 끝과 꺾임
+        <ChevronDown />{t('선 끝과 꺾임')}
       </button>
       {advanced && (
         <>
-          <div className="mb-options" role="group" aria-label={name + ' 끝 모양'}>
+          <div className="mb-options" role="group" aria-label={t('{0} 끝 모양', name)}>
             {(
               [
-                ['butt', '직각'],
-                ['round', '둥글게'],
-                ['square', '돌출'],
+                ['butt', t('직각')],
+                ['round', t('둥글게')],
+                ['square', t('돌출')],
               ] as const
             ).map(([cap, label]) => (
               <button
                 key={cap}
                 data-ui-hint=""
-                aria-label={'선 끝 ' + label}
+                aria-label={t('선 끝 {0}', label)}
                 aria-pressed={ink.cap === cap}
                 onClick={() => patch({ cap })}
               >
@@ -247,18 +248,18 @@ export function StrokeEditor({ name, ink, patch, reset, selected }: Props) {
               </button>
             ))}
           </div>
-          <div className="mb-options" role="group" aria-label={name + ' 꺾임 모양'}>
+          <div className="mb-options" role="group" aria-label={t('{0} 꺾임 모양', name)}>
             {(
               [
-                ['miter', '각지게'],
-                ['round', '둥글게'],
-                ['bevel', '사선'],
+                ['miter', t('각지게')],
+                ['round', t('둥글게')],
+                ['bevel', t('사선')],
               ] as const
             ).map(([join, label]) => (
               <button
                 key={join}
                 data-ui-hint=""
-                aria-label={'꺾임 ' + label}
+                aria-label={t('꺾임 {0}', label)}
                 aria-pressed={ink.join === join}
                 onClick={() => patch({ join })}
               >

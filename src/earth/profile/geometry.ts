@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {cubicSegment, type CurveKnot} from "../../graphics/cubic.js";
 import {curveRuler} from "../../graphics/curve-ruler.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
@@ -27,36 +28,36 @@ export const validHeight = (m: Profile, value: number) =>
 export function elevation(m: Profile, level: ElevationLevel) {
   if (level.elevation !== undefined) return level.elevation;
   const site = m.points.find((p) => p.id === level.site);
-  if (!site) throw Error("고도선에 연결한 지점이 없습니다. " + level.site);
+  if (!site) throw Error(tr('고도선에 연결한 지점이 없습니다. {0}', level.site));
   return site.elevation;
 }
 const fraction = (v: number) => v >= 0 && v <= 1;
 export function checkProfile(m: Profile) {
-  if (!(m.width > 0 && m.height > 0 && m.ceiling > (m.datum ?? 0))) throw Error("단면 크기와 고도 범위를 확인하세요.");
+  if (!(m.width > 0 && m.height > 0 && m.ceiling > (m.datum ?? 0))) throw Error(tr('단면 크기와 고도 범위를 확인하세요.'));
   if (m.points.length < 2 || m.points.length > maxSites)
-    throw Error("지형 단면은 2~" + maxSites + "개 지점으로 정합니다.");
+    throw Error(tr('지형 단면은 2~{0}개 지점으로 정합니다.', maxSites));
   const ids = new Set<string>();
   for (const [i, p] of m.points.entries()) {
-    if (!p.id.trim() || ids.has(p.id)) throw Error("지점 ID는 중복되지 않게 입력하세요. " + p.id);
+    if (!p.id.trim() || ids.has(p.id)) throw Error(tr('지점 ID는 중복되지 않게 입력하세요. {0}', p.id));
     ids.add(p.id);
     if (!fraction(p.at) || (i > 0 && p.at <= m.points[i - 1].at))
-      throw Error("지점은 왼쪽부터 가로 위치가 증가하도록 배치하세요. " + p.id);
-    if (!validHeight(m, p.elevation)) throw Error(p.id + "의 고도가 단면 범위를 벗어납니다.");
+      throw Error(tr('지점은 왼쪽부터 가로 위치가 증가하도록 배치하세요. {0}', p.id));
+    if (!validHeight(m, p.elevation)) throw Error(tr('{0}의 고도가 단면 범위를 벗어납니다.', p.id));
     for (const handle of [p.incoming, p.outgoing])
       if (handle && (!fraction(handle.run) || !fraction(handle.rise)))
-        throw Error("경사 손잡이는 두 지점 사이에 놓으세요.");
-    if (p.arrows?.length && i === m.points.length - 1) throw Error("마지막 지점에는 다음 경사면이 없습니다.");
+        throw Error(tr('경사 손잡이는 두 지점 사이에 놓으세요.'));
+    if (p.arrows?.length && i === m.points.length - 1) throw Error(tr('마지막 지점에는 다음 경사면이 없습니다.'));
     if ((p.arrows?.length ?? 0) > maxArrows)
-      throw Error("한 구간에는 바람 화살표를 " + maxArrows + "개까지 놓을 수 있습니다.");
+      throw Error(tr('한 구간에는 바람 화살표를 {0}개까지 놓을 수 있습니다.', maxArrows));
     for (const a of p.arrows ?? []) {
       const to = a.endSite === undefined ? i : m.points.findIndex((q) => q.id === a.endSite);
       if (to < i || to >= m.points.length - 1 || !fraction(a.start) || !fraction(a.end) || i + a.start >= to + a.end)
-        throw Error("화살표 범위를 확인하세요. " + p.id);
+        throw Error(tr('화살표 범위를 확인하세요. {0}', p.id));
     }
   }
-  if ((m.levels?.length ?? 0) > maxLevels) throw Error("고도선은 " + maxLevels + "개까지 지원합니다.");
+  if ((m.levels?.length ?? 0) > maxLevels) throw Error(tr('고도선은 {0}개까지 지원합니다.', maxLevels));
   for (const level of m.levels ?? [])
-    if (!validHeight(m, elevation(m, level))) throw Error("고도선이 단면 범위를 벗어납니다.");
+    if (!validHeight(m, elevation(m, level))) throw Error(tr('고도선이 단면 범위를 벗어납니다.'));
 }
 export function sitePoint(m: Profile, i: number): Point {
   const p = m.points[i];

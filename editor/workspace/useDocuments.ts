@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { useEffect, useReducer, useRef, useState, type RefObject } from 'react'
 import type { EntryPoint } from '../../src/workspace/product-events'
 import { workspaceEvent, editorError } from './analytics'
@@ -191,7 +192,7 @@ async function prepare(
   const id = initialLayer(doc.marks ?? [], preferred)
   return makeTab({ title, frame: { doc, drawing, id, hidden: new Set(resume?.hidden) }, reference, resume })
 }
-async function emptyTab(name = '새 아트보드') {
+async function emptyTab(name = tr('새 아트보드')) {
   const tab = await prepare(name, Promise.resolve(blank))
   tab.seed.empty = true
   return tab
@@ -233,40 +234,40 @@ export function useDocuments() {
         return list
       })
       .catch(() => {
-        if (live) warn('기출 목록을 불러올 수 없습니다.')
+        if (live) warn(tr('기출 목록을 불러올 수 없습니다.'))
         return undefined
       })
     async function fromLink() {
       if (!link) return
       if (link.mode === 'open' && !link.math && link.id === 'world-globe') {
-        showStartup('세계지도 예제를 여는 중…', count + 1, total)
-        const tab = await prepare('세계지리 · 정사 도법', import('../../examples/world-globe.figure.json').then(m => m.default))
+        showStartup(tr('세계지도 예제를 여는 중…'), count + 1, total)
+        const tab = await prepare(tr('세계지리 · 정사 도법'), import('../../examples/world-globe.figure.json').then(m => m.default))
         tab.seed.entry = 'example'
         return tab
       }
       if (link.math) {
-        showStartup(link.shared ? 'KICEDraw 도면을 여는 중…' : '수학 작도 예제를 여는 중…', count + 1, total)
+        showStartup(link.shared ? tr('KICEDraw 도면을 여는 중…') : tr('수학 작도 예제를 여는 중…'), count + 1, total)
         const { mathExample, sharedMathExample } = await import('../math/files')
         const { title, figure } = link.shared ? await sharedMathExample(link.shared) : await mathExample(link.id)
         const tab = await prepare(title, Promise.resolve(figure))
         tab.seed.entry = 'example'
         return tab
       }
-      showStartup('기출 목록을 불러오는 중…', count + 1, total)
+      showStartup(tr('기출 목록을 불러오는 중…'), count + 1, total)
       const list = await entries
       if (!live || !list) return
       // Only fetch assets whose IDs were published with this build.
       const entry = list.find((row) => row.id === link.id)
       if (!entry) {
-        warn('이 링크의 기출을 찾을 수 없습니다. 기출 라이브러리에서 다시 선택하세요.')
+        warn(tr('이 링크의 기출을 찾을 수 없습니다. 기출 라이브러리에서 다시 선택하세요.'))
         return
       }
       recordChoice(entry, link.mode)
-      showStartup(link.mode === 'blank' ? '기출 원본을 불러오는 중…' : '기출 도판을 여는 중…', count + 2, total)
+      showStartup(link.mode === 'blank' ? tr('기출 원본을 불러오는 중…') : tr('기출 도판을 여는 중…'), count + 2, total)
       if (link.mode === 'blank') {
         const source = initialReference(await readOriginal(entry))
         const page = { width: source.width, height: source.height }
-        return prepare(entry.id + '-재현', Promise.resolve({ ...blank, page }), source)
+        return prepare(tr('{0}-재현', entry.id), Promise.resolve({ ...blank, page }), source)
       }
       const next = await prepare(entry.id, readEntry(entry), undefined, undefined, entry.format)
       next.seed.entry = entry.editable ? 'example' : 'image'
@@ -278,7 +279,7 @@ export function useDocuments() {
       if (saved) {
         for (const [i, item] of saved.files.entries()) {
           if (!live) return
-          showStartup(`이전 탭 복원 중 · ${i + 1}/${count}`, i + 1, total)
+          showStartup(tr('이전 탭 복원 중 · {0}/{1}', i + 1, count), i + 1, total)
           try {
             const draft = item.draft ? await loadDraft(item.draft) : undefined
             const tab = draft
@@ -302,7 +303,7 @@ export function useDocuments() {
         if (omitted) editorError('restore')
         if (tabs.some((t) => t.current)) workspaceEvent('restore')
         if (omitted)
-          warn('이전 작업 중 ' + omitted + '개를 복원할 수 없습니다. 최근 문서에서 저장 상태를 확인하세요.')
+          warn(tr('이전 작업 중 {0}개를 복원할 수 없습니다. 최근 문서에서 저장 상태를 확인하세요.', omitted))
         if (tabs.some((t) => t.current || t.seed.labs?.length) || tabs.length > 1) autosave.announce(tabs.length)
       }
       if (link) {
@@ -318,16 +319,16 @@ export function useDocuments() {
           if (!live) return
           editorError('library')
           warn(link.shared
-            ? 'KICEDraw 도면을 열 수 없습니다. 전체 링크를 다시 복사하거나 .kicedraw 원본을 열어 주세요.'
-            : '연결된 도판을 열 수 없습니다. 기출 라이브러리에서 다시 선택하세요.')
+            ? tr('KICEDraw 도면을 열 수 없습니다. 전체 링크를 다시 복사하거나 .kicedraw 원본을 열어 주세요.')
+            : tr('연결된 도판을 열 수 없습니다. 기출 라이브러리에서 다시 선택하세요.'))
         }
       }
       if (!tabs.length) {
-        showStartup('새 아트보드를 만드는 중…', total - 2, total)
+        showStartup(tr('새 아트보드를 만드는 중…'), total - 2, total)
         tabs.push({ ...(await emptyTab()), starter: true })
       }
       if (!live) return
-      showStartup('작업 화면을 준비하는 중…', total - 1, total)
+      showStartup(tr('작업 화면을 준비하는 중…'), total - 1, total)
       const selected = tabs.find(tab => tab.id === active) ?? tabs[0]
       const library = new URLSearchParams(location.search).get('library')
       if (library !== null) selected.seed.library = { query: library.trim().slice(0, 160) }
@@ -425,7 +426,7 @@ export function useDocuments() {
         type: 'insert',
         nextTo: tab.id,
         tabs: [
-          makeTab({ ...seed, title: seed.title + ' 사본', reference, resume: undefined, entry: 'duplicate' }),
+          makeTab({ ...seed, title: tr('{0} 사본', seed.title), reference, resume: undefined, entry: 'duplicate' }),
         ],
       })
     } catch (e) {
@@ -467,7 +468,7 @@ export function useDocuments() {
         const item = await tab.control.current?.persist()
         if (!item) {
           activate(tab.id)
-          throw Error(tab.display + ' 문서를 저장할 수 없어 이전 탭 구성을 유지합니다.')
+          throw Error(tr('{0} 문서를 저장할 수 없어 이전 탭 구성을 유지합니다.', tab.display))
         }
         files.push(item)
       }
@@ -506,7 +507,7 @@ export function useDocuments() {
         workspaceEvent('open-set')
       }
       const omitted = saved.files.length - tabs.length
-      if (omitted) warn('저장된 탭 중 ' + omitted + '개를 열 수 없습니다. 최근 문서에서 저장 상태를 확인하세요.')
+      if (omitted) warn(tr('저장된 탭 중 {0}개를 열 수 없습니다. 최근 문서에서 저장 상태를 확인하세요.', omitted))
     } finally {
       work((n) => n - 1)
     }

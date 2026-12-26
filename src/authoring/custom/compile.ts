@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {FigureMark} from "../../types.js";
 import type {PresetFactory} from "../../assistant/patch.js";
 import {assertFigureSchema} from "../../validate.js";
@@ -22,7 +23,7 @@ function at<T>(label: string, render: () => T) {
   try {
     return render();
   } catch (e) {
-    throw Error(label + " · " + (e instanceof Error ? e.message : "요소 설정을 확인하세요."));
+    throw Error(label + " · " + (e instanceof Error ? e.message : tr('요소 설정을 확인하세요.')));
   }
 }
 function visible(n: Node, s: Scope) {
@@ -30,7 +31,7 @@ function visible(n: Node, s: Scope) {
 }
 function materialize(n: Node, s: Scope) {
   const result = bind(n.props ?? {}, s);
-  ensure(object(result), "props에는 속성 이름과 값을 넣으세요.");
+  ensure(object(result), tr('props에는 속성 이름과 값을 넣으세요.'));
   inspectJson(result);
   return result;
 }
@@ -67,11 +68,11 @@ function instantiate({spec, fields}: Form, args: Call["args"], create?: PresetFa
     if (isControl(node.type)) return;
     at(id, () => {
       for (const context of repeatScopes(node.repeat, s)) {
-        ensure(++steps <= 320, "반복을 펼친 요소 수는 320개까지입니다.");
+        ensure(++steps <= 320, tr('반복을 펼친 요소 수는 320개까지입니다.'));
         if (!visible(node, context)) continue;
         const props = materialize(node, context);
         cost += JSON.stringify(props).length;
-        ensure(cost <= 200000, "요소의 입력 자료가 너무 많습니다. 반복 범위를 줄여 주세요.");
+        ensure(cost <= 200000, tr('요소의 입력 자료가 너무 많습니다. 반복 범위를 줄여 주세요.'));
         run(node, props, context);
       }
     });
@@ -85,8 +86,8 @@ function instantiate({spec, fields}: Form, args: Call["args"], create?: PresetFa
     const marks: FigureMark[] = [];
     const warnings: string[] = [];
     const item = (type: string, props: Record<string, unknown>, id: string, dx = 0, dy = 0) => {
-      ensure(marks.length < 200, "한 그림의 요소 수는 200개까지입니다.");
-      if (type === "Preset") ensure(++presets <= 16, "전용 요소는 16개까지 넣을 수 있습니다.");
+      ensure(marks.length < 200, tr('한 그림의 요소 수는 200개까지입니다.'));
+      if (type === "Preset") ensure(++presets <= 16, tr('전용 요소는 16개까지 넣을 수 있습니다.'));
       const mark = type === "Preset" ? presetLayer(props, page, create) : renderLayer(type, props, id);
       const placed = place(mark, dx, dy);
       const u = placed as Record<string, any>;
@@ -110,13 +111,13 @@ function instantiate({spec, fields}: Form, args: Call["args"], create?: PresetFa
       keys(rest, [], "Stage");
       children(top, s, 0, 0);
     }
-    ensure(marks.length, "표시되는 요소가 없습니다. 반복 수와 표시 조건을 확인하세요.");
+    ensure(marks.length, tr('표시되는 요소가 없습니다. 반복 수와 표시 조건을 확인하세요.'));
     assertFigureSchema({figureVersion: 1, page, marks});
     return {...page, marks, warnings, checks: ["편집 가능한 요소 " + marks.length + "개"]};
   }
   for (const id of root.children!)
     each(id, scope, (node, p, ctx) => {
-      ensure(jobs.length < maxPanels, "한 요소에서 최대 " + maxPanels + "개의 그림을 만들 수 있습니다.");
+      ensure(jobs.length < maxPanels, tr('한 요소에서 최대 {0}개의 그림을 만들 수 있습니다.', maxPanels));
       const caption = shortText("그림 기호", "", 18).read(bind(node.caption ?? "", ctx));
       if (node.type === "Stage" || node.type === "Preset") {
         const panel = stage(node, p, ctx);
@@ -127,7 +128,7 @@ function instantiate({spec, fields}: Form, args: Call["args"], create?: PresetFa
         jobs.push({call: {tool: t.id, args, caption}, paint: (others) => at(id, () => paint(others))});
       }
     });
-  ensure(jobs.length, "그림이 모두 꺼져 있습니다. 표시 조건을 확인하세요.");
+  ensure(jobs.length, tr('그림이 모두 꺼져 있습니다. 표시 조건을 확인하세요.'));
   const group = jobs.map((q) => q.call);
   const panels: PlacedPanel[] = jobs.map(({call, paint}) => {
     const q = paint(group);
@@ -138,7 +139,7 @@ function instantiate({spec, fields}: Form, args: Call["args"], create?: PresetFa
 
 export function buildTool(form: Form, id: string, create?: PresetFactory): CustomTool {
   const {spec, fields, controls} = form;
-  ensure(id.startsWith("user:") && !authorTool(id), "요소 이름이 중복되었습니다.");
+  ensure(id.startsWith("user:") && !authorTool(id), tr('요소 이름이 중복되었습니다.'));
   return {
     id,
     title: spec.title,
@@ -170,7 +171,7 @@ export function customTool(raw: unknown, id = "user:draft", create?: PresetFacto
 export function proofTool(tool: CustomTool) {
   const {args} = exampleCall(tool);
   const panel = tool.prepare(args).paint([]);
-  ensure(panel.width <= 4095 && panel.height <= 4095, "그림 크기를 줄여 주세요.");
+  ensure(panel.width <= 4095 && panel.height <= 4095, tr('그림 크기를 줄여 주세요.'));
   return assertFigureSchema({
     figureVersion: 1,
     page: {width: panel.width + 2, height: panel.height + 2},

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { SignalPointStyle, SignalPlotMark } from '../../src/charts/signal-types'
 import { arrangePlotLabels } from '../../src/charts/plot-label-layout'
 import { Toggle } from '../properties/DialFields'
@@ -52,49 +53,49 @@ export function PointEmphasis({
     <>
       {radius > 0 && (
         <>
-          {text([...path, 'dotFill'], '이 점 채움색', fill)}
+          {text([...path, 'dotFill'], t('이 점 채움색'), fill)}
           {point.dotFill && (
             <div className="science-row">
-              <button onClick={() => clear([...path, 'dotFill'])}>계열 색으로 복원</button>
+              <button onClick={() => clear([...path, 'dotFill'])}>{t('계열 색으로 복원')}</button>
             </div>
           )}
         </>
       )}
-      <Toggle label="지점 강조" checked={!!h} onChange={(v) => (v ? set(p, sample) : clear(p))} />
+      <Toggle label={t('지점 강조')} checked={!!h} onChange={(v) => (v ? set(p, sample) : clear(p))} />
       {!label && (
         <div className="science-row">
-          <button onClick={() => spot(false)}>A로 강조</button>
-          <button onClick={() => spot(true)}>㉠으로 강조</button>
+          <button onClick={() => spot(false)}>{t('A로 강조')}</button>
+          <button onClick={() => spot(true)}>{t('㉠으로 강조')}</button>
         </div>
       )}
       {h && (
         <>
           <p className="science-help">
-            타원 테두리를 끌어 위치를 맞추고 양옆과 위아래 손잡이로 크기를 조절합니다.
+            {t('타원 테두리를 끌어 위치를 맞추고 양옆과 위아래 손잡이로 크기를 조절합니다.')}
           </p>
-          {label?.leader && toggle([...p, 'arrow'], '화살표 지시선')}
-          {num([...p, 'rx'], '가로 반경', fs, 0.1, 2000)}
-          {num([...p, 'ry'], '세로 반경', fs, 0.1, 2000)}
-          {num([...p, 'angle'], '타원 회전', 0, -360, 360, 1)}
+          {label?.leader && toggle([...p, 'arrow'], t('화살표 지시선'))}
+          {num([...p, 'rx'], t('가로 반경'), fs, 0.1, 2000)}
+          {num([...p, 'ry'], t('세로 반경'), fs, 0.1, 2000)}
+          {num([...p, 'angle'], t('타원 회전'), 0, -360, 360, 1)}
           <details>
-            <summary>강조선과 위치</summary>
-            {text([...p, 'stroke'], '강조선 색', 'black')}
-            {num([...p, 'strokeWidth'], '강조선 굵기', fs * 0.078, 0.1, 40)}
+            <summary>{t('강조선과 위치')}</summary>
+            {text([...p, 'stroke'], t('강조선 색'), 'black')}
+            {num([...p, 'strokeWidth'], t('강조선 굵기'), fs * 0.078, 0.1, 40)}
             <Toggle
-              label="강조 점선"
+              label={t('강조 점선')}
               checked={!!h.dash}
               onChange={(v) => (v ? set([...p, 'dash'], sample.dash) : clear([...p, 'dash']))}
             />
             {h.dash && (
               <>
-                {num([...p, 'dash', 0], '강조선 길이', sample.dash[0], 0.1, 100)}
-                {num([...p, 'dash', 1], '강조선 간격', sample.dash[1], 0.1, 100)}
+                {num([...p, 'dash', 0], t('강조선 길이'), sample.dash[0], 0.1, 100)}
+                {num([...p, 'dash', 1], t('강조선 간격'), sample.dash[1], 0.1, 100)}
               </>
             )}
-            {num([...p, 'dx'], '가로 이동', 0, -2000, 2000)}
-            {num([...p, 'dy'], '세로 이동', 0, -2000, 2000)}
+            {num([...p, 'dx'], t('가로 이동'), 0, -2000, 2000)}
+            {num([...p, 'dy'], t('세로 이동'), 0, -2000, 2000)}
             <div className="science-row">
-              <button onClick={() => set(p, { ...h, dx: 0, dy: 0, angle: 0 })}>점에 맞추기</button>
+              <button onClick={() => set(p, { ...h, dx: 0, dy: 0, angle: 0 })}>{t('점에 맞추기')}</button>
             </div>
           </details>
         </>

@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {ContourDrawingMark} from "./contour-types.js";
 import type {CurveKnot} from "../graphics/cubic.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
@@ -7,11 +8,11 @@ export type ShapeTool = "ellipse" | "triangle" | "polygon" | "star";
 const round = (v: number) => Math.round(v * 1000) / 1000;
 const pt = (x: number, y: number) => ({x: round(x), y: round(y)});
 const distance = (a: Point, b: Point) => Math.hypot(b.x - a.x, b.y - a.y);
-const names = {ellipse: "타원", triangle: "삼각형", polygon: "다각형", star: "별"};
+const names = {ellipse: tr("타원"), triangle: tr("삼각형"), polygon: tr("다각형"), star: tr("별")};
 
 /** Store relative coordinates, including tangent vectors. A later move changes only the origin. */
-export function outlineMark(knots: CurveKnot[], closed = false, title = "펜 경로", unit = 1): ContourDrawingMark {
-  if (knots.length < 2) throw Error("경로에 두 점 이상이 필요합니다.");
+export function outlineMark(knots: CurveKnot[], closed = false, title = tr("펜 경로"), unit = 1): ContourDrawingMark {
+  if (knots.length < 2) throw Error(tr('경로에 두 점 이상이 필요합니다.'));
   const origin = pt(knots[0].x, knots[0].y);
   const points = knots.map((k, i) => {
     const p: CurveKnot = pt(k.x - origin.x, k.y - origin.y);

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { PatternSwatches } from '../drawing/PatternFields'
 import { TileEditor } from '../drawing/TileEditor'
 import { inkAngle, inkPitch, hasColumns, type InkPattern } from '../../src/drawing/pattern-motifs'
@@ -26,10 +27,10 @@ export function MapPattern({
   return (
     <>
       <h3>
-        지역 무늬{distinct && <small>여러 무늬</small>}
+        {t('지역 무늬')}{distinct && <small>{t('여러 무늬')}</small>}
         {(distinct || p) && (
           <button className="ms-link" onClick={() => apply()}>
-            무늬 지우기
+            {t('무늬 지우기')}
           </button>
         )}
       </h3>
@@ -39,14 +40,14 @@ export function MapPattern({
           {p.kind === 'tile' && <TileEditor value={p} radius={r} save={(next) => apply(next)} />}
           <div className="ms-row">
             <Measure
-              name="무늬 간격"
+              name={t('무늬 간격')}
               value={p.spacing}
               min={min(p.kind, p)}
               max={Math.max(120, min(p.kind, p))}
               onChange={(v, k) => change('spacing', v, k)}
             />
             <Measure
-              name="무늬 각도"
+              name={t('무늬 각도')}
               value={inkAngle(p)}
               min={-360}
               max={360}
@@ -57,7 +58,7 @@ export function MapPattern({
           <div className="ms-row">
             {hasColumns(p.kind) && (
               <Measure
-                name="가로 간격"
+                name={t('가로 간격')}
                 min={min(p.kind, p)}
                 max={Math.max(150, min(p.kind, p))}
                 value={inkPitch(p)}
@@ -65,7 +66,7 @@ export function MapPattern({
               />
             )}
             <Measure
-              name={p.kind === 'dots' || p.kind === 'grain' ? '점 반지름' : '무늬 굵기'}
+              name={p.kind === 'dots' || p.kind === 'grain' ? t('점 반지름') : t('무늬 굵기')}
               value={p.size ?? 1}
               min={0.05}
               max={20}
@@ -73,7 +74,7 @@ export function MapPattern({
               onChange={(v, k) => change('size', v, k)}
             />
             <Swatch
-              label="무늬 색"
+              label={t('무늬 색')}
               color={p.color ?? '#111111'}
               change={(color) => apply({ ...p, color }, 'pattern-color')}
             />

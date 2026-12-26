@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { X } from 'lucide-react'
 import { useRef, type KeyboardEventHandler } from 'react'
 import './search-field.css'
@@ -15,7 +16,7 @@ export function SearchField({
   name,
   value,
   placeholder,
-  clearLabel = name + ' 지우기',
+  clearLabel = t('{0} 지우기', name),
   onValueChange,
   onKeyDown,
 }: Props) {

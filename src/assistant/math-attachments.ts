@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {axisPath} from "../math/axes.js";
 import {attachPoint, type Attachment} from "../math/snapping/link.js";
 import {pathKinds, readSource, type Source} from "../math/source.js";
@@ -19,10 +20,10 @@ export function requestedAttachment(task: string): Attachment["kind"] | undefine
 export function editAttachment(dsl: string, raw: unknown, known?: PointAttachments) {
   const changes = entries(raw);
   if (!known || changes.length !== 1 || changes[0][0] !== known.id)
-    throw Error("선택한 점에 현재 연결할 수 있는 후보가 없습니다. 맞출 위치와 점을 확인하세요.");
+    throw Error(t('선택한 점에 현재 연결할 수 있는 후보가 없습니다. 맞출 위치와 점을 확인하세요.'));
   const value = changes[0][1];
   if (typeof value !== "number" || !Number.isInteger(value) || value < 1 || value > known.options.length)
-    throw Error("선택한 점의 연결 후보 번호를 확인하세요.");
+    throw Error(t('선택한 점의 연결 후보 번호를 확인하세요.'));
   return attachPoint(readSource(dsl), known.id, known.options[value - 1]);
 }
 

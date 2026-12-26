@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {TableMark} from "../../charts/table-types.js";
 import type {FigureGroupMark, FigureMark} from "../../types.js";
 import {printLabelWidth} from "../../print/typography.js";
@@ -34,9 +35,9 @@ export function mapSheet(source: MapObject, sheet: MapSheet, box: MapBox, paths:
   const {width: w, height: h} = box;
   const {ids, fields, kind, side, paper} = sheet;
   if (!ids.length || ids.length > maxRegions || new Set(ids).size !== ids.length)
-    throw Error("서로 다른 지역을 1~14곳 선택하세요.");
-  if (!fields.length || fields.length > maxFields) throw Error("항목을 1~8개로 맞추세요.");
-  if (!(w > 0 && h > 0)) throw Error("자료를 놓을 공간이 필요합니다.");
+    throw Error(t('서로 다른 지역을 1~14곳 선택하세요.'));
+  if (!fields.length || fields.length > maxFields) throw Error(t('항목을 1~8개로 맞추세요.'));
+  if (!(w > 0 && h > 0)) throw Error(t('자료를 놓을 공간이 필요합니다.'));
   const symbols = sheetSymbols(source, sheet);
   const title = sheet.title.trim();
   const fs = Math.min(w / 37, h / 21);

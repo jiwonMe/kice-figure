@@ -1,3 +1,5 @@
+import { t as tr } from "../i18n/index.js";
+import { t } from "../i18n/index.js";
 import {canPick, construct, ready, type Hit, type Tool} from "./construction.js";
 import {coordinates} from "./coordinates.js";
 import type {MathInspection, MathScene} from "./types.js";
@@ -64,22 +66,22 @@ export function rolesOf(tool: Tool, names: string[]) {
     case "angle":
     case "right":
     case "bisector":
-      return "∠" + a + b + c + " · 꼭짓점 " + b;
+      return tr("∠{0} · 꼭짓점 {1}", a + b + c, b);
     case "foot":
     case "reflect":
     case "parallel":
     case "perpendicular":
-      return "기준점 " + a + " · 기준선 " + b + c;
+      return tr("기준점 {0} · 기준선 {1}", a, b + c);
     case "rotate":
-      return a + " 회전 · 중심 " + b;
+      return tr("{0} 회전 · 중심 {1}", a, b);
     case "circle":
-      return "중심 " + a + " · 지나는 점 " + b;
+      return tr("중심 {0} · 지나는 점 {1}", a, b);
     case "division":
     case "externalDivision":
-      return a + "에서 시작 · " + b + " 방향";
+      return tr("{0}에서 시작 · {1} 방향", a, b);
     case "vector":
     case "ray":
-      return "시작점 " + a + " · 방향 " + b;
+      return tr("시작점 {0} · 방향 {1}", a, b);
     case "polygon":
       return names.join(" → ") + " → " + a;
     default:
@@ -97,26 +99,26 @@ export function buildWithPoints(
   tool: Tool,
   options: Settings = {},
 ) {
-  if (!pointTools(ids.length).includes(tool)) throw Error("도구에 필요한 점을 선택하세요.");
+  if (!pointTools(ids.length).includes(tool)) throw Error(t('도구에 필요한 점을 선택하세요.'));
   const hits = hitsFromSelection(source, view, ids, tool);
-  if (!hits.length || new Set(ids).size !== ids.length) throw Error("서로 다른 점을 선택하세요.");
+  if (!hits.length || new Set(ids).size !== ids.length) throw Error(t('서로 다른 점을 선택하세요.'));
   const [a, b, c] = hits;
   if (hits.length < 4 && hits.some((p, i) => hits.slice(i + 1).some((q) => Math.hypot(p.x - q.x, p.y - q.y) < 1e-8)))
-    throw Error("겹친 두 점을 먼저 떨어뜨려 주세요.");
+    throw Error(t('겹친 두 점을 먼저 떨어뜨려 주세요.'));
   if (
     c &&
     hits.length === 3 &&
     !["centroid", "parallel", "perpendicular"].includes(tool) &&
     Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)) < 1e-9
   )
-    throw Error("한 직선 위에 있는 세 점으로는 만들 수 없습니다.");
+    throw Error(t('한 직선 위에 있는 세 점으로는 만들 수 없습니다.'));
 
   const dividing = tool === "division" || tool === "externalDivision";
   const ratio: [number, number] | undefined = dividing
     ? [numericExpression(options.m ?? "2") ?? NaN, numericExpression(options.n ?? "1") ?? NaN]
     : undefined;
   const angle = tool === "rotate" ? numericExpression(options.angle ?? "60") : undefined;
-  if (tool === "rotate" && angle === undefined) throw Error("회전각에 숫자나 계산식을 입력하세요.");
+  if (tool === "rotate" && angle === undefined) throw Error(t('회전각에 숫자나 계산식을 입력하세요.'));
 
   // Return existing constructions as selectable results. Never stack
   // another copy of a visible centre or vertex just to make it editable.

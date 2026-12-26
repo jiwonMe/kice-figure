@@ -1,3 +1,4 @@
+import { t, localeTag } from '../../src/i18n/index'
 import { useState } from 'react'
 import { Check, FileSearch, LoaderCircle, Pencil, RefreshCw, RotateCcw, Square, X } from 'lucide-react'
 import type { Assistant } from './useAssistant'
@@ -14,9 +15,9 @@ export function SearchTerms({ ai }: { ai: Assistant }) {
   if (!look.on) {
     if (c.lookup === 'off' || !c.configured) return null
     return (
-      <button className="ai-lookup-hint" aria-label="이미지 검색 설정" onClick={() => ai.setup(true)}>
+      <button className="ai-lookup-hint" aria-label={t('이미지 검색 설정')} onClick={() => ai.setup(true)}>
         <FileSearch />
-        {c.lookup === 'attach' ? '첨부 시' : '보낼 때'} 모델로 기출 검색 · 1회 추가 <span>설정</span>
+        {t('{0} 모델로 기출 검색 · 1회 추가 ', c.lookup === 'attach' ? t('첨부 시') : t('보낼 때'))}<span>{t('설정')}</span>
       </button>
     )
   }
@@ -25,8 +26,8 @@ export function SearchTerms({ ai }: { ai: Assistant }) {
     return (
       <div role="status" className="ai-terms">
         <LoaderCircle className="ai-spin" />
-        <span>이미지에서 기출 검색어 추출 중</span>
-        <button aria-label="이미지 검색 중지" data-ui-hint="" aria-description="검색 중지" onClick={look.stop}>
+        <span>{t('이미지에서 기출 검색어 추출 중')}</span>
+        <button aria-label={t('이미지 검색 중지')} data-ui-hint="" aria-description={t('검색 중지')} onClick={look.stop}>
           <Square />
         </button>
       </div>
@@ -37,8 +38,8 @@ export function SearchTerms({ ai }: { ai: Assistant }) {
         <FileSearch />
         <input
           autoFocus
-          aria-label="이미지 검색어"
-          placeholder="예) 빗면 도르래 연결"
+          aria-label={t('이미지 검색어')}
+          placeholder={t('예) 빗면 도르래 연결')}
           maxLength={250}
           value={draft}
           onChange={(e) => set(e.target.value)}
@@ -52,22 +53,22 @@ export function SearchTerms({ ai }: { ai: Assistant }) {
             if (e.key === 'Escape') set(undefined)
           }}
         />
-        <button aria-label="검색어 적용" data-ui-hint="" onClick={apply}>
+        <button aria-label={t('검색어 적용')} data-ui-hint="" onClick={apply}>
           <Check />
         </button>
-        <button aria-label="검색어 수정 취소" data-ui-hint="" aria-description="취소" onClick={() => set(undefined)}>
+        <button aria-label={t('검색어 수정 취소')} data-ui-hint="" aria-description={t('취소')} onClick={() => set(undefined)}>
           <X />
         </button>
       </div>
     )
   const suggestion =
     look.waiting && c.lookup === 'submit'
-      ? '요청할 때 검색어 추출'
+      ? t('요청할 때 검색어 추출')
       : look.waiting
-        ? '이미지 검색 준비 중'
+        ? t('이미지 검색 준비 중')
         : look.done
-          ? '이미지 검색어 직접 입력'
-          : '기출 검색어 추가'
+          ? t('이미지 검색어 직접 입력')
+          : t('기출 검색어 추가')
   return (
     <>
       {look.problem && !look.custom && (
@@ -78,31 +79,29 @@ export function SearchTerms({ ai }: { ai: Assistant }) {
       <div className="ai-terms">
         <FileSearch />
         <button
-          aria-label="이미지 검색어 수정"
+          aria-label={t('이미지 검색어 수정')}
           className="ai-phrase"
           data-ui-hint="" aria-description={
-            (value || suggestion) +
-            ' · 클릭해서 검색어 수정' +
-            (look.tokens ? ' · 검색어 추출 ' + look.tokens.toLocaleString() + ' 토큰' : '')
+            t('{0} · 클릭해서 검색어 수정{1}', (value || suggestion), (look.tokens ? t(' · 검색어 추출 {0} 토큰', look.tokens.toLocaleString(localeTag())) : ''))
           }
           onClick={() => set(value)}
         >
-          <span>{value || (look.custom ? '사진 유사도만 사용' : suggestion)}</span>
+          <span>{value || (look.custom ? t('사진 유사도만 사용') : suggestion)}</span>
           <Pencil />
         </button>
         {look.custom ? (
-          <button aria-label="자동 검색어 복원" data-ui-hint="" onClick={look.reset}>
+          <button aria-label={t('자동 검색어 복원')} data-ui-hint="" onClick={look.reset}>
             <RotateCcw />
           </button>
         ) : look.problem || (look.waiting && c.lookup === 'submit') ? (
           <button
             className="ai-lookup-run"
             onClick={look.run}
-            aria-label="이미지 검색 실행"
-            data-ui-hint="" aria-description="모델에 검색어 추출을 한 번 요청합니다"
+            aria-label={t('이미지 검색 실행')}
+            data-ui-hint="" aria-description={t('모델에 검색어 추출을 한 번 요청합니다')}
           >
             <RefreshCw />
-            {look.problem ? '다시 검색' : '지금 검색'}
+            {look.problem ? t('다시 검색') : t('지금 검색')}
           </button>
         ) : null}
       </div>

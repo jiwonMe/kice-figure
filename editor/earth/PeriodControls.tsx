@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { Plus, Trash2 } from 'lucide-react'
 import { Toggle } from '../properties/DialFields'
 import type { PeriodChartMark } from '../../src/earth/period-types'
@@ -34,42 +35,35 @@ export function PeriodControls(props: ScienceProps<PeriodChartMark>) {
     path = ['rows', k],
     cell = r.periods[j]
   const rowName = (n: number) =>
-    n + 1 + '행' + (rows[n].row.title?.text ? ' · ' + rows[n].row.title.text.replaceAll('\n', ' ') : '')
-  const options: [string, string][] = [['diagram', '전체 배치']]
+    tr('{0}행{1}', n + 1, (rows[n].row.title?.text ? ' · ' + rows[n].row.title.text.replaceAll('\n', ' ') : ''))
+  const options: [string, string][] = [['diagram', tr('전체 배치')]]
   for (const g of rows) {
     options.push(['row:' + g.i, rowName(g.i)])
     for (const c of g.periods)
       options.push([
         'period:' + g.i + ':' + c.j,
-        g.i +
-          1 +
-          '행 · ' +
-          (c.p.label?.text.replaceAll('\n', ' ') || '구간 ' + (c.j + 1)) +
-          ' (' +
-          formatSize(c.from) +
-          '–' +
-          formatSize(c.to) +
-          ')',
+        tr('{0}행 · {1} ({2}–{3})', g.i +
+          1, (c.p.label?.text.replaceAll('\n', ' ') || tr('구간 {0}', (c.j + 1))), formatSize(c.from), formatSize(c.to)),
       ])
   }
-  if (m.title) options.push(['title', '축 이름'])
-  ticks.forEach(({ t, i }) => options.push(['tick:' + i, '눈금 · ' + (t.label?.text || formatSize(t.at))]))
-  if (key) options.push(['key', '범례'])
+  if (m.title) options.push(['title', tr('축 이름')])
+  ticks.forEach(({ t, i }) => options.push(['tick:' + i, tr('눈금 · {0}', (t.label?.text || formatSize(t.at)))]))
+  if (key) options.push(['key', tr('범례')])
   const apply = ({ key, next }: { key: string; next: PeriodChartMark }) => selectPart(key, next)
   const divide = (
     <button onClick={() => apply(splitPeriod(m, k, j))}>
       <Plus />
-      구간 나누기
+      {tr('구간 나누기')}
     </button>
   )
   const insert = (
     <button onClick={() => apply(addPeriodRow(m, k))}>
-      <Plus />행 추가
+      <Plus />{tr('행 추가')}
     </button>
   )
   const remove = (label: string, disabled = false, to = 'diagram') => (
     <div className="science-row">
-      <button onClick={() => selectPart(to)}>{to === 'diagram' ? '전체 배치' : '행 편집'}</button>
+      <button onClick={() => selectPart(to)}>{to === 'diagram' ? tr('전체 배치') : tr('행 편집')}</button>
       <button className="remove" disabled={disabled} onClick={() => selectPart(to, removePeriodPart(m, id))}>
         <Trash2 />
         {label}
@@ -80,14 +74,14 @@ export function PeriodControls(props: ScienceProps<PeriodChartMark>) {
     return (
       <>
         <Pick
-          label="표의 행"
+          label={tr('표의 행')}
           value={String(k)}
           options={rows.map((_, n) => [String(n), rowName(n)])}
           change={(v) => selectPart('row:' + v)}
         />
-        <Spreadsheet title="구간과 끝값" sheet={periodSheet(m, k, base)} update={update} />
+        <Spreadsheet title={tr('구간과 끝값')} sheet={periodSheet(m, k, base)} update={update} />
         <p className="science-help">
-          끝값을 고치면 다음 구간의 시작값이 따라갑니다. 표에서는 선택한 행만 바뀝니다.
+          {tr('끝값을 고치면 다음 구간의 시작값이 따라갑니다. 표에서는 선택한 행만 바뀝니다.')}
         </p>
         <div className="science-row">
           {divide}
@@ -100,18 +94,18 @@ export function PeriodControls(props: ScienceProps<PeriodChartMark>) {
       p = ['ticks', i]
     return (
       <>
-        {num([...p, 'at'], '위치', q.t.at, min, max, (max - min) / 500)}
-        {num([...p, 'length'], '눈금 길이', q.h, 0, 130)}
+        {num([...p, 'at'], tr('위치'), q.t.at, min, max, (max - min) / 500)}
+        {num([...p, 'length'], tr('눈금 길이'), q.h, 0, 130)}
         <OffsetFields
           fields={fields}
           p={[...p, 'label']}
           value={q.t.label}
-          label="눈금 표기"
+          label={tr('눈금 표기')}
           fs={fs}
           dx={q.offset.x}
           dy={q.offset.y}
         />
-        {remove('눈금 삭제')}
+        {remove(tr('눈금 삭제'))}
       </>
     )
   }
@@ -124,16 +118,16 @@ export function PeriodControls(props: ScienceProps<PeriodChartMark>) {
           fields={fields}
           p={[...p, 'label']}
           value={s.label}
-          label="구간 표기"
+          label={tr('구간 표기')}
           fs={fs}
           circle
           leader
         />
-        {s.label && toggle([...p, 'upright'], '세로쓰기')}
-        {s.label && num([...p, 'labelAcross'], '행 안의 기준점', 0.5, 0, 1, 0.01)}
+        {s.label && toggle([...p, 'upright'], tr('세로쓰기'))}
+        {s.label && num([...p, 'labelAcross'], tr('행 안의 기준점'), 0.5, 0, 1, 0.01)}
         {!cell.final && (
           <Numeric
-            name="경계 위치"
+            name={tr('경계 위치')}
             value={cell.to}
             bounds={[cell.from, r.periods[j + 1].to, (max - min) / 1000]}
             change={(v) => set(['rows'], moveBoundary(m, k, j, v, false, 0).rows, true)}
@@ -141,7 +135,7 @@ export function PeriodControls(props: ScienceProps<PeriodChartMark>) {
         )}
         {!row.dimensions && (
           <>
-            {text([...p, 'fill'], '채움색', 'white')}
+            {text([...p, 'fill'], tr('채움색'), 'white')}
             <PatternFields fields={fields} path={[...p, 'pattern']} value={s.pattern} radius={cell.rect.radius} />
           </>
         )}
@@ -149,7 +143,7 @@ export function PeriodControls(props: ScienceProps<PeriodChartMark>) {
           {divide}
           {insert}
         </div>
-        {remove('구간 합치기', row.periods.length === 1, 'row:' + k)}
+        {remove(tr('구간 합치기'), row.periods.length === 1, 'row:' + k)}
       </>
     )
   }
@@ -162,20 +156,20 @@ export function PeriodControls(props: ScienceProps<PeriodChartMark>) {
       <>
         {r.title && (
           <>
-            <OffsetFields fields={fields} p={[...path, 'title']} value={row.title} label="행 제목" fs={fs} />
-            {text([...path, 'titleFill'], '제목 바탕', 'white')}
-            {limit > 1 && num([...path, 'titleSpan'], '제목 병합 행 수', 1, 1, limit, 1)}
+            <OffsetFields fields={fields} p={[...path, 'title']} value={row.title} label={tr('행 제목')} fs={fs} />
+            {text([...path, 'titleFill'], tr('제목 바탕'), 'white')}
+            {limit > 1 && num([...path, 'titleSpan'], tr('제목 병합 행 수'), 1, 1, limit, 1)}
           </>
         )}
-        {r.title || !heading || row.dimensions ? toggle([...path, 'dimensions'], '양쪽 화살표로 표시') : null}
-        {row.dimensions && num([...path, 'headSize'], '화살촉 길이', r.head, 0.1, 50)}
-        {num([...path, 'thickness'], '행 두께', row.thickness, 0.1, 600)}
+        {r.title || !heading || row.dimensions ? toggle([...path, 'dimensions'], tr('양쪽 화살표로 표시')) : null}
+        {row.dimensions && num([...path, 'headSize'], tr('화살촉 길이'), r.head, 0.1, 50)}
+        {num([...path, 'thickness'], tr('행 두께'), row.thickness, 0.1, 600)}
         <Pick
-          label="구간 선택"
+          label={tr('구간 선택')}
           value=""
           options={[
-            ['', '구간 선택…'],
-            ...r.periods.map(({ p, j }): [string, string] => [String(j), p.label?.text || '구간 ' + (j + 1)]),
+            ['', tr('구간 선택…')],
+            ...r.periods.map(({ p, j }): [string, string] => [String(j), p.label?.text || tr('구간 {0}', (j + 1))]),
           ]}
           change={(v) => v && selectPart('period:' + k + ':' + v)}
         />
@@ -183,7 +177,7 @@ export function PeriodControls(props: ScienceProps<PeriodChartMark>) {
           {divide}
           {insert}
         </div>
-        {remove('행 삭제', rows.length === 1)}
+        {remove(tr('행 삭제'), rows.length === 1)}
       </>
     )
   }
@@ -215,28 +209,27 @@ export function PeriodControls(props: ScienceProps<PeriodChartMark>) {
     return (
       <>
         <p className="science-help">
-          경계를 드래그하면 이웃한 칸이 함께 바뀝니다. 속이 찬 점은 공유 경계입니다. Shift를 누르고 끌면 한 행만
-          옮깁니다.
+          {tr('경계를 드래그하면 이웃한 칸이 함께 바뀝니다. 속이 찬 점은 공유 경계입니다. Shift를 누르고 끌면 한 행만 옮깁니다.')}
         </p>
         <div className="science-row">
           {insert}
           <button onClick={addTick}>
             <Plus />
-            눈금
+            {tr('눈금')}
           </button>
-          <button onClick={addKey}>{key ? '범례 편집' : '범례 추가'}</button>
+          <button onClick={addKey}>{key ? tr('범례 편집') : tr('범례 추가')}</button>
         </div>
         <OffsetFields
           fields={fields}
           p={['title']}
           value={m.title}
-          label="축 이름"
+          label={tr('축 이름')}
           fs={fs}
           dx={titleOffset.x}
           dy={titleOffset.y}
         />
         <Toggle
-          label="세로 시간축"
+          label={tr('세로 시간축')}
           checked={vertical}
           onChange={(on) => {
             const c = point(length / 2, extent / 2)
@@ -249,27 +242,27 @@ export function PeriodControls(props: ScienceProps<PeriodChartMark>) {
             })
           }}
         />
-        {num(['length'], '시간축 길이', length, 1, 2500)}
-        {num(['heading'], '제목 칸 크기', heading, 0, 300)}
+        {num(['length'], tr('시간축 길이'), length, 1, 2500)}
+        {num(['heading'], tr('제목 칸 크기'), heading, 0, 300)}
         <Numeric
-          name="시작값"
+          name={tr('시작값')}
           value={min}
           bounds={[Math.min(-5000, min), max - 0.001, 0.001]}
           change={(v) => set([], resizeDomain(m, v, max), true)}
         />
         <Numeric
-          name="끝값"
+          name={tr('끝값')}
           value={max}
           bounds={[min + 0.001, Math.max(5000, max), 0.001]}
           change={(v) => set([], resizeDomain(m, min, v), true)}
         />
         <details className="science-detail">
-          <summary>예시 배치로 교체</summary>
+          <summary>{tr('예시 배치로 교체')}</summary>
           <div className="science-row">
             {(
               [
-                ['지질 시대', makePeriod],
-                ['연대 기둥', makeColumn],
+                [tr('지질 시대'), makePeriod],
+                [tr('연대 기둥'), makeColumn],
               ] as const
             ).map(([name, f]) => {
               const c = point(length / 2, extent / 2)
@@ -286,8 +279,8 @@ export function PeriodControls(props: ScienceProps<PeriodChartMark>) {
   }
   return (
     <>
-      <Section name="기간표와 지질 시대">
-        <Pick label="편집 대상" value={id} options={options} change={(v) => selectPart(v)} />
+      <Section name={tr('기간표와 지질 시대')}>
+        <Pick label={tr('편집 대상')} value={id} options={options} change={(v) => selectPart(v)} />
         {kind === 'period' ? (
           band()
         ) : kind === 'row' ? (
@@ -300,30 +293,30 @@ export function PeriodControls(props: ScienceProps<PeriodChartMark>) {
               fields={fields}
               p={['key', 'label']}
               value={key.label}
-              label="범례 이름"
+              label={tr('범례 이름')}
               fs={fs}
               dx={key.width / 2 + fs * 1.14}
             />
-            {num(['key', 'width'], '견본 폭', key.width, 0.1, 500)}
-            {num(['key', 'height'], '견본 높이', key.height, 0.1, 500)}
-            {text(['key', 'fill'], '채움색', 'white')}
+            {num(['key', 'width'], tr('견본 폭'), key.width, 0.1, 500)}
+            {num(['key', 'height'], tr('견본 높이'), key.height, 0.1, 500)}
+            {text(['key', 'fill'], tr('채움색'), 'white')}
             <PatternFields
               fields={fields}
               path={['key', 'pattern']}
               value={key.pattern}
               radius={key.rect.radius}
             />
-            {remove('범례 삭제')}
+            {remove(tr('범례 삭제'))}
           </>
         ) : (
           diagram()
         )}
       </Section>
-      <Section name="배치와 인쇄" open={false}>
-        {num(['x'], '시작 X')}
-        {num(['y'], '시작 Y')}
-        {num(['strokeWidth'], '선 굵기', sw, 0.1, 16)}
-        {num(['fontSize'], '글자 크기', fs, 0.1, 100)}
+      <Section name={tr('배치와 인쇄')} open={false}>
+        {num(['x'], tr('시작 X'))}
+        {num(['y'], tr('시작 Y'))}
+        {num(['strokeWidth'], tr('선 굵기'), sw, 0.1, 16)}
+        {num(['fontSize'], tr('글자 크기'), fs, 0.1, 100)}
       </Section>
     </>
   )

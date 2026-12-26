@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { CoordinateGridControls } from './CoordinateGridControls'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
@@ -57,20 +58,20 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
       {north && (
         <section className="ms-peninsula">
           <div className="ms-row">
-            <span>군사분계선</span>
+            <span>{t('군사분계선')}</span>
             <SearchSelect
-              aria-label="군사분계선"
+              aria-label={t('군사분계선')}
               value={north.border ?? 'none'}
               onValueChange={(next) => configure({ border: next as typeof north.border })}
             >
-              <option value="none">숨김</option>
-              <option value="dashed">점선</option>
-              <option value="solid">실선</option>
+              <option value="none">{t('숨김')}</option>
+              <option value="dashed">{t('점선')}</option>
+              <option value="solid">{t('실선')}</option>
             </SearchSelect>
           </div>
           {north.border && north.border !== 'none' && (
             <Measure
-              name="분계선 굵기"
+              name={t('분계선 굵기')}
               min={0.1}
               max={8}
               value={north.strokeWidth ?? m.strokeWidth ?? 0.7}
@@ -78,43 +79,43 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
             />
           )}
           <div className="ms-row">
-            <span>주변국 해안선</span>
+            <span>{t('주변국 해안선')}</span>
             <SearchSelect
-              aria-label="주변국 해안선"
+              aria-label={t('주변국 해안선')}
               value={north.neighbors ?? 'none'}
               onValueChange={(next) => configure({ neighbors: next as typeof north.neighbors })}
             >
-              <option value="none">숨김</option>
-              <option value="adjacent">접경 지역만</option>
-              <option value="all">전체</option>
+              <option value="none">{t('숨김')}</option>
+              <option value="adjacent">{t('접경 지역만')}</option>
+              <option value="all">{t('전체')}</option>
             </SearchSelect>
           </div>
           <div className="ms-row">
             <Swatch
-              label="북부 색"
+              label={t('북부 색')}
               color={north.fill ?? m.landFill ?? '#ffffff'}
               change={(fill) => configure({ fill }, 'north-fill')}
             />
             <button className="ms-field" disabled={!north.fill} onClick={() => configure({ fill: undefined })}>
-              육지색으로
+              {t('육지색으로')}
             </button>
           </div>
-          <small>북부는 배경 지도입니다. 지점과 경로를 직접 표시할 수 있습니다.</small>
+          <small>{t('북부는 배경 지도입니다. 지점과 경로를 직접 표시할 수 있습니다.')}</small>
         </section>
       )}
       <Toggle
         checked={m.boundaries !== false}
         change={(on) => change({ boundaries: on ? undefined : false })}
-        tip="끄면 해안선과 표시한 지점·음영은 남기고 내부 경계선을 숨깁니다"
+        tip={t('끄면 해안선과 표시한 지점·음영은 남기고 내부 경계선을 숨깁니다')}
       >
-        행정구역 경계
+        {t('행정구역 경계')}
       </Toggle>
       <Toggle
         checked={!!m.symbolDescriptions}
         change={(symbolDescriptions) => change({ symbolDescriptions })}
-        tip="SVG의 지역 설명에 실제 지명과 행정 코드를 넣지 않고 인쇄된 기호를 사용합니다. 직접 입력한 글자와 지도 출처는 유지됩니다."
+        tip={t('SVG의 지역 설명에 실제 지명과 행정 코드를 넣지 않고 인쇄된 기호를 사용합니다. 직접 입력한 글자와 지도 출처는 유지됩니다.')}
       >
-        SVG 설명에 지명 숨기기
+        {t('SVG 설명에 지명 숨기기')}
       </Toggle>
       <div className="ms-duo">
         <Toggle
@@ -123,7 +124,7 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
             change({ outline: v ? { strokeWidth: Math.max(1, (m.strokeWidth ?? 0.7) * 2) } : undefined })
           }
         >
-          외곽선 강조
+          {t('외곽선 강조')}
         </Toggle>
         {m.level !== 'province' && (
           <Toggle
@@ -133,17 +134,17 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
               change({ provinceLines: v ? { strokeWidth: Math.max(1, (m.strokeWidth ?? 0.7) * 2) } : undefined })
             }
           >
-            시도 경계
+            {t('시도 경계')}
           </Toggle>
         )}
       </div>
       <div className="ms-row">
         <Toggle checked={!!m.frameWidth} change={(on) => change({ frameWidth: on ? 1 : undefined })}>
-          도곽선
+          {t('도곽선')}
         </Toggle>
         {!!m.frameWidth && (
           <Measure
-            name="도곽선 굵기"
+            name={t('도곽선 굵기')}
             value={m.frameWidth}
             min={0.1}
             max={10}
@@ -153,7 +154,7 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
       </div>
       {m.outline && (
         <Measure
-          name="외곽선 굵기"
+          name={t('외곽선 굵기')}
           value={m.outline.strokeWidth ?? 1.3}
           max={10}
           onChange={(strokeWidth, k) => change({ outline: { ...m.outline, strokeWidth } }, k)}
@@ -161,7 +162,7 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
       )}
       {m.provinceLines && m.level !== 'province' && (
         <Measure
-          name="시도 경계 굵기"
+          name={t('시도 경계 굵기')}
           value={m.provinceLines.strokeWidth ?? 1.3}
           max={10}
           onChange={(strokeWidth, k) => change({ provinceLines: { ...m.provinceLines, strokeWidth } }, k)}
@@ -176,11 +177,11 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
           }}
         >
           <Ruler />
-          축척
+          {t('축척')}
         </Toggle>
         {bar && (
           <Measure
-            name="거리"
+            name={t('거리')}
             value={bar.km}
             min={0.001}
             max={5000}
@@ -193,18 +194,18 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
       {bar && (
         <div className="ms-row">
           <Measure
-            name="축척 글자"
+            name={t('축척 글자')}
             value={bar.fontSize ?? 15}
             onChange={(fontSize, k) => change({ scaleBar: { ...bar, fontSize } }, k)}
           />
           <Toggle checked={!!bar.compact} change={(compact) => change({ scaleBar: { ...bar, compact } })}>
-            축척 거리만 표시
+            {t('축척 거리만 표시')}
           </Toggle>
           <Toggle checked={!!bar.framed} change={(framed) => change({ scaleBar: { ...bar, framed } })}>
-            축척 흰 상자
+            {t('축척 흰 상자')}
           </Toggle>
           <button
-            data-ui-hint="" aria-label="축척 크기 자동 맞춤"
+            data-ui-hint="" aria-label={t('축척 크기 자동 맞춤')}
             onClick={() => change({ scaleBar: { ...defaultBar(m), framed: bar.framed, compact: bar.compact } })}
           >
             <RotateCcw />
@@ -214,19 +215,19 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
       <KoreaRivers s={s} m={m} />
       {active && (islands || jeju) && (
         <>
-          <h4>도서 확대 삽도</h4>
+          <h4>{t('도서 확대 삽도')}</h4>
           <div className="ms-row">
             {islands && (
               <Toggle
                 checked={!!m.insets?.some((q) => q.area === 'ulleung' || q.area === 'dokdo')}
                 change={(on) => inset(['ulleung', 'dokdo'], on)}
               >
-                울릉도 · 독도
+                {t('울릉도 · 독도')}
               </Toggle>
             )}
             {jeju && (
               <Toggle checked={!!m.insets?.some((q) => q.area === 'jeju')} change={(on) => inset(['jeju'], on)}>
-                제주도
+                {t('제주도')}
               </Toggle>
             )}
           </div>
@@ -238,10 +239,10 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
                   change({ insets: m.insets?.map((q) => (q === island ? { ...q, mainIsland } : q)) })
                 }
               >
-                제주 본섬만
+                {t('제주 본섬만')}
               </Toggle>
               <Measure
-                name="제주 삽도 여백"
+                name={t('제주 삽도 여백')}
                 value={island.padding ?? Math.min(island.width, island.height) * 0.24}
                 min={0}
                 max={Math.min(island.width, island.height) * 0.48}
@@ -253,7 +254,7 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
           )}
           {!!m.insets?.length && (
             <small>
-              {m.insets.map((q) => insetTitle[q.area]).join(' · ')}의 테두리를 끌어 위치와 크기를 조절하세요.
+              {t('{0}의 테두리를 끌어 위치와 크기를 조절하세요.', m.insets.map((q) => t(insetTitle[q.area])).join(' · '))}
             </small>
           )}
         </>
@@ -261,10 +262,10 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
       <details className="ms-detail">
         <summary>
           <ChevronDown />
-          지도 세부 조정
+          {t('지도 세부 조정')}
         </summary>
         <Measure
-          name="가로 거리"
+          name={t('가로 거리')}
           value={layout.view.km}
           unit="km"
           max={5000}
@@ -272,7 +273,7 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
           onChange={(km, k) => change({ view: { ...layout.view, km } }, k)}
         />
         <Measure
-          name="회전"
+          name={t('회전')}
           value={layout.view.rotation ?? 0}
           min={-180}
           max={180}
@@ -280,7 +281,7 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
           onChange={(rotation, k) => change({ view: { ...layout.view, rotation } }, k)}
         />
         <Measure
-          name="경계 단순화"
+          name={t('경계 단순화')}
           value={m.detail ?? 0.05}
           min={0}
           max={5}
@@ -288,7 +289,7 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
           onChange={(detail, k) => change({ detail }, k)}
         />
         <Measure
-          name="섬 최소 면적"
+          name={t('섬 최소 면적')}
           value={m.islandMinKm2 ?? 0}
           min={0}
           max={100}
@@ -310,18 +311,18 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
         }
       >
         <Spline />
-        {s.border.solo ? '주·도와 외곽선 편집' : '국경선과 해안선 편집'}
+        {s.border.solo ? t('주·도와 외곽선 편집') : t('국경선과 해안선 편집')}
       </button>
       <DivisionStyle s={s} m={m} />
       <div className="ms-duo">
         {!s.border.solo && (
           <Toggle checked={!!m.borders} change={(borders) => change({ borders })}>
-            국경선
+            {t('국경선')}
           </Toggle>
         )}
         {!radial(m) && m.projection !== 'conic' && (
           <Toggle checked={!!m.equatorLabel} change={(equatorLabel) => change({ equatorLabel })}>
-            적도 0°
+            {t('적도 0°')}
           </Toggle>
         )}
       </div>
@@ -330,7 +331,7 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
           checked={m.equatorSide === 'right'}
           change={(right) => change({ equatorSide: right ? 'right' : 'left' })}
         >
-          오른쪽에 0° 표시
+          {t('오른쪽에 0° 표시')}
         </Toggle>
       )}
       {!m.divisions && !s.regions.length && m.borders && <BorderControls s={s} m={m} />}
@@ -340,11 +341,11 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
       <details className="ms-detail">
         <summary>
           <ChevronDown />
-          투영 세부 조정
+          {t('투영 세부 조정')}
         </summary>
         {!radial(m) && (
           <Measure
-            name="중심 경도"
+            name={t('중심 경도')}
             value={m.centralMeridian}
             min={-180}
             max={180}
@@ -353,14 +354,14 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
           />
         )}
         <Measure
-          name={radial(m) ? '중심 Y' : '적도 위치'}
+          name={radial(m) ? t('중심 Y') : t('적도 위치')}
           value={m.equator}
           min={-5000}
           max={5000}
           onChange={(equator, k) => change({ equator }, k)}
         />
         <Measure
-          name="해안선 단순화"
+          name={t('해안선 단순화')}
           value={m.detail ?? 0.08}
           min={0}
           max={5}
@@ -368,7 +369,7 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
           onChange={(detail, k) => change({ detail }, k)}
         />
         <Measure
-          name="섬 최소 면적"
+          name={t('섬 최소 면적')}
           value={m.islandMinArea ?? 0}
           min={0}
           max={250}
@@ -377,7 +378,7 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
           onChange={(islandMinArea, k) => change({ islandMinArea }, k)}
         />
         <Measure
-          name="세로 배율"
+          name={t('세로 배율')}
           value={m.stretchY ?? 1}
           min={0.2}
           max={4}
@@ -386,7 +387,7 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
         />
         {(m.projection ?? 'miller') === 'miller' && (
           <Measure
-            name="고위도 확대"
+            name={t('고위도 확대')}
             value={m.millerFactor ?? 0.8}
             min={0.01}
             max={0.99}
@@ -405,12 +406,12 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
               )
             }
           >
-            대서양에서 대륙 분할 방지
+            {t('대서양에서 대륙 분할 방지')}
           </Toggle>
         )}
         {m.projection === 'conic' && (
           <Measure
-            name="표준 위선"
+            name={t('표준 위선')}
             value={m.parallel ?? 45}
             min={1}
             max={85}
@@ -432,49 +433,49 @@ export function MapAppearance({ s }: { s: Studio }) {
     <section className="ms-section ms-style">
       <h3>
         <MapPinned />
-        지도 스타일
-        <button data-ui-hint="" aria-label="도곽에 맞추기" onClick={() => resetView(s)}>
+        {t('지도 스타일')}
+        <button data-ui-hint="" aria-label={t('도곽에 맞추기')} onClick={() => resetView(s)}>
           <RotateCcw />
         </button>
       </h3>
       <div className="ms-row">
         <label>
           <Swatch
-            label="육지 색"
+            label={t('육지 색')}
             color={m.landFill ?? '#ffffff'}
             change={(landFill) => s.change({ ...m, landFill }, s.ids, 'land')}
           />
-          육지
+          {t('육지')}
         </label>
         {m.type === 'worldMap' && (
           <label>
             <Swatch
-              label="바다 색"
+              label={t('바다 색')}
               color={m.waterFill ?? '#e6e6e6'}
               change={(waterFill) => s.change({ ...m, waterFill }, s.ids, 'water')}
             />
-            바다
+            {t('바다')}
           </label>
         )}
         <label>
           <Swatch
-            label="경계 색"
+            label={t('경계 색')}
             color={m.stroke ?? (m.type === 'worldMap' ? '#111111' : '#222222')}
             change={(stroke) => s.change({ ...m, stroke }, s.ids, 'edge')}
           />
-          경계
+          {t('경계')}
         </label>
       </div>
       <div className="ms-duo">
         <Measure
-          name="선 굵기"
+          name={t('선 굵기')}
           min={0}
           max={10}
           value={m.strokeWidth ?? (m.type === 'koreaMap' ? 0.7 : 0.65)}
           onChange={(strokeWidth, k) => s.change({ ...m, strokeWidth }, s.ids, k)}
         />
         <Measure
-          name="기본 글자"
+          name={t('기본 글자')}
           value={fontOf(m)}
           onChange={(fontSize, k) => s.change({ ...m, fontSize }, s.ids, k)}
         />

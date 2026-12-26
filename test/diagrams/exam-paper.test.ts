@@ -183,3 +183,17 @@ test("classroom frames reserve their roller and tray with editable headers insid
   }
   assert.throws(() => assertFigureSchema(doc([{...paper, roller: 0}])));
 });
+test("the 2028 interactive display keeps its rounded rim and tray inside the page", async () => {
+  for (const [width, height] of [
+    [430, 140],
+    [39, 25],
+  ]) {
+    const panel = {...classroomBoard(paper, "panel"), x: 0, y: 0, width, height, title: "자료", header: {}};
+    const {board: face, header} = paperLayout(panel);
+    assert.ok(face && header);
+    assert.ok(header.left >= face.inset && header.bottom <= height - face.bottom + 1e-6);
+    const svg = await renderSVG(compileFigure(assertFigureSchema(doc([panel]))));
+    assert.doesNotMatch(svg, /NaN|Infinity|<image\b/);
+  }
+  assert.equal(paperBinding(classroomBoard(paper, "panel"), "wire").boardStyle, undefined);
+});

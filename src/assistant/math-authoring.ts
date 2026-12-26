@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {
   coordinateLinks,
   linkableAxes,
@@ -15,22 +16,22 @@ import {check, entries, list, number, text} from "./math-contract.js";
 // names and bounded sliders pass through to the same editor DSL.
 export function declareVariables(dsl: string, raw: unknown) {
   const changes = entries(raw);
-  if (changes.length > 24) throw Error("한 번에 변수 24개까지 지정하세요.");
+  if (changes.length > 24) throw Error(t('한 번에 변수 24개까지 지정하세요.'));
   for (const [id, change] of changes) {
     if (!/^[a-zA-Z_]\w*$/.test(id) || id in Object.prototype)
-      throw Error("변수 이름에 영문자, 숫자와 밑줄만 사용하세요.");
+      throw Error(t('변수 이름에 영문자, 숫자와 밑줄만 사용하세요.'));
     const data = typeof change === "number" ? {value: change} : change;
-    check(data, ["value", "title", "min", "max", "step"], "변수 " + id);
+    check(data, ["value", "title", "min", "max", "step"], t('변수 {0}', id));
     const s = readSource(dsl);
     const prev = inputsOf(s).get(id);
     const value = number(data.value === undefined ? prev?.value : data.value);
     const title = data.title === undefined ? undefined : text(data.title).trim();
     if (title !== undefined && (!title || title.length > 16 || /[#\u2028\u2029]/.test(title)))
-      throw Error(id + "의 표시 이름은 1~16자로 입력하세요.");
+      throw Error(t('{0}의 표시 이름은 1~16자로 입력하세요.', id));
     const bound = data.min !== undefined || data.max !== undefined || data.step !== undefined;
     if (!prev) {
       if (s.byId.has(id) || s.lines.some((line) => line.match(/^\s*@(let|solve)\s*:\s*(\w+)\s*=/)?.[2] === id))
-        throw Error("기존 작도식과 겹치지 않는 변수 이름을 사용하세요. " + id);
+        throw Error(t('기존 작도식과 겹치지 않는 변수 이름을 사용하세요. {0}', id));
       let first = s.lines.findIndex((q) => /^\s*(?:@(let|solve)\s*:|---|\w+\s*:)/.test(q));
       // A title is paired with the very next @let. Insert before its
       // entire documentation block, including linked-axis metadata.
@@ -44,7 +45,7 @@ export function declareVariables(dsl: string, raw: unknown) {
       dsl = s.lines.join("\n");
     } else {
       if (title && title !== prev.title) {
-        if (prev.end.includes("#")) throw Error("원문에 적어 둔 변수 설명은 작도 편집에서 바꾸세요.");
+        if (prev.end.includes("#")) throw Error(t('원문에 적어 둔 변수 설명은 작도 편집에서 바꾸세요.'));
         const name = "# " + id + ": " + title;
         if (s.lines[prev.index - 1]?.match(/^\s*#\s*(\w+)\s*:/)?.[1] === id) s.lines[prev.index - 1] = name;
         else s.lines.splice(prev.index, 0, name);
@@ -71,12 +72,12 @@ export function unlinkPoints(dsl: string, raw: unknown) {
 }
 
 export function linkPoints(dsl: string, raw: unknown) {
-  if (!Array.isArray(raw) || raw.length > 24) throw Error("좌표 연결에는 점 목록과 축을 지정하세요.");
+  if (!Array.isArray(raw) || raw.length > 24) throw Error(t('좌표 연결에는 점 목록과 축을 지정하세요.'));
   for (const op of raw) {
-    check(op, ["points", "axis", "align"], "좌표 연결");
+    check(op, ["points", "axis", "align"], t('좌표 연결'));
     const axis = text(op.axis).toLowerCase();
     if (!["x", "y", "xy"].includes(axis) || (op.align !== undefined && typeof op.align !== "boolean"))
-      throw Error("연결할 축은 x, y, xy 중 하나로, 정렬 여부는 true 또는 false로 지정하세요.");
+      throw Error(t('연결할 축은 x, y, xy 중 하나로, 정렬 여부는 true 또는 false로 지정하세요.'));
     dsl = linkCoordinates(readSource(dsl), list(op.points), axis as LinkAxis, op.align === true);
   }
   return dsl;
@@ -84,7 +85,7 @@ export function linkPoints(dsl: string, raw: unknown) {
 
 export function editDefaults(dsl: string, raw: unknown) {
   const changes = entries(raw);
-  if (changes.length > 24) throw Error("한 번에 점 24개의 이동 기준까지 설정할 수 있습니다.");
+  if (changes.length > 24) throw Error(t('한 번에 점 24개의 이동 기준까지 설정할 수 있습니다.'));
   const source = readSource(dsl);
   const motions = pointMotions(source);
   const aliases = new Map<string, string>();
@@ -92,7 +93,7 @@ export function editDefaults(dsl: string, raw: unknown) {
     for (const id of l.offsets.keys()) aliases.set(id + "." + l.axis, "@" + l.name);
   for (const [id, pick] of changes) {
     const m = motions.get(id);
-    if (!m) throw Error(id + "는 드래그할 수 있는 작도점이 아닙니다.");
+    if (!m) throw Error(t('{0}는 드래그할 수 있는 작도점이 아닙니다.', id));
     const fields = dragInputs(m);
     const keys =
       pick === null
@@ -103,7 +104,7 @@ export function editDefaults(dsl: string, raw: unknown) {
             const linked = aliases.get(key);
             if (linked && fields.has(linked)) return linked;
             throw Error(
-              id + "의 드래그 설정에는 " + [...fields.keys()].slice(0, 24).join(", ") + " 중 하나를 사용하세요.",
+              t('{0}의 드래그 설정에는 {1} 중 하나를 사용하세요.', id, [...fields.keys()].slice(0, 24).join(", ")),
             );
           });
     dsl = setDragSetting(readSource(dsl), m, keys && [...new Set(keys)]);

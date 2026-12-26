@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {SignalInset} from "./signal-types.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
 import type {CurveKnot} from "../graphics/cubic.js";
@@ -38,7 +39,7 @@ function leader(from: WindowBox, to: WindowBox, bend: number) {
 export function signalWindow(v: SignalInset, project: (x: number, y: number) => Point) {
   const {x, y, width, height, xMin, xMax, yMin, yMax} = v;
   if (!(xMax > xMin && yMax > yMin && width > 0 && height > 0))
-    throw RangeError("확대할 범위의 최댓값과 양의 가로·세로 크기를 확인하세요.");
+    throw RangeError(t('확대할 범위의 최댓값과 양의 가로·세로 크기를 확인하세요.'));
   const a = project(xMin, yMin),
     b = project(xMax, yMax);
   const source = {
@@ -50,7 +51,7 @@ export function signalWindow(v: SignalInset, project: (x: number, y: number) => 
   const target = {x, y, width, height};
   const kx = width / source.width,
     ky = height / source.height;
-  if (!(kx > 0 && ky > 0 && Number.isFinite(kx + ky))) throw RangeError("그래프 확대 배율을 확인하세요.");
+  if (!(kx > 0 && ky > 0 && Number.isFinite(kx + ky))) throw RangeError(t('그래프 확대 배율을 확인하세요.'));
   const local = (p: Point) => ({x: (p.x - source.x) * kx, y: (p.y - source.y) * ky});
   const place = (p: Point) => ({x: x + (p.x - source.x) * kx, y: y + (p.y - source.y) * ky});
   const vector = (p: Point) => ({x: p.x * kx, y: p.y * ky});

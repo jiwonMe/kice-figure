@@ -1,3 +1,4 @@
+import {t as tr} from "../i18n/index.js";
 import {inkAngle} from "./pattern-motifs.js";
 import type {ContourDrawingMark, DrawingContour} from "./contour-types.js";
 import type {CurveKnot} from "../graphics/cubic.js";
@@ -136,11 +137,11 @@ export function addContour(m: ContourDrawingMark, kind: "line" | "box" | "ellips
   if (kind === "copy") {
     const copy = transformContour(m.shapes[i], center, 1, 1, 0, r, r);
     delete copy.group;
-    shape = {...copy, id, title: (copy.title ?? copy.id) + " 복사본"};
+    shape = {...copy, id, title: tr("{0} 복사본", copy.title ?? copy.id)};
   } else if (kind === "line") {
     shape = {
       id,
-      title: "곡선",
+      title: tr("곡선"),
       knots: [
         {...q(-3, 1), out: {x: r, y: -2 * r}},
         {...q(3, 0), in: {x: -2 * r, y: r}},
@@ -150,7 +151,7 @@ export function addContour(m: ContourDrawingMark, kind: "line" | "box" | "ellips
     const t = 0.5522847498307936 * r;
     shape = {
       id,
-      title: "타원",
+      title: tr("타원"),
       closed: true,
       fill: "#ddd",
       knots: [
@@ -160,7 +161,7 @@ export function addContour(m: ContourDrawingMark, kind: "line" | "box" | "ellips
         {...q(0, 1), in: {x: 2 * t, y: 0}, out: {x: -2 * t, y: 0}, smooth: true},
       ],
     };
-  } else shape = {id, title: "면", closed: true, fill: "#eee", knots: [q(-2, -1), q(2, -1), q(2, 1), q(-2, 1)]};
+  } else shape = {id, title: tr("면"), closed: true, fill: "#eee", knots: [q(-2, -1), q(2, -1), q(2, 1), q(-2, 1)]};
   return {next: {...m, shapes: [...m.shapes, shape]}, key: "shapes:" + id};
 }
 
@@ -169,10 +170,10 @@ export function contourSheet(s: DrawingContour, path: Path): Sheet {
   const sheet = scienceSheet(rows, path, [
     {key: "x", name: "X", numeric: true},
     {key: "y", name: "Y", numeric: true},
-    {key: "ix", name: "진입 X", numeric: true, optional: true},
-    {key: "iy", name: "진입 Y", numeric: true, optional: true},
-    {key: "ox", name: "출발 X", numeric: true, optional: true},
-    {key: "oy", name: "출발 Y", numeric: true, optional: true},
+    {key: "ix", name: tr("진입 X"), numeric: true, optional: true},
+    {key: "iy", name: tr("진입 Y"), numeric: true, optional: true},
+    {key: "ox", name: tr("출발 X"), numeric: true, optional: true},
+    {key: "oy", name: tr("출발 Y"), numeric: true, optional: true},
   ]);
   return {
     ...sheet,

@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {Kit, Token, Shade} from "./types.js";
 import {changeItems, flipItem, arrange, reshape, setCount, pack, reflow} from "./edit.js";
 import {kitLayout, round} from "./layout.js";
@@ -90,7 +91,7 @@ export function pasteKit(m: Kit, value: string): Kit {
     .map((s) => s.split(s.includes("\t") ? "\t" : s.includes(",") ? "," : /\s+/).map((t) => t.trim()));
   const columns = Math.max(1, ...data.map((row) => row.length));
   const n = data.length * columns;
-  if (n > 100) throw new Error("한 배열에 최대 100칸까지 넣을 수 있습니다.");
+  if (n > 100) throw new Error(tr('한 배열에 최대 100칸까지 넣을 수 있습니다.'));
   const old = kitLayout(m);
   // Keep an incomplete final row when editing a list or an existing pouch.
   const count = (data.length - 1) * columns + data.at(-1)!.length;

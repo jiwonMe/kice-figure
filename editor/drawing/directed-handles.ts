@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { bendProcess, nearestCurveParameter, reverseCurve, type CurveLayout } from '../../src/drawing/directed-curve'
 import type { DiagramPoint } from '../../src/graphics/diagram-types'
 import { directionOf, offsetPoint } from '../../src/graphics/diagram-vector'
@@ -35,7 +36,7 @@ export function directedHandles(
   const trace: Handle = {
     ...mid,
     focus,
-    label: name + ' 곡선',
+    label: tr('{0} 곡선', name),
     cursor: 'grab',
     visual: { kind: 'curveTrace', d: path, ...mid, dense: !!options },
     drag: bend(0.5),
@@ -48,7 +49,7 @@ export function directedHandles(
     arrow.push({
       ...pos,
       focus,
-      label: name + ' 화살촉',
+      label: tr('{0} 화살촉', name),
       cursor: 'pointer',
       visual: { kind: 'pathArrow', angle: -angle + (options?.reverse ? 180 : 0), at },
       click: options?.toggle ?? (() => [[p, reverseCurve(c)]]),
@@ -67,7 +68,7 @@ export function directedHandles(
       focus,
       showFor: [focus],
       cursor: 'crosshair',
-      label: name + (start ? ' 시작 접선' : ' 끝 접선'),
+      label: name + (start ? tr(' 시작 접선') : tr(' 끝 접선')),
       visual: { kind: 'curveTangent', dx: vec.x, dy: vec.y, angle: directionOf(point, q) },
       drag: (u, v, shift) => {
         const next = { x: round(vec.x + u), y: round(vec.y + v) }
@@ -84,6 +85,6 @@ export function directedHandles(
     })
   }
   if (c.label)
-    labels.push(offsetGrip(c.label, item.label, fs, [...p, 'label'], focus, name + ' 표기', 0, -fs * 0.82))
+    labels.push(offsetGrip(c.label, item.label, fs, [...p, 'label'], focus, tr('{0} 표기', name), 0, -fs * 0.82))
   return { trace, tangents, arrow, labels }
 }

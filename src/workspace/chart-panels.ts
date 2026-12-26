@@ -1,3 +1,4 @@
+import {t} from "../i18n/index.js";
 import {dockColumnKey} from "../charts/column-key.js";
 import type {ColumnChartMark} from "../charts/column-types.js";
 import type {Panel, ChartPanels} from "../charts/comparison-sheet.js";
@@ -115,7 +116,7 @@ export function arrangePanels(
     q.y = round((top + Math.floor(i / columns) * dy) * scale);
     return q;
   });
-  return {type: "group", name: "비교 그래프", encode: {update: {x: {value: round(x)}, y: {value: round(y)}}}, marks};
+  return {type: "group", name: t("비교 그래프"), encode: {update: {x: {value: round(x)}, y: {value: round(y)}}}, marks};
 }
 
 /** Keep the existing group centre fixed even when units extend beyond the left axis. */

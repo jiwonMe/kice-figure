@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { ArrowLeftRight, CornerDownRight, GitFork, List, MapPinPlus, PencilLine, Spline } from 'lucide-react'
 import { useMaps } from '../MapProvider'
 import { DropdownMenuItem } from '../../components/ui/dropdown-menu'
@@ -24,29 +25,29 @@ export function RouteMenu({ tools: t }: { tools: SelectionTools }) {
       {point && (
         <DropdownMenuItem onSelect={() => editRoad('insert', point)}>
           <MapPinPlus />
-          여기에 경유점 추가
+          {tr('여기에 경유점 추가')}
         </DropdownMenuItem>
       )}
       {road.points.length > 0 && (
         <DropdownMenuItem onSelect={() => editRoad('corner')}>
           {corner ? <Spline /> : <CornerDownRight />}
-          {corner ? '부드러운 점으로' : '모서리로'}
+          {corner ? tr('부드러운 점으로') : tr('모서리로')}
         </DropdownMenuItem>
       )}
       {road.points.length === 1 && (
         <DropdownMenuItem onSelect={() => editRoad('branch')}>
           <GitFork />
-          분기점으로 나누기
+          {tr('분기점으로 나누기')}
         </DropdownMenuItem>
       )}
       {!!r?.via?.length && (
         <DropdownMenuItem onSelect={() => editRoad('select')}>
-          <List />이 노선의 경유점 모두 선택
+          <List />{tr('이 노선의 경유점 모두 선택')}
         </DropdownMenuItem>
       )}
       <DropdownMenuItem onSelect={() => editRoad('reverse')}>
         <ArrowLeftRight />
-        노선 방향 바꾸기
+        {tr('노선 방향 바꾸기')}
       </DropdownMenuItem>
     </>
   )
@@ -79,23 +80,23 @@ export function PageRoutes({ m, base, focusPart, selectPart, update }: Props) {
     if (result) selectPart(result.keys[0], result.next)
   }
   return (
-    <Section name={'노선과 경유점'} open={!!selected}>
+    <Section name={tr('노선과 경유점')} open={!!selected}>
       <SelectControl
-        label="노선"
+        label={tr('노선')}
         value={key}
         options={m.routes.map((q, i) => ({
           value: routeKey(i),
-          label: (q.boundary ? '경계선 ' : '노선 ') + (i + 1) + ' · 경유점 ' + (q.via?.length ?? 0) + '개',
+          label: tr('{0}{1} · 경유점 {2}개', (q.boundary ? tr('경계선 ') : tr('노선 ')), (i + 1), (q.via?.length ?? 0)),
         }))}
         onChange={(v) => selectPart(v)}
       />
       {r.via?.length ? (
         <SelectControl
-          label="경유점"
+          label={tr('경유점')}
           value={focusPart ?? key}
           options={[
-            { value: key, label: '전체 노선' },
-            ...r.via.map((_, j) => ({ value: routeKey(index, j + 1), label: '경유점 ' + (j + 1) })),
+            { value: key, label: tr('전체 노선') },
+            ...r.via.map((_, j) => ({ value: routeKey(index, j + 1), label: tr('경유점 {0}', (j + 1)) })),
           ]}
           onChange={(v) => selectPart(v)}
         />
@@ -103,13 +104,13 @@ export function PageRoutes({ m, base, focusPart, selectPart, update }: Props) {
       {p ? (
         <>
           <Numeric
-            name="경유점 경도"
+            name={tr('경유점 경도')}
             value={p.lon}
             bounds={[-180, 180, 0.0001]}
             change={(v, k) => coord('lon', v, k)}
           />
           <Numeric
-            name="경유점 위도"
+            name={tr('경유점 위도')}
             value={p.lat}
             bounds={[-90, 90, 0.0001]}
             change={(v, k) => coord('lat', v, k)}
@@ -117,11 +118,11 @@ export function PageRoutes({ m, base, focusPart, selectPart, update }: Props) {
           <div className="science-row">
             <button onClick={() => action('corner')}>
               {p.corner ? <Spline /> : <CornerDownRight />}
-              {p.corner ? '부드럽게' : '모서리로'}
+              {p.corner ? tr('부드럽게') : tr('모서리로')}
             </button>
             <button onClick={() => action('branch')}>
               <GitFork />
-              분기점으로
+              {tr('분기점으로')}
             </button>
           </div>
         </>
@@ -130,18 +131,18 @@ export function PageRoutes({ m, base, focusPart, selectPart, update }: Props) {
           <div className="science-row">
             <button onClick={() => selectPart(key)}>
               <PencilLine />
-              경유점 표시
+              {tr('경유점 표시')}
             </button>
           </div>
         )
       )}
       <SelectControl
-        label="선의 용도"
+        label={tr('선의 용도')}
         value={r.boundary ?? 'route'}
         options={[
-          { value: 'route', label: '노선' },
-          { value: 'land', label: '경계선 · 육지 안에서만' },
-          { value: 'free', label: '경계선 · 바다 포함' },
+          { value: 'route', label: tr('노선') },
+          { value: 'land', label: tr('경계선 · 육지 안에서만') },
+          { value: 'free', label: tr('경계선 · 바다 포함') },
         ]}
         onChange={(v) =>
           update([
@@ -154,35 +155,35 @@ export function PageRoutes({ m, base, focusPart, selectPart, update }: Props) {
       />
       {!r.boundary && (
         <SelectControl
-          label="노선 종류"
+          label={tr('노선 종류')}
           value={r.track ?? 'single'}
           options={[
-            { value: 'single', label: '단선' },
-            { value: 'double', label: '이중선' },
-            { value: 'rail', label: '철도' },
+            { value: 'single', label: tr('단선') },
+            { value: 'double', label: tr('이중선') },
+            { value: 'rail', label: tr('철도') },
           ]}
           onChange={(v) => patch(changeTrack(r, v === 'single' ? undefined : (v as RouteStroke['track'])))}
         />
       )}
       <SelectControl
-        label="선 연결"
+        label={tr('선 연결')}
         value={routeMode(m, r)}
         options={[
-          { value: 'straight', label: '직선' },
-          { value: 'curve', label: '곡선' },
-          { value: 'greatCircle', label: '대권 경로' },
+          { value: 'straight', label: tr('직선') },
+          { value: 'curve', label: tr('곡선') },
+          { value: 'greatCircle', label: tr('대권 경로') },
         ]}
         onChange={(v) => patch({ mode: v as MapRoute['mode'] })}
       />
       <Numeric
-        name={r.boundary ? '경계선 굵기' : '노선 굵기'}
+        name={r.boundary ? tr('경계선 굵기') : tr('노선 굵기')}
         value={trackWidth(r)}
         bounds={[0.1, 120, 0.1]}
         change={(strokeWidth, k) => patch({ strokeWidth }, k)}
       />
       {r.track === 'double' && (
         <Numeric
-          name="안쪽 폭 (%)"
+          name={tr('안쪽 폭 (%)')}
           value={Math.round((r.innerRatio ?? 0.56) * 100)}
           bounds={[5, 95, 1]}
           change={(v, k) => patch({ innerRatio: v / 100 }, k)}
@@ -190,7 +191,7 @@ export function PageRoutes({ m, base, focusPart, selectPart, update }: Props) {
       )}
       {r.track === 'rail' && (
         <Numeric
-          name="침목 간격"
+          name={tr('침목 간격')}
           value={r.tieSpacing ?? 4.4 * trackWidth(r)}
           bounds={[0.2, 400, 0.1]}
           change={(tieSpacing, k) => patch({ tieSpacing }, k)}
@@ -198,20 +199,20 @@ export function PageRoutes({ m, base, focusPart, selectPart, update }: Props) {
       )}
       {r.boundary ? (
         <Numeric
-          name="경계선 불투명도 (%)"
+          name={tr('경계선 불투명도 (%)')}
           value={(r.opacity ?? 1) * 100}
           bounds={[0, 100, 1]}
           change={(v, k) => patch({ opacity: v / 100 }, k)}
         />
       ) : (
         <SelectControl
-          label="화살표"
+          label={tr('화살표')}
           value={r.arrow ?? 'none'}
           options={[
-            { value: 'none', label: '없음' },
-            { value: 'end', label: '도착' },
-            { value: 'start', label: '출발' },
-            { value: 'both', label: '양쪽' },
+            { value: 'none', label: tr('없음') },
+            { value: 'end', label: tr('도착') },
+            { value: 'start', label: tr('출발') },
+            { value: 'both', label: tr('양쪽') },
           ]}
           onChange={(v) => patch({ arrow: v === 'none' ? undefined : (v as MapRoute['arrow']) })}
         />
@@ -219,7 +220,7 @@ export function PageRoutes({ m, base, focusPart, selectPart, update }: Props) {
       <div className="science-row">
         <button onClick={() => action('reverse')}>
           <ArrowLeftRight />
-          방향 바꾸기
+          {tr('방향 바꾸기')}
         </button>
         <button
           onClick={() =>
@@ -229,7 +230,7 @@ export function PageRoutes({ m, base, focusPart, selectPart, update }: Props) {
           }
         >
           <PencilLine />
-          {r.boundary ? '지도에서 경계 편집' : '노선 더 그리기'}
+          {r.boundary ? tr('지도에서 경계 편집') : tr('노선 더 그리기')}
         </button>
       </div>
     </Section>

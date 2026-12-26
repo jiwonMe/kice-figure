@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { mathSelection, type MathGrip } from '../../src/assistant/math-controls'
 import { useState } from 'react'
 import { Plus, Scan, LoaderCircle, ImagePlus, Paperclip, X, Maximize2 } from 'lucide-react'
@@ -7,9 +8,9 @@ import type { Assistant } from './useAssistant'
 
 const concise = (n: number) => String(+n.toPrecision(6))
 function gripSummary(g: MathGrip) {
-  if (g.held) return g.held.join(' · ') + ' 고정'
-  if (g.fixed) return '위치 고정'
-  const place = g.location ? g.location.label + ' ' + g.location.current + '번' : ''
+  if (g.held) return t('{0} 고정', g.held.join(' · '))
+  if (g.fixed) return t('위치 고정')
+  const place = g.location ? t('{0} {1}번', g.location.label, g.location.current) : ''
   const fields = Object.values(g.inputs ?? {})
   const [one] = fields
   if (fields.length === 1)
@@ -18,7 +19,7 @@ function gripSummary(g: MathGrip) {
 }
 function GripDetails({ items }: { items: MathGrip[] }) {
   return (
-    <div className="ai-grip-details" aria-label="선택한 작도점과 연결값">
+    <div className="ai-grip-details" aria-label={t('선택한 작도점과 연결값')}>
       {items.map((g) => (
         <div key={g.id}>
           <strong>
@@ -27,39 +28,39 @@ function GripDetails({ items }: { items: MathGrip[] }) {
           </strong>
           {g.endpoints && (
             <span>
-              끝점 <b>{g.endpoints.join(' · ')}</b>
+              {t('끝점 ')}<b>{g.endpoints.join(' · ')}</b>
             </span>
           )}
           {g.relations?.map((r) => (
             <span key={r.id}>
               <b>{r.formula}</b>
-              {r.target && <small>{r.target} 조절</small>}
+              {r.target && <small>{t('{0} 조절', r.target)}</small>}
             </span>
           ))}
           {g.location?.options.map((site) => (
             <span key={'location' + site.number} data-current={site.number === g.location!.current}>
-              {g.location!.label} {site.number}번<b>({site.world.map(concise).join(', ')})</b>
+              {t('{0} {1}번', g.location!.label, site.number)}<b>({site.world.map(concise).join(', ')})</b>
               {site.number === g.location!.current ? (
-                <small>현재</small>
+                <small>{t('현재')}</small>
               ) : site.swap ? (
-                <small>{site.swap}와 맞바꿈</small>
+                <small>{t('{0}와 맞바꿈', site.swap)}</small>
               ) : null}
             </span>
           ))}
           {g.location?.unavailable?.map((n) => (
-            <span key={'blocked' + n}>{n}번 · 연결된 작도 불가</span>
+            <span key={'blocked' + n}>{t('{0}번 · 연결된 작도 불가', n)}</span>
           ))}
-          {g.fixed && !g.location && <span>위치 고정</span>}
+          {g.fixed && !g.location && <span>{t('위치 고정')}</span>}
           {g.held && (
             <span>
               <b>{gripSummary(g)}</b>
-              <small>{g.degrees === 1 ? '한 방향으로 이동' : g.degrees === 2 ? '두 방향으로 이동' : '이동 불가'}</small>
+              <small>{g.degrees === 1 ? t('한 방향으로 이동') : g.degrees === 2 ? t('두 방향으로 이동') : t('이동 불가')}</small>
             </span>
           )}
-          {g.saved && !g.held && <span>저장한 드래그 설정</span>}
+          {g.saved && !g.held && <span>{t('저장한 드래그 설정')}</span>}
           {Object.entries(g.linkedAxes ?? {}).map(([key, l]) => (
             <span key={key}>
-              {l.points.join(' · ')} <b>{l.axis.toUpperCase()} 연결</b>
+              {l.points.join(' · ')} <b>{t('{0} 연결', l.axis.toUpperCase())}</b>
             </span>
           ))}
           {Object.entries(g.inputs ?? {}).map(([key, h]) => (
@@ -89,7 +90,7 @@ export function SelectionReference({ ai }: { ai: Assistant }) {
     return (
       <button className="ai-return-context" onClick={() => referSelection(true)} data-ui-hint="" aria-description={context.names.join(', ')}>
         <Plus />
-        현재 선택 참조
+        {t('현재 선택 참조')}
       </button>
     )
   const snap = sample ?? (ai.current ? job?.context : undefined)
@@ -102,7 +103,7 @@ export function SelectionReference({ ai }: { ai: Assistant }) {
   return (
     <div className="ai-context" data-locked={readOnly}>
       <button
-        aria-label="선택 영역 미리보기"
+        aria-label={t('선택 영역 미리보기')}
         className="ai-context-chip"
         onClick={() => view(true)}
         data-ui-hint="" aria-description={context.names.join(', ')}
@@ -111,12 +112,12 @@ export function SelectionReference({ ai }: { ai: Assistant }) {
         <span>
           <small>
             {readOnly
-              ? '잠긴 레이어 참조'
+              ? t('잠긴 레이어 참조')
               : ai.current
                 ? context.math.length && sample
-                  ? '현재 시안 선택 참조'
-                  : '요청 당시 선택 참조'
-                : '현재 선택 참조'}
+                  ? t('현재 시안 선택 참조')
+                  : t('요청 당시 선택 참조')
+                : t('현재 선택 참조')}
           </small>
           <strong>
             {selected && gripSummary(selected) ? selected.id + ' · ' + gripSummary(selected) : caption}
@@ -126,8 +127,8 @@ export function SelectionReference({ ai }: { ai: Assistant }) {
       {!fixed && (
         <button
           className="ai-context-clear"
-          aria-label="선택 참조 지우기"
-          data-ui-hint="" aria-description="선택 정보와 확대 이미지 제외"
+          aria-label={t('선택 참조 지우기')}
+          data-ui-hint="" aria-description={t('선택 정보와 확대 이미지 제외')}
           onClick={() => referSelection(false)}
         >
           <X />
@@ -138,13 +139,13 @@ export function SelectionReference({ ai }: { ai: Assistant }) {
           <DialogContent className="ai-photo ai-selection-photo" onOpenAutoFocus={(e) => e.preventDefault()}>
             <DialogTitle>{caption}</DialogTitle>
             <DialogDescription>
-              전체 도판과 함께 이 위치와 선택 정보를 참조합니다. 보라색 테두리는 선택을 알리는 표시입니다.
+              {t('전체 도판과 함께 이 위치와 선택 정보를 참조합니다. 보라색 테두리는 선택을 알리는 표시입니다.')}
             </DialogDescription>
             <div className="ai-focus-view">
               {image ? (
-                <img src={image} alt="선택한 부분 확대" />
+                <img src={image} alt={t('선택한 부분 확대')} />
               ) : (
-                <p>{sample ? '선택한 레이어의 정보만 참조합니다.' : '이미지 준비 중…'}</p>
+                <p>{sample ? t('선택한 레이어의 정보만 참조합니다.') : t('이미지 준비 중…')}</p>
               )}
             </div>
             {!!grips.length && <GripDetails items={grips} />}
@@ -167,19 +168,19 @@ export function AttachmentButton({ ai }: { ai: Assistant }) {
     <>
       <button
         className="ai-add-image"
-        aria-label="이미지 첨부"
-        data-ui-hint="" aria-description={files.full ? '첨부는 최대 4장입니다' : '이미지 첨부 · 끌어놓기 또는 ⌘ / Ctrl V'}
+        aria-label={t('이미지 첨부')}
+        data-ui-hint="" aria-description={files.full ? t('첨부는 최대 4장입니다') : t('이미지 첨부 · 끌어놓기 또는 ⌘ / Ctrl V')}
         disabled={ai.busy || files.full}
         onClick={upload}
       >
         <Paperclip />
-        {files.items.length ? files.items.length + '/4' : '이미지'}
+        {files.items.length ? files.items.length + '/4' : t('이미지')}
       </button>
       <input
         hidden
         type="file"
         name="attachment"
-        aria-label="첨부할 이미지 파일"
+        aria-label={t('첨부할 이미지 파일')}
         multiple
         accept={supported}
         ref={files.picker}
@@ -202,20 +203,20 @@ export function Attachments({ ai }: { ai: Assistant }) {
       {files.issue && (
         <div className="ai-file-issue" role="alert">
           <span>{files.issue}</span>
-          <button aria-label="첨부 안내 닫기" onClick={files.dismiss}>
+          <button aria-label={t('첨부 안내 닫기')} onClick={files.dismiss}>
             <X />
           </button>
         </div>
       )}
       {!!files.items.length && (
         <>
-          <div className="ai-attachments" aria-label="첨부 이미지" role="group">
+          <div className="ai-attachments" aria-label={t('첨부 이미지')} role="group">
             {files.items.map((item, i) => (
               <div key={item.id}>
                 {item.src ? (
                   <button
                     className="ai-attachment"
-                    aria-label={'첨부 이미지 ' + (i + 1) + ' 확대'}
+                    aria-label={t('첨부 이미지 {0} 확대', (i + 1))}
                     onClick={() => {
                       preview(item.id)
                       zoom(false)
@@ -227,13 +228,13 @@ export function Attachments({ ai }: { ai: Assistant }) {
                     <Maximize2 />
                   </button>
                 ) : (
-                  <LoaderCircle aria-label="이미지 준비 중" className="ai-spin" />
+                  <LoaderCircle aria-label={t('이미지 준비 중')} className="ai-spin" />
                 )}
                 {!ai.busy && (
                   <button
                     className="ai-detach"
-                    aria-label={'첨부 이미지 ' + (i + 1) + ' 삭제'}
-                    data-ui-hint="" aria-description="첨부 삭제"
+                    aria-label={t('첨부 이미지 {0} 삭제', (i + 1))}
+                    data-ui-hint="" aria-description={t('첨부 삭제')}
                     onClick={() => files.remove(item.id)}
                   >
                     <X />
@@ -245,7 +246,7 @@ export function Attachments({ ai }: { ai: Assistant }) {
               <button
                 className="ai-attach-more"
                 data-ui-hint=""
-                aria-label="이미지 더 첨부"
+                aria-label={t('이미지 더 첨부')}
                 onClick={() => files.picker.current?.click()}
               >
                 <ImagePlus />
@@ -254,12 +255,12 @@ export function Attachments({ ai }: { ai: Assistant }) {
           </div>
           <p className="ai-file-note">
             {files.pending
-              ? '이미지 준비 중…'
+              ? t('이미지 준비 중…')
               : ai.busy
-                ? '첨부 이미지를 참고하고 있습니다.'
+                ? t('첨부 이미지를 참고하고 있습니다.')
                 : ai.current
-                  ? '다음 요청에도 첨부됩니다. 제외하려면 ×를 누르세요.'
-                  : '첨부 이미지는 요청과 함께 모델로 전송됩니다.'}
+                  ? t('다음 요청에도 첨부됩니다. 제외하려면 ×를 누르세요.')
+                  : t('첨부 이미지는 요청과 함께 모델로 전송됩니다.')}
           </p>
         </>
       )}
@@ -273,12 +274,12 @@ export function Attachments({ ai }: { ai: Assistant }) {
           <DialogContent className="ai-photo" onOpenAutoFocus={(e) => e.preventDefault()}>
             <DialogTitle>{active.name}</DialogTitle>
             <DialogDescription>
-              첨부 이미지 {files.images.indexOf(active) + 1} · {active.width} × {active.height} px
+              {t('첨부 이미지 {0} · {1} × {2} px', files.images.indexOf(active) + 1, active.width, active.height)}
             </DialogDescription>
             <div className="ai-photo-scroll">
               <button
                 data-zoom={large}
-                aria-label={large ? '화면에 맞추기' : '첨부 이미지 확대 보기'}
+                aria-label={large ? t('화면에 맞추기') : t('첨부 이미지 확대 보기')}
                 onClick={() => zoom(!large)}
               >
                 <img src={active.src} draggable={false} alt={active.name} />

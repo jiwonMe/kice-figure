@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { ArrowLeftRight, ArrowDown01, FlipHorizontal2, RotateCcw, RotateCw, Trash2 } from 'lucide-react'
 import { sharedOffset } from '../../src/workspace/layer-selection'
 import { kitNames } from '../../src/probability/presets'
@@ -33,7 +34,7 @@ export function KitItemControls({ mark: m, base, items, update, remove }: Props)
   const layout = kitLayout(m)
   const dice = m.kind === 'die',
     coin = m.kind === 'coin'
-  const name = kitNames[m.kind]
+  const name = t(kitNames[m.kind])
   const act = (action: KitAction) => update([[base, applyKitAction(m, items, action)]])
   const shade = (key?: Shade) => update([[base, colorItems(m, items, key)]])
   const chosen = (key?: Shade) => items.every((j) => m.items[j].shade === key)
@@ -81,28 +82,28 @@ export function KitItemControls({ mark: m, base, items, update, remove }: Props)
   }
   return (
     <Section
-      name={many ? name + ' 공통 속성' : name + ' ' + (i + 1) + ' · 선택'}
-      summary={many ? items.length + '개' : undefined}
+      name={many ? t('{0} 공통 속성', name) : t('{0} {1} · 선택', name, (i + 1))}
+      summary={many ? t('{0}개', items.length) : undefined}
     >
       <div className={many ? 'science-row kit-pair' : 'science-row'}>
         {m.kind === 'chair' && (
-          <button onClick={() => act('turn')} data-ui-hint="의자 180° 돌리기">
+          <button onClick={() => act('turn')} data-ui-hint={t('의자 180° 돌리기')}>
             <RotateCw />
-            180° 회전
+            {t('180° 회전')}
           </button>
         )}
         {(coin || m.kind === 'card' || m.kind === 'tile') && (
           <button onClick={() => act('flip')} aria-pressed={many ? undefined : !!q.back}>
             <FlipHorizontal2 />
-            {many ? '뒤집기' : q.back ? '앞면으로' : '뒷면으로'}
+            {many ? t('뒤집기') : q.back ? t('앞면으로') : t('뒷면으로')}
           </button>
         )}
-        <button onClick={() => act('reset')} data-ui-hint="크기와 위치, 각도 초기화">
+        <button onClick={() => act('reset')} data-ui-hint={t('크기와 위치, 각도 초기화')}>
           <RotateCcw />
-          초기화
+          {t('초기화')}
         </button>
         {remove && (
-          <button className="remove" onClick={remove} aria-label="항목 삭제">
+          <button className="remove" onClick={remove} aria-label={t('항목 삭제')}>
             <Trash2 />
           </button>
         )}
@@ -111,24 +112,24 @@ export function KitItemControls({ mark: m, base, items, update, remove }: Props)
         <div className="science-row kit-pair">
           <button
             onClick={() => act(items.length === 2 ? 'swap' : 'reverse')}
-            data-ui-hint="선택한 순서를 기준으로 내용만 바꿉니다"
+            data-ui-hint={t('선택한 순서를 기준으로 내용만 바꿉니다')}
           >
             <ArrowLeftRight />
-            {items.length === 2 ? '자리 바꾸기' : '순서 뒤집기'}
+            {items.length === 2 ? t('자리 바꾸기') : t('순서 뒤집기')}
           </button>
-          <button onClick={() => act('number')} data-ui-hint="선택한 순서대로 1부터 번호를 붙입니다">
+          <button onClick={() => act('number')} data-ui-hint={t('선택한 순서대로 1부터 번호를 붙입니다')}>
             <ArrowDown01 />
-            연속 번호
+            {t('연속 번호')}
           </button>
         </div>
       )}
-      {!many && !dice && text('text', '내용')}
+      {!many && !dice && text('text', t('내용'))}
       {!many && m.kind === 'chair' && q.text && chairGeometry(m, layout, layout.cells[i]).rear && (
-        <p className="kit-back-note">등받이 뒤쪽입니다. 의자를 돌리면 번호가 보입니다.</p>
+        <p className="kit-back-note">{t('등받이 뒤쪽입니다. 의자를 돌리면 번호가 보입니다.')}</p>
       )}
-      {!many && text('caption', '아래 설명')}
+      {!many && text('caption', t('아래 설명'))}
       {!dice && !coin && (
-        <div className="science-row kit-shades" role="group" aria-label="선택 채우기">
+        <div className="science-row kit-shades" role="group" aria-label={t('선택 채우기')}>
           {(Object.keys(shadeNames) as Shade[]).map((key) => (
             <button
               className="kit-color"
@@ -142,22 +143,22 @@ export function KitItemControls({ mark: m, base, items, update, remove }: Props)
             </button>
           ))}
           <button onClick={() => shade()} aria-pressed={chosen()}>
-            자동
+            {t('자동')}
           </button>
         </div>
       )}
-      {field('size', '선택 크기', m.size, 1, 999)}
+      {field('size', t('선택 크기'), m.size, 1, 999)}
       {!dice &&
         field(
           'fontSize',
-          '선택 글자',
+          t('선택 글자'),
           (j) => (coin ? (m.items[j].back ? 0.44 : 0.145) * layout.cells[j].width : layout.fs),
           1,
           440,
         )}
-      {!dice && !coin && field('angle', '회전', 0, -360, 360, 1)}
-      {field('dx', '가로 이동', 0, -500, 1000)}
-      {field('dy', '세로 이동', 0, -500, 1000)}
+      {!dice && !coin && field('angle', t('회전'), 0, -360, 360, 1)}
+      {field('dx', t('가로 이동'), 0, -500, 1000)}
+      {field('dy', t('세로 이동'), 0, -500, 1000)}
     </Section>
   )
 }

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { StrataMark } from '../../src/earth/strata-types'
 import { controls, Pick, type ScienceProps } from '../properties/ScienceFields'
 import { insertStation, removeStrataPart } from '../../src/earth/strata-edit'
@@ -40,22 +41,22 @@ export function IntrusionControls(props: Props) {
       }
     />
   )
-  if (kind === 'texture') return <Section name="암맥 무늬">{pattern}</Section>
+  if (kind === 'texture') return <Section name={t('암맥 무늬')}>{pattern}</Section>
   return (
     <>
-      <Section name={i + 1 + '번 암맥'}>
+      <Section name={t('{0}번 암맥', i + 1)}>
         <p className="science-help">
-          원을 끌어 휘고 양쪽 삼각형으로 폭을 바꿉니다. Shift로 중심을 고정합니다.{' '}
-          {(!spec.faulted || !m.fault) && '양 끝은 다른 지층 경계로 옮길 수 있습니다.'}
+          {t('원을 끌어 휘고 양쪽 삼각형으로 폭을 바꿉니다. Shift로 중심을 고정합니다. ')}
+          {(!spec.faulted || !m.fault) && t('양 끝은 다른 지층 경계로 옮길 수 있습니다.')}
         </p>
         {m.fault && (
           <>
             <Pick
-              label="관입 시점"
+              label={t('관입 시점')}
               value={spec.faulted ? 'before' : 'after'}
               options={[
-                ['after', '단층 이후'],
-                ['before', '단층 이전'],
+                ['after', t('단층 이후')],
+                ['before', t('단층 이전')],
               ]}
               change={(v) => {
                 const faulted = v === 'before'
@@ -67,61 +68,61 @@ export function IntrusionControls(props: Props) {
                 })
               }}
             />
-            {spec.faulted && <p className="science-help">단층과 같은 범위에서 단층을 따라 암맥이 어긋납니다.</p>}
+            {spec.faulted && <p className="science-help">{t('단층과 같은 범위에서 단층을 따라 암맥이 어긋납니다.')}</p>}
           </>
         )}
         {!(m.fault && spec.faulted) && (
           <>
             <Pick
-              label="위쪽 지층"
+              label={t('위쪽 지층')}
               value={beds[first][0]}
               options={beds.slice(0, last + 1)}
               change={(v) => set([...q, 'first'], v.slice(5))}
             />
             <Pick
-              label="아래쪽 지층"
+              label={t('아래쪽 지층')}
               value={beds[last][0]}
               options={beds.slice(first)}
               change={(v) => set([...q, 'last'], v.slice(5))}
             />
           </>
         )}
-        <OffsetFields fields={fields} value={spec.label} label="암맥 표기" p={[...q, 'label']} fs={fs} leader />
-        {first > 0 && toggle([...q, 'joinTop'], '윗층과 연결')}
+        <OffsetFields fields={fields} value={spec.label} label={t('암맥 표기')} p={[...q, 'label']} fs={fs} leader />
+        {first > 0 && toggle([...q, 'joinTop'], t('윗층과 연결'))}
         {source ? (
           <>
             <p className="science-help">
-              이어지는 경계를 열고 {source.bed.title ?? first + '층'}의 색과 무늬를 함께 사용합니다.
+              {t('이어지는 경계를 열고 {0}의 색과 무늬를 함께 사용합니다.', source.bed.title ?? t('{0}층', first))}
             </p>
             <div className="science-row">
-              <button onClick={() => selectPart('beds:' + source.bed.id)}>윗층 색과 무늬 편집</button>
+              <button onClick={() => selectPart('beds:' + source.bed.id)}>{t('윗층 색과 무늬 편집')}</button>
             </div>
           </>
         ) : (
-          text([...q, 'fill'], '암맥 색', 'white')
+          text([...q, 'fill'], t('암맥 색'), 'white')
         )}
-        {num([...q, 'strokeWidth'], '윤곽선 굵기', sw, 0, 30, 0.05)}
-        {toggle([...q, 'smooth'], '부드럽게 잇기', true)}
+        {num([...q, 'strokeWidth'], t('윤곽선 굵기'), sw, 0, 30, 0.05)}
+        {toggle([...q, 'smooth'], t('부드럽게 잇기'), true)}
       </Section>
-      <Section name="위치별 너비">
+      <Section name={t('위치별 너비')}>
         <Pick
-          label="너비점"
+          label={t('너비점')}
           value={'station:' + i + ':' + active}
           options={spec.sections.map((q, k): [string, string] => [
             'station:' + i + ':' + k,
             k === 0
-              ? '위쪽 끝'
+              ? t('위쪽 끝')
               : k + 1 === spec.sections.length
-                ? '아래쪽 끝'
-                : k + '번 · ' + Number((q.at * 100).toFixed(2)) + '%',
+                ? t('아래쪽 끝')
+                : t('{0}번 · {1}%', k, Number((q.at * 100).toFixed(2))),
           ])}
           change={(v) => selectPart(v)}
         />
-        {num([...p, 'center'], '가로 중심', 0, 0, m.width)}
-        {num([...p, 'width'], '암맥 너비', 10, 0.1, m.width * 2)}
+        {num([...p, 'center'], t('가로 중심'), 0, 0, m.width)}
+        {num([...p, 'width'], t('암맥 너비'), 10, 0.1, m.width * 2)}
         {middle && (
           <Numeric
-            name="깊이 (%)"
+            name={t('깊이 (%)')}
             value={at.at * 100}
             bounds={[
               spec.sections[active - 1].at * 100 + 0.0001,
@@ -139,7 +140,7 @@ export function IntrusionControls(props: Props) {
             }}
           >
             <Plus />
-            너비점
+            {t('너비점')}
           </button>
           <button
             onClick={() =>
@@ -149,20 +150,20 @@ export function IntrusionControls(props: Props) {
               )
             }
           >
-            모두 같은 폭
+            {t('모두 같은 폭')}
           </button>
           {middle && (
             <button onClick={() => selectPart(focus, removeStrataPart(m, 'station:' + i + ':' + active))}>
-              <Trash2 />점 삭제
+              <Trash2 />{t('점 삭제')}
             </button>
           )}
         </div>
       </Section>
-      {!source && <Section name="암맥 무늬">{pattern}</Section>}
+      {!source && <Section name={t('암맥 무늬')}>{pattern}</Section>}
       <div className="science-row">
         <button className="remove" onClick={() => selectPart(beds[first][0], removeStrataPart(m, focus))}>
           <Trash2 />
-          암맥 삭제
+          {t('암맥 삭제')}
         </button>
       </div>
     </>

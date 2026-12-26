@@ -1,3 +1,4 @@
+import { t as tr } from '../../i18n/index.js';
 /** A bounded expression grammar shared by the inspector, renderer and AI.
  * Parse once per drawing. TeX and sampled points come from the same tree.
  * Input never enters the JavaScript, Vega or KICEDraw expression evaluators. */
@@ -21,7 +22,7 @@ const unary = new Map<string, (n: number) => number>([
 const paren = (a: Node, min: number) => (a.level < min ? "\\left(" + a.tex + "\\right)" : a.tex);
 const expr = (tex: string, run: Eval, level = 5, digit = false): Node => ({tex, run, level, digit});
 export function sectionExpression(source: string) {
-  if (typeof source !== "string" || source.length > 224) throw Error("함수식은 224자 이내로 입력하세요.");
+  if (typeof source !== "string" || source.length > 224) throw Error(tr('함수식은 224자 이내로 입력하세요.'));
   const s = source
     .trim()
     .replaceAll("²", "^2")
@@ -45,11 +46,11 @@ export function sectionExpression(source: string) {
     return true;
   };
   const fail = (why: string): never => {
-    throw Error("함수식 " + (i + 1) + "번째 문자 · " + why);
+    throw Error(tr('함수식 {0}번째 문자 · {1}', (i + 1), why));
   };
   function group(): Node {
     const value = sum();
-    if (!take(")")) fail("닫는 괄호가 필요합니다.");
+    if (!take(")")) fail(tr('닫는 괄호가 필요합니다.'));
     return value;
   }
   function atom(): Node {
@@ -58,19 +59,19 @@ export function sectionExpression(source: string) {
     if (n) {
       i += n.length;
       const v = Number(n);
-      if (!Number.isFinite(v)) fail("유한한 수를 입력하세요.");
+      if (!Number.isFinite(v)) fail(tr('유한한 수를 입력하세요.'));
       return expr(n.replace(/e([+-]?\d+)/, "\\cdot10^{$1}"), () => v, 5, true);
     }
     const id = /^[a-z]+/.exec(s.slice(i))?.[0];
-    if (!id) return fail("수, x, k 또는 함수가 필요합니다.");
+    if (!id) return fail(tr('수, x, k 또는 함수가 필요합니다.'));
     i += id.length;
     if (id === "x") return expr(id, (x) => x);
     if (id === "k") return expr(id, (_, k) => k);
     if (id === "pi") return expr("\\pi ", () => Math.PI);
     if (id === "e") return expr(id, () => Math.E);
     const f = unary.get(id);
-    if (!f) return fail("알 수 없는 기호 ‘" + id + "’입니다. 곱셈에는 *를 쓰세요.");
-    if (!take("(")) return fail(id + "(x)와 같이 괄호를 넣으세요.");
+    if (!f) return fail(tr('알 수 없는 기호 ‘{0}’입니다. 곱셈에는 *를 쓰세요.', id));
+    if (!take("(")) return fail(tr('{0}(x)와 같이 괄호를 넣으세요.', id));
     const v = group();
     const run: Eval = (x, k) => f(v.run(x, k));
     if (id === "sqrt") return expr("\\sqrt{" + v.tex + "}", run);
@@ -115,6 +116,6 @@ export function sectionExpression(source: string) {
     }
   }
   const root = sum();
-  if (i !== s.length) fail("연산자나 괄호를 확인하세요.");
+  if (i !== s.length) fail(tr('연산자나 괄호를 확인하세요.'));
   return {value: root.run, tex: "$y=" + root.tex + "$"};
 }

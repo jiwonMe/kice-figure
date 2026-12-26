@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {clipboardField, parseClipboard} from "../../workspace/sheet.js";
 import {cellGrid, cellValue, replaceText, type CellGrid} from "../table-compose.js";
 import type {TableMark} from "../table-types.js";
@@ -11,7 +12,7 @@ export function pairLabel(grid: CellGrid, index: number) {
 }
 
 export function pairMatrix(mark: TableMark) {
-  if (!mark.pairs) throw Error("거리표를 먼저 선택하세요.");
+  if (!mark.pairs) throw Error(t('거리표를 먼저 선택하세요.'));
   const g = cellGrid(mark);
   const labels = g.rows.map((_, i) => cellValue(pairLabel(g, i).cell));
   const col = (i: number) => pairColumn(mark.pairs!, labels.length, i);
@@ -33,27 +34,27 @@ export function readPairMatrix(raw: string) {
   const labels = matrix[0]?.slice(1).map((v) => v.trim()) ?? [];
   const n = labels.length;
   if (n < 2 || n > 256 || matrix.length !== n + 1)
-    throw Error("첫 행과 첫 열에 같은 항목 이름을 넣은 정사각형 표를 붙여넣으세요.");
-  if (labels.some((x) => !x) || new Set(labels).size !== n) throw Error("첫 행에 서로 다른 항목 이름을 입력하세요.");
+    throw Error(t('첫 행과 첫 열에 같은 항목 이름을 넣은 정사각형 표를 붙여넣으세요.'));
+  if (labels.some((x) => !x) || new Set(labels).size !== n) throw Error(t('첫 행에 서로 다른 항목 이름을 입력하세요.'));
   const lookup = new Map<string, string[]>();
   for (const [name, ...values] of matrix.slice(1)) {
     const label = name.trim();
     if (!labels.includes(label) || lookup.has(label))
-      throw Error(`첫 열의 ‘${label}’ 항목을 확인하세요. 이름은 행과 열에 한 번씩 있어야 합니다.`);
-    if (values.length > n) throw Error("첫 행보다 값이 많은 행이 있어요.");
+      throw Error(t('첫 열의 ‘{0}’ 항목을 확인하세요. 이름은 행과 열에 한 번씩 있어야 합니다.', label));
+    if (values.length > n) throw Error(t('첫 행보다 값이 많은 행이 있어요.'));
     lookup.set(label, values);
   }
   const data = labels.map((label, i) => {
     const row = lookup.get(label)!;
     const diagonal = row[i]?.trim();
     if (diagonal && diagonal !== label && !/^(0(?:\.0+)?|[-–—×])$/.test(diagonal))
-      throw Error(`‘${label}’과 같은 항목이 만나는 칸을 비워 주세요.`);
+      throw Error(t('‘{0}’과 같은 항목이 만나는 칸을 비워 주세요.', label));
     return labels.slice(0, i + 1).map((other, j) => {
       if (j === i) return label;
       const a = row[j] ?? "",
         b = lookup.get(other)![i] ?? "";
       if (a.trim() && b.trim() && a.trim() !== b.trim())
-        throw Error(`‘${other}’ ↔ ‘${label}’ 두 값이 다릅니다(${b}, ${a}). 한쪽을 비우거나 같은 값으로 맞춰 주세요.`);
+        throw Error(t('‘{0}’ ↔ ‘{1}’ 두 값이 다릅니다({2}, {3}). 한쪽을 비우거나 같은 값으로 맞춰 주세요.', other, label, b, a));
       return a.trim() ? a : b;
     });
   });

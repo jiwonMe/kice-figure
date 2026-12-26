@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { NerveDiagramMark, FiberAnchor, FiberFeature } from '../../src/biology/nerve-types'
 import { nerveLayout } from '../../src/biology/nerve-geometry'
 import { placeFeature } from '../../src/biology/nerve-edit'
@@ -6,10 +7,10 @@ import { round, type Path } from '../model'
 import { offsetGrip } from '../properties/label-handles'
 
 export const featureNames: Record<FiberFeature['kind'], string> = {
-  box: '구간 상자',
-  stimulus: '자극',
-  relay: '시냅스',
-  break: '생략 표시',
+  box: t('구간 상자'),
+  stimulus: t('자극'),
+  relay: t('시냅스'),
+  break: t('생략 표시'),
 }
 const fine = (n: number) => +n.toFixed(5)
 export function nerveHandles(m: NerveDiagramMark, base: Path) {
@@ -35,7 +36,7 @@ export function nerveHandles(m: NerveDiagramMark, base: Path) {
       const a = q.hidden ? tick! : start
       guides.push({
         ...a,
-        label: q.id + ' 거리',
+        label: t('{0} 거리', q.id),
         focus,
         cursor: 'ew-resize',
         drag,
@@ -47,15 +48,15 @@ export function nerveHandles(m: NerveDiagramMark, base: Path) {
         },
       })
     }
-    if (q.label) tags.push(offsetGrip(q.label, end, fs, [...p, 'label'], focus, q.id + ' 지점 표기', 0, fs * 0.52))
+    if (q.label) tags.push(offsetGrip(q.label, end, fs, [...p, 'label'], focus, t('{0} 지점 표기', q.id), 0, fs * 0.52))
     if (tick && display)
-      tags.push(offsetGrip(display, tick, fs, [...p, 'value'], focus, q.id + ' 눈금 표기', 0, fs * 0.62))
+      tags.push(offsetGrip(display, tick, fs, [...p, 'value'], focus, t('{0} 눈금 표기', q.id), 0, fs * 0.62))
     if (!q.hidden)
       ends.push({
         ...end,
         focus,
         showFor,
-        label: q.id + ' 점선 끝',
+        label: t('{0} 점선 끝', q.id),
         cursor: 'ns-resize',
         visual: { kind: 'deviceEdge', angle: 90, value: q.below ?? fs * 0.64 },
         drag: (_, dy) => [[[...p, 'below'], Math.max(0, round((q.below ?? fs * 0.64) + dy))]],
@@ -71,7 +72,7 @@ export function nerveHandles(m: NerveDiagramMark, base: Path) {
       ...start,
       focus,
       cursor: 'ns-resize',
-      label: name + '섬유 위치',
+      label: t('{0}섬유 위치', name),
       visual: { kind: 'fiberLine', width: end.x - start.x, radius: f.plain ? 4 : s * 11, ruler: false },
       drag: (_, y) => [[[...path, 'y'], round(f.y + y)]],
     })
@@ -83,7 +84,7 @@ export function nerveHandles(m: NerveDiagramMark, base: Path) {
         focus,
         showFor,
         cursor: 'ew-resize',
-        label: name + (lo ? '시작점' : '말단'),
+        label: name + (lo ? t('시작점') : t('말단')),
         visual: { kind: 'fiberTip', value: f[k], size: (f.plain ? 5 : 11) * s },
         drag: (x) => [
           [
@@ -97,7 +98,7 @@ export function nerveHandles(m: NerveDiagramMark, base: Path) {
       if (lo) handle.x -= f.plain ? 0 : 14 * s
       ends.push(handle)
     }
-    if (f.label) tags.push(offsetGrip(f.label, start, fs, [...path, 'label'], focus, name + '섬유 이름', labelX))
+    if (f.label) tags.push(offsetGrip(f.label, start, fs, [...path, 'label'], focus, t('{0}섬유 이름', name), labelX))
     for (const [j, d] of features.entries()) {
       const { pos, spec: q } = d,
         p = [...path, 'features', j],
@@ -144,7 +145,7 @@ export function nerveHandles(m: NerveDiagramMark, base: Path) {
             y: pos.y + (x ? 0 : height / 2),
             focus: feature,
             showFor: [feature],
-            label: title + (x ? ' 너비' : ' 높이'),
+            label: title + (x ? t(' 너비') : t(' 높이')),
             cursor: x ? 'ew-resize' : 'ns-resize',
             visual: { kind: 'deviceEdge', angle: x ? 0 : 90, value: size },
             drag: (u, v) => [[[...path, axis], Math.max(1, round(size + 2 * (x ? u : v)))]],
@@ -157,18 +158,18 @@ export function nerveHandles(m: NerveDiagramMark, base: Path) {
           ...tail,
           focus: feature,
           showFor: [feature],
-          label: title + ' 길이',
+          label: t('{0} 길이', title),
           cursor: 'ns-resize',
           visual: { kind: 'deviceEdge', angle: -90, value: length },
           drag: (_, y) => [[[...p, 'length'], Math.max(1, round(length - y))]],
         })
         if (q.label)
-          tags.push(offsetGrip(q.label, tail, fs, [...p, 'label'], feature, title + ' 표기', 0, -fs * 0.59))
+          tags.push(offsetGrip(q.label, tail, fs, [...p, 'label'], feature, t('{0} 표기', title), 0, -fs * 0.59))
         if (q.caption)
-          tags.push(offsetGrip(q.caption, pos, fs, [...p, 'caption'], feature, title + ' 지점', 0, fs * 0.84))
+          tags.push(offsetGrip(q.caption, pos, fs, [...p, 'caption'], feature, t('{0} 지점', title), 0, fs * 0.84))
       }
       if (d.kind === 'relay' && d.spec.label)
-        tags.push(offsetGrip(d.spec.label, pos, fs, [...p, 'label'], feature, title + ' 표기', 0, d.scale * 36))
+        tags.push(offsetGrip(d.spec.label, pos, fs, [...p, 'label'], feature, t('{0} 표기', title), 0, d.scale * 36))
     }
   }
   if (ruler) {
@@ -180,7 +181,7 @@ export function nerveHandles(m: NerveDiagramMark, base: Path) {
       y,
       focus,
       cursor: 'ns-resize',
-      label: '거리 눈금 높이',
+      label: t('거리 눈금 높이'),
       visual: { kind: 'fiberLine', width, ruler: true, radius: 0 },
       drag: (_, v) => [[[...base, 'ruler', 'y'], round(y + v)]],
     })
@@ -191,7 +192,7 @@ export function nerveHandles(m: NerveDiagramMark, base: Path) {
         y,
         focus,
         cursor: 'ew-resize',
-        label: '전체 눈금 간격',
+        label: t('전체 눈금 간격'),
         visual: { kind: 'fiberScale', length: width, unit },
         drag: (x) => {
           const size = Math.max(0.1, fine(((width + x) * unit) / width))
@@ -210,7 +211,7 @@ export function nerveHandles(m: NerveDiagramMark, base: Path) {
           fs,
           [...base, 'ruler', 'label'],
           focus,
-          '거리 단위 표기',
+          t('거리 단위 표기'),
           fs * 1.32,
           fs * 0.57,
         ),
@@ -219,18 +220,18 @@ export function nerveHandles(m: NerveDiagramMark, base: Path) {
   for (const [i, d] of distances.entries()) {
     const focus = 'distances:' + i,
       p = [...base, 'distances', i],
-      name = '구간 ' + (i + 1),
+      name = t('구간 {0}', (i + 1)),
       q = d.spec
     items.push({
       ...d.mid,
       focus,
-      label: name + ' 높이',
+      label: t('{0} 높이', name),
       cursor: 'ns-resize',
       visual: { kind: 'transfer', length: d.length, angle: 0 },
       drag: (_, y) => [[[...p, 'offset'], round(q.offset + y)]],
     })
     if (q.label)
-      tags.push(offsetGrip(q.label, d.mid, fs, [...p, 'label'], focus, name + ' 길이 표기', 0, -fs * 0.62))
+      tags.push(offsetGrip(q.label, d.mid, fs, [...p, 'label'], focus, t('{0} 길이 표기', name), 0, -fs * 0.62))
   }
   return [...lines, ...guides, ...items, ...tags, ...ends]
 }

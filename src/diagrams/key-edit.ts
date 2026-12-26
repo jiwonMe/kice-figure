@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {legendSymbols} from "./key-geometry.js";
 import type {SymbolLegendMark} from "./key-types.js";
 import type {Path} from "../workspace/figure-path.js";
@@ -40,8 +41,8 @@ export function keySheet(m: SymbolLegendMark, base: Path) {
     ],
     (items) => {
       for (const e of items) {
-        if (!Object.hasOwn(legendSymbols, e.symbol)) throw Error(e.symbol + " 기호를 찾을 수 없습니다.");
-        if ((e.size ?? 1) <= 0) throw Error("기호 크기는 양수입니다.");
+        if (!Object.hasOwn(legendSymbols, e.symbol)) throw Error(t('{0} 기호를 찾을 수 없습니다.', e.symbol));
+        if ((e.size ?? 1) <= 0) throw Error(t('기호 크기는 양수입니다.'));
       }
     },
   );

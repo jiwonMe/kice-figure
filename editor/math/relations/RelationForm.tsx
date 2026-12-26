@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useMemo, useState } from 'react'
 import { Trash2, Check, ArrowRightLeft } from 'lucide-react'
 import { availableRelations, editableOrder, addRelation, removeRelation } from '../../../src/math/relations/edit'
@@ -63,7 +64,7 @@ export function RelationForm({
     mark,
     trial.edit,
     preview,
-    (e) => (e instanceof Error ? e.message.replace(/^\d+행 · \w+ · /, '') : '이 조건을 만족할 수 없습니다.'),
+    (e) => (e instanceof Error ? e.message.replace(/^\d+행 · \w+ · /, '') : t('이 조건을 만족할 수 없습니다.')),
     false,
     true,
   )
@@ -87,15 +88,15 @@ export function RelationForm({
         if (next) save(next.dsl)
       }}
     >
-      <div className="mc-rel-order" role="group" aria-label="조건의 점 순서">
+      <div className="mc-rel-order" role="group" aria-label={t('조건의 점 순서')}>
         {order.map((id, i) => (
           <button
             type="button"
             key={i}
             data-bound={trial.item?.target === id || undefined}
             aria-pressed={slot === i}
-            aria-label={i + 1 + '번째 점 ' + id}
-            data-ui-hint="" aria-description="두 점을 차례로 눌러 순서 바꾸기"
+            aria-label={t('{0}번째 점 {1}', i + 1, id)}
+            data-ui-hint="" aria-description={t('두 점을 차례로 눌러 순서 바꾸기')}
             onClick={() => (slot == null ? pick(i) : swap(i, slot))}
             onKeyDown={(e) => {
               if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -109,8 +110,8 @@ export function RelationForm({
         ))}
         <button
           type="button"
-          aria-label="조건 순서 뒤집기"
-          data-ui-hint="" aria-description="순서 뒤집기"
+          aria-label={t('조건 순서 뒤집기')}
+          data-ui-hint="" aria-description={t('순서 뒤집기')}
           onClick={() => {
             pick(undefined)
             reorder(order.slice().reverse())
@@ -120,9 +121,9 @@ export function RelationForm({
         </button>
       </div>
       <div className="mc-rel-note">
-        {slot == null ? '위치를 바꿀 두 점을 차례로 누르세요.' : order[slot] + '와 순서를 바꿀 점을 고르세요.'}
+        {slot == null ? t('위치를 바꿀 두 점을 차례로 누르세요.') : t('{0}와 순서를 바꿀 점을 고르세요.', order[slot])}
       </div>
-      <div className="mc-construct-tools mc-rel-tools" role="group" aria-label="조건 선택">
+      <div className="mc-construct-tools mc-rel-tools" role="group" aria-label={t('조건 선택')}>
         {types.map((k) => (
           <button type="button" key={k} aria-pressed={k === kind} onClick={() => choose(k)}>
             <RelationIcon kind={k} />
@@ -135,7 +136,7 @@ export function RelationForm({
           <label>
             <input
               type="text"
-              aria-label="고정 각도"
+              aria-label={t('고정 각도')}
               autoComplete="off"
               maxLength={90}
               value={degree}
@@ -158,9 +159,9 @@ export function RelationForm({
       {kind === 'RatioLength' && (
         <div className="mc-position-pair">
           <label>
-            앞
+            {t('앞')}
             <input
-              aria-label="앞 선분 길이 비"
+              aria-label={t('앞 선분 길이 비')}
               value={n}
               maxLength={90}
               onChange={(e) => first(e.currentTarget.value)}
@@ -168,9 +169,9 @@ export function RelationForm({
           </label>
           ∶
           <label>
-            뒤
+            {t('뒤')}
             <input
-              aria-label="뒤 선분 길이 비"
+              aria-label={t('뒤 선분 길이 비')}
               value={m}
               maxLength={90}
               onChange={(e) => last(e.currentTarget.value)}
@@ -183,7 +184,7 @@ export function RelationForm({
           (trial.item && (
             <>
               <b>{describeRelation(trial.item)}</b> ·{' '}
-              {pending ? '확인 중…' : clipped ? '인쇄 여백 확인' : trial.item.target + ' 조절'}
+              {pending ? t('확인 중…') : clipped ? t('인쇄 여백 확인') : t('{0} 조절', trial.item.target)}
             </>
           ))}
       </div>
@@ -195,15 +196,15 @@ export function RelationForm({
             onClick={() => save(removeRelation(source, current.row.id))}
           >
             <Trash2 />
-            조건 해제
+            {t('조건 해제')}
           </button>
         )}
         <button type="button" onClick={() => state.set(false)}>
-          취소
+          {t('취소')}
         </button>
         <button type="submit" className="mc-position-apply" disabled={!next}>
           <Check />
-          {clipped ? '여백 확인' : current ? '변경' : '적용'}
+          {clipped ? t('여백 확인') : current ? t('변경') : t('적용')}
         </button>
       </footer>
     </form>

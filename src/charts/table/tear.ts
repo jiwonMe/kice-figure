@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {Mark} from "vega";
 import {address, readAddress, type Point} from "../../workspace/cell-address.js";
 import type {TableMark, TableTear} from "../table-types.js";
@@ -6,7 +7,7 @@ export const tearAddresses = (tear: TableTear) => [tear.start, ...(tear.steps ??
 export function setTearAddresses(tear: TableTear, keys: string[]): TableTear {
   const {steps: _, ...rest} = tear;
   const [start, ...steps] = [...new Set(keys)];
-  if (!start) throw Error("찢김을 시작할 셀을 지정하세요.");
+  if (!start) throw Error(tr('찢김을 시작할 셀을 지정하세요.'));
   return {...rest, start, ...(steps.length ? {steps} : {})};
 }
 
@@ -36,7 +37,7 @@ export function tearLayout(tear: TableTear, xs: number[], ys: number[]) {
     .map((key, index) => {
       const p = readAddress(key);
       if (!p || p.row >= ys.length - 1 || p.col >= xs.length - 1)
-        throw Error("찢김 시작 셀 " + key + "이 표 범위를 벗어났습니다.");
+        throw Error(tr('찢김 시작 셀 {0}이 표 범위를 벗어났습니다.', key));
       const {row, col} = p;
       const dw = xs[col + 1] - xs[col],
         dh = ys[row + 1] - ys[row],

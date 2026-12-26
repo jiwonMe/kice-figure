@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { hangulInitials } from '../../src/workspace/quick-search'
 
 /** Use the actual inspector controls. Search never invokes an action, reads
@@ -46,7 +47,7 @@ export function propertyIndex(root: HTMLElement) {
     }
     const kind = node.dataset.propertyKind ?? node.dataset.dial ?? (node.matches('button') ? 'action' : undefined)
     const preview =
-      node.dataset.propertyValue ?? (node.getAttribute('aria-pressed') === 'true' ? '선택됨' : undefined)
+      node.dataset.propertyValue ?? (node.getAttribute('aria-pressed') === 'true' ? tr('선택됨') : undefined)
     const swatch =
       kind === 'paint' && preview && /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(preview)
         ? preview
@@ -61,28 +62,28 @@ const normalize = (s: string) =>
     .toLowerCase()
     .replace(/[\s·ㆍ/_-]+/g, '')
 const synonyms: [RegExp, string][] = [
-  [/채우기|채움|바탕색|배경/, 'fill 채우기 채움 배경 바탕 배경색'],
-  [/선색|선굵기|선두께|외곽선|테두리/, 'stroke 테두리 외곽선 윤곽선'],
-  [/선두께|선굵기/, '선두께 선굵기 획굵기 선폭'],
-  [/굵기|두께/, '두께 굵기'],
-  [/글자|문구|글꼴|텍스트|서체/, '텍스트 글자 문구 폰트 글꼴 font'],
-  [/글자크기|본문크기|글꼴크기/, 'fontsize 글씨크기 폰트크기 글자크기 글꼴크기'],
-  [/회전|각도/, '회전 각도 angle rotate'],
-  [/너비|가로크기/, '너비 가로 폭 width'],
-  [/높이|세로크기/, '높이 세로 height'],
-  [/색상|선색|채움색/, '색상 색깔 color'],
-  [/불투명도/, 'opacity alpha 알파 투명도'],
-  [/모서리|둥글기/, '둥글게 라운드 모서리 곡률'],
-  [/정렬|맞춤/, 'align 정렬 맞춤'],
-  [/무늬|격자|나뭇결/, 'pattern 패턴 무늬'],
-  [/화살표|화살촉/, 'arrow 화살표 화살촉'],
-  [/라벨|레이블/, 'label 라벨 레이블 이름 표기'],
-  [/수식조판/, 'upmath mathjax 수식렌더러 조판'],
-  [/좌표축/, 'axes 축 x축 y축 좌표평면'],
-  [/인쇄폭/, '인쇄 너비 폭 출력크기 mm print width'],
-  [/정의역/, '함수 구간 범위 domain'],
-  [/실선|점선|선종류/, '선모양 선스타일 파선 보조선 dash'],
-  [/구형명암|선형$/, '그라데이션 그라디언트 gradient'],
+  [/채우기|채움|바탕색|배경|fill|background/, tr('fill 채우기 채움 배경 바탕 배경색')],
+  [/선색|선굵기|선두께|외곽선|테두리|linecolor|linewidth|linethickness|stroke|outline|border/, tr('stroke 테두리 외곽선 윤곽선')],
+  [/선두께|선굵기|linewidth|linethickness/, tr('선두께 선굵기 획굵기 선폭')],
+  [/굵기|두께|thickness|weight|linewidth/, tr('두께 굵기')],
+  [/글자|문구|글꼴|텍스트|서체|text|font/, tr('텍스트 글자 문구 폰트 글꼴 font')],
+  [/글자크기|본문크기|글꼴크기|fontsize|textsize/, tr('fontsize 글씨크기 폰트크기 글자크기 글꼴크기')],
+  [/회전|각도|rotat|angle/, tr('회전 각도 angle rotate')],
+  [/너비|가로크기|width|horizontalsize/, tr('너비 가로 폭 width')],
+  [/높이|세로크기|height|verticalsize/, tr('높이 세로 height')],
+  [/색상|선색|채움색|color/, tr('색상 색깔 color')],
+  [/불투명도|opacity/, tr('opacity alpha 알파 투명도')],
+  [/모서리|둥글기|corner|round/, tr('둥글게 라운드 모서리 곡률')],
+  [/정렬|맞춤|align|autofit/, tr('align 정렬 맞춤')],
+  [/무늬|격자|나뭇결|pattern|grid|grain/, tr('pattern 패턴 무늬')],
+  [/화살표|화살촉|arrow/, tr('arrow 화살표 화살촉')],
+  [/라벨|레이블|label/, tr('label 라벨 레이블 이름 표기')],
+  [/수식조판|typeset|formularender/, tr('upmath mathjax 수식렌더러 조판')],
+  [/좌표축|axis|axes/, tr('axes 축 x축 y축 좌표평면')],
+  [/인쇄폭|printwidth/, tr('인쇄 너비 폭 출력크기 mm print width')],
+  [/정의역|domain/, tr('함수 구간 범위 domain')],
+  [/실선|점선|선종류|dash|solidline|linestyle|linetype/, tr('선모양 선스타일 파선 보조선 dash')],
+  [/구형명암|선형$|sphericalshading|linear$/, tr('그라데이션 그라디언트 gradient')],
 ]
 /** The side inspector and canvas popover should agree about the names and
  * aliases of a property, including when the user types Hangul initials. */

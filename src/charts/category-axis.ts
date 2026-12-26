@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {ComboChartMark as Chart} from "./combo-types.js";
 import {printLabelWidth} from "../print/typography.js";
 
@@ -93,7 +94,7 @@ export function categoryLayout(m: Chart) {
   );
   const group = axis?.groups;
   if (group && (!Number.isInteger(group.span) || group.span < 1))
-    throw Error("한 묶음에 들어갈 범주 수를 1 이상의 정수로 입력하세요.");
+    throw Error(t('한 묶음에 들어갈 범주 수를 1 이상의 정수로 입력하세요.'));
   const spread = group?.spread ?? 1;
   if (!values && group && spread !== 1) {
     for (let i = 0; i < n; i += group.span) {

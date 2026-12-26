@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { ListPlus, X } from 'lucide-react'
 import type { Source } from '../../src/math/source'
 import type { Output } from './math-runtime'
@@ -28,11 +29,11 @@ export function PointSelection({ initial, count, output, source, z, done, cancel
       onDoubleClick={(e) => e.stopPropagation()}
     >
       <ListPlus aria-hidden />
-      <span role="status">점 {count}개 선택</span>
-      <button type="button" onClick={done} data-ui-hint="" aria-description="선택 완료 (Enter)">
-        완료
+      <span role="status">{t('점 {0}개 선택', count)}</span>
+      <button type="button" onClick={done} data-ui-hint="" aria-description={t('선택 완료 (Enter)')}>
+        {t('완료')}
       </button>
-      <button type="button" onClick={cancel} data-ui-hint="" aria-description="선택 취소 (Esc)" aria-label="선택 취소">
+      <button type="button" onClick={cancel} data-ui-hint="" aria-description={t('선택 취소 (Esc)')} aria-label={t('선택 취소')}>
         <X />
       </button>
     </div>

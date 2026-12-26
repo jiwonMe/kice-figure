@@ -12,7 +12,7 @@ export interface ExamPaperMark {
   height: number;
   binding?: Binding;
   /** Classroom displays use the same adjustable frame and printable face as a board. */
-  boardStyle?: "frame" | "monitor" | "screen" | "whiteboard";
+  boardStyle?: "frame" | "monitor" | "panel" | "screen" | "whiteboard";
   screenPull?: "loop" | "bar" | "ring";
   /** Diameter of the upper roller, in page units. */
   roller?: number;

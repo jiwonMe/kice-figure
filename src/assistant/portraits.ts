@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {findPortraits, isPresenterPose, portraitEntry, type PortraitGroup} from "../diagrams/presenter/catalog.js";
 import {poseInfo, poses, presenterHeight, presenterLayout} from "../diagrams/presenter/geometry.js";
 import type {ExamPresenterMark, PresenterPose} from "../diagrams/presenter/types.js";
@@ -180,7 +181,7 @@ export function positionPortrait(value: ExamPresenterMark, mark: RecordNode, set
     : typeof id === "string"
       ? poses.find((p) => poseInfo(p).title === id || p.toLowerCase() === id.toLowerCase())
       : undefined;
-  if (!pose) throw Error("등록된 인물의 pose를 선택하세요. " + suggestPortraits(String(id), 3).join(", "));
+  if (!pose) throw Error(t('등록된 인물의 pose를 선택하세요. {0}', suggestPortraits(String(id), 3).join(", ")));
   const scale = value.height / presenterHeight(value.pose);
   mark.pose = pose;
   if (!Object.hasOwn(set, "height")) mark.height = Math.round(presenterHeight(pose) * scale * 1000) / 1000;

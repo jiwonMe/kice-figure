@@ -1,12 +1,13 @@
+import { t } from "../i18n/index.js";
 import {parseClipboard, clipboardField} from "../workspace/sheet.js";
 import {ensure, shortText, type Field} from "./fields.js";
 
 export function readMatrix(raw: unknown): unknown[][] {
   if (Array.isArray(raw)) {
-    ensure(raw.every(Array.isArray), "각 행을 배열로 입력하세요.");
+    ensure(raw.every(Array.isArray), t('각 행을 배열로 입력하세요.'));
     return raw;
   }
-  ensure(typeof raw === "string", "표를 붙여 넣어 주세요.");
+  ensure(typeof raw === "string", t('표를 붙여 넣어 주세요.'));
   if (!raw.trim()) return [];
   const separator = raw.includes("\t") ? "\t" : ",";
   return parseClipboard(raw, separator);
@@ -33,11 +34,11 @@ export function cells(
     itemLength,
     read(v) {
       const data = readMatrix(v);
-      ensure(data.length >= min && data.length <= max, label + "의 행은 " + min + "~" + max + "개로 입력하세요.");
+      ensure(data.length >= min && data.length <= max, t('{0}의 행은 {1}~{2}개로 입력하세요.', label, min, max));
       return data.map((row, i) => {
         ensure(
           row.length > 0 && row.length <= maxColumns && row.length === data[0].length,
-          label + " " + (i + 1) + "행의 칸 수를 확인하세요. 각 행의 칸 수는 같고 최대 " + maxColumns + "개입니다.",
+          t('{0} {1}행의 칸 수를 확인하세요. 각 행의 칸 수는 같고 최대 {2}개입니다.', label, (i + 1), maxColumns),
         );
         return row.map((v) => cell.read(v));
       });

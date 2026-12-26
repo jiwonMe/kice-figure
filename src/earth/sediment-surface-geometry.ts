@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {seeded} from "../graphics/seeded.js";
 import {cellEdges} from "../graphics/surface-cells.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
@@ -40,7 +41,7 @@ export function surfaceLayout(m: Surface) {
     return point(0.5 + a * xs + b * ys, 0.5 - a * ys + b * xs);
   };
   if (!Number.isFinite(w + h + spacing + size) || w > 1e6 || h > 1e6 || !(w > 0 && h > 0 && spacing > 0))
-    throw RangeError("관찰 면의 크기와 무늬 간격을 확인하세요.");
+    throw RangeError(tr('관찰 면의 크기와 무늬 간격을 확인하세요.'));
   return {
     dish,
     waves,

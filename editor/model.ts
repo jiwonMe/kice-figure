@@ -1,3 +1,4 @@
+import { t as tr } from '../src/i18n/index'
 import { deviceNames } from '../src/apparatus/apparatus-edit'
 import { glassNames } from '../src/apparatus/glass-geometry'
 import { scienceFormats } from './science-catalog'
@@ -50,84 +51,84 @@ export function orientBars(doc: Document, id: string, orient: string): Change[] 
 }
 export const names: Record<string, string> = {
   ...scienceFormats,
-  mathDiagram: '수학 작도',
-  group: '그룹',
-  rect: '사각형',
-  symbol: '기호',
-  text: '텍스트',
-  rule: '선',
-  area: '영역',
-  line: '꺾은선',
-  arc: '원호',
-  path: '경로',
-  image: '원본 이미지',
-  plotAxis: '좌표축',
-  plotGuide: '눈금',
-  plotFrame: '그래프 테두리',
-  plotSeries: '그래프 계열',
-  worldMap: '세계지도',
-  koreaMap: '한국 행정구역',
-  barSeries: '막대 계열',
-  interval: '구간 막대',
-  intervalGuide: '구간 안내선',
-  plateauSeries: '계단형 계열',
-  swatchLegend: '범례',
-  sectorPattern: '부채꼴 패턴',
-  axisBreak: '축 생략',
-  arrowhead: '화살촉',
-  verticalText: '세로 글자',
-  fraction: '분수',
-  footnotes: '각주',
-  table: '자료표',
-  timeline: '연표',
-  circuit: '회로도',
-  nodeLink: '관계도',
-  ordinalCube: '입체 좌표',
-  stipple: '점 패턴',
-  hatch: '빗금',
-  pointLinks: '연결선',
+  mathDiagram: tr('수학 작도'),
+  group: tr('그룹'),
+  rect: tr('사각형'),
+  symbol: tr('기호'),
+  text: tr('텍스트'),
+  rule: tr('선'),
+  area: tr('영역'),
+  line: tr('꺾은선'),
+  arc: tr('원호'),
+  path: tr('경로'),
+  image: tr('원본 이미지'),
+  plotAxis: tr('좌표축'),
+  plotGuide: tr('눈금'),
+  plotFrame: tr('그래프 테두리'),
+  plotSeries: tr('그래프 계열'),
+  worldMap: tr('세계지도'),
+  koreaMap: tr('한국 행정구역'),
+  barSeries: tr('막대 계열'),
+  interval: tr('구간 막대'),
+  intervalGuide: tr('구간 안내선'),
+  plateauSeries: tr('계단형 계열'),
+  swatchLegend: tr('범례'),
+  sectorPattern: tr('부채꼴 패턴'),
+  axisBreak: tr('축 생략'),
+  arrowhead: tr('화살촉'),
+  verticalText: tr('세로 글자'),
+  fraction: tr('분수'),
+  footnotes: tr('각주'),
+  table: tr('자료표'),
+  timeline: tr('연표'),
+  circuit: tr('회로도'),
+  nodeLink: tr('관계도'),
+  ordinalCube: tr('입체 좌표'),
+  stipple: tr('점 패턴'),
+  hatch: tr('빗금'),
+  pointLinks: tr('연결선'),
 }
 export function label(m: RecordNode, i: number): string {
   const value = (m.encode?.update ?? m.encode?.enter)?.text?.value
   if (m.type === 'text' && typeof value === 'string') return value
   if (m.type === 'drawingGuide' && !m.name) {
-    if (m.formula) return m.formula.leader ? '지시선과 설명' : '수식'
-    if (m.angles?.length) return '각도'
-    if (m.annotations?.[0]) return m.annotations[0].box?.tail ? '말풍선' : '텍스트 상자'
+    if (m.formula) return m.formula.leader ? tr('지시선과 설명') : tr('수식')
+    if (m.angles?.length) return tr('각도')
+    if (m.annotations?.[0]) return m.annotations[0].box?.tail ? tr('말풍선') : tr('텍스트 상자')
     const g = m.guides?.[0]
-    if (g?.kind === 'spring') return '용수철'
-    if (g?.kind === 'wave') return '물결선'
-    if (g?.kind === 'arrow' && g.bend) return '곡선 화살표'
-    if (g?.kind === 'dimension') return '치수선'
-    if (g?.kind === 'line') return g.dash ? '점선' : '선분'
-    return g?.kind === 'double' ? '양쪽 화살표' : '화살표'
+    if (g?.kind === 'spring') return tr('용수철')
+    if (g?.kind === 'wave') return tr('물결선')
+    if (g?.kind === 'arrow' && g.bend) return tr('곡선 화살표')
+    if (g?.kind === 'dimension') return tr('치수선')
+    if (g?.kind === 'lengthArc') return tr('길이 호')
+    if (g?.kind === 'line') return g.dash ? tr('점선') : tr('선분')
+    return g?.kind === 'double' ? tr('양쪽 화살표') : tr('화살표')
   }
   if (m.type === 'contourDrawing' && m.shapes?.length === 1 && m.shapes[0].title && !m.name)
     return m.shapes[0].title
-  if (m.type === 'circuit' && m.name === 'network') return '회로도'
-  if (m.name) return m.name
+  if (m.type === 'circuit' && m.name === 'network') return tr('회로도')
+  // Default layer names are Korean data in the document; custom names pass through.
+  if (m.name) return tr(m.name)
   if (m.type === 'apparatusScene' && m.units?.length === 1)
-    return deviceNames[m.units[0].kind as keyof typeof deviceNames]
+    return tr(deviceNames[m.units[0].kind as keyof typeof deviceNames])
   if (m.type === 'glassware' && m.vessels?.length === 1)
-    return glassNames[m.vessels[0].kind as keyof typeof glassNames]
+    return tr(glassNames[m.vessels[0].kind as keyof typeof glassNames])
   if (m.type === 'group') {
     const series = m.marks?.find((m: RecordNode) => m.type === 'plotSeries')
-    if (series) return series.line ? '꺾은선그래프' : '산점도'
+    if (series) return series.line ? tr('꺾은선그래프') : tr('산점도')
     const bars = m.marks?.find((m: RecordNode) => m.type === 'barSeries')?.series
-    if (bars?.length === 1) return bars[0].field === 'amount' ? '막대그래프' : bars[0].field
+    if (bars?.length === 1) return bars[0].field === 'amount' ? tr('막대그래프') : bars[0].field
     if (bars?.length === 2) return bars.map((s: RecordNode) => s.label ?? s.field).join(' · ')
-    return `그룹 ${i + 1}`
+    return tr('그룹 {0}', i + 1)
   }
   if (m.type === 'plotGuide') {
     const part = m.part ?? Object.keys(m.parts ?? {})[0]
     return (
-      (['left', 'right'].includes(m.orient) ? 'Y' : 'X') +
-      '축 ' +
-      (part === 'grid' ? '격자선' : part === 'ticks' ? '눈금' : '레이블')
+      tr('{0}축 {1}', (['left', 'right'].includes(m.orient) ? 'Y' : 'X'), (part === 'grid' ? tr('격자선') : part === 'ticks' ? tr('눈금') : tr('레이블')))
     )
   }
-  if (m.type === 'bubbleChart' && m.dotRadius) return '산점도'
-  return names[m.type] ?? m.type
+  if (m.type === 'bubbleChart' && m.dotRadius) return tr('산점도')
+  return tr(names[m.type] ?? m.type)
 }
 export type PrimitiveTool = 'text' | 'rect' | 'rule' | 'circle'
 export type ShapeTool = import('../src/drawing/free-drawing').ShapeTool

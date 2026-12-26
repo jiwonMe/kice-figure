@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { imageDescriptor } from '../../src/assistant/visual'
 import { useEffect, useRef, useState, useMemo, type ClipboardEvent, type DragEvent } from 'react'
 import { attachmentLimit } from '../../src/assistant/protocol'
@@ -24,8 +25,8 @@ const loaded = (v: Item): v is Attachment => !!v.src
 // Decode on the user's device. Only the resized pixels on paper white are
 // sent to the model, never a filesystem path, filename, URL or EXIF metadata.
 async function convert(file: File, pending: Pending): Promise<Attachment> {
-  if (!isImage(file)) throw Error('PNG, JPEG 또는 WebP 같은 이미지 파일을 선택하세요.')
-  if (file.size > 20 * 1024 * 1024) throw Error('이미지 한 장의 크기는 20MB 이하여야 합니다.')
+  if (!isImage(file)) throw Error(tr('PNG, JPEG 또는 WebP 같은 이미지 파일을 선택하세요.'))
+  if (file.size > 20 * 1024 * 1024) throw Error(tr('이미지 한 장의 크기는 20MB 이하여야 합니다.'))
   const url = URL.createObjectURL(file)
   try {
     const image = new Image()
@@ -59,7 +60,7 @@ async function convert(file: File, pending: Pending): Promise<Attachment> {
     }
     throw Error()
   } catch {
-    throw Error('이미지를 읽지 못했습니다. PNG 또는 JPEG로 바꿔 다시 첨부하세요.')
+    throw Error(tr('이미지를 읽지 못했습니다. PNG 또는 JPEG로 바꿔 다시 첨부하세요.'))
   } finally {
     URL.revokeObjectURL(url)
   }
@@ -84,16 +85,16 @@ export function useImageInputs(busy: boolean) {
   function add(files: File[]) {
     if (!files.length) return
     if (busy) {
-      warn('진행 중인 작업이 끝나면 다음 요청에 이미지를 첨부할 수 있습니다.')
+      warn(tr('진행 중인 작업이 끝나면 다음 요청에 이미지를 첨부할 수 있습니다.'))
       return
     }
     warn('')
     const free = attachmentLimit - current.current.length
     if (files.length > free)
-      warn('첨부 이미지는 최대 ' + attachmentLimit + '장입니다. 초과한 이미지는 제외했습니다.')
+      warn(tr('첨부 이미지는 최대 {0}장입니다. 초과한 이미지는 제외했습니다.', attachmentLimit))
     const batch = files
       .slice(0, free)
-      .map((file) => ({ file, item: { id: unique(), name: file.name || '붙여넣은 이미지' } }))
+      .map((file) => ({ file, item: { id: unique(), name: file.name || tr('붙여넣은 이미지') } }))
     change([...current.current, ...batch.map((b) => b.item)])
     // Serial decoding bounds memory for a group of high-resolution photos.
     for (const { file, item } of batch) {
@@ -105,7 +106,7 @@ export function useImageInputs(busy: boolean) {
         } catch (e) {
           if (!current.current.includes(item)) return
           change(current.current.filter((v) => v !== item))
-          warn(item.name + ' · ' + (e instanceof Error ? e.message : '첨부할 수 없습니다.'))
+          warn(item.name + ' · ' + (e instanceof Error ? e.message : tr('첨부할 수 없습니다.')))
         }
       })
     }

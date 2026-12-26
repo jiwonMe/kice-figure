@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { divisionKeys, divisionZones, type Zone, type DivisionPack } from '../../src/maps/division-index'
 const zones = new Map<Zone, DivisionPack>()
 const pending = new Map<Zone, Promise<void>>()
@@ -30,7 +31,7 @@ async function loadZone(zone: Zone) {
         zones.set(zone, data.default as unknown as DivisionPack)
       })
       .catch(() => {
-        throw Error('주·도 경계를 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.')
+        throw Error(t('주·도 경계를 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.'))
       })
       .finally(() => pending.delete(zone))
     pending.set(zone, promise)

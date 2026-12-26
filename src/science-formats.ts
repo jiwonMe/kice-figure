@@ -60,6 +60,8 @@ export const scienceFormats = {
   opticalBench: '렌즈와 광학대',
   rayDiagram: '빛의 굴절과 반사',
   motionTrack: '운동과 충돌',
+  lipidMembrane: '인지질 이중층',
+  haworth: '하워스 투영식',
   molecule: '분자 구조',
   electronShell: '전자 껍질',
   spectrum: '스펙트럼과 파장',

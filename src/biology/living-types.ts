@@ -11,8 +11,9 @@ export interface SarcomereMark {
   thinWidth?: number; thickWidth?: number; midlineWidth?: number; zWidth?: number;
   endLabels?: [string, string];
   spanLabel?: string;
-  /** The upper actin measurement replaces the two adjacent lower measurements. */
-  measure?: "regions" | "filament";
+  /** With "bands", regionLabels name either I-band segment, the A band and the H zone. */
+  measure?: "regions" | "filament" | "bands";
+  thickStroke?: string;
   regionLabels?: [string, string, string];
   dimensionGap?: number; labelGap?: number;
   endLabelGap?: number; regionGap?: number;
@@ -32,12 +33,14 @@ export interface LocusTrackMark {
   siteFill?: string; promoterFill?: string;
 }
 
-export type Clade = string | [Clade, Clade];
+export type Clade = string | [Clade, Clade, ...Clade[]];
 export interface CladogramMark {
   type: "cladogram";
   name?: string;
   annotations?: DiagramAnnotation[];
   x: number; y: number; width: number; height: number;
-  tree: [Clade, Clade];
+  tree: [Clade, Clade, ...Clade[]];
+  /** Upward sloping branches by default, or right-facing rectangular branches. */
+  layout?: "diagonal" | "horizontal";
   stem?: number; fontSize?: number; labelGap?: number; strokeWidth?: number;
 }

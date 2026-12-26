@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { combineChoices, imageChoices, guessWire, type ImageChoice } from '../../src/illustration/model-catalog'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { apiBase, apiKey, type Connection, useConnection } from '../ai/connection'
@@ -94,10 +95,10 @@ export function useArtConnection() {
   async function save(p: ArtProfile, key: string | undefined, remember: boolean) {
     const shared = p.source === 'shared'
     const base = shared ? ai.base : imageBase(p.base)
-    if (shared && !configuredApi(ai)) throw Error('먼저 도판 AI에서 API를 연결하세요.')
-    if (!validModel(p.model) || /\s/.test(p.model.trim())) throw Error('사용할 이미지 모델 ID를 확인하세요.')
+    if (shared && !configuredApi(ai)) throw Error(t('먼저 도판 AI에서 API를 연결하세요.'))
+    if (!validModel(p.model) || /\s/.test(p.model.trim())) throw Error(t('사용할 이미지 모델 ID를 확인하세요.'))
     if (!shared && !key?.trim() && !matches(profile?.access, base) && [openAIBase, routerBase].includes(base))
-      throw Error('이미지 API 키를 입력하세요.')
+      throw Error(t('이미지 API 키를 입력하세요.'))
     const next = await store.save<ArtProfile>(
       profile?.access,
       base,
@@ -121,10 +122,10 @@ export function useArtConnection() {
     update(undefined)
   }
   async function run(req: Omit<IllustrationRequest, 'wire' | 'model' | 'owner'>, signal: AbortSignal) {
-    if (!active) throw Error('이미지 연결을 확인하세요.')
+    if (!active) throw Error(t('이미지 연결을 확인하세요.'))
     const { model, wire, source, base } = current
     const key = source === 'shared' ? await apiKey(ai.access, base) : await store.apiKey(current.access, base)
-    if (!key && (base === routerBase || base === openAIBase)) throw Error('이미지 API 키를 입력하세요.')
+    if (!key && (base === routerBase || base === openAIBase)) throw Error(t('이미지 API 키를 입력하세요.'))
     const { path, json, form } = imageRequest({
       ...req,
       wire,
@@ -139,7 +140,7 @@ export function useArtConnection() {
   async function list(p: ArtProfile, typed?: string, signal?: AbortSignal) {
     const shared = p.source === 'shared'
     const base = shared ? ai.base : imageBase(p.base)
-    if (shared && (!configuredApi(ai) || p.base !== base)) throw Error('도판 AI의 API 연결을 다시 선택하세요.')
+    if (shared && (!configuredApi(ai) || p.base !== base)) throw Error(t('도판 AI의 API 연결을 다시 선택하세요.'))
     const key = shared ? await apiKey(ai.access, base) : (typed ?? (await store.apiKey(profile?.access, base)))
     const get = async (images: boolean) => {
       const res = await send(
@@ -226,24 +227,24 @@ async function send(address: string, key: string, signal: AbortSignal, body?: st
   } catch {
     signal.throwIfAborted()
     if (expiry.aborted)
-      throw Error('응답 시간이 초과됐습니다. 다시 요청하기 전에 제공처에서 처리 내역을 확인하세요.')
-    throw Error('이미지 서버에 연결할 수 없습니다. Base URL과 브라우저 요청 허용 여부를 확인하세요.')
+      throw Error(t('응답 시간이 초과됐습니다. 다시 요청하기 전에 제공처에서 처리 내역을 확인하세요.'))
+    throw Error(t('이미지 서버에 연결할 수 없습니다. Base URL과 브라우저 요청 허용 여부를 확인하세요.'))
   }
   if (!response.ok) {
     const s = response.status
     const hint =
       s === 401 || s === 403
-        ? 'API 키와 이미지 모델 사용 권한을 확인하세요.'
+        ? t('API 키와 이미지 모델 사용 권한을 확인하세요.')
         : s === 402
-          ? '이미지 API 잔액을 확인하세요.'
+          ? t('이미지 API 잔액을 확인하세요.')
           : s === 429
-            ? '이용 한도에 도달했습니다. 잠시 후 다시 시도하세요.'
+            ? t('이용 한도에 도달했습니다. 잠시 후 다시 시도하세요.')
             : s === 413
-              ? '참고 이미지가 너무 큽니다.'
+              ? t('참고 이미지가 너무 큽니다.')
               : s >= 500
-                ? '제공처가 요청을 완료하지 못했습니다.'
-                : '요청 방식, 모델 ID, 화면 비율과 참고 이미지 지원 여부를 확인하세요.'
-    throw Error('이미지 API ' + s + ' · ' + hint)
+                ? t('제공처가 요청을 완료하지 못했습니다.')
+                : t('요청 방식, 모델 ID, 화면 비율과 참고 이미지 지원 여부를 확인하세요.')
+    throw Error(t('이미지 API {0} · {1}', s, hint))
   }
   return response
 }

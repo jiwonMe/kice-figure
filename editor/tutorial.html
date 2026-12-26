@@ -22,6 +22,9 @@
 <body>
   <div id="root"></div>
   <noscript>동영상과 실습 자료를 보려면 자바스크립트를 켜 주세요. <a href="/">Figure Studio 홈</a></noscript>
-  <script type="module" src="/tutorial/main.tsx"></script>
+  <script type="module">
+    import { startLocale } from './i18n/boot.ts'
+    startLocale().then(() => import('./tutorial/main.tsx'))
+  </script>
 </body>
 </html>

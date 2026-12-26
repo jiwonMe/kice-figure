@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {cellGrid, cellValue, type CellGrid, type GridCell} from "../table-compose.js";
 import type {TableMark} from "../table-types.js";
 import {printLabelWidth} from "../../print/typography.js";
@@ -18,7 +19,7 @@ export function trackSizes(g: CellGrid, axis: TableAxis) {
 }
 
 function sized(mark: TableMark, grid: CellGrid, axis: TableAxis, sizes: number[]): TableMark {
-  if (sizes.some((n) => !Number.isFinite(n) || n <= 0)) throw Error("셀 크기는 0보다 커야 합니다.");
+  if (sizes.some((n) => !Number.isFinite(n) || n <= 0)) throw Error(t('셀 크기는 0보다 커야 합니다.'));
   if (axis === "row") return {...mark, rows: grid.rows.map((row, i) => ({...row, height: sizes[i]}))};
   const columns = grid.columns.map((col, i) => ({...col, width: sizes[i]}));
   const result = {...mark};
@@ -40,7 +41,7 @@ export function sizeTracks(mark: TableMark, axis: TableAxis, indices: number[], 
   else if (edit === "equal") {
     if (valid.length < 2)
       throw Error(
-        axis === "col" ? "너비를 맞출 열을 두 개 이상 선택하세요." : "높이를 맞출 행을 두 개 이상 선택하세요.",
+        axis === "col" ? t('너비를 맞출 열을 두 개 이상 선택하세요.') : t('높이를 맞출 행을 두 개 이상 선택하세요.'),
       );
     const total = valid.reduce((s, i) => s + sizes[i], 0);
     for (const i of valid) sizes[i] = total / valid.length;
@@ -48,7 +49,7 @@ export function sizeTracks(mark: TableMark, axis: TableAxis, indices: number[], 
     for (const i of valid) sizes[i] = edit.set;
   } else {
     const next = valid.at(-1)! + 1;
-    if (edit.fixed && next === sizes.length) throw Error("이웃 셀이 없습니다. Ctrl과 방향키로 표 크기를 변경하세요.");
+    if (edit.fixed && next === sizes.length) throw Error(t('이웃 셀이 없습니다. Ctrl과 방향키로 표 크기를 변경하세요.'));
     let delta = edit.by;
     if (edit.fixed) delta = Math.min(delta, Math.max(0, sizes[next] - 1) / valid.length);
     delta = Math.max(delta, ...valid.map((i) => Math.min(0, 1 - sizes[i])));

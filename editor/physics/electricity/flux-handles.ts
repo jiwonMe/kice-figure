@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { fluxLayout, poleSign } from '../../../src/physics/electricity/flux-geometry'
 import { fluxBounds } from '../../../src/physics/electricity/flux-edit'
 import type { FieldLinesMark } from '../../../src/physics/electricity/flux-types'
@@ -30,7 +31,7 @@ export function fluxHandles(m: FieldLinesMark, base: Path) {
     for (const [j, c] of family.entries()) {
       const { line, reverse, unmirror } = c,
         focus = 'lines:' + line.id,
-        name = line.id + (j ? ' 대칭 ' + j : '')
+        name = line.id + (j ? t(' 대칭 {0}', j) : '')
       const p = [...base, 'lines', i]
       const l = directedHandles(c, p, focus, name, fs, {
         unproject: unmirror,
@@ -55,7 +56,7 @@ export function fluxHandles(m: FieldLinesMark, base: Path) {
           focus,
           showFor: [focus],
           cursor: 'move',
-          label: name + (start ? ' 시작 연결점' : ' 끝 연결점'),
+          label: name + (start ? t(' 시작 연결점') : t(' 끝 연결점')),
           visual:
             'x' in q
               ? { kind: 'curveKnot', index: start ? 0 : 1 }
@@ -70,11 +71,11 @@ export function fluxHandles(m: FieldLinesMark, base: Path) {
     }
   }
   for (const { key, sign, center, face, d, pole } of poles) {
-    const label = key === 'first' ? '첫째 극' : '둘째 극'
+    const label = key === 'first' ? t('첫째 극') : t('둘째 극')
     handles.push({
       ...face,
       focus: key,
-      label: label + ' 간격',
+      label: t('{0} 간격', label),
       cursor: cursor(),
       visual: {
         kind: 'fluxPole',
@@ -92,7 +93,7 @@ export function fluxHandles(m: FieldLinesMark, base: Path) {
       focus: key,
       showFor: [key],
       cursor: cursor(false),
-      label: label + ' 굵기',
+      label: t('{0} 굵기', label),
       visual: {
         kind: 'fluxEdge',
         angle: -angle - 90,
@@ -101,14 +102,14 @@ export function fluxHandles(m: FieldLinesMark, base: Path) {
       },
       drag: (x, y) => [[[...base, 'poleWidth'], bounded(m.poleWidth - 2 * invert({ x, y }).y, 0.01, maxWidth)]],
     })
-    if (pole?.label) labels.push(offsetGrip(pole.label, center, fs, [...base, key, 'label'], key, label + ' 표기'))
+    if (pole?.label) labels.push(offsetGrip(pole.label, center, fs, [...base, key, 'label'], key, t('{0} 표기', label)))
   }
   for (const sign of [1, -1]) {
     handles.push({
       ...point(sign * a, 0),
       focus: 'scene',
       showFor,
-      label: (sign < 0 ? '왼쪽' : '오른쪽') + ' 경계',
+      label: t('{0} 경계', (sign < 0 ? t('왼쪽') : t('오른쪽'))),
       cursor: cursor(),
       nudge: move,
       visual: { kind: 'fluxEdge', angle: -angle + (sign > 0 ? 0 : 180), length: m.span, value: m.length },
@@ -118,7 +119,7 @@ export function fluxHandles(m: FieldLinesMark, base: Path) {
       ...point(0, sign * b),
       focus: 'scene',
       showFor,
-      label: (sign < 0 ? '위' : '아래') + ' 경계',
+      label: t('{0} 경계', (sign < 0 ? t('위') : t('아래'))),
       cursor: cursor(false),
       visual: { kind: 'fluxEdge', angle: -angle + sign * 90, length: m.length, value: m.span },
       drag: (x, y) => [[[...base, 'span'], bounded(m.span + 2 * sign * invert({ x, y }).y, m.poleWidth)]],
@@ -137,7 +138,7 @@ export function fluxHandles(m: FieldLinesMark, base: Path) {
     ...q,
     focus: 'scene',
     showFor,
-    label: '극의 축 회전',
+    label: t('극의 축 회전'),
     cursor: 'grab',
     visual: { kind: 'rotate', angle: -directionOf(origin, q), value: angle },
     grab: rotate,

@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {ElectronRing, ElectronShellMark} from "./chemistry-types.js";
 import {ringSlots, shellLayout} from "./chemistry-geometry.js";
 
@@ -72,14 +73,14 @@ export function removeShellPart(m: ElectronShellMark, key: string) {
 
 export function resizeRing(ring: ElectronRing, slots: number): ElectronRing {
   if (!Number.isInteger(slots) || slots < 0 || slots > 256)
-    throw new RangeError("자리 수는 0에서 256 사이의 정수입니다.");
+    throw new RangeError(t('자리 수는 0에서 256 사이의 정수입니다.'));
   const {phase, occupied} = ringSlots(ring);
   if (!slots) return phase ? {count: 0, phase} : 0;
   return {slots, phase, occupied: occupied.filter((k) => k < slots)};
 }
 export function fillRing(ring: ElectronRing, count: number): ElectronRing {
   if (!Number.isInteger(count) || count < 0 || count > 256)
-    throw new RangeError("전자 수는 0에서 256 사이의 정수입니다.");
+    throw new RangeError(t('전자 수는 0에서 256 사이의 정수입니다.'));
   const {slots, phase, occupied} = ringSlots(ring);
   if (count >= slots) return phase ? {count, phase} : count;
   const next = occupied.slice(0, count);

@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {addRelation, removeRelation, relationPick, type Condition} from "../math/relations/edit.js";
 import {
   describeRelation,
@@ -11,7 +12,7 @@ import {pointKinds, readSource, type Source} from "../math/source.js";
 import {check, list, number, text} from "./math-contract.js";
 
 function ratio(value: unknown): [number, number] {
-  if (!Array.isArray(value) || value.length !== 2) throw Error("길이의 비를 양수 두 개로 지정하세요.");
+  if (!Array.isArray(value) || value.length !== 2) throw Error(t('길이의 비를 양수 두 개로 지정하세요.'));
   return [number(value[0]), number(value[1])];
 }
 
@@ -45,24 +46,24 @@ export function releaseRelations(dsl: string, raw: unknown) {
 /** No raw constraint syntax in model replies. A partial update keeps the
  * selected equation's ID, point order, other equations and comments. */
 export function editRelations(dsl: string, raw: unknown) {
-  if (!Array.isArray(raw) || raw.length > 32) throw Error("작도 조건은 32개 이내의 배열로 지정하세요.");
+  if (!Array.isArray(raw) || raw.length > 32) throw Error(t('작도 조건은 32개 이내의 배열로 지정하세요.'));
   for (const item of raw) {
-    check(item, ["id", "kind", "points", "ratio", "degrees"], "작도 조건");
+    check(item, ["id", "kind", "points", "ratio", "degrees"], t('작도 조건'));
     const source = readSource(dsl);
     const id = item.id === undefined ? undefined : text(item.id);
     const prev = id === undefined ? undefined : relations(source).find((r) => r.row.id === id);
-    if (id !== undefined && !prev) throw Error("변경할 작도 조건의 ID를 확인하세요. " + id);
+    if (id !== undefined && !prev) throw Error(t('변경할 작도 조건의 ID를 확인하세요. {0}', id));
     const kind = item.kind === undefined ? prev?.kind : text(item.kind);
     if (!kind || !Object.hasOwn(titles, kind))
-      throw Error("작도 조건의 종류를 확인하세요. " + Object.keys(titles).join(", "));
+      throw Error(t('작도 조건의 종류를 확인하세요. {0}', Object.keys(titles).join(", ")));
     const ids = item.points === undefined && prev ? prev.ids : list(item.points);
     const data: Condition = {kind: kind as RelationKind, ids, ...(prev?.kind === kind && params(prev))};
     if (item.degrees !== undefined) {
-      if (kind !== "FixedAngle") throw Error("degrees는 FixedAngle에만 지정할 수 있습니다.");
+      if (kind !== "FixedAngle") throw Error(t('degrees는 FixedAngle에만 지정할 수 있습니다.'));
       data.degrees = number(item.degrees);
     }
     if (item.ratio !== undefined) {
-      if (kind !== "RatioLength") throw Error("ratio는 RatioLength에만 지정할 수 있습니다.");
+      if (kind !== "RatioLength") throw Error(t('ratio는 RatioLength에만 지정할 수 있습니다.'));
       data.ratio = ratio(item.ratio);
     }
     dsl = addRelation(source, data, id).dsl;

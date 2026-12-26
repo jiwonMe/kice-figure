@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {stateLayout} from "./state-geometry.js";
 import type {StatePathMark, StatePoint} from "./state-types.js";
 import type {DirectedCurve} from "../drawing/directed-curve.js";
@@ -142,7 +143,7 @@ export function stateSheet(m: StatePathMark, base: Path): Sheet {
     {value: p.dot},
   ]);
   return {
-    headers: ["상태", "표기", "X", "Y", "반지름"],
+    headers: [tr("상태"), tr("표기"), "X", "Y", tr("반지름")],
     rows,
     write({row, col}, matrix) {
       const next = structuredClone(m.points);
@@ -153,10 +154,10 @@ export function stateSheet(m: StatePathMark, base: Path): Sheet {
             k = col + i,
             cell = rows[r]?.[k],
             at = address(r, k);
-          if (!cell) throw Error(at + " 범위를 벗어났습니다.");
+          if (!cell) throw Error(tr('{0} 범위를 벗어났습니다.', at));
           if (display(cell.value) === raw) return;
           const p = next[r];
-          if (k === 0) throw Error(at + " 상태 ID는 바꿀 수 없습니다.");
+          if (k === 0) throw Error(tr('{0} 상태 ID는 바꿀 수 없습니다.', at));
           if (k === 1) {
             if (raw) p.label = {...p.label, text: raw};
             else delete p.label;
@@ -167,9 +168,9 @@ export function stateSheet(m: StatePathMark, base: Path): Sheet {
             return;
           }
           const v = Number(raw);
-          if (!raw.trim() || !Number.isFinite(v)) throw Error(at + " 숫자를 입력하세요.");
+          if (!raw.trim() || !Number.isFinite(v)) throw Error(tr('{0} 숫자를 입력하세요.', at));
           if (k === 4) {
-            if (v < 0) throw Error(at + " 반지름은 0 이상이어야 합니다.");
+            if (v < 0) throw Error(tr('{0} 반지름은 0 이상이어야 합니다.', at));
             p.dot = v;
             return;
           }
@@ -177,7 +178,7 @@ export function stateSheet(m: StatePathMark, base: Path): Sheet {
             owner = points[r][axis].i,
             key = owner + axis;
           if (changed.has(key) && changed.get(key) !== v)
-            throw Error(at + " 같은 축에 연결된 상태의 값이 서로 다릅니다.");
+            throw Error(tr('{0} 같은 축에 연결된 상태의 값이 서로 다릅니다.', at));
           changed.set(key, v);
           next[owner][axis] = v;
         }),

@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 
 export type Ink = {width: number; height: number; pixels: Uint8Array};
@@ -17,7 +18,7 @@ export function readInk({width, height, data}: {width: number; height: number; d
     height > maxEdge ||
     data.length !== width * height * 4
   )
-    throw Error("분석할 그림 크기를 확인해 주세요.");
+    throw Error(tr('분석할 그림 크기를 확인해 주세요.'));
   const pixels = new Uint8Array(width * height);
   for (let i = 0; i < pixels.length; i++) {
     const k = i * 4;

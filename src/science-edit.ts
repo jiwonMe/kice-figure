@@ -1,3 +1,4 @@
+import { t as tr } from "./i18n/index.js";
 import type {VesselSystemMark} from "./apparatus/vessel-types.js";
 import type {PedigreeMark, PedigreeMember} from "./biology/pedigree.js";
 import type {Change, Path} from "./workspace/figure-path.js";
@@ -81,13 +82,13 @@ export function scienceSheet<T extends object>(
             y = row + j,
             cell = cells[y]?.[x],
             column = columns[x];
-          if (!cell) throw Error(address(y, x) + " 범위를 벗어났습니다. 먼저 속성에서 항목을 추가하세요.");
+          if (!cell) throw Error(tr('{0} 범위를 벗어났습니다. 먼저 속성에서 항목을 추가하세요.', address(y, x)));
           if (display(cell.value) === raw) return;
-          if (column.locked) throw Error(address(y, x) + " 식별자는 변경할 수 없습니다.");
+          if (column.locked) throw Error(tr('{0} 식별자는 변경할 수 없습니다.', address(y, x)));
           if (column.optional && !raw) delete next[y][column.key];
           else {
             if (column.numeric && (!raw.trim() || !Number.isFinite(Number(raw))))
-              throw Error(address(y, x) + " 숫자를 입력하세요.");
+              throw Error(tr('{0} 숫자를 입력하세요.', address(y, x)));
             next[y][column.key] = (column.numeric ? Number(raw) : raw) as T[keyof T];
           }
         }),

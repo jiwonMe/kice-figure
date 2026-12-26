@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {shiftShares, rowTotal} from "./column-share.js";
 import {suggestBreak} from "./axis-break.js";
 import type {ColumnChartMark as Chart, ColumnGroup, ColumnSeries} from "./column-types.js";
@@ -36,7 +37,7 @@ export function draftColumns(
   }
   const s = style.seriesCount,
     n = style.categoryCount;
-  if (n * s > 4096) throw Error("막대는 4096개까지 추가할 수 있습니다.");
+  if (n * s > 4096) throw Error(tr('막대는 4096개까지 추가할 수 있습니다.'));
   const series: ColumnSeries[] = Array.from({length: s}, (_, j) => ({
     id: "S" + (j + 1),
     label: {text: "계열 " + (j + 1)},
@@ -143,7 +144,7 @@ export function packColumns(m: Chart) {
 export function addColumn(m: Chart, kind: "group" | "series") {
   const next = packColumns(m);
   increase(next, kind);
-  if (next.groups.length * next.series.length > 4096) throw Error("막대는 4096개까지 추가할 수 있습니다.");
+  if (next.groups.length * next.series.length > 4096) throw Error(tr('막대는 4096개까지 추가할 수 있습니다.'));
   return next;
 }
 
@@ -325,11 +326,11 @@ function cellNumber(text: string, row: number, col: number, percent = false) {
     .replace(/^(\+|-)?(\d{1,3}(?:,\d{3})+)(\.\d+)?$/, (s) => s.replaceAll(",", ""));
   if (!t) return 0;
   const n = Number(t);
-  if (!Number.isFinite(n)) throw Error(address(row, col) + "에는 숫자를 입력하세요.");
+  if (!Number.isFinite(n)) throw Error(tr('{0}에는 숫자를 입력하세요.', address(row, col)));
   return n;
 }
 function capacity(n: number, s: number) {
-  if (n < 1 || s < 1 || n * s > 4096) throw Error("하나 이상의 범주와 계열이 필요합니다. 최대 4096개까지 입력하세요.");
+  if (n < 1 || s < 1 || n * s > 4096) throw Error(tr('하나 이상의 범주와 계열이 필요합니다. 최대 4096개까지 입력하세요.'));
 }
 export function columnSheet(m: Chart, path: Path): Sheet {
   const write = (q: Chart) => [[path, fitColumnDomain(q)]] as ReturnType<Sheet["write"]>;
@@ -364,9 +365,9 @@ export function columnSheet(m: Chart, path: Path): Sheet {
  * uses the existing category names, so no first column can silently vanish. */
 export function readColumnTable(m: Chart, raw: string) {
   const rows = parseClipboard(raw).filter((r) => r.some((c) => c.trim()));
-  if (!rows.length) throw Error("범주 이름과 막대 값을 붙여 넣으세요.");
+  if (!rows.length) throw Error(tr('범주 이름과 막대 값을 붙여 넣으세요.'));
   const cols = rows[0].length;
-  if (rows.some((r) => r.length !== cols)) throw Error("모든 행의 열 수를 맞추세요.");
+  if (rows.some((r) => r.length !== cols)) throw Error(tr('모든 행의 열 수를 맞추세요.'));
   const numeric = (s: string) => {
     try {
       cellNumber(s, 0, 0, m.mode === "percent");

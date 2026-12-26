@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useEffect, useMemo, useState } from 'react'
 import { AlignEndHorizontal, AlignEndVertical, AlignStartHorizontal, AlignStartVertical, Scan } from 'lucide-react'
 import { planCards, type CardPlacement } from '../../src/maps/card-plan'
@@ -9,7 +10,7 @@ import './card-layout.css'
 const bulk = [
   [
     'columns',
-    '양옆',
+    t('양옆'),
     [
       [2, 3],
       [2, 13],
@@ -19,7 +20,7 @@ const bulk = [
   ],
   [
     'rows',
-    '위아래',
+    t('위아래'),
     [
       [5, 1],
       [19, 1],
@@ -29,7 +30,7 @@ const bulk = [
   ],
   [
     'around',
-    '둘레',
+    t('둘레'),
     [
       [2, 8],
       [22, 8],
@@ -39,10 +40,10 @@ const bulk = [
   ],
 ] as const
 const edge = [
-  ['left', '왼쪽', AlignStartVertical],
-  ['right', '오른쪽', AlignEndVertical],
-  ['top', '위쪽', AlignStartHorizontal],
-  ['bottom', '아래쪽', AlignEndHorizontal],
+  ['left', t('왼쪽'), AlignStartVertical],
+  ['right', t('오른쪽'), AlignEndVertical],
+  ['top', t('위쪽'), AlignStartHorizontal],
+  ['bottom', t('아래쪽'), AlignEndHorizontal],
 ] as const
 
 export function CardLayoutTools({ s }: { s: Studio }) {
@@ -57,8 +58,8 @@ export function CardLayoutTools({ s }: { s: Studio }) {
     const sample = () => previewCards({ source: m, map: plan() })
     const clear = () => previewCards(undefined)
     return {
-      'aria-label': '설명 카드 ' + title + ' 배치',
-      title: title + ' 배치 · 올려서 미리 보기',
+      'aria-label': t('설명 카드 {0} 배치', title),
+      title: t('{0} 배치 · 올려서 미리 보기', title),
       onMouseEnter: sample,
       onMouseLeave: clear,
       onFocus: (e: React.FocusEvent<HTMLButtonElement>) => {
@@ -69,17 +70,17 @@ export function CardLayoutTools({ s }: { s: Studio }) {
         const next = plan()
         clear()
         s.change(next)
-        s.notify('설명 카드 ' + ids.length + '개를 ' + title + '에 배치했습니다.')
+        s.notify(t('설명 카드 {0}개를 {1}에 배치했습니다.', ids.length, title))
       },
     }
   }
   return (
-    <div className="ms-card-plan" role="group" aria-label="설명 카드 정렬">
+    <div className="ms-card-plan" role="group" aria-label={t('설명 카드 정렬')}>
       <div>
-        <span>카드 배치</span>
+        <span>{t('카드 배치')}</span>
         {all.length > ids.length && (
-          <button onClick={() => s.select(all)} aria-label="설명 카드 모두 선택">
-            모두 선택 · {all.length}
+          <button onClick={() => s.select(all)} aria-label={t('설명 카드 모두 선택')}>
+            {t('모두 선택 · {0}', all.length)}
           </button>
         )}
       </div>
@@ -116,20 +117,20 @@ export function CardLayoutTools({ s }: { s: Studio }) {
         ))}
       </div>
       <div>
-        <Toggle checked={outside} change={setOutside} tip="다음 배치에서 지도 바깥쪽에 여백을 둡니다">
-          도곽 밖에 배치
+        <Toggle checked={outside} change={setOutside} tip={t('다음 배치에서 지도 바깥쪽에 여백을 둡니다')}>
+          {t('도곽 밖에 배치')}
         </Toggle>
         {fit !== m && (
           <button
-            aria-label="설명 카드까지 용지에 맞추기"
-            data-ui-hint="" aria-description="지도와 모든 설명이 용지 안에 들어가게 조정"
+            aria-label={t('설명 카드까지 용지에 맞추기')}
+            data-ui-hint="" aria-description={t('지도와 모든 설명이 용지 안에 들어가게 조정')}
             onClick={() => {
               s.change(fit)
-              s.notify('지도와 카드를 용지 안에 맞췄습니다.')
+              s.notify(t('지도와 카드를 용지 안에 맞췄습니다.'))
             }}
           >
             <Scan />
-            용지 맞춤
+            {t('용지 맞춤')}
           </button>
         )}
       </div>

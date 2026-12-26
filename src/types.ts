@@ -133,6 +133,8 @@ export type {WindRose, WindLegend, WindStyle} from "./maps/wind/model.js";
 export type {PinPie, PinSlice, PieStyle, PieSeries} from "./maps/pin-pie.js";
 import type {BarSeriesMark} from "./charts/bar-series.js";
 import type {SarcomereMark, LocusTrackMark, CladogramMark} from "./biology/living-types.js";
+import type {LipidMembraneMark} from "./biology/lipid-membrane.js";
+import type {HaworthMark} from "./chemistry/haworth.js";
 import type {MoleculeMark, ElectronShellMark, PlateauSeriesMark} from "./chemistry/chemistry-types.js";
 import type {TableMark} from "./charts/table-types.js";
 import type {NodeLinkMark} from "./diagrams/network-types.js";
@@ -470,12 +472,17 @@ export interface FigureGroupMark extends FigureScope, Omit<GroupMark, keyof Scop
 }
 export type FigureRectMark = NativeMark<Extract<Mark, {type: "rect"}>> & {anchor?: RectAnchor};
 export type FigureTextMark = NativeMark<Extract<Mark, {type: "text"}>> & {anchor?: TextAnchor};
-/** Locked layers remain visible as alignment targets but ignore edits on the canvas. */
-export type FigureMark = {locked?: boolean} & (NativeMark<Exclude<Mark, {type: "group" | "text" | "rect"}>> |
+export type {BlendMode} from "./print/blend.js";
+export type FigureMark = {
+  /** Locked layers remain visible as alignment targets but ignore edits on the canvas. */
+  locked?: boolean;
+  /** Composite this layer over the underlying artwork. Omitted means normal. */
+  blendMode?: import("./print/blend.js").BlendMode;
+} & (NativeMark<Exclude<Mark, {type: "group" | "text" | "rect"}>> |
   SuspensionLabMark |
   FigureGroupMark | FigureTextMark | FigureRectMark | FootnotesMark |
   IntervalMark | IntervalGuideMark | PlotSeriesMark | PlotAxisMark | PlotFrameMark | PlotGuideMark | SwatchLegendMark | VerticalTextMark |
-  SectionSolidMark | ProbabilityKitMark | MathDiagramMark | ColumnChartMark | NumberLineMark | TrajectoryMark | StrataMark | ComboChartMark | ExamSpinnerMark | ExamPresenterMark | ExamPaperMark | BitmapPlateMark | BubbleChartMark | NewsClipMark | ExamDialogueMark | RadarChartMark | SedimentBlockMark | RouteStripMark | TerrainProfileMark | SeismicMapMark | SeismicSectionMark | GridMapMark | IsolineMapMark | SedimentSurfaceMark | InclineTrackMark | DrawingGuideMark | WindFieldMark | GlasswareMark | NaturalSymbolsMark | PeriodChartMark | ParticleSceneMark | OrbitalBoxesMark | PointCloudMark | RadialDiagramMark | TetrahedralNetMark | LatticeNetworkMark | CrystalCellMark | FlowDiagramMark | IntervalStripMark | ChromosomeSetMark | NerveDiagramMark | PendulumMark | RailCircuitMark | SignalPlotMark | SymbolLegendMark | ExamCardMark | InductionLoopMark | FieldLinesMark | ManometerMark | ContourDrawingMark | ApparatusSceneMark | StatePathMark | OceanWaveMark | WavefrontMark | FringePatternMark | OpticalBenchMark | RayDiagramMark | MotionTrackMark | SpectrumMark | EnergyLevelsMark | FieldDiagramMark | OrbitSystemMark | VesselSystemMark | PedigreeMark | CircuitMark | KoreaMapMark | WorldMapMark | BarSeriesMark | SectorPatternMark | NodeLinkMark | TableMark | PlateauSeriesMark | MoleculeMark | ElectronShellMark | SarcomereMark | LocusTrackMark | CladogramMark | PointLinksMark | OrdinalCubeMark | TimelineMark | SetDiagramMark | FractionMark | HatchMark | StippleMark | AxisBreakMark | ArrowheadMark);
+  SectionSolidMark | ProbabilityKitMark | MathDiagramMark | ColumnChartMark | NumberLineMark | TrajectoryMark | StrataMark | ComboChartMark | ExamSpinnerMark | ExamPresenterMark | ExamPaperMark | BitmapPlateMark | BubbleChartMark | NewsClipMark | ExamDialogueMark | RadarChartMark | SedimentBlockMark | RouteStripMark | TerrainProfileMark | SeismicMapMark | SeismicSectionMark | GridMapMark | IsolineMapMark | SedimentSurfaceMark | InclineTrackMark | DrawingGuideMark | WindFieldMark | GlasswareMark | NaturalSymbolsMark | PeriodChartMark | ParticleSceneMark | OrbitalBoxesMark | PointCloudMark | RadialDiagramMark | TetrahedralNetMark | LatticeNetworkMark | CrystalCellMark | FlowDiagramMark | IntervalStripMark | ChromosomeSetMark | NerveDiagramMark | PendulumMark | RailCircuitMark | SignalPlotMark | SymbolLegendMark | ExamCardMark | InductionLoopMark | FieldLinesMark | ManometerMark | ContourDrawingMark | ApparatusSceneMark | StatePathMark | OceanWaveMark | WavefrontMark | FringePatternMark | OpticalBenchMark | RayDiagramMark | MotionTrackMark | SpectrumMark | EnergyLevelsMark | FieldDiagramMark | OrbitSystemMark | VesselSystemMark | PedigreeMark | CircuitMark | KoreaMapMark | WorldMapMark | BarSeriesMark | SectorPatternMark | NodeLinkMark | TableMark | PlateauSeriesMark | LipidMembraneMark | HaworthMark | MoleculeMark | ElectronShellMark | SarcomereMark | LocusTrackMark | CladogramMark | PointLinksMark | OrdinalCubeMark | TimelineMark | SetDiagramMark | FractionMark | HatchMark | StippleMark | AxisBreakMark | ArrowheadMark);
 
 /** A v1 authoring document, with shared plot geometry and recursive Vega groups. */
 export type FigureSpec = Omit<Spec, keyof Scope | "encode" | "width" | "height"> & FigureScope & {

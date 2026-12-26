@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { createContext, lazy, Suspense, useContext, useMemo, useState, type ReactNode } from 'react'
 import { initialRoad, type RoadDraft } from '../../../src/integrated/road'
 import type { FigureMark } from '../../../src/types'
@@ -25,7 +26,7 @@ const Context = createContext<Actions | null>(null)
 
 export function useLab() {
   const actions = useContext(Context)
-  if (!actions) throw Error('실험실을 열 수 없습니다.')
+  if (!actions) throw Error(t('실험실을 열 수 없습니다.'))
   return actions
 }
 
@@ -69,7 +70,7 @@ export function LabProvider({ dialog, add, commit, children }: {
     <Context.Provider value={actions}>
       {children}
       {(session || science) && (
-        <Suspense fallback={<div role="status" className="fixed inset-0 z-50 grid place-items-center bg-black/40">실험실 준비 중…</div>}>
+        <Suspense fallback={<div role="status" className="fixed inset-0 z-50 grid place-items-center bg-black/40">{t('실험실 준비 중…')}</div>}>
           {session && <Studio session={session} apply={m => {
             if (!session.path) return add(roadObject(m, undefined, page))
             return commit([[session.path, session.group ? updateRoad(session.group, m) : m]])

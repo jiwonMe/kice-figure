@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {parentsOf} from "../dependencies.js";
 import {formatRow, freeId, pointKinds, readSource, type Source, type Declaration} from "../source.js";
 import {describeRelation, isRelation, relations, slots, titles, type RelationKind} from "./spec.js";
@@ -60,30 +61,30 @@ export function relationPick(s: Source, selected: string[]): RelationPick | unde
 
 export function addRelation(s: Source, data: Condition, replace?: string) {
   const {kind, degrees, ratio} = data;
-  if (!Object.hasOwn(titles, kind)) throw Error("지원하는 작도 조건을 선택하세요.");
+  if (!Object.hasOwn(titles, kind)) throw Error(t('지원하는 작도 조건을 선택하세요.'));
   const ids = expandSelection(kind, data.ids);
-  if (ids.length !== slots(kind)) throw Error(titles[kind] + "에 필요한 점을 순서대로 선택하세요.");
+  if (ids.length !== slots(kind)) throw Error(t('{0}에 필요한 점을 순서대로 선택하세요.', titles[kind]));
   for (const id of ids) {
     const point = s.byId.get(id);
     if (!point || point.section !== "objects" || !pointKinds.has(point.kind))
-      throw Error("점 " + id + "의 선언을 확인하세요.");
+      throw Error(t('점 {0}의 선언을 확인하세요.', id));
   }
   const width = ids.length % 3 === 0 ? 3 : 2;
   for (let i = 0; i < ids.length; i += width) {
     if (new Set(ids.slice(i, i + width)).size < width)
       throw Error(
-        width === 3 ? "서로 다른 세 점으로 각을 지정하세요." : "한 선분의 양 끝에 서로 다른 점을 지정하세요.",
+        width === 3 ? t('서로 다른 세 점으로 각을 지정하세요.') : t('한 선분의 양 끝에 서로 다른 점을 지정하세요.'),
       );
   }
   const fields: Record<string, string> = {};
   if (kind === "FixedAngle") {
     if (degrees == null || !Number.isFinite(degrees) || degrees < 0 || degrees > 180)
-      throw Error("0°에서 180° 사이의 각도를 입력하세요.");
+      throw Error(t('0°에서 180° 사이의 각도를 입력하세요.'));
     fields.deg = String(degrees);
   }
   if (kind === "RatioLength") {
     if (!ratio || ratio.length !== 2 || ratio.some((n) => !Number.isFinite(n) || n <= 0))
-      throw Error("두 길이의 비에 양수를 입력하세요.");
+      throw Error(t('두 길이의 비에 양수를 입력하세요.'));
     if (ratio.every(Number.isSafeInteger)) {
       fields.n = String(ratio[0]);
       fields.m = String(ratio[1]);
@@ -91,7 +92,7 @@ export function addRelation(s: Source, data: Condition, replace?: string) {
   }
   const copy = s.lines.slice();
   const previous = replace ? s.byId.get(replace) : undefined;
-  if (replace && (!previous || !isRelation(previous))) throw Error("변경할 조건을 찾지 못했습니다.");
+  if (replace && (!previous || !isRelation(previous))) throw Error(t('변경할 조건을 찾지 못했습니다.'));
   const start = copy.findIndex((q) => q.trim() === "---constraints---");
   let at = copy.findIndex((q) => q.trim() === "---annotations---");
   if (at < 0) at = copy.length;
@@ -112,15 +113,15 @@ export function addRelation(s: Source, data: Condition, replace?: string) {
   const dsl = copy.join("\n");
   const items = relations(readSource(dsl));
   const item = items.find((r) => r.row.id === q.id)!;
-  if (!item.target) throw Error("이 순서로는 움직일 끝점을 찾지 못했습니다. 기준점과 끝점을 바꿔 보세요.");
+  if (!item.target) throw Error(t('이 순서로는 움직일 끝점을 찾지 못했습니다. 기준점과 끝점을 바꿔 보세요.'));
   if (items.some((r) => r !== item && r.kind === kind && r.ids.join() === ids.join() && r.value === item.value))
-    throw Error("이미 같은 조건을 적용했습니다.");
+    throw Error(t('이미 같은 조건을 적용했습니다.'));
   return {dsl, item};
 }
 
 export function removeRelation(s: Source, id: string) {
   const row = s.byId.get(id);
-  if (!row || !isRelation(row)) throw Error("해제할 조건을 찾지 못했습니다.");
+  if (!row || !isRelation(row)) throw Error(t('해제할 조건을 찾지 못했습니다.'));
   const lines = s.lines.slice();
   lines.splice(row.index, 1);
   if (!s.rows.some((r) => r !== row && r.section === "constraints")) {

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { AlertTriangle, ArrowDown, ArrowUp, Check, CornerDownLeft, Search, X } from 'lucide-react'
 import type { MathDraft } from '../useMathDraft'
@@ -103,33 +104,33 @@ export function SourceEditor({ draft: d, state: s, page }: Props) {
           className="ms-source-find"
           aria-pressed={looking}
           type="button"
-          aria-label="원문 찾기"
-          data-ui-hint="원문 찾기 · Ctrl/⌘ F"
+          aria-label={t('원문 찾기')}
+          data-ui-hint={t('원문 찾기 · Ctrl/⌘ F')}
           onClick={open}
         >
           <Search />
         </button>
         <span className="ms-code-state" data-changed={s.changed || undefined}>
           <i />
-          {d.busy ? '확인 중' : s.changed ? '미적용' : '적용됨'}
+          {d.busy ? t('확인 중') : s.changed ? t('미적용') : t('적용됨')}
         </span>
         <button
           disabled={!s.changed}
-          data-ui-hint="마지막 적용본으로 되돌리기"
+          data-ui-hint={t('마지막 적용본으로 되돌리기')}
           onClick={() => {
             s.write(undefined)
             d.cancel()
           }}
         >
-          되돌리기
+          {t('되돌리기')}
         </button>
         <button
           className="km-primary"
           disabled={d.busy || !s.changed}
-          data-ui-hint="원문 적용 · Ctrl/⌘ Enter"
+          data-ui-hint={t('원문 적용 · Ctrl/⌘ Enter')}
           onClick={() => void s.editCode()}
         >
-          원문 적용
+          {t('원문 적용')}
           <CornerDownLeft />
         </button>
       </header>
@@ -138,9 +139,9 @@ export function SourceEditor({ draft: d, state: s, page }: Props) {
           <input
             ref={input}
             role="searchbox"
-            aria-label="원문 검색"
+            aria-label={t('원문 검색')}
             spellCheck={false}
-            placeholder="내용 또는 :행 번호"
+            placeholder={t('내용 또는 :행 번호')}
             autoComplete="off"
             value={query}
             onChange={(e) => {
@@ -149,25 +150,25 @@ export function SourceEditor({ draft: d, state: s, page }: Props) {
             }}
           />
           <small aria-live="polite">
-            {query && (results.length ? active + 1 + ' / ' + results.length : '없음')}
+            {query && (results.length ? active + 1 + ' / ' + results.length : t('없음'))}
           </small>
           <button
-            aria-label="이전 일치 항목"
-            data-ui-hint="이전 · Shift Enter"
+            aria-label={t('이전 일치 항목')}
+            data-ui-hint={t('이전 · Shift Enter')}
             disabled={!results.length}
             onClick={() => next(true)}
           >
             <ArrowUp />
           </button>
           <button
-            aria-label="다음 일치 항목"
-            data-ui-hint="다음 · Enter"
+            aria-label={t('다음 일치 항목')}
+            data-ui-hint={t('다음 · Enter')}
             disabled={!results.length}
             onClick={() => next()}
           >
             <ArrowDown />
           </button>
-          <button aria-label="원문 검색 닫기" data-ui-hint="닫기 · Esc" onClick={close}>
+          <button aria-label={t('원문 검색 닫기')} data-ui-hint={t('닫기 · Esc')} onClick={close}>
             <X />
           </button>
         </div>
@@ -187,7 +188,7 @@ export function SourceEditor({ draft: d, state: s, page }: Props) {
         <textarea
           ref={s.textarea}
           wrap="off"
-          aria-label="KICEDraw 원문"
+          aria-label={t('KICEDraw 원문')}
           autoCorrect="off"
           spellCheck={false}
           autoCapitalize="off"
@@ -208,7 +209,7 @@ export function SourceEditor({ draft: d, state: s, page }: Props) {
         <div className="ms-code-error" role="alert">
           <AlertTriangle />
           <span>{d.error.message}</span>
-          <button aria-label="메시지 닫기" onClick={() => d.warn(undefined)}>
+          <button aria-label={t('메시지 닫기')} onClick={() => d.warn(undefined)}>
             <X />
           </button>
           {bad != null && (
@@ -218,15 +219,15 @@ export function SourceEditor({ draft: d, state: s, page }: Props) {
                 s.source(bad - 1)
               }}
             >
-              해당 줄
+              {t('해당 줄')}
             </button>
           )}
         </div>
       )}
       <footer>
-        <span>KICEDraw · {lines}행</span>
+        <span>{t('KICEDraw · {0}행', lines)}</span>
         <span>
-          {current}행 {cursor.column}열
+          {t('{0}행 {1}열', current, cursor.column)}
         </span>
         <span>Ctrl/⌘ + Enter</span>
         {!s.changed && !d.busy && <Check />}

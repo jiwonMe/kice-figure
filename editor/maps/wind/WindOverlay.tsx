@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useState } from 'react'
 import { windKey } from '../../../src/maps/wind/geometry'
 import { windControls } from '../../../src/maps/wind/controls'
@@ -134,7 +135,7 @@ export function WindLegendOverlay({ s }: { s: Studio }) {
   if (!k || s.tool !== 'select') return null
   return (
     <rect data-ms="windKey" className="ms-drag-box" {...k.box} vectorEffect="non-scaling-stroke">
-      <title>풍향 범례 · 드래그로 이동 · 더블클릭으로 문구 편집</title>
+      <title>{t('풍향 범례 · 드래그로 이동 · 더블클릭으로 문구 편집')}</title>
     </rect>
   )
 }
@@ -147,7 +148,7 @@ export function InlineWind({ s, z }: { s: Studio; z: number }) {
     if (!k) return null
     return (
       <MapTextInput
-        title="풍향 범례 문구"
+        title={t('풍향 범례 문구')}
         original={k.l.label ?? windCaption}
         x={k.box.x + k.x}
         y={k.box.y + k.textY + (k.lines.length - 1) * k.fs * 0.62}
@@ -170,7 +171,7 @@ export function InlineWind({ s, z }: { s: Studio; z: number }) {
   if (!grip) return null
   return (
     <MapTextInput
-      title={compass(p.values.length)[i] + '풍 관측 비율'}
+      title={t('{0}풍 관측 비율', t(compass(p.values.length)[i]))}
       original={String(p.values[i])}
       x={grip.x}
       y={grip.y}
@@ -181,7 +182,7 @@ export function InlineWind({ s, z }: { s: Studio; z: number }) {
       finishEdit={(value, ok) => {
         const text = value.replace(/%$/, '').trim()
         if (ok && (!text || !Number.isFinite(+text) || +text < 0 || +text > 100))
-          s.notify('관측 비율은 0~100 사이로 입력하세요.')
+          s.notify(t('관측 비율은 0~100 사이로 입력하세요.'))
         else if (ok && +text !== p.values[i])
           s.change(
             changeWind(s.m, [at.id], (p) => setWindValue(p, i, +text)),

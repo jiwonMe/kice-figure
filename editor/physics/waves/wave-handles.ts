@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import type { DiagramPoint as Point } from '../../../src/graphics/diagram-types'
 import type { WavefrontMark, WaveIndex, WaveSource, WaveAnchor } from '../../../src/physics/waves/wave-types'
 import { frontFraction, waveLayout } from '../../../src/physics/waves/wave-geometry'
@@ -51,7 +52,7 @@ export function waveHandles(m: WavefrontMark, base: Path) {
     areaHandles.push({
       ...center,
       focus,
-      label: '매질 ' + area.id,
+      label: tr('매질 {0}', area.id),
       cursor: 'move',
       visual: { kind: 'region', corners: area.polygon.map((q) => delta(q, center)) },
       drag: (u, v) => [[[...path, 'polygon'], area.polygon.map((p) => moved(p, u, v))]],
@@ -61,14 +62,14 @@ export function waveHandles(m: WavefrontMark, base: Path) {
         ...pt,
         focus,
         showFor: [focus],
-        label: '매질 ' + area.id + ' 꼭짓점 ' + (j + 1),
+        label: tr('매질 {0} 꼭짓점 {1}', area.id, (j + 1)),
         cursor: 'crosshair',
         visual: { kind: 'opticalPoint' },
         drag: (u, v) => [[[...path, 'polygon', j], moved(pt, u, v)]],
       }),
     )
     if (area.label)
-      ends.push(offsetGrip(area.label, center, fs, [...path, 'label'], focus, '매질 ' + area.id + ' 표기'))
+      ends.push(offsetGrip(area.label, center, fs, [...path, 'label'], focus, tr('매질 {0} 표기', area.id)))
   }
   for (const [i, { source: s, layers }] of sources.entries()) {
     const focus = 'sources:' + s.id,
@@ -81,7 +82,7 @@ export function waveHandles(m: WavefrontMark, base: Path) {
     markers.push({
       ...origin,
       focus,
-      label: '파원 ' + s.id,
+      label: tr('파원 {0}', s.id),
       cursor: 'move',
       drag: move,
       showFor: onBoard ? undefined : [],
@@ -92,7 +93,7 @@ export function waveHandles(m: WavefrontMark, base: Path) {
         thickness: s.generator?.thickness,
       },
     })
-    if (s.label) ends.push(offsetGrip(s.label, s, fs, [...path, 'label'], focus, s.id + ' 파원 표기', 0, fs * 0.8))
+    if (s.label) ends.push(offsetGrip(s.label, s, fs, [...path, 'label'], focus, tr('{0} 파원 표기', s.id), 0, fs * 0.8))
     if (s.generator) {
       const g = s.generator,
         a = s.angle ?? 0
@@ -100,7 +101,7 @@ export function waveHandles(m: WavefrontMark, base: Path) {
         ...offsetPoint(origin, a + 90, g.length / 2),
         focus,
         showFor: [focus],
-        label: s.id + ' 파동 발생기 길이',
+        label: tr('{0} 파동 발생기 길이', s.id),
         cursor: axis(a + 90),
         visual: { kind: 'normalEnd', angle: -a - 90, length: g.length },
         drag: (u, v) => [
@@ -127,7 +128,7 @@ export function waveHandles(m: WavefrontMark, base: Path) {
         const fraction = frontFraction(s, k),
           translate = Math.abs(fraction) < 1e-7
         const label =
-          s.id + ' ' + (j ? '매질 ' + (j + 1) + ' · ' : '') + (k + 1) + '번째 ' + (f.crest ? '마루' : '골')
+          tr('{0} {1}{2}번째 {3}', s.id, (j ? tr('매질 {0} · ', (j + 1)) : ''), (k + 1), (f.crest ? tr('마루') : tr('골')))
         const adjust = (v: number, lock?: boolean) => {
           if (translate) {
             const vec = offsetPoint({ x: 0, y: 0 }, s.angle ?? 0, v / ratio)
@@ -190,7 +191,7 @@ export function waveHandles(m: WavefrontMark, base: Path) {
         markers.push({
           ...border.mid,
           focus: key,
-          label: s.id + ' 매질 경계 ' + (j + 1),
+          label: tr('{0} 매질 경계 {1}', s.id, (j + 1)),
           cursor: axis(r.normal),
           visual: { kind: 'waveEdge', angle: -r.normal, length: border.length, value: a },
           drag: (u, v) => set(spacingScale({ x: 0, y: 0 }, { x: u, y: v }, r.normal)),
@@ -224,7 +225,7 @@ export function waveHandles(m: WavefrontMark, base: Path) {
         focus: ref,
         showFor: [ref],
         cursor: 'grab',
-        label: s.id + ' 매질 ' + (j + 1) + ' 진행 방향',
+        label: tr('{0} 매질 {1} 진행 방향', s.id, (j + 1)),
         visual: { kind: 'rotate', angle: -dir, value: dir },
         grab,
         drag: grab(0, 0),
@@ -264,14 +265,14 @@ export function waveHandles(m: WavefrontMark, base: Path) {
     markers.push({
       ...p,
       focus,
-      label: '관측점 ' + point.id,
+      label: tr('관측점 {0}', point.id),
       cursor: 'move',
       visual: { kind: 'wavePoint', dot: point.dot ?? fs * 0.16, mode, paths, ...p },
       drag,
     })
     if (point.label)
       ends.push(
-        offsetGrip(point.label, p, fs, [...path, 'label'], focus, point.id + ' 관측점 표기', 0, -fs * 0.72),
+        offsetGrip(point.label, p, fs, [...path, 'label'], focus, tr('{0} 관측점 표기', point.id), 0, -fs * 0.72),
       )
   }
   if (m.legend) {
@@ -288,7 +289,7 @@ export function waveHandles(m: WavefrontMark, base: Path) {
       x: x + w / 2,
       y: y + (vertical ? size * 0.61 : 0),
       cursor: 'move',
-      label: '마루와 골 범례',
+      label: tr('마루와 골 범례'),
       focus: 'legend',
       visual: { kind: 'legend', width: w, height: size * (vertical ? 2.33 : 1.1) },
       drag: (u, v) => [[[...base, 'legend'], { ...m.legend, ...moved({ x, y }, u, v) }]],
@@ -298,7 +299,7 @@ export function waveHandles(m: WavefrontMark, base: Path) {
     x: width,
     y: height,
     cursor: 'nwse-resize',
-    label: '파면 표시 범위',
+    label: tr('파면 표시 범위'),
     focus: 'field',
     showFor: ['', 'field'],
     visual: { kind: 'waveField', width, height },

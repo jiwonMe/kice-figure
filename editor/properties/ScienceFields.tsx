@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { PaintField } from './PaintField'
 import { Pick, SelectControl, Toggle } from './DialFields'
 export { Pick } from './DialFields'
@@ -75,7 +76,7 @@ export function controls<T extends object>({ mark, base, update }: ScienceProps<
     delete item[key.at(-1)!]
     set(parent, item)
   }
-  const optional = (key: Path, label: string, choices: Record<string, string>, empty = '없음') => (
+  const optional = (key: Path, label: string, choices: Record<string, string>, empty = t('없음')) => (
     <Pick
       key={key.join('/')}
       label={label}

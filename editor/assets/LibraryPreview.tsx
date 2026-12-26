@@ -1,3 +1,4 @@
+import { t, localeTag } from '../../src/i18n/index'
 import { Slider } from '@/components/ui/slider'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -110,54 +111,54 @@ export function LibraryPreview({
           <div>
             <DialogTitle>{caption(row)}</DialogTitle>
             <DialogDescription>
-              {row.sub} · {row.id.split('-').at(-1)} · {row.parameterCount
-                ? `속성 → 도판 변수 ${row.parameterCount}개`
-                : row.editable ? '요소별 편집 가능' : row.pixelLayers ? `픽셀 레이어 ${row.pixelLayers}개` : '이미지'}
+              {t(row.sub)} · {row.id.split('-').at(-1)} · {row.parameterCount
+                ? t('속성 → 도판 변수 {0}개', row.parameterCount)
+                : row.editable ? t('요소별 편집 가능') : row.pixelLayers ? t('픽셀 레이어 {0}개', row.pixelLayers) : t('이미지')}
             </DialogDescription>
           </div>
-          <button className="peek-star" aria-pressed={saved} aria-label="즐겨찾기" onClick={toggle}>
+          <button className="peek-star" aria-pressed={saved} aria-label={t('즐겨찾기')} onClick={toggle}>
             <Star />
           </button>
-          <button aria-label="미리보기 닫기" data-ui-hint="" aria-description="닫기 (Esc)" onClick={close}>
+          <button aria-label={t('미리보기 닫기')} data-ui-hint="" aria-description={t('닫기 (Esc)')} onClick={close}>
             <X />
           </button>
         </div>
         <div className="peek-nav">
-          <div className="peek-views" role="group" aria-label="비교 방식">
-            {row.vectorPreview ? <span>벡터 재구성본</span> : (
+          <div className="peek-views" role="group" aria-label={t('비교 방식')}>
+            {row.vectorPreview ? <span>{t('벡터 재구성본')}</span> : (
               <button aria-pressed={current === 'original'} onClick={() => view('original')}>
                 <Eye />
-                원본
+                {t('원본')}
               </button>
             )}
             {row.editable && !row.vectorPreview && (
               <>
                 <button aria-pressed={current === 'render'} onClick={() => view('render')}>
                   <FilePenLine />
-                  편집본
+                  {t('편집본')}
                 </button>
                 <button aria-pressed={current === 'compare'} onClick={() => view('compare')}>
                   <Columns2 />
-                  비교
+                  {t('비교')}
                 </button>
               </>
             )}
           </div>
           <div className="peek-steps">
             <button
-              aria-label="이전 기출"
-              data-ui-hint="" aria-description="이전 기출 (←)"
+              aria-label={t('이전 기출')}
+              data-ui-hint="" aria-description={t('이전 기출 (←)')}
               disabled={position === 0}
               onClick={() => move(-1)}
             >
               <ArrowLeft />
             </button>
             <span>
-              {position + 1} / {total.toLocaleString()}
+              {position + 1} / {total.toLocaleString(localeTag())}
             </span>
             <button
-              aria-label="다음 기출"
-              data-ui-hint="" aria-description="다음 기출 (→)"
+              aria-label={t('다음 기출')}
+              data-ui-hint="" aria-description={t('다음 기출 (→)')}
               disabled={position + 1 >= total}
               onClick={() => move(1)}
             >
@@ -166,13 +167,13 @@ export function LibraryPreview({
           </div>
         </div>
         <div className="peek-page" data-view={current}>
-          <img ref={image} key={row.id} alt={caption(row) + (row.vectorPreview ? ' 재구성본' : ' 원본')} src={'/library/' + row.id + '.png'} />
+          <img ref={image} key={row.id} alt={caption(row) + (row.vectorPreview ? t(' 재구성본') : t(' 원본'))} src={'/library/' + row.id + '.png'} />
           {current !== 'original' &&
             (loaded?.drawing ? (
               <>
                 <div
                   role="img"
-                  aria-label="편집 도판 미리보기"
+                  aria-label={t('편집 도판 미리보기')}
                   className="peek-vector"
                   style={{ clipPath: current === 'compare' ? 'inset(0 0 0 ' + split + '%)' : undefined }}
                   dangerouslySetInnerHTML={{ __html: loaded.drawing.svg }}
@@ -184,29 +185,29 @@ export function LibraryPreview({
                       min={0}
                       max={100}
                       value={split}
-                      aria-label="원본과 편집본 비교 경계"
-                      aria-valuetext={'원본 ' + split + '%, 편집본 ' + (100 - split) + '%'}
+                      aria-label={t('원본과 편집본 비교 경계')}
+                      aria-valuetext={t('원본 {0}%, 편집본 {1}%', split, (100 - split))}
                       onValueChange={divide}
                     />
-                    <span className="peek-old">원본</span>
-                    <span className="peek-new">편집본</span>
+                    <span className="peek-old">{t('원본')}</span>
+                    <span className="peek-new">{t('편집본')}</span>
                   </>
                 )}
               </>
             ) : (
               <span role="status" className="peek-status">
-                {loaded ? '편집본을 불러오지 못했습니다. 원본을 표시합니다.' : '편집본을 그리고 있어요…'}
+                {loaded ? t('편집본을 불러오지 못했습니다. 원본을 표시합니다.') : t('편집본을 그리고 있어요…')}
               </span>
             ))}
         </div>
         <div className="peek-actions">
           <button data-primary={intent === 'reference'} onClick={() => use('reference')}>
             <Layers2 />
-            {row.vectorPreview ? '재구성본 참조' : '원본만 참조'}
+            {row.vectorPreview ? t('재구성본 참조') : t('원본만 참조')}
           </button>
           <button data-primary={intent === 'blank'} onClick={() => use('blank')}>
             <PencilRuler />
-            백지에서 그리기
+            {t('백지에서 그리기')}
           </button>
           <button data-primary={intent === 'open'} onClick={() => use('open')}>
             <FolderOpen />

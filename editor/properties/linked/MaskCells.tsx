@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useRef, type KeyboardEvent } from 'react'
 import { Popover } from 'radix-ui'
 import { ChevronDown, EyeOff, X } from 'lucide-react'
@@ -63,12 +64,12 @@ export function MaskCells({ matrix, codes, label, set, headers }: Props) {
       <Popover.Trigger aria-label={label} className="cell-mask-picker">
         <EyeOff aria-hidden />
         <span>{label}</span>
-        <strong>{codes.size ? codes.size + '개' : '없음'}</strong>
+        <strong>{codes.size ? t('{0}개', codes.size) : t('없음')}</strong>
         <ChevronDown aria-hidden />
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
-          aria-label="표의 빈칸 고르기"
+          aria-label={t('표의 빈칸 고르기')}
           className="cell-mask-popover"
           side="left"
           align="center"
@@ -78,22 +79,22 @@ export function MaskCells({ matrix, codes, label, set, headers }: Props) {
         >
           <header>
             <b>{label}</b>
-            <Popover.Close aria-label="빈칸 선택 닫기">
+            <Popover.Close aria-label={t('빈칸 선택 닫기')}>
               <X />
             </Popover.Close>
           </header>
-          <p>숫자를 누른 순서대로 표에 ㉠, ㉡을 표시합니다. 한 번 더 누르면 원래 값이 보입니다.</p>
+          <p>{t('숫자를 누른 순서대로 표에 ㉠, ㉡을 표시합니다. 한 번 더 누르면 원래 값이 보입니다.')}</p>
           <div
             className="cell-mask-grid"
             role="group"
-            aria-label="원자료"
+            aria-label={t('원자료')}
             style={{ gridTemplateColumns: '22px repeat(' + cols + ', minmax(44px, 1fr))' }}
           >
             <i />
             {matrix[0].map((_, c) => (
               <i key={c} data-ui-hint={columnName(c) + ' · ' + headers[c]}>
                 <span>{headers[c]}</span>
-                <small>{columnName(c)}열</small>
+                <small>{t('{0}열', columnName(c))}</small>
               </i>
             ))}
             {matrix.map((row, r) => (
@@ -110,7 +111,7 @@ export function MaskCells({ matrix, codes, label, set, headers }: Props) {
                       aria-pressed={!!mask}
                       aria-label={name + ' · ' + value + (mask ? ' · ' + mask : '')}
                       disabled={!mask && full}
-                      data-ui-hint={name + ' · ' + value + (mask ? ' · 값 표시' : ' · 표에서 가리기')}
+                      data-ui-hint={name + ' · ' + value + (mask ? t(' · 값 표시') : t(' · 표에서 가리기'))}
                       onKeyDown={(e) => move(e, r, c)}
                       onClick={() => toggle(name)}
                     >
@@ -124,10 +125,10 @@ export function MaskCells({ matrix, codes, label, set, headers }: Props) {
           </div>
           <footer>
             <button type="button" disabled={!codes.size} onClick={() => set('', history.current)}>
-              모두 표시
+              {t('모두 표시')}
             </button>
-            <span role="status">{full ? '최대 14칸' : codes.size + '칸 가림'}</span>
-            <Popover.Close>완료</Popover.Close>
+            <span role="status">{full ? t('최대 14칸') : t('{0}칸 가림', codes.size)}</span>
+            <Popover.Close>{t('완료')}</Popover.Close>
           </footer>
         </Popover.Content>
       </Popover.Portal>

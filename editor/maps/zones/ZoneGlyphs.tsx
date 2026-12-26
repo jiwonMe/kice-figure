@@ -1,6 +1,7 @@
+import { t } from '../../../src/i18n/index'
 import type { MapZone } from '../../../src/maps/world-types'
 
-export const zoneName = (z: MapZone, i: number) => z.name || '자유 영역 ' + (i + 1)
+export const zoneName = (z: MapZone, i: number) => z.name || t('자유 영역 {0}', (i + 1))
 
 export function WashDial({ arm, angle }: { arm: number; angle: number }) {
   return (

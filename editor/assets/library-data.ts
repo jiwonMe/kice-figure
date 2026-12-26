@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { FigureFormat } from '../science-catalog'
 import { imageDocument } from '../render'
 import type { ReferenceImage } from './Reference'
@@ -28,13 +29,18 @@ export type Entry = {
   terms?: string
 }
 export const exams: Record<string, string> = {
-  CSAT: '수능', JUN: '6월 모의평가', SEP: '9월 모의평가', SAMPLE: '예시문항',
-  TEACHA: '중등임용 전공A', TEACHB: '중등임용 전공B',
+  CSAT: t('수능'), JUN: t('6월 모의평가'), SEP: t('9월 모의평가'), SAMPLE: t('예시문항'),
+  TEACHA: t('중등임용 전공A'), TEACHB: t('중등임용 전공B'),
 }
-export const caption = (e: Entry) => e.label ?? `${e.year} ${exams[e.exam]} · ${e.exam === 'SAMPLE' ? '수학' : e.subject} ${e.number}번`
+// Some index entries carry a ready-made Korean title such as "2028 통합과학 · 안내서 1번".
+const localLabel = (label: string) => label.split(' · ').map((part) => {
+  const numbered = part.match(/^(.+?) (\d+)번$/)
+  return numbered ? t('{0} {1}번', t(numbered[1]), numbered[2]) : t(part)
+}).join(' · ')
+export const caption = (e: Entry) => e.label ? localLabel(e.label) : t('{0} {1} · {2} {3}번', e.year, exams[e.exam], t(e.exam === 'SAMPLE' ? '수학' : e.subject), e.number)
 export async function readFigure(id: string) {
   const res = await fetch('/library/' + id + '.json')
-  if (!res.ok) throw Error('도판을 찾을 수 없습니다.')
+  if (!res.ok) throw Error(t('도판을 찾을 수 없습니다.'))
   return res.json()
 }
 
@@ -50,13 +56,13 @@ export function recordChoice(entry: Entry, mode: LibraryMode) {
 export const readEntry = (r: Entry) =>
   r.editable ? readFigure(r.id) : r.pixelLayers ? readFigure(r.id + '.layers') : imageDocument(r.id)
 export const openLabel = (r: Entry) =>
-  r.editable ? '도판 열기' : r.pixelLayers ? '원본 픽셀 레이어로 열기' : '이미지로 열기'
+  r.editable ? t('도판 열기') : r.pixelLayers ? t('원본 픽셀 레이어로 열기') : t('이미지로 열기')
 export async function readOriginal(r: Entry, thumbnail?: HTMLImageElement): Promise<ReferenceImage> {
   const img = thumbnail ?? new Image()
   const src = '/library/' + r.id + '.png'
   if (!thumbnail) img.src = src
   if (!img.complete) await img.decode()
-  if (!img.naturalWidth) throw Error('원본을 불러올 수 없습니다.')
+  if (!img.naturalWidth) throw Error(t('원본을 불러올 수 없습니다.'))
   return { name: r.id, caption: caption(r), src, width: img.naturalWidth, height: img.naturalHeight }
 }
 
@@ -88,6 +94,6 @@ export function clearEntryLink() {
 
 export async function loadLibrary(): Promise<Entry[]> {
   const response = await fetch('/library/index.json')
-  if (!response.ok) throw Error('기출 목록을 불러올 수 없습니다.')
+  if (!response.ok) throw Error(t('기출 목록을 불러올 수 없습니다.'))
   return response.json()
 }

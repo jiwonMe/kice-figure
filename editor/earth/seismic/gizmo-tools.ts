@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { DiagramPoint as Point } from '../../../src/graphics/diagram-types'
 import { directionOf } from '../../../src/graphics/diagram-vector'
 import { add } from '../../../src/earth/seismic/geometry'
@@ -88,7 +89,7 @@ export function factory(m: Plate, base: Path) {
       m.fontSize ?? 21,
       [...base, ...note.path],
       captionKey(note.path),
-      note.title + ' 라벨',
+      t('{0} 라벨', note.title),
       note.dx,
       note.dy,
     )

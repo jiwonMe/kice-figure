@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { patternHandles } from './pattern-handles'
 import { colorGrips } from './gradient-handles'
 import { contourColors } from '../../src/drawing/gradient'
@@ -56,7 +57,7 @@ export function contourHandles(m: ContourDrawingMark, base: Path) {
         y: center.y + dy,
         focus: key,
         showFor: [key],
-        label: name + ' 그라데이션',
+        label: t('{0} 그라데이션', name),
         cursor: radial ? 'ew-resize' : 'grab',
         visual: {
           kind: 'gradientStop',
@@ -91,12 +92,12 @@ export function contourHandles(m: ContourDrawingMark, base: Path) {
     const grips = curveHandles(s.knots, [...p, 'knots'], key, name, { parent: focus })
     nodes.push(...grips.knots)
     tangents.push(...grips.tangents)
-    if (s.label) labels.push(offsetGrip(s.label, center, fs, [...p, 'label'], focus, name + ' 표기'))
+    if (s.label) labels.push(offsetGrip(s.label, center, fs, [...p, 'label'], focus, t('{0} 표기', name)))
     if (s.group)
       edges.push({
         ...center,
         focus,
-        label: name + ' 단독 이동',
+        label: t('{0} 단독 이동', name),
         showFor: [focus],
         cursor: 'move',
         drag: move(true),
@@ -115,7 +116,7 @@ export function contourHandles(m: ContourDrawingMark, base: Path) {
         x: x2,
         y: center.y,
         focus,
-        label: name + ' 너비',
+        label: t('{0} 너비', name),
         showFor: [focus],
         cursor: 'ew-resize',
         visual: { kind: 'deviceEdge', angle: 0, value: w },
@@ -126,7 +127,7 @@ export function contourHandles(m: ContourDrawingMark, base: Path) {
         x: center.x,
         y,
         focus,
-        label: name + ' 높이',
+        label: t('{0} 높이', name),
         showFor: [focus],
         cursor: 'ns-resize',
         visual: { kind: 'deviceEdge', angle: 90, value: h },
@@ -142,7 +143,7 @@ export function contourHandles(m: ContourDrawingMark, base: Path) {
     edges.push({
       ...corner,
       focus,
-      label: name + ' 회전',
+      label: t('{0} 회전', name),
       cursor: 'grab',
       showFor: [focus],
       visual: { kind: 'rotate', angle: -45, value: 0 },
@@ -162,7 +163,7 @@ export function contourHandles(m: ContourDrawingMark, base: Path) {
       edges.push({
         ...q,
         focus,
-        label: name + ' ' + (j + 1) + '번 구간에 점 추가',
+        label: t('{0} {1}번 구간에 점 추가', name, (j + 1)),
         cursor: 'copy',
         showFor: [focus],
         visual: { kind: 'curveAdd', index: j },

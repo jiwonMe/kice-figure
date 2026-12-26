@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { mapBoundaries } from '../../../src/maps/point-snap'
 import svgpath from 'svgpath'
 import { drawingSurfaces } from '../../../src/drawing/snap-surfaces'
@@ -63,7 +64,7 @@ function ink(el: SVGGraphicsElement, m: DOMMatrix, type: string, label: string, 
   if (el.closest(invisible)) return
   if (el instanceof SVGImageElement) {
     const { x, y, width, height } = el.getBBox()
-    return transformed({ ...sheetBorder(width, height, { x, y }), label: '이미지 가장자리' }, m, z)
+    return transformed({ ...sheetBorder(width, height, { x, y }), label: tr('이미지 가장자리') }, m, z)
   }
   const style = getComputedStyle(el)
   const stroke =
@@ -137,7 +138,7 @@ function ink(el: SVGGraphicsElement, m: DOMMatrix, type: string, label: string, 
   return {
     id: '',
     kind: closed ? 'shape' : 'line',
-    label: type === 'symbol' && edges.every((e) => e.arc) ? '원' : label,
+    label: type === 'symbol' && edges.every((e) => e.arc) ? tr('원') : label,
     vertices,
     edges,
     path: edges.length > 600 ? undefined : path,
@@ -149,7 +150,7 @@ export function boardBoundaries(svg: SVGSVGElement, doc: Document, z: number, op
   const x = -(origin?.x ?? 0),
     y = -(origin?.y ?? 0)
   const targets: Boundary[] = [
-    { ...sheetBorder(width, height, { x, y }), id: '@board', label: '아트보드 가장자리' },
+    { ...sheetBorder(width, height, { x, y }), id: '@board', label: tr('아트보드 가장자리') },
   ]
   for (const [i, line] of rulers.entries()) {
     const vertical = line.axis === 'x'
@@ -158,7 +159,7 @@ export function boardBoundaries(svg: SVGSVGElement, doc: Document, z: number, op
     targets.push({
       id: '@ruler:' + i,
       kind: 'guide',
-      label: vertical ? '세로 안내선' : '가로 안내선',
+      label: vertical ? tr('세로 안내선') : tr('가로 안내선'),
       edges: [{ a, b }],
     })
   }
@@ -203,7 +204,7 @@ export function boardBoundaries(svg: SVGSVGElement, doc: Document, z: number, op
       continue
     }
     if (skip === id) continue
-    const label = names[m.type] ?? '윤곽선'
+    const label = names[m.type] ?? tr('윤곽선')
     for (const el of layer.querySelectorAll<SVGGraphicsElement>(
       'path,line,rect,circle,ellipse,polyline,polygon,image',
     )) {

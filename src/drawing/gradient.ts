@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {DrawingContour} from "./contour-types.js";
 export type ColorStop = {offset: number; color: string};
 
@@ -104,7 +105,7 @@ export function contourColors(s: DrawingContour): ColorStop[] {
     {offset: 1, color: s.endFill ?? "black"},
   ];
   if (stops.some((q, i) => i > 0 && q.offset < stops[i - 1].offset))
-    throw Error("그라데이션 색상은 시작부터 끝까지 순서대로 지정하세요.");
+    throw Error(tr('그라데이션 색상은 시작부터 끝까지 순서대로 지정하세요.'));
   return stops;
 }
 export function setContourColors(s: DrawingContour, stops: ColorStop[]) {

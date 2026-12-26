@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { MapPin, MessageSquarePlus, PenLine, RotateCcw, Trash2 } from 'lucide-react'
 import { SearchSelect } from '@/components/ui/search-select'
 import { placeItem, updatePlaces } from '../../src/maps/place-label'
@@ -23,7 +24,7 @@ export function canExplain(s: Studio) {
 export function explainPlaces(s: Studio) {
   s.change(linkNamedCards(s.m, s.items, s.points), s.points)
   if (s.points.length === 1) s.edit(s.points[0])
-  else s.notify('순서대로 설명 카드를 연결했습니다. 카드를 두 번 눌러 내용을 입력하세요.')
+  else s.notify(t('순서대로 설명 카드를 연결했습니다. 카드를 두 번 눌러 내용을 입력하세요.'))
 }
 
 export function PlaceLabel({ s }: { s: Studio }) {
@@ -33,11 +34,11 @@ export function PlaceLabel({ s }: { s: Studio }) {
     return (
       <button
         className="ms-field"
-        data-ui-hint="" aria-description="점 옆의 지명을 남기고, 별도 설명 카드를 연결합니다"
+        data-ui-hint="" aria-description={t('점 옆의 지명을 남기고, 별도 설명 카드를 연결합니다')}
         onClick={() => explainPlaces(s)}
       >
         <MessageSquarePlus />
-        지명 두고 설명 추가
+        {t('지명 두고 설명 추가')}
       </button>
     )
   const list = points.flatMap((id) => byId.get(id) ?? [])
@@ -54,7 +55,7 @@ export function PlaceLabel({ s }: { s: Studio }) {
     return (
       <button className="ms-field" onClick={add}>
         <MapPin />
-        지점 옆에 지명 추가
+        {t('지점 옆에 지명 추가')}
       </button>
     )
   }
@@ -70,13 +71,13 @@ export function PlaceLabel({ s }: { s: Studio }) {
     <details className="ms-detail" open>
       <summary>
         <MapPin />
-        지점 옆 지명 <small>{names.length}개</small>
+        {t('지점 옆 지명 ')}<small>{t('{0}개', names.length)}</small>
       </summary>
       <div className="ms-row">
         {names.length === 1 && (
           <button
             className="ms-field ms-site-name"
-            aria-label="지점 옆 지명 수정"
+            aria-label={t('지점 옆 지명 수정')}
             onClick={() => s.edit('place:' + q.id)}
           >
             <PenLine />
@@ -86,16 +87,16 @@ export function PlaceLabel({ s }: { s: Studio }) {
         <button
           className="ms-field"
           onClick={() => s.change(arrangeLabels(m, s.items, points, { places: true }), ids)}
-          data-ui-hint="" aria-description="표시와 설명 카드를 피해 지명을 정렬"
-          aria-label="지명 자동 배치"
+          data-ui-hint="" aria-description={t('표시와 설명 카드를 피해 지명을 정렬')}
+          aria-label={t('지명 자동 배치')}
         >
           <RotateCcw />
-          {names.length > 1 ? '지명 자동 배치' : null}
+          {names.length > 1 ? t('지명 자동 배치') : null}
         </button>
         <button
           className="ms-field"
-          data-ui-hint="" aria-description="지명만 삭제"
-          aria-label="지점 옆 지명 삭제"
+          data-ui-hint="" aria-description={t('지명만 삭제')}
+          aria-label={t('지점 옆 지명 삭제')}
           onClick={() =>
             s.change(
               updatePlaces(m, points, () => undefined),
@@ -108,17 +109,17 @@ export function PlaceLabel({ s }: { s: Studio }) {
       </div>
       <div className="ms-duo">
         <SearchSelect
-          aria-label="지명 글꼴"
+          aria-label={t('지명 글꼴')}
           value={q.row.labelFont ?? 'math'}
           onValueChange={(v) => patch({ labelFont: captionFonts.find((f) => f === v) })}
         >
-          <option value="gothic">고딕</option>
-          <option value="gothic-native">고딕 · 원래 폭</option>
-          <option value="serif">명조</option>
-          <option value="math">수학 기호</option>
+          <option value="gothic">{t('고딕')}</option>
+          <option value="gothic-native">{t('고딕 · 원래 폭')}</option>
+          <option value="serif">{t('명조')}</option>
+          <option value="math">{t('수학 기호')}</option>
         </SearchSelect>
         <Measure
-          name="지명 크기"
+          name={t('지명 크기')}
           min={1}
           max={350}
           step={0.5}
@@ -128,12 +129,12 @@ export function PlaceLabel({ s }: { s: Studio }) {
       </div>
       <div className="ms-row">
         <Swatch
-          label="지명 색"
+          label={t('지명 색')}
           color={q.row.labelFill ?? m.stroke ?? '#111111'}
           change={(labelFill) => patch({ labelFill }, 'ink')}
         />
         <Measure
-          name="지명 여백"
+          name={t('지명 여백')}
           min={0}
           max={80}
           step={0.2}
@@ -141,7 +142,7 @@ export function PlaceLabel({ s }: { s: Studio }) {
           onChange={(haloWidth, k) => patch({ haloWidth }, k)}
         />
         <Measure
-          name="지명 각도"
+          name={t('지명 각도')}
           min={-360}
           max={360}
           value={q.pin?.labelAngle ?? 0}
@@ -160,7 +161,7 @@ export function InlinePlace({ s, z }: { s: Studio; z: number }) {
   if (!q || !q.row.label) return null
   return (
     <MapTextInput
-      title="지도 지명 편집"
+      title={t('지도 지명 편집')}
       original={q.row.label}
       size={q.size}
       z={z}

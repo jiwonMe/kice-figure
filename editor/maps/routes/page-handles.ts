@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { Handle, Drag } from '../../canvas/gizmo'
 import type { Path, Change } from '../../model'
 import { mapGrip as shape } from '../page-grip'
@@ -25,7 +26,7 @@ export function routeHandles(m: MapObject, base: Path, z: number, ox = 0, oy = 0
     )
       continue
     const focus = routeKey(i)
-    const title = (r.boundary ? '경계선 ' : '노선 ') + (i + 1)
+    const title = (r.boundary ? t('경계선 ') : t('노선 ')) + (i + 1)
     const showFor = [focus, ...(r.via ?? []).map((_, j) => routeKey(i, j + 1))]
     const list = g.sites.map((_, i) => i)
     const move =
@@ -38,7 +39,7 @@ export function routeHandles(m: MapObject, base: Path, z: number, ox = 0, oy = 0
       ...at(center),
       cursor: 'cell',
       focus,
-      label: title + ' 경로',
+      label: t('{0} 경로', title),
       drag: move(list),
       click: [],
       grab: (x, y) => {
@@ -51,8 +52,8 @@ export function routeHandles(m: MapObject, base: Path, z: number, ox = 0, oy = 0
       },
       visual: shape(
         'road',
-        '클릭해 경유점 표시 · 더블클릭이나 드래그로 점 추가',
-        '경유점 ' + (r.via?.length ?? 0) + '개',
+        t('클릭해 경유점 표시 · 더블클릭이나 드래그로 점 추가'),
+        t('경유점 {0}개', (r.via?.length ?? 0)),
         { d: g.d, dx: center.x, dy: center.y, width: trackWidth(r), clip: [m.width, m.height] },
       ),
     })
@@ -65,12 +66,12 @@ export function routeHandles(m: MapObject, base: Path, z: number, ox = 0, oy = 0
         focus: showFor[index],
         showFor,
         cursor: 'move',
-        label: title + ' 경유점 ' + index,
+        label: t('{0} 경유점 {1}', title, index),
         drag: move([index]),
         jointDrag: { group: focus, index, move },
         visual: shape(
           'waypoint',
-          'Shift · Ctrl/⌘로 여러 점 선택 · 두 번 클릭해 모서리 전환',
+          t('Shift · Ctrl/⌘로 여러 점 선택 · 두 번 클릭해 모서리 전환'),
           round(p.lon) + '°  ' + round(p.lat) + '°',
           { corner: r.mode === 'straight' || p.corner },
         ),
@@ -82,12 +83,12 @@ export function routeHandles(m: MapObject, base: Path, z: number, ox = 0, oy = 0
       handles.push({
         ...at(a.at),
         cursor: Math.abs(a.dir.x) > 0.7 ? 'ew-resize' : 'ns-resize',
-        label: title + ' ' + a.title.replace(/^(?:경계선|노선) /, ''),
+        label: title + ' ' + (a.part === 'routeWidth' ? t('굵기') : a.title),
         handlesAlt: true,
         keepSelection: true,
         showFor,
         drag,
-        visual: shape(a.part, '바깥쪽으로 드래그해 확대 · Shift로 큰 단위 · Alt로 정밀 조절', a.value, {
+        visual: shape(a.part, t('바깥쪽으로 드래그해 확대 · Shift로 큰 단위 · Alt로 정밀 조절'), a.value, {
           angle: a.angle,
           stem: a.arm,
         }),

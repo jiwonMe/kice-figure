@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { node, parent, type Document } from '../model'
 import { scienceKind } from '../science-catalog'
 import { canUngroup, includesLayer, orderedLayers } from '../../src/workspace/layer-selection'
@@ -217,7 +218,7 @@ export function SelectionOverlay({
           x={(rect.x + rect.w / 2) * z}
           y={(rect.y + rect.h) * z + 20}
           limit={limit}
-          text={'복제   X ' + formatSize(copy.dx) + '   Y ' + formatSize(copy.dy)}
+          text={tr('복제   X {0}   Y {1}', formatSize(copy.dx), formatSize(copy.dy))}
         />
       </g>
     )
@@ -239,7 +240,7 @@ export function SelectionOverlay({
         <Badge
           x={(draft.rect.x + draft.rect.w) * z + 26}
           y={(draft.rect.y + draft.rect.h) * z + 16}
-          text={(draft.parts?.length ?? draft.ids.length) + '개'}
+          text={tr('{0}개', (draft.parts?.length ?? draft.ids.length))}
           limit={limit}
         />
       </>
@@ -251,9 +252,7 @@ export function SelectionOverlay({
   if (!boxes.length) return null
   const frame = unionBounds(boxes)
   const title =
-    (layer ? ids.length : parts.length) +
-    '개' +
-    (layer ? '   ' + formatSize(frame.w) + ' × ' + formatSize(frame.h) : ' 요소')
+    tr('{0}개{1}', (layer ? ids.length : parts.length), (layer ? '   ' + formatSize(frame.w) + ' × ' + formatSize(frame.h) : tr(' 요소')))
   return (
     <g className={layer ? 'layer-batch' : 'part-batch'}>
       {layer && outline(frame, z, 4, 'multi-active')}

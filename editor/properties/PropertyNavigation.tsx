@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index';
 import {
   createContext,
   useCallback,
@@ -99,7 +100,7 @@ export function useSection(open: boolean, name: string) {
   const trigger = {
     'data-section-trigger': '',
     'aria-expanded': expand,
-    'data-ui-hint': nav ? name + ' · 클릭해 접거나 펼치기 · Alt로 같은 단계 모두 변경' : undefined,
+    'data-ui-hint': nav ? t('{0} · 클릭해 접거나 펼치기 · Alt로 같은 단계 모두 변경', name) : undefined,
     onClick: (e: MouseEvent<HTMLButtonElement>) => toggle(!expand, e.altKey),
     onKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return
@@ -165,7 +166,7 @@ function PropertyFinder({
     <div
       className="property-finder"
       role="search"
-      aria-label="선택한 대상의 속성 찾기"
+      aria-label={t('선택한 대상의 속성 찾기')}
       onKeyDown={(e) => {
         e.stopPropagation()
         if (e.nativeEvent.isComposing || e.keyCode === 229) return
@@ -194,8 +195,8 @@ function PropertyFinder({
           ref={box}
           role="combobox"
           aria-autocomplete="list"
-          aria-label="속성 검색"
-          placeholder="이름이나 초성으로 속성 찾기"
+          aria-label={t('속성 검색')}
+          placeholder={t('이름이나 초성으로 속성 찾기')}
           value={query}
           autoComplete="off"
           spellCheck={false}
@@ -208,14 +209,14 @@ function PropertyFinder({
             if (results.current) results.current.scrollTop = 0
           }}
         />
-        <button type="button" aria-label="속성 검색 닫기" data-ui-hint="닫기 · Esc" onClick={() => close()}>
+        <button type="button" aria-label={t('속성 검색 닫기')} data-ui-hint={t('닫기 · Esc')} onClick={() => close()}>
           <X />
         </button>
       </div>
       <div className="finder-title" role="status">
-        {empty ? '섹션 바로가기' : '검색 결과 · ' + matches.length}
+        {empty ? t('섹션 바로가기') : t('검색 결과 · {0}', matches.length)}
       </div>
-      <div ref={results} className="finder-list" role="listbox" aria-label="속성 검색 결과" id={list}>
+      <div ref={results} className="finder-list" role="listbox" aria-label={t('속성 검색 결과')} id={list}>
         {matches.map((entry, i) => {
           const Icon =
             entry.kind === 'sheet' ? Table2 : entry.section ? Layers3 : (icons[entry.kind ?? ''] ?? Hash)
@@ -248,13 +249,13 @@ function PropertyFinder({
       {!matches.length && (
         <p>
           {empty
-            ? '지금 편집할 수 있는 섹션이 없습니다.'
-            : '일치하는 속성이 없습니다. 다른 이름으로 검색해 보세요.'}
+            ? t('지금 편집할 수 있는 섹션이 없습니다.')
+            : t('일치하는 속성이 없습니다. 다른 이름으로 검색해 보세요.')}
         </p>
       )}
       <footer>
         <kbd>↑</kbd>
-        <kbd>↓</kbd> 이동 <kbd>Enter</kbd> 선택 <kbd>Esc</kbd> 닫기
+        <kbd>↓</kbd>{t(' 이동 ')}<kbd>Enter</kbd>{t(' 선택 ')}<kbd>Esc</kbd>{t(' 닫기')}
       </footer>
     </div>
   )
@@ -358,7 +359,7 @@ export function PropertyPanel({ className = '', studio, children, page: saved, p
       className={[studio ? studio + '-inspector' : 'right', 'dialkit-root dialkit-panel-controls', className]
         .join(' ')
         .trim()}
-      aria-label={studio === 'lab' ? '실험 조건' : studio === 'math' ? '작도 속성' : undefined}
+      aria-label={studio === 'lab' ? t('실험 조건') : studio === 'math' ? t('작도 속성') : undefined}
       data-mode="inline"
     >
       <Navigation.Provider value={nav}>
@@ -375,15 +376,15 @@ export function PropertyTools() {
   const nav = useContext(Navigation)
   if (!nav) return null
   const Fold = nav.folded ? ChevronsUpDown : ChevronsDownUp
-  const title = nav.folded ? '모든 섹션 펼치기' : '모든 섹션 접기'
+  const title = nav.folded ? t('모든 섹션 펼치기') : t('모든 섹션 접기')
   return (
     <div className="property-tools">
       <button
         type="button"
         className="property-find"
         aria-keyshortcuts="Control+Shift+f Meta+Shift+f"
-        aria-label="속성 찾기"
-        data-ui-hint="속성 찾기 · ⌘/Ctrl ⇧ F"
+        aria-label={t('속성 찾기')}
+        data-ui-hint={t('속성 찾기 · ⌘/Ctrl ⇧ F')}
         onClick={nav.open}
       >
         <Search />

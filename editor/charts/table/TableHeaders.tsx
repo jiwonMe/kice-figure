@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { columnName } from '../../../src/workspace/sheet'
 import type { TableSession } from './useTableSession'
@@ -44,7 +45,7 @@ export function TableHeaders({ s, z, lift }: { s: TableSession; z: number; lift:
           edges = horizontal ? grid.xs : grid.ys
         const hit = new Set(s.indices(axis))
         return edges.slice(0, -1).map((start, i) => {
-          const label = horizontal ? columnName(i) + '열' : i + 1 + '행'
+          const label = horizontal ? t('{0}열', columnName(i)) : t('{0}행', i + 1)
           const list = horizontal ? grid.map.map((row) => row[i]) : grid.map[i]
           const len = (edges[i + 1] - start) * z
           if (len < 14) return null
@@ -57,9 +58,9 @@ export function TableHeaders({ s, z, lift }: { s: TableSession; z: number; lift:
               key={axis + i}
               className="table-caption"
               data-table-selection=""
-              aria-label={label + ' 선택'}
+              aria-label={t('{0} 선택', label)}
               data-ui-hint={label}
-              aria-description="끌어 순서 변경 · 더블클릭으로 내용에 맞춤 · Shift 범위 · ⌘/Ctrl 추가"
+              aria-description={t('끌어 순서 변경 · 더블클릭으로 내용에 맞춤 · Shift 범위 · ⌘/Ctrl 추가')}
               aria-pressed={held || list.every((c) => !c || s.chosen.has(c))}
               data-active={hit.has(i) || undefined}
               data-axis={axis}
@@ -131,7 +132,7 @@ export function TableHeaders({ s, z, lift }: { s: TableSession; z: number; lift:
           data-axis={preview.axis}
           style={col ? { left: edge, top: -24 - lift, bottom: 0 } : { top: edge, left: -24, right: 0 }}
         >
-          <span>{trackLabel(preview.axis, preview.indices)} 이동</span>
+          <span>{t('{0} 이동', trackLabel(preview.axis, preview.indices))}</span>
         </div>
       )}
     </>

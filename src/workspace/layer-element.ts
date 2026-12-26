@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {FigureMark, FigureSpec} from "../types.js";
 import {child, node} from "./figure-path.js";
 import {markTranslation, type LayerBox} from "./layer-geometry.js";
@@ -33,7 +34,7 @@ export function elementDraft(doc: FigureSpec, ids: string[], hidden: Set<string>
   const key = selected.size === 1 ? [...selected][0] : "";
   const marks =
     key && visible(key) && node(doc, key).type !== "group" ? [node(doc, key) as FigureMark] : branches(doc.marks ?? []);
-  if (!marks.length) throw Error("저장할 레이어가 보이도록 표시해 주세요.");
+  if (!marks.length) throw Error(t('저장할 레이어가 보이도록 표시해 주세요.'));
   const item: FigureMark =
     marks.length === 1 && markTranslation(marks[0], [], true)
       ? marks[0]

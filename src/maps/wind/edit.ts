@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {placeKey, placeStationCharts} from "../station-layout.js";
 import {windKey} from "./geometry.js";
 import {pinIndex, mapItems} from "../map-labels.js";
@@ -100,20 +101,20 @@ export function pasteWind(m: MapObject, ids: string[], text: string) {
         .split(/\t|,| +/)
         .map((v) => v.trim()),
     );
-  if (!ids.length) throw Error("풍향도를 먼저 선택하세요.");
+  if (!ids.length) throw Error(t('풍향도를 먼저 선택하세요.'));
   // Accept directional headings across the top or down the first column.
   const headings = (row: string[]) => [8, 16].includes(row.length) && compass(row.length).every((n, i) => row[i] === n);
   if (headings(rows[0])) rows = rows.slice(1);
   else if (rows.length && headings(rows.map((row) => row[0])) && rows.every((r) => r.length === ids.length + 1))
     rows = ids.map((_, i) => rows.map((r) => r[i + 1]));
-  if (rows.length !== ids.length) throw Error("선택한 관측소 " + ids.length + "곳에 맞춰 한 곳당 한 행씩 입력하세요.");
+  if (rows.length !== ids.length) throw Error(t('선택한 관측소 {0}곳에 맞춰 한 곳당 한 행씩 입력하세요.', ids.length));
   const table = new Map(
     ids.map((id, i) => {
       const row = rows[i].map((v) => v.replace(/%$/, "").trim());
-      if (![8, 16].includes(row.length)) throw Error(i + 1 + "행 · 북쪽부터 8개 또는 16개 값을 입력하세요.");
+      if (![8, 16].includes(row.length)) throw Error(t('{0}행 · 북쪽부터 8개 또는 16개 값을 입력하세요.', i + 1));
       const nums = row.map((v, j) => {
         if (!v || !Number.isFinite(+v) || +v < 0 || +v > 100)
-          throw Error(i + 1 + "행 " + (j + 1) + "열 · 0~100 사이의 수가 필요합니다.");
+          throw Error(t('{0}행 {1}열 · 0~100 사이의 수가 필요합니다.', i + 1, (j + 1)));
         return +v;
       });
       return [pinIndex(id), nums] as const;

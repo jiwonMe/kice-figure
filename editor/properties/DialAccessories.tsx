@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { Minus, Plus } from 'lucide-react'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 
@@ -7,7 +8,9 @@ export type NumberMode = 'plain' | 'slider' | 'angle' | 'stepper'
 type Bounds = [number, number, number]
 export function numberMode(name: string, [lo, hi, step]: Bounds): NumberMode {
   if (
-    /(?:각도|회전각|회전|회전량|방위각|기울기|방향)(?:\s*\(°\))?$/.test(name) &&
+    /(?:각도|회전각|회전|회전량|방위각|기울기|방향|angle|rotation|rotate|azimuth|tilt|slope|direction)(?:\s*(?:\(°\)|°))?$/i.test(
+      name,
+    ) &&
     hi - lo >= 180 &&
     hi - lo <= 720
   )
@@ -16,7 +19,9 @@ export function numberMode(name: string, [lo, hi, step]: Bounds): NumberMode {
     step === 1 &&
     lo >= 0 &&
     hi <= 1024 &&
-    /(?:개수|횟수|가닥 수|조각 수|\s수|등분|단계|페이지|마디|권수|행|열)$/.test(name)
+    /(?:개수|횟수|가닥 수|조각 수|\s수|등분|단계|페이지|마디|권수|행|열|count|number|turns|rows?|columns?|steps?|pages?|parts|segments|divisions|sectors|volumes)$|^number of /i.test(
+      name,
+    )
   )
     return 'stepper'
   return lo >= 0 && hi > lo && hi <= 100 && (step < 1 || lo === 0) ? 'slider' : 'plain'
@@ -84,7 +89,7 @@ export function AngleDial({ name, value, bounds: [lo, hi, step], change, onGestu
   return (
     <div
       className="angle-surface"
-      data-ui-hint={name + ' · 원을 따라 드래그 · Shift 15°씩 · Esc 취소'}
+      data-ui-hint={t('{0} · 원을 따라 드래그 · Shift 15°씩 · Esc 취소', name)}
       aria-hidden="true"
       onPointerDown={(e) => {
         if (e.button !== 0 || !e.isPrimary) return
@@ -129,13 +134,13 @@ export function StepButton({
 }: { direction: 1 | -1 } & Props) {
   const up = direction === 1,
     Icon = up ? Plus : Minus
-  const title = name + (up ? ' 늘리기' : ' 줄이기')
+  const title = name + (up ? t(' 늘리기') : t(' 줄이기'))
   return (
     <button
       type="button"
       className="number-step"
       aria-label={title}
-      data-ui-hint={title + ' · Shift 10배'}
+      data-ui-hint={t('{0} · Shift 10배', title)}
       disabled={up ? value >= hi : value <= lo}
       onClick={(e) =>
         change(Math.min(hi, Math.max(lo, Number((value + direction * step * (e.shiftKey ? 10 : 1)).toFixed(10)))))

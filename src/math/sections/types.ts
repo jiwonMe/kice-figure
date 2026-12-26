@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {DiagramAnnotation, DiagramPoint} from "../../graphics/diagram-types.js";
 
 export const sectionKinds = ["square", "equilateral", "semicircle"] as const;
@@ -6,12 +7,12 @@ export const sectionLabels = ["formulaLabel", "startLabel", "endLabel", "originL
 export type SectionLabel = (typeof sectionLabels)[number];
 export type Offset = {dx?: number; dy?: number};
 export const labelNames: Record<SectionLabel, string> = {
-  formulaLabel: "함수식",
-  startLabel: "구간 시작",
-  endLabel: "구간 끝",
-  originLabel: "원점",
-  xLabel: "가로축",
-  yLabel: "세로축",
+  formulaLabel: t("함수식"),
+  startLabel: t("구간 시작"),
+  endLabel: t("구간 끝"),
+  originLabel: t("원점"),
+  xLabel: t("가로축"),
+  yLabel: t("세로축"),
 };
 
 /** x,y locate the projected origin. All abscissae are in function units.

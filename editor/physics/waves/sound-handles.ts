@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import type { MotionBody } from '../../../src/physics/mechanics/motion-types'
 import type { MotionBox } from '../../../src/physics/mechanics/motion-geometry'
 import { cycleMouth, soundLayout } from '../../../src/physics/waves/sound'
@@ -24,7 +25,7 @@ export function soundHandles(b: MotionBody, box: MotionBox, focus: string, path:
         fs,
         [...p, 'frequency'],
         focus,
-        b.id + ' 진동수',
+        tr('{0} 진동수', b.id),
         0,
         -box.height / 2 - fs * 2.2,
       ),
@@ -32,7 +33,7 @@ export function soundHandles(b: MotionBody, box: MotionBox, focus: string, path:
   const waves = s?.waves
   if (waves)
     for (const { d, index, sign, center, mid, end, radius } of arcs) {
-      const side = sign > 0 ? '오른쪽' : '왼쪽',
+      const side = sign > 0 ? tr('오른쪽') : tr('왼쪽'),
         primary = index === waves.count - 1
       const pitch = index ? waves.pitch : gap
       const adjust = (v: number) =>
@@ -43,7 +44,7 @@ export function soundHandles(b: MotionBody, box: MotionBox, focus: string, path:
         ...mid,
         focus,
         showFor,
-        label: b.id + ' ' + side + ' 음파 ' + (index + 1),
+        label: tr('{0} {1} 음파 {2}', b.id, side, (index + 1)),
         cursor: 'ew-resize',
         visual: { kind: 'soundArc', sign, pitch, gap: !index, d, ...mid, primary },
         drag: (u) => adjust(u * sign),
@@ -56,7 +57,7 @@ export function soundHandles(b: MotionBody, box: MotionBox, focus: string, path:
           ...end,
           focus,
           showFor,
-          label: b.id + ' ' + side + ' 음파 펼침각',
+          label: tr('{0} {1} 음파 펼침각', b.id, side),
           cursor: 'grab',
           visual: { kind: 'soundSpread', angle: -directionOf(center, end), radius, spread },
           drag: (u, v, lock) => {
@@ -76,7 +77,7 @@ export function soundHandles(b: MotionBody, box: MotionBox, focus: string, path:
         y,
         focus,
         showFor,
-        label: b.id + ' 나팔 ' + (sign > 0 ? '오른쪽' : '왼쪽'),
+        label: tr('{0} 나팔 {1}', b.id, (sign > 0 ? tr('오른쪽') : tr('왼쪽'))),
         cursor: 'ew-resize',
         visual: { kind: 'soundMouth', sign, aperture, depth },
         click: () => [[[...p, 'facing'], cycleMouth(facing)]],
@@ -89,7 +90,7 @@ export function soundHandles(b: MotionBody, box: MotionBox, focus: string, path:
     y: y + (sign * aperture) / 2,
     focus,
     showFor,
-    label: b.id + ' ' + (bulb ? '지름' : '나팔 높이'),
+    label: b.id + ' ' + (bulb ? tr('지름') : tr('나팔 높이')),
     cursor: 'ns-resize',
     visual: { kind: 'length', vertical: true, value: aperture },
     drag: (_, v) => [[[...p, 'aperture'], Math.min(box.height - base, Math.max(1, round(aperture + sign * v)))]],

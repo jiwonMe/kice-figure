@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { ArrowDownToLine, ArrowUpDown, ListPlus, Link2, Trash2 } from 'lucide-react'
 import { controls, type ScienceProps } from '../../properties/ScienceFields'
 import { Numeric, Section } from '../../properties/PropertyControls'
@@ -46,7 +47,7 @@ export function SiteFields({ i, ...props }: ScienceProps<Profile> & { i: number 
     return (['run', 'rise'] as const).map((k) => (
       <Numeric
         key={side + k}
-        name={label + (k === 'run' ? ' 폭 %' : ' 높이 %')}
+        name={label + (k === 'run' ? tr(' 폭 %') : tr(' 높이 %'))}
         bounds={[0, 100, 0.5]}
         value={+((h[k] ?? 0) * 100).toFixed(4)}
         change={(v, t) =>
@@ -59,9 +60,9 @@ export function SiteFields({ i, ...props }: ScienceProps<Profile> & { i: number 
     ))
   }
   return (
-    <Section name={p.id + ' 지점'}>
+    <Section name={tr('{0} 지점', p.id)}>
       <Numeric
-        name="가로 위치 %"
+        name={tr('가로 위치 %')}
         value={+(p.at * 100).toFixed(6)}
         bounds={[
           i ? Math.min(p.at, lo + 0.0001) * 100 : 0,
@@ -72,15 +73,15 @@ export function SiteFields({ i, ...props }: ScienceProps<Profile> & { i: number 
           update([[[...base, ...path, 'at'], round(v / 100)]], t ?? JSON.stringify([...base, ...path, 'at']))
         }
       />
-      {num([...path, 'elevation'], '고도', 0, datum, m.ceiling, m.ceiling - datum > 100 ? 1 : 0.01)}
-      {caption('label', '지점 이름')}
-      {caption('note', '관측값')}
-      {toggle([...path, 'dot'], '점 표시', hasDot(m, i))}
+      {num([...path, 'elevation'], tr('고도'), 0, datum, m.ceiling, m.ceiling - datum > 100 ? 1 : 0.01)}
+      {caption('label', tr('지점 이름'))}
+      {caption('note', tr('관측값'))}
+      {toggle([...path, 'dot'], tr('점 표시'), hasDot(m, i))}
       <div className="science-row">
         <button
           disabled={attached < 0 && (m.levels?.length ?? 0) >= maxLevels}
           aria-pressed={attached >= 0}
-          data-ui-hint="" aria-description={attached >= 0 ? '연결된 고도선 지우기' : '지점까지 가로 고도선 긋기'}
+          data-ui-hint="" aria-description={attached >= 0 ? tr('연결된 고도선 지우기') : tr('지점까지 가로 고도선 긋기')}
           onClick={() =>
             change(
               attached >= 0 ? { ...m, levels: m.levels!.filter((_, j) => j !== attached) } : addLevel(m, p.id),
@@ -88,43 +89,43 @@ export function SiteFields({ i, ...props }: ScienceProps<Profile> & { i: number 
           }
         >
           <Link2 />
-          고도선
+          {tr('고도선')}
         </button>
         <button
           disabled={p.elevation <= datum}
           aria-pressed={p.measure?.kind === 'drop'}
-          data-ui-hint="" aria-description="지점에서 지면까지 수선"
+          data-ui-hint="" aria-description={tr('지점에서 지면까지 수선')}
           onClick={() => change(toggleMeasure(m, [i], 'drop'))}
         >
           <ArrowDownToLine />
-          수선
+          {tr('수선')}
         </button>
         <button
           disabled={p.elevation <= datum}
           aria-pressed={p.measure?.kind === 'dimension'}
-          data-ui-hint="" aria-description="높이 치수선"
+          data-ui-hint="" aria-description={tr('높이 치수선')}
           onClick={() => change(toggleMeasure(m, [i], 'dimension'))}
         >
           <ArrowUpDown />
-          치수
+          {tr('치수')}
         </button>
       </div>
       {p.measure && (
         <>
-          {caption('measure', '높이 표기')}
-          {toggle([...path, 'measure', 'square'], '직각 표시')}
-          {num([...path, 'measure', 'strokeWidth'], '높이선 굵기', m.guideWidth ?? fs * 0.042, 0.1, 16)}
+          {caption('measure', tr('높이 표기'))}
+          {toggle([...path, 'measure', 'square'], tr('직각 표시'))}
+          {num([...path, 'measure', 'strokeWidth'], tr('높이선 굵기'), m.guideWidth ?? fs * 0.042, 0.1, 16)}
           <p className="science-help">
-            {'{고도}'}는 지점의 고도, {'{높이}'}는 기준면과의 차이를 표시합니다.
+            {tr('{고도}는 지점의 고도, {높이}는 기준면과의 차이를 표시합니다.')}
           </p>
         </>
       )}
       <details className="science-detail">
-        <summary>곡선 손잡이</summary>
-        {i > 0 && tip('incoming', '왼쪽')}
-        {i + 1 < neighbors.length && tip('outgoing', '오른쪽')}
+        <summary>{tr('곡선 손잡이')}</summary>
+        {i > 0 && tip('incoming', tr('왼쪽'))}
+        {i + 1 < neighbors.length && tip('outgoing', tr('오른쪽'))}
         <Toggle
-          label="수평 접선"
+          label={tr('수평 접선')}
           checked={(p.incoming?.rise ?? 0) === 0 && (p.outgoing?.rise ?? 0) === 0}
           onChange={(v) =>
             change(
@@ -145,11 +146,11 @@ export function SiteFields({ i, ...props }: ScienceProps<Profile> & { i: number 
           }}
         >
           <ListPlus />
-          옆에 점 추가
+          {tr('옆에 점 추가')}
         </button>
         <button disabled={neighbors.length <= 2} onClick={() => selectPart('', removeSites(m, [p.id]))}>
           <Trash2 />
-          삭제
+          {tr('삭제')}
         </button>
       </div>
     </Section>

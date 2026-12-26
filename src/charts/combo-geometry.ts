@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {comboAnchor} from "./combo-curve.js";
 export {comboCurve} from "./combo-curve.js";
 import {categoryLayout, placeCategoryText} from "./category-axis.js";
@@ -16,7 +17,7 @@ export function symmetricAxis(axis: ComboAxis): ComboAxis {
 }
 export function comboScale(axis: ComboAxis, height: number, cut?: AxisCut) {
   const {position, ticks, ...scale} = numericScale(axis, height, -1, cut);
-  if (scale.omitted?.(scale.base)) throw new AxisBreakError("축의 기준값을 생략할 수 없습니다.");
+  if (scale.omitted?.(scale.base)) throw new AxisBreakError(tr('축의 기준값을 생략할 수 없습니다.'));
   return {...scale, y: position, ticks: ticks.map(({position, ...t}) => ({...t, y: position}))};
 }
 
@@ -47,12 +48,12 @@ export function comboLayout(m: Chart) {
   const {width, height, categories, series, fontSize: fs = 17, strokeWidth: sw = 1} = m;
   const n = categories.length;
   if (!n || !series.length || n * series.length > 65536)
-    throw Error("범주와 계열을 넣고 전체 자료를 65,536칸 이내로 맞추세요.");
+    throw Error(tr('범주와 계열을 넣고 전체 자료를 65,536칸 이내로 맞추세요.'));
   const horizontal = categoryLayout(m);
   const {step, center} = horizontal;
   const {cut} = m;
   if (cut && !!m.right !== !!cut.right)
-    throw new AxisBreakError("오른쪽 축이 있을 때만 그 축의 생략 구간도 함께 지정하세요.");
+    throw new AxisBreakError(tr('오른쪽 축이 있을 때만 그 축의 생략 구간도 함께 지정하세요.'));
   const centered = m.zeroLine === "center" && !cut;
   const left = comboScale(centered ? symmetricAxis(m.left) : m.left, height, cut);
   const right = m.right
@@ -71,7 +72,7 @@ export function comboLayout(m: Chart) {
   const zeroY = m.zeroLine && reference && reference.min < 0 && reference.max > 0 ? reference.y(0) : undefined;
   const sideOf = (s: ComboSeries) => s.axis ?? "left";
   if (m.stacked && series.some((s) => s.kind === "bar" && axes[sideOf(s)]?.base))
-    throw Error("누적 막대의 축 범위에 0을 포함하세요.");
+    throw Error(tr('누적 막대의 축 범위에 0을 포함하세요.'));
   const slot = (s: ComboSeries, j: number) => (m.stacked ? sideOf(s) : j);
   const slots = Array.from(new Set(series.flatMap((s, j) => (s.kind === "bar" ? [slot(s, j)] : []))));
   const count = slots.length || 1;
@@ -84,15 +85,15 @@ export function comboLayout(m: Chart) {
   const traces = series.map((s, j) => {
     const side = sideOf(s),
       scale = axes[side];
-    if (!scale) throw Error("오른쪽 축을 사용하는 계열에는 오른쪽 축의 범위가 필요합니다.");
-    if (s.values.length !== n) throw Error(s.name + " 계열의 값 개수를 범주 " + n + "개와 맞추세요.");
+    if (!scale) throw Error(tr('오른쪽 축을 사용하는 계열에는 오른쪽 축의 범위가 필요합니다.'));
+    if (s.values.length !== n) throw Error(tr('{0} 계열의 값 개수를 범주 {1}개와 맞추세요.', s.name, n));
     const target = s.kind === "bar" ? j : s.alignBar;
     const column = target === undefined ? undefined : series[target];
     const xOffset = column?.kind === "bar" ? (slots.indexOf(slot(column, target!)) - (count - 1) / 2) * (bar + gap) : 0;
     const style = comboStyle(s, j, fs, sw);
     const samples = s.values.map((value, i): ComboSample | undefined => {
       if (value === null) return;
-      if (!Number.isFinite(value)) throw Error("계열 값은 숫자 또는 빈칸이어야 합니다.");
+      if (!Number.isFinite(value)) throw Error(tr('계열 값은 숫자 또는 빈칸이어야 합니다.'));
       const acc = stacks[i][side],
         dir = value < 0 ? "down" : "up";
       const stacked = m.stacked && s.kind === "bar";
@@ -101,19 +102,12 @@ export function comboLayout(m: Chart) {
       if (stacked) acc[dir] = end;
       if (scale.omitted?.(end))
         throw new AxisBreakError(
-          i +
-            1 +
-            "번째 " +
-            s.name +
-            "의 " +
-            end +
-            "을 가리지 않도록 " +
-            (side === "left" ? "왼쪽" : "오른쪽") +
-            " 생략 구간을 바꾸세요.",
+          tr('{0}번째 {1}의 {2}을 가리지 않도록 {3} 생략 구간을 바꾸세요.', i +
+            1, s.name, end, (side === "left" ? tr('왼쪽') : tr('오른쪽'))),
         );
       if (end < scale.min - 1e-8 || end > scale.max + 1e-8)
         throw Error(
-          i + 1 + "번째 " + s.name + " 값이 " + (side === "left" ? "왼쪽" : "오른쪽") + " 축의 범위를 벗어납니다.",
+          tr('{0}번째 {1} 값이 {2} 축의 범위를 벗어납니다.', i + 1, s.name, (side === "left" ? tr('왼쪽') : tr('오른쪽'))),
         );
       return {i, j, x: center(i) + xOffset, y: scale.y(end), value, side, start, end, base: scale.y(start)};
     });

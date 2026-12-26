@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
 import type {StrataMark as Mark, Horizon, RockFragment} from "./strata-types.js";
 import {strataLayout, horizonLayout, bedThickness} from "./strata-geometry.js";
@@ -307,7 +308,7 @@ export function appendBed(m: Mark) {
 
 export function strataSheet(m: Mark, base: import("../workspace/figure-path.js").Path): import("../workspace/sheet.js").Sheet {
   return {
-    headers: ["표기", "왼쪽 Y", "오른쪽 Y", "굴곡 높이", "파장", "채우기"],
+    headers: [tr("표기"), tr("왼쪽 Y"), tr("오른쪽 Y"), tr("굴곡 높이"), tr("파장"), tr("채우기")],
     rows: m.beds.map((b) =>
       [b.label?.text, b.bottom.y, b.bottom.endY, b.bottom.amplitude, b.bottom.wavelength, b.fill].map((value) => ({
         value,
@@ -321,7 +322,7 @@ export function strataSheet(m: Mark, base: import("../workspace/figure-path.js")
         for (const [k, v] of line.entries()) {
           const b = next.beds[j + row],
             n = k + col;
-          if (!b || n > 5) throw Error("먼저 편집할 층을 추가해 주세요.");
+          if (!b || n > 5) throw Error(tr('먼저 편집할 층을 추가해 주세요.'));
           if (!n) {
             if (v.trim()) b.label = {...b.label, text: v};
             else delete b.label;
@@ -334,7 +335,7 @@ export function strataSheet(m: Mark, base: import("../workspace/figure-path.js")
             else {
               const value = Number(v);
               if (!v.trim() || !Number.isFinite(value) || (n === 3 && value < 0) || (n === 4 && value <= 0))
-                throw Error("높이와 파장에 올바른 숫자를 입력해 주세요.");
+                throw Error(tr('높이와 파장에 올바른 숫자를 입력해 주세요.'));
               b.bottom[prop] = value;
             }
           }

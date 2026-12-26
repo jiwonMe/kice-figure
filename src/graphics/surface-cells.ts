@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {DiagramPoint as Point} from "./diagram-types.js";
 import {seeded} from "./seeded.js";
 
@@ -32,7 +33,7 @@ export function surfaceCells(w: number, h: number, spacing: number, phase: numbe
   const nx = Math.ceil(w / spacing) + 3,
     ny = Math.ceil(h / spacing) + 3;
   if (!Number.isSafeInteger(nx * ny) || nx * ny > 1200 || spacing <= 0)
-    throw RangeError("표면의 셀이 너무 많습니다. 간격을 넓혀 주세요.");
+    throw RangeError(tr('표면의 셀이 너무 많습니다. 간격을 넓혀 주세요.'));
   const rand = seeded(seed);
   const sites = Array.from({length: nx * ny}, (_, i) => ({
     x: phase + spacing * ((i % nx) - 1.5 + (rand() - 0.5) * 0.85 * jitter),

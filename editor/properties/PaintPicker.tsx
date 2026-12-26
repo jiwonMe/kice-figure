@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { Slider } from '@/components/ui/slider'
 import { useRef, useState } from 'react'
 import type { CSSProperties, ReactNode, Ref } from 'react'
@@ -118,8 +119,8 @@ function Picker({ initial, change, alpha, close }: PickerProps) {
   return (
     <>
       <div className="swatch-head">
-        단색
-        <Popover.Close aria-label="색상 닫기">
+        {tr('단색')}
+        <Popover.Close aria-label={tr('색상 닫기')}>
           <X />
         </Popover.Close>
       </div>
@@ -127,7 +128,7 @@ function Picker({ initial, change, alpha, close }: PickerProps) {
         className="paint-pad"
         style={{ backgroundColor: 'hsl(' + model.h + ' 100% 50%)' }}
         tabIndex={0}
-        aria-label="채도와 밝기"
+        aria-label={tr('채도와 밝기')}
         role="group"
         onPointerDown={(e) => {
           if (e.button !== 0) return
@@ -157,7 +158,7 @@ function Picker({ initial, change, alpha, close }: PickerProps) {
         <div>
           <Slider
             className="paint-hue"
-            aria-label="색상"
+            aria-label={tr('색상')}
             min={0}
             max={360}
             value={model.h}
@@ -166,7 +167,7 @@ function Picker({ initial, change, alpha, close }: PickerProps) {
           {alpha && (
             <Slider
               className="paint-alpha"
-              aria-label="색상 불투명도"
+              aria-label={tr('색상 불투명도')}
               min={0}
               max={100}
               value={Math.round(model.a * 100)}
@@ -182,9 +183,9 @@ function Picker({ initial, change, alpha, close }: PickerProps) {
           autoComplete="off"
           spellCheck={false}
           maxLength={12}
-          aria-label="색상 코드"
+          aria-label={tr('색상 코드')}
           aria-invalid={bad}
-          data-ui-hint={alpha ? 'RGB, RGBA, RRGGBB 또는 RRGGBBAA' : 'RGB 또는 RRGGBB'}
+          data-ui-hint={alpha ? tr('RGB, RGBA, RRGGBB 또는 RRGGBBAA') : tr('RGB 또는 RRGGBB')}
           value={draft ?? color.toUpperCase()}
           onChange={(e) => {
             saved.current = false
@@ -207,17 +208,17 @@ function Picker({ initial, change, alpha, close }: PickerProps) {
       {bad && (
         <small role="alert">
           {alpha
-            ? '색상 코드를 확인하세요. 예시 #333333, #33333380'
-            : '투명도를 제외한 3자리 또는 6자리 색상 코드를 입력하세요.'}
+            ? tr('색상 코드를 확인하세요. 예시 #333333, #33333380')
+            : tr('투명도를 제외한 3자리 또는 6자리 색상 코드를 입력하세요.')}
         </small>
       )}
       {inks.length > 0 && (
         <>
-          <p>도판 색상</p>
+          <p>{tr('도판 색상')}</p>
           {swatches(inks)}
         </>
       )}
-      <p>회색조</p>
+      <p>{tr('회색조')}</p>
       {swatches(neutral)}
     </>
   )

@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useRef, useState, useEffect } from 'react'
 import { drawnInk } from '../../../src/maps/boundaries/drawn'
 import { dragBoundary, type BoundaryHandle } from '../../../src/maps/boundaries/edit'
@@ -25,7 +26,7 @@ export function useDrawnGrip(s: Studio) {
   if (!r) return
   const line = preview?.start === r ? { ...r, ...preview.patch } : r
   const ink = drawnInk(m, line)
-  const name = '경계선 ' + (road.index + 1)
+  const name = t('경계선 {0}', (road.index + 1))
   return {
     preview: line === r ? undefined : setRoute(m, road.index, line),
     controls: {

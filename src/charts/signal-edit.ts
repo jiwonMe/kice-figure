@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {signalAxes} from "./signal-scales.js";
 import type {SignalPlotMark, SampleTrace, SignalTrace, SignalKnot, SignalAxis, PeriodicTrace} from "./signal-types.js";
 import {nextId, scienceSheet} from "../science-edit.js";
@@ -239,7 +240,7 @@ export function sampleSheet(s: SampleTrace, path: Path): Sheet {
   ]);
   return {
     rows,
-    headers: ["점", "X", "Y", "표기", "반지름", "끊기"],
+    headers: [tr("점"), "X", "Y", tr("표기"), tr("반지름"), tr("끊기")],
     append: () => [[path, appendSample(s).knots]],
     removeRow: (i) => (s.knots.length <= (s.markersOnly ? 1 : 2) ? [] : [[path, withoutSample(s.knots, i)]]),
     write({row, col}, matrix) {
@@ -249,29 +250,29 @@ export function sampleSheet(s: SampleTrace, path: Path): Sheet {
           const r = row + j,
             c = col + i,
             addr = address(r, c);
-          if (c < 0 || c > 5 || r < 0 || r > next.length) throw Error(addr + " 표 범위를 벗어났습니다.");
+          if (c < 0 || c > 5 || r < 0 || r > next.length) throw Error(tr('{0} 표 범위를 벗어났습니다.', addr));
           if (!next[r]) next.push({x: NaN, y: NaN});
           const p: SignalKnot = next[r];
           if (rows[r] && display(rows[r][c].value) === raw) return;
-          if (c === 0) throw Error(addr + " 점 번호는 자동으로 정해집니다.");
+          if (c === 0) throw Error(tr('{0} 점 번호는 자동으로 정해집니다.', addr));
           if (c === 3) {
             if (raw) p.label = {...p.label, text: raw};
             else delete p.label;
           } else if (c === 4 && !raw) delete p.dot;
           else if (c === 5) {
-            if (raw && raw !== "0" && raw !== "1") throw Error(addr + " 끊기는 0 또는 1입니다.");
+            if (raw && raw !== "0" && raw !== "1") throw Error(tr('{0} 끊기는 0 또는 1입니다.', addr));
             if (raw === "1" && r > 0) p.breakBefore = true;
             else delete p.breakBefore;
           } else {
             const v = Number(raw);
-            if (!raw.trim() || !Number.isFinite(v)) throw Error(addr + " 숫자를 입력하세요.");
-            if (c === 4 && v < 0) throw Error(addr + " 반지름은 0 이상이어야 합니다.");
+            if (!raw.trim() || !Number.isFinite(v)) throw Error(tr('{0} 숫자를 입력하세요.', addr));
+            if (c === 4 && v < 0) throw Error(tr('{0} 반지름은 0 이상이어야 합니다.', addr));
             p[c === 1 ? "x" : c === 2 ? "y" : "dot"] = v;
           }
         }),
       );
       if (next.some((p) => !Number.isFinite(p.x) || !Number.isFinite(p.y)))
-        throw Error("새 점에는 X와 Y가 모두 필요합니다.");
+        throw Error(tr('새 점에는 X와 Y가 모두 필요합니다.'));
       return [[path, next]];
     },
   };
@@ -281,13 +282,13 @@ export function waveSheet(s: PeriodicTrace, path: Path): Sheet {
     [s],
     path,
     [
-      {key: "start", name: "시작", numeric: true},
-      {key: "end", name: "끝", numeric: true},
-      {key: "crest", name: "마루 X", numeric: true},
-      {key: "period", name: "주기", numeric: true},
-      {key: "amplitude", name: "진폭", numeric: true},
-      {key: "offset", name: "기준 Y", numeric: true, optional: true},
-      {key: "decay", name: "감쇠", numeric: true, optional: true},
+      {key: "start", name: tr("시작"), numeric: true},
+      {key: "end", name: tr("끝"), numeric: true},
+      {key: "crest", name: tr("마루 X"), numeric: true},
+      {key: "period", name: tr("주기"), numeric: true},
+      {key: "amplitude", name: tr("진폭"), numeric: true},
+      {key: "offset", name: tr("기준 Y"), numeric: true, optional: true},
+      {key: "decay", name: tr("감쇠"), numeric: true, optional: true},
     ],
     (next) => waveGeometry(next[0]),
   );

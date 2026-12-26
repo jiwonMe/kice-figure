@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {FigureMark} from "../types.js";
 import type {MathDiagramMark, MathScene} from "./types.js";
 import {isInlineFormula, formulaMark} from "./inline.js";
@@ -42,7 +43,7 @@ export function preparedFormula(math?: MathScenes) {
     ? (raw: string) => {
         const key = mathKey(formulaMark(raw)),
           q = math.get(key);
-        if (!q) throw Error("수식 조판을 기다리고 있습니다.");
+        if (!q) throw Error(t('수식 조판을 기다리고 있습니다.'));
         return q;
       }
     : undefined;

@@ -8,7 +8,7 @@ export const examPaper = object(
     width: positive,
     height: positive,
     binding: {enum: ["plain", "clip", "wire", "ring", "fold", "board"]},
-    boardStyle: {enum: ["frame", "monitor", "screen", "whiteboard"]},
+    boardStyle: {enum: ["frame", "monitor", "panel", "screen", "whiteboard"]},
     screenPull: {enum: ["loop", "bar", "ring"]},
     roller: positive,
     edge: {enum: ["top", "left", "bottom", "right"]},

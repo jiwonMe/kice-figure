@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 import {simplifyStroke} from "../../drawing/free-drawing.js";
 import {fieldLine} from "./layout.js";
@@ -8,7 +9,7 @@ type Frame = Pick<Field, "width" | "height">;
 export function surveyProjection(m: Frame, g: SurveyBounds) {
   const {west, south, east, north} = g;
   if (!(west >= -180 && west < east && east <= 180 && south >= -90 && south < north && north <= 90))
-    throw Error("지도 범위를 확인하세요. 서쪽은 동쪽보다 작고, 남쪽은 북쪽보다 작아야 합니다.");
+    throw Error(tr('지도 범위를 확인하세요. 서쪽은 동쪽보다 작고, 남쪽은 북쪽보다 작아야 합니다.'));
   const at = ({x, y}: Point): LonLat => ({
     lon: west + ((east - west) * x) / m.width,
     lat: north - ((north - south) * y) / m.height,

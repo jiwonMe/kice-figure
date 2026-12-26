@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useState, type CSSProperties } from 'react'
 import { coordinateCards, coordinateLines } from '../../src/maps/coordinate-cards'
@@ -8,7 +9,7 @@ import type { Studio } from './useMapStudio'
 import { Measure } from './MapInputs'
 import { pinIndex, type MapItem } from '../../src/maps/map-labels'
 
-const captions = { lat: '위도', lon: '경도' }
+const captions = { lat: t('위도'), lon: t('경도') }
 
 function CoordinateField({
   axis,
@@ -41,9 +42,9 @@ function CoordinateField({
         <input
           autoFocus={!!inline}
           className={inline ? 'ms-label-editor' : 'ms-input'}
-          aria-label={label + (inline ? ' 직접 편집' : ' 도분초 입력')}
+          aria-label={label + (inline ? t(' 직접 편집') : t(' 도분초 입력'))}
           aria-invalid={invalid}
-          data-ui-hint={axis === 'lon' ? '예) 동경 124도 39분 36초 또는 124.66' : '예) 43° 00′ 36″N 또는 43.01'}
+          data-ui-hint={axis === 'lon' ? t('예) 동경 124도 39분 36초 또는 124.66') : t('예) 43° 00′ 36″N 또는 43.01')}
           value={draft ?? text}
           onFocus={(e) => e.currentTarget.select()}
           onChange={(e) => type(e.currentTarget.value)}
@@ -69,8 +70,7 @@ function CoordinateField({
       </label>
       {invalid && (
         <small role="alert">
-          {label}는 {axis === 'lat' ? '남북 90' : '동서 180'}° 이내, 분·초는 60 미만으로 입력하세요. Esc로
-          되돌립니다.
+          {t('{0}는 {1}° 이내, 분·초는 60 미만으로 입력하세요. Esc로 되돌립니다.', label, axis === 'lat' ? t('남북 90') : t('동서 180'))}
         </small>
       )}
     </div>
@@ -133,43 +133,43 @@ export function CoordinateControls({
   return (
     <div className="ms-coordinates">
       <div className="ms-row">
-        <span>좌표 카드</span>
+        <span>{t('좌표 카드')}</span>
         <SearchSelect
-          aria-label="좌표 카드"
+          aria-label={t('좌표 카드')}
           value={mixed ? 'mixed' : (style?.axis ?? 'none')}
           onValueChange={(next) => change(next === 'none' ? undefined : { axis: next as CoordinateLabel['axis'] })}
         >
           {mixed && (
             <option disabled value="mixed">
-              여러 설정
+              {t('여러 설정')}
             </option>
           )}
-          <option value="none">{point.card ? '좌표 숨김' : '없음'}</option>
-          <option value="lat">위도</option>
-          <option value="lon">경도</option>
-          <option value="both">위도와 경도</option>
+          <option value="none">{point.card ? t('좌표 숨김') : t('없음')}</option>
+          <option value="lat">{t('위도')}</option>
+          <option value="lon">{t('경도')}</option>
+          <option value="both">{t('위도와 경도')}</option>
         </SearchSelect>
       </div>
       {style && !mixed && (
         <>
           <div className="ms-row">
             <SearchSelect
-              aria-label="좌표 형식"
+              aria-label={t('좌표 형식')}
               value={style.format ?? 'dms'}
               onValueChange={(next) => change({ format: next as CoordinateLabel['format'], digits: undefined })}
             >
-              <option value="dms">도·분·초</option>
-              <option value="dm">도·분</option>
-              <option value="decimal">십진수</option>
+              <option value="dms">{t('도·분·초')}</option>
+              <option value="dm">{t('도·분')}</option>
+              <option value="decimal">{t('십진수')}</option>
             </SearchSelect>
             <SearchSelect
-              aria-label="좌표 소수 자릿수"
+              aria-label={t('좌표 소수 자릿수')}
               value={coordinateDigits(style)}
               onValueChange={(next) => change({ digits: Number(next) })}
             >
               {[0, 1, 2, 3, 4, 5, 6].map((d) => (
                 <option value={d} key={d}>
-                  {d ? '소수 ' + d + '자리' : '정수'}
+                  {d ? t('소수 {0}자리', d) : t('정수')}
                 </option>
               ))}
             </SearchSelect>
@@ -187,13 +187,13 @@ export function CoordinateControls({
                 />
               ))}
           <Measure
-            name="좌표 글자"
+            name={t('좌표 글자')}
             value={style.fontSize ?? (point.fontSize ?? s.byId.get(points[0])?.size ?? 18) * 0.84}
             min={1}
             max={180}
             onChange={(fontSize, k) => change({ fontSize }, k)}
           />
-          <small>점을 옮기면 좌표가 바뀝니다. 카드의 제목이나 좌표를 더블클릭해 수정하세요.</small>
+          <small>{t('점을 옮기면 좌표가 바뀝니다. 카드의 제목이나 좌표를 더블클릭해 수정하세요.')}</small>
         </>
       )}
     </div>

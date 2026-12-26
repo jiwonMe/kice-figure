@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, Check, Copy, Download, LayoutGrid, PlayCircle, X } from 'lucide-react'
 import { Brand } from '../home/Brand'
@@ -8,12 +9,12 @@ export function Header({ part, practice }: { part?: number; practice: boolean })
   return (
     <header className="learn-header">
       <Brand />
-      <nav aria-label="튜토리얼 메뉴">
-        <a href={filmLink(part ?? 1)} aria-current={practice ? undefined : 'page'}><PlayCircle />영상</a>
-        <a href={galleryLink(practice ? undefined : part)} aria-current={practice ? 'page' : undefined}><LayoutGrid />실습 자료</a>
+      <nav aria-label={t('튜토리얼 메뉴')}>
+        <a href={filmLink(part ?? 1)} aria-current={practice ? undefined : 'page'}><PlayCircle />{t('영상')}</a>
+        <a href={galleryLink(practice ? undefined : part)} aria-current={practice ? 'page' : undefined}><LayoutGrid />{t('실습 자료')}</a>
       </nav>
       <a className="open-editor" href="/editor" target="_blank" rel="noopener">
-        편집기 열기 <ArrowUpRight size={17} strokeWidth={2.2} />
+        {t('편집기 열기 ')}<ArrowUpRight size={17} strokeWidth={2.2} />
       </a>
     </header>
   )
@@ -21,12 +22,12 @@ export function Header({ part, practice }: { part?: number; practice: boolean })
 
 export function Parts({ selected, practice = false }: { selected?: Film; practice?: boolean }) {
   return (
-    <nav className="segments parts" aria-label={practice ? '실습 자료 선택' : '영상 선택'}>
-      {practice && <a href={galleryLink()} aria-current={!selected ? 'page' : undefined}>전체</a>}
+    <nav className="segments parts" aria-label={practice ? t('실습 자료 선택') : t('영상 선택')}>
+      {practice && <a href={galleryLink()} aria-current={!selected ? 'page' : undefined}>{t('전체')}</a>}
       {films.map(f => (
         <a key={f.number} href={practice ? galleryLink(f.number) : filmLink(f.number)}
           aria-current={f === selected ? 'page' : undefined}>
-          <span>{f.number}편</span>{f.title}
+          <span>{t('{0}편', f.number)}</span>{f.title}
         </a>
       ))}
     </nav>
@@ -41,22 +42,22 @@ export function Footer() {
   return (
     <footer id="downloads" className="learn-footer">
       <div>
-        <h2>실습 자료 다운로드</h2>
-        <p>편집용 도판과 입력 자료를 내려받을 수 있습니다. 단계별 조작 화면은 웹에서 확인하세요.</p>
+        <h2>{t('실습 자료 다운로드')}</h2>
+        <p>{t('편집용 도판과 입력 자료를 내려받을 수 있습니다. 단계별 조작 화면은 웹에서 확인하세요.')}</p>
       </div>
       <div className="bundle-list">
         {bundles.map(b => (
           <a className="control" key={b.kind} href={b.url + '?download=1'} download>
-            편집용 자료
+            {t('편집용 자료')}
             <span>{Math.round(b.bytes / 1e6)} MB</span><Download />
           </a>
         ))}
       </div>
       <div className="learn-sources">
-        <span>자료 출처</span>
+        <span>{t('자료 출처')}</span>
         {sources.map(([name, href], i) => (
           <a key={href} href={href} title={name} target="_blank" rel="noreferrer">
-            {['수능 예시문항', '교육부 안내서', 'KoPubWorld 글꼴'][i]}<ArrowUpRight />
+            {[t('수능 예시문항'), t('교육부 안내서'), t('KoPubWorld 글꼴')][i]}<ArrowUpRight />
           </a>
         ))}
       </div>
@@ -67,18 +68,18 @@ export function Footer() {
 export function Pending({ failed }: { failed?: boolean }) {
   return (
     <div role="status" className="pending">
-      {failed ? <>자료를 불러오지 못했습니다. <button className="control" onClick={() => location.reload()}>다시 시도</button></> : '자료를 불러오는 중…'}
+      {failed ? <>{t('자료를 불러오지 못했습니다. ')}<button className="control" onClick={() => location.reload()}>{t('다시 시도')}</button></> : t('자료를 불러오는 중…')}
     </div>
   )
 }
 
-export function CopyButton({ text, label = '복사' }: { text: string; label?: string }) {
+export function CopyButton({ text, label = t('복사') }: { text: string; label?: string }) {
   const [status, set] = useState('')
   const reset = useRef(0)
   async function copy() {
     try {
       await navigator.clipboard.writeText(text)
-      set('복사 완료')
+      set(t('복사 완료'))
     } catch {
       const code = Array.from(document.querySelectorAll('pre')).find(el => el.textContent === text)
       if (code) {
@@ -87,14 +88,14 @@ export function CopyButton({ text, label = '복사' }: { text: string; label?: s
         getSelection()?.removeAllRanges()
         getSelection()?.addRange(range)
       }
-      set('직접 복사해 주세요')
+      set(t('직접 복사해 주세요'))
     }
     clearTimeout(reset.current)
     reset.current = window.setTimeout(() => set(''), 2000)
   }
   return (
     <button className="control copy" onClick={copy} aria-live="polite">
-      {status === '복사 완료' ? <Check /> : <Copy />}{status || label}
+      {status === t('복사 완료') ? <Check /> : <Copy />}{status || label}
     </button>
   )
 }
@@ -111,7 +112,7 @@ export function Sheet({ title, children, close }: { title: string; children: Rea
       onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }}>
       <div className="learn-sheet">
         <div className="pair"><h2>{title}</h2>
-          <button className="round" aria-label="닫기" onClick={() => dialog.current?.close()}><X /></button>
+          <button className="round" aria-label={t('닫기')} onClick={() => dialog.current?.close()}><X /></button>
         </div>
         <div className="sheet-scroll">{children}</div>
       </div>

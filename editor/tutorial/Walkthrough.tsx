@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, List, Maximize2, Minimize2, Scan } from 'lucide-react'
 import { assets, frames, original, type Board, type Chapter, type Lesson, type Step } from './course'
@@ -5,10 +6,10 @@ import { clock } from './links'
 import { CopyButton, DownloadLink, Sheet } from './shared'
 
 const actions = {
-  key: '단축키', file: '파일 가져오기', click: '클릭', dbl: '두 번 클릭', drag: '드래그',
-  free: '올가미로 감싸기', point: '위치 클릭', type: '값 입력', write: '글자 입력', paste: '표 붙여넣기',
+  key: tr('단축키'), file: tr('파일 가져오기'), click: tr('클릭'), dbl: tr('두 번 클릭'), drag: tr('드래그'),
+  free: tr('올가미로 감싸기'), point: tr('위치 클릭'), type: tr('값 입력'), write: tr('글자 입력'), paste: tr('표 붙여넣기'),
 }
-const views = { before: '조작 전', entry: '입력 중', after: '결과' }
+const views = { before: tr('조작 전'), entry: tr('입력 중'), after: tr('결과') }
 type View = keyof typeof views
 function viewFor(action: Step): View {
   if (action.entry) return 'entry'
@@ -58,8 +59,8 @@ function Frame({ b, action, next, view, guide }: {
     <div className="step-capture" aria-busy={loaded !== src && failure !== src}>
       {failure === src ?
         <div className="pending" role="alert">
-          화면을 불러오지 못했습니다.
-          <button className="control" onClick={() => { fail(''); reload(retry + 1) }}>다시 시도</button>
+          {tr('화면을 불러오지 못했습니다.')}
+          <button className="control" onClick={() => { fail(''); reload(retry + 1) }}>{tr('다시 시도')}</button>
         </div>
         : <img key={retry} src={src} width={1728} height={1056} onLoad={e => ready(e.currentTarget.currentSrc)} onError={() => fail(src)}
             alt={action.label + ' · ' + views[view]} />}
@@ -73,9 +74,9 @@ function Value({ action, lesson, b }: { action: Step; lesson: Lesson; b: Board }
   if (file) {
     const photo = file.endsWith('rock.png')
     return <>
-      <p>{photo ? '사진만 이미지 도구로 넣습니다.' : '겹쳐 보며 그릴 원문입니다. 백지에서 그리기로 열었다면 이미 불러온 상태입니다.'}</p>
+      <p>{photo ? tr('사진만 이미지 도구로 넣습니다.') : tr('겹쳐 보며 그릴 원문입니다. 백지에서 그리기로 열었다면 이미 불러온 상태입니다.')}</p>
       <DownloadLink href={photo ? assets + 'rock.png' : original(b)} name={file.split('/').pop()}>
-        {photo ? '암석 사진' : '원문 PNG'}
+        {photo ? tr('암석 사진') : tr('원문 PNG')}
       </DownloadLink>
     </>
   }
@@ -86,17 +87,17 @@ function Value({ action, lesson, b }: { action: Step; lesson: Lesson; b: Board }
     return <>
       <div className="step-value">
         <div className="pair">
-          <b>{t?.title ?? (multi ? '한 문단' : kind === 'click' ? '상태' : '입력값')}</b>
-          {kind !== 'click' && <CopyButton text={content} label={t ? '전체 복사' : multi ? '문단 복사' : '복사'} />}
+          <b>{t?.title ?? (multi ? tr('한 문단') : kind === 'click' ? tr('상태') : tr('입력값'))}</b>
+          {kind !== 'click' && <CopyButton text={content} label={t ? tr('전체 복사') : multi ? tr('문단 복사') : tr('복사')} />}
         </div>
         <pre className={t ? 'table' : ''} tabIndex={0}>{content}</pre>
       </div>
-      {multi && <p>한 상자에 문단 전체를 붙여 넣으세요. 직접 줄을 바꾸려면 Shift+Enter를 누릅니다.</p>}
+      {multi && <p>{tr('한 상자에 문단 전체를 붙여 넣으세요. 직접 줄을 바꾸려면 Shift+Enter를 누릅니다.')}</p>}
     </>
   }
-  if (kind === 'write') return <p>빈칸으로 두고 Enter를 누르세요.</p>
-  if (kind === 'type') return <p>기존 값을 지우고 빈칸으로 둡니다.</p>
-  if (kind === 'drag' || kind === 'free') return <p>보라색 점에서 시작해 표시된 경로를 따라 끕니다.</p>
+  if (kind === 'write') return <p>{tr('빈칸으로 두고 Enter를 누르세요.')}</p>
+  if (kind === 'type') return <p>{tr('기존 값을 지우고 빈칸으로 둡니다.')}</p>
+  if (kind === 'drag' || kind === 'free') return <p>{tr('보라색 점에서 시작해 표시된 경로를 따라 끕니다.')}</p>
   return null
 }
 
@@ -117,7 +118,7 @@ export function Walkthrough({ b, lesson, step, chapter, change, done }: Props) {
   const [max, enlarge] = useState(false)
   const [list, showList] = useState(false)
   const stage = useRef<HTMLDivElement>(null)
-  const key = action.key ?? (action.modifier ? action.modifier + ' + ' + (action.kind === 'point' ? '클릭' : '드래그') : '')
+  const key = action.key ?? (action.modifier ? action.modifier + ' + ' + (action.kind === 'point' ? tr('클릭') : tr('드래그')) : '')
   function move(i: number) {
     if (!steps[i]) return
     change(i)
@@ -143,44 +144,44 @@ export function Walkthrough({ b, lesson, step, chapter, change, done }: Props) {
     window.addEventListener('keydown', keydown)
     return () => window.removeEventListener('keydown', keydown)
   })
-  const zoom = max ? '원래 크기' : '크게 보기'
+  const zoom = max ? tr('원래 크기') : tr('크게 보기')
   return (
     <div className="walkthrough" onClickCapture={e => { if (e.detail > 0) (e.target as Element).closest('button')?.blur() }}>
       <div className="lesson-desk">
         <div className={'stage-wrap' + (max ? ' zoomed' : '')} ref={stage}>
           <div className="stage-top pair">
-            <div className="segments" role="group" aria-label="조작 화면 선택">
+            <div className="segments" role="group" aria-label={tr('조작 화면 선택')}>
               {(Object.keys(views) as View[]).filter(k => action[k]).map(k =>
                 <button key={k} aria-pressed={k === view} onClick={() => display(k)}>{views[k]}</button>)}
             </div>
             <div className="actions">
-              <button className="quiet-button" aria-pressed={guide && view === 'before'} aria-label="클릭 위치와 경로 표시"
+              <button className="quiet-button" aria-pressed={guide && view === 'before'} aria-label={tr('클릭 위치와 경로 표시')}
                 onClick={() => {
                   if (view === 'before') showGuide(!guide)
                   else { showGuide(true); display('before') }
-                }}><Scan /><span>표시</span></button>
+                }}><Scan /><span>{tr('표시')}</span></button>
               <button className="quiet-button" aria-pressed={max} aria-label={zoom} onClick={() => enlarge(!max)}>
                 {max ? <Minimize2 /> : <Maximize2 />}<span>{zoom}</span>
               </button>
             </div>
           </div>
-          <div className="stage-scroll" tabIndex={0} aria-label="편집 화면">
+          <div className="stage-scroll" tabIndex={0} aria-label={tr('편집 화면')}>
             <Frame b={b} action={action} next={steps[step + 1]} view={view} guide={guide} />
           </div>
           <div className="transport">
-            <button className="step-counter" aria-label="단계 목록" onClick={() => showList(true)}>
-              <List /><strong>{step + 1}</strong> / {steps.length}단계
+            <button className="step-counter" aria-label={tr('단계 목록')} onClick={() => showList(true)}>
+              <List /><strong>{step + 1}</strong>{tr(' / {0}단계', steps.length)}
             </button>
             <div className="actions">
-              <button className="control" disabled={!step} onClick={() => move(step - 1)}><ArrowLeft />이전</button>
+              <button className="control" disabled={!step} onClick={() => move(step - 1)}><ArrowLeft />{tr('이전')}</button>
               {step + 1 < steps.length
-                ? <button className="control primary" onClick={() => move(step + 1)}>다음<ArrowRight /></button>
-                : <button className="control primary" onClick={done}>완성본 보기<ArrowRight /></button>}
+                ? <button className="control primary" onClick={() => move(step + 1)}>{tr('다음')}<ArrowRight /></button>
+                : <button className="control primary" onClick={done}>{tr('완성본 보기')}<ArrowRight /></button>}
             </div>
-            <small>{max ? action.label : '← → 한 단계씩　Space 조작 전후'}</small>
+            <small>{max ? action.label : tr('← → 한 단계씩　Space 조작 전후')}</small>
           </div>
         </div>
-        <aside className="step-details" aria-label="현재 단계">
+        <aside className="step-details" aria-label={tr('현재 단계')}>
           <div className="pair">
             <button className="step-list" onClick={() => showList(true)}>
               <List /><time>{clock(chapter.at)}</time>{chapter.label}
@@ -201,15 +202,15 @@ export function Walkthrough({ b, lesson, step, chapter, change, done }: Props) {
       </div>
       <div className="sequence">
         <div className="pair">
-          <h2>조작 순서</h2>
-          <button className="quiet-button" onClick={() => showList(true)}><List />모든 단계</button>
+          <h2>{tr('조작 순서')}</h2>
+          <button className="quiet-button" onClick={() => showList(true)}><List />{tr('모든 단계')}</button>
         </div>
         <div className="chapter-links">
           {chapters.map(c => <button key={c.start} aria-current={chapter === c ? 'step' : undefined}
             onClick={() => move(c.start)}><time>{clock(c.at)}</time>{c.label}</button>)}
         </div>
       </div>
-      {list && <Sheet title="단계 목록" close={() => showList(false)}>
+      {list && <Sheet title={tr('단계 목록')} close={() => showList(false)}>
         {chapters.map(c => (
           <div className="step-group" key={c.start}>
             <h3><time>{clock(c.at)}</time>{c.label}</h3>

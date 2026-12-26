@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { Plus, Trash2, Spline, MoveUpRight, Wind } from 'lucide-react'
 import type { TerrainProfileMark as Profile, ElevationLevel } from '../../../src/earth/profile/types'
 import { maxSites, maxLevels } from '../../../src/earth/profile/types'
@@ -23,15 +24,15 @@ function SlopeFields({ i, ...props }: Props & { i: number }) {
     { change } = controls(props)
   const next = addWind(m, i)
   return (
-    <Section name={m.points[i].id + '–' + m.points[i + 1].id + ' 경사면'}>
+    <Section name={t('{0}–{1} 경사면', m.points[i].id, m.points[i + 1].id)}>
       <div className="science-row">
         <button onClick={() => change(shapeSlope(m, i, false))}>
           <Spline />
-          곡선
+          {t('곡선')}
         </button>
         <button onClick={() => change(shapeSlope(m, i, true))}>
           <MoveUpRight />
-          직선
+          {t('직선')}
         </button>
       </div>
       <div className="science-row">
@@ -40,11 +41,11 @@ function SlopeFields({ i, ...props }: Props & { i: number }) {
           onClick={() => selectPart(siteKey(i + 1), splitSlope(m, i))}
         >
           <Plus />
-          중간점 추가
+          {t('중간점 추가')}
         </button>
-        <button disabled={next === m} data-ui-hint="" aria-description="비탈의 빈 구간에 화살표 추가" onClick={() => change(next)}>
+        <button disabled={next === m} data-ui-hint="" aria-description={t('비탈의 빈 구간에 화살표 추가')} onClick={() => change(next)}>
           <Wind />
-          바람 추가
+          {t('바람 추가')}
         </button>
       </div>
     </Section>
@@ -62,13 +63,13 @@ function LevelFields({ i, ...props }: Props & { i: number }) {
   const point = m.points.findIndex((p) => p.id === l.site)
   const h = elevation(m, l)
   return (
-    <Section name={'고도선 ' + (i + 1)}>
+    <Section name={t('고도선 {0}', (i + 1))}>
       <SelectControl
-        label="기준"
+        label={t('기준')}
         value={String(point)}
         options={[
-          { value: '-1', label: '고도 고정' },
-          ...m.points.map((p, j) => ({ value: String(j), label: p.id + ' 지점에 연결' })),
+          { value: '-1', label: t('고도 고정') },
+          ...m.points.map((p, j) => ({ value: String(j), label: t('{0} 지점에 연결', p.id) })),
         ]}
         onChange={(v) => {
           const { site, elevation, reach, ...appearance } = l
@@ -81,7 +82,7 @@ function LevelFields({ i, ...props }: Props & { i: number }) {
       />
       {num(
         point < 0 ? [...path, 'elevation'] : ['points', point, 'elevation'],
-        '고도',
+        t('고도'),
         h,
         m.datum ?? 0,
         m.ceiling,
@@ -92,21 +93,21 @@ function LevelFields({ i, ...props }: Props & { i: number }) {
         p={[...path, 'label']}
         value={l.label}
         fs={fs}
-        label="고도선 이름"
+        label={t('고도선 이름')}
         dx={txt?.dx}
         dy={txt?.dy}
       />
       {fields.optional(
         [...path, 'reach'],
-        '선 끝',
-        { first: '첫 교점', last: '마지막 교점', edge: '오른쪽 끝' },
-        point < 0 ? '자동' : '연결 지점',
+        t('선 끝'),
+        { first: t('첫 교점'), last: t('마지막 교점'), edge: t('오른쪽 끝') },
+        point < 0 ? t('자동') : t('연결 지점'),
       )}
-      {num([...path, 'strokeWidth'], '고도선 굵기', m.guideWidth ?? fs * 0.042, 0.1, 12)}
+      {num([...path, 'strokeWidth'], t('고도선 굵기'), m.guideWidth ?? fs * 0.042, 0.1, 12)}
       <div className="science-row">
         <button onClick={() => selectPart('', { ...m, levels: m.levels!.filter((_, j) => i !== j) })}>
           <Trash2 />
-          고도선 삭제
+          {t('고도선 삭제')}
         </button>
       </div>
     </Section>
@@ -139,20 +140,19 @@ export function ProfileControls(props: Props) {
   if (dataTab)
     return (
       <>
-        <Spreadsheet title="단면 지점표" sheet={profileSheet(m, base)} update={update} />
+        <Spreadsheet title={t('단면 지점표')} sheet={profileSheet(m, base)} update={update} />
         <p className="science-help">
-          가로 위치는 왼쪽 0%에서 오른쪽 100%까지 순서대로 입력합니다. 고도 범위는 {datum}~{m.ceiling}입니다.
-          이름을 비워 지점 표시를 생략할 수 있습니다.
+          {t('가로 위치는 왼쪽 0%에서 오른쪽 100%까지 순서대로 입력합니다. 고도 범위는 {0}~{1}입니다. 이름을 비워 지점 표시를 생략할 수 있습니다.', datum, m.ceiling)}
         </p>
       </>
     )
   const sites = (
-    <Section name={'단면 지점 ' + m.points.length + '개'}>
+    <Section name={t('단면 지점 {0}개', m.points.length)}>
       <div className="profile-list">
         {m.points.map((p, j) => (
           <button
             key={p.id}
-            data-ui-hint="" aria-description={p.id + ' 지점 선택'}
+            data-ui-hint="" aria-description={t('{0} 지점 선택', p.id)}
             aria-pressed={j === current}
             onClick={() => selectPart(siteKey(j))}
           >
@@ -161,8 +161,8 @@ export function ProfileControls(props: Props) {
           </button>
         ))}
         <button
-          data-ui-hint="" aria-description="가장 긴 비탈에 점 추가"
-          aria-label="단면 지점 추가"
+          data-ui-hint="" aria-description={t('가장 긴 비탈에 점 추가')}
+          aria-label={t('단면 지점 추가')}
           disabled={m.points.length >= maxSites}
           onClick={add}
         >
@@ -171,27 +171,27 @@ export function ProfileControls(props: Props) {
       </div>
       {!part && (
         <p className="science-help">
-          점은 끌어서 이동합니다. 경사면을 더블클릭하면 모양을 유지한 채 점을 추가합니다.
+          {t('점은 끌어서 이동합니다. 경사면을 더블클릭하면 모양을 유지한 채 점을 추가합니다.')}
         </p>
       )}
     </Section>
   )
   const guides = (
-    <Section name="고도선과 축">
+    <Section name={t('고도선과 축')}>
       <div className="profile-list">
         {levels.map((l, j) => (
           <button
             key={j}
-            data-ui-hint="" aria-description={'고도선 ' + (j + 1) + ' 선택'}
+            data-ui-hint="" aria-description={t('고도선 {0} 선택', (j + 1))}
             aria-pressed={level === j}
             onClick={() => selectPart(levelKey(j))}
           >
-            <span>{l.site ?? '선 ' + (j + 1)}</span>
+            <span>{l.site ?? t('선 {0}', (j + 1))}</span>
             <small>{+elevation(m, l).toFixed(2)}</small>
           </button>
         ))}
         <button
-          aria-label="고도선 추가"
+          aria-label={t('고도선 추가')}
           data-ui-hint=""
           disabled={levels.length >= maxLevels}
           onClick={() => {
@@ -201,11 +201,11 @@ export function ProfileControls(props: Props) {
           }}
         >
           <Plus />
-          {!levels.length && '고도선 추가'}
+          {!levels.length && t('고도선 추가')}
         </button>
       </div>
       <Toggle
-        label="고도축"
+        label={t('고도축')}
         checked={!!m.axis}
         onChange={(on) =>
           on ? set(['axis'], { title: { text: '고\n도' }, zero: { text: '{고도}' } }) : clear(['axis'])
@@ -217,7 +217,7 @@ export function ProfileControls(props: Props) {
             fields={fields}
             p={['axis', 'title']}
             value={m.axis.title}
-            label="축 제목"
+            label={t('축 제목')}
             fs={fs}
             dx={-fs * 1.65}
             dy={fs * 0.76}
@@ -226,13 +226,13 @@ export function ProfileControls(props: Props) {
             fields={fields}
             p={['axis', 'zero']}
             value={m.axis.zero}
-            label="기준값"
+            label={t('기준값')}
             fs={fs}
             dx={-fs * 0.56}
           />
         </>
       )}
-      <OffsetFields fields={fields} p={['groundLabel']} value={m.groundLabel} label="기준선 설명" fs={fs} />
+      <OffsetFields fields={fields} p={['groundLabel']} value={m.groundLabel} label={t('기준선 설명')} fs={fs} />
     </Section>
   )
   const axis = part?.kind === 'text' && ['groundLabel', 'axis'].includes(String(part.path[0]))
@@ -246,43 +246,43 @@ export function ProfileControls(props: Props) {
       {sites}
       {!axis && guides}
       {!arrow && <WindFields {...props} />}
-      <Section name="단면 크기와 범위">
-        {num(['width'], '단면 너비', 392, 1, 20000)}
-        {num(['height'], '단면 높이', 176, 1, 20000)}
-        {num(['datum'], '기준 고도', 0, -100000, Math.min(lo, m.ceiling - 0.0001), 0.1)}
-        {num(['ceiling'], '상한 고도', 2000, Math.max(hi, datum + 0.0001), 100000, 0.1)}
+      <Section name={t('단면 크기와 범위')}>
+        {num(['width'], t('단면 너비'), 392, 1, 20000)}
+        {num(['height'], t('단면 높이'), 176, 1, 20000)}
+        {num(['datum'], t('기준 고도'), 0, -100000, Math.min(lo, m.ceiling - 0.0001), 0.1)}
+        {num(['ceiling'], t('상한 고도'), 2000, Math.max(hi, datum + 0.0001), 100000, 0.1)}
         <SelectControl
-          label="고도 소수 자릿수"
+          label={t('고도 소수 자릿수')}
           value={String(m.labelDigits ?? 'auto')}
           options={[
-            { value: 'auto', label: '자동 · 최대 ' + Math.max(3, dragHeightDigits(m)) + '자리' },
-            ...Array.from({ length: 7 }, (_, n) => ({ value: String(n), label: n ? n + '자리' : '정수' })),
+            { value: 'auto', label: t('자동 · 최대 {0}자리', Math.max(3, dragHeightDigits(m))) },
+            ...Array.from({ length: 7 }, (_, n) => ({ value: String(n), label: n ? t('{0}자리', n) : t('정수') })),
           ]}
           onChange={(v) => (v === 'auto' ? clear(['labelDigits']) : set(['labelDigits'], Number(v)))}
         />
       </Section>
-      <Section name="선과 음영">
-        {toggle(['ground'], '기준선 표시', true)}
+      <Section name={t('선과 음영')}>
+        {toggle(['ground'], t('기준선 표시'), true)}
         {m.ground !== false && (
           <Toggle
-            label="지점 사이 점선"
+            label={t('지점 사이 점선')}
             checked={!!m.groundDash}
             onChange={(v) => (v ? set(['groundDash'], [fs * 0.22, fs * 0.13]) : clear(['groundDash']))}
           />
         )}
-        {num(['strokeWidth'], '능선 굵기', 1.15, 0, 16)}
-        {num(['guideWidth'], '보조선 굵기', fs * 0.042, 0.1, 16)}
-        {num(['dotRadius'], '점 반지름', dotSize(m), 0.1, 50)}
-        {num(['fontSize'], '기본 글자 크기', 21, 2, 140)}
+        {num(['strokeWidth'], t('능선 굵기'), 1.15, 0, 16)}
+        {num(['guideWidth'], t('보조선 굵기'), fs * 0.042, 0.1, 16)}
+        {num(['dotRadius'], t('점 반지름'), dotSize(m), 0.1, 50)}
+        {num(['fontSize'], t('기본 글자 크기'), 21, 2, 140)}
         <Toggle
-          label="산 채우기"
+          label={t('산 채우기')}
           checked={m.fill !== 'none'}
           onChange={(on) => change({ ...m, fill: on ? '#dedede' : 'none' })}
         />
         {m.fill !== 'none' && (
           <>
-            {text(['fill'], '채우기 색', '#dedede')}
-            {toggle(['shade'], '산지 명암')}
+            {text(['fill'], t('채우기 색'), '#dedede')}
+            {toggle(['shade'], t('산지 명암'))}
           </>
         )}
       </Section>

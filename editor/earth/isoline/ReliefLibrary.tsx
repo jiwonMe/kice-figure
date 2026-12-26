@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useEffect, useRef, useState } from 'react'
 import { LoaderCircle, MountainSnow } from 'lucide-react'
@@ -37,7 +38,7 @@ export function ReliefLibrary({ m, choose, selected, loading }: Props) {
         choose(fitted, id)
       }
     } catch {
-      if (!task.signal.aborted) fail('지형을 불러오지 못했습니다. 다시 선택하세요.')
+      if (!task.signal.aborted) fail(t('지형을 불러오지 못했습니다. 다시 선택하세요.'))
     } finally {
       if (!task.signal.aborted) {
         wait('')
@@ -49,19 +50,19 @@ export function ReliefLibrary({ m, choose, selected, loading }: Props) {
     <div className="ob-terrain">
       <label>
         {busy ? <LoaderCircle className="animate-spin" /> : <MountainSnow />}
-        실제 지형
+        {t('실제 지형')}
         <SearchSelect
-          aria-label="실제 지형 불러오기"
+          aria-label={t('실제 지형 불러오기')}
           aria-busy={!!busy}
           value={busy || selected || ''}
           onValueChange={(next) => void read(next)}
         >
           <option disabled value="">
-            지역 선택…
+            {t('지역 선택…')}
           </option>
           {places.map(({ label: name }, i) => (
             <option value={String(i)} key={name}>
-              {name}
+              {t(name)}
             </option>
           ))}
         </SearchSelect>
@@ -69,7 +70,7 @@ export function ReliefLibrary({ m, choose, selected, loading }: Props) {
       {error ? (
         <small role="alert">{error}</small>
       ) : (
-        <small>{busy ? '표고를 불러오는 중…' : '표고와 축척만 불러옵니다'}</small>
+        <small>{busy ? t('표고를 불러오는 중…') : t('표고와 축척만 불러옵니다')}</small>
       )}
     </div>
   )

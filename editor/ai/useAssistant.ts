@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { metric } from '../workspace/analytics'
 import { aiMedium, usageGroup, type Dimensions } from '../../src/workspace/product-events'
 import { creativeIntent, type Creation } from '../../src/assistant/creation'
@@ -156,8 +157,8 @@ export function useAssistant({
   const query = prompt.trim()
   const activeDoc = current?.doc ?? frame.doc
   const imageTask = activeDoc.marks?.length
-    ? '현재 도판의 요소를 첨부 이미지에 맞게 수정해 줘. 요청과 관련 없는 요소는 유지해 줘.'
-    : '첨부 이미지를 보고 도형, 글자, 배치가 잘 맞도록 편집 가능한 도판으로 재현해 줘.'
+    ? t('현재 도판의 요소를 첨부 이미지에 맞게 수정해 줘. 요청과 관련 없는 요소는 유지해 줘.')
+    : t('첨부 이미지를 보고 도형, 글자, 배치가 잘 맞도록 편집 가능한 도판으로 재현해 줘.')
   const request = query || (files.images.length ? imageTask : '')
   const amount = auto ? connection.examples : 0
   const look = useImageSearch({
@@ -241,7 +242,7 @@ export function useAssistant({
       return
     }
     if (!current && only && !selected.length) {
-      message('수정할 레이어를 선택하거나 전체 도판으로 바꿔 주세요.')
+      message(t('수정할 레이어를 선택하거나 전체 도판으로 바꿔 주세요.'))
       return
     }
     const signalControl = new AbortController()
@@ -354,8 +355,8 @@ export function useAssistant({
         const drawing = await draw(doc)
         signal.throwIfAborted()
         const proof = await inspectRender(drawing, source.hidden, signal)
-        if (doc.marks?.length && proof.notes.includes('표시되는 요소가 없습니다.'))
-          throw Error('아트보드 안에 보이는 도형이 없습니다. 좌표와 크기를 확인해 주세요.')
+        if (doc.marks?.length && proof.notes.includes(t('표시되는 요소가 없습니다.')))
+          throw Error(t('아트보드 안에 보이는 도형이 없습니다. 좌표와 크기를 확인해 주세요.'))
         resolveProposedMath(doc, versions.at(-1)?.doc ?? input, scope)
         proof.notes.push(...mathWarnings(doc, scope))
         return proof
@@ -382,7 +383,7 @@ export function useAssistant({
         create,
         guidance: (doc, stage) =>
           (hints = guidance(
-            [task, ...lookup.queries, ...(mathMode ? ['수학 작도'] : [])].join(' '),
+            [task, ...lookup.queries, ...(mathMode ? [t('수학 작도')] : [])].join(' '),
             doc,
             examples,
             before.drawing,
@@ -429,13 +430,13 @@ export function useAssistant({
                   refs.editable,
                   create,
                 )
-                if (!next) throw Error('변경된 속성이 없습니다.')
+                if (!next) throw Error(t('변경된 속성이 없습니다.'))
                 const proof = await render(next.doc, signal)
                 return {
                   ...next,
                   ...proof,
                   review: versions.at(-1)?.review ?? 0,
-                  summary: next.summary || '브라우저에서 직접 수정했습니다.',
+                  summary: next.summary || t('브라우저에서 직접 수정했습니다.'),
                 }
               },
             },
@@ -462,7 +463,7 @@ export function useAssistant({
         else
           patch({
             step: 'error',
-            issue: e instanceof Error ? e.message.slice(0, 360) : '작업이 중단되었습니다.',
+            issue: e instanceof Error ? e.message.slice(0, 360) : t('작업이 중단되었습니다.'),
             rejected: e instanceof DraftError ? e.answer : undefined,
             errorKind: e instanceof ProviderError ? e.kind : undefined,
           })
@@ -491,7 +492,7 @@ export function useAssistant({
     commit(current, job.source)
     decision('apply')
     reset(false, true)
-    message('변경안을 적용했습니다. 실행 취소로 되돌릴 수 있습니다.')
+    message(t('변경안을 적용했습니다. 실행 취소로 되돌릴 수 있습니다.'))
   }
   async function toTab() {
     if (current && job && !busy) {
@@ -499,7 +500,7 @@ export function useAssistant({
         await separate(current, job.source)
         decision('new-tab')
       } catch (e) {
-        message(e instanceof Error ? e.message : '새 탭을 열 수 없습니다.')
+        message(e instanceof Error ? e.message : t('새 탭을 열 수 없습니다.'))
       }
     }
   }

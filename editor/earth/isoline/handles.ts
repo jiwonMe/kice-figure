@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import type { IsolineMapMark as Field } from '../../../src/earth/isoline/types'
 import { fieldLayout } from './cachedLayout'
 import { positionDescription } from './SurveyPosition'
@@ -74,7 +75,7 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
   ): Handle => ({ x: p.x, y: p.y, focus, label, visual, drag, cursor })
   for (const [i, l] of g.lines.entries()) {
     const { q, ruler, knots, fs } = l
-    const name = i + 1 + '번 등치선' + (q.value ? ' ' + q.value : '')
+    const name = tr('{0}번 등치선{1}', i + 1, (q.value ? ' ' + q.value : ''))
     const focus = isoLine(i),
       key = ['lines', i],
       where = [...key, 'knots']
@@ -94,8 +95,8 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
         d: ruler.d,
         ink: l.ink.map((v) => ruler.slice(v.start, v.end)).join(''),
         nearest: (p) => ruler.nearest(p),
-        tip: '선을 끌어 이동 · 더블클릭으로 점 추가 · 우클릭으로 선 편집',
-        value: q.value || '수치 없음',
+        tip: tr('선을 끌어 이동 · 더블클릭으로 점 추가 · 우클릭으로 선 편집'),
+        value: q.value || tr('수치 없음'),
       },
       move,
     )
@@ -126,14 +127,14 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
       const text = show(
         v,
         k,
-        name + ' 수치 ' + (j + 1),
+        tr('{0} 수치 {1}', name, (j + 1)),
         {
           kind: 'isoLabel',
           width: v.width,
           height: v.height,
           angle: v.angle,
           from: { x: anchor.x - v.x, y: anchor.y - v.y },
-          tip: '선을 따라 이동 · Alt로 글자 위치 보정 · 더블클릭으로 값 편집',
+          tip: tr('선을 따라 이동 · Alt로 글자 위치 보정 · 더블클릭으로 값 편집'),
           value: q.value + ' · ' + round(v.at * 100) + '%',
         },
         (dx, dy, shift, _, alt) => {
@@ -166,8 +167,8 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
         dial(
           k,
           p,
-          '수치 회전',
-          '글자 방향 조절 · Shift 15°씩',
+          tr('수치 회전'),
+          tr('글자 방향 조절 · Shift 15°씩'),
           round(v.angle) + '°',
           'rotate',
           v.angle - 90,
@@ -185,8 +186,8 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
         dial(
           k,
           end,
-          '수치 글자 크기',
-          '글자 크기를 바꿉니다',
+          tr('수치 글자 크기'),
+          tr('글자 크기를 바꿉니다'),
           round(fs) + '',
           'width',
           v.angle,
@@ -205,8 +206,8 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
         dial(
           focus,
           p,
-          '닫힌 선 크기',
-          '중심을 고정하고 확대·축소 · Shift 가로만',
+          tr('닫힌 선 크기'),
+          tr('중심을 고정하고 확대·축소 · Shift 가로만'),
           round(b.width) + ' × ' + round(b.height),
           'stretch',
           0,
@@ -228,8 +229,8 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
         dial(
           focus,
           p,
-          '빗금 길이',
-          '빗금과 수직인 방향으로 길이 조절',
+          tr('빗금 길이'),
+          tr('빗금과 수직인 방향으로 길이 조절'),
           round(h.length) + '',
           'width',
           start.angle + 90,
@@ -242,8 +243,8 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
         dial(
           focus,
           end,
-          '빗금 간격',
-          '선을 따라 빗금 간격 조절',
+          tr('빗금 간격'),
+          tr('선을 따라 빗금 간격 조절'),
           round(h.spacing) + '',
           'spacing',
           end.angle,
@@ -267,15 +268,15 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
     const h = show(
       site,
       focus,
-      title + ' 관측점',
+      tr('{0} 관측점', title),
       {
         kind: 'isoSite',
         summit: s.symbol === 'summit',
         radius: r,
         attached: !!attached,
-        tip: attached ? '선 위에서 이동 · Alt로 연결 해제' : '선에 가까이 끌어 연결 · Alt 자유 이동',
+        tip: attached ? tr('선 위에서 이동 · Alt로 연결 해제') : tr('선에 가까이 끌어 연결 · Alt 자유 이동'),
         value:
-          positionDescription(m, site) ?? (attached ? (attached.q.value ?? attached.q.id) + ' 선' : '자유 지점'),
+          positionDescription(m, site) ?? (attached ? tr('{0} 선', (attached.q.value ?? attached.q.id)) : tr('자유 지점')),
       },
       (dx, dy, shift, precise, alt) => {
         const { x, y } = constrained(dx, dy, shift && !attached),
@@ -298,7 +299,7 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
         g.fs,
         [...base, ...key, 'label'],
         focus,
-        title + ' 지점 이름',
+        tr('{0} 지점 이름', title),
         0,
         -g.fs * 0.9,
       )
@@ -307,7 +308,7 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
     }
     const p = shifted(site, r + 10 / z, 0)
     extras.push(
-      dial(focus, p, '관측점 크기', '좌우로 끌어 반지름 조절', round(r) + '', 'width', 0, path(site, p), (dx) =>
+      dial(focus, p, tr('관측점 크기'), tr('좌우로 끌어 반지름 조절'), round(r) + '', 'width', 0, path(site, p), (dx) =>
         write([...key, 'radius'], Math.max(0, round(r + dx))),
       ),
     )
@@ -328,13 +329,13 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
       show(
         n,
         f,
-        '방위표 이동',
+        tr('방위표 이동'),
         {
           kind: 'isoKey',
           x: n.x,
           y: n.y,
           d: path(foot, tip, left, right),
-          tip: '방위표를 이동합니다 · 화살촉으로 회전',
+          tip: tr('방위표를 이동합니다 · 화살촉으로 회전'),
           value: round(a) + '°',
         },
         keyDrag('north', n),
@@ -346,8 +347,8 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
       dial(
         f,
         tip,
-        '방위표 회전',
-        'Shift 15°씩 회전',
+        tr('방위표 회전'),
+        tr('Shift 15°씩 회전'),
         round(a) + '°',
         'rotate',
         a - 90,
@@ -359,8 +360,8 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
       dial(
         f,
         foot,
-        '방위표 높이',
-        '중심 기준으로 크기 조절',
+        tr('방위표 높이'),
+        tr('중심 기준으로 크기 조절'),
         round(n.height) + '',
         'stretch',
         a - 90,
@@ -372,8 +373,8 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
       dial(
         f,
         left,
-        '방위표 너비',
-        '가로 획 너비 조절',
+        tr('방위표 너비'),
+        tr('가로 획 너비 조절'),
         round(n.width ?? n.height * 0.55) + '',
         'width',
         a,
@@ -395,13 +396,13 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
       show(
         s,
         f,
-        '축척 이동',
+        tr('축척 이동'),
         {
           kind: 'isoKey',
           x: s.x,
           y: s.y,
           d: path(s, end),
-          tip: '막대를 끌어 이동 · 오른쪽 끝에서 길이 조절',
+          tip: tr('막대를 끌어 이동 · 오른쪽 끝에서 길이 조절'),
           value: s.text,
         },
         keyDrag('scaleBar', s),
@@ -411,13 +412,13 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
       show(
         { x: v.tx, y: v.baseline },
         f,
-        '축척 글자',
+        tr('축척 글자'),
         {
           kind: 'isoLabel',
           width: v.fs * Math.max(1, s.text.length * 0.63),
           height: v.fs,
           angle: 0,
-          tip: '더블클릭으로 축척 표기 수정',
+          tip: tr('더블클릭으로 축척 표기 수정'),
           value: s.text,
         },
         keyDrag('scaleBar', s),
@@ -427,8 +428,8 @@ export function isolineHandles(m: Field, base: Path, z = 1, focused?: string[]):
       dial(
         f,
         end,
-        '축척 막대 길이',
-        m.grid?.geo ? '거리 조절 · Shift 표준 거리' : '길이 조절 · Shift 10씩',
+        tr('축척 막대 길이'),
+        m.grid?.geo ? tr('거리 조절 · Shift 표준 거리') : tr('길이 조절 · Shift 10씩'),
         m.grid?.geo ? s.text : round(s.width) + '',
         'stretch',
         0,

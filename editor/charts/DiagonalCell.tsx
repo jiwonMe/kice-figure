@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useState, useRef, type PointerEvent } from 'react'
 import type { TableDiagonal } from '../../src/charts/table-types'
 import { diagonalOf, diagonalLayout } from '../../src/charts/table-diagonal'
@@ -88,7 +89,7 @@ export function DividerGrip({
           key={sign}
           role="slider"
           tabIndex={0}
-          aria-label={'머리글 ' + (sign === 1 ? '왼쪽' : '오른쪽') + ' 꺾임'}
+          aria-label={t('머리글 {0} 꺾임', (sign === 1 ? t('왼쪽') : t('오른쪽')))}
           aria-valuemin={0}
           aria-valuemax={42}
           aria-valuenow={+((draft ?? bend) * 100).toFixed(1)}
@@ -128,7 +129,7 @@ export function DividerGrip({
             )
           }}
         >
-          <title>양쪽 꺾임 조정 · Shift 5%씩 · Alt 자동</title>
+          <title>{t('양쪽 꺾임 조정 · Shift 5%씩 · Alt 자동')}</title>
           <circle r={9} fill="transparent" />
           <g stroke="#0d99ff" strokeWidth={1.4} fill="white" pointerEvents="none">
             <circle r={3.65} />
@@ -160,14 +161,14 @@ export function DiagonalTargets({ value }: { value: TableDiagonal }) {
         data-half="top"
         style={value.bend == null ? undefined : { clipPath: 'polygon(' + top + ')' }}
         data-slope={direction}
-        data-ui-hint="윗칸 더블클릭 · Tab으로 아랫칸 편집"
+        data-ui-hint={t('윗칸 더블클릭 · Tab으로 아랫칸 편집')}
       />
       <span
         aria-hidden="true"
         data-half="bottom"
         style={value.bend == null ? undefined : { clipPath: 'polygon(' + bottom + ')' }}
         data-slope={direction}
-        data-ui-hint="아랫칸 더블클릭 · Shift+Tab으로 윗칸 편집"
+        data-ui-hint={t('아랫칸 더블클릭 · Shift+Tab으로 윗칸 편집')}
       />
     </>
   )

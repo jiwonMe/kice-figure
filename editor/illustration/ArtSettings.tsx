@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchInput } from '@/components/ui/search-input'
 import { CheckBox } from '@/components/ui/check'
 import { SearchSelect } from '@/components/ui/search-select'
@@ -11,7 +12,7 @@ import { configuredApi, imageBase, type ArtConnection, type ArtProfile } from '.
 const protocols: Record<ArtWire, string> = {
   openrouter: 'OpenRouter Images',
   images: 'OpenAI Images',
-  chat: 'Chat Completions · 이미지 출력',
+  chat: t('Chat Completions · 이미지 출력'),
 }
 export function ArtSettings({ connection: c, close }: { connection: ArtConnection; close: () => void }) {
   const [p, update] = useState<ArtProfile>(() =>
@@ -65,7 +66,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
     try {
       await action()
     } catch (e) {
-      if ((e as Error)?.name !== 'AbortError') fail(e instanceof Error ? e.message : '연결을 확인하세요.')
+      if ((e as Error)?.name !== 'AbortError') fail(e instanceof Error ? e.message : t('연결을 확인하세요.'))
     } finally {
       wait(false)
     }
@@ -79,7 +80,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
     const match =
       entries.find((q) => q.id === p.model) ?? entries.find((q) => q.family === imageFamily(p.model)) ?? entries[0]
     if (match) update({ ...p, model: match.id, wire: p.auto ? match.wire : p.wire })
-    if (!entries.length) fail('서버에 표시되는 모델이 없습니다. 모델 ID를 직접 입력하세요.')
+    if (!entries.length) fail(t('서버에 표시되는 모델이 없습니다. 모델 ID를 직접 입력하세요.'))
   }
   const choices = models?.length
     ? models.map((q) => q.id)
@@ -106,46 +107,46 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
       onSubmit={(e) => {
         e.preventDefault()
         void task(async () => {
-          if (shared && p.base !== c.ai.base) throw Error('도판 AI 주소가 변경됐습니다. 연결을 다시 선택하세요.')
+          if (shared && p.base !== c.ai.base) throw Error(t('도판 AI 주소가 변경됐습니다. 연결을 다시 선택하세요.'))
           if (!shared) imageBase(p.base)
-          if (!p.model.trim()) throw Error('이미지 모델 ID를 입력하거나 목록에서 선택하세요.')
+          if (!p.model.trim()) throw Error(t('이미지 모델 ID를 입력하거나 목록에서 선택하세요.'))
           await c.save(p, same && !key ? undefined : key, remember)
           close()
         })
       }}
     >
       <header className="art-heading">
-        <button type="button" onClick={close} data-ui-hint="" aria-label="돌아가기">
+        <button type="button" onClick={close} data-ui-hint="" aria-label={t('돌아가기')}>
           <ArrowLeft />
         </button>
-        <h3>이미지 연결</h3>
+        <h3>{t('이미지 연결')}</h3>
       </header>
       <fieldset className="art-stack" disabled={busy}>
         {configuredApi(c.ai) ? (
           <label className="art-switch">
             <CheckBox checked={shared} onCheckedChange={toggleSource} />
-            도판 AI와 같은 API 주소·키 사용
+            {t('도판 AI와 같은 API 주소·키 사용')}
           </label>
         ) : (
-          <p>이미지 생성은 별도 API에서 처리합니다. ChatGPT 로그인은 도판·주석 편집에 사용할 수 있습니다.</p>
+          <p>{t('이미지 생성은 별도 API에서 처리합니다. ChatGPT 로그인은 도판·주석 편집에 사용할 수 있습니다.')}</p>
         )}
         {shared ? (
           <small>{p.base}</small>
         ) : (
           <>
-            <div className="art-pills" aria-label="서버 주소 채우기">
+            <div className="art-pills" aria-label={t('서버 주소 채우기')}>
               <button type="button" aria-pressed={p.base === openAIBase} onClick={() => preset('images')}>
-                OpenAI 서버
+                {t('OpenAI 서버')}
               </button>
               <button type="button" aria-pressed={p.base === routerBase} onClick={() => preset('openrouter')}>
-                OpenRouter 서버
+                {t('OpenRouter 서버')}
               </button>
             </div>
             <label>
               Base URL
               <input
                 type="url"
-                aria-label="이미지 Base URL"
+                aria-label={t('이미지 Base URL')}
                 aria-required
                 spellCheck={false}
                 value={p.base}
@@ -153,7 +154,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
               />
             </label>
             <label>
-              이미지 API 키
+              {t('이미지 API 키')}
               <input
                 type="password"
                 value={key ?? ''}
@@ -164,28 +165,28 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
                   type(e.target.value)
                   fail('')
                 }}
-                placeholder={same ? '연결된 키 유지' : 'API 키 입력'}
+                placeholder={same ? t('연결된 키 유지') : t('API 키 입력')}
               />
             </label>
             {!same || key ? (
               <label className="art-switch">
-                <CheckBox checked={remember} onCheckedChange={saveKey} />이 브라우저에 키 저장
+                <CheckBox checked={remember} onCheckedChange={saveKey} />{t('이 브라우저에 키 저장')}
               </label>
             ) : (
-              <small>{c.current.access?.remember ? '이 브라우저에 저장된 키 사용' : '이번 창에서만 사용'}</small>
+              <small>{c.current.access?.remember ? t('이 브라우저에 저장된 키 사용') : t('이번 창에서만 사용')}</small>
             )}
           </>
         )}
         <label>
-          요청 방식
+          {t('요청 방식')}
           <SearchSelect
-            aria-label="이미지 요청 방식"
+            aria-label={t('이미지 요청 방식')}
             value={p.auto ? 'auto' : p.wire}
             onValueChange={(next) =>
               change(next === 'auto' ? { auto: true } : { auto: false, wire: next as ArtWire })
             }
           >
-            <option value="auto">자동 · {protocols[p.wire]}</option>
+            <option value="auto">{t('자동 · {0}', protocols[p.wire])}</option>
             {Object.entries(protocols).map(([k, v]) => (
               <option key={k} value={k}>
                 {v}
@@ -193,7 +194,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
             ))}
           </SearchSelect>
         </label>
-        <div className="art-segment" aria-label="이미지 모델 종류">
+        <div className="art-segment" aria-label={t('이미지 모델 종류')}>
           <button
             type="button"
             aria-pressed={(match?.family ?? imageFamily(p.model)) === 'banana'}
@@ -210,33 +211,32 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
           </button>
         </div>
         <label>
-          이미지 모델 ID
+          {t('이미지 모델 ID')}
           <SearchInput
-            name="이미지 모델 ID"
-            listLabel={models?.length ? '서버의 모델' : '이미지 모델 예시'}
+            name={t('이미지 모델 ID')}
+            listLabel={models?.length ? t('서버의 모델') : t('이미지 모델 예시')}
             value={p.model}
             onValueChange={(model) => change({ model })}
             suggestions={choices}
-            placeholder="이미지 모델 ID 직접 입력"
+            placeholder={t('이미지 모델 ID 직접 입력')}
           />
         </label>
         <button type="button" className="art-subtle" onClick={() => void task(listModels)}>
           <RefreshCw />
-          서버 모델 목록 확인
+          {t('서버 모델 목록 확인')}
         </button>
         {!!models?.length && (
           <small>
-            {match ? '선택한 모델을 목록에서 확인했습니다.' : '직접 입력한 모델입니다. 목록에는 없습니다.'}
+            {match ? t('선택한 모델을 목록에서 확인했습니다.') : t('직접 입력한 모델입니다. 목록에는 없습니다.')}
           </small>
         )}
         <p>
-          저장한 키는 같은 Base URL에만 전송합니다. 도판 파일에는 포함되지 않습니다. 제공처별 이미지 생성 요금이
-          부과될 수 있습니다.
+          {t('저장한 키는 같은 Base URL에만 전송합니다. 도판 파일에는 포함되지 않습니다. 제공처별 이미지 생성 요금이 부과될 수 있습니다.')}
         </p>
       </fieldset>
       {error && <p role="alert">{error}</p>}
       <button className="art-primary" type="submit" disabled={busy}>
-        {busy ? <LoaderCircle className="art-spin" /> : <Check />}이미지 연결 저장
+        {busy ? <LoaderCircle className="art-spin" /> : <Check />}{t('이미지 연결 저장')}
       </button>
       {c.current.source === 'separate' && c.current.configured && (
         <button
@@ -253,7 +253,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
           }
         >
           <Trash2 />
-          {confirm ? '이미지 연결과 키 지우기 확인' : '이미지 연결 삭제'}
+          {confirm ? t('이미지 연결과 키 지우기 확인') : t('이미지 연결 삭제')}
         </button>
       )}
     </form>

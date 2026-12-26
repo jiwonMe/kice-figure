@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { ColumnChartMark as Chart } from '../../src/charts/column-types'
 import { labelBox } from '../../src/graphics/diagram-label'
 import { columnLayout, clamp, compact, stackedColumns } from '../../src/charts/column-geometry'
@@ -20,7 +21,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
   for (const { group, i, anchor, u, dx, dy, bars } of l.groups) {
     const path = [...base, 'groups', i],
       g = 'group:' + i
-    const name = group.label?.text || '범주 ' + (i + 1)
+    const name = group.label?.text || tr('범주 {0}', (i + 1))
     const fraction = group.at ?? (i + 0.5) / l.groups.length
     const showFor = [g]
     const percent = m.mode === 'percent'
@@ -60,7 +61,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
         bodies.push({
           ...center,
           focus,
-          label: text + ' 막대',
+          label: tr('{0} 막대', text),
           cursor: across,
           visual: { kind: 'columnBody', width: b.w, height: b.h, horizontal, value: cell.value, share },
           jointDrag,
@@ -75,7 +76,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
           ...b.at,
           jointDrag,
           focus,
-          label: text + (percent ? ' 비율 경계' : ' 값'),
+          label: text + (percent ? tr(' 비율 경계') : tr(' 값')),
           cursor: across,
           visual: {
             kind: 'valueEdge',
@@ -95,7 +96,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
       controls.push({
         ...p(b.along + (sign * barWidth) / 2, (high + low) / 2),
         focus,
-        label: text + ' 막대 너비',
+        label: tr('{0} 막대 너비', text),
         cursor: along,
         showFor: [focus],
         visual: { kind: 'columnWidth', horizontal, span: Math.abs(high - low), value: barWidth },
@@ -116,7 +117,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
             label.size,
             [...c, 'label'],
             focus,
-            text + ' 값 표기',
+            tr('{0} 값 표기', text),
             label.offset.x,
             label.offset.y,
           ),
@@ -129,7 +130,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
     controls.push({
       ...p(u, -Math.max(fs * 0.4, bottom)),
       focus: g,
-      label: name + ' 범주 위치',
+      label: tr('{0} 범주 위치', name),
       cursor: along,
       visual: { kind: 'columnGroup', horizontal, span: l.groupWidth, value: fraction },
       showFor: l.groups.length < 20 ? undefined : showFor,
@@ -144,7 +145,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
     })
     if (group.label)
       labels.push({
-        ...offsetGrip(group.label, anchor, fs, [...path, 'label'], g, name + ' 범주 이름', dx, dy),
+        ...offsetGrip(group.label, anchor, fs, [...path, 'label'], g, tr('{0} 범주 이름', name), dx, dy),
         showFor: undefined,
       })
   }
@@ -152,7 +153,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
     controls.push({
       ...b,
       focus: 'axes',
-      label: '범주 구분선 ' + (i + 1),
+      label: tr('범주 구분선 {0}', (i + 1)),
       cursor: across,
       visual: { kind: 'categoryNotch', horizontal, length },
       showFor: ['axes'],
@@ -166,7 +167,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
     controls.push({
       ...at,
       focus: 'cut',
-      label: '생략선 위치',
+      label: tr('생략선 위치'),
       cursor: across,
       visual: { kind: 'columnBreak', ...at, horizontal, value: m.cut.at, d: l.breaks.map((b) => b.d).join('') },
       drag: (x, y, shift) => [
@@ -184,7 +185,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
           fs,
           [...base, key],
           key,
-          key === 'title' ? '그래프 제목' : key === 'valueTitle' ? '수치축 제목' : '범주축 제목',
+          key === 'title' ? tr('그래프 제목') : key === 'valueTitle' ? tr('수치축 제목') : tr('범주축 제목'),
           offset.x,
           offset.y,
         ),
@@ -201,7 +202,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
             fs,
             [...base, 'ticks', i, 'label'],
             'tick:' + i,
-            '눈금 ' + (i + 1) + ' 표기',
+            tr('눈금 {0} 표기', (i + 1)),
             dx,
             dy,
           ),
@@ -212,7 +213,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
     x: m.width,
     y: -m.height,
     focus: 'chart',
-    label: '막대그래프 크기',
+    label: tr('막대그래프 크기'),
     cursor: 'nesw-resize',
     visual: { kind: 'frameCorner', w: m.width, h: m.height, left: false, top: true },
     drag: (x, y, shift) => {
@@ -243,7 +244,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
       x: x + width / 2,
       y: y + height / 2,
       focus: 'legend',
-      label: '막대 범례',
+      label: tr('막대 범례'),
       cursor: 'move',
       visual: { kind: 'columnLegend', width, height },
       drag,
@@ -253,7 +254,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
         x: x + w / 2,
         y,
         focus: 'series:' + j,
-        label: (s.label?.text || s.id) + ' 계열',
+        label: tr('{0} 계열', (s.label?.text || s.id)),
         cursor: 'move',
         visual: { kind: 'keySwatch', width: w, height: h, position: position + 1 },
         drag: (dx, dy, shift, free, alt) => {
@@ -272,7 +273,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
             fs,
             [...base, 'series', j, 'label'],
             'series:' + j,
-            (s.label.text || s.id) + ' 범례 이름',
+            tr('{0} 범례 이름', (s.label.text || s.id)),
           ),
           showFor: undefined,
         })
@@ -282,7 +283,7 @@ export function columnHandles(m: Chart, base: Path): Handle[] {
       x: x + width,
       y: y + height / 2,
       focus: 'legend',
-      label: '범례 너비',
+      label: tr('범례 너비'),
       cursor: 'ew-resize',
       showFor: ['legend'],
       visual: { kind: 'keyWidth', height, width },

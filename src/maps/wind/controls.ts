@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {windLayout} from "./geometry.js";
 import type {WindRose, WindStyle} from "./model.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
@@ -24,16 +25,16 @@ export function windControls(s: WindStyle, p: WindRose, at: Point, zoom: number)
   }
   add(0, 0, {
     part: "wind",
-    title: "풍향도",
-    hint: "위치만 이동 · Shift 축 고정 · Alt 관측소에 맞추기",
-    value: g.samples.length + "방위 · 합계 " + Number(windTotal(p).toFixed(2)) + "%",
+    title: tr("풍향도"),
+    hint: tr("위치만 이동 · Shift 축 고정 · Alt 관측소에 맞추기"),
+    value: tr("{0}방위 · 합계 {1}%", g.samples.length, Number(windTotal(p).toFixed(2))),
     cursor: "move",
     size: g.r * 2,
   });
   add(g.r + 11 / zoom, sizeAngle, {
     part: "windRadius",
-    title: "풍향도 반경",
-    hint: "끌어 크기 조절 · Alt 모든 관측소 통일",
+    title: tr("풍향도 반경"),
+    hint: tr("끌어 크기 조절 · Alt 모든 관측소 통일"),
     value: String(g.r),
     cursor: "nwse-resize",
     stem: 11,
@@ -41,8 +42,8 @@ export function windControls(s: WindStyle, p: WindRose, at: Point, zoom: number)
   if (g.inner * zoom >= 18)
     add(g.inner, zeroAngle, {
       part: "windZero",
-      title: "0% 기준원",
-      hint: "공통 중심 공백 조절 · Shift 5%씩",
+      title: tr("0% 기준원"),
+      hint: tr("공통 중심 공백 조절 · Shift 5%씩"),
       value: Math.round((g.inner / g.r) * 100) + "%",
       cursor: "nwse-resize",
     });
@@ -53,9 +54,9 @@ export function windControls(s: WindStyle, p: WindRose, at: Point, zoom: number)
     const sector = Math.round(q.angle / 45) % 4;
     add(d, q.angle, {
       part: "windValue",
-      title: q.name + "풍",
+      title: tr("{0}풍", tr(q.name)),
       value: q.value + "%",
-      hint: "드래그 · Shift 1%씩 · Alt 합계 유지 · 더블클릭 입력",
+      hint: tr("드래그 · Shift 1%씩 · Alt 합계 유지 · 더블클릭 입력"),
       tip: q.i,
       cursor: ["ns", "nesw", "ew", "nwse"][sector] + "-resize",
       stem: (d - q.r) * zoom,

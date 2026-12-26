@@ -1,3 +1,4 @@
+import { t as tr } from '../src/i18n/index'
 import { TableScope } from './charts/table/TableScope'
 import { Desktop, importFiles } from './desktop/Desktop'
 import { insertPaper } from '../src/workspace/paper-group'
@@ -139,7 +140,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     redo = useRef<Frame[]>([]),
     merge = useRef({ key: '', time: 0 })
   const display =
-    reference?.caption && file === reference.name + '-재현' ? reference.caption + ' · 재현' : desk.title(file)
+    reference?.caption && file === reference.name + tr('-재현') ? tr('{0} · 재현', reference.caption) : desk.title(file)
   useEffect(() => {
     const mobile = matchMedia('(max-width: 759px)')
     const wide = matchMedia('(min-width: 950px)')
@@ -164,7 +165,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     const next = initialReference(image)
     if (fresh) {
       const page = { width: image.width, height: image.height }
-      void open(image.name + '-재현', Promise.resolve({ ...blank, page }), next)
+      void open(tr('{0}-재현', image.name), Promise.resolve({ ...blank, page }), next)
     } else {
       refer(next)
       browse(false)
@@ -426,14 +427,14 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       workspaceEvent('reuse')
       void change(result.doc, id, '', state.hidden, undefined, '', { id })
     } catch (e) {
-      warn(e instanceof Error ? e.message : '요소를 불러오지 못했습니다.')
+      warn(e instanceof Error ? e.message : tr('요소를 불러오지 못했습니다.'))
     }
   }
   const selectionTools = useSelection({
     arrange,
     place: placeSaved,
     store: (ids) => {
-      const name = ids.length > 1 ? '새 그룹' : label(node(state.doc, ids[0]), Number(ids[0].split('.').at(-1)))
+      const name = ids.length > 1 ? tr('새 그룹') : label(node(state.doc, ids[0]), Number(ids[0].split('.').at(-1)))
       askStore({ doc: state.doc, ids, hidden: state.hidden, title: name })
     },
     copied: desk.clipboard,
@@ -798,7 +799,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         type="file"
         accept=".json,.kicedraw,.dsl"
         multiple
-        aria-label="JSON 파일 열기"
+        aria-label={tr('JSON 파일 열기')}
         onChange={(e) => {
           const files = Array.from(e.target.files ?? [])
           e.target.value = ''
@@ -822,7 +823,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
             const mark = await imageMark(f, state.drawing)
             if (token === version.current) add(mark)
           } catch {
-            warn('PNG, JPEG 또는 WebP 이미지를 열 수 없습니다.')
+            warn(tr('PNG, JPEG 또는 WebP 이미지를 열 수 없습니다.'))
           }
         }}
       />
@@ -1112,8 +1113,8 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
           }}
         >
           <DialogContent className="sm:max-w-3xl">
-            <DialogTitle>Figure JSON 편집</DialogTitle>
-            <DialogDescription>전체 도판 · {file}</DialogDescription>
+            <DialogTitle>{tr('Figure JSON 편집')}</DialogTitle>
+            <DialogDescription>{tr('전체 도판 · {0}', file)}</DialogDescription>
             <textarea className="code" spellCheck={false} value={code} onChange={(e) => edit(e.target.value)} />
             <Button
               onClick={() => {
@@ -1124,7 +1125,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                 }
               }}
             >
-              적용
+              {tr('적용')}
             </Button>
             {message}
           </DialogContent>
@@ -1133,9 +1134,9 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       {code === undefined && message}
       {drafts.status === 'failure' && !error && code === undefined && !preview && (
         <div className="alert save-warning" role="alert">
-          <span>자동 저장에 실패했습니다. 이 탭을 닫기 전에 도판을 파일로 보관하세요.</span>
-          <button onClick={saveJSON}>JSON 받기</button>
-          <button onClick={() => void drafts.save()}>다시 저장</button>
+          <span>{tr('자동 저장에 실패했습니다. 이 탭을 닫기 전에 도판을 파일로 보관하세요.')}</span>
+          <button onClick={saveJSON}>{tr('JSON 받기')}</button>
+          <button onClick={() => void drafts.save()}>{tr('다시 저장')}</button>
         </div>
       )}
     </MapProvider>
@@ -1163,7 +1164,7 @@ function App() {
       {desk.error && (
         <div className="alert" role="alert">
           {desk.error}
-          <button aria-label="오류 닫기" onClick={() => desk.warn('')}>
+          <button aria-label={tr('오류 닫기')} onClick={() => desk.warn('')}>
             <X />
           </button>
         </div>

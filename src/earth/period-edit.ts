@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {PeriodChartMark, PeriodRow} from "./period-types.js";
 import {periodLayout} from "./period-geometry.js";
 import {address, type Sheet} from "../workspace/sheet.js";
@@ -128,7 +129,7 @@ export function removePeriodPart(m: PeriodChartMark, key: string) {
   return next;
 }
 export function resizeDomain(m: PeriodChartMark, min: number, max: number) {
-  if (max <= min) throw RangeError("끝값은 시작값보다 커야 합니다.");
+  if (max <= min) throw RangeError(tr('끝값은 시작값보다 커야 합니다.'));
   const next = structuredClone(m),
     first = m.min ?? 0;
   const map = (v: number) => min + (max - min) * ((v - first) / (m.max - first));
@@ -169,7 +170,7 @@ export function moveBoundary(m: PeriodChartMark, i: number, j: number, target: n
 export function periodSheet(m: PeriodChartMark, i: number, base: Path): Sheet {
   const {periods} = periodLayout(m).rows[i];
   return {
-    headers: ["시작", "끝", "구간 표기", "채움색"],
+    headers: [tr("시작"), tr("끝"), tr("구간 표기"), tr("채움색")],
     rows: periods.map(({p, from, to, final}) => [
       {value: from, locked: true},
       {value: to, locked: final},
@@ -185,7 +186,7 @@ export function periodSheet(m: PeriodChartMark, i: number, base: Path): Sheet {
             p = rows[i].periods[y];
           if (!p || x < 1 || x > 3) return;
           if (x === 1 && !periods[y].final) {
-            if (!value.trim() || !Number.isFinite(Number(value))) throw Error(address(y, x) + "에 숫자를 입력하세요.");
+            if (!value.trim() || !Number.isFinite(Number(value))) throw Error(tr('{0}에 숫자를 입력하세요.', address(y, x)));
             p.end = Number(value);
           }
           if (x === 2) p.label = {...p.label, text: value};
@@ -198,7 +199,7 @@ export function periodSheet(m: PeriodChartMark, i: number, base: Path): Sheet {
       try {
         periodLayout({...m, rows});
       } catch {
-        throw Error("경계는 시간축의 시작과 끝 사이에서 순서대로 커져야 합니다.");
+        throw Error(tr('경계는 시간축의 시작과 끝 사이에서 순서대로 커져야 합니다.'));
       }
       return [[[...base, "rows"], rows]];
     },

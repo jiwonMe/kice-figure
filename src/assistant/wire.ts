@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {Completion, ModelChoice, Wire} from "./protocol.js";
 type Packet = Record<string, any>;
 export class ProviderError extends Error {
@@ -15,36 +16,36 @@ export function providerProblem(status: number, code = "") {
   if (status === 429 || /quota|(?:usage|rate)_limit/i.test(code))
     return new ProviderError(
       "limit",
-      "사용량이나 요청 한도에 도달했습니다. 사용량을 확인한 뒤 다시 시도하세요.",
+      t('사용량이나 요청 한도에 도달했습니다. 사용량을 확인한 뒤 다시 시도하세요.'),
       status,
     );
   if (status === 401 || status === 403 || /auth|login_required/i.test(code))
-    return new ProviderError("login", "인증이나 모델 사용 권한을 확인해 주세요.", status);
+    return new ProviderError("login", t('인증이나 모델 사용 권한을 확인해 주세요.'), status);
   if (status === 404 || /model_not_found/.test(code))
-    return new ProviderError("request", "서버 주소와 모델 이름을 확인해 주세요.", status);
+    return new ProviderError("request", t('서버 주소와 모델 이름을 확인해 주세요.'), status);
   if (status === 413 || /context_length|max_tokens|length_limit|too_large/.test(code))
     return new ProviderError(
       "request",
-      "입력이 너무 큽니다. 참고 도판 수를 줄이거나 레이어를 골라 다시 시도하세요.",
+      t('입력이 너무 큽니다. 참고 도판 수를 줄이거나 레이어를 골라 다시 시도하세요.'),
       status,
     );
   if (/response_format|text\.format|json_schema|json_object|structured_outputs/i.test(code))
     return new ProviderError(
       "request",
-      "서버가 요청한 응답 형식을 거절했습니다. AI 연결 설정에서 응답 형식을 ‘프롬프트만 사용’으로 바꿔 주세요.",
+      t('서버가 요청한 응답 형식을 거절했습니다. AI 연결 설정에서 응답 형식을 ‘프롬프트만 사용’으로 바꿔 주세요.'),
       status,
     );
   if (/image|vision|modalit/i.test(code))
-    return new ProviderError("image", "이미지를 입력받는 모델로 변경해 주세요.", status);
+    return new ProviderError("image", t('이미지를 입력받는 모델로 변경해 주세요.'), status);
   if (status >= 500)
-    return new ProviderError("unavailable", "AI 서버가 응답하지 않습니다. 잠시 후 다시 시도하세요.", status);
+    return new ProviderError("unavailable", t('AI 서버가 응답하지 않습니다. 잠시 후 다시 시도하세요.'), status);
   if (status >= 400)
     return new ProviderError(
       "request",
-      "요청이 거절되었습니다. API 방식과 이미지 입력 지원 여부를 확인하세요. (HTTP " + status + ")",
+      t('요청이 거절되었습니다. API 방식과 이미지 입력 지원 여부를 확인하세요. (HTTP {0})', status),
       status,
     );
-  return new ProviderError("response", "모델이 응답을 완료하지 못했습니다. 설정을 확인한 뒤 다시 시도하세요.", status);
+  return new ProviderError("response", t('모델이 응답을 완료하지 못했습니다. 설정을 확인한 뒤 다시 시도하세요.'), status);
 }
 export function parseModels(obj: Packet, plan = false): ModelChoice[] {
   const data = plan ? obj?.models : (obj?.data ?? obj?.models);
@@ -77,7 +78,7 @@ function packet(s: string): Packet {
     const obj = JSON.parse(s);
     if (obj && typeof obj === "object") return obj;
   } catch {}
-  throw new ProviderError("response", "서버 응답이 올바른 JSON 형식이 아닙니다.");
+  throw new ProviderError("response", t('서버 응답이 올바른 JSON 형식이 아닙니다.'));
 }
 export async function checkResponse(response: Response) {
   if (response.ok) return;
@@ -89,7 +90,7 @@ export async function checkResponse(response: Response) {
   throw providerProblem(response.status, code);
 }
 const incomplete = () =>
-  new ProviderError("interrupted", "모델 답변이 도중에 끊겼습니다. 마지막으로 확인한 버전은 유지됩니다.");
+  new ProviderError("interrupted", t('모델 답변이 도중에 끊겼습니다. 마지막으로 확인한 버전은 유지됩니다.'));
 /** Consume SSE split across arbitrary byte boundaries, including partial UTF-8.
  * Progress only exposes a character count. Never surface reasoning events. */
 export async function readCompletion(
@@ -136,7 +137,7 @@ export async function readCompletion(
       answer = finalText(record) || answer;
       terminal = true;
     }
-    if (answer.length > 360000) throw new ProviderError("response", "답변이 너무 깁니다. 수정 범위를 줄여주세요.");
+    if (answer.length > 360000) throw new ProviderError("response", t('답변이 너무 깁니다. 수정 범위를 줄여주세요.'));
     if (answer.length !== before) progress?.(answer.length);
   }
   let buffer = "",
@@ -163,7 +164,7 @@ export async function readCompletion(
     while (!ended) {
       const {value, done} = await reader.read();
       bytes += value?.length ?? 0;
-      if (bytes > 5_000_000) throw new ProviderError("response", "응답 크기가 제한을 넘었습니다.");
+      if (bytes > 5_000_000) throw new ProviderError("response", t('응답 크기가 제한을 넘었습니다.'));
       buffer += decoder.decode(value, {stream: !done});
       if (stream === undefined && buffer.trimStart().length) stream = !/^[\[{]/.test(buffer.trimStart());
       if (stream) {
@@ -185,7 +186,7 @@ export async function readCompletion(
   if (!answer.trim())
     throw new ProviderError(
       "response",
-      "모델에서 도판 답변을 받지 못했습니다. 이미지와 텍스트를 지원하는 모델을 선택해 주세요.",
+      t('모델에서 도판 답변을 받지 못했습니다. 이미지와 텍스트를 지원하는 모델을 선택해 주세요.'),
     );
   return {text: answer, ...(input ? {input} : {}), ...(output ? {output} : {})};
 }

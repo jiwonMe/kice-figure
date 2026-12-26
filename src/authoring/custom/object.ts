@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {PresetFactory} from "../../assistant/patch.js";
 import type {FigureGroupMark, FigureMark} from "../../types.js";
 import {assertFigureSchema} from "../../validate.js";
@@ -22,7 +23,7 @@ export function isLinked(mark: unknown): mark is LinkedGroup {
 function draw(spec: ToolSpec, create?: PresetFactory) {
   const t = customTool(spec, "user:object", create);
   const panel = t.prepare({}).paint([]);
-  ensure(panel.width <= 8190 && panel.height <= 8190, "요소 크기를 줄여 주세요.");
+  ensure(panel.width <= 8190 && panel.height <= 8190, tr('요소 크기를 줄여 주세요.'));
   return {spec: t.spec, panel};
 }
 function group(panel: Panel, s: number): FigureGroupMark {
@@ -76,7 +77,7 @@ export function linkedObject(source: ToolSpec, center?: Point, page?: Size, crea
 }
 
 export function redrawGroup(current: LinkedGroup, source: ToolSpec, create?: PresetFactory) {
-  ensure(!current.locked, "잠금을 해제한 뒤 다시 시도하세요.");
+  ensure(!current.locked, tr('잠금을 해제한 뒤 다시 시도하세요.'));
   const {spec: before, scale} = current.parameters;
   const old = draw(before, create).panel;
   const {spec, panel} = draw(source, create);
@@ -84,7 +85,7 @@ export function redrawGroup(current: LinkedGroup, source: ToolSpec, create?: Pre
   const update = current.encode?.update;
   const move = (a: "x" | "y", d: number) => {
     const c = update?.[a] as {value?: number} | undefined;
-    ensure(!c || typeof c.value === "number", "위치가 다른 값에 연결되어 있습니다.");
+    ensure(!c || typeof c.value === "number", tr('위치가 다른 값에 연결되어 있습니다.'));
     return {value: (c?.value ?? 0) + (d * scale) / 2};
   };
   const mark = check({

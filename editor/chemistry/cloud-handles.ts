@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { PointCloudMark } from '../../src/chemistry/cloud-types'
 import { cloudLayout } from '../../src/chemistry/cloud-geometry'
 import { directionOf } from '../../src/graphics/diagram-vector'
@@ -17,7 +18,7 @@ export function cloudHandles(m: PointCloudMark, base: Path) {
     const { q, at, angle, project, count } = g,
       { x, y, rx, ry } = q
     const focus = 'layer:' + i,
-      title = '분포 ' + (i + 1),
+      title = tr('분포 {0}', (i + 1)),
       p = [...base, 'layers', i]
     const showFor = layers.length === 1 ? ['', 'diagram', focus] : [focus]
     const move: Drag = (dx, dy) => [
@@ -33,7 +34,7 @@ export function cloudHandles(m: PointCloudMark, base: Path) {
       visual: { kind: 'cloudLayer', rx, ry, angle, count, pair: q.profile === 'pair' && !q.samples },
       drag: move,
     })
-    if (q.label) notes.push(offsetGrip(q.label, g.label, fs, [...p, 'label'], focus, title + ' 표기', 0, fs * 0.8))
+    if (q.label) notes.push(offsetGrip(q.label, g.label, fs, [...p, 'label'], focus, tr('{0} 표기', title), 0, fs * 0.8))
     for (const horizontal of [true, false]) {
       const value = horizontal ? rx : ry
       // Spread controls use the diagonals and avoid the three coordinate arrows.
@@ -47,7 +48,7 @@ export function cloudHandles(m: PointCloudMark, base: Path) {
       }
       controls.push({
         ...a,
-        label: title + (horizontal ? ' 가로 반경' : ' 세로 반경'),
+        label: title + (horizontal ? tr(' 가로 반경') : tr(' 세로 반경')),
         focus,
         showFor,
         cursor: 'grab',
@@ -73,7 +74,7 @@ export function cloudHandles(m: PointCloudMark, base: Path) {
       focus,
       showFor,
       cursor: 'grab',
-      label: title + ' 회전',
+      label: tr('{0} 회전', title),
       visual: { kind: 'rotate', angle: -initial, value: angle },
       grab: turn,
       drag: turn(0, 0),
@@ -90,7 +91,7 @@ export function cloudHandles(m: PointCloudMark, base: Path) {
         ...a,
         focus,
         showFor,
-        label: title + ' 퍼짐',
+        label: tr('{0} 퍼짐', title),
         cursor: 'grab',
         visual: { kind: 'cloudSpread', x: x - a.x, y: y - a.y, rx: rx * v, ry: ry * v, angle, value: v },
         drag: (dx, dy) => {
@@ -104,10 +105,10 @@ export function cloudHandles(m: PointCloudMark, base: Path) {
   for (const { q, i, b, normal } of axes) {
     const focus = 'axis:' + i,
       p = [...base, 'axes', i],
-      title = '좌표축 ' + (i + 1)
+      title = tr('좌표축 {0}', (i + 1))
     tips.push({
       ...b,
-      label: title + ' 끝점',
+      label: tr('{0} 끝점', title),
       focus,
       cursor: 'grab',
       visual: { kind: 'cloudAxis', angle: q.angle, length: q.length, back: q.back ?? 0 },
@@ -120,11 +121,11 @@ export function cloudHandles(m: PointCloudMark, base: Path) {
       },
     })
     if (q.label)
-      notes.push(offsetGrip(q.label, b, fs, [...p, 'label'], focus, title + ' 표기', normal.x, normal.y))
+      notes.push(offsetGrip(q.label, b, fs, [...p, 'label'], focus, tr('{0} 표기', title), normal.x, normal.y))
   }
   if (m.caption)
     notes.push({
-      ...offsetGrip(m.caption, caption, fs, [...base, 'caption'], 'caption', '점 분포 제목', 0, fs * 0.89),
+      ...offsetGrip(m.caption, caption, fs, [...base, 'caption'], 'caption', tr('점 분포 제목'), 0, fs * 0.89),
       showFor: undefined,
     })
   return [...bodies, ...controls, ...tips, ...notes]

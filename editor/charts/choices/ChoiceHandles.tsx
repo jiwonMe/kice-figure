@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useRef, useState, type PointerEvent, type MouseEvent } from 'react'
 import { GripVertical } from 'lucide-react'
 import type { TableMark } from '../../../src/charts/table-types'
@@ -49,7 +50,7 @@ function Slider({
       className="choice-slider"
       data-live={preview != null || undefined}
       style={{ left: (x + ((preview ?? value) - value) / gain) * z, top: y * z }}
-      data-ui-hint="" aria-description={title + ' · 좌우로 끌기 · Shift 5 단위'}
+      data-ui-hint="" aria-description={t('{0} · 좌우로 끌기 · Shift 5 단위', title)}
       aria-label={title}
       role="slider"
       aria-valuemin={0}
@@ -125,8 +126,8 @@ export function ChoiceHandles({ mark: m, grid, z, selected, move, pick, context,
             key={row}
             type="button"
             className="choice-move"
-            aria-label={label + ' 선택지 이동'}
-            data-ui-hint="" aria-description={label + ' 선택지 · 끌어서 순서 변경 · Alt+↑↓'}
+            aria-label={t('{0} 선택지 이동', label)}
+            data-ui-hint="" aria-description={t('{0} 선택지 · 끌어서 순서 변경 · Alt+↑↓', label)}
             data-moving={drag?.rows.includes(row) || undefined}
             style={{ left: x * z, top: y * z, height: Math.max(8, h), width: Math.max(18, numberSize * z + 6) }}
             aria-pressed={selected.includes(row)}
@@ -196,7 +197,7 @@ export function ChoiceHandles({ mark: m, grid, z, selected, move, pick, context,
           style={{ left: -(gap + numberSize) * z, top: grid.ys[drag.to + (drag.to > drag.rows[0] ? 1 : 0)] * z }}
         >
           <span>
-            {drag.rows.length > 1 ? drag.rows.length + '개 선택지' : numbers[drag.row - first].label} 이동
+            {t('{0} 이동', drag.rows.length > 1 ? t('{0}개 선택지', drag.rows.length) : numbers[drag.row - first].label)}
           </span>
         </div>
       )}
@@ -204,7 +205,7 @@ export function ChoiceHandles({ mark: m, grid, z, selected, move, pick, context,
         <Slider
           x={-gap}
           y={first ? y : -13 / z}
-          title="선택지 번호 간격"
+          title={t('선택지 번호 간격')}
           value={gap}
           z={z}
           gain={-1}
@@ -215,7 +216,7 @@ export function ChoiceHandles({ mark: m, grid, z, selected, move, pick, context,
         <Slider
           x={line?.x2 ?? grid.xs[1] / 2}
           y={y + offset}
-          title="머리글 밑줄 길이"
+          title={t('머리글 밑줄 길이')}
           value={width}
           z={z}
           gain={0.5}

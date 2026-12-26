@@ -1,3 +1,4 @@
+import {t as tr} from "../i18n/index.js";
 import {detail, event, limit, q, range} from "./common.js";
 import type {Model} from "./model.js";
 
@@ -20,8 +21,8 @@ export const foundations = {
         const displaced = x * edge ** 3 / 100, measured = read(water + displaced), change = measured - read(water);
         return [displaced, measured, mass, x === 100 && change > 0 ? mass / change : 0];
       },
-      note: (x, v) => x < 100 ? "완전히 잠기면 물체의 부피를 구할 수 있습니다." :
-        v[3] ? "질량을 두 눈금의 차로 나누면 밀도가 됩니다." : "두 눈금이 같습니다. 최소 눈금을 더 작게 해 보세요.",
+      note: (x, v) => x < 100 ? tr("완전히 잠기면 물체의 부피를 구할 수 있습니다.") :
+        v[3] ? tr("질량을 두 눈금의 차로 나누면 밀도가 됩니다.") : tr("두 눈금이 같습니다. 최소 눈금을 더 작게 해 보세요."),
     };
   },
   sampling({frequency, amplitude, rate, bits}) {
@@ -38,8 +39,8 @@ export const foundations = {
         const v = (bin + 0.5) * step - amplitude;
         return [wave(t), v, Math.abs(v - wave(t)), i + 1];
       },
-      note: () => rate <= 2 * frequency ? "한 주기에 두 번 이하로 측정해 원래 파형을 구별하기 어렵습니다." :
-        "한 주기에 평균 " + detail(rate / frequency) + "번 측정합니다. 두 점 사이에는 직전 값이 유지됩니다.",
+      note: () => rate <= 2 * frequency ? tr("한 주기에 두 번 이하로 측정해 원래 파형을 구별하기 어렵습니다.") :
+        tr("한 주기에 평균 {0}번 측정합니다. 두 점 사이에는 직전 값이 유지됩니다.", detail(rate / frequency)),
     };
   },
   spectrum({source, element, sigma}) {
@@ -53,8 +54,8 @@ export const foundations = {
         const nearest = comparison.reduce((a, b) => Math.abs(x - a) <= Math.abs(x - b) ? a : b);
         return [1 - 0.87 * profile(x, star), profile(x, comparison), nearest, Math.min(...star.map(s => Math.abs(s - nearest)))];
       },
-      note: (_, v) => detail(v[2], 2) + " nm의 " + elements[element] + " 방출선" +
-        (v[3] === 0 ? "이 별빛의 흡수선과 일치합니다." : "과 같은 파장에 흡수선이 없습니다."),
+      note: (_, v) => v[3] === 0 ? tr("{0} nm의 {1} 방출선이 별빛의 흡수선과 일치합니다.", detail(v[2], 2), tr(elements[element])) :
+        tr("{0} nm의 {1} 방출선과 같은 파장에 흡수선이 없습니다.", detail(v[2], 2), tr(elements[element])),
     };
   },
   conductivity({material, gap, area}) {
@@ -66,10 +67,10 @@ export const foundations = {
         const voltage = x / (1 + conductance * 50 / 1000), current = voltage * conductance;
         return [current, current ** 2 * 50 / 1000, voltage, conductance];
       },
-      note: x => !x ? "전압이 0이므로 전류가 흐르지 않습니다." : [
+      note: x => !x ? tr("전압이 0이므로 전류가 흐르지 않습니다.") : tr([
         "물속의 양이온과 음이온이 반대 방향으로 이동합니다.", "설탕은 물에 녹아도 대부분 분자로 존재합니다.",
         "증류수에는 전류를 운반하는 이온이 매우 적습니다.", "고체 소금의 이온은 격자에 묶여 있습니다.", "고체 설탕에는 자유롭게 움직이는 전하가 거의 없습니다.",
-      ][material],
+      ][material]),
     };
   },
 } satisfies Record<string, Model>;

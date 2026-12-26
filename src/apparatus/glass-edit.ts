@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {GlasswareMark, GlassContainer, GlassKind} from "./glass-types.js";
 import {glassLayout, flaskKind, type GlassFrame} from "./glass-geometry.js";
 import {naturalPart, removeNaturalPart} from "../earth/natural-edit.js";
@@ -160,10 +161,10 @@ export function glassSheet(m: GlasswareMark, base: Path) {
     (vessels) => {
       for (const q of vessels) {
         if (q.width <= 0 || q.height <= 0 || (q.depth !== undefined && q.depth <= 0))
-          throw Error("치수는 양수로 입력하세요.");
+          throw Error(tr('치수는 양수로 입력하세요.'));
         if (q.kind === "bulb") q.height = q.width;
         if (q.level !== undefined && (q.level < 0 || q.level > 1))
-          throw Error("수위는 0부터 1까지의 비율로 입력하세요.");
+          throw Error(tr('수위는 0부터 1까지의 비율로 입력하세요.'));
       }
     },
   );

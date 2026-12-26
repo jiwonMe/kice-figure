@@ -1,3 +1,4 @@
+import { t, localeTag } from '../../src/i18n/index'
 import { PaintPanel } from './categories/PaintPanel'
 import { captionFonts } from '../../src/maps/caption-style'
 import { SearchSelect } from '@/components/ui/search-select'
@@ -55,7 +56,7 @@ import { MapAppearance } from './MapAppearance'
 
 export function SymbolChoice({ s }: { s: Studio }) {
   return (
-    <SearchSelect aria-label="기호 형식" value={s.kind} onValueChange={s.sequence}>
+    <SearchSelect aria-label={t('기호 형식')} value={s.kind} onValueChange={s.sequence}>
       {sequences.map(([key, text]) => (
         <option key={key} value={key}>
           {text}
@@ -106,7 +107,7 @@ function OrderList({ s }: { s: Studio }) {
             <small>{i + 1}</small>
             <button
               onClick={() => s.select([id])}
-              data-ui-hint="" aria-description={s.title(id, true) + ' 선택 · Alt ↑/↓ 순서 변경'}
+              data-ui-hint="" aria-description={t('{0} 선택 · Alt ↑/↓ 순서 변경', s.title(id, true))}
               onKeyDown={(e) => {
                 if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
                   e.preventDefault()
@@ -117,7 +118,7 @@ function OrderList({ s }: { s: Studio }) {
               {s.title(id, true)}
             </button>
             {s.label(id) && <b>{s.label(id)}</b>}
-            <button data-ui-hint="" aria-label={s.title(id) + ' 제외'} onClick={() => s.select(s.ids.filter((key) => key !== id))}>
+            <button data-ui-hint="" aria-label={t('{0} 제외', s.title(id))} onClick={() => s.select(s.ids.filter((key) => key !== id))}>
               <X />
             </button>
           </div>
@@ -132,22 +133,22 @@ function ProofList({ s }: { s: Studio }) {
   const rows = s.symbols.map((id) => [s.label(id)!, s.title(id, true), s.rows.get(id)?.value ?? ''])
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText([['기호', '지명', '값'], ...rows].map((c) => c.join('\t')).join('\n'))
+      await navigator.clipboard.writeText([[t('기호'), t('지명'), t('값')], ...rows].map((c) => c.join('\t')).join('\n'))
       show(true)
     } catch {
-      s.notify('클립보드에 접근할 수 없습니다. 지명 목록을 드래그해 복사하세요.')
+      s.notify(t('클립보드에 접근할 수 없습니다. 지명 목록을 드래그해 복사하세요.'))
     }
   }
   return (
     <section className="ms-section ms-proof">
       <h3>
         <ScanLine />
-        기호와 지명 <small>{rows.length}</small>
-        <button data-ui-hint="" aria-label="기호와 지명 표 복사" disabled={!rows.length} onClick={() => void copy()}>
+        {t('기호와 지명 ')}<small>{rows.length}</small>
+        <button data-ui-hint="" aria-label={t('기호와 지명 표 복사')} disabled={!rows.length} onClick={() => void copy()}>
           {copied ? <Check /> : <Copy />}
         </button>
       </h3>
-      <small>파란 지명은 검수 화면에서만 보입니다. ‘학생용’에서 최종 도판을 확인하세요.</small>
+      <small>{t('파란 지명은 검수 화면에서만 보입니다. ‘학생용’에서 최종 도판을 확인하세요.')}</small>
       <div className="ms-proof-list" onPointerLeave={() => s.highlight('')}>
         {s.symbols.map((id, i) => {
           const issue = s.issues.get(id)?.join(', ')
@@ -162,7 +163,7 @@ function ProofList({ s }: { s: Studio }) {
               <b>{rows[i][0]}</b>
               <span>
                 {rows[i][1]}
-                {(issue || !s.byId.has(id)) && <small>{issue || '도곽 밖'}</small>}
+                {(issue || !s.byId.has(id)) && <small>{issue || t('도곽 밖')}</small>}
               </span>
               <small>{rows[i][2]}</small>
             </button>
@@ -172,7 +173,7 @@ function ProofList({ s }: { s: Studio }) {
       {s.issues.size > 0 && (
         <button className="ms-field" onClick={() => s.arrange(true)}>
           <WandSparkles />
-          전체 기호 위치 정리
+          {t('전체 기호 위치 정리')}
         </button>
       )}
     </section>
@@ -188,13 +189,13 @@ function RegionStyle({ s }: { s: Studio }) {
     <section className="ms-section">
       <h3>
         <Pipette />
-        지역 음영
+        {t('지역 음영')}
         <button
           className="ms-link"
           disabled={s.regions.every((id) => s.rows.get(id)?.fill === undefined)}
           onClick={() => s.style({ fill: undefined })}
         >
-          {s.m.classes ? '구간 색상' : '없음'}
+          {s.m.classes ? t('구간 색상') : t('없음')}
         </button>
       </h3>
       <div className="ms-palette">
@@ -202,7 +203,7 @@ function RegionStyle({ s }: { s: Studio }) {
           <button
             key={fill}
             data-ui-hint=""
-            aria-label={'음영 ' + i}
+            aria-label={t('음영 {0}', i)}
             aria-pressed={color === fill}
             style={{ background: fill, color: i > 3 ? 'white' : '#292929' }}
             onClick={() => s.style({ fill })}
@@ -211,7 +212,7 @@ function RegionStyle({ s }: { s: Studio }) {
           </button>
         ))}
         <Swatch
-          label="사용자 지정 색"
+          label={t('사용자 지정 색')}
           color={color ?? '#aaaaff'}
           change={(fill) => s.style({ fill }, 'region-color')}
         />
@@ -219,11 +220,11 @@ function RegionStyle({ s }: { s: Studio }) {
       <div className="ms-row">
         <Toggle checked={!!uniform('radius')} change={(v) => s.style({ radius: v ? mapRound(size * 0.16) : 0 })}>
           <CircleDot />
-          중심점
+          {t('중심점')}
         </Toggle>
         {!!uniform('radius') && (
           <Measure
-            name="반경"
+            name={t('반경')}
             min={0}
             value={first!.radius!}
             onChange={(radius, key) => s.style({ radius }, key)}
@@ -240,7 +241,7 @@ function RegionStyle({ s }: { s: Studio }) {
           return edges.length ? (
             <button key={mode} className="ms-field" onClick={() => s.border.open('divisions', edges)}>
               <ScanLine />
-              {mode === 'between' ? '선택 지역 사이 경계 편집' : '선택 지역 외곽 경계 편집'}
+              {mode === 'between' ? t('선택 지역 사이 경계 편집') : t('선택 지역 외곽 경계 편집')}
               <small>{edges.length}</small>
             </button>
           ) : null
@@ -248,7 +249,7 @@ function RegionStyle({ s }: { s: Studio }) {
       {s.m.type === 'worldMap' && s.regions.length > 1 && !!s.border.fromRegions(s.regions).length && (
         <button className="ms-field" onClick={() => s.border.open('borders', s.border.fromRegions(s.regions))}>
           <ScanLine />
-          선택국 사이 국경선 편집
+          {t('선택국 사이 국경선 편집')}
         </button>
       )}
       {s.m.type === 'worldMap' && !s.m.divisions && (
@@ -257,20 +258,20 @@ function RegionStyle({ s }: { s: Studio }) {
             <div className="ms-scope-actions">
               <button
                 className="ms-field"
-                data-ui-hint="" aria-description="선택한 국가만 남깁니다. 다른 국가의 데이터는 보관됩니다."
+                data-ui-hint="" aria-description={t('선택한 국가만 남깁니다. 다른 국가의 데이터는 보관됩니다.')}
                 onClick={() => s.showOnly(s.regions)}
               >
                 <ScanLine />
-                선택 국가만 표시
+                {t('선택 국가만 표시')}
               </button>
               <button
                 className="ms-field"
-                aria-label="선택 국가 숨기기"
-                data-ui-hint="" aria-description="이 국가들만 숨깁니다. 다른 지역과 저장한 표시는 유지됩니다."
+                aria-label={t('선택 국가 숨기기')}
+                data-ui-hint="" aria-description={t('이 국가들만 숨깁니다. 다른 지역과 저장한 표시는 유지됩니다.')}
                 onClick={() => s.background(s.regions, true)}
               >
                 <EyeOff />
-                숨기기
+                {t('숨기기')}
               </button>
             </div>
           )}
@@ -297,18 +298,18 @@ function Labels({ s }: { s: Studio }) {
     <section className="ms-section">
       <h3>
         <Type />
-        기호와 지명
+        {t('기호와 지명')}
         {has && (
-          <button data-ui-hint="" aria-label="기호 비우기" onClick={() => s.change(changeLabels(m, ids, () => ({ label: '' })))}>
+          <button data-ui-hint="" aria-label={t('기호 비우기')} onClick={() => s.change(changeLabels(m, ids, () => ({ label: '' })))}>
             <Eraser />
           </button>
         )}
       </h3>
       {tag && !one?.row.card && (
         <LabelField
-          label="선택 기호"
+          label={t('선택 기호')}
           multiline
-          placeholder="기호나 지명 입력 · Shift+Enter 줄바꿈"
+          placeholder={t('기호나 지명 입력 · Shift+Enter 줄바꿈')}
           value={s.label(tag) ?? ''}
           change={(label) => s.change(changeLabels(m, ids, () => ({ label })))}
         />
@@ -318,20 +319,20 @@ function Labels({ s }: { s: Studio }) {
       <MapCardPanel s={s} />
       <div className="ms-row">
         <SymbolChoice s={s} />
-        <button className="ms-primary" onClick={() => s.mark()} data-ui-hint="" aria-description="선택 순서대로 기호를 배치합니다">
+        <button className="ms-primary" onClick={() => s.mark()} data-ui-hint="" aria-description={t('선택 순서대로 기호를 배치합니다')}>
           <ListOrdered />
-          기호 넣기
+          {t('기호 넣기')}
         </button>
       </div>
       <div className="ms-row">
         {canName && (
           <button className="ms-field" onClick={() => s.mark(ids, 'name')}>
-            지명 넣기
+            {t('지명 넣기')}
           </button>
         )}
         <button className="ms-field" disabled={!has} onClick={() => s.arrange()}>
           <WandSparkles />
-          겹침 정리
+          {t('겹침 정리')}
         </button>
       </div>
       {has && (
@@ -355,21 +356,21 @@ function Labels({ s }: { s: Studio }) {
               }
             >
               <ArrowUpRight />
-              지시선
+              {t('지시선')}
             </Toggle>
             <button
               className="ms-field"
               onClick={() => s.change(changeLabels(m, ids, () => ({ dx: 0, dy: 0, leader: false })))}
             >
               <AlignCenter />
-              가운데
+              {t('가운데')}
             </button>
           </div>
           {allLeaders && <RegionLeaders s={s} />}
           {ids.every((id) => !focus(id)?.row.card) && (
             <div className="ms-duo">
               <SearchSelect
-                aria-label="지도 글꼴"
+                aria-label={t('지도 글꼴')}
                 value={one?.row.labelFont ?? 'auto'}
                 onValueChange={(v) => {
                   const labelFont = captionFonts.find((face) => face === v)
@@ -379,14 +380,14 @@ function Labels({ s }: { s: Studio }) {
                   )
                 }}
               >
-                <option value="auto">기본 글꼴</option>
-                <option value="gothic">고딕</option>
-                <option value="gothic-native">고딕 · 원래 폭</option>
-                <option value="serif">명조</option>
-                <option value="math">수학 기호</option>
+                <option value="auto">{t('기본 글꼴')}</option>
+                <option value="gothic">{t('고딕')}</option>
+                <option value="gothic-native">{t('고딕 · 원래 폭')}</option>
+                <option value="serif">{t('명조')}</option>
+                <option value="math">{t('수학 기호')}</option>
               </SearchSelect>
               <Measure
-                name="줄 간격"
+                name={t('줄 간격')}
                 unit="%"
                 min={50}
                 max={400}
@@ -404,7 +405,7 @@ function Labels({ s }: { s: Studio }) {
           )}
           <div className="ms-row">
             <Swatch
-              label="기호 글자색"
+              label={t('기호 글자색')}
               color={one?.row.labelFill ?? '#101010'}
               change={(labelFill) =>
                 s.change(
@@ -415,7 +416,7 @@ function Labels({ s }: { s: Studio }) {
               }
             />
             <Measure
-              name="글자 크기"
+              name={t('글자 크기')}
               value={one?.size ?? size}
               onChange={(fontSize, k) =>
                 s.change(
@@ -428,7 +429,7 @@ function Labels({ s }: { s: Studio }) {
           </div>
           <div className="ms-row">
             <Measure
-              name="흰 테두리"
+              name={t('흰 테두리')}
               min={0}
               max={30}
               value={one?.row.haloWidth ?? (one?.pin ? 0 : (one?.size ?? size) * 0.17)}
@@ -442,7 +443,7 @@ function Labels({ s }: { s: Studio }) {
             />
             {allLeaders && (
               <Measure
-                name="지시선 굵기"
+                name={t('지시선 굵기')}
                 min={0.1}
                 max={20}
                 value={one?.row.leaderWidth ?? 0.85}
@@ -457,7 +458,7 @@ function Labels({ s }: { s: Studio }) {
             )}
             {s.points.length > 0 && s.points.length === ids.length && (
               <Measure
-                name="글자 회전"
+                name={t('글자 회전')}
                 min={-180}
                 max={180}
                 step={1}
@@ -493,16 +494,16 @@ export function MapInspector({ s }: { s: Studio }) {
   const plane = m.type === 'worldMap' && !!coordinateGrid(m)
   return (
     <aside className="ms-right">
-      <button className="ms-minor" aria-label="속성 패널 닫기" onClick={() => s.side('canvas')}>
+      <button className="ms-minor" aria-label={t('속성 패널 닫기')} onClick={() => s.side('canvas')}>
         <X />
       </button>
       {s.mode === 'proof' && <ProofList s={s} />}
       {s.mode === 'print' && (
         <section className="ms-section">
-          <h3>학생용 미리보기</h3>
-          <p>글자와 경계가 또렷한지 확인하세요. 편집용 표시와 조작점은 보이지 않습니다.</p>
+          <h3>{t('학생용 미리보기')}</h3>
+          <p>{t('글자와 경계가 또렷한지 확인하세요. 편집용 표시와 조작점은 보이지 않습니다.')}</p>
           <button className="ms-field" onClick={() => s.setMode('edit')}>
-            편집으로 돌아가기
+            {t('편집으로 돌아가기')}
           </button>
         </section>
       )}
@@ -510,11 +511,10 @@ export function MapInspector({ s }: { s: Studio }) {
         <section className="ms-section">
           <button className="ms-field" onClick={() => s.openSection(true)}>
             <Mountain />
-            지형 단면도 만들기
+            {t('지형 단면도 만들기')}
           </button>
           <p>
-            지점 간 거리 약 {s.section.distance.toLocaleString('ko-KR', { maximumFractionDigits: 4 })} km · 고도
-            자료 입력
+            {t('지점 간 거리 약 {0} km · 고도 자료 입력', s.section.distance.toLocaleString(localeTag(), { maximumFractionDigits: 4 }))}
           </p>
         </section>
       )}
@@ -528,7 +528,7 @@ export function MapInspector({ s }: { s: Studio }) {
             <section className="ms-section">
               <button className="ms-field" onClick={() => s.paint.open()}>
                 <Pipette />
-                색과 무늬 편집 · {m.categories.groups.length}개 분류
+                {t('색과 무늬 편집 · {0}개 분류', m.categories.groups.length)}
               </button>
             </section>
           )}
@@ -538,15 +538,15 @@ export function MapInspector({ s }: { s: Studio }) {
           {s.tool === 'stamp' && (
             <section className="ms-section ms-stamping">
               <h3>
-                다음 기호 <b>{s.next}</b>
+                {t('다음 기호 ')}<b>{s.next}</b>
               </h3>
               <SymbolChoice s={s} />
               <Toggle checked={s.paintOnStamp} change={s.stampFill}>
-                지역도 함께 칠하기
+                {t('지역도 함께 칠하기')}
               </Toggle>
               <button className="ms-field" onClick={() => s.setTool('select')}>
                 <Check />
-                기호 찍기 완료
+                {t('기호 찍기 완료')}
               </button>
             </section>
           )}
@@ -556,8 +556,8 @@ export function MapInspector({ s }: { s: Studio }) {
             <>
               <section className="ms-section ms-selection">
                 <h3>
-                  {ids.length === 1 ? s.title(ids[0], true) : ids.length + '곳 선택'}
-                  <button onClick={() => s.select([])} data-ui-hint="" aria-description="선택 해제" aria-label="지도 선택 해제">
+                  {ids.length === 1 ? s.title(ids[0], true) : t('{0}곳 선택', ids.length)}
+                  <button onClick={() => s.select([])} data-ui-hint="" aria-description={t('선택 해제')} aria-label={t('지도 선택 해제')}>
                     <X />
                   </button>
                 </h3>
@@ -570,23 +570,23 @@ export function MapInspector({ s }: { s: Studio }) {
                 {s.canEnclose && (
                   <button className="ms-field" onClick={s.enclose}>
                     <CircleDashed />
-                    점선으로 묶기
+                    {t('점선으로 묶기')}
                   </button>
                 )}
                 {s.canSheet && (
                   <button className="ms-field" disabled={!s.atlas.ready} onClick={() => s.worksheet(true)}>
                     <Table2 />
-                    지도와 자료표 만들기
+                    {t('지도와 자료표 만들기')}
                   </button>
                 )}
                 {s.canCompare && (
                   <button className="ms-field" disabled={!s.atlas.ready} onClick={() => s.choices(true)}>
                     <Columns3 />
-                    비교 보기 만들기
+                    {t('비교 보기 만들기')}
                   </button>
                 )}
                 {ids.length > 1 && <OrderList s={s} />}
-                {ids.length > 1 && <small>왼쪽 손잡이를 끌면 기호를 넣을 순서가 바뀝니다.</small>}
+                {ids.length > 1 && <small>{t('왼쪽 손잡이를 끌면 기호를 넣을 순서가 바뀝니다.')}</small>}
               </section>
               {s.regions.length > 0 && <RegionStyle s={s} />}
               {s.points.length > 0 && <WindPanel s={s} />}
@@ -600,7 +600,7 @@ export function MapInspector({ s }: { s: Studio }) {
                 onClick={() => s.remove()}
               >
                 <Trash2 />
-                선택한 표시 지우기
+                {t('선택한 표시 지우기')}
               </button>
             </>
           ) : (
@@ -609,31 +609,30 @@ export function MapInspector({ s }: { s: Studio }) {
               <section className="ms-section">
                 {plane ? (
                   <>
-                    <h3>좌표로 지점 표시</h3>
+                    <h3>{t('좌표로 지점 표시')}</h3>
                     <p>
-                      좌표망을 눌러 지점을 찍으세요. 눈금 글자는 끌어서 옮기거나 두 번 클릭해 바꿀 수 있습니다.
+                      {t('좌표망을 눌러 지점을 찍으세요. 눈금 글자는 끌어서 옮기거나 두 번 클릭해 바꿀 수 있습니다.')}
                     </p>
                     <button className="ms-primary" onClick={() => s.setTool('point')}>
-                      지점 찍기 · P
+                      {t('지점 찍기 · P')}
                     </button>
                   </>
                 ) : (
                   <>
-                    <h3>지역 표시</h3>
+                    <h3>{t('지역 표시')}</h3>
                     <p>
-                      지도를 누르거나 왼쪽에서 지명을 검색하세요. 여러 곳을 선택해 기호와 음영을 한 번에 넣을 수
-                      있습니다.
+                      {t('지도를 누르거나 왼쪽에서 지명을 검색하세요. 여러 곳을 선택해 기호와 음영을 한 번에 넣을 수 있습니다.')}
                     </p>
                     <button className="ms-primary" onClick={() => s.setTool('stamp')}>
                       <ListOrdered />
-                      순서대로 기호 찍기
+                      {t('순서대로 기호 찍기')}
                     </button>
                   </>
                 )}
                 {s.symbols.length > 0 && (
                   <button className="ms-field" onClick={() => s.arrange(true)}>
                     <WandSparkles />
-                    전체 기호 위치 정리
+                    {t('전체 기호 위치 정리')}
                   </button>
                 )}
               </section>
@@ -654,11 +653,11 @@ export function MapInspector({ s }: { s: Studio }) {
             <details className="ms-accordion">
               <summary>
                 <ChevronDown />
-                기호 관리<small>{s.symbols.length}개</small>
+                {t('기호 관리')}<small>{t('{0}개', s.symbols.length)}</small>
               </summary>
               <section className="ms-section">
                 <button className="ms-field" disabled={!s.symbols.length} onClick={() => s.select(s.symbols)}>
-                  기호 모두 선택
+                  {t('기호 모두 선택')}
                 </button>
                 <button
                   className="ms-field"
@@ -672,7 +671,7 @@ export function MapInspector({ s }: { s: Studio }) {
                     )
                   }
                 >
-                  지역 기호 위치 초기화
+                  {t('지역 기호 위치 초기화')}
                 </button>
               </section>
             </details>

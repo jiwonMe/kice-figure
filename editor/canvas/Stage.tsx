@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { useIllustrations, asPlate } from '../illustration/IllustrationProvider'
 import { useLab } from '../physics/suspension/LabProvider'
 import { CanvasLab } from '../physics/suspension/CanvasLab'
@@ -906,7 +907,7 @@ export function Stage({
   function batchGesture(x: number, y: number) {
     const drag = layerMotion(doc, t.ids)
     if (!drag) {
-      warn('선택한 레이어 중 데이터로 위치가 결정되는 항목이 있어 함께 이동할 수 없습니다.')
+      warn(tr('선택한 레이어 중 데이터로 위치가 결정되는 항목이 있어 함께 이동할 수 없습니다.'))
       return
     }
     gesture.current = translation(x, y, t.ids, drag)
@@ -1156,7 +1157,7 @@ export function Stage({
     if (index === null && e.altKey && (picked || inBatch)) {
       const ids = inBatch ? t.ids : [picked]
       if (!layerMotion(doc, ids)) {
-        warn('위치가 데이터에 연결된 레이어는 끌어 복제할 수 없습니다. 복제 메뉴를 사용하세요.')
+        warn(tr('위치가 데이터에 연결된 레이어는 끌어 복제할 수 없습니다. 복제 메뉴를 사용하세요.'))
         return
       }
       gesture.current = {
@@ -1792,10 +1793,10 @@ export function Stage({
             <CanvasExperiment key={id + ':' + (table.parameters.spec.state.position ?? table.parameters.spec.state.time)}
               group={table} svg={svg} id={id} update={update} />}
           {editableMath && (
-            <button className="math-edit-button" type="button" aria-label="수학 작도 편집" data-ui-hint=""
+            <button className="math-edit-button" type="button" aria-label={tr('수학 작도 편집')} data-ui-hint=""
               onClick={() => math.edit(table as MathDiagramMark, markPath(id), math.selected[0])}>
               <DraftingCompass aria-hidden />
-              <span>작도</span>
+              <span>{tr('작도')}</span>
             </button>
           )}
           {editableMath && <PointBrowser key={id} mark={table as MathDiagramMark} z={z} />}
@@ -1818,10 +1819,10 @@ export function Stage({
         !plot.active &&
         (t.framing ? (
           <div className="float draw-hint layer-frame-hint" onPointerDown={(e) => e.stopPropagation()}>
-            <strong>크기 조절</strong>
-            <span>모서리 드래그 · Alt 중심 기준</span>
-            <button onClick={t.toggleFrame} data-ui-hint="" aria-description="레이어 편집으로 돌아가기 (Esc)">
-              완료
+            <strong>{tr('크기 조절')}</strong>
+            <span>{tr('모서리 드래그 · Alt 중심 기준')}</span>
+            <button onClick={t.toggleFrame} data-ui-hint="" aria-description={tr('레이어 편집으로 돌아가기 (Esc)')}>
+              {tr('완료')}
             </button>
           </div>
         ) : (
@@ -1834,10 +1835,10 @@ export function Stage({
       {wire.drawing && !wire.isOpen && (
         <div className="wire-hint float">
           <Cable size={15} />
-          <span>{wire.pending ? '다음 점을 클릭 · Enter로 끝내기' : '클릭 또는 드래그로 도선 그리기'}</span>
-          <span>우클릭으로 소자 추가</span>
+          <span>{wire.pending ? tr('다음 점을 클릭 · Enter로 끝내기') : tr('클릭 또는 드래그로 도선 그리기')}</span>
+          <span>{tr('우클릭으로 소자 추가')}</span>
           <button type="button" onClick={() => setTool('select')}>
-            완료
+            {tr('완료')}
           </button>
         </div>
       )}

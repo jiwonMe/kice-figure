@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {GlassBurette, GlassContainer, GlasswareMark} from "./glass-types.js";
 import type {OffsetLabel} from "../graphics/diagram-label.js";
 import type {DiagramPoint} from "../graphics/diagram-types.js";
@@ -93,8 +94,8 @@ export function glassFrame(q: GlassContainer, fs: number, sw: number) {
   if (q.measure?.part === "bed" && !q.bed) throw Error("The dimension must refer to an existing bed");
   const insulated = kind === "calorimeter";
   if (insulated && (q.bed || q.addition || q.burette))
-    throw Error("열량계의 뚜껑과 함께 퇴적층, 첨가물, 뷰렛은 사용할 수 없습니다.");
-  if (!insulated && q.thermal) throw Error("온도계와 젓개는 열량계에 설치해 주세요.");
+    throw Error(tr('열량계의 뚜껑과 함께 퇴적층, 첨가물, 뷰렛은 사용할 수 없습니다.'));
+  if (!insulated && q.thermal) throw Error(tr('온도계와 젓개는 열량계에 설치해 주세요.'));
   const beaker = kind === "beaker",
     tube = kind === "tube",
     dish = kind === "dish";

@@ -1,10 +1,11 @@
+import { t } from '../../../src/i18n/index'
 import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from 'react'
 import { dialsFor } from '../../../src/math/dials'
 import { referencePoints } from '../usePointMotions'
 import { useActiveVariables } from '../PointInspector'
 import { Slider } from '../../components/ui/slider'
 import { Numeric } from '../../properties/PropertyControls'
-import type { NumberMode } from '../../properties/DialAccessories'
+import { numberMode, type NumberMode } from '../../properties/DialAccessories'
 import type { MathDraft } from '../useMathDraft'
 import { previewMath, type Output } from '../math-runtime'
 import { usePreviewQueue } from '../usePreviewQueue'
@@ -16,6 +17,9 @@ type Control = {
   commit: (next: Change, key?: string) => void
   target: string
 }
+
+/** Dial names stay Korean as identifiers. Variables carry their own name. */
+const dialName = (name: string) => (name.startsWith('변수 ') ? t('변수 {0}', name.slice(3)) : t(name))
 
 const NumberEdits = createContext<Control | null>(null)
 const Dials = createContext<ReturnType<typeof dialsFor> | null>(null)
@@ -104,9 +108,9 @@ export function StudioNumber({
   }
   const number = (
     <Numeric
-      name={name}
-      chip={chip}
-      dial={dial}
+      name={dialName(name)}
+      chip={chip && t(chip)}
+      dial={dial ?? numberMode(name, bounds)}
       value={live ?? value}
       bounds={bounds}
       allowFraction
@@ -121,7 +125,7 @@ export function StudioNumber({
     <div className="ms-track">
       {number}
       <Slider
-        aria-label={name + ' 슬라이더'}
+        aria-label={t('{0} 슬라이더', dialName(name))}
         data-escape-local=""
         min={bounds[0]}
         max={bounds[1]}

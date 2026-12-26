@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import {gridCells,paintCells} from '../../src/maps/grid/edit'
 import type {GridMapMark} from '../../src/maps/grid/types'
 import type { WireRange } from '../../src/circuits/circuit-edit'
@@ -164,13 +165,13 @@ export function disjoint(doc: Document, groups: Change[][]): Change[] {
     const id = JSON.stringify(p),
       prev = result.get(id)
     if (prev && JSON.stringify(prev[1]) !== JSON.stringify(b))
-      throw Error('서로 연결된 조작점입니다. 기준이 되는 요소를 하나씩 조절하세요.')
+      throw Error(t('서로 연결된 조작점입니다. 기준이 되는 요소를 하나씩 조절하세요.'))
     result.set(id, [p, b])
   }
   for (const changes of groups) for (const [p, v] of changes) walk(p, at(doc, p), v)
   for (const [, [p]] of result)
     for (let i = 1; i < p.length; i++)
-      if (result.has(JSON.stringify(p.slice(0, i)))) throw Error('같은 구조를 바꾸는 조작점은 따로 조절하세요.')
+      if (result.has(JSON.stringify(p.slice(0, i)))) throw Error(t('같은 구조를 바꾸는 조작점은 따로 조절하세요.'))
   return [...result.values()]
 }
 

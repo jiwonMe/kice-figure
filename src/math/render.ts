@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {
   checkSuneungDsl,
   exportSvgFromString,
@@ -21,21 +22,21 @@ export class ConstructionError extends Error {
     super(
       errors
         .slice(0, 4)
-        .map((q) => (q.line > 0 ? q.line + "행 · " : "") + (q.objectId ? q.objectId + " · " : "") + q.message)
+        .map((q) => (q.line > 0 ? t("{0}행", q.line) + " · " : "") + (q.objectId ? q.objectId + " · " : "") + q.message)
         .join("\n"),
     );
   }
 }
 export function settings(m: MathDiagramMark) {
-  if (m.dsl.length > maxSourceLength) throw Error("수학 도면의 원문은 60,000자까지 지원합니다.");
-  if (!(m.width > 0 && Number.isFinite(m.width))) throw Error("수학 도면의 너비를 확인하세요.");
+  if (m.dsl.length > maxSourceLength) throw Error(t('수학 도면의 원문은 60,000자까지 지원합니다.'));
+  if (!(m.width > 0 && Number.isFinite(m.width))) throw Error(t('수학 도면의 너비를 확인하세요.'));
   const source = readSource(m.dsl),
     mm = checkWidth(source.mm);
   const renderer = unquote(source.meta.get("mathRenderer")?.value) || "upmath";
-  if (renderer !== "mathjax" && renderer !== "upmath") throw Error("수식 조판은 upmath 또는 mathjax를 선택하세요.");
+  if (renderer !== "mathjax" && renderer !== "upmath") throw Error(t('수식 조판은 upmath 또는 mathjax를 선택하세요.'));
   const options: Options = {printPreset: "suneung", outputWidthMm: mm, includeBackground: false, hatchAsLines: true};
   if (source.frame && source.frame.height / source.frame.width > 30)
-    throw Error("도면이 너무 깁니다. 프레임 비율을 조정하세요.");
+    throw Error(t('도면이 너무 깁니다. 프레임 비율을 조정하세요.'));
   const resolved = resolveRelations(source);
   return {
     source: resolved,
@@ -62,7 +63,7 @@ function result(
   const {width} = m;
   const height = (width * out.height) / out.width;
   if (!(height > 0 && Number.isFinite(height) && height / width <= 31))
-    throw Error("프레임의 가로세로 비율을 확인하세요.");
+    throw Error(t('프레임의 가로세로 비율을 확인하세요.'));
   const {items, labels, svg} = vectors(
     out.svg,
     width,

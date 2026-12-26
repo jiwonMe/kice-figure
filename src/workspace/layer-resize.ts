@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import {trackWidth} from "../graphics/route-stroke.js";
 import {scaleMap} from "../maps/map-size.js";
 import type {MapObject} from "../maps/map-places.js";
@@ -235,7 +236,7 @@ function changeMark(m: RecordNode, sx: number, sy: number, offset: Point) {
 export function placeInFrame<T extends RecordNode>(m:T,from:LayerBox,to:LayerBox,origin:Point):T {
   const sx=to.w/from.w, sy=to.h/from.h;
   if (!mode(m) || ![sx,sy,to.x,to.y].every(num) || sx <= 0 || Math.abs(sx-sy)>1e-5)
-    throw new RangeError("이 레이어는 크기를 맞춰 배치할 수 없습니다.");
+    throw new RangeError(t('이 레이어는 크기를 맞춰 배치할 수 없습니다.'));
   const copy=structuredClone(m);
   changeMark(copy,sx,sy,resizeOffset(from,to,origin));
   return copy;

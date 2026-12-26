@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { DialPad } from 'dialkit'
 import { useRef, type ReactNode } from 'react'
 type Axis = [number, number, number, number]
@@ -26,7 +27,7 @@ export function CoordinatePad({
       <div className="coordinate-values">{children}</div>
       <div
         className="coordinate-surface"
-        data-ui-hint={name + ' · 두 축 동시 조절 · Shift 축 고정 · Home 초기화'}
+        data-ui-hint={t('{0} · 두 축 동시 조절 · Shift 축 고정 · Home 초기화', name)}
         onPointerDownCapture={(e) => {
           if (e.button === 0 && e.isPrimary) gesture.current = 'drag-pad-' + performance.now()
         }}

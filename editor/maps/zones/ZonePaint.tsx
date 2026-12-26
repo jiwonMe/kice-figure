@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { inkAngle } from '../../../src/drawing/pattern-motifs'
 import { coordinateGrid } from '../../../src/maps/coordinate-grid'
 import type { MapObject } from '../../../src/maps/map-places'
@@ -43,12 +44,12 @@ export function ZonePaint({
   return (
     <>
       <SelectControl
-        label="영역 경계"
+        label={t('영역 경계')}
         value={mixed('mode') ? 'mixed' : (row.mode ?? 'curve')}
         options={[
-          ...(mixed('mode') ? [{ value: 'mixed', label: '혼합' }] : []),
-          { value: 'curve', label: '곡선' },
-          { value: 'straight', label: '직선' },
+          ...(mixed('mode') ? [{ value: 'mixed', label: t('혼합') }] : []),
+          { value: 'curve', label: t('곡선') },
+          { value: 'straight', label: t('직선') },
         ]}
         onChange={(v) => {
           if (v === 'curve' || v === 'straight') patch({ mode: v })
@@ -56,12 +57,12 @@ export function ZonePaint({
       />
       {!(m.type === 'worldMap' && coordinateGrid(m)) && (
         <SelectControl
-          label="채울 범위"
+          label={t('채울 범위')}
           value={mixed('clip') ? 'mixed' : (row.clip ?? 'land')}
           options={[
-            ...(mixed('clip') ? [{ value: 'mixed', label: '혼합' }] : []),
-            { value: 'land', label: '해안선 안쪽' },
-            { value: 'none', label: '바다 포함' },
+            ...(mixed('clip') ? [{ value: 'mixed', label: t('혼합') }] : []),
+            { value: 'land', label: t('해안선 안쪽') },
+            { value: 'none', label: t('바다 포함') },
           ]}
           onChange={(v) => {
             if (v === 'none' || v === 'land') patch({ clip: v })
@@ -69,62 +70,62 @@ export function ZonePaint({
         />
       )}
       <PaintField
-        name="영역 채우기"
+        name={t('영역 채우기')}
         mixed={mixed('fill')}
         value={zoneFill(row)}
         change={(fill, key) => patch({ fill: fill === 'none' ? 'transparent' : fill }, key)}
       />
       <Numeric
-        name="채움 불투명도 (%)"
+        name={t('채움 불투명도 (%)')}
         value={Math.round((row.fillOpacity ?? 1) * 100)}
         bounds={[0, 100, 1]}
-        chip={mixed('fillOpacity') ? '혼합' : undefined}
+        chip={mixed('fillOpacity') ? t('혼합') : undefined}
         change={(v, key) => patch({ fillOpacity: v === 100 ? undefined : v / 100 }, key)}
       />
       <PatternSwatches value={p?.kind} onPick={fields.pick} />
       {mixed('pattern') && (
-        <p className="science-help">여러 무늬가 섞여 있습니다. 견본을 누르면 모두 같은 무늬로 바뀝니다.</p>
+        <p className="science-help">{t('여러 무늬가 섞여 있습니다. 견본을 누르면 모두 같은 무늬로 바뀝니다.')}</p>
       )}
       {p && (
         <>
           {p.kind === 'tile' && <TileEditor value={p} radius={fields.r} save={(pattern) => patch({ pattern })} />}
           <Numeric
-            name="무늬 간격"
+            name={t('무늬 간격')}
             value={p.spacing}
             bounds={[min, Math.max(120, min, p.spacing), 0.05]}
             change={(v, k) => fields.change('spacing', v, k)}
           />
           <Numeric
-            name="무늬 각도"
+            name={t('무늬 각도')}
             value={inkAngle(p)}
             bounds={[-360, 360, 0.1]}
             change={(v, k) => fields.change('angle', v, k)}
           />
           <PaintField
-            name="무늬 색"
+            name={t('무늬 색')}
             value={p.color ?? '#111111'}
             change={(color, k) => patch({ pattern: { ...p, color } }, k)}
           />
         </>
       )}
       <Numeric
-        name="영역 번짐"
+        name={t('영역 번짐')}
         value={row.feather ?? 0}
         bounds={[0, 120, 0.1]}
-        chip={mixed('feather') ? '혼합' : undefined}
+        chip={mixed('feather') ? t('혼합') : undefined}
         change={(v, key) => patch({ feather: v || undefined }, key)}
       />
       <PaintField
-        name="영역 외곽선"
+        name={t('영역 외곽선')}
         mixed={mixed('stroke')}
         value={row.stroke ?? '#222222'}
         change={(stroke, key) => patch({ stroke, strokeWidth: stroke === 'none' ? 0 : zoneWidth(row) || 1 }, key)}
       />
       <Numeric
-        name="외곽 굵기"
+        name={t('외곽 굵기')}
         value={zoneWidth(row)}
         bounds={[0, 120, 0.1]}
-        chip={mixed('strokeWidth') ? '혼합' : undefined}
+        chip={mixed('strokeWidth') ? t('혼합') : undefined}
         change={(strokeWidth, k) => patch({ strokeWidth }, k)}
       />
     </>

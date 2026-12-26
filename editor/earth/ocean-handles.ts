@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { resizeOcean } from '../../src/earth/ocean-edit'
 import type { OceanWaveMark, OceanAnchor } from '../../src/earth/ocean-types'
 import { oceanLayout } from '../../src/earth/ocean-geometry'
@@ -33,7 +34,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
       trace,
       knots: points,
       tangents,
-    } = curveHandles(knots, [...base, field], field, bed ? '해저면' : '해수면', {
+    } = curveHandles(knots, [...base, field], field, bed ? tr('해저면') : tr('해수면'), {
       parent: bed ? 'bottom' : 'surface',
       ordered: true,
       lockedEnds: !bed,
@@ -49,7 +50,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
     lines.push({
       ...q,
       focus: 'surface',
-      label: '수면 위상 이동',
+      label: tr('수면 위상 이동'),
       cursor: 'ew-resize',
       visual: { kind: 'curveTrace', d: curvePath(surface.knots), ...q },
       drag: (u, _, lock) => [[[...base, 'crest'], round(c + (lock ? (Math.round((u / L) * 4) * L) / 4 : u))]],
@@ -74,7 +75,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
     markers.push({
       ...a,
       focus: 'surface',
-      label: '해파 진폭',
+      label: tr('해파 진폭'),
       cursor: 'ns-resize',
       visual: { kind: 'waveHeight', height: r, sign },
       drag: (_, v) => [[[...base, 'amplitude'], Math.max(0.1, round(r + sign * v))]],
@@ -85,7 +86,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
       x: grip,
       y: r + fs * 0.84,
       focus: 'surface',
-      label: '해파 파장',
+      label: tr('해파 파장'),
       cursor: 'ew-resize',
       showFor: ['', 'surface'],
       visual: { kind: 'wavePeriod', length: L, sign: n },
@@ -101,7 +102,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
     x: w / 2,
     y: d,
     focus: 'depth',
-    label: '수심',
+    label: tr('수심'),
     cursor: 'ns-resize',
     visual: { kind: 'track', length: w },
     drag: (_, v) => [[base, resizeOcean(m, w, Math.max(1, round(d + v)))]],
@@ -110,7 +111,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
     x: w,
     y: d,
     focus: 'depth',
-    label: '단면 크기',
+    label: tr('단면 크기'),
     cursor: 'nwse-resize',
     visual: { kind: 'corner' },
     drag: (u, v) => {
@@ -124,7 +125,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
       y: -(m.sky ?? 2 * r),
       cursor: 'move',
       focus: 'surface',
-      label: '해파 도판 이동',
+      label: tr('해파 도판 이동'),
       visual: { kind: 'track', length: w },
       drag: move,
     })
@@ -135,7 +136,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
     nodes.push({
       ...p,
       focus,
-      label: '물 입자 ' + item.id,
+      label: tr('물 입자 {0}', item.id),
       cursor: 'ew-resize',
       visual: {
         kind: 'waterParticle',
@@ -159,7 +160,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
     lines.push({
       ...center,
       focus,
-      label: '입자 궤적 ' + item.id,
+      label: tr('입자 궤적 {0}', item.id),
       cursor: 'move',
       visual: { kind: 'orbit', rx: o.rx, ry: o.ry, rotation: 0 },
       drag: change,
@@ -174,7 +175,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
         y: center.y + (vertical ? k * radius : 0),
         showFor: [focus],
         focus,
-        label: item.id + (vertical ? ' 세로 반지름' : ' 가로 반지름'),
+        label: item.id + (vertical ? tr(' 세로 반지름') : tr(' 가로 반지름')),
         cursor: vertical ? 'ns-resize' : 'ew-resize',
         visual: {
           kind: 'semiaxis',
@@ -202,7 +203,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
       heads.push({
         ...tip,
         focus,
-        label: item.id + ' 궤도 방향',
+        label: tr('{0} 궤도 방향', item.id),
         cursor: 'grab',
         visual: { kind: 'direction', value: head, angle: turn },
         click: [
@@ -213,7 +214,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
       })
     }
     if (item.label)
-      labels.push(offsetGrip(item.label, p, fs, [...path, 'label'], focus, item.id + ' 입자 표기', 0, -fs * 1.15))
+      labels.push(offsetGrip(item.label, p, fs, [...path, 'label'], focus, tr('{0} 입자 표기', item.id), 0, -fs * 1.15))
     if (item.trackLabel)
       labels.push(
         offsetGrip(
@@ -222,7 +223,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
           fs,
           [...path, 'trackLabel'],
           focus,
-          item.id + ' 궤적 표기',
+          tr('{0} 궤적 표기', item.id),
           0,
           -o.ry - fs,
         ),
@@ -235,7 +236,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
     markers.push({
       ...p,
       focus,
-      label: (tree ? '해안 나무 ' : '관측 지점 ') + item.id,
+      label: (tree ? tr('해안 나무 ') : tr('관측 지점 ')) + item.id,
       cursor: 'ew-resize',
       visual: {
         kind: 'sounding',
@@ -251,14 +252,14 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
         x: p.x,
         y: p.y - tree.height,
         focus,
-        label: item.id + ' 나무 높이',
+        label: tr('{0} 나무 높이', item.id),
         showFor: [focus],
         cursor: 'ns-resize',
         visual: { kind: 'length', vertical: true, value: tree.height },
         drag: (_, v) => [[[...path, 'tree', 'height'], Math.max(1, round(tree.height - v))]],
       })
     if (item.label)
-      labels.push(offsetGrip(item.label, p, fs, [...path, 'label'], focus, item.id + ' 지점 표기', 0, -fs))
+      labels.push(offsetGrip(item.label, p, fs, [...path, 'label'], focus, tr('{0} 지점 표기', item.id), 0, -fs))
     if (item.depth?.label)
       labels.push(
         offsetGrip(
@@ -267,7 +268,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
           fs,
           [...path, 'depth', 'label'],
           focus,
-          item.id + ' 수심 표기',
+          tr('{0} 수심 표기', item.id),
           -fs * 1.5,
           0,
         ),
@@ -280,7 +281,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
       ...travel.mid,
       focus,
       cursor: 'move',
-      label: '진행 방향 이동',
+      label: tr('진행 방향 이동'),
       visual: {
         kind: 'noteStroke',
         length: Math.abs(t.length),
@@ -293,7 +294,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
     markers.push({
       ...travel.b,
       focus,
-      label: '진행 방향 전환',
+      label: tr('진행 방향 전환'),
       cursor: 'ew-resize',
       visual: { kind: 'direction', value: t.length < 0 ? 180 : 0, angle: t.length < 0 ? 180 : 0 },
       click: [[[...base, 'travel'], { ...t, x: travel.b.x, length: -t.length }]],
@@ -301,7 +302,7 @@ export function oceanHandles(m: OceanWaveMark, base: Path) {
     })
     if (t.label)
       labels.push(
-        offsetGrip(t.label, travel.mid, fs, [...base, 'travel', 'label'], focus, '진행 방향 표기', 0, -fs * 0.72),
+        offsetGrip(t.label, travel.mid, fs, [...base, 'travel', 'label'], focus, tr('진행 방향 표기'), 0, -fs * 0.72),
       )
   }
   return [...lines, ...measures.paths, ...markers, ...nodes, ...measures.ends, ...ends, ...heads, ...labels]

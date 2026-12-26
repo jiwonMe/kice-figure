@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {Mark} from "vega";
 import type {MultiPolygon} from "geojson";
 import {mapPath} from "./map-path.js";
@@ -10,11 +11,11 @@ import type {koreaLayout} from "./korea-geography.js";
 export const riverAttribution = "기후에너지환경부 하천정보관리 하천 공간정보(2026-09-14), 하천 경계를 단순화한 개략도";
 const decoded = new Map<string, MultiPolygon>();
 export function waterway(id: string) {
-  if (!riverById.has(id)) throw Error("하천 코드를 확인하세요. " + id);
+  if (!riverById.has(id)) throw Error(t('하천 코드를 확인하세요. {0}', id));
   let geometry = decoded.get(id);
   if (!geometry) {
     const shape = riverShapes(id);
-    if (!shape) throw Error("하천 경계가 없습니다. " + id);
+    if (!shape) throw Error(t('하천 경계가 없습니다. {0}', id));
     geometry = {type: "MultiPolygon", coordinates: shape.map((poly) => poly.map((code) => decodeLine(code, 0.5)))};
     decoded.set(id, geometry);
   }
@@ -35,7 +36,7 @@ export function koreaRiverMarks(m: KoreaMapMark, view: View): Mark[] {
   const fill = opt.fill ?? "#ffffff",
     stroke = opt.stroke ?? "#252525";
   const weight = opt.strokeWidth ?? 0.72;
-  for (const id of opt.ids) if (!riverById.has(id)) throw Error("하천 코드를 확인하세요. " + id);
+  for (const id of opt.ids) if (!riverById.has(id)) throw Error(t('하천 코드를 확인하세요. {0}', id));
   for (const [zone, layer] of view.waterLayers.entries()) {
     const path = mapPath(layer.transform, m.detail ?? 0.07);
     const marks: Mark[] = [];

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useState, type ReactNode, type KeyboardEvent } from 'react'
 import { ChevronDown, RotateCcw, SlidersHorizontal } from 'lucide-react'
 import {
@@ -28,7 +29,7 @@ export function ControlPanel({ className, page, reset, options, description, tab
         {tabs}
         <h3>
           <SlidersHorizontal />
-          실험 조건
+          {t('실험 조건')}
         </h3>
         <PropertyTools />
         <div
@@ -41,18 +42,18 @@ export function ControlPanel({ className, page, reset, options, description, tab
         >
           <button
             className="lab-quiet"
-            aria-label="실험 조건 초기화"
-            data-ui-hint={description + ' · 우클릭으로 초기화 범위 선택'}
+            aria-label={t('실험 조건 초기화')}
+            data-ui-hint={t('{0} · 우클릭으로 초기화 범위 선택', description)}
             onClick={reset}
           >
             <RotateCcw />
-            <span>초기화</span>
+            <span>{t('초기화')}</span>
           </button>
           <DropdownMenu open={open} onOpenChange={setOpen}>
-            <DropdownMenuTrigger aria-label="초기화 범위 선택" data-ui-hint="">
+            <DropdownMenuTrigger aria-label={t('초기화 범위 선택')} data-ui-hint="">
               <ChevronDown />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="lab-menu lab-reset-options" aria-label="초기화 범위">
+            <DropdownMenuContent align="end" className="lab-menu lab-reset-options" aria-label={t('초기화 범위')}>
               {options.map(({ name, detail, disabled, apply }) => (
                 <DropdownMenuItem
                   key={name}
@@ -114,19 +115,19 @@ type ComparisonRow = {
 }
 export function LabComparison({ rows }: { rows: ComparisonRow[] }) {
   return (
-    <div className="lab-baseline" role="group" aria-label="기준값과 현재 값">
+    <div className="lab-baseline" role="group" aria-label={t('기준값과 현재 값')}>
       <div>
-        <span>조건</span>
-        <span>기준</span>
-        <span>현재</span>
+        <span>{t('조건')}</span>
+        <span>{t('기준')}</span>
+        <span>{t('현재')}</span>
       </div>
       {rows.map(({ name, reference, current, restore }) => (
         <button
           type="button"
           key={name}
           disabled={reference === current}
-          data-ui-hint={name + '만 기준값 ' + reference + ' 적용'}
-          aria-label={name + ' 기준값 적용'}
+          data-ui-hint={t('{0}만 기준값 {1} 적용', name, reference)}
+          aria-label={t('{0} 기준값 적용', name)}
           aria-description={reference + ' → ' + current}
           onClick={restore}
         >

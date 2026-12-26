@@ -3,6 +3,7 @@ import {between, directionOf, offsetPoint} from "../graphics/diagram-vector.js";
 import {distance, arcRoute} from "../graphics/routed-path.js";
 import {coilPath} from "../physics/mechanics/motion-body.js";
 import {rippleGeometry} from "./ripple.js";
+import {lengthArc} from "./length-arc.js";
 import {xy} from "../graphics/projected.js";
 
 type Guide = DiagramGuide<unknown>;
@@ -37,7 +38,8 @@ export function repeatedStroke(g: Guide, a: Point, b: Point, size: number) {
  * keeping the arrow tips exactly on the two attachment points. */
 export function guideStroke(g: Guide, a: Point, b: Point, size: number) {
   const repeat = periodicGuide(g) ? repeatedStroke(g, a, b, size) : undefined;
-  const bend = repeat ? 0 : (g.bend ?? 0);
+  const arc = g.kind === "lengthArc" ? lengthArc(g, a, b, size) : undefined;
+  const bend = repeat ? 0 : (arc?.bend ?? g.bend ?? 0);
   const center = between(a, b),
     len = distance(a, b);
   const nx = len ? (a.y - b.y) / len : 0,
@@ -47,7 +49,7 @@ export function guideStroke(g: Guide, a: Point, b: Point, size: number) {
   const along = (x: number, y: number) => x * ny - y * nx;
   const across = (x: number, y: number) => x * nx + y * ny;
   const arrow = g.kind === "arrow" || g.kind === "double";
-  const route = arrow ? arcRoute(a, b, bend) : undefined;
+  const route = arc?.route ?? (arrow ? arcRoute(a, b, bend) : undefined);
   const full =
     repeat?.path ??
     (route
@@ -57,11 +59,11 @@ export function guideStroke(g: Guide, a: Point, b: Point, size: number) {
         (bend ? "Q" + xy({x: center.x + 2 * (nx * bend), y: center.y + 2 * (ny * bend)}) + " " : "L") +
         xy(b));
   const both = g.kind === "double";
-  const head = route ? Math.min(g.headSize ?? size * 0.43, route.length * (both ? 0.46 : 0.92)) : 0;
+  const head = arrow && route ? Math.min(g.headSize ?? size * 0.43, route.length * (both ? 0.46 : 0.92)) : 0;
   const path = route && head ? route.path(both ? head * 0.56 : 0, route.length - head * 0.56) : full;
   const tangent = route && head ? directionOf(a, route.point(Math.min(head, 0.01))) : angle;
   const back = route && head ? directionOf(b, route.point(route.length - Math.min(head, 0.01))) : angle + 180;
   const front = offsetPoint(b, back, head);
   const rear = offsetPoint(a, tangent, head);
-  return {repeat, angle, along, across, bend, mid, center, full, path, head, tangent, back, front, rear, len};
+  return {repeat, arc, angle, along, across, bend, mid, center, full, path, head, tangent, back, front, rear, len};
 }

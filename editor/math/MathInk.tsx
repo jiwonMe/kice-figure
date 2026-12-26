@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { domainGrip } from '../../src/math/function-grips'
 import { rimLayout } from '../../src/math/spatial/rims'
 import { fillOffsets } from '../../src/math/fill-handles'
@@ -152,22 +153,22 @@ function specialHandles(
         'seed',
         v ? { x: seed.x + v.x, y: seed.y + v.y } : seed,
         linked
-          ? '음영 기준점 · 수식 유지 · 우클릭으로 채움 조절'
-          : '음영 기준점 · 끌어 이동 · 우클릭으로 채움 조절',
+          ? t('음영 기준점 · 수식 유지 · 우클릭으로 채움 조절')
+          : t('음영 기준점 · 끌어 이동 · 우클릭으로 채움 조절'),
         v ? seed : undefined,
       )
     }
     if (q.kind === 'Scene3D' && Number.isFinite(+f.azimuth + +f.elevation))
-      push('azimuth', { x: scene.width * 0.91, y: scene.height * 0.11 }, '시점 회전 · 좌우 방위각, 위아래 고도')
+      push('azimuth', { x: scene.width * 0.91, y: scene.height * 0.11 }, t('시점 회전 · 좌우 방위각, 위아래 고도'))
     if (q.kind === 'Plane' && f.at?.startsWith('[')) {
       const a = f.at.slice(1, -1).split(',').map(Number)
       if (a.length === 3 && a.every(Number.isFinite))
-        push('height', { x: scene.width * 0.91, y: scene.height * 0.57 - a[2] * c.scale }, '절단면 높이')
+        push('height', { x: scene.width * 0.91, y: scene.height * 0.57 - a[2] * c.scale }, t('절단면 높이'))
     }
     const radius = radialControl(s, q)
     if (radius && pts[f.center]) {
       const p = pts[f.center]
-      push('radius', { x: p.x + c.scale * radius.value, y: p.y }, '반지름', p)
+      push('radius', { x: p.x + c.scale * radius.value, y: p.y }, t('반지름'), p)
     }
     if (q.kind === 'AngleAnnotation' && (direct || active.has(id))) {
       const [a, b, d] = q.positional.map((k) => pts[k])
@@ -175,7 +176,7 @@ function specialHandles(
         const x = (a.x - b.x) / length(a, b) + (d.x - b.x) / length(d, b)
         const y = (a.y - b.y) / length(a, b) + (d.y - b.y) / length(d, b)
         const r = (+(f.radius ?? 34) * unitFor(scene)) / Math.hypot(x, y)
-        push('angle', { x: b.x + r * x, y: b.y + r * y }, '각 표시 크기', b)
+        push('angle', { x: b.x + r * x, y: b.y + r * y }, t('각 표시 크기'), b)
       }
     }
     if (q.kind === 'Function' && (direct || active.has(id)) && Number.isFinite(+f.xMin + +f.xMax)) {
@@ -184,7 +185,7 @@ function specialHandles(
       for (const side of ['xMin', 'xMax'] as const) {
         const start = side === 'xMin'
         const pt = domainGrip(d, start, c.canvas({ x: +f[side], y: 0 }).x, scene)
-        if (pt) push(side, pt, start ? '정의역 시작' : '정의역 끝')
+        if (pt) push(side, pt, start ? t('정의역 시작') : t('정의역 끝'))
       }
     }
   }
@@ -270,7 +271,7 @@ export function MathGizmos({
                 pointerEvents="stroke"
                 style={{ cursor: tool === 'select' ? 'move' : 'crosshair' }}
                 aria-label={id + ' · ' + kindTitle(row)}
-                aria-description="끌어서 이동 · Shift 방향 고정"
+                aria-description={t('끌어서 이동 · Shift 방향 고정')}
               />
             )}
           </g>
@@ -307,8 +308,8 @@ export function MathGizmos({
             stroke={on(id) ? blue : 'none'}
             strokeWidth={1 / z}
             style={{ cursor: 'text' }}
-            aria-label={id + ' 라벨'}
-            aria-description="끌어서 이동 · 두 번 클릭해 편집"
+            aria-label={t('{0} 라벨', id)}
+            aria-description={t('끌어서 이동 · 두 번 클릭해 편집')}
           />
         ))}
       {!picking &&
@@ -349,7 +350,7 @@ export function MathGizmos({
                 tabIndex={part === 'seed' ? 0 : undefined}
                 role={part === 'seed' ? 'button' : undefined}
                 aria-pressed={part === 'seed' ? active.has(id) : undefined}
-                aria-label={part === 'seed' ? '음영 기준점 ' + id : title.split(' · ')[0]}
+                aria-label={part === 'seed' ? t('음영 기준점 {0}', id) : title.split(' · ')[0]}
                 aria-description={title}
               >
                 <circle r={12} fill="transparent" />
@@ -420,7 +421,7 @@ export function MathGizmos({
                     : motionCursor(motion, drivers.get(id)),
             }}
             aria-label={id + ' · ' + name}
-            aria-description={tip + (stacked ? ' · Alt 클릭으로 겹친 점 전환' : '')}
+            aria-description={tip + (stacked ? t(' · Alt 클릭으로 겹친 점 전환') : '')}
           >
             <circle className="mc-hit-point" r={10} fill="transparent" />
             {(picked || related.has(id)) && <circle r={8} fill={ink} opacity={0.13} />}

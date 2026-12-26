@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { Check, Move, MoveHorizontal } from 'lucide-react'
 import { choice, type Drive, type Motion } from '../../src/math/motion/inputs'
 import { external } from '../../src/math/motion/local'
@@ -10,19 +11,19 @@ export function dimension(m: Motion, q: Declaration) {
   const number = (n: number) => String(+n.toFixed(3))
   switch (m.local) {
     case 'free':
-      return ['자유점', q.id]
+      return [t('자유점'), q.id]
     case 'turn':
-      return ['회전각', number(q.kind === 'ArcEnd' ? (+f.angle * 180) / Math.PI : +f.angle) + '°']
+      return [t('회전각'), number(q.kind === 'ArcEnd' ? (+f.angle * 180) / Math.PI : +f.angle) + '°']
     case 'division':
-      return [external(q) ? '외분비' : '내분비', number(+f.m) + ' ∶ ' + number(+f.n)]
+      return [external(q) ? t('외분비') : t('내분비'), number(+f.m) + ' ∶ ' + number(+f.n)]
     case 'path':
-      return ['경로 위치', 't = ' + number(+f.t)]
+      return [t('경로 위치'), 't = ' + number(+f.t)]
     case 'dilate':
-      return ['배율', number(+f.factor) + '×']
+      return [t('배율'), number(+f.factor) + '×']
     case 'offset':
-      return ['거리', number(+f.offset)]
+      return [t('거리'), number(+f.offset)]
     case 'space':
-      return ['공간 좌표', 'X · Z']
+      return [t('공간 좌표'), 'X · Z']
   }
 }
 
@@ -63,7 +64,7 @@ export function DriveOptions({ m, row, drive, ins, choose, inspect }: Props) {
           .map((g) => (
             <DropdownMenuItem key={g.name} {...item(g)}>
               <Check aria-hidden style={{ visibility: g.name === current?.name ? 'visible' : 'hidden' }} />
-              <span>{m.local === 'free' ? '자유 이동' : directValue[0] + ' 조절'}</span>
+              <span>{m.local === 'free' ? t('자유 이동') : t('{0} 조절', directValue[0])}</span>
               <small className="mc-variable" aria-hidden>
                 {directValue[1]}
               </small>
@@ -72,7 +73,7 @@ export function DriveOptions({ m, row, drive, ins, choose, inspect }: Props) {
       {directValue && !m.drives.some((d) => d.custom || d.held) && m.drives.some((d) => d.support) && (
         <>
           <DropdownMenuSeparator />
-          <DropdownMenuLabel>{directValue.join(' ')} 유지</DropdownMenuLabel>
+          <DropdownMenuLabel>{t('{0} 유지', directValue.join(' '))}</DropdownMenuLabel>
         </>
       )}
       {m.drives
@@ -85,24 +86,24 @@ export function DriveOptions({ m, row, drive, ins, choose, inspect }: Props) {
               {g.held
                 ? ''
                 : g.custom
-                  ? '만'
+                  ? t('만')
                   : g.inputs[0].peer
-                    ? ' 평행이동'
+                    ? t(' 평행이동')
                     : g.support
                       ? ins.points[g.inputs[0].owner]
-                        ? ' 이동'
-                        : ' 조절'
+                        ? t(' 이동')
+                        : t(' 조절')
                       : m.drives.length > 1
                         ? g.inputs.some(
                             (q) =>
                               q.owner !== g.inputs[0].owner || (q.owner === '@' && q.field !== g.inputs[0].field),
                           )
-                          ? ' 함께'
-                          : '만'
+                          ? t(' 함께')
+                          : t('만')
                         : ''}
             </span>
             {m.drives.length > 1 && <Direction drive={g} />}
-            {g.inactive && <small className="mc-variable">현재 고정</small>}
+            {g.inactive && <small className="mc-variable">{t('현재 고정')}</small>}
             {!g.inactive && !g.held && g.inputs.length === 1 && g.inputs[0].owner === '@' && (
               <small className="mc-variable" aria-hidden>
                 {+g.inputs[0].value.toPrecision(5)}

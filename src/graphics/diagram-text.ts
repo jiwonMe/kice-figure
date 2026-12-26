@@ -35,6 +35,26 @@ function mathFragment(p: DiagramPainter, x: number, y: number, text: string, siz
   p.text(start + w + n, y, right.trim(), {align: "left", fontSize: size});
 }
 
+/** Printed extents of a label, following the same branches as diagramText. */
+export function diagramTextSize(text: string, size: number, leading = size * 1.24) {
+  const fragment = (s: string) =>
+    (s ? printLabelWidth(s.replace(/√(?=\d)/u, ""), size) : 0) + (/√\d/u.test(s) ? size * 0.71 : 0);
+  const lines = text.split("\n");
+  let width = 0,
+    height = 0;
+  for (const line of lines) {
+    const vector = /^\\vec\{([^{}]+)\}$/u.exec(line)?.[1];
+    const fractions = [...line.matchAll(fractionsInLabel())];
+    let w = fragment(vector ?? line.replace(fractionsInLabel(), ""));
+    for (const f of fractions) w += Math.max(fragment(f[1]), fragment(f[2])) + size * 0.42;
+    width = Math.max(width, w);
+    // A radical's bar and raised or lowered scripts reach past the digits.
+    const tall = /√\d|[\^_]/u.test(line);
+    height = Math.max(height, size * (fractions.length ? (tall ? 2.3 : 1.9) : vector ? 1.35 : tall ? 1.16 : 0.76));
+  }
+  return {width, height: height + (lines.length - 1) * leading};
+}
+
 /** A centred block of editable lines. A fraction stays attached to its surrounding text. */
 export function diagramText(
   p: DiagramPainter,

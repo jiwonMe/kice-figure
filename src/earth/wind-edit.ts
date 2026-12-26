@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {WindFieldMark, WindSample} from "./wind-types.js";
 import {windLayout} from "./wind-geometry.js";
 import {address, display, type Sheet} from "../workspace/sheet.js";
@@ -49,7 +50,7 @@ export function removeWindPart(m: WindFieldMark, key: string) {
 }
 export function resizeWind(m: WindFieldMark, rows: number, cols: number) {
   if (rows < 1 || rows > 256 || cols < 1 || cols > 256 || rows * cols > 8192)
-    throw RangeError("관측 격자 크기를 확인하세요.");
+    throw RangeError(t('관측 격자 크기를 확인하세요.'));
   return {
     ...m,
     samples: Array.from({length: rows}, (_, i) => Array.from({length: cols}, (_, j) => m.samples[i]?.[j] ?? null)),
@@ -87,7 +88,7 @@ export function windSheet(m: WindFieldMark, base: Path, start = 0): Sheet {
       }));
     });
   return {
-    headers: ["행", "열", "방향 °", "세기", "운량", "X 보정", "Y 보정"],
+    headers: [t("행"), t("열"), t("방향 °"), t("세기"), t("운량"), t("X 보정"), t("Y 보정")],
     rows,
     write({row, col}, matrix) {
       const samples = structuredClone(m.samples);
@@ -97,16 +98,16 @@ export function windSheet(m: WindFieldMark, base: Path, start = 0): Sheet {
           r = Math.floor(pos / cols),
           c = pos % cols;
         if (!rows[y] || col < 0 || col + line.length > 7)
-          throw RangeError(address(y, col) + " 현재 표 범위를 벗어났습니다.");
+          throw RangeError(t('{0} 현재 표 범위를 벗어났습니다.', address(y, col)));
         const q = samples[r][c];
         const values = rows[y].map((a) => display(a.value));
         line.forEach((raw, k) => {
           const x = col + k;
-          if (x < 2 && raw !== values[x]) throw Error(address(y, x) + " 행과 열 번호는 고정입니다.");
+          if (x < 2 && raw !== values[x]) throw Error(t('{0} 행과 열 번호는 고정입니다.', address(y, x)));
           values[x] = raw.trim();
         });
         if (values.slice(2, 4).every((v) => !v)) {
-          if (line.some((v, k) => col + k > 3 && v.trim())) throw Error(address(y, 2) + " 방향과 세기가 필요합니다.");
+          if (line.some((v, k) => col + k > 3 && v.trim())) throw Error(t('{0} 방향과 세기가 필요합니다.', address(y, 2)));
           samples[r][c] = null;
           return;
         }
@@ -116,7 +117,7 @@ export function windSheet(m: WindFieldMark, base: Path, start = 0): Sheet {
             n = +v;
           if (k > 1 && !v) continue;
           if (!v || !Number.isFinite(n) || (k === 1 && n < 0) || (k === 2 && (n < 0 || n > 1)))
-            throw Error(address(y, k + 2) + " 관측값을 확인하세요.");
+            throw Error(t('{0} 관측값을 확인하세요.', address(y, k + 2)));
           while (next.length <= k) next.push(0);
           next[k] = n;
         }

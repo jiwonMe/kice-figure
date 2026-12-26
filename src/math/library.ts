@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import library from "./kicedraw.json" with {type: "json"};
 import {mathPresets, mathPresetIds, mathMark} from "./presets.js";
 
@@ -49,6 +50,6 @@ export function isMathAsset(key: string): key is MathAsset {
 }
 export function placeMathAsset(key: MathAsset, x: number, y: number, unit = 1) {
   const q = byAsset.get(key);
-  if (!q) throw Error("수학 작도 예제를 찾을 수 없습니다.");
+  if (!q) throw Error(t('수학 작도 예제를 찾을 수 없습니다.'));
   return mathMark(q.dsl, x, y, unit, automaticAspect[q.code]);
 }

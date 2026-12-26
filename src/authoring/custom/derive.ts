@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {authorTool} from "../catalog.js";
 import {ensure, type Field, type Value} from "../fields.js";
 import {exampleCall, type Plan, type Tool} from "../model.js";
@@ -18,7 +19,7 @@ export function handlesForPlan(plan: Plan) {
   const output: Handle[] = [];
   for (const [panel, c] of plan.panels.entries()) {
     const t = authorTool(c.tool);
-    ensure(t, "선택한 요소의 속성을 직접 수정하세요.");
+    ensure(t, tr('선택한 요소의 속성을 직접 수정하세요.'));
     const {args} = t.prepare(c.args);
     for (const [name, field] of Object.entries(t.fields)) {
       const key = "p" + (panel + 1) + "_" + name;
@@ -79,7 +80,7 @@ export function deriveSpec(plan: Plan, handles = handlesForPlan(plan)): ToolSpec
       if (h.mode === "fixed") props[h.name] = h.value;
       else {
         const target = h.mode === "input" ? h : handles.find((q) => q.key === h.link && compatibleHandle(h, q));
-        ensure(target, h.label + "에 연결할 입력을 다시 선택하세요.");
+        ensure(target, tr('{0}에 연결할 입력을 다시 선택하세요.', h.label));
         props[h.name] = {$state: "/" + target.key};
       }
     }

@@ -1,10 +1,11 @@
+import { t } from '../i18n/index.js';
 /** Canvas-independent image operations. White inside a closed subject is
  * paper-coloured ink; only exterior pixels are candidates for a cutout. */
 export type Pixels = {width: number; height: number; data: Uint8ClampedArray};
 export type Tone = "gray" | "ink" | "cutout";
 export function prepareInk({width: w, height: h, data: d}: Pixels, mode: Tone) {
   if (!Number.isInteger(w) || !Number.isInteger(h) || w * h * 4 !== d.length || w <= 0 || h <= 0)
-    throw Error("그림 크기를 확인하세요.");
+    throw Error(t('그림 크기를 확인하세요.'));
   if (mode === "cutout") {
     const queue = new Uint32Array(w * h);
     let head = 0,

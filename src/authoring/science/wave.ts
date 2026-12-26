@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {arrangePlotLabels} from "../../charts/plot-label-layout.js";
 import type {PeriodicTrace, SignalPlotMark} from "../../charts/signal-types.js";
 import {waveGeometry} from "../../charts/signal-wave.js";
@@ -39,12 +40,12 @@ export const wave = defineTool({
       high = Math.max(amplitude, ...group.map((q) => q.amplitude));
     ensure(
       end / period >= 0.15 && right / period <= 8 && amplitude / high >= 0.09 && end / right >= 0.1,
-      "파형을 구별할 수 있도록 범위를 한 주기의 0.15~8배로 정하거나 축 맞춤을 꺼 주세요.",
+      t('파형을 구별할 수 있도록 범위를 한 주기의 0.15~8배로 정하거나 축 맞춤을 꺼 주세요.'),
     );
-    ensure(!letters.length || letters.length === points.length, "관측점 이름을 비우거나 좌표 수와 맞춰 주세요.");
+    ensure(!letters.length || letters.length === points.length, t('관측점 이름을 비우거나 좌표 수와 맞춰 주세요.'));
     ensure(
       [...points, ...ticks].every((v) => v >= 0 && v <= end),
-      "관측점과 눈금은 가로축 범위 안에 놓아 주세요.",
+      t('관측점과 눈금은 가로축 범위 안에 놓아 주세요.'),
     );
     const w = Math.min(
       680,
@@ -54,7 +55,7 @@ export const wave = defineTool({
       uy = 82 / high;
     ensure(
       points.every((p, i) => points.slice(i + 1).every((q) => Math.abs(p - q) * ux >= 10)),
-      "관측점이 겹칩니다. 좌표 간격을 넓혀 주세요.",
+      t('관측점이 겹칩니다. 좌표 간격을 넓혀 주세요.'),
     );
     const trace: PeriodicTrace = {
       id: "initial",

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { dragAngle } from '../canvas/gizmo-alignment'
 import type { ElectronShellMark } from '../../src/chemistry/chemistry-types'
 import { ringPoint, ringSlots, shellLayout } from '../../src/chemistry/chemistry-geometry'
@@ -24,7 +25,7 @@ export function shellHandles(m: ElectronShellMark, base: Path): Handle[] {
       x,
       y: 0,
       focus: core,
-      label: '원자핵 ' + (i + 1),
+      label: t('원자핵 {0}', (i + 1)),
       visual: { kind: 'nucleus', radius: nr },
       cursor: 'move',
       drag: move,
@@ -35,7 +36,7 @@ export function shellHandles(m: ElectronShellMark, base: Path): Handle[] {
       focus: core,
       showFor: [core],
       cursor: 'ew-resize',
-      label: '원자핵 반지름 ' + (i + 1),
+      label: t('원자핵 반지름 {0}', (i + 1)),
       visual: { kind: 'radius', radius: nr, angle: 0 },
       drag: size,
     })
@@ -44,7 +45,7 @@ export function shellHandles(m: ElectronShellMark, base: Path): Handle[] {
       cores.push({
         x: (x + last.x) / 2,
         y: Math.max(positions[i].outer, last.outer) + r * 0.89,
-        label: '원자 사이 ' + i,
+        label: t('원자 사이 {0}', i),
         focus: core,
         cursor: 'ew-resize',
         visual: { kind: 'gap', width: x - last.x },
@@ -75,7 +76,7 @@ export function shellHandles(m: ElectronShellMark, base: Path): Handle[] {
         x,
         y: 0,
         focus,
-        label: '원자 ' + (i + 1) + ' · ' + (j + 1) + '번째 껍질',
+        label: t('원자 {0} · {1}번째 껍질', (i + 1), (j + 1)),
         cursor: 'grab',
         visual: { kind: 'shell', radius: a, electrons: occupied.length, angle },
         grab,
@@ -96,7 +97,7 @@ export function shellHandles(m: ElectronShellMark, base: Path): Handle[] {
           y: at.y,
           focus: 'slot:' + i + ':' + j + ':' + slot,
           showFor,
-          label: '원자 ' + (i + 1) + ' · ' + (j + 1) + '껍질 ' + (present ? '전자 ' : '빈자리 ') + (slot + 1),
+          label: t('원자 {0} · {1}껍질 {2}{3}', (i + 1), (j + 1), (present ? t('전자 ') : t('빈자리 ')), (slot + 1)),
           cursor: 'grab',
           visual: { kind: 'electron', radius: er, angle, present },
           drag,
@@ -112,7 +113,7 @@ export function shellHandles(m: ElectronShellMark, base: Path): Handle[] {
     pairs.push({
       x,
       y: 0,
-      label: '공유 전자쌍 ' + i,
+      label: t('공유 전자쌍 {0}', i),
       focus: 'pair:' + i,
       cursor: 'ns-resize',
       visual: { kind: 'sharedPair', height, gap: step, count: pair.order, radius: er },

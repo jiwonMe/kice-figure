@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { PaintButton } from '../properties/PaintPicker'
 import { CheckBox } from '@/components/ui/check'
 import { Numeric } from '../properties/PropertyControls'
@@ -87,7 +88,7 @@ export function LabelField({
     return (
       <textarea
         aria-label={label}
-        data-ui-hint="Shift+Enter로 줄바꿈 · Enter로 완료"
+        data-ui-hint={t('Shift+Enter로 줄바꿈 · Enter로 완료')}
         className="ms-input ms-symbol-input"
         key={value}
         defaultValue={value}

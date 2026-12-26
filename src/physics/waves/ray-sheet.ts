@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {Path} from "../../workspace/figure-path.js";
 import type {RayDiagramMark} from "./ray-types.js";
 import {rayLayout} from "./ray-geometry.js";
@@ -33,15 +34,15 @@ export function rayNodeSheet(m: RayDiagramMark, base: Path): Sheet {
       nodes.forEach((n, i) => {
         const r = values[i];
         if ("on" in n) {
-          if (r.x !== rows[i].x || r.y !== rows[i].y) throw Error("경계 위의 점은 비율이나 각도로 이동하세요.");
-          if (r.at === undefined) throw Error("경계 위의 위치를 입력하세요.");
+          if (r.x !== rows[i].x || r.y !== rows[i].y) throw Error(t('경계 위의 점은 비율이나 각도로 이동하세요.'));
+          if (r.at === undefined) throw Error(t('경계 위의 위치를 입력하세요.'));
           n.at = r.at;
         } else {
-          if (r.at !== undefined) throw Error("자유점은 X, Y로 이동하세요.");
+          if (r.at !== undefined) throw Error(t('자유점은 X, Y로 이동하세요.'));
           n.x = r.x;
           n.y = r.y;
         }
-        if (r.dot !== undefined && r.dot <= 0) throw Error("점 크기는 양수입니다.");
+        if (r.dot !== undefined && r.dot <= 0) throw Error(t('점 크기는 양수입니다.'));
         if (r.dot) n.dot = r.dot;
         else delete n.dot;
         if (r.text) n.label = {...n.label, text: r.text};
@@ -72,7 +73,7 @@ export function rayLegSheet(m: RayDiagramMark, base: Path): Sheet {
           before = pos;
         for (let i = 0; i < heads.length; i++) {
           const v = values[pos++].head;
-          if (v < 0 || v > 1) throw Error("화살촉의 위치는 0에서 1 사이입니다.");
+          if (v < 0 || v > 1) throw Error(t('화살촉의 위치는 0에서 1 사이입니다.'));
           heads[i] = v;
         }
         return heads.some((v, i) => v !== rows[before + i].head) ? {...r, heads} : r;

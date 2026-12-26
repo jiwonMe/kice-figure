@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { WindFieldMark, WindSample } from '../../src/earth/wind-types'
 import { windLayout } from '../../src/earth/wind-geometry'
 import { directionOf, offsetPoint } from '../../src/graphics/diagram-vector'
@@ -29,7 +30,7 @@ export function windHandles(m: WindFieldMark, base: Path) {
     const { r, c, center, s, angle, speed, length, b, a, count } = q
     const focus = 'cell:' + r + ':' + c,
       showFor = [focus],
-      label = r + 1 + '행 ' + (c + 1) + '열'
+      label = t('{0}행 {1}열', r + 1, (c + 1))
     const path = [...base, 'samples', r, c]
     const pivot = barb ? 0 : anchor,
       back = pivot > 0.5
@@ -47,7 +48,7 @@ export function windHandles(m: WindFieldMark, base: Path) {
     vectors.push({
       ...center,
       focus,
-      label: label + (barb ? ' 풍향' : ' 방향과 세기'),
+      label: label + (barb ? t(' 풍향') : t(' 방향과 세기')),
       cursor: 'crosshair',
       visual: { kind: 'windArrow', angle, value: speed, length, barb, anchor: pivot, radius, head: headSize },
       drag,
@@ -59,7 +60,7 @@ export function windHandles(m: WindFieldMark, base: Path) {
       ...center,
       focus,
       showFor,
-      label: label + ' 관측점',
+      label: t('{0} 관측점', label),
       cursor: 'move',
       visual: { kind: 'windSite', radius: barb ? radius : 1, dx, dy },
       drag: (x, y, shift) => {
@@ -83,7 +84,7 @@ export function windHandles(m: WindFieldMark, base: Path) {
         ...b,
         focus,
         showFor,
-        label: label + ' 깃 개수',
+        label: t('{0} 깃 개수', label),
         cursor: 'grab',
         visual: { kind: 'windSpeed', angle, value: speed, count, divisions },
         drag: (x, y) => set(count - Math.round((x * dir.x + y * dir.y) / 5)),
@@ -100,7 +101,7 @@ export function windHandles(m: WindFieldMark, base: Path) {
       x: vertical ? 0 : width,
       y: vertical ? height : 0,
       focus: 'diagram',
-      label: vertical ? '관측 행 간격' : '관측 열 간격',
+      label: vertical ? t('관측 행 간격') : t('관측 열 간격'),
       cursor: vertical ? 'ns-resize' : 'ew-resize',
       visual: {
         kind: 'windPitch',
@@ -121,7 +122,7 @@ export function windHandles(m: WindFieldMark, base: Path) {
       x: item.x,
       y: item.y,
       focus,
-      label: '기준 화살표',
+      label: t('기준 화살표'),
       cursor: 'move',
       visual: { kind: 'windScale', tip: false, length, scale },
       drag: (x, y) => [
@@ -132,12 +133,12 @@ export function windHandles(m: WindFieldMark, base: Path) {
     grips.push({
       ...b,
       focus,
-      label: '풍속 배율',
+      label: t('풍속 배율'),
       cursor: 'ew-resize',
       visual: { kind: 'windScale', tip: true, length, scale },
       drag: (x) => [[[...base, 'scale'], Math.max(0.01, round(scale + x / item.speed))]],
     })
-    if (item.label) grips.push(offsetGrip(item.label, b, fs, [...path, 'label'], focus, '기준값 표기', fs * 1.7))
+    if (item.label) grips.push(offsetGrip(item.label, b, fs, [...path, 'label'], focus, t('기준값 표기'), fs * 1.7))
   }
   return [...vectors, ...grips]
 }

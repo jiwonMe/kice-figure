@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { usePreviewQueue } from './usePreviewQueue'
 import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
 import { Check, LocateFixed, LockKeyhole, SlidersHorizontal, X } from 'lucide-react'
@@ -38,7 +39,7 @@ type Props = {
 
 export function PointCoordinates(props: Props) {
   const { mode, canPosition, set, id, side } = props
-  const label = canPosition ? '좌표로 이동' : '연결값 조절'
+  const label = canPosition ? t('좌표로 이동') : t('연결값 조절')
   return (
     <Popover.Root
       open={!!mode}
@@ -52,7 +53,7 @@ export function PointCoordinates(props: Props) {
       <Popover.Portal>
         <Popover.Content
           className="mc-position-panel"
-          aria-label={id + (mode === 'drag' ? ' 드래그 설정' : ' 위치 입력')}
+          aria-label={id + (mode === 'drag' ? t(' 드래그 설정') : t(' 위치 입력'))}
           side={side}
           align={props.align}
           sideOffset={props.offset}
@@ -115,7 +116,7 @@ function CoordinateEntry({
       ? kindTitle(row)
       : drive.held
         ? drive.caption
-        : (drive.caption ?? drive.name) + (drive.inputs[0].peer ? ' 평행이동' : ' 연동')
+        : (drive.caption ?? drive.name) + (drive.inputs[0].peer ? t(' 평행이동') : t(' 연동'))
   const { target, problem } = useMemo((): { target?: Goal; problem?: string } => {
     try {
       if (adjusting) {
@@ -172,10 +173,10 @@ function CoordinateEntry({
           target,
           clipped,
           error: clipped
-            ? '영역이 닫히는지 확인하거나 여백을 늘려 보세요.'
+            ? t('영역이 닫히는지 확인하거나 여백을 늘려 보세요.')
             : adjusting
-              ? '이 값으로는 작도할 수 없습니다. 값을 다시 확인하세요.'
-              : '이 위치에서는 작도할 수 없습니다. 다른 좌표를 입력하세요.',
+              ? t('이 값으로는 작도할 수 없습니다. 값을 다시 확인하세요.')
+              : t('이 위치에서는 작도할 수 없습니다. 다른 좌표를 입력하세요.'),
         })
       },
     }),
@@ -193,22 +194,22 @@ function CoordinateEntry({
     >
       <PointPanelHeader>
         <strong>
-          {id} {adjusting ? '연결값 조절' : '좌표로 이동'}
+          {id} {adjusting ? t('연결값 조절') : t('좌표로 이동')}
         </strong>
         <small data-ui-hint={caption}>{caption}</small>
-        <button type="button" data-ui-hint="" aria-description="닫기 (Esc)" aria-label="좌표 입력 닫기" onClick={() => set()}>
+        <button type="button" data-ui-hint="" aria-description={t('닫기 (Esc)')} aria-label={t('좌표 입력 닫기')} onClick={() => set()}>
           <X />
         </button>
       </PointPanelHeader>
       {canPosition && canAdjust && (
-        <div role="group" className="mc-entry-mode" aria-label="점 조절 방법">
+        <div role="group" className="mc-entry-mode" aria-label={t('점 조절 방법')}>
           <button type="button" aria-pressed={!adjusting} onClick={() => set('coordinates')}>
             <LocateFixed />
-            좌표
+            {t('좌표')}
           </button>
           <button type="button" aria-pressed={adjusting} onClick={() => set('values')}>
             <SlidersHorizontal />
-            연결값
+            {t('연결값')}
           </button>
         </div>
       )}
@@ -237,12 +238,12 @@ function CoordinateEntry({
             return (
               <label
                 key={key}
-                data-ui-hint={fixed ? name + ' 좌표는 고정되어 있습니다' : '숫자나 계산식 입력 · 비워 두면 자동 계산'}
+                data-ui-hint={fixed ? t('{0} 좌표는 고정되어 있습니다', name) : t('숫자나 계산식 입력 · 비워 두면 자동 계산')}
               >
                 <span>{name}</span>
                 <input
                   type="text"
-                  aria-label={id + ' 목표 ' + name}
+                  aria-label={t('{0} 목표 {1}', id, name)}
                   autoComplete="off"
                   spellCheck={false}
                   disabled={fixed}
@@ -267,25 +268,25 @@ function CoordinateEntry({
       >
         {failure ||
           (busy ? (
-            '위치 확인 중…'
+            t('위치 확인 중…')
           ) : result ? (
             <>
-              {result.exact ? (changed ? '이동할 위치' : '현재 위치') : changed ? '가까운 위치' : '이동 불가'}{' '}
+              {result.exact ? (changed ? t('이동할 위치') : t('현재 위치')) : changed ? t('가까운 위치') : t('이동 불가')}{' '}
               <b>
                 ({result.point.x}, {result.point.y})
               </b>
             </>
           ) : adjusting ? (
-            '이름을 좌우로 끌거나 값을 직접 입력하세요.'
+            t('이름을 좌우로 끌거나 값을 직접 입력하세요.')
           ) : axis ? (
-            '잠긴 좌표는 축 위에 고정됩니다.'
+            t('잠긴 좌표는 축 위에 고정됩니다.')
           ) : (
-            '빈 좌표는 작도 조건에 맞춰 계산합니다.'
+            t('빈 좌표는 작도 조건에 맞춰 계산합니다.')
           ))}
       </div>
       <footer>
         <button type="button" onClick={() => set()}>
-          취소
+          {t('취소')}
         </button>
         {status && 'clipped' in status && status.clipped && 'dsl' in status.target ? (
           <button
@@ -295,16 +296,16 @@ function CoordinateEntry({
               if ('dsl' in status.target) accept(status.target.dsl)
             }}
           >
-            여백 확인
+            {t('여백 확인')}
           </button>
         ) : result && !result.exact && changed ? (
           <button type="button" className="mc-position-apply" onClick={() => accept(result.output.dsl)}>
-            가까운 위치 적용
+            {t('가까운 위치 적용')}
           </button>
         ) : (
           <button type="submit" className="mc-position-apply" disabled={!changed && !busy}>
             <Check />
-            적용
+            {t('적용')}
           </button>
         )}
       </footer>

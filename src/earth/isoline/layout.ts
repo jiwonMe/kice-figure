@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import {studyLayout} from "../../graphics/study-area.js";
 import {curveRuler, roundedPath} from "../../graphics/curve-ruler.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
@@ -31,14 +32,14 @@ export function fieldLayout(m: Field) {
   const byId = new Map(lines.map((l) => [l.q.id, l]));
   const fs = m.fontSize ?? 20,
     sw = m.strokeWidth ?? 1.25;
-  if (byId.size !== lines.length) throw Error("등치선 이름이 중복됩니다.");
+  if (byId.size !== lines.length) throw Error(tr('등치선 이름이 중복됩니다.'));
   const sites = (m.stations ?? []).map((s) => {
     const p = s.position;
     const loc: Point | undefined = "line" in p ? byId.get(p.line)?.ruler.at(p.at) : p;
-    if (!loc) throw Error(s.id + " 지점에 연결된 등치선이 없습니다.");
+    if (!loc) throw Error(tr('{0} 지점에 연결된 등치선이 없습니다.', s.id));
     return {s, x: loc.x, y: loc.y, radius: s.radius ?? fs * 0.18};
   });
-  if (new Set(sites.map(({s}) => s.id)).size !== sites.length) throw Error("관측 지점 이름이 중복됩니다.");
+  if (new Set(sites.map(({s}) => s.id)).size !== sites.length) throw Error(tr('관측 지점 이름이 중복됩니다.'));
   const north = m.north && northLayout(m.north, m);
   return {fs, sw, lines, sites, north, bar: m.scaleBar, study: studyLayout(m.areas ?? [], fs)};
 }

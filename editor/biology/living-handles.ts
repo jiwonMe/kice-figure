@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import type { LocusEdge, LivingMark } from '../../src/biology/living-edit'
 import { editLocusEdge, flipClade, locusBounds, moveCladeLabel, toggleLocus } from '../../src/biology/living-edit'
 import { filamentLayout, cladeLayout, locusLayout } from '../../src/biology/living-geometry'
@@ -41,7 +42,7 @@ export function livingHandles(m: LivingMark, base: Path): Handle[] {
           y: mid,
           focus,
           cursor: 'pointer',
-          label: row.gene + ' 행 ' + key + ' 부위',
+          label: t('{0} 행 {1} 부위', row.gene, key),
           visual: { kind: 'siteSlot', w: w * l.width, h: rh, enabled },
           drag: () => [],
           click: () => [[[...base, 'rows'], toggleLocus(m, i, j).rows]],
@@ -53,7 +54,7 @@ export function livingHandles(m: LivingMark, base: Path): Handle[] {
         y: mid,
         focus: 'promoter',
         cursor: 'pointer',
-        label: row.gene + ' 행 프로모터',
+        label: t('{0} 행 프로모터', row.gene),
         drag: select,
         visual: { kind: 'annotation', width: (end - start) * w, height: rh },
       })
@@ -62,7 +63,7 @@ export function livingHandles(m: LivingMark, base: Path): Handle[] {
         y: mid,
         focus,
         cursor: 'pointer',
-        label: '유전자 ' + row.gene + ' 선택',
+        label: t('유전자 {0} 선택', row.gene),
         drag: select,
         visual: { kind: 'annotation', width: (1 - end) * w, height: rh },
       })
@@ -88,26 +89,26 @@ export function livingHandles(m: LivingMark, base: Path): Handle[] {
         },
       })
     }
-    column('start', '첫 열 위치', l.start)
-    column('width', '모든 부위 너비', l.start + l.width, 1, l.start)
+    column('start', t('첫 열 위치'), l.start)
+    column('width', t('모든 부위 너비'), l.start + l.width, 1, l.start)
     const n = m.sites.length - 1
-    if (n > 0) column('pitch', '부위 반복 간격', l.start + n * l.pitch, n, l.start + (n - 1) * l.pitch)
-    column('promoter', '프로모터 왼쪽 경계', start)
-    column('end', '프로모터 오른쪽 경계', end)
+    if (n > 0) column('pitch', t('부위 반복 간격'), l.start + n * l.pitch, n, l.start + (n - 1) * l.pitch)
+    column('promoter', t('프로모터 왼쪽 경계'), start)
+    column('end', t('프로모터 오른쪽 경계'), end)
     if (rows.length > 1)
       out.push({
         x: -Math.max(9, fs * 0.72),
         y: rh + gap / 2,
-        label: '반복 행 간격',
+        label: t('반복 행 간격'),
         cursor: 'ns-resize',
         visual: { kind: 'rowInterval', extent: gap, value: gap },
         drag: (_, y) => [[[...base, 'rowGap'], Math.max(0, round(gap + y))]],
       })
-    edge(w, h / 2, '전체 행 너비', 'width', w)
-    edge(w * 0.5, h, '공통 행 높이', 'rowHeight', rh, true, 1, undefined, 1 / rows.length)
+    edge(w, h / 2, t('전체 행 너비'), 'width', w)
+    edge(w * 0.5, h, t('공통 행 높이'), 'rowHeight', rh, true, 1, undefined, 1 / rows.length)
   } else if (m.type === 'cladogram') {
-    const { root, sites, tips, branches, stem, fs, labelGap } = cladeLayout(m),
-      dx = m.width / (tips.length - 1)
+    const { root, sites, tips, branches, stem, fs, labelGap, horizontal } = cladeLayout(m),
+      step = (horizontal ? m.height : m.width) / (tips.length - 1)
     for (const q of sites) {
       const focus = 'node:' + q.key,
         count = q.to - q.from + 1
@@ -117,20 +118,21 @@ export function livingHandles(m: LivingMark, base: Path): Handle[] {
             [[...base, 'tree'], moveCladeLabel(m, q.from, clamp(q.from + delta, 0, tips.length - 1)).tree],
           ] as ReturnType<Drag>
         out.push({
-          x: q.x,
-          y: -labelGap - fs * 0.39,
-          label: q.value + ' 말단 이동',
-          cursor: 'ew-resize',
+          x: horizontal ? q.x + labelGap + printLabelWidth(q.value, fs) / 2 : q.x,
+          y: horizontal ? q.y : -labelGap - fs * 0.39,
+          label: t('{0} 말단 이동', q.value),
+          cursor: horizontal ? 'ns-resize' : 'ew-resize',
           focus,
           visual: {
             kind: 'cladeLabel',
+            horizontal,
             name: q.value,
             index: q.from + 1,
             w: printLabelWidth(q.value, fs) + fs * 0.18,
             h: fs,
           },
-          drag: (x) => place(Math.round(x / dx)),
-          nudge: (x) => place(x),
+          drag: (x, y) => place(Math.round((horizontal ? y : x) / step)),
+          nudge: (x, y) => place(horizontal ? y : x),
         })
       } else {
         const children = branches
@@ -139,20 +141,31 @@ export function livingHandles(m: LivingMark, base: Path): Handle[] {
         out.push({
           x: q.x,
           y: q.y,
-          label: '분기 ' + (q.from + 1) + '–' + (q.to + 1),
-          cursor: 'ns-resize',
+          label: t('분기 {0}–{1}', (q.from + 1), (q.to + 1)),
+          cursor: horizontal ? 'ew-resize' : 'ns-resize',
           focus,
-          visual: { kind: 'cladeNode', root: root === q, children, count, value: m.height },
+          visual: { kind: 'cladeNode', root: root === q, children, count, horizontal, value: horizontal ? m.width : m.height },
           click: () => [[[...base, 'tree'], flipClade(m, q.key).tree]],
-          drag: (_, y) => [
-            [[...base, 'height'], Math.max(1, round(m.height + (y * (tips.length - 1)) / (count - 1)))],
-          ],
+          drag: (x, y) => {
+            if (horizontal) {
+              const width = Math.max(1, round(m.width - x * root.level / q.level))
+              return [[[...base, 'width'], width], [[...base, 'x'], round(m.x + m.width - width)]]
+            }
+            return [[[...base, 'height'], Math.max(1, round(m.height + (y * (tips.length - 1)) / (count - 1)))]]
+          },
         })
       }
     }
-    edge(root.x, root.y + stem, '뿌리 길이', 'stem', stem, true, 0)
-    edge(m.width + fs * 0.72, 0, '계통수 너비', 'width', m.width)
-    edge(-fs, -labelGap - fs * 0.39, '말단 이름 간격', 'labelGap', labelGap, true, -fs, undefined, -1)
+    if (horizontal) {
+      edge(root.x - stem, root.y, t('뿌리 길이'), 'stem', stem, false, 0, undefined, -1)
+      edge(m.width, m.height + fs, t('계통수 너비'), 'width', m.width)
+      edge(-fs, m.height, t('분기 높이'), 'height', m.height, true)
+      edge(m.width + labelGap, -fs, t('말단 이름 간격'), 'labelGap', labelGap, false, -fs)
+    } else {
+      edge(root.x, root.y + stem, t('뿌리 길이'), 'stem', stem, true, 0)
+      edge(m.width + fs * 0.72, 0, t('계통수 너비'), 'width', m.width)
+      edge(-fs, -labelGap - fs * 0.39, t('말단 이름 간격'), 'labelGap', labelGap, true, -fs, undefined, -1)
+    }
   } else {
     const { width: w, height: h, rows, fs, spacing, thinEnd, thickStart, gap, upper, lower } = filamentLayout(m)
     for (const key of ['thin', 'thick'] as const)
@@ -173,7 +186,7 @@ export function livingHandles(m: LivingMark, base: Path): Handle[] {
           focus: key,
           cursor: 'ew-resize',
           drag,
-          label: (left ? '왼쪽 ' : '오른쪽 ') + (thick ? '굵은 필라멘트 끝' : '가는 필라멘트 끝'),
+          label: (left ? t('왼쪽 ') : t('오른쪽 ')) + (thick ? t('굵은 필라멘트 끝') : t('가는 필라멘트 끝')),
           visual: {
             kind: 'filamentEdge',
             ratio,
@@ -192,7 +205,7 @@ export function livingHandles(m: LivingMark, base: Path): Handle[] {
         x: left ? 0 : w,
         y: 0,
         focus: 'length',
-        label: (left ? '왼쪽' : '오른쪽') + ' Z선',
+        label: t('{0} Z선', (left ? t('왼쪽') : t('오른쪽'))),
         cursor: 'ew-resize',
         visual: { kind: 'tableEdge', span: h, column: true, value: w },
         drag: (dx, _, symmetric) => {
@@ -209,18 +222,18 @@ export function livingHandles(m: LivingMark, base: Path): Handle[] {
       x: w + fs * 0.82,
       y: h / 2,
       focus: 'length',
-      label: '필라멘트 줄 수',
+      label: t('필라멘트 줄 수'),
       cursor: 'ew-resize',
       visual: { kind: 'rowInterval', count: rows, value: rows, extent: Math.min(h, fs) },
       drag: (x) => [[[...base, 'rows'], change(x / (fs * 0.55))]],
       nudge: (x, y) => [[[...base, 'rows'], change(x - y)]],
     })
-    edge(w * 0.5, h, '마디 높이', 'height', h, true, 1, 'length')
-    edge(w * 0.72, upper, '치수선 간격', 'dimensionGap', gap, true, 0.1, 'labels', -1)
+    edge(w * 0.5, h, t('마디 높이'), 'height', h, true, 1, 'length')
+    edge(w * 0.72, upper, t('치수선 간격'), 'dimensionGap', gap, true, 0.1, 'labels', -1)
     edge(
       w * 0.67,
       lower + (m.regionGap ?? m.labelGap ?? fs * 0.22) + fs * 0.38,
-      '아래 구간 이름 간격',
+      t('아래 구간 이름 간격'),
       'regionGap',
       m.regionGap ?? m.labelGap ?? fs * 0.22,
       true,
@@ -230,7 +243,7 @@ export function livingHandles(m: LivingMark, base: Path): Handle[] {
     edge(
       w + fs * 0.13,
       -(m.endLabelGap ?? fs * 0.67) - fs * 0.4,
-      'Z선 이름 간격',
+      t('Z선 이름 간격'),
       'endLabelGap',
       m.endLabelGap ?? fs * 0.67,
       true,

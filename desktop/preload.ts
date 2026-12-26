@@ -3,6 +3,7 @@ import type {DesktopEvent, StudioDesktop} from "./api.js";
 
 // No ipcRenderer, filesystem paths supplied by the page, or arbitrary channels.
 const bridge: StudioDesktop = {
+  locale: value => ipcRenderer.send("studio:locale", value),
   chatGPT: () => ipcRenderer.invoke("studio:chatgpt"),
   displayed: (id, ok) => ipcRenderer.send("studio:displayed", id, ok),
   subscribe(receive) {

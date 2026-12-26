@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { toolGuide } from '../../src/assistant/creation'
 import { hyperwarGuide, hyperwarId } from '../../src/assistant/territories'
 import { availableTerrain, terrainFactory } from '../../src/assistant/terrain'
@@ -139,7 +140,7 @@ export async function prepareExamples(rows: Source[], signal: AbortSignal, refer
   const missing: string[] = []
   if (reference)
     examples.push({
-      title: '사용자가 직접 선택한 원본 이미지',
+      title: tr('사용자가 직접 선택한 원본 이미지'),
       id: 'user-original',
       image: await sampleImage(reference.src, signal, 950),
     })

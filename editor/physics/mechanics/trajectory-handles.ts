@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import type { TrajectoryMark } from '../../../src/physics/mechanics/trajectory-types'
 import { trajectoryLayout, timeValue, snapTime, sweepFromBend } from '../../../src/physics/mechanics/trajectory-geometry'
 import { moveArcEndpoint } from '../../../src/physics/mechanics/trajectory-edit'
@@ -22,7 +23,7 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
     const { arc, middle, path, rise, sway } = c
     const focus = 'arcs:' + arc.id,
       p = [...base, 'arcs', i],
-      name = arc.id + ' 경로'
+      name = tr('{0} 경로', arc.id)
     const radius = (t: number) => {
       const a = c.at(t)
       return Math.max(
@@ -35,7 +36,7 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
     paths.push({
       ...middle,
       focus,
-      label: name + ' 이동',
+      label: tr('{0} 이동', name),
       cursor: 'move',
       visual: { kind: 'timeArc', ...middle, d: path },
       drag: (x, y, shift) => {
@@ -72,7 +73,7 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
         ...origin,
         focus,
         cursor: 'move',
-        label: name + (first ? ' 시작점' : ' 끝점'),
+        label: name + (first ? tr(' 시작점') : tr(' 끝점')),
         visual: { kind: 'timeEnd', first, angle: angle + offset, radius: extent },
         drag: (x, y, shift, free) => {
           if (shift) {
@@ -94,7 +95,7 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
       ends.push({
         ...middle,
         focus,
-        label: name + ' 중심각',
+        label: tr('{0} 중심각', name),
         cursor: 'move',
         visual: {
           kind: 'timeBend',
@@ -112,7 +113,7 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
     ends.push({
       ...middle,
       focus,
-      label: name + (axis === 'x' ? ' 좌우 휨' : axis === 'xy' ? ' 자유 곡선으로 변경' : ' 높이'),
+      label: name + (axis === 'x' ? tr(' 좌우 휨') : axis === 'xy' ? tr(' 자유 곡선으로 변경') : tr(' 높이')),
       cursor: axis === 'x' ? 'ew-resize' : axis === 'y' ? 'ns-resize' : 'move',
       visual: { kind: 'timeHeight', rise, sway, radius: radius(0.5), axis },
       drag: (x, y, shift, free) => {
@@ -135,14 +136,14 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
   for (const { p, i, curve, time, pin, contact, anchor, foot, phi, radius, arrow, labelDy, heading } of points) {
     const focus = 'points:' + i,
       field = [...base, 'points', i],
-      name = '위치 ' + (i + 1)
+      name = tr('위치 {0}', (i + 1))
     const setTime = (v: number | 'peak'): ReturnType<Drag> => [[[...field, 'at'], v]]
     const slide = (x: number, y: number, shift?: boolean, free?: boolean) =>
       setTime(snapTime(curve, moved(pin, x, y), 1, shift, free))
     dots.push({
       ...anchor,
       focus,
-      label: name + (heading ? ' 진행 방향' : ' 시각'),
+      label: name + (heading ? tr(' 진행 방향') : tr(' 시각')),
       cursor: 'grab',
       visual: {
         kind: 'timeSample',
@@ -161,7 +162,7 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
         ...offsetPoint(anchor, direction, radius),
         focus,
         showFor: [focus],
-        label: name + (heading ? ' 방향 표시 크기' : ' 반지름'),
+        label: name + (heading ? tr(' 방향 표시 크기') : tr(' 반지름')),
         cursor: contact ? 'move' : 'nwse-resize',
         visual: { kind: 'timeRadius', value: radius, angle: direction },
         drag: (x, y) => [[[...field, 'radius'], Math.max(0.5, round(radius + project(direction, x, y)))]],
@@ -185,7 +186,7 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
           ...pin,
           focus,
           showFor: [focus],
-          label: name + (contact.rim ? ' 둘레점 방향' : ' 접점 방향'),
+          label: name + (contact.rim ? tr(' 둘레점 방향') : tr(' 접점 방향')),
           cursor: 'grab',
           visual: { kind: 'timeContact', angle: contact.angle, radius: contact.rim ? radius / 2 : radius },
           grab: rotate,
@@ -194,7 +195,7 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
       }
     }
     if (p.label)
-      labels.push(offsetGrip(p.label, anchor, fs, [...field, 'label'], focus, name + ' 표기', 0, labelDy))
+      labels.push(offsetGrip(p.label, anchor, fs, [...field, 'label'], focus, tr('{0} 표기', name), 0, labelDy))
     if (arrow) {
       const { v, tip, angle, shaft } = arrow
       const key = 'vectors:' + i,
@@ -202,7 +203,7 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
       arrows.push({
         ...tip,
         focus: key,
-        label: name + ' 속도',
+        label: tr('{0} 속도', name),
         cursor: 'grab',
         visual: { kind: 'timeVector', angle, length: v.length, auto: v.angle === undefined },
         drag: (x, y, shift, free) => {
@@ -232,7 +233,7 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
         nudge: (x, y) => [[[...vector, 'length'], round(v.length + x - y) || 1]],
       })
       if (v.label)
-        labels.push(offsetGrip(v.label, shaft, fs, [...vector, 'label'], key, name + ' 속도 표기', 0, -fs * 0.8))
+        labels.push(offsetGrip(v.label, shaft, fs, [...vector, 'label'], key, tr('{0} 속도 표기', name), 0, -fs * 0.8))
     }
   }
   return [...paths, ...ends, ...dots, ...arrows, ...labels]

@@ -1,3 +1,5 @@
+import { numberMode } from '../properties/DialAccessories'
+import { t } from '../../src/i18n/index'
 import {
   DraftingCompass,
   Code2,
@@ -64,46 +66,47 @@ export function MathControls(props: ScienceProps<Sheet>) {
   }
   return (
     <div className="mc-inspector">
-      <Section name="수학 작도">
+      <Section name={t('수학 작도')}>
         <button className="mc-primary" onClick={start}>
           <DraftingCompass />
-          작도 편집
+          {t('작도 편집')}
           <ChevronRight />
         </button>
-        <div className="mc-sub" data-ui-hint="Upmath 우선 설정은 기기에 없는 수식만 전송합니다.">
-          {s.rows.filter((q) => q.kind !== 'Annotation').length}개 요소 · 인쇄 폭 {s.mm}mm
+        <div className="mc-sub" data-ui-hint={t('Upmath 우선 설정은 기기에 없는 수식만 전송합니다.')}>
+          {t('{0}개 요소 · 인쇄 폭 {1}mm', s.rows.filter((q) => q.kind !== 'Annotation').length, s.mm)}
           <br />
           {status?.fallback
-            ? 'Upmath 연결 지연 · MathJax 대체'
+            ? t('Upmath 연결 지연 · MathJax 대체')
             : status?.renderer === 'mathjax'
-              ? 'MathJax · 기기에서 조판'
-              : 'Upmath · 인쇄 조판'}
+              ? t('MathJax · 기기에서 조판')
+              : t('Upmath · 인쇄 조판')}
         </div>
         {status?.warnings.length ? (
           <button className="mc-warnings" onClick={start}>
-            표시 점검 {status.warnings.length}건<ChevronRight />
+            {t('표시 점검 {0}건', status.warnings.length)}<ChevronRight />
           </button>
         ) : null}
         {dataTab ? <pre>{dsl}</pre> : null}
         <div className="mc-row">
           <button onClick={() => math.edit(m, base, undefined, 'source')}>
             <Code2 />
-            원문 편집
+            {t('원문 편집')}
           </button>
           <button onClick={() => math.edit(m, base, undefined, 'examples')}>
             <LayoutGrid />
-            예제
+            {t('예제')}
           </button>
         </div>
       </Section>
       {!dataTab && (numbers.length > 0 || switches.length > 0) && (
-        <Section name={count ? '작도 선택' : '작도 설정'}>
+        <Section name={count ? t('작도 선택') : t('작도 설정')}>
           <PointSlot ids={math.selected} />
           <BranchField ids={math.selected} />
           {numbers.map((d) => (
             <Numeric
               key={d.name}
-              name={d.name.startsWith('변수 ') ? '변수 ' + d.chip : d.name}
+              name={d.name.startsWith('변수 ') ? t('변수 {0}', d.chip) : t(d.name)}
+              dial={numberMode(d.name, d.bounds)}
               value={d.value}
               bounds={d.bounds}
               mixed={d.mixed && { range: d.mixed.range, shift: (n, k) => set(() => d.mixed!.shift(n), k) }}
@@ -111,18 +114,18 @@ export function MathControls(props: ScienceProps<Sheet>) {
             />
           ))}
           {switches.map((q) => (
-            <Toggle key={q.name} label={q.name} checked={q.active} onChange={(v) => set(() => q.set(v))} />
+            <Toggle key={q.name} label={t(q.name)} checked={q.active} onChange={(v) => set(() => q.set(v))} />
           ))}
         </Section>
       )}
       {!dataTab && (
-        <Section name="위치와 크기">
+        <Section name={t('위치와 크기')}>
           {num(['x'], 'X', 0, -20000, 20000, 1)}
           {num(['y'], 'Y', 0, -20000, 20000, 1)}
-          {num(['width'], '너비', 320, 8, 20000, 1)}
+          {num(['width'], t('너비'), 320, 8, 20000, 1)}
           {status && (
             <Numeric
-              name="높이"
+              name={t('높이')}
               value={Number(status.height.toFixed(2))}
               bounds={[6, 20000, 1]}
               change={(v, key) =>
@@ -133,15 +136,15 @@ export function MathControls(props: ScienceProps<Sheet>) {
           {frame && (
             <button className="mc-file" data-ui-hint="" aria-description={marginHint} onClick={() => set(() => expandFrame(dsl, frame))}>
               <Scan />
-              여백 늘리기<span>범위 +20%</span>
+              {t('여백 늘리기')}<span>{t('범위 +20%')}</span>
             </button>
           )}
         </Section>
       )}
-      <Section name="작도 파일">
+      <Section name={t('작도 파일')}>
         <button className="mc-file" onClick={() => exportSource(m)}>
           <FileDown />
-          원본 저장 <span>.kicedraw</span>
+          {t('원본 저장 ')}<span>.kicedraw</span>
         </button>
         {ready && (
           <div className="mc-row">

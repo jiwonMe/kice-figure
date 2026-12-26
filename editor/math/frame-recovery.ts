@@ -1,9 +1,10 @@
+import { t } from '../../src/i18n/index'
 import { coordinates, length } from '../../src/math/coordinates'
 import { expandFrame } from '../../src/math/edit'
 import type { Frame, MathDiagramMark as Sheet } from '../../src/math/types'
 import { DiagramError, loadMath, type Output } from './math-runtime'
 
-export const marginHint = '여백 늘리기 · 인쇄 크기를 유지하고 작도 범위를 20% 넓힙니다'
+export const marginHint = t('여백 늘리기 · 인쇄 크기를 유지하고 작도 범위를 20% 넓힙니다')
 export type EditOption = { result: Output; ids: string[] } & (
   | { kind: 'frame'; percent: number }
   | { kind: 'nearby'; cause: string; label: string }
@@ -59,12 +60,12 @@ export async function nearbyOption(
     const issue = error.issues?.[0]
     const cause =
       issue?.code === 'SNG-E03'
-        ? '음영 경계가 열려요'
+        ? t('음영 경계가 열려요')
         : issue?.code === 'SNG-E06'
-          ? '인쇄 영역을 벗어났어요'
+          ? t('인쇄 영역을 벗어났어요')
           : issue?.code === 'SNG-E02' && issue.objectId
-            ? issue.objectId + '의 작도 조건을 벗어났어요'
-            : '이 위치에서는 작도할 수 없어요'
+            ? t('{0}의 작도 조건을 벗어났어요', issue.objectId)
+            : t('이 위치에서는 작도할 수 없어요')
     const label = anchor + ' (' + Number(at.x.toFixed(3)) + ', ' + Number(at.y.toFixed(3)) + ')'
     return { kind: 'nearby', result, ids, cause, label }
   } catch {

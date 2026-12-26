@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { Scissors, Trash2, X } from 'lucide-react'
 import { rangePoints, wireRange, type WireRange } from '../../src/circuits/circuit-edit'
 import { distance } from '../../src/circuits/circuit-geometry'
@@ -57,7 +58,7 @@ export function WireGuide({
             stroke="none"
             style={{ cursor, pointerEvents: 'all' }}
           >
-            <title>드래그해서 {edge === 'start' ? '시작점' : '끝점'} 조절</title>
+            <title>{t('드래그해서 {0} 조절', edge === 'start' ? t('시작점') : t('끝점'))}</title>
           </circle>
         </g>
       ))}
@@ -73,14 +74,14 @@ export function WireSelectionBar({
   cancel: () => void
 }) {
   return (
-    <div className="wire-hint wire-selection float" role="group" aria-label="선택한 도선 구간">
+    <div className="wire-hint wire-selection float" role="group" aria-label={t('선택한 도선 구간')}>
       <Scissors size={15} />
       <span>{Number(distance(...points).toFixed(1))} px</span>
-      <span>양 끝 조절 · 수직으로 끌어 이동</span>
-      <button type="button" className="wire-remove" data-ui-hint="" aria-description="도선 구간 삭제 (Delete)" onClick={remove}>
-        <Trash2 /> 구간 삭제
+      <span>{t('양 끝 조절 · 수직으로 끌어 이동')}</span>
+      <button type="button" className="wire-remove" data-ui-hint="" aria-description={t('도선 구간 삭제 (Delete)')} onClick={remove}>
+        <Trash2 />{t(' 구간 삭제')}
       </button>
-      <button type="button" className="wire-dismiss" aria-label="구간 선택 취소" data-ui-hint="" aria-description="선택 취소 (Esc)" onClick={cancel}>
+      <button type="button" className="wire-dismiss" aria-label={t('구간 선택 취소')} data-ui-hint="" aria-description={t('선택 취소 (Esc)')} onClick={cancel}>
         <X />
       </button>
     </div>

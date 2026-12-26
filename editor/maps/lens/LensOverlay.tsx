@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useId } from 'react'
 import { koreaPaths, type KoreaMapMark } from '../../../src/maps/korea-map'
 import { lensSource, lensMap } from '../../../src/maps/lens/geometry'
@@ -20,7 +21,7 @@ export function LensOverlay({ s, m, u }: { s: Studio; m: KoreaMapMark; u: number
             data-key={i}
             cursor="move"
           >
-            <title>{small ? '작은 원을 끌어 확대할 지역 변경' : '테두리를 끌어 확대도 이동'}</title>
+            <title>{small ? t('작은 원을 끌어 확대할 지역 변경') : t('테두리를 끌어 확대도 이동')}</title>
             <circle r={r} fill="none" stroke={color} strokeWidth={u} pointerEvents="none" />
             <circle r={r} fill="none" stroke="transparent" strokeWidth={u * 10} pointerEvents="stroke" />
             <g transform={'translate(0 ' + -r + ') scale(' + u + ')'}>
@@ -39,7 +40,7 @@ export function LensOverlay({ s, m, u }: { s: Studio; m: KoreaMapMark; u: number
           <g key={i} className="ms-lens">
             {source.visible && ring(source.x, source.y, source.radius, true)}
             <circle data-ms="lensPan" data-key={i} cx={q.x} cy={q.y} r={q.radius} fill="transparent" cursor="grab">
-              <title>안을 끌어 지역 변경 · 휠로 확대</title>
+              <title>{t('안을 끌어 지역 변경 · 휠로 확대')}</title>
             </circle>
             <g transform={'translate(' + (q.x - q.radius) + ' ' + (q.y - q.radius) + ')'}>
               <defs>
@@ -58,7 +59,7 @@ export function LensOverlay({ s, m, u }: { s: Studio; m: KoreaMapMark; u: number
                     data-active={s.ids.includes(p.id) || undefined}
                     data-highlight={s.hover === p.id || undefined}
                   >
-                    <title>{p.name} · 클릭해 선택 · 끌어 지도 이동</title>
+                    <title>{t('{0} · 클릭해 선택 · 끌어 지도 이동', p.name)}</title>
                   </path>
                 ))}
               </g>
@@ -72,7 +73,7 @@ export function LensOverlay({ s, m, u }: { s: Studio; m: KoreaMapMark; u: number
                 cursor={zoom ? 'nesw-resize' : 'nwse-resize'}
                 transform={'translate(' + (q.x + a) + ' ' + (q.y + (zoom ? -a : a)) + ') scale(' + u + ')'}
               >
-                <title>{zoom ? '배율 조절 · Shift 0.5배씩' : '크기 조절 · Alt 배율 고정'}</title>
+                <title>{zoom ? t('배율 조절 · Shift 0.5배씩') : t('크기 조절 · Alt 배율 고정')}</title>
                 <circle r={12} fill="transparent" />
                 <circle r={7} fill="white" stroke="#0d99ff" strokeWidth={1.5} />
                 <path

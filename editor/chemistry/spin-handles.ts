@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { OrbitalBoxesMark } from '../../src/chemistry/spin-types'
 import { spinLayout } from '../../src/chemistry/spin-geometry'
 import { flipSpin, transferSpin } from '../../src/chemistry/spin-edit'
@@ -19,10 +20,10 @@ export function spinHandles(m: OrbitalBoxesMark, base: Path) {
     const { i, left, gap } = g,
       group = 'group:' + i,
       p = [...base, 'groups', i],
-      name = i + 1 + '묶음'
+      name = tr('{0}묶음', i + 1)
     if (g.g.label)
       labels.push({
-        ...offsetGrip(g.g.label, g.mid, fs, [...p, 'label'], group, name + ' 이름', 0, -h / 2 - fs * 0.74),
+        ...offsetGrip(g.g.label, g.mid, fs, [...p, 'label'], group, tr('{0} 이름', name), 0, -h / 2 - fs * 0.74),
         showFor: undefined,
       })
     if (i) {
@@ -30,7 +31,7 @@ export function spinHandles(m: OrbitalBoxesMark, base: Path) {
       extras.push({
         x: left - gap / 2,
         y: 0,
-        label: name + ' 앞 간격',
+        label: tr('{0} 앞 간격', name),
         cursor: 'ew-resize',
         focus: group,
         visual: { kind: 'spinGap', gap, h },
@@ -41,7 +42,7 @@ export function spinHandles(m: OrbitalBoxesMark, base: Path) {
     for (const b of g.boxes) {
       const { x, y, j, value, spins, pitch } = b,
         focus = 'box:' + i + ':' + j,
-        title = name + ' ' + (j + 1) + '칸',
+        title = tr('{0} {1}칸', name, (j + 1)),
         path = [...p, 'boxes', j]
       boxes.push({
         x,
@@ -62,7 +63,7 @@ export function spinHandles(m: OrbitalBoxesMark, base: Path) {
           x: t.x,
           y: 0,
           focus: key,
-          label: title + ' 스핀 ' + (t.k + 1),
+          label: tr('{0} 스핀 {1}', title, (t.k + 1)),
           cursor: 'grab',
           click: flip,
           visual: { kind: 'spinArrow', up, pitch, h: high },
@@ -73,7 +74,7 @@ export function spinHandles(m: OrbitalBoxesMark, base: Path) {
               to = hit(pt.x, pt.y)
             const valid = to && (to.i !== i || to.j !== j) && to.value.length < 8
             const index = valid ? to.spins.filter((v) => v.x < pt.x).length : 0
-            const text = valid ? to.i + 1 + '묶음 ' + (to.j + 1) + '칸으로 이동' : '다른 칸으로 이동'
+            const text = valid ? tr('{0}묶음 {1}칸으로 이동', to.i + 1, (to.j + 1)) : tr('다른 칸으로 이동')
             return {
               preview: {
                 origin: t,
@@ -96,7 +97,7 @@ export function spinHandles(m: OrbitalBoxesMark, base: Path) {
           extras.push({
             x,
             y: h / 2,
-            label: title + ' ' + sign + ' 추가',
+            label: tr('{0} {1} 추가', title, sign),
             cursor: 'pointer',
             focus,
             showFor,
@@ -109,7 +110,7 @@ export function spinHandles(m: OrbitalBoxesMark, base: Path) {
   }
   if (m.label)
     labels.push({
-      ...offsetGrip(m.label, { x: 0, y: 0 }, fs, [...base, 'label'], 'label', '선택지 번호', -fs * 1.34),
+      ...offsetGrip(m.label, { x: 0, y: 0 }, fs, [...base, 'label'], 'label', tr('선택지 번호'), -fs * 1.34),
       showFor: undefined,
     })
   for (const horizontal of [true, false]) {
@@ -123,7 +124,7 @@ export function spinHandles(m: OrbitalBoxesMark, base: Path) {
       y: horizontal ? 0 : h / 2,
       focus: 'diagram',
       showFor: ['', 'diagram'],
-      label: horizontal ? '오비탈 칸 너비' : '오비탈 칸 높이',
+      label: horizontal ? tr('오비탈 칸 너비') : tr('오비탈 칸 높이'),
       cursor: horizontal ? 'ew-resize' : 'ns-resize',
       visual: { kind: 'spinEdge', width: horizontal, span, value },
       drag: (dx, dy) => set(horizontal ? dx / count : dy * 2),

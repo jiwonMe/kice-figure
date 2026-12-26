@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchSelect } from '@/components/ui/search-select'
 import { useState, useEffect, type PointerEvent, type ReactNode } from 'react'
 import { ClipboardPaste, Check, PenLine, Scaling, Trash2 } from 'lucide-react'
@@ -113,7 +114,7 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
           ' · ' +
           m.series[j].name +
           ' ' +
-          (ghost.erase ? '지우기' : formatSize(q.value))
+          (ghost.erase ? t('지우기') : formatSize(q.value))
         }
       />
     </g>
@@ -134,7 +135,7 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
       report('')
       finish()
     } catch (e) {
-      report(e instanceof Error ? e.message : '자료를 확인해 주세요.')
+      report(e instanceof Error ? e.message : t('자료를 확인해 주세요.'))
     }
   }
 
@@ -144,13 +145,13 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
       data-slot="plot-ink"
       data-paste={mode === 'paste' || undefined}
       role="group"
-      aria-label={opts.title + ' 편집'}
+      aria-label={t('{0} 편집', opts.title)}
       onWheel={(e) => e.stopPropagation()}
       onPointerDown={(e) => e.stopPropagation()}
     >
       {mode === 'paste' ? (
         <ChartPaste
-          name={opts.title + ' 표 붙여넣기'}
+          name={t('{0} 표 붙여넣기', opts.title)}
           value={table}
           change={(v) => {
             write(v)
@@ -170,7 +171,7 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
       ) : (
         <>
           <div className="plot-ink-row column-hint">
-            <SearchSelect aria-label="편집 계열" value={j} onValueChange={(next) => pick(+next)}>
+            <SearchSelect aria-label={t('편집 계열')} value={j} onValueChange={(next) => pick(+next)}>
               {m.series.map((_, k) => (
                 <option key={k} value={k}>
                   {opts.label(m, k)}
@@ -178,13 +179,13 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
               ))}
             </SearchSelect>
             <button
-              aria-label="값 찍기"
-              data-ui-hint="" aria-description="선택한 계열에 값 찍기"
+              aria-label={t('값 찍기')}
+              data-ui-hint="" aria-description={t('선택한 계열에 값 찍기')}
               aria-pressed={active}
               onClick={() => (active ? finish() : choose('draw'))}
             >
               <PenLine />
-              <span>값 찍기</span>
+              <span>{t('값 찍기')}</span>
             </button>
             <i />
 
@@ -192,7 +193,7 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
             <i />
             <button
               data-ui-hint=""
-              aria-label="축을 데이터에 맞추기"
+              aria-label={t('축을 데이터에 맞추기')}
               onClick={() => {
                 leave()
                 editPart('chart', opts.fit(m, true))
@@ -201,8 +202,8 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
               <Scaling />
             </button>
             <button
-              data-ui-hint="" aria-description="선택한 계열의 값을 비우고 새로 입력"
-              aria-label="계열 값 비우기"
+              data-ui-hint="" aria-description={t('선택한 계열의 값을 비우고 새로 입력')}
+              aria-label={t('계열 값 비우기')}
               onClick={() => {
                 const next = structuredClone(m)
                 next.series[j].values.fill(null)
@@ -213,7 +214,7 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
             </button>
             <button
               data-ui-hint=""
-              aria-label="표 붙여넣기"
+              aria-label={t('표 붙여넣기')}
               onClick={() => {
                 leave()
                 report('')
@@ -221,15 +222,15 @@ export function useSeriesInk<Chart extends SeriesChart, Q extends Point>(
               }}
             >
               <ClipboardPaste />
-              <span>표 붙여넣기</span>
+              <span>{t('표 붙여넣기')}</span>
             </button>
             {active && (
-              <button className="plot-submit" data-ui-hint="" aria-description="완료 · Esc" aria-label="값 찍기 완료" onClick={finish}>
+              <button className="plot-submit" data-ui-hint="" aria-description={t('완료 · Esc')} aria-label={t('값 찍기 완료')} onClick={finish}>
                 <Check />
               </button>
             )}
           </div>
-          {active && <small>{opts.instruction} · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절 · Alt 지우기</small>}
+          {active && <small>{t('{0} · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절 · Alt 지우기', opts.instruction)}</small>}
         </>
       )}
     </div>

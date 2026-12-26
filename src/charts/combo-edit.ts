@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {groupCategories, nextCategory} from "./category-axis.js";
 import {keepComboBreak} from "./combo-break.js";
 import {niceStep} from "./numeric-axis.js";
@@ -193,7 +194,7 @@ export function moveComboValue(
 }
 
 function limit(n: number, s: number) {
-  if (n < 1 || s < 1 || n * s > 8192) throw Error("복합 그래프는 한 계열 이상, 총 8,192칸 이내로 입력하세요.");
+  if (n < 1 || s < 1 || n * s > 8192) throw Error(tr('복합 그래프는 한 계열 이상, 총 8,192칸 이내로 입력하세요.'));
 }
 
 export function comboSheet(m: Chart, path: Path): Sheet {

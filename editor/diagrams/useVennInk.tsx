@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useId, useMemo, type PointerEvent } from 'react'
 import { Check, Eraser, Frame, LetterText, Slash, Grid2X2, Orbit } from 'lucide-react'
 import { node, type Document } from '../model'
@@ -21,11 +22,11 @@ type Props = {
 type Press = PointerEvent<HTMLDivElement>
 type Target = { members: string[]; x: number; y: number; ink: VennInk }
 const tools = [
-  ['right', '오른쪽 빗금', '빗금', Slash],
-  ['left', '왼쪽 빗금', '반대', Slash],
-  ['cross', '교차 빗금', '교차', Grid2X2],
-  ['label', '영역에 기호 넣기', '기호', LetterText],
-  ['erase', '영역 빗금 지우기', '지우기', Eraser],
+  ['right', t('오른쪽 빗금'), t('빗금'), Slash],
+  ['left', t('왼쪽 빗금'), t('반대'), Slash],
+  ['cross', t('교차 빗금'), t('교차'), Grid2X2],
+  ['label', t('영역에 기호 넣기'), t('기호'), LetterText],
+  ['erase', t('영역 빗금 지우기'), t('지우기'), Eraser],
 ] as const
 export function useVennInk({ doc, id, svg, z, enabled, editPart, select }: Props) {
   const mark = id && enabled ? node(doc, id) : undefined
@@ -74,14 +75,14 @@ export function useVennInk({ doc, id, svg, z, enabled, editPart, select }: Props
     <div
       className="float plot-ink venn-ink"
       role="group"
-      aria-label="집합 영역 편집"
+      aria-label={t('집합 영역 편집')}
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div className="plot-ink-row">
         {tools.map(([key, name, title, Icon]) => (
           <button
             key={key}
-            data-ui-hint="" aria-description={name + ' · Shift 방향 전환 · Ctrl/⌘ 기호 · Alt 지우기'}
+            data-ui-hint="" aria-description={t('{0} · Shift 방향 전환 · Ctrl/⌘ 기호 · Alt 지우기', name)}
             aria-label={name}
             aria-pressed={mode === key}
             onClick={() => {
@@ -97,8 +98,8 @@ export function useVennInk({ doc, id, svg, z, enabled, editPart, select }: Props
         ))}
         <i />
         <button
-          data-ui-hint="" aria-description="전체집합 테두리 추가 또는 선택"
-          aria-label="전체집합 테두리 설정"
+          data-ui-hint="" aria-description={t('전체집합 테두리 추가 또는 선택')}
+          aria-label={t('전체집합 테두리 설정')}
           onClick={() => {
             finish()
             if (m.universe) select(id, 'universe')
@@ -106,34 +107,34 @@ export function useVennInk({ doc, id, svg, z, enabled, editPart, select }: Props
           }}
         >
           <Frame />
-          <span>전체집합</span>
+          <span>{t('전체집합')}</span>
         </button>
         {m.sets.length > 1 && (
           <button
-            data-ui-hint="" aria-description="집합을 같은 크기의 원으로 고르게 배치"
-            aria-label="집합 고르게 배치"
+            data-ui-hint="" aria-description={t('집합을 같은 크기의 원으로 고르게 배치')}
+            aria-label={t('집합 고르게 배치')}
             onClick={() => {
               finish()
               editPart('diagram', arrangeSets(m))
             }}
           >
             <Orbit />
-            <span>정렬</span>
+            <span>{t('정렬')}</span>
           </button>
         )}
         {active && (
           <button
             className="plot-submit"
-            aria-label="영역 편집 완료"
-            data-ui-hint="" aria-description="완료 · Esc 또는 우클릭"
+            aria-label={t('영역 편집 완료')}
+            data-ui-hint="" aria-description={t('완료 · Esc 또는 우클릭')}
             onClick={finish}
           >
             <Check />
-            <span>완료</span>
+            <span>{t('완료')}</span>
           </button>
         )}
       </div>
-      {active && <small>영역 클릭 · Shift 반대 방향 · Ctrl/⌘ 기호 · Alt 지우기</small>}
+      {active && <small>{t('영역 클릭 · Shift 반대 방향 · Ctrl/⌘ 기호 · Alt 지우기')}</small>}
     </div>
   )
   const guides = active && m && ghost && origin && (
@@ -143,7 +144,7 @@ export function useVennInk({ doc, id, svg, z, enabled, editPart, select }: Props
         x={ghost.x * z}
         y={ghost.y * z - 26}
         text={
-          (ghost.members.join(' ∩ ') || '어느 집합에도 속하지 않음') +
+          (ghost.members.join(' ∩ ') || t('어느 집합에도 속하지 않음')) +
           ' · ' +
           tools.find(([key]) => key === ghost.ink)?.[2]
         }

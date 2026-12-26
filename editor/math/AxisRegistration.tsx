@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useState, type PointerEvent } from 'react'
 import type { Vec } from '../../src/math/types'
 import { registerAxes } from '../../src/math/tracing'
@@ -17,7 +18,7 @@ export function AxisRegistration({ draft, done }: { draft: MathDraft; done: () =
     ? { x: origin.x, y: cursor.y } : { x: cursor.x, y: origin.y })
   return (
     <>
-      <svg className="ms-register" aria-label="좌표축 기준 잡기"
+      <svg className="ms-register" aria-label={t('좌표축 기준 잡기')}
         viewBox={`0 0 ${paper.width} ${paper.height}`}
         onPointerMove={e => aim(position(e))}
         onPointerDown={e => {
@@ -39,7 +40,7 @@ export function AxisRegistration({ draft, done }: { draft: MathDraft; done: () =
         </g>}
       </svg>
       <span role="status" className="ms-ruler-help">
-        {origin ? '축 위에서 원점과 한 단위 떨어진 곳을 클릭하세요' : '두 축이 만나는 원점을 클릭하세요'} · Esc 취소
+        {t('{0} · Esc 취소', origin ? t('축 위에서 원점과 한 단위 떨어진 곳을 클릭하세요') : t('두 축이 만나는 원점을 클릭하세요'))}
       </span>
     </>
   )

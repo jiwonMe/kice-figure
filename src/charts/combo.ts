@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import {paintSeriesKey, seriesMarker} from "./series-key.js";
 import {withTextOrigin} from "../print/text-source.js";
 import {DiagramPainter} from "../graphics/diagram.js";
@@ -27,7 +28,7 @@ export function comboChart(m: Chart) {
   if (l.zeroY !== undefined) p.line(0, l.zeroY, w, l.zeroY, sw * 0.92, undefined, m.zeroDash);
   if (m.grid) {
     const axis = axes[m.grid];
-    if (!axis) throw Error("격자선이 참조하는 축을 추가하세요.");
+    if (!axis) throw Error(tr('격자선이 참조하는 축을 추가하세요.'));
     let position = 0;
     for (const t of axis.ticks)
       if (

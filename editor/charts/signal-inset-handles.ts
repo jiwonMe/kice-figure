@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import type { SignalPlotMark } from '../../src/charts/signal-types'
 import type { signalLayout } from '../../src/charts/signal-geometry'
 import { middle, insideWindow } from '../../src/charts/signal-window'
@@ -20,10 +21,10 @@ export type PlotInsetGrip = {
 
 const fmt = (n: number) => +n.toFixed(3)
 const corners = [
-  [-1, -1, '왼쪽 위'],
-  [1, -1, '오른쪽 위'],
-  [1, 1, '오른쪽 아래'],
-  [-1, 1, '왼쪽 아래'],
+  [-1, -1, tr('왼쪽 위')],
+  [1, -1, tr('오른쪽 위')],
+  [1, 1, tr('오른쪽 아래')],
+  [-1, 1, tr('왼쪽 아래')],
 ] as const
 export function insetHandles(m: SignalPlotMark, l: Plot, base: Path) {
   const regions: Handle[] = [],
@@ -32,11 +33,11 @@ export function insetHandles(m: SignalPlotMark, l: Plot, base: Path) {
     const path = [...base, 'insets', i],
       focus = 'insets:' + i
     const v = w.v,
-      name = '확대도 ' + (i + 1)
-    const magnification = '가로 ' + fmt(w.kx) + '배 · 세로 ' + fmt(w.ky) + '배'
+      name = tr('확대도 {0}', (i + 1))
+    const magnification = tr('가로 {0}배 · 세로 {1}배', fmt(w.kx), fmt(w.ky))
     for (const source of [false, true]) {
       const b = source ? w.source : w.target
-      const label = name + (source ? ' 원본 범위' : ' 이동')
+      const label = name + (source ? tr(' 원본 범위') : tr(' 이동'))
       const value = source
         ? 'X ' + fmt(v.xMin) + '…' + fmt(v.xMax) + '  Y ' + fmt(v.yMin) + '…' + fmt(v.yMax)
         : magnification
@@ -57,8 +58,8 @@ export function insetHandles(m: SignalPlotMark, l: Plot, base: Path) {
           height: b.height,
           value,
           tip: source
-            ? '원본 범위 이동 · 모서리로 확대 구간 조절'
-            : '확대창 이동 · Shift 축 고정 · 창 안의 점으로 원자료 편집',
+            ? tr('원본 범위 이동 · 모서리로 확대 구간 조절')
+            : tr('확대창 이동 · Shift 축 고정 · 창 안의 점으로 원자료 편집'),
         },
       }
       if (source) regions.push(outline)
@@ -69,14 +70,14 @@ export function insetHandles(m: SignalPlotMark, l: Plot, base: Path) {
           y: b.y + (vertical > 0 ? b.height : 0),
           focus,
           showFor: [focus],
-          label: name + (source ? ' 범위 ' : ' 창 ') + title,
+          label: name + (source ? tr(' 범위 ') : tr(' 창 ')) + title,
           cursor: horizontal === vertical ? 'nwse-resize' : 'nesw-resize',
           drag: drag({ horizontal, vertical }),
           visual: {
             kind: 'plotInsetGrip',
             part: 'corner',
             value: fmt(b.width) + ' × ' + fmt(b.height),
-            tip: (source ? '원본 구간' : '확대창 크기') + ' 조절 · Shift 비율 고정',
+            tip: tr('{0} 조절 · Shift 비율 고정', (source ? tr('원본 구간') : tr('확대창 크기'))),
           },
         })
       }
@@ -86,13 +87,13 @@ export function insetHandles(m: SignalPlotMark, l: Plot, base: Path) {
       views.push({
         ...mid,
         focus,
-        label: name + ' 연결선 굽힘',
+        label: tr('{0} 연결선 굽힘', name),
         cursor: 'grab',
         showFor: [focus],
         visual: {
           kind: 'plotInsetGrip',
           part: 'bend',
-          tip: '끌어서 굽힘 조절 · Shift 직선',
+          tip: tr('끌어서 굽힘 조절 · Shift 직선'),
           value: fmt(v.bend ?? 0) + ' px',
         },
         drag: (x, y, shift) => [
@@ -110,13 +111,13 @@ export function insetHandles(m: SignalPlotMark, l: Plot, base: Path) {
         views.push({
           ...w.place(point),
           focus: 'knots:' + s.id + ':' + j,
-          label: name + ' ' + s.id + ' ' + (j + 1) + '번 점',
+          label: tr('{0} {1} {2}번 점', name, s.id, (j + 1)),
           cursor: 'move',
           visual: {
             kind: 'plotInsetGrip',
             part: 'point',
             radius,
-            tip: '원본 좌표도 함께 변경 · Shift 축 고정 · Ctrl/⌘ 다중 선택',
+            tip: tr('원본 좌표도 함께 변경 · Shift 축 고정 · Ctrl/⌘ 다중 선택'),
             value: 'X ' + fmt(k.x) + '   Y ' + fmt(k.y),
           },
           drag: (x, y, shift) => {

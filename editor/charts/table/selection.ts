@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { selectionRect, type CellGrid, type GridCell } from '../../../src/charts/table-compose'
 import { address, columnName, readAddress } from '../../../src/workspace/cell-address'
 import type { TableAxis } from '../../../src/charts/table/sizing'
@@ -9,14 +10,14 @@ export type Selection = {
   ids: string[]
   tracks?: { axis: TableAxis; indices: number[]; start: number }
 }
-export const modes = { cursor: '셀 선택', block: '셀 블록', extend: '블록 확장', all: '표 전체' }
+export const modes = { cursor: t('셀 선택'), block: t('셀 블록'), extend: t('블록 확장'), all: t('표 전체') }
 export const isFraction = (c: GridCell) => typeof c.cell === 'object' && 'fraction' in c.cell
 export const paired = (c: GridCell) => typeof c.cell === 'object' && ('fraction' in c.cell || 'diagonal' in c.cell)
 
 export function selectionAddress(cells: GridCell[]) {
   if (!cells.length) return ''
   const { row, col, rowSpan, colSpan, full } = selectionRect(cells)
-  if (!full) return cells.length + '셀'
+  if (!full) return t('{0}셀', cells.length)
   const first = address(row, col)
   return rowSpan === 1 && colSpan === 1 ? first : first + ':' + address(row + rowSpan - 1, col + colSpan - 1)
 }
@@ -24,13 +25,10 @@ export function trackLabel(axis: TableAxis, indices: number[]) {
   const label = (i: number) => (axis === 'row' ? String(i + 1) : columnName(i))
   const a = indices[0],
     b = indices.at(-1)!
-  const part =
-    indices.length === 1
-      ? label(a)
-      : b - a === indices.length - 1
-        ? label(a) + '–' + label(b)
-        : indices.length + '개 '
-  return part + (axis === 'row' ? '행' : '열')
+  if (indices.length > 1 && b - a !== indices.length - 1)
+    return t(axis === 'row' ? '{0}개 행' : '{0}개 열', indices.length)
+  const part = indices.length === 1 ? label(a) : label(a) + '–' + label(b)
+  return t(axis === 'row' ? '{0}행' : '{0}열', part)
 }
 
 export function linesOf(grid: CellGrid, axis: TableAxis, indices: number[]) {

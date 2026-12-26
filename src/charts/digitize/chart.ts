@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import type {CurveKnot} from "../../graphics/cubic.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 import type {SignalPlotMark, SampleTrace, SignalAxis} from "../signal-types.js";
@@ -34,7 +35,7 @@ export function tracedPlot(
   const sx = scale.x.max - scale.x.min,
     sy = scale.y.max - scale.y.min;
   if (!(w >= 4 && h >= 4 && sx > 0 && sy > 0 && Number.isFinite(sx) && Number.isFinite(sy)))
-    throw Error("축의 범위와 최솟값·최댓값을 확인해 주세요.");
+    throw Error(t('축의 범위와 최솟값·최댓값을 확인해 주세요.'));
   const k = Math.min(page.width / source.width, page.height / source.height);
   const left = (page.width - k * source.width) / 2 + k * box.left,
     bottom = (page.height - k * source.height) / 2 + k * box.bottom;

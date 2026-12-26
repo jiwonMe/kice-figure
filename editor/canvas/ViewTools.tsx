@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { PointSnapMenu } from './snapping/PointSnapSwitch'
 import { createPortal } from 'react-dom'
 import { useEffect, useState } from 'react'
@@ -63,7 +64,7 @@ function ToolFamily({
       </button>
       {tools.length > 1 && (
         <DropdownMenu>
-          <DropdownMenuTrigger className="tool-more" aria-label={name + ' 도구'} data-ui-hint="">
+          <DropdownMenuTrigger className="tool-more" aria-label={tr('{0} 도구', name)} data-ui-hint="">
             <ChevronDown />
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -107,32 +108,32 @@ export function Toolbar({
 }) {
   return (
     <>
-      <div className="tools float" role="toolbar" aria-label="그리기 도구">
+      <div className="tools float" role="toolbar" aria-label={tr('그리기 도구')}>
         {families.map((family) => (
           <ToolFamily key={family.name} {...family} tool={tool} choose={setTool} />
         ))}
         <i />
-        <button className="insert-trigger" aria-label="오브젝트 추가" aria-keyshortcuts="I" onClick={more}>
+        <button className="insert-trigger" aria-label={tr('오브젝트 추가')} aria-keyshortcuts="I" onClick={more}>
           <Shapes />
           <span className="tool-tip" aria-hidden="true">
-            에셋 검색<kbd>I</kbd>
+            {tr('에셋 검색')}<kbd>I</kbd>
           </span>
         </button>
         <button
           className="ai-launch"
           data-ai={aiState}
-          aria-label="도판 AI"
+          aria-label={tr('도판 AI')}
           aria-keyshortcuts="Control+K Meta+K"
           onClick={assistant}
         >
           <Sparkles />
           <span className="tool-tip" aria-hidden="true">
-            {aiState === 'running' ? 'AI 작업 중' : aiState === 'ready' ? 'AI 변경안 보기' : '도판 AI'}
+            {aiState === 'running' ? tr('AI 작업 중') : aiState === 'ready' ? tr('AI 변경안 보기') : tr('도판 AI')}
             <kbd>⌘ / Ctrl K</kbd>
           </span>
         </button>
       </div>
-      <button className="float studio-help" onClick={help} data-ui-hint="" aria-description="키보드 단축키 (?)" aria-label="키보드 단축키">
+      <button className="float studio-help" onClick={help} data-ui-hint="" aria-description={tr('키보드 단축키 (?)')} aria-label={tr('키보드 단축키')}>
         ?
       </button>
     </>
@@ -170,40 +171,40 @@ export function ZoomMenu({
         {(restore || focus) && (
           <button
             className="zoom-jump"
-            data-ui-hint="" aria-description={restore ? '이전 보기로 돌아가기 (Shift Z)' : '선택 영역 확대 (Shift 2)'}
-            aria-label={restore ? '이전 보기로 돌아가기' : '선택 영역 확대'}
+            data-ui-hint="" aria-description={restore ? tr('이전 보기로 돌아가기 (Shift Z)') : tr('선택 영역 확대 (Shift 2)')}
+            aria-label={restore ? tr('이전 보기로 돌아가기') : tr('선택 영역 확대')}
             onClick={restore ?? focus}
           >
             {restore ? <CornerUpLeft /> : <Focus />}
           </button>
         )}
         <DropdownMenu>
-          <DropdownMenuTrigger className="zoom" data-ui-hint="" aria-description="확대 및 보기 설정">
+          <DropdownMenuTrigger className="zoom" data-ui-hint="" aria-description={tr('확대 및 보기 설정')}>
             {Math.round(z * 100)}%<ChevronDown />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="studio-menu">
             {restore && (
               <DropdownMenuItem onSelect={restore}>
                 <CornerUpLeft />
-                이전 보기로 돌아가기<DropdownMenuShortcut>⇧Z</DropdownMenuShortcut>
+                {tr('이전 보기로 돌아가기')}<DropdownMenuShortcut>⇧Z</DropdownMenuShortcut>
               </DropdownMenuItem>
             )}
             <DropdownMenuItem onSelect={() => magnify(1.25)}>
               <Plus />
-              확대<DropdownMenuShortcut>+</DropdownMenuShortcut>
+              {tr('확대')}<DropdownMenuShortcut>+</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => magnify(0.8)}>
               <Minus />
-              축소<DropdownMenuShortcut>−</DropdownMenuShortcut>
+              {tr('축소')}<DropdownMenuShortcut>−</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={reset}>
               <Scan />
-              화면에 맞추기<DropdownMenuShortcut>⇧1</DropdownMenuShortcut>
+              {tr('화면에 맞추기')}<DropdownMenuShortcut>⇧1</DropdownMenuShortcut>
             </DropdownMenuItem>
             {!preview && (
               <DropdownMenuItem onSelect={focus} disabled={!focus}>
                 <Focus />
-                선택 영역에 맞추기<DropdownMenuShortcut>⇧2</DropdownMenuShortcut>
+                {tr('선택 영역에 맞추기')}<DropdownMenuShortcut>⇧2</DropdownMenuShortcut>
               </DropdownMenuItem>
             )}
             <DropdownMenuSeparator />
@@ -218,10 +219,10 @@ export function ZoomMenu({
                 <DropdownMenuSeparator />
                 <PointSnapMenu />
                 <DropdownMenuItem onSelect={toggleRulers}>
-                  {rulers ? <Check /> : <Ruler />}눈금자와 안내선<DropdownMenuShortcut>⇧U</DropdownMenuShortcut>
+                  {rulers ? <Check /> : <Ruler />}{tr('눈금자와 안내선')}<DropdownMenuShortcut>⇧U</DropdownMenuShortcut>
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => toggle(!grid)}>
-                  {grid ? <Check /> : <Grid2X2 />}격자 표시<DropdownMenuShortcut>⇧G</DropdownMenuShortcut>
+                  {grid ? <Check /> : <Grid2X2 />}{tr('격자 표시')}<DropdownMenuShortcut>⇧G</DropdownMenuShortcut>
                 </DropdownMenuItem>
               </>
             )}

@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useRef, useState, type PointerEvent } from 'react'
 import type { GridCell } from '../../src/charts/table-compose'
 import { tableTextLayout } from '../../src/charts/table-inline'
@@ -61,7 +62,7 @@ export function AnswerGrip({ cell, z, apply }: Props) {
       ))}
       <g
         role="slider"
-        aria-label="답란 너비"
+        aria-label={t('답란 너비')}
         tabIndex={0}
         aria-valuemin={1}
         aria-valuemax={max}
@@ -115,7 +116,7 @@ export function AnswerGrip({ cell, z, apply }: Props) {
           else apply(clamp(q.width + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 5 : 1)))
         }}
       >
-        <title>답란 너비 · Shift 5씩 · Alt 클릭 또는 Home으로 기본 너비</title>
+        <title>{t('답란 너비 · Shift 5씩 · Alt 클릭 또는 Home으로 기본 너비')}</title>
         <rect width={18} height={22} x={-9} y={-11} fill="transparent" />
         <rect x={-3.4} y={-7.5} width={6.8} height={15} rx={3.4} fill="white" stroke="#0d99ff" strokeWidth={1.5} />
         <path d="M0 -3V3" stroke="#0d99ff" strokeWidth={1.3} strokeLinecap="round" />

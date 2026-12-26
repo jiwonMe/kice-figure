@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { AidBar } from './inspector/StudioSwitch'
 import { AxisRegistration } from './AxisRegistration'
 import { Eye, EyeOff, Axis3D } from 'lucide-react'
@@ -99,7 +100,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
         if (ai && !s.changed && !session.path && !d.dirty) {
           close()
           assistant()
-        } else if (ready) d.report('먼저 점, 선 또는 함수를 추가하세요.')
+        } else if (ready) d.report(tr('먼저 점, 선 또는 함수를 추가하세요.'))
         return
       }
       const next = { ...mark, dsl: ready.dsl }
@@ -113,7 +114,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
       if ((session.path && next.dsl === session.initial.dsl) || (await apply(next))) {
         close()
         if (ai) requestAnimationFrame(() => assistant(ids))
-      } else d.report('도판에 적용하지 못했습니다. 작도와 배치를 확인하세요.')
+      } else d.report(tr('도판에 적용하지 못했습니다. 작도와 배치를 확인하세요.'))
     } catch (e) {
       d.report(e)
     } finally {
@@ -124,8 +125,8 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
     s.context(undefined)
     list(false)
   }
-  const hint = hand ? '드래그로 작도판 이동 · 두 번 클릭해 화면에 맞추기'
-    : s.boundaries ? '선택한 선으로 둘러싸인 영역 안쪽을 클릭하세요 · Esc 취소'
+  const hint = hand ? tr('드래그로 작도판 이동 · 두 번 클릭해 화면에 맞추기')
+    : s.boundaries ? tr('선택한 선으로 둘러싸인 영역 안쪽을 클릭하세요 · Esc 취소')
     : instruction(s.tool, s.hits.length)
   const menu = s.menu
   const target = source.byId.get(ids[0])
@@ -175,16 +176,16 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
         }}
       >
         <DialogDescription className="sr-only">
-          점을 놓고 선, 함수와 도형을 연결합니다. 출력할 때는 보조 격자와 손잡이가 제외됩니다.
+          {tr('점을 놓고 선, 함수와 도형을 연결합니다. 출력할 때는 보조 격자와 손잡이가 제외됩니다.')}
         </DialogDescription>
         <header className="km-head">
           <DialogTitle>
             <DraftingCompass />
-            수학 작도
+            {tr('수학 작도')}
           </DialogTitle>
           <button
-            aria-label="작도 실행 취소"
-            data-ui-hint="실행 취소 · ⌘Z"
+            aria-label={tr('작도 실행 취소')}
+            data-ui-hint={tr('실행 취소 · ⌘Z')}
             disabled={!d.canUndo || busy || s.changed}
             onClick={() => {
               s.root.current?.focus({ preventScroll: true })
@@ -195,8 +196,8 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             <Undo2 />
           </button>
           <button
-            aria-label="작도 다시 실행"
-            data-ui-hint="다시 실행 · ⇧⌘Z"
+            aria-label={tr('작도 다시 실행')}
+            data-ui-hint={tr('다시 실행 · ⇧⌘Z')}
             disabled={!d.canRedo || busy || s.changed}
             onClick={() => {
               s.root.current?.focus({ preventScroll: true })
@@ -207,29 +208,29 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             <Redo2 />
           </button>
           <i />
-          <button data-ui-hint="작도 예제" aria-pressed={s.panel === 'examples'} onClick={() => s.tab('examples')}>
+          <button data-ui-hint={tr('작도 예제')} aria-pressed={s.panel === 'examples'} onClick={() => s.tab('examples')}>
             <LayoutGrid />
-            <span>예제</span>
+            <span>{tr('예제')}</span>
           </button>
           <input
             hidden
             ref={file}
             type="file"
             accept=".dsl,.kicedraw,text/plain"
-            aria-label="작도 파일 열기"
+            aria-label={tr('작도 파일 열기')}
             onChange={(e) => {
               const f = e.target.files?.[0]
               e.target.value = ''
               if (f) void readMathFile(f).then(s.load, d.report)
             }}
           />
-          <button data-ui-hint="작도 파일 가져오기" onClick={() => file.current?.click()}>
+          <button data-ui-hint={tr('작도 파일 가져오기')} onClick={() => file.current?.click()}>
             <FolderOpen />
-            <span>가져오기</span>
+            <span>{tr('가져오기')}</span>
           </button>
-          <button data-ui-hint="작도 내보내기" disabled={s.changed || busy} onClick={() => list(!download)}>
+          <button data-ui-hint={tr('작도 내보내기')} disabled={s.changed || busy} onClick={() => list(!download)}>
             <FileDown />
-            <span>내보내기</span>
+            <span>{tr('내보내기')}</span>
             <ChevronDown />
           </button>
           <span className="ms-space" />
@@ -237,12 +238,12 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             className="ms-ai"
             disabled={busy || saving || (s.formula.dirty && !s.formula.submit)}
             onClick={() => void commit(true)}
-            data-ui-hint="변경을 적용하고 도판 AI로 이동"
+            data-ui-hint={tr('변경을 적용하고 도판 AI로 이동')}
           >
             <Sparkles />
-            <span>도판 AI</span>
+            <span>{tr('도판 AI')}</span>
           </button>
-          <button aria-label="작도 창 크기 전환" className="ms-room" onClick={() => expand(!roomy)}>
+          <button aria-label={tr('작도 창 크기 전환')} className="ms-room" onClick={() => expand(!roomy)}>
             {roomy ? <Shrink /> : <Expand />}
           </button>
           <button
@@ -251,25 +252,25 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             onClick={() => void commit()}
           >
             {saving ? <LoaderCircle className="animate-spin" /> : <Check />}
-            {session.path ? '적용' : '도판에 넣기'}
+            {session.path ? tr('적용') : tr('도판에 넣기')}
           </button>
-          <button aria-label="작도 닫기" onClick={s.requestClose}>
+          <button aria-label={tr('작도 닫기')} onClick={s.requestClose}>
             <X />
           </button>
         </header>
         <StudioBody draft={d} control={control}>
           <MathTools state={s} selected={ids} axes={axes} hasAxes={hasAxes} hand={hand} />
-          <section className="ms-work" aria-label="수학 작업 영역">
+          <section className="ms-work" aria-label={tr('수학 작업 영역')}>
             <div className="ms-options">
-              <b>{hand ? '이동' : s.graph ? '함수' : tools[s.tool]}</b>
+              <b>{hand ? tr('이동') : s.graph ? tr('함수') : tools[s.tool]}</b>
               <i />
               {session.reference && (
                 <>
-                  <button aria-label="작도 원본" title="참고용 원본 보이기 · 저장 및 인쇄에서 제외" aria-pressed={tracing} onClick={() => trace(!tracing)}>
-                    {tracing ? <Eye /> : <EyeOff />}<span>원본</span>
+                  <button aria-label={tr('작도 원본')} title={tr('참고용 원본 보이기 · 저장 및 인쇄에서 제외')} aria-pressed={tracing} onClick={() => trace(!tracing)}>
+                    {tracing ? <Eye /> : <EyeOff />}<span>{tr('원본')}</span>
                   </button>
                   {!s.rows.length && (
-                    <button aria-label="축 맞추기" title="원점과 한 단위 길이로 좌표축 맞추기" aria-pressed={registering}
+                    <button aria-label={tr('축 맞추기')} title={tr('원점과 한 단위 길이로 좌표축 맞추기')} aria-pressed={registering}
                       disabled={busy || s.changed}
                       onClick={() => {
                         if (registering) measure(undefined)
@@ -279,7 +280,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                           measure(s.epoch + 1)
                         }
                       }}>
-                      <Axis3D /><span>축 맞추기</span>
+                      <Axis3D /><span>{tr('축 맞추기')}</span>
                     </button>
                   )}
                 </>
@@ -287,11 +288,11 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               <PointSnapSwitch />
               <AidBar state={s} />
               <span className="ms-space" />
-              <button className="ms-mobile" aria-label="작도 속성 패널" aria-expanded={s.side} onClick={() => s.show(!s.side)}>
+              <button className="ms-mobile" aria-label={tr('작도 속성 패널')} aria-expanded={s.side} onClick={() => s.show(!s.side)}>
                 <Settings2 />
               </button>
               <button
-                aria-label="여백 늘리기"
+                aria-label={tr('여백 늘리기')}
                 data-ui-hint={marginHint}
                 disabled={!frame || busy || s.changed || !!s.hits.length}
                 onClick={() => {
@@ -299,15 +300,15 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                 }}
               >
                 <Scan />
-                <span>여백</span>
+                <span>{tr('여백')}</span>
               </button>
-              <button aria-label="작도 축소" onClick={() => v.scale(v.zoom / 1.2)}>
+              <button aria-label={tr('작도 축소')} onClick={() => v.scale(v.zoom / 1.2)}>
                 <Minus />
               </button>
-              <button data-ui-hint="화면에 맞추기" className="km-fit" onClick={v.fit}>
+              <button data-ui-hint={tr('화면에 맞추기')} className="km-fit" onClick={v.fit}>
                 {Math.round(100 * v.zoom)}%<Maximize />
               </button>
-              <button aria-label="작도 확대" onClick={() => v.scale(v.zoom * 1.2)}>
+              <button aria-label={tr('작도 확대')} onClick={() => v.scale(v.zoom * 1.2)}>
                 <Plus />
               </button>
             </div>
@@ -378,11 +379,11 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                   {!painted && !registering && !(session.reference && tracing) && s.tool === 'select' && !s.graph && (
                     <div className="km-empty">
                       <DraftingCompass />
-                      <strong>무엇을 그릴까요?</strong>
+                      <strong>{tr('무엇을 그릴까요?')}</strong>
                       <div>
-                        <button onClick={() => s.activate('point')}>점 놓기</button>
-                        <button onClick={s.openGraph}>함수 그리기</button>
-                        <button onClick={() => s.tab('examples')}>예제 열기</button>
+                        <button onClick={() => s.activate('point')}>{tr('점 놓기')}</button>
+                        <button onClick={s.openGraph}>{tr('함수 그리기')}</button>
+                        <button onClick={() => s.tab('examples')}>{tr('예제 열기')}</button>
                       </div>
                     </div>
                   )}
@@ -391,25 +392,25 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               {!o && busy && (
                 <span className="ms-loading">
                   <LoaderCircle className="animate-spin" />
-                  작도를 준비하고 있습니다…
+                  {tr('작도를 준비하고 있습니다…')}
                 </span>
               )}
               {s.formula.dirty && (
                 <div className="ms-trial" data-preview={!!s.formula.preview} role="status">
-                  {s.formula.preview ? '함수 미리보기' : s.formula.waiting ? '함수 계산 중' : '마지막 적용본'}
+                  {s.formula.preview ? tr('함수 미리보기') : s.formula.waiting ? tr('함수 계산 중') : tr('마지막 적용본')}
                 </div>
               )}
               {s.sourceChanged && (
-                <div className="km-note">마지막 적용본 · 원문을 적용하면 새 작도를 확인할 수 있습니다.</div>
+                <div className="km-note">{tr('마지막 적용본 · 원문을 적용하면 새 작도를 확인할 수 있습니다.')}</div>
               )}
               {d.error && s.panel !== 'source' && (
                 <div className="ms-notice" role="alert">
                   <AlertTriangle />
                   <span>{d.error.message}</span>
                   {d.error.issues?.length ? (
-                    <button onClick={() => s.source(Math.max(0, d.error!.issues![0].line - 1))}>해당 줄</button>
+                    <button onClick={() => s.source(Math.max(0, d.error!.issues![0].line - 1))}>{tr('해당 줄')}</button>
                   ) : null}
-                  <button aria-label="메시지 닫기" onClick={() => d.warn(undefined)}>
+                  <button aria-label={tr('메시지 닫기')} onClick={() => d.warn(undefined)}>
                     <X />
                   </button>
                 </div>
@@ -427,9 +428,9 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               {s.hits.length > 0 && (
                 <>
                   {s.tool === 'polygon' && s.hits.length > 2 && (
-                    <button onClick={() => s.finish(s.tool, s.hits)}>닫기</button>
+                    <button onClick={() => s.finish(s.tool, s.hits)}>{tr('닫기')}</button>
                   )}
-                  <button onClick={s.reset}>취소</button>
+                  <button onClick={s.reset}>{tr('취소')}</button>
                 </>
               )}
             </div>
@@ -437,34 +438,34 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               {busy ? (
                 <span className="ms-load">
                   <LoaderCircle className="animate-spin" />
-                  계산 중
+                  {tr('계산 중')}
                 </span>
               ) : scene?.fallback ? (
                 <button
-                  data-ui-hint="Upmath 다시 시도"
+                  data-ui-hint={tr('Upmath 다시 시도')}
                   onClick={() => void d.edit({ dsl: mark.dsl, ids }, { refresh: true })}
                 >
-                  MathJax 대체 · 재시도
+                  {tr('MathJax 대체 · 재시도')}
                 </button>
               ) : (
-                <span data-ui-hint="기본 설정은 캐시에 없는 수식만 i.upmath.me로 보냅니다.">
-                  {scene?.renderer === 'mathjax' ? 'MathJax · 기기에서 조판' : 'Upmath · 인쇄 조판'}
+                <span data-ui-hint={tr('기본 설정은 캐시에 없는 수식만 i.upmath.me로 보냅니다.')}>
+                  {scene?.renderer === 'mathjax' ? tr('MathJax · 기기에서 조판') : tr('Upmath · 인쇄 조판')}
                 </span>
               )}
               <span className="ms-space" />
               {warnings.length > 0 ? (
                 <button className="km-warn" onClick={() => detail(!details)}>
                   <AlertTriangle />
-                  점검 {warnings.length}건
+                  {tr('점검 {0}건', warnings.length)}
                 </button>
               ) : (
-                <span>{s.rows.length}개 요소</span>
+                <span>{tr('{0}개 요소', s.rows.length)}</span>
               )}
             </footer>
             {details && warnings.length > 0 && (
               <div className="ms-problems km-pop">
                 <button onClick={() => detail(false)}>
-                  인쇄 시 확인할 부분
+                  {tr('인쇄 시 확인할 부분')}
                   <span className="ms-space" />
                   <X />
                 </button>
@@ -476,14 +477,14 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                       detail(false)
                     }}
                   >
-                    {q.line}행 {q.objectId} · {q.message}
+                    {tr('{0}행 ', q.line)}{q.objectId} · {q.message}
                   </button>
                 ))}
               </div>
             )}
           </section>
           {s.side && (
-            <button aria-label="작도 속성 숨기기" className="ms-side-mask" onClick={() => s.show(false)} />
+            <button aria-label={tr('작도 속성 숨기기')} className="ms-side-mask" onClick={() => s.show(false)} />
           )}
           <StudioPanel draft={d} state={s}>
             {ids.length > 0 && (
@@ -511,11 +512,11 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
         )}
         {download && (
           <div className="km-pop ms-download" role="menu" onClick={dismiss}>
-            <button onClick={() => exportSource(mark)}>원본 저장 · .kicedraw</button>
+            <button onClick={() => exportSource(mark)}>{tr('원본 저장 · .kicedraw')}</button>
             {o && (
               <>
-                <button onClick={() => exportSvg(mark, o)}>벡터 이미지 · SVG</button>
-                <button onClick={() => void exportPng(mark, o).catch(d.report)}>인쇄 이미지 · PNG 300dpi</button>
+                <button onClick={() => exportSvg(mark, o)}>{tr('벡터 이미지 · SVG')}</button>
+                <button onClick={() => void exportPng(mark, o).catch(d.report)}>{tr('인쇄 이미지 · PNG 300dpi')}</button>
               </>
             )}
           </div>
@@ -545,13 +546,13 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             {menu.hit.id && target && (
               <button onClick={() => s.selectPanel(ids)}>
                 <Settings2 />
-                선택한 요소 편집
+                {tr('선택한 요소 편집')}
               </button>
             )}
             {ids.length === 1 && canEditLabel(target) && (
               <button disabled={busy} onClick={() => d.rename(ids[0])}>
                 <PenLine />
-                라벨 편집<kbd>F2</kbd>
+                {tr('라벨 편집')}<kbd>F2</kbd>
               </button>
             )}
             {(
@@ -576,7 +577,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               return (
                 <button key={t} onClick={() => s.finish(t, prior)}>
                   <Plus />
-                  {tools[t]} 만들기
+                  {tr('{0} 만들기', tools[t])}
                 </button>
               )
             })}
@@ -584,13 +585,13 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               (['point', 'text', 'formula'] as const).map((t) => (
                 <button key={t} onClick={() => void d.edit(() => construct(mark.dsl, t, [menu.hit]))}>
                   <Plus />
-                  여기에 {tools[t]} 추가
+                  {tr('여기에 {0} 추가', tools[t])}
                 </button>
               ))}
             {ids.length > 0 && (
               <button className="ms-red" onClick={s.remove}>
                 <Trash />
-                삭제<kbd>Del</kbd>
+                {tr('삭제')}<kbd>Del</kbd>
               </button>
             )}
           </div>
@@ -602,7 +603,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               <p>{s.question.body}</p>
               <div className="km-actions">
                 <button autoFocus onClick={() => s.ask(undefined)}>
-                  취소
+                  {tr('취소')}
                 </button>
                 <button
                   className="km-danger"

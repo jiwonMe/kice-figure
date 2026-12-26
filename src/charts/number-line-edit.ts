@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n/index.js";
 import type {
   NumberLineMark as Scale,
   NumberPointKind,
@@ -203,7 +204,7 @@ export function numberSheet(m: Scale, path: Path, key: "points" | "spans"): Shee
     ? (m.points ?? []).map((s) => [s.at, s.label?.text])
     : (m.spans ?? []).map((s) => [s.from, s.to, s.offset, s.label?.text]);
   return {
-    headers: points ? [m.powers ? "지수" : "위치", "표기"] : ["시작", "끝", "축과 거리", "표기"],
+    headers: points ? [m.powers ? tr("지수") : tr("위치"), tr("표기")] : [tr("시작"), tr("끝"), tr("축과 거리"), tr("표기")],
     rows: rows.map((a) => a.map((value) => ({value}))),
     write({row, col}, matrix) {
       const next = structuredClone(m);
@@ -211,16 +212,16 @@ export function numberSheet(m: Scale, path: Path, key: "points" | "spans"): Shee
       matrix.forEach((fields, j) => {
         const i = row + j;
         const t = next[key]?.[i];
-        if (!t) throw Error("행을 먼저 추가하세요.");
+        if (!t) throw Error(tr('행을 먼저 추가하세요.'));
         fields.forEach((text, k) => {
           const c = col + k;
-          if (c > entry.length) throw Error("열 수를 확인하세요.");
+          if (c > entry.length) throw Error(tr('열 수를 확인하세요.'));
           if (c === entry.length) {
             if (text) t.label = {...t.label, text};
             else delete t.label;
           } else {
             const v = Number(text.replaceAll("−", "-"));
-            if (!text.trim() || !Number.isFinite(v)) throw Error(address(i, c) + " 숫자를 입력하세요.");
+            if (!text.trim() || !Number.isFinite(v)) throw Error(tr('{0} 숫자를 입력하세요.', address(i, c)));
             Object.assign(t, {[entry[c]]: v});
           }
         });

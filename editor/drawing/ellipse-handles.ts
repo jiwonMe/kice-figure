@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { dragAngle } from '../canvas/gizmo-alignment'
 import type { Orbit } from '../../src/earth/orbit-types'
 import { degrees, orbitCenter, orbitPoint, rad } from '../../src/earth/orbit-geometry'
@@ -37,7 +38,7 @@ export function ellipseHandles(
       ...orbitPoint(o, theta),
       focus,
       showFor,
-      label: o.id + (axis === 'x' ? ' 가로 반지름' : ' 세로 반지름'),
+      label: o.id + (axis === 'x' ? t(' 가로 반지름') : t(' 세로 반지름')),
       visual: { kind: 'semiaxis', axis, length, angle },
       cursor: Math.abs(Math.cos(angle * rad)) > 0.7 ? 'ew-resize' : 'ns-resize',
       drag,

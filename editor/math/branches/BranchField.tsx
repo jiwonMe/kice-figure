@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { GitFork, ChevronRight } from 'lucide-react'
 import { usePointView } from '../PointView'
 import './branches.css'
@@ -11,15 +12,15 @@ export function BranchField({ ids }: { ids: string[] }) {
     <button
       type="button"
       className="mc-branch-field"
-      data-property-name={label + ' 위치'}
+      data-property-name={t('{0} 위치', label)}
       data-property-value={order + ' / ' + options.length}
       data-property-kind="choice"
-      aria-label={branch.id + ' ' + label + ' 위치 · ' + order + ' / ' + options.length}
-      data-ui-hint="" aria-description="도판에서 위치 후보 선택"
+      aria-label={t('{0} {1} 위치 · {2} / {3}', branch.id, label, order, options.length)}
+      data-ui-hint="" aria-description={t('도판에서 위치 후보 선택')}
       onClick={branch.open}
     >
       <GitFork aria-hidden />
-      <span>{label} 위치</span>
+      <span>{t('{0} 위치', label)}</span>
       <b>
         {order} / {options.length}
       </b>

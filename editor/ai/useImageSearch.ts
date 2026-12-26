@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { readQueries } from '../../src/assistant/protocol'
 import { matchImages, descriptorSize, type VisualRow, type Match } from '../../src/assistant/visual'
@@ -41,7 +42,7 @@ type Props = {
 }
 export type ImageSearch = { matches: Match[]; queries: string[]; problem?: string }
 const none: ImageSearch = { matches: [], queries: [] }
-const message = '이미지 검색어를 가져오지 못했습니다. 사진 유사도와 입력한 설명으로 찾습니다.'
+const message = tr('이미지 검색어를 가져오지 못했습니다. 사진 유사도와 입력한 설명으로 찾습니다.')
 
 /** One shared request for a batch. If Send wins the debounce race it takes
  * the same ticket. Reviews, subsequent prompts, and tab switches never upload
@@ -118,9 +119,9 @@ export function useImageSearch({ active, enabled, pending, files, connection, bu
         const legacy = !window.figureStudio && connection.channel === 'chatgpt' && e instanceof ProviderError && e.kind === 'request'
         for (const t of tickets)
           t.error = controller.signal.aborted
-            ? '이미지 검색을 중지했습니다.'
+            ? tr('이미지 검색을 중지했습니다.')
             : legacy
-              ? '검색 요청이 거절됐습니다. AI 연결 설정에서 연결 프로그램을 업데이트하거나 모델을 확인하세요.'
+              ? tr('검색 요청이 거절됐습니다. AI 연결 설정에서 연결 프로그램을 업데이트하거나 모델을 확인하세요.')
               : message
       })
       .finally(() => {

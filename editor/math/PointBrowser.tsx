@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { SearchField } from '@/components/ui/search-field'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { CircleDot, Diamond, EyeOff, Minus, Plus, Search, X, ScanSearch } from 'lucide-react'
@@ -60,12 +61,12 @@ export function PointBrowser({ mark, z }: { mark: MathDiagramMark; z: number }) 
         ref={trigger}
         className="mc-point-list-trigger"
         type="button"
-        aria-label="작도점 찾기"
-        data-ui-hint="" aria-description="작도점 찾기 · 보조점 표시"
+        aria-label={t('작도점 찾기')}
+        data-ui-hint="" aria-description={t('작도점 찾기 · 보조점 표시')}
         data-mode={mode}
       >
         <ScanSearch />
-        <span>점</span>
+        <span>{t('점')}</span>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
@@ -74,7 +75,7 @@ export function PointBrowser({ mark, z }: { mark: MathDiagramMark; z: number }) 
           align={side === 'top' || side === 'bottom' ? 'center' : 'start'}
           sideOffset={8}
           collisionPadding={10}
-          aria-label="작도점 찾기"
+          aria-label={t('작도점 찾기')}
           onPointerDown={(e) => e.stopPropagation()}
           onPointerMove={(e) => e.stopPropagation()}
           onDoubleClick={(e) => e.stopPropagation()}
@@ -98,9 +99,9 @@ export function PointBrowser({ mark, z }: { mark: MathDiagramMark; z: number }) 
 }
 
 const modes = [
-  ['auto', '자동'],
-  ['all', '모두'],
-  ['selection', '선택만'],
+  ['auto', t('자동')],
+  ['all', t('모두')],
+  ['selection', t('선택만')],
 ] as const
 function Points({ output, z, close }: { output: Output; z: number; close: () => void }) {
   const { selected, select, choices } = useMathActions()
@@ -120,12 +121,12 @@ function Points({ output, z, close }: { output: Output; z: number; close: () => 
       const label = displayLabel(rowLabel(s, q)).replaceAll('$', '')
       const name = label && label !== id ? label + ' · ' + id : id
       const hidden = !automatic.has(id)
-      const hint = motion.local === 'free' ? '자유 이동' : (drive?.caption ?? drive?.name)
+      const hint = motion.local === 'free' ? t('자유 이동') : (drive?.caption ?? drive?.name)
       const description = hint && hint !== id && hint !== caption ? caption + ' · ' + hint : caption
       const info = [
         name,
         description,
-        hidden ? '보조점' : '',
+        hidden ? t('보조점') : '',
         ...motion.drives.flatMap((d) => [d.name, d.caption, ...d.inputs.map((v) => v.title)]),
       ]
         .join(' ')
@@ -170,13 +171,13 @@ function Points({ output, z, close }: { output: Output; z: number; close: () => 
   return (
     <div className="mc-point-browser" onKeyDown={key}>
       <PointPanelHeader>
-        <strong>작도점</strong>
-        <small>{entries.length}개</small>
-        <button type="button" aria-label="작도점 목록 닫기" data-ui-hint="" aria-description="닫기 (Esc)" onClick={close}>
+        <strong>{t('작도점')}</strong>
+        <small>{t('{0}개', entries.length)}</small>
+        <button type="button" aria-label={t('작도점 목록 닫기')} data-ui-hint="" aria-description={t('닫기 (Esc)')} onClick={close}>
           <X />
         </button>
       </PointPanelHeader>
-      <div className="mc-entry-mode" role="group" aria-label="캔버스에 표시할 점">
+      <div className="mc-entry-mode" role="group" aria-label={t('캔버스에 표시할 점')}>
         {modes.map(([id, text]) => (
           <button
             key={id}
@@ -194,8 +195,8 @@ function Points({ output, z, close }: { output: Output; z: number; close: () => 
       <label className="mc-point-search">
         <Search />
         <SearchField
-          name="점 검색"
-          placeholder="이름, 종류, 변수 검색"
+          name={t('점 검색')}
+          placeholder={t('이름, 종류, 변수 검색')}
           value={query}
           onValueChange={(text) => {
             search(text)
@@ -214,7 +215,7 @@ function Points({ output, z, close }: { output: Output; z: number; close: () => 
           }}
         >
           <EyeOff />
-          보조점만 · {n}
+          {t('보조점만 · {0}', n)}
         </button>
       )}
       <div ref={list} className="mc-point-rows" onPointerLeave={() => highlight()}>
@@ -231,7 +232,7 @@ function Points({ output, z, close }: { output: Output; z: number; close: () => 
             >
               <button
                 type="button"
-                aria-label={id + ' 선택'}
+                aria-label={t('{0} 선택', id)}
                 aria-pressed={picked}
                 data-ui-hint="" aria-description={name + ' · ' + description}
                 onClick={(e) => choose(id, e.shiftKey || e.ctrlKey || e.metaKey)}
@@ -242,8 +243,8 @@ function Points({ output, z, close }: { output: Output; z: number; close: () => 
               </button>
               <button
                 type="button"
-                aria-label={id + (picked ? ' 선택에서 빼기' : ' 선택에 추가')}
-                data-ui-hint="" aria-description={picked ? '선택에서 빼기' : '선택에 추가'}
+                aria-label={id + (picked ? t(' 선택에서 빼기') : t(' 선택에 추가'))}
+                data-ui-hint="" aria-description={picked ? t('선택에서 빼기') : t('선택에 추가')}
                 onClick={() => choose(id, true)}
               >
                 {picked ? <Minus /> : <Plus />}
@@ -251,17 +252,17 @@ function Points({ output, z, close }: { output: Output; z: number; close: () => 
             </div>
           )
         })}
-        {!matches.length && <p>검색 결과가 없습니다.</p>}
+        {!matches.length && <p>{t('검색 결과가 없습니다.')}</p>}
       </div>
       <footer>
-        <span>{active.length ? '점 ' + active.length + '개 선택' : 'Shift 또는 + 로 다중 선택'}</span>
+        <span>{active.length ? t('점 {0}개 선택', active.length) : t('Shift 또는 + 로 다중 선택')}</span>
         {active.length > 0 && (
           <button type="button" onClick={() => select([])}>
-            해제
+            {t('해제')}
           </button>
         )}
         <button type="button" className="mc-position-apply" onClick={close}>
-          완료
+          {t('완료')}
         </button>
       </footer>
     </div>

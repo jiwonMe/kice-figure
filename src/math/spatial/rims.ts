@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {appendDeclarations, freeId, pointLabel, quote, readSource, setFields, tidy, type Source} from "../source.js";
 import type {Vec} from "../types.js";
 import type {Edit} from "../edit.js";
@@ -35,7 +36,7 @@ export function drawCylinder(dsl: string, [a, b, front]: Vec[]): Edit {
   const s = readSource(dsl);
   const {x, y, width, height, depth} = rimLayout(a, b, front);
   if (![x, y, width, height, depth].every(Number.isFinite) || Math.min(width, height, depth) < 1e-5)
-    throw Error("두 모선 사이의 폭과 높이를 확보하고, 밑면 앞쪽 끝을 클릭하세요.");
+    throw Error(t('두 모선 사이의 폭과 높이를 확보하고, 밑면 앞쪽 끝을 클릭하세요.'));
   const k = namespace(s);
   const rows: string[] = [];
   const notes: string[] = [];
@@ -183,7 +184,7 @@ export function rimActions(s: Source, id: string): RimAction[] {
       // parallel to direction alpha sum to 2*alpha+pi. A half-turn of the
       // lower rim is one full turn in that sum. Wrap to the unit interval.
       actions.push({
-        title: a + end.id + "와 평행한 현",
+        title: t("{0}와 평행한 현", a + end.id),
         create: () => {
           let base = dsl;
           const vars: string[] = [];
@@ -218,7 +219,7 @@ export function rimActions(s: Source, id: string): RimAction[] {
   const projection = id + " by " + center + " -> " + other;
   if (!exists("TranslatePoint", projection))
     actions.push({
-      title: upper ? "아래 밑면에 투영" : "윗면에 투영",
+      title: t(upper ? "아래 밑면에 투영" : "윗면에 투영"),
       create: () => join(dsl, freePoint("H"), "TranslatePoint(" + projection + ")", "top-right", true),
     });
   return actions;

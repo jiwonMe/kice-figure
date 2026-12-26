@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import type { Handle } from '../../canvas/gizmo'
 import type { Path } from '../../model'
 import type { Plate } from '../../../src/earth/seismic/parts'
@@ -18,8 +19,8 @@ export function seismicHandles(m: Plate, base: Path, z = 1): Handle[] {
     { x: m.width + 16 / z, y: edge + 19 / z },
     'font',
     undefined,
-    '기본 글자 크기',
-    '위아래로 기본 글자 크기 변경',
+    tr('기본 글자 크기'),
+    tr('위아래로 기본 글자 크기 변경'),
     num(fs) + ' px',
     (_, dy, shift) => t.write(['fontSize'], Math.max(2, scaled(fs - dy * 0.45, shift))),
     {},
@@ -30,8 +31,8 @@ export function seismicHandles(m: Plate, base: Path, z = 1): Handle[] {
     { x: m.width + 16 / z, y: edge + 44 / z },
     'weight',
     undefined,
-    '기본 선 굵기',
-    '좌우로 기본 선 굵기 변경',
+    tr('기본 선 굵기'),
+    tr('좌우로 기본 선 굵기 변경'),
     num(sw) + ' px',
     (dx, _, shift) => t.write(['strokeWidth'], Math.max(0.1, scaled(sw + dx / 14, shift))),
     {},

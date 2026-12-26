@@ -1,3 +1,4 @@
+import { t } from '../src/i18n/index'
 import { figureParameters } from '../src/workspace/figure-parameters'
 import { usePreview, type Previews } from './canvas/useGestureEdit'
 import { chartPanels } from '../src/charts/comparison-sheet'
@@ -149,6 +150,10 @@ import { RayControls } from './physics/waves/RayControls'
 import type { RayDiagramMark } from '../src/physics/waves/ray-types'
 import { MotionControls } from './physics/mechanics/MotionControls'
 import type { MotionTrackMark } from '../src/physics/mechanics/motion-types'
+import { MembraneControls } from './chemistry/MembraneControls'
+import type { LipidMembraneMark } from '../src/biology/lipid-membrane'
+import { HaworthControls } from './chemistry/HaworthControls'
+import type { HaworthMark } from '../src/chemistry/haworth'
 import { MoleculeControls } from './chemistry/MoleculeControls'
 import { ShellControls } from './chemistry/ShellControls'
 import type { MoleculeMark, ElectronShellMark } from '../src/chemistry/chemistry-types'
@@ -160,6 +165,7 @@ import { SelectionSize } from './canvas/LayerResize'
 import type { SelectionTools } from './canvas/useSelection'
 import { isLinked } from '../src/authoring/custom/object'
 import { LinkedProperties } from './properties/linked/LinkedProperties'
+import { LayerBlend } from './properties/LayerBlend'
 import { Section, Numeric, InspectorText, PropertyPanel } from './properties/PropertyControls'
 import { FieldControls } from './physics/electricity/FieldControls'
 import type { FieldDiagramMark } from '../src/physics/electricity/field-types'
@@ -208,123 +214,123 @@ import { Spreadsheet } from './charts/Spreadsheet'
 import { recordSheet, tableSheet, removeMapPin } from '../src/workspace/sheet'
 
 const devices: Record<CircuitComponent['kind'], string> = {
-  resistor: '저항', variableResistor: '가변 저항', capacitor: '축전기', inductor: '코일',
-  battery: '전지', acSource: '교류 전원', switch: '스위치', selector: '선택 스위치',
-  ammeter: '전류계', voltmeter: '전압계', galvanometer: '검류계', powerSupply: '전원 장치',
-  box: '소자 상자', pnJunction: '다이오드', transistor: '트랜지스터', phototube: '광전관',
-  oscilloscope: '오실로스코프', ledModule: 'LED 모듈', indicatorLed: '발광 다이오드',
-  concealed: '가려진 부분', piezoIgniter: '압전 소자', loopAntenna: '루프 안테나',
-  transformer: '변압기', cylinderResistor: '원통형 저항', electrochemicalCell: '전기화학 전지',
-  electrolysisKit: '전기 분해 장치', indicatorLamp: '전구', benchSupply: '실험용 전원',
-  fieldCapacitor: '평행판 축전기', tuningCapacitor: '가변 축전기', patchCord: '연결선',
-  antenna: '안테나', ground: '접지', speaker: '스피커',
+  resistor: t('저항'), variableResistor: t('가변 저항'), capacitor: t('축전기'), inductor: t('코일'),
+  battery: t('전지'), acSource: t('교류 전원'), switch: t('스위치'), selector: t('선택 스위치'),
+  ammeter: t('전류계'), voltmeter: t('전압계'), galvanometer: t('검류계'), powerSupply: t('전원 장치'),
+  box: t('소자 상자'), pnJunction: t('다이오드'), transistor: t('트랜지스터'), phototube: t('광전관'),
+  oscilloscope: t('오실로스코프'), ledModule: t('LED 모듈'), indicatorLed: t('발광 다이오드'),
+  concealed: t('가려진 부분'), piezoIgniter: t('압전 소자'), loopAntenna: t('루프 안테나'),
+  transformer: t('변압기'), cylinderResistor: t('원통형 저항'), electrochemicalCell: t('전기화학 전지'),
+  electrolysisKit: t('전기 분해 장치'), indicatorLamp: t('전구'), benchSupply: t('실험용 전원'),
+  fieldCapacitor: t('평행판 축전기'), tuningCapacitor: t('가변 축전기'), patchCord: t('연결선'),
+  antenna: t('안테나'), ground: t('접지'), speaker: t('스피커'),
 }
 const ko: Record<string, string> = {
-  amplitude: '진폭', length: '길이', turns: '굴곡 수', plateLength: '극판 길이',
-  thickness: '두께', mode: '방식', plain: '기본', ac: '교류', dc: '직류',
-  shortLength: '짧은 판 길이', lineWidth: '기호 선 두께', longWidth: '긴 판 두께',
-  dielectric: '유전체', dimension: '치수선', coverage: '삽입 비율', route: '경로',
-  viaX: '경유 X', viaY: '경유 Y', placement: '소자 위치', segment: '구간', at: '비율',
-  annotations: '주석', wires: '도선', dx: '가로 이동', dy: '세로 이동', ports: '단자',
-  bladeLength: '스위치 길이', rest: '접점 위치', positive: '양극', from: '시작', to: '끝',
-  state: '상태', open: '열림', closed: '닫힘', flip: '방향 반전', sections: '영역 수',
-  centralMeridian: '중심 경도',
-  equator: '적도 Y',
-  stretchY: '세로 배율',
-  waterFill: '바다',
-  landFill: '육지',
-  borders: '국경선',
-  equatorLabel: '적도 표기',
-  lon: '경도',
-  lat: '위도',
-  leader: '지시선',
-  rx: '가로 반경',
-  ry: '세로 반경',
+  amplitude: t('진폭'), length: t('길이'), turns: t('굴곡 수'), plateLength: t('극판 길이'),
+  thickness: t('두께'), mode: t('방식'), plain: t('기본'), ac: t('교류'), dc: t('직류'),
+  shortLength: t('짧은 판 길이'), lineWidth: t('기호 선 두께'), longWidth: t('긴 판 두께'),
+  dielectric: t('유전체'), dimension: t('치수선'), coverage: t('삽입 비율'), route: t('경로'),
+  viaX: t('경유 X'), viaY: t('경유 Y'), placement: t('소자 위치'), segment: t('구간'), at: t('비율'),
+  annotations: t('주석'), wires: t('도선'), dx: t('가로 이동'), dy: t('세로 이동'), ports: t('단자'),
+  bladeLength: t('스위치 길이'), rest: t('접점 위치'), positive: t('양극'), from: t('시작'), to: t('끝'),
+  state: t('상태'), open: t('열림'), closed: t('닫힘'), flip: t('방향 반전'), sections: t('영역 수'),
+  centralMeridian: t('중심 경도'),
+  equator: t('적도 Y'),
+  stretchY: t('세로 배율'),
+  waterFill: t('바다'),
+  landFill: t('육지'),
+  borders: t('국경선'),
+  equatorLabel: t('적도 표기'),
+  lon: t('경도'),
+  lat: t('위도'),
+  leader: t('지시선'),
+  rx: t('가로 반경'),
+  ry: t('세로 반경'),
   x: 'X',
   y: 'Y',
-  x2: '끝 X',
-  y2: '끝 Y',
-  width: '너비',
-  height: '높이',
-  radius: '반경',
-  size: '크기',
-  fontSize: '글자 크기',
-  font: '글꼴',
-  fontWeight: '굵기',
-  text: '내용',
-  label: '라벨',
-  labels: '레이블',
-  fill: '채우기',
-  stroke: '선 색상',
-  strokeWidth: '선 두께',
-  strokeDash: '점선',
-  opacity: '불투명도',
-  angle: '각도',
-  lineHeight: '줄 높이',
-  align: '정렬',
-  baseline: '기준선',
-  orient: '방향',
-  step: '간격',
-  gap: '간격',
-  padding: '여백',
-  offset: '오프셋',
-  top: '위',
-  left: '왼쪽',
-  right: '오른쪽',
-  bottom: '아래',
-  columns: '열',
-  rows: '행',
-  rowHeight: '행 높이',
-  digitSpacing: '숫자 자간',
-  title: '제목',
-  arrow: '화살표',
-  origin: '원점',
-  points: '점',
-  line: '선',
-  legend: '범례',
-  frame: '테두리',
-  scale: '척도',
-  field: '필드',
-  value: '값',
-  values: '값',
-  parts: '구성 요소',
-  plot: '그래프 영역',
-  encode: '표현',
-  update: '속성',
-  name: '이름',
-  nodes: '노드',
-  edges: '연결',
-  sets: '집합',
-  regions: '영역',
-  series: '계열',
-  cells: '셀',
-  rowSpan: '병합 행',
-  colSpan: '병합 열',
-  snap: '픽셀 맞춤',
-  fit: '자동 맞춤',
-  doubleRules: '이중선',
-  caption: '설명',
-  horizontal: '가로',
-  vertical: '세로',
-  center: '가운데',
-  middle: '중앙',
-  alphabetic: '알파벳',
-  domain: '정의역',
-  range: '범위',
-  category: '범주',
-  amount: '값',
-  scales: '척도',
-  spacing: '간격',
-  chain: '원자 배열',
-  shells: '전자 껍질',
-  background: '배경색',
-  innerRadius: '안쪽 반경',
-  outerRadius: '바깥 반경',
-  endAngle: '종료 각도',
-  startAngle: '시작 각도',
-  cornerRadius: '모서리 반경',
-  paddingInner: '내부 여백',
-  paddingOuter: '외부 여백',
+  x2: t('끝 X'),
+  y2: t('끝 Y'),
+  width: t('너비'),
+  height: t('높이'),
+  radius: t('반경'),
+  size: t('크기'),
+  fontSize: t('글자 크기'),
+  font: t('글꼴'),
+  fontWeight: t('굵기'),
+  text: t('내용'),
+  label: t('라벨'),
+  labels: t('레이블'),
+  fill: t('채우기'),
+  stroke: t('선 색상'),
+  strokeWidth: t('선 두께'),
+  strokeDash: t('점선'),
+  opacity: t('불투명도'),
+  angle: t('각도'),
+  lineHeight: t('줄 높이'),
+  align: t('정렬'),
+  baseline: t('기준선'),
+  orient: t('방향'),
+  step: t('간격'),
+  gap: t('간격'),
+  padding: t('여백'),
+  offset: t('오프셋'),
+  top: t('위'),
+  left: t('왼쪽'),
+  right: t('오른쪽'),
+  bottom: t('아래'),
+  columns: t('열'),
+  rows: t('행'),
+  rowHeight: t('행 높이'),
+  digitSpacing: t('숫자 자간'),
+  title: t('제목'),
+  arrow: t('화살표'),
+  origin: t('원점'),
+  points: t('점'),
+  line: t('선'),
+  legend: t('범례'),
+  frame: t('테두리'),
+  scale: t('척도'),
+  field: t('필드'),
+  value: t('값'),
+  values: t('값'),
+  parts: t('구성 요소'),
+  plot: t('그래프 영역'),
+  encode: t('표현'),
+  update: t('속성'),
+  name: t('이름'),
+  nodes: t('노드'),
+  edges: t('연결'),
+  sets: t('집합'),
+  regions: t('영역'),
+  series: t('계열'),
+  cells: t('셀'),
+  rowSpan: t('병합 행'),
+  colSpan: t('병합 열'),
+  snap: t('픽셀 맞춤'),
+  fit: t('자동 맞춤'),
+  doubleRules: t('이중선'),
+  caption: t('설명'),
+  horizontal: t('가로'),
+  vertical: t('세로'),
+  center: t('가운데'),
+  middle: t('중앙'),
+  alphabetic: t('알파벳'),
+  domain: t('정의역'),
+  range: t('범위'),
+  category: t('범주'),
+  amount: t('값'),
+  scales: t('척도'),
+  spacing: t('간격'),
+  chain: t('원자 배열'),
+  shells: t('전자 껍질'),
+  background: t('배경색'),
+  innerRadius: t('안쪽 반경'),
+  outerRadius: t('바깥 반경'),
+  endAngle: t('종료 각도'),
+  startAngle: t('시작 각도'),
+  cornerRadius: t('모서리 반경'),
+  paddingInner: t('내부 여백'),
+  paddingOuter: t('외부 여백'),
 }
 const title = (key: string) => (Object.hasOwn(ko, key) ? ko[key] : key)
 const options: Record<string, string[]> = {
@@ -415,15 +421,15 @@ function DataFields({ doc, path, update }: { doc: Document; path: Path; update: 
   const sheet = recordSheet(doc, [...path, 'values'])
   if (!sheet)
     return (
-      <Section name={data.name + ' · 변환 설정'} open={false}>
-        <Field {...{ doc, path, update }} name="세부 설정" />
+      <Section name={t('{0} · 변환 설정', data.name)} open={false}>
+        <Field {...{ doc, path, update }} name={t('세부 설정')} />
       </Section>
     )
   return (
     <Spreadsheet
       sheet={sheet}
       update={update}
-      title={data.name === 'observations' ? '그래프 데이터' : data.name}
+      title={data.name === 'observations' ? t('그래프 데이터') : data.name}
     />
   )
 }
@@ -454,12 +460,12 @@ function InlineProperties({
     update([[[...path, key], value]], JSON.stringify([...path, key]))
   return (
     <>
-      <InspectorText name="라벨" value={label.text} change={(text) => setLabel('text', text)} />
+      <InspectorText name={t('라벨')} value={label.text} change={(text) => setLabel('text', text)} />
       {part.kind === 'pnJunction' &&
         Array.from({ length: part.sections ?? part.regions?.length ?? 2 }, (_, i) => (
           <InspectorText
             key={i}
-            name={`영역 ${i + 1}`}
+            name={t('영역 {0}', i + 1)}
             value={part.regions?.[i] ?? ''}
             change={(text) => {
               const regions = part.regions?.slice() ?? Array<string>(part.sections ?? 2).fill('')
@@ -468,12 +474,12 @@ function InlineProperties({
             }}
           />
         ))}
-      <p className="text-xs text-muted-foreground">도선 {part.wire} · 구간 {segment}</p>
+      <p className="text-xs text-muted-foreground">{t('도선 {0} · 구간 {1}', part.wire, segment)}</p>
       {/* DialKit derives display precision from the bounds. Round them outwards
           for display and preserve the exact geometric limits on change. */}
       {max - min > 1e-8 ? (
         <Slider
-          label="소자 위치 (%)"
+          label={t('소자 위치 (%)')}
           value={(part.placement?.at ?? 0.5) * 100}
           min={Math.floor(min * 1000) / 10}
           max={Math.ceil(max * 1000) / 10}
@@ -481,7 +487,7 @@ function InlineProperties({
           onChange={(v) => update([[at, Math.max(min, Math.min(max, v / 100))]], JSON.stringify(at))}
         />
       ) : (
-        <p className="text-xs text-muted-foreground">이 구간에 소자를 이동할 여유가 없습니다.</p>
+        <p className="text-xs text-muted-foreground">{t('이 구간에 소자를 이동할 여유가 없습니다.')}</p>
       )}
       {limit > 0.1 && (
         <Slider
@@ -495,7 +501,7 @@ function InlineProperties({
       )}
       {part.kind === 'battery' && maxCells > 1 && (
         <Slider
-          label="전지 수"
+          label={t('전지 수')}
           value={part.cells ?? 1}
           min={1}
           max={maxCells}
@@ -504,10 +510,10 @@ function InlineProperties({
         />
       )}
       {label.text && (
-        <Section name="라벨 배치" open={false}>
-          <Numeric name="가로 이동" value={label.dx ?? 0} bounds={[-100, 100, 0.1]} change={(v) => setLabel('dx', v)} />
-          <Numeric name="세로 이동" value={label.dy ?? -25} bounds={[-100, 100, 0.1]} change={(v) => setLabel('dy', v)} />
-          <Numeric name="글자 크기" value={label.fontSize ?? 26} bounds={[1, 80, 0.1]} change={(v) => setLabel('fontSize', v)} />
+        <Section name={t('라벨 배치')} open={false}>
+          <Numeric name={t('가로 이동')} value={label.dx ?? 0} bounds={[-100, 100, 0.1]} change={(v) => setLabel('dx', v)} />
+          <Numeric name={t('세로 이동')} value={label.dy ?? -25} bounds={[-100, 100, 0.1]} change={(v) => setLabel('dy', v)} />
+          <Numeric name={t('글자 크기')} value={label.fontSize ?? 26} bounds={[1, 80, 0.1]} change={(v) => setLabel('fontSize', v)} />
         </Section>
       )}
     </>
@@ -534,24 +540,23 @@ function WireList({ mark, base, update }: { mark: CircuitMark; base: Path; updat
               />
             ))}
             <Numeric
-              name="도선 두께" value={wire.strokeWidth ?? mark.strokeWidth ?? 1.5}
+              name={t('도선 두께')} value={wire.strokeWidth ?? mark.strokeWidth ?? 1.5}
               bounds={[0.1, 8, 0.1]}
               change={(v) => update([[[...path, 'strokeWidth'], v]], JSON.stringify(path))}
             />
             {!!parts.length && (
               <p className="text-xs text-muted-foreground">
-                도선 전체를 지우려면 {parts.map((part) => part.id).join(', ')} 소자를 먼저 옮기거나 삭제하세요.
-                구간만 지우려면 캔버스에서 해당 부분을 선택하세요.
+                {t('도선 전체를 지우려면 {0} 소자를 먼저 옮기거나 삭제하세요. 구간만 지우려면 캔버스에서 해당 부분을 선택하세요.', parts.map((part) => part.id).join(', '))}
               </p>
             )}
             <Button
               variant="secondary"
               size="xs"
               disabled={!!parts.length}
-              aria-label={`${wire.id} 도선 삭제`}
+              aria-label={t('{0} 도선 삭제', wire.id)}
               onClick={() => update(removeCircuitWire(mark, base, wire.id))}
             >
-              <Trash2 /> 도선 삭제
+              <Trash2 />{t(' 도선 삭제')}
             </Button>
           </Section>
         )
@@ -572,18 +577,20 @@ type PartActions = {
 // Keep encoded layers in the same order as directly drawn ones. A dynamic
 // encoding still opens the original field/value editor inside its own row.
 function encodingGroups(keys: string[]) {
-  const groups: Record<string, string[]> = { '위치와 크기': [], 텍스트: [], '채우기와 선': [], '세부 표현': [] }
+  const groups: Record<string, string[]> = {
+    [t('위치와 크기')]: [], [t('텍스트')]: [], [t('채우기와 선')]: [], [t('세부 표현')]: [],
+  }
   for (const key of keys) {
     const group =
       /^(x|x2|y|y2|xc|yc|width|height|size|dx|dy|angle|radius|theta|innerRadius|outerRadius|startAngle|endAngle|cornerRadius.*)$/.test(
         key,
       )
-        ? '위치와 크기'
+        ? t('위치와 크기')
         : /^(font.*|align|baseline|text|lineHeight|limit|ellipsis|letterSpacing)$/.test(key)
-          ? '텍스트'
+          ? t('텍스트')
           : /^(fill.*|stroke.*|opacity|shape|blend)$/.test(key)
-            ? '채우기와 선'
-            : '세부 표현'
+            ? t('채우기와 선')
+            : t('세부 표현')
     groups[group].push(key)
   }
   return Object.entries(groups).filter(([, fields]) => fields.length)
@@ -630,6 +637,10 @@ function Controls({
     return <MathControls mark={m as MathDiagramMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'bitmapPlate')
     return <BitmapControls mark={m as BitmapPlateMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'lipidMembrane')
+    return <MembraneControls mark={m as LipidMembraneMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'haworth')
+    return <HaworthControls mark={m as HaworthMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'molecule')
     return <MoleculeControls mark={m as MoleculeMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'electronShell')
@@ -779,12 +790,12 @@ function Controls({
       <div className="flex flex-col gap-2 px-4 pb-4">
         {drawWire && (
           <Button size="sm" variant="secondary" onClick={drawWire}>
-            <Cable /> 도선 그리기
+            <Cable />{t(' 도선 그리기')}
           </Button>
         )}
         <p className="text-xs leading-relaxed text-muted-foreground">
-          {!circuit.nodes.length && '캔버스에서 시작점과 끝점을 클릭하세요. '}
-          선택 도구로 도선을 클릭하면 지울 구간을 조절할 수 있습니다. 도선을 우클릭하면 소자를 추가할 수 있습니다.
+          {!circuit.nodes.length && t('캔버스에서 시작점과 끝점을 클릭하세요. ')}
+          {t('선택 도구로 도선을 클릭하면 지울 구간을 조절할 수 있습니다. 도선을 우클릭하면 소자를 추가할 수 있습니다.')}
         </p>
       </div>
     )
@@ -805,7 +816,7 @@ function Controls({
           key={key}
           label={label}
           value={value}
-          options={choices.map((v) => ({ value: v, label: nullable && v === 'none' ? '중립' : v }))}
+          options={choices.map((v) => ({ value: v, label: nullable && v === 'none' ? t('중립') : v }))}
           onChange={(v) => update([[[...base, ...path, key], nullable && v === 'none' ? null : v]])}
         />
       )
@@ -818,10 +829,10 @@ function Controls({
       return (
         <Section name={part.id + ' · ' + devices[part.kind]} key={part.id} open={part.id === focusPart}>
           {inline && <InlineProperties mark={circuit} part={part} path={[...base, ...path]} update={update} />}
-          {'from' in part && select('from', '시작', ids, part.from)}
-          {'to' in part && select('to', '끝', ids, part.to)}
+          {'from' in part && select('from', t('시작'), ids, part.from)}
+          {'to' in part && select('to', t('끝'), ids, part.to)}
           {part.kind === 'selector' &&
-            select('selected', '접점', ['none', 'a', 'b', ...(part.ports.c ? ['c'] : [])], part.selected ?? 'none', true)}
+            select('selected', t('접점'), ['none', 'a', 'b', ...(part.ports.c ? ['c'] : [])], part.selected ?? 'none', true)}
           {part.kind === 'switch' && field([...path, 'state'], 'open')}
           {part.kind === 'battery' && field([...path, 'positive'], 'from')}
           {fields(part, skip, path)}
@@ -829,10 +840,10 @@ function Controls({
             <Button
               size="xs"
               variant="secondary"
-              aria-label={`${part.id} 소자 삭제`}
+              aria-label={t('{0} 소자 삭제', part.id)}
               onClick={() => update([[[...base, 'components'], circuit.components.filter((c) => c.id !== part.id)]])}
             >
-              <Trash2 /> 소자 삭제 · 도선 복원
+              <Trash2 />{t(' 소자 삭제 · 도선 복원')}
             </Button>
           )}
         </Section>
@@ -843,13 +854,13 @@ function Controls({
       <>
         {intro}
         {selected >= 0 && partSection(circuit.components[selected], selected)}
-        <Section name="회로도">
+        <Section name={t('회로도')}>
           {field(['x'], 0)}
           {field(['y'], 0)}
-          {field(['strokeWidth'], 1.5, '도선 두께')}
+          {field(['strokeWidth'], 1.5, t('도선 두께'))}
         </Section>
         {!!circuit.wires?.length && (
-          <Section name={`도선 · ${circuit.wires.length}`} open={false}>
+          <Section name={t('도선 · {0}', circuit.wires.length)} open={false}>
             <WireList mark={circuit} base={base} update={update} />
           </Section>
         )}
@@ -879,12 +890,12 @@ function Controls({
         : undefined
     return (
       <>
-        {table && <Spreadsheet sheet={table} update={update} title="표 내용" />}
-        {pins && <Spreadsheet sheet={pins} update={update} title="지점과 영역" />}
+        {table && <Spreadsheet sheet={table} update={update} title={t('표 내용')} />}
+        {pins && <Spreadsheet sheet={pins} update={update} title={t('지점과 영역')} />}
         {regions && (
           <>
-            <Spreadsheet sheet={regions} update={update} title={world ? (m as WorldMapMark).divisions?.scheme ? '권역별 데이터' : (m as WorldMapMark).divisions ? '주·도별 데이터' : '국가별 데이터' : '지역별 데이터'} />
-            <Section name="지역 추가 및 범례" open={!regions.rows.length && !pins?.rows.length}>
+            <Spreadsheet sheet={regions} update={update} title={world ? (m as WorldMapMark).divisions?.scheme ? t('권역별 데이터') : (m as WorldMapMark).divisions ? t('주·도별 데이터') : t('국가별 데이터') : t('지역별 데이터')} />
+            <Section name={t('지역 추가 및 범례')} open={!regions.rows.length && !pins?.rows.length}>
               <MapRegions map={m as KoreaMapMark | WorldMapMark} base={base} update={update} />
             </Section>
           </>
@@ -893,7 +904,7 @@ function Controls({
           <DataFields key={String(p)} doc={doc} path={p} update={update} />
         ))}
         {!table && !regions && !paths.length && (
-          <p className="empty">데이터가 있는 그래프, 표 또는 지도를 선택하세요.</p>
+          <p className="empty">{t('데이터가 있는 그래프, 표 또는 지도를 선택하세요.')}</p>
         )}
       </>
     )
@@ -904,17 +915,17 @@ function Controls({
         <PagePins m={m as KoreaMapMark} {...{base,update,focusPart}}/>
         <PageZones m={m as KoreaMapMark} {...{base,update,selectPart,focusPart}}/>
         <PageRoutes m={m as KoreaMapMark} {...{base,update,selectPart,focusPart}}/>
-        <Section name="행정구역과 음영">
+        <Section name={t('행정구역과 음영')}>
           <MapRegions map={m as KoreaMapMark} base={base} update={update} />
         </Section>
         <>
-          <Section name="지도 스타일">
+          <Section name={t('지도 스타일')}>
             {field(['landFill'], '#ffffff')}
             {field(['stroke'], '#222222')}
             {field(['strokeWidth'], 0.7)}
             {field(['fontSize'], 18)}
           </Section>
-          <Section name="도곽" open={false}>
+          <Section name={t('도곽')} open={false}>
             {['x', 'y', 'width', 'height'].map((k) => field([k]))}
           </Section>
         </>
@@ -958,34 +969,34 @@ function Controls({
         <PagePins m={map} {...{base,update,focusPart}}/>
         <PageZones m={map} {...{base,update,selectPart,focusPart}}/>
         <PageRoutes m={map} {...{base,update,selectPart,focusPart}}/>
-        <Section name={grid ? '경위도 좌표망' : '지도 투영'}>
+        <Section name={grid ? t('경위도 좌표망') : t('지도 투영')}>
           <MapLaunch map={map} base={base} update={update} />
-          <SelectControl label="배경" value={grid ? 'grid' : 'world'}
-            options={[{ value: 'world', label: '세계 지도' }, { value: 'grid', label: '경위도 좌표망' }]}
+          <SelectControl label={t('배경')} value={grid ? 'grid' : 'world'}
+            options={[{ value: 'world', label: t('세계 지도') }, { value: 'grid', label: t('경위도 좌표망') }]}
             onChange={(v) => update([[base, switchGrid(map, v === 'grid')]])} />
           {grid ? <>
-            <Numeric name="위선 간격 (°)" value={grid.latitude ?? 30} bounds={[5, 90, 5]}
+            <Numeric name={t('위선 간격 (°)')} value={grid.latitude ?? 30} bounds={[5, 90, 5]}
               change={(latitude, key) => update([[base, configureGrid(map, { latitude })]], key)} />
-            <Numeric name="경선 간격 (°)" value={grid.longitude ?? 60} bounds={[5, 180, 5]}
+            <Numeric name={t('경선 간격 (°)')} value={grid.longitude ?? 60} bounds={[5, 180, 5]}
               change={(longitude, key) => update([[base, configureGrid(map, { longitude })]], key)} />
             {field(['fontSize'], 24)}
           </> : <>
             <SelectControl
-              label="도법"
+              label={t('도법')}
               value={map.projection ?? 'miller'}
-              options={Object.entries(projectionNames).map(([value, label]) => ({ value, label }))}
+              options={Object.entries(projectionNames).map(([value, label]) => ({ value, label: t(label) }))}
               onChange={(v) => update([[base, changeProjection(map, v as WorldProjection)]])}
             />
-            {slider(['centralMeridian'], '중심 경도', [-180, 180, 0.01])}
-            {map.projection === 'conic' && slider(['parallel'], '표준 위선', [1, 85, 0.1], 45)}
-            {slider(['scale'], '배율 (px/°)', [0.1, Math.max(6, map.scale * 2), 0.001])}
-            {radial(map) && slider(['centerLatitude'], '중심 위도', [-90, 90, 0.1], cameraLat(map))}
-            {slider(['equator'], radial(map) ? '중심 Y' : '적도 Y', [-map.height, map.height * 2, 0.1])}
-            {slider(['stretchY'], '세로 배율', [0.5, 2, 0.001], 1)}
+            {slider(['centralMeridian'], t('중심 경도'), [-180, 180, 0.01])}
+            {map.projection === 'conic' && slider(['parallel'], t('표준 위선'), [1, 85, 0.1], 45)}
+            {slider(['scale'], t('배율 (px/°)'), [0.1, Math.max(6, map.scale * 2), 0.001])}
+            {radial(map) && slider(['centerLatitude'], t('중심 위도'), [-90, 90, 0.1], cameraLat(map))}
+            {slider(['equator'], radial(map) ? t('중심 Y') : t('적도 Y'), [-map.height, map.height * 2, 0.1])}
+            {slider(['stretchY'], t('세로 배율'), [0.5, 2, 0.001], 1)}
           </>}
         </Section>
         {!grid && <>
-          <Section name="바탕 지도">
+          <Section name={t('바탕 지도')}>
             {field(['waterFill'], '#e6e6e6')}
             {field(['landFill'], '#ffffff')}
             {field(['stroke'], '#111111')}
@@ -994,21 +1005,21 @@ function Controls({
             {map.projection !== 'conic' && !radial(map) && field(['equatorLabel'], false)}
             {field(['fontSize'], 24)}
           </Section>
-        <Section name={map.divisions?.scheme ? '권역별 색상' : map.divisions ? '주·도별 색상' : '국가별 색상'} open={!!worldRows(map).length}>
+        <Section name={map.divisions?.scheme ? t('권역별 색상') : map.divisions ? t('주·도별 색상') : t('국가별 색상')} open={!!worldRows(map).length}>
           <MapRegions map={map} base={base} update={update} launch={false} />
         </Section>
         </>}
         {pins.length > 1 && (
-          <Section name="이동 경로" open={!!map.routes?.length}>
+          <Section name={t('이동 경로')} open={!!map.routes?.length}>
             {map.routes?.map((route, i) => (
-              <Section key={i} name={`연결 ${i + 1}`}>
+              <Section key={i} name={t('연결 {0}', i + 1)}>
                 {(['from', 'to'] as const).map((side) => (
                   <SelectControl
                     key={side}
-                    label={side === 'from' ? '출발' : '도착'}
+                    label={side === 'from' ? t('출발') : t('도착')}
                     value={String(route[side])}
                     options={pins
-                      .map((p, j) => ({ label: `${j + 1}. ${p.label || '지점'}`, value: String(j) }))
+                      .map((p, j) => ({ label: `${j + 1}. ${p.label || t('지점')}`, value: String(j) }))
                       .filter((o) => +o.value !== route[side === 'from' ? 'to' : 'from'])}
                     onChange={(v) => update([[[...base, 'routes', i, side], Number(v)]])}
                   />
@@ -1020,7 +1031,7 @@ function Controls({
                   size="xs"
                   onClick={() => update([[[...base, 'routes'], map.routes!.filter((_, j) => j !== i)]])}
                 >
-                  연결 삭제
+                  {t('연결 삭제')}
                 </Button>
               </Section>
             ))}
@@ -1036,36 +1047,36 @@ function Controls({
                 ])
               }
             >
-              + 연결
+              {t('+ 연결')}
             </Button>
           </Section>
         )}
-        <Section name="지점과 영역">
+        <Section name={t('지점과 영역')}>
           <div className="flex gap-2">
             <Button size="xs" variant="secondary" onClick={() => add(false)}>
-              + 지점
+              {t('+ 지점')}
             </Button>
             <Button size="xs" variant="secondary" onClick={() => add(true)}>
-              + 영역
+              {t('+ 영역')}
             </Button>
           </div>
           {pins.map((pin, i) => {
             const loc = ['pins', i]
             return (
-              <Section key={i} name={pin.label || '지점 ' + (i + 1)} open={i === 0}>
+              <Section key={i} name={pin.label || t('지점 {0}', (i + 1))} open={i === 0}>
                 {field([...loc, 'label'])}
-                {slider([...loc, 'lon'], '경도', [-180, 180, 0.001])}
-                {slider([...loc, 'lat'], '위도', [-90, 90, 0.001])}
-                {slider([...loc, 'dx'], '라벨 X', [-100, 100, 0.1], 0)}
-                {slider([...loc, 'dy'], '라벨 Y', [-100, 100, 0.1], -18)}
+                {slider([...loc, 'lon'], t('경도'), [-180, 180, 0.001])}
+                {slider([...loc, 'lat'], t('위도'), [-90, 90, 0.001])}
+                {slider([...loc, 'dx'], t('라벨 X'), [-100, 100, 0.1], 0)}
+                {slider([...loc, 'dy'], t('라벨 Y'), [-100, 100, 0.1], -18)}
                 {field([...loc, 'leader'], false)}
-                {slider([...loc, 'fontSize'], '기호 크기', [1, 160, 0.2], map.fontSize ?? 24)}
-                {slider([...loc, 'haloWidth'], '흰 테두리', [0, 24, 0.1], 0)}
-                {slider([...loc, 'labelAngle'], '글자 회전', [-180, 180, 1], 0)}
+                {slider([...loc, 'fontSize'], t('기호 크기'), [1, 160, 0.2], map.fontSize ?? 24)}
+                {slider([...loc, 'haloWidth'], t('흰 테두리'), [0, 24, 0.1], 0)}
+                {slider([...loc, 'labelAngle'], t('글자 회전'), [-180, 180, 1], 0)}
                 {pin.area ? (
                   <>
                     <SelectControl
-                      label="영역 표현"
+                      label={t('영역 표현')}
                       value={pin.area.edge ?? 'dashed'}
                       options={Object.entries(edgeNames).map(([value, label]) => ({ value, label }))}
                       onChange={(v) => update([[[...base, ...loc, 'area', 'edge'], v]])}
@@ -1078,7 +1089,7 @@ function Controls({
                 ) : (
                   <>
                     <SelectControl
-                      label="지점 모양"
+                      label={t('지점 모양')}
                       value={pin.symbol ?? 'dot'}
                       options={Object.entries(shapeNames).map(([value, label]) => ({ value, label }))}
                       onChange={(v) => {
@@ -1087,19 +1098,19 @@ function Controls({
                       }}
                     />
                     {field([...loc, 'radius'], 5)}
-                    {pin.symbol === 'capital' && slider([...loc, 'coreRatio'], '안쪽 점 비율', [0, 1, 0.01], 0.56)}
+                    {pin.symbol === 'capital' && slider([...loc, 'coreRatio'], t('안쪽 점 비율'), [0, 1, 0.01], 0.56)}
                     {field([...loc, 'fill'], map.stroke ?? '#111111')}
                   </>
                 )}
                 {field([...loc, 'strokeWidth'], pin.area ? 1.8 : pin.symbol === 'capital' ? (pin.radius ?? 5)*0.145 : pin.symbol === 'ring' ? 1.2 : 0)}
                 <Button size="xs" variant="secondary" onClick={() => update(removeMapPin(map, base, i))}>
-                  삭제
+                  {t('삭제')}
                 </Button>
               </Section>
             )
           })}
         </Section>
-        <Section name="도곽" open={false}>
+        <Section name={t('도곽')} open={false}>
           {['x', 'y', 'width', 'height'].map((k) => field([k]))}
         </Section>
       </>
@@ -1108,15 +1119,15 @@ function Controls({
   if (m.type === 'table' && m.rows)
     return (
       <>
-        <TableOutlet>{table && <Spreadsheet sheet={table} update={update} title="표 내용" />}</TableOutlet>
+        <TableOutlet>{table && <Spreadsheet sheet={table} update={update} title={t('표 내용')} />}</TableOutlet>
         <NormalTableControls mark={m as TableMark} base={base} update={update} />
         {!m.tear && !m.pairs && <ChoiceControls key={JSON.stringify(base)} mark={m as TableMark} base={base} update={update} />}
-        <Section name="표 설정">{fields(m, ['type', 'rows', 'columns', 'name','choices','tear','pairs','imprint'])}</Section>
+        <Section name={t('표 설정')}>{fields(m, ['type', 'rows', 'columns', 'name','choices','tear','pairs','imprint'])}</Section>
         {m.columns && field(['columns'])}
-        <Section name="셀 세부 설정" open={false}>
+        <Section name={t('셀 세부 설정')} open={false}>
           {m.rows.map((r: RecordNode, i: number) => (
-            <Section key={i} name={`${i + 1}행`} open={i === 0}>
-              {r.cells.map((_: unknown, j: number) => field(['rows', i, 'cells', j], undefined, `${j + 1}열`))}
+            <Section key={i} name={t('{0}행', i + 1)} open={i === 0}>
+              {r.cells.map((_: unknown, j: number) => field(['rows', i, 'cells', j], undefined, t('{0}열', j + 1)))}
               {fields(r, ['cells'], ['rows', i])}
             </Section>
           ))}
@@ -1126,14 +1137,14 @@ function Controls({
   if (!id)
     return (
       <>
-        <Section name="크기">
+        <Section name={t('크기')}>
           {m.page ? fields(m.page, [], ['page']) : [field(['width']), field(['height'])]}
           {field(['background'], '#fefefe')}
           {printPage(doc) && <ArtboardOptions doc={doc} update={update} fit={fitPage} />}
         </Section>
         {(doc.page || doc.typography) && <PageTypography typography={doc.typography} update={update} />}
-        {m.plot && <Section name="그래프 영역">{fields(m.plot, [], ['plot'])}</Section>}
-        {m.scales && field(['scales'], undefined, '척도')}
+        {m.plot && <Section name={t('그래프 영역')}>{fields(m.plot, [], ['plot'])}</Section>}
+        {m.scales && field(['scales'], undefined, t('척도'))}
       </>
     )
   if (m.type === 'barSeries') {
@@ -1147,14 +1158,14 @@ function Controls({
     )
     return (
       <>
-        <Section name="레이아웃">
-          {select('orient', '방향', ['vertical', 'horizontal'], ['세로', '가로'])}
-          {select('layout', '배치', ['stack', 'group'], ['누적', '그룹'])}
-          {m.layout === 'group' && m.series.length > 1 && field(['groupGap'], 0, '막대 간격')}
+        <Section name={t('레이아웃')}>
+          {select('orient', t('방향'), ['vertical', 'horizontal'], [t('세로'), t('가로')])}
+          {select('layout', t('배치'), ['stack', 'group'], [t('누적'), t('그룹')])}
+          {m.layout === 'group' && m.series.length > 1 && field(['groupGap'], 0, t('막대 간격'))}
         </Section>
-        <Section name="스타일">
+        <Section name={t('스타일')}>
           {m.series.map((s: RecordNode, i: number) =>
-            field(['series', i, 'fill'], '#ffffff', m.series.length > 1 ? s.field : '채우기'),
+            field(['series', i, 'fill'], '#ffffff', m.series.length > 1 ? s.field : t('채우기')),
           )}
           {field(['stroke'], '#000000')}
           {field(['strokeWidth'], 1)}
@@ -1162,10 +1173,10 @@ function Controls({
         {source && <DataFields doc={doc} path={source} update={update} />}
         {m.legend && field(['legend'])}
         {m.labels && field(['labels'])}
-        <Section name="계열 설정" open={false}>
+        <Section name={t('계열 설정')} open={false}>
           {field(['series'])}
           {field(['category'])}
-          {field(['valueScale'], undefined, '값 척도')}
+          {field(['valueScale'], undefined, t('값 척도'))}
         </Section>
       </>
     )
@@ -1212,14 +1223,14 @@ function Controls({
             )}
           </Section>
         ))}
-      {m.plot && <Section name="그래프 영역">{fields(m.plot, [], ['plot'])}</Section>}
+      {m.plot && <Section name={t('그래프 영역')}>{fields(m.plot, [], ['plot'])}</Section>}
       {Object.keys(m).some((k) => !['marks', 'type', 'encode', 'from', 'data', 'plot', 'name'].includes(k)) && (
-        <Section name="세부 설정">
+        <Section name={t('세부 설정')}>
           {fields(m, ['marks', 'type', 'encode', 'from', 'data', 'plot', 'name'])}
         </Section>
       )}
       {shared && (
-        <Section name="공유 그래프 영역">
+        <Section name={t('공유 그래프 영역')}>
           {Object.keys(shared).map((k) => (
             <Field key={k} doc={doc} path={[...markPath(scope), 'plot', k]} update={update} />
           ))}
@@ -1309,7 +1320,7 @@ export function Inspector({
       />
       <div className="scroll">
         {!dataTab && !sizing?.single && parameters.length > 0 && (
-          <Section name="도판 변수" summary={parameters.length + '개'}>
+          <Section name={t('도판 변수')} summary={t('{0}개', parameters.length)}>
             {doc.description && <p className="science-help">{doc.description}</p>}
             {parameters.map(({ key, path, label, value, options, bounds }) =>
               options ? (
@@ -1324,8 +1335,9 @@ export function Inspector({
         {m.imprint && !dataTab && <ImprintControl id={id} imprint={m.imprint} update={update} />}
         {isLinked(m) && !dataTab && <LinkedProperties key={id} mark={m} id={id} update={update} />}
         {sizing && !dataTab && <SelectionSize plan={sizing} update={update} />}
+        {id && !dataTab && !sizing?.single && <LayerBlend doc={doc} ids={[id]} update={update} />}
         {m.type === 'image' && asPlate(m) && (
-          <Section name="그림 위에 그리기">
+          <Section name={t('그림 위에 그리기')}>
             <OpenIllustration mark={m} base={markPath(id)} />
           </Section>
         )}

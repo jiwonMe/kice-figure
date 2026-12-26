@@ -1,3 +1,4 @@
+import { t } from '../../src/i18n/index'
 import { useId } from 'react'
 import type { Snap } from '../../src/graphics/snap/pick'
 import type { MapObject } from '../../src/maps/map-places'
@@ -8,10 +9,10 @@ export function MapContact({ m, snap, u, zone }: { m: MapObject; snap?: Snap; u:
   if (!snap) return null
   const title =
     snap.kind === 'intersection'
-      ? '교점'
+      ? t('교점')
       : snap.kind === 'vertex'
-        ? '꼭짓점'
-        : (snap.contacts[0]?.target.label ?? '맞춤')
+        ? t('꼭짓점')
+        : (snap.contacts[0]?.target.label ?? t('맞춤'))
   const width = Math.max(38, 16 + title.length * 11)
   const { x, y } = snap.at
   const left = x + (width + 12) * u > m.width

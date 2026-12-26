@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useState } from 'react'
 import { Check, MoveHorizontal, Square, Triangle, RotateCcw, Box } from 'lucide-react'
 import { controls, type ScienceProps } from '../../properties/ScienceFields'
@@ -39,13 +40,13 @@ export function SectionMenu({ m, change }: { m: Solid; change: (m: Solid) => voi
       <DropdownMenuSub>
         <DropdownMenuSubTrigger>
           <Box />
-          단면 모양
+          {t('단면 모양')}
         </DropdownMenuSubTrigger>
         <DropdownMenuSubContent className="selection-menu">
           {sectionKinds.map((kind) => (
             <DropdownMenuItem key={kind} onSelect={() => change({ ...m, section: kind })}>
               <ShapeIcon kind={kind} />
-              {sectionNames[kind]}
+              {t(sectionNames[kind])}
               {m.section === kind && <Check />}
             </DropdownMenuItem>
           ))}
@@ -53,18 +54,18 @@ export function SectionMenu({ m, change }: { m: Solid; change: (m: Solid) => voi
       </DropdownMenuSub>
       <DropdownMenuItem onSelect={() => change({ ...m, showSlice: true, slice: 0.5 })}>
         <MoveHorizontal />
-        단면을 가운데로
+        {t('단면을 가운데로')}
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={() => change({ ...m, showSlice: m.showSlice === false })}>
         <Box />
-        {m.showSlice === false ? '단면 표시' : '단면 숨기기'}
+        {m.showSlice === false ? t('단면 표시') : t('단면 숨기기')}
       </DropdownMenuItem>
     </>
   )
 }
 const value = (s: string) => {
   const v = sectionExpression(s).value(NaN, NaN)
-  if (!Number.isFinite(v)) throw Error('구간에는 수 또는 pi/2 같은 상수식을 입력하세요.')
+  if (!Number.isFinite(v)) throw Error(t('구간에는 수 또는 pi/2 같은 상수식을 입력하세요.'))
   return v
 }
 
@@ -126,25 +127,25 @@ function Formula({ m, change }: { m: Solid; change: (m: Solid) => void }) {
     <div className="solid-form">
       <label className="solid-fn">
         <i>y =</i>
-        {field('expression', '밑면 함수식')}
+        {field('expression', t('밑면 함수식'))}
       </label>
       <div className="solid-interval">
-        {field('start', '구간 시작 식')}
+        {field('start', t('구간 시작 식'))}
         <span>≤ x ≤</span>
-        {field('end', '구간 끝 식')}
+        {field('end', t('구간 끝 식'))}
       </div>
       {error && <p role="alert">{error}</p>}
       {Object.keys(draft).length > 0 ? (
         <div className="science-row">
-          <button onClick={cancel}>취소</button>
+          <button onClick={cancel}>{t('취소')}</button>
           <button className="apply-solid" onClick={apply}>
             <Check />
-            함수와 구간 적용
+            {t('함수와 구간 적용')}
           </button>
         </div>
       ) : (
         <p className="science-help">
-          곱셈은 *로, 거듭제곱은 ^로 씁니다. sqrt(x), ln(x), sin(x), pi/2도 쓸 수 있습니다.
+          {t('곱셈은 *로, 거듭제곱은 ^로 씁니다. sqrt(x), ln(x), sin(x), pi/2도 쓸 수 있습니다.')}
         </p>
       )}
     </div>
@@ -160,8 +161,8 @@ export function SectionControls(props: ScienceProps<Solid>) {
   const selected = sectionLabels.find((r) => focusPart === 'caption:' + r)
   useProperty({
     kind: 'choice',
-    name: '단면 모양',
-    choices: sectionKinds.map((k) => [k, sectionNames[k]]),
+    name: t('단면 모양'),
+    choices: sectionKinds.map((k) => [k, t(sectionNames[k])]),
     value: m.section,
     change: (v) => set(['section'], v),
   })
@@ -177,11 +178,11 @@ export function SectionControls(props: ScienceProps<Solid>) {
   )
   const tag = (r: SectionLabel) => (
     <div className="solid-label" key={r}>
-      {text([r], labelNames[r] + ' 라벨', sectionText(m, r))}
+      {text([r], t('{0} 라벨', labelNames[r]), sectionText(m, r))}
       {(m[r] !== undefined || m.offsets?.[r]) && (
         <button
-          data-ui-hint="" aria-description="자동 라벨과 위치 복원"
-          aria-label={labelNames[r] + ' 라벨 복원'}
+          data-ui-hint="" aria-description={t('자동 라벨과 위치 복원')}
+          aria-label={t('{0} 라벨 복원', labelNames[r])}
           onClick={() => {
             const next = { ...m, offsets: { ...m.offsets } }
             delete next[r]
@@ -197,43 +198,43 @@ export function SectionControls(props: ScienceProps<Solid>) {
   return (
     <>
       {selected && (
-        <Section name="선택한 라벨">
+        <Section name={t('선택한 라벨')}>
           {tag(selected)}
-          {num(['offsets', selected, 'dx'], '가로 이동', 0, -2000, 2000)}
-          {num(['offsets', selected, 'dy'], '세로 이동', 0, -2000, 2000)}
+          {num(['offsets', selected, 'dx'], t('가로 이동'), 0, -2000, 2000)}
+          {num(['offsets', selected, 'dy'], t('세로 이동'), 0, -2000, 2000)}
         </Section>
       )}
-      <Section name="입체도형의 단면">
-        <div className="solid-choices" role="group" aria-label="단면 모양">
+      <Section name={t('입체도형의 단면')}>
+        <div className="solid-choices" role="group" aria-label={t('단면 모양')}>
           {sectionKinds.map((k) => (
             <button key={k} aria-pressed={m.section === k} onClick={() => set(['section'], k)}>
               <ShapeIcon kind={k} />
-              {sectionNames[k]}
+              {t(sectionNames[k])}
             </button>
           ))}
         </div>
-        {percentage('slice', '단면 위치', 0.5)}
+        {percentage('slice', t('단면 위치'), 0.5)}
         <div className="solid-metrics">
           <span>
             x <b>{digits(g.slice.x)}</b>
           </span>
           <span>
-            밑변 <b>{digits(g.slice.side)}</b>
+            {t('밑변 ')}<b>{digits(g.slice.side)}</b>
           </span>
           <span>
-            넓이 <b>{digits(sectionArea(g.slice.side, m.section))}</b>
+            {t('넓이 ')}<b>{digits(sectionArea(g.slice.side, m.section))}</b>
           </span>
         </div>
-        {num(['start'], '시작 x', m.start, -1000, m.end - 0.001, 0.01)}
-        {num(['end'], '끝 x', m.end, m.start + 0.001, 1000, 0.01)}
-        {toggle(['showSlice'], '내부 단면', true)}
-        {toggle(['showGuides'], '경계 보조선', true)}
+        {num(['start'], t('시작 x'), m.start, -1000, m.end - 0.001, 0.01)}
+        {num(['end'], t('끝 x'), m.end, m.start + 0.001, 1000, 0.01)}
+        {toggle(['showSlice'], t('내부 단면'), true)}
+        {toggle(['showGuides'], t('경계 보조선'), true)}
       </Section>
-      <Section name="밑면 함수와 구간">
+      <Section name={t('밑면 함수와 구간')}>
         <Formula m={m} change={change} />
-        {/(?:^|[^a-z])k(?:$|[^a-z])/i.test(m.expression) && num(['k'], '계수 k', 1, -1000, 1000, 0.01)}
-        {num(['curveMin'], '곡선 시작', g.curveMin, -1000, m.start, 0.01)}
-        {num(['curveMax'], '곡선 끝', g.curveMax, m.end, 1000, 0.01)}
+        {/(?:^|[^a-z])k(?:$|[^a-z])/i.test(m.expression) && num(['k'], t('계수 k'), 1, -1000, 1000, 0.01)}
+        {num(['curveMin'], t('곡선 시작'), g.curveMin, -1000, m.start, 0.01)}
+        {num(['curveMax'], t('곡선 끝'), g.curveMax, m.end, 1000, 0.01)}
         {(m.curveMin != null || m.curveMax != null) && (
           <div className="science-row">
             <button
@@ -244,42 +245,42 @@ export function SectionControls(props: ScienceProps<Solid>) {
                 change(next)
               }}
             >
-              구간 안쪽만 표시
+              {t('구간 안쪽만 표시')}
             </button>
           </div>
         )}
       </Section>
-      <Section name="투영 방향과 배율">
-        {num(['xAngle'], '밑면 기울기', m.xAngle, Math.max(0, 5 - m.yAngle), 80, 0.1)}
-        {num(['yAngle'], '깊이 각도', m.yAngle, Math.max(1, 5 - m.xAngle), 89, 0.1)}
-        {num(['xScale'], '가로 배율', m.xScale, 0.1, 3000)}
-        {num(['yScale'], '깊이 배율', m.yScale, 0.1, 3000)}
-        {num(['zScale'], '높이 배율', m.zScale, 0.1, 3000)}
-        {toggle(['showAxes'], '좌표축', true)}
+      <Section name={t('투영 방향과 배율')}>
+        {num(['xAngle'], t('밑면 기울기'), m.xAngle, Math.max(0, 5 - m.yAngle), 80, 0.1)}
+        {num(['yAngle'], t('깊이 각도'), m.yAngle, Math.max(1, 5 - m.xAngle), 89, 0.1)}
+        {num(['xScale'], t('가로 배율'), m.xScale, 0.1, 3000)}
+        {num(['yScale'], t('깊이 배율'), m.yScale, 0.1, 3000)}
+        {num(['zScale'], t('높이 배율'), m.zScale, 0.1, 3000)}
+        {toggle(['showAxes'], t('좌표축'), true)}
       </Section>
-      <Section name="선과 음영">
-        {percentage('tone', '입체 농도', 0.15)}
-        {percentage('sliceTone', '단면 농도', 0.18)}
-        {num(['strokeWidth'], '선 굵기', 1.4, 0.1, 15)}
-        {toggle(['dashedRear'], '뒤 모서리 점선', true)}
-        {toggle(['dashedOutside'], '구간 밖 점선')}
+      <Section name={t('선과 음영')}>
+        {percentage('tone', t('입체 농도'), 0.15)}
+        {percentage('sliceTone', t('단면 농도'), 0.18)}
+        {num(['strokeWidth'], t('선 굵기'), 1.4, 0.1, 15)}
+        {toggle(['dashedRear'], t('뒤 모서리 점선'), true)}
+        {toggle(['dashedOutside'], t('구간 밖 점선'))}
       </Section>
-      <Section name="라벨" open={dataTab}>
-        {num(['fontSize'], '글자 크기', 22, 4, 140)}
+      <Section name={t('라벨')} open={dataTab}>
+        {num(['fontSize'], t('글자 크기'), 22, 4, 140)}
         <p className="science-help">
-          더블클릭으로 내용을 바꿉니다. 직접 편집한 라벨은 고정됩니다. 자동 표시로 돌아가려면 복원을 누르세요.
+          {t('더블클릭으로 내용을 바꿉니다. 직접 편집한 라벨은 고정됩니다. 자동 표시로 돌아가려면 복원을 누르세요.')}
         </p>
         {sectionLabels.filter((r) => r !== selected).map(tag)}
       </Section>
-      <Section name="축과 보조선 길이" open={false}>
-        {num(['xMin'], 'x축 시작', g.xMin, -1000, 0, 0.05)}
-        {num(['xMax'], 'x축 끝', g.xMax, 0.01, 1000, 0.05)}
-        {num(['yMin'], 'y축 시작', g.yMin, -1000, 0, 0.05)}
-        {num(['yMax'], 'y축 끝', g.yMax, 0.01, 1000, 0.05)}
-        {num(['startBefore'], '시작선 아래', 0.4, 0, 100, 0.05)}
-        {num(['startAfter'], '시작선 위', 0.65, 0, 100, 0.05)}
-        {num(['endBefore'], '끝선 아래', 0.4, 0, 100, 0.05)}
-        {num(['endAfter'], '끝선 위', 0.65, 0, 100, 0.05)}
+      <Section name={t('축과 보조선 길이')} open={false}>
+        {num(['xMin'], t('x축 시작'), g.xMin, -1000, 0, 0.05)}
+        {num(['xMax'], t('x축 끝'), g.xMax, 0.01, 1000, 0.05)}
+        {num(['yMin'], t('y축 시작'), g.yMin, -1000, 0, 0.05)}
+        {num(['yMax'], t('y축 끝'), g.yMax, 0.01, 1000, 0.05)}
+        {num(['startBefore'], t('시작선 아래'), 0.4, 0, 100, 0.05)}
+        {num(['startAfter'], t('시작선 위'), 0.65, 0, 100, 0.05)}
+        {num(['endBefore'], t('끝선 아래'), 0.4, 0, 100, 0.05)}
+        {num(['endAfter'], t('끝선 위'), 0.65, 0, 100, 0.05)}
       </Section>
     </>
   )

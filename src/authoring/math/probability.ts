@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n/index.js";
 import type {Kit} from "../../probability/types.js";
 import {defineTool} from "../model.js";
 import {choice, ensure, integer, names, numbers, optional} from "../fields.js";
@@ -21,13 +22,13 @@ export const tokens = defineTool({
   draw({kind, labels, shaded, columns}) {
     ensure(
       shaded.every((n) => Number.isInteger(n) && n >= 1 && n <= labels.length),
-      "음영 번호는 첫 번째부터 마지막 물체 사이여야 합니다.",
+      tr('음영 번호는 첫 번째부터 마지막 물체 사이여야 합니다.'),
     );
     const n = labels.length,
       ring = kind === "seat",
       bag = kind === "ball",
       tile = kind === "tile";
-    ensure(!ring || (n >= 3 && n <= 18), "원탁은 좌석을 3~18개 배치할 수 있습니다.");
+    ensure(!ring || (n >= 3 && n <= 18), tr('원탁은 좌석을 3~18개 배치할 수 있습니다.'));
     const cols = Math.min(n, columns || (bag || tile ? Math.ceil(Math.sqrt(n)) : Math.min(n, 8)));
     const rows = Math.ceil(n / cols);
     const max = Math.max(...labels.map((t) => [...t].length)),

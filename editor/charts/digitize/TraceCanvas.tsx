@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { Slider } from '@/components/ui/slider'
 import { useLayoutEffect, useRef, useState, type PointerEvent, type KeyboardEvent } from 'react'
 import { Minus, Plus, Scan } from 'lucide-react'
@@ -7,7 +8,7 @@ import { curvePath } from '../../../src/graphics/cubic'
 import type { DiagramPoint as Point } from '../../../src/graphics/diagram-types'
 import type { Tracing } from './useTracing'
 
-const cornerNames = { tl: '왼쪽 위', tr: '오른쪽 위', bl: '왼쪽 아래', br: '오른쪽 아래' }
+const cornerNames = { tl: tr('왼쪽 위'), tr: tr('오른쪽 위'), bl: tr('왼쪽 아래'), br: tr('오른쪽 아래') }
 type Corner = keyof typeof cornerNames
 type Drag = { id: number; corner?: Corner; from: Point; dragging: boolean; point?: { index: number; key: string } }
 const coord = (n: number) => +n.toFixed(2)
@@ -147,7 +148,7 @@ export function TraceCanvas({
           <svg
             className="trace-paper"
             role="group"
-            aria-label="원본에서 점 선택"
+            aria-label={tr('원본에서 점 선택')}
             width={w * z}
             height={h * z}
             viewBox={'0 0 ' + w + ' ' + h}
@@ -277,7 +278,7 @@ export function TraceCanvas({
                     key={k}
                     data-corner={k}
                     role="button"
-                    aria-label={cornerNames[k] + ' 모서리'}
+                    aria-label={tr('{0} 모서리', cornerNames[k])}
                     tabIndex={0}
                     onKeyDown={(e) => nudge(e, k)}
                     transform={'translate(' + q.x + ' ' + q.y + ') scale(' + r + ')'}
@@ -307,9 +308,9 @@ export function TraceCanvas({
       </div>
       <div className="trace-viewbar">
         <label>
-          원본
+          {tr('원본')}
           <Slider
-            aria-label="원본 농도"
+            aria-label={tr('원본 농도')}
             min={0}
             max={100}
             value={alpha}
@@ -318,14 +319,14 @@ export function TraceCanvas({
         </label>
         <output>{coords ? 'X ' + coord(coords.x) + '  Y ' + coord(coords.y) : ''}</output>
         <div>
-          <button aria-label="원본 축소" disabled={zoom <= 1} onClick={() => changeZoom(zoom - 0.5)}>
+          <button aria-label={tr('원본 축소')} disabled={zoom <= 1} onClick={() => changeZoom(zoom - 0.5)}>
             <Minus />
           </button>
-          <button aria-label="화면에 맞추기" onClick={() => changeZoom(1)}>
+          <button aria-label={tr('화면에 맞추기')} onClick={() => changeZoom(1)}>
             <Scan />
             {Math.round(zoom * 100)}%
           </button>
-          <button aria-label="원본 확대" disabled={zoom >= 4} onClick={() => changeZoom(zoom + 0.5)}>
+          <button aria-label={tr('원본 확대')} disabled={zoom >= 4} onClick={() => changeZoom(zoom + 0.5)}>
             <Plus />
           </button>
         </div>

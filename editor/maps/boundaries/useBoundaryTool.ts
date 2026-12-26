@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useMemo, useRef, useState } from 'react'
 import {
   changeBoundary,
@@ -64,7 +65,7 @@ export function useBoundaryTool({
         : target.layer
   const listLayer: PairLayer = layer === 'divisions' || solo ? 'divisions' : 'borders'
   const local = listLayer === 'divisions'
-  const category = local ? (world?.divisions?.scheme ? '권역 경계' : '주·도 경계') : '국경선'
+  const category = local ? (world?.divisions?.scheme ? t('권역 경계') : t('주·도 경계')) : t('국경선')
   const unitKey = world?.divisions && divisionKey(world.divisions)
   const national = useMemo(
     () => (world && !solo ? countryPairs(world) : []),
@@ -97,18 +98,18 @@ export function useBoundaryTool({
   const selectionHidden = hiddenCount > 0
   const caption =
     edges.length > 1
-      ? edges.length + '개 ' + category
+      ? t('{0}개 {1}', edges.length, category)
       : last
         ? title(last)
         : layer === 'frame'
-          ? '도곽'
+          ? t('도곽')
           : layer === 'coast'
-            ? '해안선·외곽선'
+            ? t('해안선·외곽선')
             : layer === 'divisions'
               ? world?.divisions?.scheme
-                ? '권역 경계'
-                : '주·도 경계'
-              : '기본 국경선'
+                ? t('권역 경계')
+                : t('주·도 경계')
+              : t('기본 국경선')
   function clear() {
     drag.current = undefined
     display(undefined)
@@ -152,7 +153,7 @@ export function useBoundaryTool({
     if (!world) return
     const edges = [...visible]
     select(listLayer, edges)
-    if (!edges.length) notify('현재 지도 안에 선택할 선이 없습니다.')
+    if (!edges.length) notify(t('현재 지도 안에 선택할 선이 없습니다.'))
   }
   function fromRegions(ids: string[], mode: 'between' | 'outline' | 'each' = 'between') {
     const parents = [...new Set(ids.map((id) => divisionParent(id) ?? id))]
@@ -191,7 +192,7 @@ export function useBoundaryTool({
   function copy() {
     if (!ink) return
     save({ ...ink, casing: ink.casing ?? { stroke: '#ffffff', width: 0 } })
-    notify('선 모양을 복사했습니다. 다른 선에서 붙여넣으세요.')
+    notify(t('선 모양을 복사했습니다. 다른 선에서 붙여넣으세요.'))
   }
   function paste() {
     if (clipboard) patch(clipboard)

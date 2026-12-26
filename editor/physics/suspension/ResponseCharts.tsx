@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import { useEffect, useMemo, useState, type PointerEvent } from 'react'
 import { Scan, ZoomIn } from 'lucide-react'
 import { curves, curvePath, domain, fractionX, fractionY, type Curve, type Domain } from '../../../src/physics/suspension/plots'
@@ -24,12 +25,12 @@ function Trace({curve: c, range, last, position, current, reference, axis, seek,
   return (
     <div className="lab-trace">
       <div className="lab-trace-label">
-        <span>{c.label} {c.unit && <small>({c.unit})</small>}</span>
+        <span>{t(c.label)} {c.unit && <small>({c.unit})</small>}</span>
         <strong>{fixed(current, 3)}</strong>
-        {reference !== undefined && <span className="lab-trace-reference">기준 {fixed(reference, 3)}</span>}
+        {reference !== undefined && <span className="lab-trace-reference">{t('기준 {0}', fixed(reference, 3))}</span>}
         {!last && <span className="lab-read-position">{fixed(position, 3)} {axis}</span>}
       </div>
-      <div className="lab-plot" role="slider" tabIndex={0} aria-label={c.label + ' 탐색'}
+      <div className="lab-plot" role="slider" tabIndex={0} aria-label={t('{0} 탐색', t(c.label))}
         aria-valuemin={range.start} aria-valuemax={range.end}
         aria-valuenow={+fixed(Math.max(range.start, Math.min(position, range.end)), 3)}
         aria-valuetext={fixed(position, 3) + ' ' + axis + ', ' + fixed(current, 3) + ' ' + c.unit}
@@ -102,26 +103,26 @@ export function ResponseCharts({m, result, player, switchView}: {
     return i ? a.relative : a.body
   }
   return (
-    <section className="lab-charts" aria-label="응답 그래프">
+    <section className="lab-charts" aria-label={t('응답 그래프')}>
       <div className="lab-chart-bar">
-        <div className="lab-tabs" role="group" aria-label="응답 종류">
+        <div className="lab-tabs" role="group" aria-label={t('응답 종류')}>
           {(['time', 'frequency'] as const).map(key =>
             <button key={key} aria-pressed={m.view === key} onClick={() => { hover(undefined); switchView(key) }}>
-              {key === 'time' ? '시간 응답' : '주파수 응답'}
+              {key === 'time' ? t('시간 응답') : t('주파수 응답')}
             </button>,
           )}
         </div>
-        <div className="lab-legend"><span>현재 설정</span>{m.compare && <span>기준 설정</span>}</div>
+        <div className="lab-legend"><span>{t('현재 설정')}</span>{m.compare && <span>{t('기준 설정')}</span>}</div>
         {canZoom && <button aria-pressed={detail} className="lab-quiet" data-ui-hint=""
-          aria-label={detail ? '전체 8초 보기' : '요철 통과 구간 확대'}
+          aria-label={detail ? t('전체 8초 보기') : t('요철 통과 구간 확대')}
           onClick={() => {
             if (!detail) player.seek(result.current.peakTime)
             magnify(!detail)
           }}>
-          {detail ? <Scan /> : <ZoomIn />}<span>{detail ? '전체' : '구간 확대'}</span>
+          {detail ? <Scan /> : <ZoomIn />}<span>{detail ? t('전체') : t('구간 확대')}</span>
         </button>}
-        {!time && <button className="lab-quiet" onClick={() => select(undefined)} data-ui-hint="" aria-label="고유 진동수로 이동">
-          <Scan /><span>고유 진동수</span>
+        {!time && <button className="lab-quiet" onClick={() => select(undefined)} data-ui-hint="" aria-label={t('고유 진동수로 이동')}>
+          <Scan /><span>{t('고유 진동수')}</span>
         </button>}
       </div>
       {series.map((c, i) =>

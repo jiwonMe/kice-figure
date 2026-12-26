@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { useEffect } from 'react'
 import type { PointerEvent as Press } from 'react'
 import type { GridMapMark as Grid } from '../../../src/maps/grid/types'
@@ -20,7 +21,7 @@ import { markPath, type Update } from '../../model'
 export const cellPick = (p: Cell): PartPick => ({
   kind: 'gridGrip',
   focus: cellKey(p),
-  label: p.i + 1 + '번 지도 ' + (p.r + 1) + '행 ' + (p.c + 1) + '열',
+  label: tr('{0}번 지도 {1}행 {2}열', p.i + 1, (p.r + 1), (p.c + 1)),
 })
 export function rangeGesture(
   e: Press<HTMLDivElement>,

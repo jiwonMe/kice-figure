@@ -1,3 +1,4 @@
+import { t } from '../../../src/i18n/index'
 import type { NewsClipMark } from '../../../src/diagrams/news/types'
 import { newsLayout } from '../../../src/diagrams/news/layout'
 import { round, type Path } from '../../model'
@@ -21,14 +22,14 @@ export function newsClipHandles(m: NewsClipMark, base: Path): Handle[] {
       y: h / 2,
       focus: 'body',
       cursor: 'move',
-      label: '스크랩 테두리 이동',
+      label: t('스크랩 테두리 이동'),
       visual: {
         kind: 'paperGrip',
         part: 'body',
         w,
         h,
         value: px(w) + ' × ' + px(h),
-        tip: '테두리를 끌어 스크랩 이동',
+        tip: t('테두리를 끌어 스크랩 이동'),
       },
       drag: (dx, dy, shift) => {
         if (shift) {
@@ -49,7 +50,7 @@ export function newsClipHandles(m: NewsClipMark, base: Path): Handle[] {
       y: h / 2,
       focus: 'body',
       cursor: 'ew-resize',
-      label: right ? '스크랩 오른쪽 너비' : '스크랩 왼쪽 너비',
+      label: right ? t('스크랩 오른쪽 너비') : t('스크랩 왼쪽 너비'),
       visual: { kind: 'deviceEdge', angle: right ? 0 : 180, value: w },
       handlesAlt: true,
       drag: (dx, _dy, shift, _free, alt) => {
@@ -86,7 +87,7 @@ export function newsClipHandles(m: NewsClipMark, base: Path): Handle[] {
         w: width,
         h: height,
         value: px(value),
-        tip: label + ' · Shift 4px씩 · Alt 기본값',
+        tip: t('{0} · Shift 4px씩 · Alt 기본값', label),
       },
       handlesAlt: true,
       drag: (dx, dy, shift, _free, alt) => {
@@ -101,13 +102,13 @@ export function newsClipHandles(m: NewsClipMark, base: Path): Handle[] {
       },
     })
   }
-  adjust('margin', 'paddingX', '신문 좌우 여백', pad, 0, pad, w - 2 * pad, h, 0, (w - fs * 3) / 2)
+  adjust('margin', 'paddingX', t('신문 좌우 여백'), pad, 0, pad, w - 2 * pad, h, 0, (w - fs * 3) / 2)
   if (g.strip) {
     const title = g.labels.length > 0
     adjust(
       'type',
       title ? 'headlineSize' : 'mastheadSize',
-      title ? '기사 제목 크기' : '제호 크기',
+      title ? t('기사 제목 크기') : t('제호 크기'),
       w,
       g.bandTop + g.bandHeight * 0.5,
       title ? g.titleSize : g.labelSize,
@@ -119,7 +120,7 @@ export function newsClipHandles(m: NewsClipMark, base: Path): Handle[] {
     adjust(
       'strip',
       'bandPadding',
-      '제목 띠 여백',
+      t('제목 띠 여백'),
       w * 0.57,
       bandBottom,
       g.stripPad,
@@ -129,14 +130,14 @@ export function newsClipHandles(m: NewsClipMark, base: Path): Handle[] {
       300,
       0.5,
     )
-    adjust('gap', 'bodyGap', '기사 본문 위 간격', 0, g.start, g.gap, w, g.gap)
+    adjust('gap', 'bodyGap', t('기사 본문 위 간격'), 0, g.start, g.gap, w, g.gap)
   }
   if (g.lines.length > 1) {
     const row = g.lines.at(-1)!
     adjust(
       'line',
       'leading',
-      '기사 줄 간격',
+      t('기사 줄 간격'),
       w,
       row.y,
       g.leading,
@@ -154,16 +155,16 @@ export function newsClipHandles(m: NewsClipMark, base: Path): Handle[] {
       return r.blank
     })
     if (blank) {
-      adjust('blank', 'blankWidth', '기사 답란 너비', x, row.y, blank.width, blank.width, fs * 1.31, 1, 2000)
+      adjust('blank', 'blankWidth', t('기사 답란 너비'), x, row.y, blank.width, blank.width, fs * 1.31, 1, 2000)
       break
     }
   }
   if (g.edge !== 'straight') {
-    adjust('depth', 'waveDepth', '절취선 물결 깊이', w * 0.4, h, g.depth, w, 2 * g.depth, 0, 200, 0.5)
+    adjust('depth', 'waveDepth', t('절취선 물결 깊이'), w * 0.4, h, g.depth, w, 2 * g.depth, 0, 200, 0.5)
     adjust(
       'period',
       'waveLength',
-      '절취선 물결 간격',
+      t('절취선 물결 간격'),
       w * 0.75,
       h,
       m.waveLength ?? g.waveLength,

@@ -1,3 +1,4 @@
+import { t } from "../../i18n/index.js";
 import {between, offsetPoint} from "../../graphics/diagram-vector.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 import type {OffsetLabel} from "../../graphics/diagram-label.js";
@@ -21,7 +22,7 @@ export function mapCaptions(m: SeismicMapMark) {
   const g = study(m);
   for (const [i, s] of m.stations.entries()) {
     const root = ["stations", i];
-    const title = s.id + " 관측소";
+    const title = t("{0} 관측소", s.id);
     if (s.label)
       list.push({
         at: s,
@@ -47,7 +48,7 @@ export function mapCaptions(m: SeismicMapMark) {
         path: [...root, "ringLabel"],
         dx: to.x - edge.x,
         dy: to.y - edge.y,
-        title: s.id + " 원",
+        title: t("{0} 원", s.id),
       });
     }
     if (s.measure?.label)
@@ -57,7 +58,7 @@ export function mapCaptions(m: SeismicMapMark) {
         path: [...root, "measure", "label"],
         dx: 0,
         dy: 0,
-        title: s.id + " 거리",
+        title: t("{0} 거리", s.id),
       });
   }
   const c = m.construction;
@@ -69,7 +70,7 @@ export function mapCaptions(m: SeismicMapMark) {
         path: ["construction", "label"],
         dx: 0,
         dy: -fs * 0.85,
-        title: g.stations.length === 2 ? "교점" : "진앙",
+        title: g.stations.length === 2 ? t("교점") : t("진앙"),
         surface: m.dotRadius ?? fs * 0.18,
       });
     if (g.stations.length === 2 && c.foot)
@@ -79,7 +80,7 @@ export function mapCaptions(m: SeismicMapMark) {
         path: ["construction", "foot"],
         dx: fs * 0.62,
         dy: fs * 0.58,
-        title: "수선의 발",
+        title: t("수선의 발"),
       });
   }
   const both = candidates(m);
@@ -88,7 +89,7 @@ export function mapCaptions(m: SeismicMapMark) {
     both.ends.forEach((end, i) => {
       const tag = z.labels?.[i],
         note = z.notes?.[i],
-        title = i ? "두 번째 후보" : "첫 번째 후보";
+        title = i ? t("두 번째 후보") : t("첫 번째 후보");
       if (tag)
         list.push({
           at: end,
@@ -105,7 +106,7 @@ export function mapCaptions(m: SeismicMapMark) {
           path: ["candidates", "notes", i],
           dx: fs * 1.55,
           dy: 0,
-          title: title + " 거리",
+          title: t("{0} 거리", title),
         });
     });
   }
@@ -135,11 +136,11 @@ export function sectionCaptions(m: SeismicSectionMark) {
         value: withTextOrigin(v, {...v, text: quantity(v.text, m.distance, m.angle, g.depth)}),
       });
   };
-  add(m.measure?.label, "measure", g.arc.label, 0, 0, "진원 거리", true);
-  add(m.sourceLabel, "sourceLabel", g.source, 0, fs * 1.28, "진원");
-  add(m.stationLabel, "stationLabel", g.station, 0, -g.house * 0.84 - fs * 0.72, "관측소");
-  add(m.groundLabel, "groundLabel", g.ground, -g.sign * fs * 1.52, -fs * 0.78, "지표면");
-  add(m.depthLabel, "depthLabel", g.depthSide, 0, fs * 0.92, "깊이");
-  add(m.angleLabel, "angleLabel", g.angleMid, g.sign * fs * 1.54, -fs * 1.32, "각도");
+  add(m.measure?.label, "measure", g.arc.label, 0, 0, t("진원 거리"), true);
+  add(m.sourceLabel, "sourceLabel", g.source, 0, fs * 1.28, t("진원"));
+  add(m.stationLabel, "stationLabel", g.station, 0, -g.house * 0.84 - fs * 0.72, t("관측소"));
+  add(m.groundLabel, "groundLabel", g.ground, -g.sign * fs * 1.52, -fs * 0.78, t("지표면"));
+  add(m.depthLabel, "depthLabel", g.depthSide, 0, fs * 0.92, t("깊이"));
+  add(m.angleLabel, "angleLabel", g.angleMid, g.sign * fs * 1.54, -fs * 1.32, t("각도"));
   return list;
 }

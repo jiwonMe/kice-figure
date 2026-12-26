@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.js";
 import type {NumberLineMark, NumberPointKind} from "./number-line-types.js";
 import type {DiagramPoint} from "../graphics/diagram-types.js";
 import type {OffsetLabel} from "../graphics/diagram-label.js";
@@ -12,7 +13,7 @@ export function pointSize(kind: NumberPointKind, fs: number) {
 export function numberLineLayout(m: NumberLineMark) {
   const {length, min = 0, max, vertical = false, fontSize: fs = 22, strokeWidth: sw = 1.35} = m;
   if (!(max > min) || !(length > 0) || !Number.isFinite(length / (max - min)))
-    throw new RangeError("수직선의 최댓값과 길이를 확인하세요.");
+    throw new RangeError(t('수직선의 최댓값과 길이를 확인하세요.'));
   const unit = length / (max - min);
   const p = (u: number, v = 0): DiagramPoint => (vertical ? {x: v, y: -u} : {x: u, y: v});
   const at = (a: number, v = 0) => p((a - min) * unit, v);
@@ -36,7 +37,7 @@ export function numberLineLayout(m: NumberLineMark) {
   });
   const spans = (m.spans ?? []).map((span, i) => {
     const {from, to, offset, kind = "interval", zoom} = span;
-    if (!(to > from) || (zoom && !(zoom.to > zoom.from))) throw new RangeError("구간의 끝값이 시작값보다 커야 합니다.");
+    if (!(to > from) || (zoom && !(zoom.to > zoom.from))) throw new RangeError(t('구간의 끝값이 시작값보다 커야 합니다.'));
     const sign = offset > 0 ? 1 : -1;
     const h = span.thickness ?? fs * (kind === "interval" ? 0.37 : kind === "bars" || kind === "box" ? 1.36 : 0.49);
     const center = at((from + to) / 2, offset);

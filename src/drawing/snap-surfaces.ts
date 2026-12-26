@@ -1,3 +1,4 @@
+import {t as tr} from "../i18n/index.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
 import {polyline} from "../graphics/snap/edges.js";
 import {outlineEdges} from "../graphics/snap/outline.js";
@@ -43,15 +44,15 @@ export function drawingSurfaces(m: Drawing, z: number, moving: ReadonlySet<strin
           if (fixed[j] && fixed[next]) path += curvePath([knots[j], knots[next]]);
         }
       }
-      add("shape:" + i, s.title ?? "펜 경로", s.closed ? "shape" : "line", path, vertices);
+      add("shape:" + i, s.title ?? tr("펜 경로"), s.closed ? "shape" : "line", path, vertices);
     }
   } else if (m.type === "drawingGuide") {
     for (const [i, g] of (m.guides ?? []).entries()) {
       const id = "guides:" + i;
-      if (moving.has(id) || g.kind === "dimension") continue;
+      if (moving.has(id) || g.kind === "dimension" || g.kind === "lengthArc") continue;
       add(
         id,
-        g.kind === "arrow" || g.kind === "double" ? "화살표" : "보조선",
+        g.kind === "arrow" || g.kind === "double" ? tr("화살표") : tr("보조선"),
         "line",
         guideStroke(g, g.from, g.to, m.fontSize ?? 18).full,
         [g.from, g.to],
@@ -62,8 +63,8 @@ export function drawingSurfaces(m: Drawing, z: number, moving: ReadonlySet<strin
       if (moving.has(id)) continue;
       if (g.rays !== false)
         for (const [j, p] of [g.from, g.to].entries())
-          add(id + ":" + j, "각의 변", "line", curvePath([g.vertex, p]), [g.vertex, p]);
-      else add(id, "각의 꼭짓점", "point", "", [g.vertex]);
+          add(id + ":" + j, tr("각의 변"), "line", curvePath([g.vertex, p]), [g.vertex, p]);
+      else add(id, tr("각의 꼭짓점"), "point", "", [g.vertex]);
     }
   } else {
     const vertices = [
@@ -72,18 +73,18 @@ export function drawingSurfaces(m: Drawing, z: number, moving: ReadonlySet<strin
       {x: m.width, y: m.height},
       {x: 0, y: m.height},
     ];
-    targets.push({id: "plate", label: "이미지 가장자리", kind: "border", vertices, edges: polyline(vertices, true)});
+    targets.push({id: "plate", label: tr("이미지 가장자리"), kind: "border", vertices, edges: polyline(vertices, true)});
     for (const [i, n] of m.notes.entries()) {
       const id = "note:" + i;
       if (moving.has(id) || n.hidden || n.kind === "label" || n.kind === "dimension") continue;
       const {grips, ink} = plateGeometry(m, n);
-      if (n.kind === "point") add(id, "표시점", "point", "", [grips.a]);
+      if (n.kind === "point") add(id, tr("표시점"), "point", "", [grips.a]);
       else if (ink[0]) {
         const shape = n.kind === "box" || n.kind === "ellipse";
         const endpoints = grips.b ? [grips.a, grips.b] : [grips.a];
         add(
           id,
-          shape ? "표시선" : "보조선",
+          shape ? tr("표시선") : tr("보조선"),
           shape ? "shape" : "line",
           ink[0].d,
           n.kind === "ellipse" ? undefined : n.kind === "leader" ? [grips.a] : endpoints,

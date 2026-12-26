@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.js';
 export const nanoBanana = "google/gemini-nano-banana-3";
 export const routerBase = "https://openrouter.ai/api/v1";
 export const openAIBase = "https://api.openai.com/v1";
@@ -37,8 +38,8 @@ export function imageRequest(q: IllustrationRequest) {
     model = q.model.trim();
   const banana = (q.family ?? imageFamily(model)) === "banana";
   if (!prompt || !model || model.length > 200 || /[\s\u0000-\u001f]/.test(model))
-    throw Error("삽화 모델과 설명을 확인하세요.");
-  if (reference && (!binary.test(reference) || reference.length > 16_000_000)) throw Error("참고 이미지를 확인하세요.");
+    throw Error(t('삽화 모델과 설명을 확인하세요.'));
+  if (reference && (!binary.test(reference) || reference.length > 16_000_000)) throw Error(t('참고 이미지를 확인하세요.'));
   const image = reference ? {type: "image_url", image_url: {url: reference}} : undefined;
   if (wire === "openrouter")
     return {
@@ -81,7 +82,7 @@ const limit = 48_000_000;
 // parts and Markdown in the assistant text. Never fetch an embedded link.
 function inlineText(value: unknown): string | undefined {
   if (typeof value !== "string") return;
-  if (value.length > limit) throw Error("생성된 파일이 너무 큽니다. 낮은 해상도를 선택하세요.");
+  if (value.length > limit) throw Error(t('생성된 파일이 너무 큽니다. 낮은 해상도를 선택하세요.'));
   const begin = value.indexOf("data:image/");
   if (begin < 0) return;
   return /^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/]+={0,2}/i.exec(value.slice(begin))?.[0];
@@ -115,11 +116,11 @@ export function readIllustration(raw: unknown): string {
     if (value) break;
   }
   if (!value && remote)
-    throw Error("서버가 임시 링크만 보냈습니다. 인라인 이미지(b64_json) 응답을 지원하는 연결이 필요합니다.");
-  if (!value) throw Error("이미지 결과가 없습니다. 모델의 이미지 출력 지원 여부와 요청 방식을 확인하세요.");
-  if (value.length > limit) throw Error("생성된 파일이 너무 큽니다. 낮은 해상도를 선택하세요.");
+    throw Error(t('서버가 임시 링크만 보냈습니다. 인라인 이미지(b64_json) 응답을 지원하는 연결이 필요합니다.'));
+  if (!value) throw Error(t('이미지 결과가 없습니다. 모델의 이미지 출력 지원 여부와 요청 방식을 확인하세요.'));
+  if (value.length > limit) throw Error(t('생성된 파일이 너무 큽니다. 낮은 해상도를 선택하세요.'));
   const bytes = binary.exec(value)?.[2] ?? value;
-  if (!/^[a-zA-Z0-9+/]+={0,2}$/.test(bytes)) throw Error("이미지 응답 형식을 확인하세요.");
+  if (!/^[a-zA-Z0-9+/]+={0,2}$/.test(bytes)) throw Error(t('이미지 응답 형식을 확인하세요.'));
   const type = bytes.startsWith("iVBORw0KGgo")
     ? "png"
     : bytes.startsWith("/9j/")
@@ -127,6 +128,6 @@ export function readIllustration(raw: unknown): string {
       : bytes.startsWith("UklGR") && atob(bytes.slice(0, 16)).slice(8, 12) === "WEBP"
         ? "webp"
         : undefined;
-  if (!type) throw Error("PNG, JPEG 또는 WebP 이미지가 필요합니다.");
+  if (!type) throw Error(t('PNG, JPEG 또는 WebP 이미지가 필요합니다.'));
   return "data:image/" + type + ";base64," + bytes;
 }

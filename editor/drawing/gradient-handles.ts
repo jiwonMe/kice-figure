@@ -1,3 +1,4 @@
+import { t as tr } from '../../src/i18n/index'
 import { moveStop, type ColorStop } from '../../src/drawing/gradient'
 import type { Box, Handle, Drag } from '../canvas/gizmo'
 import type { Path } from '../model'
@@ -16,7 +17,7 @@ export function colorGrips(
     d2 = dx * dx + dy * dy
   if (d2 < 0.001) return []
   return stops.slice(1, -1).map(({ offset: t, color }, j) => ({
-    label: '색상점 ' + (j + 2) + ' 위치',
+    label: tr('색상점 {0} 위치', (j + 2)),
     x: a.x + t * dx,
     y: a.y + t * dy,
     focus: key,
@@ -52,7 +53,7 @@ export function paintGrips(fill: Paint, box: Box, p: Path, z: number): Handle[] 
   if (radial) {
     result.push({
       ...tip,
-      label: '명암 반경',
+      label: tr('명암 반경'),
       cursor: 'ew-resize',
       visual: {
         kind: 'colorGrip',
@@ -78,7 +79,7 @@ export function paintGrips(fill: Paint, box: Box, p: Path, z: number): Handle[] 
       const angle = (Math.atan2(delta.dy, delta.dx) * 180) / Math.PI
       result.push({
         ...u,
-        label: first ? '그라데이션 시작' : '그라데이션 끝',
+        label: first ? tr('그라데이션 시작') : tr('그라데이션 끝'),
         cursor: 'grab',
         visual: {
           kind: 'colorGrip',

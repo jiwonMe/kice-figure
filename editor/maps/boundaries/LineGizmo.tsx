@@ -1,3 +1,4 @@
+import { t as tr } from '../../../src/i18n/index'
 import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { measureOf, type BoundaryHandle } from '../../../src/maps/boundaries/edit'
 import type { MapPoint } from '../../../src/maps/map-edit'
@@ -5,11 +6,11 @@ import type { Studio } from '../useMapStudio'
 
 type Motion = { kind: BoundaryHandle; pointer: number; x: number; y: number; unit: number; delta: number }
 const captions: Record<BoundaryHandle, string> = {
-  width: '굵기',
-  length: '선 길이',
-  gap: '간격',
-  phase: '시작 위치',
-  casing: '테두리',
+  width: tr('굵기'),
+  length: tr('선 길이'),
+  gap: tr('간격'),
+  phase: tr('시작 위치'),
+  casing: tr('테두리'),
 }
 type Props = {
   s: Studio
@@ -83,7 +84,7 @@ export function LineGizmo({ s, at, u, controls }: Props) {
   const second = first + Math.max(14, (dash[1] ?? dash[0] ?? 0) * unit)
   const label = grip
     ? captions[grip] + ' ' + +measureOf(grip, ink).toFixed(2)
-    : '굵기 ' + +ink.strokeWidth.toFixed(2)
+    : tr('굵기 {0}', +ink.strokeWidth.toFixed(2))
   function down(kind: BoundaryHandle, e: PointerEvent<SVGGElement>) {
     if (e.button !== 0 || !e.isPrimary) return
     e.preventDefault()
@@ -114,7 +115,7 @@ export function LineGizmo({ s, at, u, controls }: Props) {
   }
   function handle(kind: BoundaryHandle, x: number, y: number) {
     const vertical = kind === 'width' || kind === 'casing'
-    const text = (tool.edges.length ? s.border.category : tool.caption) + ' ' + captions[kind] + ' 조절'
+    const text = tr('{0} {1} 조절', (tool.edges.length ? s.border.category : tool.caption), captions[kind])
     return (
       <g
         transform={'translate(' + x + ' ' + y + ')'}
@@ -152,7 +153,7 @@ export function LineGizmo({ s, at, u, controls }: Props) {
           )
         }}
       >
-        <title>{text} · 드래그 또는 방향키 · Shift 간격 맞춤</title>
+        <title>{tr('{0} · 드래그 또는 방향키 · Shift 간격 맞춤', text)}</title>
         <circle r="9" fill="transparent" />
         {kind === 'phase' ? (
           <path className="mb-grip" d="M-4,3 L0,-3 4,3Z" />
@@ -214,7 +215,7 @@ export function LineGizmo({ s, at, u, controls }: Props) {
           }}
           onDoubleClick={() => place(undefined)}
         >
-          <title>{tool.caption} · 끌어서 위치 변경 · 두 번 눌러 자동 배치</title>
+          <title>{tr('{0} · 끌어서 위치 변경 · 두 번 눌러 자동 배치', tool.caption)}</title>
         </rect>
         <rect x="7" y="20" width="146" height="39" rx="4" fill="#fafafa" />
         {!!ink.casing?.width && (

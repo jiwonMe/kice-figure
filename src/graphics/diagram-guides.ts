@@ -2,6 +2,7 @@ import {withTextOrigin} from "../print/text-source.js";
 import type {RadialGradient} from "vega";
 import type {DiagramPoint, DiagramGuide, DiagramAngleGuide} from "./diagram-types.js";
 import {guideStroke} from "../drawing/guide-geometry.js";
+import {fitDash, lengthArc} from "../drawing/length-arc.js";
 import type {DiagramPainter} from "./diagram.js";
 import type {Orbit} from "../earth/orbit-types.js";
 import {diagramText} from "./diagram-text.js";
@@ -45,6 +46,13 @@ export function diagramGuide(
     return;
   }
   if (Math.hypot(b.x - a.x, b.y - a.y) < 0.001) return;
+  if (g.kind === "lengthArc") {
+    const {pieces, label} = lengthArc(g, a, b, size);
+    for (const {d, length} of pieces)
+      p.path(d, g.strokeWidth ?? 0.9, undefined, g.stroke, undefined, g.dash && fitDash(g.dash, length));
+    if (g.label) p.label(g, "label", () => diagramText(p, label.x, label.y, g.label!, g.fontSize ?? size));
+    return;
+  }
   const {
     mid: {x, y},
     path,
