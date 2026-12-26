@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import { ArrowUpRight, Download, Laptop, Monitor } from 'lucide-react'
 
 // Pin the DMG and notes together. GitHub's "latest" URL skips prereleases.
-const version = '0.1.5'
+const version = '0.1.4'
 const releases = 'https://github.com/jiwonMe/figure-studio-releases/releases'
 const files = `${releases}/download/v${version}/`
 const packages = [
