@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {PNG} from "pngjs";
 import {connect, id, script, temporary} from "./client.mjs";
 
-const tools = ["compile_figure", "create_figure", "figure_schema", "get_element", "get_figure",
+const tools = ["compile_figure", "create_figure", "edit_figure", "figure_schema", "get_element", "get_figure", "inspect_figure",
   "render_figure", "search_elements", "search_figures", "validate_figure"];
 const blank = {figureVersion: 1, page: {width: 360, height: 220}, marks: []};
 const list = async client => (await client.listTools()).tools.map(tool => tool.name).sort();
@@ -103,6 +103,37 @@ test("sharing is opt-in, flat, bounded and never overwrites", async t => {
   } finally { await close(); }
 });
 
+test("inspect and edit nested layers atomically without changing sources", async t => {
+  const folder = await temporary(t);
+  const {json, call, invalid, close} = await connect({command: process.execPath, args: [script, "--workspace", folder]});
+  try {
+    const {file} = await json("create_figure", {elements: [{type: "text", x: 32, y: 30, text: "A"}]});
+    const {figure} = await json("edit_figure", {file, change: {command: "duplicate", layers: ["0"], offset: {x: 20, y: 0}}});
+    const group = await json("edit_figure", {figure, change: {command: "group", layers: ["0", "1"]}});
+    const tree = await json("inspect_figure", {figure: group.figure, limit: 2});
+    assert.equal(tree.nextOffset, 2);
+    const item = (await json("inspect_figure", {figure: group.figure, offset: 2})).layers[0];
+    assert.equal(item.x, 52);
+    assert.equal(item.path, "/marks/0/marks/1");
+    const change = {patch: [{op: "replace", path: item.path + "/text", value: "B"},
+      {op: "add", path: "/marks/-", value: {preset: "table"}}]};
+    const result = await call("edit_figure", {figure: group.figure, change, name: "수정"});
+    assert.equal(result.content[1]?.mimeType, "image/png", result.content[0].text);
+    const edited = JSON.parse(result.content[0].text).file;
+    const detail = await json("inspect_figure", {file: edited, layer: item.id});
+    assert.equal(detail.mark.encode.update.text.value, "B");
+    assert.equal((await json("inspect_figure", {file})).layers[0].text, "A");
+    for (const path of ["/marks/0/__proto__/x", "/marks/0/locked", "/marks/3", "/signals", "/page/width"]) {
+      await invalid("edit_figure", {file, name: "거절", change: {patch: [{op: "replace", path: "/marks/0/text", value: "C"},
+        {op: "add", path, value: -1}]}});
+    }
+    figure.marks[0].locked = true;
+    await invalid("edit_figure", {figure, change: {command: "delete", layers: ["0"]}});
+    await invalid("edit_figure", {figure, change: {patch: [{op: "replace", path: "/marks/0/text", value: "C"}]}});
+    assert.equal((await readdir(folder)).length, 2);
+  } finally { await close(); }
+});
+
 test("a relative workspace is refused and stdout contains only protocol messages", () => {
   const run = (...args) => spawnSync(process.execPath, [script, ...args], {input: "", encoding: "utf8", timeout: 10000});
   const help = run("--help");
@@ -156,6 +187,7 @@ test("native composition uses editor elements, previews enclosed labels and flag
     assert.equal(rejected.isError, true);
     assert.match(rejected.content[0].text, /search_elements/);
     await invalid("create_figure", {elements: [path]});
+    await json("create_figure", {elements: [path], allowPrimitives: true, previewOnly: true});
     await invalid("create_figure", {elements: figure.marks});
     assert.deepEqual(await readdir(folder), [file]);
     await json("save_figure", {figure, name: "자유곡선", allowPrimitives: true});

@@ -2249,5 +2249,18 @@
  "{0} 구성을 수정했습니다.": "Updated the structure of {0}.",
  "‘{0}’ 요소를 만들었습니다. 선택하면 공통 속성에서 값을 바꿀 수 있습니다.": "Created the element “{0}”. Select it to change values in the shared properties.",
  "2028 통합과학": "2028 Integrated Science",
- "안내서": "Guide"
+ "안내서": "Guide",
+ "실시간 편집": "Live editing",
+ "허용하면 연결한 AI가 숨긴 레이어를 포함한 현재 도판을 읽고 직접 수정합니다. 탭을 전환하면 공유가 끝납니다. 변경은 실행 취소할 수 있습니다.": "When allowed, the connected AI can read the current figure, including hidden layers, and edit it directly. Switching tabs ends sharing. Changes can be undone.",
+ "AI가 만든 도판은 새 편집 탭에서 열립니다. 실시간 편집을 끄면 이 폴더의 Figure JSON만 공유합니다. 현재 도판을 보내면 숨긴 레이어도 공유됩니다.": "Figures created by AI open in a new editor tab. With live editing off, only the Figure JSON files in this folder are shared. Sending the current figure also shares hidden layers.",
+ "공유 종료": "Stop sharing",
+ "현재 탭 편집 허용": "Allow editing this tab",
+ "MCP 편집 중 · 공유 종료": "MCP editing · Stop sharing",
+ "공유 중인 탭이 없거나 변경되었습니다. 앱의 로컬 MCP 서버에서 현재 탭 편집을 허용하고 get_canvas로 다시 확인하세요.": "No tab is shared, or it has changed. Allow editing the current tab in the app's local MCP server dialog, then check again with get_canvas.",
+ "레이어 ID와 중복 선택을 확인하세요.": "Check the layer IDs and duplicate selections.",
+ "복제할 레이어가 너무 큽니다.": "The layers to duplicate are too large.",
+ "레이어를 변경할 수 없습니다. 선택 위치와 순서를 확인하세요.": "Cannot change the layers. Check the selection and order.",
+ "레이어 ID를 확인하세요.": "Check the layer ID.",
+ "수정 명령이 8 MiB를 넘습니다.": "The edit command exceeds 8 MiB.",
+ "도판이 변경되었습니다. get_canvas로 다시 확인하세요.": "The figure has changed. Check again with get_canvas."
 }

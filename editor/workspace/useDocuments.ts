@@ -52,6 +52,7 @@ export type FileControl = {
   canClose: () => boolean
   persist: () => Promise<RememberedFile | undefined>
   snapshot: () => Seed
+  canvasEdit: (doc: Document, valid: () => boolean) => Promise<boolean>
   openJSON: () => void
   recent: () => void
   library: () => void

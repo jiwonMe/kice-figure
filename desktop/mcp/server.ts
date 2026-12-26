@@ -1,4 +1,7 @@
 import { t } from "../../src/i18n/index";
+import {dirname} from "node:path";
+import {canvasRequest} from "../canvas.js";
+import {canvasEdit, change, layer} from "./change.js";
 import {readFileSync} from "node:fs";
 import {parseArgs} from "node:util";
 import {gunzipSync} from "node:zlib";
@@ -42,6 +45,8 @@ const guide = [
   "Use flowDiagram nodes/links for connected arrows and labels, table cells for tables, circuit for circuits and mathDiagram for constructions. " +
     "Keep symbols like ㉠ and ⓐ as text. Never trace the screenshot or text outlines, embed a flattened image or use SVG as the editable source.",
   "If an exam is identified, search_figures then get_figure to reuse its structure. When no match exists use native elements.",
+  "Use inspect_figure to find layer IDs and JSON paths, then edit_figure for incremental changes, including text, styles, data, duplication and grouping. Use allowPrimitives for intentional freeform artwork.",
+  ...(display ? ["For live work use get_canvas after the user shares a tab, then edit_canvas with its revision. Refresh on conflict. Never silently switch targets."] : []),
   "Use inline data.values, never external data URLs. Compare the PNG preview with the input. Export SVG only on explicit request.",
   shared ? "create_figure and save_figure write a new file without overwriting. " +
     (display ? "By default JSON opens in a new app tab. Check opened. Use show_figure for an existing file or to retry."
@@ -104,6 +109,7 @@ const page = z.strictObject({width: z.number().positive().max(4096), height: z.n
 const point = z.strictObject({x: z.number(), y: z.number()});
 const openOption = z.boolean().default(true).describe("Open a new editable tab in the bundled app. Set false for a background save.");
 const filename = z.string().min(1).max(100).describe("New filename stem without extension or path. Never overwrites.");
+const allowPrimitives = z.boolean().default(false).describe("Allow intentional paths, primitives and embedded bitmap artwork instead of enforcing native-only composition.");
 const image = (data: string) => ({type: "image" as const, mimeType: "image/png" as const, data});
 
 server.registerTool("search_elements", {
@@ -130,20 +136,20 @@ async function present(name: string, content: string, signal: AbortSignal) {
 server.registerTool("create_figure", {
   description: t('Create or reproduce a drawing with editable native elements. Returns a PNG for comparison.{0}{1} Supply [{preset:\'flowCycle\',at:{x:160,y:160},set:{...}}, {type:\'table\',x:340,y:65,width:280,rows:[{cells:[\'항목\',\'값\']}]}]. Use get_element first. Put labels on nodes and links. No tracing, bitmap copies or detached arrowheads.', (shared ? " Saves a new .figure.json by default." : " Returns Figure v1 JSON."), (display ? " Opens it in Figure Studio by default." : "")),
   inputSchema: z.strictObject({
-    page, elements: z.array(z.record(z.string(), z.unknown())).min(1).max(256),
+    page, allowPrimitives, elements: z.array(z.record(z.string(), z.unknown())).min(1).max(256),
     description: z.string().max(1024).optional(),
     ...(shared && {name: filename.optional(), previewOnly: z.boolean().default(false).describe("Review JSON and PNG without saving or opening.")}),
     ...(display && {open: openOption}),
   }),
   annotations: shared ? write : read,
-}, async ({page, elements, description, name, previewOnly, open}, {signal}) => {
-  const input = {page, elements, description};
+}, async ({page, elements, description, name, previewOnly, open, allowPrimitives}, {signal}) => {
+  const input = {page, elements, description, allowPrimitives};
   if (Buffer.byteLength(JSON.stringify(input)) > limit) throw Error(t('도판이 8 MiB를 넘습니다.'));
   const encoded = await run({operation: "compose", figure: input}, signal);
   const figure = JSON.parse(encoded);
   const png = await run({operation: "png", figure}, signal);
   const warnings = drawingIssues(figure);
-  if (warnings.length) throw Error(warnings.join(", ") + ". " + traceHelp);
+  if (warnings.length && !allowPrimitives) throw Error(warnings.join(", ") + ". " + traceHelp);
   const preview = image(png);
   if (!shared || previewOnly) return {content: [...json({figure}).content, preview]};
   const content = encoded + "\n";
@@ -196,6 +202,59 @@ server.registerTool("render_figure", {
   return input.format === "png" ? {content: [image(value)]} : text(value);
 });
 
+const inspection = {layer: layer.optional().describe("Dotted ID, e.g. 0.1. Omit for a paginated layer tree."),
+  offset: z.int().nonnegative().default(0), limit: z.int().min(1).max(100).default(50)};
+server.registerTool("inspect_figure", {
+  description: "List layers with IDs, paths, text, position, style and locks. Pass layer for its exact JSON." + hint,
+  inputSchema: z.strictObject({...source, ...inspection}), annotations: read,
+}, async (input, {signal}) => text(await run({operation: "inspect", figure: await get(input), layer: input.layer,
+  offset: input.offset, count: input.limit}, signal)));
+
+async function edited(figure: unknown, input: z.infer<typeof change>, signal: AbortSignal, hidden?: string[]) {
+  if (Buffer.byteLength(JSON.stringify(input)) > limit) throw Error(t('수정 명령이 8 MiB를 넘습니다.'));
+  const encoded = await run({operation: "edit", figure, change: input, hidden}, signal);
+  const next = JSON.parse(encoded);
+  const preview = image(await run({operation: "png", figure: next}, signal));
+  return {encoded, next, preview, warnings: drawingIssues(next)};
+}
+server.registerTool("edit_figure", {
+  description: "Apply a batch of JSON Pointer edits or a layer command. Returns editable JSON and PNG." +
+    (shared ? " Supply name to save a new copy instead of returning JSON. Never overwrites." : "") + hint,
+  inputSchema: z.strictObject({...source, change, ...(shared && {name: filename.optional()}), ...(display && {open: openOption})}),
+  annotations: shared ? write : read,
+}, async (input, {signal}) => {
+  const {encoded, next, preview, warnings} = await edited(await get(input), input.change, signal);
+  if (!shared || typeof input.name !== "string") return {content: [...json({figure: next, warnings}).content, preview]};
+  signal.throwIfAborted();
+  const file = await shared.create(input.name, encoded + "\n");
+  const status = input.open === false ? {opened: false} : await present(file, encoded + "\n", signal);
+  return {content: [...json({file, ...status, warnings}).content, preview]};
+});
+
+if (shared && display) {
+  const profile = dirname(shared.folder);
+  server.registerTool("get_canvas", {
+    description: "Inspect the explicitly shared active tab. Returns revision, selected and hidden IDs, layers and optional PNG (including hidden layers). Pass layer for exact JSON.",
+    inputSchema: z.strictObject({...inspection, preview: z.boolean().default(false)}), annotations: read,
+  }, async (input, {signal}) => {
+    const {figure, ...state} = await canvasRequest(profile, signal);
+    const info = await run({operation: "inspect", figure, layer: input.layer, offset: input.offset, count: input.limit}, signal);
+    const content = json({...state, ...JSON.parse(info)}).content;
+    return {content: input.preview ? [...content, image(await run({operation: "png", figure}, signal))] : content};
+  });
+  server.registerTool("edit_canvas", {
+    description: "Edit the shared active tab as one undoable action using the latest get_canvas revision. Returns new revision and PNG. Does not save to disk.",
+    inputSchema: canvasEdit, annotations: {...write, destructiveHint: true},
+  }, async (input, {signal}) => {
+    const current = await canvasRequest(profile, signal);
+    if (current.revision !== input.revision) throw Error(t('도판이 변경되었습니다. get_canvas로 다시 확인하세요.'));
+    const {preview, warnings, encoded} = await edited(current.figure, input.change, signal, current.hidden);
+    const {figure, ...state} = await canvasRequest(profile, signal, input);
+    const actual = JSON.stringify(figure) === encoded ? preview : image(await run({operation: "png", figure}, signal));
+    return {content: [...json({...state, warnings}).content, actual]};
+  });
+}
+
 if (shared) {
   if (display) server.registerTool("show_figure", {
     description: "Open an existing shared .figure.json as a new editable tab in Figure Studio, launching the app if necessary. Leaves the original unchanged.",
@@ -217,7 +276,7 @@ if (shared) {
       " Use native elements. SVG only when explicitly requested. Never overwrites." + hint,
     inputSchema: z.strictObject({...source, name: filename,
       ...(display && {open: openOption}),
-      allowPrimitives: z.boolean().default(false).describe("Only for intentionally requested freeform path or bitmap artwork."),
+      allowPrimitives,
       format: z.enum(["json", "svg"]).default("json")}),
     annotations: write,
   }, async (input, {signal}) => {
