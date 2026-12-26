@@ -1,11 +1,11 @@
 import {createServer, type IncomingMessage, type ServerResponse} from "node:http";
 import {randomBytes} from "node:crypto";
 import {outputMode, outputModes} from "../../src/assistant/output.js";
-import {localStudio, hostedStudio, requestBody, validModel, validModelRequest} from "../../src/assistant/protocol.js";
+import {localStudio, hostedStudios, requestBody, validModel, validModelRequest} from "../../src/assistant/protocol.js";
 import {checkResponse, parseModels, ProviderError, readCompletion} from "../../src/assistant/wire.js";
 import type {accountManager} from "./account.js";
 
-const allowed = new Set([hostedStudio, "figure-studio://app", "http://localhost:5173", "http://127.0.0.1:5173"]);
+const allowed = new Set([...hostedStudios, "figure-studio://app", "http://localhost:5173", "http://127.0.0.1:5173"]);
 const service = "https://api.openai.com/v1";
 const fail = (status = 400) => new ProviderError("request", "올바른 Figure Studio 요청이 아닙니다.", status);
 async function payload(req: IncomingMessage) {

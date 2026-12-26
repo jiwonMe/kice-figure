@@ -10,7 +10,9 @@ import {nativePolicy, nativePreference} from "./native.js";
  * The local ChatGPT process constructs its own instructions and destination.
  * It never accepts arbitrary API methods, system prompts, tools, or endpoints. */
 export const localStudio = "http://127.0.0.1:47291";
-export const hostedStudio = "https://kice-figure.vercel.app";
+export const hostedStudio = "https://www.kiceditor.com";
+/** The former address stays open so that drafts kept in that browser origin remain usable. */
+export const hostedStudios: readonly string[] = [hostedStudio, "https://kice-figure.vercel.app"];
 export type StageName = "compose" | "review" | "repair";
 export type ReferenceInput = {id: string; title: string; spec?: string; image?: string};
 export const attachmentLimit = 4;

@@ -1,3 +1,4 @@
+import { hostedStudio } from '../../src/assistant/protocol'
 import { t } from '../../src/i18n/index'
 import type { FigureFormat } from '../science-catalog'
 import { imageDocument } from '../render'
@@ -67,7 +68,7 @@ export async function readOriginal(r: Entry, thumbnail?: HTMLImageElement): Prom
 }
 
 export function libraryLink(id: string, mode: OpenMode) {
-  const url = new URL('/editor', window.figureStudio ? 'https://kice-figure.vercel.app' : location.origin)
+  const url = new URL('/editor', window.figureStudio ? hostedStudio : location.origin)
   url.searchParams.set(mode === 'open' ? 'figure' : 'recreate', id)
   return url.href
 }

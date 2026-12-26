@@ -496,7 +496,7 @@ h1 {
   .home-dock button:not(:focus-visible)::before { display: none; }
 }
 .home-footer { display: flex; justify-content: space-between; min-height: 140px; }
-.home-footer > a:last-child { color: var(--quiet); font-size: 14px; }
+.home-footer > div { display: flex; gap: 24px; color: var(--quiet); font-size: 14px; }
 @media (min-width: 921px) and (max-height: 810px) {
   .introduction { padding-top: 36px; padding-bottom: 52px; }
   h1 { font-size: clamp(63px, 11.2svh, min(7.05vw, 104px)); }

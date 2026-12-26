@@ -1,6 +1,6 @@
 # 경유지와 구간 거리
 
-[빈 도판](https://kice-figure.vercel.app/?new)에서 **I**를 누르고 **빈 이동 경로**를 검색한다. 양 끝과 구간 하나가 있는 경로가 생긴다. **경유지와 구간 거리**로 시작하면 경유지 두 곳이 들어가고, **이동 경로 비교**는 경로 세 줄을 나란히 놓는다. 실제 지도 위에 지리 좌표를 따라 선을 그릴 때는 [지도 노선 도구](map-routes.md)를 쓴다.
+[빈 도판](https://www.kiceditor.com/?new)에서 **I**를 누르고 **빈 이동 경로**를 검색한다. 양 끝과 구간 하나가 있는 경로가 생긴다. **경유지와 구간 거리**로 시작하면 경유지 두 곳이 들어가고, **이동 경로 비교**는 경로 세 줄을 나란히 놓는다. 실제 지도 위에 지리 좌표를 따라 선을 그릴 때는 [지도 노선 도구](map-routes.md)를 쓴다.
 
 ## 짧은 연습
 
@@ -36,9 +36,9 @@
 
 | 한국지리 | 편집할 수 있는 자료 | 원본을 보며 다시 그리기 |
 | --- | --- | --- |
-| [2024학년도 6월 16번](https://kice-figure.vercel.app/?figure=2024-JUN-hangukji-Q16-F01) | 대구에서 출발하는 세 경로와 구미·포항·창원 일대 음영 | [백지](https://kice-figure.vercel.app/?recreate=2024-JUN-hangukji-Q16-F01) |
-| [2024학년도 6월 19번](https://kice-figure.vercel.app/?figure=2024-JUN-hangukji-Q19-F01) | 통근·통학 양방향 화살표, 업종별 종사자 수, 서울 자치구와 선택지 | [백지](https://kice-figure.vercel.app/?recreate=2024-JUN-hangukji-Q19-F01) |
-| [2026학년도 수능 14번](https://kice-figure.vercel.app/?figure=2026-CSAT-hangukji-Q14-F01) | 수도권 출발지와 서울 도착지의 대응, 확대도, 통근·통학 자료 | [백지](https://kice-figure.vercel.app/?recreate=2026-CSAT-hangukji-Q14-F01) |
+| [2024학년도 6월 16번](https://www.kiceditor.com/?figure=2024-JUN-hangukji-Q16-F01) | 대구에서 출발하는 세 경로와 구미·포항·창원 일대 음영 | [백지](https://www.kiceditor.com/?recreate=2024-JUN-hangukji-Q16-F01) |
+| [2024학년도 6월 19번](https://www.kiceditor.com/?figure=2024-JUN-hangukji-Q19-F01) | 통근·통학 양방향 화살표, 업종별 종사자 수, 서울 자치구와 선택지 | [백지](https://www.kiceditor.com/?recreate=2024-JUN-hangukji-Q19-F01) |
+| [2026학년도 수능 14번](https://www.kiceditor.com/?figure=2026-CSAT-hangukji-Q14-F01) | 수도권 출발지와 서울 도착지의 대응, 확대도, 통근·통학 자료 | [백지](https://www.kiceditor.com/?recreate=2026-CSAT-hangukji-Q14-F01) |
 
 지도는 2025년 1월 SGIS 행정 경계를 쓴다. 원본과 섬·해안선의 간략화 정도가 다르고 축척은 실제 투영에 맞춘다. 19번의 막대 높이는 인쇄본에서 읽은 근삿값이다. 14번의 출발·도착 화살표는 대응 관계를 보이도록 원본에서 위치를 읽었다.
 

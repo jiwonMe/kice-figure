@@ -4,7 +4,7 @@
 
 ## 사용법
 
-[웹에서 벡터 도판 열기](https://kice-figure.vercel.app/editor?library=중등임용) · 로컬에서도 `npm run dev`만으로 재구성본을 볼 수 있다. 원본 대조와 픽셀 레이어가 필요하면 저장소 루트에서 `npm ci` 후 Python 3.9+, PyMuPDF, Pillow, curl을 준비한다. 확인 환경은 PyMuPDF 1.26.5와 Pillow 11.3.0이다.
+[웹에서 벡터 도판 열기](https://www.kiceditor.com/editor?library=중등임용) · 로컬에서도 `npm run dev`만으로 재구성본을 볼 수 있다. 원본 대조와 픽셀 레이어가 필요하면 저장소 루트에서 `npm ci` 후 Python 3.9+, PyMuPDF, Pillow, curl을 준비한다. 확인 환경은 PyMuPDF 1.26.5와 Pillow 11.3.0이다.
 
 ```sh
 python3 -m pip install PyMuPDF Pillow

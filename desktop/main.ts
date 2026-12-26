@@ -23,7 +23,7 @@ let pending: string[] = [];
 const commands: Command[] = [];
 const presentations: string[] = [];
 const externalSites = new Set(["wdown.ebsi.co.kr", "cdn.kice.re.kr", "suneung-files.hdh061224.workers.dev",
-  "chatgpt.com", "openai.com", "data.public.lu", "creativecommons.org"]);
+  "chatgpt.com", "openai.com", "www.kiceditor.com", "data.public.lu", "creativecommons.org"]);
 
 function authorized(event: IpcMainEvent | IpcMainInvokeEvent) {
   return window && event.sender === window.webContents && event.senderFrame &&

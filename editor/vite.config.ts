@@ -102,6 +102,19 @@ function library(web: boolean, local: boolean): Plugin {
     },
   }
 }
+// Vercel serves the language-specific terms without the extension (vercel.json).
+function legalPages(): Plugin {
+  const clean = (req: { url?: string }, _res: unknown, next: () => void) => {
+    req.url = req.url?.replace(/^\/(ko|en)\/terms(?=$|\?)/, '/$1/terms.html')
+    next()
+  }
+  return {
+    name: 'legal-pages',
+    configureServer: server => void server.middlewares.use(clean),
+    configurePreviewServer: server => void server.middlewares.use(clean),
+  }
+}
+
 export default defineConfig(({ mode, command, isPreview }) => ({
   root,
   css: {
@@ -119,6 +132,7 @@ export default defineConfig(({ mode, command, isPreview }) => ({
     },
   },
   plugins: [
+    legalPages(),
     react(),
     tailwindcss(),
     library(mode !== 'desktop', command === 'serve' && !isPreview),

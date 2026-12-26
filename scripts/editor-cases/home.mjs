@@ -92,7 +92,7 @@ export default {
         twitterAlt: meta("twitter:image:alt"), card: meta("twitter:card"),
       };
     });
-    assert.equal(info.canonical, "https://kice-figure.vercel.app/");
+    assert.equal(info.canonical, "https://www.kiceditor.com/");
     assert.equal(info.url, info.canonical);
     assert.equal(info.image, info.canonical + "og-image.png?v=2");
     assert.equal(info.secure, info.image);

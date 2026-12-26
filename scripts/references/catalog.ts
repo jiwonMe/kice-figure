@@ -67,7 +67,7 @@ const linkPath = (s: string) =>
     .replaceAll("\\", "/")
     .replace(/[ %#?()]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
 const header = "<!-- npm run catalog:build -->\n";
-const editor = "https://kice-figure.vercel.app/";
+const editor = "https://www.kiceditor.com/";
 
 export function buildCatalog(root: string) {
   const {rows, fixtures, examples, ids, original} = referenceInventory(root);

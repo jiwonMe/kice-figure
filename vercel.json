@@ -2,7 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run editor:build",
   "outputDirectory": "dist/editor",
+  "redirects": [
+    { "source": "/terms", "has": [{ "type": "header", "key": "accept-language", "value": "ko.*" }], "destination": "/ko/terms", "permanent": false },
+    { "source": "/terms", "destination": "/en/terms", "permanent": false }
+  ],
   "rewrites": [
+    { "source": "/ko/terms", "destination": "/ko/terms.html" },
+    { "source": "/en/terms", "destination": "/en/terms.html" },
     { "source": "/editor", "destination": "/index.html" },
     { "source": "/editor/", "destination": "/index.html" },
     { "source": "/tutorial", "destination": "/tutorial.html" },

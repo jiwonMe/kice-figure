@@ -25,7 +25,7 @@ export async function serveEditor(context, directory, name) {
     if (u.hostname === "fonts.googleapis.com") return route.fulfill({contentType: "text/css", body: ""});
     // Simulate the production origin entirely on disk. Never contact the live
     // application or the analytics service from the browser suite.
-    if (name === "usageAnalytics" && u.origin === "https://kice-figure.vercel.app") {
+    if (name === "usageAnalytics" && u.origin === "https://www.kiceditor.com") {
       if (u.pathname === "/_vercel/insights/script.js")
         return route.fulfill({contentType: "text/javascript", body: "/* inspect the SDK queue */"});
     } else if (u.hostname !== "figure.test") return route.abort();

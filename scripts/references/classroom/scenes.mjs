@@ -30,7 +30,7 @@ for (const id of ids) {
     width: original.width,
     height: original.height,
     threshold: metrics.inkThresholdExclusive,
-    link: "https://kice-figure.vercel.app/?figure=" + id,
+    link: "https://www.kiceditor.com/?figure=" + id,
   };
   writeFileSync(join(out, id + ".svg"), svg);
   writeFileSync(join(out, id + ".figure.json"), JSON.stringify(raw, null, 2) + "\n");

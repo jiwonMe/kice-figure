@@ -1,6 +1,6 @@
 # 관측소에서 진앙 찾기
 
-[백지에서 연습](https://kice-figure.vercel.app/?recreate=2023-CSAT-earth2-Q04-F01)하거나 [세 관측소 기출](https://kice-figure.vercel.app/?figure=2023-CSAT-earth2-Q04-F01)을 열어 X를 끌어 본다. 세 관측소의 진원 거리가 함께 바뀐다. 원의 반지름은 진원 거리다. 진앙까지의 수평 거리는 진원 깊이가 0일 때만 반지름과 같다.
+[백지에서 연습](https://www.kiceditor.com/?recreate=2023-CSAT-earth2-Q04-F01)하거나 [세 관측소 기출](https://www.kiceditor.com/?figure=2023-CSAT-earth2-Q04-F01)을 열어 X를 끌어 본다. 세 관측소의 진원 거리가 함께 바뀐다. 원의 반지름은 진원 거리다. 진앙까지의 수평 거리는 진원 깊이가 0일 때만 반지름과 같다.
 
 ## 백지에서 시작하기
 
@@ -27,11 +27,11 @@
 | --- | --- |
 | 관측소의 파란 고리 | 중심 이동. Alt로 진앙을 고정한다. 여러 점을 고르면 한꺼번에 이동·정렬·복제할 수 있다. |
 | 원 둘레 또는 마름모 | 진원 거리를 바꾼다. Shift로 1 km에 맞추고 Alt로 거리를 유지한 채 반지름 방향만 돌린다. |
-| [두 원의 교점 C](https://kice-figure.vercel.app/?figure=2023-JUN-earth2-Q10-F01)와 수선의 발 O | C를 움직이면 원 두 개가 변한다. O는 중심을 잇는 직선 위를 따라가며 공통현의 길이를 유지한다. |
+| [두 원의 교점 C](https://www.kiceditor.com/?figure=2023-JUN-earth2-Q10-F01)와 수선의 발 O | C를 움직이면 원 두 개가 변한다. O는 중심을 잇는 직선 위를 따라가며 공통현의 길이를 유지한다. |
 | 세 원의 공통현이 만나는 X | 끌어서 깊이를 유지하며 이동한다. 선택한 X 아래의 세로 화살표로 진앙을 고정하고 깊이만 조절한다. |
-| [진앙 후보 별](https://kice-figure.vercel.app/?figure=2024-SEP-earth2-Q11-F01) | 한쪽을 옮기면 반대쪽이 대칭으로 이동한다. Shift로 15° 간격, Alt로 거리 고정이 가능하다. |
+| [진앙 후보 별](https://www.kiceditor.com/?figure=2024-SEP-earth2-Q11-F01) | 한쪽을 옮기면 반대쪽이 대칭으로 이동한다. Shift로 15° 간격, Alt로 거리 고정이 가능하다. |
 | 축척 끝점 | km당 길이와 모든 거리 원을 함께 바꾼다. Alt를 누르면 막대에 표시할 km만 바뀐다. |
-| [정보 상자](https://kice-figure.vercel.app/?figure=2025-JUN-earth2-Q13-F01)와 라벨 | 드래그로 위치, 더블클릭으로 문구를 수정한다. `{거리}`는 계산한 숫자로 인쇄한다. |
+| [정보 상자](https://www.kiceditor.com/?figure=2025-JUN-earth2-Q13-F01)와 라벨 | 드래그로 위치, 더블클릭으로 문구를 수정한다. `{거리}`는 계산한 숫자로 인쇄한다. |
 
 세 원의 공통현을 연장하지 않아도 실제 진원이 존재하면 진앙에서 만난다. 두 원이 만나지 않거나 세 관측소가 일직선인 경우에는 성립하지 않는 점을 표시하지 않는다. 관측소·거리·각도 손잡이는 계속 사용할 수 있다.
 
@@ -39,7 +39,7 @@
 
 **I → 진원 단면**에서 지하의 별을 끌면 진원 거리와 지표면에 대한 각도가 바뀐다. Shift로 거리를 유지하거나 Alt로 각도를 고정한다. 지표면의 진앙을 옮기면 깊이를 유지한다. 관측소를 Alt와 함께 끌면 진원을 고정할 수 있다. **좌우 반전**은 글자가 읽히는 방향을 유지한다.
 
-[관측소 X](https://kice-figure.vercel.app/?figure=2024-JUN-earth2-Q18-F01)와 [관측소 Y](https://kice-figure.vercel.app/?figure=2024-JUN-earth2-Q18-F02) 예제에서 관측 정보는 별도의 표다. 단면의 거리·각도·깊이 표기에는 `{거리}`, `{각도}`, `{깊이}`를 사용할 수 있다. [거리와 P파 도달 시간](https://kice-figure.vercel.app/?figure=2027-JUN-earth2-Q20-F01)은 신호 그래프에서 실제 축 값으로 수정한다.
+[관측소 X](https://www.kiceditor.com/?figure=2024-JUN-earth2-Q18-F01)와 [관측소 Y](https://www.kiceditor.com/?figure=2024-JUN-earth2-Q18-F02) 예제에서 관측 정보는 별도의 표다. 단면의 거리·각도·깊이 표기에는 `{거리}`, `{각도}`, `{깊이}`를 사용할 수 있다. [거리와 P파 도달 시간](https://www.kiceditor.com/?figure=2027-JUN-earth2-Q20-F01)은 신호 그래프에서 실제 축 값으로 수정한다.
 
 ## 저장과 도판 AI
 

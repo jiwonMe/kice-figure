@@ -1,6 +1,6 @@
 # 격자 지도에서 같은 지역 비교하기
 
-**I → 지도 → 빈 격자 지도**로 시작한다. [입지 조건 비교](https://kice-figure.vercel.app/?figure=2023-JUN-hangukji-Q01-F01)와 [드론 촬영 지역](https://kice-figure.vercel.app/?figure=2027-SEP-hangukji-Q04-F01)을 열어 수치를 바꿔 봐도 좋다. **격자 지도 비교**를 삽입하면 고도, 토지 이용과 후보지 세 장이 나란히 놓인다.
+**I → 지도 → 빈 격자 지도**로 시작한다. [입지 조건 비교](https://www.kiceditor.com/?figure=2023-JUN-hangukji-Q01-F01)와 [드론 촬영 지역](https://www.kiceditor.com/?figure=2027-SEP-hangukji-Q04-F01)을 열어 수치를 바꿔 봐도 좋다. **격자 지도 비교**를 삽입하면 고도, 토지 이용과 후보지 세 장이 나란히 놓인다.
 
 ## 고도와 토지 이용으로 후보지 고르기
 

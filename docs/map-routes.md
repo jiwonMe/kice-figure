@@ -4,11 +4,11 @@
 
 | 한국지리 기출 | 도판에서 확인할 점 | 연습 |
 |---|---|---|
-| [2024학년도 9월 2번](https://kice-figure.vercel.app/?figure=2024-SEP-hangukji-Q02-F01) | 전국 행정 경계, 단선과 이중선, 제주·울릉도·독도 삽입도 | [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-hangukji-Q02-F01) |
-| [2025학년도 수능 8번](https://kice-figure.vercel.app/?figure=2025-CSAT-hangukji-Q08-F01) | 영동 고속 국도와 A를 가리키는 세 갈래 지시선 | [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-hangukji-Q08-F01) |
-| [2026학년도 6월 14번](https://kice-figure.vercel.app/?figure=2026-JUN-hangukji-Q14-F01) | 고속 철도가 갈라지는 지점과 다시 만나는 지점 | [백지](https://kice-figure.vercel.app/?recreate=2026-JUN-hangukji-Q14-F01) |
-| [2027학년도 수능 8번](https://kice-figure.vercel.app/?figure=2027-CSAT-hangukji-Q08-F01) | 충청권과 전북의 두 노선, 선과 범례의 두께 | [백지](https://kice-figure.vercel.app/?recreate=2027-CSAT-hangukji-Q08-F01) |
-| [2027학년도 6월 4번](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q04-F01) | 수도권에서 겹치는 두 노선의 인쇄 순서 | [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q04-F01) |
+| [2024학년도 9월 2번](https://www.kiceditor.com/?figure=2024-SEP-hangukji-Q02-F01) | 전국 행정 경계, 단선과 이중선, 제주·울릉도·독도 삽입도 | [백지](https://www.kiceditor.com/?recreate=2024-SEP-hangukji-Q02-F01) |
+| [2025학년도 수능 8번](https://www.kiceditor.com/?figure=2025-CSAT-hangukji-Q08-F01) | 영동 고속 국도와 A를 가리키는 세 갈래 지시선 | [백지](https://www.kiceditor.com/?recreate=2025-CSAT-hangukji-Q08-F01) |
+| [2026학년도 6월 14번](https://www.kiceditor.com/?figure=2026-JUN-hangukji-Q14-F01) | 고속 철도가 갈라지는 지점과 다시 만나는 지점 | [백지](https://www.kiceditor.com/?recreate=2026-JUN-hangukji-Q14-F01) |
+| [2027학년도 수능 8번](https://www.kiceditor.com/?figure=2027-CSAT-hangukji-Q08-F01) | 충청권과 전북의 두 노선, 선과 범례의 두께 | [백지](https://www.kiceditor.com/?recreate=2027-CSAT-hangukji-Q08-F01) |
+| [2027학년도 6월 4번](https://www.kiceditor.com/?figure=2027-JUN-hangukji-Q04-F01) | 수도권에서 겹치는 두 노선의 인쇄 순서 | [백지](https://www.kiceditor.com/?recreate=2027-JUN-hangukji-Q04-F01) |
 
 2025년 1월 SGIS 행정 경계에 원본을 맞추고 선의 중심과 꺾이는 곳을 판독했다. 당시 행정구역, 간략화된 해안선과 도서 배치는 차이가 있다. 축척 막대는 현재 지도의 투영 축척에 맞춘다. 노선은 기출을 읽기 위한 모식도다. 실제 도로와 철도 시설의 정확한 위치를 제공하지 않는다.
 

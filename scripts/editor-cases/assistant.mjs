@@ -990,7 +990,7 @@ export default {
     );
   },
   async usageAnalytics({page, wait, insert, click, shot}) {
-    const host = "https://kice-figure.vercel.app/";
+    const host = "https://www.kiceditor.com/";
     const injected = () => page.locator('script[src*="/_vercel/insights/"]').count();
     const records = () => page.evaluate(() => window.vaq?.filter(([name]) => name === "event").map(([, v]) => v) ?? []);
     const current = (event) =>

@@ -50,6 +50,6 @@
 
 ## 파일과 도구
 
-- [편집기에서 새로 그리기](https://kice-figure.vercel.app/?new) · [지도 사용법](../docs/maps.md) · [프로젝트 길잡이](../docs/project-layout.md)
+- [편집기에서 새로 그리기](https://www.kiceditor.com/?new) · [지도 사용법](../docs/maps.md) · [프로젝트 길잡이](../docs/project-layout.md)
 - [기출 원본 분류](../reference/index.html)와 [저장된 도판](reference)은 파일 이름에 같은 기출 ID를 씁니다.
 - 예제를 추가한 뒤 `npm run catalog:build`로 목차를 갱신합니다. `npm run catalog:check`는 내용과 링크 대상을 확인합니다.

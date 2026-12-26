@@ -29,12 +29,12 @@
 
 | 문항 | 편집할 수 있는 내용 |
 | --- | --- |
-| 2023 수능 지구과학Ⅱ 15번 [그림 1](https://kice-figure.vercel.app/?figure=2023-CSAT-earth2-Q15-F01) · [그림 2](https://kice-figure.vercel.app/?figure=2023-CSAT-earth2-Q15-F02) | 산 양쪽의 기온·이슬점, H와 두 응결 고도 |
-| [2025 수능 지구과학Ⅱ 19번](https://kice-figure.vercel.app/?figure=2025-CSAT-earth2-Q19-F01) | 오른쪽에서 왼쪽으로 두 산을 넘는 화살표 9개와 h, 2h, 3h |
-| [2025 6월 지구과학Ⅱ 18번](https://kice-figure.vercel.app/?figure=2025-JUN-earth2-Q18-F01) | 양쪽 기온 지시선과 정상에서 내린 수선, 직각 표시 |
-| [2026 6월 지구과학Ⅱ 19번](https://kice-figure.vercel.app/?figure=2026-JUN-earth2-Q19-F01) | 정상과 평탄면의 높이 차이, 두 개의 양방향 치수선 |
-| [2027 수능 지구과학Ⅱ 6번](https://kice-figure.vercel.app/?figure=2027-CSAT-earth2-Q06-F01) | 등압선을 가리는 산의 윤곽, A·B 지점과 범례를 각 레이어로 편집 |
-| [2027 수능 지구과학Ⅱ 20번](https://kice-figure.vercel.app/?figure=2027-CSAT-earth2-Q20-F01) | A~E 지점과 고도 0 m, B의 높이를 표시한 수선 |
+| 2023 수능 지구과학Ⅱ 15번 [그림 1](https://www.kiceditor.com/?figure=2023-CSAT-earth2-Q15-F01) · [그림 2](https://www.kiceditor.com/?figure=2023-CSAT-earth2-Q15-F02) | 산 양쪽의 기온·이슬점, H와 두 응결 고도 |
+| [2025 수능 지구과학Ⅱ 19번](https://www.kiceditor.com/?figure=2025-CSAT-earth2-Q19-F01) | 오른쪽에서 왼쪽으로 두 산을 넘는 화살표 9개와 h, 2h, 3h |
+| [2025 6월 지구과학Ⅱ 18번](https://www.kiceditor.com/?figure=2025-JUN-earth2-Q18-F01) | 양쪽 기온 지시선과 정상에서 내린 수선, 직각 표시 |
+| [2026 6월 지구과학Ⅱ 19번](https://www.kiceditor.com/?figure=2026-JUN-earth2-Q19-F01) | 정상과 평탄면의 높이 차이, 두 개의 양방향 치수선 |
+| [2027 수능 지구과학Ⅱ 6번](https://www.kiceditor.com/?figure=2027-CSAT-earth2-Q06-F01) | 등압선을 가리는 산의 윤곽, A·B 지점과 범례를 각 레이어로 편집 |
+| [2027 수능 지구과학Ⅱ 20번](https://www.kiceditor.com/?figure=2027-CSAT-earth2-Q20-F01) | A~E 지점과 고도 0 m, B의 높이를 표시한 수선 |
 
 수치가 적히지 않은 높이는 원본의 비율을 따라 정했다. 2023학년도 그림의 H는 단위 1, 두 응결 고도는 각각 약 0.35와 0.52이다. 2027학년도 20번은 B의 1,000 m를 기준으로 C와 D를 각각 약 418, 1,498로 배치했다. 이 값은 그림을 구성할 때 쓰는 좌표다. 문제의 조건이나 계산 결과로 사용하지 않는다. 기온과 이슬점도 입력한 문자 그대로 인쇄된다.
 

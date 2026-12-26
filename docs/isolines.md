@@ -1,6 +1,6 @@
 # 등치선으로 지도 그리기
 
-[새 도판](https://kice-figure.vercel.app/?new)에서 I를 눌러 **빈 등치선 지도**를 추가한다. **등치선 지도**, **등고선과 함몰지**, **저기압 등압선**은 수치와 관측점이 들어 있는 시작 예제다.
+[새 도판](https://www.kiceditor.com/?new)에서 I를 눌러 **빈 등치선 지도**를 추가한다. **등치선 지도**, **등고선과 함몰지**, **저기압 등압선**은 수치와 관측점이 들어 있는 시작 예제다.
 
 ## 지도 한 장 만들기
 
@@ -40,10 +40,10 @@
 
 | 예시 | 편집 열기 | 원본을 보며 그리기 |
 | --- | --- | --- |
-| 해안분지·매봉산 | [2023학년도 6월 10번](https://kice-figure.vercel.app/?figure=2023-JUN-hangukji-Q10-F01) | [백지](https://kice-figure.vercel.app/?recreate=2023-JUN-hangukji-Q10-F01) |
-| 민둥산·산굼부리 | [2023학년도 6월 16번](https://kice-figure.vercel.app/?figure=2023-JUN-hangukji-Q16-F01) | [백지](https://kice-figure.vercel.app/?recreate=2023-JUN-hangukji-Q16-F01) |
-| 알봉과 나리분지·해안분지 | [2026학년도 6월 9번](https://kice-figure.vercel.app/?figure=2026-JUN-hangukji-Q09-F01) | [백지](https://kice-figure.vercel.app/?recreate=2026-JUN-hangukji-Q09-F01) |
-| 아부오름·성인봉 | [2027학년도 9월 12번](https://kice-figure.vercel.app/?figure=2027-SEP-hangukji-Q12-F01) | [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-hangukji-Q12-F01) |
+| 해안분지·매봉산 | [2023학년도 6월 10번](https://www.kiceditor.com/?figure=2023-JUN-hangukji-Q10-F01) | [백지](https://www.kiceditor.com/?recreate=2023-JUN-hangukji-Q10-F01) |
+| 민둥산·산굼부리 | [2023학년도 6월 16번](https://www.kiceditor.com/?figure=2023-JUN-hangukji-Q16-F01) | [백지](https://www.kiceditor.com/?recreate=2023-JUN-hangukji-Q16-F01) |
+| 알봉과 나리분지·해안분지 | [2026학년도 6월 9번](https://www.kiceditor.com/?figure=2026-JUN-hangukji-Q09-F01) | [백지](https://www.kiceditor.com/?recreate=2026-JUN-hangukji-Q09-F01) |
+| 아부오름·성인봉 | [2027학년도 9월 12번](https://www.kiceditor.com/?figure=2027-SEP-hangukji-Q12-F01) | [백지](https://www.kiceditor.com/?recreate=2027-SEP-hangukji-Q12-F01) |
 
 [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/) 관측 자료로 만든 출제용 근사도다. 나무와 건물의 높이가 일부 포함되며 인쇄 원본과 세부 지형·지점·축척이 다를 수 있다. 측량에는 사용할 수 없다. 지역을 선택한 뒤 자료 이름을 누르면 범위와 출처가 보인다. [원자료 처리와 배포 조건](../scripts/maps/terrain/README.md)을 함께 확인한다.
 
@@ -71,9 +71,9 @@
 
 ## 수업용 예시
 
-- [같은 등온선 위의 A와 B](https://kice-figure.vercel.app/?figure=2024-SEP-earth1-Q09-F01)에서 수치 16을 선택해 바꾼 뒤 A와 B를 서로 가까이 옮겨 본다.
-- [중력 이상도](https://kice-figure.vercel.app/?figure=2026-JUN-earth2-Q09-F01)에서 −12선을 변형하면 B와 C가 함께 움직인다.
-- [실선과 파선 두 계열](https://kice-figure.vercel.app/?figure=2027-JUN-earth1-Q06-F01)에서 Shift로 여러 선을 선택해 파선으로 바꿔 본다.
+- [같은 등온선 위의 A와 B](https://www.kiceditor.com/?figure=2024-SEP-earth1-Q09-F01)에서 수치 16을 선택해 바꾼 뒤 A와 B를 서로 가까이 옮겨 본다.
+- [중력 이상도](https://www.kiceditor.com/?figure=2026-JUN-earth2-Q09-F01)에서 −12선을 변형하면 B와 C가 함께 움직인다.
+- [실선과 파선 두 계열](https://www.kiceditor.com/?figure=2027-JUN-earth1-Q06-F01)에서 Shift로 여러 선을 선택해 파선으로 바꿔 본다.
 
 위 세 지구과학 기출은 인쇄된 그림을 보고 그린 편집용 모식도다. 원래 관측 자료나 측량값으로 해석할 수 없다.
 

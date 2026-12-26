@@ -8,9 +8,10 @@ import {
   type Metric,
   type EntryPoint,
 } from '../../src/workspace/product-events'
+import { hostedStudios } from '../../src/assistant/protocol'
 
 const preference = 'kice-figure.analytics.off'
-export const productionAnalytics = import.meta.env.PROD && location.origin === 'https://kice-figure.vercel.app'
+export const productionAnalytics = import.meta.env.PROD && hostedStudios.includes(location.origin)
 export function privacySignal() {
   return (
     navigator.doNotTrack === '1' ||

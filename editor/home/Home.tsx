@@ -155,7 +155,11 @@ function Home() {
       </main>
       <footer className="home-footer">
         <Brand />
-        <a href="#top">{t('맨 위로 ↑')}</a>
+        <div>
+          <a href={(window.figureStudio ? 'https://www.kiceditor.com' : '') + `/${locale()}/terms`}
+            target={window.figureStudio ? '_blank' : undefined} rel="noopener noreferrer">{t('이용 약관')}</a>
+          <a href="#top">{t('맨 위로 ↑')}</a>
+        </div>
       </footer>
       <dialog ref={guide} className="home-guide" aria-labelledby="guide-title" onClose={() => setHelpOpen(false)}
         onClick={event => { if (event.target === guide.current) guide.current?.close() }}>
